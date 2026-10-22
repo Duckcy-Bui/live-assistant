@@ -47,3 +47,4 @@
 2026-10-22T23:48:46+07:00 la-lead: HÀNG CHỜ GỘP SAU SOAK (đúng hash, cherry-pick nếu ghi rõ): frontend 32c4e71 (T5.26); po 316fb2a, e697332 (cherry-pick); brain f5b0940 (cherry-pick). Soak retry chờ la-qa sửa profile Firefox (AppArmor).
 2026-10-22T23:49:20+07:00 la-lead: gộp fix AppArmor la-qa (365d9ee); la-qa RETRY 1 soak.
 2026-10-22T23:49:39+07:00 la-lead: thêm hàng chờ sau soak: voice 7a389ee+d836aad (merge d836aad).
+2026-10-22T23:51:07+07:00 la-lead: hàng chờ sau soak cập nhật: brain 4c00717 (gộp toàn hash, thay f5b0940), frontend 32c4e71, voice d836aad, po 316fb2a + e697332 (cherry-pick).
