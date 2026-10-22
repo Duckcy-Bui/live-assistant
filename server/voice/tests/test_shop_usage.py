@@ -126,3 +126,12 @@ def test_no_old_shared_key_path_left_in_voice(monkeypatch):
     seen = []
     monkeypatch.setattr(base, 'read_shop_key', lambda path: seen.append(path) or SECRET)   # không đọc key thật
     assert tts_probe.key() == SECRET and seen == [SHOP_KEY_PATH]          # tts_probe đi qua [tts] của config.toml
+
+
+def test_diff_note_follows_l43_own_key():
+    """T4.76: từ L-43 key là của riêng Live Assistant; ghi chú không còn nói dùng chung với AB Slides."""
+    a = {'at': '2026-10-23T04:00:00+07:00', 'vnd': 100.0, 'ledger': None}
+    b = {'at': '2026-10-23T04:10:00+07:00', 'vnd': 112.5, 'ledger': None}
+    note = U.diff(a, b)['note']
+    assert 'AB Slides' not in note and 'L-42' not in note
+    assert 'L-43' in note and 'live-assistant.key' in note and 'cả key' in note and 'mọi agent' in note
