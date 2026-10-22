@@ -18,3 +18,4 @@
 - 2026-10-22 20:35:13 +0700 — T4.13 xong: commit 4a0009f. Launcher: SIGTERM và SIGINT đều thoát mã 0, cổng đóng; pytest 50/50.
 - 2026-10-22 20:45:17 +0700 — T4.13 bổ sung xong: commit 164dc1f (merge main ad0e25a). pytest 50/50, smoke Firefox 38/38 (gồm ca failed_segs), unit 19/19.
 - 2026-10-22 20:47:34 +0700 — bắt đầu T5.2 (tai nghe/half_duplex, đo dừng loa ≤50 ms, sẵn sàng M1–M4 với tts fixture + FakeBrain)
+- 2026-10-22 20:54:50 +0700 — T5.2 xong phần mình: commit 2df8553 (merge main 7fd49e7). pytest 53/53 (3 lần), smoke Firefox 41/41 (dừng loa <1 ms phía JS), unit 19/19, prototype 10/10. Bài đo M1–M4: test_duplex_m.py (bridge thật + fixture + FakeBrain + vad_trace) PASS, tts_stop ~500 ms sau khi nói chen. Mặc định không đổi (half_duplex=true khi dùng loa).

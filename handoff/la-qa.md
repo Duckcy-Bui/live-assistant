@@ -30,3 +30,9 @@ c8f3037 được lead gộp main64e996d; tests124pass trênmain. Report cũ t4.4
 - 7test công cụ selftest PASS, gồm p50/p90, failed_segs không nhầm thiếuACK, ledgerROmissing khôngtạoDB, capngày chặntrướcWS, khôngghidèreportcũ, ratekhác24k.
 - bench/T4.12-PLAN.md chứa lệnh16lượt và startup chínhxác. Đã xin lead cấp slotGPU/8770 sau khi gộpT4.10, chưa được xácnhận, KHÔNG tựbật. Cổng8770 đangtrống lầnkiểm20:45.
 - Đang chờ T4.10 và slot. Chưa API/GPU/server mới, baselineledger327.24614/unknown68.39664.
+
+## GIỮ theo lead — 2026-10-22T20:49:25+07:00
+Bench db83c59/a1ac26c đã được lead review. Thứ tự main: T4.10 rồi nhánhQA để không đỏCI. Chờ đúng tin **GO GPU**, SERVER_REV là hashmain trongtinđó. Hiện la-voice giữ8770/GPU(pid446468); KHÔNG bật thêm/không dừng tiếntrìnhvoice. SauGO mới chạy launcher cây chính --no-browser; xongCtrl+C terminalQA, kiểm8770trống/GPUvề0 rồi báo. Prompt T4.15 main1adceb5 đãmerge. ChưaliveAPI, khôngsửamãđãreview tronglúcgiữ.
+
+## Chờ tín hiệu tiếp tục — 2026-10-22T20:53:56+07:00
+Giữ nguyên mã đã review, HEAD QA a1ac26c. Chưa nhận **GO GPU**, chưa bật8770, chưa chạy16lượt/API. T4.12 chưa hoàn thành phầnlive. Lead sẽ gộpT4.10 rồiQA và gửi hashSERVER_REV; khi nhận mới chạy launcher từcâychính, saukếtthúcCtrl+CterminalQA/kiểm8770vàGPU. Đã đọc tiếnđộla-voice20:52: owner cònhoànthiệnđiềukhiểnlượt; khôngcanthiệp.

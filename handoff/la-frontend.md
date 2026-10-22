@@ -1,8 +1,14 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 20:12:58 +0700
+Cập nhật: 2026-10-22 20:54:59 +0700
 
 ## Đang làm
+T5.2 (GĐ3, nói chen): xong phần mình, chờ review, commit `2df8553`.
+- Ô "Tôi đang dùng tai nghe" (mặc định tắt, không lưu qua lần tải trang) → `audio_device {headphones}`; máy chủ đặt `half_duplex = cấu_hình AND NOT tai nghe`, gọi `voice.set_half_duplex`, xác nhận bằng `audio_device {headphones, half_duplex, barge_in}`. Hợp đồng ở websocket.md mục 4.12.
+- `tts_stop` → trang dừng mọi nguồn âm và luôn gửi `tts_state stopped` (chưa kịp kêu thì played_ms 0). Smoke đo được <1 ms phía JS.
+- Bài đo M1–M4: `bin/live-assistant --config config/config.toml --brain fake --tts fixture --voice-set half_duplex=false --voice-set 'vad_trace_path="data/traces/duplex-A.jsonl"'` (README server/app). Test offline `server/app/tests/test_duplex_m.py`.
+
+Trước đó:
 T4.8 (giao diện theo `docs/spec/ui-copy.md` + `bin/live-assistant`). Phần của mình đã xong, chờ review. Nhánh `la-frontend`, commit `7a473ba` (T4.8 chính ở `9167032`; wiring brain thật ở `7a473ba`; đã merge main `a70e458`). T4.3 đã gộp vào main (`c754076`).
 
 ## Xong đến đâu

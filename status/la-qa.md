@@ -23,3 +23,7 @@
 - 2026-10-22T20:35:02+07:00 Bắt đầu T4.12: nhận live_selftest, cập nhật L-27 cap40 + test TTS hoãn tới promote. Chờ T4.10/T4.11 gộp trước16 lượt; chưa bật8770/GPU/API.
 
 - 2026-10-22T20:47:51+07:00 T4.12: db83c59 (WIP), 131PASS/2ca hoãn TTS chờ T4.10. Bị chặn phần live: chờ T4.10 gộp + lead xác nhận slot8770 theo yêu cầu20:35. Plan16lượt/8key8silence ở bench/T4.12-PLAN.md; đã xin lead, chưa bật server/GPU/API. Ledger RO327.24614đ.
+
+- 2026-10-22T20:49:25+07:00 T4.12 GIỮ theo lead20:48: benchdb83c59/a1ac26c đã review đạt; chờ gộpT4.10 rồiQA, chỉ bật8770 sau đúng tin GO GPU/SERVER_REV. La-voice đang giữ GPU/8770 pid446468. Không bật hay dừng tiến trình đó. PromptT4.15 đã merge.
+
+- 2026-10-22T20:53:56+07:00 T4.12 chờ GO GPU theo lead20:48; giữ nguyên bench đã review, chưa chạy16lượt, chưa bật8770/GPU/API. NhánhQA a1ac26c; 131PASS/2ca phụ thuộcT4.10. Tiếp tục ngay khi lead gửi GO GPU và SERVER_REV.
