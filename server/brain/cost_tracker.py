@@ -68,6 +68,14 @@ class CostTracker:
         info.update({k: event[k] for k in ('engine', 'model', 'cost_status', 'vnd', 'billing_assumed') if k in event})
         return info['run'].turn
 
+    def text_sent(self, event):
+        info = self.requests.get(event.get('request_id'))
+        turn = info['run'].turn if info is not None else event.get('turn_id')
+        if type(turn) is not int: return None
+        self.touch(turn)
+        self.turns[turn]['tts_text_sent'] = True
+        return turn
+
     def finish(self, run, *, promoted):
         run.finished = True
         run.discarded = not promoted
@@ -122,6 +130,7 @@ class CostTracker:
             def tokens(key):
                 return sum(a[key] for a in attempts) if all(a[key] is not None for a in attempts) else None
             result[turn] = {'turn': turn, 'completed': meta['completed'], 'llm_model': meta['model'],
+                'tts_text_sent': meta.get('tts_text_sent', False),
                 'models': list(dict.fromkeys(a['model'] for a in attempts if a['model'] is not None)),
                 'input_tokens': tokens('input_tokens'), 'output_tokens': tokens('output_tokens'),
                 'llm_attempts': attempts, 'llm_vnd': float(llm), 'tts_vnd': float(tts), 'tts_by_engine': engines,
