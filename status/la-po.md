@@ -115,3 +115,9 @@
 - 2026-10-23 03:24:54 +0700 — Xong T4.74: 04e8143fd1cdae2211df04834eb5ac36e269d507, chỉ g2-04-options.md. Thinking adaptive/medium mặc định, disabled chỉ low/medium/high; ảnh High-resolution2576px/4784token vs Standard1568px/1568token. Có3 link Anthropic đã đọc, tất cả là tài liệu/chưa đo; sửa mốc9–10đ không coi là giá5.5, phải đếm lại token. Kiểm nguồn/bảng/link/UTF-8/scope/diff đạt; chỉ đọc web công khai, không gọi ShopAIKey/LLM/TTS/GPU/server/8770/key,0đ.
 
 - 2026-10-23 04:22:21 +0700 — Bắt đầu chuẩn bị chấm T4.68/C theo lead04:21; đầu ra docs/spec/t4.68-c-g2-04-review.md. So ID/mode với B(ddac5c1)/A; chờ hash QA để khóa đầu vào trước chấm cuối. 20 thường/2think,2prelude không chấm; tách STT/cung cấp/model. Không API/GPU/8770/model/key.
+
+- 2026-10-23 04:32:25 +0700 — XONG T4.68/C: cbfc2fb, chỉ docs; 17/20 hẹp,36/40 ý; B/C19 cặp có trả lời cùng16/19,35/39; D01 tốt lên/G01 kém đi/N01 phục hồi cung cấp; 2think riêng2/2. Kiểm SHA/điểm/cặp/ACK/link offline đạt,0đ. BẮT ĐẦU T4.77: chấm10ca giới hạn nguồn224ae12,không API/GPU/server.
+
+- 2026-10-23 04:35:10 +0700 — XONG T4.77: 0bd5925, docs/spec/t4.77-limits-review.md; 7/10,14/20 ý, chưa đạt10/10. L05/L06/L07 mỗi ca0/2 và critical,STT đúng; actual_setup10/10/11WS/25+6ACK/11artifact SHA/link/điểm đều đối chiếu offline. Không API/GPU/server/key,0đ. Chờ lead review; chỉ pick docs riêng.
+
+- 2026-10-23 04:35:59 +0700 — BẮT ĐẦU T4.79: ứng viên v6 =v5+ba giới hạn chung (con trỏ/phạm vi cửa sổ/vùng che), giữ ngoài main; kiểm ngắn và đối chiếu20ca,khôngAPI/GPU/server. V5 đã vào main6986c62 theo lead; chỉ gửi commit v6 riêng.

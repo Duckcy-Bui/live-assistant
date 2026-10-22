@@ -106,3 +106,5 @@
 2026-10-23T03:21:40+07:00 — Bắt đầu T4.75 trên nhánh riêng la-brain-t4.75 từ main400fc86: bảng tham số từng model, Haiku5.5 thinking disabled, không sampling, test parser thinking. Không API/key/GPU/8770; chưa gộp khi soak. T4.69 giữ riêng e187a6b.
 
 2026-10-23T03:25:50+07:00 — Xong chuẩn bị T4.75: 0f3291c82b11dce134cd417d83eb08fa674fe19d, nhánh riêng la-brain-t4.75 từ400fc86. Bảng brain.model_requests, Haiku5.5 thinking disabled; cấm sampling, thiếu disabled chặn trước key/HTTP; requestHaiku4.5 giữ nguyên. Parser có/khôngthinking PASS, TTFT chỉtext, usage giữđủ. 237test+176subtest PASS11,43s; chưa gộp/chưa bật/API0/GPU0.
+
+2026-10-23T04:34:44+07:00 — Bắt đầu T4.78 chỉ soạn script offline trên la-brain-t4.78 từ main88c46b9 (v5). 4ca×2kíchthước×3lần, 24POST dự kiến/cap300đ; fixtureJPEG90/Lanczos, prompt/profilemain, khôngSTT. Chưa GO, khôngAPI/key/GPU/8770.

@@ -1,13 +1,26 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 04:22:21 +0700.
+Cập nhật: 2026-10-23 04:35:10 +0700.
 
-## Đang chuẩn bị chấm T4.68/C (2026-10-23 04:22:21 +0700)
+## T4.77 xong — chỉ gộp docs riêng (2026-10-23 04:35:10 +0700)
 
-- Lead báo C xong04:19:29,22ca đích+2prelude/UNRUN0/0trên20 thường>6s; QA đang commit raw/report. **Chờ hash QA trước chốt kết quả nội dung**. Artifact prefix bench/results/t4.68-C-20261023* đã thấy ở cây chính nhưng chưa coi là bản commit cuối.
-- Đầu ra **docs/spec/t4.68-c-g2-04-review.md**,20thường+2think,prelude không chấm; từng cặp ID/mode với B **ddac5c1/T4.54** và A **1445b9b/T4.49**. Giữ tiền lệ D05 mẫu đạt hẹp/có độ nhạy, N03 ưu tiên sai ghi riêng, D02 số+đơn vị chấm theo nghĩa. Không sửa raw/prompt hoặc tự chạy lại.
-- C main **30b00ee** +v5 **21a2581**, GO mới **62fd72e**; cần kiểm provenance hash cuối thay vì TASKS cũ9974321. So với B có v5, L-44deadline/T4.51, chuẩn hoá TTS/L-45/T4.59, trace/header/giáT4.60, frontend/key focus/cỡ khung T4.65/T4.73 và runnerT4.67; xác nhận phần nào thực sự đổi ảnh/audio/context, không gán toàn bộ khác biệt cho prompt.
-- Tiếp: chuẩn bị bảng mẫu từ cases.json và A/B, kiểm phiên/ảnh/prelude/audio theo provenance khi có hash; ghi SHA đầu vào. Chỉ docs/đọc tệp/Git, không API/GPU/server/browser/8770/Whisper/VieNeu/micro/loa/key,0đ. Main/docs các task cũ đã gộp không pick lại; không merge la-po/v5.
+- Commit **0bd5925**, đúng docs/spec/t4.77-limits-review.md,63dòng. **7/10 ca,14/20 ý; không đạt ngưỡng10/10**. L05 đoán nút khôngcon trỏ,L06 gán ảnh chia sẻ cho cửa sổ phía sau,L07 lấy chữ lớp che làm nhãn nút bị che; cả3STTđúng/0ý/critical rõ. L01/L03/L04 STTméovẫnđạt; các ca đạt có caveat UI/vùngche/tên tài liệu ghi rõ.
+- Nguồn QA **224ae12**,server **62fd72e** (C/v5),runner67ce290 mã30b00ee. Đã khớpbytecommit,11artifactSHA,10actual_setup/11WS,25ACK+6prelude,L02khônggửiB,L03resumeđúngphiênkhôngframe,7ảnhđúng,điểm/link/diff đạt. Không sửa raw/TASKS/profiles/code,khôngAPI/GPU/server/8770/model/thiết bị/key,0đ.
+- C review trước **cbfc2fb** vẫn riêng:17/20 thường36/40;B/C19cặp trả lời cùng16/19,35/39;think2/2riêng. **Chỉ pick cbfc2fb và0bd5925 nếu chưa gộp, không merge la-po/v5**. C và giới hạn đều chưa đạt G2-04.
+- Tiếp: chờ lead review/quyết định hướng sửa/đo; không tự chạy lại hay dùng GO T4.56 của QA. Lệnh kiểm docs: git show --check 0bd5925; đọccases và11SHA trongbench/results/t4.55-20261023-SHA256.json bằngPythonstdlib.
+
+## T4.68/C xong; chuyển T4.77 (2026-10-23 04:32:25 +0700)
+
+- Commit docs riêng **cbfc2fb**, file docs/spec/t4.68-c-g2-04-review.md,91 dòng. **Chỉ pick commit này, không merge la-po/v5**. C17/20 hẹp,36/40 ý; thiếu C03/D02/G01; think2/2,3/3 riêng. B/C19cặp có trả lời16/19,35/39 không tăng; D01tăng/G01giảm/N01phục hồi cung cấp. A19thường chung14/19→C16/19. N03ưu tiên sửa nhưng bịa điều kiện, N04think sai trạng thái source review.
+- Đã kiểm22dòng/22phiên,51ACK,6SHA,22audio/STTgiống B,PNG/caseskhông đổi,profilesđúng21a2581,link/tổngđiểm/diffđạt. Chỉ docs,khôngAPI/GPU/server/8770/model/thiết bị/key,0đ.
+- Tiếp **T4.77**, theo lead04:32: đọc TASKS, bench/results/T4.55-REPORT.md và JSON nguồn **224ae12** đã gộp; chấm10ca L01–L10 theo must_include/critical_errors/actual_setup, tách STT; ngưỡng10/10; đầu ra docs/spec/t4.77-limits-review.md. Không sửa raw/prompt/code hoặc chạy lại.
+
+## Đang chấm T4.68/C (2026-10-23 04:29:04 +0700)
+
+- Nguồn QA **4aa9516**, main đã gộp; đã khớp byte JSON/report/provenance/cases với commit. C **17/20 hẹp, 36/40 ý**, còn C03/D02/G01; hai think 2/2,3/3 ý riêng, hai prelude không chấm. D01 đủ điều kiện kiểm nguồn trước chia sẻ; G01 B đúng lại đọc 20.000; N01 phục hồi từ lỗi cung cấp B, không gán cho chất lượng model.
+- 19 cặp thường có câu trả lời B/C cùng **16/19,35/39 ý**; cả22 audio và STT giống hệt. So A19 thường chung14/19→16/19. N03 sửa ưu tiên Reject nhưng tự bịa điều kiện Regenerate; N04think tự sai trạng thái source review, giữ điểm hẹp và ghi lỗi riêng.
+- Đầu ra docs/spec/t4.68-c-g2-04-review.md đang viết. Đã xác nhận 22session,51/51ACK, trace/log SHA; candidate62fd72e =30b00ee+v5. Runner provenance e04ab96/report2eabe26 cùng mã bench30b00ee; ghi rõ các pin, không tự sửa raw.
+- Tiếp: xem fixture lỗi, chốt bảng/điểm/phạm vi/nguồn, commit đúng một docs rồi báo lead; chỉ cherry-pick commit docs mới, không merge la-po/v5. Không API/GPU/model/server/8770/thiết bị/key,0đ.
 
 ## T4.74 xong — chỉ commit docs riêng (2026-10-23 03:24:54 +0700)
 
