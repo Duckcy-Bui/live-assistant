@@ -1,0 +1,3976 @@
+{
+  "schema": 1,
+  "session_id": "command-app",
+  "exchange": 3250,
+  "expected_total_vnd": "16.01761",
+  "expected_rows": {
+    "1": [
+      "0.4875",
+      "0",
+      "0"
+    ],
+    "2": [
+      "1.365",
+      "1.23456",
+      "0"
+    ],
+    "3": [
+      "3.4125",
+      "0",
+      "1.4625"
+    ],
+    "4": [
+      "0.975",
+      ".55555",
+      "1.04305"
+    ],
+    "5": [
+      "5",
+      "0",
+      "0"
+    ],
+    "6": [
+      ".4875",
+      "2.5",
+      "0"
+    ]
+  },
+  "messages": [
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 0.4875,
+      "today": 0.4875,
+      "day_cap": 20000.0,
+      "hour_rate": 0.4875,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 1,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 0.4875,
+        "credit_usd": 0.00015,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": false,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 1
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 0.4875,
+      "today": 0.4875,
+      "day_cap": 20000.0,
+      "hour_rate": 0.4875,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 1,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 0.4875,
+        "credit_usd": 0.00015,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": false,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 7.8775,
+      "today": 7.8775,
+      "day_cap": 20000.0,
+      "hour_rate": 7.8775,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 2,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-fixture"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": false
+          },
+          {
+            "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+            "model": "claude-haiku-fixture",
+            "source": "hedge",
+            "revision": null,
+            "input_tokens": 80,
+            "output_tokens": 8,
+            "usage_basis": null,
+            "vnd": 0.39,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 5.39,
+        "tts_vnd": 2.0,
+        "tts_by_engine": {
+          "unknown": {
+            "vnd": 2.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0006153846153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 7.39,
+        "credit_usd": 0.0022738461538461536,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 7.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 7.11206,
+      "today": 7.11206,
+      "day_cap": 20000.0,
+      "hour_rate": 7.11206,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 2,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-fixture"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": false
+          },
+          {
+            "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+            "model": "claude-haiku-fixture",
+            "source": "hedge",
+            "revision": null,
+            "input_tokens": 80,
+            "output_tokens": 8,
+            "usage_basis": null,
+            "vnd": 0.39,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 5.39,
+        "tts_vnd": 1.23456,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 1.23456,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0003798646153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 6.62456,
+        "credit_usd": 0.0020383261538461537,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 2
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 7.11206,
+      "today": 7.11206,
+      "day_cap": 20000.0,
+      "hour_rate": 7.11206,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 2,
+        "completed": true,
+        "llm_model": "claude-haiku-fixture",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-fixture"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": false
+          },
+          {
+            "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+            "model": "claude-haiku-fixture",
+            "source": "hedge",
+            "revision": null,
+            "input_tokens": 80,
+            "output_tokens": 8,
+            "usage_basis": null,
+            "vnd": 0.39,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 5.39,
+        "tts_vnd": 1.23456,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 1.23456,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0003798646153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 6.62456,
+        "credit_usd": 0.0020383261538461537,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 3.08706,
+      "today": 3.08706,
+      "day_cap": 20000.0,
+      "hour_rate": 3.08706,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 2,
+        "completed": true,
+        "llm_model": "claude-haiku-fixture",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-fixture"
+        ],
+        "input_tokens": 280,
+        "output_tokens": 28,
+        "llm_attempts": [
+          {
+            "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "usage_basis": null,
+            "vnd": 0.975,
+            "cost_status": "estimated",
+            "discarded": false
+          },
+          {
+            "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+            "model": "claude-haiku-fixture",
+            "source": "hedge",
+            "revision": null,
+            "input_tokens": 80,
+            "output_tokens": 8,
+            "usage_basis": null,
+            "vnd": 0.39,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 1.365,
+        "tts_vnd": 1.23456,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 1.23456,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0003798646153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.59956,
+        "credit_usd": 0.0007998646153846154,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": false,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 8.08706,
+      "today": 8.08706,
+      "day_cap": 20000.0,
+      "hour_rate": 8.08706,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 3,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": true
+          }
+        ],
+        "llm_vnd": 5.0,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {},
+        "discarded_vnd": 5.0,
+        "total_vnd": 5.0,
+        "credit_usd": 0.0015384615384615385,
+        "estimated": false,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 10.03706,
+      "today": 10.03706,
+      "day_cap": 20000.0,
+      "hour_rate": 10.03706,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 3,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": true
+          },
+          {
+            "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 400,
+            "output_tokens": 40,
+            "usage_basis": null,
+            "vnd": 1.95,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 6.95,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "piper": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 5.0,
+        "total_vnd": 6.95,
+        "credit_usd": 0.0021384615384615383,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 3
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 10.03706,
+      "today": 10.03706,
+      "day_cap": 20000.0,
+      "hour_rate": 10.03706,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 3,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": null,
+        "output_tokens": null,
+        "llm_attempts": [
+          {
+            "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": null,
+            "output_tokens": null,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "reserved",
+            "discarded": true
+          },
+          {
+            "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 400,
+            "output_tokens": 40,
+            "usage_basis": null,
+            "vnd": 1.95,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 6.95,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "piper": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 5.0,
+        "total_vnd": 6.95,
+        "credit_usd": 0.0021384615384615383,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 6.49956,
+      "today": 6.49956,
+      "day_cap": 20000.0,
+      "hour_rate": 6.49956,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 3,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 700,
+        "output_tokens": 70,
+        "llm_attempts": [
+          {
+            "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 300,
+            "output_tokens": 30,
+            "usage_basis": null,
+            "vnd": 1.4625,
+            "cost_status": "estimated",
+            "discarded": true
+          },
+          {
+            "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 400,
+            "output_tokens": 40,
+            "usage_basis": null,
+            "vnd": 1.95,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 3.4125,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "piper": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 1.4625,
+        "total_vnd": 3.4125,
+        "credit_usd": 0.00105,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 8.98706,
+      "today": 8.98706,
+      "day_cap": 20000.0,
+      "hour_rate": 8.98706,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 4,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 2.0,
+        "tts_by_engine": {
+          "unknown": {
+            "vnd": 2.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0006153846153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.4875,
+        "credit_usd": 0.0007653846153846154,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 2.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 7.54261,
+      "today": 7.54261,
+      "day_cap": 20000.0,
+      "hour_rate": 7.54261,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 4,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 0.55555,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 0.55555,
+            "requests": 1,
+            "estimated": true,
+            "unknown": false,
+            "credit_usd": 0.00017093846153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 1.04305,
+        "credit_usd": 0.0003209384615384615,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 7.54261,
+      "today": 7.54261,
+      "day_cap": 20000.0,
+      "hour_rate": 7.54261,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 4,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": true
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 0.55555,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 0.55555,
+            "requests": 1,
+            "estimated": true,
+            "unknown": false,
+            "credit_usd": 0.00017093846153846154
+          }
+        },
+        "discarded_vnd": 1.04305,
+        "total_vnd": 1.04305,
+        "credit_usd": 0.0003209384615384615,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 8.03011,
+      "today": 8.03011,
+      "day_cap": 20000.0,
+      "hour_rate": 8.03011,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 4,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 200,
+        "output_tokens": 20,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": true
+          },
+          {
+            "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.975,
+        "tts_vnd": 0.55555,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 0.55555,
+            "requests": 1,
+            "estimated": true,
+            "unknown": false,
+            "credit_usd": 0.00017093846153846154
+          },
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 1.04305,
+        "total_vnd": 1.53055,
+        "credit_usd": 0.00047093846153846154,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 4
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 8.03011,
+      "today": 8.03011,
+      "day_cap": 20000.0,
+      "hour_rate": 8.03011,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 4,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 200,
+        "output_tokens": 20,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": true
+          },
+          {
+            "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.975,
+        "tts_vnd": 0.55555,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 0.55555,
+            "requests": 1,
+            "estimated": true,
+            "unknown": false,
+            "credit_usd": 0.00017093846153846154
+          },
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 1.04305,
+        "total_vnd": 1.53055,
+        "credit_usd": 0.00047093846153846154,
+        "estimated": true,
+        "unknown": false
+      },
+      "unknown_vnd": 0.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 5
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 13.03011,
+      "today": 13.03011,
+      "day_cap": 20000.0,
+      "hour_rate": 13.03011,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 5,
+        "completed": true,
+        "llm_model": null,
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 0,
+        "llm_attempts": [
+          {
+            "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "unknown",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 5.0,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {},
+        "discarded_vnd": 0.0,
+        "total_vnd": 5.0,
+        "credit_usd": 0.0015384615384615385,
+        "estimated": false,
+        "unknown": true
+      },
+      "unknown_vnd": 5.0,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 16.01761,
+      "today": 16.01761,
+      "day_cap": 20000.0,
+      "hour_rate": 16.01761,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 6,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 2.5,
+        "tts_by_engine": {
+          "unknown": {
+            "vnd": 2.5,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0007692307692307692
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.9875,
+        "credit_usd": 0.0009192307692307692,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 7.5,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 16.01761,
+      "today": 16.01761,
+      "day_cap": 20000.0,
+      "hour_rate": 16.01761,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 6,
+        "completed": false,
+        "llm_model": null,
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 2.5,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 2.5,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0007692307692307692
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.9875,
+        "credit_usd": 0.0009192307692307692,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 7.5,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    },
+    {
+      "type": "assistant_done",
+      "turn": 6
+    },
+    {
+      "type": "cost",
+      "currency": "VND",
+      "session": 16.01761,
+      "today": 16.01761,
+      "day_cap": 20000.0,
+      "hour_rate": 16.01761,
+      "hour_window_s": 3600,
+      "last": {
+        "turn": 6,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 2.5,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 2.5,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0007692307692307692
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.9875,
+        "credit_usd": 0.0009192307692307692,
+        "estimated": true,
+        "unknown": true
+      },
+      "unknown_vnd": 7.5,
+      "includes_reservations": true,
+      "credit_to_vnd": 3250.0,
+      "includes_hedge": true,
+      "includes_cancelled_drafts": true,
+      "rows": null
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "normal_vieneu",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 0.4875,
+        "today": 0.4875,
+        "day_cap": 20000.0,
+        "hour_rate": 0.4875,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 1,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": false,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 100,
+          "output_tokens": 10,
+          "llm_attempts": [
+            {
+              "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 100,
+              "output_tokens": 10,
+              "usage_basis": null,
+              "vnd": 0.4875,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 0.4875,
+          "tts_vnd": 0.0,
+          "tts_by_engine": {
+            "vieneu_local": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            }
+          },
+          "discarded_vnd": 0.0,
+          "total_vnd": 0.4875,
+          "credit_usd": 0.00015,
+          "estimated": true,
+          "unknown": false
+        },
+        "unknown_vnd": 0.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": false,
+        "includes_cancelled_drafts": false,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "hedge_before_drain",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 7.11206,
+        "today": 7.11206,
+        "day_cap": 20000.0,
+        "hour_rate": 7.11206,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 2,
+          "completed": true,
+          "llm_model": "claude-haiku-fixture",
+          "tts_text_sent": true,
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-fixture"
+          ],
+          "input_tokens": null,
+          "output_tokens": null,
+          "llm_attempts": [
+            {
+              "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "usage_basis": null,
+              "vnd": 5.0,
+              "cost_status": "reserved",
+              "discarded": false
+            },
+            {
+              "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+              "model": "claude-haiku-fixture",
+              "source": "hedge",
+              "revision": null,
+              "input_tokens": 80,
+              "output_tokens": 8,
+              "usage_basis": null,
+              "vnd": 0.39,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 5.39,
+          "tts_vnd": 1.23456,
+          "tts_by_engine": {
+            "openai": {
+              "vnd": 1.23456,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0003798646153846154
+            }
+          },
+          "discarded_vnd": 0.0,
+          "total_vnd": 6.62456,
+          "credit_usd": 0.0020383261538461537,
+          "estimated": true,
+          "unknown": true
+        },
+        "unknown_vnd": 5.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": false,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": null,
+            "output_tokens": null,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": null,
+                "output_tokens": null,
+                "usage_basis": null,
+                "vnd": 5.0,
+                "cost_status": "reserved",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5.39,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 6.62456,
+            "credit_usd": 0.0020383261538461537,
+            "estimated": true,
+            "unknown": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "hedge_after_drain",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 3.08706,
+        "today": 3.08706,
+        "day_cap": 20000.0,
+        "hour_rate": 3.08706,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 2,
+          "completed": true,
+          "llm_model": "claude-haiku-fixture",
+          "tts_text_sent": true,
+          "models": [
+            "claude-haiku-4-5-20251001",
+            "claude-haiku-fixture"
+          ],
+          "input_tokens": 280,
+          "output_tokens": 28,
+          "llm_attempts": [
+            {
+              "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 200,
+              "output_tokens": 20,
+              "usage_basis": null,
+              "vnd": 0.975,
+              "cost_status": "estimated",
+              "discarded": false
+            },
+            {
+              "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+              "model": "claude-haiku-fixture",
+              "source": "hedge",
+              "revision": null,
+              "input_tokens": 80,
+              "output_tokens": 8,
+              "usage_basis": null,
+              "vnd": 0.39,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 1.365,
+          "tts_vnd": 1.23456,
+          "tts_by_engine": {
+            "openai": {
+              "vnd": 1.23456,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0003798646153846154
+            }
+          },
+          "discarded_vnd": 0.0,
+          "total_vnd": 2.59956,
+          "credit_usd": 0.0007998646153846154,
+          "estimated": true,
+          "unknown": false
+        },
+        "unknown_vnd": 0.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": false,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "discard_before_drain",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 10.03706,
+        "today": 10.03706,
+        "day_cap": 20000.0,
+        "hour_rate": 10.03706,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 3,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": false,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": null,
+          "output_tokens": null,
+          "llm_attempts": [
+            {
+              "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": 1,
+              "input_tokens": null,
+              "output_tokens": null,
+              "usage_basis": null,
+              "vnd": 5.0,
+              "cost_status": "reserved",
+              "discarded": true
+            },
+            {
+              "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 400,
+              "output_tokens": 40,
+              "usage_basis": null,
+              "vnd": 1.95,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 6.95,
+          "tts_vnd": 0.0,
+          "tts_by_engine": {
+            "piper": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            }
+          },
+          "discarded_vnd": 5.0,
+          "total_vnd": 6.95,
+          "credit_usd": 0.0021384615384615383,
+          "estimated": true,
+          "unknown": true
+        },
+        "unknown_vnd": 5.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": null,
+            "output_tokens": null,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": null,
+                "output_tokens": null,
+                "usage_basis": null,
+                "vnd": 5.0,
+                "cost_status": "reserved",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 6.95,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 5.0,
+            "total_vnd": 6.95,
+            "credit_usd": 0.0021384615384615383,
+            "estimated": true,
+            "unknown": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "discard_after_drain",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 6.49956,
+        "today": 6.49956,
+        "day_cap": 20000.0,
+        "hour_rate": 6.49956,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 3,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": false,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 700,
+          "output_tokens": 70,
+          "llm_attempts": [
+            {
+              "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": 1,
+              "input_tokens": 300,
+              "output_tokens": 30,
+              "usage_basis": null,
+              "vnd": 1.4625,
+              "cost_status": "estimated",
+              "discarded": true
+            },
+            {
+              "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 400,
+              "output_tokens": 40,
+              "usage_basis": null,
+              "vnd": 1.95,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 3.4125,
+          "tts_vnd": 0.0,
+          "tts_by_engine": {
+            "piper": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            }
+          },
+          "discarded_vnd": 1.4625,
+          "total_vnd": 3.4125,
+          "credit_usd": 0.00105,
+          "estimated": true,
+          "unknown": false
+        },
+        "unknown_vnd": 0.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "cancel_shop_full",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 8.03011,
+        "today": 8.03011,
+        "day_cap": 20000.0,
+        "hour_rate": 8.03011,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 4,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": true,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 200,
+          "output_tokens": 20,
+          "llm_attempts": [
+            {
+              "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": 1,
+              "input_tokens": 100,
+              "output_tokens": 10,
+              "usage_basis": null,
+              "vnd": 0.4875,
+              "cost_status": "estimated",
+              "discarded": true
+            },
+            {
+              "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 100,
+              "output_tokens": 10,
+              "usage_basis": null,
+              "vnd": 0.4875,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 0.975,
+          "tts_vnd": 0.55555,
+          "tts_by_engine": {
+            "openai": {
+              "vnd": 0.55555,
+              "requests": 1,
+              "estimated": true,
+              "unknown": false,
+              "credit_usd": 0.00017093846153846154
+            },
+            "vieneu_local": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            }
+          },
+          "discarded_vnd": 1.04305,
+          "total_vnd": 1.53055,
+          "credit_usd": 0.00047093846153846154,
+          "estimated": true,
+          "unknown": false
+        },
+        "unknown_vnd": 0.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "llm_unknown",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 13.03011,
+        "today": 13.03011,
+        "day_cap": 20000.0,
+        "hour_rate": 13.03011,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 5,
+          "completed": true,
+          "llm_model": null,
+          "tts_text_sent": false,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 1000,
+          "output_tokens": 0,
+          "llm_attempts": [
+            {
+              "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 1000,
+              "output_tokens": 0,
+              "usage_basis": null,
+              "vnd": 5.0,
+              "cost_status": "unknown",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 5.0,
+          "tts_vnd": 0.0,
+          "tts_by_engine": {},
+          "discarded_vnd": 0.0,
+          "total_vnd": 5.0,
+          "credit_usd": 0.0015384615384615385,
+          "estimated": false,
+          "unknown": true
+        },
+        "unknown_vnd": 5.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5.0,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5.0,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0.0,
+            "total_vnd": 5.0,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "tts_unknown_after_stop",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 16.01761,
+        "today": 16.01761,
+        "day_cap": 20000.0,
+        "hour_rate": 16.01761,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 6,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": true,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 100,
+          "output_tokens": 10,
+          "llm_attempts": [
+            {
+              "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 100,
+              "output_tokens": 10,
+              "usage_basis": null,
+              "vnd": 0.4875,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 0.4875,
+          "tts_vnd": 2.5,
+          "tts_by_engine": {
+            "openai": {
+              "vnd": 2.5,
+              "requests": 1,
+              "estimated": false,
+              "unknown": true,
+              "credit_usd": 0.0007692307692307692
+            }
+          },
+          "discarded_vnd": 0.0,
+          "total_vnd": 2.9875,
+          "credit_usd": 0.0009192307692307692,
+          "estimated": true,
+          "unknown": true
+        },
+        "unknown_vnd": 7.5,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5.0,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5.0,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0.0,
+            "total_vnd": 5.0,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          },
+          {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "duplicate_events",
+      "cost": {
+        "type": "cost",
+        "currency": "VND",
+        "session": 16.01761,
+        "today": 16.01761,
+        "day_cap": 20000.0,
+        "hour_rate": 16.01761,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 6,
+          "completed": true,
+          "llm_model": "claude-haiku-4-5-20251001",
+          "tts_text_sent": true,
+          "models": [
+            "claude-haiku-4-5-20251001"
+          ],
+          "input_tokens": 100,
+          "output_tokens": 10,
+          "llm_attempts": [
+            {
+              "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+              "model": "claude-haiku-4-5-20251001",
+              "source": "primary",
+              "revision": null,
+              "input_tokens": 100,
+              "output_tokens": 10,
+              "usage_basis": null,
+              "vnd": 0.4875,
+              "cost_status": "estimated",
+              "discarded": false
+            }
+          ],
+          "llm_vnd": 0.4875,
+          "tts_vnd": 2.5,
+          "tts_by_engine": {
+            "openai": {
+              "vnd": 2.5,
+              "requests": 1,
+              "estimated": false,
+              "unknown": true,
+              "credit_usd": 0.0007692307692307692
+            }
+          },
+          "discarded_vnd": 0.0,
+          "total_vnd": 2.9875,
+          "credit_usd": 0.0009192307692307692,
+          "estimated": true,
+          "unknown": true
+        },
+        "unknown_vnd": 7.5,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": true,
+        "includes_cancelled_drafts": true,
+        "rows": [
+          {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0.0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          },
+          {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5.0,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5.0,
+            "tts_vnd": 0.0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0.0,
+            "total_vnd": 5.0,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          },
+          {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0.0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        ]
+      }
+    }
+  ],
+  "final": {
+    "type": "cost",
+    "currency": "VND",
+    "session": 16.01761,
+    "today": 16.01761,
+    "day_cap": 20000.0,
+    "hour_rate": 16.01761,
+    "hour_window_s": 3600,
+    "last": {
+      "turn": 6,
+      "completed": true,
+      "llm_model": "claude-haiku-4-5-20251001",
+      "tts_text_sent": true,
+      "models": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "llm_attempts": [
+        {
+          "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "revision": null,
+          "input_tokens": 100,
+          "output_tokens": 10,
+          "usage_basis": null,
+          "vnd": 0.4875,
+          "cost_status": "estimated",
+          "discarded": false
+        }
+      ],
+      "llm_vnd": 0.4875,
+      "tts_vnd": 2.5,
+      "tts_by_engine": {
+        "openai": {
+          "vnd": 2.5,
+          "requests": 1,
+          "estimated": false,
+          "unknown": true,
+          "credit_usd": 0.0007692307692307692
+        }
+      },
+      "discarded_vnd": 0.0,
+      "total_vnd": 2.9875,
+      "credit_usd": 0.0009192307692307692,
+      "estimated": true,
+      "unknown": true
+    },
+    "unknown_vnd": 7.5,
+    "includes_reservations": true,
+    "credit_to_vnd": 3250.0,
+    "includes_hedge": true,
+    "includes_cancelled_drafts": true,
+    "rows": [
+      {
+        "turn": 1,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 0.4875,
+        "credit_usd": 0.00015,
+        "estimated": true,
+        "unknown": false
+      },
+      {
+        "turn": 2,
+        "completed": true,
+        "llm_model": "claude-haiku-fixture",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-fixture"
+        ],
+        "input_tokens": 280,
+        "output_tokens": 28,
+        "llm_attempts": [
+          {
+            "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "usage_basis": null,
+            "vnd": 0.975,
+            "cost_status": "estimated",
+            "discarded": false
+          },
+          {
+            "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+            "model": "claude-haiku-fixture",
+            "source": "hedge",
+            "revision": null,
+            "input_tokens": 80,
+            "output_tokens": 8,
+            "usage_basis": null,
+            "vnd": 0.39,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 1.365,
+        "tts_vnd": 1.23456,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 1.23456,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0003798646153846154
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.59956,
+        "credit_usd": 0.0007998646153846154,
+        "estimated": true,
+        "unknown": false
+      },
+      {
+        "turn": 3,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 700,
+        "output_tokens": 70,
+        "llm_attempts": [
+          {
+            "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 300,
+            "output_tokens": 30,
+            "usage_basis": null,
+            "vnd": 1.4625,
+            "cost_status": "estimated",
+            "discarded": true
+          },
+          {
+            "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 400,
+            "output_tokens": 40,
+            "usage_basis": null,
+            "vnd": 1.95,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 3.4125,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {
+          "piper": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 1.4625,
+        "total_vnd": 3.4125,
+        "credit_usd": 0.00105,
+        "estimated": true,
+        "unknown": false
+      },
+      {
+        "turn": 4,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 200,
+        "output_tokens": 20,
+        "llm_attempts": [
+          {
+            "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": 1,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": true
+          },
+          {
+            "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.975,
+        "tts_vnd": 0.55555,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 0.55555,
+            "requests": 1,
+            "estimated": true,
+            "unknown": false,
+            "credit_usd": 0.00017093846153846154
+          },
+          "vieneu_local": {
+            "vnd": 0.0,
+            "requests": 1,
+            "estimated": false,
+            "unknown": false,
+            "credit_usd": 0.0
+          }
+        },
+        "discarded_vnd": 1.04305,
+        "total_vnd": 1.53055,
+        "credit_usd": 0.00047093846153846154,
+        "estimated": true,
+        "unknown": false
+      },
+      {
+        "turn": 5,
+        "completed": true,
+        "llm_model": null,
+        "tts_text_sent": false,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 1000,
+        "output_tokens": 0,
+        "llm_attempts": [
+          {
+            "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "usage_basis": null,
+            "vnd": 5.0,
+            "cost_status": "unknown",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 5.0,
+        "tts_vnd": 0.0,
+        "tts_by_engine": {},
+        "discarded_vnd": 0.0,
+        "total_vnd": 5.0,
+        "credit_usd": 0.0015384615384615385,
+        "estimated": false,
+        "unknown": true
+      },
+      {
+        "turn": 6,
+        "completed": true,
+        "llm_model": "claude-haiku-4-5-20251001",
+        "tts_text_sent": true,
+        "models": [
+          "claude-haiku-4-5-20251001"
+        ],
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "llm_attempts": [
+          {
+            "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+            "model": "claude-haiku-4-5-20251001",
+            "source": "primary",
+            "revision": null,
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "usage_basis": null,
+            "vnd": 0.4875,
+            "cost_status": "estimated",
+            "discarded": false
+          }
+        ],
+        "llm_vnd": 0.4875,
+        "tts_vnd": 2.5,
+        "tts_by_engine": {
+          "openai": {
+            "vnd": 2.5,
+            "requests": 1,
+            "estimated": false,
+            "unknown": true,
+            "credit_usd": 0.0007692307692307692
+          }
+        },
+        "discarded_vnd": 0.0,
+        "total_vnd": 2.9875,
+        "credit_usd": 0.0009192307692307692,
+        "estimated": true,
+        "unknown": true
+      }
+    ]
+  },
+  "ledger": {
+    "day": "2026-10-23",
+    "total_vnd": 16.01761,
+    "cap_vnd": 20000.0,
+    "warn": false,
+    "blocked": false,
+    "unknown_vnd": 7.5,
+    "requests": {
+      "447de46b-7548-44ac-8be5-e9e6cb6dcb32": {
+        "vnd": 0.4875,
+        "status": "estimated"
+      },
+      "565a6b4fbe1e44719c00a3f1ec6a3f2d": {
+        "vnd": 0.0,
+        "status": "final"
+      },
+      "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff": {
+        "vnd": 0.975,
+        "status": "estimated"
+      },
+      "59f9fb9a-5e93-4206-be83-a00cb6a07738": {
+        "vnd": 0.39,
+        "status": "estimated"
+      },
+      "0ef61fb10f5a4a8086730f09f75d87f2": {
+        "vnd": 1.23456,
+        "status": "final"
+      },
+      "45bc8dee-d15b-40cf-85a2-20b00704e59f": {
+        "vnd": 1.4625,
+        "status": "estimated"
+      },
+      "879548d8-2d38-402b-ad9c-ac0e3a038e53": {
+        "vnd": 1.95,
+        "status": "estimated"
+      },
+      "5b075746f58048c9a25446e2bce94425": {
+        "vnd": 0.0,
+        "status": "final"
+      },
+      "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff": {
+        "vnd": 0.4875,
+        "status": "estimated"
+      },
+      "5e462004b83646598777f88de2c61621": {
+        "vnd": 0.55555,
+        "status": "estimated"
+      },
+      "33bea529-7aa8-4718-b092-9e45850a2a32": {
+        "vnd": 0.4875,
+        "status": "estimated"
+      },
+      "038c7a7c872245b2ad7f99c529a9b99a": {
+        "vnd": 0.0,
+        "status": "final"
+      },
+      "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5": {
+        "vnd": 5.0,
+        "status": "unknown"
+      },
+      "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb": {
+        "vnd": 0.4875,
+        "status": "estimated"
+      },
+      "2bcfa8d200cd4a4197229f8d141bd387": {
+        "vnd": 2.5,
+        "status": "unknown"
+      }
+    }
+  },
+  "voice_cost": [
+    {
+      "type": "voice.cost",
+      "turn_id": 1,
+      "tts_request_id": "565a6b4fbe1e44719c00a3f1ec6a3f2d",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "vieneu_local",
+      "chars": 12,
+      "model": "vieneu_local-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 1
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 2,
+      "tts_request_id": "0ef61fb10f5a4a8086730f09f75d87f2",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": 1.235,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.00038,
+      "turn": 2
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 3,
+      "tts_request_id": "5b075746f58048c9a25446e2bce94425",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "piper",
+      "chars": 12,
+      "model": "piper-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 3
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 4,
+      "tts_request_id": "5e462004b83646598777f88de2c61621",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": 0.556,
+      "cost_status": "estimated",
+      "billing_assumed": "full_on_cancel",
+      "audio_ms": 0,
+      "credit_usd": 0.000171,
+      "turn": 4
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 4,
+      "tts_request_id": "038c7a7c872245b2ad7f99c529a9b99a",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "vieneu_local",
+      "chars": 12,
+      "model": "vieneu_local-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 4
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 6,
+      "tts_request_id": "2bcfa8d200cd4a4197229f8d141bd387",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": null,
+      "cost_status": "unknown",
+      "audio_ms": 0
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 1,
+      "tts_request_id": "565a6b4fbe1e44719c00a3f1ec6a3f2d",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "vieneu_local",
+      "chars": 12,
+      "model": "vieneu_local-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 1
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 2,
+      "tts_request_id": "0ef61fb10f5a4a8086730f09f75d87f2",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": 1.235,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.00038,
+      "turn": 2
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 3,
+      "tts_request_id": "5b075746f58048c9a25446e2bce94425",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "piper",
+      "chars": 12,
+      "model": "piper-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 3
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 4,
+      "tts_request_id": "5e462004b83646598777f88de2c61621",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": 0.556,
+      "cost_status": "estimated",
+      "billing_assumed": "full_on_cancel",
+      "audio_ms": 0,
+      "credit_usd": 0.000171,
+      "turn": 4
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 4,
+      "tts_request_id": "038c7a7c872245b2ad7f99c529a9b99a",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "vieneu_local",
+      "chars": 12,
+      "model": "vieneu_local-fixture",
+      "vnd": 0,
+      "cost_status": "final",
+      "audio_ms": 10,
+      "credit_usd": 0.0,
+      "turn": 4
+    },
+    {
+      "type": "voice.cost",
+      "turn_id": 6,
+      "tts_request_id": "2bcfa8d200cd4a4197229f8d141bd387",
+      "seg": 0,
+      "attempt": 0,
+      "engine": "openai",
+      "chars": 12,
+      "text_sent": true,
+      "model": "openai-fixture",
+      "vnd": null,
+      "cost_status": "unknown",
+      "audio_ms": 0
+    }
+  ]
+}
