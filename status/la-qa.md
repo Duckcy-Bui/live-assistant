@@ -41,3 +41,5 @@
 - 2026-10-22T21:23:17+07:00 L-31 HOLD mọi API thật; QA khôngserver/GPU từ21:06:19. Chỉ offline/fake, hoàn thiện L30/plan32. Chờ lead cho phép API lại, gộpT4.19/T4.20, rồiGO GPU mới. Ledgerbaseline chưađốisoátshop sau phát hiệnGeminihủygiácao.
 
 - 2026-10-22T21:26:04+07:00 Xong chuẩn bị offline T4.12: plan32 def0e0f+5d0f1e0 được lead review/gộp mainb709dde, 19testliênquanPASS. Giữ L31HOLD; chưa chạy32lượt. Hai think chỉ quaPiper/mic, trượtlệnhghiFAIL khôngtext_in. QAkhôngserver/GPU/API; chờ phépAPI+lầnGOGPUmới.
+
+- 2026-10-22T21:27:30+07:00 Bắt đầu T5.7 trên main8420d9c: ASGI/HTTPfake tấn côngcontrol và commandruntime fakeports, không API/GPU. Chỉ sửatests, báo lỗiowner/lead; L31HOLDgiữnguyên.

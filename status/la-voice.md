@@ -58,3 +58,4 @@
 - 2026-10-22 21:21 KHẨN: huỷ Gemini TTS sau byte đầu bị shop tính 1.911–3.822đ/lần (đo cô lập, tổng thí nghiệm 5.799đ khớp số dư). Đã báo la-lead, nhờ la-qa hoãn chạy thật
 - 2026-10-22 21:22 T4.19 L-30 xong (084d86f). Chờ la-lead chọn cách xử lý phí huỷ Gemini
 - 2026-10-22 21:23 L-31: dừng mọi gọi API thật. Bỏ phần đọc nốt Gemini chưa commit theo quyết định la-lead. Bắt đầu T4.20
+- 2026-10-22 21:27 T4.20 xong (21a8dca): bỏ Gemini, Piper 2,5/4,0 s, chặn lúc khởi động; 285 test voice/app/brain + 133 tests/ pass offline (không mạng). Usage shop từ 18:40: 9.862đ
