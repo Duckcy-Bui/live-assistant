@@ -1,23 +1,23 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 20:48:31 +0700.
+Cập nhật: 2026-10-22 21:02:53 +0700.
 
 ## Đang làm
 
-- T4.15 đã review đạt/gộp main1adceb5; la-qa chạy lại16lượt bằng prompt mới.
-- Bắt đầu T5.3, TASKS đang doing. Chỉ viết docs/spec/observe-mode.md, không code/API/server.
-- Merge main trước khi làm; đang đọc PLAN GĐ3, decisions/contracts/frame/cost và fixtures.
-- Đặc tả gồm điều kiện xin reason=observe, việc đáng/không đáng nói, prompt Haiku bốn hồ sơ, trần lần/tiền/giờ và ngân sách tổng≤7000đ, nút tắt/quyền nhìn, nghiệm thu và ca mẫu.
-- Ngưỡng/chọn mặc định cần chủ dự án duyệt sẽ ghi riêng để la-lead gom, không tự hỏi chủ dự án.
+- T5.3 (`c341a16`) đã được la-lead review đạt và gộp; Q1–Q4 đang hỏi chủ dự án. Thông điệp bàn giao đã gửi qua Herdr, đọc lại đúng pane w1:pH thấy lead bắt đầu review và ô nhập trống.
+- Bắt đầu T5.5, TASKS đang doing: chỉ viết `docs/spec/memory.md`. Merge main trước khi làm.
+- Đang đọc PLAN GĐ3, VC-13/VC-14, contract history/ACK và yêu cầu nghiệm thu. Chưa tạo file nhớ trong data/, không code/API/server.
+- Nội dung cần chốt: bản tóm tắt cuối buổi, lưu/xem/xóa/giữ bao lâu, chữ gửi LLM khi tóm tắt/nhắc buổi trước, không ảnh/âm thanh, tách hồ sơ, trần tiền, test và câu cần chủ dự án duyệt.
 
 ## Bước tiếp theo
 
-- Đối chiếu contract hiện có, chọn ngưỡng đề xuất rõ điều kiện/thời gian và ca âm tính.
-- Viết spec, rà tính nhất quán/Markdown/link/phạm vi, commit và gửi hash la-lead.
+- Đề xuất chính sách bảo thủ, không gọi API sau Dừng phiên và không nhận chữ chưa phát là đã nghe.
+- Viết spec với phạm vi dữ liệu cụ thể, trạng thái chưa có/chưa lưu/đã xóa; ngưỡng mới ghi đề xuất chờ duyệt qua lead.
+- Kiểm tài liệu/link/các bất biến, commit và gửi hash la-lead.
 
 ## Lệnh kiểm tra
 
 ```bash
 git -C /home/duckcy/work/live-assistant/.worktrees/la-po diff --check
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po diff -- docs/spec/observe-mode.md
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po diff -- docs/spec/memory.md
 ```
