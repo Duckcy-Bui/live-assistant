@@ -55,3 +55,11 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Engine pump độc lập/drain, heavy=Haiku, header8s/idlebyte30s/drain90s/max4 cấu hình được. Caller cancel không đóng HTTP; provider đóng sau drain; usage0 fallback có basis. WARNING + notice không nội dung.
 - 127 brain +98 subtest đã PASS trước bổ sungschema/cap6/heartbeat. Broadcheck phát hiện5 integration QA cũ assert close ngay; đã báo la-qa. Đang chạy lại toànbrain+app fake sau sửa tương thích port và race fixture TTS. Không API/không sửa ledger thật.
 - T5.11 WIP4b550f6 ở la-brain-wip-t5.11; T5.15 WIPfa7eb0f ở la-brain-wip-t5.15, không stash. Tiếp theo commit T4.33 gửilead/QA, rồi T5.15.
+
+### 2026-10-22 22:50:17 +0700 — bàn giao T4.33
+- Commit `f2a1fec` sạch, không amend; lead/QA đã nhận. Bằng chứng/lệnh test: server/brain/T4.33-NOTES.md;137 test+103subtest PASS. Còn5 integration QA cũ phải cập nhật L36, không phải proof shop.
+- Bước tiếp: lấy WIP `fa7eb0f` của T5.15 vào la-brain rồi tích hợp CostTracker theo lượt/late drain/voice.cost; chốt shape đã gửi frontend22:30. T5.11 tiếp tục pause. HOLD API.
+
+### 2026-10-22 22:55:20 +0700 — T4.33 hash cuối
+- `7b2f550` nhánh `la-brain-t4.33-followup` parent `f2a1fec`, không lẫnWIPcost; lead/QA đãnhận. Reason idle_30s/drain_90s/pool_full; notice1/60s; SSEhỏng/message_stop vẫn đọcEOF. 133brain+104subtest,11QA,7appfake PASS.
+- Đã quay la-brain và merge followup trên WIPcost3be2c4c, tiếp T5.15. Lead chỉ merge nhánhfollowup cho tới khi costxong.

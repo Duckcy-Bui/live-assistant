@@ -1,33 +1,39 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:47:02 +0700.
+Cập nhật: 2026-10-22 22:54:55 +0700.
 
-## Hoàn tất, chờ review
+## T4.38 đã chuẩn bị xong — CHƯA GỘP MAIN
 
-- **T4.36 + cập nhật T4.32: 2e8322727e9878407b1834a12ac210bbe4083d9f**. Hai file docs/spec/t4.36-g2-04-review.md và docs/spec/g2-readiness.md. TASKS cả hai đã review; đã gửi la-lead qua Herdr và đọc lại thấy thông điệp trong hàng đợi, ô nhập trống.
-- Nguồn QA **f28a94e**, đã gộp main45257d0, kết quả t4.29-20261022-22.json SHA-256 **b414582939917cf9d9c6aa66b34e7c89cbab4f0d60fc88f000baec07deba04ee**. Đã đọc đúng blob và so với file, không sửa artifact QA.
-- Hai mươi ca thường **14/20 qua hai cột hẹp,32/40 ý**, so bộ20ca T4.24 **10/20,25/40 ý**. Hai think riêng **2/2,3/3 ý**; tổng22 là16/22,35/43, không thay mẫu20. Hai prelude không chấm. Không kết luận tăng do prompt vì âm/history/setup cùng đổi.
-- N01 STT đã đúng Import nhưng trả lời chưa nói rõ chưa chạy thử: giữ0/1, nêu thận trọng/tiêu chí để review. Nếu QA chấp nhận ý này như tương đương thì15/20 vẫn chưa đạt18/20. N02 đủ ý nhưng critical suy0; D02 chữ số giữ/đổi cả đơn vị30-2 nên0/2, nhãn critical cầnQA review như lần trước. G01 câu chính20k dù câu sau nhắc120k vẫn0/1 vì tự mâu thuẫn. R05/R09/R14/R16 đạt hẹp nhưng có ý thêm sai, không nhận là toàn bộ hướng dẫn đúng.
-- C05/G05 đã đúng A-B: prelude cùng phiên turn1, ca B turn2, context_prelude_turn=1; 22session khác nhau. G05 mô tả A không giữ120k nên không đủ ngữ cảnh chữ, không còn đổ lỗi runner chưa gửi A. Hỏi lại thận trọng vẫn0/3 theo bài.
-- Think lần mới nhận trigger2/2, trace mở Sonnet rồi hedgeHaiku5s; Haiku thắng2/2. Không giữ nhãn trượtSTTtrigger của tập cũ. Byte10.361/9.810ms, lượt đầu>10s; chưa phải latency loa thật.
-- 49seg ca chấm+5segprelude ACKplayed giả lập, không failed/unplayed/interrupted/answer rỗng. 8/22 câu đầu>12từ. Không có bằng chứng mất câu trong metadata, chưa chứng minh tai người nghe đủ.
-- G2-02 chưa đạt: D01Enter6918ms là1/20ca thường>6s. G2-03FAIL: shop6840,522đ/ledger456,371188đ lệch93,33%, vượtcaprun2000; chưa có hóa đơn từngrequest để quy toàn bộ choSonnet. G2-01 T4.29 513s/22phiên không thay mộtphiên10phút/30lượt; nguồn676s32lượt T4.12 chỉlịch sử.
-- Readiness24dòng/khoảng1trang, đầy đủ5tiêu chí và link T4.12/16/24/25/29/36; phân biệt dự báoT4.25+8,51 với phép đo mớiFAIL. WERgiọngthật/loa-micro/cửa sổ/con trỏ/10giới hạn vẫnchưa nghiệm thu.
-- Đề xuấtT4.35 thêm Brief/Canvas/AI Generation chỉ để đo giọngthật sau này; **không sửa manifest**, giữ4tên NestWidget. Không lấy WERcoral8,1% làm WERchủdựán.
+- Commit **23e4712cc52115464a4dc2733a0807986f7cfb4b**, nhánh **la-po**, worktree **/home/duckcy/work/live-assistant/.worktrees/la-po**. Đã chuyển TASKS sang review, đã báo la-lead qua Herdr; đọc lại thấy thông điệp trong hàng đợi và ô nhập trống. Chủ dự án/lead yêu cầu **giữ riêng v4, chưa gộp main trước khi đo**.
+- Bản nền **35af5ac**: đã lấy main chứa bản sửa T4.33 L-36. Không sửa config/server/runner. Phần riêng so main chỉ có system.md, code.md, nghien-cuu-nestwidget.md, viet-tai-lieu.md và docs/spec/t4.38-prompt-v4.md.
+- Phần chung buộc tên dòng đi cùng giá trị/đơn vị, kiểm chữ số và dòng kề, chỉ đọc dòng được hỏi; mô tả màn hình nêu số/nhãn/trạng thái chính cho lượt so sau. Giữ chưa dữ liệu là chưa biết, không suy0.
+- Code đọc đủ số test đạt/trượt rồi kết luận. NestWidget nói rõ chưa chạy thử nếu nguồn có; không chỉ nói chưa chắc, không suy chưa ai từ chưa dữ liệu. Viết tài liệu giữ cặp số–đơn vị–đối tượng và trước/sau, không đổi sang từ gần âm; tổng không là khoản cộng thêm.
+- Giữ 1–3 câu, câu đầu có ích <=12 từ có dấu kết thúc, không câu đệm/list/Markdown/backtick, không hứa tự thao tác, bảo vệ bí mật/ảnh hiện tại/tạm dừng/bối cảnh hồ sơ. Không nhét số tiền/số test fixture cố định vào prompt.
+- **Manifest và cả4 initial_prompt giữ nguyên**; NestWidget vẫn `NestWidget, Brand Context, Outfy, Shot.`. Chung.md không sửa, nhận v4 qua phần chung. Không áp dụng đề xuất thêm từ Whisper.
 
-## Các phần đã bàn giao trước đó
+## Kiểm offline và kích thước
 
-- T5.14 **e90122d**, bổ sung **d6b4647** đồng bộ rate_limit/retry_at_ms đã chốt. Đã báo frontend/lead quaHerdr; không còn điểm thiếu tín hiệu. Nhãn giờ căn theo ping, không hẹn cứng60phút/không tự bật.
-- T5.19 **3796b5c + 5f17259 + 852469d** đã được gộp. ui-copy/user-guide: L-34/L-35 bảng credit/đồng/ước tính/cộng dồn/CSV, hủy là phần trongLLM/TTS không cộng hai lần; phiên liên tục/ngân sách giữ phiên/giữ máy thức theo xác nhận. Ba noticeSTT theo d317755: recovering/recovered/unavailable; stt_error chỉlàreason, dropped chưa córeason thì dùng câu chung. Đã gửi frontend/lead. Bổ sungL-36 HOLD và tạmngừngSonnet theo T4.33đang sửa; không tự nhận tính năng mới đã chạy dài.
+- Đã gọi loader thật server.brain.profiles.load_profiles chỉ đọc tệp, so phép ghép L-08 (strip chung + hai xuống dòng + strip riêng), byte/ID/initial_prompt/SHA. Chạy lại sau khi lấy code main; đủ4 hồ sơ, manifest nguyên byte, worktree sạch, commit v4 chưa ở main.
+- Code **2062 byte**, NestWidget **2072**, Viết tài liệu **2119**, Chung **1885**; tất cả dưới **2400 byte UTF-8 cho prompt ghép**. SHA của cả4 nội dung ghép và lệnh tái kiểm ở docs/spec/t4.38-prompt-v4.md.
+- Đã kiểm chỉ5 file riêng, lý do cho6 nhóm lỗi, link/bảng/UTF-8/khoảng trắng/fence/git diff/show --check. Không chạy API/model/server/STT/TTS/GPU/thiết bị; chi phí PO0đ.
 
-## Đã kiểm và bước tiếp theo
+## Bước tiếp theo
 
-- Kiểm offline22hàng/20ID+2think/2prelude riêng, rubric/tổng/tậpcon, source/session/A-B, metadata/8câudài, số đoQA/tiền, SHA/blobGit, bảng/link/anchor/UTF-8/fence/khoảng trắng/git show --check đạt. Worktree sạch saucommit. Chỉdocs, khôngprofiles/manifest/key/token/API/server/STT/TTS/GPU/thiếtbị; chi phíPO0đ.
-- **L-36 HOLD mọiAPI, kể cả1request; chỉla-leadmở lại.** Không tự chạy bù hoặcđổi nguồnthử để làmđẹp kếtquả.
-- Chờla-lead/QA review N01/nhãncriticalD02 và cảbảng; chưa tuyênbốG2đạt. Chưa cóviệc code/runtime đượcgiaoPO.
+- La-lead review nội dung nhưng **CHƯA GỘP v4**. Khi la-lead mở API trở lại, lead/QA chạy máy chủ từ worktree la-po, xác nhận config trỏ đúng profiles ở đây, ghi commit/SHA prompt thực nạp. Giữ audio/ảnh/độ nén/history/model/cấu hình rõ để so v3/v4; có2 prelude L-33 và2 think tách riêng khi chấm20 ca thường.
+- **L-36 HOLD mọi API, kể cả1request thử.** Không tự chạy bù hoặc thử một lượt. Chưa có bằng chứng v4 đạt hơn v3 hoặc cải thiện độ trễ/tiền; byte ít hơn không đồng nghĩa token/chi phí thấp hơn.
+- T4.36+T4.32 commit2e83227 đã review/gộp a104d2c:14/20 qua hai cột hẹp,32/40ý; think2/2 riêng, G2-04 chưa đạt. T4.29 G2-02 còn1/20>D01 6918ms, G2-03 lệch93,33%FAIL; không có nghiệm thu chủ dự án.
 
 ```bash
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat 2e83227
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show 2e83227:docs/spec/t4.36-g2-04-review.md
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po status --short --branch
+cd /home/duckcy/work/live-assistant/.worktrees/la-po
+git show --check --stat 23e4712
+python3 - <<'PY2'
+from pathlib import Path
+from hashlib import sha256
+from server.brain.profiles import load_profiles
+for key, profile in load_profiles(Path('profiles')).profiles.items():
+    raw = profile.system_prompt.encode('utf-8')
+    assert len(raw) <= 2400
+    print(key, len(raw), sha256(raw).hexdigest())
+PY2
+git status --short --branch
 ```

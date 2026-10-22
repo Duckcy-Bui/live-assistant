@@ -43,3 +43,6 @@ Bước tiếp: lead review/gộp e124b93 và f0de83a; chờla-brain ràT5.15/us
 
 ## 2026-10-22T22:46:02+07:00 — giao việc mới sau gộp
 Leadđãgộpe124b93+f0de83avàomainf1c54f8/421PASS. QAmergemain7f05f79. T5.20chuẩnbịharness≥60phútbrain/TTSgiả0đ+Whisperthật,ngắtWS/restartserver/tabnền/bảngtiền;CHƯẠCHẠYchờT4.33/T5.15/T5.16/T5.17+GPUgrant. T4.33attackcầninterfaceowner:hedgeloser/barge/stop/final12/close,streamđọcđếnEOFtrừ30/90s,maxdrain4khôngchặnlượtmới/settleđúng. Chỉoffline/APIHOLD.
+
+## 2026-10-22T22:58:09+07:00 — T4.33 attack
+Đãtestdetachedf2a1fec11ca7PASS4FAIL(3reasonlog+noticeunlimited),báoownerfix7b2f550;detached7b11/11PASS. Scratchproject .scratch/qa-t433-f2a1fec vàqa-t433-7b2f550 doQA tạo. Main57ab43eđãgộp7b+frontendselector02d1157,QAmergexong. tests/integration/test_brain_drain.py mới;5testbudgetcũđãđổiEOF,scratch7b12PASS. FullQAđangràkỳvọngstop/observercũđểkhôngđòiđóngHTTPngay. T5.20harnessđangchuẩnbịFirefoxBiDi+coralquaAudioWorklet,tabnềnthật/WSdrop/restartserver/bảngtiền __laTien;chưaexecute,chờT5.15+GO GPU. L36APIHOLD.

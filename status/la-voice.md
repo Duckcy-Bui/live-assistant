@@ -81,3 +81,4 @@
 - 2026-10-22 22:34 bắt đầu T4.35: mở rộng từ điển Piper cho tên riêng NestWidget, đo lặp (offline)
 - 2026-10-22 22:39 T4.35 xong (fde809e): NestWidget WER không từ điển 32,0% / bảng hiện tại 29,6% / v2 32,0% (prompt thật, 5 lần); người nghe biết từ 26,5/20,7/24,6%. Giữ bảng + 4 từ mới
 - 2026-10-22 22:40 bắt đầu T4.37 (nghiên cứu): TTS tiếng Việt chạy trong máy trên GPU; venv riêng ngoài .venv chung
+- 2026-10-22 22:59 GO GPU T4.37 tới 23:19: đo VieNeu v3 Turbo rồi F5
