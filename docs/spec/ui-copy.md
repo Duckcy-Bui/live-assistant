@@ -159,12 +159,16 @@ L-17/L-18/L-19/L-21 đã được chủ dự án duyệt: không hiển thị Q1
 | Phiên đang dừng / trang đang ẩn | “Tự quan sát tạm ngừng vì phiên đã dừng.” / “Tự quan sát tạm ngừng khi trang không hiển thị.” |
 | Người dùng đang nói / trợ lý đang trả lời | “Tự quan sát đang chờ cuộc trò chuyện.” Không chen lời nhắc vào lượt đang chạy. |
 | `enabled=true`, `paused_reason="budget"` | **“Đã hết ngân sách tự quan sát trong giờ này.”** Gợi ý: “Đã tạm ngừng nhắc tự động. Bạn vẫn có thể hỏi nếu ngân sách chung còn đủ.” |
+| `enabled=true`, `paused_reason="rate_limit"` | **“Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động.”** Không coi đây là hết ngân sách chung hay dừng phiên. |
+| `retry_at_ms` hợp lệ, đã căn giờ bằng ping | **“Có thể kiểm tra lại sau {giờ địa phương}.”** Chỉ hiện mốc máy chủ gửi, không tự hẹn thêm 60 phút. |
 | Đổi hồ sơ / phiên mới / nối lại, máy chủ xác nhận `enabled=false` | “Tự quan sát đang tắt.” Không tự bật lại theo trạng thái của buổi trước. |
 | Chưa hiểu `paused_reason` mới | “Tự quan sát đang tạm ngừng.” Giữ nguyên trạng thái được máy chủ xác nhận, không coi là sẵn sàng. |
 
 **Trần giờ:** “giờ này” là 60 phút trượt, không hứa mở lại đúng đầu giờ. Bật/tắt hoặc đổi hồ sơ không đặt lại tiền/số lần. Chỉ hết quỹ quan sát không đồng nghĩa nghe/nhìn hay cả cuộc trò chuyện đã dừng. Khi đang tắt, nhãn chính vẫn là tắt; nếu đồng thời hết quỹ có thể hiện lời giải thích riêng. Khi máy chủ trả `paused_reason=null` cũng phải kiểm điều kiện trang trước khi báo sẵn sàng.
 
-**Chạm trần số lần:** câu chữ chuẩn bị là “Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động.” Tuy nhiên mục 4.14 **chưa có mã riêng** cho trần số lần xem/nói/khung; chỉ có `null` và `budget`. Không đặt thêm giá trị `paused_reason`, không suy chạm trần từ im lặng, không dùng `budget` thay cho trần số lần. Cần brain/frontend chốt tín hiệu trước khi hiện thông báo này. Không tự gắn giờ đếm ngược khi máy chủ chưa cung cấp.
+**Thứ tự trạng thái chính:** cổng không khả dụng → ẩn; `enabled=false` → tắt. Khi đã bật: phiên dừng → tạm dừng nghe → tạm dừng nhìn → nguồn không hợp lệ → trang ẩn → lý do chặn `budget`/`rate_limit`/lý do chưa biết → đang trò chuyện → đủ điều kiện. “Đang cập nhật” là thông báo thao tác riêng, không tự đổi nhãn bật/tắt đã xác nhận. Lý do ngân sách/giới hạn vẫn có thể hiện ở dòng phụ nếu đang tạm dừng nguồn.
+
+**Tín hiệu trần giờ đã chốt trong 4.14:** `paused_reason` gồm `null`, `budget`, `rate_limit`; không suy từ im lặng và không dùng hết tiền thay chạm trần số lần. `retry_at_ms` là mốc giờ máy chủ; trang căn theo offset ping rồi hiển thị giờ địa phương. `null`, thiếu mốc hoặc chưa căn được giờ thì bỏ dòng hẹn, chỉ giữ lý do tạm ngừng. Qua mốc đó chưa bảo đảm sẽ lên tiếng: vẫn chờ trạng thái máy chủ và đủ điều kiện quan sát/ngân sách. Không tự bật lại tính năng đang tắt.
 
 ## 9. Nhớ qua các buổi (T5.14)
 
