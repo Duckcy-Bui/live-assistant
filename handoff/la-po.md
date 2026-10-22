@@ -1,18 +1,30 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 23:04:40 +0700.
+Cập nhật: 2026-10-22 23:12:34 +0700.
 
-## Đang làm T5.22
+## Đang làm T5.23 và câu chữ con trỏ
 
-- Viết docs/spec/g2-go-no-go.md khoảng một trang: cổng mời cho G2-01..05, phần đo trong buổi, thiếu gì thì hoãn; cổng mới ghi đề xuất cho lead chốt, không sửa acceptance. Thứ tự ngày mai: chủ dự án xem log shop → lead xác nhận nguyên nhân L-36/mở API → một lần chạy sạch G2-03 → đo v4+JPEG0,9 → kiểm đủ rồi mời.
-- Chỉ docs, không API/server; commit mới phải cherry-pick riêng, không merge nhánh có prompt v4. Suspend adcc1a4 đã cherry-pick thành87aaec9.
+- Theo L-37: ui-copy/user-guide chuyển giọng chính VieNeu chạy trong máy; bảng25 giọng từ la-voice commit18f2bf1. Ngọc Huyền là ID dự án; Hải Đăng là mặc định gói, Minh Quân chỉ bí danh. Chờ đọc bảng để sao đúng ID/nam-nữ/vùng. Config: [[tts.chain]] engine=vieneu_local, voice=ID, có khi T4.40 gộp.
+- Cần nói rõ riêng tư: VieNeu đọc trong máy; hedge/fallback shop mở thì chữ đọc vẫn ra ngoài, dù VieNeu thắng sau đó. Không hứa toàn phiên không tốn API vì LLM vẫn dùng shop. L-36 HOLD mọi API giữ nguyên.
+- Frontend xin duyệt T5.21 kiểm con trỏ ở ce2f456 và nhãn TTS chưa rõ2654680; kiểm nguồn trước khi chốt mức chắc chắn của câu “Đã thấy”. Không thực thi portal/model/API.
+- Chỉ docs, commit mới phải cherry-pick riêng; v4 23e4712 và JPEG0,9 vẫn ngoài main. T5.22 đã cherry-pick1bcffe0, lead chấp nhận cổng coral18/20.
+
+## T5.22 xong — CHERRY-PICK DOCS RIÊNG
+
+- **4fdec95ed1eab35ee6cb82dd4a39cc9cc340211c**, chỉ `docs/spec/g2-go-no-go.md`, 21 dòng/khoảng một trang. TASKS đã review; đang báo la-lead.
+- Bảng G2-01..05: tự test tối thiểu, phần chỉ đo với chủ dự án và thiếu gì thì hoãn. Các cổng mời mới là **đề xuất để lead chốt**, không đổi acceptance.
+- Đề xuất G2-04 coral **>=18/20 hướng dẫn đúng đầy đủ, 0 bịa chi tiết quan trọng,10/10 giới hạn**. Điểm14/20 qua hai cột hẹp không đủ. WER giọng thật và loa/micro/cửa sổ/con trỏ vẫn đo trong buổi; không đòi có trước hoặc tự ghi đạt.
+- G2-03 cần ít nhất1 lần chạy sạch, shopdelta>0, sai lệch<=10%, gồm LLM/TTS/hủy/dự phòng, usage trước/sau và từngca, không phí tăng bất thường chưa giải thích. Dự báo offline không thay phép đo. Đối soát tiếp khi đo bản cuối.
+- Thứ tự: chủ dự án xem log22:20–22:31 → lead xác nhận nguyên nhânL36/bản sửa/ngân sách vàGO →1lần sạchG2-03 → đo v4+JPEG0,9 và hoàn tất tự test → đủ mọi cổng mới mời. Lệch tiền/thiếu bằng chứng thì hoãn, không API khi HOLD.
+- Kiểm5hàng/4cột, link/anchor/UTF-8/khoảng trắng/5bước/ngưỡng/git show --check đạt; chỉ1docs mới, nhánh sạch. Không API/server/thiết bị/cấu hình,0đ.
+- **Lead chỉ cherry-pick4fdec95; KHÔNG merge cả la-po**, nhánh vẫn chứa promptv4 23e4712 chưa được gộp. Prompt/manifest giữ nguyên.
 
 ## Câu chữ suspend đã duyệt — CHERRY-PICK DOCS RIÊNG
 
 - **adcc1a465d3a91c4c948b7af0cbfe504e69e28c6**, chỉ `docs/spec/ui-copy.md`, mục 11. Duyệt nguyên văn: “Ngăn máy tự ngủ do không dùng; màn hình vẫn có thể tự khóa. Bấm Dừng phiên để bỏ chặn.”
 - Hai hàng riêng cho `suspend` và `idle+suspend`; chỉ hiển thị giữ máy thức khi phiên bật và `keep_awake.active=true`, đúng mode từ máy chủ. Không thay chủ dự án chọn phương án chặn khóa hoặc tự đổi cấu hình.
 - Đối chiếu source frontend02d1157/contract4.16, bảng/UTF-8/khoảng trắng/git show --check đạt. Chỉ ui-copy thay đổi; prompt v4 nguyên byte so23e4712, v4 chưa ởmain, worktree sạch. Không API/server/thiết bị/cấu hình,0đ.
-- **Lead chỉ cherry-pick adcc1a4; KHÔNG merge cả la-po**, vì cha commit chứa v4 chưa được phép gộp. Đã báo frontend và lead qua Herdr; frontend trả lời xác nhận cả hai mode khớp code 02d1157, không cần sửa code. TASKS/status đã ghi.
+- **adcc1a4 đã được lead cherry-pick riêng thành87aaec9**, giữ v4 chưa gộp; không merge cả la-po. Đã báo frontend và lead qua Herdr; frontend trả lời xác nhận cả hai mode khớp code 02d1157, không cần sửa code. TASKS/status đã ghi.
 
 ## T4.38 đã chuẩn bị xong — CHƯA GỘP MAIN
 

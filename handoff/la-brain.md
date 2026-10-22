@@ -63,3 +63,13 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-22 22:55:20 +0700 — T4.33 hash cuối
 - `7b2f550` nhánh `la-brain-t4.33-followup` parent `f2a1fec`, không lẫnWIPcost; lead/QA đãnhận. Reason idle_30s/drain_90s/pool_full; notice1/60s; SSEhỏng/message_stop vẫn đọcEOF. 133brain+104subtest,11QA,7appfake PASS.
 - Đã quay la-brain và merge followup trên WIPcost3be2c4c, tiếp T5.15. Lead chỉ merge nhánhfollowup cho tới khi costxong.
+
+### 2026-10-22 23:11:42 +0700 — bàn giao T5.15
+- Hash đầy đủ: `d283102ff708e7ce34fd8793482ae76319ee7ae8`, nhánh `la-brain` sạch, đã merge main `9a3b0e0` (merge `3621bf5`). Không chứa WIP memory. Lead/QA/frontend đã nhận hash cụ thể. Gộp toàn hash này; không chỉ cherry-pick 7d4dc89 vì tracker/ledger có ở commit trước 3be2c4c.
+- `cost.last` theo turn, model thật/hedge/tokens, LLM/TTS theo engine, tiền draft bị bỏ là phần con, tổng VND/credit và estimated/unknown. TTS và drain muộn cập nhật lượt cũ; rows khi resume. session qua nửa đêm, hour_rate cửa sổ 3600s toàn ledger. Không ghi nội dung vào ledger.
+- Contract docs/contracts/brain.md mục9; NOTES server/brain/T5.15-NOTES.md. Test: .venv chung chạy pytest server/brain tests/integration server/app/tests/test_brain_that.py::test_brain_that_voice_gia_go_chu server/app/tests/test_observe.py, TMPDIR/--basetemp trong server/brain. 181 test+104subtest PASS; sau bổ sung ca VoiceBridge thật và observe mapping, focused30 test+15subtest PASS. Không API/GPU/key/ledger thật.
+- Hai test observe theo lead22:59 dùng ManualTimers cho deadline engine (frame/cooldown vốn FakeClock), callback đổi ảnh đặt trước tạo task; test hedge đợi Event đủ2HTTP thay sleep70ms.
+- Phụ thuộc frontend `2654680` đồng bộ UI/contract, `f3940e2` cho riêng voice.cost đi qua AppSession sau Stop; nếu chưa gộp, ledger vẫn có tiền nhưng event engine/upsert TTS muộn có thể bị bỏ. Lead đã được nhắc gộp cả hai.
+- T4.33 `f2a1fec` + `7b2f550` đã main; HOLD L-36 vẫn hiệu lực. Không chạy thử API dù một request.
+- T5.11 vẫn PAUSED theo lead22:22: nhánh `la-brain-wip-t5.11`, commit `4b550f6`, chưa review/test memory mới. Không stash. Nhánh `la-brain-wip-t5.15`/fa7eb0f chỉ checkpoint cũ, bản hoàn chỉnh ở d283102.
+- Bước tiếp: chờ review/QA T5.15, xử lý lỗi offline nếu có; chỉ trở lại T5.11 khi được điều phối lại.

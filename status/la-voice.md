@@ -83,3 +83,5 @@
 - 2026-10-22 22:40 bắt đầu T4.37 (nghiên cứu): TTS tiếng Việt chạy trong máy trên GPU; venv riêng ngoài .venv chung
 - 2026-10-22 22:59 GO GPU T4.37 tới 23:19: đo VieNeu v3 Turbo rồi F5
 - 2026-10-22 23:07 T4.37 xong (c6acc4c): VieNeu v3 Turbo byte đầu 0,11 s, RTF 0,61, WER 1,6/2,1/4,0%, VRAM chung 3.861 MiB; F5 OOM; GPU đã trống
+- 2026-10-22 23:08 bắt đầu T4.40 (L-37): dọn F5 trước, rồi engine vieneu_local
+- 2026-10-22 23:09 đã dọn F5: ~/.cache/la-voice-ttsr 20 GB → 7,5 GB, đĩa trống 32 → 44 GB
