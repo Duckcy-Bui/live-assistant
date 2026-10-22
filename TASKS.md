@@ -54,7 +54,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T4.11 | L-27/L-28 phía brain: schema cho `speculative_cap_vnd` ≤40, `config/config.toml` = 40, `config/SCHEMA.md`; "nghĩ kĩ" = "nghĩ kỹ" (NFC, bỏ dấu câu đầu câu) | la-brain | Test config/session pass | todo |
 | T4.12 | Nhận `bench/live_selftest.py` (la-lead viết). Cập nhật PRE-08 và `test_brain_budget` theo L-27. Sau khi gộp T4.10/T4.11: chạy lại ≥16 lượt, báo p50/p90 từng chế độ, số lần mất câu/chuyển dự phòng, tiền | la-qa | `bench/results/…` + báo cáo | todo |
 | T4.13 | `bin/live-assistant`: Ctrl+C/TERM phải thoát mã 0 (hiện 143 vì `set -e` + `wait` trong trap). Đổi tên field giả `first_audio_sent_ms` trong `server/app/fakes.py` theo L-14 | la-frontend | Chạy thử Ctrl+C ra mã 0; test app pass | todo |
-| T4.14 | Cập nhật `docs/spec/g2-quickstart.md` và kịch bản buổi G2 theo bản hiện tại: chạy bằng `bin/live-assistant`, cửa sổ chờ 5 s, gửi ngay bằng "xong"/"hết"/Enter/Space, "nghĩ kỹ", cách đo L-21, giới hạn đã biết (TTS dự phòng, STT) | la-po | 2 file đã cập nhật, la-lead review | todo |
+| T4.14 | Cập nhật `docs/spec/g2-quickstart.md` và kịch bản buổi G2 theo bản hiện tại: chạy bằng `bin/live-assistant`, cửa sổ chờ 5 s, gửi ngay bằng "xong"/"hết"/Enter/Space, "nghĩ kỹ", cách đo L-21, giới hạn đã biết (TTS dự phòng, STT) | la-po | 2 file đã cập nhật, la-lead review | doing |
 
 ## GĐ4 chuẩn bị và kịch bản GĐ3
 | ID | Việc | Người làm | Xong khi | Trạng thái |

@@ -16,3 +16,4 @@
 2026-10-22T19:48:33+07:00 la-lead: cherry-pick watchdog 81b4800 → main ec3367e (giảm báo treo nhầm), không gộp nhánh la-qa (L-23)
 2026-10-22T20:08:23+07:00 la-lead T4.6: .venv chung tạo xong (2,7 GB); main 200/202 test pass; lỗi tích hợp: voice test first_audio_sent_ms, brain app_adapter thiếu, Whisper gọi HF lúc khởi động; fake mode chạy được 127.0.0.1:8770
 2026-10-22T20:33:29+07:00 la-lead cron: 6 agent working. Gộp frontend T4.8 (fef5c1a), brain app_adapter+1280px (126706c), po T4.9 (5068ac0), voice (e524d8f, 01ab08f), qa T4.4 (64e996d); main 223 test server pass (+jiwer 4.0.0 vào .venv). Bản thật chạy từ main 20:18 (/ready ok); tự test 9 lượt (327đ) ra B1 mất câu đầu, B2 TTS timeout, B3 nghĩ kĩ → L-27/L-28, giao T4.10–T4.14. Server đã tắt 20:29 để trả GPU.
+2026-10-22T20:34:52+07:00 la-lead cron: 5 agent la-* working, đã nhận T4.10/T4.13/T4.14 lúc 20:34 (la-brain T4.11, la-qa T4.12 chưa ghi status mới). Không ai hết quota/treo. Server thử đã tắt, GPU trống.
