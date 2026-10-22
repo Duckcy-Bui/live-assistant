@@ -1,5 +1,6 @@
 import asyncio
 import re
+from pathlib import Path
 import unicodedata
 from types import SimpleNamespace
 
@@ -151,19 +152,18 @@ def test_missing_model_gives_clear_error_without_network(tmp_path, monkeypatch):
         S.get_model(cfg)
 
 
-@pytest.mark.gpu
-def test_load_real_model_offline():
-    """Tiến trình mới, chặn mọi kết nối socket: model trong models/ vẫn nạp được."""
-    import subprocess
-    import sys
-    if not has_gpu():
-        pytest.skip('không có GPU')
-    code = ("import socket\n"
-            "def no(*a, **k): raise SystemExit('KẾT NỐI MẠNG: ' + repr(a))\n"
-            "socket.socket.connect = no\n"
-            "from server.voice.stt import get_model\n"
-            "from server.voice.config import SttConfig\n"
-            "get_model(SttConfig())\nprint('OK')\n")
-    from conftest import ROOT
-    r = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True, timeout=120)
-    assert r.returncode == 0 and 'OK' in r.stdout, r.stderr[-500:]
+def test_resolve_installed_model_offline(monkeypatch):
+    """Bước làm lộ GET huggingface.co là download_model(); với local_files_only nó phải tìm thấy model trong models/
+    mà không mở socket nào. Không cần GPU (không nạp model lên card)."""
+    import socket
+    from faster_whisper.utils import download_model
+    cfg = SttConfig()
+    if not (cfg.models_path() / 'models--mobiuslabsgmbh--faster-whisper-large-v3-turbo').exists():
+        pytest.skip('máy này chưa có model trong models/')
+
+    def no_net(*a, **k):
+        raise AssertionError(f'kết nối mạng khi nạp model: {a!r}')
+    monkeypatch.setattr(socket.socket, 'connect', no_net)
+    monkeypatch.setattr(socket, 'create_connection', no_net)
+    path = download_model(cfg.model, cache_dir=str(cfg.models_path()), local_files_only=True)
+    assert (Path(path) / 'model.bin').exists()

@@ -201,3 +201,24 @@ Kết quả thô: `docs/spike/voice-bench/*.json`.
   - `degraded`: vẫn chạy được, nhưng hoặc Piper lỗi (mất tầng dự phòng cuối), hoặc VRAM còn < 500 MiB.
   - `error`: Whisper hoặc Silero lỗi, hoặc không thấy GPU.
 - Tầng /ws dùng `ready` để hiện "sẵn sàng" trên trang.
+
+## 7. Chạy lâu 30 phút: không thấy rò rỉ (GĐ2)
+`server/voice/spike/soak.py`, chạy ngày 22/10/2026 từ 19:46 đến 20:16.
+- Cấu hình: VAD Silero thật, Whisper large-v3-turbo thật trên GPU, TTS giả, brain giả, trang giả (ack `tts_state`). Cửa sổ chốt 700 ms để có nhiều lượt. Cứ 20 lượt thì cho Piper đọc 1 câu.
+- Audio vào là file mẫu TTS (Gemini Kore + bộ g2 coral), không phải giọng người. Chi phí 0đ.
+- Số thô ở `docs/spike/voice-bench/soak-30m.json`, mẫu mỗi 30 s.
+
+| Chỉ số | Kết quả |
+|---|---|
+| Số lượt | 3.189 lượt (10 lượt bị luật chặn loại); 159 lần Piper |
+| **VRAM của process** | **2.180 MiB cố định suốt 30 phút** (cả 61 mẫu đều bằng nhau) |
+| STT (cả lượt) | p50 499 ms, p95 560 ms, max 1.090 ms. p50 theo từng khoảng 30 s nằm trong 486–531 ms, không tăng dần |
+| Task asyncio còn sống | 1 (chỉ task chính) suốt 30 phút; `session._tasks` = 0 |
+| Stream giữ lại | Tối đa 8 (giới hạn có chủ đích, để nhận ack muộn) |
+| RAM (RSS) | 926 → 998–1.007 MiB ở phút 3–15, sau đó **giảm** còn 336–341 MiB đến hết |
+
+- RSS giảm không phải do dọn bộ nhớ. Lúc đó máy đang thiếu RAM: `free -m` cho thấy swap dùng 5,9/8 GB, do các agent và ứng dụng khác chạy cùng. Kernel đã đẩy phần trang ít dùng của tiến trình (thư viện, model CPU) ra swap.
+- Từ phút 3 đến phút 15, lúc chưa bị đẩy ra swap, RSS đi ngang ở 998–1.007 MiB, chênh không quá 10 MiB. Không thấy RAM tăng theo số lượt.
+- **Kết luận:** không thấy rò rỉ VRAM, task hay stream. RAM đi ngang trong phần đo được không bị ảnh hưởng bởi swap.
+- **Lưu ý cho GĐ4:** máy có 23,7 GB RAM, nhưng swap đã dùng 5,9 GB khi cả team đang chạy. Khi chạy thật chỉ có ứng dụng này nên sẽ nhẹ hơn. Nếu sau này thấy lượt đầu chậm sau lúc rảnh lâu, nghi trước tiên là bị đẩy ra swap.
+- **VRAM khi chạy chung:** trong lúc đo có thêm một tiến trình khác giữ một bản Whisper nữa (2.180 MiB, `.venv` ở gốc repo, chỗ la-lead ráp T4.6). Hai bản cộng lại vẫn còn ~1,7 GB trống trên card 6 GB. Thêm bản thứ ba thì CUDA báo OOM (đã gặp ở test). Khi chạy thật chỉ nên có một tiến trình giữ Whisper.
