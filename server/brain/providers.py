@@ -158,7 +158,8 @@ def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45, **k
             yield from parse_stream(response, protocol, start)
     except urllib.error.HTTPError as e:
         code = e.code
+        unavailable = b"no available channel" in e.read(65536).lower()
         e.close()
-        raise ProviderError(f"HTTP {code}") from None
+        raise ProviderError(f"HTTP {code}" + (" model_unavailable" if unavailable else "")) from None
     except (urllib.error.URLError, socket.timeout, OSError, UnicodeError):
         raise ProviderError("Kết nối stream thất bại") from None

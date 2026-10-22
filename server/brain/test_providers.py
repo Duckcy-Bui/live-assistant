@@ -71,7 +71,7 @@ class ProviderTests(unittest.TestCase):
         rate["cacheWrite"] = None
         self.assertIsNone(estimate(Usage(1, 1, 0, 1), rate))
 
-    def test_http_error_body_is_not_read_or_logged(self):
+    def test_http_error_body_is_not_logged(self):
         import urllib.error
         response = io.BytesIO(b"secret body")
         err = urllib.error.HTTPError("https://api.shopaikey.com", 401, "sensitive", {}, response)
