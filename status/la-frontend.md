@@ -47,3 +47,4 @@
 - 2026-10-22 23:01:29 +0700 — T4.39 tách sang nhánh la-frontend-t4.39 (0a4d2ac); la-frontend về 02d1157. T5.12: v2 đã trong main (df21556+24b1635), contract nhớ không đổi từ đó; smoke phủ bật/tóm tắt/lưu/sửa/nhắc/xoá (79/79), pytest phủ cờ tắt. Chờ brain thật T5.11.
 - 2026-10-22 23:02:05 +0700 — la-po duyệt câu gợi ý suspend (ui-copy mục 11, adcc1a4); code 02d1157 khớp nguyên văn cả hai mode, không cần sửa.
 - 2026-10-22 23:12:00 +0700 — 2654680 (websocket 4.8/4.9 theo T5.15; credit = đồng/credit_to_vnd), f3940e2 (voice.cost muộn sau Dừng phiên vẫn tới brain), ce2f456 T5.21 xong (ghi chép con trỏ Wayland, nút Kiểm con trỏ, danh sách G2-05 ở docs/spike/g2-05.md). unit 32/32, smoke-firefox 12/12, smoke-ws 81/81. Chờ la-po chốt câu chữ kiểm con trỏ.
+- 2026-10-22 23:13:37 +0700 — bắt đầu T5.24 (trang cài đặt GĐ4).

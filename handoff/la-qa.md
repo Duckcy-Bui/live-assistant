@@ -49,3 +49,6 @@ Leadđãgộpe124b93+f0de83avàomainf1c54f8/421PASS. QAmergemain7f05f79. T5.20ch
 
 ## 2026-10-22T23:03:17+07:00 — hash1403ec9
 14drainattack+5budgetcũEOF+stop/observeQAtheodrain;toàn435PASS7.51s trênmain57ab43e. Đãgửileadreview. 2scratchđãgitworktreemovevàoworktreeQA/.scratch,pytestnorecursedirs.scratchđãcommit(ngăndouble--allow-live-api). T5.20codeharnessvẫnđangviết,chưaexecute. Frontendchốtselectors#bt-bangtr[data-session][data-turn],window.__laTien,ff.taoTab/kichHoat/lenh;tabnềnthậtBiDi,WSdropcóthểwrapper.close hoặcSTOP20s/CONTđúngPIDserverQA. L36HOLD/API0/GPU0.
+
+## 2026-10-22T23:15:50+07:00 — T5.20 chuẩn bị
+Đã fast-forward main a4a58e0 (T5.15 d283102 đã gộp, frontend cost shape có). Harness mới bench/soak_{core,g2}.mjs và soak_server.py đang kiểm offline, chưa execute. Phiên đo 60 phút tính từ trang sẵn sàng, WAV coral đi qua AudioWorklet/WS/VAD/Whisper thật; brain/TTS fake cố định, 0 shop GET. Fault WS 10 phút, nền 20 phút, restart 30 phút, foreground 40 phút. Chờ GO GPU mới. Bước tiếp thêm test hàm thuần, plan và hash để lead review.
