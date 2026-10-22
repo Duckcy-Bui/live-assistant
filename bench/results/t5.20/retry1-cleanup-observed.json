@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-10-23T00:22:12+07:00",
+  "gpu_compute_processes_raw": "",
+  "port8770_listening": false,
+  "old_server_proc_exists": false,
+  "old_worker_proc_exists": false,
+  "owned_firefox_profile_exists": false
+}

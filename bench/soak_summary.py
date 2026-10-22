@@ -45,6 +45,8 @@ def summarize(report):
         'tts_errors': sum(m['tts']['errors'] for m in by_generation.values()),
         'violations': report.get('violations', []),
         'money_rows': len(page.get('money', {}).get('dongs', [])),
+        'money_audit_source': 'final_page' if report.get('final_page') else 'last_sample',
+        'last_sample_elapsed_s': latest.get('elapsed_s'),
         'final_money_audit': report.get('final_money_audit', latest.get('moneyAudit')),
         'audio_summary': report.get('audio_summary'),
         'server_resources': [{'generation': g,

@@ -1,0 +1,120 @@
+{
+  "status": "FAILED",
+  "server_revision": "21ce514",
+  "harness_revision": "6412645bd2f975acb2ef39c8472d99c98d20513b",
+  "error": "GPU chưa trống khi restart",
+  "timer_elapsed_s": 1811.108498469,
+  "samples": 179,
+  "injected": 40,
+  "completed_turns": 36,
+  "background_done": 12,
+  "welcomes": [
+    {
+      "at_ms": 1792687779152,
+      "session_id": "s_1992744f2a4d423c",
+      "resumed": false
+    },
+    {
+      "at_ms": 1792688379920,
+      "session_id": "s_1992744f2a4d423c",
+      "resumed": true
+    }
+  ],
+  "actions": [
+    {
+      "at_s": 600,
+      "type": "ws_close",
+      "code": 4008,
+      "expect": "resumed-same-session",
+      "actual_elapsed_s": 600.083434565,
+      "before_visibility": "visible",
+      "after_visibility": "visible",
+      "before_session": "s_1992744f2a4d423c",
+      "after_session": "s_1992744f2a4d423c"
+    },
+    {
+      "at_s": 1200,
+      "type": "background",
+      "expect": "visibility-hidden",
+      "actual_elapsed_s": 1200.3780162560001,
+      "before_visibility": "visible",
+      "after_visibility": "hidden",
+      "before_session": "s_1992744f2a4d423c",
+      "after_session": "s_1992744f2a4d423c"
+    }
+  ],
+  "server_generations": 1,
+  "worker_observed_pids": [
+    930422
+  ],
+  "resources_verdict": "REVIEW_REQUIRED",
+  "worker_unexpected_restarts": 0,
+  "guard_calls": 0,
+  "text_sent_notices_simulated": 0,
+  "segments_with_audio_by_engine": {
+    "vieneu_local": 119
+  },
+  "tts_errors": 0,
+  "violations": [],
+  "money_rows": 36,
+  "money_audit_source": "last_sample",
+  "last_sample_elapsed_s": 1794.157439181,
+  "final_money_audit": {
+    "expected": 36,
+    "missing_dom": [],
+    "duplicate_hook": [],
+    "missing_hook": [],
+    "duplicate_dom": [],
+    "still_waiting_money": [],
+    "nonzero_fake_cost": [],
+    "missing_fake_cost": [],
+    "unfinished_rows": []
+  },
+  "audio_summary": null,
+  "server_resources": [
+    {
+      "generation": 1,
+      "rss_mib": {
+        "state": "MEASURED",
+        "n": 120,
+        "first": 2459.16015625,
+        "last": 2465.14453125,
+        "min": 2459.16015625,
+        "max": 2465.14453125,
+        "delta": 5.984375
+      },
+      "vram_mib": {
+        "state": "MEASURED",
+        "n": 120,
+        "first": 3692,
+        "last": 3692,
+        "min": 3692,
+        "max": 3692,
+        "delta": 0
+      }
+    }
+  ],
+  "browser_rss_mib": {
+    "state": "MEASURED",
+    "n": 119,
+    "first": 1378.78125,
+    "last": 1476.40234375,
+    "min": 1367.35546875,
+    "max": 1495.15625,
+    "delta": 97.62109375
+  },
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "cleanup": {
+    "port_free_after": true,
+    "gpu_after": [
+      {
+        "pid": 930422,
+        "mib": 1512
+      }
+    ],
+    "firefox_profile_removed": true,
+    "cleanup_error": null,
+    "browser_cleanup_error": null
+  }
+}
