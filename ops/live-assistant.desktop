@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Live Assistant
+Comment=Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ
+Exec=/home/duckcy/work/live-assistant/bin/live-assistant --open
+Icon=audio-input-microphone
+Terminal=false
+Categories=Utility;
+Keywords=assistant;voice;trợ lý;giọng nói;
+StartupNotify=false
