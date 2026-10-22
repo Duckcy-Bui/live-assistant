@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 04:04
+Cập nhật: 2026-10-23 06:08
 
-## Đang làm: chờ việc (T4.70 xong)
-Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối fec03dc.
+## Đang làm: chờ việc (T4.86, review T4.85 + sửa voice 8c533b1 xong)
+Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối 8c533b1.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
 - T5.25 (d836aad): test ghim STT_NOTICES theo ui-copy 12.
@@ -11,6 +11,8 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối fec03dc.
 - T4.43 (45512d3): tắt worker chắc chắn (handler SIGTERM/SIGHUP, PDEATHSIG, PID file, dọn worker cũ). Contract mục 16. Đo lại: `.venv/bin/python -m server.voice.spike.worker_shutdown_bench` (cần GPU trống).
 - T4.59 (f51bfe7): textnorm theo câu trả lời thật A+B, báo cáo `docs/spike/textnorm-t4.59.md`; test_textnorm 61 ca. Chờ la-lead xác nhận đổi cắt câu đầu (không cắt giữa cụm từ, ≤2×trần). Tiếp theo: review chéo T4.51 khi la-brain gửi hash.
 - T4.70 (825509e): wer_session sửa 5 lệch theo g2-owner-session; ghi chú `docs/spike/wer-g2-t4.70.md`. Đã chạy thật 04:03 (fec03dc): fixture VieNeu WER 2,4%.
+- T4.86 (làm thay la-brain): nhánh `la-cand-haiku55` hash 8b428d0 (rebase lên a3d956b, chưa gộp). Máy CHƯA có ~/.config/shopaikey/live-assistant-brain.key.
+- Review T4.85/L-47 (a6ec83d): brain ĐẠT; sửa voice 8c533b1 (tầng bị từ chối ngân sách sang tầng sau). App test `test_voice_that.py::test_voice_session_that_qua_ws` chập chờn khi chạy cả bộ, có sẵn trên main.
 - L-43 (01:58): API chỉ chạy khi la-lead cấp GO, mỗi lúc một lần, bằng key riêng ~/.config/shopaikey/live-assistant.key; không dùng key cũ. GPU/8770 cũng phải có GO.
 - Lệnh test: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
 

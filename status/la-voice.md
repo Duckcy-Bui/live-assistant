@@ -122,3 +122,5 @@
 - 2026-10-23 05:59 T4.86 xong (2adac90 trên la-cand-haiku55, làm thay cho la-brain); brain+app 353 pass. Đã báo la-lead. Bắt đầu review T4.85 (a6ec83d)
 - 2026-10-23 06:00 review T4.85 (a6ec83d): brain ĐẠT; tìm lỗi voice (race.stop khi tầng shop bị từ chối ngân sách → Piper không được thử, báo budget sai); đang sửa
 - 2026-10-23 06:08 sửa voice cho L-47 (8c533b1): tầng bị từ chối ngân sách sang tầng sau; voice 263 pass; app 96 + 1 chập chờn có sẵn trên main (test_voice_session_that_qua_ws). Đã báo la-lead, la-brain
+- 2026-10-23 06:10 T4.86: rebase la-cand-haiku55 lên main mới (làm thay cho la-brain)
+- 2026-10-23 06:13 T4.86: rebase la-cand-haiku55 lên a3d956b, hash 8b428d0; brain+app 362, voice 263 pass; đã báo la-lead

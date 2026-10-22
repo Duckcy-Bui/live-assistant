@@ -257,3 +257,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Reviewer tìm lỗi server/voice/speaker.py::_attempt: shop bị budget_denied đặt race.stop và seg.error=budget dù VieNeu0đ còn chạy; VieNeu chậm vẫn có audio nhưng báo lỗi sai; VieNeu chết thì Piper0đ không được thử, không có câu phát. Shop không bị gọi, trần tiền vẫn an toàn.
 - La-voice sở hữu và đang sửa: bỏ tầng không đủ ngân sách, thử tầng sau; chỉ báo budget nếu không tầng nào phát được. Đề nghị gộp bản sửa voice cùng hoặc trước a6ec83d. Chờ hash voice và lead điều phối kiểm tích hợp, tránh hai suite voice chạy song song.
 - Giữ nguyên a6ec83d trên la-brain-t4.85, worktree sạch. Không API/GPU/8770 hay test mới. Lệnh brain khi cần: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m unittest server.brain.test_zero_budget -q.
+
+### 2026-10-23T06:08:40+07:00 — Đã có hash voice bổ sung L47
+- Cặp cần gộp: voice `8c533b10725ec6de56bf2d5bb49b899aaec338d1` cùng hoặc trước brain `a6ec83df1307a14841fb87d77bafc7c413e5515c`. Đã đọc diff speaker.py; từ chối ngân sách ghi riêng từng attempt, không race.stop; chỉ báo budget khi mọi tầng đã thử đều bị từ chối và không có winner.
+- Theo báo cáo la-voice: 3 ca mới VieNeu chậm không báo lỗi sai, VieNeu chết → Piper phát, mọi tầng trả tiền → budget đúng1lần. Voice263PASS; app96PASS/1fail test_voice_that; ca đó riêngpass và nềnmain638c085 cũngfail. Đây là báo cáo owner, không phải lượt test mới của la-brain; chưa chạy bản ghép hai hash.
+- Không kết luận đã xử lý lỗi app chập chờn. Lead điều phối gộp/test tích hợp, tránh suite voice chạy song song; quyền quyết định gộp vẫn của lead. Main lúc đọc dd82433, chưa có cặp này. Worktree la-brain-t4.85 sạch, không đổi code hoặc chạy API/GPU/8770.
