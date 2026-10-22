@@ -215,3 +215,5 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T03:48:53+07:00 — T4.67 bổ sung bảo toàn --min-duration-s cho suite limits (bản chuyển600s vàoWS chỉ dành continuous);76PASS OFFLINE_GUARD, khôngWS/Firefox/GPU/API thêm. Soak4 vẫn RUNNING,58done, phiên mới70/70ACK;0guard/0TTSerror.
 
 2026-10-23T03:52:16+07:00 — Soak4 vẫn RUNNING elapsed2989.6s, tab visible sau2400.420s; 62done, mọi lượt đãdone có ACKđủ,0guard/TTSerror/workerrestart. Node PTY25294 còn chạy, target04:02:16+07; observer PTY24495 đãexit0 và pin069bfe4. Tiếp đủ3600s, kiểm cleanup/cổng8770/GPU/profile/socket/pidfile, nénraw/SHA/summary/report và trảGPU. T4.67 runner38d5725+585e7e2,76PASS offline; khôngAPI/GETusage.
+
+2026-10-23T04:02:46+07:00 — Soak4 xong3604.832773s;75done/247/247ACK, gen1 37/122/122 gen2 38/125/125;75dòngtiền đủ0đ,0guard/TTSerror/API/GET. Cleanup04:02:33 all_clear:true,5PID tắt/GPU0/8770trống/profile/socket/pidfile dọn, đã trả slot cho lead. Đang nén/SHA/summary/commit báo cáo; Node PTY25294 exit0, observer24495 exit0.

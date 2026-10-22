@@ -112,3 +112,4 @@
 - 2026-10-23 03:04 T4.67 review runner T4.55/T4.56: 3 yêu cầu đạt; 1 lỗi tiền (thiếu shop_usage sau shutdown, live_selftest.py:704-707) + 3 nhẹ; đã báo la-lead
 - 2026-10-23 03:06 bắt đầu T4.70: kiểm wer_session theo g2-owner-session.md (chạy khô, không Whisper/GPU tới khi soak 4 xong)
 - 2026-10-23 03:09 T4.70 phần chạy khô xong (825509e): 5 lệch đã sửa trong wer_session, 5 câu đề xuất cho la-po; chờ soak xong để chạy thật với fixture
+- 2026-10-23 04:03 T4.70: chạy thật wer_session 1 lần với fixture g2-vieneu trên GPU (GO la-lead 04:03)

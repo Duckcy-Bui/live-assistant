@@ -155,3 +155,5 @@
 2026-10-23T03:42:47+07:00 — Soak4 RUNNING 2427.9s:50done; gen1 37lượt122/122ACK, gen2 13lượt42/42ACK. Foreground2400.419800031s visible đúng phiên mới;0guard/0TTSerror/0workerrestart, VRAM3692MiB. Node PTY25294 còn chạy, GPU chưa trả; observer đã xong. Tiếp đủ3600s (~04:02:16), cleanup, chốt raw/SHA/summary/report. KhôngAPI/GET.
 
 2026-10-23T03:48:53+07:00 — T4.67 bổ sung bảo toàn --min-duration-s cho suite limits (bản chuyển600s vàoWS chỉ dành continuous);76PASS OFFLINE_GUARD, khôngWS/Firefox/GPU/API thêm. Soak4 vẫn RUNNING,58done, phiên mới70/70ACK;0guard/0TTSerror.
+
+2026-10-23T04:02:46+07:00 — Soak4 xong3604.832773s;75done/247/247ACK, gen1 37/122/122 gen2 38/125/125;75dòngtiền đủ0đ,0guard/TTSerror/API/GET. Cleanup04:02:33 all_clear:true,5PID tắt/GPU0/8770trống/profile/socket/pidfile dọn, đã trả slot cho lead. Đang nén/SHA/summary/commit báo cáo; Node PTY25294 exit0, observer24495 exit0.
