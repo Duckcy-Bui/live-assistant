@@ -10,3 +10,7 @@ Cập nhật: 2026-10-22T19:00:01+07:00
 - Test: `python3 -m unittest discover -s server/brain -p 'test_*.py' -v`.
 
 Cập nhật 2026-10-22T19:10:31+07:00: đã commit T0.3 trên nhánh; chưa apply/cài unit. Test ops: `python3 -m unittest discover -s ops -p test_team_up.py -v`.
+
+Cập nhật 2026-10-22T19:16:31+07:00: T0.3 156d3d0 đã được lead review/gộp. T2.2 contract nháp + loader L08 (16 test PASS) đang làm; bench 8/model có nhiều timeout 30 s, không xoá lỗi. Lead mới đổi thiết kế sang HEDGE và speculative STT; đang sửa contract, chưa triển khai runtime. Sau T2.2 làm T0.3b chờ Herdr tối đa 20 phút (TASKS đã giao). Chưa bật unit, chưa restart/reboot.
+
+Cập nhật 2026-10-22T19:21:26+07:00: T2.2 commit c4cedd2 sẵn review. 16 test PASS; số đo/report: server/brain/TTFT-REPORT.md và ttft-*.json. Haiku4.5 8/8, p50 2.805/p90 3.357s; Sonnet và Gemini lỗi4/8; Haiku5.5 lỗi503 model_unavailable, dừng sau1. Tổng estimated+reserve166.3727đ, phần estimated62.2037đ và unknown reserved104.169đ; chờ usage. Đề nghị L11: Haiku4.5 mặc định, hedge cùngmodel3.9s; Sonnet explicit nghĩ kỹ hedgeHaiku5s; không hedgeGemini; chưa runtime. Đang làm T0.3b chờ Herdr20phút, ổn định2lần, notify/log/test; chưa bật service.

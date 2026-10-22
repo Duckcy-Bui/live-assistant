@@ -9,7 +9,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T0.2 | Viết `ops/watchdog.sh` cùng mẫu nhận biết hết quota, và systemd user timer chạy mỗi 10 phút (Q1–Q6) | la-qa | Chạy thử, trong `ops/watchdog.log` có dòng phân loại đủ 7 agent (đang chạy / rảnh / bị chặn / hết quota / treo). Gửi la-lead review trước khi bật timer | done (c749ebe; lead review 36 test + systemd observe, timer đã bật) |
 | T0.2b | Bổ sung quota Claude weekly/opus/session, Asia/Saigon, reset tương đối Codex + test | la-qa | Commit parser/test, la-lead review/gộp vào code timer cây chính | review (dd82422; 76 test pass) |
 | T0.3 | Viết `ops/team-up.sh`, `ops/team.toml`, `ops/sessions.json` và `la-team.service`, để bật máy lại thì team tự chạy (Q7) | la-brain (xong T1.3 rồi mới làm) | Đọc được `team.toml`, resume đúng phiên kèm model và effort, tự xử lý hộp thoại tin cậy. la-lead thử khởi động lại máy một lần | review (la-brain; 12 test giả; chờ lead review/reboot) |
-| T0.3b | team-up: (1) chờ herdr server và herdr khôi phục pane xong rồi mới hành động (poll `herdr status`/`agent list` tối đa 20 phút, danh sách ổn định 2 lần liên tiếp); (2) nếu herdr chưa chạy thì `notify-send` nhắc chủ dự án mở terminal herdr; (3) ghi log BLOCKED rõ ràng; (4) test cho các nhánh này. la-lead đã tạo `ops/herdr.env` | la-brain (sau T2.2) | herdr chưa chạy thì không lỗi ngay; có test; la-lead review rồi mới bật `la-team.service`; bài thử khởi động lại máy cần chủ dự án đồng ý giờ | todo |
+| T0.3b | team-up: (1) chờ herdr server và herdr khôi phục pane xong rồi mới hành động (poll `herdr status`/`agent list` tối đa 20 phút, danh sách ổn định 2 lần liên tiếp); (2) nếu herdr chưa chạy thì `notify-send` nhắc chủ dự án mở terminal herdr; (3) ghi log BLOCKED rõ ràng; (4) test cho các nhánh này. la-lead đã tạo `ops/herdr.env` | la-brain (sau T2.2) | herdr chưa chạy thì không lỗi ngay; có test; la-lead review rồi mới bật `la-team.service`; bài thử khởi động lại máy cần chủ dự án đồng ý giờ | doing |
 
 ## GĐ0: thử từng linh kiện (sáng 23/10)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
@@ -25,15 +25,16 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | ID | Việc | Người làm | Trạng thái |
 |---|---|---|---|
 | T2.1 | Interface module voice | la-voice | done-nháp (fe321df, e759ce7) |
-| T2.2 | Interface module brain | la-brain | doing |
+| T2.2 | Interface module brain | la-brain | done (c4cedd2, gộp 39aaa9b) |
 | T2.3 | Giao thức WebSocket | la-frontend | done-nháp (df90354, la-voice đã đối chiếu e759ce7) |
 | T2.7 | Tầng `/ws` phía máy chủ ở `server/app/` (quyết định L-02) | la-frontend | doing: khung + voice/brain giả xong (`8701535`, 35 test); chờ contract brain để nối module thật |
 | T2.4 | Prompt hồ sơ v1 | la-po | done (dbfe4fa, la-lead đã review và gộp) |
-| T2.4b | Đổi từ vựng sản phẩm NestWidget, soạn bản trình duyệt GĐ1 một trang | la-po | review (a7a4e61; đủ L-01..L-09, tách đề xuất L-04) |
-| T2.5 | Kế hoạch test | la-qa | doing (kế hoạch + ảnh mẫu/đáp án/bảng chấm GĐ2) |
-| T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | todo |
+| T2.4b | Đổi từ vựng sản phẩm NestWidget, soạn bản trình duyệt GĐ1 một trang | la-po | done (a7a4e61, la-lead đã review và gộp) |
+| T2.4c | Rút gợi ý Whisper NestWidget còn bốn tên, chờ WER giọng thật | la-po | review (34f250d; giữ ba hồ sơ khác và bộ lời chuẩn) |
+| T2.5 | Kế hoạch test | la-qa | done (32fab7a, gộp 68c9fdd) |
+| T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | review: docs/architecture.md đã gửi chủ dự án duyệt |
 
 ## GĐ3 chuẩn bị
 | ID | Việc | Người làm | Trạng thái |
 |---|---|---|---|
-| T3.1 | Danh sách lệnh nói (`docs/spec/voice-commands.md`) | la-po | doing |
+| T3.1 | Danh sách lệnh nói (`docs/spec/voice-commands.md`) | la-po | done (985add6) |

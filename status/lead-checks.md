@@ -9,3 +9,4 @@
 2026-10-22T19:12:28+07:00 la-lead: gộp T0.3 (156d3d0, xung đột sessions.json lấy bản la-brain); tạo ops/herdr.env; chưa bật la-team.service, chờ T0.3b; chốt L-10
 2026-10-22T19:13:20+07:00 la-lead: gộp la-voice f3b7584 (WER mode, 47 test non-gpu pass); hỏi danh sách từ nghe sai của hồ sơ NestWidget
 2026-10-22T19:16:24+07:00 la-lead cron: 5/5 la-* đang chạy (brain T2.2+bench, frontend L-10, po T3.1, qa T2.5, voice session); watchdog notify 19:14 OK; không có quota/chặn/treo
+2026-10-22T19:18:17+07:00 la-lead: bench TTFT: Haiku4.5 8/8 p90 3,357s; Sonnet 4/8, Gemini 4/8 timeout 30s → hướng L-11: Haiku mặc định, hedge cùng họ Claude
