@@ -133,6 +133,20 @@ export class Player {
     this.lucTiepTheo = 0;
   }
 
+  // L-34: phiên máy chủ đổi (resumed=false, session_id mới) thì số lượt đếm lại từ 1. Xoá mọi mốc theo turn của
+  // phiên cũ (daDungDen, turnLonNhat, câu đang chờ/đang phát, lịch phát). Không báo tts_state: các lượt cũ thuộc
+  // phiên đã mất, báo sang phiên mới sẽ trùng số lượt.
+  datLai() {
+    for (const c of this.cau.values()) {
+      c.dung = true;
+      for (const n of c.nguon) { try { n.stop(); } catch { /* chưa start */ } }
+    }
+    this.cau.clear();
+    this.daDungDen = 0;
+    this.turnLonNhat = 0;
+    this.lucTiepTheo = 0;
+  }
+
   dangKeu() {
     return this.ctx ? this.lucTiepTheo > this.ctx.currentTime : false;
   }

@@ -292,6 +292,7 @@ try {
 
   // (d) máy chủ khởi động lại giữa phiên: tự nối lại; phiên cũ mất thì tự mở phiên mới cùng nghe/nhìn
   const truocRestart = await soDo();
+  const luotCuMax = Math.max(...JSON.parse(await chay('JSON.stringify(window.__laTien().dongs.map((d) => d.turn))')));
   may.kill('SIGTERM');
   await new Promise((r) => may.once('exit', r));
   ghi('L-34: thấy mất kết nối', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Mất kết nối')", 20));
@@ -305,8 +306,14 @@ try {
   ghi('bảng tiền: sau khi máy chủ khởi động lại có vạch "Phiên mới", dòng cũ giữ nguyên',
     await chay("[...document.querySelectorAll('#bt-bang td.vach')].some(td => td.textContent === 'Phiên mới') && document.querySelectorAll('#bt-bang tbody tr[data-turn]').length >= 4"));
   const xongTruoc2 = sauRestart.dem.xong;
+  const startTruoc2 = sauRestart.dem.ttsState.start ?? 0, endTruoc2 = sauRestart.dem.ttsState.end ?? 0;
   await chay("document.getElementById('o-chu').value='sau khi khởi động lại'; document.getElementById('form-chu').requestSubmit(); true");
   ghi('L-34: hỏi đáp tiếp được sau khi nối lại', await choDen(`window.__laSoDo().dem.xong > ${xongTruoc2}`, 15));
+  // Lỗi soak 3: phiên mới đếm lượt lại từ 1 (≤ lượt cũ lớn nhất) mà Player còn giữ mốc phiên cũ nên bỏ hết audio.
+  const luotMoi = JSON.parse(await chay('JSON.stringify(window.__laTien().dongs.filter((d) => d.session_id === window.__laTien().session_id).map((d) => d.turn))'));
+  const ttsSau = (await soDo()).dem.ttsState;
+  ghi(`L-34: phiên mới lượt ${luotMoi} (≤ lượt cũ lớn nhất ${luotCuMax}) vẫn phát tiếng: start ${startTruoc2}→${ttsSau.start}, end ${endTruoc2}→${ttsSau.end}`,
+    luotMoi.length > 0 && Math.min(...luotMoi) <= luotCuMax && await choDen(`(s => (s.start ?? 0) > ${startTruoc2} && (s.end ?? 0) > ${endTruoc2})(window.__laSoDo().dem.ttsState)`, 10));
   ghi(`L-34: micro vẫn gửi sau nối lại (${truocRestart.dem.audioGui} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > truocRestart.dem.audioGui + 50);
 
   // T5.24: cài đặt còn sau khi máy chủ khởi động lại; "Về mặc định" bỏ hết ghi đè
