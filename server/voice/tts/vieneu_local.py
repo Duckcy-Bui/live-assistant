@@ -27,6 +27,13 @@ log = logging.getLogger('server.voice.tts')
 WORKER = Path(__file__).resolve().parents[1] / 'vieneu_worker.py'
 RESTART_BACKOFF_S = (1.0, 5.0, 30.0)
 READY_TIMEOUT_S = 180.0
+DEFAULT_VOICE = 'Ngọc Huyền'   # L-37
+# T5.24: 25 giọng của gói vieneu 3.8.3 (assets/voices_v3_turbo.json), đúng thứ tự và chính tả của gói; ID = tên.
+# Bảng có vùng miền/nam-nữ: docs/spike/vieneu-voices.md. "Minh Quân" là bí danh của Hải Đăng, không liệt kê.
+VOICES = ('Adam bựa', 'Trúc Ly', 'Thiện Minh', 'Mai Anh', 'Hải Đăng', 'Thùy Dung', 'Thiền Tâm Đức', 'Ngọc Huyền',
+          'Quang Sơn', 'Ngọc Trân', 'Minh Đức', 'Phạm Tuyên', 'Thái Sơn', 'Xuân Vĩnh', 'Thanh Bình', 'Ngọc Linh',
+          'Đoan Trang', 'Thục Đoan', 'Minh Triết', 'Mỹ Duyên', 'Quỳnh Anh', 'Đức Trí', 'Kim Thanh', 'Adam',
+          'Quốc Tuấn')
 # T5.23: nghe trạng thái worker. Gọi từ thread của supervisor: fn(code, info), code là 'tts_local_recovering'
 # (worker chết, đang dậy lại) hoặc 'tts_local_ready' (dậy lại xong; lần sẵn sàng đầu không báo).
 _LISTENERS: list = []
@@ -171,12 +178,17 @@ class VieneuLocalTts:
     reports_start = True     # gọi meta['on_start']() khi worker thật sự bắt đầu câu (hết xếp hàng)
 
     def __init__(self, cfg: TtsConfig, **_):
-        self.cfg = cfg
+        self.cfg = cfg                               # dùng chung giữa các phiên: không sửa
         self.sup = supervisor_for(cfg)
+        self.voice: str | None = None                # T5.24: giọng riêng của phiên; None = cfg.voice
+
+    @property
+    def current_voice(self) -> str:
+        return self.voice or self.cfg.voice or DEFAULT_VOICE
 
     async def synth(self, text: str, meta: dict | None = None) -> AsyncIterator[bytes]:
         if meta is not None:
-            meta.update(engine=self.name, model='vieneu-v3-turbo', cost_final=True)
+            meta.update(engine=self.name, model='vieneu-v3-turbo', cost_final=True, voice=self.current_voice)
         if self.sup.state != 'ready':
             self.sup.start()                         # lần đầu chưa khởi động thì khởi động ngay, nhưng không chờ
             raise TtsError(f'vieneu worker chưa sẵn sàng ({self.sup.state})', kind='unavailable')
@@ -185,7 +197,7 @@ class VieneuLocalTts:
         except OSError as e:
             raise TtsError(f'vieneu worker: không kết nối được ({type(e).__name__})', kind='unavailable') from None
         try:
-            writer.write((json.dumps({'op': 'synth', 'text': text, 'voice': self.cfg.voice}, ensure_ascii=False)
+            writer.write((json.dumps({'op': 'synth', 'text': text, 'voice': self.current_voice}, ensure_ascii=False)
                           + '\n').encode())
             await writer.drain()
             while True:

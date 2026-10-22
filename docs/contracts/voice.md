@@ -493,3 +493,19 @@ Mục 12 (mốc Piper 1,8 s) không còn dùng.
   - Worker sẵn sàng sau 6,3 s, VRAM worker 1.512 MiB.
   - Giết worker (SIGKILL) thì 7,6 s sau sẵn sàng lại; câu đầu sau đó có byte đầu 0,116 s.
   - Số liệu ở `data/tts-bench/vieneu-path-2337/rows.json` (cây chính).
+
+## 15. Chọn giọng VieNeu lúc chạy (T5.24, websocket.md 11.1)
+
+Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_factory`):
+- **`voice_catalog() -> list[{'id', 'name'}]`**
+  - Trả 25 giọng của gói vieneu 3.8.3 (`tts.vieneu_local.VOICES`), đúng thứ tự và chính tả trong `docs/spike/vieneu-voices.md`.
+  - `id` = `name` = tên đúng của gói, dùng được luôn làm `voice` trong config. Ví dụ `"Ngọc Huyền"`, không phải `"ngoc_huyen"`.
+  - Bí danh (vd "Minh Quân") không có trong danh sách.
+  - Chuỗi TTS không có `vieneu_local` thì trả `[]`.
+- **`apply_settings({'tts_voice': id | None}) -> set[str]`**
+  - Đổi giọng VieNeu **của phiên này**, lưu trên engine của phiên. `cfg.tts` dùng chung giữa các phiên nên không bị sửa.
+  - Áp từ câu bắt đầu tổng hợp sau lúc gọi; câu đang đọc giữ giọng cũ.
+  - `None` = giọng trong config (mặc định `Ngọc Huyền`).
+  - ID không có trong danh sách, hoặc chuỗi không có VieNeu, thì không áp và không có trong tập trả về. Khoá khác bị bỏ qua.
+  - Không đổi giọng shop hoặc Piper dự phòng.
+  - `meta`/log của câu có `voice` thực dùng.

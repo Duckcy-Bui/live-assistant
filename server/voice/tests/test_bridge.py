@@ -186,3 +186,15 @@ def test_set_budget_used_for_tts():
         await st.done()
         return budget
     assert len(asyncio.run(go()).reserved) == 1
+
+
+def test_stt_notices_match_ui_copy_section_12():
+    """T5.25 (la-po 316fb2a): chữ notice STT phải đúng nguyên văn ui-copy mục 12."""
+    import re
+    from pathlib import Path
+    from server.voice.bridge import STT_NOTICES
+    doc = (Path(__file__).resolve().parents[3] / 'docs/spec/ui-copy.md').read_text(encoding='utf-8')
+    for code in ('stt_recovering', 'stt_recovered', 'stt_unavailable'):
+        m = re.search(rf'\| `notice code={code}`, `level=(\w+)` \| \*\*(.+?)\*\* \|', doc)
+        assert m, code
+        assert STT_NOTICES[code] == (m.group(1), m.group(2)), code

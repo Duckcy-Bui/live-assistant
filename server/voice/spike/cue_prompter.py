@@ -29,7 +29,7 @@ def main(argv=None) -> int:
         for it in items:
             time.sleep(rnd.uniform(a.min_s, a.max_s))
             t = time.time() * 1000
-            f.write(f'{t:.1f}\n'); f.flush()
+            f.write(f'{t:.1f}\t{it.id}\n'); f.flush()   # T5.27: kèm mã câu để chấm M3
             print(f'\n>>> NÓI CHEN NGAY [{it.id}]:  {it.reference}', flush=True)
     return 0
 

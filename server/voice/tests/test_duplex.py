@@ -2,6 +2,8 @@
 import asyncio
 import json
 
+from pathlib import Path
+
 import numpy as np
 from conftest import load16k, to_pcm16
 
@@ -135,3 +137,99 @@ def test_set_half_duplex_at_runtime():
     s = r.make()
     s.set_half_duplex(False)
     assert s.half_duplex is False
+
+
+# ---------- T5.27: bài đo nói chen cho chuỗi L-37 ----------
+
+def test_trace_utterance_text_only_with_log_text(tmp_path):
+    async def go(log_text):
+        path = tmp_path / f'vad-{log_text}.jsonl'
+        r = Rig(texts=['Câu mẫu M3.'], vad_trace_path=str(path), log_text=log_text)
+        s = r.make()
+        await r.silence(0.3)
+        await r.feed(load16k(SENT))
+        await r.silence(1.0)
+        await asyncio.sleep(0.1)
+        await s.close()
+        return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if '"mark"' in l]
+    off, on = asyncio.run(go(False)), asyncio.run(go(True))
+    u_off = [m for m in off if m['mark'] == 'utterance']
+    u_on = [m for m in on if m['mark'] == 'utterance']
+    assert u_off and 'text' not in u_off[0] and u_off[0]['speech_start_ms'] >= T0
+    assert u_on and u_on[0]['text'] == 'Câu mẫu M3.'
+
+
+def test_fixture_dir_from_voice_set_reaches_every_tier():
+    import dataclasses
+    from server.voice.config import REPO_ROOT, VoiceConfig, load_voice_config, tts_chain
+    from server.voice.tts.fixture import FixtureTts
+    import tomllib
+    conf = tomllib.loads((REPO_ROOT / 'config/config.toml').read_text())
+    conf.setdefault('voice', {})['tts_fixture_dir'] = 'tests/fixtures/tts/g2-vieneu'   # như --voice-set
+    cfg = VoiceConfig.from_toml(conf)
+    assert {c.fixture_dir for c in tts_chain(cfg.tts)} == {'tests/fixtures/tts/g2-vieneu'}
+    t = dataclasses.replace(cfg.tts, engine='fixture', fallback=None)                # như --tts fixture (wiring)
+    eng = FixtureTts(t)
+    assert len(eng.files) == 30 and eng.files[0].name == 'W01.mp3' and eng.dir.name == 'g2-vieneu'
+    plain = load_voice_config(REPO_ROOT / 'config/config.toml')
+    assert FixtureTts(dataclasses.replace(plain.tts, engine='fixture', fallback=None)).dir.name == 'g2'
+
+
+def test_vieneu_fixture_set_integrity():
+    import hashlib
+    from server.voice.config import REPO_ROOT
+    d = REPO_ROOT / 'tests/fixtures/tts/g2-vieneu'
+    sums = dict(reversed(l.split()) for l in (d / 'SHA256SUMS').read_text().splitlines())
+    assert len(sums) == 30
+    for name, h in sums.items():
+        assert hashlib.sha256((d / name).read_bytes()).hexdigest() == h, name
+
+
+def test_load_cues_old_and_new_format(tmp_path):
+    from server.voice.spike.duplex_sweep import load_cues
+    p = tmp_path / 'cues.txt'
+    p.write_text('1000.5\n2000.0\tW07\n')
+    assert load_cues(p) == [(1000.5, None), (2000.0, 'W07')]
+
+
+def test_cue_prompter_writes_id(tmp_path):
+    from server.voice.spike import cue_prompter
+    p = tmp_path / 'c.txt'
+    cue_prompter.main(['--out', str(p), '--n', '2', '--min-s', '0', '--max-s', '0'])
+    lines = [l.split('\t') for l in p.read_text().splitlines()]
+    import time
+    assert [x[1] for x in lines] == ['W01', 'W02'] and all(abs(float(x[0]) - time.time() * 1000) < 60000 for x in lines)
+
+
+def test_duplex_score_end_to_end(tmp_path):
+    """Trace tổng hợp: M1 sạch 3,2 phút; M2 2 lần nói chen bắt được, trang dừng sau 0,4 s; M3 có chữ."""
+    from server.voice.spike import duplex_score
+    m1 = tmp_path / 'm1.jsonl'
+    n = int(3.2 * 60000 / CHUNK_MS)
+    m1.write_text('\n'.join(json.dumps({'t_ms': T0 + k * CHUNK_MS, 'p': 0.02, 'state': 'speaking', 'turn': 1})
+                            for k in range(n)))
+    rows, cues = synth_trace()
+    lines = [json.dumps(r) for r in rows]
+    for i, c in enumerate(cues):
+        st = c + 10 * CHUNK_MS
+        lines += [json.dumps({'t_ms': st, 'mark': 'speech_start', 'barge_in': True, 'turn': i + 1}),
+                  json.dumps({'t_ms': st + 100, 'mark': 'tts', 'state': 'stopped', 'turn': 1, 'seg': 0}),
+                  json.dumps({'t_ms': st + 3000, 'mark': 'utterance', 'utt_id': i + 1, 'turn': i + 1,
+                              'speech_start_ms': c + 200, 'rejected': None,
+                              'text': ['Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.',
+                                       'Trong traceback này, tên hàm nào xuất hiện ở dòng sai?'][i]})]
+    m2 = tmp_path / 'm2.jsonl'
+    m2.write_text('\n'.join(lines))
+    cf = tmp_path / 'cues.txt'
+    cf.write_text(''.join(f'{c}\t{w}\n' for c, w in zip(cues, ('W01', 'W02'))))
+    out = tmp_path / 'score'
+    duplex_score.main(['--cond', 'A', '--m1', str(m1), '--m2', str(m2), '--cues', str(cf),
+                       '--baseline-wer', '0.05', '--out', str(out)])
+    rep = json.loads(Path(f'{out}.json').read_text())
+    assert rep['m1']['enough_audio'] and rep['verdict']['m1_pass'] is True
+    assert rep['m2']['stop_ms'] == [400.0, 400.0] and rep['m2']['stop_ok']
+    c = rep['chosen']
+    assert c['m1']['false_starts'] == 0 and c['m2']['detected'] == 2
+    assert rep['verdict']['m2_pass'] is True and rep['verdict']['full_duplex_on_speaker'] is True
+    assert rep['m3']['wer'] == round(2 / 24, 4) and rep['m3']['pass'] is True     # 2 lỗi / 24 từ ≤ 5% + 5 điểm
+    assert Path(f'{out}.md').read_text().startswith('# Nói chen GĐ3, điều kiện A')

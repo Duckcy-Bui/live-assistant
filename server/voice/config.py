@@ -64,6 +64,7 @@ class TtsConfig:
     worker_socket: str = ''             # rỗng: $XDG_RUNTIME_DIR/live-assistant-vieneu-<pid>.sock
     worker_device: str = 'cuda'
     worker_args: tuple[str, ...] = ()   # vd ('--fake',) trong test
+    fixture_dir: str = ''               # engine fixture: thư mục file mẫu (T5.27); rỗng = tests/fixtures/tts/g2
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
@@ -93,6 +94,7 @@ class VoiceConfig:
     # GĐ3 (docs/spike/full-duplex-plan.md): full-duplex = half_duplex False. Cờ đo: ghi xác suất VAD từng khối
     # (chỉ số, không audio, không chữ) ra JSONL cục bộ để quét ngưỡng offline. Mặc định tắt.
     vad_trace_path: str | None = None
+    tts_fixture_dir: str | None = None   # T5.27, chỉ khi đo: đặt fixture_dir cho mọi tầng TTS (--voice-set)
     echo_tail_ms: int = 300    # sau khi trang báo phát xong: còn tiếng vọng/âm dư; vẫn coi như "đang nói" chừng này
     log_text: bool = False
     speculative_stt: bool = True   # L-17: phát user.utterance_partial ở mỗi khoảng ngừng (đã duyệt)
@@ -108,6 +110,11 @@ class VoiceConfig:
         fallback=TtsConfig(fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
                                               instructions=''))))
 
+    def _apply_fixture_dir(self) -> None:
+        if self.tts_fixture_dir:
+            for c in tts_chain(self.tts):
+                c.fixture_dir = self.tts_fixture_dir
+
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:
         """Nhận dict của mục [voice] (đã parse từ config.toml); khoá lạ bị bỏ qua."""
@@ -116,7 +123,7 @@ class VoiceConfig:
             return c(**{k: v for k, v in (sub or {}).items() if k in known})
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
                   speculative_stt=d.get('speculative_stt', True),
-                  vad_trace_path=d.get('vad_trace_path'),
+                  vad_trace_path=d.get('vad_trace_path'), tts_fixture_dir=d.get('tts_fixture_dir'),
                   echo_tail_ms=d.get('echo_tail_ms', 300),
                   end_of_turn_silence_ms=d.get('end_of_turn_silence_ms', 5000),
                   max_turn_s=d.get('max_turn_s', 0.0),
@@ -125,6 +132,7 @@ class VoiceConfig:
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])
+        cfg._apply_fixture_dir()
         return cfg
 
     @classmethod
@@ -146,6 +154,7 @@ class VoiceConfig:
         cfg = cls.from_dict({k: v for k, v in voice.items() if k != 'tts'})
         if 'tts' in voice:
             cfg.tts = voice['tts'] if isinstance(voice['tts'], TtsConfig) else TtsConfig.from_dict(voice['tts'])
+        cfg._apply_fixture_dir()
         return cfg
 
 

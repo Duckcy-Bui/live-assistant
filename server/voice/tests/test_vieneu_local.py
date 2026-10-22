@@ -417,3 +417,116 @@ def test_rest_seg_vieneu_started_but_silent_opens_shop_after_1s():
                                             'Câu một ở đây. Câu hai ở đây.')
     assert len(shop.calls) == 1 and 0.95 <= shop.calls[0] - t0 <= 1.2, shop.calls[0] - t0
     assert res.completed
+
+
+# ---------- T5.24: danh sách giọng và đổi giọng lúc chạy ----------
+
+def _bridge(engine_factory):
+    from server.voice.bridge import VoiceBridge
+    from server.voice.config import SttConfig, VoiceConfig
+    from server.voice.stt import Stt
+    from server.voice.tests.test_session import ScriptedModel
+
+    class Hooks:
+        async def send_audio(self, a):
+            pass
+
+        async def send_control(self, m):
+            pass
+
+        async def emit(self, e):
+            pass
+    return VoiceBridge(Hooks(), VoiceConfig(), stt=Stt(SttConfig(), model=ScriptedModel(['x'])), engine=engine_factory())
+
+
+def _local_chain(path):
+    from server.voice.tests.test_speaker import chain
+    cfg = TtsConfig(engine='vieneu_local', voice='Ngọc Huyền', worker_python='/khong-co/python', worker_socket=path)
+    return lambda: chain(VieneuLocalTts(cfg), Rec('openai', [(None, 0.1, 2400)]), Rec('piper', [(None, 0.0, 2400)]))
+
+
+def test_catalog_matches_doc_table(sockdir):
+    from pathlib import Path
+    doc = Path(__file__).resolve().parents[3] / 'docs/spike/vieneu-voices.md'
+    rows = [ln.split('|')[2].split('`')[1 if '`' in ln.split('|')[2] else 0].strip() for ln in doc.read_text(encoding='utf-8').splitlines()
+            if ln.startswith('|') and not ln.startswith('|---')]
+    assert rows[1:] == list(vl.VOICES) and len(set(vl.VOICES)) == 25          # rows[0] là dòng tiêu đề
+    assert 'Minh Quân' not in vl.VOICES and vl.DEFAULT_VOICE in vl.VOICES
+
+    async def go():
+        b = _bridge(_local_chain(os.path.join(sockdir, 'c.sock')))
+        cat = b.voice_catalog()
+        await b.close()
+        return cat
+    cat = asyncio.run(go())
+    assert [c['id'] for c in cat] == list(vl.VOICES) and all(c['name'] == c['id'] for c in cat)
+
+
+def test_catalog_empty_without_vieneu():
+    from server.voice.tts import FakeTts
+
+    async def go():
+        b = _bridge(FakeTts)
+        r = (b.voice_catalog(), b.apply_settings({'tts_voice': 'Mai Anh'}))
+        await b.close()
+        return r
+    assert asyncio.run(go()) == ([], set())
+
+
+def test_apply_settings_per_session_and_validation(sockdir):
+    path = os.path.join(sockdir, 'a.sock')
+
+    async def go():
+        b1, b2 = _bridge(_local_chain(path)), _bridge(_local_chain(path))
+        e1, e2 = b1._local_engines()[0], b2._local_engines()[0]
+        out = [b1.apply_settings({'tts_voice': 'Mai Anh'}), (e1.current_voice, e2.current_voice)]
+        out.append(b1.apply_settings({'tts_voice': 'Không có giọng này'}))      # ID lạ: không áp, giữ giọng cũ
+        out.append(e1.current_voice)
+        out.append(b1.apply_settings({'tts_voice': None, 'khac': 1}))           # None = giọng config
+        out.append(e1.current_voice)
+        await b1.close()
+        await b2.close()
+        return out
+    out = asyncio.run(go())
+    assert out == [{'tts_voice'}, ('Mai Anh', 'Ngọc Huyền'), set(), 'Mai Anh', {'tts_voice'}, 'Ngọc Huyền']
+
+
+def test_new_voice_applies_from_next_sentence(sockdir):
+    """Worker giả nhỏ ghi giọng của từng yêu cầu: câu đang đọc giữ giọng cũ, câu sau dùng giọng mới."""
+    path = os.path.join(sockdir, 'v.sock')
+    cfg = TtsConfig(engine='vieneu_local', voice='Ngọc Huyền', worker_python='/khong-co/python', worker_socket=path)
+    sup = VieneuSupervisor('/khong-co/python', path)
+    sup.state = 'ready'                                        # không bật tiến trình thật
+
+    async def go():
+        seen = []
+
+        async def handle(r, w):
+            req = json.loads(await r.readline())
+            seen.append(req['voice'])
+            w.write(b'M' + struct.pack('<I', 2) + b'{}')
+            for _ in range(3):
+                w.write(b'A' + struct.pack('<I', 4800) + b'\x01\x00' * 2400)
+                await w.drain()
+                await asyncio.sleep(0.02)
+            w.write(b'E' + struct.pack('<I', 2) + b'{}')
+            await w.drain()
+            w.close()
+        srv = await asyncio.start_unix_server(handle, path=path)
+        eng = VieneuLocalTts(cfg)
+        meta = {}
+        it = eng.synth('Câu đang đọc.', meta).__aiter__()
+        await anext(it)
+        eng.voice = 'Thục Đoan'                               # đổi giữa câu
+        async for _ in it:
+            pass
+        async for _ in eng.synth('Câu sau.'):
+            pass
+        srv.close()
+        return seen, meta
+    vl._SUPERVISORS[path] = sup
+    try:
+        seen, meta = asyncio.run(go())
+    finally:
+        vl._SUPERVISORS.pop(path, None)
+    assert seen == ['Ngọc Huyền', 'Thục Đoan'] and meta['voice'] == 'Ngọc Huyền'

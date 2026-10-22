@@ -17,8 +17,13 @@ class FixtureTts:
     sample_rate = SAMPLE_RATE
 
     def __init__(self, cfg: TtsConfig, **_):
-        d = Path(cfg.local_dir if cfg.local_dir and not cfg.local_dir.startswith('~/.cache')
-                 else REPO_ROOT / 'tests/fixtures/tts/g2')
+        if cfg.fixture_dir:      # T5.27: vd tests/fixtures/tts/g2-vieneu (đường dẫn tương đối tính từ gốc repo)
+            d = Path(cfg.fixture_dir)
+            d = d if d.is_absolute() else REPO_ROOT / d
+        else:
+            d = Path(cfg.local_dir if cfg.local_dir and not cfg.local_dir.startswith('~/.cache')
+                     else REPO_ROOT / 'tests/fixtures/tts/g2')
+        self.dir = d
         self.files = sorted(p for p in d.glob('*') if p.suffix in ('.mp3', '.wav'))
         self.k = 0
 

@@ -38,6 +38,16 @@ def load_trace(path: Path) -> list[dict]:
     return rows
 
 
+def load_cues(path: Path) -> list[tuple[float, str | None]]:
+    """File cue: mỗi dòng `t_ms` hoặc `t_ms<TAB>mã câu` (cue_prompter từ T5.27)."""
+    out = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if parts:
+            out.append((float(parts[0]), parts[1] if len(parts) > 1 else None))
+    return out
+
+
 def replay(rows: list[dict], cfg: VadConfig) -> list[tuple[float, bool]]:
     """Trả [(t_ms, đang_nói)] cho mỗi speech_start khi phát lại trace với cfg."""
     v = StreamingVad(cfg, model=False)
@@ -68,7 +78,7 @@ def evaluate(rows: list[dict], cues: list[float], cfg: VadConfig, window_ms: flo
     return {'false_starts': false, 'speaking_min': round(speak_ms / 60000, 2),
             'false_per_min': round(false / (speak_ms / 60000), 3) if speak_ms else None,
             'cues': len(cues), 'detected': len(hits),
-            'latency_ms_p50': lat[len(lat) // 2] if lat else None, 'latency_ms_max': lat[-1] if lat else None}
+            'latency_ms_p50': round(lat[len(lat) // 2]) if lat else None, 'latency_ms_max': round(lat[-1]) if lat else None}
 
 
 def sweep(rows, cues, base: VadConfig | None = None, window_ms: float = 1500) -> list[dict]:
@@ -90,7 +100,7 @@ def main(argv=None) -> int:
     ap.add_argument('--json', type=Path)
     a = ap.parse_args(argv)
     rows = load_trace(a.trace)
-    cues = [float(x) for x in a.cues.read_text().split()] if a.cues else []
+    cues = [t for t, _ in load_cues(a.cues)] if a.cues else []
     res = sweep(rows, cues, window_ms=a.window_ms)
     print(f'{"th":>4} {"ms":>4} {"tự ngắt/phút":>13} {"bắt được":>9} {"p50 ms":>7} {"max ms":>7}')
     for r in res:

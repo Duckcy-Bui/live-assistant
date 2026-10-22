@@ -1,0 +1,31 @@
+id	profile	reference
+W01	code	Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.
+W02	code	Trong traceback này, tên hàm nào xuất hiện ở dòng cuối cùng?
+W03	code	Giải thích sự khác nhau giữa một commit và một branch trong Git.
+W04	code	Tôi cần kiểm tra kết quả pytest trước khi sửa đoạn mã này.
+W05	code	WebSocket đang mất kết nối, hãy chỉ tôi bước kiểm tra đầu tiên.
+W06	code	Ứng dụng FastAPI chỉ được lắng nghe trên localhost của máy này.
+W07	code	Đoạn TypeScript này đang gọi API nhưng chưa xử lý lỗi trả về.
+W08	code	Đừng chạy lệnh hộ tôi, hãy đọc rõ từng bước cần làm.
+W09	nestwidget	Trong NestWidget, AI Generation tạo bản nháp dựa trên Brief đã chọn.
+W10	nestwidget	Đọc phần Brand Context trước khi tạo một Shot mới trong Canvas.
+W11	nestwidget	Tôi muốn so sánh các Clip versions trước khi chọn Merge hoặc Enhance.
+W12	nestwidget	Video workflow này dùng UGC để giới thiệu sản phẩm trên Shopify.
+W13	nestwidget	Widget shoppable cần hiển thị sản phẩm phù hợp với nội dung Instagram.
+W14	nestwidget	Assistant đang gợi ý bước nào cho video trong Canvas của tôi?
+W15	nestwidget	Outfy được nhắc đến ở phần nào của tài liệu sản phẩm này?
+W16	nestwidget	Hãy chỉ rõ mối liên hệ giữa Brief và Shot trong hình đang chia sẻ.
+W17	viet-tai-lieu	Viết lại đoạn mở đầu cho ngắn hơn nhưng giữ nguyên ý chính.
+W18	viet-tai-lieu	Tài liệu Markdown này cần thêm mục lục và nguồn tham khảo.
+W19	viet-tai-lieu	Tôi muốn xuất bản PDF sau khi kiểm tra bố cục trong Word.
+W20	viet-tai-lieu	Tệp DOCX đang có một heading dài và khó hiểu với người đọc.
+W21	viet-tai-lieu	Hãy giữ nguyên số liệu đã xác nhận trong báo cáo mẫu này.
+W22	viet-tai-lieu	Trong Google Docs, tôi cần tự kiểm tra lại phần trích dẫn.
+W23	viet-tai-lieu	Slide này thiếu nguồn, đừng tự thêm một kết quả khảo sát giả.
+W24	chung	Mở Firefox rồi chọn cửa sổ mẫu trước khi bắt đầu chia sẻ.
+W25	chung	Tôi đang dùng tai nghe Bluetooth và micro có thể hơi nhỏ.
+W26	chung	Con trỏ đang ở bên trái, cạnh nút chia sẻ màn hình.
+W27	chung	Hãy tạm dừng nhìn để tôi đổi sang một cửa sổ khác.
+W28	chung	Tạm dừng nghe rồi chỉ tôi cách bật lại bằng nút trên trang.
+W29	chung	Live Assistant chỉ hướng dẫn, tôi sẽ tự bấm và nhập nội dung.
+W30	chung	Hồ sơ việc hiện tại là Chung, chưa có ghi chú buổi trước.
