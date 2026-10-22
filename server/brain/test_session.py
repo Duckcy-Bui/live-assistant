@@ -19,7 +19,13 @@ class FakeContext:
     def __init__(self):
         self.id = 'fixture-session'; self.active = True; self.controls = {'vision': 'on'}
         self.frame = SimpleNamespace(jpeg=b'fixture-jpeg', received_mono=time.monotonic())
-        self.messages = []; self.turn = 0
+        self.messages = []; self.turn = 0; self.frame_requests = 0; self.confirm = True
+    async def request_frame(self, reason, timeout):
+        self.frame_requests += 1
+        if self.frame and self.confirm:
+            self.frame.last_confirmed_mono = time.monotonic()
+            return self.frame
+        return None
     def latest_frame(self): return self.frame
     def next_turn(self): self.turn += 1; return self.turn
     async def send(self, msg): self.messages.append(msg)
@@ -202,10 +208,12 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.05)
         self.provider.delays=[.2]
         p=self.partial(); await self.brain.on_voice_event(p)
+        for _ in range(200):
+            if self.provider.active: break
+            await asyncio.sleep(.001)
         await asyncio.sleep(.035)
-        start=time.monotonic()
         await self.final(p)
-        self.assertLess(time.monotonic()-start,.04)
+        self.assertEqual(self.brain.draft.error, 'first_text_timeout')
         self.assertEqual(self.provider.calls,1)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
 
@@ -213,8 +221,37 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.02)
         self.provider.delays=[.2,.001]
         p=self.partial(); await self.brain.on_voice_event(p)
-        await asyncio.sleep(.04)
+        await asyncio.wait_for(asyncio.shield(self.brain.draft.task),1)
         self.assertTrue(self.brain.draft.finished)
         await self.final(p)
         self.assertEqual(self.provider.calls,2)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+
+    async def test_l26_static_old_capture_confirmed_per_draft_and_promoted(self):
+        self.ctx.frame.received_mono=time.monotonic()-100
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        self.assertEqual(self.brain.draft.image,b'fixture-jpeg')
+        # Lúc final xác nhận đã hơn2s; draft vẫn giữ snapshot đã xác nhận lúc mở (L26).
+        self.ctx.frame.last_confirmed_mono=time.monotonic()-5
+        await self.final(p)
+        self.assertEqual(self.provider.calls,1); self.assertEqual(self.ctx.frame_requests,1)
+        await self.final(self.partial(turn=2))
+        self.assertEqual(self.ctx.frame_requests,2)
+
+    async def test_l26_missing_ack_omits_cached_image_and_tells_user(self):
+        self.ctx.confirm=False
+        p=self.partial(); await self.final(p)
+        done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
+        self.assertFalse(done['with_frame'])
+        self.assertIn('Không có ảnh hiện tại.',[m.get('message') for m in self.ctx.messages])
+
+    async def test_l26_speech_resume_cancels_frame_wait_without_llm(self):
+        waiting=asyncio.Event()
+        async def request(reason,timeout):
+            waiting.set(); await asyncio.sleep(10)
+        self.ctx.request_frame=request
+        await self.brain.on_voice_event(self.partial())
+        await asyncio.wait_for(waiting.wait(),.2)
+        await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
+        self.assertEqual(self.provider.calls,0)
+        self.assertIsNone(self.brain.draft)

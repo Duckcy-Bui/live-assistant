@@ -1,6 +1,6 @@
 # Brain runtime — hợp đồng T4.1
 
-Thiết kế GĐ1 đã duyệt. Bản này đồng bộ L-08, L-11, L-13 và L-17..L-25, thay bản nháp T2.2. `server/brain/` sở hữu provider, model, điều phối, context và sổ tiền; `server/voice/` sở hữu STT/TTS; `server/app/` sở hữu WebSocket và cache ảnh.
+Thiết kế GĐ1 đã duyệt. Bản này đồng bộ L-08, L-11, L-13 và L-17..L-26, thay bản nháp T2.2. `server/brain/` sở hữu provider, model, điều phối, context và sổ tiền; `server/voice/` sở hữu STT/TTS; `server/app/` sở hữu WebSocket và cache ảnh.
 
 ## 1. API đang triển khai
 
@@ -17,7 +17,7 @@ await brain.on_disconnect()
 await brain.close()
 ```
 
-`ctx`: id, active, controls, latest_frame(), next_turn(), async send(dict). `voice`: set_stt_prompt(prompt) trả epoch; speak(turn,prefetch=True,budget=gate) trả SpeechStream có feed/end/done/cancel/promote. `BrainEngine(provider,budget,rates,Policy,trace=callback,reserve_estimator=...)` chạy một generation tại một thời điểm; `generate(prompt,on_text=async_callback,system,image,history,heavy,budget)` trả Generation. Provider inject được, `stream(...)` là async generator của StreamEvent(text|usage|done); AsyncProvider dùng HTTPX async và đóng response context khi huỷ. Không dùng urllib trong vòng hội thoại.
+`ctx`: id, active, controls, latest_frame(), async request_frame(reason,timeout), next_turn(), async send(dict). `voice`: set_stt_prompt(prompt) trả epoch; speak(turn,prefetch=True,budget=gate) trả SpeechStream có feed/end/done/cancel/promote. `BrainEngine(provider,budget,rates,Policy,trace=callback,reserve_estimator=...)` chạy một generation tại một thời điểm; `generate(prompt,on_text=async_callback,system,image,history,heavy,budget)` trả Generation. Provider inject được, `stream(...)` là async generator của StreamEvent(text|usage|done); AsyncProvider dùng HTTPX async và đóng response context khi huỷ. Không dùng urllib trong vòng hội thoại.
 
 Một BrainSession chỉ có một draft đang hoạt động. Mỗi draft tối đa hai attempt (primary + hedge), toàn session tối đa hai HTTP LLM active. Đóng stream không xong thì engine bị khoá, không mở generation mới. UUID request là định danh ledger, không lấy từ nội dung model. Error chỉ có mã; không echo body upstream/key.
 
@@ -36,6 +36,8 @@ Chỉ thêm user vào history khi final; assistant history chỉ gồm SpeechRes
 ## 3. Hồ sơ, ảnh và quyền nhìn
 
 Loader profiles theo L-08: system.md + hai xuống dòng + prompt riêng. initial_prompt chỉ truyền STT. Map profile_epoch giữ đúng system tương ứng cả khi đổi hồ sơ giữa một utterance; profile mới có hiệu lực STT từ speech_start kế tiếp. Lịch sử tách theo profile.
+
+L-26: mỗi khi mở draft hoặc bản final mới, brain gọi ctx.request_frame và chờ tối đa2000ms. Trang trả khung mới hoặc unchanged; unchanged cập nhật last_confirmed_mono. Không có ACK thì request LLM không kèm ảnh và có lời “Không có ảnh hiện tại”; vision pause/off không xin và không gửi ảnh. Promote draft đã mở không xin lại và không làm mới deadline.
 
 Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ảnh cache mới nhất**. unchanged phải khớp request và phiên chia sẻ mới được xác nhận; không tạo ảnh nếu cache không có. Transport sở hữu last_confirmed_mono và thời điểm nhận ảnh. Brain không lưu ảnh vào history, trace hoặc đĩa. Vision pause/off phải gọi brain.on_client với controls vision=paused/off để huỷ cả request đang giữ snapshot; chỉ xoá cache transport là chưa đủ. Disconnect/stop cũng huỷ. Byte đã gửi upstream không thu hồi được.
 
