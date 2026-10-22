@@ -48,6 +48,16 @@ def load_config(path):
             data = tomllib.load(source)
     except (OSError, tomllib.TOMLDecodeError):
         raise ConfigError('Không đọc được config TOML') from None
+    return parse_config(data, path)
+
+
+def parse_config(data, path):
+    """Nhận dict TOML từ app; vẫn áp dụng cùng schema, không tạo file trung gian."""
+    path = Path(path).resolve()
+    root = path.parent.parent
+    main = root.parents[1] if root.parent.name == '.worktrees' else root
+    if not isinstance(data, dict):
+        raise ConfigError('Config phải là bảng TOML')
     if data.get('version') != 1 or isinstance(data.get('version'), bool):
         raise ConfigError('Config cần version=1')
     if set(data) - {'version', 'app', 'voice', 'brain', 'tts', 'cost'}:
