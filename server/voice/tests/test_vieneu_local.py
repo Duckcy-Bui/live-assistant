@@ -292,11 +292,11 @@ def test_five_long_sentences_all_vieneu_zero_shop_calls(worker):
 
 
 def test_rest_seg_shop_opens_half_second_before_previous_ends():
-    v = Rec('vieneu_local', [(None, 0.0, OUT_RATE), (None, None, 0)])          # câu 1 phát 1,0 s; câu 2 treo
+    v = Rec('vieneu_local', [(None, 0.0, 3 * OUT_RATE), (None, None, 0)])      # câu 1 phát 3,0 s; câu 2 treo
     shop = Rec('openai', [(None, None, 0)], sends_text_out=True)               # shop cũng treo
     piper = Rec('piper', [(None, 0.0, 2400)])
     res, events, t0, starts = play_realtime([v, shop, piper], rest_cfg(), 'Câu một ở đây. Câu hai ở đây.')
-    end0 = starts[0] + 1.0
+    end0 = starts[0] + 3.0
     assert len(shop.calls) == 1 and abs(shop.calls[0] - (end0 - 0.5)) < 0.15, (shop.calls[0] - t0, end0 - t0)
     assert len(piper.calls) == 1 and abs(piper.calls[0] - (end0 + 1.5)) < 0.15
     assert res.completed and [e['engine'] for e in events if e['type'] == 'voice.notice'
@@ -397,3 +397,23 @@ def test_bridge_forwards_local_tts_notices():
     assert [e['code'] for e in hk.events if e.get('type') == 'voice.notice'] == ['tts_local_recovering',
                                                                                  'tts_local_ready']
     assert vl._LISTENERS == []
+
+
+def test_rest_seg_short_previous_waits_for_vieneu_1s():
+    """Đo GPU 23:33 (W09): câu trước ngắn, mốc "phát xong − 0,5 s" đã qua, nhưng VieNeu vừa bắt đầu câu sau và
+    ra tiếng sau 0,3 s: không mở shop (shop cần ~1 s mới có tiếng, không giúp gì)."""
+    v = Rec('vieneu_local', [(0.0, 0.0, OUT_RATE // 2), (0.0, 0.3, OUT_RATE)], reports_start=True)
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, starts = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(),
+                                            'Câu một ở đây. Câu hai ở đây.')
+    assert res.completed and shop.calls == []
+    assert not [e for e in events if e['type'] == 'voice.notice']
+
+
+def test_rest_seg_vieneu_started_but_silent_opens_shop_after_1s():
+    v = Rec('vieneu_local', [(0.0, 0.0, OUT_RATE // 2), (0.0, None, 0)], reports_start=True)   # câu 2 treo
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, starts = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(),
+                                            'Câu một ở đây. Câu hai ở đây.')
+    assert len(shop.calls) == 1 and 0.95 <= shop.calls[0] - t0 <= 1.2, shop.calls[0] - t0
+    assert res.completed

@@ -65,16 +65,21 @@ def vram_mib(pid: int | None) -> int | None:
 async def one(eng, cfg, text: str) -> dict:
     events, controls, pcm = [], [], bytearray()
     st = None
+    loop = asyncio.get_running_loop()
+    head, starts = [loop.time()], {}
 
     async def emit(e):
         events.append(e)
 
-    async def ctl(m):
+    async def ctl(m):                                   # trang giả phát đúng thời gian thực, câu nối câu
         controls.append(m)
-        if m['type'] == 'tts_end':                      # giả lập trang đã phát xong
-            st.on_client({'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'start'})
-            st.on_client({'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'end',
-                          'played_ms': m['samples'] * 1000 // 24000})
+        if m['type'] == 'tts_start':
+            starts[m['seg']] = s = max(loop.time(), head[0])
+            loop.call_at(s, st.on_client, {'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'start'})
+        elif m['type'] == 'tts_end':
+            head[0] = e = starts[m['seg']] + m['samples'] / 24000
+            loop.call_at(e, st.on_client, {'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'end',
+                                           'played_ms': m['samples'] * 1000 // 24000})
 
     async def aud(a):
         pcm.extend(a.pcm)
@@ -147,7 +152,7 @@ async def run(out: Path, only: set[str] | None, kill_test: bool, fake: bool = Fa
         'first_s_max': firsts[-1], 'hedge_fired': len(guard.calls), 'shop_calls': len(guard.calls),
         'won_by': {e: sum(1 for r in rows if r['engines'][:1] == [e]) for e in ('vieneu_local', 'openai', 'piper')},
         'all_completed': all(r['completed'] for r in rows), 'vnd': sum(r['vnd'] for r in rows),
-        'rtf_p50': statistics.median(r['total_s'] / r['audio_s'] for r in rows if r['audio_s']),
+        'play_overrun_s_max': max(round(r['total_s'] - r['audio_s'], 3) for r in rows),   # total gồm cả thời gian phát
         'restart': restart, 'hedge_marks': [list(cfg.hedge_first_s), list(cfg.hedge_rest_s)]}
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     (out / 'rows.json').write_text(json.dumps({'summary': summary, 'rows': rows}, ensure_ascii=False, indent=1))

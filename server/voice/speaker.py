@@ -353,12 +353,13 @@ class SpeechStream:
         Mốc mở tầng i+1 (T4.40):
         - seg 0: cfg.hedge_first_s[i], tính từ lúc tầng 0 thật sự bắt đầu câu (engine có `reports_start`, vd worker
           VieNeu báo hết xếp hàng; engine khác: lúc gửi) hoặc lúc promote.
-        - seg ≥1: lúc câu trước dự kiến phát xong + cfg.hedge_rest_s[i] (số âm = mở sớm hơn). Câu sau xếp hàng
-          trong worker khi câu trước còn đang phát thì không mở shop."""
+        - seg ≥1: muộn hơn trong hai mốc: mốc của seg 0 ở trên, và lúc câu trước dự kiến phát xong +
+          cfg.hedge_rest_s[i] (số âm = mở sớm hơn). Tức là chỉ mở shop khi tầng 0 đã chạy câu này đủ lâu mà chưa
+          có tiếng VÀ sắp tới lúc cần phát. Câu sau xếp hàng trong worker khi câu trước còn đang phát thì không mở."""
         race = _Race()
         loop = asyncio.get_running_loop()
         first = seg.idx == 0
-        delays = list(self.cfg.hedge_first_s if first else self.cfg.hedge_rest_s)
+        fd, rd = list(self.cfg.hedge_first_s), list(self.cfg.hedge_rest_s)
 
         def start(i: int) -> None:
             if i:
@@ -369,7 +370,7 @@ class SpeechStream:
         try:
             start(0)
             t0 = loop.time()
-            wait_start = first and getattr(self.engines[0], 'reports_start', False)
+            wait_start = getattr(self.engines[0], 'reports_start', False)
             for i in range(1, len(self.engines)):
                 while True:
                     race.changed.clear()
@@ -385,24 +386,22 @@ class SpeechStream:
                         continue
                     if all(t.done() for t in race.tasks.values()):
                         break                                   # mọi tầng đang chạy đều lỗi: sang tầng sau ngay
-                    if i - 1 >= len(delays):
+                    if i - 1 >= len(fd) or (not first and i - 1 >= len(rd)):
                         await race.changed.wait()               # hết mốc: chỉ sang tầng sau khi tầng trước lỗi
                         continue
+                    if wait_start and 0 not in race.started:
+                        await race.changed.wait()               # còn xếp hàng trong worker: chưa tính giờ
+                        continue                                # (treo thì timeout byte đầu của tầng 0 lo)
                     now = loop.time()
-                    if first:
-                        if wait_start and 0 not in race.started:
-                            await race.changed.wait()           # còn xếp hàng trong worker: chưa tính giờ
-                            continue                            # (treo thì timeout byte đầu của tầng 0 lo)
-                        base = max(t0, race.started.get(0, t0)) if wait_start else t0
-                        left = base + delays[i - 1] - now
-                        tick = left
-                    else:
+                    left = max(t0, race.started.get(0, t0)) + fd[i - 1] - now
+                    tick = left
+                    if not first:
                         end = self._play_end(seg.idx - 1, now)
                         if end is None:                         # câu trước còn đang sinh: chưa tính giờ
-                            left, tick = 1.0, 0.1
+                            left, tick = max(left, 0.1), 0.1
                         else:
-                            left = end + delays[i - 1] - now
-                            tick = min(left, 0.1)               # mốc trượt theo audio mới của câu trước
+                            left = max(left, end + rd[i - 1] - now)
+                            tick = min(left, 0.1)               # trang báo phát chậm/nhanh thì mốc đổi theo
                     if left <= 0:
                         break
                     try:
