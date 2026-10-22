@@ -1,21 +1,23 @@
 # Buổi nghiệm thu giai đoạn 2 cùng chủ dự án
 
-Bản kịch bản cập nhật T4.14 ngày 22/10/2026 theo L-19/L-21 và L-24–L-28. Thời lượng khoảng **20 phút**. Theo L-06, gom thử chia sẻ cửa sổ thật qua GNOME và đo giọng thật vào cùng buổi. Đây là kế hoạch tổ chức, chưa phải kết quả nghiệm thu. [Hướng dẫn cho chủ dự án](g2-quickstart.md).
+Bản kịch bản cập nhật T5.9 ngày 22/10/2026 theo L-19/L-21 và L-24–L-31, T5.1/T5.2/T5.4 đã gộp. Thời lượng cùng chủ dự án khoảng **20 phút**, chuẩn bị/đối soát tiền làm ngoài phần này. Theo L-06, gom thử chia sẻ cửa sổ thật qua GNOME và đo giọng thật. Đây là kế hoạch, chưa phải kết quả nghiệm thu. [Hướng dẫn nhanh](g2-quickstart.md) và [hướng dẫn hiện hành](user-guide.md).
 
 **Trạng thái duyệt:** GĐ1 đã được duyệt tại L-17–L-21. Chờ im `end_of_turn_silence_ms=5000`, có gửi ngay; `speculative_stt=true` và soạn LLM/TTS ở nền theo L-22, trần mới **40đ/lượt** theo L-27. Ngưỡng L-04 đã được duyệt tại L-18; GĐ3 thường ≤3,5 giây, nghĩ kỹ ≤10 giây theo L-19; nghiệm thu tính từ `turn_final_ms` theo L-21. L-20 chốt Capture 50%; người thực hiện kiểm tra lại chứ không tự đổi thiết bị. Chỉ mời khi bản tích hợp thật sẵn sàng và các sửa lỗi T4.10–T4.13 đã được la-lead kiểm lại; quyết định sửa lỗi chưa phải bằng chứng chạy đạt.
 
-**Giới hạn đang theo dõi:** TTS có thể chuyển coral → Gemini TTS → Piper, làm đổi giọng, chi phí và thời gian chờ. [Tự thử T4.6 của la-lead](../spike/t4.6-lead-selftest-20261022.md) dùng giọng Piper và trang giả lập, chưa có loa/micro thật; các mốc byte TTS và WER giọng tổng hợp không đại diện độ trễ nghe thật hoặc giọng chủ dự án. Không hứa số trước buổi đo. Mất câu đầu, kể cả có chữ hoặc câu sau, vẫn phải ghi lỗi; không lấy đổi giọng dự phòng làm lý do bỏ lượt chậm.
+**Giới hạn đang theo dõi:** L-31 chỉ còn `gpt-4o-mini-tts` coral → **Piper trong máy**; giọng dự phòng khác, Gemini đã bỏ khỏi chuỗi chạy. Câu đầu chưa có audio sau **2,5 giây**, câu sau sau **4 giây** thì mở Piper; đây là thời điểm mở dự phòng, không phải cam kết độ trễ đầu cuối. L-31 dừng API thật đến khi la-lead cho phép lại; không tự mở buổi thật chỉ vì đã có kịch bản. [Tự thử T4.6](../spike/t4.6-lead-selftest-20261022.md) dùng giọng Piper/trang giả lập và chuỗi cũ, chưa có loa/micro thật. Mốc byte TTS và WER giọng tổng hợp không đại diện giọng chủ dự án hoặc âm ra loa. Không hứa số trước buổi đo; mất câu đầu vẫn ghi lỗi, không bỏ lượt chậm vì đổi giọng.
 
 ## 1. Chuẩn bị trước, không tính vào thời gian của chủ dự án
 
 la-lead chỉ mời chủ dự án khi la-qa xác nhận các mục sau đã sẵn sàng:
 
 - Từ cây chính, chạy `bin/live-assistant` (dùng `config/config.toml`, module thật). Lệnh tự chờ `/ready`, kiểm CSP rồi mở Firefox tại `http://127.0.0.1:8770/`; chuẩn bị trước để thời gian nạp Whisper/VAD không chiếm buổi thử. Thiếu CSP hoặc chưa ready thì xử lý trước, không mời chủ dự án bỏ qua cảnh báo. Không dùng `--fake` để nghiệm thu. Nếu đã có máy chủ, launcher chỉ mở trang: xác nhận đúng bản thật/cấu hình và terminal đang giữ nó, không mở máy chủ thứ hai. Có micro, giọng đọc và bộ đo đến lúc phát âm ra loa.
+- Ghi trạng thái **“Tôi đang dùng tai nghe”** (T5.2): GĐ2 dùng loa thì để trống, mặc định half-duplex; tai nghe thật thì có thể tích và ghi thiết bị/chế độ được máy chủ xác nhận. Ô không tự chọn thiết bị, không lưu qua tải lại trang. Không đổi thiết bị hoặc lấy nói chen GĐ3 làm điều kiện thay cho buổi GĐ2. Giữ cùng cặp thu/phát và trạng thái ô cho cả phép đo; đổi phải hiệu chỉnh lại.
+- Giữ `[brain.policy] voice_commands=false` theo T5.1 cho GĐ2. Đổi hồ sơ/nghe/nhìn/hủy/dừng bằng giao diện. Tiền tố nghĩ kỹ/kĩ trong chính câu hỏi và xong/hết cuối câu vẫn hoạt động; không thử nhóm điều khiển nói đang tắt như thể đã bật. Lệnh `bin/la-ctl` đã gộp, nhưng phím GNOME chưa tự gán: theo [README](../../server/app/README.md#phím-tắt-gnome-t54) và [hướng dẫn dùng](user-guide.md#phím-tắt-ngoài-trang). `rechoose` vẫn cần bấm trên trang; sau Dừng phiên phải bấm Bắt đầu, không dùng la-ctl để bật lại.
 - Ghi đúng `speech_end_ms` theo L-01, tách `turn_final_ms`; dùng các tên L-14 và phần sửa L-14b. Quy đổi `playback_start_ms` về đồng hồ máy chủ bằng ping WS. Đo click qua loa/micro cho từng cặp thiết bị thu/phát để có `device_roundtrip_ms` (trường `roundtrip_ms`), không tự đổi thiết bị của chủ dự án. Độ trễ nghiệm thu L-21 = `playback_start_ms − turn_final_ms + device_roundtrip_ms`; báo thêm số từ `speech_end_ms` để tham khảo. Giữ riêng `output_latency_ms`; không cộng thêm đường ra vào số đi-về. Nếu chưa đo click, dùng tổng outputLatency/inputLatency với nhãn `estimated`; thiếu cả dữ liệu ước tính thì để `null` và chưa tính đạt. Thiếu căn chỉnh đồng hồ cũng chưa kết luận được độ trễ nghe thật.
 - la-voice đã kiểm tra tiếng vọng bằng loa và micro trong máy theo L-06; ghi hạn chế còn lại. Không dùng thời gian của buổi này để thay việc đo tiếng vọng.
-- Quyền gửi dữ liệu và nơi nhận đã được chủ dự án duyệt. Có đủ ngân sách API **của cả team**, đã tính cả TTS và các lượt thử lại. la-lead chốt khoản dành cho buổi này trước; không tự nâng trần 20.000đ/ngày.
+- Quyền gửi dữ liệu và nơi nhận đã được chủ dự án duyệt. Có đủ ngân sách API **của cả team**, đã tính TTS/thử lại và tiền shop ngoài ledger. La-lead cho phép cửa sổ chạy thật theo L-31, chốt khoản buổi này và giữ các agent khác không gọi API trong khoảng đối soát; không tự nâng trần 20.000đ/ngày. Chuẩn bị usage-before theo mục dưới trước cuộc gọi trả tiền đầu tiên.
 - Kiểm tra cấu hình theo L-11/L-22/L-27: lượt thường Haiku 4.5, mở thêm Haiku sau 3,9 giây chưa có chữ; Sonnet 5.5 khi câu mở đầu bằng **“nghĩ kỹ” hoặc “nghĩ kĩ”** (L-28: NFC, bỏ dấu câu đầu), mở Haiku dự phòng sau 5 giây. Mỗi bản soạn tối đa hai attempt, mỗi phiên hai request LLM đồng thời, mỗi lượt bốn bản soạn nền/**40đ**; chỉ soạn khi ngừng ≥700 ms và chữ đổi, STT tạm ở 450 ms. Hết trần nền thì chờ chốt; TTS thiếu ngân sách nền phải hoãn đến chốt, không bỏ câu; lúc đó dùng ngân sách ngày. Theo L-25, chữ đầu 8 giây/toàn bản 12 giây tính từ request của bản đó, không reset khi chốt; có chặn 12 giây sau chốt nếu chưa phát được gì. Không Gemini LLM. Đây là giới hạn xử lý, không thay mục tiêu độ trễ; ghi model yêu cầu/model thắng thật và tiền của cả hai request.
-- Kiểm tra chuỗi giọng đọc L-12 bằng lỗi giả trước: coral → Gemini TTS → Piper cục bộ. Không đổi sang dịch vụ ngoài phạm vi dữ liệu đã được phép. Nếu chưa có giọng dự phòng đã kiểm chứng, ghi rõ hạn chế; không hứa chỉ có chữ là đã đạt phần nghe.
+- Kiểm tra chuỗi giọng đọc L-31 bằng lỗi giả trước: coral → Piper cục bộ, không có Gemini được bật trong config. Ghi lần chuyển giọng và câu mất/lỗi theo metadata, không hứa có chữ là đạt phần nghe. Việc đọc module usage shop là GET riêng, chỉ làm khi được la-lead cho phép, không dùng để phát sinh lượt LLM/TTS thử thêm.
 - Có chế độ chỉ nhận dạng giọng nói trong máy, không gọi model trả lời hoặc TTS, để đọc 30 câu WER. Nếu chưa có công cụ này, báo la-lead chuẩn bị trước; kịch bản không giả định một nút hay lệnh chưa tồn tại.
 - Chốt trước danh sách từ Whisper trong `profiles/manifest.toml`, commit cấu hình và bộ 30 câu ở `docs/spec/g2-wer-script.tsv`. Không đưa câu chuẩn vào `initial_prompt`.
 - la-qa chuẩn bị các nguồn hình mẫu trong `tests/fixtures/` và đáp án. Dùng một cửa sổ thật mở các nguồn này: lỗi terminal, trang tài liệu, bảng số và trang có nút/nhãn rõ. Tạo sẵn ít nhất hai phiên bản có khác biệt để kiểm tra ảnh mới. Nếu cần thêm tệp mẫu, la-qa tạo trong phần mình sở hữu.
@@ -25,15 +27,40 @@ la-lead chỉ mời chủ dự án khi la-qa xác nhận các mục sau đã s�
 
 Nếu một mục chưa sẵn sàng, báo la-lead phần còn thiếu trước khi mời chủ dự án. Không dùng số giả để lấp kết quả.
 
+### Đối soát tiền trước và sau buổi
+
+Người phụ trách chạy từ cây chính trong **một terminal riêng** với terminal giữ máy chủ. Các lệnh chụp sau gọi **một GET** mỗi lần tới shop, chỉ đọc tổng cộng dồn **cả key**, không phải tiền riêng phiên hoặc ngày. Không lọc bằng ngày để tách agent: endpoint hiện không thực hiện bộ lọc đó. Module tự đọc key từ đường dẫn chuẩn, không truyền/in key ra lệnh. Lần soạn tài liệu này không chạy các lệnh.
+
+1. La-lead bảo đảm không có request cũ còn đang chạy/tính tiền và không agent khác gọi API trong cả khoảng. Nạp máy chủ/bộ đo xong, ghi commit, giờ và cấu hình. Ưu tiên buổi không qua nửa đêm vì snapshot ledger mặc định lấy tổng ngày; nếu qua ngày phải để QA đối soát riêng, không lấy hiệu hai ngày khác nhau.
+2. **Trước** lượt trả tiền đầu tiên, tạo cặp tệp mới cho buổi, không ghi đè kết quả cũ:
+
+```bash
+cd /home/duckcy/work/live-assistant
+G2_RUN="data/acceptance/g2-$(date +%Y%m%d-%H%M%S)"
+.venv/bin/python -m server.voice.spike.shop_usage --out "$G2_RUN/usage-before.json"
+```
+
+3. Chạy đúng buổi đã phân công. Ghi tiền phiên/ID lượt ở đầu-cuối. **Sau** lượt cuối và Dừng phiên, chờ các request đã đóng, ghi khoản còn `unknown` và shop cập nhật; không gọi thêm LLM/TTS để thử. Trong cùng terminal còn biến `G2_RUN`, chụp sau và so cặp tệp:
+
+```bash
+.venv/bin/python -m server.voice.spike.shop_usage --out "$G2_RUN/usage-after.json"
+.venv/bin/python -m server.voice.spike.shop_usage --diff "$G2_RUN/usage-before.json" "$G2_RUN/usage-after.json" > "$G2_RUN/cost-diff.json"
+```
+
+`--out` chụp kèm ledger ngày ở chế độ chỉ đọc; **`--diff` chỉ so JSON cục bộ, không gọi mạng**. Giữ cả hai tệp và cost-diff cùng báo cáo QA, không chia sẻ tài khoản/key/headers. Nếu ledger không có hoặc hai tệp không cùng khoảng/ngày, chưa đủ phép so; QA bổ sung số ledger đầu-cuối đúng buổi thay vì đoán.
+
+4. `shop_delta_vnd` = tiền shop sau−trước; `ledger_delta_vnd` = đồng hồ ledger sau−trước. Khi delta shop **>0** và cửa sổ sạch, tính `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delta_vnd × 100`; đạt G2-03 khi **≤10%**. `diff_pct` của công cụ có dấu, so **trị tuyệt đối**; đối chiếu cả `within_10pct`, `ledger_unknown_delta_vnd` và tiền hiển thị trên UI. Không tự trừ unknown hoặc tiền request bị hủy để biến kết quả thành đạt.
+5. Shop chưa cập nhật, delta≤0, thiếu ledger, request từ agent khác lọt vào hoặc request cũ tính muộn thì ghi **chưa đối chiếu/không hợp lệ**, dù cờ `within_10pct` có thể true khi cả hai delta bằng 0. Lấy thêm snapshot chỉ khi lead sắp xếp được khoảng đọc hợp lệ; giữ bản cũ và ghi lý do, không thay cặp số để chọn kết quả đẹp. Không kéo dài thời gian chủ dự án chỉ để đợi shop; còn thiếu thì bổ sung sau.
+
 ## 2. Lịch 20 phút
 
 | Thời gian | Chủ dự án làm gì | Người phụ trách và bằng chứng |
 |---|---|---|
-| Phút 0–2 | Nghe giới thiệu ngắn; cho phép micro; bấm “Chia sẻ cửa sổ”, tự chọn cửa sổ mẫu trong hộp thoại GNOME | la-frontend kiểm tra có hình và con trỏ thật; la-qa ghi kết quả cho phép/chặn/chọn nguồn; không chụp màn hình riêng tư |
+| Phút 0–2 | Nghe giới thiệu; cho phép micro; chọn cửa sổ mẫu trong GNOME; kiểm ô tai nghe đúng thiết bị | la-frontend kiểm hình/con trỏ; la-qa xác nhận đã có usage-before trước lượt trả tiền và ghi quyền/chế độ; không chụp màn hình riêng tư |
 | Phút 2–5 | Đọc 30 câu mẫu bằng giọng thường ngày, khoảng một câu mỗi 6 giây; không cần đọc như phát thanh viên | la-voice nhận dạng trong máy, không trả lời bằng TTS; la-qa giữ văn bản chuẩn và bản nhận dạng theo mã câu, không lưu âm thanh mặc định |
 | Phút 5–15 | Hỏi đáp liên tục 10 phút với các thẻ ở mục 4; khoảng 30 lượt; gồm thử chờ 5 giây/nói tiếp/gửi ngay, tránh nói chen khi lời cũ chưa xong | la-qa đo từng lượt ≤6 giây từ turn_final_ms và lỗi; la-frontend theo dõi hình mới/con trỏ; ghi tổng tiền cả model và giọng đọc |
 | Phút 15–17 | Thử hai lượt mở đầu “nghĩ kỹ”/“nghĩ kĩ” theo mục 4; chỉ hỏi tiếp khi lời cũ xong | la-qa ghi STT, model yêu cầu/thắng thật, độ trễ và chuyển giọng dự phòng; báo riêng với ngưỡng nghĩ kỹ ≤10 giây |
-| Phút 17–20 | Thử tạm dừng nhìn/nghe rồi bật lại bằng nút; thử Hủy câu trả lời/Esc, rồi Dừng phiên; xem kết quả/góp ý cùng la-lead | Ghi thời điểm dừng và trạng thái; trình số đã có, phần thiếu giữ chưa đo; chủ dự án quyết định qua la-lead. Kết thúc bằng Ctrl+C ở terminal giữ máy chủ |
+| Phút 17–20 | Thử tạm dừng nhìn/nghe bằng nút hoặc phím đã gán; Hủy câu trả lời/Esc, rồi Dừng phiên; xem số/góp ý | Ghi trạng thái, tiền cuối; sau khi request đóng chụp usage-after/so tiền ngoài phần chủ dự án. Thiếu số giữ chưa đo. Kết thúc máy chủ bằng Ctrl+C đúng terminal |
 
 Nếu đọc 30 câu cần lâu hơn hoặc chưa kịp một bước, báo la-lead phần còn thiếu và hẹn bổ sung; không kéo buổi quá 20 phút hoặc tự coi đủ mẫu. Một câu bị đọc vấp phải ghi lý do đọc lại; không loại câu chỉ vì Whisper nhận sai. Giữ kết quả cũ của mọi lần thử lại và lý do, không thay lượt chậm bằng lượt nhanh.
 
@@ -95,8 +122,8 @@ Mục tiêu lượt nghĩ kỹ là **≤10 giây theo L-19**, tính L-21 như l�
 ## 5. Thử quyền riêng tư và dừng phiên
 
 1. Bấm “Tạm dừng nhìn”, đổi hình mẫu, hỏi nội dung hiện tại. Trợ lý phải nói không thấy hình mới; bộ đo xác nhận không có lần lấy/gửi ảnh mới sau khi tạm dừng có hiệu lực.
-2. Bấm “Tạm dừng nghe”, nói một câu mẫu. Câu này không được thành yêu cầu. Bật lại bằng nút hoặc phím tắt; không yêu cầu dùng giọng nói qua micro đang tắt.
-3. Khi trợ lý đang phát, bấm “Hủy câu trả lời” hoặc Esc: lời cũ dừng, phiên và nghe/nhìn vẫn giữ. Hỏi một câu mới để xác nhận phiên còn dùng được. Sau đó bấm “Dừng phiên”: dừng nghe/nhìn/phát và chặn cuộc gọi mới; vẫn tính tiền đã phát sinh, bật lại bằng nút/phím tắt. Đây là hai mức theo L-10, không phải phép đo nhận lệnh nói chen của GĐ3.
+2. Bấm “Tạm dừng nghe”, nói một câu mẫu. Câu này không được thành yêu cầu. Bật lại bằng nút hoặc `bin/la-ctl listen resume` khi phiên còn hoạt động; phím GNOME chỉ dùng nếu đã gán. Không yêu cầu nói qua micro đang tắt. Có thể kiểm `vision toggle` tương tự; `rechoose` chỉ nhắc bấm trên trang, không tự mở hộp thoại.
+3. Khi trợ lý đang phát, bấm “Hủy câu trả lời” hoặc Esc: lời cũ dừng, phiên và nghe/nhìn vẫn giữ. Hỏi câu mới xác nhận phiên còn dùng được. Sau đó bấm “Dừng phiên”: dừng nghe/nhìn/phát và chặn gọi mới, tiền đã phát sinh vẫn tính. Bắt đầu lại phải bấm **Bắt đầu trên trang**, la-ctl không bật lại phiên đã dừng. Đây là hai mức L-10; cờ lệnh nói T5.1 đang tắt, không coi là đã kiểm lệnh dừng bằng lời hay nói chen GĐ3.
 4. la-qa xác nhận không có ảnh màn hình lưu mặc định. Nếu phát hiện dữ liệu riêng tư bị gửi/lưu sai, dừng phần liên quan và báo la-lead theo S1–S5.
 
 ## 6. Kết quả la-lead trình sau buổi
@@ -107,8 +134,8 @@ Mục tiêu lượt nghĩ kỹ là **≤10 giây theo L-19**, tính L-21 như l�
 | Giọng thật | Số câu đã đọc, số từ chuẩn, số từ thay/bỏ/thêm, WER chung/theo hồ sơ và lỗi thuật ngữ |
 | Phiên liên tục | Giờ bắt đầu/kết thúc từ bộ đo, thời lượng, số lượt và mọi lần gián đoạn |
 | Độ trễ | Công thức L-21 từng lượt, thêm số từ speech_end_ms; thiết bị/căn chỉnh ping/click, measured/estimated/null, giữ riêng output/roundtrip; số mẫu, trung vị, p90/p95, lớn nhất, số lỗi/vượt ngưỡng. Tách thường ≤6 giây và nghĩ kỹ ≤10 giây; tách cách chốt và giọng dự phòng, không dùng byte TTS thay tiếng ra loa |
-| Chi phí | Tiền ứng dụng, tiền shop cùng phiên, sai lệch ±10%; tính đủ giọng đọc và cả yêu cầu dự phòng/bị hủy; khoản chưa đối soát giữ rõ; tổng ngân sách team còn lại |
-| Cấu hình/duyệt | Mã commit, L-17–L-28, config/config.toml, cửa sổ 5000 ms, speculative_stt=true, giới hạn revision/attempt/40đ, cách chốt lượt, model yêu cầu/thắng và giọng thực tế, số lần chuyển dự phòng/mất câu, mốc xác nhận ảnh, Capture 50% |
+| Chi phí | usage-before/usage-after/cost-diff, delta shop/ledger/UI; tiêu chí ±10% là trị tuyệt đối sai lệch ≤10%; khoảng không có API khác, ngày/mốc/unknown và mọi request hủy; chưa hợp lệ ghi chưa đối chiếu, giữ tổng ngân sách team |
+| Cấu hình/duyệt | Mã commit, L-17–L-31, config/config.toml, 5000 ms/speculative_stt=true/40đ, voice_commands=false, ô tai nghe/chế độ/thiết bị, phím đã gán; model thắng, coral/Piper và số chuyển giọng/mất câu, mốc xác nhận ảnh, Capture 50% |
 | An toàn và trải nghiệm | Kết quả nghe/nhìn/dừng; điều khó dùng; phát hiện dữ liệu không nên gửi/lưu |
 | Quyết định | Đạt / không đạt / chưa đủ bằng chứng cho từng tiêu chí; la-lead trình chủ dự án kết luận |
 
