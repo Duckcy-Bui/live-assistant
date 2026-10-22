@@ -388,6 +388,7 @@ class FakeBrain:
         self.profile = next(p for p in PROFILES if p["id"] == DEFAULT_PROFILE)
         self.history: list[dict] = []
         self.cost_session = 0.0
+        self.cost_rows: dict[int, dict] = {}
         self._task: asyncio.Task | None = None
         self._cancel_reason = "error"
         # T5.6: tự quan sát giả, không LLM/TTS; chỉ xin khung, ghi Frame.observe rồi reset.
@@ -570,7 +571,9 @@ class FakeBrain:
                 "memory": self._mem_state()}
 
     def resume_messages(self) -> list[dict]:
-        return [{"type": "history", "items": self.history[-40:]}, self._cost(None)]
+        c = self._cost(None)
+        c["rows"] = list(self.cost_rows.values())     # nối lại: gửi toàn bộ dòng để trang dựng lại bảng
+        return [{"type": "history", "items": self.history[-40:]}, c]
 
     async def on_voice_event(self, ev: Any) -> None:
         t = ev.get("type") if isinstance(ev, dict) else getattr(ev, "type", "")
@@ -689,7 +692,10 @@ class FakeBrain:
             "sentences_played": getattr(res, "sentences_played", None),
             "deferred": None,
             "failed_segs": [0] if "lỗi giọng" in user_text.lower() else ([] if res is not None else None)})
-        await self.ctx.send(self._cost(turn, frame is not None))
+        # Như brain thật: tiền TTS có thể đến muộn → gửi dòng chưa xong, rồi cập nhật đè cùng lượt.
+        await self.ctx.send(self._cost(turn, frame is not None, completed=False))
+        asyncio.get_running_loop().call_later(0.05, lambda: asyncio.ensure_future(
+            self.ctx.send(self._cost(turn, frame is not None, completed=True))))
 
     def _timing(self, turn: int, llm_first_text_ms: float | None) -> dict:
         # Tên mốc L-14, đồng hồ máy chủ. Mốc của voice/trang lấy từ tầng /ws (ctx.turn_timing).
@@ -698,11 +704,19 @@ class FakeBrain:
                 "llm_first_text_ms": llm_first_text_ms, "tts_first_byte_ms": t.get("tts_first_byte_ms"),
                 "playback_start_ms": t.get("playback_start_ms"), "output_latency_ms": t.get("output_latency_ms")}
 
-    def _cost(self, turn: int | None, with_frame: bool = False) -> dict:
-        last = None if turn is None else {"turn": turn, "llm_model": "fake", "input_tokens": 0, "output_tokens": 0,
-                                          "with_frame": with_frame, "llm": 0.0, "tts": 0.0, "stt": 0}
-        return {"type": "cost", "currency": "VND", "session": self.cost_session, "today": 0.0,
-                "day_cap": 20000, "hour_rate": None, "estimated": True, "last": last}
+    def _cost(self, turn: int | None, with_frame: bool = False, *, completed: bool = True) -> dict:
+        """Tin cost theo websocket.md 4.8 (shape la-brain T5.15). Bản giả: 0đ, đánh dấu ước tính."""
+        last = None
+        if turn is not None:
+            last = {"turn": turn, "llm_model": "fake", "models": ["fake"], "input_tokens": 0, "output_tokens": 0,
+                    "llm_vnd": 0.0, "tts_vnd": 0.0,
+                    "tts_by_engine": {"fake": {"vnd": 0.0, "credit_usd": 0.0, "estimated": True, "unknown": False,
+                                               "requests": 1}} if completed else {},
+                    "discarded_vnd": 0.0, "total_vnd": 0.0, "credit_usd": 0.0, "estimated": True,
+                    "unknown": not completed, "completed": completed, "with_frame": with_frame, "llm_attempts": []}
+            self.cost_rows[turn] = last
+        return {"type": "cost", "currency": "VND", "credit_to_vnd": 3250, "session": self.cost_session, "today": 0.0,
+                "day_cap": 20000, "hour_rate": None, "hour_window_s": 3600, "estimated": True, "last": last, "rows": None}
 
 
 def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000, observe: bool = False,

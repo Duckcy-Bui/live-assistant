@@ -6,6 +6,7 @@ import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
 import { taoGhiNho } from './memory.js';
 import { chuQuanSat } from './observe-copy.js';
+import { taoBangTien } from './cost-table.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -743,6 +744,7 @@ function dongHoiThoai(turn, vai) {
 }
 
 function vachPhienMoi() {
+  bangTien.phienMoi();
   const li = document.createElement('li');
   li.className = 'vach';
   li.textContent = 'Phiên mới';
@@ -885,6 +887,7 @@ const ketNoi = new KetNoi({
         break;
       case 'assistant_done': {
         dem.xong++;
+        bangTien.xongLuot(m.turn);
         if (m.interrupted) dem.biNgat++;
         const el = dongHoiThoai(m.turn, 'assistant');
         // text = phần đã nghe. Có câu không phát được tiếng (failed_segs) thì giữ chữ đã stream để còn đọc.
@@ -938,6 +941,7 @@ const ketNoi = new KetNoi({
         veXuLy();
         break;
       case 'cost':
+        bangTien.nhanCost(m);
         veChiPhi(m);
         dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };
         break;
@@ -959,6 +963,9 @@ const ketNoi = new KetNoi({
     }
   },
 });
+
+// ---------- Bảng tiền từng lượt (T5.16, L-35) ----------
+const bangTien = taoBangTien({ $ });
 
 // ---------- Ghi nhớ qua các buổi (T5.12, websocket.md 4.15) ----------
 const tenHoSoMap = { code: 'Code', nestwidget: 'Nghiên cứu NestWidget', 'viet-tai-lieu': 'Viết tài liệu', chung: 'Chung' };
@@ -1009,6 +1016,7 @@ $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
 $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
 $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
+$('bt-csv').onclick = () => bangTien.taiCsv();
 $('ho-so').onchange = (e) => ketNoi.guiJson({ type: 'profile_set', id: e.target.value });
 $('btn-quan-sat').onclick = () => {
   // Chỉ đổi khi brain trả observe_config (4.14); trang không tự bật. Trong lúc chờ: "Đang cập nhật tự quan sát…"
@@ -1066,6 +1074,7 @@ function soDo() {
     loaDangKeu: player.dangKeu(),
     dongHo: ketNoi.dongHo,
     ghiNho: ghiNho.soDo(),
+    bangTien: bangTien.soDo(),
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
@@ -1095,4 +1104,5 @@ window.__laDieuKhien = {
   // Chỉ cho test: giả lập hệ thống đóng chia sẻ (track 'ended' như khi bấm "Dừng chia sẻ" của GNOME).
   giaLapDongChiaSe: () => chiaSeBiDong(),
 };
+window.__laCsvTien = () => bangTien.csv();
 window.__laHoiThoai = () => [...$('hoi-thoai').children].map((li) => li.textContent);

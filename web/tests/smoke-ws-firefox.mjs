@@ -79,6 +79,15 @@ try {
   ghi('T5.2: tai nghe → máy chủ xác nhận nói chen được (audio_device.barge_in)',
     await choDen("window.__laSoDo().dem.json.audio_device >= 1", 3));
 
+  // T5.16 (L-35): bảng tiền từng lượt
+  ghi('bảng tiền: lượt 1 có đúng một dòng, cập nhật đè từ "Đang cập nhật" sang "Ước tính"',
+    await choDen("(b => b.dongs.filter(d => d.turn === 1).length === 1 && b.dongs.find(d => d.turn === 1).trangThai === 'Ước tính')(window.__laSoDo().bangTien)", 5));
+  ghi(`bảng tiền: dòng tổng "${await chu('bt-tong-phien')}" / "${await chu('bt-gio')}"`,
+    (await chu('bt-tong-phien')).startsWith('Phiên này: 0,0000 credit · 0đ') && (await chu('bt-gio')) === 'Mức dùng mỗi giờ: chưa đủ số liệu');
+  const csvTien = await chay('window.__laCsvTien()');
+  ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
+    csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
   await choDen("!document.getElementById('dem-nguoc').hidden", 5);
@@ -237,6 +246,8 @@ try {
   ghi(`L-34: phiên mới tự bật với cùng nghe/nhìn (máy chủ: ${sauRestart.mayChuPhien}, micro ${sauRestart.micro.dangMo}, chia sẻ ${sauRestart.manHinh.dangChiaSe})`,
     sauRestart.phien === 'active' && sauRestart.mayChuPhien === 'active' && sauRestart.micro.dangMo && sauRestart.manHinh.dangChiaSe
     && JSON.parse(await chay('JSON.stringify(window.__laHoiThoai())')).includes('Phiên mới'));
+  ghi('bảng tiền: sau khi máy chủ khởi động lại có vạch "Phiên mới", dòng cũ giữ nguyên',
+    await chay("[...document.querySelectorAll('#bt-bang td.vach')].some(td => td.textContent === 'Phiên mới') && document.querySelectorAll('#bt-bang tbody tr[data-turn]').length >= 4"));
   const xongTruoc2 = sauRestart.dem.xong;
   await chay("document.getElementById('o-chu').value='sau khi khởi động lại'; document.getElementById('form-chu').requestSubmit(); true");
   ghi('L-34: hỏi đáp tiếp được sau khi nối lại', await choDen(`window.__laSoDo().dem.xong > ${xongTruoc2}`, 15));
