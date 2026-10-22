@@ -95,3 +95,4 @@
 - 2026-10-22 23:56 bắt đầu T5.27: chuẩn bị bài đo nói chen GĐ3 M1–M4 cho chuỗi L-37 (offline, không GPU)
 - 2026-10-23 00:16 T5.27 xong (caf2db7): hướng dẫn docs/spike/duplex-l37.md, fixture g2-vieneu, duplex_score, duplex_dryrun; chạy thử −60 dB: M1 0, M2 4/4; −30 dB: không đạt (đúng). Offline, voice+app 295 pass. Đã báo la-lead
 - 2026-10-23 00:23 bắt đầu rà shutdown worker VieNeu (T5.20 RETRY1 fail ở restart30p), offline
+- 2026-10-23 00:25 bắt đầu T4.43: dựng lại lỗi offline (uvicorn 0.54 phát lại SIGTERM sau khi tắt êm → bỏ qua atexit → worker mồ côi); sửa supervisor/worker/dọn worker cũ

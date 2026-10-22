@@ -99,3 +99,5 @@
 - 2026-10-23T00:20:52+07:00 T5.20 RETRY1 FAILED tại1800s restart: GPU chưa trống khi restart (worker930422 sauSIGTERM+10s),1811.108s tổng/36done/guard0/TTSerror0. Đãexit1/PTy42516;port8770trống,profileđãdọn;GPU0 kiểm00:20:01+00:20:12. Chưađủ60phút,khôngtựretry. Báolead,đangbàogiaoartifact/hash.
 
 - 2026-10-23T00:24:28+07:00 T5.20 bàn giao720a9b1 +6c5e151(CSVLF), báo cáoFAILED đủartifact/gzip/CSV/cleanup. Khôngtựretry;slotGPUđãtrả. T5.11 đãgộpmain03b871a,chuẩnbịkiểmofflineSAUsoaktheobàngiao. API0/GPU0.
+
+- 2026-10-23T00:25:34+07:00 Bắt đầu GẤP T4.44: sửa6kỳvọng VC14 cũ; giữ master memory=false, không lưu/VC12/tácđộngngoàiý. Đã chuyển2raws520-2345,s520-r1 từcâychínhvàoQAbench/results;khôngcònrawuntrackedmain. T5.11testtạmchờ,T5.20retrychờT4.43+GOmới,API0/GPU0.

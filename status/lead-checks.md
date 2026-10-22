@@ -57,3 +57,4 @@
 2026-10-23T00:16:29+07:00 la-lead cron: soak đúng tiến độ (mốc 20p PASS). la-brain → T4.42 (plan bật lại Sonnet, offline). Còn lại chờ gộp sau soak. HOLD API.
 2026-10-23T00:16:55+07:00 la-lead: hàng chờ voice = caf2db7 (gồm 7a389ee, d836aad, T5.27).
 2026-10-23T00:24:58+07:00 la-lead: gộp hàng chờ sau soak (po 3962457/ac32ab4/e15b805, brain 03b871a, frontend bcc8070, voice c01742a, qa 9f6ed08). Server 499, web 40 pass; tests 6 FAIL (VC-14 kỳ vọng cũ) → T4.44 la-qa. Soak FAIL ở restart (worker VieNeu chưa trả GPU) → T4.43 la-voice.
+2026-10-23T00:26:42+07:00 la-lead cron: la-voice T4.43 (nguyên nhân: uvicorn phát lại SIGTERM, atexit bị bỏ qua). la-qa T4.44. la-frontend → T4.45, la-po → T5.29. la-brain T4.42. HOLD API.

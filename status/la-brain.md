@@ -64,3 +64,5 @@
 2026-10-23T00:11:17+07:00 — Xong code/test T4.41 riêng 09369bbb0984acb83c61dd0463a90849fdcb0fd0, CHƯA GỘP theo lead. frame_change_hint=false; metadata epoch/seq, không thêm ảnh. 252 test +121 subtest PASS,19,08 s. Không API/GPU/8770. Chờ đo cùng prompt v4; chỉ gộp tới 6a3395e cho T5.11 sau soak.
 
 2026-10-23T00:16:46+07:00 — Bắt đầu T4.42: plan + prototype Sonnet sau cờ tắt, trần lượt và delayed Haiku/drain; chỉ offline, chưa gộp. HOLD API/GPU/8770.
+
+2026-10-23T00:26:38+07:00 — Xong plan/prototype T4.42 82cdf762c92f922faf5fd7ee828034b31f60def5, CHƯA GỘP. sonnet_enabled=false, sonnet_fallback=false; Sonnet sau final, fallback sau N, drain L36, cap chung LLM/TTS 100đ là đề xuất chưa duyệt. 262 test +127 subtest PASS,24,51s; không API/GPU/8770.
