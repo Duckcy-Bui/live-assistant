@@ -6,7 +6,8 @@ import datetime
 import pytest
 
 from bench import live_selftest as live
-from bench.live_selftest import Page, parse_plan, spent, summarize
+from bench.live_selftest import Page, parse_plan, spent, summarize, case_pause_s
+from server.app import protocol as P
 
 
 def test_plan_rejects_nonfixture_and_unknown_mode_before_connect():
@@ -22,6 +23,7 @@ def test_summary_8_each_mode_preserves_missing_timing_and_true_failed_segments()
         for i in range(8):
             rows.append({'mode': mode, 'answer': 'fixture', 'ms': {'final_to_tts_first_byte': (i+1)*100},
                          'sentences_total': 3, 'sentences_played': 1, 'failed_segs': [1] if i == 0 else [],
+                         'seg_status': ['played', 'failed' if i == 0 else 'unacked', 'unacked'],
                          'deferred': 1, 'notices': [{'code': 'tts_fallback_local'}] if i == 0 else []})
     rows[-1]['ms']['final_to_tts_first_byte'] = None
     before = {'day': '2026-10-22', 'total_vnd': 327, 'unknown_vnd': 10}
@@ -36,6 +38,29 @@ def test_summary_8_each_mode_preserves_missing_timing_and_true_failed_segments()
     assert key['lost_sentences'] == 1 and key['fallback_count'] == 1
     assert key['deferred_sentences'] == 8
     assert result['ledger_delta_vnd'] == 673 and result['unknown_delta_vnd'] == 30
+
+
+def test_cancelled_sentences_are_counted_but_missing_ack_is_separate():
+    rows = [
+        {'mode': 'key', 'answer': '', 'interrupted': True, 'sentences_total': 3, 'sentences_played': 0,
+         'failed_segs': [], 'seg_status': ['cancelled'] * 3, 'reason': 'final_audio_timeout'},
+        {'mode': 'key', 'answer': 'fixture', 'sentences_total': 2, 'sentences_played': 1,
+         'failed_segs': [], 'seg_status': ['played', 'unacked']},
+    ]
+    snapshot = {'day': 'a', 'total_vnd': 10, 'unknown_vnd': 2}
+    result = summarize(rows, snapshot, snapshot)['by_mode']['key']
+    assert result['lost_sentences'] == 3 and result['tts_failed_sentences'] == 0
+    assert result['unacked_sentences'] == 1 and result['unplayed_sentences'] == 4
+    assert result['interrupted_turns'] == 1 and result['missing_turns'] == 1
+
+
+def test_think_route_counts_only_observed_sonnet_and_pacing_preserves_time():
+    snapshot = {'day': 'a', 'total_vnd': 10, 'unknown_vnd': 2}
+    result = summarize([{'mode': 'think', 'model': 'claude-sonnet-5-5'},
+                        {'mode': 'think', 'model': 'claude-haiku-4-5'}], snapshot, snapshot)
+    assert result['by_mode']['think']['think_route_confirmed'] == 1
+    assert case_pause_s(8, 20) == 12
+    assert case_pause_s(30, 20) == 1.5
 
 
 def test_missing_sentence_metadata_is_unknown_and_day_rollover_has_no_delta():
@@ -64,6 +89,38 @@ def test_playback_end_uses_segment_sample_rate():
     page.on_tts_end({'turn': 1, 'seg': 0, 'samples': 1600})
     assert page.cursor == 1100
     assert scheduled[0][0] == 1100 and scheduled[0][1]['played_ms'] == 100
+
+
+def test_client_counts_audio_samples_from_packets_without_saving_pcm():
+    page = Page(None)
+    scheduled = []
+    page.later = lambda when, msg: scheduled.append(msg)
+    packet = P.TtsOut(seq=0, t_ms=1000, turn=1, seg=0, rate=16000, pcm=b'\0' * 8)
+    page.on_tts(packet)
+    page.on_tts(packet)
+    assert page.received_samples[(1, 0)] == 8
+    assert len(scheduled) == 1
+
+
+def test_l30_mic_waits_for_full_packet_and_timestamps_at_send(monkeypatch):
+    clock, sent = [1000.0], []
+    class StopMic(Exception):
+        pass
+    class Socket:
+        async def send(self, packet):
+            sent.append((clock[0], P.decode_binary(packet)))
+            if len(sent) == 2:
+                raise StopMic()
+    async def sleep(seconds):
+        clock[0] += seconds * 1000
+    monkeypatch.setattr(P, 'now_ms', lambda: clock[0])
+    monkeypatch.setattr(live.asyncio, 'sleep', sleep)
+    with pytest.raises(StopMic):
+        asyncio.run(Page(Socket()).mic())
+    assert [t for t, _ in sent] == [1020, 1040]
+    assert [packet.t_ms for _, packet in sent] == [1020, 1040]
+    assert [packet.seq for _, packet in sent] == [0, 1]
+    assert all(len(packet.pcm) == 640 for _, packet in sent)
 
 
 def seed_ledger(path, amount):
