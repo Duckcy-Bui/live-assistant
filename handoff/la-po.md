@@ -1,11 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:27:46 +0700.
+Cập nhật: 2026-10-23 00:32:23 +0700.
 
-## Đang làm T5.29 — tóm tắt quy tắc cho chủ dự án
+## T5.29 xong — CHERRY-PICK RIÊNG, CHỜ LEAD REVIEW
 
-- Chỉ sửa PROJECT-RULES.md theo giao việc riêng của lead (ngoài vùng docs/spec thường lệ nhưng đã được giao rõ). Giữ nguyên mã mục, E/R/Q/S nguyên; L-36 Sonnet tạm tắt/HOLD, L-37 VieNeu chính, C tiền tối 22/10/2 sự cố hủy, D tự test chưa nghiệm thu. Thêm danh sách chờ Q1–Q8, khóa màn hình, log shop, giờ G2/reboot.
-- Đã so main không có khác biệt PROJECT-RULES trước khi sửa. Tiền ~17.450đ theo mốc L-36 lúc 22:33 là số tạm tổng hợp, không lấy số cộng dồn tài khoản 82.315đ làm tiền dự án hoặc cộng lại delta T4.29. Không kết luận Sonnet gây chênh lệch khi chưa rõ. Bước tiếp: kiểm nguồn/giữ mã, commit riêng, báo lead. Không API/GPU/server; không làm thay đổi soak.
+- **1d1e3f01f21f2be4b5e37f9f769de7eb8bae9a3b**, chỉ PROJECT-RULES.md trên nhánh la-po; sửa file gốc theo giao việc rõ của lead. TASKS review. Giữ đủ **53 mã mục đúng thứ tự**, E/R/Q/S nguyên byte. Không đụng code cây chính hoặc phần soak.
+- B3/B9: Sonnet tạm tắt, cả nghĩ kỹ/kĩ dùng Haiku; B4 VieNeu chính Ngọc Huyền → gpt-4o-mini-tts shop → Piper, chữ vẫn ra ngoài nếu shop request mở. B6/B8: hình mới nhất/cache/lượt so sánh L-33, soạn nền 40đ L-27. A1 phiên liên tục L-34; C2 bảng tiền L-35; C3 HOLD vẫn giữ qua ngày mới.
+- C: ~17.450đ/87% theo mốc L-36 22:33, từ 18:40, không nhận là số chốt cuối ngày. L-31 phí hủy Gemini 1.911/3.822đ, tổng thí nghiệm5.799đ; L-36 shop6.840,52 vs app456,37 lệch93,33%, nghi Sonnet nhưng chưa xác nhận. Không cộng lại các khoảng đo vào tổng. Đối chiếu docs/decisions.md và bench/results/T4.29-REPORT.md, không truy vấn shop.
+- D: GĐ2 tự test, chưa nghiệm thu/còn lỗi và giọng thật/loa-micro/cửa sổ/con trỏ/đối soát; GĐ3 ngưỡng3,5/10/0,5 giây/7.000đ; giữ các mốc ngày kế hoạch là dự kiến. Thêm chờ Q1–Q8 (8 câu chính sách, phân biệt Q giám sát), chọn giữ máy thức(a)/(b), log22:20–22:31, giờG2, giờreboot. Không tự hỏi chủ dự án.
+- Kiểm: git show --check 1d1e3f0; UTF-8/bảng/link/53mã/suffix E/R/Q/S nguyên/diff đúng1file; v4 nguyên so23e4712 vàchưa là ancestor main. Không API/key/GPU/server/model/thiết bị/browser, CUDA_VISIBLE_DEVICES rỗng,0đ.
+- Đang báo lead qua Herdr; bước tiếp chờ review/cherry-pick riêng **1d1e3f0**, không merge la-po vì v4 23e4712 vẫn giữ ngoài main. Các commit docs trước đã được lead cherry-pick: 316fb2a→3962457, e697332→ac32ab4, 091c816→e15b805.
 
 ## T5.28 xong — CHERRY-PICK DOCS RIÊNG
 

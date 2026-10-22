@@ -55,3 +55,5 @@
 - 2026-10-22 23:59:42 +0700 — cd4af5d (T5.25 câu chữ phần mình), 2a33474 (T5.26 ui-copy 17), 9dd3ba2 (hook voice 7a389ee), d54b912 (epoch nhớ theo T5.11). Offline, không GPU/8770. pytest 91+2 bỏ qua, unit 40, smoke-ws 93, smoke-firefox 12.
 - 2026-10-23 00:00:04 +0700 — lead 23:59: d54b912 (gồm 32c4e71, cd4af5d, 2a33474, 9dd3ba2) chờ gộp sau soak ~00:50. Dòng brain/voice T5.25 đã xong ở la-brain f5b0940, la-voice d836aad. Việc kế: thử ô chọn giọng với VoiceBridge thật sau soak; tới lúc đó không GPU/8770.
 - 2026-10-23 00:26:47 +0700 — bắt đầu T4.45 (launcher setsid + dọn nhóm tiến trình).
+- 2026-10-23 00:29:44 +0700 — T4.45 xong: 0cf50b1 (setsid + dọn nhóm; unit KillMode=control-group, TimeoutStopSec=20). test_launcher 2/2 (launcher cũ trượt 2/2), pytest 93+2 bỏ qua, offline.
+- 2026-10-23 00:31:13 +0700 — T4.45 đã gộp (95e669e). Đang chờ: la-voice xong T4.43 + GPU trống → báo lead trước khi bật server, rồi thử ô chọn giọng với VoiceBridge thật. Không GPU/server tới lúc đó.

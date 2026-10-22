@@ -63,3 +63,5 @@
 - 2026-10-23 00:01:52 +0700 — Xong T5.28, chờ review: 091c816, đúng 2 docs. GĐ3 nghĩ kỹ=Haiku theo L-36; VieNeu chính/dự phòng đúng L-37; Q1–Q8 chờ duyệt, chưa đo ghi riêng. Giữ ngưỡng/cỡ mẫu; sửa 1 ô cách đo chung 20→40đ L-27 cho nhất quán. Kiểm UTF-8/bảng/link/phạm vi/diff đạt, v4 nguyên/chưa main. Không API/server/GPU/model/thiết bị/key; CUDA_VISIBLE_DEVICES rỗng, 0đ.
 
 - 2026-10-23 00:27:46 +0700 — Bắt đầu T5.29: chỉ PROJECT-RULES.md trên la-po, theo L-27..L-37; giữ mã, ngắn, tách tiền thật/ước tính, GĐ2 tự test/chưa nghiệm thu và các việc chờ chủ dự án. Không API/server/GPU; lead review trước khi gộp.
+
+- 2026-10-23 00:32:23 +0700 — Xong T5.29, chờ lead review: 1d1e3f0, chỉ PROJECT-RULES.md. Giữ 53 mã mục đúng thứ tự, E/R/Q/S nguyên byte. Cập nhật Haiku/VieNeu, 40đ, tiền ~17.450đ tại mốc L-36 (chưa chốt cuối ngày), 2 sự cố hủy tách đã rõ/nghi vấn, GĐ2 tự test/chưa nghiệm thu và 5 nhóm chờ chủ dự án. UTF-8/bảng/link/phạm vi/diff đạt; v4 nguyên/chưa main. Không API/server/GPU/model/thiết bị/key, 0đ.
