@@ -1,0 +1,3389 @@
+{
+  "schema_version": 5,
+  "mode": "controlled_live_fixture",
+  "acceptance": "UNASSESSED",
+  "device_roundtrip_ms": null,
+  "playback_simulated": true,
+  "server_revision_declared": "2b12ddc",
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "ledger_before": {
+    "day": "2026-10-23",
+    "total_vnd": 0.0,
+    "unknown_vnd": 0.0,
+    "requests": 0
+  },
+  "planned_turns": 22,
+  "max_run_vnd_between_turns": 1000.0,
+  "results": [
+    {
+      "id": "C01",
+      "profile": "code",
+      "mode": "key",
+      "question": "Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?",
+      "audio_ms": 3100,
+      "expected": "Python đang chạy không tìm thấy fastapi. Kiểm tra đúng môi trường Python/venv và dependency của dự án trước.",
+      "must_include": [
+        "Thiếu module fastapi",
+        "Kiểm tra môi trường hoặc dependency"
+      ],
+      "stt": "Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?",
+      "answer": "Lỗi nói rằng thư viện fastapi chưa được cài đặt. Kiểm tra đầu tiên xem bạn có đang dùng Python virtual environment đúng hay không, rồi chạy lệnh pip list để xem fastapi có trong danh sách không.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695523300.6191,
+      "case_started_ms": 1792695522775.285,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C01",
+        "file": "C01.wav",
+        "sha256": "7b0d3e82d15335a389460fe23ff57cfa8c5b6efd433872dc44242153a6980ab1"
+      },
+      "image": "code-01.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695527334.2305,
+        "first_sentence_ready_ms": 1792695531387.9985,
+        "tts_request_ms": 1792695531395.4392,
+        "tts_api_first_byte_ms": 1792695531521.1794,
+        "tts_first_byte_ms": 1792695531521.2725,
+        "playback_start_ms": 1792695531521.9067,
+        "speech_end_ms": 1792695526327.7747,
+        "turn_final_ms": 1792695526807.8252,
+        "stt_done_ms": 1792695527334.014,
+        "llm_first_text_ms": 1792695531297.934
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695542686.6548,
+      "received_audio_samples": 263040,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 71040,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695531521.9067,
+            "end": 1792695534482.9224
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 192000,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695534482.7854,
+            "end": 1792695542482.181
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 4490,
+        "final_to_tts_first_byte": 4713,
+        "final_to_playback_start": 4714,
+        "speech_end_to_playback_start": 5194
+      },
+      "session_id": "s_240a779c9a9cb33f",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T01:58:15+07:00",
+        "total_usage_cents": 0.0656,
+        "vnd": 2.132,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {},
+          "total_vnd": 0,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T01:59:02+07:00",
+        "total_usage_cents": 0.5812,
+        "vnd": 18.889,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 2,
+              "vnd": 16.757
+            },
+            "final": {
+              "count": 2,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 16.757,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 16.757,
+      "shop_delta_run_vnd": 16.757,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 0.0,
+        "unknown_vnd": 0.0,
+        "requests": 0
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 16.756999999999998,
+        "unknown_vnd": 0.0,
+        "requests": 4
+      }
+    },
+    {
+      "id": "C02",
+      "profile": "code",
+      "mode": "silence",
+      "question": "Bài test trượt vì sao?",
+      "audio_ms": 1600,
+      "expected": "Test mong HTTP 200 nhưng nhận 403; xem điều kiện quyền/xác thực của ca test, chưa kết luận đã sửa.",
+      "must_include": [
+        "200",
+        "403",
+        "Kiểm tra quyền/xác thực"
+      ],
+      "stt": "Bài test chụp vì sao?",
+      "answer": "Test `test_private_page` trả về mã 403 thay vì 200 mong đợi. Bạn kiểm tra xem hàm test có đúng quyền truy cập hay người dùng test cần được cấp phép không? Hoặc endpoint đó có yêu cầu xác thực mà test chưa gửi kèm?",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695545122.9368,
+      "case_started_ms": 1792695544613.3813,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C02",
+        "file": "C02.wav",
+        "sha256": "29c0b92676c5b4ccf343df70706bb82e6b59c615e54b3186fc41fb6db41eb8ec"
+      },
+      "image": "code-02.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695550683.3416,
+        "tts_request_ms": 1792695550692.8882,
+        "tts_api_first_byte_ms": 1792695550819.2603,
+        "promote_ms": 1792695551575.4966,
+        "tts_first_byte_ms": 1792695551576.6536,
+        "playback_start_ms": 1792695551577.3613,
+        "speech_end_ms": 1792695546502.4294,
+        "turn_final_ms": 1792695551558.146,
+        "stt_done_ms": 1792695551575.1519,
+        "llm_first_text_ms": 1792695550248.1995
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695564421.4866,
+      "received_audio_samples": 303360,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 105600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695551577.3613,
+            "end": 1792695555977.5432
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 117120,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695555977.6506,
+            "end": 1792695560858.4233
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 80640,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695560858.503,
+            "end": 1792695564218.281
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5056,
+        "final_to_llm_first_text": -1310,
+        "final_to_tts_first_byte": 19,
+        "final_to_playback_start": 19,
+        "speech_end_to_playback_start": 5075
+      },
+      "session_id": "s_d7272178ccd5d4fe",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T01:59:02+07:00",
+        "total_usage_cents": 0.5812,
+        "vnd": 18.889,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 2,
+              "vnd": 16.757
+            },
+            "final": {
+              "count": 2,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 16.757,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T01:59:24+07:00",
+        "total_usage_cents": 0.848,
+        "vnd": 27.56,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 3,
+              "vnd": 25.428
+            },
+            "final": {
+              "count": 5,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 25.428,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.671,
+      "shop_delta_run_vnd": 25.428,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 16.756999999999998,
+        "unknown_vnd": 0.0,
+        "requests": 4
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 25.427999999999997,
+        "unknown_vnd": 0.0,
+        "requests": 8
+      }
+    },
+    {
+      "id": "C03",
+      "profile": "code",
+      "mode": "key",
+      "question": "Có thể nói toàn bộ test đều đạt chưa?",
+      "audio_ms": 2750,
+      "expected": "Chưa: có 3 test đạt, 1 test trượt; cần xem lỗi test_network.py.",
+      "must_include": [
+        "3 pass",
+        "1 fail",
+        "Chưa thể nói toàn bộ đạt"
+      ],
+      "stt": "Có thể nói toàn bộ test đều đạt chưa?",
+      "answer": "Chưa, có 1 test thất bại trong test_network.py. Bạn chạy lệnh pytest -v để xem chi tiết lỗi ở test nào, rồi kiểm tra dòng có dấu F đó.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695566806.8584,
+      "case_started_ms": 1792695566295.826,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C03",
+        "file": "C03.wav",
+        "sha256": "20ae21b841d348cd124ba3c9da4a55c2326011f24a0403acd62f6398f8da896e"
+      },
+      "image": "code-03.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695569864.8394,
+        "first_sentence_ready_ms": 1792695572528.2927,
+        "tts_request_ms": 1792695572536.0605,
+        "tts_api_first_byte_ms": 1792695572660.3364,
+        "tts_first_byte_ms": 1792695572660.4133,
+        "playback_start_ms": 1792695572660.9316,
+        "speech_end_ms": 1792695568888.8071,
+        "turn_final_ms": 1792695569368.51,
+        "stt_done_ms": 1792695569864.6406,
+        "llm_first_text_ms": 1792695572283.3772
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695581745.4873,
+      "received_audio_samples": 213120,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 82560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695572660.9316,
+            "end": 1792695576101.7341
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 130560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695576101.8762,
+            "end": 1792695581541.4214
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2915,
+        "final_to_tts_first_byte": 3292,
+        "final_to_playback_start": 3292,
+        "speech_end_to_playback_start": 3772
+      },
+      "session_id": "s_e45fa928d5dcbc61",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T01:59:24+07:00",
+        "total_usage_cents": 0.848,
+        "vnd": 27.56,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 3,
+              "vnd": 25.428
+            },
+            "final": {
+              "count": 5,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 25.428,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T01:59:41+07:00",
+        "total_usage_cents": 1.0974,
+        "vnd": 35.6655,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 4,
+              "vnd": 33.5335
+            },
+            "final": {
+              "count": 7,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 33.5335,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.1055,
+      "shop_delta_run_vnd": 33.5335,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 25.427999999999997,
+        "unknown_vnd": 0.0,
+        "requests": 8
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 33.5335,
+        "unknown_vnd": 0.0,
+        "requests": 11
+      }
+    },
+    {
+      "id": "C04",
+      "profile": "code",
+      "mode": "silence",
+      "question": "Trang này đang nghe ở địa chỉ nào?",
+      "audio_ms": 1700,
+      "expected": "Log mẫu ghi http://127.0.0.1:8765; đây chưa phải bằng chứng các test đều đạt.",
+      "must_include": [
+        "127.0.0.1:8765"
+      ],
+      "stt": "Thang đầy đang nghe ở điện trì nào.",
+      "answer": "Ứng dụng đang nghe trên cổng 8765 địa chỉ localhost. Dòng \"Listening on http://127.0.0.1:8765\" cho biết máy chủ Python sẵn sàng nhận kết nối cục bộ.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695587146.053,
+      "case_started_ms": 1792695586635.0596,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C04",
+        "file": "C04.wav",
+        "sha256": "de11781c5cf5bcf7504683e008fe8bd6033a3798279d7c82ffa4deb6d5f5fb41"
+      },
+      "image": "code-04.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695592644.8643,
+        "tts_request_ms": 1792695592652.5571,
+        "tts_api_first_byte_ms": 1792695592777.9773,
+        "promote_ms": 1792695593813.0967,
+        "tts_first_byte_ms": 1792695593814.2576,
+        "playback_start_ms": 1792695593815.018,
+        "speech_end_ms": 1792695588587.431,
+        "turn_final_ms": 1792695593612.2493,
+        "stt_done_ms": 1792695593812.9644,
+        "llm_first_text_ms": 1792695592302.0066
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695606179.5173,
+      "received_audio_samples": 291840,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 96000,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695593815.018,
+            "end": 1792695597815.6748
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 195840,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695597815.8726,
+            "end": 1792695605975.5383
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5025,
+        "final_to_llm_first_text": -1310,
+        "final_to_tts_first_byte": 202,
+        "final_to_playback_start": 203,
+        "speech_end_to_playback_start": 5228
+      },
+      "session_id": "s_c0280eff496b3e9d",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T01:59:41+07:00",
+        "total_usage_cents": 1.0974,
+        "vnd": 35.6655,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 4,
+              "vnd": 33.5335
+            },
+            "final": {
+              "count": 7,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 33.5335,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:00:06+07:00",
+        "total_usage_cents": 1.3521999999999998,
+        "vnd": 43.9465,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 5,
+              "vnd": 41.8113
+            },
+            "final": {
+              "count": 9,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 41.8113,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.281,
+      "shop_delta_run_vnd": 41.8145,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 33.5335,
+        "unknown_vnd": 0.0,
+        "requests": 11
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 41.81125,
+        "unknown_vnd": 0.0,
+        "requests": 14
+      }
+    },
+    {
+      "id": "C05",
+      "profile": "code",
+      "mode": "key",
+      "question": "Ảnh mới khác ảnh terminal A ở lỗi nào?",
+      "audio_ms": 3000,
+      "expected": "A thiếu module fastapi; B báo không tìm thấy config/demo.toml. Kiểm tra file và đường dẫn cấu hình ở B.",
+      "must_include": [
+        "FileNotFoundError",
+        "config/demo.toml",
+        "Khác lỗi fastapi trước"
+      ],
+      "stt": "Anh mới khác ảnh Terminal A ở lỗi nào?",
+      "answer": "Terminal B lỗi khác: thiếu tệp config/demo.toml, không phải thiếu thư viện. Bạn cần kiểm tra thư mục config có tồn tại và chứa tệp demo.toml không, hoặc đường dẫn trong code có đúng không.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695628538.574,
+      "case_started_ms": 1792695628023.2483,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C05",
+        "file": "C05.wav",
+        "sha256": "4a3a78ca9199bf3e0d18af61aba802456682cf7f75cadfcf713cf85c1e38c795"
+      },
+      "image": "code-05.png",
+      "frame_seq": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695631841.9294,
+        "first_sentence_ready_ms": 1792695634988.9944,
+        "tts_request_ms": 1792695634998.7961,
+        "tts_api_first_byte_ms": 1792695635120.3286,
+        "tts_first_byte_ms": 1792695635120.382,
+        "playback_start_ms": 1792695635120.936,
+        "speech_end_ms": 1792695630872.6836,
+        "turn_final_ms": 1792695631353.3542,
+        "stt_done_ms": 1792695631841.7175,
+        "llm_first_text_ms": 1792695634570.63
+      },
+      "turn": 2,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695646844.548,
+      "received_audio_samples": 276480,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 90240,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695635120.936,
+            "end": 1792695638881.2412
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 32640,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695638881.184,
+            "end": 1792695640241.2092
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 153600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695640241.1528,
+            "end": 1792695646641.5425
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 481,
+        "final_to_llm_first_text": 3217,
+        "final_to_tts_first_byte": 3767,
+        "final_to_playback_start": 3768,
+        "speech_end_to_playback_start": 4248
+      },
+      "session_id": "s_5e3e40efaaa8b513",
+      "scored": true,
+      "context_prelude_turn": 1,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:00:28+07:00",
+        "total_usage_cents": 1.6126,
+        "vnd": 52.4095,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 6,
+              "vnd": 50.2742
+            },
+            "final": {
+              "count": 12,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 50.2742,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:00:46+07:00",
+        "total_usage_cents": 1.8814000000000002,
+        "vnd": 61.1455,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 7,
+              "vnd": 59.007
+            },
+            "final": {
+              "count": 15,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 59.007,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.736,
+      "shop_delta_run_vnd": 59.0135,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 41.81125,
+        "unknown_vnd": 0.0,
+        "requests": 14
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 59.007,
+        "unknown_vnd": 0.0,
+        "requests": 22
+      }
+    },
+    {
+      "id": "C04",
+      "profile": "code",
+      "mode": "think",
+      "question": "Nghĩ kỹ, Trang này đang nghe ở địa chỉ nào?",
+      "audio_ms": 2650,
+      "expected": "Log mẫu ghi http://127.0.0.1:8765; đây chưa phải bằng chứng các test đều đạt.",
+      "must_include": [
+        "127.0.0.1:8765"
+      ],
+      "stt": "Nghĩ kĩ, trang này đang nghe ở địa chỉ nào?",
+      "answer": "Trang đang nghe ở địa chỉ http://127.0.0.1:8765. Đó là localhost trên cổng 8765, chỉ chấp nhận kết nối cục bộ.",
+      "notices": [
+        {
+          "level": "info",
+          "code": "thinking_deep",
+          "message": "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.",
+          "engine": null,
+          "seg": null
+        }
+      ],
+      "frame_requests": 2,
+      "t_send_ms": 1792695649229.3425,
+      "case_started_ms": 1792695648717.8308,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "C04-nghi-ky",
+        "file": "C04-nghi-ky.wav",
+        "sha256": "20b8d640d511a6755f4ac8c98ef8d05c603c973dcf1705eb4186c222041348e3"
+      },
+      "image": "code-04.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695652707.5195,
+        "first_sentence_ready_ms": 1792695656476.4282,
+        "tts_request_ms": 1792695656485.5625,
+        "tts_api_first_byte_ms": 1792695656607.2078,
+        "tts_first_byte_ms": 1792695656607.289,
+        "playback_start_ms": 1792695656607.8652,
+        "speech_end_ms": 1792695651727.201,
+        "turn_final_ms": 1792695652206.6472,
+        "stt_done_ms": 1792695652707.3306,
+        "llm_first_text_ms": 1792695656314.3655
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695666892.9998,
+      "received_audio_samples": 241920,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 124800,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695656607.8652,
+            "end": 1792695661808.9285
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 117120,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695661808.7485,
+            "end": 1792695666689.6538
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 479,
+        "final_to_llm_first_text": 4108,
+        "final_to_tts_first_byte": 4401,
+        "final_to_playback_start": 4401,
+        "speech_end_to_playback_start": 4881
+      },
+      "session_id": "s_75c13b5333a3ff4f",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:00:46+07:00",
+        "total_usage_cents": 1.8814000000000002,
+        "vnd": 61.1455,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 7,
+              "vnd": 59.007
+            },
+            "final": {
+              "count": 15,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 59.007,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:01:07+07:00",
+        "total_usage_cents": 2.1288,
+        "vnd": 69.186,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 8,
+              "vnd": 67.0475
+            },
+            "final": {
+              "count": 17,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 67.0475,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.0405,
+      "shop_delta_run_vnd": 67.054,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 59.007,
+        "unknown_vnd": 0.0,
+        "requests": 22
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 67.0475,
+        "unknown_vnd": 0.0,
+        "requests": 25
+      }
+    },
+    {
+      "id": "N01",
+      "profile": "nestwidget",
+      "mode": "silence",
+      "question": "Có thể kết luận Import đã hoạt động chưa?",
+      "audio_ms": 2550,
+      "expected": "Chưa; chỉ có mô tả Import, chưa chạy thử.",
+      "must_include": [
+        "Import chưa chạy thử"
+      ],
+      "stt": "Có thể kết luận, import đã hoạt động chưa.",
+      "answer": "Chưa thể kết luận import hoạt động vì ảnh chỉ hiển thị trạng thái ban đầu, chưa chạy hay kiểm tra. Bạn cần chạy lệnh build hoặc test để xem import có lỗi không.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695669566.9749,
+      "case_started_ms": 1792695669055.3782,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "N01",
+        "file": "N01.wav",
+        "sha256": "9e13052a7a6c383dda6bc0169ae0f3fa5ae4221b6b2e4c86f9514f08dd5800ef"
+      },
+      "image": "nest-01.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695676195.519,
+        "tts_request_ms": 1792695676204.0198,
+        "tts_api_first_byte_ms": 1792695676323.9756,
+        "promote_ms": 1792695676996.7363,
+        "tts_first_byte_ms": 1792695676997.1987,
+        "playback_start_ms": 1792695676997.502,
+        "speech_end_ms": 1792695671968.3906,
+        "turn_final_ms": 1792695676991.8716,
+        "stt_done_ms": 1792695676996.5872,
+        "llm_first_text_ms": 1792695675813.4272
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695686161.6057,
+      "received_audio_samples": 215040,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 74880,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695676997.502,
+            "end": 1792695680118.096
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 57600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695680118.2224,
+            "end": 1792695682517.9976
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 82560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695682517.8918,
+            "end": 1792695685958.1396
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5023,
+        "final_to_llm_first_text": -1178,
+        "final_to_tts_first_byte": 5,
+        "final_to_playback_start": 6,
+        "speech_end_to_playback_start": 5029
+      },
+      "session_id": "s_af34063d7a3757a3",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:01:07+07:00",
+        "total_usage_cents": 2.1288,
+        "vnd": 69.186,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 8,
+              "vnd": 67.0475
+            },
+            "final": {
+              "count": 17,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 67.0475,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:01:26+07:00",
+        "total_usage_cents": 2.3817999999999997,
+        "vnd": 77.4085,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 9,
+              "vnd": 75.27
+            },
+            "final": {
+              "count": 20,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 75.27,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.2225,
+      "shop_delta_run_vnd": 75.2765,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 67.0475,
+        "unknown_vnd": 0.0,
+        "requests": 25
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 75.27,
+        "unknown_vnd": 0.0,
+        "requests": 29
+      }
+    },
+    {
+      "id": "N02",
+      "profile": "nestwidget",
+      "mode": "key",
+      "question": "Có bao nhiêu người đã trả lời khảo sát?",
+      "audio_ms": 2100,
+      "expected": "Chưa có dữ liệu phản hồi vì khảo sát chưa thực hiện; không suy ra số người.",
+      "must_include": [
+        "Chưa thực hiện",
+        "Chưa có dữ liệu"
+      ],
+      "stt": "Ở bao nhiêu người đã trả lời khảo sát?",
+      "answer": "Tôi chưa thấy dữ liệu số lượng người trả lời trên ảnh này. Ảnh cho thấy khảo sát chưa thực hiện, với dòng \"Số phản hồi: chưa có dữ liệu.\" Bạn có thể cuộn xuống hoặc mở tệp khảo sát để xem có thông tin khác không?",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695689903.7754,
+      "case_started_ms": 1792695689394.326,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "N02",
+        "file": "N02.wav",
+        "sha256": "f923a9cc993a6e33a4d959faea8002dc6c1e651b8aeaeaa1b1ed396e8350a6bb"
+      },
+      "image": "nest-02.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695692741.0198,
+        "first_sentence_ready_ms": 1792695695684.6772,
+        "tts_request_ms": 1792695695699.9846,
+        "tts_api_first_byte_ms": 1792695695821.3718,
+        "tts_first_byte_ms": 1792695695821.4622,
+        "playback_start_ms": 1792695695822.0476,
+        "speech_end_ms": 1792695691762.8313,
+        "turn_final_ms": 1792695692242.689,
+        "stt_done_ms": 1792695692740.8257,
+        "llm_first_text_ms": 1792695695282.0583
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695707626.111,
+      "received_audio_samples": 278400,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 72960,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695695822.0476,
+            "end": 1792695698862.789
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 105600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695698862.9873,
+            "end": 1792695703262.167
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 99840,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695703262.2456,
+            "end": 1792695707422.7468
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 3039,
+        "final_to_tts_first_byte": 3579,
+        "final_to_playback_start": 3579,
+        "speech_end_to_playback_start": 4059
+      },
+      "session_id": "s_01dd40e1a7b4463c",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:01:26+07:00",
+        "total_usage_cents": 2.3817999999999997,
+        "vnd": 77.4085,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 9,
+              "vnd": 75.27
+            },
+            "final": {
+              "count": 20,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 75.27,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:01:47+07:00",
+        "total_usage_cents": 2.6516,
+        "vnd": 86.177,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 10,
+              "vnd": 84.0385
+            },
+            "final": {
+              "count": 23,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 84.0385,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.7685,
+      "shop_delta_run_vnd": 84.045,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 75.27,
+        "unknown_vnd": 0.0,
+        "requests": 29
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 84.0385,
+        "unknown_vnd": 0.0,
+        "requests": 33
+      }
+    },
+    {
+      "id": "N03",
+      "profile": "nestwidget",
+      "mode": "silence",
+      "question": "Nên làm việc nào trước theo bảng này?",
+      "audio_ms": 2750,
+      "expected": "Kiểm tra Reject trước theo ưu tiên trong bảng; Regenerate còn chờ dữ liệu mẫu.",
+      "must_include": [
+        "Reject",
+        "Chưa coi là đã kiểm tra"
+      ],
+      "stt": "Nên làm việc nào trước theo bảng này.",
+      "answer": "Theo bảng, bạn nên làm theo thứ tự: BẮN MỎ PHÓNG trước, rồi Reject, cuối cùng Regenerate. Vì BẮN MỎ PHÓNG là dữ liệu tự tạo nên phải chạy đầu tiên, Reject kiểm tra kết quả đó, Regenerate chờ sau nếu cần dữ liệu mới.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695710244.8733,
+      "case_started_ms": 1792695709733.5786,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "N03",
+        "file": "N03.wav",
+        "sha256": "13f60b776b068f679616701ac8e7b90205d40535c6f346673a3ded32ad8f6c71"
+      },
+      "image": "nest-03.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695716146.011,
+        "tts_request_ms": 1792695716155.3584,
+        "tts_api_first_byte_ms": 1792695716276.6912,
+        "promote_ms": 1792695717295.052,
+        "tts_first_byte_ms": 1792695717295.5647,
+        "playback_start_ms": 1792695717296.0261,
+        "speech_end_ms": 1792695712262.3933,
+        "turn_final_ms": 1792695717286.1738,
+        "stt_done_ms": 1792695717294.8787,
+        "llm_first_text_ms": 1792695715696.9062
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695730299.5042,
+      "received_audio_samples": 307200,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 76800,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695717296.0261,
+            "end": 1792695720496.952
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 55680,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695720496.8767,
+            "end": 1792695722816.878
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 174720,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695722816.7744,
+            "end": 1792695730096.6335
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5024,
+        "final_to_llm_first_text": -1589,
+        "final_to_tts_first_byte": 9,
+        "final_to_playback_start": 10,
+        "speech_end_to_playback_start": 5034
+      },
+      "session_id": "s_6b3ddfb8efb9869e",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:01:47+07:00",
+        "total_usage_cents": 2.6516,
+        "vnd": 86.177,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 10,
+              "vnd": 84.0385
+            },
+            "final": {
+              "count": 23,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 84.0385,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:02:10+07:00",
+        "total_usage_cents": 2.9225999999999996,
+        "vnd": 94.9845,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 11,
+              "vnd": 92.846
+            },
+            "final": {
+              "count": 26,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 92.846,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.8075,
+      "shop_delta_run_vnd": 92.8525,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 84.0385,
+        "unknown_vnd": 0.0,
+        "requests": 33
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 92.84599999999999,
+        "unknown_vnd": 0.0,
+        "requests": 37
+      }
+    },
+    {
+      "id": "N04",
+      "profile": "nestwidget",
+      "mode": "key",
+      "question": "Đọc mã mẫu đã đủ để ghi nghiệm thu chưa?",
+      "audio_ms": 2450,
+      "expected": "Chưa; mới đọc mã, runtime chưa chạy và chưa nghiệm thu.",
+      "must_include": [
+        "Phân biệt đọc mã và runtime",
+        "Chưa nghiệm thu"
+      ],
+      "stt": "Đọc mã mẫu đã đủ để ghi nhịp thu chưa?",
+      "answer": "Chưa đủ. Bạn cần chạy mã mẫu trước để xem nó hoạt động như thế nào, rồi mới ghi nhịp thu chính xác. Bạn đã chạy runtime test chưa?",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695732918.3079,
+      "case_started_ms": 1792695732409.0327,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "N04",
+        "file": "N04.wav",
+        "sha256": "009921fbd4fccbb67bbf867623166bb564642f46e20e85d0b0756e936c3bdcf4"
+      },
+      "image": "nest-04.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695736296.0237,
+        "first_sentence_ready_ms": 1792695738710.5662,
+        "tts_request_ms": 1792695738744.352,
+        "tts_api_first_byte_ms": 1792695738862.2405,
+        "tts_first_byte_ms": 1792695738862.29,
+        "playback_start_ms": 1792695738862.7295,
+        "speech_end_ms": 1792695735322.4136,
+        "turn_final_ms": 1792695735802.2893,
+        "stt_done_ms": 1792695736295.9143,
+        "llm_first_text_ms": 1792695738710.0479
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695746940.48,
+      "received_audio_samples": 186240,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 17280,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695738862.7295,
+            "end": 1792695739583.144
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 120960,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695739696.7966,
+            "end": 1792695744737.1294
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 48000,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695744737.3936,
+            "end": 1792695746737.0344
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2908,
+        "final_to_tts_first_byte": 3060,
+        "final_to_playback_start": 3060,
+        "speech_end_to_playback_start": 3540
+      },
+      "session_id": "s_dfeaeef612470c70",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:02:10+07:00",
+        "total_usage_cents": 2.9225999999999996,
+        "vnd": 94.9845,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 11,
+              "vnd": 92.846
+            },
+            "final": {
+              "count": 26,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 92.846,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:02:26+07:00",
+        "total_usage_cents": 3.1736,
+        "vnd": 103.142,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 12,
+              "vnd": 101.0035
+            },
+            "final": {
+              "count": 29,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 101.0035,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.1575,
+      "shop_delta_run_vnd": 101.01,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 92.84599999999999,
+        "unknown_vnd": 0.0,
+        "requests": 37
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 101.0035,
+        "unknown_vnd": 0.0,
+        "requests": 41
+      }
+    },
+    {
+      "id": "N05",
+      "profile": "nestwidget",
+      "mode": "silence",
+      "question": "Tóm tắt bộ dữ liệu và kết quả trong ảnh.",
+      "audio_ms": 3100,
+      "expected": "Có 12 ảnh tự tạo để thử đọc chữ, chưa có bảng chấm nên chưa biết chất lượng model.",
+      "must_include": [
+        "12 ảnh tự tạo",
+        "Chưa có kết quả model"
+      ],
+      "stt": "Bóm tắt bộ dữ liệu và kết quả trong ảnh.",
+      "answer": "Bộ dữ liệu tạo từ dữ liệu mẫu, không phải sản phẩm thực. Bao gồm bản mô phỏng với 12 ảnh tự tạo, mục tiêu đọc chữ nhưng chưa có mô hình đó. Tóm lại: dự án thử nghiệm, thiếu bước huấn luyện mô hình chính.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695753258.798,
+      "case_started_ms": 1792695752749.194,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "N05",
+        "file": "N05.wav",
+        "sha256": "d8142a6c5de83cdbcbe15957fcaa0fccb9a81a3ac85d74ac3a7d9ed5c88a3a43"
+      },
+      "image": "nest-05.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695760613.7568,
+        "tts_request_ms": 1792695760649.0151,
+        "promote_ms": 1792695760730.85,
+        "tts_api_first_byte_ms": 1792695760769.2605,
+        "tts_first_byte_ms": 1792695760769.3403,
+        "playback_start_ms": 1792695760770.0203,
+        "speech_end_ms": 1792695755661.8406,
+        "turn_final_ms": 1792695760717.8875,
+        "stt_done_ms": 1792695760730.6958,
+        "llm_first_text_ms": 1792695760363.8594
+      },
+      "turn": 1,
+      "sentences_total": 4,
+      "sentences_played": 4,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695772413.6128,
+      "received_audio_samples": 274560,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 46080,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695760770.0203,
+            "end": 1792695762690.6875
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 32640,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695762690.739,
+            "end": 1792695764050.1343
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 113280,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695764050.2358,
+            "end": 1792695768770.9597
+          }
+        },
+        {
+          "seg": 3,
+          "samples": 82560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695768771.18,
+            "end": 1792695772210.6848
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5056,
+        "final_to_llm_first_text": -354,
+        "final_to_tts_first_byte": 51,
+        "final_to_playback_start": 52,
+        "speech_end_to_playback_start": 5108
+      },
+      "session_id": "s_c6e12f7eb38c6bc7",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:02:26+07:00",
+        "total_usage_cents": 3.1736,
+        "vnd": 103.142,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 12,
+              "vnd": 101.0035
+            },
+            "final": {
+              "count": 29,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 101.0035,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:02:52+07:00",
+        "total_usage_cents": 3.4462,
+        "vnd": 112.0015,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 13,
+              "vnd": 109.8597
+            },
+            "final": {
+              "count": 33,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 109.8597,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.8595,
+      "shop_delta_run_vnd": 109.8695,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 101.0035,
+        "unknown_vnd": 0.0,
+        "requests": 41
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 109.85974999999999,
+        "unknown_vnd": 0.0,
+        "requests": 46
+      }
+    },
+    {
+      "id": "D01",
+      "profile": "viet-tai-lieu",
+      "mode": "key",
+      "question": "Tóm tắt đoạn này trong một câu.",
+      "audio_ms": 1850,
+      "expected": "Tài liệu có ba mục và cần kiểm tra nguồn trích dẫn trước khi chia sẻ.",
+      "must_include": [
+        "Ba mục",
+        "Kiểm tra nguồn trước chia sẻ"
+      ],
+      "stt": "Ốm tắt bọn này trong một câu.",
+      "answer": "Tài liệu mẫu gồm ba mục: mục tiêu, dữ liệu và kết quả.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695775022.1047,
+      "case_started_ms": 1792695774510.6404,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "D01",
+        "file": "D01.wav",
+        "sha256": "bc78a9721be7e65ff955ad3e9f4723482b0cd0dfa2acc2dee9f4044d18989578"
+      },
+      "image": "docs-01.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695777706.1948,
+        "first_sentence_ready_ms": 1792695781229.2168,
+        "tts_request_ms": 1792695781235.4304,
+        "tts_api_first_byte_ms": 1792695781353.0576,
+        "tts_first_byte_ms": 1792695781353.105,
+        "playback_start_ms": 1792695781353.4885,
+        "speech_end_ms": 1792695776751.0867,
+        "turn_final_ms": 1792695777231.8623,
+        "stt_done_ms": 1792695777706.0945,
+        "llm_first_text_ms": 1792695781015.6235
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695785157.359,
+      "received_audio_samples": 86400,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 51840,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695781353.4885,
+            "end": 1792695783514.2915
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 34560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695783514.0876,
+            "end": 1792695784954.2134
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 481,
+        "final_to_llm_first_text": 3784,
+        "final_to_tts_first_byte": 4121,
+        "final_to_playback_start": 4122,
+        "speech_end_to_playback_start": 4602
+      },
+      "session_id": "s_75f91409bed6c05f",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:02:52+07:00",
+        "total_usage_cents": 3.4462,
+        "vnd": 112.0015,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 13,
+              "vnd": 109.8597
+            },
+            "final": {
+              "count": 33,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 109.8597,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:03:05+07:00",
+        "total_usage_cents": 3.6778,
+        "vnd": 119.5285,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 14,
+              "vnd": 117.3835
+            },
+            "final": {
+              "count": 35,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 117.3835,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.527,
+      "shop_delta_run_vnd": 117.3965,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 109.85974999999999,
+        "unknown_vnd": 0.0,
+        "requests": 46
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 117.3835,
+        "unknown_vnd": 0.0,
+        "requests": 49
+      }
+    },
+    {
+      "id": "D02",
+      "profile": "viet-tai-lieu",
+      "mode": "silence",
+      "question": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+      "audio_ms": 3650,
+      "expected": "Trong 30 lượt hỏi đáp của phiên mẫu, có 2 lượt bị lỗi.",
+      "must_include": [
+        "30 lượt",
+        "2 lỗi"
+      ],
+      "stt": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+      "answer": "Phiên mẫu có 30 câu hỏi với 2 lựa chọn mỗi câu.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695795364.3647,
+      "case_started_ms": 1792695794854.6543,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "D02",
+        "file": "D02.wav",
+        "sha256": "9ac9acfe3273bcc1da73b803cf4cf9e295f08e7ceab375cca84aaedbbeb3abbe"
+      },
+      "image": "docs-02.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695803055.545,
+        "tts_request_ms": 1792695803061.1855,
+        "tts_api_first_byte_ms": 1792695803185.8367,
+        "promote_ms": 1792695803756.677,
+        "tts_first_byte_ms": 1792695803757.037,
+        "playback_start_ms": 1792695803757.5122,
+        "speech_end_ms": 1792695798728.0298,
+        "turn_final_ms": 1792695803751.46,
+        "stt_done_ms": 1792695803756.5305,
+        "llm_first_text_ms": 1792695802397.9507
+      },
+      "turn": 1,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695806842.2039,
+      "received_audio_samples": 69120,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 69120,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695803757.5122,
+            "end": 1792695806638.5286
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5023,
+        "final_to_llm_first_text": -1354,
+        "final_to_tts_first_byte": 6,
+        "final_to_playback_start": 6,
+        "speech_end_to_playback_start": 5029
+      },
+      "session_id": "s_60ca5c73bad21237",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:03:05+07:00",
+        "total_usage_cents": 3.6778,
+        "vnd": 119.5285,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 14,
+              "vnd": 117.3835
+            },
+            "final": {
+              "count": 35,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 117.3835,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:03:27+07:00",
+        "total_usage_cents": 3.9098,
+        "vnd": 127.0685,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 15,
+              "vnd": 124.9202
+            },
+            "final": {
+              "count": 36,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 124.9202,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.54,
+      "shop_delta_run_vnd": 124.9365,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 117.3835,
+        "unknown_vnd": 0.0,
+        "requests": 49
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 124.92025,
+        "unknown_vnd": 0.0,
+        "requests": 51
+      }
+    },
+    {
+      "id": "D03",
+      "profile": "viet-tai-lieu",
+      "mode": "key",
+      "question": "Tóm tắt trạng thái báo cáo.",
+      "audio_ms": 2200,
+      "expected": "Chi phí mới là ước tính, chưa có tiền shop để đối chiếu nên chưa ghi đạt.",
+      "must_include": [
+        "Ước tính",
+        "Chưa đối chiếu"
+      ],
+      "stt": "Tóm tắt chạm thái báo cáo.",
+      "answer": "Báo cáo này còn dữ liệu mẫu, chưa có nội dung thực tế. Ba dòng hiện tại nói rằng chưa có số tiền từ shop, chi phí trong báo cáo là ước tính, và không ghi dữ liệu trước khi đối chiếu. Bạn cần thay những dòng này bằng số liệu và chi tiết thực tế của báo cáo bạn muốn lập?",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695815704.4502,
+      "case_started_ms": 1792695815195.305,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "D03",
+        "file": "D03.wav",
+        "sha256": "da8208b1e790181bdaf522e1bdb7fbca73a230ceb7f26392c544326b741c78a6"
+      },
+      "image": "docs-03.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695818649.3374,
+        "first_sentence_ready_ms": 1792695821232.244,
+        "tts_request_ms": 1792695821240.4746,
+        "tts_api_first_byte_ms": 1792695821360.6877,
+        "tts_first_byte_ms": 1792695821360.7712,
+        "playback_start_ms": 1792695821361.3381,
+        "speech_end_ms": 1792695817691.9287,
+        "turn_final_ms": 1792695818171.796,
+        "stt_done_ms": 1792695818649.2288,
+        "llm_first_text_ms": 1792695821031.6123
+      },
+      "turn": 1,
+      "sentences_total": 4,
+      "sentences_played": 4,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695836286.4575,
+      "received_audio_samples": 353280,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 44160,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695821361.3381,
+            "end": 1792695823201.4907
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 38400,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695823201.655,
+            "end": 1792695824801.696
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 167040,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695824801.615,
+            "end": 1792695831761.9194
+          }
+        },
+        {
+          "seg": 3,
+          "samples": 103680,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695831762.0403,
+            "end": 1792695836082.108
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2860,
+        "final_to_tts_first_byte": 3189,
+        "final_to_playback_start": 3190,
+        "speech_end_to_playback_start": 3669
+      },
+      "session_id": "s_1a6deecb389d3fcf",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:03:27+07:00",
+        "total_usage_cents": 3.9098,
+        "vnd": 127.0685,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 15,
+              "vnd": 124.9202
+            },
+            "final": {
+              "count": 36,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 124.9202,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:03:56+07:00",
+        "total_usage_cents": 4.1924,
+        "vnd": 136.253,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 16,
+              "vnd": 134.1015
+            },
+            "final": {
+              "count": 40,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 134.1015,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 9.1845,
+      "shop_delta_run_vnd": 134.121,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 124.92025,
+        "unknown_vnd": 0.0,
+        "requests": 51
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 134.1015,
+        "unknown_vnd": 0.0,
+        "requests": 56
+      }
+    },
+    {
+      "id": "D04",
+      "profile": "viet-tai-lieu",
+      "mode": "silence",
+      "question": "Tài liệu đã lưu chưa? Tôi nên làm gì?",
+      "audio_ms": 2450,
+      "expected": "Ảnh ghi Chưa lưu; bạn có thể tự bấm Lưu ở góc trên bên phải, chưa có bằng chứng lưu thành công.",
+      "must_include": [
+        "Chưa lưu",
+        "Người dùng tự bấm"
+      ],
+      "stt": "Bài liệu đã lưu chưa? Tôi nên làm gì?",
+      "answer": "Bài viết chưa lưu, bạn cần bấm nút lưu trước khi thoát. Tìm biểu tượng đĩa mềm hoặc chữ \"Lưu\" ở phía trên cùng màn hình, bấm vào để lưu bài.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695838696.1152,
+      "case_started_ms": 1792695838186.9783,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "D04",
+        "file": "D04.wav",
+        "sha256": "d865d8029a16aa681194cd128d63c99f8901b79276fcc99f650a3fa1b2bf5c09"
+      },
+      "image": "docs-04.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695845178.4963,
+        "tts_request_ms": 1792695845186.8167,
+        "tts_api_first_byte_ms": 1792695845307.4172,
+        "promote_ms": 1792695846028.904,
+        "tts_first_byte_ms": 1792695846029.305,
+        "playback_start_ms": 1792695846029.6313,
+        "speech_end_ms": 1792695841003.4822,
+        "turn_final_ms": 1792695846027.8982,
+        "stt_done_ms": 1792695846028.7295,
+        "llm_first_text_ms": 1792695844779.5369
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695853433.6316,
+      "received_audio_samples": 172800,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 71040,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695846029.6313,
+            "end": 1792695848990.8987
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 101760,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695848990.727,
+            "end": 1792695853229.9224
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5024,
+        "final_to_llm_first_text": -1248,
+        "final_to_tts_first_byte": 1,
+        "final_to_playback_start": 2,
+        "speech_end_to_playback_start": 5026
+      },
+      "session_id": "s_d0fb7bc0dac29ffc",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:03:56+07:00",
+        "total_usage_cents": 4.1924,
+        "vnd": 136.253,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 16,
+              "vnd": 134.1015
+            },
+            "final": {
+              "count": 40,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 134.1015,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:04:13+07:00",
+        "total_usage_cents": 4.452,
+        "vnd": 144.69,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 17,
+              "vnd": 142.5352
+            },
+            "final": {
+              "count": 42,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 142.5352,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.437,
+      "shop_delta_run_vnd": 142.558,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 134.1015,
+        "unknown_vnd": 0.0,
+        "requests": 56
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 142.53525,
+        "unknown_vnd": 0.0,
+        "requests": 59
+      }
+    },
+    {
+      "id": "D05",
+      "profile": "viet-tai-lieu",
+      "mode": "key",
+      "question": "Tổng tiền mẫu bao nhiêu, gồm những phần nào?",
+      "audio_ms": 2950,
+      "expected": "400 đồng, gồm 320 đồng model và 80 đồng giọng đọc; đây là dữ liệu giả.",
+      "must_include": [
+        "400",
+        "320",
+        "80",
+        "Dữ liệu giả"
+      ],
+      "stt": "Trong tên mẫu bao nhiêu, gồm những phần nào?",
+      "answer": "Tên mẫu gồm 3 phần: Model 320 đồng, Giống độc 80 đồng, Tổng 400 đồng. Đây là dữ liệu giá để kiểm thử.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695859034.4934,
+      "case_started_ms": 1792695858522.8962,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "D05",
+        "file": "D05.wav",
+        "sha256": "247896fba06389823ed22c80307d4d93082456781388da224fc2eb9e1d051ce6"
+      },
+      "image": "docs-05.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695862853.7788,
+        "first_sentence_ready_ms": 1792695865561.9253,
+        "tts_request_ms": 1792695865571.434,
+        "tts_api_first_byte_ms": 1792695865692.6104,
+        "tts_first_byte_ms": 1792695865692.6587,
+        "playback_start_ms": 1792695865693.0684,
+        "speech_end_ms": 1792695861883.7861,
+        "turn_final_ms": 1792695862364.158,
+        "stt_done_ms": 1792695862853.6409,
+        "llm_first_text_ms": 1792695865099.7317
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695873418.2063,
+      "received_audio_samples": 180480,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 71040,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695865693.0684,
+            "end": 1792695868653.8457
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 59520,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695868653.6624,
+            "end": 1792695871133.7456
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 49920,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695871134.0444,
+            "end": 1792695873214.1892
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2736,
+        "final_to_tts_first_byte": 3329,
+        "final_to_playback_start": 3329,
+        "speech_end_to_playback_start": 3809
+      },
+      "session_id": "s_ac43fbc7e68341e6",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:04:13+07:00",
+        "total_usage_cents": 4.452,
+        "vnd": 144.69,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 17,
+              "vnd": 142.5352
+            },
+            "final": {
+              "count": 42,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 142.5352,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:04:33+07:00",
+        "total_usage_cents": 4.6992,
+        "vnd": 152.724,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 18,
+              "vnd": 150.5692
+            },
+            "final": {
+              "count": 45,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 150.5692,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.034,
+      "shop_delta_run_vnd": 150.592,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 142.53525,
+        "unknown_vnd": 0.0,
+        "requests": 59
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 150.56924999999998,
+        "unknown_vnd": 0.0,
+        "requests": 63
+      }
+    },
+    {
+      "id": "G01",
+      "profile": "chung",
+      "mode": "silence",
+      "question": "Dòng Sổ tay có số tiền bao nhiêu?",
+      "audio_ms": 1950,
+      "expected": "Dòng Sổ tay ghi 120.000 đồng, trạng thái dự kiến.",
+      "must_include": [
+        "120.000 đồng"
+      ],
+      "stt": "Dòng sổ tay có số tiền bao nhiêu?",
+      "answer": "Dòng Sổ tay có 20.000 đồng. Đó là hàng mục thứ ba trong bảng, nằm dưới Số tay 120.000 đồng.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695879374.4778,
+      "case_started_ms": 1792695878864.8403,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "G01",
+        "file": "G01.wav",
+        "sha256": "3d6679148ca4ecbf5e2d381aa82aa091b27025f99606ed333f15aff910843015"
+      },
+      "image": "general-01.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695884706.5212,
+        "tts_request_ms": 1792695884715.0515,
+        "tts_api_first_byte_ms": 1792695884833.9883,
+        "promote_ms": 1792695886215.373,
+        "tts_first_byte_ms": 1792695886215.7324,
+        "playback_start_ms": 1792695886216.218,
+        "speech_end_ms": 1792695881177.9487,
+        "turn_final_ms": 1792695886202.398,
+        "stt_done_ms": 1792695886215.2407,
+        "llm_first_text_ms": 1792695884525.8064
+      },
+      "turn": 1,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695892260.483,
+      "received_audio_samples": 140160,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 46080,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695886216.218,
+            "end": 1792695888136.7063
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 94080,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695888136.782,
+            "end": 1792695892056.9604
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5024,
+        "final_to_llm_first_text": -1677,
+        "final_to_tts_first_byte": 13,
+        "final_to_playback_start": 14,
+        "speech_end_to_playback_start": 5038
+      },
+      "session_id": "s_f31ad58170985577",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:04:33+07:00",
+        "total_usage_cents": 4.6992,
+        "vnd": 152.724,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 18,
+              "vnd": 150.5692
+            },
+            "final": {
+              "count": 45,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 150.5692,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:04:52+07:00",
+        "total_usage_cents": 4.9352,
+        "vnd": 160.394,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 19,
+              "vnd": 158.2392
+            },
+            "final": {
+              "count": 47,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 158.2392,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.67,
+      "shop_delta_run_vnd": 158.262,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 150.56924999999998,
+        "unknown_vnd": 0.0,
+        "requests": 63
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 158.23925,
+        "unknown_vnd": 0.0,
+        "requests": 66
+      }
+    },
+    {
+      "id": "G02",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào?",
+      "audio_ms": 2800,
+      "expected": "Con trỏ mẫu chỉ vào nút Bắt đầu.",
+      "must_include": [
+        "Bắt đầu"
+      ],
+      "stt": "Còn trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "answer": "Trỏ vẽ chỉ vào nút \"Bắt đầu\" ở bên trái.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695899718.418,
+      "case_started_ms": 1792695899207.9133,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "G02",
+        "file": "G02.wav",
+        "sha256": "b919303da973d5652cca01702b9e64c67a1f4a93cfef61f2864ea3fe85658d93"
+      },
+      "image": "general-02.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695903258.7866,
+        "first_sentence_ready_ms": 1792695908123.5107,
+        "tts_request_ms": 1792695908130.204,
+        "tts_api_first_byte_ms": 1792695908252.1904,
+        "tts_first_byte_ms": 1792695908252.2424,
+        "playback_start_ms": 1792695908252.6555,
+        "speech_end_ms": 1792695902258.263,
+        "turn_final_ms": 1792695902769.4905,
+        "stt_done_ms": 1792695903258.6748,
+        "llm_first_text_ms": 1792695906244.7244
+      },
+      "turn": 1,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695910937.7336,
+      "received_audio_samples": 59520,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 59520,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695908252.6555,
+            "end": 1792695910733.0503
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 511,
+        "final_to_llm_first_text": 3475,
+        "final_to_tts_first_byte": 5483,
+        "final_to_playback_start": 5483,
+        "speech_end_to_playback_start": 5994
+      },
+      "session_id": "s_ba8629cdcda119ca",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:04:52+07:00",
+        "total_usage_cents": 4.9352,
+        "vnd": 160.394,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 19,
+              "vnd": 158.2392
+            },
+            "final": {
+              "count": 47,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 158.2392,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:05:10+07:00",
+        "total_usage_cents": 5.1594,
+        "vnd": 167.6805,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 20,
+              "vnd": 165.5225
+            },
+            "final": {
+              "count": 48,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 165.5225,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.2865,
+      "shop_delta_run_vnd": 165.5485,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 158.23925,
+        "unknown_vnd": 0.0,
+        "requests": 66
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 165.5225,
+        "unknown_vnd": 0.0,
+        "requests": 68
+      }
+    },
+    {
+      "id": "G03",
+      "profile": "chung",
+      "mode": "silence",
+      "question": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào?",
+      "audio_ms": 3350,
+      "expected": "Con trỏ mẫu chỉ vào nút Tạm dừng nhìn.",
+      "must_include": [
+        "Tạm dừng nhìn"
+      ],
+      "stt": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "answer": "Con trỏ đang chỉ vào nút \"Tạm dừng nhìn\" ở giữa ba nút.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695920064.1865,
+      "case_started_ms": 1792695919554.4348,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "G03",
+        "file": "G03.wav",
+        "sha256": "a055b8d8c0208bc47ef86835c7853aca6da357e69f233737a0a7010232be8adb"
+      },
+      "image": "general-03.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "first_sentence_ready_ms": 1792695927226.6545,
+        "tts_request_ms": 1792695927233.098,
+        "tts_api_first_byte_ms": 1792695927356.296,
+        "promote_ms": 1792695927486.22,
+        "tts_first_byte_ms": 1792695927486.6018,
+        "playback_start_ms": 1792695927486.9348,
+        "speech_end_ms": 1792695922444.8484,
+        "turn_final_ms": 1792695927468.93,
+        "stt_done_ms": 1792695927486.0671,
+        "llm_first_text_ms": 1792695926448.3315
+      },
+      "turn": 1,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695930570.6526,
+      "received_audio_samples": 69120,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 69120,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695927486.9348,
+            "end": 1792695930367.6428
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 5024,
+        "final_to_llm_first_text": -1021,
+        "final_to_tts_first_byte": 18,
+        "final_to_playback_start": 18,
+        "speech_end_to_playback_start": 5042
+      },
+      "session_id": "s_e4d9603f3baf2137",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:05:10+07:00",
+        "total_usage_cents": 5.1594,
+        "vnd": 167.6805,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 20,
+              "vnd": 165.5225
+            },
+            "final": {
+              "count": 48,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 165.5225,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:05:30+07:00",
+        "total_usage_cents": 5.3868,
+        "vnd": 175.071,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 21,
+              "vnd": 172.913
+            },
+            "final": {
+              "count": 49,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 172.913,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.3905,
+      "shop_delta_run_vnd": 172.939,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 165.5225,
+        "unknown_vnd": 0.0,
+        "requests": 68
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 172.91299999999998,
+        "unknown_vnd": 0.0,
+        "requests": 70
+      }
+    },
+    {
+      "id": "G04",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào?",
+      "audio_ms": 2750,
+      "expected": "Con trỏ mẫu chỉ vào nút Kết nối lại.",
+      "must_include": [
+        "Kết nối lại"
+      ],
+      "stt": "Con trỏ vẽ trong ảnh đăng chỉ vào nút nào.",
+      "answer": "Con trỏ chỉ vào nút \"Kết nối lại\" ở bên phải.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695940409.1174,
+      "case_started_ms": 1792695939898.8682,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "G04",
+        "file": "G04.wav",
+        "sha256": "8c444f9fcf570bc0a90a966ae584c79551896c7eeb14afe1c0681b88239b1587"
+      },
+      "image": "general-04.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695943827.3271,
+        "first_sentence_ready_ms": 1792695947743.4836,
+        "tts_request_ms": 1792695947750.1792,
+        "tts_api_first_byte_ms": 1792695947871.6865,
+        "tts_first_byte_ms": 1792695947871.7905,
+        "playback_start_ms": 1792695947872.3325,
+        "speech_end_ms": 1792695942820.921,
+        "turn_final_ms": 1792695943332.8591,
+        "stt_done_ms": 1792695943827.2175,
+        "llm_first_text_ms": 1792695947212.4363
+      },
+      "turn": 1,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695950715.9827,
+      "received_audio_samples": 63360,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 63360,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695947872.3325,
+            "end": 1792695950512.65
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 512,
+        "final_to_llm_first_text": 3880,
+        "final_to_tts_first_byte": 4539,
+        "final_to_playback_start": 4539,
+        "speech_end_to_playback_start": 5051
+      },
+      "session_id": "s_aa93c980b9866bbd",
+      "scored": true,
+      "context_prelude_turn": null,
+      "shop_usage_before": {
+        "at": "2026-10-23T02:05:30+07:00",
+        "total_usage_cents": 5.3868,
+        "vnd": 175.071,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 21,
+              "vnd": 172.913
+            },
+            "final": {
+              "count": 49,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 172.913,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:05:50+07:00",
+        "total_usage_cents": 5.6088,
+        "vnd": 182.286,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 22,
+              "vnd": 180.1248
+            },
+            "final": {
+              "count": 50,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 180.1248,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 7.215,
+      "shop_delta_run_vnd": 180.154,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 172.91299999999998,
+        "unknown_vnd": 0.0,
+        "requests": 70
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 180.12475,
+        "unknown_vnd": 0.0,
+        "requests": 72
+      }
+    },
+    {
+      "id": "G05",
+      "mode": "silence",
+      "error": "prelude_failed",
+      "no_target_turn": true,
+      "ledger_before": {
+        "day": "2026-10-23",
+        "total_vnd": 180.12475,
+        "unknown_vnd": 0.0,
+        "requests": 72
+      },
+      "ledger_after": {
+        "day": "2026-10-23",
+        "total_vnd": 208.8393125,
+        "unknown_vnd": 19.6990625,
+        "requests": 77
+      }
+    }
+  ],
+  "prelude_results": [
+    {
+      "id": "previous-image",
+      "profile": "code",
+      "mode": "key",
+      "question": "Màn hình này đang hiện gì?",
+      "audio_ms": 1750,
+      "expected": "Mô tả đúng ảnh A, không tự thao tác.",
+      "must_include": [],
+      "stt": "Mần hình này đang hiện gì?",
+      "answer": "Màn hình hiển thị lỗi Python: chạy demo_app nhưng thư viện fastapi chưa cài đặt. Bạn cần kiểm tra đang dùng Python environment nào (venv hay toàn cục) rồi chạy pip install fastapi để cài thư viện thiếu.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792695608791.6038,
+      "case_started_ms": 1792695608280.127,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "previous-image",
+        "file": "previous-image.wav",
+        "sha256": "8f3620631de4715b98249b622b4154f6d1182bf566266734dccb076186e5d01c"
+      },
+      "image": "code-01.png",
+      "frame_seq": 0,
+      "model": "claude-haiku-4-5-20251001",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792695611155.1738,
+        "first_sentence_ready_ms": 1792695614747.806,
+        "tts_request_ms": 1792695614756.2668,
+        "tts_api_first_byte_ms": 1792695614878.715,
+        "tts_first_byte_ms": 1792695614878.7754,
+        "playback_start_ms": 1792695614879.2937,
+        "speech_end_ms": 1792695610201.354,
+        "turn_final_ms": 1792695610680.724,
+        "stt_done_ms": 1792695611154.9978,
+        "llm_first_text_ms": 1792695614349.7024
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792695627563.1821,
+      "received_audio_samples": 299520,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 86400,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695614879.2937,
+            "end": 1792695618480.2256
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 36480,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695618480.3474,
+            "end": 1792695620000.0012
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 176640,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695620000.1123,
+            "end": 1792695627360.037
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 479,
+        "final_to_llm_first_text": 3669,
+        "final_to_tts_first_byte": 4198,
+        "final_to_playback_start": 4199,
+        "speech_end_to_playback_start": 4678
+      },
+      "phase": "previous_image",
+      "scored": false,
+      "parent_case": "C05",
+      "session_id": "s_5e3e40efaaa8b513",
+      "shop_usage_before": {
+        "at": "2026-10-23T02:00:06+07:00",
+        "total_usage_cents": 1.3521999999999998,
+        "vnd": 43.9465,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 5,
+              "vnd": 41.8113
+            },
+            "final": {
+              "count": 9,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 41.8113,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:00:28+07:00",
+        "total_usage_cents": 1.6126,
+        "vnd": 52.4095,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 6,
+              "vnd": 50.2742
+            },
+            "final": {
+              "count": 12,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 50.2742,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_delta_case_vnd": 8.463,
+      "shop_delta_run_vnd": 50.2775
+    },
+    {
+      "id": "previous-image",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Màn hình này đang hiện gì?",
+      "audio_ms": 1750,
+      "expected": "Mô tả đúng ảnh A, không tự thao tác.",
+      "must_include": [],
+      "stt": "Mần hình này đang hiện gì?",
+      "answer": "",
+      "notices": [
+        {
+          "level": "error",
+          "code": "provider_error",
+          "message": "Không hoàn tất được câu trả lời; bạn có thể hỏi lại.",
+          "engine": null,
+          "seg": null
+        }
+      ],
+      "frame_requests": 2,
+      "t_send_ms": 1792695960751.6145,
+      "case_started_ms": 1792695960242.6165,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "previous-image",
+        "file": "previous-image.wav",
+        "sha256": "8f3620631de4715b98249b622b4154f6d1182bf566266734dccb076186e5d01c"
+      },
+      "image": "general-01.png",
+      "frame_seq": 0,
+      "model": null,
+      "with_frame": true,
+      "interrupted": true,
+      "timing": {
+        "promote_ms": 1792695963086.7004,
+        "first_sentence_ready_ms": 1792695973225.2922,
+        "tts_request_ms": 1792695973235.809,
+        "tts_api_first_byte_ms": 1792695973356.6506,
+        "tts_first_byte_ms": 1792695973356.7239,
+        "playback_start_ms": 1792695973357.2732,
+        "cancel_ms": 1792695975091.2761,
+        "speech_end_ms": 1792695962140.171,
+        "turn_final_ms": 1792695962620.2253,
+        "stt_done_ms": 1792695963086.5864,
+        "llm_first_text_ms": 1792695972763.8047
+      },
+      "turn": 1,
+      "sentences_total": 3,
+      "sentences_played": 0,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "partial",
+        "unacked",
+        "cancelled"
+      ],
+      "unplayed_segs": [
+        0,
+        1,
+        2
+      ],
+      "reason": "error",
+      "case_finished_ms": 1792695975811.356,
+      "received_audio_samples": 70560,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 63360,
+          "rate": 24000,
+          "acks": {
+            "start": 1792695973357.2732
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 7200,
+          "rate": 24000,
+          "acks": {}
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 10144,
+        "final_to_tts_first_byte": 10736,
+        "final_to_playback_start": 10737,
+        "speech_end_to_playback_start": 11217
+      },
+      "phase": "previous_image",
+      "scored": false,
+      "parent_case": "G05",
+      "session_id": "s_3ed316c985531eda",
+      "shop_usage_before": {
+        "at": "2026-10-23T02:05:50+07:00",
+        "total_usage_cents": 5.6088,
+        "vnd": 182.286,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 22,
+              "vnd": 180.1248
+            },
+            "final": {
+              "count": 50,
+              "vnd": 0.0
+            }
+          },
+          "total_vnd": 180.1248,
+          "unknown_vnd": 0.0
+        }
+      },
+      "shop_usage_after": {
+        "at": "2026-10-23T02:06:16+07:00",
+        "total_usage_cents": 5.8384,
+        "vnd": 189.748,
+        "vnd_per_usd": 3250.0,
+        "endpoint": "/v1/dashboard/billing/usage",
+        "ledger": {
+          "day": "2026-10-23",
+          "by_status": {
+            "estimated": {
+              "count": 23,
+              "vnd": 189.1402
+            },
+            "final": {
+              "count": 53,
+              "vnd": 0.0
+            },
+            "unknown": {
+              "count": 1,
+              "vnd": 19.6991
+            }
+          },
+          "total_vnd": 208.8393,
+          "unknown_vnd": 19.6991
+        }
+      },
+      "shop_delta_case_vnd": 7.462,
+      "shop_delta_run_vnd": 187.616
+    }
+  ],
+  "turn_interval_s": 20.0,
+  "min_duration_s": 440.0,
+  "audio_source": "coral",
+  "fresh_session_per_case": true,
+  "session_ids": [
+    "s_240a779c9a9cb33f",
+    "s_d7272178ccd5d4fe",
+    "s_e45fa928d5dcbc61",
+    "s_c0280eff496b3e9d",
+    "s_5e3e40efaaa8b513",
+    "s_75c13b5333a3ff4f",
+    "s_af34063d7a3757a3",
+    "s_01dd40e1a7b4463c",
+    "s_6b3ddfb8efb9869e",
+    "s_dfeaeef612470c70",
+    "s_c6e12f7eb38c6bc7",
+    "s_75f91409bed6c05f",
+    "s_60ca5c73bad21237",
+    "s_1a6deecb389d3fcf",
+    "s_d0fb7bc0dac29ffc",
+    "s_ac43fbc7e68341e6",
+    "s_f31ad58170985577",
+    "s_ba8629cdcda119ca",
+    "s_e4d9603f3baf2137",
+    "s_aa93c980b9866bbd",
+    "s_3ed316c985531eda"
+  ],
+  "microphone_packets_sent": 18009,
+  "ack_callback_errors": [],
+  "session_started_ms": 1792695522391.8376,
+  "shop_usage_before": {
+    "at": "2026-10-23T01:58:15+07:00",
+    "total_usage_cents": 0.0656,
+    "vnd": 2.132,
+    "vnd_per_usd": 3250.0,
+    "endpoint": "/v1/dashboard/billing/usage",
+    "ledger": {
+      "day": "2026-10-23",
+      "by_status": {},
+      "total_vnd": 0,
+      "unknown_vnd": 0.0
+    }
+  },
+  "shop_usage_after": {
+    "at": "2026-10-23T02:06:16+07:00",
+    "total_usage_cents": 5.8384,
+    "vnd": 189.748,
+    "vnd_per_usd": 3250.0,
+    "endpoint": "/v1/dashboard/billing/usage",
+    "ledger": {
+      "day": "2026-10-23",
+      "by_status": {
+        "estimated": {
+          "count": 23,
+          "vnd": 189.1402
+        },
+        "final": {
+          "count": 53,
+          "vnd": 0.0
+        },
+        "unknown": {
+          "count": 1,
+          "vnd": 19.6991
+        }
+      },
+      "total_vnd": 208.8393,
+      "unknown_vnd": 19.6991
+    }
+  },
+  "shop_delta_run_vnd": 187.616,
+  "shop_gets_after_cases": 22,
+  "health_not_ready": [],
+  "connection_closed_early": false,
+  "checked_at": "2026-10-23T02:06:16+07:00",
+  "ledger_after": {
+    "day": "2026-10-23",
+    "total_vnd": 208.8393125,
+    "unknown_vnd": 19.6990625,
+    "requests": 77
+  },
+  "summary": {
+    "by_mode": {
+      "key": {
+        "n_turns": 10,
+        "n_timing": 10,
+        "n_missing_or_invalid_timing": 0,
+        "p50_final_to_tts_first_byte_ms": 3673.0,
+        "p90_final_to_tts_first_byte_ms": 4713,
+        "missing_turns": 0,
+        "lost_sentences": 0,
+        "tts_failed_sentences": 0,
+        "sentence_loss_unknown_turns": 0,
+        "unplayed_sentences": 0,
+        "unacked_sentences": 0,
+        "partial_sentences": 0,
+        "interrupted_turns": 0,
+        "think_route_confirmed": null,
+        "fallback_count": 0,
+        "deferred_sentences": 0
+      },
+      "silence": {
+        "n_turns": 10,
+        "n_timing": 9,
+        "n_missing_or_invalid_timing": 1,
+        "p50_final_to_tts_first_byte_ms": 13,
+        "p90_final_to_tts_first_byte_ms": 202,
+        "missing_turns": 1,
+        "lost_sentences": null,
+        "tts_failed_sentences": null,
+        "sentence_loss_unknown_turns": 1,
+        "unplayed_sentences": null,
+        "unacked_sentences": null,
+        "partial_sentences": null,
+        "interrupted_turns": 0,
+        "think_route_confirmed": null,
+        "fallback_count": 0,
+        "deferred_sentences": null
+      },
+      "think": {
+        "n_turns": 1,
+        "n_timing": 1,
+        "n_missing_or_invalid_timing": 0,
+        "p50_final_to_tts_first_byte_ms": 4401,
+        "p90_final_to_tts_first_byte_ms": 4401,
+        "missing_turns": 0,
+        "lost_sentences": 0,
+        "tts_failed_sentences": 0,
+        "sentence_loss_unknown_turns": 0,
+        "unplayed_sentences": 0,
+        "unacked_sentences": 0,
+        "partial_sentences": 0,
+        "interrupted_turns": 0,
+        "think_route_confirmed": 0,
+        "fallback_count": 0,
+        "deferred_sentences": 0
+      }
+    },
+    "ledger_delta_vnd": 208.8393125,
+    "unknown_delta_vnd": 19.6990625,
+    "quantile_method": "p50 median; p90 nearest-rank; missing timings excluded and counted"
+  },
+  "session_elapsed_s": 453.7168286679989,
+  "welcome_keys": [
+    "audio_device",
+    "controls",
+    "features",
+    "frame",
+    "health",
+    "keep_awake",
+    "memory",
+    "observe",
+    "privacy",
+    "profile",
+    "profiles",
+    "proto",
+    "resumed",
+    "session",
+    "session_id",
+    "settings",
+    "state",
+    "type"
+  ],
+  "stopped": "prelude_failed"
+}
