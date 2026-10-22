@@ -40,6 +40,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | ID | Việc | Người làm | Trạng thái |
 |---|---|---|---|
 | T3.1 | Danh sách lệnh nói (`docs/spec/voice-commands.md`) | la-po | done (985add6) |
+| T5.1 | Lệnh nói VC-01..VC-12 theo `docs/spec/voice-commands.md` (chuyển hồ sơ, tạm dừng/tiếp tục nghe và nhìn, nói lại, hủy câu trả lời, dừng phiên) gọi `ctx.set_controls`/`stop_session`/đổi hồ sơ với `by: "voice"`. Đặt sau cờ `[brain.policy] voice_commands = false` cho tới khi nghiệm thu G2 xong. VC-13/VC-14 (nhớ, tóm tắt) để việc sau | la-brain | doing |
 
 ## GĐ2: MVP (bắt đầu chuẩn bị 22/10; một số API có thể đổi sau khi chủ dự án duyệt GĐ1)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
