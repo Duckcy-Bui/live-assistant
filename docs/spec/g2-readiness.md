@@ -1,26 +1,24 @@
 # GĐ2: đã kiểm được gì, còn cần đo gì?
 
-Cập nhật ngày 22/10/2026, trước T4.29. **Chưa đủ bằng chứng nghiệm thu GĐ2.** Theo [tiêu chí đã duyệt](acceptance.md#3-giai-đoạn-2-vòng-nói-chuyện-cơ-bản); tự test không thay buổi với chủ dự án.
+Cập nhật sau T4.29, ngày 22/10/2026. **Chưa đủ bằng chứng nghiệm thu GĐ2; HOLD mọi API thật theo L-36, kể cả một request thử.** Nguồn mới: QA `f28a94e`, máy chủ `0b89d05`; [báo cáo và giới hạn](../../bench/results/T4.29-REPORT.md). Tự test không thay buổi với chủ dự án.
 
-| Mã / ngưỡng | Trạng thái tự test và bằng chứng |
+| Mã / ngưỡng theo [acceptance](acceptance.md#3-giai-đoạn-2-vòng-nói-chuyện-cơ-bản) | Trạng thái tự test và bằng chứng |
 |---|---|
-| **G2-01 — ≥10 phút, ≥30 lượt, không lỗi** | Đủ thời lượng/số lượt trong [T4.12 bản cuối](../../bench/results/t4.12-final-analysis.json): 676 giây, 32 lượt, không rớt phiên; 73/73 đoạn được báo đã phát. **Chưa xác nhận nghe đủ trên loa thật**: phản hồi phát đang giả lập. |
-| **G2-02 — mỗi lượt ≤6 giây từ lúc chốt** | **Chưa đạt ở phép tự test**: 7/15 lượt Enter vượt 6 giây. Trung vị/mốc 90%: Enter 5,538/7,069 giây; chờ 5 giây 1,143/1,961 giây ([JSON gốc](../../bench/results/t4.12-final-20261022-32.json)). Đây là thời gian tới byte TTS, chưa có hiệu chỉnh thiết bị nên chưa phải số nghe thực tế L-21. Hai lượt nghĩ kỹ trượt STT; chưa đo được Sonnet ≤10 giây. |
-| **G2-03 — tiền lệch shop ≤±10%** | **Chưa đạt ở lần đo cũ**: shop 604,383đ, ứng dụng 695,6112đ, lệch +15,09% ([đối soát](../../bench/results/t4.12-final-usage-diff.json)). [T4.25](../../server/brain/T4.25-NOTES.md) tính lại offline còn 655,800652đ, dự báo +8,51%; **chưa phải kết quả đo bản sửa**, cần T4.29. |
-| **G2-04 — nghe, hướng dẫn và biết giới hạn đúng** | **Chưa đạt bộ hướng dẫn**: [T4.24](t4.24-prompt-v3-review.md) chấm bộ 20 ca chọn trước được 10/20, dưới 18/20; còn sai tiền/đơn vị và suy chưa dữ liệu thành chưa ai trả lời. Tổng 19/32 qua hai cột chấm hẹp, chưa phải hướng dẫn hoàn toàn đúng. Chưa đo giọng thật: WER ≤10% trên ≥30 câu/≥300 từ, có ≥10 từ/cụm kỹ thuật; chưa chấm đủ 10/10 ca giới hạn quan sát. |
-| **G2-05 — chia sẻ, con trỏ và các nút/thông tin phiên** | **Mới kiểm một phần bằng nguồn giả**: [Firefox smoke](../spike/frontend.md#4-bằng-chứng-đã-có-nguồn-giả-không-dùng-màn-hình-thật) có khung hình/con trỏ giả và tạm dừng nghe/nhìn. Còn kiểm trang thật: Bắt đầu/Dừng phiên, Hủy câu trả lời, lời hai bên và tiền phiên. **Chưa xác nhận chia sẻ cửa sổ/con trỏ thật**. |
+| **G2-01 — ≥10 phút, ≥30 lượt, không lỗi** | [T4.12 cũ](../../bench/results/t4.12-final-analysis.json): 676 giây/32 lượt, không rớt phiên, 73 đoạn báo đã phát. **Chưa xác nhận loa thật.** [T4.29](../../bench/results/t4.29-analysis.json): 513 giây, 22 phiên riêng/22 ca + 2 lượt dạo đầu, không thay một phiên liên tục 10 phút. Yêu cầu chạy liên tục L-34 còn cần kiểm. |
+| **G2-02 — mỗi lượt ≤6 giây từ lúc chốt** | **Chưa đạt:** T4.29 có **1/20 ca thường >6 giây**, D01 Enter **6.918 ms**. Trung vị/mốc 90%: Enter 5.478/5.704 ms, chờ 5 giây 1.923/4.323 ms ([JSON gốc](../../bench/results/t4.29-20261022-22.json)). Đây là tới byte TTS, phát giả lập/thiếu roundtrip, chưa phải nghe thật L-21. Hai think: 10.361/9.810 ms, Haiku thắng sau Sonnet primary; một lượt >10 giây. |
+| **G2-03 — tiền lệch shop ≤±10%** | **FAIL:** shop +**6.840,522đ**, ledger +**456,371188đ**, thấp hơn shop **93,33%** ([đối soát](../../bench/results/t4.29-usage-diff.json)). Vượt trần lần chạy 2.000đ. [T4.25 +8,51%](../../server/brain/T4.25-NOTES.md) chỉ là dự báo offline từ lần cũ, không chứng minh bản sửa đạt. Nguyên nhân phí Sonnet chưa xác nhận; API HOLD [L-36](../decisions.md). |
+| **G2-04 — nghe, hướng dẫn và biết giới hạn đúng** | **Chưa đạt:** [T4.36](t4.36-g2-04-review.md) chấm **14/20 qua hai cột hẹp**, so [T4.24 cũ 10/20](t4.24-prompt-v3-review.md); dưới 18/20, còn suy 0/sai tiền/đơn vị. Hai think 2/2 nội dung, không cộng mẫu 20; hai dạo đầu không chấm. Chưa đo WER giọng thật ≤10% (≥30 câu/≥300 từ/≥10 từ-cụm kỹ thuật), chưa đủ 10/10 ca giới hạn. |
+| **G2-05 — chia sẻ, con trỏ và nút/thông tin phiên** | **Mới kiểm một phần:** [Firefox smoke nguồn giả](../spike/frontend.md#4-bằng-chứng-đã-có-nguồn-giả-không-dùng-màn-hình-thật); ca con trỏ T4.29 là hình vẽ sẵn. Còn kiểm trang thật: chia sẻ cửa sổ/con trỏ, Bắt đầu/Dừng phiên, Hủy câu trả lời, lời hai bên và tiền phiên. |
 
 ## Giới hạn cần nhớ
 
-- [T4.16](../../bench/results/t4.16-l29-selftest-20261022-2108.json) là mốc cũ: 8 lượt, không mất câu theo log/phát giả lập. Cấu hình TTS đã thay; không suy bản hiện tại đạt.
-- Hiện chỉ dùng giọng chính OpenAI và Piper trong máy, **không Gemini**. Theo [L-32](../decisions.md), Piper dự phòng câu đầu từ 1,8 giây, câu sau 4 giây; có thể đổi giọng giữa các câu. Model trả chữ chậm vẫn có thể làm lượt gửi ngay vượt 6 giây.
-- Giọng tổng hợp chưa đại diện giọng chủ dự án. “Nghĩ kỹ” thành “Mỹ thủy”/“Nhi tĩ”; runner còn thiếu ảnh A, có thể lẫn lịch sử các ca. Chờ runner T4.30/audio coral T4.31 trước quyết định sửa prompt.
-- Lệnh nói điều khiển đang tắt mặc định; dùng nút/Esc. Gửi ngay bằng “xong”/“hết”/Enter/Space và tiền tố “nghĩ kỹ/kĩ” là luồng riêng. Tự quan sát và nhớ qua buổi cũng đang tắt.
+- [T4.16](../../bench/results/t4.16-l29-selftest-20261022-2108.json): 8 lượt không mất câu theo log, cấu hình TTS cũ; không suy bản hiện tại đạt. T4.29 có 49 đoạn ca chấm + 5 đoạn dạo đầu ACK giả lập đầy đủ, chưa chứng minh loa thật.
+- Hiện chuỗi OpenAI → Piper, **không Gemini**. L-32 mở Piper câu đầu từ 1,8 giây/câu sau 4 giây; 13/20 ca thường có Piper câu đầu, 7 OpenAI suy từ log. Giọng có thể đổi từng câu; model chậm vẫn vượt 6 giây. L-36 tạm ngừng Sonnet, yêu cầu dùng Haiku cho nghĩ kỹ.
+- Coral vẫn nghe sai; WER khoảng 8,1% la-voice báo là **giọng tổng hợp**, không thay giọng chủ dự án. T4.29 đã đúng phiên riêng/A-B L-33, nhưng mô tả A có thể bỏ số cần nhớ. Đề xuất thử thêm **Brief, Canvas, AI Generation** cho Whisper NestWidget **chưa áp dụng**: danh sách tiếng Anh dài từng làm nghe lệch sang tiếng Anh; giữ manifest, đo bằng giọng thật trước quyết định.
+- Lệnh nói điều khiển, tự quan sát và nhớ qua buổi đang tắt mặc định; dùng nút/Esc. Nghĩ kỹ và “xong”/“hết” là luồng riêng; HOLD hiện tại vẫn áp dụng.
 
-## Chỉ chốt được trong buổi với chủ dự án
+## Phần cần buổi với chủ dự án
 
-Theo [kịch bản GĐ2](g2-owner-session.md): đo ≥10 phút/≥30 lượt giọng thật; chờ 5 giây/nói tiếp/gửi ngay, nghe đủ câu, kiểm tiếng vọng và dừng. Hiệu chỉnh theo [bộ đo loa–micro](../../bench/calibration/README.md), căn đồng hồ; tính **playback_start_ms − turn_final_ms + device_roundtrip_ms**, giữ thêm số từ speech_end_ms. Thiếu hiệu chỉnh ghi chưa đo, không thay bằng 0.
+Theo [kịch bản GĐ2](g2-owner-session.md): giọng thật ≥10 phút/≥30 lượt; chờ 5 giây/nói tiếp/gửi ngay, nghe đủ câu, kiểm tiếng vọng và dừng. [Hiệu chỉnh loa–micro](../../bench/calibration/README.md), căn đồng hồ; đo **playback_start_ms − turn_final_ms + device_roundtrip_ms**, giữ thêm số từ speech_end_ms. Thiếu hiệu chỉnh ghi chưa đo, không thay bằng 0.
 
-Chủ dự án chia sẻ cửa sổ chứa dữ liệu mẫu, đổi nội dung, di con trỏ và kiểm các nút/thông tin phiên. Khung nhận phải có con trỏ thật; thiếu thì nói rõ. Đo WER theo [lời chuẩn](g2-wer-script.tsv), chấm đủ hướng dẫn/giới hạn; đối soát usage trước/sau trong khoảng không có API của agent khác. Không lưu ảnh màn hình hay âm thanh cá nhân làm bằng chứng.
-
-**Mục chờ cập nhật T4.29:** dẫn kết quả đã commit, bản chạy/cấu hình, lượt >6 giây theo cách chốt, giọng câu đầu, tiền và nội dung mới. Kế hoạch 20 ca thường + 2 nghĩ kỹ chưa phải kết quả. La-po chỉ docs, không API, không tự xác nhận nghiệm thu.
+Chia sẻ cửa sổ dữ liệu mẫu, đổi nội dung và di con trỏ; khung nhận phải có con trỏ thật, thiếu thì nói rõ. Đo WER theo [lời chuẩn](g2-wer-script.tsv), chấm hướng dẫn/giới hạn; đối soát shop trong khoảng không có API của agent khác **chỉ sau khi lead mở lại**. Không lưu ảnh/âm thanh cá nhân làm bằng chứng. Chủ dự án chưa nghiệm thu GĐ2.
