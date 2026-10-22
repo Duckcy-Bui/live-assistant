@@ -70,3 +70,4 @@
 - 2026-10-22 21:58 T4.26 xong (34d9d42): 7 request, 42,98đ thật; tts-1 TTFB trung vị 9,2 s vs mini 2,9 s → không đổi; WER 2,0% vs 2,6%. Gửi la-brain recost_run.py
 - 2026-10-22 21:59 bắt đầu T4.27: từ điển phiên âm cho Piper (offline)
 - 2026-10-22 22:05 T4.27 xong (305a891, 257d183): từ điển Piper, WER trung bình 17,2% → 14,3% (đo lặp 4 lần mỗi cấu hình); GPU trống
+- 2026-10-22 22:07 bắt đầu T4.28 (L-32): mốc Piper câu đầu 1,8 s
