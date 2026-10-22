@@ -28,19 +28,36 @@ def git(root, *args):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def checks(root, scratch):
-    code = OFFLINE_GUARD + "\nimport pytest; raise SystemExit(pytest.main(sys.argv[1:]))\n"
-    base = [sys.executable, "-c", code, "-q", "-p", "no:cacheprovider"]
+def checks(root, scratch, qa_root=None):
+    qa_root = qa_root or root
+    # Dùng bench mới của QA, nhưng module server bắt buộc thuộc cây được kiểm.
+    # Không để pythonpath trong pytest.ini kéo runtime sang worktree QA.
+    code = OFFLINE_GUARD + f'''
+sys.path.insert(0, {str(qa_root)!r})
+import bench
+sys.path.insert(0, {str(root)!r})
+from pathlib import Path
+import importlib
+for name in ('server.app.session', 'server.brain.session'):
+    module = importlib.import_module(name)
+    assert Path(module.__file__).resolve().is_relative_to(Path({str(root)!r})), 'wrong_runtime_tree'
+import pytest
+raise SystemExit(pytest.main(sys.argv[1:]))
+'''
+    base = [sys.executable, "-c", code, "-q", "-p", "no:cacheprovider", "-o", "pythonpath=" + str(root)]
     return [
-        ("qa_offline", root / "tests/pytest.ini", base + ["-c", str(root / "tests/pytest.ini"), str(root / "tests"), "--basetemp=" + str(scratch / "qa")]),
+        ("qa_offline", qa_root / "tests/pytest.ini", base + ["-c", str(qa_root / "tests/pytest.ini"), str(qa_root / "tests"), "--basetemp=" + str(scratch / "qa")]),
         ("app_fake_websocket", root / "server/app/tests/test_ws.py", base + [str(root / "server/app/tests"), "--basetemp=" + str(scratch / "app")]),
         ("brain_runtime_mock", root / "server/brain/test_runtime.py", base + [str(root / "server/brain/test_runtime.py"), "--basetemp=" + str(scratch / "brain")]),
-        ("click_dsp_mock", root / "bench/calibration/dsp.test.mjs", ["node", "--test", str(root / "bench/calibration/dsp.test.mjs")]),
+        ("brain_session_mock", root / "server/brain/test_session.py", base + [str(root / "server/brain/test_session.py"), "--basetemp=" + str(scratch / "session")]),
+        ("brain_config_mock", root / "server/brain/test_config.py", base + [str(root / "server/brain/test_config.py"), "--basetemp=" + str(scratch / "config")]),
+        ("click_dsp_mock", qa_root / "bench/calibration/dsp.test.mjs", ["node", "--test", str(qa_root / "bench/calibration/dsp.test.mjs")]),
     ]
 
 
-def run(root, output):
+def run(root, output, qa_root=None):
     root, output = root.resolve(), output.resolve()
+    qa_root = qa_root.resolve() if qa_root else root
     output.parent.mkdir(parents=True, exist_ok=True)
     scratch = output.parent / ".checks-work"
     scratch.mkdir(exist_ok=True)
@@ -50,9 +67,11 @@ def run(root, output):
                   root=str(root), source_head_before=before, source_trees_before=trees,
                   source_dirty_before=bool(git(root, "status", "--porcelain", "--", "tests", "bench", "server/app", "server/brain")),
                   mode="offline_and_local_fake", acceptance="UNASSESSED", api_calls=0,
+                  qa_root=str(qa_root), qa_head=git(qa_root, "rev-parse", "HEAD"),
+                  qa_dirty=bool(git(qa_root, "status", "--porcelain", "--", "tests", "bench")),
                   python_test_guard="loopback_only_and_no_real_key_read", checks=[])
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    for name, required, command in checks(root, scratch):
+    for name, required, command in checks(root, scratch, qa_root):
         if not required.exists():
             report["checks"].append(dict(name=name, status="UNRUN", reason="component_not_in_tested_tree"))
             continue
@@ -74,7 +93,8 @@ def run(root, output):
     report["source_trees_changed"] = [name for name, tree in trees.items() if git(root, "rev-parse", "HEAD:" + name) != tree]
     report["g2_acceptance"] = {code: "UNRUN" for code in ("G2-01", "G2-02", "G2-03", "G2-04", "G2-05")}
     report["limitations"] = ["fake_provider_not_model_quality", "no_browser_or_device_proof", "no_10_minute_owner_session",
-                             "no_shop_usage_reconciliation", "PRE_orchestrator_requires_runtime_tests"]
+                             "no_shop_usage_reconciliation", "voice_port_and_page_port_are_fakes",
+                             "optional_real_voice_dependencies_may_be_skipped"]
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"report": str(output), "checks": report["checks"], "acceptance": "UNASSESSED"}, ensure_ascii=False))
     return 1 if any(c["status"] == "FAIL" for c in report["checks"]) else 0
@@ -84,8 +104,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--qa-root", type=Path, help="Bộ test/bench QA nếu chưa được gộp; runtime vẫn từ --root")
     args = parser.parse_args()
-    raise SystemExit(run(args.root, args.output))
+    raise SystemExit(run(args.root, args.output, args.qa_root))
 
 
 if __name__ == "__main__":

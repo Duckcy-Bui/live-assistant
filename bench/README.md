@@ -88,8 +88,8 @@ công cụ, không phải độ trễ thật của sản phẩm.
 .venv/bin/python -m bench.run_g2_checks --root /home/duckcy/work/live-assistant --output bench/results/t4.4-main-baseline-20261022.json
 ```
 
-Runner chỉ chọn QA offline, app WebSocket fake, brain runtime MockTransport và
-DSP click; component chưa có trong root giữ UNRUN. Test Python có audit hook
+Runner chỉ chọn QA offline, app WebSocket fake, brain runtime/session/config
+với cổng giả và DSP click; component chưa có trong root giữ UNRUN. Test Python có audit hook
 chặn connect/bind/sendto ngoài 127.0.0.1/::1, DNS ngoài loopback và đọc key thật.
 Đây là bảo vệ trong process Python của các test đã chọn, không phải sandbox OS
 cho lệnh tùy ý/subprocess. Không thêm probe/API thật vào danh sách này.
@@ -98,5 +98,15 @@ Cache/temp của runner nằm ở thư mục report .checks-work; không ghi raw
 report. Ghi HEAD và tree trước/sau, dirty flag, counts/status. Nếu source tree
 đổi lúc test thì phải xem lại phạm vi bằng chứng. G2-01..05 vẫn UNRUN cho đến
 khi có lượt thật/loa/phiên10phút và đối soát; PASS các lớp fake không nghiệm thu.
-L-23: nhánh QA đang chứa runtimeWIP6eaad44; lead chỉ gộp cảQA sauT4.1. Test
-runtime ở QA không được mô tả là đã pass trên main trước khi code đó được gộp.
+L-23 đã thỏa: T4.1 gồm6eaad44 đã gộp main296a8c6; L-26 ở main40efb13.
+Khi bộ QA mới chưa gộp, dùng --qa-root để kiểm runtime main với test QA:
+
+```bash
+.venv/bin/python -m bench.run_g2_checks --root /home/duckcy/work/live-assistant --qa-root /home/duckcy/work/live-assistant/.worktrees/la-qa --output bench/results/t4.4-main-40efb13-final.json
+```
+
+Runner pin import server vào --root, dùng bench/test từ --qa-root, ghi riêng
+qa_head/qa_dirty. Không gọi runtime từ nhánh khác rồi gắn nhãn main. Bộ app có
+module voice/VAD thật tùy chọn: thiếu faster_whisper/onnxruntime thì ghi skip;
+không tải model/cài GPU chỉ để xóa skip. Xem báo cáo kèm giới hạn và G2-TEST-PLAN
+mục 9 trước khi dùng làm bằng chứng.

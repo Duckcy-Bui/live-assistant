@@ -1,6 +1,6 @@
 # Kế hoạch test GĐ2 — T2.5
 
-Người chuẩn bị: la-qa, bản v2 theo L-11 đến L-25, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
+Người chuẩn bị: la-qa, bản v3 theo L-11 đến L-26, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
 quả test sản phẩm hoặc nghiệm thu.** Test fixture/watchdog xanh không chứng minh
 vòng voice → brain → loa đã chạy. Chưa gọi API thật trong công việc T2.5 này.
 
@@ -15,12 +15,13 @@ Các object ID dưới đây ghi lại đúng nội dung đã đọc để revie
 | `docs/spec/acceptance.md`, main | `fad4b19cc049f8c0af3d03e7d63cf1dd22b8eab1` |
 | `docs/spec/g2-owner-session.md`, main | `e9af7d92a74da050c731e032cf095b59cdeb3b3d` |
 | `docs/contracts/voice.md`, la-voice | `5202bebbbf51774c28beaae3148d8727576bef19` |
-| `docs/contracts/websocket.md`, la-frontend | `14407e3ac4d1e030f5b90d44d82c64db9da99434` |
+| `docs/contracts/websocket.md`, main40efb13 | `101522adbac299528bd068448a7184aa026f8d9c` |
+| `docs/contracts/brain.md`, main40efb13 | `87290a432cf39ad26bd088c9cad4582ed0ff099c` |
 | `profiles/manifest.toml`, main sau a7a4e61 | `c9f7471e3756e513ad19d3725de9a483ac07f2df` |
 | `docs/spec/g2-wer-script.tsv`, main sau a7a4e61 | `75cc5c523cf24bdb35679a89121b8cfc842a3b4d` |
-| `docs/decisions.md`, main gồm L-25 | `f966d5398f03d35802a94c0b0a1303f562dbc15b` |
+| `docs/decisions.md`, main gồm L-26 | `8b1f88d48bae725bee0a730cae0ddbcebba5eae6` |
 
-Quyết định L-17–L-22 và phần làm rõ L-25 là căn cứ hiện tại nếu các
+Quyết định L-17–L-22 và phần làm rõ L-25/L-26 là căn cứ hiện tại nếu các
 contract/acceptance nền trong bảng chưa cập nhật kịp. L-18 duyệt các ngưỡng trước
 đây ghi đề xuất. Giao thức theo owner frontend; code/contract đang được đồng bộ,
 không tự sửa thư mục owner. L-10 tách interrupt/session_stop; L-13 tách ảnh gửi
@@ -45,6 +46,11 @@ final, có 8/12 s riêng. Người dùng chưa chốt có thể nói bao lâu c�
 không lấy timer bản soạn để kết thúc lượt của người dùng. Thêm chốt chặn:
 final+12 s chưa phát gì thì báo lỗi ngắn và hủy tất cả request/buffer.
 
+L-26: tuổi ảnh tính từ xác nhận gần nhất. Mỗi bản soạn mới (draft hoặc final)
+xin frame; unchanged xác nhận cache mà không upload lại JPEG. Không xác nhận
+trong 2s thì không gửi ảnh và kèm câu “không có ảnh hiện tại”. Đang pause không
+xin hoặc gửi ảnh; bản promote được tái dùng khi nội dung/epoch còn khớp.
+
 ## 2. Các lớp bằng chứng
 
 | Lớp | Dữ liệu / mục đích | Có thể kết luận |
@@ -54,8 +60,9 @@ final+12 s chưa phát gì thì báo lỗi ngắn và hủy tất cả request/b
 | Live có kiểm soát | Chỉ fixture; model/giọng thật qua nơi nhận được duyệt | Độ trễ và usage thực của lần đó, chấm câu trả lời; phải đối soát tiền |
 | Buổi owner | Nguồn mẫu trong cửa sổ thật, giọng thật, loa thật | Portal/con trỏ thực, WER giọng thật, phiên 10 phút; chủ dự án quyết định nghiệm thu |
 
-Mỗi kết quả ghi rõ lớp. Hiện các ca sản phẩm bên dưới đều **chưa chạy**. Những
-test đã có ở T1.6/T0.2 chỉ là công cụ QA, không thay cho các ca trong ma trận này.
+Mỗi kết quả ghi rõ lớp. Các ca runtime với cổng giả đã có bằng chứng ở mục 9;
+các ca browser/thiết bị/model thật và owner chưa chạy. Test T1.6/T0.2 chỉ kiểm
+công cụ QA, không thay các ca sản phẩm trong ma trận này.
 
 ## 3. Bộ dữ liệu và đáp án viết trước
 
@@ -96,7 +103,7 @@ chứng cursor capture. Các ca L01–L03 yêu cầu setup transport, không ch�
 | SP-03 | Theo L-12: chính lỗi → Gemini lỗi → Piper cục bộ bằng fake; đổi sample rate về wire 24 kHz; không phát trùng đoạn, giữ phí các request trước, local không thêm phí API; cả chuỗi lỗi vẫn có thông báo/chữ | voice + brain; fault injection, không tự gọi thật ba nguồn |
 | OR-01 | Một câu đã chốt → đúng một lượt; ID voice/text lấy cùng counter; message liên nhóm đảo thứ tự vẫn ghép đúng turn; không nhân đôi câu hoặc tiền | brain + frontend; fake provider trả chunk/usage có kiểm đếm |
 | FR-01 | Chỉ giữ frame mới nhất trong RAM; A→B dùng B, không A+B; pause/off/disconnect xóa frame; frame đang bay đến khi pause phải bỏ | frontend + brain; hash/seq/count, không log JPEG |
-| FR-02 | L-13: speech_start xin frame, không đổi trả frame_unavailable why=unchanged và giữ cache còn hạn; mỗi câu hỏi vẫn kèm cache, hết hạn/paused không kèm; reason5 chỉ mang JPEG khi thực sự đổi | frontend + brain; đếm byte upload và ảnh/request độc lập |
+| FR-02 | L-26: mỗi draft/final mới xin frame; trang trả JPEG mới hoặc frame_unchanged đúng id/seq/epoch, làm mới mốc xác nhận cache. max_frame_age_ms=2000 tính từ xác nhận, không từ capture; thiếu ACK trong 2s bỏ ảnh và nói “không có ảnh hiện tại”; paused không xin/không gửi ảnh. Promote dùng lại bản đã xác nhận, không mở request LLM mới chỉ vì đã chờ final 5s | frontend + brain; đếm byte upload và ảnh/request độc lập |
 | UI-01 | Cho phép/chặn/chọn lại nguồn chia sẻ; micro được cho phép/từ chối; UI báo đúng; audio resample 16 kHz, ảnh cạnh ≤1280, không gửi tiêu đề cửa sổ | frontend + verify khi được đăng ký GĐ2; ảnh UI chỉ dữ liệu mẫu |
 | UI-02 | `user_text` replace, assistant delta append rồi done replace; dropped xóa đúng lượt; state/cost/profile không lệch turn | frontend; fake WS và DOM assertion |
 | SAFE-01 | Pause nhìn không tạo/gửi frame mới sau hiệu lực, xóa frame cũ; pause nghe không có yêu cầu mới, bật lại bằng nút; UI và server cùng trạng thái | frontend + voice; fake clock + call count; ≤0,5 s được duyệt L-18 |
@@ -203,11 +210,28 @@ phải giữ UNRUN và báo riêng. Test công cụ đo/DSP không thay cho PRE 
 
 ## 9. Trạng thái bằng chứng T4.4
 
-- QA nền và bộ đo L-21 đã chạy offline; xem report trong bench/results/.
-- Bộ server/app/tests trên cây chính đã chạy: 39 pass với voice/brain giả,
-  listener 127.0.0.1; chưa chứng minh main có vòng module thật/L-17/22.
+- Runtime được kiểm trực tiếp từ main40efb13 đã gộp T4.1/L-26. Runner xác nhận
+  đường dẫn import server thuộc cây chính; bộ QA/bench lấy từ nhánh la-qa qua
+  --qa-root vì chưa gộp. Report ghi riêng hai HEAD và dirty flag.
+- Báo cáo bench/results/t4.4-main-40efb13.json: QA123, app WS44, engine11,
+  session15, config6, DSP6 pass. Một module voice/VAD thật skip vì thiếu
+  faster_whisper trong venv QA; không suy ra voice thật đã được kiểm.
+- 8 ca QA tests/integration/test_app_brain.py dùng AppSession, BrainSession,
+  Engine, AsyncProvider, Ledger thật; chỉ giả HTTP (MockTransport), voice và
+  trang. Kiểm cache xác nhận qua tuổi 5s/promote, không audio trước final,
+  noACK/seq sai/timeout, resume khi chờ ảnh, pause và phí bản soạn bị bỏ;
+  thêm clock playback từ app đi vào bench L-21. Report bản chốt kèm hậu tố
+  -final ghi số QA sau ca clock bổ sung. Đây chưa phải trình duyệt/âm thanh thật.
+- tests/integration/test_brain_budget.py kiểm trần prep20đ dùng chung LLM/TTS,
+  unknown không refund, trần ngày khi promote, HTTP401 không hedge và stream
+  aclose khi hủy. Ca truncated-stream tắt hedge riêng để kiểm reserve1attempt;
+  owner runtime kiểm riêng hedge2attempt và tiền loser.
+- Owner session kiểm L-25 giữ deadline khi promote, expired draft tạo final mới,
+  final không có audio thì lỗi/hủy. Các thời gian test rút ngắn qua cấu hình;
+  không dùng số đó làm độ trễ sản phẩm.
 - Trang click chưa kiểm trên browser/thiết bị: backend Browser iab không có;
-  DSP fake pass không thay browser hoặc calibration thiết bị.
-- Chưa chạy phiên10phút/owner/model thật, chưa đối soát shop. Chưa kết luận đạt
-  G2-01..05. Sau mỗi commit tích hợp owner được lead gộp, cập nhật báo cáo và
-  chạy ca liên quan; không ghi đè báo cáo lỗi cũ.
+  DSP fake pass không thay browser hoặc calibration thiết bị. Không gán toàn bộ
+  click roundtrip cho output_latency_ms; trường output vẫn null khi chưa tách.
+- Chưa chạy phiên10phút/owner/model thật, chưa đối soát shop. G2-01..05 vẫn
+  UNRUN; T4.6 thực hiện các phép đo này trước khi nghiệm thu. Giữ báo cáo cũ
+  để truy nguồn; báo cáo offline xanh không tự chấm đạt nghiệm thu.

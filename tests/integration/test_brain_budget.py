@@ -1,6 +1,6 @@
 """QA độc lập: Engine/AsyncProvider/Ledger runtime thật, HTTP hoàn toàn giả.
 
-Các ca này không thay cho BrainSession prepare/promote/discard chưa được nối.
+Các ca này kiểm ledger/provider; test_app_brain.py kiểm thêm điều phối phiên.
 """
 import asyncio
 import json
@@ -95,7 +95,8 @@ def test_partial_usage_without_message_stop_remains_unknown(tmp_path):
             return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=body)
         book = ledger(tmp_path)
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            engine = BrainEngine(AsyncProvider(client=client, key_reader=lambda: "fixture-key"), book, RATES)
+            engine = BrainEngine(AsyncProvider(client=client, key_reader=lambda: "fixture-key"), book, RATES,
+                                 Policy(hedge_enabled=False))
             async def on_text(text):
                 raise AssertionError("Không có text trong fixture")
             with pytest.raises(ProviderError, match="truncated_stream"):

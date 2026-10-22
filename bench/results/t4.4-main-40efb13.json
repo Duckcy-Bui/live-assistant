@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-22T20:10:29+07:00",
+  "root": "/home/duckcy/work/live-assistant",
+  "source_head_before": "40efb134bd8cec7ad1f3263af4a8937076ed1636",
+  "source_trees_before": {
+    "tests": "05ad38ab545924d27c2695261b9d15c3fb5b2031",
+    "bench": "2b635d7ba9f530001e10afb4dc08697ad19fa640",
+    "server/app": "8bec227db9a26e6d17a98e0ad734b5674852036b",
+    "server/brain": "9a3d6daa4f0ff3f23f3665a87c592504b9339712"
+  },
+  "source_dirty_before": false,
+  "mode": "offline_and_local_fake",
+  "acceptance": "UNASSESSED",
+  "api_calls": 0,
+  "qa_root": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
+  "qa_head": "b756b59ed19064a3ca5d0302cf80d7e751ef3657",
+  "qa_dirty": true,
+  "python_test_guard": "loopback_only_and_no_real_key_read",
+  "checks": [
+    {
+      "name": "qa_offline",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 123
+      }
+    },
+    {
+      "name": "app_fake_websocket",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 44,
+        "skipped": 1
+      }
+    },
+    {
+      "name": "brain_runtime_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 11
+      }
+    },
+    {
+      "name": "brain_session_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 15
+      }
+    },
+    {
+      "name": "brain_config_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 6
+      }
+    },
+    {
+      "name": "click_dsp_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0
+      }
+    }
+  ],
+  "source_head_after": "40efb134bd8cec7ad1f3263af4a8937076ed1636",
+  "source_trees_changed": [],
+  "g2_acceptance": {
+    "G2-01": "UNRUN",
+    "G2-02": "UNRUN",
+    "G2-03": "UNRUN",
+    "G2-04": "UNRUN",
+    "G2-05": "UNRUN"
+  },
+  "limitations": [
+    "fake_provider_not_model_quality",
+    "no_browser_or_device_proof",
+    "no_10_minute_owner_session",
+    "no_shop_usage_reconciliation",
+    "voice_port_and_page_port_are_fakes",
+    "optional_real_voice_dependencies_may_be_skipped"
+  ]
+}
