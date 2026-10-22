@@ -108,9 +108,13 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
 
     async def test_after_text_error_never_hedges_or_splices(self):
+        from server.brain.testing_timers import ManualTimers
         p = FakeProvider([.001], fail_after_text=True)
+        p.release.set()  # Có chữ ngay theo tín hiệu, không đua sleep1ms với hedge40ms.
+        engine = self.engine(p)
+        engine.timers = ManualTimers()
         with self.assertRaisesRegex(ProviderError, "network_error"):
-            await self.engine(p).generate("fixture", on_text=self.emit)
+            await engine.generate("fixture", on_text=self.emit)
         self.assertEqual(p.calls, 1); self.assertEqual(self.output, ["reply-0"])
         self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 20)
 

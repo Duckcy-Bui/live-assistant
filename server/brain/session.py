@@ -320,7 +320,7 @@ class BrainSession(CommandRuntime):
                     'revision': d.event.get('revision'), 'at_ms': time.time() * 1000})
 
     async def _watch_audio(self, d, remaining):
-        await asyncio.sleep(remaining)
+        await self.engine.timers.sleep(remaining)
         if d.speech.timing.get('tts_first_byte_ms') is not None or d.speech.timing.get('playback_start_ms') is not None:
             return
         async with self._serial():

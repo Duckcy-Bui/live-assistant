@@ -18,11 +18,12 @@ def read_shop_key():
 
 
 class AsyncProvider:
-    def __init__(self, *, client=None, key_reader=read_shop_key):
+    def __init__(self, *, client=None, key_reader=read_shop_key, timeout_factory=asyncio.timeout):
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
         self.key_reader = key_reader
+        self.timeout_factory = timeout_factory
 
     async def aclose(self):
         if self.owns_client:
@@ -47,7 +48,7 @@ class AsyncProvider:
                 json=body, headers=headers, timeout=httpx.Timeout(connect=header_timeout_s,
                     read=None, write=header_timeout_s, pool=header_timeout_s))
             try:
-                async with asyncio.timeout(header_timeout_s):
+                async with self.timeout_factory(header_timeout_s):
                     response = await manager.__aenter__()
             except TimeoutError:
                 raise ProviderError("header_timeout") from None
@@ -55,7 +56,7 @@ class AsyncProvider:
                 invalid = ('http_' + str(response.status_code)) if response.status_code != 200 else (
                     'not_sse' if 'text/event-stream' not in response.headers.get('content-type', '') else None)
                 stopped = False
-                async for line in idle_lines(response, read_idle_timeout_s):
+                async for line in idle_lines(response, read_idle_timeout_s, timeout_factory=self.timeout_factory):
                     if line is None:
                         invalid = invalid or 'invalid_sse'
                     if invalid or stopped:
@@ -103,7 +104,7 @@ class AsyncProvider:
     stream_with_deadlines = stream
 
 
-async def idle_lines(response, timeout):
+async def idle_lines(response, timeout, *, timeout_factory=asyncio.timeout):
     """Đếm timeout theo byte nhận, không theo dòng SSE/token; không giữ nội dung trên đĩa."""
     iterator = response.aiter_bytes().__aiter__()
     pending = b''
@@ -113,7 +114,8 @@ async def idle_lines(response, timeout):
         except UnicodeError: return None
     while True:
         try:
-            chunk = await asyncio.wait_for(anext(iterator), timeout)
+            async with timeout_factory(timeout):
+                chunk = await anext(iterator)
         except StopAsyncIteration:
             if pending: yield decode(pending)
             return

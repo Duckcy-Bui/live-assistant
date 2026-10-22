@@ -20,6 +20,7 @@ class Policy:
     heavy_hedge_after_s: float = 5
     attempt_first_text_timeout_s: float = 8
     total_turn_timeout_s: float = 12
+    total_after_text_timeout_s: float = 30
     close_timeout_s: float = .5
     header_timeout_s: float = 8
     stream_idle_timeout_s: float = 30
@@ -42,6 +43,7 @@ class Generation:
 class Timers:
     sleep = staticmethod(asyncio.sleep)
     timeout = staticmethod(asyncio.timeout)
+    monotonic = staticmethod(time.monotonic)
 
 
 class BrainEngine:
@@ -116,7 +118,7 @@ class BrainEngine:
         primary_model = policy.heavy_model if heavy else policy.light_model
         hedge_model = policy.heavy_hedge_model if heavy else policy.light_hedge_model
         hedge_delay = policy.heavy_hedge_after_s if heavy else policy.light_hedge_after_s
-        started = time.monotonic()
+        started = self.timers.monotonic()
 
         async def pump(attempt):
             row = attempt['row']; model = row['model']; label = row['source']; rid = row['attempt_id']
@@ -146,6 +148,8 @@ class BrainEngine:
                     row['state'] = 'cancelled_before_send'
                     return
                 row['state'] = 'running'
+                # Mốc gửi của từng attempt, sau reserve; hedge có mốc riêng.
+                attempt['sent_mono'] = self.timers.monotonic()
                 self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
                             'source': label, 'at_ms': row['started_ms']})
                 timer = asyncio.create_task(first_expired())
@@ -159,7 +163,7 @@ class BrainEngine:
                         output_bytes += len(event.text.encode('utf-8'))
                         timer.cancel()
                         if row['ttft_ms'] is None:
-                            row['ttft_ms'] = (time.monotonic()-row['mono'])*1000
+                            row['ttft_ms'] = (self.timers.monotonic()-row['mono'])*1000
                         if attempt['deliver']: queue.put_nowait(('text', label, event.text))
                     elif event.kind == 'usage':
                         row['usage'] = event.usage
@@ -208,13 +212,13 @@ class BrainEngine:
                     'outcome': row['state'], 'discard_reason': row.get('discard_reason'), 'at_ms': time.time()*1000,
                     'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
                     'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
-                    'ttft_ms': row['ttft_ms'], 'elapsed_ms': (time.monotonic()-row['mono'])*1000})
+                    'ttft_ms': row['ttft_ms'], 'elapsed_ms': (self.timers.monotonic()-row['mono'])*1000})
                 self.draining.pop(rid, None)
                 if attempt['deliver']: queue.put_nowait(('error' if error else 'done', label, error))
 
         def launch(model, label):
             row = {'attempt_id': str(uuid4()), 'model': model, 'source': label, 'state': 'reserving',
-                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': time.monotonic(), 'ttft_ms': None}
+                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(), 'ttft_ms': None}
             result.attempts.append(row)
             attempt = {'row': row, 'deliver': True}
             attempts[label] = attempt
@@ -228,13 +232,15 @@ class BrainEngine:
         ended = set()
         reason = 'cancelled'
         try:
-            async with self.timers.timeout(policy.total_turn_timeout_s):
+            async with self.timers.timeout(policy.total_turn_timeout_s) as deadline:
                 launch(primary_model, 'primary')
                 while True:
-                    wait = max(0, hedge_delay-(time.monotonic()-started)) if policy.hedge_enabled and not result.hedged and winner is None else None
+                    wait = max(0, hedge_delay-(self.timers.monotonic()-started)) if policy.hedge_enabled and not result.hedged and winner is None else None
                     try:
                         if wait is None: kind, label, payload = await queue.get()
-                        else: kind, label, payload = await asyncio.wait_for(queue.get(), wait)
+                        else:
+                            async with self.timers.timeout(wait):
+                                kind, label, payload = await queue.get()
                     except TimeoutError:
                         try: kind, label, payload = queue.get_nowait()
                         except asyncio.QueueEmpty:
@@ -242,6 +248,9 @@ class BrainEngine:
                     if kind == 'text':
                         if winner is None:
                             winner = label
+                            # L-44: chữ đầu của winner thay deadline chờ chữ bằng
+                            # trần tuyệt đối từ lúc chính attempt đó gửi request.
+                            deadline.reschedule(attempts[label]['sent_mono'] + policy.total_after_text_timeout_s)
                             result.model = attempts[label]['row']['model']
                             result.first_text_ms = time.time()*1000
                             self.trace({'type': 'attempt_selected', 'model': result.model,
@@ -266,7 +275,7 @@ class BrainEngine:
                         elif winner is None and ended >= attempts.keys():
                             raise ProviderError(payload or 'empty_stream')
         except TimeoutError:
-            reason = 'total_turn_timeout'
+            reason = 'total_after_text_timeout' if winner is not None else 'total_turn_timeout'
             raise ProviderError(reason) from None
         finally:
             for attempt in attempts.values(): await self._detach(attempt, reason, policy)

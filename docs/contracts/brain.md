@@ -47,10 +47,10 @@ Cấu hình duy nhất `config/config.toml` mục brain.policy. Khi voice_comman
 
 - Haiku chậm3,9s chưa text: thêm đúng1 Haiku; Sonnet chậm5s: thêm1 Haiku. Lỗi mạng trước text có thể hedge sớm; 401/403/giá thiếu/ngân sách primary bị từ chối thì không retry.
 - Text không rỗng đầu tiên chọn winner. Ping/usage không thắng. Chỉ text winner đi vào speaker/UI; loser ngừng phát ngay, đọc nốt stream ở nền (drain). Sau text mà lỗi thì dừng, không nối chữ từ model khác.
-- Deadline text từng attempt8s, deadline cả generation12s. Timer monotonic. Budget từ chối hedge không làm huỷ primary đang hợp lệ.
+- L-44: deadline chữ đầu từng attempt8s; `total_turn_timeout_s=12` chỉ áp tới khi chọn được attempt có chữ. Khi đã chọn, thay deadline12s bằng `total_after_text_timeout_s=30` (>=total_turn_timeout_s, <=30), tính từ lúc attempt thắng gửi request sau reserve, không tính từ lúc có chữ/chốt lượt. Byte idle vẫn theo stream_idle_timeout_s. Trần sau chữ phát lỗi `total_after_text_timeout`, chỉ bỏ output và drain, không đóng HTTP sớm. Timer monotonic. Budget từ chối hedge không làm huỷ primary đang hợp lệ.
 - Barge-in, disconnect, stop, pause nhìn, revision mới và deadline chỉ ngừng phát và chuyển HTTP đã gửi sang drain. Drain không chặn generation mới. Session.close hoãn đóng provider tới khi drain xong; không chặn UI. Kill/reboot có thể để ledger reserved/unknown. HTTPX được test qua AsyncByteStream/MockTransport offline, chưa chứng minh hoá đơn shop.
 
-L-25: promote không reset các deadline của generation đã chạy. Draft hết hạn trước final bị loại; final không có draft dùng được thì mở đúng một generation mới với8/12s riêng. Không có deadline brain trước final theo độ dài lời nói. Watchdog độc lập từ turn_final_ms: sau12s chưa tts_first_byte_ms hoặc playback_start_ms thì huỷ mọi tác vụ của lượt, báo lỗi ngắn. TTS byte server chưa chứng minh âm thanh thật sự phát ở loa; nghiệm thu vẫn dùng ACK/calibration L-21.
+L-25: promote không reset các deadline của generation đã chạy. Draft hết hạn trước final bị loại; final không có draft dùng được thì mở đúng một generation mới với8/12s riêng và quy tắc sau chữ L-44. Draft đã có chữ trước final cũng được chạy tới trần L-44; promote không reset trần tính từ request. Không có deadline brain trước final theo độ dài lời nói. Watchdog độc lập từ turn_final_ms: sau12s chưa tts_first_byte_ms hoặc playback_start_ms thì huỷ mọi tác vụ của lượt, báo lỗi ngắn. TTS byte server chưa chứng minh âm thanh thật sự phát ở loa; nghiệm thu vẫn dùng ACK/calibration L-21.
 
 ## 5. Ledger và ngân sách
 
@@ -148,7 +148,7 @@ Bổ sung L-36 lúc22:49: chỉ ba điều kiện chủ động đóng stream đ
 - `session` gồm toàn bộ request của BrainSession, kể cả request ngày trước và quan sát im không có lượt phát. `today`/`unknown_vnd` theo ngày ledger Asia/Bangkok; `hour_rate` là tiền thật đang ghi trong **3600 giây trượt của toàn ledger**, gồm reserved/unknown, không ngoại suy10phút. Clock chống lùi/reboot giống admission. Giữ tiền trong ledger là estimate, không phải cam kết trần phí shop.
 - Không đóng phiên khi hết ngân sách (L-34); điều khiển chỉ chữ có dòng0đ. Quan sát có nói gắn cả LLM/TTS vào turn âm thanh; quan sát im không tạo turn giả, vẫn tính phiên/ngày/giờ.
 
-T4.33 dùng Timers injectable (`sleep`, `timeout`) cho test deadline; production dùng asyncio. Hai test observe frame/cooldown dùng FakeClock và ManualTimers riêng cho deadline LLM để tải CPU không làm sai cửa sổ logic; không dùng test fake làm bằng chứng G2 hoặc phí shop.
+T4.33 dùng Timers injectable (`sleep`, `monotonic`, `timeout` trả context có `reschedule(absolute_deadline)`) cho test deadline; production dùng asyncio. Hai test observe frame/cooldown dùng FakeClock và ManualTimers riêng cho deadline LLM để tải CPU không làm sai cửa sổ logic; không dùng test fake làm bằng chứng G2 hoặc phí shop.
 
 ## 10. Bộ nhớ T5.11 — contract UI v2 (master tắt)
 
@@ -205,3 +205,5 @@ Hook T5.24: `brain.apply_settings({'voice_commands': bool}) -> set[str]` (cũng 
 keyword), copy SessionPolicy riêng mỗi phiên, áp từ lượt kế để draft/final cùng chính
 sách. `cost.last/rows.tts_text_sent` giữ dấu voice.notice tts_text_sent theo turn/request;
 đó là tín hiệu gửi chữ của voice, không phải xác nhận giá hoặc việc đã phát audio.
+
+T4.51: AsyncProvider nhận timeout_factory (mặc định asyncio.timeout) để test header và byte-idle bằng timer giả cùng engine; watchdog final_audio_timeout dùng timer engine nhưng vẫn tính độc lập từ turn_final_ms. Không đổi giá/quota/usage, ngưỡng hedge hoặc trần drain L-36.

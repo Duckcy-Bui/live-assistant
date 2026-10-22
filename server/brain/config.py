@@ -116,7 +116,7 @@ def parse_config(data, path):
     except TypeError:
         raise ConfigError('brain.policy không hợp lệ') from None
     for name in ('light_hedge_after_s', 'heavy_hedge_after_s', 'attempt_first_text_timeout_s',
-                 'total_turn_timeout_s', 'close_timeout_s', 'header_timeout_s', 'stream_idle_timeout_s',
+                 'total_turn_timeout_s', 'total_after_text_timeout_s', 'close_timeout_s', 'header_timeout_s', 'stream_idle_timeout_s',
                  'drain_timeout_s', 'drain_notice_interval_s', 'max_output_tokens'):
         positive(getattr(policy, name), 'brain.policy.' + name)
     if policy.drain_notice_interval_s < 60:
@@ -125,6 +125,8 @@ def parse_config(data, path):
         raise ConfigError('max_draining cần số nguyên 1..4 (L-36)')
     if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:
         raise ConfigError('Deadline vượt L-11')
+    if not policy.total_turn_timeout_s <= policy.total_after_text_timeout_s <= 30:
+        raise ConfigError('L-44: total_after_text_timeout_s phải >= total_turn_timeout_s và <=30')
     if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool or type(session.voice_commands) is not bool or type(session.observe) is not bool or type(session.memory) is not bool:
         raise ConfigError('Các cờ brain phải là boolean')
     if type(policy.max_output_tokens) is not int or policy.max_output_tokens > 512:
