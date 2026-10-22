@@ -23,3 +23,10 @@ c8f3037 được lead gộp main64e996d; tests124pass trênmain. Report cũ t4.4
 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_live_selftest.py tests/integration/test_brain_budget.py -q
 /home/duckcy/work/live-assistant/.venv/bin/python -I bench/live_selftest.py --help
 ```
+
+## Cập nhật 2026-10-22T20:47:51+07:00
+- Commit a948caf + db83c59 trên la-qa. Đã merge main T4.11 ec801af (main1e81a29). 131 test PASS, 2 parametrized regression RED/pending voice T4.10. Cap40 sửa đủ cả3ca cũ, tường minh cap40.
+- Regression second_revision: reserve17.7896875+10.5 lọt40; LLM1settle7.26375; TTS1unknown10.5 + LLM2unknown17.7896875 =>35.5534375; TTS2phảihoãn. Ca full_reserved32 cũng giữ nguyên.
+- 7test công cụ selftest PASS, gồm p50/p90, failed_segs không nhầm thiếuACK, ledgerROmissing khôngtạoDB, capngày chặntrướcWS, khôngghidèreportcũ, ratekhác24k.
+- bench/T4.12-PLAN.md chứa lệnh16lượt và startup chínhxác. Đã xin lead cấp slotGPU/8770 sau khi gộpT4.10, chưa được xácnhận, KHÔNG tựbật. Cổng8770 đangtrống lầnkiểm20:45.
+- Đang chờ T4.10 và slot. Chưa API/GPU/server mới, baselineledger327.24614/unknown68.39664.

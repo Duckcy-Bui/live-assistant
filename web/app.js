@@ -699,7 +699,15 @@ const ketNoi = new KetNoi({
       case 'assistant_done': {
         dem.xong++;
         if (m.interrupted) dem.biNgat++;
-        dongHoiThoai(m.turn, 'assistant').textContent = m.text + (m.interrupted ? ' (bị ngắt)' : '');
+        const el = dongHoiThoai(m.turn, 'assistant');
+        // text = phần đã nghe. Có câu không phát được tiếng (failed_segs) thì giữ chữ đã stream để còn đọc.
+        const loiTieng = Array.isArray(m.failed_segs) && m.failed_segs.length > 0;
+        if (loiTieng) {
+          dem.loiTieng = (dem.loiTieng ?? 0) + 1;
+          thongBao(CAU_THONG_BAO.tts_failed);
+        } else {
+          el.textContent = (m.text ?? '') + (m.interrupted ? ' (bị ngắt)' : '');
+        }
         break;
       }
       case 'tts_start':

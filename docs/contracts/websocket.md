@@ -217,9 +217,15 @@ Máy chủ coi như một lượt đã chốt, và trả `user_text` với `fina
  "model": "claude-sonnet-5-5", "with_frame": true, "interrupted": false,
  "timing": {"speech_end_ms": 1792670402000, "turn_final_ms": 1792670402700,
             "llm_first_text_ms": 1792670405100, "tts_first_byte_ms": 1792670406400,
-            "playback_start_ms": 1792670406520, "output_latency_ms": 42.7}}
+            "playback_start_ms": 1792670406520, "output_latency_ms": 42.7},
+ "sentences_total": 3, "sentences_played": 3, "deferred": null, "failed_segs": []}
 ```
-- `text` là bản đầy đủ. Trang thay phần đã nối bằng bản này.
+- `text` là phần người dùng **đã nghe** (`SpeechResult.spoken_text`, theo ACK của trang). Trang thay phần đã nối bằng bản này, trừ trường hợp `failed_segs` khác rỗng (xem dưới).
+- `sentences_total`, `sentences_played`, `deferred`, `failed_segs` (la-brain chuyển nguyên từ `SpeechResult` của voice; thiếu thì `null`):
+  - `sentences_total` / `sentences_played`: số câu của lượt / số câu trang đã ACK phát xong. **Không** suy ra mất câu từ hiệu hai số này, vì số đã phát phụ thuộc ACK.
+  - `deferred`: các câu TTS bị hoãn (T4.10 của la-voice). Trang không hiển thị gì riêng.
+  - `failed_segs`: danh sách `seg` voice xác định là **không có âm thanh**. Khác rỗng thì trang giữ nguyên chữ đã stream (để người dùng còn đọc được) và hiện câu ui-copy mục 5: "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."
+  - Trang bỏ qua mọi trường không biết của `assistant_done`.
 - `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
 - `timing` dùng tên mốc L-14, đều theo **đồng hồ máy chủ**. Mốc nào chưa có thì để `null`. `tts_first_byte_ms` là lúc tầng /ws ghi gói TTS_OUT đầu tiên của lượt xuống socket. Độ trễ cảm nhận theo L-14b do la-qa tính, không tính ở đây.
 
