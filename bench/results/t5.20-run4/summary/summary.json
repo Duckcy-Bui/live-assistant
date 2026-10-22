@@ -1,0 +1,167 @@
+{
+  "status": "COMPLETED_REVIEW_REQUIRED",
+  "server_revision": "a36de7c",
+  "harness_revision": "39fcdaef3ce025dae4d6a78638930ed87d30760a",
+  "error": null,
+  "timer_elapsed_s": 3604.832773478,
+  "samples": 354,
+  "injected": 79,
+  "completed_turns": 75,
+  "background_done": 24,
+  "welcomes": [
+    {
+      "at_ms": 1792699335729,
+      "session_id": "s_5b25f2b4840464c6",
+      "resumed": false
+    },
+    {
+      "at_ms": 1792699936644,
+      "session_id": "s_5b25f2b4840464c6",
+      "resumed": true
+    },
+    {
+      "at_ms": 1792701154076,
+      "session_id": "s_6632628bdea525d7",
+      "resumed": false
+    }
+  ],
+  "actions": [
+    {
+      "at_s": 600,
+      "type": "ws_close",
+      "code": 4008,
+      "expect": "resumed-same-session",
+      "actual_elapsed_s": 600.181056863,
+      "before_visibility": "visible",
+      "after_visibility": "visible",
+      "before_session": "s_5b25f2b4840464c6",
+      "after_session": "s_5b25f2b4840464c6"
+    },
+    {
+      "at_s": 1200,
+      "type": "background",
+      "expect": "visibility-hidden",
+      "actual_elapsed_s": 1200.345312809,
+      "before_visibility": "visible",
+      "after_visibility": "hidden",
+      "before_session": "s_5b25f2b4840464c6",
+      "after_session": "s_5b25f2b4840464c6"
+    },
+    {
+      "at_s": 1800,
+      "type": "server_restart",
+      "expect": "new-session-auto-with-same-controls",
+      "actual_elapsed_s": 1800.63569242,
+      "before_visibility": "hidden",
+      "after_visibility": "hidden",
+      "before_session": "s_5b25f2b4840464c6",
+      "after_session": "s_6632628bdea525d7"
+    },
+    {
+      "at_s": 2400,
+      "type": "foreground",
+      "expect": "visibility-visible",
+      "actual_elapsed_s": 2400.419800031,
+      "before_visibility": "hidden",
+      "after_visibility": "visible",
+      "before_session": "s_6632628bdea525d7",
+      "after_session": "s_6632628bdea525d7"
+    }
+  ],
+  "server_generations": 2,
+  "worker_observed_pids": [
+    1297939,
+    1402590
+  ],
+  "resources_verdict": "REVIEW_REQUIRED",
+  "worker_unexpected_restarts": 0,
+  "guard_calls": 0,
+  "text_sent_notices_simulated": 0,
+  "segments_with_audio_by_engine": {
+    "vieneu_local": 247
+  },
+  "tts_errors": 0,
+  "violations": [],
+  "money_rows": 75,
+  "money_audit_source": "final_page",
+  "last_sample_elapsed_s": 3597.455003523,
+  "final_money_audit": {
+    "expected": 75,
+    "missing_dom": [],
+    "duplicate_hook": [],
+    "missing_hook": [],
+    "duplicate_dom": [],
+    "still_waiting_money": [],
+    "nonzero_fake_cost": [],
+    "missing_fake_cost": [],
+    "unfinished_rows": []
+  },
+  "audio_summary": {
+    "total_known": 247,
+    "played_known": 247,
+    "unknown_counts": 0,
+    "interrupted_turns": 0
+  },
+  "server_resources": [
+    {
+      "generation": 1,
+      "rss_mib": {
+        "state": "MEASURED",
+        "n": 120,
+        "first": 2963.2734375,
+        "last": 2965.09765625,
+        "min": 2963.2734375,
+        "max": 2965.1640625,
+        "delta": 1.82421875
+      },
+      "vram_mib": {
+        "state": "MEASURED",
+        "n": 120,
+        "first": 3692,
+        "last": 3692,
+        "min": 3692,
+        "max": 3692,
+        "delta": 0
+      }
+    },
+    {
+      "generation": 2,
+      "rss_mib": {
+        "state": "MEASURED",
+        "n": 117,
+        "first": 2955.13671875,
+        "last": 2955.91015625,
+        "min": 2955.13671875,
+        "max": 2956.79296875,
+        "delta": 0.7734375
+      },
+      "vram_mib": {
+        "state": "MEASURED",
+        "n": 117,
+        "first": 3692,
+        "last": 3692,
+        "min": 3692,
+        "max": 3692,
+        "delta": 0
+      }
+    }
+  ],
+  "browser_rss_mib": {
+    "state": "MEASURED",
+    "n": 294,
+    "first": 1349.5234375,
+    "last": 1272.4765625,
+    "min": 1235.2265625,
+    "max": 1538.109375,
+    "delta": -77.046875
+  },
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "cleanup": {
+    "port_free_after": true,
+    "gpu_after": [],
+    "firefox_profile_removed": true,
+    "cleanup_error": null,
+    "browser_cleanup_error": null
+  }
+}

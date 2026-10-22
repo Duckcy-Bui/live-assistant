@@ -1,0 +1,14 @@
+[1298141] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+*** You are running in headless mode.
+WebDriver BiDi listening on ws://127.0.0.1:32825
+
+thread 'main' panicked at toolkit/crashreporter/client/app/src/send_ping.rs:59:6:
+failed to acquire Glean store: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
