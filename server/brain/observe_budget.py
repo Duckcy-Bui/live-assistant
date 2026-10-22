@@ -45,7 +45,7 @@ class ObserveAccounting:
                     if self._age(wall,mono) < window and (source is None or src==source)),Decimal(0))
 
     def _admit_general(self, conn, amount, day):
-        holds=self._holds(conn)
+        holds=self._holds(conn)+self._memory_holds(conn)
         held=sum((Decimal(g['llm_hold'])+Decimal(g['tts_hold']) for g in holds),Decimal(0))
         daily=sum((Decimal(r[0]) for r in conn.execute('SELECT amount FROM requests WHERE day=?',(day,))),Decimal(0))
         if daily+held+amount > self.cap:
@@ -53,6 +53,8 @@ class ObserveAccounting:
         policies=[(g['window_s'],Decimal(g['hour_cap'])) for g in holds]
         if self.observe_policy is not None:
             policies.append((self.observe_policy.window_s,Decimal(str(self.observe_policy.hour_vnd))))
+        if self.memory_policy is not None:
+            policies.append((self.memory_policy.window_s,Decimal(str(self.memory_policy.hour_vnd))))
         return all(self._rolling_amount(conn,window)+held+amount <= cap for window,cap in policies)
 
     def _stamp_request(self, conn, request_id, source='dialogue', group_id=None, stage=None):

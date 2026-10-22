@@ -3,6 +3,8 @@ from dataclasses import replace
 import unittest
 
 from server.brain import test_observe as fixtures
+from server.brain.ledger import BudgetLedger
+from server.brain.testing_timers import ManualTimers
 
 
 class ObserveLimitTests(unittest.IsolatedAsyncioTestCase):
@@ -45,3 +47,30 @@ class ObserveLimitTests(unittest.IsolatedAsyncioTestCase):
         self.ledger.close_observe('frames')
         lowered=replace(self.p,max_frames=1)
         self.assertEqual(self.ledger.observe_snapshot(lowered)['rate_limit_wait_s'],3600)
+
+    async def _dedup_window_after_ledger_restart(self, *, same_image):
+        self.engine.timers=ManualTimers()
+        self.provider.answer=fixtures.SPEAK
+        await self.candidate();await self.finish()
+        self.assertEqual(len(self.voice.streams),1)
+        # Mở lại SQLite: không được dựa vào cache RAM để giữ cửa sổ chống lặp.
+        self.ledger=BudgetLedger(self.ledger.path,20000,clock=self.clock,observe_policy=self.p)
+        self.engine.budget=self.obs.ledger=self.ledger
+        self.obs.labels.clear()
+        self.clock.advance(self.p.window_s-self.p.view_cooldown_s)
+        if not same_image: self.image=b'fixture-second-image'
+        await self.candidate(baseline_id=2);await self.finish()
+        self.assertEqual(len(self.provider.calls),1 if same_image else 2)
+        self.assertEqual(len(self.voice.streams),1)
+        # Lần bị chặn không kéo dài mốc chống lặp; đúng 3600 s được xem/nói lại.
+        self.clock.advance(self.p.view_cooldown_s)
+        if not same_image: self.image=b'fixture-third-image'
+        await self.candidate(baseline_id=3);await self.finish()
+        self.assertEqual(len(self.provider.calls),2 if same_image else 3)
+        self.assertEqual(len(self.voice.streams),2)
+
+    async def test_image_dedup_expires_exactly_after_restart(self):
+        await self._dedup_window_after_ledger_restart(same_image=True)
+
+    async def test_label_dedup_expires_exactly_after_restart(self):
+        await self._dedup_window_after_ledger_restart(same_image=False)

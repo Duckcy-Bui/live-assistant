@@ -8,6 +8,7 @@ class CommandRuntime:
         profile = self.catalog.get(profile_id)
         changed = profile.id != self.profile.id
         if changed:
+            await self.memory.cancel('profile')
             await self.observer.reset('profile', disable=True)
         epoch = self.voice.set_stt_prompt(profile.initial_prompt)
         self.profile = profile
@@ -57,6 +58,9 @@ class CommandRuntime:
     async def _command(self, ev, command):
         """True đã xử lý control; False tiếp tục một câu hỏi nội dung duy nhất."""
         action = command.action
+        if action.startswith('memory_'):
+            await self.memory.voice_command(ev, action)
+            return True
         if action == 'deep_content':
             ev['_heavy'] = True
             return False
@@ -76,7 +80,9 @@ class CommandRuntime:
                 reply, speak = 'Đã tới giới hạn tiền API. Chưa thể nghĩ kỹ cho câu hỏi mới.', False
             else:
                 self.next_heavy = True
-                reply = 'Tôi sẽ nghĩ kỹ cho câu hỏi tiếp theo.'
+                reply = ('Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.'
+                         if self.engine.policy.heavy_model.startswith('claude-haiku-')
+                         else 'Tôi sẽ nghĩ kỹ cho câu hỏi tiếp theo.')
         elif action == 'pause_listen':
             await self.ctx.set_controls(listen='paused', by='voice')
             reply = ('Đã tạm dừng nghe. Bật lại bằng nút hoặc phím tắt.'
@@ -116,7 +122,7 @@ class CommandRuntime:
         elif action == 'stop_session':
             self.next_heavy = False
             await self.ctx.stop_session(by='voice')
-            reply = ('Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.' if not self.ctx.active
+            reply = ('Đã dừng phiên. Bấm Bắt đầu để mở lại.' if not self.ctx.active
                      else 'Chưa dừng được phiên. Hãy dùng nút Dừng phiên.')
             speak = False
         await self._control_reply(ev, reply, speak=speak, wait_for_frame=wait_frame)

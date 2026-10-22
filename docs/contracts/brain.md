@@ -149,3 +149,59 @@ Bổ sung L-36 lúc22:49: chỉ ba điều kiện chủ động đóng stream đ
 - Không đóng phiên khi hết ngân sách (L-34); điều khiển chỉ chữ có dòng0đ. Quan sát có nói gắn cả LLM/TTS vào turn âm thanh; quan sát im không tạo turn giả, vẫn tính phiên/ngày/giờ.
 
 T4.33 dùng Timers injectable (`sleep`, `timeout`) cho test deadline; production dùng asyncio. Hai test observe frame/cooldown dùng FakeClock và ManualTimers riêng cho deadline LLM để tải CPU không làm sai cửa sổ logic; không dùng test fake làm bằng chứng G2 hoặc phí shop.
+
+## 10. Bộ nhớ T5.11 — contract UI v2 (master tắt)
+
+`[brain.policy].memory=false`; khi chưa được duyệt không tạo kho thật. Khi master bật, prefs enabled riêng bốn profile vẫn false lúc chưa từng bật. `welcome.memory` / `memory_state` có `{available,profiles:{id:{enabled,epoch,count}}}`. Không tự đổi profile hội thoại khi xem kho khác. Mọi thao tác quản lý được phép sau stop, không LLM/TTS; summarize/recall có phát âm chỉ khi phiên hoạt động. Tất cả text hiển thị bằng textContent.
+
+Trang gửi một envelope `memory_request {request_id,op,profile_id,...}`. request_id: 1–64 ký tự ASCII chữ/số/_/-, profile_id đúng bốn ID. App kiểm envelope và chuyển nguyên `await brain.on_client(msg)`, không cần method ctx mới. Brain trả `memory_result {request_id,op,profile_id,ok,code?,message?,...}`. Cùng request_id/payload trả lại kết quả, không gọi/ghi lần hai; đổi payload cùng ID bị conflict. Kết quả đã bị vô hiệu do xóa/tắt không được phát lại từ cache.
+
+| op | Trường thêm | Kết quả ok=true |
+|---|---|---|
+| list | không | state `{enabled,epoch}`, notes danh sách metadata, warnings |
+| get | summary_id | note đầy đủ và draft để sửa (chỉ RAM) |
+| set_enabled | enabled bool, expected_epoch int | state mới; tắt hủy tác vụ và vô hiệu nháp cũ, không xóa note |
+| draft_new | content | draft RAM từ nội dung ghi tay, không gọi model |
+| summarize | speak bool (mặc định false) | đầu tiên pending=true, rồi pending=false + draft; chỉ profile hiện tại/active; không tự lưu |
+| save | draft_id, content, expected_epoch, expected_revision, confirmed=true | note, state, removed_count (retention); chỉ báo đã lưu sau ghi/xác minh |
+| discard | draft_id | không; bỏ nháp RAM |
+| delete_preview | summary_id hoặc null cho toàn hồ sơ | confirm_token, count, titles, expected_epoch; UI hiển thị đúng hồ sơ/số bản rồi hỏi xác nhận |
+| delete | confirm_token, confirmed=true | deleted_count, state; token ràng buộc profile/epoch/phạm vi/thời hạn, không nhận đường dẫn |
+| recall | speak bool (mặc định false) | text nhắc cục bộ đúng profile/buổi trước, không gọi LLM |
+
+`content` đúng các khóa: `{title,goal,done:[{text,source}],pending:[str],next_step,uncertain:[str]}`. source = user_reported | assistant_said | user_confirmed. Title ≤8 từ/80 ký tự; done≤3, pending≤2, uncertain≤2, next_step≤160; tổng nội dung≤1500 ký tự, JSON lưu≤8192 byte. Khoá lạ/sai kiểu/mẫu secret/binary/transcript rõ ràng bị từ chối, không gửi model để sửa. Đây là bộ lọc tại máy, không phải cam kết nhận ra mọi bí mật ngữ nghĩa; người dùng phải xem trước lưu.
+
+`scope` chỉ đọc: `{kind:available_session|tail_only|manual,start_ms,end_ms,message_count,interrupted_count,missing_ack_count}`. Các mốc ms Unix; nháp thủ công không được nhận là tổng kết toàn buổi. `draft`: `{draft_id,summary_id,profile_id,content,scope,expected_epoch,expected_revision,can_save}`; summary_id do server tạo, revision=0 cho bản mới. Giao diện giữ token từ chính draft, không tự thay expected_epoch bằng epoch mới sau xóa/tắt. Có thay đổi thì báo conflict, yêu cầu thao tác tạo/sửa mới rõ ràng.
+
+`note`: `{version:1,id,session_id,profile_id,revision,created_at,updated_at,expires_at,confirmed:true,content,scope}`; timestamp lưu theo Unix giây UTC, UI hiển thị giờ địa phương. `list.notes` chỉ gồm id/revision/title/scope/updated_at/expires_at. `get` trả đầy đủ. Mỗi session/profile một note hiện hành; save tiếp cần xác nhận và tăng revision, không giữ bản sao cũ. Sửa note cũ giữ session_id và scope.end_ms gốc, không biến thành buổi gần nhất. Các mã lỗi chính: disabled, stopped, busy, budget, conflict, not_found, expired, invalid, unsafe_content, io. Lỗi chỉ có mã/câu cục bộ, không echo dữ liệu từ file/model.
+
+Không khôi phục nháp từ đĩa. Khi reconnect còn cùng AppSession, gửi memory_state; UI gọi lại list/get cục bộ. Stop hủy việc tạo/phát nhưng giữ nháp đã có trong RAM để người dùng xác nhận lưu cục bộ. Disconnect/profile change hủy việc đang chạy; đóng BrainSession bỏ nháp. Xóa/tắt đổi epoch bền vững để task/draft trước đó không thể lưu muộn. UI chỉ báo thành công xóa khi brain xác minh xong.
+
+
+### Ghi chú triển khai T5.11
+
+Kho `MemoryStore` dùng lock + atomic replace/fsync/readback, epoch ghi trước thay đổi;
+file lỗi/khác profile/symlink/hardlink không nạp và không tự xóa. Hết hạn được lọc trước
+khi đọc; cleanup lúc mở kho và mỗi cleanup_interval_s, không gia hạn do đọc.
+Idempotency kiểm lại epoch bền vững trước trả cache, kể cả process khác đã xóa.
+Guard epoch khi đang tạo/phát để ngăn output muộn; khi LLM đã gửi, hủy output vẫn drain
+theo L-36, không đóng HTTP sớm. Nháp RAM tối đa8, cache thao tác tối đa512/phiên; đầy
+thì trả busy, không quên ID để lặp request trả tiền.
+
+Nguồn tóm tắt tách riêng RAM 40 message/12000 ký tự: chỉ user final và spoken_text theo
+ACK; không lấy partial, control, memory recall hay soạn chưa promote. `missing_ack_count`
+đếm đoạn unacked nếu SpeechResult có seg_status. Phạm vi bị cắt ghi tail_only, không đọc
+log để bù. Không tự đưa kho nhớ vào context hỏi đáp. Nhánh phân tích một bản cũ theo yêu
+cầu riêng chưa có thao tác chọn/gửi trong v2; VC13 chỉ ghép cục bộ, VC14 chỉ nguồn buổi này.
+
+`RuntimeFactory(..., memory_store=...)` và `make_brain_factory(..., memory_store=...)`
+cho QA inject kho tạm. `MemoryStore(now=...)` và ledger.clock inject giờ; controller có
+`maintenance=False` cho test chủ động dọn. Brain thật vẫn dùng Engine/Ledger/Store,
+không thay bằng model runtime giả. Summary và lời nhắc có dòng cost theo lượt, TTS/drain
+muộn upsert đúng run; tiền đã chạy không bị xóa khi xóa ghi chú. Không coi test giả là
+MEM-A (9/10 cặp buổi), phí shop hay nghiệm thu thời gian/giọng thật.
+
+Hook T5.24: `brain.apply_settings({'voice_commands': bool}) -> set[str]` (cũng nhận
+keyword), copy SessionPolicy riêng mỗi phiên, áp từ lượt kế để draft/final cùng chính
+sách. `cost.last/rows.tts_text_sent` giữ dấu voice.notice tts_text_sent theo turn/request;
+đó là tín hiệu gửi chữ của voice, không phải xác nhận giá hoặc việc đã phát audio.

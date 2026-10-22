@@ -12,6 +12,7 @@ log_text = false
 save_frames = false
 
 [brain.policy]
+memory = false # T5.11: chờ duyệt Q1–Q4, prefs riêng mỗi hồ sơ
 observe = false # T5.6: chờ duyệt Q1–Q4 và nghiệm thu G2
 voice_commands = false # T5.1: chỉ bật sau nghiệm thu G2
 heavy_model = "claude-haiku-4-5-20251001" # L-36: tạm dùng model nhanh, giữ code Sonnet
@@ -72,6 +73,34 @@ max_label_chars = 64
 max_prompt_bytes = 1600
 max_recent_labels = 4
 stuck_after_s = 90
+
+[brain.memory]
+# Ngưỡng đề xuất, không bật tính năng; đường dẫn cố định data/memory/v1 ở cây chính.
+retention_days = 30
+max_notes = 20
+max_content_chars = 1500
+max_file_bytes = 8192
+max_title_words = 8
+max_title_chars = 80
+max_done = 3
+max_pending = 2
+max_uncertain = 2
+max_next_chars = 160
+max_source_messages = 40
+max_source_chars = 12000
+cleanup_interval_s = 86400
+window_s = 3600
+max_generations = 3
+max_speech_groups = 3
+memory_vnd = 200
+hour_vnd = 7000
+llm_reserve_vnd = 40
+tts_reserve_vnd = 25
+max_output_tokens = 512
+confirm_ttl_s = 300
+epoch_check_s = 0.1
+max_operations = 512
+max_drafts = 8
 
 [cost]
 daily_vnd = 20000

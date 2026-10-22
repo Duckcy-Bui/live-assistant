@@ -263,7 +263,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         p=self.partial(); await self.final(p)
         done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
         self.assertFalse(done['with_frame'])
-        self.assertIn('Không có ảnh hiện tại.',[m.get('message') for m in self.ctx.messages])
+        self.assertIn('Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.',[m.get('message') for m in self.ctx.messages])
 
     async def test_l26_speech_resume_cancels_frame_wait_without_llm(self):
         waiting=asyncio.Event()

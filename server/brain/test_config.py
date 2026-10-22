@@ -98,6 +98,22 @@ class ConfigTests(unittest.TestCase):
                         ('tile_change_bp = 2500','tile_change_bp = 10001'),('hour_vnd = 7000','hour_vnd = nan')]:
             with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
 
+    def test_memory_disabled_bounds_and_injectable_thresholds(self):
+        cfg=load_config(self.config)
+        self.assertFalse(cfg.session_policy.memory)
+        self.assertEqual(cfg.memory_policy.retention_days,30)
+        self.assertEqual(cfg.memory_policy.max_notes,20)
+        self.assertEqual(cfg.memory_policy.memory_vnd,200)
+        self.assertEqual(self.altered('retention_days = 30','retention_days = 7').memory_policy.retention_days,7)
+        for old,new in [('memory = false','memory = 1'),('max_notes = 20','max_notes = true'),
+                        ('max_notes = 20','max_notes = 0'),('memory_vnd = 200','memory_vnd = inf'),
+                        ('max_file_bytes = 8192','max_file_bytes = 9000'),
+                        ('max_content_chars = 1500','max_content_chars = 1501'),
+                        ('cleanup_interval_s = 86400','cleanup_interval_s = 86401'),
+                        ('memory_vnd = 200','memory_vnd = 1'),
+                        ('confirm_ttl_s = 300','unknown_memory_key = 300')]:
+            with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
+
 
 class DrainConfigTests(unittest.TestCase):
     setUp=ConfigTests.setUp

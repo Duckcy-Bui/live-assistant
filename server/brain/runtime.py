@@ -15,6 +15,7 @@ from .ledger import BudgetLedger
 from .profiles import load_profiles
 from .providers import ProviderError, Usage
 from .session import BrainSession
+from .memory_store import MemoryStore
 from .usage_estimation import jpeg_dimensions, reserve_request
 
 
@@ -36,13 +37,19 @@ class OperationalTrace:
 
 
 class RuntimeFactory:
-    def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None):
+    def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None, memory_store=None):
         self.config = config
         self.provider_factory = provider_factory
         self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'],
-            observe_policy=config.observe_policy if config.session_policy.observe else None)
+            observe_policy=config.observe_policy if config.session_policy.observe else None,
+            memory_policy=config.memory_policy if config.session_policy.memory else None)
         if config.session_policy.observe:
             self.ledger.observe_policy = config.observe_policy
+        self.memory_store = None
+        if config.session_policy.memory:
+            self.ledger.memory_policy = config.memory_policy
+            self.memory_store = memory_store or MemoryStore(config.main_root / 'data/memory/v1', config.memory_policy)
+            self.memory_store.cleanup()
         self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
         group_name = config.cost.get('claude_group', 'claude_code')
         try:
@@ -65,7 +72,7 @@ class RuntimeFactory:
                              credit_to_vnd=self.config.cost['credit_to_vnd'],
                              reserve_estimator=reserve_request)
         return BrainSession(ctx, voice, engine, self.catalog, policy=self.config.session_policy, trace=self.trace,
-                            observe_policy=self.config.observe_policy)
+                            observe_policy=self.config.observe_policy, memory_store=self.memory_store, memory_policy=self.config.memory_policy)
 
     @classmethod
     async def load(cls, path, **kwargs):

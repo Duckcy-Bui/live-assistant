@@ -24,7 +24,7 @@ def fetch_pricing(url):
         raise ConfigError('Không lấy được bảng giá hiện tại; chưa mở phiên trả tiền') from None
 
 
-def make_brain_factory(conf, *, pricing=None, provider_factory=AsyncProvider, ledger=None, trace=None):
+def make_brain_factory(conf, *, pricing=None, provider_factory=AsyncProvider, ledger=None, trace=None, memory_store=None):
     """Đúng chữ ký app đang gọi. Không đọc key hoặc tạo HTTP LLM khi khởi động.
 
     pricing/provider_factory/ledger/trace cho QA inject cổng giả, RuntimeFactory/BrainSession vẫn thật.
@@ -33,4 +33,4 @@ def make_brain_factory(conf, *, pricing=None, provider_factory=AsyncProvider, le
     cfg = parse_config(conf, ROOT / 'config/config.toml')
     if pricing is None:
         pricing = fetch_pricing(cfg.cost['pricing_url'])
-    return RuntimeFactory(cfg, pricing, provider_factory=provider_factory, ledger=ledger, trace=trace)
+    return RuntimeFactory(cfg, pricing, provider_factory=provider_factory, ledger=ledger, trace=trace, memory_store=memory_store)

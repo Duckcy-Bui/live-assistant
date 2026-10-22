@@ -28,6 +28,10 @@ class ParserTests(unittest.TestCase):
             'Hủy câu trả lời này.': ('interrupt', None),
             'Im đi.': ('short_stop', None),
             'Dừng phiên giúp tôi nhé.': ('stop_session', None),
+            'Lần trước mình dừng ở đâu?': ('memory_recall', None),
+            'Tóm tắt buổi': ('memory_summary', None),
+            'Tóm tắt rồi dừng phiên': ('memory_summary_stop', None),
+            'Tổng kết cuộc trò chuyện hôm nay': ('memory_summary_day', None),
             'Chuyển chế độ': ('clarify', None),
             'Chuyển sang hồ sơ không tồn tại': ('clarify', None),
             'Nghe lại giúp tôi': ('clarify', None),
@@ -43,14 +47,14 @@ class ParserTests(unittest.TestCase):
                     self.assertIsNotNone(result)
                     self.assertEqual((result.action, result.target), expected)
 
-    def test_no_keyword_matching_or_vc13_14(self):
+    def test_no_keyword_matching(self):
         for text in ['Đừng nghĩ kỹ, trả lời ngắn thôi', 'Cụm từ nghĩ kỹ đi có tự nhiên không?',
                      'Đừng tạm dừng nghe', 'Tạm dừng nghe là gì?', 'Đừng tạm dừng nhìn',
                      'Nút dừng nằm ở đâu?', 'Gõ chữ dừng phiên vào tài liệu',
                      'Đừng kết thúc phiên', 'Để tôi nói lại câu hỏi', 'Đừng nói lại nữa',
                      'Nếu tiếp tục nghe thì tốn bao nhiêu?', 'NestWidget có những phần nào?',
-                     'Viết tài liệu hướng dẫn cho đoạn này', 'Lần trước mình dừng ở đâu?',
-                     'Tóm tắt buổi', 'Vĩ kĩ câu này']:
+                     'Viết tài liệu hướng dẫn cho đoạn này', 'Vĩ kĩ câu này',
+                     'Tóm tắt tài liệu này', 'Cụm từ lần trước mình dừng ở đâu có tự nhiên không?']:
             with self.subTest(text=text): self.assertIsNone(parse_command(text))
         for text in ['“Dừng phiên”', '"Nghĩ kỹ"', '“Dừng phiên”.', 'Nói lại và nghĩ kỹ hơn']:
             self.assertEqual(parse_command(text).action, 'clarify')

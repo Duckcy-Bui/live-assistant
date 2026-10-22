@@ -11,6 +11,7 @@ from .cost_tracker import CostTracker, TrackedGate
 from .commands import parse_command
 from .command_runtime import CommandRuntime
 from .observe import Observer
+from .memory import MemoryController
 from .providers import ProviderError
 
 
@@ -26,6 +27,7 @@ def is_deep_thought(text):
 
 @dataclass
 class SessionPolicy:
+    memory: bool = False
     observe: bool = False
     voice_commands: bool = False
     speculative: bool = True
@@ -67,7 +69,7 @@ class Draft:
 
 
 class BrainSession(CommandRuntime):
-    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None):
+    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None, memory_store=None, memory_policy=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
         self.policy = replace(policy) if policy is not None else SessionPolicy()
         self._settings_turn = None
@@ -109,10 +111,11 @@ class BrainSession(CommandRuntime):
                 self.drain_notice_at = now
                 task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
                     'code': 'llm_drain_incomplete',
-                    'message': 'Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần.'}))
+                    'message': 'Chi phí chưa được xác nhận đủ. Đang tạm tính cả khoản dự phòng; cần đối soát với shop.'}))
                 task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
         engine.trace = record
         self.observer = Observer(self, observe_policy)
+        self.memory = MemoryController(self, memory_store, memory_policy)
 
     @asynccontextmanager
     async def _serial(self):
@@ -145,7 +148,7 @@ class BrainSession(CommandRuntime):
             if not self.policy.voice_commands: self.next_heavy = False
 
     def welcome_info(self):
-        return {'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
+        return {'memory': self.memory.info(), 'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
                 'profiles': [{'id': p.id, 'name': p.name} for p in self.catalog.profiles.values()]}
 
     def _cost(self, turn=None, *, include_rows=False):
@@ -153,7 +156,8 @@ class BrainSession(CommandRuntime):
 
     def resume_messages(self):
         return [{'type': 'history', 'items': [{k: v for k, v in row.items() if k not in {'profile', 'kind'}}
-                                              for row in self.history[-40:]]}, self._cost(include_rows=True)]
+                                              for row in self.history[-40:]]},
+                {'type':'memory_state', **self.memory.info()}, self._cost(include_rows=True)]
 
     async def _send_cost(self, turn=None):
         await self.ctx.send(self._cost(turn))
@@ -161,7 +165,8 @@ class BrainSession(CommandRuntime):
         if snap['warn']:
             await self.ctx.send({'type': 'notice', 'level': 'error' if snap['blocked'] else 'warn',
                                  'code': 'budget_100' if snap['blocked'] else 'budget_80',
-                                 'message': 'Tiền API (gồm phần chưa đối soát) đã tới ngưỡng ngân sách.'})
+                                 'message': ('Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.' if snap['blocked']
+                                             else 'Đã tới mức cảnh báo chi phí. Phiên vẫn bật.')})
 
     def _frame(self, *, check_age=True):
         if not self.ctx.active or self.ctx.controls.get('vision') != 'on':
@@ -175,7 +180,7 @@ class BrainSession(CommandRuntime):
         return frame.jpeg
 
     def _context(self, profile):
-        rows = [r for r in self.history if r['profile'] == profile.id and r.get('kind') != 'control'][-self.policy.max_history_turns * 2:]
+        rows = [r for r in self.history if r['profile'] == profile.id and r.get('kind') not in {'control','memory'}][-self.policy.max_history_turns * 2:]
         result, length = [], 0
         for row in reversed(rows):
             if length + len(row['text']) > self.policy.max_context_chars:
@@ -199,6 +204,8 @@ class BrainSession(CommandRuntime):
                 turn = self.costs.voice(ev)
                 await self._send_cost(turn)  # Voice đã settle; cập nhật cả lượt cũ khi event đến muộn.
             return
+        if kind in {'user.speech_start', 'user.speech_resume'}:
+            await self.memory.cancel('barge_in')
         await self.observer.voice_event(ev)
         if kind not in {'user.speech_start', 'user.speech_resume', 'user.utterance_partial',
                         'user.utterance', 'user.utterance_rejected'}:
@@ -286,6 +293,7 @@ class BrainSession(CommandRuntime):
         d.event.update(ev)
         self.history.append({'turn': turn, 'role': 'user', 'text': ev['text'], 'profile': d.profile.id})
         self.history = self.history[-40:]
+        self.memory.capture(self.history[-1], at_ms=ev['turn_final_ms'])
         await self._promote(d, ev)
 
     async def _promote(self, d, ev):
@@ -295,9 +303,9 @@ class BrainSession(CommandRuntime):
             d.gate.promote()
             if d.heavy:
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
-                                     'message': ('Đang dùng model nhanh cho câu hỏi này.'
-                                                 if self.engine.policy.heavy_model == self.engine.policy.light_model
-                                                 else 'Đang nghĩ kỹ.')})
+                                     'message': ('Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.'
+                                                 if self.engine.policy.heavy_model.startswith('claude-haiku-')
+                                                 else 'Đang nghĩ kỹ…')})
             if d.frame_unavailable:
                 await self._frame_notice(d)
             for text in d.buffered:
@@ -349,7 +357,7 @@ class BrainSession(CommandRuntime):
 
     async def _frame_notice(self, d):
         await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'frame_unavailable',
-                             'message': 'Không có ảnh hiện tại.'})
+                             'message': 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.'})
 
     async def _refresh_frame(self, d):
         if self.ctx.active and self.ctx.controls.get('vision') == 'on':
@@ -418,6 +426,10 @@ class BrainSession(CommandRuntime):
         if d.promoted:
             result = await d.speech.done()
             spoken = result.spoken_text
+            self.memory.capture({'turn': d.event['turn'], 'role':'assistant', 'text':spoken,
+                'profile':d.profile.id, 'kind':'control' if d.local_reply is not None else 'content',
+                'interrupted':not result.completed,
+                'missing_ack_count':sum(s=='unacked' for s in getattr(result,'seg_status',[]) or [])})
             interrupted = not result.completed or d.error is not None
             if spoken:
                 self.observer.assistant_last = self.observer.clock.mono()
@@ -447,6 +459,7 @@ class BrainSession(CommandRuntime):
         await self.observer.tick()
 
     async def _cancel(self, reason):
+        await self.memory.cancel(reason)
         control, self.control_task = self.control_task, None
         if control and not control.done():
             control.cancel()
@@ -464,6 +477,9 @@ class BrainSession(CommandRuntime):
     async def on_client(self, msg):
         async with self._serial():
             kind = msg.get('type')
+            if kind == 'memory_request':
+                await self.memory.on_client(msg)
+                return
             if kind in {'observe_set', 'observe_candidate', 'observe_invalidate'}:
                 await self.observer.on_client(msg)
                 return
@@ -505,4 +521,5 @@ class BrainSession(CommandRuntime):
             await self.observer.reset('close', disable=True)
             self.next_heavy = False
             await self._cancel('session_close')
+        await self.memory.close()
         await self.engine.aclose()
