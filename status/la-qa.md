@@ -117,3 +117,5 @@
 - 2026-10-23T01:14:09+07:00 Soak3 restart30pPASS:GPUzero cậntrên0.997738s,oldpidserver/workerđãthoát;thếhệ2active/newsessions_bd81056cfc927823,tabhidden/nghe/nhìn.37done,guard0/error0/workerrestart0/moneyOK. Tiếp60p,API0/GET0.
 
 - 2026-10-23T01:24:22+07:00 Soak3 phút40PASS:foreground2400.439s,samenewsession,49done/23hidden,guard0/error0/unexpectedrestart0/0violation. WIPc591024gồmobserver271mẫu/GPUclearupper0.997738s. Tiếp60pđến01:43:08,API0/GET0.
+
+- 2026-10-23T01:47:39+07:00 T5.20 lần3 đủ3604.595s/74done, GPU0/8770trống/FFdọn. CHƯA ĐẠT: phiênmớisau restart37done/122câu played0; phiêncũ122/122. Đã báo lead/frontend, đang reprooffline+chốtbằngchứng, API0/GET0/HOLD L42.

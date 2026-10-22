@@ -80,3 +80,7 @@
 2026-10-23T01:10:45+07:00 — Bắt đầu kiểm tương thích T4.48 a52be6f: CSV session_id/turn, tỷ giá từng dòng, comment cuối; giữ nguyên artifact T4.46. Offline, không API/GPU/8770.
 
 2026-10-23T01:12:04+07:00 — Xong kiểm T4.48: 50cd8a9 (cherry-pick riêng sau88a9d0f). Pipeline offline chạy cả web cd4af5d/a52be6f PASS: CSV mới session_id/turn, bỏ comment#, tỷ giá từng dòng,7cặp phiên/lượt riêng;6lượt16,01761đ. Artifact T4.46 không đổi; không API/GPU/8770.
+
+2026-10-23T01:45:33+07:00 — Bắt đầu T4.47 theo lead: nhánh sạch la-brain-t4.47 từ main dcddcb7 (sau a906929). Đổi duy nhất đường dẫn key được phép + cấu hình brain/tts/schema/test; không đọc key/call API/đụng key cũ.
+
+2026-10-23T01:47:46+07:00 — Xong phần brain T4.47: 434ac2502cec52fd51fa5dd0afaa8d114141177d, nhánh sạch la-brain-t4.47 từ main dcddcb7. Hằng số credentials.SHOP_KEY_PATH dùng chung schema/provider async+sync; config brain/tts key riêng, schema từ chối key cũ. 202test+129subtest PASS; đổi tên module tránh gitignore rồi16test config/adapter PASS. Không đọc/in/đụng key thật, khôngAPI. Chờ lead review/gộp; phần voice/live probe thuộc owner khác.

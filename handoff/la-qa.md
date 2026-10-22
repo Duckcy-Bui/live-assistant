@@ -139,3 +139,7 @@ Bước tiếp đủ60p,tựshutdownownedserver/FF,kiểmGPU0/8770trống/profil
 ## 2026-10-23T01:33:41+07:00 — soak3 phút50, tiếpđếnđủ60
 Tại3010sstdout62done,tabvisible/newsessions_bd81056cfc927823,guard0/error0/restartworkerunexpected0/0violation,moneyOK. Đãqua4faultvàđủ≥60done;chưađủthờigian3600s. VRAMcómẫu3756MiBở2805s,rồivề3692ở2816s;khôngghiphẳngtuyệtđối. RSSserver~2952MiB,Firefoxdaođộng1415–1515vàđang1459.
 Bước tiếp giữNodePTY96365đến01:43:08,harnessdừngêmownedserver/FF;kiểmGPU0/cổng8770trống/profile+socket+pidfiledọn. Observerraw/summaryđãlưuc591024,maxclockdrift0.000242s,GPUclearupper0.997738s. Saukếtthúc copy/nén/report/commitvàthôngbáotrảslot;khôngAPI/GET. ĐồngthờicậpnhậtdiễngiảiL42ABSlides(T4.29)saulượtđo,khôngđổiraw.
+
+## 2026-10-23T01:47:39+07:00 — soak3 kết thúc, phát hiện âm thanh sau restart
+T5.20 lần3 đủ3604.595s/74done, GPU0/8770trống/FFdọn. CHƯA ĐẠT: phiênmớisau restart37done/122câu played0; phiêncũ122/122. Đã báo lead/frontend, đang reprooffline+chốtbằngchứng, API0/GET0/HOLD L42.
+Run main bench/results/s520-3; raw giữ nguyên status COMPLETED_REVIEW_REQUIRED/exit0/violations[] nhưng không đủ điều kiện audio. Nghi Player.daDungDen giữ39 khi phiên mới đánh lại turn1, frontend đang rà owned web. RestartGPUclear cậntrên0.997738s PASS. Bước tiếp repro thuần Player không GPU/API, nén lossless/summary/cleanup/report/commit, chuyển own raw sang QA, bàn giao hash. Không tự chạy lại.

@@ -71,3 +71,4 @@
 2026-10-23T01:26:12+07:00 la-lead cron: soak 3 mốc 40p PASS (cả 4 lỗi cố ý đã qua). Tới 01:43. Agent khác nghỉ. HOLD API.
 2026-10-23T01:36:12+07:00 la-lead cron: soak 3 phút 50 ổn (62 lượt). Tới 01:43. Agent khác nghỉ. HOLD API.
 2026-10-23T01:45:12+07:00 la-lead: soak 3 xong 60 phút (exit 0) nhưng 122/244 câu phát; nghi Player.daDungDen không reset khi phiên mới (web/player.js:132) → la-frontend sửa. Gộp hàng chờ (51d08d0, 72897b0, 2f6102a, a906929). T4.47: schema brain chốt cứng key_path → la-brain/la-voice đổi.
+2026-10-23T01:49:16+07:00 la-lead cron: soak 3 KHÔNG ĐẠT: phiên mới sau restart 0/122 câu được phát (Player.daDungDen). la-frontend sửa; la-voice T4.47 voice; la-qa guard key. HOLD API.
