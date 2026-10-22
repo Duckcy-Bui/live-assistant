@@ -1,12 +1,22 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:48:02 +0700.
+Cập nhật: 2026-10-23 01:00:13 +0700.
 
-## Đang làm T5.32 — hướng dẫn và thẻ dùng hằng ngày
+## Câu ẩn T5.31 xong — CHERRY-PICK DOCS RIÊNG
 
-- Nguồn main **5812a5f1c00316d78a912b6834e1eb412f17ee88** đang giữ ổn định khi soak, chỉ đọc repo. Rà docs/spec/user-guide.md và thêm docs/spec/daily-use-card.md (1 trang), đủ mở/nói/gửi ngay/nghĩ kỹ/tạm dừng/dừng phiên/tiền/cài đặt/lỗi.
-- Sửa trạng thái VieNeu đã gộp, cài đặt giọng/lệnh nói/giữ thức, chính sách observe/memory đã duyệt nhưng chỉ mở sẵn sau buổi G2. L-36 HOLD chưa gỡ; launcher --fake không chuyển máy chủ thật đã chạy thành fake, không khuyên chạy demo trên cổng soak. Phần hằng ngày thực hiện khi lead cho phép dùng thật.
-- Bước tiếp: chốt 2 docs, kiểm nguồn/link/bảng/thẻ gọn, commit riêng rồi báo lead. Không browser/server/8770/GPU/model/API, không đọc key; giữ v4 23e4712 ngoài main. T5.29 333c857 đã được lead cherry-pick thành1ba0477, không pick lại.
+- **7e12dbe4c015f34876c94d6791a1d3bb1e7b76dc**, chỉ docs/spec/ui-copy.md mục 18, so nguồn frontend 1e15342. Duyệt Bạn nói / Trợ lý trả lời và nhãn vùng, ô nhập/form. Việc đã ghi nhận không có nghĩa hoàn thành; nhãn nguồn đổi “Nguồn thông tin của việc {n}”. Chỉ đọc bản final không bị bỏ, giữ dấu bị ngắt, không tự xác nhận loa đã phát đủ.
+- Micro: chưa có mẫu → **Chưa có số đo**; có mẫu <=−60 dBFS → **Mức âm rất thấp**; còn lại → **{n} đề xi ben so với mức tối đa**, n có dấu/giữ thang hiện tại. Không coi tín hiệu thấp là chắc chắn không có tiếng hoặc tự đọc liên tục mỗi 0,5 s.
+- Nhãn ẩn không gọi thêm LLM/TTS của app; chưa kiểm Orca/bàn phím/thiết bị thật, giữ giới hạn để đo G2. Kiểm UTF-8/bảng/nhãn/điều kiện/phạm vi/git diff --check đạt, đúng 1 docs; v4 nguyên. Không API/GPU/server/browser/thiết bị/key, 0đ.
+- Đã báo frontend/lead qua Herdr; đọc lại frontend có hàng đợi, lead có output mới và ô nhập trống. Lead chỉ cherry-pick **7e12dbe**, không merge nhánh la-po vì v4 vẫn giữ riêng. T5.32 17e404b đã gộp thành 6ed7e35, không pick lại.
+
+## T5.32 xong — CHERRY-PICK DOCS RIÊNG
+
+- **17e404b14a2b05ab065627e55889ce333c80023e**, đúng 2 docs: docs/spec/user-guide.md và daily-use-card.md. TASKS review. Thẻ riêng 25 dòng/**447 từ**, đủ mở/nói/gửi ngay/nghĩ kỹ/tạm dừng/dừng phiên/tiền/cài đặt/lỗi; liên kết hai chiều với hướng dẫn. Bản đầy đủ có mục lục.
+- Đối chiếu phần ứng dụng main **5812a5f**, code đã so không đổi trong lúc rà; quyết định mới đến **L-42** đọc ở cây chính. Cài đặt giọng đã gộp: áp cho câu bắt đầu chuẩn bị sau khi áp dụng, giữ phần đã chuẩn bị/đang phát; lệnh nói từ lượt mới, mặc định tắt/giữ tắt buổi G2 theo cấu hình bàn giao, có đường bật bằng Cài đặt cho dùng hằng ngày. Giữ máy thức (b), observe/memory đã duyệt nhưng chỉ mở sẵn sau buổi G2 rồi vẫn tắt theo phiên/hồ sơ.
+- Launcher thật chỉ dùng sau lead mở lại API. --fake chỉ tạo module giả khi mở server mới; không chuyển server có sẵn sang fake hoặc thay nguồn micro/hình của trang. Không khuyên chạy thử trên 8770 đang soak. Dừng phiên khác tắt app, Ctrl+C đúng terminal giữ server; bản service nhờ người phụ trách dừng. Kiểm micro/loa/con trỏ không tự chấm nghiệm thu.
+- L-42: key chung AB Slides, số shop không riêng LA; request Gemini lúc 22:25 đã xác nhận của AB Slides, phần lớn 6.840đ không phải LA nhưng chưa tách chính xác/đo lại. Giả thuyết phí hủy Sonnet không còn đáng tin; vẫn giữ đọc nốt để ghi tiền. Cả hai lựa chọn key riêng hoặc key chung/đối chiếu tay đều nêu; HOLD chưa gỡ. Không lấy usage trong lần soạn này.
+- Bằng chứng: UTF-8/bảng/link/mục lục, 9 thao tác/thẻ <=500 từ, nguồn launcher/settings/voice.apply_settings/brain prefix/config và L-38..L-42; git show --check 17e404b, diff đúng 2 docs. Prompt v4 nguyên so 23e4712/chưa ở main. Không API/key/server/browser/8770/GPU/model/thiết bị, kiểm Python CUDA_VISIBLE_DEVICES rỗng, 0đ.
+- Đã báo lead qua Herdr, đọc lại lead đã nhận và cherry-pick thành 6ed7e35; không cần pick lại. **Commit nguồn 17e404b**, không merge la-po vì v4 giữ riêng. T5.29 333c857 đã gộp thành 1ba0477, không pick lại. Hash b4d24bb chỉ là bản tạm trước kiểm cấu hình cuối, đã amend, không dùng.
 
 ## T5.29 xong — HASH MỚI THAY BẢN CŨ, CHỜ REVIEW
 

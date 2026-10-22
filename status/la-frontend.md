@@ -62,3 +62,6 @@
 - 2026-10-23 00:39:31 +0700 — 7ad4817: câu Cài đặt khi cờ tổng đã mở (la-po 333c857). Vẫn chờ T4.43 + GPU.
 - 2026-10-23 00:42:02 +0700 — lead 00:41: soak T5.20 lần 3 (~65 phút). Không GPU/8770/model; test offline CUDA_VISIBLE_DEVICES=. Nghỉ chờ.
 - 2026-10-23 00:46:49 +0700 — bắt đầu T5.31 (khả năng truy cập), offline.
+- 2026-10-23 00:56:53 +0700 — T5.31 xong: 1e15342 (smoke-a11y 19/19, unit 43, smoke-ws 93, smoke-firefox 12). L-42 ghi nhận, HOLD API giữ.
+- 2026-10-23 01:00:02 +0700 — 0a5e583: artifacts T4.46 (web/tests/artifacts/t4.46) cho la-brain.
+- 2026-10-23 01:00:49 +0700 — fca3c49: ui-copy 18 cho T5.31.

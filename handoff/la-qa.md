@@ -117,3 +117,9 @@ Theo dõiNode/reportmỗiphút;faultWS600/nền1200/restart1800/trởlại2400. 
 
 ## 2026-10-23T00:52:34+07:00 — steering L42 trong lúc soak3
 Lead00:52 xác nhận key ShopAIKey dùng chung AB Slides của chủ dự án; Gemini22:25 là AB Slides, khoản6840đ T4.29 phần lớn không thuộcLA, giả thuyết phíhuỷSonnet gầnnhưchắc sai. Giữ L36drain/khônghuỷvàHOLDAPIcho tới lựa chọn key riêng hoặc keychungđốichiếutay. Raw T4.29khôngđổi;G203riêngLA UNASSESSED, sẽcậpnhậtgiảithíchsau lượt đo. Khôngđổicodemainsựkiệnđangchạy. T5.20lần3 vẫnbrainfake/ShopGuard/API0/GET0/GPUQA.
+
+## 2026-10-23T00:58:52+07:00 — soak3 checkpoint15p
+NodePTY96365/runmainbench/results/s520-3 vẫnRUNNING;WSdrop600.765sđãresumecùngs_65d77f5671940716. Tại~900s19done,guard0/TTSerror0/workerrestart0/0violation,VRAM3692. WIPsnapshotnén+SHA+summaryCSVởQAbench/results/t5.20-run3đãcommit,khôngđổimainapp. Timerenddựkiến01:43:08. ObserverPTY2580đangđợi1785–1845sđểđoGPUclear≤5s. Bước tiếp tabhidden1200s/restart1800s/foreground2400s; giữslotGPU,API0/GET0. Chưaruntestlànkhác.
+
+## 2026-10-23T01:04:11+07:00 — soak3 mốc nền20p
+Run s520-3/NodePTY96365 vẫnRUNNING,WSresumecùngphiênđãđạt;tabđãhidden thậtởmốc1200s. Tạitrướcnền1187s26done,guard0/TTSerror0/workerrestart0/0violation,VRAM3692,RSSserver2954MiB. ObserverPTY2580chờ1785–1845s đểghiGPUzero≤5s quanhrestart. Chưađổimainapp/API/GET. Bước tiếp đánhgiá mic/khung/lượttrongnền,restart30p. Timerend01:43:08.

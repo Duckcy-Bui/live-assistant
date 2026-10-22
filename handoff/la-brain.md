@@ -127,3 +127,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-23T00:36:41+07:00 — comment config L-41
 - Commit riêng `d3248d67872b057bf7bb75fb1dc0c73d042955d7`, chỉ2comment config/config.toml. Memory đã duyệt L-39, observe đã duyệt L-38; bật cờ tổng ngay sau nghiệm thu G2 theo L-41. Giá trị cả2vẫnfalse. TOML parse trước/sau bằng nhau PASS; không cần chạy lại suite cho comment.
 - Lead cherry-pick RIÊNG hash này nếu cần gộp: parent có T4.41/09369bb và T4.42/82cdf76 chưa được gộp. Không merge HEAD la-brain. Không API/GPU/8770. Nhánh sạch; tiếp chờ review T4.43 khi có hash.
+
+### 2026-10-23T00:59:14+07:00 — T4.46 đang kiểm đường tiền
+- Harness mới trong server/brain/test_money_pipeline.py: AppSession/VoiceBridge/SpeechStream/BrainEngine/AsyncProvider/SQLite thật, TTS và HTTP SSE giả.6lượt normal/hedge/drain/discard/unknown; VieNeu0/OpenAI/Piper0. Tổng16,01761đ, unknown7,5đ; backendPASS, duplicatevoice.cost không đếm2lần.
+- money_table_node.mjs import nguyên cost-table.js pin cd4af5d, DOM port tối thiểu; rows/replay/CSV/custom-rate PASS. Firefox riêng profile trong dự án không khởi được (already-running + userns EPERM; không đụng processQA). La-frontend đã replay25tin vào Firefox thật qua trang ws=0/cổng8783 CPU-only,6dòng/CSV16,01761 khớp; đang xin artifact bền trong dự án.
+- Đang viết báo cáo các khác biệt do làm tròn voice.cost/ô bảng và giới hạn CSVthiếusession_id. Chưa sửa runtime/web. WIP chưacommit, chưa đủ30phút. KhôngAPI/GPU/model/8770; soakvẫngiữ.
+- L-42 mới: key chungABSlides; requestsGemini22:25 xác nhậncủaABSlides, phầnlớn6840đkhôngcủaLA, nghi phíhủySonnetgầnnhưsai nhưngchưađolại. HOLDđếnkhichủdựánchọnkeyriênghoặcchungđốisoáttay; giữdrain. BáocáoG2-03 phải so theo từngrequest/model/timestamp, khôngdùngdelta toànkey làmtiềnLA.

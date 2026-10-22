@@ -71,3 +71,9 @@
 - 2026-10-23 00:37:31 +0700 — Xong T5.29 bản sửa sau duyệt, hash MỚI 333c857 THAY 1d1e3f0 (amend bản chưa gộp): đúng 2 docs PROJECT-RULES.md + ui-copy. L-38/L-39 đã duyệt, L-40 chọn (b), bỏ 3 việc khỏi mục chờ; còn log/key riêng/giờ G2/reboot. Tiền key chung chưa tách LA; nghi chương trình khác, nghi phí huỷ Sonnet chưa xác nhận; HOLD vẫn giữ. Câu L-41 khớp frontend 9e68bdf; khi sẵn sàng không suy đã bật. 53 mã/E-R-Q-S nguyên, UTF-8/bảng/link/phạm vi/diff đạt, v4 nguyên/chưa main; không API/GPU/server/key, 0đ.
 
 - 2026-10-23 00:48:02 +0700 — Bắt đầu T5.32, rà user-guide theo main 5812a5f, thêm docs/spec/daily-use-card.md khoảng 1 trang. Chỉ 2 docs, không API/server/GPU/model/thiết bị/key, giữ soak T5.20. Phát hiện hướng dẫn cũ còn VieNeu đang tích hợp, lệnh nói chỉ bật sau G2 và chưa có Cài đặt; sẽ sửa theo code đã gộp/L-38..L-41.
+
+- 2026-10-23 00:56:28 +0700 — Xong T5.32, chờ review: 17e404b, user-guide.md + daily-use-card.md (447 từ/25 dòng, 9 thao tác). So nguồn app main 5812a5f và quyết định L-42; Cài đặt/giọng/lệnh nói/lộ trình sau G2/nguồn giả và key chung AB Slides đã cập nhật. Kiểm UTF-8/bảng/link/mục lục/phạm vi/cấu hình/diff đạt; v4 nguyên/chưa main. Không API/server/8770/GPU/model/thiết bị/key, CUDA_VISIBLE_DEVICES rỗng, 0đ.
+
+- 2026-10-23 00:58:43 +0700 — Bắt đầu chốt câu ẩn T5.31 theo frontend 1e15342, chỉ ui-copy mục 18. Tách chưa có số đo/mức âm thấp và nêu đúng câu chốt/bị ngắt; không code/browser/Orca/API/GPU/server. T5.32 lead đã gộp thành 6ed7e35.
+
+- 2026-10-23 00:59:45 +0700 — Xong chốt câu ẩn T5.31: 7e12dbe, chỉ ui-copy mục 18. Duyệt nhãn hội thoại/vùng/form; Nguồn thông tin của việc; micro tách Chưa có số đo/Mức âm rất thấp và đọc đơn vị đầy đủ. Giữ bản chốt/bị ngắt đúng thực tế. UTF-8/bảng/phạm vi đạt; chưa kiểm Orca/thiết bị; không API/GPU/server/key, 0đ.
