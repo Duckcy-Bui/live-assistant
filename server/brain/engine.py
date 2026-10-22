@@ -25,6 +25,7 @@ class Policy:
     stream_idle_timeout_s: float = 30
     drain_timeout_s: float = 90
     max_draining: int = 4
+    drain_notice_interval_s: float = 60
     hedge_enabled: bool = True
     max_output_tokens: int = 160
 
@@ -49,13 +50,15 @@ class BrainEngine:
         self.pending = set()
         self.draining = OrderedDict()
         self._close_task = None
+        self._drain_lock = asyncio.Lock()
 
     async def _abort(self, attempt, reason, policy):
         if attempt['task'].done(): return
         attempt['force_unknown'] = reason
         attempt['task'].cancel()
         self.trace({'type': 'drain_warning', 'level': 'WARNING', 'model': attempt['row']['model'],
-                    'attempt_id': attempt['row']['attempt_id'], 'outcome': reason, 'at_ms': time.time()*1000})
+                    'attempt_id': attempt['row']['attempt_id'], 'request_id': attempt['row']['attempt_id'],
+                    'reason': reason, 'outcome': reason, 'at_ms': time.time()*1000})
 
         try:
             await asyncio.wait_for(asyncio.shield(attempt['task']), policy.close_timeout_s * 2)
@@ -67,14 +70,15 @@ class BrainEngine:
         attempt['deliver'] = False
         attempt['row']['discard_reason'] = reason
         rid = attempt['row']['attempt_id']
-        self.draining[rid] = attempt
-        while len(self.draining) > policy.max_draining:
-            _, oldest = self.draining.popitem(last=False)
-            await self._abort(oldest, 'drain_capacity', policy)
+        async with self._drain_lock:
+            while len(self.draining) >= policy.max_draining:
+                _, oldest = self.draining.popitem(last=False)
+                await self._abort(oldest, 'pool_full', policy)
+            if not attempt['task'].done(): self.draining[rid] = attempt
         if attempt['task'].done(): return
         async def expire():
             await asyncio.sleep(policy.drain_timeout_s)
-            await self._abort(attempt, 'drain_timeout', policy)
+            await self._abort(attempt, 'drain_90s', policy)
         attempt['drain_timer'] = asyncio.create_task(expire())
 
     async def wait_drained(self):
@@ -167,7 +171,8 @@ class BrainEngine:
                 row['state'] = error
                 if error == 'stream_idle_timeout':
                     self.trace({'type': 'drain_warning', 'level': 'WARNING', 'model': model,
-                                'attempt_id': rid, 'outcome': error, 'at_ms': time.time()*1000})
+                                'attempt_id': rid, 'request_id': rid, 'reason': 'idle_30s',
+                                'outcome': 'idle_30s', 'at_ms': time.time()*1000})
             except Exception:
                 error = row['state'] = 'attempt_error'
             finally:
