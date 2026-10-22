@@ -122,3 +122,5 @@
 2026-10-23T05:37:25+07:00 — T4.84 d5ae816: đã nhận review chéo la-voice ĐẠT, không lỗi chặn. Theo báo cáo la-voice: 73 test brain, 35 test voice speaker/bridge, 34 test integration PASS offline. Hai góp ý không chặn đã ghi handoff để lead quyết định; giữ nguyên commit, không chạy thêm test/API/GPU.
 
 2026-10-23T05:44:55+07:00 — Bắt đầu T4.85/L-47 trên nhánh sạch từ main mới: khoản 0đ qua ngân sách, hedge chưa gửi bị hủy chốt 0 final, điều tra test brain ảnh hưởng test_voice_that. Offline CUDA_VISIBLE_DEVICES=, không API/key thật/GPU/8770; sẽ kiểm cả bộ brain+app theo giao lead.
+
+2026-10-23T05:54:00+07:00 — T4.85/L-47 xong source/test a6ec83df1307a14841fb87d77bafc7c413e5515c trên la-brain-t4.85 từ4d1b9fa. Khoản0 qua trần tiền, local_reply vẫn thử TTS trong máy, hedge admission bị hủy chốt0final kể cả SQLite commit muộn. 360 brain+app +163 subtest PASS; 51 test liên quan PASS. Phần2 không tái hiện (baseline351PASS), lead bỏ lúc05:49; notes ghi nguy cơ test voice chạy song song, chưa kết luận nguyên nhân. Đã gửi lead/nhờ la-voice review, dừng test tránh chồng. Không API/key thật/GPU/8770.
