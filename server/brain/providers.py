@@ -10,6 +10,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Iterable, Iterator
 from .credentials import SHOP_KEY_PATH, brain_key_path
+from .request_policy import options_for_model
 
 
 class ProviderError(Exception):
@@ -111,9 +112,13 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
 
 
 def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
-                 image: bytes | None = None, media_type: str = "image/jpeg", max_tokens: int = 160):
+                 image: bytes | None = None, media_type: str = "image/jpeg", max_tokens: int = 160,
+                 model_requests=None):
     if protocol not in {"anthropic", "openai"} or not 1 <= max_tokens <= 8192:
         raise ValueError("Cấu hình request không hợp lệ")
+    options = options_for_model(model, model_requests)
+    if options and protocol != 'anthropic':
+        raise ValueError('Tham số model này chỉ được hỗ trợ qua Anthropic Messages')
     content = [{"type": "text", "text": prompt}]
     if image is not None:
         if media_type not in {"image/jpeg", "image/png", "image/webp"} or len(image) > 5_000_000:
@@ -126,6 +131,7 @@ def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
     body = {"model": model, "max_tokens": max_tokens, "stream": True,
             "messages": [{"role": "user", "content": content}]}
     if protocol == "anthropic":
+        body.update(options)
         if system:
             body["system"] = system
     else:

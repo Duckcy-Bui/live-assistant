@@ -226,3 +226,10 @@ Không có header (timeout/lỗi kết nối hoặc provider fake không báo) t
 0 là giá trị đo hợp lệ. Ghi cả request lỗi HTTP và attempt đã chuyển sang drain.
 AsyncProvider phát event nội bộ `headers` với elapsed_s; engine chỉ giữ số mili giây,
 không gửi raw headers/status body/key vào trace hay UI. TTFT vẫn đo riêng tới chữ đầu.
+
+T4.75: `brain.model_requests` là bảng tham số theo model cho Anthropic Messages.
+`AsyncProvider(model_requests=...)` và `request_body(..., model_requests=...)`
+chọn mục của model đang gửi, không sửa config chung. Haiku5.5 yêu cầu thinking
+disabled, thiếu thì chặn trước key/HTTP; Haiku4.5 mặc định không đổi. Không gửi
+temperature/top_p/top_k. Thinking/signature/redacted blocks không thành text,
+không chọn winner hay TTFT; usage vẫn tính cả token được upstream báo.

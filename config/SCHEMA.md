@@ -7,6 +7,7 @@
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
 | brain | brain | key_path đúng một trong ~/.config/shopaikey/live-assistant.key hoặc ~/.config/shopaikey/live-assistant-brain.key (T4.69); mặc định giữ key hiện tại; profiles_dir tương đối repo; log_text/save_frames=false |
+| brain.model_requests | brain | Bảng model Claude → tham số Anthropic Messages; tối đa64 model, chỉ thinking={type="disabled"} và output_config={effort="low"/"medium"/"high"}; cấm temperature/top_p/top_k và khoá lạ. Haiku5.5 bắt buộc thinking disabled; Haiku4.5 mặc định không thêm tham số |
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, chờ chọn chữ đầu≤12s; total_after_text_timeout_s mặc định30, >=total_turn_timeout_s và <=30 (từ request thắng), max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng; frame_change_hint: boolean, mặc định trong code false, main bật true từ e36b5af (T4.41, đo cùng prompt v4 ở lần B); thêm gợi ý ảnh đổi/giống bằng metadata, không thêm ảnh |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
 | tts / tts.chain | voice | key_path đúng~/.config/shopaikey/live-assistant.key, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
@@ -79,3 +80,15 @@ Mapping model chưa dùng chỉ kiểm cú pháp, không bắt buộc có giá l
 Config chuẩn bị Haiku5.5 → claude_code_max, nhưng policy vẫn Haiku4.5. Bảng nhóm
 giá không buộc upstream định tuyến qua nhóm đó, không chứng minh key có kênh;
 phải probe/đối soát theo GO riêng. Trace ghi group riêng theo model + pricing_version.
+
+T4.75 (chuẩn bị, chưa bật Haiku5.5): `[brain.model_requests."claude-haiku-5-5"]`
+khai `thinking = { type = "disabled" }`. Thiếu bảng vẫn hợp lệ cho cấu hình cũ
+chỉ dùng Haiku4.5; chọn Haiku5.5 mà không có mục disabled thì loader/request_body
+từ chối trước key/HTTP. `output_config` không có trong mặc định; nếu khai effort
+thì chỉ low/medium/high. Không hỗ trợ bật adaptive/enabled hoặc gửi tham số sampling
+qua bảng này. Entry chưa dùng cũng kiểm cú pháp để không giấu cấu hình sai.
+RuntimeFactory truyền bảng tới provider; request_body chọn đúng entry model thực tế
+(kể cả hedge), không dùng tham số của primary cho model khác. Request có tham số
+model này chỉ dùng Anthropic Messages, không tự chuyển sang OpenAI-compatible.
+Parser bỏ qua khối thinking/redacted_thinking/signature, không phát/log nội dung;
+TTFT/winner vẫn chỉ theo text_delta và usage upstream vẫn giữ đủ để tính tiền.

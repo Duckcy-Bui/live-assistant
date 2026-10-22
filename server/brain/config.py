@@ -10,6 +10,7 @@ from .session import SessionPolicy
 from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
 from .credentials import SHOP_KEY_PATH, brain_key_path
+from .request_policy import validate_model_requests, options_for_model
 
 
 class ConfigError(ValueError):
@@ -96,6 +97,10 @@ def parse_config(data, path):
         elif isinstance(value, list):
             for child in value: safe_tree(child, location + ('[]',))
     safe_tree(sections)
+    try:
+        brain['model_requests'] = validate_model_requests(brain.get('model_requests', {}))
+    except ValueError as exc:
+        raise ConfigError(str(exc)) from None
     profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()
     if not profiles.is_relative_to(root):
         raise ConfigError('brain.profiles_dir phải nằm trong dự án')
@@ -150,6 +155,10 @@ def parse_config(data, path):
     for name in ('light_model', 'heavy_model', 'light_hedge_model', 'heavy_hedge_model'):
         if not isinstance(getattr(policy, name), str) or not getattr(policy, name).startswith('claude-'):
             raise ConfigError('L-11: runtime chỉ dùng Claude')
+        try:
+            options_for_model(getattr(policy, name), brain['model_requests'])
+        except ValueError as exc:
+            raise ConfigError(str(exc)) from None
     positive(session.final_audio_timeout_s, 'final_audio_timeout_s', 12)
     positive(session.max_drafts, 'max_drafts', 4)
     positive(session.speculative_cap_vnd, 'speculative_cap_vnd', 40)

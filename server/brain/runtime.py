@@ -41,7 +41,8 @@ class OperationalTrace:
 class RuntimeFactory:
     def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None, memory_store=None):
         self.config = config
-        self.provider_factory = (partial(AsyncProvider, key_path=config.brain['key_path'])
+        self.provider_factory = (partial(AsyncProvider, key_path=config.brain['key_path'],
+                                         model_requests=config.brain.get('model_requests', {}))
                                  if provider_factory is AsyncProvider else provider_factory)
         # Preflight trước khi tạo ledger/kho nhớ/provider: không dò nhóm khác khi thiếu.
         self.rates, self.model_groups = resolve_model_rates(config, pricing)
