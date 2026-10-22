@@ -1,0 +1,72 @@
+{
+  "started_at": "2026-10-22T19:54:01.471961+07:00",
+  "mode": "real_llm_only",
+  "tts_calls": 0,
+  "max_llm_calls": 1,
+  "fixture_sha256": "01c8f000bffc9edc86ef0a30a3abb250f4485877bd1bf09d9067ab4a3ddc5d31",
+  "usage_reconciled": false,
+  "state": "complete",
+  "events": [
+    {
+      "type": "attempt_start",
+      "model": "claude-haiku-4-5-20251001",
+      "attempt_id": "f8b87926-5018-474c-95f2-f9363dfe8158",
+      "source": "primary",
+      "at_ms": 1792673641702.4463
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "f8b87926-5018-474c-95f2-f9363dfe8158",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "at_ms": 1792673645704.8948,
+      "cost": {
+        "credit_usd": "0.000937",
+        "vnd": "3.045250",
+        "status": "estimated"
+      },
+      "ttft_ms": 3453.39990234375,
+      "winner": true,
+      "elapsed_ms": 4002.524153000195
+    }
+  ],
+  "model": "claude-haiku-4-5-20251001",
+  "llm_first_text_ms": 1792673645155.9695,
+  "output_chars": 124,
+  "attempts": [
+    {
+      "attempt_id": "f8b87926-5018-474c-95f2-f9363dfe8158",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "state": "complete",
+      "usage": {
+        "input_tokens": 667,
+        "output_tokens": 54,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000937",
+        "vnd": "3.045250",
+        "status": "estimated"
+      },
+      "started_ms": 1792673641702.4463,
+      "ttft_ms": 3453.39990234375
+    }
+  ],
+  "budget": {
+    "day": "2026-10-22",
+    "total_vnd": 3.04525,
+    "cap_vnd": 30.0,
+    "warn": false,
+    "blocked": false,
+    "unknown_vnd": 0.0,
+    "requests": {
+      "f8b87926-5018-474c-95f2-f9363dfe8158": {
+        "vnd": 3.04525,
+        "status": "estimated"
+      }
+    }
+  }
+}

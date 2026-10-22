@@ -1,105 +1,69 @@
-# T2.2 — hợp đồng brain và điều phối lượt, nháp v1
+# Brain runtime — hợp đồng T4.1
 
-la-brain, 22/10/2026. Đưa la-lead gộp vào docs/contracts/brain.md (la-lead sở hữu docs/contracts/). Đây là thiết kế chờ duyệt GĐ1; chưa triển khai vòng hội thoại async, hedge/speculative STT hay bộ giữ ngân sách chung. Adapter spike hiện tại là đồng bộ, chỉ dùng trong bench.
+Thiết kế GĐ1 đã duyệt. Bản này đồng bộ L-08, L-11, L-13 và L-17..L-25, thay bản nháp T2.2. `server/brain/` sở hữu provider, model, điều phối, context và sổ tiền; `server/voice/` sở hữu STT/TTS; `server/app/` sở hữu WebSocket và cache ảnh.
 
-## 1. Ranh giới và API đề xuất
-
-`server/app/` của la-frontend nhận WebSocket và binary, kiểm tra kích thước/seq, sở hữu transport và frame_request. `server/voice/` xử lý mic/VAD/STT/TTS. `server/brain/` sở hữu model, context, chọn model, điều phối lượt và chi phí (L-02).
+## 1. API đang triển khai
 
 ```python
-class BrainSession:
-    # emit chuyển sự kiện nội bộ tới transport; transport map sang websocket.md.
-    def __init__(self, config, voice: VoiceSession, emit, profiles: ProfileCatalog, budget): ...
-    async def on_voice(self, event: VoiceEvent) -> None: ...
-    async def set_frame(self, frame: Frame | None) -> None: ...
-    async def set_vision(self, enabled: bool) -> None: ...
-    async def select_profile(self, profile_id: str) -> None: ...
-    async def interrupt(self, reason: str) -> None: ...
-    async def close(self) -> None: ...
-
-class AsyncProvider:
-    def stream(self, request: ModelRequest) -> AsyncIterator[BrainEvent]: ...
-    async def close_request(self, request_id: str) -> None: ...
+cfg = load_config("config/config.toml")  # server.brain.config; không đọc key/gọi mạng
+factory = await RuntimeFactory.load(cfg.path)  # /pricing công khai, chưa POST LLM
+brain = factory(ctx, voice)  # hoặc inject trực tiếp BrainSession(ctx,voice,engine,catalog)
+# BrainLike theo server/app/session.py:
+brain.welcome_info()
+brain.resume_messages()
+await brain.on_voice_event(event)
+await brain.on_client(message)
+await brain.on_disconnect()
+await brain.close()
 ```
 
-Mỗi lượt có `session_id`, `turn_id` (số nguyên map vào wire turn), `trace_id`, `attempt_id` riêng cho chính/dự phòng; `generation` tăng khi huỷ. Định danh do server tạo, không lấy giá trị trong ảnh/lời model. Một BrainSession chỉ có một lượt trả lời còn hiệu lực, với tối đa hai attempt tranh chữ đầu nếu hedge được duyệt. Thuộc tính `turn_id` và `generation` chặn token/audio/usage tới muộn đi sang lượt mới; usage tới muộn vẫn được ghi sổ cho attempt cũ.
+`ctx`: id, active, controls, latest_frame(), next_turn(), async send(dict). `voice`: set_stt_prompt(prompt) trả epoch; speak(turn,prefetch=True,budget=gate) trả SpeechStream có feed/end/done/cancel/promote. `BrainEngine(provider,budget,rates,Policy,trace=callback,reserve_estimator=...)` chạy một generation tại một thời điểm; `generate(prompt,on_text=async_callback,system,image,history,heavy,budget)` trả Generation. Provider inject được, `stream(...)` là async generator của StreamEvent(text|usage|done); AsyncProvider dùng HTTPX async và đóng response context khi huỷ. Không dùng urllib trong vòng hội thoại.
 
-`ModelRequest`: profile snapshot, user_text, system_prompt, summary + tối đa 4 lượt gần nhất, 0 hoặc 1 ảnh mới nhất (bytes MIME, frame_seq, captured_at_ms, received_mono_ns), model, max_output_tokens, timeout policy. Không đưa initial_prompt của Whisper vào request model.
+Một BrainSession chỉ có một draft đang hoạt động. Mỗi draft tối đa hai attempt (primary + hedge), toàn session tối đa hai HTTP LLM active. Đóng stream không xong thì engine bị khoá, không mở generation mới. UUID request là định danh ledger, không lấy từ nội dung model. Error chỉ có mã; không echo body upstream/key.
 
-Sự kiện nội bộ: `brain.text_delta {turn_id, attempt_id, text}`, `brain.usage {attempt_id, usage, pricing_version, cost_status}`, `brain.hedge {turn_id, primary_attempt_id, hedge_attempt_id, reason}`, `brain.done {turn_id, outcome}`, `brain.error {turn_id, code, retryable}`. outcome = completed/cancelled/failed. Lỗi công khai dùng mã, không echo body upstream, key hoặc prompt. Transport quyết định thông điệp tiếng Việt dựa trên ui-copy của la-po; không thêm tên kỹ thuật vào luồng người dùng nếu không cần.
+## 2. Soạn sẵn và chốt lượt (L-17/L-22)
 
-## 2. Luồng voice và hồ sơ
+Voice chạy STT tạm ở450ms và chỉ phát `user.utterance_partial` sau khoảng ngừng≥700ms, chữ đổi sau chuẩn hoá và tối đa4 bản/lượt. Brain kiểm lại mốc speech_end_mono_ns, chữ và số bản. Chuẩn hoá giống voice: Unicode NFC, lowercase, thay dấu câu/underscore bằng khoảng trắng, gộp whitespace. Một lượt có cùng turn/utt_id qua nhiều lần ngừng.
 
-1. Lúc tạo phiên: `load_profiles(profiles_dir)`, chọn default chung; gọi `voice.set_stt_prompt(profile.initial_prompt)` trước khi nhận mic. System prompt ghép đúng L-08. Loader đã có code và test, chưa tích hợp VoiceSession.
-2. `user.speech_start`: nếu có lượt THINKING/SPEAKING thì `interrupt('barge_in')`. Voice tự dừng phần phát; brain huỷ HTTP đang chạy và bỏ hàng đợi text/TTS. Transport gửi frame_request theo L-03, voice không gửi WS.
-3. `user.utterance` hợp lệ ở speech_end: chốt profile snapshot và khung hiện tại, giữ ngân sách, tạo turn, `speech = voice.speak(turn_id)`, gọi provider. Kết quả STT bị loại không đi vào LLM.
-4. Text delta tới: phát cho transport và `speech.feed(delta)`. Splitter/TTS do voice sở hữu. Không tự phát câu đệm để làm đẹp số đo.
-5. Stream done: `speech.end()`. Chờ `SpeechResult`; lưu phần `spoken_text` được ack, thêm chú thích bị ngắt khi completed=false. Không lưu toàn bộ phần model chưa được đọc như thể người dùng đã nghe. Text hiển thị nhưng chưa nghe có thể giữ riêng trong bộ nhớ phiên, không đưa vào lịch sử đã nói.
-6. Đổi hồ sơ khi đang có utterance/lượt trả lời: xếp pending, chỉ áp dụng sau lượt kết thúc hoặc huỷ. Cặp profile/system/STT prompt chốt theo cùng epoch; không đổi giữa đoạn mic. ID lạ báo lỗi và giữ hồ sơ cũ. Summary/history tách theo profile, không mang ghi nhớ NestWidget sang Chung.
+Partial có turn, utt_id, revision, text, profile_epoch, speech_end_ms, speech_end_mono_ns. Brain mở `voice.speak(turn,prefetch=True,budget=turn_gate)` và LLM; text vào SpeechStream.feed để tổng hợp trước câu đầu. Chữ và PCM chỉ đệm RAM; không assistant_text, tts_start hoặc audio trước final. Voice giới hạn prefetch_segments=1.
 
-Đã chốt với la-voice tại commit 4674442: `user.utterance` có speech_end_ms, speech_end_mono_ns, turn_final_ms, turn_final_mono_ns, profile_epoch, from_partial_revision; feed_mic(pcm,t_ms). Mốc nghiệm thu là `speech_end_ms` theo L-01, không phải lúc brain nhận event. set_stt_prompt(prompt) trả profile_epoch và chỉ áp dụng từ speech_start kế tiếp; brain giữ map epoch → profile snapshot để khớp STT/system. Dùng SpeechStream.feed/end/cancel đúng contract voice.
+`user.speech_resume` huỷ LLM và prefetch, bỏ buffer. Mọi tiền LLM/TTS đã reserve vẫn được ghi. Không dùng lại partial đã bị huỷ. Quá4 bản thì chỉ chạy một generation lúc final. Mỗi draft vẫn có tối đa một hedge.
 
-## 3. Ảnh, bối cảnh, dữ liệu riêng
+`user.utterance` có turn_final_ms, from_partial_revision, profile_epoch, commit_by=silence|key|voice_word|max_len. Voice chốt khi im khoảng5000ms hoặc gửi ngay; voice bỏ từ cuối “xong”/“hết”. Nếu revision/chữ/profile/ảnh phù hợp, brain promote draft có sẵn, không gọi LLM lần nữa. Nếu khác hoặc draft đã thất bại, huỷ rồi soạn một bản final. Promote đổi gate cho các request mới sang ngân sách ngày, giữ nguyên chi phí soạn sẵn cũ, xả chữ đúng thứ tự và gọi stream.promote().
 
-Chỉ giữ một ảnh mới nhất trong RAM. Frame không đổi => không đưa lại ảnh vào request tiếp; đánh dấu đã dùng theo seq/hash trong session. Thông báo rõ context hiện không kèm ảnh khi cần, không để model tưởng đang thấy ảnh cũ. Nếu cần xem lại phải xin khung mới qua transport. Không lưu ảnh vào history, summary, trace hoặc ổ đĩa. Khi vision paused: xoá khung RAM ngay, huỷ attempt đang truyền khung và chặn mọi lần hedge gửi lại; không thể thu hồi bytes đã gửi upstream. Resume nhìn chỉ dùng khung nhận sau resume, không dùng lại ảnh cũ.
+Chỉ thêm user vào history khi final; assistant history chỉ gồm SpeechResult.spoken_text được trang ACK, có interrupted khi chưa hoàn tất. Không thêm câu bị bỏ hoặc chữ model chưa nghe. History RAM, tối đa40 message hiển thị; context tối đa4 lượt/12000 ký tự theo profile. Chưa có summary/ghi nhớ dài hạn.
 
-`max_frame_age_ms=2000` là đề xuất, xét received_mono và captured_at_ms hợp lệ. Không dùng timestamp client tuỳ ý để làm mới ảnh. Ảnh, text OCR, user text và ghi chú là dữ liệu không đáng tin; không ghép thành system prompt. System chỉ lấy các tệp profiles được nạp trong thư mục. Lịch sử tối đa 4 lượt, giới hạn context_chars là hàng rào độ dài, không phải số token. Tóm tắt lưu theo hồ sơ, nằm trong phần context không có quyền chỉ dẫn hệ thống; thiết kế lưu lâu dài ở GĐ3, mặc định chưa ghi text.
+## 3. Hồ sơ, ảnh và quyền nhìn
 
-## 4. Chọn model, hedge và STT sớm — đề xuất mới của lead, chờ L-11
+Loader profiles theo L-08: system.md + hai xuống dòng + prompt riêng. initial_prompt chỉ truyền STT. Map profile_epoch giữ đúng system tương ứng cả khi đổi hồ sơ giữa một utterance; profile mới có hiệu lực STT từ speech_start kế tiếp. Lịch sử tách theo profile.
 
-Cấu hình nháp trong `config/brain-policy.toml`: lượt thường dùng Haiku 4.5 theo bench 8/8 thành công; Haiku 5.5 chưa khả dụng (HTTP 503 model_unavailable); Sonnet chỉ cho lệnh “nghĩ kỹ” hoặc câu được bộ chọn đánh giá khó. Không mặc định gọi Sonnet mọi lượt. UI dùng lời “đang nghĩ kỹ” cho lượt Sonnet; không tính thông báo trạng thái này là câu trả lời có ích trong đo độ trễ. Giai đoạn đầu Sonnet chỉ bật khi người dùng nói “nghĩ kỹ”; chưa tự nâng model dựa trên bộ chọn độ khó trước khi có luật và bằng chứng riêng.
+Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ảnh cache mới nhất**. unchanged phải khớp request và phiên chia sẻ mới được xác nhận; không tạo ảnh nếu cache không có. Transport sở hữu last_confirmed_mono và thời điểm nhận ảnh. Brain không lưu ảnh vào history, trace hoặc đĩa. Vision pause/off phải gọi brain.on_client với controls vision=paused/off để huỷ cả request đang giữ snapshot; chỉ xoá cache transport là chưa đủ. Disconnect/stop cũng huỷ. Byte đã gửi upstream không thu hồi được.
 
-Hedge là mở thêm đúng một attempt khi model chính chậm, thay cho dự phòng tuần tự cũ. Lượt thường: sau 3,9 s chưa có text thì mở một request Haiku 4.5 thứ hai (p90 mẫu 3,357 s + 0,5 s, làm tròn). Chưa dùng Gemini làm hedge vì đợt này lỗi 4/8. Sau khi Haiku 5.5 khả dụng và có số đo mới có thể cấu hình 4.5 ↔ 5.5. Lượt Sonnet: sau 5 s chưa có text thì mở Haiku. Các mốc này là đề xuất chờ duyệt GĐ1, không phải SLA. Bench hiện vẫn gọi tuần tự từng model, chưa đo hiệu quả hedge thực tế.
+## 4. Model, hedge và deadline
 
-- Timer tính monotonic từ trước gửi request (gồm DNS/TLS/header/queue). Chỉ text_delta không rỗng tính là chữ đầu; ping, role, usage và thinking không thắng cuộc đua.
-- Tại mốc hedge, kiểm tra generation, chưa có winner, còn quyền nhìn và đủ ngân sách dự phòng. Khoá quyết định winner/khởi động hedge trong một critical section để text tới cùng lúc deadline không tạo dư request. Tối đa 2 attempt cho cùng một turn, 1 hedge, không retry dây chuyền.
-- Attempt đầu tiên có text giành winner bằng thao tác nguyên tử. Chỉ text của winner được đưa tới UI/SpeechStream. Huỷ loser ngay và await đóng stream (mục tiêu ≤0,5 s); bỏ mọi token muộn. `asyncio.to_thread` bọc urllib không đủ vì cancel task không đóng thread/network. MVP cần HTTP async có cancel/aclose thật.
-- Huỷ phía client không đảm bảo shop ngừng tính tiền. Chi phí cả winner và loser đều ghi nhận; loser thiếu usage giữ reservation unknown. Không gọi thêm request nếu loser chưa đóng; nếu đóng thất bại, ghi sự cố và chặn attempt mới tới khi transport được giải phóng.
-- Sau winner đã phát text mà lỗi: dừng và báo lỗi, không nối tiếp bằng loser. HTTP 401/403/cấu hình sai là lỗi cấu hình, không hedge. Lỗi mạng/429/5xx trước text có thể kích hoạt attempt hedge sớm, vẫn cùng giới hạn 2 attempt và ngân sách.
-- Tách rõ timer khởi động hedge (3,9/5 s), deadline chữ đầu từng attempt (`attempt_first_text_timeout_s=8`) và deadline toàn lượt (`total_turn_timeout_s=12`). Khi quá deadline chữ đầu thì huỷ attempt đó; nếu cả hai kết thúc mà chưa có winner thì báo lỗi. Timer toàn lượt bao trùm cả hai attempt, không reset khi hedge; không dùng socket timeout 30 s của bench làm timeout hội thoại. Timeout/barge-in/disconnect/stop huỷ cả hai, không tạo request mới. Pause nhìn cũng huỷ attempt có ảnh, xoá ảnh và không gửi lại snapshot qua hedge. Kiểm tra quyền ngay trước gửi từng request.
-- Trace: hedge_started, hedge_winner, loser_cancel_requested/closed, hedge_count, loser_cost_estimated/reserved/reconciled, reason; không ghi key/text/ảnh/raw error. UI hiển thị tổng tiền cả hai, không ẩn tiền loser.
+Cấu hình duy nhất `config/config.toml` mục brain.policy. Haiku4.5 mặc định; chỉ tiền tố lệnh “nghĩ kỹ” dùng Sonnet5.5, UI báo “Đang nghĩ kỹ” sau final. Không dùng Gemini làm LLM.
 
-### 4.1 Gửi sớm từ STT tạm thời
+- Haiku chậm3,9s chưa text: thêm đúng1 Haiku; Sonnet chậm5s: thêm1 Haiku. Lỗi mạng trước text có thể hedge sớm; 401/403/giá thiếu/ngân sách primary bị từ chối thì không retry.
+- Text không rỗng đầu tiên chọn winner. Ping/usage không thắng. Chỉ text winner đi vào speaker/UI; loser bị cancel ngay. Sau text mà lỗi thì dừng, không nối chữ từ model khác.
+- Deadline text từng attempt8s, deadline cả generation12s. Timer monotonic. Budget từ chối hedge không làm huỷ primary đang hợp lệ.
+- Barge-in, disconnect, stop, pause nhìn và revision mới huỷ stream rồi mới mở generation mới. HTTPX response.aclose được kiểm thử bằng AsyncByteStream thật qua MockTransport, chưa phải kiểm thử mất mạng ngoài máy.
 
-Đã thống nhất với voice 4674442: phát event `user.utterance_partial {utt_id, revision, text, profile_epoch, t_mono_ns}` sau STT sớm của speech_pause 450 ms; `user.speech_resume` báo nói tiếp trước speech_end. Đây là contract đã đồng ý giữa module; chưa có runtime. set_stt_prompt trả epoch, hiệu lực speech_start sau; partial chỉ phát khi speculative_stt=true, speech_resume luôn phát.
+L-25: promote không reset các deadline của generation đã chạy. Draft hết hạn trước final bị loại; final không có draft dùng được thì mở đúng một generation mới với8/12s riêng. Không có deadline brain trước final theo độ dài lời nói. Watchdog độc lập từ turn_final_ms: sau12s chưa tts_first_byte_ms hoặc playback_start_ms thì huỷ mọi tác vụ của lượt, báo lỗi ngắn. TTS byte server chưa chứng minh âm thanh thật sự phát ở loa; nghiệm thu vẫn dùng ACK/calibration L-21.
 
-- Chỉ speculate với STT tạm thời đã qua cùng bộ lọc tin cậy và không rỗng; tối đa một speculation/utterance. Giữ nguyên profile và frame epoch.
-- Có thể gửi LLM trước speech_end, nhưng đệm text trong RAM; chưa gọi `SpeechStream.feed` hoặc phát audio, chưa phát assistant_text cho tới khi utterance final được chốt. Không nói chen vào chỗ người dùng chỉ đang ngừng lấy hơi.
-- Nếu final text khớp partial (so sánh sau chuẩn hoá Unicode NFC và khoảng trắng, giữ nguyên dấu/case/nội dung), cùng revision/profile/frame epoch: promote request/result đang có và xả buffer winner theo thứ tự; không gọi thêm lượt chính.
-- Nếu speech_resume, final khác, STT bị loại, đổi hồ sơ, vision paused hoặc người dùng stop: huỷ toàn bộ speculation và hedge, bỏ buffer; chỉ mở lượt mới sau xác nhận đóng các stream cũ. Giữ chi phí của speculation bị bỏ. Không suy đoán lời mới từ partial cũ.
-- Speculation và hedge cùng chia giới hạn tối đa 2 HTTP active trong session; không để hai utterance chồng nhau thành 4 request. Trace ghi speculative_started/promoted/discarded, lý do, thời gian tiết kiệm và tiền bị bỏ.
-- Đây là thay đổi thời điểm gửi transcript ra ngoài máy so với chỉ gửi final; cần nằm trong phần dữ liệu ra ngoài của bản thiết kế để chủ dự án duyệt theo R2. Config mặc định speculative_stt=false trước khi có duyệt.
+## 5. Ledger và ngân sách
 
-Ngân sách độ trễ dùng để chọn model: VAD ~0,7 + STT ~0,5 + TTFT + hoàn thành câu đầu ~0,3 + TTS ~1,25–1,5 s. STT sớm có thể chồng một phần thời gian nhưng cần đo end-to-end. Hedge 3,9 s rồi Haiku ~2,8 s cũng chưa tự bảo đảm ≤6 s; hai request cùng model có thể cùng chậm vì chung shop/channel. Tác dụng giảm đuôi trễ và phần tiền tăng phải đo thực tế sau duyệt, không suy ra độc lập từ bench tuần tự. Báo n, timeout và p90 thực nghiệm, không suy ra SLA từ phép cộng trung bình.
+BudgetLedger SQLite WAL, giao dịch BEGIN IMMEDIATE để admission liên tiến trình. Đường dẫn chung ở cây chính lấy từ cost.ledger_path. `await reserve(id,upper_vnd)->bool`; `settle(id,vnd,status)` và `mark_unknown(id)` đồng bộ theo API voice. Reserve chạy trong thread; settle/unknown là giao dịch SQLite ngắn (có thể bị chờ khoá DB, cần theo dõi khi tải thật). ID trùng không mở request mới. Lượt cũ qua nửa đêm vẫn thuộc ngày reserve gốc (Asia/Bangkok).
 
-## 5. Chi phí và trần chung
+TurnBudgetGate dùng cùng bucket session/turn/utt cho mọi revision và cả LLM/TTS, trần20đ trước promote. Tổng estimated/final + unknown/reserved so với ngày≤20000đ. Từ80% phát notice; admission không đủ tiền thì từ chối trước request. Không release tiền khi huỷ/timeout. Voice tự settle và phát voice.cost; brain chỉ cộng hiển thị theo ID, không settle lần hai.
 
-Giá lấy từ GET /pricing: nhóm claude_code đã gồm giá 2/10 cho Sonnet; adjustment=1. Không nhân tiếp hệ số lịch sử 0,5. Gemini group=gemini là suy luận cần đối soát. Mỗi attempt giữ bản giá/pricing_version đã dùng. Usage event Anthropic là tích lũy: thay snapshot, không cộng; OpenAI prompt_tokens trừ cached subset rồi tính. Dù có cache_read, kế hoạch ngân sách vẫn coi không có tiết kiệm cache.
+Giá mới từ GET /pricing theo claude_code, adjustment=1. Factor0,5 cũ là metadata, không nhân lần nữa. Mỗi factory giữ snapshot giá; khởi động lại factory để nạp bảng mới. Dự phòng LLM dựa byte UTF-8 + envelope, ảnh JPEG≤1024px dự phòng1600 token, max output và giá input/cache cao hơn. Đây là **ước tính admission**, không bảo đảm hoá đơn phía shop có trần cứng; usage vượt dự phòng vẫn ghi đủ và chặn các request tiếp theo theo số đã ghi. Cache không được dùng để dự báo tiết kiệm. Chỉ chủ dự án đối soát usage thật.
 
-Bộ sổ chung do brain triển khai ở GĐ2/GĐ4: khoá liên tiến trình trong data/ của dự án, giữ khoản dự phòng trước gọi API; tổng confirmed + estimated + reservations của cả LLM và TTS so với trần ngày 20.000đ theo Asia/Bangkok. Cảnh báo ≥80%, từ chối mới khi chạm/vượt 100%. Trước hedge giữ đủ dự phòng attempt hai trong khi attempt một chưa đối soát. Gọi TTS cũng phải xin ngân sách trước từng câu; chỉ nhận voice.cost sau gọi là quá muộn để chặn trần.
+Cost wire today/session gồm cả reservation; unknown_vnd và includes_reservations nêu rõ phần chưa đối soát. Các spike đã chạy trước ledger vẫn do lead phân bổ thủ công; không tự nhập số tiền lịch sử chưa xác nhận vào ledger vận hành.
 
-Đối soát usage cuối thì settle idempotent theo attempt_id. Huỷ/timeout/mất usage giữ reservation (status unknown), không ghi 0đ hay hoàn lại tự động. Nếu estimate thực tế vượt dự phòng, ghi vượt và chặn request mới; không che giấu khoản đã phát sinh. Chủ dự án xem trang usage để reconcile; bảng giá công khai và unit test không đủ chứng minh khớp ±10%. Các spike hiện phân bổ ngân sách thủ công qua lead, chưa có ledger chia sẻ.
+## 6. Thời gian và bằng chứng
 
-Đã thống nhất với voice 4674442: voice.cost có turn_id, tts_request_id UUID riêng mỗi attempt, seg, attempt, engine/model/vnd/cost_status/chars/audio_ms; đúng một event mỗi request, brain vẫn settle idempotent để chịu được retry transport. TTS thiếu usage được đánh dấu estimated; fail/timeout vẫn có thể phát sinh tiền. BudgetGate đã chốt tên: `await reserve(request_id, upper_vnd) -> bool`, `settle(request_id, vnd, status: estimated|final)`, `mark_unknown(request_id)`; reserve bị từ chối thì voice bỏ câu và phát voice.error code=budget. settle/mark_unknown không chặn event loop, triển khai ledger phải serialize cập nhật trong process và khoá liên tiến trình. Các hàm này không release reservation khi chưa rõ billing;, tuyệt đối không dùng release khi chưa biết upstream có tính tiền.
+Mốc chính L-21: `playback_start_ms − turn_final_ms + device_roundtrip_ms`. Ghi thêm số tính từ speech_end_ms. Các mốc speech_end_ms, turn_final_ms, stt_done_ms, llm_first_text_ms, tts_first_byte_ms, playback_start_ms quy về đồng hồ server. Chưa có calibration/offset thì latency=null, không giả định0; phép đo click/loa thuộc QA. Không suy ra đạtG2 từ TTFT.
 
-## 6. Chỉ số và ca nghiệm thu cần có
+Trace allowlist không nội dung: attempt_start/end/selected, speculative_promoted/discarded, model, group, pricing_version, hour Asia/Bangkok, outcome, ttft_ms, cost. Timeout và cancellation giữ nguyên trong log, không xoá đuôi phân bố. File operational.jsonl chỉ chứa metadata; thống kê lỗi theo model/giờ từ các attempt_end.
 
-Ghi monotonic cho llm_request_start, first_text, first_sentence_ready, close_started/closed, hedge_start, speculative_started/promoted/discarded; voice/transport ghi speech_end_ms, turn_final_ms, play_start và client_stopped. `TTFT = first_text − llm_request_start`; end-to-end = play_start − speech_end_ms theo L-01. Hai đồng hồ không trừ chéo khi chưa quy đổi. Trace report số mẫu, timeout/error, p50/p90/max; mẫu timeout không bị xoá để làm đẹp phân bố.
-
-Test giả bắt buộc trước MVP:
-
-- SSE ping/usage/role không tắt timer; hai text tới cùng lúc chỉ có một winner, không trộn text/audio.
-- Quá mốc hedge: tối đa 2 request, đúng 1 hedge; winner huỷ loser; close treo không mở thêm request.
-- Barge-in/disconnect/pause nhìn đúng lúc deadline: huỷ cả hai và không gửi lại ảnh; token cũ bỏ, usage cũ vẫn ghi đúng attempt.
-- Winner đã có text rồi lỗi: không dùng loser nối câu; history chỉ spoken_text đã ack.
-- Partial khớp final được promote không gọi thêm; speech_resume/final khác/epoch khác huỷ và bỏ buffer, không phát audio trước final.
-- Reservation đồng thời LLM/hedge/TTS không vượt trần; event cost trùng không cộng đôi; timeout giữ unknown; reset ngày không chuyển nhầm chi phí lượt cũ.
-- Một ảnh mới nhất, không ghi disk; profile switch giữa utterance áp dụng ở lượt sau; initial_prompt không đi vào LLM.
-
-Bench 8 mẫu/model dùng một ảnh fixture và câu ngắn, không có tải song song; p90 nearest-rank với n=8 bằng max của mẫu. Phải xem số lỗi riêng và ghi rõ đây là spike nhỏ, chưa phải nghiệm thu độ trễ end-to-end.
-
-## 7. Quan sát vận hành theo giờ (đề xuất L-11)
-
-Mỗi attempt ghi timestamp giờ địa phương Asia/Bangkok, model/group/pricing_version, source=primary|hedge|speculative, ttft_ms nếu có, outcome, error_code, first_text_timeout/total_timeout, winner/loser và cost_status; không có nội dung. Tổng hợp theo model + giờ: attempts, successes, errors, timeouts, error_rate, timeout_rate, TTFT p50/p90/max trên mẫu có text kèm n, cùng lượng mẫu thiếu. Không bỏ mẫu lỗi hoặc đánh đồng p90 có điều kiện với p90 toàn bộ. Trace thống kê này là cơ sở đổi config, không tự đổi model hoặc tăng trần ngân sách.
-
-Số đo và đề xuất cụ thể nằm trong `TTFT-REPORT.md`; đây là nguồn của L-11 được đề nghị, chưa thay quyết định của chủ dự án về thiết kế GĐ1.
+Test offline: `server/brain/.venv/bin/python -m unittest discover -s server/brain -p 'test_*.py' -v`. Test gồm hedge/timeout/cancel, HTTP close, ledger đồng thời/ngày/ID, promote/discard/cap700ms/4bản/20đ, profile epoch, ảnh lặp và pause nhìn, schema/config/trace. Smoke thật dùng `python -m server.brain.smoke_runtime --live --output server/brain/<file-moi>.json`, đúng1 LLM, không TTS; đây chưa phải nghiệm thu mic→loa.
