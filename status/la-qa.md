@@ -145,3 +145,7 @@
 2026-10-23T03:02:03+07:00 — BẮTĐẦU Soak4,quyềnMỚIlead03:01/maina36de7c. Run-dirmainbench/results/t5.20-run4chưatồntại,planVieNeu3600s,brainfake/ShopGuard/noAPI/noGETusage. GPU/8770trốngtrướcstartup;profile~/.mozilla/la-qa-soak-*. MốcWS600/nền1200/SIGTERMrestart1800/foreground2400;gateACKphảiđạtphiênmới,khôngworker-synththaychoACK. Startupfaildừngkhôngretry. Đanglaunchmain;la-brainđược1probeLLMriêngkhôngGPU,QAkhôngusage/khôngAPI. TrongsoakkhôngđổimãmainhaytestGPU.
 
 2026-10-23T03:03:08+07:00 — Soak4RUNNING/NodePTY25294,server1297803/worker1297939,ready6455ms,VRAM3692/guard0. Timerstart03:02:15.902+07,enddựkiến04:02:15.902. reportserverreva36de7c,harnessHEAD39fcdaef(chỉđiềuphối;app treepin);khôngAPI/GETusage. Observerwatch_restart.pyđãmở,đợi1785–1845sđểđoGPUclear≤5s(bằngcậntrênaction→queryGPUempty). Profileowned~/.mozilla/la-qa-soak-hL0t50. Chưađạt60p,khôngngắtđểtestkhác;chỉđọccheckpoint/ghiWIP/Handoff. Startupđãqua,nếufaultfailthìbáo,khôngtựretry.
+
+2026-10-23T03:10:20+07:00 — T4.67 đang sửa offline runner: chốt tiền post-shutdown riêng; đo600s trong WS; all_ok/đếm tts_text_sent. Soak4 vẫn RUNNING, không thêm Firefox/GPU/API.
+
+2026-10-23T03:11:18+07:00 — T4.67 xong offline38d5725:75PASS OFFLINE_GUARD; post-shutdown snapshot/diff bắt buộc, connected_s/all_ok/tts_text_sent. Soak4 tiếp RUNNING, chưa nghiệm thu.

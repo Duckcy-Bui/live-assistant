@@ -1,15 +1,16 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 02:40
+Cập nhật: 2026-10-23 03:10
 
-## Đang làm: chờ việc (T4.59 xong, chờ xác nhận cắt câu đầu)
-Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f51bfe7.
+## Đang làm: T4.70, chờ Soak 4 xong để chạy thật WER với fixture
+Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối 825509e.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
 - T5.25 (d836aad): test ghim STT_NOTICES theo ui-copy 12.
 - T5.27 (caf2db7): bài đo nói chen M1–M4 cho L-37. Hướng dẫn `docs/spike/duplex-l37.md`; fixture `tests/fixtures/tts/g2-vieneu`; `server/voice/spike/duplex_score.py` (chấm), `duplex_dryrun.py` (chạy thử không người, `CUDA_VISIBLE_DEVICES=`). Buổi đo thật chờ GPU + người đọc.
 - T4.43 (45512d3): tắt worker chắc chắn (handler SIGTERM/SIGHUP, PDEATHSIG, PID file, dọn worker cũ). Contract mục 16. Đo lại: `.venv/bin/python -m server.voice.spike.worker_shutdown_bench` (cần GPU trống).
 - T4.59 (f51bfe7): textnorm theo câu trả lời thật A+B, báo cáo `docs/spike/textnorm-t4.59.md`; test_textnorm 61 ca. Chờ la-lead xác nhận đổi cắt câu đầu (không cắt giữa cụm từ, ≤2×trần). Tiếp theo: review chéo T4.51 khi la-brain gửi hash.
+- T4.70 (825509e): wer_session sửa 5 lệch theo g2-owner-session; ghi chú `docs/spike/wer-g2-t4.70.md`. CÒN: khi la-lead báo Soak 4 xong (~04:02), chạy thật 1 lần: `.venv/bin/python -m server.voice.wer_session --speaker tts --files-dir tests/fixtures/tts/g2-vieneu` (và g2 coral), ghi kết quả vào cuối ghi chú, gửi hash.
 - L-43 (01:58): API chỉ chạy khi la-lead cấp GO, mỗi lúc một lần, bằng key riêng ~/.config/shopaikey/live-assistant.key; không dùng key cũ. GPU/8770 cũng phải có GO.
 - Lệnh test: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
 

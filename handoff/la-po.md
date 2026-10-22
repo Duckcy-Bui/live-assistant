@@ -1,6 +1,20 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 03:07:05 +0700.
+Cập nhật: 2026-10-23 03:15:07 +0700.
+
+## T4.71 xong; đang làm T4.72 (2026-10-23 03:15:07 +0700)
+
+- **e2ba387**, chỉ docs/spec/g2-04-options.md, 16 dòng/~613 từ cách trắng: v5 chưa đo/T4.68 sau Soak4, Haiku5.5 cùng giá nhưng503/key ClaudeCodeMax/T4.69 chưa gộp, Sonnet giá×2 cần duyệt trần và L-36, OCR0đ API nhưng cộng tiền chữ/thêm trễ/công sức. Tất cả phải đo≥18/20/không bịa; D01 vẫn ghi STT méo/N03 hẹp chưa đủ/N01deadline riêng.
+- Tiền từ ledger/trace A-B: A208,8393đ/22lượt xử lý=9,49đ, B232,6846đ/24=9,70đ, gồm dạo đầu/lỗi/dự phòng/unknown. V5/Haiku5.5 khoảng9–10đ nếu lượng chữ/request như A-B; Sonnet18–20đ giả định cùng lượng. Probe c1c06b4 đúng1POST503, shop chưa tăng tại snapshot, unknown18,7403đ không gọi là phí đã thu hay miễn phí. Link probe chưa gộp dùng path+commit, không tạo link hỏng.
+- Kiểm4phương án/613từ/bảng/link/UTF-8/rounding nguồn/scope/profilev5 nguyên/diff/show đạt. Chỉ docs, không API/GPU/runtime/key,0đ. **Chỉ pick e2ba387**, không merge toàn nhánh vì21a2581/v5 giữ ngoài main.
+- T4.72 tiếp theo: đã đọc 825509e:docs/spike/wer-g2-t4.70.md. Áp5 đề xuất: CLI wer_session --speaker owner, dừng server trướcWER (6GB không đủ2Whisper+VieNeu, guard2600MiB), r/lý do/lưu mọiattempt/s/q, data/wer/<giờ>-owner.json0600, mục6mức thu/lầnđọclại/đườngdẫn. Cần điều chỉnh thứ tự lịch để WER trước mởapp, tránh yêu cầu vừa chạyserver vừa nạpWhisperthứhai. Chỉ sửa g2-owner-session.md, commit riêng.
+
+## Đang làm T4.71 — một trang phương án G2-04 (2026-10-23 03:09:38 +0700)
+
+- docs/spec/g2-04-options.md: v5 đo ở T4.68 sau Soak4, Haiku5.5 probe503/key Claude Code Max/T4.69, Sonnet5.5 giá×2 cần chủ dự án duyệt L-36, OCR trong máy thêm thư viện/trễ/công sức. Mỗi phương án tiền ước tính/lượt từ A-B, rủi ro và việc chủ dự án cần làm.
+- Đã đọc T4.60-PROBE.md ở c1c06b4: đúng1 POST,503,TTFT/usage null; shop delta0 tại snapshot, ledger unknown18,7403đ không phải phí thật xác nhận. Chưa chứng minh key nhóm khác hết503; không tự probe lại.
+- Đầu vào tiếp: ledger/trace A-B để tính tiền lượt và nhóm giá; đọc quy tắc/TASKS hiện hành. Ghi D01 B có STT méo, không gọi cả3 ca STT đúng. B16/20 hẹp, vẫn cần không bịa/N03 và lỗi cung cấp N01 tách L-44.
+- Không sửa profiles/config/code/TASKS; v5 21a2581 giữ riêng. Chỉ cherry-pick docs T4.71 khi xong, không merge la-po. Không API/GPU/8770/thiết bị/model/key,0đ.
 
 ## T4.64 bổ sung sau phản hồi frontend (2026-10-23 03:07:05 +0700)
 

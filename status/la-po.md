@@ -103,3 +103,7 @@
 - 2026-10-23 03:05:46 +0700 — Xong phần PO T4.64: 84db85fb6cfb801a1a44c03672e3c87d74786be7, chốt 9 điểm frontend d37eac8 trong 3 hướng dẫn + ui-copy; sửa mô tả HOLD/key chung đã cũ theo L-43. Kiểm 35 link/anchor, bảng/UTF-8/phạm vi/diff đạt; không tự chạy DOM/API/GPU/8770. V5 21a2581 nguyên, CHƯA gộp/CHƯA đo; chỉ cherry-pick 84db85f cho docs.
 
 - 2026-10-23 03:07:05 +0700 — T4.64 bổ sung 82cc07c sau 84db85f: làm rõ nút được chọn bằng Tab; tooltip giữ nguyên 088d8cf frontend đã áp. Không mô tả T4.65 chờ gộp như đã chạy main. Kiểm diff/phạm vi/v5 nguyên đạt; không API/GPU/runtime,0đ.
+
+- 2026-10-23 03:09:38 +0700 — Bắt đầu T4.71: một trang phương án G2-04, đối chiếu ledger/trace A-B và probe c1c06b4; chỉ docs, không API/GPU/server/8770/model/key. Tách giá ước tính/chưa đo và việc cần chủ dự án.
+
+- 2026-10-23 03:15:07 +0700 — Xong T4.71: e2ba387, một trang 613 từ theo khoảng trắng; bốn phương án và ước tính ledger A208,8393/22=9,49đ, B232,6846/24=9,70đ, có unknown/giọng shop; Haiku5.5 probe503 chưa chứng minh key mới hết lỗi. Chỉ docs,0đ. Bắt đầu T4.72: áp5 đề xuất WER825509e, hash riêng, không nạp model/server/API/GPU.
