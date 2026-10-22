@@ -1,0 +1,327 @@
+# Contract module voice (T2.1, bản nháp v1)
+
+Người viết: la-voice. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào `docs/architecture.md`. Trước khi thiết kế được duyệt, API có thể đổi.**
+
+Giao thức trên dây (frame binary, tên message JSON) theo `docs/contracts/websocket.md` của la-frontend (df90354). Nếu hai file lệch nhau thì websocket.md thắng.
+Căn cứ: số đo ở `docs/spike/voice.md` và prototype micro của la-frontend (`web/pcm-worklet.js`).
+
+## 0. Phạm vi
+Module `server/voice/` lo bốn việc:
+- VAD: phát hiện lúc người dùng bắt đầu và nói xong.
+- STT: Whisper chạy trong máy.
+- TTS: đọc từng câu, dùng plug-in để đổi nhà cung cấp.
+- Nói chen: dừng giọng trợ lý khi người dùng cắt lời.
+
+Module **không** làm các việc sau:
+- Không mở WebSocket. Tầng transport (T2.3) gọi API ở mục 3 và chuyển tiếp message.
+- Không gọi model ngôn ngữ, đó là việc của brain.
+- Không lưu audio xuống đĩa.
+
+```
+trình duyệt ──PCM mic──▶ transport ──feed_mic()──▶ VoiceSession ──VoiceEvent──▶ orchestrator/brain
+trình duyệt ◀─PCM TTS── transport ◀─send_audio()── VoiceSession ◀─SpeechStream── orchestrator/brain
+```
+
+## 1. Định dạng audio
+| Luồng | Định dạng | Gói | Ghi chú |
+|---|---|---|---|
+| Micro, trình duyệt → server | PCM s16le, mono, **16 kHz** | 20 ms = 320 mẫu = 640 byte | Khớp `pcm-worklet.js`. Firefox bật `echoCancellation`, `noiseSuppression`, `autoGainControl`. Server nhận gói dài bao nhiêu cũng được |
+| VAD bên trong | float32, 16 kHz | khối 512 mẫu (32 ms) + 64 mẫu ngữ cảnh | Silero v6 ONNX, chạy trên CPU |
+| STT bên trong | float32, 16 kHz, một đoạn nói ≤30 s | — | Đoạn dài hơn 30 s thì cắt ép |
+| TTS, server → trình duyệt | PCM s16le, mono, **24 kHz** | khoảng 100 ms (2400 mẫu = 4800 byte) | Cả `gpt-4o-mini-tts` (`response_format=pcm`) lẫn Gemini TTS đều trả 24 kHz, nên không cần chuyển mã. Nếu engine trả tần số khác, engine phải tự đổi về 24 kHz |
+
+Khung binary theo websocket.md mục 3:
+- Header chung 16 byte `<BBHId`: `kind`, `ver`, `flags`, `seq`, `t_ms`.
+- Mic là `0x01` AUDIO_IN.
+- TTS là `0x81` TTS_OUT, có thêm header riêng `<IHH`: `turn`, `seg`, `rate`.
+- `0x02` là FRAME_IN (khung hình), không thuộc voice.
+
+## 2. Hành vi đã chốt từ số đo
+| Tham số | Giá trị | Lý do |
+|---|---|---|
+| Ngưỡng VAD bắt đầu / kết thúc | 0,5 / 0,35 | Mặc định của Silero, chạy ổn với SNR ≥10 dB |
+| `min_speech_ms` | 200 | Bỏ qua tiếng lách cách ngắn. Báo bắt đầu trễ khoảng 0,2 s |
+| `early_stt_ms` | 450 | Sau 450 ms im lặng thì chạy Whisper sớm. Whisper không tốn tiền, nên câu xong là có chữ ngay |
+| `end_silence_ms` | 700 | Ngưỡng 500 ms cắt đôi câu có chỗ ngừng ở dấu phẩy. 700 ms thì không cắt |
+| Nói tiếp trong khoảng 450–700 ms | Bỏ kết quả STT sớm, ghép tiếp vào đoạn đang nói | Tránh cắt đôi câu |
+| STT | `large-v3-turbo`, float16, beam 5, `language='vi'`, `condition_on_previous_text=False`, `initial_prompt` lấy theo hồ sơ việc | ~0,5 s cho câu 5 s, 2,1 GB VRAM |
+| TTS | Đọc từng câu. Có tối đa 2 câu đang tổng hợp cùng lúc (câu sau tổng hợp trong lúc câu trước đang phát) | Shop trả audio OpenAI gần như cùng một lúc sau 1,25–1,5 s, nên câu đầu càng ngắn càng tốt |
+
+Thời gian trễ dự kiến (từ lúc nói xong đến lúc nghe được câu đầu) = 0,7 (VAD) + ~0 (STT đã chạy sớm) + thời gian brain ra câu đầu + 1,3–1,8 (TTS) + phát.
+
+## 3. API Python (asyncio)
+
+### 3.1 Điểm vào: `VoiceSession`
+```python
+# server/voice/session.py
+class VoiceSession:
+    def __init__(self, cfg: VoiceConfig,
+                 emit: Callable[[VoiceEvent], Awaitable[None]],          # sự kiện gửi lên orchestrator/brain
+                 send_audio: Callable[[AudioOut], Awaitable[None]],      # PCM TTS gửi xuống trình duyệt
+                 send_control: Callable[[dict], Awaitable[None]]): ...   # message JSON gửi xuống trình duyệt (mục 4.2)
+
+    async def feed_mic(self, pcm16: bytes) -> None        # PCM s16le 16 kHz, độ dài bất kỳ
+    def set_listening(self, on: bool) -> None             # S3 "tạm dừng nghe": bỏ hẳn audio, không đệm lại
+    def set_stt_prompt(self, prompt: str | None) -> None  # danh sách từ hay dùng của hồ sơ việc
+    def speak(self, turn_id: int) -> SpeechStream         # mở một lượt nói (mục 3.4)
+    async def on_client(self, msg: dict) -> None          # nhận ack phát tiếng từ trình duyệt (mục 4.1)
+    async def close(self) -> None
+```
+- Mỗi kết nối trình duyệt có một `VoiceSession`. Model Whisper nạp **một lần cho cả process** và dùng chung.
+- Mọi hàm đều không chặn event loop:
+  - Whisper chạy trong `ThreadPoolExecutor(max_workers=1)`.
+  - VAD chạy ngay trong loop (~0,08 ms mỗi khối).
+  - TTS gọi HTTP bất đồng bộ bằng `httpx.AsyncClient`.
+
+### 3.2 VAD
+```python
+# server/voice/vad.py
+@dataclass
+class VadEvent:
+    kind: Literal['speech_start', 'speech_pause', 'speech_resume', 'speech_end']
+    t_audio_ms: int        # vị trí trong luồng mic, tính từ lúc bắt đầu phiên
+    t_mono_ns: int         # time.monotonic_ns() lúc phát hiện
+
+class StreamingVad:
+    def __init__(self, cfg: VadConfig): ...
+    def push(self, pcm16: bytes) -> list[VadEvent]   # tự đệm lại thành khối 512 mẫu
+    def reset(self) -> None
+```
+Giải thích từng sự kiện:
+- `speech_pause`: đã im lặng `early_stt_ms`.
+- `speech_resume`: có tiếng lại sau `speech_pause` nhưng trước `speech_end`.
+- `speech_end`: đã im lặng `end_silence_ms`, hoặc đoạn nói chạm 30 s.
+
+Thời điểm thật:
+- Lúc người dùng thật sự nói xong = `t_audio_ms(speech_end) − end_silence_ms`.
+- Lúc thật sự bắt đầu nói = `t_audio_ms(speech_start) − min_speech_ms`.
+
+### 3.3 STT
+```python
+# server/voice/stt.py
+@dataclass
+class SttResult:
+    text: str
+    audio_ms: int
+    stt_ms: int
+    avg_logprob: float
+    no_speech_prob: float
+    compression_ratio: float
+    rejected: str | None   # None nếu dùng được; ngược lại: 'empty' | 'too_short' | 'no_speech' | 'low_confidence' | 'hallucination'
+
+class Stt:
+    def __init__(self, cfg: SttConfig): ...                   # nạp model một lần
+    async def transcribe(self, audio: np.ndarray, prompt: str | None) -> SttResult
+```
+Luật loại bỏ kết quả, để chặn ảo giác (spike gặp 1 ca Whisper bịa ra câu khác hẳn):
+- Đoạn ngắn hơn 300 ms → `too_short`.
+- `no_speech_prob > 0.6` và `avg_logprob < -1.0` → `no_speech`.
+- `compression_ratio > 2.4`, hoặc text khớp danh sách câu ảo giác quen thuộc ("hãy đăng ký kênh", "cảm ơn các bạn đã theo dõi"…), hoặc một từ lặp liền nhau ≥4 lần ("từ, từ, từ, từ") → `hallucination`.
+- `avg_logprob < -1.0` → `low_confidence`. Cần luật này vì đo trên `large-v3-turbo`, `no_speech_prob` gần như luôn bằng 0, nên luật `no_speech` ở trên hầu như không bao giờ kích hoạt.
+- Chỉ giải mã ở nhiệt độ 0 (`temperatures = [0.0]`). Vòng giải mã lại ở nhiệt độ cao làm câu rác mất 2,6–3,1 s. Với nhiệt độ 0, 33 fixture chạy tối đa 630 ms.
+
+Kết quả bị loại vẫn được ghi vào trace, nhưng **không** gửi lên brain.
+
+### 3.4 Nói: `SpeechStream`, đọc từng câu, hủy được
+```python
+# server/voice/speaker.py
+class SpeechStream:
+    turn_id: int
+    def feed(self, text_delta: str) -> None        # brain đẩy chữ theo stream
+    def end(self) -> None                          # brain viết xong
+    async def cancel(self, reason: str) -> None    # 'barge_in' | 'user_stop' | 'superseded' | 'error': dừng ngay
+    async def done(self) -> SpeechResult           # chờ đọc xong hoặc chờ bị hủy
+
+@dataclass
+class SpeechResult:
+    turn_id: int
+    completed: bool
+    spoken_text: str          # phần trình duyệt đã phát xong (theo ack), để brain sửa lịch sử khi bị cắt lời
+    sentences_total: int
+    sentences_played: int
+    cost_vnd: float
+```
+**Cắt câu** (`SentenceSplitter`):
+- Cắt ở `. ! ? … ;` và ở xuống dòng.
+- Câu đầu tiên còn được cắt sớm ở dấu phẩy đầu tiên, nếu phần trước dấu phẩy đã đủ 25 ký tự, để ra tiếng sớm.
+- Câu dài hơn 200 ký tự thì cắt ở dấu phẩy gần nhất.
+- Không cắt ở dấu chấm nằm trong số, tên file hoặc phiên bản (`3.5`, `config.toml`, `v1.2`).
+
+**Chuẩn hoá chữ trước khi đọc** (`textnorm.py`). Prompt của brain đã cấm markdown; bước này là lớp an toàn thêm:
+- Bỏ ký hiệu markdown.
+- Khối code thì thay bằng "đoạn code trên màn hình".
+- URL thì chỉ đọc tên miền.
+- `_` trong định danh đọc thành khoảng trắng. Spike cho thấy TTS đọc "node_modules" thành "node underscore modules".
+
+**Luồng chạy:**
+1. Mỗi câu → `TtsEngine.synth()` → các chunk PCM 24 kHz được cắt lại thành gói khoảng 100 ms → `send_audio(AudioOut)`.
+2. Gửi theo đúng thứ tự câu. Có tối đa `max_inflight=2` câu đang tổng hợp cùng lúc.
+
+**Hủy (`cancel`):**
+1. Hủy các task HTTP TTS đang chạy (tiền của câu đang tổng hợp dở vẫn có thể bị tính).
+2. Bỏ các câu còn chờ.
+3. Gửi `{"type": "tts_stop", "turn", "reason", "t_ms"}` xuống trình duyệt. Trình duyệt **xả ngay** bộ đệm phát và trả `tts_state` với `state: "stopped"` kèm `played_ms`.
+
+### 3.5 TTS là plug-in
+```python
+# server/voice/tts/base.py
+class TtsEngine(Protocol):
+    name: str                       # 'openai' | 'gemini' | 'fake'
+    sample_rate: int                # luôn 24000
+    async def synth(self, text: str) -> AsyncIterator[bytes]   # PCM s16le mono, ra theo chunk
+    def cost_vnd(self, text: str, audio_ms: int, usage: dict | None) -> float
+
+def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.engine; đăng ký trong tts/__init__.py
+```
+| Engine | Gọi | Định dạng | Chi phí | Đo được |
+|---|---|---|---|---|
+| `openai` (`gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`) | `POST /v1/audio/speech`, gửi `response_format=pcm` và `instructions` (chỉ gpt-4o-mini-tts) | PCM 24 kHz | Tính theo bảng giá shop: ký tự (tts-1) hoặc ~1250 token audio/phút | TTFB 1,25–1,5 s, ~58đ/phút audio |
+| `gemini` (`gemini-2.5-flash-preview-tts`, `gemini-3.1-flash-tts-preview`) | `POST /v1beta/models/<m>:streamGenerateContent?alt=sse`, header `x-goog-api-key`, `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName` | `inlineData` base64 PCM 24 kHz, ra theo từng đoạn | Lấy từ `usageMetadata` | TTFB 1,5–2,1 s, ~253đ/phút audio (2.5 flash) |
+| `fake` | Không gọi mạng | Sinh im lặng/sóng sin, độ dài theo số ký tự, có tham số trễ giả | 0 | Dùng cho test và CI |
+
+- Đổi engine chỉ cần sửa `config.toml`, không phải sửa code. Có thể đổi khi đang chạy, áp dụng từ lượt nói sau.
+- **Dự phòng:**
+  - Nếu chưa có byte đầu tiên sau `timeout_s` (mặc định 6 s), hoặc lỗi 5xx/429, thì thử lại **một lần** bằng `fallback`.
+  - Nếu vẫn lỗi: phát `voice.error`, bỏ câu đó, và gửi chữ của câu xuống giao diện để người dùng vẫn đọc được.
+- Key chỉ đọc qua hàm đọc key dùng chung của brain/config (`~/.config/shopaikey/key`). Không bao giờ ghi key vào log hay trace.
+- **Câu đệm** (GĐ3): các câu ngắn cố định như "Để mình xem…" được tổng hợp một lần rồi lưu cache trong `data/voice-cache/` (gitignore), dùng lại nhiều lần nên tốn 0đ.
+
+## 4. Sự kiện và message
+
+### 4.1 Trình duyệt → voice (qua transport)
+| Message | Khi nào | Trường |
+|---|---|---|
+| binary `0x01` + PCM | Liên tục, mỗi 20 ms | — |
+| `tts_state` `start` | Mẫu đầu tiên của câu ra loa | `turn`, `seg`, `t_ms` |
+| `tts_state` `end` | Phát hết câu | `turn`, `seg`, `played_ms`, `t_ms` |
+| `tts_state` `stopped` | Đã dừng sau `tts_stop`, hoặc bị dừng giữa chừng | `turn`, `seg`, `played_ms`, `t_ms` |
+| `interrupt` | Người dùng bấm Dừng hoặc nhấn Esc | `reason` |
+
+### 4.2 Voice → trình duyệt
+| Message | Khi nào |
+|---|---|
+| `tts_start` / binary `0x81` TTS_OUT / `tts_end` | Audio TTS của một câu (`seg`) |
+| `tts_stop {turn, reason, t_ms}` | Hủy. `reason`: `barge_in` \| `user_stop` \| `superseded` \| `error` |
+| `state {state, turn, t_ms}` | Đổi trạng thái (mục 5) |
+| `user_text {turn, text, final, dropped?}` | `final:false` khi có kết quả STT sớm (450 ms); `final:true` khi chốt lượt (700 ms); `dropped:true` khi kết quả bị loại |
+
+### 4.3 Voice → orchestrator/brain (`VoiceEvent`)
+| `type` | Trường | Ý nghĩa với brain |
+|---|---|---|
+| `user.speech_start` | `t_mono_ns` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
+| `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại |
+| `user.utterance_rejected` | `utt_id`, `reason` | Chỉ để ghi log, brain không cần làm gì |
+| `assistant.speech_progress` | `turn_id`, `sentence`, `text` | Một câu đã phát xong |
+| `assistant.speech_done` | `SpeechResult` | Đọc hết lượt, hoặc bị cắt (`completed=false`). Khi bị cắt, brain lưu vào lịch sử chỉ phần `spoken_text` cộng chú thích "(bị ngắt)" |
+| `voice.cost` | `engine`, `model`, `vnd`, `chars`, `audio_ms` | Gửi sau mỗi câu, cộng vào đồng hồ chi phí của brain |
+| `voice.error` | `stage` (`stt`/`tts`/`vad`), `message` (không chứa key) | Hiện cảnh báo |
+
+## 5. Trạng thái và nói chen
+| Trạng thái | Vào khi | Ra khi |
+|---|---|---|
+| `idle` | Chưa có ai nói | `speech_start` → `user_speaking` |
+| `user_speaking` | Người dùng đang nói | `speech_end` + kết quả hợp lệ → `thinking`; kết quả bị loại → `idle` |
+| `thinking` | Chờ brain trả chữ | Câu đầu bắt đầu phát → `speaking` |
+| `speaking` | Đang phát | Đọc xong → `idle` |
+
+Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen = paused` (websocket.md mục 4.3). Khi đó voice gọi `set_listening(False)`, đặt lại VAD và bỏ câu đang nói dở.
+
+**Nói chen:**
+- Đang ở `thinking` hoặc `speaking` mà có `speech_start` thì gọi `cancel('barge_in')` cho lượt đang nói, rồi chuyển sang `user_speaking`.
+- Mục tiêu GĐ3 là ≤0,5 s, tính từ lúc người dùng bắt đầu nói đến lúc loa tắt. Ước tính: VAD ~0,2 s + đường WS trên localhost + xả bộ đệm của trình duyệt (<50 ms) ≈ 0,25–0,3 s.
+- **Rủi ro tiếng vọng:** nếu loa lọt vào micro thì trợ lý tự ngắt lời chính mình. Có ba lớp xử lý:
+  1. Khử vọng của Firefox.
+  2. Khi đang ở `speaking`, phải có tiếng liên tục ≥300 ms (thay vì 200 ms) mới tính là nói chen.
+  3. `half_duplex = true`: bỏ qua VAD khi đang `speaking`, tức là tắt nói chen. Đây là phương án dự phòng nếu bài đo tiếng vọng bằng loa không đạt. Khi dùng tai nghe thì để mặc định `false`.
+
+## 6. Đo độ trễ
+- Mỗi lượt có một `trace_id`.
+- Theo websocket.md, các mốc đi qua giao thức tính bằng `t_ms` theo giờ Unix. Trang và máy chủ chạy chung một máy nên dùng chung đồng hồ.
+- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`, rồi đổi sang `t_ms` khi gửi đi.
+- Vị trí trong luồng mic được quy về `t_ms` của gói AUDIO_IN chứa mẫu đó.
+
+| Mốc | Ai ghi |
+|---|---|
+| `user_start_true` = `speech_start` − 200 ms | voice |
+| `user_end_true` = `speech_end` − 700 ms | voice |
+| `vad_end` | voice |
+| `stt_done` | voice |
+| `utterance_emitted` | voice |
+| `brain_first_token` | brain |
+| `first_sentence_ready` | voice (splitter) |
+| `tts_request`, `tts_first_byte` | voice |
+| `audio_first_sent` | voice |
+| `play_start` = `t_ms` của `tts_state start` seg 0 | trang |
+| `bargein_cancel` (voice), `client_stopped` = `t_ms` của `tts_state stopped` (trang) |
+
+| Chỉ số | Công thức | Mục tiêu |
+|---|---|---|
+| **Trễ câu đầu** | `play_start − user_end_true` | GĐ2 ≤6 s; GĐ3 ≤3,5 s (lượt nhẹ), ≤5 s (lượt nặng) |
+| Phần tai | `utterance_emitted − user_end_true` | ≈0,7–0,8 s |
+| Phần TTS | `tts_first_byte − tts_request` | ≤1,5 s |
+| **Dừng khi nói chen** | `client_stopped − user_start_true` | ≤0,5 s |
+
+- Ghi mỗi lượt một dòng JSONL vào `data/traces/YYYY-MM-DD.jsonl` (gitignore).
+- Mặc định **không ghi text** (`log_text = false`) và **không bao giờ ghi audio**.
+- la-qa đọc các file này để làm bench.
+
+## 7. Cấu hình (mục `[voice]` trong `config.toml`; la-brain giữ file và loader)
+```toml
+[voice]
+half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe: false
+log_text = false
+
+[voice.vad]
+threshold = 0.5
+neg_threshold = 0.35
+min_speech_ms = 200
+min_speech_ms_while_speaking = 300
+early_stt_ms = 450
+end_silence_ms = 700
+max_utterance_s = 30
+
+[voice.stt]
+model = "large-v3-turbo"
+compute_type = "float16"      # "int8_float16" nếu cần nhường VRAM (1,1 GB)
+beam_size = 5
+language = "vi"
+models_dir = "models"         # tính từ thư mục gốc repo
+temperatures = [0.0]
+avg_logprob_min = -1.0
+compression_ratio_max = 2.4
+
+[voice.tts]
+engine = "openai"             # "openai" | "gemini" | "fake"; chủ dự án chọn sau khi nghe thử
+model = "gpt-4o-mini-tts"
+voice = "coral"
+instructions = "Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải."
+timeout_s = 6
+max_inflight = 2
+first_clause_min_chars = 25
+fallback = { engine = "openai", model = "tts-1", voice = "alloy" }
+```
+`initial_prompt` cho STT **không** nằm ở đây. Danh sách từ đó nằm trong hồ sơ việc (`profiles/*.md`, của la-po), và orchestrator truyền vào bằng `set_stt_prompt()`.
+
+## 8. Cấu trúc thư mục và test
+```
+server/voice/
+  __init__.py      # export VoiceSession, VoiceConfig, VoiceEvent
+  session.py  vad.py  stt.py  speaker.py  textnorm.py  trace.py
+  tts/__init__.py  tts/base.py  tts/openai.py  tts/gemini.py  tts/fake.py
+  spike/           # script đo GĐ0, không import vào code chính
+```
+Test (pytest, không gọi API thật):
+- **VAD:** phát lại luồng ghép từ `tests/fixtures/tts/`. Phải ra đủ 4/4 câu, có `speech_pause`/`speech_resume`, độ trễ nằm trong ngưỡng.
+- **STT:** fixture TTS phải có WER ≤0,1 với giọng đọc chuẩn. File gây ảo giác phải bị `rejected`. Cần GPU, đánh dấu `@pytest.mark.gpu`.
+- **Splitter / textnorm:** bảng ca kiểm tra (số thập phân, tên file, dấu phẩy câu đầu, markdown, `node_modules`).
+- **Speaker + `fake` engine:** đúng thứ tự câu; `max_inflight` được tôn trọng; `cancel` ngừng gửi audio trong ≤20 ms và trả `spoken_text` đúng theo ack.
+- **Engine thật:** chạy tay `pytest -m live_api`, mỗi engine đúng 1 câu ngắn (~5–20đ).
+
+## 9. Điểm cần la-lead / module khác chốt
+1. **T2.3 (la-frontend):** đã đối chiếu với websocket.md và theo bản đó. Còn một điểm cần chốt: `assistant_done.timing.speech_end_ms` phải là lúc người dùng **thật sự** nói xong (`vad_end − end_silence_ms`), không phải lúc VAD báo. Nếu lấy lúc VAD báo thì độ trễ đo được thấp hơn thật khoảng 0,7 s.
+2. **T2.2 (la-brain):**
+   - Brain nhận `user.utterance`, đẩy chữ vào `SpeechStream.feed()`.
+   - Khi có `user.speech_start` lúc đang chạy thì hủy request LLM.
+   - Khi bị cắt lời, chỉ lưu `spoken_text` vào lịch sử.
+   - Brain cho dùng chung hàm đọc key và loader `config.toml`.
+3. **Chủ dự án:** chọn engine và giọng (`[voice.tts]`). Kết quả đo tiếng vọng sẽ quyết định giá trị mặc định của `half_duplex`.

@@ -1,0 +1,664 @@
+[
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gpt-4o-mini-tts__coral__s0.mp3",
+  "ttfb_s": 1.59,
+  "total_s": 1.83,
+  "audio_s": 3.31,
+  "usage": null,
+  "est_usd": 0.000994,
+  "est_vnd": 3.2
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "nova",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gpt-4o-mini-tts__nova__s0.mp3",
+  "ttfb_s": 1.73,
+  "total_s": 1.84,
+  "audio_s": 3.72,
+  "usage": null,
+  "est_usd": 0.001116,
+  "est_vnd": 3.6
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "sage",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gpt-4o-mini-tts__sage__s0.mp3",
+  "ttfb_s": 1.27,
+  "total_s": 1.4,
+  "audio_s": 3.41,
+  "usage": null,
+  "est_usd": 0.001022,
+  "est_vnd": 3.3
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "ash",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gpt-4o-mini-tts__ash__s0.mp3",
+  "ttfb_s": 1.43,
+  "total_s": 1.6,
+  "audio_s": 4.37,
+  "usage": null,
+  "est_usd": 0.00131,
+  "est_vnd": 4.3
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "tts-1__nova__s0.mp3",
+  "ttfb_s": 2.93,
+  "total_s": 3.03,
+  "audio_s": 2.74,
+  "usage": null,
+  "est_usd": 0.000882,
+  "est_vnd": 2.9
+ },
+ {
+  "model": "tts-1",
+  "voice": "alloy",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "tts-1__alloy__s0.mp3",
+  "ttfb_s": 2.4,
+  "total_s": 2.44,
+  "audio_s": 3.07,
+  "usage": null,
+  "est_usd": 0.000882,
+  "est_vnd": 2.9
+ },
+ {
+  "model": "tts-1",
+  "voice": "onyx",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "tts-1__onyx__s0.mp3",
+  "ttfb_s": 2.42,
+  "total_s": 2.48,
+  "audio_s": 3.17,
+  "usage": null,
+  "est_usd": 0.000882,
+  "est_vnd": 2.9
+ },
+ {
+  "model": "tts-1-hd",
+  "voice": "nova",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "tts-1-hd__nova__s0.mp3",
+  "ttfb_s": 3.1,
+  "total_s": 3.15,
+  "audio_s": 3.14,
+  "usage": null,
+  "est_usd": 0.001764,
+  "est_vnd": 5.7
+ },
+ {
+  "model": "tts-1-hd",
+  "voice": "shimmer",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "tts-1-hd__shimmer__s0.mp3",
+  "ttfb_s": 2.73,
+  "total_s": 2.79,
+  "audio_s": 3.12,
+  "usage": null,
+  "est_usd": 0.001764,
+  "est_vnd": 5.7
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s0.mp3",
+  "ttfb_s": 1.6,
+  "total_s": 2.94,
+  "audio_s": 4.42,
+  "usage": {
+   "promptTokenCount": 11,
+   "candidatesTokenCount": 108,
+   "totalTokenCount": 119,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 11
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 108
+    }
+   ]
+  },
+  "est_usd": 0.005703,
+  "est_vnd": 18.5
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Aoede",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-2.5-flash-preview-tts__Aoede__s0.mp3",
+  "ttfb_s": 2.13,
+  "total_s": 3.44,
+  "audio_s": 4.18,
+  "usage": {
+   "promptTokenCount": 11,
+   "candidatesTokenCount": 102,
+   "totalTokenCount": 113,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 11
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 102
+    }
+   ]
+  },
+  "est_usd": 0.005388,
+  "est_vnd": 17.5
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Puck",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-2.5-flash-preview-tts__Puck__s0.mp3",
+  "ttfb_s": 1.6,
+  "total_s": 2.7,
+  "audio_s": 4.08,
+  "usage": {
+   "promptTokenCount": 11,
+   "candidatesTokenCount": 100,
+   "totalTokenCount": 111,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 11
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 100
+    }
+   ]
+  },
+  "est_usd": 0.005283,
+  "est_vnd": 17.2
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-2.5-flash-preview-tts__Charon__s0.mp3",
+  "ttfb_s": 1.83,
+  "total_s": 3.24,
+  "audio_s": 4.3,
+  "usage": {
+   "promptTokenCount": 11,
+   "candidatesTokenCount": 105,
+   "totalTokenCount": 116,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 11
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 105
+    }
+   ]
+  },
+  "est_usd": 0.005546,
+  "est_vnd": 18.0
+ },
+ {
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Kore",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-3.1-flash-tts-preview__Kore__s0.mp3",
+  "ttfb_s": 1.59,
+  "total_s": 4.58,
+  "audio_s": 5.14,
+  "usage": {
+   "promptTokenCount": 213,
+   "candidatesTokenCount": 127,
+   "totalTokenCount": 340,
+   "promptTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 201
+    },
+    {
+     "modality": "TEXT",
+     "tokenCount": 12
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 127
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "est_usd": 0.010483,
+  "est_vnd": 34.1
+ },
+ {
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Puck",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-3.1-flash-tts-preview__Puck__s0.mp3",
+  "ttfb_s": 1.53,
+  "total_s": 3.22,
+  "audio_s": 4.01,
+  "usage": {
+   "promptTokenCount": 271,
+   "candidatesTokenCount": 99,
+   "totalTokenCount": 370,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 12
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 259
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 99
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "est_usd": 0.008644,
+  "est_vnd": 28.1
+ },
+ {
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Leda",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-3.1-flash-tts-preview__Leda__s0.mp3",
+  "ttfb_s": 1.53,
+  "total_s": 3.43,
+  "audio_s": 4.85,
+  "usage": {
+   "promptTokenCount": 213,
+   "candidatesTokenCount": 120,
+   "totalTokenCount": 333,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 12
+    },
+    {
+     "modality": "AUDIO",
+     "tokenCount": 201
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 120
+    }
+   ],
+   "serviceTier": "priority"
+  },
+  "est_usd": 0.009959,
+  "est_vnd": 32.4
+ },
+ {
+  "model": "gemini-2.5-pro-preview-tts",
+  "voice": "Kore",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "gemini-2.5-pro-preview-tts__Kore__s0.mp3",
+  "ttfb_s": 2.36,
+  "total_s": 5.06,
+  "audio_s": 4.92,
+  "usage": {
+   "promptTokenCount": 11,
+   "candidatesTokenCount": 121,
+   "totalTokenCount": 132,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 11
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 121
+    }
+   ]
+  },
+  "est_usd": 0.011864,
+  "est_vnd": 38.6
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s1",
+  "text": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé.",
+  "file": "gpt-4o-mini-tts__coral__s1.mp3",
+  "ttfb_s": 1.93,
+  "total_s": 2.15,
+  "audio_s": 5.66,
+  "usage": null,
+  "est_usd": 0.001699,
+  "est_vnd": 5.5
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s2",
+  "text": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit.",
+  "file": "gpt-4o-mini-tts__coral__s2.mp3",
+  "ttfb_s": 2.07,
+  "total_s": 2.3,
+  "audio_s": 5.11,
+  "usage": null,
+  "est_usd": 0.001534,
+  "est_vnd": 5.0
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s3",
+  "text": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+  "file": "gpt-4o-mini-tts__coral__s3.mp3",
+  "ttfb_s": 1.59,
+  "total_s": 1.81,
+  "audio_s": 5.57,
+  "usage": null,
+  "est_usd": 0.00167,
+  "est_vnd": 5.4
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s4",
+  "text": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao.",
+  "file": "gpt-4o-mini-tts__coral__s4.mp3",
+  "ttfb_s": 1.67,
+  "total_s": 1.89,
+  "audio_s": 5.62,
+  "usage": null,
+  "est_usd": 0.001685,
+  "est_vnd": 5.5
+ },
+ {
+  "model": "gpt-4o-mini-tts",
+  "voice": "coral",
+  "sid": "s5",
+  "text": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được.",
+  "file": "gpt-4o-mini-tts__coral__s5.mp3",
+  "ttfb_s": 1.39,
+  "total_s": 1.4,
+  "audio_s": 5.35,
+  "usage": null,
+  "est_usd": 0.001606,
+  "est_vnd": 5.2
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s1",
+  "text": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé.",
+  "file": "tts-1__nova__s1.mp3",
+  "ttfb_s": 3.0,
+  "total_s": 3.06,
+  "audio_s": 5.74,
+  "usage": null,
+  "est_usd": 0.00171,
+  "est_vnd": 5.6
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s2",
+  "text": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit.",
+  "file": "tts-1__nova__s2.mp3",
+  "ttfb_s": 3.27,
+  "total_s": 3.52,
+  "audio_s": 5.98,
+  "usage": null,
+  "est_usd": 0.001566,
+  "est_vnd": 5.1
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s3",
+  "text": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+  "file": "tts-1__nova__s3.mp3",
+  "ttfb_s": 2.71,
+  "total_s": 2.97,
+  "audio_s": 4.56,
+  "usage": null,
+  "est_usd": 0.001368,
+  "est_vnd": 4.4
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s4",
+  "text": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao.",
+  "file": "tts-1__nova__s4.mp3",
+  "ttfb_s": 2.75,
+  "total_s": 2.85,
+  "audio_s": 5.5,
+  "usage": null,
+  "est_usd": 0.001566,
+  "est_vnd": 5.1
+ },
+ {
+  "model": "tts-1",
+  "voice": "nova",
+  "sid": "s5",
+  "text": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được.",
+  "file": "tts-1__nova__s5.mp3",
+  "ttfb_s": 2.72,
+  "total_s": 2.77,
+  "audio_s": 4.51,
+  "usage": null,
+  "est_usd": 0.00135,
+  "est_vnd": 4.4
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s1",
+  "text": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s1.mp3",
+  "ttfb_s": 1.91,
+  "total_s": 4.23,
+  "audio_s": 7.42,
+  "usage": {
+   "promptTokenCount": 24,
+   "candidatesTokenCount": 183,
+   "totalTokenCount": 207,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 24
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 183
+    }
+   ]
+  },
+  "est_usd": 0.00968,
+  "est_vnd": 31.5
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s2",
+  "text": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s2.mp3",
+  "ttfb_s": 1.52,
+  "total_s": 3.31,
+  "audio_s": 6.84,
+  "usage": {
+   "promptTokenCount": 23,
+   "candidatesTokenCount": 169,
+   "totalTokenCount": 192,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 23
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 169
+    }
+   ]
+  },
+  "est_usd": 0.008941,
+  "est_vnd": 29.1
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s3",
+  "text": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s3.mp3",
+  "ttfb_s": 1.7,
+  "total_s": 3.37,
+  "audio_s": 5.62,
+  "usage": {
+   "promptTokenCount": 16,
+   "candidatesTokenCount": 138,
+   "totalTokenCount": 154,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 16
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 138
+    }
+   ]
+  },
+  "est_usd": 0.007293,
+  "est_vnd": 23.7
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s4",
+  "text": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s4.mp3",
+  "ttfb_s": 1.69,
+  "total_s": 4.29,
+  "audio_s": 6.1,
+  "usage": {
+   "promptTokenCount": 19,
+   "candidatesTokenCount": 150,
+   "totalTokenCount": 169,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 19
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 150
+    }
+   ]
+  },
+  "est_usd": 0.007932,
+  "est_vnd": 25.8
+ },
+ {
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Kore",
+  "sid": "s5",
+  "text": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được.",
+  "file": "gemini-2.5-flash-preview-tts__Kore__s5.mp3",
+  "ttfb_s": 1.82,
+  "total_s": 3.37,
+  "audio_s": 5.74,
+  "usage": {
+   "promptTokenCount": 19,
+   "candidatesTokenCount": 141,
+   "totalTokenCount": 160,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 19
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 141
+    }
+   ]
+  },
+  "est_usd": 0.007459,
+  "est_vnd": 24.2
+ },
+ {
+  "model": "speech-2.8-turbo",
+  "voice": "Vietnamese_kindhearted_girl",
+  "sid": "s0",
+  "text": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+  "file": "speech-2.8-turbo__Vietnamese_kindhearted_girl__s0.mp3",
+  "ttfb_s": 3.89,
+  "total_s": 4.11,
+  "audio_s": 3.92,
+  "usage": null,
+  "est_usd": 0.02352,
+  "est_vnd": 76.4
+ }
+]
