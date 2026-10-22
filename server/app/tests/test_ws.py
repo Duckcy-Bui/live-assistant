@@ -98,7 +98,7 @@ def test_luot_noi_day_du_co_frame_request(server):
             turn = partial["turn"]
             final = await p.until_type("user_text", turn=turn, final=True)
             assert final["text"]
-            assert any(isinstance(m, dict) and m.get("type") == "state" and m["state"] == "thinking" for m in p.got)
+            await p.until_type("state", state="thinking")
             await p.until_type("assistant_text", turn=turn)
             start = await p.until_type("tts_start", turn=turn, seg=0)
             assert start["rate"] == 24000 and start["format"] == "s16le"
@@ -549,16 +549,16 @@ def test_turn_pending_resumed_va_turn_commit():
             await p.hello()
             await p.audio(400, True)
             await p.audio(500, False)                       # ngừng 500 ms: bắt đầu đếm ngược
-            w = await p.until_type("turn_pending", state="waiting")
+            w = await p.until(lambda m: isinstance(m, dict) and m.get("type") == "turn_pending" and m["remaining_ms"])
             turn = w["turn"]
-            assert w["end_of_turn_silence_ms"] == 5000
-            assert w["commit_at_ms"] - w["silence_start_ms"] == 5000
-            await p.audio(300, True)                        # nói tiếp: huỷ đếm ngược, vẫn cùng lượt
-            assert (await p.until_type("turn_pending", state="resumed"))["turn"] == turn
+            assert 4400 <= w["remaining_ms"] <= 4600 and w["deadline_ms"] > P.now_ms()
+            await p.audio(300, True)                        # nói tiếp: ẩn đếm ngược, vẫn cùng lượt
+            r = await p.until(lambda m: isinstance(m, dict) and m.get("type") == "turn_pending" and m["remaining_ms"] is None)
+            assert r["turn"] == turn
             await p.audio(500, False)
-            await p.until_type("turn_pending", state="waiting", turn=turn)
+            await p.until(lambda m: isinstance(m, dict) and m.get("type") == "turn_pending" and m["remaining_ms"])
             t0 = time.monotonic()
-            await p.send({"type": "turn_commit", "by": "enter", "t_ms": P.now_ms()})
+            await p.send({"type": "turn_commit", "by": "key", "t_ms": P.now_ms()})
             final = await p.until_type("user_text", final=True, turn=turn)
             assert final["text"] and time.monotonic() - t0 < 0.5   # không phải chờ hết 5 s
             done = await p.until_type("assistant_done", turn=turn, timeout=10)
@@ -573,7 +573,7 @@ def test_turn_commit_khi_khong_cho_bi_bo_qua(server):
     async def t():
         async with page(port) as p:
             await p.hello()
-            await p.send({"type": "turn_commit", "by": "space"})
+            await p.send({"type": "turn_commit", "by": "key"})
             await p.send({"type": "ping", "t_ms": 1})
             await p.until_type("pong")
             assert "user_text" not in p.types() and "notice" not in p.types()

@@ -1,6 +1,6 @@
 """Chọn voice/brain thật hay giả cho tầng /ws (docs/contracts/websocket.md mục 11).
 
-- voice "real": dùng server/voice/bridge.py:make_voice nếu la-voice đã có, nếu chưa thì tạo VoiceSession trực tiếp.
+- voice "real": server/voice/bridge.py:make_voice_factory(VoiceConfig) của la-voice.
 - brain "real": cần server/brain/app_adapter.py:make_brain(ctx, voice) của la-brain (T4.1).
 Không đọc key ở đây; module voice/brain tự đọc key theo quy định chung.
 """
@@ -32,14 +32,9 @@ def voice_factory(kind: str, *, speed: float = 1.0, end_of_turn_ms: int = 5000,
     if tts_engine:
         # Ghi đè engine và bỏ chuỗi dự phòng: vd "fake" để chạy cả vòng không tốn tiền TTS.
         cfg.tts = dataclasses.replace(cfg.tts, engine=tts_engine, fallback=None)
-    if hasattr(cfg.vad, "end_of_turn_silence_ms"):
-        cfg.vad.end_of_turn_silence_ms = end_of_turn_ms
-    try:
-        from server.voice.bridge import make_voice
-    except ImportError:
-        from server.voice.session import VoiceSession
-        return lambda hooks: VoiceSession(cfg, hooks.emit, hooks.send_audio, hooks.send_control)
-    return lambda hooks: make_voice(hooks, cfg)
+    cfg.end_of_turn_silence_ms = end_of_turn_ms
+    from server.voice.bridge import make_voice_factory
+    return make_voice_factory(cfg)   # nạp Whisper và Silero một lần ngay lúc này
 
 
 def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3) -> BrainFactory:

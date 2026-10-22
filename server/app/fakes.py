@@ -191,6 +191,7 @@ class FakeVoice:
         self._last_loud_ms = 0.0
         self._start_ms = 0.0
         self._utt_id = getattr(self, "_utt_id", 0)
+        self._turn = getattr(self, "_turn", 0)
 
     async def set_state(self, state: str, turn: int | None = None) -> None:
         self.state = state
@@ -213,7 +214,9 @@ class FakeVoice:
         self._utt_ms += dur
         if loud:
             if self._early_sent:
-                await self.hooks.emit({"type": "user.speech_resume", "utt_id": self._utt_id})
+                await self.hooks.send_control({"type": "turn_pending", "turn": self._turn, "remaining_ms": None,
+                                               "deadline_ms": None})
+                await self.hooks.emit({"type": "user.speech_resume", "utt_id": self._utt_id, "turn": self._turn})
             self._quiet_ms = 0
             self._early_sent = False
             self._last_loud_ms = t_ms + dur
@@ -221,12 +224,13 @@ class FakeVoice:
         self._quiet_ms += dur
         if self._quiet_ms >= cfg.early_stt_ms and not self._early_sent:
             self._early_sent = True
-            await self.hooks.emit({"type": "user.transcript_preview", "utt_id": self._utt_id, "revision": 1,
-                                   "text": self._text()})
-            await self.hooks.emit({"type": "user.turn_pending", "utt_id": self._utt_id,
-                                   "silence_start_ms": self._last_loud_ms,
-                                   "commit_at_ms": self._last_loud_ms + cfg.end_silence_ms,
-                                   "end_of_turn_silence_ms": cfg.end_silence_ms})
+            # Giống server/voice/bridge.py: voice tự gửi user_text tạm và turn_pending xuống trang.
+            remaining = cfg.end_silence_ms - self._quiet_ms
+            await self.hooks.send_control({"type": "user_text", "turn": self._turn, "text": self._text(), "final": False})
+            await self.hooks.send_control({"type": "turn_pending", "turn": self._turn, "remaining_ms": remaining,
+                                           "deadline_ms": t_ms + dur + remaining})
+            await self.hooks.emit({"type": "user.transcript_preview", "utt_id": self._utt_id, "turn": self._turn,
+                                   "revision": 1, "text": self._text()})
         if self._quiet_ms >= cfg.end_silence_ms:
             await self._speech_end(t_ms + dur)
 
@@ -260,7 +264,7 @@ class FakeVoice:
     def _text(self) -> str:
         return f"câu thử số {self._utt_id}"
 
-    # Như VoiceSession thật: sự kiện mang utt_id, không mang turn; tầng /ws cấp turn và tạo user_text.
+    # Như server/voice/bridge.py: lấy turn bằng hooks.next_turn() lúc bắt đầu nói, tự gửi user_text/turn_pending.
     async def _speech_start(self, t_ms: float) -> None:
         self._talking = True
         self._utt_ms = self._loud_ms
@@ -268,22 +272,26 @@ class FakeVoice:
         self._start_ms = t_ms - self._loud_ms
         self._last_loud_ms = t_ms
         self._utt_id += 1
+        self._turn = self.hooks.next_turn()
         if self.current is not None:  # nói chen: voice tự dừng phần đang nói (voice.md mục 5)
             await self.current.cancel("barge_in")
-        await self.set_state("user_speaking")
-        await self.hooks.emit({"type": "user.speech_start", "utt_id": self._utt_id, "speech_start_ms": self._start_ms})
+        await self.set_state("user_speaking", self._turn)
+        await self.hooks.emit({"type": "user.speech_start", "utt_id": self._utt_id, "turn": self._turn,
+                               "speech_start_ms": self._start_ms})
 
     async def _speech_end(self, turn_final_ms: float) -> None:
-        utt, audio_ms = self._utt_id, self._utt_ms - self._quiet_ms
+        utt, turn, audio_ms = self._utt_id, self._turn, self._utt_ms - self._quiet_ms
         speech_end_ms = self._last_loud_ms  # L-01: khung có giọng cuối
         text = self._text()
         self._reset_vad()
         if audio_ms < self.cfg.min_utterance_ms:
-            await self.hooks.emit({"type": "user.utterance_rejected", "utt_id": utt, "reason": "too_short"})
-            await self.set_state("idle")
+            await self.hooks.send_control({"type": "user_text", "turn": turn, "text": "", "final": True, "dropped": True})
+            await self.hooks.emit({"type": "user.utterance_rejected", "utt_id": utt, "turn": turn, "reason": "too_short"})
+            await self.set_state("idle", turn)
             return
-        await self.set_state("thinking")
-        await self.hooks.emit({"type": "user.utterance", "utt_id": utt, "text": text, "audio_ms": audio_ms,
+        await self.hooks.send_control({"type": "user_text", "turn": turn, "text": text, "final": True})
+        await self.set_state("thinking", turn)
+        await self.hooks.emit({"type": "user.utterance", "utt_id": utt, "turn": turn, "text": text, "audio_ms": audio_ms,
                                "stt_ms": 0, "speech_end_ms": speech_end_ms, "turn_final_ms": turn_final_ms,
                                "stt_done_ms": now_ms()})
 
