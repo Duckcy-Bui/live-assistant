@@ -226,6 +226,16 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
         errors=[m for m in self.ctx.messages if m.get('type')=='memory_result' and not m['ok']]
         self.assertEqual(errors[-1]['code'],'io');self.assertFalse(self.provider.calls)
 
+    async def test_ambiguous_previous_work_asks_without_guessing_and_disabled_voice_is_visible(self):
+        save(self.store,value={**VALUE,'pending':['Việc A chưa xong','Việc B chưa xong']})
+        reply=await self.request('recall')
+        self.assertIn('Bạn muốn tiếp tục việc nào',reply['text'])
+        self.assertFalse(self.provider.calls)
+        self.brain.policy.memory=False
+        await self.brain.memory.voice_command({'turn':9},'memory_recall')
+        self.assertTrue(any(m.get('type')=='notice' and m.get('code')=='memory_disabled' for m in self.ctx.messages))
+        self.assertFalse(self.voice.streams)
+
 
 class MemoryBridgeTests(unittest.IsolatedAsyncioTestCase):
     """AppSession + VoiceBridge + SpeechStream thật, ACK giả; không tải model."""

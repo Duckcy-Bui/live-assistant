@@ -13,6 +13,7 @@ from server.brain.engine import BrainEngine, Policy
 from server.brain.ledger import BudgetLedger
 from server.brain.providers import ProviderError
 from server.brain.test_runtime import MODEL, RATES
+from server.brain.testing_timers import ManualTimers
 
 
 def start(**usage): return {'type':'message_start','message':{'usage':usage}}
@@ -89,7 +90,11 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         next_turn=ControlledSSE([start(input_tokens=10),text('next'),{'type':'message_delta','usage':{'output_tokens':1}}])
         next_turn.release.set()
         engine=self.engine([loser,winner,next_turn],policy=replace(self.policy,hedge_enabled=True,light_hedge_after_s=.02))
-        result=await engine.generate('fixture',on_text=self.output_text)
+        engine.timers=ManualTimers()
+        task=await self.begin(engine,loser)
+        while not any(at==.02 for at,_ in engine.timers.waiters): await asyncio.sleep(0)
+        engine.timers.advance(.021)
+        result=await asyncio.wait_for(task,2)
         self.assertTrue(result.hedged); self.assertFalse(loser.closed)
         self.assertEqual(self.output,['win'])
         await engine.generate('next',on_text=self.output_text)
@@ -113,8 +118,11 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         for policy, error in [(replace(self.policy,attempt_first_text_timeout_s=.02),'first_text_timeout'),
                               (replace(self.policy,total_turn_timeout_s=.02),'total_turn_timeout')]:
             body=ControlledSSE([start(input_tokens=100)],[{'type':'message_delta','usage':{'output_tokens':2}}])
-            engine=self.engine([body],policy=policy); task=await self.begin(engine,body)
-            with self.assertRaisesRegex(ProviderError,error): await task
+            engine=self.engine([body],policy=policy);engine.timers=ManualTimers()
+            task=await self.begin(engine,body)
+            while not any(at==.02 for at,_ in engine.timers.waiters): await asyncio.sleep(0)
+            engine.timers.advance(.021)
+            with self.assertRaisesRegex(ProviderError,error): await asyncio.wait_for(task,2)
             self.assertFalse(body.closed)
             body.release.set(); await engine.wait_drained()
             self.assertEqual(self.ends()[-1]['usage']['output_tokens'],2)

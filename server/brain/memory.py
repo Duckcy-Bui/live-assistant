@@ -148,6 +148,8 @@ class MemoryController:
             'conflict':'Ghi chú đã thay đổi; hãy mở lại trước khi xác nhận.',
             'no_source':'Chưa có đủ nội dung đã chốt để tóm tắt; bạn có thể ghi chú thủ công.'}
         message=messages.get(mapped,'Chưa xóa xong.' if msg['op']=='delete' else 'Chưa thực hiện được thao tác ghi nhớ.')
+        if msg.get('_turn') is not None:
+            await self.brain.ctx.send({'type':'notice','level':'info','code':'memory_'+mapped,'message':message})
         return await self._result(msg,False,code=mapped,message=message)
 
     async def on_client(self,msg,*,internal=False):
@@ -258,6 +260,10 @@ class MemoryController:
             return ' '.join(sentence.split()[:words]).rstrip('.!?…;,:')+'.' if sentence else ''
         if date:
             first='Theo ghi chú ngày '+datetime.fromtimestamp(date,tz=timezone.utc).strftime('%d/%m/%Y')+'.'
+            if len(value['pending']) > 1:
+                return first+' Có nhiều việc đang dở. Bạn muốn tiếp tục việc nào trong ghi chú?'
+            if value['uncertain']:
+                first=first[:-1]+', còn điểm chưa chắc.'
             rest=[one(value['pending'][0]) if value['pending'] else 'Chưa rõ việc đang dở.',one(value['next_step'])]
         else:
             first=one('Bước tiếp theo: '+value['next_step'],12) if value['next_step'] else 'Chưa rõ bước tiếp theo.'
