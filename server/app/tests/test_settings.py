@@ -148,3 +148,31 @@ def test_file_khong_an_toan_hoac_sai_thi_bo_qua(tmp_path):
     s.load()
     assert s.values == {"voice_commands": True} and s.load_error is None
     asyncio.run(asyncio.sleep(0))
+
+
+def test_brain_that_apply_settings(tmp_path):
+    """T5.24 với BrainSession thật (provider giả, ledger tạm): có hook apply_settings thì 'now' và policy riêng phiên."""
+    from server.brain.session import BrainSession
+
+    from .test_brain_that import brain_that
+    co_hook = hasattr(BrainSession, "apply_settings")
+
+    async def t(port, app):
+        async with page(port) as p:
+            await p.hello()
+            r = await dat(p, "d1", 0, voice_commands=True)
+            assert r["ok"] is True
+            assert r["settings"]["applied"]["voice_commands"] == ("now" if co_hook else "pending")
+            if co_hook:
+                # brain áp từ lượt mới (giữ lượt đang nói/soạn): gửi một lượt rồi mới kiểm
+                s = next(iter(app.state.hub.sessions.values()))
+                assert s.brain.policy.voice_commands is False
+                await p.send({"type": "text_in", "text": "xin chào"})
+                for _ in range(50):
+                    if s.brain.policy.voice_commands:
+                        break
+                    await asyncio.sleep(0.05)
+                assert s.brain.policy.voice_commands is True
+                assert app.state.hub.brain_factory.config.session_policy.voice_commands is False   # không sửa policy chung
+    with run_server(speed=5.0, brain_factory=brain_that(tmp_path), settings_path=tmp_path / "s.json") as (port, app):
+        run(t(port, app))

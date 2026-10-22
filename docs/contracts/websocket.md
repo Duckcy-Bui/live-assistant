@@ -630,7 +630,7 @@ Mặc định là `config/config.toml`. Trang đổi qua chính `/ws` (đã ki�
 |---|---|---|---|
 | `tts_voice` | id trong `voices`, hoặc `null` (giọng mặc định của voice; L-37: "Ngọc Huyền") | voice | Ngay, qua hook `voice.apply_settings` (mục 11.1) |
 | `inhibit` | `"suspend"` (b) \| `"idle+suspend"` (a) \| `false` | `[app].inhibit` | Ngay: bỏ chặn cũ, chặn lại theo chế độ mới, gửi `keep_awake` (4.16) |
-| `voice_commands` | `true` \| `false` | `[brain.policy].voice_commands` | Ngay, qua hook `brain.apply_settings` (mục 11.2) |
+| `voice_commands` | `true` \| `false` | `[brain.policy].voice_commands` | Qua hook `brain.apply_settings` (mục 11.2, la-brain `8ce5445`): `applied="now"` nghĩa là brain đã nhận; có hiệu lực **từ lượt mới**, lượt đang nói/soạn giữ nguyên |
 
 Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ duyệt" khi `welcome.observe.available` / `welcome.memory.available` là `false`.
 
