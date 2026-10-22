@@ -22,3 +22,4 @@
 - 2026-10-22 21:00:10 +0700 — bắt đầu T5.4 (bin/la-ctl + endpoint điều khiển có token, phím tắt GNOME)
 - 2026-10-22 21:07:37 +0700 — T5.4 xong phần mình: d225bdc. FakeVoice.finish_control cho la-brain T5.1: 63927e0. pytest 60/60, smoke Firefox 46/46, unit 19/19, prototype 10/10. Không tạo token thật trong test; không gán phím GNOME.
 - 2026-10-22 21:14:00 +0700 — bắt đầu chốt contract quan sát (T5.6) với la-brain
+- 2026-10-22 21:15:00 +0700 — T5.6: nháp contract quan sát ở websocket.md 4.14 (commit d794a40), chờ la-brain xác nhận rồi mới code server/app + web.
