@@ -1,0 +1,47 @@
+"""Giao diện TTS dạng plug-in. Mọi engine trả PCM s16le mono 24 kHz theo từng chunk.
+
+Trước khi thiết kế được duyệt, API có thể đổi.
+"""
+from __future__ import annotations
+
+import os
+from collections.abc import AsyncIterator, Callable
+from typing import Protocol, runtime_checkable
+
+SAMPLE_RATE = 24000
+VND_PER_USD = 3250  # tỷ giá credit của ShopAIKey: 3.250đ = $1 credit
+KEY_PATH = '~/.config/shopaikey/key'
+
+
+class TtsError(Exception):
+    """Lỗi TTS. Không bao giờ chứa key. retryable=True: nên thử engine dự phòng."""
+
+    def __init__(self, message: str, *, status: int | None = None, retryable: bool = True):
+        super().__init__(message)
+        self.status = status
+        self.retryable = retryable
+
+
+@runtime_checkable
+class TtsEngine(Protocol):
+    name: str
+    sample_rate: int
+
+    def synth(self, text: str, meta: dict | None = None) -> AsyncIterator[bytes]:
+        """PCM s16le mono `sample_rate` Hz, ra theo chunk (độ dài chẵn). Hủy được bằng cách hủy task đang lặp.
+
+        meta: dict do bên gọi truyền vào; engine ghi 'engine', 'model', 'usage' (nếu có) để tính chi phí.
+        """
+        ...
+
+    def cost_vnd(self, text: str, audio_ms: int, usage: dict | None = None) -> float:
+        ...
+
+
+KeyProvider = Callable[[], str]
+
+
+def read_shop_key() -> str:
+    """Đọc key ShopAIKey. Tạm thời đặt ở đây; sẽ thay bằng hàm đọc key dùng chung của brain/config."""
+    with open(os.path.expanduser(KEY_PATH)) as f:
+        return f.read().strip()

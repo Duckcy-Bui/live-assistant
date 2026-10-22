@@ -1,0 +1,15 @@
+version = 1
+workspace_label = "live-assistant"
+project_root = "/home/duckcy/work/live-assistant"
+sessions_file = "sessions.json"
+ready_timeout_s = 90
+lock_wait_s = 60
+watchdog_timer = "la-watchdog.timer"
+herdr_wait_s = 1200
+herdr_poll_s = 5
+herdr_restore_grace_s = 20
+herdr_stable_samples = 2
+agents = ["la-po", "la-voice", "la-brain", "la-frontend", "la-qa", "la-lead", "la-verify"]
+
+# Chỉ áp dụng sau review của lead; la-verify luôn disabled trong phiên GĐ0.
+# Model/effort/cwd/launch_args/session_id nằm trong sessions.json (một nguồn).

@@ -1,0 +1,693 @@
+{
+ "model": "large-v3-turbo",
+ "compute": "int8_float16",
+ "beam": 1,
+ "load_s": 2.6,
+ "vram_after_load_mib": 1082,
+ "vram_peak_mib": 1164,
+ "plain": {
+  "n": 33,
+  "stt_s_mean": 0.443,
+  "stt_s_max": 1.299,
+  "wer_mean": 0.16,
+  "files_wer_le_0.1": 19
+ },
+ "prompt": {
+  "n": 33,
+  "stt_s_mean": 0.474,
+  "stt_s_max": 1.774,
+  "wer_mean": 0.185,
+  "files_wer_le_0.1": 23
+ },
+ "wer_prompt_by_tts_model": {
+  "gpt-4o-mini-tts": 0.176,
+  "tts-1": 0.473,
+  "tts-1-hd": 0.0,
+  "gemini-2.5-flash-preview-tts": 0.006,
+  "gemini-3.1-flash-tts-preview": 0.1,
+  "gemini-2.5-pro-preview-tts": 0.0,
+  "speech-2.8-turbo": 0.4
+ },
+ "rows": [
+  {
+   "file": "gpt-4o-mini-tts__coral__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.31,
+   "stt_s": 0.405,
+   "rtf": 0.122,
+   "wer": 0.3,
+   "hyp": "Bạn mở Fireitme rồi chạy lại NPM install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.31,
+   "stt_s": 0.39,
+   "rtf": 0.118,
+   "wer": 0.3,
+   "hyp": "Bạn mở Fireatme rồi chạy lại npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__nova__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.72,
+   "stt_s": 0.423,
+   "rtf": 0.114,
+   "wer": 0.2,
+   "hyp": "Mãn mở file Readme rồi chạy lại NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__nova__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.72,
+   "stt_s": 0.397,
+   "rtf": 0.107,
+   "wer": 0.2,
+   "hyp": "Mãn mở file README rồi chạy lại npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__sage__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.41,
+   "stt_s": 0.394,
+   "rtf": 0.116,
+   "wer": 0.4,
+   "hyp": "Bạn mở FireReadMe rồi chạy lạnh NPM install nhá.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__sage__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.41,
+   "stt_s": 1.544,
+   "rtf": 0.453,
+   "wer": 0.5,
+   "hyp": "Bạn mở FireReadMe dưới chạy lang npm install nha.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__ash__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.37,
+   "stt_s": 0.389,
+   "rtf": 0.089,
+   "wer": 0.1,
+   "hyp": "Bạn mở file README rồi chạy like NPM install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__ash__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.37,
+   "stt_s": 0.402,
+   "rtf": 0.092,
+   "wer": 0.1,
+   "hyp": "Bạn mở file README, rồi chạy npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__nova__s0.mp3",
+   "mode": "plain",
+   "audio_s": 2.74,
+   "stt_s": 1.008,
+   "rtf": 0.368,
+   "wer": 0.8,
+   "hyp": "But more Ritme and NPM install. Yeah.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__nova__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 2.74,
+   "stt_s": 0.392,
+   "rtf": 0.143,
+   "wer": 0.8,
+   "hyp": "But more with main npm install. Yeah.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__alloy__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.07,
+   "stt_s": 0.395,
+   "rtf": 0.129,
+   "wer": 0.2,
+   "hyp": "Bạn mở file read mà rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__alloy__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.07,
+   "stt_s": 0.392,
+   "rtf": 0.128,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__onyx__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.17,
+   "stt_s": 0.392,
+   "rtf": 0.124,
+   "wer": 0.5,
+   "hyp": "Bạn mở phải Read Maze rồi chạy like NPM Install nha.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1__onyx__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.17,
+   "stt_s": 0.396,
+   "rtf": 0.125,
+   "wer": 0.3,
+   "hyp": "Bạn mở phải README rồi chạy npm install nha.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1-hd__nova__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.14,
+   "stt_s": 0.4,
+   "rtf": 0.128,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1-hd__nova__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.14,
+   "stt_s": 0.397,
+   "rtf": 0.126,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1-hd__shimmer__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.12,
+   "stt_s": 0.388,
+   "rtf": 0.124,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "tts-1-hd__shimmer__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.12,
+   "stt_s": 0.389,
+   "rtf": 0.125,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.42,
+   "stt_s": 0.388,
+   "rtf": 0.088,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.42,
+   "stt_s": 0.4,
+   "rtf": 0.091,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Aoede__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.18,
+   "stt_s": 0.403,
+   "rtf": 0.096,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Aoede__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.18,
+   "stt_s": 0.394,
+   "rtf": 0.094,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Puck__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.08,
+   "stt_s": 0.392,
+   "rtf": 0.096,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh NPM install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Puck__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.08,
+   "stt_s": 0.397,
+   "rtf": 0.097,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Charon__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.3,
+   "stt_s": 0.385,
+   "rtf": 0.09,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Charon__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.3,
+   "stt_s": 0.395,
+   "rtf": 0.092,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Kore__s0.mp3",
+   "mode": "plain",
+   "audio_s": 5.14,
+   "stt_s": 0.41,
+   "rtf": 0.08,
+   "wer": 0.3,
+   "hyp": "Bạn mở file ReadMe đập em đi rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Kore__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 5.14,
+   "stt_s": 0.398,
+   "rtf": 0.077,
+   "wer": 0.3,
+   "hyp": "Bạn mở file README đập em đi rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Puck__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.01,
+   "stt_s": 0.385,
+   "rtf": 0.096,
+   "wer": 0.1,
+   "hyp": "Bạn mở file Ritme rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Puck__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.01,
+   "stt_s": 0.399,
+   "rtf": 0.099,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Leda__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.85,
+   "stt_s": 0.386,
+   "rtf": 0.08,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-3.1-flash-tts-preview__Leda__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.85,
+   "stt_s": 0.39,
+   "rtf": 0.08,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-pro-preview-tts__Kore__s0.mp3",
+   "mode": "plain",
+   "audio_s": 4.92,
+   "stt_s": 0.386,
+   "rtf": 0.079,
+   "wer": 0.0,
+   "hyp": "Bạn mở file ReadMe rồi chạy lệnh NPM Install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gemini-2.5-pro-preview-tts__Kore__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 4.92,
+   "stt_s": 0.391,
+   "rtf": 0.079,
+   "wer": 0.0,
+   "hyp": "Bạn mở file README rồi chạy lệnh npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s1.mp3",
+   "mode": "plain",
+   "audio_s": 5.66,
+   "stt_s": 0.422,
+   "rtf": 0.075,
+   "wer": 0.0,
+   "hyp": "Lỗi này do biến môi trường Path chưa có thư mục Node Modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s1.mp3",
+   "mode": "prompt",
+   "audio_s": 5.66,
+   "stt_s": 0.42,
+   "rtf": 0.074,
+   "wer": 0.0,
+   "hyp": "Lỗi này do biến môi trường PATH chưa có thư mục node modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s2.mp3",
+   "mode": "plain",
+   "audio_s": 5.11,
+   "stt_s": 0.407,
+   "rtf": 0.08,
+   "wer": 0.278,
+   "hyp": "Mình thấy trên màn hình 5M VS Code, con chảo đang ở dòng 42 trong hàm Handle Submit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s2.mp3",
+   "mode": "prompt",
+   "audio_s": 5.11,
+   "stt_s": 0.406,
+   "rtf": 0.079,
+   "wer": 0.167,
+   "hyp": "Mình thấy trên màn hình 5M VS Code, con chảo đang ở dòng 42 trong hàm handleSubmit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s3.mp3",
+   "mode": "plain",
+   "audio_s": 5.57,
+   "stt_s": 0.39,
+   "rtf": 0.07,
+   "wer": 0.143,
+   "hyp": "Bạn có Meet rồi push lên Branch Feature. Sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s3.mp3",
+   "mode": "prompt",
+   "audio_s": 5.57,
+   "stt_s": 0.386,
+   "rtf": 0.069,
+   "wer": 0.071,
+   "hyp": "Bạn có commit rồi push lên branch feature. Sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s4.mp3",
+   "mode": "plain",
+   "audio_s": 5.62,
+   "stt_s": 0.388,
+   "rtf": 0.069,
+   "wer": 0.062,
+   "hyp": "Docker container bị crash vì thiếu RAM, thổ tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s4.mp3",
+   "mode": "prompt",
+   "audio_s": 5.62,
+   "stt_s": 0.39,
+   "rtf": 0.069,
+   "wer": 0.062,
+   "hyp": "Docker container bị crash vì thiếu RAM, thổ tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s5.mp3",
+   "mode": "plain",
+   "audio_s": 5.35,
+   "stt_s": 0.386,
+   "rtf": 0.072,
+   "wer": 0.25,
+   "hyp": "IP này trả về JSON, bạn pass response rồi lấy chiều data ra là được.",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s5.mp3",
+   "mode": "prompt",
+   "audio_s": 5.35,
+   "stt_s": 0.393,
+   "rtf": 0.073,
+   "wer": 0.188,
+   "hyp": "IP này trả về JSON, bạn parse response rồi lấy chiều data ra là được.",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "tts-1__nova__s1.mp3",
+   "mode": "plain",
+   "audio_s": 5.74,
+   "stt_s": 0.416,
+   "rtf": 0.072,
+   "wer": 0.05,
+   "hyp": "Lỗi này do biến môi trường PAD chưa có thư mục Node Modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "tts-1__nova__s1.mp3",
+   "mode": "prompt",
+   "audio_s": 5.74,
+   "stt_s": 0.415,
+   "rtf": 0.072,
+   "wer": 0.0,
+   "hyp": "Lỗi này do biến môi trường PATH chưa có thư mục node modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "tts-1__nova__s2.mp3",
+   "mode": "plain",
+   "audio_s": 5.98,
+   "stt_s": 0.41,
+   "rtf": 0.069,
+   "wer": 0.167,
+   "hyp": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 4i2 trong hàm Handle Submit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "tts-1__nova__s2.mp3",
+   "mode": "prompt",
+   "audio_s": 5.98,
+   "stt_s": 0.413,
+   "rtf": 0.069,
+   "wer": 0.056,
+   "hyp": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 4i2 trong hàm HandleSubmit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "tts-1__nova__s3.mp3",
+   "mode": "plain",
+   "audio_s": 4.56,
+   "stt_s": 0.39,
+   "rtf": 0.085,
+   "wer": 0.0,
+   "hyp": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "tts-1__nova__s3.mp3",
+   "mode": "prompt",
+   "audio_s": 4.56,
+   "stt_s": 0.384,
+   "rtf": 0.084,
+   "wer": 0.0,
+   "hyp": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "tts-1__nova__s4.mp3",
+   "mode": "plain",
+   "audio_s": 5.5,
+   "stt_s": 0.401,
+   "rtf": 0.073,
+   "wer": 0.0,
+   "hyp": "Docker container bị crash vì thiếu RAM. Thử tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "tts-1__nova__s4.mp3",
+   "mode": "prompt",
+   "audio_s": 5.5,
+   "stt_s": 0.389,
+   "rtf": 0.071,
+   "wer": 0.0,
+   "hyp": "Docker container bị crash vì thiếu RAM. Thử tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "tts-1__nova__s5.mp3",
+   "mode": "plain",
+   "audio_s": 4.51,
+   "stt_s": 1.299,
+   "rtf": 0.288,
+   "wer": 1.0,
+   "hyp": "Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "tts-1__nova__s5.mp3",
+   "mode": "prompt",
+   "audio_s": 4.51,
+   "stt_s": 1.774,
+   "rtf": 0.393,
+   "wer": 2.625,
+   "hyp": "Từ hình, trợ nữ, rửa lý lập trình, 1,5,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s1.mp3",
+   "mode": "plain",
+   "audio_s": 7.42,
+   "stt_s": 0.415,
+   "rtf": 0.056,
+   "wer": 0.05,
+   "hyp": "Lỗi này do biến môi trường Path chưa có thư mục Node underscore modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s1.mp3",
+   "mode": "prompt",
+   "audio_s": 7.42,
+   "stt_s": 0.416,
+   "rtf": 0.056,
+   "wer": 0.05,
+   "hyp": "Lỗi này do biến môi trường PATH chưa có thư mục node underscore modules. Bạn kiểm tra lại file config nhé.",
+   "ref": "Lỗi này do biến môi trường PATH chưa có thư mục node_modules, bạn kiểm tra lại file config nhé."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s2.mp3",
+   "mode": "plain",
+   "audio_s": 6.84,
+   "stt_s": 0.407,
+   "rtf": 0.059,
+   "wer": 0.111,
+   "hyp": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm Handle Submit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s2.mp3",
+   "mode": "prompt",
+   "audio_s": 6.84,
+   "stt_s": 0.407,
+   "rtf": 0.06,
+   "wer": 0.0,
+   "hyp": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit.",
+   "ref": "Mình thấy trên màn hình đang mở VS Code, con trỏ đang ở dòng 42 trong hàm handleSubmit."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s3.mp3",
+   "mode": "plain",
+   "audio_s": 5.62,
+   "stt_s": 0.385,
+   "rtf": 0.068,
+   "wer": 0.0,
+   "hyp": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s3.mp3",
+   "mode": "prompt",
+   "audio_s": 5.62,
+   "stt_s": 0.401,
+   "rtf": 0.071,
+   "wer": 0.0,
+   "hyp": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub.",
+   "ref": "Bạn commit rồi push lên branch feature, sau đó tạo pull request trên GitHub."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s4.mp3",
+   "mode": "plain",
+   "audio_s": 6.1,
+   "stt_s": 0.399,
+   "rtf": 0.065,
+   "wer": 0.0,
+   "hyp": "Docker container bị crash vì thiếu RAM. Thử tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s4.mp3",
+   "mode": "prompt",
+   "audio_s": 6.1,
+   "stt_s": 0.394,
+   "rtf": 0.065,
+   "wer": 0.0,
+   "hyp": "Docker container bị crash vì thiếu RAM. Thử tăng memory limit lên 2GB xem sao.",
+   "ref": "Docker container bị crash vì thiếu RAM, thử tăng memory limit lên hai gigabyte xem sao."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s5.mp3",
+   "mode": "plain",
+   "audio_s": 5.74,
+   "stt_s": 0.389,
+   "rtf": 0.068,
+   "wer": 0.062,
+   "hyp": "Cái API này trả về JSON, bạn pass response rồi lấy trường data ra là được.",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s5.mp3",
+   "mode": "prompt",
+   "audio_s": 5.74,
+   "stt_s": 0.391,
+   "rtf": 0.068,
+   "wer": 0.0,
+   "hyp": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được.",
+   "ref": "Cái API này trả về JSON, bạn parse response rồi lấy trường data ra là được."
+  },
+  {
+   "file": "speech-2.8-turbo__Vietnamese_kindhearted_girl__s0.mp3",
+   "mode": "plain",
+   "audio_s": 3.92,
+   "stt_s": 0.388,
+   "rtf": 0.099,
+   "wer": 0.2,
+   "hyp": "Bạn mở file reem rồi chạy lên npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  },
+  {
+   "file": "speech-2.8-turbo__Vietnamese_kindhearted_girl__s0.mp3",
+   "mode": "prompt",
+   "audio_s": 3.92,
+   "stt_s": 0.391,
+   "rtf": 0.1,
+   "wer": 0.4,
+   "hyp": "BAMER file REAM rồi chạy lên npm install nhé.",
+   "ref": "Bạn mở file README rồi chạy lệnh npm install nhé."
+  }
+ ]
+}

@@ -1,3 +1,18 @@
 # Bàn giao la-brain
 
-(chưa có)
+Cập nhật: 2026-10-22T19:00:01+07:00
+- T1.3 đã có adapter Anthropic/OpenAI SSE, usage/cost, config và bench trong worktree nhánh la-brain.
+- 10 unit test PASS. 3 lượt ảnh mẫu lúc 18:57–18:58, TTFT Sonnet 15,272 s; Haiku 2,824 s; Gemini 1,889 s; tổng ước tính 17,668625đ / ngân sách 1.000đ. Không gọi thêm.
+- Bằng chứng: `server/brain/bench-20261022.json`. Giá lấy /pricing theo nhóm claude_code, gemini; adjustment=1. Hệ số cũ 0,5 là metadata. Chủ dự án chưa đối soát usage.
+- T0.3 đã chuẩn bị theo L-07: schema sessions_version=1 (tên trường chính xác schema_version), agents object, pane, launch_args, enabled; la-verify false, không chạm w1:pN.
+- Chưa bật service/timer, chưa restart agent hoặc reboot. Chỉ đọc trạng thái herdr của team.
+- T0.3: 12 test giả PASS, dry-run PASS. Tiếp: T2.2 contract + bench TTFT 8 lượt/model ≤300đ theo lead; loader L-08.
+- Test: `python3 -m unittest discover -s server/brain -p 'test_*.py' -v`.
+
+Cập nhật 2026-10-22T19:10:31+07:00: đã commit T0.3 trên nhánh; chưa apply/cài unit. Test ops: `python3 -m unittest discover -s ops -p test_team_up.py -v`.
+
+Cập nhật 2026-10-22T19:16:31+07:00: T0.3 156d3d0 đã được lead review/gộp. T2.2 contract nháp + loader L08 (16 test PASS) đang làm; bench 8/model có nhiều timeout 30 s, không xoá lỗi. Lead mới đổi thiết kế sang HEDGE và speculative STT; đang sửa contract, chưa triển khai runtime. Sau T2.2 làm T0.3b chờ Herdr tối đa 20 phút (TASKS đã giao). Chưa bật unit, chưa restart/reboot.
+
+Cập nhật 2026-10-22T19:21:26+07:00: T2.2 commit c4cedd2 sẵn review. 16 test PASS; số đo/report: server/brain/TTFT-REPORT.md và ttft-*.json. Haiku4.5 8/8, p50 2.805/p90 3.357s; Sonnet và Gemini lỗi4/8; Haiku5.5 lỗi503 model_unavailable, dừng sau1. Tổng estimated+reserve166.3727đ, phần estimated62.2037đ và unknown reserved104.169đ; chờ usage. Đề nghị L11: Haiku4.5 mặc định, hedge cùngmodel3.9s; Sonnet explicit nghĩ kỹ hedgeHaiku5s; không hedgeGemini; chưa runtime. Đang làm T0.3b chờ Herdr20phút, ổn định2lần, notify/log/test; chưa bật service.
+
+Cập nhật 2026-10-22T19:25:19+07:00: T0.3b ce8fc4e xong source/test (19 PASS), systemd verify PASS. Đã merge main. Chưa bật la-team.service, chưa apply/reboot/notify thật. Tiếp đồng bộ L-13/L-14 và code GĐ2 offline theo chỉ đạo mới.

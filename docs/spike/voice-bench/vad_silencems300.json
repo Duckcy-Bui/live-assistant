@@ -1,0 +1,82 @@
+{
+ "silence_ms": 300,
+ "snr_db": null,
+ "n_chunks": 945,
+ "chunk_ms_mean": 0.075,
+ "chunk_ms_p99": 0.175,
+ "n_start": 5,
+ "n_end": 5,
+ "n_true": 4,
+ "events": [
+  [
+   "start",
+   1.92
+  ],
+  [
+   "end",
+   8.768
+  ],
+  [
+   "start",
+   10.304
+  ],
+  [
+   "end",
+   12.928
+  ],
+  [
+   "start",
+   13.376
+  ],
+  [
+   "end",
+   15.488
+  ],
+  [
+   "start",
+   17.92
+  ],
+  [
+   "end",
+   20.864
+  ],
+  [
+   "start",
+   22.144
+  ],
+  [
+   "end",
+   27.584
+  ]
+ ],
+ "rows": [
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s1.mp3",
+   "true_start": 1.72,
+   "true_end": 8.41,
+   "start_lag_ms": 200,
+   "end_lag_ms": 358
+  },
+  {
+   "file": "gpt-4o-mini-tts__coral__s3.mp3",
+   "true_start": 10.102,
+   "true_end": 15.172,
+   "start_lag_ms": 202,
+   "end_lag_ms": 316
+  },
+  {
+   "file": "tts-1-hd__nova__s0.mp3",
+   "true_start": 17.68,
+   "true_end": 20.51,
+   "start_lag_ms": 240,
+   "end_lag_ms": 354
+  },
+  {
+   "file": "gemini-2.5-flash-preview-tts__Kore__s4.mp3",
+   "true_start": 21.956,
+   "true_end": 27.246,
+   "start_lag_ms": 188,
+   "end_lag_ms": 338
+  }
+ ]
+}

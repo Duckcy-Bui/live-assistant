@@ -1,0 +1,6 @@
+{
+  "state": "blocked_preflight",
+  "at": "2026-10-22T19:18:51+07:00",
+  "cause": "Model không được niêm yết trong claude_code",
+  "model_calls": 0
+}

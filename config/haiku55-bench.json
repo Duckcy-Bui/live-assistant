@@ -1,0 +1,13 @@
+{
+  "credit_to_vnd": 3250,
+  "pricing_url": "https://api.shopaikey.com/pricing",
+  "models": [
+    {
+      "model": "claude-haiku-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code_max",
+      "adjustment": 1
+    }
+  ],
+  "group_evidence": "Chỉ là giá tham chiếu bảo thủ 1/5 từ nhóm claude_code_max; nhóm thực tế của key chưa rõ vì haiku5.5 không có trong claude_code. Không ép route bằng request."
+}

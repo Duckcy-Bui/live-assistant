@@ -1,2 +1,9 @@
 # Trạng thái la-qa
 
+- 2026-10-22T18:51:39+07:00 — Bắt đầu T1.6, sau đó T0.2; chưa bật timer; không gọi API thật.
+- 2026-10-22T18:53:07+07:00 — T1.6 xong 7/7 test offline; bắt đầu T0.2, chỉ sessions.json la-*; la-verify chưa tham gia, tuyệt đối không đụng w1:pN.
+- 2026-10-22T19:02:31+07:00 — Hoàn tất T1.6 + T0.2 chờ review: commits 01dca56, c749ebe; 36 test pass, bash -n và systemd-analyze verify pass. Observe thật 19:01:12+07:00 phân loại đủ 7 agent trong ops/watchdog.log; lỗi đọc 60 dòng ban đầu đã sửa bằng recent-unwrapped mặc định. Không đọc/gửi w1:pN; API thật 0đ; timer chưa cài/chưa bật.
+- 2026-10-22T19:04:55+07:00 — Bắt đầu T0.2b quota/reset theo lead, sau đó T2.5 kế hoạch test GĐ2. Lead đã nghiệm thu T1.6/T0.2 và tự bật timer; QA chỉ sửa nhánh la-qa, không sửa code runtime cây chính.
+- 2026-10-22T19:07:40+07:00 — T0.2b hoàn tất, commit dd82422, 76 test pass; chờ lead gộp parser vào main. Bắt đầu T2.5 kế hoạch test và bộ ảnh giả/đáp án/chấm trong tests/fixtures/g2/ theo g2-owner-session.md.
+- 2026-10-22T19:21:22+07:00 — T2.5 hoàn tất chờ review, commit 32fab7a: kế hoạch GĐ2 + 26 PNG giả, 20 ca hướng dẫn/10 ca giới hạn/30 lượt owner có đáp án; template chưa đo. 82 test pass; xem contact sheet + ảnh controls đủ cỡ; diff check sạch; chưa chạy model/buổi owner, API 0đ.
+- 2026-10-22T19:24:10+07:00 — Bắt đầu GĐ2 QA theo L-11–L-14: merge main vào la-qa, cập nhật plan và công cụ đo/kiểm trace offline; không gọi API thật khi thiết kế đang chờ duyệt.

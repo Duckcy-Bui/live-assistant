@@ -1,0 +1,5 @@
+watchdog-state.json
+watchdog-observe-state.json
+watchdog-state.tmp
+watchdog-observe-state.tmp
+watchdog.lock

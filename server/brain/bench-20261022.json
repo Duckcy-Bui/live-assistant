@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-10-22T18:57:45+07:00",
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+  "pricing_source": "https://api.shopaikey.com/pricing",
+  "config_sha256": "41b3ebde90ff899cc3dbcea38ef7c543cba7059d995f6c0145570854b695064f",
+  "fixture_sha256": "01c8f000bffc9edc86ef0a30a3abb250f4485877bd1bf09d9067ab4a3ddc5d31",
+  "max_tokens": 160,
+  "reserve_estimate_vnd": "243.67200000000000676000",
+  "usage_reconciled": false,
+  "results": [
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "started_at": "2026-10-22T18:57:45+07:00",
+      "state": "complete",
+      "first_text_s": 15.272061764000227,
+      "total_s": 17.470019742000204,
+      "usage": {
+        "input_tokens": 688,
+        "output_tokens": 132,
+        "cache_read_tokens": 23,
+        "cache_write_tokens": 239
+      },
+      "cost": {
+        "credit_usd": "0.0032981",
+        "vnd": "10.7188250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "started_at": "2026-10-22T18:58:02+07:00",
+      "state": "complete",
+      "first_text_s": 2.8240874809998786,
+      "total_s": 3.7066022220001287,
+      "usage": {
+        "input_tokens": 678,
+        "output_tokens": 93,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.001143",
+        "vnd": "3.714750",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "started_at": "2026-10-22T18:58:06+07:00",
+      "state": "complete",
+      "first_text_s": 1.889103205000083,
+      "total_s": 2.3449418270001843,
+      "usage": {
+        "input_tokens": 1113,
+        "output_tokens": 91,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.0009954000000000001568",
+        "vnd": "3.2350500000000005096000",
+        "status": "estimated"
+      }
+    }
+  ]
+}
