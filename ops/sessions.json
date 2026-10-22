@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-10-22T18:35:06+0700",
+ "updated_at": "2026-10-22T18:59:04+0700",
  "workspace": "w3",
  "agents": {
   "la-po": {
@@ -48,7 +48,16 @@
    "model": "claude-opus-5-5",
    "effort": "max",
    "session_id": "6c412a57-59ff-4d4a-8ea6-c20e1b429c3b",
-   "cwd": "/home/duckcy"
+   "cwd": "/home/duckcy",
+   "launch_args": [
+    "--dangerously-skip-permissions",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "max"
+   ],
+   "resume_cmd": "claude --resume 6c412a57-59ff-4d4a-8ea6-c20e1b429c3b --dangerously-skip-permissions --model claude-opus-5-5 --effort max",
+   "note": "Owner granted full permissions 22/10 18:4x (L-07)"
   },
   "la-verify": {
    "pane": "w1:pN",
