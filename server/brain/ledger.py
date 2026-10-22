@@ -1,0 +1,101 @@
+"""Sổ tiền SQLite dùng chung tiến trình; không lưu lời nói/ảnh/key."""
+import asyncio
+from datetime import datetime
+from decimal import Decimal
+from pathlib import Path
+import sqlite3
+from zoneinfo import ZoneInfo
+
+
+def money(value):
+    amount = Decimal(str(value))
+    if not amount.is_finite() or amount < 0:
+        raise ValueError("Số tiền không hợp lệ")
+    return amount
+
+
+class BudgetLedger:
+    def __init__(self, path: Path, cap_vnd=20000, *, day=None):
+        self.path = Path(path)
+        self.cap = money(cap_vnd)
+        self.day = day or (lambda: datetime.now(ZoneInfo("Asia/Bangkok")).date().isoformat())
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._connect() as conn:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, day TEXT NOT NULL, "
+                         "reserved TEXT NOT NULL, amount TEXT NOT NULL, status TEXT NOT NULL, bucket TEXT)")
+            if "bucket" not in {row[1] for row in conn.execute("PRAGMA table_info(requests)")}:
+                conn.execute("ALTER TABLE requests ADD COLUMN bucket TEXT")
+
+    def _connect(self):
+        return sqlite3.connect(self.path, timeout=5)
+
+    async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=20):
+        amount, day = money(upper_vnd), self.day()
+        if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
+            raise ValueError("request_id không hợp lệ")
+        return await asyncio.to_thread(self._reserve, request_id, amount, day, bucket, money(bucket_cap))
+
+    def _reserve(self, request_id, amount, day, bucket, bucket_cap):
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if conn.execute("SELECT 1 FROM requests WHERE id=?", (request_id,)).fetchone():
+                return False  # Không cho cùng id gọi upstream lần hai.
+            total = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE day=?", (day,))), Decimal(0))
+            if total >= self.cap or total + amount > self.cap:
+                return False
+            if bucket is not None:
+                subtotal = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE bucket=?", (bucket,))), Decimal(0))
+                if subtotal + amount > bucket_cap:
+                    return False
+            conn.execute("INSERT INTO requests VALUES (?,?,?,?,?,?)", (request_id, day, str(amount), str(amount), "reserved", bucket))
+            return True
+
+    def settle(self, request_id, vnd, status="estimated"):
+        if status not in {"estimated", "final"}:
+            raise ValueError("status không hợp lệ")
+        amount = money(vnd)
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT amount,status FROM requests WHERE id=?", (request_id,)).fetchone()
+            if row is None:
+                raise ValueError("Chưa reserve request")
+            if row[1] == "final" or row[1] == status:
+                if money(row[0]) != amount:
+                    raise ValueError("Sự kiện settle trùng id nhưng khác tiền")
+                return
+            conn.execute("UPDATE requests SET amount=?,status=? WHERE id=?", (str(amount), status, request_id))
+
+    def mark_unknown(self, request_id):
+        with self._connect() as conn:
+            conn.execute("UPDATE requests SET status='unknown' WHERE id=? AND status='reserved'", (request_id,))
+
+    def snapshot(self, day=None):
+        selected_day = self.day() if day is None else day
+        with self._connect() as conn:
+            rows = conn.execute("SELECT id,amount,status FROM requests WHERE day=?", (selected_day,)).fetchall()
+        total = sum((money(r[1]) for r in rows), Decimal(0))
+        return {"day": selected_day, "total_vnd": float(total), "cap_vnd": float(self.cap),
+                "warn": total >= self.cap * Decimal("0.8"), "blocked": total >= self.cap,
+                "unknown_vnd": float(sum((money(r[1]) for r in rows if r[2] in {"reserved", "unknown"}), Decimal(0))),
+                "requests": {r[0]: {"vnd": float(money(r[1])), "status": r[2]} for r in rows}}
+
+
+class TurnBudgetGate:
+    """L-22: cùng bucket cho mọi revision/LLM/TTS của một lượt, trước promote."""
+    def __init__(self, ledger, bucket, cap_vnd=20, *, speculative=True):
+        self.ledger, self.bucket, self.cap = ledger, bucket, cap_vnd
+        self.speculative = speculative
+
+    async def reserve(self, request_id, upper_vnd):
+        return await self.ledger.reserve(request_id, upper_vnd,
+                                         bucket=self.bucket if self.speculative else None, bucket_cap=self.cap)
+
+    def settle(self, request_id, vnd, status):
+        return self.ledger.settle(request_id, vnd, status)
+
+    def mark_unknown(self, request_id):
+        return self.ledger.mark_unknown(request_id)
+
+    def promote(self):
+        self.speculative = False
