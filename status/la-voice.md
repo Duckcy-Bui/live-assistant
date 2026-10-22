@@ -119,3 +119,4 @@
 - 2026-10-23 05:35 bắt đầu review chéo T4.84/L-46 (la-brain d5ae816), chỉ đọc + test lẻ offline
 - 2026-10-23 05:37 review chéo T4.84/L-46 (d5ae816): ĐẠT, 2 góp ý không chặn; đã gửi la-brain + la-lead
 - 2026-10-23 05:50 bắt đầu T4.86 (làm thay cho la-brain): nhánh ứng viên Haiku 5.5 = main + e187a6b + 0f3291c, không API/không đọc key
+- 2026-10-23 05:59 T4.86 xong (2adac90 trên la-cand-haiku55, làm thay cho la-brain); brain+app 353 pass. Đã báo la-lead. Bắt đầu review T4.85 (a6ec83d)
