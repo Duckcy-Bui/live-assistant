@@ -60,6 +60,7 @@ def test_welcome_va_ping(server):
             assert w["proto"] == 1 and w["resumed"] is False and w["session_id"].startswith("s_")
             assert w["controls"] == {"vision": "on", "listen": "on"}
             assert w["frame"]["max_edge"] == 1280 and w["profile"]["id"] == "chung"
+            assert w["frame"]["jpeg_quality"] == 0.9                     # T4.39
             assert [x["id"] for x in w["profiles"]] == ["code", "nestwidget", "viet-tai-lieu", "chung"]
             assert w["session"] == "active" and w["state"] == "idle"
             await p.send({"type": "ping", "t_ms": 123})

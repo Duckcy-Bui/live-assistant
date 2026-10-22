@@ -15,6 +15,7 @@ save_frames = false
 memory = false # Đã duyệt L-39; bật cờ ngay sau nghiệm thu G2 (L-41), prefs riêng mỗi hồ sơ
 observe = false # Đã duyệt L-38; bật cờ ngay sau nghiệm thu G2 (L-41)
 voice_commands = false # T5.1: chỉ bật sau nghiệm thu G2
+frame_change_hint = true # T4.41: ứng viên B theo lead 23/10 01:57, chờ đo cùng prompt v4
 heavy_model = "claude-haiku-4-5-20251001" # L-36: tạm dùng model nhanh, giữ code Sonnet
 light_model = "claude-haiku-4-5-20251001"
 light_hedge_model = "claude-haiku-4-5-20251001"

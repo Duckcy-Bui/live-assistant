@@ -30,6 +30,7 @@ class SessionPolicy:
     memory: bool = False
     observe: bool = False
     voice_commands: bool = False
+    frame_change_hint: bool = False
     speculative: bool = True
     settle_ms: int = 700
     max_drafts: int = 4
@@ -65,6 +66,8 @@ class Draft:
     finished: bool = False
     frame_checked: bool = False
     frame_unavailable: bool = False
+    frame_key: tuple | None = None
+    previous_frame_key: tuple | None = None
     cost_run: object = None
 
 
@@ -83,6 +86,7 @@ class BrainSession(CommandRuntime):
         self.utterance = None
         self.drafts = 0
         self.last_partial = None
+        self._last_question_frame = None
         self.final_turns = set()
         self.lock = asyncio.Lock()
         self._lock_owner = None
@@ -286,7 +290,9 @@ class BrainSession(CommandRuntime):
                    ev.get('from_partial_revision') == d.event.get('revision') and
                    ev.get('profile_epoch') == d.event.get('profile_epoch') and
                    normalized(ev['text']) == normalized(d.text) and
-                   d.frame_checked and d.image == self._frame(check_age=False))
+                   d.frame_checked and d.image == self._frame(check_age=False) and
+                   (not self.policy.frame_change_hint or
+                    d.frame_key == self._frame_key(self.ctx.latest_frame(), d.profile)))
         if not matches:
             await self._cancel('superseded')
             d = self._start(ev, speculative=False, heavy=heavy)
@@ -300,6 +306,8 @@ class BrainSession(CommandRuntime):
         turn = ev['turn']
         async with d.output_lock:
             d.promoted = True
+            if d.local_reply is None:
+                self._last_question_frame = d.frame_key
             d.gate.promote()
             if d.heavy:
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
@@ -348,7 +356,8 @@ class BrainSession(CommandRuntime):
         gate = TrackedGate(gate, self.costs, cost_run, 'llm')
         d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative,
                   heavy=self._heavy(ev['text']) if heavy is None else heavy,
-                  local_reply=local_reply, wait_for_frame=wait_for_frame, cost_run=cost_run)
+                  local_reply=local_reply, wait_for_frame=wait_for_frame, cost_run=cost_run,
+                  previous_frame_key=self._last_question_frame)
         self.draft = d
         # Snapshot trước khi _final thêm user hiện tại vào history: không gửi trùng lời hỏi.
         context = self._context(profile)
@@ -359,6 +368,20 @@ class BrainSession(CommandRuntime):
         await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'frame_unavailable',
                              'message': 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.'})
 
+    @staticmethod
+    def _frame_key(frame, profile):
+        epoch, seq = getattr(frame, 'epoch', None), getattr(frame, 'seq', None)
+        if type(epoch) is not int or type(seq) is not int or epoch < 0 or seq < 0:
+            return None
+        return profile.id, epoch, seq
+
+    def _frame_hint(self, d):
+        previous, current = d.previous_frame_key, d.frame_key
+        if (not self.policy.frame_change_hint or d.image is None or
+                previous is None or current is None or previous[0] != current[0]):
+            return ''
+        return 'Ảnh giống lượt trước' if current == previous else 'Ảnh hiện tại khác ảnh lượt trước'
+
     async def _refresh_frame(self, d):
         if self.ctx.active and self.ctx.controls.get('vision') == 'on':
             # L-26: từng draft xin xác nhận riêng. Huỷ _run cũng huỷ wait; không chặn voice events.
@@ -368,10 +391,14 @@ class BrainSession(CommandRuntime):
             except TimeoutError:
                 frame = None
             d.image = self._frame() if frame is not None else None
+            if d.image is not None:
+                d.frame_key = self._frame_key(self.ctx.latest_frame(), d.profile)
             if d.image is not None and d.local_reply is None:
                 self.observer.mark_question_frame(frame, d.profile)
             d.frame_unavailable = d.image is None
         d.frame_checked = True
+        if d.promoted and d.local_reply is None:
+            self._last_question_frame = d.frame_key
         if d.frame_unavailable and d.promoted and d.local_reply is None:
             await self._frame_notice(d)
 
@@ -397,6 +424,9 @@ class BrainSession(CommandRuntime):
             else:
                 await self._refresh_frame(d)
                 prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
+                hint = self._frame_hint(d)
+                if hint:
+                    prompt = hint + '\n' + prompt
                 d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
                                                       image=d.image, history=context,
                                                       heavy=d.heavy, budget=d.gate)
@@ -489,6 +519,7 @@ class BrainSession(CommandRuntime):
             if kind == 'controls':
                 await self.observer.reset('controls')
             if kind == 'session_stop':
+                self._last_question_frame = None
                 await self.observer.reset('session_stop', disable=True)
                 self.next_heavy = False
             if kind in {'interrupt', 'session_stop', 'vision_paused', 'vision_off'} or (
@@ -511,6 +542,7 @@ class BrainSession(CommandRuntime):
 
     async def on_disconnect(self):
         async with self._serial():
+            self._last_question_frame = None
             self.next_heavy = False
             await self.observer.reset('disconnect', disable=True)
             await self._cancel('disconnect')

@@ -18,6 +18,7 @@ const cfg = {
   ...MAC_DINH,
   chuKyMs: Number(thamSo.get('chu_ky')) || MAC_DINH.chuKyMs,
   nguongTiLe: Number(thamSo.get('nguong')) || MAC_DINH.nguongTiLe,
+  chatLuongJpeg: Number(thamSo.get('jpeg')) || MAC_DINH.chatLuongJpeg,   // ?jpeg=0.7 để đo đối chứng
 };
 
 const $ = (id) => document.getElementById(id);
@@ -990,6 +991,9 @@ const ketNoi = new KetNoi({
         phienMayChuId = m.session_id;
         mayChuPhien = m.session;
         bangTien.datSession(m.session_id);
+        // T4.39: chất lượng JPEG theo cấu hình máy chủ, trừ khi URL có ?jpeg= (đo đối chứng).
+        const q = m.frame?.jpeg_quality;
+        if (!thamSo.get('jpeg') && typeof q === 'number' && q > 0 && q <= 1) cfg.chatLuongJpeg = q;
         const sel = $('ho-so');
         sel.textContent = '';
         for (const p of m.profiles ?? []) {

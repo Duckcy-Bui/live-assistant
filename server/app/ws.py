@@ -38,7 +38,7 @@ class AppConfig:
     fixtures_dir: Path | None = REPO / "tests" / "fixtures"
     frame: dict = field(default_factory=lambda: {
         "interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
-        "max_edge": 1280, "jpeg_quality": 0.7})
+        "max_edge": 1280, "jpeg_quality": 0.9})    # T4.39: [app].jpeg_quality
     extra_origins: tuple[str, ...] = ()  # chỉ dùng cho test
     health: Callable[[], dict] | None = None   # tình trạng voice (server/voice/health.py); None = luôn sẵn sàng
     health_poll_s: float = 5.0
