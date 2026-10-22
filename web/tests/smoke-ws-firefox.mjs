@@ -183,8 +183,8 @@ try {
   const truocEsc = await soDo();
   await chay("document.getElementById('o-chu').value='nghĩ kỹ giúp mình'; document.getElementById('form-chu').requestSubmit(); true");
   // L-36/T4.33: model nặng tạm là Haiku → không ghi "Đang nghĩ kỹ…"; chữ về model lấy từ notice thinking_deep
-  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang dùng model nhanh cho câu hỏi này.", không nhận là Sonnet',
-    await choDen("document.getElementById('thong-bao').textContent === 'Đang dùng model nhanh cho câu hỏi này.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
+  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.", không nhận là Sonnet',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
   ghi('text_in: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
   await chay("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true");
   ghi(`ui-copy: Esc "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã hủy câu trả lời');

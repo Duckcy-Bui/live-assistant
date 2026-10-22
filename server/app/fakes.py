@@ -676,7 +676,7 @@ class FakeBrain:
         if "nghĩ kỹ" in user_text.lower():   # L-11 lượt nặng; L-36/T4.33: model nặng tạm là Haiku
             await self.ctx.send({"type": "turn_info", "turn": turn, "think_hard": True})
             await self.ctx.send({"type": "notice", "level": "info", "code": "thinking_deep",
-                                 "message": "Đang dùng model nhanh cho câu hỏi này."})
+                                 "message": "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng."})   # như brain thật
         answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
         speech = None
         first_token_ms = None

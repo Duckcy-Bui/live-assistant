@@ -9,6 +9,7 @@ import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
 import { taoCaiDat } from './settings.js';
+import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -1293,12 +1294,12 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   // L-17: Enter/Space gửi ngay lượt đang chờ; không bắt phím khi đang gõ chữ hay đang đứng trên nút/ô chọn.
-  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
-    const el = e.target;
-    if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, summary, a, [contenteditable], [role="button"], [tabindex]'))) return;
-    if (guiNgay('key')) e.preventDefault();
-  }
+  if (laPhimGuiNgay(e) && guiNgay('key')) e.preventDefault();
 });
+
+// T4.65: sau cú bấm chuột vào nút/summary/ô tích, bỏ focus để Space/Enter lúc đếm ngược là "gửi ngay",
+// không bấm lại nút đó (Firefox Linux giữ focus ở nút vừa bấm). Pha bubble: chạy sau xử lý của chính nút.
+document.addEventListener('click', (e) => canBoFocus(e.target, e.detail)?.blur());
 
 // ---------- Số đo ----------
 function soDo() {
