@@ -101,3 +101,91 @@ def test_wer_session_with_files(tmp_path, manifest):
     assert all(r['hypothesis'] for r in res['rows'])
     assert res['summary']['overall']['wer'] <= 0.1
     assert not list(tmp_path.glob('**/*.wav')), 'không được lưu âm thanh khi không bật --save-audio'
+
+
+# ---------- T4.70: đúng các bước WER của g2-owner-session.md (offline: Whisper giả, phím giả) ----------
+
+class _FakeStt:
+    prompts: list = []
+
+    def __init__(self, cfg):
+        _FakeStt.prompts = []
+        self.texts = {}
+
+    def transcribe_sync(self, audio, prompt):
+        from types import SimpleNamespace
+        _FakeStt.prompts.append(prompt)
+        n = len(_FakeStt.prompts)
+        text = ['Mở terminal và đọc giúp tôi dòng lỗi.', 'Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.',
+                'Trong traceback này, tên hàm nào xuất hiện ở dòng cuối cùng?'][min(n - 1, 2)]
+        return SimpleNamespace(text=text, audio_ms=len(audio) // 16, stt_ms=5, avg_logprob=-0.2, rejected=None)
+
+
+class _ScriptKeys:
+    """poll() trả lần lượt các phím đã định (None = không bấm)."""
+    script: list = []
+
+    def __init__(self):
+        self.tty = True
+
+    def poll(self, timeout=0.0):
+        return _ScriptKeys.script.pop(0) if _ScriptKeys.script and timeout else None
+
+    def close(self):
+        pass
+
+
+def _run_wer(tmp_path, monkeypatch, args, keys=(), free=6000):
+    import server.voice.wer_session as W
+    monkeypatch.setattr(W, 'Stt', _FakeStt)
+    monkeypatch.setattr(W, 'Keys', _ScriptKeys)
+    monkeypatch.setattr(W, 'gpu_free_mib', lambda: free)
+    monkeypatch.setattr(W, 'capture_volume', lambda t: 'Volume: 0.50')
+    _ScriptKeys.script = list(keys)
+    out = tmp_path / 'r.json'
+    rc = W.main(['--tsv', str(TSV), '--manifest', str(MANIFEST), '--out', str(out), '--auto-next-s', '0.01',
+                 '--timeout-s', '5', *args])
+    return rc, out
+
+
+def test_wer_redo_keeps_previous_attempt_with_reason(tmp_path, monkeypatch, capsys):
+    """Mục 2–3: đọc lại phải ghi lý do và giữ kết quả cũ; WER chỉ tính lượt cuối."""
+    files = FIX / 'g2'
+    rc, out = _run_wer(tmp_path, monkeypatch, ['--speaker', 'tts', '--files-dir', str(files), '--only', 'W01,W02'],
+                       keys=['r', '1', None, None])
+    assert rc == 0
+    res = json.loads(out.read_text())
+    w1, w2 = res['rows']
+    assert [a['reason'] for a in w1['attempts']] == ['doc_vap'] and w1['attempts'][0]['wer'] > 0
+    assert w1['wer'] == 0 and w1['redo'] == 1 and w2['attempts'] == []
+    assert res['summary']['redo_total'] == 1 and res['summary']['overall']['sentences'] == 2
+    assert res['config']['capture_volume'] is None                     # nguồn file: không đọc mức thu micro
+    assert oct(out.stat().st_mode & 0o777) == '0o600'                 # bản chép: chỉ user này đọc được
+    profiles = load_profiles(MANIFEST)
+    items = {i.id: i for i in load_tsv(TSV)}
+    assert _FakeStt.prompts == [profiles[items['W01'].profile].initial_prompt] * 2 + \
+        [profiles[items['W02'].profile].initial_prompt]                # gợi ý theo hồ sơ của từng câu
+    assert all(items[i].reference not in p for p in _FakeStt.prompts for i in ('W01', 'W02'))
+    assert not list(tmp_path.glob('**/*.wav'))
+
+
+def test_wer_hidden_result_mode_does_not_print_hypothesis(tmp_path, monkeypatch, capsys):
+    rc, out = _run_wer(tmp_path, monkeypatch, ['--speaker', 'agent', '--files-dir', str(FIX / 'g2'), '--only', 'W02',
+                                               '--show-result', 'no'])
+    text = capsys.readouterr().out
+    assert rc == 0 and 'Đã ghi.' in text
+    body = text.split('=' * 60)[0]                                     # trước phần tổng kết cuối
+    assert 'Nghe được' not in body and 'WER câu' not in body
+    assert json.loads(out.read_text())['config']['show_result'] is False
+
+
+def test_wer_owner_cannot_use_prerecorded_files(tmp_path, monkeypatch):
+    rc, out = _run_wer(tmp_path, monkeypatch, ['--speaker', 'owner', '--files-dir', str(FIX / 'g2')])
+    assert rc == 2 and not out.exists()
+
+
+def test_wer_refuses_when_gpu_busy(tmp_path, monkeypatch, capsys):
+    rc, out = _run_wer(tmp_path, monkeypatch, ['--speaker', 'tts', '--files-dir', str(FIX / 'g2'), '--only', 'W01'],
+                       free=1500)
+    assert rc == 3 and 'Dừng máy chủ Live Assistant' in capsys.readouterr().err and not out.exists()
+

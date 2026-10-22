@@ -3,13 +3,20 @@
 Mỗi câu trong docs/spec/g2-wer-script.tsv được hiện ra để người dùng đọc. Công cụ ghi chữ nghe được,
 tính WER từng câu và WER tổng, rồi ghi kết quả ra file JSON cục bộ. initial_prompt lấy theo hồ sơ
 từ profiles/manifest.toml; câu chuẩn KHÔNG bao giờ được đưa cho Whisper.
-Mặc định không lưu âm thanh. Chỉ lưu khi bật rõ --save-audio DIR.
+Mặc định không lưu âm thanh. Chỉ lưu khi bật rõ --save-audio DIR. File kết quả quyền 0600, ở data/wer/ (gitignore).
+
+Theo g2-owner-session.md mục 2–3 (T4.70):
+- --speaker owner: KHÔNG hiện chữ nghe được/WER từng câu trong lúc đọc (chỉ hiện ở cuối), để việc đọc lại chỉ dựa vào
+  chuyện người đọc vấp hoặc đọc khác câu, không dựa vào việc Whisper nhận sai (--show-result yes để hiện).
+- Đọc lại (r) phải chọn lý do; lượt cũ và lý do được GIỮ trong `attempts` của câu, không bị thay âm thầm.
+- Trước khi nạp Whisper, kiểm GPU còn ≥ --min-free-mib MiB: máy chủ Live Assistant (Whisper + VieNeu) phải dừng trước.
+- --files-dir chỉ dùng với --speaker tts|agent|other (kết quả TTS ghi riêng, không gán là giọng chủ dự án).
 
 Chạy (từ thư mục gốc repo):
   .venv/bin/python -m server.voice.wer_session --speaker owner                   # micro mặc định
   .venv/bin/python -m server.voice.wer_session --speaker owner --mic-target <node>
   .venv/bin/python -m server.voice.wer_session --speaker tts --files-dir DIR      # chạy thử bằng file <id>.mp3/.wav
-Phím khi chạy: r = đọc lại câu này, s = bỏ qua, q = dừng (kết quả đã có vẫn được lưu).
+Phím khi chạy: r = đọc lại câu này (chọn lý do), s = bỏ qua, q = dừng (kết quả đã có vẫn được lưu).
 
 Trước khi thiết kế được duyệt, API có thể đổi.
 """
@@ -34,6 +41,8 @@ from .vad import SR, StreamingVad
 from .wer import Item, load_profiles, load_tsv, score_row, summarize
 
 PACKET = 640  # 20 ms PCM s16le 16 kHz, giống gói AUDIO_IN của trang
+REDO_REASONS = {'1': 'doc_vap', '2': 'doc_khac_cau', '3': 'on_hoac_bi_ngat'}
+REDO_PROMPT = '   Lý do đọc lại: 1 = đọc vấp/sai chữ · 2 = đọc khác câu hiển thị · 3 = tiếng ồn/bị ngắt'
 
 
 # ---------- phím ----------
@@ -150,8 +159,9 @@ class FileSource:
 
 # ---------- một câu ----------
 
-def capture_one(src, vad: StreamingVad, keys: Keys, timeout_s: float, out=print):
-    """Chờ một câu nói trọn vẹn. Trả ('audio', np.ndarray) | ('skip',) | ('quit',) | ('timeout',)."""
+def capture_one(src, vad: StreamingVad, keys: Keys, timeout_s: float, out=print, log: list | None = None):
+    """Chờ một câu nói trọn vẹn. Trả ('audio', np.ndarray) | ('skip',) | ('quit',) | ('timeout',).
+    log: nhận một dòng mỗi lần người đọc bấm r giữa chừng (đọc lại trước khi xong câu)."""
     vad.reset()
     t0 = time.monotonic()
     started = False
@@ -162,6 +172,8 @@ def capture_one(src, vad: StreamingVad, keys: Keys, timeout_s: float, out=print)
         if k == 'r':
             vad.reset(); src.drain(); started = False; t0 = time.monotonic()
             out('   (đọc lại từ đầu)')
+            if log is not None:
+                log.append({'reason': 'doc_lai_giua_chung', 'hypothesis': None})
         data = src.read(0.05)
         if data is None:
             return ('timeout',)
@@ -177,6 +189,25 @@ def capture_one(src, vad: StreamingVad, keys: Keys, timeout_s: float, out=print)
 
 def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+
+
+def gpu_free_mib() -> int | None:
+    try:
+        r = subprocess.run(['nvidia-smi', '--query-gpu=memory.free', '--format=csv,noheader,nounits'],
+                           capture_output=True, text=True, timeout=10)
+        return min(int(x) for x in r.stdout.split()) if r.returncode == 0 and r.stdout.split() else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
+def capture_volume(target: str | None) -> str | None:
+    """Mức thu micro lúc đo (g2-owner-session mục 6: Capture 50% đã kiểm lại). Chỉ đọc, không đổi."""
+    try:
+        r = subprocess.run(['wpctl', 'get-volume', target or '@DEFAULT_AUDIO_SOURCE@'], capture_output=True,
+                           text=True, timeout=5)
+        return r.stdout.strip() or None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
 
 
 def _git_head() -> str | None:
@@ -201,7 +232,16 @@ def main(argv=None) -> int:
     ap.add_argument('--timeout-s', type=float, default=20.0, help='không nghe thấy gì sau ngần này giây thì hỏi lại')
     ap.add_argument('--auto-next-s', type=float, default=2.0, help='hiện kết quả bao lâu rồi tự sang câu sau')
     ap.add_argument('--compute', default='float16')
+    ap.add_argument('--show-result', choices=['auto', 'yes', 'no'], default='auto',
+                    help='hiện chữ nghe được/WER từng câu khi đọc; auto: ẩn với owner, hiện với tts/agent/other')
+    ap.add_argument('--min-free-mib', type=int, default=2600,
+                    help='GPU phải còn trống ngần này MiB trước khi nạp Whisper (dừng máy chủ Live Assistant trước)')
     a = ap.parse_args(argv)
+    if a.files_dir and a.speaker == 'owner':
+        print('Lỗi: --files-dir là âm thanh tạo sẵn, không được ghi là owner; dùng --speaker tts|agent|other',
+              file=sys.stderr)
+        return 2
+    show = a.show_result == 'yes' or (a.show_result == 'auto' and a.speaker != 'owner')
 
     items = load_tsv(a.tsv)
     if a.only:
@@ -222,6 +262,11 @@ def main(argv=None) -> int:
 
     vad_cfg = VadConfig(end_silence_ms=a.end_silence_ms, early_stt_ms=10 ** 6)
     stt_cfg = SttConfig(compute_type=a.compute)
+    free = gpu_free_mib()
+    if free is not None and free < a.min_free_mib:
+        print(f'Lỗi: GPU chỉ còn {free} MiB trống, cần ≥ {a.min_free_mib} MiB. Dừng máy chủ Live Assistant '
+              '(Whisper + VieNeu) trước khi đo WER.', file=sys.stderr)
+        return 3
     print('Đang nạp Whisper…', flush=True)
     stt = Stt(stt_cfg)
     vad = StreamingVad(vad_cfg)
@@ -235,14 +280,20 @@ def main(argv=None) -> int:
         'manifest_sha256_16': _sha(a.manifest), 'voice_commit': _git_head(),
         'config': {'model': stt_cfg.model, 'compute_type': stt_cfg.compute_type, 'beam_size': stt_cfg.beam_size,
                    'temperatures': list(stt_cfg.temperatures), 'end_silence_ms': a.end_silence_ms,
-                   'mic_target': a.mic_target},
+                   'mic_target': a.mic_target,
+                   'capture_volume': None if a.files_dir else capture_volume(a.mic_target),
+                   'gpu_free_mib_before': free, 'show_result': show},
         'audio_saved': bool(a.save_audio), 'rows': [], 'summary': None,
     }
 
     def save():
         result['summary'] = summarize(result['rows'])
+        result['summary']['redo_total'] = sum(len(r.get('attempts', [])) for r in result['rows'])
         tmp = out.with_suffix('.tmp')
-        tmp.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding='utf-8')
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # bản chép giọng chủ dự án: chỉ user này
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(result, f, ensure_ascii=False, indent=1)
+        os.chmod(tmp, 0o600)
         tmp.replace(out)
 
     quit_ = False
@@ -251,11 +302,12 @@ def main(argv=None) -> int:
         for k, item in enumerate(items, 1):
             prof = profiles[item.profile]
             redo = 0
+            attempts: list[dict] = []          # mọi lượt đọc lại của câu này, kèm lý do (không bị thay âm thầm)
             while True:
                 print(f'[{k}/{len(items)} · {item.id} · {prof.name}]')
                 print(f'   \033[1m{item.reference}\033[0m')
                 src.start(item)
-                got = capture_one(src, vad, keys, a.timeout_s)
+                got = capture_one(src, vad, keys, a.timeout_s, log=attempts)
                 if got[0] == 'quit':
                     quit_ = True
                     break
@@ -266,7 +318,7 @@ def main(argv=None) -> int:
                             redo += 1
                             continue
                     result['rows'].append({'id': item.id, 'profile': item.profile, 'reference': item.reference,
-                                           'skipped': got[0], 'redo': redo})
+                                           'skipped': got[0], 'redo': redo, 'attempts': attempts})
                     save()
                     print('   → bỏ qua\n')
                     break
@@ -279,15 +331,23 @@ def main(argv=None) -> int:
                 if a.save_audio:
                     import soundfile as sf
                     sf.write(a.save_audio / f'{item.id}-{redo}.wav', audio, SR)
-                print(f'   Nghe được: {r.text or "(rỗng)"}')
-                print(f'   WER câu: {row["wer"]:.0%} (thay {row["s"]} · bỏ {row["d"]} · thêm {row["i"]} / '
-                      f'{row["n"]} từ)' + (f' · từ kỹ thuật sai: {", ".join(row["misheard"])}' if row['misheard'] else '')
-                      + (f' · Whisper đánh dấu: {r.rejected}' if r.rejected else ''))
+                if show:
+                    print(f'   Nghe được: {r.text or "(rỗng)"}')
+                    print(f'   WER câu: {row["wer"]:.0%} (thay {row["s"]} · bỏ {row["d"]} · thêm {row["i"]} / '
+                          f'{row["n"]} từ)' + (f' · từ kỹ thuật sai: {", ".join(row["misheard"])}' if row['misheard'] else '')
+                          + (f' · Whisper đánh dấu: {r.rejected}' if r.rejected else ''))
+                else:
+                    print('   Đã ghi. (r: đọc lại nếu bạn vừa đọc vấp hoặc đọc khác câu)')
                 key = keys.poll(a.auto_next_s)
                 if key == 'r':
+                    print(REDO_PROMPT)
+                    reason = REDO_REASONS.get(keys.poll(15.0) or '', 'khong_chon_ly_do')
+                    attempts.append({k2: row[k2] for k2 in ('hypothesis', 'n', 's', 'd', 'i', 'wer', 'errors')}
+                                    | {'reason': reason, 'audio_ms': r.audio_ms})
                     redo += 1
-                    print('   (đọc lại, lần này không tính)\n')
+                    print(f'   (đọc lại; lượt vừa rồi được giữ với lý do {reason}, không tính vào WER)\n')
                     continue
+                row['attempts'] = attempts
                 result['rows'].append(row)
                 save()
                 print()
