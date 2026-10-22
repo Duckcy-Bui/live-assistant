@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T4.5 ngày 22/10/2026 theo L-17–L-22. Chưa quy định tên sự kiện hoặc cách lập trình. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.14 ngày 22/10/2026. Các mục 8–9 đối chiếu mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -75,7 +75,7 @@ Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi t
 
 “Đang nghĩ kỹ…” là trạng thái khi đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
-Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/20đ, mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
+Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
 
 Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có lượt chờ; không chặn gõ khoảng trắng/xuống dòng, nhập tiếng Việt hoặc phím trong ô nhập, nút khác hay hộp thoại Firefox/GNOME. “Xong”/“hết” phải là dấu kết thúc có chủ ý, không phải từ trong “chưa xong”, “đọc từ hết”. Bỏ dấu gửi ngay khỏi nội dung câu hỏi; không dùng chúng làm lệnh dừng phiên. Các trạng thái chờ chỉ hiển thị, không gọi TTS để đọc đếm ngược.
 
@@ -110,7 +110,6 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 | Nhà cung cấp lỗi | Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau. |
 | Dùng dự phòng đã được phép | Dịch vụ chính gặp lỗi. Đang dùng {nhà cung cấp dự phòng}. |
 | Chưa được phép dùng dự phòng | Dịch vụ chính gặp lỗi. Chưa có dịch vụ dự phòng được phép dùng. |
-| Chuyển giọng dự phòng Gemini TTS | Đang dùng giọng đọc dự phòng. |
 | Piper cục bộ đã sẵn sàng và đang dùng | Đang dùng giọng đọc trong máy. Chất giọng có thể khác. |
 | Không đọc thành tiếng được | Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới. |
 | Mất ghi nhớ | Chưa đọc được ghi chú buổi trước. Bạn có thể nhắc lại việc đang dở. |
@@ -118,7 +117,7 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 
 Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy chủ thô vào thông báo lỗi. Không hứa thử lại miễn phí hoặc tự gọi lại vô hạn. Chỉ nói “Đã lưu ghi chú” sau khi lưu thành công; nếu chưa lưu, dùng “Chưa lưu được ghi chú buổi này”.
 
-Thứ tự giọng dự phòng theo L-12: coral → Gemini TTS → Piper cục bộ; bỏ `tts-1` khỏi vai trò dự phòng. Chỉ hiện thông báo đã chuyển khi engine đó thực sự hoạt động, được phép dùng và đủ ngân sách nếu cần API. Gemini ở đây chỉ đọc giọng, không phải model tạo câu trả lời theo L-11.
+Theo L-31/L-32, giọng chính OpenAI → Piper trong máy; không dùng Gemini TTS. Chỉ hiện thông báo chuyển giọng khi engine đó thực sự được dùng; có thể đổi giọng theo từng câu. Không tự coi thông báo dự phòng là bằng chứng độ trễ đạt.
 
 ## 6. Câu lệnh nói gợi ý (gửi ngay ở GĐ2, các lệnh khác theo tính năng đã có)
 
@@ -142,3 +141,79 @@ L-17/L-18/L-19/L-21 đã được chủ dự án duyệt: không hiển thị Q1
 ## 7. Cách kiểm tra nội dung
 
 Đọc từng thông báo trong đúng tình huống, kiểm tra nút hành động có thật và trạng thái hiển thị đúng. Thử các trường hợp thiếu hình, micro bị chặn, mất mạng, hết tiền và mở lại phiên. Kiểm tra bằng dữ liệu giả; không lấy màn hình cá nhân làm ảnh minh họa. Các thông báo này là đề xuất nội dung, chưa phải bằng chứng giao diện đã chạy đúng.
+
+## 8. Tự quan sát (T5.14)
+
+Đối chiếu [websocket.md mục 4.14](../contracts/websocket.md#414-tự-quan-sát-t56-đã-chốt-với-la-brain-mặc-định-tắt) và [đặc tả quan sát](observe-mode.md). Mặc định cổng tính năng tắt. Mã trong cột trái dành cho người triển khai; người dùng chỉ thấy câu chữ bên phải. Thông báo chỉ hiện chữ, không gọi TTS và không thay đèn nghe/nhìn.
+
+| Nút / điều kiện thật | Chữ hiển thị và hành động |
+|---|---|
+| `available=false` hoặc thiếu `welcome.observe` | Ẩn mục Tự quan sát; không cho nút bật vượt cổng cấu hình. |
+| Nút `observe_set enabled=true/false` | **Tự quan sát: Tắt** / **Tự quan sát: Bật**. Gợi ý: “Khi màn hình đổi đáng chú ý, trợ lý có thể nhắc một câu. Bạn vẫn tự thao tác.” |
+| Đã gửi `observe_set`, chưa được xác nhận | “Đang cập nhật tự quan sát…” Giữ trạng thái cũ tới `observe_config`; không báo đã bật sớm. |
+| `observe_config.enabled=false` | “Tự quan sát đang tắt.” |
+| `enabled=true`, `paused_reason=null`, đủ điều kiện | “Đã bật tự quan sát cho cửa sổ đang chia sẻ.” Đây là chờ quan sát, không khẳng định đã gửi ảnh hay model đang xem. |
+| `enabled=true`, trang đang tạm dừng nghe | “Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe.” |
+| `enabled=true`, trang đang tạm dừng nhìn | “Tự quan sát tạm ngừng vì bạn đã tạm dừng nhìn.” |
+| Chưa có nguồn chia sẻ hợp lệ | “Chia sẻ cửa sổ để dùng tự quan sát.” Nút: “Chia sẻ cửa sổ”. Không tự mở quyền chia sẻ. |
+| Phiên đang dừng / trang đang ẩn | “Tự quan sát tạm ngừng vì phiên đã dừng.” / “Tự quan sát tạm ngừng khi trang không hiển thị.” |
+| Người dùng đang nói / trợ lý đang trả lời | “Tự quan sát đang chờ cuộc trò chuyện.” Không chen lời nhắc vào lượt đang chạy. |
+| `enabled=true`, `paused_reason="budget"` | **“Đã hết ngân sách tự quan sát trong giờ này.”** Gợi ý: “Đã tạm ngừng nhắc tự động. Bạn vẫn có thể hỏi nếu ngân sách chung còn đủ.” |
+| Đổi hồ sơ / phiên mới / nối lại, máy chủ xác nhận `enabled=false` | “Tự quan sát đang tắt.” Không tự bật lại theo trạng thái của buổi trước. |
+| Chưa hiểu `paused_reason` mới | “Tự quan sát đang tạm ngừng.” Giữ nguyên trạng thái được máy chủ xác nhận, không coi là sẵn sàng. |
+
+**Trần giờ:** “giờ này” là 60 phút trượt, không hứa mở lại đúng đầu giờ. Bật/tắt hoặc đổi hồ sơ không đặt lại tiền/số lần. Chỉ hết quỹ quan sát không đồng nghĩa nghe/nhìn hay cả cuộc trò chuyện đã dừng. Khi đang tắt, nhãn chính vẫn là tắt; nếu đồng thời hết quỹ có thể hiện lời giải thích riêng. Khi máy chủ trả `paused_reason=null` cũng phải kiểm điều kiện trang trước khi báo sẵn sàng.
+
+**Chạm trần số lần:** câu chữ chuẩn bị là “Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động.” Tuy nhiên mục 4.14 **chưa có mã riêng** cho trần số lần xem/nói/khung; chỉ có `null` và `budget`. Không đặt thêm giá trị `paused_reason`, không suy chạm trần từ im lặng, không dùng `budget` thay cho trần số lần. Cần brain/frontend chốt tín hiệu trước khi hiện thông báo này. Không tự gắn giờ đếm ngược khi máy chủ chưa cung cấp.
+
+## 9. Nhớ qua các buổi (T5.14)
+
+Theo [đặc tả nhớ](memory.md) và **nháp contract v2 `9774b5f`, websocket.md mục 4.15**, đang chờ brain chốt. Dùng `memory_request` / `memory_result`, không dùng các message `memory_save`, `memory_state` của nháp cũ. Các ngưỡng giữ dữ liệu 30 ngày vẫn thuộc đề xuất chờ chủ dự án duyệt; cổng tính năng mặc định tắt. Nội dung dưới đây là câu chữ cho triển khai theo contract, không thông báo đã bật cho chủ dự án.
+
+### 9.1 Nút và trạng thái
+
+| Điều kiện / `op` | Chữ hiển thị và hành động |
+|---|---|
+| `welcome.memory.available=false` | Ẩn mục Ghi nhớ. Không cho nút bật riêng hồ sơ vượt cổng cấu hình. |
+| Chọn kho để xem | “Ghi nhớ” — “Hồ sơ: {tên}”. Xem kho khác không đổi hồ sơ trò chuyện. |
+| `set_enabled` | “Ghi nhớ cho hồ sơ {tên}”. Gợi ý: “Chỉ áp dụng cho hồ sơ này. Bạn xem và xác nhận trước khi lưu.” |
+| `set_enabled ok=true`, `enabled=true/false` | “Đã bật ghi nhớ cho hồ sơ {tên}.” / “Ghi nhớ đang tắt cho hồ sơ này.” Tắt không xóa ghi chú đã lưu. |
+| `list` đang chờ / thành công nhưng `items=[]` | “Đang tải ghi chú…” / “Chưa có ghi chú cho hồ sơ này.” Lỗi tải không được hiển thị như danh sách rỗng. |
+| Danh sách `list ok` | “{tiêu đề}” — “Đã lưu: {ngày giờ}” — “Hết hạn: {ngày giờ}”. Dùng `saved_at`/`expires_at`, hiển thị giờ địa phương, không tính lại hạn từ lúc mở xem. |
+| `get` | Nút **Xem / sửa**; nhãn “Bản đã lưu”. Khi sửa: **“Chưa lưu thay đổi”**. Xem/sửa chỉ tạo nháp trong RAM, không ghi đè bản đã lưu. |
+| `draft_new` | Nút **Viết ghi chú**; nhãn **“Chưa lưu”**. Gợi ý: “Bạn có thể viết ghi chú trong máy, không cần gọi model.” |
+| `summarize`, `speak=false` từ nút trang | Nút **Tóm tắt buổi**; đang chờ: “Đang tạo bản nháp tóm tắt…” Trước khi gửi: “Tạo nháp dùng phần hội thoại cần thiết của buổi và hồ sơ hiện tại, gửi tới model và có tính phí. Chưa lưu cho buổi sau.” Không tự đọc nháp từ thao tác này. |
+| `summarize ok=true` | Tiêu đề **Nháp tóm tắt**; nhãn **“Chưa lưu”**. Gợi ý: “Kiểm tra và sửa trước khi lưu cho buổi sau.” |
+| `can_save=false` | “Ghi nhớ đang tắt cho hồ sơ này.” / “Bật ghi nhớ cho hồ sơ {tên} để lưu bản nháp.” Không khóa xem nháp hoặc tự bật tính năng. |
+| `scope.kind=tail_only` | “Bản nháp chỉ dựa trên phần cuối buổi, có thể thiếu việc trước đó.” Hiện phạm vi thật `{từ giờ}–{đến giờ}`; không gọi là tóm tắt đầy đủ. |
+| `save` | Nút **Lưu cho buổi sau**. Gợi ý: “Lưu ghi chú này cho hồ sơ {tên}.” Bấm là xác nhận lưu; chỉ gửi khi người dùng bấm, có `confirmed=true`. Chưa nhận kết quả: “Đang lưu…” |
+| `save ok=true` | **“Đã lưu ghi chú cho hồ sơ {tên}.”** Không báo lưu trước khi có xác nhận; sửa rồi lưu cập nhật bản đang sửa, không giả thành bản mới. |
+| `discard` | Nháp mới: **Bỏ bản nháp**. Bản đang sửa: **Bỏ thay đổi**. Hỏi: “Bỏ phần chưa lưu? Ghi chú đã lưu vẫn được giữ.” Nút xác nhận **Bỏ phần chưa lưu** / **Tiếp tục sửa**; thành công: “Đã bỏ phần chưa lưu.” |
+| `delete_preview` một bản | Nút **Xóa ghi chú**; hỏi “Xóa ghi chú ‘{tiêu đề}’ của hồ sơ {tên}?” Nút **Xóa ghi chú** / **Giữ lại**. Tiêu đề và hồ sơ phải đúng kết quả xem trước. |
+| `delete_preview`, `summary_id=null` | Nút **Xóa tất cả ghi chú của hồ sơ**; hỏi “Xóa {n} ghi chú của hồ sơ {tên}? Các hồ sơ khác được giữ nguyên.” Nút **Xóa {n} ghi chú** / **Giữ lại**. `{n}` lấy từ `count` máy chủ, không từ số hàng đang hiện. |
+| `delete` đang chờ / `ok=true` | “Đang xóa…” / **“Đã xóa ghi chú.”** hoặc **“Đã xóa {n} ghi chú của hồ sơ {tên}.”** Chỉ dùng `deleted_count` thật; không nhận đã xóa mọi hồ sơ. |
+| Hướng dẫn thời hạn | “Ghi chú được giữ 30 ngày từ lần lưu hoặc sửa rồi lưu gần nhất. Mở xem không gia hạn.” Hiện hạn thật bằng `expires_at`; không hứa giữ vĩnh viễn. |
+| Đã xác nhận bản hết hạn | “Ghi chú đã hết hạn 30 ngày và không còn được dùng.” Không suy tất cả đã hết hạn chỉ từ danh sách rỗng hoặc `not_found`. |
+
+Các nhãn nội dung: `title` → **Tiêu đề**; `goal` → **Mục tiêu**; `done` → **Việc đã ghi nhận**; `pending` → **Việc còn dở**; `next_step` → **Bước tiếp theo**; `uncertain` → **Điều chưa chắc**. Nguồn `user_said` → **Bạn cho biết**, `assistant_said` → **Trợ lý đã nói**, `user_confirmed` → **Bạn đã xác nhận**. Không biến lời trợ lý gợi ý thành việc người dùng đã làm.
+
+### 9.2 Mã lỗi và cách tiếp tục
+
+Dùng mã `code` của `memory_result ok=false`. Với `save` lỗi, giữ dòng **“Chưa lưu được ghi chú buổi này.”**; với `delete` lỗi, giữ **“Chưa xóa xong.”**, rồi nêu lý do phù hợp. Mọi trường hợp khác hiện `message` an toàn của brain bằng văn bản thuần theo contract; bảng dưới là câu dự phòng khi không có lời giải thích dùng được. Không hiện mã kỹ thuật hay lỗi thô cho người dùng.
+
+| `code` | Câu dự phòng và hành động |
+|---|---|
+| `disabled` | “Ghi nhớ đang tắt cho hồ sơ này.” Bật bằng nút nếu tính năng được phép dùng, không tự bật thay người dùng. |
+| `invalid` | “Thông tin ghi chú chưa hợp lệ. Kiểm tra nội dung rồi thử lại.” Không nhận đã lưu. |
+| `too_long` | “Ghi chú quá dài. Rút gọn trước khi lưu.” Chỉ rõ giới hạn trường thật: tiêu đề 80 ký tự, bước tiếp theo 160, toàn nội dung 1.500; không cắt âm thầm. |
+| `conflict` | “Ghi chú hoặc lựa chọn ghi nhớ đã thay đổi. Tải lại và kiểm tra trước khi lưu hoặc xóa.” Không tự gửi lại xác nhận cũ. |
+| `not_found` | “Không còn tìm thấy ghi chú hoặc bản nháp này. Tải lại danh sách để kiểm tra.” Không đoán nguyên nhân đã xóa hay hết hạn. |
+| `budget` | “Chưa tạo được tóm tắt vì ngân sách còn lại không đủ.” Không nói quản lý ghi chú cục bộ cũng tốn API; có thể chọn Viết ghi chú nếu sẵn sàng. |
+| `stopped` | “Phiên đã dừng. Bấm Bắt đầu trước khi tạo tóm tắt.” Không tự bật phiên hoặc gọi model sau dừng. |
+| `io` | “Chưa hoàn tất thao tác với ghi chú trong máy. Thử lại sau.” Không khẳng định đã lưu/xóa một phần hay toàn bộ. |
+| `busy` | “Đang xử lý yêu cầu trước. Vui lòng chờ.” Không tự gửi lặp yêu cầu. |
+| Mã chưa biết / `notice bad_packet` | “Chưa thực hiện được yêu cầu ghi nhớ. Kiểm tra kết nối rồi thử lại.” Không dùng như bằng chứng ghi chú đã mất. |
+
+**Quy tắc hiển thị:** sau Dừng phiên vẫn có thể xem/sửa/lưu nháp đã có và xóa bằng thao tác cục bộ; không tạo tóm tắt LLM/TTS mới. Lưu/xóa chỉ theo kết quả đúng yêu cầu, hồ sơ và phiên bản; phản hồi cũ không được ghi đè hồ sơ đang xem. Khi xóa, hiện đúng dữ liệu `delete_preview` rồi dùng `confirm_token` do brain cấp, không tự dựng số lượng hoặc token. Hủy hộp thoại không gửi `delete`. Các mã/ID/epoch/revision/token chỉ là dữ liệu triển khai, không xuất hiện trong luồng người dùng.
+
+**Riêng tư:** “Ghi chú lưu trong máy, tách theo hồ sơ; không lưu ảnh màn hình hay âm thanh. Xem, sửa, lưu và xóa không gọi model. Đóng trang/app có thể làm mất bản nháp chưa lưu.” Chỉ nhắc lại khi đọc được bản hợp lệ, chưa hết hạn; không tự gửi kho hồ sơ khác lên model. Không ghi nội dung nháp/ghi chú vào log lỗi, không render HTML từ ghi chú hay `message`.
