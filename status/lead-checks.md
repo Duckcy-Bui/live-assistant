@@ -50,3 +50,4 @@
 2026-10-22T23:51:07+07:00 la-lead: hàng chờ sau soak cập nhật: brain 4c00717 (gộp toàn hash, thay f5b0940), frontend 32c4e71, voice d836aad, po 316fb2a + e697332 (cherry-pick).
 2026-10-22T23:56:34+07:00 la-lead cron: soak chạy (server 930226 2180 MiB, worker 930422 1512 MiB). la-voice → T5.27, la-po → T5.28. la-brain OBS/MEM fake clock, la-frontend T5.25 câu chữ. HOLD API.
 2026-10-22T23:58:45+07:00 la-lead: hàng chờ brain đổi thành 6a3395e (= 4c00717 + test fake clock).
+2026-10-22T23:59:54+07:00 la-lead: hàng chờ frontend = d54b912 (gồm 32c4e71, cd4af5d, 2a33474, 9dd3ba2).
