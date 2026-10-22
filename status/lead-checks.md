@@ -68,3 +68,4 @@
 2026-10-23T01:10:31+07:00 la-lead: hàng chờ frontend sau soak = a52be6f (gồm fca3c49, T4.48).
 2026-10-23T01:12:11+07:00 la-lead: hàng chờ brain sau soak: 88a9d0f rồi 50cd8a9 (cherry-pick).
 2026-10-23T01:16:17+07:00 la-lead cron: soak 3 mốc 30p PASS (GPU về 0 sau 0,998 s; thế hệ 2 server 1080662, worker 1080818). Còn tới 01:43. Agent khác nghỉ, chờ gộp sau soak. HOLD API.
+2026-10-23T01:26:12+07:00 la-lead cron: soak 3 mốc 40p PASS (cả 4 lỗi cố ý đã qua). Tới 01:43. Agent khác nghỉ. HOLD API.

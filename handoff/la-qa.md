@@ -130,3 +130,8 @@ Tại1672s:34done,tabhidden,guard0/error0/workerrestart0/0violation,VRAM3692. Ob
 ## 2026-10-23T01:14:09+07:00 — restart30p PASS, tiếp tục chạy
 Actionserver_restart1800.652293839s;observerGPUqueryempty1801.650031328s,oldserver1029113/worker1029247khôngcònsống. Cậntrênclear0.997737489s từactiontrướcSIGTERM,≤5s;clockdrift~0.00008s. Workerthếhệ2server1080662/worker1080818lênsauGPU0,khôngWhispertrùng. Welcome newsession s_bd81056cfc927823 (cũs_65d77f5671940716),resumed=false,nghe/nhìnbật,hidden. Tại1819s37done,guard0/error0/restartunexpected0/0violation,VRAM3692.
 ObserverPTY2580windowđến1845srồihoànthànhsummary;NodePTY96365tiếpchạytới3600s,foreground2400s. Raw/observerởmainbench/results/s520-3. Chưađạt60phút/chưađượcbáokếtthúcslot;API0/GET0. Handofftiếp≤15phút,WIPcheckpoint45p(cuối69fbff100:58:52).
+
+## 2026-10-23T01:24:22+07:00 — soak3 checkpoint40p c591024
+Foreground2400.438815889s:visible,tranggiữnewsessions_bd81056cfc927823. Tại2427.888s49done/23hidden,guard0/TTSerror0/workerrestartunexpected0/0violation,moneyOK,VRAM3692MiB. Cả4faultWS/nền/restart/foregroundđãđạtphầnhànhvi;chưađủ60p.
+WIPc591024đãlưusnapshot40pnén+SHA+summary/CSVvàobserverraw271mẫu/summary. CậntrênGPUclear0.997737489s,clockdriftmax0.000241847s. ObserverPTY2580exit0;NodePTY96365tiếpchạy;timerend01:43:08.
+Bước tiếp đủ60p,tựshutdownownedserver/FF,kiểmGPU0/8770trống/profile+pidfile/socketđãdọn,rồicopy/nénraw/summaryCSV/báocáo/commit. GiữAPI0/GET0 vàslotGPUQAđếnkhibáoxong. Chưađổimainapp,khôngtestT5.11xen.

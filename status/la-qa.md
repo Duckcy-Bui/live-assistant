@@ -115,3 +115,5 @@
 - 2026-10-23T00:53:46+07:00 Soak3 phút10: WSclose600.765s đãresume cùngsession s_65d77f5671940716;13done,guard0/error0/workerrestart0/0violation,VRAM3692MiB. Timerstart00:43:08;đanggiữGPU/API0/GET0.
 
 - 2026-10-23T01:14:09+07:00 Soak3 restart30pPASS:GPUzero cậntrên0.997738s,oldpidserver/workerđãthoát;thếhệ2active/newsessions_bd81056cfc927823,tabhidden/nghe/nhìn.37done,guard0/error0/workerrestart0/moneyOK. Tiếp60p,API0/GET0.
+
+- 2026-10-23T01:24:22+07:00 Soak3 phút40PASS:foreground2400.439s,samenewsession,49done/23hidden,guard0/error0/unexpectedrestart0/0violation. WIPc591024gồmobserver271mẫu/GPUclearupper0.997738s. Tiếp60pđến01:43:08,API0/GET0.
