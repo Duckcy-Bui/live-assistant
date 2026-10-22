@@ -39,3 +39,6 @@
 - 2026-10-22 19:28 xong VoiceSession (23d4dad): 92/92 test pass. Đã trả lời la-qa về T4.4: đo click trong trang trên cùng AudioContext; đo thì tắt AEC; output_latency_ms=null nếu không tách được đường vào; trace L-14 ở 23d4dad
 - 2026-10-22 19:29 bắt đầu: bridge voice cho tầng /ws (server/voice/bridge.py + test tích hợp) và kế hoạch đo full-duplex GĐ3
 - 2026-10-22 19:34 bridge xong (319757f, 96 test pass). Chốt với la-brain API prefetch: speak(turn, prefetch=True) / await promote() / cancel() trước promote không gửi tts_stop. Bắt đầu L-17: cửa sổ 5 s, turn_pending, gửi ngay (phím + 'xong'/'hết')
+- 2026-10-22 19:39 xong L-17/L-22 phía voice (c9a3295, contract 8f2880b), bridge (319757f); 105 test pass. Cần la-frontend: turn_commit, turn_pending, nối make_voice_factory, truyền t_ms vào feed_mic. Tiếp: kế hoạch đo full-duplex GĐ3
+- 2026-10-22 19:43 xong chuẩn bị GĐ3 full-duplex (7ba5cb7): cờ half_duplex=false + threshold_while_speaking, trace xác suất VAD (vad_trace_path, chỉ số), duplex_sweep, engine TTS fixture 0đ, cue_prompter; kế hoạch docs/spike/full-duplex-plan.md (M1 tự ngắt, M2 bắt nói chen, M3 WER câu nói chen, M4 media). 110 test pass
+- 2026-10-22 19:44 bắt đầu: nạp sẵn và làm nóng (Whisper/Silero/Piper), health/ready cho voice, chạy thử 30 phút theo dõi VRAM

@@ -12,3 +12,5 @@
 - 2026-10-22T19:25:19+07:00 — T0.3b review ce8fc4e: 19 test ops PASS; systemd-analyze verify PASS; chưa bật service/reboot. Đã merge main vào la-brain theo chỉ đạo. Tiếp đồng bộ L-13/L-14 và chuẩn bị GĐ2 offline.
 
 - 2026-10-22T19:27:43+07:00 — Bắt đầu T4.1 sau merge main; runtime async/hedge/ledger/orchestrator, test offline trước 1 lượt API thật theo task.
+
+- 2026-10-22T19:42:18+07:00 | doing | T4.1 runtime async/ledger đã có; đang nối L17/L22 và Speaker budget=turn_gate; chưa gọi API thêm.

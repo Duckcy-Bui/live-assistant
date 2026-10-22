@@ -12,3 +12,4 @@
 2026-10-22T19:18:17+07:00 la-lead: bench TTFT: Haiku4.5 8/8 p90 3,357s; Sonnet 4/8, Gemini 4/8 timeout 30s → hướng L-11: Haiku mặc định, hedge cùng họ Claude
 2026-10-22T19:26:55+07:00 la-lead cron: 5/5 la-* đang chạy GĐ2 (T4.1–T4.5); không có quota/chặn/treo; chờ chủ dự án trả lời Q1–Q4 (GĐ1)
 2026-10-22T19:36:16+07:00 la-lead cron: 5/5 la-* đang chạy GĐ2 (voice bridge 319757f xong, brain T4.1, frontend T4.3, qa T4.4, po T4.5); không có quota/chặn/treo
+2026-10-22T19:46:17+07:00 la-lead cron: 5/5 la-* đang chạy (brain T4.1 L17/L22, voice warmup/health, frontend T4.3+turn_commit, qa T4.4, po T4.7); la-qa "treo" 19:44 là báo nhầm, đã giao sửa watchdog
