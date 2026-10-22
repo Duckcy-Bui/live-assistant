@@ -259,7 +259,7 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         await self.command('Nói lại',5)
         self.assertEqual(self.voice.streams[-1].text,'Chưa có câu trả lời đã đọc để nhắc lại.')
 
-    async def test_budget_exhausted_controls_still_work_without_tts(self):
+    async def test_budget_exhausted_controls_still_work_without_paid_tts(self):
         self.assertTrue(await self.ledger.reserve('spent',100)); self.ledger.mark_unknown('spent')
         await self.command('Nghĩ kỹ')
         self.assertFalse(self.brain.next_heavy)
@@ -267,7 +267,9 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ctx.controls['vision'],'paused')
         await self.command('Dừng phiên',3)
         self.assertFalse(self.ctx.active)
-        self.assertFalse(self.voice.streams)
+        # L-47 tạo stream để thử TTS trong máy; fake này đòi 3đ nên không reserve được.
+        self.assertTrue(self.voice.streams)
+        self.assertEqual(set(self.ledger.snapshot()['requests']), {'spent'})
         self.assertEqual(self.provider.calls,0)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],100)
 
@@ -278,7 +280,8 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ctx.frame_requests,1)
         self.assertEqual(self.ctx.controls['vision'],'on')
         self.assertIn('Đã tiếp tục nhìn cửa sổ',self.messages())
-        self.assertFalse(self.voice.streams)
+        self.assertTrue(self.voice.streams)
+        self.assertEqual(set(self.ledger.snapshot()['requests']), {'spent'})
         self.assertEqual(self.provider.calls,0)
 
     async def test_flag_false_preserves_prefix_behavior(self):
