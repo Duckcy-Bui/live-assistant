@@ -307,7 +307,7 @@ def test_example_toml_matches_defaults():
         t = t.fallback
     assert [c[:2] for c in chain] == [('vieneu_local', 'vieneu-v3-turbo'), ('openai', 'gpt-4o-mini-tts'),
                                       ('piper', 'vi_VN-vais1000-medium')]
-    assert all(c[3] == '~/.config/shopaikey/key' for c in chain)
+    assert all(c[3] == d.tts.key_path == '~/.config/shopaikey/live-assistant.key' for c in chain)   # L-42, mọi tầng
     assert cfg.tts.voice == 'Ngọc Huyền' and cfg.tts.fallback.instructions.startswith('Nói tiếng Việt')
     assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([1.0, 2.8], [-0.5, 1.5])   # L-37, T4.40
 

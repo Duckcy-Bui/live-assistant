@@ -1,6 +1,6 @@
 """T1.2: thử các model TTS tiếng Việt qua ShopAIKey, đo độ trễ ra tiếng và ước tính chi phí.
 
-Key chỉ đọc từ ~/.config/shopaikey/key, không bao giờ in ra.
+Key chỉ đọc qua [tts].key_path của config/config.toml (L-42: ~/.config/shopaikey/live-assistant.key), không bao giờ in ra.
 Kết quả: tests/fixtures/tts/<model>__<voice>__<câu>.mp3 và tests/fixtures/tts/manifest.json.
 
 Chạy:  .venv/bin/python server/voice/spike/tts_probe.py --plan main      (chỉ in kế hoạch + ước tính, không gọi API)
@@ -56,7 +56,9 @@ PLANS = {
 
 
 def key():
-    return open(os.path.expanduser('~/.config/shopaikey/key')).read().strip()
+    from server.voice.config import REPO_ROOT, load_voice_config
+    from server.voice.tts.base import read_shop_key
+    return read_shop_key(load_voice_config(REPO_ROOT / 'config/config.toml').tts.key_path)
 
 
 def billing_usage_usd():

@@ -29,7 +29,7 @@ local_files_only = true          # không gọi huggingface.co lúc khởi độ
 
 [tts]
 base_url = "https://api.shopaikey.com"
-key_path = "~/.config/shopaikey/key"
+key_path = "~/.config/shopaikey/live-assistant.key"   # L-42: key riêng của Live Assistant
 timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25

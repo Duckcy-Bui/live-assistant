@@ -28,7 +28,7 @@ from pathlib import Path
 
 import httpx
 
-from server.voice.config import MAIN_ROOT, TtsConfig
+from server.voice.config import MAIN_ROOT, REPO_ROOT, TtsConfig, load_voice_config
 from server.voice.tts.base import credit_to_vnd, read_shop_key
 
 USAGE_PATH = '/v1/dashboard/billing/usage'
@@ -40,9 +40,19 @@ def cents_to_vnd(cents: float) -> float:
     return cents / 100 * credit_to_vnd()
 
 
-def fetch_usage_cents(client: httpx.Client | None = None, key_provider=None, base_url: str | None = None) -> float:
+CONFIG = REPO_ROOT / 'config/config.toml'
+
+
+def shop_config(path: Path | None = CONFIG) -> TtsConfig:
+    """key_path và base_url lấy từ [tts] của config chung (L-24, L-42: key riêng của Live Assistant). Không có file
+    thì dùng mặc định của TtsConfig. Chỉ đọc ĐƯỜNG DẪN, không đọc key ở đây."""
+    return load_voice_config(path).tts if path and Path(path).exists() else TtsConfig()
+
+
+def fetch_usage_cents(client: httpx.Client | None = None, key_provider=None, base_url: str | None = None,
+                      config: Path | None = CONFIG) -> float:
     """Đúng 1 GET. Lỗi thì ném RuntimeError không chứa key."""
-    cfg = TtsConfig()
+    cfg = shop_config(config)
     key = (key_provider or (lambda: read_shop_key(cfg.key_path)))()
     own = client is None
     client = client or httpx.Client(timeout=20.0)
@@ -77,8 +87,9 @@ def ledger_snapshot(path: Path = LEDGER, day: str | None = None) -> dict | None:
             'unknown_vnd': by.get('unknown', {}).get('vnd', 0.0)}
 
 
-def snapshot(client: httpx.Client | None = None, key_provider=None, ledger_path: Path | None = LEDGER) -> dict:
-    cents = fetch_usage_cents(client, key_provider)
+def snapshot(client: httpx.Client | None = None, key_provider=None, ledger_path: Path | None = LEDGER,
+             config: Path | None = CONFIG) -> dict:
+    cents = fetch_usage_cents(client, key_provider, config=config)
     return {'at': dt.datetime.now().astimezone().isoformat(timespec='seconds'),   # giống `date -Is`
             'total_usage_cents': cents, 'vnd': round(cents_to_vnd(cents), 4), 'vnd_per_usd': credit_to_vnd(),
             'endpoint': USAGE_PATH, 'ledger': ledger_snapshot(ledger_path) if ledger_path else None}
@@ -132,6 +143,7 @@ def main(argv=None) -> int:
     ap.add_argument('--ledger-before')
     ap.add_argument('--ledger-after')
     ap.add_argument('--no-ledger', action='store_true', help='không chụp kèm ledger')
+    ap.add_argument('--config', type=Path, default=CONFIG, help='lấy [tts].key_path/base_url từ file này')
     a = ap.parse_args(argv)
     if a.diff:
         res = diff(json.loads(a.diff[0].read_text()), json.loads(a.diff[1].read_text()), a.ledger_before,
@@ -140,7 +152,7 @@ def main(argv=None) -> int:
         return 0
     if not a.out:
         ap.error('cần --out hoặc --diff')
-    snap = snapshot(ledger_path=None if a.no_ledger else LEDGER)
+    snap = snapshot(ledger_path=None if a.no_ledger else LEDGER, config=a.config)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(snap, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in snap.items() if k != 'ledger'}, ensure_ascii=False))
