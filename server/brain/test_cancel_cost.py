@@ -129,7 +129,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_idle_and_drain_deadline_keep_unknown_and_warning(self):
         for policy, code in [(replace(self.policy,stream_idle_timeout_s=.02),'stream_idle_timeout'),
-                             (replace(self.policy,drain_timeout_s=.02),'drain_timeout')]:
+                             (replace(self.policy,drain_timeout_s=.02),'drain_90s')]:
             body=ControlledSSE([start(input_tokens=100)])
             engine=self.engine([body],policy=policy); task=await self.begin(engine,body)
             await self.cancel(task); await asyncio.wait_for(engine.wait_drained(),1)
@@ -137,7 +137,8 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.ends()[-1]['outcome'],code)
             warning=next(e for e in reversed(self.trace) if e['type']=='drain_warning')
             self.assertEqual(warning['level'],'WARNING')
-            self.assertEqual(warning['outcome'],code)
+            self.assertEqual(warning['reason'],'idle_30s' if code=='stream_idle_timeout' else code)
+            self.assertEqual(warning['request_id'],warning['attempt_id'])
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],40)
 
     async def test_capacity_evicts_oldest_not_new_foreground(self):
@@ -151,7 +152,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
             await asyncio.sleep(.001)
         self.assertTrue(bodies[0].closed)
         self.assertTrue(all(not b.closed for b in bodies[1:]))
-        self.assertEqual(next(e for e in self.trace if e['type']=='drain_warning')['outcome'],'drain_capacity')
+        self.assertEqual(next(e for e in self.trace if e['type']=='drain_warning')['reason'],'pool_full')
 
     async def test_close_session_defers_provider_close_until_drain(self):
         body=ControlledSSE([start(input_tokens=100)],[{'type':'message_delta','usage':{'output_tokens':2}}])
@@ -199,3 +200,24 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.text,'ok')
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assertTrue(body.closed)
+
+    async def test_message_stop_does_not_close_before_physical_eof(self):
+        body=ControlledSSE([start(input_tokens=100),text('ok'),
+                           {'type':'message_delta','usage':{'output_tokens':2}}, {'type':'message_stop'}])
+        engine=self.engine([body]); task=await self.begin(engine,body)
+        self.assertFalse(task.done()); self.assertFalse(body.closed)
+        await self.cancel(task)
+        self.assertFalse(body.closed)
+        body.release.set(); await engine.wait_drained()
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+
+    async def test_invalid_sse_is_drained_without_fourth_early_close_reason(self):
+        body=ControlledSSE([start(input_tokens=-1),text('must not forward')])
+        engine=self.engine([body]); task=await self.begin(engine,body)
+        self.assertFalse(body.closed)
+        await self.cancel(task)
+        self.assertFalse(body.closed); self.assertFalse(self.output)
+        body.release.set(); await engine.wait_drained()
+        self.assertEqual(self.ends()[0]['outcome'],'invalid_sse')
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],20)
+        self.assertFalse([e for e in self.trace if e['type']=='drain_warning'])

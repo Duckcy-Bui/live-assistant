@@ -51,43 +51,44 @@ class AsyncProvider:
             except TimeoutError:
                 raise ProviderError("header_timeout") from None
             try:
-                if response.status_code != 200:
-                    raise ProviderError("http_" + str(response.status_code))
-                if "text/event-stream" not in response.headers.get("content-type", ""):
-                    raise ProviderError("not_sse")
+                invalid = ('http_' + str(response.status_code)) if response.status_code != 200 else (
+                    'not_sse' if 'text/event-stream' not in response.headers.get('content-type', '') else None)
+                stopped = False
                 async for line in idle_lines(response, read_idle_timeout_s):
-                    if line.startswith("data:"):
-                        part = line[5:].removeprefix(" ")
-                        size += len(part)
-                        if size > 1_000_000:
-                            raise ProviderError("sse_too_large")
-                        parts.append(part)
-                        continue
-                    if line or not parts:
-                        continue
-                    data = json.loads("\n".join(parts)); parts, size = [], 0
-                    kind = data.get("type")
-                    if kind == "error" or "error" in data:
-                        raise ProviderError("upstream_error")
-                    if kind == "message_start":
-                        raw_usage.update(data["message"].get("usage", {}))
-                    elif kind == "message_delta":
-                        raw_usage.update(data.get("usage", {}))
-                    elif kind == "content_block_delta" and data["delta"].get("type") == "text_delta":
-                        text = data["delta"]["text"]
-                        if not isinstance(text, str):
-                            raise ProviderError("invalid_text")
-                        if text:
-                            yield StreamEvent("text", text=text, elapsed_s=time.monotonic() - start)
-                    elif kind == "message_stop":
-                        yield StreamEvent("done", elapsed_s=time.monotonic() - start)
-                        return
-                    if kind in {"message_start", "message_delta"} and "input_tokens" in raw_usage:
-                        usage = Usage(raw_usage["input_tokens"], raw_usage.get("output_tokens", 0),
-                                      raw_usage.get("cache_read_input_tokens", 0),
-                                      raw_usage.get("cache_creation_input_tokens", 0))
-                        yield StreamEvent("usage", usage=usage, elapsed_s=time.monotonic() - start, usage_source=kind)
-                raise ProviderError("truncated_stream")
+                    if line is None:
+                        invalid = invalid or 'invalid_sse'
+                    if invalid or stopped:
+                        continue  # L-36: dữ liệu lỗi vẫn đọc hết byte, không tự đóng sớm.
+                    try:
+                        if line.startswith('data:'):
+                            part = line[5:].removeprefix(' ')
+                            size += len(part)
+                            if size > 1_000_000: raise ProviderError('sse_too_large')
+                            parts.append(part)
+                            continue
+                        if line or not parts: continue
+                        data = json.loads('\n'.join(parts)); parts, size = [], 0
+                        kind = data.get('type')
+                        if kind == 'error' or 'error' in data: raise ProviderError('upstream_error')
+                        if kind == 'message_start': raw_usage.update(data['message'].get('usage', {}))
+                        elif kind == 'message_delta': raw_usage.update(data.get('usage', {}))
+                        elif kind == 'content_block_delta' and data['delta'].get('type') == 'text_delta':
+                            text = data['delta']['text']
+                            if not isinstance(text, str): raise ProviderError('invalid_text')
+                            if text: yield StreamEvent('text', text=text, elapsed_s=time.monotonic()-start)
+                        elif kind == 'message_stop':
+                            stopped = True  # Đợi EOF vật lý; không đóng ngay ở dấu kết thúc JSON.
+                        if kind in {'message_start', 'message_delta'} and 'input_tokens' in raw_usage:
+                            usage = Usage(raw_usage['input_tokens'], raw_usage.get('output_tokens', 0),
+                                raw_usage.get('cache_read_input_tokens', 0), raw_usage.get('cache_creation_input_tokens', 0))
+                            yield StreamEvent('usage', usage=usage, elapsed_s=time.monotonic()-start, usage_source=kind)
+                    except (ProviderError, ValueError, KeyError, TypeError, AttributeError, UnicodeError):
+                        invalid = 'invalid_sse'
+                        parts, size = [], 0
+                if invalid: raise ProviderError(invalid)
+                if not stopped: raise ProviderError('truncated_stream')
+                yield StreamEvent('done', elapsed_s=time.monotonic()-start)
+
             finally:
                 await manager.__aexit__(None, None, None)
         except asyncio.CancelledError:
@@ -105,17 +106,27 @@ async def idle_lines(response, timeout):
     """Đếm timeout theo byte nhận, không theo dòng SSE/token; không giữ nội dung trên đĩa."""
     iterator = response.aiter_bytes().__aiter__()
     pending = b''
+    dropping = False
+    def decode(line):
+        try: return line.decode('utf-8').rstrip('\r')
+        except UnicodeError: return None
     while True:
         try:
             chunk = await asyncio.wait_for(anext(iterator), timeout)
         except StopAsyncIteration:
-            if pending: yield pending.decode('utf-8').rstrip('\r')
+            if pending: yield decode(pending)
             return
         except TimeoutError:
             raise ProviderError('stream_idle_timeout') from None
+        if dropping:
+            if b'\n' not in chunk: continue
+            chunk = chunk.split(b'\n', 1)[1]
+            dropping = False
         pending += chunk
         while b'\n' in pending:
             line, pending = pending.split(b'\n', 1)
-            yield line.decode('utf-8').rstrip('\r')
+            yield decode(line) if len(line) <= 1_000_000 else None
         if len(pending) > 1_000_000:
-            raise ProviderError('sse_too_large')
+            pending = b''
+            dropping = True
+            yield None  # Lỗi parse, vẫn drain byte tới EOF hoặc ba trần L-36.
