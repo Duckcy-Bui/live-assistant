@@ -33,3 +33,5 @@
 - 2026-10-22T20:59:21+07:00 T4.12 live đang chạy: serverQA pid472575, PTY75332, ready/CSPđạt, đúng1GPUprocess2180MiB. Bench16lượt đã bắt đầu; SERVER_REVb514192, HEADstartup8ac4e3e runtimeequal. Ledger trước546.60346đ (không phải327đ cũ).
 
 - 2026-10-22T21:01:39+07:00 T4.12 live baseline đang chạy 5/16; không sửa cấu hình. Checkpoint chi tăng 243.13đ; server472575/PTy75332/GPUđược cấp riêng. Chưa kết luận nghiệm thu.
+
+- 2026-10-22T21:04:26+07:00: baseline đang 13/16, chi tăng 497.27đ; server472575 trongPTY75332, benchPTY31341. N01:key turn5 không audio/L25cancel, total3played0failed_segs[]; đã báo lead. Không sửa code/config trongrun.

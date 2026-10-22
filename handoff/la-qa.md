@@ -39,3 +39,6 @@ Giữ nguyên mã đã review, HEAD QA a1ac26c. Chưa nhận **GO GPU**, chưa b
 
 ## GO GPU — 2026-10-22T20:58:35+07:00
 Lead đã cấp GO GPU20:58, SERVER_REV=b514192. Đã kiểm8770trống/GPUkhôngprocess; được bật đúng launcher từ cây chính và chạy16lượt baseline trướcL29. XongCtrl+C đúngsessionQA, kiểm8770vàGPUrồibáo. Không sửa config hay thiếtbị.
+
+## Runtime đang hoạt động
+2026-10-22T21:04:26+07:00: baseline đang 13/16, chi tăng 497.27đ; server472575 trongPTY75332, benchPTY31341. N01:key turn5 không audio/L25cancel, total3played0failed_segs[]; đã báo lead. Không sửa code/config trongrun.
