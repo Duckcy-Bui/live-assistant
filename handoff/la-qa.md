@@ -226,3 +226,7 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Main merge09bb748 lúc04:03:03 SAUshutdown;first-parent1167e16 vẫn giữ app/harness như a36de7c. Provenance nêu rõ không lấy code sau đo làm bản chạy.
 - T4.67 code38d5725+585e7e2,76PASS OFFLINE_GUARD; chốt tiền sau shutdown bằng GET/diff trongPLAN; không tự mở API. Test: venvchung/bin/python, exec OFFLINE_GUARD rồi pytest -c tests/pytest.ini tests/test_continuous_runner.py tests/test_live_selftest.py -q. Đọc summary offline: python3 -m bench.soak_summary RAW --out-dir OUT.
 - Bước tiếp: lead review/gộp report; đo C/T4.55/T4.56 chờ GO mới. Không tự retry soak, không API/GET/GPU khi chưa có grant.
+
+2026-10-23T04:09:21+07:00 — BẮT ĐẦU T4.68 C theo GOlead04:08: SERVER_REV62fd72e, candidate sạch; runner main30b00ee (HEAD2eabe26 chỉ điều phối), GPU/8770trống kiểm04:08:48.22ca coral/fresh/L33/JPEG90, cap1000đ; usagebefore/case/prelude/aftershutdown bắtbuộc; Haiku4.5, Sonnet tắt. Chuẩn bịpreflight/startup, chưa gọi generation.
+
+2026-10-23T04:15:54+07:00 — C RUNNING T4.68: 14ca,1prelude;shop+128.2645đ/1000, ledger+128.25150. ServerPTY14353/PID1477358,worker1477484;runnerPTY61504.62fd72e candidate, mainrunner30b00ee. Chưa lỗi; C04think notice thinking_deep/Haiku4.5. Tiếp đủ22ca; so attempt_start/end ở traceoffset195620 chờdrain, Ctrl+C đúngPTY14353, kiểmcleanup rồi GETaftershutdown/diff bắtbuộc. Thu trace/header_ms mỗiattempt, p50/p90/noheader,commit reportT4.68-C. Không API khác.
