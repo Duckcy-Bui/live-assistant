@@ -1,0 +1,7 @@
+luot,model_thuc_te,token_vao,token_ra,llm_vnd,tts_vnd,tts_theo_giong,trong_do_da_huy_vnd,tong_vnd,tong_credit,credit_to_vnd,uoc_tinh,con_khoan_chua_xac_dinh,xong,trang_thai,da_gui_chu_giong_shop
+6,claude-haiku-4-5-20251001,100,10,0.4875,2.5,openai:2.5,0,2.9875,0.0009192307692307692,3250,true,true,true,Ước tính — còn khoản chưa xác định,true
+5,claude-haiku-4-5-20251001,1000,0,5,0,,0,5,0.0015384615384615385,3250,false,true,true,Ước tính — còn khoản chưa xác định,false
+4,claude-haiku-4-5-20251001,200,20,0.975,0.55555,openai:0.55555;vieneu_local:0,1.04305,1.53055,0.00047093846153846154,3250,true,false,true,Ước tính,true
+3,claude-haiku-4-5-20251001,700,70,3.4125,0,piper:0,1.4625,3.4125,0.00105,3250,true,false,true,Ước tính,false
+2,"claude-haiku-fixture, claude-haiku-4-5-20251001",280,28,1.365,1.23456,openai:1.23456,0,2.59956,0.0007998646153846153,3250,true,false,true,Ước tính,true
+1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00015,3250,true,false,true,Ước tính,false

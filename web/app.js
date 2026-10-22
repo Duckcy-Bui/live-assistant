@@ -37,6 +37,16 @@ function thongBao(chu) {
   $('thong-bao').textContent = chu;
 }
 
+// T5.31: vùng đọc riêng cho trình đọc màn hình: lời nói đã chốt, câu trả lời xong, lúc bắt đầu đếm ngược.
+// Không đọc từng mẩu chữ đang stream hay mỗi giây đếm ngược. Xoá rồi ghi lại để câu trùng vẫn được đọc.
+let henDoc = null;
+function docChoTrinhDoc(chu) {
+  const el = $('doc-hoi-thoai');
+  el.textContent = '';
+  clearTimeout(henDoc);
+  henDoc = setTimeout(() => { el.textContent = chu; }, 50);
+}
+
 // Đếm cho smoke test và file số đo.
 const dem = { qsUngVien: 0, qsHuy: 0, qsYeuCau: 0, qsReset: 0, dungLoaMs: [], audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
 
@@ -561,6 +571,13 @@ function veKiemMic() {
   const kl = danhGiaMic(kiemTB.mau);
   $('tb-mic-chu').textContent = !mc.stream ? CHU_THIET_BI.chuaBatMic : mc.tamNghe ? CHU_THIET_BI.tamNghe : CHU_THIET_BI[kl.ketQua];
   kiemTB.ketLuan = kl;
+  // T5.31: meter cho trình đọc màn hình (cập nhật 2 lần/giây, không phải mỗi khung hình)
+  const m = kiemTB.cuoi;
+  const vm = $('tb-vach-mic');
+  vm.setAttribute('aria-valuenow', String(m ? Math.max(-60, Math.round(m.rmsDb)) : -60));
+  // ui-copy 18: tín hiệu thấp không có nghĩa là hoàn toàn không có tiếng; số cùng giá trị aria-valuenow
+  vm.setAttribute('aria-valuetext', !m ? 'Chưa có số đo' : m.rmsDb <= -60 ? 'Mức âm rất thấp'
+    : `${Math.round(m.rmsDb)} đề xi ben so với mức tối đa`);
 }
 setInterval(veKiemMic, 500);
 
@@ -849,9 +866,11 @@ function hienDemNguoc(turn, deadlineMayChu, remainingMs) {
   // Có offset đồng hồ thì theo deadline_ms (đồng hồ máy chủ); chưa có thì theo remaining_ms.
   cho.commitAtTrang = ketNoi.dongHo && typeof deadlineMayChu === 'number' ? ketNoi.sangGioTrang(deadlineMayChu) : Date.now() + remainingMs;
   luotHienTai = turn;
+  const moi = $('dem-nguoc').hidden;
   $('dem-nguoc').hidden = false;
   clearInterval(cho.hen);
   veXuLy();
+  if (moi) docChoTrinhDoc($('dem-nguoc-chu').textContent);   // đọc một lần khi bắt đầu chờ
   cho.hen = setInterval(veXuLy, 200);
 }
 
@@ -1054,6 +1073,7 @@ const ketNoi = new KetNoi({
           el.textContent = m.text;
           el.classList.toggle('tam', !m.final);   // chữ tạm (final:false) in nghiêng
           if (m.final && m.turn === cho.turn) anDemNguoc();
+          if (m.final && m.text) docChoTrinhDoc(`Bạn nói: ${m.text}`);
         }
         break;
       case 'assistant_text':
@@ -1072,6 +1092,7 @@ const ketNoi = new KetNoi({
         } else {
           el.textContent = (m.text ?? '') + (m.interrupted ? ' (bị ngắt)' : '');
         }
+        if (el.textContent) docChoTrinhDoc(`Trợ lý trả lời: ${el.textContent}`);
         break;
       }
       case 'tts_start':
@@ -1247,7 +1268,8 @@ $('form-chu').onsubmit = (e) => {
   $('o-chu').value = '';
 };
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && phien === 'active') {
+  // T5.31: Esc trên ô chọn đang mở để đóng danh sách, không hủy câu trả lời.
+  if (e.key === 'Escape' && phien === 'active' && !(e.target instanceof HTMLSelectElement)) {
     e.preventDefault();
     dungTraLoi('esc');
     return;
@@ -1255,7 +1277,7 @@ document.addEventListener('keydown', (e) => {
   // L-17: Enter/Space gửi ngay lượt đang chờ; không bắt phím khi đang gõ chữ hay đang đứng trên nút/ô chọn.
   if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
     const el = e.target;
-    if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, [contenteditable]'))) return;
+    if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, summary, a, [contenteditable], [role="button"], [tabindex]'))) return;
     if (guiNgay('key')) e.preventDefault();
   }
 });

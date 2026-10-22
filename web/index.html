@@ -12,6 +12,7 @@
     <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ.</p>
     <p id="che-do" class="ghi-chu"></p>
   </header>
+  <main id="noi-dung">
 
   <details id="gioi-thieu" class="khoi" open>
     <summary>Trước khi bắt đầu</summary>
@@ -25,10 +26,11 @@
     </ul>
   </details>
 
-  <section class="khoi den" aria-live="polite">
-    <span><b>Hệ thống</b> <span id="den-he-thong">Đang kiểm tra…</span></span>
-    <span><b>Kết nối</b> <span id="den-ket-noi">Đang kết nối…</span></span>
-    <span><b>Phiên</b> <span id="den-phien">Chưa bắt đầu</span></span>
+  <section class="khoi den" aria-labelledby="tieu-de-trang-thai">
+    <h2 id="tieu-de-trang-thai" class="sr-only">Trạng thái</h2>
+    <span><b>Hệ thống</b> <span id="den-he-thong" aria-live="polite">Đang kiểm tra…</span></span>
+    <span><b>Kết nối</b> <span id="den-ket-noi" aria-live="polite">Đang kết nối…</span></span>
+    <span><b>Phiên</b> <span id="den-phien" aria-live="polite">Chưa bắt đầu</span></span>
     <span id="giu-thuc" class="ghi-chu"></span>
     <span><b>Nghe</b> <span id="den-nghe">Chưa bắt đầu</span></span>
     <span><b>Nhìn</b> <span id="den-nhin">Chưa chia sẻ cửa sổ</span></span>
@@ -37,7 +39,8 @@
     <span id="den-chi-phi-them" class="ghi-chu"></span>
   </section>
 
-  <section class="khoi" id="vung-dieu-khien">
+  <section class="khoi" id="vung-dieu-khien" aria-labelledby="tieu-de-dieu-khien">
+    <h2 id="tieu-de-dieu-khien" class="sr-only">Điều khiển</h2>
     <div class="nut">
       <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
       <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bấm Bắt đầu để mở lại.">Dừng phiên</button>
@@ -52,7 +55,7 @@
       <button id="btn-quan-sat" type="button" hidden title="Khi cửa sổ đổi, có thể gửi ảnh để gợi ý; vẫn tính tiền dù trợ lý im lặng. Nút này không tự bật nhìn, micro hoặc mở rộng nguồn chia sẻ.">Tự quan sát: Tắt</button>
       <label title="Bật khi nghe bằng tai nghe: trợ lý nghe cả lúc đang nói để bạn nói chen. Dùng loa thì để tắt, tránh trợ lý tự nghe tiếng mình."><input type="checkbox" id="tai-nghe"> Tôi đang dùng tai nghe</label>
     </div>
-    <p id="dem-nguoc" class="dem-nguoc" role="status" hidden>
+    <p id="dem-nguoc" class="dem-nguoc" hidden>
       <span id="dem-nguoc-chu"></span>
       <button id="btn-gui-ngay-luot" type="button" title="Enter/Space trên vùng điều khiển, hoặc nói “xong”/“hết” ở cuối câu để gửi ngay.">Gửi ngay</button>
     </p>
@@ -66,7 +69,7 @@
     <summary>Kiểm micro và loa</summary>
     <p class="ghi-chu">Vạch mức và âm thử được xử lý trong trang, không gọi dịch vụ đọc. Khi phiên bật và chưa tạm dừng nghe, lời nói vẫn có thể thành câu hỏi gửi tới trợ lý.</p>
     <p>Micro: <span id="tb-mic">–</span></p>
-    <div class="vach-mic" role="img" aria-label="Mức micro"><div id="tb-vach"></div><div id="tb-dinh"></div></div>
+    <div class="vach-mic" id="tb-vach-mic" role="meter" aria-label="Mức micro" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="Chưa có số đo"><div id="tb-vach"></div><div id="tb-dinh"></div></div>
     <p id="tb-mic-chu" class="ghi-chu" role="status"></p>
     <p>Loa: <span id="tb-loa">–</span> <button id="btn-am-thu" type="button" title="Phát hai tiếng ngắn tạo trong trang, không gọi dịch vụ đọc.">Phát âm thử</button></p>
     <p id="tb-loa-chu" class="ghi-chu" role="status"></p>
@@ -75,8 +78,10 @@
   <section class="khoi">
     <h2>Hội thoại</h2>
     <p class="ghi-chu">Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng.</p>
-    <ol id="hoi-thoai"></ol>
+    <ol id="hoi-thoai" aria-label="Các lượt hội thoại"></ol>
+    <div id="doc-hoi-thoai" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <form id="form-chu">
+      <label for="o-chu" class="sr-only">Gõ câu hỏi</label>
       <input id="o-chu" type="text" maxlength="4000" placeholder="Hoặc gõ câu hỏi rồi Enter" disabled>
       <button id="btn-gui-chu" disabled>Gửi</button>
     </form>
@@ -89,12 +94,12 @@
     <p id="bt-gio" class="ghi-chu">Mức dùng mỗi giờ: chưa đủ số liệu</p>
     <div class="bang-cuon">
       <table id="bt-bang">
-        <thead><tr><th>Lượt</th><th>Model thực tế</th><th>Token vào / ra</th><th>Tiền trả lời (đ)</th><th>Tiền đọc theo giọng (đ)</th>
-          <th>Trong đó đã hủy (đ)</th><th>Tổng credit ($)</th><th>Tổng (đ)</th><th>Trạng thái chi phí</th></tr></thead>
+        <thead><tr><th scope="col">Lượt</th><th scope="col">Model thực tế</th><th scope="col">Token vào / ra</th><th scope="col">Tiền trả lời (đ)</th><th scope="col">Tiền đọc theo giọng (đ)</th>
+          <th scope="col">Trong đó đã hủy (đ)</th><th scope="col">Tổng credit ($)</th><th scope="col">Tổng (đ)</th><th scope="col">Trạng thái chi phí</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong tiền trả lời và tiền đọc, không cộng thêm. $ là credit của shop. Hệ số quy đổi do máy chủ cung cấp.</p>
+    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong tiền trả lời và tiền đọc, không cộng thêm. $ là credit của shop. Hệ số quy đổi do máy chủ cung cấp. Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn.</p>
     <div class="nut"><button id="bt-csv" type="button" title="Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.">Tải CSV</button>
       <span id="bt-thong-bao" class="ghi-chu" role="status"></span></div>
   </section>
@@ -119,16 +124,16 @@
       <label>Tiêu đề <input id="gn-title" maxlength="80"></label>
       <label>Mục tiêu <textarea id="gn-goal" rows="2" maxlength="1500"></textarea></label>
       <fieldset><legend>Việc đã ghi nhận</legend>
-          <div class="gn-hang"><input id="gn-done-0" maxlength="300" placeholder="Việc 1">
-            <select id="gn-src-0"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
-          <div class="gn-hang"><input id="gn-done-1" maxlength="300" placeholder="Việc 2">
-            <select id="gn-src-1"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
-          <div class="gn-hang"><input id="gn-done-2" maxlength="300" placeholder="Việc 3">
-            <select id="gn-src-2"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-0" maxlength="300" placeholder="Việc 1" aria-label="Việc đã ghi nhận 1">
+            <select id="gn-src-0" aria-label="Nguồn thông tin của việc 1"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-1" maxlength="300" placeholder="Việc 2" aria-label="Việc đã ghi nhận 2">
+            <select id="gn-src-1" aria-label="Nguồn thông tin của việc 2"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-2" maxlength="300" placeholder="Việc 3" aria-label="Việc đã ghi nhận 3">
+            <select id="gn-src-2" aria-label="Nguồn thông tin của việc 3"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
       </fieldset>
-      <fieldset><legend>Việc còn dở</legend><input id="gn-pending-0" maxlength="300"><input id="gn-pending-1" maxlength="300"></fieldset>
+      <fieldset><legend>Việc còn dở</legend><input id="gn-pending-0" maxlength="300" aria-label="Việc còn dở 1"><input id="gn-pending-1" maxlength="300" aria-label="Việc còn dở 2"></fieldset>
       <label>Bước tiếp theo <input id="gn-next" maxlength="160"></label>
-      <fieldset><legend>Điều chưa chắc</legend><input id="gn-uncertain-0" maxlength="300"><input id="gn-uncertain-1" maxlength="300"></fieldset>
+      <fieldset><legend>Điều chưa chắc</legend><input id="gn-uncertain-0" maxlength="300" aria-label="Điều chưa chắc 1"><input id="gn-uncertain-1" maxlength="300" aria-label="Điều chưa chắc 2"></fieldset>
       <p class="ghi-chu"><span id="gn-pham-vi"></span> · <span id="gn-dem"></span></p>
       <div class="nut">
         <button id="gn-luu" type="button">Lưu cho buổi sau</button>
@@ -172,7 +177,7 @@
 
   <details class="khoi">
     <summary>Đo đạc</summary>
-    <main>
+    <div class="luoi">
       <section>
         <h2>Màn hình</h2>
         <div class="nut"><button id="btn-gui-ngay" disabled>Gửi khung ngay</button></div>
@@ -207,10 +212,11 @@
       <section class="rong">
         <h2>Nhật ký</h2>
         <div class="nut"><button id="btn-tai-so-do">Tải số đo (JSON, không có ảnh)</button></div>
-        <pre id="nhat-ky"></pre>
+        <pre id="nhat-ky" tabindex="0" aria-label="Nhật ký"></pre>
       </section>
-    </main>
+    </div>
   </details>
+  </main>
 
   <script type="module" src="app.js"></script>
 </body>

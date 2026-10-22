@@ -1,0 +1,88 @@
+{
+ "soDong": 6,
+ "tongCacDongCsv": 16.01761,
+ "tongMongDoi": "16.01761",
+ "dongLech": [],
+ "tongPhien": "Phiên này: 0,0049 credit · 16đ",
+ "tongNgay": "Hôm nay: 0,0049 credit · 16đ / 20.000đ",
+ "gio": "Mức dùng quy đổi: 0,0049 credit/giờ · 16đ/giờ",
+ "trangThai": [
+  "6:chua_xac_dinh",
+  "5:chua_xac_dinh",
+  "4:uoc_tinh",
+  "3:uoc_tinh",
+  "2:uoc_tinh",
+  "1:uoc_tinh"
+ ],
+ "tts": [
+  "6:OpenAI: 2,5đ (chưa xác định) · Đã gửi chữ sang dịch vụ đọc của shop",
+  "5:0đ",
+  "4:OpenAI: 0,6đ · VieNeu: 0đ · Đã gửi chữ sang dịch vụ đọc của shop",
+  "3:Piper: 0đ",
+  "2:OpenAI: 1,2đ · Đã gửi chữ sang dịch vụ đọc của shop",
+  "1:VieNeu: 0đ"
+ ],
+ "credit": [
+  "6:0,0009",
+  "5:0,0015",
+  "4:0,0005",
+  "3:0,0011",
+  "2:0,0008",
+  "1:0,0002"
+ ],
+ "cacDongTong": {
+  "tongPhien": "Phiên này: 0,0049 credit · 16đ",
+  "tongNgay": "Hôm nay: 0,0049 credit · 16đ / 20.000đ",
+  "gio": "Mức dùng quy đổi: 0,0049 credit/giờ · 16đ/giờ"
+ },
+ "dongCsv": [
+  {
+   "turn": "6",
+   "llm": "0.4875",
+   "tts": "2.5",
+   "huy": "0",
+   "tong": 2.9875,
+   "shop": "true"
+  },
+  {
+   "turn": "5",
+   "llm": "5",
+   "tts": "0",
+   "huy": "0",
+   "tong": 5,
+   "shop": "false"
+  },
+  {
+   "turn": "4",
+   "llm": "0.975",
+   "tts": "0.55555",
+   "huy": "1.04305",
+   "tong": 1.53055,
+   "shop": "true"
+  },
+  {
+   "turn": "3",
+   "llm": "3.4125",
+   "tts": "0",
+   "huy": "1.4625",
+   "tong": 3.4125,
+   "shop": "false"
+  },
+  {
+   "turn": "2",
+   "llm": "1.365",
+   "tts": "1.23456",
+   "huy": "0",
+   "tong": 2.59956,
+   "shop": "true"
+  },
+  {
+   "turn": "1",
+   "llm": "0.4875",
+   "tts": "0",
+   "huy": "0",
+   "tong": 0.4875,
+   "shop": "false"
+  }
+ ]
+}

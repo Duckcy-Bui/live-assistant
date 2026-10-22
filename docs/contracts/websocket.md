@@ -355,6 +355,7 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - Tên bảng "Chi phí từng lượt", mới nhất ở trên, mỗi lượt đúng một dòng.
 - Có `assistant_done` mà chưa có `last` của lượt đó thì dòng hiện **"Đang cập nhật"**; không điền 0, không dùng tiền lượt trước.
 - Nút "Tải CSV" tạo file trong máy, không gửi đi đâu. CSV không chứa câu hỏi, câu trả lời, ảnh hay token xác thực.
+- CSV (T4.48): mỗi dòng có `session_id` (của máy chủ) và `turn`, nên gộp CSV nhiều phiên không trùng định danh. Cột `credit_to_vnd` là hệ số đã dùng cho chính dòng đó, lấy lúc nhận tin `cost` gần nhất của lượt; trang không áp hệ số mới cho dòng cũ. Số trong file là số gốc. Dòng cuối file bắt đầu bằng `#` là chú thích: "Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn." Trang cũng hiện chú thích này dưới bảng.
 
 ### 4.9 Lịch sử khi kết nối lại
 **`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
