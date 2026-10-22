@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.19 ngày 22/10/2026. Các mục 8–11 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.19 ngày 22/10/2026. Các mục 8–12 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -274,3 +274,21 @@ Yêu cầu L-34 đang triển khai ở T5.17/T5.18. Chỉ hiển thị trạng t
 | Hết trần tiền ngày | **Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.** Gợi ý: “Nghe/nhìn giữ theo lựa chọn hiện tại. Không có cuộc gọi API trả tiền mới. Bạn vẫn có thể tạm dừng hoặc Dừng phiên.” |
 
 Hết tiền không tự tăng trần, lách sang provider khác hay gọi TTS xác nhận; chỉ báo chữ. Mất kết nối không tự bật lại nguồn người dùng đã tạm dừng. Nguồn đã bị Firefox thu hồi phải có người bấm chọn lại. Sau Dừng phiên, không tự khôi phục phiên/nguồn hoặc lấy lý do mạng nối lại để gọi model. Các mã sự kiện mới cho nối lại/inhibit do frontend/brain chốt trong contract; đây chỉ quy định chữ và điều kiện hiển thị, không tự đặt mã.
+
+## 12. Nhận giọng nói lỗi và khôi phục (bổ sung T5.19)
+
+Căn cứ T5.18 **`d317755`**, [voice.md mục 13](../contracts/voice.md). Chỉ thông báo bằng chữ; không gọi LLM/TTS để đọc lỗi. Các câu dưới thay câu tạm trong `bridge.STT_NOTICES`; la-voice cập nhật code, la-po chỉ chốt nội dung.
+
+| Mã / dữ liệu thật | Câu chữ chốt |
+|---|---|
+| `notice code=stt_recovering`, `level=warn` | **Nhận giọng nói gặp lỗi. Đang khôi phục; phiên vẫn bật. Chờ thông báo sẵn sàng rồi nói lại.** |
+| `notice code=stt_recovered`, `level=info` | **Nhận giọng nói đã hoạt động lại. Bạn có thể nói lại câu vừa bị bỏ.** |
+| `notice code=stt_unavailable`, `level=error` | **Chưa khôi phục được nhận giọng nói. Phiên vẫn bật, đang tự thử lại.** |
+| Voice bỏ lượt vì `reason=stt_error`; trang nhận `user_text {final:true, dropped:true, text:""}` | Thông báo lượt: **Đã bỏ câu vừa rồi vì lỗi nhận giọng nói. Hãy chờ khôi phục rồi nói lại.** Chỉ dùng khi biết đúng nguyên nhân STT; xóa chữ nhận dạng không còn hợp lệ của lượt theo contract. |
+| `user_text dropped=true` nhưng chưa có nguyên nhân xác nhận | **Câu vừa rồi chưa nhận được rõ. Bạn nói lại nhé.** Không tự quy mọi lượt bỏ vì tiếng ồn/nhận dạng không tin cậy thành STT hỏng. |
+
+**Phân biệt mã:** `stt_error` là lý do bỏ lượt phía voice, **không phải notice mới**. Bridge v1 trong `d317755` chỉ chuyển ba notice `stt_recovering`, `stt_recovered`, `stt_unavailable`; `user_text dropped` chưa mang `reason`. Vì vậy trang dùng câu bỏ lượt chung khi chưa biết lý do, đồng thời hiện notice khôi phục; không tự ghép một notice không có ID lượt vào mọi dòng bị bỏ. `voice.error code=stt_failed` là chi tiết vận hành, không đưa mã lỗi/CUDA/đường dẫn ra giao diện.
+
+Chỉ báo khôi phục xong sau `stt_recovered`, không khi vừa nhận micro hoặc hết một khoảng chờ. Khôi phục bộ nhận dạng không tự bật lại nghe nếu bạn đã Tạm dừng nghe/Dừng phiên; đèn nghe tiếp tục theo nguồn thật. Trong lúc khôi phục, lượt mới có thể bị bỏ nên không mời nói liên tục hoặc hứa sẽ xử lý lại câu cũ. Không tự gọi lại model cho lượt bị bỏ; tiền bản soạn đã phát sinh vẫn ghi, không hứa lượt lỗi miễn phí.
+
+Thông báo khôi phục chưa thành công dùng khi máy chủ thực sự phát `stt_unavailable` (T5.18 gửi ở lần thử 1 và 3); không tự tạo đếm ngược hoặc lặp cảnh báo theo từng gói micro. Không bảo người dùng gõ vào ô hỏi nếu trang chưa có ô đó. Nếu lỗi kéo dài, nhờ người phụ trách kiểm tra; không tự kết thúc phiên hoặc yêu cầu bấm Bắt đầu lại khi phiên còn bật.
