@@ -48,6 +48,8 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Micro dừng | Đã tạm dừng nghe |
 | Đang nhận dạng | Đang nhận lời nói… |
 | Đang chờ câu trả lời | Đang chuẩn bị câu trả lời… |
+| Lượt đã chọn Sonnet theo L-11 | Đang nghĩ kỹ… |
+| Haiku dự phòng đã tạo câu trả lời cho lượt nghĩ kỹ | Lượt này dùng model nhanh dự phòng. |
 | Đang phát giọng | Đang trả lời — bạn có thể nói chen. |
 | Có nguồn hình và đang lấy hình | Đang nhìn: {tên cửa sổ} |
 | Không có nguồn hình | Chưa chia sẻ cửa sổ |
@@ -66,6 +68,8 @@ Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đ
 
 Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
+“Đang nghĩ kỹ…” là trạng thái khi đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
+
 ## 4. Chi phí
 
 | Vị trí/tình huống | Nội dung |
@@ -73,6 +77,7 @@ Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi t
 | Tiền của phiên | Phiên này: {số tiền}đ |
 | Số chưa đối chiếu | Chi phí tạm tính: {số tiền}đ |
 | Có cuộc gọi chưa tính xong | Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng. |
+| Có yêu cầu dự phòng chạy song song | Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy. |
 | Chưa có số liệu | Chưa tính được chi phí. Không hiển thị 0đ khi thiếu số liệu. |
 | Ngân sách phát triển chung | API phát triển hôm nay, cả team: {đã dùng}đ / 20.000đ |
 | Đạt 80% trần | Đã dùng 16.000đ, bằng 80% ngân sách API phát triển hôm nay. Đã báo người điều phối. |
@@ -95,11 +100,15 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 | Nhà cung cấp lỗi | Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau. |
 | Dùng dự phòng đã được phép | Dịch vụ chính gặp lỗi. Đang dùng {nhà cung cấp dự phòng}. |
 | Chưa được phép dùng dự phòng | Dịch vụ chính gặp lỗi. Chưa có dịch vụ dự phòng được phép dùng. |
+| Chuyển giọng dự phòng Gemini TTS | Đang dùng giọng đọc dự phòng. |
+| Piper cục bộ đã sẵn sàng và đang dùng | Đang dùng giọng đọc trong máy. Chất giọng có thể khác. |
 | Không đọc thành tiếng được | Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới. |
 | Mất ghi nhớ | Chưa đọc được ghi chú buổi trước. Bạn có thể nhắc lại việc đang dở. |
 | Nhờ bấm/gõ hộ | Tôi có thể chỉ từng bước. Bạn tự bấm và nhập nội dung nhé. |
 
 Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy chủ thô vào thông báo lỗi. Không hứa thử lại miễn phí hoặc tự gọi lại vô hạn. Chỉ nói “Đã lưu ghi chú” sau khi lưu thành công; nếu chưa lưu, dùng “Chưa lưu được ghi chú buổi này”.
+
+Thứ tự giọng dự phòng theo L-12: coral → Gemini TTS → Piper cục bộ; bỏ `tts-1` khỏi vai trò dự phòng. Chỉ hiện thông báo đã chuyển khi engine đó thực sự hoạt động, được phép dùng và đủ ngân sách nếu cần API. Gemini ở đây chỉ đọc giọng, không phải model tạo câu trả lời theo L-11.
 
 ## 6. Câu lệnh nói gợi ý, từ giai đoạn 3
 

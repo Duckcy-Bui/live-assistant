@@ -1,6 +1,6 @@
 # Lệnh nói tiếng Việt — chuẩn bị giai đoạn 3
 
-T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa chuẩn bị tình huống thử. Căn cứ: PLAN.md, L-08, **L-10**, `profiles/manifest.toml`, `docs/spec/ui-copy.md`. Đây là đặc tả hành vi; chưa chứng minh tính năng đã chạy. Các mã VC bên dưới là mã tài liệu, không phải tên message WebSocket mới.
+T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa chuẩn bị tình huống thử. Căn cứ: PLAN.md, L-08, **L-10–L-14**, `profiles/manifest.toml`, `docs/spec/ui-copy.md`. Đây là đặc tả hành vi; chưa chứng minh tính năng đã chạy. Các mã VC bên dưới là mã tài liệu, không phải tên message WebSocket mới.
 
 ## 1. Quy tắc nhận lệnh
 
@@ -60,16 +60,17 @@ T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa ch
 ### VC-09 — Nghĩ kỹ, dùng model nặng
 
 - **Cách nói:** “Nghĩ kỹ đi.”; “Suy nghĩ kỹ trước khi trả lời nhé.”; “Dùng model nặng cho câu này.”; “Nghĩ kỹ đi, vì sao bước này sai?”
+- **Chính sách model theo L-11:** chỉ yêu cầu nghĩ kỹ rõ ràng mới chọn Sonnet 5.5; không tự nâng model vì thấy câu khó. Lượt thường dùng Haiku 4.5. Nếu Sonnet chưa có chữ sau 5 giây, có thể mở Haiku dự phòng; lượt thường có yêu cầu Haiku thứ hai sau 3,9 giây. Mỗi lượt tối đa hai lần gọi, giới hạn chờ chữ đầu 8 giây và toàn lượt 12 giây; không dùng Gemini làm LLM. Thông báo “Đang nghĩ kỹ…” chỉ là trạng thái, không tính là tiếng trả lời có ích.
 - **Hành vi đề xuất:** câu có kèm câu hỏi áp dụng model nặng cho chính câu hỏi đó. Câu đứng riêng áp dụng cho câu hỏi đang chờ được xử lý; nếu không có câu hỏi chờ thì đánh dấu **một câu hỏi nội dung tiếp theo**. Không tự chạy lại một yêu cầu đã gửi hoặc đổi sang model nặng cho cả buổi. Cờ chờ chỉ dùng một lần, xóa khi đổi hồ sơ, dừng phiên hoặc mất kết nối; không tiêu thụ bởi lệnh điều khiển khác. Muốn phân tích lại câu đã trả lời thì người dùng phải nói rõ, chẳng hạn “Nghĩ kỹ lại câu hỏi vừa rồi”; việc này là lượt gọi mới và vẫn tính tiền.
 - **Câu đáp:** nếu đánh dấu câu sau: “Tôi sẽ nghĩ kỹ cho câu hỏi tiếp theo.” Nếu có câu hỏi ngay, trả lời nội dung trực tiếp; không thêm câu đệm chỉ để có tiếng sớm. Không báo đã dùng model nặng khi mới chỉ đặt cờ.
-- **Giới hạn:** ép model không vượt trần tiền, trạng thái dừng, quyền gửi dữ liệu hoặc lỗi nhà cung cấp. Nếu không dùng được model nặng, nói rõ; không âm thầm dùng model nhẹ rồi nhận đã nghĩ kỹ bằng model nặng.
+- **Giới hạn:** ép model không vượt trần tiền, trạng thái dừng, quyền gửi dữ liệu hoặc lỗi nhà cung cấp. Nếu Haiku dự phòng thắng, giao diện phải báo model nhanh đã trả lời; không nhận câu đó do Sonnet tạo. Tính tiền cả lần gọi bị hủy hoặc thiếu usage theo L-11. Thời hạn xử lý không tự nới mục tiêu độ trễ lượt nặng; thay đổi mục tiêu vẫn chờ chủ dự án theo architecture.md.
 - **Dễ nhầm:** “Đừng nghĩ kỹ, trả lời ngắn thôi” không ép model nặng; “Cụm từ nghĩ kỹ đi có tự nhiên không?” là câu hỏi về cách viết. Độ dài câu trả lời không tự chứng minh đã chọn model nặng.
 
 ### VC-10 — Nói lại
 
 - **Cách nói:** “Nói lại.”; “Nhắc lại phần vừa nói.”; “Tôi muốn nghe lại câu trả lời.”; “Nói lại câu cuối giúp tôi.”
 - **Hành vi đề xuất:** đọc lại lời trợ lý đã thực sự phát trong hồ sơ hiện tại; câu “câu cuối” chỉ lấy câu cuối đã đọc. Nếu lượt trước bị ngắt, chỉ lặp phần đã nghe, không tự đọc phần bị hủy. Bỏ qua các câu xác nhận điều khiển khi tìm câu trả lời nội dung gần nhất. Không gửi lại câu hỏi cho model để sinh đáp án khác. Có thể dùng âm thanh tạm đã có nếu hợp lệ; nếu phải tạo giọng đọc mới thì vẫn kiểm tra ngân sách và tính tiền TTS.
-- **Câu đáp:** phát trực tiếp nội dung cần lặp, không thêm “Tôi xin nhắc lại…” trước mỗi lần. Nếu chưa có: “Chưa có câu trả lời đã đọc để nhắc lại.” Nếu vượt ngân sách: hiển thị lại phần chữ và báo không thể phát giọng mới.
+- **Câu đáp:** phát trực tiếp nội dung cần lặp, không thêm “Tôi xin nhắc lại…” trước mỗi lần. Nếu chưa có: “Chưa có câu trả lời đã đọc để nhắc lại.” Nếu không đủ tiền API, có thể dùng Piper cục bộ theo L-12 khi đã sẵn sàng; nếu không có thì hiển thị phần chữ và báo chưa phát được giọng. Không hứa giọng dự phòng đã hoạt động khi chưa kiểm thử.
 - **Dễ nhầm:** “Để tôi nói lại câu hỏi” là người dùng muốn tự nói; “Đừng nói lại nữa” không lặp; “Viết câu nói lại cho dễ hiểu” là yêu cầu biên tập. “Thử trả lời lại bằng cách khác” là yêu cầu nội dung mới, không lặp giọng cũ.
 
 ## 5. Hai mức dừng theo L-10

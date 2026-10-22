@@ -19,7 +19,11 @@ Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJ
 
 Đo từ **âm cuối cùng của người nói** đến **âm đầu tiên của câu trả lời có ích phát ra loa**. Thời gian chờ phát hiện hết câu, nhận dạng tiếng nói, gọi model và đọc thành tiếng đều tính vào đây. Câu đệm như “Để tôi xem” không được dùng làm mốc kết thúc.
 
-Theo **L-01**, mốc người dùng nói xong là `speech_end_ms`: thời điểm của khung âm thanh cuối cùng còn có giọng người dùng. Mốc VAD chốt lượt là `turn_final_ms`, ghi riêng; không dùng mốc này làm điểm bắt đầu đo độ trễ. Với cửa sổ im lặng hiện tại 700 ms, VAD chốt muộn hơn lúc nói xong khoảng 700 ms. Nếu suy ra mốc nói xong từ mốc VAD thì phải dùng đúng cửa sổ im lặng thực tế; không trừ thêm 700 ms khi đã có `speech_end_ms`. Độ trễ = mốc bắt đầu phát câu trả lời có ích − `speech_end_ms`, sau khi đưa hai mốc về cùng hệ thời gian.
+Theo **L-01**, mốc người dùng nói xong là `speech_end_ms`: thời điểm của khung âm thanh cuối cùng còn có giọng người dùng. Mốc VAD chốt lượt là `turn_final_ms`, ghi riêng; không dùng mốc này làm điểm bắt đầu đo độ trễ. Với cửa sổ im lặng hiện tại 700 ms, VAD chốt muộn hơn lúc nói xong khoảng 700 ms. Nếu suy ra mốc nói xong từ mốc VAD thì phải dùng đúng cửa sổ im lặng thực tế; không trừ thêm 700 ms khi đã có `speech_end_ms`.
+
+**Công thức chung theo L-14:** `độ trễ = playback_start_ms + output_latency_ms − speech_end_ms`. `playback_start_ms` là mốc AudioContext bắt đầu phát câu trả lời có ích, được quy về đồng hồ máy chủ bằng độ lệch đo qua ping WebSocket. `output_latency_ms` là phần chậm từ AudioContext đến âm thanh ra thiết bị; lưu giá trị AudioContext.outputLatency và phép đo kiểm tra bằng tiếng click phát qua loa, thu lại qua micro một lần cho từng thiết bị. Người phụ trách chuẩn bị phép đo này trước buổi nghiệm thu, không tự đổi thiết bị âm thanh của chủ dự án. Thiếu phép quy đổi hoặc chưa có số đo phần chậm của thiết bị thì giữ kết quả độ trễ nghe thật là **chưa đo**, không điền 0.
+
+Tên mốc khác cũng theo L-14: `llm_first_text_ms` là lúc nhận chữ nội dung đầu tiên của model; `tts_first_byte_ms` là lúc **máy chủ gửi byte TTS đầu xuống trang**, không phải lúc dịch vụ TTS trả byte đầu. Hai mốc này dùng tìm khâu chậm, không thay cho mốc nghe được tiếng. `turn_final_ms` chỉ ghi thời điểm VAD chốt lượt. Báo rõ thiết bị, cách đo/căn chỉnh và sai số; không cộng phần chậm đầu ra hai lần nếu bộ đo đã tính tới âm thật.
 
 Độ trễ nói chen tính từ âm đầu tiên của người dùng khi trợ lý đang nói đến khi loa ngừng phát lời cũ. Đo cả phần âm thanh đã xếp hàng, không chỉ thời điểm máy chủ gửi lệnh dừng.
 
@@ -32,6 +36,7 @@ Ghi số lượt, trung vị, mốc mà 95% lượt không vượt quá và giá
 ### Chi phí
 
 - Cộng mọi cuộc gọi trả tiền: model nhẹ/nặng, xem hình, tự quan sát, đọc thành tiếng, thử lại và nhà cung cấp dự phòng. Không giả định một lần gọi bị lỗi là miễn phí.
+- Theo L-11, một lượt có thể mở hai yêu cầu để tránh chờ lâu. Tính cả yêu cầu bị hủy; thiếu usage vẫn giữ tiền dự phòng là chưa đối soát, không tự trả lại hoặc ghi 0đ. Báo cả model được yêu cầu và model thực sự tạo câu trả lời.
 - Chi phí mỗi giờ = tổng tiền API của phiên × 3.600 / số giây của phiên. Đây là tiền API, chưa gồm điện và thiết bị.
 - Đo phiên nói liên tục trong 60 phút, khoảng 240 lượt; ghi số lượt thực tế và thời gian trợ lý tự quan sát. **Đề xuất** dùng phiên đủ 60 phút để nghiệm thu mức 7.000đ/giờ; phiên ngắn chỉ dùng ước tính.
 - Đối chiếu cùng khoảng thời gian với trang usage của shop; tách được cuộc gọi của phiên đang thử khỏi cuộc gọi của các agent khác. Ghi ngày giờ, nhà cung cấp, model, lượng sử dụng, bảng giá/hệ số áp dụng và khoản tiền thực tế.
@@ -79,10 +84,14 @@ Giữ các yêu cầu giai đoạn 2; thay ngưỡng độ trễ bằng ngưỡn
 | G3-02 | **Đã chốt:** nói chen thì lời cũ dừng trong ≤0,5 giây | Số đo từng lần nói chen; không phát tiếp phần âm thanh cũ sau khi dừng |
 | G3-03 | **Đã chốt:** chi phí ≤7.000đ/giờ khi nói liên tục | Phiên theo cách đo mục 2; tổng tiền gồm mọi lời đọc và cuộc gọi nền |
 | G3-04 | **Theo phạm vi kế hoạch:** câu “nghĩ kỹ đi” chọn lượt nặng; đổi hồ sơ bằng giọng nói; nhớ buổi trước | Bảng tình huống, hồ sơ trước/sau, nhánh xử lý thực tế và câu trả lời |
-| G3-05 | **Theo B6:** chỉ gửi một khung hình mới nhất; chỉ gửi ảnh khi màn hình đổi; giữ bối cảnh gọn | Nhật ký số ảnh gửi của tình huống màn hình đứng yên và đổi liên tiếp; không ghi nội dung ảnh |
+| G3-05 | **Theo B6/L-13:** trang chỉ tải khung lên khi màn hình đổi; mỗi lượt hỏi, máy chủ kèm tối đa một khung mới nhất đang giữ trong RAM nếu còn hợp lệ; tự quan sát chỉ gọi khi hình đổi | Tách số lần tải khung trang→máy chủ và số lần kèm ảnh máy chủ→model; đứng yên thì trả `unchanged`, câu hỏi tiếp vẫn có ảnh hợp lệ; quá `max_frame_age_ms` thì báo thiếu ảnh hiện tại |
 | G3-06 | **Đề xuất:** đạt toàn bộ bảng độ đúng ở mục 2 | Bảng chấm đủ các mẫu nghe, nhìn, hồ sơ và ghi nhớ |
 
 Thử nói chen vào đầu, giữa và cuối câu, gồm lúc còn âm thanh chờ phát. Sau đó hỏi câu mới; lời cũ không được phát trở lại. Thử tiếng trợ lý lọt vào micro với loa và tai nghe Bluetooth: không được tự tạo vòng hỏi đáp. Nếu một cách dùng chưa hỗ trợ được thì ghi rõ hạn chế và chuyển la-lead xử lý, không bỏ âm thầm khỏi báo cáo.
+
+**L-11 là chính sách xử lý, không thay ngưỡng nghiệm thu:** lượt thường dùng Haiku 4.5, chưa có chữ sau 3,9 giây thì mở thêm một yêu cầu Haiku. Sonnet 5.5 chỉ dùng khi người dùng yêu cầu “nghĩ kỹ”; sau 5 giây chưa có chữ thì mở Haiku dự phòng, báo model thực sự trả lời. Không dùng Gemini làm LLM. Tối đa hai lần gọi mỗi lượt, giới hạn chờ chữ đầu 8 giây và toàn lượt 12 giây. Các giới hạn này không chứng minh đạt câu trả lời có tiếng ≤6 giây hoặc ≤3,5/5 giây. Architecture.md đang trình chủ dự án quyết định lại mục tiêu lượt nặng; trước khi có quyết định mới, giữ ngưỡng kế hoạch ≤5 giây và ghi không đạt/chưa đo đúng bằng chứng, không tự nới lên 10 giây hoặc đổi nhãn lượt Sonnet sang nhẹ khi Haiku dự phòng thắng.
+
+**L-12:** giọng đọc ưu tiên `gpt-4o-mini-tts` coral, rồi Gemini TTS, rồi Piper `vi_VN` trong máy. Thử lỗi giả để kiểm tra chuyển nguồn đúng thứ tự, không đọc trùng câu, không vượt ngân sách hoặc gửi tới nơi chưa được phép. Piper cần được chuẩn bị và kiểm thử trước; việc ghi tên trong thiết kế chưa chứng minh đã chạy. Mọi lượt đọc qua dự phòng vẫn thuộc phép đo đầu cuối, không bỏ khỏi mẫu vì chậm hơn.
 
 ## 5. Giai đoạn 4: dùng hằng ngày
 
