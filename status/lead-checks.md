@@ -113,3 +113,4 @@
 - 05:16 cron: la-qa T4.82 (sửa ảnh mẫu); còn lại rảnh. Không quota/chặn.
 - 05:20 kiểm team (watchdog): la-po nhận T4.81 phần 2 (điền số D); la-qa T4.82.
 - 05:26 cron: la-qa lần đo E (T4.83); còn lại rảnh. Không quota/chặn.
+- 05:30 kiểm team (watchdog): la-qa lần đo E, la-brain T4.84 (L-46); còn lại rảnh.

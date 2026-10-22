@@ -193,3 +193,5 @@
 - 2026-10-23T05:21:59+07:00: BẮT ĐẦU T4.83 E theo GO05:21, SERVER_REV7dd3340 cây chính sạch server/web/config/bin/fixture/runner, GPU và8770 trống05:21:43. Guidance22coral/fresh/JPEG90/cap1000, usage trước/ca/prelude/sau shutdown.
 
 2026-10-23T05:22:53+07:00 — T4.83 E RUNNING: main7dd3340 app sạch, startup05:22:21, launcherPTY82206/server1567639/worker1567750 ready; runnerPTY72241 guidance22coral/fresh/JPEG90/cap1000. Usagebefore1511.77đ,trace346202/log12305. Tắt đúng82206 sau EOF, cleanup/usageaftershutdown/diff/commitT4.83-E; không API/GPU khác.
+
+2026-10-23T05:26:43+07:00 — E N03provider_error: primaryaca37d48 header_timeout8021ms/noheader/HTTPunknown; hedgea7b61072 budget_denied chưa gửi. N03audio0/0,reasonerror,latencynull; shopcase+4.3875đ,khôngretry. Đãbáolead,tiếpplanvìchưalỗilặp; cònlauncher82206/runner72241/server1567639/worker1567750.
