@@ -258,7 +258,9 @@ def test_fresh_session_per_case_isolates_context_and_records_session_ids(tmp_pat
     monkeypatch.setattr(live,'page_connection',page)
     monkeypatch.setattr(live,'run_guidance_case',run)
     monkeypatch.setattr(live.asyncio,'sleep',sleep)
-    asyncio.run(live.main(out,[('C01','key'),('G01','silence')],ledger=ledger,fresh_session_per_case=fresh))
+    asyncio.run(live.main(out,[('C01','key'),('G01','silence')],ledger=ledger,fresh_session_per_case=fresh,
+                         shop_before={'at':'fixture','vnd':1000},
+                         shop_snapshotter=lambda:{'at':'fixture','vnd':1000}))
     report=json.loads(out.read_text())
     assert len(connections) == expected_sessions
     assert len(set(r['session_id'] for r in report['results'])) == expected_sessions
@@ -297,3 +299,100 @@ def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatc
         assert not report.get('cleanup_error') and not report['connection_closed_early']
     assert sockets[0].messages[0]['type']=='hello'
     assert 'resume' not in sockets[0].messages[0]
+
+
+def test_missing_shop_baseline_stops_before_any_websocket_or_usage_get(tmp_path, monkeypatch):
+    ledger,out=tmp_path/'ledger',tmp_path/'out.json';seed_ledger(ledger,10)
+    monkeypatch.setattr(live,'connect',lambda *a,**kw:pytest.fail('Không được nối WS'))
+    with pytest.raises(ValueError,match='shop_usage before'):
+        asyncio.run(live.main(out,[('C01','key')],ledger=ledger))
+    assert not out.exists()
+
+
+def test_shop_guard_records_actual_case_and_run_delta_then_stops_at_cap():
+    calls=[];totals=iter([1100,3000])
+    def snapshot():
+        calls.append(1)
+        return {'at':'fixture','vnd':next(totals)}
+    guard=live.ShopGuard({'at':'fixture','vnd':1000},2000,snapshot)
+    async def scenario():
+        a,b={},{}
+        assert await guard.after_case(a)
+        assert not await guard.after_case(b)
+        assert a['shop_delta_case_vnd']==100 and a['shop_delta_run_vnd']==100
+        assert b['shop_delta_case_vnd']==1900 and b['shop_delta_run_vnd']==2000
+        assert b['error']=='shop_run_cap'
+    asyncio.run(scenario())
+    assert len(calls)==guard.calls==2
+
+
+@pytest.mark.parametrize('bad',['http','nan','negative','regress','wrong_type'])
+def test_shop_guard_failure_stops_without_retry_or_exposing_http_body(bad):
+    calls=[]
+    def snapshot():
+        calls.append(1)
+        if bad=='http': raise RuntimeError('fixture-private-http-body-not-for-report')
+        return {'at':'fixture','vnd':{'nan':float('nan'),'negative':-1,'regress':999,
+                                    'wrong_type':'not-a-number'}[bad]}
+    guard=live.ShopGuard({'at':'fixture','vnd':1000},2000,snapshot)
+    row={}
+    assert not asyncio.run(guard.after_case(row))
+    assert len(calls)==1 and row['error'] in {'shop_usage_unavailable','shop_counter_regressed'}
+    assert 'private' not in json.dumps(row) and guard.delta_vnd==0
+
+
+def test_real_usage_module_makes_exactly_one_mock_get_per_shop_sample():
+    import httpx
+    from server.voice.spike.shop_usage import snapshot
+    calls=[]
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(200,json={'total_usage':100})
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        guard=live.ShopGuard({'at':'fixture','vnd':3250},2000,
+            lambda:snapshot(client=client,key_provider=lambda:'fixture-not-a-secret',ledger_path=None))
+        assert asyncio.run(guard.after_case({}))
+    assert len(calls)==1 and calls[0].method=='GET'
+    assert calls[0].url.path=='/v1/dashboard/billing/usage'
+
+
+def test_shop_spike_halts_before_next_case_despite_unchanged_low_ledger(tmp_path, monkeypatch):
+    ledger,out=tmp_path/'ledger',tmp_path/'out.json';seed_ledger(ledger,10)
+    paid=[];snapshots=[]
+    class Page:
+        async def send(self,msg): pass
+    @asynccontextmanager
+    async def connection(report):
+        yield SimpleNamespace(session_id='fake',page=Page())
+    async def run(c,case,mode,report,**kwargs):
+        paid.append(case['id'])
+        return {'id':case['id'],'mode':mode,'answer':'Fixture'}
+    def snapshot():
+        snapshots.append(1)
+        return {'at':'fixture','vnd':7800}
+    monkeypatch.setattr(live,'page_connection',connection)
+    monkeypatch.setattr(live,'run_guidance_case',run)
+    asyncio.run(live.main(out,[('C01','key'),('G01','silence')],ledger=ledger,
+        shop_before={'at':'fixture','vnd':1000},shop_snapshotter=snapshot,fresh_session_per_case=True))
+    data=json.loads(out.read_text())
+    assert paid==['C01'] and len(snapshots)==1
+    assert data['stopped']=='shop_run_cap' and data['shop_delta_run_vnd']==6800
+    assert data['summary']['ledger_delta_vnd']==0
+    assert data['results'][0]['shop_delta_case_vnd']==6800
+
+
+def test_prelude_shop_spike_stops_b_without_duplicate_get(monkeypatch):
+    paid=[];calls=[]
+    async def run(*args,**kwargs):
+        paid.append(args[1]['id']);return {'answer':'Ảnh A.','turn':1}
+    def snapshot():
+        calls.append(1);return {'at':'fixture','vnd':4000}
+    guard=live.ShopGuard({'at':'fixture','vnd':1000},2000,snapshot)
+    monkeypatch.setattr(live,'run_case',run)
+    connection=SimpleNamespace(page=None,profile=[],inbox=None,session_id='fake')
+    report={'prelude_results':[]}
+    row=asyncio.run(live.run_guidance_case(connection,live.CASES['C05'],'key',report,
+        audio_source='coral',audio_cache={},admitted=lambda:True,after_prelude=guard.after_case))
+    assert paid==['previous-image'] and len(calls)==1 and row['no_target_turn']
+    assert row['error']=='shop_run_cap'
+    assert report['prelude_results'][0]['shop_delta_case_vnd']==3000

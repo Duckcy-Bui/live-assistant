@@ -3,7 +3,8 @@
 Chỉ dùng fixture G2 (ảnh tự tạo + câu hỏi trong cases.json). Câu hỏi được đọc bằng Piper chạy trong máy.
 Máy chủ thật phải đang chạy ở 127.0.0.1:8770 (Whisper thật, brain thật qua ShopAIKey, TTS thật).
 Script đóng vai trang: gửi micro liên tục 20 ms/gói, trả frame_unchanged, báo tts_state như loa phát thật
-(loa/micro được mô phỏng; device_roundtrip không đo, giữ null). Script không đọc key.
+(loa/micro được mô phỏng; device_roundtrip không đo, giữ null). shop_usage chỉ đọc key ở đường dẫn quy định,
+không in/ghi key. T4.34 cần snapshot shop trước đã được cấp phép và thêm1 GET sau mỗi ca/prelude.
 
   .venv/bin/python -I bench/live_selftest.py bench/results/<file-moi>.json C01:key,C02:silence,C03:think
 
@@ -145,6 +146,48 @@ def parse_plan(value):
 
 def case_pause_s(elapsed_s, interval_s):
     return max(1.5, interval_s - elapsed_s)
+
+
+class ShopUsageError(RuntimeError):
+    pass
+
+
+def checked_shop_snapshot(value):
+    if (not isinstance(value, dict) or type(value.get('vnd')) not in (int, float) or
+            not math.isfinite(value['vnd']) or value['vnd'] < 0 or not isinstance(value.get('at'), str)):
+        raise ShopUsageError('shop_usage_invalid')
+    return value
+
+
+class ShopGuard:
+    """Một GET sau mỗi lượt trả tiền, kể cả prelude; lỗi thì dừng, không retry."""
+    def __init__(self, before, cap_vnd, snapshotter):
+        self.before = self.current = checked_shop_snapshot(before)
+        self.cap = cap_vnd
+        self.snapshotter = snapshotter
+        self.calls = 0
+        self.delta_vnd = 0
+
+    async def after_case(self, rec):
+        self.calls += 1
+        try:
+            snap = checked_shop_snapshot(await asyncio.to_thread(self.snapshotter))
+        except Exception:
+            # Không đưa exception/body/header của HTTP client vào report.
+            rec['error'] = 'shop_usage_unavailable'
+            return False
+        if snap['vnd'] < self.current['vnd']:
+            rec['error'] = 'shop_counter_regressed'
+            return False
+        delta_case = round(snap['vnd'] - self.current['vnd'], 4)
+        self.delta_vnd = round(snap['vnd'] - self.before['vnd'], 4)
+        rec.update(shop_usage_before=self.current, shop_usage_after=snap,
+                   shop_delta_case_vnd=delta_case, shop_delta_run_vnd=self.delta_vnd)
+        self.current = snap
+        if self.delta_vnd >= self.cap:
+            rec['error'] = 'shop_run_cap'
+            return False
+        return True
 
 
 def delivery_counts(row):
@@ -424,7 +467,8 @@ async def page_connection(report):
             report['ack_callback_errors'].extend(p.callback_errors)
 
 
-async def run_guidance_case(connection, case, mode, report, *, audio_source, audio_cache, admitted):
+async def run_guidance_case(connection, case, mode, report, *, audio_source, audio_cache, admitted,
+                            after_prelude=None):
     """L33: A có một lượt đọc riêng; chỉ B được đưa vào danh sách chấm."""
     prelude = None
     if case.get('previous_image'):
@@ -433,10 +477,13 @@ async def run_guidance_case(connection, case, mode, report, *, audio_source, aud
         prelude.update(phase='previous_image', scored=False, parent_case=case['id'],
                        session_id=connection.session_id)
         report['prelude_results'].append(prelude)
+        if after_prelude is not None and not await after_prelude(prelude):
+            return {'id':case['id'], 'mode':mode, 'error':prelude.get('error','shop_run_cap'),
+                    'no_target_turn':True}
         if prelude.get('interrupted') or prelude.get('error') or not prelude.get('answer'):
-            return {'id': case['id'], 'mode': mode, 'error': 'prelude_failed'}
+            return {'id': case['id'], 'mode': mode, 'error': 'prelude_failed', 'no_target_turn':True}
         if not admitted():
-            return {'id': case['id'], 'mode': mode, 'error': 'budget_after_prelude'}
+            return {'id': case['id'], 'mode': mode, 'error': 'budget_after_prelude', 'no_target_turn':True}
     result = await run_case(connection.page, case, mode, connection.profile, connection.inbox,
                             audio_source=audio_source, audio_cache=audio_cache)
     result.update(session_id=connection.session_id, scored=True,
@@ -446,7 +493,7 @@ async def run_guidance_case(connection, case, mode, report, *, audio_source, aud
 
 async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
                server_revision=None, turn_interval_s=0, min_duration_s=0,
-               audio_source='piper', fresh_session_per_case=False):
+               audio_source='piper', fresh_session_per_case=False, shop_before=None, shop_snapshotter=None):
     out = out.resolve()
     if not out.is_relative_to(PROJECT):
         raise ValueError('Report phải nằm trong project')
@@ -456,11 +503,20 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         raise RuntimeError('Đã chạm trần ngày; không mở lượt trả tiền')
     # Pin hết audio trước khi mở WS, không fallback sang giọng khác khi thiếu fixture.
     audio_cache = preload_audio(plan, audio_source)
+    if out.exists():
+        raise FileExistsError(out)
+    if shop_before is None:
+        raise ValueError('Cần shop_usage before đã được cấp phép, không dùng ledger thay tiền thật')
+    baseline = json.loads(Path(shop_before).read_text()) if isinstance(shop_before, (str, Path)) else shop_before
+    if shop_snapshotter is None:
+        from server.voice.spike.shop_usage import snapshot
+        shop_snapshotter = lambda: snapshot(ledger_path=ledger)
+    guard = ShopGuard(baseline, max_run_vnd, shop_snapshotter)
     with out.open('x') as f:
         f.write('{}\n')
     results = []
     session_start = time.monotonic()
-    report = {'schema_version': 4, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
+    report = {'schema_version': 5, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
               'device_roundtrip_ms': None, 'playback_simulated': True,
               'server_revision_declared': server_revision,
               'ledger_path': str(ledger), 'ledger_before': before, 'planned_turns': len(plan),
@@ -469,19 +525,28 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
               'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case,
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
               'session_started_ms': P.now_ms(),
+              'shop_usage_before': guard.before, 'shop_usage_after': guard.current,
+              'shop_delta_run_vnd': 0, 'shop_gets_after_cases': 0,
               'health_not_ready': [], 'connection_closed_early': False}
 
     def checkpoint():
         after = spent(ledger)
         report.update(checked_at=subprocess.check_output(['date', '-Is'], text=True).strip(),
                       ledger_after=after, summary=summarize(results, before, after),
+                      shop_usage_after=guard.current, shop_delta_run_vnd=guard.delta_vnd,
+                      shop_gets_after_cases=guard.calls,
                       session_elapsed_s=time.monotonic()-session_start)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     def admitted():
         balance = spent(ledger)
         return (balance['day'] == before['day'] and balance['total_vnd'] < 20000 and
-                balance['total_vnd'] - before['total_vnd'] < max_run_vnd)
+                balance['total_vnd'] - before['total_vnd'] < max_run_vnd and guard.delta_vnd < max_run_vnd)
+
+    async def shop_after(rec):
+        ok = await guard.after_case(rec)
+        checkpoint()
+        return ok
 
     async def execute(connection, cid, mode):
         if not admitted():
@@ -490,10 +555,12 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         case_before, case_start = spent(ledger), time.monotonic()
         try:
             rec = await run_guidance_case(connection, CASES[cid], mode, report,
-                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted)
+                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted, after_prelude=shop_after)
         except (asyncio.TimeoutError, ConnectionError) as exc:
             rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
                    else 'connection_closed', 'case_finished_ms': P.now_ms()}
+        if not rec.get('no_target_turn'):
+            await shop_after(rec)
         if rec.get('error'):
             report['stopped'] = rec['error']
             if not report['connection_closed_early']:
@@ -537,6 +604,8 @@ if __name__ == "__main__":
     parser.add_argument('plan', type=parse_plan)
     parser.add_argument('--audio-source', choices=('piper', 'coral'), default='piper')
     parser.add_argument('--fresh-session-per-case', action='store_true')
+    parser.add_argument('--shop-usage-before', type=Path, required=True,
+                        help='Snapshot shop trước phiên đã được cấp phép; một GET sau mỗi ca/prelude')
     parser.add_argument('--ledger', type=Path, default=LEDGER)
     parser.add_argument('--max-run-vnd', type=float, default=2000)
     parser.add_argument('--server-revision', help='Hash lead xác nhận cho tiến trình server đang chạy')
@@ -550,4 +619,5 @@ if __name__ == "__main__":
     asyncio.run(main(args.output, args.plan, ledger=args.ledger, max_run_vnd=args.max_run_vnd,
                      server_revision=args.server_revision, turn_interval_s=args.turn_interval_s,
                      min_duration_s=args.min_duration_s,
-                     audio_source=args.audio_source, fresh_session_per_case=args.fresh_session_per_case))
+                     audio_source=args.audio_source, fresh_session_per_case=args.fresh_session_per_case,
+                     shop_before=args.shop_usage_before))
