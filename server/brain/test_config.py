@@ -1,0 +1,64 @@
+from dataclasses import replace
+from pathlib import Path
+import tempfile
+import unittest
+
+from server.brain.config import load_config, ConfigError
+from server.brain.runtime import jpeg_dimensions, reserve_request, RuntimeFactory, OperationalTrace
+from server.brain.providers import ProviderError
+from server.brain.test_runtime import MODEL, RATES
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.config = ROOT / 'config/config.toml'
+        self.content = self.config.read_text()
+    def altered(self, old, new):
+        with tempfile.NamedTemporaryFile('w', dir=ROOT/'config', suffix='.toml') as file:
+            file.write(self.content.replace(old,new)); file.flush()
+            return load_config(file.name)
+    def test_current_config_owner_decisions_and_no_key_read(self):
+        cfg=load_config(self.config)
+        self.assertEqual(cfg.app['host'],'127.0.0.1'); self.assertEqual(cfg.app['port'],8770)
+        self.assertTrue(cfg.policy.hedge_enabled); self.assertTrue(cfg.session_policy.speculative)
+        self.assertTrue(cfg.voice['speculative_stt']); self.assertEqual(cfg.voice['end_of_turn_silence_ms'],5000)
+        self.assertEqual(cfg.session_policy.max_drafts,4)
+        self.assertEqual(cfg.tts['chain'][0]['voice'],'coral')
+    def test_reject_network_exposure_secret_paths_and_higher_caps(self):
+        for old,new in [('127.0.0.1','0.0.0.0'), ('~/.config/shopaikey/key','/tmp/key'),
+                        ('daily_vnd = 20000','daily_vnd = 20001'), ('settle_ms = 700','settle_ms = 450'),
+                        ('max_drafts = 4','max_drafts = 5'), ('speculative_cap_vnd = 20','speculative_cap_vnd = 21'),
+                        ('log_text = false','log_text = true'), ('key_path =','api_key ='),
+                        ('server/brain/runtime-data/ledger.sqlite3','../../../outside.sqlite3')]:
+            with self.subTest(new=new), self.assertRaises(ConfigError): self.altered(old,new)
+    def test_fixture_geometry_and_reserve_includes_history_and_image(self):
+        image=(ROOT/'tests/fixtures/terminal-error.jpg').read_bytes()
+        w,h=jpeg_dimensions(image)
+        self.assertLessEqual(max(w,h),1024)
+        plain=float(reserve_request(RATES[MODEL],'fixture','',None,[],160))
+        full=float(reserve_request(RATES[MODEL],'fixture','',image,[{'content':'fixture history'}],160))
+        self.assertGreater(full,plain)
+        with self.assertRaises(ProviderError): jpeg_dimensions(b'invalid')
+    def test_missing_group_fails_closed_without_key(self):
+        cfg=load_config(self.config)
+        with tempfile.TemporaryDirectory(dir=ROOT/'server/brain') as folder:
+            cfg=replace(cfg,cost={**cfg.cost,'ledger_path':str(Path(folder)/'ledger')})
+            with self.assertRaises(ConfigError): RuntimeFactory(cfg,{'groups':[]})
+    def test_trace_excludes_content_and_secrets(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'server/brain') as folder:
+            path=Path(folder)/'events.jsonl'
+            trace=OperationalTrace(path,group='fixture',pricing_version='v1')
+            trace({'type':'attempt_end','model':MODEL,'outcome':'timeout','prompt':'SECRET_TEXT','key':'SECRET_KEY'})
+            text=path.read_text()
+            self.assertNotIn('SECRET',text); self.assertIn('hour',text); self.assertIn('timeout',text)
+
+    def test_metrics_keep_timeouts_and_missing_ttft(self):
+        from server.brain.metrics import summarize
+        rows = [{'type':'attempt_end','hour':'fixture','model':MODEL,'outcome':outcome,'ttft_ms':ttft}
+                for outcome,ttft in [('complete',3000),('first_text_timeout',None)]]
+        report = summarize(rows)[0]
+        self.assertEqual(report['error_rate'],.5)
+        self.assertEqual(report['timeout_rate'],.5)
+        self.assertEqual(report['ttft_missing_n'],1)

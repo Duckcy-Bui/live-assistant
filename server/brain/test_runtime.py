@@ -1,0 +1,151 @@
+import asyncio
+from dataclasses import replace
+from pathlib import Path
+import tempfile
+import unittest
+
+import httpx
+
+from server.brain.async_provider import AsyncProvider
+from server.brain.engine import BrainEngine, Policy
+from server.brain.ledger import BudgetLedger
+from server.brain.providers import ProviderError, StreamEvent, Usage
+
+MODEL = "claude-haiku-4-5-20251001"
+RATES = {MODEL: {"quotaType": 0, "input": 1, "completion": 5, "cacheRead": .1,
+                 "cacheWrite": 1.25, "reserve_vnd": 20}}
+
+
+class FakeProvider:
+    def __init__(self, delays, *, fail_after_text=False):
+        self.delays = delays
+        self.fail_after_text = fail_after_text
+        self.calls = 0; self.active = 0; self.peak = 0; self.closed = 0
+    async def stream(self, model, prompt, **kwargs):
+        index = self.calls; self.calls += 1
+        self.active += 1; self.peak = max(self.peak, self.active)
+        try:
+            await asyncio.sleep(self.delays[index])
+            yield StreamEvent("text", text=f"reply-{index}")
+            if self.fail_after_text:
+                raise ProviderError("network_error")
+            yield StreamEvent("usage", usage=Usage(100, 10))
+            yield StreamEvent("done")
+        finally:
+            self.active -= 1; self.closed += 1
+    async def aclose(self): pass
+
+
+class RuntimeTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.addCleanup(self.tmp.cleanup)
+        self.ledger = BudgetLedger(Path(self.tmp.name) / "ledger.sqlite3", cap_vnd=100)
+        self.policy = Policy(light_hedge_after_s=.04, attempt_first_text_timeout_s=.2,
+                             total_turn_timeout_s=.4, close_timeout_s=.05, hedge_enabled=True)
+        self.output = []
+    async def emit(self, text): self.output.append(text)
+
+    async def test_fast_primary_no_hedge(self):
+        p = FakeProvider([.001]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+        result = await engine.generate("fixture", on_text=self.emit)
+        self.assertEqual(result.text, "reply-0")
+        self.assertEqual(p.calls, 1); self.assertEqual(p.closed, 1)
+        self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"], .4875)
+
+    async def test_hedge_winner_loser_closed_and_charged_unknown(self):
+        p = FakeProvider([.3, .001]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+        result = await engine.generate("fixture", on_text=self.emit)
+        self.assertEqual(result.text, "reply-1")
+        self.assertEqual(self.output, ["reply-1"])
+        self.assertEqual(p.peak, 2); self.assertEqual(p.closed, 2); self.assertEqual(p.active, 0)
+        snapshot = self.ledger.snapshot()
+        self.assertAlmostEqual(snapshot["total_vnd"], 20.4875)
+        self.assertEqual(snapshot["unknown_vnd"], 20)
+
+    async def test_cancel_closes_requests_and_keeps_reservation(self):
+        p = FakeProvider([10, 10]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+        task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
+        await asyncio.sleep(.07); task.cancel()
+        with self.assertRaises(asyncio.CancelledError): await task
+        self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
+        self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 40)
+        self.assertFalse(self.output)
+
+    async def test_first_text_timeout_without_hedge(self):
+        p = FakeProvider([10]); policy = replace(self.policy, hedge_enabled=False, attempt_first_text_timeout_s=.02)
+        with self.assertRaisesRegex(ProviderError, "first_text_timeout"):
+            await BrainEngine(p, self.ledger, RATES, policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.closed, 1)
+
+    async def test_total_deadline_closes_both(self):
+        p = FakeProvider([10, 10]); policy = replace(self.policy, total_turn_timeout_s=.08)
+        with self.assertRaisesRegex(ProviderError, "total_turn_timeout"):
+            await BrainEngine(p, self.ledger, RATES, policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
+
+    async def test_after_text_error_never_hedges_or_splices(self):
+        p = FakeProvider([.001], fail_after_text=True)
+        with self.assertRaisesRegex(ProviderError, "network_error"):
+            await BrainEngine(p, self.ledger, RATES, self.policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.calls, 1); self.assertEqual(self.output, ["reply-0"])
+        self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 20)
+
+    async def test_shared_budget_concurrent_reservations(self):
+        other = BudgetLedger(self.ledger.path, cap_vnd=100)
+        accepted = await asyncio.gather(*( (self.ledger if i % 2 else other).reserve(str(i), 30) for i in range(8)))
+        self.assertEqual(sum(accepted), 3)
+        self.assertEqual(self.ledger.snapshot()["total_vnd"], 90)
+
+    async def test_idempotent_settle_and_original_day(self):
+        self.ledger.day = lambda: "2026-10-22"
+        self.assertTrue(await self.ledger.reserve("x", 30))
+        self.assertFalse(await self.ledger.reserve("x", 30))
+        self.ledger.day = lambda: "2026-10-23"
+        self.ledger.mark_unknown("x")
+        self.ledger.settle("x", 5, "estimated")
+        self.ledger.settle("x", 5, "estimated")
+        self.ledger.mark_unknown("x")
+        self.assertEqual(self.ledger.snapshot()["total_vnd"], 0)
+        self.assertEqual(self.ledger.snapshot("2026-10-22")["total_vnd"], 5)
+
+    async def test_budget_denial_sends_no_request(self):
+        self.ledger.cap = 1
+        p = FakeProvider([0])
+        with self.assertRaisesRegex(ProviderError, "budget_denied"):
+            await BrainEngine(p, self.ledger, RATES, self.policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.calls, 0)
+
+
+class HangingStream(httpx.AsyncByteStream):
+    closed = False
+    async def __aiter__(self):
+        yield b'data: {"type":"ping"}\n\n'
+        await asyncio.sleep(10)
+    async def aclose(self): self.closed = True
+
+
+class AsyncHttpTests(unittest.IsolatedAsyncioTestCase):
+    async def test_cancel_really_closes_http_stream(self):
+        body = HangingStream()
+        async def handler(request):
+            self.assertEqual(request.url.host, "api.shopaikey.com")
+            return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=body)
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = AsyncProvider(client=client, key_reader=lambda: "fake-key")
+            generator = provider.stream(MODEL, "fixture")
+            task = asyncio.create_task(anext(generator))
+            await asyncio.sleep(.01); task.cancel()
+            with self.assertRaises(asyncio.CancelledError): await task
+            await generator.aclose()
+        self.assertTrue(body.closed)
+
+    async def test_http_errors_never_echo_body(self):
+        async def handler(request): return httpx.Response(401, text="SECRET_RESPONSE")
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = AsyncProvider(client=client, key_reader=lambda: "fake-key")
+            with self.assertRaisesRegex(ProviderError, "^http_401$"):
+                async for _ in provider.stream(MODEL, "fixture"): pass
+
+
+if __name__ == "__main__": unittest.main()
