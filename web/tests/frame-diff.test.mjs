@@ -59,3 +59,12 @@ test('doiTheoO: hộp thoại nhỏ ở một ô 4×4', async () => {
   const c = a.slice(); c[100] = 255;
   assert.equal(coDoiBatKy(a, c), true);                  // 1 điểm (con trỏ) vẫn tính là có đổi
 });
+
+test('T4.73: cạnh dài 1456 — nguồn 1920×1080 thành 1456×819 (vừa mức Standard của Haiku 4.5), nguồn nhỏ không phóng to', () => {
+  assert.deepEqual(kichThuocGui(1920, 1080, 1456), { rong: 1456, cao: 819 });
+  assert.deepEqual(kichThuocGui(1920, 1080), { rong: 1280, cao: 720 });          // mặc định giữ 1280
+  assert.deepEqual(kichThuocGui(1280, 800, 1456), { rong: 1280, cao: 800 });
+  const token = (w, h) => Math.ceil(w / 28) * Math.ceil(h / 28);                 // tài liệu vision: ô 28×28
+  assert.equal(token(1456, 819), 1560);
+  assert.ok(token(1456, 819) <= 1568 && token(1568, 882) > 1568);               // 1568 vượt trần token Standard
+});
