@@ -30,6 +30,7 @@ def for_tts(text: str) -> str:
     return t if re.search(r'\w', t) else ''
 
 
+CAP_COMMA_MIN = 15   # khi phải cắt câu đầu cho ngắn: dấu phẩy chỉ dùng nếu phần trước đủ dài (không cắt "Ừ,")
 _END = '.!?…;'
 _CLOSERS = '"\')]}”’»'
 
@@ -40,11 +41,14 @@ class SentenceSplitter:
     - Cắt sau . ! ? … ; khi theo sau là khoảng trắng (nên không cắt "3.5", "config.toml", "v1.2"), và ở xuống dòng.
     - Câu đầu tiên còn được cắt sớm ở dấu phẩy đầu tiên nếu phần trước đã ≥ first_clause_min_chars ký tự.
     - Câu dài quá max_chars thì cắt ở dấu phẩy (hoặc khoảng trắng) gần nhất phía trước.
+    - L-29 (b): câu đầu tiên không dài quá first_max_chars: cắt ở dấu phẩy cuối cùng trong giới hạn (phần trước
+      ≥ CAP_COMMA_MIN ký tự), nếu không có thì ở ranh giới từ. Shop tổng hợp cả câu rồi mới trả byte đầu.
     """
 
-    def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200):
+    def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200, first_max_chars: int | None = None):
         self.first_min = first_clause_min_chars
         self.max_chars = max_chars
+        self.first_max = first_max_chars
         self.buf = ''
         self.emitted = 0
 
@@ -60,6 +64,21 @@ class SentenceSplitter:
         return self._clean(rest)
 
     def _find_cut(self) -> int | None:
+        cut = self._natural_cut()
+        lim = self.first_max
+        if self.emitted == 0 and lim and (cut is None and len(self.buf) > lim or cut is not None and cut > lim):
+            return self._cut_within(lim)
+        return cut
+
+    def _cut_within(self, lim: int) -> int:
+        head = self.buf[:lim + 1]
+        k = head.rfind(', ')
+        if k >= 0 and len(head[:k].strip()) >= CAP_COMMA_MIN:
+            return k + 1
+        k = head.rfind(' ')
+        return k if k > 0 else lim
+
+    def _natural_cut(self) -> int | None:
         b = self.buf
         for i, ch in enumerate(b):
             if ch == '\n':

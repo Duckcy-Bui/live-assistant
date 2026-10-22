@@ -152,7 +152,7 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 {"type": "controls", "vision": "paused", "listen": "on", "by": "page"}
 ```
 - `vision`: `on` | `paused` | `off` (`off` = chưa chia sẻ hoặc đã dừng chia sẻ). `listen`: `on` | `paused`.
-- `by`: `page` (bấm nút), `voice` (câu lệnh "tạm dừng nhìn"), `hotkey` (phím tắt GNOME, GĐ4), `server` (vd hết tiền ngày).
+- `by`: `page` (bấm nút), `voice` (câu lệnh "tạm dừng nhìn"), `shortcut` (phím tắt GNOME qua `bin/la-ctl`, mục 4.13), `server` (vd hết tiền ngày).
 - Trang bấm nút: đổi trạng thái tại chỗ **ngay**, rồi gửi `controls`. Không chờ máy chủ.
 - Máy chủ nhận được thì áp dụng, rồi gửi lại `controls` đầy đủ để xác nhận. Lệnh đến từ giọng nói hay phím tắt thì máy chủ gửi `controls` xuống, trang làm theo và đổi nút.
 - `vision` chuyển sang `paused` hoặc `off`: máy chủ **xoá ngay khung đang giữ** và không kèm khung nào vào lượt gọi model cho tới khi có khung mới với `reason` 1, 6 hoặc 7.
@@ -369,6 +369,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `budget_unknown` | error | Chưa xác nhận được ngân sách còn lại của cả team |
 | `slow` | info | Câu trả lời đang chậm (vd watchdog L-25) |
 | `turn_cancelled` | info | Đã hủy lượt (vd L-25 quá 12 s chưa có tiếng) |
+| `voice_command` | info | T5.1: brain xác nhận một lệnh nói bằng chữ (vd đã đổi hồ sơ); trang hiện `message` của brain. Voice gọi `finish_control(turn)`, không đọc thành tiếng |
 | `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
@@ -425,6 +426,15 @@ Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nố
 - lượt chưa có câu nào kịp kêu: một `tts_state stopped` cho câu đầu còn chờ, `played_ms: 0`, để voice không phải đợi.
 
 Smoke Firefox đo khoảng từ lúc nhận `tts_stop` đến lúc gửi xong `tts_state stopped`: **< 1 ms** (dưới độ phân giải `performance.now()`), mục tiêu ≤50 ms. Tiếng thật tắt sau đó thêm một khối render cộng `outputLatency`.
+
+### 4.13 Phím tắt (T5.4)
+- `controls.by` có thêm giá trị `shortcut`: lệnh đến từ phím tắt GNOME qua `bin/la-ctl`. Trang làm theo như với `voice`/`server`.
+- **`rechoose_request`** (máy chủ → trang): `{"type": "rechoose_request", "by": "shortcut"}`. Trang hiện lời nhắc bấm "Chọn lại cửa sổ" (hoặc "Chia sẻ cửa sổ" nếu chưa chia sẻ) và làm nổi nút đó. Trang không tự mở hộp thoại, vì `getDisplayMedia` cần thao tác của người dùng.
+- **HTTP `POST /control`** (chỉ cho chương trình trong máy, không cho trình duyệt):
+  - Body: `{"target": "listen"|"vision", "action": "toggle"|"pause"|"resume"}` hoặc `{"target": "rechoose"}`, tối đa 1 KB.
+  - Header `X-LA-Control-Token`: token trong `~/.config/live-assistant/control-token` (file 600, thư mục 700, máy chủ tạo lần đầu chạy). So bằng `hmac.compare_digest`.
+  - Từ chối: có `Origin` hoặc `Sec-Fetch-Site` → 403; `Host` khác `127.0.0.1:{port}` → 403; thiếu token → 401; sai token → 403; chưa cấu hình token → 503; lệnh sai → 400; chưa có trang đang mở, phiên đã dừng, hoặc `vision` khi chưa chia sẻ → 409.
+  - Trả về: 200 `{"ok": true, "controls": {...}}`. Không trả, không log token.
 
 ## 5. Kết nối lại
 **Trang:**

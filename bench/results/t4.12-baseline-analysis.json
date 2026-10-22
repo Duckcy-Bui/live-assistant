@@ -1,0 +1,206 @@
+{
+  "raw_report": "t4.12-selftest-20261022-16.json",
+  "raw_sha256": "e1521098aec02cb9001f472eabf1382e9f705f2400f2702388b6425a906a6ea6",
+  "gpu_contention_window": {
+    "start": "2026-10-22T21:04:03+07:00",
+    "end": "2026-10-22T21:05:26+07:00",
+    "source": "la-lead transcript; message21:08"
+  },
+  "turn_annotations": [
+    {
+      "n": 1,
+      "id": "C01",
+      "mode": "key",
+      "turn": 1,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T20:59:22.042+07:00",
+      "case_end_upper_bound": "2026-10-22T20:59:46.223+07:00"
+    },
+    {
+      "n": 2,
+      "id": "C01",
+      "mode": "silence",
+      "turn": 2,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T20:59:46.223+07:00",
+      "case_end_upper_bound": "2026-10-22T21:00:12.039+07:00"
+    },
+    {
+      "n": 3,
+      "id": "C02",
+      "mode": "silence",
+      "turn": 3,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:00:12.039+07:00",
+      "case_end_upper_bound": "2026-10-22T21:00:36.665+07:00"
+    },
+    {
+      "n": 4,
+      "id": "C02",
+      "mode": "key",
+      "turn": 4,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:00:36.665+07:00",
+      "case_end_upper_bound": "2026-10-22T21:01:06.619+07:00"
+    },
+    {
+      "n": 5,
+      "id": "N01",
+      "mode": "key",
+      "turn": 5,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:01:06.619+07:00",
+      "case_end_upper_bound": "2026-10-22T21:01:24.631+07:00"
+    },
+    {
+      "n": 6,
+      "id": "N01",
+      "mode": "silence",
+      "turn": 6,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:01:24.631+07:00",
+      "case_end_upper_bound": "2026-10-22T21:01:56.974+07:00"
+    },
+    {
+      "n": 7,
+      "id": "N02",
+      "mode": "silence",
+      "turn": 7,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:01:56.974+07:00",
+      "case_end_upper_bound": "2026-10-22T21:02:26.227+07:00"
+    },
+    {
+      "n": 8,
+      "id": "N02",
+      "mode": "key",
+      "turn": 8,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:02:26.227+07:00",
+      "case_end_upper_bound": "2026-10-22T21:02:47.081+07:00"
+    },
+    {
+      "n": 9,
+      "id": "D01",
+      "mode": "key",
+      "turn": 9,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:02:47.081+07:00",
+      "case_end_upper_bound": "2026-10-22T21:03:06.914+07:00"
+    },
+    {
+      "n": 10,
+      "id": "D01",
+      "mode": "silence",
+      "turn": 10,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:03:06.914+07:00",
+      "case_end_upper_bound": "2026-10-22T21:03:26.875+07:00"
+    },
+    {
+      "n": 11,
+      "id": "D02",
+      "mode": "silence",
+      "turn": 11,
+      "gpu_contention": null,
+      "overlap_confidence": "outside_window",
+      "send_at": "2026-10-22T21:03:26.875+07:00",
+      "case_end_upper_bound": "2026-10-22T21:03:46.721+07:00"
+    },
+    {
+      "n": 12,
+      "id": "D02",
+      "mode": "key",
+      "turn": 12,
+      "gpu_contention": "GPU tranh chấp",
+      "overlap_confidence": "conservative_case_end_upper_bound",
+      "send_at": "2026-10-22T21:03:46.721+07:00",
+      "case_end_upper_bound": "2026-10-22T21:04:05.009+07:00"
+    },
+    {
+      "n": 13,
+      "id": "G01",
+      "mode": "key",
+      "turn": 13,
+      "gpu_contention": "GPU tranh chấp",
+      "overlap_confidence": "confirmed_start_inside_window",
+      "send_at": "2026-10-22T21:04:05.009+07:00",
+      "case_end_upper_bound": "2026-10-22T21:04:23.133+07:00"
+    },
+    {
+      "n": 14,
+      "id": "G01",
+      "mode": "silence",
+      "turn": 14,
+      "gpu_contention": "GPU tranh chấp",
+      "overlap_confidence": "confirmed_start_inside_window",
+      "send_at": "2026-10-22T21:04:23.133+07:00",
+      "case_end_upper_bound": "2026-10-22T21:04:49.150+07:00"
+    },
+    {
+      "n": 15,
+      "id": "G02",
+      "mode": "silence",
+      "turn": 15,
+      "gpu_contention": "GPU tranh chấp",
+      "overlap_confidence": "confirmed_start_inside_window",
+      "send_at": "2026-10-22T21:04:49.150+07:00",
+      "case_end_upper_bound": "2026-10-22T21:05:03.219+07:00"
+    },
+    {
+      "n": 16,
+      "id": "G02",
+      "mode": "key",
+      "turn": 16,
+      "gpu_contention": "GPU tranh chấp",
+      "overlap_confidence": "confirmed_start_inside_window",
+      "send_at": "2026-10-22T21:05:03.219+07:00",
+      "case_end_upper_bound": "2026-10-22T21:05:15.000+07:00"
+    }
+  ],
+  "raw_numbers_unchanged": true,
+  "zero_audio_turns": [
+    {
+      "n": 5,
+      "id": "N01",
+      "mode": "key",
+      "turn": 5,
+      "sentences_total": 3,
+      "sentences_played": 0,
+      "failed_segs": [],
+      "cancel_ms": 1792677681023.71
+    }
+  ],
+  "final_audio_timeout_trace": [
+    {
+      "type": "final_audio_timeout",
+      "turn": 5,
+      "at_ms": 1792677681023.5488
+    }
+  ],
+  "sentences_total": 29,
+  "sentences_played": 26,
+  "failed_segs_count": 0,
+  "undelivered_sentences_in_zero_audio_turns": 3,
+  "timestamp_anomalies": [
+    {
+      "n": 15,
+      "id": "G02",
+      "mode": "silence",
+      "final_to_tts_first_byte_ms": -18
+    }
+  ],
+  "acceptance": "UNASSESSED",
+  "baseline_audio_timestamp_uncertainty_ms": 20,
+  "billing_qualification": "Ledger only, not reconciled shop usage. L31 HOLD after expensive cancelled Gemini reported."
+}

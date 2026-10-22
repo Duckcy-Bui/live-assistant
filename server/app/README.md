@@ -12,6 +12,48 @@ bin/live-assistant --fake     # thử không tốn tiền, không cần GPU
 - Đã có máy chủ sẵn sàng ở cổng đó thì script chỉ mở trình duyệt. Cổng bị chương trình khác chiếm thì script dừng.
 - `/ready` trả 200 khi voice đã nạp và làm nóng (kể cả `degraded`). Mỗi phản hồi HTTP có CSP `default-src 'none'; script-src 'self'; connect-src 'self' ws://127.0.0.1:{port}…`: trang không tải gì từ bên ngoài.
 
+## Phím tắt GNOME (T5.4)
+`bin/la-ctl` gửi lệnh tới máy chủ đang chạy. Ở trang, kết quả hiện giống như bấm nút (`controls`, `by: "shortcut"`).
+```bash
+bin/la-ctl listen toggle      # Tạm dừng nghe / Tiếp tục nghe   (pause | resume cũng được)
+bin/la-ctl vision toggle      # Tạm dừng nhìn / Tiếp tục nhìn
+bin/la-ctl rechoose           # trang nhắc bấm "Chọn lại cửa sổ" (hộp thoại chia sẻ cần bạn bấm, phím tắt không mở thay được)
+bin/la-ctl --notify listen toggle   # như trên, kèm thông báo GNOME (dùng khi gán phím)
+```
+- **Token:** lần đầu chạy, máy chủ tạo `~/.config/live-assistant/control-token` (thư mục 700, file 600). `la-ctl` đọc file này và gửi bằng header `X-LA-Control-Token`. Không ai in token ra. File có quyền lỏng hơn 600 thì máy chủ tắt điều khiển và `la-ctl` từ chối chạy.
+- **Chặn trình duyệt:** request có `Origin` hoặc `Sec-Fetch-Site` bị từ chối (403), kể cả khi token đúng; `Host` phải đúng `127.0.0.1:<port>`. Nhờ vậy trang web lạ đang mở trong Firefox không gửi lệnh vào máy chủ được.
+- Phiên đã dừng (L-10) thì phím tắt không bật lại nghe được: bấm "Bắt đầu" trên trang.
+
+**Gán phím** (chủ dự án tự chạy; agent không tự gán). Ví dụ: Super+Alt+L nghe, Super+Alt+V nhìn, Super+Alt+R chọn lại cửa sổ. Trước khi gán, kiểm phím chưa bị dùng:
+```bash
+gsettings list-recursively | grep -iE "<Super><Alt>(l|v|r)'" || echo "chưa dùng"
+```
+Đoạn sau **thêm** 3 phím vào danh sách phím tự tạo, không xoá phím bạn đã có:
+```bash
+LA=/home/duckcy/work/live-assistant/bin/la-ctl
+BASE=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
+SCHEMA=org.gnome.settings-daemon.plugins.media-keys
+dat_phim() {  # $1 = id, $2 = tên, $3 = lệnh, $4 = phím
+  local path="$BASE/$1/"
+  gsettings set "$SCHEMA.custom-keybinding:$path" name "$2"
+  gsettings set "$SCHEMA.custom-keybinding:$path" command "$3"
+  gsettings set "$SCHEMA.custom-keybinding:$path" binding "$4"
+  python3 - "$path" <<'PY'
+import ast, subprocess, sys
+schema = "org.gnome.settings-daemon.plugins.media-keys"
+cur = subprocess.run(["gsettings", "get", schema, "custom-keybindings"], capture_output=True, text=True).stdout.strip()
+ds = [] if cur.startswith("@as") else ast.literal_eval(cur)
+if sys.argv[1] not in ds:
+    ds.append(sys.argv[1])
+    subprocess.run(["gsettings", "set", schema, "custom-keybindings", str(ds)], check=True)
+PY
+}
+dat_phim la-listen   "Live Assistant: nghe"          "$LA --notify listen toggle" "<Super><Alt>l"
+dat_phim la-vision   "Live Assistant: nhìn"          "$LA --notify vision toggle" "<Super><Alt>v"
+dat_phim la-rechoose "Live Assistant: chọn lại cửa sổ" "$LA --notify rechoose"    "<Super><Alt>r"
+```
+Gỡ: vào Cài đặt → Bàn phím → Phím tắt tự tạo, xoá 3 mục "Live Assistant". Hoặc đặt lại danh sách `custom-keybindings` mà không có 3 đường dẫn `la-*`.
+
 ## Bài đo M1–M4 của la-voice (T5.2, `docs/spike/full-duplex-plan.md`), 0đ
 ```bash
 # Điều kiện A (loa + AEC Firefox) hoặc C (tai nghe): full-duplex, TTS đọc file mẫu g2, brain giả, ghi trace VAD (chỉ có số)
@@ -34,7 +76,7 @@ cd ~/work/live-assistant          # hoặc worktree la-frontend
 .venv/bin/python -m server.app --config config/config.toml --brain fake --tts fake   # Whisper/VAD thật, còn lại giả
 ```
 Mở `http://127.0.0.1:8770/` trong Firefox.
-- `[app]`: `host` (chỉ được là `127.0.0.1`), `port` (8770), `idle_timeout_s`, `session_ttl_s`.
+- `[app]`: `host` (chỉ được là `127.0.0.1`), `port` (8770), `idle_timeout_s`, `session_ttl_s`, `control_token_path` (mặc định `~/.config/live-assistant/control-token`).
 - `[voice]` và `[tts]`: đọc bằng `VoiceConfig.from_toml`, gồm cả `end_of_turn_silence_ms` (L-17) và `half_duplex` (nếu `true` thì trang không hứa "bạn có thể nói chen").
 - `[app].privacy_llm`, `[app].privacy_tts`: tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1). Không ghi thì máy chủ tự suy ra từ cấu hình.
 - Voice thật cần venv có `faster-whisper` cùng thư viện CUDA (`nvidia-cublas-cu12`, `nvidia-cudnn-cu12`). Thiếu thì máy chủ báo lỗi rõ ràng và gợi ý dùng `--voice fake`.
@@ -42,9 +84,9 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 
 ## Test
 ```bash
-.venv/bin/python -m pytest server/app/tests -q     # 53 test, ~35 s: server uvicorn thật + client websockets
+.venv/bin/python -m pytest server/app/tests -q     # 59 test, ~37 s: server uvicorn thật + client websockets
 node --test web/tests/*.test.mjs                   # 19 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
-node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 41 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa), ~50 s
+node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 46 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa, phím tắt), ~55 s
 node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws), 10 kiểm tra
 ```
 `server/app/tests/test_voice_that.py` chạy **voice thật qua `server/voice/bridge.py`**: VAD Silero thật trên fixture giọng TTS, STT theo kịch bản, TTS giả, không cần GPU. Test tự bỏ qua nếu thiếu `faster-whisper` hoặc `ffmpeg`. Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.
@@ -56,6 +98,7 @@ node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws)
 | `ws.py` | `create_app()`, `Hub`: kiểm `Origin`, bắt tay `hello`/`welcome`, vòng nhận, 4001/4003/4008, giữ phiên 10 phút, ping/pong có `server_rx_ms`/`server_tx_ms` |
 | `session.py` | `AppSession`: `controls`, phiên (L-10), `ClockSync` (quy giờ trang về giờ máy chủ, L-14), `Frame` (epoch, `last_confirmed_mono`, L-13), `turn_timing`, `frame_request`; `Conn` có một hàng đợi gửi, ghi mốc `tts_first_byte_ms` |
 | `wiring.py` | Chọn voice/brain thật hay giả |
+| `control.py` | `POST /control` cho phím tắt (T5.4): token file 600, chặn `Origin`/`Sec-Fetch-Site`, kiểm `Host`, `hmac.compare_digest` |
 | `fakes.py` | `FakeVoice` (cư xử như bridge: VAD theo năng lượng, cửa sổ chốt lượt L-17, `turn_commit`, TTS sóng sin 24 kHz), `FakeBrain` |
 | `__main__.py` | `python -m server.app` (L-24) |
 

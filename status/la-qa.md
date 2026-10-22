@@ -27,3 +27,19 @@
 - 2026-10-22T20:49:25+07:00 T4.12 GIỮ theo lead20:48: benchdb83c59/a1ac26c đã review đạt; chờ gộpT4.10 rồiQA, chỉ bật8770 sau đúng tin GO GPU/SERVER_REV. La-voice đang giữ GPU/8770 pid446468. Không bật hay dừng tiến trình đó. PromptT4.15 đã merge.
 
 - 2026-10-22T20:53:56+07:00 T4.12 chờ GO GPU theo lead20:48; giữ nguyên bench đã review, chưa chạy16lượt, chưa bật8770/GPU/API. NhánhQA a1ac26c; 131PASS/2ca phụ thuộcT4.10. Tiếp tục ngay khi lead gửi GO GPU và SERVER_REV.
+
+- 2026-10-22T20:58:35+07:00 Nhận GO GPU20:58, SERVER_REV=b514192 (baseline trước L-29). Cổng8770 trống/GPU không compute process đã kiểm; bắt đầu launcher cây chính và16lượt theo plan, maxrun2000/ngày20000.
+
+- 2026-10-22T20:59:21+07:00 T4.12 live đang chạy: serverQA pid472575, PTY75332, ready/CSPđạt, đúng1GPUprocess2180MiB. Bench16lượt đã bắt đầu; SERVER_REVb514192, HEADstartup8ac4e3e runtimeequal. Ledger trước546.60346đ (không phải327đ cũ).
+
+- 2026-10-22T21:01:39+07:00 T4.12 live baseline đang chạy 5/16; không sửa cấu hình. Checkpoint chi tăng 243.13đ; server472575/PTy75332/GPUđược cấp riêng. Chưa kết luận nghiệm thu.
+
+- 2026-10-22T21:04:26+07:00: baseline đang 13/16, chi tăng 497.27đ; server472575 trongPTY75332, benchPTY31341. N01:key turn5 không audio/L25cancel, total3played0failed_segs[]; đã báo lead. Không sửa code/config trongrun.
+
+- 2026-10-22T21:07:34+07:00 Baseline16/16xong, serverQA đãCtrl+C/exit0; 8770trống, GPUcompute0. Keyp50/p906436/11047ms, silence3143/6267ms (mỗi mode7/8 timing). 1lượthủy3câutrước audio, deferred0/fallback7; ledger+541.1277625đ. Giữ số và đánh nhãn GPUtranhchấp theo lead, khôngchạylại. ChờGO GPUlầnsaucho≥30lượt/10phút sauL29.
+
+- 2026-10-22T21:23:17+07:00 L-31 HOLD mọi API thật; QA khôngserver/GPU từ21:06:19. Chỉ offline/fake, hoàn thiện L30/plan32. Chờ lead cho phép API lại, gộpT4.19/T4.20, rồiGO GPU mới. Ledgerbaseline chưađốisoátshop sau phát hiệnGeminihủygiácao.
+
+- 2026-10-22T21:26:04+07:00 Xong chuẩn bị offline T4.12: plan32 def0e0f+5d0f1e0 được lead review/gộp mainb709dde, 19testliênquanPASS. Giữ L31HOLD; chưa chạy32lượt. Hai think chỉ quaPiper/mic, trượtlệnhghiFAIL khôngtext_in. QAkhôngserver/GPU/API; chờ phépAPI+lầnGOGPUmới.
+
+- 2026-10-22T21:27:30+07:00 Bắt đầu T5.7 trên main8420d9c: ASGI/HTTPfake tấn côngcontrol và commandruntime fakeports, không API/GPU. Chỉ sửatests, báo lỗiowner/lead; L31HOLDgiữnguyên.

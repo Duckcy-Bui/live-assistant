@@ -187,7 +187,8 @@ def test_fallback_chain_each_attempt_own_request_id():
     assert [x['cost_status'] for x in costs] == ['unknown', 'unknown', 'estimated']
     assert len({x['tts_request_id'] for x in costs}) == 3
     assert r.completed and r.sentences_played == 1
-    assert len(h.ev('voice.notice')) == 2
+    n = h.ev('voice.notice')
+    assert len(n) == 1 and n[0]['engine'] == 'fake' and n[0]['seg'] == 0   # một notice: tầng thắng là dự phòng
 
 
 def test_error_after_first_byte_no_fallback():
@@ -328,3 +329,142 @@ def test_tts_errors_logged_without_text(caplog):
     assert any('tts lỗi: engine=fake' in m and 'seg=0' in m and 'status=503' in m and 'kind=http' in m for m in msgs)
     assert any('tts chuyển dự phòng: fake -> fake' in m for m in msgs)
     assert not any('Bí mật' in m for m in msgs)
+
+
+# ---------- L-29: hedge so le ----------
+
+class Delayed(SlowFake):
+    """Byte đầu sau `first_s` giây (hoặc treo nếu None)."""
+
+    def __init__(self, name, first_s, **kw):
+        super().__init__(**kw)
+        self.name, self.first_s = name, first_s
+
+    async def synth(self, text, meta=None):
+        self.calls.append(text)
+        if meta is not None:
+            meta.update(engine=self.name, model=self.name)
+        await asyncio.sleep(self.first_s if self.first_s is not None else 3600)
+        yield b'\x01\x00' * 2400
+        yield b'\x01\x00' * 2400
+
+
+def hedge_cfg(**kw):
+    return TtsConfig(engine='fake', timeout_s=5.0, hedge_first_s=(0.10, 0.25), hedge_rest_s=(0.30, 0.60), **kw)
+
+
+def chain(*engines):
+    e = engines[-1]
+    for x in reversed(engines[:-1]):
+        e = FallbackTts(x, e)
+    return e
+
+
+def run_hedge(engines, text='Một câu.', cfg=None, prefetch=False, promote_after=None):
+    async def go():
+        h = Harness(chain(*engines), cfg or hedge_cfg())
+        st = h.stream = SpeechStream(1, h.engine, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                     emit=h.emit, budget=h.budget, prefetch=prefetch)
+        t0 = asyncio.get_running_loop().time()
+        st.feed(text)
+        st.end()
+        if promote_after is not None:
+            await asyncio.sleep(promote_after)
+            await st.promote()
+        res = await st.done()
+        first = next(i for i, m in enumerate(h.controls) if m['type'] == 'tts_start')
+        return h, res, st.timing, t0
+    return asyncio.run(go())
+
+
+def test_hedge_seg0_gemini_at_first_mark_wins_when_primary_hangs():
+    a, b, c = Delayed('openai', None), Delayed('gemini', 0.05), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([a, b, c])
+    assert res.completed and res.sentences_played == 1
+    assert c.calls == [], 'gemini thắng trước mốc 0,25 s nên không gọi piper'
+    costs = {x['engine']: x['cost_status'] for x in h.ev('voice.cost')}
+    assert costs == {'openai': 'unknown', 'gemini': 'estimated'}      # bản thua vẫn ghi tiền (mark_unknown)
+    assert ('unknown', next(x['tts_request_id'] for x in h.ev('voice.cost') if x['engine'] == 'openai')) in h.budget.log
+    lat = timing['tts_api_first_byte_ms'] - timing['tts_request_ms']
+    assert 140 <= lat <= 400, lat                                       # ≈ 0,10 s hedge + 0,05 s gemini
+    assert h.ev('voice.notice')[0]['engine'] == 'gemini'
+
+
+def test_hedge_piper_at_second_mark():
+    a, b, c = Delayed('openai', None), Delayed('gemini', None), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([a, b, c])
+    lat = timing['tts_api_first_byte_ms'] - timing['tts_request_ms']
+    assert res.completed and 240 <= lat <= 450, lat
+    assert {x['engine']: x['cost_status'] for x in h.ev('voice.cost')} == {
+        'openai': 'unknown', 'gemini': 'unknown', 'piper': 'estimated'}
+
+
+def test_primary_fast_no_hedge():
+    a, b = Delayed('openai', 0.02), Delayed('gemini', 0.0)
+    h, res, _, _ = run_hedge([a, b])
+    assert b.calls == [] and h.ev('voice.notice') == []
+
+
+def test_primary_wins_after_hedge_started_cancels_hedge():
+    a, b = Delayed('openai', 0.15), Delayed('gemini', 0.5)
+    h, res, _, _ = run_hedge([a, b])
+    assert len(b.calls) == 1, 'hedge đã bắn ở 0,10 s'
+    assert {x['engine']: x['cost_status'] for x in h.ev('voice.cost')} == {'openai': 'estimated', 'gemini': 'unknown'}
+    assert h.ev('voice.notice') == []
+
+
+def test_later_segments_use_rest_marks():
+    a, b = Delayed('openai', None), Delayed('gemini', 0.0)
+    h, res, _, _ = run_hedge([a, b], text='Câu một. Câu hai.')
+    # câu 0 hedge ở 0,10 s; câu 1 phải chờ tới 0,30 s mới hedge
+    assert res.sentences_played == 2
+    assert len(b.calls) == 2
+
+
+def test_no_hedge_while_prefetching_clock_restarts_at_promote():
+    a, b = Delayed('openai', None), Delayed('gemini', 0.0)
+    h, res, timing, t0 = run_hedge([a, b], prefetch=True, promote_after=0.4)
+    assert res.completed
+    # chưa promote thì không hedge; hedge ở promote + 0,10 s
+    wait = (timing['tts_api_first_byte_ms'] - timing['promote_ms'])
+    assert 80 <= wait <= 300, wait
+
+
+def test_error_before_first_byte_skips_wait():
+    a = SlowFake(fail='before_first', fail_status=503)
+    b = Delayed('gemini', 0.0)
+    h, res, timing, _ = run_hedge([a, b])
+    lat = timing['tts_api_first_byte_ms'] - timing['tts_request_ms']
+    assert lat < 80, 'lỗi ngay thì sang tầng sau ngay, không chờ mốc hedge'
+
+
+# ---------- đếm câu chưa phát (baseline N01: huỷ ở chốt chặn 12 s trước khi có audio) ----------
+
+def test_cancel_before_any_audio_marks_segments_cancelled():
+    async def go():
+        h = Harness(Delayed('openai', None), TtsConfig(engine='fake', timeout_s=30, hedge_first_s=(), hedge_rest_s=()))
+        s = h.start()
+        s.feed('Câu một. Câu hai. Câu ba.')
+        s.end()
+        await asyncio.sleep(0.05)
+        await s.cancel('timeout')          # brain huỷ ở chốt chặn 12 s
+        return await s.done()
+    r = run(go())
+    assert r.sentences_total == 3 and r.sentences_played == 0 and r.failed_segs == []
+    assert r.seg_status == ['cancelled'] * 3 and r.unplayed_segs == [0, 1, 2] and r.reason == 'timeout'
+
+
+def test_seg_status_mixed():
+    async def go():
+        h = Harness(SlowFake(), auto_ack=False)
+        s = h.start()
+        s.feed('Câu một. Câu hai. Câu ba.')
+        s.end()
+        while sum(m['type'] == 'tts_end' for m in h.controls) < 3:
+            await asyncio.sleep(0.01)
+        s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 0, 'state': 'end', 'played_ms': 100})
+        s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 1, 'state': 'start'})
+        await s.cancel('barge_in')
+        return await s.done()
+    r = run(go())
+    assert r.seg_status == ['played', 'partial', 'unacked'] and r.unplayed_segs == [1, 2]

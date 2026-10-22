@@ -79,6 +79,19 @@ def parse_plan(value):
     return plan
 
 
+def case_pause_s(elapsed_s, interval_s):
+    return max(1.5, interval_s - elapsed_s)
+
+
+def delivery_counts(row):
+    states = row.get('seg_status')
+    allowed = {'played', 'partial', 'unacked', 'failed', 'cancelled', 'pending'}
+    if (not isinstance(states, list) or len(states) != row.get('sentences_total') or
+            any(not isinstance(s, str) or s not in allowed for s in states)):
+        return None
+    return {s: states.count(s) for s in allowed}
+
+
 def summarize(results, before, after):
     groups = {}
     for mode in ('key', 'silence', 'think'):
@@ -89,13 +102,24 @@ def summarize(results, before, after):
         values = sorted(v for v in samples if isinstance(v, (float, int)) and math.isfinite(v) and v >= 0)
         failed = [r.get('failed_segs') for r in rows]
         known = all(isinstance(f, list) and all(type(i) is int for i in f) for f in failed)
+        delivery = [delivery_counts(r) for r in rows]
+        delivery_known = all(d is not None for d in delivery)
         groups[mode] = {'n_turns': len(rows), 'n_timing': len(values),
                         'n_missing_or_invalid_timing': len(rows) - len(values),
                         'p50_final_to_tts_first_byte_ms': median(values) if values else None,
                         'p90_final_to_tts_first_byte_ms': values[math.ceil(.9 * len(values)) - 1] if values else None,
                         'missing_turns': sum(bool(r.get('error') or r.get('dropped') or not r.get('answer')) for r in rows),
-                        'lost_sentences': sum(len(set(f)) for f in failed) if known else None,
-                        'sentence_loss_unknown_turns': sum(not isinstance(f, list) for f in failed),
+                        'lost_sentences': sum(d['failed'] + d['cancelled'] + d['pending'] for d in delivery)
+                            if delivery_known else None,
+                        'tts_failed_sentences': sum(len(set(f)) for f in failed) if known else None,
+                        'sentence_loss_unknown_turns': sum(d is None for d in delivery),
+                        'unplayed_sentences': sum(sum(n for s, n in d.items() if s != 'played') for d in delivery)
+                            if delivery_known else None,
+                        'unacked_sentences': sum(d['unacked'] for d in delivery) if delivery_known else None,
+                        'partial_sentences': sum(d['partial'] for d in delivery) if delivery_known else None,
+                        'interrupted_turns': sum(r.get('interrupted') is True for r in rows),
+                        'think_route_confirmed': sum('sonnet' in str(r.get('model', '')).lower() for r in rows)
+                            if mode == 'think' else None,
                         'fallback_count': sum(sum(n.get('code') in ('tts_fallback', 'tts_fallback_local')
                                                   for n in r.get('notices', [])) for r in rows),
                         'deferred_sentences': sum(r['deferred'] for r in rows) if
@@ -117,6 +141,9 @@ class Page:
         self.seg_start: dict = {}
         self.tasks: set = set()
         self.rates = {}
+        self.received_samples = {}
+        self.acks = {}
+        self.callback_errors = []
 
     async def send(self, m: dict):
         await self.ws.send(json.dumps(m))
@@ -125,12 +152,14 @@ class Page:
         t0 = P.now_ms()
         i = 0
         while True:
-            t = t0 + 20 * i
+            # L-30: đủ20ms audio mới có gói; timestamp là lúc gửi/nhận gói,
+            # không phải mốc bắt đầu20ms nằm trước đó.
+            t = t0 + 20 * (i + 1)
             await asyncio.sleep(max(0.0, (t - P.now_ms()) / 1000))
             chunk = bytes(self.queue[:CHUNK])
             del self.queue[:CHUNK]
             chunk = chunk.ljust(CHUNK, b"\x00")
-            await self.ws.send(P.encode_audio_in(self.audio_seq, chunk, t))
+            await self.ws.send(P.encode_audio_in(self.audio_seq, chunk, P.now_ms()))
             self.audio_seq += 1
             i += 1
 
@@ -143,13 +172,19 @@ class Page:
             await asyncio.sleep(max(0.0, (at_ms - P.now_ms()) / 1000))
             msg["t_ms"] = P.now_ms()
             await self.send(msg)
+            self.acks.setdefault((msg['turn'], msg['seg']), {})[msg['state']] = msg['t_ms']
         t = asyncio.create_task(go())
         self.tasks.add(t)
-        t.add_done_callback(self.tasks.discard)
+        def finished(task):
+            self.tasks.discard(task)
+            if not task.cancelled() and task.exception() is not None:
+                self.callback_errors.append(type(task.exception()).__name__)
+        t.add_done_callback(finished)
 
     def on_tts(self, m: P.TtsOut):
         key = (m.turn, m.seg)
         self.rates[key] = m.rate
+        self.received_samples[key] = self.received_samples.get(key, 0) + len(m.pcm) // 2
         if key not in self.seg_start:
             start = max(P.now_ms(), self.cursor)
             self.seg_start[key] = start
@@ -167,6 +202,7 @@ class Page:
 
 
 async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asyncio.Queue) -> dict:
+    case_started_ms = P.now_ms()
     if profile_now[0] != case["profile"]:
         await p.send({"type": "profile_set", "id": case["profile"]})
         while True:
@@ -183,7 +219,8 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
     await asyncio.sleep(0.5)
     rec = {"id": case["id"], "profile": case["profile"], "mode": mode, "question": q,
            "audio_ms": round(len(pcm) / 32), "expected": case["expected"], "must_include": case["must_include"],
-           "stt": None, "answer": None, "notices": [], "frame_requests": 0, "t_send_ms": P.now_ms()}
+           "stt": None, "answer": None, "notices": [], "frame_requests": 0, "t_send_ms": P.now_ms(),
+           'case_started_ms': case_started_ms}
     p.queue += pcm
     committed = False
     turn = None
@@ -193,7 +230,9 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
         if isinstance(m, P.TtsOut):
             continue
         t = m.get("type")
-        if t == "frame_request":
+        if t == 'benchmark_connection_closed':
+            raise ConnectionError('WebSocket kết thúc trước khi xong lượt')
+        elif t == "frame_request":
             rec["frame_requests"] += 1
             await p.send({"type": "frame_unchanged", "id": m["id"], "frame_seq": p.frame_seq, "t_ms": P.now_ms()})
         elif t == "turn_pending" and m.get("remaining_ms") and mode in ("key", "think") and not committed:
@@ -212,11 +251,17 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
                        interrupted=m.get("interrupted"), timing=m.get("timing") or {},
                        turn=m.get('turn'), sentences_total=m.get('sentences_total'),
                        sentences_played=m.get('sentences_played'), deferred=m.get('deferred'),
-                       failed_segs=m.get('failed_segs'))
+                       failed_segs=m.get('failed_segs'), seg_status=m.get('seg_status'),
+                       unplayed_segs=m.get('unplayed_segs'), reason=m.get('reason'))
             break
     await asyncio.sleep(0.2)
     if p.tasks:
         await asyncio.wait_for(asyncio.gather(*p.tasks), 120)
+    rec['case_finished_ms'] = P.now_ms()
+    rec['received_audio_samples'] = sum(n for (tid, _), n in p.received_samples.items() if tid == turn)
+    rec['playback_segments'] = [{'seg': sid, 'samples': n, 'rate': p.rates[(tid, sid)],
+                                  'acks': p.acks.get((tid, sid), {})}
+                                 for (tid, sid), n in sorted(p.received_samples.items()) if tid == turn]
     tm = rec["timing"]
 
     def d(a, b):
@@ -230,7 +275,7 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
 
 
 async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
-               server_revision=None):
+               server_revision=None, turn_interval_s=0, min_duration_s=0):
     out = out.resolve()
     if not out.is_relative_to(PROJECT):
         raise ValueError('Report phải nằm trong project')
@@ -242,16 +287,20 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
     with out.open('x') as f:
         f.write('{}\n')
     results = []
-    report = {'schema_version': 2, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
+    session_start = None
+    report = {'schema_version': 3, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
               'device_roundtrip_ms': None, 'playback_simulated': True,
               'server_revision_declared': server_revision,
               'ledger_path': str(ledger), 'ledger_before': before, 'planned_turns': len(plan),
-              'max_run_vnd_between_turns': max_run_vnd, 'results': results}
+              'max_run_vnd_between_turns': max_run_vnd, 'results': results,
+              'turn_interval_s': turn_interval_s, 'min_duration_s': min_duration_s,
+              'health_not_ready': [], 'connection_closed_early': False}
 
     def checkpoint():
         after = spent(ledger)
         report.update(checked_at=subprocess.check_output(['date', '-Is'], text=True).strip(),
-                      ledger_after=after, summary=summarize(results, before, after))
+                      ledger_after=after, summary=summarize(results, before, after),
+                      session_elapsed_s=time.monotonic()-session_start if session_start is not None else None)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     checkpoint()
@@ -265,16 +314,27 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         welcome = None
 
         async def reader():
-            async for raw in ws:
-                m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
-                if isinstance(m, P.TtsOut):
-                    p.on_tts(m)
-                elif m.get("type") == "tts_end":
-                    p.on_tts_end(m)
-                elif m.get('type') == 'tts_stop':
-                    for task in list(p.tasks): task.cancel()
-                    p.cursor = P.now_ms()
-                await inbox.put(m)
+            try:
+                async for raw in ws:
+                    m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
+                    if isinstance(m, P.TtsOut):
+                        p.on_tts(m)
+                    elif m.get("type") == "tts_end":
+                        p.on_tts_end(m)
+                    elif m.get('type') == 'tts_stop':
+                        for task in list(p.tasks): task.cancel()
+                        p.cursor = P.now_ms()
+                    elif m.get('type') == 'health' and m.get('ready') is False:
+                        report['health_not_ready'].append({'at_ms': P.now_ms(), 'status': m.get('status')})
+                    await inbox.put(m)
+                report['connection_closed_early'] = True
+                await inbox.put({'type': 'benchmark_connection_closed'})
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                report['connection_closed_early'] = True
+                report['reader_error'] = type(exc).__name__
+                await inbox.put({'type': 'benchmark_connection_closed'})
         rt = asyncio.create_task(reader())
         while welcome is None:
             m = await asyncio.wait_for(inbox.get(), 10)
@@ -285,6 +345,8 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                           "controls": {"vision": "on", "listen": "on"},
                           "sharing": {"active": True, "width": 1280, "height": 720, "surface": "window"}})
         mic = asyncio.create_task(p.mic())
+        session_start = time.monotonic()
+        report['session_started_ms'] = P.now_ms()
         profile_now = [welcome.get("profile", {}).get("id")]
         report['welcome_keys'] = sorted(welcome)
         try:
@@ -295,21 +357,28 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                     report['stopped'] = 'budget_or_day_changed'
                     break
                 case_before = balance
+                case_start = time.monotonic()
                 try:
                     rec = await run_case(p, CASES[cid], mode, profile_now, inbox)
-                except asyncio.TimeoutError:
-                    rec = {'id': cid, 'mode': mode, 'error': 'timeout'}
+                except (asyncio.TimeoutError, ConnectionError) as exc:
+                    rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
+                           else 'connection_closed', 'case_finished_ms': P.now_ms()}
                     # Không bắt đầu câu sau khi lượt cũ vẫn còn chạy.
-                    await p.send({'type': 'interrupt', 'reason': 'button'})
-                    report['stopped'] = 'case_timeout'
+                    if not report['connection_closed_early']:
+                        await p.send({'type': 'interrupt', 'reason': 'button'})
+                    report['stopped'] = rec['error']
                 rec.update(ledger_before=case_before, ledger_after=spent(ledger))
                 results.append(rec)
                 checkpoint()
                 print(json.dumps({k: rec.get(k) for k in ('id', 'mode', 'ms', 'failed_segs', 'deferred', 'error')},
                                  ensure_ascii=False), flush=True)
                 if rec.get('error'): break
-                await asyncio.sleep(1.5)
+                await asyncio.sleep(case_pause_s(time.monotonic()-case_start, turn_interval_s))
+            if len(results) == len(plan) and not report.get('stopped'):
+                await asyncio.sleep(max(0, min_duration_s - (time.monotonic()-session_start)))
         finally:
+            report['microphone_packets_sent'] = p.audio_seq
+            report['ack_callback_errors'] = p.callback_errors
             mic.cancel(); rt.cancel()
             for task in list(p.tasks): task.cancel()
             await asyncio.gather(mic, rt, *p.tasks, return_exceptions=True)
@@ -325,8 +394,13 @@ if __name__ == "__main__":
     parser.add_argument('--ledger', type=Path, default=LEDGER)
     parser.add_argument('--max-run-vnd', type=float, default=2000)
     parser.add_argument('--server-revision', help='Hash lead xác nhận cho tiến trình server đang chạy')
+    parser.add_argument('--turn-interval-s', type=float, default=0, help='Khoảng tối thiểu từ đầu case tới case kế')
+    parser.add_argument('--min-duration-s', type=float, default=0, help='Thời lượng phiên tối thiểu nếu không dừng vì lỗi')
     args = parser.parse_args()
     if not math.isfinite(args.max_run_vnd) or args.max_run_vnd <= 0:
         parser.error('max-run-vnd phải dương hữu hạn')
+    if any(not math.isfinite(v) or v < 0 for v in (args.turn_interval_s, args.min_duration_s)):
+        parser.error('Thời gian phải hữu hạn, không âm')
     asyncio.run(main(args.output, args.plan, ledger=args.ledger, max_run_vnd=args.max_run_vnd,
-                     server_revision=args.server_revision))
+                     server_revision=args.server_revision, turn_interval_s=args.turn_interval_s,
+                     min_duration_s=args.min_duration_s))

@@ -1,38 +1,38 @@
 # Bàn giao la-qa
 
-Cập nhật: 2026-10-22T20:43:21+07:00
+Cập nhật: 2026-10-22T21:26:04+07:00
 
-## T4.12 đang làm
-- Đã nhận bench/live_selftest.py từ lead, merge mainfe36c3a. Code ở worktree la-qa, điều phối ở cây chính.
-- Cập nhật PRE-08/các cap mặc định của test_brain_budget theo L-27 40đ. Ca cạnh tranh đổi24+24>40; unknown33 rồi8>40; cancel giữ14 rồi27>40. Các cap test đặt tường minh40, không còn ngầm20.
-- Thêm ca actual SpeechStream + TurnBudgetGate40: LLMunknown32, TTS10.5 bị từ chối prefetch; promote phải giữ một câu, một call TTS và phí42.5. Trên main cũ test RED đúng lỗi completedTrue/played0; voice đã xác nhận PASS trên nhánh9a1d4e5, chờ lead gộp.
-- Selftest mới có parseplan fixture-only; snapshot ledger read-only ở cây chính; checkpoint sau mỗi lượt; per-case deadline; dừng khi timeout để không trộn lượt; kiểm trần ngày20000 và giới hạn run2000 giữa lượt; tắt tasks trước rời WS. Piper chạy thread để mic20ms/gói không bị chặn.
-- Thống kê theo key/silence p50 median/p90 nearest-rank, missing timing giữ riêng; failed_segs đếm mất câu, không dùng total-played để suy mất; metadata thiếu=>null. Đếm fallback notice, deferred riêng; ghi ledger trước/sau từng lượt và toànrun. Không ghi roundtrip0 giả; giữnull/playback_simulated=true.
-- 5 unit test bench mới PASS offline; không WS/GPU/Piper/API. Chưa chạy live, chưa bật8770.
+## Trạng thái hiện tại — L-31 HOLD
+- DỪNG mọi API thật, kể cả LLM/TTS/thí nghiệm/đối soát. Chỉ offline/fake.
+- QA không giữ server/GPU: đã Ctrl+C đúng terminal PTY75332, launcher exit0 lúc21:06:19; ss8770trống và nvidia-smi không compute process. Pid472575 đã dừng. Không dừng server của la-voice hoặc agent khác.
+- Bản cuối32lượt **CHƯA CHẠY**. Chỉ tiếp tục sau khi lead cho phép API lại **và** gửi GO GPU mới/SERVER_REV. La-voice sửa T4.19/L30 và T4.20 bỏ Gemini; không tự suy đã được phép từ việc main đổi.
+- Plan đã được lead review21:24, gộp def0e0f+5d0f1e0 vào mainb709dde. Giữ nguyên plan trong lúc chờ.
 
-## Chờ / bước tiếp
-- Chờ lead gộp T4.10 voice và T4.11 brain ec801af; không merge WIP.
-- Sau merge chạy regression và bộ QA bằng venv chung. Chốt lệnh16 lượt(8key8silence), xin lead xác nhận slot GPU/server8770 trước khi bật. API live16lượt đã được giao nhưng server/GPU cần lead cho phép theo tin20:35.
-- Voice có metadata deferred/failed_segs; brain T4.11 đã forward4field total/played/deferred/failed_segs. Main chưa gộp thì không gọi live để tránh đo bản cũ.
+## Baseline16 lượt trước L-29 — đã xong
+- GO GPU20:58; SERVER_REV=b514192, HEADstartup8ac4e3e có code server/config/profiles/web/bin giống b514192. BenchPTY31341exit0, không chạy lại.
+- Báo cáo: bench/results/T4.12-BASELINE.md; JSONthô t4.12-selftest-20261022-16.json; meta t4.12-baseline-runtime.json; annotation+SHA256 t4.12-baseline-analysis.json.
+- Key8lượt/7timing hợp lệ: p50/p90 final→byte TTS=6436/11047ms. Silence8/7:3143/6267ms. Missing/âm không thay0.
+- N01:key turn5: L25hủy final+12s trước audio, total3/played0/failed_segs[]; 1lượt khôngaudio/3câu chưa phát. Tổng29câu/26played. Trace final_audio_timeout xác nhận. Deferred0, fallback7(key2/silence5), khớp logmetadata.
+- G02:silence=-18ms, raw giữ nguyên; baselinev1 có sai lệch quy ướcAUDIO_IN±20ms, không coiâm làlatency0.
+- GPUtranhchấp theo lead trong[21:04:03,21:05:26]+07. Lượt13–16 chắc chắn; lượt12gắn nhãn bảo thủ do chỉ biếtcậntrên kếtthúc từcasekế. N01timeout trước khoảngGPU này. Không loại số/không rerun baseline.
+- Ledger546.60346→1087.7312225đ, delta541.1277625đ; unknown87.96372→259.3961825đ. Đây KHÔNG phảiusage shopđãđốisoát: L31phát hiện hủyGemini saubyteđầu cóthể1911–3822đ/lần. Không gọiAPIkiểmhoáđơn khiHOLD.
 
-## T4.4 đã xong
-c8f3037 được lead gộp main64e996d; tests124pass trênmain. Report cũ t4.4-main-e524d8f-final.json215pass, khôngskip; chưa nghiệm thu hardware/owner. Watchdog81b4800 đã cherry-pickec3367e, timer chạy bản đó.
+## Plan32 bản cuối — đã review, đang hoãn
+- bench/T4.12-FINAL-PLAN.md, bench/plans/t4.12-final-32.json:15Enter+15silence+2think(vịtrí8/25), đủ20fixtureG2. Interval20s/case +min-duration600s, kỳvọng≥640s nếu đủ32; micro20ms/gói liên tục.
+- Maxrun2000đ kiểmgiữalượt, trầnngày20000đ do runtime giữ; ledgerRO đọc lại sau khiđượcGO. Không dựa số lịch sử để cấpAPI.
+- L30: chờđủ20msaudio rồi gửi; t_ms=giờgửi thực/cuốigói, giốngtrang. Đã cóunit testgói20/40ms, khôngclampclock.
+- Thu case_started/finished, sampleTTS_OUT/ACKtừngseg, trạngthái health/WS, seg_status/unplayed_segs/reason; phânbiệtfailed/cancelled/pending khôngaudio vớipartial/unacked.
+- Hai think phải kiểm modelSonnet thực. Piper từng bịWhisper nghe thành“Vĩ kĩ”; trượt thì ghi thấtbại nhậnlệnh, **không đổi text_in** hoặc tựgửi bù để làmđẹp số.
+- 19testliênquan offlinePASS sauL30; trướcđó toànQA136PASS. KhôngAPI/GPU trongtest này.
 
-## Lệnh offline
+## Hash
+- bc228de: baseline16, báo cáo/annotationGPU vàJSONgiữnguyên.
+- def0e0f: côngcụ/plan32, trạngthái từngcâu, phút/cadence.
+- 5d0f1e0: timestampL30 vàHOLDL31; HEADQAsạch. Lead đã gộp mainb709dde.
+- T4.4c8f3037 đã gộp64e996d; report215PASS cũ. Watchdog81b4800 đã cherry-pickec3367e, timerdo leadquảnlý.
+
+## Lệnh được phép lúc HOLD
 ```bash
 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_live_selftest.py tests/integration/test_brain_budget.py -q
-/home/duckcy/work/live-assistant/.venv/bin/python -I bench/live_selftest.py --help
 ```
-
-## Cập nhật 2026-10-22T20:47:51+07:00
-- Commit a948caf + db83c59 trên la-qa. Đã merge main T4.11 ec801af (main1e81a29). 131 test PASS, 2 parametrized regression RED/pending voice T4.10. Cap40 sửa đủ cả3ca cũ, tường minh cap40.
-- Regression second_revision: reserve17.7896875+10.5 lọt40; LLM1settle7.26375; TTS1unknown10.5 + LLM2unknown17.7896875 =>35.5534375; TTS2phảihoãn. Ca full_reserved32 cũng giữ nguyên.
-- 7test công cụ selftest PASS, gồm p50/p90, failed_segs không nhầm thiếuACK, ledgerROmissing khôngtạoDB, capngày chặntrướcWS, khôngghidèreportcũ, ratekhác24k.
-- bench/T4.12-PLAN.md chứa lệnh16lượt và startup chínhxác. Đã xin lead cấp slotGPU/8770 sau khi gộpT4.10, chưa được xácnhận, KHÔNG tựbật. Cổng8770 đangtrống lầnkiểm20:45.
-- Đang chờ T4.10 và slot. Chưa API/GPU/server mới, baselineledger327.24614/unknown68.39664.
-
-## GIỮ theo lead — 2026-10-22T20:49:25+07:00
-Bench db83c59/a1ac26c đã được lead review. Thứ tự main: T4.10 rồi nhánhQA để không đỏCI. Chờ đúng tin **GO GPU**, SERVER_REV là hashmain trongtinđó. Hiện la-voice giữ8770/GPU(pid446468); KHÔNG bật thêm/không dừng tiếntrìnhvoice. SauGO mới chạy launcher cây chính --no-browser; xongCtrl+C terminalQA, kiểm8770trống/GPUvề0 rồi báo. Prompt T4.15 main1adceb5 đãmerge. ChưaliveAPI, khôngsửamãđãreview tronglúcgiữ.
-
-## Chờ tín hiệu tiếp tục — 2026-10-22T20:53:56+07:00
-Giữ nguyên mã đã review, HEAD QA a1ac26c. Chưa nhận **GO GPU**, chưa bật8770, chưa chạy16lượt/API. T4.12 chưa hoàn thành phầnlive. Lead sẽ gộpT4.10 rồiQA và gửi hashSERVER_REV; khi nhận mới chạy launcher từcâychính, saukếtthúcCtrl+CterminalQA/kiểm8770vàGPU. Đã đọc tiếnđộla-voice20:52: owner cònhoànthiệnđiềukhiểnlượt; khôngcanthiệp.
+Không chạy launcher/live_selftest/real-provider tests lúc HOLD. Lệnh live nằm trong plan và chỉ dùng sau phépAPI+GOGPUmới. Trước lầnchạy sau merge main đãreview, khôngmerge nhánhWIP.

@@ -24,3 +24,7 @@
 - 2026-10-22T20:42:19+07:00 | review | T4.11 ec801af: cap40đ/default/schema/docs, nghĩ kĩ/kỹ, assistant_done metadata4field.57test brain PASS;13test tích hợp PASS,3test QA còn kỳ vọng20đ đã báo T4.12 (1fail,2deselected).0API thật. Ledger98815466 giữ17.7896875đ/usage7.26375đ estimated, tái tính khớp, không đổi thuật toán.
 
 - 2026-10-22T20:44:41+07:00 | doing | T5.1: đọc VC01..12 và contract; triển khai sau voice_commands=false, chỉ test offline.
+
+- 2026-10-22T21:12:09.256522+07:00 T5.1 xong source/test, chờ review: 3e881f7; VC01–12 sau voice_commands=false, 82 test brain + 17 integration PASS offline, không API thật. Thêm assistant_done seg_status/unplayed_segs/reason, giữ deferred/failed_segs và cancel_reason.
+
+- 2026-10-22T21:13:53.547820+07:00 Bắt đầu T5.6: đọc observe-mode, chốt contract frontend, runtime sau observe=false; test offline, không API. T5.1 3e881f7 đã lead review đạt, chờ gộp sau lượt đo voice.

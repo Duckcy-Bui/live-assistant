@@ -259,3 +259,45 @@ Shop trả audio OpenAI sau khi tổng hợp xong **cả câu**, nên câu dài 
 - Thời gian chờ byte đầu TTS của câu đầu (`tts_request` → `tts_api_first_byte`), 9 lượt: 1,05 · 1,25 · 1,25 · 1,65 · 2,54 · 2,76 · 2,87 · 3,26 · 5,24 s.
 
   Đây là phần lớn nhất của độ trễ còn lại khi chốt bằng Enter. Tính từ `turn_final_ms` đến `playback_start_ms`, các lượt chốt bằng Enter mất 4,1–8,7 s.
+
+## 9. Tự test L-29 trên bản thật (22/10, 21:08–21:11)
+- Máy chủ chạy từ cây chính (main `b64b78b`, có L-29) bằng `bin/live-assistant --no-browser`.
+- 8 lượt `bench/live_selftest.py`: 4 lượt chốt bằng Enter, 4 lượt chờ 5 s. Kết quả ở `bench/results/t4.16-l29-selftest-20261022-2108.json`.
+- Tắt máy chủ bằng SIGINT; sau đó cổng 8770 trống và GPU không còn tiến trình nào.
+
+| Chế độ | `final → tts_first_byte` (ms) | p50 | p90 | Baseline trước L-29 (la-qa, p50/p90) |
+|---|---|---|---|---|
+| Enter | 4.769 · 3.897 · 4.344 · 6.244 | **4.556** | **5.802** | 6.436 / 11.047 |
+| Chờ 5 s | 171 · 6.315 · 1.188 · 1.561 | **1.374** | **4.889** | 3.143 / 6.267 |
+
+(p90 nội suy trên 4 mẫu.)
+
+- **Engine thắng, tính trên 17 câu:** gpt-4o-mini-tts 14, Gemini 2 (D01 câu 1, G01 câu 0), Piper 1 (N02 câu 0).
+  - Hedge đã bắn 5 lần. Một lần Gemini bắn ra nhưng thua chính openai (lượt 2, câu 2), bị huỷ sau ~1 s.
+  - Baseline trước đó: 7 lần chuyển dự phòng trên 16 lượt.
+- **Câu mất: 0.** Cả 8 lượt đều có `sentences_played = sentences_total`, `failed_segs = []`.
+  - `seg_status`/`unplayed_segs` chưa có trong file kết quả, vì la-brain đang làm phần chép sang `assistant_done`. Nhưng `played = total` ở mọi lượt, tức là không có câu nào chưa phát.
+- **Câu đầu chậm nhất:**
+  - N02, 6,3 s: chờ 5 s nhưng không có bản soạn sẵn dùng được, LLM ra chữ đầu sau 2,6 s. Ở câu đầu, openai và Gemini đều chưa có tiếng nên Piper thắng ở mốc 3,0 s (byte đầu sau 3,07 s).
+  - G01, 6,2 s: LLM 2,6 s; Gemini thắng ở khoảng 3 s.
+  - Cả hai có độ trễ **TTS** được chặn ở ~3,1 s đúng như thiết kế L-29. Phần dư là LLM và thời gian chờ có đủ câu đầu.
+- **Tiền:** ledger tăng 334,2đ cho 8 lượt, trong đó `unknown` tăng 172,1đ. `unknown` gồm các bản thua bị huỷ, đang được giữ ở mức trần ước tính; con số thật phải đối soát với trang usage của shop.
+
+## 10. T4.17: shop tính tiền request bị huỷ thế nào (đo 22/10, 21:16–21:20)
+- Thí nghiệm chạy lúc không ai khác gọi API: đọc số dư 4 lần trong 30 s trước đó, không thay đổi.
+- Mỗi request chạy riêng, rồi chờ `GET /v1/dashboard/billing/usage` đứng yên 12 s.
+- Tổng chênh lệch số dư trong cả khoảng (5.798,9đ) **bằng đúng** tổng các thí nghiệm, nên không lẫn request của người khác.
+- Số thô ở `docs/spike/voice-bench/shop-billing-cancel.json`.
+
+| Request | Shop tính mỗi lần (đ) | Ước tính của voice |
+|---|---|---|
+| gpt-4o-mini-tts đọc hết (×3) | 4,88 · 4,88 · 3,95 | 4,62 · 4,52 · 3,26 (thấp hơn shop khoảng 6–19%) |
+| gpt-4o-mini-tts huỷ ở 0,3 s, trước header (×3) | 4,88 · 4,88 · **0** | — (2/3 lần vẫn bị tính đủ) |
+| Gemini 2.5 flash TTS đọc hết (×2) | 24,58 · 17,86 | 18,71 · 17,85 (lấy theo `usageMetadata`) |
+| Gemini huỷ ở 0,5 s, trước byte đầu (×2) | **0** · **0** | — |
+| **Gemini huỷ ngay sau byte đầu (×2)** | **3.822 · 1.911** | — |
+
+- **Kết luận:** ngắt stream Gemini sau byte đầu làm shop tính một khoản cố định rất lớn. Đây là lý do có **L-31 (bỏ Gemini khỏi chuỗi)**.
+- OpenAI bị huỷ trước header thường vẫn bị tính đủ tiền (2/3 lần), nên giữ `mark_unknown` cho bản thua là đúng.
+- Ước tính tiền OpenAI của voice đang **thấp hơn** shop: 3,95–4,88đ theo shop so với 3,26–4,62đ theo ước tính. Cần chỉnh hệ số khi đối soát (T4.17).
+- **Bài học:** thí nghiệm có rủi ro về tiền phải thử 1 lần, xem số rồi mới chạy tiếp. Lần này tôi chạy cả chuỗi một mạch và tốn 5.733đ chỉ cho 2 lần huỷ Gemini.

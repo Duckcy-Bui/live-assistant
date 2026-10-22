@@ -48,3 +48,16 @@
 - 2026-10-22 20:23 sửa 4 test hỏng do kẹp mốc theo giờ thật (lỗi của mình: hôm trước không chạy cả bộ sau khi sửa); nay kẹp theo cuối gói AUDIO_IN. Test offline đổi sang kiểm download_model không cần GPU (bản cũ OOM vì card có 2 tiến trình giữ Whisper). Soak 30 phút: VRAM 2.180 MiB cố định, 3.189 lượt, STT p50 499 ms, không thấy rò rỉ. Merge main 64e996d, 172 test voice+app pass, commit 673be54
 - 2026-10-22 20:34 bắt đầu T4.10: hoãn câu soạn sẵn khi bị từ chối ngân sách (L-27), điều tra gpt-4o-mini-tts treo 6 s, log WARNING TTS, kiểm giá Gemini 24đ/câu
 - 2026-10-22 20:54 T4.10 xong phần sửa (9a1d4e5: L-27 hoãn câu, log WARNING) + finish_control/was_speaking (d65ae19) + số đo (66d697e, 0c34fac). Tự test 9 lượt: 0 câu mất, 1 lần chuyển dự phòng, 219đ. Chờ la-lead chốt cách giảm treo TTS
+- 2026-10-22 20:58 bắt đầu T4.16 (L-29): hedge so le seg0 Gemini@1,8 s/Piper@3,0 s, seg≥1 @3,0/5,0 s; cắt câu đầu ≤60 ký tự. Chỉ test offline (la-qa giữ GPU/8770)
+- 2026-10-22 21:03 T4.16 xong phần code (27df27f): hedge so le L-29 + câu đầu ≤60 ký tự; 243 test voice/app/brain pass (không GPU). Chờ GPU trống để tự test thật
+- 2026-10-22 21:06 việc nhỏ chờ GPU: thêm seg_status/unplayed_segs vào SpeechResult (đếm câu bị huỷ chưa phát)
+- 2026-10-22 21:07 xong seg_status/unplayed_segs (170f789), đã nhờ la-brain chép sang assistant_done. Chờ GO GPU
+- 2026-10-22 21:08 GO GPU: tự test L-29 từ cây chính (main b64b78b), 8 lượt
+- 2026-10-22 21:12 tự test L-29 xong (2722e90): Enter p50/p90 4.556/5.802 ms (baseline 6.436/11.047), chờ 5 s 1.374/4.889 (baseline 3.143/6.267); 0 câu mất; openai thắng 14/17 câu, gemini 2, piper 1; 334,2đ (unknown 172,1đ). Đã tắt server, 8770 trống, GPU 0
+- 2026-10-22 21:15 bắt đầu T4.17: đối soát tiền với shop (GET chỉ-đọc), công cụ chụp usage trước/sau, ước lượng request huỷ có bị tính tiền không
+- 2026-10-22 21:21 KHẨN: huỷ Gemini TTS sau byte đầu bị shop tính 1.911–3.822đ/lần (đo cô lập, tổng thí nghiệm 5.799đ khớp số dư). Đã báo la-lead, nhờ la-qa hoãn chạy thật
+- 2026-10-22 21:22 T4.19 L-30 xong (084d86f). Chờ la-lead chọn cách xử lý phí huỷ Gemini
+- 2026-10-22 21:23 L-31: dừng mọi gọi API thật. Bỏ phần đọc nốt Gemini chưa commit theo quyết định la-lead. Bắt đầu T4.20
+- 2026-10-22 21:27 T4.20 xong (21a8dca): bỏ Gemini, Piper 2,5/4,0 s, chặn lúc khởi động; 285 test voice/app/brain + 133 tests/ pass offline (không mạng). Usage shop từ 18:40: 9.862đ
+- 2026-10-22 21:31 bắt đầu T4.21: server/voice/spike/shop_usage.py (1 GET usage, --diff với ledger)
+- 2026-10-22 21:32 T4.21 xong (d7ec0aa): shop_usage --out/--diff; 7 test offline; 1 GET thật lúc 21:31:52: 2.297,471 cent (không đổi từ 21:23)
