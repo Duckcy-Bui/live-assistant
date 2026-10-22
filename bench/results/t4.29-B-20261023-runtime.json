@@ -1,0 +1,41 @@
+{
+  "server_revision_declared": "efa4b2b",
+  "server_root": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand",
+  "server_head_startup": "efa4b2b561e2c6b2747fb6390fbc4a31b7ca112b",
+  "runner_root": "/home/duckcy/work/live-assistant",
+  "runner_revision": "adcdfd5",
+  "main_head_startup": "1445b9b4c9c9d7b63d9665cee26d238a355a8243",
+  "started_at": "2026-10-23T02:24:27+07:00",
+  "trace_offset_before": 159763,
+  "log_offset_before": 390,
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "log_path": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand/data/logs/server-2026-10-23.log",
+  "api_grant": "la-lead2026-10-23T02:23 T4.29B L43 only",
+  "state": "stopped-finished-22-cases",
+  "max_run_vnd": 1000,
+  "jpeg_quality": 90,
+  "config_sha256": "0725356b036e57cf41d73b856160992a74d89f0311eeb484cc1028ab0e8951af",
+  "config_key_paths_only": {
+    "brain": "~/.config/shopaikey/live-assistant.key",
+    "tts": "~/.config/shopaikey/live-assistant.key"
+  },
+  "launcher_pty": 72619,
+  "server_ready": true,
+  "server_pid": 1198482,
+  "worker_pid": 1198655,
+  "worker_ready_ms": 6239,
+  "bench_pty": 13694,
+  "stopped_at": "2026-10-23T02:34:03+07:00",
+  "launcher_exit": 0,
+  "bench_exit": 0,
+  "port_8770_empty": true,
+  "gpu_compute_processes": "",
+  "pids_alive": {
+    "1198482": false,
+    "1198655": false
+  },
+  "usage_gets": 26,
+  "server_head_after": "efa4b2b561e2c6b2747fb6390fbc4a31b7ca112b",
+  "source_diff_after": "",
+  "config_sha256_after": "0725356b036e57cf41d73b856160992a74d89f0311eeb484cc1028ab0e8951af"
+}
