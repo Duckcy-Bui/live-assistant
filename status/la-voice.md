@@ -56,3 +56,8 @@
 - 2026-10-22 21:12 tự test L-29 xong (2722e90): Enter p50/p90 4.556/5.802 ms (baseline 6.436/11.047), chờ 5 s 1.374/4.889 (baseline 3.143/6.267); 0 câu mất; openai thắng 14/17 câu, gemini 2, piper 1; 334,2đ (unknown 172,1đ). Đã tắt server, 8770 trống, GPU 0
 - 2026-10-22 21:15 bắt đầu T4.17: đối soát tiền với shop (GET chỉ-đọc), công cụ chụp usage trước/sau, ước lượng request huỷ có bị tính tiền không
 - 2026-10-22 21:21 KHẨN: huỷ Gemini TTS sau byte đầu bị shop tính 1.911–3.822đ/lần (đo cô lập, tổng thí nghiệm 5.799đ khớp số dư). Đã báo la-lead, nhờ la-qa hoãn chạy thật
+- 2026-10-22 21:22 T4.19 L-30 xong (084d86f). Chờ la-lead chọn cách xử lý phí huỷ Gemini
+- 2026-10-22 21:23 L-31: dừng mọi gọi API thật. Bỏ phần đọc nốt Gemini chưa commit theo quyết định la-lead. Bắt đầu T4.20
+- 2026-10-22 21:27 T4.20 xong (21a8dca): bỏ Gemini, Piper 2,5/4,0 s, chặn lúc khởi động; 285 test voice/app/brain + 133 tests/ pass offline (không mạng). Usage shop từ 18:40: 9.862đ
+- 2026-10-22 21:31 bắt đầu T4.21: server/voice/spike/shop_usage.py (1 GET usage, --diff với ledger)
+- 2026-10-22 21:32 T4.21 xong (d7ec0aa): shop_usage --out/--diff; 7 test offline; 1 GET thật lúc 21:31:52: 2.297,471 cent (không đổi từ 21:23)

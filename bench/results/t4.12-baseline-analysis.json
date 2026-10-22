@@ -200,5 +200,7 @@
       "final_to_tts_first_byte_ms": -18
     }
   ],
-  "acceptance": "UNASSESSED"
+  "acceptance": "UNASSESSED",
+  "baseline_audio_timestamp_uncertainty_ms": 20,
+  "billing_qualification": "Ledger only, not reconciled shop usage. L31 HOLD after expensive cancelled Gemini reported."
 }
