@@ -380,9 +380,13 @@ class AppSession:
         await self._controls_changed(by)
         await self.send({"type": "controls", **self.controls, "by": by})
 
+    on_active_change: Callable[[], Awaitable[None]] | None = None   # Hub đặt: cập nhật chặn ngủ (L-34)
+
     async def stop_session(self, by: str = "server") -> None:
         """Dừng phiên (L-10): dừng nghe, nhìn, phát; chặn gọi mới. Chỉ session_start mới bật lại."""
         self.active = False
+        if self.on_active_change:
+            await self.on_active_change()
         self.voice.set_listening(False)
         self._drop_frames()
         await self.brain.on_client({"type": "session_stop", "by": by})

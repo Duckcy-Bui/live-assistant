@@ -115,12 +115,7 @@ async function chiaSe() {
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
   mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
   mh.tenNguon = GIA ? 'nguồn giả' : track.label;
-  track.addEventListener('ended', () => {
-    if (!mh.stream) return;
-    nhatKy('Nguồn chia sẻ đã dừng (từ hệ thống hoặc trình duyệt).');
-    thongBao('Cửa sổ đã ngừng chia sẻ. Chọn “Chia sẻ cửa sổ” nếu muốn trợ lý nhìn tiếp.');
-    dungChiaSe();
-  });
+  track.addEventListener('ended', chiaSeBiDong);
 
   mh.video = document.createElement('video');
   mh.video.muted = true;
@@ -137,6 +132,17 @@ async function chiaSe() {
   nhatKy(`Bắt đầu chia sẻ: ${st.width}×${st.height}. Chu kỳ ${cfg.chuKyMs} ms, ngưỡng ${(cfg.nguongTiLe * 100).toFixed(1)}%.`);
   ketNoi.guiJson({ type: 'controls', vision: 'on', by: 'page' });
   capNhatNut();
+}
+
+// Hệ thống/Firefox đóng chia sẻ (vd bấm "Dừng chia sẻ" của GNOME). getDisplayMedia cần người bấm nên chỉ nhắc;
+// phiên (nghe) vẫn chạy (L-34).
+function chiaSeBiDong() {
+  if (!mh.stream) return;
+  nhatKy('Nguồn chia sẻ đã dừng (từ hệ thống hoặc trình duyệt).');
+  dungChiaSe();
+  thongBao('Cửa sổ đã ngừng chia sẻ. Chọn “Chia sẻ cửa sổ” nếu muốn trợ lý nhìn tiếp.');
+  $('btn-chia-se').classList.add('nhac');
+  if (phien === 'active') document.title = '⚠ Chọn lại cửa sổ · Live Assistant';
 }
 
 function dungChiaSe() {
@@ -429,6 +435,9 @@ async function batMicro() {
         audio: { echoCancellation: AEC, noiseSuppression: AEC, autoGainControl: AEC, channelCount: 1 },
       });
   mc.ctx = new AudioContext();
+  // L-34: máy thức dậy/đổi thiết bị có thể làm AudioContext treo; phiên còn bật thì cho chạy lại.
+  mc.ctx.onstatechange = () => { if (phien === 'active' && mc.ctx && mc.ctx.state !== 'running' && mc.ctx.state !== 'closed') mc.ctx.resume().catch(() => {}); };
+  mc.stream.getAudioTracks()[0].addEventListener('ended', () => micBiDong());
   await mc.ctx.audioWorklet.addModule('pcm-worklet.js');
   const src = mc.ctx.createMediaStreamSource(mc.stream);
   mc.node = new AudioWorkletNode(mc.ctx, 'pcm-16k', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' });
@@ -441,6 +450,28 @@ async function batMicro() {
   $('mc-tan-so').textContent = `${mc.ctx.sampleRate} Hz → 16000 Hz`;
   $('mc-loc').textContent = GIA ? 'nguồn giả' : `echoCancellation=${st.echoCancellation} · noiseSuppression=${st.noiseSuppression} · autoGainControl=${st.autoGainControl}`;
   nhatKy(`Bật micro: AudioContext ${mc.ctx.sampleRate} Hz${AEC ? '' : ' (aec=0: TẮT khử vọng/lọc ồn/AGC)'}.`);
+}
+
+// L-34: micro bị đóng ngoài ý muốn (rút tai nghe, đổi thiết bị, máy thức dậy) mà phiên còn bật: tự mở lại.
+let lanMoLaiMic = 0;
+async function micBiDong() {
+  if (phien !== 'active' || !mc.stream) return;
+  const tamNghe = mc.tamNghe;
+  nhatKy('Micro bị đóng; đang mở lại…');
+  tatMicro();
+  for (; phien === 'active' && lanMoLaiMic < 20; lanMoLaiMic++) {
+    try {
+      await batMicro();
+      lanMoLaiMic = 0;
+      if (tamNghe) datTamNghe(true, false);
+      nhatKy('Đã mở lại micro.');
+      capNhatNut();
+      return;
+    } catch (e) {
+      thongBao('Chưa được phép dùng micro. Cho phép micro trong Firefox rồi thử lại.');
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
 }
 
 function tatMicro() {
@@ -968,6 +999,7 @@ $('btn-dung-phien').onclick = () => dungPhien('button');
 $('btn-dung-tra-loi').onclick = () => dungTraLoi('button');
 $('btn-chia-se').onclick = async () => {
   $('btn-chia-se').classList.remove('nhac');
+  document.title = 'Live Assistant';
   if (mh.stream) dungChiaSe();   // "Chọn lại cửa sổ"
   await chiaSe();
 };
@@ -1058,5 +1090,9 @@ nhatKy(`Trang sẵn sàng${GIA ? ' (nguồn giả)' : ''}.`);
 if (thamSo.get('tu_chay') === '1') {
   window.__laSanSang = (async () => { await chiaSe(); await batDau('button'); })();
 }
-window.__laDieuKhien = { batDau, dungPhien, dungTraLoi, datTamNhin, datTamNghe, noiGia };
+window.__laDieuKhien = {
+  batDau, dungPhien, dungTraLoi, datTamNhin, datTamNghe, noiGia,
+  // Chỉ cho test: giả lập hệ thống đóng chia sẻ (track 'ended' như khi bấm "Dừng chia sẻ" của GNOME).
+  giaLapDongChiaSe: () => chiaSeBiDong(),
+};
 window.__laHoiThoai = () => [...$('hoi-thoai').children].map((li) => li.textContent);

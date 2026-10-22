@@ -582,6 +582,12 @@ class FakeBrain:
     async def on_client(self, msg: dict) -> None:
         t = msg.get("type")
         if t == "text_in":
+            if msg["text"].strip().lower() == "giả lập hết tiền":
+                # Test L-34: chạm trần tiền ngày thì chỉ ngừng gọi API trả tiền và báo; phiên vẫn bật.
+                await self.ctx.send({"type": "notice", "level": "error", "code": "budget_100",
+                                     "message": "Đã hết ngân sách API phát triển hôm nay: 20.000đ. Đã dừng gọi API thật."})
+                await self.ctx.send({"type": "state", "state": "budget_paused", "turn": None, "t_ms": now_ms()})
+                return
             if msg["text"].strip().lower() in VOICE_STOP_SESSION:
                 # Bản giả coi câu gõ như lệnh nói, để thử đường ctx.stop_session(by="voice").
                 await self.ctx.stop_session(by="voice")

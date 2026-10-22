@@ -94,6 +94,10 @@ def main() -> None:
     cfg = AppConfig(port=port, health=meta["health"], features={"barge_in": meta["barge_in"]},
                     privacy={"llm": app_cfg.get("privacy_llm", llm), "tts": app_cfg.get("privacy_tts", meta["tts"])},
                     fixtures_dir=AppConfig.fixtures_dir if voice_kind == "fake" else None)
+    # T5.17 (L-34): chặn máy tự ngủ/khoá khi có phiên bật; [app].inhibit = false để tắt.
+    if app_cfg.get("inhibit", True):
+        from .inhibit import default_inhibit_cmd
+        cfg.inhibit_cmd = default_inhibit_cmd()
     # T5.4: token cho bin/la-ctl (phím tắt GNOME); file quyền 600, tạo lần đầu.
     cfg.control_token_path = Path(app_cfg.get("control_token_path", "~/.config/live-assistant/control-token")).expanduser()
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):

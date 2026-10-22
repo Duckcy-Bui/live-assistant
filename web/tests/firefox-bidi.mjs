@@ -53,6 +53,11 @@ export async function moFirefox(firefox = process.env.FIREFOX || '/usr/bin/firef
 
   return {
     loiTrang,
+    ctx,
+    lenh,
+    // Mở tab mới và chuyển sang đó (tab cũ thành tab nền); trả id tab mới.
+    taoTab: async () => (await lenh('browsingContext.create', { type: 'tab' })).context,
+    kichHoat: (c) => lenh('browsingContext.activate', { context: c }),
     mo: (url) => lenh('browsingContext.navigate', { context: ctx, url, wait: 'complete' }),
     chay: async (expression) => {
       const r = await lenh('script.evaluate', { expression, target: { context: ctx }, awaitPromise: true });
