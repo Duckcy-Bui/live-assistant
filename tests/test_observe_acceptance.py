@@ -153,13 +153,16 @@ def test_inflight_cancel_keeps_money_and_no_late_observe_audio(tmp_path, action)
             elif action == 'disconnect': await r.app.brain.on_disconnect()
             else:
                 await r.app.brain.on_voice_event({'type':'user.speech_start','turn':1,'utt_id':1})
-            assert r.provider.closed == 1 and len(r.provider.calls) == 1
+            assert r.provider.closed == 0 and len(r.provider.calls) == 1
+            assert len(r.engine.draining)==1  # L36: ngừng phát nhưng HTTP còn đọc nền.
             assert r.obs.task is None
             assert not r.tts.calls and not r.audio
             snap = r.ledger.observe_snapshot(r.p)
             assert snap['views'] == 1 and snap['held_vnd'] == 0 and snap['observe_vnd'] > 0
-            r.provider.wait.set(); r.clock.advance(1); await r.obs.tick()
-            assert len(r.provider.calls) == 1 and not r.audio
+            r.provider.wait.set()
+            await asyncio.wait_for(r.engine.wait_drained(),3)
+            r.clock.advance(1); await r.obs.tick()
+            assert r.provider.closed==1 and len(r.provider.calls) == 1 and not r.audio
     asyncio.run(scenario())
 
 
