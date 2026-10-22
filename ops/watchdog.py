@@ -37,10 +37,19 @@ def permitted(name, record):
 
 def quota_signal(output, patterns):
     # Chỉ thông báo cuối pane; regex được neo đầu dòng, không khớp prose/code.
-    for line in reversed(output.splitlines()[-24:]):
-        line = re.sub(r"^[\s│┃╭╰❯>●⎿⚠!✻*]+", "", line).strip()
+    lines = [re.sub(r"^[\s│┃╭╰❯>●⎿⚠!✻*]+", "", line).strip()
+             for line in output.splitlines()[-24:]]
+    for index in range(len(lines) - 1, -1, -1):
+        line = lines[index]
         if any(p.search(line) for p in patterns):
-            return line
+            # Herdr có thể tách thông báo reset sang dòng kế; chỉ ghép phần lịch.
+            schedule = []
+            for following in lines[index + 1:index + 3]:
+                if re.match(r"^(?:(?:your (?:\w+ )?limit will )?reset|try again (?:at|in))\b", following, re.I):
+                    schedule.append(following)
+                else:
+                    break
+            return " ".join([line, *schedule])
     return None
 
 
@@ -58,17 +67,33 @@ def output_digest(output):
 
 
 def reset_time(signal, now):
-    if not signal:
+    if not signal or now.utcoffset() is None:
         return None
-    # Chỉ nhận ISO có timezone hoặc HH:MM có timezone trùng máy/ghi rõ.
+    # Giữ giờ tuyệt đối có offset; không suy đoán ngày từ thông báo weekly có ngày chưa hiểu.
     iso = re.search(r"\b(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?(?:Z|[+-]\d\d:\d\d))", signal)
     if iso:
         try:
             return datetime.fromisoformat(iso[1].replace("Z", "+00:00")).isoformat()
         except ValueError:
             return None
-    match = re.search(r"(?:resets?(?: at)?|try again at)\s+(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*\(([^)]+)\)", signal, re.I)
-    if not match or match[4] not in {"Asia/Bangkok", "Asia/Ho_Chi_Minh", "+07:00", "UTC+7"} or now.utcoffset() != timedelta(hours=7):
+    relative = re.search(r"\btry again in\s+([^.!;\n(]+)", signal, re.I)
+    if relative:
+        value = relative[1].strip()
+        units = {"day": 86400, "hour": 3600, "minute": 60, "second": 1}
+        parts = list(re.finditer(r"\b(\d+)\s+(days?|hours?|minutes?|seconds?)\b", value, re.I))
+        remainder = re.sub(r"\b\d+\s+(?:days?|hours?|minutes?|seconds?)\b", "", value, flags=re.I)
+        if not parts or re.sub(r"\band\b|[\s,]", "", remainder, flags=re.I):
+            return None
+        try:
+            seconds = sum(int(p[1]) * units[p[2].lower().rstrip("s")] for p in parts)
+            return (now + timedelta(seconds=seconds)).isoformat() if seconds > 0 else None
+        except (ValueError, OverflowError):
+            return None
+    match = re.search(r"(?:\bresets?(?: at)?|\bwill reset at|\btry again at)\s+(\d{1,2})(?::(\d\d))?\s*(am|pm)?(?![\w:])(?:\s*\(([^)]+)\))?", signal, re.I)
+    if not match:
+        return None
+    zone = match[4]
+    if zone and (zone not in {"Asia/Bangkok", "Asia/Saigon", "Asia/Ho_Chi_Minh", "+07:00", "UTC+7"} or now.utcoffset() != timedelta(hours=7)):
         return None
     hour, minute = int(match[1]), int(match[2] or 0)
     if match[3]:
@@ -77,6 +102,7 @@ def reset_time(signal, now):
         hour = hour % 12 + (12 if match[3].lower() == "pm" else 0)
     if hour > 23 or minute > 59:
         return None
+    # Không ghi timezone: dùng timezone có offset của máy lúc quan sát (theo yêu cầu T0.2b).
     when = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
     if when <= now:
         when += timedelta(days=1)

@@ -50,8 +50,13 @@ giới hạn chỉ điều phối, không gộp main/duyệt thiết kế. Cả 
 log chờ. Nhắc điều phối tối đa một lần/10 phút. Agent bị blocked không nhận prompt.
 
 Quota ghi vào `status/quota.md` trong mode notify. Chỉ parse reset ISO có timezone
-hoặc giờ trong ngày kèm Asia/Bangkok/Asia/Ho_Chi_Minh/+07:00/UTC+7 khi máy cùng múi
-giờ. Giờ mơ hồ giữ “chưa rõ”; thử sau 30 phút. Reset rõ: chờ thêm 2 phút. Sau
+hoặc giờ trong ngày kèm Asia/Bangkok/Asia/Saigon/Asia/Ho_Chi_Minh/+07:00/UTC+7 khi
+máy cùng offset +07:00. Theo T0.2b, giờ không ghi timezone dùng offset của máy
+lúc quan sát; 3am đã qua thì lấy lần 3am kế tiếp. Thông báo có ngày chưa hiểu
+(ví dụ tên tháng trong weekly limit) giữ “chưa rõ”, không tự bỏ ngày rồi đoán.
+Codex `try again in 1 hour 2 minutes` nhận đơn vị day/hour/minute/second, cộng
+vào lúc thấy thông báo đầu tiên; không dời reset khi đọc lại cùng thông báo.
+Thông báo reset có thể ở dòng kế sau quota. Dạng không hiểu giữ “chưa rõ”; thử sau 30 phút. Reset rõ: chờ thêm 2 phút. Sau
 một lần thử, chờ 30 phút trước khi thử lại, kể cả CLI lỗi. Không lặp gửi vì
 readback thất bại. Chỉ xác nhận resumed ở vòng sau khi có output khác baseline
 sau gửi và Herdr working, không còn tín hiệu quota; thay đổi spinner không tính.
@@ -77,3 +82,10 @@ không cần pytest hay venv lúc chạy. Timer mỗi 10 phút, lượt đầu s
 không chạy bù ngay sau reboot. Sau review, lead kiểm tra PATH/socket trong unit
 đúng môi trường, rồi tự link/cài các unit và bật timer. Agent la-qa chưa cài file
 nào ra ngoài dự án và chưa thực hiện systemctl enable/start.
+
+## Bổ sung T0.2b
+
+Nhận mẫu Claude usage, 5-hour, weekly, opus và session limit; kiểm tra âm tính
+với câu hướng dẫn và chuỗi code. 76 test offline pass sau bổ sung. Theo thông
+báo la-lead, T0.2 đã được gộp và timer đã bật; T0.2b phải được lead review/gộp
+vào cây chính thì timer mới dùng parser mới. QA không đổi unit/runtime cây chính.
