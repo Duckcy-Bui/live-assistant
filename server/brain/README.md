@@ -1,4 +1,14 @@
-# Spike T1.3 — la-brain
+# Brain runtime T4.1
+
+Cấu hình vận hành: `config/config.toml` (L-24); schema ở `config/SCHEMA.md`, API ở `CONTRACT.md`.
+Cài trong venv dự án bằng `pip install -r server/brain/requirements.txt` rồi test:
+`python -m unittest discover -s server/brain -p 'test_*.py' -v`.
+
+`RuntimeFactory.load(path)` lấy giá mới công khai, trả factory cho AppSession. Provider, ledger, trace và policy đều inject được; `test_session.py` chạy BrainSession thật với cổng voice/WS/provider giả. `metrics.summarize(events)` báo lỗi/timeout và TTFT có điều kiện theo model/giờ.
+
+Smoke streaming async 22/10 19:54: đúng1 lượt Haiku4.5 với ảnh fixture, chữ đầu3,453s, tổng4,003s, usage667/54, ước tính3,04525đ; không gọi TTS. Bằng chứng `runtime-smoke-20261022.json`. Đây chỉ chứng minh đường LLM thật, chưa chứng minh mic→loa hoặc đạtG2. Không tự chạy lại smoke.
+
+## Spike T1.3 (lịch sử)
 
 Chạy test offline: `python3 -m unittest discover -s server/brain -p 'test_*.py' -v`.
 Bench mặc định không gọi API: `python3 -m server.brain.bench`.

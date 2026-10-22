@@ -1,0 +1,220 @@
+"""Test điều phối thật, chỉ thay cổng provider/voice/WS; không mạng, không âm thanh thật."""
+import asyncio
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+import tempfile
+import unittest
+import time
+from uuid import uuid4
+
+from server.brain.ledger import TurnBudgetGate, BudgetLedger
+from server.brain.profiles import load_profiles
+from server.brain.session import BrainSession, normalized
+from server.brain.test_runtime import FakeProvider, MODEL, RATES
+from server.brain.engine import BrainEngine, Policy
+
+
+class FakeContext:
+    def __init__(self):
+        self.id = 'fixture-session'; self.active = True; self.controls = {'vision': 'on'}
+        self.frame = SimpleNamespace(jpeg=b'fixture-jpeg', received_mono=time.monotonic())
+        self.messages = []; self.turn = 0
+    def latest_frame(self): return self.frame
+    def next_turn(self): self.turn += 1; return self.turn
+    async def send(self, msg): self.messages.append(msg)
+
+
+class FakeSpeech:
+    def __init__(self, voice, turn, budget):
+        self.voice, self.turn, self.budget = voice, turn, budget
+        self.promoted = False; self.timing = {}; self.cancelled = False; self.text = ''
+        self.future = asyncio.get_running_loop().create_future()
+        self.request_id = str(uuid4()); self.tts = None; self.ended = False
+    def feed(self, text):
+        self.text += text
+        if self.tts is None: self.tts = asyncio.create_task(self.synthesize())
+    async def synthesize(self):
+        if await self.budget.reserve(self.request_id, 3):
+            self.budget.settle(self.request_id, 2, 'estimated')
+            await self.voice.brain.on_voice_event({'type': 'voice.cost', 'tts_request_id': self.request_id})
+    def end(self):
+        self.ended = True
+        if self.promoted: self.complete()
+    def complete(self):
+        if not self.future.done():
+            self.future.set_result(SimpleNamespace(completed=True, spoken_text=self.text))
+    async def promote(self):
+        self.promoted = True; self.timing['promote_ms'] = time.time() * 1000
+        self.voice.outputs.append(self.turn)
+        if self.ended: self.complete()
+    async def cancel(self, reason):
+        self.cancelled = True
+        if self.tts: await asyncio.gather(self.tts, return_exceptions=True)
+        if not self.future.done():
+            self.future.set_result(SimpleNamespace(completed=False, spoken_text=''))
+    async def done(self): return await asyncio.shield(self.future)
+
+
+class FakeVoice:
+    def __init__(self): self.epoch = 0; self.streams = []; self.outputs = []; self.brain = None
+    def set_stt_prompt(self, prompt): self.prompt = prompt; self.epoch += 1; return self.epoch
+    def speak(self, turn, *, prefetch=False, budget=None):
+        assert prefetch and budget is not None
+        stream = FakeSpeech(self, turn, budget); self.streams.append(stream); return stream
+
+
+class SessionTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.addCleanup(self.tmp.cleanup)
+        self.ledger = BudgetLedger(Path(self.tmp.name) / 'ledger.sqlite3', cap_vnd=100)
+        self.policy = Policy(light_hedge_after_s=.04, attempt_first_text_timeout_s=1,
+                             total_turn_timeout_s=2, close_timeout_s=.05, hedge_enabled=True)
+        self.output = []
+    async def emit(self, text): self.output.append(text)
+
+    async def asyncSetUp(self):
+        self.ctx, self.voice = FakeContext(), FakeVoice()
+        self.provider = FakeProvider([.001] * 20)
+        self.rates = {MODEL: {**RATES[MODEL], 'reserve_vnd': 5}}
+        self.engine = BrainEngine(self.provider, self.ledger, self.rates, replace(self.policy, hedge_enabled=False))
+        self.catalog = load_profiles(Path(__file__).resolve().parents[2] / 'profiles')
+        self.traces = []
+        self.brain = BrainSession(self.ctx, self.voice, self.engine, self.catalog, trace=self.traces.append)
+        self.voice.brain = self.brain
+    async def asyncTearDown(self): await self.brain.close()
+    def partial(self, revision=1, text='Hỏi thử một câu.', turn=1):
+        return {'type': 'user.utterance_partial', 'utt_id': turn, 'turn': turn, 'revision': revision,
+                'text': text, 'profile_epoch': 1, 'speech_end_mono_ns': time.monotonic_ns()-800_000_000,
+                'speech_end_ms': time.time()*1000-800}
+    async def draft_ready(self):
+        for _ in range(500):
+            if self.brain.draft and self.brain.draft.result and self.voice.streams[-1].tts.done(): return
+            await asyncio.sleep(.002)
+        self.fail(f'draft chưa xong: {self.brain.draft.error if self.brain.draft else None}; poisoned={self.engine.poisoned}')
+    async def final(self, partial):
+        event = {**partial, 'type': 'user.utterance', 'from_partial_revision': partial['revision'],
+                 'turn_final_ms': time.time()*1000}
+        await self.brain.on_voice_event(event)
+        await asyncio.wait_for(asyncio.shield(self.brain.draft.task), .5)
+        return event
+
+    async def test_prefetch_silent_until_final_then_promote_without_second_llm(self):
+        p = self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        self.assertFalse(self.voice.outputs)
+        self.assertFalse([m for m in self.ctx.messages if m['type'].startswith('assistant_')])
+        self.assertEqual(self.ledger.snapshot()['total_vnd'], 2.4875)
+        final = await self.final(p)
+        self.assertEqual(self.provider.calls, 1)
+        done = [m for m in self.ctx.messages if m['type'] == 'assistant_done'][0]
+        self.assertEqual(done['timing']['turn_final_ms'], final['turn_final_ms'])
+        self.assertGreaterEqual(done['timing']['promote_ms'], final['turn_final_ms'])
+        self.assertEqual(len(self.brain.history), 2)
+
+    async def test_discard_keeps_llm_and_tts_cost_no_output_no_history(self):
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
+        self.assertFalse(self.voice.outputs); self.assertFalse(self.brain.history)
+        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'], 2.4875)
+        self.assertIn('speculative_discarded', [e['type'] for e in self.traces])
+
+    async def test_l22_normalization_settle_and_four_drafts_then_final(self):
+        too_early={**self.partial(), 'speech_end_mono_ns':time.monotonic_ns()-450_000_000}
+        await self.brain.on_voice_event(too_early)
+        self.assertEqual(self.provider.calls, 0)
+        for i in range(4):
+            await self.brain.on_voice_event(self.partial(i+1, f'Câu {i}'))
+            await self.draft_ready()
+            await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
+        await self.brain.on_voice_event(self.partial(5, 'CÂU 3!!!'))
+        await self.brain.on_voice_event(self.partial(6, 'Câu khác'))
+        self.assertEqual(self.provider.calls,4)
+        await self.final(self.partial(6, 'Câu khác'))
+        self.assertEqual(self.provider.calls,5)
+
+    async def test_cancel_live_draft_preserves_unknown_and_two_active_ceiling(self):
+        self.provider.delays = [10, 10, .001]
+        self.engine.policy = self.policy
+        await self.brain.on_voice_event(self.partial())
+        await asyncio.sleep(.07)
+        await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
+        self.assertEqual(self.provider.active,0)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],10)
+        await self.final(self.partial(2,'Câu mới'))
+        self.assertLessEqual(self.provider.peak,2)
+
+    async def test_image_included_on_two_questions_even_unchanged(self):
+        captured=[]
+        original=self.provider.stream
+        async def stream(*args, **kwargs):
+            captured.append(kwargs['image'])
+            async for e in original(*args, **kwargs): yield e
+        self.provider.stream=stream
+        await self.final(self.partial(turn=1)); await self.final(self.partial(turn=2))
+        self.assertEqual(captured,[b'fixture-jpeg',b'fixture-jpeg'])
+
+    async def test_vision_pause_cancels_prefetch_and_next_turn_has_no_image(self):
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        self.ctx.controls['vision']='paused'; self.ctx.frame=None
+        await self.brain.on_client({'type':'controls','vision':'paused'})
+        self.assertFalse(self.voice.outputs)
+        await self.final(p)
+        done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
+        self.assertFalse(done['with_frame'])
+
+    async def test_profile_epoch_keeps_prompt_of_ongoing_utterance(self):
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        await self.brain.on_client({'type':'profile_set','id':'code'})
+        self.assertEqual(self.voice.prompt,self.catalog.get('code').initial_prompt)
+        await self.final(p)
+        self.assertEqual(self.brain.history[0]['profile'],'chung')
+
+    async def test_bucket_cap_shared_across_revisions_and_tts(self):
+        a=TurnBudgetGate(self.ledger,'same',20); b=TurnBudgetGate(self.ledger,'same',20)
+        self.assertTrue(await a.reserve('llm',12)); a.mark_unknown('llm')
+        self.assertTrue(await b.reserve('tts',8)); b.settle('tts',8,'estimated')
+        self.assertFalse(await b.reserve('next',1))
+        b.promote(); self.assertTrue(await b.reserve('final',1))
+        self.assertEqual(self.ledger.snapshot()['total_vnd'],21)
+
+    async def test_denied_hedge_does_not_cancel_valid_primary(self):
+        self.provider.delays=[.08]
+        self.engine.policy=self.policy
+        gate=TurnBudgetGate(self.ledger,'small',5)
+        result=await self.engine.generate('fixture',on_text=self.emit,budget=gate)
+        self.assertEqual(result.text,'reply-0'); self.assertEqual(self.provider.calls,1)
+
+    async def test_l25_no_audio_after_final_cancels_tts(self):
+        self.brain.policy = replace(self.brain.policy, final_audio_timeout_s=.03)
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        speech=self.voice.streams[-1]
+        speech.complete=lambda: None  # TTS không gửi được byte/ACK, dù LLM đã xong.
+        with self.assertRaises(asyncio.CancelledError):
+            await self.final(p)
+        await asyncio.sleep(.005)
+        self.assertTrue(speech.cancelled)
+        self.assertIn('final_audio_timeout',[e['type'] for e in self.traces])
+        self.assertEqual(self.provider.active,0)
+        self.assertTrue([m for m in self.ctx.messages if m['type']=='notice'])
+
+    async def test_l25_promote_does_not_reset_first_text_deadline(self):
+        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.05)
+        self.provider.delays=[.2]
+        p=self.partial(); await self.brain.on_voice_event(p)
+        await asyncio.sleep(.035)
+        start=time.monotonic()
+        await self.final(p)
+        self.assertLess(time.monotonic()-start,.04)
+        self.assertEqual(self.provider.calls,1)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+
+    async def test_l25_expired_draft_allows_one_fresh_final(self):
+        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.02)
+        self.provider.delays=[.2,.001]
+        p=self.partial(); await self.brain.on_voice_event(p)
+        await asyncio.sleep(.04)
+        self.assertTrue(self.brain.draft.finished)
+        await self.final(p)
+        self.assertEqual(self.provider.calls,2)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
