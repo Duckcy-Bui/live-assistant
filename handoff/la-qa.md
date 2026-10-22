@@ -217,3 +217,12 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T03:52:16+07:00 — Soak4 vẫn RUNNING elapsed2989.6s, tab visible sau2400.420s; 62done, mọi lượt đãdone có ACKđủ,0guard/TTSerror/workerrestart. Node PTY25294 còn chạy, target04:02:16+07; observer PTY24495 đãexit0 và pin069bfe4. Tiếp đủ3600s, kiểm cleanup/cổng8770/GPU/profile/socket/pidfile, nénraw/SHA/summary/report và trảGPU. T4.67 runner38d5725+585e7e2,76PASS offline; khôngAPI/GETusage.
 
 2026-10-23T04:02:46+07:00 — Soak4 xong3604.832773s;75done/247/247ACK, gen1 37/122/122 gen2 38/125/125;75dòngtiền đủ0đ,0guard/TTSerror/API/GET. Cleanup04:02:33 all_clear:true,5PID tắt/GPU0/8770trống/profile/socket/pidfile dọn, đã trả slot cho lead. Đang nén/SHA/summary/commit báo cáo; Node PTY25294 exit0, observer24495 exit0.
+
+## 2026-10-23T04:05:38+07:00 — Soak4 bàn giao bf258f0, không runtime còn chạy
+- Commit cuối bf258f01e9d086b229ef2b61fb49bc2ab788441e; trước đó observer069bfe4 và WIP8919546/ef4b768. Lead có thể gộp nhánh đã review main, không có WIP người khác mới.
+- Report bench/results/T5.20-RUN4-REPORT.md; artifacts t5.20-run4/ gồm gzip lossless raw44.113.267B, provenance/SHA,75lượt/247ACK (37/122 trước,38/125 sau), money75dòng0đ, CSV354mẫu, logs giữ nguyên. RawSHA232436d371df0377c890ff46843b5e9e31d0e18ca91620c126df56f40b9ef6b5.
+- Timer03:02:15.902–04:02:20.735+07,3604.832773478s; observerGPUclear upper0.919370827681s.0guard/API/GETusage/TTSerror/workerrestart tự phát.75done từ79audio; không suy chênh4 thành sốcâumất. resource verdict REVIEW_REQUIRED; RSSđời1+1.824MiB/đời2+0.773, VRAM3692; Firefox có cảnh báo stderr/4WSerror không timestamp.
+- Cleanup date04:02:33:5PID tắt, GPU0,8770trống,profile/socket/pidfile dọn. Đã trả slot qua herdr; NodePTY25294/observer24495 đềuexit0. Raw của QA đã rời main sang /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/soak4-runtime; không có file runtime untracked gây chặn merge.
+- Main merge09bb748 lúc04:03:03 SAUshutdown;first-parent1167e16 vẫn giữ app/harness như a36de7c. Provenance nêu rõ không lấy code sau đo làm bản chạy.
+- T4.67 code38d5725+585e7e2,76PASS OFFLINE_GUARD; chốt tiền sau shutdown bằng GET/diff trongPLAN; không tự mở API. Test: venvchung/bin/python, exec OFFLINE_GUARD rồi pytest -c tests/pytest.ini tests/test_continuous_runner.py tests/test_live_selftest.py -q. Đọc summary offline: python3 -m bench.soak_summary RAW --out-dir OUT.
+- Bước tiếp: lead review/gộp report; đo C/T4.55/T4.56 chờ GO mới. Không tự retry soak, không API/GET/GPU khi chưa có grant.

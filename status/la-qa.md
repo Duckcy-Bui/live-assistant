@@ -157,3 +157,5 @@
 2026-10-23T03:48:53+07:00 — T4.67 bổ sung bảo toàn --min-duration-s cho suite limits (bản chuyển600s vàoWS chỉ dành continuous);76PASS OFFLINE_GUARD, khôngWS/Firefox/GPU/API thêm. Soak4 vẫn RUNNING,58done, phiên mới70/70ACK;0guard/0TTSerror.
 
 2026-10-23T04:02:46+07:00 — Soak4 xong3604.832773s;75done/247/247ACK, gen1 37/122/122 gen2 38/125/125;75dòngtiền đủ0đ,0guard/TTSerror/API/GET. Cleanup04:02:33 all_clear:true,5PID tắt/GPU0/8770trống/profile/socket/pidfile dọn, đã trả slot cho lead. Đang nén/SHA/summary/commit báo cáo; Node PTY25294 exit0, observer24495 exit0.
+
+2026-10-23T04:05:38+07:00 — XONG T5.20 Soak4 review bf258f0:75lượt247/247ACK, sau restart125/125,3604.832773s. GPUclear restart≤0.919371s;0guard/API/GET/TTSerror,75dòngtiền đủ0đ. Cleanup04:02:33 all_clear. Raw đã chuyển .worktrees/la-qa/.scratch/soak4-runtime; code76test offlinePASS T4.67 38d5725+585e7e2. Chờ GO C, không gọi API/GPU.
