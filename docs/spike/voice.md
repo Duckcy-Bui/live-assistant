@@ -370,3 +370,22 @@ Piper đọc 30 câu `g2-wer-script.tsv` (379 từ), rồi chế độ WER cục
 - Mức cải thiện là khoảng 3 điểm WER và gần một nửa số thuật ngữ nghe sai. Whisper chỉ là thước đo gần đúng; tai người có thể nghe khác.
 - Một lượt chỉnh thêm (branch → "bờ ren", API → "ây pi ai"…) cho 15,3%, nằm trong độ dao động nên đã bỏ, giữ bản đầu.
 - Tên riêng của NestWidget vẫn khó nghe nhất. Nếu hạ mốc Piper xuống 1,5 s thì hồ sơ NestWidget sẽ bị ảnh hưởng nhiều nhất.
+
+## 15. T4.35: từ điển Piper cho tên riêng NestWidget (22/10, 22:3x; offline, GPU dùng cho Whisper)
+- Bộ câu (11): W09–W16 và câu trả lời mẫu của N01, N03, N04 trong `cases.json`. Câu trả lời mẫu chính là những gì Piper sẽ phải đọc; chúng có Import, Reject, Regenerate, runtime, model.
+- Piper vais1000 đọc, Whisper nghe lại. Đo lặp vì Piper có yếu tố ngẫu nhiên.
+- Script: `server/voice/spike/piper_lexicon_eval.py`. Số thô: `docs/spike/voice-bench/t4.35-*.json`.
+- Có hai kiểu "người nghe":
+  - `profile`: prompt thật của hồ sơ NestWidget (chỉ có 4 tên riêng);
+  - `vocab`: prompt có đủ 22 tên riêng, giả lập người dùng đã quen tên trong sản phẩm. Chỉ dùng để đánh giá, không đổi cấu hình thật.
+
+| Từ điển | WER, người nghe `profile` (5 lần) | WER, người nghe `vocab` (3 lần) |
+|---|---|---|
+| Không có | 32,0% | 26,5% |
+| **Bảng hiện tại + Import/Reject/Regenerate/model** | **29,6%** | **20,7%** |
+| Thử v2 (cách viết khác cho 15 từ) | 32,0% | 24,6% |
+
+- **Giữ bảng hiện tại**, thêm 4 từ: Import → "im pọt", Reject → "ri dếch", Regenerate → "ri gien nơ rết", model → "mô đồ". Biến thể v2 không tốt hơn, nên đã bỏ.
+- Các từ vẫn hay bị nghe sai: Brief, Shot, Canvas, NestWidget, Brand Context, Clip versions, UGC, Instagram. Đây là giới hạn của Piper và espeak vi; viết lại bằng chính tả tiếng Việt chỉ giúp được một phần.
+- Khi người nghe đã biết tên sản phẩm, lỗi giảm khoảng 6 điểm (26,5 → 20,7%). Nghĩa là với chủ dự án vốn quen các tên này, Piper dễ nghe hơn con số 29,6%.
+- Gợi ý cho la-po (không thuộc voice): `initial_prompt` của hồ sơ NestWidget hiện chỉ có 4 tên. Thêm Brief, Canvas, AI Generation, Shopify… có thể giúp Whisper nghe **giọng thật** của chủ dự án tốt hơn. Nhưng trước đây thêm danh sách tiếng Anh dài từng kéo Whisper sang tiếng Anh (voice.md mục 8), nên phải đo bằng giọng thật trước khi đổi.
