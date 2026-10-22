@@ -42,3 +42,11 @@ Cập nhật 2026-10-22T21:53:45.327179+07:00: T5.6 commit ac1d133 sẵn review,
 Cập nhật 2026-10-22T22:05:08.522278+07:00: T4.25 commit68ff299 review: cancel/timeout LLM settle estimated input message_start, thiếu dùng request bound; output usage cuối hoặc UTF8/3. Trace metadata usage/basis/bytes không text.123brainPASS;22integrationPASS/1kỳ vọngunknowncũ QA đã nhận. Artifact server/brain/t4.25-recost-20261022.json, notes T4.25-NOTES.md: projected655,800652đ (+8,51%) khi cả4cancel thiếuusage, không coi là nghiệmthu. KhôngAPI/khôngsửaledgerthật. T5.11 đã đọc spec, merge main617c27a; chưa code/chưa tạo data/memory. Tiếp chốt contract frontend và làm store/controller/config/test bằng thư mục tạm; memory=false.
 
 Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và QA sửa expectation test. Đã merge main fd679d0. T5.11 WIP chưa commit: MemoryStore/schema/policy/controller, ledger memory_groups, config memory=false, nối VC13/14; chưa test mới, 123ca cũ chỉ fail2expect parser VC13/14 chưa hỗ trợ (sẽ cập nhật). Contract UI v2 ở brain.md mục9 worktree đã gửi frontend. Kho chỉ tạo khi mastertrue, test sắp dùng tmp; chưa đụng data/memory thật. Tiếp: test store atomic/symlink/retention/epoch, quota concurrent và runtime/ACK/sources; chốt UI. Lead22:19 giao xen observe rate_limit +retry_at_ms, đang làm. Lệnhtest venvchung unittest discover server/brain test_*.py.
+
+### 2026-10-22 22:28:00 +0700 — WIP T5.11 đã lưu bền
+- Nhánh `la-brain-wip-t5.11`, commit `4b550f6`; chưa review, chưa có bộ test memory mới. Không merge WIP. Đã xoá đúng stash 2d9393b8 của mình sau commit, quay về `la-brain` (`0b274f5`).
+- Ưu tiên T5.15: cost.last theo lượt, cộng dồn event TTS đến muộn, hour_rate thật; offline/HOLD API. Bước tiếp: chốt shape với frontend, cài tracker và test.
+
+### 2026-10-22 22:35:36 +0700 — ưu tiên T4.33
+- T5.15 WIP `fa7eb0f` nhánh `la-brain-wip-t5.15`: tracker/ledger mới, chưa tích hợp hay test. Không stash.
+- T4.33: tạm heavy=Haiku, không huỷ HTTP LLM đã gửi; detach/drain rồi settle usage cuối, vẫn tối đa2 HTTP/session. Không header có deadline và unknown trần; input+cache0 fallback request_bound. Test offline bằng SSE giả.

@@ -1,26 +1,27 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:23:47 +0700.
+Cập nhật: 2026-10-22 22:33:34 +0700.
 
-## Đang làm, đã xong và đang chờ
+## Đã xong
 
-- Ưu tiên T5.19 theo L-34/L-35: ui-copy/user-guide bảng tiền credit/VND, ước tính/cộng dồn/CSV, tự nối lại/chặn ngủ, hết tiền giữ phiên. T5.15–18 đang triển khai nên không nhận đã chạy thật. Chỉ docs, không API.
-- T5.14: **e90122df649f372e52ef92c2336bd80bee6e3a9c**, chỉ docs/spec/ui-copy.md. Đã review/gộp main1c68446; đã gửi la-lead và la-frontend qua Herdr. Đọc lại thấy lead có thông điệp trong hàng đợi/ô nhập trống; frontend đang làm, nguồn visible có ô nhập trống (không đọc lịch sử bằng cuộn khi agent đang chạy).
-- Mục 8: nút/trạng thái tự quan sát, đúng observe_config và paused_reason null/budget, trạng thái nguồn/phiên/nghe/nhìn dựa vào trang. Không tự đặt enum mới. Mục 9: 9 op/9 code memory_request/memory_result theo nháp v2 9774b5f, xác nhận lưu/xóa, bỏ nháp khác xóa bản lưu, 30 ngày chưa duyệt, quản lý cục bộ sau Dừng phiên, chỉ summarize gọi model trong phiên hoạt động.
-- Điểm cần chốt với brain/frontend: mục 4.14 chưa có tín hiệu riêng cho trần số lần xem/nói/khung theo giờ. Đã chuẩn bị câu chữ, chưa được dùng budget thay trần số lần hoặc tự thêm paused_reason. Không chặn hoàn thành phần câu chữ này.
-- Dọn hai mâu thuẫn cũ ngay trong file: trần soạn nền 40đ L-27; chuỗi OpenAI → Piper, không Gemini L-31/32.
-- Kiểm offline: 9 op/9 code, câu chữ bắt buộc v2, enum paused_reason, bảng/link/anchor/UTF-8/khoảng trắng, git show --check đạt; nhánh sạch. Không API/key/token/server/thiết bị, 0đ.
-- T4.32 bản đầu **6ceb9e8** đã review/gộp main324e9e1. Chờ cập nhật sau T4.29 đã commit; TASKS vẫn doing, chưa tự nhận task hoàn tất. Chưa có kết quả T4.29; đang chờ runner T4.30/audio coral T4.31/GO của lead.
+- **T5.19: 3796b5cc6a4286014a3242c0d86dfc5a76423ef6 + 5f172598ed58d197a0bef5ea5c97094a44794dd7 (bổ sung STT)**, chỉ docs/spec/ui-copy.md và docs/spec/user-guide.md. TASKS đã review. Cả hai hash đã gửi frontend/lead qua Herdr; đọc lại thấy ô nhập trống và thông điệp trong hàng đợi.
+- ui-copy mục 10: L-35 bảng tiền từng lượt sau assistant_done + cost.last thật, model/token/LLM/TTS theo engine/Piper 0đ/phần hủy/tổng credit và đồng; estimated/unknown/đang cập nhật khác đối soát shop, cộng dồn phiên/ngày/hour_rate, tải CSV trong máy. **Tiền hủy là phần trong LLM/TTS, không cộng lần hai**; cần brain/frontend giữ cách hiểu này trong contract T5.15/16.
+- ui-copy mục 11 và guide: L-34 chỉ Dừng phiên/VC-12 mới kết thúc, tạm dừng nghe/nhìn/Esc giữ phiên. Mất mạng/server restart/thức dậy tự nối lại theo lựa chọn trước; phiên cũ mất thì báo Phiên mới, không tự nhận lịch sử còn. Nguồn bị thu hồi cần người chọn. Chạm trần tiền vẫn giữ phiên nhưng ngừng trả lời/call trả tiền. Giữ máy thức chỉ báo đã làm khi có xác nhận, Dừng phiên bỏ chặn; không đặt mã sự kiện mới.
+- Mục 12 mới theo d317755: notice stt_recovering/warn, stt_recovered/info, stt_unavailable/error; stt_error là reason phía voice, user_text dropped hiện thiếu reason nên không tự gán tiếng ồn thành lỗi STT. Chờ hồi phục rồi nói lại; không tự gửi lại lượt cũ hoặc hứa lượt lỗi miễn phí. AST tĩnh xác nhận đúng ba notice/level và envelope dropped.
+- Các phần mới T5.15–18 **đang triển khai/kiểm**, chưa coi đã chạy dài/đạt nghiệm thu. VC-12 còn tắt mặc định, hướng dẫn dùng nút. Kèm cập nhật mốc Piper 1,8 giây L-32 ở guide, bỏ câu cũ nói phím tắt bật được phiên đã dừng.
+- Kiểm offline hai docs: nội dung L-34/L-35, hệ số config3250, bảng/link/anchor/fence/UTF-8/khoảng trắng, git show --check đạt; worktree sạch. Không API/key/token/server/GPU/thiết bị, 0đ.
+- T5.14 **e90122d** đã review/gộp main1c68446, đã báo frontend/lead. Điểm thiếu tín hiệu đã được brain/frontend chốt và gộp: rate_limit/retry_at_ms. Bổ sung docs **d6b464771108fb499c016026251b8d8b0fcc6988**: đúng enum, ưu tiên trạng thái, giờ địa phương theo ping, thiếu mốc không hẹn, không hẹn cứng60phút/tự bật. Đang báo lead/frontend.
 
-## Bước tiếp theo
+## Đang chờ T4.32
 
-- La-lead/frontend review T5.14, brain/frontend chốt tín hiệu trần số lần và contract nhớ chính thức.
-- Khi T4.29 commit, đọc nguồn đã commit, cập nhật g2-readiness.md về số lượt/mode, latency byte so L-21 thật, engine, tiền/đối soát và nội dung; không tự chạy API bù.
+- Bản đầu **6ceb9e8** đã review/gộp main324e9e1. Task vẫn doing để cập nhật sau T4.29 đã commit; không tự đánh dấu hoàn tất.
+- T4.29 đã được lead GO API+GPU, SERVER_REV0b89d05, 22 ca coral/phiên riêng/ảnh A theo L-33. Status QA22:30:56 báo chạy xong nhưng SHOPDELTA bất thường vượt caprun, API HOLD; chưa có artifact đã commit. Không dùng status thay kết quả đã commit hoặc kết luận nguyên nhân phí.
+- Khi có commit: đọc blob nguồn, cập nhật số lượt/mode, byte TTS so L-21 loa thật, engine, tiền đo mới và nội dung. Nhiều phiên ngắn không thay tiêu chí một phiên liên tục≥10phút/≥30lượt. Không gọi API bù, không tự sửa prompt.
 
 ## Lệnh kiểm offline
 
 ```bash
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat e90122d
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show e90122d:docs/spec/ui-copy.md
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat 3796b5c
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show 3796b5c:docs/spec/ui-copy.md
 git -C /home/duckcy/work/live-assistant/.worktrees/la-po status --short --branch
 ```

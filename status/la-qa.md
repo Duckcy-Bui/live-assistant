@@ -65,3 +65,5 @@
 - 2026-10-22T22:20:45+07:00 T4.29 GOAPI+GPU22:20/SERVER_REV0b89d05;maincc1afa1 preflightcoral23entryOK,8770/GPUtrống,ledgerRO2117.53841đ. Bắt đầuusagebefore→server→22ca/2prelude,cap2000đ.
 
 - 2026-10-22T22:25:46+07:00 T4.29 vẫnchạyserver688008/PTY52318/bench8644;C04thinknhậntriggerđúng nhưngSonnetthuahedgeHaiku,10361ms. Chưalỗiruntimelặp/cap/Gemini. T5.13offline36PASS,đangdựng40fixture.
+
+- 2026-10-22T22:30:56+07:00 CHẶN/API HOLD: T4.29xong22+2,serverCtrl+Cexit0/8770trống/GPU0. SHOPDELTA6840.522đ vượtcaprun2000 nhưngledger+456.371188đ;Gemini0/watchledgerchưavượt. Đãbáokhẩnlead,khôngthêmAPI(GETbefore/afterchỉ2lần). Chỉràartifact/logcục bộ.

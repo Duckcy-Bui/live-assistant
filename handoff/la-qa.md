@@ -57,3 +57,6 @@ T5.7af306af đãgộpfd9cbd5/335PASSlead. Main6f5d5d5 cóT4.25; testintegratione
 
 ## 2026-10-22T22:20:45+07:00 — T4.29 đượcGO
 Lead22:20 cấpAPIriêngQA+GPU,SERVER_REV0b89d05;maincc1afa1(đốichiếucodeequaltrướcbật),audio23entrypinPASS;8770/GPUtrống. Sẽrun22case+2prelude,results bench/results/t4.29-20261022-22.json,usagebefore/after;max2000đ. T5.13xenoffline nhưngchưaviếtcode/40fixture. XongdừngđúngPTYQA,usageafter+diff,rồiHOLD.
+
+## 2026-10-22T22:30:56+07:00 — T4.29 XONG, CẢNH BÁO TIỀN/HOLD
+Bench8644exit0,launcher52318Ctrl+Cexit0/server688008dừng;ss8770trống,nvidia-smi0compute22:30:09.22ca+2prelude,logruntime0error/unplayed0;SHOPbefore75474.7305/after82315.2525=>delta6840.522đ,ledgerdelta456.371188đ. VƯỢTcaprun2000đkhôngđượcthấyqua ledger;KHÔNGthêmAPI,đãbáolead. Artifact ởcâychínhbench/results/t4.29-*.json;đangcopytrace/logsafe/read-onlyđểphântích. Khôngrerun/khôngchụpusagelạilấyđẹp. T5.13ởQAuntracked:36controllerPASS+4fixturePASS,40fixtuređãdựngnhưngchưađomodel;chưađượcreview.

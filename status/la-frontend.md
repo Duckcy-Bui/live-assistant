@@ -40,3 +40,5 @@
 - 2026-10-22 22:05:45 +0700 — T5.12 xong phần mình theo nháp contract a2f40b7: commit bd2f84b. pytest 79/79, unit 22/22, smoke Firefox 61/61 (gồm HTML trong tiêu đề hiện nguyên chữ, CSP không vi phạm), prototype 10/10. Chờ la-brain xác nhận 4.15 (đang T4.25).
 - 2026-10-22 22:06:50 +0700 — T5.12: contract ghi nhớ v2 theo đề xuất la-brain: commit 9774b5f. Chờ la-brain chốt rồi đổi UI/app/FakeBrain (bd2f84b đang theo nháp v1).
 - 2026-10-22 22:23:13 +0700 — T5.12 câu chữ ui-copy 9 + rate_limit/retry_at_ms (4.14, chốt la-brain): commit 24b1635. Chuyển sang T5.16/T5.17 (L-34, L-35) theo lead 22:22; KHÔNG dùng cổng 8770/GPU.
+- 2026-10-22 22:32:22 +0700 — T5.17 xong phần mình: commit f6edd09. smoke Firefox 72/72 (tab nền 50 gói/s + lượt xong; hết tiền giữ phiên; đóng chia sẻ nhắc; máy chủ khởi động lại → tự nối, phiên mới cùng nghe/nhìn, hỏi đáp tiếp), pytest 83/83 (chặn ngủ bằng lệnh giả), unit 23/23. Không dùng 8770/GPU, không chặn ngủ thật khi test. Tiếp T5.16.
+- 2026-10-22 22:35:12 +0700 — ghi nhận L-36 (HOLD API thật); việc của mình vẫn offline.
