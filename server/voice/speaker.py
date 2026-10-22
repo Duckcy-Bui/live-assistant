@@ -21,6 +21,7 @@ from typing import Literal, Protocol
 from .config import TtsConfig
 from .textnorm import SentenceSplitter, for_tts
 from .tts import FallbackTts, TtsEngine, TtsError
+from .tts.base import VND_PER_USD
 
 log = logging.getLogger('server.voice.tts')
 
@@ -123,7 +124,8 @@ class SpeechStream:
         self.cfg = cfg
         self.engines = _flatten(engine)
         self.rate = self.engines[0].sample_rate
-        self.send_audio, self.send_control, self.emit = send_audio, send_control, emit
+        self.send_audio, self.send_control = send_audio, send_control
+        self._emit_raw = emit
         self.budget = budget or NoBudget()
         self.on_first_audio = on_first_audio
         self.splitter = SentenceSplitter(cfg.first_clause_min_chars, first_max_chars=cfg.first_segment_max_chars)
@@ -146,6 +148,11 @@ class SpeechStream:
         self._stop_ack = asyncio.Event()
         self._result: asyncio.Future[SpeechResult] = asyncio.get_running_loop().create_future()
         self._pump = asyncio.create_task(self._run())
+
+    async def emit(self, ev: dict) -> None:
+        if ev.get('type') == 'voice.cost' and ev.get('vnd') is not None:
+            ev = {**ev, 'credit_usd': round(ev['vnd'] / VND_PER_USD, 6)}   # L-35: bảng tiền credit và đồng
+        await self._emit_raw(ev)
 
     # ---------- phía brain ----------
 
@@ -182,7 +189,10 @@ class SpeechStream:
             t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         if self.promoted:   # chưa promote thì trang chưa nhận gì, không cần tts_stop
-            await self.send_control({'type': 'tts_stop', 'turn': self.turn_id, 'reason': reason, 't_ms': _now_ms()})
+            try:
+                await self.send_control({'type': 'tts_stop', 'turn': self.turn_id, 'reason': reason, 't_ms': _now_ms()})
+            except Exception as e:  # noqa: BLE001 - mất kết nối: vẫn phải kết thúc stream
+                log.warning('gửi tts_stop lỗi: %s', type(e).__name__)
         if self.any_audio:
             try:
                 await asyncio.wait_for(self._stop_ack.wait(), STOP_ACK_TIMEOUT_S)
@@ -251,6 +261,20 @@ class SpeechStream:
             seg.task = asyncio.create_task(self._synth(seg))
 
     async def _run(self) -> None:
+        """T5.18: lỗi bất kỳ trong vòng gửi (vd trang mất kết nối giữa chừng) phải kết thúc stream, không treo done()."""
+        try:
+            await self._run_inner()
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log.warning('speech stream lỗi: %s turn=%s; kết thúc lượt nói', type(e).__name__, self.turn_id)
+            self.cancelled = self.cancelled or 'error'
+            for s in self.segs:
+                if s.task:
+                    s.task.cancel()
+            await self._finish(completed=False)
+
+    async def _run_inner(self) -> None:
         while True:
             while self.cursor >= len(self.segs):
                 if self.ended:
@@ -443,6 +467,12 @@ class SpeechStream:
         policy = getattr(eng, 'cancel_billing', None) if eng is not None else None
         if policy == 'free':
             self.budget.settle(req, 0.0, 'final')
+            ev = {**base, 'model': meta.get('model'), 'vnd': 0.0, 'cost_status': 'final',
+                  'audio_ms': nbytes // 2 * 1000 // self.rate}
+            try:
+                asyncio.get_running_loop().create_task(self.emit(ev))
+            except RuntimeError:
+                pass
             return
         if policy == 'full':
             # T4.22: shop tính đủ tiền cả khi huỷ (2/3 lần đo) -> settle theo giá đủ ước tính, không giữ ở mức trần.

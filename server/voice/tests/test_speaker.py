@@ -571,3 +571,14 @@ def test_l32_openai_before_1_8s_no_piper():
     a, b = Delayed('openai', 1.2), Delayed('piper', 0.0)
     h, res, _, _ = run_hedge([a, b], cfg=cfg)
     assert b.calls == [] and h.ev('voice.notice') == []
+
+
+def test_voice_cost_has_credit_and_one_event_per_request():
+    class PiperLike(Delayed):
+        cancel_billing = 'free'
+    a, b = Delayed('openai', 0.15), PiperLike('piper', None)
+    h, res, _, _ = run_hedge([a, b])
+    costs = h.ev('voice.cost')
+    reserved = [x[1] for x in h.budget.log if x[0] == 'reserve']
+    assert sorted(c['tts_request_id'] for c in costs) == sorted(reserved)       # đúng 1 event mỗi request
+    assert all('credit_usd' in c and c['turn_id'] == 1 for c in costs if c['vnd'] is not None)
