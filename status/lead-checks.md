@@ -100,3 +100,4 @@
 - 04:16 cron: lần đo C đang chạy (bắt đầu 04:10:32); các agent khác rảnh. Không quota/chặn.
 - 04:19 kiểm team (watchdog): lần đo C 15/22 ca lúc 04:16; các agent khác rảnh.
 - 04:26 cron: la-qa chạy T4.55 (từ 04:25:01, ứng viên C); la-po chấm C; các agent khác rảnh. Không quota/chặn.
+- 04:29 kiểm team (watchdog): la-qa T4.55, la-po chấm C; còn lại rảnh.
