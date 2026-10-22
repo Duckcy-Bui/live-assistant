@@ -2,6 +2,8 @@
 
 **Thiết kế GĐ1 đã được duyệt (L-17–L-22).** Buổi thử khoảng **18–20 phút**; la-lead xác nhận ứng dụng thật sẵn sàng, người phụ trách chuẩn bị máy và ghi số đo.
 
+L-24 chốt lệnh team chuẩn bị: `python -m server.app --config config/config.toml` (module thật; thêm `--fake` để thử giả). La-po chưa chạy thử launcher này.
+
 **1. Mở trang.** Dùng Firefox tại địa chỉ la-lead cung cấp, mặc định [http://127.0.0.1:8770/](http://127.0.0.1:8770/), chọn hồ sơ **Chung**. Nếu trang không mở hoặc chỉ trả lời giả, báo người phụ trách trước khi nghiệm thu.
 
 **2. Chia sẻ cửa sổ.** Bấm **Chia sẻ cửa sổ**, chọn cửa sổ mẫu team mở sẵn trong hộp thoại GNOME. Đóng nội dung riêng tư và thông báo. Di chuyển con trỏ thật; mũi tên vẽ trong hình không thay cho con trỏ thật.
