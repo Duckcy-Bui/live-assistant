@@ -1,17 +1,20 @@
 """Phiên ứng dụng: giữ trạng thái qua các lần kết nối lại, nối voice ↔ brain ↔ trang.
 
 Một `AppSession` sống tới khi hết hạn (mặc định 10 phút sau khi mất kết nối). Nó giữ:
-- `controls` (nhìn / nghe), khung hình mới nhất (chỉ trong RAM), bộ đếm lượt;
+- `controls` (nhìn / nghe), khung mới nhất (chỉ trong RAM), bộ đếm lượt, đồng hồ quy đổi trang → máy chủ;
 - một phiên voice và một phiên brain, tạo qua factory để thay được bằng bản giả.
 Mọi thứ gửi xuống trang đi qua `send()` / `_send_audio()`, chuyển tới kết nối hiện tại hoặc bỏ nếu đang mất kết nối.
+Giao diện với voice/brain: docs/contracts/websocket.md mục 11.
 """
 from __future__ import annotations
 
 import asyncio
 import json
 import logging
+import math
 import time
-from dataclasses import dataclass, field
+from collections import OrderedDict, deque
+from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Protocol
 
 from . import protocol as P
@@ -31,9 +34,9 @@ class VoiceHooks:
 
 
 class VoiceLike(Protocol):
-    async def feed_mic(self, pcm16: bytes) -> None: ...
+    async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None: ...
     def set_listening(self, on: bool) -> None: ...
-    def set_stt_prompt(self, prompt: str | None) -> None: ...
+    def set_stt_prompt(self, prompt: str | None) -> Any: ...
     def speak(self, turn_id: int) -> Any: ...
     async def on_client(self, msg: dict) -> None: ...
     async def close(self) -> None: ...
@@ -43,7 +46,7 @@ class BrainLike(Protocol):
     def welcome_info(self) -> dict: ...                # {"profile": {...}, "profiles": [...]}
     def resume_messages(self) -> list[dict]: ...       # gửi sau welcome khi resumed: history, cost
     async def on_voice_event(self, ev: Any) -> None: ...
-    async def on_client(self, msg: dict) -> None: ...  # text_in, profile_set, interrupt, session_stop, session_start
+    async def on_client(self, msg: dict) -> None: ...  # text_in, profile_set, interrupt, session_stop/start, controls
     async def on_disconnect(self) -> None: ...         # huỷ lượt đang chạy
     async def close(self) -> None: ...
 
@@ -57,17 +60,46 @@ def event_type(ev: Any) -> str:
     return ev.get("type", "") if isinstance(ev, dict) else getattr(ev, "type", "")
 
 
+# ---------- Đồng hồ (L-14) ----------
+
+class ClockSync:
+    """offset = đồng hồ máy chủ − đồng hồ trang (ms), theo mẫu có rtt nhỏ nhất trong 20 mẫu gần nhất."""
+
+    def __init__(self, keep: int = 20):
+        self.samples: deque[tuple[float, float]] = deque(maxlen=keep)   # (rtt_ms, offset_ms)
+        self.offset_ms = 0.0
+        self.rtt_ms: float | None = None
+
+    def add(self, clock: Any) -> bool:
+        if not isinstance(clock, dict):
+            return False
+        off, rtt = clock.get("offset_ms"), clock.get("rtt_ms")
+        if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in (off, rtt)) or not 0 <= rtt < 5000:
+            return False
+        self.samples.append((float(rtt), float(off)))
+        self.rtt_ms, self.offset_ms = min(self.samples)
+        return True
+
+    def to_server(self, t_page: Any) -> float | None:
+        if not isinstance(t_page, (int, float)) or not math.isfinite(t_page):
+            return None
+        return float(t_page) + self.offset_ms
+
+
 # ---------- Khung hình ----------
 
-@dataclass(frozen=True)
+@dataclass
 class Frame:
     jpeg: bytes
     width: int
     height: int
-    t_ms: float
+    seq: int
     reason: int
     req_id: int
+    captured_ms: float | None      # lúc trang vẽ khung, đã quy về đồng hồ máy chủ
     received_mono: float
+    last_confirmed_mono: float     # lần cuối biết khung còn đúng: lúc nhận, hoặc lúc frame_unchanged hợp lệ
+    epoch: int                     # "kỷ nguyên nhìn"; tăng mỗi lần khung bị xoá
 
 
 # ---------- Kết nối ----------
@@ -75,13 +107,14 @@ class Frame:
 class Conn:
     """Một kết nối WebSocket. Mọi lần gửi đi qua một hàng đợi và một task ghi duy nhất để giữ thứ tự."""
 
-    def __init__(self, ws):
+    def __init__(self, ws, on_tts_sent: Callable[[int], None] | None = None):
         self.ws = ws
         self.q: asyncio.Queue = asyncio.Queue()
         self.tts_seq = 0
         self.closed = False
         self.sent_json = 0
         self.sent_bytes = 0
+        self.on_tts_sent = on_tts_sent
         self.writer = asyncio.create_task(self._write())
 
     def send_json(self, msg: dict) -> None:
@@ -93,7 +126,7 @@ class Conn:
             return
         pkt = P.encode_tts(self.tts_seq, turn, seg, rate, pcm)
         self.tts_seq = (self.tts_seq + 1) & 0xFFFFFFFF
-        self.q.put_nowait(pkt)
+        self.q.put_nowait((pkt, turn))
 
     async def _write(self) -> None:
         try:
@@ -105,8 +138,11 @@ class Conn:
                     await self.ws.send_text(item)
                     self.sent_json += 1
                 else:
-                    await self.ws.send_bytes(item)
-                    self.sent_bytes += len(item)
+                    pkt, turn = item
+                    await self.ws.send_bytes(pkt)
+                    self.sent_bytes += len(pkt)
+                    if self.on_tts_sent:
+                        self.on_tts_sent(turn)
         except Exception as e:  # kết nối đã đứt
             log.info("ngừng ghi: %s", type(e).__name__)
         finally:
@@ -144,10 +180,14 @@ class SessionStats:
     dropped_stopped: int = 0
     frames: int = 0
     frames_dropped_vision: int = 0
+    frames_unchanged_ok: int = 0
+    frames_unchanged_rejected: int = 0
     dropped_while_detached: int = 0
 
 
 class AppSession:
+    MAX_TURNS_KEPT = 64
+
     def __init__(self, session_id: str, voice_factory: VoiceFactory, brain_factory: BrainFactory):
         self.id = session_id
         self.controls = {"vision": "off", "listen": "on"}
@@ -156,11 +196,15 @@ class AppSession:
         self.conn: Conn | None = None
         self.detached_mono: float | None = None
         self.stats = SessionStats()
+        self.clock = ClockSync()
         self._frame: Frame | None = None
+        self._epoch = 0
         self._turn = 0
         self._req = 0
         self._pending: dict[int, asyncio.Future] = {}
         self._tasks: set[asyncio.Task] = set()
+        self._utt_turn: OrderedDict[Any, int] = OrderedDict()
+        self._timing: OrderedDict[int, dict] = OrderedDict()
         self.voice = voice_factory(VoiceHooks(
             emit=self._on_voice_event, send_audio=self._send_audio,
             send_control=self.send, next_turn=self.next_turn))
@@ -186,11 +230,28 @@ class AppSession:
             turn = getattr(a, "turn_id")
         self.conn.send_tts(turn, a.seg, a.rate, a.pcm)
 
+    def turn_timing(self, turn: int) -> dict:
+        """Mốc L-14 mà tầng /ws biết về một lượt (đồng hồ máy chủ)."""
+        return dict(self._timing.get(turn, {}))
+
+    def _mark(self, turn: Any, key: str, value: Any, first: bool = True) -> None:
+        if not isinstance(turn, int):
+            return
+        t = self._timing.setdefault(turn, {})
+        if first and key in t:
+            return
+        t[key] = value
+        while len(self._timing) > self.MAX_TURNS_KEPT:
+            self._timing.popitem(last=False)
+
+    def _on_tts_sent(self, turn: int) -> None:
+        self._mark(turn, "tts_first_byte_ms", P.now_ms())
+
     def latest_frame(self) -> Frame | None:
         return self._frame
 
     async def request_frame(self, reason: str = "user_spoke", timeout: float = 1.0) -> Frame | None:
-        """Gửi frame_request và chờ khung trả lời. Không có khung (tạm dừng, chưa chia sẻ, quá hạn) thì trả None."""
+        """Gửi frame_request và chờ: khung mới, hoặc khung cache được frame_unchanged xác nhận; không có thì None."""
         if not self.active or self.controls["vision"] != "on" or self.conn is None:
             return None
         self._req = (self._req % 0xFFFFFFFF) + 1
@@ -223,6 +284,7 @@ class AppSession:
             self.controls["vision"] = vision
             if vision != "on":
                 self._drop_frames()
+        await self._controls_changed(by)
         await self.send({"type": "controls", **self.controls, "by": by})
 
     async def stop_session(self, by: str = "server") -> None:
@@ -236,13 +298,13 @@ class AppSession:
 
     async def start_session(self, msg: dict, by: str = "button") -> None:
         self.active = True
-        self._apply_page_state(msg)
+        await self._apply_page_state(msg, by)
         await self.brain.on_client({"type": "session_start", "by": by})
         await self.send({"type": "session_start", "by": by})
         await self.send({"type": "controls", **self.controls, "by": by})
         await self.send({"type": "state", "state": "idle", "turn": None, "t_ms": P.now_ms()})
 
-    def _apply_page_state(self, msg: dict) -> None:
+    async def _apply_page_state(self, msg: dict, by: str) -> None:
         """Lấy controls/sharing từ hello hoặc session_start; trang biết thật thiết bị đang ra sao."""
         sharing = msg.get("sharing") if isinstance(msg.get("sharing"), dict) else None
         self.sharing = sharing
@@ -251,17 +313,25 @@ class AppSession:
         if not (sharing and sharing.get("active")):
             vision = "off"
         listen = c.get("listen") if c.get("listen") in P.LISTEN_STATES else "on"
+        old = dict(self.controls)
         self.controls = {"vision": vision, "listen": listen}
         if vision != "on":
             self._drop_frames()
         self.voice.set_listening(self.active and listen == "on")
+        if self.controls != old:
+            await self._controls_changed(by)
+
+    async def _controls_changed(self, by: str) -> None:
+        # Brain cần biết để huỷ attempt đang mang ảnh khi tạm dừng nhìn (xoá khung trong ctx là chưa đủ).
+        await self.brain.on_client({"type": "controls", **self.controls, "by": by})
 
     # --- vòng đời kết nối ---
     async def attach(self, conn: Conn, hello: dict) -> None:
+        conn.on_tts_sent = self._on_tts_sent
         self.conn = conn
         self.detached_mono = None
         self.active = hello.get("session", "active") != "stopped"
-        self._apply_page_state(hello)
+        await self._apply_page_state(hello, "page")
 
     async def detach(self, conn: Conn) -> None:
         if self.conn is not conn:
@@ -280,6 +350,9 @@ class AppSession:
         await self.voice.close()
 
     # --- dữ liệu từ trang ---
+    def on_ping(self, msg: dict) -> None:
+        self.clock.add(msg.get("clock"))
+
     async def on_audio(self, a: P.AudioIn) -> None:
         if not self.active:
             self.stats.dropped_stopped += 1
@@ -288,7 +361,7 @@ class AppSession:
             self.stats.audio_dropped_paused += 1
             return
         self.stats.audio_packets += 1
-        await self.voice.feed_mic(a.pcm)
+        await self.voice.feed_mic(a.pcm, self.clock.to_server(a.t_ms))
 
     def on_frame(self, f: P.FrameIn) -> None:
         if not self.active:
@@ -298,27 +371,84 @@ class AppSession:
             self.stats.frames_dropped_vision += 1
             return
         self.stats.frames += 1
-        self._frame = Frame(f.jpeg, f.width, f.height, f.t_ms, f.reason, f.req_id, time.monotonic())
+        now = time.monotonic()
+        self._frame = Frame(f.jpeg, f.width, f.height, f.seq, f.reason, f.req_id,
+                            self.clock.to_server(f.t_ms), now, now, self._epoch)
         fut = self._pending.get(f.req_id) if f.req_id else None
         if fut and not fut.done():
             fut.set_result(self._frame)
+
+    def on_frame_unchanged(self, msg: dict) -> None:
+        """L-13: chỉ xác nhận lại khung cache khi id đang chờ, có khung, đúng seq và đúng epoch."""
+        rid = msg.get("id")
+        fut = self._pending.get(rid) if isinstance(rid, int) else None
+        if fut is None or fut.done():
+            self.stats.frames_unchanged_rejected += 1
+            return
+        f = self._frame
+        ok = (f is not None and self.active and self.controls["vision"] == "on"
+              and msg.get("frame_seq") == f.seq and f.epoch == self._epoch)
+        if ok:
+            f.last_confirmed_mono = time.monotonic()
+            self.stats.frames_unchanged_ok += 1
+        else:
+            self.stats.frames_unchanged_rejected += 1
+        fut.set_result(f if ok else None)
+
+    async def on_turn_commit(self, msg: dict) -> None:
+        """L-17: người dùng bấm gửi ngay. Voice chốt lượt đang chờ; turn_final_ms là lúc máy chủ nhận."""
+        if not self.active:
+            return
+        by = msg.get("by") if msg.get("by") in ("key", "button") else "key"
+        await self.voice.on_client({"type": "turn_commit", "by": by, "t_ms": P.now_ms(), "t_ms_page": msg.get("t_ms")})
 
     def on_frame_unavailable(self, rid: Any) -> None:
         fut = self._pending.get(rid) if isinstance(rid, int) else None
         if fut and not fut.done():
             fut.set_result(None)
 
+    async def on_tts_state(self, msg: dict) -> None:
+        """Quy t_ms của trang về đồng hồ máy chủ, ghi mốc L-14, rồi chuyển cho voice."""
+        out = dict(msg)
+        t_server = self.clock.to_server(msg.get("t_ms"))
+        out["t_ms_page"] = msg.get("t_ms")
+        out["t_ms"] = t_server
+        out["clock_offset_ms"] = self.clock.offset_ms
+        turn, st = msg.get("turn"), msg.get("state")
+        if st == "start" and msg.get("seg") == 0:
+            self._mark(turn, "playback_start_ms", t_server)
+            self._mark(turn, "output_latency_ms", msg.get("output_latency_ms"))
+        elif st == "stopped":
+            self._mark(turn, "client_stopped_ms", t_server)
+        await self.voice.on_client(out)
+
     # --- nội bộ ---
     def _drop_frames(self) -> None:
+        if self._frame is not None:
+            self._epoch += 1
         self._frame = None
         for fut in self._pending.values():
             if not fut.done():
                 fut.set_result(None)
 
     async def _on_voice_event(self, ev: Any) -> None:
-        # L-03: voice chỉ phát sự kiện; tầng /ws xin khung mới lúc người dùng bắt đầu nói.
+        # Voice (bridge) tự gửi user_text và turn_pending xuống trang; tầng /ws chỉ xin khung và ghi mốc.
         if not self.active:
             return
-        if event_type(ev) == "user.speech_start":
-            self.request_frame_nowait("user_spoke")
+        t = event_type(ev)
+        if isinstance(ev, dict):
+            utt = ev.get("utt_id")
+            if t == "user.speech_start":
+                turn = ev.get("turn") or self.next_turn()
+                self._utt_turn[utt] = turn
+                while len(self._utt_turn) > self.MAX_TURNS_KEPT:
+                    self._utt_turn.popitem(last=False)
+                # L-03: voice chỉ phát sự kiện; tầng /ws xin khung mới lúc người dùng bắt đầu nói.
+                self.request_frame_nowait("user_spoke")
+            turn = ev.get("turn") or self._utt_turn.get(utt)
+            if turn is not None:
+                ev = {**ev, "turn": turn}
+                if t == "user.utterance":
+                    self._mark(turn, "speech_end_ms", ev.get("speech_end_ms"))
+                    self._mark(turn, "turn_final_ms", ev.get("turn_final_ms"))
         await self.brain.on_voice_event(ev)
