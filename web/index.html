@@ -137,6 +137,28 @@
       <button id="gn-xac-nhan-co" type="button">Xóa ghi chú</button> <button id="gn-xac-nhan-khong" type="button">Giữ lại</button></p>
   </details>
 
+  <details id="cai-dat" class="khoi" hidden>
+    <summary>Cài đặt</summary>
+    <p class="ghi-chu">Lưu trong máy (data/settings.json). Cấu hình gốc vẫn là mặc định; “Về mặc định” bỏ các thay đổi ở đây.</p>
+    <dl class="so-do">
+      <dt><label for="cd-giong">Giọng đọc</label></dt>
+      <dd><select id="cd-giong"></select> <span id="cd-giong-chu" class="ghi-chu"></span></dd>
+      <dt>Giữ máy thức khi phiên bật</dt>
+      <dd>
+        <label><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn tự khóa</label><br>
+        <label><input type="radio" name="cd-giu-thuc" value="idle+suspend"> Chặn cả tự ngủ và tự khóa</label><br>
+        <label><input type="radio" name="cd-giu-thuc" value="off"> Không giữ máy thức</label>
+        <span id="cd-giu-thuc-chu" class="ghi-chu"></span>
+      </dd>
+      <dt>Lệnh nói</dt>
+      <dd><label><input type="checkbox" id="cd-lenh-noi"> Bật lệnh nói (vd “dừng phiên”, “đổi hồ sơ”)</label></dd>
+      <dt>Tự quan sát</dt><dd id="cd-quan-sat">–</dd>
+      <dt>Ghi nhớ qua các buổi</dt><dd id="cd-ghi-nho">–</dd>
+    </dl>
+    <div class="nut"><button id="cd-luu" type="button">Lưu cài đặt</button> <button id="cd-mac-dinh" type="button">Về mặc định</button></div>
+    <p id="cd-thong-bao" class="thong-bao" role="status"></p>
+  </details>
+
   <details class="khoi">
     <summary>Đo đạc</summary>
     <main>

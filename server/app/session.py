@@ -245,6 +245,7 @@ class AppSession:
             emit=self._on_voice_event, send_audio=self._send_audio,
             send_control=self.send, next_turn=self.next_turn))
         self.brain = brain_factory(self, self.voice)
+        self.settings_applied: dict = {}     # T5.24: khoá cài đặt → "now" | "pending" | "error" (Hub ghi)
 
     # --- dùng chung cho voice/brain ---
     def next_turn(self) -> int:

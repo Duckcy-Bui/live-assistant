@@ -53,6 +53,12 @@ class Inhibitor:
         async with self._khoa:
             await self._release()
 
+    async def doi_lenh(self, cmd: list[str] | None) -> None:
+        """T5.24: đổi chế độ lúc chạy. Bỏ chặn theo lệnh cũ; Hub gọi update_inhibit để chặn lại theo lệnh mới."""
+        async with self._khoa:
+            await self._release()
+            self.cmd = cmd
+
     async def _acquire(self) -> None:
         if self.cmd is None or self.active:
             return

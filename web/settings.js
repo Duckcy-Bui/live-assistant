@@ -1,0 +1,90 @@
+// Mục "Cài đặt" (T5.24, GĐ4; websocket.md 4.17). Thay đổi gửi qua /ws (settings_set), máy chủ lưu data/settings.json.
+// Trang chỉ hiện giá trị máy chủ xác nhận (welcome.settings / settings_result); không giữ bản riêng, không hiện key.
+// Câu chữ là nháp, chờ la-po chốt vào ui-copy.
+
+const CHE_DO = { suspend: 'suspend', 'idle+suspend': 'idle+suspend', off: false };
+const TEN_KHOA = { tts_voice: 'giọng đọc', voice_commands: 'lệnh nói', inhibit: 'giữ máy thức' };
+
+// Các khoá đổi so với giá trị máy chủ đang dùng. Chọn "Theo cấu hình" (giọng rỗng) = null: về mặc định của config.toml.
+export function thayDoi(dangDung, chon) {
+  const out = {};
+  for (const [k, v] of Object.entries(chon)) if (v !== dangDung[k]) out[k] = v;
+  return out;
+}
+
+// Dòng báo sau khi lưu: phần đã lưu nhưng chưa có tác dụng ở phiên này (hook voice/brain chưa có).
+export function chuApDung(applied, khoaVuaDoi) {
+  const cho = khoaVuaDoi.filter((k) => applied?.[k] === 'pending' || applied?.[k] === 'error').map((k) => TEN_KHOA[k] ?? k);
+  return cho.length ? `Đã lưu. Chưa áp dụng được ngay cho ${cho.join(', ')}; phần này sẽ có tác dụng khi hệ thống hỗ trợ.` : 'Đã lưu cài đặt.';
+}
+
+export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
+  let st = null;            // welcome.settings / settings_result.settings
+  let cong = { quanSat: false, ghiNho: false };
+  const cho = new Map();    // request_id → khoá đã gửi
+  let dem = 0;
+
+  const bao = (chu) => { $('cd-thong-bao').textContent = chu; };
+
+  function ve() {
+    if (!st) return;
+    const v = st.values;
+    // Giọng đọc: danh sách lấy từ voice (sau T4.40); chưa có thì khoá ô chọn.
+    const sel = $('cd-giong');
+    sel.textContent = '';
+    sel.append(new Option('Theo cấu hình', ''));
+    for (const g of st.voices ?? []) sel.append(new Option(g.name, g.id));
+    sel.value = v.tts_voice ?? '';
+    sel.disabled = !st.voices;
+    $('cd-giong-chu').textContent = st.voices ? '' : 'Danh sách giọng chưa có: phần đọc chưa hỗ trợ chọn giọng.';
+    for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
+    $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy không có công cụ giữ máy thức; lựa chọn chỉ được lưu lại.';
+    $('cd-lenh-noi').checked = !!v.voice_commands;
+    $('cd-quan-sat').textContent = cong.quanSat ? 'Đang bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
+    $('cd-ghi-nho').textContent = cong.ghiNho ? 'Đang bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
+    $('cd-mac-dinh').disabled = !st.overridden?.length;
+    if (st.load_error) bao('Không đọc được cài đặt đã lưu; đang dùng mặc định.');
+  }
+
+  function dangChon() {
+    const r = document.querySelector('input[name="cd-giu-thuc"]:checked');
+    return { tts_voice: $('cd-giong').value || null, inhibit: r ? CHE_DO[r.value] : st.values.inhibit, voice_commands: $('cd-lenh-noi').checked };
+  }
+
+  function guiDoi(changes) {
+    if (!st || !Object.keys(changes).length) { bao('Chưa có thay đổi.'); return; }
+    const rid = `cd${Date.now().toString(36)}${dem++}`;
+    cho.set(rid, Object.keys(changes));
+    $('cd-luu').disabled = true;
+    bao('Đang lưu…');
+    gui({ type: 'settings_set', request_id: rid, expected_revision: st.revision, changes });
+  }
+
+  $('cd-luu').onclick = () => {
+    if (!st) return;
+    // Giọng "Theo cấu hình" khi chưa ghi đè thì không tính là đổi.
+    const chon = dangChon();
+    const v = { ...st.values, tts_voice: st.overridden.includes('tts_voice') ? st.values.tts_voice : null };
+    guiDoi(thayDoi(v, chon));
+  };
+  $('cd-mac-dinh').onclick = () => guiDoi(Object.fromEntries((st?.overridden ?? []).map((k) => [k, null])));
+
+  return {
+    batDau(s, c) { st = s ?? null; cong = c; $('cai-dat').hidden = !st; ve(); },
+    nhanKetQua(m) {
+      const khoa = cho.get(m.request_id);
+      if (!khoa) return false;
+      cho.delete(m.request_id);
+      $('cd-luu').disabled = false;
+      if (m.settings) st = m.settings;
+      ve();
+      if (m.ok) bao(chuApDung(m.settings?.applied, khoa));
+      else if (m.code === 'conflict') bao('Cài đặt vừa đổi ở nơi khác. Đã tải lại giá trị mới; kiểm rồi lưu lại.');
+      else if (m.code === 'io_error') bao('Chưa lưu được cài đặt.');
+      else bao(`Chưa lưu: ${m.message ?? m.code}`);
+      nhatKy(`Cài đặt: ${m.ok ? 'đã lưu' : `lỗi ${m.code}`} (${khoa.join(', ')}).`);
+      return true;
+    },
+    soDo: () => (st ? { revision: st.revision, values: st.values, overridden: st.overridden, applied: st.applied } : null),
+  };
+}

@@ -249,6 +249,17 @@ class FakeVoice:
         if self._quiet_ms >= cfg.end_silence_ms:
             await self._speech_end(t_ms + dur)
 
+    # T5.24: danh sách giọng giả cho tới khi voice thật có voice_catalog() (T4.40, L-37 VieNeu).
+    GIONG_GIA = ({"id": "ngoc_huyen", "name": "Ngọc Huyền (giả)"}, {"id": "giong_nam_gia", "name": "Giọng nam (giả)"})
+
+    def voice_catalog(self) -> list[dict]:
+        return [dict(g) for g in self.GIONG_GIA]
+
+    def apply_settings(self, changes: dict) -> set[str]:
+        if "tts_voice" in changes:
+            self.tts_voice = changes["tts_voice"]
+        return {"tts_voice"} & changes.keys()
+
     def set_half_duplex(self, on: bool) -> None:
         self.half_duplex = on
 
@@ -633,6 +644,12 @@ class FakeBrain:
         self.obs_enabled = False          # kết nối lại bắt đầu với enabled = false (4.14)
         if self.obs_task is not None and not self.obs_task.done():
             self.obs_task.cancel()
+
+    def apply_settings(self, changes: dict) -> set[str]:
+        """T5.24: bản giả chỉ ghi nhận cờ lệnh nói (brain thật cần hook tương tự, chờ la-brain)."""
+        if "voice_commands" in changes:
+            self.voice_commands = bool(changes["voice_commands"])
+        return {"voice_commands"} & changes.keys()
 
     async def close(self) -> None:
         await self._cancel("error")

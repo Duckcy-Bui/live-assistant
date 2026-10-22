@@ -621,6 +621,38 @@ Máy chủ giữ một tiến trình chặn (`gnome-session-inhibit`, không có
 
 Trang (ui-copy mục 11): `active` → "Đang giữ máy thức trong lúc phiên bật."; phiên bật mà `active=false` → "Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa."; sau Dừng phiên → "Đã dừng phiên. Đang bỏ giữ máy thức…" tới khi nhận `active=false` → "Đã dừng phiên. Đã bỏ giữ máy thức.". Không báo thành công khi chưa có `active=true`.
 
+### 4.17 Cài đặt chạy (T5.24, GĐ4)
+Mặc định là `config/config.toml`. Trang đổi qua chính `/ws` (đã kiểm Origin lúc bắt tay), **không có endpoint riêng**. Máy chủ lưu phần ghi đè ở `data/settings.json` (`[app].settings_path`): file thường, quyền 0600, ghi nguyên tử, không theo symlink. File chỉ có các khoá dưới đây; không có key hay đường dẫn key. File sai định dạng, quyền rộng hơn 600 hoặc là symlink thì bị bỏ qua (dùng mặc định), kèm `load_error`.
+
+| Khoá | Giá trị | Mặc định lấy từ | Áp dụng |
+|---|---|---|---|
+| `tts_voice` | id trong `voices`, hoặc `null` (giọng mặc định của voice; L-37: "Ngọc Huyền") | voice | Ngay, qua hook `voice.apply_settings` (mục 11.1) |
+| `inhibit` | `"suspend"` (b) \| `"idle+suspend"` (a) \| `false` | `[app].inhibit` | Ngay: bỏ chặn cũ, chặn lại theo chế độ mới, gửi `keep_awake` (4.16) |
+| `voice_commands` | `true` \| `false` | `[brain.policy].voice_commands` | Ngay, qua hook `brain.apply_settings` (mục 11.2) |
+
+Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ duyệt" khi `welcome.observe.available` / `welcome.memory.available` là `false`.
+
+**`welcome.settings`** (và `settings_result.settings`):
+```json
+{"revision": 3, "values": {"tts_voice": "ngoc_huyen", "inhibit": "suspend", "voice_commands": false},
+ "defaults": {"tts_voice": null, "inhibit": "suspend", "voice_commands": false},
+ "overridden": ["tts_voice"], "voices": [{"id": "ngoc_huyen", "name": "Ngọc Huyền"}],
+ "inhibit_supported": true, "applied": {"tts_voice": "now"}, "load_error": null}
+```
+- `values`: giá trị đang dùng (mặc định + ghi đè). `overridden`: các khoá đang ghi đè.
+- `voices`: danh sách từ `voice.voice_catalog()`. `null` nếu voice chưa hỗ trợ; khi đó không chọn giọng được.
+- `applied[khoá]`: `"now"` (đã có tác dụng ở phiên này), `"pending"` (đã lưu nhưng voice/brain chưa có hook), `"error"`.
+- `revision`: tăng mỗi lần lưu, để phát hiện ghi chồng.
+- `load_error`: `null` | `"unreadable"` | `"unsafe"` | `"invalid"`.
+
+**`settings_set`** (trang → máy chủ):
+```json
+{"type": "settings_set", "request_id": "cd1", "expected_revision": 3, "changes": {"inhibit": "idle+suspend", "tts_voice": null}}
+```
+`null` hoặc giá trị bằng mặc định = bỏ ghi đè. `request_id` 1–64 ký tự, thiếu thì `notice bad_packet`.
+
+**`settings_result`** (máy chủ → trang): `{"type": "settings_result", "request_id", "ok", "code", "message", "settings"}`. `code`: `invalid` (khoá lạ, giá trị sai, giọng không có trong danh sách), `unsupported` (đổi giọng khi `voices` là `null`), `conflict` (`expected_revision` cũ), `io_error` (không ghi được file). Đổi `inhibit` thì `keep_awake` mới được gửi **trước** `settings_result`.
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
@@ -747,6 +779,12 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 | `user.utterance {turn, speech_end_ms, turn_final_ms, …}` | Ghi mốc `speech_end_ms`, `turn_final_ms` của lượt (cho `ctx.turn_timing`) |
 | Sự kiện khác | Chỉ chuyển tiếp |
 
+**Cài đặt chạy (T5.24, tuỳ chọn, la-voice làm sau T4.40):**
+- `voice_catalog() -> list[{"id": str, "name": str}]`: danh sách giọng VieNeu chọn được.
+- `apply_settings({"tts_voice": id | None}) -> set[str]`: đổi giọng cho các câu sau; trả các khoá đã áp. `None` = giọng mặc định.
+
+Chưa có hai hàm này thì trang không chọn được giọng. FakeVoice đã có bản giả.
+
 ### 11.2 Brain (`BrainLike`, la-brain viết adapter)
 `brain_factory(ctx, voice) -> BrainLike` với `welcome_info()`, `resume_messages()`, `on_voice_event(ev)`, `on_client(msg)`, `on_disconnect()`, `close()`.
 
@@ -764,6 +802,8 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 | `await stop_session(by="voice")` | Lệnh nói "dừng phiên" (L-10) |
 | `next_turn()` | Số lượt cho `text_in` |
 | `turn_timing(turn)` | `{tts_first_byte_ms, playback_start_ms, output_latency_ms, client_stopped_ms}` của lượt, theo đồng hồ máy chủ |
+
+**Cài đặt chạy (T5.24, tuỳ chọn, la-brain):** `apply_settings({"voice_commands": bool}) -> set[str]` trên phiên brain: bật/tắt lệnh nói cho các lượt sau, trả các khoá đã áp. App gọi khi trang lưu, và khi tạo phiên mới nếu file cài đặt có ghi đè. Chưa có hàm thì `applied.voice_commands = "pending"`. FakeBrain đã có bản giả.
 
 ### 11.3 Chạy (L-24)
 ```bash

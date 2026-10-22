@@ -106,6 +106,19 @@ def main() -> None:
         except ValueError as e:
             print(f"Lỗi cấu hình: {e}", file=sys.stderr)
             sys.exit(EXIT_CAU_HINH)
+    # T5.24: cài đặt chạy ghi đè config.toml, lưu ở data/settings.json (0600). Mặc định lấy từ config.
+    from .ws import REPO
+    cfg.settings_path = Path(app_cfg.get("settings_path", REPO / "data" / "settings.json")).expanduser()
+    vc = conf.get("brain", {}).get("policy", {}).get("voice_commands", False)
+    cfg.settings_defaults = {"tts_voice": None, "voice_commands": vc is True}
+    lenh_thu = app_cfg.get("inhibit_test_cmd")      # chỉ để test: lệnh giả thay gnome-session-inhibit/systemd-inhibit
+    if lenh_thu is not None:
+        if not (isinstance(lenh_thu, list) and lenh_thu and all(isinstance(x, str) for x in lenh_thu)):
+            print("Lỗi cấu hình: [app].inhibit_test_cmd phải là danh sách chuỗi", file=sys.stderr)
+            sys.exit(EXIT_CAU_HINH)
+        cfg.inhibit_cmd_for = lambda _mode: list(lenh_thu)
+        if cfg.inhibit_cmd is not None:
+            cfg.inhibit_cmd = list(lenh_thu)
     # T5.4: token cho bin/la-ctl (phím tắt GNOME); file quyền 600, tạo lần đầu.
     cfg.control_token_path = Path(app_cfg.get("control_token_path", "~/.config/live-assistant/control-token")).expanduser()
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):
