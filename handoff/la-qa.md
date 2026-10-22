@@ -155,3 +155,5 @@ Run main bench/results/s520-3; raw giữ nguyên status COMPLETED_REVIEW_REQUIRE
 Bước tiếp leadreviewreport/fixfrontendvàcấpquyềnmớinếuchạysoak. T5.11QAofflinecònxếphàngsauurgentsoak. GiữHOLDAPI/GET0;keyriêngkhôngtựgỡHOLD.
 
 2026-10-23T01:52:24+07:00 — follow-up report 3675131: ghi rõ Firefoxstderr EPERM/GleanPermissionDenied/channelerror khôngtimestamp, khôngquylượtcụthể hoặcgọi sạchlỗi;22harness+13guardPASS. MainTASKS đãđượcleadđổiFAILEDsoak3 nênQAkhôngghiđè. Leadđãcherrypickguardfb20c38 thànhf63fcca/toànmain471PASS (theopanelead01:50,khôngphảibộQAchạy). Dừngruntime/khôngtựretry, chờGOmới.
+
+2026-10-23T01:58:15+07:00 — Bắt đầu lần đo A, quyền mới lead01:57/L43, SERVER_REV2b12ddc. 22ca coral/fresh/L33+2prelude, trần1000đ; usage trước/sau vàsautừngca. Main/QArev2b12ddc, GPU/8770đãtrống;chỉkeyriêngqua module,khôngđọc/in/copykey. Sẽdừngownedlauncher/kiểmGPU0/cổngtrốngvàbànbiaograph. Khôngchạysoak60phút hoặcđoBtronggrantnày.

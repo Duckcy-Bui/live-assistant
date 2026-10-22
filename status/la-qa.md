@@ -123,3 +123,7 @@
 - 2026-10-23T01:51:49+07:00 Bàn giao19b06b4 T5.20soak3:3604.595s/74done/74dòngtiền/guard0/workerrestartngoàiý0/API0/GET0. FAILaudio sau restart37done122câu played0; rootcausePlayer đãfrontendxácnhận/fix7a80505chờreview. GPUclearupper0.997738s;cleanup01:48:54GPU0/8770trống/PID/profile/socket/pidfileđãdọn. RawđãchuyểnQA. T4.47fb20c38 13testPASS chặncả2key;HOLDAPIgiữ.
 
 - 2026-10-23T01:52:24+07:00 Đãgửilead19b06b4+3675131 reportsoak3/FAILaudio vàfb20c38guard13PASS;runtimeđãthu dọn,API/GET0HOLD. Chờreview/GOmới;TASKleadđãghiFAILED,khôngchạysoaklạikhichưacấpquyền.
+
+2026-10-23T01:58:15+07:00 — Bắt đầu lần đo A, quyền mới lead01:57/L43, SERVER_REV2b12ddc. 22ca coral/fresh/L33+2prelude, trần1000đ; usage trước/sau vàsautừngca. Main/QArev2b12ddc, GPU/8770đãtrống;chỉkeyriêngqua module,khôngđọc/in/copykey. Sẽdừngownedlauncher/kiểmGPU0/cổngtrốngvàbànbiaograph. Khôngchạysoak60phút hoặcđoBtronggrantnày.
+
+- 2026-10-23T02:03:19+07:00 ĐoAđangchạyPTY84598/server1155720/worker1156017/launcher67442:12/22ca+1prelude,shop+117.3965đ vsledger+117.3835đ,0lỗi/0fallback/0Gemini,APIđượccấpL43/cap1000;GPUđangQAgiữ.

@@ -86,3 +86,5 @@
 2026-10-23T01:47:46+07:00 — Xong phần brain T4.47: 434ac2502cec52fd51fa5dd0afaa8d114141177d, nhánh sạch la-brain-t4.47 từ main dcddcb7. Hằng số credentials.SHOP_KEY_PATH dùng chung schema/provider async+sync; config brain/tts key riêng, schema từ chối key cũ. 202test+129subtest PASS; đổi tên module tránh gitignore rồi16test config/adapter PASS. Không đọc/in/đụng key thật, khôngAPI. Chờ lead review/gộp; phần voice/live probe thuộc owner khác.
 
 2026-10-23T01:57:38+07:00 — Bắt đầu đưa T4.41 lên main2b12ddc cho ứng viênB: commit sạch, frame_change_hint=true trong config, không T4.42. Chỉ kiểm offline, không chạy đo/API.
+
+2026-10-23T01:59:20+07:00 — T4.41 ứng viên B xong 83193f5febd0fb10a440eb9f70d2393d5611ead2, nhánh la-brain-t4.41-candidate-b, parent2b12ddc; hint=true config, giải xung độtSCHEMA giữ key riêng; KHÔNG T4.42. 23 focused +256test/129subtest hồi quy PASS. L43 QA giữ slotA: khôngAPI/GPU/8770, không đổi code main. Chờ lead dựngB.

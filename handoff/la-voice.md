@@ -1,15 +1,15 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 00:42
+Cập nhật: 2026-10-23 01:58
 
-## Đang làm: chờ việc (T4.43 xong, chờ gộp)
+## Đang làm: chờ việc (T4.43, T4.47 xong)
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối 45512d3.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
 - T5.25 (d836aad): test ghim STT_NOTICES theo ui-copy 12.
 - T5.27 (caf2db7): bài đo nói chen M1–M4 cho L-37. Hướng dẫn `docs/spike/duplex-l37.md`; fixture `tests/fixtures/tts/g2-vieneu`; `server/voice/spike/duplex_score.py` (chấm), `duplex_dryrun.py` (chạy thử không người, `CUDA_VISIBLE_DEVICES=`). Buổi đo thật chờ GPU + người đọc.
 - T4.43 (45512d3): tắt worker chắc chắn (handler SIGTERM/SIGHUP, PDEATHSIG, PID file, dọn worker cũ). Contract mục 16. Đo lại: `.venv/bin/python -m server.voice.spike.worker_shutdown_bench` (cần GPU trống).
-- 00:41–~01:46: la-qa giữ GPU (soak T5.20 lần 3). Không dùng GPU, không bật 8770, không nạp Whisper/VieNeu tới khi la-lead báo.
+- L-43 (01:58): API chỉ chạy khi la-lead cấp GO, mỗi lúc một lần, bằng key riêng ~/.config/shopaikey/live-assistant.key; không dùng key cũ. GPU/8770 cũng phải có GO.
 - Lệnh test: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
 
 ## Xong

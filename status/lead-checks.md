@@ -73,3 +73,4 @@
 2026-10-23T01:45:12+07:00 la-lead: soak 3 xong 60 phút (exit 0) nhưng 122/244 câu phát; nghi Player.daDungDen không reset khi phiên mới (web/player.js:132) → la-frontend sửa. Gộp hàng chờ (51d08d0, 72897b0, 2f6102a, a906929). T4.47: schema brain chốt cứng key_path → la-brain/la-voice đổi.
 2026-10-23T01:49:16+07:00 la-lead cron: soak 3 KHÔNG ĐẠT: phiên mới sau restart 0/122 câu được phát (Player.daDungDen). la-frontend sửa; la-voice T4.47 voice; la-qa guard key. HOLD API.
 2026-10-23T01:57:41+07:00 la-lead cron: L-43 mở API (key riêng, 2 request thử 2,13đ). GO lần đo A cho la-qa (main 2b12ddc). la-frontend/la-brain rebase T4.39/T4.41 cho nhánh ứng viên lần đo B. la-po/la-voice nghỉ.
+2026-10-23T02:07:03+07:00 la-lead cron: lần đo A, mốc 12/22 ca lúc 02:03: shop +117,3965đ vs ledger +117,3835đ (lệch 0,01%), 0 lỗi/0 fallback. Lúc 02:06 GPU/8770 trống, chờ báo cáo. Nhánh ứng viên B sẵn (la-lead-cand efa4b2b).
