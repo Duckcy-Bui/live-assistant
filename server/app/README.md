@@ -22,7 +22,8 @@ cd ~/work/live-assistant          # hoặc worktree la-frontend
 ```
 Mở `http://127.0.0.1:8770/` trong Firefox.
 - `[app]`: `host` (chỉ được là `127.0.0.1`), `port` (8770), `idle_timeout_s`, `session_ttl_s`.
-- `[voice]`: chuyển nguyên cho `VoiceConfig.from_dict`, gồm cả `end_of_turn_silence_ms` (L-17).
+- `[voice]` và `[tts]`: đọc bằng `VoiceConfig.from_toml`, gồm cả `end_of_turn_silence_ms` (L-17) và `half_duplex` (nếu `true` thì trang không hứa "bạn có thể nói chen").
+- `[app].privacy_llm`, `[app].privacy_tts`: tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1). Không ghi thì máy chủ tự suy ra từ cấu hình.
 - Voice thật cần venv có `faster-whisper` cùng thư viện CUDA (`nvidia-cublas-cu12`, `nvidia-cudnn-cu12`). Thiếu thì máy chủ báo lỗi rõ ràng và gợi ý dùng `--voice fake`.
 - Brain thật cần `server/brain/app_adapter.py:make_brain_factory(conf)` của la-brain (T4.1). Chưa có thì máy chủ báo lỗi, gợi ý dùng `--brain fake`.
 
