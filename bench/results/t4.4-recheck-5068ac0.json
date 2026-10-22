@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-10-22T20:18:28+07:00",
+  "root": "/home/duckcy/work/live-assistant/.worktrees/qa-recheck-5068ac0",
+  "source_head": "5068ac08578f05f3a1347eb73d5d01085be6f9e7",
+  "mode": "offline_and_local_fake",
+  "scope": "server/app/tests",
+  "passed": 50,
+  "failed": 0,
+  "historical_failure_reproduced": false,
+  "historical_failure_root_cause": "unresolved",
+  "api_calls": 0,
+  "acceptance": "UNASSESSED",
+  "python_executable": "/home/duckcy/work/live-assistant/.venv/bin/python",
+  "python_test_guard": "loopback_only_and_no_real_key_read",
+  "note": "Retest detached old source; no inference that historical failure cause is fixed."
+}

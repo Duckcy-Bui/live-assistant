@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-22T20:16:04+07:00",
+  "root": "/home/duckcy/work/live-assistant",
+  "source_head_before": "e524d8fa0d69bd946c15a255e6ac9fd670fb142c",
+  "source_trees_before": {
+    "tests": "05ad38ab545924d27c2695261b9d15c3fb5b2031",
+    "bench": "2b635d7ba9f530001e10afb4dc08697ad19fa640",
+    "server/app": "72333d6ac8474796ee7c7ce6b9fae49c00d7d1f7",
+    "server/brain": "56f06fd1a14d5a1ca11b09df29020d045bd3e02b",
+    "server/voice": "3a03b6f48e23f62f781fb8185457f348431a9869",
+    "config": "cb6127d06ad2ec77ac1d935f6c535e5aa3bbf72b",
+    "profiles": "19d0f390bb542c2986f41616663aec2ae3f34ac3"
+  },
+  "source_dirty_before": false,
+  "mode": "offline_and_local_fake",
+  "acceptance": "UNASSESSED",
+  "api_calls": 0,
+  "qa_root": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
+  "qa_head": "9e9a6a37fd8d98756536e47668ad5a6e95b02220",
+  "qa_dirty": false,
+  "python_executable": "/home/duckcy/work/live-assistant/.venv/bin/python",
+  "python_version": "3.12.3",
+  "python_test_guard": "loopback_only_and_no_real_key_read",
+  "checks": [
+    {
+      "name": "qa_offline",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 124
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "app_fake_websocket",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 50
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "brain_runtime_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 11
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "brain_session_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 15
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "brain_config_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 7
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "brain_app_adapter_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 2
+      },
+      "failed_cases": []
+    },
+    {
+      "name": "click_dsp_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0
+      },
+      "failed_cases": []
+    }
+  ],
+  "source_head_after": "e524d8fa0d69bd946c15a255e6ac9fd670fb142c",
+  "source_trees_changed": [],
+  "source_stable": true,
+  "g2_acceptance": {
+    "G2-01": "UNRUN",
+    "G2-02": "UNRUN",
+    "G2-03": "UNRUN",
+    "G2-04": "UNRUN",
+    "G2-05": "UNRUN"
+  },
+  "limitations": [
+    "fake_provider_not_model_quality",
+    "no_browser_or_device_proof",
+    "no_10_minute_owner_session",
+    "no_shop_usage_reconciliation",
+    "voice_port_and_page_port_are_fakes",
+    "optional_real_voice_dependencies_may_be_skipped"
+  ]
+}

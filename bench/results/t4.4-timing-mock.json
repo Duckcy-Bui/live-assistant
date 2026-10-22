@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "policy": "L-21",
+  "correction": "L-14b",
+  "acceptance": "unassessed",
+  "groups": [
+    {
+      "mode": "mock",
+      "device_id": "fixture-speaker",
+      "measurement": "measured_device_roundtrip",
+      "stats": {
+        "unit": "ms",
+        "n_total": 1,
+        "n_ok": 1,
+        "n_missing": 0,
+        "median": 300,
+        "p95": 300,
+        "max": 300
+      },
+      "n_measured": 1,
+      "n_estimated": 0,
+      "n_eligible": 1,
+      "n_within_target_measured": 1
+    },
+    {
+      "mode": "mock",
+      "device_id": "fixture-speaker",
+      "measurement": "estimated_browser_latencies",
+      "stats": {
+        "unit": "ms",
+        "n_total": 1,
+        "n_ok": 1,
+        "n_missing": 0,
+        "median": 200,
+        "p95": 200,
+        "max": 200
+      },
+      "n_measured": 0,
+      "n_estimated": 1,
+      "n_eligible": 0,
+      "n_within_target_measured": 0
+    },
+    {
+      "mode": "mock",
+      "device_id": "fixture-speaker",
+      "measurement": "unavailable",
+      "stats": {
+        "unit": "ms",
+        "n_total": 1,
+        "n_ok": 0,
+        "n_missing": 1,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "n_measured": 0,
+      "n_estimated": 0,
+      "n_eligible": 0,
+      "n_within_target_measured": 0
+    }
+  ],
+  "turns": [
+    {
+      "measurement": "measured_device_roundtrip",
+      "perceived_latency_ms": 300,
+      "latency_from_speech_end_ms": 5300,
+      "device_roundtrip_ms": 200,
+      "output_latency_ms": null,
+      "input_latency_ms": null,
+      "within_target": true,
+      "eligible_for_measured_check": true,
+      "missing_milestones": [],
+      "reasons": [],
+      "acceptance": "unassessed",
+      "row": 1,
+      "mode": "mock"
+    },
+    {
+      "measurement": "estimated_browser_latencies",
+      "perceived_latency_ms": 200,
+      "latency_from_speech_end_ms": 5200,
+      "device_roundtrip_ms": null,
+      "output_latency_ms": 80,
+      "input_latency_ms": 20,
+      "within_target": true,
+      "eligible_for_measured_check": false,
+      "missing_milestones": [],
+      "reasons": [],
+      "acceptance": "unassessed",
+      "row": 2,
+      "mode": "mock"
+    },
+    {
+      "measurement": "unavailable",
+      "perceived_latency_ms": null,
+      "latency_from_speech_end_ms": null,
+      "device_roundtrip_ms": null,
+      "output_latency_ms": 80,
+      "input_latency_ms": null,
+      "within_target": null,
+      "eligible_for_measured_check": false,
+      "missing_milestones": [],
+      "reasons": [
+        "missing_roundtrip_and_browser_latency_pair"
+      ],
+      "acceptance": "unassessed",
+      "row": 3,
+      "mode": "mock"
+    }
+  ]
+}

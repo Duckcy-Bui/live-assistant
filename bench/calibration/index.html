@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:">
+<title>Đo độ trễ thiết bị — Live Assistant</title><link rel="stylesheet" href="style.css">
+<main><h1>Đo click qua loa và micro</h1>
+<p>Đo một tiếng click ngắn bằng thiết bị hiện tại. Công cụ không đổi thiết bị hoặc mức thu. Âm thu chỉ ở RAM, không được lưu hay gửi đi.</p>
+<p>Phép đo tắt khử vọng, lọc ồn và tự chỉnh âm lượng để micro thu được click. Số đo gồm đường phát, âm truyền và đường thu; chưa phải riêng độ trễ đầu ra.</p>
+<label>Tên gợi nhớ thiết bị <input id="device" value="thiet-bi-hien-tai" maxlength="60"></label>
+<div class="buttons"><button id="measure">Đo một lần bằng thiết bị thật</button><button id="simulate">Kiểm tra tín hiệu giả — không mở micro</button></div>
+<p id="status" role="status">Chưa đo. Đưa loa về mức nghe dễ chịu trước khi tự bấm đo.</p>
+<p>Khi dùng Bluetooth có micro riêng, so sánh đúng cặp thiết bị của phiên. Phép đo tắt AEC có thể khác phiên bật AEC; cần ghi rõ điều kiện, không tự tính đạt.</p>
+<label>Kết quả JSON (không chứa âm thanh)<textarea id="result" readonly rows="18"></textarea></label>
+<p class="note">Chỉ số outputLatency/baseLatency của trình duyệt được giữ riêng là ước tính. Không có inputLatency đáng tin thì giữ null.</p>
+</main><script type="module" src="main.mjs"></script></html>
