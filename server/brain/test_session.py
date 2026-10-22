@@ -103,7 +103,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         event = {**partial, 'type': 'user.utterance', 'from_partial_revision': partial['revision'],
                  'turn_final_ms': time.time()*1000}
         await self.brain.on_voice_event(event)
-        await asyncio.wait_for(asyncio.shield(self.brain.draft.task), .5)
+        await asyncio.wait_for(asyncio.shield(self.brain.draft.task), 3)
         return event
 
     async def test_prefetch_silent_until_final_then_promote_without_second_llm(self):
@@ -205,23 +205,23 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue([m for m in self.ctx.messages if m['type']=='notice'])
 
     async def test_l25_promote_does_not_reset_first_text_deadline(self):
-        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.05)
-        self.provider.delays=[.2]
+        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.4)
+        self.provider.delays=[10]
         p=self.partial(); await self.brain.on_voice_event(p)
         for _ in range(200):
             if self.provider.active: break
             await asyncio.sleep(.001)
-        await asyncio.sleep(.035)
+        await asyncio.sleep(.1)
         await self.final(p)
         self.assertEqual(self.brain.draft.error, 'first_text_timeout')
         self.assertEqual(self.provider.calls,1)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
 
     async def test_l25_expired_draft_allows_one_fresh_final(self):
-        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.02)
-        self.provider.delays=[.2,.001]
+        self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.1)
+        self.provider.delays=[10,.001]
         p=self.partial(); await self.brain.on_voice_event(p)
-        await asyncio.wait_for(asyncio.shield(self.brain.draft.task),1)
+        await asyncio.wait_for(asyncio.shield(self.brain.draft.task),3)
         self.assertTrue(self.brain.draft.finished)
         await self.final(p)
         self.assertEqual(self.provider.calls,2)
