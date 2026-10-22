@@ -124,7 +124,7 @@ def parse_config(data, path):
             raise ConfigError('L-11: runtime chỉ dùng Claude')
     positive(session.final_audio_timeout_s, 'final_audio_timeout_s', 12)
     positive(session.max_drafts, 'max_drafts', 4)
-    positive(session.speculative_cap_vnd, 'speculative_cap_vnd', 20)
+    positive(session.speculative_cap_vnd, 'speculative_cap_vnd', 40)
     for name in ('settle_ms', 'max_drafts', 'max_history_turns', 'max_context_chars', 'max_frame_age_ms'):
         if type(getattr(session, name)) is not int:
             raise ConfigError(f'{name}: cần số nguyên')

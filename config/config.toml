@@ -1,4 +1,4 @@
-# Cấu hình vận hành L-24, thiết kế đã duyệt L-17..L-22.
+# Cấu hình vận hành L-24, thiết kế đã duyệt L-17..L-28.
 version = 1
 
 [app]
@@ -29,7 +29,7 @@ max_frame_age_ms = 2000
 speculative = true
 settle_ms = 700
 max_drafts = 4
-speculative_cap_vnd = 20
+speculative_cap_vnd = 40 # L-27: chung cho mọi revision LLM/TTS trước promote
 final_audio_timeout_s = 12 # L-25, tính từ turn_final_ms
 
 [cost]
