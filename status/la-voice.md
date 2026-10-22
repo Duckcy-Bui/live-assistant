@@ -51,3 +51,4 @@
 - 2026-10-22 20:58 bắt đầu T4.16 (L-29): hedge so le seg0 Gemini@1,8 s/Piper@3,0 s, seg≥1 @3,0/5,0 s; cắt câu đầu ≤60 ký tự. Chỉ test offline (la-qa giữ GPU/8770)
 - 2026-10-22 21:03 T4.16 xong phần code (27df27f): hedge so le L-29 + câu đầu ≤60 ký tự; 243 test voice/app/brain pass (không GPU). Chờ GPU trống để tự test thật
 - 2026-10-22 21:06 việc nhỏ chờ GPU: thêm seg_status/unplayed_segs vào SpeechResult (đếm câu bị huỷ chưa phát)
+- 2026-10-22 21:07 xong seg_status/unplayed_segs (170f789), đã nhờ la-brain chép sang assistant_done. Chờ GO GPU
