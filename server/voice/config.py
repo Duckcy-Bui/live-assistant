@@ -48,6 +48,7 @@ class TtsConfig:
     voice: str = 'coral'
     instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
     base_url: str = 'https://api.shopaikey.com'
+    local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
@@ -65,10 +66,14 @@ class TtsConfig:
 class VoiceConfig:
     half_duplex: bool = True   # mặc định GĐ2 khi dùng loa (docs/spike/voice.md mục 4); tai nghe thì đặt False
     log_text: bool = False
+    speculative_stt: bool = False  # phát user.utterance_partial; chờ duyệt R2
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
+    # L-12: gpt-4o-mini-tts → Gemini TTS → Piper cục bộ. Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
-        fallback=TtsConfig(model='tts-1', voice='alloy', instructions='')))
+        fallback=TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', instructions='',
+                           fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
+                                              instructions=''))))
 
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:
@@ -77,6 +82,7 @@ class VoiceConfig:
             known = {f.name for f in fields(c)}
             return c(**{k: v for k, v in (sub or {}).items() if k in known})
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
+                  speculative_stt=d.get('speculative_stt', False),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])

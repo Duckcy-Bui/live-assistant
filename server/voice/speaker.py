@@ -1,0 +1,344 @@
+"""Đọc từng câu: brain đẩy chữ theo dòng chảy → cắt câu → TTS → gói PCM ~100 ms xuống trang.
+
+Theo docs/contracts/voice.md mục 3.4 và websocket.md mục 4.4 (tts_start / TTS_OUT / tts_end / tts_stop / tts_state).
+- Giữ ngân sách trước MỖI request TTS (BudgetGate của brain); đối soát đúng một lần mỗi tts_request_id.
+- Tối đa max_inflight câu tổng hợp cùng lúc; gửi theo đúng thứ tự câu.
+- Engine dự phòng là một request khác, có tts_request_id riêng; chỉ chuyển khi chưa có byte đầu.
+- spoken_text chỉ gồm phần trang báo đã phát (tts_state end/stopped).
+
+Trước khi thiết kế được duyệt, API có thể đổi.
+"""
+from __future__ import annotations
+
+import asyncio
+import time
+import uuid
+from collections.abc import Awaitable, Callable
+from dataclasses import asdict, dataclass, field
+from typing import Literal, Protocol
+
+from .config import TtsConfig
+from .textnorm import SentenceSplitter, for_tts
+from .tts import FallbackTts, TtsEngine, TtsError
+
+UPPER_MS_PER_CHAR = 120 * 1.5   # trần ước tính thời lượng audio để giữ ngân sách (đo: ~66 ms/ký tự)
+STOP_ACK_TIMEOUT_S = 0.3
+ACK_GRACE_S = 2.0
+
+
+class BudgetGate(Protocol):
+    async def reserve(self, request_id: str, upper_vnd: float) -> bool: ...
+    def settle(self, request_id: str, vnd: float, status: Literal['estimated', 'final']) -> None: ...
+    def mark_unknown(self, request_id: str) -> None: ...
+
+
+class NoBudget:
+    """Dùng cho test hoặc khi brain chưa nối sổ ngân sách: luôn cho phép."""
+
+    async def reserve(self, request_id, upper_vnd):
+        return True
+
+    def settle(self, request_id, vnd, status):
+        pass
+
+    def mark_unknown(self, request_id):
+        pass
+
+
+@dataclass
+class AudioOut:
+    turn: int
+    seg: int
+    rate: int
+    pcm: bytes
+
+
+@dataclass
+class SpeechResult:
+    turn_id: int
+    completed: bool
+    spoken_text: str
+    sentences_total: int
+    sentences_played: int
+    cost_vnd: float
+    cost_unknown: int = 0
+    reason: str | None = None
+
+
+@dataclass
+class _Seg:
+    idx: int
+    text: str                    # câu brain viết (dùng cho spoken_text và tts_start.text)
+    say: str                     # câu đã chuẩn hoá để đọc
+    queue: asyncio.Queue = field(default_factory=asyncio.Queue)
+    task: asyncio.Task | None = None
+    samples: int = 0
+    error: str | None = None
+    client: str | None = None    # 'start' | 'end' | 'stopped'
+    played_ms: int | None = None
+
+
+Emit = Callable[[dict], Awaitable[None]]
+
+
+class SpeechStream:
+    def __init__(self, turn_id: int, engine: TtsEngine, cfg: TtsConfig, *,
+                 send_audio: Callable[[AudioOut], Awaitable[None]], send_control: Emit, emit: Emit,
+                 budget: BudgetGate | None = None, on_first_audio: Callable[[], None] | None = None):
+        self.turn_id = turn_id
+        self.cfg = cfg
+        self.engines = _flatten(engine)
+        self.rate = self.engines[0].sample_rate
+        self.send_audio, self.send_control, self.emit = send_audio, send_control, emit
+        self.budget = budget or NoBudget()
+        self.on_first_audio = on_first_audio
+        self.splitter = SentenceSplitter(cfg.first_clause_min_chars)
+        self.segs: list[_Seg] = []
+        self.cursor = 0
+        self.ended = False
+        self.cancelled: str | None = None
+        self.any_audio = False
+        self.cost_vnd = 0.0
+        self.cost_unknown = 0
+        self._new = asyncio.Event()
+        self._acked = asyncio.Event()
+        self._stop_ack = asyncio.Event()
+        self._result: asyncio.Future[SpeechResult] = asyncio.get_running_loop().create_future()
+        self._pump = asyncio.create_task(self._run())
+
+    # ---------- phía brain ----------
+
+    def feed(self, text_delta: str) -> None:
+        if self.ended or self.cancelled:
+            return
+        for s in self.splitter.feed(text_delta):
+            self._add(s)
+
+    def end(self) -> None:
+        if self.ended or self.cancelled:
+            return
+        for s in self.splitter.flush():
+            self._add(s)
+        self.ended = True
+        self._new.set()
+
+    async def cancel(self, reason: str) -> None:
+        """reason: 'barge_in' | 'user_stop' | 'superseded' | 'error'. Dừng ngay, chờ trang xác nhận tối đa 0,3 s."""
+        if self.cancelled or self._result.done():
+            return
+        self.cancelled = reason
+        tasks = [self._pump] + [s.task for s in self.segs if s.task]
+        for t in tasks:
+            t.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        await self.send_control({'type': 'tts_stop', 'turn': self.turn_id, 'reason': reason, 't_ms': _now_ms()})
+        if self.any_audio:
+            try:
+                await asyncio.wait_for(self._stop_ack.wait(), STOP_ACK_TIMEOUT_S)
+            except asyncio.TimeoutError:
+                pass
+        await self._finish(completed=False)
+
+    async def done(self) -> SpeechResult:
+        return await asyncio.shield(self._result)
+
+    # ---------- phía trang ----------
+
+    def on_client(self, msg: dict) -> None:
+        """tts_state {turn, seg, state: start|end|stopped, played_ms}."""
+        if msg.get('type') != 'tts_state' or msg.get('turn') != self.turn_id:
+            return
+        k = msg.get('seg')
+        if not isinstance(k, int) or not 0 <= k < len(self.segs):
+            return
+        seg = self.segs[k]
+        st = msg.get('state')
+        if st == 'start':
+            seg.client = seg.client or 'start'
+        elif st == 'end':
+            seg.client, seg.played_ms = 'end', msg.get('played_ms')
+            asyncio.get_running_loop().create_task(self.emit(
+                {'type': 'assistant.speech_progress', 'turn_id': self.turn_id, 'sentence': k, 'text': seg.text}))
+            self._acked.set()
+        elif st == 'stopped':
+            seg.client, seg.played_ms = 'stopped', msg.get('played_ms')
+            self._stop_ack.set()
+
+    # ---------- bên trong ----------
+
+    def _add(self, sentence: str) -> None:
+        say = for_tts(sentence)
+        if not say:
+            return
+        seg = _Seg(len(self.segs), sentence, say)
+        self.segs.append(seg)
+        if seg.idx < self.cursor + self.cfg.max_inflight:
+            self._start(seg)
+        self._new.set()
+
+    def _start(self, seg: _Seg) -> None:
+        if seg.task is None:
+            seg.task = asyncio.create_task(self._synth(seg))
+
+    async def _run(self) -> None:
+        while True:
+            while self.cursor >= len(self.segs):
+                if self.ended:
+                    await self._wait_acks()
+                    await self._finish(completed=True)
+                    return
+                await self._new.wait()
+                self._new.clear()
+            for j in range(self.cursor, min(len(self.segs), self.cursor + self.cfg.max_inflight)):
+                self._start(self.segs[j])
+            await self._send(self.segs[self.cursor])
+            self.cursor += 1
+
+    async def _send(self, seg: _Seg) -> None:
+        step = self.rate // 10 * 2   # ~100 ms
+        buf = b''
+        started = False
+        while (chunk := await seg.queue.get()) is not None:
+            if not started:
+                started = True
+                await self.send_control({'type': 'tts_start', 'turn': self.turn_id, 'seg': seg.idx, 'rate': self.rate,
+                                         'format': 's16le', 'text': seg.text})
+                if not self.any_audio:
+                    self.any_audio = True
+                    if self.on_first_audio:
+                        self.on_first_audio()
+            buf += chunk
+            while len(buf) >= step:
+                await self.send_audio(AudioOut(self.turn_id, seg.idx, self.rate, buf[:step]))
+                seg.samples += step // 2
+                buf = buf[step:]
+        if buf:
+            await self.send_audio(AudioOut(self.turn_id, seg.idx, self.rate, buf))
+            seg.samples += len(buf) // 2
+        if started:
+            await self.send_control({'type': 'tts_end', 'turn': self.turn_id, 'seg': seg.idx, 'samples': seg.samples})
+
+    async def _synth(self, seg: _Seg) -> None:
+        try:
+            for attempt, eng in enumerate(self.engines):
+                got_audio = await self._attempt(seg, eng, attempt)
+                if got_audio or seg.error in ('budget', 'after_first_byte'):
+                    return
+            await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'tts_failed', 'turn_id': self.turn_id,
+                             'seg': seg.idx, 'message': seg.error or 'TTS lỗi'})
+        finally:
+            seg.queue.put_nowait(None)
+
+    async def _attempt(self, seg: _Seg, eng: TtsEngine, attempt: int) -> bool:
+        """Một request TTS. Trả True nếu đã có audio (thành công, hoặc lỗi sau byte đầu)."""
+        req = uuid.uuid4().hex
+        upper = eng.cost_vnd(seg.say, int(len(seg.say) * UPPER_MS_PER_CHAR))
+        if not await self.budget.reserve(req, upper):
+            seg.error = 'budget'
+            await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'budget', 'turn_id': self.turn_id,
+                             'seg': seg.idx, 'message': 'Hết ngân sách cho TTS, bỏ câu này'})
+            return False
+        meta: dict = {}
+        nbytes = 0
+        base = {'type': 'voice.cost', 'turn_id': self.turn_id, 'tts_request_id': req, 'seg': seg.idx,
+                'attempt': attempt, 'engine': eng.name, 'chars': len(seg.say)}
+        it = eng.synth(seg.say, meta).__aiter__()
+        try:
+            try:
+                first = await asyncio.wait_for(anext(it), self.cfg.timeout_s)
+            except StopAsyncIteration:
+                first = None
+            except asyncio.TimeoutError:
+                raise TtsError(f'quá {self.cfg.timeout_s}s chưa có byte đầu') from None
+            if first is not None:
+                nbytes += len(first)
+                seg.queue.put_nowait(first)
+                async for chunk in it:
+                    nbytes += len(chunk)
+                    seg.queue.put_nowait(chunk)
+        except asyncio.CancelledError:
+            self._unknown(req, base, meta, nbytes)
+            raise
+        except TtsError as e:
+            await it.aclose()
+            self._unknown(req, base, meta, nbytes)
+            if nbytes:
+                seg.error = 'after_first_byte'
+                await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'tts_failed', 'turn_id': self.turn_id,
+                                 'seg': seg.idx, 'message': 'TTS lỗi giữa câu'})
+                return True
+            seg.error = str(e)[:200]
+            if attempt + 1 < len(self.engines) and e.retryable:
+                await self.emit({'type': 'voice.notice', 'code': 'provider_fallback', 'turn_id': self.turn_id,
+                                 'seg': seg.idx})
+            return False
+        audio_ms = nbytes // 2 * 1000 // eng.sample_rate
+        vnd = eng.cost_vnd(seg.say, audio_ms, meta.get('usage'))
+        status = 'final' if meta.get('usage') or meta.get('cost_final') else 'estimated'
+        self.budget.settle(req, vnd, status)
+        self.cost_vnd += vnd
+        await self.emit({**base, 'model': meta.get('model'), 'vnd': round(vnd, 3), 'cost_status': status,
+                         'audio_ms': audio_ms})
+        return nbytes > 0
+
+    def _unknown(self, req: str, base: dict, meta: dict, nbytes: int) -> None:
+        self.budget.mark_unknown(req)
+        self.cost_unknown += 1
+        ev = {**base, 'model': meta.get('model'), 'vnd': None, 'cost_status': 'unknown',
+              'audio_ms': nbytes // 2 * 1000 // self.rate}
+        try:
+            asyncio.get_running_loop().create_task(self.emit(ev))
+        except RuntimeError:
+            pass
+
+    async def _wait_acks(self) -> None:
+        """Chờ trang báo phát hết câu cuối; không có ack thì chờ thêm thời lượng audio còn lại + 2 s rồi thôi."""
+        sent = [s for s in self.segs if s.samples]
+        if not sent:
+            return
+        deadline = time.monotonic() + sum(s.samples for s in sent) / self.rate + ACK_GRACE_S
+        while not all(s.client in ('end', 'stopped') for s in sent):
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return
+            self._acked.clear()
+            try:
+                await asyncio.wait_for(self._acked.wait(), left)
+            except asyncio.TimeoutError:
+                return
+
+    def _spoken(self) -> tuple[str, int]:
+        parts, played = [], 0
+        for s in self.segs:
+            if s.client == 'end':
+                parts.append(s.text)
+                played += 1
+            elif s.client == 'stopped' and s.samples and s.played_ms:
+                words = s.text.split()
+                n = int(len(words) * min(1.0, s.played_ms / (s.samples * 1000 / self.rate)))
+                if n:
+                    parts.append(' '.join(words[:n]) + '…')
+                break
+            elif s.client in ('start', 'stopped'):
+                break
+        return ' '.join(parts), played
+
+    async def _finish(self, completed: bool) -> None:
+        if self._result.done():
+            return
+        spoken, played = self._spoken()
+        res = SpeechResult(self.turn_id, completed and not self.cancelled, spoken, len(self.segs), played,
+                           round(self.cost_vnd, 3), self.cost_unknown, self.cancelled)
+        self._result.set_result(res)
+        await self.emit({'type': 'assistant.speech_done', **asdict(res)})
+
+
+def _flatten(engine: TtsEngine) -> list[TtsEngine]:
+    """FallbackTts(a, FallbackTts(b, c)) -> [a, b, c]: chuỗi dự phòng L-12, mỗi tầng một request riêng."""
+    if isinstance(engine, FallbackTts):
+        return _flatten(engine.primary) + _flatten(engine.fallback)
+    return [engine]
+
+
+def _now_ms() -> float:
+    return time.time() * 1000

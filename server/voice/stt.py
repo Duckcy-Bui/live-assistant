@@ -33,7 +33,7 @@ HALLUCINATION_PHRASES = (
     'subtitles by', 'thanks for watching', 'amara.org', 'la la school', 'lalaschool',
     'để không bỏ lỡ những video',
 )
-MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ": Whisper lặp từ khi gặp nhiễu
+MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ" hoặc "sản phẩm" ×4: Whisper lặp khi gặp nhiễu
 
 
 @dataclass
@@ -63,7 +63,8 @@ def _norm(s: str) -> str:
     return ' '.join(''.join(ch if ch.isalnum() else ' ' for ch in s).split())
 
 
-def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig) -> tuple[str, float, float, float, Reject | None]:
+def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig,
+          prompt: str | None = None) -> tuple[str, float, float, float, Reject | None]:
     """Gộp segment, tính chỉ số và quyết định có loại kết quả không. Trả (text, avg_logprob, no_speech, cr, lý do)."""
     text = ' '.join(s.text.strip() for s in segs).strip()
     if not segs:
@@ -81,7 +82,7 @@ def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig) -> tuple[str, floa
         return text, avg_lp, no_sp, cr, 'no_speech'
     norm = _norm(text)
     if (cr > cfg.compression_ratio_max or any(p in norm for p in map(_norm, HALLUCINATION_PHRASES))
-            or _max_run(norm.split()) >= MAX_SAME_WORD_RUN):
+            or _max_run(norm.split()) >= MAX_SAME_WORD_RUN or _echoes_prompt(norm.split(), prompt)):
         return text, avg_lp, no_sp, cr, 'hallucination'
     # large-v3-turbo gần như luôn cho no_speech_prob = 0, nên cần thêm luật chỉ dựa vào avg_logprob.
     if avg_lp < cfg.avg_logprob_min:
@@ -90,13 +91,27 @@ def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig) -> tuple[str, floa
 
 
 def _max_run(words: list[str]) -> int:
-    best = run = 0
-    prev = None
-    for w in words:
-        run = run + 1 if w == prev else 1
-        prev = w
-        best = max(best, run)
+    """Số lần lặp liền nhau lớn nhất của một cụm 1–3 từ ("từ từ từ từ", "sản phẩm sản phẩm ...")."""
+    best = 1 if words else 0
+    for n in (1, 2, 3):
+        for start in range(len(words) - n + 1):
+            k = 1
+            while words[start + k * n:start + (k + 1) * n] == words[start:start + n]:
+                k += 1
+            best = max(best, k)
     return best
+
+
+PROMPT_ECHO_WORDS = 5
+
+
+def _echoes_prompt(words: list[str], prompt: str | None) -> bool:
+    """Whisper chép lại ≥5 từ liền nhau của initial_prompt (đã gặp khi prompt là một câu tiếng Việt)."""
+    if not prompt:
+        return False
+    p = _norm(prompt).split()
+    grams = {tuple(p[i:i + PROMPT_ECHO_WORDS]) for i in range(len(p) - PROMPT_ECHO_WORDS + 1)}
+    return any(tuple(words[i:i + PROMPT_ECHO_WORDS]) in grams for i in range(len(words) - PROMPT_ECHO_WORDS + 1))
 
 
 _cuda_loaded = False
@@ -159,7 +174,7 @@ class Stt:
                                         initial_prompt=prompt or None, condition_on_previous_text=False,
                                         temperature=self.cfg.temperatures)
         stats = [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
-        text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg)
+        text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg, prompt)
         return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),
                          round(cr, 3), rej)
 
