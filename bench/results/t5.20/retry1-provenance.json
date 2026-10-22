@@ -1,0 +1,28 @@
+{
+  "source": "/home/duckcy/work/live-assistant/bench/results/s520-r1/report.json",
+  "uncompressed_sha256": "5027778edb0a10ea509e807b8ce151bcbe239e708db664cf255b41a429fc042e",
+  "gzip_sha256": "5d06a05cd49af23c185220ba83f4502d188075ebf4480724bb7881975ea73d4d",
+  "uncompressed_bytes": 11376730,
+  "gzip_bytes": 661258,
+  "server_revision": "21ce514",
+  "harness_revision": "6412645bd2f975acb2ef39c8472d99c98d20513b",
+  "harness_code_revision": "365d9ee",
+  "startup_main_head": "6412645bd2f975acb2ef39c8472d99c98d20513b",
+  "post_cleanup_verified_at": [
+    "2026-10-23T00:20:01+07:00",
+    "2026-10-23T00:20:12+07:00"
+  ],
+  "post_cleanup_gpu_processes": [],
+  "post_cleanup_port8770_listening": false,
+  "unchanged_report_gpu_after": [
+    {
+      "pid": 930422,
+      "mib": 1512
+    }
+  ],
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "qualification": "FAILED_BEFORE_60_MINUTES",
+  "retries_used": 1,
+  "further_retry_authorized": false
+}
