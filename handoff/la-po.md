@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:38:06 +0700.
+Cập nhật: 2026-10-23 00:48:02 +0700.
+
+## Đang làm T5.32 — hướng dẫn và thẻ dùng hằng ngày
+
+- Nguồn main **5812a5f1c00316d78a912b6834e1eb412f17ee88** đang giữ ổn định khi soak, chỉ đọc repo. Rà docs/spec/user-guide.md và thêm docs/spec/daily-use-card.md (1 trang), đủ mở/nói/gửi ngay/nghĩ kỹ/tạm dừng/dừng phiên/tiền/cài đặt/lỗi.
+- Sửa trạng thái VieNeu đã gộp, cài đặt giọng/lệnh nói/giữ thức, chính sách observe/memory đã duyệt nhưng chỉ mở sẵn sau buổi G2. L-36 HOLD chưa gỡ; launcher --fake không chuyển máy chủ thật đã chạy thành fake, không khuyên chạy demo trên cổng soak. Phần hằng ngày thực hiện khi lead cho phép dùng thật.
+- Bước tiếp: chốt 2 docs, kiểm nguồn/link/bảng/thẻ gọn, commit riêng rồi báo lead. Không browser/server/8770/GPU/model/API, không đọc key; giữ v4 23e4712 ngoài main. T5.29 333c857 đã được lead cherry-pick thành1ba0477, không pick lại.
 
 ## T5.29 xong — HASH MỚI THAY BẢN CŨ, CHỜ REVIEW
 

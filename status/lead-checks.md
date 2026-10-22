@@ -60,3 +60,4 @@
 2026-10-23T00:26:42+07:00 la-lead cron: la-voice T4.43 (nguyên nhân: uvicorn phát lại SIGTERM, atexit bị bỏ qua). la-qa T4.44. la-frontend → T4.45, la-po → T5.29. la-brain T4.42. HOLD API.
 2026-10-23T00:36:26+07:00 la-lead cron: 6 agent working. la-voice đo T4.43 trên GPU. Gộp frontend 9e68bdf; 8dd394d (cờ observe/memory) chờ sau G2 (T5.30). Chủ dự án chưa tạo key riêng. HOLD API.
 2026-10-23T00:46:40+07:00 la-lead cron: soak lần 3 chạy (server 1029113, worker 1029247). Giao T4.46 brain, T5.31 frontend, T5.32 po; la-voice nghỉ. Chủ dự án chưa tạo key riêng. HOLD API.
+2026-10-23T00:56:21+07:00 la-lead cron: soak 3 đúng tiến độ (mốc 10p PASS). Chủ dự án tạo key riêng live-assistant.key (600/51 byte, khác key cũ, GET usage 200/0). Đổi config sau soak (T4.47). la-voice nghỉ; brain T4.46, frontend T5.31, po T5.32. HOLD API.

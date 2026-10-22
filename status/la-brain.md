@@ -72,3 +72,5 @@
 2026-10-23T00:36:15+07:00 — Bắt đầu patch riêng comment config memory/observe theo L-38/L-39/L-41; giữ false, không đổi runtime.
 
 2026-10-23T00:36:41+07:00 — Xong patch comment riêng d3248d67872b057bf7bb75fb1dc0c73d042955d7: chỉ2comment config/config.toml, L-38/L-39 đã duyệt, bật sau G2 theo L-41; memory/observe vẫn false. Parse TOML trước/sau bằng nhau PASS. Cherry-pick riêng, không merge HEAD có T4.41/42 đang giữ.
+
+2026-10-23T00:47:13+07:00 — Bắt đầu T4.46: audit tiền đầu cuối provider/TTS giả → ledger/cost → bảng web/CSV; CUDA_VISIBLE_DEVICES=, không API/GPU/model/8770. Không sửa main trong soak.

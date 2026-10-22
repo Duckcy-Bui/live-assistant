@@ -69,3 +69,5 @@
 - 2026-10-23 00:35:12 +0700 — Tiếp tục T5.29 theo review mới: L-38/L-39 đã duyệt, L-40 chọn (b), bỏ khỏi mục chờ; thêm key riêng; sửa nghi vấn tiền shared key theo ảnh usage la-lead báo. Bổ sung ui-copy Cài đặt theo L-41, mặc định tắt/mở sẵn sau buổi G2. Sẽ gửi hash thay 1d1e3f0 chưa gộp; vẫn HOLD API.
 
 - 2026-10-23 00:37:31 +0700 — Xong T5.29 bản sửa sau duyệt, hash MỚI 333c857 THAY 1d1e3f0 (amend bản chưa gộp): đúng 2 docs PROJECT-RULES.md + ui-copy. L-38/L-39 đã duyệt, L-40 chọn (b), bỏ 3 việc khỏi mục chờ; còn log/key riêng/giờ G2/reboot. Tiền key chung chưa tách LA; nghi chương trình khác, nghi phí huỷ Sonnet chưa xác nhận; HOLD vẫn giữ. Câu L-41 khớp frontend 9e68bdf; khi sẵn sàng không suy đã bật. 53 mã/E-R-Q-S nguyên, UTF-8/bảng/link/phạm vi/diff đạt, v4 nguyên/chưa main; không API/GPU/server/key, 0đ.
+
+- 2026-10-23 00:48:02 +0700 — Bắt đầu T5.32, rà user-guide theo main 5812a5f, thêm docs/spec/daily-use-card.md khoảng 1 trang. Chỉ 2 docs, không API/server/GPU/model/thiết bị/key, giữ soak T5.20. Phát hiện hướng dẫn cũ còn VieNeu đang tích hợp, lệnh nói chỉ bật sau G2 và chưa có Cài đặt; sẽ sửa theo code đã gộp/L-38..L-41.

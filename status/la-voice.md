@@ -99,3 +99,4 @@
 - 2026-10-23 00:30 T4.43: đo trên GPU (GO la-lead 00:24, ~2 phút): SIGTERM/SIGKILL/khởi động lại nhanh với worker thật
 - 2026-10-23 00:38 T4.43 xong (45512d3): nguyên nhân uvicorn phát lại SIGTERM, atexit không chạy; GPU: SIGTERM 0,48 s, SIGKILL 0,23 s, khởi động lại nhanh tối đa 1 worker; GPU đã trả. Đã báo la-lead, la-qa
 - 2026-10-23 00:42 nhận lệnh la-lead 00:41: soak T5.20 lần 3 giữ GPU ~65 phút. Không dùng GPU/8770, không nạp model; test offline với CUDA_VISIBLE_DEVICES= -m 'not gpu'. Đang chờ việc
+- 2026-10-23 00:52 L-42: báo la-lead bằng chứng L-31 (huỷ Gemini 1.911/3.822đ) cũng là delta của cả key, có thể lẫn AB Slides; shop_usage thêm cảnh báo (77e47cb). HOLD API giữ
