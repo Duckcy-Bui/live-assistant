@@ -115,7 +115,7 @@ try {
   const xongTruocNoi = (await soDo()).dem.xong;
   await chay('window.__laDieuKhien.noiGia(1500)');
   ghi(`T5.26: tên micro "${await chu('tb-mic')}", vạch mức chạy khi có tiếng`,
-    (await chu('tb-mic')) === 'nguồn giả' && await choDen('window.__laSoDo().kiemThietBi.vachPhanTram > 0', 2));
+    (await chu('tb-mic')) === 'nguồn thử' && await choDen('window.__laSoDo().kiemThietBi.vachPhanTram > 0', 2));
   await ngu(1000);
   const klMic = (await soDo()).kiemThietBi;
   ghi(`T5.26: đánh giá micro khi có tiếng ${JSON.stringify(klMic)} → "${await chu('tb-mic-chu')}"`,
@@ -131,7 +131,7 @@ try {
   ghi(`T5.26: micro gửi tiếp sau âm thử (${guiTruocAm} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > guiTruocAm + 20);
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
-    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đang bật trong cấu hình.'"));
+    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã bật trong cấu hình.'"));
   await chay(`(() => { document.getElementById('cd-giong').value = 'giong_nam_gia'; document.getElementById('cd-lenh-noi').checked = true;
     document.querySelector('input[name=cd-giu-thuc][value="idle+suspend"]').checked = true; document.getElementById('cd-luu').click(); return true; })()`);
   ghi(`T5.24: lưu "${await chu('cd-thong-bao')}"`, await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.'", 5));
@@ -327,7 +327,7 @@ try {
   ghi(`Dừng phiên: không gửi thêm âm thanh/khung (${sauDung.dem.audioGui}→${sau2s.dem.audioGui}, ${sauDung.dem.khungGui}→${sau2s.dem.khungGui})`,
     sau2s.dem.audioGui === sauDung.dem.audioGui && sau2s.dem.khungGui === sauDung.dem.khungGui);
   ghi('Dừng phiên: ô chữ bị khoá', await chay("document.getElementById('o-chu').disabled"));
-  ghi(`ui-copy: "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.');
+  ghi(`ui-copy: "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã dừng phiên. Bấm Bắt đầu để mở lại.');
 
   // 5) Bắt đầu lại bằng nút
   await chay("document.getElementById('btn-bat-dau').click(); true");

@@ -15,7 +15,9 @@ export function thayDoi(dangDung, chon) {
 // Dòng báo sau khi lưu: phần đã lưu nhưng chưa có tác dụng ở phiên này (hook voice/brain chưa có).
 export function chuApDung(applied, khoaVuaDoi) {
   const cho = khoaVuaDoi.filter((k) => applied?.[k] === 'pending' || applied?.[k] === 'error').map((k) => TEN_KHOA[k] ?? k);
-  return cho.length ? `Đã lưu. Chưa áp dụng được ngay cho ${cho.join(', ')}; phần này sẽ có tác dụng khi hệ thống hỗ trợ.` : 'Đã lưu cài đặt.';
+  if (!cho.length) return 'Đã lưu cài đặt.';
+  const phan = cho.join(', ');
+  return `Đã lưu cài đặt. ${phan[0].toUpperCase()}${phan.slice(1)} chưa có hiệu lực ở phiên này.`;
 }
 
 export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
@@ -40,10 +42,10 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     const ten = (st.voices ?? []).find((g) => g.id === v.tts_voice)?.name;
     $('cd-giong-chu').textContent = ten ? `Giọng đang chọn: ${ten}` : '';
     for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
-    $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy không có công cụ giữ máy thức; lựa chọn chỉ được lưu lại.';
+    $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực.';
     $('cd-lenh-noi').checked = !!v.voice_commands;
-    $('cd-quan-sat').textContent = cong.quanSat ? 'Đang bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
-    $('cd-ghi-nho').textContent = cong.ghiNho ? 'Đang bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
+    $('cd-quan-sat').textContent = cong.quanSat ? 'Đã bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
+    $('cd-ghi-nho').textContent = cong.ghiNho ? 'Đã bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
     $('cd-mac-dinh').disabled = !st.overridden?.length;
     if (st.load_error) bao('Không đọc được cài đặt đã lưu; đang dùng mặc định.');
   }
@@ -81,10 +83,11 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
       if (m.settings) st = m.settings;
       ve();
       if (m.ok) bao(chuApDung(m.settings?.applied, khoa));
-      else if (m.code === 'conflict') bao('Cài đặt vừa đổi ở nơi khác. Đã tải lại giá trị mới; kiểm rồi lưu lại.');
+      else if (m.code === 'conflict') bao('Cài đặt đã thay đổi ở nơi khác. Đã tải giá trị mới; kiểm tra rồi lưu lại.');
       else if (m.code === 'io_error') bao('Chưa lưu được cài đặt.');
-      else bao(`Chưa lưu: ${m.message ?? m.code}`);
-      nhatKy(`Cài đặt: ${m.ok ? 'đã lưu' : `lỗi ${m.code}`} (${khoa.join(', ')}).`);
+      // invalid/unsupported: máy chủ trả câu dễ hiểu (ui-copy 16); thiếu thì câu chung, không hiện mã
+      else bao(m.message ? `Chưa lưu: ${m.message.replace(/\.$/, '')}.` : 'Chưa lưu được cài đặt. Kiểm tra lựa chọn rồi thử lại.');
+      nhatKy(`Cài đặt: ${m.ok ? 'đã lưu' : 'chưa lưu được'} (${khoa.map((k) => TEN_KHOA[k] ?? k).join(', ')}).`);
       return true;
     },
     soDo: () => (st ? { revision: st.revision, values: st.values, overridden: st.overridden, applied: st.applied } : null),

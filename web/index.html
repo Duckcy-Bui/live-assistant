@@ -19,7 +19,7 @@
       <li>Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”.</li>
       <li>Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung.</li>
       <li>Trợ lý chỉ thấy hình được gửi từ cửa sổ hoặc màn hình bạn chia sẻ, không thấy mọi thứ trên máy.</li>
-      <li id="rieng-tu">Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới <b id="noi-xu-ly">…</b>. Chữ câu trả lời được gửi tới <b id="noi-doc">…</b>. Mặc định không lưu hình màn hình trên máy.</li>
+      <li id="rieng-tu">Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới <b id="noi-xu-ly">…</b>. Khi dùng giọng VieNeu trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới <b id="noi-doc">…</b>. Mặc định không lưu hình màn hình trên máy.</li>
       <li>Nên chọn một cửa sổ và đóng nội dung riêng tư trước khi chia sẻ.</li>
       <li>Tạm dừng ngăn gửi dữ liệu mới. Dữ liệu đã gửi trước đó không thể thu hồi.</li>
     </ul>
@@ -40,7 +40,7 @@
   <section class="khoi" id="vung-dieu-khien">
     <div class="nut">
       <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
-      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút hoặc phím tắt.">Dừng phiên</button>
+      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bấm Bắt đầu để mở lại.">Dừng phiên</button>
       <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng.">Hủy câu trả lời</button>
       <span class="ngan"></span>
       <button id="btn-chia-se" title="Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.">Chia sẻ cửa sổ</button>
@@ -89,12 +89,12 @@
     <p id="bt-gio" class="ghi-chu">Mức dùng mỗi giờ: chưa đủ số liệu</p>
     <div class="bang-cuon">
       <table id="bt-bang">
-        <thead><tr><th>Lượt</th><th>Model thực tế</th><th>Token vào / ra</th><th>LLM (đ)</th><th>TTS theo giọng (đ)</th>
+        <thead><tr><th>Lượt</th><th>Model thực tế</th><th>Token vào / ra</th><th>Tiền trả lời (đ)</th><th>Tiền đọc theo giọng (đ)</th>
           <th>Trong đó đã hủy (đ)</th><th>Tổng credit ($)</th><th>Tổng (đ)</th><th>Trạng thái chi phí</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong LLM/TTS, không cộng thêm. $ là credit của shop (1 credit = hệ số do máy chủ báo).</p>
+    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong tiền trả lời và tiền đọc, không cộng thêm. $ là credit của shop. Hệ số quy đổi do máy chủ cung cấp.</p>
     <div class="nut"><button id="bt-csv" type="button" title="Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.">Tải CSV</button>
       <span id="bt-thong-bao" class="ghi-chu" role="status"></span></div>
   </section>
@@ -149,19 +149,20 @@
 
   <details id="cai-dat" class="khoi" hidden>
     <summary>Cài đặt</summary>
-    <p class="ghi-chu">Lưu trong máy (data/settings.json). Cấu hình gốc vẫn là mặc định; “Về mặc định” bỏ các thay đổi ở đây.</p>
+    <p class="ghi-chu">Cài đặt được lưu trong máy. “Về mặc định” bỏ các thay đổi tại đây và dùng lại cấu hình ban đầu.</p>
     <dl class="so-do">
       <dt id="cd-giong-nhan"><label for="cd-giong">Giọng VieNeu trong máy</label></dt>
       <dd id="cd-giong-o"><select id="cd-giong"></select> <span id="cd-giong-chu" class="ghi-chu"></span></dd>
       <dt>Giữ máy thức khi phiên bật</dt>
       <dd>
-        <label><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn tự khóa</label><br>
-        <label><input type="radio" name="cd-giu-thuc" value="idle+suspend"> Chặn cả tự ngủ và tự khóa</label><br>
+        <label><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa</label><br>
+        <label><input type="radio" name="cd-giu-thuc" value="idle+suspend"> Chặn tự ngủ và tự khóa do không dùng</label><br>
         <label><input type="radio" name="cd-giu-thuc" value="off"> Không giữ máy thức</label>
         <span id="cd-giu-thuc-chu" class="ghi-chu"></span>
       </dd>
       <dt>Lệnh nói</dt>
-      <dd><label><input type="checkbox" id="cd-lenh-noi"> Bật lệnh nói (vd “dừng phiên”, “đổi hồ sơ”)</label></dd>
+      <dd><label><input type="checkbox" id="cd-lenh-noi"> Bật lệnh nói (ví dụ “dừng phiên”, “đổi hồ sơ”)</label>
+        <span class="ghi-chu">Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý.</span></dd>
       <dt>Tự quan sát</dt><dd id="cd-quan-sat">–</dd>
       <dt>Ghi nhớ qua các buổi</dt><dd id="cd-ghi-nho">–</dd>
     </dl>
@@ -177,12 +178,12 @@
         <div class="nut"><button id="btn-gui-ngay" disabled>Gửi khung ngay</button></div>
         <dl class="so-do">
           <dt>Nguồn</dt><dd id="mh-nguon">–</dd>
-          <dt>Con trỏ (cài đặt track)</dt><dd id="mh-con-tro">–</dd>
+          <dt>Con trỏ do trình duyệt báo</dt><dd id="mh-con-tro">–</dd>
           <dt>Lần lấy mẫu</dt><dd id="mh-mau">0</dd>
           <dt>Khung đã gửi</dt><dd id="mh-gui">0</dd>
           <dt>Khung / phút (60 s gần nhất)</dt><dd id="mh-phut">0</dd>
-          <dt>JPEG gần nhất</dt><dd id="mh-jpeg">–</dd>
-          <dt>JPEG trung bình / lớn nhất</dt><dd id="mh-jpeg-tb">–</dd>
+          <dt>Ảnh gửi gần nhất</dt><dd id="mh-jpeg">–</dd>
+          <dt>Dung lượng ảnh trung bình / lớn nhất</dt><dd id="mh-jpeg-tb">–</dd>
           <dt>Mức đổi gần nhất</dt><dd id="mh-doi">–</dd>
         </dl>
         <figure>
@@ -195,8 +196,8 @@
         <div class="nut"><button id="btn-ghi-thu" disabled>Ghi thử 5 giây (WAV 16 kHz)</button></div>
         <meter id="muc-am" min="-60" max="0" low="-45" high="-10" value="-60"></meter>
         <dl class="so-do">
-          <dt>Tần số AudioContext</dt><dd id="mc-tan-so">–</dd>
-          <dt>Lọc micro (track)</dt><dd id="mc-loc">–</dd>
+          <dt>Tần số âm thanh</dt><dd id="mc-tan-so">–</dd>
+          <dt>Xử lý tiếng micro</dt><dd id="mc-loc">–</dd>
           <dt>Gói 20 ms / giây</dt><dd id="mc-goi">0</dd>
           <dt>Mức âm</dt><dd id="mc-db">–</dd>
           <dt>Tổng âm thanh đã nhận</dt><dd id="mc-tong">0 s</dd>

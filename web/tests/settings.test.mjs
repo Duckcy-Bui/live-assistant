@@ -11,5 +11,5 @@ test('thayDoi chỉ gửi khoá khác giá trị máy chủ; null = về mặc �
 test('chuApDung báo phần đã lưu nhưng chưa có tác dụng', () => {
   assert.equal(chuApDung({ tts_voice: 'now' }, ['tts_voice']), 'Đã lưu cài đặt.');
   assert.equal(chuApDung({ voice_commands: 'pending' }, ['voice_commands', 'inhibit']),
-    'Đã lưu. Chưa áp dụng được ngay cho lệnh nói; phần này sẽ có tác dụng khi hệ thống hỗ trợ.');
+    'Đã lưu cài đặt. Lệnh nói chưa có hiệu lực ở phiên này.');
 });

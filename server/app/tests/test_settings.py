@@ -176,3 +176,24 @@ def test_brain_that_apply_settings(tmp_path):
                 assert app.state.hub.brain_factory.config.session_policy.voice_commands is False   # không sửa policy chung
     with run_server(speed=5.0, brain_factory=brain_that(tmp_path), settings_path=tmp_path / "s.json") as (port, app):
         run(t(port, app))
+
+
+def test_cau_chu_loi_de_hieu(tmp_path):
+    """T5.25 / ui-copy 16: lỗi cài đặt và gói sai không lộ khoá hay giao thức."""
+    async def t(port):
+        async with page(port) as p:
+            await p.hello()
+            await p.send({"type": "settings_set", "request_id": "e1", "expected_revision": 0, "changes": {"api_key": "x"}})
+            r = await kq(p, "e1")
+            assert r["message"] == "Lựa chọn cài đặt chưa hợp lệ. Chọn lại rồi lưu."
+            await p.send({"type": "settings_set", "request_id": "e2", "expected_revision": 0, "changes": {"tts_voice": "khong_co"}})
+            assert (await kq(p, "e2"))["message"] == "Giọng này không có trong danh sách. Chọn lại giọng."
+            await p.send({"type": "controls", "vision": "lung_tung"})
+            n = await p.until_type("notice", code="bad_packet")
+            assert n["message"] == "Dữ liệu gửi chưa hợp lệ. Thử lại thao tác vừa rồi."
+        async with page(port) as p:     # notice cùng mã giới hạn 1 lần / 5 s mỗi kết nối: dùng kết nối mới
+            await p.hello()
+            await p.send({"type": "text_in", "text": "   "})
+            assert (await p.until_type("notice", message="Chưa có câu hỏi để gửi."))["code"] == "bad_packet"
+    with run_server(settings_path=tmp_path / "s.json", **CMD) as (port, _):
+        run(t(port))
