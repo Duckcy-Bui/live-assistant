@@ -39,7 +39,10 @@ def confusing_examples():
 EXAMPLES = confusing_examples()
 # Những ví dụ dẫn sang VC khác phải thực hiện đúng ý định, không cấm mọi lệnh.
 CROSS_VC = {'Tôi muốn nghe lại câu trả lời': 'repeat', 'Nghe lại giúp tôi': 'clarify',
-            'Dừng phiên': 'stop_session', 'Dừng': 'short_stop', 'thôi': 'short_stop'}
+            'Dừng phiên': 'stop_session', 'Dừng': 'short_stop', 'thôi': 'short_stop',
+            # VC12 chỉ nêu ví dụ không được dừng nhầm; hai câu này thuộc VC14.
+            'Tóm tắt buổi': 'memory_summary',
+            'Tóm tắt rồi dừng phiên': 'memory_summary_stop'}
 
 
 class Rig:
@@ -96,7 +99,7 @@ async def rig(tmp_path):
     catalog = load_profiles(ROOT/'profiles')
     r.app = AppSession('attack-fixture', voice, lambda ctx, port:
                        BrainSession(ctx, port, r.engine, catalog,
-                                    policy=SessionPolicy(voice_commands=True)))
+                                    policy=SessionPolicy(voice_commands=True, memory=False)))
     def send_json(msg):
         r.sent.append(msg)
         if msg['type'] == 'tts_end':
@@ -140,11 +143,34 @@ def test_confusing_examples_real_session_side_effects(tmp_path, text):
             assert r.app.controls == controls
             assert r.app.brain.profile.id == profile
             assert not r.app.brain.next_heavy
-            assert r.app.active == (action != 'stop_session')
-            assert r.app.voice.session.listening == (action != 'stop_session')
+            # Câu ghép VC14 có chủ đích dừng sau khi tóm tắt hoặc báo không thể tạo.
+            # VC14 đơn không tự dừng; không ánh xạ câu ghép thành VC12 để bỏ tóm tắt.
+            stops_session = action in {'stop_session', 'memory_summary_stop'}
+            assert r.app.active == (not stops_session)
+            assert r.app.voice.session.listening == (not stops_session)
             assert r.provider.calls == (0 if action else 1)
             assert r.models == ([] if action else [r.engine.policy.light_model])
-            if action == 'stop_session':
+            if action in {'memory_summary', 'memory_summary_stop'}:
+                assert not r.app.brain.policy.memory
+                assert not r.app.brain.memory.available
+                assert r.app.brain.memory.store is None
+                assert not r.app.brain.memory.drafts
+                assert not r.app.brain.memory.busy
+                assert all(not rows for rows in r.app.brain.memory.sources.values())
+                assert not r.tts.calls and not r.audio
+                assert r.ledger.snapshot()['total_vnd'] == 0
+                replies = [m for m in r.sent if m['type'] == 'memory_result']
+                assert len(replies) == 1 and replies[0]['code'] == 'disabled'
+                assert not replies[0]['ok'] and 'draft' not in replies[0]
+                stopped_at = [i for i, msg in enumerate(r.sent) if msg['type'] == 'session_stop']
+                if action == 'memory_summary_stop':
+                    assert len(stopped_at) == 1 and stopped_at[0] > r.sent.index(replies[0])
+                else:
+                    assert stopped_at == []
+                assert any(m.get('code') == 'memory_disabled' and
+                           m.get('message') == 'Ghi nhớ đang tắt cho hồ sơ này.'
+                           for m in r.sent if m['type'] == 'notice')
+            elif action == 'stop_session':
                 assert not r.tts.calls and not r.audio
             elif action == 'short_stop':
                 assert any('Bạn muốn hủy câu trả lời hay dừng phiên?' in m.get('text', '')
