@@ -1,0 +1,415 @@
+# Hợp đồng WebSocket giữa trang và máy chủ (T2.3, bản nháp v1)
+
+Người viết: la-frontend. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào thiết kế GĐ1**. Phía máy chủ đã có khung chạy được ở `server/app/` (T2.7).
+Liên quan: `docs/spike/frontend.md` (T1.4), `docs/spike/voice.md` (T1.1–T1.2), `PLAN.md` mục 2.
+
+## 1. Nguyên tắc
+- Mỗi lúc chỉ có **một kết nối**, giữa một tab Firefox và máy chủ Python ở `127.0.0.1`.
+- Frame **text** là JSON UTF-8, dùng cho điều khiển, chữ, trạng thái và chi phí.
+- Frame **binary** dùng cho dữ liệu nặng: micro lên, khung hình lên, TTS xuống. Mỗi frame binary là đúng một gói, có header 16 byte.
+- **Máy chủ quyết định** VAD, lượt nói, nói chen, chọn model và chi phí. Trang thu, phát, hiển thị, và báo lại những gì nó đã làm.
+- Số nhị phân dùng **little-endian**. Thời điểm `t_ms` là mili giây Unix (`Date.now()` ở trang, `time.time()*1000` ở máy chủ). Hai đầu chung một máy nên chung đồng hồ.
+- Thứ tự message được WebSocket giữ nguyên. Không cần đánh số lại.
+- Không có key, không có đường dẫn file cá nhân nào đi qua giao thức này.
+
+## 2. Kết nối
+- URL: `ws://127.0.0.1:<port>/ws`. Trang được máy chủ đó phục vụ, nên cùng origin.
+- **Máy chủ phải kiểm `Origin`**: chỉ nhận `http://127.0.0.1:<port>`. Sai thì từ chối với mã 4003. Lý do: một trang web lạ đang mở trong Firefox vẫn có thể thử nối vào cổng trong máy.
+- Máy chủ chỉ nghe ở `127.0.0.1` (S2).
+- Message đầu tiên của trang **phải** là `hello`. Máy chủ trả `welcome`. Trước `welcome`, trang không gửi gì khác. Quá 5 s không có `hello` thì máy chủ đóng với mã 4000.
+- Có kết nối mới (tab khác, hoặc tải lại trang) thì máy chủ đóng kết nối cũ với mã 4001, kết nối mới thắng.
+
+## 3. Frame binary
+
+### 3.1 Header chung, 16 byte
+| Byte | Kiểu | Trường | Ý nghĩa |
+|---|---|---|---|
+| 0 | u8 | `kind` | `0x01` micro lên, `0x02` khung hình lên, `0x81` TTS xuống |
+| 1 | u8 | `ver` | Luôn `1` |
+| 2–3 | u16 | `flags` | Hiện để `0`. Bên nhận bỏ qua bit lạ |
+| 4–7 | u32 | `seq` | Số thứ tự riêng cho từng `kind`, tăng 1 mỗi gói, quay vòng về 0 sau 2³²−1. Đặt lại về 0 mỗi lần kết nối |
+| 8–15 | f64 | `t_ms` | Thời điểm, ý nghĩa theo từng `kind` |
+
+Python: `struct.Struct('<BBHId')`. JS: `DataView` với `littleEndian = true`.
+`kind` lạ hoặc `ver` khác 1: bỏ gói đó và gửi `notice` mã `bad_packet`. Không đóng kết nối.
+
+### 3.2 `0x01` AUDIO_IN: micro, trang → máy chủ
+- Payload ngay sau header: **PCM Int16 LE, mono, 16 000 Hz**.
+- Mỗi gói 20 ms (320 mẫu, 640 byte). Máy chủ phải nhận được mọi độ dài từ 160 đến 4096 mẫu.
+- `t_ms` = lúc trang nhận gói từ AudioWorklet. Gói ra đều 50 gói/giây (đã đo ở T1.4).
+- Trang gửi **liên tục**, kể cả khi trợ lý đang nói, để máy chủ bắt được nói chen. Trang ngừng gửi khi tạm dừng nghe (mục 4.3), khi dừng phiên (mục 4.5) hoặc khi mất kết nối.
+- Trang **không đệm** âm thanh trong lúc mất kết nối. Câu nói trong lúc mất kết nối bị bỏ, để không gửi lên một câu cũ khi kết nối lại.
+- Khử tiếng vọng và lọc ồn là của trình duyệt (`echoCancellation`, `noiseSuppression`, `autoGainControl` đều bật).
+
+### 3.3 `0x02` FRAME_IN: khung hình, trang → máy chủ
+Header chung, rồi 12 byte header riêng, rồi JPEG.
+
+| Byte | Kiểu | Trường | Ý nghĩa |
+|---|---|---|---|
+| 16–17 | u16 | `width` | Chiều rộng JPEG, px |
+| 18–19 | u16 | `height` | Chiều cao JPEG, px. Cạnh dài ≤ `max_edge` (mặc định 1280) |
+| 20–21 | u16 | `diff_bp` | Mức đổi so với khung gửi trước, theo phần vạn (0–10000) |
+| 22 | u8 | `reason` | Lý do gửi, xem bảng dưới |
+| 23 | u8 | — | `0` |
+| 24–27 | u32 | `req_id` | `id` của `frame_request` mà khung này trả lời. `0` nếu trang tự gửi |
+| 28– | | JPEG | Ảnh JPEG |
+
+Python: `struct.Struct('<HHHBBI')` cho header riêng.
+`t_ms` = lúc vẽ khung từ luồng video.
+
+| `reason` | Nghĩa |
+|---|---|
+| 1 | Khung đầu tiên sau khi bắt đầu chia sẻ |
+| 2 | Màn hình đổi rồi đứng yên |
+| 3 | Màn hình đổi liên tục quá `settle_ms` |
+| 4 | Người dùng bấm "Gửi khung ngay" |
+| 5 | Trả lời `frame_request` của máy chủ |
+| 6 | Khung đầu tiên sau khi kết nối lại |
+| 7 | Khung đầu tiên sau khi tiếp tục nhìn |
+
+Quy định:
+- Máy chủ chỉ giữ **khung mới nhất** trong RAM, không ghi xuống đĩa (S3). Mỗi lượt gọi model chỉ kèm khung đó (B6).
+- Trang không gửi khung khi đang tạm dừng nhìn hoặc chưa chia sẻ.
+- Khi gửi bị nghẽn, trang bỏ khung trước, không bỏ âm thanh (mục 7).
+
+### 3.4 `0x81` TTS_OUT: giọng trợ lý, máy chủ → trang
+Header chung, rồi 8 byte header riêng, rồi PCM.
+
+| Byte | Kiểu | Trường | Ý nghĩa |
+|---|---|---|---|
+| 16–19 | u32 | `turn` | Lượt mà đoạn này thuộc về |
+| 20–21 | u16 | `seg` | Số thứ tự câu trong lượt, từ 0 |
+| 22–23 | u16 | `rate` | Tần số lấy mẫu, Hz (vd 24000) |
+| 24– | | PCM | Int16 LE, mono |
+
+Python: `struct.Struct('<IHH')`. `t_ms` = lúc máy chủ gửi gói.
+
+- v1 chỉ dùng PCM. Cả `gpt-4o-mini-tts` (`response_format=pcm`) lẫn Gemini TTS đều trả PCM 24 kHz (theo `docs/spike/voice.md`). Model nào trả mp3 thì máy chủ giải mã ra PCM trước khi gửi.
+- Nên cắt gói khoảng 100–200 ms (4 800–9 600 byte ở 24 kHz). Gói to hơn vẫn hợp lệ.
+- Trang tạo `AudioBuffer` theo đúng `rate` (Web Audio tự đổi sang tần số của loa). Trang xếp các gói liền nhau, bắt đầu phát khi đã có ≥100 ms hoặc khi nhận `tts_end` của câu đó.
+- Gói thuộc lượt đã bị dừng (mục 4.4) thì trang bỏ, không phát.
+
+## 4. Message JSON
+Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nhờ vậy thêm trường mới không làm vỡ phía bên kia. `type` lạ thì bỏ qua và ghi log.
+
+### 4.1 Bắt tay
+**`hello`** (trang → máy chủ):
+```json
+{"type": "hello", "proto": 1, "client": "web/0.1",
+ "resume": {"session_id": "s_8f3a…", "last_turn": 12},
+ "audio_in": {"format": "s16le", "rate": 16000, "frame_ms": 20},
+ "session": "active",
+ "controls": {"vision": "on", "listen": "on"},
+ "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
+```
+- `session`: `active` nếu trang đang chạy phiên (micro đã bật), `stopped` nếu chưa bấm "Bắt đầu" hoặc đã dừng phiên (mục 4.5). Thiếu trường này thì máy chủ coi là `active`.
+- `resume` chỉ có khi trang đã có `session_id` (lưu ở `sessionStorage`). Mở trang lần đầu thì bỏ trường này.
+- `sharing.surface` lấy từ `track.getSettings().displaySurface`, không biết thì `null`. **Không gửi tiêu đề cửa sổ.**
+
+**`welcome`** (máy chủ → trang):
+```json
+{"type": "welcome", "proto": 1, "session_id": "s_8f3a…", "resumed": true,
+ "profile": {"id": "chung", "name": "Chung"},
+ "profiles": [{"id": "code", "name": "Code"}, {"id": "nestwidget", "name": "Nghiên cứu NestWidget"},
+              {"id": "viet-tai-lieu", "name": "Viết tài liệu"}, {"id": "chung", "name": "Chung"}],
+ "session": "active",
+ "controls": {"vision": "on", "listen": "on"},
+ "frame": {"interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
+           "max_edge": 1280, "jpeg_quality": 0.7},
+ "state": "idle"}
+```
+- `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
+- `profiles`: 4 ID cố định theo L-08/L-10: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. Hồ sơ mặc định là `chung`. Tên hiển thị lấy từ `profiles/manifest.toml`.
+- `session`: trạng thái phiên mà máy chủ đang áp dụng, theo `hello.session`.
+- `frame`: tham số lấy khung nằm ở `config.toml` của máy chủ. Trang dùng các giá trị này thay cho mặc định của nó.
+- `resumed: true`: máy chủ còn giữ phiên cũ. Ngay sau `welcome`, máy chủ gửi `history` và `cost`. Máy chủ không gửi `frame_request` ở đây, vì trang tự gửi khung `reason = 6` sau khi kết nối lại (mục 5).
+
+### 4.2 Giữ kết nối
+- **`ping`** (trang → máy chủ) mỗi 5 s: `{"type": "ping", "t_ms": 1792670400123}`.
+- **`pong`** (máy chủ → trang): `{"type": "pong", "t_ms": 1792670400123, "server_t_ms": 1792670400125}`. Trường `t_ms` chép lại từ `ping`.
+- Trang không nhận được message nào (JSON hay binary) trong 15 s: tự đóng với mã 4008, rồi kết nối lại.
+- Máy chủ không nhận được message nào trong 15 s: đóng với mã 4008.
+
+### 4.3 Điều khiển nhìn và nghe (S3)
+**`controls`**, hai chiều:
+```json
+{"type": "controls", "vision": "paused", "listen": "on", "by": "page"}
+```
+- `vision`: `on` | `paused` | `off` (`off` = chưa chia sẻ hoặc đã dừng chia sẻ). `listen`: `on` | `paused`.
+- `by`: `page` (bấm nút), `voice` (câu lệnh "tạm dừng nhìn"), `hotkey` (phím tắt GNOME, GĐ4), `server` (vd hết tiền ngày).
+- Trang bấm nút: đổi trạng thái tại chỗ **ngay**, rồi gửi `controls`. Không chờ máy chủ.
+- Máy chủ nhận được thì áp dụng, rồi gửi lại `controls` đầy đủ để xác nhận. Lệnh đến từ giọng nói hay phím tắt thì máy chủ gửi `controls` xuống, trang làm theo và đổi nút.
+- `vision` chuyển sang `paused` hoặc `off`: máy chủ **xoá ngay khung đang giữ** và không kèm khung nào vào lượt gọi model cho tới khi có khung mới với `reason` 1, 6 hoặc 7.
+- `listen` chuyển sang `paused`: trang ngừng gửi AUDIO_IN và tắt track micro (`enabled = false`). Máy chủ đặt lại VAD và bỏ câu đang nói dở. Lúc đang tạm nghe thì không bật lại bằng giọng nói được, chỉ bằng nút hoặc phím tắt.
+
+### 4.4 Lượt nói, chữ và nói chen
+Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lượt mới bắt đầu khi VAD báo có người nói, hoặc khi người dùng gõ chữ. Voice và brain lấy số từ cùng một bộ đếm của phiên (`next_turn()` ở `server/app/session.py`), nên hai nguồn không trùng số.
+
+**Thứ tự giữa các message:** `state`, `user_text` và TTS do voice gửi; `assistant_text`, `assistant_done` và `cost` do brain gửi. Thứ tự giữa hai nhóm này **không cố định**. Ví dụ, `state idle` có thể đến trước `assistant_done`. Khi bị nói chen, `state user_speaking` của lượt mới đến trước `assistant_done` của lượt cũ. Trang ghép message theo `turn`, không theo thứ tự đến.
+
+**`state`** (máy chủ → trang): dùng cho đèn trạng thái.
+```json
+{"type": "state", "state": "user_speaking", "turn": 13, "t_ms": 1792670401200}
+```
+| `state` | Nghĩa |
+|---|---|
+| `idle` | Đang nghe, chưa ai nói |
+| `user_speaking` | VAD thấy người dùng đang nói |
+| `thinking` | Đã có chữ, đang chờ model |
+| `speaking` | Máy chủ đang gửi TTS |
+| `budget_paused` | Đã chạm trần tiền ngày, không gọi model nữa |
+| `stopped` | Phiên đã dừng (mục 4.5): không nghe, không nhìn, không gọi model |
+| `error` | Lỗi, chi tiết nằm trong `notice` |
+
+**`user_text`** (máy chủ → trang): chữ người dùng nói, do Whisper nhận ra.
+```json
+{"type": "user_text", "turn": 13, "text": "mở file README giúp mình", "final": false}
+```
+- Mỗi message **thay toàn bộ** chữ của lượt đó, không phải nối thêm.
+- `final: false`: kết quả chạy sớm (khi im lặng được 400–500 ms). `final: true`: đã chốt hết lượt (700 ms).
+- Máy chủ bỏ lượt (tiếng ồn, Whisper bịa chữ): gửi `{"type": "user_text", "turn": 13, "text": "", "final": true, "dropped": true}`. Trang xoá dòng của lượt đó.
+
+**`text_in`** (trang → máy chủ): người dùng gõ vào ô chữ thay vì nói.
+```json
+{"type": "text_in", "text": "giải thích lỗi trên màn hình"}
+```
+Máy chủ coi như một lượt đã chốt, và trả `user_text` với `final: true` cùng `turn` mới.
+
+**`assistant_text`** (máy chủ → trang): chữ trợ lý, nối thêm theo dòng chảy.
+```json
+{"type": "assistant_text", "turn": 13, "delta": "File README nằm ở "}
+```
+
+**`assistant_done`** (máy chủ → trang): lượt trả lời kết thúc.
+```json
+{"type": "assistant_done", "turn": 13, "text": "File README nằm ở thư mục gốc…",
+ "model": "claude-sonnet-5-5", "with_frame": true, "interrupted": false,
+ "timing": {"speech_end_ms": 1792670402000, "stt_done_ms": 1792670402550,
+            "first_token_ms": 1792670405100, "first_audio_sent_ms": 1792670406400}}
+```
+- `text` là bản đầy đủ. Trang thay phần đã nối bằng bản này.
+- `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
+- `timing` dùng để la-qa đo độ trễ. Các mốc đều là `t_ms`. Mốc nào chưa xảy ra thì để `null`.
+
+**`tts_start`**, **`tts_end`** (máy chủ → trang): bao quanh các gói TTS_OUT của một câu.
+```json
+{"type": "tts_start", "turn": 13, "seg": 0, "rate": 24000, "format": "s16le", "text": "File README nằm ở thư mục gốc."}
+{"type": "tts_end", "turn": 13, "seg": 0, "samples": 52800}
+```
+Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, trang vẫn phát theo `rate` trong header riêng.
+
+**`tts_state`** (trang → máy chủ): trang báo đã phát đến đâu.
+```json
+{"type": "tts_state", "turn": 13, "seg": 0, "state": "start", "t_ms": 1792670406520}
+{"type": "tts_state", "turn": 13, "seg": 0, "state": "end", "played_ms": 2200, "t_ms": 1792670408720}
+{"type": "tts_state", "turn": 13, "seg": 1, "state": "stopped", "played_ms": 640, "t_ms": 1792670409400}
+```
+- `start`: mẫu đầu tiên của câu bắt đầu ra loa. Mốc này là mốc "nghe được câu đầu tiên" cho tiêu chí ≤6 s, ≤3,5 s và ≤5 s.
+- `end`: phát hết câu. `stopped`: bị dừng giữa chừng. `played_ms` là thời lượng đã thật sự ra loa.
+- Máy chủ dùng các mốc này để biết loa đang kêu hay không (chống tự nghe tiếng mình) và để cắt `text` khi bị nói chen.
+
+**`tts_stop`** (máy chủ → trang): **dừng phát ngay**.
+```json
+{"type": "tts_stop", "turn": 13, "reason": "barge_in", "t_ms": 1792670409380}
+```
+- `reason`: `barge_in` (người dùng nói chen), `user_stop` (huỷ câu trả lời hoặc dừng phiên), `superseded` (có lượt mới thay), `error`.
+- Trang phải: dừng mọi `AudioBufferSourceNode` của lượt `≤ turn`, xoá hàng đợi, bỏ mọi gói TTS_OUT đến sau có `turn ≤` lượt này, rồi gửi `tts_state` với `state: "stopped"`.
+- Máy chủ đồng thời huỷ dòng chảy model và các yêu cầu TTS còn chờ của lượt đó.
+- **Ngân sách thời gian nói chen ≤0,5 s:** VAD báo có tiếng khoảng 0,2 s, máy chủ gửi `tts_stop` ngay, trang dừng loa trong ≤50 ms kể từ lúc nhận. Đo bằng `t_ms` của gói AUDIO_IN có tiếng đầu tiên so với `t_ms` của `tts_state stopped`.
+
+### 4.5 Hai mức dừng (L-10)
+| | **Huỷ câu trả lời** | **Dừng phiên** |
+|---|---|---|
+| Cách gọi | Phím Esc, nút "Dừng câu trả lời", hoặc nói "thôi", "dừng", "dừng lại", "im đi" **trong lúc trợ lý đang nói** | Nút "Dừng phiên", hoặc nói "dừng phiên", "kết thúc phiên" |
+| Message | `interrupt` | `session_stop` |
+| Kết quả | Dừng lời và huỷ lượt đang chạy. Vẫn nghe, vẫn nhìn | Dừng nghe, nhìn và phát. Chặn mọi lần gọi API mới |
+| Tiếp tục | Nói câu mới như bình thường | Chỉ bằng nút "Bắt đầu" hoặc phím tắt (`session_start`), vì micro đã tắt |
+
+**`interrupt`** (trang → máy chủ): huỷ câu trả lời.
+```json
+{"type": "interrupt", "reason": "esc"}
+```
+- `reason`: `esc` hoặc `button`.
+- Trang dừng loa ngay tại chỗ, không chờ máy chủ. Máy chủ huỷ lượt đang chạy (model, TTS) và trả `tts_stop` với `reason: "user_stop"`.
+- Lệnh nói "thôi" hoặc "dừng" do voice và brain tự nhận ra trong máy chủ. Trang không gửi gì; nó chỉ nhận `tts_stop` như trên.
+
+**`session_stop`**, hai chiều:
+```json
+{"type": "session_stop", "by": "button"}
+```
+- `by`: `button` hoặc `hotkey` khi trang gửi. `voice` khi người dùng nói "dừng phiên". `server` khi máy chủ tự dừng.
+- Trang gửi: trước tiên tự dừng tại chỗ, **không chờ máy chủ**:
+  1. dừng loa và xoá hàng đợi TTS;
+  2. dừng hẳn track micro (`track.stop()`, tắt đèn micro của hệ thống);
+  3. dừng chia sẻ màn hình (`track.stop()`);
+  4. khoá ô chữ.
+- Máy chủ nhận (hoặc tự quyết định, `by: "voice"`):
+  1. huỷ lượt đang chạy, gửi `tts_stop` với `reason: "user_stop"`;
+  2. bỏ VAD, xoá khung đang giữ;
+  3. từ đó **bỏ** mọi AUDIO_IN, FRAME_IN, `text_in` và không gửi `frame_request`. Với `text_in`, máy chủ báo `notice` mã `session_stopped`;
+  4. gửi lại `session_stop` (cùng `by`) để xác nhận, rồi `state: "stopped"`.
+- Khi `by: "voice"`, trang làm đủ 4 bước như lúc tự bấm nút.
+- WebSocket **vẫn giữ**: `ping`/`pong`, `profile_set` và việc xem lịch sử vẫn chạy bình thường.
+
+**`session_start`** (trang → máy chủ): người dùng bấm "Bắt đầu" hoặc phím tắt.
+```json
+{"type": "session_start", "by": "button",
+ "controls": {"vision": "on", "listen": "on"},
+ "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
+```
+- Trang mở lại micro trước. Nếu người dùng chọn chia sẻ thì mở lại hộp thoại chia sẻ (cần người bấm). Xong mới gửi `session_start`, với `controls` và `sharing` đúng như lúc gửi `hello`.
+- Máy chủ áp dụng `controls`, rồi gửi lại `session_start` để xác nhận, `controls`, và `state: "idle"`.
+- Máy chủ không bao giờ tự gửi `session_start`.
+
+### 4.6 Khung hình theo yêu cầu
+**`frame_request`** (máy chủ → trang):
+```json
+{"type": "frame_request", "id": 57, "reason": "user_spoke"}
+```
+- Máy chủ gửi message này khi VAD báo **bắt đầu** có người nói. Khung về tới trước lúc Whisper chốt chữ, và khớp với chỗ con trỏ đang chỉ.
+- Trang gửi ngay một FRAME_IN với `reason = 5` và `req_id = id`, **kể cả khi màn hình không đổi**.
+- Đang tạm dừng nhìn hoặc chưa chia sẻ: trang không gửi khung, mà trả `{"type": "frame_unavailable", "id": 57, "why": "paused"}`. `why` là `paused` hoặc `not_sharing`.
+- `reason` còn có thể là `resume` (sau khi kết nối lại) hoặc `observe` (máy chủ tự quan sát, GĐ3).
+
+### 4.7 Hồ sơ việc
+- **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "viet-tai-lieu"}`. ID hợp lệ: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. ID khác thì máy chủ trả `notice bad_packet` và giữ hồ sơ cũ.
+- **`profile`** (máy chủ → trang): `{"type": "profile", "id": "viet-tai-lieu", "name": "Viết tài liệu", "by": "page"}`. Máy chủ gửi message này sau khi đổi hồ sơ, dù đổi bằng nút hay bằng câu "chuyển sang chế độ code" (`by: "voice"`).
+
+### 4.8 Chi phí
+**`cost`** (máy chủ → trang): gửi sau mỗi lượt có tốn tiền, và ngay sau `welcome`.
+```json
+{"type": "cost", "currency": "VND",
+ "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100,
+ "last": {"turn": 13, "llm_model": "claude-sonnet-5-5", "input_tokens": 2150, "output_tokens": 96,
+          "with_frame": true, "llm": 38.2, "tts": 4.1, "stt": 0}}
+```
+- Số tiền tính bằng đồng, kiểu số thực. Trang hiển thị làm tròn.
+- `hour_rate`: ước tính đồng/giờ theo 10 phút gần nhất. Không đủ dữ liệu thì `null`.
+- `day_cap`: trần tiền ngày lấy từ `config.toml`. Khi chạm 80% và 100%, máy chủ gửi thêm `notice`.
+
+### 4.9 Lịch sử khi kết nối lại
+**`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
+```json
+{"type": "history", "items": [
+  {"turn": 12, "role": "user", "text": "…"},
+  {"turn": 12, "role": "assistant", "text": "…", "interrupted": false}]}
+```
+Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh sách này.
+
+### 4.10 Thông báo và lỗi
+**`notice`** (máy chủ → trang):
+```json
+{"type": "notice", "level": "warn", "code": "budget_80", "message": "Đã dùng 80% tiền API hôm nay (16.000đ / 20.000đ)."}
+```
+| `code` | `level` | Khi nào |
+|---|---|---|
+| `budget_80` | warn | Tiền ngày đạt 80% |
+| `budget_100` | error | Chạm trần. Máy chủ chuyển `state` sang `budget_paused` |
+| `provider_fallback` | warn | Nhà cung cấp chính lỗi, đã chuyển sang dự phòng |
+| `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
+| `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
+| `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
+| `too_large` | warn | Message vượt giới hạn ở mục 7, đã bị bỏ |
+| `server_error` | error | Máy chủ lỗi khi xử lý một message. Kết nối vẫn giữ |
+| `session_stopped` | warn | Nhận `text_in` khi phiên đã dừng. Bấm "Bắt đầu" để tiếp tục |
+
+Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nối, để gói sai liên tục không làm ngập trang.
+
+`message` là câu tiếng Việt để hiện thẳng lên trang. Câu chữ cuối cùng do la-po chốt ở `docs/spec/ui-copy.md`.
+
+## 5. Kết nối lại
+**Trang:**
+1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
+2. Thử lại sau 0,5 s, 1 s, 2 s, 4 s, 8 s, sau đó cứ 10 s một lần. Mỗi lần cộng ngẫu nhiên 0–20%. Không giới hạn số lần thử.
+3. Gửi `hello` kèm `resume.session_id`.
+4. Có `welcome` thì đặt lại thời gian chờ về 0,5 s, gửi khung với `reason = 6` nếu đang chia sẻ, rồi gửi lại AUDIO_IN.
+5. **Không thử lại** khi bị đóng với mã 4000, 4001 hoặc 4003. Hiện lý do lên trang và chờ người dùng bấm "Kết nối lại".
+
+**Máy chủ:**
+- Giữ phiên 10 phút sau khi mất kết nối. Phiên gồm lịch sử, tóm tắt, hồ sơ việc, `controls` và chi phí. Khung hình **không** được giữ: xoá ngay khi mất kết nối.
+- Trạng thái phiên sau khi kết nối lại theo `hello.session` của trang, vì trang biết micro có đang bật hay không. Trang tải lại luôn bắt đầu ở `stopped`, cho tới khi người dùng bấm "Bắt đầu".
+- Lượt đang chạy lúc mất kết nối: huỷ, lưu `text` với `interrupted: true`. Phần đã nghe lấy theo `tts_state` cuối cùng nhận được.
+- `session_id` không còn (hết 10 phút, hoặc máy chủ đã khởi động lại): trả `resumed: false` với `session_id` mới. Trang kẻ một vạch "Phiên mới" trong khung chữ.
+
+**Mã đóng kết nối:**
+| Mã | Bên đóng | Nghĩa | Trang thử lại? |
+|---|---|---|---|
+| 1000 | hai bên | Đóng bình thường | Không (trừ khi người dùng bấm) |
+| 1001 | máy chủ | Máy chủ đang tắt | Có |
+| 1009 | máy chủ | Message quá lớn | Có |
+| 1011 | máy chủ | Lỗi bên trong máy chủ | Có |
+| 1006 | (trình duyệt tự đặt) | Đứt kết nối, không có frame đóng | Có |
+| 4000 | máy chủ | `hello` thiếu, sai hoặc sai `proto` | **Không** |
+| 4001 | máy chủ | Có kết nối mới thay thế (tab khác) | **Không** |
+| 4003 | máy chủ | `Origin` không hợp lệ | **Không** |
+| 4008 | hai bên | Quá 15 s không có message | Có |
+
+## 6. Ba luồng mẫu
+
+**Một lượt bình thường**
+```
+trang  ── AUDIO_IN … (liên tục 50 gói/s) ────────────────────────────▶ máy chủ
+máy chủ ── state user_speaking, turn 13 ─────────────────────────────▶
+máy chủ ── frame_request id 57 ──────────────────────────────────────▶
+trang  ── FRAME_IN reason 5, req_id 57 ──────────────────────────────▶
+máy chủ ── user_text final:false (im lặng 450 ms) ───────────────────▶
+máy chủ ── user_text final:true (im lặng 700 ms), state thinking ────▶
+máy chủ ── assistant_text delta … ───────────────────────────────────▶
+máy chủ ── state speaking, tts_start seg 0, TTS_OUT …, tts_end seg 0 ▶
+trang  ── tts_state seg 0 start … end ───────────────────────────────▶
+máy chủ ── assistant_done turn 13 (+timing), cost, state idle ───────▶
+```
+
+**Nói chen**
+```
+máy chủ ── TTS_OUT turn 13 seg 1 … (trang đang phát) ───────────────▶
+trang  ── AUDIO_IN có tiếng người dùng ──────────────────────────────▶
+máy chủ ── (VAD bắt đầu, ~0,2 s) tts_stop turn 13 barge_in ──────────▶
+trang  ── dừng loa ≤50 ms, tts_state seg 1 stopped played_ms 640 ────▶
+máy chủ ── assistant_done turn 13 interrupted:true (text = phần đã nghe)
+máy chủ ── state user_speaking turn 14, frame_request … ─────────────▶
+```
+
+**Kết nối lại**
+```
+(máy chủ khởi động lại) ── close 1006 ──▶ trang dừng loa, đèn "mất kết nối"
+trang thử lại sau 0,5 s, 1 s, 2 s … ── hello resume s_8f3a ──▶
+máy chủ ── welcome resumed:false, session_id mới ──▶ trang kẻ vạch "Phiên mới"
+trang  ── FRAME_IN reason 6, rồi AUDIO_IN tiếp ──▶
+```
+
+## 7. Giới hạn và nghẽn
+| Thứ | Giới hạn |
+|---|---|
+| Message JSON | ≤64 KB |
+| FRAME_IN | ≤2 MB (thực tế khoảng 30–40 KB) |
+| AUDIO_IN | 160–4096 mẫu mỗi gói |
+| TTS_OUT | ≤256 KB mỗi gói |
+| `text_in.text` | ≤4 000 ký tự |
+
+- Message vượt giới hạn: bỏ và gửi `notice too_large`. Không đóng kết nối, trừ khi frame vượt giới hạn của máy chủ WebSocket (khi đó đóng 1009).
+- Trang theo dõi `ws.bufferedAmount`:
+  - Trên 512 KB: bỏ FRAME_IN, chỉ giữ khung mới nhất để gửi khi hết nghẽn.
+  - Trên 2 MB: đóng với mã 4008 và kết nối lại.
+  - Không bao giờ bỏ riêng AUDIO_IN, vì bỏ một gói giữa câu sẽ làm hỏng VAD.
+
+## 8. Riêng tư và an toàn
+- Khung hình chỉ nằm trong RAM của máy chủ: một khung mới nhất, xoá khi tạm dừng nhìn, dừng chia sẻ hoặc mất kết nối. Không ghi khung hay âm thanh thô vào log.
+- Log của máy chủ chỉ ghi `type`, kích thước, `seq` và thời điểm. Không ghi payload binary.
+- Tiêu đề cửa sổ không đi qua giao thức này.
+- Kiểm `Origin` là bắt buộc (mục 2).
+
+## 9. Ai làm gì
+| Phần | Người làm |
+|---|---|
+| Phía trang: mã hoá và giải mã, kết nối lại, phát TTS, `tts_state` | la-frontend (`web/`) |
+| Phía máy chủ: endpoint `/ws`, kiểm `Origin`, phiên, định tuyến message, `frame_request` lúc bắt đầu nói | la-frontend (`server/app/`, quyết định L-02, L-03) |
+| Bộ điều phối lượt nói (voice → brain → TTS) | la-brain (`server/brain/`, L-02) |
+| VAD, `frame_request` khi bắt đầu nói, `tts_stop`, TTS_OUT | la-voice |
+| `assistant_text`, `cost`, `profile`, `notice` budget và provider | la-brain |
+| Test hợp đồng: gói mẫu và kiểm header ở cả hai đầu | la-qa |
+
+## 10. Câu hỏi mở cho la-lead
+1. ~~Ai viết endpoint `/ws`?~~ Đã chốt ở L-02: la-frontend.
+2. Có giữ ô gõ chữ (`text_in`) trong MVP không? Đề xuất: có, vì rẻ và tiện khi không muốn nói. Khung `server/app/` đã hỗ trợ.
+3. Giữ phiên 10 phút và gửi lại 20 lượt lịch sử có hợp không?
