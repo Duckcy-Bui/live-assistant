@@ -95,9 +95,9 @@ try {
   // T5.21: "Kiểm con trỏ" với nguồn giả có con trỏ chạy vòng → thấy; không gửi khung nào thêm
   const khungTruocCT = (await soDo()).dem.khungGui;
   await chay("document.getElementById('btn-kiem-con-tro').click(); true");
-  ghi(`T5.21: kiểm con trỏ "${await chu('con-tro-chu')}"`, (await chu('con-tro-chu')) === 'Di chuột qua lại trong cửa sổ đang chia sẻ, trong 5 giây…');
-  ghi('T5.21: nguồn giả có con trỏ → "Đã thấy con trỏ…"',
-    await choDen("document.getElementById('con-tro-chu').textContent.startsWith('Đã thấy con trỏ chuột')", 8));
+  ghi(`T5.21: kiểm con trỏ "${await chu('con-tro-chu')}"`, (await chu('con-tro-chu')) === 'Di chuột qua lại trong cửa sổ đang chia sẻ trong 5 giây…');
+  ghi('T5.21: nguồn giả có con trỏ → "Phát hiện chuyển động giống con trỏ…"',
+    await choDen("document.getElementById('con-tro-chu').textContent.startsWith('Phát hiện chuyển động giống con trỏ.')", 8));
   const ct = (await soDo()).conTro;
   ghi(`T5.21: ${JSON.stringify(ct)}; khung gửi không tăng vì kiểm`, ct?.ketQua === 'thay' && (await soDo()).dem.khungGui - khungTruocCT <= 1);
   // ui-copy mục 11: dòng phiên; smoke tắt inhibit nên phải báo chưa giữ được máy thức (không báo thành công)

@@ -35,8 +35,10 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     sel.append(new Option('Theo cấu hình', ''));
     for (const g of st.voices ?? []) sel.append(new Option(g.name, g.id));
     sel.value = v.tts_voice ?? '';
-    sel.disabled = !st.voices;
-    $('cd-giong-chu').textContent = st.voices ? '' : 'Danh sách giọng chưa có: phần đọc chưa hỗ trợ chọn giọng.';
+    // ui-copy mục 13: chỉ hiện chọn giọng khi voice đã có danh sách (T4.40); tên giữ đúng theo engine.
+    $('cd-giong-nhan').hidden = $('cd-giong-o').hidden = !st.voices;
+    const ten = (st.voices ?? []).find((g) => g.id === v.tts_voice)?.name;
+    $('cd-giong-chu').textContent = ten ? `Giọng đang chọn: ${ten}` : '';
     for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
     $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy không có công cụ giữ máy thức; lựa chọn chỉ được lưu lại.';
     $('cd-lenh-noi').checked = !!v.voice_commands;

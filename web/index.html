@@ -45,7 +45,7 @@
       <span class="ngan"></span>
       <button id="btn-chia-se" title="Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.">Chia sẻ cửa sổ</button>
       <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
-      <button id="btn-kiem-con-tro" type="button" disabled title="Di chuột trong cửa sổ đang chia sẻ để kiểm hình có con trỏ không. Chỉ so hình trong trang, không gửi đi.">Kiểm con trỏ</button>
+      <button id="btn-kiem-con-tro" type="button" disabled title="Di chuột trong cửa sổ đang chia sẻ để kiểm hình có con trỏ không. Phép kiểm chạy trong trang, không gửi thêm hình để kiểm.">Kiểm con trỏ</button>
       <button id="btn-tam-nhin" disabled title="Ngừng lấy và gửi hình mới.">Tạm dừng nhìn</button>
       <button id="btn-tam-nghe" disabled title="Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại.">Tạm dừng nghe</button>
       <label title="Chọn cách trợ lý hỗ trợ bạn. Đổi hồ sơ để tập trung vào việc đang làm.">Hồ sơ việc <select id="ho-so"></select></label>
@@ -141,8 +141,8 @@
     <summary>Cài đặt</summary>
     <p class="ghi-chu">Lưu trong máy (data/settings.json). Cấu hình gốc vẫn là mặc định; “Về mặc định” bỏ các thay đổi ở đây.</p>
     <dl class="so-do">
-      <dt><label for="cd-giong">Giọng đọc</label></dt>
-      <dd><select id="cd-giong"></select> <span id="cd-giong-chu" class="ghi-chu"></span></dd>
+      <dt id="cd-giong-nhan"><label for="cd-giong">Giọng VieNeu trong máy</label></dt>
+      <dd id="cd-giong-o"><select id="cd-giong"></select> <span id="cd-giong-chu" class="ghi-chu"></span></dd>
       <dt>Giữ máy thức khi phiên bật</dt>
       <dd>
         <label><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn tự khóa</label><br>
