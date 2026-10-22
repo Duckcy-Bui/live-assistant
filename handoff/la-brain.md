@@ -250,3 +250,10 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Phần2 bỏ theo lead05:49: bản nguyênmain351PASS+156subtest93,26s; riêngdeferred+voice_that11PASS. Lead cũng351PASS; lỗi trước trùng reviewvoice chạy song song, không có traceback, chưa kết luận nguyên nhân và không sửa test/app.
 - Test: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q server/brain server/app --basetemp=server/brain/.test-t485-after. Thư mục basetemp do mình tạo đã dọn sau test; logs .test-t485-before.log/.test-t485-after.log giữ nội bộ ignored.
 - Đã gửi hash lead và nhờla-voice review, nói rõla-brain đã dừngtest đểkhôngchồngsuite. Tiếp nhận review/sửa commit nối tiếp nếu cần; khôngAPI/key/GPU/8770, khôngGO mới. Không WIP/stash.
+
+### 2026-10-23T06:01:24+07:00 — T4.85 brain đạt; chờ sửa chuỗi TTS phía voice
+- La-voice review a6ec83d: phần brain ĐẠT. Theo báo cáo reviewer: 83 test liên quan OK; memory_budget + memory_runtime OK. Không phải lượt test mới của la-brain.
+- Giới hạn bằng chứng: test local_reply của brain dùng từng engine giả vieneu_local/Piper riêng lẻ, chưa chứng minh cả chuỗi VieNeu → shop → Piper. Không coi mục tiêu L47 toàn vòng đã hoàn tất.
+- Reviewer tìm lỗi server/voice/speaker.py::_attempt: shop bị budget_denied đặt race.stop và seg.error=budget dù VieNeu0đ còn chạy; VieNeu chậm vẫn có audio nhưng báo lỗi sai; VieNeu chết thì Piper0đ không được thử, không có câu phát. Shop không bị gọi, trần tiền vẫn an toàn.
+- La-voice sở hữu và đang sửa: bỏ tầng không đủ ngân sách, thử tầng sau; chỉ báo budget nếu không tầng nào phát được. Đề nghị gộp bản sửa voice cùng hoặc trước a6ec83d. Chờ hash voice và lead điều phối kiểm tích hợp, tránh hai suite voice chạy song song.
+- Giữ nguyên a6ec83d trên la-brain-t4.85, worktree sạch. Không API/GPU/8770 hay test mới. Lệnh brain khi cần: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m unittest server.brain.test_zero_budget -q.

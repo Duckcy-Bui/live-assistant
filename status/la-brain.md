@@ -124,3 +124,5 @@
 2026-10-23T05:44:55+07:00 — Bắt đầu T4.85/L-47 trên nhánh sạch từ main mới: khoản 0đ qua ngân sách, hedge chưa gửi bị hủy chốt 0 final, điều tra test brain ảnh hưởng test_voice_that. Offline CUDA_VISIBLE_DEVICES=, không API/key thật/GPU/8770; sẽ kiểm cả bộ brain+app theo giao lead.
 
 2026-10-23T05:54:00+07:00 — T4.85/L-47 xong source/test a6ec83df1307a14841fb87d77bafc7c413e5515c trên la-brain-t4.85 từ4d1b9fa. Khoản0 qua trần tiền, local_reply vẫn thử TTS trong máy, hedge admission bị hủy chốt0final kể cả SQLite commit muộn. 360 brain+app +163 subtest PASS; 51 test liên quan PASS. Phần2 không tái hiện (baseline351PASS), lead bỏ lúc05:49; notes ghi nguy cơ test voice chạy song song, chưa kết luận nguyên nhân. Đã gửi lead/nhờ la-voice review, dừng test tránh chồng. Không API/key thật/GPU/8770.
+
+2026-10-23T06:01:24+07:00 — T4.85 a6ec83d: la-voice review phần brain ĐẠT; mục tiêu L-47 toàn chuỗi TTS còn CHỜ bản sửa voice. Reviewer phát hiện shop budget_denied đặt race.stop, báo lỗi thừa khi VieNeu còn chạy và chặn Piper khi VieNeu chết. La-voice đang sửa; đề nghị lead gộp voice cùng/trước brain. Không sửa code voice, không test/API/GPU mới.
