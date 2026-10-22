@@ -8,6 +8,7 @@ import { taoGhiNho } from './memory.js';
 import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
+import { taoCaiDat } from './settings.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -722,6 +723,10 @@ const CAU_THONG_BAO = {
   slow: 'Câu trả lời đang chậm. Bạn có thể dừng chờ và thử lại.',
   turn_cancelled: 'Đã hủy câu trả lời',
   no_current_frame: 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.',
+  // ui-copy mục 13 (L-37): VieNeu trong máy và tầng shop
+  tts_local_recovering: 'Đang khôi phục giọng VieNeu trong máy.',
+  tts_local_ready: 'Giọng VieNeu trong máy đã sẵn sàng.',
+  tts_text_sent: 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.',
   session_stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
 };
 
@@ -880,6 +885,7 @@ const ketNoi = new KetNoi({
         }
         if (m.state) trangThaiXuLy = m.state;
         nhanGiuThuc(m.keep_awake);
+        caiDat.batDau(m.settings, { quanSat: !!m.observe?.available, ghiNho: !!m.memory?.available });
         veXuLy();
         break;
       }
@@ -896,6 +902,9 @@ const ketNoi = new KetNoi({
         break;
       case 'keep_awake':
         nhanGiuThuc(m);
+        break;
+      case 'settings_result':
+        caiDat.nhanKetQua(m);
         break;
       case 'turn_info': {
         const cu = thongTinLuot.get(m.turn) ?? {};
@@ -1040,7 +1049,7 @@ const ketNoi = new KetNoi({
 });
 
 // ---------- Bảng tiền từng lượt (T5.16, L-35) ----------
-const bangTien = taoBangTien({ $ });
+const bangTien = taoBangTien({ $, khiGuiChuShop: () => thongBao(CAU_THONG_BAO.tts_text_sent) });
 
 // ---------- Ghi nhớ qua các buổi (T5.12, websocket.md 4.15) ----------
 const tenHoSoMap = { code: 'Code', nestwidget: 'Nghiên cứu NestWidget', 'viet-tai-lieu': 'Viết tài liệu', chung: 'Chung' };
@@ -1050,6 +1059,9 @@ const ghiNho = taoGhiNho({
   hoSoHienTai: () => $('ho-so').value || 'chung',
   nhatKy,
 });
+
+// ---------- Cài đặt (T5.24, websocket.md 4.17) ----------
+const caiDat = taoCaiDat({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
 
 // ---------- Nút và trạng thái hiển thị ----------
 function capNhatNut() {
@@ -1179,6 +1191,7 @@ function soDo() {
     ghiNho: ghiNho.soDo(),
     bangTien: bangTien.soDo(),
     conTro: kiemCT.ketQua,
+    caiDat: caiDat.soDo(),
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import inspect
 import json
 import logging
 import secrets
@@ -17,7 +18,8 @@ from fastapi.staticfiles import StaticFiles
 
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
-from .inhibit import Inhibitor
+from .inhibit import Inhibitor, default_inhibit_cmd
+from .settings import KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
 log = logging.getLogger("la.app")
@@ -45,6 +47,10 @@ class AppConfig:
     control_token_path: Path | None = None   # T5.4: file token cho POST /control; None = tắt endpoint
     inhibit_cmd: list[str] | None = None     # T5.17 (L-34): lệnh chặn ngủ/khoá khi có phiên bật; None = không chặn
     inhibit_mode: str | None = None          # "suspend" | "idle+suspend"; chỉ để báo trang (keep_awake.mode)
+    # T5.24: lệnh chặn theo chế độ khi đổi lúc chạy; test thay bằng lệnh giả để không chặn ngủ máy thật
+    inhibit_cmd_for: Callable[[str], list[str] | None] = default_inhibit_cmd
+    settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
+    settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False})
 
     @property
     def allowed_origins(self) -> set[str]:
@@ -69,6 +75,15 @@ class Hub:
         self.last_health: dict = {"type": "health", "ready": True, "status": "ready", "problems": []}
         self.inhibitor = Inhibitor(cfg.inhibit_cmd)
         self._ka_last: dict | None = None
+        # T5.24: mặc định = config.toml; data/settings.json ghi đè. Áp chế độ chặn ngủ đã lưu ngay khi khởi động.
+        self.mac_dinh = {"tts_voice": None, "voice_commands": False, **cfg.settings_defaults,
+                         "inhibit": cfg.inhibit_mode or False}
+        self.settings = SettingsStore(cfg.settings_path)
+        self.settings.load()
+        if "inhibit" in self.settings.values:
+            mode = self.settings.values["inhibit"]
+            self.inhibitor.cmd = cfg.inhibit_cmd_for(mode) if mode else None
+            cfg.inhibit_mode = mode or None
 
     def keep_awake(self) -> dict:
         """websocket.md 4.16: trạng thái giữ máy thức đã xác nhận (tiến trình chặn còn sống)."""
@@ -87,6 +102,93 @@ class Hub:
         if push and (force or ka != self._ka_last) and self.active is not None and self.active.welcomed:
             self.active.send_json({"type": "keep_awake", **ka})
         self._ka_last = ka
+
+    # ---------- cài đặt (T5.24, websocket.md 4.17) ----------
+    def settings_values(self) -> dict:
+        return {**self.mac_dinh, **self.settings.values}
+
+    @staticmethod
+    def voice_catalog(session: AppSession) -> list[dict] | None:
+        """Danh sách giọng do voice cung cấp (`voice_catalog()`, sau T4.40); voice chưa hỗ trợ thì None."""
+        fn = getattr(session.voice, "voice_catalog", None)
+        if not callable(fn):
+            return None
+        try:
+            ds = fn()
+        except Exception as e:  # voice lỗi thì coi như chưa có danh sách
+            log.warning("voice_catalog lỗi: %s", type(e).__name__)
+            return None
+        return [{"id": g["id"], "name": g["name"]} for g in list(ds or [])[:50]
+                if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
+
+    def settings_info(self, session: AppSession) -> dict:
+        return {"revision": self.settings.revision, "values": self.settings_values(), "defaults": dict(self.mac_dinh),
+                "overridden": sorted(self.settings.values), "voices": self.voice_catalog(session),
+                "inhibit_supported": self.cfg.inhibit_cmd_for("suspend") is not None,
+                "applied": dict(session.settings_applied), "load_error": self.settings.load_error}
+
+    async def apply_to_session(self, session: AppSession, keys) -> None:
+        """Đưa giọng đọc / lệnh nói tới voice / brain qua hook tuỳ chọn `apply_settings(dict) -> các khoá đã áp`.
+        Chưa có hook thì giữ "pending": đã lưu nhưng chưa có tác dụng (không giả là đã áp)."""
+        vals = self.settings_values()
+        for ten, khoa in (("voice", "tts_voice"), ("brain", "voice_commands")):
+            if khoa not in keys:
+                continue
+            fn = getattr(getattr(session, ten), "apply_settings", None)
+            if not callable(fn):
+                session.settings_applied[khoa] = "pending"
+                continue
+            try:
+                r = fn({khoa: vals[khoa]})
+                if inspect.isawaitable(r):
+                    r = await r
+                session.settings_applied[khoa] = "now" if r and khoa in r else "pending"
+            except Exception as e:
+                log.warning("apply_settings(%s) lỗi: %s", khoa, type(e).__name__)
+                session.settings_applied[khoa] = "error"
+
+    async def on_settings_set(self, conn: Conn, session: AppSession, msg: dict) -> None:
+        rid = msg.get("request_id")
+        if not isinstance(rid, str) or not 0 < len(rid) <= 64:
+            self._notice(conn, "warn", "bad_packet", "settings_set thiếu request_id hợp lệ.")
+            return
+
+        def tra(ok: bool, code: str | None = None, message: str | None = None) -> None:
+            conn.send_json({"type": "settings_result", "request_id": rid, "ok": ok, "code": code, "message": message,
+                            "settings": self.settings_info(session)})
+
+        changes = msg.get("changes")
+        if not isinstance(changes, dict) or not changes:
+            return tra(False, "invalid", "changes phải là object có ít nhất một khoá.")
+        giong = self.voice_catalog(session)
+        for k, v in changes.items():
+            if k not in KHOA:
+                return tra(False, "invalid", f"khoá lạ: {k}")
+            if k == "tts_voice" and v is not None and giong is None:
+                return tra(False, "unsupported", "Phần đọc chưa có danh sách giọng.")
+            loi = kiem_gia_tri(k, v, giong)
+            if loi:
+                return tra(False, "invalid", loi)
+        if msg.get("expected_revision") != self.settings.revision:
+            return tra(False, "conflict", "Cài đặt vừa đổi ở nơi khác. Tải lại rồi thử lại.")
+        moi = dict(self.settings.values)
+        for k, v in changes.items():
+            if v is None or v == self.mac_dinh.get(k):
+                moi.pop(k, None)          # về mặc định của config.toml
+            else:
+                moi[k] = v
+        try:
+            self.settings.save(moi)
+        except OSError as e:
+            log.warning("Không lưu được cài đặt: %s", type(e).__name__)
+            return tra(False, "io_error", "Chưa lưu được cài đặt.")
+        if "inhibit" in changes:
+            mode = self.settings_values()["inhibit"]
+            await self.inhibitor.doi_lenh(self.cfg.inhibit_cmd_for(mode) if mode else None)
+            self.cfg.inhibit_mode = mode or None
+            await self.update_inhibit(force=True)
+        await self.apply_to_session(session, changes.keys())
+        tra(True)
 
     def health_full(self) -> dict:
         if self.cfg.health is None:
@@ -131,6 +233,7 @@ class Hub:
                                  half_duplex_default=not self.cfg.features.get("barge_in", True))
             session.on_active_change = self.update_inhibit
             self.sessions[session.id] = session
+            await self.apply_to_session(session, self.settings.values.keys())   # T5.24: chỉ khoá đã ghi đè
 
         conn = Conn(ws)
         old, self.active = self.active, conn
@@ -151,6 +254,7 @@ class Hub:
             "controls": dict(session.controls), "frame": dict(self.cfg.frame),
             "state": "idle" if session.active else "stopped",
             "keep_awake": self.keep_awake(),
+            "settings": self.settings_info(session),
         })
         conn.welcomed = True
         if resumed:
@@ -279,6 +383,8 @@ class Hub:
                 self._notice(conn, "warn", "bad_packet", f"{t} sai định dạng.")
         elif t == "audio_device":
             await session.set_audio_device(msg)
+        elif t == "settings_set":
+            await self.on_settings_set(conn, session, msg)
         elif t == "turn_commit":
             await session.on_turn_commit(msg)
         elif t == "frame_unchanged":

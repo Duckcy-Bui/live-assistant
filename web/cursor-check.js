@@ -55,14 +55,14 @@ export function ketLuanConTro(mau, cfg = KIEM_CON_TRO) {
   return { ketQua, viTri: viTri.length, mauLon };
 }
 
-// Câu chữ (nháp, chờ la-po chốt ở ui-copy).
+// Câu chữ theo ui-copy mục 14 (la-po 51c6b6c). Câu dương không khẳng định "đã thấy": thuật toán chỉ thấy vùng nhỏ di chuyển.
 export const CHU_CON_TRO = {
   nut: 'Kiểm con trỏ',
-  dangKiem: 'Di chuột qua lại trong cửa sổ đang chia sẻ, trong 5 giây…',
-  thay: 'Đã thấy con trỏ chuột trong hình của cửa sổ đang chia sẻ.',
-  khong_thay: 'Chưa thấy con trỏ trong hình. Trợ lý có thể không biết bạn đang chỉ vào đâu; hãy nói rõ vị trí (vd “dòng thứ ba”), hoặc thử chia sẻ cả màn hình.',
+  dangKiem: 'Di chuột qua lại trong cửa sổ đang chia sẻ trong 5 giây…',
+  thay: 'Phát hiện chuyển động giống con trỏ. Hãy nhìn ảnh xem trước để xác nhận.',
+  khong_thay: 'Chưa thấy con trỏ trong hình. Trợ lý có thể không biết bạn đang chỉ vào đâu; hãy nói rõ vị trí (ví dụ ‘dòng thứ ba’), hoặc thử chia sẻ cả màn hình.',
   man_hinh_doi: 'Cửa sổ đang thay đổi nên chưa kiểm được con trỏ. Giữ yên nội dung rồi thử lại.',
   chua_du: 'Chưa lấy đủ hình để kiểm. Thử lại.',
   chuaChiaSe: 'Chia sẻ cửa sổ trước rồi mới kiểm được con trỏ.',
-  tamNhin: 'Đang tạm dừng nhìn. Bấm “Tiếp tục nhìn” rồi kiểm lại.',
+  tamNhin: 'Đang tạm dừng nhìn. Bấm ‘Tiếp tục nhìn’ rồi kiểm lại.',
 };

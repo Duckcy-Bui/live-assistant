@@ -1,8 +1,10 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 23:00:30 +0700
+Cập nhật: 2026-10-22 23:30:20 +0700
 
 ## Đang làm
+T5.24 (trang Cài đặt): xong phần mình `9eb5cb8` (server/app/settings.py, web/settings.js, websocket.md 4.17; hook tuỳ chọn voice.voice_catalog/apply_settings, brain.apply_settings chờ la-voice/la-brain). `8e52b5c` câu chữ ui-copy 13–14. `5bbdc4a` tts_text_sent (cost.last) + notice tts_local_*. Test: pytest 91, unit 35, smoke-ws 88 (dùng settings_path tạm + inhibit_test_cmd), smoke-firefox 12.
+
 Không làm dở việc nào. Mới nhất (nhánh la-frontend, sau main cc4fe83):
 - `4bb92b0` ui-copy mục 8 bản d6b4647 (web/observe-copy.js).
 - `02d1157` ui-copy mục 11/12; tin `keep_awake` (websocket.md 4.16; Inhibitor chỉ active khi tiến trình chặn sống sau 0,3 s, có khoá); L-36/T4.33 (bỏ "Đang nghĩ kỹ…", notice thinking_deep/llm_drain_incomplete); selector bảng tiền cho QA T5.20: `#bt-bang tr[data-session][data-turn][data-trang-thai]`, `td[data-cot]`, `window.__laTien()`.

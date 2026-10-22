@@ -1,6 +1,6 @@
 // T5.20 chuẩn bị: --plan không mở Firefox/server/GPU. --execute chỉ sau GO GPU của lead.
 import { spawn, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, realpathSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,25 +18,25 @@ async function bounded(promise, ms, name) {
 }
 
 export function parseArgs(args) {
-  const o = { execute: false, duration: 3600, port: 8770 };
+  const o = { execute: false, duration: 3600, port: 8770, ttsMode: 'fake' };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (a === '--execute') o.execute = true;
     else if (a === '--plan') o.execute = false;
-    else if (['--duration-s', '--port', '--run-dir', '--server-revision', '--gpu-grant'].includes(a)) {
+    else if (['--duration-s', '--port', '--run-dir', '--server-revision', '--gpu-grant', '--tts-mode'].includes(a)) {
       if (!args[i + 1]) throw new Error(`Thiếu giá trị ${a}`);
       o[{ '--duration-s': 'duration', '--port': 'port', '--run-dir': 'runDir',
-        '--server-revision': 'revision', '--gpu-grant': 'grant' }[a]] = ['--duration-s', '--port'].includes(a) ? Number(args[++i]) : args[++i];
+        '--server-revision': 'revision', '--gpu-grant': 'grant', '--tts-mode': 'ttsMode' }[a]] = ['--duration-s', '--port'].includes(a) ? Number(args[++i]) : args[++i];
     } else throw new Error(`Không hiểu tham số ${a}`);
   }
-  makePlan(o.duration);
+  makePlan(o.duration, o.ttsMode);
   if (!Number.isInteger(o.port) || o.port < 1024 || o.port > 65535) throw new Error('Cổng không hợp lệ');
   if (o.execute && (!o.runDir || !o.revision || !o.grant)) throw new Error('Execute cần run-dir/server-revision/gpu-grant mới');
   return o;
 }
 
-export function dependenciesReady(tasks) {
-  return makePlan().dependencies.every((id) => {
+export function dependenciesReady(tasks, ttsMode = 'fake') {
+  return makePlan(3600, ttsMode).dependencies.every((id) => {
     const row = tasks.split('\n').find((line) => line.startsWith(`| ${id} |`));
     return row && /\bdone\b/i.test(row.split('|').at(-2));
   });
@@ -49,13 +49,21 @@ function gpuProcesses() {
   });
 }
 
-function rssTree(pid) {
+function processTree(pid) {
   try {
-    const text = readFileSync(`/proc/${pid}/status`, 'utf8');
-    const own = Number(text.match(/^VmRSS:\s+(\d+)/m)?.[1] ?? 0) / 1024;
-    const children = readFileSync(`/proc/${pid}/task/${pid}/children`, 'utf8').trim().split(/\s+/).filter(Boolean).map(Number);
-    return own + children.reduce((sum, child) => sum + rssTree(child), 0);
-  } catch { return 0; }
+    const children = readdirSync(`/proc/${pid}/task`).flatMap((tid) => {
+      try { return readFileSync(`/proc/${pid}/task/${tid}/children`, 'utf8').trim().split(/\s+/).filter(Boolean).map(Number); }
+      catch { return []; }
+    });
+    return [pid, ...[...new Set(children)].flatMap(processTree)];
+  } catch { return []; }
+}
+
+function rssTree(pid) {
+  return processTree(pid).reduce((sum, p) => {
+    try { return sum + Number(readFileSync(`/proc/${p}/status`, 'utf8').match(/^VmRSS:\s+(\d+)/m)?.[1] ?? 0) / 1024; }
+    catch { return sum; }
+  }, 0);
 }
 
 async function freePort(port) {
@@ -77,7 +85,9 @@ export function preload() {
         let m; try { m = JSON.parse(event.data); } catch { return; }
         if (m.type === 'welcome') { sid = m.session_id; qa.welcomes.push({ at_ms: Date.now(), session_id: sid, resumed: m.resumed }); }
         if (m.type === 'assistant_done') qa.done.push({ at_ms: Date.now(), session_id: sid, turn: m.turn,
-          visibility: document.visibilityState, interrupted: !!m.interrupted });
+          visibility: document.visibilityState, interrupted: !!m.interrupted,
+          sentences_total: m.sentences_total ?? null, sentences_played: m.sentences_played ?? null,
+          failed_segs: m.failed_segs ?? null, unplayed_segs: m.unplayed_segs ?? null });
         if (m.type === 'cost') qa.costs++;
       });
     }
@@ -102,10 +112,10 @@ export function preload() {
 
 export async function execute(options) {
   if (!existsSync(PY)) throw new Error('Thiếu venv Python của dự án');
-  if (!dependenciesReady(readFileSync(join(PROJECT, 'TASKS.md'), 'utf8'))) throw new Error('Chưa đủ bản gộp T4.33/T5.15/T5.16/T5.17/T5.18');
+  if (!dependenciesReady(readFileSync(join(PROJECT, 'TASKS.md'), 'utf8'), options.ttsMode)) throw new Error('Chưa đủ bản gộp dependency của biến thể soak');
   execFileSync('git', ['diff', '--quiet', options.revision, 'HEAD', '--', 'server', 'web', 'bench/soak_server.py',
-    'bench/soak_g2.mjs', 'bench/soak_core.mjs'], { cwd: ROOT });
-  execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'server', 'web', 'bench/soak_server.py', 'bench/soak_g2.mjs', 'bench/soak_core.mjs'], { cwd: ROOT });
+    'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
+  execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'server', 'web', 'bench/soak_server.py', 'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
   const runDir = resolve(options.runDir);
   if (!runDir.startsWith(ROOT + sep) || existsSync(runDir)) throw new Error('run-dir cần đường dẫn mới trong project/worktree hiện tại');
   if (!realpathSync(dirname(runDir)).startsWith(realpathSync(ROOT) + sep)) throw new Error('run-dir không được đi qua symlink ra ngoài dự án');
@@ -123,7 +133,7 @@ export async function execute(options) {
   const wrapper = join(runDir, 'firefox-wrapper');
   writeFileSync(wrapper, `#!/bin/bash\nprintf '%s\\n' "$$" > ${shellQuote(join(runDir, 'firefox.pid'))}\nexec /usr/bin/firefox "$@"\n`, { mode: 0o700 });
   const { moFirefox } = await import('../web/tests/firefox-bidi.mjs');
-  const plan = makePlan(options.duration);
+  const plan = makePlan(options.duration, options.ttsMode);
   const report = { schema_version: 1, plan, server_revision: options.revision, gpu_grant: options.grant,
     status: 'RUNNING', started_at: new Date().toISOString(), samples: [], actions: [], utterances: [], violations: [],
     paid_api_calls: 0, shop_usage_gets: 0, actual_soak: true, server_generations: [] };
@@ -143,19 +153,21 @@ export async function execute(options) {
     if (gpuProcesses().length) throw new Error('GPU chưa trống khi restart');
     await freePort(options.port);
     const log = openSync(join(runDir, `server-${report.server_generations.length}.log`), 'ax');
-    server = spawn(PY, ['-m', 'bench.soak_server', '--execute', '--port', String(options.port)], {
+    server = spawn(PY, ['-m', 'bench.soak_server', '--execute', '--port', String(options.port), '--tts-mode', options.ttsMode, '--run-dir', runDir], {
       cwd: ROOT, env: { ...process.env, HF_HUB_OFFLINE: '1', TRANSFORMERS_OFFLINE: '1' }, stdio: ['ignore', log, log] });
     closeSync(log);
     let launchError = null; server.once('error', (error) => { launchError = error; });
     report.server_generations.push({ pid: server.pid, started_at: new Date().toISOString() }); generationAt = performance.now();
-    const deadline = performance.now() + 180000;
+    const deadline = performance.now() + (options.ttsMode === 'vieneu' ? 420000 : 180000);
     while (performance.now() < deadline) {
       if (launchError) throw new Error(`Server QA không mở được: ${launchError.code}`);
       if (server.exitCode !== null || server.signalCode !== null) throw new Error('Server QA exit trước ready');
-      try { const response = await fetch(`http://127.0.0.1:${options.port}/ready`, { signal: AbortSignal.timeout(3000) }); if (response.ok && (await response.json()).ready) return; } catch { /* localhost chưa sẵn */ }
+      try { const response = await fetch(`http://127.0.0.1:${options.port}/ready`, { signal: AbortSignal.timeout(3000) }); if (response.ok && (await response.json()).ready) {
+        if (options.ttsMode === 'vieneu') { const h = await (await fetch(`http://127.0.0.1:${options.port}/health`, { signal: AbortSignal.timeout(3000) })).json(); if (h.vieneu?.state !== 'ready') throw new Error('VieNeu chưa ready'); }
+        return; } } catch { /* localhost chưa sẵn */ }
       await sleep(1000);
     }
-    throw new Error('Whisper không ready sau180s');
+    throw new Error('Model không ready trong hạn startup');
   }
   const jsonEval = async (expression) => JSON.parse(await bounded(ff.chay(`(async()=>JSON.stringify(await (${expression})))()`), 10000, 'BiDi evaluate timeout'));
   const pageSnapshot = () => jsonEval(`({now_ms:Date.now(),visibility:document.visibilityState,
@@ -208,12 +220,19 @@ export async function execute(options) {
       if (elapsed >= nextSample) {
         nextSample = elapsed + plan.sample_s;
         const page = await pageSnapshot(), gpu = gpuProcesses();
+        const serverMetrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(3000) })).json();
+        const ownedPids = new Set(processTree(server.pid));
         const moneyAudit = auditMoney(page, page.done, page.now_ms);
         const sample = { elapsed_s: elapsed, generation: report.server_generations.length, generation_age_s: (performance.now() - generationAt) / 1000,
           server_rss_mib: rssTree(server.pid), browser_rss_mib: rssTree(browserPid),
-          vram_mib: gpu.filter((p) => p.pid === server.pid).reduce((n, p) => n + p.mib, 0), page, moneyAudit };
+          vram_mib: gpu.filter((p) => ownedPids.has(p.pid)).reduce((n, p) => n + p.mib, 0),
+          whisper_vram_mib: gpu.find((p) => p.pid === server.pid)?.mib ?? 0,
+          worker_vram_mib: gpu.find((p) => p.pid === serverMetrics.worker?.pid)?.mib ?? 0,
+          serverMetrics, page, moneyAudit };
         report.samples.push(sample);
-        if (gpu.some((p) => p.pid !== server.pid)) throw new Error('Có tiến trình GPU ngoài slot QA');
+        if (gpu.some((p) => !ownedPids.has(p.pid))) throw new Error('Có tiến trình GPU ngoài slot QA');
+        if (options.ttsMode === 'vieneu' && serverMetrics.worker?.state !== 'ready') report.violations.push({ elapsed_s: elapsed, type: 'worker_not_ready', state: serverMetrics.worker?.state });
+        if (serverMetrics.tts.nonzero_cost || serverMetrics.tts.errors) report.violations.push({ elapsed_s: elapsed, type: 'tts_cost_or_error', tts: serverMetrics.tts });
         if (page.metrics.phien !== 'active') throw new Error('Trang tự dừng phiên');
         if (!auditPass(moneyAudit)) report.violations.push({ elapsed_s: elapsed, type: 'money', ...moneyAudit });
         console.log(JSON.stringify({ elapsed_s: Math.round(elapsed), samples: report.samples.length, done: page.done.length,
@@ -232,10 +251,22 @@ export async function execute(options) {
       await sleep(1000);
     }
     await sleep(3500); // cho cost sau assistant_done kịp hiển thị; không gọi API.
+    report.final_server_metrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(3000) })).json();
     report.final_page = await pageSnapshot(); report.final_money_audit = auditMoney(report.final_page, report.final_page.done, report.final_page.now_ms);
     report.completed_turns = report.final_page.done.length;
+    report.audio_summary = {
+      total_known: report.final_page.done.reduce((n, d) => n + (d.sentences_total ?? 0), 0),
+      played_known: report.final_page.done.reduce((n, d) => n + (d.sentences_played ?? 0), 0),
+      unknown_counts: report.final_page.done.filter((d) => d.sentences_total === null || d.sentences_played === null).length,
+      interrupted_turns: report.final_page.done.filter((d) => d.interrupted).length,
+    };
+    if (report.final_server_metrics.tts.nonzero_cost || report.final_server_metrics.tts.errors) report.violations.push({ type: 'final_tts_cost_or_error', tts: report.final_server_metrics.tts });
+    report.tts_generations = report.server_generations.map((_, i) => ({ generation: i + 1,
+      metrics: i + 1 === report.server_generations.length ? report.final_server_metrics :
+        report.samples.filter((s) => s.generation === i + 1).at(-1)?.serverMetrics ?? null }));
     const injected = report.utterances.filter((u) => !u.skipped).length;
     if (report.completed_turns < Math.max(60, Math.floor(injected * 0.75))) report.violations.push({ type: 'too_few_completed_turns', injected, completed: report.completed_turns });
+    if (options.ttsMode === 'vieneu' && !report.tts_generations.some((g) => g.metrics?.tts.engines.vieneu_local > 0)) report.violations.push({ type: 'no_vieneu_audio_proven' });
     report.background_done = report.final_page.done.filter((d) => d.visibility === 'hidden').length;
     if (report.background_done < 10) report.violations.push({ type: 'background_sample_too_small', count: report.background_done });
     report.status = auditPass(report.final_money_audit) && !report.violations.length ? 'COMPLETED_REVIEW_REQUIRED' : 'FAILED';
@@ -275,6 +306,6 @@ export async function execute(options) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const options = parseArgs(process.argv.slice(2));
-  if (!options.execute) console.log(JSON.stringify(makePlan(options.duration), null, 2));
+  if (!options.execute) console.log(JSON.stringify(makePlan(options.duration, options.ttsMode), null, 2));
   else { const report = await execute(options); if (report.status === 'FAILED') process.exitCode = 1; }
 }

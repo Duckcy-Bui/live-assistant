@@ -46,3 +46,9 @@
 - 2026-10-22 22:55:20 +0700: T4.33 bổ sung 7b2f550 chờreview, parent f2a1fec; 133brain+104subtest,11QA,7appfake PASS. Lead/QA đã nhận nhánh sạch la-brain-t4.33-followup. T5.15 tiếp tục trên la-brain. HOLD API.
 
 - 2026-10-22 23:11:42 +0700: T5.15 XONG chờ review `d283102`. 181 test + 104 subtest PASS sau merge main; thêm 30 test + 15 subtest PASS kiểm cost/observe và VoiceBridge thật với provider/TTS giả. Đã gửi hash/shape cho lead, QA, frontend. Phụ thuộc frontend `2654680` + `f3940e2` đã sẵn. Không API/không sửa ledger thật. T5.11 vẫn PAUSED.
+
+2026-10-22T23:23:10.892942+07:00 — Bắt đầu tiếp T5.11; ưu tiên commit riêng test_config tương thích L-37 theo lead23:20. Đã merge main aa9f578. HOLD API, chỉ test offline.
+
+2026-10-22T23:23:31.662348+07:00 — Xong commit riêng L-37 d4a2a70: test_config đọc chain từ TOML, 11 test +21 subtest PASS offline; đã báo lead. Tiếp T5.11, HOLD API.
+
+2026-10-22T23:33:13.824421+07:00 — Xong hook T5.24 riêng8ce5445 và cost notice2ecff9b, đã gửi lead cherry-pick. T5.11 đang kiểm offline;36test memory PASS, chưa bàn giao. HOLD API.

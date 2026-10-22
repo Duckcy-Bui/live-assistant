@@ -339,6 +339,7 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - **`llm_model`:** model thắng của bản được promote, hoặc `null`. **`models`:** tên model **không trùng** đã thực sự được giữ tiền (mọi revision và hedge); số lần gọi xem `llm_attempts`.
 - **`input_tokens` / `output_tokens`:** `null` khi còn request thiếu usage. Không giả là 0.
 - **`total_vnd` = `llm_vnd` + `tts_vnd`.** **`discarded_vnd`:** chỉ tiền (LLM + TTS) của **bản soạn không được promote**. Hedge thua trong bản đã promote **không** tính vào đây; tiền đó đã nằm trong `llm_vnd`. `discarded_vnd` là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
+- **`tts_text_sent`:** `true` khi lượt đã mở ít nhất một request TTS của shop (hedge 1,0 s hoặc tầng sau), tức chữ câu trả lời đã gửi ra ngoài, **kể cả khi VieNeu thắng sau đó** (L-37, ui-copy mục 13). Brain đặt từ `voice.notice code=tts_text_sent` theo `turn_id`/`tts_request_id`; giữ cả trong `rows`. Chỉ là metadata, không phải bằng chứng phí shop. Trang: lần đầu thấy `true` ở `last` thì báo "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." (không báo lại khi dựng bảng từ `rows`), ô TTS thêm "· Đã gửi chữ sang dịch vụ đọc của shop", dòng có `data-tts-text-sent`, CSV cột `da_gui_chu_giong_shop`.
 - **`tts_by_engine`:** tiền TTS theo engine. Khoá `unknown` (nếu có) tạm chứa tiền **giữ chỗ** của TTS chưa có sự kiện engine; trang hiện "(chưa xác định)", không coi là 0.
 - **Credit:** trang luôn tính `total_vnd / credit_to_vnd` (và tổng phiên/ngày/giờ cũng vậy), **không** dùng `credit_usd` trong event làm tỷ giá. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
 - **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
@@ -387,6 +388,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
 | `thinking_deep` | info | L-11 lượt nặng (brain gửi). Theo L-36/T4.33 model nặng tạm là Haiku; trang hiện `message` của brain ("Đang dùng model nhanh cho câu hỏi này."), không tự ghi "Đang nghĩ kỹ…" |
 | `llm_drain_incomplete` | warn | T4.33/L-36: stream LLM đang đọc nốt ở nền để tính đủ tiền bị ép đóng. Trang: "Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần." |
+| `tts_local_recovering` / `tts_local_ready` | warn / info | L-37: worker VieNeu chết và đang dậy lại / đã dậy lại (bridge chuyển như notice STT; `restarts`, `engine: "vieneu_local"`, không có lượt). Lần sẵn sàng đầu lúc khởi động không báo. Câu chữ ui-copy mục 13 |
 | `stt_recovering` / `stt_recovered` / `stt_unavailable` | warn / info / error | Voice (voice.md mục 13) đang khôi phục / đã khôi phục / chưa khôi phục được nhận giọng nói. Câu chữ ui-copy mục 12 |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
@@ -555,7 +557,7 @@ Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi
 - `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
 
-### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 đã chốt với la-brain theo brain.md mục 9; mặc định tắt)
+### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 đã chốt với la-brain theo brain.md mục 10; mặc định tắt)
 Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
 - **Brain giữ kho ghi chú** (T5.11). Trang chỉ gửi yêu cầu và hiển thị.
 - **Quản lý (list/get/set_enabled/draft_new/save/delete) chạy cục bộ, không gọi API**, và vẫn dùng được sau Dừng phiên. Chỉ `summarize` gọi model; `summarize` chỉ chạy khi phiên đang hoạt động, cho hồ sơ hội thoại hiện tại.
@@ -620,6 +622,38 @@ Máy chủ giữ một tiến trình chặn (`gnome-session-inhibit`, không có
 - Gửi khi trạng thái đổi, và luôn gửi sau `session_start`/`session_stop` khi `supported=true` (để trang thôi chờ xác nhận). Không gửi trước `welcome`.
 
 Trang (ui-copy mục 11): `active` → "Đang giữ máy thức trong lúc phiên bật."; phiên bật mà `active=false` → "Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa."; sau Dừng phiên → "Đã dừng phiên. Đang bỏ giữ máy thức…" tới khi nhận `active=false` → "Đã dừng phiên. Đã bỏ giữ máy thức.". Không báo thành công khi chưa có `active=true`.
+
+### 4.17 Cài đặt chạy (T5.24, GĐ4)
+Mặc định là `config/config.toml`. Trang đổi qua chính `/ws` (đã kiểm Origin lúc bắt tay), **không có endpoint riêng**. Máy chủ lưu phần ghi đè ở `data/settings.json` (`[app].settings_path`): file thường, quyền 0600, ghi nguyên tử, không theo symlink. File chỉ có các khoá dưới đây; không có key hay đường dẫn key. File sai định dạng, quyền rộng hơn 600 hoặc là symlink thì bị bỏ qua (dùng mặc định), kèm `load_error`.
+
+| Khoá | Giá trị | Mặc định lấy từ | Áp dụng |
+|---|---|---|---|
+| `tts_voice` | id trong `voices`, hoặc `null` (giọng mặc định của voice; L-37: "Ngọc Huyền") | voice | Ngay, qua hook `voice.apply_settings` (mục 11.1) |
+| `inhibit` | `"suspend"` (b) \| `"idle+suspend"` (a) \| `false` | `[app].inhibit` | Ngay: bỏ chặn cũ, chặn lại theo chế độ mới, gửi `keep_awake` (4.16) |
+| `voice_commands` | `true` \| `false` | `[brain.policy].voice_commands` | Qua hook `brain.apply_settings` (mục 11.2, la-brain `8ce5445`): `applied="now"` nghĩa là brain đã nhận; có hiệu lực **từ lượt mới**, lượt đang nói/soạn giữ nguyên |
+
+Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ duyệt" khi `welcome.observe.available` / `welcome.memory.available` là `false`.
+
+**`welcome.settings`** (và `settings_result.settings`):
+```json
+{"revision": 3, "values": {"tts_voice": "ngoc_huyen", "inhibit": "suspend", "voice_commands": false},
+ "defaults": {"tts_voice": null, "inhibit": "suspend", "voice_commands": false},
+ "overridden": ["tts_voice"], "voices": [{"id": "ngoc_huyen", "name": "Ngọc Huyền"}],
+ "inhibit_supported": true, "applied": {"tts_voice": "now"}, "load_error": null}
+```
+- `values`: giá trị đang dùng (mặc định + ghi đè). `overridden`: các khoá đang ghi đè.
+- `voices`: danh sách từ `voice.voice_catalog()`. `null` nếu voice chưa hỗ trợ; khi đó không chọn giọng được.
+- `applied[khoá]`: `"now"` (đã có tác dụng ở phiên này), `"pending"` (đã lưu nhưng voice/brain chưa có hook), `"error"`.
+- `revision`: tăng mỗi lần lưu, để phát hiện ghi chồng.
+- `load_error`: `null` | `"unreadable"` | `"unsafe"` | `"invalid"`.
+
+**`settings_set`** (trang → máy chủ):
+```json
+{"type": "settings_set", "request_id": "cd1", "expected_revision": 3, "changes": {"inhibit": "idle+suspend", "tts_voice": null}}
+```
+`null` hoặc giá trị bằng mặc định = bỏ ghi đè. `request_id` 1–64 ký tự, thiếu thì `notice bad_packet`.
+
+**`settings_result`** (máy chủ → trang): `{"type": "settings_result", "request_id", "ok", "code", "message", "settings"}`. `code`: `invalid` (khoá lạ, giá trị sai, giọng không có trong danh sách), `unsupported` (đổi giọng khi `voices` là `null`), `conflict` (`expected_revision` cũ), `io_error` (không ghi được file). Đổi `inhibit` thì `keep_awake` mới được gửi **trước** `settings_result`.
 
 ## 5. Kết nối lại
 **Trang:**
@@ -747,6 +781,14 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 | `user.utterance {turn, speech_end_ms, turn_final_ms, …}` | Ghi mốc `speech_end_ms`, `turn_final_ms` của lượt (cho `ctx.turn_timing`) |
 | Sự kiện khác | Chỉ chuyển tiếp |
 
+**Cài đặt chạy (T5.24, tuỳ chọn, la-voice làm sau T4.40):**
+- `voice_catalog() -> list[{"id": str, "name": str}]`: danh sách giọng VieNeu chọn được.
+- `apply_settings({"tts_voice": id | None}) -> set[str]`: đổi giọng cho các câu sau; trả các khoá đã áp. `None` = giọng mặc định.
+
+Chưa có hai hàm này thì trang không chọn được giọng. FakeVoice đã có bản giả.
+
+**Đã gửi chữ cho giọng shop (L-37, chốt với la-voice và la-brain):** ngay trước khi mở mỗi request TTS shop, `SpeechStream` phát qua emit của brain `{"type": "voice.notice", "code": "tts_text_sent", "turn_id", "seg", "attempt", "engine": "openai"|"gemini", "model", "tts_request_id"}`, mỗi request một lần, không kèm chữ. `voice.cost` của request đó có `text_sent: true`. Event này không đi qua `VoiceBridge._emit`; brain chuyển thành `cost.last.tts_text_sent` (mục 4.8).
+
 ### 11.2 Brain (`BrainLike`, la-brain viết adapter)
 `brain_factory(ctx, voice) -> BrainLike` với `welcome_info()`, `resume_messages()`, `on_voice_event(ev)`, `on_client(msg)`, `on_disconnect()`, `close()`.
 
@@ -764,6 +806,8 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 | `await stop_session(by="voice")` | Lệnh nói "dừng phiên" (L-10) |
 | `next_turn()` | Số lượt cho `text_in` |
 | `turn_timing(turn)` | `{tts_first_byte_ms, playback_start_ms, output_latency_ms, client_stopped_ms}` của lượt, theo đồng hồ máy chủ |
+
+**Cài đặt chạy (T5.24, tuỳ chọn, la-brain):** `apply_settings({"voice_commands": bool}) -> set[str]` trên phiên brain: bật/tắt lệnh nói cho các lượt sau, trả các khoá đã áp. App gọi khi trang lưu, và khi tạo phiên mới nếu file cài đặt có ghi đè. Chưa có hàm thì `applied.voice_commands = "pending"`. FakeBrain đã có bản giả.
 
 ### 11.3 Chạy (L-24)
 ```bash

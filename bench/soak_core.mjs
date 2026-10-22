@@ -1,12 +1,13 @@
 // Hàm thuần T5.20: kế hoạch, WAV fixture, đối chiếu bảng tiền. Không spawn/network/GPU.
 import { createHash } from 'node:crypto';
 
-export function makePlan(durationS = 3600) {
+export function makePlan(durationS = 3600, ttsMode = 'fake') {
+  if (!['fake', 'vieneu'].includes(ttsMode)) throw new Error('Chỉ hỗ trợ fake hoặc vieneu, không TTS shop');
   if (!Number.isFinite(durationS) || durationS < 3600) throw new Error('Soak cần ít nhất3600s');
   return {
     duration_s: durationS, interval_s: 45, sample_s: 10,
-    dependencies: ['T4.33', 'T5.15', 'T5.16', 'T5.17', 'T5.18'],
-    needs_gpu_grant: true, brain: 'fake', tts: 'fake', whisper: 'real-cached-only',
+    dependencies: ['T4.33', 'T5.15', 'T5.16', 'T5.17', 'T5.18', ...(ttsMode === 'vieneu' ? ['T4.40'] : [])],
+    needs_gpu_grant: true, brain: 'fake', tts: ttsMode === 'vieneu' ? 'vieneu_local+shop_guard+piper' : 'fake', whisper: 'real-cached-only',
     paid_api_calls: 0, shop_usage_gets: 0, acceptance: 'UNRUN',
     faults: [
       { at_s: 600, type: 'ws_close', code: 4008, expect: 'resumed-same-session' },

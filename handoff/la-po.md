@@ -1,13 +1,24 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 23:12:34 +0700.
+Cập nhật: 2026-10-22 23:36:32 +0700.
 
-## Đang làm T5.23 và câu chữ con trỏ
+## Đang làm T5.25 — rà câu chữ tĩnh
 
-- Theo L-37: ui-copy/user-guide chuyển giọng chính VieNeu chạy trong máy; bảng25 giọng từ la-voice commit18f2bf1. Ngọc Huyền là ID dự án; Hải Đăng là mặc định gói, Minh Quân chỉ bí danh. Chờ đọc bảng để sao đúng ID/nam-nữ/vùng. Config: [[tts.chain]] engine=vieneu_local, voice=ID, có khi T4.40 gộp.
-- Cần nói rõ riêng tư: VieNeu đọc trong máy; hedge/fallback shop mở thì chữ đọc vẫn ra ngoài, dù VieNeu thắng sau đó. Không hứa toàn phiên không tốn API vì LLM vẫn dùng shop. L-36 HOLD mọi API giữ nguyên.
-- Frontend xin duyệt T5.21 kiểm con trỏ ở ce2f456 và nhãn TTS chưa rõ2654680; kiểm nguồn trước khi chốt mức chắc chắn của câu “Đã thấy”. Không thực thi portal/model/API.
-- Chỉ docs, commit mới phải cherry-pick riêng; v4 23e4712 và JPEG0,9 vẫn ngoài main. T5.22 đã cherry-pick1bcffe0, lead chấp nhận cổng coral18/20.
+- Đã so thêm Cài đặt T5.24 và bản frontend 5bbdc4a; lấy main f91f27d để chốt mốc dòng hiện tại. Sẽ duyệt trong ui-copy mục 15, tách đã lưu/chưa áp dụng, sửa lời hứa khóa màn hình. Con trỏ/nhãn gửi chữ shop đã sửa ở frontend được ghi là đã xử lý, không giao trùng. Đang viết bảng lỗi stop, lỗi giao thức, sức khỏe hệ thống, bảng tiền và nhật ký kỹ thuật. Chưa sửa code; API 0đ, L-36 giữ nguyên.
+
+- Nguồn snapshot **main 0a14ba6b8ea6814e2dff7b7f983e90c4e2c3a1b3**, đã lấy vào nhánh riêng nhưng không gộp v4 vào main. Rà mọi chữ trang/nhật ký hiển thị và notice server so ui-copy; công cụ graph không có, dùng tìm chuỗi/đọc nguồn.
+- Đầu ra docs/spec/t5.25-ui-copy-review.md: file:dòng, câu cũ → câu mới, lý do/owner; bổ sung ui-copy khi thiếu. Không sửa web/server/config, không chạy browser/app/model/API.
+- Cần tránh hứa quá về con trỏ/giữ máy thức/khôi phục/giọng local/tiền; không thay tên model/giọng mà người dùng cần để đối soát bằng mã nội bộ khác. Commit docs phải cherry-pick riêng để v4 vẫn giữ ngoài main.
+
+## T5.23 và câu chữ T5.21 xong — CHERRY-PICK DOCS RIÊNG
+
+- **51c6b6c2fb7e713eea2b89bb9277bd16410d405d**, chỉ docs/spec/ui-copy.md, user-guide.md, vieneu-voices.md. TASKS đã review, đã báo lead/frontend/voice qua Herdr; đọc lại thấy thông điệp đã gửi hoặc trong hàng đợi và ô nhập trống. **Chỉ cherry-pick commit này, không merge la-po vì v4 còn giữ riêng.**
+- L-37: VieNeu trong máy → gpt-4o-mini-tts shop → Piper. Ngọc Huyền là mặc định dự án. Phần T4.40 đang tích hợp; không tự nhận app đã dùng VieNeu khi code/config chưa có. Khi đã có mục [[tts.chain]] engine=vieneu_local, đổi voice theo bảng rồi khởi động lại sau Dừng phiên/đợi nền kết thúc.
+- Bảng25 giọng do la-voice18f2bf1 cung cấp, đã so trực tiếp asset vieneu/assets/voices_v3_turbo.json của gói3.8.3 trong cache được phép đọc: đúng25 ID/giới tính/vùng và thứ tự, SHA nguồn ghi trong bảng. Hải Đăng là mặc định gói; Minh Quân là bí danh, không giọng thứ26. Giữ đúng dấu/hoa thường. Không nạp model hoặc nghe thử cho việc so bảng.
+- Riêng tư: VieNeu/Piper tạo giọng trong máy; LLM vẫn gửi chữ/bối cảnh/hình được phép. **Ngay khi shop request mở, chữ câu trả lời đã ra ngoài dù VieNeu thắng sau đó.** Copy cần thông báo gửi chữ ở mốc đó, không chỉ lúc giọng shop thắng. Không đặt tên notice mới, cần voice/frontend chốt tín hiệu nếu thiếu. L-36 HOLD vẫn giữ; guide hiện hướng dẫn --fake, không tự thử API.
+- ui-copy mục13 duyệt nhãn engine unknown của2654680: “Chưa rõ giọng: {số tiền}đ (chưa xác định)”; thiếu số thì đang cập nhật, không điền0. VieNeu/Piper0đ chỉ là tiền API giọng, không miễn phí LLM hoặc shop đã gọi.
+- ui-copy mục14 T5.21: nút Kiểm con trỏ; câu dương **“Phát hiện chuyển động giống con trỏ. Hãy nhìn ảnh xem trước để xác nhận.”** thay câu chắc chắn “Đã thấy…”, vì thuật toán chỉ theo vùng nhỏ di chuyển. Tooltip **“Phép kiểm chạy trong trang, không gửi thêm hình để kiểm.”** Luồng chia sẻ thường vẫn hoạt động; không hứa toàn phiên không gửi hình. Các câu thiếu mẫu/nội dung đổi/chưa chia sẻ/tạm dừng nhìn giữ đúng ý nháp. Frontend cần cập nhật code/câu trong docs/spike/g2-05.md tương ứng và giữ kiểm bằng mắt ở buổi G2.
+- Kiểm offline: nguồn18f2bf1/asset/hash/25hàng đúng, metadata default/bí danh; bảng/link/anchor/UTF-8/khoảng trắng/fence/git show --check; chỉ3docs, v4 nguyên so23e4712 vàchưaởmain, worktree sạch. Không API/key/token/model/TTS/STT/server/GPU/thiếtbị,0đ.
 
 ## T5.22 xong — CHERRY-PICK DOCS RIÊNG
 
