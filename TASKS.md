@@ -44,15 +44,20 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 ## GĐ2: MVP (bắt đầu chuẩn bị 22/10; một số API có thể đổi sau khi chủ dự án duyệt GĐ1)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
-| T4.1 | Brain runtime: provider async có cancel/aclose thật, hedge theo L-11, ledger chi phí, kèm khung mới nhất mỗi lượt theo L-13, bộ điều phối lượt (voice → brain → speaker) | la-brain | Test với provider giả: hedge, cancel, timeout 8 s/12 s, đúng tiền của loser; chạy được 1 lượt thật ≤ vài chục đồng | review (48 test; smoke LLM3.04525đ; chờ QA/app/voice tích hợp) |
+| T4.1 | Brain runtime: provider async có cancel/aclose thật, hedge theo L-11, ledger chi phí, kèm khung mới nhất mỗi lượt theo L-13, bộ điều phối lượt (voice → brain → speaker) | la-brain | Test với provider giả: hedge, cancel, timeout 8 s/12 s, đúng tiền của loser; chạy được 1 lượt thật ≤ vài chục đồng | done (5d51b1a+c71227a gộp 126706c) |
 | T4.2 | Voice session.py + trace theo L-14, nối speaker | la-voice | Test pass; trace JSONL có đủ các mốc L-14, không có text/audio | doing |
-| T4.3 | server/app nối module thật: ping đồng bộ đồng hồ, trang báo `playback_start_ms` và `outputLatency`, đồng hồ chi phí trên UI, nút L-10 | la-frontend | Chạy được cả vòng với fake; có lệnh chạy app đầy đủ ở 127.0.0.1 | review (la-frontend `0c814fa`; brain thật chờ T4.1 `make_brain_factory`) |
-| T4.4 | Test tích hợp GĐ2 trên bản gộp; bộ đo độ trễ đầu cuối; công cụ đo `output_latency_ms` bằng click (phối hợp la-voice) | la-qa | Bộ test chạy trên main, xuất báo cáo theo G2-TEST-PLAN | doing (main 9bf9ab4; WS fake 39 pass; bench trace/click offline) |
+| T4.3 | server/app nối module thật: ping đồng bộ đồng hồ, trang báo `playback_start_ms` và `outputLatency`, đồng hồ chi phí trên UI, nút L-10 | la-frontend | Chạy được cả vòng với fake; có lệnh chạy app đầy đủ ở 127.0.0.1 | done (gộp fef5c1a) |
+| T4.4 | Test tích hợp GĐ2 trên bản gộp; bộ đo độ trễ đầu cuối; công cụ đo `output_latency_ms` bằng click (phối hợp la-voice) | la-qa | Bộ test chạy trên main, xuất báo cáo theo G2-TEST-PLAN | done (c8f3037 gộp 64e996d) |
 | T4.5 | Hướng dẫn chạy GĐ2 cho chủ dự án (1 trang) và chốt kịch bản buổi nghiệm thu theo bản thiết kế đã duyệt | la-po | `docs/spec/g2-quickstart.md` | done (e4be928, la-lead đã review và gộp) |
-| T4.6 | Gộp, chạy thử đầu cuối (fake rồi API thật ít), chuẩn bị buổi nghiệm thu | la-lead | Chạy được 10 phút không lỗi trước khi mời chủ dự án | todo |
+| T4.6 | Gộp, chạy thử đầu cuối (fake rồi API thật ít), chuẩn bị buổi nghiệm thu | la-lead | Chạy được 10 phút không lỗi trước khi mời chủ dự án | doing (bản thật chạy từ main 20:18; tự test 9 lượt 20:21–20:26, xem docs/spike/t4.6-lead-selftest-20261022.md; chờ T4.10–T4.12 rồi chạy lại 10 phút) |
+| T4.10 | Sửa lỗi TTS từ tự test (`docs/spike/t4.6-lead-selftest-20261022.md`): (1) L-27: TTS bị từ chối ngân sách lúc soạn sẵn thì hoãn tới promote, không bỏ câu (D02/G02 mất câu đầu); (2) `gpt-4o-mini-tts` không trả header trong 6 s, hay rơi vào request thứ 3 trở đi: tìm nguyên nhân (keep-alive chết? shop giới hạn song song?), đo rồi đề xuất cách giảm (timeout ngắn hơn, hedge sang Piper, đổi thứ tự chuỗi L-12); (3) log WARNING mỗi lần TTS lỗi/chuyển dự phòng: engine, seg, mã lỗi, không chữ, không key; (4) kiểm vì sao Gemini TTS ra 24đ/câu | la-voice | Test tái hiện + test sửa pass; `bench/live_selftest.py` ≥8 lượt không mất câu nào, ghi số lần chuyển dự phòng | todo |
+| T4.11 | L-27/L-28 phía brain: schema cho `speculative_cap_vnd` ≤40, `config/config.toml` = 40, `config/SCHEMA.md`; "nghĩ kĩ" = "nghĩ kỹ" (NFC, bỏ dấu câu đầu câu) | la-brain | Test config/session pass | todo |
+| T4.12 | Nhận `bench/live_selftest.py` (la-lead viết). Cập nhật PRE-08 và `test_brain_budget` theo L-27. Sau khi gộp T4.10/T4.11: chạy lại ≥16 lượt, báo p50/p90 từng chế độ, số lần mất câu/chuyển dự phòng, tiền | la-qa | `bench/results/…` + báo cáo | todo |
+| T4.13 | `bin/live-assistant`: Ctrl+C/TERM phải thoát mã 0 (hiện 143 vì `set -e` + `wait` trong trap). Đổi tên field giả `first_audio_sent_ms` trong `server/app/fakes.py` theo L-14 | la-frontend | Chạy thử Ctrl+C ra mã 0; test app pass | todo |
+| T4.14 | Cập nhật `docs/spec/g2-quickstart.md` và kịch bản buổi G2 theo bản hiện tại: chạy bằng `bin/live-assistant`, cửa sổ chờ 5 s, gửi ngay bằng "xong"/"hết"/Enter/Space, "nghĩ kỹ", cách đo L-21, giới hạn đã biết (TTS dự phòng, STT) | la-po | 2 file đã cập nhật, la-lead review | todo |
 
 ## GĐ4 chuẩn bị và kịch bản GĐ3
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
 | T4.7 | Hướng dẫn dùng hằng ngày, kịch bản nghiệm thu GĐ3 gộp M1–M3 | la-po | `docs/spec/user-guide.md`, `docs/spec/g3-owner-session.md` | done (3a774a1, la-lead đã review và gộp) |
-| T4.9 | Mẫu nhật ký GĐ4 ba ngày và sổ tay vận hành | la-po | `docs/spec/g4-trial-log.md`, `docs/ops-runbook.md` | review (7d0f792; mẫu 3 ngày + runbook, chưa chạy vận hành) |
+| T4.9 | Mẫu nhật ký GĐ4 ba ngày và sổ tay vận hành | la-po | `docs/spec/g4-trial-log.md`, `docs/ops-runbook.md` | done (7d0f792 gộp 5068ac0) |

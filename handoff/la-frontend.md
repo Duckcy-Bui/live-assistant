@@ -1,9 +1,9 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 20:08:03 +0700
+Cập nhật: 2026-10-22 20:12:58 +0700
 
 ## Đang làm
-T4.8 (giao diện theo `docs/spec/ui-copy.md` + `bin/live-assistant`). Phần của mình đã xong, chờ review. Nhánh `la-frontend`, commit `52254df` (T4.8 chính ở `9167032`, đã merge main `55b8fa4`). T4.3 đã gộp vào main (`c754076`).
+T4.8 (giao diện theo `docs/spec/ui-copy.md` + `bin/live-assistant`). Phần của mình đã xong, chờ review. Nhánh `la-frontend`, commit `7a473ba` (T4.8 chính ở `9167032`; wiring brain thật ở `7a473ba`; đã merge main `a70e458`). T4.3 đã gộp vào main (`c754076`).
 
 ## Xong đến đâu
 - **Trang**:

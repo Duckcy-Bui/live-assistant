@@ -16,3 +16,5 @@
 - 2026-10-22T19:42:18+07:00 | doing | T4.1 runtime async/ledger đã có; đang nối L17/L22 và Speaker budget=turn_gate; chưa gọi API thêm.
 
 - 2026-10-22T20:05:43+07:00 | review | T4.1 +L24-L26: 48 test offline PASS, smoke1 LLM thật3.04525đ estimated; commit9bfb0d9 + commit L26 kế tiếp. Chưa mic→loa/G2, cần app/voice gộp và QA tích hợp. Không bật service.
+
+- 2026-10-22T20:13:01+07:00 | done/review | T4.6 hỗ trợ ráp: app_adapter5d51b1a +fixảnh1280 commit tiếp, startup thật HTTP200/WSwelcome4profiles/pong PASS,0LLM/0TTS; đã dừng tiến trình thử. Bằng chứng server/brain/startup-20261022.json. Chờ QA/lead tích hợp mic→loa, không claimG2.

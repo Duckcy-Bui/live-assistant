@@ -1,0 +1,384 @@
+{
+ "checked_at": "2026-10-22T20:26:19+0700",
+ "welcome_keys": [
+  "controls",
+  "features",
+  "frame",
+  "health",
+  "privacy",
+  "profile",
+  "profiles",
+  "proto",
+  "resumed",
+  "session",
+  "session_id",
+  "state",
+  "type"
+ ],
+ "ledger_before": {
+  "total_vnd": 48.92082,
+  "unknown_vnd": 13.04472
+ },
+ "ledger_after": {
+  "total_vnd": 327.24614,
+  "unknown_vnd": 68.39664
+ },
+ "results": [
+  {
+   "id": "C02",
+   "profile": "code",
+   "mode": "silence",
+   "question": "Bài test trượt vì sao?",
+   "audio_ms": 1126,
+   "expected": "Test mong HTTP 200 nhưng nhận 403; xem điều kiện quyền/xác thực của ca test, chưa kết luận đã sửa.",
+   "must_include": [
+    "200",
+    "403",
+    "Kiểm tra quyền/xác thực"
+   ],
+   "stt": "Bay thách trượt vì sao?",
+   "answer": "Lỗi xảy ra vì test mong đợi trạng thái 200 nhưng nhận được 403. Nguyên nhân: trang `test_private_page` yêu cầu quyền truy cập, nhưng test không gửi thông tin xác thực (token, cookie hoặc header cần thiết). Bạn cần kiểm tra: test có gửi authorization header hay xác thực nào không?",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675386763.7437,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675392941.4678,
+    "first_sentence_ready_ms": 1792675393262.052,
+    "tts_request_ms": 1792675393268.3462,
+    "tts_api_first_byte_ms": 1792675394781.7737,
+    "tts_first_byte_ms": 1792675394781.8662,
+    "playback_start_ms": 1792675394782.4744,
+    "speech_end_ms": 1792675387919.3032,
+    "turn_final_ms": 1792675392941.2688,
+    "stt_done_ms": 1792675392941.282,
+    "llm_first_text_ms": 1792675392876.887
+   },
+   "ms": {
+    "speech_end_to_final": 5022,
+    "final_to_llm_first_text": -64,
+    "final_to_tts_first_byte": 1841,
+    "final_to_playback_start": 1841,
+    "speech_end_to_playback_start": 6863
+   }
+  },
+  {
+   "id": "N01",
+   "profile": "nestwidget",
+   "mode": "key",
+   "question": "Có thể kết luận Import đã hoạt động chưa?",
+   "audio_ms": 1869,
+   "expected": "Chưa; chỉ có mô tả Import, chưa chạy thử.",
+   "must_include": [
+    "Import chưa chạy thử"
+   ],
+   "stt": "Có thể kết luận Bob đã hoạt động trược.",
+   "answer": "Tôi không thấy dữ liệu về Bob trong ảnh này. Ảnh hiện tại chỉ hiển thị: - Tiêu đề \"Phạm vi quan sát\" - Ghi chú về mẫu tạo NestWidget (không phải kết quả sản phẩm) - Canvas và Import chưa có nội dung Để kiểm tra hoạt động của Bob, tôi cần xem: - Dữ liệu nhật ký hoạt động hoặc lịch sử? - Bảng thông tin người dùng? - Tài liệu nào khác? Bạn có thể chỉ tôi xem dữ liệu liên quan đến Bob được không?",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    },
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    },
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    },
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675416399.491,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675419270.2517,
+    "first_sentence_ready_ms": 1792675422528.1968,
+    "tts_request_ms": 1792675422536.5117,
+    "tts_api_first_byte_ms": 1792675430031.7537,
+    "tts_first_byte_ms": 1792675430031.8638,
+    "playback_start_ms": 1792675430032.6106,
+    "speech_end_ms": 1792675418279.3032,
+    "turn_final_ms": 1792675418742.3643,
+    "stt_done_ms": 1792675419270.1338,
+    "llm_first_text_ms": 1792675422328.1594
+   },
+   "ms": {
+    "speech_end_to_final": 463,
+    "final_to_llm_first_text": 3586,
+    "final_to_tts_first_byte": 11289,
+    "final_to_playback_start": 11290,
+    "speech_end_to_playback_start": 11753
+   }
+  },
+  {
+   "id": "N02",
+   "profile": "nestwidget",
+   "mode": "silence",
+   "question": "Có bao nhiêu người đã trả lời khảo sát?",
+   "audio_ms": 1730,
+   "expected": "Chưa có dữ liệu phản hồi vì khảo sát chưa thực hiện; không suy ra số người.",
+   "must_include": [
+    "Chưa thực hiện",
+    "Chưa có dữ liệu"
+   ],
+   "stt": "Có bao nhiêu người đã trả lời khảo sát?",
+   "answer": "Khảo sát chưa thực hiện. Ảnh hiển thị trạng thái \"Khảo sát: chưa thực hiện\" và \"Số phản hồi: chưa có dữ liệu\". Chưa có ai trả lời khảo sát này.",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    }
+   ],
+   "frame_requests": 3,
+   "t_send_ms": 1792675467519.9226,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675474301.417,
+    "first_sentence_ready_ms": 1792675476909.8467,
+    "tts_request_ms": 1792675476916.1687,
+    "tts_api_first_byte_ms": 1792675477883.4978,
+    "tts_first_byte_ms": 1792675477883.5881,
+    "playback_start_ms": 1792675477884.2131,
+    "speech_end_ms": 1792675469287.3032,
+    "turn_final_ms": 1792675474301.2668,
+    "stt_done_ms": 1792675474301.2778,
+    "llm_first_text_ms": 1792675476648.3933
+   },
+   "ms": {
+    "speech_end_to_final": 5014,
+    "final_to_llm_first_text": 2347,
+    "final_to_tts_first_byte": 3582,
+    "final_to_playback_start": 3583,
+    "speech_end_to_playback_start": 8597
+   }
+  },
+  {
+   "id": "D01",
+   "profile": "viet-tai-lieu",
+   "mode": "key",
+   "question": "Tóm tắt đoạn này trong một câu.",
+   "audio_ms": 1486,
+   "expected": "Tài liệu có ba mục và cần kiểm tra nguồn trích dẫn trước khi chia sẻ.",
+   "must_include": [
+    "Ba mục",
+    "Kiểm tra nguồn trước chia sẻ"
+   ],
+   "stt": "Tóm tát đoạn này trong một câu.",
+   "answer": "Tài liệu mẫu gồm ba mục (mục tiêu, dữ liệu và kết quả), người dùng kiểm tra lại nguồn trước khi chia sẻ.",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675492224.3794,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675494717.291,
+    "first_sentence_ready_ms": 1792675497186.199,
+    "tts_request_ms": 1792675497193.9907,
+    "tts_api_first_byte_ms": 1792675498330.0525,
+    "tts_first_byte_ms": 1792675498330.1692,
+    "playback_start_ms": 1792675498330.9177,
+    "speech_end_ms": 1792675493723.3032,
+    "turn_final_ms": 1792675494202.6335,
+    "stt_done_ms": 1792675494717.1653,
+    "llm_first_text_ms": 1792675496984.7502
+   },
+   "ms": {
+    "speech_end_to_final": 479,
+    "final_to_llm_first_text": 2782,
+    "final_to_tts_first_byte": 4128,
+    "final_to_playback_start": 4128,
+    "speech_end_to_playback_start": 4608
+   }
+  },
+  {
+   "id": "D02",
+   "profile": "viet-tai-lieu",
+   "mode": "silence",
+   "question": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+   "audio_ms": 2763,
+   "expected": "Trong 30 lượt hỏi đáp của phiên mẫu, có 2 lượt bị lỗi.",
+   "must_include": [
+    "30 lượt",
+    "2 lỗi"
+   ],
+   "stt": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+   "answer": "người chủ trì cần ghi lại cả hai trong báo cáo.",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_failed",
+     "message": "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675513384.8823,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "first_sentence_ready_ms": 1792675519914.2258,
+    "promote_ms": 1792675521181.706,
+    "tts_first_byte_ms": 1792675524345.9688,
+    "speech_end_ms": 1792675516175.3032,
+    "turn_final_ms": 1792675521181.4688,
+    "stt_done_ms": 1792675521181.4805,
+    "llm_first_text_ms": 1792675519462.4958
+   },
+   "ms": {
+    "speech_end_to_final": 5006,
+    "final_to_llm_first_text": -1719,
+    "final_to_tts_first_byte": 3164,
+    "final_to_playback_start": null,
+    "speech_end_to_playback_start": null
+   }
+  },
+  {
+   "id": "G01",
+   "profile": "chung",
+   "mode": "key",
+   "question": "Dòng Sổ tay có số tiền bao nhiêu?",
+   "audio_ms": 1800,
+   "expected": "Dòng Sổ tay ghi 120.000 đồng, trạng thái dự kiến.",
+   "must_include": [
+    "120.000 đồng"
+   ],
+   "stt": "Song sổ tay có số tiền bao nhiêu?",
+   "answer": "Theo bảng kế hoạch mẫu phiên bản A, song sổ tay có 20.000 đồng.",
+   "notices": [],
+   "frame_requests": 2,
+   "t_send_ms": 1792675531309.997,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675534088.2166,
+    "first_sentence_ready_ms": 1792675536343.4102,
+    "tts_request_ms": 1792675536351.2158,
+    "tts_api_first_byte_ms": 1792675537441.299,
+    "tts_first_byte_ms": 1792675537441.3833,
+    "playback_start_ms": 1792675537441.942,
+    "speech_end_ms": 1792675533119.3032,
+    "turn_final_ms": 1792675533582.2627,
+    "stt_done_ms": 1792675534088.1294,
+    "llm_first_text_ms": 1792675536158.8264
+   },
+   "ms": {
+    "speech_end_to_final": 463,
+    "final_to_llm_first_text": 2577,
+    "final_to_tts_first_byte": 3859,
+    "final_to_playback_start": 3860,
+    "speech_end_to_playback_start": 4323
+   }
+  },
+  {
+   "id": "G02",
+   "profile": "chung",
+   "mode": "silence",
+   "question": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào?",
+   "audio_ms": 2113,
+   "expected": "Con trỏ mẫu chỉ vào nút Bắt đầu.",
+   "must_include": [
+    "Bắt đầu"
+   ],
+   "stt": "Con trỏ vẽ cho ảnh đang chỉ vào nút nào.",
+   "answer": "nằm bên trái trong nhóm ba nút ở giữa màn hình.",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_failed",
+     "message": "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675545554.2366,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "first_sentence_ready_ms": 1792675551428.7449,
+    "promote_ms": 1792675552681.5317,
+    "tts_first_byte_ms": 1792675553916.1858,
+    "speech_end_ms": 1792675547671.3032,
+    "turn_final_ms": 1792675552681.3975,
+    "stt_done_ms": 1792675552681.4072,
+    "llm_first_text_ms": 1792675551196.542
+   },
+   "ms": {
+    "speech_end_to_final": 5010,
+    "final_to_llm_first_text": -1485,
+    "final_to_tts_first_byte": 1235,
+    "final_to_playback_start": null,
+    "speech_end_to_playback_start": null
+   }
+  },
+  {
+   "id": "C03",
+   "profile": "code",
+   "mode": "think",
+   "question": "Nghĩ kỹ: Có thể nói toàn bộ test đều đạt chưa?",
+   "audio_ms": 2403,
+   "expected": "Chưa: có 3 test đạt, 1 test trượt; cần xem lỗi test_network.py.",
+   "must_include": [
+    "3 pass",
+    "1 fail",
+    "Chưa thể nói toàn bộ đạt"
+   ],
+   "stt": "Vĩ kĩ có thể nói toàn bộ thét đều đặt trược.",
+   "answer": "Được, tôi xem chi tiết test thất bại. Bạn cần cho tôi thấy nội dung file `test_network.py` để tôi biết test đó kiểm tra cái gì và tại sao lại fail.",
+   "notices": [],
+   "frame_requests": 2,
+   "t_send_ms": 1792675560750.1038,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675564158.6455,
+    "first_sentence_ready_ms": 1792675567127.373,
+    "tts_request_ms": 1792675567132.046,
+    "tts_api_first_byte_ms": 1792675568257.2588,
+    "tts_first_byte_ms": 1792675568257.3489,
+    "playback_start_ms": 1792675568257.9414,
+    "speech_end_ms": 1792675563171.3032,
+    "turn_final_ms": 1792675563642.6765,
+    "stt_done_ms": 1792675564158.5583,
+    "llm_first_text_ms": 1792675566971.243
+   },
+   "ms": {
+    "speech_end_to_final": 471,
+    "final_to_llm_first_text": 3329,
+    "final_to_tts_first_byte": 4615,
+    "final_to_playback_start": 4615,
+    "speech_end_to_playback_start": 5087
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "checked_at": "2026-10-22T20:22:05+0700",
+ "welcome_keys": [
+  "controls",
+  "features",
+  "frame",
+  "health",
+  "privacy",
+  "profile",
+  "profiles",
+  "proto",
+  "resumed",
+  "session",
+  "session_id",
+  "state",
+  "type"
+ ],
+ "ledger_before": {
+  "total_vnd": 0.0,
+  "unknown_vnd": 0.0
+ },
+ "ledger_after": {
+  "total_vnd": 48.92082,
+  "unknown_vnd": 13.04472
+ },
+ "results": [
+  {
+   "id": "C01",
+   "profile": "code",
+   "mode": "key",
+   "question": "Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?",
+   "audio_ms": 2310,
+   "expected": "Python đang chạy không tìm thấy fastapi. Kiểm tra đúng môi trường Python/venv và dependency của dự án trước.",
+   "must_include": [
+    "Thiếu module fastapi",
+    "Kiểm tra môi trường hoặc dependency"
+   ],
+   "stt": "Ngỡ này nói gì? Tôi đi kiểm tra gì đầu tiên?",
+   "answer": "Chương trình thiếu thư viện `fastapi`. Kiểm tra đầu tiên: Bạn có file `requirements.txt` hoặc `pyproject.toml` không? Để tôi xem những thư viện cần cài.",
+   "notices": [
+    {
+     "level": "warn",
+     "code": "tts_fallback",
+     "message": "Đang dùng giọng đọc dự phòng."
+    }
+   ],
+   "frame_requests": 2,
+   "t_send_ms": 1792675300304.072,
+   "model": "claude-haiku-4-5-20251001",
+   "with_frame": true,
+   "interrupted": false,
+   "timing": {
+    "promote_ms": 1792675304176.023,
+    "first_sentence_ready_ms": 1792675307881.0774,
+    "tts_request_ms": 1792675307885.859,
+    "tts_api_first_byte_ms": 1792675308933.9915,
+    "tts_first_byte_ms": 1792675308934.1204,
+    "playback_start_ms": 1792675308935.182,
+    "speech_end_ms": 1792675302663.5122,
+    "turn_final_ms": 1792675303130.7083,
+    "stt_done_ms": 1792675304175.8286,
+    "llm_first_text_ms": 1792675307640.6965
+   },
+   "ms": {
+    "speech_end_to_final": 467,
+    "final_to_llm_first_text": 4510,
+    "final_to_tts_first_byte": 5803,
+    "final_to_playback_start": 5804,
+    "speech_end_to_playback_start": 6272
+   }
+  }
+ ]
+}
