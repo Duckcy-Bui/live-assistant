@@ -47,5 +47,5 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T4.2 | Voice session.py + trace theo L-14, nối speaker | la-voice | Test pass; trace JSONL có đủ các mốc L-14, không có text/audio | doing |
 | T4.3 | server/app nối module thật: ping đồng bộ đồng hồ, trang báo `playback_start_ms` và `outputLatency`, đồng hồ chi phí trên UI, nút L-10 | la-frontend | Chạy được cả vòng với fake; có lệnh chạy app đầy đủ ở 127.0.0.1 | todo |
 | T4.4 | Test tích hợp GĐ2 trên bản gộp; bộ đo độ trễ đầu cuối; công cụ đo `output_latency_ms` bằng click (phối hợp la-voice) | la-qa | Bộ test chạy trên main, xuất báo cáo theo G2-TEST-PLAN | doing (main 9bf9ab4; WS fake 39 pass; bench trace/click offline) |
-| T4.5 | Hướng dẫn chạy GĐ2 cho chủ dự án (1 trang) và chốt kịch bản buổi nghiệm thu theo bản thiết kế đã duyệt | la-po | `docs/spec/g2-quickstart.md` | doing |
+| T4.5 | Hướng dẫn chạy GĐ2 cho chủ dự án (1 trang) và chốt kịch bản buổi nghiệm thu theo bản thiết kế đã duyệt | la-po | `docs/spec/g2-quickstart.md` | review (e4be928; quickstart + 5 tài liệu theo L-17–L-22, chưa nghiệm thu runtime) |
 | T4.6 | Gộp, chạy thử đầu cuối (fake rồi API thật ít), chuẩn bị buổi nghiệm thu | la-lead | Chạy được 10 phút không lỗi trước khi mời chủ dự án | todo |

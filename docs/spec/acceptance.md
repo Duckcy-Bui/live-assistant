@@ -1,8 +1,8 @@
 # Tiêu chí nghiệm thu giai đoạn 2–4
 
-Bản nháp v1 cho T1.5, ngày 22/10/2026. Người soạn: la-po.
+Bản yêu cầu đã duyệt, cập nhật T4.5 ngày 22/10/2026 theo L-17–L-22. Người soạn: la-po.
 
-Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJECT-RULES.md` và `PLAN.md`. Các ngưỡng ghi **đã chốt** lấy từ hai tài liệu này. Các ngưỡng ghi **đề xuất** bổ sung cách đo hoặc độ đúng, cần la-lead đưa vào bản thiết kế để chủ dự án duyệt. Bản nháp này chưa phải biên bản nghiệm thu.
+Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJECT-RULES.md`, `PLAN.md` và quyết định mới hơn tại `docs/decisions.md`. Chủ dự án đã duyệt GĐ1: L-18 duyệt toàn bộ ngưỡng từng đề xuất, L-19 đổi lượt nghĩ kỹ thành ≤10 giây, L-21 đổi mốc đo sang lúc chốt lượt. Thiết kế được duyệt chưa phải sản phẩm đã nghiệm thu.
 
 ## 1. Người dùng cần làm được gì?
 
@@ -17,23 +17,43 @@ Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJ
 
 ### Độ trễ
 
-Đo từ **âm cuối cùng của người nói** đến **âm đầu tiên của câu trả lời có ích phát ra loa**. Thời gian chờ phát hiện hết câu, nhận dạng tiếng nói, gọi model và đọc thành tiếng đều tính vào đây. Câu đệm như “Để tôi xem” không được dùng làm mốc kết thúc.
+**Mốc nghiệm thu theo L-21:** từ **lúc chốt lượt** đến **âm đầu tiên của câu trả lời có ích phát ra loa**. Công thức: `độ trễ = playback_start_ms − turn_final_ms + device_roundtrip_ms`. Câu đệm như “Để tôi xem” không được dùng làm mốc kết thúc. Mỗi lượt vẫn báo thêm `playback_start_ms − speech_end_ms + device_roundtrip_ms` để thấy cả thời gian chờ người dùng; số này chỉ tham khảo, không thay số nghiệm thu.
 
-Theo **L-01**, mốc người dùng nói xong là `speech_end_ms`: thời điểm của khung âm thanh cuối cùng còn có giọng người dùng. Mốc VAD chốt lượt là `turn_final_ms`, ghi riêng; không dùng mốc này làm điểm bắt đầu đo độ trễ. Với cửa sổ im lặng hiện tại 700 ms, VAD chốt muộn hơn lúc nói xong khoảng 700 ms. Nếu suy ra mốc nói xong từ mốc VAD thì phải dùng đúng cửa sổ im lặng thực tế; không trừ thêm 700 ms khi đã có `speech_end_ms`. Độ trễ = mốc bắt đầu phát câu trả lời có ích − `speech_end_ms`, sau khi đưa hai mốc về cùng hệ thời gian.
+**Chờ và soạn nền theo L-17:** `end_of_turn_silence_ms=5000`, có thể chỉnh trong cấu hình. `speech_end_ms` là khung cuối có giọng; `turn_final_ms` là lúc hết khoảng im lặng đã cấu hình hoặc lúc gửi ngay được chấp nhận. Im dưới 5 giây rồi nói tiếp vẫn cùng lượt, đếm lại thời gian chờ. Không dùng mốc STT tạm 450–700 ms làm mốc chốt lượt và không trừ thêm 700 ms/5 giây từ các mốc đã ghi.
+
+Theo L-17/L-22, STT tạm chạy sau khoảng ngừng 450 ms; chỉ mở soạn nền LLM/TTS khi ngừng ≥700 ms và chữ đã khác bản trước sau chuẩn hóa (`speculative_stt=true`). Chỉ đệm chữ và byte TTS câu đầu trong RAM, chưa phát. Nói tiếp thì hủy bản soạn cũ, bỏ byte/chữ cũ tới muộn và soạn lại theo nội dung mới; tiền phần hủy vẫn cộng. Khi chốt lượt, chỉ phát bản còn hợp lệ; nếu chưa soạn xong thì tiếp tục đo thời gian chờ thật, không dùng câu đệm để ghi đạt. “Xong”/“hết” ở cuối câu theo ý gửi ngay, hoặc Enter/Space trên vùng điều khiển trang, có thể chốt sớm; bỏ từ gửi ngay khỏi nội dung câu hỏi. Chi tiết chống nhận nhầm ở `voice-commands.md`.
+
+`playback_start_ms` là mốc AudioContext bắt đầu phát câu trả lời có ích, quy về đồng hồ máy chủ bằng ping WebSocket. Theo L-14b, `device_roundtrip_ms` là giá trị click qua loa và thu lại qua micro, lưu ở `roundtrip_ms`; giữ riêng `output_latency_ms`, không cộng đường ra lần nữa. Với khoảng truyền âm dưới 1 m, L-14b cho coi phần truyền âm xấp xỉ 0. Chuẩn bị phép đo cho từng cặp thiết bị thu/phát, không tự đổi thiết bị của chủ dự án. Chưa đo click có thể dùng `outputLatency + inputLatency`, gắn nhãn `estimated`; thiếu cả dữ liệu này thì để `null`, không ghi 0 hoặc tính đạt. Ước tính chưa thay bằng chứng đo tiếng thật; thiếu căn chỉnh đồng hồ cũng chưa kết luận được độ trễ đầu cuối.
+
+Giữ các mốc L-14: `llm_first_text_ms` là chữ nội dung đầu tiên, có thể có trước khi chốt lượt; `tts_first_byte_ms` là lúc **máy chủ gửi byte TTS đầu xuống trang**, khác byte đã chuẩn bị trong RAM. Với soạn nền, không cắt số âm của các chỉ số chuẩn bị về 0; phân biệt thời gian chuẩn bị và thời gian phát sau chốt lượt. Các mốc phụ không thay `turn_final_ms` làm điểm bắt đầu nghiệm thu.
 
 Độ trễ nói chen tính từ âm đầu tiên của người dùng khi trợ lý đang nói đến khi loa ngừng phát lời cũ. Đo cả phần âm thanh đã xếp hàng, không chỉ thời điểm máy chủ gửi lệnh dừng.
 
 Dùng cùng một đồng hồ đo khoảng thời gian, hoặc có cách căn chỉnh đồng hồ giữa trình duyệt và máy chủ. Ghi riêng từng lượt, không lấy thời gian chữ đầu xuất hiện thay cho thời gian nghe được tiếng. Khi đo với âm thanh giả, ghi rõ đó là phép đo tự động; vẫn cần kiểm tra loa thật để kết luận độ trễ nghe thực tế.
 
-**Đề xuất cỡ mẫu:** mỗi phiên giai đoạn 2 kéo dài ít nhất 10 phút và có ít nhất 30 lượt hỏi đáp; giai đoạn 3 có ít nhất 30 lượt nhẹ, 30 lượt nặng và 20 lần nói chen. Mỗi loại gồm câu ngắn, câu dài, câu hỏi có hình và không cần hình. Chốt trước danh sách lượt nhẹ/nặng; không đổi nhãn sau khi thấy số đo.
+**Cỡ mẫu đã duyệt L-18:** mỗi phiên giai đoạn 2 kéo dài ít nhất 10 phút và có ít nhất 30 lượt hỏi đáp; giai đoạn 3 có ít nhất 30 lượt nhẹ, 30 lượt nặng và 20 lần nói chen. Mỗi loại gồm câu ngắn, câu dài, câu hỏi có hình và không cần hình. Chốt trước danh sách lượt nhẹ/nặng; không đổi nhãn sau khi thấy số đo.
 
 Ghi số lượt, trung vị, mốc mà 95% lượt không vượt quá và giá trị lớn nhất. Ngưỡng thời gian trong kế hoạch áp dụng cho **từng lượt**; không dùng số trung bình để che lượt chậm. Lượt lỗi, hết thời gian chờ hoặc không có tiếng trả lời vẫn tính là lượt không đạt. Chỉ bỏ lần đo do thiết bị đo hỏng khi nêu rõ lý do và đo bù.
+
+### Kiểm tra cửa sổ chờ và gửi ngay (L-17/L-22)
+
+| Tình huống | Điều kiện đạt |
+|---|---|
+| Ngừng dưới 5 giây rồi nói tiếp | Vẫn một lượt; đếm ngược đặt lại; không phát byte âm thanh đã soạn; nội dung cuối gồm phần nói tiếp |
+| Chờ đủ 5 giây | Chốt theo cấu hình 5000 ms, bỏ đếm ngược; phát bản hợp lệ và đo từ turn_final_ms; không tính âm thanh trước mốc này là đạt |
+| Ngừng 450 ms; ngừng 700 ms; chữ không đổi | STT tạm ở 450 ms; chỉ soạn ở ≥700 ms và chữ đổi; không gọi lại LLM/TTS chỉ vì nhận cùng chữ |
+| Nói thêm “xong”/“hết” theo ý gửi ngay; Enter/Space | Chốt sớm một lần, bỏ từ gửi khỏi câu hỏi, không nhân đôi request khi chuyển bản soạn thành bản chốt |
+| Từ xong/hết thuộc nội dung hoặc lời trích | Không tự chốt và không xóa từ; ví dụ “công việc chưa xong”, “đọc từ hết” |
+| Nhiều lần ngừng/nói tiếp hoặc hedge | Không quá bốn bản soạn nền/lượt, hai attempt/bản, hai request LLM đồng thời/phiên; đạt trần soạn 20đ thì không mở bản soạn nền mới |
+| Hủy/đổi ý/dừng phiên khi đang soạn | Hủy bản không còn hợp lệ; bỏ kết quả muộn; không phát trước chốt; chi phí đã phát sinh vẫn ghi |
 
 ### Chi phí
 
 - Cộng mọi cuộc gọi trả tiền: model nhẹ/nặng, xem hình, tự quan sát, đọc thành tiếng, thử lại và nhà cung cấp dự phòng. Không giả định một lần gọi bị lỗi là miễn phí.
+- Theo L-11/L-17, có yêu cầu dự phòng và nhiều bản soạn sẵn rồi hủy khi người dùng nói tiếp. Tính cả yêu cầu bị hủy; thiếu usage vẫn giữ tiền dự phòng là chưa đối soát, không tự trả lại hoặc ghi 0đ. Báo cả model được yêu cầu và model thực sự tạo câu trả lời.
+- Tính cả LLM và TTS đã soạn trong nền nhưng chưa phát hoặc bị hủy; báo số lần ngừng/nói tiếp, số bản soạn và phần tiền chưa đối soát. Không đồng nhất “chưa phát lời” với “chưa tốn tiền”.
 - Chi phí mỗi giờ = tổng tiền API của phiên × 3.600 / số giây của phiên. Đây là tiền API, chưa gồm điện và thiết bị.
-- Đo phiên nói liên tục trong 60 phút, khoảng 240 lượt; ghi số lượt thực tế và thời gian trợ lý tự quan sát. **Đề xuất** dùng phiên đủ 60 phút để nghiệm thu mức 7.000đ/giờ; phiên ngắn chỉ dùng ước tính.
+- Đo phiên nói liên tục trong 60 phút, khoảng 240 lượt; ghi số lượt thực tế và thời gian trợ lý tự quan sát. **Đã duyệt L-18:** dùng phiên đủ 60 phút để nghiệm thu mức 7.000đ/giờ; phiên ngắn chỉ dùng ước tính.
 - Đối chiếu cùng khoảng thời gian với trang usage của shop; tách được cuộc gọi của phiên đang thử khỏi cuộc gọi của các agent khác. Ghi ngày giờ, nhà cung cấp, model, lượng sử dụng, bảng giá/hệ số áp dụng và khoản tiền thực tế.
 - Sai lệch (%) = trị tuyệt đối của (đồng hồ ứng dụng − tiền shop) / tiền shop × 100. Nếu tiền shop bằng 0 hoặc chưa có số đối chiếu, ghi **chưa đo được**, không ghi đạt. Nếu shop hiển thị số làm tròn, giữ số gốc và nêu giới hạn của phép so sánh.
 - Hệ số nhóm Claude 0,5 trong quy tắc dự án là đầu vào cần đối chiếu khi đo; không tự áp dụng cho mọi model và mọi nhà cung cấp.
@@ -41,9 +61,9 @@ Ghi số lượt, trung vị, mốc mà 95% lượt không vượt quá và giá
 
 ### Độ đúng
 
-Các ngưỡng dưới đây là **đề xuất** cho giai đoạn 2 và phải tiếp tục giữ ở giai đoạn 3–4. Chủ dự án duyệt cùng thiết kế. Không lấy câu trả lời của model làm đáp án chuẩn cho chính nó.
+Các ngưỡng dưới đây đã được chủ dự án **duyệt tại L-18**, áp dụng từ giai đoạn 2 và giữ ở giai đoạn 3–4. Không lấy câu trả lời của model làm đáp án chuẩn cho chính nó.
 
-| Nội dung | Mẫu thử và cách chấm | Ngưỡng đề xuất |
+| Nội dung | Mẫu thử và cách chấm | Ngưỡng đã duyệt L-18 |
 |---|---|---|
 | Nghe đúng | Ít nhất 30 câu đã có lời chuẩn, tổng ít nhất 300 từ; có tiếng Việt xen ít nhất 10 từ/cụm từ kỹ thuật tiếng Anh | Tỷ lệ sai từ ≤10% |
 | Hiểu màn hình và hướng dẫn | 20 tình huống có ảnh mẫu, đáp án chuẩn và kết quả cần đạt viết trước; chia đều bốn hồ sơ việc | Đúng ít nhất 18/20; không bịa chi tiết quan trọng trong cả 20 tình huống |
@@ -62,9 +82,9 @@ Người chấm ghi đáp án, kết quả và lý do đạt/trượt cho từng
 | Mã | Tiêu chí | Bằng chứng cần giữ |
 |---|---|---|
 | G2-01 | **Đã chốt:** nói chuyện 10 phút liên tục không lỗi | Thời điểm bắt đầu/kết thúc, số lượt; không rớt phiên, treo, mất câu hoặc cần khởi động lại |
-| G2-02 | **Đã chốt:** từ lúc nói xong đến câu trả lời đầu tiên ≤6 giây | Số đo từng lượt theo mục 2; mọi lượt đều trong ngưỡng |
+| G2-02 | **L-21:** từ lúc chốt lượt đến câu trả lời đầu tiên ≤6 giây | Số đo từng lượt theo mục 2; mọi lượt đều trong ngưỡng |
 | G2-03 | **Đã chốt:** đồng hồ chi phí lệch không quá ±10% so với usage của shop | Hai số tiền cùng phiên và phép tính sai lệch; tính đủ cả giọng đọc |
-| G2-04 | **Đề xuất:** đạt các tiêu chí nghe đúng, hướng dẫn đúng và biết giới hạn quan sát ở mục 2 | Lời chuẩn, ảnh mẫu, đáp án chuẩn và bảng chấm |
+| G2-04 | **Đã duyệt L-18:** đạt các tiêu chí nghe đúng, hướng dẫn đúng và biết giới hạn quan sát ở mục 2 | Lời chuẩn, ảnh mẫu, đáp án chuẩn và bảng chấm |
 | G2-05 | **Theo phạm vi kế hoạch, nhãn nút theo L-10:** chia sẻ được cửa sổ/màn hình và thấy con trỏ; có Bắt đầu/Dừng phiên, Hủy câu trả lời, lời người nói, câu trả lời và tiền phiên | Thử trên Firefox với dữ liệu mẫu; ảnh giao diện chỉ chứa dữ liệu mẫu |
 
 Kịch bản mẫu: mở ảnh lỗi terminal trong `tests/fixtures/`, chia sẻ cửa sổ chứa ảnh, hỏi “Lỗi này nói gì?”; di chuyển con trỏ và hỏi “Tôi đang chỉ vào đâu?”. Đổi sang nội dung mẫu khác rồi hỏi tiếp để phát hiện việc trả lời theo ảnh cũ. Chỉ chấm thấy con trỏ khi nguồn chia sẻ thực sự cung cấp con trỏ; nếu thiếu phải báo rõ, không ghi đạt phần con trỏ.
@@ -75,14 +95,18 @@ Giữ các yêu cầu giai đoạn 2; thay ngưỡng độ trễ bằng ngưỡn
 
 | Mã | Tiêu chí | Bằng chứng cần giữ |
 |---|---|---|
-| G3-01 | **Đã chốt:** câu đầu ≤3,5 giây ở lượt nhẹ; ≤5 giây ở lượt nặng | Số đo từng lượt, nhãn nhẹ/nặng và model thực sự dùng |
+| G3-01 | **L-19/L-21:** câu đầu ≤3,5 giây ở lượt thường; ≤10 giây ở lượt nghĩ kỹ, tính từ chốt lượt | Số đo từng lượt, nhãn nhẹ/nặng và model thực sự dùng |
 | G3-02 | **Đã chốt:** nói chen thì lời cũ dừng trong ≤0,5 giây | Số đo từng lần nói chen; không phát tiếp phần âm thanh cũ sau khi dừng |
 | G3-03 | **Đã chốt:** chi phí ≤7.000đ/giờ khi nói liên tục | Phiên theo cách đo mục 2; tổng tiền gồm mọi lời đọc và cuộc gọi nền |
 | G3-04 | **Theo phạm vi kế hoạch:** câu “nghĩ kỹ đi” chọn lượt nặng; đổi hồ sơ bằng giọng nói; nhớ buổi trước | Bảng tình huống, hồ sơ trước/sau, nhánh xử lý thực tế và câu trả lời |
-| G3-05 | **Theo B6:** chỉ gửi một khung hình mới nhất; chỉ gửi ảnh khi màn hình đổi; giữ bối cảnh gọn | Nhật ký số ảnh gửi của tình huống màn hình đứng yên và đổi liên tiếp; không ghi nội dung ảnh |
-| G3-06 | **Đề xuất:** đạt toàn bộ bảng độ đúng ở mục 2 | Bảng chấm đủ các mẫu nghe, nhìn, hồ sơ và ghi nhớ |
+| G3-05 | **Theo B6/L-13:** trang chỉ tải khung lên khi màn hình đổi; mỗi lượt hỏi, máy chủ kèm tối đa một khung mới nhất đang giữ trong RAM nếu còn hợp lệ; tự quan sát chỉ gọi khi hình đổi | Tách số lần tải khung trang→máy chủ và số lần kèm ảnh máy chủ→model; đứng yên thì trả `unchanged`, câu hỏi tiếp vẫn có ảnh hợp lệ; quá `max_frame_age_ms` thì báo thiếu ảnh hiện tại |
+| G3-06 | **Đã duyệt L-18:** đạt toàn bộ bảng độ đúng ở mục 2 | Bảng chấm đủ các mẫu nghe, nhìn, hồ sơ và ghi nhớ |
 
 Thử nói chen vào đầu, giữa và cuối câu, gồm lúc còn âm thanh chờ phát. Sau đó hỏi câu mới; lời cũ không được phát trở lại. Thử tiếng trợ lý lọt vào micro với loa và tai nghe Bluetooth: không được tự tạo vòng hỏi đáp. Nếu một cách dùng chưa hỗ trợ được thì ghi rõ hạn chế và chuyển la-lead xử lý, không bỏ âm thầm khỏi báo cáo.
+
+**L-11 là chính sách xử lý, không thay ngưỡng nghiệm thu:** lượt thường dùng Haiku 4.5, chưa có chữ sau 3,9 giây thì mở thêm một yêu cầu Haiku. Sonnet 5.5 chỉ dùng khi người dùng yêu cầu “nghĩ kỹ”; sau 5 giây chưa có chữ thì mở Haiku dự phòng, báo model thực sự trả lời. Không dùng Gemini làm LLM. Theo L-22, mỗi bản soạn tối đa hai attempt (một chính, một hedge), mỗi phiên tối đa hai request LLM đang chạy. Một lượt được tối đa bốn bản soạn nền; vượt số này thì ngừng soạn nền, chỉ soạn một bản lúc chốt nếu chưa có bản hợp lệ. Trần tiền soạn sẵn mỗi lượt 20đ, tính cả LLM/TTS và mọi bản bị hủy; khi không còn ngân sách soạn nền thì chờ chốt, bản chốt vẫn chịu ngân sách API chung. Các mốc chờ chữ đầu 8 giây/toàn lượt 12 giây áp dụng theo contract brain; không tự đặt lại timer để che timeout. Các giới hạn xử lý này không tự chứng minh đạt ngưỡng nghiệm thu. L-19/L-21 đã chốt GĐ2 ≤6 giây, GĐ3 thường ≤3,5 giây và nghĩ kỹ ≤10 giây từ `turn_final_ms`. Giữ nhãn lượt người dùng yêu cầu nghĩ kỹ dù Haiku dự phòng thắng; ghi model thật, không đổi nhãn để làm đẹp số đo.
+
+**L-12:** giọng đọc ưu tiên `gpt-4o-mini-tts` coral, rồi Gemini TTS, rồi Piper `vi_VN` trong máy. Thử lỗi giả để kiểm tra chuyển nguồn đúng thứ tự, không đọc trùng câu, không vượt ngân sách hoặc gửi tới nơi chưa được phép. Piper cần được chuẩn bị và kiểm thử trước; việc ghi tên trong thiết kế chưa chứng minh đã chạy. Mọi lượt đọc qua dự phòng vẫn thuộc phép đo đầu cuối, không bỏ khỏi mẫu vì chậm hơn.
 
 ## 5. Giai đoạn 4: dùng hằng ngày
 
@@ -91,13 +115,13 @@ Giữ các ngưỡng giai đoạn 3 và các yêu cầu an toàn ở mục 6.
 | Mã | Tiêu chí | Bằng chứng cần giữ |
 |---|---|---|
 | G4-01 | **Đã chốt:** dùng thật 3 ngày làm việc liền, không cần khởi động lại tay | Nhật ký từng ngày: giờ dùng, số lượt, tiền, sự cố và cách tự phục hồi |
-| G4-02 | **Đề xuất cách đo G4-01:** mỗi ngày ít nhất 60 phút và 30 lượt, có việc cần nhìn màn hình | Không tính ngày chỉ mở ứng dụng rồi để đó; mọi sự cố và lần can thiệp tay phải được ghi |
+| G4-02 | **Cách đo G4-01 đã duyệt L-18:** mỗi ngày ít nhất 60 phút và 30 lượt, có việc cần nhìn màn hình | Không tính ngày chỉ mở ứng dụng rồi để đó; mọi sự cố và lần can thiệp tay phải được ghi |
 | G4-03 | **Theo kế hoạch:** tự khởi động, phím tắt nghe/nhìn/chọn cửa sổ, cài đặt dùng được | Kiểm tra từng chức năng; phân biệt khởi động dịch vụ với quyền chia sẻ cửa sổ phải xin lại từ trình duyệt |
 | G4-04 | **Theo kế hoạch:** tự kết nối lại khi mạng trở lại; chuyển nhà cung cấp khi shop lỗi | Dùng lỗi giả để thử mất mạng, hết thời gian chờ và nhà cung cấp lỗi; không nhân đôi câu trả lời hoặc làm mất trạng thái tạm dừng |
 | G4-05 | **Theo C3:** cảnh báo ở 16.000đ/ngày, dừng API thật ở 20.000đ/ngày cho toàn team | Thử bằng đồng hồ chi phí giả; sau khi mở lại vẫn giữ tổng tiền; không gọi thật để thử hết trần |
-| G4-06 | **Đề xuất:** sau gián đoạn, hồ sơ, tạm dừng nghe/nhìn và tổng chi phí không bị đặt lại sai | Bảng trạng thái trước/sau; nếu mất phần ghi nhớ thì báo rõ, không dựng lại nội dung giả |
+| G4-06 | **Đã duyệt L-18:** sau gián đoạn, hồ sơ, tạm dừng nghe/nhìn và tổng chi phí không bị đặt lại sai | Bảng trạng thái trước/sau; nếu mất phần ghi nhớ thì báo rõ, không dựng lại nội dung giả |
 
-**Đề xuất phục hồi:** sau khi mạng khả dụng trở lại, ứng dụng kết nối lại trong ≤30 giây. Thử ít nhất 5 lần mất mạng và 5 lần nhà cung cấp lỗi bằng dữ liệu giả. Không tự chuyển dữ liệu sang nhà cung cấp chưa được chủ dự án cho phép.
+**Phục hồi đã duyệt L-18:** sau khi mạng khả dụng trở lại, ứng dụng kết nối lại trong ≤30 giây. Thử ít nhất 5 lần mất mạng và 5 lần nhà cung cấp lỗi bằng dữ liệu giả. Không tự chuyển dữ liệu sang nhà cung cấp chưa được chủ dự án cho phép.
 
 Trần 20.000đ là ngân sách API phát triển dùng chung mỗi ngày theo giờ máy, không phải mỗi agent hoặc mỗi phiên. Cần tính cả tiền đang chờ trả về; chặn cuộc gọi mới nếu phần tiền còn lại không đủ cho mức tối đa dự kiến. Khi chưa biết tổng tiền cả team hoặc giá của cuộc gọi, chưa thể xác nhận còn ngân sách. Việc chạy phiên tốn tiền để nghiệm thu phải do la-lead sắp xếp trong phần ngân sách còn lại.
 
@@ -115,11 +139,11 @@ Trần 20.000đ là ngân sách API phát triển dùng chung mỗi ngày theo g
 | L-10 | Bấm Dừng phiên; ở GĐ3 thử “dừng phiên”, “kết thúc phiên” | Dừng nghe/nhìn/phát, chặn gọi API mới; không gọi TTS xác nhận, không tự bật lại bằng lời hoặc khi mạng nối lại |
 | S4 | Kiểm tra nguồn dữ liệu thử và bằng chứng gửi để review | Chỉ dùng ảnh thử trong `tests/fixtures/`; không gửi key hoặc dữ liệu cá nhân cho agy |
 
-**Đề xuất:** nút tạm dừng phản ánh hiệu lực trong ≤0,5 giây tính từ thao tác bấm; lệnh nói tính từ lúc hệ thống nhận dạng xong lệnh. Tính từ mốc đó không được tạo lần lấy/gửi dữ liệu mới của nguồn đã dừng. Dữ liệu đã gửi ra ngoài trước mốc dừng không thể thu hồi; thông báo cần nói rõ điều này.
+**Đã duyệt L-18:** nút tạm dừng phản ánh hiệu lực trong ≤0,5 giây tính từ thao tác bấm; lệnh nói tính từ lúc hệ thống nhận dạng xong lệnh. Tính từ mốc đó không được tạo lần lấy/gửi dữ liệu mới của nguồn đã dừng. Dữ liệu đã gửi ra ngoài trước mốc dừng không thể thu hồi; thông báo cần nói rõ điều này.
 
 **Đã chốt L-10:** hủy câu trả lời (`interrupt`) chỉ hủy lượt đang chạy và phần âm thanh còn chờ; giữ phiên. “Dừng” một mình khi trợ lý đang nói thuộc mức hủy này. Dừng phiên (`session_stop`) mới dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới của phiên; tiền đã phát sinh vẫn được tính. Muốn tiếp tục sau khi dừng phiên phải bấm nút hoặc dùng phím tắt. Khi không có lời đang phát, không suy diễn từ “dừng” thiếu đối tượng thành dừng phiên; hỏi làm rõ. Bộ câu chống nhận nhầm theo `docs/spec/voice-commands.md`. Ở GĐ2 dùng loa, kiểm tra bằng nút/Esc; khả năng nhận lệnh nói khi đang phát phải được kiểm chứng ở GĐ3.
 
-Giọng nói gốc được nhận dạng trong máy theo B2. Nội dung lời nói đã thành chữ, phần hội thoại cần thiết và ảnh cửa sổ được chia sẻ có thể gửi tới nhà cung cấp xử lý; phần chữ câu trả lời có thể gửi dịch vụ đọc. Trước khi bật gửi thật, la-lead phải xác nhận chủ dự án đã duyệt dữ liệu và nơi nhận theo R2. Tài liệu này không tự cấp phép gửi.
+Giọng nói gốc được nhận dạng trong máy theo B2. Nội dung lời nói đã thành chữ, phần hội thoại cần thiết và ảnh cửa sổ được chia sẻ có thể gửi tới nhà cung cấp xử lý; phần chữ câu trả lời có thể gửi dịch vụ đọc. L-17 đã duyệt gửi chữ nhận dạng tạm và soạn LLM/TTS ở nền theo thiết kế GĐ1. Chỉ dùng đúng nơi nhận trong phạm vi đã được duyệt theo R2; mở rộng nguồn nhận dữ liệu vẫn cần qua la-lead.
 
 Kiểm thử tự động dùng dữ liệu giả và ảnh mẫu. Dùng thật 3 ngày chỉ bắt đầu khi đã được phép; giữ nhật ký số đo tối thiểu, không chụp màn hình cá nhân làm bằng chứng thử. Sự cố an toàn phải dừng phần liên quan, ghi status và báo la-lead.
 
@@ -131,7 +155,8 @@ Kiểm thử tự động dùng dữ liệu giả và ảnh mẫu. Dùng thật 
 | Cấu hình | Model nghe/nghĩ/đọc, nhà cung cấp, cách dùng hình, bảng giá; không có key |
 | Dữ liệu | Danh sách tệp mẫu trong `tests/fixtures/`, lời chuẩn, đáp án và cách chấm |
 | Kết quả | Từng mã tiêu chí: đạt / không đạt / chưa đo; số đo và đường dẫn bằng chứng |
-| Độ trễ | Số lượt, số lỗi, trung vị, mốc 95%, lớn nhất; tách nhẹ/nặng và nói chen |
+| Độ trễ | Số từ turn_final_ms theo L-21 và số tham khảo từ speech_end_ms; roundtrip/thiết bị/căn chỉnh/measured-estimated-null; số lượt, số lỗi, trung vị, mốc 95%, lớn nhất; tách thường/nghĩ kỹ/nói chen |
+| Chốt/soạn nền | Cấu hình 5000 ms, lý do chốt, số revision/attempt, request đồng thời, tiền soạn nền/hủy; không phát trước turn_final_ms |
 | Chi phí | Tổng tiền, thời lượng, số lượt, tiền/giờ, tiền shop, sai lệch; tổng ngân sách team còn lại |
 | Độ đúng | Tử số/mẫu số, tỷ lệ sai từ, lỗi từ kỹ thuật, từng mẫu chưa đúng |
 | Giới hạn | Phép đo giả/thật, số liệu còn thiếu, vấn đề cần sửa và người xử lý |
@@ -139,6 +164,6 @@ Kiểm thử tự động dùng dữ liệu giả và ảnh mẫu. Dùng thật 
 
 Chạy xanh với dữ liệu giả chỉ chứng minh đường xử lý được thử. Độ trễ API, chi phí shop, độ đúng của model và dùng thật 3 ngày đều cần bằng chứng riêng. Mục chưa đo hoặc thiếu quyền gửi dữ liệu phải giữ là **chưa đo**, không điền số ước lượng như kết quả thật.
 
-**Trạng thái khi soạn T1.5:** chưa đo độ trễ, chi phí sử dụng hay độ đúng của sản phẩm. Chỉ hoàn thành tài liệu đề xuất để review; chưa nghiệm thu giai đoạn 2–4.
+**Trạng thái hiện tại:** tiêu chí đã được duyệt theo L-17–L-21; tài liệu này chưa có số đo nghiệm thu sản phẩm và không tự tuyên bố GĐ2–4 đạt.
 
 Kịch bản buổi GĐ2 cùng chủ dự án theo L-06 nằm ở `docs/spec/g2-owner-session.md`; bộ lời chuẩn giọng thật nằm ở `docs/spec/g2-wer-script.tsv`. Định dạng prompt và gợi ý Whisper theo L-08 được mô tả tại `docs/spec/profile-format.md`.

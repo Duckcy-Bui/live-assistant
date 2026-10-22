@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nháp v1 cho T1.5, ngày 22/10/2026. Đây là nội dung hiển thị đề xuất, chưa quy định tên sự kiện hoặc cách lập trình. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng.
+Bản nội dung hiển thị, cập nhật T4.5 ngày 22/10/2026 theo L-17–L-22. Chưa quy định tên sự kiện hoặc cách lập trình. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -27,6 +27,7 @@ Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung c�
 | Chọn nguồn hình | Chia sẻ cửa sổ | Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox. |
 | Đổi nguồn hình | Chọn lại cửa sổ | Chọn nội dung khác để chia sẻ. |
 | Mở phiên | Bắt đầu | Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép. |
+| Chốt câu hỏi đang chờ theo L-17 | Gửi ngay | Enter/Space trên vùng điều khiển, hoặc nói “xong”/“hết” ở cuối câu để gửi ngay. |
 | Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút hoặc phím tắt. |
 | Ngắt micro | Tạm dừng nghe | Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại. |
 | Bật lại micro | Tiếp tục nghe | Trợ lý có thể nghe bạn trở lại. |
@@ -47,7 +48,13 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Micro đang nhận | Đang nghe |
 | Micro dừng | Đã tạm dừng nghe |
 | Đang nhận dạng | Đang nhận lời nói… |
+| Đang trong cửa sổ chờ 5 giây | Đang chờ bạn nói tiếp — còn {số giây} giây. |
+| Có bản soạn nền, chưa chốt lượt | Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp. |
+| Đã gửi ngay/chốt hết thời gian chờ | Đã gửi câu hỏi. |
+| Đã đạt giới hạn soạn nền L-22 | Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi. |
 | Đang chờ câu trả lời | Đang chuẩn bị câu trả lời… |
+| Lượt đã chọn Sonnet theo L-11 | Đang nghĩ kỹ… |
+| Haiku dự phòng đã tạo câu trả lời cho lượt nghĩ kỹ | Lượt này dùng model nhanh dự phòng. |
 | Đang phát giọng | Đang trả lời — bạn có thể nói chen. |
 | Có nguồn hình và đang lấy hình | Đang nhìn: {tên cửa sổ} |
 | Không có nguồn hình | Chưa chia sẻ cửa sổ |
@@ -66,6 +73,12 @@ Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đ
 
 Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
+“Đang nghĩ kỹ…” là trạng thái khi đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
+
+Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/20đ, mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
+
+Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có lượt chờ; không chặn gõ khoảng trắng/xuống dòng, nhập tiếng Việt hoặc phím trong ô nhập, nút khác hay hộp thoại Firefox/GNOME. “Xong”/“hết” phải là dấu kết thúc có chủ ý, không phải từ trong “chưa xong”, “đọc từ hết”. Bỏ dấu gửi ngay khỏi nội dung câu hỏi; không dùng chúng làm lệnh dừng phiên. Các trạng thái chờ chỉ hiển thị, không gọi TTS để đọc đếm ngược.
+
 ## 4. Chi phí
 
 | Vị trí/tình huống | Nội dung |
@@ -73,6 +86,8 @@ Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi t
 | Tiền của phiên | Phiên này: {số tiền}đ |
 | Số chưa đối chiếu | Chi phí tạm tính: {số tiền}đ |
 | Có cuộc gọi chưa tính xong | Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng. |
+| Có yêu cầu dự phòng chạy song song | Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy. |
+| Có phần soạn nền bị hủy khi nói tiếp | Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy. |
 | Chưa có số liệu | Chưa tính được chi phí. Không hiển thị 0đ khi thiếu số liệu. |
 | Ngân sách phát triển chung | API phát triển hôm nay, cả team: {đã dùng}đ / 20.000đ |
 | Đạt 80% trần | Đã dùng 16.000đ, bằng 80% ngân sách API phát triển hôm nay. Đã báo người điều phối. |
@@ -95,13 +110,17 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 | Nhà cung cấp lỗi | Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau. |
 | Dùng dự phòng đã được phép | Dịch vụ chính gặp lỗi. Đang dùng {nhà cung cấp dự phòng}. |
 | Chưa được phép dùng dự phòng | Dịch vụ chính gặp lỗi. Chưa có dịch vụ dự phòng được phép dùng. |
+| Chuyển giọng dự phòng Gemini TTS | Đang dùng giọng đọc dự phòng. |
+| Piper cục bộ đã sẵn sàng và đang dùng | Đang dùng giọng đọc trong máy. Chất giọng có thể khác. |
 | Không đọc thành tiếng được | Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới. |
 | Mất ghi nhớ | Chưa đọc được ghi chú buổi trước. Bạn có thể nhắc lại việc đang dở. |
 | Nhờ bấm/gõ hộ | Tôi có thể chỉ từng bước. Bạn tự bấm và nhập nội dung nhé. |
 
 Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy chủ thô vào thông báo lỗi. Không hứa thử lại miễn phí hoặc tự gọi lại vô hạn. Chỉ nói “Đã lưu ghi chú” sau khi lưu thành công; nếu chưa lưu, dùng “Chưa lưu được ghi chú buổi này”.
 
-## 6. Câu lệnh nói gợi ý, từ giai đoạn 3
+Thứ tự giọng dự phòng theo L-12: coral → Gemini TTS → Piper cục bộ; bỏ `tts-1` khỏi vai trò dự phòng. Chỉ hiện thông báo đã chuyển khi engine đó thực sự hoạt động, được phép dùng và đủ ngân sách nếu cần API. Gemini ở đây chỉ đọc giọng, không phải model tạo câu trả lời theo L-11.
+
+## 6. Câu lệnh nói gợi ý (gửi ngay ở GĐ2, các lệnh khác theo tính năng đã có)
 
 - “Tạm dừng nhìn.” / “Tiếp tục nhìn.”
 - “Tạm dừng nghe.” Khi đã dừng, bật lại bằng nút hoặc phím tắt.
@@ -109,6 +128,7 @@ Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy
 - “Chuyển sang chế độ nghiên cứu NestWidget.”
 - “Chuyển sang chế độ viết tài liệu.” / “Chuyển sang chế độ chung.”
 - “Nghĩ kỹ đi.”
+- “Lỗi này nói gì, xong.” / “Chỉ bước tiếp theo, hết.” để gửi câu hỏi ngay.
 - “Nói lại.”
 - “Dừng.” / “Thôi.” khi trợ lý đang nói: chỉ hủy câu trả lời.
 - “Dừng phiên.” / “Kết thúc phiên.” Bật lại bằng nút hoặc phím tắt.
@@ -116,6 +136,8 @@ Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy
 - “Tóm tắt buổi.”
 
 Biến thể tự nhiên, hành vi và các câu dễ nhận nhầm nằm ở `docs/spec/voice-commands.md`.
+
+L-17/L-18/L-19/L-21 đã được chủ dự án duyệt: không hiển thị Q1/Q3 là đang chờ trả lời, không hứa phản hồi ≤5 giây cho lượt nghĩ kỹ. Ngưỡng GĐ3 là thường ≤3,5 giây/nghĩ kỹ ≤10 giây, tính từ chốt lượt; GĐ2 ≤6 giây. Giới hạn soạn nền theo L-22 vẫn áp dụng khi gửi sớm được bật.
 
 ## 7. Cách kiểm tra nội dung
 

@@ -1,5 +1,6 @@
 """Sổ tiền SQLite dùng chung tiến trình; không lưu lời nói/ảnh/key."""
 import asyncio
+from contextlib import contextmanager
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
@@ -27,14 +28,29 @@ class BudgetLedger:
             if "bucket" not in {row[1] for row in conn.execute("PRAGMA table_info(requests)")}:
                 conn.execute("ALTER TABLE requests ADD COLUMN bucket TEXT")
 
+    @contextmanager
     def _connect(self):
-        return sqlite3.connect(self.path, timeout=5)
+        conn = sqlite3.connect(self.path, timeout=5)
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=20):
         amount, day = money(upper_vnd), self.day()
         if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
             raise ValueError("request_id không hợp lệ")
-        return await asyncio.to_thread(self._reserve, request_id, amount, day, bucket, money(bucket_cap))
+        task = asyncio.create_task(asyncio.to_thread(self._reserve, request_id, amount, day, bucket, money(bucket_cap)))
+        try:
+            return await asyncio.shield(task)
+        except asyncio.CancelledError:
+            # SQLite có thể đã commit dù caller huỷ: giữ tiền, hoàn tất trạng thái sau khi thread trả.
+            def completed(result):
+                if not result.cancelled() and result.exception() is None and result.result():
+                    self.mark_unknown(request_id)
+            task.add_done_callback(completed)
+            raise
 
     def _reserve(self, request_id, amount, day, bucket, bucket_cap):
         with self._connect() as conn:

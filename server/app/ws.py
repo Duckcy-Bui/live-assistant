@@ -154,6 +154,7 @@ class Hub:
 
     # ---------- JSON ----------
     async def _on_text(self, conn: Conn, session: AppSession, text: str) -> None:
+        rx_ms = P.now_ms()
         if len(text.encode()) > P.MAX_JSON_BYTES:
             self._notice(conn, "warn", "too_large", "Message JSON vượt 64 KB, đã bỏ.")
             return
@@ -166,14 +167,17 @@ class Hub:
             return
         t = msg["type"]
         if t == "ping":
-            conn.send_json({"type": "pong", "t_ms": msg.get("t_ms"), "server_t_ms": P.now_ms()})
+            session.on_ping(msg)
+            tx_ms = P.now_ms()
+            conn.send_json({"type": "pong", "t_ms": msg.get("t_ms"), "server_rx_ms": rx_ms,
+                            "server_tx_ms": tx_ms, "server_t_ms": tx_ms})
         elif t == "controls":
             try:
                 await session.set_controls(msg.get("vision"), msg.get("listen"), by="page")
             except ValueError as e:
                 self._notice(conn, "warn", "bad_packet", f"controls sai: {e}")
         elif t == "tts_state":
-            await session.voice.on_client(msg)
+            await session.on_tts_state(msg)
         elif t == "interrupt":
             await session.voice.on_client(msg)
             await session.brain.on_client(msg)
@@ -195,6 +199,10 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "frame_unavailable":
             session.on_frame_unavailable(msg.get("id"))
+        elif t == "turn_commit":
+            await session.on_turn_commit(msg)
+        elif t == "frame_unchanged":
+            session.on_frame_unchanged(msg)
         elif t == "hello":
             self._notice(conn, "warn", "bad_packet", "hello chỉ gửi một lần đầu kết nối.")
         else:

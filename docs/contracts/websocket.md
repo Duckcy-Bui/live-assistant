@@ -97,13 +97,15 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 ```json
 {"type": "hello", "proto": 1, "client": "web/0.1",
  "resume": {"session_id": "s_8f3a…", "last_turn": 12},
- "audio_in": {"format": "s16le", "rate": 16000, "frame_ms": 20},
+ "audio_in": {"format": "s16le", "rate": 16000, "frame_ms": 20, "input_latency_ms": null},
+ "audio_out": {"sample_rate": 48000, "output_latency_ms": 42.7, "base_latency_ms": 10.7},
  "session": "active",
  "controls": {"vision": "on", "listen": "on"},
  "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
 ```
 - `session`: `active` nếu trang đang chạy phiên (micro đã bật), `stopped` nếu chưa bấm "Bắt đầu" hoặc đã dừng phiên (mục 4.5). Thiếu trường này thì máy chủ coi là `active`.
 - `resume` chỉ có khi trang đã có `session_id` (lưu ở `sessionStorage`). Mở trang lần đầu thì bỏ trường này.
+- `audio_in.input_latency_ms` lấy từ `track.getSettings().latency` nếu trình duyệt có, không có thì `null`. `audio_out` lấy từ `AudioContext` dùng để phát TTS (`outputLatency`, `baseLatency`), chưa có thì `null`. Hai số này là **ước tính** cho L-14b khi chưa đo click.
 - `sharing.surface` lấy từ `track.getSettings().displaySurface`, không biết thì `null`. **Không gửi tiêu đề cửa sổ.**
 
 **`welcome`** (máy chủ → trang):
@@ -125,8 +127,13 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 - `resumed: true`: máy chủ còn giữ phiên cũ. Ngay sau `welcome`, máy chủ gửi `history` và `cost`. Máy chủ không gửi `frame_request` ở đây, vì trang tự gửi khung `reason = 6` sau khi kết nối lại (mục 5).
 
 ### 4.2 Giữ kết nối
-- **`ping`** (trang → máy chủ) mỗi 5 s: `{"type": "ping", "t_ms": 1792670400123}`.
-- **`pong`** (máy chủ → trang): `{"type": "pong", "t_ms": 1792670400123, "server_t_ms": 1792670400125}`. Trường `t_ms` chép lại từ `ping`.
+- **`ping`** (trang → máy chủ) mỗi 5 s, và 3 lần cách nhau 200 ms ngay sau `welcome`:
+  `{"type": "ping", "t_ms": 1792670400123, "clock": {"offset_ms": 1.8, "rtt_ms": 0.9}}`. `clock` là kết quả trang đo được từ `pong` trước đó; chưa có thì bỏ.
+- **`pong`** (máy chủ → trang): `{"type": "pong", "t_ms": 1792670400123, "server_rx_ms": 1792670400124.6, "server_tx_ms": 1792670400124.9, "server_t_ms": 1792670400124.9}`. `t_ms` chép lại từ `ping`. `server_t_ms` bằng `server_tx_ms`, giữ cho tương thích.
+- **Đồng bộ đồng hồ (L-14).** Gọi t1 = `ping.t_ms`, t2 = `server_rx_ms`, t3 = `server_tx_ms`, t4 = lúc trang nhận `pong`. Trang tính `offset_ms = ((t2 − t1) + (t3 − t4)) / 2` (máy chủ − trang) và `rtt_ms = (t4 − t1) − (t3 − t2)`, rồi gửi kèm ở `ping` sau.
+  - Máy chủ giữ 20 mẫu gần nhất và dùng mẫu có `rtt_ms` nhỏ nhất.
+  - Máy chủ quy **mọi** thời điểm trang gửi lên về đồng hồ máy chủ trước khi chuyển cho voice/brain: `t_ms` của AUDIO_IN, FRAME_IN, `tts_state`. Chưa có mẫu nào thì offset = 0 (cùng máy).
+  - Ở `tts_state`, máy chủ chuyển cho voice `t_ms` đã quy đổi, kèm `t_ms_page` (giá trị gốc) và `clock_offset_ms`.
 - Trang không nhận được message nào (JSON hay binary) trong 15 s: tự đóng với mã 4008, rồi kết nối lại.
 - Máy chủ không nhận được message nào trong 15 s: đóng với mã 4008.
 
@@ -169,6 +176,24 @@ Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lư�
 - `final: false`: kết quả chạy sớm (khi im lặng được 400–500 ms). `final: true`: đã chốt hết lượt (700 ms).
 - Máy chủ bỏ lượt (tiếng ồn, Whisper bịa chữ): gửi `{"type": "user_text", "turn": 13, "text": "", "final": true, "dropped": true}`. Trang xoá dòng của lượt đó.
 
+**Cửa sổ chờ 5 s (L-17).** Lượt chỉ được chốt khi người dùng im lặng `end_of_turn_silence_ms` (mặc định 5000, chỉnh trong config), hoặc khi người dùng "gửi ngay". Trong lúc chờ, máy chủ soạn sẵn câu trả lời ở nền nhưng **không phát gì** trước khi chốt lượt.
+
+**`turn_pending`** (máy chủ → trang, voice gửi qua bridge): bật/tắt đồng hồ đếm ngược "Đang chờ bạn nói tiếp…".
+```json
+{"type": "turn_pending", "turn": 13, "remaining_ms": 4550, "deadline_ms": 1792670406900}
+{"type": "turn_pending", "turn": 13, "remaining_ms": null, "deadline_ms": null}
+```
+- `remaining_ms` là số: người dùng đã ngừng nói, còn chừng ấy ms nữa thì máy chủ chốt lượt. `deadline_ms` là lúc chốt, theo **đồng hồ máy chủ**. Trang quy `deadline_ms` về đồng hồ của mình bằng offset đo qua ping (mục 4.2) rồi đếm ngược. Chưa đo được offset thì đếm theo `remaining_ms`.
+- `remaining_ms: null`: người dùng nói tiếp, nên trang **ẩn** đồng hồ. Lần ngừng sau, máy chủ gửi số mới.
+- Lượt đã chốt thì trang nhận `user_text final: true` và ẩn đồng hồ, không cần message riêng.
+
+**`turn_commit`** (trang → máy chủ): người dùng bấm Enter/Space (khi con trỏ không ở trong ô nhập hay trên nút) hoặc nút "Gửi ngay".
+```json
+{"type": "turn_commit", "by": "key", "t_ms": 1792670403100}
+```
+- `by`: `key` (Enter/Space) hoặc `button`. Tầng /ws chuyển cho `voice.on_client` với `t_ms` theo giờ máy chủ. Voice chốt lượt đang chờ ngay. Không có lượt nào đang chờ thì bỏ qua.
+- Nói "xong" hoặc "hết" ở cuối câu cũng gửi ngay. Việc này voice tự nhận ra (bỏ từ đó khỏi chữ), trang không gửi gì.
+
 **`text_in`** (trang → máy chủ): người dùng gõ vào ô chữ thay vì nói.
 ```json
 {"type": "text_in", "text": "giải thích lỗi trên màn hình"}
@@ -184,12 +209,13 @@ Máy chủ coi như một lượt đã chốt, và trả `user_text` với `fina
 ```json
 {"type": "assistant_done", "turn": 13, "text": "File README nằm ở thư mục gốc…",
  "model": "claude-sonnet-5-5", "with_frame": true, "interrupted": false,
- "timing": {"speech_end_ms": 1792670402000, "stt_done_ms": 1792670402550,
-            "first_token_ms": 1792670405100, "first_audio_sent_ms": 1792670406400}}
+ "timing": {"speech_end_ms": 1792670402000, "turn_final_ms": 1792670402700,
+            "llm_first_text_ms": 1792670405100, "tts_first_byte_ms": 1792670406400,
+            "playback_start_ms": 1792670406520, "output_latency_ms": 42.7}}
 ```
 - `text` là bản đầy đủ. Trang thay phần đã nối bằng bản này.
 - `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
-- `timing` dùng để la-qa đo độ trễ. Các mốc đều là `t_ms`. Mốc nào chưa xảy ra thì để `null`.
+- `timing` dùng tên mốc L-14, đều theo **đồng hồ máy chủ**. Mốc nào chưa có thì để `null`. `tts_first_byte_ms` là lúc tầng /ws ghi gói TTS_OUT đầu tiên của lượt xuống socket. Độ trễ cảm nhận theo L-14b do la-qa tính, không tính ở đây.
 
 **`tts_start`**, **`tts_end`** (máy chủ → trang): bao quanh các gói TTS_OUT của một câu.
 ```json
@@ -200,11 +226,11 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 
 **`tts_state`** (trang → máy chủ): trang báo đã phát đến đâu.
 ```json
-{"type": "tts_state", "turn": 13, "seg": 0, "state": "start", "t_ms": 1792670406520}
+{"type": "tts_state", "turn": 13, "seg": 0, "state": "start", "t_ms": 1792670406520, "output_latency_ms": 42.7, "base_latency_ms": 10.7}
 {"type": "tts_state", "turn": 13, "seg": 0, "state": "end", "played_ms": 2200, "t_ms": 1792670408720}
 {"type": "tts_state", "turn": 13, "seg": 1, "state": "stopped", "played_ms": 640, "t_ms": 1792670409400}
 ```
-- `start`: mẫu đầu tiên của câu bắt đầu ra loa. Mốc này là mốc "nghe được câu đầu tiên" cho tiêu chí ≤6 s, ≤3,5 s và ≤5 s.
+- `start`: mẫu đầu tiên của câu được AudioContext bắt đầu phát. `tts_state start` của seg 0 là `playback_start_ms` (L-14, sau khi quy về đồng hồ máy chủ). `output_latency_ms`/`base_latency_ms` lấy từ `AudioContext` lúc đó (`null` nếu trình duyệt không có).
 - `end`: phát hết câu. `stopped`: bị dừng giữa chừng. `played_ms` là thời lượng đã thật sự ra loa.
 - Máy chủ dùng các mốc này để biết loa đang kêu hay không (chống tự nghe tiếng mình) và để cắt `text` khi bị nói chen.
 
@@ -267,7 +293,9 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 {"type": "frame_request", "id": 57, "reason": "user_spoke"}
 ```
 - Máy chủ gửi message này khi VAD báo **bắt đầu** có người nói. Khung về tới trước lúc Whisper chốt chữ, và khớp với chỗ con trỏ đang chỉ.
-- Trang gửi ngay một FRAME_IN với `reason = 5` và `req_id = id`, **kể cả khi màn hình không đổi**.
+- **L-13:** màn hình đã đổi so với khung gửi gần nhất thì trang gửi ngay FRAME_IN với `reason = 5` và `req_id = id`. Màn hình **không đổi** thì trang **không gửi lại byte**, mà trả:
+  `{"type": "frame_unchanged", "id": 57, "frame_seq": 41, "t_ms": 1792670401230}`. `frame_seq` là `seq` của FRAME_IN gần nhất trang đã gửi trên kết nối này.
+- Máy chủ chỉ chấp nhận `frame_unchanged` khi đủ 4 điều kiện: `id` khớp một `frame_request` đang chờ, đang giữ khung, `frame_seq` khớp `seq` của khung đó, và khung thuộc cùng "kỷ nguyên nhìn" (`epoch`, tăng mỗi lần khung bị xoá vì tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối). Khi đủ điều kiện, máy chủ cập nhật `last_confirmed_mono` của khung và trả khung đó cho brain. Thiếu điều kiện nào thì coi như không có khung.
 - Đang tạm dừng nhìn hoặc chưa chia sẻ: trang không gửi khung, mà trả `{"type": "frame_unavailable", "id": 57, "why": "paused"}`. `why` là `paused` hoặc `not_sharing`.
 - `reason` còn có thể là `resume` (sau khi kết nối lại) hoặc `observe` (máy chủ tự quan sát, GĐ3).
 
@@ -413,3 +441,67 @@ trang  ── FRAME_IN reason 6, rồi AUDIO_IN tiếp ──▶
 1. ~~Ai viết endpoint `/ws`?~~ Đã chốt ở L-02: la-frontend.
 2. Có giữ ô gõ chữ (`text_in`) trong MVP không? Đề xuất: có, vì rẻ và tiện khi không muốn nói. Khung `server/app/` đã hỗ trợ.
 3. Giữ phiên 10 phút và gửi lại 20 lượt lịch sử có hợp không?
+
+## 11. Giao diện trong máy chủ: tầng /ws ↔ voice ↔ brain
+Phần này là yêu cầu của tầng `/ws` (`server/app/`, la-frontend) với hai module kia. Kiểu Python nằm ở `server/app/session.py` (`VoiceHooks`, `VoiceLike`, `BrainLike`).
+
+### 11.1 Voice (`server/voice/bridge.py`, la-voice viết)
+```python
+def make_voice(hooks: VoiceHooks, cfg: VoiceConfig | None = None, *, tts_engine: str | None = None) -> VoiceLike
+# hooks.emit(ev: dict)              sự kiện voice → /ws (/ws chuyển tiếp brain)
+# hooks.send_audio(AudioOut)        AudioOut(turn, seg, rate, pcm s16le) → TTS_OUT
+# hooks.send_control(msg: dict)     JSON → trang, chuyển nguyên văn
+# hooks.next_turn() -> int          không bắt buộc dùng; /ws đã cấp turn ở speech_start
+# tts_engine: ghi đè cfg.tts.engine (vd "fake" để chạy không tốn tiền)
+```
+/ws gọi voice:
+| Hàm | Khi nào | Ghi chú |
+|---|---|---|
+| `await feed_mic(pcm16, t_ms)` | Mỗi AUDIO_IN khi phiên chạy và đang nghe | `t_ms` **đã quy về đồng hồ máy chủ** |
+| `set_listening(on)` | `controls.listen`, dừng/bắt đầu phiên, mất/có kết nối | |
+| `await on_client(msg)` | `tts_state` (đã quy đổi `t_ms`, kèm `t_ms_page`, `output_latency_ms`), `interrupt {reason}`, `turn_commit {by, t_ms}` (L-17, `t_ms` đã quy đổi) | Voice tự huỷ phần đang nói khi nhận `interrupt`; nhận `turn_commit` thì chốt lượt đang chờ ngay |
+| `await close()` | Phiên hết hạn hoặc máy chủ tắt | |
+
+Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `tts_end`, `tts_stop`, **`user_text`** (từ `user.transcript_preview`, `user.utterance`, `user.utterance_rejected`) và **`turn_pending`** (từ `user.turn_pending`, `user.speech_resume`). Voice lấy `turn` bằng `hooks.next_turn()` lúc `speech_start` và gắn `turn` vào mọi sự kiện.
+
+/ws xử lý sự kiện của voice rồi chuyển nguyên cho brain:
+| Sự kiện | /ws làm |
+|---|---|
+| `user.speech_start {utt_id, turn, …}` | Gửi `frame_request` (L-03). Sự kiện thiếu `turn` thì /ws cấp bằng `next_turn()` |
+| `user.utterance {turn, speech_end_ms, turn_final_ms, …}` | Ghi mốc `speech_end_ms`, `turn_final_ms` của lượt (cho `ctx.turn_timing`) |
+| Sự kiện khác | Chỉ chuyển tiếp |
+
+### 11.2 Brain (`BrainLike`, la-brain viết adapter)
+`brain_factory(ctx, voice) -> BrainLike` với `welcome_info()`, `resume_messages()`, `on_voice_event(ev)`, `on_client(msg)`, `on_disconnect()`, `close()`.
+
+`on_client(msg)` nhận: `text_in`, `profile_set`, `interrupt`, `session_stop`, `session_start`, và **`{"type": "controls", "vision": "on"|"paused"|"off", "listen": "on"|"paused", "by": …}` mỗi khi nhìn hoặc nghe đổi** (kể cả lúc kết nối lại hay `session_start` làm đổi trạng thái), để brain huỷ bản soạn/attempt đang mang ảnh khi `vision` khác `on`. Không có message `vision_paused` riêng.
+
+**Khung cache (L-13, L-17).** Khung trong `ctx` còn dùng được khi đủ ba điều: `latest_frame()` khác `None`, `controls.vision == "on"`, và `epoch` của khung bằng epoch lúc brain lấy. Tầng /ws xoá khung và tăng epoch mỗi khi tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối. Trang chỉ gửi khung khi màn hình đổi, nên một khung cũ mà vẫn hợp lệ nghĩa là màn hình chưa đổi. `last_confirmed_mono` được làm mới khi có `frame_unchanged` hợp lệ lúc `speech_start`. Có áp TTL hay không là việc brain quyết định.
+
+`ctx` (`AppSession`) cho brain:
+| Hàm | Trả về |
+|---|---|
+| `await send(msg)` | Gửi JSON xuống trang (`assistant_text`, `assistant_done`, `cost`, `profile`, `notice`) |
+| `latest_frame()` | `Frame` hoặc `None`. `Frame`: `jpeg`, `width`, `height`, `seq`, `reason`, `req_id`, `captured_ms` (đồng hồ máy chủ), `received_mono`, `last_confirmed_mono`, `epoch` |
+| `await request_frame(reason, timeout)` | Khung mới, hoặc khung cache đã được `frame_unchanged` xác nhận lại, hoặc `None` |
+| `await set_controls(vision=…, listen=…, by="voice")` | Lệnh nói "tạm dừng nhìn/nghe" |
+| `await stop_session(by="voice")` | Lệnh nói "dừng phiên" (L-10) |
+| `next_turn()` | Số lượt cho `text_in` |
+| `turn_timing(turn)` | `{tts_first_byte_ms, playback_start_ms, output_latency_ms, client_stopped_ms}` của lượt, theo đồng hồ máy chủ |
+
+### 11.3 Chạy (L-24)
+```bash
+.venv/bin/python -m server.app --config config/config.toml          # module thật
+.venv/bin/python -m server.app --config config/config.toml --fake   # voice + brain giả
+```
+- Mục `[app]`: `host` (chỉ được là `127.0.0.1`, khác thì máy chủ từ chối chạy), `port` (mặc định 8770), `idle_timeout_s`, `session_ttl_s`.
+- Mục `[voice]`: chuyển nguyên cho `VoiceConfig.from_dict`.
+- Brain thật: `server/brain/app_adapter.py:make_brain_factory(conf) -> (ctx, voice) -> BrainLike`.
+- Ghi đè khi thử: `--voice fake|real`, `--brain fake|real`, `--tts fake`, `--port`.
+
+### 11.4 Tham số URL của trang
+| Tham số | Nghĩa |
+|---|---|
+| `aec=0` | Tắt `echoCancellation`, `noiseSuppression` và `autoGainControl` của micro. Chỉ dùng khi đo đối chứng (GĐ3). Mặc định bật cả ba |
+| `nguong`, `chu_ky` | Ngưỡng đổi màn hình (vd `0.02`) và chu kỳ lấy mẫu (ms) |
+| `nguon=gia`, `tu_chay=1`, `tat_loa=1`, `mic_chu_ky`, `doi_moi`, `ws=0` | Chỉ dùng cho test tự động: nguồn hình/tiếng giả, tự bắt đầu, tắt loa, không nối /ws |

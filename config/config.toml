@@ -1,0 +1,98 @@
+# Cấu hình vận hành L-24, thiết kế đã duyệt L-17..L-22.
+version = 1
+
+[app]
+host = "127.0.0.1"
+port = 8770
+
+[brain]
+key_path = "~/.config/shopaikey/key"
+profiles_dir = "profiles"
+log_text = false
+save_frames = false
+
+[brain.policy]
+heavy_model = "claude-sonnet-5-5"
+light_model = "claude-haiku-4-5-20251001"
+light_hedge_model = "claude-haiku-4-5-20251001"
+heavy_hedge_model = "claude-haiku-4-5-20251001"
+light_hedge_after_s = 3.9 # p90 3.357 + 0.5, làm tròn
+heavy_hedge_after_s = 5.0
+attempt_first_text_timeout_s = 8.0
+hedge_enabled = true
+close_timeout_s = 0.5
+total_turn_timeout_s = 12.0
+max_output_tokens = 160
+max_history_turns = 4
+max_context_chars = 12000
+max_frame_age_ms = 2000
+speculative = true
+settle_ms = 700
+max_drafts = 4
+speculative_cap_vnd = 20
+final_audio_timeout_s = 12 # L-25, tính từ turn_final_ms
+
+[cost]
+daily_vnd = 20000
+credit_to_vnd = 3250
+pricing_url = "https://api.shopaikey.com/pricing"
+ledger_path = "server/brain/runtime-data/ledger.sqlite3"
+trace_path = "server/brain/runtime-data/operational.jsonl"
+claude_group = "claude_code"
+adjustment = 1
+historical_claude_factor = 0.5 # metadata; KHÔNG nhân thêm vào giá nhóm trực tiếp
+historical_factor_basis = "Bảng 16:15 22/10: Sonnet 4/20; giá nhóm hiện tại đã gồm hệ số."
+group_evidence = "la-lead đối soát 22/10: usage Claude & Claude Code API, Sonnet khớp 2/10."
+
+# Mục [voice] và [tts] cho config/config.toml (L-24). la-voice sở hữu hai mục này; la-brain viết loader chung.
+# Bỏ khoá nào thì dùng mặc định trong server/voice/config.py. File chỉ chứa ĐƯỜNG DẪN tới key, không chứa key.
+
+[voice]
+half_duplex = true               # true khi dùng loa (L-09); tai nghe có thể đặt false (xem docs/spike/full-duplex-plan.md)
+speculative_stt = true           # L-17
+end_of_turn_silence_ms = 5000    # L-17: im lặng chừng này mới chốt lượt
+commit_words = ["xong", "hết"]   # nói đứng riêng ở cuối câu để gửi ngay
+max_partials_per_turn = 4        # L-22
+max_turn_s = 0 # L-25: không giới hạn trước final
+log_text = false                 # không ghi chữ người dùng vào trace
+# vad_trace_path = "data/traces/vad.jsonl"   # chỉ bật khi đo GĐ3 (chỉ có số, không audio, không chữ)
+
+[voice.vad]
+threshold = 0.5
+neg_threshold = 0.35
+min_speech_ms = 200
+min_speech_ms_while_speaking = 300
+early_stt_ms = 450
+settle_ms = 700                  # L-22
+
+[voice.stt]
+model = "large-v3-turbo"
+compute_type = "float16"         # "int8_float16" nếu cần nhường VRAM (1,1 GB thay vì 2,1 GB)
+beam_size = 5
+language = "vi"
+# models_dir = "/home/duckcy/work/live-assistant/models"
+
+[tts]
+base_url = "https://api.shopaikey.com"
+key_path = "~/.config/shopaikey/key"
+timeout_s = 6
+max_inflight = 2
+first_clause_min_chars = 25
+prefetch_segments = 1
+
+# Chuỗi dự phòng L-12, theo thứ tự: engine chính trước.
+[[tts.chain]]
+engine = "openai"
+model = "gpt-4o-mini-tts"
+voice = "coral"                  # L-05
+instructions = "Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải."
+
+[[tts.chain]]
+engine = "gemini"
+model = "gemini-2.5-flash-preview-tts"
+voice = "Kore"
+
+[[tts.chain]]
+engine = "piper"
+model = "vi_VN-vais1000-medium"
+local_dir = "~/.cache/piper"

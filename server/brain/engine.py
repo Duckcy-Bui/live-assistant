@@ -19,7 +19,7 @@ class Policy:
     attempt_first_text_timeout_s: float = 8
     total_turn_timeout_s: float = 12
     close_timeout_s: float = .5
-    hedge_enabled: bool = False
+    hedge_enabled: bool = True
     max_output_tokens: int = 160
 
 
@@ -33,11 +33,12 @@ class Generation:
 
 
 class BrainEngine:
-    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250):
+    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250, reserve_estimator=None):
         self.provider, self.budget, self.rates = provider, budget, rates
         self.policy = policy or Policy()
         self.trace = trace or (lambda event: None)
         self.credit_to_vnd = credit_to_vnd
+        self.reserve_estimator = reserve_estimator
         self.busy = False
         self.poisoned = False
         self.pending = set()
@@ -59,15 +60,17 @@ class BrainEngine:
 
         async def pump(model, label):
             attempt_id = str(uuid4())
+            attempt_started = time.monotonic()
             row = {"attempt_id": attempt_id, "model": model, "source": label, "state": "reserving",
-                   "usage": None, "cost": None, "started_ms": time.time() * 1000}
+                   "usage": None, "cost": None, "started_ms": time.time() * 1000, "ttft_ms": None}
             result.attempts.append(row)
             reserved = False
             complete = False
             generator = None
             try:
                 rate = self.rates[model]
-                upper = rate["reserve_vnd"]
+                upper = (self.reserve_estimator(rate, prompt, system, image, history, policy.max_output_tokens,
+                                                 self.credit_to_vnd) if self.reserve_estimator else rate["reserve_vnd"])
                 reserved = await gate.reserve(attempt_id, upper)
                 if not reserved:
                     raise ProviderError("budget_denied")
@@ -80,6 +83,8 @@ class BrainEngine:
                     async for event in generator:
                         if event.kind == "text" and event.text:
                             first_deadline.reschedule(None)
+                            if row["ttft_ms"] is None:
+                                row["ttft_ms"] = (time.monotonic() - attempt_started) * 1000
                             await queue.put(("text", label, event.text))
                         elif event.kind == "usage":
                             row["usage"] = event.usage
@@ -123,7 +128,7 @@ class BrainEngine:
                         gate.mark_unknown(attempt_id)
                 self.trace({"type": "attempt_end", "attempt_id": attempt_id, "model": model,
                             "source": label, "outcome": row["state"], "at_ms": time.time() * 1000,
-                            "cost": row["cost"], "elapsed_ms": (time.monotonic() - start) * 1000})
+                            "cost": row["cost"], "ttft_ms": row["ttft_ms"], "elapsed_ms": (time.monotonic() - attempt_started) * 1000})
 
         def launch(model, label):
             tasks[label] = asyncio.create_task(pump(model, label))
@@ -151,6 +156,8 @@ class BrainEngine:
                             winner = label
                             result.model = primary_model if label == "primary" else hedge_model
                             result.first_text_ms = time.time() * 1000
+                            self.trace({"type": "attempt_selected", "model": result.model,
+                                        "source": label, "at_ms": result.first_text_ms, "hedged": result.hedged})
                             for other, task in tasks.items():
                                 if other != winner:
                                     task.cancel()
@@ -175,7 +182,7 @@ class BrainEngine:
             raise ProviderError("total_turn_timeout") from None
         finally:
             for task in tasks.values():
-                if not task.done():
+                if not task.done() and not task.cancelling():
                     task.cancel()
             if tasks:
                 done, pending = await asyncio.wait(tasks.values(), timeout=policy.close_timeout_s * 2)

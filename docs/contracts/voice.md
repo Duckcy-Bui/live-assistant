@@ -227,7 +227,7 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 | `type` | Trường | Ý nghĩa với brain |
 |---|---|---|
 | `user.speech_start` | `utt_id`, `t_mono_ns`, `profile_epoch` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
-| `user.utterance_partial` | `utt_id`, `revision`, `text`, `profile_epoch`, `t_mono_ns` | **Chỉ khi `speculative_stt = true`** (mặc định false, chờ duyệt R2). Kết quả STT sớm ở `speech_pause` (450 ms), đã qua cùng bộ lọc và không rỗng. Mỗi lần ngừng tăng `revision` |
+| `user.utterance_partial` | `utt_id`, `revision`, `text`, `profile_epoch`, `t_mono_ns` | Bật mặc định từ L-17. Phát ở khoảng ngừng ≥700 ms, khi chữ khác bản trước, tối đa 4 bản mỗi lượt (L-22). Có thêm `turn`, `speech_end_ms`, `speech_end_mono_ns`. Chi tiết ở mục 10 |
 | `user.transcript_preview` | `utt_id`, `revision`, `text` | Chữ STT sớm (450 ms), đã qua bộ lọc. **Chỉ để hiện tạm trên trang** (tầng /ws gửi `user_text final:false`), không gửi ra ngoài máy, không cần `speculative_stt` |
 | `user.speech_resume` | `utt_id`, `revision`, `t_mono_ns` | Người dùng nói tiếp sau `speech_pause`. Brain hủy speculation của `revision` đó. Luôn phát, kể cả khi `speculative_stt = false` |
 | `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id`, `profile_epoch`, `speech_end_ms`, `speech_end_mono_ns`, `turn_final_ms`, `turn_final_mono_ns`, `from_partial_revision` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại. Mốc theo L-01: `speech_end_*` = khung có giọng cuối cùng (= lúc VAD chốt − `end_silence_ms`); `turn_final_*` = lúc VAD chốt lượt. `*_ms` là giờ Unix lấy theo `t_ms` của gói AUDIO_IN, `*_mono_ns` là đồng hồ monotonic của server. `from_partial_revision` khác null khi text final trùng partial đó (sau chuẩn hoá), tức là brain được promote speculation |
@@ -292,7 +292,11 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
 [voice]
 half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe: false
 log_text = false
-speculative_stt = false       # bật thì phát user.utterance_partial; chờ chủ dự án duyệt (gửi transcript ra ngoài sớm hơn)
+speculative_stt = true        # L-17 đã duyệt: partial ở khoảng ngừng ≥700 ms (mục 10)
+end_of_turn_silence_ms = 5000 # L-17
+max_turn_s = 120
+commit_words = ["xong", "hết"]
+max_partials_per_turn = 4     # L-22
 
 [voice.vad]
 threshold = 0.5
@@ -300,6 +304,7 @@ neg_threshold = 0.35
 min_speech_ms = 200
 min_speech_ms_while_speaking = 300
 early_stt_ms = 450
+settle_ms = 700               # L-22
 end_silence_ms = 700
 max_utterance_s = 30
 
@@ -321,6 +326,7 @@ instructions = "Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng
 timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
+prefetch_segments = 1
 fallback = { engine = "openai", model = "tts-1", voice = "alloy" }
 ```
 `initial_prompt` cho STT **không** nằm ở đây. Danh sách từ đó nằm trong hồ sơ việc (`profiles/*.md`, của la-po), và orchestrator truyền vào bằng `set_stt_prompt()`.
@@ -348,3 +354,32 @@ Test (pytest, không gọi API thật):
    - Khi bị cắt lời, chỉ lưu `spoken_text` vào lịch sử.
    - Brain cho dùng chung hàm đọc key và loader `config.toml`.
 3. **Chủ dự án:** chọn engine và giọng (`[voice.tts]`). Kết quả đo tiếng vọng sẽ quyết định giá trị mặc định của `half_duplex`.
+
+## 10. Cửa sổ 5 s và soạn sẵn (L-17, L-22), cài ở commit c9a3295
+**Chốt lượt.**
+- Một lượt chỉ chốt khi im lặng `end_of_turn_silence_ms` (mặc định 5000). Ngừng ngắn hơn rồi nói tiếp vẫn là cùng lượt, cùng `turn`.
+- Có ba cách chốt sớm, ghi ở `user.utterance.commit_by`:
+  - `key`: trang gửi `{"type": "turn_commit", "by": "key"}` khi người dùng bấm Enter hoặc Space. Tầng /ws chuyển cho `voice.on_client()`.
+  - `voice_word`: "xong" / "hết" (có thể kèm "rồi") **đứng riêng ở cuối**, tức là ở đầu câu hoặc ngay sau dấu câu, ví dụ "… README. Xong." Từ này bị bỏ khỏi `text`. Còn "Hãy đọc hết." hay "Làm xong chưa?" thì **không** tính.
+  - `max_len`: lượt dài quá `max_turn_s` (120 s).
+- Lượt chốt do hết 5 s thì `commit_by` là `silence`.
+- `turn_final_ms` là lúc chốt, cũng là mốc tính độ trễ theo L-21. `speech_end_ms` là khung có giọng cuối cùng; khung này lấy theo VAD, không còn là lúc chốt trừ ngưỡng im lặng.
+
+**Mốc trong mỗi khoảng ngừng:**
+| Ngừng | Voice làm |
+|---|---|
+| 450 ms (`speech_pause`) | Chạy STT tạm. Phát `user.transcript_preview` (bridge gửi `user_text final:false`) và `user.turn_pending {turn, utt_id, revision, remaining_ms, deadline_ms}` (bridge gửi `turn_pending` xuống trang để hiện đếm ngược) |
+| 700 ms (`speech_settle`) | Nếu chữ tạm khác bản partial trước (sau chuẩn hoá) và lượt chưa có quá `max_partials_per_turn` bản (4): phát `user.utterance_partial {utt_id, turn, revision, text, profile_epoch, t_mono_ns, speech_end_ms, speech_end_mono_ns}`. Voice đã tự áp cổng 700 ms, brain không cần chờ thêm |
+| Nói tiếp (`speech_resume`) | Phát `user.speech_resume`; bridge gửi `turn_pending` với `remaining_ms: null` (dừng đếm ngược). Tự hủy stream soạn sẵn chưa promote |
+| 5 s / gửi ngay | Phát `user.utterance`. `from_partial_revision` = revision của partial cuối **nếu** chữ chốt trùng chữ partial đó sau chuẩn hoá, ngược lại là null |
+
+**Soạn sẵn (`speak(turn, prefetch=True, budget=None)`):**
+- Khi chưa `promote()`: chỉ tổng hợp tối đa `[voice.tts].prefetch_segments` câu (mặc định 1), đệm PCM trong RAM, không gửi gì xuống trang và không đổi `state`.
+- `await promote()`: gửi phần đã đệm, rồi tổng hợp tiếp; hàm trả về ngay.
+- `cancel()` trước khi promote: không gửi `tts_stop`, nhưng vẫn phát `voice.cost` cho mọi request.
+- `budget`: sổ riêng cho stream này, ví dụ bucket 20đ/lượt theo L-22. Không truyền thì dùng sổ chung của session.
+- Mỗi session chỉ có một stream hoạt động; gọi `speak()` mới thì stream cũ bị hủy với reason `superseded`.
+
+**Message WS mới cần la-frontend thêm vào websocket.md:**
+- Trang → máy chủ: `turn_commit {by: "key"}`.
+- Máy chủ → trang: `turn_pending {turn, remaining_ms, deadline_ms}`. Khi `remaining_ms` là null thì ẩn đếm ngược.

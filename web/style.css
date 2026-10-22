@@ -61,3 +61,22 @@ figcaption { color: var(--phu); font-size: 0.85rem; margin-top: 4px; }
   border-radius: 4px;
   white-space: pre-wrap;
 }
+body > .khoi { margin-bottom: 16px; }
+.den { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.den b { color: var(--phu); font-weight: normal; margin-right: 4px; }
+.ngan { flex-basis: 100%; height: 0; }
+.thong-bao { margin: 0; min-height: 1.4em; color: var(--nhan); }
+label select { font: inherit; margin-left: 4px; }
+#hoi-thoai { list-style: none; margin: 0 0 12px; padding: 0; max-height: 360px; overflow: auto; }
+#hoi-thoai li { padding: 6px 0; border-bottom: 1px solid var(--vien); overflow-wrap: anywhere; }
+#hoi-thoai li b { color: var(--phu); font-weight: normal; }
+#hoi-thoai li.assistant span { color: var(--chu); }
+#hoi-thoai li .tam { color: var(--phu); font-style: italic; }
+#hoi-thoai li.vach { text-align: center; color: var(--phu); font-size: 0.85rem; }
+#form-chu { display: flex; gap: 8px; }
+#o-chu { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: var(--chu); }
+details > summary { cursor: pointer; font-weight: 600; }
+details main { margin-top: 12px; }
+.dem-nguoc { margin: 8px 0 0; padding: 6px 10px; border: 1px dashed var(--nhan); border-radius: 6px; }
+.dem-nguoc b { font-variant-numeric: tabular-nums; }
+.dem-nguoc .ghi-chu { margin: 0; }

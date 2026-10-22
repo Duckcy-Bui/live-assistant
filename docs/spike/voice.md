@@ -173,3 +173,31 @@ python3 server/voice/spike/tts_probe.py --plan main --run      # gọi thật, b
 .venv/bin/python server/voice/spike/echo_probe.py --yes-play --label loa    # chỉ khi chủ dự án có mặt
 ```
 Kết quả thô: `docs/spike/voice-bench/*.json`.
+
+## 6. Khởi động, làm nóng và health (GĐ2)
+Đo ngày 22/10/2026. Mỗi lần đo chạy một tiến trình Python mới; model đã có sẵn trong cache trên đĩa. Câu thử là `gemini-2.5-flash-preview-tts__Kore__s1.mp3` (7,4 s). Đo 2 lần mỗi kiểu.
+
+| Đo | Không làm nóng | Có `warmup()` |
+|---|---|---|
+| Nạp Whisper large-v3-turbo fp16 | 1.848–1.891 ms | 1.785–1.967 ms (nằm trong warmup) |
+| Chạy Whisper câu giả để làm nóng | — | 662–669 ms |
+| **STT lượt đầu của người dùng** | **734–751 ms** | **534–549 ms** |
+| STT lượt 2, 3 | 532–554 ms | 519–546 ms |
+| Silero: nạp / khối đầu | — | 20 ms / 3 ms |
+| **Piper: câu đầu (gồm nạp) / sau đó** | ~1.200–1.300 ms (ước theo warmup) | 1.207–1.282 ms trong warmup, **sau đó 19–27 ms** |
+| Tổng `warmup()` | — | 4.228–4.521 ms |
+| Từ lúc mở tiến trình đến khi sẵn sàng | 3,8–3,9 s (chưa làm nóng, chưa nạp Piper) | 6,0–6,4 s |
+| VRAM của process / RAM (RSS) | — | 2.180 MiB / 917 MiB |
+
+- Làm nóng giúp lượt đầu nhanh hơn ~200 ms ở STT. Nếu lỡ rơi xuống tầng Piper thì nhanh hơn ~1,2 s, vì không phải nạp model lúc đang có người chờ.
+- Gọi `server.voice.bridge.preload(cfg)` (tức `health.warmup`) một lần lúc `server.app` khởi động, trước khi nhận kết nối. Gọi lặp không nạp lại.
+- `voice_health()` trả các trường sau:
+  - `ready`, `status` (`cold`, `loading`, `ready`, `degraded`, `error`);
+  - `gpu` (tên GPU, VRAM tổng/đã dùng/còn trống, VRAM của process; lấy qua `nvidia-smi`, cache 5 s);
+  - `models` (whisper / silero / piper);
+  - `warmup` (các số đo ở trên);
+  - `problems`.
+- Ý nghĩa `status`:
+  - `degraded`: vẫn chạy được, nhưng hoặc Piper lỗi (mất tầng dự phòng cuối), hoặc VRAM còn < 500 MiB.
+  - `error`: Whisper hoặc Silero lỗi, hoặc không thấy GPU.
+- Tầng /ws dùng `ready` để hiện "sẵn sàng" trên trang.

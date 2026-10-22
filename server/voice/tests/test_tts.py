@@ -285,3 +285,37 @@ def test_piper_real_synth():
     pcm = b''.join(collect(e, 'Hồ sơ việc hiện tại là Chung.', meta))
     assert 1.0 < len(pcm) / 2 / 24000 < 4.0
     assert meta['engine'] == 'piper' and meta['cost_final'] and e.cost_vnd('x', 1000) == 0
+
+
+# ---------- config.toml (L-24) ----------
+
+def test_example_toml_matches_defaults():
+    from server.voice.config import REPO_ROOT, load_voice_config
+    cfg = load_voice_config(REPO_ROOT / 'server/voice/config.example.toml')
+    d = VoiceConfig()
+    assert cfg.speculative_stt and cfg.end_of_turn_silence_ms == 5000 and cfg.half_duplex
+    assert cfg.vad == d.vad and cfg.stt.model == d.stt.model
+    chain = []
+    t = cfg.tts
+    while t:
+        chain.append((t.engine, t.model, t.voice, t.key_path))
+        t = t.fallback
+    assert [c[:2] for c in chain] == [('openai', 'gpt-4o-mini-tts'), ('gemini', 'gemini-2.5-flash-preview-tts'),
+                                      ('piper', 'vi_VN-vais1000-medium')]
+    assert all(c[3] == '~/.config/shopaikey/key' for c in chain)
+    assert cfg.tts.instructions.startswith('Nói tiếng Việt') and cfg.tts.fallback.instructions == ''
+    e = make_engine(cfg.tts)
+    assert isinstance(e, FallbackTts) and e.fallback.fallback.name == 'piper'
+
+
+def test_key_path_from_config(tmp_path):
+    k = tmp_path / 'k'
+    k.write_text(SECRET + '\n')
+    seen = {}
+
+    def handler(req):
+        seen['auth'] = req.headers['authorization']
+        return httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=b'\x00\x00')
+    e = OpenAiTts(TtsConfig(key_path=str(k)), client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    collect(e)
+    assert seen['auth'] == 'Bearer ' + SECRET

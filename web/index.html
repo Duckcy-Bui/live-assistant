@@ -3,68 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Assistant · prototype</title>
+  <title>Live Assistant</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Live Assistant <small>prototype T1.4</small></h1>
+    <h1>Live Assistant</h1>
+    <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ. Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”.</p>
     <p id="che-do" class="ghi-chu"></p>
   </header>
 
-  <main>
-    <section class="khoi">
-      <h2>Màn hình</h2>
-      <div class="nut">
-        <button id="btn-chia-se">Chia sẻ cửa sổ</button>
-        <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
-        <button id="btn-tam-nhin" disabled>Tạm dừng nhìn</button>
-        <button id="btn-gui-ngay" disabled>Gửi khung ngay</button>
-      </div>
-      <dl class="so-do">
-        <dt>Trạng thái</dt><dd id="mh-trang-thai">chưa chia sẻ</dd>
-        <dt>Nguồn</dt><dd id="mh-nguon">–</dd>
-        <dt>Con trỏ (cài đặt track)</dt><dd id="mh-con-tro">–</dd>
-        <dt>Lần lấy mẫu</dt><dd id="mh-mau">0</dd>
-        <dt>Khung đã gửi</dt><dd id="mh-gui">0</dd>
-        <dt>Khung / phút (60 s gần nhất)</dt><dd id="mh-phut">0</dd>
-        <dt>JPEG gần nhất</dt><dd id="mh-jpeg">–</dd>
-        <dt>JPEG trung bình / lớn nhất</dt><dd id="mh-jpeg-tb">–</dd>
-        <dt>Mức đổi gần nhất</dt><dd id="mh-doi">–</dd>
-      </dl>
-      <figure>
-        <img id="xem-truoc" alt="Khung gửi gần nhất (chỉ giữ trong bộ nhớ trang)">
-        <figcaption>Khung gửi gần nhất. Chỉ nằm trong bộ nhớ trang, không lưu xuống đĩa, không gửi đi đâu.</figcaption>
-      </figure>
-    </section>
+  <section class="khoi den" aria-live="polite">
+    <span><b>Kết nối</b> <span id="den-ket-noi">Đang kết nối…</span></span>
+    <span><b>Phiên</b> <span id="den-phien">Chưa bắt đầu</span></span>
+    <span><b>Nghe</b> <span id="den-nghe">Chưa bắt đầu</span></span>
+    <span><b>Nhìn</b> <span id="den-nhin">Chưa chia sẻ cửa sổ</span></span>
+    <span><b>Xử lý</b> <span id="den-xu-ly">–</span></span>
+    <span><b>Chi phí</b> <span id="den-chi-phi">Chưa tính được chi phí.</span></span>
+  </section>
 
-    <section class="khoi">
-      <h2>Micro</h2>
-      <div class="nut">
-        <button id="btn-micro">Bật micro</button>
-        <button id="btn-tam-nghe" disabled>Tạm dừng nghe</button>
-        <button id="btn-ghi-thu" disabled>Ghi thử 5 giây (WAV 16 kHz)</button>
-      </div>
-      <meter id="muc-am" min="-60" max="0" low="-45" high="-10" value="-60"></meter>
-      <dl class="so-do">
-        <dt>Trạng thái</dt><dd id="mc-trang-thai">chưa bật</dd>
-        <dt>Tần số AudioContext</dt><dd id="mc-tan-so">–</dd>
-        <dt>Lọc micro (track)</dt><dd id="mc-loc">–</dd>
-        <dt>Gói 20 ms / giây</dt><dd id="mc-goi">0</dd>
-        <dt>Mức âm</dt><dd id="mc-db">–</dd>
-        <dt>Tổng âm thanh đã nhận</dt><dd id="mc-tong">0 s</dd>
-      </dl>
-      <p id="mc-tai"></p>
-    </section>
+  <section class="khoi">
+    <div class="nut">
+      <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
+      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát. Tiền đã phát sinh vẫn được tính.">Dừng phiên</button>
+      <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ; bạn có thể hỏi câu mới. Phím tắt: Esc.">Dừng câu trả lời (Esc)</button>
+      <span class="ngan"></span>
+      <button id="btn-chia-se">Chia sẻ cửa sổ</button>
+      <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
+      <button id="btn-tam-nhin" disabled>Tạm dừng nhìn</button>
+      <button id="btn-tam-nghe" disabled>Tạm dừng nghe</button>
+      <label>Hồ sơ việc <select id="ho-so"></select></label>
+    </div>
+    <p id="thong-bao" class="thong-bao" role="status"></p>
+    <p id="dem-nguoc" class="dem-nguoc" role="status" hidden>
+      Đang chờ bạn nói tiếp… <b id="dem-nguoc-giay"></b>
+      <button id="btn-gui-ngay-luot" type="button">Gửi ngay</button>
+      <span class="ghi-chu">(Enter / Space)</span>
+    </p>
+  </section>
 
-    <section class="khoi rong">
-      <h2>Nhật ký</h2>
-      <div class="nut">
-        <button id="btn-tai-so-do">Tải số đo (JSON, không có ảnh)</button>
-      </div>
-      <pre id="nhat-ky"></pre>
-    </section>
-  </main>
+  <section class="khoi">
+    <h2>Hội thoại</h2>
+    <ol id="hoi-thoai"></ol>
+    <form id="form-chu">
+      <input id="o-chu" type="text" maxlength="4000" placeholder="Hoặc gõ câu hỏi rồi Enter" disabled>
+      <button id="btn-gui-chu" disabled>Gửi</button>
+    </form>
+  </section>
+
+  <details class="khoi">
+    <summary>Đo đạc</summary>
+    <main>
+      <section>
+        <h2>Màn hình</h2>
+        <div class="nut"><button id="btn-gui-ngay" disabled>Gửi khung ngay</button></div>
+        <dl class="so-do">
+          <dt>Nguồn</dt><dd id="mh-nguon">–</dd>
+          <dt>Con trỏ (cài đặt track)</dt><dd id="mh-con-tro">–</dd>
+          <dt>Lần lấy mẫu</dt><dd id="mh-mau">0</dd>
+          <dt>Khung đã gửi</dt><dd id="mh-gui">0</dd>
+          <dt>Khung / phút (60 s gần nhất)</dt><dd id="mh-phut">0</dd>
+          <dt>JPEG gần nhất</dt><dd id="mh-jpeg">–</dd>
+          <dt>JPEG trung bình / lớn nhất</dt><dd id="mh-jpeg-tb">–</dd>
+          <dt>Mức đổi gần nhất</dt><dd id="mh-doi">–</dd>
+        </dl>
+        <figure>
+          <img id="xem-truoc" alt="Khung gửi gần nhất (chỉ giữ trong bộ nhớ trang)">
+          <figcaption>Khung gửi gần nhất. Chỉ nằm trong bộ nhớ trang, không lưu xuống đĩa.</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>Micro</h2>
+        <div class="nut"><button id="btn-ghi-thu" disabled>Ghi thử 5 giây (WAV 16 kHz)</button></div>
+        <meter id="muc-am" min="-60" max="0" low="-45" high="-10" value="-60"></meter>
+        <dl class="so-do">
+          <dt>Tần số AudioContext</dt><dd id="mc-tan-so">–</dd>
+          <dt>Lọc micro (track)</dt><dd id="mc-loc">–</dd>
+          <dt>Gói 20 ms / giây</dt><dd id="mc-goi">0</dd>
+          <dt>Mức âm</dt><dd id="mc-db">–</dd>
+          <dt>Tổng âm thanh đã nhận</dt><dd id="mc-tong">0 s</dd>
+        </dl>
+        <p id="mc-tai"></p>
+      </section>
+      <section class="rong">
+        <h2>Nhật ký</h2>
+        <div class="nut"><button id="btn-tai-so-do">Tải số đo (JSON, không có ảnh)</button></div>
+        <pre id="nhat-ky"></pre>
+      </section>
+    </main>
+  </details>
 
   <script type="module" src="app.js"></script>
 </body>

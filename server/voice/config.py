@@ -18,7 +18,9 @@ class VadConfig:
     neg_threshold: float = 0.35
     min_speech_ms: int = 200
     min_speech_ms_while_speaking: int = 300
+    threshold_while_speaking: float | None = None   # GĐ3 full-duplex: ngưỡng bắt đầu khi trợ lý đang nói (None = threshold)
     early_stt_ms: int = 450
+    settle_ms: int = 700            # L-22: ngừng ≥ chừng này mới mở bản soạn sẵn mới (speech_settle)
     end_silence_ms: int = 700
     max_utterance_s: float = 30.0
     pre_roll_ms: int = 300          # giữ thêm tiếng trước điểm báo bắt đầu, để không mất âm đầu
@@ -48,10 +50,12 @@ class TtsConfig:
     voice: str = 'coral'
     instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
     base_url: str = 'https://api.shopaikey.com'
+    key_path: str = '~/.config/shopaikey/key'   # chỉ ĐƯỜNG DẪN tới key (L-24), không bao giờ là key
     local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
+    prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
     fallback: TtsConfig | None = None
 
     @classmethod
@@ -65,8 +69,15 @@ class TtsConfig:
 @dataclass
 class VoiceConfig:
     half_duplex: bool = True   # mặc định GĐ2 khi dùng loa (docs/spike/voice.md mục 4); tai nghe thì đặt False
+    # GĐ3 (docs/spike/full-duplex-plan.md): full-duplex = half_duplex False. Cờ đo: ghi xác suất VAD từng khối
+    # (chỉ số, không audio, không chữ) ra JSONL cục bộ để quét ngưỡng offline. Mặc định tắt.
+    vad_trace_path: str | None = None
     log_text: bool = False
-    speculative_stt: bool = False  # phát user.utterance_partial; chờ duyệt R2
+    speculative_stt: bool = True   # L-17: phát user.utterance_partial ở mỗi khoảng ngừng (đã duyệt)
+    end_of_turn_silence_ms: int = 5000   # L-17: chỉ chốt lượt khi im lặng chừng này
+    max_turn_s: float = 120.0            # một lượt dài nhất (có thể gồm nhiều đoạn ngừng)
+    commit_words: tuple[str, ...] = ('xong', 'hết')   # L-17: nói ở cuối câu để gửi ngay
+    max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
     # L-12: gpt-4o-mini-tts → Gemini TTS → Piper cục bộ. Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
@@ -82,8 +93,51 @@ class VoiceConfig:
             known = {f.name for f in fields(c)}
             return c(**{k: v for k, v in (sub or {}).items() if k in known})
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
-                  speculative_stt=d.get('speculative_stt', False),
+                  speculative_stt=d.get('speculative_stt', True),
+                  vad_trace_path=d.get('vad_trace_path'),
+                  end_of_turn_silence_ms=d.get('end_of_turn_silence_ms', 5000),
+                  max_turn_s=d.get('max_turn_s', 120.0),
+                  commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),
+                  max_partials_per_turn=d.get('max_partials_per_turn', 4),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])
         return cfg
+
+    @classmethod
+    def from_toml(cls, data: dict) -> VoiceConfig:
+        """Đọc config/config.toml đã parse (L-24): mục [voice] (gồm [voice.vad], [voice.stt]) và mục [tts].
+
+        [tts] có các khoá chung (base_url, key_path, timeout_s, max_inflight, first_clause_min_chars,
+        prefetch_segments) và [[tts.chain]]: danh sách engine theo thứ tự dự phòng, phần tử đầu là engine chính.
+        Mỗi phần tử: engine, model, voice, instructions, local_dir (Piper).
+        """
+        voice = dict(data.get('voice', {}))
+        tts = data.get('tts')
+        if tts is not None:
+            voice['tts'] = tts_from_section(tts)
+        cfg = cls.from_dict({k: v for k, v in voice.items() if k != 'tts'})
+        if 'tts' in voice:
+            cfg.tts = voice['tts'] if isinstance(voice['tts'], TtsConfig) else TtsConfig.from_dict(voice['tts'])
+        return cfg
+
+
+def tts_from_section(sec: dict) -> TtsConfig:
+    """[tts] + [[tts.chain]] -> TtsConfig lồng nhau qua .fallback. Không có chain thì đọc như một engine."""
+    common = {k: v for k, v in sec.items() if k != 'chain'}
+    chain = sec.get('chain')
+    if not chain:
+        return TtsConfig.from_dict(common)
+    known = {f.name for f in fields(TtsConfig)} - {'fallback'}
+    node = None
+    for item in reversed(chain):
+        kw = {k: v for k, v in {**common, **item}.items() if k in known}
+        kw.setdefault('instructions', '')
+        node = TtsConfig(**kw, fallback=node)
+    return node
+
+
+def load_voice_config(path: str | Path) -> VoiceConfig:
+    import tomllib
+    with open(path, 'rb') as f:
+        return VoiceConfig.from_toml(tomllib.load(f))

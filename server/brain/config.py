@@ -1,0 +1,127 @@
+"""Schema L-24. Loader chỉ đọc TOML, không đọc key, không nạp model/gọi API."""
+from dataclasses import dataclass, fields
+import math
+from pathlib import Path
+import tomllib
+
+from .engine import Policy
+from .session import SessionPolicy
+
+
+class ConfigError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class AppConfig:
+    path: Path
+    root: Path
+    main_root: Path
+    app: dict
+    voice: dict
+    brain: dict
+    tts: dict
+    cost: dict
+    policy: Policy
+    session_policy: SessionPolicy
+
+    def as_dict(self):
+        return {name: getattr(self, name) for name in ('app', 'voice', 'brain', 'tts', 'cost')}
+
+
+def positive(value, name, maximum=None):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        raise ConfigError(f'{name}: cần số dương hữu hạn')
+    if maximum is not None and value > maximum:
+        raise ConfigError(f'{name}: vượt giới hạn đã duyệt')
+    return value
+
+
+def load_config(path):
+    path = Path(path).resolve()
+    root = path.parent.parent
+    main = root.parents[1] if root.parent.name == '.worktrees' else root
+    try:
+        if path.stat().st_size > 128_000:
+            raise ConfigError('Config quá lớn')
+        with path.open('rb') as source:
+            data = tomllib.load(source)
+    except (OSError, tomllib.TOMLDecodeError):
+        raise ConfigError('Không đọc được config TOML') from None
+    if data.get('version') != 1 or isinstance(data.get('version'), bool):
+        raise ConfigError('Config cần version=1')
+    if set(data) - {'version', 'app', 'voice', 'brain', 'tts', 'cost'}:
+        raise ConfigError('Mục config không được hỗ trợ')
+    sections = {}
+    for section in ('app', 'voice', 'brain', 'tts', 'cost'):
+        if not isinstance(data.get(section), dict):
+            raise ConfigError(f'Thiếu mục [{section}]')
+        sections[section] = dict(data[section])
+    app, voice, brain, tts, cost = (sections[k] for k in ('app', 'voice', 'brain', 'tts', 'cost'))
+    if app.get('host') != '127.0.0.1':
+        raise ConfigError('S2: app.host phải là 127.0.0.1')
+    if type(app.get('port')) is not int or not 1 <= app['port'] <= 65535:
+        raise ConfigError('app.port không hợp lệ')
+    key_path = Path('~/.config/shopaikey/key').expanduser()
+    for name, section in (('brain', brain), ('tts', tts)):
+        if Path(section.get('key_path', '')).expanduser() != key_path:
+            raise ConfigError(f'{name}.key_path phải trỏ đúng key được chỉ định')
+    def safe_tree(value):
+        if isinstance(value, dict):
+            if set(value) & {'api_key', 'key', 'token', 'authorization'}:
+                raise ConfigError('Chỉ ghi key_path, không ghi key trong config')
+            if 'key_path' in value and Path(value['key_path']).expanduser() != key_path:
+                raise ConfigError('key_path phải đúng đường dẫn được chỉ định')
+            for child in value.values(): safe_tree(child)
+        elif isinstance(value, list):
+            for child in value: safe_tree(child)
+    safe_tree(sections)
+    profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()
+    if not profiles.is_relative_to(root):
+        raise ConfigError('brain.profiles_dir phải nằm trong dự án')
+    if brain.get('log_text', False) or brain.get('save_frames', False) or voice.get('log_text', False):
+        raise ConfigError('S3: không lưu chữ hoặc ảnh trong config vận hành')
+    if cost.get('pricing_url') != 'https://api.shopaikey.com/pricing' or tts.get('base_url') != 'https://api.shopaikey.com':
+        raise ConfigError('Endpoint shop không hợp lệ')
+    positive(cost.get('daily_vnd'), 'cost.daily_vnd', 20000)
+    positive(cost.get('credit_to_vnd'), 'cost.credit_to_vnd')
+    positive(cost.get('adjustment', 1), 'cost.adjustment')
+    for name in ('ledger_path', 'trace_path'):
+        location = (main / cost.get(name, '')).resolve()
+        if not location.is_relative_to(main) or location == main:
+            raise ConfigError(f'cost.{name} phải nằm trong dự án')
+        cost[name] = str(location)
+    raw = brain.get('policy', {})
+    allowed = {f.name for f in fields(Policy)} | {f.name for f in fields(SessionPolicy)}
+    if not isinstance(raw, dict) or set(raw) - allowed:
+        raise ConfigError('brain.policy có khoá không được hỗ trợ')
+    try:
+        policy = Policy(**{k: v for k, v in raw.items() if k in {f.name for f in fields(Policy)}})
+        session = SessionPolicy(**{k: v for k, v in raw.items() if k in {f.name for f in fields(SessionPolicy)}})
+    except TypeError:
+        raise ConfigError('brain.policy không hợp lệ') from None
+    for name in ('light_hedge_after_s', 'heavy_hedge_after_s', 'attempt_first_text_timeout_s',
+                 'total_turn_timeout_s', 'close_timeout_s', 'max_output_tokens'):
+        positive(getattr(policy, name), 'brain.policy.' + name)
+    if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:
+        raise ConfigError('Deadline vượt L-11')
+    if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool:
+        raise ConfigError('Các cờ brain phải là boolean')
+    if type(policy.max_output_tokens) is not int or policy.max_output_tokens > 512:
+        raise ConfigError('max_output_tokens vượt giới hạn runtime')
+    for name in ('light_model', 'heavy_model', 'light_hedge_model', 'heavy_hedge_model'):
+        if not isinstance(getattr(policy, name), str) or not getattr(policy, name).startswith('claude-'):
+            raise ConfigError('L-11: runtime chỉ dùng Claude')
+    positive(session.final_audio_timeout_s, 'final_audio_timeout_s', 12)
+    positive(session.max_drafts, 'max_drafts', 4)
+    positive(session.speculative_cap_vnd, 'speculative_cap_vnd', 20)
+    for name in ('settle_ms', 'max_drafts', 'max_history_turns', 'max_context_chars', 'max_frame_age_ms'):
+        if type(getattr(session, name)) is not int:
+            raise ConfigError(f'{name}: cần số nguyên')
+    if session.settle_ms < 700:
+        raise ConfigError('L-22: settle_ms phải >=700')
+    for name in ('max_frame_age_ms', 'max_history_turns', 'max_context_chars'):
+        positive(getattr(session, name), name)
+    if session.max_history_turns > 4:
+        raise ConfigError('History runtime tối đa 4 lượt')
+    return AppConfig(path, root, main, **sections, policy=policy, session_policy=session)

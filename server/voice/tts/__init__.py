@@ -35,6 +35,14 @@ def _piper(cfg: TtsConfig, **kw) -> TtsEngine:
 register('openai', _openai)
 register('gemini', _gemini)
 register('piper', _piper)
+
+
+def _fixture(cfg: TtsConfig, **kw) -> TtsEngine:
+    from .fixture import FixtureTts
+    return FixtureTts(cfg)
+
+
+register('fixture', _fixture)   # chỉ cho buổi đo GĐ3, phát file mẫu, 0đ
 register('fake', lambda cfg, **kw: FakeTts())
 
 
