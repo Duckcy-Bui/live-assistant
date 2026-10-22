@@ -90,3 +90,5 @@
 2026-10-23T01:59:20+07:00 — T4.41 ứng viên B xong 83193f5febd0fb10a440eb9f70d2393d5611ead2, nhánh la-brain-t4.41-candidate-b, parent2b12ddc; hint=true config, giải xung độtSCHEMA giữ key riêng; KHÔNG T4.42. 23 focused +256test/129subtest hồi quy PASS. L43 QA giữ slotA: khôngAPI/GPU/8770, không đổi code main. Chờ lead dựngB.
 
 2026-10-23T02:26:07+07:00 — Bắt đầu T4.51/L44 +T4.52 trên nhánh sạch la-brain-t4.51 từ5811957. QA đang đoB: chỉ test file liên quan CUDA_VISIBLE_DEVICES=, khôngAPI/GPU/8770/toànbộserver/lặp tải.
+
+2026-10-23T02:41:32+07:00 — Xong T4.51/T4.52 f60bca6 trên5811957: 1012test+137subtestPASS/4GPUbỏqua; kiểmcuối61+15subtestPASS; lặp2caflaky50vòng/ca dướiCPUload100PASS. KhôngAPI/GPU. Bắt đầu T4.60 phần1+T4.61 offline;probe Haiku5.5 chờGO.
