@@ -89,3 +89,4 @@
 - 03:26 cron: Soak 4 đang chạy (tới 04:02); la-brain/la-frontend/la-po/la-voice rảnh chờ soak (đã chuẩn bị T4.69, T4.73, T4.74, T4.75); không quota/chặn.
 - 03:28 kiểm team (watchdog): như 03:26, chờ Soak 4 (tới 04:02); không giao thêm việc để tránh tải máy trong lúc soak.
 - 03:36 cron: Soak 4 qua mốc restart 1800,6 s (phiên mới, 4/4 ACK; GPU về 0 sau 0,92 s); còn lại chờ soak tới 04:02. Không quota/chặn.
+- 03:39 kiểm team (watchdog): không đổi, chờ Soak 4.
