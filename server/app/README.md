@@ -157,9 +157,9 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 
 ## Test
 ```bash
-.venv/bin/python -m pytest server/app/tests -q     # 66 test, ~38 s: server uvicorn thật + client websockets
-node --test web/tests/*.test.mjs                   # 20 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
-node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 52 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa, phím tắt, tự quan sát), ~60 s
+.venv/bin/python -m pytest server/app/tests -q     # 79 test, ~40 s: server uvicorn thật + client websockets
+node --test web/tests/*.test.mjs                   # 22 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
+node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 61 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa, phím tắt, tự quan sát, ghi nhớ), ~70 s
 node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws), 10 kiểm tra
 ```
 `server/app/tests/test_voice_that.py` chạy **voice thật qua `server/voice/bridge.py`**: VAD Silero thật trên fixture giọng TTS, STT theo kịch bản, TTS giả, không cần GPU. Test tự bỏ qua nếu thiếu `faster-whisper` hoặc `ffmpeg`. Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.

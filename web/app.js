@@ -4,6 +4,7 @@ import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, quyetDinhGui,
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
+import { taoGhiNho } from './memory.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -748,12 +749,17 @@ const ketNoi = new KetNoi({
   onTts: (goi) => { dem.ttsNhan++; player.goi(goi); },
   onJson: (m) => {
     dem.json[m.type] = (dem.json[m.type] ?? 0) + 1;
+    if (m.type.startsWith('memory_') && ghiNho.nhan(m)) return;
     switch (m.type) {
       case 'welcome': {
         mayChuPhien = m.session;
         const sel = $('ho-so');
         sel.textContent = '';
-        for (const p of m.profiles ?? []) sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
+        for (const p of m.profiles ?? []) {
+          sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
+          tenHoSoMap[p.id] = p.name;
+        }
+        ghiNho.batDau(m.memory);
         tinhNang = { barge_in: true, ...m.features };
         qs.enabled = false;                       // mỗi kết nối bắt đầu tắt (4.14)
         qsCauHinh(m.observe ?? { available: false, enabled: false });
@@ -898,6 +904,7 @@ const ketNoi = new KetNoi({
         break;
       case 'profile':
         $('ho-so').value = m.id;
+        ghiNho.doiHoSoHoiThoai();
         thongBao(`Đã chuyển sang hồ sơ ${m.name}.`);
         break;
       case 'history':
@@ -912,6 +919,15 @@ const ketNoi = new KetNoi({
         break;
     }
   },
+});
+
+// ---------- Ghi nhớ qua các buổi (T5.12, websocket.md 4.15) ----------
+const tenHoSoMap = { code: 'Code', nestwidget: 'Nghiên cứu NestWidget', 'viet-tai-lieu': 'Viết tài liệu', chung: 'Chung' };
+const ghiNho = taoGhiNho({
+  gui: (m) => ketNoi.guiJson(m),
+  tenHoSo: (id) => tenHoSoMap[id] ?? id,
+  hoSoHienTai: () => $('ho-so').value || 'chung',
+  nhatKy,
 });
 
 // ---------- Nút và trạng thái hiển thị ----------
@@ -1007,6 +1023,7 @@ function soDo() {
     },
     loaDangKeu: player.dangKeu(),
     dongHo: ketNoi.dongHo,
+    ghiNho: ghiNho.soDo(),
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };

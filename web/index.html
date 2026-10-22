@@ -68,6 +68,46 @@
     </form>
   </section>
 
+  <details id="ghi-nho" class="khoi" hidden>
+    <summary>Ghi nhớ</summary>
+    <div class="nut">
+      <label title="Xem ghi chú của hồ sơ khác không đổi hồ sơ đang trò chuyện.">Hồ sơ
+        <select id="gn-ho-so"><option value="code">Code</option><option value="nestwidget">Nghiên cứu NestWidget</option><option value="viet-tai-lieu">Viết tài liệu</option><option value="chung">Chung</option></select></label>
+      <button id="gn-bat" type="button" title="Bật chỉ cho phép lưu ghi chú trong máy cho hồ sơ này. Mỗi hồ sơ bật riêng.">Ghi nhớ cho hồ sơ này: Tắt</button>
+      <button id="gn-tom-tat" type="button" title="Tạo bản nháp từ buổi này (có tính tiền). Bạn xem và sửa trước khi lưu.">Tóm tắt buổi</button>
+    </div>
+    <p id="gn-trang-thai" class="ghi-chu"></p>
+    <p id="gn-thong-bao" class="thong-bao" role="status"></p>
+    <form id="gn-form" hidden>
+      <h3 id="gn-form-nhan">Bản nháp — Chưa lưu</h3>
+      <label>Việc chính <input id="gn-title" maxlength="80"></label>
+      <label>Mục tiêu <textarea id="gn-goal" rows="2" maxlength="1500"></textarea></label>
+      <fieldset><legend>Đã làm được</legend>
+          <div class="gn-hang"><input id="gn-done-0" maxlength="300" placeholder="Kết quả 1">
+            <select id="gn-src-0"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-1" maxlength="300" placeholder="Kết quả 2">
+            <select id="gn-src-1"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-2" maxlength="300" placeholder="Kết quả 3">
+            <select id="gn-src-2"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+      </fieldset>
+      <fieldset><legend>Đang dở</legend><input id="gn-pending-0" maxlength="300"><input id="gn-pending-1" maxlength="300"></fieldset>
+      <label>Bước tiếp theo <input id="gn-next" maxlength="160"></label>
+      <fieldset><legend>Chưa chắc</legend><input id="gn-uncertain-0" maxlength="300"><input id="gn-uncertain-1" maxlength="300"></fieldset>
+      <p class="ghi-chu">Phạm vi: <span id="gn-pham-vi"></span> · <span id="gn-dem"></span></p>
+      <div class="nut">
+        <button id="gn-luu" type="button">Lưu cho buổi sau</button>
+        <button id="gn-bo" type="button">Bỏ bản nháp</button>
+        <span id="gn-luu-ly-do" class="ghi-chu"></span>
+      </div>
+    </form>
+    <h3>Ghi chú đã lưu</h3>
+    <ul id="gn-ds"></ul>
+    <div id="gn-xem" class="gn-xem" hidden></div>
+    <div class="nut"><button id="gn-xoa-het" type="button" disabled>Xóa toàn bộ hồ sơ này</button></div>
+    <p id="gn-xac-nhan" class="gn-xac-nhan" hidden><span id="gn-xac-nhan-chu"></span>
+      <button id="gn-xac-nhan-co" type="button">Xác nhận xóa</button> <button id="gn-xac-nhan-khong" type="button">Hủy</button></p>
+  </details>
+
   <details class="khoi">
     <summary>Đo đạc</summary>
     <main>
