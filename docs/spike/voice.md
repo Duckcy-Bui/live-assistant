@@ -113,6 +113,29 @@ Cấu hình đo:
 | StreamingVad trên bản thu | Báo `speech_start` ở 1,09 s, tức **trước** lúc bắt đầu phát (1,5 s). Ngưỡng 300 ms dùng khi trợ lý đang nói cũng báo ở 1,18 s |
 | Tiếng đang phát ra loa lúc đo (Firefox của chủ dự án) | −28,6 dBFS ở monitor của loa |
 
+**Đo lại ở Capture 50%** (L-09, 19:02):
+- Tạm đặt `amixer -c 1 sset Capture 50%`, tức giá trị thô 32, +6,75 dB.
+- Script có `trap` để luôn trả về `amixer -c 1 sset Capture 63`. Đã kiểm tra sau khi trả: 63 [100%] [30.00dB], hai kênh.
+
+| Chỉ số | Capture 100% (+30 dB) | Capture 50% (+6,75 dB) |
+|---|---|---|
+| Nền, chưa phát gì | −3,9 dBFS, 19% mẫu chạm trần | −27,6 dBFS, **0%** chạm trần. Khoảng 10 ms: p10/p50/p90 = −35,8 / −29,9 / −25,1 dBFS |
+| VAD trên nền | Báo `speech_start` | Vẫn báo `speech_start` ở 0,6 s, vì nền có tiếng Firefox của chủ dự án phát ra loa (−28,6 dBFS ở monitor) |
+| Trong lúc phát TTS (volume 0.6) | −0,5 dBFS | −29,8 dBFS, gần bằng nền |
+| Whisper nghe bản thu | WER 0,21 | WER 0,21: "Bạn có nghĩa rồi push and branch feature, sau đó tạo pull request trên GitHub." |
+| VAD khi trợ lý đang nói (ngưỡng 300 ms) | `speech_start` 1,18 s (trước lúc phát) | `speech_start` 2,18 s (trong lúc phát), tức là sẽ tự ngắt lời mình |
+
+Kết luận:
+- Ở mức 50%, micro hết bão hoà.
+- Nhưng giọng trợ lý phát ra loa vẫn lọt vào micro đủ rõ để Whisper nghe ra và VAD tưởng là người dùng nói chen. Vì vậy **đường thô không có AEC thì bắt buộc `half_duplex`** (L-09 đã chốt cho GĐ2).
+- Tiếng media khác phát ra loa (video, nhạc) cũng làm VAD báo nhầm. Đây là rủi ro khi dùng loa mà không có tai nghe.
+
+**Đề xuất mức thu lâu dài** (chủ dự án quyết định):
+- `Capture` khoảng **50%** (+6,75 dB) và giữ `Internal Mic Boost` ở 1 (+10 dB).
+- Lý do 1: ở 100%, micro chạm trần ngay cả khi phòng im lặng, làm hỏng cả VAD lẫn AEC. Ở 50%, nền khoảng −28 dBFS và không còn chạm trần.
+- Lý do 2: còn khoảng 25 dB dự phòng cho giọng nói.
+- **Chưa đo** mức giọng thật của chủ dự án ở mức 50%. Nếu giọng thường dưới −30 dBFS thì nâng lên 60–65%. `autoGainControl` của Firefox cũng tự bù được một phần.
+
 **Nguyên nhân:**
 - Mức thu của ALSA đang ở tối đa: `Capture` 63/63 (+30 dB) cộng `Internal Mic Boost` 1/3 (+10 dB), tổng **+40 dB**.
 - Với mức khuếch đại đó, tiếng phòng và tiếng Firefox đang phát đã làm micro bão hoà. VAD coi đó là tiếng nói, dù không ai nói.
@@ -123,10 +146,22 @@ Cấu hình đo:
 - Đường có khử vọng của Firefox: cần trang của la-frontend. Bài này hợp với E2E của la-verify ở GĐ2.
 
 **Đề xuất:**
-1. Hạ mức thu micro về khoảng 40–50%, ví dụ `amixer -c 1 sset Capture 50%`, rồi đo lại. Việc này đổi cấu hình âm thanh của máy chủ dự án, nên **cần chủ dự án cho phép**. Muốn trả lại như cũ thì chạy `amixer -c 1 sset Capture 100%`. Tôi chưa đổi gì.
+1. Mức thu: xem đề xuất ở trên. Hiện máy đã được trả về 100% như cũ.
 2. **`half_duplex = true` khi dùng loa** làm mặc định ở GĐ2, tức là không nhận nói chen khi trợ lý đang nói. Lý do: ở đường thô, Whisper nghe lại được giọng trợ lý, và VAD đang báo nhầm ngay cả khi phòng im lặng.
 3. **`half_duplex = false` khi dùng tai nghe.** Ở GĐ3 đo lại với khử vọng của Firefox và mức thu đã hạ. Nếu khi phát TTS mà VAD không báo `speech_start` nhầm, thì cũng tắt `half_duplex` cho loa.
 4. Thêm vào thiết kế: khi mới kết nối, máy chủ kiểm tra mức nền micro. Nếu mức nền > −20 dBFS thì gửi `notice` "micro đang quá nhạy" để người dùng biết.
+
+**Bài đo AEC của Firefox cho E2E ở GĐ2** (la-verify / la-qa chạy trên trang thật, máy chủ ghi trace):
+1. Mở trang, bật micro (`echoCancellation: true`), dùng loa, `half_duplex = false`, không phát media nào khác.
+2. Máy chủ phát 5 câu TTS qua TTS_OUT. Người dùng im lặng.
+   - Đạt khi: không có `speech_start` nào trong lúc `speaking`.
+   - Đạt khi: Whisper chạy trên đoạn mic lúc đó ra rỗng hoặc bị loại.
+3. Lặp lại, nhưng người dùng nói chen ở câu thứ 3.
+   - Đạt khi: có `speech_start` trong ≤0,3 s.
+   - Đạt khi: `tts_state stopped` đến trong ≤0,5 s, tính từ gói AUDIO_IN có tiếng đầu tiên.
+4. Lặp lại bước 2 với `echoCancellation: false` để so sánh.
+5. Ghi mức thu (`amixer -c 1 sget Capture`) cùng kết quả.
+6. Nếu bước 2 đạt ở mức thu đề xuất, bỏ `half_duplex` cho loa từ GĐ3.
 
 ## 5. Tái lập
 ```

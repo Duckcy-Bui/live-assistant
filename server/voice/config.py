@@ -74,7 +74,7 @@ class VoiceConfig:
         def pick(c, sub):
             known = {f.name for f in fields(c)}
             return c(**{k: v for k, v in (sub or {}).items() if k in known})
-        cfg = cls(half_duplex=d.get('half_duplex', False), log_text=d.get('log_text', False),
+        cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])
