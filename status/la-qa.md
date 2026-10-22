@@ -187,3 +187,9 @@
 2026-10-23T05:08:32+07:00 — XONGT4.80Dreviewb311a4b2c683cd11c07d9471a1255361398422ae,reportT4.80-D-REPORT.md+JSON/SHA2run.Guidance22+2prelude56ACKđủ,limits10+2prelude31ACKđủ/10setupPASS;0>6s/UNRUN/fallback/unknownmới. Shop202.761+84.8185=287.5795đ;ledger287.5145đ,withintrue cả2. CleanupD1 04:59:32/D2 05:04:54GPU0/8770trống/PIDtắt,đãtrảslot. RawmainđãchuyểnQA.scratch/t4.80-D-raw,khôngchặnmerge. Chờla-pochấm,khôngAPI/GPUmới.
 
 - 2026-10-23T05:18:52+07:00: Bắt đầu T4.82: đổi font mono fixture, kiểm glyph và xem lại ảnh; offline, không API/GPU.
+
+- 2026-10-23T05:20:58+07:00: XONG T4.82, chờ review cfbbfae121f0eeb8b903550d11fe147ed1803268: Liberation Mono, 8 PNG + contact sheet/SHA mới, 38 test PASS dưới OFFLINE_GUARD; đối chứng font cũ 15/32 dòng FAIL, đã xem 8 ảnh. Không API/GPU.
+
+- 2026-10-23T05:21:59+07:00: BẮT ĐẦU T4.83 E theo GO05:21, SERVER_REV7dd3340 cây chính sạch server/web/config/bin/fixture/runner, GPU và8770 trống05:21:43. Guidance22coral/fresh/JPEG90/cap1000, usage trước/ca/prelude/sau shutdown.
+
+2026-10-23T05:22:53+07:00 — T4.83 E RUNNING: main7dd3340 app sạch, startup05:22:21, launcherPTY82206/server1567639/worker1567750 ready; runnerPTY72241 guidance22coral/fresh/JPEG90/cap1000. Usagebefore1511.77đ,trace346202/log12305. Tắt đúng82206 sau EOF, cleanup/usageaftershutdown/diff/commitT4.83-E; không API/GPU khác.

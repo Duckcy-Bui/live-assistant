@@ -131,3 +131,7 @@
 - 2026-10-23 05:09:38 +0700 — BẮT ĐẦU T4.80 chấm D: nguồn b311a4b; 22 hướng dẫn so C và 10 giới hạn so T4.55, chỉ docs/offline. Ghi lỗi dấu NFD/monospace G01 cho A/B/C/D, không tự sửa ảnh/điểm cũ. Không API/GPU/server.
 
 - 2026-10-23 05:14:56 +0700 — XONG T4.80 chấm D: 6ac96d529c809c716ad89ffe74df4f9754496dad, chỉ docs/spec/t4.80-d-review.md. Hướng dẫn 18/20 hẹp,37/40 ý; bỏ G01 lỗi nguồn thì C/D cùng17/19. Giới hạn7/10,15/20; L05/L07 critical, L06 đúng giới hạn nhưng thiếu cách bổ sung nguồn (QA kiểm lại; nếu tính rộng thì8/10). D05 cũng ghi độ nhạy. G2-04 chưa đạt. Đã kiểm23 SHA/32 cặp audio-STT/setup/87ACK/link/điểm/diff,0đ,không API/GPU/server/key.
+
+- 2026-10-23 05:20:39 +0700 — BẮT ĐẦU T4.81 phần2: điền D vào readiness/go-no-go, ghi phạm vi ảnh lỗi font T4.82 và kết quả phóng ảnh T4.78, giữ HOÃN G2-04; chỉ hai docs, không API/GPU/server.
+
+- 2026-10-23 05:22:53 +0700 — XONG T4.81 phần 2: 868199b9fcc51a4868c541e3d1e99667c7d68b35, chỉ readiness/go-no-go. D18/20 hẹp, bỏ G01 thì17/19 như C; giới hạn7/10, L06 hết bịa, L05/L07 critical. Ghi đủ ảnh lỗi font T4.82 và thử phóng T4.78 chưa sửa lượt/chưa bật1456. Giữ HOÃN G2-04, chờ chủ dự án chọn hướng trong options. Kiểm38link/anchor/số/scope/diff đạt, profiles nguyên,0đ,không API/GPU/server/key.

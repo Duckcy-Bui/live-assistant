@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 05:14:56 +0700.
+Cập nhật: 2026-10-23 05:22:53 +0700.
+
+## T4.81 phần 2 xong (2026-10-23 05:22:53 +0700)
+
+- Commit **868199b9fcc51a4868c541e3d1e99667c7d68b35**, chỉ **docs/spec/g2-readiness.md** và **g2-go-no-go.md**. Nguồn đối chiếu main **123cc89**. Bài chấm D đã gộp **f42c2e7**, prompt v6 đã gộp **32bce39** theo lead; không còn giữ v6 ngoài main. Chỉ pick commit docs mới, không merge cả la-po.
+- Đã điền D:18/20 hẹp, bỏ G01 thì17/19 như C; giới hạn7/10, L06 hết bịa nhưng thiếu cách làm rõ, L05/L07 vẫn critical. Giữ độ nhạy QA L06/D05 trong bài chấm. Bổ sung D trễ0/20 thường/0/10 giới hạn quá6giây và đối soát−0,02%/−0,03%; không coi byteTTS là nghe thật.
+- Ghi T4.82 đang sửa font mono: general-01/general-05/owner-table-03 và dòng Việt code-01/04/05. A/B/C/D dùng ảnh cũ; G01 chỉ chẩn đoán, cần hash/version mới và đo lại. T4.78 phóng1456 sửa “mẫu” D02 (3/3) nhưng “lượt” vẫn thành “lựa chọn”; chưa bật, giữ1280.
+- Kết luận **G2-04 HOÃN**, hướng tiếp cần chủ dự án chọn theo g2-04-options.md. Trang options còn mốc A/B, đã chú thích hiện trạng dùng D trong hai docs; không sửa options ngoài phạm vi được giao. Phần giọng thật/loa/micro/portal/con trỏ thật giữ chưa chốt.
+- Kiểm38link/anchor, số D/tiền, đủ2ghi chú, profiles nguyên, diff/show đạt, worktree sạch. Chỉ docs, không API/GPU/server/8770/model/thiết bị/key,0đ. Tiếp: báo lead hash để gộp, chờ lựa chọn/hướng giao mới; không tự đo. Lệnh kiểm: git show --check 868199b.
 
 ## T4.80 chấm D xong — commit docs riêng (2026-10-23 05:14:56 +0700)
 

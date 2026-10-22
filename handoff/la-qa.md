@@ -270,3 +270,21 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - JSONrawacceptanceUNASSESSED;độđúng D chờla-pochấmsoC17/20+limits7/10 theotinsốlead04:46. Khôngtựgánđiểm/khôngtáiGO;device_roundtripnull,ACKmôphỏngkhôngthayloa/micro thật. NoteL42 trongrawdiffcònlỗithời;keyriêngL43 theoGO/config,giữrawnguyên.
 - TrướcđóC4aa9516,T4.55224ae12,T4.56900346dđãbàngiaolead. T4.56all_oktrue/1WS696.937s/30+3lượt89ACKđủ;budget_deniedhedgetrướckhigửiđãtáchheadernull. T4.67runner38d5725+585e7e2,76testofflinePASS.
 - Bướctiếp:leadreview/gộp;la-pochấmD;đợiGOmới,nolocalruntime/paidrequest/GPUtest. KiểmofflinechỉđọcmanifestSHA/JSON,khôngnạpmodel hoặcchụpusage.
+
+## 2026-10-23T05:19:43+07:00 — T4.82 đang làm, chỉ offline
+- Đã fast-forward main33303fb vào la-qa. Xem general-01 cũ thấy dấu bị tách/sai; fc-query xác nhận DejaVuSansMono thiếu 9 ký tự trong các dòng mono, LiberationMono đủ.
+- Đã thêm test glyph cho từng dòng terminal/table, đang chạy đối chứng font cũ trước khi đổi MONO. Không cài font/gói, không API/GPU.
+- Tiếp: đổi font, sinh lại PNG/SHA, xem 8 ảnh mono, README ghi A/B/C/D dùng ảnh lỗi; test OFFLINE_GUARD và commit gửi lead. Lệnh: .venv/bin/python -m pytest -c tests/pytest.ini tests/test_g2_fixtures.py -q (dùng venv cây chính).
+
+## 2026-10-23T05:20:58+07:00 — T4.82 xong, chờ lead review
+- Hash cfbbfae121f0eeb8b903550d11fe147ed1803268, nền main33303fb. Chỉ đổi tests/: MONO sang /usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf; sinh lại 8 ảnh terminal/table, contact-sheet, SHA256SUMS. cases.json/owner-turns/template/viewer giữ nguyên byte; 18 ảnh còn lại không đổi.
+- Test mới kiểm charset fc-query của font generator đang dùng, từng ký tự trên 32 dòng của 8 ảnh. Đối chứng DejaVuSansMono: 15 FAIL/17 PASS, thiếu 9 ký tự. Liberation: toàn tests/test_g2_fixtures.py 38 PASS trong0.13s dưới OFFLINE_GUARD. Pillow/Fontconfig có sẵn, không cài thêm gói/font.
+- Đã xem general-01 cũ để xác nhận; đã mở trực tiếp 8 ảnh mới 1280x720 (general-01/05, owner-table-03, code-01..05): dấu Sổ tay/Số tiền mẫu/Dự kiến/đổi/câu terminal đúng, chữ không cắt. README ghi A/B/C/D dùng ảnh hỏng G01/G05/code-*, không sửa điểm/log/hash lịch sử.
+- Test lại từ worktree với venv cây chính: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_g2_fixtures.py -q. Không API/GPU/GET usage. Bước tiếp lead gộp và PO quyết định đo/chấm lại; không tự dùng grant cũ.
+
+## 2026-10-23T05:21:59+07:00 — GO T4.83 E
+- Lead đã gộp fontfix cfbbfae vào7dd3340, cấp GO API+GPU riêng T4.83 guidance22 như C/D. Server từ cây chính7dd3340, fresh/coral/JPEG90/cap1000, 10Enter+10silence+2think và2preludeL33.
+- Kiểm05:21:43 GPU0/8770trống, diff app/fixture/runner sạch. Chuẩn bị usagebefore, offsettrace/log, chạy launcherPTY QA, runner cây chính. Chưa bật server.
+- Sau đủca hoặc chặn: chờEOFdrain, Ctrl+C đúnglauncher, kiểmGPU0/8770/PIDworker, usageaftershutdown/diff, copytrace+SHA và commitT4.83-E-REPORT+JSON. Không chạy thêmlimits/soak hoặcmodelthử.
+
+2026-10-23T05:22:53+07:00 — T4.83 E RUNNING: main7dd3340 app sạch, startup05:22:21, launcherPTY82206/server1567639/worker1567750 ready; runnerPTY72241 guidance22coral/fresh/JPEG90/cap1000. Usagebefore1511.77đ,trace346202/log12305. Tắt đúng82206 sau EOF, cleanup/usageaftershutdown/diff/commitT4.83-E; không API/GPU khác.
