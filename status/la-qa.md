@@ -181,3 +181,5 @@
 2026-10-23T04:49:51+07:00 — BẮT ĐẦU T4.80D theoGO04:46 sauhashT4.56900346d. Worktreemới la-lead-cand-d/01bcac1 sạch,mainrunnerkhôngđổi. Run1guidance22coral/fresh/JPEG90/cap1000,trace295071/log0;chốtdrain/aftershutdown trướcstartup Run2limits10vớibaselinemới. Khôngghép2runhoặctáidùngGOkhác.
 
 2026-10-23T05:00:06+07:00 — D Run1guidanceXONG22ca+2prelude,24EOF đủ;CTRL+C26142exit0,6506exit0;cleanup04:59:32GPU0/8770/PID1528091+1528231tắt. Aftershutdownshop202.761/ledger202.722withintrue,unknownDelta0;trace/logRun1đãcắtisolated. Đang Run2limitsPREP vớiusagebaselinemới,01bcac1/cap1000/10ca+2prelude;trace329172/log11991.GiữslotGPUchoD2,khôngAPIngoàiplan;reportT4.80-Dcuốigộp2run.
+
+2026-10-23T05:05:52+07:00 — D2XONG/cảT4.80D runtimeđãkếtthúc:guidance22+2prelude56ACKđủ/24EOF,limits10+2prelude31ACKđủ/12EOF,10setupPASS. CleanupD1 04:59:32(PID1528091/1528231),D2 05:04:54(PID1541150/1541282)all_clearGPU0/8770trống;đãtrảslot. Usagefinal D1shop202.761/ledger202.722,D2shop84.8185/ledger84.7925đ,withintrue/unknownDelta0 cả2. Trace/logmỗirunđãcắttrướcAPIkhác. Đangcopy/SHA/commitT4.80-Dchung;khôngAPI/GPUmớisauGO này.
