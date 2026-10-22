@@ -59,7 +59,9 @@ def test_welcome_va_ping(server):
             w = await p.hello()
             assert w["proto"] == 1 and w["resumed"] is False and w["session_id"].startswith("s_")
             assert w["controls"] == {"vision": "on", "listen": "on"}
-            assert w["frame"]["max_edge"] == 1280 and w["profile"]["id"] == "code" and len(w["profiles"]) == 4
+            assert w["frame"]["max_edge"] == 1280 and w["profile"]["id"] == "chung"
+            assert [x["id"] for x in w["profiles"]] == ["code", "nestwidget", "viet-tai-lieu", "chung"]
+            assert w["session"] == "active" and w["state"] == "idle"
             await p.send({"type": "ping", "t_ms": 123})
             pong = await p.until_type("pong")
             assert pong["t_ms"] == 123 and pong["server_t_ms"] > 0
@@ -334,9 +336,11 @@ def test_profile_set(server):
     async def t():
         async with page(port) as p:
             await p.hello()
-            await p.send({"type": "profile_set", "id": "docs"})
+            await p.send({"type": "profile_set", "id": "viet-tai-lieu"})
             m = await p.until_type("profile")
-            assert m["id"] == "docs" and m["name"] == "Viết tài liệu"
+            assert m["id"] == "viet-tai-lieu" and m["name"] == "Viết tài liệu"
+            await p.send({"type": "profile_set", "id": "docs"})   # ID cũ không còn hợp lệ (L-10)
+            assert (await p.until_type("notice"))["code"] == "bad_packet"
     run(t())
 
 
@@ -351,3 +355,92 @@ def test_phuc_vu_trang_tinh(server):
         assert c.get(base + "/fixtures/terminal-error.jpg").status_code == 200
         for bad in ["/../PLAN.md", "/%2e%2e/PLAN.md", "/fixtures/..%2f..%2fPLAN.md", "/fixtures/../../PLAN.md"]:
             assert c.get(base + bad).status_code == 404, bad
+
+
+# ---------- hai mức dừng (L-10) ----------
+
+def test_interrupt_chi_huy_luot_khong_dung_phien():
+    async def t(port):
+        async with page(port) as p:
+            await p.hello()
+            await p.send({"type": "text_in", "text": "kể dài"})
+            turn = (await p.until_type("user_text", final=True))["turn"]
+            await p.until(is_tts)
+            await p.send({"type": "interrupt", "reason": "esc"})
+            assert (await p.until_type("tts_stop", turn=turn))["reason"] == "user_stop"
+            await p.until_type("assistant_done", turn=turn)
+            assert "session_stop" not in p.types()
+            # phiên vẫn chạy: nói tiếp được, gõ tiếp được
+            await p.audio(400, True)
+            await p.until_type("state", state="user_speaking")
+            await p.audio(800, False)
+            await p.until_type("user_text", final=True, turn=turn + 1)
+    with run_server(speed=2.0) as (port, _):
+        run(t(port))
+
+
+def test_session_stop_dung_het_va_chan_goi_moi():
+    async def t(port, app):
+        async with page(port) as p:
+            await p.hello()
+            await p.frame(reason=1)
+            await p.send({"type": "text_in", "text": "kể dài"})
+            turn = (await p.until_type("user_text", final=True))["turn"]
+            await p.until(is_tts)
+            await p.send({"type": "session_stop", "by": "button"})
+            assert (await p.until_type("tts_stop", turn=turn))["reason"] == "user_stop"
+            assert (await p.until_type("session_stop"))["by"] == "button"
+            await p.until_type("state", state="stopped")
+            done = next(m for m in p.got if isinstance(m, dict) and m.get("type") == "assistant_done")
+            assert done["interrupted"] is True
+            s = next(iter(app.state.hub.sessions.values()))
+            assert s.active is False and s.latest_frame() is None
+            # đã dừng: bỏ âm thanh, khung, text_in; không xin khung
+            n_before = len(p.got)
+            await p.audio(600, True)
+            await p.frame(reason=2)
+            await p.send({"type": "text_in", "text": "còn nghe không"})
+            assert (await p.until_type("notice"))["code"] == "session_stopped"
+            await p.send({"type": "ping", "t_ms": 7})
+            await p.until_type("pong")
+            later = [m.get("type") for m in p.got[n_before:] if isinstance(m, dict)]
+            assert later == ["notice", "pong"], later
+            assert s.latest_frame() is None and s.stats.dropped_stopped >= 31
+            # bắt đầu lại bằng nút
+            await p.send({"type": "session_start", "by": "button", "controls": {"vision": "on", "listen": "on"},
+                          "sharing": {"active": True, "width": 1920, "height": 1080, "surface": "window"}})
+            assert (await p.until_type("session_start"))["by"] == "button"
+            assert (await p.until_type("controls"))["vision"] == "on"
+            await p.until_type("state", state="idle")
+            await p.audio(400, True)
+            await p.until_type("frame_request")
+            await p.audio(800, False)
+            await p.until_type("user_text", final=True)
+    with run_server(speed=2.0) as (port, app):
+        run(t(port, app))
+
+
+def test_lenh_noi_dung_phien_tu_may_chu(server):
+    port, _ = server
+
+    async def t():
+        async with page(port) as p:
+            await p.hello()
+            await p.send({"type": "text_in", "text": "Dừng phiên"})
+            assert (await p.until_type("session_stop"))["by"] == "voice"
+            await p.until_type("state", state="stopped")
+    run(t())
+
+
+def test_hello_khi_phien_dang_dung(server):
+    port, app = server
+
+    async def t():
+        async with page(port) as p:
+            w = await p.hello(session="stopped")
+            assert w["session"] == "stopped" and w["state"] == "stopped"
+            await p.audio(600, True)
+            await p.send({"type": "ping", "t_ms": 1})
+            await p.until_type("pong")
+            assert "state" not in p.types()
+    run(t())

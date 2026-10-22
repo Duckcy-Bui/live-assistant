@@ -37,7 +37,7 @@ Python: `struct.Struct('<BBHId')`. JS: `DataView` với `littleEndian = true`.
 - Payload ngay sau header: **PCM Int16 LE, mono, 16 000 Hz**.
 - Mỗi gói 20 ms (320 mẫu, 640 byte). Máy chủ phải nhận được mọi độ dài từ 160 đến 4096 mẫu.
 - `t_ms` = lúc trang nhận gói từ AudioWorklet. Gói ra đều 50 gói/giây (đã đo ở T1.4).
-- Trang gửi **liên tục**, kể cả khi trợ lý đang nói, để máy chủ bắt được nói chen. Trang ngừng gửi khi tạm dừng nghe (mục 4.3) hoặc khi mất kết nối.
+- Trang gửi **liên tục**, kể cả khi trợ lý đang nói, để máy chủ bắt được nói chen. Trang ngừng gửi khi tạm dừng nghe (mục 4.3), khi dừng phiên (mục 4.5) hoặc khi mất kết nối.
 - Trang **không đệm** âm thanh trong lúc mất kết nối. Câu nói trong lúc mất kết nối bị bỏ, để không gửi lên một câu cũ khi kết nối lại.
 - Khử tiếng vọng và lọc ồn là của trình duyệt (`echoCancellation`, `noiseSuppression`, `autoGainControl` đều bật).
 
@@ -98,24 +98,29 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 {"type": "hello", "proto": 1, "client": "web/0.1",
  "resume": {"session_id": "s_8f3a…", "last_turn": 12},
  "audio_in": {"format": "s16le", "rate": 16000, "frame_ms": 20},
+ "session": "active",
  "controls": {"vision": "on", "listen": "on"},
  "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
 ```
+- `session`: `active` nếu trang đang chạy phiên (micro đã bật), `stopped` nếu chưa bấm "Bắt đầu" hoặc đã dừng phiên (mục 4.5). Thiếu trường này thì máy chủ coi là `active`.
 - `resume` chỉ có khi trang đã có `session_id` (lưu ở `sessionStorage`). Mở trang lần đầu thì bỏ trường này.
 - `sharing.surface` lấy từ `track.getSettings().displaySurface`, không biết thì `null`. **Không gửi tiêu đề cửa sổ.**
 
 **`welcome`** (máy chủ → trang):
 ```json
 {"type": "welcome", "proto": 1, "session_id": "s_8f3a…", "resumed": true,
- "profile": {"id": "code", "name": "Code"},
+ "profile": {"id": "chung", "name": "Chung"},
  "profiles": [{"id": "code", "name": "Code"}, {"id": "nestwidget", "name": "Nghiên cứu NestWidget"},
-              {"id": "docs", "name": "Viết tài liệu"}, {"id": "general", "name": "Chung"}],
+              {"id": "viet-tai-lieu", "name": "Viết tài liệu"}, {"id": "chung", "name": "Chung"}],
+ "session": "active",
  "controls": {"vision": "on", "listen": "on"},
  "frame": {"interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
            "max_edge": 1280, "jpeg_quality": 0.7},
  "state": "idle"}
 ```
 - `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
+- `profiles`: 4 ID cố định theo L-08/L-10: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. Hồ sơ mặc định là `chung`. Tên hiển thị lấy từ `profiles/manifest.toml`.
+- `session`: trạng thái phiên mà máy chủ đang áp dụng, theo `hello.session`.
 - `frame`: tham số lấy khung nằm ở `config.toml` của máy chủ. Trang dùng các giá trị này thay cho mặc định của nó.
 - `resumed: true`: máy chủ còn giữ phiên cũ. Ngay sau `welcome`, máy chủ gửi `history` và `cost`. Máy chủ không gửi `frame_request` ở đây, vì trang tự gửi khung `reason = 6` sau khi kết nối lại (mục 5).
 
@@ -153,6 +158,7 @@ Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lư�
 | `thinking` | Đã có chữ, đang chờ model |
 | `speaking` | Máy chủ đang gửi TTS |
 | `budget_paused` | Đã chạm trần tiền ngày, không gọi model nữa |
+| `stopped` | Phiên đã dừng (mục 4.5): không nghe, không nhìn, không gọi model |
 | `error` | Lỗi, chi tiết nằm trong `notice` |
 
 **`user_text`** (máy chủ → trang): chữ người dùng nói, do Whisper nhận ra.
@@ -182,7 +188,7 @@ Máy chủ coi như một lượt đã chốt, và trả `user_text` với `fina
             "first_token_ms": 1792670405100, "first_audio_sent_ms": 1792670406400}}
 ```
 - `text` là bản đầy đủ. Trang thay phần đã nối bằng bản này.
-- `interrupted: true` khi bị nói chen hoặc bấm dừng. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
+- `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
 - `timing` dùng để la-qa đo độ trễ. Các mốc đều là `t_ms`. Mốc nào chưa xảy ra thì để `null`.
 
 **`tts_start`**, **`tts_end`** (máy chủ → trang): bao quanh các gói TTS_OUT của một câu.
@@ -206,18 +212,56 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 ```json
 {"type": "tts_stop", "turn": 13, "reason": "barge_in", "t_ms": 1792670409380}
 ```
-- `reason`: `barge_in` (người dùng nói chen), `user_stop` (người dùng bấm dừng), `superseded` (có lượt mới thay), `error`.
+- `reason`: `barge_in` (người dùng nói chen), `user_stop` (huỷ câu trả lời hoặc dừng phiên), `superseded` (có lượt mới thay), `error`.
 - Trang phải: dừng mọi `AudioBufferSourceNode` của lượt `≤ turn`, xoá hàng đợi, bỏ mọi gói TTS_OUT đến sau có `turn ≤` lượt này, rồi gửi `tts_state` với `state: "stopped"`.
 - Máy chủ đồng thời huỷ dòng chảy model và các yêu cầu TTS còn chờ của lượt đó.
 - **Ngân sách thời gian nói chen ≤0,5 s:** VAD báo có tiếng khoảng 0,2 s, máy chủ gửi `tts_stop` ngay, trang dừng loa trong ≤50 ms kể từ lúc nhận. Đo bằng `t_ms` của gói AUDIO_IN có tiếng đầu tiên so với `t_ms` của `tts_state stopped`.
 
-**`interrupt`** (trang → máy chủ): người dùng bấm "Dừng" hoặc nhấn Esc.
-```json
-{"type": "interrupt", "reason": "button"}
-```
-Trang dừng loa ngay tại chỗ, không chờ. Máy chủ huỷ lượt đang chạy và trả `tts_stop` với `reason: "user_stop"`.
+### 4.5 Hai mức dừng (L-10)
+| | **Huỷ câu trả lời** | **Dừng phiên** |
+|---|---|---|
+| Cách gọi | Phím Esc, nút "Dừng câu trả lời", hoặc nói "thôi", "dừng", "dừng lại", "im đi" **trong lúc trợ lý đang nói** | Nút "Dừng phiên", hoặc nói "dừng phiên", "kết thúc phiên" |
+| Message | `interrupt` | `session_stop` |
+| Kết quả | Dừng lời và huỷ lượt đang chạy. Vẫn nghe, vẫn nhìn | Dừng nghe, nhìn và phát. Chặn mọi lần gọi API mới |
+| Tiếp tục | Nói câu mới như bình thường | Chỉ bằng nút "Bắt đầu" hoặc phím tắt (`session_start`), vì micro đã tắt |
 
-### 4.5 Khung hình theo yêu cầu
+**`interrupt`** (trang → máy chủ): huỷ câu trả lời.
+```json
+{"type": "interrupt", "reason": "esc"}
+```
+- `reason`: `esc` hoặc `button`.
+- Trang dừng loa ngay tại chỗ, không chờ máy chủ. Máy chủ huỷ lượt đang chạy (model, TTS) và trả `tts_stop` với `reason: "user_stop"`.
+- Lệnh nói "thôi" hoặc "dừng" do voice và brain tự nhận ra trong máy chủ. Trang không gửi gì; nó chỉ nhận `tts_stop` như trên.
+
+**`session_stop`**, hai chiều:
+```json
+{"type": "session_stop", "by": "button"}
+```
+- `by`: `button` hoặc `hotkey` khi trang gửi. `voice` khi người dùng nói "dừng phiên". `server` khi máy chủ tự dừng.
+- Trang gửi: trước tiên tự dừng tại chỗ, **không chờ máy chủ**:
+  1. dừng loa và xoá hàng đợi TTS;
+  2. dừng hẳn track micro (`track.stop()`, tắt đèn micro của hệ thống);
+  3. dừng chia sẻ màn hình (`track.stop()`);
+  4. khoá ô chữ.
+- Máy chủ nhận (hoặc tự quyết định, `by: "voice"`):
+  1. huỷ lượt đang chạy, gửi `tts_stop` với `reason: "user_stop"`;
+  2. bỏ VAD, xoá khung đang giữ;
+  3. từ đó **bỏ** mọi AUDIO_IN, FRAME_IN, `text_in` và không gửi `frame_request`. Với `text_in`, máy chủ báo `notice` mã `session_stopped`;
+  4. gửi lại `session_stop` (cùng `by`) để xác nhận, rồi `state: "stopped"`.
+- Khi `by: "voice"`, trang làm đủ 4 bước như lúc tự bấm nút.
+- WebSocket **vẫn giữ**: `ping`/`pong`, `profile_set` và việc xem lịch sử vẫn chạy bình thường.
+
+**`session_start`** (trang → máy chủ): người dùng bấm "Bắt đầu" hoặc phím tắt.
+```json
+{"type": "session_start", "by": "button",
+ "controls": {"vision": "on", "listen": "on"},
+ "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
+```
+- Trang mở lại micro trước. Nếu người dùng chọn chia sẻ thì mở lại hộp thoại chia sẻ (cần người bấm). Xong mới gửi `session_start`, với `controls` và `sharing` đúng như lúc gửi `hello`.
+- Máy chủ áp dụng `controls`, rồi gửi lại `session_start` để xác nhận, `controls`, và `state: "idle"`.
+- Máy chủ không bao giờ tự gửi `session_start`.
+
+### 4.6 Khung hình theo yêu cầu
 **`frame_request`** (máy chủ → trang):
 ```json
 {"type": "frame_request", "id": 57, "reason": "user_spoke"}
@@ -227,11 +271,11 @@ Trang dừng loa ngay tại chỗ, không chờ. Máy chủ huỷ lượt đang 
 - Đang tạm dừng nhìn hoặc chưa chia sẻ: trang không gửi khung, mà trả `{"type": "frame_unavailable", "id": 57, "why": "paused"}`. `why` là `paused` hoặc `not_sharing`.
 - `reason` còn có thể là `resume` (sau khi kết nối lại) hoặc `observe` (máy chủ tự quan sát, GĐ3).
 
-### 4.6 Hồ sơ việc
-- **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "docs"}`.
-- **`profile`** (máy chủ → trang): `{"type": "profile", "id": "docs", "name": "Viết tài liệu", "by": "page"}`. Máy chủ gửi message này sau khi đổi hồ sơ, dù đổi bằng nút hay bằng câu "chuyển sang chế độ code" (`by: "voice"`).
+### 4.7 Hồ sơ việc
+- **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "viet-tai-lieu"}`. ID hợp lệ: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. ID khác thì máy chủ trả `notice bad_packet` và giữ hồ sơ cũ.
+- **`profile`** (máy chủ → trang): `{"type": "profile", "id": "viet-tai-lieu", "name": "Viết tài liệu", "by": "page"}`. Máy chủ gửi message này sau khi đổi hồ sơ, dù đổi bằng nút hay bằng câu "chuyển sang chế độ code" (`by: "voice"`).
 
-### 4.7 Chi phí
+### 4.8 Chi phí
 **`cost`** (máy chủ → trang): gửi sau mỗi lượt có tốn tiền, và ngay sau `welcome`.
 ```json
 {"type": "cost", "currency": "VND",
@@ -243,7 +287,7 @@ Trang dừng loa ngay tại chỗ, không chờ. Máy chủ huỷ lượt đang 
 - `hour_rate`: ước tính đồng/giờ theo 10 phút gần nhất. Không đủ dữ liệu thì `null`.
 - `day_cap`: trần tiền ngày lấy từ `config.toml`. Khi chạm 80% và 100%, máy chủ gửi thêm `notice`.
 
-### 4.8 Lịch sử khi kết nối lại
+### 4.9 Lịch sử khi kết nối lại
 **`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
 ```json
 {"type": "history", "items": [
@@ -252,7 +296,7 @@ Trang dừng loa ngay tại chỗ, không chờ. Máy chủ huỷ lượt đang 
 ```
 Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh sách này.
 
-### 4.9 Thông báo và lỗi
+### 4.10 Thông báo và lỗi
 **`notice`** (máy chủ → trang):
 ```json
 {"type": "notice", "level": "warn", "code": "budget_80", "message": "Đã dùng 80% tiền API hôm nay (16.000đ / 20.000đ)."}
@@ -267,6 +311,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
 | `too_large` | warn | Message vượt giới hạn ở mục 7, đã bị bỏ |
 | `server_error` | error | Máy chủ lỗi khi xử lý một message. Kết nối vẫn giữ |
+| `session_stopped` | warn | Nhận `text_in` khi phiên đã dừng. Bấm "Bắt đầu" để tiếp tục |
 
 Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nối, để gói sai liên tục không làm ngập trang.
 
@@ -282,6 +327,7 @@ Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nố
 
 **Máy chủ:**
 - Giữ phiên 10 phút sau khi mất kết nối. Phiên gồm lịch sử, tóm tắt, hồ sơ việc, `controls` và chi phí. Khung hình **không** được giữ: xoá ngay khi mất kết nối.
+- Trạng thái phiên sau khi kết nối lại theo `hello.session` của trang, vì trang biết micro có đang bật hay không. Trang tải lại luôn bắt đầu ở `stopped`, cho tới khi người dùng bấm "Bắt đầu".
 - Lượt đang chạy lúc mất kết nối: huỷ, lưu `text` với `interrupted: true`. Phần đã nghe lấy theo `tts_state` cuối cùng nhận được.
 - `session_id` không còn (hết 10 phút, hoặc máy chủ đã khởi động lại): trả `resumed: false` với `session_id` mới. Trang kẻ một vạch "Phiên mới" trong khung chữ.
 

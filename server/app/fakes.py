@@ -280,12 +280,15 @@ class FakeVoice:
                                "stt_done_ms": now_ms()})
 
 
+# L-08/L-10: 4 ID cố định, mặc định "chung".
 PROFILES = [
     {"id": "code", "name": "Code"},
     {"id": "nestwidget", "name": "Nghiên cứu NestWidget"},
-    {"id": "docs", "name": "Viết tài liệu"},
-    {"id": "general", "name": "Chung"},
+    {"id": "viet-tai-lieu", "name": "Viết tài liệu"},
+    {"id": "chung", "name": "Chung"},
 ]
+DEFAULT_PROFILE = "chung"
+VOICE_STOP_SESSION = ("dừng phiên", "kết thúc phiên")  # L-10
 
 
 class FakeBrain:
@@ -294,7 +297,7 @@ class FakeBrain:
         self.voice = voice
         self.think_s = think_s / speed
         self.word_s = 0.02 / speed
-        self.profile = PROFILES[0]
+        self.profile = next(p for p in PROFILES if p["id"] == DEFAULT_PROFILE)
         self.history: list[dict] = []
         self.cost_session = 0.0
         self._task: asyncio.Task | None = None
@@ -316,12 +319,16 @@ class FakeBrain:
     async def on_client(self, msg: dict) -> None:
         t = msg.get("type")
         if t == "text_in":
+            if msg["text"].strip().lower() in VOICE_STOP_SESSION:
+                # Bản giả coi câu gõ như lệnh nói, để thử đường ctx.stop_session(by="voice").
+                await self.ctx.stop_session(by="voice")
+                return
             await self._cancel("superseded")
             turn = self.ctx.next_turn()
             await self.ctx.send({"type": "user_text", "turn": turn, "text": msg["text"], "final": True})
             await self.ctx.send({"type": "state", "state": "thinking", "turn": turn, "t_ms": now_ms()})
             self._start(turn, msg["text"], now_ms(), now_ms())
-        elif t == "interrupt":
+        elif t in ("interrupt", "session_stop"):
             await self._cancel("user_stop")
         elif t == "profile_set":
             p = next((p for p in PROFILES if p["id"] == msg.get("id")), None)

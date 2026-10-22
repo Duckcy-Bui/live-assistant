@@ -43,7 +43,7 @@ class BrainLike(Protocol):
     def welcome_info(self) -> dict: ...                # {"profile": {...}, "profiles": [...]}
     def resume_messages(self) -> list[dict]: ...       # gửi sau welcome khi resumed: history, cost
     async def on_voice_event(self, ev: Any) -> None: ...
-    async def on_client(self, msg: dict) -> None: ...  # text_in, profile_set, interrupt
+    async def on_client(self, msg: dict) -> None: ...  # text_in, profile_set, interrupt, session_stop, session_start
     async def on_disconnect(self) -> None: ...         # huỷ lượt đang chạy
     async def close(self) -> None: ...
 
@@ -141,6 +141,7 @@ class Conn:
 class SessionStats:
     audio_packets: int = 0
     audio_dropped_paused: int = 0
+    dropped_stopped: int = 0
     frames: int = 0
     frames_dropped_vision: int = 0
     dropped_while_detached: int = 0
@@ -150,6 +151,7 @@ class AppSession:
     def __init__(self, session_id: str, voice_factory: VoiceFactory, brain_factory: BrainFactory):
         self.id = session_id
         self.controls = {"vision": "off", "listen": "on"}
+        self.active = True               # False khi đã dừng phiên (L-10, session_stop)
         self.sharing: dict | None = None
         self.conn: Conn | None = None
         self.detached_mono: float | None = None
@@ -189,7 +191,7 @@ class AppSession:
 
     async def request_frame(self, reason: str = "user_spoke", timeout: float = 1.0) -> Frame | None:
         """Gửi frame_request và chờ khung trả lời. Không có khung (tạm dừng, chưa chia sẻ, quá hạn) thì trả None."""
-        if self.controls["vision"] != "on" or self.conn is None:
+        if not self.active or self.controls["vision"] != "on" or self.conn is None:
             return None
         self._req = (self._req % 0xFFFFFFFF) + 1
         rid = self._req
@@ -215,26 +217,51 @@ class AppSession:
             raise ValueError(f"listen={listen!r}")
         if listen is not None and listen != self.controls["listen"]:
             self.controls["listen"] = listen
-            self.voice.set_listening(listen == "on")
+            if self.active:
+                self.voice.set_listening(listen == "on")
         if vision is not None:
             self.controls["vision"] = vision
             if vision != "on":
                 self._drop_frames()
         await self.send({"type": "controls", **self.controls, "by": by})
 
-    # --- vòng đời kết nối ---
-    async def attach(self, conn: Conn, hello: dict) -> None:
-        self.conn = conn
-        self.detached_mono = None
-        sharing = hello.get("sharing") if isinstance(hello.get("sharing"), dict) else None
+    async def stop_session(self, by: str = "server") -> None:
+        """Dừng phiên (L-10): dừng nghe, nhìn, phát; chặn gọi mới. Chỉ session_start mới bật lại."""
+        self.active = False
+        self.voice.set_listening(False)
+        self._drop_frames()
+        await self.brain.on_client({"type": "session_stop", "by": by})
+        await self.send({"type": "session_stop", "by": by})
+        await self.send({"type": "state", "state": "stopped", "turn": None, "t_ms": P.now_ms()})
+
+    async def start_session(self, msg: dict, by: str = "button") -> None:
+        self.active = True
+        self._apply_page_state(msg)
+        await self.brain.on_client({"type": "session_start", "by": by})
+        await self.send({"type": "session_start", "by": by})
+        await self.send({"type": "controls", **self.controls, "by": by})
+        await self.send({"type": "state", "state": "idle", "turn": None, "t_ms": P.now_ms()})
+
+    def _apply_page_state(self, msg: dict) -> None:
+        """Lấy controls/sharing từ hello hoặc session_start; trang biết thật thiết bị đang ra sao."""
+        sharing = msg.get("sharing") if isinstance(msg.get("sharing"), dict) else None
         self.sharing = sharing
-        c = hello.get("controls") if isinstance(hello.get("controls"), dict) else {}
+        c = msg.get("controls") if isinstance(msg.get("controls"), dict) else {}
         vision = c.get("vision") if c.get("vision") in P.VISION_STATES else "off"
         if not (sharing and sharing.get("active")):
             vision = "off"
         listen = c.get("listen") if c.get("listen") in P.LISTEN_STATES else "on"
         self.controls = {"vision": vision, "listen": listen}
-        self.voice.set_listening(listen == "on")
+        if vision != "on":
+            self._drop_frames()
+        self.voice.set_listening(self.active and listen == "on")
+
+    # --- vòng đời kết nối ---
+    async def attach(self, conn: Conn, hello: dict) -> None:
+        self.conn = conn
+        self.detached_mono = None
+        self.active = hello.get("session", "active") != "stopped"
+        self._apply_page_state(hello)
 
     async def detach(self, conn: Conn) -> None:
         if self.conn is not conn:
@@ -254,6 +281,9 @@ class AppSession:
 
     # --- dữ liệu từ trang ---
     async def on_audio(self, a: P.AudioIn) -> None:
+        if not self.active:
+            self.stats.dropped_stopped += 1
+            return
         if self.controls["listen"] != "on":
             self.stats.audio_dropped_paused += 1
             return
@@ -261,6 +291,9 @@ class AppSession:
         await self.voice.feed_mic(a.pcm)
 
     def on_frame(self, f: P.FrameIn) -> None:
+        if not self.active:
+            self.stats.dropped_stopped += 1
+            return
         if self.controls["vision"] != "on":
             self.stats.frames_dropped_vision += 1
             return
@@ -284,6 +317,8 @@ class AppSession:
 
     async def _on_voice_event(self, ev: Any) -> None:
         # L-03: voice chỉ phát sự kiện; tầng /ws xin khung mới lúc người dùng bắt đầu nói.
+        if not self.active:
+            return
         if event_type(ev) == "user.speech_start":
             self.request_frame_nowait("user_spoke")
         await self.brain.on_voice_event(ev)

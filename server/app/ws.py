@@ -81,7 +81,9 @@ class Hub:
         conn.send_json({
             "type": "welcome", "proto": P.PROTO, "session_id": session.id, "resumed": resumed,
             **session.brain.welcome_info(),
-            "controls": dict(session.controls), "frame": dict(self.cfg.frame), "state": "idle",
+            "session": "active" if session.active else "stopped",
+            "controls": dict(session.controls), "frame": dict(self.cfg.frame),
+            "state": "idle" if session.active else "stopped",
         })
         if resumed:
             for m in session.brain.resume_messages():
@@ -175,9 +177,15 @@ class Hub:
         elif t == "interrupt":
             await session.voice.on_client(msg)
             await session.brain.on_client(msg)
+        elif t == "session_stop":
+            await session.stop_session(msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
+        elif t == "session_start":
+            await session.start_session(msg, msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
         elif t == "text_in":
             body = msg.get("text")
-            if not isinstance(body, str) or not body.strip():
+            if not session.active:
+                self._notice(conn, "warn", "session_stopped", "Phiên đã dừng. Bấm “Bắt đầu” để tiếp tục.")
+            elif not isinstance(body, str) or not body.strip():
                 self._notice(conn, "warn", "bad_packet", "text_in rỗng.")
             elif len(body) > P.MAX_TEXT_IN_CHARS:
                 self._notice(conn, "warn", "too_large", f"text_in dài quá {P.MAX_TEXT_IN_CHARS} ký tự.")
