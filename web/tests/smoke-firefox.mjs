@@ -43,15 +43,32 @@ try {
     [`có tín hiệu (mức ${micro.dbCuoi} dBFS)`, micro.dbCuoi !== null],
     [`không có lỗi/cảnh báo trong console trang`, loiTrang.length === 0],
   ];
-  // S3: tạm dừng nhìn và tạm dừng nghe phải ngừng lấy khung và ngừng gói âm thanh ngay.
-  await chay("document.getElementById('btn-tam-nhin').click(); document.getElementById('btn-tam-nghe').click(); true");
-  await ngu(500);
-  const truoc = JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
-  await ngu(3000);
-  const sau = JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
+  // S3 / T4.58: tạm dừng đúng nguồn. Tạm dừng một nguồn thì chỉ nguồn đó ngừng, nguồn kia vẫn chạy; rồi cả hai.
+  const do3s = async () => {
+    await ngu(500);
+    const t = JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
+    await ngu(3000);
+    const x = JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
+    return { mau: [t.manHinh.soMau, x.manHinh.soMau], goi: [t.micro.soGoi20ms, x.micro.soGoi20ms] };
+  };
+  const bam = (id) => chay(`document.getElementById('${id}').click(); true`);
+  await bam('btn-tam-nhin');                                   // chỉ tạm dừng nhìn
+  const n = await do3s();
   kiem.push(
-    [`tạm dừng nhìn: số lần lấy mẫu đứng yên (${truoc.manHinh.soMau} → ${sau.manHinh.soMau})`, sau.manHinh.soMau === truoc.manHinh.soMau],
-    [`tạm dừng nghe: số gói đứng yên (${truoc.micro.soGoi20ms} → ${sau.micro.soGoi20ms})`, sau.micro.soGoi20ms === truoc.micro.soGoi20ms],
+    [`chỉ tạm dừng nhìn: lấy mẫu đứng yên (${n.mau.join(' → ')})`, n.mau[1] === n.mau[0]],
+    [`chỉ tạm dừng nhìn: micro vẫn gửi (${n.goi.join(' → ')}, mong ≈150 gói/3 s)`, n.goi[1] - n.goi[0] >= 120],
+  );
+  await bam('btn-tam-nhin'); await bam('btn-tam-nghe');        // tiếp tục nhìn, chỉ tạm dừng nghe
+  const g = await do3s();
+  kiem.push(
+    [`chỉ tạm dừng nghe: số gói đứng yên (${g.goi.join(' → ')})`, g.goi[1] === g.goi[0]],
+    [`chỉ tạm dừng nghe: vẫn lấy mẫu hình (${g.mau.join(' → ')}, mong ≈3 lần/3 s)`, g.mau[1] - g.mau[0] >= 2],
+  );
+  await bam('btn-tam-nhin');                                   // cả hai
+  const ca = await do3s();
+  kiem.push(
+    [`tạm dừng nhìn: số lần lấy mẫu đứng yên (${ca.mau.join(' → ')})`, ca.mau[1] === ca.mau[0]],
+    [`tạm dừng nghe: số gói đứng yên (${ca.goi.join(' → ')})`, ca.goi[1] === ca.goi[0]],
   );
   // T5.21: nguồn giả không vẽ con trỏ (?con_tro=0) → "Chưa thấy con trỏ…"; có con trỏ → "Phát hiện chuyển động giống con trỏ…"
   await chay("document.getElementById('btn-tam-nhin').click(); true");
