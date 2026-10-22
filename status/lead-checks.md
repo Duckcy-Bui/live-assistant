@@ -95,3 +95,4 @@
 - 03:56 cron: chờ Soak 4 (04:02); không quota/chặn.
 - 03:59 kiểm team (watchdog): không đổi, chờ Soak 4.
 - 04:03: Soak 4 ĐẠT (la-qa trả GPU 04:02:33); gộp b867b3d (09bb748); la-voice chạy WER thật (GPU), la-frontend chạy smoke T4.65/T4.73; tiếp theo gộp báo cáo soak + runner, rồi lần đo C.
+- 04:08 cron: la-qa chạy lần đo C (62fd72e); các agent khác rảnh, giữ máy yên cho lần đo. Không quota/chặn.
