@@ -72,3 +72,4 @@
 - 2026-10-22 22:05 T4.27 xong (305a891, 257d183): từ điển Piper, WER trung bình 17,2% → 14,3% (đo lặp 4 lần mỗi cấu hình); GPU trống
 - 2026-10-22 22:07 bắt đầu T4.28 (L-32): mốc Piper câu đầu 1,8 s
 - 2026-10-22 22:07 T4.28 xong (3f8943c): hedge_first_s=[1.8]; 163 test offline
+- 2026-10-22 22:10 bắt đầu T4.31: audio câu hỏi G2 bằng gpt-4o-mini-tts coral (≤34 request, ≤200đ)
