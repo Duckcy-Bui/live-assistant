@@ -2,6 +2,9 @@
 import { Resampler, sangInt16 } from './resampler.js';
 
 const MAU_MOI_GOI = 320;
+// Input không hoạt động (vd nguồn im lặng hẳn) thì Web Audio đưa vào 0 kênh. Vẫn phải ra gói im lặng đều 50 gói/s,
+// nếu không VAD phía máy chủ không bao giờ thấy "im lặng 700 ms" để chốt lượt.
+const IM_LANG = new Float32Array(128);
 
 class Pcm16kProcessor extends AudioWorkletProcessor {
   constructor() {
@@ -16,8 +19,8 @@ class Pcm16kProcessor extends AudioWorkletProcessor {
   }
 
   process(inputs) {
-    const kenh = inputs[0]?.[0];
-    if (!kenh || !this.nghe) return true;
+    if (!this.nghe) return true;
+    const kenh = inputs[0]?.[0] ?? IM_LANG;
     const ra = this.resampler.push(kenh);
     let i = 0;
     while (i < ra.length) {

@@ -49,12 +49,13 @@ export function tiLeDoi(a, b, nguongDiemAnh = MAC_DINH.nguongDiemAnh) {
 // - msTuLanGui: thời gian từ lần gửi gần nhất (Infinity nếu chưa gửi lần nào)
 // - msDangDoi: màn hình đã khác khung đã gửi được bao lâu (0 nếu mới thấy đổi ở mẫu này)
 // Gửi khi màn hình đổi đáng kể và đã đứng yên, hoặc đổi liên tục quá `choOnDinhMs`.
+// `ma` là mã `reason` của FRAME_IN (websocket.md mục 3.3); khi ép gửi thì nơi gọi tự chọn mã.
 export function quyetDinhGui({ doiVoiDaGui, doiVoiMauTruoc, msTuLanGui, msDangDoi = 0, ep = false }, cfg = MAC_DINH) {
-  if (ep) return { gui: true, lyDo: 'ép gửi' };
-  if (!Number.isFinite(msTuLanGui)) return { gui: true, lyDo: 'khung đầu tiên' };
+  if (ep) return { gui: true, lyDo: 'ép gửi', ma: null };
+  if (!Number.isFinite(msTuLanGui)) return { gui: true, lyDo: 'khung đầu tiên', ma: 1 };
   if (doiVoiDaGui < cfg.nguongTiLe) return { gui: false, lyDo: 'không đổi' };
-  if (doiVoiMauTruoc < cfg.nguongTiLe) return { gui: true, lyDo: 'đổi, đã đứng yên' };
-  if (msDangDoi >= cfg.choOnDinhMs) return { gui: true, lyDo: 'đổi liên tục, quá hạn chờ' };
+  if (doiVoiMauTruoc < cfg.nguongTiLe) return { gui: true, lyDo: 'đổi, đã đứng yên', ma: 2 };
+  if (msDangDoi >= cfg.choOnDinhMs) return { gui: true, lyDo: 'đổi liên tục, quá hạn chờ', ma: 3 };
   return { gui: false, lyDo: 'đang đổi, chờ đứng yên' };
 }
 
