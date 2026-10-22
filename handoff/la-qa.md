@@ -40,3 +40,6 @@ Cập nhật: 2026-10-22T22:44:33+07:00
 - Watchdog81b4800đãcherry-pickec3367e, timerdoleadquảnlý;T4.4c8f3037đãgộp64e996d.
 
 Bước tiếp: lead review/gộp e124b93 và f0de83a; chờla-brain ràT5.15/usage0 offline,POchấmG2-04; nhậnviệcoffline tiếp. GiữHOLDAPI,khôngchạylạibench.
+
+## 2026-10-22T22:46:02+07:00 — giao việc mới sau gộp
+Leadđãgộpe124b93+f0de83avàomainf1c54f8/421PASS. QAmergemain7f05f79. T5.20chuẩnbịharness≥60phútbrain/TTSgiả0đ+Whisperthật,ngắtWS/restartserver/tabnền/bảngtiền;CHƯẠCHẠYchờT4.33/T5.15/T5.16/T5.17+GPUgrant. T4.33attackcầninterfaceowner:hedgeloser/barge/stop/final12/close,streamđọcđếnEOFtrừ30/90s,maxdrain4khôngchặnlượtmới/settleđúng. Chỉoffline/APIHOLD.

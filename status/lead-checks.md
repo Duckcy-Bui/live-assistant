@@ -34,3 +34,4 @@
 2026-10-22T22:20:01+07:00 la-lead: gộp T4.31 (0b89d05). GO API+GPU cho la-qa chạy T4.29 (22 ca, SERVER_REV 0b89d05). Agent khác HOLD API.
 2026-10-22T22:26:17+07:00 la-lead cron: 6 agent working. la-qa T4.29 đang chạy (server 688008); C04 nghĩ kỹ: Sonnet thua hedge Haiku, 10.361 ms. Chờ gộp sau T4.29: brain 0b274f5, frontend 24b1635. la-brain T5.15 (stash T5.11 chưa chuyển nhánh), la-frontend T5.16/T5.17, la-voice T5.18, la-po T5.19.
 2026-10-22T22:37:08+07:00 la-lead cron: gộp T4.29 kết quả (45257d0), po/voice docs. G2-02: 1/20 lượt thường >6 s (D01 6918 ms), Piper thắng câu đầu 14/22. G2-03 FAIL (L-36). la-frontend sửa mặc định inhibit sang (b); la-brain T4.33; la-qa T4.34; la-voice T4.35 (GPU, offline); la-po T4.36. HOLD API.
+2026-10-22T22:46:48+07:00 la-lead cron: gộp T4.36 (G2-04 14/20). la-voice T4.37 đang cài venv nền (không treo). la-frontend có 92b6ea7 (inhibit mặc định suspend) và d2e2384 (T5.16), chưa báo xong. la-brain T4.33, la-qa T5.20 prep. HOLD API.

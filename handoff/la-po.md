@@ -1,32 +1,33 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:37:58 +0700.
+Cập nhật: 2026-10-22 22:46:23 +0700.
 
-## Đang làm T4.36
+## Hoàn tất, chờ review
 
-- Chấm nguồn QA f28a94e (đã ở main45257d0), ghi docs/spec/t4.36-g2-04-review.md:20thường+2think, không chấm2prelude. Cùng rubricT4.24, tách STT/model, so bộ20ca cũ10/20. Đang đọc từng câu, chưa chốt điểm. Sau đó cập nhật g2-readiness T4.32 với nguồn mới.
-- L-36 HOLD mọi API, không cả1request. Nguồn tiền cho thấy lệch93,33%; không suy nguyên nhân Sonnet đã được xác nhận.
+- **T4.36 + cập nhật T4.32: 2e8322727e9878407b1834a12ac210bbe4083d9f**. Hai file docs/spec/t4.36-g2-04-review.md và docs/spec/g2-readiness.md. TASKS cả hai đã review; đang báo la-lead.
+- Nguồn QA **f28a94e**, đã gộp main45257d0, kết quả t4.29-20261022-22.json SHA-256 **b414582939917cf9d9c6aa66b34e7c89cbab4f0d60fc88f000baec07deba04ee**. Đã đọc đúng blob và so với file, không sửa artifact QA.
+- Hai mươi ca thường **14/20 qua hai cột hẹp,32/40 ý**, so bộ20ca T4.24 **10/20,25/40 ý**. Hai think riêng **2/2,3/3 ý**; tổng22 là16/22,35/43, không thay mẫu20. Hai prelude không chấm. Không kết luận tăng do prompt vì âm/history/setup cùng đổi.
+- N01 STT đã đúng Import nhưng trả lời chưa nói rõ chưa chạy thử: giữ0/1, nêu thận trọng/tiêu chí để review. Nếu QA chấp nhận ý này như tương đương thì15/20 vẫn chưa đạt18/20. N02 đủ ý nhưng critical suy0; D02 chữ số giữ/đổi cả đơn vị30-2 nên0/2, nhãn critical cầnQA review như lần trước. G01 câu chính20k dù câu sau nhắc120k vẫn0/1 vì tự mâu thuẫn. R05/R09/R14/R16 đạt hẹp nhưng có ý thêm sai, không nhận là toàn bộ hướng dẫn đúng.
+- C05/G05 đã đúng A-B: prelude cùng phiên turn1, ca B turn2, context_prelude_turn=1; 22session khác nhau. G05 mô tả A không giữ120k nên không đủ ngữ cảnh chữ, không còn đổ lỗi runner chưa gửi A. Hỏi lại thận trọng vẫn0/3 theo bài.
+- Think lần mới nhận trigger2/2, trace mở Sonnet rồi hedgeHaiku5s; Haiku thắng2/2. Không giữ nhãn trượtSTTtrigger của tập cũ. Byte10.361/9.810ms, lượt đầu>10s; chưa phải latency loa thật.
+- 49seg ca chấm+5segprelude ACKplayed giả lập, không failed/unplayed/interrupted/answer rỗng. 8/22 câu đầu>12từ. Không có bằng chứng mất câu trong metadata, chưa chứng minh tai người nghe đủ.
+- G2-02 chưa đạt: D01Enter6918ms là1/20ca thường>6s. G2-03FAIL: shop6840,522đ/ledger456,371188đ lệch93,33%, vượtcaprun2000; chưa có hóa đơn từngrequest để quy toàn bộ choSonnet. G2-01 T4.29 513s/22phiên không thay mộtphiên10phút/30lượt; nguồn676s32lượt T4.12 chỉlịch sử.
+- Readiness24dòng/khoảng1trang, đầy đủ5tiêu chí và link T4.12/16/24/25/29/36; phân biệt dự báoT4.25+8,51 với phép đo mớiFAIL. WERgiọngthật/loa-micro/cửa sổ/con trỏ/10giới hạn vẫnchưa nghiệm thu.
+- Đề xuấtT4.35 thêm Brief/Canvas/AI Generation chỉ để đo giọngthật sau này; **không sửa manifest**, giữ4tên NestWidget. Không lấy WERcoral8,1% làm WERchủdựán.
 
-## Đã xong
+## Các phần đã bàn giao trước đó
 
-- **T5.19: 3796b5cc6a4286014a3242c0d86dfc5a76423ef6 + 5f172598ed58d197a0bef5ea5c97094a44794dd7 (bổ sung STT)**, chỉ docs/spec/ui-copy.md và docs/spec/user-guide.md. TASKS đã review. Cả hai hash đã gửi frontend/lead qua Herdr; đọc lại thấy ô nhập trống và thông điệp trong hàng đợi.
-- ui-copy mục 10: L-35 bảng tiền từng lượt sau assistant_done + cost.last thật, model/token/LLM/TTS theo engine/Piper 0đ/phần hủy/tổng credit và đồng; estimated/unknown/đang cập nhật khác đối soát shop, cộng dồn phiên/ngày/hour_rate, tải CSV trong máy. **Tiền hủy là phần trong LLM/TTS, không cộng lần hai**; cần brain/frontend giữ cách hiểu này trong contract T5.15/16.
-- ui-copy mục 11 và guide: L-34 chỉ Dừng phiên/VC-12 mới kết thúc, tạm dừng nghe/nhìn/Esc giữ phiên. Mất mạng/server restart/thức dậy tự nối lại theo lựa chọn trước; phiên cũ mất thì báo Phiên mới, không tự nhận lịch sử còn. Nguồn bị thu hồi cần người chọn. Chạm trần tiền vẫn giữ phiên nhưng ngừng trả lời/call trả tiền. Giữ máy thức chỉ báo đã làm khi có xác nhận, Dừng phiên bỏ chặn; không đặt mã sự kiện mới.
-- Mục 12 mới theo d317755: notice stt_recovering/warn, stt_recovered/info, stt_unavailable/error; stt_error là reason phía voice, user_text dropped hiện thiếu reason nên không tự gán tiếng ồn thành lỗi STT. Chờ hồi phục rồi nói lại; không tự gửi lại lượt cũ hoặc hứa lượt lỗi miễn phí. AST tĩnh xác nhận đúng ba notice/level và envelope dropped.
-- Các phần mới T5.15–18 **đang triển khai/kiểm**, chưa coi đã chạy dài/đạt nghiệm thu. VC-12 còn tắt mặc định, hướng dẫn dùng nút. Kèm cập nhật mốc Piper 1,8 giây L-32 ở guide, bỏ câu cũ nói phím tắt bật được phiên đã dừng.
-- Kiểm offline hai docs: nội dung L-34/L-35, hệ số config3250, bảng/link/anchor/fence/UTF-8/khoảng trắng, git show --check đạt; worktree sạch. Không API/key/token/server/GPU/thiết bị, 0đ.
-- T5.14 **e90122d** đã review/gộp main1c68446, đã báo frontend/lead. Điểm thiếu tín hiệu đã được brain/frontend chốt và gộp: rate_limit/retry_at_ms. Bổ sung docs **d6b464771108fb499c016026251b8d8b0fcc6988**: đúng enum, ưu tiên trạng thái, giờ địa phương theo ping, thiếu mốc không hẹn, không hẹn cứng60phút/tự bật. Đang báo lead/frontend.
+- T5.14 **e90122d**, bổ sung **d6b4647** đồng bộ rate_limit/retry_at_ms đã chốt. Đã báo frontend/lead quaHerdr; không còn điểm thiếu tín hiệu. Nhãn giờ căn theo ping, không hẹn cứng60phút/không tự bật.
+- T5.19 **3796b5c + 5f17259 + 852469d** đã được gộp. ui-copy/user-guide: L-34/L-35 bảng credit/đồng/ước tính/cộng dồn/CSV, hủy là phần trongLLM/TTS không cộng hai lần; phiên liên tục/ngân sách giữ phiên/giữ máy thức theo xác nhận. Ba noticeSTT theo d317755: recovering/recovered/unavailable; stt_error chỉlàreason, dropped chưa córeason thì dùng câu chung. Đã gửi frontend/lead. Bổ sungL-36 HOLD và tạmngừngSonnet theo T4.33đang sửa; không tự nhận tính năng mới đã chạy dài.
 
-## T4.32 sẽ chốt sau T4.36
+## Đã kiểm và bước tiếp theo
 
-- Bản đầu **6ceb9e8** đã review/gộp main324e9e1. Task vẫn doing để cập nhật sau T4.29 đã commit; không tự đánh dấu hoàn tất.
-- T4.29 đã được lead GO API+GPU, SERVER_REV0b89d05, 22 ca coral/phiên riêng/ảnh A theo L-33. Status QA22:30:56 báo chạy xong nhưng SHOPDELTA bất thường vượt caprun, API HOLD; chưa có artifact đã commit. Không dùng status thay kết quả đã commit hoặc kết luận nguyên nhân phí.
-- Khi có commit: đọc blob nguồn, cập nhật số lượt/mode, byte TTS so L-21 loa thật, engine, tiền đo mới và nội dung. Nhiều phiên ngắn không thay tiêu chí một phiên liên tục≥10phút/≥30lượt. Không gọi API bù, không tự sửa prompt.
-
-## Lệnh kiểm offline
+- Kiểm offline22hàng/20ID+2think/2prelude riêng, rubric/tổng/tậpcon, source/session/A-B, metadata/8câudài, số đoQA/tiền, SHA/blobGit, bảng/link/anchor/UTF-8/fence/khoảng trắng/git show --check đạt. Worktree sạch saucommit. Chỉdocs, khôngprofiles/manifest/key/token/API/server/STT/TTS/GPU/thiếtbị; chi phíPO0đ.
+- **L-36 HOLD mọiAPI, kể cả1request; chỉla-leadmở lại.** Không tự chạy bù hoặcđổi nguồnthử để làmđẹp kếtquả.
+- Chờla-lead/QA review N01/nhãncriticalD02 và cảbảng; chưa tuyênbốG2đạt. Chưa cóviệc code/runtime đượcgiaoPO.
 
 ```bash
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat 3796b5c
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show 3796b5c:docs/spec/ui-copy.md
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat 2e83227
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show 2e83227:docs/spec/t4.36-g2-04-review.md
 git -C /home/duckcy/work/live-assistant/.worktrees/la-po status --short --branch
 ```

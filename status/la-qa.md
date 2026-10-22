@@ -69,3 +69,5 @@
 - 2026-10-22T22:30:56+07:00 CHẶN/API HOLD: T4.29xong22+2,serverCtrl+Cexit0/8770trống/GPU0. SHOPDELTA6840.522đ vượtcaprun2000 nhưngledger+456.371188đ;Gemini0/watchledgerchưavượt. Đãbáokhẩnlead,khôngthêmAPI(GETbefore/afterchỉ2lần). Chỉràartifact/logcục bộ.
 
 - 2026-10-22T22:44:33+07:00 XONG/chờreview: T4.34e124b93 shopguard1GET/ca+prelude/failclosed;T5.13f0de83a47controller+4fixturePASS,40ca20nói20imchưađomodel. ToànQA421PASS/6.05s. L36HOLD/API0,server/GPUđãtrả22:30:09. T4.29f28a94e+ea9815cđãgộp45257d0/tiềnFAIL,POđangchấm.
+
+- 2026-10-22T22:46:02+07:00 Bắt đầu T5.20 harness soak≥60phút offline;chỉchạykhiT4.33/T5.15/T5.16/T5.17đãgộp+GO GPU. ChuẩnbịtesttấncôngdrainT4.33,chờinterface/hashreview. L36HOLD/API0,khôngserver/GPU.
