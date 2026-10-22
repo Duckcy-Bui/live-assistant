@@ -43,6 +43,14 @@ def _fixture(cfg: TtsConfig, **kw) -> TtsEngine:
 
 
 register('fixture', _fixture)   # chỉ cho buổi đo GĐ3, phát file mẫu, 0đ
+
+
+def _vieneu_local(cfg: TtsConfig, **kw) -> TtsEngine:
+    from .vieneu_local import VieneuLocalTts
+    return VieneuLocalTts(cfg)
+
+
+register('vieneu_local', _vieneu_local)   # L-37: VieNeu-TTS v3 Turbo trong worker riêng
 register('fake', lambda cfg, **kw: FakeTts())
 
 

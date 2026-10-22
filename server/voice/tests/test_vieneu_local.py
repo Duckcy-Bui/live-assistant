@@ -1,0 +1,419 @@
+"""T4.40 (L-37): engine vieneu_local + worker riêng. Chạy worker ở chế độ --fake bằng python hiện tại: không GPU,
+không model, không mạng, không tốn tiền."""
+import asyncio
+import json
+import os
+import shutil
+import struct
+import sys
+import tempfile
+import time
+
+import pytest
+
+from server.voice.config import TtsConfig
+from server.voice.tests.test_speaker import Delayed, run_hedge
+from server.voice.tts import TtsError
+from server.voice.tts import vieneu_local as vl
+from server.voice.tts.vieneu_local import VieneuLocalTts, VieneuSupervisor
+
+OUT_RATE = 24000
+
+
+@pytest.fixture
+def sockdir():
+    d = tempfile.mkdtemp(prefix='lav-', dir='/tmp')   # đường dẫn Unix socket phải ngắn (<108 ký tự)
+    yield d
+    shutil.rmtree(d, ignore_errors=True)
+
+
+@pytest.fixture
+def worker(sockdir, monkeypatch):
+    """Tạo supervisor chạy worker --fake; tự dọn sau test."""
+    made = []
+
+    def make(name='w', env=None, python=sys.executable, start=True, wait=True):
+        path = os.path.join(sockdir, f'{name}.sock')
+        cfg = TtsConfig(engine='vieneu_local', model='vieneu-v3-turbo', voice='Ngọc Huyền', worker_python=python,
+                        worker_socket=path, worker_device='cpu', worker_args=('--fake',))
+        sup = VieneuSupervisor(python, path, 'cpu', 'Ngọc Huyền', ('--fake',), env=env or {})
+        monkeypatch.setitem(vl._SUPERVISORS, path, sup)
+        made.append(sup)
+        if start:
+            sup.start()
+            if wait:
+                assert sup.wait_ready(20), sup.health()
+        return cfg, sup
+    yield make
+    for s in made:
+        s.stop()
+
+
+async def worker_health(path: str) -> dict:
+    r, w = await asyncio.open_unix_connection(path)
+    w.write(b'{"op": "health"}\n')
+    await w.drain()
+    head = await r.readexactly(5)
+    body = await r.readexactly(struct.unpack('<I', head[1:])[0])
+    w.close()
+    assert head[:1] == b'M'
+    return json.loads(body)
+
+
+def fake_bytes(text: str) -> int:
+    return int(len(text) * 0.07 * OUT_RATE) * 2
+
+
+def test_worker_ready_and_health(worker):
+    cfg, sup = worker()
+    h = sup.health()
+    assert h['state'] == 'ready' and h['pid'] and h['restarts'] == 0 and h['ready_ms'] is not None
+    assert oct(os.stat(cfg.worker_socket).st_mode & 0o777) == '0o600'        # chỉ user hiện tại mở được
+    info = asyncio.run(worker_health(cfg.worker_socket))
+    assert info['ok'] and info['backend'] == 'fake' and info['pid'] == h['pid']
+    assert 'Ngọc Huyền' in info['voices'] and info['synth'] == 0
+
+
+def test_worker_env_offline(worker):
+    _, sup = worker()
+    env = open(f'/proc/{sup.health()["pid"]}/environ', 'rb').read().split(b'\0')
+    assert b'HF_HUB_OFFLINE=1' in env
+
+
+def test_stream_full_bytes_and_zero_cost(worker):
+    cfg, _ = worker()
+    eng = VieneuLocalTts(cfg)
+    text = 'Xin chào, mình là trợ lý.'
+
+    async def go():
+        meta, chunks = {}, []
+        async for c in eng.synth(text, meta):
+            chunks.append(c)
+        return meta, chunks
+    meta, chunks = asyncio.run(go())
+    assert len(chunks) > 1                                    # ra theo dòng chảy, không gom cả câu
+    assert sum(map(len, chunks)) == fake_bytes(text)
+    assert meta['engine'] == 'vieneu_local' and meta['cost_final'] is True
+    assert eng.cost_vnd(text, 5000) == 0.0 and eng.cancel_billing == 'free'
+
+
+def test_cancel_midway_stops_worker(worker):
+    cfg, _ = worker()
+    eng = VieneuLocalTts(cfg)
+
+    async def go():
+        it = eng.synth('Một câu rất dài để còn nhiều tiếng chưa sinh ra. ' * 4).__aiter__()
+        await anext(it)
+        await anext(it)
+        await it.aclose()                                     # cuộc đua huỷ bản thua
+        for _ in range(100):
+            info = await worker_health(cfg.worker_socket)
+            if info['cancelled']:
+                return info
+            await asyncio.sleep(0.02)
+        return info
+    info = asyncio.run(go())
+    assert info['synth'] == 1 and info['cancelled'] == 1
+
+
+def test_worker_dies_then_restarts(worker, monkeypatch):
+    monkeypatch.setattr(vl, 'RESTART_BACKOFF_S', (0.05,))
+    cfg, sup = worker(env={'LA_FAKE_DIE_AFTER_REQUESTS': '1'})
+    pid0 = sup.health()['pid']
+    eng = VieneuLocalTts(cfg)
+
+    async def go():
+        async for _ in eng.synth('Câu làm worker chết.'):
+            pass
+    with pytest.raises(TtsError) as ei:
+        asyncio.run(go())
+    assert ei.value.retryable                                 # tầng sau vẫn được thử
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline and not (sup.restarts == 1 and sup.state == 'ready'):
+        time.sleep(0.02)
+    h = sup.health()
+    assert h['state'] == 'ready' and h['restarts'] == 1 and h['pid'] not in (None, pid0), h
+    assert 'mã 3' in h['last_error']
+    assert asyncio.run(worker_health(cfg.worker_socket))['ok']
+
+
+def test_missing_python_marks_failed_and_raises_unavailable(worker):
+    cfg, sup = worker(python='/khong-co/venv/bin/python', wait=False)
+    sup.wait_ready(0.5)
+    for _ in range(100):
+        if sup.state == 'failed':
+            break
+        time.sleep(0.01)
+    assert sup.state == 'failed' and 'không thấy python' in sup.health()['last_error']
+    eng = VieneuLocalTts(cfg)
+
+    async def go():
+        async for _ in eng.synth('Xin chào.'):
+            pass
+    t = time.monotonic()
+    with pytest.raises(TtsError) as ei:
+        asyncio.run(go())
+    assert ei.value.kind == 'unavailable' and ei.value.retryable and time.monotonic() - t < 0.2
+
+
+def test_not_ready_engine_starts_worker_but_does_not_wait(worker):
+    cfg, sup = worker(start=False)
+    eng = VieneuLocalTts(cfg)
+
+    async def go():
+        async for _ in eng.synth('Xin chào.'):
+            pass
+    with pytest.raises(TtsError) as ei:
+        asyncio.run(go())
+    assert ei.value.kind == 'unavailable'
+    assert sup.wait_ready(20) and sup.state == 'ready'       # lần synth đầu đã khởi động worker
+
+
+# ---------- cuộc đua L-29 với mốc thật của L-37 (1,0 s / 2,8 s) ----------
+
+def l37_cfg(cfg: TtsConfig) -> TtsConfig:
+    cfg.hedge_first_s, cfg.hedge_rest_s, cfg.timeout_s = (1.0, 2.8), (-0.5, 1.5), 5.0
+    return cfg
+
+
+def test_race_vieneu_fast_wins_no_shop(worker):
+    cfg, _ = worker()
+    o, p = Delayed('openai', 0.0), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([VieneuLocalTts(cfg), o, p], cfg=l37_cfg(cfg))
+    assert res.completed and o.calls == [] and p.calls == []
+    cost = h.ev('voice.cost')
+    assert [(c['engine'], c['vnd'], c['cost_status']) for c in cost] == [('vieneu_local', 0.0, 'final')]
+    assert timing['tts_api_first_byte_ms'] - timing['tts_request_ms'] < 500
+
+
+def test_race_vieneu_slow_shop_hedge_at_1_0s(worker):
+    cfg, _ = worker(env={'LA_FAKE_FIRST_DELAY': '1.5'})
+    o, p = Delayed('openai', 0.1), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([VieneuLocalTts(cfg), o, p], cfg=l37_cfg(cfg))
+    lat = (timing['tts_api_first_byte_ms'] - timing['tts_request_ms']) / 1000
+    assert 1.05 <= lat <= 1.45, lat                           # shop bắt đầu ở 1,0 s, byte đầu sau 0,1 s
+    assert res.completed and p.calls == [] and h.ev('voice.notice')[0]['engine'] == 'openai'
+    v = [c for c in h.ev('voice.cost') if c['engine'] == 'vieneu_local']
+    assert v and all(c['vnd'] == 0.0 and c['cost_status'] == 'final' for c in v)   # bản thua trong máy: 0đ
+
+
+def test_race_vieneu_unavailable_moves_on_immediately(worker):
+    cfg, _ = worker(python='/khong-co/venv/bin/python', wait=False)
+    o, p = Delayed('openai', 0.1), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([VieneuLocalTts(cfg), o, p], cfg=l37_cfg(cfg))
+    lat = (timing['tts_api_first_byte_ms'] - timing['tts_request_ms']) / 1000
+    assert lat < 0.5, lat                                     # không chờ mốc 1,0 s
+    assert res.completed and p.calls == [] and h.ev('voice.notice')[0]['engine'] == 'openai'
+
+
+# ---------- T4.40 sửa: mốc hedge không tính xếp hàng; seg ≥1 theo lúc câu trước phát xong ----------
+
+class Rec:
+    """Engine giả ghi giờ loop lúc bị gọi. plan[i] cho lần gọi thứ i: (trễ báo bắt đầu | None, trễ byte đầu | None
+    = treo, số mẫu audio)."""
+    sample_rate = OUT_RATE
+    cancel_billing = 'free'
+
+    def __init__(self, name, plan, reports_start=False, sends_text_out=False):
+        self.name, self.plan = name, list(plan)
+        self.reports_start, self.sends_text_out = reports_start, sends_text_out
+        self.calls = []
+
+    async def synth(self, text, meta=None):
+        loop = asyncio.get_running_loop()
+        self.calls.append(loop.time())
+        start_s, first_s, samples = self.plan[min(len(self.calls) - 1, len(self.plan) - 1)]
+        if meta is not None:
+            meta.update(engine=self.name, model=self.name, cost_final=True)
+        if start_s is not None:
+            await asyncio.sleep(start_s)
+            meta['on_start']()
+        await asyncio.sleep(first_s if first_s is not None else 3600)
+        for i in range(0, samples, 2400):
+            yield b'\x01\x00' * min(2400, samples - i)
+
+    def cost_vnd(self, *_a, **_k):
+        return 0.0
+
+
+def play_realtime(engines, cfg, text):
+    """SpeechStream + trang giả phát đúng thời gian thực: câu sau phát ngay khi câu trước xong."""
+    from server.voice.speaker import SpeechStream
+    from server.voice.tests.test_speaker import chain
+
+    async def go():
+        loop = asyncio.get_running_loop()
+        events, controls, head, starts = [], [], [loop.time()], {}
+        st = None
+
+        async def emit(e):
+            events.append(e)
+
+        async def ctl(m):
+            controls.append((loop.time(), m))
+            if m['type'] == 'tts_start':
+                starts[m['seg']] = s = max(loop.time(), head[0])
+                loop.call_at(s, st.on_client, {'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'start'})
+            elif m['type'] == 'tts_end':
+                head[0] = e = starts[m['seg']] + m['samples'] / OUT_RATE
+                loop.call_at(e, st.on_client, {'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'end',
+                                               'played_ms': m['samples'] * 1000 // OUT_RATE})
+
+        async def aud(a):
+            pass
+        st = SpeechStream(1, chain(*engines), cfg, send_audio=aud, send_control=ctl, emit=emit)
+        t0 = loop.time()
+        st.feed(text)
+        st.end()
+        res = await asyncio.wait_for(st.done(), 60)
+        return res, events, t0, starts
+    return asyncio.run(go())
+
+
+def rest_cfg(**kw):
+    return TtsConfig(engine='fake', timeout_s=8.0, hedge_first_s=(1.0, 2.8), hedge_rest_s=(-0.5, 1.5), **kw)
+
+
+def test_five_long_sentences_all_vieneu_zero_shop_calls(worker):
+    """la-lead 23:22: chuỗi 5 câu dài chạy hết qua VieNeu (RTF 0,6 như GPU thật), 0 lần gọi shop."""
+    cfg, _ = worker(env={'LA_FAKE_RTF': '0.6'})
+    rc = rest_cfg(worker_socket=cfg.worker_socket)
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    text = ' '.join(f'Câu số {n} nói về cách mở cửa sổ mới.' for n in ('một', 'hai', 'ba', 'bốn', 'năm'))
+    res, events, t0, starts = play_realtime([VieneuLocalTts(cfg), shop, piper], rc, text)
+    assert res.completed and res.sentences_played == 5
+    costs = [(e["seg"], e["engine"], e.get("cost_status")) for e in events if e["type"] == "voice.cost"]
+    assert shop.calls == [] and piper.calls == [], ([c - t0 for c in shop.calls], costs)
+    assert {e['engine'] for e in events if e['type'] == 'voice.cost'} == {'vieneu_local'}
+    assert not [e for e in events if e['type'] == 'voice.notice']
+    gaps = [starts[k] - starts[k - 1] for k in range(1, 5)]   # phát liền mạch: câu sau không phải chờ
+    assert all(g > 1.5 for g in gaps), gaps
+
+
+def test_rest_seg_shop_opens_half_second_before_previous_ends():
+    v = Rec('vieneu_local', [(None, 0.0, 3 * OUT_RATE), (None, None, 0)])      # câu 1 phát 3,0 s; câu 2 treo
+    shop = Rec('openai', [(None, None, 0)], sends_text_out=True)               # shop cũng treo
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    res, events, t0, starts = play_realtime([v, shop, piper], rest_cfg(), 'Câu một ở đây. Câu hai ở đây.')
+    end0 = starts[0] + 3.0
+    assert len(shop.calls) == 1 and abs(shop.calls[0] - (end0 - 0.5)) < 0.15, (shop.calls[0] - t0, end0 - t0)
+    assert len(piper.calls) == 1 and abs(piper.calls[0] - (end0 + 1.5)) < 0.15
+    assert res.completed and [e['engine'] for e in events if e['type'] == 'voice.notice'
+                              and e['code'] == 'provider_fallback'] == ['piper']
+
+
+def test_seg0_queue_wait_not_counted():
+    v = Rec('vieneu_local', [(1.5, 0.2, 2400)], reports_start=True)   # xếp hàng 1,5 s, rồi byte đầu sau 0,2 s
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, _ = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(), 'Một câu.')
+    assert res.completed and shop.calls == []
+    assert not [e for e in events if e['type'] == 'voice.notice']
+
+
+def test_seg0_hedge_counts_from_worker_start():
+    v = Rec('vieneu_local', [(1.5, None, 0)], reports_start=True)     # bắt đầu lúc 1,5 s rồi treo
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, _ = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(), 'Một câu.')
+    assert len(shop.calls) == 1 and 2.4 <= shop.calls[0] - t0 <= 2.7, shop.calls[0] - t0   # 1,5 + 1,0
+    assert res.completed
+
+
+# ---------- T5.23: tín hiệu chữ đã gửi sang shop; worker tự dậy báo trang ----------
+
+def test_tts_text_sent_notice_even_when_vieneu_wins():
+    v = Rec('vieneu_local', [(None, 1.3, 2400)])
+    shop = Rec('openai', [(None, 0.5, 2400)], sends_text_out=True)
+    h, res, _, _ = run_hedge([v, shop, Rec('piper', [(None, 0.0, 2400)])], cfg=rest_cfg())
+    assert res.completed
+    sent = [e for e in h.ev('voice.notice') if e['code'] == 'tts_text_sent']
+    assert len(sent) == 1 and sent[0]['engine'] == 'openai' and sent[0]['turn_id'] == 1 and sent[0]['seg'] == 0
+    assert 'text' not in sent[0] and not any('Một câu' in str(x) for x in sent[0].values())
+    cost = {c['engine']: c for c in h.ev('voice.cost')}
+    assert cost['openai']['tts_request_id'] == sent[0]['tts_request_id'] and cost['openai']['text_sent'] is True
+    assert 'text_sent' not in cost['vieneu_local']
+    assert not [e for e in h.ev('voice.notice') if e['code'] == 'provider_fallback']   # VieNeu vẫn thắng
+    assert h.events.index(sent[0]) < h.events.index(cost['openai'])
+
+
+def test_listener_recovering_then_ready(worker, monkeypatch):
+    monkeypatch.setattr(vl, 'RESTART_BACKOFF_S', (0.05,))
+    got = []
+    vl.add_listener(lambda code, info: got.append((code, info['restarts'])))
+    try:
+        cfg, sup = worker(env={'LA_FAKE_DIE_AFTER_REQUESTS': '1'})
+        assert got == []                                       # lần sẵn sàng đầu không báo
+
+        async def go():
+            async for _ in VieneuLocalTts(cfg).synth('Câu làm worker chết.'):
+                pass
+        with pytest.raises(TtsError):
+            asyncio.run(go())
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and len(got) < 2:
+            time.sleep(0.02)
+        assert got == [('tts_local_recovering', 1), ('tts_local_ready', 1)]
+    finally:
+        vl._LISTENERS.clear()
+
+
+def test_bridge_forwards_local_tts_notices():
+    import threading
+    from server.voice.bridge import VoiceBridge
+    from server.voice.config import SttConfig, VoiceConfig
+    from server.voice.stt import Stt
+    from server.voice.tests.test_session import ScriptedModel
+    from server.voice.tts import FakeTts
+
+    class Hooks:
+        def __init__(self):
+            self.controls, self.events = [], []
+
+        async def send_audio(self, a):
+            pass
+
+        async def send_control(self, m):
+            self.controls.append(m)
+
+        async def emit(self, e):
+            self.events.append(e)
+
+    async def go():
+        hk = Hooks()
+        b = VoiceBridge(hk, VoiceConfig(), stt=Stt(SttConfig(), model=ScriptedModel(['x'])), engine=FakeTts())
+        th = threading.Thread(target=vl._notify, args=('tts_local_recovering', {'restarts': 1, 'exit_code': -9}))
+        th.start()
+        th.join()
+        await asyncio.sleep(0.05)
+        vl._notify('tts_local_ready', {'restarts': 1, 'ready_ms': 6000})
+        await asyncio.sleep(0.05)
+        await b.close()
+        vl._notify('tts_local_ready', {'restarts': 2, 'ready_ms': 1})   # đã đóng: không nhận nữa
+        await asyncio.sleep(0.05)
+        return hk
+    hk = asyncio.run(go())
+    notes = [(m['code'], m['level']) for m in hk.controls if m['type'] == 'notice']
+    assert notes == [('tts_local_recovering', 'warn'), ('tts_local_ready', 'info')]
+    assert [e['code'] for e in hk.events if e.get('type') == 'voice.notice'] == ['tts_local_recovering',
+                                                                                 'tts_local_ready']
+    assert vl._LISTENERS == []
+
+
+def test_rest_seg_short_previous_waits_for_vieneu_1s():
+    """Đo GPU 23:33 (W09): câu trước ngắn, mốc "phát xong − 0,5 s" đã qua, nhưng VieNeu vừa bắt đầu câu sau và
+    ra tiếng sau 0,3 s: không mở shop (shop cần ~1 s mới có tiếng, không giúp gì)."""
+    v = Rec('vieneu_local', [(0.0, 0.0, OUT_RATE // 2), (0.0, 0.3, OUT_RATE)], reports_start=True)
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, starts = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(),
+                                            'Câu một ở đây. Câu hai ở đây.')
+    assert res.completed and shop.calls == []
+    assert not [e for e in events if e['type'] == 'voice.notice']
+
+
+def test_rest_seg_vieneu_started_but_silent_opens_shop_after_1s():
+    v = Rec('vieneu_local', [(0.0, 0.0, OUT_RATE // 2), (0.0, None, 0)], reports_start=True)   # câu 2 treo
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, starts = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], rest_cfg(),
+                                            'Câu một ở đây. Câu hai ở đây.')
+    assert len(shop.calls) == 1 and 0.95 <= shop.calls[0] - t0 <= 1.2, shop.calls[0] - t0
+    assert res.completed
