@@ -1,11 +1,14 @@
 """BrainLike cho AppSession: soạn trong RAM, promote sau final, lịch sử theo ACK."""
 import asyncio
 from dataclasses import dataclass, field
+from contextlib import asynccontextmanager
 import re
 import time
 import unicodedata
 
 from .ledger import TurnBudgetGate
+from .commands import parse_command
+from .command_runtime import CommandRuntime
 from .providers import ProviderError
 
 
@@ -21,6 +24,7 @@ def is_deep_thought(text):
 
 @dataclass
 class SessionPolicy:
+    voice_commands: bool = False
     speculative: bool = True
     settle_ms: int = 700
     max_drafts: int = 4
@@ -40,6 +44,9 @@ class Draft:
     gate: object
     speech: object
     speculative: bool
+    heavy: bool = False
+    local_reply: str | None = None
+    wait_for_frame: bool = False
     task: object = None
     audio_watchdog: object = None
     promoted: bool = False
@@ -49,12 +56,13 @@ class Draft:
     result: object = None
     first_text_ms: float | None = None
     error: str | None = None
+    cancel_reason: str | None = None
     finished: bool = False
     frame_checked: bool = False
     frame_unavailable: bool = False
 
 
-class BrainSession:
+class BrainSession(CommandRuntime):
     def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
         self.policy = policy or SessionPolicy()
@@ -69,6 +77,10 @@ class BrainSession:
         self.last_partial = None
         self.final_turns = set()
         self.lock = asyncio.Lock()
+        self._lock_owner = None
+        self.next_heavy = False
+        self.playback_at_start = None
+        self.control_task = None
         self.closed = False
         self.request_ids = set()
         self.tts_ids = set()
@@ -79,6 +91,20 @@ class BrainSession:
             upstream_trace(event)
             self.trace(event)
         engine.trace = record
+
+    @asynccontextmanager
+    async def _serial(self):
+        # AppContext đổi controls/stop gọi lại on_client cùng task.
+        task = asyncio.current_task()
+        if self._lock_owner is task:
+            yield
+            return
+        async with self.lock:
+            self._lock_owner = task
+            try:
+                yield
+            finally:
+                self._lock_owner = None
 
     def welcome_info(self):
         return {'profile': {'id': self.profile.id, 'name': self.profile.name},
@@ -92,7 +118,7 @@ class BrainSession:
                 'unknown_vnd': snapshot['unknown_vnd'], 'includes_reservations': True}
 
     def resume_messages(self):
-        return [{'type': 'history', 'items': [{k: v for k, v in row.items() if k != 'profile'}
+        return [{'type': 'history', 'items': [{k: v for k, v in row.items() if k not in {'profile', 'kind'}}
                                               for row in self.history[-40:]]}, self._cost()]
 
     async def _send_cost(self):
@@ -115,7 +141,7 @@ class BrainSession:
         return frame.jpeg
 
     def _context(self, profile):
-        rows = [r for r in self.history if r['profile'] == profile.id][-self.policy.max_history_turns * 2:]
+        rows = [r for r in self.history if r['profile'] == profile.id and r.get('kind') != 'control'][-self.policy.max_history_turns * 2:]
         result, length = [], 0
         for row in reversed(rows):
             if length + len(row['text']) > self.policy.max_context_chars:
@@ -137,11 +163,12 @@ class BrainSession:
         if kind not in {'user.speech_start', 'user.speech_resume', 'user.utterance_partial',
                         'user.utterance', 'user.utterance_rejected'}:
             return
-        async with self.lock:
-            if self.closed or not self.ctx.active:
+        async with self._serial():
+            if self.closed or not self.ctx.active or self.ctx.controls.get('listen') in {'paused', 'off'}:
                 return
             key = (ev.get('turn'), ev.get('utt_id'))
             if kind == 'user.speech_start':
+                self.playback_at_start = (key, ev.get('was_speaking', False))
                 await self._cancel('barge_in')
                 if key != self.utterance:
                     self.utterance, self.drafts, self.last_partial = key, 0, None
@@ -164,6 +191,10 @@ class BrainSession:
         norm = normalized(text)
         if not norm:
             return
+        command = parse_command(text) if self.policy.voice_commands else None
+        if command and command.action != 'deep_content':
+            await self._cancel('superseded')
+            return
         if key != self.utterance:
             await self._cancel('superseded')
             self.utterance, self.drafts, self.last_partial = key, 0, None
@@ -175,6 +206,7 @@ class BrainSession:
         self._start(ev, speculative=True)
 
     async def _final(self, ev, key):
+        ev = dict(ev)
         turn = ev.get('turn')
         if turn in self.final_turns or not normalized(ev.get('text', '')):
             return
@@ -184,8 +216,20 @@ class BrainSession:
         self.final_turns.add(turn)
         if len(self.final_turns) > 1000:
             self.final_turns = {turn}
+        command = parse_command(ev['text']) if self.policy.voice_commands else None
+        if command:
+            try:
+                if await self._command(ev, command):
+                    return
+            except Exception:
+                # Không rơi sang LLM để đoán hoặc xác nhận một control bị lỗi.
+                await self._cancel('control_error')
+                await self._control_text(ev, 'Chưa thực hiện được lệnh. Hãy kiểm tra trạng thái và dùng nút điều khiển.')
+                return
+        heavy = ev.get('_heavy', self._heavy(ev['text']))
+        self.next_heavy = False
         d = self.draft
-        matches = (d is not None and not d.error and not d.finished and
+        matches = (d is not None and not d.error and not d.finished and d.heavy == heavy and
                    (d.event.get('turn'), d.event.get('utt_id')) == key and
                    ev.get('from_partial_revision') == d.event.get('revision') and
                    ev.get('profile_epoch') == d.event.get('profile_epoch') and
@@ -193,14 +237,18 @@ class BrainSession:
                    d.frame_checked and d.image == self._frame(check_age=False))
         if not matches:
             await self._cancel('superseded')
-            d = self._start(ev, speculative=False)
+            d = self._start(ev, speculative=False, heavy=heavy)
         d.event.update(ev)
         self.history.append({'turn': turn, 'role': 'user', 'text': ev['text'], 'profile': d.profile.id})
         self.history = self.history[-40:]
+        await self._promote(d, ev)
+
+    async def _promote(self, d, ev):
+        turn = ev['turn']
         async with d.output_lock:
             d.promoted = True
             d.gate.promote()
-            if is_deep_thought(d.text):
+            if d.heavy:
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
                                      'message': 'Đang nghĩ kỹ.'})
             if d.frame_unavailable:
@@ -220,7 +268,7 @@ class BrainSession:
         await asyncio.sleep(remaining)
         if d.speech.timing.get('tts_first_byte_ms') is not None or d.speech.timing.get('playback_start_ms') is not None:
             return
-        async with self.lock:
+        async with self._serial():
             if self.draft is not d or d.finished:
                 return
             self.trace({'type': 'final_audio_timeout', 'turn': d.event['turn'], 'at_ms': time.time() * 1000})
@@ -229,12 +277,20 @@ class BrainSession:
             await self.ctx.send({'type': 'notice', 'level': 'error', 'code': 'provider_error',
                                  'message': 'Chưa phát được câu trả lời. Bạn vui lòng thử lại.'})
 
-    def _start(self, ev, *, speculative):
+    def _heavy(self, text):
+        if not self.policy.voice_commands:
+            return is_deep_thought(text)
+        command = parse_command(text)
+        return self.next_heavy or bool(command and command.action == 'deep_content')
+
+    def _start(self, ev, *, speculative, heavy=None, local_reply=None, wait_for_frame=False):
         profile = self.epochs.get(ev.get('profile_epoch'), self.profile)
         gate = TurnBudgetGate(self.engine.budget, f'{self.ctx.id}:{ev.get("turn")}:{ev.get("utt_id")}',
                               self.policy.speculative_cap_vnd, speculative=speculative)
         speech = self.voice.speak(ev['turn'], prefetch=True, budget=gate)
-        d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative)
+        d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative,
+                  heavy=self._heavy(ev['text']) if heavy is None else heavy,
+                  local_reply=local_reply, wait_for_frame=wait_for_frame)
         self.draft = d
         # Snapshot trước khi _final thêm user hiện tại vào history: không gửi trùng lời hỏi.
         context = self._context(profile)
@@ -256,13 +312,13 @@ class BrainSession:
             d.image = self._frame() if frame is not None else None
             d.frame_unavailable = d.image is None
         d.frame_checked = True
-        if d.frame_unavailable and d.promoted:
+        if d.frame_unavailable and d.promoted and d.local_reply is None:
             await self._frame_notice(d)
 
     async def _run(self, d, context):
         async def text(delta):
             async with d.output_lock:
-                if d.first_text_ms is None:
+                if d.first_text_ms is None and d.local_reply is None:
                     d.first_text_ms = time.time() * 1000
                 d.speech.feed(delta)
                 if d.promoted:
@@ -270,11 +326,20 @@ class BrainSession:
                 else:
                     d.buffered.append(delta)
         try:
-            await self._refresh_frame(d)
-            prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
-            d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
-                                                  image=d.image, history=context,
-                                                  heavy=is_deep_thought(d.text), budget=d.gate)
+            if d.local_reply is not None:
+                reply = d.local_reply
+                if d.wait_for_frame:
+                    await self._refresh_frame(d)
+                    reply = ('Đã tiếp tục nhìn cửa sổ đang chia sẻ.' if d.image is not None
+                             else 'Đang chờ hình mới.')
+                    d.image = None  # Không gửi ảnh cho LLM trong lệnh điều khiển.
+                await text(reply)
+            else:
+                await self._refresh_frame(d)
+                prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
+                d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
+                                                      image=d.image, history=context,
+                                                      heavy=d.heavy, budget=d.gate)
             d.speech.end()
             await d.ready.wait()
             await d.speech.done()
@@ -288,7 +353,7 @@ class BrainSession:
                                      'message': 'Không hoàn tất được câu trả lời; bạn có thể hỏi lại.'})
         finally:
             if d.error:
-                await d.speech.cancel('error' if d.error != 'cancelled' else 'superseded')
+                await d.speech.cancel(d.cancel_reason or ('error' if d.error != 'cancelled' else 'superseded'))
             await self._finish(d)
 
     async def _finish(self, d):
@@ -303,7 +368,8 @@ class BrainSession:
             interrupted = not result.completed or d.error is not None
             if spoken:
                 self.history.append({'turn': d.event['turn'], 'role': 'assistant', 'text': spoken,
-                                     'interrupted': interrupted, 'profile': d.profile.id})
+                                     'interrupted': interrupted, 'profile': d.profile.id,
+                                     'kind': 'control' if d.local_reply is not None else 'content'})
                 self.history = self.history[-40:]
             timing = dict(getattr(d.speech, 'timing', {}))
             timing.update({k: d.event.get(k) for k in ('speech_end_ms', 'turn_final_ms', 'stt_done_ms')})
@@ -314,7 +380,10 @@ class BrainSession:
                                  'sentences_total': getattr(result, 'sentences_total', None),
                                  'sentences_played': getattr(result, 'sentences_played', None),
                                  'deferred': getattr(result, 'deferred', None),
-                                 'failed_segs': getattr(result, 'failed_segs', None)})
+                                 'failed_segs': getattr(result, 'failed_segs', None),
+                                 'seg_status': getattr(result, 'seg_status', None),
+                                 'unplayed_segs': getattr(result, 'unplayed_segs', None),
+                                 'reason': getattr(result, 'reason', None)})
         else:
             self.trace({'type': 'speculative_discarded', 'turn': d.event['turn'],
                         'revision': d.event.get('revision'), 'outcome': d.error, 'at_ms': time.time() * 1000})
@@ -323,9 +392,14 @@ class BrainSession:
         await self._send_cost()
 
     async def _cancel(self, reason):
+        control, self.control_task = self.control_task, None
+        if control and not control.done():
+            control.cancel()
+            await asyncio.gather(control, return_exceptions=True)
         d, self.draft = self.draft, None
         if d is None:
             return
+        d.cancel_reason = reason
         if d.task and not d.task.done():
             d.task.cancel()
             await asyncio.gather(d.task, return_exceptions=True)
@@ -333,8 +407,10 @@ class BrainSession:
         await self._finish(d)
 
     async def on_client(self, msg):
-        async with self.lock:
+        async with self._serial():
             kind = msg.get('type')
+            if kind == 'session_stop':
+                self.next_heavy = False
             if kind in {'interrupt', 'session_stop', 'vision_paused', 'vision_off'} or (
                     kind == 'controls' and msg.get('vision') in {'paused', 'off'}):
                 await self._cancel('user_stop')
@@ -345,10 +421,7 @@ class BrainSession:
                     await self.ctx.send({'type': 'notice', 'level': 'warn', 'code': 'bad_packet',
                                          'message': 'Hồ sơ không hợp lệ.'})
                     return
-                self.profile = profile
-                epoch = self.voice.set_stt_prompt(profile.initial_prompt)
-                self.epochs[epoch] = profile
-                await self.ctx.send({'type': 'profile', 'id': profile.id, 'name': profile.name, 'by': 'page'})
+                await self._change_profile(profile.id, by=msg.get('by', 'page'))
             elif kind == 'text_in' and self.ctx.active and not self.closed:
                 turn = self.ctx.next_turn()
                 ev = {'turn': turn, 'utt_id': f'text-{turn}', 'text': msg.get('text', '')[:self.policy.max_context_chars],
@@ -357,11 +430,13 @@ class BrainSession:
                 await self._final(ev, (turn, ev['utt_id']))
 
     async def on_disconnect(self):
-        async with self.lock:
+        async with self._serial():
+            self.next_heavy = False
             await self._cancel('disconnect')
 
     async def close(self):
-        async with self.lock:
+        async with self._serial():
             self.closed = True
+            self.next_heavy = False
             await self._cancel('session_close')
         await self.engine.provider.aclose()

@@ -76,3 +76,11 @@ class ConfigTests(unittest.TestCase):
         lower = self.altered('speculative_cap_vnd = 40', 'speculative_cap_vnd = 20')
         self.assertEqual(default.session_policy.speculative_cap_vnd,40)
         self.assertEqual(lower.session_policy.speculative_cap_vnd,20)
+
+    def test_voice_commands_default_false_and_boolean_only(self):
+        self.assertFalse(load_config(self.config).session_policy.voice_commands)
+        self.assertTrue(self.altered('voice_commands = false','voice_commands = true').session_policy.voice_commands)
+        self.assertFalse(self.altered('voice_commands = false','# voice_commands = false').session_policy.voice_commands)
+        for value in ('1', '"false"'):
+            with self.assertRaises(ConfigError):
+                self.altered('voice_commands = false','voice_commands = '+value)

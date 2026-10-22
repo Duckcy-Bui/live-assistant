@@ -43,7 +43,7 @@ Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ả
 
 ## 4. Model, hedge và deadline
 
-Cấu hình duy nhất `config/config.toml` mục brain.policy. Haiku4.5 mặc định; chỉ tiền tố lệnh “nghĩ kỹ” hoặc “nghĩ kĩ” dùng Sonnet5.5 (L-28: NFC, không phân biệt hoa/thường, bỏ dấu câu đầu câu; phải khớp hai từ đầu), UI báo “Đang nghĩ kỹ” sau final. Không dùng Gemini làm LLM. “Vĩ kĩ…” là lỗi STT, không tự sửa thành lệnh; không nhận lệnh nằm giữa câu.
+Cấu hình duy nhất `config/config.toml` mục brain.policy. Khi voice_commands=false (mặc định), Haiku4.5 mặc định; chỉ tiền tố lệnh “nghĩ kỹ” hoặc “nghĩ kĩ” dùng Sonnet5.5 (L-28: NFC, không phân biệt hoa/thường, bỏ dấu câu đầu câu; phải khớp hai từ đầu), UI báo “Đang nghĩ kỹ” sau final. Không dùng Gemini làm LLM. “Vĩ kĩ…” là lỗi STT, không tự sửa thành lệnh; không nhận lệnh nằm giữa câu.
 
 - Haiku chậm3,9s chưa text: thêm đúng1 Haiku; Sonnet chậm5s: thêm1 Haiku. Lỗi mạng trước text có thể hedge sớm; 401/403/giá thiếu/ngân sách primary bị từ chối thì không retry.
 - Text không rỗng đầu tiên chọn winner. Ping/usage không thắng. Chỉ text winner đi vào speaker/UI; loser bị cancel ngay. Sau text mà lỗi thì dừng, không nối chữ từ model khác.
@@ -69,3 +69,17 @@ Mốc chính L-21: `playback_start_ms − turn_final_ms + device_roundtrip_ms`. 
 Trace allowlist không nội dung: attempt_start/end/selected, speculative_promoted/discarded, model, group, pricing_version, hour Asia/Bangkok, outcome, ttft_ms, cost. Timeout và cancellation giữ nguyên trong log, không xoá đuôi phân bố. File operational.jsonl chỉ chứa metadata; thống kê lỗi theo model/giờ từ các attempt_end.
 
 Test offline: `server/brain/.venv/bin/python -m unittest discover -s server/brain -p 'test_*.py' -v`. Test gồm hedge/timeout/cancel, HTTP close, ledger đồng thời/ngày/ID, promote/discard/cap700ms/4bản/40đ, profile epoch, ảnh lặp và pause nhìn, schema/config/trace. Smoke thật dùng `python -m server.brain.smoke_runtime --live --output server/brain/<file-moi>.json`, đúng1 LLM, không TTS; đây chưa phải nghiệm thu mic→loa.
+
+## 7. Lệnh nói T5.1 (VC-01–VC-12)
+
+`[brain.policy] voice_commands = false` mặc định và giữ tắt cho tới nghiệm thu G2. Khi tắt, L-11/L-28 giữ nguyên: chỉ tiền tố nghĩ kĩ/kỹ chọn model nặng. Khi bật, parser NFC nhận cả câu theo `docs/spec/voice-commands.md`, bỏ lời lịch sự ở biên, giữ phủ định/đối tượng; không lấy lệnh từ ảnh hoặc đầu ra model. Chỉ thi hành trên final có turn_final_ms; partial điều khiển không gọi LLM/TTS và không đổi trạng thái. Cùng turn final chỉ xử lý một lần.
+
+- Hồ sơ: nạp từ manifest, cập nhật prompt Whisper cho speech_start kế tiếp, gửi profile với by=voice. Câu ghép đổi hồ sơ rồi nghĩ kỹ tạo một câu trả lời nội dung trong hồ sơ mới. Không bật lại nguồn, đặt lại tiền hay chuyển lịch sử khác hồ sơ.
+- Nghe/nhìn: gọi ctx.set_controls(by=voice), xác nhận sau hiệu lực. Micro tạm dừng không nhận lệnh bật lại; dùng nút/phím. Tiếp tục nhìn chỉ dùng nguồn sharing.active đã được phép và chờ xác nhận khung; không có khung thì nói đang chờ, không dùng ảnh cũ. Việc chờ khung có thể bị hủy bởi dừng/nói chen.
+- VC-09 đứng riêng đặt cờ một câu hỏi nội dung tiếp theo, TTS câu cố định, không LLM. Lệnh điều khiển và partial không tiêu cờ; final nội dung tiêu đúng một lần. Đổi hồ sơ, dừng phiên, mất kết nối xoá cờ. Có câu hỏi kèm theo thì Sonnet trả lời ngay nội dung, không thêm câu đệm. Hedge, deadline và trần soạn sẵn theo config (40đ mặc định), không nâng quyền/ngân sách.
+- Nói lại: chỉ đọc phần assistant đã có ACK trong hồ sơ hiện tại; bỏ qua xác nhận điều khiển, không gọi LLM. Câu cuối tách theo dấu kết câu và khoảng trắng; không tách dấu chấm bên trong tên file. TTS dùng sổ tiền chung. Không đủ tiền thì hiện chữ và notice ngân sách.
+- Lệnh dừng ngắn dùng user.speech_start.was_speaking trước barge-in; thiếu ngữ cảnh thì hỏi rõ. VC-11 hủy câu trả lời, giữ phiên, chỉ xác nhận chữ. VC-12 gọi ctx.stop_session(by=voice), sau đó mới hiện chữ, không TTS/API mới. Lượt chỉ chữ gọi voice.finish_control(turn_id) khi phiên còn hoạt động; API này không tạo SpeechStream.
+
+Lời xác nhận dùng cùng SpeechStream và BudgetGate với lời nội dung, nhưng không đưa vào context LLM hoặc nguồn tìm lời để nói lại. Đồng hồ llm_first_text_ms của lời cố định là null. Notice chữ dùng code=voice_command. Khóa điều phối cho phép callback on_client từ ctx trong cùng task; các task độc lập vẫn tuần tự. Chưa triển khai VC-13/VC-14, chưa đo nhận lệnh bằng giọng thật.
+
+assistant_done giữ các trường ở cấp đầu: sentences_total, sentences_played, deferred, failed_segs; thêm seg_status, unplayed_segs, reason. Chép nguyên SpeechResult, thiếu ở port giả thì null; không coi thiếu ACK là lỗi TTS. Lý do hủy từ brain (vd final_audio_timeout) được giữ qua task cancellation; nếu voice đã hủy trước, SpeechResult giữ lý do đầu tiên của voice.
