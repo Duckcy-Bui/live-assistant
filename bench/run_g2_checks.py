@@ -9,9 +9,10 @@ import sys
 
 OFFLINE_GUARD = r'''
 import os, sys
-_key = os.path.realpath(os.path.expanduser("~/.config/shopaikey/key"))
+_keys = {os.path.realpath(os.path.expanduser(path)) for path in (
+    "~/.config/shopaikey/key", "~/.config/shopaikey/live-assistant.key")}
 def _guard(event, args):
-    if event == "open" and isinstance(args[0], (str, bytes)) and os.path.realpath(os.fsdecode(args[0])) == _key:
+    if event == "open" and isinstance(args[0], (str, bytes)) and os.path.realpath(os.fsdecode(args[0])) in _keys:
         raise RuntimeError("offline_check_forbids_real_key")
     if event in {"socket.connect", "socket.bind", "socket.sendto"}:
         address = args[-1]
