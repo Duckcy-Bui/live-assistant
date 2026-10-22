@@ -1,0 +1,297 @@
+{
+ "vi_VN-vais1000-medium": {
+  "overall": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 53,
+   "del": 2,
+   "ins": 17,
+   "wer": 0.19
+  },
+  "by_profile": {
+   "code": 0.17,
+   "nestwidget": 0.3824,
+   "viet-tai-lieu": 0.1011,
+   "chung": 0.0795
+  },
+  "misheard_terms": {
+   "python": [
+    "W01"
+   ],
+   "terminal": [
+    "W01"
+   ],
+   "traceback": [
+    "W02"
+   ],
+   "git": [
+    "W03"
+   ],
+   "commit": [
+    "W03"
+   ],
+   "branch": [
+    "W03"
+   ],
+   "pytest": [
+    "W04"
+   ],
+   "fastapi": [
+    "W06"
+   ],
+   "typescript": [
+    "W07"
+   ],
+   "api": [
+    "W07"
+   ],
+   "nestwidget": [
+    "W09"
+   ],
+   "brand context": [
+    "W10"
+   ],
+   "shot": [
+    "W10",
+    "W16"
+   ],
+   "outfy": [
+    "W15"
+   ],
+   "pdf": [
+    "W19"
+   ],
+   "docx": [
+    "W20"
+   ],
+   "heading": [
+    "W20"
+   ],
+   "google docs": [
+    "W22"
+   ],
+   "slide": [
+    "W23"
+   ],
+   "firefox": [
+    "W24"
+   ],
+   "micro": [
+    "W25"
+   ],
+   "bluetooth": [
+    "W25"
+   ]
+  }
+ },
+ "vi_VN-25hours_single-low": {
+  "overall": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 104,
+   "del": 0,
+   "ins": 30,
+   "wer": 0.3536
+  },
+  "by_profile": {
+   "code": 0.36,
+   "nestwidget": 0.402,
+   "viet-tai-lieu": 0.3933,
+   "chung": 0.25
+  },
+  "misheard_terms": {
+   "python": [
+    "W01"
+   ],
+   "terminal": [
+    "W01"
+   ],
+   "traceback": [
+    "W02"
+   ],
+   "git": [
+    "W03"
+   ],
+   "commit": [
+    "W03"
+   ],
+   "branch": [
+    "W03"
+   ],
+   "pytest": [
+    "W04"
+   ],
+   "websocket": [
+    "W05"
+   ],
+   "typescript": [
+    "W07"
+   ],
+   "api": [
+    "W07"
+   ],
+   "brand context": [
+    "W10"
+   ],
+   "shot": [
+    "W10",
+    "W16"
+   ],
+   "outfy": [
+    "W15"
+   ],
+   "markdown": [
+    "W18"
+   ],
+   "nguồn tham khảo": [
+    "W18"
+   ],
+   "word": [
+    "W19"
+   ],
+   "docx": [
+    "W20"
+   ],
+   "heading": [
+    "W20"
+   ],
+   "google docs": [
+    "W22"
+   ],
+   "trích dẫn": [
+    "W22"
+   ],
+   "slide": [
+    "W23"
+   ],
+   "firefox": [
+    "W24"
+   ],
+   "micro": [
+    "W25"
+   ],
+   "bluetooth": [
+    "W25"
+   ],
+   "chia sẻ màn hình": [
+    "W26"
+   ],
+   "tạm dừng nghe": [
+    "W28"
+   ],
+   "hồ sơ việc": [
+    "W30"
+   ]
+  }
+ },
+ "vi_VN-vivos-x_low": {
+  "overall": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 154,
+   "del": 1,
+   "ins": 35,
+   "wer": 0.5013
+  },
+  "by_profile": {
+   "code": 0.54,
+   "nestwidget": 0.6373,
+   "viet-tai-lieu": 0.4157,
+   "chung": 0.3864
+  },
+  "misheard_terms": {
+   "python": [
+    "W01"
+   ],
+   "terminal": [
+    "W01"
+   ],
+   "traceback": [
+    "W02"
+   ],
+   "git": [
+    "W03"
+   ],
+   "commit": [
+    "W03"
+   ],
+   "branch": [
+    "W03"
+   ],
+   "pytest": [
+    "W04"
+   ],
+   "websocket": [
+    "W05"
+   ],
+   "fastapi": [
+    "W06"
+   ],
+   "localhost": [
+    "W06"
+   ],
+   "typescript": [
+    "W07"
+   ],
+   "api": [
+    "W07"
+   ],
+   "nestwidget": [
+    "W09"
+   ],
+   "brand context": [
+    "W10"
+   ],
+   "shot": [
+    "W10",
+    "W16"
+   ],
+   "outfy": [
+    "W15"
+   ],
+   "markdown": [
+    "W18"
+   ],
+   "nguồn tham khảo": [
+    "W18"
+   ],
+   "mục lục": [
+    "W18"
+   ],
+   "docx": [
+    "W20"
+   ],
+   "heading": [
+    "W20"
+   ],
+   "google docs": [
+    "W22"
+   ],
+   "slide": [
+    "W23"
+   ],
+   "firefox": [
+    "W24"
+   ],
+   "cửa sổ": [
+    "W24",
+    "W27"
+   ],
+   "micro": [
+    "W25"
+   ],
+   "bluetooth": [
+    "W25"
+   ],
+   "con trỏ": [
+    "W26"
+   ],
+   "chia sẻ màn hình": [
+    "W26"
+   ],
+   "tạm dừng nghe": [
+    "W28"
+   ]
+  }
+ }
+}

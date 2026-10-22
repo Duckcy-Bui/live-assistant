@@ -301,3 +301,43 @@ Shop trả audio OpenAI sau khi tổng hợp xong **cả câu**, nên câu dài 
 - OpenAI bị huỷ trước header thường vẫn bị tính đủ tiền (2/3 lần), nên giữ `mark_unknown` cho bản thua là đúng.
 - Ước tính tiền OpenAI của voice đang **thấp hơn** shop: 3,95–4,88đ theo shop so với 3,26–4,62đ theo ước tính. Cần chỉnh hệ số khi đối soát (T4.17).
 - **Bài học:** thí nghiệm có rủi ro về tiền phải thử 1 lần, xem số rồi mới chạy tiếp. Lần này tôi chạy cả chuỗi một mạch và tốn 5.733đ chỉ cho 2 lần huỷ Gemini.
+
+## 11. T4.23: so 3 giọng Piper bằng Whisper nghe lại (22/10, 21:53–21:56)
+Piper đọc 30 câu `g2-wer-script.tsv` (379 từ), rồi chế độ WER cục bộ cho Whisper large-v3-turbo nghe lại, có `initial_prompt` theo hồ sơ. Số thô ở `docs/spike/voice-bench/piper-voice-compare.json`. Độ trễ đo trên CPU, mỗi câu một lần, sau khi đã nạp model, gồm cả bước đổi sang 24 kHz.
+
+| Giọng | WER tổng | Code | NestWidget | Viết tài liệu | Chung | Thời gian tổng hợp mỗi câu, p50 / p90 / max |
+|---|---|---|---|---|---|---|
+| **vi_VN-vais1000-medium** | **19,0%** | 17,0% | 38,2% | 10,1% | **8,0%** | 72 / 83 / 94 ms |
+| vi_VN-25hours_single-low | 35,4% | 36,0% | 40,2% | 39,3% | 25,0% | 69 / 81 / 91 ms |
+| vi_VN-vivos-x_low | 50,1% | 54,0% | 63,7% | 41,6% | 38,6% | 59 / 71 / 77 ms |
+
+Để so sánh: cũng bộ câu này, giọng `gpt-4o-mini-tts` coral được Whisper nghe lại với WER 6,6% (mục 8 của báo cáo WER).
+
+- **Chọn vais1000-medium** (đang dùng). Câu thuần Việt nghe khá rõ: hồ sơ Chung 8%, Viết tài liệu 10%. Hai giọng còn lại tệ hơn nhiều vì mất thanh điệu.
+- Điểm yếu là từ tiếng Anh: espeak đọc theo kiểu tiếng Việt. Các từ Whisper nghe sai gồm python, terminal, traceback, git, commit, branch, pytest, fastapi, typescript, api, NestWidget, Brand Context, Shot, Outfy, pdf, docx, heading, Google Docs, slide, Firefox. Vì vậy hồ sơ NestWidget lên 38% và Code 17%.
+- Độ trễ không phải vấn đề: dưới 0,1 s mỗi câu.
+- Nếu hạ mốc Piper xuống 1,5 s, khoảng 60% lượt Enter sẽ nói bằng Piper. Câu tiếng Việt vẫn nghe được, nhưng tên kỹ thuật tiếng Anh sẽ khó nghe.
+- Cách giảm (đề xuất, chưa làm): thêm một từ điển phiên âm cho Piper, chỉ áp dụng ở engine Piper. Ví dụ README → "rít mi", npm → "en pi em", GitHub → "gít hắp", Python → "pai thon". Lấy danh sách từ `initial_prompt` của các hồ sơ.
+
+## 12. T4.22: tính lại tiền lần chạy cuối của la-qa theo giá mới
+- File: `bench/results/t4.12-final-20261022-32.json`.
+- Shop tăng 604,38đ; ledger cũ ghi 695,61đ, lệch +15,09%.
+- Tách 117 request trong ledger theo dạng id: TTS là uuid hex 32 ký tự, LLM là uuid có gạch.
+
+| Nhóm | Ledger cũ | Theo giá T4.22 |
+|---|---|---|
+| TTS estimated (65 request openai đọc hết) | 242,43 | 273,46 (×1,128 = 1.410/1.250) |
+| TTS final (8 request Piper) | 0 | 0 |
+| TTS unknown (8 bản openai thua, giữ ở mức trần) | 77,39 | 33,95 (giá đủ của câu: ×70/180×1,128) |
+| LLM estimated (32) | 280,38 | 280,38 (không đổi, phần của brain) |
+| LLM unknown (4, huỷ giữa chừng) | 95,41 | 95,41 (không đổi) |
+| **Tổng** | **695,61 (+15,1%)** | **683,20 (+13,0%)** |
+
+- Riêng phần TTS chỉ kéo được từ +15,1% xuống +13,0%. Sai lệch còn lại nằm ở các khoản **unknown**.
+  - Nếu phần đã biết (LLM estimated cộng TTS đọc hết) là đúng, thì shop chỉ tính khoảng 50đ cho các khoản unknown.
+  - Trong khi ledger mới vẫn ghi 129đ cho chúng.
+- Để đạt ≤10% cần thêm một trong hai:
+  - (a) Bản openai thua: ghi theo kỳ vọng 2/3 giá đủ, thay vì giá đủ (33,95 → 22,6đ). Tổng thành 671,9đ, lệch +11,2%.
+  - (b) Brain ghi LLM bị huỷ theo số token đã stream, thay vì mức trần.
+  - Làm cả hai, giả sử LLM bị huỷ chỉ tốn khoảng 30% mức trần, thì tổng khoảng 605đ, lệch gần 0%.
+- Mẫu nhỏ (8 bản TTS thua, 4 lần huỷ LLM), nên tỉ lệ trên chỉ là ước lượng.
