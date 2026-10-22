@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 19:35
+Cập nhật: 2026-10-22 19:25
 
 ## Đang làm
-Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất f3b7584.
+Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 5c61660 (đã merge main 686e075).
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
@@ -26,10 +26,14 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
 - Chạy thử: `tests/fixtures/tts/g2/` (30 câu, TTS coral). Kết quả ở `docs/spike/voice-bench/g2-wer-tts-coral.json`: WER 6,6%.
 - Buổi thật: `cd ~/work/live-assistant/.worktrees/la-voice && .venv/bin/python -m server.voice.wer_session --speaker owner`. Phải chạy trong terminal có người ngồi, vì cần đọc phím.
 
+## Xong thêm
+- `textnorm.py` (`for_tts`, `SentenceSplitter`), `speaker.py` (SpeechStream, BudgetGate, chuỗi dự phòng mỗi tầng một `tts_request_id`, hủy, `spoken_text` theo ack).
+- `tts/gemini.py` và `tts/piper.py`. Chuỗi L-12: gpt-4o-mini-tts → Gemini → Piper `vi_VN-vais1000-medium` (`~/.cache/piper`).
+- Contract: yêu cầu của brain (mốc L-01, `profile_epoch`, partial/resume, `voice.cost` có `tts_request_id`), tên mốc L-14.
+
 ## Bước tiếp theo
-1. `textnorm.py` và `SentenceSplitter`, rồi `speaker.py` (SpeechStream: feed/end/cancel, `max_inflight`, gói ~100 ms, `spoken_text` theo `tts_state`).
-2. `session.py` (VoiceSession: state, nói chen, `half_duplex`), `trace.py` (mốc theo L-01: `speech_end_ms`, `turn_final_ms`).
-3. `tts/gemini.py` để sau cùng (L-05). Cách gọi đã có trong `spike/tts_probe.py`.
+1. `session.py` (VoiceSession: state, nói chen, `half_duplex`, `set_stt_prompt` theo epoch, STT sớm, `speculative_stt`) và `trace.py` (mốc L-14).
+2. Từ điển đọc từ tiếng Anh cho Piper (README, npm…) nếu cần.
 
 ## Lệnh test
 - `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider` (tất cả, khoảng 10 s, cần GPU)
