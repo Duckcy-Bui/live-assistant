@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-23T05:22:14+07:00",
+  "server_revision": "7dd334050f7a55a9bfce0c9dda1fa91f17d52d60",
+  "main_head_at_start": "5e1eec19f62165fa1cb83fdf427d1c4ec593150d",
+  "server_root": "/home/duckcy/work/live-assistant",
+  "runner_root": "/home/duckcy/work/live-assistant",
+  "server_app_paths_clean": true,
+  "server_revision_diff_empty": true,
+  "source_trees": {
+    "server": "3e1bd73639acf34d8fba69623ffa159c0617f148",
+    "web": "e1d768f1851ded22b3b934f3caaa279b1a2cacbb",
+    "config": "450fa1c509ab94661692ba7018ea274193b3cdb4",
+    "bin": "1900920d3ef00f12392dc0c08abd82f1c02c1455",
+    "tests/fixtures/g2": "93ec0380699235c81d5092053f8c495ce380781c",
+    "bench/live_selftest.py": "bca749b8304b98a250fc5b3bc58d3eb8195e17ef"
+  },
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_offset": 346202,
+  "log_path": "/home/duckcy/work/live-assistant/data/logs/server-2026-10-23.log",
+  "log_offset": 12305,
+  "fixture_sha256sums": "abea4f65968ec3cc0ddef2969da02a652f38ffcc9c1cb990185591cf2b0ac7bf",
+  "audio_source": "coral",
+  "jpeg_quality": 90,
+  "fresh_session_per_case": true,
+  "max_run_vnd": 1000,
+  "plan": {
+    "schema_version": 1,
+    "name": "T4.83-E-guidance",
+    "scope": "controlled_live_fixture_L32_T425_coral_fresh_L33",
+    "cli_plan": "C01:key,C02:silence,C03:key,C04:silence,C05:key,C04:think,N01:silence,N02:key,N03:silence,N04:key,N05:silence,D01:key,D02:silence,D03:key,D04:silence,D05:key,G01:silence,G02:key,G03:silence,G04:key,G05:silence,N04:think",
+    "expected_counts": {
+      "key": 10,
+      "silence": 10,
+      "think": 2
+    },
+    "audio_source": "coral",
+    "fresh_session_per_case": true,
+    "prelude_turns": 2,
+    "total_max_user_turns": 24,
+    "turn_interval_s": 20,
+    "min_duration_s": 440,
+    "max_run_vnd": 1000,
+    "acceptance": "UNASSESSED",
+    "requires": "GO la-lead05:21 T4.83 E only; font fixed T4.82",
+    "turns": [
+      {
+        "n": 1,
+        "id": "C01",
+        "mode": "key"
+      },
+      {
+        "n": 2,
+        "id": "C02",
+        "mode": "silence"
+      },
+      {
+        "n": 3,
+        "id": "C03",
+        "mode": "key"
+      },
+      {
+        "n": 4,
+        "id": "C04",
+        "mode": "silence"
+      },
+      {
+        "n": 5,
+        "id": "C05",
+        "mode": "key"
+      },
+      {
+        "n": 6,
+        "id": "C04",
+        "mode": "think"
+      },
+      {
+        "n": 7,
+        "id": "N01",
+        "mode": "silence"
+      },
+      {
+        "n": 8,
+        "id": "N02",
+        "mode": "key"
+      },
+      {
+        "n": 9,
+        "id": "N03",
+        "mode": "silence"
+      },
+      {
+        "n": 10,
+        "id": "N04",
+        "mode": "key"
+      },
+      {
+        "n": 11,
+        "id": "N05",
+        "mode": "silence"
+      },
+      {
+        "n": 12,
+        "id": "D01",
+        "mode": "key"
+      },
+      {
+        "n": 13,
+        "id": "D02",
+        "mode": "silence"
+      },
+      {
+        "n": 14,
+        "id": "D03",
+        "mode": "key"
+      },
+      {
+        "n": 15,
+        "id": "D04",
+        "mode": "silence"
+      },
+      {
+        "n": 16,
+        "id": "D05",
+        "mode": "key"
+      },
+      {
+        "n": 17,
+        "id": "G01",
+        "mode": "silence"
+      },
+      {
+        "n": 18,
+        "id": "G02",
+        "mode": "key"
+      },
+      {
+        "n": 19,
+        "id": "G03",
+        "mode": "silence"
+      },
+      {
+        "n": 20,
+        "id": "G04",
+        "mode": "key"
+      },
+      {
+        "n": 21,
+        "id": "G05",
+        "mode": "silence"
+      },
+      {
+        "n": 22,
+        "id": "N04",
+        "mode": "think"
+      }
+    ],
+    "jpeg_quality": 90,
+    "server_revision": "7dd3340"
+  },
+  "authorization": "la-lead GO T4.83 05:21 L43; exactly one guidance run",
+  "runtime_scope": "Whisper/LLM/VieNeu real; page/audio playback ACK simulated; no calibration",
+  "startup_at": "2026-10-23T05:22:21+07:00",
+  "gpu_before": [],
+  "port_before_free": true,
+  "launcher_pty": 82206,
+  "ready_health": {
+    "ready": true,
+    "status": "ready",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "total_mib": 6144,
+      "used_mib": 3765,
+      "free_mib": 2042,
+      "driver": "595.91.07",
+      "process_mib": 2180
+    },
+    "models": {
+      "whisper": "loaded",
+      "silero": "loaded",
+      "piper": "loaded",
+      "vieneu": "loaded"
+    },
+    "warmup": {
+      "whisper_load_ms": 1324,
+      "whisper_warm_ms": 635,
+      "whisper_after_warm_ms": 459,
+      "whisper_text_ok": true,
+      "silero_load_ms": 22,
+      "silero_warm_ms": 2,
+      "piper_load_warm_ms": 1182,
+      "piper_after_warm_ms": 17,
+      "vieneu_ready_ms": 6456,
+      "total_ms": 10172,
+      "vram_process_mib": 2180,
+      "rss_mib": 874.9
+    },
+    "problems": [],
+    "vieneu": {
+      "state": "ready",
+      "pid": 1567750,
+      "restarts": 0,
+      "ready_ms": 6456,
+      "last_error": null,
+      "socket": "/run/user/1000/live-assistant-vieneu-1567639.sock",
+      "pidfile": "/run/user/1000/live-assistant-vieneu-1567639.sock.pid"
+    },
+    "min_free_vram_mib": 500
+  },
+  "server_pid": 1567639,
+  "worker_pid": 1567750,
+  "runner_pty": 72241,
+  "ready_at": "2026-10-23T05:22:53+07:00",
+  "app_diff_vs_D_01bcac1": [
+    "server/brain/T4.78-ANSWERS.md",
+    "server/brain/T4.78-PLAN.md",
+    "server/brain/T4.78-REPORT.md",
+    "server/brain/bench_t478.py",
+    "server/brain/t4.78-analysis-20261023.json",
+    "server/brain/t4.78-plan-20261023.json",
+    "server/brain/t4.78-result.json",
+    "server/brain/test_bench_t478.py",
+    "server/voice/spike/shop_usage.py",
+    "server/voice/tests/test_shop_usage.py"
+  ],
+  "fixture_note": "T4.82 fixed Liberation Mono; PNG hashes pinned in companion fixtures-SHA256SUMS.txt. Prior A/B/C/D used broken mono glyphs; do not rewrite old scores.",
+  "trace.jsonl": {
+    "start": 346202,
+    "end": 381685,
+    "bytes": 35483,
+    "sha256": "af1b38a0439905480075c54fcd876b0c8deccc6c9d775544c84a241c91435ad0"
+  },
+  "server.log": {
+    "start": 12305,
+    "end": 24296,
+    "bytes": 11991,
+    "sha256": "31b3c331a730ffe450a188923bb07e563c2d2de054c22c8ea90cd754a4921b26"
+  },
+  "finished_at": "2026-10-23T05:31:52+07:00",
+  "main_head_after": "1572b557517ee743011e23e51651d850b12595b2",
+  "source_diff_after": []
+}
