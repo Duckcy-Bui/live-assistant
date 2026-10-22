@@ -578,3 +578,98 @@ def test_turn_commit_khi_khong_cho_bi_bo_qua(server):
             await p.until_type("pong")
             assert "user_text" not in p.types() and "notice" not in p.types()
     run(t())
+
+
+# ---------- T4.8: health, /ready, CSP, notice ----------
+
+def test_ready_health_va_csp():
+    trang_thai = {"v": {"ready": False, "status": "loading", "problems": []}}
+
+    async def t(port):
+        async with page(port) as p:
+            w = await p.hello()
+            assert w["health"]["status"] == "loading" and w["features"] == {"barge_in": True}
+            assert set(w["privacy"]) == {"llm", "tts"}
+            trang_thai["v"] = {"ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
+            h = await p.until_type("health", timeout=3)
+            assert h == {"type": "health", "ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
+
+    with run_server(health=lambda: trang_thai["v"], health_poll_s=0.1) as (port, _):
+        base = f"http://127.0.0.1:{port}"
+        time.sleep(0.3)
+        with httpx.Client() as c:
+            r = c.get(base + "/ready")
+            assert r.status_code == 503 and r.json()["status"] == "loading"
+            assert c.get(base + "/health").json()["status"] == "loading"
+            csp = c.get(base + "/").headers["content-security-policy"]
+            assert "default-src 'none'" in csp and "script-src 'self'" in csp and f"ws://127.0.0.1:{port}" in csp
+            assert "http:" not in csp.replace(f"ws://127.0.0.1:{port}", "") and "https:" not in csp
+        run(t(port))
+        with httpx.Client() as c:
+            assert c.get(base + "/ready").status_code == 200   # degraded vẫn dùng được
+
+
+def test_notice_tts_du_phong_va_tts_state_cho_brain():
+    seen = []
+
+    async def t(port, app):
+        async with page(port) as p:
+            await p.hello()
+            s = next(iter(app.state.hub.sessions.values()))
+            loop = asyncio.get_running_loop()
+            # giả lập sự kiện của voice thật (speaker.py) trên event loop của máy chủ
+            fut = asyncio.run_coroutine_threadsafe(s._on_voice_event(
+                {"type": "voice.notice", "code": "provider_fallback", "turn_id": 3, "seg": 0, "engine": "piper"}), app.state.loop)
+            await loop.run_in_executor(None, fut.result, 3)
+            n = await p.until_type("notice")
+            assert n["code"] == "tts_fallback_local" and "trong máy" in n["message"]
+            await p.send({"type": "tts_state", "turn": 3, "seg": 0, "state": "start", "t_ms": P.now_ms()})
+            await p.send({"type": "ping", "t_ms": 1})
+            await p.until_type("pong")
+
+    from server.app.fakes import FakeBrain
+    orig = FakeBrain.on_client
+
+    async def spy(self, msg):
+        if msg.get("type") == "tts_state":
+            seen.append(msg)
+        await orig(self, msg)
+
+    FakeBrain.on_client = spy
+    try:
+        with run_server() as (port, app):
+            run(t(port, app))
+    finally:
+        FakeBrain.on_client = orig
+    assert seen and seen[0]["state"] == "start" and "t_ms_page" in seen[0] and "clock_offset_ms" in seen[0]
+
+
+def test_l26_brain_xin_khung_luc_soan_va_unchanged_lam_moi_xac_nhan(server):
+    port, app = server
+
+    async def t():
+        async with page(port) as p:
+            await p.hello()
+            await p.frame(reason=1)                          # seq 0
+            await p.send({"type": "ping", "t_ms": 1})
+            await p.until_type("pong")
+            s = next(iter(app.state.hub.sessions.values()))
+            f0 = s.latest_frame()
+            mark0 = f0.last_confirmed_mono
+            loop = asyncio.get_running_loop()
+            fut = asyncio.run_coroutine_threadsafe(s.request_frame("draft", timeout=2.0), app.state.loop)
+            fr = await p.until_type("frame_request")
+            assert fr["reason"] == "draft"
+            await p.send({"type": "frame_unchanged", "id": fr["id"], "frame_seq": 0})
+            got = await loop.run_in_executor(None, fut.result, 3)
+            assert got is f0 and f0.last_confirmed_mono > mark0
+            # tạm dừng nhìn: không xin khung, trả None ngay
+            await p.send({"type": "controls", "vision": "paused"})
+            await p.until_type("controls")
+            n_truoc = p.types().count("frame_request")
+            fut = asyncio.run_coroutine_threadsafe(s.request_frame("final", timeout=2.0), app.state.loop)
+            assert await loop.run_in_executor(None, fut.result, 3) is None
+            await p.send({"type": "ping", "t_ms": 2})
+            await p.until_type("pong")
+            assert p.types().count("frame_request") == n_truoc
+    run(t())

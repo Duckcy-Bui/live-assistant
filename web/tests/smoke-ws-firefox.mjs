@@ -38,13 +38,21 @@ try {
   await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tu_chay=1&tat_loa=1&mic_chu_ky=0`);
   await chay('window.__laSanSang.then(() => true)');
   const t0 = Date.now();
+  const chu = (id) => chay(`document.getElementById('${id}').textContent`);
+  ghi(`ui-copy: Hệ thống "${await chu('den-he-thong')}"`, (await chu('den-he-thong')) === 'Sẵn sàng');
+  ghi(`ui-copy: nơi nhận dữ liệu "${await chu('noi-xu-ly')}" / "${await chu('noi-doc')}"`,
+    (await chu('noi-xu-ly')).includes('chế độ giả') && (await chu('noi-doc')).includes('chế độ giả'));
 
   // 1) Lượt 1: nói 1,5 s rồi im → đếm ngược (L-17) → tự chốt sau 1,5 s
   await chay('window.__laDieuKhien.noiGia(1500)');
   ghi('L-17: hiện đếm ngược "Đang chờ bạn nói tiếp…"', await choDen("!document.getElementById('dem-nguoc').hidden", 5));
   const dn = (await soDo()).demNguoc;
   ghi(`L-17: còn ${dn?.conMs} ms (cửa sổ 1500 ms)`, dn && dn.conMs > 0 && dn.conMs <= 1500);
+  ghi('ui-copy: đếm ngược "Đang chờ bạn nói tiếp — còn N giây."', /^Đang chờ bạn nói tiếp — còn \d giây\.$/.test(await chu('den-xu-ly')));
+  ghi('ui-copy: đang phát "Đang trả lời — bạn có thể nói chen." (bản giả có nói chen)',
+    await choDen("document.getElementById('den-xu-ly').textContent === 'Đang trả lời — bạn có thể nói chen.'", 10));
   ghi('lượt 1 xong', await choDen('window.__laSoDo().dem.xong >= 1', 15));
+  ghi(`ui-copy: chi phí "${await chu('den-chi-phi')}"`, (await chu('den-chi-phi')).startsWith('Chi phí tạm tính: 0đ'));
   ghi('L-17: chốt lượt thì ẩn đếm ngược', await chay("document.getElementById('dem-nguoc').hidden"));
   let s = await soDo();
   ghi(`đồng bộ đồng hồ qua ping: offset ${s.dongHo?.offset_ms?.toFixed(2)} ms, rtt ${s.dongHo?.rtt_ms?.toFixed(2)} ms`,
@@ -84,9 +92,11 @@ try {
   await chay("window.__laDieuKhien.datTamNghe(true, true); true");
   await ngu(1500);
   const truocEsc = await soDo();
-  await chay("document.getElementById('o-chu').value='kể dài'; document.getElementById('form-chu').requestSubmit(); true");
+  await chay("document.getElementById('o-chu').value='nghĩ kỹ giúp mình'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('ui-copy: lượt Sonnet hiện "Đang nghĩ kỹ…"', await choDen("document.getElementById('den-xu-ly').textContent === 'Đang nghĩ kỹ…'", 5));
   ghi('text_in: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
   await chay("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true");
+  ghi(`ui-copy: Esc "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã hủy câu trả lời');
   ghi('Esc: máy chủ trả tts_stop', await choDen(`window.__laSoDo().dem.ttsStop > ${truocEsc.dem.ttsStop}`, 5));
   s = await soDo();
   ghi(`Esc không dừng phiên (phiên ${s.phien}/${s.mayChuPhien}, micro mở ${s.micro.dangMo}, chia sẻ ${s.manHinh.dangChiaSe})`,
@@ -104,6 +114,7 @@ try {
   ghi(`Dừng phiên: không gửi thêm âm thanh/khung (${sauDung.dem.audioGui}→${sau2s.dem.audioGui}, ${sauDung.dem.khungGui}→${sau2s.dem.khungGui})`,
     sau2s.dem.audioGui === sauDung.dem.audioGui && sau2s.dem.khungGui === sauDung.dem.khungGui);
   ghi('Dừng phiên: ô chữ bị khoá', await chay("document.getElementById('o-chu').disabled"));
+  ghi(`ui-copy: "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.');
 
   // 5) Bắt đầu lại bằng nút
   await chay("document.getElementById('btn-bat-dau').click(); true");

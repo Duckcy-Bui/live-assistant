@@ -4,8 +4,9 @@
     .venv/bin/python -m server.app --config config/config.toml --fake    # voice + brain GIẢ, không tốn tiền
     .venv/bin/python -m server.app --config config/config.toml --brain fake --tts fake   # Whisper/VAD thật, còn lại giả
 
-Mục [app] trong config: host (chỉ được là 127.0.0.1), port (mặc định 8770), idle_timeout_s, session_ttl_s.
-Mục [voice] chuyển cho VoiceConfig.from_dict (la-voice). Máy chủ chỉ nghe ở 127.0.0.1 (S2).
+Mục [app] trong config: host (chỉ được là 127.0.0.1), port (mặc định 8770), idle_timeout_s, session_ttl_s,
+privacy_llm / privacy_tts (tên nơi nhận dữ liệu hiện cho người dùng; mặc định tự suy từ cấu hình).
+Mục [voice] và [tts] đọc bằng VoiceConfig.from_toml (la-voice). Máy chủ chỉ nghe ở 127.0.0.1 (S2).
 """
 import argparse
 import logging
@@ -16,7 +17,7 @@ from pathlib import Path
 import uvicorn
 
 from . import protocol as P
-from .wiring import WiringError, brain_factory, voice_factory
+from .wiring import WiringError, brain_factory, voice_factory, voice_meta
 from .ws import AppConfig, create_app
 
 HOST = "127.0.0.1"
@@ -55,12 +56,17 @@ def main() -> None:
     brain_kind = args.brain or ("fake" if args.fake else "real")
     try:
         vf = voice_factory(voice_kind, speed=args.speed, end_of_turn_ms=end_of_turn_ms, tts_engine=args.tts,
-                           voice_conf=voice_conf)
+                           conf=conf)
         bf = brain_factory(brain_kind, speed=args.speed, conf=conf)
+        meta = voice_meta(voice_kind, conf=conf, tts_engine=args.tts)
     except WiringError as e:
         sys.exit(f"Lỗi cấu hình: {e}")
 
-    cfg = AppConfig(port=port)
+    # Tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1); chủ dự án ghi đè được ở [app].
+    llm = "không gửi ra ngoài (chế độ giả)" if brain_kind == "fake" else "ShopAIKey (Claude)"
+    cfg = AppConfig(port=port, health=meta["health"], features={"barge_in": meta["barge_in"]},
+                    privacy={"llm": app_cfg.get("privacy_llm", llm), "tts": app_cfg.get("privacy_tts", meta["tts"])},
+                    fixtures_dir=AppConfig.fixtures_dir if voice_kind == "fake" else None)
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):
         if k in app_cfg:
             setattr(cfg, k, float(app_cfg[k]))

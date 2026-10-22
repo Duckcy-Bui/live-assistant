@@ -9,8 +9,10 @@ import secrets
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
 
-from fastapi import FastAPI, WebSocket
+from fastapi import FastAPI, Request, WebSocket
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import protocol as P
@@ -34,10 +36,21 @@ class AppConfig:
         "interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
         "max_edge": 1280, "jpeg_quality": 0.7})
     extra_origins: tuple[str, ...] = ()  # chỉ dùng cho test
+    health: Callable[[], dict] | None = None   # tình trạng voice (server/voice/health.py); None = luôn sẵn sàng
+    health_poll_s: float = 5.0
+    features: dict = field(default_factory=lambda: {"barge_in": True})
+    privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None})   # tên nơi nhận dữ liệu đang dùng thật
 
     @property
     def allowed_origins(self) -> set[str]:
         return {f"http://127.0.0.1:{self.port}", *self.extra_origins}
+
+
+def csp(port: int) -> str:
+    """Trang chỉ tải từ chính máy chủ này; WebSocket chỉ tới /ws của nó."""
+    return ("default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; "
+            f"media-src 'self' blob: mediastream:; connect-src 'self' ws://127.0.0.1:{port}; "
+            "font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 
 class Hub:
@@ -48,6 +61,27 @@ class Hub:
         self.sessions: dict[str, AppSession] = {}
         self.active: Conn | None = None
         self._notice_at: dict[tuple[int, str], float] = {}
+        self.last_health: dict = {"type": "health", "ready": True, "status": "ready", "problems": []}
+
+    def health_full(self) -> dict:
+        if self.cfg.health is None:
+            return {"ready": True, "status": "ready", "problems": []}
+        try:
+            return self.cfg.health()
+        except Exception as e:  # health hỏng thì báo lỗi, không làm sập máy chủ
+            return {"ready": False, "status": "error", "problems": [f"health: {type(e).__name__}"]}
+
+    async def poll_health(self) -> None:
+        """Đẩy `health` xuống trang khi tình trạng voice đổi (sẵn sàng / hạn chế / lỗi)."""
+        while True:
+            h = await asyncio.to_thread(self.health_full)
+            msg = {"type": "health", "ready": bool(h.get("ready")), "status": h.get("status"),
+                   "problems": list(h.get("problems") or [])}
+            if msg != self.last_health:
+                self.last_health = msg
+                if self.active is not None:
+                    self.active.send_json(msg)
+            await asyncio.sleep(self.cfg.health_poll_s)
 
     # ---------- vào ----------
     async def handle(self, ws: WebSocket) -> None:
@@ -82,6 +116,8 @@ class Hub:
             "type": "welcome", "proto": P.PROTO, "session_id": session.id, "resumed": resumed,
             **session.brain.welcome_info(),
             "session": "active" if session.active else "stopped",
+            "health": {k: v for k, v in self.last_health.items() if k != "type"},
+            "features": dict(self.cfg.features), "privacy": dict(self.cfg.privacy),
             "controls": dict(session.controls), "frame": dict(self.cfg.frame),
             "state": "idle" if session.active else "stopped",
         })
@@ -237,7 +273,10 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
 
     @contextlib.asynccontextmanager
     async def lifespan(_app):
+        _app.state.loop = asyncio.get_running_loop()
+        poller = asyncio.create_task(hub.poll_health())
         yield
+        poller.cancel()
         await hub.shutdown()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -246,6 +285,29 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
     @app.websocket("/ws")
     async def ws_endpoint(ws: WebSocket):
         await hub.handle(ws)
+
+    @app.get("/health")
+    async def health_ep():
+        return JSONResponse(await asyncio.to_thread(hub.health_full))
+
+    @app.get("/ready")
+    async def ready_ep():
+        """200 khi voice đã nạp và làm nóng (kể cả 'degraded'); 503 khi chưa. bin/live-assistant chờ ở đây."""
+        h = await asyncio.to_thread(hub.health_full)
+        return JSONResponse({"ready": bool(h.get("ready")), "status": h.get("status"), "problems": h.get("problems", [])},
+                            status_code=200 if h.get("ready") else 503)
+
+    policy = csp(cfg.port)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        resp = await call_next(request)
+        resp.headers["Content-Security-Policy"] = policy
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        resp.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
 
     if cfg.fixtures_dir and cfg.fixtures_dir.is_dir():
         app.mount("/fixtures", StaticFiles(directory=cfg.fixtures_dir), name="fixtures")

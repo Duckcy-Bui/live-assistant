@@ -376,6 +376,8 @@ class FakeBrain:
 
     async def _reply(self, turn: int, user_text: str) -> None:
         frame = self.ctx.latest_frame()
+        if "nghĩ kỹ" in user_text.lower():   # L-11: lượt Sonnet; bản giả chỉ báo trạng thái
+            await self.ctx.send({"type": "turn_info", "turn": turn, "think_hard": True})
         answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
         speech = None
         first_token_ms = None
@@ -421,7 +423,7 @@ class FakeBrain:
         last = None if turn is None else {"turn": turn, "llm_model": "fake", "input_tokens": 0, "output_tokens": 0,
                                           "with_frame": with_frame, "llm": 0.0, "tts": 0.0, "stt": 0}
         return {"type": "cost", "currency": "VND", "session": self.cost_session, "today": 0.0,
-                "day_cap": 20000, "hour_rate": None, "last": last}
+                "day_cap": 20000, "hour_rate": None, "estimated": True, "last": last}
 
 
 def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000):

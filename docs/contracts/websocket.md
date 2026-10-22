@@ -118,8 +118,14 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "controls": {"vision": "on", "listen": "on"},
  "frame": {"interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
            "max_edge": 1280, "jpeg_quality": 0.7},
- "state": "idle"}
+ "state": "idle",
+ "health": {"ready": true, "status": "ready", "problems": []},
+ "features": {"barge_in": false},
+ "privacy": {"llm": "ShopAIKey (Claude)", "tts": "ShopAIKey (gpt-4o-mini-tts)"}}
 ```
+- `health`: tình trạng voice lúc này (xem `health` ở mục 4.11).
+- `features.barge_in`: `false` khi voice chạy `half_duplex` (GĐ2 dùng loa). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3).
+- `privacy`: tên nơi nhận dữ liệu **đang dùng thật**, để hiện ở màn hình đầu (ui-copy mục 1). Chủ dự án ghi đè được bằng `[app].privacy_llm` / `[app].privacy_tts`.
 - `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
 - `profiles`: 4 ID cố định theo L-08/L-10: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. Hồ sơ mặc định là `chung`. Tên hiển thị lấy từ `profiles/manifest.toml`.
 - `session`: trạng thái phiên mà máy chủ đang áp dụng, theo `hello.session`.
@@ -297,7 +303,8 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
   `{"type": "frame_unchanged", "id": 57, "frame_seq": 41, "t_ms": 1792670401230}`. `frame_seq` là `seq` của FRAME_IN gần nhất trang đã gửi trên kết nối này.
 - Máy chủ chỉ chấp nhận `frame_unchanged` khi đủ 4 điều kiện: `id` khớp một `frame_request` đang chờ, đang giữ khung, `frame_seq` khớp `seq` của khung đó, và khung thuộc cùng "kỷ nguyên nhìn" (`epoch`, tăng mỗi lần khung bị xoá vì tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối). Khi đủ điều kiện, máy chủ cập nhật `last_confirmed_mono` của khung và trả khung đó cho brain. Thiếu điều kiện nào thì coi như không có khung.
 - Đang tạm dừng nhìn hoặc chưa chia sẻ: trang không gửi khung, mà trả `{"type": "frame_unavailable", "id": 57, "why": "paused"}`. `why` là `paused` hoặc `not_sharing`.
-- `reason` còn có thể là `resume` (sau khi kết nối lại) hoặc `observe` (máy chủ tự quan sát, GĐ3).
+- `reason`: `user_spoke` (lúc bắt đầu nói, L-03), `draft` / `final` (brain mở bản soạn nền hoặc bản chốt, L-26), `resume` (sau khi kết nối lại), `observe` (máy chủ tự quan sát, GĐ3). Trang xử lý mọi `reason` giống nhau.
+- **L-26:** mỗi lần mở bản soạn (draft hoặc final), brain gọi `ctx.request_frame(reason, timeout=2.0)`. Trang trả khung mới hoặc `frame_unchanged`. `frame_unchanged` hợp lệ làm mới `last_confirmed_mono` của khung đang cache. Khung chỉ được kèm vào request khi lần xác nhận gần nhất còn trong `max_frame_age_ms = 2000`; quá hạn thì gửi không kèm ảnh, cùng câu "không có ảnh hiện tại". Đang tạm dừng nhìn thì máy chủ không xin khung và không gửi ảnh.
 
 ### 4.7 Hồ sơ việc
 - **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "viet-tai-lieu"}`. ID hợp lệ: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. ID khác thì máy chủ trả `notice bad_packet` và giữ hồ sơ cũ.
@@ -314,6 +321,16 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - Số tiền tính bằng đồng, kiểu số thực. Trang hiển thị làm tròn.
 - `hour_rate`: ước tính đồng/giờ theo 10 phút gần nhất. Không đủ dữ liệu thì `null`.
 - `day_cap`: trần tiền ngày lấy từ `config.toml`. Khi chạm 80% và 100%, máy chủ gửi thêm `notice`.
+- Các trường tuỳ chọn (brain gửi khi có), trang hiện đúng câu ở ui-copy mục 4:
+  | Trường | Trang hiện |
+  |---|---|
+  | `estimated: true` | "Chi phí tạm tính: {session}đ" thay cho "Phiên này: …" |
+  | `pending: true` | "Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng." |
+  | `includes_hedge: true` | "Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy." |
+  | `includes_cancelled_drafts: true` | "Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy." |
+  | `team_today`, `team_cap` | "API phát triển hôm nay, cả team: {team_today}đ / {team_cap}đ" |
+  | `today`, `day_cap` | "Chi phí hôm nay: {today}đ / {day_cap}đ" |
+- `session: null` thì trang hiện "Chưa tính được chi phí." (không hiện 0đ khi thiếu số liệu).
 
 ### 4.9 Lịch sử khi kết nối lại
 **`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
@@ -336,6 +353,16 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `provider_fallback` | warn | Nhà cung cấp chính lỗi, đã chuyển sang dự phòng |
 | `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
+| `tts_fallback` | warn | TTS chuyển sang Gemini (L-12). Tầng /ws tạo từ `voice.notice provider_fallback` |
+| `tts_fallback_local` | warn | TTS chuyển sang Piper trong máy (`voice.notice` có `engine: "piper"`) |
+| `tts_failed` | warn | Không phát được giọng đọc (`voice.error stage=tts`) |
+| `budget_insufficient` | error | Ngân sách còn lại không đủ cho lần gọi tiếp theo |
+| `budget_unknown` | error | Chưa xác nhận được ngân sách còn lại của cả team |
+| `slow` | info | Câu trả lời đang chậm (vd watchdog L-25) |
+| `turn_cancelled` | info | Đã hủy lượt (vd L-25 quá 12 s chưa có tiếng) |
+| `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
+
+Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
 | `too_large` | warn | Message vượt giới hạn ở mục 7, đã bị bỏ |
 | `server_error` | error | Máy chủ lỗi khi xử lý một message. Kết nối vẫn giữ |
@@ -344,6 +371,32 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nối, để gói sai liên tục không làm ngập trang.
 
 `message` là câu tiếng Việt để hiện thẳng lên trang. Câu chữ cuối cùng do la-po chốt ở `docs/spec/ui-copy.md`.
+
+### 4.11 Tình trạng hệ thống và lượt (T4.8)
+**`health`** (máy chủ → trang), gửi lúc `welcome` và mỗi khi tình trạng voice đổi:
+```json
+{"type": "health", "ready": true, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
+```
+`status`: `cold` | `loading` | `ready` | `degraded` (chạy được, có hạn chế) | `error`. Lấy từ `server/voice/health.py`.
+
+**`turn_info`** (máy chủ → trang, **brain gửi**), cập nhật từng phần cho một lượt; trường nào không gửi thì giữ nguyên:
+```json
+{"type": "turn_info", "turn": 13, "think_hard": true}
+{"type": "turn_info", "turn": 13, "draft": "drafting"}
+{"type": "turn_info", "turn": 13, "answered_by": "hedge"}
+```
+| Trường | Trang hiện (ui-copy mục 3) |
+|---|---|
+| `think_hard: true` (lượt chọn Sonnet, L-11) | "Đang nghĩ kỹ…" thay cho "Đang chuẩn bị câu trả lời…" |
+| `answered_by: "hedge"` khi `think_hard` | "Lượt này dùng model nhanh dự phòng." |
+| `draft: "drafting"` (có bản soạn nền, chưa chốt lượt) | "Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp." |
+| `draft: "limit"` (chạm giới hạn L-22) | "Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi." |
+| `draft: "none"` | Bỏ dòng trạng thái soạn nền |
+
+**HTTP** (cùng máy chủ, chỉ 127.0.0.1):
+- `GET /ready`: trả 200 khi voice đã nạp và làm nóng xong (kể cả `degraded`), 503 khi chưa. Thân là `{ready, status, problems}`. `bin/live-assistant` chờ ở đây trước khi mở Firefox.
+- `GET /health`: trả 200, thân là toàn bộ `health()` của voice (GPU, model, thời gian làm nóng).
+- Mọi phản hồi HTTP đều có `Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws://127.0.0.1:{port}; …; frame-ancestors 'none'`. Trang không tải gì từ bên ngoài.
 
 ## 5. Kết nối lại
 **Trang:**
@@ -474,9 +527,9 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 ### 11.2 Brain (`BrainLike`, la-brain viết adapter)
 `brain_factory(ctx, voice) -> BrainLike` với `welcome_info()`, `resume_messages()`, `on_voice_event(ev)`, `on_client(msg)`, `on_disconnect()`, `close()`.
 
-`on_client(msg)` nhận: `text_in`, `profile_set`, `interrupt`, `session_stop`, `session_start`, và **`{"type": "controls", "vision": "on"|"paused"|"off", "listen": "on"|"paused", "by": …}` mỗi khi nhìn hoặc nghe đổi** (kể cả lúc kết nối lại hay `session_start` làm đổi trạng thái), để brain huỷ bản soạn/attempt đang mang ảnh khi `vision` khác `on`. Không có message `vision_paused` riêng.
+`on_client(msg)` nhận: `text_in`, `profile_set`, `interrupt`, `session_stop`, `session_start`, `tts_state` (đã quy về giờ máy chủ, giống bản chuyển cho voice; L-25), và **`{"type": "controls", "vision": "on"|"paused"|"off", "listen": "on"|"paused", "by": …}` mỗi khi nhìn hoặc nghe đổi** (kể cả lúc kết nối lại hay `session_start` làm đổi trạng thái), để brain huỷ bản soạn/attempt đang mang ảnh khi `vision` khác `on`. Không có message `vision_paused` riêng.
 
-**Khung cache (L-13, L-17).** Khung trong `ctx` còn dùng được khi đủ ba điều: `latest_frame()` khác `None`, `controls.vision == "on"`, và `epoch` của khung bằng epoch lúc brain lấy. Tầng /ws xoá khung và tăng epoch mỗi khi tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối. Trang chỉ gửi khung khi màn hình đổi, nên một khung cũ mà vẫn hợp lệ nghĩa là màn hình chưa đổi. `last_confirmed_mono` được làm mới khi có `frame_unchanged` hợp lệ lúc `speech_start`. Có áp TTL hay không là việc brain quyết định.
+**Khung cache (L-13, L-17).** Khung trong `ctx` còn dùng được khi đủ ba điều: `latest_frame()` khác `None`, `controls.vision == "on"`, và `epoch` của khung bằng epoch lúc brain lấy. Tầng /ws xoá khung và tăng epoch mỗi khi tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối. Trang chỉ gửi khung khi màn hình đổi, nên một khung cũ mà vẫn hợp lệ nghĩa là màn hình chưa đổi. `last_confirmed_mono` được làm mới khi có `frame_unchanged` hợp lệ. Theo **L-26**, brain chỉ kèm khung khi `time.monotonic() − last_confirmed_mono ≤ 2,0 s`. Muốn có xác nhận mới thì gọi `await ctx.request_frame("draft"|"final", timeout=2.0)`; kết quả là khung (mới hoặc vừa xác nhận) hoặc `None`.
 
 `ctx` (`AppSession`) cho brain:
 | Hàm | Trả về |

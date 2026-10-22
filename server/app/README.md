@@ -3,6 +3,15 @@
 Máy chủ FastAPI chỉ nghe ở `127.0.0.1`. Nó phục vụ trang `web/` và endpoint `/ws` theo `docs/contracts/websocket.md`.
 Giao diện với voice và brain nằm ở mục 11 của file đó.
 
+## Chạy cho chủ dự án (T4.8)
+```bash
+bin/live-assistant            # khởi động máy chủ, chờ GET /ready, kiểm CSP, mở Firefox thường tới http://127.0.0.1:8770/
+bin/live-assistant --fake     # thử không tốn tiền, không cần GPU
+```
+- Máy chủ chạy tới khi bấm Ctrl+C trong terminal đó. Log ghi ở `data/logs/server-YYYY-MM-DD.log` (đã gitignore, không có key).
+- Đã có máy chủ sẵn sàng ở cổng đó thì script chỉ mở trình duyệt. Cổng bị chương trình khác chiếm thì script dừng.
+- `/ready` trả 200 khi voice đã nạp và làm nóng (kể cả `degraded`). Mỗi phản hồi HTTP có CSP `default-src 'none'; script-src 'self'; connect-src 'self' ws://127.0.0.1:{port}…`: trang không tải gì từ bên ngoài.
+
 ## Chạy (L-24)
 ```bash
 cd ~/work/live-assistant          # hoặc worktree la-frontend
@@ -19,9 +28,9 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 
 ## Test
 ```bash
-.venv/bin/python -m pytest server/app/tests -q     # 45 test, ~20 s: server uvicorn thật + client websockets
+.venv/bin/python -m pytest server/app/tests -q     # 48 test, ~20 s: server uvicorn thật + client websockets
 node --test web/tests/*.test.mjs                   # 19 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
-node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 28 kiểm tra, ~40 s
+node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 36 kiểm tra (gồm câu chữ ui-copy), ~45 s
 node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws), 10 kiểm tra
 ```
 `server/app/tests/test_voice_that.py` chạy **voice thật qua `server/voice/bridge.py`**: VAD Silero thật trên fixture giọng TTS, STT theo kịch bản, TTS giả, không cần GPU. Test tự bỏ qua nếu thiếu `faster-whisper` hoặc `ffmpeg`. Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.
