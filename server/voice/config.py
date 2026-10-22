@@ -68,8 +68,9 @@ class VoiceConfig:
     speculative_stt: bool = False  # phát user.utterance_partial; chờ duyệt R2
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
+    # L-12: gpt-4o-mini-tts → Gemini TTS → (Piper cục bộ, sẽ thêm). Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
-        fallback=TtsConfig(model='tts-1', voice='alloy', instructions='')))
+        fallback=TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', instructions='')))
 
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:
