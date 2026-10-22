@@ -65,3 +65,4 @@
 2026-10-23T01:00:55+07:00 la-lead: hàng chờ frontend sau soak = fca3c49 (gồm 1e15342, 0a5e583).
 2026-10-23T01:06:28+07:00 la-lead cron: soak 3 mốc 20p PASS, restart ~01:13. la-po/la-voice/la-frontend nghỉ (việc còn lại cần GPU/API/sau soak). la-brain T4.46. Sau soak: gộp hàng chờ, đổi key (T4.47), dựng nhánh ứng viên G2 (main + 23e4712 + 0a4d2ac + 09369bb). HOLD API.
 2026-10-23T01:07:26+07:00 la-lead: hàng chờ sau soak thêm brain 88a9d0f (cherry-pick). Giao T4.48 frontend.
+2026-10-23T01:10:31+07:00 la-lead: hàng chờ frontend sau soak = a52be6f (gồm fca3c49, T4.48).
