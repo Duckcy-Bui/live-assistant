@@ -54,3 +54,4 @@
 - 2026-10-22 21:07 xong seg_status/unplayed_segs (170f789), đã nhờ la-brain chép sang assistant_done. Chờ GO GPU
 - 2026-10-22 21:08 GO GPU: tự test L-29 từ cây chính (main b64b78b), 8 lượt
 - 2026-10-22 21:12 tự test L-29 xong (2722e90): Enter p50/p90 4.556/5.802 ms (baseline 6.436/11.047), chờ 5 s 1.374/4.889 (baseline 3.143/6.267); 0 câu mất; openai thắng 14/17 câu, gemini 2, piper 1; 334,2đ (unknown 172,1đ). Đã tắt server, 8770 trống, GPU 0
+- 2026-10-22 21:15 bắt đầu T4.17: đối soát tiền với shop (GET chỉ-đọc), công cụ chụp usage trước/sau, ước lượng request huỷ có bị tính tiền không
