@@ -459,13 +459,17 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 
 **Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(**config)`, tầng /ws gửi nguyên các khoá:
 ```json
-{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
+{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null, "retry_at_ms": null,
  "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
  "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 ```
 - "Ổn định" nghĩa là `stable_samples` lần lấy mẫu liền nhau đều đổi < `stable_delta_bp` so với mẫu trước, **và** `stable_ms ≥ stable_ms_min`. Trang dùng `stable_delta_bp` cả cho nhánh `observe_invalidate changed`.
 - `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
-- `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
+- `paused_reason`: brain đặt; trang chỉ hiển thị.
+  - `null`: không bị chặn, hoặc chưa biết.
+  - `"budget"`: hết quỹ tiền quan sát trong 60 phút trượt.
+  - `"rate_limit"`: chạm trần số lần trong 60 phút trượt (12 lần xem / 6 lần nói / 24 lần xin khung).
+- `retry_at_ms`: số hoặc `null`. Mốc **giờ máy chủ** (ms Unix) mà một suất được mở lại, tính từ lúc các lượt cũ hết hạn trong cửa sổ trượt, không hẹn cứng 60 phút. Không biết thì `null`. Trang quy về giờ trang bằng offset ping (mục 4.2) trước khi hiển thị.
 
 **Chữ trạng thái** (observe-mode.md mục 6; chỉ hiện chữ, không đọc thành tiếng, không thay đèn nhìn/nghe):
 | Điều kiện ở trang | Chữ |
@@ -474,6 +478,10 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 | `enabled` và đủ điều kiện | "Đã bật tự quan sát cho cửa sổ đang chia sẻ." |
 | `enabled` mà đang tạm dừng nghe | "Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe." |
 | `paused_reason = "budget"` | "Đã hết ngân sách tự quan sát trong giờ này." |
+| `paused_reason = "rate_limit"` | "Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động." (có `retry_at_ms` thì thêm giờ mở lại) |
+| `paused_reason` lạ | "Tự quan sát đang tạm ngừng." |
+
+Thứ tự ưu tiên đầy đủ và các câu khác (đang cập nhật, chưa chia sẻ, tạm dừng nhìn, trang ẩn, đang trò chuyện): ui-copy mục 8.
 
 **Mốc chuẩn (baseline) do trang giữ.** Mốc là ảnh xám thu nhỏ (80 px, như mục 3.3) ở trạng thái **ổn định**, không phải khung gửi gần nhất của hội thoại. Lập mốc mới **không** gửi gì và **không** gọi model.
 

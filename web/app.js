@@ -5,6 +5,7 @@ import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
 import { taoGhiNho } from './memory.js';
+import { chuQuanSat } from './observe-copy.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -259,7 +260,7 @@ document.addEventListener('visibilitychange', () => nhatKy(`Tab chuyển sang ${
 // ---------- Tự quan sát (T5.6, websocket.md 4.14) ----------
 // Trang đo và báo; máy chủ quyết định có xin khung. Mặc định tắt; chỉ chạy khi brain trả observe_config enabled.
 const qs = {
-  available: false, enabled: false, paused_reason: null,
+  available: false, enabled: false, paused_reason: null, retry_at_ms: null, dangCapNhat: false,
   cfg: { change_bp_min: 800, small_total_bp_min: 100, tile_bp_min: 2500, grid: 4, stable_ms_min: 2000,
     stable_delta_bp: 100, stable_samples: 2, candidate_min_gap_ms: 2000 },
   soMauOnDinh: 0,                        // số lần lấy mẫu liền nhau đổi < stable_delta_bp
@@ -355,6 +356,8 @@ function qsCauHinh(c) {
   const bat = !!c.enabled && !!c.available;
   qs.available = !!c.available;
   qs.paused_reason = c.paused_reason ?? null;
+  qs.retry_at_ms = typeof c.retry_at_ms === 'number' ? c.retry_at_ms : null;
+  qs.dangCapNhat = false;
   for (const k of Object.keys(qs.cfg)) if (typeof c[k] === 'number') qs.cfg[k] = c[k];
   if (bat && !qs.enabled) qsLapMoc();
   if (!bat) { qs.boMo = null; qs.anhUngVien = null; }
@@ -367,15 +370,19 @@ function veQuanSat() {
   nut.hidden = !qs.available;
   nut.textContent = qs.enabled ? 'Tự quan sát: Bật' : 'Tự quan sát: Tắt';
   nut.classList.toggle('dang-bat', qs.enabled);
-  const chu = !qs.available ? '' : !qs.enabled ? 'Tự quan sát đang tắt.'
-    : qs.paused_reason === 'budget' ? 'Đã hết ngân sách tự quan sát trong giờ này.'
-    : mc.tamNghe ? 'Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe.'
-    : 'Đã bật tự quan sát cho cửa sổ đang chia sẻ.';
-  $('quan-sat-chu').textContent = chu;
+  const { chu, goiY } = chuQuanSat({
+    available: qs.available, enabled: qs.enabled, dangCapNhat: qs.dangCapNhat, paused_reason: qs.paused_reason,
+    retry_at_trang: qs.retry_at_ms === null ? null : ketNoi.sangGioTrang(qs.retry_at_ms),   // giờ máy chủ → giờ trang
+    phienChay: phien === 'active', coNguon: !!mh.stream, tamNhin: mh.tamNhin, tamNghe: mc.tamNghe,
+    hien: document.visibilityState === 'visible',
+    dangTroChuyen: cho.turn !== null || ['user_speaking', 'thinking', 'speaking'].includes(trangThaiXuLy),
+  });
+  $('quan-sat-chu').textContent = [chu, goiY].filter(Boolean).join(' ');
   $('quan-sat-chu').hidden = !chu;
 }
 
 document.addEventListener('visibilitychange', () => {
+  veQuanSat();
   if (document.visibilityState === 'hidden' && qs.enabled && (qs.boMo !== null || qs.yeuCauCho > 0)) qsHuy('hidden');
 });
 
@@ -602,6 +609,7 @@ function veXuLy() {
   }
   $('den-xu-ly').textContent = chu;
   if (cho.turn !== null) $('dem-nguoc-chu').textContent = chu;
+  if (qs.available) veQuanSat();
   // Bản soạn nền (L-17/L-22): chỉ hiện trạng thái, không hiện nội dung đang đệm.
   const draft = cho.turn !== null ? thongTinLuot.get(cho.turn)?.draft : null;
   const soan = draft === 'drafting' ? 'Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp.'
@@ -971,7 +979,9 @@ $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
 $('ho-so').onchange = (e) => ketNoi.guiJson({ type: 'profile_set', id: e.target.value });
 $('btn-quan-sat').onclick = () => {
-  // Chỉ đổi khi brain trả observe_config (4.14); trang không tự bật.
+  // Chỉ đổi khi brain trả observe_config (4.14); trang không tự bật. Trong lúc chờ: "Đang cập nhật tự quan sát…"
+  qs.dangCapNhat = true;
+  veQuanSat();
   ketNoi.guiJson({ type: 'observe_set', enabled: !qs.enabled, by: 'page' });
 };
 $('tai-nghe').onchange = (e) => {

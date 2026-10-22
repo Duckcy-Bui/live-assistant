@@ -97,3 +97,4 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 .gn-xem { background: var(--nen); border-radius: 4px; padding: 8px; margin: 8px 0; overflow-wrap: anywhere; }
 .gn-xem p { margin: 2px 0; }
 .gn-xac-nhan { border: 1px solid #c0392b; border-radius: 6px; padding: 6px 8px; }
+.nhan-phu { font-size: 0.8rem; font-weight: normal; border: 1px solid var(--vien); border-radius: 4px; padding: 1px 6px; color: var(--phu); }

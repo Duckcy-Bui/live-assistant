@@ -1,17 +1,23 @@
 // Giao diện ghi nhớ qua các buổi (T5.12; websocket.md 4.15 v2, brain.md mục 9). Kho do brain giữ.
 // Một cổng: memory_request {request_id, op, profile_id, ...} → memory_result {request_id, op, ok, ...}; memory_state đẩy xuống.
 // Nội dung ghi chú là dữ liệu không đáng tin: chỉ hiển thị bằng textContent, không bao giờ dùng HTML.
-const NGUON = { user_reported: 'Bạn cho biết', assistant_said: 'Trợ lý đã nói', user_confirmed: 'Bạn xác nhận' };
+const NGUON = { user_reported: 'Bạn cho biết', assistant_said: 'Trợ lý đã nói', user_confirmed: 'Bạn đã xác nhận' };
 const TONG_TOI_DA = 1500;
+// ui-copy mục 9.2: câu dự phòng theo mã; brain có `message` an toàn thì hiện message (văn bản thuần).
 const LOI = {
   disabled: 'Ghi nhớ đang tắt cho hồ sơ này.',
-  conflict: 'Ghi chú đã đổi (bật/tắt, xoá hoặc sửa ở nơi khác). Mở lại rồi làm lại.',
-  expired: 'Ghi chú này đã hết hạn.',
+  invalid: 'Thông tin ghi chú chưa hợp lệ. Kiểm tra nội dung rồi thử lại.',
+  too_long: 'Ghi chú quá dài. Rút gọn trước khi lưu: tiêu đề 80 ký tự, bước tiếp theo 160, toàn nội dung 1.500.',
+  conflict: 'Ghi chú hoặc lựa chọn ghi nhớ đã thay đổi. Tải lại và kiểm tra trước khi lưu hoặc xóa.',
+  not_found: 'Không còn tìm thấy ghi chú hoặc bản nháp này. Tải lại danh sách để kiểm tra.',
+  budget: 'Chưa tạo được tóm tắt vì ngân sách còn lại không đủ.',
+  stopped: 'Phiên đã dừng. Bấm Bắt đầu trước khi tạo tóm tắt.',
+  io: 'Chưa hoàn tất thao tác với ghi chú trong máy. Thử lại sau.',
+  busy: 'Đang xử lý yêu cầu trước. Vui lòng chờ.',
+  expired: 'Ghi chú đã hết hạn 30 ngày và không còn được dùng.',
   unsafe_content: 'Có nội dung không được phép lưu (vd mật khẩu, key). Sửa rồi lưu lại.',
-  too_long: 'Ghi chú dài quá giới hạn. Rút gọn rồi lưu lại.',
-  stopped: 'Phiên đã dừng; không tạo tóm tắt mới.',
-  not_found: 'Không còn ghi chú này.',
 };
+const LOI_KHAC = 'Chưa thực hiện được yêu cầu ghi nhớ. Kiểm tra kết nối rồi thử lại.';
 
 const $ = (id) => document.getElementById(id);
 const reqId = () => (crypto.randomUUID ? crypto.randomUUID() : `r-${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -23,8 +29,14 @@ export function demKyTu(c) {
     + [...(c.pending ?? []), ...(c.uncertain ?? [])].reduce((s, x) => s + x.length, 0);
 }
 
+const gio = (ms) => (typeof ms === 'number' ? new Date(ms).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : null);
+
 export function nhanPhamVi(scope) {
   if (!scope) return '';
+  if (scope.kind === 'tail_only') {
+    const tu = gio(scope.start_ms), den = gio(scope.end_ms);
+    return `Bản nháp chỉ dựa trên phần cuối buổi, có thể thiếu việc trước đó.${tu && den ? ` (${tu}–${den})` : ''}`;
+  }
   const chinh = { tail_only: 'Chỉ đoạn cuối còn trong RAM', manual: 'Ghi tay', available_session: 'Phần buổi còn dữ liệu' }[scope.kind]
     ?? scope.kind;
   const them = [];
@@ -60,7 +72,7 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     const pid = hoSoDangXem();
     const p = st.profiles[pid] ?? { enabled: false, epoch: 0, count: 0 };
     $('gn-ho-so').value = pid;
-    $('gn-bat').textContent = p.enabled ? 'Ghi nhớ cho hồ sơ này: Bật' : 'Ghi nhớ cho hồ sơ này: Tắt';
+    $('gn-bat').textContent = `Ghi nhớ cho hồ sơ ${tenHoSo(pid)}: ${p.enabled ? 'Bật' : 'Tắt'}`;
     $('gn-bat').classList.toggle('dang-bat', p.enabled);
     $('gn-trang-thai').textContent = p.enabled ? `Đang lưu được ghi chú cho hồ sơ ${tenHoSo(pid)}.` : 'Ghi nhớ đang tắt cho hồ sơ này.';
     $('gn-xoa-het').disabled = !p.count;
@@ -84,26 +96,37 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
       tieuDe.textContent = n.title || '(không tiêu đề)';
       const phu = document.createElement('span');
       phu.className = 'ghi-chu';
-      phu.textContent = ` · ${ngayGiay(n.updated_at)} · ${nhanPhamVi(n.scope)} · hết hạn ${ngayGiay(n.expires_at)}`;
+      phu.textContent = ` — Đã lưu: ${ngayGiay(n.updated_at)} — Hết hạn: ${ngayGiay(n.expires_at)}`;
       const nut = (chu, fn) => Object.assign(document.createElement('button'), { type: 'button', textContent: chu, onclick: fn });
       const pid = hoSoDangXem();
       li.append(tieuDe, phu, ' ',
-        nut('Xem', () => guiYc('get', { profile_id: pid, summary_id: n.id }, 'xem')),
-        nut('Sửa', () => guiYc('get', { profile_id: pid, summary_id: n.id }, 'sua')),
-        nut('Xóa bản này', () => guiYc('delete_preview', { profile_id: pid, summary_id: n.id }, 'xoa_mot')));
+        nut('Xem / sửa', () => guiYc('get', { profile_id: pid, summary_id: n.id }, 'sua')),
+        nut('Xóa ghi chú', () => guiYc('delete_preview', { profile_id: pid, summary_id: n.id }, 'xoa_mot')));
       li.dataset.id = n.id;
       ul.append(li);
     }
   }
 
-  const taiDanhSach = () => { if (st.available) guiYc('list', { profile_id: hoSoDangXem() }); };
+  const taiDanhSach = () => {
+    if (!st.available) return;
+    $('gn-ds').textContent = 'Đang tải ghi chú…';
+    guiYc('list', { profile_id: hoSoDangXem() });
+  };
 
   // ---- form nháp ----
-  function moForm(nhap, nhanForm) {
-    st.nhap = nhap;
+  // loai: 'tom_tat' | 'tay' | 'sua' (ui-copy mục 9.1)
+  function moForm(nhap, loai) {
+    st.nhap = { ...nhap, loai, doi: false };
     const c = nhap.content ?? {};
     $('gn-form').hidden = false;
-    $('gn-form-nhan').textContent = nhanForm;
+    $('gn-hoi-bo').hidden = true;
+    $('gn-form-nhan').textContent = { tom_tat: 'Nháp tóm tắt', tay: 'Ghi chú mới', sua: 'Bản đã lưu' }[loai];
+    $('gn-form-nhan-phu').textContent = loai === 'sua' ? '' : 'Chưa lưu';
+    $('gn-form-nhan-phu').hidden = loai === 'sua';
+    $('gn-form-goi-y').textContent = loai === 'tom_tat' ? 'Kiểm tra và sửa trước khi lưu cho buổi sau.'
+      : loai === 'tay' ? 'Bạn có thể viết ghi chú trong máy, không cần gọi model.' : '';
+    $('gn-bo').textContent = loai === 'sua' ? 'Bỏ thay đổi' : 'Bỏ bản nháp';
+    $('gn-luu').title = `Lưu ghi chú này cho hồ sơ ${tenHoSo(nhap.profile_id)}.`;
     $('gn-title').value = c.title ?? '';
     $('gn-goal').value = c.goal ?? '';
     for (let i = 0; i < 3; i++) {
@@ -135,13 +158,22 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     };
   }
 
+  function daSua() {
+    if (st.nhap?.loai === 'sua' && !st.nhap.doi) {
+      st.nhap.doi = true;
+      $('gn-form-nhan-phu').textContent = 'Chưa lưu thay đổi';
+      $('gn-form-nhan-phu').hidden = false;
+    }
+    capNhatDem();
+  }
+
   function capNhatDem() {
     const n = demKyTu(docForm());
     $('gn-dem').textContent = `${n}/${TONG_TOI_DA} ký tự`;
     $('gn-dem').classList.toggle('qua', n > TONG_TOI_DA);
     const p = st.nhap ? st.profiles[st.nhap.profile_id] : null;
     $('gn-luu').disabled = !st.nhap || n > TONG_TOI_DA || !p?.enabled;
-    $('gn-luu-ly-do').textContent = st.nhap && !p?.enabled ? 'Ghi nhớ đang tắt cho hồ sơ này.' : '';
+    $('gn-luu-ly-do').textContent = st.nhap && !p?.enabled ? `Bật ghi nhớ cho hồ sơ ${tenHoSo(st.nhap.profile_id)} để lưu bản nháp.` : '';
   }
 
   // Bấm "Lưu cho buổi sau" là thao tác xác nhận của người dùng → confirmed: true.
@@ -149,14 +181,18 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     const d = st.nhap;
     if (!d) return;
     $('gn-luu').disabled = true;
+    thongBao('Đang lưu…');
     if (d.manual) { guiYc('draft_new', { profile_id: d.profile_id, content: docForm() }, 'tay_roi_luu'); return; }
     guiYc('save', { profile_id: d.profile_id, draft_id: d.draft_id, content: docForm(), expected_epoch: d.expected_epoch,
       expected_revision: d.expected_revision, confirmed: true });
   }
 
-  function bo() {
+  // "Bỏ bản nháp" / "Bỏ thay đổi": hỏi trước; bỏ nháp không xóa ghi chú đã lưu.
+  function bo() { $('gn-hoi-bo').hidden = false; }
+  function boThat() {
     if (st.nhap && !st.nhap.manual) guiYc('discard', { profile_id: st.nhap.profile_id, draft_id: st.nhap.draft_id });
     dongForm();
+    thongBao('Đã bỏ phần chưa lưu.');
   }
 
   function hienChu(dongs) {
@@ -172,21 +208,17 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     }
   }
 
-  function xemNote(n) {
-    const c = n.content ?? {};
-    hienChu([['Việc chính', c.title], ['Mục tiêu', c.goal],
-      ['Đã làm được', (c.done ?? []).map((d) => `${d.text} (${NGUON[d.source] ?? d.source})`)],
-      ['Đang dở', c.pending], ['Bước tiếp theo', c.next_step], ['Chưa chắc', c.uncertain],
-      ['Phạm vi', nhanPhamVi(n.scope)], ['Lưu lúc', ngayGiay(n.updated_at)], ['Hết hạn', ngayGiay(n.expires_at)]]);
-  }
+
 
   // ---- xoá: xem trước (brain trả token, số bản, tiêu đề) rồi người dùng xác nhận ----
   function hoiXoa(r, motBan) {
     st.xoa = { profile_id: r.profile_id, confirm_token: r.confirm_token, count: r.count, motBan };
     const ten = tenHoSo(r.profile_id);
+    // Số bản và tiêu đề lấy đúng từ delete_preview của máy chủ, không từ số hàng đang hiện.
     $('gn-xac-nhan-chu').textContent = motBan
-      ? `Xóa ghi chú “${r.titles?.[0] ?? ''}” của hồ sơ ${ten}? Không hoàn tác được.`
-      : `Xóa ${r.count} ghi chú của hồ sơ ${ten}? Không hoàn tác được.`;
+      ? `Xóa ghi chú ‘${r.titles?.[0] ?? ''}’ của hồ sơ ${ten}?`
+      : `Xóa ${r.count} ghi chú của hồ sơ ${ten}? Các hồ sơ khác được giữ nguyên.`;
+    $('gn-xac-nhan-co').textContent = motBan ? 'Xóa ghi chú' : `Xóa ${r.count} ghi chú`;
     $('gn-xac-nhan').hidden = false;
   }
 
@@ -194,7 +226,10 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     const x = st.xoa;
     $('gn-xac-nhan').hidden = true;
     st.xoa = null;
-    if (x) guiYc('delete', { profile_id: x.profile_id, confirm_token: x.confirm_token, confirmed: true }, x.motBan ? 'xoa_mot' : 'xoa_het');
+    if (x) {
+      thongBao('Đang xóa…');
+      guiYc('delete', { profile_id: x.profile_id, confirm_token: x.confirm_token, confirmed: true }, x.motBan ? 'xoa_mot' : 'xoa_het');
+    }
   }
 
   // ---- nhận ----
@@ -210,11 +245,10 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     if (m.request_id && !(m.op === 'summarize' && m.pending)) st.cho.delete(m.request_id);
     const ten = tenHoSo(m.profile_id ?? hoSoDangXem());
     if (!m.ok) {
-      const chu = m.op === 'save' && !['disabled', 'conflict', 'unsafe_content', 'too_long'].includes(m.code)
-        ? 'Chưa lưu được ghi chú buổi này.'
-        : m.op === 'delete' && m.code !== 'conflict' ? 'Chưa xóa xong.'
-        : LOI[m.code] ?? m.message ?? 'Chưa làm được.';
-      thongBao(chu);
+      const lyDo = (typeof m.message === 'string' && m.message) || LOI[m.code] || LOI_KHAC;
+      thongBao(m.op === 'save' ? `Chưa lưu được ghi chú buổi này. ${lyDo}`
+        : m.op === 'delete' ? `Chưa xóa xong. ${lyDo}` : lyDo);
+      if (m.op === 'list' && m.profile_id === hoSoDangXem()) $('gn-ds').textContent = '';   // lỗi tải ≠ danh sách rỗng
       if (st.nhap) capNhatDem();
       return;
     }
@@ -223,24 +257,21 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
         if (m.profile_id === hoSoDangXem()) { st.notes = m.notes ?? []; veDanhSach(); }
         break;
       case 'get':
-        if (yc?.viec === 'sua') moForm({ ...m.draft }, 'Sửa ghi chú');
-        else {
-          xemNote(m.note);
-          if (m.draft?.draft_id) guiYc('discard', { profile_id: m.profile_id, draft_id: m.draft.draft_id });   // chỉ xem: bỏ nháp RAM
-        }
+        moForm({ ...m.draft }, 'sua');            // "Xem / sửa": nháp RAM, không ghi đè bản đã lưu tới khi bấm Lưu
         break;
       case 'set_enabled':
-        break;   // memory_state cập nhật giao diện
+        thongBao(m.state?.enabled ? `Đã bật ghi nhớ cho hồ sơ ${ten}.` : 'Ghi nhớ đang tắt cho hồ sơ này.');
+        break;
       case 'summarize':
         if (m.pending) { thongBao('Đang tạo bản nháp tóm tắt…'); break; }
-        moForm({ ...m.draft }, 'Bản nháp — Chưa lưu');
+        moForm({ ...m.draft }, 'tom_tat');
         thongBao(m.draft?.can_save ? '' : 'Ghi nhớ đang tắt cho hồ sơ này.');
         nhatKy?.('Có bản nháp tóm tắt buổi (chưa lưu).');
         break;
       case 'draft_new':
         if (yc?.viec === 'tay_roi_luu') {   // ghi tay: có draft rồi lưu luôn (người dùng đã bấm Lưu)
           const d = m.draft;
-          st.nhap = { ...d };
+          st.nhap = { ...d, loai: 'tay' };
           guiYc('save', { profile_id: d.profile_id, draft_id: d.draft_id, content: d.content, expected_epoch: d.expected_epoch,
             expected_revision: d.expected_revision, confirmed: true });
         }
@@ -279,16 +310,18 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     const p = st.profiles[pid] ?? { enabled: false, epoch: 0 };
     guiYc('set_enabled', { profile_id: pid, enabled: !p.enabled, expected_epoch: p.epoch });
   };
-  $('gn-tom-tat').onclick = () => guiYc('summarize', { profile_id: hoSoHienTai(), speak: false });
+  $('gn-tom-tat').onclick = () => { thongBao('Đang tạo bản nháp tóm tắt…'); guiYc('summarize', { profile_id: hoSoHienTai(), speak: false }); };
   $('gn-viet-tay').onclick = () => moForm({ manual: true, profile_id: hoSoDangXem(), content: {},
-    scope: { kind: 'manual' } }, 'Ghi chú viết tay — Chưa lưu');
+    scope: { kind: 'manual' } }, 'tay');
   $('gn-nhac').onclick = () => guiYc('recall', { profile_id: hoSoDangXem(), speak: false });
   $('gn-luu').onclick = luu;
   $('gn-bo').onclick = bo;
+  $('gn-bo-co').onclick = boThat;
+  $('gn-bo-khong').onclick = () => { $('gn-hoi-bo').hidden = true; };
   $('gn-xoa-het').onclick = () => guiYc('delete_preview', { profile_id: hoSoDangXem(), summary_id: null }, 'xoa_het');
   $('gn-xac-nhan-co').onclick = xacNhanXoa;
   $('gn-xac-nhan-khong').onclick = () => { st.xoa = null; $('gn-xac-nhan').hidden = true; };
-  $('gn-form').addEventListener('input', capNhatDem);
+  $('gn-form').addEventListener('input', daSua);
   $('gn-form').addEventListener('submit', (e) => e.preventDefault());   // không dùng handler inline (CSP)
   $('ghi-nho').addEventListener('toggle', () => { if ($('ghi-nho').open) taiDanhSach(); });
 
