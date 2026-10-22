@@ -63,7 +63,7 @@ def reserve_request(rate, prompt, system, image, history, max_tokens, exchange=3
 class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
-              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged'}
+              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id'}
     def __init__(self, path, *, group, pricing_version):
         self.path, self.group, self.version = Path(path), group, pricing_version
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +79,8 @@ class RuntimeFactory:
     def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None):
         self.config = config
         self.provider_factory = provider_factory
-        self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'])
+        self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'],
+            observe_policy=config.observe_policy if config.session_policy.observe else None)
         self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
         group_name = config.cost.get('claude_group', 'claude_code')
         try:
@@ -101,7 +102,8 @@ class RuntimeFactory:
         engine = BrainEngine(self.provider_factory(), self.ledger, self.rates, self.config.policy,
                              credit_to_vnd=self.config.cost['credit_to_vnd'],
                              reserve_estimator=reserve_request)
-        return BrainSession(ctx, voice, engine, self.catalog, policy=self.config.session_policy, trace=self.trace)
+        return BrainSession(ctx, voice, engine, self.catalog, policy=self.config.session_policy, trace=self.trace,
+                            observe_policy=self.config.observe_policy)
 
     @classmethod
     async def load(cls, path, **kwargs):

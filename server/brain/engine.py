@@ -43,7 +43,7 @@ class BrainEngine:
         self.poisoned = False
         self.pending = set()
 
-    async def generate(self, prompt, *, on_text, system="", image=None, history=(), heavy=False, budget=None):
+    async def generate(self, prompt, *, on_text, system="", image=None, history=(), heavy=False, budget=None, policy=None):
         if self.busy or self.poisoned:
             raise ProviderError("engine_not_ready")
         self.busy = True
@@ -52,7 +52,7 @@ class BrainEngine:
         queue = asyncio.Queue(maxsize=64)
         tasks = {}
         winner = None
-        policy = self.policy
+        policy = policy or self.policy
         primary_model = policy.heavy_model if heavy else policy.light_model
         hedge_model = policy.heavy_hedge_model if heavy else policy.light_hedge_model
         hedge_delay = policy.heavy_hedge_after_s if heavy else policy.light_hedge_after_s

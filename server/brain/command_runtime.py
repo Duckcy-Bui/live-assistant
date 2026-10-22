@@ -7,6 +7,8 @@ class CommandRuntime:
     async def _change_profile(self, profile_id, *, by):
         profile = self.catalog.get(profile_id)
         changed = profile.id != self.profile.id
+        if changed:
+            await self.observer.reset('profile', disable=True)
         epoch = self.voice.set_stt_prompt(profile.initial_prompt)
         self.profile = profile
         self.epochs[epoch] = profile
