@@ -324,25 +324,30 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 ```json
 {"type": "cost", "currency": "VND", "credit_to_vnd": 3250,
  "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100.0, "hour_window_s": 3600,
+ "unknown_vnd": 8, "includes_reservations": true, "includes_hedge": true, "includes_cancelled_drafts": true,
  "last": {"turn": 13, "llm_model": "claude-haiku-4-5", "models": ["claude-haiku-4-5", "claude-haiku-4-5"],
           "input_tokens": 2150, "output_tokens": 96, "llm_vnd": 38.2, "tts_vnd": 4.1,
           "tts_by_engine": {"openai": {"vnd": 4.1, "credit_usd": 0.0013, "estimated": true, "unknown": false, "requests": 2},
                             "piper": {"vnd": 0, "credit_usd": 0, "estimated": false, "unknown": false, "requests": 1}},
           "discarded_vnd": 3.0, "total_vnd": 42.3, "credit_usd": 0.0130, "estimated": true, "unknown": false, "completed": true,
           "llm_attempts": [{"request_id": "…", "model": "…", "source": "primary", "revision": 2, "input_tokens": 1100,
-                            "output_tokens": 48, "vnd": 19.1, "cost_status": "estimated", "discarded": false}]},
+                            "output_tokens": 48, "vnd": 19.1, "cost_status": "estimated", "discarded": false,
+                            "usage_basis": null}]},
  "rows": null}
 ```
-- **`last`:** dòng tiền của **một** lượt. Trang **cập nhật đè theo `turn`** (upsert): tin sau của cùng lượt thay dòng cũ, không cộng lặp. `last` có thể là lượt cũ (TTS đến muộn). `last: null` thì không có dòng nào đổi.
-- **`llm_model`:** model thắng, hoặc `null`. **`models`:** mọi model đã thực sự được gọi, gồm cả hedge.
+- **`last`:** dòng tiền của **một** lượt. Trang **cập nhật đè theo `turn`** (upsert): tin sau của cùng lượt thay dòng cũ, không cộng lặp. `last` có thể là lượt cũ, kể cả **sau `assistant_done`** (TTS đến muộn, hoặc stream LLM đọc nốt ở nền theo L-36/T4.33). `last: null` thì không có dòng nào đổi.
+- **`llm_model`:** model thắng của bản được promote, hoặc `null`. **`models`:** tên model **không trùng** đã thực sự được giữ tiền (mọi revision và hedge); số lần gọi xem `llm_attempts`.
 - **`input_tokens` / `output_tokens`:** `null` khi còn request thiếu usage. Không giả là 0.
-- **`discarded_vnd`:** phần tiền của bản soạn hoặc yêu cầu đã huỷ. Đây là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
-- **`credit_usd`:** credit của shop (`$`). Trang ưu tiên số này; thiếu thì tính `total_vnd / credit_to_vnd`. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
+- **`total_vnd` = `llm_vnd` + `tts_vnd`.** **`discarded_vnd`:** chỉ tiền (LLM + TTS) của **bản soạn không được promote**. Hedge thua trong bản đã promote **không** tính vào đây; tiền đó đã nằm trong `llm_vnd`. `discarded_vnd` là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
+- **`tts_by_engine`:** tiền TTS theo engine. Khoá `unknown` (nếu có) tạm chứa tiền **giữ chỗ** của TTS chưa có sự kiện engine; trang hiện "(chưa xác định)", không coi là 0.
+- **Credit:** trang luôn tính `total_vnd / credit_to_vnd` (và tổng phiên/ngày/giờ cũng vậy), **không** dùng `credit_usd` trong event làm tỷ giá. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
 - **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
-- **`completed`:** `false` khi lượt chưa xong phần tiền (vd TTS còn đang chạy).
-- **`rows`:** chỉ có ở tin `cost` gửi sau `welcome` khi `resumed: true`. Đó là toàn bộ các dòng máy chủ đang giữ (mỗi dòng cùng dạng `last`), để trang dựng lại bảng. Các tin khác đặt `rows: null`.
-- **`hour_rate`:** tiền ledger trong cửa sổ trượt `hour_window_s` (3600 s), gồm cả giữ chỗ và khoản unknown; không ngoại suy. Không đủ dữ liệu thì `null`.
-- `session`, `today`: tổng của máy chủ. Trang **không** tự cộng các dòng ra tổng. `day_cap`: trần tiền ngày (C3).
+- **`completed`:** `true` khi lượt đã `assistant_done` hoặc lệnh điều khiển đã xong. **Không** bảo đảm tiền đã đối soát: TTS hoặc drain LLM đến muộn vẫn upsert lượt đó, có thể kèm `unknown`. `false` khi lượt chưa có kết quả cuối (vd bản soạn bị bỏ trước final: vẫn có tiền, vẫn cộng phiên).
+- **`rows`:** chỉ có ở tin `cost` gửi sau `welcome` khi `resumed: true`. Đó là toàn bộ các dòng máy chủ đang giữ trong RAM (mỗi dòng cùng dạng `last`), để trang dựng lại bảng. Các tin khác đặt `rows: null`.
+- **`hour_rate`:** tiền của **toàn ledger** trong cửa sổ trượt `hour_window_s` (3600 s), không riêng phiên này, gồm cả giữ chỗ và khoản unknown; không ngoại suy. Không đủ dữ liệu thì `null`.
+- **`unknown_vnd`:** phần của `today` còn giữ chỗ/chưa xác định (ngày ledger Asia/Bangkok). `includes_reservations` / `includes_hedge` / `includes_cancelled_drafts`: tổng đã gồm giữ chỗ, hedge và bản soạn bị huỷ. Trang chưa hiện riêng các trường này; CSV/bảng dùng cờ `unknown` của từng dòng.
+- `session`, `today`: tổng của máy chủ. Trang **không** tự cộng các dòng ra tổng. `session` **không** về 0 khi qua nửa đêm; `today` theo ngày. `day_cap`: trần tiền ngày (C3).
+- Nguồn chi tiết (JSON và ngữ nghĩa phía brain): `docs/contracts/brain.md` mục 9 (T5.15).
 - Khi chạm 80% và 100% trần, máy chủ gửi thêm `notice`. Theo L-34, chạm trần **không** dừng phiên.
 
 **Bảng tiền trên trang** (ui-copy mục 10):
@@ -357,7 +362,7 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
   {"turn": 12, "role": "user", "text": "…"},
   {"turn": 12, "role": "assistant", "text": "…", "interrupted": false}]}
 ```
-Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh sách này.
+Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh sách này. Cùng lúc, tin `cost` sau `welcome` mang `rows` (mục 4.8) để trang dựng lại bảng tiền; dòng tiền có thể còn lượt cũ hơn 20 lượt của `history`.
 
 ### 4.10 Thông báo và lỗi
 **`notice`** (máy chủ → trang):

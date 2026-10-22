@@ -15,7 +15,9 @@ test('nhãn trạng thái theo ui-copy mục 10', () => {
 });
 
 test('credit: ưu tiên số máy chủ, thiếu thì đ / credit_to_vnd, không hệ số thì null', () => {
-  assert.equal(creditCuaDong({ ...L, credit_usd: 0.013 }, 3250), 0.013);
+  assert.ok(Math.abs(creditCuaDong({ ...L, credit_usd: 0.999 }, 3250) - 42.3 / 3250) < 1e-12);   // không tin tỷ giá trong event
+  assert.equal(creditCuaDong({ ...L, credit_usd: 0.013 }, null), null);
+  assert.equal(chuTts({ ...L, tts_by_engine: { unknown: { vnd: 8 } } }), 'Chưa rõ giọng: 8đ (chưa xác định)');
   assert.ok(Math.abs(creditCuaDong(L, 3250) - 42.3 / 3250) < 1e-12);
   assert.equal(creditCuaDong(L, null), null);
 });
