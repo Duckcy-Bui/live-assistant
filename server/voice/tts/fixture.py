@@ -12,6 +12,7 @@ from .base import SAMPLE_RATE, TtsError
 
 
 class FixtureTts:
+    cancel_billing = 'free'   # chạy trong máy: huỷ lúc nào cũng 0đ
     name = 'fixture'
     sample_rate = SAMPLE_RATE
 

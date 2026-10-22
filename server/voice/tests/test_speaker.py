@@ -515,3 +515,38 @@ def test_feed_sentence_after_cancel_ignored():
         s.feed_sentence('Không được đọc.')
         return eng
     assert run(go()).calls == []
+
+
+# ---------- T4.22: request openai bị huỷ được settle theo giá đủ ----------
+
+def test_cancelled_openai_loser_settled_full_price_not_unknown():
+    from server.voice.tts.openai import OpenAiTts
+
+    class OpenAiLike(Delayed):
+        cancel_billing = 'full'
+
+        def cost_vnd(self, text, audio_ms, usage=None):
+            return audio_ms / 1000.0          # 1đ mỗi giây audio, cho dễ kiểm
+
+        def full_cost_vnd(self, text):
+            return self.cost_vnd(text, len(text) * 70)
+    a, b = OpenAiLike('openai', None), Delayed('piper', 0.0)
+    h, res, _, _ = run_hedge([a, b], text='Một câu ngắn.')
+    costs = {x['engine']: x for x in h.ev('voice.cost')}
+    assert costs['openai']['cost_status'] == 'estimated' and costs['openai']['billing_assumed'] == 'full_on_cancel'
+    assert costs['openai']['vnd'] == pytest.approx(len('Một câu ngắn.') * 70 / 1000, abs=1e-3)
+    statuses = [x[0] for x in h.budget.log if x[1] == costs['openai']['tts_request_id']]
+    assert 'unknown' not in statuses and 'settle' in statuses
+    assert res.cost_unknown == 0
+    assert OpenAiTts.cancel_billing == 'full'
+
+
+def test_cancelled_local_engine_settles_zero():
+    class PiperLike(Delayed):
+        cancel_billing = 'free'
+    a, b = Delayed('openai', 0.15), PiperLike('piper', None)
+    h, res, _, _ = run_hedge([a, b])          # piper bắn ở 0,10 s rồi thua openai ở 0,15 s
+    rid = [x for x in h.budget.log if x[0] == 'reserve']
+    assert len(rid) == 2
+    piper_id = rid[1][1]
+    assert ('settle', piper_id, 'final') in h.budget.log and ('unknown', piper_id) not in h.budget.log

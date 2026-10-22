@@ -43,6 +43,7 @@ def resample_int16(pcm: bytes, src: int, dst: int = SAMPLE_RATE) -> bytes:
 
 
 class PiperTts:
+    cancel_billing = 'free'   # chạy trong máy: huỷ lúc nào cũng 0đ
     name = 'piper'
     sample_rate = SAMPLE_RATE
 
