@@ -37,7 +37,7 @@ Theo L-34, phiên chạy tới khi bạn bấm **Dừng phiên**; nếu đã b�
 
 Chọn **Code**, **Nghiên cứu NestWidget**, **Viết tài liệu** hoặc **Chung**. Trợ lý chỉ xem và hướng dẫn; bạn tự bấm/gõ. Chỉ chia sẻ nội dung cần hỏi; đóng thông báo hoặc nội dung riêng trước khi chọn nguồn.
 
-Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Gửi ngay bằng **“xong”/“hết” ở cuối câu**, hoặc bấm **Gửi ngay** khi đang đếm ngược. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu đang chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi Enter.
+Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Gửi ngay bằng **“xong”/“hết” ở cuối câu**, hoặc bấm **Gửi ngay** khi đang đếm ngược. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi Enter.
 
 Ví dụ: “Lỗi này nói gì, xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Theo L-36, hiện vẫn dùng **Haiku, không Sonnet**; câu này không cấp quyền mở thêm lần chạy trả tiền.
 

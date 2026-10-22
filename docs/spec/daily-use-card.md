@@ -14,7 +14,7 @@ Firefox tự mở. Chọn hồ sơ, **Chia sẻ cửa sổ** nếu cần nhìn v
 | Việc | Cách dùng |
 |---|---|
 | **Nói** | Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt. Chọn đúng hồ sơ; trợ lý chỉ hướng dẫn, bạn tự bấm/gõ |
-| **Gửi ngay** | Kết câu bằng **“xong”/“hết”**, hoặc khi đếm ngược bấm **Gửi ngay**. Dùng phím: bấm chỗ trống trên trang rồi **Enter/Space**; ở nút, phím sẽ bấm nút đó. Trong ô nhập, Space là dấu cách, Enter gửi câu gõ |
+| **Gửi ngay** | Kết câu bằng **“xong”/“hết”**, hoặc khi đếm ngược bấm **Gửi ngay**. Dùng phím: bấm chỗ trống trên trang rồi **Enter/Space**; chọn nút bằng Tab thì phím bấm nút đó. Trong ô nhập, Space là dấu cách, Enter gửi câu gõ |
 | **Nghĩ kỹ** | Mở đầu câu bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Hiện vẫn dùng **Haiku, không Sonnet**; không tự mở thêm lần chạy trả tiền |
 | **Tạm dừng** | **Tạm dừng nghe/nhìn** ngắt phần tương ứng; bấm **Tiếp tục nghe/nhìn** để bật lại. **Hủy câu trả lời/Esc** dừng lời cũ, giữ phiên |
 | **Dừng phiên** | Bấm **Dừng phiên** để tắt nghe, nhìn và phát. Mở lại: **Chia sẻ cửa sổ** lại nếu cần nhìn, rồi **Bắt đầu trên trang**; phím tắt ngoài trang không mở phiên đã dừng. Muốn tắt app, dừng phiên rồi **Ctrl+C ở terminal đã chạy máy chủ**. Đóng tab không tắt máy chủ |

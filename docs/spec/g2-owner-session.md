@@ -108,7 +108,7 @@ Giữ phiên chạy liền 10 phút. Nếu lỗi kết nối, treo, mất câu h
 ### Thử cửa sổ 5 giây trong 30 lượt hỏi đáp
 
 - Ở R1-A, nói phần đầu, ngừng khoảng 2 giây rồi nói nốt câu hỏi: chưa phát lời; vẫn cùng lượt, đếm ngược đặt lại. Chờ đủ 5 giây sau phần cuối để gửi. Giữ nguyên nội dung câu hỏi của thẻ.
-- Ở R1-B thêm “xong” sau câu hỏi; R1-D thêm “hết”: gửi ngay, marker không tới model như nội dung. Ở R2-A gửi bằng Enter, R2-B bằng Space: **bấm vào chỗ trống trên trang trước khi nhấn phím**. Nếu đang chọn nút, Enter/Space thao tác nút đó; ô nhập/ô chọn/tiêu đề mục/hộp thoại giữ phím riêng. Trong một lượt chờ khác có thể kiểm nút **Gửi ngay** cạnh đếm ngược, ghi cách chốt; không gửi hai lần.
+- Ở R1-B thêm “xong” sau câu hỏi; R1-D thêm “hết”: gửi ngay, marker không tới model như nội dung. Ở R2-A gửi bằng Enter, R2-B bằng Space: **bấm vào chỗ trống trên trang trước khi nhấn phím**. Nếu dùng Tab để chọn nút, Enter/Space thao tác nút đó; ô nhập/ô chọn/tiêu đề mục/hộp thoại giữ phím riêng. Trong một lượt chờ khác có thể kiểm nút **Gửi ngay** cạnh đếm ngược, ghi cách chốt; không gửi hai lần.
 - Các thẻ khác tiếp tục theo owner-turns.csv; chọn thêm một lượt ngừng ngắn/nói tiếp để kiểm tra bản soạn cũ không phát nhầm. Ghi mọi lần bị hủy và tiền đã phát sinh.
 - Ca phủ định/giới hạn (từ xong/hết thuộc nội dung, chữ STT không đổi, quá bốn bản hoặc **40đ**, kết quả muộn, TTS hoãn do ngân sách nền) do QA chạy giả trước buổi; không cố tiêu hết trần bằng API thật trong thời gian chủ dự án.
 - Mỗi lượt ghi lý do chốt (hết khoảng im/gửi ngay bằng nói/phím), speech_end_ms, turn_final_ms, bản soạn được dùng/hủy và cả hai số độ trễ. Lượt chưa có byte TTS sẵn phải đo thời gian chờ thật sau chốt, không đọc câu đệm để lấy mốc.
