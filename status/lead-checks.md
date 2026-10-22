@@ -22,3 +22,4 @@
 2026-10-22T20:59:44+07:00 la-lead cron: la-frontend done T5.2 → gộp 97c815c, giao T5.4. la-qa có GO GPU (8770 chưa bật lúc 20:59), la-voice T4.16, la-brain T5.1, la-po T5.3 đang chạy. Không ai hết quota/treo.
 2026-10-22T21:06:59+07:00 la-lead cron: 6 agent working. la-qa baseline 13/16 (+497đ), server 472575 giữ GPU. la-brain T5.1 đang chạy 22 phút (WIP chưa commit, handoff 20:57, không treo). la-voice chờ GPU làm unplayed_segs, la-frontend T5.4, la-po T5.5. Chờ chủ dự án duyệt Q1–Q4 tự quan sát.
 2026-10-22T21:08:35+07:00 la-lead: baseline T4.12 xong (key p50/p90 6436/11047 ms, chờ 5 s 3143/6267 ms, 7 fallback, +541đ). Gộp 170f789 (b64b78b). GO GPU cho la-voice tự test L-29.
+2026-10-22T21:17:58+07:00 la-lead cron: gộp T5.4 (b7dd124). la-frontend chờ la-brain xác nhận contract T5.6 (d794a40), đã nhắc. la-qa soạn plan 32 lượt, la-voice T4.17, la-po T4.18. 8770/GPU trống. Chờ chủ dự án 8 câu (observe + memory).
