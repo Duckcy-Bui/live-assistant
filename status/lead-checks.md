@@ -24,3 +24,4 @@
 2026-10-22T21:08:35+07:00 la-lead: baseline T4.12 xong (key p50/p90 6436/11047 ms, chờ 5 s 3143/6267 ms, 7 fallback, +541đ). Gộp 170f789 (b64b78b). GO GPU cho la-voice tự test L-29.
 2026-10-22T21:17:58+07:00 la-lead cron: gộp T5.4 (b7dd124). la-frontend chờ la-brain xác nhận contract T5.6 (d794a40), đã nhắc. la-qa soạn plan 32 lượt, la-voice T4.17, la-po T4.18. 8770/GPU trống. Chờ chủ dự án 8 câu (observe + memory).
 2026-10-22T21:26:30+07:00 la-lead cron: 6 agent working; L-31 HOLD API thật. la-qa xong plan (b709dde) → giao T5.7 QA offline. la-voice T4.20 (bỏ Gemini + GET usage ngày) chưa báo số. la-brain/la-frontend T5.6, la-po T4.18.
+2026-10-22T21:32:44+07:00 la-lead: gộp T4.21 (5b4fff4). Cho la-qa riêng API + GO GPU chạy bản cuối 32 lượt (SERVER_REV 5b4fff4), chụp usage trước/sau. Agent khác vẫn HOLD L-31.

@@ -27,3 +27,4 @@
 - 2026-10-22 21:19:35 +0700 — T5.6 contract đã chốt với la-brain (4 chỉnh): commit 8ddbd61. Bắt đầu code server/app + web (mặc định tắt).
 - 2026-10-22 21:20:54 +0700 — T5.6 contract bổ sung bật/tắt: commit 4647ed3.
 - 2026-10-22 21:23:02 +0700 — ghi nhận L-31 (dừng mọi lần gọi API thật). Việc của mình vẫn offline/fake; tiếp T5.6 code.
+- 2026-10-22 21:31:47 +0700 — T5.6 phần app/web xong: commit 81a88b7 (contract 8ddbd61 + 4647ed3). pytest 66/66, smoke Firefox 52/52 (metadata trang khớp ở máy chủ), unit 20/20, prototype 10/10. Offline, 0đ (L-31).
