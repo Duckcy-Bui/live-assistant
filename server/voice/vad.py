@@ -23,7 +23,7 @@ CHUNK = 512
 CTX = 64
 CHUNK_MS = CHUNK * 1000 // SR  # 32
 
-EventKind = Literal['speech_start', 'speech_pause', 'speech_resume', 'speech_end']
+EventKind = Literal['speech_start', 'speech_pause', 'speech_settle', 'speech_resume', 'speech_end']
 
 
 @dataclass
@@ -33,6 +33,8 @@ class VadEvent:
     t_mono_ns: int                  # time.monotonic_ns() lúc phát hiện
     audio: np.ndarray | None = None  # float32 16 kHz, chỉ có ở speech_pause / speech_end
     forced: bool = False            # speech_end do chạm max_utterance_s
+    committed: bool = False         # speech_end do người dùng gửi ngay (force_end)
+    last_voice_ms: int | None = None  # cuối khối có giọng cuối cùng (L-01), chỉ có ở speech_end
 
 
 @lru_cache(maxsize=1)
@@ -64,10 +66,12 @@ class StreamingVad:
         self.samples = 0            # số mẫu đã xử lý
         self.in_speech = False
         self.paused = False         # đã phát speech_pause trong đoạn im lặng hiện tại
+        self.settled = False        # đã phát speech_settle trong đoạn im lặng hiện tại
         self.run_sp = 0
         self.run_sil = 0
         self.pre: list[np.ndarray] = []   # vài khối gần nhất trước khi bắt đầu nói
         self.utt: list[np.ndarray] = []   # audio của đoạn đang nói
+        self.last_voice = 0               # số mẫu tại cuối khối có giọng gần nhất
 
     def set_speaking(self, on: bool) -> None:
         self.speaking = on
@@ -117,8 +121,9 @@ class StreamingVad:
             elif p < cfg.neg_threshold:
                 self.run_sp = 0
             if self.run_sp >= max(1, round(min_sp / CHUNK_MS)):
-                self.in_speech, self.run_sil, self.paused = True, 0, False
+                self.in_speech, self.run_sil, self.paused, self.settled = True, 0, False, False
                 self.utt, self.pre = self.pre, []
+                self.last_voice = self.samples
                 return self._event('speech_start')
             return None
 
@@ -127,9 +132,10 @@ class StreamingVad:
             self.run_sil += 1
         elif p >= cfg.threshold:
             self.run_sil = 0
+            self.last_voice = self.samples
         # Giữa neg_threshold và threshold: vẫn tính là đang nói nhưng không đặt lại đếm im lặng.
         if self.paused and p >= cfg.threshold:
-            self.paused = False
+            self.paused = self.settled = False
             return self._event('speech_resume')
         sil_ms = self.run_sil * CHUNK_MS
         if sil_ms >= cfg.end_silence_ms:
@@ -139,10 +145,22 @@ class StreamingVad:
         if not self.paused and sil_ms >= cfg.early_stt_ms:
             self.paused = True
             return self._event('speech_pause', with_audio=True)
+        if self.paused and not self.settled and sil_ms >= cfg.settle_ms:
+            self.settled = True
+            return self._event('speech_settle')
         return None
+
+    def force_end(self) -> VadEvent | None:
+        """Gửi ngay (L-17): chốt đoạn đang nói lúc này. Không có đoạn nào thì trả None."""
+        if not self.in_speech:
+            return None
+        ev = self._end()
+        ev.committed = True
+        return ev
 
     def _end(self, forced=False) -> VadEvent:
         ev = self._event('speech_end', with_audio=True, forced=forced)
-        self.in_speech, self.run_sp, self.run_sil, self.paused = False, 0, 0, False
+        ev.last_voice_ms = self.last_voice * 1000 // SR
+        self.in_speech, self.run_sp, self.run_sil, self.paused, self.settled = False, 0, 0, False, False
         self.utt = []
         return ev
