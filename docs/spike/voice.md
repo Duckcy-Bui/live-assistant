@@ -341,3 +341,17 @@ Piper đọc 30 câu `g2-wer-script.tsv` (379 từ), rồi chế độ WER cục
   - (b) Brain ghi LLM bị huỷ theo số token đã stream, thay vì mức trần.
   - Làm cả hai, giả sử LLM bị huỷ chỉ tốn khoảng 30% mức trần, thì tổng khoảng 605đ, lệch gần 0%.
 - Mẫu nhỏ (8 bản TTS thua, 4 lần huỷ LLM), nên tỉ lệ trên chỉ là ước lượng.
+
+## 13. T4.26: `tts-1` so với `gpt-4o-mini-tts` (22/10, 21:56–21:59, API được phép riêng cho việc này)
+- 7 request, chạy từng cái một, không huỷ stream giữa chừng. Câu tiếng Việt 57–59 ký tự (W01, W04, W15, W22).
+- `tts-1` dùng giọng alloy, `gpt-4o-mini-tts` dùng giọng coral.
+- **Tiền thật theo `shop_usage`: 42,98đ.** Request `tts-1` đầu tiên được chạy riêng: 7,37đ.
+- Số thô ở `docs/spike/voice-bench/t4.26-tts1-vs-mini.json`.
+
+| Model | Byte đầu (s), từng câu | Trung vị | Shop tính mỗi câu | Whisper nghe lại |
+|---|---|---|---|---|
+| tts-1 (alloy) | 11,29 · 3,52 · 10,71 · 7,70 | **9,2** | ~7,3đ (công thức của voice ước 3,4đ) | WER 2,0% (4 câu) |
+| gpt-4o-mini-tts (coral) | 1,58 · 2,94 · 3,52 | **2,9** | 3,95–4,89đ (voice ước sau T4.22: 4,2–5,5đ) | WER 2,6% (3 câu) |
+
+- **Không đổi engine chính.** Lúc đo, `tts-1` chậm hơn rõ (trung vị 9,2 s so với 2,9 s) và đắt hơn (~7,3đ so với ~4,5đ mỗi câu). Chất lượng tiếng Việt của hai bên tương đương.
+- Shop tính `tts-1` gần gấp đôi bảng giá công khai ($18/1M ký tự). Công thức `PRICE_PER_CHAR` của voice cho `tts-1` vì vậy thấp hơn thật, nhưng `tts-1` không nằm trong chuỗi nên không ảnh hưởng gì.
