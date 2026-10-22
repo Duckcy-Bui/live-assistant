@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import math
+import re
 import time
 from collections import OrderedDict, deque
 from dataclasses import dataclass
@@ -105,6 +106,50 @@ class Frame:
 
 OBS_KEYS = ("source_epoch", "baseline_id", "revision")
 OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms", "visible", "frame_seq")
+
+
+_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
+PROFILE_IDS = ("code", "nestwidget", "viet-tai-lieu", "chung")
+MEMORY_TYPES = ("memory_set", "memory_list", "memory_get", "memory_summarize", "memory_save",
+                "memory_discard", "memory_delete")
+MEMORY_CONTENT_MAX_BYTES = 8 * 1024
+
+
+def _memory_invalid(msg: dict) -> str | None:
+    """Lý do sai dạng, hoặc None. Giới hạn nội dung chi tiết do brain kiểm (T5.11)."""
+    t = msg.get("type")
+    is_id = lambda v: isinstance(v, str) and _ID_RE.fullmatch(v) is not None
+    is_int = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0
+    if t != "memory_summarize" and t != "memory_discard" and msg.get("profile_id") not in PROFILE_IDS:
+        return "profile_id không hợp lệ"
+    if t == "memory_set" and not isinstance(msg.get("enabled"), bool):
+        return "enabled phải là true/false"
+    if t == "memory_get" and not is_id(msg.get("summary_id")):
+        return "summary_id không hợp lệ"
+    if t == "memory_discard" and not is_id(msg.get("draft_id")):
+        return "draft_id không hợp lệ"
+    if t == "memory_save":
+        c = msg.get("content")
+        if not isinstance(c, dict) or len(json.dumps(c, ensure_ascii=False).encode()) > MEMORY_CONTENT_MAX_BYTES:
+            return "content phải là object ≤ 8 KiB"
+        nhap = "draft_id" in msg
+        sua = "summary_id" in msg or "base_version" in msg
+        if nhap == sua:
+            return "cần đúng một trong: draft_id, hoặc summary_id + base_version"
+        if nhap and not is_id(msg.get("draft_id")):
+            return "draft_id không hợp lệ"
+        if sua and not (is_id(msg.get("summary_id")) and is_int(msg.get("base_version"))):
+            return "summary_id/base_version không hợp lệ"
+    if t == "memory_delete":
+        mot = "summary_id" in msg
+        tat_ca = msg.get("all") is True
+        if mot == tat_ca:
+            return "cần đúng một trong: summary_id, hoặc all + confirm_count"
+        if mot and not is_id(msg.get("summary_id")):
+            return "summary_id không hợp lệ"
+        if tat_ca and not is_int(msg.get("confirm_count")):
+            return "confirm_count không hợp lệ"
+    return None
 
 
 def _obs_meta(msg: dict) -> dict | None:
@@ -497,6 +542,19 @@ class AppSession:
         else:
             self.stats.frames_unchanged_rejected += 1
         fut.set_result(f if ok else None)
+
+    async def on_memory(self, msg: dict) -> bool:
+        """memory_* (websocket.md 4.15): kiểm dạng cơ bản rồi chuyển cho brain. Trả False nếu không có op_id hợp lệ."""
+        op_id = msg.get("op_id")
+        if not (isinstance(op_id, str) and _ID_RE.fullmatch(op_id)):
+            return False
+        loi = _memory_invalid(msg)
+        if loi:
+            await self.send({"type": "memory_result", "op_id": op_id, "op": msg["type"].removeprefix("memory_"),
+                             "ok": False, "code": "invalid", "message": loi})
+            return True
+        await self.brain.on_client(dict(msg))
+        return True
 
     async def on_turn_commit(self, msg: dict) -> None:
         """L-17: người dùng bấm gửi ngay. Voice chốt lượt đang chờ; turn_final_ms là lúc máy chủ nhận."""
