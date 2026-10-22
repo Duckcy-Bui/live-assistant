@@ -2,6 +2,16 @@
 
 Cập nhật: 2026-10-23 02:30:18 +0700.
 
+## T4.57 xong — commit docs riêng (2026-10-23 02:54:49 +0700)
+
+- **b64e743350a795c87941318e978d58a160138606**, đúng ba docs: g2-owner-session.md, g2-readiness.md, g2-go-no-go.md. Mốc main đối chiếu **29538af**; ba file trước sửa trùng main. **Chỉ cherry-pick b64e743**, không merge toàn nhánh PO cũ.
+- Cập nhật L-36–45: VieNeu Ngọc Huyền → gpt-4o-mini-tts coral → Piper, không Gemini; chữ đã ra ngoài ngay khi shop mở. Sonnet tắt, nghĩ kỹ vẫn Haiku4.5; Haiku5.5/T4.60 chưa đo khả dụng/đúng. L-43 key riêng/GO từng lần/trần/một lần trả tiền; không dùng GO A/B cũ. L-40 inhibit=suspend chỉ chặn tự ngủ; phiên tới Dừng phiên/chạm trần vẫn bật. Q1–Q8 đã duyệt nhưng observe/memory/voice_commands giữ tắt qua G2.
+- Số A/B: A14/19, B16/20 hẹp; 18 cặp thường hoàn tất13/18→15/18, G05B/N04 think bổ sung. B N01 mất câu deadline/N02 8.031ms; không ghi G2-04 đạt. Tiền A+8,41%/B+7,64% trong biên, còn unknown19,6991/20,1053đ. T4.29 key chung cũ UNASSESSED L-42, không quy phí huỷ Sonnet.
+- L-44/T4.51 mới quyết định/review, A/B chưa đo bản sửa; ≤30giây từ request là trần xử lý, không mục tiêu độ trễ. L-45/textnorm đã gộp nhưng chưa nghe thật sau sửa. T4.58 nguồn giả9/9 mainB, portal/con trỏ/thiết bị thật vẫn thiếu; viewer đã sửa main29538af, tăng cỡ khung còn đề xuất. T4.55/T4.56/soak sau Player chưa có kết quả đạt.
+- Kiểm offline:28 link/anchor theo cây tích hợp main, bảng đủ cột, UTF-8/fence, số liệu đối chiếu JSON A/B, đủ G2-01..05, chính sách hiện tại, --config shop_usage có trong CLI (chỉ đọc mã, không chạy module). git diff/show --check đạt, worktree sạch, profiles nguyên so23e4712. Không API/GPU/server/browser/8770/model/thiết bị/key,0đ.
+- T4.53 đã gửi file status/la-po-tasks-audit.md và lead áp dụng ở **2d02ac9**; không sửa TASKS. T4.54 **4aa9ec6→ddac5c1** đã gộp, v4/hint/JPEG đã gộp main **e36b5af**. Không pick lại các commit này.
+- Tiếp theo: lead review/cherry-pick b64e743; nếu L-44/Haiku5.5 có kết quả mới thì cập nhật theo giao việc, không tự đo. Tài liệu để mọi phép chưa đo là chưa đo; chưa nghiệm thu G2.
+
 ## T4.53 xong, bắt đầu T4.57 (2026-10-23 02:49:43 +0700)
 
 - Audit cây chính **status/la-po-tasks-audit.md**: 36 dòng còn mở tại main751e150, TASKS SHA a0ed5f3ad5bdca2cda943f9b7b214a380fb6fe2e39bbe056efd14cfaaeedc8cf; thêm T4.62 sau cutoff bf56f41. Không sửa TASKS hoặc tự commit file điều phối. 110 hash kiểm ancestor/-x, thêm adb6c9c/751e150 chứng minh T4.58 đã chạy lại trên main B; giữ nghiệm thu thiết bị thật.
