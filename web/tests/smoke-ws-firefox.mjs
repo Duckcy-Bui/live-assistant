@@ -131,7 +131,7 @@ try {
   ghi(`T5.26: micro gửi tiếp sau âm thử (${guiTruocAm} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > guiTruocAm + 20);
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
-    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã bật trong cấu hình.'"));
+    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt.'"));
   await chay(`(() => { document.getElementById('cd-giong').value = 'Hải Đăng'; document.getElementById('cd-lenh-noi').checked = true;
     document.querySelector('input[name=cd-giu-thuc][value="idle+suspend"]').checked = true; document.getElementById('cd-luu').click(); return true; })()`);
   ghi(`T5.24: lưu "${await chu('cd-thong-bao')}"`, await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.'", 5));
