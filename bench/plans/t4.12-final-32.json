@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "name": "T4.12-final-32",
+  "scope": "controlled_live_fixture_after_L29",
+  "turns": [
+    {
+      "n": 1,
+      "id": "C01",
+      "mode": "key"
+    },
+    {
+      "n": 2,
+      "id": "C02",
+      "mode": "silence"
+    },
+    {
+      "n": 3,
+      "id": "C03",
+      "mode": "key"
+    },
+    {
+      "n": 4,
+      "id": "C04",
+      "mode": "silence"
+    },
+    {
+      "n": 5,
+      "id": "C05",
+      "mode": "key"
+    },
+    {
+      "n": 6,
+      "id": "N01",
+      "mode": "silence"
+    },
+    {
+      "n": 7,
+      "id": "N02",
+      "mode": "key"
+    },
+    {
+      "n": 8,
+      "id": "C04",
+      "mode": "think"
+    },
+    {
+      "n": 9,
+      "id": "N03",
+      "mode": "silence"
+    },
+    {
+      "n": 10,
+      "id": "N04",
+      "mode": "key"
+    },
+    {
+      "n": 11,
+      "id": "N05",
+      "mode": "silence"
+    },
+    {
+      "n": 12,
+      "id": "D01",
+      "mode": "key"
+    },
+    {
+      "n": 13,
+      "id": "D02",
+      "mode": "silence"
+    },
+    {
+      "n": 14,
+      "id": "D03",
+      "mode": "key"
+    },
+    {
+      "n": 15,
+      "id": "D04",
+      "mode": "silence"
+    },
+    {
+      "n": 16,
+      "id": "D05",
+      "mode": "key"
+    },
+    {
+      "n": 17,
+      "id": "G01",
+      "mode": "silence"
+    },
+    {
+      "n": 18,
+      "id": "G02",
+      "mode": "key"
+    },
+    {
+      "n": 19,
+      "id": "G03",
+      "mode": "silence"
+    },
+    {
+      "n": 20,
+      "id": "G04",
+      "mode": "key"
+    },
+    {
+      "n": 21,
+      "id": "G05",
+      "mode": "silence"
+    },
+    {
+      "n": 22,
+      "id": "C01",
+      "mode": "silence"
+    },
+    {
+      "n": 23,
+      "id": "C02",
+      "mode": "key"
+    },
+    {
+      "n": 24,
+      "id": "N01",
+      "mode": "key"
+    },
+    {
+      "n": 25,
+      "id": "N04",
+      "mode": "think"
+    },
+    {
+      "n": 26,
+      "id": "N02",
+      "mode": "silence"
+    },
+    {
+      "n": 27,
+      "id": "D01",
+      "mode": "silence"
+    },
+    {
+      "n": 28,
+      "id": "D02",
+      "mode": "key"
+    },
+    {
+      "n": 29,
+      "id": "G01",
+      "mode": "key"
+    },
+    {
+      "n": 30,
+      "id": "G02",
+      "mode": "silence"
+    },
+    {
+      "n": 31,
+      "id": "C03",
+      "mode": "silence"
+    },
+    {
+      "n": 32,
+      "id": "N03",
+      "mode": "key"
+    }
+  ],
+  "cli_plan": "C01:key,C02:silence,C03:key,C04:silence,C05:key,N01:silence,N02:key,C04:think,N03:silence,N04:key,N05:silence,D01:key,D02:silence,D03:key,D04:silence,D05:key,G01:silence,G02:key,G03:silence,G04:key,G05:silence,C01:silence,C02:key,N01:key,N04:think,N02:silence,D01:silence,D02:key,G01:key,G02:silence,C03:silence,N03:key",
+  "turn_interval_s": 20,
+  "min_duration_s": 600,
+  "max_run_vnd": 2000,
+  "expected_counts": {
+    "key": 15,
+    "silence": 15,
+    "think": 2
+  },
+  "acceptance": "UNASSESSED",
+  "requires": "new GO GPU and SERVER_REV from la-lead after voice releases8770/GPU"
+}
