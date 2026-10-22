@@ -1,6 +1,6 @@
 """BrainLike cho AppSession: soạn trong RAM, promote sau final, lịch sử theo ACK."""
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from contextlib import asynccontextmanager
 import re
 import time
@@ -71,7 +71,9 @@ class Draft:
 class BrainSession(CommandRuntime):
     def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None, memory_store=None, memory_policy=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
-        self.policy = policy or SessionPolicy()
+        self.policy = replace(policy) if policy is not None else SessionPolicy()
+        self._settings_turn = None
+        self._pending_voice_commands = None
         self.trace = trace or (lambda event: None)
         self.profile = catalog.get()
         epoch = voice.set_stt_prompt(self.profile.initial_prompt)
@@ -128,6 +130,22 @@ class BrainSession(CommandRuntime):
                 yield
             finally:
                 self._lock_owner = None
+
+    def apply_settings(self, changes=None, **kwargs):
+        """Cổng T5.24: cờ có hiệu lực từ lượt mới, không đổi draft đang xử lý."""
+        changes = kwargs if changes is None else changes
+        if not isinstance(changes, dict) or type(changes.get('voice_commands')) is not bool:
+            return set()
+        self._pending_voice_commands = changes['voice_commands']
+        return {'voice_commands'}
+
+    def _begin_settings_turn(self, key):
+        if key == self._settings_turn: return
+        self._settings_turn = key
+        if self._pending_voice_commands is not None:
+            self.policy.voice_commands = self._pending_voice_commands
+            self._pending_voice_commands = None
+            if not self.policy.voice_commands: self.next_heavy = False
 
     def welcome_info(self):
         return {'memory': self.memory.info(), 'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
@@ -196,6 +214,7 @@ class BrainSession(CommandRuntime):
                 return
             key = (ev.get('turn'), ev.get('utt_id'))
             if kind == 'user.speech_start':
+                self._begin_settings_turn(key)
                 self.playback_at_start = (key, ev.get('was_speaking', False))
                 await self._cancel('barge_in')
                 if key != self.utterance:
@@ -210,6 +229,7 @@ class BrainSession(CommandRuntime):
             await self.observer.tick()
 
     async def _partial(self, ev, key):
+        self._begin_settings_turn(key)
         if not self.policy.speculative or ev.get('turn') in self.final_turns:
             return
         # Voice đã lọc 700 ms; kiểm tra lại bằng monotonic để không gọi sớm vì adapter sai.
@@ -242,6 +262,7 @@ class BrainSession(CommandRuntime):
         # Chỉ nhận final có mốc chốt; tuyệt đối không coi một partial là final.
         if not isinstance(ev.get('turn_final_ms'), (int, float)):
             return
+        self._begin_settings_turn(key)
         self.final_turns.add(turn)
         if len(self.final_turns) > 1000:
             self.final_turns = {turn}
