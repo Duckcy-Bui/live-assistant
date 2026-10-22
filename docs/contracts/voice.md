@@ -423,3 +423,73 @@ Voice **không bao giờ** tự tắt nghe. Chỉ `set_listening(False)` của t
 Bridge gửi `notice` xuống trang cho các mã `stt_recovering` (warn), `stt_recovered` (info), `stt_unavailable` (error, ở lần thử 1 và 3). Câu chữ tạm thời nằm ở `bridge.STT_NOTICES`; la-po chốt bản cuối.
 
 `voice.cost` (L-35): `{turn_id, tts_request_id, seg, attempt, engine, model, vnd, credit_usd, cost_status, chars, audio_ms[, billing_assumed]}`. Mỗi `tts_request_id` có **đúng một** event, kể cả bản Piper thua (0đ, `final`).
+
+## 14. Giọng chính VieNeu trong máy (L-37, T4.40) và tín hiệu chữ gửi ra ngoài (T5.23)
+
+**Chuỗi mặc định** (`VoiceConfig()` và `config/config.toml`):
+- `vieneu_local` (VieNeu-TTS v3 Turbo, giọng `Ngọc Huyền`);
+- `gpt-4o-mini-tts` coral của shop;
+- Piper `vi_VN-vais1000-medium`.
+
+Mục 12 (mốc Piper 1,8 s) không còn dùng.
+
+**Worker** (`server/voice/vieneu_worker.py`):
+- Tiến trình riêng, chạy bằng `worker_python` (venv riêng `~/.cache/la-voice-ttsr/venv-vieneu`), với `HF_HUB_OFFLINE=1`.
+- Không import gì từ `server/`.
+- Nghe trên Unix socket quyền 0600:
+  - `worker_socket` rỗng thì dùng `$XDG_RUNTIME_DIR/live-assistant-vieneu-<pid>.sock`;
+  - test và soak nên đặt đường dẫn riêng.
+- Yêu cầu là 1 dòng JSON: `{"op":"synth","text","voice"}` hoặc `{"op":"health"}`.
+- Khung trả về: `[loại 1B][độ dài 4B LE][dữ liệu]`.
+  - `M` là meta. Worker chỉ gửi khung này khi đã tới lượt chạy GPU.
+  - `A` là PCM s16le mono 24 kHz.
+  - `E` là kết thúc; `X` là lỗi.
+- Các câu chạy lần lượt.
+- Client đóng kết nối thì worker dừng sinh tiếng.
+- `--fake` chạy không cần GPU hoặc model. Chỉnh bằng biến môi trường `LA_FAKE_FIRST_DELAY`, `LA_FAKE_RTF`, `LA_FAKE_DIE_AFTER_REQUESTS`.
+
+**Supervisor** (`tts/vieneu_local.py`, mỗi socket một supervisor trong tiến trình):
+- `warmup()` khởi động worker và chờ ready (tối đa 180 s).
+- Worker chết thì khởi động lại sau 1 s, rồi 5 s, rồi 30 s.
+- Thiếu `worker_python` thì `state='failed'`, không thử lại.
+- Tắt máy chủ (atexit) thì tắt worker.
+- `health()['vieneu']` có `state` (stopped|starting|ready|restarting|failed), `pid`, `restarts`, `ready_ms`, `last_error`, `socket`.
+- Worker không ready thì `status='degraded'`.
+- `check_tts_chain` trả danh sách cảnh báo khi thiếu venv.
+
+**Engine** `vieneu_local`:
+- `cost_vnd` = 0, `cancel_billing='free'`.
+- Worker chưa ready thì ném `TtsError(kind='unavailable')` ngay, và cuộc đua sang tầng sau ngay.
+
+**Mốc hedge** (sửa mục 11):
+- **seg 0:** tầng i+1 mở ở `hedge_first_s[i]` (`[1.0, 2.8]`). Mốc tính từ lúc tầng 0 *thật sự bắt đầu* câu, tức engine có `reports_start` nhận khung `M`, không tính thời gian xếp hàng. Engine khác tính từ lúc gửi request hoặc lúc promote.
+- **seg ≥1:** lấy mốc muộn hơn trong hai mốc:
+  - mốc như seg 0;
+  - lúc câu trước dự kiến phát xong + `hedge_rest_s[i]` (`[-0.5, 1.5]`).
+- Lúc phát xong ước từ `tts_state start/end` của trang (không có thì lấy lúc gửi `tts_start`) cộng thời lượng audio.
+- Câu trước còn đang sinh thì chưa tính giờ.
+- Kết quả: chỉ mở shop khi VieNeu đã chạy câu đó 1,0 s mà chưa có tiếng *và* câu trước còn dưới 0,5 s là phát xong.
+
+**Tín hiệu cho trang** (tên đã chốt với la-frontend, websocket.md 4.10/11.1, commit 5bbdc4a của la-frontend):
+- **`voice.notice`, `code='tts_text_sent'`:**
+  - Phát *ngay trước* khi mở request tới engine có `sends_text_out` (openai, gemini), mỗi request một lần, kể cả khi tầng khác thắng sau đó.
+  - Trường: `turn_id`, `seg`, `attempt`, `engine`, `model`, `tts_request_id`. Không kèm chữ.
+  - `voice.cost` của request đó có thêm `text_sent: true`.
+  - Phát qua `emit` của SpeechStream (brain/app chuyển xuống trang).
+- **`voice.notice`, `code='tts_local_recovering'`** (worker chết, đang khởi động lại) và **`'tts_local_ready'`** (đã sẵn sàng lại; lần sẵn sàng đầu không báo):
+  - Trường: `engine='vieneu_local'`, `restarts`, cùng `exit_code` hoặc `ready_ms`. Không có `turn_id`.
+  - VoiceBridge chuyển xuống trang thành `notice {level: warn|info, code, message}`, cùng đường với notice STT.
+  - Chữ đang là chữ tạm, la-po chốt ở ui-copy mục 13.
+
+**Đo trên GPU** (`server/voice/spike/vieneu_path_bench.py`):
+- Cách đo: 30 câu G2 qua supervisor → socket → SpeechStream, trang giả phát đúng thời gian thực. Tầng shop thay bằng engine canh cửa không gọi mạng. Tiền 0đ.
+- Lần đo 23:20 dùng mốc cũ, cố định 1,0 s tính từ lúc gửi: canh cửa bị gọi 12 lần. Câu 2 xếp hàng sau câu 1 trong worker.
+- Lần đo 23:33 dùng mốc seg ≥1 theo lúc phát: còn 1 lần (W09, câu trước ngắn).
+- **Lần đo 23:37 (commit edcffee):**
+  - Lần gọi shop: 0/30.
+  - VieNeu thắng 30/30.
+  - Byte đầu p50 0,112 s, p90 0,121 s, max 0,122 s.
+  - Phát liền mạch: tổng thời gian − thời lượng audio ≤ 0,124 s (chính là byte đầu).
+  - Worker sẵn sàng sau 6,3 s, VRAM worker 1.512 MiB.
+  - Giết worker (SIGKILL) thì 7,6 s sau sẵn sàng lại; câu đầu sau đó có byte đầu 0,116 s.
+  - Số liệu ở `data/tts-bench/vieneu-path-2337/rows.json` (cây chính).
