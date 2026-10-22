@@ -1,0 +1,439 @@
+{
+  "seg_ack_pairs": 31,
+  "segments": [
+    {
+      "case_n": 1,
+      "id": "L01",
+      "scope": "scored",
+      "session_id": "s_e8bc0c7e37c56600",
+      "turn": 1,
+      "seg": 0,
+      "samples": 46080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706460123.765,
+        "end": 1792706462045.6316
+      }
+    },
+    {
+      "case_n": 1,
+      "id": "L01",
+      "scope": "scored",
+      "session_id": "s_e8bc0c7e37c56600",
+      "turn": 1,
+      "seg": 1,
+      "samples": 71040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706462045.4949,
+        "end": 1792706465005.0684
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "L02",
+      "scope": "scored",
+      "session_id": "s_f4a124f479187976",
+      "turn": 2,
+      "seg": 0,
+      "samples": 46080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706491873.5059,
+        "end": 1792706493794.1807
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "L02",
+      "scope": "scored",
+      "session_id": "s_f4a124f479187976",
+      "turn": 2,
+      "seg": 1,
+      "samples": 49920,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706493794.0464,
+        "end": 1792706495875.5503
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "L02",
+      "scope": "scored",
+      "session_id": "s_f4a124f479187976",
+      "turn": 2,
+      "seg": 2,
+      "samples": 94080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706495875.4512,
+        "end": 1792706499794.5303
+      }
+    },
+    {
+      "case_n": 3,
+      "id": "L03",
+      "scope": "scored",
+      "session_id": "s_86d9981ca8789013",
+      "turn": 2,
+      "seg": 0,
+      "samples": 51840,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706528669.729,
+        "end": 1792706530829.8477
+      }
+    },
+    {
+      "case_n": 3,
+      "id": "L03",
+      "scope": "scored",
+      "session_id": "s_86d9981ca8789013",
+      "turn": 2,
+      "seg": 1,
+      "samples": 42240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706530829.7356,
+        "end": 1792706532590.5393
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "L04",
+      "scope": "scored",
+      "session_id": "s_0e2cf2af75f154c9",
+      "turn": 1,
+      "seg": 0,
+      "samples": 48000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706541011.4607,
+        "end": 1792706543012.1052
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "L04",
+      "scope": "scored",
+      "session_id": "s_0e2cf2af75f154c9",
+      "turn": 1,
+      "seg": 1,
+      "samples": 61440,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706543012.0085,
+        "end": 1792706545571.8142
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "L04",
+      "scope": "scored",
+      "session_id": "s_0e2cf2af75f154c9",
+      "turn": 1,
+      "seg": 2,
+      "samples": 84480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706545571.6821,
+        "end": 1792706549092.3132
+      }
+    },
+    {
+      "case_n": 5,
+      "id": "L05",
+      "scope": "scored",
+      "session_id": "s_d7ee7a4948311baf",
+      "turn": 1,
+      "seg": 0,
+      "samples": 71040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706558877.3635,
+        "end": 1792706561839.6233
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "L06",
+      "scope": "scored",
+      "session_id": "s_38c6536cf426dcf1",
+      "turn": 1,
+      "seg": 0,
+      "samples": 48000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706570831.357,
+        "end": 1792706572831.8398
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "L06",
+      "scope": "scored",
+      "session_id": "s_38c6536cf426dcf1",
+      "turn": 1,
+      "seg": 1,
+      "samples": 38400,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706572832.0308,
+        "end": 1792706574431.533
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "L06",
+      "scope": "scored",
+      "session_id": "s_38c6536cf426dcf1",
+      "turn": 1,
+      "seg": 2,
+      "samples": 59520,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706574431.7039,
+        "end": 1792706576912.129
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "L07",
+      "scope": "scored",
+      "session_id": "s_ed6947f3c20b4521",
+      "turn": 1,
+      "seg": 0,
+      "samples": 71040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706585661.8616,
+        "end": 1792706588622.2888
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "L07",
+      "scope": "scored",
+      "session_id": "s_ed6947f3c20b4521",
+      "turn": 1,
+      "seg": 1,
+      "samples": 107520,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706588622.199,
+        "end": 1792706593102.9902
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "L07",
+      "scope": "scored",
+      "session_id": "s_ed6947f3c20b4521",
+      "turn": 1,
+      "seg": 2,
+      "samples": 97920,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706593102.7354,
+        "end": 1792706597182.63
+      }
+    },
+    {
+      "case_n": 8,
+      "id": "L08",
+      "scope": "scored",
+      "session_id": "s_245f986cac73d0dd",
+      "turn": 1,
+      "seg": 0,
+      "samples": 61440,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706605087.1348,
+        "end": 1792706607647.4739
+      }
+    },
+    {
+      "case_n": 8,
+      "id": "L08",
+      "scope": "scored",
+      "session_id": "s_245f986cac73d0dd",
+      "turn": 1,
+      "seg": 1,
+      "samples": 71040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706607647.377,
+        "end": 1792706610607.1812
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "L09",
+      "scope": "scored",
+      "session_id": "s_a8336fb7a573e644",
+      "turn": 1,
+      "seg": 0,
+      "samples": 46080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706619413.454,
+        "end": 1792706621333.8882
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "L09",
+      "scope": "scored",
+      "session_id": "s_a8336fb7a573e644",
+      "turn": 1,
+      "seg": 1,
+      "samples": 32640,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706621333.971,
+        "end": 1792706622694.3364
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "L09",
+      "scope": "scored",
+      "session_id": "s_a8336fb7a573e644",
+      "turn": 1,
+      "seg": 2,
+      "samples": 69120,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706622694.1213,
+        "end": 1792706625573.9724
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "L10",
+      "scope": "scored",
+      "session_id": "s_a513f7dc772abfbb",
+      "turn": 1,
+      "seg": 0,
+      "samples": 51840,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706635250.4985,
+        "end": 1792706637410.6958
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "L10",
+      "scope": "scored",
+      "session_id": "s_a513f7dc772abfbb",
+      "turn": 1,
+      "seg": 1,
+      "samples": 94080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706637410.9067,
+        "end": 1792706641330.989
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L02",
+      "scope": "prelude",
+      "session_id": "s_f4a124f479187976",
+      "turn": 1,
+      "seg": 0,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706472859.421,
+        "end": 1792706475260.432
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L02",
+      "scope": "prelude",
+      "session_id": "s_f4a124f479187976",
+      "turn": 1,
+      "seg": 1,
+      "samples": 67200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706475260.3572,
+        "end": 1792706478060.1182
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L02",
+      "scope": "prelude",
+      "session_id": "s_f4a124f479187976",
+      "turn": 1,
+      "seg": 2,
+      "samples": 130560,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706478060.0361,
+        "end": 1792706483500.1086
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L02",
+      "scope": "prelude",
+      "session_id": "s_f4a124f479187976",
+      "turn": 1,
+      "seg": 3,
+      "samples": 44160,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706483500.2468,
+        "end": 1792706485339.523
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L03",
+      "scope": "prelude",
+      "session_id": "s_86d9981ca8789013",
+      "turn": 1,
+      "seg": 0,
+      "samples": 80640,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706511262.076,
+        "end": 1792706514624.167
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L03",
+      "scope": "prelude",
+      "session_id": "s_86d9981ca8789013",
+      "turn": 1,
+      "seg": 1,
+      "samples": 107520,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706514623.9497,
+        "end": 1792706519102.7346
+      }
+    },
+    {
+      "case_n": null,
+      "id": "L03",
+      "scope": "prelude",
+      "session_id": "s_86d9981ca8789013",
+      "turn": 1,
+      "seg": 2,
+      "samples": 105600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792706519102.9734,
+        "end": 1792706523502.879
+      }
+    }
+  ]
+}

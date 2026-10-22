@@ -1,0 +1,50 @@
+{
+  "t4.80-D-limits-20261023-attempts.json": {
+    "bytes": 14008,
+    "sha256": "317066d15a4858ec2ac2f33c1fe3a464d75cceb44c40e59e4c145d85cacff07a"
+  },
+  "t4.80-D-limits-20261023-cleanup.json": {
+    "bytes": 239,
+    "sha256": "284ad2b10f5e916dda5bbd4082e2fb07ea78feca6fae8034cab36d08db9276b2"
+  },
+  "t4.80-D-limits-20261023-delivery-audit.json": {
+    "bytes": 9083,
+    "sha256": "4110a4ae771dbb4a8ab74f86e940ddcca8e4d275092afd2dcc80b2d4a4f78b54"
+  },
+  "t4.80-D-limits-20261023-drain-check.json": {
+    "bytes": 305,
+    "sha256": "5d5f09eb2168d3f21fb6d3af97728b4e9ca6983a313f72c7dbf767c107a633c7"
+  },
+  "t4.80-D-limits-20261023-provenance.json": {
+    "bytes": 1984,
+    "sha256": "cbb3447719943c10cbbdcaf47c5ff2cc5aa8d08193461a1ab7cb8f86f6876335"
+  },
+  "t4.80-D-limits-20261023-server.log": {
+    "bytes": 6029,
+    "sha256": "4597460e871b6a9432768afd85d23babffab078072906a6ca2faf50a5588f1cf"
+  },
+  "t4.80-D-limits-20261023-setup-audit.json": {
+    "bytes": 27317,
+    "sha256": "98152cb9c226ea9cf28954a3ad2d406c5454e063c1461102d75af89bfebdd819"
+  },
+  "t4.80-D-limits-20261023-trace.jsonl": {
+    "bytes": 17030,
+    "sha256": "a11aaac10fd699287ac31ef0c4c98a13cec055894d466b3360aeccd473c3f0de"
+  },
+  "t4.80-D-limits-20261023-usage-after-shutdown.json": {
+    "bytes": 452,
+    "sha256": "91c2f40f93ead6a09005cb2b3ddb76f10c25b8f5af4d1197be1fadb3ca102bad"
+  },
+  "t4.80-D-limits-20261023-usage-before.json": {
+    "bytes": 435,
+    "sha256": "f0c592b9e34d2326a70ae13c31fc05139c2d4ab206115442956908288e130b60"
+  },
+  "t4.80-D-limits-20261023-usage-final-diff.json": {
+    "bytes": 636,
+    "sha256": "4180c8b40448f3c4718656787d5e2cf93e67d01376b2558cf56728bf8b68bee4"
+  },
+  "t4.80-D-limits-20261023.json": {
+    "bytes": 89653,
+    "sha256": "528e8a9cd2ed6ba24381274dea719c6e2a0fec664a472a7f6ae59eb9f84dfe6c"
+  }
+}
