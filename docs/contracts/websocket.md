@@ -1,6 +1,6 @@
 # Hợp đồng WebSocket giữa trang và máy chủ (T2.3, bản nháp v1)
 
-Người viết: la-frontend. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào thiết kế GĐ1**.
+Người viết: la-frontend. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào thiết kế GĐ1**. Phía máy chủ đã có khung chạy được ở `server/app/` (T2.7).
 Liên quan: `docs/spike/frontend.md` (T1.4), `docs/spike/voice.md` (T1.1–T1.2), `PLAN.md` mục 2.
 
 ## 1. Nguyên tắc
@@ -117,7 +117,7 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 ```
 - `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
 - `frame`: tham số lấy khung nằm ở `config.toml` của máy chủ. Trang dùng các giá trị này thay cho mặc định của nó.
-- `resumed: true`: máy chủ còn giữ phiên cũ. Ngay sau `welcome`, máy chủ gửi `history`, `cost`, và `frame_request` nếu đang chia sẻ.
+- `resumed: true`: máy chủ còn giữ phiên cũ. Ngay sau `welcome`, máy chủ gửi `history` và `cost`. Máy chủ không gửi `frame_request` ở đây, vì trang tự gửi khung `reason = 6` sau khi kết nối lại (mục 5).
 
 ### 4.2 Giữ kết nối
 - **`ping`** (trang → máy chủ) mỗi 5 s: `{"type": "ping", "t_ms": 1792670400123}`.
@@ -138,7 +138,9 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
 - `listen` chuyển sang `paused`: trang ngừng gửi AUDIO_IN và tắt track micro (`enabled = false`). Máy chủ đặt lại VAD và bỏ câu đang nói dở. Lúc đang tạm nghe thì không bật lại bằng giọng nói được, chỉ bằng nút hoặc phím tắt.
 
 ### 4.4 Lượt nói, chữ và nói chen
-Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lượt mới bắt đầu khi VAD báo có người nói, hoặc khi người dùng gõ chữ.
+Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lượt mới bắt đầu khi VAD báo có người nói, hoặc khi người dùng gõ chữ. Voice và brain lấy số từ cùng một bộ đếm của phiên (`next_turn()` ở `server/app/session.py`), nên hai nguồn không trùng số.
+
+**Thứ tự giữa các message:** `state`, `user_text` và TTS do voice gửi; `assistant_text`, `assistant_done` và `cost` do brain gửi. Thứ tự giữa hai nhóm này **không cố định**. Ví dụ, `state idle` có thể đến trước `assistant_done`. Khi bị nói chen, `state user_speaking` của lượt mới đến trước `assistant_done` của lượt cũ. Trang ghép message theo `turn`, không theo thứ tự đến.
 
 **`state`** (máy chủ → trang): dùng cho đèn trạng thái.
 ```json
@@ -264,6 +266,9 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
 | `too_large` | warn | Message vượt giới hạn ở mục 7, đã bị bỏ |
+| `server_error` | error | Máy chủ lỗi khi xử lý một message. Kết nối vẫn giữ |
+
+Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nối, để gói sai liên tục không làm ngập trang.
 
 `message` là câu tiếng Việt để hiện thẳng lên trang. Câu chữ cuối cùng do la-po chốt ở `docs/spec/ui-copy.md`.
 
@@ -352,12 +357,13 @@ trang  ── FRAME_IN reason 6, rồi AUDIO_IN tiếp ──▶
 | Phần | Người làm |
 |---|---|
 | Phía trang: mã hoá và giải mã, kết nối lại, phát TTS, `tts_state` | la-frontend (`web/`) |
-| Phía máy chủ: endpoint `/ws`, kiểm `Origin`, phiên, định tuyến message | la-lead chỉ định (đề xuất la-voice hoặc la-brain, ở `server/`) |
+| Phía máy chủ: endpoint `/ws`, kiểm `Origin`, phiên, định tuyến message, `frame_request` lúc bắt đầu nói | la-frontend (`server/app/`, quyết định L-02, L-03) |
+| Bộ điều phối lượt nói (voice → brain → TTS) | la-brain (`server/brain/`, L-02) |
 | VAD, `frame_request` khi bắt đầu nói, `tts_stop`, TTS_OUT | la-voice |
 | `assistant_text`, `cost`, `profile`, `notice` budget và provider | la-brain |
 | Test hợp đồng: gói mẫu và kiểm header ở cả hai đầu | la-qa |
 
 ## 10. Câu hỏi mở cho la-lead
-1. Ai viết endpoint `/ws` và phần quản lý phiên phía máy chủ?
-2. Có giữ ô gõ chữ (`text_in`) trong MVP không? Đề xuất: có, vì rẻ và tiện khi không muốn nói.
+1. ~~Ai viết endpoint `/ws`?~~ Đã chốt ở L-02: la-frontend.
+2. Có giữ ô gõ chữ (`text_in`) trong MVP không? Đề xuất: có, vì rẻ và tiện khi không muốn nói. Khung `server/app/` đã hỗ trợ.
 3. Giữ phiên 10 phút và gửi lại 20 lượt lịch sử có hợp không?
