@@ -770,3 +770,29 @@ def test_voice_cost_muon_sau_dung_phien_van_toi_brain(server):
                                      "vnd": 4.1, "status": "estimated"})
             assert nhan == ["voice.cost"], nhan
     run(t())
+
+
+def test_moc_tts_first_byte_truoc_khi_giao_byte():
+    """T4.87: mốc tts_first_byte lấy TRƯỚC khi giao byte cho socket, nên client không thể báo phát (playback_start)
+    trước mốc này. Trước đây lấy sau `await send_bytes` → dưới tải, playback_start < tts_first_byte."""
+    from server.app.session import Conn
+
+    async def t():
+        vao_socket = []
+
+        class WsGia:
+            async def send_bytes(self, pkt):
+                vao_socket.append(P.now_ms())        # lúc byte tới socket: client có thể đọc từ đây
+                await asyncio.sleep(0.02)            # task ghi bị chậm lại (máy bận)
+
+            async def send_text(self, s):
+                pass
+
+        moc = []
+        c = Conn(WsGia(), on_tts_sent=lambda turn, t_ms: moc.append((turn, t_ms)))
+        c.send_tts(3, 0, 24000, b"\x00\x00" * 480)
+        await asyncio.sleep(0.1)
+        c.q.put_nowait(None)
+        await c.writer
+        assert moc and moc[0][0] == 3 and moc[0][1] <= vao_socket[0]
+    asyncio.run(t())

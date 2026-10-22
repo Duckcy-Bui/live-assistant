@@ -14,7 +14,7 @@ from server.brain.ledger import BudgetLedger
 from server.brain.providers import StreamEvent, Usage
 from server.brain.runtime import OperationalTrace, RuntimeFactory
 
-from .conftest import page, run_server
+from .conftest import IDLE_THAT, page, run_server
 
 REPO = Path(__file__).resolve().parents[3]
 TRA_LOI = "Bạn mở file README ở thư mục gốc. Sau đó chạy lệnh cài đặt."
@@ -89,7 +89,7 @@ def test_brain_that_voice_gia_go_chu():
                   "timing:", done.get("timing"))
 
     with tempfile.TemporaryDirectory() as tmp:
-        with run_server(speed=5.0, brain_factory=brain_that(Path(tmp))) as (port, _):
+        with run_server(speed=5.0, brain_factory=brain_that(Path(tmp)), idle_timeout_s=IDLE_THAT) as (port, _):
             asyncio.run(asyncio.wait_for(t(port), 40))
     assert FakeProvider.calls, "brain không gọi provider"
 
@@ -117,6 +117,6 @@ def test_brain_that_voice_that_qua_ws():
             assert done["text"].strip()
 
     with tempfile.TemporaryDirectory() as tmp:
-        with run_server(speed=1.0, voice_factory=voice_that(), brain_factory=brain_that(Path(tmp))) as (port, _):
+        with run_server(speed=1.0, voice_factory=voice_that(), brain_factory=brain_that(Path(tmp)), idle_timeout_s=IDLE_THAT) as (port, _):
             asyncio.run(asyncio.wait_for(t(port), 60))
     assert FakeProvider.calls

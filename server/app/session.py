@@ -148,7 +148,7 @@ def _obs_meta(msg: dict) -> dict | None:
 class Conn:
     """Một kết nối WebSocket. Mọi lần gửi đi qua một hàng đợi và một task ghi duy nhất để giữ thứ tự."""
 
-    def __init__(self, ws, on_tts_sent: Callable[[int], None] | None = None):
+    def __init__(self, ws, on_tts_sent: Callable[[int, float], None] | None = None):
         self.ws = ws
         self.q: asyncio.Queue = asyncio.Queue()
         self.tts_seq = 0
@@ -181,10 +181,13 @@ class Conn:
                     self.sent_json += 1
                 else:
                     pkt, turn = item
+                    # T4.87: lấy mốc TRƯỚC khi giao byte cho socket. Lấy sau `await` thì client (cùng máy) có thể
+                    # nhận gói và báo tts_state start trước khi task này chạy tiếp → playback_start < tts_first_byte.
+                    t_ms = P.now_ms()
                     await self.ws.send_bytes(pkt)
                     self.sent_bytes += len(pkt)
                     if self.on_tts_sent:
-                        self.on_tts_sent(turn)
+                        self.on_tts_sent(turn, t_ms)
         except Exception as e:  # kết nối đã đứt
             log.info("ngừng ghi: %s", type(e).__name__)
         finally:
@@ -293,8 +296,8 @@ class AppSession:
         while len(self._timing) > self.MAX_TURNS_KEPT:
             self._timing.popitem(last=False)
 
-    def _on_tts_sent(self, turn: int) -> None:
-        self._mark(turn, "tts_first_byte_ms", P.now_ms())
+    def _on_tts_sent(self, turn: int, t_ms: float | None = None) -> None:
+        self._mark(turn, "tts_first_byte_ms", P.now_ms() if t_ms is None else t_ms)
 
     def latest_frame(self) -> Frame | None:
         return self._frame

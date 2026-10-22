@@ -19,7 +19,7 @@ from server.app.protocol import TtsOut
 from server.voice.config import SttConfig, TtsConfig, VoiceConfig
 from server.voice.stt import Stt
 
-from .conftest import page, run_server
+from .conftest import IDLE_THAT, page, run_server
 from .test_voice_that import ScriptedModel, load_pcm16
 
 
@@ -52,7 +52,7 @@ def test_m1_m4_fixture_full_duplex_noi_chen():
                 await p.send({"type": "tts_state", "turn": turn, "seg": first.seg, "state": "stopped",
                               "played_ms": 1000, "t_ms": P.now_ms()})
 
-        with run_server(speed=1.0, think_s=0.05, voice_factory=vf, features={"barge_in": True}) as (port, _):
+        with run_server(speed=1.0, think_s=0.05, voice_factory=vf, features={"barge_in": True}, idle_timeout_s=IDLE_THAT) as (port, _):
             asyncio.run(asyncio.wait_for(t(port), 60))
         rows = [json.loads(x) for x in trace.read_text().splitlines()]
         assert rows, "vad_trace_path không có dòng nào"

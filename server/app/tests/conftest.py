@@ -18,6 +18,9 @@ from server.app.fakes import fake_factories
 from server.app.ws import AppConfig, create_app
 
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 2000
+# T4.87: ngưỡng idle cho test chạy module thật (VAD/STT/brain thật): như máy chủ thật (15 s), vì client test không
+# ping nền. Các test khác giữ 3 s để kiểm idle nhanh.
+IDLE_THAT = 15.0
 
 
 def _free_port() -> int:
