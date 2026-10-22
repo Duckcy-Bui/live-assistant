@@ -1,0 +1,28 @@
+{
+ "from": "2026-10-23T02:24:27+07:00",
+ "to": "2026-10-23T02:34:03+07:00",
+ "shop_delta_vnd": 216.164,
+ "note": "delta của cả key (L-42: dùng chung với AB Slides); đối chiếu log usage theo request của shop",
+ "ledger_delta_vnd": 232.6846,
+ "diff_vnd": 16.5206,
+ "diff_pct": 7.64,
+ "within_10pct": true,
+ "ledger_unknown_delta_vnd": 20.1053,
+ "ledger_known_delta_vnd": 212.5793,
+ "shop_minus_known_vnd": 3.5847,
+ "unknown_billed_ratio": 0.178,
+ "ledger_delta_by_status": {
+  "estimated": {
+   "count": 26,
+   "vnd": 212.5793
+  },
+  "final": {
+   "count": 54,
+   "vnd": 0.0
+  },
+  "unknown": {
+   "count": 1,
+   "vnd": 20.1053
+  }
+ }
+}

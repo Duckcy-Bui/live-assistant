@@ -1,0 +1,2176 @@
+{
+  "schema_version": 1,
+  "server_revision": "efa4b2b",
+  "runner_revision": "adcdfd5",
+  "jpeg_quality": 90,
+  "session_elapsed_s": 519.0567531509987,
+  "planned_cases": 22,
+  "executed_scored_cases": 22,
+  "unrun_cases": [],
+  "successful_scored_cases": 21,
+  "prelude_turns": 2,
+  "sessions": 22,
+  "regular_over_6s_observed": 1,
+  "regular_missing_timing": 1,
+  "summary_observed": {
+    "by_mode": {
+      "key": {
+        "n_turns": 10,
+        "n_timing": 10,
+        "n_missing_or_invalid_timing": 0,
+        "p50_final_to_tts_first_byte_ms": 4461.5,
+        "p90_final_to_tts_first_byte_ms": 5135,
+        "missing_turns": 0,
+        "lost_sentences": 0,
+        "tts_failed_sentences": 0,
+        "sentence_loss_unknown_turns": 0,
+        "unplayed_sentences": 0,
+        "unacked_sentences": 0,
+        "partial_sentences": 0,
+        "interrupted_turns": 0,
+        "think_route_confirmed": null,
+        "fallback_count": 0,
+        "deferred_sentences": 0
+      },
+      "silence": {
+        "n_turns": 10,
+        "n_timing": 9,
+        "n_missing_or_invalid_timing": 1,
+        "p50_final_to_tts_first_byte_ms": 110,
+        "p90_final_to_tts_first_byte_ms": 5573,
+        "missing_turns": 1,
+        "lost_sentences": 0,
+        "tts_failed_sentences": 0,
+        "sentence_loss_unknown_turns": 0,
+        "unplayed_sentences": 0,
+        "unacked_sentences": 0,
+        "partial_sentences": 0,
+        "interrupted_turns": 1,
+        "think_route_confirmed": null,
+        "fallback_count": 0,
+        "deferred_sentences": 0
+      },
+      "think": {
+        "n_turns": 2,
+        "n_timing": 2,
+        "n_missing_or_invalid_timing": 0,
+        "p50_final_to_tts_first_byte_ms": 3705.5,
+        "p90_final_to_tts_first_byte_ms": 4273,
+        "missing_turns": 0,
+        "lost_sentences": 0,
+        "tts_failed_sentences": 0,
+        "sentence_loss_unknown_turns": 0,
+        "unplayed_sentences": 0,
+        "unacked_sentences": 0,
+        "partial_sentences": 0,
+        "interrupted_turns": 0,
+        "think_route_confirmed": 0,
+        "fallback_count": 0,
+        "deferred_sentences": 0
+      }
+    },
+    "ledger_delta_vnd": 232.68456249999997,
+    "unknown_delta_vnd": 20.1053125,
+    "quantile_method": "p50 median; p90 nearest-rank; missing timings excluded and counted"
+  },
+  "segments_scored": {
+    "played": 48
+  },
+  "segments_prelude": {
+    "played": 6
+  },
+  "zero_audio_scored_cases": [
+    {
+      "id": "N01",
+      "mode": "silence"
+    }
+  ],
+  "engine_counts_scored_inferred": {
+    "vieneu_local": 21
+  },
+  "tts_fallback_logs": 0,
+  "tts_hedge_logs": 0,
+  "tts_errors": 0,
+  "gemini_in_log": 0,
+  "llm_attempts": 27,
+  "llm_outcomes": {
+    "complete": 26,
+    "header_timeout": 1
+  },
+  "llm_discard_reasons": {
+    "total_turn_timeout": 1,
+    "hedge_lost": 3
+  },
+  "llm_models_started": {
+    "claude-haiku-4-5-20251001": 27
+  },
+  "money": {
+    "from": "2026-10-23T02:24:27+07:00",
+    "to": "2026-10-23T02:34:03+07:00",
+    "shop_delta_vnd": 216.164,
+    "note": "delta của cả key (L-42: dùng chung với AB Slides); đối chiếu log usage theo request của shop",
+    "ledger_delta_vnd": 232.6846,
+    "diff_vnd": 16.5206,
+    "diff_pct": 7.64,
+    "within_10pct": true,
+    "ledger_unknown_delta_vnd": 20.1053,
+    "ledger_known_delta_vnd": 212.5793,
+    "shop_minus_known_vnd": 3.5847,
+    "unknown_billed_ratio": 0.178,
+    "ledger_delta_by_status": {
+      "estimated": {
+        "count": 26,
+        "vnd": 212.5793
+      },
+      "final": {
+        "count": 54,
+        "vnd": 0.0
+      },
+      "unknown": {
+        "count": 1,
+        "vnd": 20.1053
+      }
+    }
+  },
+  "shop_usage_gets_total": 26,
+  "acceptance": "UNASSESSED_G202_FAILED_ONE_SLOW_ONE_NO_AUDIO",
+  "key_attribution": "dedicated_Live_Assistant_key_L43; diff.note is historical wording only",
+  "rows": [
+    {
+      "id": "C01",
+      "mode": "key",
+      "session_id": "s_d607f4ab2dfec0d9",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.1445,
+      "shop_delta_run_vnd": 8.1445,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 4824,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "4d34ac75-b3de-4f35-a893-60eb52cd5bb3",
+          "source": "primary",
+          "at_ms": 1792697110438.6995,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "4d34ac75-b3de-4f35-a893-60eb52cd5bb3",
+          "source": "primary",
+          "at_ms": 1792697114179.926,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "4d34ac75-b3de-4f35-a893-60eb52cd5bb3",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697115941.254,
+          "cost": {
+            "credit_usd": "0.002505",
+            "vnd": "8.141250",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2110,
+            "output_tokens": 79,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 198,
+          "ttft_ms": 3740.998634999414,
+          "elapsed_ms": 5502.574162997917,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "C02",
+      "mode": "silence",
+      "session_id": "s_f7d1f1d411f62bbc",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Bài test chụp vì sao?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.905,
+      "shop_delta_run_vnd": 17.0495,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 18,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "2c58c186-3c80-41dd-ad86-3d5f3e0cce89",
+          "source": "primary",
+          "at_ms": 1792697130184.9287,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "2c58c186-3c80-41dd-ad86-3d5f3e0cce89",
+          "source": "primary",
+          "at_ms": 1792697133341.2222,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "2c58c186-3c80-41dd-ad86-3d5f3e0cce89",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697135877.9155,
+          "cost": {
+            "credit_usd": "0.00274",
+            "vnd": "8.90500",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2095,
+            "output_tokens": 129,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 358,
+          "ttft_ms": 3156.1536869994598,
+          "elapsed_ms": 5692.9969920020085,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "C03",
+      "mode": "key",
+      "session_id": "s_edaae8ff6e2de655",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Có thể nói toàn bộ test đều đạt chưa?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.982,
+      "shop_delta_run_vnd": 25.0315,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3834,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "13572a5e-a773-4a2c-83df-4dd5b66d3d97",
+          "source": "primary",
+          "at_ms": 1792697156834.6157,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "13572a5e-a773-4a2c-83df-4dd5b66d3d97",
+          "source": "primary",
+          "at_ms": 1792697159696.523,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "13572a5e-a773-4a2c-83df-4dd5b66d3d97",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697160709.499,
+          "cost": {
+            "credit_usd": "0.002456",
+            "vnd": "7.982000",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2106,
+            "output_tokens": 70,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 184,
+          "ttft_ms": 2861.807781002426,
+          "elapsed_ms": 3874.899861002632,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "C04",
+      "mode": "silence",
+      "session_id": "s_e39fdffa5788f13b",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Thang đầy đang nghe ở điện trì nào.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.54,
+      "shop_delta_run_vnd": 32.5715,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 183,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "78392eb6-25b3-441d-be8a-ed235499d08a",
+          "source": "primary",
+          "at_ms": 1792697176542.471,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "78392eb6-25b3-441d-be8a-ed235499d08a",
+          "source": "primary",
+          "at_ms": 1792697179721.701,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "78392eb6-25b3-441d-be8a-ed235499d08a",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697181672.5425,
+          "cost": {
+            "credit_usd": "0.002319",
+            "vnd": "7.536750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2104,
+            "output_tokens": 43,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 90,
+          "ttft_ms": 3179.14242599727,
+          "elapsed_ms": 5130.0816259972635,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "C05",
+      "mode": "key",
+      "session_id": "s_82b0d7f35b11dae7",
+      "turn": 2,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Anh mới khác ảnh Terminal A ở lỗi nào?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 9.022,
+      "shop_delta_run_vnd": 50.4725,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3770,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "3c25aede-4f4c-4196-99fa-a79ebbf7cb94",
+          "source": "primary",
+          "at_ms": 1792697219637.099,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "3c25aede-4f4c-4196-99fa-a79ebbf7cb94",
+          "source": "primary",
+          "at_ms": 1792697222378.1765,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "3c25aede-4f4c-4196-99fa-a79ebbf7cb94",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697224222.4563,
+          "cost": {
+            "credit_usd": "0.002775",
+            "vnd": "9.018750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2270,
+            "output_tokens": 101,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 259,
+          "ttft_ms": 2740.9963509999216,
+          "elapsed_ms": 4585.378411997226,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "C04",
+      "mode": "think",
+      "session_id": "s_96429f530d2849dd",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Nghĩ kĩ, trang này đang nghe ở địa chỉ nào?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.8845,
+      "shop_delta_run_vnd": 58.357,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 4273,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "d35c6d49-b4e7-4dc6-98d7-27517f07b70c",
+          "source": "primary",
+          "at_ms": 1792697242376.1377,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "d35c6d49-b4e7-4dc6-98d7-27517f07b70c",
+          "source": "primary",
+          "at_ms": 1792697245602.3843,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "d35c6d49-b4e7-4dc6-98d7-27517f07b70c",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697247458.3909,
+          "cost": {
+            "credit_usd": "0.002426",
+            "vnd": "7.884500",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2111,
+            "output_tokens": 63,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 153,
+          "ttft_ms": 3226.111611002125,
+          "elapsed_ms": 5082.2694250018685,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N01",
+      "mode": "silence",
+      "session_id": "s_40cc1740f4041fec",
+      "turn": 1,
+      "model": null,
+      "stt": "Có thể kết luận, import đã hoạt động chưa.",
+      "error": null,
+      "reason": "error",
+      "interrupted": true,
+      "sentences_total": 0,
+      "sentences_played": 0,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 4.0495,
+      "shop_delta_run_vnd": 62.4065,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": null,
+      "over_6s": null,
+      "first_sentence_engine": null,
+      "engine_evidence": null,
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "08cd3877-2629-49de-b1ae-7c768f5e6de3",
+          "source": "primary",
+          "at_ms": 1792697262601.612,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "08cd3877-2629-49de-b1ae-7c768f5e6de3",
+          "source": "primary",
+          "at_ms": 1792697265541.4775,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "08cd3877-2629-49de-b1ae-7c768f5e6de3",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": "total_turn_timeout",
+          "at_ms": 1792697275393.8738,
+          "cost": {
+            "credit_usd": "0.002691",
+            "vnd": "8.745750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2106,
+            "output_tokens": 117,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 321,
+          "ttft_ms": 2939.7263989994826,
+          "elapsed_ms": 12792.27348099812,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N02",
+      "mode": "key",
+      "session_id": "s_77914d340f395d6a",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Ở bao nhiêu người đã trả lời khảo sát?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 18.2065,
+      "shop_delta_run_vnd": 80.613,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 8031,
+      "over_6s": true,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "83b9ae49-557f-48af-8a7b-ae4ec9115e16",
+          "source": "primary",
+          "at_ms": 1792697282412.4546,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "66e0170e-7f81-40d6-b114-0f6908549bf8",
+          "source": "hedge",
+          "at_ms": 1792697286312.8508,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "66e0170e-7f81-40d6-b114-0f6908549bf8",
+          "source": "hedge",
+          "at_ms": 1792697289314.028,
+          "hedged": true,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "83b9ae49-557f-48af-8a7b-ae4ec9115e16",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "header_timeout",
+          "discard_reason": "hedge_lost",
+          "at_ms": 1792697290433.6506,
+          "cost": null,
+          "usage": null,
+          "usage_basis": null,
+          "output_bytes": 0,
+          "ttft_ms": null,
+          "elapsed_ms": 8021.198655998887,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "66e0170e-7f81-40d6-b114-0f6908549bf8",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "hedge",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697292293.48,
+          "cost": {
+            "credit_usd": "0.00291",
+            "vnd": "9.45750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2110,
+            "output_tokens": 160,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 401,
+          "ttft_ms": 3001.0832350017154,
+          "elapsed_ms": 5980.652883001312,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N03",
+      "mode": "silence",
+      "session_id": "s_fc0cf9bf8b7f8ee0",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Nên làm việc nào trước theo bảng này.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.5345,
+      "shop_delta_run_vnd": 89.1475,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 9,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "675c4884-6717-4ea8-8ac0-bf3a7413acee",
+          "source": "primary",
+          "at_ms": 1792697311685.2546,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "675c4884-6717-4ea8-8ac0-bf3a7413acee",
+          "source": "primary",
+          "at_ms": 1792697315021.6135,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "675c4884-6717-4ea8-8ac0-bf3a7413acee",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697317624.324,
+          "cost": {
+            "credit_usd": "0.002626",
+            "vnd": "8.534500",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2106,
+            "output_tokens": 104,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 248,
+          "ttft_ms": 3336.2506039993605,
+          "elapsed_ms": 5939.085469999554,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N04",
+      "mode": "key",
+      "session_id": "s_0a676e0af273a37c",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Đọc mã mẫu đã đủ để ghi nhịp thu chưa?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 4.056,
+      "shop_delta_run_vnd": 93.2035,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3791,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "6452d5d0-b6a0-4688-935e-5d370bdd1153",
+          "source": "primary",
+          "at_ms": 1792697332600.1587,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "6452d5d0-b6a0-4688-935e-5d370bdd1153",
+          "source": "primary",
+          "at_ms": 1792697335566.6965,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "6452d5d0-b6a0-4688-935e-5d370bdd1153",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697337033.9792,
+          "cost": {
+            "credit_usd": "0.002356",
+            "vnd": "7.657000",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2106,
+            "output_tokens": 50,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 142,
+          "ttft_ms": 2966.4428510004655,
+          "elapsed_ms": 4433.8336840010015,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N05",
+      "mode": "silence",
+      "session_id": "s_3fc1cf1acccb7f3d",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Bóm tắt bộ dữ liệu và kết quả trong ảnh.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 4,
+      "sentences_played": 4,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 12.87,
+      "shop_delta_run_vnd": 106.0735,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 5573,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "7c815622-5575-46d7-b54e-db6f9c66400e",
+          "source": "primary",
+          "at_ms": 1792697352982.436,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "7c815622-5575-46d7-b54e-db6f9c66400e",
+          "source": "primary",
+          "at_ms": 1792697355494.884,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "7c815622-5575-46d7-b54e-db6f9c66400e",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697363008.7405,
+          "cost": {
+            "credit_usd": "0.002851",
+            "vnd": "9.265750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2106,
+            "output_tokens": 149,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 351,
+          "ttft_ms": 2512.3003869994136,
+          "elapsed_ms": 10026.317930001824,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "D01",
+      "mode": "key",
+      "session_id": "s_69e7cfec960ad9dd",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Ốm tắt bọn này trong một câu.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 4.095,
+      "shop_delta_run_vnd": 110.1685,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3959,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "2fd488ba-59ae-4033-b99f-f9c091c802dd",
+          "source": "primary",
+          "at_ms": 1792697383205.1914,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "2fd488ba-59ae-4033-b99f-f9c091c802dd",
+          "source": "primary",
+          "at_ms": 1792697386311.1082,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "2fd488ba-59ae-4033-b99f-f9c091c802dd",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697387657.0872,
+          "cost": {
+            "credit_usd": "0.002429",
+            "vnd": "7.894250",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2129,
+            "output_tokens": 60,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 131,
+          "ttft_ms": 3105.7789610022155,
+          "elapsed_ms": 4451.912640000955,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "D02",
+      "mode": "silence",
+      "session_id": "s_fd01c71dc217a31a",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 11.5505,
+      "shop_delta_run_vnd": 121.719,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 5,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "4f23b9eb-5384-415d-904a-8087871a9dc0",
+          "source": "primary",
+          "at_ms": 1792697405210.6829,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "4f23b9eb-5384-415d-904a-8087871a9dc0",
+          "source": "primary",
+          "at_ms": 1792697408487.3691,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "4f23b9eb-5384-415d-904a-8087871a9dc0",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697409585.4922,
+          "cost": {
+            "credit_usd": "0.002383",
+            "vnd": "7.744750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2138,
+            "output_tokens": 49,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 109,
+          "ttft_ms": 3276.5934229973936,
+          "elapsed_ms": 4374.822093999683,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "D03",
+      "mode": "key",
+      "session_id": "s_1b0ba735b740b12d",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Tóm tắt chạm thái báo cáo.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 16.9715,
+      "shop_delta_run_vnd": 138.6905,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 5041,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "83b010b5-fe45-4345-af64-8146a878f289",
+          "source": "primary",
+          "at_ms": 1792697424157.6475,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "e5767f2e-807f-4403-a94b-1a73c50a1018",
+          "source": "hedge",
+          "at_ms": 1792697428058.8022,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "83b010b5-fe45-4345-af64-8146a878f289",
+          "source": "primary",
+          "at_ms": 1792697428261.626,
+          "hedged": true,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "83b010b5-fe45-4345-af64-8146a878f289",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697430498.1746,
+          "cost": {
+            "credit_usd": "0.002699",
+            "vnd": "8.771750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2129,
+            "output_tokens": 114,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 299,
+          "ttft_ms": 4103.862963998836,
+          "elapsed_ms": 6340.546426999936,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "e5767f2e-807f-4403-a94b-1a73c50a1018",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "hedge",
+          "outcome": "complete",
+          "discard_reason": "hedge_lost",
+          "at_ms": 1792697433435.8247,
+          "cost": {
+            "credit_usd": "0.002679",
+            "vnd": "8.706750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2129,
+            "output_tokens": 110,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 308,
+          "ttft_ms": 2647.902705000888,
+          "elapsed_ms": 5377.0369610028865,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "D04",
+      "mode": "silence",
+      "session_id": "s_d0af4d3ed0db0ffd",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Bài liệu đã lưu chưa? Tôi nên làm gì?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.8585,
+      "shop_delta_run_vnd": 146.549,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 137,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "87fb355c-f1ba-4eca-9407-c1584a2b289c",
+          "source": "primary",
+          "at_ms": 1792697447241.1868,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "87fb355c-f1ba-4eca-9407-c1584a2b289c",
+          "source": "primary",
+          "at_ms": 1792697450900.1116,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "87fb355c-f1ba-4eca-9407-c1584a2b289c",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697452161.728,
+          "cost": {
+            "credit_usd": "0.002418",
+            "vnd": "7.858500",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2133,
+            "output_tokens": 57,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 126,
+          "ttft_ms": 3658.825929000159,
+          "elapsed_ms": 4920.56093499923,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "D05",
+      "mode": "key",
+      "session_id": "s_5255257b01d1262b",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Trong tên mẫu bao nhiêu, gồm những phần nào?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.9365,
+      "shop_delta_run_vnd": 154.4855,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 4573,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "500a2f9a-9d93-4038-8b67-16263e033e53",
+          "source": "primary",
+          "at_ms": 1792697468124.5342,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "500a2f9a-9d93-4038-8b67-16263e033e53",
+          "source": "primary",
+          "at_ms": 1792697471378.4856,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "500a2f9a-9d93-4038-8b67-16263e033e53",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697472450.106,
+          "cost": {
+            "credit_usd": "0.002441",
+            "vnd": "7.933250",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2141,
+            "output_tokens": 60,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 128,
+          "ttft_ms": 3253.8612070020463,
+          "elapsed_ms": 4325.588572002744,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "G01",
+      "mode": "silence",
+      "session_id": "s_6d7b8a03a1cec570",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Dòng sổ tay có số tiền bao nhiêu?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.462,
+      "shop_delta_run_vnd": 161.9475,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 13,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "bb4650a3-2f24-4d86-abe2-673a478b06e4",
+          "source": "primary",
+          "at_ms": 1792697487432.5247,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "bb4650a3-2f24-4d86-abe2-673a478b06e4",
+          "source": "primary",
+          "at_ms": 1792697490782.931,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "bb4650a3-2f24-4d86-abe2-673a478b06e4",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697492131.9868,
+          "cost": {
+            "credit_usd": "0.002295",
+            "vnd": "7.458750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2045,
+            "output_tokens": 50,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 125,
+          "ttft_ms": 3350.3080569971644,
+          "elapsed_ms": 4699.473882999882,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "G02",
+      "mode": "key",
+      "session_id": "s_f2fdedd3d31887c4",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Còn trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 14.8525,
+      "shop_delta_run_vnd": 176.8,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 5135,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "e51232e2-b057-4912-9b3f-c5e8f6c355fb",
+          "source": "primary",
+          "at_ms": 1792697508549.8855,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "b029dce5-a484-4758-8162-d43bd114a5e5",
+          "source": "hedge",
+          "at_ms": 1792697512450.9412,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "e51232e2-b057-4912-9b3f-c5e8f6c355fb",
+          "source": "primary",
+          "at_ms": 1792697512634.0923,
+          "hedged": true,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "e51232e2-b057-4912-9b3f-c5e8f6c355fb",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697514013.5435,
+          "cost": {
+            "credit_usd": "0.002357",
+            "vnd": "7.660250",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2052,
+            "output_tokens": 61,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 127,
+          "ttft_ms": 4084.037750999414,
+          "elapsed_ms": 5463.6766069997975,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "b029dce5-a484-4758-8162-d43bd114a5e5",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "hedge",
+          "outcome": "complete",
+          "discard_reason": "hedge_lost",
+          "at_ms": 1792697516173.6704,
+          "cost": {
+            "credit_usd": "0.002212",
+            "vnd": "7.189000",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2052,
+            "output_tokens": 32,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 72,
+          "ttft_ms": 3000.1903390002553,
+          "elapsed_ms": 3722.745252001914,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "G03",
+      "mode": "silence",
+      "session_id": "s_6c7dbc1affda04d7",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 7.215,
+      "shop_delta_run_vnd": 184.015,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 1000,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "eff7e073-4cf9-4696-b76c-4cf9cfd75f2f",
+          "source": "primary",
+          "at_ms": 1792697528676.6472,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "eff7e073-4cf9-4696-b76c-4cf9cfd75f2f",
+          "source": "primary",
+          "at_ms": 1792697532471.1826,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "eff7e073-4cf9-4696-b76c-4cf9cfd75f2f",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697533600.6973,
+          "cost": {
+            "credit_usd": "0.002219",
+            "vnd": "7.211750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2049,
+            "output_tokens": 34,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 66,
+          "ttft_ms": 3794.4536399991193,
+          "elapsed_ms": 4924.06099100117,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "G04",
+      "mode": "key",
+      "session_id": "s_4ac2b7a180e541ae",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Con trỏ vẽ trong ảnh đăng chỉ vào nút nào.",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 1,
+      "sentences_played": 1,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 3.939,
+      "shop_delta_run_vnd": 187.954,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 4350,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "246f28cb-86d9-42b6-863d-97ed39dd35bc",
+          "source": "primary",
+          "at_ms": 1792697549104.8271,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "246f28cb-86d9-42b6-863d-97ed39dd35bc",
+          "source": "primary",
+          "at_ms": 1792697552050.2727,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "246f28cb-86d9-42b6-863d-97ed39dd35bc",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697552818.007,
+          "cost": {
+            "credit_usd": "0.002174",
+            "vnd": "7.065500",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2049,
+            "output_tokens": 25,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 62,
+          "ttft_ms": 2945.1872339996044,
+          "elapsed_ms": 3713.1998889999522,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "G05",
+      "mode": "silence",
+      "session_id": "s_81fedec4e5113a1f",
+      "turn": 2,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Sâu với ảnh A, dòng sổ tay ở ảnh mới thay đổi thế nào?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.593,
+      "shop_delta_run_vnd": 208.1365,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 110,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "f330d4e2-b825-4cd7-a6ae-1b0dbccdcea8",
+          "source": "primary",
+          "at_ms": 1792697589076.2454,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "f330d4e2-b825-4cd7-a6ae-1b0dbccdcea8",
+          "source": "primary",
+          "at_ms": 1792697592679.169,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "f330d4e2-b825-4cd7-a6ae-1b0dbccdcea8",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697594118.5884,
+          "cost": {
+            "credit_usd": "0.002644",
+            "vnd": "8.593000",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2214,
+            "output_tokens": 86,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 175,
+          "ttft_ms": 3602.771436002513,
+          "elapsed_ms": 5042.353619002824,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "N04",
+      "mode": "think",
+      "session_id": "s_a48163eb482a7009",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Nghĩ kĩ, đặt mạng mẫu đã đủ để ghi nghiện thu chưa?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 2,
+      "sentences_played": 2,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.0275,
+      "shop_delta_run_vnd": 216.164,
+      "phase": "scored",
+      "scored": true,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3138,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "07d8bd3a-ae51-47cc-b139-be1531a8725c",
+          "source": "primary",
+          "at_ms": 1792697609361.8816,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "07d8bd3a-ae51-47cc-b139-be1531a8725c",
+          "source": "primary",
+          "at_ms": 1792697611859.8772,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "07d8bd3a-ae51-47cc-b139-be1531a8725c",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697612875.6235,
+          "cost": {
+            "credit_usd": "0.002469",
+            "vnd": "8.024250",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2119,
+            "output_tokens": 70,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 184,
+          "ttft_ms": 2497.7814010017028,
+          "elapsed_ms": 3513.766529998975,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "previous-image",
+      "mode": "key",
+      "session_id": "s_82b0d7f35b11dae7",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Mần hình này đang hiện gì?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 8.879,
+      "shop_delta_run_vnd": 41.4505,
+      "phase": "prelude",
+      "scored": false,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3815,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "fa14c579-5f87-4c2c-9756-185ca6b42fa6",
+          "source": "primary",
+          "at_ms": 1792697196806.1572,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "fa14c579-5f87-4c2c-9756-185ca6b42fa6",
+          "source": "primary",
+          "at_ms": 1792697199838.478,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "fa14c579-5f87-4c2c-9756-185ca6b42fa6",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697201951.5017,
+          "cost": {
+            "credit_usd": "0.002731",
+            "vnd": "8.875750",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2096,
+            "output_tokens": 127,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 334,
+          "ttft_ms": 3032.1500479985843,
+          "elapsed_ms": 5145.361423998111,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    },
+    {
+      "id": "previous-image",
+      "mode": "key",
+      "session_id": "s_81fedec4e5113a1f",
+      "turn": 1,
+      "model": "claude-haiku-4-5-20251001",
+      "stt": "Mần hình này đang hiện gì?",
+      "error": null,
+      "reason": null,
+      "interrupted": false,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "shop_delta_case_vnd": 11.5895,
+      "shop_delta_run_vnd": 199.5435,
+      "phase": "prelude",
+      "scored": false,
+      "jpeg_quality": 90,
+      "final_to_tts_first_byte_ms": 3753,
+      "over_6s": false,
+      "first_sentence_engine": "vieneu_local",
+      "engine_evidence": "inferred_config_primary_plus_complete_log_no_fallback_and_audio",
+      "llm_attempts": [
+        {
+          "type": "attempt_start",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "7788f2c7-c85b-4d1e-8be3-6fc80564d2e8",
+          "source": "primary",
+          "at_ms": 1792697568374.8853,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_selected",
+          "model": "claude-haiku-4-5-20251001",
+          "attempt_id": "7788f2c7-c85b-4d1e-8be3-6fc80564d2e8",
+          "source": "primary",
+          "at_ms": 1792697571121.4133,
+          "hedged": false,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        },
+        {
+          "type": "attempt_end",
+          "attempt_id": "7788f2c7-c85b-4d1e-8be3-6fc80564d2e8",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "outcome": "complete",
+          "discard_reason": null,
+          "at_ms": 1792697573397.3784,
+          "cost": {
+            "credit_usd": "0.002604",
+            "vnd": "8.463000",
+            "status": "estimated"
+          },
+          "usage": {
+            "input_tokens": 2039,
+            "output_tokens": 113,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "usage_basis": null,
+          "output_bytes": 255,
+          "ttft_ms": 2746.41845899896,
+          "elapsed_ms": 5022.510140999657,
+          "group": "claude_code",
+          "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+          "hour": "2026-10-23T02:00+0700"
+        }
+      ],
+      "attempt_association": "start_in_case_window; follow same attempt_id through late drain EOF"
+    }
+  ],
+  "input_sha256": {
+    "t4.29-B-20261023-usage-after.json": "19de18b651c80105184ff56c2ccdd10ccb9e9c3a62baad31412ddd7d1cc78745",
+    "t4.29-B-20261023-22.json": "48053af16f6cac3d1047e6ea58c0d03fb94c45f1776c648383070e408ea65fe1",
+    "t4.29-B-20261023-runtime.json": "217e63d6ed172a39419aa9aca0d45364b05ad8cf8ad7d61e5118413f129a5d89",
+    "t4.29-B-20261023-server-events.log": "fcb4eebf9993078ea071298fa8bedd66ac384c173100eb39adaa7ff37f7bedaf",
+    "t4.29-B-20261023-usage-before.json": "8988f440e3abbde5a7ef4dfa149b74fa9793f78d954258fa6ad4b5f5e4921176",
+    "t4.29-B-20261023-usage-diff.json": "553834fb17692537166691726a2d864405f896f533b5e8beb93284b80204fe9e",
+    "t4.29-B-20261023-llm-trace.jsonl": "106176c519fc66a68ac6a84a5f1c96b6fdac27e5fbba8cdcde10fcaeb8ca50ed"
+  }
+}
