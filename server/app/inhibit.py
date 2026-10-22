@@ -12,6 +12,7 @@ import shutil
 log = logging.getLogger("la.app")
 
 LY_DO = "Live Assistant: phiên đang bật"
+XAC_NHAN_S = 0.3
 
 
 CHE_DO = ("suspend", "idle+suspend")
@@ -38,24 +39,42 @@ class Inhibitor:
     def __init__(self, cmd: list[str] | None):
         self.cmd = cmd
         self.proc: asyncio.subprocess.Process | None = None
+        self._khoa = asyncio.Lock()     # acquire chờ xác nhận XAC_NHAN_S; không cho release/acquire chen giữa
 
     @property
     def active(self) -> bool:
         return self.proc is not None and self.proc.returncode is None
 
     async def acquire(self) -> None:
+        async with self._khoa:
+            await self._acquire()
+
+    async def release(self) -> None:
+        async with self._khoa:
+            await self._release()
+
+    async def _acquire(self) -> None:
         if self.cmd is None or self.active:
             return
         try:
-            self.proc = await asyncio.create_subprocess_exec(*self.cmd, stdin=asyncio.subprocess.DEVNULL,
-                                                             stdout=asyncio.subprocess.DEVNULL,
-                                                             stderr=asyncio.subprocess.DEVNULL)
-            log.info("Bật chặn ngủ/khoá (%s)", self.cmd[0])
+            p = await asyncio.create_subprocess_exec(*self.cmd, stdin=asyncio.subprocess.DEVNULL,
+                                                     stdout=asyncio.subprocess.DEVNULL,
+                                                     stderr=asyncio.subprocess.DEVNULL)
         except OSError as e:
             log.warning("Không bật được chặn ngủ/khoá: %s", type(e).__name__)
             self.proc = None
+            return
+        # Chỉ coi là đã chặn khi tiến trình còn sống sau XAC_NHAN_S (vd không có phiên GNOME thì thoát ngay).
+        try:
+            await asyncio.wait_for(asyncio.shield(p.wait()), XAC_NHAN_S)
+        except asyncio.TimeoutError:
+            self.proc = p
+            log.info("Bật chặn ngủ/khoá (%s)", self.cmd[0])
+            return
+        log.warning("Chặn ngủ/khoá thoát ngay (mã %s)", p.returncode)
+        self.proc = None
 
-    async def release(self) -> None:
+    async def _release(self) -> None:
         p, self.proc = self.proc, None
         if p is None or p.returncode is not None:
             return

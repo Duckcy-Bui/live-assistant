@@ -87,6 +87,15 @@ try {
   const csvTien = await chay('window.__laCsvTien()');
   ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
     csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+  // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
+  const anh = await chay('JSON.stringify(window.__laTien())');
+  const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");
+  ghi(`T5.20: selector dòng tiền ${sel}; ảnh chụp có session_id/rows/tổng máy chủ`,
+    typeof sel === 'string' && sel.endsWith('|uoc_tinh') && (j => j.session_id?.startsWith('s_') && j.dongs.some(d => d.turn === 1 && d.session_id === j.session_id && d.last) && 'session' in j.tong)(JSON.parse(anh)));
+  // ui-copy mục 11: dòng phiên; smoke tắt inhibit nên phải báo chưa giữ được máy thức (không báo thành công)
+  ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
+    (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
+    && (await chu('giu-thuc')) === 'Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.');
 
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
@@ -127,7 +136,9 @@ try {
   await ngu(1500);
   const truocEsc = await soDo();
   await chay("document.getElementById('o-chu').value='nghĩ kỹ giúp mình'; document.getElementById('form-chu').requestSubmit(); true");
-  ghi('ui-copy: lượt Sonnet hiện "Đang nghĩ kỹ…"', await choDen("document.getElementById('den-xu-ly').textContent === 'Đang nghĩ kỹ…'", 5));
+  // L-36/T4.33: model nặng tạm là Haiku → không ghi "Đang nghĩ kỹ…"; chữ về model lấy từ notice thinking_deep
+  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang dùng model nhanh cho câu hỏi này.", không nhận là Sonnet',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đang dùng model nhanh cho câu hỏi này.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
   ghi('text_in: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
   await chay("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true");
   ghi(`ui-copy: Esc "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã hủy câu trả lời');
@@ -220,7 +231,7 @@ try {
 
   // (b) chạm trần tiền: chỉ ngừng gọi API trả tiền, phiên vẫn bật
   await chay("document.getElementById('o-chu').value='giả lập hết tiền'; document.getElementById('form-chu').requestSubmit(); true");
-  await choDen("document.getElementById('den-xu-ly').textContent === 'Đã dừng gọi API thật.'", 3);
+  await choDen("document.getElementById('den-xu-ly').textContent === 'Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.'", 3);
   const a0 = (await soDo()).dem.audioGui;
   await ngu(1000);
   const sauTran = await soDo();
@@ -241,7 +252,7 @@ try {
   ghi('L-34: thấy mất kết nối', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Mất kết nối')", 20));
   may = khoiDongMay();
   await choMay();
-  ghi('L-34: tự kết nối lại sau khi máy chủ khởi động lại', await choDen("document.getElementById('den-ket-noi').textContent === 'Đã kết nối lại.'", 20));
+  ghi('L-34: tự kết nối lại sau khi máy chủ khởi động lại', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Phiên mới — phiên trước không còn để nối lại.')", 20));
   const sauRestart = await soDo();
   ghi(`L-34: phiên mới tự bật với cùng nghe/nhìn (máy chủ: ${sauRestart.mayChuPhien}, micro ${sauRestart.micro.dangMo}, chia sẻ ${sauRestart.manHinh.dangChiaSe})`,
     sauRestart.phien === 'active' && sauRestart.mayChuPhien === 'active' && sauRestart.micro.dangMo && sauRestart.manHinh.dangChiaSe

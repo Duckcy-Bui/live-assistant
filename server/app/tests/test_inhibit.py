@@ -55,7 +55,7 @@ def test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo():
             assert not hub.inhibitor.active, "dừng phiên phải bỏ chặn"
             await p.send({"type": "session_start", "by": "button", "controls": {"vision": "off", "listen": "on"}})
             await p.until_type("session_start")
-            await asyncio.sleep(0.2)
+            await asyncio.sleep(0.6)                   # acquire chờ xác nhận XAC_NHAN_S
             assert hub.inhibitor.active
         # mất kết nối: phiên vẫn bật (đang chờ nối lại) → vẫn chặn; hết session_ttl_s → bỏ chặn
         await asyncio.sleep(0.3)
@@ -70,3 +70,36 @@ def test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo():
             assert not hub.inhibitor.active
     with run_server(inhibit_cmd=GIA, session_ttl_s=1.0, health_poll_s=0.1) as (port, app):
         run(t(port, app))
+
+
+def test_keep_awake_bao_trang_chi_khi_da_xac_nhan():
+    async def t(port):
+        async with page(port) as p:
+            w = await p.hello()
+            assert w["keep_awake"] == {"active": True, "mode": "suspend", "supported": True}
+            await p.send({"type": "session_stop", "by": "button"})
+            ka = await p.until_type("keep_awake")
+            assert ka["active"] is False and ka["supported"] is True
+            await p.send({"type": "session_start", "by": "button", "controls": {"vision": "off", "listen": "on"}})
+            assert (await p.until_type("keep_awake", active=True))["supported"] is True
+    with run_server(inhibit_cmd=GIA, inhibit_mode="suspend") as (port, _):
+        run(t(port))
+
+
+def test_keep_awake_lenh_thoat_ngay_la_chua_giu_duoc():
+    async def t(port):
+        async with page(port) as p:
+            w = await p.hello()
+            assert w["keep_awake"] == {"active": False, "mode": "suspend", "supported": True}
+            await p.send({"type": "session_start", "by": "button", "controls": {"vision": "off", "listen": "on"}})
+            assert (await p.until_type("keep_awake"))["active"] is False   # vẫn báo (force) để trang thôi chờ
+    with run_server(inhibit_cmd=[sys.executable, "-c", "pass"], inhibit_mode="suspend") as (port, _):
+        run(t(port))
+
+
+def test_keep_awake_tat_trong_cau_hinh():
+    async def t(port):
+        async with page(port) as p:
+            assert (await p.hello())["keep_awake"] == {"active": False, "mode": None, "supported": False}
+    with run_server() as (port, _):
+        run(t(port))

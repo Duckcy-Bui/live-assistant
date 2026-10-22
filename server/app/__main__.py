@@ -102,6 +102,7 @@ def main() -> None:
         from .inhibit import default_inhibit_cmd
         try:
             cfg.inhibit_cmd = default_inhibit_cmd(che_do)
+            cfg.inhibit_mode = che_do
         except ValueError as e:
             print(f"Lỗi cấu hình: {e}", file=sys.stderr)
             sys.exit(EXIT_CAU_HINH)

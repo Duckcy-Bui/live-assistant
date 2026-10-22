@@ -144,6 +144,7 @@ class Conn:
         self.sent_json = 0
         self.sent_bytes = 0
         self.on_tts_sent = on_tts_sent
+        self.welcomed = False      # Hub chỉ đẩy tin trạng thái (keep_awake) sau welcome
         self.writer = asyncio.create_task(self._write())
 
     def send_json(self, msg: dict) -> None:

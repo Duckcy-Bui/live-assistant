@@ -380,6 +380,9 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `turn_cancelled` | info | Đã hủy lượt (vd L-25 quá 12 s chưa có tiếng) |
 | `voice_command` | info | T5.1: brain xác nhận một lệnh nói bằng chữ (vd đã đổi hồ sơ); trang hiện `message` của brain. Voice gọi `finish_control(turn)`, không đọc thành tiếng |
 | `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
+| `thinking_deep` | info | L-11 lượt nặng (brain gửi). Theo L-36/T4.33 model nặng tạm là Haiku; trang hiện `message` của brain ("Đang dùng model nhanh cho câu hỏi này."), không tự ghi "Đang nghĩ kỹ…" |
+| `llm_drain_incomplete` | warn | T4.33/L-36: stream LLM đang đọc nốt ở nền để tính đủ tiền bị ép đóng. Trang: "Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần." |
+| `stt_recovering` / `stt_recovered` / `stt_unavailable` | warn / info / error | Voice (voice.md mục 13) đang khôi phục / đã khôi phục / chưa khôi phục được nhận giọng nói. Câu chữ ui-copy mục 12 |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
@@ -598,6 +601,20 @@ Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
 | Nhãn nháp | "Chưa lưu" |
 
 Các trường hợp khác (vd `budget`), trang hiện `message` của brain.
+
+### 4.16 Giữ máy thức (T5.17, L-34)
+Máy chủ giữ một tiến trình chặn (`gnome-session-inhibit`, không có thì `systemd-inhibit`) khi còn phiên bật, kể cả phiên đang chờ nối lại trong `session_ttl_s`. `[app].inhibit` = `"suspend"` (mặc định: chỉ chặn tự ngủ) | `"idle+suspend"` (chặn cả tự khoá do không dùng) | `false`.
+
+**`keep_awake`** (máy chủ → trang), cũng có trong `welcome.keep_awake` (không có `type`):
+```json
+{"type": "keep_awake", "active": true, "mode": "suspend", "supported": true}
+```
+- `active`: tiến trình chặn đang chạy và **đã xác nhận** (còn sống sau 0,3 s). Lệnh thoát ngay (vd không có phiên GNOME) thì `false`.
+- `mode`: `"suspend"` | `"idle+suspend"`; `null` khi `supported=false`.
+- `supported`: `false` khi tắt trong cấu hình hoặc máy không có lệnh chặn.
+- Gửi khi trạng thái đổi, và luôn gửi sau `session_start`/`session_stop` khi `supported=true` (để trang thôi chờ xác nhận). Không gửi trước `welcome`.
+
+Trang (ui-copy mục 11): `active` → "Đang giữ máy thức trong lúc phiên bật."; phiên bật mà `active=false` → "Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa."; sau Dừng phiên → "Đã dừng phiên. Đang bỏ giữ máy thức…" tới khi nhận `active=false` → "Đã dừng phiên. Đã bỏ giữ máy thức.". Không báo thành công khi chưa có `active=true`.
 
 ## 5. Kết nối lại
 **Trang:**

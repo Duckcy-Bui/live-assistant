@@ -44,6 +44,7 @@ class AppConfig:
     privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None})   # tên nơi nhận dữ liệu đang dùng thật
     control_token_path: Path | None = None   # T5.4: file token cho POST /control; None = tắt endpoint
     inhibit_cmd: list[str] | None = None     # T5.17 (L-34): lệnh chặn ngủ/khoá khi có phiên bật; None = không chặn
+    inhibit_mode: str | None = None          # "suspend" | "idle+suspend"; chỉ để báo trang (keep_awake.mode)
 
     @property
     def allowed_origins(self) -> set[str]:
@@ -67,13 +68,25 @@ class Hub:
         self._notice_at: dict[tuple[int, str], float] = {}
         self.last_health: dict = {"type": "health", "ready": True, "status": "ready", "problems": []}
         self.inhibitor = Inhibitor(cfg.inhibit_cmd)
+        self._ka_last: dict | None = None
 
-    async def update_inhibit(self) -> None:
-        """L-34: còn phiên nào đang bật (kể cả đang chờ nối lại trong session_ttl_s) thì chặn ngủ/khoá."""
+    def keep_awake(self) -> dict:
+        """websocket.md 4.16: trạng thái giữ máy thức đã xác nhận (tiến trình chặn còn sống)."""
+        ho_tro = self.inhibitor.cmd is not None
+        return {"active": self.inhibitor.active, "mode": self.cfg.inhibit_mode if ho_tro else None, "supported": ho_tro}
+
+    async def update_inhibit(self, *, push: bool = True, force: bool = False) -> None:
+        """L-34: còn phiên nào đang bật (kể cả đang chờ nối lại trong session_ttl_s) thì chặn ngủ/khoá.
+        Đổi trạng thái (hoặc force sau session_start/stop) thì đẩy `keep_awake` cho trang đã nhận welcome."""
         if any(s.active for s in self.sessions.values()):
             await self.inhibitor.acquire()
         else:
             await self.inhibitor.release()
+        ka = self.keep_awake()
+        force = force and ka["supported"]          # không hỗ trợ: trang đã biết từ welcome, khỏi báo lại
+        if push and (force or ka != self._ka_last) and self.active is not None and self.active.welcomed:
+            self.active.send_json({"type": "keep_awake", **ka})
+        self._ka_last = ka
 
     def health_full(self) -> dict:
         if self.cfg.health is None:
@@ -127,7 +140,7 @@ class Hub:
             await session.conn.close(P.CLOSE_REPLACED, "replaced")
 
         await session.attach(conn, hello)
-        await self.update_inhibit()
+        await self.update_inhibit(push=False)
         conn.send_json({
             "type": "welcome", "proto": P.PROTO, "session_id": session.id, "resumed": resumed,
             **session.brain.welcome_info(),
@@ -137,7 +150,9 @@ class Hub:
             "audio_device": {"headphones": session.headphones, "half_duplex": session.half_duplex},
             "controls": dict(session.controls), "frame": dict(self.cfg.frame),
             "state": "idle" if session.active else "stopped",
+            "keep_awake": self.keep_awake(),
         })
+        conn.welcomed = True
         if resumed:
             for m in session.brain.resume_messages():
                 conn.send_json(m)
@@ -236,10 +251,10 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "session_stop":
             await session.stop_session(msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
-            await self.update_inhibit()
+            await self.update_inhibit(force=True)
         elif t == "session_start":
             await session.start_session(msg, msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
-            await self.update_inhibit()
+            await self.update_inhibit(force=True)
         elif t == "text_in":
             body = msg.get("text")
             if not session.active:
