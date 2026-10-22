@@ -1,0 +1,38 @@
+{
+  "started_at": "2026-10-22T20:59:21+07:00",
+  "server_revision_declared": "b514192",
+  "startup_main_head": "8ac4e3e",
+  "runtime_equal_to_declared": true,
+  "server_pid": 472575,
+  "launcher_exec_session": 75332,
+  "gpu_processes": 1,
+  "gpu_process_memory_mib": 2180,
+  "listener": "127.0.0.1:8770",
+  "log_offset_after_startup": 6189,
+  "ledger_before_startup": {
+    "total_vnd": 546.60346,
+    "unknown_vnd": 87.96372,
+    "requests": 84
+  },
+  "acceptance": "UNASSESSED",
+  "stopped_at": "2026-10-22T21:07:34+07:00",
+  "stop_method": "Ctrl+C own PTY75332; launcher exit0",
+  "listener_after_stop": "empty",
+  "gpu_compute_processes_after_stop": 0,
+  "ledger_after_stop": {
+    "day": "2026-10-22",
+    "total_vnd": 1087.7312225,
+    "unknown_vnd": 259.3961825,
+    "requests": 136
+  },
+  "gpu_contention_reported": {
+    "reported_by": "la-lead",
+    "reported_at": "2026-10-22T21:05:46+07:00",
+    "duration_s": 81,
+    "finished_no_later_than": "2026-10-22T21:05:33+07:00",
+    "exact_interval": [
+      "2026-10-22T21:04:03+07:00",
+      "2026-10-22T21:05:26+07:00"
+    ]
+  }
+}
