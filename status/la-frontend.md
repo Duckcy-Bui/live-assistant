@@ -50,3 +50,4 @@
 - 2026-10-22 23:13:37 +0700 — bắt đầu T5.24 (trang cài đặt GĐ4).
 - 2026-10-22 23:30:20 +0700 — T5.24 xong phần mình: 9eb5cb8 (trang Cài đặt qua /ws, data/settings.json 0600); 8e52b5c (ui-copy 13–14); 5bbdc4a (tts_text_sent, tts_local_*). pytest 91/91, unit 35/35, smoke-ws 88/88, smoke-firefox 12/12. Chờ hook apply_settings của la-brain/la-voice và la-po duyệt câu Cài đặt.
 - 2026-10-22 23:34:23 +0700 — 971b2d6: test tích hợp hook la-brain 8ce5445 (kiểm chéo worktree tạm 8/8). Chờ hook voice T4.40.
+- 2026-10-22 23:37:21 +0700 — bắt đầu T5.26 (tự kiểm thiết bị G2).

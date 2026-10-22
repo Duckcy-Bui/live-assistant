@@ -1,18 +1,17 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 23:19
+Cập nhật: 2026-10-22 23:40
 
-## Đang làm: T4.40 (L-37) engine vieneu_local
-Nhánh `la-voice`, worktree `.worktrees/la-voice`. Commit mới nhất 644ddaf.
-- Xong, có test offline:
-  - `server/voice/vieneu_worker.py`: worker chạy bằng `~/.cache/la-voice-ttsr/venv-vieneu/bin/python`, Unix socket 0600, khung M/A/E/X, PCM 24 kHz, `--fake` cho test.
-  - `server/voice/tts/vieneu_local.py`: supervisor (HF_HUB_OFFLINE=1, tự dậy sau 1/5/30 s, thiếu python thì failed) và engine (chưa ready thì `TtsError unavailable` ngay, 0đ).
-  - Chuỗi mặc định và `config/config.toml`: vieneu_local (Ngọc Huyền) → openai coral → Piper, mốc `[1.0, 2.8]` / `[1.0, 5.0]`.
-  - `health.py`: warmup khởi động worker, `health()['vieneu']`; `check_tts_chain` trả cảnh báo.
-  - Test: `server/voice/tests/test_vieneu_local.py` (10 test). Voice 183 pass, app 86, tests/ 393 (bỏ test_live_selftest vì .venv thiếu PIL).
-- Việc người khác: `server/brain/test_config.py:30` còn kỳ vọng `chain[0].voice == 'coral'` (của la-brain); đã báo la-lead.
-- Bước tiếp: chờ la-lead cho dùng GPU, rồi chạy `.venv/bin/python -m server.voice.spike.vieneu_path_bench --out data/tts-bench/vieneu-path-<giờ>` ở worktree (30 câu, giết worker 1 lần để đo tự dậy, không gọi API). Sau đó viết mục mới vào `docs/contracts/voice.md` và `docs/spike/voice.md`.
-- Lệnh test: `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
+## Đang làm: T4.40 (L-37) xong, chờ la-lead gộp
+Nhánh `la-voice`, worktree `.worktrees/la-voice`. Hash cuối 48f55f2 (gộp d676be8..48f55f2).
+- Worker `server/voice/vieneu_worker.py` + supervisor/engine `server/voice/tts/vieneu_local.py`; chuỗi vieneu_local (Ngọc Huyền) → openai coral → Piper.
+- Mốc hedge (speaker `_synth`):
+  - seg 0: 1,0 / 2,8 s tính từ khung M của worker.
+  - seg ≥1: lấy mốc muộn hơn giữa mốc của seg 0 và lúc câu trước dự kiến phát xong + `[-0.5, 1.5]` (`_play_end`).
+- T5.23: `voice.notice tts_text_sent` (+ `voice.cost text_sent`), `tts_local_recovering/ready` qua bridge.
+- Đo GPU 23:37: 0/30 lần gọi shop, byte đầu p50 0,112 s, tự dậy 7,6 s. Số liệu `data/tts-bench/vieneu-path-2337/rows.json`. Contract voice.md mục 14.
+- Treo: hook T5.24 `voice_catalog()` / `apply_settings({'tts_voice'})` la-frontend xin, chờ la-lead giao. `server/brain/test_config.py:30` do la-brain sửa.
+- Lệnh test: `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`. Đo lại (cần GO GPU): `.venv/bin/python -m server.voice.spike.vieneu_path_bench --out data/tts-bench/vieneu-path-<giờ>`.
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.

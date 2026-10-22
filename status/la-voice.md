@@ -88,3 +88,4 @@
 - 2026-10-22 23:19 T4.40 phần offline xong (d676be8, 644ddaf): worker + engine vieneu_local, chuỗi L-37, health; 10 test mới, voice 183 pass. Chờ GPU để đo 30 câu qua đường thật
 - 2026-10-22 23:20 T4.40: la-lead GO GPU, bắt đầu đo 30 câu qua đường thật
 - 2026-10-22 23:33 T4.40: đo lại 30 câu trên GPU sau khi sửa hedge (1a9ed6d)
+- 2026-10-22 23:40 T4.40 xong (48f55f2): đo GPU 23:37: 0/30 lần gọi shop, byte đầu p50 0,112 s, tự dậy 7,6 s, 0đ; GPU đã trả. T5.23 tín hiệu tts_text_sent/tts_local_* xong. Đã báo la-lead

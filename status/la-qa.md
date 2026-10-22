@@ -83,3 +83,5 @@
 - 2026-10-22T23:27:16+07:00 Bắt đầu biến thể T5.20 VieNeu thật +brain giả +shop guard theo lead23:26. Chỉ chuẩn bị offline, chưa GO GPU; L36HOLD/API0.
 
 - 2026-10-22T23:33:11+07:00 T5.20 VieNeu PREPARED cb82c48: 455 Python +20 Node PASS offline; plan VieNeu/Whisper thật, brain fake, shop guard. Chưa chạy; chờ T4.40 gộp +review +GO GPU. L36HOLD/API0/GPU0.
+
+- 2026-10-22T23:41:29+07:00 Nhận interface T4.40 cuối48f55f2, mainc2ff5de đã gộp. Rà offline socket<108byte/sends_text_out/ACK thực giờ trước khi chốt soak. Chưa GO GPU; API0/GPU0.
