@@ -63,6 +63,7 @@ class SpeechResult:
     cost_vnd: float
     cost_unknown: int = 0
     reason: str | None = None
+    timing: dict = field(default_factory=dict)   # mốc L-14 (giờ Unix ms, đồng hồ máy chủ)
 
 
 @dataclass
@@ -100,6 +101,7 @@ class SpeechStream:
         self.any_audio = False
         self.cost_vnd = 0.0
         self.cost_unknown = 0
+        self.timing: dict[str, float] = {}
         self._new = asyncio.Event()
         self._acked = asyncio.Event()
         self._stop_ack = asyncio.Event()
@@ -127,6 +129,7 @@ class SpeechStream:
         if self.cancelled or self._result.done():
             return
         self.cancelled = reason
+        self.timing['cancel_ms'] = _now_ms()
         tasks = [self._pump] + [s.task for s in self.segs if s.task]
         for t in tasks:
             t.cancel()
@@ -155,6 +158,8 @@ class SpeechStream:
         st = msg.get('state')
         if st == 'start':
             seg.client = seg.client or 'start'
+            if k == 0 and msg.get('t_ms') is not None:
+                self.timing.setdefault('playback_start_ms', msg['t_ms'])
         elif st == 'end':
             seg.client, seg.played_ms = 'end', msg.get('played_ms')
             asyncio.get_running_loop().create_task(self.emit(
@@ -162,6 +167,8 @@ class SpeechStream:
             self._acked.set()
         elif st == 'stopped':
             seg.client, seg.played_ms = 'stopped', msg.get('played_ms')
+            if msg.get('t_ms') is not None:
+                self.timing.setdefault('client_stopped_ms', msg['t_ms'])
             self._stop_ack.set()
 
     # ---------- bên trong ----------
@@ -171,6 +178,7 @@ class SpeechStream:
         if not say:
             return
         seg = _Seg(len(self.segs), sentence, say)
+        self.timing.setdefault('first_sentence_ready_ms', _now_ms())
         self.segs.append(seg)
         if seg.idx < self.cursor + self.cfg.max_inflight:
             self._start(seg)
@@ -205,6 +213,7 @@ class SpeechStream:
                                          'format': 's16le', 'text': seg.text})
                 if not self.any_audio:
                     self.any_audio = True
+                    self.timing['tts_first_byte_ms'] = _now_ms()   # gói TTS_OUT đầu tiên xuống trang
                     if self.on_first_audio:
                         self.on_first_audio()
             buf += chunk
@@ -243,9 +252,13 @@ class SpeechStream:
         base = {'type': 'voice.cost', 'turn_id': self.turn_id, 'tts_request_id': req, 'seg': seg.idx,
                 'attempt': attempt, 'engine': eng.name, 'chars': len(seg.say)}
         it = eng.synth(seg.say, meta).__aiter__()
+        if seg.idx == 0:
+            self.timing.setdefault('tts_request_ms', _now_ms())
         try:
             try:
                 first = await asyncio.wait_for(anext(it), self.cfg.timeout_s)
+                if seg.idx == 0 and first is not None:
+                    self.timing.setdefault('tts_api_first_byte_ms', _now_ms())
             except StopAsyncIteration:
                 first = None
             except asyncio.TimeoutError:
@@ -328,7 +341,7 @@ class SpeechStream:
             return
         spoken, played = self._spoken()
         res = SpeechResult(self.turn_id, completed and not self.cancelled, spoken, len(self.segs), played,
-                           round(self.cost_vnd, 3), self.cost_unknown, self.cancelled)
+                           round(self.cost_vnd, 3), self.cost_unknown, self.cancelled, dict(self.timing))
         self._result.set_result(res)
         await self.emit({'type': 'assistant.speech_done', **asdict(res)})
 
