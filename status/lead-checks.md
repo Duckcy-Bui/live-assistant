@@ -106,3 +106,4 @@
 - 04:46 cron: la-qa T4.56 sắp xong; ứng viên D 01bcac1 sẵn; T4.78 script sẵn; không quota/chặn.
 - 04:50 kiểm team (watchdog): la-qa chạy lần đo D; la-po nhận T4.81 (cập nhật bảng sẵn sàng G2).
 - 04:56 cron: la-qa chạy lần đo D (hướng dẫn); còn lại rảnh. Không quota/chặn.
+- 05:00 kiểm team (watchdog): la-qa lần đo D; còn lại rảnh.
