@@ -58,7 +58,7 @@ BudgetLedger SQLite WAL, giao dịch BEGIN IMMEDIATE để admission liên tiế
 
 TurnBudgetGate dùng cùng bucket session/turn/utt cho mọi revision và cả LLM/TTS, trần20đ trước promote. Tổng estimated/final + unknown/reserved so với ngày≤20000đ. Từ80% phát notice; admission không đủ tiền thì từ chối trước request. Không release tiền khi huỷ/timeout. Voice tự settle và phát voice.cost; brain chỉ cộng hiển thị theo ID, không settle lần hai.
 
-Giá mới từ GET /pricing theo claude_code, adjustment=1. Factor0,5 cũ là metadata, không nhân lần nữa. Mỗi factory giữ snapshot giá; khởi động lại factory để nạp bảng mới. Dự phòng LLM dựa byte UTF-8 + envelope, ảnh JPEG≤1024px dự phòng1600 token, max output và giá input/cache cao hơn. Đây là **ước tính admission**, không bảo đảm hoá đơn phía shop có trần cứng; usage vượt dự phòng vẫn ghi đủ và chặn các request tiếp theo theo số đã ghi. Cache không được dùng để dự báo tiết kiệm. Chỉ chủ dự án đối soát usage thật.
+Giá mới từ GET /pricing theo claude_code, adjustment=1. Factor0,5 cũ là metadata, không nhân lần nữa. Mỗi factory giữ snapshot giá; khởi động lại factory để nạp bảng mới. Dự phòng LLM dựa byte UTF-8 + envelope, ảnh JPEG≤1280px dự phòng theo diện tích (ít nhất1600 token), max output và giá input/cache cao hơn. Đây là **ước tính admission**, không bảo đảm hoá đơn phía shop có trần cứng; usage vượt dự phòng vẫn ghi đủ và chặn các request tiếp theo theo số đã ghi. Cache không được dùng để dự báo tiết kiệm. Chỉ chủ dự án đối soát usage thật.
 
 Cost wire today/session gồm cả reservation; unknown_vnd và includes_reservations nêu rõ phần chưa đối soát. Các spike đã chạy trước ledger vẫn do lead phân bổ thủ công; không tự nhập số tiền lịch sử chưa xác nhận vào ledger vận hành.
 

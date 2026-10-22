@@ -2,6 +2,7 @@
 from dataclasses import fields
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -37,7 +38,7 @@ def jpeg_dimensions(data):
         if marker in {0xC0, 0xC1, 0xC2} and length >= 8:
             h = int.from_bytes(data[i+3:i+5], 'big')
             w = int.from_bytes(data[i+5:i+7], 'big')
-            if not 0 < w <= 1024 or not 0 < h <= 1024:
+            if not 0 < w <= 1280 or not 0 < h <= 1280:
                 raise ProviderError('frame_dimensions')
             return w, h
         if marker == 0xDA: break
@@ -46,13 +47,13 @@ def jpeg_dimensions(data):
 
 
 def reserve_request(rate, prompt, system, image, history, max_tokens, exchange=3250):
-    # Dự phòng theo byte UTF-8 + envelope; ảnh JPEG <=1024px dự phòng1600 token.
+    # Dự phòng theo byte UTF-8 + envelope; ảnh JPEG <=1280px dự phòng theo diện tích (tối thiểu1600 token).
     # Đây là ước tính admission, không phải hoá đơn; usage vượt dự phòng vẫn ghi đủ.
     input_bound = 256 + len(prompt.encode()) + len(system.encode())
     input_bound += sum(len(m['content'].encode()) + 128 for m in history)
     if image is not None:
-        jpeg_dimensions(image)
-        input_bound += 1600
+        width, height = jpeg_dimensions(image)
+        input_bound += max(1600, math.ceil(width * height / 512) + 128)
     conservative = dict(rate)
     conservative['input'] = max(rate['input'], rate.get('cacheWrite') or 0, rate.get('cacheRead') or 0)
     return estimate(Usage(input_bound, max_tokens), conservative,

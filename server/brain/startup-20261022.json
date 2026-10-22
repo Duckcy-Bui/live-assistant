@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-10-22T20:12:04+07:00",
+  "commit": "5d51b1a",
+  "command": "/home/duckcy/work/live-assistant/.venv/bin/python -m server.app --config config/config.toml",
+  "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
+  "voice": "real",
+  "brain": "real",
+  "http_status": 200,
+  "ws_welcome": true,
+  "profiles": 4,
+  "session": "stopped",
+  "pong": true,
+  "llm_calls": 0,
+  "tts_calls": 0,
+  "own_process_stopped": true,
+  "scope": "startup và handshake; không phải mic→loa hoặc G2"
+}
