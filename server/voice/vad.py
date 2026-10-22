@@ -50,9 +50,11 @@ def _session():
 
 
 class StreamingVad:
-    def __init__(self, cfg: VadConfig | None = None):
+    def __init__(self, cfg: VadConfig | None = None, on_prob=None, model: bool = True):
+        """on_prob(p, speaking): gọi với xác suất của mỗi khối 32 ms (để ghi trace). model=False: chỉ dùng replay()."""
         self.cfg = cfg or VadConfig()
-        self.sess = _session()
+        self.sess = _session() if model else None
+        self.on_prob = on_prob
         self.speaking = False   # trợ lý đang nói: cần tiếng dài hơn mới tính là bắt đầu (chống tiếng vọng)
         self.reset()
 
@@ -107,16 +109,28 @@ class StreamingVad:
                         self._audio() if with_audio else None, forced)
 
     def _step(self, chunk: np.ndarray) -> VadEvent | None:
-        cfg = self.cfg
         p = self.prob(chunk)
+        if self.on_prob:
+            self.on_prob(p, self.speaking)
+        return self.decide(p, chunk)
+
+    def replay(self, p: float) -> VadEvent | None:
+        """Chạy bộ máy trạng thái với một xác suất có sẵn (không có audio). Dùng để quét ngưỡng từ trace."""
+        return self.decide(p, None)
+
+    def decide(self, p: float, chunk: np.ndarray | None) -> VadEvent | None:
+        cfg = self.cfg
         self.samples += CHUNK
+        if chunk is None:
+            chunk = np.zeros(0, np.float32)
         if not self.in_speech:
             self.pre.append(chunk)
             min_sp = cfg.min_speech_ms_while_speaking if self.speaking else cfg.min_speech_ms
+            th = cfg.threshold_while_speaking if (self.speaking and cfg.threshold_while_speaking) else cfg.threshold
             keep = (min_sp + cfg.pre_roll_ms) // CHUNK_MS + 1
             del self.pre[:-keep]
             # Trễ hai ngưỡng như lúc kết thúc: khối nằm giữa neg_threshold và threshold không đặt lại bộ đếm.
-            if p >= cfg.threshold:
+            if p >= th:
                 self.run_sp += 1
             elif p < cfg.neg_threshold:
                 self.run_sp = 0

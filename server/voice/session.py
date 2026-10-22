@@ -40,8 +40,10 @@ class VoiceSession:
         self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
         self.utt_turn: int | None = None
         # L-17: một lượt chỉ chốt khi im lặng end_of_turn_silence_ms; ngừng ngắn hơn vẫn là cùng lượt.
+        self._trace = open(cfg.vad_trace_path, 'a', encoding='utf-8') if cfg.vad_trace_path else None
         self.vad = StreamingVad(replace(cfg.vad, end_silence_ms=cfg.end_of_turn_silence_ms,
-                                        max_utterance_s=cfg.max_turn_s))
+                                        max_utterance_s=cfg.max_turn_s),
+                                on_prob=self._trace_prob if self._trace else None)
         words = '|'.join(map(re.escape, cfg.commit_words)) or r'(?!)'
         # Từ "gửi ngay" phải đứng riêng ở cuối: đầu câu, hoặc sau dấu câu ("… README. Xong."). "Đọc hết." không tính.
         self.commit_re = re.compile(rf'(?:^|(?<=[.,!?…;:]))\s*(?:{words})(?:\s+rồi)?\s*[.!?…]*\s*$', re.I)
@@ -140,6 +142,8 @@ class VoiceSession:
         if t == 'turn_commit':
             await self.commit(msg.get('by', 'key'))
             return
+        if t == 'tts_state':
+            self._trace_mark('tts', state=msg.get('state'), turn=msg.get('turn'), seg=msg.get('seg'))
         if t == 'tts_state' and msg.get('turn') in self.streams:
             self.streams[msg['turn']].on_client(msg)
         elif t == 'interrupt' and self.stream:
@@ -147,12 +151,25 @@ class VoiceSession:
 
     async def close(self) -> None:
         self._cancel_early()
+        if self._trace:
+            self._trace.close()
+            self._trace = None
         if self.stream:
             await self.stream.cancel('superseded')
         for t in list(self._tasks):
             t.cancel()
 
     # ---------- bên trong ----------
+
+    def _trace_prob(self, p: float, speaking: bool) -> None:
+        """Một dòng mỗi khối 32 ms: chỉ số liệu, không audio, không chữ (cờ vad_trace_path, GĐ3)."""
+        self._trace.write(f'{{"t_ms":{self._t_ms_at(self.vad_offset + self.vad.samples):.1f},"p":{p:.3f},'
+                          f'"state":"{self.state}","turn":{self.turn if self.turn is not None else "null"}}}\n')
+
+    def _trace_mark(self, kind: str, **kw) -> None:
+        if self._trace:
+            import json
+            self._trace.write(json.dumps({'t_ms': round(_now_ms(), 1), 'mark': kind, **kw}) + '\n')
 
     def _spawn(self, coro) -> asyncio.Task:
         t = asyncio.get_running_loop().create_task(coro)
@@ -204,6 +221,7 @@ class VoiceSession:
                 self._spawn(self.stream.cancel('barge_in'))
             else:
                 self._drop_prefetch()
+            self._trace_mark('speech_start', barge_in=barge, turn=self.utt_turn)
             self.turn = self.utt_turn
             self._set_state('user_speaking')
             await self.emit({'type': 'user.speech_start', 'utt_id': self.utt_id, 'turn': self.utt_turn,
