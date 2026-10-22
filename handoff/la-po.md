@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 01:00:13 +0700.
+Cập nhật: 2026-10-23 01:12:18 +0700.
+
+## Chú thích T4.48 xong — CHERRY-PICK DOCS RIÊNG
+
+- **f4eb6bbf793dce471924530d8a83eb872b27d0c1**, chỉ ui-copy mục 10, chốt nguyên hai câu của frontend a52be6f: dưới bảng “Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn.”; cuối CSV “# Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn. Số trong file này là số gốc, chưa làm tròn.”
+- “Số gốc” là số app có trước làm tròn, không tự nhận đã khớp shop; nhãn ước tính/chưa xác định vẫn giữ. Dòng # là chú thích, không là lượt. Hệ số quy đổi theo chính dòng đó.
+- So nguồn xuất CSV a52be6f, UTF-8/bảng/literal/phạm vi/git diff --check đạt; đúng 1 docs, v4 nguyên. Không API/GPU/server/browser/model/thiết bị/key, kiểm với CUDA_VISIBLE_DEVICES rỗng, 0đ.
+- Đã báo frontend/lead qua Herdr; frontend có hàng đợi, lead có output mới và ô nhập trống. Lead chỉ cherry-pick **f4eb6bb**, không merge la-po vì prompt v4 giữ riêng. Bước tiếp chờ review. Frontend đã áp ui-copy 18 ở fca3c49 và xác nhận final không dropped, trợ lý giữ dấu bị ngắt, meter không aria-live.
 
 ## Câu ẩn T5.31 xong — CHERRY-PICK DOCS RIÊNG
 

@@ -113,3 +113,5 @@
 - 2026-10-23T00:42:56+07:00 T5.20 lần3đãlaunch từmain a743a72(apprev49e6d7f),quyềnMỚIlead00:41,khôngphảiretry. Runbench/results/s520-3;startupfailthìdừngbáo. GPU/8770trốngtrướcmở;brainfake/ShopGuard/API0/GET0. SẽđoGPUclearởrestart30p≤5s bằngobserverriêng.
 
 - 2026-10-23T00:53:46+07:00 Soak3 phút10: WSclose600.765s đãresume cùngsession s_65d77f5671940716;13done,guard0/error0/workerrestart0/0violation,VRAM3692MiB. Timerstart00:43:08;đanggiữGPU/API0/GET0.
+
+- 2026-10-23T01:14:09+07:00 Soak3 restart30pPASS:GPUzero cậntrên0.997738s,oldpidserver/workerđãthoát;thếhệ2active/newsessions_bd81056cfc927823,tabhidden/nghe/nhìn.37done,guard0/error0/workerrestart0/moneyOK. Tiếp60p,API0/GET0.

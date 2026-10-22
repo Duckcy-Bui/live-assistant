@@ -65,3 +65,8 @@
 - 2026-10-23 00:56:53 +0700 — T5.31 xong: 1e15342 (smoke-a11y 19/19, unit 43, smoke-ws 93, smoke-firefox 12). L-42 ghi nhận, HOLD API giữ.
 - 2026-10-23 01:00:02 +0700 — 0a5e583: artifacts T4.46 (web/tests/artifacts/t4.46) cho la-brain.
 - 2026-10-23 01:00:49 +0700 — fca3c49: ui-copy 18 cho T5.31.
+- 2026-10-23 01:07:17 +0700 — la-brain xác minh artifact 0a5e583 (T4.46 88a9d0f). Chờ lead chốt schema CSV (session_id) / chú thích làm tròn / tỷ giá; chưa sửa web.
+- 2026-10-23 01:07:43 +0700 — bắt đầu T4.48 (CSV session_id/tỷ giá từng dòng, chú thích làm tròn).
+- 2026-10-23 01:10:22 +0700 — T4.48 xong: a52be6f (CSV session_id/turn, hệ số theo dòng, chú thích làm tròn). unit 44, smoke-ws 93, smoke-a11y 19.
+- 2026-10-23 01:12:10 +0700 — la-brain kiểm T4.48 a52be6f PASS (50cd8a9). Giới hạn đã ghi ở report của họ: dòng dựng lại từ rows khi nối lại lấy hệ số tại lúc nối lại, không phải hệ số lịch sử.
+- 2026-10-23 01:12:13 +0700 — la-po duyệt nguyên 2 câu T4.48 (ui-copy 10, f4eb6bb); không cần sửa code.

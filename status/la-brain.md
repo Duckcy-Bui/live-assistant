@@ -74,3 +74,9 @@
 2026-10-23T00:36:41+07:00 — Xong patch comment riêng d3248d67872b057bf7bb75fb1dc0c73d042955d7: chỉ2comment config/config.toml, L-38/L-39 đã duyệt, bật sau G2 theo L-41; memory/observe vẫn false. Parse TOML trước/sau bằng nhau PASS. Cherry-pick riêng, không merge HEAD có T4.41/42 đang giữ.
 
 2026-10-23T00:47:13+07:00 — Bắt đầu T4.46: audit tiền đầu cuối provider/TTS giả → ledger/cost → bảng web/CSV; CUDA_VISIBLE_DEVICES=, không API/GPU/model/8770. Không sửa main trong soak.
+
+2026-10-23T01:07:11+07:00 — Xong T4.46 offline, review 88a9d0f7a84c44e95a4c588654278369c515c515. 263 test +127 subtest PASS; pipeline bổ sung token/model/status PASS. Ledger/cost/CSV/Firefox cùng16,01761đ, gồm unknown7,5đ; artifact frontend0a5e583 đã đối chiếu từng trường. Báo cáo T4.46-REPORT.md ghi làm tròn/CSV thiếu session/tỷ giá và L42 shared-key. Không API/GPU/model/8770. CHERRY-PICK riêng, không merge HEAD có T4.41/42 đang giữ.
+
+2026-10-23T01:10:45+07:00 — Bắt đầu kiểm tương thích T4.48 a52be6f: CSV session_id/turn, tỷ giá từng dòng, comment cuối; giữ nguyên artifact T4.46. Offline, không API/GPU/8770.
+
+2026-10-23T01:12:04+07:00 — Xong kiểm T4.48: 50cd8a9 (cherry-pick riêng sau88a9d0f). Pipeline offline chạy cả web cd4af5d/a52be6f PASS: CSV mới session_id/turn, bỏ comment#, tỷ giá từng dòng,7cặp phiên/lượt riêng;6lượt16,01761đ. Artifact T4.46 không đổi; không API/GPU/8770.

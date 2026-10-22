@@ -77,3 +77,7 @@
 - 2026-10-23 00:58:43 +0700 — Bắt đầu chốt câu ẩn T5.31 theo frontend 1e15342, chỉ ui-copy mục 18. Tách chưa có số đo/mức âm thấp và nêu đúng câu chốt/bị ngắt; không code/browser/Orca/API/GPU/server. T5.32 lead đã gộp thành 6ed7e35.
 
 - 2026-10-23 00:59:45 +0700 — Xong chốt câu ẩn T5.31: 7e12dbe, chỉ ui-copy mục 18. Duyệt nhãn hội thoại/vùng/form; Nguồn thông tin của việc; micro tách Chưa có số đo/Mức âm rất thấp và đọc đơn vị đầy đủ. Giữ bản chốt/bị ngắt đúng thực tế. UTF-8/bảng/phạm vi đạt; chưa kiểm Orca/thiết bị; không API/GPU/server/key, 0đ.
+
+- 2026-10-23 01:11:31 +0700 — Bắt đầu chốt chú thích làm tròn T4.48 theo frontend a52be6f, chỉ ui-copy mục 10; so xuất số gốc ở nguồn, không API/server/GPU/browser.
+
+- 2026-10-23 01:11:57 +0700 — Xong chốt chú thích T4.48: f4eb6bb, ui-copy mục 10, giữ nguyên cả hai câu frontend a52be6f. Nêu số gốc chưa có nghĩa đã đối soát và dòng # là chú thích, không là lượt tính tiền. So nguồn CSV, UTF-8/bảng/phạm vi/diff đạt; không API/GPU/server/thiết bị/key, 0đ.

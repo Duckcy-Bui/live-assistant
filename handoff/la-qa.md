@@ -123,3 +123,10 @@ NodePTY96365/runmainbench/results/s520-3 vẫnRUNNING;WSdrop600.765sđãresumec�
 
 ## 2026-10-23T01:04:11+07:00 — soak3 mốc nền20p
 Run s520-3/NodePTY96365 vẫnRUNNING,WSresumecùngphiênđãđạt;tabđãhidden thậtởmốc1200s. Tạitrướcnền1187s26done,guard0/TTSerror0/workerrestart0/0violation,VRAM3692,RSSserver2954MiB. ObserverPTY2580chờ1785–1845s đểghiGPUzero≤5s quanhrestart. Chưađổimainapp/API/GET. Bước tiếp đánhgiá mic/khung/lượttrongnền,restart30p. Timerend01:43:08.
+
+## 2026-10-23T01:11:24+07:00 — soak3 trước restart30p
+Tại1672s:34done,tabhidden,guard0/error0/workerrestart0/0violation,VRAM3692. ObserverPTY2580 sắpđếncửasổ1785–1845s, ghiđộtrễGPUclearquaqueryendtrừactionstart(trướcSIGTERM)nhưcậntrên. Node96365vẫnactive;khôngđổimaincode/API/GET. Sau restart phảiGPU0trướcmởserver/workerthếhệ2 vàwelcomenewsession/nghe/nhìntựbật. Bước tiếp báo lead mốc30psaukhi cóobserver. Timerend01:43:08.
+
+## 2026-10-23T01:14:09+07:00 — restart30p PASS, tiếp tục chạy
+Actionserver_restart1800.652293839s;observerGPUqueryempty1801.650031328s,oldserver1029113/worker1029247khôngcònsống. Cậntrênclear0.997737489s từactiontrướcSIGTERM,≤5s;clockdrift~0.00008s. Workerthếhệ2server1080662/worker1080818lênsauGPU0,khôngWhispertrùng. Welcome newsession s_bd81056cfc927823 (cũs_65d77f5671940716),resumed=false,nghe/nhìnbật,hidden. Tại1819s37done,guard0/error0/restartunexpected0/0violation,VRAM3692.
+ObserverPTY2580windowđến1845srồihoànthànhsummary;NodePTY96365tiếpchạytới3600s,foreground2400s. Raw/observerởmainbench/results/s520-3. Chưađạt60phút/chưađượcbáokếtthúcslot;API0/GET0. Handofftiếp≤15phút,WIPcheckpoint45p(cuối69fbff100:58:52).
