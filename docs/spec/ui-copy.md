@@ -27,8 +27,8 @@ Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung c�
 | Chọn nguồn hình | Chia sẻ cửa sổ | Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox. |
 | Đổi nguồn hình | Chọn lại cửa sổ | Chọn nội dung khác để chia sẻ. |
 | Mở phiên | Bắt đầu | Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép. |
-| Chốt câu hỏi đang chờ theo L-17 | Gửi ngay | Enter/Space trên vùng điều khiển, hoặc nói “xong”/“hết” ở cuối câu để gửi ngay. |
-| Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút Bắt đầu. |
+| Chốt câu hỏi đang chờ theo L-17 | Gửi ngay | Gửi câu hỏi đang chờ. Có thể bấm vào chỗ trống trên trang rồi nhấn Enter/Space, hoặc nói “xong”/“hết” ở cuối câu. |
+| Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Chia sẻ cửa sổ lại nếu cần nhìn, rồi bấm Bắt đầu. |
 | Ngắt micro | Tạm dừng nghe | Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại. |
 | Bật lại micro | Tiếp tục nghe | Trợ lý có thể nghe bạn trở lại. |
 | Ngắt nhìn | Tạm dừng nhìn | Ngừng lấy và gửi hình mới. |
@@ -74,11 +74,11 @@ Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đ
 
 Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
-**L-36 đang HOLD mọi API thật, kể cả một request thử; tạm không dùng Sonnet.** Khi xác nhận lệnh nghĩ kỹ cho lượt tiếp theo trong chính sách tạm, dùng “Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.” Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead mở lại quyền gọi thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
+**L-43 đã mở API bằng key riêng, chỉ theo GO/trần từng lần của la-lead, mỗi lúc một lần chạy trả tiền; Sonnet vẫn tạm tắt theo L-36.** Khi xác nhận lệnh nghĩ kỹ cho lượt tiếp theo trong chính sách tạm, dùng “Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.” Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead cấp GO cho từng lần chạy thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
 Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
 
-Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có lượt chờ; không chặn gõ khoảng trắng/xuống dòng, nhập tiếng Việt hoặc phím trong ô nhập, nút khác hay hộp thoại Firefox/GNOME. “Xong”/“hết” phải là dấu kết thúc có chủ ý, không phải từ trong “chưa xong”, “đọc từ hết”. Bỏ dấu gửi ngay khỏi nội dung câu hỏi; không dùng chúng làm lệnh dừng phiên. Các trạng thái chờ chỉ hiển thị, không gọi TTS để đọc đếm ngược.
+Khi đang đếm ngược, bấm **Gửi ngay**; hoặc bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Phím gửi ngay chỉ bắt ở nền trang có lượt chờ: đang chọn nút thì phím thao tác nút đó, ô chọn/tiêu đề mục/hộp thoại vẫn giữ phím riêng. Trong ô nhập, Space là dấu cách, Enter gửi câu gõ; không chặn nhập tiếng Việt. Tooltip Gửi ngay dùng nguyên văn ở mục 2; không gọi “vùng điều khiển” khiến người dùng nhầm đứng trên nút cũng gửi. “Xong”/“hết” phải là dấu kết thúc có chủ ý, không phải từ trong “chưa xong”, “đọc từ hết”. Bỏ dấu gửi ngay khỏi nội dung câu hỏi; không dùng chúng làm lệnh dừng phiên. Các trạng thái chờ chỉ hiển thị, không gọi TTS để đọc đếm ngược.
 
 ## 4. Chi phí
 
@@ -93,7 +93,7 @@ Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có 
 | Ngân sách phát triển chung | API phát triển hôm nay, cả team: {đã dùng}đ / 20.000đ |
 | Đạt 80% trần | Đã dùng 16.000đ, bằng 80% ngân sách API phát triển hôm nay. Đã báo người điều phối. |
 | Đạt 100% trần | Đã hết ngân sách API phát triển hôm nay: 20.000đ. Phiên vẫn bật, đã ngừng gọi API trả tiền. |
-| API đang HOLD theo L-36 | Đang tạm ngừng gọi API thật theo điều phối. Chỉ thử bằng dữ liệu giả tới khi được mở lại. |
+| Khi la-lead tạm dừng API thật | Đang tạm ngừng gọi API thật theo điều phối. Chỉ thử bằng dữ liệu giả tới khi được mở lại. |
 | Không đủ tiền cho lần gọi mới | Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời. |
 | Chưa biết tổng chi phí team | Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền. |
 
@@ -122,7 +122,7 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 
 Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy chủ thô vào thông báo lỗi. Không hứa thử lại miễn phí hoặc tự gọi lại vô hạn. Chỉ nói “Đã lưu ghi chú” sau khi lưu thành công; nếu chưa lưu, dùng “Chưa lưu được ghi chú buổi này”.
 
-Theo **L-37**, chuỗi mới **VieNeu trong máy → gpt-4o-mini-tts của shop → Piper trong máy**, mặc định VieNeu **Ngọc Huyền**. T4.40 đang tích hợp; chỉ hiện trạng thái đúng với engine thực tế. Khi VieNeu chưa có audio sau 1,0 giây, tầng shop có thể được mở; đây không phải cam kết toàn lượt ra tiếng trong 1 giây. Nếu request shop đã mở thì chữ đã gửi ra ngoài, kể cả VieNeu thắng sau đó. Thông báo đã dùng giọng shop chỉ hiện khi shop thực sự được phát; báo gửi chữ riêng ngay khi có bằng chứng request đã mở. Không tự coi thông báo dự phòng là bằng chứng độ trễ đạt. L-36 HOLD API vẫn áp dụng, không vì lỗi giọng trong máy mà tự cho phép gọi shop.
+Theo **L-37**, chuỗi mới **VieNeu trong máy → gpt-4o-mini-tts của shop → Piper trong máy**, mặc định VieNeu **Ngọc Huyền**. T4.40 đã gộp; chỉ hiện trạng thái đúng với engine thực tế. Khi VieNeu chưa có audio sau 1,0 giây, tầng shop có thể được mở; đây không phải cam kết toàn lượt ra tiếng trong 1 giây. Nếu request shop đã mở thì chữ đã gửi ra ngoài, kể cả VieNeu thắng sau đó. Thông báo đã dùng giọng shop chỉ hiện khi shop thực sự được phát; báo gửi chữ riêng ngay khi có bằng chứng request đã mở. Không tự coi thông báo dự phòng là bằng chứng độ trễ đạt. Quyền gọi shop vẫn theo GO/trần từng lần của la-lead (L-43), không vì lỗi giọng trong máy mà tự cho phép thêm lần gọi.
 
 ## 6. Câu lệnh nói gợi ý (gửi ngay ở GĐ2, các lệnh khác theo tính năng đã có)
 

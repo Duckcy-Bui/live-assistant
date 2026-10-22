@@ -62,7 +62,7 @@ G2_RUN="data/acceptance/g2-$(date +%Y%m%d-%H%M%S)"
 
 | Thời gian | Chủ dự án làm gì | Người phụ trách và bằng chứng |
 |---|---|---|
-| Phút 0–2 | Nghe giới thiệu; cho phép micro; chọn cửa sổ mẫu trong GNOME; kiểm ô tai nghe đúng thiết bị | la-frontend kiểm hình/con trỏ; la-qa xác nhận đã có usage-before trước lượt trả tiền và ghi quyền/chế độ; không chụp màn hình riêng tư |
+| Phút 0–2 | Nghe giới thiệu; chọn hồ sơ và cửa sổ mẫu trong GNOME; kiểm ô tai nghe; bấm Bắt đầu rồi cho phép micro khi Firefox hỏi | la-frontend kiểm hình/con trỏ; la-qa xác nhận đã có usage-before trước lượt trả tiền và ghi quyền/chế độ; không chụp màn hình riêng tư |
 | Phút 2–5 | Đọc 30 câu mẫu bằng giọng thường ngày, khoảng một câu mỗi 6 giây; không cần đọc như phát thanh viên | la-voice nhận dạng trong máy, không trả lời bằng TTS; la-qa giữ văn bản chuẩn và bản nhận dạng theo mã câu, không lưu âm thanh mặc định |
 | Phút 5–15 | Hỏi đáp liên tục 10 phút với các thẻ ở mục 4; khoảng 30 lượt; gồm thử chờ 5 giây/nói tiếp/gửi ngay, tránh nói chen khi lời cũ chưa xong | la-qa đo từng lượt ≤6 giây từ turn_final_ms và lỗi; la-frontend theo dõi hình mới/con trỏ; ghi tổng tiền cả model và giọng đọc |
 | Phút 15–17 | Thử hai lượt mở đầu “nghĩ kỹ”/“nghĩ kĩ” theo mục 4; chỉ hỏi tiếp khi lời cũ xong | la-qa ghi STT, model yêu cầu/thắng thật, độ trễ và chuyển giọng dự phòng; báo riêng với ngưỡng nghĩ kỹ ≤10 giây |
@@ -108,14 +108,14 @@ Giữ phiên chạy liền 10 phút. Nếu lỗi kết nối, treo, mất câu h
 ### Thử cửa sổ 5 giây trong 30 lượt hỏi đáp
 
 - Ở R1-A, nói phần đầu, ngừng khoảng 2 giây rồi nói nốt câu hỏi: chưa phát lời; vẫn cùng lượt, đếm ngược đặt lại. Chờ đủ 5 giây sau phần cuối để gửi. Giữ nguyên nội dung câu hỏi của thẻ.
-- Ở R1-B thêm “xong” sau câu hỏi; R1-D thêm “hết”: gửi ngay, marker không tới model như nội dung. Ở R2-A gửi bằng Enter, R2-B bằng Space khi ở vùng điều khiển. Không dùng phím này trong ô nhập hoặc hộp thoại; không gửi hai lần.
+- Ở R1-B thêm “xong” sau câu hỏi; R1-D thêm “hết”: gửi ngay, marker không tới model như nội dung. Ở R2-A gửi bằng Enter, R2-B bằng Space: **bấm vào chỗ trống trên trang trước khi nhấn phím**. Nếu đang chọn nút, Enter/Space thao tác nút đó; ô nhập/ô chọn/tiêu đề mục/hộp thoại giữ phím riêng. Trong một lượt chờ khác có thể kiểm nút **Gửi ngay** cạnh đếm ngược, ghi cách chốt; không gửi hai lần.
 - Các thẻ khác tiếp tục theo owner-turns.csv; chọn thêm một lượt ngừng ngắn/nói tiếp để kiểm tra bản soạn cũ không phát nhầm. Ghi mọi lần bị hủy và tiền đã phát sinh.
 - Ca phủ định/giới hạn (từ xong/hết thuộc nội dung, chữ STT không đổi, quá bốn bản hoặc **40đ**, kết quả muộn, TTS hoãn do ngân sách nền) do QA chạy giả trước buổi; không cố tiêu hết trần bằng API thật trong thời gian chủ dự án.
 - Mỗi lượt ghi lý do chốt (hết khoảng im/gửi ngay bằng nói/phím), speech_end_ms, turn_final_ms, bản soạn được dùng/hủy và cả hai số độ trễ. Lượt chưa có byte TTS sẵn phải đo thời gian chờ thật sau chốt, không đọc câu đệm để lấy mốc.
 
 ### Hai lượt nghĩ kỹ sau phiên 10 phút
 
-Dùng lại hình và đáp án đã chuẩn bị của thẻ B, giữ hồ sơ Chung: “Nghĩ kỹ, tôi nên kiểm tra gì đầu tiên, xong” rồi “Nghĩ kĩ, tôi nên kiểm tra gì đầu tiên, hết”. Hai lượt này **không thay** 30 lượt thường của phiên 10 phút. Kiểm chữ STT có đúng cụm đầu và thông báo **đang dùng model nhanh Haiku, Sonnet tạm ngừng**. Ghi model yêu cầu/thắng thật; không dùng dòng đếm Sonnet của helper cũ để kết luận trượt tiền tố. Hai lượt B đã nhận “Nghĩ kĩ” bằng Haiku, chưa phải đã thử giọng thật của chủ dự án hoặc Sonnet. Nếu Whisper nghe sai thành cụm khác, ghi lỗi STT/nhận lệnh, không tự sửa chữ trong kết quả hoặc coi là đã thử đủ hai cách viết. Ca chuẩn hoá hai cách viết do QA kiểm giả trước.
+Dùng lại hình và đáp án đã chuẩn bị của thẻ B, giữ hồ sơ Chung: “Nghĩ kỹ, tôi nên kiểm tra gì đầu tiên, xong” rồi “Nghĩ kĩ, tôi nên kiểm tra gì đầu tiên, hết”. Hai lượt này **không thay** 30 lượt thường của phiên 10 phút. Kiểm chữ STT có đúng cụm đầu và thông báo **“Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.”** Ghi model yêu cầu/thắng thật; không dùng dòng đếm Sonnet của helper cũ để kết luận trượt tiền tố. Hai lượt B đã nhận “Nghĩ kĩ” bằng Haiku, chưa phải đã thử giọng thật của chủ dự án hoặc Sonnet. Nếu Whisper nghe sai thành cụm khác, ghi lỗi STT/nhận lệnh, không tự sửa chữ trong kết quả hoặc coi là đã thử đủ hai cách viết. Ca chuẩn hoá hai cách viết do QA kiểm giả trước.
 
 Mục tiêu lượt nghĩ kỹ là **≤10 giây theo L-19**, tính L-21 như lượt thường; báo riêng độ đúng, mất câu, timeout và model Haiku thực tế. Nếu T4.60 dẫn tới đổi model, ghi bản mới và đo riêng; chưa có bằng chứng ở kịch bản này. Không cộng hai lượt này vào thống kê GĐ2 thường ≤6 giây hoặc suy ra GĐ3 đã đạt.
 
@@ -127,9 +127,9 @@ Mục tiêu lượt nghĩ kỹ là **≤10 giây theo L-19**, tính L-21 như l�
 
 ## 5. Thử quyền riêng tư và dừng phiên
 
-1. Trước khi hỏi theo con trỏ, dùng **Kiểm con trỏ** và nhìn ảnh xem trước để xác nhận con trỏ thật; thông báo “Phát hiện chuyển động giống con trỏ” chỉ là gợi ý. Không thấy thì nói rõ vị trí/thử chọn nguồn khác; không chấm đạt con trỏ từ mũi tên vẽ sẵn. Bấm “Tạm dừng nhìn”, đổi hình mẫu, hỏi nội dung hiện tại. Trợ lý phải nói không thấy hình mới; bộ đo xác nhận không có lần lấy/gửi ảnh mới sau khi tạm dừng có hiệu lực.
+1. Trước khi hỏi theo con trỏ, dùng **Kiểm con trỏ**, mở **Đo đạc → Màn hình** và nhìn ảnh **Khung gửi gần nhất** để xác nhận con trỏ thật; thông báo “Phát hiện chuyển động giống con trỏ” chỉ là gợi ý. Không thấy thì nói rõ vị trí/thử chọn nguồn khác; không chấm đạt con trỏ từ mũi tên vẽ sẵn. Bấm “Tạm dừng nhìn”, đổi hình mẫu, hỏi nội dung hiện tại. Trợ lý phải nói không thấy hình mới; bộ đo xác nhận không có lần lấy/gửi ảnh mới sau khi tạm dừng có hiệu lực.
 2. Bấm “Tạm dừng nghe”, nói một câu mẫu. Câu này không được thành yêu cầu. Bật lại bằng nút hoặc `bin/la-ctl listen resume` khi phiên còn hoạt động; phím GNOME chỉ dùng nếu đã gán. Không yêu cầu nói qua micro đang tắt. Có thể kiểm `vision toggle` tương tự; `rechoose` chỉ nhắc bấm trên trang, không tự mở hộp thoại.
-3. Khi trợ lý đang phát, bấm “Hủy câu trả lời” hoặc Esc: lời cũ dừng, phiên và nghe/nhìn vẫn giữ. Hỏi câu mới xác nhận phiên còn dùng được. Sau đó bấm “Dừng phiên”: dừng nghe/nhìn/phát và chặn gọi mới, tiền đã phát sinh vẫn tính. Bắt đầu lại phải bấm **Bắt đầu trên trang**, la-ctl không bật lại phiên đã dừng. Đây là hai mức L-10; cờ lệnh nói T5.1 đang tắt, không coi là đã kiểm lệnh dừng bằng lời hay nói chen GĐ3.
+3. Khi trợ lý đang phát, bấm “Hủy câu trả lời” hoặc Esc: lời cũ dừng, phiên và nghe/nhìn vẫn giữ. Hỏi câu mới xác nhận phiên còn dùng được. Sau đó bấm “Dừng phiên”: dừng nghe/nhìn/phát và chặn gọi mới, tiền đã phát sinh vẫn tính. Dừng phiên tắt cả nguồn chia sẻ: mở lại phải **Chia sẻ cửa sổ** và chọn nguồn lại nếu cần nhìn, rồi **Bắt đầu trên trang**; cho phép micro nếu Firefox hỏi. la-ctl không bật lại phiên đã dừng. Đây là hai mức L-10; cờ lệnh nói T5.1 đang tắt, không coi là đã kiểm lệnh dừng bằng lời hay nói chen GĐ3.
 4. la-qa xác nhận không có ảnh màn hình lưu mặc định. Nếu phát hiện dữ liệu riêng tư bị gửi/lưu sai, dừng phần liên quan và báo la-lead theo S1–S5.
 
 ## 6. Kết quả la-lead trình sau buổi
