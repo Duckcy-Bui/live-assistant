@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 18:52
+Cập nhật: 2026-10-22 18:55
 
 ## Đang làm
 T1.1 và T1.2 đã chuyển sang `review`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất be29da8.
@@ -19,12 +19,17 @@ T1.1 và T1.2 đã chuyển sang `review`. Nhánh `la-voice`, worktree `.worktre
 2. Đo tiếng vọng: kết nối tai nghe BT rồi chạy `.venv/bin/python server/voice/spike/echo_probe.py --yes-play --label loa`, sau đó chạy lại với `--label tai-nghe-bt`.
 3. Thu vài câu giọng thật của chủ dự án để đo lại WER.
 
+## T2.1 (xong nháp, chờ review)
+`docs/contracts/voice.md` (commit fe321df). Điểm cần chốt với T2.2 và T2.3 nằm ở mục 9 của file.
+
 ## Bước tiếp theo nếu được giao
-T2.1 (interface voice). Ý chính:
-- VAD 700 ms, có chạy Whisper sớm khi im lặng 400–500 ms.
-- Chặn ảo giác Whisper.
-- TTS đọc từng câu, dùng pcm.
-- `initial_prompt` lấy theo hồ sơ việc.
+Khi contract được duyệt, làm GĐ2 theo cấu trúc ở mục 8 của contract. Thứ tự:
+1. `vad.py` và `stt.py` (đã có code nền ở `spike/`).
+2. `tts/` với engine `fake`, `openai`, `gemini`.
+3. `speaker.py`.
+4. `session.py`.
+
+Mỗi phần viết test trước.
 
 ## Lệnh test
 - `python3 server/voice/spike/tts_probe.py --plan main` (chỉ in kế hoạch, không gọi API; thêm `--run` mới gọi thật)

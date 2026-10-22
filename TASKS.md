@@ -16,15 +16,16 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T1.2 | Thử các TTS tiếng Việt mà key gọi được. Mỗi giọng xuất một file mẫu để chủ dự án nghe | la-voice | Các file trong `tests/fixtures/tts/`, kèm bảng độ trễ ra tiếng và chi phí. Tổng chi phí thử ≤2.000đ | review (chờ chủ dự án nghe, chọn giọng) |
 | T1.3 | Viết khung adapter nhà cung cấp (kiểu Anthropic qua shop, kiểu OpenAI cho Gemini): streaming, đọc `usage`, quy đổi ra credit và VND, công cụ đo độ trễ | la-brain | Có `server/brain/providers.py` và bench. Đo lại Sonnet 5.5, Haiku 4.5, Gemini flash-lite có ảnh. Cách tính chi phí khớp trang usage của shop (hệ số 0,5) | doing |
 | T1.4 | Làm prototype trang Firefox: getDisplayMedia (cửa sổ + con trỏ), lấy khung hình khi màn hình đổi, micro bằng AudioWorklet ra PCM 16 kHz, phục vụ tĩnh ở 127.0.0.1 | la-frontend | Trang chạy được, có hướng dẫn mở thử, ghi số khung hình mỗi phút và kích thước JPEG. Kết quả ở `docs/spike/frontend.md` | review (la-frontend `032c8f6`; chờ chủ dự án mở thử) |
-| T1.5 | Viết tiêu chí nghiệm thu GĐ2–4, bản nháp hồ sơ việc v1 (Code, Nghiên cứu NestWidget, Viết tài liệu, Chung), câu chữ tiếng Việt cho giao diện | la-po | `docs/spec/acceptance.md`, `profiles/*.md`, `docs/spec/ui-copy.md` | doing |
+| T1.5 | Viết tiêu chí nghiệm thu GĐ2–4, bản nháp hồ sơ việc v1 (Code, Nghiên cứu NestWidget, Viết tài liệu, Chung), câu chữ tiếng Việt cho giao diện | la-po | `docs/spec/acceptance.md`, `profiles/*.md`, `docs/spec/ui-copy.md` | done (ee827a5, la-lead đã review 22/10) |
 | T1.6 | Dựng khung test (pytest), cấu trúc `bench/`, quy ước số đo | la-qa | `pytest` chạy xanh với test mẫu. `bench/README.md` | review (7 test pass; nhánh la-qa) |
 
 ## GĐ1: thiết kế (23/10), la-lead gộp từ kết quả GĐ0
 | ID | Việc | Người làm | Trạng thái |
 |---|---|---|---|
-| T2.1 | Interface module voice | la-voice | todo |
+| T2.1 | Interface module voice | la-voice | done-nháp (fe321df, e759ce7) |
 | T2.2 | Interface module brain | la-brain | todo |
-| T2.3 | Giao thức WebSocket | la-frontend | todo |
+| T2.3 | Giao thức WebSocket | la-frontend | done-nháp (df90354, la-voice đã đối chiếu e759ce7) |
+| T2.7 | Tầng `/ws` phía máy chủ ở `server/app/` (quyết định L-02) | la-frontend | todo |
 | T2.4 | Prompt hồ sơ v1 | la-po | todo |
 | T2.5 | Kế hoạch test | la-qa | todo |
 | T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | todo |

@@ -1,8 +1,12 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 18:47:26 +0700
+Cập nhật: 2026-10-22 18:56:29 +0700
 
 ## Đang làm
+T2.3 (giao thức WebSocket): bản nháp xong, trạng thái `review`. File `docs/contracts/websocket.md` trên nhánh `la-frontend`, commit `df90354`. Chờ la-lead gộp vào thiết kế GĐ1 và trả lời 3 câu hỏi ở mục 10 (ai viết `/ws` phía máy chủ; giữ `text_in` trong MVP; giữ phiên 10 phút + 20 lượt lịch sử).
+- Tóm tắt: JSON cho điều khiển; binary header 16 byte `<BBHId` (kind, ver, flags, seq, t_ms). AUDIO_IN 0x01 PCM 16 kHz; FRAME_IN 0x02 + `<HHHBBI` (w, h, diff_bp, reason, 0, req_id) + JPEG; TTS_OUT 0x81 + `<IHH` (turn, seg, rate) + PCM 24 kHz. Nói chen: máy chủ gửi `tts_stop`, trang dừng ≤50 ms rồi báo `tts_state stopped played_ms`. Kết nối lại: backoff 0,5→10 s, `hello.resume.session_id`, mã 4000/4001/4003 thì không thử lại.
+
+T1.4 (trước đó):
 T1.4 (prototype trang Firefox). Phần agent đã xong, trạng thái `review`. Chờ la-lead review và chủ dự án mở thử theo mục 3 của `docs/spike/frontend.md`.
 
 ## Xong đến đâu
@@ -13,7 +17,7 @@ T1.4 (prototype trang Firefox). Phần agent đã xong, trạng thái `review`. 
 
 ## Bước tiếp theo
 1. Nhận kết quả mở thử của chủ dự án (con trỏ có hiện trên Wayland không, tab nền, file JSON số đo 5 phút). Cập nhật mục 5–6 của `docs/spike/frontend.md`, chỉnh ngưỡng nếu cần.
-2. T2.3: giao thức WebSocket (khung JPEG, PCM 20 ms, lệnh ép gửi khung khi người dùng nói xong, tạm dừng nhìn/nghe).
+2. Sau khi T2.3 được duyệt: viết `web/protocol.js` (mã hoá/giải mã gói theo hợp đồng) + unit test, nối trang vào `/ws`, phát TTS và kết nối lại.
 
 ## Lệnh test
 ```bash
