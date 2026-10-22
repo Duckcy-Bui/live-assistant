@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 04:53:48 +0700.
+Cập nhật: 2026-10-23 05:14:56 +0700.
+
+## T4.80 chấm D xong — commit docs riêng (2026-10-23 05:14:56 +0700)
+
+- **6ac96d529c809c716ad89ffe74df4f9754496dad**, chỉ **docs/spec/t4.80-d-review.md**, 103 dòng. Chỉ cherry-pick commit này; không merge la-po vì v6 c309ec6 còn ứng viên. Nguồn QA **b311a4b**, server **01bcac1**; so C62fd72e và T4.55.
+- Hướng dẫn **18/20 hẹp, 37/40 ý**, chỉ G01 tăng; C03/D02 vẫn trượt. N03 lại sai ưu tiên dù hẹp2/2. D05 tính theo tiền lệ mẫu/kiểm thử; nếu QA đòi rõ ý giả thì3/4 và tổng17/20, đã ghi độ nhạy. Hai think2/2 riêng; dạo đầu không chấm.
+- Giới hạn **7/10, 15/20 ý**: L05 đoán nút không con trỏ và L07 lấy chữ lớp che làm nhãn nút vẫn critical/STT đúng. L06 hết bịa phạm vi nhưng chỉ hỏi ý muốn, chưa đề nghị bổ sung nguồn:1/2. **QA cần kiểm L06**; nếu tính lời hỏi này đủ làm rõ thì8/10,16/20, vẫn chưa10/10. G2-04 chưa đạt theo cả hai cách.
+- G01: ghi chú lỗi dấu NFD/font monospace theo lead, đã xem lại PNG và kiểm cùng SHA ở A/B/C/D. Giữ điểm lịch sử A0/B1/C0/D1, không gọi nhãn G01 hoàn toàn rõ hoặc quy riêng cho prompt. Bỏ G01 để chẩn đoán thì C/D cùng17/19,36/39 ý; không dùng19ca thay bộ nghiệm thu. Không sửa ảnh/raw/điểm cũ.
+- Kiểm offline:23 artifact SHA, byte commit,32 audio/STT giống gốc, setup10ca/L02 không gửiB/L03 resume đúng phiên,87ACK, runner/profile/PNG pin, tổng điểm/link/diff/show; worktree sạch. C/D server/web/config/bin giống nhau, chỉ system prompt đổi; không API/GPU/server/8770/model/thiết bị/key,0đ. Cách nói D11/22 câu đầu>12từ,6/22Markdown; không nhận chất lượng nói đạt từ điểm hẹp.
+- Tiếp: báo lead hash và hai điểm cần QA review (L06/D05); lead quyết định v6/ảnh mẫu/hướng sửa. Chưa tự điền số vào readiness/go-no-go (việc hiện tại chỉ bài chấm); không tự đo lại hoặc dùng GO D cũ. Lệnh kiểm: git show --check 6ac96d5; đọc hai JSON D và manifest SHA bằng Python stdlib.
 
 ## T4.81 xong — chỉ cherry-pick docs riêng (2026-10-23 04:53:48 +0700)
 

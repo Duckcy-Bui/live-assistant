@@ -110,3 +110,4 @@
 - 05:06 cron: la-qa commit báo cáo D; la-brain chạy T4.78; còn lại rảnh. Không quota/chặn.
 - 05:10 kiểm team (watchdog): la-qa nhận T4.82 (sửa ảnh mẫu: DejaVuSansMono in sai dấu chồng tiếng Việt ở general-01/05, owner-table-03, code-01/04/05); la-po chấm D; la-brain viết báo cáo T4.78.
 - 05:15: gộp bài chấm D (f42c2e7) + prompt v6 (32bce39). G2-04 vẫn chưa đạt với Haiku 4.5 (C03, D02, L05, L07); la-qa sửa ảnh mẫu T4.82 rồi đo lại hướng dẫn bằng ảnh đúng.
+- 05:16 cron: la-qa T4.82 (sửa ảnh mẫu); còn lại rảnh. Không quota/chặn.
