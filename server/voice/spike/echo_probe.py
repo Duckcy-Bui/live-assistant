@@ -50,7 +50,7 @@ def main():
         p.terminate(); p.wait()
         x = load_pcm16k(rec)
     base, mid = x[: int(1.2 * 16000)], x[int(1.6 * 16000): int((1.5 + dur) * 16000)]
-    model = WhisperModel('large-v3-turbo', device='cuda', compute_type='float16', download_root=str(MODELS))
+    model = WhisperModel('large-v3-turbo', device='cuda', compute_type='float16', download_root=str(MODELS), local_files_only=True)
     segs, _ = model.transcribe(x, language='vi', beam_size=5, initial_prompt=TECH_PROMPT,
                                condition_on_previous_text=False, vad_filter=True)
     hyp = ' '.join(s.text.strip() for s in segs)

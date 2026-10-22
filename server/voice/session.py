@@ -202,9 +202,11 @@ class VoiceSession:
                 best = (start, t)
             else:
                 break
+        now = _now_ms()
         if best is None:
-            return _now_ms()
-        return best[1] + (sample - best[0]) * 1000 / SR
+            return now
+        # Không mốc nào được ở tương lai: khi gói đến dồn (hoặc trang chưa gửi t_ms) vị trí mẫu có thể vượt giờ thật.
+        return min(best[1] + (sample - best[0]) * 1000 / SR, now)
 
     def _cancel_early(self) -> None:
         if self.early and not self.early.done():
@@ -314,6 +316,8 @@ class VoiceSession:
         last_voice = ev.last_voice_ms if ev.last_voice_ms is not None else ev.t_audio_ms
         speech_end_ms = self._t_ms_at(self.vad_offset + last_voice * SR // 1000)   # L-01: khung có giọng cuối
         turn_final_ms = self._t_ms_at(end_sample)                                   # L-21: mốc tính độ trễ
+        # Gói đến dồn và trang chưa gửi t_ms thì quy đổi không đơn điệu; giữ thứ tự speech_end ≤ turn_final ≤ bây giờ.
+        speech_end_ms = min(speech_end_ms, turn_final_ms)
         speech_end_mono = ev.t_mono_ns - (ev.t_audio_ms - last_voice) * 1_000_000
         if ev.forced:
             by = 'max_len'

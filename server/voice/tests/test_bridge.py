@@ -106,7 +106,11 @@ def test_full_turn_through_ws():
     types = p.types()
     assert 'tts_start' in types and any(t.startswith('TTS_OUT t1') for t in types)
     assert done['interrupted'] is False and done['text'].startswith('Mình nghe: Bạn mở file README nhé.')
-    assert done['timing']['speech_end_ms'] is not None and done['timing']['turn_final_ms'] is not None
+    t = done['timing']   # tên mốc L-14, do tầng /ws (ctx.turn_timing) ghi
+    assert t['speech_end_ms'] is not None and t['turn_final_ms'] is not None
+    assert t['tts_first_byte_ms'] is not None and t['playback_start_ms'] is not None
+    assert t['speech_end_ms'] <= t['turn_final_ms'] <= t['tts_first_byte_ms'], t
+    assert 'first_audio_sent_ms' not in t
     assert [m['state'] for m in p.got if isinstance(m, dict) and m.get('type') == 'state'][:2] == [
         'user_speaking', 'thinking']
 

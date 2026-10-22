@@ -24,7 +24,8 @@ model = "large-v3-turbo"
 compute_type = "float16"         # "int8_float16" nếu cần nhường VRAM (1,1 GB thay vì 2,1 GB)
 beam_size = 5
 language = "vi"
-# models_dir = "/home/duckcy/work/live-assistant/models"
+models_dir = "models"            # tương đối theo gốc repo; model đã có sẵn ở đó
+local_files_only = true          # không gọi huggingface.co lúc khởi động (mất mạng vẫn chạy)
 
 [tts]
 base_url = "https://api.shopaikey.com"

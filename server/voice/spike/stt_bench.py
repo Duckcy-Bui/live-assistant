@@ -67,7 +67,7 @@ def main():
     MODELS.mkdir(parents=True, exist_ok=True)
     v0 = gpu_used_mib()
     t0 = time.monotonic()
-    model = WhisperModel(a.model, device='cuda', compute_type=a.compute, download_root=str(MODELS))
+    model = WhisperModel(a.model, device='cuda', compute_type=a.compute, download_root=str(MODELS), local_files_only=True)
     load_s = time.monotonic() - t0
     v_load = gpu_used_mib() - v0
 

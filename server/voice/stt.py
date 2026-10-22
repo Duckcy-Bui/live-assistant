@@ -151,10 +151,34 @@ def get_model(cfg: SttConfig):
             if cfg.device == 'cuda':
                 preload_cuda_libs()
             from faster_whisper import WhisperModel
-            Path(cfg.models_dir).mkdir(parents=True, exist_ok=True)
-            _models[key] = WhisperModel(cfg.model, device=cfg.device, compute_type=cfg.compute_type,
-                                        download_root=cfg.models_dir)
+            root = cfg.models_path()
+            try:
+                _models[key] = WhisperModel(cfg.model, device=cfg.device, compute_type=cfg.compute_type,
+                                            download_root=str(root), local_files_only=cfg.local_files_only)
+            except Exception as e:
+                if cfg.local_files_only and not root.exists() or 'local' in str(e).lower() or 'snapshot' in str(e).lower():
+                    raise RuntimeError(f'Chưa có model Whisper {cfg.model!r} trong {root}. Tải một lần (cần mạng): '
+                                       f'.venv/bin/python -m server.voice.stt --download') from e
+                raise
         return _models[key]
+
+
+def download(cfg: SttConfig | None = None) -> Path:
+    """Tải model Whisper vào models_path() (cần mạng). Chỉ chạy tay, không chạy lúc khởi động."""
+    from faster_whisper import WhisperModel
+    cfg = cfg or SttConfig()
+    root = cfg.models_path()
+    root.mkdir(parents=True, exist_ok=True)
+    WhisperModel(cfg.model, device='cpu', compute_type='int8', download_root=str(root), local_files_only=False)
+    return root
+
+
+if __name__ == '__main__':
+    import sys
+    if '--download' in sys.argv:
+        print('Đã tải vào', download())
+    else:
+        print('Dùng: python -m server.voice.stt --download')
 
 
 class Stt:

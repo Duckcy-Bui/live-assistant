@@ -33,7 +33,7 @@ class SttConfig:
     beam_size: int = 5
     language: str = 'vi'
     device: str = 'cuda'
-    models_dir: str = str(MAIN_ROOT / 'models')
+    models_dir: str = 'models'      # tương đối thì tính theo gốc repo (cây chính); xem models_path()
     # Luật chặn ảo giác (docs/contracts/voice.md mục 3.3)
     min_audio_ms: int = 300
     no_speech_prob_max: float = 0.6
@@ -41,6 +41,11 @@ class SttConfig:
     compression_ratio_max: float = 2.4
     # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
     temperatures: tuple[float, ...] = (0.0,)
+    local_files_only: bool = True   # không gọi huggingface.co lúc khởi động; tải riêng bằng: python -m server.voice.stt --download
+
+    def models_path(self) -> Path:
+        p = Path(self.models_dir).expanduser()
+        return p if p.is_absolute() else MAIN_ROOT / p
 
 
 @dataclass
