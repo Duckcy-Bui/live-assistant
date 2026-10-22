@@ -91,3 +91,4 @@
 - 03:36 cron: Soak 4 qua mốc restart 1800,6 s (phiên mới, 4/4 ACK; GPU về 0 sau 0,92 s); còn lại chờ soak tới 04:02. Không quota/chặn.
 - 03:39 kiểm team (watchdog): không đổi, chờ Soak 4.
 - 03:46 cron: Soak 4 qua phút 40 (gen1 122/122, gen2 42/42 ACK, 0 lỗi); đã review sẵn b867b3d (gồm c1c06b4) để gộp sau soak. Không quota/chặn.
+- 03:49 kiểm team (watchdog): không đổi, Soak 4 tới 04:02 (03:48: 70/70 ACK phiên mới).
