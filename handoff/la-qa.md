@@ -209,3 +209,5 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T03:27:03+07:00 — Soak4 RUNNING elapsed1481.0s, tab hidden thật từ1200.345s; 31done, guard0/TTSerror0; không thiếu dòng tiền đã chờ cập nhật. Node PTY25294, observer PTY24495 đang chờ1785s. Tiếp restart tại1800s (~03:32:16), kiểm oldworker/GPU0≤5s, phiên mới ACK; đủ3600s/cleanup/report. KhôngAPI/GET/GPU phụ. T4.67 38d5725 đã chốt75PASS; WIPreport8919546.
 
 2026-10-23T03:33:54+07:00 — Soak4 restart action1800.63569242s đã xong. Oldserver1297803/worker1297939 tắt; GPUclear cận trên0.9193708276807229s. Gen2 1402413/worker1402590 ready/restarts0, session s_6632628bdea525d7, lượt đầu4/4ACK. Observer PTY24495 đã exit0,270mẫu đã chép so byte về nhánh QA. Node PTY25294 còn chạy, GPU chưa trả. Tiếp foreground2400s (~03:42:16), đủ3600s/cleanup/report.
+
+2026-10-23T03:42:47+07:00 — Soak4 RUNNING 2427.9s:50done; gen1 37lượt122/122ACK, gen2 13lượt42/42ACK. Foreground2400.419800031s visible đúng phiên mới;0guard/0TTSerror/0workerrestart, VRAM3692MiB. Node PTY25294 còn chạy, GPU chưa trả; observer đã xong. Tiếp đủ3600s (~04:02:16), cleanup, chốt raw/SHA/summary/report. KhôngAPI/GET.
