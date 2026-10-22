@@ -539,5 +539,5 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - SIGTERM máy chủ: GPU trống sau 0,48 s.
 - SIGKILL máy chủ: GPU trống sau 0,23 s.
 - Khởi động lại nhanh 3 lần (SIGTERM rồi mở ngay): tối đa **1** worker trên GPU.
-- Số liệu ở `data/tts-bench/t4.43-shutdown-0036.json`.
+- Số liệu ở `data/tts-bench/t4.43-shutdown-0037.json`.
 - Test offline với worker `--fake`: 11 test (SIGTERM/SIGKILL ≤5 s, không bao giờ 2 worker, dọn worker cũ, không giết tiến trình lạ, không xoá file không phải socket, SIGKILL khi worker treo).
