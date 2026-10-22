@@ -482,7 +482,9 @@ def test_feed_sentence_is_one_segment_one_request():
         s.end()
         return h, eng, await s.done()
     h, eng, r = run(go())
-    assert eng.calls == [text] and r.sentences_total == 1 and r.sentences_played == 1
+    from server.voice.textnorm import for_tts
+    assert eng.calls == [for_tts(text)] and 'bốn mươi hai' in eng.calls[0]      # T4.59: số đọc thành chữ
+    assert r.sentences_total == 1 and r.sentences_played == 1
     assert [m['seg'] for m in h.controls if m['type'] == 'tts_start'] == [0]
     assert len([c for c in h.ev('voice.cost')]) == 1
 
