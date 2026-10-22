@@ -167,10 +167,12 @@ class ObserveAccounting:
 
 
 class ObserveGate:
-    def __init__(self, ledger, group_id, stage, policy, eligible=lambda:True):
+    def __init__(self, ledger, group_id, stage, policy, eligible=lambda:True, on_request=lambda rid:None):
         self.ledger,self.group_id,self.stage,self.policy,self.eligible=ledger,group_id,stage,policy,eligible
+        self.on_request=on_request
     async def reserve(self, request_id, upper_vnd):
         if not self.eligible(): return False
+        self.on_request(request_id)  # Bao gồm reserve bị hủy; event voice.cost có thể đến sau stop.
         return await self.ledger.reserve_observe(request_id,upper_vnd,self.group_id,self.stage,self.policy)
     def settle(self, request_id, vnd, status): self.ledger.settle(request_id,vnd,status)
     def mark_unknown(self, request_id): self.ledger.mark_unknown(request_id)

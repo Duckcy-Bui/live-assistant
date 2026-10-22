@@ -37,6 +37,7 @@ class Observer:
         self.ledger=brain.engine.budget
         self.clock=self.ledger.clock
         self.enabled=False
+        self.paused_reason=None
         self.visible=False
         self.pending=None
         self.latest_key=None
@@ -50,7 +51,7 @@ class Observer:
 
     def config(self):
         p=self.policy
-        return {'enabled':self.enabled,'available':self.brain.policy.observe,
+        return {'enabled':self.enabled,'available':self.brain.policy.observe,'paused_reason':self.paused_reason,
                 'change_bp_min':p.change_bp,'small_total_bp_min':p.small_change_bp,
                 'tile_bp_min':p.tile_change_bp,'grid':p.grid,'stable_ms_min':p.stable_ms,
                 'stable_delta_bp':p.stable_delta_bp,'stable_samples':p.stable_samples,
@@ -136,6 +137,7 @@ class Observer:
         self.user_busy=False
         self.user_last=self.clock.mono()
         if disable: self.enabled=False
+        if disable: self.paused_reason=None
         if disable and was_enabled:
             await self.brain.ctx.send({'type':'observe_config',**self.config()})
 
@@ -217,7 +219,19 @@ class Observer:
             if not self._valid(c): return
             if not b.engine.policy.light_model.startswith('claude-haiku-'): return
             admitted=self.ledger.begin_observe(group_id,p)
-            if not admitted: return
+            if not admitted:
+                snap=self.ledger.observe_snapshot(p)
+                daily=self.ledger.snapshot()
+                upper=p.llm_reserve_vnd+p.tts_reserve_vnd
+                exhausted=(snap['observe_vnd']+snap['held_vnd']+upper>p.observe_vnd or
+                           snap['hour_vnd']+snap['held_vnd']+upper>p.hour_vnd or
+                           daily['total_vnd']+snap['held_vnd']+upper>daily['cap_vnd'])
+                self.paused_reason='budget' if exhausted else None
+                await b.ctx.set_observe(**self.config())
+                return
+            if self.paused_reason is not None:
+                self.paused_reason=None
+                await b.ctx.set_observe(**self.config())
             frame=await self._frame(c,group_id)
             if frame is None: return
             image_key=self.image_key(frame,c.profile)
@@ -236,7 +250,7 @@ class Observer:
                 chunks.append(delta)
                 if sum(map(len,chunks))>p.max_sentence_chars+p.max_label_chars+256: raise ProviderError('observe_json_overflow')
             self.ledger.mark_observe_seen('image',image_key)
-            gate=ObserveGate(self.ledger,group_id,'llm',p,lambda:self._valid(c,idle=False))
+            gate=ObserveGate(self.ledger,group_id,'llm',p,lambda:self._valid(c,idle=False),b.request_ids.add)
             llm=await b.engine.generate(prompt,on_text=collect,system=system,image=frame.jpeg,history=(),budget=gate,
                 policy=replace(b.engine.policy,hedge_enabled=False,max_output_tokens=p.max_output_tokens))
             self.ledger.finish_observe_llm(group_id)
@@ -254,18 +268,15 @@ class Observer:
                 if again is None or digest(again.jpeg)!=digest(frame.jpeg): outcome='frame_changed'; return
             if not self._valid(c): return
             turn=b.ctx.next_turn()
-            gate=ObserveGate(self.ledger,group_id,'tts',p,lambda:self._valid(c,idle=False))
+            gate=ObserveGate(self.ledger,group_id,'tts',p,lambda:self._valid(c,idle=False),b.request_ids.add)
             speech=b.voice.speak(turn,prefetch=True,budget=gate)
-            speech.feed(decision['cau']); speech.end()
+            speech.feed_sentence(decision['cau']); speech.end()
             # JSON hoàn chỉnh và chốt quyền trước promote; không giả turn_final_ms của người dùng.
             if not self._valid(c,idle=False): return
             await b.ctx.send({'type':'assistant_text','turn':turn,'delta':decision['cau'],
                               'source':'observe','observe_id':group_id})
             await speech.promote()
             result=await speech.done()
-            if result.spoken_text:
-                self.ledger.mark_observe_seen('label',label_hash)
-                self.labels.append((c.profile.id,label)); self.labels=self.labels[-40:]
             outcome='spoken' if result.spoken_text else 'unplayed'
         except asyncio.CancelledError:
             outcome=self.cancel_reason
@@ -278,8 +289,10 @@ class Observer:
                     await speech.cancel(self.cancel_reason if outcome in {'barge_in','cancelled','frame_changed','new_candidate'} else outcome)
                     result=await speech.done()
                 if result.spoken_text:
+                    self.ledger.mark_observe_seen('label',digest(c.profile.id+':'+label))
+                    self.labels.append((c.profile.id,label)); self.labels=self.labels[-40:]
                     b.history.append({'turn':turn,'role':'assistant','text':result.spoken_text,
-                        'profile':c.profile.id,'kind':'observe','interrupted':not result.completed})
+                        'profile':c.profile.id,'kind':'observe','source':'observe','interrupted':not result.completed})
                     b.history=b.history[-40:]
                 timing=dict(speech.timing)
                 timing.update(observe_eligible_ms=eligible_ms,llm_first_text_ms=llm.first_text_ms if llm else None)

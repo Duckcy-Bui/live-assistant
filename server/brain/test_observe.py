@@ -55,6 +55,7 @@ class JsonProvider:
 
 
 class PaidSpeech(fixtures.FakeSpeech):
+    feed_sentence=fixtures.FakeSpeech.feed
     def __init__(self,*args): super().__init__(*args); self.completing=None
     async def synthesize(self):
         if not await self.budget.reserve(self.request_id,3): return False
@@ -150,6 +151,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('observe_eligible_ms',done['timing'])
         self.assertNotIn('turn_final_ms',done['timing'])
         self.assertEqual(self.brain.history[0]['kind'],'observe')
+        self.assertEqual(self.brain.resume_messages()[0]['items'][0]['source'],'observe')
         self.assertEqual(self.ledger.observe_snapshot(self.p)['speeches'],1)
         self.assertAlmostEqual(self.ledger.observe_snapshot(self.p)['observe_vnd'],2.4875)
 
@@ -294,13 +296,15 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         from server.voice.config import TtsConfig
         self.audio=[]
         async def audio(packet): self.audio.append(packet)
+        async def emit(event):
+            if self.ctx.active: await self.brain.on_voice_event(event)
         def speak(turn,*,prefetch=False,budget=None):
             async def control(msg):
                 await self.ctx.send(msg)
                 if msg['type']=='tts_end':
                     speech.on_client({'type':'tts_state','turn':turn,'seg':msg['seg'],'state':'end','played_ms':1000})
             speech=SpeechStream(turn,tts,TtsConfig(engine='fake',timeout_s=1),send_audio=audio,
-                               send_control=control,emit=self.brain.on_voice_event,budget=budget,prefetch=prefetch)
+                               send_control=control,emit=emit,budget=budget,prefetch=prefetch)
             self.voice.streams.append(speech)
             return speech
         self.voice.speak=speak
@@ -334,13 +338,15 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.provider.answer=SPEAK
         await self.candidate()
         await asyncio.wait_for(started.wait(),1)
-        await self.brain.on_voice_event({'type':'user.speech_start','turn':2,'utt_id':2,'was_speaking':False})
+        self.ctx.active=False
+        await self.brain.on_client({'type':'session_stop'})
         self.assertFalse(self.audio)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],20)
         snap=self.ledger.observe_snapshot(self.p)
         self.assertEqual(snap['speeches'],1)
         self.assertEqual(snap['held_vnd'],0)
         self.assertFalse(self.brain.history)
+        self.assertAlmostEqual(self.brain._cost()['session'],20.4875)
 
     async def test_frame_missing_metadata_or_wrong_revision_never_calls_model(self):
         async def invalid_frame(*args,**kwargs):
@@ -366,3 +372,58 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.clock.advance(60)
         await self.candidate(); await self.finish()
         self.assertEqual(len(self.frames),1)
+
+
+class ObserveAppTests(unittest.IsolatedAsyncioTestCase):
+    """Tầng app và voice thật, không mở socket/mic/model; frame và ACK từ trang giả."""
+    setUp=fixtures.SessionTests.setUp
+    async def asyncSetUp(self):
+        from server.brain import test_commands as commands
+        await commands.AppCommandTests.asyncSetUp(self)
+        self.provider=JsonProvider(); self.provider.answer=SPEAK
+        self.engine.provider=self.provider
+        self.brain.policy.observe=True
+        self.obs=self.brain.observer=Observer(self.brain,ObservePolicy(),autowake=False)
+        self.ledger.observe_policy=self.obs.policy
+        self.app.controls={'vision':'on','listen':'on'}
+        self.app.sharing={'active':True}
+        self.meta={'source_epoch':1,'baseline_id':1,'revision':1,'visible':True,
+                   'change_bp':800,'tile_max_bp':0,'stable_ms':2000,'visual_idle_ms':2000}
+        self.meta_ok=True; self.frame_seq=0
+        send=self.app.conn.send_json
+        def receive(msg):
+            send(msg)
+            if msg['type']=='frame_request':
+                from server.app.protocol import FrameIn
+                self.frame_seq+=1
+                self.app.on_frame_meta({'type':'frame_meta','req_id':msg['id'],'frame_seq':self.frame_seq,
+                                        **self.meta,'revision':1 if self.meta_ok else 0})
+                self.app.on_frame(FrameIn(self.frame_seq,__import__('time').time()*1000,640,480,800,5,msg['id'],b'fixture-jpeg'))
+        self.app.conn.send_json=receive
+        await self.app.on_observe({'type':'observe_set','enabled':True,'by':'page'})
+        self.obs.user_last-=20; self.obs.assistant_last-=20
+    async def asyncTearDown(self):
+        await self.app.close()
+        if self.acks: await asyncio.gather(*self.acks)
+
+    async def test_frame_meta_real_bridge_ack_and_no_fake_user_final(self):
+        await self.app.on_observe({'type':'observe_candidate',**self.meta,'frame_seq':None})
+        await asyncio.wait_for(self.obs.task,3)
+        self.assertEqual(len(self.provider.calls),1)
+        self.assertEqual(len(self.tts.calls),1)
+        self.assertTrue(self.audio)
+        done=[m for m in self.sent if m['type']=='assistant_done'][-1]
+        self.assertEqual(done['source'],'observe')
+        self.assertEqual(done['sentences_played'],1)
+        self.assertNotIn('turn_final_ms',done['timing'])
+        self.assertFalse([m for m in self.sent if m['type']=='user_text'])
+        reset=[m for m in self.sent if m['type']=='observe_reset'][-1]
+        self.assertEqual((reset['source_epoch'],reset['baseline_id'],reset['revision']),(1,1,1))
+
+    async def test_app_rejects_metadata_wrong_revision_without_llm(self):
+        self.meta_ok=False
+        await self.app.on_observe({'type':'observe_candidate',**self.meta,'frame_seq':None})
+        await asyncio.wait_for(self.obs.task,3)
+        self.assertFalse(self.provider.calls)
+        self.assertFalse(self.tts.calls)
+        self.assertIsNone(self.app.latest_frame().observe)

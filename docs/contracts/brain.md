@@ -83,3 +83,34 @@ Test offline: `server/brain/.venv/bin/python -m unittest discover -s server/brai
 Lời xác nhận dùng cùng SpeechStream và BudgetGate với lời nội dung, nhưng không đưa vào context LLM hoặc nguồn tìm lời để nói lại. Đồng hồ llm_first_text_ms của lời cố định là null. Notice chữ dùng code=voice_command. Khóa điều phối cho phép callback on_client từ ctx trong cùng task; các task độc lập vẫn tuần tự. Chưa triển khai VC-13/VC-14, chưa đo nhận lệnh bằng giọng thật.
 
 assistant_done giữ các trường ở cấp đầu: sentences_total, sentences_played, deferred, failed_segs; thêm seg_status, unplayed_segs, reason. Chép nguyên SpeechResult, thiếu ở port giả thì null; không coi thiếu ACK là lỗi TTS. Lý do hủy từ brain (vd final_audio_timeout) được giữ qua task cancellation; nếu voice đã hủy trước, SpeechResult giữ lý do đầu tiên của voice.
+
+## 8. Tự quan sát T5.6 (mặc định tắt)
+
+Contract đã đối chiếu frontend `be24519`, WebSocket mục 4.14. `[brain.policy].observe=false` là master gate; mỗi phiên/kết nối bắt đầu `enabled=false`. Người dùng gửi `observe_set {enabled: bool, by: "page"}`; brain trả `observe_config`, không tự bật nghe/nhìn/chia sẻ. Đổi hồ sơ/disconnect/stop tắt lựa chọn; pause nguồn giữ lựa chọn nhưng bỏ baseline/candidate. Q1–Q4 trong observe-mode.md vẫn chờ duyệt; code không phải nghiệm thu hay quyền bật tính năng.
+
+### Trang đo, brain quyết định xin ảnh
+
+`welcome.observe` và `observe_config` gồm available, enabled, paused_reason (null|budget), change_bp_min, small_total_bp_min, tile_bp_min, grid, stable_ms_min, stable_delta_bp, stable_samples, candidate_min_gap_ms; giá trị lấy từ `[brain.observe]` qua ObservePolicy. Trang giữ baseline xám thu nhỏ riêng với diff hội thoại. Lập baseline đầu hoặc sau nguồn/resize/resume/reset không gửi model.
+
+- `observe_candidate`: source_epoch, baseline_id, revision (số nguyên); change_bp so baseline, tile_max_bp trong lưới, stable_ms, visual_idle_ms (null nếu không đo được), visible, frame_seq, t_ms. Đổi đủ và đủ mẫu ổn định mới gửi, mỗi bộ ba tối đa một lần. Brain không dùng thao tác phím/chuột trên trang LA để suy người dùng kẹt ở cửa sổ chia sẻ.
+- `observe_invalidate`: bộ ba **mới**, reason changed|hidden|source; gửi ngay khi ảnh đổi tiếp/ẩn/đổi nguồn, không đợi ổn định. Brain hủy task cũ và bỏ kết quả tới muộn. Candidate mới thay việc cũ, không xếp hàng; quá 120 giây thì bỏ (đúng 120 còn hợp lệ).
+- Chỉ brain gọi `await ctx.request_frame("observe", timeout=…, source_epoch=…, baseline_id=…, revision=…)`. Frame mới dùng JSON frame_meta trước binary (req_id/frame_seq); unchanged mang metadata trực tiếp. Transport gắn Frame.observe chỉ khi req_id/seq/bộ ba khớp, thiếu metadata thì None, không tái dùng metadata cũ. Brain kiểm lại bộ ba, visible, tỷ lệ, ổn định, xác nhận mới ≤2 giây và ảnh cache đúng snapshot.
+- Xét xong/bỏ/hủy: `await ctx.observe_reset(baseline_id, reason, source_epoch=…, revision=…)`. Trang chỉ reset nếu **cả ba** còn khớp; không xóa candidate mới hơn. `await ctx.set_observe(**config)` gửi cấu hình/ngưỡng/trạng thái.
+
+### Điều phối và quyền
+
+Không xin frame/LLM/TTS nếu phiên/nghe/nhìn/nguồn/trang không hợp lệ; không chạy khi voice không idle, người dùng đang nói/chờ chốt, engine bận hoặc draft chưa xong. Đồng thời cần rảnh từ người dùng 5 giây và từ trợ lý 10 giây. Mọi số là config. User speech_start/resume/partial, text_in, interrupt, controls, stop/profile/disconnect hủy quan sát trước khi xử lý lượt hỏi. Dùng chung BrainEngine: quan sát một Haiku, không hedge/retry/Sonnet, không thêm engine riêng để lách giới hạn hai HTTP.
+
+Mỗi nhóm xin tối đa 2 khung: khung trước Haiku; nếu sau JSON xác nhận quá cũ thì xin thêm một khung cùng bộ ba, ảnh khác thì bỏ. Ảnh đã dùng cho câu hỏi hoặc đã xét quan sát được đánh dấu bằng hash; cùng ảnh không gọi lại trong cửa sổ. Dấu hiệu đã thực sự đọc cũng băm chống lặp theo profile (bảo thủ cả khi đổi nguồn), không lưu ảnh/chữ trên đĩa. Nhánh gợi ý kẹt cần visual_idle_ms và thời gian không có lời người dùng ≥90 giây; thiếu thì không dùng nhánh đó.
+
+JSON được tích đủ rồi kiểm đúng ba khóa quyet_dinh/dau_hieu/cau, từ chối khóa trùng, Markdown/list, sai kiểu, nhiều câu hoặc vượt ngưỡng. Im phải rỗng nhãn/câu; JSON sai/lỗi/timeout giữ im, không sửa bằng LLM. Một câu hợp lệ đưa vào `SpeechStream.feed_sentence(text)` rồi end/promote, không stream JSON và không cắt dấu phẩy/chấm phẩy thành nhiều request (voice c46e13b). Ngân sách TTS vẫn áp cho mọi attempt/dự phòng. Lời đã ACK mới vào history với kind/source observe.
+
+Quan sát dùng ID riêng observe_id và số turn cho transport âm thanh; **không tạo user_text hoặc turn_final_ms giả**. assistant_text/assistant_done thêm source="observe", observe_id; timing có observe_eligible_ms, llm_first_text_ms và mốc TTS/ACK. Không coi thời gian tự quan sát là latency lượt hỏi L-21.
+
+### Cửa sổ trượt và ledger
+
+Nghỉ nhóm xem ≥60 giây, nghỉ từ kết thúc lời quan sát ≥180 giây. Tối đa 12 nhóm xem, 6 lượt cho phép TTS, 24 request khung trong 3600 giây; nhóm lỗi/timeout/hủy vẫn tiêu lượt. Lượt nói tính từ lúc reserve TTS đầu tiên, không tính sớm từ lúc bắt đầu nhóm; không hết hạn sớm ở biên giờ. Mọi phiên dùng chung SQLite; toggle/profile/nguồn/reconnect không đặt lại đếm.
+
+Trước khung/Haiku giữ cả phần LLM 20đ và TTS 25đ trong quỹ observe 400đ, quỹ giờ chung 7000đ và ngày 20000đ. Transfer hold sang request và kiểm hạn mức trong cùng BEGIN IMMEDIATE. Im/kết thúc chỉ trả hold **chưa mở request**; reserved/unknown của request đã mở luôn giữ. TTS fallback dùng phần 25đ còn lại, không mở thêm khi thiếu. Usage vượt reserve vẫn ghi đủ, chặn lượt kế tiếp. Không lấy trần soạn nền 40đ làm quỹ observe.
+
+Lượt/tiền lưu timestamp wall + monotonic, dùng tuổi nhỏ hơn để chống hết hạn sớm khi giờ máy đổi; clock lùi/reboot chưa xác định tuổi giữ bảo thủ. Request cũ chưa có timestamp tính vào giờ đầu migration; group dở do crash giữ hold tới hết cửa sổ. Đây là admission ước tính, không bảo đảm hoá đơn shop, nhất là request bị hủy (L-31). Test offline dùng clock/provider/TTS/ACK giả; chưa có OBS-B/D/E hoặc nghiệm thu giọng thật. Cờ vẫn false và không gọi API để thử.

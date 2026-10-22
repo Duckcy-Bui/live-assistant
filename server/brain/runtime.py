@@ -81,6 +81,8 @@ class RuntimeFactory:
         self.provider_factory = provider_factory
         self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'],
             observe_policy=config.observe_policy if config.session_policy.observe else None)
+        if config.session_policy.observe:
+            self.ledger.observe_policy = config.observe_policy
         self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
         group_name = config.cost.get('claude_group', 'claude_code')
         try:
