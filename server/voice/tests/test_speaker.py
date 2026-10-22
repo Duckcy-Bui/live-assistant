@@ -468,3 +468,50 @@ def test_seg_status_mixed():
         return await s.done()
     r = run(go())
     assert r.seg_status == ['played', 'partial', 'unacked'] and r.unplayed_segs == [1, 2]
+
+
+# ---------- feed_sentence (la-brain T5.6: câu quan sát là một đoạn TTS) ----------
+
+def test_feed_sentence_is_one_segment_one_request():
+    text = 'Màn hình đang báo lỗi build; dòng 42 thiếu dấu chấm phẩy, bạn sửa rồi chạy lại npm test nhé.'
+    async def go():
+        eng = SlowFake()
+        h = Harness(eng)
+        s = h.start()
+        s.feed_sentence(text)
+        s.end()
+        return h, eng, await s.done()
+    h, eng, r = run(go())
+    assert eng.calls == [text] and r.sentences_total == 1 and r.sentences_played == 1
+    assert [m['seg'] for m in h.controls if m['type'] == 'tts_start'] == [0]
+    assert len([c for c in h.ev('voice.cost')]) == 1
+
+
+def test_feed_sentence_keeps_prefetch_budget_and_race():
+    async def go():
+        gate = TurnGate(cap=-1)                           # mọi reserve lúc soạn sẵn đều bị từ chối
+        a, b = Delayed('openai', None), Delayed('piper', 0.0)
+        h = Harness(chain(a, b), hedge_cfg(), budget=gate)
+        s = h.stream = SpeechStream(1, h.engine, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                    emit=h.emit, budget=gate, prefetch=True)
+        s.feed_sentence('Câu quan sát; có dấu chấm phẩy nhưng vẫn là một đoạn.')
+        s.end()
+        await asyncio.sleep(0.05)
+        assert a.calls == [] and h.audio == []            # đang soạn sẵn và bị trần từ chối: hoãn (L-27)
+        gate.promote()
+        await s.promote()
+        return h, a, b, await s.done()
+    h, a, b, r = run(go())
+    assert r.sentences_total == 1 and r.sentences_played == 1 and r.deferred >= 1
+    assert len(a.calls) == 1 and len(b.calls) == 1        # openai treo -> piper thắng ở mốc hedge (L-29)
+
+
+def test_feed_sentence_after_cancel_ignored():
+    async def go():
+        eng = SlowFake()
+        h = Harness(eng)
+        s = h.start()
+        await s.cancel('user_stop')
+        s.feed_sentence('Không được đọc.')
+        return eng
+    assert run(go()).calls == []

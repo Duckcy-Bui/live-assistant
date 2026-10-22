@@ -155,6 +155,14 @@ class SpeechStream:
         for s in self.splitter.feed(text_delta):
             self._add(s)
 
+    def feed_sentence(self, text: str) -> None:
+        """Một câu đã hoàn chỉnh (vd câu quan sát của brain): đọc nguyên một đoạn TTS, không qua SentenceSplitter
+        (không cắt ở ; , hay giới hạn 60 ký tự). Vẫn chuẩn hoá chữ, xin ngân sách, hedge L-29, cancel/promote như cũ.
+        Không trộn với feed() trong cùng một stream."""
+        if self.ended or self.cancelled:
+            return
+        self._add(text.strip())
+
     def end(self) -> None:
         if self.ended or self.cancelled:
             return
