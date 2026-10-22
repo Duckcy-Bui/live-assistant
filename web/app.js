@@ -9,6 +9,7 @@ import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
 import { taoCaiDat } from './settings.js';
+import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -19,6 +20,7 @@ const cfg = {
   chuKyMs: Number(thamSo.get('chu_ky')) || MAC_DINH.chuKyMs,
   nguongTiLe: Number(thamSo.get('nguong')) || MAC_DINH.nguongTiLe,
   chatLuongJpeg: Number(thamSo.get('jpeg')) || MAC_DINH.chatLuongJpeg,   // ?jpeg=0.7 để đo đối chứng
+  canhDaiToiDa: Number(thamSo.get('canh_dai')) || MAC_DINH.canhDaiToiDa,  // ?canh_dai=1456 để đo đối chứng (T4.73)
 };
 
 const $ = (id) => document.getElementById(id);
@@ -994,6 +996,9 @@ const ketNoi = new KetNoi({
         // T4.39: chất lượng JPEG theo cấu hình máy chủ, trừ khi URL có ?jpeg= (đo đối chứng).
         const q = m.frame?.jpeg_quality;
         if (!thamSo.get('jpeg') && typeof q === 'number' && q > 0 && q <= 1) cfg.chatLuongJpeg = q;
+        // T4.73: cạnh dài tối đa theo [app].max_edge của máy chủ (mặc định 1280), trừ khi URL có ?canh_dai=.
+        const canh = m.frame?.max_edge;
+        if (!thamSo.get('canh_dai') && Number.isInteger(canh) && canh >= 320 && canh <= 2048) cfg.canhDaiToiDa = canh;
         const sel = $('ho-so');
         sel.textContent = '';
         for (const p of m.profiles ?? []) {
@@ -1293,12 +1298,12 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   // L-17: Enter/Space gửi ngay lượt đang chờ; không bắt phím khi đang gõ chữ hay đang đứng trên nút/ô chọn.
-  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
-    const el = e.target;
-    if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, summary, a, [contenteditable], [role="button"], [tabindex]'))) return;
-    if (guiNgay('key')) e.preventDefault();
-  }
+  if (laPhimGuiNgay(e) && guiNgay('key')) e.preventDefault();
 });
+
+// T4.65: sau cú bấm chuột vào nút/summary/ô tích, bỏ focus để Space/Enter lúc đếm ngược là "gửi ngay",
+// không bấm lại nút đó (Firefox Linux giữ focus ở nút vừa bấm). Pha bubble: chạy sau xử lý của chính nút.
+document.addEventListener('click', (e) => canBoFocus(e.target, e.detail)?.blur());
 
 // ---------- Số đo ----------
 function soDo() {

@@ -47,7 +47,7 @@ Header chung, rồi 12 byte header riêng, rồi JPEG.
 | Byte | Kiểu | Trường | Ý nghĩa |
 |---|---|---|---|
 | 16–17 | u16 | `width` | Chiều rộng JPEG, px |
-| 18–19 | u16 | `height` | Chiều cao JPEG, px. Cạnh dài ≤ `max_edge` (mặc định 1280) |
+| 18–19 | u16 | `height` | Chiều cao JPEG, px. Cạnh dài ≤ `max_edge` (`[app].max_edge`, mặc định 1280, cho phép tới 1456; T4.73) |
 | 20–21 | u16 | `diff_bp` | Mức đổi so với khung gửi trước, theo phần vạn (0–10000) |
 | 22 | u8 | `reason` | Lý do gửi, xem bảng dưới |
 | 23 | u8 | — | `0` |

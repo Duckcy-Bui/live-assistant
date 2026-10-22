@@ -95,6 +95,7 @@ try {
   ghi('ui-copy 13: "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." + dòng tiền có data-tts-text-sent',
     await choDen("document.getElementById('thong-bao').textContent === 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.' && document.querySelectorAll('#bt-bang tr[data-tts-text-sent]').length === 1 && document.querySelector('#bt-bang tr[data-tts-text-sent] td[data-cot=tts]').textContent.endsWith('Đã gửi chữ sang dịch vụ đọc của shop')", 5));
   ghi('T4.39: trang dùng jpeg_quality 0.9 từ welcome.frame', await chay('window.__laSoDo().cauHinh.chatLuongJpeg') === 0.9);
+  ghi('T4.73: trang dùng max_edge 1280 mặc định từ welcome.frame', await chay('window.__laSoDo().cauHinh.canhDaiToiDa') === 1280);
   // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
   const anh = await chay('JSON.stringify(window.__laTien())');
   const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");
@@ -183,8 +184,8 @@ try {
   const truocEsc = await soDo();
   await chay("document.getElementById('o-chu').value='nghĩ kỹ giúp mình'; document.getElementById('form-chu').requestSubmit(); true");
   // L-36/T4.33: model nặng tạm là Haiku → không ghi "Đang nghĩ kỹ…"; chữ về model lấy từ notice thinking_deep
-  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang dùng model nhanh cho câu hỏi này.", không nhận là Sonnet',
-    await choDen("document.getElementById('thong-bao').textContent === 'Đang dùng model nhanh cho câu hỏi này.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
+  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.", không nhận là Sonnet',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
   ghi('text_in: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
   await chay("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true");
   ghi(`ui-copy: Esc "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã hủy câu trả lời');

@@ -113,7 +113,12 @@ try {
     if (await chan(sel, key)) khongChan.push(`${sel}+${key}`);
   }
   ghi(`đang đếm ngược: không chặn Enter/Space trên nút, summary, ô chọn ${JSON.stringify(khongChan)}`, khongChan.length === 0);
-  ghi('đang đếm ngược: Space trên nền trang → gửi ngay', await chan('body', ' ') && await choDen("document.getElementById('dem-nguoc').hidden", 3));
+  // T4.65: bấm chuột vào một nút (Firefox Linux giữ focus ở nút) rồi Space → phải là gửi ngay, không bấm lại nút.
+  await chay("(b => { b.focus(); b.dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true, cancelable: true })); return true; })(document.getElementById('btn-am-thu'))");
+  ghi('T4.65: sau cú bấm chuột, nút "Phát âm thử" không còn giữ focus', await chay("document.activeElement !== document.getElementById('btn-am-thu')"));
+  ghi('đang đếm ngược: Space từ chỗ focus hiện tại (sau cú bấm chuột) → gửi ngay',
+    await chay("(e => { const ev = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }); e.dispatchEvent(ev); return ev.defaultPrevented; })(document.activeElement || document.body)")
+    && await choDen("document.getElementById('dem-nguoc').hidden", 3));
   ghi('vùng đọc: "Bạn nói: …" khi lời nói được chốt', await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Bạn nói: ')", 8));
 
   // Esc: hủy câu trả lời; trên ô chọn thì để trình duyệt đóng danh sách

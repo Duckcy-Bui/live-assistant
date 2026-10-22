@@ -125,6 +125,13 @@ def main() -> None:
         print(f"Lỗi cấu hình: [app].jpeg_quality phải là số trong 0.5–1.0, nhận {q!r}", file=sys.stderr)
         sys.exit(EXIT_CAU_HINH)
     cfg.frame = {**cfg.frame, "jpeg_quality": float(q)}
+    # T4.73: cạnh dài tối đa của khung gửi lên. Mặc định 1280; tối đa 1456 = ảnh 16:9 vừa mức Standard của
+    # Haiku 4.5 (≤1568 px và ≤1568 token ảnh ⌈w/28⌉×⌈h/28⌉; 1456×819 = 1560 token). Lớn hơn thì API tự thu nhỏ.
+    canh = app_cfg.get("max_edge", cfg.frame["max_edge"])
+    if isinstance(canh, bool) or not isinstance(canh, int) or not 640 <= canh <= 1456:
+        print(f"Lỗi cấu hình: [app].max_edge phải là số nguyên trong 640–1456, nhận {canh!r}", file=sys.stderr)
+        sys.exit(EXIT_CAU_HINH)
+    cfg.frame = {**cfg.frame, "max_edge": canh}
     # T5.4: token cho bin/la-ctl (phím tắt GNOME); file quyền 600, tạo lần đầu.
     cfg.control_token_path = Path(app_cfg.get("control_token_path", "~/.config/live-assistant/control-token")).expanduser()
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):

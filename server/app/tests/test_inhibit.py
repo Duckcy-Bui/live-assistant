@@ -114,3 +114,16 @@ def test_jpeg_quality_sai_la_loi_cau_hinh(tmp_path):
     r = subprocess.run([sys.executable, "-m", "server.app", "--config", str(cfg), "--fake"],
                        cwd=Path(__file__).resolve().parents[3], capture_output=True, text=True, timeout=30)
     assert r.returncode == 2 and "jpeg_quality" in r.stderr
+
+
+def test_max_edge_sai_la_loi_cau_hinh(tmp_path):
+    """T4.73: [app].max_edge ngoài 640–1456 (vd 1568 vượt mức Standard của Haiku 4.5) → mã 2 trước khi mở cổng."""
+    import subprocess
+    from pathlib import Path
+    for gia_tri in ("1568", "1280.0", "true"):
+        cfg = tmp_path / "config.toml"
+        cfg.write_text(f'[app]\nhost = "127.0.0.1"\nport = 8795\ninhibit = false\nmax_edge = {gia_tri}\n')
+        r = subprocess.run([sys.executable, "-m", "server.app", "--config", str(cfg), "--fake"],
+                           cwd=Path(__file__).resolve().parents[3], capture_output=True, text=True, timeout=30,
+                           env={**__import__("os").environ, "CUDA_VISIBLE_DEVICES": ""})
+        assert r.returncode == 2 and "max_edge" in r.stderr, (gia_tri, r.returncode)
