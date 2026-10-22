@@ -1,0 +1,24 @@
+# Định dạng được la-lead chốt tại L-08; đường dẫn tương đối với thư mục này.
+version = 1
+default_profile = "chung"
+shared_system_prompt = "system.md"
+
+[profiles.code]
+name = "Code"
+system_prompt = "code.md"
+initial_prompt = "Python, JavaScript, TypeScript, terminal, traceback, Git, commit, branch, pytest, WebSocket, FastAPI, API, token, localhost."
+
+[profiles.nestwidget]
+name = "Nghiên cứu NestWidget"
+system_prompt = "nghien-cuu-nestwidget.md"
+initial_prompt = "NestWidget, widget, Canvas, Import, Reject, Regenerate, preview, checkpoint, manifest, runtime, source, acceptance, handoff."
+
+[profiles.viet-tai-lieu]
+name = "Viết tài liệu"
+system_prompt = "viet-tai-lieu.md"
+initial_prompt = "Markdown, Word, PDF, DOCX, Google Docs, slide, heading, checklist, báo cáo, trích dẫn, nguồn tham khảo, mục lục."
+
+[profiles.chung]
+name = "Chung"
+system_prompt = "chung.md"
+initial_prompt = "Live Assistant, Firefox, micro, Bluetooth, cửa sổ, con trỏ, chia sẻ màn hình, tạm dừng nghe, tạm dừng nhìn, hồ sơ việc."

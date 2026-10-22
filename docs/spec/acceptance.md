@@ -19,6 +19,8 @@ Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJ
 
 Đo từ **âm cuối cùng của người nói** đến **âm đầu tiên của câu trả lời có ích phát ra loa**. Thời gian chờ phát hiện hết câu, nhận dạng tiếng nói, gọi model và đọc thành tiếng đều tính vào đây. Câu đệm như “Để tôi xem” không được dùng làm mốc kết thúc.
 
+Theo **L-01**, mốc người dùng nói xong là `speech_end_ms`: thời điểm của khung âm thanh cuối cùng còn có giọng người dùng. Mốc VAD chốt lượt là `turn_final_ms`, ghi riêng; không dùng mốc này làm điểm bắt đầu đo độ trễ. Với cửa sổ im lặng hiện tại 700 ms, VAD chốt muộn hơn lúc nói xong khoảng 700 ms. Nếu suy ra mốc nói xong từ mốc VAD thì phải dùng đúng cửa sổ im lặng thực tế; không trừ thêm 700 ms khi đã có `speech_end_ms`. Độ trễ = mốc bắt đầu phát câu trả lời có ích − `speech_end_ms`, sau khi đưa hai mốc về cùng hệ thời gian.
+
 Độ trễ nói chen tính từ âm đầu tiên của người dùng khi trợ lý đang nói đến khi loa ngừng phát lời cũ. Đo cả phần âm thanh đã xếp hàng, không chỉ thời điểm máy chủ gửi lệnh dừng.
 
 Dùng cùng một đồng hồ đo khoảng thời gian, hoặc có cách căn chỉnh đồng hồ giữa trình duyệt và máy chủ. Ghi riêng từng lượt, không lấy thời gian chữ đầu xuất hiện thay cho thời gian nghe được tiếng. Khi đo với âm thanh giả, ghi rõ đó là phép đo tự động; vẫn cần kiểm tra loa thật để kết luận độ trễ nghe thực tế.
@@ -134,3 +136,5 @@ Kiểm thử tự động dùng dữ liệu giả và ảnh mẫu. Dùng thật 
 Chạy xanh với dữ liệu giả chỉ chứng minh đường xử lý được thử. Độ trễ API, chi phí shop, độ đúng của model và dùng thật 3 ngày đều cần bằng chứng riêng. Mục chưa đo hoặc thiếu quyền gửi dữ liệu phải giữ là **chưa đo**, không điền số ước lượng như kết quả thật.
 
 **Trạng thái khi soạn T1.5:** chưa đo độ trễ, chi phí sử dụng hay độ đúng của sản phẩm. Chỉ hoàn thành tài liệu đề xuất để review; chưa nghiệm thu giai đoạn 2–4.
+
+Kịch bản buổi GĐ2 cùng chủ dự án theo L-06 nằm ở `docs/spec/g2-owner-session.md`; bộ lời chuẩn giọng thật nằm ở `docs/spec/g2-wer-script.tsv`. Định dạng prompt và gợi ý Whisper theo L-08 được mô tả tại `docs/spec/profile-format.md`.
