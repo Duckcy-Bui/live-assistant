@@ -2,6 +2,9 @@
 
 Shop chỉ có GET /v1/dashboard/billing/usage: tổng cộng dồn của cả KEY, đơn vị cent USD credit
 (start_date/end_date bị bỏ qua). Cả team dùng chung key, nên chỉ chụp trước/sau khi không ai khác gọi API.
+L-42: key này còn dùng chung với dự án AB Slides của chủ dự án (vd gemini-2.5-flash lúc 22:25). Delta ở đây là của
+CẢ KEY, không chứng minh được request nào là của Live Assistant: phải đối chiếu với log usage theo request của shop,
+hoặc dùng key riêng.
 Mỗi lần chụp đúng 1 GET, chỉ đọc, không đổi gì trên tài khoản. Không in, không ghi key.
 
 Chụp (kèm tổng ledger theo trạng thái ngay lúc đó, đọc sqlite ở chế độ chỉ đọc):
@@ -97,7 +100,8 @@ def diff(a: dict, b: dict, ledger_before=None, ledger_after=None) -> dict:
     shop = round(b['vnd'] - a['vnd'], 4)
     lb, ub = _ledger_value(ledger_before, a)
     la, ua = _ledger_value(ledger_after, b)
-    out = {'from': a['at'], 'to': b['at'], 'shop_delta_vnd': shop}
+    out = {'from': a['at'], 'to': b['at'], 'shop_delta_vnd': shop,
+           'note': 'delta của cả key (L-42: dùng chung với AB Slides); đối chiếu log usage theo request của shop'}
     if lb is not None and la is not None:
         led = round(la - lb, 4)
         out['ledger_delta_vnd'] = led
