@@ -293,7 +293,7 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.provider.calls,0)
         self.assertFalse(self.voice.streams)
 
-    async def test_live_attempt_cancelled_by_command_keeps_unknown(self):
+    async def test_live_attempt_cancelled_by_command_settles_estimated(self):
         self.provider.delays=[10]
         started=asyncio.Event()
         original=self.provider.stream
@@ -306,7 +306,9 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         await self.command('Dừng phiên',2)
         self.assertEqual(self.provider.active,0)
         self.assertEqual(self.provider.closed,1)
-        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
+        self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
         self.assertFalse(self.voice.outputs)
 
     async def test_heavy_partial_does_not_consume_flag_and_promotes_once(self):

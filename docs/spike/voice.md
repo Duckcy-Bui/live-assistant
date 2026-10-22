@@ -341,3 +341,32 @@ Piper đọc 30 câu `g2-wer-script.tsv` (379 từ), rồi chế độ WER cục
   - (b) Brain ghi LLM bị huỷ theo số token đã stream, thay vì mức trần.
   - Làm cả hai, giả sử LLM bị huỷ chỉ tốn khoảng 30% mức trần, thì tổng khoảng 605đ, lệch gần 0%.
 - Mẫu nhỏ (8 bản TTS thua, 4 lần huỷ LLM), nên tỉ lệ trên chỉ là ước lượng.
+
+## 13. T4.26: `tts-1` so với `gpt-4o-mini-tts` (22/10, 21:56–21:59, API được phép riêng cho việc này)
+- 7 request, chạy từng cái một, không huỷ stream giữa chừng. Câu tiếng Việt 57–59 ký tự (W01, W04, W15, W22).
+- `tts-1` dùng giọng alloy, `gpt-4o-mini-tts` dùng giọng coral.
+- **Tiền thật theo `shop_usage`: 42,98đ.** Request `tts-1` đầu tiên được chạy riêng: 7,37đ.
+- Số thô ở `docs/spike/voice-bench/t4.26-tts1-vs-mini.json`.
+
+| Model | Byte đầu (s), từng câu | Trung vị | Shop tính mỗi câu | Whisper nghe lại |
+|---|---|---|---|---|
+| tts-1 (alloy) | 11,29 · 3,52 · 10,71 · 7,70 | **9,2** | ~7,3đ (công thức của voice ước 3,4đ) | WER 2,0% (4 câu) |
+| gpt-4o-mini-tts (coral) | 1,58 · 2,94 · 3,52 | **2,9** | 3,95–4,89đ (voice ước sau T4.22: 4,2–5,5đ) | WER 2,6% (3 câu) |
+
+- **Không đổi engine chính.** Lúc đo, `tts-1` chậm hơn rõ (trung vị 9,2 s so với 2,9 s) và đắt hơn (~7,3đ so với ~4,5đ mỗi câu). Chất lượng tiếng Việt của hai bên tương đương.
+- Shop tính `tts-1` gần gấp đôi bảng giá công khai ($18/1M ký tự). Công thức `PRICE_PER_CHAR` của voice cho `tts-1` vì vậy thấp hơn thật, nhưng `tts-1` không nằm trong chuỗi nên không ảnh hưởng gì.
+
+## 14. T4.27: từ điển phiên âm cho Piper (22/10, 22:0x; offline, GPU dùng cho Whisper)
+- `server/voice/tts/piper_lexicon.py`: khoảng 80 từ và cụm từ kỹ thuật tiếng Anh, viết lại bằng chính tả tiếng Việt, **chỉ** dùng trước khi đưa cho Piper. Ví dụ: README → "rít mi", npm → "en pi em", Python → "pai thon", NestWidget → "nét uýt dịt", Google Docs → "gu gồ đóc".
+- Bật/tắt bằng `[tts].piper_lexicon`, mặc định bật.
+- Piper tổng hợp có yếu tố ngẫu nhiên (`noise_scale`), nên mỗi cấu hình được đo lặp. Cách đo: vais1000 đọc 30 câu WER, Whisper nghe lại.
+
+| | WER tổng (các lần đo) | Trung bình | Thuật ngữ nghe sai |
+|---|---|---|---|
+| Không từ điển | 19,0 · 15,8 · 16,6 · 17,4% | 17,2% | 18–22 |
+| **Có từ điển** | 13,7 · 14,8 · 14,8 · 13,7% | **14,3%** | **10–12** |
+
+- Theo hồ sơ (có từ điển): Chung 2,3–3,4%, Code 10–12%, Viết tài liệu 5,6–13,5%, NestWidget 26–36%.
+- Mức cải thiện là khoảng 3 điểm WER và gần một nửa số thuật ngữ nghe sai. Whisper chỉ là thước đo gần đúng; tai người có thể nghe khác.
+- Một lượt chỉnh thêm (branch → "bờ ren", API → "ây pi ai"…) cho 15,3%, nằm trong độ dao động nên đã bỏ, giữ bản đầu.
+- Tên riêng của NestWidget vẫn khó nghe nhất. Nếu hạ mốc Piper xuống 1,5 s thì hồ sơ NestWidget sẽ bị ảnh hưởng nhiều nhất.
