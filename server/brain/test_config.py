@@ -88,6 +88,15 @@ class ConfigTests(unittest.TestCase):
             with self.assertRaises(ConfigError):
                 self.altered('voice_commands = false','voice_commands = '+value)
 
+    def test_frame_change_hint_candidate_enabled_default_off_and_boolean_only(self):
+        key='frame_change_hint = true'
+        self.assertTrue(load_config(self.config).session_policy.frame_change_hint)
+        self.assertFalse(self.altered(key,'# '+key).session_policy.frame_change_hint)
+        self.assertFalse(self.altered(key,'frame_change_hint = false').session_policy.frame_change_hint)
+        for value in ('1','"false"'):
+            with self.assertRaises(ConfigError):
+                self.altered(key,'frame_change_hint = '+value)
+
     def test_observe_disabled_thresholds_configurable_and_validated(self):
         cfg=load_config(self.config)
         self.assertFalse(cfg.session_policy.observe)
