@@ -2,7 +2,7 @@
   "schema_version": 1,
   "suite": "T5.13 OBS-A fixtures (model battery OBS-B trong spec mục7)",
   "status": "UNRUN",
-  "approval": "Q1–Q4 chưa được duyệt, không chạy API",
+  "approval": "L-38 đã duyệt ngày23/10/2026; model UNRUN, HOLD API chờ phép mới",
   "profiles": [
     "code",
     "nestwidget",
