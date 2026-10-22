@@ -52,8 +52,11 @@ class VoiceBridge:
     def set_stt_prompt(self, prompt: str | None) -> int:
         return self.session.set_stt_prompt(prompt)
 
-    def speak(self, turn_id: int) -> SpeechStream:
-        return self.session.speak(turn_id)
+    def speak(self, turn_id: int, prefetch: bool = False, budget: BudgetGate | None = None) -> SpeechStream:
+        return self.session.speak(turn_id, prefetch=prefetch, budget=budget)
+
+    async def commit(self, by: str = 'key') -> bool:
+        return await self.session.commit(by)
 
     async def on_client(self, msg: dict) -> None:
         await self.session.on_client(msg)
@@ -80,6 +83,12 @@ class VoiceBridge:
             await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': ev['text'], 'final': False})
         elif t == 'user.utterance':
             await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': ev['text'], 'final': True})
+        elif t == 'user.turn_pending':
+            await self.hooks.send_control({'type': 'turn_pending', 'turn': turn, 'remaining_ms': ev['remaining_ms'],
+                                           'deadline_ms': ev['deadline_ms']})
+        elif t == 'user.speech_resume':
+            await self.hooks.send_control({'type': 'turn_pending', 'turn': turn, 'remaining_ms': None,
+                                           'deadline_ms': None})
         elif t == 'user.utterance_rejected':
             await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': '', 'final': True,
                                            'dropped': True})

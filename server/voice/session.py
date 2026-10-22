@@ -8,8 +8,10 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 from __future__ import annotations
 
 import asyncio
+import re
 import time
 from collections import deque
+from dataclasses import replace
 from collections.abc import Awaitable, Callable
 
 from .config import VoiceConfig
@@ -17,6 +19,7 @@ from .speaker import AudioOut, BudgetGate, SpeechStream
 from .stt import Stt, SttResult
 from .tts import TtsEngine, make_engine
 from .vad import SR, StreamingVad, VadEvent
+from .wer import normalize
 
 Emit = Callable[[dict], Awaitable[None]]
 
@@ -36,7 +39,12 @@ class VoiceSession:
         self.budget = budget
         self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
         self.utt_turn: int | None = None
-        self.vad = StreamingVad(cfg.vad)
+        # L-17: một lượt chỉ chốt khi im lặng end_of_turn_silence_ms; ngừng ngắn hơn vẫn là cùng lượt.
+        self.vad = StreamingVad(replace(cfg.vad, end_silence_ms=cfg.end_of_turn_silence_ms,
+                                        max_utterance_s=cfg.max_turn_s))
+        words = '|'.join(map(re.escape, cfg.commit_words)) or r'(?!)'
+        # Từ "gửi ngay" phải đứng riêng ở cuối: đầu câu, hoặc sau dấu câu ("… README. Xong."). "Đọc hết." không tính.
+        self.commit_re = re.compile(rf'(?:^|(?<=[.,!?…;:]))\s*(?:{words})(?:\s+rồi)?\s*[.!?…]*\s*$', re.I)
         self.listening = True
         self.state = 'idle'
         self.prompt: str | None = None
@@ -48,6 +56,8 @@ class VoiceSession:
         self.resumed_after = -1          # revision cuối cùng bị speech_resume
         self.early: asyncio.Task | None = None
         self.early_rev = 0
+        self.partials = 0                # số partial đã phát trong lượt (L-22: tối đa max_partials_per_turn)
+        self.last_partial: tuple[int, list[str]] | None = None   # (revision, chữ đã chuẩn hoá)
         self.packets: deque[tuple[int, float]] = deque(maxlen=2000)   # (mẫu đầu gói, t_ms) ~40 s
         self.mic = 0            # số mẫu micro đã nhận (khi đang nghe)
         self.vad_offset = 0     # vị trí trong luồng micro ứng với mẫu 0 của VAD (sau mỗi lần reset)
@@ -98,24 +108,38 @@ class VoiceSession:
             self.prompt, self.pending_prompt, self.utt_epoch = prompt, None, self.epoch
         return self.epoch
 
-    def speak(self, turn_id: int) -> SpeechStream:
+    def speak(self, turn_id: int, prefetch: bool = False, budget: BudgetGate | None = None) -> SpeechStream:
+        """prefetch=True: soạn sẵn ở nền (L-17), chưa phát, không đổi state; phát khi brain gọi promote().
+        budget: sổ ngân sách riêng cho stream này (vd trần 20đ/lượt soạn sẵn, L-22); mặc định self.budget."""
         if self.stream and not self.stream._result.done():
             self._spawn(self.stream.cancel('superseded'))
         self.turn = turn_id
         st = SpeechStream(turn_id, self.engine, self.cfg.tts, send_audio=self.send_audio,
-                          send_control=self.send_control, emit=self.emit, budget=self.budget,
-                          on_first_audio=lambda: self._set_state('speaking'))
+                          send_control=self.send_control, emit=self.emit,
+                          budget=budget if budget is not None else self.budget,
+                          on_first_audio=lambda: self._set_state('speaking'), prefetch=prefetch)
         self.stream = st
         self.streams[turn_id] = st
         while len(self.streams) > 8:
             self.streams.pop(next(iter(self.streams)))
-        if self.state != 'user_speaking':
+        if self.state != 'user_speaking' and not prefetch:
             self._set_state('thinking')
         self._spawn(self._after_speech(st))
         return st
 
+    async def commit(self, by: str = 'key') -> bool:
+        """Gửi ngay (L-17): chốt lượt đang nói mà không chờ hết 5 s. Trả False nếu không có lượt nào đang mở."""
+        ev = self.vad.force_end()
+        if ev is None:
+            return False
+        await self._final(ev, self.vad_offset + ev.t_audio_ms * SR // 1000, by=by)
+        return True
+
     async def on_client(self, msg: dict) -> None:
         t = msg.get('type')
+        if t == 'turn_commit':
+            await self.commit(msg.get('by', 'key'))
+            return
         if t == 'tts_state' and msg.get('turn') in self.streams:
             self.streams[msg['turn']].on_client(msg)
         elif t == 'interrupt' and self.stream:
@@ -167,6 +191,8 @@ class VoiceSession:
             self.utt_id += 1
             self.revision = 0
             self.resumed_after = -1
+            self.partials = 0
+            self.last_partial = None
             self._cancel_early()
             if self.pending_prompt is not None:
                 self.prompt, self.pending_prompt = self.pending_prompt[0], None
@@ -176,6 +202,8 @@ class VoiceSession:
             barge = self.state in ('thinking', 'speaking')
             if barge and self.stream and not self.stream._result.done():
                 self._spawn(self.stream.cancel('barge_in'))
+            else:
+                self._drop_prefetch()
             self.turn = self.utt_turn
             self._set_state('user_speaking')
             await self.emit({'type': 'user.speech_start', 'utt_id': self.utt_id, 'turn': self.utt_turn,
@@ -187,44 +215,95 @@ class VoiceSession:
             self._cancel_early()
             self.early_rev = self.revision
             self.early = self._spawn(self._early_stt(self.utt_id, self.revision, ev.audio, ev.t_mono_ns))
+            remaining = self.cfg.end_of_turn_silence_ms - self.cfg.vad.early_stt_ms
+            await self.emit({'type': 'user.turn_pending', 'utt_id': self.utt_id, 'turn': self.utt_turn,
+                             'revision': self.revision, 'remaining_ms': remaining,
+                             'deadline_ms': self._t_ms_at(end_sample) + remaining})
+        elif ev.kind == 'speech_settle':
+            if self.cfg.speculative_stt and self.early is not None:
+                lv = self.vad.last_voice * 1000 // SR
+                end_ms = self._t_ms_at(self.vad_offset + self.vad.last_voice)
+                end_mono = ev.t_mono_ns - (ev.t_audio_ms - lv) * 1_000_000
+                self._spawn(self._maybe_partial(self.utt_id, self.revision, self.early, end_ms, end_mono))
         elif ev.kind == 'speech_resume':
             self.resumed_after = self.revision
+            self._drop_prefetch()
             await self.emit({'type': 'user.speech_resume', 'utt_id': self.utt_id, 'turn': self.utt_turn,
                              'revision': self.revision,
                              't_mono_ns': ev.t_mono_ns})
         elif ev.kind == 'speech_end':
             await self._final(ev, end_sample)
 
+    def _drop_prefetch(self) -> None:
+        """Người dùng nói tiếp: bỏ câu trả lời soạn sẵn chưa phát (brain cũng sẽ hủy; gọi lặp không sao)."""
+        st = self.stream
+        if st and not st.promoted and not st._result.done():
+            self._spawn(st.cancel('superseded'))
+
+    def _strip_commit_word(self, text: str) -> str | None:
+        m = self.commit_re.search(text)
+        return None if m is None else text[:m.start()].rstrip(' ,;:')
+
     async def _early_stt(self, utt_id: int, rev: int, audio, t_mono_ns: int) -> SttResult:
         r = await self.stt.transcribe(audio, self.prompt)
         if r.rejected is None and utt_id == self.utt_id and rev > self.resumed_after:
+            stripped = self._strip_commit_word(r.text)
+            if stripped is not None and self.vad.in_speech:
+                # "… xong." ở cuối: gửi ngay với câu đã bỏ từ đó (L-17).
+                ev = self.vad.force_end()
+                if ev is not None:
+                    self.early = None   # đang chạy trong chính task này, _final không được chờ nó
+                    r.text = stripped
+                    await self._final(ev, self.vad_offset + ev.t_audio_ms * SR // 1000, by='voice_word', result=r)
+                    return r
             await self.emit({'type': 'user.transcript_preview', 'utt_id': utt_id, 'turn': self.utt_turn,
                              'revision': rev, 'text': r.text})
-            if self.cfg.speculative_stt:
-                await self.emit({'type': 'user.utterance_partial', 'utt_id': utt_id, 'turn': self.utt_turn,
-                                 'revision': rev,
-                                 'text': r.text, 'profile_epoch': self.utt_epoch, 't_mono_ns': time.monotonic_ns()})
         return r
 
-    async def _final(self, ev: VadEvent, end_sample: int) -> None:
-        cfg = self.cfg.vad
+    async def _maybe_partial(self, utt_id: int, rev: int, early: asyncio.Task, speech_end_ms: float,
+                             speech_end_mono_ns: int) -> None:
+        """L-22: chỉ mở bản soạn mới khi đã ngừng ≥ settle_ms, chữ khác bản trước, và chưa quá số bản mỗi lượt."""
+        try:
+            r = await asyncio.shield(early)
+        except asyncio.CancelledError:
+            return
+        if (r.rejected or utt_id != self.utt_id or rev != self.revision or rev <= self.resumed_after
+                or not self.vad.in_speech or self.partials >= self.cfg.max_partials_per_turn):
+            return
+        words = normalize(r.text)
+        if self.last_partial and self.last_partial[1] == words:
+            return
+        self.partials += 1
+        self.last_partial = (rev, words)
+        await self.emit({'type': 'user.utterance_partial', 'utt_id': utt_id, 'turn': self.utt_turn, 'revision': rev,
+                         'text': r.text, 'profile_epoch': self.utt_epoch, 't_mono_ns': time.monotonic_ns(),
+                         'speech_end_ms': speech_end_ms, 'speech_end_mono_ns': speech_end_mono_ns})
+
+    async def _final(self, ev: VadEvent, end_sample: int, by: str = 'silence',
+                     result: SttResult | None = None) -> None:
+        """Chốt lượt. by: 'silence' (hết end_of_turn_silence_ms) | 'key' (phím trên trang) | 'voice_word' | 'max_len'."""
         utt_id = self.utt_id
-        speech_end_ms = self._t_ms_at(end_sample - cfg.end_silence_ms * SR // 1000)
-        turn_final_ms = self._t_ms_at(end_sample)
-        speech_end_mono = ev.t_mono_ns - cfg.end_silence_ms * 1_000_000
+        last_voice = ev.last_voice_ms if ev.last_voice_ms is not None else ev.t_audio_ms
+        speech_end_ms = self._t_ms_at(self.vad_offset + last_voice * SR // 1000)   # L-01: khung có giọng cuối
+        turn_final_ms = self._t_ms_at(end_sample)                                   # L-21: mốc tính độ trễ
+        speech_end_mono = ev.t_mono_ns - (ev.t_audio_ms - last_voice) * 1_000_000
+        if ev.forced:
+            by = 'max_len'
         from_rev = None
-        r = None
-        if self.early is not None and self.early_rev > self.resumed_after and not ev.forced:
+        r = result
+        if r is None and self.early is not None and self.early_rev > self.resumed_after and not ev.forced:
             try:
                 r = await self.early    # không nói tiếp sau lần ngừng cuối: audio như nhau, dùng lại kết quả
-                from_rev = self.early_rev if r.rejected is None else None
             except asyncio.CancelledError:
                 r = None
         self.early = None
         if r is None:
             r = await self.stt.transcribe(ev.audio, self.prompt)
         stt_done_ms = _now_ms()
-        base = {'utt_id': utt_id, 'turn': self.utt_turn, 'profile_epoch': self.utt_epoch, 'audio_ms': r.audio_ms, 'stt_ms': r.stt_ms,
+        if r.rejected is None and self.last_partial and normalize(r.text) == self.last_partial[1]:
+            from_rev = self.last_partial[0]   # brain được promote bản soạn sẵn của revision này
+        base = {'utt_id': utt_id, 'turn': self.utt_turn, 'profile_epoch': self.utt_epoch, 'commit_by': by,
+                'audio_ms': r.audio_ms, 'stt_ms': r.stt_ms,
                 'speech_start_ms': self.utt_start_ms, 'speech_end_ms': speech_end_ms,
                 'speech_end_mono_ns': speech_end_mono, 'turn_final_ms': turn_final_ms,
                 'turn_final_mono_ns': ev.t_mono_ns, 'stt_done_ms': stt_done_ms}

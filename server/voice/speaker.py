@@ -89,7 +89,10 @@ Emit = Callable[[dict], Awaitable[None]]
 class SpeechStream:
     def __init__(self, turn_id: int, engine: TtsEngine, cfg: TtsConfig, *,
                  send_audio: Callable[[AudioOut], Awaitable[None]], send_control: Emit, emit: Emit,
-                 budget: BudgetGate | None = None, on_first_audio: Callable[[], None] | None = None):
+                 budget: BudgetGate | None = None, on_first_audio: Callable[[], None] | None = None,
+                 prefetch: bool = False):
+        """prefetch=True (L-17): soạn sẵn tối đa cfg.prefetch_segments câu, đệm PCM trong RAM, không gửi gì xuống
+        trang cho tới khi `await promote()`. Hủy trước khi promote thì không gửi tts_stop."""
         self.turn_id = turn_id
         self.cfg = cfg
         self.engines = _flatten(engine)
@@ -106,6 +109,10 @@ class SpeechStream:
         self.cost_vnd = 0.0
         self.cost_unknown = 0
         self.timing: dict[str, float] = {}
+        self.promoted = not prefetch
+        self._promote_ev = asyncio.Event()
+        if self.promoted:
+            self._promote_ev.set()
         self._new = asyncio.Event()
         self._acked = asyncio.Event()
         self._stop_ack = asyncio.Event()
@@ -138,7 +145,8 @@ class SpeechStream:
         for t in tasks:
             t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
-        await self.send_control({'type': 'tts_stop', 'turn': self.turn_id, 'reason': reason, 't_ms': _now_ms()})
+        if self.promoted:   # chưa promote thì trang chưa nhận gì, không cần tts_stop
+            await self.send_control({'type': 'tts_stop', 'turn': self.turn_id, 'reason': reason, 't_ms': _now_ms()})
         if self.any_audio:
             try:
                 await asyncio.wait_for(self._stop_ack.wait(), STOP_ACK_TIMEOUT_S)
@@ -184,9 +192,22 @@ class SpeechStream:
         seg = _Seg(len(self.segs), sentence, say)
         self.timing.setdefault('first_sentence_ready_ms', _now_ms())
         self.segs.append(seg)
-        if seg.idx < self.cursor + self.cfg.max_inflight:
+        if seg.idx < self.cursor + self.cfg.max_inflight and self._may_synth(seg.idx):
             self._start(seg)
         self._new.set()
+
+    def _may_synth(self, idx: int) -> bool:
+        return self.promoted or idx < self.cfg.prefetch_segments
+
+    async def promote(self) -> None:
+        """Bắt đầu gửi phần đã soạn sẵn xuống trang, rồi tổng hợp tiếp. Trả về ngay, không chờ phát xong."""
+        if self.promoted or self.cancelled or self._result.done():
+            return
+        self.promoted = True
+        self.timing['promote_ms'] = _now_ms()
+        for j in range(self.cursor, min(len(self.segs), self.cursor + self.cfg.max_inflight)):
+            self._start(self.segs[j])
+        self._promote_ev.set()
 
     def _start(self, seg: _Seg) -> None:
         if seg.task is None:
@@ -202,7 +223,9 @@ class SpeechStream:
                 await self._new.wait()
                 self._new.clear()
             for j in range(self.cursor, min(len(self.segs), self.cursor + self.cfg.max_inflight)):
-                self._start(self.segs[j])
+                if self._may_synth(j):
+                    self._start(self.segs[j])
+            await self._promote_ev.wait()
             await self._send(self.segs[self.cursor])
             self.cursor += 1
 

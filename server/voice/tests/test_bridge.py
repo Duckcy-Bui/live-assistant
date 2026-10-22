@@ -29,7 +29,7 @@ SENT = 'gemini-2.5-flash-preview-tts__Kore__s0.mp3'
 
 @contextlib.contextmanager
 def run_app(half_duplex=False, texts=('Bạn mở file README nhé.',), ms_per_char=20):
-    cfg = VoiceConfig(half_duplex=half_duplex)
+    cfg = VoiceConfig(half_duplex=half_duplex, end_of_turn_silence_ms=700)
     cfg.tts = TtsConfig(engine='fake', timeout_s=2.0)
     made = []
 
