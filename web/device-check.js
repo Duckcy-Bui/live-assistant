@@ -57,18 +57,18 @@ export function danhGiaMic(mau, cfg = KIEM_MIC) {
 // Phần trăm độ dài vạch cho mức dBFS (−60..0).
 export const phanTramVach = (dbfs) => Math.max(0, Math.min(100, ((dbfs + 60) / 60) * 100));
 
-// Câu chữ nháp, chờ la-po chốt vào ui-copy.
+// Câu chữ theo ui-copy mục 17 (la-po e697332). Trang không đọc mức Capture hiện tại nên không nêu "50%".
 export const CHU_THIET_BI = {
   chuaBatMic: 'Bấm Bắt đầu để bật micro rồi kiểm mức tiếng.',
   chua_du: 'Đang đo mức micro…',
   chua_ro_tieng: 'Chưa nghe rõ tiếng nói so với tiếng nền. Hãy nói thử một câu; nếu vạch vẫn thấp, nói gần micro hơn.',
-  hoi_nho: 'Tiếng nói hơi nhỏ. Nói gần micro hơn; nếu vẫn nhỏ, tăng mức thu micro trong cài đặt âm thanh của máy (đang đặt 50%).',
+  hoi_nho: 'Mức tiếng có vẻ hơi nhỏ. Nói gần micro hơn; nếu vẫn nhỏ, tăng mức thu micro trong cài đặt âm thanh của máy.',
   vua: 'Mức micro vừa.',
-  qua_to: 'Micro đang thu quá to, tiếng bị méo. Nói xa micro hơn hoặc giảm mức thu micro trong cài đặt âm thanh của máy.',
+  qua_to: 'Micro đang thu quá to, tiếng có thể bị méo. Nói xa micro hơn hoặc giảm mức thu micro trong cài đặt âm thanh của máy.',
   tamNghe: 'Đang tạm dừng nghe nên không đo mức micro.',
   nutAmThu: 'Phát âm thử',
   dangPhat: 'Đang phát âm thử…',
-  daPhat: 'Đã phát âm thử. Bạn có nghe thấy hai tiếng “ting” không?',
+  daPhat: 'Đã thử phát hai tiếng “ting”. Bạn có nghe thấy không?',
   loiPhat: 'Chưa phát được âm thử. Kiểm loa hoặc tai nghe rồi thử lại.',
   loaMacDinh: 'thiết bị ra mặc định của hệ thống',
   micKhongTen: 'trình duyệt không báo tên',

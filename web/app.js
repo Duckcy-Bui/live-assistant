@@ -587,7 +587,7 @@ async function phatAmThu() {
     await new Promise((ok) => setTimeout(ok, 600));
     $('tb-loa-chu').textContent = CHU_THIET_BI.daPhat;
   } catch (e) {
-    nhatKy(`Phát âm thử lỗi: ${e.name}`);
+    nhatKy(CHU_THIET_BI.loiPhat);   // ui-copy 17: không hiện e.name
     $('tb-loa-chu').textContent = CHU_THIET_BI.loiPhat;
   }
 }

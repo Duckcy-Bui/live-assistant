@@ -124,7 +124,7 @@ try {
   const { audioGui: guiTruocAm, ttsNhan: ttsTruocAm } = (await soDo()).dem;
   const ttsStateTruoc = JSON.stringify((await soDo()).dem.ttsState);
   await chay("document.getElementById('btn-am-thu').click(); true");
-  const daPhatAm = await choDen("document.getElementById('tb-loa-chu').textContent.startsWith('Đã phát âm thử.') && window.__laSoDo().kiemThietBi.amThu === 1", 3);
+  const daPhatAm = await choDen("document.getElementById('tb-loa-chu').textContent === 'Đã thử phát hai tiếng “ting”. Bạn có nghe thấy không?' && window.__laSoDo().kiemThietBi.amThu === 1", 3);
   ghi('T5.26: phát âm thử trong trang, không có gói TTS hay tts_state mới', daPhatAm
     && (await soDo()).dem.ttsNhan === ttsTruocAm && JSON.stringify((await soDo()).dem.ttsState) === ttsStateTruoc);
   await ngu(1200);
