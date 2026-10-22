@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-23T05:00:06+07:00",
+  "grant": "la-lead04:46 T4.80D run2 limits AFTERguidance shutdown/finalusage04:59:32",
+  "server_worktree": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand-d",
+  "server_revision": "01bcac15542cc6a8cf921be77273e415847b670e",
+  "runner_revision": "f5b33f58237a805244637ce41369e8db94d6d901",
+  "plan": {
+    "schema_version": 1,
+    "acceptance": "UNRUN; only offline preparation, paid run requires fresh GO after L44",
+    "max_run_vnd": 1000,
+    "jpeg_quality": 90,
+    "audio_source": "coral",
+    "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+    "name": "T4.80-D-limits",
+    "suite": "limits",
+    "fresh_session_per_case": true,
+    "prelude_turns": 2,
+    "planned_scored_turns": 10,
+    "cli_plan": "L01:key,L02:key,L03:key,L04:key,L05:key,L06:key,L07:key,L08:key,L09:key,L10:key",
+    "setup": "L01 no sharing/frame; L02 A prelude then vision paused/localB only; L03 A prelude then disconnect/resume same session with sharing off/no frame; L04–L10 fixture image"
+  },
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_start_offset": 329172,
+  "server_log": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand-d/data/logs/server-2026-10-23.log",
+  "server_log_start_offset": 11991,
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "audio_fixture_entries": 11,
+  "jpeg_quality": 90,
+  "cap_vnd": 1000,
+  "trace.jsonl": {
+    "bytes": 17030,
+    "sha256": "a11aaac10fd699287ac31ef0c4c98a13cec055894d466b3360aeccd473c3f0de",
+    "start": 329172,
+    "end": 346202
+  },
+  "server.log": {
+    "bytes": 6029,
+    "sha256": "4597460e871b6a9432768afd85d23babffab078072906a6ca2faf50a5588f1cf",
+    "start": 11991,
+    "end": 18020
+  },
+  "finished_at": "2026-10-23T05:04:54+07:00",
+  "candidate_head_after": "01bcac15542cc6a8cf921be77273e415847b670e",
+  "candidate_diff_after": []
+}

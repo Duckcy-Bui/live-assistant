@@ -1,0 +1,46 @@
+{
+  "t4.80-D-guidance-20261023-attempts.json": {
+    "bytes": 29109,
+    "sha256": "cafe3a3304d8cccce6336eba0e1cc3cb6a50ed95220f9274fbb26696e92a1caf"
+  },
+  "t4.80-D-guidance-20261023-cleanup.json": {
+    "bytes": 239,
+    "sha256": "6db7a80d93b897018ca30eff32f3c39dad81f8c1eda932c67cbec2ef7bd64000"
+  },
+  "t4.80-D-guidance-20261023-delivery-audit.json": {
+    "bytes": 16389,
+    "sha256": "f3cde3ae70b4e8f1c385b495ce7d685cfbcb2515e4d0102556ee36484ff0835e"
+  },
+  "t4.80-D-guidance-20261023-drain-check.json": {
+    "bytes": 302,
+    "sha256": "d7b8375c914036e2bbce4017dfbd4a8d97f70f281a9baaf87742648dd12cffb6"
+  },
+  "t4.80-D-guidance-20261023-provenance.json": {
+    "bytes": 3839,
+    "sha256": "5ecaeb07c20c05c7d052e9c4111093b900fd5e002b1072dfe4a65ac696ddb64f"
+  },
+  "t4.80-D-guidance-20261023-server.log": {
+    "bytes": 11991,
+    "sha256": "e2069da46563395be46dbea3e50e8c536a49cacd1895ca7caa446ff9223db77e"
+  },
+  "t4.80-D-guidance-20261023-trace.jsonl": {
+    "bytes": 34101,
+    "sha256": "685a89cc9d1381dede70e47125c94db20804399314c11f37e3c99e85a55433c5"
+  },
+  "t4.80-D-guidance-20261023-usage-after-shutdown.json": {
+    "bytes": 435,
+    "sha256": "b2d9eefe25e3d4dbf01986a324cd50e85c23ef63141fb08f3778da00ecd9c353"
+  },
+  "t4.80-D-guidance-20261023-usage-before.json": {
+    "bytes": 439,
+    "sha256": "eac6f2011dfd97438343d66239305b3fa944b036468ad4c659781144d75ecf16"
+  },
+  "t4.80-D-guidance-20261023-usage-final-diff.json": {
+    "bytes": 636,
+    "sha256": "3f8f99b35b0e355d8cd71a2d029b8e50211545bff7bb5801597570c6909faac6"
+  },
+  "t4.80-D-guidance-20261023.json": {
+    "bytes": 164136,
+    "sha256": "4eaae76e66eb456cf34ea0b598d97315fe1791998a5e42425fa82da4dbe15297"
+  }
+}
