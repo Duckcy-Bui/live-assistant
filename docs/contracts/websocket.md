@@ -530,6 +530,61 @@ Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi
 - `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
 
+### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, nháp chờ la-brain xác nhận; mặc định tắt)
+Căn cứ `docs/spec/memory.md`.
+- **Brain giữ kho ghi chú** (`data/memory/v1/…`, T5.11). Trang chỉ gửi yêu cầu và hiển thị.
+- **Xem/sửa/lưu/xoá đều chạy cục bộ, không gọi LLM/TTS.** Chỉ `memory_summarize` (VC-14) mới gọi model.
+- Mọi yêu cầu của trang có `op_id` (chuỗi 1–64 ký tự `[A-Za-z0-9_-]`, trang tự sinh). Brain trả kết quả kèm đúng `op_id`. Gửi lại cùng `op_id` thì **không** làm lần hai (trả lại kết quả cũ).
+- `profile_id` là một trong 4 ID L-08. Xem kho của hồ sơ A **không** đổi hồ sơ hội thoại, và không cho phép gửi nội dung đó lên LLM.
+- **Nội dung ghi chú là dữ liệu không đáng tin:** trang chỉ hiển thị bằng văn bản thuần (`textContent`), không bao giờ dùng HTML.
+
+**Cổng bật.** `[brain.policy].memory = false` là cổng chính; `available = false` thì trang ẩn toàn bộ mục "Ghi nhớ". `welcome.memory` lấy từ `brain.welcome_info()["memory"]`:
+```json
+{"available": true, "profiles": {"code": {"enabled": false, "count": 0}, "nestwidget": {"enabled": false, "count": 2},
+ "viet-tai-lieu": {"enabled": false, "count": 0}, "chung": {"enabled": true, "count": 1}}}
+```
+Brain gửi lại `memory_state` (cùng dạng, thêm `"type": "memory_state"`) mỗi khi bật/tắt, lưu hay xoá.
+
+**Nội dung một ghi chú** (`content`; memory.md mục 2). Brain kiểm giới hạn khi lưu; trang kiểm trước để báo sớm.
+```json
+{"title": "Sửa lỗi đăng nhập", "goal": "…",
+ "done": [{"text": "…", "source": "user_said"}],
+ "pending": ["…"], "next": "…", "uncertain": ["…"]}
+```
+- `title` ≤80 ký tự; `done` ≤3 mục, `source` ∈ `user_said` | `assistant_said` | `user_confirmed`; `pending` ≤2; `next` ≤160; `uncertain` ≤2.
+- Tổng văn bản ≤1.500 ký tự.
+- `scope` (chỉ đọc, brain tạo): `{"kind": "full" | "tail_only", "from_ms", "to_ms", "turns", "missing": null | "…"}`.
+
+**Trang → máy chủ** (tầng /ws kiểm dạng cơ bản rồi chuyển cho `brain.on_client`):
+| Message | Trường | Brain trả |
+|---|---|---|
+| `memory_set` | `op_id, profile_id, enabled` | `memory_result` + `memory_state` |
+| `memory_list` | `op_id, profile_id` | `memory_items {op_id, profile_id, enabled, items: [{summary_id, version, title, scope, saved_at, expires_at}]}` |
+| `memory_get` | `op_id, profile_id, summary_id` | `memory_item {op_id, profile_id, summary_id, version, content, scope, saved_at, expires_at}` |
+| `memory_summarize` | `op_id` (hồ sơ hiện tại; như VC-14) | `memory_draft` hoặc `memory_result ok=false` |
+| `memory_save` | `op_id, profile_id, content`, và **một trong hai**: `draft_id` (lưu nháp) hoặc `summary_id + base_version` (sửa bản đã lưu) | `memory_result {summary_id, version}` + `memory_state` |
+| `memory_discard` | `op_id, draft_id` | `memory_result` |
+| `memory_delete` | `op_id, profile_id`, và **một trong hai**: `summary_id`, hoặc `all: true` + `confirm_count` (số bản người dùng đã thấy lúc xác nhận) | `memory_result {deleted_count}` + `memory_state` |
+
+**Máy chủ → trang:**
+- **`memory_draft`** `{draft_id, profile_id, content, scope, can_save}`: bản nháp chỉ ở RAM, hiện nhãn **"Chưa lưu"**. Đến từ nút "Tóm tắt buổi" hoặc câu nói VC-14. `can_save = false` khi ghi nhớ của hồ sơ đó đang tắt; trang vẫn cho xem.
+- **`memory_result`** `{op_id, op, ok, code?, message?, profile_id?, summary_id?, version?, deleted_count?}`:
+  - `op` ∈ `set|summarize|save|discard|delete`. Trang chỉ báo thành công khi `ok: true`.
+  - `code` khi `ok: false`: `disabled` (ghi nhớ đang tắt), `too_long`, `invalid`, `conflict` (`base_version` cũ, hoặc `confirm_count` không khớp), `not_found`, `budget`, `stopped` (phiên đã dừng, không gọi model), `io` (lỗi ghi/xoá), `busy`.
+
+**Câu chữ trên trang** (memory.md, ui-copy):
+| Tình huống | Chữ |
+|---|---|
+| Lưu xong (`save ok`) | "Đã lưu ghi chú cho hồ sơ {tên}." |
+| Lưu lỗi (`io`/`invalid`/`too_long`) | "Chưa lưu được ghi chú buổi này." |
+| Ghi nhớ đang tắt | "Ghi nhớ đang tắt cho hồ sơ này." |
+| Xoá xong | "Đã xóa ghi chú." / "Đã xóa {n} ghi chú của hồ sơ {tên}." |
+| Xoá lỗi | "Chưa xóa xong." |
+| Không có bản nào | "Chưa có ghi chú cho hồ sơ này." |
+| Nhãn nháp | "Chưa lưu" |
+
+Brain có thể đặt `message` cho các trường hợp khác (vd `budget`); trang hiện `message` đó.
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
