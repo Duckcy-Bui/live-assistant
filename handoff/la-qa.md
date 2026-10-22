@@ -42,3 +42,9 @@ PhépAPIriêngQA+GOGPU21:32, SERVER_REV5b4fff4; launcherPTY70506/server597653, b
 
 ## FINAL32 ĐÃ XONG, HOLD LẠI — 2026-10-22T21:50:31+07:00
 Run32/32, elapsed676.183885s. BenchPTY36655exit0; launcherPTY70506Ctrl+Cexit0 lúc21:49:00; ss8770trống/nvidia-smi0compute. Usagebefore21:35:15/after21:49:05,2GETtheophép, diffchỉlocal; KHÔNG thêmAPI. Shop604.383đ/ledger695.6112đ =>15.09%/within_10pctfalse, unknowndelta172.7988đ. Key5538/7069ms, silence1143/1961ms;2thinkđềunghetrượt/Haiku(0Sonnet),khônggửibù. Runtime32khônglỗi,segstatusđềupháthết,unplayed0,deferred0,fallback8,khôngGemini. Raw/meta/usage/diff/watchởcâychínhbench/results/t4.12-final-*.json(.jsonl); đangcopyvềnhánhQAđểcommit. TrởlạiL31HOLD. T5.7controlWIPccaaa37 cầnresumeoffline,commandtests chưaxong.
+
+## 2026-10-22T21:57:54+07:00 — report đã commit
+T4.12 e606f3e: đủ8artifact, đã gửi hash lead. Chưa đạt nghiệm thu vì lệch tiền15.09%,7key>6s,0/2Sonnet; không chạy bù. HOLD API/GPU. Đang tiếp T5.7 offline: kiểm fixT5.8 trên main review rồi thêm command tests. Lệnh: .venv cây chính/python -m pytest -c tests/pytest.ini tests/test_control_attacks.py tests/test_voice_command_attacks.py -q (file voice đang soạn).
+
+## 2026-10-22T22:03:19+07:00 — T5.7 xong
+Commit af306af trên nền main b4b7506: tests/test_voice_command_attacks.py + tests/T5.7-REPORT.md; 150 PASS/2.61s. 44 câu Dễ nhầm nguyên bản/NFD và tác động thực; VC12 chặn late voice/text/API và cancel pending; one-shot heavy qua partial/promote, profile/stop/disconnect. Không API/GPU. Control C1/C2 đã owner sửa, lead xác nhận185PASS, không retest riêng. T4.12 e606f3e đã gộp06f4004. Tiếp: la-brain yêu cầu cập nhật test_cancelled_llm_and_tts_both_keep_turn_reservations theoT4.25 estimatedLLM/unknownTTS6; đợi hash được lead gộp main, khôngmergeWIP. Lệnh kiểmvoice: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_voice_command_attacks.py -q. HOLD API.

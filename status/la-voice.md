@@ -67,3 +67,5 @@
 - 2026-10-22 21:52 GO GPU T4.23: Whisper nghe lại 3 giọng Piper
 - 2026-10-22 21:54 T4.23 xong (5ca0cf8): vais1000 WER 19% (Chung 8%, Code 17%, NestWidget 38%), 25hours 35%, vivos 50%; Piper 72 ms/câu. Tính lại tiền chạy cuối theo giá T4.22: +15,1% → +13,0%. GPU và 8770 trống
 - 2026-10-22 21:55 bắt đầu T4.26: tts-1 vs gpt-4o-mini-tts (≤10 request, ≤50đ, từng cái một)
+- 2026-10-22 21:58 T4.26 xong (34d9d42): 7 request, 42,98đ thật; tts-1 TTFB trung vị 9,2 s vs mini 2,9 s → không đổi; WER 2,0% vs 2,6%. Gửi la-brain recost_run.py
+- 2026-10-22 21:59 bắt đầu T4.27: từ điển phiên âm cho Piper (offline)

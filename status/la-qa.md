@@ -51,3 +51,7 @@
 - 2026-10-22T21:43:34+07:00 T4.12 finalđang17/32, elapsed363.0s; khôngruntimeerror/unplayed/Gemini. Think1STTtrượt/Haikuđãbáolead. Ledgerdelta366.25đ, chờđủ32rồiCtrl+C/usageafter/diff vàHOLD.
 
 - 2026-10-22T21:50:31+07:00 FinalT4.12xong32/32/676.18s, serverQA70506Ctrl+C/exit0/8770trống/GPUcompute0. Usagebefore/afterđúng2GET, diffshop604.383đ/ledger695.6112đ/15.09%=>within_10pctfalse. Runtime0lỗi/câumất,2thinkSTTtrượt/Haiku. TrởlạiL31HOLD mọiAPI; khônggọibù. SẽcommitreportvàtiếpT5.7offline.
+
+- 2026-10-22T21:57:54+07:00 T4.12 report e606f3e xong; HOLD API lại. Bắt đầu tiếp T5.7 offline, merge main đã review để retest T5.8; không giữ GPU/server.
+
+- 2026-10-22T22:03:19+07:00 T5.7 xong, chờ review af306af: 150 test lệnh nói PASS offline, không lỗi mới; C1/C2 control đã được T5.8 sửa. Tiếp test ngân sách T4.25 khi main gộp. HOLD API/GPU.

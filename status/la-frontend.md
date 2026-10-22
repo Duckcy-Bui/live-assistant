@@ -35,3 +35,5 @@
 - 2026-10-22 21:47:08 +0700 — bắt đầu T5.10 (ops/live-assistant.service, --service, .desktop, hướng dẫn cài/gỡ; KHÔNG cài)
 - 2026-10-22 21:50:10 +0700 — T5.10 xong phần mình: commit 6dfbdd2. systemd-analyze --user verify và desktop-file-validate đạt; thử --service (exec, /ready, SIGTERM đóng cổng), cổng bận exit 3, host sai exit 2, --open mở Firefox (giả) khi đang chạy / báo khi chưa chạy. Không cài/enable/copy gì vào ~/.config/systemd hay ~/.local/share/applications. App 76/76.
 - 2026-10-22 21:53:52 +0700 — la-brain báo T5.6 ac1d133 nối contract be24519 (nền main cdda7c7), 2 ca tích hợp AppSession/VoiceBridge/SpeechStream thật qua on_observe + frame_meta PASS; observe vẫn false. Phía app/web không cần đổi.
+- 2026-10-22 21:57:53 +0700 — bắt đầu T5.12 (UI nhớ qua các buổi theo docs/spec/memory.md)
+- 2026-10-22 21:58:51 +0700 — T5.12: nháp contract ghi nhớ websocket.md 4.15 commit a2f40b7, GỬI la-brain xác nhận (T5.11). Làm tiếp UI + /ws + FakeBrain kho RAM theo nháp.
