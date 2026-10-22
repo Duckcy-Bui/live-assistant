@@ -1,0 +1,30 @@
+{
+  "server_revision_declared": "2b12ddc",
+  "main_head_startup": "4b0ff198cd24694f23b6d358937da7c8cdc3488c",
+  "started_at": "2026-10-23T01:58:15+07:00",
+  "trace_offset_before": 127596,
+  "log_offset_before": 650,
+  "api_grant": "la-lead 2026-10-23 01:57 L43 lầnđoA only cap1000",
+  "state": "stopped-prelude-failed-no-retry",
+  "max_run_vnd": 1000,
+  "config_sha256": "adb6f15177bc3e4585d9164c56245dfbe13adaec83fc2cf39ecfcc09dafd0270",
+  "config_key_paths_only": {
+    "brain": "~/.config/shopaikey/live-assistant.key",
+    "tts": "~/.config/shopaikey/live-assistant.key"
+  },
+  "launcher_pty": 67442,
+  "server_ready": true,
+  "server_pid": 1155720,
+  "bench_pty": 84598,
+  "stopped_at": "2026-10-23T02:07:04+07:00",
+  "launcher_exit": 0,
+  "bench_exit": 0,
+  "worker_pid": 1156017,
+  "port_8770_empty": true,
+  "gpu_compute_processes": "",
+  "pids_alive": {
+    "1155720": false,
+    "1156017": false
+  },
+  "usage_gets": 24
+}
