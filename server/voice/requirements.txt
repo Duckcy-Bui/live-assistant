@@ -1,0 +1,46 @@
+# Module voice (server/voice/). Phiên bản đúng như .venv của la-voice, đã chạy test ngày 22/10/2026.
+# Python 3.12.3, Linux, GPU NVIDIA (driver ≥ 595, CUDA 12). Cài:
+#   .venv/bin/pip install -r server/voice/requirements.txt
+# KHÔNG cần torch: Silero VAD dùng bản ONNX có sẵn trong faster-whisper.
+
+# STT
+faster-whisper==1.2.1
+ctranslate2==4.8.3
+tokenizers==0.23.3
+huggingface_hub==2.2.0
+# Thư viện CUDA cho ctranslate2. stt.preload_cuda_libs() tự nạp bằng ctypes, không cần LD_LIBRARY_PATH.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.27.0.42
+nvidia-cuda-nvrtc-cu12==12.9.86
+
+# VAD (Silero v6 ONNX) và Piper đều chạy trên CPU
+onnxruntime==1.31.0
+
+# TTS
+httpx==0.28.1                 # engine openai / gemini (gọi ShopAIKey)
+piper-tts==1.8.0              # tầng dự phòng cuối (L-12). License GPL-3.0-or-later, xem tts/piper.py
+pathvalidate==3.3.1           # phụ thuộc của piper-tts
+
+# Âm thanh
+numpy==2.5.4
+soundfile==0.14.0             # chỉ dùng khi wer_session --save-audio
+av==19.0.2                    # faster-whisper kéo theo. KHÔNG gọi faster_whisper.decode_audio (lỗi metadata_errors
+                              # với av 19); voice tự giải mã bằng ffmpeg hoặc nhận PCM trực tiếp
+
+# Chỉ cho chế độ WER và test
+jiwer==4.0.0
+pytest==9.1.1
+# Test tích hợp với server/app cần thêm server/app/requirements.txt (fastapi, uvicorn, websockets).
+
+# Công cụ hệ thống (không cài bằng pip): ffmpeg, ffprobe; pw-record / pw-play (PipeWire) cho wer_session,
+# echo_probe; nvidia-smi cho health.
+
+# ---------- Model tải về lúc chạy (không nằm trong git) ----------
+# 1. Whisper large-v3-turbo (bản CTranslate2: mobiuslabsgmbh/faster-whisper-large-v3-turbo, ~1,6 GB).
+#    Tải tự động lần đầu vào <gốc repo>/models/ (SttConfig.models_dir, đã gitignore), KHÔNG vào ~/.cache.
+#    Hiện có sẵn ở /home/duckcy/work/live-assistant/models/.
+# 2. Silero VAD v6: file ONNX đi kèm gói faster-whisper (faster_whisper/assets/silero_vad_v6.onnx), không tải.
+# 3. Piper vi_VN-vais1000-medium (~63 MB, dữ liệu VAIS-1000, CC BY 4.0) vào ~/.cache/piper/:
+#      .venv/bin/python -m piper.download_voices --download-dir ~/.cache/piper vi_VN-vais1000-medium
+#    Nguồn: https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium
+#    (~/.cache/piper hiện còn 2 giọng vi_VN khác đã thử rồi loại vì mất thanh điệu; xoá được nếu cần chỗ.)
