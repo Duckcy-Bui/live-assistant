@@ -266,7 +266,7 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
 ## 7. Cấu hình (mục `[voice]` trong `config.toml`; la-brain giữ file và loader)
 ```toml
 [voice]
-half_duplex = false
+half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe: false
 log_text = false
 
 [voice.vad]

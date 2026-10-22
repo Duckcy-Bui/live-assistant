@@ -10,7 +10,7 @@ Người làm: la-voice. Đo ngày 22/10/2026, 18:40–19:00. Máy: RTX 3050 Lap
 | VRAM Whisper | ≤ khoảng 2 GB | 2,04 GB sau khi nạp, đỉnh 2,19 GB (fp16). Bản int8_float16: 1,08 GB | Đạt |
 | VAD Silero | phát hiện đầu/cuối câu | Báo bắt đầu sau ~0,2 s, báo hết câu sau ~0,7 s (ngưỡng im lặng 700 ms). CPU ~0,08 ms mỗi khối 32 ms | Đạt |
 | TTS: câu đầu ra tiếng | ≤1,5 s | Nhanh nhất `gpt-4o-mini-tts` dạng pcm: 1,25–1,52 s. Gemini flash: 1,5–2,1 s | Gần đạt; cần đọc từng câu ngắn |
-| Tiếng vọng loa / tai nghe BT | không tự nghe chính mình | **Chưa đo**: cần chủ dự án có mặt và kết nối tai nghe BT. Script đã sẵn | Chờ |
+| Tiếng vọng loa / tai nghe BT | không tự nghe chính mình | Loa (đường thô): **không đạt**. Micro bão hoà vì mức thu +40 dB; Whisper nghe lại được giọng trợ lý. Tai nghe BT: chưa đo (chưa kết nối) | Không đạt / chờ; đề xuất `half_duplex` khi dùng loa (mục 4) |
 | Chi phí thử TTS | ≤2.000đ | ≈460đ (theo billing của key) | Đạt |
 
 ## 1. Whisper (faster-whisper large-v3-turbo trên GPU)
@@ -98,11 +98,35 @@ Thư mục: `tests/fixtures/tts/`. Tên file theo mẫu `<model>__<giọng>__s0.
 
 Phát thử: `pw-play tests/fixtures/tts/gemini-2.5-flash-preview-tts__Kore__s0.mp3`
 
-## 4. Tiếng vọng (chưa đo)
-- Lúc đo, tai nghe Bluetooth chưa kết nối (`wpctl` chỉ thấy loa và micro tích hợp), và Firefox của chủ dự án đang phát tiếng. Vì vậy chưa phát loa và chưa thu micro.
-- Script đã sẵn: `server/voice/spike/echo_probe.py --yes-play --label loa` (hoặc `--label tai-nghe-bt --sink <node> --source <node>`). Script phát 1 câu TTS, đồng thời thu micro, rồi đo mức tiếng lọt vào so với nền và cho Whisper nghe thử. Bản thu bị xoá ngay sau khi đo.
-- PipeWire có `libpipewire-module-echo-cancel` (WebRTC AEC). Đây là phương án dự phòng nếu `echoCancellation` của Firefox chưa đủ.
-- Bài đo quyết định cần chạy cùng trang Firefox của la-frontend, vì trong bản thật Firefox mới là nơi khử vọng.
+## 4. Tiếng vọng (đo 22/10 19:00–19:05 theo L-06, chỉ phát file mẫu TTS)
+Cấu hình đo:
+- Loa và micro tích hợp: card `HDA Intel PCH`, node `alsa_input.pci-0000_00_1f.3.analog-stereo`.
+- Phát `gemini-2.5-flash-preview-tts__Kore__s3.mp3` (5,6 s) bằng `pw-play --volume 0.6`.
+- Thu bằng `pw-record` 16 kHz, đường thô, **không có** khử vọng của Firefox.
+- Đã phát 2 lần. Lần 1 lỗi khi in kết quả nên chỉ dùng số của lần 2.
+
+| Chỉ số | Kết quả |
+|---|---|
+| Mức nền của micro, chưa phát gì | **−3,9 dBFS, 19% mẫu chạm trần** (bản thu s16 2 s, khoảng 10 ms ở trung vị −5,6 dBFS) |
+| Mức trong lúc phát | −0,5 dBFS, chỉ cao hơn nền 2,1 dB |
+| Whisper nghe bản thu | "Bạn có nghĩ, rồi push lên branch feature, sau đó tạo thêm request trên GitHub." (WER 0,21): **trợ lý nghe ra được câu của chính mình** |
+| StreamingVad trên bản thu | Báo `speech_start` ở 1,09 s, tức **trước** lúc bắt đầu phát (1,5 s). Ngưỡng 300 ms dùng khi trợ lý đang nói cũng báo ở 1,18 s |
+| Tiếng đang phát ra loa lúc đo (Firefox của chủ dự án) | −28,6 dBFS ở monitor của loa |
+
+**Nguyên nhân:**
+- Mức thu của ALSA đang ở tối đa: `Capture` 63/63 (+30 dB) cộng `Internal Mic Boost` 1/3 (+10 dB), tổng **+40 dB**.
+- Với mức khuếch đại đó, tiếng phòng và tiếng Firefox đang phát đã làm micro bão hoà. VAD coi đó là tiếng nói, dù không ai nói.
+- Tín hiệu bị cắt ngọn (chạm trần) còn làm hỏng khử vọng, vì thuật toán AEC giả định đường truyền tuyến tính.
+
+**Chưa đo:**
+- Tai nghe BT: chưa kết nối (`wpctl` không có node bluez đang chạy).
+- Đường có khử vọng của Firefox: cần trang của la-frontend. Bài này hợp với E2E của la-verify ở GĐ2.
+
+**Đề xuất:**
+1. Hạ mức thu micro về khoảng 40–50%, ví dụ `amixer -c 1 sset Capture 50%`, rồi đo lại. Việc này đổi cấu hình âm thanh của máy chủ dự án, nên **cần chủ dự án cho phép**. Muốn trả lại như cũ thì chạy `amixer -c 1 sset Capture 100%`. Tôi chưa đổi gì.
+2. **`half_duplex = true` khi dùng loa** làm mặc định ở GĐ2, tức là không nhận nói chen khi trợ lý đang nói. Lý do: ở đường thô, Whisper nghe lại được giọng trợ lý, và VAD đang báo nhầm ngay cả khi phòng im lặng.
+3. **`half_duplex = false` khi dùng tai nghe.** Ở GĐ3 đo lại với khử vọng của Firefox và mức thu đã hạ. Nếu khi phát TTS mà VAD không báo `speech_start` nhầm, thì cũng tắt `half_duplex` cho loa.
+4. Thêm vào thiết kế: khi mới kết nối, máy chủ kiểm tra mức nền micro. Nếu mức nền > −20 dBFS thì gửi `notice` "micro đang quá nhạy" để người dùng biết.
 
 ## 5. Tái lập
 ```

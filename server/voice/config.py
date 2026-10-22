@@ -1,0 +1,81 @@
+"""Cấu hình module voice (mục [voice] trong config.toml, xem docs/contracts/voice.md mục 7).
+
+Trước khi thiết kế được duyệt, API có thể đổi.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, fields
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+# Worktree của agent nằm trong .worktrees/<tên>; model dùng chung ở cây chính.
+MAIN_ROOT = REPO_ROOT.parents[1] if REPO_ROOT.parent.name == '.worktrees' else REPO_ROOT
+
+
+@dataclass
+class VadConfig:
+    threshold: float = 0.5
+    neg_threshold: float = 0.35
+    min_speech_ms: int = 200
+    min_speech_ms_while_speaking: int = 300
+    early_stt_ms: int = 450
+    end_silence_ms: int = 700
+    max_utterance_s: float = 30.0
+    pre_roll_ms: int = 300          # giữ thêm tiếng trước điểm báo bắt đầu, để không mất âm đầu
+
+
+@dataclass
+class SttConfig:
+    model: str = 'large-v3-turbo'
+    compute_type: str = 'float16'
+    beam_size: int = 5
+    language: str = 'vi'
+    device: str = 'cuda'
+    models_dir: str = str(MAIN_ROOT / 'models')
+    # Luật chặn ảo giác (docs/contracts/voice.md mục 3.3)
+    min_audio_ms: int = 300
+    no_speech_prob_max: float = 0.6
+    avg_logprob_min: float = -1.0
+    compression_ratio_max: float = 2.4
+
+
+@dataclass
+class TtsConfig:
+    engine: str = 'openai'          # 'openai' | 'gemini' | 'fake'
+    model: str = 'gpt-4o-mini-tts'  # mặc định tạm, chờ chủ dự án chọn giọng
+    voice: str = 'coral'
+    instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
+    base_url: str = 'https://api.shopaikey.com'
+    timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
+    max_inflight: int = 2
+    first_clause_min_chars: int = 25
+    fallback: TtsConfig | None = None
+
+    @classmethod
+    def from_dict(cls, d: dict) -> TtsConfig:
+        known = {f.name for f in fields(cls)}
+        fb = d.get('fallback')
+        kw = {k: v for k, v in d.items() if k in known and k != 'fallback'}
+        return cls(**kw, fallback=cls.from_dict(fb) if fb else None)
+
+
+@dataclass
+class VoiceConfig:
+    half_duplex: bool = True   # mặc định GĐ2 khi dùng loa (docs/spike/voice.md mục 4); tai nghe thì đặt False
+    log_text: bool = False
+    vad: VadConfig = field(default_factory=VadConfig)
+    stt: SttConfig = field(default_factory=SttConfig)
+    tts: TtsConfig = field(default_factory=lambda: TtsConfig(
+        fallback=TtsConfig(model='tts-1', voice='alloy', instructions='')))
+
+    @classmethod
+    def from_dict(cls, d: dict) -> VoiceConfig:
+        """Nhận dict của mục [voice] (đã parse từ config.toml); khoá lạ bị bỏ qua."""
+        def pick(c, sub):
+            known = {f.name for f in fields(c)}
+            return c(**{k: v for k, v in (sub or {}).items() if k in known})
+        cfg = cls(half_duplex=d.get('half_duplex', False), log_text=d.get('log_text', False),
+                  vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
+        if 'tts' in d:
+            cfg.tts = TtsConfig.from_dict(d['tts'])
+        return cfg

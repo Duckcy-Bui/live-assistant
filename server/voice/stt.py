@@ -1,0 +1,152 @@
+"""STT bằng faster-whisper chạy trên GPU, kèm luật chặn ảo giác.
+
+Model nạp một lần cho cả process (get_model). Nhận dạng chạy trong một thread riêng (max_workers=1)
+để không chặn event loop. initial_prompt lấy theo hồ sơ việc, truyền vào từng lần gọi.
+
+Trước khi thiết kế được duyệt, API có thể đổi.
+"""
+from __future__ import annotations
+
+import asyncio
+import ctypes
+import importlib.util
+import threading
+import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal
+
+import numpy as np
+
+from .config import SttConfig
+
+SR = 16000
+Reject = Literal['empty', 'too_short', 'no_speech', 'hallucination']
+
+# Câu Whisper hay bịa khi gặp im lặng hoặc nhiễu (so khớp sau khi chuẩn hoá, chứa là loại).
+HALLUCINATION_PHRASES = (
+    'hãy đăng ký kênh', 'đăng ký kênh', 'hãy subscribe', 'cảm ơn các bạn đã theo dõi',
+    'cảm ơn các bạn đã xem', 'hẹn gặp lại các bạn trong những video tiếp theo',
+    'các bạn có thể nhận thêm những bộ phim', 'like và share', 'ghiền mì gõ',
+    'subtitles by', 'thanks for watching', 'amara.org',
+)
+
+
+@dataclass
+class SttResult:
+    text: str
+    audio_ms: int
+    stt_ms: int
+    avg_logprob: float
+    no_speech_prob: float
+    compression_ratio: float
+    rejected: Reject | None = None
+
+
+@dataclass
+class SegStat:
+    """Phần thông tin cần từ một segment của faster-whisper (để test luật mà không cần GPU)."""
+    text: str
+    start: float
+    end: float
+    avg_logprob: float
+    no_speech_prob: float
+    compression_ratio: float
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize('NFC', s.lower())
+    return ' '.join(''.join(ch if ch.isalnum() else ' ' for ch in s).split())
+
+
+def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig) -> tuple[str, float, float, float, Reject | None]:
+    """Gộp segment, tính chỉ số và quyết định có loại kết quả không. Trả (text, avg_logprob, no_speech, cr, lý do)."""
+    text = ' '.join(s.text.strip() for s in segs).strip()
+    if not segs:
+        return '', 0.0, 1.0, 0.0, 'empty' if audio_ms >= cfg.min_audio_ms else 'too_short'
+    dur = [max(s.end - s.start, 1e-3) for s in segs]
+    w = sum(dur)
+    avg_lp = sum(s.avg_logprob * d for s, d in zip(segs, dur)) / w
+    no_sp = max(s.no_speech_prob for s in segs)
+    cr = max(s.compression_ratio for s in segs)
+    if audio_ms < cfg.min_audio_ms:
+        return text, avg_lp, no_sp, cr, 'too_short'
+    if not _norm(text):
+        return text, avg_lp, no_sp, cr, 'empty'
+    if no_sp > cfg.no_speech_prob_max and avg_lp < cfg.avg_logprob_min:
+        return text, avg_lp, no_sp, cr, 'no_speech'
+    if cr > cfg.compression_ratio_max or any(p in _norm(text) for p in map(_norm, HALLUCINATION_PHRASES)):
+        return text, avg_lp, no_sp, cr, 'hallucination'
+    return text, avg_lp, no_sp, cr, None
+
+
+_cuda_loaded = False
+
+
+def preload_cuda_libs() -> None:
+    """ctranslate2 dlopen libcublas/libcudnn theo tên; nạp trước bản trong các gói nvidia-* của venv (RTLD_GLOBAL)."""
+    global _cuda_loaded
+    if _cuda_loaded:
+        return
+    for pkg, pats in (('nvidia.cublas', ('libcublasLt.so.*', 'libcublas.so.*')),
+                      ('nvidia.cuda_nvrtc', ('libnvrtc.so.*',)),
+                      ('nvidia.cudnn', ('libcudnn*.so.*',))):
+        spec = importlib.util.find_spec(pkg)
+        if not spec or not spec.submodule_search_locations:
+            continue
+        lib = Path(list(spec.submodule_search_locations)[0]) / 'lib'
+        for pat in pats:
+            # libcudnn.so.9 trước, rồi tới các thư viện con (libcudnn_ops, _cnn, ...).
+            for f in sorted(lib.glob(pat), key=lambda p: (p.name.count('_'), p.name)):
+                try:
+                    ctypes.CDLL(str(f), mode=ctypes.RTLD_GLOBAL)
+                except OSError:
+                    pass
+    _cuda_loaded = True
+
+
+_models: dict[tuple, object] = {}
+_models_lock = threading.Lock()
+
+
+def get_model(cfg: SttConfig):
+    """WhisperModel dùng chung cho cả process, theo (model, device, compute_type)."""
+    key = (cfg.model, cfg.device, cfg.compute_type)
+    with _models_lock:
+        if key not in _models:
+            if cfg.device == 'cuda':
+                preload_cuda_libs()
+            from faster_whisper import WhisperModel
+            Path(cfg.models_dir).mkdir(parents=True, exist_ok=True)
+            _models[key] = WhisperModel(cfg.model, device=cfg.device, compute_type=cfg.compute_type,
+                                        download_root=cfg.models_dir)
+        return _models[key]
+
+
+class Stt:
+    def __init__(self, cfg: SttConfig | None = None, model=None):
+        """model: truyền vào để test (đối tượng có .transcribe giống WhisperModel); mặc định nạp model thật."""
+        self.cfg = cfg or SttConfig()
+        self.model = model if model is not None else get_model(self.cfg)
+        self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='stt')
+
+    def transcribe_sync(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
+        audio = np.asarray(audio, np.float32)
+        audio_ms = len(audio) * 1000 // SR
+        t0 = time.monotonic()
+        if audio_ms < self.cfg.min_audio_ms:
+            return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short')
+        segs, _ = self.model.transcribe(audio, language=self.cfg.language, beam_size=self.cfg.beam_size,
+                                        initial_prompt=prompt or None, condition_on_previous_text=False)
+        stats = [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
+        text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg)
+        return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),
+                         round(cr, 3), rej)
+
+    async def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
+        return await asyncio.get_running_loop().run_in_executor(self.pool, self.transcribe_sync, audio, prompt)
+
+    def close(self) -> None:
+        self.pool.shutdown(wait=False, cancel_futures=True)
