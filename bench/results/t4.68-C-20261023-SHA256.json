@@ -1,0 +1,46 @@
+{
+  "t4.68-C-20261023-attempts.json": {
+    "bytes": 25739,
+    "sha256": "a8c434be439ea3029f4960c7068a2e2ce082cbc2723b2ceefa11d23da20adb5c"
+  },
+  "t4.68-C-20261023-cleanup.json": {
+    "bytes": 239,
+    "sha256": "adab43e876105e72d4854baf843615f1bf47e1322db156f02e16981ec8bbda7d"
+  },
+  "t4.68-C-20261023-drain-check.json": {
+    "bytes": 452,
+    "sha256": "238e4cfa9e668f2b9deb2965b872a779149e9c5ce92c5384a803e3039c7ebd8b"
+  },
+  "t4.68-C-20261023-first-audio-engines.json": {
+    "bytes": 11944,
+    "sha256": "f027d9ce9eb06076123cefe8727b4e6fb7bc9d0dc8d4a1f53caa088941be19cd"
+  },
+  "t4.68-C-20261023-provenance.json": {
+    "bytes": 3722,
+    "sha256": "a503537d129d7f177749994cdf458d1471ab82cacabd3ecb5c95bd29b6c859e8"
+  },
+  "t4.68-C-20261023-server.log": {
+    "bytes": 11991,
+    "sha256": "7b70e384a8b8d18870c9a6e9881171827d72083ba5084cb55f7ad3462b1948f6"
+  },
+  "t4.68-C-20261023-trace.jsonl": {
+    "bytes": 34089,
+    "sha256": "851ed1ec9adee50b25b8a74d458c6fbac8609ada048c70a087f442ad9af4991c"
+  },
+  "t4.68-C-20261023-usage-after-shutdown.json": {
+    "bytes": 436,
+    "sha256": "f52551990ea374e40b9a853ccec58447f5ab6cf05f46fa2081051d34e473e54f"
+  },
+  "t4.68-C-20261023-usage-before.json": {
+    "bytes": 437,
+    "sha256": "e83c55b2e2dfa2251362b9ec262003d696276961b44f6d6a4c7f5553847e1412"
+  },
+  "t4.68-C-20261023-usage-final-diff.json": {
+    "bytes": 641,
+    "sha256": "7bc8352c5902ff9766d708a13b717acab3cb28bcef00c825295476b838da55dc"
+  },
+  "t4.68-C-20261023.json": {
+    "bytes": 164300,
+    "sha256": "1224141bd62d1d7f7d31f8a54d3835fb4d60c45ac4457fc9653e554c4b023c0b"
+  }
+}

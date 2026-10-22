@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-23T04:09:37+07:00",
+  "server_revision": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "runner_revision": "e04ab96b0901340b6ace0cd9f169ba9e61340168",
+  "plan": {
+    "schema_version": 1,
+    "name": "T4.68-C-L43-22",
+    "scope": "controlled_live_fixture_L32_T425_coral_fresh_L33",
+    "cli_plan": "C01:key,C02:silence,C03:key,C04:silence,C05:key,C04:think,N01:silence,N02:key,N03:silence,N04:key,N05:silence,D01:key,D02:silence,D03:key,D04:silence,D05:key,G01:silence,G02:key,G03:silence,G04:key,G05:silence,N04:think",
+    "expected_counts": {
+      "key": 10,
+      "silence": 10,
+      "think": 2
+    },
+    "audio_source": "coral",
+    "fresh_session_per_case": true,
+    "prelude_turns": 2,
+    "total_max_user_turns": 24,
+    "turn_interval_s": 20,
+    "min_duration_s": 440,
+    "max_run_vnd": 1000,
+    "acceptance": "UNASSESSED",
+    "requires": "GO la-lead2026-10-23 04:08 C only",
+    "turns": [
+      {
+        "n": 1,
+        "id": "C01",
+        "mode": "key"
+      },
+      {
+        "n": 2,
+        "id": "C02",
+        "mode": "silence"
+      },
+      {
+        "n": 3,
+        "id": "C03",
+        "mode": "key"
+      },
+      {
+        "n": 4,
+        "id": "C04",
+        "mode": "silence"
+      },
+      {
+        "n": 5,
+        "id": "C05",
+        "mode": "key"
+      },
+      {
+        "n": 6,
+        "id": "C04",
+        "mode": "think"
+      },
+      {
+        "n": 7,
+        "id": "N01",
+        "mode": "silence"
+      },
+      {
+        "n": 8,
+        "id": "N02",
+        "mode": "key"
+      },
+      {
+        "n": 9,
+        "id": "N03",
+        "mode": "silence"
+      },
+      {
+        "n": 10,
+        "id": "N04",
+        "mode": "key"
+      },
+      {
+        "n": 11,
+        "id": "N05",
+        "mode": "silence"
+      },
+      {
+        "n": 12,
+        "id": "D01",
+        "mode": "key"
+      },
+      {
+        "n": 13,
+        "id": "D02",
+        "mode": "silence"
+      },
+      {
+        "n": 14,
+        "id": "D03",
+        "mode": "key"
+      },
+      {
+        "n": 15,
+        "id": "D04",
+        "mode": "silence"
+      },
+      {
+        "n": 16,
+        "id": "D05",
+        "mode": "key"
+      },
+      {
+        "n": 17,
+        "id": "G01",
+        "mode": "silence"
+      },
+      {
+        "n": 18,
+        "id": "G02",
+        "mode": "key"
+      },
+      {
+        "n": 19,
+        "id": "G03",
+        "mode": "silence"
+      },
+      {
+        "n": 20,
+        "id": "G04",
+        "mode": "key"
+      },
+      {
+        "n": 21,
+        "id": "G05",
+        "mode": "silence"
+      },
+      {
+        "n": 22,
+        "id": "N04",
+        "mode": "think"
+      }
+    ],
+    "server_revision": "62fd72e",
+    "runner_revision": "30b00ee",
+    "jpeg_quality": 90
+  },
+  "grant": "la-lead04:08 GO C T4.68 L43 cap1000",
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_start_offset": 195620,
+  "server_log": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand/data/logs/server-2026-10-23.log",
+  "server_log_start_offset": 12601,
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "audio_fixture_entries": 23,
+  "jpeg_quality": 90,
+  "cap_vnd": 1000,
+  "trace.jsonl": {
+    "bytes": 34089,
+    "sha256": "851ed1ec9adee50b25b8a74d458c6fbac8609ada048c70a087f442ad9af4991c",
+    "start": 195620,
+    "end": 229709
+  },
+  "server.log": {
+    "bytes": 11991,
+    "sha256": "7b70e384a8b8d18870c9a6e9881171827d72083ba5084cb55f7ad3462b1948f6",
+    "start": 12601,
+    "end": 24592
+  },
+  "finished_at": "2026-10-23T04:19:54+07:00",
+  "candidate_head_after": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "candidate_diff_after": []
+}

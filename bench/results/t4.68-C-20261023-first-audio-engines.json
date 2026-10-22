@@ -1,0 +1,362 @@
+[
+  {
+    "id": "C01",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_d3a52566f4b96f4f",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 4468,
+    "first_segment_acks": {
+      "start": 1792703441009.2346,
+      "end": 1792703443649.7776
+    },
+    "context_case_id": "C01"
+  },
+  {
+    "id": "C02",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_22e72b93026d8890",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 17,
+    "first_segment_acks": {
+      "start": 1792703464404.1924,
+      "end": 1792703469124.7688
+    },
+    "context_case_id": "C02"
+  },
+  {
+    "id": "C03",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_d5dc345373d570f6",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3391,
+    "first_segment_acks": {
+      "start": 1792703485028.291,
+      "end": 1792703488068.913
+    },
+    "context_case_id": "C03"
+  },
+  {
+    "id": "C04",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_4ef155ed5c5d5892",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 5,
+    "first_segment_acks": {
+      "start": 1792703505884.3455,
+      "end": 1792703511245.0664
+    },
+    "context_case_id": "C04"
+  },
+  {
+    "id": "C05",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_be7b036d9d2d7b09",
+    "turn": 2,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3518,
+    "first_segment_acks": {
+      "start": 1792703546059.5034,
+      "end": 1792703550539.8154
+    },
+    "context_case_id": "C05"
+  },
+  {
+    "id": "C04",
+    "mode": "think",
+    "scope": "scored",
+    "session_id": "s_6c68d23446235166",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3550,
+    "first_segment_acks": {
+      "start": 1792703573030.134,
+      "end": 1792703578631.3113
+    },
+    "context_case_id": "C04"
+  },
+  {
+    "id": "N01",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_6afb9b8043b825fe",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 5,
+    "first_segment_acks": {
+      "start": 1792703594270.2092,
+      "end": 1792703596510.4622
+    },
+    "context_case_id": "N01"
+  },
+  {
+    "id": "N02",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_345f6d150aec90d5",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3772,
+    "first_segment_acks": {
+      "start": 1792703615618.6907,
+      "end": 1792703617779.2053
+    },
+    "context_case_id": "N02"
+  },
+  {
+    "id": "N03",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_0cf940a27eb26305",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 9,
+    "first_segment_acks": {
+      "start": 1792703637535.361,
+      "end": 1792703640815.8354
+    },
+    "context_case_id": "N03"
+  },
+  {
+    "id": "N04",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_9f17e8e8663e3852",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3951,
+    "first_segment_acks": {
+      "start": 1792703657654.478,
+      "end": 1792703662215.4114
+    },
+    "context_case_id": "N04"
+  },
+  {
+    "id": "N05",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_ca27aa3d91111a4c",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 13,
+    "first_segment_acks": {
+      "start": 1792703678632.1191,
+      "end": 1792703681192.8064
+    },
+    "context_case_id": "N05"
+  },
+  {
+    "id": "D01",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_2a7f779e32d7ed4a",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3822,
+    "first_segment_acks": {
+      "start": 1792703697531.4104,
+      "end": 1792703699691.8533
+    },
+    "context_case_id": "D01"
+  },
+  {
+    "id": "D02",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_4586c0d5ae2b8bb1",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 6,
+    "first_segment_acks": {
+      "start": 1792703720236.5896,
+      "end": 1792703724477.3257
+    },
+    "context_case_id": "D02"
+  },
+  {
+    "id": "D03",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_df7237df1e42b7fe",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3614,
+    "first_segment_acks": {
+      "start": 1792703738268.2322,
+      "end": 1792703742268.5996
+    },
+    "context_case_id": "D03"
+  },
+  {
+    "id": "D04",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_76fa9c0ce762d3c3",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 2,
+    "first_segment_acks": {
+      "start": 1792703759860.6306,
+      "end": 1792703761462.0396
+    },
+    "context_case_id": "D04"
+  },
+  {
+    "id": "D05",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_68c936ae5f2b594f",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 4017,
+    "first_segment_acks": {
+      "start": 1792703780218.3875,
+      "end": 1792703783178.9185
+    },
+    "context_case_id": "D05"
+  },
+  {
+    "id": "G01",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_f9bee9c0828da710",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 13,
+    "first_segment_acks": {
+      "start": 1792703800051.1167,
+      "end": 1792703802052.006
+    },
+    "context_case_id": "G01"
+  },
+  {
+    "id": "G02",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_c814fe7439657c06",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 4339,
+    "first_segment_acks": {
+      "start": 1792703820946.1174,
+      "end": 1792703823826.3591
+    },
+    "context_case_id": "G02"
+  },
+  {
+    "id": "G03",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_dd441869e6bb2df5",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 17,
+    "first_segment_acks": {
+      "start": 1792703841320.3276,
+      "end": 1792703844121.2737
+    },
+    "context_case_id": "G03"
+  },
+  {
+    "id": "G04",
+    "mode": "key",
+    "scope": "scored",
+    "session_id": "s_7cfc6b37d4fac014",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3570,
+    "first_segment_acks": {
+      "start": 1792703860740.3896,
+      "end": 1792703863381.0435
+    },
+    "context_case_id": "G04"
+  },
+  {
+    "id": "G05",
+    "mode": "silence",
+    "scope": "scored",
+    "session_id": "s_1d939370d65f1b05",
+    "turn": 2,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 14,
+    "first_segment_acks": {
+      "start": 1792703903630.9248,
+      "end": 1792703909551.3755
+    },
+    "context_case_id": "G05"
+  },
+  {
+    "id": "N04",
+    "mode": "think",
+    "scope": "scored",
+    "session_id": "s_8d980850b5106f48",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 4421,
+    "first_segment_acks": {
+      "start": 1792703924850.4133,
+      "end": 1792703925571.0662
+    },
+    "context_case_id": "N04"
+  },
+  {
+    "id": "previous-image",
+    "mode": "key",
+    "scope": "prelude",
+    "session_id": "s_be7b036d9d2d7b09",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3887,
+    "first_segment_acks": {
+      "start": 1792703525527.6711,
+      "end": 1792703531528.4211
+    },
+    "context_case_id": "C05"
+  },
+  {
+    "id": "previous-image",
+    "mode": "key",
+    "scope": "prelude",
+    "session_id": "s_1d939370d65f1b05",
+    "turn": 1,
+    "first_audio_engine": "vieneu_local",
+    "engine_evidence": "inferred: configured primary VieNeu; no fallback/text_sent notice or fallback log; local TTS zero-cost ledger; no direct winner field",
+    "final_to_tts_first_byte_ms": 3377,
+    "first_segment_acks": {
+      "start": 1792703879836.3079,
+      "end": 1792703882395.7473
+    },
+    "context_case_id": "G05"
+  }
+]
