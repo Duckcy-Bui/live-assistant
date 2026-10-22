@@ -2,6 +2,8 @@
 import asyncio
 import json
 
+import numpy as np
+
 import httpx
 import pytest
 
@@ -35,7 +37,9 @@ def test_registry_default_is_openai_coral_with_fallback():
     assert (cfg.engine, cfg.model, cfg.voice) == ('openai', 'gpt-4o-mini-tts', 'coral')  # L-05
     e = make_engine(cfg, key_provider=lambda: SECRET)
     assert isinstance(e, FallbackTts) and isinstance(e.primary, OpenAiTts)
-    assert e.fallback.cfg.model == 'tts-1'
+    # L-12: gpt-4o-mini-tts → Gemini → Piper, không còn tts-1
+    assert e.fallback.primary.cfg.model == 'gemini-2.5-flash-preview-tts'
+    assert e.fallback.fallback.name == 'piper'
 
 
 def test_registry_fake_and_unknown():
@@ -190,3 +194,94 @@ def test_openai_cost():
     assert 50 <= mini.cost_vnd('x' * 50, 60_000) <= 65
     tts1 = OpenAiTts(TtsConfig(model='tts-1'), key_provider=lambda: SECRET)
     assert tts1.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 3250)
+
+
+# ---------- gemini (mock HTTP) ----------
+
+from server.voice.tts.gemini import GeminiTts  # noqa: E402
+
+
+def gem_engine(handler, **kw):
+    cfg = TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', **kw)
+    return GeminiTts(cfg, key_provider=lambda: SECRET, client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+
+
+def sse(*events):
+    import base64 as b64
+    out = []
+    for e in events:
+        if isinstance(e, bytes):
+            e = {'candidates': [{'content': {'parts': [{'inlineData': {'mimeType': 'audio/L16;codec=pcm;rate=24000',
+                                                                       'data': b64.b64encode(e).decode()}}]}}]}
+        out.append(('data: ' + json.dumps(e) + '\r\n\r\n').encode())
+    return b''.join(out)
+
+
+def test_gemini_request_stream_and_usage():
+    seen = {}
+
+    def handler(req):
+        seen['url'] = str(req.url)
+        seen['key'] = req.headers['x-goog-api-key']
+        seen['body'] = json.loads(req.content)
+        return httpx.Response(200, headers={'content-type': 'text/event-stream'},
+                              content=sse(b'\x01\x02\x03', b'\x04\x05',
+                                          {'usageMetadata': {'promptTokenCount': 12, 'candidatesTokenCount': 100}}))
+    meta = {}
+    chunks = collect(gem_engine(handler), 'Xin chào.', meta)
+    assert seen['url'] == ('https://api.shopaikey.com/v1beta/models/gemini-2.5-flash-preview-tts'
+                           ':streamGenerateContent?alt=sse')
+    assert seen['key'] == SECRET
+    assert seen['body']['generationConfig']['speechConfig']['voiceConfig']['prebuiltVoiceConfig']['voiceName'] == 'Kore'
+    assert seen['body']['generationConfig']['responseModalities'] == ['AUDIO']
+    assert b''.join(chunks) == bytes(range(1, 5)) and all(len(c) % 2 == 0 for c in chunks)
+    assert meta['usage']['candidatesTokenCount'] == 100 and meta['engine'] == 'gemini'
+    e = gem_engine(handler)
+    assert e.cost_vnd('x', 4000, meta['usage']) == pytest.approx((12 * 3 + 100 * 52.5) / 1e6 * 3250)
+
+
+@pytest.mark.parametrize('resp,match', [
+    (lambda: httpx.Response(503, json={'error': {'message': 'overloaded'}}), 'HTTP 503'),
+    (lambda: httpx.Response(200, content=sse({'error': {'message': 'quota'}})), 'quota'),
+    (lambda: httpx.Response(200, content=sse({'candidates': []})), 'không có audio'),
+])
+def test_gemini_errors(resp, match):
+    with pytest.raises(TtsError, match=match) as ei:
+        collect(gem_engine(lambda req: resp()))
+    assert SECRET not in str(ei.value)
+
+
+def test_gemini_registered():
+    assert isinstance(make_engine(TtsConfig(engine='gemini', voice='Kore'), key_provider=lambda: SECRET), GeminiTts)
+
+
+# ---------- piper (cục bộ) ----------
+
+import os  # noqa: E402
+
+from server.voice.tts.piper import PiperTts, resample_int16  # noqa: E402
+
+PIPER_MODEL = os.path.expanduser('~/.cache/piper/vi_VN-vais1000-medium.onnx')
+
+
+def test_resample_length_and_identity():
+    pcm = (np.sin(np.arange(22050) / 10) * 10000).astype('<i2').tobytes()
+    out = resample_int16(pcm, 22050, 24000)
+    assert len(out) // 2 == 24000
+    assert resample_int16(pcm, 24000, 24000) == pcm
+
+
+def test_piper_missing_model_not_retryable(tmp_path):
+    e = PiperTts(TtsConfig(engine='piper', model='khong-co', local_dir=str(tmp_path)))
+    with pytest.raises(TtsError) as ei:
+        collect(e)
+    assert ei.value.retryable is False
+
+
+@pytest.mark.skipif(not os.path.exists(PIPER_MODEL), reason='chưa tải model Piper')
+def test_piper_real_synth():
+    e = make_engine(TtsConfig(engine='piper', model='vi_VN-vais1000-medium'))
+    meta = {}
+    pcm = b''.join(collect(e, 'Hồ sơ việc hiện tại là Chung.', meta))
+    assert 1.0 < len(pcm) / 2 / 24000 < 4.0
+    assert meta['engine'] == 'piper' and meta['cost_final'] and e.cost_vnd('x', 1000) == 0

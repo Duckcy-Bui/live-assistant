@@ -33,9 +33,19 @@ def test_judge_accepts_normal():
     ([seg('Cảm ơn các bạn đã theo dõi.')], 3000, 'hallucination'),
     ([seg('Từ từ, từ, từ, từ, từ.')], 2000, 'hallucination'),
     ([seg('abc abc abc', cr=2.8)], 2000, 'hallucination'),
+    ([seg('về sản phẩm sản phẩm sản phẩm sản phẩm sản phẩm')], 3000, 'hallucination'),
 ])
 def test_judge_rejects(segs, audio_ms, reason):
     assert judge(segs, audio_ms, CFG)[-1] == reason
+
+
+def test_judge_prompt_echo():
+    prompt = 'Người dùng nói tiếng Việt về sản phẩm NestWidget, có xen các từ: Brief, Shot.'
+    echo = [seg('Người dùng nói tiếng Việt về sản phẩm.')]
+    assert judge(echo, 3000, CFG, prompt)[-1] == 'hallucination'
+    ok = [seg('Đọc Brief rồi tạo Shot mới trong NestWidget.')]
+    assert judge(ok, 3000, CFG, prompt)[-1] is None
+    assert judge(echo, 3000, CFG, None)[-1] is None  # không có prompt thì không áp luật này
 
 
 def test_judge_weights_logprob_by_duration():

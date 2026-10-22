@@ -60,9 +60,11 @@ class VoiceSession:
                  send_audio: Callable[[AudioOut], Awaitable[None]],      # PCM TTS gửi xuống trình duyệt
                  send_control: Callable[[dict], Awaitable[None]]): ...   # message JSON gửi xuống trình duyệt (mục 4.2)
 
-    async def feed_mic(self, pcm16: bytes) -> None        # PCM s16le 16 kHz, độ dài bất kỳ
+    async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None
+        # PCM s16le 16 kHz, độ dài bất kỳ; t_ms = t_ms của gói AUDIO_IN (giờ Unix), dùng để quy mốc speech_end_ms
     def set_listening(self, on: bool) -> None             # S3 "tạm dừng nghe": bỏ hẳn audio, không đệm lại
-    def set_stt_prompt(self, prompt: str | None) -> None  # danh sách từ hay dùng của hồ sơ việc
+    def set_stt_prompt(self, prompt: str | None) -> int   # danh sách từ của hồ sơ việc; trả profile_epoch mới
+        # Áp dụng ở ranh giới đoạn nói: đoạn đang nói dở vẫn dùng prompt cũ; prompt mới có hiệu lực từ speech_start kế tiếp.
     def speak(self, turn_id: int) -> SpeechStream         # mở một lượt nói (mục 3.4)
     async def on_client(self, msg: dict) -> None          # nhận ack phát tiếng từ trình duyệt (mục 4.1)
     async def close(self) -> None
@@ -154,8 +156,24 @@ class SpeechResult:
 - `_` trong định danh đọc thành khoảng trắng. Spike cho thấy TTS đọc "node_modules" thành "node underscore modules".
 
 **Luồng chạy:**
-1. Mỗi câu → `TtsEngine.synth()` → các chunk PCM 24 kHz được cắt lại thành gói khoảng 100 ms → `send_audio(AudioOut)`.
-2. Gửi theo đúng thứ tự câu. Có tối đa `max_inflight=2` câu đang tổng hợp cùng lúc.
+1. Mỗi câu có một `tts_request_id` duy nhất (uuid). Lần thử bằng engine dự phòng là một request khác, có id riêng.
+2. **Giữ ngân sách trước khi gọi** (theo CONTRACT của brain): `await budget.reserve(tts_request_id, upper_vnd)`.
+   - `upper_vnd` là mức trần ước tính theo số ký tự: `gpt-4o-mini-tts` tính 0,12 s audio/ký tự × 1,5.
+   - Nếu bị từ chối: bỏ câu đó, phát `voice.error {stage:'tts', code:'budget'}`, không gọi API.
+3. Câu → `TtsEngine.synth()` → các chunk PCM 24 kHz được cắt lại thành gói khoảng 100 ms → `send_audio(AudioOut)`.
+4. Gửi theo đúng thứ tự câu. Có tối đa `max_inflight=2` câu đang tổng hợp cùng lúc.
+5. Đối soát:
+   - Xong câu: `budget.settle(tts_request_id, vnd, 'estimated')`. OpenAI TTS không trả `usage`, nên chi phí là ước tính theo bảng giá.
+   - Gemini có `usageMetadata` thì dùng `'final'`.
+   - Lỗi, timeout hoặc bị hủy **sau khi đã gửi request**: `budget.mark_unknown(tts_request_id)`. Không bao giờ release, vì không biết upstream có tính tiền hay không.
+   - Mỗi lần đối soát phát đúng một `voice.cost`.
+
+```python
+class BudgetGate(Protocol):          # brain cài; voice chỉ gọi
+    async def reserve(self, request_id: str, upper_vnd: float) -> bool: ...
+    def settle(self, request_id: str, vnd: float, status: Literal['estimated', 'final']) -> None: ...
+    def mark_unknown(self, request_id: str) -> None: ...
+```
 
 **Hủy (`cancel`):**
 1. Hủy các task HTTP TTS đang chạy (tiền của câu đang tổng hợp dở vẫn có thể bị tính).
@@ -208,12 +226,14 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 ### 4.3 Voice → orchestrator/brain (`VoiceEvent`)
 | `type` | Trường | Ý nghĩa với brain |
 |---|---|---|
-| `user.speech_start` | `t_mono_ns` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
-| `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại |
+| `user.speech_start` | `utt_id`, `t_mono_ns`, `profile_epoch` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
+| `user.utterance_partial` | `utt_id`, `revision`, `text`, `profile_epoch`, `t_mono_ns` | **Chỉ khi `speculative_stt = true`** (mặc định false, chờ duyệt R2). Kết quả STT sớm ở `speech_pause` (450 ms), đã qua cùng bộ lọc và không rỗng. Mỗi lần ngừng tăng `revision` |
+| `user.speech_resume` | `utt_id`, `revision`, `t_mono_ns` | Người dùng nói tiếp sau `speech_pause`. Brain hủy speculation của `revision` đó. Luôn phát, kể cả khi `speculative_stt = false` |
+| `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id`, `profile_epoch`, `speech_end_ms`, `speech_end_mono_ns`, `turn_final_ms`, `turn_final_mono_ns`, `from_partial_revision` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại. Mốc theo L-01: `speech_end_*` = khung có giọng cuối cùng (= lúc VAD chốt − `end_silence_ms`); `turn_final_*` = lúc VAD chốt lượt. `*_ms` là giờ Unix lấy theo `t_ms` của gói AUDIO_IN, `*_mono_ns` là đồng hồ monotonic của server. `from_partial_revision` khác null khi text final trùng partial đó (sau chuẩn hoá), tức là brain được promote speculation |
 | `user.utterance_rejected` | `utt_id`, `reason` | Chỉ để ghi log, brain không cần làm gì |
 | `assistant.speech_progress` | `turn_id`, `sentence`, `text` | Một câu đã phát xong |
 | `assistant.speech_done` | `SpeechResult` | Đọc hết lượt, hoặc bị cắt (`completed=false`). Khi bị cắt, brain lưu vào lịch sử chỉ phần `spoken_text` cộng chú thích "(bị ngắt)" |
-| `voice.cost` | `engine`, `model`, `vnd`, `chars`, `audio_ms` | Gửi sau mỗi câu, cộng vào đồng hồ chi phí của brain |
+| `voice.cost` | `turn_id`, `tts_request_id`, `seg`, `attempt`, `engine`, `model`, `vnd`, `cost_status` (`estimated` \| `final` \| `unknown`), `chars`, `audio_ms` | Đúng một event cho mỗi `tts_request_id`, khớp với lần `settle`/`mark_unknown`. Brain khử trùng theo `tts_request_id` |
 | `voice.error` | `stage` (`stt`/`tts`/`vad`), `message` (không chứa key) | Hiện cảnh báo |
 
 ## 5. Trạng thái và nói chen
@@ -234,32 +254,33 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
   2. Khi đang ở `speaking`, phải có tiếng liên tục ≥300 ms (thay vì 200 ms) mới tính là nói chen.
   3. `half_duplex = true`: bỏ qua VAD khi đang `speaking`, tức là tắt nói chen. Đây là phương án dự phòng nếu bài đo tiếng vọng bằng loa không đạt. Khi dùng tai nghe thì để mặc định `false`.
 
-## 6. Đo độ trễ
+## 6. Đo độ trễ (tên mốc theo L-14)
 - Mỗi lượt có một `trace_id`.
-- Theo websocket.md, các mốc đi qua giao thức tính bằng `t_ms` theo giờ Unix. Trang và máy chủ chạy chung một máy nên dùng chung đồng hồ.
-- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`, rồi đổi sang `t_ms` khi gửi đi.
+- Các mốc `*_ms` dùng giờ Unix theo đồng hồ **máy chủ**. Mốc do trang báo được quy về đồng hồ máy chủ bằng offset đo qua ping WS (L-14).
+- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`. Hai đồng hồ không trừ chéo khi chưa quy đổi.
 - Vị trí trong luồng mic được quy về `t_ms` của gói AUDIO_IN chứa mẫu đó.
 
-| Mốc | Ai ghi |
-|---|---|
-| `user_start_true` = `speech_start` − 200 ms | voice |
-| `user_end_true` = `speech_end` − 700 ms | voice |
-| `vad_end` | voice |
-| `stt_done` | voice |
-| `utterance_emitted` | voice |
-| `brain_first_token` | brain |
-| `first_sentence_ready` | voice (splitter) |
-| `tts_request`, `tts_first_byte` | voice |
-| `audio_first_sent` | voice |
-| `play_start` = `t_ms` của `tts_state start` seg 0 | trang |
-| `bargein_cancel` (voice), `client_stopped` = `t_ms` của `tts_state stopped` (trang) |
+| Mốc | Định nghĩa | Ai ghi |
+|---|---|---|
+| `speech_start_ms` | Khung có giọng đầu tiên = lúc VAD báo `speech_start` − `min_speech_ms` | voice |
+| **`speech_end_ms`** | Khung có giọng cuối cùng = lúc VAD chốt − `end_silence_ms` (L-01) | voice |
+| `turn_final_ms` | Lúc VAD chốt lượt | voice |
+| `stt_done_ms`, `utterance_emitted_ms` | Xong Whisper, phát `user.utterance` | voice |
+| `llm_first_text_ms` | Chữ đầu tiên của model | brain |
+| `first_sentence_ready_ms` | Splitter có câu đầu | voice |
+| `tts_request_ms`, `tts_api_first_byte_ms` | Gửi request TTS, nhận byte đầu từ API (nội bộ voice) | voice |
+| **`tts_first_byte_ms`** | Máy chủ gửi gói TTS_OUT đầu tiên xuống trang (L-14) | voice |
+| **`playback_start_ms`** | `tts_state start` của seg 0, đã quy về đồng hồ máy chủ | trang → ws |
+| **`output_latency_ms`** | `AudioContext.outputLatency`, cộng phần đo một lần cho mỗi thiết bị bằng tiếng click (L-14) | trang / qa |
+| `bargein_cancel_ms` | Voice gọi `cancel('barge_in')` | voice |
+| `client_stopped_ms` | `tts_state stopped`, đã quy đổi | trang → ws |
 
 | Chỉ số | Công thức | Mục tiêu |
 |---|---|---|
-| **Trễ câu đầu** | `play_start − user_end_true` | GĐ2 ≤6 s; GĐ3 ≤3,5 s (lượt nhẹ), ≤5 s (lượt nặng) |
-| Phần tai | `utterance_emitted − user_end_true` | ≈0,7–0,8 s |
-| Phần TTS | `tts_first_byte − tts_request` | ≤1,5 s |
-| **Dừng khi nói chen** | `client_stopped − user_start_true` | ≤0,5 s |
+| **Trễ câu đầu (nghiệm thu)** | `playback_start_ms + output_latency_ms − speech_end_ms` | GĐ2 ≤6 s; GĐ3 ≤3,5 s (lượt nhẹ), ≤5 s (lượt nặng) |
+| Phần tai | `utterance_emitted_ms − speech_end_ms` | ≈0,7–0,8 s |
+| Phần TTS | `tts_api_first_byte_ms − tts_request_ms` | ≤1,5 s |
+| **Dừng khi nói chen** | `client_stopped_ms + output_latency_ms − speech_start_ms` | ≤0,5 s |
 
 - Ghi mỗi lượt một dòng JSONL vào `data/traces/YYYY-MM-DD.jsonl` (gitignore).
 - Mặc định **không ghi text** (`log_text = false`) và **không bao giờ ghi audio**.
@@ -270,6 +291,7 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
 [voice]
 half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe: false
 log_text = false
+speculative_stt = false       # bật thì phát user.utterance_partial; chờ chủ dự án duyệt (gửi transcript ra ngoài sớm hơn)
 
 [voice.vad]
 threshold = 0.5
