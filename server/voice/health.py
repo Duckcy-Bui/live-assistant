@@ -88,7 +88,7 @@ def warmup(cfg: VoiceConfig | None = None) -> dict:
     from .vad import StreamingVad, _session
     from .config import check_tts_chain
     cfg = cfg or VoiceConfig()
-    check_tts_chain(cfg)   # T4.20: chuỗi có Gemini thì dừng ngay lúc khởi động
+    chain_warnings = check_tts_chain(cfg)   # T4.20: chuỗi có Gemini thì dừng ngay lúc khởi động
     with _lock:
         if _state['status'] == 'ready':
             return _state['warmup']
@@ -131,6 +131,22 @@ def warmup(cfg: VoiceConfig | None = None) -> dict:
             except Exception as e:  # noqa: BLE001 - Piper chỉ là tầng dự phòng cuối: báo degraded
                 _state['models']['piper'] = 'error'
                 errors.append(f'piper: {type(e).__name__}: {str(e)[:200]}')
+        vieneu = next((c for c in _tts_chain(cfg.tts) if c.engine == 'vieneu_local'), None)
+        if vieneu is None:
+            _state['models']['vieneu'] = 'not_used'
+        else:
+            # T4.40: khởi động worker VieNeu (tiến trình riêng) và chờ sẵn sàng; lỗi thì chuỗi dùng tầng sau.
+            from .tts.vieneu_local import supervisor_for
+            sup = supervisor_for(vieneu)
+            _state['vieneu_sup'] = sup
+            t = time.monotonic()
+            sup.start()
+            ok = sup.wait_ready(180)
+            rep['vieneu_ready_ms'] = _ms(t)
+            _state['models']['vieneu'] = 'loaded' if ok else 'error'
+            if not ok:
+                errors.append(f'vieneu: {sup.state} {sup.last_error or ""}'.strip())
+        errors += chain_warnings
         rep['total_ms'] = _ms(t_all)
         g = gpu_info(force=True)
         rep['vram_process_mib'] = g and g.get('process_mib')
@@ -158,13 +174,20 @@ def health() -> dict:
             status = 'degraded'
     if status == 'ready' and _state['models'].get('piper') == 'error':
         status = 'degraded'
+    sup = _state.get('vieneu_sup')
+    vieneu = sup.health() if sup is not None else None
+    if vieneu is not None and vieneu['state'] != 'ready':
+        reasons.append(f"vieneu worker: {vieneu['state']}")
+        if status == 'ready':
+            status = 'degraded'   # vẫn nói được bằng tầng sau (shop, Piper)
     return {'ready': status in ('ready', 'degraded'), 'status': status, 'gpu': g,
-            'models': dict(_state['models']), 'warmup': _state['warmup'], 'problems': reasons,
+            'models': dict(_state['models']), 'warmup': _state['warmup'], 'problems': reasons, 'vieneu': vieneu,
             'min_free_vram_mib': MIN_FREE_VRAM_MIB}
 
 
 def _reset_for_test() -> None:
     _state.update(status='cold', models={}, warmup=None, errors=[])
+    _state.pop('vieneu_sup', None)
 
 
 def _ms(t: float) -> int:

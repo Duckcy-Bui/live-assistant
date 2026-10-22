@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import asyncio
+import atexit
 import json
 import logging
 import os
@@ -135,6 +136,9 @@ def supervisor_for(cfg: TtsConfig) -> VieneuSupervisor:
 def stop_all() -> None:
     for s in list(_SUPERVISORS.values()):
         s.stop()
+
+
+atexit.register(stop_all)   # tắt máy chủ thì tắt luôn worker
 
 
 class VieneuLocalTts:

@@ -59,14 +59,20 @@ class TtsConfig:
     key_path: str = '~/.config/shopaikey/key'   # chỉ ĐƯỜNG DẪN tới key (L-24), không bao giờ là key
     local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     piper_lexicon: bool = True          # T4.27: phiên âm từ kỹ thuật tiếng Anh trước khi đưa cho Piper
+    # T4.40 (L-37): engine vieneu_local chạy trong worker riêng bằng python của venv riêng
+    worker_python: str = '~/.cache/la-voice-ttsr/venv-vieneu/bin/python'
+    worker_socket: str = ''             # rỗng: $XDG_RUNTIME_DIR/live-assistant-vieneu-<pid>.sock
+    worker_device: str = 'cuda'
+    worker_args: tuple[str, ...] = ()   # vd ('--fake',) trong test
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
     prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
     # L-29: hedge so le giữa các tầng của chuỗi (giây, tính từ lúc bắt đầu câu hoặc lúc promote).
-    # L-31/T4.20: chuỗi chỉ còn openai → Piper. L-32: câu đầu thêm Piper lúc 1,8 s, câu sau lúc 4,0 s.
-    hedge_first_s: tuple[float, ...] = (1.8,)
-    hedge_rest_s: tuple[float, ...] = (4.0,)
+    # L-37 (T4.40): VieNeu → gpt-4o-mini-tts → Piper. Shop chỉ được gọi khi VieNeu chưa có tiếng sau 1,0 s;
+    # Piper lúc 2,8 s (câu đầu, = 1,0 + 1,8 của L-32) và 5,0 s (câu sau).
+    hedge_first_s: tuple[float, ...] = (1.0, 2.8)
+    hedge_rest_s: tuple[float, ...] = (1.0, 5.0)
     # T4.20: Gemini TTS bị shop tính 1.911–3.822đ mỗi lần stream bị ngắt sau byte đầu. Chuỗi có Gemini thì
     # từ chối khởi động, trừ khi bật rõ cờ này.
     allow_gemini_tts: bool = False
@@ -96,9 +102,11 @@ class VoiceConfig:
     max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
-    # L-12 sửa theo L-31 (T4.20): gpt-4o-mini-tts → Piper cục bộ. Đã bỏ Gemini (phí huỷ sau byte đầu rất lớn).
+    # L-37 (T4.40): VieNeu (trong máy) → gpt-4o-mini-tts → Piper. Đã bỏ Gemini (L-31).
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
-        fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='', instructions='')))
+        engine='vieneu_local', model='vieneu-v3-turbo', voice='Ngọc Huyền', instructions='',
+        fallback=TtsConfig(fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
+                                              instructions=''))))
 
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:
@@ -168,13 +176,18 @@ def tts_chain(cfg: TtsConfig | None) -> list[TtsConfig]:
     return out
 
 
-def check_tts_chain(cfg: VoiceConfig) -> None:
-    """T4.20/L-31: không cho chạy với Gemini trong chuỗi TTS, trừ khi [tts].allow_gemini_tts = true."""
+def check_tts_chain(cfg: VoiceConfig) -> list[str]:
+    """T4.20/L-31: không cho chạy với Gemini trong chuỗi TTS, trừ khi [tts].allow_gemini_tts = true.
+    T4.40: trả danh sách cảnh báo (không chặn) nếu vieneu_local thiếu python của venv riêng: chuỗi vẫn chạy bằng tầng sau."""
+    import os
     chain = tts_chain(cfg.tts)
+    warnings = [f'vieneu_local: không thấy {c.worker_python}; sẽ dùng tầng sau của chuỗi'
+                for c in chain if c.engine == 'vieneu_local' and not os.path.exists(os.path.expanduser(c.worker_python))]
     if any(c.engine == 'gemini' for c in chain) and not cfg.tts.allow_gemini_tts:
         raise VoiceConfigError(
             'Chuỗi [[tts.chain]] còn engine "gemini". Shop tính 1.911–3.822đ mỗi lần huỷ Gemini TTS sau byte đầu '
             '(L-31). Bỏ Gemini khỏi chuỗi, hoặc đặt [tts].allow_gemini_tts = true nếu thật sự muốn.')
+    return warnings
 
 
 def load_voice_config(path: str | Path) -> VoiceConfig:

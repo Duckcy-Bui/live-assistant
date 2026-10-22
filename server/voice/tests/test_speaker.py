@@ -552,25 +552,36 @@ def test_cancelled_local_engine_settles_zero():
     assert ('settle', piper_id, 'final') in h.budget.log and ('unknown', piper_id) not in h.budget.log
 
 
-# ---------- L-32: mốc thật của config.toml (câu đầu 1,8 s, câu sau 4,0 s) ----------
+# ---------- L-37: mốc thật của config.toml (VieNeu → shop lúc 1,0 s → Piper lúc 2,8 s cho câu đầu) ----------
 
-def test_l32_project_marks_piper_at_1_8s_for_first_sentence():
+def _project_tts():
     from server.voice.config import REPO_ROOT, load_voice_config
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml').tts
-    assert tuple(cfg.hedge_first_s) == (1.8,) and tuple(cfg.hedge_rest_s) == (4.0,)
-    a, b = Delayed('openai', None), Delayed('piper', 0.0)
-    h, res, timing, _ = run_hedge([a, b], cfg=cfg)
+    assert tuple(cfg.hedge_first_s) == (1.0, 2.8) and tuple(cfg.hedge_rest_s) == (1.0, 5.0)
+    return cfg
+
+
+def test_l37_vieneu_fast_no_hedge():
+    v, o, p = Delayed('vieneu_local', 0.1), Delayed('openai', 0.0), Delayed('piper', 0.0)
+    h, res, _, _ = run_hedge([v, o, p], cfg=_project_tts())
+    assert o.calls == [] and p.calls == [] and h.ev('voice.notice') == []
+
+
+def test_l37_shop_at_1_0s_when_vieneu_silent():
+    v, o, p = Delayed('vieneu_local', None), Delayed('openai', 0.3), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([v, o, p], cfg=_project_tts())
     lat = (timing['tts_api_first_byte_ms'] - timing['tts_request_ms']) / 1000
-    assert 1.75 <= lat <= 2.1, lat                      # Piper thắng ngay sau mốc 1,8 s
+    assert 1.25 <= lat <= 1.6, lat                      # shop bắt đầu ở 1,0 s, ra byte đầu sau 0,3 s
+    assert p.calls == [] and h.ev('voice.notice')[0]['engine'] == 'openai'
+
+
+def test_l37_piper_at_2_8s_when_both_silent():
+    v, o, p = Delayed('vieneu_local', None), Delayed('openai', None), Delayed('piper', 0.0)
+    h, res, timing, _ = run_hedge([v, o, p], cfg=_project_tts())
+    lat = (timing['tts_api_first_byte_ms'] - timing['tts_request_ms']) / 1000
+    assert 2.75 <= lat <= 3.1, lat
     assert res.completed and h.ev('voice.notice')[0]['engine'] == 'piper'
 
-
-def test_l32_openai_before_1_8s_no_piper():
-    from server.voice.config import REPO_ROOT, load_voice_config
-    cfg = load_voice_config(REPO_ROOT / 'config/config.toml').tts
-    a, b = Delayed('openai', 1.2), Delayed('piper', 0.0)
-    h, res, _, _ = run_hedge([a, b], cfg=cfg)
-    assert b.calls == [] and h.ev('voice.notice') == []
 
 
 def test_voice_cost_has_credit_and_one_event_per_request():
