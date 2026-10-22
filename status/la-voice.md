@@ -46,3 +46,4 @@
 - 2026-10-22 20:01 full-duplex sau cờ: echo_tail_ms + set_half_duplex (a8adda6); L-25 bỏ giới hạn độ dài lượt (5a175b5). 115 test không GPU pass. Soak 30 phút đang chạy: tới phút 12, 1.275 lượt, VRAM process đứng yên 2.180 MiB, RSS ~1.000 MiB
 - 2026-10-22 20:05 thêm server/voice/requirements.txt (0f9b226), pip --dry-run trên venv trống: giải được, exit 0
 - 2026-10-22 20:23 sửa 4 test hỏng do kẹp mốc theo giờ thật (lỗi của mình: hôm trước không chạy cả bộ sau khi sửa); nay kẹp theo cuối gói AUDIO_IN. Test offline đổi sang kiểm download_model không cần GPU (bản cũ OOM vì card có 2 tiến trình giữ Whisper). Soak 30 phút: VRAM 2.180 MiB cố định, 3.189 lượt, STT p50 499 ms, không thấy rò rỉ. Merge main 64e996d, 172 test voice+app pass, commit 673be54
+- 2026-10-22 20:34 bắt đầu T4.10: hoãn câu soạn sẵn khi bị từ chối ngân sách (L-27), điều tra gpt-4o-mini-tts treo 6 s, log WARNING TTS, kiểm giá Gemini 24đ/câu
