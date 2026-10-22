@@ -65,6 +65,7 @@ class TtsConfig:
 class VoiceConfig:
     half_duplex: bool = True   # mặc định GĐ2 khi dùng loa (docs/spike/voice.md mục 4); tai nghe thì đặt False
     log_text: bool = False
+    speculative_stt: bool = False  # phát user.utterance_partial; chờ duyệt R2
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
@@ -77,6 +78,7 @@ class VoiceConfig:
             known = {f.name for f in fields(c)}
             return c(**{k: v for k, v in (sub or {}).items() if k in known})
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
+                  speculative_stt=d.get('speculative_stt', False),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])

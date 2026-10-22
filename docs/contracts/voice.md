@@ -60,9 +60,11 @@ class VoiceSession:
                  send_audio: Callable[[AudioOut], Awaitable[None]],      # PCM TTS gửi xuống trình duyệt
                  send_control: Callable[[dict], Awaitable[None]]): ...   # message JSON gửi xuống trình duyệt (mục 4.2)
 
-    async def feed_mic(self, pcm16: bytes) -> None        # PCM s16le 16 kHz, độ dài bất kỳ
+    async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None
+        # PCM s16le 16 kHz, độ dài bất kỳ; t_ms = t_ms của gói AUDIO_IN (giờ Unix), dùng để quy mốc speech_end_ms
     def set_listening(self, on: bool) -> None             # S3 "tạm dừng nghe": bỏ hẳn audio, không đệm lại
-    def set_stt_prompt(self, prompt: str | None) -> None  # danh sách từ hay dùng của hồ sơ việc
+    def set_stt_prompt(self, prompt: str | None) -> int   # danh sách từ của hồ sơ việc; trả profile_epoch mới
+        # Áp dụng ở ranh giới đoạn nói: đoạn đang nói dở vẫn dùng prompt cũ; prompt mới có hiệu lực từ speech_start kế tiếp.
     def speak(self, turn_id: int) -> SpeechStream         # mở một lượt nói (mục 3.4)
     async def on_client(self, msg: dict) -> None          # nhận ack phát tiếng từ trình duyệt (mục 4.1)
     async def close(self) -> None
@@ -154,8 +156,24 @@ class SpeechResult:
 - `_` trong định danh đọc thành khoảng trắng. Spike cho thấy TTS đọc "node_modules" thành "node underscore modules".
 
 **Luồng chạy:**
-1. Mỗi câu → `TtsEngine.synth()` → các chunk PCM 24 kHz được cắt lại thành gói khoảng 100 ms → `send_audio(AudioOut)`.
-2. Gửi theo đúng thứ tự câu. Có tối đa `max_inflight=2` câu đang tổng hợp cùng lúc.
+1. Mỗi câu có một `tts_request_id` duy nhất (uuid). Lần thử bằng engine dự phòng là một request khác, có id riêng.
+2. **Giữ ngân sách trước khi gọi** (theo CONTRACT của brain): `await budget.reserve(tts_request_id, upper_vnd)`.
+   - `upper_vnd` là mức trần ước tính theo số ký tự: `gpt-4o-mini-tts` tính 0,12 s audio/ký tự × 1,5.
+   - Nếu bị từ chối: bỏ câu đó, phát `voice.error {stage:'tts', code:'budget'}`, không gọi API.
+3. Câu → `TtsEngine.synth()` → các chunk PCM 24 kHz được cắt lại thành gói khoảng 100 ms → `send_audio(AudioOut)`.
+4. Gửi theo đúng thứ tự câu. Có tối đa `max_inflight=2` câu đang tổng hợp cùng lúc.
+5. Đối soát:
+   - Xong câu: `budget.settle(tts_request_id, vnd, 'estimated')`. OpenAI TTS không trả `usage`, nên chi phí là ước tính theo bảng giá.
+   - Gemini có `usageMetadata` thì dùng `'final'`.
+   - Lỗi, timeout hoặc bị hủy **sau khi đã gửi request**: `budget.mark_unknown(tts_request_id)`. Không bao giờ release, vì không biết upstream có tính tiền hay không.
+   - Mỗi lần đối soát phát đúng một `voice.cost`.
+
+```python
+class BudgetGate(Protocol):          # brain cài; voice chỉ gọi
+    async def reserve(self, request_id: str, upper_vnd: float) -> bool: ...
+    def settle(self, request_id: str, vnd: float, status: Literal['estimated', 'final']) -> None: ...
+    def mark_unknown(self, request_id: str) -> None: ...
+```
 
 **Hủy (`cancel`):**
 1. Hủy các task HTTP TTS đang chạy (tiền của câu đang tổng hợp dở vẫn có thể bị tính).
@@ -208,12 +226,14 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 ### 4.3 Voice → orchestrator/brain (`VoiceEvent`)
 | `type` | Trường | Ý nghĩa với brain |
 |---|---|---|
-| `user.speech_start` | `t_mono_ns` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
-| `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại |
+| `user.speech_start` | `utt_id`, `t_mono_ns`, `profile_epoch` | Nếu đang ở trạng thái THINKING hoặc SPEAKING thì đây là nói chen. Voice đã tự hủy phần nói; brain nên hủy luôn request LLM đang stream |
+| `user.utterance_partial` | `utt_id`, `revision`, `text`, `profile_epoch`, `t_mono_ns` | **Chỉ khi `speculative_stt = true`** (mặc định false, chờ duyệt R2). Kết quả STT sớm ở `speech_pause` (450 ms), đã qua cùng bộ lọc và không rỗng. Mỗi lần ngừng tăng `revision` |
+| `user.speech_resume` | `utt_id`, `revision`, `t_mono_ns` | Người dùng nói tiếp sau `speech_pause`. Brain hủy speculation của `revision` đó. Luôn phát, kể cả khi `speculative_stt = false` |
+| `user.utterance` | `utt_id`, `text`, `audio_ms`, `stt_ms`, `trace_id`, `profile_epoch`, `speech_end_ms`, `speech_end_mono_ns`, `turn_final_ms`, `turn_final_mono_ns`, `from_partial_revision` | Câu người dùng đã chốt. **Chỉ phát khi có `speech_end`** và kết quả không bị loại. Mốc theo L-01: `speech_end_*` = khung có giọng cuối cùng (= lúc VAD chốt − `end_silence_ms`); `turn_final_*` = lúc VAD chốt lượt. `*_ms` là giờ Unix lấy theo `t_ms` của gói AUDIO_IN, `*_mono_ns` là đồng hồ monotonic của server. `from_partial_revision` khác null khi text final trùng partial đó (sau chuẩn hoá), tức là brain được promote speculation |
 | `user.utterance_rejected` | `utt_id`, `reason` | Chỉ để ghi log, brain không cần làm gì |
 | `assistant.speech_progress` | `turn_id`, `sentence`, `text` | Một câu đã phát xong |
 | `assistant.speech_done` | `SpeechResult` | Đọc hết lượt, hoặc bị cắt (`completed=false`). Khi bị cắt, brain lưu vào lịch sử chỉ phần `spoken_text` cộng chú thích "(bị ngắt)" |
-| `voice.cost` | `engine`, `model`, `vnd`, `chars`, `audio_ms` | Gửi sau mỗi câu, cộng vào đồng hồ chi phí của brain |
+| `voice.cost` | `turn_id`, `tts_request_id`, `seg`, `attempt`, `engine`, `model`, `vnd`, `cost_status` (`estimated` \| `final` \| `unknown`), `chars`, `audio_ms` | Đúng một event cho mỗi `tts_request_id`, khớp với lần `settle`/`mark_unknown`. Brain khử trùng theo `tts_request_id` |
 | `voice.error` | `stage` (`stt`/`tts`/`vad`), `message` (không chứa key) | Hiện cảnh báo |
 
 ## 5. Trạng thái và nói chen
@@ -270,6 +290,7 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
 [voice]
 half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe: false
 log_text = false
+speculative_stt = false       # bật thì phát user.utterance_partial; chờ chủ dự án duyệt (gửi transcript ra ngoài sớm hơn)
 
 [voice.vad]
 threshold = 0.5
