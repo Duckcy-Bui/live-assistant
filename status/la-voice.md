@@ -73,3 +73,4 @@
 - 2026-10-22 22:07 bắt đầu T4.28 (L-32): mốc Piper câu đầu 1,8 s
 - 2026-10-22 22:07 T4.28 xong (3f8943c): hedge_first_s=[1.8]; 163 test offline
 - 2026-10-22 22:10 bắt đầu T4.31: audio câu hỏi G2 bằng gpt-4o-mini-tts coral (≤34 request, ≤200đ)
+- 2026-10-22 22:19 T4.31 xong (b395861): 33 file, 35 request, 104,28đ thật; Whisper nghe lại WER 8,1% (đệm + prompt hồ sơ), 0 bị loại
