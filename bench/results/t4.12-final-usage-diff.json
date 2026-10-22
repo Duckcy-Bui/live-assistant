@@ -1,0 +1,27 @@
+{
+ "from": "2026-10-22T21:35:15+07:00",
+ "to": "2026-10-22T21:49:05+07:00",
+ "shop_delta_vnd": 604.383,
+ "ledger_delta_vnd": 695.6112,
+ "diff_vnd": 91.2282,
+ "diff_pct": 15.09,
+ "within_10pct": false,
+ "ledger_unknown_delta_vnd": 172.7988,
+ "ledger_known_delta_vnd": 522.8124,
+ "shop_minus_known_vnd": 81.5706,
+ "unknown_billed_ratio": 0.472,
+ "ledger_delta_by_status": {
+  "estimated": {
+   "count": 97,
+   "vnd": 522.8124
+  },
+  "final": {
+   "count": 8,
+   "vnd": 0.0
+  },
+  "unknown": {
+   "count": 12,
+   "vnd": 172.7988
+  }
+ }
+}

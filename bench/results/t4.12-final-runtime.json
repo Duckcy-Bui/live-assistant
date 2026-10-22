@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-10-22T21:35:43+07:00",
+  "server_revision_declared": "5b4fff4",
+  "main_head_at_start": "805b41b632d1228ef2e5e01566a389a44075a297",
+  "startup_log_offset": 20180,
+  "permission": "la-lead21:32: only QA, final32 T4.12, max2000VND; all other agents HOLD",
+  "tts_chain": [
+    "openai",
+    "piper"
+  ],
+  "status": "stopped_and_HOLD",
+  "ready_at": "2026-10-22T21:37:22+07:00",
+  "server_pid": 597653,
+  "server_exec_session": 70506,
+  "gpu_compute_processes_at_start": 1,
+  "gpu_memory_mib_at_start": 2180,
+  "listener": "127.0.0.1:8770",
+  "runtime_equal_to_declared": true,
+  "gpu_samples": [
+    {
+      "at": "2026-10-22T21:43:34+07:00",
+      "compute_processes": 1,
+      "pid": 597653,
+      "memory_mib": 2180
+    }
+  ],
+  "stopped_at": "2026-10-22T21:49:00+07:00",
+  "stop_method": "Ctrl+C own PTY70506, launcher exit0",
+  "listener_after_stop": "empty",
+  "gpu_compute_processes_after_stop": 0,
+  "benchmark_exec_session": 36655,
+  "benchmark_exit_code": 0,
+  "api_permission_consumed": true
+}
