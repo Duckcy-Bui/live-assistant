@@ -42,6 +42,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T3.1 | Danh sách lệnh nói (`docs/spec/voice-commands.md`) | la-po | done (985add6) |
 | T5.1 | Lệnh nói VC-01..VC-12 theo `docs/spec/voice-commands.md` (chuyển hồ sơ, tạm dừng/tiếp tục nghe và nhìn, nói lại, hủy câu trả lời, dừng phiên) gọi `ctx.set_controls`/`stop_session`/đổi hồ sơ với `by: "voice"`. Đặt sau cờ `[brain.policy] voice_commands = false` cho tới khi nghiệm thu G2 xong. VC-13/VC-14 (nhớ, tóm tắt) để việc sau | la-brain | doing |
 | T5.2 | Phần trang/app cho nói chen (GĐ3, `docs/spike/full-duplex-plan.md`): (1) tuỳ chọn "Tôi đang dùng tai nghe", mặc định tắt; message mới trong `websocket.md`; AppSession gọi `voice.set_half_duplex`; (2) `tts_stop` → trang dừng phát ≤50 ms và gửi `tts_state stopped`, đo trong smoke Firefox; (3) trang sẵn sàng cho bài đo M1–M4 của la-voice. Giữ mặc định L-09 (loa = half-duplex) tới khi xong G2 | la-frontend | doing |
+| T5.3 | Spec "tự quan sát" GĐ3 (PLAN.md GĐ3): khi nào xin khung `observe`, ngưỡng đổi màn hình, thời gian nghỉ giữa hai lần tự lên tiếng, việc đáng lên tiếng (lỗi mới hiện, người dùng kẹt) và việc không đáng; prompt cho model nhẹ trả lời có/không cộng 1 câu; trần lần/giờ và tiền/giờ trong ≤7.000đ/giờ (C1); quyền riêng tư (chỉ khi nhìn bật, S3); tiêu chí nghiệm thu và ca test. Viết thành `docs/spec/observe-mode.md`, không code | la-po | doing |
 
 ## GĐ2: MVP (bắt đầu chuẩn bị 22/10; một số API có thể đổi sau khi chủ dự án duyệt GĐ1)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
