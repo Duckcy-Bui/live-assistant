@@ -117,3 +117,4 @@
 - 2026-10-23 04:21 bắt đầu T4.76: sửa ghi chú --diff của shop_usage theo L-43
 - 2026-10-23 04:22 T4.76 xong (f7f0708): ghi chú --diff shop_usage theo L-43; đã báo la-lead
 - 2026-10-23 05:35 bắt đầu review chéo T4.84/L-46 (la-brain d5ae816), chỉ đọc + test lẻ offline
+- 2026-10-23 05:37 review chéo T4.84/L-46 (d5ae816): ĐẠT, 2 góp ý không chặn; đã gửi la-brain + la-lead

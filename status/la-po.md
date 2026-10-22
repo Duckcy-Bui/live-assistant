@@ -135,3 +135,7 @@
 - 2026-10-23 05:20:39 +0700 — BẮT ĐẦU T4.81 phần2: điền D vào readiness/go-no-go, ghi phạm vi ảnh lỗi font T4.82 và kết quả phóng ảnh T4.78, giữ HOÃN G2-04; chỉ hai docs, không API/GPU/server.
 
 - 2026-10-23 05:22:53 +0700 — XONG T4.81 phần 2: 868199b9fcc51a4868c541e3d1e99667c7d68b35, chỉ readiness/go-no-go. D18/20 hẹp, bỏ G01 thì17/19 như C; giới hạn7/10, L06 hết bịa, L05/L07 critical. Ghi đủ ảnh lỗi font T4.82 và thử phóng T4.78 chưa sửa lượt/chưa bật1456. Giữ HOÃN G2-04, chờ chủ dự án chọn hướng trong options. Kiểm38link/anchor/số/scope/diff đạt, profiles nguyên,0đ,không API/GPU/server/key.
+
+- 2026-10-23 05:37:25 +0700 — BẮT ĐẦU T4.83 chấm E: nguồn4dcff01,22hướngdẫn; N03 mất câu loại(b), G01/G05 lần đầu ảnh đúng. So C/D theo hai cột và ghi lỗi ngoài điểm hẹp; chỉ docs/offline, không API/GPU/server.
+
+- 2026-10-23 05:41:29 +0700 — XONG T4.83 chấm E: 868b59efd8626f4cc9ff254fef9c98c0eb681dd5, chỉ docs/spec/t4.83-e-review.md. E17/20 hẹp,35/40 ý giao; N03 mất câu(b), C03/D02 thiếu ý.19cặp thường có trả lời D/E cùng17/19,35/38. G01/G05 đúng số nhưng sai nhãn/trạng thái thêm trên ảnh mới; G2-04 HOÃN. Kiểm14SHAartifact/28SHAfixture/22cặpSTT-audio/trace/52ACK/điểm/link/scope đạt,0đ,không API/GPU/server/key.

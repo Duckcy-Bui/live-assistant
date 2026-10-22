@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 05:22:53 +0700.
+Cập nhật: 2026-10-23 05:41:29 +0700.
+
+## T4.83 chấm E xong (2026-10-23 05:41:29 +0700)
+
+- Commit **868b59efd8626f4cc9ff254fef9c98c0eb681dd5**, chỉ **docs/spec/t4.83-e-review.md**. Nguồn **4dcff01**, server **7dd3340** v6 + ảnh T4.82 mới. Chỉ cherry-pick commit docs này, không merge toàn la-po.
+- E **17/20 hẹp, 35/40 ý được giao**: C03 thiếu3pass, D02 đổi thành30hộp đáp/2hộp lỗi, N03 mất toàn câu loại(b). 19cặp thường có trả lời cả ba: C16/19,34/38; D/E17/19,35/38. Think2/2 riêng,3/3ý; prelude không chấm. D05 giữ tiền lệ dữ liệu thử, có ghi độ nhạy nếu QA yêu cầu rõ ý giả thì16/20,34/40.
+- N03 STT đúng nghĩa, primary header_timeout8021ms, hedge budget_denied chưa gửi trước promote170ms; không HTTPcode/usage/chữ/audio. L46/T4.84 có bản sửa theo lead, **E chưa chạy bản sửa**. Không suy model đã chọn sai ưu tiên từ câu rỗng, không đổi null/0đoạn thành đạt.
+- G01/G05 lần đầu ảnh đúng:120.000 nhưng vẫn “Số tay”; G05 đủ120.000→135.000/tăng15.000, nhưng “Búp/trạng thái chuyển sang dự kiến” sai vì cả A/B đều Dự kiến. Điểm hẹp đủ số không chứng minh toàn câu đúng. C/D ảnh cũ chỉ chẩn đoán, không gộp nguồn; thực tế7PNG guidance đổi (code01..05/general01/05), không chỉ2ảnh. D/E profiles v6 giữ nguyên,22audio/STT giống C/D.
+- Kiểm14artifactSHA,28fixtureSHA,bytecommit,22phiên/47+5ACK/traceN03/pinPNG/điểm/link/diff/show; worktree sạch, profiles nguyên. Chỉ docs, không API/GPU/server/8770/model/thiết bị/key,0đ. E chưa có bộ10giới hạn mới thay D7/10; giọng thật/portal/con trỏ/loa vẫn chưa nghiệm thu.
+- Tiếp: báo lead review/gộp; chưa tự cập nhật readiness/go-no-go bằng E ngoài phạm vi bài chấm. Không chạy lại hoặc dùng GO E cũ. Lệnh kiểm: git show --check 868b59e; đọc JSON/trace/manifestSHA của E bằng Python stdlib.
 
 ## T4.81 phần 2 xong (2026-10-23 05:22:53 +0700)
 
