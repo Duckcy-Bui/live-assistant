@@ -244,3 +244,24 @@ def test_guard_emits_text_sent_notice_through_real_speech_stream_offline():
         assert monitor.tts['engines'] == {'vieneu_local': 1}
         assert any(e.get('text_sent') is True for e in events if e['type'] == 'voice.cost' and e['engine'] == 'openai')
     asyncio.run(run())
+
+
+def test_soak_worker_wrapper_preserves_parent_pid_and_all_worker_arguments():
+    """T4.43: wrapper exec phải giữ parent-pid để worker tự thoát cùng server."""
+    import importlib.util
+    import bench.soak_server as server
+    spec = importlib.util.spec_from_file_location('qa_soak_worker', ROOT / 'bench/soak_worker.py')
+    module = importlib.util.module_from_spec(spec)
+    with patch.dict(sys.modules, {'soak_server': server}):
+        spec.loader.exec_module(module)
+    worker = ROOT / 'server/voice/vieneu_worker.py'
+    expected = [str(worker), '--socket', str(ROOT / 'bench/results/fixture/v.sock'),
+                '--parent-pid', '12345', '--voice', 'Ngọc Huyền', '--fake']
+    observed = []
+    def capture(path, *, run_name):
+        observed.append((path, run_name, list(sys.argv)))
+    with patch.object(sys, 'argv', [str(ROOT / 'bench/soak_worker.py'), *expected]), \
+         patch('sys.addaudithook') as audit, patch('runpy.run_path', side_effect=capture):
+        module.main()
+    assert observed == [(str(worker), '__main__', expected)]
+    audit.assert_called_once_with(loopback_only)
