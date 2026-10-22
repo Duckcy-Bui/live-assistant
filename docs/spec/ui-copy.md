@@ -261,6 +261,10 @@ Dùng `cost.credit_to_vnd` thực tế: hiện **1 credit = 3.250đ**, credit = 
 | Chưa có số theo giờ | **Mức dùng mỗi giờ: chưa đủ số liệu** |
 | Tải bảng trong máy | Nút **Tải CSV**. Gợi ý: “Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.” |
 | Tải thành công / lỗi | **Đã tải bảng chi phí.** / **Chưa tải được bảng chi phí. Thử lại.** Chỉ báo tải thành công khi đã tạo lượt tải. |
+| Chú thích dưới bảng tiền (T4.48) | Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn. |
+| Dòng chú thích cuối CSV (T4.48) | `# Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn. Số trong file này là số gốc, chưa làm tròn.` |
+
+Hai câu làm tròn được duyệt nguyên văn theo frontend `a52be6f`. “Số gốc” là số ứng dụng đang có trước khi làm tròn để hiển thị, không có nghĩa đã khớp hóa đơn shop; giữ nhãn ước tính/chưa xác định. Dòng bắt đầu `#` ở cuối CSV là chú thích, không phải một lượt tính tiền. Mỗi dòng giữ hệ số quy đổi đã dùng cho chính dòng đó, không áp hệ số mới vào dòng cũ.
 
 Dòng cộng dồn lấy đúng tổng phiên/ngày của máy chủ; không cộng các bản cập nhật của cùng lượt. Bảng giữ số liệu thiếu/ước tính rõ ràng. CSV có cùng nhãn, số gốc, hệ số quy đổi và trạng thái để so lại; không xuất key/token xác thực, câu hỏi, câu trả lời hay ảnh. Các cột token vào/ra chỉ là số lượng tính tiền, khác token xác thực. Phiên mới sau nối lại phải có nhãn **Phiên mới**; không biến số phiên cũ thành tiền phiên mới hoặc đặt tiền ngày về 0.
 
