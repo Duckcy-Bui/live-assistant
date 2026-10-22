@@ -309,7 +309,7 @@ def test_example_toml_matches_defaults():
     assert cfg.tts.instructions.startswith('Nói tiếng Việt') and cfg.tts.fallback.instructions == ''
     e = make_engine(cfg.tts)
     assert isinstance(e, FallbackTts) and e.fallback.name == 'piper'
-    assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([2.5], [4.0])
+    assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([1.8], [4.0])   # L-32
 
 
 def test_key_path_from_config(tmp_path):
@@ -334,10 +334,10 @@ from server.voice.config import REPO_ROOT, VoiceConfigError, check_tts_chain, lo
 def test_project_config_has_no_gemini_and_new_marks():
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
     assert [c.engine for c in tts_chain(cfg.tts)] == ['openai', 'piper']
-    assert list(cfg.tts.hedge_first_s) == [2.5] and list(cfg.tts.hedge_rest_s) == [4.0]
+    assert list(cfg.tts.hedge_first_s) == [1.8] and list(cfg.tts.hedge_rest_s) == [4.0]   # L-32
     check_tts_chain(cfg)                                    # không ném lỗi
     d = VoiceConfig()
-    assert [c.engine for c in tts_chain(d.tts)] == ['openai', 'piper'] and d.tts.hedge_first_s == (2.5,)
+    assert [c.engine for c in tts_chain(d.tts)] == ['openai', 'piper'] and d.tts.hedge_first_s == (1.8,)
 
 
 def test_gemini_in_chain_refused_at_startup():
