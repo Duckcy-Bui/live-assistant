@@ -86,7 +86,8 @@ try {
     (await chu('bt-tong-phien')).startsWith('Phiên này: 0,0000 credit · 0đ') && (await chu('bt-gio')) === 'Mức dùng mỗi giờ: chưa đủ số liệu');
   const csvTien = await chay('window.__laCsvTien()');
   ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
-    csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+    csvTien.startsWith('session_id,turn,model_thuc_te,') && csvTien.split('\n').some((l) => /^s_[0-9a-f]+,1,fake,/.test(l))
+    && csvTien.trim().split('\n').pop().startsWith('# Mỗi ô trên trang làm tròn riêng') && !csvTien.includes('câu thử'));
   // ui-copy 13: lượt có request TTS shop → báo đã gửi chữ, đánh dấu dòng tiền (FakeBrain: câu có "giọng shop")
   const xongShop = (await soDo()).dem.xong;
   await chay("document.getElementById('o-chu').value='thử đọc bằng giọng shop'; document.getElementById('form-chu').requestSubmit(); true");

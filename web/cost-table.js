@@ -47,19 +47,25 @@ export function chuToken(last) {
 }
 
 // CSV: cùng nhãn, số gốc, hệ số quy đổi và trạng thái; không có câu hỏi/trả lời/ảnh/token xác thực.
-const COT = ['luot', 'model_thuc_te', 'token_vao', 'token_ra', 'llm_vnd', 'tts_vnd', 'tts_theo_giong', 'trong_do_da_huy_vnd',
+// T4.48: định danh dòng (session_id, turn) để gộp nhiều phiên không trùng lượt; credit_to_vnd là hệ số đã dùng cho
+// chính dòng đó (lúc nhận tin cost của lượt), không áp hệ số mới cho dòng cũ.
+const COT = ['session_id', 'turn', 'model_thuc_te', 'token_vao', 'token_ra', 'llm_vnd', 'tts_vnd', 'tts_theo_giong', 'trong_do_da_huy_vnd',
   'tong_vnd', 'tong_credit', 'credit_to_vnd', 'uoc_tinh', 'con_khoan_chua_xac_dinh', 'xong', 'trang_thai', 'da_gui_chu_giong_shop'];
 const oCsv = (v) => {
   const x = v === null || v === undefined ? '' : String(v);
   return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
 };
+export const CHU_THICH_LAM_TRON = 'Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn.';
+// Dòng chú thích cuối file (bắt đầu bằng #) nói số trong file là số gốc.
+const CHU_THICH_CSV = `# ${CHU_THICH_LAM_TRON} Số trong file này là số gốc, chưa làm tròn.`;
+
 export function taoCsv(dongs, heSo) {
-  const hang = dongs.map(({ turn, last }) => [turn, chuModel(last), last?.input_tokens ?? '', last?.output_tokens ?? '',
+  const hang = dongs.map(({ turn, last, session, heSo: heSoDong }) => [session ?? '', turn, chuModel(last), last?.input_tokens ?? '', last?.output_tokens ?? '',
     last?.llm_vnd ?? '', last?.tts_vnd ?? '',
     Object.entries(last?.tts_by_engine ?? {}).map(([k, v]) => `${k}:${v?.vnd ?? ''}`).join(';'),
-    last?.discarded_vnd ?? '', last?.total_vnd ?? '', creditCuaDong(last, heSo) ?? '', heSo ?? '',
+    last?.discarded_vnd ?? '', last?.total_vnd ?? '', creditCuaDong(last, heSoDong ?? heSo) ?? '', heSoDong ?? heSo ?? '',
     last?.estimated ?? '', last?.unknown ?? '', last?.completed ?? '', nhanTrangThai(last), last?.tts_text_sent ?? '']);
-  return [COT, ...hang].map((r) => r.map(oCsv).join(',')).join('\n') + '\n';
+  return [COT, ...hang].map((r) => r.map(oCsv).join(',')).join('\n') + '\n' + CHU_THICH_CSV + '\n';
 }
 
 export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
@@ -95,7 +101,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
       if (d.session) tr.dataset.session = d.session;
       if (l?.tts_text_sent) tr.dataset.ttsTextSent = '1';
       tr.dataset.trangThai = l ? (l.completed === false ? 'dang_cap_nhat' : l.unknown ? 'chua_xac_dinh' : l.estimated ? 'uoc_tinh' : 'co_usage') : 'cho_tien';
-      const cr = creditCuaDong(l, heSo);
+      const cr = creditCuaDong(l, d.heSo ?? heSo);   // hệ số của chính dòng này
       [String(d.turn), chuModel(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
         l ? (cr === null ? 'Chưa quy đổi được credit' : credit(cr)) : '–', dong(l?.total_vnd), nhanTrangThai(l)].forEach((chu, i) => {
         const td = tr.insertCell();
@@ -118,8 +124,8 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
     if (!last || typeof last.turn !== 'number') return;
     const d = tim(last.turn);
     if (baoMoi && last.tts_text_sent && !d?.last?.tts_text_sent) khiGuiChuShop(last.turn);   // rows khi nối lại: không báo lại
-    if (d) d.last = last;
-    else dongs.unshift({ turn: last.turn, last, phien, session: sessionId });
+    if (d) Object.assign(d, { last, heSo });
+    else dongs.unshift({ turn: last.turn, last, phien, session: sessionId, heSo });
     dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
     dem.capNhat++;
   }
@@ -138,7 +144,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
     // assistant_done: có lượt mà chưa có tiền thì thêm dòng "Đang cập nhật" (không điền 0, không dùng lượt trước).
     xongLuot(turn) {
       if (typeof turn !== 'number' || tim(turn)) return;
-      dongs.unshift({ turn, last: null, phien, session: sessionId });
+      dongs.unshift({ turn, last: null, phien, session: sessionId, heSo });
       dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
       ve();
     },
@@ -158,7 +164,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
     soDo: () => ({ soDong: dongs.length, heSo, ...dem, dongs: dongs.map((d) => ({ turn: d.turn, phien: d.phien, trangThai: nhanTrangThai(d.last), tong: d.last?.total_vnd ?? null })) }),
     // Ảnh chụp tiền cho QA (T5.20): số gốc của máy chủ, không tự cộng; không có nội dung hỏi/đáp.
     anhChup: () => ({ session_id: sessionId, phien, credit_to_vnd: heSo, tong: tongCuoi,
-      dongs: dongs.map((d) => ({ session_id: d.session ?? null, phien: d.phien, turn: d.turn, trang_thai: nhanTrangThai(d.last),
+      dongs: dongs.map((d) => ({ session_id: d.session ?? null, phien: d.phien, turn: d.turn, credit_to_vnd: d.heSo ?? null, trang_thai: nhanTrangThai(d.last),
         last: d.last ? { ...d.last } : null })) }),
     csv: () => taoCsv(dongs, heSo),
   };

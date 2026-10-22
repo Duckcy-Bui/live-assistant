@@ -29,13 +29,26 @@ test('chữ cột: TTS theo engine (Piper 0đ), model không trùng, token chưa
 });
 
 test('CSV: số gốc, hệ số, trạng thái; trích dẫn đúng; không có chữ hội thoại', () => {
-  const csv = taoCsv([{ turn: 3, last: L }, { turn: 2, last: null }], 3250);
+  const csv = taoCsv([{ turn: 3, last: L, session: 's_ab' }, { turn: 2, last: null, session: 's_ab' }], 3250);
   const dong = csv.trim().split('\n');
-  assert.equal(dong.length, 3);
-  assert.ok(dong[0].startsWith('luot,model_thuc_te,token_vao'));
-  assert.ok(dong[1].startsWith('3,claude-haiku-4-5,2150,,38.2,4.1,openai:4.1;piper:0,3,42.3,'));
+  assert.equal(dong.length, 4);
+  assert.ok(dong[0].startsWith('session_id,turn,model_thuc_te,token_vao'));
+  assert.ok(dong[1].startsWith('s_ab,3,claude-haiku-4-5,2150,,38.2,4.1,openai:4.1;piper:0,3,42.3,'));
   assert.ok(dong[1].endsWith(',3250,true,false,true,Ước tính,'));     // cột cuối: da_gui_chu_giong_shop (trống)
   assert.ok(dong[2].endsWith('Đang cập nhật,'));
+  // T4.48: dòng chú thích cuối file
+  assert.equal(dong[3], '# Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn. Số trong file này là số gốc, chưa làm tròn.');
+});
+
+test('T4.48: CSV giữ hệ số quy đổi của từng dòng; gộp hai phiên không trùng định danh', () => {
+  const csv = taoCsv([{ turn: 1, last: { ...L, turn: 1 }, session: 's_moi', heSo: 4000 },
+    { turn: 1, last: { ...L, turn: 1 }, session: 's_cu', heSo: 3250 }], 9999).trim().split('\n');
+  const cot = csv[0].split(',');
+  const o = (r, ten) => csv[r].split(',')[cot.indexOf(ten)];
+  assert.deepEqual([o(1, 'session_id'), o(1, 'turn'), o(1, 'credit_to_vnd')], ['s_moi', '1', '4000']);
+  assert.deepEqual([o(2, 'session_id'), o(2, 'turn'), o(2, 'credit_to_vnd')], ['s_cu', '1', '3250']);
+  assert.equal(Number(o(2, 'tong_credit')), 42.3 / 3250);       // không áp hệ số mới cho dòng cũ
+  assert.equal(Number(o(1, 'tong_credit')), 42.3 / 4000);
 });
 
 test('lượt đã mở request TTS shop: ô TTS và CSV có dấu "đã gửi chữ"', () => {
