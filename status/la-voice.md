@@ -103,3 +103,5 @@
 - 2026-10-23 01:45 bắt đầu T4.47: đổi key_path mặc định của voice sang ~/.config/shopaikey/live-assistant.key (offline, không đọc key)
 - 2026-10-23 01:53 T4.47 voice xong (91bafd4): key_path mặc định dùng SHOP_KEY_PATH của brain; shop_usage/tts_probe đọc qua config. Voice+app 310, brain 202 pass. Đã báo la-lead
 - 2026-10-23 01:58 nhận L-43: API mở bằng key riêng nhưng chỉ khi la-lead cấp GO, mỗi lúc một lần chạy. Lúc này la-qa giữ slot đo A: không gọi API, không GPU/8770. Không dùng key cũ. Đang chờ việc
+- 2026-10-23 02:30 bắt đầu T4.59: rà textnorm với câu trả lời thật lần A (offline, không GPU/API/TTS; chưa chạy cả bộ test tới khi B xong)
+- 2026-10-23 02:35 T4.59: la-lead báo B xong 02:34 (được chạy cả bộ test, vẫn không API/GPU); thêm file B sau khi xong phần A

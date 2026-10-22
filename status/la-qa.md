@@ -133,3 +133,7 @@
 - 2026-10-23T02:14:53+07:00 T4.29A bàn giao283648f:20scored/19thường+1think,2prelude,453.717s;G05B/N04thinkUNRUN. Shop192.6405đ vsledger208.8393đ,+8.41%,withintrue,unknown19.6991đ. PrimaryG05Aheader_timeout8.018s/noHTTPcode;hedgeHTTP200drainEOF,total_turn_timeout12s. GPU0/8770trống. RunnerB adcdfd5/491PASSoffline:UNRUNcontinue+JPEG90,đangchờGO mới.
 
 2026-10-23T02:24:27+07:00 — BẮTĐẦU T4.29B, GO mới lead02:23/L43. Serverứngviênefa4b2b/câysạch,runneradcdfd5ởmain,JPEG90/coral/fresh22ca+2prelude,cap1000. GPU/8770đãtrống;ledger/traceởmain,logserverởcandidate. Chụpusagebeforetrướcbậtserver,sautừngca/prelude,sauCtrl+C. Khôngsoak60p/khôngrequestngoàiphạmvi;cuối kiểmGPU0/cổng/PIDworker.
+
+2026-10-23T02:34:03+07:00 — ĐoBđãkếtthúc22ca/2prelude,UNRUN0,519.1s;1lỗiN01khôngaudio/1lượtN02>6s,2thinkHaikuđãchạy. Ctrl+CPTY72619exit0,bench13694exit0. GPU='',port8770connect_ex=111,PIDserver1198482/worker1198655khôngcòn. Usageafterđãchụp1GET(26GETusagecảlượt),đangchốttrace/report/hash;khôngAPItiếpchoB.
+
+- 2026-10-23T02:38:15+07:00 T4.50Bđãbàngiao4f3a75d/mainf41306b:22ca/UNRUN0,1N01noaudio+1N02>6s,Enter4461.5/5135ms,shop216.164ledger232.6846(+7.64%withintrue),GPU0/8770trống/PIDdọn02:34:03. NhậnT4.55/T4.56,chỉoffline/mock/OFFLINE_GUARD,khôngAPI/GPU;livechờT4.51L44vàGOMỚI.
