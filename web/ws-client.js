@@ -112,7 +112,7 @@ export class KetNoi {
         return;
       }
       const cho = thoiGianChoS(this.lanThu++);
-      this.onTrangThai({ ketNoi: 'mat', ma: e.code, choS: cho });
+      this.onTrangThai({ ketNoi: 'mat', ma: e.code, choS: cho, lan: this.lanThu });
       this.hen = setTimeout(() => this.mo(), cho * 1000);
     };
   }

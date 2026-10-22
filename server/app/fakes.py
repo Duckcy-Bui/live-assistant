@@ -652,8 +652,10 @@ class FakeBrain:
 
     async def _reply(self, turn: int, user_text: str) -> None:
         frame = self.ctx.latest_frame()
-        if "nghĩ kỹ" in user_text.lower():   # L-11: lượt Sonnet; bản giả chỉ báo trạng thái
+        if "nghĩ kỹ" in user_text.lower():   # L-11 lượt nặng; L-36/T4.33: model nặng tạm là Haiku
             await self.ctx.send({"type": "turn_info", "turn": turn, "think_hard": True})
+            await self.ctx.send({"type": "notice", "level": "info", "code": "thinking_deep",
+                                 "message": "Đang dùng model nhanh cho câu hỏi này."})
         answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
         speech = None
         first_token_ms = None

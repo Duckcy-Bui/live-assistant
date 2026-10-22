@@ -54,9 +54,12 @@ export function taoCsv(dongs, heSo) {
 }
 
 export function taoBangTien({ $ }) {
-  const dongs = [];            // [{turn, last|null, phien}] mới nhất ở đầu
+  const dongs = [];            // [{turn, last|null, phien, session}] mới nhất ở đầu
   let heSo = null;
   let phien = 0;
+  let sessionId = null;        // session_id của máy chủ (welcome); selector ổn định cho QA
+  let tongCuoi = null;         // tin cost gần nhất: tổng phiên/ngày/giờ đúng số máy chủ
+  const COT_HIEN = ['luot', 'model', 'token', 'llm', 'tts', 'da_huy', 'credit', 'tong', 'trang_thai'];
   const dem = { capNhat: 0 };
 
   function tim(turn) { return dongs.find((d) => d.turn === turn && d.phien === phien); }
@@ -77,12 +80,18 @@ export function taoBangTien({ $ }) {
       phienTruoc = d.phien;
       const l = d.last;
       const tr = tb.insertRow();
+      // Selector ổn định: tr[data-session][data-turn], td[data-cot] (T5.20).
       tr.dataset.turn = d.turn;
+      tr.dataset.phien = d.phien;
+      if (d.session) tr.dataset.session = d.session;
+      tr.dataset.trangThai = l ? (l.completed === false ? 'dang_cap_nhat' : l.unknown ? 'chua_xac_dinh' : l.estimated ? 'uoc_tinh' : 'co_usage') : 'cho_tien';
       const cr = creditCuaDong(l, heSo);
-      for (const chu of [String(d.turn), chuModel(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
-        l ? (cr === null ? 'Chưa quy đổi được credit' : credit(cr)) : '–', dong(l?.total_vnd), nhanTrangThai(l)]) {
-        tr.insertCell().textContent = chu;
-      }
+      [String(d.turn), chuModel(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
+        l ? (cr === null ? 'Chưa quy đổi được credit' : credit(cr)) : '–', dong(l?.total_vnd), nhanTrangThai(l)].forEach((chu, i) => {
+        const td = tr.insertCell();
+        td.dataset.cot = COT_HIEN[i];
+        td.textContent = chu;
+      });
     }
   }
 
@@ -99,7 +108,7 @@ export function taoBangTien({ $ }) {
     if (!last || typeof last.turn !== 'number') return;
     const d = tim(last.turn);
     if (d) d.last = last;
-    else dongs.unshift({ turn: last.turn, last, phien });
+    else dongs.unshift({ turn: last.turn, last, phien, session: sessionId });
     dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
     dem.capNhat++;
   }
@@ -110,17 +119,20 @@ export function taoBangTien({ $ }) {
       if (so(c.credit_to_vnd)) heSo = c.credit_to_vnd;
       if (Array.isArray(c.rows)) for (const r of c.rows) upsert(r);
       if (c.last) upsert(c.last);
+      tongCuoi = { session: c.session ?? null, today: c.today ?? null, day_cap: c.day_cap ?? null,
+        hour_rate: c.hour_rate ?? null, credit_to_vnd: heSo };
       veTong(c);
       ve();
     },
     // assistant_done: có lượt mà chưa có tiền thì thêm dòng "Đang cập nhật" (không điền 0, không dùng lượt trước).
     xongLuot(turn) {
       if (typeof turn !== 'number' || tim(turn)) return;
-      dongs.unshift({ turn, last: null, phien });
+      dongs.unshift({ turn, last: null, phien, session: sessionId });
       dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
       ve();
     },
     phienMoi() { phien++; ve(); },
+    datSession(id) { sessionId = typeof id === 'string' ? id : null; },
     taiCsv() {
       try {
         const url = URL.createObjectURL(new Blob([taoCsv(dongs, heSo)], { type: 'text/csv;charset=utf-8' }));
@@ -133,6 +145,10 @@ export function taoBangTien({ $ }) {
       }
     },
     soDo: () => ({ soDong: dongs.length, heSo, ...dem, dongs: dongs.map((d) => ({ turn: d.turn, phien: d.phien, trangThai: nhanTrangThai(d.last), tong: d.last?.total_vnd ?? null })) }),
+    // Ảnh chụp tiền cho QA (T5.20): số gốc của máy chủ, không tự cộng; không có nội dung hỏi/đáp.
+    anhChup: () => ({ session_id: sessionId, phien, credit_to_vnd: heSo, tong: tongCuoi,
+      dongs: dongs.map((d) => ({ session_id: d.session ?? null, phien: d.phien, turn: d.turn, trang_thai: nhanTrangThai(d.last),
+        last: d.last ? { ...d.last } : null })) }),
     csv: () => taoCsv(dongs, heSo),
   };
 }
