@@ -88,6 +88,14 @@ try {
   s = await soDo();
   ghi(`micro gửi ${s.dem.audioGui} gói ≈ 50/s trong ${giayChay.toFixed(0)} s`, Math.abs(s.dem.audioGui / giayChay - 50) < 5);
 
+  // 2b) assistant_done có failed_segs (TTS hỏng): giữ chữ đã stream, hiện câu ui-copy
+  const xongTruoc = (await soDo()).dem.xong;
+  await chay("document.getElementById('o-chu').value='thử lỗi giọng'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('failed_segs: có assistant_done', await choDen(`window.__laSoDo().dem.xong > ${xongTruoc}`, 15));
+  const htLoi = JSON.parse(await chay('JSON.stringify(window.__laHoiThoai())'));
+  ghi(`failed_segs: giữ chữ trả lời để đọc ("${htLoi.at(-1)?.slice(0, 40)}…") và báo "${await chu('thong-bao')}"`,
+    htLoi.at(-1)?.includes('Đây là câu trả lời giả') && (await chu('thong-bao')) === 'Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới.');
+
   // 3) Esc: chỉ huỷ câu trả lời, phiên vẫn chạy
   await chay("window.__laDieuKhien.datTamNghe(true, true); true");
   await ngu(1500);

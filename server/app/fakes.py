@@ -420,12 +420,18 @@ class FakeBrain:
 
     async def _finish(self, turn, user_text, answer, res, frame, first_token_ms, interrupted):
         text = res.spoken_text if (interrupted and res is not None) else ("" if interrupted else answer)
+        if "lỗi giọng" in user_text.lower():
+            text = ""   # giả lập: không câu nào phát được tiếng, người dùng chưa nghe gì
         self.history += [{"turn": turn, "role": "user", "text": user_text},
                          {"turn": turn, "role": "assistant", "text": text, "interrupted": interrupted}]
         await self.ctx.send({
             "type": "assistant_done", "turn": turn, "text": text, "model": "fake",
             "with_frame": frame is not None, "interrupted": interrupted,
-            "timing": self._timing(turn, first_token_ms)})
+            "timing": self._timing(turn, first_token_ms),
+            "sentences_total": getattr(res, "sentences_total", None),
+            "sentences_played": getattr(res, "sentences_played", None),
+            "deferred": None,
+            "failed_segs": [0] if "lỗi giọng" in user_text.lower() else ([] if res is not None else None)})
         await self.ctx.send(self._cost(turn, frame is not None))
 
     def _timing(self, turn: int, llm_first_text_ms: float | None) -> dict:
