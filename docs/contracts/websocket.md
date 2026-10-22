@@ -369,6 +369,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `budget_unknown` | error | Chưa xác nhận được ngân sách còn lại của cả team |
 | `slow` | info | Câu trả lời đang chậm (vd watchdog L-25) |
 | `turn_cancelled` | info | Đã hủy lượt (vd L-25 quá 12 s chưa có tiếng) |
+| `voice_command` | info | T5.1: brain xác nhận một lệnh nói bằng chữ (vd đã đổi hồ sơ); trang hiện `message` của brain. Voice gọi `finish_control(turn)`, không đọc thành tiếng |
 | `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.

@@ -718,3 +718,30 @@ def test_cau_hinh_full_duplex_thi_loa_van_noi_chen(server):
             w = await p.hello(audio_device={"headphones": False})
             assert w["features"]["barge_in"] is True and w["audio_device"]["half_duplex"] is False
     run(t())
+
+
+def test_fake_voice_finish_control():
+    from server.app.fakes import FakeVoice
+    from server.app.session import VoiceHooks
+
+    async def t():
+        sent = []
+
+        async def ghi(m):
+            sent.append(m)
+
+        async def bo(_):
+            pass
+
+        v = FakeVoice(VoiceHooks(emit=bo, send_audio=bo, send_control=ghi, next_turn=lambda: 7))
+        v._turn, v.state = 7, "thinking"
+        assert v.finish_control(6) is False                 # lượt cũ
+        assert v.finish_control(7) is True and v.state == "idle"
+        await asyncio.sleep(0)
+        assert sent[-1]["type"] == "state" and sent[-1]["state"] == "idle" and sent[-1]["turn"] == 7
+        assert v.finish_control(7) is False                 # không còn ở thinking
+        v.state = "thinking"
+        sp = v.speak(7)                                     # đang có stream của lượt này
+        assert v.finish_control(7) is False
+        await sp.cancel("user_stop")
+    asyncio.run(t())

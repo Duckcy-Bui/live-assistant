@@ -264,8 +264,21 @@ class FakeVoice:
         self.budget = budget
 
     def speak(self, turn_id: int, prefetch: bool = False, budget=None) -> FakeSpeech:
+        self._turn = turn_id
         self.current = FakeSpeech(self, turn_id, prefetch)
         return self.current
+
+    def finish_control(self, turn_id: int) -> bool:
+        """Như VoiceSession.finish_control (d65ae19): lượt chỉ trả lời bằng chữ (lệnh nói), không speak, không API.
+        Đưa state thinking về idle. False nếu không phải lượt hiện tại, không ở thinking, hoặc lượt đó đang có stream."""
+        if self._turn != turn_id or self.state != "thinking":
+            return False
+        cur = self.current
+        if cur is not None and cur.turn_id == turn_id and not cur._result.done():
+            return False
+        asyncio.get_running_loop().create_task(self.set_state("idle", turn_id))
+        self.state = "idle"
+        return True
 
     async def on_client(self, msg: dict) -> None:
         t = msg.get("type")
@@ -294,11 +307,13 @@ class FakeVoice:
         self._last_loud_ms = t_ms
         self._utt_id += 1
         self._turn = self.hooks.next_turn()
+        prev_state = self.state
         if self.current is not None:  # nói chen: voice tự dừng phần đang nói (voice.md mục 5)
             await self.current.cancel("barge_in")
         await self.set_state("user_speaking", self._turn)
         await self.hooks.emit({"type": "user.speech_start", "utt_id": self._utt_id, "turn": self._turn,
-                               "speech_start_ms": self._start_ms})
+                               "speech_start_ms": self._start_ms, "prev_state": prev_state,
+                               "was_speaking": prev_state == "speaking"})
 
     async def _speech_end(self, turn_final_ms: float) -> None:
         utt, turn, audio_ms = self._utt_id, self._turn, self._utt_ms - self._quiet_ms
