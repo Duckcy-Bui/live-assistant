@@ -62,3 +62,9 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(report['error_rate'],.5)
         self.assertEqual(report['timeout_rate'],.5)
         self.assertEqual(report['ttft_missing_n'],1)
+
+    def test_web_default_1280_jpeg_is_accepted_for_reservation(self):
+        # SOF0 header: metadata do trang gửi là1280x720; parser không decode ảnh.
+        jpeg = b'\xff\xd8\xff\xc0\x00\x0b\x08\x02\xd0\x05\x00\x01\x01\x11\x00'
+        self.assertEqual(jpeg_dimensions(jpeg),(1280,720))
+        self.assertGreater(float(reserve_request(RATES[MODEL],'fixture','',jpeg,[],160)),0)
