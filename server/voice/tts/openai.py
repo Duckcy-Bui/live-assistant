@@ -29,6 +29,7 @@ class OpenAiTts:
     # T4.22: shop vẫn tính đủ tiền ở 2/3 request bị huỷ trước header (voice.md mục 10). Speaker settle các request
     # bị huỷ/lỗi của engine này theo giá đủ ước tính của câu, thay vì để unknown ở mức trần.
     cancel_billing = 'full'
+    sends_text_out = True    # T5.23: chữ câu trả lời rời máy -> SpeechStream phát voice.notice tts_text_sent
 
     def full_cost_vnd(self, text: str) -> float:
         return self.cost_vnd(text, len(text) * MS_PER_CHAR)

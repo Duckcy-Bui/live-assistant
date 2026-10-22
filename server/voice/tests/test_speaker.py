@@ -557,7 +557,7 @@ def test_cancelled_local_engine_settles_zero():
 def _project_tts():
     from server.voice.config import REPO_ROOT, load_voice_config
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml').tts
-    assert tuple(cfg.hedge_first_s) == (1.0, 2.8) and tuple(cfg.hedge_rest_s) == (1.0, 5.0)
+    assert tuple(cfg.hedge_first_s) == (1.0, 2.8) and tuple(cfg.hedge_rest_s) == (-0.5, 1.5)
     return cfg
 
 

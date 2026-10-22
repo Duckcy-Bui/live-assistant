@@ -77,6 +77,7 @@ class FakeBackend:
         self.name = 'fake'
         self.first_delay = float(os.environ.get('LA_FAKE_FIRST_DELAY', '0'))
         self.die_after = int(os.environ.get('LA_FAKE_DIE_AFTER_REQUESTS', '0'))
+        self.rtf = float(os.environ.get('LA_FAKE_RTF', '0.05'))   # thời gian sinh / thời lượng audio
         self.n = 0
 
     def synth(self, text, voice, stop: threading.Event):
@@ -92,7 +93,7 @@ class FakeBackend:
             m = min(step, n - i)
             yield b''.join(struct.pack('<h', int(3000 * self.math.sin(2 * self.math.pi * 220 * (i + k) / OUT_RATE)))
                            for k in range(m))
-            time.sleep(0.005)
+            time.sleep(m / OUT_RATE * self.rtf)
 
 
 async def serve(backend, path: str) -> None:

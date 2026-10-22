@@ -36,6 +36,7 @@ class ShopGuard:
     name = 'openai'
     sample_rate = 24000
     cancel_billing = 'free'
+    sends_text_out = True    # để đếm voice.notice tts_text_sent như shop thật
 
     def __init__(self):
         self.calls = []
@@ -90,7 +91,7 @@ async def one(eng, cfg, text: str) -> dict:
             if 'tts_api_first_byte_ms' in tm else None,
             'total_s': round(total, 3), 'audio_s': round(len(pcm) / 48000, 2), 'completed': res.completed,
             'engines': won, 'vnd': round(sum(c['vnd'] for c in costs), 3),
-            'notices': [e.get('engine') for e in events if e['type'] == 'voice.notice']}, bytes(pcm)
+            'notices': [f"{e.get('code')}:{e.get('engine')}" for e in events if e['type'] == 'voice.notice']}, bytes(pcm)
 
 
 async def run(out: Path, only: set[str] | None, kill_test: bool, fake: bool = False) -> dict:

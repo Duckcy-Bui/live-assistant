@@ -85,6 +85,12 @@ class _Race:
         self.winner: int | None = None
         self.stop = False                 # lỗi không nên thử tầng khác (401/403, hết tiền ngày)
         self.changed = asyncio.Event()
+        self.started: dict[int, float] = {}   # T4.40: lúc engine thật sự bắt đầu câu (hết xếp hàng), giờ loop
+
+    def mark_started(self, attempt: int) -> None:
+        if attempt not in self.started:
+            self.started[attempt] = asyncio.get_running_loop().time()
+            self.changed.set()
 
     def claim(self, attempt: int) -> bool:
         if self.winner is not None:
@@ -108,6 +114,10 @@ class _Seg:
     error: str | None = None
     client: str | None = None    # 'start' | 'end' | 'stopped'
     played_ms: int | None = None
+    gen_samples: int = 0         # T4.40: số mẫu bản thắng đã sinh (kể cả chưa gửi xuống trang)
+    sent_t: float | None = None  # giờ loop lúc gửi tts_start
+    play_t: float | None = None  # giờ loop lúc trang báo bắt đầu phát
+    end_t: float | None = None   # giờ loop lúc trang báo phát xong / dừng
 
 
 Emit = Callable[[dict], Awaitable[None]]
@@ -214,17 +224,21 @@ class SpeechStream:
             return
         seg = self.segs[k]
         st = msg.get('state')
+        now = asyncio.get_running_loop().time()
         if st == 'start':
             seg.client = seg.client or 'start'
+            seg.play_t = seg.play_t or now
             if k == 0 and msg.get('t_ms') is not None:
                 self.timing.setdefault('playback_start_ms', msg['t_ms'])
         elif st == 'end':
             seg.client, seg.played_ms = 'end', msg.get('played_ms')
+            seg.end_t = seg.end_t or now
             asyncio.get_running_loop().create_task(self.emit(
                 {'type': 'assistant.speech_progress', 'turn_id': self.turn_id, 'sentence': k, 'text': seg.text}))
             self._acked.set()
         elif st == 'stopped':
             seg.client, seg.played_ms = 'stopped', msg.get('played_ms')
+            seg.end_t = seg.end_t or now
             if msg.get('t_ms') is not None:
                 self.timing.setdefault('client_stopped_ms', msg['t_ms'])
             self._stop_ack.set()
@@ -297,6 +311,7 @@ class SpeechStream:
         while (chunk := await seg.queue.get()) is not None:
             if not started:
                 started = True
+                seg.sent_t = asyncio.get_running_loop().time()
                 await self.send_control({'type': 'tts_start', 'turn': self.turn_id, 'seg': seg.idx, 'rate': self.rate,
                                          'format': 's16le', 'text': seg.text})
                 if not self.any_audio:
@@ -315,13 +330,35 @@ class SpeechStream:
         if started:
             await self.send_control({'type': 'tts_end', 'turn': self.turn_id, 'seg': seg.idx, 'samples': seg.samples})
 
+    def _play_end(self, k: int, now: float) -> float | None:
+        """T4.40: giờ loop dự kiến trang phát xong câu k: câu đã phát xong lấy giờ trang báo; câu đang/sắp phát lấy
+        lúc bắt đầu phát (trang báo, không thì lúc gửi tts_start, không thì ngay khi câu trước xong) + thời lượng.
+        Một câu nào đó còn đang sinh thì chưa biết (None): câu k+1 chưa thể đến lượt phát, và nếu có hụt tiếng thì
+        là ở câu đang sinh, mở shop cho câu sau không giúp gì. Câu đã lỗi hẳn tính thời lượng 0."""
+        t: float | None = None                    # lúc câu trước phát xong
+        for s in self.segs[:k + 1]:
+            if s.end_t is not None:
+                t = s.end_t
+                continue
+            if s.task is None or not s.task.done():
+                return None
+            began = s.play_t or s.sent_t or now   # chưa gửi xuống trang: sớm nhất là bây giờ
+            start = began if t is None else max(t, began)
+            t = start + s.gen_samples / self.rate
+        return now if t is None else t
+
     async def _synth(self, seg: _Seg) -> None:
-        """L-29: chạy đua so le giữa các tầng của chuỗi L-12. Tầng i+1 bắt đầu ở mốc hedge thứ i (seg 0:
-        cfg.hedge_first_s, seg ≥1: cfg.hedge_rest_s, tính từ lúc bắt đầu câu hoặc lúc promote), hoặc ngay khi mọi
-        request đang chạy đều đã lỗi. Request ra byte đầu trước thắng; các request còn lại bị huỷ (vẫn tính tiền)."""
+        """L-29: chạy đua so le giữa các tầng của chuỗi L-12, hoặc sang tầng sau ngay khi mọi request đang chạy đều
+        đã lỗi. Request ra byte đầu trước thắng; các request còn lại bị huỷ (vẫn tính tiền).
+        Mốc mở tầng i+1 (T4.40):
+        - seg 0: cfg.hedge_first_s[i], tính từ lúc tầng 0 thật sự bắt đầu câu (engine có `reports_start`, vd worker
+          VieNeu báo hết xếp hàng; engine khác: lúc gửi) hoặc lúc promote.
+        - seg ≥1: lúc câu trước dự kiến phát xong + cfg.hedge_rest_s[i] (số âm = mở sớm hơn). Câu sau xếp hàng
+          trong worker khi câu trước còn đang phát thì không mở shop."""
         race = _Race()
         loop = asyncio.get_running_loop()
-        delays = list(self.cfg.hedge_first_s if seg.idx == 0 else self.cfg.hedge_rest_s)
+        first = seg.idx == 0
+        delays = list(self.cfg.hedge_first_s if first else self.cfg.hedge_rest_s)
 
         def start(i: int) -> None:
             if i:
@@ -332,6 +369,7 @@ class SpeechStream:
         try:
             start(0)
             t0 = loop.time()
+            wait_start = first and getattr(self.engines[0], 'reports_start', False)
             for i in range(1, len(self.engines)):
                 while True:
                     race.changed.clear()
@@ -347,13 +385,30 @@ class SpeechStream:
                         continue
                     if all(t.done() for t in race.tasks.values()):
                         break                                   # mọi tầng đang chạy đều lỗi: sang tầng sau ngay
-                    left = t0 + delays[i - 1] - loop.time() if i - 1 < len(delays) else None
-                    if left is not None and left <= 0:
+                    if i - 1 >= len(delays):
+                        await race.changed.wait()               # hết mốc: chỉ sang tầng sau khi tầng trước lỗi
+                        continue
+                    now = loop.time()
+                    if first:
+                        if wait_start and 0 not in race.started:
+                            await race.changed.wait()           # còn xếp hàng trong worker: chưa tính giờ
+                            continue                            # (treo thì timeout byte đầu của tầng 0 lo)
+                        base = max(t0, race.started.get(0, t0)) if wait_start else t0
+                        left = base + delays[i - 1] - now
+                        tick = left
+                    else:
+                        end = self._play_end(seg.idx - 1, now)
+                        if end is None:                         # câu trước còn đang sinh: chưa tính giờ
+                            left, tick = 1.0, 0.1
+                        else:
+                            left = end + delays[i - 1] - now
+                            tick = min(left, 0.1)               # mốc trượt theo audio mới của câu trước
+                    if left <= 0:
                         break
                     try:
-                        await asyncio.wait_for(race.changed.wait(), left)
+                        await asyncio.wait_for(race.changed.wait(), tick)
                     except asyncio.TimeoutError:
-                        break
+                        pass
                 if race.winner is not None or race.stop:
                     break
                 start(i)
@@ -402,11 +457,17 @@ class SpeechStream:
                 await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'budget', 'turn_id': self.turn_id,
                                  'seg': seg.idx, 'message': 'Hết ngân sách cho TTS, bỏ câu này'})
             return
-        meta: dict = {}
+        meta: dict = {'on_start': lambda: race.mark_started(attempt)}
         nbytes = 0
         sent = False
         base = {'type': 'voice.cost', 'turn_id': self.turn_id, 'tts_request_id': req, 'seg': seg.idx,
                 'attempt': attempt, 'engine': eng.name, 'chars': len(seg.say)}
+        if getattr(eng, 'sends_text_out', False):
+            # T5.23: chữ câu trả lời sắp rời máy (dịch vụ đọc của shop), kể cả khi tầng khác thắng sau đó
+            base['text_sent'] = True
+            await self.emit({'type': 'voice.notice', 'code': 'tts_text_sent', 'turn_id': self.turn_id,
+                             'seg': seg.idx, 'attempt': attempt, 'engine': eng.name, 'tts_request_id': req,
+                             'model': getattr(getattr(eng, 'cfg', None), 'model', None)})
         it = eng.synth(seg.say, meta).__aiter__()
         if seg.idx == 0:
             self.timing.setdefault('tts_request_ms', _now_ms())
@@ -425,9 +486,11 @@ class SpeechStream:
             if seg.idx == 0:
                 self.timing.setdefault('tts_api_first_byte_ms', _now_ms())
             nbytes += len(first)
+            seg.gen_samples += len(first) // 2
             seg.queue.put_nowait(first)
             async for chunk in it:
                 nbytes += len(chunk)
+                seg.gen_samples += len(chunk) // 2
                 seg.queue.put_nowait(chunk)
         except asyncio.CancelledError:
             await it.aclose()

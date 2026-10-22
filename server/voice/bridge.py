@@ -16,6 +16,7 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 """
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 from typing import Any
 
@@ -25,13 +26,17 @@ from .speaker import BudgetGate, SpeechStream
 from .health import health, warmup
 from .stt import Stt
 from .tts import TtsEngine
+from .tts import vieneu_local
 
 
 # T5.18: thông báo khi bộ nhận giọng nói gặp lỗi và tự hồi phục (câu chữ cuối cùng do la-po chốt ở ui-copy).
-STT_NOTICES = {
-    'stt_recovering': ('warn', 'Nhận giọng nói vừa lỗi, đang khởi động lại. Câu vừa rồi chưa được nghe, bạn nói lại giúp nhé.'),
-    'stt_recovered': ('info', 'Nhận giọng nói đã hoạt động lại.'),
-    'stt_unavailable': ('error', 'Nhận giọng nói chưa khởi động lại được, đang thử tiếp. Bạn có thể gõ chữ trong lúc chờ.'),
+STT_NOTICES = {   # chữ theo ui-copy mục 12 (la-po, T5.19)
+    'stt_recovering': ('warn', 'Nhận giọng nói gặp lỗi. Đang khôi phục; phiên vẫn bật. Chờ thông báo sẵn sàng rồi nói lại.'),
+    'stt_recovered': ('info', 'Nhận giọng nói đã hoạt động lại. Bạn có thể nói lại câu vừa bị bỏ.'),
+    'stt_unavailable': ('error', 'Chưa khôi phục được nhận giọng nói. Phiên vẫn bật, đang tự thử lại.'),
+    # T5.23: worker VieNeu tự dậy lại. Chữ tạm, la-po chốt ở ui-copy mục 13.
+    'tts_local_recovering': ('warn', 'Giọng đọc trong máy gặp lỗi, đang khởi động lại. Trong lúc chờ có thể dùng giọng dự phòng.'),
+    'tts_local_ready': ('info', 'Giọng đọc trong máy đã sẵn sàng lại.'),
 }
 
 
@@ -47,6 +52,17 @@ class VoiceBridge:
         self.session = VoiceSession(self.cfg, self._emit, hooks.send_audio, hooks.send_control,
                                     stt=stt, engine=engine, budget=budget,
                                     next_turn=getattr(hooks, 'next_turn', None))
+        self._local_listener = None
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop is not None:   # T5.23: báo trang khi worker VieNeu chết/dậy lại (gọi từ thread supervisor)
+            def on_local(code: str, info: dict) -> None:
+                ev = {'type': 'voice.notice', 'code': code, 'engine': 'vieneu_local', **info}
+                loop.call_soon_threadsafe(lambda: loop.create_task(self._emit(ev)))
+            self._local_listener = on_local
+            vieneu_local.add_listener(on_local)
 
     # ---------- VoiceLike ----------
 
@@ -70,6 +86,9 @@ class VoiceBridge:
         await self.session.on_client(msg)
 
     async def close(self) -> None:
+        if self._local_listener:
+            vieneu_local.remove_listener(self._local_listener)
+            self._local_listener = None
         await self.session.close()
 
     # ---------- thêm cho brain ----------

@@ -309,7 +309,7 @@ def test_example_toml_matches_defaults():
                                       ('piper', 'vi_VN-vais1000-medium')]
     assert all(c[3] == '~/.config/shopaikey/key' for c in chain)
     assert cfg.tts.voice == 'Ngọc Huyền' and cfg.tts.fallback.instructions.startswith('Nói tiếng Việt')
-    assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([1.0, 2.8], [1.0, 5.0])   # L-37
+    assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([1.0, 2.8], [-0.5, 1.5])   # L-37, T4.40
 
 
 def test_key_path_from_config(tmp_path):
@@ -334,7 +334,7 @@ from server.voice.config import REPO_ROOT, VoiceConfigError, check_tts_chain, lo
 def test_project_config_has_no_gemini_and_new_marks():
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
     assert [c.engine for c in tts_chain(cfg.tts)] == ['vieneu_local', 'openai', 'piper']        # L-37
-    assert list(cfg.tts.hedge_first_s) == [1.0, 2.8] and list(cfg.tts.hedge_rest_s) == [1.0, 5.0]
+    assert list(cfg.tts.hedge_first_s) == [1.0, 2.8] and list(cfg.tts.hedge_rest_s) == [-0.5, 1.5]
     assert isinstance(check_tts_chain(cfg), list)           # không ném lỗi
     d = VoiceConfig()
     assert [c.engine for c in tts_chain(d.tts)] == ['vieneu_local', 'openai', 'piper'] and d.tts.hedge_first_s == (1.0, 2.8)

@@ -27,6 +27,26 @@ log = logging.getLogger('server.voice.tts')
 WORKER = Path(__file__).resolve().parents[1] / 'vieneu_worker.py'
 RESTART_BACKOFF_S = (1.0, 5.0, 30.0)
 READY_TIMEOUT_S = 180.0
+# T5.23: nghe trạng thái worker. Gọi từ thread của supervisor: fn(code, info), code là 'tts_local_recovering'
+# (worker chết, đang dậy lại) hoặc 'tts_local_ready' (dậy lại xong; lần sẵn sàng đầu không báo).
+_LISTENERS: list = []
+
+
+def add_listener(fn) -> None:
+    _LISTENERS.append(fn)
+
+
+def remove_listener(fn) -> None:
+    if fn in _LISTENERS:
+        _LISTENERS.remove(fn)
+
+
+def _notify(code: str, info: dict) -> None:
+    for fn in list(_LISTENERS):
+        try:
+            fn(code, info)
+        except Exception:  # noqa: BLE001
+            log.exception('vieneu listener lỗi')
 
 
 def default_socket() -> str:
@@ -104,6 +124,8 @@ class VieneuSupervisor:
                     self._ready.set()
                     log.warning('vieneu worker sẵn sàng sau %d ms (pid %d, lần khởi động %d)', self.ready_ms,
                                 self.proc.pid, attempt + 1)
+                    if attempt:
+                        _notify('tts_local_ready', {'restarts': self.restarts, 'ready_ms': self.ready_ms})
             code = self.proc.wait()
             self._ready.clear()
             if self._stop:
@@ -113,6 +135,7 @@ class VieneuSupervisor:
             delay = RESTART_BACKOFF_S[min(attempt, len(RESTART_BACKOFF_S) - 1)]
             log.warning('vieneu worker chết (mã %s); khởi động lại sau %.0f s', code, delay)
             self.state = 'restarting'
+            _notify('tts_local_recovering', {'restarts': self.restarts, 'exit_code': code})
             attempt += 1
             time.sleep(delay)
 
@@ -145,6 +168,7 @@ class VieneuLocalTts:
     name = 'vieneu_local'
     sample_rate = SAMPLE_RATE
     cancel_billing = 'free'
+    reports_start = True     # gọi meta['on_start']() khi worker thật sự bắt đầu câu (hết xếp hàng)
 
     def __init__(self, cfg: TtsConfig, **_):
         self.cfg = cfg
@@ -171,7 +195,10 @@ class VieneuLocalTts:
                     raise TtsError('vieneu worker ngắt giữa chừng', kind='network') from None
                 kind, n = head[:1], struct.unpack('<I', head[1:])[0]
                 payload = await reader.readexactly(n) if n else b''
-                if kind == b'A':
+                if kind == b'M':
+                    if meta is not None and callable(meta.get('on_start')):
+                        meta['on_start']()           # worker gửi M khi đã lấy được lượt chạy GPU
+                elif kind == b'A':
                     yield payload
                 elif kind == b'E':
                     return

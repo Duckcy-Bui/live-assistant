@@ -120,8 +120,10 @@ timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
 prefetch_segments = 1
-hedge_first_s = [1.0, 2.8]       # L-37: shop lúc 1,0 s nếu VieNeu chưa có tiếng; Piper lúc 2,8 s
-hedge_rest_s = [1.0, 5.0]        # L-37: câu sau: shop 1,0 s, Piper 5,0 s
+hedge_first_s = [1.0, 2.8]       # L-37: câu đầu: shop lúc 1,0 s nếu VieNeu chưa có tiếng; Piper lúc 2,8 s.
+                                 # Tính từ lúc worker VieNeu thật sự bắt đầu câu (không tính xếp hàng).
+hedge_rest_s = [-0.5, 1.5]       # T4.40: câu sau: tính từ lúc câu trước dự kiến phát xong; shop sớm 0,5 s,
+                                 # Piper muộn 1,5 s. Câu sau kịp trước lúc đó thì không mở shop.
 first_segment_max_chars = 60     # L-29: câu đầu ngắn để shop tổng hợp nhanh
 
 # Chuỗi dự phòng L-12 sửa theo L-31: engine chính trước. ĐÃ BỎ Gemini: huỷ Gemini TTS sau byte đầu bị shop

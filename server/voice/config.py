@@ -72,7 +72,7 @@ class TtsConfig:
     # L-37 (T4.40): VieNeu → gpt-4o-mini-tts → Piper. Shop chỉ được gọi khi VieNeu chưa có tiếng sau 1,0 s;
     # Piper lúc 2,8 s (câu đầu, = 1,0 + 1,8 của L-32) và 5,0 s (câu sau).
     hedge_first_s: tuple[float, ...] = (1.0, 2.8)
-    hedge_rest_s: tuple[float, ...] = (1.0, 5.0)
+    hedge_rest_s: tuple[float, ...] = (-0.5, 1.5)   # seg ≥1: tính từ lúc câu trước dự kiến phát xong (T4.40)
     # T4.20: Gemini TTS bị shop tính 1.911–3.822đ mỗi lần stream bị ngắt sau byte đầu. Chuỗi có Gemini thì
     # từ chối khởi động, trừ khi bật rõ cờ này.
     allow_gemini_tts: bool = False
