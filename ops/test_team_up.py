@@ -156,5 +156,94 @@ class TeamUpTests(unittest.TestCase):
         self.assertEqual(h.keys, [("down", "enter")])
 
 
+class Clock:
+    now = 0
+    def __call__(self):
+        return self.now
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+class WaitTests(unittest.TestCase):
+    def setUp(self):
+        self.config, self.sessions, _ = t.load_config(Path(__file__).with_name("team.toml"))
+        self.clock = Clock()
+        self.logs = []
+        self.notifications = []
+
+    def run_wait(self, h):
+        t.wait_for_herdr(h, self.config, self.sessions, self.logs.append, clock=self.clock,
+                        sleep=self.clock.sleep, notify=lambda: self.notifications.append(1) or True)
+
+    def test_missing_server_waits_exact_twenty_minutes_and_notifies_once(self):
+        class Missing:
+            def server_ready(self, **kw): return False
+            def call(self, *args, **kw): raise AssertionError("Không gọi agent khi server vắng")
+        with self.assertRaises(t.Blocked): self.run_wait(Missing())
+        self.assertEqual(self.clock.now, 1200)
+        self.assertEqual(self.notifications, [1])
+        self.assertTrue(self.logs[-1].startswith("BLOCKED:"))
+
+    def test_late_server_and_changed_topology_must_stabilize(self):
+        clock = self.clock
+        class Starting(FakeHerdr):
+            snapshots = 0
+            def server_ready(self, **kw): return clock.now >= 15
+            def call(self, *args, **kw):
+                result = super().call(*args, **kw)
+                if args[:2] == ("agent", "list"):
+                    self.snapshots += 1
+                    if self.snapshots <= 4:
+                        result["agents"] = result["agents"][:self.snapshots]
+                return result
+        h = Starting(self.sessions)
+        self.run_wait(h)
+        self.assertGreaterEqual(self.clock.now, 40)
+        self.assertEqual(self.notifications, [1])
+        self.assertTrue(all(c[:2] in {("workspace", "list"), ("agent", "list")} for c in h.calls))
+        self.assertTrue(self.logs[-1].startswith("READY:"))
+
+    def test_server_ready_still_observes_restore_grace(self):
+        h = FakeHerdr(self.sessions)
+        h.server_ready = lambda **kw: True
+        self.run_wait(h)
+        self.assertEqual(self.clock.now, 20)
+        self.assertEqual(self.notifications, [])
+
+    def test_changing_topology_blocks_without_mutations(self):
+        self.config["herdr_wait_s"] = 30
+        class Changing(FakeHerdr):
+            count = 0
+            def server_ready(self, **kw): return True
+            def call(self, *args, **kw):
+                result = super().call(*args, **kw)
+                if args[:2] == ("agent", "list"):
+                    self.count += 1
+                    result["agents"][0]["pane_id"] = f"w3:p{self.count + 100}"
+                return result
+        h = Changing(self.sessions)
+        with self.assertRaises(t.Blocked): self.run_wait(h)
+        self.assertEqual(self.clock.now, 30)
+        self.assertTrue(all(c[:2] in {("workspace", "list"), ("agent", "list")} for c in h.calls))
+
+    def test_cli_timeouts_are_bounded_by_remaining_deadline(self):
+        clock = self.clock
+        class Slow:
+            def server_ready(self, timeout_s):
+                clock.sleep(timeout_s)
+                raise t.subprocess.TimeoutExpired("herdr", timeout_s)
+        with self.assertRaises(t.Blocked): self.run_wait(Slow())
+        self.assertEqual(self.clock.now, 1200)
+
+    def test_notification_failure_is_not_fatal(self):
+        with patch.object(t.subprocess, "run", side_effect=FileNotFoundError):
+            self.assertFalse(t.notify_open_herdr())
+
+    def test_wait_larger_than_twenty_minutes_is_rejected(self):
+        self.config["herdr_wait_s"] = 1201
+        with self.assertRaises(t.Blocked): self.run_wait(object())
+        self.assertEqual(self.clock.now, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
