@@ -1,8 +1,10 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 21:50:10 +0700
+Cập nhật: 2026-10-22 22:05:52 +0700
 
 ## Đang làm
+T5.12 (giao diện ghi nhớ): xong theo nháp contract `websocket.md` 4.15 (`a2f40b7`), code `bd2f84b`. Chờ la-brain (T5.11) xác nhận tên message/trường; nếu đổi thì sửa `web/memory.js`, `server/app/session.py` (`_memory_invalid`, `MEMORY_TYPES`) và FakeBrain `_mem`.
+
 T5.10 xong (`6dfbdd2`, chưa cài: ops/live-assistant.service, ops/live-assistant.desktop, bin/live-assistant --service|--open; hướng dẫn cài/gỡ ở server/app/README.md). Chờ lead review và gộp: T5.8 `239a27b` (/control chặn symlink token, 400 cho target/action không phải chuỗi; test la-qa 48/48); T5.6 phần app/web `81a88b7` + `be24519` (tự quan sát theo websocket.md 4.14, la-brain đã xác nhận; mặc định tắt). Tất cả offline (L-31).
 
 Trước đó:

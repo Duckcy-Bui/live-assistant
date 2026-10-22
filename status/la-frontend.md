@@ -37,3 +37,5 @@
 - 2026-10-22 21:53:52 +0700 — la-brain báo T5.6 ac1d133 nối contract be24519 (nền main cdda7c7), 2 ca tích hợp AppSession/VoiceBridge/SpeechStream thật qua on_observe + frame_meta PASS; observe vẫn false. Phía app/web không cần đổi.
 - 2026-10-22 21:57:53 +0700 — bắt đầu T5.12 (UI nhớ qua các buổi theo docs/spec/memory.md)
 - 2026-10-22 21:58:51 +0700 — T5.12: nháp contract ghi nhớ websocket.md 4.15 commit a2f40b7, GỬI la-brain xác nhận (T5.11). Làm tiếp UI + /ws + FakeBrain kho RAM theo nháp.
+- 2026-10-22 22:05:45 +0700 — T5.12 xong phần mình theo nháp contract a2f40b7: commit bd2f84b. pytest 79/79, unit 22/22, smoke Firefox 61/61 (gồm HTML trong tiêu đề hiện nguyên chữ, CSP không vi phạm), prototype 10/10. Chờ la-brain xác nhận 4.15 (đang T4.25).
+- 2026-10-22 22:06:50 +0700 — T5.12: contract ghi nhớ v2 theo đề xuất la-brain: commit 9774b5f. Chờ la-brain chốt rồi đổi UI/app/FakeBrain (bd2f84b đang theo nháp v1).
