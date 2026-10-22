@@ -503,12 +503,13 @@ function veChiPhi(m) {
   const d = (x) => `${Math.round(x).toLocaleString('vi-VN')}đ`;
   const chinh = [];
   if (typeof m.session !== 'number') chinh.push('Chưa tính được chi phí.');
-  else chinh.push(m.estimated ? `Chi phí tạm tính: ${d(m.session)}` : `Phiên này: ${d(m.session)}`);
+  // Còn khoản giữ chỗ/chưa đối soát (brain: includes_reservations, unknown_vnd) thì là số tạm tính.
+  else chinh.push(m.estimated || m.includes_reservations ? `Chi phí tạm tính: ${d(m.session)}` : `Phiên này: ${d(m.session)}`);
   if (typeof m.today === 'number' && typeof m.day_cap === 'number') chinh.push(`Chi phí hôm nay: ${d(m.today)} / ${d(m.day_cap)}`);
   if (typeof m.team_today === 'number') chinh.push(`API phát triển hôm nay, cả team: ${d(m.team_today)} / ${d(m.team_cap ?? 20000)}`);
   $('den-chi-phi').textContent = chinh.join(' · ');
   const them = [];
-  if (m.pending) them.push('Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng.');
+  if (m.pending || m.unknown_vnd > 0) them.push('Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng.');
   if (m.includes_hedge) them.push('Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy.');
   if (m.includes_cancelled_drafts) them.push('Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy.');
   $('den-chi-phi-them').textContent = them.join(' ');

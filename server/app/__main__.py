@@ -57,7 +57,7 @@ def main() -> None:
     try:
         vf = voice_factory(voice_kind, speed=args.speed, end_of_turn_ms=end_of_turn_ms, tts_engine=args.tts,
                            conf=conf)
-        bf = brain_factory(brain_kind, speed=args.speed, conf=conf)
+        bf = brain_factory(brain_kind, speed=args.speed, conf=conf, config_path=args.config)
         meta = voice_meta(voice_kind, conf=conf, tts_engine=args.tts)
     except WiringError as e:
         sys.exit(f"Lỗi cấu hình: {e}")

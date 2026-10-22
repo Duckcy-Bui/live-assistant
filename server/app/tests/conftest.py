@@ -27,10 +27,11 @@ def _free_port() -> int:
 
 
 @contextlib.contextmanager
-def run_server(speed: float = 20.0, think_s: float = 0.05, end_of_turn_ms: int = 700, voice_factory=None, **cfg):
+def run_server(speed: float = 20.0, think_s: float = 0.05, end_of_turn_ms: int = 700, voice_factory=None,
+               brain_factory=None, **cfg):
     port = _free_port()
     vf, bf = fake_factories(speed=speed, think_s=think_s, end_of_turn_ms=end_of_turn_ms)
-    vf = voice_factory or vf
+    vf, bf = voice_factory or vf, brain_factory or bf
     conf = AppConfig(port=port, **{"hello_timeout_s": 1.0, "idle_timeout_s": 3.0, **cfg})
     app = create_app(conf, vf, bf)
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning",

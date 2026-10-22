@@ -324,8 +324,8 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - Các trường tuỳ chọn (brain gửi khi có), trang hiện đúng câu ở ui-copy mục 4:
   | Trường | Trang hiện |
   |---|---|
-  | `estimated: true` | "Chi phí tạm tính: {session}đ" thay cho "Phiên này: …" |
-  | `pending: true` | "Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng." |
+  | `estimated: true` hoặc `includes_reservations: true` | "Chi phí tạm tính: {session}đ" thay cho "Phiên này: …" |
+  | `pending: true` hoặc `unknown_vnd > 0` | "Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng." |
   | `includes_hedge: true` | "Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy." |
   | `includes_cancelled_drafts: true` | "Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy." |
   | `team_today`, `team_cap` | "API phát triển hôm nay, cả team: {team_today}đ / {team_cap}đ" |

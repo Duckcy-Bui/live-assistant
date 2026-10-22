@@ -71,9 +71,14 @@ _SENT_END = re.compile(r"(.+?[.!?…])(\s+|$)", re.S)
 
 
 class FakeSpeech:
-    def __init__(self, voice: "FakeVoice", turn: int):
+    def __init__(self, voice: "FakeVoice", turn: int, prefetch: bool = False):
         self.voice = voice
         self.turn_id = turn
+        # prefetch (L-17): soạn sẵn nhưng không gửi gì xuống trang cho tới khi promote()
+        self._promoted = asyncio.Event()
+        if not prefetch:
+            self._promoted.set()
+        self.timing: dict = {}
         self._buf = ""
         self._queue: asyncio.Queue = asyncio.Queue()
         self._sentences: list[str] = []
@@ -119,6 +124,10 @@ class FakeSpeech:
         await self.voice.hooks.send_control({"type": "tts_stop", "turn": self.turn_id, "reason": reason, "t_ms": now_ms()})
         self._finish(False)
 
+    async def promote(self) -> None:
+        self.timing.setdefault("promote_ms", now_ms())
+        self._promoted.set()
+
     async def done(self) -> SpeechResult:
         return await asyncio.shield(self._result)
 
@@ -138,6 +147,7 @@ class FakeSpeech:
         seg = 0
         play_end = asyncio.get_running_loop().time()
         try:
+            await self._promoted.wait()
             while True:
                 s = await self._queue.get()
                 if s is None:
@@ -152,6 +162,7 @@ class FakeSpeech:
                 for i in range(0, len(pcm), step):
                     if self._first_audio_ms is None:
                         self._first_audio_ms = now_ms()
+                        self.timing["tts_first_byte_ms"] = self._first_audio_ms
                     await h.send_audio(AudioOut(self.turn_id, seg, TTS_RATE, pcm[i:i + step]))
                     await asyncio.sleep(0.1 / cfg.speed)
                 await h.send_control({"type": "tts_end", "turn": self.turn_id, "seg": seg, "samples": len(pcm) // 2})
@@ -239,11 +250,16 @@ class FakeVoice:
         if not on:
             self._reset_vad()
 
-    def set_stt_prompt(self, prompt: str | None) -> None:
+    def set_stt_prompt(self, prompt: str | None) -> int:
         self.stt_prompt = prompt
+        self.epoch = getattr(self, "epoch", 0) + 1
+        return self.epoch
 
-    def speak(self, turn_id: int) -> FakeSpeech:
-        self.current = FakeSpeech(self, turn_id)
+    def set_budget(self, budget) -> None:
+        self.budget = budget
+
+    def speak(self, turn_id: int, prefetch: bool = False, budget=None) -> FakeSpeech:
+        self.current = FakeSpeech(self, turn_id, prefetch)
         return self.current
 
     async def on_client(self, msg: dict) -> None:

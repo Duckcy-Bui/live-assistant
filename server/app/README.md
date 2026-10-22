@@ -25,7 +25,7 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 - `[voice]` và `[tts]`: đọc bằng `VoiceConfig.from_toml`, gồm cả `end_of_turn_silence_ms` (L-17) và `half_duplex` (nếu `true` thì trang không hứa "bạn có thể nói chen").
 - `[app].privacy_llm`, `[app].privacy_tts`: tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1). Không ghi thì máy chủ tự suy ra từ cấu hình.
 - Voice thật cần venv có `faster-whisper` cùng thư viện CUDA (`nvidia-cublas-cu12`, `nvidia-cudnn-cu12`). Thiếu thì máy chủ báo lỗi rõ ràng và gợi ý dùng `--voice fake`.
-- Brain thật cần `server/brain/app_adapter.py:make_brain_factory(conf)` của la-brain (T4.1). Chưa có thì máy chủ báo lỗi, gợi ý dùng `--brain fake`.
+- Brain thật: `RuntimeFactory.load(config)` của la-brain, chạy một lần lúc khởi động (nạp config + bảng giá công khai, không dùng key). Lỗi cấu hình hay không tải được bảng giá thì máy chủ dừng, báo rõ lý do, không mở phiên trả tiền.
 
 ## Test
 ```bash
