@@ -1,8 +1,14 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 20:54:59 +0700
+Cập nhật: 2026-10-22 21:07:45 +0700
 
 ## Đang làm
+T5.4 (phím tắt GNOME): xong phần mình, chờ review, commit `d225bdc`; thêm `63927e0` (FakeVoice.finish_control cho la-brain T5.1).
+- `POST /control` (server/app/control.py): token `~/.config/live-assistant/control-token` (600/700, tạo lần đầu chạy thật), header `X-LA-Control-Token`, `hmac.compare_digest`; chặn `Origin`/`Sec-Fetch-Site` (403), `Host` khác 127.0.0.1:port (403), thiếu token 401, sai 403, chưa cấu hình 503, lệnh sai 400, không có trang/phiên dừng/chưa chia sẻ 409.
+- `bin/la-ctl listen|vision toggle|pause|resume`, `bin/la-ctl rechoose`, `--notify`. Lệnh → `controls by:"shortcut"`; rechoose → `rechoose_request` (trang nhắc + làm nổi nút).
+- Hướng dẫn gán phím (gsettings, thêm vào danh sách không xoá phím cũ) trong server/app/README.md. Chưa gán phím nào trên máy.
+
+Trước đó:
 T5.2 (GĐ3, nói chen): xong phần mình, chờ review, commit `2df8553`.
 - Ô "Tôi đang dùng tai nghe" (mặc định tắt, không lưu qua lần tải trang) → `audio_device {headphones}`; máy chủ đặt `half_duplex = cấu_hình AND NOT tai nghe`, gọi `voice.set_half_duplex`, xác nhận bằng `audio_device {headphones, half_duplex, barge_in}`. Hợp đồng ở websocket.md mục 4.12.
 - `tts_stop` → trang dừng mọi nguồn âm và luôn gửi `tts_state stopped` (chưa kịp kêu thì played_ms 0). Smoke đo được <1 ms phía JS.

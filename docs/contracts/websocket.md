@@ -100,9 +100,11 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "audio_in": {"format": "s16le", "rate": 16000, "frame_ms": 20, "input_latency_ms": null},
  "audio_out": {"sample_rate": 48000, "output_latency_ms": 42.7, "base_latency_ms": 10.7},
  "session": "active",
+ "audio_device": {"headphones": false},
  "controls": {"vision": "on", "listen": "on"},
  "sharing": {"active": true, "width": 1920, "height": 1080, "surface": "window"}}
 ```
+- `audio_device.headphones`: ô "Tôi đang dùng tai nghe" trên trang (T5.2), mặc định `false` và không lưu qua lần tải trang. Thiếu trường này thì máy chủ coi là `false`.
 - `session`: `active` nếu trang đang chạy phiên (micro đã bật), `stopped` nếu chưa bấm "Bắt đầu" hoặc đã dừng phiên (mục 4.5). Thiếu trường này thì máy chủ coi là `active`.
 - `resume` chỉ có khi trang đã có `session_id` (lưu ở `sessionStorage`). Mở trang lần đầu thì bỏ trường này.
 - `audio_in.input_latency_ms` lấy từ `track.getSettings().latency` nếu trình duyệt có, không có thì `null`. `audio_out` lấy từ `AudioContext` dùng để phát TTS (`outputLatency`, `baseLatency`), chưa có thì `null`. Hai số này là **ước tính** cho L-14b khi chưa đo click.
@@ -124,7 +126,8 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "privacy": {"llm": "ShopAIKey (Claude)", "tts": "ShopAIKey (gpt-4o-mini-tts)"}}
 ```
 - `health`: tình trạng voice lúc này (xem `health` ở mục 4.11).
-- `features.barge_in`: `false` khi voice chạy `half_duplex` (GĐ2 dùng loa). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3).
+- `features.barge_in`: `false` khi phiên đang half-duplex (dùng loa, L-09). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3).
+- `audio_device`: `{headphones, half_duplex}` mà máy chủ đang áp dụng cho phiên (mục 4.12).
 - `privacy`: tên nơi nhận dữ liệu **đang dùng thật**, để hiện ở màn hình đầu (ui-copy mục 1). Chủ dự án ghi đè được bằng `[app].privacy_llm` / `[app].privacy_tts`.
 - `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
 - `profiles`: 4 ID cố định theo L-08/L-10: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. Hồ sơ mặc định là `chung`. Tên hiển thị lấy từ `profiles/manifest.toml`.
@@ -404,6 +407,25 @@ Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nố
 - `GET /health`: trả 200, thân là toàn bộ `health()` của voice (GPU, model, thời gian làm nóng).
 - Mọi phản hồi HTTP đều có `Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws://127.0.0.1:{port}; …; frame-ancestors 'none'`. Trang không tải gì từ bên ngoài.
 
+### 4.12 Tai nghe và nói chen (T5.2, GĐ3)
+**`audio_device`** (trang → máy chủ), gửi khi người dùng bật/tắt ô "Tôi đang dùng tai nghe":
+```json
+{"type": "audio_device", "headphones": true, "by": "page"}
+```
+**`audio_device`** (máy chủ → trang), xác nhận:
+```json
+{"type": "audio_device", "headphones": true, "half_duplex": false, "barge_in": true}
+```
+- Luật: `half_duplex = cấu_hình[voice].half_duplex AND NOT headphones`. Dùng loa thì half-duplex như L-09; dùng tai nghe thì full-duplex. Cấu hình đo đặt `half_duplex = false` thì phiên luôn full-duplex.
+- Máy chủ gọi `voice.set_half_duplex(half_duplex)` (bridge có sẵn). `headphones` không phải kiểu boolean thì máy chủ bỏ qua, giữ nguyên chế độ và trả trạng thái hiện tại.
+- Trang đổi `features.barge_in` theo trường `barge_in` trong message xác nhận.
+
+**Dừng loa khi nhận `tts_stop` (T5.2):** trang gọi `stop()` mọi `AudioBufferSourceNode` của lượt `≤ turn`, xoá hàng đợi, và gửi `tts_state stopped` **ngay trong cùng lần xử lý message**:
+- câu đang kêu: `played_ms` là thời lượng đã kêu;
+- lượt chưa có câu nào kịp kêu: một `tts_state stopped` cho câu đầu còn chờ, `played_ms: 0`, để voice không phải đợi.
+
+Smoke Firefox đo khoảng từ lúc nhận `tts_stop` đến lúc gửi xong `tts_state stopped`: **< 1 ms** (dưới độ phân giải `performance.now()`), mục tiêu ≤50 ms. Tiếng thật tắt sau đó thêm một khối render cộng `outputLatency`.
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
@@ -561,6 +583,6 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 ### 11.4 Tham số URL của trang
 | Tham số | Nghĩa |
 |---|---|
-| `aec=0` | Tắt `echoCancellation`, `noiseSuppression` và `autoGainControl` của micro. Chỉ dùng khi đo đối chứng (GĐ3). Mặc định bật cả ba |
+| `aec=0` | Tắt `echoCancellation`, `noiseSuppression` và `autoGainControl` của micro. Chỉ dùng khi đo đối chứng (GĐ3, điều kiện B). Mặc định bật cả ba |
 | `nguong`, `chu_ky` | Ngưỡng đổi màn hình (vd `0.02`) và chu kỳ lấy mẫu (ms) |
 | `nguon=gia`, `tu_chay=1`, `tat_loa=1`, `mic_chu_ky`, `doi_moi`, `ws=0` | Chỉ dùng cho test tự động: nguồn hình/tiếng giả, tự bắt đầu, tắt loa, không nối /ws |

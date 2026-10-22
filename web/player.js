@@ -105,9 +105,12 @@ export class Player {
       played_ms: Math.round((c.ketThuc - c.batDau) * 1000), t_ms: Date.now() });
   }
 
-  // Dừng ngay mọi câu của lượt ≤ turn (mặc định: tất cả). Báo `stopped` cho câu đang kêu.
+  // Dừng ngay mọi câu của lượt ≤ turn (mặc định: tất cả). Báo `stopped` cho câu đang kêu; lượt chưa kịp kêu
+  // câu nào thì báo `stopped` với played_ms 0 cho câu đầu còn chờ, để máy chủ không phải đợi.
   dung(turn = Infinity) {
     const bayGio = this.ctx?.currentTime ?? 0;
+    const daBaoLuot = new Set();
+    const choBao = new Map();
     for (const [k, c] of this.cau) {
       if (c.turn > turn) continue;
       c.dung = true;
@@ -115,8 +118,14 @@ export class Player {
       if (c.batDau !== null && c.batDau <= bayGio && !c.daBao) {
         this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'stopped',
           played_ms: Math.round((Math.min(bayGio, c.ketThuc) - c.batDau) * 1000), t_ms: Date.now() });
+        daBaoLuot.add(c.turn);
+      } else if (!choBao.has(c.turn) || c.seg < choBao.get(c.turn)) {
+        choBao.set(c.turn, c.seg);
       }
       this.cau.delete(k);
+    }
+    for (const [t, seg] of choBao) {
+      if (!daBaoLuot.has(t)) this.baoTrangThai({ type: 'tts_state', turn: t, seg, state: 'stopped', played_ms: 0, t_ms: Date.now() });
     }
     this.daDungDen = Math.max(this.daDungDen, Number.isFinite(turn) ? turn : this.turnLonNhat);
     this.lucTiepTheo = 0;

@@ -48,3 +48,7 @@
 - 2026-10-22 20:23 sửa 4 test hỏng do kẹp mốc theo giờ thật (lỗi của mình: hôm trước không chạy cả bộ sau khi sửa); nay kẹp theo cuối gói AUDIO_IN. Test offline đổi sang kiểm download_model không cần GPU (bản cũ OOM vì card có 2 tiến trình giữ Whisper). Soak 30 phút: VRAM 2.180 MiB cố định, 3.189 lượt, STT p50 499 ms, không thấy rò rỉ. Merge main 64e996d, 172 test voice+app pass, commit 673be54
 - 2026-10-22 20:34 bắt đầu T4.10: hoãn câu soạn sẵn khi bị từ chối ngân sách (L-27), điều tra gpt-4o-mini-tts treo 6 s, log WARNING TTS, kiểm giá Gemini 24đ/câu
 - 2026-10-22 20:54 T4.10 xong phần sửa (9a1d4e5: L-27 hoãn câu, log WARNING) + finish_control/was_speaking (d65ae19) + số đo (66d697e, 0c34fac). Tự test 9 lượt: 0 câu mất, 1 lần chuyển dự phòng, 219đ. Chờ la-lead chốt cách giảm treo TTS
+- 2026-10-22 20:58 bắt đầu T4.16 (L-29): hedge so le seg0 Gemini@1,8 s/Piper@3,0 s, seg≥1 @3,0/5,0 s; cắt câu đầu ≤60 ký tự. Chỉ test offline (la-qa giữ GPU/8770)
+- 2026-10-22 21:03 T4.16 xong phần code (27df27f): hedge so le L-29 + câu đầu ≤60 ký tự; 243 test voice/app/brain pass (không GPU). Chờ GPU trống để tự test thật
+- 2026-10-22 21:06 việc nhỏ chờ GPU: thêm seg_status/unplayed_segs vào SpeechResult (đếm câu bị huỷ chưa phát)
+- 2026-10-22 21:07 xong seg_status/unplayed_segs (170f789), đã nhờ la-brain chép sang assistant_done. Chờ GO GPU

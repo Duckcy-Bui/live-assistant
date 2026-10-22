@@ -79,6 +79,9 @@ timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
 prefetch_segments = 1
+hedge_first_s = [1.8, 3.0]       # L-29: câu đầu: Gemini lúc 1,8 s, Piper lúc 3,0 s nếu chưa có tiếng
+hedge_rest_s = [3.0, 5.0]        # L-29: các câu sau
+first_segment_max_chars = 60     # L-29: câu đầu ngắn để shop tổng hợp nhanh
 
 # Chuỗi dự phòng L-12, theo thứ tự: engine chính trước.
 [[tts.chain]]

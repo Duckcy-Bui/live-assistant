@@ -36,3 +36,13 @@ Bench db83c59/a1ac26c đã được lead review. Thứ tự main: T4.10 rồi nh
 
 ## Chờ tín hiệu tiếp tục — 2026-10-22T20:53:56+07:00
 Giữ nguyên mã đã review, HEAD QA a1ac26c. Chưa nhận **GO GPU**, chưa bật8770, chưa chạy16lượt/API. T4.12 chưa hoàn thành phầnlive. Lead sẽ gộpT4.10 rồiQA và gửi hashSERVER_REV; khi nhận mới chạy launcher từcâychính, saukếtthúcCtrl+CterminalQA/kiểm8770vàGPU. Đã đọc tiếnđộla-voice20:52: owner cònhoànthiệnđiềukhiểnlượt; khôngcanthiệp.
+
+## GO GPU — 2026-10-22T20:58:35+07:00
+Lead đã cấp GO GPU20:58, SERVER_REV=b514192. Đã kiểm8770trống/GPUkhôngprocess; được bật đúng launcher từ cây chính và chạy16lượt baseline trướcL29. XongCtrl+C đúngsessionQA, kiểm8770vàGPUrồibáo. Không sửa config hay thiếtbị.
+
+## Runtime đang hoạt động
+2026-10-22T21:04:26+07:00: baseline đang 13/16, chi tăng 497.27đ; server472575 trongPTY75332, benchPTY31341. N01:key turn5 không audio/L25cancel, total3played0failed_segs[]; đã báo lead. Không sửa code/config trongrun.
+
+## Baseline kết thúc — 2026-10-22T21:07:34+07:00
+Bench16/16xong, PTY31341exit0. LauncherPTY75332Ctrl+C/exit0 lúc21:06:19; ss8770trống, nvidia-smi query-compute-apps rỗng. Không cònserver/GPUcủaQA. Báo cáo baseline t4.12-selftest-20261022-16.json, meta t4.12-baseline-runtime.json. Key6436/11047ms, silence3143/6267ms (7/8 timingmỗimode); N01key3câukhôngaudio/L25, G02silence-18ms rawinvalid. deferred0/fallback7; tiền546.60346→1087.7312225đ, unknown87.96372→259.3961825đ.
+Lead báo cópytestGPUtranhchấp81s kếtthúctrước21:05:33; đangxinexactwindow đểgắnnhãn, giữrawkhôngrerun. Lead sẽcấpGPUvoice tựtestL29 trước; QAchuẩnbịplan≥30lượt/10phút trộnkey/silence+2nghĩkỹ, CHỜ GO GPUlầnsau.

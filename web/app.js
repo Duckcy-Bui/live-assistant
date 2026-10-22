@@ -32,7 +32,7 @@ function thongBao(chu) {
 }
 
 // Đếm cho smoke test và file số đo.
-const dem = { audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
+const dem = { dungLoaMs: [], audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
 
 // ---------- Trạng thái phiên ----------
 let phien = 'stopped';   // 'active' | 'stopped' (trang là nơi biết micro có bật thật hay không)
@@ -392,6 +392,7 @@ function trangThaiTrang() {
   return {
     audio_in: { format: 's16le', rate: 16000, frame_ms: 20, input_latency_ms: typeof latency === 'number' ? Math.round(latency * 10000) / 10 : null },
     audio_out: player.doTre(),
+    audio_device: { headphones: $('tai-nghe').checked },   // T5.2: tai nghe → full-duplex; loa → half-duplex (L-09)
     session: phien,
     controls: { vision: trangThaiNhin(), listen: mc.tamNghe ? 'paused' : 'on' },
     sharing: mh.stream ? { active: true, width: mh.nguon?.rong, height: mh.nguon?.cao, surface: mh.nguon?.displaySurface } : { active: false },
@@ -621,6 +622,7 @@ const ketNoi = new KetNoi({
         sel.textContent = '';
         for (const p of m.profiles ?? []) sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
         tinhNang = { barge_in: true, ...m.features };
+        if (m.audio_device) $('tai-nghe').checked = !!m.audio_device.headphones;
         if (m.health) veHeThong(m.health);
         if (m.privacy) {
           $('noi-xu-ly').textContent = m.privacy.llm ?? 'nhà cung cấp xử lý';
@@ -716,9 +718,19 @@ const ketNoi = new KetNoi({
       case 'tts_end':
         player.ketThucCau(m.turn, m.seg);
         break;
-      case 'tts_stop':
-        dem.ttsStop++;
+      case 'tts_stop': {
+        // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
+        const t0 = performance.now();
         player.dung(m.turn);
+        dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
+        if (dem.dungLoaMs.length > 50) dem.dungLoaMs.shift();
+        dem.ttsStop++;
+        break;
+      }
+      case 'audio_device':
+        tinhNang = { ...tinhNang, barge_in: !!m.barge_in };
+        $('tai-nghe').checked = !!m.headphones;
+        veXuLy();
         break;
       case 'cost':
         veChiPhi(m);
@@ -781,6 +793,10 @@ $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
 $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
 $('ho-so').onchange = (e) => ketNoi.guiJson({ type: 'profile_set', id: e.target.value });
+$('tai-nghe').onchange = (e) => {
+  ketNoi.guiJson({ type: 'audio_device', headphones: e.target.checked, by: 'page' });
+  nhatKy(e.target.checked ? 'Đang dùng tai nghe: cho phép nói chen.' : 'Dùng loa: không nghe khi trợ lý đang nói.');
+};
 $('btn-gui-ngay-luot').onclick = () => guiNgay('button');
 $('form-chu').onsubmit = (e) => {
   e.preventDefault();
