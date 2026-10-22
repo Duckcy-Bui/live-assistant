@@ -111,6 +111,15 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.draft_save(draft))['code'],'conflict')
         self.assertFalse(self.store.list('chung')['notes']);self.assertFalse(self.provider.calls)
 
+    async def test_save_rejects_boolean_epoch_or_revision(self):
+        await self.enable()
+        draft=(await self.request('draft_new',content=VALUE))['draft']
+        for epoch,revision in ((True,0),(draft['expected_epoch'],False)):
+            reply=await self.request('save',draft_id=draft['draft_id'],content=VALUE,confirmed=True,
+                                     expected_epoch=epoch,expected_revision=revision)
+            self.assertEqual(reply['code'],'invalid')
+        self.assertFalse(self.store.list('chung')['notes'])
+
     async def test_cross_instance_epoch_prevents_cached_get_replay(self):
         note=save(self.store)
         await self.request('get',rid='read',summary_id=note['id'])

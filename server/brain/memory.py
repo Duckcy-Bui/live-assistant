@@ -196,6 +196,8 @@ class MemoryController:
                 return await self._result(msg,draft=self._draft(profile,content(msg.get('content'),self.policy),
                     self._scope(profile,manual=True)))
             elif op=='save':
+                if type(msg.get('expected_epoch')) is not int or type(msg.get('expected_revision')) is not int:
+                    raise MemoryError('invalid_revision')
                 draft=self.drafts.get(msg.get('draft_id'))
                 if draft is None or draft['profile_id']!=profile: raise MemoryError('stale_epoch')
                 if (msg.get('expected_epoch')!=draft['expected_epoch'] or
