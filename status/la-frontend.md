@@ -21,3 +21,4 @@
 - 2026-10-22 20:54:50 +0700 — T5.2 xong phần mình: commit 2df8553 (merge main 7fd49e7). pytest 53/53 (3 lần), smoke Firefox 41/41 (dừng loa <1 ms phía JS), unit 19/19, prototype 10/10. Bài đo M1–M4: test_duplex_m.py (bridge thật + fixture + FakeBrain + vad_trace) PASS, tts_stop ~500 ms sau khi nói chen. Mặc định không đổi (half_duplex=true khi dùng loa).
 - 2026-10-22 21:00:10 +0700 — bắt đầu T5.4 (bin/la-ctl + endpoint điều khiển có token, phím tắt GNOME)
 - 2026-10-22 21:07:37 +0700 — T5.4 xong phần mình: d225bdc. FakeVoice.finish_control cho la-brain T5.1: 63927e0. pytest 60/60, smoke Firefox 46/46, unit 19/19, prototype 10/10. Không tạo token thật trong test; không gán phím GNOME.
+- 2026-10-22 21:14:00 +0700 — bắt đầu chốt contract quan sát (T5.6) với la-brain

@@ -26,3 +26,5 @@
 - 2026-10-22T20:44:41+07:00 | doing | T5.1: đọc VC01..12 và contract; triển khai sau voice_commands=false, chỉ test offline.
 
 - 2026-10-22T21:12:09.256522+07:00 T5.1 xong source/test, chờ review: 3e881f7; VC01–12 sau voice_commands=false, 82 test brain + 17 integration PASS offline, không API thật. Thêm assistant_done seg_status/unplayed_segs/reason, giữ deferred/failed_segs và cancel_reason.
+
+- 2026-10-22T21:13:53.547820+07:00 Bắt đầu T5.6: đọc observe-mode, chốt contract frontend, runtime sau observe=false; test offline, không API. T5.1 3e881f7 đã lead review đạt, chờ gộp sau lượt đo voice.
