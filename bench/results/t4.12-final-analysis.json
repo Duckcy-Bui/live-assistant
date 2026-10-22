@@ -1,0 +1,74 @@
+{
+  "source_reports": {
+    "t4.12-final-20261022-32.json": "a9111744c049a1ee9710bc9385b228cd412e7b7d04f36026bf35e74a8cac73a8",
+    "t4.12-final-usage-before.json": "eade9989ed8fe4d7b26d9b7044af48dde8a24f98599fc617fca5d40522e23169",
+    "t4.12-final-usage-after.json": "a47765b7cb1e30906f23d539405ae0ec6da72c56954b36bd011533ae55bceb2e",
+    "t4.12-final-usage-diff.json": "b21103b1ed7c9a245305f94519b6d8b2aea6b5e26a8c97de136656e938e22af4",
+    "t4.12-final-runtime.json": "d714ada90119d6d0515f0fc85139f74ee9695eba7a2996dbe1f67a7553f39ba9",
+    "t4.12-final-watch.jsonl": "b33512ccea1811868e1398b9f00a8247e97217c8c860b74b501b1d58c814e07e"
+  },
+  "server_revision": "5b4fff4",
+  "completed_turns": 32,
+  "session_duration_s": 676.1838851270004,
+  "microphone_packets_sent": 33808,
+  "model_counts": {
+    "claude-haiku-4-5-20251001": 32
+  },
+  "segment_status_counts": {
+    "played": 73
+  },
+  "n_over_6000ms": {
+    "key": 7
+  },
+  "think_requests": [
+    {
+      "id": "C04",
+      "turn": 8,
+      "stt": "Mỹ thủy trang này đang nghe ở địa chỉ nào?",
+      "model": "claude-haiku-4-5-20251001",
+      "case_started_ms": 1792680004319.67,
+      "case_finished_ms": 1792680023230.1414
+    },
+    {
+      "id": "N04",
+      "turn": 25,
+      "stt": "Nhi tĩ đọc mã mẫu đã đủ để ghi nghiệm thu chưa?",
+      "model": "claude-haiku-4-5-20251001",
+      "case_started_ms": 1792680353350.4138,
+      "case_finished_ms": 1792680373479.465
+    }
+  ],
+  "usage_diff": {
+    "from": "2026-10-22T21:35:15+07:00",
+    "to": "2026-10-22T21:49:05+07:00",
+    "shop_delta_vnd": 604.383,
+    "ledger_delta_vnd": 695.6112,
+    "diff_vnd": 91.2282,
+    "diff_pct": 15.09,
+    "within_10pct": false,
+    "ledger_unknown_delta_vnd": 172.7988,
+    "ledger_known_delta_vnd": 522.8124,
+    "shop_minus_known_vnd": 81.5706,
+    "unknown_billed_ratio": 0.472,
+    "ledger_delta_by_status": {
+      "estimated": {
+        "count": 97,
+        "vnd": 522.8124
+      },
+      "final": {
+        "count": 8,
+        "vnd": 0.0
+      },
+      "unknown": {
+        "count": 12,
+        "vnd": 172.7988
+      }
+    }
+  },
+  "acceptance": "UNASSESSED",
+  "control_flags": {
+    "health_not_ready": [],
+    "connection_closed_early": false,
+    "ack_callback_errors": []
+  }
+}
