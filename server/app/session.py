@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import math
+import re
 import time
 from collections import OrderedDict, deque
 from dataclasses import dataclass
@@ -105,6 +106,22 @@ class Frame:
 
 OBS_KEYS = ("source_epoch", "baseline_id", "revision")
 OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms", "visible", "frame_seq")
+
+
+_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
+PROFILE_IDS = ("code", "nestwidget", "viet-tai-lieu", "chung")
+# brain.md mục 9 / websocket.md 4.15 v2: một cổng memory_request; tầng /ws chỉ kiểm phong bì.
+MEMORY_OPS = ("list", "get", "set_enabled", "draft_new", "summarize", "save", "discard", "delete_preview",
+              "delete", "recall")
+
+
+def _memory_envelope_invalid(msg: dict) -> str | None:
+    """Lý do phong bì sai, hoặc None. Nội dung chi tiết do brain kiểm."""
+    if msg.get("op") not in MEMORY_OPS:
+        return "op không hợp lệ"
+    if msg.get("profile_id") not in PROFILE_IDS:
+        return "profile_id không hợp lệ"
+    return None
 
 
 def _obs_meta(msg: dict) -> dict | None:
@@ -497,6 +514,21 @@ class AppSession:
         else:
             self.stats.frames_unchanged_rejected += 1
         fut.set_result(f if ok else None)
+
+    async def on_memory(self, msg: dict) -> bool:
+        """memory_request (websocket.md 4.15 v2): kiểm phong bì rồi chuyển nguyên cho brain, kể cả sau Dừng phiên.
+        Trả False nếu không có request_id hợp lệ (tầng /ws báo bad_packet)."""
+        rid = msg.get("request_id")
+        if not (isinstance(rid, str) and _ID_RE.fullmatch(rid)):
+            return False
+        loi = _memory_envelope_invalid(msg)
+        if loi:
+            await self.send({"type": "memory_result", "request_id": rid, "op": msg.get("op") if isinstance(msg.get("op"), str) else None,
+                             "profile_id": msg.get("profile_id") if msg.get("profile_id") in PROFILE_IDS else None,
+                             "ok": False, "code": "invalid", "message": loi})
+            return True
+        await self.brain.on_client(dict(msg))
+        return True
 
     async def on_turn_commit(self, msg: dict) -> None:
         """L-17: người dùng bấm gửi ngay. Voice chốt lượt đang chờ; turn_final_ms là lúc máy chủ nhận."""

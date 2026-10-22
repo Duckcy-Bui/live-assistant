@@ -46,7 +46,8 @@ def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3, conf: 
         brain_conf = (conf or {}).get("brain", {})
         obs = bool(brain_conf.get("policy", {}).get("observe", False))
         th = brain_conf.get("observe") if isinstance(brain_conf.get("observe"), dict) else None
-        return lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, obs, th)
+        mem = bool(brain_conf.get("policy", {}).get("memory", False))
+        return lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, obs, th, memory_available=mem)
     if kind != "real":
         raise WiringError(f"brain={kind!r}")
     if not conf:

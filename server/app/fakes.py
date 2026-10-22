@@ -8,8 +8,10 @@ FakeBrain trả lời bằng câu cố định, có nói chen, huỷ, lịch s�
 from __future__ import annotations
 
 import asyncio
+import json
 import math
 import re
+import time
 from array import array
 from dataclasses import dataclass, field
 from typing import Any
@@ -347,9 +349,38 @@ OBS_THRESHOLDS = {"change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min"
                   "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 
 
+MEM_SOURCES = ("user_reported", "assistant_said", "user_confirmed")
+MEM_KEYS = {"title", "goal", "done", "pending", "next_step", "uncertain"}
+MEM_TTL_S = 30 * 24 * 3600
+
+
+def kiem_noi_dung_nho(c: Any) -> str | None:
+    """Giới hạn brain.md mục 9 / memory.md mục 2: trả code lỗi (invalid/too_long/unsafe_content) hoặc None."""
+    if not isinstance(c, dict) or set(c) - MEM_KEYS:
+        return "invalid"
+    title, goal, nxt = c.get("title", ""), c.get("goal", ""), c.get("next_step", "")
+    done, pending, uncertain = c.get("done", []), c.get("pending", []), c.get("uncertain", [])
+    if not all(isinstance(x, str) for x in (title, goal, nxt)) or not all(isinstance(x, list) for x in (done, pending, uncertain)):
+        return "invalid"
+    if not all(isinstance(d, dict) and set(d) <= {"text", "source"} and isinstance(d.get("text"), str)
+               and d.get("source") in MEM_SOURCES for d in done):
+        return "invalid"
+    if not all(isinstance(x, str) for x in pending + uncertain):
+        return "invalid"
+    if len(title) > 80 or len(title.split()) > 8 or len(nxt) > 160 or len(done) > 3 or len(pending) > 2 or len(uncertain) > 2:
+        return "too_long"
+    chu = [title, goal, nxt, *(d["text"] for d in done), *pending, *uncertain]
+    if sum(map(len, chu)) > 1500:
+        return "too_long"
+    if any("sk-" in x or "password" in x.lower() or "mật khẩu" in x.lower() for x in chu):   # bộ lọc giả, chỉ để test
+        return "unsafe_content"
+    return None
+
+
 class FakeBrain:
     def __init__(self, ctx: AppSession, voice: Any, think_s: float = 0.3, speed: float = 1.0,
-                 observe_available: bool = False, observe_thresholds: dict | None = None):
+                 observe_available: bool = False, observe_thresholds: dict | None = None,
+                 memory_available: bool = False):
         self.ctx = ctx
         self.voice = voice
         self.think_s = think_s / speed
@@ -365,6 +396,14 @@ class FakeBrain:
         self.obs_thresholds = {**OBS_THRESHOLDS, **(observe_thresholds or {})}
         self.obs_task: asyncio.Task | None = None
         self.obs_log: list[dict] = []
+        # T5.12: kho ghi nhớ giả trong RAM theo brain.md mục 9 (bản thật: la-brain T5.11, data/memory).
+        self.mem_available = memory_available
+        self.mem_prefs = {p["id"]: {"enabled": False, "epoch": 0} for p in PROFILES}
+        self.mem_notes: dict[str, dict[str, dict]] = {p["id"]: {} for p in PROFILES}
+        self.mem_drafts: dict[str, dict] = {}
+        self.mem_tokens: dict[str, dict] = {}
+        self.mem_cache: dict[str, tuple[str, list[dict]]] = {}
+        self.mem_seq = 0
 
     def _obs_cfg(self) -> dict:
         return {"available": self.obs_available, "enabled": self.obs_enabled, "paused_reason": None, **self.obs_thresholds}
@@ -386,8 +425,149 @@ class FakeBrain:
             self.obs_log.append({"event": "cancelled", "key": key})
             raise
 
+    def _mem_state(self) -> dict:
+        return {"available": self.mem_available,
+                "profiles": {p: {**v, "count": len(self.mem_notes[p])} for p, v in self.mem_prefs.items()}}
+
+    def _mem_id(self, prefix: str) -> str:
+        self.mem_seq += 1
+        return f"{prefix}{self.mem_seq}"
+
+    def _mem_draft(self, pid: str, content: dict, scope: dict, summary_id: str | None, revision: int) -> dict:
+        did = self._mem_id("d")
+        d = {"draft_id": did, "summary_id": summary_id or self._mem_id("n"), "profile_id": pid, "content": content,
+             "scope": scope, "expected_epoch": self.mem_prefs[pid]["epoch"], "expected_revision": revision,
+             "can_save": self.mem_prefs[pid]["enabled"]}
+        self.mem_drafts[did] = d
+        return d
+
+    async def _mem(self, msg: dict) -> None:
+        """Kho giả: quản lý không gọi LLM/TTS; summarize giả dựng nháp từ lịch sử (bản thật gọi Haiku)."""
+        rid, op, pid = msg["request_id"], msg["op"], msg["profile_id"]
+        dau = json.dumps(msg, sort_keys=True, ensure_ascii=False)
+        if rid in self.mem_cache:                       # cùng request_id: cùng payload trả lại, khác payload là conflict
+            cu, ket = self.mem_cache[rid]
+            for m in (ket if cu == dau else [{"type": "memory_result", "request_id": rid, "op": op, "profile_id": pid,
+                                                "ok": False, "code": "conflict"}]):
+                await self.ctx.send(m)
+            return
+        out: list[dict] = []
+        kq = lambda ok, **kw: {"type": "memory_result", "request_id": rid, "op": op, "profile_id": pid, "ok": ok, **kw}
+        pref, notes = self.mem_prefs[pid], self.mem_notes[pid]
+        now_s = int(time.time())
+        state = lambda: {"enabled": pref["enabled"], "epoch": pref["epoch"]}
+        if not self.mem_available:
+            out.append(kq(False, code="disabled", message="Ghi nhớ chưa được bật."))
+        elif op == "list":
+            out.append(kq(True, state=state(), warnings=[], notes=sorted(
+                ({"id": k, "revision": v["revision"], "title": v["content"].get("title", ""), "scope": v["scope"],
+                  "updated_at": v["updated_at"], "expires_at": v["expires_at"]} for k, v in notes.items()),
+                key=lambda n: -n["updated_at"])))
+        elif op == "get":
+            n = notes.get(msg.get("summary_id"))
+            if n is None:
+                out.append(kq(False, code="not_found"))
+            else:
+                d = self._mem_draft(pid, dict(n["content"]), n["scope"], n["id"], n["revision"])
+                out.append(kq(True, note=n, draft=d))
+        elif op == "set_enabled":
+            if not isinstance(msg.get("enabled"), bool) or msg.get("expected_epoch") != pref["epoch"]:
+                out.append(kq(False, code="conflict" if isinstance(msg.get("enabled"), bool) else "invalid"))
+            else:
+                pref.update(enabled=msg["enabled"], epoch=pref["epoch"] + 1)   # bật/tắt đổi epoch: chặn nháp cũ lưu muộn
+                out += [kq(True, state=state()), {"type": "memory_state", **self._mem_state()}]
+        elif op == "draft_new":
+            loi = kiem_noi_dung_nho(msg.get("content"))
+            if loi:
+                out.append(kq(False, code=loi))
+            else:
+                scope = {"kind": "manual", "start_ms": None, "end_ms": None, "message_count": 0, "interrupted_count": 0,
+                         "missing_ack_count": 0}
+                out.append(kq(True, draft=self._mem_draft(pid, msg["content"], scope, None, 0)))
+        elif op == "summarize":
+            if not self.ctx.active:
+                out.append(kq(False, code="stopped", message="Phiên đã dừng; không tạo tóm tắt mới."))
+            elif pid != self.profile["id"]:
+                out.append(kq(False, code="invalid", message="Chỉ tóm tắt hồ sơ đang trò chuyện."))
+            else:
+                await self.ctx.send(kq(True, pending=True))
+                nguoi = [h["text"] for h in self.history if h["role"] == "user"][-3:]
+                content = {"title": f"Buổi {self.profile['name']}"[:80], "goal": nguoi[-1] if nguoi else "", "done": [],
+                           "pending": [], "next_step": "", "uncertain": ["Bản giả: chưa có model tóm tắt."]}
+                scope = {"kind": "available_session", "start_ms": now_ms(), "end_ms": now_ms(),
+                         "message_count": len(self.history), "interrupted_count": 0, "missing_ack_count": 0}
+                out.append(kq(True, pending=False, draft=self._mem_draft(pid, content, scope, None, 0)))
+        elif op == "save":
+            d = self.mem_drafts.get(msg.get("draft_id"))
+            loi = kiem_noi_dung_nho(msg.get("content"))
+            if msg.get("confirmed") is not True:
+                out.append(kq(False, code="invalid", message="Cần xác nhận lưu."))
+            elif not pref["enabled"]:
+                out.append(kq(False, code="disabled"))
+            elif d is None or d["profile_id"] != pid:
+                out.append(kq(False, code="not_found"))
+            elif loi:
+                out.append(kq(False, code=loi))
+            elif msg.get("expected_epoch") != pref["epoch"] or msg.get("expected_epoch") != d["expected_epoch"] \
+                    or msg.get("expected_revision") != d["expected_revision"] \
+                    or notes.get(d["summary_id"], {"revision": 0})["revision"] != d["expected_revision"]:
+                out.append(kq(False, code="conflict"))
+            else:
+                cu = notes.get(d["summary_id"])
+                n = {"version": 1, "id": d["summary_id"], "session_id": self.ctx.id, "profile_id": pid,
+                     "revision": d["expected_revision"] + 1, "created_at": cu["created_at"] if cu else now_s,
+                     "updated_at": now_s, "expires_at": now_s + MEM_TTL_S, "confirmed": True,
+                     "content": msg["content"], "scope": d["scope"]}
+                notes[n["id"]] = n
+                del self.mem_drafts[d["draft_id"]]
+                removed = 0
+                while len(notes) > 20:                  # giữ tối đa 20 bản: bỏ bản cũ nhất, có báo
+                    del notes[min(notes, key=lambda k: notes[k]["updated_at"])]
+                    removed += 1
+                out += [kq(True, note=n, state=state(), removed_count=removed), {"type": "memory_state", **self._mem_state()}]
+        elif op == "discard":
+            ok = self.mem_drafts.pop(msg.get("draft_id"), None) is not None
+            out.append(kq(ok, **({} if ok else {"code": "not_found"})))
+        elif op == "delete_preview":
+            sid = msg.get("summary_id")
+            ids = list(notes) if sid is None else ([sid] if sid in notes else [])
+            if not ids:
+                out.append(kq(False, code="not_found"))
+            else:
+                tok = self._mem_id("t")
+                self.mem_tokens[tok] = {"profile_id": pid, "epoch": pref["epoch"], "ids": ids}
+                out.append(kq(True, confirm_token=tok, count=len(ids), expected_epoch=pref["epoch"],
+                              titles=[notes[i]["content"].get("title", "") for i in ids]))
+        elif op == "delete":
+            t = self.mem_tokens.pop(msg.get("confirm_token"), None)
+            if msg.get("confirmed") is not True:
+                out.append(kq(False, code="invalid", message="Cần xác nhận xóa."))
+            elif t is None or t["profile_id"] != pid or t["epoch"] != pref["epoch"] or any(i not in notes for i in t["ids"]):
+                out.append(kq(False, code="conflict"))
+            else:
+                for i in t["ids"]:
+                    del notes[i]
+                pref["epoch"] += 1                         # xoá đổi epoch: tác vụ/nháp cũ không lưu lại được
+                for d in [d for d in self.mem_drafts.values() if d["profile_id"] == pid]:
+                    del self.mem_drafts[d["draft_id"]]
+                out += [kq(True, deleted_count=len(t["ids"]), state=state()), {"type": "memory_state", **self._mem_state()}]
+        elif op == "recall":
+            if not pref["enabled"]:
+                out.append(kq(False, code="disabled"))
+            elif not notes:
+                out.append(kq(True, text="Chưa có ghi chú cho hồ sơ này. Bạn nhắc lại việc đang dở nhé."))
+            else:
+                n = max(notes.values(), key=lambda v: v["scope"].get("end_ms") or 0)
+                c = n["content"]
+                ngay = time.strftime("%d/%m", time.localtime(n["updated_at"]))
+                out.append(kq(True, text=f"Theo ghi chú ngày {ngay}: {c.get('title', '')}. Bước tiếp theo: {c.get('next_step') or 'chưa rõ'}."))
+        self.mem_cache[rid] = (dau, out)
+        for m in out:
+            await self.ctx.send(m)
+
     def welcome_info(self) -> dict:
-        return {"profile": dict(self.profile), "profiles": [dict(p) for p in PROFILES], "observe": self._obs_cfg()}
+        return {"profile": dict(self.profile), "profiles": [dict(p) for p in PROFILES], "observe": self._obs_cfg(),
+                "memory": self._mem_state()}
 
     def resume_messages(self) -> list[dict]:
         return [{"type": "history", "items": self.history[-40:]}, self._cost(None)]
@@ -413,6 +593,8 @@ class FakeBrain:
             self._start(turn, msg["text"])
         elif t in ("interrupt", "session_stop"):
             await self._cancel("user_stop")
+        elif t == "memory_request":
+            await self._mem(msg)
         elif t == "observe_set":
             await self._set_obs(msg.get("enabled"))
         elif t == "observe_candidate":
@@ -517,6 +699,8 @@ class FakeBrain:
                 "day_cap": 20000, "hour_rate": None, "estimated": True, "last": last}
 
 
-def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000, observe: bool = False):
+def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000, observe: bool = False,
+                   memory: bool = False):
     cfg = FakeVoiceConfig(speed=speed, end_silence_ms=end_of_turn_ms)
-    return (lambda hooks: FakeVoice(hooks, cfg)), (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, observe))
+    return (lambda hooks: FakeVoice(hooks, cfg)), \
+        (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, observe, memory_available=memory))

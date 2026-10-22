@@ -459,13 +459,17 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 
 **Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(**config)`, tầng /ws gửi nguyên các khoá:
 ```json
-{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
+{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null, "retry_at_ms": null,
  "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
  "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 ```
 - "Ổn định" nghĩa là `stable_samples` lần lấy mẫu liền nhau đều đổi < `stable_delta_bp` so với mẫu trước, **và** `stable_ms ≥ stable_ms_min`. Trang dùng `stable_delta_bp` cả cho nhánh `observe_invalidate changed`.
 - `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
-- `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
+- `paused_reason`: brain đặt; trang chỉ hiển thị.
+  - `null`: không bị chặn, hoặc chưa biết.
+  - `"budget"`: hết quỹ tiền quan sát trong 60 phút trượt.
+  - `"rate_limit"`: chạm trần số lần trong 60 phút trượt (12 lần xem / 6 lần nói / 24 lần xin khung).
+- `retry_at_ms`: số hoặc `null`. Mốc **giờ máy chủ** (ms Unix) mà một suất được mở lại, tính từ lúc các lượt cũ hết hạn trong cửa sổ trượt, không hẹn cứng 60 phút. Không biết thì `null`. Trang quy về giờ trang bằng offset ping (mục 4.2) trước khi hiển thị.
 
 **Chữ trạng thái** (observe-mode.md mục 6; chỉ hiện chữ, không đọc thành tiếng, không thay đèn nhìn/nghe):
 | Điều kiện ở trang | Chữ |
@@ -474,6 +478,10 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 | `enabled` và đủ điều kiện | "Đã bật tự quan sát cho cửa sổ đang chia sẻ." |
 | `enabled` mà đang tạm dừng nghe | "Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe." |
 | `paused_reason = "budget"` | "Đã hết ngân sách tự quan sát trong giờ này." |
+| `paused_reason = "rate_limit"` | "Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động." (có `retry_at_ms` thì thêm giờ mở lại) |
+| `paused_reason` lạ | "Tự quan sát đang tạm ngừng." |
+
+Thứ tự ưu tiên đầy đủ và các câu khác (đang cập nhật, chưa chia sẻ, tạm dừng nhìn, trang ẩn, đang trò chuyện): ui-copy mục 8.
 
 **Mốc chuẩn (baseline) do trang giữ.** Mốc là ảnh xám thu nhỏ (80 px, như mục 3.3) ở trạng thái **ổn định**, không phải khung gửi gần nhất của hội thoại. Lập mốc mới **không** gửi gì và **không** gọi model.
 
@@ -529,6 +537,58 @@ Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi
 - `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)` → `Frame` có `.observe`, hoặc `None`.
 - `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
+
+### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 đã chốt với la-brain theo brain.md mục 9; mặc định tắt)
+Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
+- **Brain giữ kho ghi chú** (T5.11). Trang chỉ gửi yêu cầu và hiển thị.
+- **Quản lý (list/get/set_enabled/draft_new/save/delete) chạy cục bộ, không gọi API**, và vẫn dùng được sau Dừng phiên. Chỉ `summarize` gọi model; `summarize` chỉ chạy khi phiên đang hoạt động, cho hồ sơ hội thoại hiện tại.
+- Không có đường dẫn hay ID do trang tự đặt: ID ghi chú, `draft_id`, `epoch`, `revision`, `confirm_token` đều do brain tạo. Kho không mở qua URL.
+- **Nội dung ghi chú là dữ liệu không đáng tin:** trang chỉ hiển thị bằng văn bản thuần (`textContent`), không bao giờ dùng HTML.
+
+**Một cổng hai chiều.**
+- Trang → máy chủ: `{"type": "memory_request", "request_id", "op", "profile_id"?, ...}`.
+  - Tầng /ws **chỉ kiểm phong bì**: `request_id` là chuỗi 1–64 ký tự `[A-Za-z0-9_-]` do trang sinh; `op` thuộc danh sách dưới; `profile_id` (nếu có) là một trong 4 ID L-08; message ≤64 KB.
+  - Phong bì hợp lệ thì tầng /ws `await brain.on_client(msg)` nguyên văn, kể cả khi phiên đã dừng.
+- Máy chủ → trang: `{"type": "memory_result", "request_id", "op", "ok", "code"?, "message"?, "profile_id"?, ...}`.
+  - Gửi lại cùng `request_id` thì brain trả kết quả cũ, không làm hai lần.
+  - Việc do máy chủ khởi xướng (VC-14 bằng giọng nói, trạng thái đổi) dùng `memory_result` với `"request_id": null`.
+- Phong bì sai: có `request_id` hợp lệ thì tầng /ws trả `memory_result {ok: false, code: "invalid"}`, không thì `notice bad_packet`.
+
+**Chi tiết op, trường và mã lỗi: theo `docs/contracts/brain.md` mục 9 (la-brain).** Tóm tắt phần trang dùng:
+- **Trạng thái:** `welcome.memory` và message đẩy `memory_state`: `{available, profiles: {id: {enabled, epoch, count}}}`. Cổng chính `[brain.policy].memory = false`; bật riêng từng hồ sơ. `available = false` thì trang ẩn mục "Ghi nhớ".
+- **Nội dung:** `{title, goal, done: [{text, source}], pending: [str], next_step, uncertain: [str]}`. `source` ∈ `user_reported` | `assistant_said` | `user_confirmed`. `title` ≤8 từ/80 ký tự; `done` ≤3; `pending` ≤2; `next_step` ≤160; `uncertain` ≤2; tổng ≤1.500 ký tự.
+- **`scope`** (chỉ đọc): `{kind: available_session | tail_only | manual, start_ms, end_ms, message_count, interrupted_count, missing_ack_count}`.
+- **`draft`:** `{draft_id, summary_id, profile_id, content, scope, expected_epoch, expected_revision, can_save}`. Khi lưu, trang dùng đúng `expected_*` lấy từ draft, không tự thay bằng `epoch` mới.
+- **`note`** đầy đủ có `revision`, `created_at`/`updated_at`/`expires_at` tính bằng **giây** Unix (trang hiển thị giờ địa phương). `list.notes` chỉ có `id, revision, title, scope, updated_at, expires_at`.
+
+| `op` | Trang gửi | `memory_result` khi `ok` |
+|---|---|---|
+| `list` | — | `state {enabled, epoch}`, `notes`, `warnings` |
+| `get` | `summary_id` | `note`, `draft`. Nút "Xem" gửi `discard` cho draft ngay sau khi hiện; "Sửa" mới giữ draft |
+| `set_enabled` | `enabled, expected_epoch` | `state` |
+| `draft_new` | `content` | `draft` (ghi tay; trang lưu ngay khi người dùng đã bấm Lưu) |
+| `summarize` | `speak` (nút: `false`) | lần 1 `pending: true`; lần 2 `pending: false` + `draft`. Chỉ cho hồ sơ đang trò chuyện, khi phiên đang chạy |
+| `save` | `draft_id, content, expected_epoch, expected_revision, confirmed: true` | `note`, `state`, `removed_count` |
+| `discard` | `draft_id` | — |
+| `delete_preview` | `summary_id` hoặc `null` (cả hồ sơ) | `confirm_token, count, titles, expected_epoch` |
+| `delete` | `confirm_token, confirmed: true` | `deleted_count`, `state` |
+| `recall` | `speak` (nút: `false`) | `text` (ghép tại máy, không LLM) |
+
+- Cùng `request_id` + cùng payload: trả lại kết quả cũ. Cùng `request_id` + payload khác: `conflict`. Việc do máy chủ khởi xướng (VC-14/recall bằng giọng nói) dùng `request_id: null`.
+- **Mã lỗi:** `disabled, stopped, busy, budget, conflict, not_found, expired, invalid, unsafe_content, io` (thêm `too_long` cho vượt giới hạn).
+
+**Câu chữ trên trang** (memory.md, ui-copy):
+| Tình huống | Chữ |
+|---|---|
+| `save ok` | "Đã lưu ghi chú cho hồ sơ {tên}." |
+| `save` lỗi | "Chưa lưu được ghi chú buổi này." |
+| `disabled` | "Ghi nhớ đang tắt cho hồ sơ này." |
+| `delete ok` | "Đã xóa ghi chú." / "Đã xóa {n} ghi chú của hồ sơ {tên}." |
+| `delete` lỗi | "Chưa xóa xong." |
+| Danh sách rỗng | "Chưa có ghi chú cho hồ sơ này." |
+| Nhãn nháp | "Chưa lưu" |
+
+Các trường hợp khác (vd `budget`), trang hiện `message` của brain.
 
 ## 5. Kết nối lại
 **Trang:**
