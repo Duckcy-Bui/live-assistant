@@ -36,6 +36,23 @@ HALLUCINATION_PHRASES = (
 MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ" hoặc "sản phẩm" ×4: Whisper lặp khi gặp nhiễu
 
 
+class SttError(RuntimeError):
+    """STT không chạy được (CUDA OOM, lỗi CUDA, treo quá timeout). kind: 'oom' | 'timeout' | 'cuda' | 'other'."""
+
+    def __init__(self, message: str, kind: str = 'other'):
+        super().__init__(message)
+        self.kind = kind
+
+
+def _kind(e: BaseException) -> str:
+    m = str(e).lower()
+    if 'out of memory' in m:
+        return 'oom'
+    if 'cuda' in m or 'cublas' in m or 'cudnn' in m:
+        return 'cuda'
+    return 'other'
+
+
 @dataclass
 class SttResult:
     text: str
@@ -203,7 +220,38 @@ class Stt:
                          round(cr, 3), rej)
 
     async def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
-        return await asyncio.get_running_loop().run_in_executor(self.pool, self.transcribe_sync, audio, prompt)
+        """Có timeout. Mọi lỗi được gói thành SttError (không chứa audio hay chữ)."""
+        fut = asyncio.get_running_loop().run_in_executor(self.pool, self.transcribe_sync, audio, prompt)
+        try:
+            return await asyncio.wait_for(fut, self.cfg.timeout_s)
+        except asyncio.TimeoutError:
+            # Thread cũ có thể vẫn kẹt trong CUDA: bỏ nó, lần sau chạy trên thread mới.
+            self.pool.shutdown(wait=False, cancel_futures=True)
+            self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='stt')
+            raise SttError(f'Whisper treo quá {self.cfg.timeout_s}s', 'timeout') from None
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            raise SttError(f'Whisper lỗi: {type(e).__name__}', _kind(e)) from e
+
+    def reload_sync(self) -> str:
+        """Nạp lại model (bỏ bản cũ khỏi cache). OOM thì lùi xuống int8_float16 (~1,1 GB). Trả compute_type đã nạp."""
+        import gc
+        for ct in dict.fromkeys([self.cfg.compute_type, 'int8_float16']):
+            with _models_lock:
+                for k in [k for k in _models if k[0] == self.cfg.model and k[1] == self.cfg.device]:
+                    _models.pop(k, None)
+            self.model = None
+            gc.collect()
+            try:
+                from dataclasses import replace
+                cfg = replace(self.cfg, compute_type=ct)
+                self.model = get_model(cfg)
+                return ct
+            except Exception as e:  # noqa: BLE001
+                if _kind(e) != 'oom':
+                    raise
+        raise SttError('nạp lại Whisper vẫn hết VRAM', 'oom')
 
     def close(self) -> None:
         self.pool.shutdown(wait=False, cancel_futures=True)

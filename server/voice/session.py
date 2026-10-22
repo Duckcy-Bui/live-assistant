@@ -8,6 +8,7 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 import time
 from collections import deque
@@ -16,12 +17,14 @@ from collections.abc import Awaitable, Callable
 
 from .config import VoiceConfig
 from .speaker import AudioOut, BudgetGate, SpeechStream
-from .stt import Stt, SttResult
+from .stt import Stt, SttError, SttResult
 from .tts import TtsEngine, make_engine
 from .vad import SR, StreamingVad, VadEvent
 from .wer import normalize
 
 Emit = Callable[[dict], Awaitable[None]]
+log = logging.getLogger('server.voice.session')
+STT_RELOAD_BACKOFF_S = (0.0, 5.0, 30.0)   # T5.18: nạp lại Whisper sau lỗi; lần sau cách lần trước lâu hơn, rồi giữ 30 s
 
 
 def _now_ms() -> float:
@@ -72,6 +75,7 @@ class VoiceSession:
         self.turn: int | None = None
         self.utt_start_ms: float | None = None
         self._tasks: set[asyncio.Task] = set()
+        self._stt_reload: asyncio.Task | None = None   # T5.18: đang nạp lại Whisper sau lỗi
 
     # ---------- API ----------
 
@@ -92,11 +96,21 @@ class VoiceSession:
         if self.half_duplex and echo:
             self.vad_stale = True
             return   # đang nói qua loa: không nghe để khỏi tự ngắt lời mình (spike mục 4)
+        if self.state == 'speaking' and self.stream is not None and self.stream._result.done():
+            self._set_state('idle')   # T5.18: chốt an toàn, stream đã xong mà state còn speaking (half_duplex sẽ câm mãi)
+            echo = time.monotonic() < self.echo_until
         if self.vad_stale:
             self._reset_vad(start)
         # full-duplex: khi loa có thể còn kêu thì dùng ngưỡng *_while_speaking (full-duplex-plan.md)
         self.vad.set_speaking(echo or self.state == 'thinking')
-        for ev in self.vad.push(pcm16):
+        try:
+            events = self.vad.push(pcm16)
+        except Exception as e:  # noqa: BLE001 - T5.18: VAD lỗi thì đặt lại và nghe tiếp, không dừng phiên
+            log.warning('vad lỗi: %s; đặt lại VAD', type(e).__name__)
+            self.vad_stale = True
+            await self.emit({'type': 'voice.error', 'stage': 'vad', 'code': 'vad_reset', 'message': type(e).__name__})
+            return
+        for ev in events:
             await self._on_vad(ev)
 
     def _reset_vad(self, at_sample: int) -> None:
@@ -295,8 +309,39 @@ class VoiceSession:
         m = self.commit_re.search(text)
         return None if m is None else text[:m.start()].rstrip(' ,;:')
 
+    async def _stt(self, audio, prompt) -> SttResult:
+        """T5.18: STT không bao giờ làm dừng phiên. Lỗi/treo -> bỏ lượt ('stt_error'), báo, nạp lại model ở nền."""
+        audio_ms = len(audio) * 1000 // SR
+        if self._stt_reload is not None and not self._stt_reload.done():
+            return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'stt_error')
+        try:
+            return await self.stt.transcribe(audio, prompt)
+        except SttError as e:
+            log.warning('stt lỗi kind=%s; nạp lại model', e.kind)
+            await self.emit({'type': 'voice.error', 'stage': 'stt', 'code': 'stt_failed', 'kind': e.kind})
+            await self.emit({'type': 'voice.notice', 'code': 'stt_recovering', 'kind': e.kind})
+            if self._stt_reload is None or self._stt_reload.done():
+                self._stt_reload = self._spawn(self._reload_stt())
+            return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'stt_error')
+
+    async def _reload_stt(self) -> None:
+        attempt = 0
+        while True:
+            await asyncio.sleep(STT_RELOAD_BACKOFF_S[min(attempt, len(STT_RELOAD_BACKOFF_S) - 1)])
+            attempt += 1
+            try:
+                ct = await asyncio.to_thread(self.stt.reload_sync)   # thread riêng, không dùng pool có thể đang kẹt
+            except Exception as e:  # noqa: BLE001
+                log.warning('nạp lại Whisper lỗi (%s), lần %d; thử lại sau', type(e).__name__, attempt)
+                await self.emit({'type': 'voice.error', 'stage': 'stt', 'code': 'stt_unavailable',
+                                 'kind': getattr(e, 'kind', 'other'), 'attempt': attempt})
+                continue
+            log.warning('đã nạp lại Whisper (compute_type=%s) sau %d lần', ct, attempt)
+            await self.emit({'type': 'voice.notice', 'code': 'stt_recovered', 'compute_type': ct})
+            return
+
     async def _early_stt(self, utt_id: int, rev: int, audio, t_mono_ns: int) -> SttResult:
-        r = await self.stt.transcribe(audio, self.prompt)
+        r = await self._stt(audio, self.prompt)
         if r.rejected is None and utt_id == self.utt_id and rev > self.resumed_after:
             stripped = self._strip_commit_word(r.text)
             if stripped is not None and self.vad.in_speech:
@@ -351,7 +396,7 @@ class VoiceSession:
                 r = None
         self.early = None
         if r is None:
-            r = await self.stt.transcribe(ev.audio, self.prompt)
+            r = await self._stt(ev.audio, self.prompt)
         stt_done_ms = _now_ms()
         if r.rejected is None and self.last_partial and normalize(r.text) == self.last_partial[1]:
             from_rev = self.last_partial[0]   # brain được promote bản soạn sẵn của revision này
