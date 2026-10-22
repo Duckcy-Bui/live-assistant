@@ -509,3 +509,35 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
   - ID không có trong danh sách, hoặc chuỗi không có VieNeu, thì không áp và không có trong tập trả về. Khoá khác bị bỏ qua.
   - Không đổi giọng shop hoặc Piper dự phòng.
   - `meta`/log của câu có `voice` thực dùng.
+
+## 16. Tắt worker VieNeu chắc chắn (T4.43)
+
+**Lỗi RETRY1 T5.20:**
+- uvicorn ≥0.29 (đang dùng 0.54) bắt SIGTERM, tắt êm, trả lại handler cũ (SIG_DFL) rồi phát lại tín hiệu.
+- Tiến trình chết theo SIG_DFL, `atexit` không chạy, nên `stop_all()` không chạy.
+- Worker mồ côi (cha mới là systemd) và vẫn giữ 1.512 MiB.
+
+**Sửa:**
+- **Supervisor:**
+  - `start()` cài handler SIGTERM/SIGHUP ở luồng chính. warmup chạy trước `uvicorn.run`, nên uvicorn lưu handler này làm handler gốc.
+  - Handler gọi `stop_all()` rồi chuyển tiếp tín hiệu, nên mã thoát vẫn là 143.
+  - `stop()`: SIGTERM, chờ ≤`STOP_GRACE_S` = 3 s, rồi SIGKILL; xoá PID file và socket.
+- **Worker** (`--parent-pid`, supervisor tự truyền):
+  - PR_SET_PDEATHSIG = SIGTERM.
+  - Một luồng kiểm mỗi 0,5 s: PID cha đổi, hoặc socket bị xoá hay bị thay (khác inode), thì thoát.
+  - Nhận SIGTERM thì xoá socket của mình rồi thoát ngay.
+  - Chỉ xoá đường dẫn cũ nếu đó là Unix socket của cùng user.
+  - Giọng lạ thì dùng `Ngọc Huyền`, không chết lặp.
+- **PID file** `<socket>.pid` (0600, JSON `{pid, parent, socket, started}`). Trước mỗi lần mở worker, `cleanup_stale()`:
+  - giết worker cũ của cùng socket;
+  - giết worker mồ côi có PID file trong `$XDG_RUNTIME_DIR` mà cha đã chết;
+  - xoá socket mặc định `live-assistant-vieneu-<pid>.sock` của máy chủ đã chết.
+- Chỉ giết tiến trình đúng uid và có `vieneu_worker.py` (kể cả qua wrapper `exec`) với đúng `--socket`. Không đụng worker của máy chủ khác còn sống.
+- `health()['vieneu']` có thêm `pidfile`. Worker chết thì log 10 dòng cuối.
+
+**Đo trên GPU** (`server/voice/spike/worker_shutdown_bench.py`, worker thật, 23/10 00:37):
+- SIGTERM máy chủ: GPU trống sau 0,48 s.
+- SIGKILL máy chủ: GPU trống sau 0,23 s.
+- Khởi động lại nhanh 3 lần (SIGTERM rồi mở ngay): tối đa **1** worker trên GPU.
+- Số liệu ở `data/tts-bench/t4.43-shutdown-0037.json`.
+- Test offline với worker `--fake`: 11 test (SIGTERM/SIGKILL ≤5 s, không bao giờ 2 worker, dọn worker cũ, không giết tiến trình lạ, không xoá file không phải socket, SIGKILL khi worker treo).

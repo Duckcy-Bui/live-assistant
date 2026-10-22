@@ -8,7 +8,10 @@ Yêu cầu: {"op": "synth", "text": "...", "voice": "Ngọc Huyền"} hoặc {"o
 Client đóng kết nối giữa chừng thì worker dừng sinh tiếng ngay (chạy trong máy nên không tốn tiền).
 Các yêu cầu synth được xếp hàng, chạy lần lượt (RTF ~0,6 nên vẫn kịp phát).
 
-  python server/voice/vieneu_worker.py --socket /run/user/1000/x.sock [--device cuda] [--fake]
+Tự thoát (T4.43) khi: tiến trình cha chết (PR_SET_PDEATHSIG + kiểm PID cha mỗi 0,5 s, cần --parent-pid), socket của
+mình bị xoá hoặc bị thay, hoặc nhận SIGTERM (xoá socket rồi thoát ngay, CUDA được giải phóng khi tiến trình hết).
+
+  python server/voice/vieneu_worker.py --socket /run/user/1000/x.sock [--device cuda] [--parent-pid PID] [--fake]
 """
 from __future__ import annotations
 
@@ -16,12 +19,57 @@ import argparse
 import asyncio
 import json
 import os
+import signal
+import stat
 import struct
 import sys
 import threading
 import time
 
 OUT_RATE = 24000
+
+
+WATCH_S = 0.5
+
+
+def die_with_parent(parent: int) -> None:
+    """Linux: nhận SIGTERM khi cha chết. Cha chết trước lúc đặt thì thoát luôn."""
+    try:
+        import ctypes
+        ctypes.CDLL('libc.so.6', use_errno=True).prctl(1, signal.SIGTERM)   # PR_SET_PDEATHSIG = 1
+    except Exception:  # noqa: BLE001 - không phải Linux: còn luồng theo dõi bên dưới
+        pass
+    if os.getppid() != parent:
+        os._exit(0)
+
+
+def _socket_inode(path: str) -> int | None:
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return None
+    return st.st_ino if stat.S_ISSOCK(st.st_mode) else None
+
+
+def watchdog(parent: int | None, path: str, ino: int) -> None:
+    """Cha đổi (bị nhận nuôi) hoặc socket không còn là của mình -> thoát."""
+    while True:
+        time.sleep(WATCH_S)
+        if parent is not None and os.getppid() != parent:
+            os._exit(0)
+        if _socket_inode(path) != ino:
+            os._exit(0)
+
+
+def remove_stale_socket(path: str) -> None:
+    """Chỉ xoá Unix socket của user này; file thường/symlink/của người khác thì từ chối."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return
+    if not stat.S_ISSOCK(st.st_mode) or st.st_uid != os.getuid():
+        raise SystemExit(f'{path} không phải socket của mình, không xoá')
+    os.unlink(path)
 
 
 def frame(kind: bytes, payload: bytes) -> bytes:
@@ -37,12 +85,16 @@ class RealBackend:
         self.tts = Vieneu(mode='v3turbo', device=device)
         self.in_rate = self.tts.sample_rate
         self.voices = [v[1] if isinstance(v, (tuple, list)) else v for v in self.tts.list_preset_voices()]   # (nhãn, id) -> id
+        if default_voice not in self.voices:     # giọng lạ: không chết lặp vô hạn, lùi về giọng chính L-37
+            fb = 'Ngọc Huyền' if 'Ngọc Huyền' in self.voices else self.voices[0]
+            print(f'giọng {default_voice!r} không có trong gói, dùng {fb!r}', file=sys.stderr, flush=True)
+            default_voice = fb
         self.default_voice = default_voice
         self._voice_cache = {}
         self.name = 'vieneu-v3-turbo'
 
     def _voice(self, name):
-        name = name or self.default_voice
+        name = name if name in self.voices else self.default_voice
         if name not in self._voice_cache:
             self._voice_cache[name] = self.tts.get_preset_voice(name)
         return self._voice_cache[name]
@@ -96,7 +148,7 @@ class FakeBackend:
             time.sleep(m / OUT_RATE * self.rtf)
 
 
-async def serve(backend, path: str) -> None:
+async def serve(backend, path: str, parent: int | None = None) -> None:
     lock = asyncio.Lock()
     started = time.monotonic()
     count = {'synth': 0, 'cancelled': 0}
@@ -166,14 +218,24 @@ async def serve(backend, path: str) -> None:
             except Exception:  # noqa: BLE001
                 pass
 
-    if os.path.exists(path):
-        os.unlink(path)
+    remove_stale_socket(path)
     old = os.umask(0o177)
     try:
         server = await asyncio.start_unix_server(handle, path=path)
     finally:
         os.umask(old)
-    print(json.dumps({'ready': True, 'socket': path, 'backend': backend.name}), flush=True)
+    ino = _socket_inode(path)
+
+    def on_term(*_):
+        if _socket_inode(path) == ino:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+        os._exit(0)
+    signal.signal(signal.SIGTERM, on_term)
+    threading.Thread(target=watchdog, args=(parent, path, ino), daemon=True).start()
+    print(json.dumps({'ready': True, 'socket': path, 'backend': backend.name, 'pid': os.getpid()}), flush=True)
     async with server:
         await server.serve_forever()
 
@@ -184,14 +246,17 @@ def main() -> int:
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--voice', default='Ngọc Huyền')
     ap.add_argument('--fake', action='store_true')
+    ap.add_argument('--parent-pid', type=int)
     a = ap.parse_args()
+    if a.parent_pid:
+        die_with_parent(a.parent_pid)              # đặt trước khi nạp model: cha chết lúc đang nạp cũng thoát
     os.environ.setdefault('HF_HUB_OFFLINE', '1')
     backend = FakeBackend() if a.fake else RealBackend(a.device, a.voice)
     if not a.fake:   # làm nóng: lượt đầu không chậm
         for _ in backend.synth('Xin chào.', None, threading.Event()):
             pass
     try:
-        asyncio.run(serve(backend, a.socket))
+        asyncio.run(serve(backend, a.socket, a.parent_pid))
     except KeyboardInterrupt:
         pass
     return 0

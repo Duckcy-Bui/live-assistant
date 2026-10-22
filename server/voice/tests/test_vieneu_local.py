@@ -7,6 +7,7 @@ import shutil
 import struct
 import sys
 import tempfile
+import threading
 import time
 
 import pytest
@@ -530,3 +531,221 @@ def test_new_voice_applies_from_next_sentence(sockdir):
     finally:
         vl._SUPERVISORS.pop(path, None)
     assert seen == ['Ngọc Huyền', 'Thục Đoan'] and meta['voice'] == 'Ngọc Huyền'
+
+
+# ---------- T4.43: tắt worker khi máy chủ chết, dọn worker cũ, không bao giờ 2 worker ----------
+
+SERVER_PY = r'''
+import os, sys
+sys.path.insert(0, {root!r})
+import uvicorn
+from starlette.applications import Starlette
+from server.voice.config import TtsConfig
+from server.voice.tts.vieneu_local import supervisor_for
+sup = supervisor_for(TtsConfig(engine='vieneu_local', worker_python=sys.executable, worker_socket=sys.argv[1],
+                               worker_device='cpu', worker_args=('--fake',)))
+sup.start()
+assert sup.wait_ready(20)
+print('WORKER', sup.health()['pid'], flush=True)
+uvicorn.run(Starlette(), host='127.0.0.1', port=0, log_level='warning')
+'''
+
+
+def _workers_for(sock):
+    out = []
+    for d in os.listdir('/proc'):
+        if d.isdigit() and vl._alive(int(d)) and vl._is_our_worker(int(d), sock):
+            out.append(int(d))
+    return out
+
+
+def _start_server(tmpdir, sock):
+    import subprocess
+    from pathlib import Path
+    script = Path(tmpdir) / 'srv.py'
+    script.write_text(SERVER_PY.format(root=str(Path(__file__).resolve().parents[3])))
+    p = subprocess.Popen([sys.executable, str(script), sock], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True, env={**os.environ, 'CUDA_VISIBLE_DEVICES': ''})
+    for line in p.stdout:
+        if line.startswith('WORKER'):
+            return p, int(line.split()[1])
+    raise AssertionError(f'máy chủ thử không lên (mã {p.wait()})')
+
+
+def _gone_within(pid, s):
+    deadline = time.monotonic() + s
+    while time.monotonic() < deadline:
+        if not vl._alive(pid):
+            return True
+        time.sleep(0.02)
+    return False
+
+
+@pytest.mark.parametrize('sig', ['SIGTERM', 'SIGKILL'])
+def test_server_death_stops_worker_within_5s(sockdir, sig):
+    """RETRY1 T5.20: uvicorn phát lại SIGTERM sau khi tắt êm -> atexit không chạy -> worker mồ côi giữ VRAM."""
+    import signal
+    sock = os.path.join(sockdir, 's.sock')
+    p, wpid = _start_server(sockdir, sock)
+    try:
+        t = time.monotonic()
+        p.send_signal(getattr(signal, sig))
+        p.wait(10)
+        assert _gone_within(wpid, 5.0), f'worker {wpid} còn sống sau {sig}'
+        assert time.monotonic() - t <= 5.0
+        if sig == 'SIGTERM':
+            assert p.returncode == -signal.SIGTERM                  # vẫn chết đúng như SIG_DFL (mã 143)
+            assert not os.path.exists(sock) and not os.path.exists(vl.pidfile_for(sock))
+    finally:
+        if p.poll() is None:
+            p.kill()
+        if vl._alive(wpid):
+            os.kill(wpid, 9)
+
+
+def test_fast_restart_never_two_workers(sockdir):
+    import signal
+    import subprocess
+    sock = os.path.join(sockdir, 'r.sock')
+    seen_max, procs, wpids = 0, [], []
+    stop = threading.Event()
+
+    def sample():
+        nonlocal seen_max
+        while not stop.is_set():
+            seen_max = max(seen_max, len(_workers_for(sock)))
+            time.sleep(0.01)
+    th = threading.Thread(target=sample, daemon=True)
+    th.start()
+    try:
+        p, w = _start_server(sockdir, sock)
+        procs.append(p)
+        wpids.append(w)
+        for _ in range(3):                                      # SIGTERM rồi mở lại ngay, không chờ
+            procs[-1].send_signal(signal.SIGTERM)
+            p, w = _start_server(sockdir, sock)
+            procs.append(p)
+            wpids.append(w)
+        assert len(set(wpids)) == 4 and _workers_for(sock) == [wpids[-1]]
+    finally:
+        stop.set()
+        th.join(2)
+        for p in procs:
+            if p.poll() is None:
+                p.kill()
+            try:
+                p.wait(10)
+            except subprocess.TimeoutExpired:
+                pass
+        for w in wpids:
+            if vl._alive(w):
+                os.kill(w, 9)
+    assert seen_max == 1, f'có lúc {seen_max} worker cùng socket'
+
+
+def _dead_pid():
+    import subprocess
+    p = subprocess.Popen(['true'])
+    p.wait()
+    return p.pid
+
+
+def _orphan_worker(sock):
+    """Worker --fake chạy ngoài supervisor (giả lập worker cũ còn sót), kèm PID file có cha đã chết."""
+    import subprocess
+    w = subprocess.Popen([sys.executable, str(vl.WORKER), '--socket', sock, '--device', 'cpu', '--fake'],
+                         stdout=subprocess.PIPE, text=True)
+    assert '"ready": true' in w.stdout.readline()
+    with open(vl.pidfile_for(sock), 'w') as f:
+        json.dump({'pid': w.pid, 'parent': _dead_pid(), 'socket': sock}, f)
+    return w
+
+
+def test_start_cleans_stale_worker_same_socket(worker):
+    cfg, sup = worker(start=False)
+    old = _orphan_worker(cfg.worker_socket)
+    try:
+        sup.start()
+        assert sup.wait_ready(20)
+        assert old.wait(5) is not None                          # worker cũ đã bị giết trước khi mở cái mới
+        assert _workers_for(cfg.worker_socket) == [sup.health()['pid']] != [old.pid]
+        assert 'đã dọn worker cũ' in sup.health()['last_error']
+        assert json.load(open(vl.pidfile_for(cfg.worker_socket)))['pid'] == sup.health()['pid']
+    finally:
+        if old.poll() is None:
+            old.kill()
+
+
+def test_cleanup_orphans_in_default_dir_only_when_parent_dead(sockdir, monkeypatch):
+    monkeypatch.setenv('XDG_RUNTIME_DIR', sockdir)
+    orphan = _orphan_worker(os.path.join(sockdir, f'{vl.SOCKET_PREFIX}111.sock'))
+    alive_sock = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}222.sock')
+    alive = _orphan_worker(alive_sock)
+    with open(vl.pidfile_for(alive_sock), 'w') as f:            # cha còn sống (chính tiến trình test)
+        json.dump({'pid': alive.pid, 'parent': os.getppid(), 'socket': alive_sock}, f)
+    try:
+        killed = vl.cleanup_stale(os.path.join(sockdir, 'moi.sock'))
+        assert killed == [orphan.pid] and orphan.wait(5) is not None
+        assert alive.poll() is None and os.path.exists(alive_sock)   # của máy chủ khác còn sống: không đụng
+        assert not os.path.exists(os.path.join(sockdir, f'{vl.SOCKET_PREFIX}111.sock'))
+    finally:
+        for w in (orphan, alive):
+            if w.poll() is None:
+                w.kill()
+
+
+def test_cleanup_never_kills_unrelated_process(sockdir):
+    import subprocess
+    sock = os.path.join(sockdir, 'x.sock')
+    other = subprocess.Popen(['sleep', '30'])                     # PID trong file không phải vieneu_worker.py
+    try:
+        with open(vl.pidfile_for(sock), 'w') as f:
+            json.dump({'pid': other.pid, 'parent': _dead_pid(), 'socket': sock}, f)
+        assert vl.cleanup_stale(sock) == [] and other.poll() is None
+    finally:
+        other.kill()
+
+
+def test_socket_path_not_a_socket_is_never_deleted(sockdir):
+    import subprocess
+    path = os.path.join(sockdir, 'thuong.sock')
+    open(path, 'w').write('dữ liệu')
+    assert vl.remove_socket_safely(path) is False and os.path.exists(path)
+    r = subprocess.run([sys.executable, str(vl.WORKER), '--socket', path, '--device', 'cpu', '--fake'],
+                       capture_output=True, text=True, timeout=20)
+    assert r.returncode != 0 and 'không phải socket' in r.stderr and open(path).read() == 'dữ liệu'
+
+
+def test_worker_exits_when_socket_removed(worker, monkeypatch):
+    monkeypatch.setattr(vl, 'RESTART_BACKOFF_S', (30.0,))
+    cfg, sup = worker()
+    pid = sup.health()['pid']
+    os.unlink(cfg.worker_socket)
+    assert _gone_within(pid, 3.0)
+
+
+def test_supervisor_stop_escalates_to_sigkill(worker, monkeypatch):
+    """Worker bỏ qua SIGTERM (giả lập treo trong CUDA) -> SIGKILL sau STOP_GRACE_S."""
+    import signal
+    monkeypatch.setattr(vl, 'STOP_GRACE_S', 0.5)
+    cfg, sup = worker()
+    pid = sup.health()['pid']
+    os.kill(pid, signal.SIGSTOP)                                  # dừng hẳn: không xử lý được SIGTERM
+    t = time.monotonic()
+    sup.stop()
+    assert not vl._alive(pid) and 0.4 <= time.monotonic() - t <= 3.0
+
+
+def test_cleanup_removes_dead_servers_default_sockets_only(sockdir, monkeypatch):
+    import socket as so
+    monkeypatch.setenv('XDG_RUNTIME_DIR', sockdir)
+    dead = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{_dead_pid()}.sock')
+    live = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{os.getppid()}.sock')
+    plain = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{_dead_pid()}x.sock')
+    for path in (dead, live):
+        s = so.socket(so.AF_UNIX)
+        s.bind(path)
+        s.close()
+    open(plain, 'w').close()
+    vl.cleanup_stale(os.path.join(sockdir, 'moi.sock'))
+    assert not os.path.exists(dead) and os.path.exists(live) and os.path.exists(plain)
