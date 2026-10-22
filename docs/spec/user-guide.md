@@ -1,6 +1,6 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-T5.19, cập nhật ngày 22/10/2026 theo L-34/L-35/L-36. Phiên liên tục và bảng tiền từng lượt là yêu cầu mới, **đang triển khai/kiểm ở T5.15–T5.18**, chưa có bằng chứng chạy dài. Các bước đã có vẫn dùng như dưới đây. **Tài liệu chưa phải nghiệm thu GĐ2–4.** **L-36 đang HOLD toàn bộ API thật, kể cả một request thử. Chỉ dùng `--fake` tới khi la-lead thông báo mở lại.** Sonnet tạm ngừng; lệnh nghĩ kỹ chuyển sang Haiku theo bản sửa T4.33 đang triển khai.
+T5.23, cập nhật ngày 22/10/2026 theo L-34–L-37. Giọng chính chuyển sang **VieNeu trong máy, mặc định Ngọc Huyền**; phần nối VieNeu vào app đang triển khai ở T4.40. Phiên liên tục và bảng tiền đã có phần triển khai, còn chờ kiểm chạy dài và nghiệm thu. **L-36 vẫn HOLD mọi API thật, kể cả một request thử; hiện chỉ dùng `--fake` tới khi la-lead mở lại.** Sonnet tạm ngừng, nghĩ kỹ dùng Haiku theo chính sách tạm. Tài liệu không xác nhận GĐ2–4 đã đạt.
 
 ## Mục lục
 
@@ -19,16 +19,16 @@ Trong terminal, chạy:
 
 ```bash
 cd /home/duckcy/work/live-assistant
-bin/live-assistant
+bin/live-assistant --fake
 ```
 
-Lệnh dùng `config/config.toml`, chờ `/ready`, kiểm chính sách tải nội dung CSP rồi mở Firefox tại [http://127.0.0.1:8770/](http://127.0.0.1:8770/). Cho phép micro, chọn **Chia sẻ cửa sổ** nếu cần nhìn, rồi **Bắt đầu**. Bạn tự chọn nguồn trong hộp thoại GNOME. Thêm `--fake` để thử giả, không gọi API.
+Lệnh dùng `config/config.toml`, chờ `/ready`, kiểm chính sách tải nội dung CSP rồi mở Firefox tại [http://127.0.0.1:8770/](http://127.0.0.1:8770/). Cho phép micro, chọn **Chia sẻ cửa sổ** nếu cần nhìn, rồi **Bắt đầu**. Bạn tự chọn nguồn trong hộp thoại GNOME. Lệnh trên dùng nguồn giả, không gọi API. Khi la-lead mở API trở lại mới bỏ `--fake` để dùng model/giọng thật.
 
 Bấm **Dừng phiên**, rồi **Ctrl+C ở terminal đã bật máy chủ** để tắt app. Nếu lệnh báo đã chạy sẵn thì nó chỉ mở trang; nhờ người phụ trách xác định terminal đang giữ máy chủ để tắt. Đóng tab không tắt máy chủ.
 
 Theo **L-34**, sau **Bắt đầu**, phiên phải chạy liên tục tới khi bạn bấm **Dừng phiên**; nếu lệnh nói đã bật, **“Dừng phiên”/“Kết thúc phiên” (VC-12)** cũng kết thúc phiên. Hiện nhóm lệnh nói còn tắt mặc định nên hãy dùng nút. Im lặng lâu, chuyển tab hoặc hết tiền không tự kết thúc phiên. Tạm dừng nghe/nhìn hay Esc chỉ dừng phần tương ứng, vẫn giữ phiên.
 
-Giữ trang Firefox mở; có thể chuyển sang tab/cửa sổ khác. Khi kết nối mất ngắn, máy chủ khởi động lại hoặc máy thức dậy, trang phải tự nối lại; phiên cũ không còn thì mở phiên mới theo lựa chọn nghe/nhìn trước đó. Nguồn chia sẻ mất quyền vẫn cần bạn bấm chọn lại. Chỉ khi trang báo **Đang giữ máy thức** mới xác nhận máy được ngăn tự ngủ/khóa do không dùng; Dừng phiên bỏ chặn. Các khả năng mới này đang được kiểm, không suy đã hoạt động chỉ vì máy chủ còn chạy.
+Giữ trang Firefox mở; có thể chuyển sang tab/cửa sổ khác. Khi kết nối mất ngắn, máy chủ khởi động lại hoặc máy thức dậy, trang phải tự nối lại; phiên cũ không còn thì mở phiên mới theo lựa chọn nghe/nhìn trước đó. Nguồn chia sẻ mất quyền vẫn cần bạn bấm chọn lại. Chỉ khi trang báo **Đang giữ máy thức** mới xác nhận đang chặn tự ngủ. Chế độ mặc định `suspend` vẫn cho màn hình tự khóa; `idle+suspend` mới chặn cả tự khóa do không dùng. Dừng phiên bỏ chặn. Khả năng chạy liên tục còn cần kiểm, không suy đã đạt chỉ vì máy chủ còn chạy.
 
 **Dừng phiên** kết thúc nghe/nhìn/phát và chặn cuộc gọi mới, không tự nối lại thành phiên bật. Muốn mở lại, bấm **Bắt đầu trên trang**; `la-ctl` không khởi động lại phiên đã dừng.
 
@@ -71,7 +71,7 @@ Hai lệnh đầu tạm dừng/tiếp tục nghe hoặc nhìn; có thể dùng `
 
 ## Đọc đồng hồ chi phí
 
-Theo **L-35**, bảng **Chi phí từng lượt** thêm một dòng sau mỗi câu trả lời, mới nhất ở trên: lượt, model thật, token vào/ra, tiền model, tiền giọng theo engine, phần đã hủy, tổng **credit ($)** và **đồng**. Piper là 0đ; lượt vẫn có thể tốn tiền model và giọng chính đã gọi. Cột **Trong đó đã hủy** là phần đã nằm trong tổng, không cộng lần hai. Bảng đang được triển khai, không tự điền số nếu chưa có dữ liệu.
+Theo **L-35**, bảng **Chi phí từng lượt** thêm một dòng sau mỗi câu trả lời, mới nhất ở trên: lượt, model thật, token vào/ra, tiền model, tiền giọng theo engine, phần đã hủy, tổng **credit ($)** và **đồng**. VieNeu và Piper đọc trong máy là **0đ tiền API giọng**; lượt vẫn có tiền model và có thể có tiền giọng shop dự phòng. Cột **Trong đó đã hủy** là phần đã nằm trong tổng, không cộng lần hai. Thiếu dữ liệu thì bảng ghi Đang cập nhật, không tự điền số.
 
 Hiện **1 credit = 3.250đ**, lấy từ cấu hình; `$` ở đây là credit shop. **Phiên này** cộng tiền phiên; **Hôm nay** cộng tiền ngày; **Mức dùng quy đổi/giờ** là tốc độ chi phí, chưa phải số đo đủ 60 phút. Nhãn **Ước tính**, **còn khoản chưa xác định**, **Đang cập nhật** đều chưa phải tiền cuối; thiếu dữ liệu không có nghĩa 0đ. Nút **Tải CSV** tải bảng về máy, không gửi ra ngoài; chỉ có số liệu chi phí, không có nội dung hội thoại hay key.
 
@@ -86,8 +86,9 @@ Tiền shop được đối chiếu bằng hai lần chụp số usage trước/
 | Shop chậm/lỗi | Phân biệt đếm ngược 5 giây với đã gửi. Sau khi gửi mà chờ lâu, hủy và thử lại sau; vẫn có thể tốn tiền, tránh bấm liên tục |
 | Mất mạng/máy vừa thức dậy | Trang phải tự nối lại theo L-34, giữ lựa chọn nghe/nhìn. Kiểm tra trạng thái; nếu nguồn đã mất quyền, bấm chọn lại. Sau khi bạn chủ động Dừng phiên, trang không được tự bật lại |
 | Không nghe bạn | Kiểm tra quyền Firefox, micro đang chọn và nút nghe. Mức thu đã chốt 50%; nhờ người phụ trách kiểm tra thay vì tăng tối đa |
-| Giọng thay đổi hoặc không phát | Theo L-31: `gpt-4o-mini-tts` coral chậm thì dùng **Piper trong máy**, giọng có thể khác. Theo L-32, câu đầu chờ 1,8 giây, câu sau 4 giây chưa có audio thì mở Piper; không phải toàn câu trả lời luôn ra tiếng trong thời gian đó. Gemini đã bỏ khỏi chuỗi đang chạy. Nếu vẫn không có tiếng, đọc chữ và kiểm thiết bị phát |
+| Giọng thay đổi hoặc không phát | L-37 dùng **VieNeu trong máy → gpt-4o-mini-tts của shop → Piper trong máy**. VieNeu chưa có audio sau 1,0 giây có thể mở shop; giọng dự phòng có thể khác. Khi yêu cầu shop được mở, chữ câu trả lời được gửi ra ngoài để đọc, kể cả VieNeu thắng sau đó. App tự khôi phục giọng trong máy. Nếu vẫn không có tiếng, đọc chữ/kiểm thiết bị phát. L-36 HOLD API vẫn giữ; không tự gọi shop khi chưa được mở lại |
 | Không thấy hình | Kiểm tra nguồn và nút nhìn; chia sẻ lại nếu đã dừng nguồn. Ảnh quá cũ phải báo thiếu ảnh hiện tại |
+| Kiểm con trỏ | Khi đang chia sẻ và nhìn bật, bấm **Kiểm con trỏ**, giữ yên nội dung rồi di chuột 5 giây. Phép kiểm tìm chuyển động giống con trỏ trong trang; nhìn ảnh xem trước để xác nhận. Không có kết quả thì nói tên vị trí cần hỏi hoặc thử nguồn chia sẻ khác |
 | Hết ngân sách | Phiên vẫn bật nhưng tạm ngừng trả lời. Không bấm gửi lại liên tục hoặc tăng trần; tạm dừng nguồn nếu cần và báo la-lead |
 | Lỗi cấu hình/không giữ máy thức được | Báo la-lead lỗi đã che dữ liệu riêng; không dán key vào chat/ảnh. Chưa có trạng thái xác nhận giữ máy thức thì máy vẫn có thể tự ngủ/khóa |
 
@@ -95,12 +96,13 @@ Tiền shop được đối chiếu bằng hai lần chụp số usage trước/
 
 L-24 dùng **`config/config.toml`** chung với `[app]`, `[voice]`, `[brain]`/`[brain.policy]`, `[tts]`, `[cost]`; loader/schema do la-brain bàn giao. Không dùng tệp bench cũ thay cho app thật.
 
-Dừng phiên/máy chủ, sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Theo L-36, không thử câu có API dù chỉ một request; chờ la-lead mở lại, hiện dùng fake. Lỗi thì khôi phục bản sao; chưa hỗ trợ đổi nóng trong hướng dẫn này.
+Dừng phiên, đợi tác vụ nền kết thúc rồi dừng máy chủ. Sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Theo L-36, chưa thử câu có API, hiện dùng fake. Lỗi thì khôi phục bản sao; hướng dẫn này dùng cách khởi động lại để áp dụng.
 
 | Phần | Giá trị cần biết |
 |---|---|
-| `[[tts.chain]]` | Trong mục `engine="openai"`, sửa giọng hợp lệ ở `voice` nếu cần; hiện `model="gpt-4o-mini-tts"`, `voice="coral"`. Giữ mục Piper dự phòng; **không thêm/bật lại Gemini** theo L-31 |
-| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; L-36 yêu cầu `heavy_model` tạm cùng Haiku (T4.33 đang sửa, không tự bật Sonnet); `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
+| `[[tts.chain]]`, `engine="vieneu_local"` | Khi T4.40 đã tích hợp, sửa **`voice = "Ngọc Huyền"`** thành đúng một tên trong [bảng 25 giọng](vieneu-voices.md). Giữ hoa thường/dấu; Hải Đăng và bí danh Minh Quân cùng một giọng. Nếu chưa có mục VieNeu, chờ bản cập nhật từ người phụ trách |
+| `[[tts.chain]]`, `engine="openai"` | Giọng shop dự phòng: `model="gpt-4o-mini-tts"`, `voice="coral"`. Chỉ sửa giọng shop hợp lệ khi cần; giữ Piper dự phòng, không thêm lại Gemini. Đổi giọng VieNeu không tự đổi các giọng dự phòng |
+| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; L-36 dùng `heavy_model` tạm cùng Haiku, không tự bật Sonnet; `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
 | `[voice]` | `end_of_turn_silence_ms=5000`, `speculative_stt=true`, mặc định `half_duplex=true` khi dùng loa; dùng ô tai nghe cho phiên thay vì tự bật nói chen cho loa |
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 
@@ -108,7 +110,8 @@ Config chỉ chứa **đường dẫn** tới `~/.config/shopaikey/key`, không 
 
 ## Nhớ về riêng tư
 
-- Giọng gốc nhận dạng trong máy; chữ tạm, bối cảnh/hình và chữ trả lời có thể gửi ra ngoài để soạn/đọc ngay trong khoảng ngừng ngắn.
+- Giọng gốc nhận dạng trong máy. Chữ tạm, bối cảnh và hình được phép vẫn có thể gửi tới model để soạn câu trả lời ngay trong khoảng ngừng.
+- **Mặc định VieNeu đọc trong máy**, không gửi thêm chữ câu trả lời ra ngoài để tạo giọng. Nếu tầng shop dự phòng được gọi, chữ câu trả lời được gửi tới shop; trang phải thông báo, kể cả sau đó VieNeu phát trước. Giọng trong máy không có nghĩa toàn ứng dụng không dùng mạng.
 - Mỗi câu hỏi có thể dùng ảnh còn hợp lệ trong RAM. Mặc định không lưu hình; dừng không thu hồi dữ liệu đã gửi.
 - Chỉ chia sẻ cửa sổ cần dùng, đóng nội dung riêng/thông báo; thấy nội dung không nên chia sẻ thì **Dừng phiên**.
 - Không gửi key, mật khẩu, màn hình cá nhân cho người review/agy. Log mặc định không lưu audio/chữ hội thoại.

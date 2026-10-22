@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.19 ngày 22/10/2026. Các mục 8–12 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.23 ngày 22/10/2026. Các mục 8–14 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -11,7 +11,7 @@ Bản nội dung hiển thị, cập nhật T5.19 ngày 22/10/2026. Các mục 8
 | Hướng dẫn | Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”. |
 | Phạm vi | Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung. |
 | Giới hạn quan sát | Trợ lý chỉ thấy hình được gửi từ cửa sổ hoặc màn hình bạn chia sẻ, không thấy mọi thứ trên máy. |
-| Riêng tư | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. Chữ câu trả lời được gửi tới {dịch vụ đọc}. Mặc định không lưu hình màn hình trên máy. |
+| Riêng tư | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. Giọng đọc chính VieNeu chạy trong máy. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}. Mặc định không lưu hình màn hình trên máy. |
 | Chia sẻ an toàn | Nên chọn một cửa sổ và đóng nội dung riêng tư trước khi chia sẻ. |
 | Dữ liệu đã gửi | Tạm dừng ngăn gửi dữ liệu mới. Dữ liệu đã gửi trước đó không thể thu hồi. |
 | Chưa được phép gửi | Chưa bật gửi dữ liệu ra ngoài. Cần hoàn tất phần cho phép trước khi trò chuyện. |
@@ -112,14 +112,17 @@ Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự 
 | Nhà cung cấp lỗi | Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau. |
 | Dùng dự phòng đã được phép | Dịch vụ chính gặp lỗi. Đang dùng {nhà cung cấp dự phòng}. |
 | Chưa được phép dùng dự phòng | Dịch vụ chính gặp lỗi. Chưa có dịch vụ dự phòng được phép dùng. |
-| Piper cục bộ đã sẵn sàng và đang dùng | Đang dùng giọng đọc trong máy. Chất giọng có thể khác. |
+| VieNeu đang phát lời trong máy | Đang dùng giọng VieNeu trong máy: {tên giọng}. |
+| Giọng trong máy chưa sẵn sàng, đã mở yêu cầu đọc dự phòng của shop | Giọng trong máy chưa sẵn sàng. Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop. |
+| Shop đã thắng và đang phát | Đang dùng giọng đọc dự phòng của shop. Chất giọng có thể khác. |
+| Piper đang phát lời | Đang dùng giọng Piper trong máy. Chất giọng có thể khác. |
 | Không đọc thành tiếng được | Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới. |
 | Mất ghi nhớ | Chưa đọc được ghi chú buổi trước. Bạn có thể nhắc lại việc đang dở. |
 | Nhờ bấm/gõ hộ | Tôi có thể chỉ từng bước. Bạn tự bấm và nhập nội dung nhé. |
 
 Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy chủ thô vào thông báo lỗi. Không hứa thử lại miễn phí hoặc tự gọi lại vô hạn. Chỉ nói “Đã lưu ghi chú” sau khi lưu thành công; nếu chưa lưu, dùng “Chưa lưu được ghi chú buổi này”.
 
-Theo L-31/L-32, giọng chính OpenAI → Piper trong máy; không dùng Gemini TTS. Chỉ hiện thông báo chuyển giọng khi engine đó thực sự được dùng; có thể đổi giọng theo từng câu. Không tự coi thông báo dự phòng là bằng chứng độ trễ đạt.
+Theo **L-37**, chuỗi mới **VieNeu trong máy → gpt-4o-mini-tts của shop → Piper trong máy**, mặc định VieNeu **Ngọc Huyền**. T4.40 đang tích hợp; chỉ hiện trạng thái đúng với engine thực tế. Khi VieNeu chưa có audio sau 1,0 giây, tầng shop có thể được mở; đây không phải cam kết toàn lượt ra tiếng trong 1 giây. Nếu request shop đã mở thì chữ đã gửi ra ngoài, kể cả VieNeu thắng sau đó. Thông báo đã dùng giọng shop chỉ hiện khi shop thực sự được phát; báo gửi chữ riêng ngay khi có bằng chứng request đã mở. Không tự coi thông báo dự phòng là bằng chứng độ trễ đạt. L-36 HOLD API vẫn áp dụng, không vì lỗi giọng trong máy mà tự cho phép gọi shop.
 
 ## 6. Câu lệnh nói gợi ý (gửi ngay ở GĐ2, các lệnh khác theo tính năng đã có)
 
@@ -234,7 +237,7 @@ Dùng mã `code` của `memory_result ok=false`. Với `save` lỗi, giữ dòng
 | Model đã dùng | **Model thực tế** — model trả lời và các model dự phòng thực sự đã được gọi; không ghi Sonnet đã trả lời nếu Haiku thắng. |
 | Số token | **Token vào / ra** — lượng chữ quy đổi để tính tiền. Số chưa biết hiện “Chưa rõ”; số suy ra phải có nhãn ước tính. |
 | Tiền model | **LLM (đ)** — gồm các lần gọi chính, dự phòng và bản soạn đã hủy của lượt. |
-| Tiền giọng đọc | **TTS theo giọng (đ)** — tách theo engine thật; Piper hiện **“Piper: 0đ”** khi đã dùng, không suy cả lượt miễn phí. |
+| Tiền giọng đọc | **TTS theo giọng (đ)** — tách theo engine thật; VieNeu/Piper hiện **“VieNeu: 0đ”** / **“Piper: 0đ”** khi đã dùng. Model và shop dự phòng vẫn có thể tính tiền; không suy cả lượt miễn phí. Giọng chưa có tên thì chỉ hiện tên engine đã xác nhận. |
 | Phần hủy | **Trong đó đã hủy (đ)** — phần tiền của bản soạn/yêu cầu đã hủy, đã nằm trong LLM/TTS. **Không cộng khoản này lần hai** vào tổng. |
 | Credit của lượt | **Tổng credit ($)** — `{credit}` credit. Chữ `$` là ký hiệu credit shop, không tự đổi theo tỷ giá USD. |
 | Tiền của lượt | **Tổng (đ)** — `{số tiền}đ`, gồm LLM và TTS của tất cả request thuộc lượt, mỗi request tính một lần. |
@@ -301,3 +304,36 @@ Căn cứ T5.18 **`d317755`**, [voice.md mục 13](../contracts/voice.md). Chỉ
 Chỉ báo khôi phục xong sau `stt_recovered`, không khi vừa nhận micro hoặc hết một khoảng chờ. Khôi phục bộ nhận dạng không tự bật lại nghe nếu bạn đã Tạm dừng nghe/Dừng phiên; đèn nghe tiếp tục theo nguồn thật. Trong lúc khôi phục, lượt mới có thể bị bỏ nên không mời nói liên tục hoặc hứa sẽ xử lý lại câu cũ. Không tự gọi lại model cho lượt bị bỏ; tiền bản soạn đã phát sinh vẫn ghi, không hứa lượt lỗi miễn phí.
 
 Thông báo khôi phục chưa thành công dùng khi máy chủ thực sự phát `stt_unavailable` (T5.18 gửi ở lần thử 1 và 3); không tự tạo đếm ngược hoặc lặp cảnh báo theo từng gói micro. Không bảo người dùng gõ vào ô hỏi nếu trang chưa có ô đó. Nếu lỗi kéo dài, nhờ người phụ trách kiểm tra; không tự kết thúc phiên hoặc yêu cầu bấm Bắt đầu lại khi phiên còn bật.
+
+## 13. Giọng chính VieNeu và riêng tư (T5.23)
+
+Theo L-37; T4.40 đang tích hợp, không coi câu chữ là bằng chứng đã chạy. Giọng mặc định **Ngọc Huyền**, chọn trong [25 giọng VieNeu](vieneu-voices.md); giữ đúng tên từ danh sách engine. Nhãn gợi ý khi chọn: **“Giọng VieNeu trong máy”**, **“Giọng đang chọn: {tên giọng}”**. Chỉ hiện chọn giọng trên trang khi chức năng đã có; hiện hướng dẫn đổi cấu hình trong user-guide.
+
+| Điều kiện | Câu chữ |
+|---|---|
+| Chỉ đọc bằng VieNeu, chưa mở request shop | “Câu trả lời được đọc trong máy, không gửi thêm chữ ra ngoài để tạo giọng.” |
+| VieNeu đang khôi phục theo trạng thái máy chủ | “Đang khôi phục giọng VieNeu trong máy.” Không nhận đã khôi phục xong hoặc tự suy shop đang được dùng. |
+| Có yêu cầu shop dự phòng đã mở | “Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.” Không chờ tới lúc shop thắng mới thông báo việc gửi chữ. |
+| VieNeu đã sẵn sàng trở lại | “Giọng VieNeu trong máy đã sẵn sàng.” Không suy mọi đoạn sau đã dùng VieNeu nếu còn giọng khác đang phát. |
+| Engine `unknown`, có khoản tiền | **“Chưa rõ giọng: {số tiền}đ (chưa xác định)”** — duyệt nhãn của frontend `2654680`. Đây là khoản TTS chưa xác định, không nhận đã chọn giọng hoặc giá đã chốt. |
+| Engine/chi phí chưa đủ dữ liệu | “Chưa rõ giọng: đang cập nhật chi phí.” Không thay số thiếu bằng 0đ. |
+
+Tên Ngọc Huyền là mặc định dự án; Hải Đăng là mặc định của gói, Minh Quân là bí danh Hải Đăng. Không tự đổi tên đang chọn theo mặc định của thư viện. Không gọi toàn ứng dụng “không gửi dữ liệu ra ngoài”: model vẫn nhận chữ/bối cảnh/ảnh được phép; riêng TTS chỉ ở trong máy khi chưa mở tầng shop. Các câu trên dựa vào dữ liệu thực; không tự đặt mã notice mới ngoài contract la-voice/frontend chốt.
+
+## 14. Kiểm con trỏ trong trang (T5.21)
+
+Đối chiếu frontend `ce2f456`, `docs/spike/g2-05.md` mục 2. Nút **Kiểm con trỏ**; gợi ý: **“Di chuột trong cửa sổ đang chia sẻ để kiểm hình có con trỏ không. Phép kiểm chạy trong trang, không gửi thêm hình để kiểm.”** Chỉ bật khi có nguồn đang chia sẻ và nhìn chưa tạm dừng.
+
+| Trường hợp | Câu chữ chốt |
+|---|---|
+| Đang kiểm | “Di chuột qua lại trong cửa sổ đang chia sẻ trong 5 giây…” |
+| Phát hiện vùng nhỏ di chuyển giống con trỏ | **“Phát hiện chuyển động giống con trỏ. Hãy nhìn ảnh xem trước để xác nhận.”** |
+| Không thấy | “Chưa thấy con trỏ trong hình. Trợ lý có thể không biết bạn đang chỉ vào đâu; hãy nói rõ vị trí (ví dụ ‘dòng thứ ba’), hoặc thử chia sẻ cả màn hình.” |
+| Nội dung đang đổi nhiều | “Cửa sổ đang thay đổi nên chưa kiểm được con trỏ. Giữ yên nội dung rồi thử lại.” |
+| Chưa đủ hình | “Chưa lấy đủ hình để kiểm. Thử lại.” |
+| Chưa chia sẻ | “Chia sẻ cửa sổ trước rồi mới kiểm được con trỏ.” |
+| Đang tạm dừng nhìn | “Đang tạm dừng nhìn. Bấm ‘Tiếp tục nhìn’ rồi kiểm lại.” |
+
+**Lý do sửa câu dương:** thuật toán chỉ tìm vùng ảnh nhỏ di chuyển qua nhiều vị trí, chưa nhận dạng hình dạng con trỏ; nội dung nhỏ chuyển động vẫn có thể giống con trỏ. Vì vậy không dùng câu chắc chắn “Đã thấy con trỏ chuột…” chỉ từ kết quả tự kiểm. Trong buổi G2 vẫn nhìn ảnh xem trước bằng mắt và hỏi model theo kịch bản; nút này không tự chấm G2-05 đạt.
+
+Phép kiểm không gửi thêm khung, không gọi model hoặc lưu ảnh để kiểm. Luồng chia sẻ bình thường vẫn theo trạng thái nghe/nhìn đã chọn; không dùng gợi ý “không gửi đi” để ngụ ý toàn phiên không còn gửi hình. Thông báo thiếu mẫu/nội dung đổi không phải bằng chứng không có con trỏ. Không dùng phép kiểm để tự bật nguồn đã tạm dừng hoặc mở hộp thoại chia sẻ.
