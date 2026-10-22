@@ -2,6 +2,14 @@
 
 Cập nhật: 2026-10-23 02:55:55 +0700.
 
+## T4.63 xong — GIỮ NGOÀI MAIN; tiếp rà T4.64 (2026-10-23 03:01:39 +0700)
+
+- **21a25817769fe89ff6049c1838381f7fb479d5da**, 4 prompt system/code/viet-tai-lieu/nghien-cuu-nestwidget + docs/spec/t4.63-prompt-v5.md. Đây là ứng viên v5 dự phòng nếu Haiku5.5 không dùng được: **CHƯA gộp/CHƯA đo; không cherry-pick vào main lúc này**.
+- Chung: kết luận về tập kèm số từng nhóm, không biến tiêu đề thành bước; code ưu tiên kết quả tổng hợp thay câu nhắc test cũ. Tài liệu chép nguyên cụm số+danh từ/đơn vị, đọc đủ câu nguồn/gộp ý/giữ điều kiện. NestWidget chọn theo dòng ưu tiên, không thêm bước đầu. Không nhét đáp án fixture vào prompt.
+- D01 B STT méo được ghi rõ, không gọi cả4 ca STT đúng. Mọi ngưỡng đúng/trễ/tiền v5 đều chưa đo. Loader thật chỉ đọc tệp: 2088/2355/2306/2012 byte,4 SHA trong docs; dưới2400 byte/prompt ghép. Manifest/4 initial_prompt/chung.md nguyên byte; chỉ dẫn bảo mật/cách nói nguyên. Kiểm link/bảng/UTF-8/scope/diff/show đạt; không API/GPU/model/server/8770/thiết bị/key,0đ.
+- T4.64 frontend d37eac8: nhờ chốt9 chỗ lệch daily-use-card/user-guide/g2-owner-session với DOM mainfbd4dad. Nhất là micro hỏi sau Bắt đầu, Dừng phiên tắt chia sẻ, nút Gửi ngay và Enter/Space khi focus nút. Bước tiếp đọc docs/spike/t4.64-huong-dan-khop-trang.md ở commit đó, sửa docs/spec riêng, không sửa web/code và không gộp v5.
+- T4.57 b64e743 đã gộp2b9dbce, không pick lại. Khi gửi T4.64 chỉ cherry-pick đúng commit docs mới, tránh gộp toàn la-po vì có21a2581 giữ riêng.
+
 ## Đang làm T4.63 — prompt v5 dự phòng (2026-10-23 02:55:55 +0700)
 
 - Soạn ứng viên v5 trên la-po, CHƯA gộp/CHƯA đo, nếu Haiku5.5 không dùng được. Giữ ngắn, cả prompt ghép ≤2400 byte/hồ sơ; không nhét số/đáp án fixture. Nguồn v4 đang có trong profiles, main đã gộp 473e89b/e36b5af.

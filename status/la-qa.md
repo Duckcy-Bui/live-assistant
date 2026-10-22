@@ -139,3 +139,7 @@
 - 2026-10-23T02:38:15+07:00 T4.50Bđãbàngiao4f3a75d/mainf41306b:22ca/UNRUN0,1N01noaudio+1N02>6s,Enter4461.5/5135ms,shop216.164ledger232.6846(+7.64%withintrue),GPU0/8770trống/PIDdọn02:34:03. NhậnT4.55/T4.56,chỉoffline/mock/OFFLINE_GUARD,khôngAPI/GPU;livechờT4.51L44vàGOMỚI.
 
 - 2026-10-23T02:49:42+07:00 T455/T456offlineWIPc04a8e2,502PASStrướcsyncB;rerunđangchạytrênmainBreviewe36b5af. FakeWSL01–L10vàfakeclock1WS30lượt/600sPASS,khôngAPI/GPU. Soak4chỉchuẩnbịgateACK,chờGO.
+
+- 2026-10-23T02:56:45+07:00 T455/T456offlinebàngiao0b9ab2f(code3515e49,WIPc04a8e2):L01–L10actualWS/AppSession+brainvoicegiảPASS;continuous30/600fakeclock/1WSvàcap/drop/UNRUNPASS. Full502/35.66s +78target/1.18s +8WSfixture/24.91s dướiOFFLINE_GUARD;26NodePASSgateSoak4,bắt37lượtlỗisoak3. CSSgenerator=viewerT462. KhôngAPI/GPU,live3lượtchờGO/T451.
+
+2026-10-23T03:02:03+07:00 — BẮTĐẦU Soak4,quyềnMỚIlead03:01/maina36de7c. Run-dirmainbench/results/t5.20-run4chưatồntại,planVieNeu3600s,brainfake/ShopGuard/noAPI/noGETusage. GPU/8770trốngtrướcstartup;profile~/.mozilla/la-qa-soak-*. MốcWS600/nền1200/SIGTERMrestart1800/foreground2400;gateACKphảiđạtphiênmới,khôngworker-synththaychoACK. Startupfaildừngkhôngretry. Đanglaunchmain;la-brainđược1probeLLMriêngkhôngGPU,QAkhôngusage/khôngAPI. TrongsoakkhôngđổimãmainhaytestGPU.

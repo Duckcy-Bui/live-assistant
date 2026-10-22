@@ -107,3 +107,4 @@
 - 2026-10-23 02:35 T4.59: la-lead báo B xong 02:34 (được chạy cả bộ test, vẫn không API/GPU); thêm file B sau khi xong phần A
 - 2026-10-23 02:40 T4.59 xong (f51bfe7): textnorm sửa 14 loại lỗi theo câu trả lời A+B, báo cáo docs/spike/textnorm-t4.59.md; voice 255, app 95 pass. Chờ la-lead xác nhận đổi cắt câu đầu. Đã báo la-lead
 - 2026-10-23 02:42 bắt đầu review chéo T4.51/T4.52 la-brain f60bca6 (offline)
+- 2026-10-23 02:58 review chéo T4.51/T4.52 (f60bca6): ĐẠT, 3 góp ý không chặn; đã báo la-lead

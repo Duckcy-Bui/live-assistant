@@ -97,3 +97,5 @@
 - 2026-10-23 02:54:49 +0700 — Xong T4.57: b64e743350a795c87941318e978d58a160138606, chỉ 3 docs G2 theo L-36–45/A-B. B16/20 chưa đạt; VieNeu→coral→Piper, Sonnet tắt, L-43 GO/key riêng; Haiku5.5/L-44 chưa đo. Kiểm28 link/anchor, bảng/UTF-8/số liệu/diff đạt; không API/GPU/8770, 0đ. T4.53 đã được lead áp dụng ở2d02ac9.
 
 - 2026-10-23 02:55:55 +0700 — Bắt đầu T4.63: ứng viên prompt v5 dự phòng cho Haiku4.5 nếu Haiku5.5 không dùng được; chỉ sửa profiles/docs trên la-po, chưa gộp/chưa đo. Nhắm C03/D01/D02/N03, giữ manifest/initial_prompt, không API/GPU/8770/key.
+
+- 2026-10-23 03:01:39 +0700 — Xong T4.63: 21a25817769fe89ff6049c1838381f7fb479d5da, 4 tệp prompt + docs/spec/t4.63-prompt-v5.md; CHƯA gộp/CHƯA đo. Loader nạp đúng, prompt ghép2088/2355/2306/2012 byte, dưới2400. Giữ manifest/Whisper/chung.md, không API/GPU/8770/key,0đ. Tiếp nhận rà hướng dẫn T4.64 từ frontend, docs riêng.
