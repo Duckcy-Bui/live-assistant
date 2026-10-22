@@ -37,9 +37,8 @@ def test_registry_default_is_openai_coral_with_fallback():
     assert (cfg.engine, cfg.model, cfg.voice) == ('openai', 'gpt-4o-mini-tts', 'coral')  # L-05
     e = make_engine(cfg, key_provider=lambda: SECRET)
     assert isinstance(e, FallbackTts) and isinstance(e.primary, OpenAiTts)
-    # L-12: gpt-4o-mini-tts → Gemini → Piper, không còn tts-1
-    assert e.fallback.primary.cfg.model == 'gemini-2.5-flash-preview-tts'
-    assert e.fallback.fallback.name == 'piper'
+    # L-31 (T4.20): gpt-4o-mini-tts → Piper; không còn Gemini, không còn tts-1
+    assert e.fallback.name == 'piper' and not isinstance(e.fallback, FallbackTts)
 
 
 def test_registry_fake_and_unknown():
@@ -300,12 +299,12 @@ def test_example_toml_matches_defaults():
     while t:
         chain.append((t.engine, t.model, t.voice, t.key_path))
         t = t.fallback
-    assert [c[:2] for c in chain] == [('openai', 'gpt-4o-mini-tts'), ('gemini', 'gemini-2.5-flash-preview-tts'),
-                                      ('piper', 'vi_VN-vais1000-medium')]
+    assert [c[:2] for c in chain] == [('openai', 'gpt-4o-mini-tts'), ('piper', 'vi_VN-vais1000-medium')]
     assert all(c[3] == '~/.config/shopaikey/key' for c in chain)
     assert cfg.tts.instructions.startswith('Nói tiếng Việt') and cfg.tts.fallback.instructions == ''
     e = make_engine(cfg.tts)
-    assert isinstance(e, FallbackTts) and e.fallback.fallback.name == 'piper'
+    assert isinstance(e, FallbackTts) and e.fallback.name == 'piper'
+    assert (cfg.tts.hedge_first_s, cfg.tts.hedge_rest_s) == ([2.5], [4.0])
 
 
 def test_key_path_from_config(tmp_path):
@@ -319,3 +318,77 @@ def test_key_path_from_config(tmp_path):
     e = OpenAiTts(TtsConfig(key_path=str(k)), client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
     collect(e)
     assert seen['auth'] == 'Bearer ' + SECRET
+
+
+
+# ---------- T4.20 / L-31: không có Gemini trong chuỗi khi chạy ----------
+
+from server.voice.config import REPO_ROOT, VoiceConfigError, check_tts_chain, load_voice_config, tts_chain  # noqa: E402
+
+
+def test_project_config_has_no_gemini_and_new_marks():
+    cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
+    assert [c.engine for c in tts_chain(cfg.tts)] == ['openai', 'piper']
+    assert list(cfg.tts.hedge_first_s) == [2.5] and list(cfg.tts.hedge_rest_s) == [4.0]
+    check_tts_chain(cfg)                                    # không ném lỗi
+    d = VoiceConfig()
+    assert [c.engine for c in tts_chain(d.tts)] == ['openai', 'piper'] and d.tts.hedge_first_s == (2.5,)
+
+
+def test_gemini_in_chain_refused_at_startup():
+    from server.voice.bridge import make_voice_factory
+    from server.voice.health import warmup
+    cfg = VoiceConfig.from_toml({'tts': {'chain': [{'engine': 'openai'}, {'engine': 'gemini', 'voice': 'Kore'},
+                                                   {'engine': 'piper'}]}})
+    with pytest.raises(VoiceConfigError, match='gemini'):
+        check_tts_chain(cfg)
+    with pytest.raises(VoiceConfigError):
+        make_voice_factory(cfg, load_models=False)
+    with pytest.raises(VoiceConfigError):
+        warmup(cfg)
+    cfg_ok = VoiceConfig.from_toml({'tts': {'allow_gemini_tts': True,
+                                            'chain': [{'engine': 'openai'}, {'engine': 'gemini'}]}})
+    check_tts_chain(cfg_ok)                                 # bật rõ cờ thì cho phép
+
+
+def test_run_with_project_config_never_calls_gemini():
+    """openai treo -> Piper thắng ở mốc 2,5 s (rút ngắn còn 0,1 s cho test); không có request nào tới Gemini."""
+    from server.voice.speaker import SpeechStream
+    from server.voice.tts import make_engine
+    cfg = load_voice_config(REPO_ROOT / 'config/config.toml').tts
+    cfg.hedge_first_s, cfg.hedge_rest_s = (0.1,), (0.1,)
+    seen = []
+
+    async def hang():
+        await asyncio.sleep(3600)
+        yield b''
+
+    def handler(req):
+        seen.append(req.url.path)
+        return httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=hang())
+
+    class PiperFake(FakeTts):
+        name = 'piper'
+
+    async def go():
+        eng = make_engine(cfg, key_provider=lambda: SECRET,
+                          client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+        eng.fallback = PiperFake(ms_per_char=5)              # Piper thật không cần cho test này
+        events, controls = [], []
+
+        async def emit(e): events.append(e)
+
+        async def ctl(m): controls.append(m)
+
+        async def aud(a): pass
+        st = SpeechStream(1, eng, cfg, send_audio=aud, send_control=ctl, emit=emit)
+        st.feed('Câu một. Câu hai.')
+        st.end()
+        await asyncio.sleep(0.5)
+        await st.cancel('test_cleanup')
+        return events, st
+    events, st = asyncio.run(go())
+    assert seen and all(p == '/v1/audio/speech' for p in seen), seen
+    assert not any('gemini' in p for p in seen)
+    assert {e['engine'] for e in events if e['type'] == 'voice.cost'} <= {'openai', 'piper'}
+    assert [x.name for x in st.engines] == ['openai', 'piper']

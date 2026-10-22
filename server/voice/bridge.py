@@ -115,7 +115,9 @@ def voice_health() -> dict:
 def make_voice_factory(cfg: VoiceConfig | None = None, *, load_models: bool = True,
                        **kw) -> Callable[[Any], VoiceBridge]:
     """Trả voice_factory cho create_app(). kw (stt, engine, budget) chủ yếu để test."""
+    from .config import check_tts_chain
     cfg = cfg or VoiceConfig()
+    check_tts_chain(cfg)   # T4.20: từ chối chuỗi TTS có Gemini (kể cả khi không nạp model)
     if load_models and 'stt' not in kw:
         preload(cfg)
 

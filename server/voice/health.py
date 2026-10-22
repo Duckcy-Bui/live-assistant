@@ -86,7 +86,9 @@ def warmup(cfg: VoiceConfig | None = None) -> dict:
     """Nạp và làm nóng mọi model (gọi lặp không nạp lại). Trả số đo ms; lỗi ghi vào health()['errors']."""
     from .stt import Stt, get_model
     from .vad import StreamingVad, _session
+    from .config import check_tts_chain
     cfg = cfg or VoiceConfig()
+    check_tts_chain(cfg)   # T4.20: chuỗi có Gemini thì dừng ngay lúc khởi động
     with _lock:
         if _state['status'] == 'ready':
             return _state['warmup']
