@@ -49,7 +49,7 @@ class SpeechResult:
     sentences_total: int
     sentences_played: int
     cost_vnd: float = 0.0
-    first_audio_sent_ms: float | None = None
+    tts_first_byte_ms: float | None = None   # tên mốc L-14
 
 
 def _rms_dbfs(pcm: bytes) -> float:
