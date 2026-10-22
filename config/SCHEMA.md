@@ -6,10 +6,10 @@
 |---|---|---|
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
-| brain | brain | key_path đúng~/.config/shopaikey/key, profiles_dir tương đối repo; log_text/save_frames=false |
+| brain | brain | key_path đúng~/.config/shopaikey/live-assistant.key, profiles_dir tương đối repo; log_text/save_frames=false |
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, tổng≤12s, max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
-| tts / tts.chain | voice | key_path đúng đường dẫn được chỉ định, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
+| tts / tts.chain | voice | key_path đúng~/.config/shopaikey/live-assistant.key, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
 | cost | brain | daily_vnd≤20000, credit_to_vnd>0, /pricing cố định, ledger_path/trace_path trong cây chính, group và adjustment cấu hình được |
 
 Trong worktree, đường dẫn profiles tương đối gốc worktree; ledger/trace tương đối cây chính để các phiên dùng cùng sổ tiền. Không có hai file policy: brain-policy.toml đã chuyển vào brain.policy. `brain.json` và haiku55-bench.json chỉ còn phục vụ spike lịch sử.
@@ -55,3 +55,5 @@ hold25đ. Count generation tính khi nhận nhóm kể cả lỗi/hủy; count n
 bắt đầu ở request có reserve>0. Reserve/unknown vẫn giữ khi đóng nhóm; chỉ trả phần
 hold chưa chuyển thành request. L-36 drain áp dụng y như hội thoại, kể cả khi stop/xóa.
 Cửa sổ/quỹ dùng SQLite chung nhiều phiên và qua restart; không reset khi đổi hồ sơ.
+
+T4.47/L-42: `server.brain.credentials.SHOP_KEY_PATH` là hằng số đường dẫn duy nhất cho schema và provider LLM. Chỉ cho key riêng Live Assistant ở trên (chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser); từ chối key cũ và mọi key_path lồng khác. Loader chỉ kiểm đường dẫn, không đọc key. Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
