@@ -49,7 +49,7 @@ class OpenAiTts:
                 ctype = r.headers.get('content-type', '')
                 if 'json' in ctype or 'text/' in ctype:
                     detail = (await r.aread())[:200].decode('utf-8', 'replace')
-                    raise TtsError(f'{self.cfg.model}: không phải audio ({ctype}): {detail}')
+                    raise TtsError(f'{self.cfg.model}: không phải audio ({ctype}): {detail}', kind='not_audio')
                 it = r.aiter_bytes()
                 carry = b''
                 first = True
@@ -62,7 +62,7 @@ class OpenAiTts:
                     except StopAsyncIteration:
                         break
                     except asyncio.TimeoutError:
-                        raise TtsError(f'{self.cfg.model}: quá {self.cfg.timeout_s}s chưa có byte đầu') from None
+                        raise TtsError(f'{self.cfg.model}: quá {self.cfg.timeout_s}s chưa có byte đầu', kind='timeout_first_byte') from None
                     first = False
                     data = carry + chunk
                     cut = len(data) - len(data) % 2
@@ -70,9 +70,9 @@ class OpenAiTts:
                     if cut:
                         yield data[:cut]
         except httpx.TimeoutException as e:
-            raise TtsError(f'{self.cfg.model}: timeout ({type(e).__name__})') from None
+            raise TtsError(f'{self.cfg.model}: timeout ({type(e).__name__})', kind='timeout') from None
         except httpx.TransportError as e:
-            raise TtsError(f'{self.cfg.model}: lỗi mạng ({type(e).__name__})') from None
+            raise TtsError(f'{self.cfg.model}: lỗi mạng ({type(e).__name__})', kind='network') from None
 
     def cost_vnd(self, text: str, audio_ms: int, usage: dict | None = None) -> float:
         m = self.cfg.model

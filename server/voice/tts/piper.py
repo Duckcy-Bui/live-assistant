@@ -53,7 +53,7 @@ class PiperTts:
 
     def _synth_sync(self, text: str) -> bytes:
         if not os.path.exists(self.path):
-            raise TtsError(f'piper: chưa tải model {self.path}', retryable=False)
+            raise TtsError(f'piper: chưa tải model {self.path}', retryable=False, kind='config')
         with _lock:   # một model ONNX dùng chung; Piper rất nhanh nên khoá đơn giản là đủ
             voice = _load(self.path)
             parts, rate = [], None
@@ -67,7 +67,7 @@ class PiperTts:
             meta.update(engine=self.name, model=os.path.basename(self.path)[:-5], cost_final=True)
         pcm = await asyncio.to_thread(self._synth_sync, text)
         if not pcm:
-            raise TtsError('piper: không có audio')
+            raise TtsError('piper: không có audio', kind='no_audio')
         step = SAMPLE_RATE // 10 * 2
         for i in range(0, len(pcm), step):
             yield pcm[i:i + step]

@@ -230,3 +230,101 @@ def test_feed_after_cancel_ignored_and_markdown_normalized():
         return eng
     eng = run(go())
     assert eng.calls == ['Xem node modules nhé.']
+
+
+# ---------- L-27: hoãn câu soạn sẵn bị trần lượt từ chối ----------
+
+class TurnGate:
+    """Giả TurnBudgetGate: trước promote chỉ cho bucket soạn sẵn `cap`; sau gate.promote() dùng ngân sách ngày."""
+
+    def __init__(self, cap, used=0.0):
+        self.cap, self.used, self.day_mode = cap, used, False
+        self.log = []
+
+    async def reserve(self, rid, upper):
+        ok = self.day_mode or self.used + upper <= self.cap
+        self.log.append(('reserve', rid, round(upper, 2), ok, self.day_mode))
+        if ok and not self.day_mode:
+            self.used += upper
+        return ok
+
+    def settle(self, rid, vnd, status):
+        self.log.append(('settle', rid, status))
+
+    def mark_unknown(self, rid):
+        self.log.append(('unknown', rid))
+
+    def promote(self):
+        self.day_mode = True
+
+
+def test_l27_prefetch_refused_is_deferred_not_dropped():
+    async def go():
+        gate = TurnGate(cap=20, used=19.9)    # LLM có ảnh đã giữ gần hết 20đ
+        eng = SlowFake()
+        eng.cost_vnd = lambda text, ms, usage=None: 10.5
+        h = Harness(eng, budget=gate)
+        s = h.stream = SpeechStream(3, eng, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                    emit=h.emit, budget=gate, prefetch=True)
+        s.feed('Câu đầu soạn sẵn. Câu hai.')
+        s.end()
+        await asyncio.sleep(0.05)
+        assert eng.calls == [] and h.audio == [], 'bị từ chối lúc soạn sẵn: chưa gọi TTS'
+        gate.promote()                         # brain đổi gate sang ngân sách ngày rồi promote stream
+        await s.promote()
+        return h, gate, eng, await s.done()
+    h, gate, eng, r = run(go())
+    assert r.completed and r.sentences_played == 2 and r.failed_segs == [] and r.deferred == 1
+    assert sorted(eng.calls) == sorted(['Câu đầu soạn sẵn.', 'Câu hai.'])
+    assert [c['seg'] for c in h.controls if c['type'] == 'tts_start'] == [0, 1]   # phát vẫn đúng thứ tự
+    assert not any(e['type'] == 'voice.error' for e in h.events)
+    refused = [x for x in gate.log if x[0] == 'reserve' and not x[3]]
+    assert len(refused) == 1 and refused[0][4] is False
+
+
+def test_l27_promote_before_gate_switch_still_retries():
+    async def go():
+        gate = TurnGate(cap=0)
+        eng = SlowFake()
+        h = Harness(eng, budget=gate)
+        s = h.stream = SpeechStream(3, eng, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                    emit=h.emit, budget=gate, prefetch=True)
+        s.feed('Một câu.')
+        s.end()
+        await asyncio.sleep(0.02)
+        await s.promote()                      # promote stream TRƯỚC khi gate đổi chế độ
+        await asyncio.sleep(0.02)
+        gate.promote()
+        return await s.done()
+    r = run(go())
+    assert r.sentences_played == 1 and r.failed_segs == []
+
+
+def test_after_promote_day_budget_refusal_skips_with_seg():
+    async def go():
+        h = Harness(SlowFake(), budget=Budget(allow=False))
+        s = h.start()                          # không soạn sẵn: bị từ chối là hết tiền ngày thật
+        s.feed('Một câu.')
+        s.end()
+        return h, await s.done()
+    h, r = run(go())
+    assert r.failed_segs == [0] and h.ev('voice.error')[0]['seg'] == 0
+
+
+def test_tts_errors_logged_without_text(caplog):
+    import logging
+    caplog.set_level(logging.WARNING, logger='server.voice.tts')
+
+    async def go():
+        a = SlowFake(fail='before_first', fail_status=503)
+        b = SlowFake()
+        h = Harness(FallbackTts(a, b))
+        s = h.start()
+        s.feed('Bí mật không được vào log.')
+        s.end()
+        await s.done()
+    run(go())
+    msgs = [r.getMessage() for r in caplog.records]
+    assert any('tts lỗi: engine=fake' in m and 'seg=0' in m and 'status=503' in m and 'kind=http' in m for m in msgs)
+    assert any('tts chuyển dự phòng: fake -> fake' in m for m in msgs)
+    assert not any('Bí mật' in m for m in msgs)
