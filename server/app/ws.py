@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
+from .inhibit import Inhibitor
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
 log = logging.getLogger("la.app")
@@ -42,6 +43,7 @@ class AppConfig:
     features: dict = field(default_factory=lambda: {"barge_in": True})
     privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None})   # tên nơi nhận dữ liệu đang dùng thật
     control_token_path: Path | None = None   # T5.4: file token cho POST /control; None = tắt endpoint
+    inhibit_cmd: list[str] | None = None     # T5.17 (L-34): lệnh chặn ngủ/khoá khi có phiên bật; None = không chặn
 
     @property
     def allowed_origins(self) -> set[str]:
@@ -64,6 +66,14 @@ class Hub:
         self.active: Conn | None = None
         self._notice_at: dict[tuple[int, str], float] = {}
         self.last_health: dict = {"type": "health", "ready": True, "status": "ready", "problems": []}
+        self.inhibitor = Inhibitor(cfg.inhibit_cmd)
+
+    async def update_inhibit(self) -> None:
+        """L-34: còn phiên nào đang bật (kể cả đang chờ nối lại trong session_ttl_s) thì chặn ngủ/khoá."""
+        if any(s.active for s in self.sessions.values()):
+            await self.inhibitor.acquire()
+        else:
+            await self.inhibitor.release()
 
     def health_full(self) -> dict:
         if self.cfg.health is None:
@@ -83,6 +93,7 @@ class Hub:
                 self.last_health = msg
                 if self.active is not None:
                     self.active.send_json(msg)
+            await self._gc()
             await asyncio.sleep(self.cfg.health_poll_s)
 
     # ---------- vào ----------
@@ -105,6 +116,7 @@ class Hub:
         if session is None:
             session = AppSession("s_" + secrets.token_hex(8), self.voice_factory, self.brain_factory,
                                  half_duplex_default=not self.cfg.features.get("barge_in", True))
+            session.on_active_change = self.update_inhibit
             self.sessions[session.id] = session
 
         conn = Conn(ws)
@@ -115,6 +127,7 @@ class Hub:
             await session.conn.close(P.CLOSE_REPLACED, "replaced")
 
         await session.attach(conn, hello)
+        await self.update_inhibit()
         conn.send_json({
             "type": "welcome", "proto": P.PROTO, "session_id": session.id, "resumed": resumed,
             **session.brain.welcome_info(),
@@ -223,8 +236,10 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "session_stop":
             await session.stop_session(msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
+            await self.update_inhibit()
         elif t == "session_start":
             await session.start_session(msg, msg.get("by") if msg.get("by") in ("button", "hotkey") else "button")
+            await self.update_inhibit()
         elif t == "text_in":
             body = msg.get("text")
             if not session.active:
@@ -273,6 +288,7 @@ class Hub:
             if s.conn is None and s.detached_mono is not None and now - s.detached_mono > self.cfg.session_ttl_s:
                 del self.sessions[sid]
                 await s.close()
+        await self.update_inhibit()
 
     async def control(self, target: str, action: str | None) -> tuple[int, dict]:
         """Lệnh từ phím tắt (bin/la-ctl) → controls by "shortcut", giống nút trên trang (T5.4)."""
@@ -298,6 +314,7 @@ class Hub:
         for s in list(self.sessions.values()):
             await s.close()
         self.sessions.clear()
+        await self.inhibitor.release()
 
 
 def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: BrainFactory) -> FastAPI:

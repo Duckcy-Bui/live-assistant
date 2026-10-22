@@ -68,6 +68,23 @@
     </form>
   </section>
 
+  <section id="bang-tien" class="khoi">
+    <h2>Chi phí từng lượt</h2>
+    <p id="bt-tong-phien">Phiên này: chưa tính được.</p>
+    <p id="bt-tong-ngay"></p>
+    <p id="bt-gio" class="ghi-chu">Mức dùng mỗi giờ: chưa đủ số liệu</p>
+    <div class="bang-cuon">
+      <table id="bt-bang">
+        <thead><tr><th>Lượt</th><th>Model thực tế</th><th>Token vào / ra</th><th>LLM (đ)</th><th>TTS theo giọng (đ)</th>
+          <th>Trong đó đã hủy (đ)</th><th>Tổng credit ($)</th><th>Tổng (đ)</th><th>Trạng thái chi phí</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong LLM/TTS, không cộng thêm. $ là credit của shop (1 credit = hệ số do máy chủ báo).</p>
+    <div class="nut"><button id="bt-csv" type="button" title="Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.">Tải CSV</button>
+      <span id="bt-thong-bao" class="ghi-chu" role="status"></span></div>
+  </section>
+
   <details id="ghi-nho" class="khoi" hidden>
     <summary>Ghi nhớ</summary>
     <p class="ghi-chu">Ghi chú lưu trong máy, tách theo hồ sơ; không lưu ảnh màn hình hay âm thanh. Xem, sửa, lưu và xóa không gọi model. Đóng trang/app có thể làm mất bản nháp chưa lưu.</p>

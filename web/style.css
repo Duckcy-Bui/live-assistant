@@ -98,3 +98,8 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 .gn-xem p { margin: 2px 0; }
 .gn-xac-nhan { border: 1px solid #c0392b; border-radius: 6px; padding: 6px 8px; }
 .nhan-phu { font-size: 0.8rem; font-weight: normal; border: 1px solid var(--vien); border-radius: 4px; padding: 1px 6px; color: var(--phu); }
+.bang-cuon { overflow-x: auto; }
+#bt-bang { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+#bt-bang th, #bt-bang td { border-bottom: 1px solid var(--vien); padding: 4px 6px; text-align: left; white-space: nowrap; }
+#bt-bang td.vach { text-align: center; color: var(--phu); }
+#bang-tien p { margin: 2px 0; }

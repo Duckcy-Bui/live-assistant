@@ -82,10 +82,12 @@ export class Player {
       if (c.batDau === null) {
         c.batDau = luc;
         const tMs = Date.now() + (luc - ctx.currentTime) * 1000;
+        // t_ms là lúc AudioContext bắt đầu phát theo lịch, không phải lúc callback chạy:
+        // tab nền làm setTimeout trễ ≥1 s nhưng mốc playback_start_ms vẫn đúng (L-34, L-14).
         setTimeout(() => {
           if (c.dung) return;
           const { output_latency_ms, base_latency_ms } = this.doTre();
-          this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'start', t_ms: Date.now(), output_latency_ms, base_latency_ms });
+          this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'start', t_ms: Math.round(tMs), output_latency_ms, base_latency_ms });
         }, Math.max(0, tMs - Date.now()));
       }
       this.lucTiepTheo = luc + buf.duration;

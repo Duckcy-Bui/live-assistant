@@ -319,27 +319,36 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "viet-tai-lieu"}`. ID hợp lệ: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. ID khác thì máy chủ trả `notice bad_packet` và giữ hồ sơ cũ.
 - **`profile`** (máy chủ → trang): `{"type": "profile", "id": "viet-tai-lieu", "name": "Viết tài liệu", "by": "page"}`. Máy chủ gửi message này sau khi đổi hồ sơ, dù đổi bằng nút hay bằng câu "chuyển sang chế độ code" (`by: "voice"`).
 
-### 4.8 Chi phí
-**`cost`** (máy chủ → trang): gửi sau mỗi lượt có tốn tiền, và ngay sau `welcome`.
+### 4.8 Chi phí (L-35: bảng tiền từng lượt; shape theo la-brain T5.15)
+**`cost`** (máy chủ → trang): gửi khi tiền của một lượt có thay đổi (kể cả khi tiền TTS đến muộn), và ngay sau `welcome`.
 ```json
-{"type": "cost", "currency": "VND",
- "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100,
- "last": {"turn": 13, "llm_model": "claude-sonnet-5-5", "input_tokens": 2150, "output_tokens": 96,
-          "with_frame": true, "llm": 38.2, "tts": 4.1, "stt": 0}}
+{"type": "cost", "currency": "VND", "credit_to_vnd": 3250,
+ "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100.0, "hour_window_s": 3600,
+ "last": {"turn": 13, "llm_model": "claude-haiku-4-5", "models": ["claude-haiku-4-5", "claude-haiku-4-5"],
+          "input_tokens": 2150, "output_tokens": 96, "llm_vnd": 38.2, "tts_vnd": 4.1,
+          "tts_by_engine": {"openai": {"vnd": 4.1, "credit_usd": 0.0013, "estimated": true, "unknown": false, "requests": 2},
+                            "piper": {"vnd": 0, "credit_usd": 0, "estimated": false, "unknown": false, "requests": 1}},
+          "discarded_vnd": 3.0, "total_vnd": 42.3, "credit_usd": 0.0130, "estimated": true, "unknown": false, "completed": true,
+          "llm_attempts": [{"request_id": "…", "model": "…", "source": "primary", "revision": 2, "input_tokens": 1100,
+                            "output_tokens": 48, "vnd": 19.1, "cost_status": "estimated", "discarded": false}]},
+ "rows": null}
 ```
-- Số tiền tính bằng đồng, kiểu số thực. Trang hiển thị làm tròn.
-- `hour_rate`: ước tính đồng/giờ theo 10 phút gần nhất. Không đủ dữ liệu thì `null`.
-- `day_cap`: trần tiền ngày lấy từ `config.toml`. Khi chạm 80% và 100%, máy chủ gửi thêm `notice`.
-- Các trường tuỳ chọn (brain gửi khi có), trang hiện đúng câu ở ui-copy mục 4:
-  | Trường | Trang hiện |
-  |---|---|
-  | `estimated: true` hoặc `includes_reservations: true` | "Chi phí tạm tính: {session}đ" thay cho "Phiên này: …" |
-  | `pending: true` hoặc `unknown_vnd > 0` | "Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng." |
-  | `includes_hedge: true` | "Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy." |
-  | `includes_cancelled_drafts: true` | "Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy." |
-  | `team_today`, `team_cap` | "API phát triển hôm nay, cả team: {team_today}đ / {team_cap}đ" |
-  | `today`, `day_cap` | "Chi phí hôm nay: {today}đ / {day_cap}đ" |
-- `session: null` thì trang hiện "Chưa tính được chi phí." (không hiện 0đ khi thiếu số liệu).
+- **`last`:** dòng tiền của **một** lượt. Trang **cập nhật đè theo `turn`** (upsert): tin sau của cùng lượt thay dòng cũ, không cộng lặp. `last` có thể là lượt cũ (TTS đến muộn). `last: null` thì không có dòng nào đổi.
+- **`llm_model`:** model thắng, hoặc `null`. **`models`:** mọi model đã thực sự được gọi, gồm cả hedge.
+- **`input_tokens` / `output_tokens`:** `null` khi còn request thiếu usage. Không giả là 0.
+- **`discarded_vnd`:** phần tiền của bản soạn hoặc yêu cầu đã huỷ. Đây là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
+- **`credit_usd`:** credit của shop (`$`). Trang ưu tiên số này; thiếu thì tính `total_vnd / credit_to_vnd`. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
+- **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
+- **`completed`:** `false` khi lượt chưa xong phần tiền (vd TTS còn đang chạy).
+- **`rows`:** chỉ có ở tin `cost` gửi sau `welcome` khi `resumed: true`. Đó là toàn bộ các dòng máy chủ đang giữ (mỗi dòng cùng dạng `last`), để trang dựng lại bảng. Các tin khác đặt `rows: null`.
+- **`hour_rate`:** tiền ledger trong cửa sổ trượt `hour_window_s` (3600 s), gồm cả giữ chỗ và khoản unknown; không ngoại suy. Không đủ dữ liệu thì `null`.
+- `session`, `today`: tổng của máy chủ. Trang **không** tự cộng các dòng ra tổng. `day_cap`: trần tiền ngày (C3).
+- Khi chạm 80% và 100% trần, máy chủ gửi thêm `notice`. Theo L-34, chạm trần **không** dừng phiên.
+
+**Bảng tiền trên trang** (ui-copy mục 10):
+- Tên bảng "Chi phí từng lượt", mới nhất ở trên, mỗi lượt đúng một dòng.
+- Có `assistant_done` mà chưa có `last` của lượt đó thì dòng hiện **"Đang cập nhật"**; không điền 0, không dùng tiền lượt trước.
+- Nút "Tải CSV" tạo file trong máy, không gửi đi đâu. CSV không chứa câu hỏi, câu trả lời, ảnh hay token xác thực.
 
 ### 4.9 Lịch sử khi kết nối lại
 **`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
