@@ -1,16 +1,17 @@
 // Bảng "Chi phí từng lượt" (T5.16, L-35; websocket.md 4.8; câu chữ ui-copy mục 10).
 // Mỗi lượt đúng một dòng, mới nhất ở trên; tin cost.last cập nhật đè theo turn (upsert), không cộng lặp.
 // Không tự cộng các dòng ra tổng: tổng phiên/ngày/giờ lấy đúng số của máy chủ.
-const TEN_ENGINE = { openai: 'OpenAI', gemini: 'Gemini', piper: 'Piper', fixture: 'Fixture', fake: 'Giả' };
+// `unknown`: TTS đã giữ chỗ nhưng chưa có sự kiện engine (brain.md mục 9); hiện như khoản chưa xác định.
+const TEN_ENGINE = { openai: 'OpenAI', gemini: 'Gemini', piper: 'Piper', fixture: 'Fixture', fake: 'Giả', unknown: 'Chưa rõ giọng' };
 
 const so = (x) => typeof x === 'number' && Number.isFinite(x);
 export const dong = (x) => (so(x) ? `${x.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}đ` : '–');
 export const credit = (x) => (so(x) ? x.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : '–');
 
-// Credit của một dòng: ưu tiên số máy chủ; thiếu thì tính từ đồng / credit_to_vnd; không có hệ số thì null.
+// Credit của một dòng = tiền đồng / credit_to_vnd (ui-copy mục 10, brain.md mục 9): không dùng tỷ giá riêng
+// trong event (credit_usd); không có hệ số thì null → "Chưa quy đổi được credit".
 export function creditCuaDong(last, heSo) {
   if (!last) return null;
-  if (so(last.credit_usd)) return last.credit_usd;
   return so(last.total_vnd) && so(heSo) && heSo > 0 ? last.total_vnd / heSo : null;
 }
 
@@ -24,7 +25,7 @@ export function nhanTrangThai(last) {
 export function chuTts(last) {
   const e = last?.tts_by_engine;
   if (!e || !Object.keys(e).length) return so(last?.tts_vnd) ? dong(last.tts_vnd) : '–';
-  return Object.entries(e).map(([k, v]) => `${TEN_ENGINE[k] ?? k}: ${dong(v?.vnd)}${v?.unknown ? ' (chưa xác định)' : ''}`).join(' · ');
+  return Object.entries(e).map(([k, v]) => `${TEN_ENGINE[k] ?? k}: ${dong(v?.vnd)}${v?.unknown || k === 'unknown' ? ' (chưa xác định)' : ''}`).join(' · ');
 }
 
 export function chuModel(last) {
