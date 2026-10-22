@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-23T05:31:33+07:00",
+  "server_pid": 1567639,
+  "worker_pid": 1567750,
+  "server_alive": false,
+  "worker_alive": false,
+  "gpu_compute_processes": [],
+  "port_connect_ex": 111,
+  "port_free": true,
+  "worker_socket_exists": false,
+  "worker_pidfile_exists": false,
+  "all_clear": true
+}

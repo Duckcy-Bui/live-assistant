@@ -1,0 +1,1433 @@
+{
+  "summary": {
+    "cases": 22,
+    "preludes": 2,
+    "sessions": 22,
+    "connections": [
+      {
+        "session_id": "s_de2b3a8aafef7178",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_62704c18a269d77d",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_077e18465b74079f",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_281e75bcd30fb815",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_d3444c5aa924052e",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_2055aa18cc095618",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_9edf662815d53bcd",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_69c56c447ec200f4",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_4ce23d9571409f15",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_89bccc8e3c7fd25f",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_c87cbac611d6cf4c",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_9c5983a4866c4c36",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_da12f2505f8c4c1e",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_5cdaeb99ca8cd9e2",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_85de445a18617080",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_94877bceac966108",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_d72fcb311d3d61dc",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_1e4fc2333d43e234",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_5f3b2196929b74e8",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_c3450726f9844504",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_7ae9e80abb9ef399",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      },
+      {
+        "session_id": "s_bef01720137249d3",
+        "resumed": false,
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing_sent": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        }
+      }
+    ],
+    "unrun": 0,
+    "scored_total": 47,
+    "scored_played": 47,
+    "prelude_total": 5,
+    "prelude_played": 5,
+    "attempts": 27,
+    "sent": 25,
+    "sources": {
+      "primary": 24,
+      "hedge": 3
+    },
+    "outcomes": {
+      "complete": 24,
+      "budget_denied": 2,
+      "header_timeout": 1
+    },
+    "header_p50_ms": 2501.7949515022337,
+    "header_p90_ms": 3632.507007998356,
+    "no_header_sent": [
+      "aca37d48-08ab-4706-93b7-04a6b0f7812f"
+    ],
+    "no_header_not_sent": [
+      "a7b61072-8c0d-4fdd-849f-504ff9efb3bf",
+      "b6385f56-f8c8-43d4-85b0-50058f8efedc"
+    ],
+    "over_6s": 0,
+    "summary": {
+      "by_mode": {
+        "key": {
+          "n_turns": 10,
+          "n_timing": 10,
+          "n_missing_or_invalid_timing": 0,
+          "p50_final_to_tts_first_byte_ms": 3791.5,
+          "p90_final_to_tts_first_byte_ms": 4982,
+          "missing_turns": 0,
+          "lost_sentences": 0,
+          "tts_failed_sentences": 0,
+          "sentence_loss_unknown_turns": 0,
+          "unplayed_sentences": 0,
+          "unacked_sentences": 0,
+          "partial_sentences": 0,
+          "interrupted_turns": 0,
+          "think_route_confirmed": null,
+          "fallback_count": 0,
+          "tts_text_sent_notices": 0,
+          "tts_text_sent_turns": 0,
+          "deferred_sentences": 0
+        },
+        "silence": {
+          "n_turns": 10,
+          "n_timing": 9,
+          "n_missing_or_invalid_timing": 1,
+          "p50_final_to_tts_first_byte_ms": 13,
+          "p90_final_to_tts_first_byte_ms": 439,
+          "missing_turns": 1,
+          "lost_sentences": 0,
+          "tts_failed_sentences": 0,
+          "sentence_loss_unknown_turns": 0,
+          "unplayed_sentences": 0,
+          "unacked_sentences": 0,
+          "partial_sentences": 0,
+          "interrupted_turns": 1,
+          "think_route_confirmed": null,
+          "fallback_count": 0,
+          "tts_text_sent_notices": 0,
+          "tts_text_sent_turns": 0,
+          "deferred_sentences": 0
+        },
+        "think": {
+          "n_turns": 2,
+          "n_timing": 2,
+          "n_missing_or_invalid_timing": 0,
+          "p50_final_to_tts_first_byte_ms": 3475.5,
+          "p90_final_to_tts_first_byte_ms": 3696,
+          "missing_turns": 0,
+          "lost_sentences": 0,
+          "tts_failed_sentences": 0,
+          "sentence_loss_unknown_turns": 0,
+          "unplayed_sentences": 0,
+          "unacked_sentences": 0,
+          "partial_sentences": 0,
+          "interrupted_turns": 0,
+          "think_route_confirmed": 0,
+          "fallback_count": 0,
+          "tts_text_sent_notices": 0,
+          "tts_text_sent_turns": 0,
+          "deferred_sentences": 0
+        }
+      },
+      "ledger_delta_vnd": 222.79887499999995,
+      "unknown_delta_vnd": 21.409375000000004,
+      "quantile_method": "p50 median; p90 nearest-rank; missing timings excluded and counted"
+    },
+    "checked_at": "2026-10-23T05:31:06+07:00",
+    "session_elapsed_s": 505.9664762429966,
+    "http_200": 24,
+    "think": [
+      {
+        "id": "C04",
+        "stt": "Nghĩ kĩ, trang này đang nghe ở địa chỉ nào?",
+        "model": "claude-haiku-4-5-20251001",
+        "notices": [
+          {
+            "level": "info",
+            "code": "thinking_deep",
+            "message": "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.",
+            "engine": null,
+            "seg": null
+          }
+        ],
+        "ms": {
+          "speech_end_to_final": 480,
+          "final_to_llm_first_text": 3216,
+          "final_to_tts_first_byte": 3696,
+          "final_to_playback_start": 3696,
+          "speech_end_to_playback_start": 4177
+        }
+      },
+      {
+        "id": "N04",
+        "stt": "Nghĩ kĩ, đặt mạng mẫu đã đủ để ghi nghiện thu chưa?",
+        "model": "claude-haiku-4-5-20251001",
+        "notices": [
+          {
+            "level": "info",
+            "code": "thinking_deep",
+            "message": "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.",
+            "engine": null,
+            "seg": null
+          }
+        ],
+        "ms": {
+          "speech_end_to_final": 512,
+          "final_to_llm_first_text": 3126,
+          "final_to_tts_first_byte": 3255,
+          "final_to_playback_start": 3256,
+          "speech_end_to_playback_start": 3768
+        }
+      }
+    ],
+    "fallback_log_lines": [],
+    "gemini_log_lines": [],
+    "attempt_case_mapping_errors": [],
+    "invalid_segments": 0,
+    "connection_count": 22,
+    "unanswered_cases": [
+      {
+        "id": "N03",
+        "mode": "silence",
+        "reason": "error",
+        "notices": [
+          {
+            "level": "error",
+            "code": "provider_error",
+            "message": "Không hoàn tất được câu trả lời; bạn có thể hỏi lại.",
+            "engine": null,
+            "seg": null
+          }
+        ],
+        "timing": {
+          "promote_ms": 1792707965827.0005,
+          "cancel_ms": 1792707969775.439,
+          "speech_end_ms": 1792707960794.3772,
+          "turn_final_ms": 1792707965818.2124,
+          "stt_done_ms": 1792707965826.897,
+          "llm_first_text_ms": null
+        }
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "type": "attempt_end",
+      "attempt_id": "7f9bddd2-bd31-4559-a2b6-e04e7a255994",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707769300.1516,
+      "cost": {
+        "credit_usd": "0.002752",
+        "vnd": "8.944000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2152,
+        "output_tokens": 120,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 333,
+      "ttft_ms": 2783.932869002456,
+      "header_ms": 2600.1235410003574,
+      "elapsed_ms": 4299.831354001071,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707765000.3445,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C01",
+      "scope": "scored",
+      "case_n": 1,
+      "session_id": "s_de2b3a8aafef7178",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "68b0a289-23fe-4766-ad31-ba2bb41a72ac",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707793788.335,
+      "cost": {
+        "credit_usd": "0.002898",
+        "vnd": "9.418500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2138,
+        "output_tokens": 152,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 412,
+      "ttft_ms": 2962.938213997404,
+      "header_ms": 2773.755287998938,
+      "elapsed_ms": 5147.626049998507,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707788640.7236,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C02",
+      "scope": "scored",
+      "case_n": 2,
+      "session_id": "s_62704c18a269d77d",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "ada827a0-210c-4a39-b3e2-c794ee32e068",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707823005.8857,
+      "cost": {
+        "credit_usd": "0.002374",
+        "vnd": "7.715500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2149,
+        "output_tokens": 45,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 118,
+      "ttft_ms": 2935.0360550015466,
+      "header_ms": 2753.688875003718,
+      "elapsed_ms": 3973.289160996501,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707819032.6106,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C03",
+      "scope": "scored",
+      "case_n": 3,
+      "session_id": "s_077e18465b74079f",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "d8e60d88-955c-4251-bd19-fd8540fe9a73",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707843720.3044,
+      "cost": {
+        "credit_usd": "0.002447",
+        "vnd": "7.952750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2147,
+        "output_tokens": 60,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 142,
+      "ttft_ms": 3565.1336049995734,
+      "header_ms": 3380.2074729974265,
+      "elapsed_ms": 4975.381440999627,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707838744.953,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C04",
+      "scope": "scored",
+      "case_n": 4,
+      "session_id": "s_281e75bcd30fb815",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "69ff2393-1a72-4b46-a9f3-31e3b45fd0db",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707862843.4482,
+      "cost": {
+        "credit_usd": "0.002549",
+        "vnd": "8.284250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2139,
+        "output_tokens": 82,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 248,
+      "ttft_ms": 2784.201767994091,
+      "header_ms": 2524.314639005752,
+      "elapsed_ms": 3831.377905997215,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707859012.0823,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "previous-image",
+      "scope": "prelude",
+      "case_n": 1,
+      "session_id": "s_d3444c5aa924052e",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "71a38d00-ae36-4383-8861-e03fa7d35f60",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707882073.3862,
+      "cost": {
+        "credit_usd": "0.002698",
+        "vnd": "8.768500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2268,
+        "output_tokens": 86,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 250,
+      "ttft_ms": 2440.33511300222,
+      "header_ms": 2190.9050940012094,
+      "elapsed_ms": 3825.4146309991484,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707878247.9873,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C05",
+      "scope": "scored",
+      "case_n": 5,
+      "session_id": "s_d3444c5aa924052e",
+      "turn": 2
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "cda2b326-1079-4398-ba51-4760f2d8bb53",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707904232.7324,
+      "cost": {
+        "credit_usd": "0.002504",
+        "vnd": "8.138000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2154,
+        "output_tokens": 70,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 169,
+      "ttft_ms": 2713.7837830014178,
+      "header_ms": 2475.4087359979167,
+      "elapsed_ms": 3428.803231996426,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707900803.941,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C04",
+      "scope": "scored",
+      "case_n": 6,
+      "session_id": "s_2055aa18cc095618",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "8c6fc427-0608-48fb-b392-661575365c4d",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707925790.7566,
+      "cost": {
+        "credit_usd": "0.002685",
+        "vnd": "8.726250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2250,
+        "output_tokens": 87,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 227,
+      "ttft_ms": 2651.9976739946287,
+      "header_ms": 2415.8106399991084,
+      "elapsed_ms": 4324.091174996283,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707921466.689,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N01",
+      "scope": "scored",
+      "case_n": 7,
+      "session_id": "s_9edf662815d53bcd",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "511b55b4-4b00-4251-80a0-72c13f73e9c4",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707946235.8914,
+      "cost": {
+        "credit_usd": "0.002528",
+        "vnd": "8.216000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2253,
+        "output_tokens": 55,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 142,
+      "ttft_ms": 3812.3099060030654,
+      "header_ms": 3632.507007998356,
+      "elapsed_ms": 4978.005190001568,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707941257.8975,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N02",
+      "scope": "scored",
+      "case_n": 8,
+      "session_id": "s_69c56c447ec200f4",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "a7b61072-8c0d-4fdd-849f-504ff9efb3bf",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "hedge",
+      "outcome": "budget_denied",
+      "discard_reason": null,
+      "at_ms": 1792707965656.6587,
+      "cost": null,
+      "usage": null,
+      "usage_basis": null,
+      "output_bytes": 0,
+      "ttft_ms": null,
+      "header_ms": null,
+      "elapsed_ms": 1.4339990011649206,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": null,
+      "sent_to_provider": false,
+      "matching_case_windows": 1,
+      "case_id": "N03",
+      "scope": "scored",
+      "case_n": 9,
+      "session_id": "s_4ce23d9571409f15",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "aca37d48-08ab-4706-93b7-04a6b0f7812f",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "header_timeout",
+      "discard_reason": null,
+      "at_ms": 1792707969775.1062,
+      "cost": null,
+      "usage": null,
+      "usage_basis": null,
+      "output_bytes": 0,
+      "ttft_ms": null,
+      "header_ms": null,
+      "elapsed_ms": 8021.018147999712,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707961754.0977,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N03",
+      "scope": "scored",
+      "case_n": 9,
+      "session_id": "s_4ce23d9571409f15",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "25bad762-6742-44b9-a248-2b5bfdf5197c",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792707989583.6575,
+      "cost": {
+        "credit_usd": "0.002635",
+        "vnd": "8.563750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2250,
+        "output_tokens": 77,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 210,
+      "ttft_ms": 5047.424037999008,
+      "header_ms": 4858.497086999705,
+      "elapsed_ms": 7062.6557340001455,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707982521.0195,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N04",
+      "scope": "scored",
+      "case_n": 10,
+      "session_id": "s_89bccc8e3c7fd25f",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "6f05846b-a4d0-4315-81e3-a781bb662c45",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "hedge",
+      "outcome": "complete",
+      "discard_reason": "hedge_lost",
+      "at_ms": 1792707991894.5532,
+      "cost": {
+        "credit_usd": "0.00262",
+        "vnd": "8.51500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2250,
+        "output_tokens": 74,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 226,
+      "ttft_ms": 3630.253998999251,
+      "header_ms": 3443.007521003892,
+      "elapsed_ms": 5472.873211998376,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792707986421.6975,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N04",
+      "scope": "scored",
+      "case_n": 10,
+      "session_id": "s_89bccc8e3c7fd25f",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "b6385f56-f8c8-43d4-85b0-50058f8efedc",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "hedge",
+      "outcome": "budget_denied",
+      "discard_reason": null,
+      "at_ms": 1792708007531.4075,
+      "cost": null,
+      "usage": null,
+      "usage_basis": null,
+      "output_bytes": 0,
+      "ttft_ms": null,
+      "header_ms": null,
+      "elapsed_ms": 1.677252002991736,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": null,
+      "sent_to_provider": false,
+      "matching_case_windows": 1,
+      "case_id": "N05",
+      "scope": "scored",
+      "case_n": 11,
+      "session_id": "s_c87cbac611d6cf4c",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "fd8daf1a-3f07-4266-b9c2-7d0f100ff18f",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708009634.1458,
+      "cost": {
+        "credit_usd": "0.00277",
+        "vnd": "9.00250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2250,
+        "output_tokens": 104,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 252,
+      "ttft_ms": 3950.8262689996627,
+      "header_ms": 3764.037303997611,
+      "elapsed_ms": 6005.2193500014255,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708003628.9387,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N05",
+      "scope": "scored",
+      "case_n": 11,
+      "session_id": "s_c87cbac611d6cf4c",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "f2b6ff0b-1b20-4bb7-8390-3072499e7d6a",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708028162.5994,
+      "cost": {
+        "credit_usd": "0.002731",
+        "vnd": "8.875750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2241,
+        "output_tokens": 98,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 246,
+      "ttft_ms": 2734.4252510010847,
+      "header_ms": 2545.5910000018775,
+      "elapsed_ms": 4193.8485960054095,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708023968.7632,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "D01",
+      "scope": "scored",
+      "case_n": 12,
+      "session_id": "s_9c5983a4866c4c36",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "a4bc9656-ae57-4f7d-befc-759e2986831f",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708049576.3604,
+      "cost": {
+        "credit_usd": "0.00264",
+        "vnd": "8.58000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2250,
+        "output_tokens": 78,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 167,
+      "ttft_ms": 2513.0432459991425,
+      "header_ms": 2333.9706550032133,
+      "elapsed_ms": 3610.290045995498,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708045966.0823,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "D02",
+      "scope": "scored",
+      "case_n": 13,
+      "session_id": "s_da12f2505f8c4c1e",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "0e215f0d-6978-49b8-9f07-1ac0b373121f",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708069937.9639,
+      "cost": {
+        "credit_usd": "0.002971",
+        "vnd": "9.655750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2241,
+        "output_tokens": 146,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 378,
+      "ttft_ms": 2654.7401529969648,
+      "header_ms": 2426.9477409980027,
+      "elapsed_ms": 5027.047757997934,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708064910.9285,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "D03",
+      "scope": "scored",
+      "case_n": 14,
+      "session_id": "s_5cdaeb99ca8cd9e2",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "a8739d1f-e4a2-46c7-a229-7124f2cdcfca",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708093762.9807,
+      "cost": {
+        "credit_usd": "0.00264",
+        "vnd": "8.58000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2245,
+        "output_tokens": 79,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 171,
+      "ttft_ms": 3199.587311995856,
+      "header_ms": 3018.5668129997794,
+      "elapsed_ms": 4497.105522998027,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708089265.893,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "D04",
+      "scope": "scored",
+      "case_n": 15,
+      "session_id": "s_85de445a18617080",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "eeea90a0-6899-4b06-8ed9-0e2824ae6664",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708113882.6204,
+      "cost": {
+        "credit_usd": "0.002558",
+        "vnd": "8.313500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2253,
+        "output_tokens": 61,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 137,
+      "ttft_ms": 2508.795123001619,
+      "header_ms": 2322.4748419961543,
+      "elapsed_ms": 3732.9195979982615,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708110149.7146,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "D05",
+      "scope": "scored",
+      "case_n": 16,
+      "session_id": "s_94877bceac966108",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "ed6f7045-098e-48db-be4e-c40e889d55fd",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708131781.978,
+      "cost": {
+        "credit_usd": "0.002223",
+        "vnd": "7.224750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2123,
+        "output_tokens": 20,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 37,
+      "ttft_ms": 2102.47228499793,
+      "header_ms": 1910.2964039993822,
+      "elapsed_ms": 2327.99289200193,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708129453.9968,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "G01",
+      "scope": "scored",
+      "case_n": 17,
+      "session_id": "s_d72fcb311d3d61dc",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "61f4560f-900a-4aac-889b-639119c1612a",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708154125.0103,
+      "cost": {
+        "credit_usd": "0.002285",
+        "vnd": "7.426250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2130,
+        "output_tokens": 31,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 65,
+      "ttft_ms": 2718.6810329949367,
+      "header_ms": 2479.2752639987157,
+      "elapsed_ms": 3551.842766995833,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708150573.184,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "G02",
+      "scope": "scored",
+      "case_n": 18,
+      "session_id": "s_1e4fc2333d43e234",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "cd369ee9-93d5-4885-8856-b0b7f48a4cd6",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708174109.1042,
+      "cost": {
+        "credit_usd": "0.002288",
+        "vnd": "7.436000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2128,
+        "output_tokens": 32,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 64,
+      "ttft_ms": 2631.144070001028,
+      "header_ms": 2343.0259649976506,
+      "elapsed_ms": 3381.695680000121,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708170727.4233,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "G03",
+      "scope": "scored",
+      "case_n": 19,
+      "session_id": "s_5f3b2196929b74e8",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "bcab72fc-d1aa-4549-bb86-864d48d871ee",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708194256.6348,
+      "cost": {
+        "credit_usd": "0.002253",
+        "vnd": "7.322250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2128,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 62,
+      "ttft_ms": 2653.7895359942922,
+      "header_ms": 2432.3715700011235,
+      "elapsed_ms": 3116.551311999501,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708191140.1133,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "G04",
+      "scope": "scored",
+      "case_n": 20,
+      "session_id": "s_c3450726f9844504",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "998ece3b-0b4e-4ea0-aac5-f044048353cf",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708216151.119,
+      "cost": {
+        "credit_usd": "0.002603",
+        "vnd": "8.459750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2118,
+        "output_tokens": 97,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 226,
+      "ttft_ms": 3592.9169619994354,
+      "header_ms": 3411.1182499982533,
+      "elapsed_ms": 5738.076805995661,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708210413.0642,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "previous-image",
+      "scope": "prelude",
+      "case_n": 2,
+      "session_id": "s_7ae9e80abb9ef399",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "739618b3-a7e1-4763-8088-1c9d84253bdf",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708234278.1213,
+      "cost": {
+        "credit_usd": "0.002682",
+        "vnd": "8.716500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2277,
+        "output_tokens": 81,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 178,
+      "ttft_ms": 2617.3524299956625,
+      "header_ms": 2400.6470469976193,
+      "elapsed_ms": 3616.7152829948463,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708230661.4304,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "G05",
+      "scope": "scored",
+      "case_n": 21,
+      "session_id": "s_7ae9e80abb9ef399",
+      "turn": 2
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "04455064-2658-4cba-9713-0f2f671c7307",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792708254535.1506,
+      "cost": {
+        "credit_usd": "0.002632",
+        "vnd": "8.554000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2262,
+        "output_tokens": 74,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 186,
+      "ttft_ms": 2587.972779001575,
+      "header_ms": 2440.119623002829,
+      "elapsed_ms": 3681.8037490011193,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T05:00+0700",
+      "started_at_ms": 1792708250853.3682,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N04",
+      "scope": "scored",
+      "case_n": 22,
+      "session_id": "s_bef01720137249d3",
+      "turn": 1
+    }
+  ]
+}

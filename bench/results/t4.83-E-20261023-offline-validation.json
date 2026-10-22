@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-23T05:34:46+07:00",
+  "guard": "OFFLINE_GUARD: no real key, loopback only; no socket/model calls in validation",
+  "checks": {
+    "22_cases_2_preludes": true,
+    "22_fresh_sessions": true,
+    "exact_plan": true,
+    "52_complete_ack_pairs": true,
+    "N03_only_unanswered": true,
+    "no_pending_before_shutdown": true,
+    "cleanup_all_clear": true,
+    "after_snapshot_after_shutdown": true,
+    "final_money_within_cap_10pct": true,
+    "all_attempts_mapped": true,
+    "25_sent_24_complete_1_noheader": true,
+    "LLM_usage_cost_sum_matches_known_delta": true,
+    "no_source_diff": true,
+    "no_gemini_or_tts_fallback": true,
+    "png_sha_pins_match": true,
+    "sent_JPEG90_hashes_match_fixed_PNGs": true,
+    "quantiles_key": true,
+    "quantiles_silence": true,
+    "quantiles_think": true
+  },
+  "passed": 19,
+  "total": 19,
+  "acceptance": "UNASSESSED",
+  "runtime_provider_error_cases": [
+    "N03"
+  ],
+  "api_calls": 0,
+  "gpu_work": false
+}
