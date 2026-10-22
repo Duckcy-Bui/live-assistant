@@ -29,5 +29,6 @@
     "N03"
   ],
   "api_calls": 0,
-  "gpu_work": false
+  "gpu_work": false,
+  "mode": "offline_artifact_validation_only"
 }

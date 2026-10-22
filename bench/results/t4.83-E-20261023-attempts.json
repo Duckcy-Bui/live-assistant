@@ -481,6 +481,224 @@
           "llm_first_text_ms": null
         }
       }
+    ],
+    "first_sentence_engine_by_case": [
+      {
+        "id": "C01",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_de2b3a8aafef7178",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "C02",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_62704c18a269d77d",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "C03",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_077e18465b74079f",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "C04",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_281e75bcd30fb815",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "C05",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_d3444c5aa924052e",
+        "turn": 2,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "C04",
+        "mode": "think",
+        "scope": "scored",
+        "session_id": "s_2055aa18cc095618",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "N01",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_9edf662815d53bcd",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "N02",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_69c56c447ec200f4",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "N03",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_4ce23d9571409f15",
+        "turn": 1,
+        "engine": null,
+        "basis": "no_audio"
+      },
+      {
+        "id": "N04",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_89bccc8e3c7fd25f",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "N05",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_c87cbac611d6cf4c",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "D01",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_9c5983a4866c4c36",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "D02",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_da12f2505f8c4c1e",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "D03",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_5cdaeb99ca8cd9e2",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "D04",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_85de445a18617080",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "D05",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_94877bceac966108",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "G01",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_d72fcb311d3d61dc",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "G02",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_1e4fc2333d43e234",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "G03",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_5f3b2196929b74e8",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "G04",
+        "mode": "key",
+        "scope": "scored",
+        "session_id": "s_c3450726f9844504",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "G05",
+        "mode": "silence",
+        "scope": "scored",
+        "session_id": "s_7ae9e80abb9ef399",
+        "turn": 2,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "N04",
+        "mode": "think",
+        "scope": "scored",
+        "session_id": "s_bef01720137249d3",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "previous-image",
+        "mode": "key",
+        "scope": "prelude",
+        "session_id": "s_d3444c5aa924052e",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      },
+      {
+        "id": "previous-image",
+        "mode": "key",
+        "scope": "prelude",
+        "session_id": "s_7ae9e80abb9ef399",
+        "turn": 1,
+        "engine": "vieneu",
+        "basis": "inferred_from_ready_primary_chain_audio_and_no_fallback_or_text_sent; no_direct_winner_field"
+      }
     ]
   },
   "attempts": [
