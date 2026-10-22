@@ -1,0 +1,30 @@
+{
+ "variant": "v2",
+ "listener": "vocab",
+ "runs": [
+  0.2774,
+  0.219,
+  0.2409
+ ],
+ "mean": 0.2458,
+ "misheard_per_run": {
+  "brief": 2.0,
+  "shot": 2.0,
+  "nestwidget": 1.0,
+  "brand context": 1.0,
+  "clip versions": 1.0,
+  "ugc": 1.0,
+  "instagram": 1.0,
+  "widget": 1.0,
+  "outfy": 1.0,
+  "import": 1.0,
+  "reject": 1.0,
+  "regenerate": 1.0,
+  "runtime": 1.0,
+  "shopify": 0.67,
+  "canvas": 0.33,
+  "assistant": 0.33,
+  "ai generation": 0.33,
+  "shoppable": 0.33
+ }
+}

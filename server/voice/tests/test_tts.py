@@ -443,3 +443,10 @@ def test_credit_rate_from_shared_config():
         B.set_credit_to_vnd(3250)
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
     assert B.credit_to_vnd() == 3250 and cfg.tts.engine == 'openai'
+
+
+
+def test_piper_lexicon_nestwidget_answer_terms():
+    # T4.35: các từ có trong câu trả lời mẫu của ca NestWidget
+    assert lex('Kiểm tra Reject trước; Regenerate còn chờ, Import chưa chạy, runtime chưa có model.') == \
+        'Kiểm tra ri dếch trước; ri gien nơ rết còn chờ, im pọt chưa chạy, ran tai chưa có mô đồ.'
