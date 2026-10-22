@@ -1,6 +1,6 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-T5.9, cập nhật ngày 22/10/2026 theo bản đã gộp: L-31, T5.1/T5.2/T5.4. **Tài liệu chưa phải nghiệm thu GĐ2–4.** Nếu đang áp dụng lệnh dừng API thật L-31, chỉ thử `--fake`; la-lead thông báo khi được chạy thật.
+T5.19, cập nhật ngày 22/10/2026 theo L-34/L-35/L-36. Phiên liên tục và bảng tiền từng lượt là yêu cầu mới, **đang triển khai/kiểm ở T5.15–T5.18**, chưa có bằng chứng chạy dài. Các bước đã có vẫn dùng như dưới đây. **Tài liệu chưa phải nghiệm thu GĐ2–4.** **L-36 đang HOLD toàn bộ API thật, kể cả một request thử. Chỉ dùng `--fake` tới khi la-lead thông báo mở lại.** Sonnet tạm ngừng; lệnh nghĩ kỹ chuyển sang Haiku theo bản sửa T4.33 đang triển khai.
 
 ## Mục lục
 
@@ -26,7 +26,11 @@ Lệnh dùng `config/config.toml`, chờ `/ready`, kiểm chính sách tải n�
 
 Bấm **Dừng phiên**, rồi **Ctrl+C ở terminal đã bật máy chủ** để tắt app. Nếu lệnh báo đã chạy sẵn thì nó chỉ mở trang; nhờ người phụ trách xác định terminal đang giữ máy chủ để tắt. Đóng tab không tắt máy chủ.
 
-**Dừng phiên** kết thúc nghe/nhìn/phát và cuộc gọi mới. Muốn bắt đầu lại, bấm **Bắt đầu trên trang**; `la-ctl` không khởi động lại phiên đã dừng. Khi mở lại trang, kiểm tra trạng thái và chọn lại cửa sổ nếu Firefox yêu cầu.
+Theo **L-34**, sau **Bắt đầu**, phiên phải chạy liên tục tới khi bạn bấm **Dừng phiên**; nếu lệnh nói đã bật, **“Dừng phiên”/“Kết thúc phiên” (VC-12)** cũng kết thúc phiên. Hiện nhóm lệnh nói còn tắt mặc định nên hãy dùng nút. Im lặng lâu, chuyển tab hoặc hết tiền không tự kết thúc phiên. Tạm dừng nghe/nhìn hay Esc chỉ dừng phần tương ứng, vẫn giữ phiên.
+
+Giữ trang Firefox mở; có thể chuyển sang tab/cửa sổ khác. Khi kết nối mất ngắn, máy chủ khởi động lại hoặc máy thức dậy, trang phải tự nối lại; phiên cũ không còn thì mở phiên mới theo lựa chọn nghe/nhìn trước đó. Nguồn chia sẻ mất quyền vẫn cần bạn bấm chọn lại. Chỉ khi trang báo **Đang giữ máy thức** mới xác nhận máy được ngăn tự ngủ/khóa do không dùng; Dừng phiên bỏ chặn. Các khả năng mới này đang được kiểm, không suy đã hoạt động chỉ vì máy chủ còn chạy.
+
+**Dừng phiên** kết thúc nghe/nhìn/phát và chặn cuộc gọi mới, không tự nối lại thành phiên bật. Muốn mở lại, bấm **Bắt đầu trên trang**; `la-ctl` không khởi động lại phiên đã dừng.
 
 ## Chọn việc và trò chuyện
 
@@ -43,7 +47,7 @@ Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; trang đếm 
 | Bạn muốn | Cách dùng hiện tại |
 |---|---|
 | Đổi hồ sơ | Chọn hồ sơ trên trang |
-| Nghĩ kỹ một câu | Mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**; chọn Sonnet, model dự phòng thắng phải báo rõ |
+| Nghĩ kỹ một câu | Mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**; **L-36 tạm dùng Haiku, không Sonnet**. Trang phải ghi rõ model nhanh; API vẫn đang HOLD |
 | Hủy lời cũ, giữ phiên | **Hủy câu trả lời/Esc** |
 | Dừng nhìn | **Tạm dừng nhìn**; bật lại bằng **Tiếp tục nhìn** hoặc phím tắt |
 | Dừng nghe | **Tạm dừng nghe**; bật lại bằng nút/phím tắt vì micro đã dừng |
@@ -67,9 +71,11 @@ Hai lệnh đầu tạm dừng/tiếp tục nghe hoặc nhìn; có thể dùng `
 
 ## Đọc đồng hồ chi phí
 
-**Phiên này** là tiền lần trò chuyện; **hôm nay** là tổng ngày theo giới hạn đang dùng. “Tạm tính/chưa đối chiếu/đang cập nhật” chưa phải tiền cuối; thiếu số liệu không có nghĩa 0đ.
+Theo **L-35**, bảng **Chi phí từng lượt** thêm một dòng sau mỗi câu trả lời, mới nhất ở trên: lượt, model thật, token vào/ra, tiền model, tiền giọng theo engine, phần đã hủy, tổng **credit ($)** và **đồng**. Piper là 0đ; lượt vẫn có thể tốn tiền model và giọng chính đã gọi. Cột **Trong đó đã hủy** là phần đã nằm trong tổng, không cộng lần hai. Bảng đang được triển khai, không tự điền số nếu chưa có dữ liệu.
 
-Tiền gồm model, giọng đọc, dự phòng và bản soạn nền đã hủy, kể cả chưa nghe tiếng. Soạn nền tối đa **40đ/bốn bản mỗi lượt** theo L-27; đạt trần thì chờ chốt, vẫn nghe bạn. API phát triển **cả team** tối đa **20.000đ/ngày**, báo ở **16.000đ**. Hết ngân sách thì dừng API thật, nút dừng vẫn hoạt động. Mục tiêu GĐ3 **≤7.000đ/giờ** cần số đo riêng.
+Hiện **1 credit = 3.250đ**, lấy từ cấu hình; `$` ở đây là credit shop. **Phiên này** cộng tiền phiên; **Hôm nay** cộng tiền ngày; **Mức dùng quy đổi/giờ** là tốc độ chi phí, chưa phải số đo đủ 60 phút. Nhãn **Ước tính**, **còn khoản chưa xác định**, **Đang cập nhật** đều chưa phải tiền cuối; thiếu dữ liệu không có nghĩa 0đ. Nút **Tải CSV** tải bảng về máy, không gửi ra ngoài; chỉ có số liệu chi phí, không có nội dung hội thoại hay key.
+
+Tiền gồm model, giọng đọc, dự phòng và bản soạn nền đã hủy, kể cả chưa nghe tiếng. Soạn nền tối đa **40đ/bốn bản mỗi lượt** theo L-27; đạt trần thì chờ chốt, vẫn nghe bạn. API phát triển **cả team** tối đa **20.000đ/ngày**, báo ở **16.000đ**. Theo L-34, chạm trần tiền thì **phiên vẫn bật nhưng tạm ngừng trả lời**: ngừng cuộc gọi API trả tiền mới, nghe/nhìn giữ theo lựa chọn của bạn. Không tự tăng trần; bạn vẫn dùng được nút tạm dừng và Dừng phiên. Mục tiêu GĐ3 **≤7.000đ/giờ** cần số đo riêng.
 
 Tiền shop được đối chiếu bằng hai lần chụp số usage trước/sau một khoảng không có agent khác gọi API, theo [quy trình GĐ2](g2-owner-session.md#đối-soát-tiền-trước-và-sau-buổi). `unknown` vẫn là tiền chưa chốt, không tự trừ để làm đẹp sai lệch ±10%; chưa đối chiếu được thì giữ chưa đo.
 
@@ -78,22 +84,23 @@ Tiền shop được đối chiếu bằng hai lần chụp số usage trước/
 | Dấu hiệu | Cách xử lý |
 |---|---|
 | Shop chậm/lỗi | Phân biệt đếm ngược 5 giây với đã gửi. Sau khi gửi mà chờ lâu, hủy và thử lại sau; vẫn có thể tốn tiền, tránh bấm liên tục |
-| Mất mạng | Chờ nối lại, kiểm tra nghe/nhìn và chọn lại cửa sổ nếu cần; không mặc định nguồn đã tự bật |
+| Mất mạng/máy vừa thức dậy | Trang phải tự nối lại theo L-34, giữ lựa chọn nghe/nhìn. Kiểm tra trạng thái; nếu nguồn đã mất quyền, bấm chọn lại. Sau khi bạn chủ động Dừng phiên, trang không được tự bật lại |
 | Không nghe bạn | Kiểm tra quyền Firefox, micro đang chọn và nút nghe. Mức thu đã chốt 50%; nhờ người phụ trách kiểm tra thay vì tăng tối đa |
-| Giọng thay đổi hoặc không phát | Theo L-31: `gpt-4o-mini-tts` coral chậm thì dùng **Piper trong máy**, giọng có thể khác. Câu đầu chờ 2,5 giây, câu sau 4 giây chưa có audio thì mở Piper; không phải toàn câu trả lời luôn ra tiếng trong thời gian đó. Gemini đã bỏ khỏi chuỗi đang chạy. Nếu vẫn không có tiếng, đọc chữ và kiểm thiết bị phát |
+| Giọng thay đổi hoặc không phát | Theo L-31: `gpt-4o-mini-tts` coral chậm thì dùng **Piper trong máy**, giọng có thể khác. Theo L-32, câu đầu chờ 1,8 giây, câu sau 4 giây chưa có audio thì mở Piper; không phải toàn câu trả lời luôn ra tiếng trong thời gian đó. Gemini đã bỏ khỏi chuỗi đang chạy. Nếu vẫn không có tiếng, đọc chữ và kiểm thiết bị phát |
 | Không thấy hình | Kiểm tra nguồn và nút nhìn; chia sẻ lại nếu đã dừng nguồn. Ảnh quá cũ phải báo thiếu ảnh hiện tại |
-| Lỗi cấu hình/ngân sách | Dừng thử lại, báo la-lead lỗi đã che dữ liệu riêng. Giữ trần tiền, không dán key vào chat/ảnh |
+| Hết ngân sách | Phiên vẫn bật nhưng tạm ngừng trả lời. Không bấm gửi lại liên tục hoặc tăng trần; tạm dừng nguồn nếu cần và báo la-lead |
+| Lỗi cấu hình/không giữ máy thức được | Báo la-lead lỗi đã che dữ liệu riêng; không dán key vào chat/ảnh. Chưa có trạng thái xác nhận giữ máy thức thì máy vẫn có thể tự ngủ/khóa |
 
 ## Đổi giọng hoặc model
 
 L-24 dùng **`config/config.toml`** chung với `[app]`, `[voice]`, `[brain]`/`[brain.policy]`, `[tts]`, `[cost]`; loader/schema do la-brain bàn giao. Không dùng tệp bench cũ thay cho app thật.
 
-Dừng phiên/máy chủ, sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Chỉ thử câu có API khi la-lead đã cho phép theo L-31; đang dừng API thì dùng fake. Lỗi thì khôi phục bản sao; chưa hỗ trợ đổi nóng trong hướng dẫn này.
+Dừng phiên/máy chủ, sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Theo L-36, không thử câu có API dù chỉ một request; chờ la-lead mở lại, hiện dùng fake. Lỗi thì khôi phục bản sao; chưa hỗ trợ đổi nóng trong hướng dẫn này.
 
 | Phần | Giá trị cần biết |
 |---|---|
 | `[[tts.chain]]` | Trong mục `engine="openai"`, sửa giọng hợp lệ ở `voice` nếu cần; hiện `model="gpt-4o-mini-tts"`, `voice="coral"`. Giữ mục Piper dự phòng; **không thêm/bật lại Gemini** theo L-31 |
-| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; `heavy_model`: `claude-sonnet-5-5`; `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
+| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; L-36 yêu cầu `heavy_model` tạm cùng Haiku (T4.33 đang sửa, không tự bật Sonnet); `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
 | `[voice]` | `end_of_turn_silence_ms=5000`, `speculative_stt=true`, mặc định `half_duplex=true` khi dùng loa; dùng ô tai nghe cho phiên thay vì tự bật nói chen cho loa |
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 

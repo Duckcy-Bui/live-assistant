@@ -1,0 +1,77 @@
+2026-10-22 22:21:21,479 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:21:21,574 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:21:21,576 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:21:24,545 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:21:24,757 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:21:24,759 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:21:44,158 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:21:44,338 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:21:44,341 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:22:08,775 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:22:08,901 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:22:08,904 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:22:26,997 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:22:27,183 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:22:27,185 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:22:29,197 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:22:29,222 server.voice.tts INFO tts huỷ bản thua: engine=piper turn=1 seg=1 attempt=1
+2026-10-22 22:22:49,185 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:22:49,447 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:22:49,449 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:23:05,004 server.voice.tts INFO tts hedge: thêm engine=piper turn=2 seg=0
+2026-10-22 22:23:05,139 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=2 seg=0 attempt=0
+2026-10-22 22:23:05,142 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=2 seg=0
+2026-10-22 22:23:09,155 server.voice.tts INFO tts hedge: thêm engine=piper turn=2 seg=2
+2026-10-22 22:23:09,324 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=2 seg=2 attempt=0
+2026-10-22 22:23:09,326 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=2 seg=2
+2026-10-22 22:23:54,229 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:23:54,356 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:23:54,358 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:23:56,429 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:23:56,473 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:23:56,475 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:23:58,359 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=2
+2026-10-22 22:23:58,481 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=2 attempt=0
+2026-10-22 22:23:58,483 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=2
+2026-10-22 22:24:16,349 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:24:16,641 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:24:16,644 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:24:34,141 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:24:34,293 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:24:34,296 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:24:36,342 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:24:36,461 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:24:36,464 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:24:54,443 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:24:54,485 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:24:54,486 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:25:17,733 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:25:17,831 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:25:17,833 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:25:46,776 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:25:46,879 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:25:46,880 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:26:28,197 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:26:28,226 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:26:28,228 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:26:47,783 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:26:47,878 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:26:47,881 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:27:28,485 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:27:28,592 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:27:28,594 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:27:30,686 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=1
+2026-10-22 22:27:30,861 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=1 attempt=0
+2026-10-22 22:27:30,863 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=1
+2026-10-22 22:28:28,439 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:28:28,537 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:28:28,540 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:28:46,972 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:28:47,071 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:28:47,073 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0
+2026-10-22 22:29:09,624 server.voice.tts INFO tts hedge: thêm engine=piper turn=2 seg=0
+2026-10-22 22:29:09,738 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=2 seg=0 attempt=0
+2026-10-22 22:29:09,741 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=2 seg=0
+2026-10-22 22:29:31,740 server.voice.tts INFO tts hedge: thêm engine=piper turn=1 seg=0
+2026-10-22 22:29:31,785 server.voice.tts INFO tts huỷ bản thua: engine=openai turn=1 seg=0 attempt=0
+2026-10-22 22:29:31,788 server.voice.tts WARNING tts chuyển dự phòng: openai -> piper turn=1 seg=0

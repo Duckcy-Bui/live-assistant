@@ -72,3 +72,13 @@
 - 2026-10-22 22:05 T4.27 xong (305a891, 257d183): từ điển Piper, WER trung bình 17,2% → 14,3% (đo lặp 4 lần mỗi cấu hình); GPU trống
 - 2026-10-22 22:07 bắt đầu T4.28 (L-32): mốc Piper câu đầu 1,8 s
 - 2026-10-22 22:07 T4.28 xong (3f8943c): hedge_first_s=[1.8]; 163 test offline
+- 2026-10-22 22:10 bắt đầu T4.31: audio câu hỏi G2 bằng gpt-4o-mini-tts coral (≤34 request, ≤200đ)
+- 2026-10-22 22:19 T4.31 xong (b395861): 33 file, 35 request, 104,28đ thật; Whisper nghe lại WER 8,1% (đệm + prompt hồ sơ), 0 bị loại
+- 2026-10-22 22:22 bắt đầu T5.18 (L-34): rà và sửa mọi chỗ voice tự dừng nghe không hồi phục (offline)
+- 2026-10-22 22:27 T5.18 xong (d317755): 5 chỗ có thể dừng nghe đã sửa + 6 test; voice.cost credit_usd; 246 test voice+app pass offline
+- 2026-10-22 22:30 tỷ giá credit lấy từ [cost].credit_to_vnd (b54b1fe), báo la-brain
+- 2026-10-22 22:34 L-36: HOLD API, chỉ làm offline
+- 2026-10-22 22:34 bắt đầu T4.35: mở rộng từ điển Piper cho tên riêng NestWidget, đo lặp (offline)
+- 2026-10-22 22:39 T4.35 xong (fde809e): NestWidget WER không từ điển 32,0% / bảng hiện tại 29,6% / v2 32,0% (prompt thật, 5 lần); người nghe biết từ 26,5/20,7/24,6%. Giữ bảng + 4 từ mới
+- 2026-10-22 22:40 bắt đầu T4.37 (nghiên cứu): TTS tiếng Việt chạy trong máy trên GPU; venv riêng ngoài .venv chung
+- 2026-10-22 22:59 GO GPU T4.37 tới 23:19: đo VieNeu v3 Turbo rồi F5

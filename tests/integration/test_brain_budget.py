@@ -126,14 +126,16 @@ def test_http401_engine_does_not_hedge_or_echo_response(tmp_path):
     asyncio.run(scenario())
 
 
-def test_cancelled_llm_estimate_and_unknown_tts_share_turn_cap(tmp_path):
+def test_cancelled_llm_drain_and_unknown_tts_share_turn_cap(tmp_path):
     async def scenario():
-        started = asyncio.Event()
+        started, release = asyncio.Event(), asyncio.Event()
         class Hanging(BytesStream):
             async def __aiter__(self):
                 started.set()
-                await asyncio.Event().wait()
-                yield b""  # async generator, nhánh này không chạy.
+                await release.wait()
+                yield sse({'type':'message_start','message':{'usage':{'input_tokens':263}}})
+                yield sse({'type':'message_delta','usage':{'output_tokens':0}})
+                yield sse({'type':'message_stop'})
         body = Hanging([])
         async def handler(request):
             return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=body)
@@ -152,12 +154,17 @@ def test_cancelled_llm_estimate_and_unknown_tts_share_turn_cap(tmp_path):
             with pytest.raises(asyncio.CancelledError):
                 await task
             gate.mark_unknown("tts-in-flight")
+            # L36: cancel chỉ ngừng phát; chưa có EOF thì vẫn giữ LLM8+TTS6.
+            assert not body.closed and book.snapshot()['unknown_vnd']==14
+            assert not await gate.reserve('before-drain',27)
+            release.set()
+            await asyncio.wait_for(engine.wait_drained(),1)
         assert body.closed
         snap = book.snapshot()
         assert snap["unknown_vnd"] == 6  # T4.25 chỉ LLM hủy có thể estimated; TTS vẫn unknown.
         assert snap["total_vnd"] == pytest.approx(6.85475)
         end = next(x for x in trace if x["type"] == "attempt_end")
-        assert end["usage_basis"]["input_source"] == "request_bound"
+        assert end.get('usage_basis') is None  # usage cuối đã về, không còn dùng bound nửa stream.
         assert end["usage"]["input_tokens"] == 263
         assert snap["requests"][end["attempt_id"]] == {"vnd": .85475, "status": "estimated"}
         assert await gate.reserve("new-revision", 27)
@@ -166,30 +173,34 @@ def test_cancelled_llm_estimate_and_unknown_tts_share_turn_cap(tmp_path):
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize('events,expected,input_source,output_source', [
-    ([], .85475, 'request_bound', 'stream_utf8_div3'),
+@pytest.mark.parametrize('events,expected,input_tokens,output_tokens', [
+    ([], .85475, 263, 0),
     ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100}}}],
-     .325, 'usage', 'message_start'),
+     .325, 100, 0),
     ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100, 'output_tokens': 1}}},
       {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'áááááá'}}],
-     .39, 'usage', 'stream_utf8_div3'),
+     .39, 100, 4),
     ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100, 'output_tokens': 1,
         'cache_read_input_tokens': 20, 'cache_creation_input_tokens': 30}}},
       {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'áááááá'}},
       {'type': 'message_delta', 'usage': {'output_tokens': 7}},
       {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'abc'}}],
-     .583375, 'usage', 'usage_plus_stream_utf8_div3'),
+     .583375, 100, 8),
 ])
-def test_cancel_cost_persists_and_releases_only_llm_surplus_not_unknown_tts(
-        tmp_path, events, expected, input_source, output_source):
+def test_drained_final_cost_persists_and_releases_only_llm_surplus_not_unknown_tts(
+        tmp_path, events, expected, input_tokens, output_tokens):
     async def scenario():
-        waiting = asyncio.Event()
+        waiting, release = asyncio.Event(), asyncio.Event()
         class Paused(BytesStream):
             async def __aiter__(self):
                 for event in events:
                     yield sse(event)
                 waiting.set()
-                await asyncio.Future()
+                await release.wait()
+                if not events:
+                    yield sse({'type':'message_start','message':{'usage':{'input_tokens':263}}})
+                yield sse({'type':'message_delta','usage':{'output_tokens':output_tokens}})
+                yield sse({'type':'message_stop'})
         body, trace = Paused([]), []
         async def handler(request):
             return httpx.Response(200, headers={'content-type': 'text/event-stream'}, stream=body)
@@ -206,9 +217,16 @@ def test_cancel_cost_persists_and_releases_only_llm_surplus_not_unknown_tts(
             task.cancel()
             with pytest.raises(asyncio.CancelledError):
                 await task
+            assert not body.closed
+            assert book.snapshot()['unknown_vnd']==14
+            assert not await gate.reserve('before-eof',27)
+            release.set()
+            await asyncio.wait_for(engine.wait_drained(),1)
         assert body.closed
         end = next(e for e in trace if e['type'] == 'attempt_end')
-        assert end['usage_basis'] == {'input_source': input_source, 'output_source': output_source}
+        assert end.get('usage_basis') is None
+        assert end['usage']['input_tokens']==input_tokens
+        assert end['usage']['output_tokens']==output_tokens
         assert float(end['cost']['vnd']) == pytest.approx(expected)
         assert 'áá' not in json.dumps(trace, ensure_ascii=False)
         reopened = ledger(tmp_path)
@@ -279,11 +297,11 @@ def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tm
         text = 'Bạn mở file README trước nhé.'
         try:
             speech.feed(text); speech.end()
-            await asyncio.wait_for(refused.wait(), 1)
+            await asyncio.wait_for(refused.wait(), 3)
             assert not engine.calls and not audio and not controls
             gate.promote()
             await speech.promote()
-            result = await asyncio.wait_for(speech.done(), 1)
+            result = await asyncio.wait_for(speech.done(), 3)
             assert result.completed and result.sentences_total == result.sentences_played == 1
             assert result.spoken_text == text
             assert len(engine.calls) == 1 and audio

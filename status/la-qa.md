@@ -59,3 +59,17 @@
 - 2026-10-22T22:04:49+07:00 Bắt đầu T5.13 trên main88e32ec đã có T5.6: test observer/budget fake-clock offline và40fixture20nói20im, chưa modelthật/chưaAPI/GPU. T4.25 chờleadgộp đểđổi1testintegration.
 
 - 2026-10-22T22:09:27+07:00 T4.25 testse05627c:162PASS(12budget+150voice). T4.29 pland11ce5b đãgửireview, HOLDchờT4.28+GOAPI/GPU. TiếpT5.13offline, khôngserver/GPU.
+
+- 2026-10-22T22:18:33+07:00 T4.30+planT4.29 377452f review:360PASSoffline;coralpin/freshsession/L33hai lượtsoảnh. ChưaAPI/GPU;tiếpT5.13offlinechờT4.31+GOmới.
+
+- 2026-10-22T22:20:45+07:00 T4.29 GOAPI+GPU22:20/SERVER_REV0b89d05;maincc1afa1 preflightcoral23entryOK,8770/GPUtrống,ledgerRO2117.53841đ. Bắt đầuusagebefore→server→22ca/2prelude,cap2000đ.
+
+- 2026-10-22T22:25:46+07:00 T4.29 vẫnchạyserver688008/PTY52318/bench8644;C04thinknhậntriggerđúng nhưngSonnetthuahedgeHaiku,10361ms. Chưalỗiruntimelặp/cap/Gemini. T5.13offline36PASS,đangdựng40fixture.
+
+- 2026-10-22T22:30:56+07:00 CHẶN/API HOLD: T4.29xong22+2,serverCtrl+Cexit0/8770trống/GPU0. SHOPDELTA6840.522đ vượtcaprun2000 nhưngledger+456.371188đ;Gemini0/watchledgerchưavượt. Đãbáokhẩnlead,khôngthêmAPI(GETbefore/afterchỉ2lần). Chỉràartifact/logcục bộ.
+
+- 2026-10-22T22:44:33+07:00 XONG/chờreview: T4.34e124b93 shopguard1GET/ca+prelude/failclosed;T5.13f0de83a47controller+4fixturePASS,40ca20nói20imchưađomodel. ToànQA421PASS/6.05s. L36HOLD/API0,server/GPUđãtrả22:30:09. T4.29f28a94e+ea9815cđãgộp45257d0/tiềnFAIL,POđangchấm.
+
+- 2026-10-22T22:46:02+07:00 Bắt đầu T5.20 harness soak≥60phút offline;chỉchạykhiT4.33/T5.15/T5.16/T5.17đãgộp+GO GPU. ChuẩnbịtesttấncôngdrainT4.33,chờinterface/hashreview. L36HOLD/API0,khôngserver/GPU.
+
+- 2026-10-22T22:58:09+07:00 T4.33detached7b2f550:11/11attackPASSsauownerfix4FAIL. QAmergemain57ab43eđãreview. ĐangcậpnhậttestQAstop/observerchoL36drain,khôngđóngHTTPsớm;chuẩnbịharnesssoak0đ,CHƯẠCHẠYGPU/API.

@@ -41,6 +41,7 @@ class SttConfig:
     compression_ratio_max: float = 2.4
     # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
     temperatures: tuple[float, ...] = (0.0,)
+    timeout_s: float = 10.0         # T5.18: Whisper treo quá chừng này thì bỏ lượt, đổi thread, nạp lại model
     local_files_only: bool = True   # không gọi huggingface.co lúc khởi động; tải riêng bằng: python -m server.voice.stt --download
 
     def models_path(self) -> Path:
@@ -126,6 +127,10 @@ class VoiceConfig:
         prefetch_segments) và [[tts.chain]]: danh sách engine theo thứ tự dự phòng, phần tử đầu là engine chính.
         Mỗi phần tử: engine, model, voice, instructions, local_dir (Piper).
         """
+        rate = (data.get('cost') or {}).get('credit_to_vnd')
+        if rate:
+            from .tts.base import set_credit_to_vnd
+            set_credit_to_vnd(rate)   # một nguồn tỷ giá với brain ([cost].credit_to_vnd)
         voice = dict(data.get('voice', {}))
         tts = data.get('tts')
         if tts is not None:

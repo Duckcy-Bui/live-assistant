@@ -20,15 +20,17 @@ const thuMucCfg = mkdtempSync(join(tmpdir(), 'la-cfg-'));
 const cauHinh = join(thuMucCfg, 'config.toml');
 const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, không đụng ~/.config
 // half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\ninhibit = false\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
 // cảnh giả đổi ~5,9% (dưới ngưỡng spec 8%), nên hạ change_bp_min cho test; cũng kiểm ngưỡng đi từ config tới trang
 const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
   { encoding: 'utf8' }).trim();
-const may = spawn(PY, ['-m', 'server.app', '--config', cauHinh, '--fake'], { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'] });
-await new Promise((ok, loi) => {
+const khoiDongMay = () => spawn(PY, ['-m', 'server.app', '--config', cauHinh, '--fake'], { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'] });
+const choMay = () => new Promise((ok, loi) => {
   const hen = setTimeout(() => loi(new Error('server/app không chạy sau 15 s')), 15000);
   may.stdout.on('data', (d) => { if (String(d).includes('http://127.0.0.1')) { clearTimeout(hen); ok(); } });
 });
+let may = khoiDongMay();
+await choMay();
 const ff = await moFirefox();
 const { chay, loiTrang } = ff;
 const soDo = async () => JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
@@ -77,6 +79,24 @@ try {
   ghi('T5.2: tai nghe → máy chủ xác nhận nói chen được (audio_device.barge_in)',
     await choDen("window.__laSoDo().dem.json.audio_device >= 1", 3));
 
+  // T5.16 (L-35): bảng tiền từng lượt
+  ghi('bảng tiền: lượt 1 có đúng một dòng, cập nhật đè từ "Đang cập nhật" sang "Ước tính"',
+    await choDen("(b => b.dongs.filter(d => d.turn === 1).length === 1 && b.dongs.find(d => d.turn === 1).trangThai === 'Ước tính')(window.__laSoDo().bangTien)", 5));
+  ghi(`bảng tiền: dòng tổng "${await chu('bt-tong-phien')}" / "${await chu('bt-gio')}"`,
+    (await chu('bt-tong-phien')).startsWith('Phiên này: 0,0000 credit · 0đ') && (await chu('bt-gio')) === 'Mức dùng mỗi giờ: chưa đủ số liệu');
+  const csvTien = await chay('window.__laCsvTien()');
+  ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
+    csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+  // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
+  const anh = await chay('JSON.stringify(window.__laTien())');
+  const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");
+  ghi(`T5.20: selector dòng tiền ${sel}; ảnh chụp có session_id/rows/tổng máy chủ`,
+    typeof sel === 'string' && sel.endsWith('|uoc_tinh') && (j => j.session_id?.startsWith('s_') && j.dongs.some(d => d.turn === 1 && d.session_id === j.session_id && d.last) && 'session' in j.tong)(JSON.parse(anh)));
+  // ui-copy mục 11: dòng phiên; smoke tắt inhibit nên phải báo chưa giữ được máy thức (không báo thành công)
+  ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
+    (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
+    && (await chu('giu-thuc')) === 'Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.');
+
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
   await choDen("!document.getElementById('dem-nguoc').hidden", 5);
@@ -116,7 +136,9 @@ try {
   await ngu(1500);
   const truocEsc = await soDo();
   await chay("document.getElementById('o-chu').value='nghĩ kỹ giúp mình'; document.getElementById('form-chu').requestSubmit(); true");
-  ghi('ui-copy: lượt Sonnet hiện "Đang nghĩ kỹ…"', await choDen("document.getElementById('den-xu-ly').textContent === 'Đang nghĩ kỹ…'", 5));
+  // L-36/T4.33: model nặng tạm là Haiku → không ghi "Đang nghĩ kỹ…"; chữ về model lấy từ notice thinking_deep
+  ghi('L-36: lượt nghĩ kỹ hiện notice "Đang dùng model nhanh cho câu hỏi này.", không nhận là Sonnet',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đang dùng model nhanh cho câu hỏi này.' && !document.body.textContent.includes('Đang nghĩ kỹ')", 5));
   ghi('text_in: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
   await chay("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true");
   ghi(`ui-copy: Esc "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã hủy câu trả lời');
@@ -155,6 +177,92 @@ try {
   ghi(`tự quan sát: sau reset lập mốc mới (baseline_id ${qsd.baseline_id}, revision ${qsd.revision})`, qsd.boMo === null && qsd.revision === 0);
   await chay("document.getElementById('btn-quan-sat').click(); true");
   ghi('tự quan sát: tắt lại', await choDen("!window.__laSoDo().quanSat.enabled && document.getElementById('quan-sat-chu').textContent === 'Tự quan sát đang tắt.'", 3));
+
+  // T5.12: ghi nhớ qua các buổi (kho giả trong RAM, không LLM/TTS)
+  await chay("document.getElementById('ghi-nho').open = true; true");
+  ghi('ghi nhớ: mục hiện khi available, hồ sơ chưa có ghi chú',
+    await choDen("!document.getElementById('ghi-nho').hidden && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3));
+  await chay("document.getElementById('gn-tom-tat').click(); true");
+  ghi('ghi nhớ: có bản nháp "Chưa lưu"; đang tắt thì không lưu được',
+    await choDen("!document.getElementById('gn-form').hidden && document.getElementById('gn-form-nhan').textContent === 'Nháp tóm tắt' && document.getElementById('gn-form-nhan-phu').textContent === 'Chưa lưu'", 3)
+    && await chay("document.getElementById('gn-luu').disabled") && (await chu('gn-luu-ly-do')) === 'Bật ghi nhớ cho hồ sơ Chung để lưu bản nháp.');
+  await chay("document.getElementById('gn-bat').click(); true");
+  ghi('ghi nhớ: bật cho hồ sơ này', await choDen("document.getElementById('gn-bat').textContent === 'Ghi nhớ cho hồ sơ Chung: Bật' && document.getElementById('gn-thong-bao').textContent === 'Đã bật ghi nhớ cho hồ sơ Chung.'", 3));
+  const HTML_DOC = '<img src=x onerror=alert(1)>Sửa lỗi';
+  // bật xong thì nháp cũ mang epoch cũ: brain từ chối (conflict); tóm tắt lại để có nháp mới rồi lưu
+  await chay("document.getElementById('gn-tom-tat').click(); true");
+  await choDen("document.getElementById('gn-form-nhan-phu').textContent === 'Chưa lưu' && !document.getElementById('gn-luu').disabled", 3);
+  await chay(`(() => { const t = document.getElementById('gn-title'); t.value = ${JSON.stringify(HTML_DOC)}; t.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('gn-next').value = 'Chạy pytest'; document.getElementById('gn-luu').click(); return true; })()`);
+  ghi(`ghi nhớ: lưu xong "${await chu('gn-thong-bao')}"`, await choDen("document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu ghi chú cho hồ sơ')", 3));
+  ghi('ghi nhớ: danh sách có 1 bản, tiêu đề hiện nguyên chữ (không chạy HTML)',
+    await choDen(`document.querySelectorAll('#gn-ds li[data-id]').length === 1 && document.querySelector('#gn-ds li b').textContent === ${JSON.stringify(HTML_DOC)} && !document.querySelector('#ghi-nho img')`, 3));
+  await chay("[...document.querySelectorAll('#gn-ds li button')].find(b => b.textContent === 'Xem / sửa').click(); true");
+  ghi('ghi nhớ: Xem / sửa mở "Bản đã lưu" đúng nội dung', await choDen("document.getElementById('gn-form-nhan').textContent === 'Bản đã lưu' && document.getElementById('gn-next').value === 'Chạy pytest'", 3));
+  await chay("const n = document.getElementById('gn-next'); n.value = 'Chạy lại toàn bộ test'; n.dispatchEvent(new Event('input', { bubbles: true })); true");
+  ghi('ghi nhớ: sửa thì hiện "Chưa lưu thay đổi"', (await chu('gn-form-nhan-phu')) === 'Chưa lưu thay đổi');
+  await chay("document.getElementById('gn-luu').click(); true");
+  ghi('ghi nhớ: Sửa rồi lưu (revision mới)', await choDen("document.getElementById('gn-form').hidden && document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu')", 3));
+  await chay("document.getElementById('gn-nhac').click(); true");
+  ghi('ghi nhớ: "Lần trước mình dừng ở đâu?" nhắc từ ghi chú, không gọi model',
+    await choDen("document.getElementById('gn-xem').textContent.includes('Bước tiếp theo: Chạy lại toàn bộ test')", 3));
+  await chay("document.getElementById('gn-xoa-het').click(); true");
+  await choDen("!document.getElementById('gn-xac-nhan').hidden", 3);
+  ghi(`ghi nhớ: hỏi xác nhận "${await chu('gn-xac-nhan-chu')}" / nút "${await chu('gn-xac-nhan-co')}"`,
+    (await chu('gn-xac-nhan-chu')) === 'Xóa 1 ghi chú của hồ sơ Chung? Các hồ sơ khác được giữ nguyên.' && (await chu('gn-xac-nhan-co')) === 'Xóa 1 ghi chú');
+  await chay("document.getElementById('gn-xac-nhan-co').click(); true");
+  const daXoa = await choDen("document.getElementById('gn-thong-bao').textContent === 'Đã xóa 1 ghi chú của hồ sơ Chung.' && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3);
+  ghi(`ghi nhớ: xóa xong "${await chu('gn-thong-bao')}"`, daXoa);
+
+  // ---------- L-34 / T5.17: phiên chạy liên tục ----------
+  // (a) tab nền: mở tab khác; micro, ping và một lượt hỏi đáp vẫn chạy
+  const tabKhac = await ff.taoTab();
+  await ff.kichHoat(tabKhac);
+  ghi('L-34: trang Live Assistant chuyển sang nền', await choDen("document.visibilityState === 'hidden'", 3));
+  const nen0 = await soDo();
+  await chay("document.getElementById('o-chu').value='hỏi lúc tab nền'; document.getElementById('form-chu').requestSubmit(); true");
+  await ngu(12000);
+  const nen1 = await soDo();
+  const goiNen = (nen1.dem.audioGui - nen0.dem.audioGui) / 12;
+  ghi(`L-34 tab nền: micro ${goiNen.toFixed(1)} gói/s (≈50), pong ${nen1.dem.json.pong - nen0.dem.json.pong} lần trong 12 s, lượt xong ${nen1.dem.xong - nen0.dem.xong}`,
+    goiNen > 45 && nen1.dem.json.pong - nen0.dem.json.pong >= 2 && nen1.dem.xong > nen0.dem.xong);
+  await ff.kichHoat(ff.ctx);
+  await choDen("document.visibilityState === 'visible'", 3);
+
+  // (b) chạm trần tiền: chỉ ngừng gọi API trả tiền, phiên vẫn bật
+  await chay("document.getElementById('o-chu').value='giả lập hết tiền'; document.getElementById('form-chu').requestSubmit(); true");
+  await choDen("document.getElementById('den-xu-ly').textContent === 'Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.'", 3);
+  const a0 = (await soDo()).dem.audioGui;
+  await ngu(1000);
+  const sauTran = await soDo();
+  ghi('L-34 chạm trần tiền: phiên vẫn bật, micro vẫn gửi', sauTran.phien === 'active' && sauTran.micro.dangMo && sauTran.dem.audioGui > a0 + 30);
+
+  // (c) chia sẻ bị đóng: nhắc chọn lại (getDisplayMedia cần người bấm), phiên vẫn nghe
+  await chay("window.__laDieuKhien.giaLapDongChiaSe(); true");
+  ghi(`L-34 chia sẻ bị đóng: nhắc "${await chu('thong-bao')}", nút được làm nổi, phiên vẫn bật`,
+    await choDen("document.getElementById('btn-chia-se').classList.contains('nhac') && document.title.startsWith('⚠')", 3)
+    && (await soDo()).phien === 'active');
+  await chay("document.getElementById('btn-chia-se').click(); true");    // nguồn giả: chọn lại được ngay
+  await choDen("window.__laSoDo().manHinh.dangChiaSe", 5);
+
+  // (d) máy chủ khởi động lại giữa phiên: tự nối lại; phiên cũ mất thì tự mở phiên mới cùng nghe/nhìn
+  const truocRestart = await soDo();
+  may.kill('SIGTERM');
+  await new Promise((r) => may.once('exit', r));
+  ghi('L-34: thấy mất kết nối', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Mất kết nối')", 20));
+  may = khoiDongMay();
+  await choMay();
+  ghi('L-34: tự kết nối lại sau khi máy chủ khởi động lại', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Phiên mới — phiên trước không còn để nối lại.')", 20));
+  const sauRestart = await soDo();
+  ghi(`L-34: phiên mới tự bật với cùng nghe/nhìn (máy chủ: ${sauRestart.mayChuPhien}, micro ${sauRestart.micro.dangMo}, chia sẻ ${sauRestart.manHinh.dangChiaSe})`,
+    sauRestart.phien === 'active' && sauRestart.mayChuPhien === 'active' && sauRestart.micro.dangMo && sauRestart.manHinh.dangChiaSe
+    && JSON.parse(await chay('JSON.stringify(window.__laHoiThoai())')).includes('Phiên mới'));
+  ghi('bảng tiền: sau khi máy chủ khởi động lại có vạch "Phiên mới", dòng cũ giữ nguyên',
+    await chay("[...document.querySelectorAll('#bt-bang td.vach')].some(td => td.textContent === 'Phiên mới') && document.querySelectorAll('#bt-bang tbody tr[data-turn]').length >= 4"));
+  const xongTruoc2 = sauRestart.dem.xong;
+  await chay("document.getElementById('o-chu').value='sau khi khởi động lại'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('L-34: hỏi đáp tiếp được sau khi nối lại', await choDen(`window.__laSoDo().dem.xong > ${xongTruoc2}`, 15));
+  ghi(`L-34: micro vẫn gửi sau nối lại (${truocRestart.dem.audioGui} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > truocRestart.dem.audioGui + 50);
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");

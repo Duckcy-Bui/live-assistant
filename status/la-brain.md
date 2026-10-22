@@ -36,3 +36,11 @@
 - 2026-10-22T21:56:33.851593+07:00: Bắt đầu T4.25 ưu tiên G2-03 theo lead; T5.11 tạm chờ, mới đọc spec và merge main617c27a, chưa tạo data/memory. Không API, không sửa ledger thật.
 
 - 2026-10-22T22:05:08.522278+07:00: T4.25 xong source/test 68ff299; 123 brain PASS, integration22/23 (QA nhận đổi1kỳ vọng cũ). Dự báo T4.12 655,800652đ vs shop604,383đ =+8,51%, chưa live/không sửa ledger thật. Tiếp tục T5.11.
+
+- 2026-10-22 22:28:00 +0700: T5.11 PAUSED: WIP commit 4b550f6 trên la-brain-wip-t5.11, đã quay về la-brain và bỏ đúng stash của mình. T5.15 đang làm; HOLD API.
+
+- 2026-10-22 22:35:36 +0700: T4.33 KHẨN đang làm theo L-36; pause T5.15, WIP fa7eb0f trên la-brain-wip-t5.15. HOLD mọi API.
+
+- 2026-10-22 22:50:17 +0700: T4.33 XONG chờ review f2a1fec;137 test+103subtest offline PASS. 5 integration QA cũ cần đổi L36, đã báo. Không API/ledger thật. Tiếp tục T5.15.
+
+- 2026-10-22 22:55:20 +0700: T4.33 bổ sung 7b2f550 chờreview, parent f2a1fec; 133brain+104subtest,11QA,7appfake PASS. Lead/QA đã nhận nhánh sạch la-brain-t4.33-followup. T5.15 tiếp tục trên la-brain. HOLD API.

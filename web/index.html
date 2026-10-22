@@ -28,6 +28,8 @@
   <section class="khoi den" aria-live="polite">
     <span><b>Hệ thống</b> <span id="den-he-thong">Đang kiểm tra…</span></span>
     <span><b>Kết nối</b> <span id="den-ket-noi">Đang kết nối…</span></span>
+    <span><b>Phiên</b> <span id="den-phien">Chưa bắt đầu</span></span>
+    <span id="giu-thuc" class="ghi-chu"></span>
     <span><b>Nghe</b> <span id="den-nghe">Chưa bắt đầu</span></span>
     <span><b>Nhìn</b> <span id="den-nhin">Chưa chia sẻ cửa sổ</span></span>
     <span><b>Xử lý</b> <span id="den-xu-ly">Chưa bắt đầu</span></span>
@@ -67,6 +69,71 @@
       <button id="btn-gui-chu" disabled>Gửi</button>
     </form>
   </section>
+
+  <section id="bang-tien" class="khoi">
+    <h2>Chi phí từng lượt</h2>
+    <p id="bt-tong-phien">Phiên này: chưa tính được.</p>
+    <p id="bt-tong-ngay"></p>
+    <p id="bt-gio" class="ghi-chu">Mức dùng mỗi giờ: chưa đủ số liệu</p>
+    <div class="bang-cuon">
+      <table id="bt-bang">
+        <thead><tr><th>Lượt</th><th>Model thực tế</th><th>Token vào / ra</th><th>LLM (đ)</th><th>TTS theo giọng (đ)</th>
+          <th>Trong đó đã hủy (đ)</th><th>Tổng credit ($)</th><th>Tổng (đ)</th><th>Trạng thái chi phí</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="ghi-chu">“Trong đó đã hủy” đã nằm trong LLM/TTS, không cộng thêm. $ là credit của shop (1 credit = hệ số do máy chủ báo).</p>
+    <div class="nut"><button id="bt-csv" type="button" title="Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.">Tải CSV</button>
+      <span id="bt-thong-bao" class="ghi-chu" role="status"></span></div>
+  </section>
+
+  <details id="ghi-nho" class="khoi" hidden>
+    <summary>Ghi nhớ</summary>
+    <p class="ghi-chu">Ghi chú lưu trong máy, tách theo hồ sơ; không lưu ảnh màn hình hay âm thanh. Xem, sửa, lưu và xóa không gọi model. Đóng trang/app có thể làm mất bản nháp chưa lưu.</p>
+    <div class="nut">
+      <label title="Xem kho khác không đổi hồ sơ trò chuyện.">Hồ sơ:
+        <select id="gn-ho-so"><option value="code">Code</option><option value="nestwidget">Nghiên cứu NestWidget</option><option value="viet-tai-lieu">Viết tài liệu</option><option value="chung">Chung</option></select></label>
+      <button id="gn-bat" type="button" title="Chỉ áp dụng cho hồ sơ này. Bạn xem và xác nhận trước khi lưu.">Ghi nhớ cho hồ sơ</button>
+      <button id="gn-tom-tat" type="button" title="Tạo nháp dùng phần hội thoại cần thiết của buổi và hồ sơ hiện tại, gửi tới model và có tính phí. Chưa lưu cho buổi sau.">Tóm tắt buổi</button>
+      <button id="gn-viet-tay" type="button" title="Bạn có thể viết ghi chú trong máy, không cần gọi model.">Viết ghi chú</button>
+      <button id="gn-nhac" type="button" title="Nhắc việc đang dở theo ghi chú đã lưu, không gọi model.">Lần trước mình dừng ở đâu?</button>
+    </div>
+    <p class="ghi-chu">Tóm tắt buổi: tạo nháp dùng phần hội thoại cần thiết của buổi và hồ sơ hiện tại, gửi tới model và có tính phí. Chưa lưu cho buổi sau.</p>
+    <p id="gn-trang-thai" class="ghi-chu"></p>
+    <p id="gn-thong-bao" class="thong-bao" role="status"></p>
+    <form id="gn-form" hidden>
+      <h3><span id="gn-form-nhan">Nháp tóm tắt</span> <span id="gn-form-nhan-phu" class="nhan-phu">Chưa lưu</span></h3>
+      <p id="gn-form-goi-y" class="ghi-chu"></p>
+      <label>Tiêu đề <input id="gn-title" maxlength="80"></label>
+      <label>Mục tiêu <textarea id="gn-goal" rows="2" maxlength="1500"></textarea></label>
+      <fieldset><legend>Việc đã ghi nhận</legend>
+          <div class="gn-hang"><input id="gn-done-0" maxlength="300" placeholder="Việc 1">
+            <select id="gn-src-0"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-1" maxlength="300" placeholder="Việc 2">
+            <select id="gn-src-1"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+          <div class="gn-hang"><input id="gn-done-2" maxlength="300" placeholder="Việc 3">
+            <select id="gn-src-2"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn đã xác nhận</option></select></div>
+      </fieldset>
+      <fieldset><legend>Việc còn dở</legend><input id="gn-pending-0" maxlength="300"><input id="gn-pending-1" maxlength="300"></fieldset>
+      <label>Bước tiếp theo <input id="gn-next" maxlength="160"></label>
+      <fieldset><legend>Điều chưa chắc</legend><input id="gn-uncertain-0" maxlength="300"><input id="gn-uncertain-1" maxlength="300"></fieldset>
+      <p class="ghi-chu"><span id="gn-pham-vi"></span> · <span id="gn-dem"></span></p>
+      <div class="nut">
+        <button id="gn-luu" type="button">Lưu cho buổi sau</button>
+        <button id="gn-bo" type="button">Bỏ bản nháp</button>
+        <span id="gn-luu-ly-do" class="ghi-chu"></span>
+      </div>
+      <p id="gn-hoi-bo" class="gn-xac-nhan" hidden>Bỏ phần chưa lưu? Ghi chú đã lưu vẫn được giữ.
+        <button id="gn-bo-co" type="button">Bỏ phần chưa lưu</button> <button id="gn-bo-khong" type="button">Tiếp tục sửa</button></p>
+    </form>
+    <h3>Ghi chú đã lưu</h3>
+    <p class="ghi-chu">Ghi chú được giữ 30 ngày từ lần lưu hoặc sửa rồi lưu gần nhất. Mở xem không gia hạn.</p>
+    <ul id="gn-ds"></ul>
+    <div id="gn-xem" class="gn-xem" hidden></div>
+    <div class="nut"><button id="gn-xoa-het" type="button" disabled>Xóa tất cả ghi chú của hồ sơ</button></div>
+    <p id="gn-xac-nhan" class="gn-xac-nhan" hidden><span id="gn-xac-nhan-chu"></span>
+      <button id="gn-xac-nhan-co" type="button">Xóa ghi chú</button> <button id="gn-xac-nhan-khong" type="button">Giữ lại</button></p>
+  </details>
 
   <details class="khoi">
     <summary>Đo đạc</summary>

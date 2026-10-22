@@ -319,27 +319,36 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - **`profile_set`** (trang → máy chủ): `{"type": "profile_set", "id": "viet-tai-lieu"}`. ID hợp lệ: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. ID khác thì máy chủ trả `notice bad_packet` và giữ hồ sơ cũ.
 - **`profile`** (máy chủ → trang): `{"type": "profile", "id": "viet-tai-lieu", "name": "Viết tài liệu", "by": "page"}`. Máy chủ gửi message này sau khi đổi hồ sơ, dù đổi bằng nút hay bằng câu "chuyển sang chế độ code" (`by: "voice"`).
 
-### 4.8 Chi phí
-**`cost`** (máy chủ → trang): gửi sau mỗi lượt có tốn tiền, và ngay sau `welcome`.
+### 4.8 Chi phí (L-35: bảng tiền từng lượt; shape theo la-brain T5.15)
+**`cost`** (máy chủ → trang): gửi khi tiền của một lượt có thay đổi (kể cả khi tiền TTS đến muộn), và ngay sau `welcome`.
 ```json
-{"type": "cost", "currency": "VND",
- "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100,
- "last": {"turn": 13, "llm_model": "claude-sonnet-5-5", "input_tokens": 2150, "output_tokens": 96,
-          "with_frame": true, "llm": 38.2, "tts": 4.1, "stt": 0}}
+{"type": "cost", "currency": "VND", "credit_to_vnd": 3250,
+ "session": 412.5, "today": 3820.0, "day_cap": 20000, "hour_rate": 3100.0, "hour_window_s": 3600,
+ "last": {"turn": 13, "llm_model": "claude-haiku-4-5", "models": ["claude-haiku-4-5", "claude-haiku-4-5"],
+          "input_tokens": 2150, "output_tokens": 96, "llm_vnd": 38.2, "tts_vnd": 4.1,
+          "tts_by_engine": {"openai": {"vnd": 4.1, "credit_usd": 0.0013, "estimated": true, "unknown": false, "requests": 2},
+                            "piper": {"vnd": 0, "credit_usd": 0, "estimated": false, "unknown": false, "requests": 1}},
+          "discarded_vnd": 3.0, "total_vnd": 42.3, "credit_usd": 0.0130, "estimated": true, "unknown": false, "completed": true,
+          "llm_attempts": [{"request_id": "…", "model": "…", "source": "primary", "revision": 2, "input_tokens": 1100,
+                            "output_tokens": 48, "vnd": 19.1, "cost_status": "estimated", "discarded": false}]},
+ "rows": null}
 ```
-- Số tiền tính bằng đồng, kiểu số thực. Trang hiển thị làm tròn.
-- `hour_rate`: ước tính đồng/giờ theo 10 phút gần nhất. Không đủ dữ liệu thì `null`.
-- `day_cap`: trần tiền ngày lấy từ `config.toml`. Khi chạm 80% và 100%, máy chủ gửi thêm `notice`.
-- Các trường tuỳ chọn (brain gửi khi có), trang hiện đúng câu ở ui-copy mục 4:
-  | Trường | Trang hiện |
-  |---|---|
-  | `estimated: true` hoặc `includes_reservations: true` | "Chi phí tạm tính: {session}đ" thay cho "Phiên này: …" |
-  | `pending: true` hoặc `unknown_vnd > 0` | "Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng." |
-  | `includes_hedge: true` | "Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy." |
-  | `includes_cancelled_drafts: true` | "Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy." |
-  | `team_today`, `team_cap` | "API phát triển hôm nay, cả team: {team_today}đ / {team_cap}đ" |
-  | `today`, `day_cap` | "Chi phí hôm nay: {today}đ / {day_cap}đ" |
-- `session: null` thì trang hiện "Chưa tính được chi phí." (không hiện 0đ khi thiếu số liệu).
+- **`last`:** dòng tiền của **một** lượt. Trang **cập nhật đè theo `turn`** (upsert): tin sau của cùng lượt thay dòng cũ, không cộng lặp. `last` có thể là lượt cũ (TTS đến muộn). `last: null` thì không có dòng nào đổi.
+- **`llm_model`:** model thắng, hoặc `null`. **`models`:** mọi model đã thực sự được gọi, gồm cả hedge.
+- **`input_tokens` / `output_tokens`:** `null` khi còn request thiếu usage. Không giả là 0.
+- **`discarded_vnd`:** phần tiền của bản soạn hoặc yêu cầu đã huỷ. Đây là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
+- **`credit_usd`:** credit của shop (`$`). Trang ưu tiên số này; thiếu thì tính `total_vnd / credit_to_vnd`. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
+- **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
+- **`completed`:** `false` khi lượt chưa xong phần tiền (vd TTS còn đang chạy).
+- **`rows`:** chỉ có ở tin `cost` gửi sau `welcome` khi `resumed: true`. Đó là toàn bộ các dòng máy chủ đang giữ (mỗi dòng cùng dạng `last`), để trang dựng lại bảng. Các tin khác đặt `rows: null`.
+- **`hour_rate`:** tiền ledger trong cửa sổ trượt `hour_window_s` (3600 s), gồm cả giữ chỗ và khoản unknown; không ngoại suy. Không đủ dữ liệu thì `null`.
+- `session`, `today`: tổng của máy chủ. Trang **không** tự cộng các dòng ra tổng. `day_cap`: trần tiền ngày (C3).
+- Khi chạm 80% và 100% trần, máy chủ gửi thêm `notice`. Theo L-34, chạm trần **không** dừng phiên.
+
+**Bảng tiền trên trang** (ui-copy mục 10):
+- Tên bảng "Chi phí từng lượt", mới nhất ở trên, mỗi lượt đúng một dòng.
+- Có `assistant_done` mà chưa có `last` của lượt đó thì dòng hiện **"Đang cập nhật"**; không điền 0, không dùng tiền lượt trước.
+- Nút "Tải CSV" tạo file trong máy, không gửi đi đâu. CSV không chứa câu hỏi, câu trả lời, ảnh hay token xác thực.
 
 ### 4.9 Lịch sử khi kết nối lại
 **`history`** (máy chủ → trang): gửi sau `welcome` khi `resumed: true`.
@@ -371,6 +380,9 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `turn_cancelled` | info | Đã hủy lượt (vd L-25 quá 12 s chưa có tiếng) |
 | `voice_command` | info | T5.1: brain xác nhận một lệnh nói bằng chữ (vd đã đổi hồ sơ); trang hiện `message` của brain. Voice gọi `finish_control(turn)`, không đọc thành tiếng |
 | `no_current_frame` | info | L-26: không có khung được xác nhận trong 2 s, request gửi không kèm ảnh (brain gửi) |
+| `thinking_deep` | info | L-11 lượt nặng (brain gửi). Theo L-36/T4.33 model nặng tạm là Haiku; trang hiện `message` của brain ("Đang dùng model nhanh cho câu hỏi này."), không tự ghi "Đang nghĩ kỹ…" |
+| `llm_drain_incomplete` | warn | T4.33/L-36: stream LLM đang đọc nốt ở nền để tính đủ tiền bị ép đóng. Trang: "Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần." |
+| `stt_recovering` / `stt_recovered` / `stt_unavailable` | warn / info / error | Voice (voice.md mục 13) đang khôi phục / đã khôi phục / chưa khôi phục được nhận giọng nói. Câu chữ ui-copy mục 12 |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
@@ -459,13 +471,17 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 
 **Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(**config)`, tầng /ws gửi nguyên các khoá:
 ```json
-{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
+{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null, "retry_at_ms": null,
  "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
  "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 ```
 - "Ổn định" nghĩa là `stable_samples` lần lấy mẫu liền nhau đều đổi < `stable_delta_bp` so với mẫu trước, **và** `stable_ms ≥ stable_ms_min`. Trang dùng `stable_delta_bp` cả cho nhánh `observe_invalidate changed`.
 - `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
-- `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
+- `paused_reason`: brain đặt; trang chỉ hiển thị.
+  - `null`: không bị chặn, hoặc chưa biết.
+  - `"budget"`: hết quỹ tiền quan sát trong 60 phút trượt.
+  - `"rate_limit"`: chạm trần số lần trong 60 phút trượt (12 lần xem / 6 lần nói / 24 lần xin khung).
+- `retry_at_ms`: số hoặc `null`. Mốc **giờ máy chủ** (ms Unix) mà một suất được mở lại, tính từ lúc các lượt cũ hết hạn trong cửa sổ trượt, không hẹn cứng 60 phút. Không biết thì `null`. Trang quy về giờ trang bằng offset ping (mục 4.2) trước khi hiển thị.
 
 **Chữ trạng thái** (observe-mode.md mục 6; chỉ hiện chữ, không đọc thành tiếng, không thay đèn nhìn/nghe):
 | Điều kiện ở trang | Chữ |
@@ -474,6 +490,10 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 | `enabled` và đủ điều kiện | "Đã bật tự quan sát cho cửa sổ đang chia sẻ." |
 | `enabled` mà đang tạm dừng nghe | "Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe." |
 | `paused_reason = "budget"` | "Đã hết ngân sách tự quan sát trong giờ này." |
+| `paused_reason = "rate_limit"` | "Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động." (có `retry_at_ms` thì thêm giờ mở lại) |
+| `paused_reason` lạ | "Tự quan sát đang tạm ngừng." |
+
+Thứ tự ưu tiên đầy đủ và các câu khác (đang cập nhật, chưa chia sẻ, tạm dừng nhìn, trang ẩn, đang trò chuyện): ui-copy mục 8.
 
 **Mốc chuẩn (baseline) do trang giữ.** Mốc là ảnh xám thu nhỏ (80 px, như mục 3.3) ở trạng thái **ổn định**, không phải khung gửi gần nhất của hội thoại. Lập mốc mới **không** gửi gì và **không** gọi model.
 
@@ -529,6 +549,72 @@ Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi
 - `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)` → `Frame` có `.observe`, hoặc `None`.
 - `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
+
+### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 đã chốt với la-brain theo brain.md mục 9; mặc định tắt)
+Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
+- **Brain giữ kho ghi chú** (T5.11). Trang chỉ gửi yêu cầu và hiển thị.
+- **Quản lý (list/get/set_enabled/draft_new/save/delete) chạy cục bộ, không gọi API**, và vẫn dùng được sau Dừng phiên. Chỉ `summarize` gọi model; `summarize` chỉ chạy khi phiên đang hoạt động, cho hồ sơ hội thoại hiện tại.
+- Không có đường dẫn hay ID do trang tự đặt: ID ghi chú, `draft_id`, `epoch`, `revision`, `confirm_token` đều do brain tạo. Kho không mở qua URL.
+- **Nội dung ghi chú là dữ liệu không đáng tin:** trang chỉ hiển thị bằng văn bản thuần (`textContent`), không bao giờ dùng HTML.
+
+**Một cổng hai chiều.**
+- Trang → máy chủ: `{"type": "memory_request", "request_id", "op", "profile_id"?, ...}`.
+  - Tầng /ws **chỉ kiểm phong bì**: `request_id` là chuỗi 1–64 ký tự `[A-Za-z0-9_-]` do trang sinh; `op` thuộc danh sách dưới; `profile_id` (nếu có) là một trong 4 ID L-08; message ≤64 KB.
+  - Phong bì hợp lệ thì tầng /ws `await brain.on_client(msg)` nguyên văn, kể cả khi phiên đã dừng.
+- Máy chủ → trang: `{"type": "memory_result", "request_id", "op", "ok", "code"?, "message"?, "profile_id"?, ...}`.
+  - Gửi lại cùng `request_id` thì brain trả kết quả cũ, không làm hai lần.
+  - Việc do máy chủ khởi xướng (VC-14 bằng giọng nói, trạng thái đổi) dùng `memory_result` với `"request_id": null`.
+- Phong bì sai: có `request_id` hợp lệ thì tầng /ws trả `memory_result {ok: false, code: "invalid"}`, không thì `notice bad_packet`.
+
+**Chi tiết op, trường và mã lỗi: theo `docs/contracts/brain.md` mục 9 (la-brain).** Tóm tắt phần trang dùng:
+- **Trạng thái:** `welcome.memory` và message đẩy `memory_state`: `{available, profiles: {id: {enabled, epoch, count}}}`. Cổng chính `[brain.policy].memory = false`; bật riêng từng hồ sơ. `available = false` thì trang ẩn mục "Ghi nhớ".
+- **Nội dung:** `{title, goal, done: [{text, source}], pending: [str], next_step, uncertain: [str]}`. `source` ∈ `user_reported` | `assistant_said` | `user_confirmed`. `title` ≤8 từ/80 ký tự; `done` ≤3; `pending` ≤2; `next_step` ≤160; `uncertain` ≤2; tổng ≤1.500 ký tự.
+- **`scope`** (chỉ đọc): `{kind: available_session | tail_only | manual, start_ms, end_ms, message_count, interrupted_count, missing_ack_count}`.
+- **`draft`:** `{draft_id, summary_id, profile_id, content, scope, expected_epoch, expected_revision, can_save}`. Khi lưu, trang dùng đúng `expected_*` lấy từ draft, không tự thay bằng `epoch` mới.
+- **`note`** đầy đủ có `revision`, `created_at`/`updated_at`/`expires_at` tính bằng **giây** Unix (trang hiển thị giờ địa phương). `list.notes` chỉ có `id, revision, title, scope, updated_at, expires_at`.
+
+| `op` | Trang gửi | `memory_result` khi `ok` |
+|---|---|---|
+| `list` | — | `state {enabled, epoch}`, `notes`, `warnings` |
+| `get` | `summary_id` | `note`, `draft`. Nút "Xem" gửi `discard` cho draft ngay sau khi hiện; "Sửa" mới giữ draft |
+| `set_enabled` | `enabled, expected_epoch` | `state` |
+| `draft_new` | `content` | `draft` (ghi tay; trang lưu ngay khi người dùng đã bấm Lưu) |
+| `summarize` | `speak` (nút: `false`) | lần 1 `pending: true`; lần 2 `pending: false` + `draft`. Chỉ cho hồ sơ đang trò chuyện, khi phiên đang chạy |
+| `save` | `draft_id, content, expected_epoch, expected_revision, confirmed: true` | `note`, `state`, `removed_count` |
+| `discard` | `draft_id` | — |
+| `delete_preview` | `summary_id` hoặc `null` (cả hồ sơ) | `confirm_token, count, titles, expected_epoch` |
+| `delete` | `confirm_token, confirmed: true` | `deleted_count`, `state` |
+| `recall` | `speak` (nút: `false`) | `text` (ghép tại máy, không LLM) |
+
+- Cùng `request_id` + cùng payload: trả lại kết quả cũ. Cùng `request_id` + payload khác: `conflict`. Việc do máy chủ khởi xướng (VC-14/recall bằng giọng nói) dùng `request_id: null`.
+- **Mã lỗi:** `disabled, stopped, busy, budget, conflict, not_found, expired, invalid, unsafe_content, io` (thêm `too_long` cho vượt giới hạn).
+
+**Câu chữ trên trang** (memory.md, ui-copy):
+| Tình huống | Chữ |
+|---|---|
+| `save ok` | "Đã lưu ghi chú cho hồ sơ {tên}." |
+| `save` lỗi | "Chưa lưu được ghi chú buổi này." |
+| `disabled` | "Ghi nhớ đang tắt cho hồ sơ này." |
+| `delete ok` | "Đã xóa ghi chú." / "Đã xóa {n} ghi chú của hồ sơ {tên}." |
+| `delete` lỗi | "Chưa xóa xong." |
+| Danh sách rỗng | "Chưa có ghi chú cho hồ sơ này." |
+| Nhãn nháp | "Chưa lưu" |
+
+Các trường hợp khác (vd `budget`), trang hiện `message` của brain.
+
+### 4.16 Giữ máy thức (T5.17, L-34)
+Máy chủ giữ một tiến trình chặn (`gnome-session-inhibit`, không có thì `systemd-inhibit`) khi còn phiên bật, kể cả phiên đang chờ nối lại trong `session_ttl_s`. `[app].inhibit` = `"suspend"` (mặc định: chỉ chặn tự ngủ) | `"idle+suspend"` (chặn cả tự khoá do không dùng) | `false`.
+
+**`keep_awake`** (máy chủ → trang), cũng có trong `welcome.keep_awake` (không có `type`):
+```json
+{"type": "keep_awake", "active": true, "mode": "suspend", "supported": true}
+```
+- `active`: tiến trình chặn đang chạy và **đã xác nhận** (còn sống sau 0,3 s). Lệnh thoát ngay (vd không có phiên GNOME) thì `false`.
+- `mode`: `"suspend"` | `"idle+suspend"`; `null` khi `supported=false`.
+- `supported`: `false` khi tắt trong cấu hình hoặc máy không có lệnh chặn.
+- Gửi khi trạng thái đổi, và luôn gửi sau `session_start`/`session_stop` khi `supported=true` (để trang thôi chờ xác nhận). Không gửi trước `welcome`.
+
+Trang (ui-copy mục 11): `active` → "Đang giữ máy thức trong lúc phiên bật."; phiên bật mà `active=false` → "Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa."; sau Dừng phiên → "Đã dừng phiên. Đang bỏ giữ máy thức…" tới khi nhận `active=false` → "Đã dừng phiên. Đã bỏ giữ máy thức.". Không báo thành công khi chưa có `active=true`.
 
 ## 5. Kết nối lại
 **Trang:**

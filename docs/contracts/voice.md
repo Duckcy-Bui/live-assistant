@@ -408,3 +408,18 @@ Test (pytest, không gọi API thật):
 - Lý do: huỷ Gemini TTS sau byte đầu bị shop tính 1.911–3.822đ mỗi lần; huỷ trước byte đầu thì 0đ (`docs/spike/voice.md` mục 10).
 - Lúc khởi động, `check_tts_chain()` (được gọi trong `make_voice_factory` và `warmup`) ném `VoiceConfigError` nếu chuỗi còn `engine = "gemini"`, trừ khi đặt `[tts].allow_gemini_tts = true`.
 - Code engine Gemini vẫn giữ.
+
+## 13. Không tự dừng nghe, tự hồi phục (L-34, T5.18)
+Voice **không bao giờ** tự tắt nghe. Chỉ `set_listening(False)` của tầng /ws mới tắt được (người dùng tạm dừng nghe, mất kết nối). Các lỗi đều tự hồi phục:
+
+| Tình huống | Trước T5.18 | Bây giờ |
+|---|---|---|
+| Whisper lỗi (CUDA OOM, lỗi CUDA…) | Ngoại lệ bay ra `feed_mic`, lên tới vòng nhận của /ws | Bỏ lượt đó (`user.utterance_rejected {reason: 'stt_error'}`, trang nhận `user_text dropped`). Phát `voice.error {stage:'stt', code:'stt_failed', kind}` và `voice.notice {code:'stt_recovering'}`. Nạp lại model ở nền: 0 s, 5 s, rồi cứ 30 s; OOM thì lùi xuống `int8_float16`. Xong thì phát `voice.notice {code:'stt_recovered', compute_type}`. Lỗi mãi thì phát `voice.error {code:'stt_unavailable', attempt}`. Trong lúc nạp lại, mỗi lượt bị bỏ ngay, micro không bị chặn |
+| Whisper treo | `feed_mic` bị chặn mãi | Hết `[voice.stt].timeout_s` (10 s) thì bỏ lượt, chuyển sang thread mới, nạp lại như trên |
+| VAD lỗi | Ngoại lệ bay ra ngoài | `voice.error {stage:'vad', code:'vad_reset'}`, đặt lại VAD, nghe tiếp |
+| Gửi audio xuống trang lỗi giữa câu | `done()` treo, state kẹt ở `speaking`, half-duplex câm micro mãi | Stream kết thúc với `reason='error'`, state về `idle`, micro nghe lại sau `echo_tail_ms`. Thêm chốt an toàn: stream đã xong mà state còn `speaking` thì về `idle` |
+| Im lặng rất lâu | Không có giới hạn | Không có giới hạn (có test 60 s) |
+
+Bridge gửi `notice` xuống trang cho các mã `stt_recovering` (warn), `stt_recovered` (info), `stt_unavailable` (error, ở lần thử 1 và 3). Câu chữ tạm thời nằm ở `bridge.STT_NOTICES`; la-po chốt bản cuối.
+
+`voice.cost` (L-35): `{turn_id, tts_request_id, seg, attempt, engine, model, vnd, credit_usd, cost_status, chars, audio_ms[, billing_assumed]}`. Mỗi `tts_request_id` có **đúng một** event, kể cả bản Piper thua (0đ, `final`).

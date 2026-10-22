@@ -28,6 +28,7 @@ LEXICON: dict[str, str] = {
     'Brief': 'brip', 'Shopify': 'sóp pi phai', 'Instagram': 'in xờ ta gram', 'shoppable': 'sóp pơ bồ',
     'UGC': 'diu gi xi', 'Merge': 'mơ giơ', 'Enhance': 'en hen', 'Assistant': 'ờ xít tần', 'preview': 'pri viu',
     'checkpoint': 'chéc poi', 'manifest': 'me ni phét', 'runtime': 'ran tai', 'handoff': 'hen óp',
+    'Import': 'im pọt', 'Reject': 'ri dếch', 'Regenerate': 'ri gien nơ rết', 'model': 'mô đồ',   # T4.35
     # tài liệu
     'Markdown': 'mác đao', 'Word': 'uốt', 'PDF': 'pi đi ép', 'DOCX': 'đóc ích', 'slide': 'xờ lai', 'heading': 'he đinh',
     'checklist': 'chéc lít',
@@ -35,9 +36,19 @@ LEXICON: dict[str, str] = {
     'Firefox': 'phai phốc', 'micro': 'mi crô', 'Bluetooth': 'blu tút',
 }
 
-_ORDER = sorted(LEXICON, key=len, reverse=True)
-_RE = re.compile(r'(?<![\w])(' + '|'.join(re.escape(k) for k in _ORDER) + r')(?![\w])', re.IGNORECASE)
-_LOWER = {k.lower(): v for k, v in LEXICON.items()}
+_RE: re.Pattern
+_LOWER: dict[str, str]
+
+
+def set_lexicon(lex: dict[str, str]) -> None:
+    """Đổi bảng (dùng khi đo các biến thể). Khớp cụm dài trước."""
+    global _RE, _LOWER
+    order = sorted(lex, key=len, reverse=True)
+    _RE = re.compile(r'(?<![\w])(' + '|'.join(re.escape(k) for k in order) + r')(?![\w])', re.IGNORECASE)
+    _LOWER = {k.lower(): v for k, v in lex.items()}
+
+
+set_lexicon(LEXICON)
 
 
 def apply(text: str) -> str:

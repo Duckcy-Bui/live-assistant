@@ -9,7 +9,24 @@ from collections.abc import AsyncIterator, Callable
 from typing import Protocol, runtime_checkable
 
 SAMPLE_RATE = 24000
-VND_PER_USD = 3250  # tỷ giá credit của ShopAIKey: 3.250đ = $1 credit
+VND_PER_USD = 3250  # mặc định; giá trị thật lấy từ [cost].credit_to_vnd của config chung (set_credit_to_vnd)
+_credit_to_vnd = float(VND_PER_USD)
+
+
+def set_credit_to_vnd(rate: float) -> None:
+    """Đặt tỷ giá credit → đồng theo config chung (một nguồn duy nhất với brain). Gọi lúc nạp cấu hình."""
+    global _credit_to_vnd
+    if not rate or rate <= 0:
+        raise ValueError('credit_to_vnd phải > 0')
+    _credit_to_vnd = float(rate)
+
+
+def credit_to_vnd() -> float:
+    return _credit_to_vnd
+
+
+def usd_to_vnd(usd: float) -> float:
+    return usd * _credit_to_vnd
 KEY_PATH = '~/.config/shopaikey/key'
 
 

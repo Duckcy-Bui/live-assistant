@@ -27,6 +27,14 @@ from .stt import Stt
 from .tts import TtsEngine
 
 
+# T5.18: thông báo khi bộ nhận giọng nói gặp lỗi và tự hồi phục (câu chữ cuối cùng do la-po chốt ở ui-copy).
+STT_NOTICES = {
+    'stt_recovering': ('warn', 'Nhận giọng nói vừa lỗi, đang khởi động lại. Câu vừa rồi chưa được nghe, bạn nói lại giúp nhé.'),
+    'stt_recovered': ('info', 'Nhận giọng nói đã hoạt động lại.'),
+    'stt_unavailable': ('error', 'Nhận giọng nói chưa khởi động lại được, đang thử tiếp. Bạn có thể gõ chữ trong lúc chờ.'),
+}
+
+
 def _get(ev: Any, key: str, default=None):
     return ev.get(key, default) if isinstance(ev, dict) else getattr(ev, key, default)
 
@@ -95,6 +103,12 @@ class VoiceBridge:
         elif t == 'user.speech_resume':
             await self.hooks.send_control({'type': 'turn_pending', 'turn': turn, 'remaining_ms': None,
                                            'deadline_ms': None})
+        elif t == 'voice.notice' and ev.get('code') in STT_NOTICES:
+            level, msg = STT_NOTICES[ev['code']]
+            await self.hooks.send_control({'type': 'notice', 'level': level, 'code': ev['code'], 'message': msg})
+        elif t == 'voice.error' and ev.get('code') == 'stt_unavailable' and ev.get('attempt') in (1, 3):
+            level, msg = STT_NOTICES['stt_unavailable']
+            await self.hooks.send_control({'type': 'notice', 'level': level, 'code': 'stt_unavailable', 'message': msg})
         elif t == 'user.utterance_rejected':
             await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': '', 'final': True,
                                            'dropped': True})

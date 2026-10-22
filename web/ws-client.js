@@ -37,6 +37,24 @@ export class KetNoi {
     this.dungHan = false;   // bị đóng 4000/4001/4003: chờ người dùng bấm "Kết nối lại"
     this.mauDongHo = [];    // 20 mẫu {offset_ms, rtt_ms} gần nhất
     this.dongHo = null;     // mẫu có rtt nhỏ nhất
+    // L-34: nhịp ping/kiểm im lặng chạy trong Worker để tab nền không bị bóp timer.
+    this.nhipWorker = typeof Worker !== 'undefined' ? new Worker('tick-worker.js') : null;
+    if (this.nhipWorker) this.nhipWorker.onmessage = () => this.#nhip();
+    // Có mạng lại / trang hiện lại / máy thức dậy: thử nối ngay, không chờ hết backoff.
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', () => this.thuNgay('online'));
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.thuNgay('hiện lại'); });
+    }
+  }
+
+  // Đang mất kết nối (không phải bị từ chối hẳn) thì nối lại ngay.
+  thuNgay(lyDo) {
+    if (this.sanSang || this.dungHan) return;
+    if (this.ws && this.ws.readyState === WebSocket.CONNECTING) return;
+    clearTimeout(this.hen);
+    this.lanThu = 0;
+    this.lyDoThuNgay = lyDo;
+    this.mo();
   }
 
   // Quy thời điểm của máy chủ về đồng hồ trang (chưa đo thì coi như cùng đồng hồ).
@@ -87,24 +105,30 @@ export class KetNoi {
       if (this.ws !== ws) return;
       this.sanSang = false;
       clearInterval(this.nhip);
+      this.nhipWorker?.postMessage({ chuKyMs: 0 });
       if (NO_RETRY_CODES.has(e.code)) {
         this.dungHan = true;
         this.onTrangThai({ ketNoi: 'dung', ma: e.code, lyDo: e.reason });
         return;
       }
       const cho = thoiGianChoS(this.lanThu++);
-      this.onTrangThai({ ketNoi: 'mat', ma: e.code, choS: cho });
+      this.onTrangThai({ ketNoi: 'mat', ma: e.code, choS: cho, lan: this.lanThu });
       this.hen = setTimeout(() => this.mo(), cho * 1000);
     };
   }
 
   #batNhip() {
     clearInterval(this.nhip);
-    this.nhip = setInterval(() => {
-      if (Date.now() - this.lucNhan > IM_LANG_MS) { this.ws.close(4008, 'im lặng'); return; }
-      this.#ping();
-      this.#guiKhungCho();
-    }, PING_MS);
+    if (this.nhipWorker) this.nhipWorker.postMessage({ chuKyMs: PING_MS });
+    else this.nhip = setInterval(() => this.#nhip(), PING_MS);
+  }
+
+  #nhip() {
+    if (!this.sanSang) return;
+    // Im quá 15 s (vd máy vừa thức dậy, kết nối nửa sống nửa chết): đóng để nối lại.
+    if (Date.now() - this.lucNhan > IM_LANG_MS) { this.ws.close(4008, 'im lặng'); return; }
+    this.#ping();
+    this.#guiKhungCho();
   }
 
   #ping() {

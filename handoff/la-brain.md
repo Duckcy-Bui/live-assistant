@@ -40,3 +40,26 @@ Cập nhật 2026-10-22T21:51:35.153346+07:00: T5.6 đã merge main cdda7c7 (fro
 Cập nhật 2026-10-22T21:53:45.327179+07:00: T5.6 commit ac1d133 sẵn review, bao gồm 92eff69 và đã merge main cdda7c7. 116 test brain +23 integration/WebSocket PASS offline. Contract frontend be24519 đã chốt, SpeechStream.feed_sentence c46e13b bảo đảm một đoạn TTS. Observer/ObservePolicy + ledger cửa sổ trượt bền vững, unknown không release, metadata/hash, cờ observe=false. Chi tiết server/brain/T5.6-NOTES.md; QA inject clock qua BudgetLedger, provider qua BrainEngine, Observer(autowake=False) + tick. Bước tiếp: lead review/gộp rồi QA test bản gộp; OBS-B/D/E chưa chạy, không có quyền API mới theo L31. Test: /home/duckcy/work/live-assistant/.venv/bin/python -m unittest discover -s server/brain -p "test_*.py" -q; pytest tests/integration server/app/tests/test_brain_that.py::test_brain_that_voice_gia_go_chu server/app/tests/test_observe.py -q (temp trong server/brain).
 
 Cập nhật 2026-10-22T22:05:08.522278+07:00: T4.25 commit68ff299 review: cancel/timeout LLM settle estimated input message_start, thiếu dùng request bound; output usage cuối hoặc UTF8/3. Trace metadata usage/basis/bytes không text.123brainPASS;22integrationPASS/1kỳ vọngunknowncũ QA đã nhận. Artifact server/brain/t4.25-recost-20261022.json, notes T4.25-NOTES.md: projected655,800652đ (+8,51%) khi cả4cancel thiếuusage, không coi là nghiệmthu. KhôngAPI/khôngsửaledgerthật. T5.11 đã đọc spec, merge main617c27a; chưa code/chưa tạo data/memory. Tiếp chốt contract frontend và làm store/controller/config/test bằng thư mục tạm; memory=false.
+
+Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và QA sửa expectation test. Đã merge main fd679d0. T5.11 WIP chưa commit: MemoryStore/schema/policy/controller, ledger memory_groups, config memory=false, nối VC13/14; chưa test mới, 123ca cũ chỉ fail2expect parser VC13/14 chưa hỗ trợ (sẽ cập nhật). Contract UI v2 ở brain.md mục9 worktree đã gửi frontend. Kho chỉ tạo khi mastertrue, test sắp dùng tmp; chưa đụng data/memory thật. Tiếp: test store atomic/symlink/retention/epoch, quota concurrent và runtime/ACK/sources; chốt UI. Lead22:19 giao xen observe rate_limit +retry_at_ms, đang làm. Lệnhtest venvchung unittest discover server/brain test_*.py.
+
+### 2026-10-22 22:28:00 +0700 — WIP T5.11 đã lưu bền
+- Nhánh `la-brain-wip-t5.11`, commit `4b550f6`; chưa review, chưa có bộ test memory mới. Không merge WIP. Đã xoá đúng stash 2d9393b8 của mình sau commit, quay về `la-brain` (`0b274f5`).
+- Ưu tiên T5.15: cost.last theo lượt, cộng dồn event TTS đến muộn, hour_rate thật; offline/HOLD API. Bước tiếp: chốt shape với frontend, cài tracker và test.
+
+### 2026-10-22 22:35:36 +0700 — ưu tiên T4.33
+- T5.15 WIP `fa7eb0f` nhánh `la-brain-wip-t5.15`: tracker/ledger mới, chưa tích hợp hay test. Không stash.
+- T4.33: tạm heavy=Haiku, không huỷ HTTP LLM đã gửi; detach/drain rồi settle usage cuối, vẫn tối đa2 HTTP/session. Không header có deadline và unknown trần; input+cache0 fallback request_bound. Test offline bằng SSE giả.
+
+### 2026-10-22 22:48:12 +0700 — T4.33 đang kiểm cuối
+- Engine pump độc lập/drain, heavy=Haiku, header8s/idlebyte30s/drain90s/max4 cấu hình được. Caller cancel không đóng HTTP; provider đóng sau drain; usage0 fallback có basis. WARNING + notice không nội dung.
+- 127 brain +98 subtest đã PASS trước bổ sungschema/cap6/heartbeat. Broadcheck phát hiện5 integration QA cũ assert close ngay; đã báo la-qa. Đang chạy lại toànbrain+app fake sau sửa tương thích port và race fixture TTS. Không API/không sửa ledger thật.
+- T5.11 WIP4b550f6 ở la-brain-wip-t5.11; T5.15 WIPfa7eb0f ở la-brain-wip-t5.15, không stash. Tiếp theo commit T4.33 gửilead/QA, rồi T5.15.
+
+### 2026-10-22 22:50:17 +0700 — bàn giao T4.33
+- Commit `f2a1fec` sạch, không amend; lead/QA đã nhận. Bằng chứng/lệnh test: server/brain/T4.33-NOTES.md;137 test+103subtest PASS. Còn5 integration QA cũ phải cập nhật L36, không phải proof shop.
+- Bước tiếp: lấy WIP `fa7eb0f` của T5.15 vào la-brain rồi tích hợp CostTracker theo lượt/late drain/voice.cost; chốt shape đã gửi frontend22:30. T5.11 tiếp tục pause. HOLD API.
+
+### 2026-10-22 22:55:20 +0700 — T4.33 hash cuối
+- `7b2f550` nhánh `la-brain-t4.33-followup` parent `f2a1fec`, không lẫnWIPcost; lead/QA đãnhận. Reason idle_30s/drain_90s/pool_full; notice1/60s; SSEhỏng/message_stop vẫn đọcEOF. 133brain+104subtest,11QA,7appfake PASS.
+- Đã quay la-brain và merge followup trên WIPcost3be2c4c, tiếp T5.15. Lead chỉ merge nhánhfollowup cho tới khi costxong.

@@ -219,15 +219,16 @@ def test_deep_prefetch_preserves_flag_then_promotes_once(tmp_path):
     asyncio.run(scenario())
 
 
-def test_stop_cancels_running_prefetch_and_never_starts_confirmation_tts(tmp_path):
+def test_stop_detaches_running_prefetch_and_never_starts_confirmation_tts(tmp_path):
     async def scenario():
         async with rig(tmp_path) as r:
-            r.provider.delays = [60]
-            started = asyncio.Event()
+            r.provider.delays = [0]
+            started,release = asyncio.Event(),asyncio.Event()
             original = r.provider.stream
             async def stream(*args, **kwargs):
-                started.set()
                 async for event in original(*args, **kwargs):
+                    started.set()
+                    await release.wait()
                     yield event
             r.provider.stream = stream
             await r.app.voice._emit(r.event('Câu hỏi đang soạn', 1, 'user.utterance_partial'))
@@ -235,10 +236,15 @@ def test_stop_cancels_running_prefetch_and_never_starts_confirmation_tts(tmp_pat
             assert r.provider.active == 1
             await r.final('Dừng phiên', 2)
             assert not r.app.active and not r.app.voice.session.listening
-            assert r.provider.active == 0 and r.provider.closed == 1
+            assert r.provider.active == 1 and r.provider.closed == 0
+            assert len(r.engine.draining)==1
             assert r.provider.calls == 1 and not r.tts.calls and not r.audio
             cost = r.ledger.snapshot()['total_vnd']
             assert cost > 0  # Hủy không làm biến mất tiền giữ chỗ của lần đã gửi.
+            release.set()
+            await asyncio.wait_for(r.engine.wait_drained(),3)
+            assert r.provider.active==0 and r.provider.closed==1
+            cost=r.ledger.snapshot()['total_vnd']
             await r.final('Tiếp tục nghe rồi nghĩ kỹ', 3)
             assert r.provider.calls == 1 and not r.tts.calls
             assert r.ledger.snapshot()['total_vnd'] == cost

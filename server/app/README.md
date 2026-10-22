@@ -150,6 +150,11 @@ cd ~/work/live-assistant          # hoặc worktree la-frontend
 ```
 Mở `http://127.0.0.1:8770/` trong Firefox.
 - `[app]`: `host` (chỉ được là `127.0.0.1`), `port` (8770), `idle_timeout_s`, `session_ttl_s`, `control_token_path` (mặc định `~/.config/live-assistant/control-token`).
+- `[app].inhibit` (L-34, T5.17): giữ máy thức trong lúc có phiên bật, dừng phiên thì bỏ.
+  - `"suspend"` (**mặc định**, phương án b): chỉ chặn máy tự ngủ; màn hình vẫn tự khoá được.
+  - `"idle+suspend"` (phương án a): chặn cả tự khoá màn hình do không dùng. Chủ dự án chưa chọn phương án này.
+  - `false`: tắt.
+  - Dùng `gnome-session-inhibit`, không có thì `systemd-inhibit`. Màn hình khoá mà GNOME ngắt chia sẻ cửa sổ thì trang nhắc bấm "Chọn lại cửa sổ"; phiên (nghe) vẫn chạy.
 - `[voice]` và `[tts]`: đọc bằng `VoiceConfig.from_toml`, gồm cả `end_of_turn_silence_ms` (L-17) và `half_duplex` (nếu `true` thì trang không hứa "bạn có thể nói chen").
 - `[app].privacy_llm`, `[app].privacy_tts`: tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1). Không ghi thì máy chủ tự suy ra từ cấu hình.
 - Voice thật cần venv có `faster-whisper` cùng thư viện CUDA (`nvidia-cublas-cu12`, `nvidia-cudnn-cu12`). Thiếu thì máy chủ báo lỗi rõ ràng và gợi ý dùng `--voice fake`.
@@ -157,9 +162,9 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 
 ## Test
 ```bash
-.venv/bin/python -m pytest server/app/tests -q     # 66 test, ~38 s: server uvicorn thật + client websockets
-node --test web/tests/*.test.mjs                   # 20 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
-node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 52 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa, phím tắt, tự quan sát), ~60 s
+.venv/bin/python -m pytest server/app/tests -q     # 79 test, ~40 s: server uvicorn thật + client websockets
+node --test web/tests/*.test.mjs                   # 22 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
+node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 61 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa, phím tắt, tự quan sát, ghi nhớ), ~70 s
 node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws), 10 kiểm tra
 ```
 `server/app/tests/test_voice_that.py` chạy **voice thật qua `server/voice/bridge.py`**: VAD Silero thật trên fixture giọng TTS, STT theo kịch bản, TTS giả, không cần GPU. Test tự bỏ qua nếu thiếu `faster-whisper` hoặc `ffmpeg`. Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.
