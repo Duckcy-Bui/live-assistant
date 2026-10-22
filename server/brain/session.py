@@ -86,6 +86,7 @@ class BrainSession(CommandRuntime):
         self.closed = False
         self.request_ids = set()
         self.tts_ids = set()
+        self.drain_notice_at = None
         upstream_trace = engine.trace
         def record(event):
             if event.get('attempt_id'):
@@ -95,7 +96,10 @@ class BrainSession(CommandRuntime):
             if event.get('type') == 'attempt_end' and event.get('discard_reason'):
                 update = asyncio.create_task(self._send_cost())
                 update.add_done_callback(lambda t: None if t.cancelled() else t.exception())
-            if event.get('type') == 'drain_warning':
+            now = self.engine.budget.clock.mono()
+            if event.get('type') == 'drain_warning' and (self.drain_notice_at is None or
+                    now - self.drain_notice_at >= self.engine.policy.drain_notice_interval_s):
+                self.drain_notice_at = now
                 task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
                     'code': 'llm_drain_incomplete',
                     'message': 'Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần.'}))

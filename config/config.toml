@@ -27,6 +27,7 @@ header_timeout_s = 8
 stream_idle_timeout_s = 30
 drain_timeout_s = 90
 max_draining = 4
+drain_notice_interval_s = 60
 total_turn_timeout_s = 12.0
 max_output_tokens = 160
 max_history_turns = 4

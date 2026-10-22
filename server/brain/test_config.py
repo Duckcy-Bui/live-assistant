@@ -105,7 +105,7 @@ class DrainConfigTests(unittest.TestCase):
         policy=load_config(self.config).policy
         self.assertEqual(policy.heavy_model,policy.light_model)
         self.assertEqual((policy.header_timeout_s,policy.stream_idle_timeout_s,policy.drain_timeout_s,policy.max_draining),(8,30,90,4))
-        for old,new in [('max_draining = 4','max_draining = 5'),('max_draining = 4','max_draining = true'),
+        for old,new in [('max_draining = 4','max_draining = 5'),('drain_notice_interval_s = 60','drain_notice_interval_s = 59'),('max_draining = 4','max_draining = true'),
                         ('max_draining = 4','max_draining = 0'),('drain_timeout_s = 90','drain_timeout_s = inf'),
                         ('stream_idle_timeout_s = 30','stream_idle_timeout_s = 0')]:
             with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
