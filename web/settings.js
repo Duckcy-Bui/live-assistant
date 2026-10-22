@@ -44,8 +44,10 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
     $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực.';
     $('cd-lenh-noi').checked = !!v.voice_commands;
-    $('cd-quan-sat').textContent = cong.quanSat ? 'Đã bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
-    $('cd-ghi-nho').textContent = cong.ghiNho ? 'Đã bật trong cấu hình.' : 'Chờ duyệt. Chưa bật được ở đây.';
+    // L-38/L-39 đã duyệt; L-41: cờ tổng chỉ bật sau buổi nghiệm thu GĐ2 (câu chờ la-po chốt).
+    const choG2 = 'Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2.';
+    $('cd-quan-sat').textContent = cong.quanSat ? 'Đã bật trong cấu hình.' : choG2;
+    $('cd-ghi-nho').textContent = cong.ghiNho ? 'Đã bật trong cấu hình.' : choG2;
     $('cd-mac-dinh').disabled = !st.overridden?.length;
     if (st.load_error) bao('Không đọc được cài đặt đã lưu; đang dùng mặc định.');
   }
