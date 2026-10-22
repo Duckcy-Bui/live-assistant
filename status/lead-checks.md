@@ -55,3 +55,4 @@
 2026-10-23T00:06:42+07:00 la-lead cron: soak đúng tiến độ (mốc 10p PASS). la-brain → T4.41. la-frontend, la-po tạm rảnh tới khi gộp sau soak (~00:50). la-voice T5.27. HOLD API.
 2026-10-23T00:11:58+07:00 la-lead: T4.41 09369bb chờ đo (không gộp). Sau soak brain chỉ gộp tới 6a3395e.
 2026-10-23T00:16:29+07:00 la-lead cron: soak đúng tiến độ (mốc 20p PASS). la-brain → T4.42 (plan bật lại Sonnet, offline). Còn lại chờ gộp sau soak. HOLD API.
+2026-10-23T00:16:55+07:00 la-lead: hàng chờ voice = caf2db7 (gồm 7a389ee, d836aad, T5.27).
