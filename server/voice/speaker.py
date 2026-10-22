@@ -86,6 +86,7 @@ class _Race:
         self.stop = False                 # lỗi không nên thử tầng khác (401/403, hết tiền ngày)
         self.changed = asyncio.Event()
         self.started: dict[int, float] = {}   # T4.40: lúc engine thật sự bắt đầu câu (hết xếp hàng), giờ loop
+        self.budget_denied: set[int] = set()  # L-47: tầng bị từ chối ngân sách (chưa gọi engine)
 
     def mark_started(self, attempt: int) -> None:
         if attempt not in self.started:
@@ -413,9 +414,15 @@ class SpeechStream:
                 start(i)
             await asyncio.gather(*race.tasks.values(), return_exceptions=True)
             if race.winner is None:
-                if seg.error != 'budget':
+                if race.tasks and set(race.tasks) <= race.budget_denied:   # mọi tầng đã thử đều bị từ chối ngân sách
+                    seg.error = 'budget'
+                    log.warning('tts bỏ câu vì hết ngân sách: turn=%s seg=%d', self.turn_id, seg.idx)
+                    await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'budget', 'turn_id': self.turn_id,
+                                     'seg': seg.idx, 'message': 'Hết ngân sách cho TTS, bỏ câu này'})
+                else:
+                    seg.error = seg.error or 'TTS lỗi'
                     await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'tts_failed',
-                                     'turn_id': self.turn_id, 'seg': seg.idx, 'message': seg.error or 'TTS lỗi'})
+                                     'turn_id': self.turn_id, 'seg': seg.idx, 'message': seg.error})
             elif race.winner > 0:
                 log.warning('tts chuyển dự phòng: %s -> %s turn=%s seg=%d', self.engines[0].name,
                             self.engines[race.winner].name, self.turn_id, seg.idx)
@@ -448,13 +455,11 @@ class SpeechStream:
                     ok = True
                     break
         if not ok:
-            if race.winner is None and not race.stop:
-                race.stop = True
-                seg.error = 'budget'
-                log.warning('tts bỏ câu vì hết ngân sách: engine=%s turn=%s seg=%d attempt=%d', eng.name,
-                            self.turn_id, seg.idx, attempt)
-                await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'budget', 'turn_id': self.turn_id,
-                                 'seg': seg.idx, 'message': 'Hết ngân sách cho TTS, bỏ câu này'})
+            # L-47: chỉ tầng này không được chạy; cuộc đua sang tầng sau (vd Piper 0đ vẫn qua ngân sách khi đã hết
+            # trần ngày). Không dừng các tầng khác, không báo lỗi cho tới khi không tầng nào phát được.
+            race.budget_denied.add(attempt)
+            log.warning('tts tầng bị từ chối ngân sách: engine=%s turn=%s seg=%d attempt=%d', eng.name,
+                        self.turn_id, seg.idx, attempt)
             return
         meta: dict = {'on_start': lambda: race.mark_started(attempt)}
         nbytes = 0

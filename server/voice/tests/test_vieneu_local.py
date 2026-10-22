@@ -749,3 +749,85 @@ def test_cleanup_removes_dead_servers_default_sockets_only(sockdir, monkeypatch)
     open(plain, 'w').close()
     vl.cleanup_stale(os.path.join(sockdir, 'moi.sock'))
     assert not os.path.exists(dead) and os.path.exists(live) and os.path.exists(plain)
+
+
+# ---------- L-47 (review T4.85): hết trần ngày, chỉ khoản 0đ qua ngân sách ----------
+
+class _OnlyFree:
+    """Ngân sách đã chạm trần ngày theo L-47: khoản 0đ qua, khoản dương bị từ chối."""
+
+    def __init__(self):
+        self.log = []
+
+    async def reserve(self, rid, upper):
+        self.log.append(upper)
+        return upper == 0
+
+    def settle(self, *_):
+        pass
+
+    def mark_unknown(self, *_):
+        pass
+
+
+class _Paid(Rec):
+    def cost_vnd(self, *_a, **_k):
+        return 5.0
+
+
+def _run_budget(engines, text='Đã tới giới hạn tiền API.'):
+    from server.voice.speaker import SpeechStream
+    from server.voice.tests.test_speaker import chain
+
+    async def go():
+        events, st = [], None
+
+        async def emit(e):
+            events.append(e)
+
+        async def ctl(m):
+            if m['type'] == 'tts_end':
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'start'})
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'end', 'played_ms': 100})
+
+        async def aud(a):
+            pass
+        budget = _OnlyFree()
+        st = SpeechStream(1, chain(*engines), rest_cfg(), send_audio=aud, send_control=ctl, emit=emit, budget=budget)
+        st.feed(text)
+        st.end()
+        return await asyncio.wait_for(st.done(), 20), events, budget
+    return asyncio.run(go())
+
+
+def test_day_cap_vieneu_slow_still_speaks_without_false_budget_error():
+    v = Rec('vieneu_local', [(None, 1.5, 2400)])
+    shop, piper = _Paid('openai', [(None, 0.1, 2400)]), Rec('piper', [(None, 0.0, 2400)])
+    res, events, budget = _run_budget([v, shop, piper])
+    assert res.completed and res.sentences_played == 1 and shop.calls == [] and piper.calls == []
+    assert not [e for e in events if e['type'] == 'voice.error'], events
+    assert 5.0 in budget.log                                   # shop có xin, bị từ chối, không gọi API
+
+
+def test_day_cap_vieneu_dead_falls_to_piper_immediately():
+    """Trước khi sửa: shop bị từ chối đặt race.stop nên Piper không bao giờ được thử, câu báo hết tiền im lặng."""
+    class Dead(Rec):
+        async def synth(self, text, meta=None):
+            self.calls.append(0)
+            await asyncio.sleep(1.5)
+            raise TtsError('worker chết', kind='network')
+            yield b''
+    v = Dead('vieneu_local', [(None, 0, 0)])
+    shop, piper = _Paid('openai', [(None, 0.1, 2400)]), Rec('piper', [(None, 0.0, 2400)])
+    res, events, _ = _run_budget([v, shop, piper])
+    assert res.sentences_played == 1 and len(piper.calls) == 1 and shop.calls == []
+    assert [e['code'] for e in events if e['type'] == 'voice.error'] == []
+    assert [e['engine'] for e in events if e['type'] == 'voice.notice' and e['code'] == 'provider_fallback'] == ['piper']
+
+
+def test_day_cap_all_paid_tiers_denied_reports_budget_once():
+    a, b = _Paid('openai', [(None, 0.1, 2400)]), _Paid('gemini', [(None, 0.1, 2400)])
+    res, events, _ = _run_budget([a, b])
+    errs = [e for e in events if e['type'] == 'voice.error']
+    assert [e['code'] for e in errs] == ['budget'] and a.calls == [] and b.calls == []
+    assert res.failed_segs == [0] and res.sentences_played == 0
