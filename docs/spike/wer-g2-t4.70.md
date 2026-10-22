@@ -25,5 +25,27 @@ la-voice, 23/10/2026. Đối chiếu `server/voice/wer_session.py` với `docs/s
 4. **Mục 3, câu "Không lưu giọng nói gốc mặc định…".** Thêm: "Kết quả ghi ở `data/wer/<giờ>-owner.json` (chỉ người dùng máy đọc được, không commit), gồm câu chuẩn, chữ nghe được, lỗi từng câu, số lần đọc lại và mức thu micro lúc đo."
 5. **Mục 6, dòng "Giọng thật".** Thêm "số lần đọc lại và lý do, mức thu micro (`capture_volume`), đường dẫn file `data/wer/…-owner.json`". Nếu đo nói chen GĐ3 M3 sau này thì dùng file này làm WER đọc trong im lặng (`docs/spike/duplex-l37.md`).
 
-## Còn chờ
-- Chạy thật một lần bằng audio fixture (`--speaker tts --files-dir tests/fixtures/tts/g2-vieneu` và `tests/fixtures/tts/g2`) sau khi la-lead báo Soak 4 xong. Kết quả sẽ thêm vào cuối file này.
+## Chạy thật bằng audio fixture (23/10 04:03, sau Soak 4)
+- Lệnh: `.venv/bin/python -m server.voice.wer_session --speaker tts --files-dir tests/fixtures/tts/g2-vieneu --out data/wer/t4.70-0403-tts-vieneu.json --auto-next-s 0`
+  - Commit 825509e. Một Whisper large-v3-turbo fp16, beam 5.
+  - Trước khi chạy, nvidia-smi không có tiến trình nào, GPU trống 5.747 MiB (`gpu_free_mib_before`). Sau khi chạy không còn tiến trình nào.
+  - Không gọi API.
+- **Đây là giọng TTS (VieNeu Ngọc Huyền), không phải giọng chủ dự án.**
+
+| | WER | Lỗi / từ |
+|---|---|---|
+| Tổng (30 câu) | **2,4%** | 7 thay + 0 bỏ + 2 thêm / 379 |
+| Code | 3,0% | 3/100 |
+| Nghiên cứu NestWidget | 2,9% | 3/102 |
+| Viết tài liệu | 3,4% | 3/89 |
+| Chung | 0,0% | 0/88 |
+
+- Từ kỹ thuật nghe sai: pytest → "p test" (W04), shot → "sốt" (W10).
+- Lỗi khác: lỗi → lỗ (W07), merge → mercer (W11), thêm "instagram" (W13), xuất → rút (W19), tệp → tiệp (W20), giả → ra (W23).
+- Kiểm các phần mới:
+  - file kết quả quyền `-rw-------`;
+  - `audio_saved=false`, không có tệp WAV nào;
+  - `capture_volume=null` (nguồn là file);
+  - `show_result=true` (speaker tts);
+  - `redo_total=0`, không câu nào bỏ qua.
+- Đường micro thật (pw-record, `capture_volume`, ẩn kết quả với owner, phím `r` kèm lý do) mới kiểm bằng test offline. Phải chạy thử với giọng thật ở buổi G2.
