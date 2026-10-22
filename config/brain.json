@@ -1,0 +1,15 @@
+{
+  "credit_to_vnd": 3250,
+  "pricing_url": "https://api.shopaikey.com/pricing",
+  "historical_claude_factor": 0.5,
+  "historical_factor_basis": "Bảng 16:15 22/10: Sonnet 4/20, Haiku 2/10; KHÔNG nhân thêm vào giá nhóm trực tiếp.",
+  "group_evidence": {
+    "claude_code": "la-lead 22/10: usage ghi Claude & Claude Code API; tiền thực thu Sonnet khớp 2/10.",
+    "gemini": "Suy luận từ lỗi cũ: under group gemini (distributor). Chưa đối soát tiền thực thu; không dùng gemini_cheap."
+  },
+  "models": [
+    {"model": "claude-sonnet-5-5", "protocol": "anthropic", "group": "claude_code", "adjustment": 1},
+    {"model": "claude-haiku-4-5-20251001", "protocol": "anthropic", "group": "claude_code", "adjustment": 1},
+    {"model": "gemini-3.1-flash-lite", "protocol": "openai", "group": "gemini", "adjustment": 1}
+  ]
+}
