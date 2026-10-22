@@ -55,6 +55,7 @@ let phien = 'stopped';   // 'active' | 'stopped' (trang là nơi biết micro c�
 // keep_awake đã xác nhận của máy chủ (websocket.md 4.16); cho = đang chờ xác nhận sau Bắt đầu/Dừng phiên.
 const giuThuc = { active: false, supported: false, mode: null, cho: false, daGiu: false };
 let mayChuPhien = null;  // trạng thái máy chủ xác nhận gần nhất
+let phienMayChuId = null;   // session_id của welcome gần nhất (đổi = phiên mới, số lượt đếm lại từ 1)
 
 // ---------- Màn hình ----------
 const mh = {
@@ -914,6 +915,17 @@ function dongHoiThoai(turn, vai) {
   return li.querySelector('span');
 }
 
+// L-34 (lỗi soak 3): phiên máy chủ mới đếm lượt lại từ 1, nên mọi mốc theo turn của phiên cũ phải xoá, nếu không
+// Player bỏ audio của mọi lượt ≤ lượt cũ lớn nhất.
+function datLaiTheoPhienMoi() {
+  player.datLai();
+  thongTinLuot.clear();
+  luotHienTai = null;
+  tamThoi = null;
+  anDemNguoc();
+  nhatKy('Phiên máy chủ mới: đặt lại các mốc theo lượt.');
+}
+
 function vachPhienMoi() {
   bangTien.phienMoi();
   const li = document.createElement('li');
@@ -974,6 +986,8 @@ const ketNoi = new KetNoi({
     if (m.type.startsWith('memory_') && ghiNho.nhan(m)) return;
     switch (m.type) {
       case 'welcome': {
+        if (phienMayChuId !== null && m.session_id !== phienMayChuId) datLaiTheoPhienMoi();
+        phienMayChuId = m.session_id;
         mayChuPhien = m.session;
         bangTien.datSession(m.session_id);
         const sel = $('ho-so');
