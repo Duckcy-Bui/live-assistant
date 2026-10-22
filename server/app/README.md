@@ -12,6 +12,44 @@ bin/live-assistant --fake     # thử không tốn tiền, không cần GPU
 - Đã có máy chủ sẵn sàng ở cổng đó thì script chỉ mở trình duyệt. Cổng bị chương trình khác chiếm thì script dừng.
 - `/ready` trả 200 khi voice đã nạp và làm nóng (kể cả `degraded`). Mỗi phản hồi HTTP có CSP `default-src 'none'; script-src 'self'; connect-src 'self' ws://127.0.0.1:{port}…`: trang không tải gì từ bên ngoài.
 
+## Chạy nền và lối tắt trên menu (GĐ4, T5.10). CHƯA cài: chờ chủ dự án duyệt GĐ4
+Hai file nằm trong repo, chưa được chép vào hệ thống:
+- `ops/live-assistant.service`: systemd `--user`. Chạy `bin/live-assistant --service --config config/config.toml` ở foreground (exec thẳng máy chủ), chỉ 127.0.0.1:8770, log vào `data/logs/server-YYYY-MM-DD.log`.
+  - `Restart=on-failure`, nghỉ 5 s giữa các lần; tối đa 5 lần trong 5 phút.
+  - Không thử lại khi lỗi cấu hình (mã 2) hoặc cổng đã bị chiếm (mã 3). Lỗi tạm như chưa có mạng để lấy bảng giá (mã 75) thì thử lại.
+  - Chạy theo phiên đồ hoạ (`graphical-session.target`): thoát phiên thì dừng theo.
+- `ops/live-assistant.desktop`: mục "Live Assistant" trên menu ứng dụng, gọi `bin/live-assistant --open`.
+  - Máy chủ đang chạy: mở trang trong Firefox thường (thêm tab).
+  - Chưa chạy, mà service đã cài: nhờ systemd khởi động, chờ `/ready`, rồi mới mở.
+  - Còn lại: hiện thông báo GNOME hướng dẫn cách chạy.
+
+Kiểm tra (không cài gì):
+```bash
+systemd-analyze --user verify ops/live-assistant.service    # không in gì là đạt
+desktop-file-validate ops/live-assistant.desktop
+```
+
+**Cài** (chủ dự án tự chạy sau khi duyệt GĐ4):
+```bash
+cd ~/work/live-assistant
+systemctl --user link "$PWD/ops/live-assistant.service"      # tạo liên kết, không chép
+systemctl --user daemon-reload
+systemctl --user enable --now live-assistant.service          # chạy ngay và tự chạy mỗi lần đăng nhập
+systemctl --user status live-assistant.service                # xem trạng thái; log ở data/logs/
+install -m 644 ops/live-assistant.desktop ~/.local/share/applications/live-assistant.desktop
+```
+Sau khi cài, mở "Live Assistant" từ menu ứng dụng là vào trang. Phím tắt GNOME (mục dưới) vẫn dùng như cũ.
+
+**Gỡ:**
+```bash
+systemctl --user disable --now live-assistant.service
+systemctl --user daemon-reload
+rm -f ~/.local/share/applications/live-assistant.desktop
+```
+`disable` gỡ luôn liên kết do `link` tạo. Token phím tắt ở `~/.config/live-assistant/` vẫn giữ; muốn xoá hẳn thì xoá thư mục đó.
+
+**Chạy tay vẫn được:** khi service đang chạy, `bin/live-assistant` chỉ mở trình duyệt. Khi service đang tắt, nó tự chạy máy chủ ở foreground như trước.
+
 ## Phím tắt GNOME (T5.4)
 `bin/la-ctl` gửi lệnh tới máy chủ đang chạy. Ở trang, kết quả hiện giống như bấm nút (`controls`, `by: "shortcut"`).
 ```bash
