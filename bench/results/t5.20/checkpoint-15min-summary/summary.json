@@ -1,0 +1,103 @@
+{
+  "status": "RUNNING",
+  "server_revision": "21ce514",
+  "harness_revision": "6412645bd2f975acb2ef39c8472d99c98d20513b",
+  "error": null,
+  "timer_elapsed_s": 935.994319646,
+  "samples": 94,
+  "injected": 20,
+  "completed_turns": 18,
+  "background_done": 0,
+  "welcomes": [
+    {
+      "at_ms": 1792687779152,
+      "session_id": "s_1992744f2a4d423c",
+      "resumed": false
+    },
+    {
+      "at_ms": 1792688379920,
+      "session_id": "s_1992744f2a4d423c",
+      "resumed": true
+    }
+  ],
+  "actions": [
+    {
+      "at_s": 600,
+      "type": "ws_close",
+      "code": 4008,
+      "expect": "resumed-same-session",
+      "actual_elapsed_s": 600.083434565,
+      "before_visibility": "visible",
+      "after_visibility": "visible",
+      "before_session": "s_1992744f2a4d423c",
+      "after_session": "s_1992744f2a4d423c"
+    }
+  ],
+  "server_generations": 1,
+  "worker_observed_pids": [
+    930422
+  ],
+  "resources_verdict": "REVIEW_REQUIRED",
+  "worker_unexpected_restarts": 0,
+  "guard_calls": 0,
+  "text_sent_notices_simulated": 0,
+  "segments_with_audio_by_engine": {
+    "vieneu_local": 60
+  },
+  "tts_errors": 0,
+  "violations": [],
+  "money_rows": 18,
+  "final_money_audit": {
+    "expected": 18,
+    "missing_dom": [],
+    "duplicate_hook": [],
+    "missing_hook": [],
+    "duplicate_dom": [],
+    "still_waiting_money": [],
+    "nonzero_fake_cost": [],
+    "missing_fake_cost": [],
+    "unfinished_rows": []
+  },
+  "audio_summary": null,
+  "server_resources": [
+    {
+      "generation": 1,
+      "rss_mib": {
+        "state": "MEASURED",
+        "n": 35,
+        "first": 2459.16015625,
+        "last": 2462.7109375,
+        "min": 2459.16015625,
+        "max": 2462.7109375,
+        "delta": 3.55078125
+      },
+      "vram_mib": {
+        "state": "MEASURED",
+        "n": 35,
+        "first": 3692,
+        "last": 3692,
+        "min": 3692,
+        "max": 3692,
+        "delta": 0
+      }
+    }
+  ],
+  "browser_rss_mib": {
+    "state": "MEASURED",
+    "n": 34,
+    "first": 1378.78125,
+    "last": 1378.23828125,
+    "min": 1367.35546875,
+    "max": 1389.61328125,
+    "delta": -0.54296875
+  },
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "cleanup": {
+    "port_free_after": null,
+    "gpu_after": null,
+    "firefox_profile_removed": null,
+    "cleanup_error": null,
+    "browser_cleanup_error": null
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "plan": {
+    "duration_s": 3600,
+    "interval_s": 45,
+    "sample_s": 10,
+    "dependencies": [
+      "T4.33",
+      "T5.15",
+      "T5.16",
+      "T5.17",
+      "T5.18",
+      "T4.40"
+    ],
+    "needs_gpu_grant": true,
+    "brain": "fake",
+    "tts": "vieneu_local+shop_guard+piper",
+    "whisper": "real-cached-only",
+    "paid_api_calls": 0,
+    "shop_usage_gets": 0,
+    "acceptance": "UNRUN",
+    "faults": [
+      {
+        "at_s": 600,
+        "type": "ws_close",
+        "code": 4008,
+        "expect": "resumed-same-session"
+      },
+      {
+        "at_s": 1200,
+        "type": "background",
+        "expect": "visibility-hidden"
+      },
+      {
+        "at_s": 1800,
+        "type": "server_restart",
+        "expect": "new-session-auto-with-same-controls"
+      },
+      {
+        "at_s": 2400,
+        "type": "foreground",
+        "expect": "visibility-visible"
+      }
+    ]
+  },
+  "server_revision": "21ce514",
+  "gpu_grant": "la-lead-20261022T2343-confirmed2344",
+  "status": "FAILED",
+  "started_at": "2026-10-22T16:45:23.713Z",
+  "samples": [],
+  "actions": [],
+  "utterances": [],
+  "violations": [],
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "actual_soak": true,
+  "server_generations": [
+    {
+      "pid": 918328,
+      "started_at": "2026-10-22T16:45:23.738Z"
+    }
+  ],
+  "error": "Firefox không mở cổng BiDi sau 30 s",
+  "port_free_after": true,
+  "browser_log": [],
+  "elapsed_s": null,
+  "stopped_at": "2026-10-22T16:46:05.176Z",
+  "gpu_after": [
+    {
+      "pid": 918469,
+      "mib": 1512
+    }
+  ],
+  "server_resources": [
+    {
+      "generation": 1,
+      "rss": {
+        "status": "UNMEASURED",
+        "count": 0
+      },
+      "vram": {
+        "status": "UNMEASURED",
+        "count": 0
+      }
+    }
+  ],
+  "browser_resources": {
+    "status": "UNMEASURED",
+    "count": 0
+  }
+}
