@@ -92,6 +92,14 @@ try {
   const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");
   ghi(`T5.20: selector dòng tiền ${sel}; ảnh chụp có session_id/rows/tổng máy chủ`,
     typeof sel === 'string' && sel.endsWith('|uoc_tinh') && (j => j.session_id?.startsWith('s_') && j.dongs.some(d => d.turn === 1 && d.session_id === j.session_id && d.last) && 'session' in j.tong)(JSON.parse(anh)));
+  // T5.21: "Kiểm con trỏ" với nguồn giả có con trỏ chạy vòng → thấy; không gửi khung nào thêm
+  const khungTruocCT = (await soDo()).dem.khungGui;
+  await chay("document.getElementById('btn-kiem-con-tro').click(); true");
+  ghi(`T5.21: kiểm con trỏ "${await chu('con-tro-chu')}"`, (await chu('con-tro-chu')) === 'Di chuột qua lại trong cửa sổ đang chia sẻ, trong 5 giây…');
+  ghi('T5.21: nguồn giả có con trỏ → "Đã thấy con trỏ…"',
+    await choDen("document.getElementById('con-tro-chu').textContent.startsWith('Đã thấy con trỏ chuột')", 8));
+  const ct = (await soDo()).conTro;
+  ghi(`T5.21: ${JSON.stringify(ct)}; khung gửi không tăng vì kiểm`, ct?.ketQua === 'thay' && (await soDo()).dem.khungGui - khungTruocCT <= 1);
   // ui-copy mục 11: dòng phiên; smoke tắt inhibit nên phải báo chưa giữ được máy thức (không báo thành công)
   ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
     (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
