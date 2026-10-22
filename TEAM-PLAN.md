@@ -25,7 +25,7 @@ Chốt ngày 22/10/2026 theo lời chủ dự án: "chốt team agent này… l�
 | **la-po** | Yêu cầu, tiêu chí nghiệm thu, câu chữ tiếng Việt, prompt hồ sơ việc, kịch bản thử | `docs/spec/`, `profiles/` | Codex · GPT-6.1 Sol · high | la-lead |
 | **la-voice** | VAD, faster-whisper trên GPU, TTS, tiếng vọng, nói chen, đọc từng câu | `server/voice/` | Claude Code · Opus 5.5 · high | **la-brain** |
 | **la-brain** | Adapter nhà cung cấp, chọn model nhẹ hay nặng, bối cảnh, tóm tắt, trí nhớ, đồng hồ chi phí | `server/brain/`, `config/` | Codex · GPT-6 Astra · high | **la-voice** |
-| **la-frontend** | Trang Firefox: getDisplayMedia (cửa sổ + con trỏ), micro, WebSocket, lấy khung hình khi màn hình đổi, giao diện | `web/` | Claude Code · Opus 5.5 · high | **la-qa** |
+| **la-frontend** | Trang Firefox: getDisplayMedia (cửa sổ + con trỏ), micro, WebSocket, lấy khung hình khi màn hình đổi, giao diện | `web/`, `server/app/` (L-02) | Claude Code · Opus 5.5 · high | **la-qa** |
 | **la-qa** | Test tự động, đo độ trễ và chi phí, rà riêng tư và bảo mật, nghiệm thu | `tests/`, `bench/` | Codex · GPT-6.1 Sol · high (max khi rà bảo mật) | **la-frontend** |
 | **la-verify** | Kiểm thử E2E trên trình duyệt (dùng nguồn hình và âm giả), soi lỗi hiển thị, review chéo diff khác họ model; ở GĐ5 nghiên cứu Gemini Live | `tests/e2e/`, `reviews/` | Antigravity (agy), pane w1:pN | la-qa |
 

@@ -1,2 +1,12 @@
 # Lead checks
 
+2026-10-22T19:03:38+07:00 la-lead check: 5/5 agent la-* chạy; review T1.3 (609d41e) và T0.2/T1.6 (01dca56, c749ebe). Đã thử watchdog chạy từ systemd ở chế độ observe, OK. Sửa giờ ước lượng sai trong decisions.md
+2026-10-22T19:04:14+07:00 la-lead: gộp c749ebe, 609d41e, 032c8f6, ee827a5 vào main; bật la-watchdog.timer (lần đầu 19:14)
+2026-10-22T19:06:39+07:00 la-lead: review và gộp T2.4 (dbfe4fa); giao WER mode cho la-voice, bộ ảnh G2 cho la-qa, bản tóm tắt GĐ1 cho la-po
+2026-10-22T19:07:08+07:00 la-lead cron: 5/5 la-* đang chạy (po T2.4 sửa từ vựng/GĐ1 brief, voice WER mode, brain T0.3, frontend T2.7, qa T0.2b), không có quota/chặn/treo
+2026-10-22T19:07:53+07:00 la-lead: gộp dd82422 (T0.2b, 76/76 test) vào main, timer dùng mẫu quota mới
+2026-10-22T19:10:33+07:00 la-lead: gộp a7a4e61 (T2.4b + GĐ1 brief); báo từ vựng/TSV mới; giao T3.1 cho la-po
+2026-10-22T19:12:28+07:00 la-lead: gộp T0.3 (156d3d0, xung đột sessions.json lấy bản la-brain); tạo ops/herdr.env; chưa bật la-team.service, chờ T0.3b; chốt L-10
+2026-10-22T19:13:20+07:00 la-lead: gộp la-voice f3b7584 (WER mode, 47 test non-gpu pass); hỏi danh sách từ nghe sai của hồ sơ NestWidget
+2026-10-22T19:16:24+07:00 la-lead cron: 5/5 la-* đang chạy (brain T2.2+bench, frontend L-10, po T3.1, qa T2.5, voice session); watchdog notify 19:14 OK; không có quota/chặn/treo
+2026-10-22T19:18:17+07:00 la-lead: bench TTFT: Haiku4.5 8/8 p90 3,357s; Sonnet 4/8, Gemini 4/8 timeout 30s → hướng L-11: Haiku mặc định, hedge cùng họ Claude

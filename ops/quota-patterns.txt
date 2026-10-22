@@ -1,0 +1,6 @@
+# Regex Python, từng dòng thông báo đã bỏ prefix UI; không dùng từ quota đơn lẻ.
+# Không khớp câu nói/đoạn code nhắc tới quota trong hướng dẫn.
+(?i)^(?:you(?:'ve| have) (?:hit|reached) (?:your |the )?(?:(?:usage|rate|weekly|opus|session|5[- ]hour)\s+)?limit|usage limit (?:reached|exceeded)|you(?:'re| are) out of (?:extra )?usage)\b
+(?i)^(?:error:\s*)?(?:you have exceeded your (?:current )?quota|quota (?:exceeded|exhausted)|resource_exhausted)\b
+(?i)^(?:rate limit reached|too many requests)\b.*(?:reset|try again|retry)
+(?i)^(?:claude(?: code)?\s+)?(?:(?:5[- ]hour|weekly|opus|session)(?:\s+usage)?\s+limit|usage limit)\s+(?:reached|exceeded)\b

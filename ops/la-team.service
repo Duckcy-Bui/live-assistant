@@ -1,0 +1,17 @@
+[Unit]
+Description=Khôi phục team Live Assistant (chỉ cài sau review)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/duckcy/work/live-assistant
+# Lead tạo file này trong dự án từ đúng môi trường Herdr sau review.
+# HERDR_ENV=1 và thông tin session/socket cần có để kết nối đúng server.
+EnvironmentFile=/home/duckcy/work/live-assistant/ops/herdr.env
+ExecStart=/home/duckcy/work/live-assistant/ops/team-up.sh --apply --start-watchdog
+TimeoutStartSec=600
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical-session.target

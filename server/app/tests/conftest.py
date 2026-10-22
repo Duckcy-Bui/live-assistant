@@ -1,0 +1,128 @@
+"""Chạy máy chủ thật (uvicorn) trong thread, với voice/brain giả. Client là thư viện websockets."""
+import asyncio
+import contextlib
+import json
+import math
+import socket
+import threading
+import time
+from array import array
+
+import pytest
+import uvicorn
+from websockets.asyncio.client import connect
+from websockets.exceptions import ConnectionClosed
+
+from server.app import protocol as P
+from server.app.fakes import fake_factories
+from server.app.ws import AppConfig, create_app
+
+JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 2000
+
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@contextlib.contextmanager
+def run_server(speed: float = 20.0, think_s: float = 0.05, **cfg):
+    port = _free_port()
+    vf, bf = fake_factories(speed=speed, think_s=think_s)
+    conf = AppConfig(port=port, **{"hello_timeout_s": 1.0, "idle_timeout_s": 3.0, **cfg})
+    app = create_app(conf, vf, bf)
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning",
+                                           ws_max_size=P.MAX_FRAME_BYTES + 1024, ws_ping_interval=None))
+    th = threading.Thread(target=server.run, daemon=True)
+    th.start()
+    deadline = time.monotonic() + 5
+    while not server.started:
+        assert time.monotonic() < deadline, "server không khởi động"
+        time.sleep(0.02)
+    try:
+        yield port, app
+    finally:
+        server.should_exit = True
+        th.join(5)
+
+
+@pytest.fixture
+def server():
+    with run_server() as s:
+        yield s
+
+
+def pcm(ms: int, loud: bool) -> bytes:
+    n = 16 * ms
+    if not loud:
+        return b"\x00\x00" * n
+    return array("h", (int(0.3 * 32767 * math.sin(2 * math.pi * 300 * i / 16000)) for i in range(n))).tobytes()
+
+
+class Page:
+    """Client giả lập trang: ghi lại mọi message nhận được."""
+
+    def __init__(self, ws):
+        self.ws = ws
+        self.got: list = []
+        self.audio_seq = 0
+        self.frame_seq = 0
+
+    async def send(self, msg: dict):
+        await self.ws.send(json.dumps(msg))
+
+    async def hello(self, **kw) -> dict:
+        msg = {"type": "hello", "proto": 1, "client": "test",
+               "controls": {"vision": "on", "listen": "on"},
+               "sharing": {"active": True, "width": 1920, "height": 1080, "surface": "window"}, **kw}
+        await self.send(msg)
+        return await self.until(lambda m: isinstance(m, dict) and m.get("type") == "welcome")
+
+    async def recv(self, timeout: float = 3.0):
+        raw = await asyncio.wait_for(self.ws.recv(), timeout)
+        m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
+        self.got.append(m)
+        return m
+
+    async def until(self, pred, timeout: float = 5.0):
+        deadline = asyncio.get_running_loop().time() + timeout
+        while True:
+            left = deadline - asyncio.get_running_loop().time()
+            if left <= 0:
+                raise AssertionError(f"hết {timeout}s chưa thấy message mong đợi; đã nhận: {self.types()[-15:]}")
+            m = await self.recv(left)
+            if pred(m):
+                return m
+
+    async def until_type(self, t: str, timeout: float = 5.0, **match):
+        return await self.until(lambda m: isinstance(m, dict) and m.get("type") == t
+                                and all(m.get(k) == v for k, v in match.items()), timeout)
+
+    async def audio(self, ms: int, loud: bool):
+        data = pcm(ms, loud)
+        for i in range(0, len(data), 640):
+            await self.ws.send(P.encode_audio_in(self.audio_seq, data[i:i + 640]))
+            self.audio_seq += 1
+
+    async def frame(self, reason: int, req_id: int = 0):
+        await self.ws.send(P.encode_frame_in(self.frame_seq, JPEG, 1280, 800, reason, req_id))
+        self.frame_seq += 1
+
+    def types(self):
+        return [m.get("type") if isinstance(m, dict) else f"TTS_OUT t{m.turn}s{m.seg}" for m in self.got]
+
+
+@contextlib.asynccontextmanager
+async def page(port: int, origin: str | None = "default"):
+    o = f"http://127.0.0.1:{port}" if origin == "default" else origin
+    async with connect(f"ws://127.0.0.1:{port}/ws", origin=o, max_size=4 * 1024 * 1024) as ws:
+        yield Page(ws)
+
+
+async def close_code(p: Page, timeout: float = 5.0) -> int:
+    try:
+        while True:
+            await p.recv(timeout)
+    except ConnectionClosed as e:
+        return e.rcvd.code if e.rcvd else 1006
