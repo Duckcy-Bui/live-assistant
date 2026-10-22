@@ -32,3 +32,5 @@
 - 2026-10-22T21:51:35.153346+07:00: T5.6 tiếp tục kiểm tra tích hợp sau merge main cdda7c7; 116 test brain PASS, không API thật.
 
 - 2026-10-22T21:53:45.327179+07:00: T5.6 xong source/test, chờ review ac1d133 (bao gồm WIP92eff69). 116 brain +23 integration PASS; nền main cdda7c7; observe=false, không API thật. OBS-B/D/E chưa chạy.
+
+- 2026-10-22T21:56:33.851593+07:00: Bắt đầu T4.25 ưu tiên G2-03 theo lead; T5.11 tạm chờ, mới đọc spec và merge main617c27a, chưa tạo data/memory. Không API, không sửa ledger thật.
