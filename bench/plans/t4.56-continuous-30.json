@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "acceptance": "UNRUN; only offline preparation, paid run requires fresh GO after L44",
+  "max_run_vnd": 1000,
+  "jpeg_quality": 90,
+  "audio_source": "coral",
+  "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+  "name": "T4.56-30-continuous",
+  "suite": "continuous",
+  "fresh_session_per_case": false,
+  "turn_interval_s": 20,
+  "min_duration_s": 600,
+  "planned_scored_turns": 30,
+  "prelude_turns": 3,
+  "turns": [
+    {
+      "id": "C01",
+      "mode": "key"
+    },
+    {
+      "id": "C02",
+      "mode": "silence"
+    },
+    {
+      "id": "C03",
+      "mode": "key"
+    },
+    {
+      "id": "C04",
+      "mode": "silence"
+    },
+    {
+      "id": "C05",
+      "mode": "key"
+    },
+    {
+      "id": "N01",
+      "mode": "silence"
+    },
+    {
+      "id": "N02",
+      "mode": "key"
+    },
+    {
+      "id": "N03",
+      "mode": "silence"
+    },
+    {
+      "id": "N04",
+      "mode": "key"
+    },
+    {
+      "id": "N05",
+      "mode": "silence"
+    },
+    {
+      "id": "D01",
+      "mode": "key"
+    },
+    {
+      "id": "D02",
+      "mode": "silence"
+    },
+    {
+      "id": "D03",
+      "mode": "key"
+    },
+    {
+      "id": "D04",
+      "mode": "silence"
+    },
+    {
+      "id": "D05",
+      "mode": "key"
+    },
+    {
+      "id": "G01",
+      "mode": "silence"
+    },
+    {
+      "id": "G02",
+      "mode": "key"
+    },
+    {
+      "id": "G03",
+      "mode": "silence"
+    },
+    {
+      "id": "G04",
+      "mode": "key"
+    },
+    {
+      "id": "G05",
+      "mode": "silence"
+    },
+    {
+      "id": "C01",
+      "mode": "key"
+    },
+    {
+      "id": "C02",
+      "mode": "silence"
+    },
+    {
+      "id": "C03",
+      "mode": "key"
+    },
+    {
+      "id": "C04",
+      "mode": "silence"
+    },
+    {
+      "id": "C05",
+      "mode": "key"
+    },
+    {
+      "id": "N01",
+      "mode": "silence"
+    },
+    {
+      "id": "N02",
+      "mode": "key"
+    },
+    {
+      "id": "N03",
+      "mode": "silence"
+    },
+    {
+      "id": "N04",
+      "mode": "key"
+    },
+    {
+      "id": "N05",
+      "mode": "silence"
+    }
+  ],
+  "cli_plan": "C01:key,C02:silence,C03:key,C04:silence,C05:key,N01:silence,N02:key,N03:silence,N04:key,N05:silence,D01:key,D02:silence,D03:key,D04:silence,D05:key,G01:silence,G02:key,G03:silence,G04:key,G05:silence,C01:key,C02:silence,C03:key,C04:silence,C05:key,N01:silence,N02:key,N03:silence,N04:key,N05:silence",
+  "scope": "20guidance+10repeat, all existing pinned coral; no owner cursor/device acceptance"
+}

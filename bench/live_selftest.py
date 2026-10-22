@@ -37,7 +37,8 @@ from server.app import protocol as P  # noqa: E402
 PORT = 8770
 PROJECT = ROOT.parents[1] if ROOT.parent.name == '.worktrees' else ROOT
 G2 = ROOT / "tests/fixtures/g2"
-CASES = {c["id"]: c for c in json.loads((G2 / "cases.json").read_text())["guidance"]}
+FIXTURES = json.loads((G2 / 'cases.json').read_text())
+CASES = {c['id']: c for group in ('guidance', 'observation_limits') for c in FIXTURES[group]}
 PIPER = str(PROJECT / ".venv/bin/piper")
 VOICE = Path.home() / ".cache/piper/vi_VN-vais1000-medium.onnx"
 LEDGER = PROJECT / "server/brain/runtime-data/ledger.sqlite3"
@@ -99,6 +100,11 @@ def previous_case(case):
             'must_include': [], 'previous_image': None}
 
 
+def limits_prelude(case):
+    image = 'general-01.png' if case['id'] == 'L02' else case['image']
+    return previous_case({**case, 'previous_image': image})
+
+
 def preload_audio(plan, source):
     if source == 'piper':
         return {}
@@ -108,8 +114,9 @@ def preload_audio(plan, source):
     for cid, mode in plan:
         case = CASES[cid]
         cached[(cid, mode)] = coral_audio(case, mode)
-        if case.get('previous_image'):
-            cached[('previous-image', 'key')] = coral_audio(previous_case(case), 'key')
+        if case.get('previous_image') or cid in ('L02','L03'):
+            before = limits_prelude(case) if cid in ('L02','L03') else previous_case(case)
+            cached[('previous-image', 'key')] = coral_audio(before, 'key')
     return cached
 
 
@@ -258,9 +265,31 @@ class Page:
         self.received_samples = {}
         self.acks = {}
         self.callback_errors = []
+        self.controls = {'vision': 'on', 'listen': 'on'}
+        self.sharing = {'active': True, 'surface': 'window'}
+        self.frame_available = False
+        self.last_frame_image = None
+        self.local_image = None
+        self.setup_events = []
+
+    def snapshot_setup(self):
+        return json.loads(json.dumps({'controls': self.controls, 'sharing': self.sharing,
+            'frame_seq': self.frame_seq, 'frame_available': self.frame_available,
+            'last_frame_image': self.last_frame_image, 'local_image': self.local_image}))
+
+    def receive_state(self, m):
+        if m.get('type') == 'controls':
+            self.controls.update({k:m[k] for k in ('vision','listen') if k in m})
+            if self.controls['vision'] != 'on': self.frame_available = False
 
     async def send(self, m: dict):
         await self.ws.send(json.dumps(m))
+        if m.get('type') in ('hello','session_start'):
+            self.controls = dict(m.get('controls', self.controls))
+            self.sharing = dict(m.get('sharing', self.sharing))
+        self.receive_state(m)
+        if m.get('type') in ('hello','controls','session_start','session_stop','frame_unchanged','frame_unavailable'):
+            self.setup_events.append({'direction':'sent','at_ms':P.now_ms(),'message':json.loads(json.dumps(m))})
 
     async def mic(self):
         t0 = P.now_ms()
@@ -277,9 +306,14 @@ class Page:
             self.audio_seq += 1
             i += 1
 
-    async def frame(self, jpeg: bytes, w: int, h: int, reason: int = 2, req_id: int = 0):
+    async def frame(self, jpeg: bytes, w: int, h: int, reason: int = 2, req_id: int = 0, image=None):
         self.frame_seq += 1
         await self.ws.send(P.encode_frame_in(self.frame_seq, jpeg, w, h, reason, req_id))
+        self.frame_available = True
+        self.last_frame_image = image
+        self.setup_events.append({'direction':'sent','at_ms':P.now_ms(),'type':'FRAME_IN',
+            'seq':self.frame_seq,'width':w,'height':h,'reason':reason,'image':image,
+            'jpeg_sha256':hashlib.sha256(jpeg).hexdigest()})
 
     def later(self, at_ms: float, msg: dict):
         async def go():
@@ -316,8 +350,9 @@ class Page:
 
 
 async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asyncio.Queue,
-                   *, audio_source='piper', audio_cache=None, jpeg_quality=80) -> dict:
+                   *, audio_source='piper', audio_cache=None, jpeg_quality=80, send_frame=True) -> dict:
     case_started_ms = P.now_ms()
+    setup_event_start = len(p.setup_events)
     if profile_now[0] != case["profile"]:
         await p.send({"type": "profile_set", "id": case["profile"]})
         while True:
@@ -325,8 +360,10 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
             if isinstance(m, dict) and m.get("type") == "profile":
                 profile_now[0] = m["id"]
                 break
-    jpeg, w, h = jpeg_of(G2 / case["image"], jpeg_quality)
-    await p.frame(jpeg, w, h)
+    p.local_image = case.get('image')
+    if send_frame:
+        jpeg, w, h = jpeg_of(G2 / case["image"], jpeg_quality)
+        await p.frame(jpeg, w, h, image=case['image'])
     q = question_text(case, mode, audio_source)
     audio_pin = None
     if audio_source == 'coral':
@@ -338,7 +375,8 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
            "audio_ms": round(len(pcm) / 32), "expected": case["expected"], "must_include": case["must_include"],
            "stt": None, "answer": None, "notices": [], "frame_requests": 0, "t_send_ms": P.now_ms(),
            'case_started_ms': case_started_ms, 'audio_source': audio_source, 'audio_fixture': audio_pin,
-           'image': case['image'], 'frame_seq': p.frame_seq, 'jpeg_quality': jpeg_quality}
+           'image': case['image'], 'frame_seq': p.frame_seq, 'jpeg_quality': jpeg_quality,
+           'fixture_setup':case.get('setup'), 'actual_setup':p.snapshot_setup()}
     p.queue += pcm
     committed = False
     turn = None
@@ -352,7 +390,11 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
             raise ConnectionError('WebSocket kết thúc trước khi xong lượt')
         elif t == "frame_request":
             rec["frame_requests"] += 1
-            await p.send({"type": "frame_unchanged", "id": m["id"], "frame_seq": p.frame_seq, "t_ms": P.now_ms()})
+            if p.frame_available and p.controls['vision'] == 'on' and p.sharing.get('active'):
+                await p.send({"type": "frame_unchanged", "id": m["id"], "frame_seq": p.frame_seq, "t_ms": P.now_ms()})
+            else:
+                await p.send({'type':'frame_unavailable','id':m['id'], 'why':
+                    'paused' if p.controls['vision']=='paused' else 'not_sharing'})
         elif t == "turn_pending" and m.get("remaining_ms") and mode in ("key", "think") and not committed:
             committed = True
             await p.send({"type": "turn_commit", "by": "key", "t_ms": P.now_ms()})
@@ -376,6 +418,8 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
     if p.tasks:
         await asyncio.wait_for(asyncio.gather(*p.tasks), 120)
     rec['case_finished_ms'] = P.now_ms()
+    rec['actual_setup_after'] = p.snapshot_setup()
+    rec['setup_events'] = p.setup_events[setup_event_start:]
     rec['received_audio_samples'] = sum(n for (tid, _), n in p.received_samples.items() if tid == turn)
     rec['playback_segments'] = [{'seg': sid, 'samples': n, 'rate': p.rates[(tid, sid)],
                                   'acks': p.acks.get((tid, sid), {})}
@@ -393,7 +437,7 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
 
 
 @asynccontextmanager
-async def page_connection(report):
+async def page_connection(report, *, controls=None, sharing=None, resume=None):
     """Không gửi resume: mỗi context là phiên mới, chia sẻ một Whisper phía server."""
     async with connect(f"ws://127.0.0.1:{PORT}/ws", origin=f"http://127.0.0.1:{PORT}",
                        max_size=8 * 1024 * 1024) as ws:
@@ -406,6 +450,7 @@ async def page_connection(report):
             try:
                 async for raw in ws:
                     m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
+                    if isinstance(m,dict): p.receive_state(m)
                     if isinstance(m, P.TtsOut):
                         p.on_tts(m)
                     elif m.get('type') == 'tts_end':
@@ -429,10 +474,14 @@ async def page_connection(report):
                 await inbox.put({'type': 'benchmark_connection_closed'})
         rt = asyncio.create_task(reader())
         mic = None
+        connection = None
         try:
-            await p.send({'type': 'hello', 'proto': 1, 'client': 'la-qa-selftest',
-                          'controls': {'vision': 'on', 'listen': 'on'},
-                          'sharing': {'active': True, 'width': 1280, 'height': 720, 'surface': 'window'}})
+            hello={'type': 'hello', 'proto': 1, 'client': 'la-qa-selftest',
+                   'controls': controls or {'vision': 'on', 'listen': 'on'},
+                   'sharing': sharing if sharing is not None else
+                       {'active': True, 'width': 1280, 'height': 720, 'surface': 'window'}}
+            if resume is not None: hello['resume']=resume
+            await p.send(hello)
             while True:
                 m = await asyncio.wait_for(inbox.get(), 10)
                 if m.get('type') == 'benchmark_connection_closed':
@@ -440,27 +489,31 @@ async def page_connection(report):
                 if m.get('type') == 'welcome':
                     welcome = m
                     break
-            if welcome.get('resumed'):
+            if welcome.get('resumed') and resume is None:
                 raise RuntimeError('Máy chủ đã resume dù runner yêu cầu phiên mới')
             session_id = welcome.get('session_id')
             if not isinstance(session_id, str) or not session_id:
                 raise RuntimeError('Welcome thiếu session_id')
-            if session_id in report['session_ids']:
+            if resume is not None and (not welcome.get('resumed') or session_id != resume['session_id']):
+                raise RuntimeError('L03 phải nối lại đúng phiên còn lịch sử A')
+            if session_id in report['session_ids'] and resume is None:
                 raise RuntimeError('Máy chủ tái dùng session_id giữa các phiên')
-            report['session_ids'].append(session_id)
+            if session_id not in report['session_ids']: report['session_ids'].append(session_id)
+            report.setdefault('connections',[]).append({'session_id':session_id,'resumed':welcome.get('resumed'),
+                'controls':welcome.get('controls'), 'sharing_sent':hello['sharing']})
             report['welcome_keys'] = sorted(welcome)
             if welcome.get('session') != 'active':
                 await p.send({'type': 'session_start', 'by': 'button',
-                              'controls': {'vision': 'on', 'listen': 'on'},
-                              'sharing': {'active': True, 'width': 1280, 'height': 720, 'surface': 'window'}})
+                              'controls': hello['controls'], 'sharing': hello['sharing']})
             mic = asyncio.create_task(p.mic())
-            yield SimpleNamespace(page=p, inbox=inbox, session_id=session_id,
-                                  profile=[welcome.get('profile', {}).get('id')])
+            connection=SimpleNamespace(page=p, inbox=inbox, session_id=session_id,
+                profile=[welcome.get('profile', {}).get('id')], stop_on_exit=True, welcome=welcome)
+            yield connection
         finally:
             closing = True
             if mic: mic.cancel()
             # VC12: dừng nguồn và chờ hiệu lực trước khi mở session tiếp, không gọi TTS xác nhận.
-            if mic and not connection_lost:
+            if mic and not connection_lost and (connection is None or connection.stop_on_exit):
                 try:
                     await p.send({'type': 'session_stop', 'by': 'button'})
                     async with asyncio.timeout(3):
@@ -513,8 +566,18 @@ async def run_guidance_case(connection, case, mode, report, *, audio_source, aud
 async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
                server_revision=None, turn_interval_s=0, min_duration_s=0,
                audio_source='piper', fresh_session_per_case=False, shop_before=None, shop_snapshotter=None,
-               jpeg_quality=80):
+               jpeg_quality=80, suite='guidance', clock=None, sleeper=None):
     check_jpeg_quality(jpeg_quality)
+    if suite not in ('guidance','limits','continuous'):
+        raise ValueError('suite cần guidance, limits hoặc continuous')
+    allowed = {c['id'] for c in FIXTURES['observation_limits' if suite=='limits' else 'guidance']}
+    if not plan or any(cid not in allowed for cid,_ in plan):
+        raise ValueError('Ca không thuộc suite đã chọn')
+    if suite == 'continuous' and (len(plan)<30 or min_duration_s<600 or turn_interval_s<20
+                                  or fresh_session_per_case or audio_source!='coral'):
+        raise ValueError('continuous cần ≥30 ca/coral/≥600s/interval≥20s và một phiên')
+    monotonic = clock or time.monotonic
+    sleep = sleeper or asyncio.sleep
     out = out.resolve()
     if not out.is_relative_to(PROJECT):
         raise ValueError('Report phải nằm trong project')
@@ -536,14 +599,15 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
     with out.open('x') as f:
         f.write('{}\n')
     results = []
-    session_start = time.monotonic()
+    session_start = monotonic()
     report = {'schema_version': 5, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
               'device_roundtrip_ms': None, 'playback_simulated': True,
               'server_revision_declared': server_revision,
+              'suite':suite,
               'ledger_path': str(ledger), 'ledger_before': before, 'planned_turns': len(plan),
               'max_run_vnd_between_turns': max_run_vnd, 'results': results, 'prelude_results': [],
               'turn_interval_s': turn_interval_s, 'min_duration_s': min_duration_s,
-              'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case,
+              'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case or suite=='limits',
               'jpeg_quality': jpeg_quality,
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
               'session_started_ms': P.now_ms(),
@@ -557,7 +621,14 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                       ledger_after=after, summary=summarize(results, before, after),
                       shop_usage_after=guard.current, shop_delta_run_vnd=guard.delta_vnd,
                       shop_gets_after_cases=guard.calls,
-                      session_elapsed_s=time.monotonic()-session_start)
+                      session_elapsed_s=monotonic()-session_start)
+        if suite == 'continuous':
+            report['continuity']={'session_count':len(report['session_ids']),
+                'connection_count':len(report.get('connections',[])), 'executed_cases':len(results),
+                'elapsed_s':report['session_elapsed_s'], 'minimum_cases':30,'minimum_s':600,
+                'connection_closed_early':report['connection_closed_early'],
+                'one_connection':len(report.get('connections',[]))==1,
+                'time_and_count_met':len(results)>=30 and report['session_elapsed_s']>=600}
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     def admitted():
@@ -574,11 +645,17 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         if not admitted():
             report['stopped'] = 'budget_or_day_changed'
             return False
-        case_before, case_start = spent(ledger), time.monotonic()
+        case_before, case_start = spent(ledger), monotonic()
         try:
-            rec = await run_guidance_case(connection, CASES[cid], mode, report,
-                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted, after_prelude=shop_after,
-                jpeg_quality=jpeg_quality)
+            if suite == 'limits':
+                from bench.limits_selftest import run_limit_case
+                rec = await run_limit_case(sys.modules[__name__], CASES[cid], mode, report,
+                    audio_source=audio_source,audio_cache=audio_cache,jpeg_quality=jpeg_quality,
+                    after_prelude=shop_after,admitted=admitted)
+            else:
+                rec = await run_guidance_case(connection, CASES[cid], mode, report,
+                    audio_source=audio_source, audio_cache=audio_cache, admitted=admitted, after_prelude=shop_after,
+                    jpeg_quality=jpeg_quality)
         except (asyncio.TimeoutError, ConnectionError) as exc:
             rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
                    else 'connection_closed', 'case_finished_ms': P.now_ms()}
@@ -589,18 +666,23 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         if rec.get('error') and not prelude_unrun:
             report['stopped'] = rec['error']
             if not report['connection_closed_early']:
-                await connection.page.send({'type': 'interrupt', 'reason': 'button'})
+                if connection is not None: await connection.page.send({'type': 'interrupt', 'reason': 'button'})
         rec.update(ledger_before=case_before, ledger_after=spent(ledger))
         results.append(rec)
         checkpoint()
         print(json.dumps({k: rec.get(k) for k in ('id','mode','status','ms','failed_segs','deferred','error')},
                          ensure_ascii=False), flush=True)
         if rec.get('error') and not prelude_unrun: return False
-        return case_pause_s(time.monotonic()-case_start, turn_interval_s)
+        return case_pause_s(monotonic()-case_start, turn_interval_s)
 
     checkpoint()
     try:
-        if fresh_session_per_case:
+        if suite == 'limits':
+            for cid, mode in plan:
+                pause=await execute(None,cid,mode)
+                if pause is False or report.get('cleanup_error'): break
+                await sleep(pause)
+        elif fresh_session_per_case:
             for cid, mode in plan:
                 if not admitted():
                     report['stopped'] = 'budget_or_day_changed'
@@ -609,15 +691,15 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                     pause = await execute(connection, cid, mode)
                 checkpoint()
                 if pause is False or report.get('cleanup_error'): break
-                await asyncio.sleep(pause)
+                await sleep(pause)
         else:
             async with page_connection(report) as connection:
                 for cid, mode in plan:
                     pause = await execute(connection, cid, mode)
                     if pause is False: break
-                    await asyncio.sleep(pause)
+                    await sleep(pause)
         if len(results) == len(plan) and not report.get('stopped'):
-            await asyncio.sleep(max(0, min_duration_s-(time.monotonic()-session_start)))
+            await sleep(max(0, min_duration_s-(monotonic()-session_start)))
     finally:
         # Sau đóng WS, gồm cả tiền phát sinh khi hủy/detach, không sửa ledger.
         checkpoint()
@@ -630,6 +712,7 @@ if __name__ == "__main__":
     parser.add_argument('--audio-source', choices=('piper', 'coral'), default='piper')
     parser.add_argument('--fresh-session-per-case', action='store_true')
     parser.add_argument('--jpeg-quality', type=int, default=80, help='Chất lượng JPEG 1..100; A=80, B=90')
+    parser.add_argument('--suite', choices=('guidance','limits','continuous'), default='guidance')
     parser.add_argument('--shop-usage-before', type=Path, required=True,
                         help='Snapshot shop trước phiên đã được cấp phép; một GET sau mỗi ca/prelude')
     parser.add_argument('--ledger', type=Path, default=LEDGER)
@@ -650,4 +733,4 @@ if __name__ == "__main__":
                      server_revision=args.server_revision, turn_interval_s=args.turn_interval_s,
                      min_duration_s=args.min_duration_s,
                      audio_source=args.audio_source, fresh_session_per_case=args.fresh_session_per_case,
-                     shop_before=args.shop_usage_before, jpeg_quality=args.jpeg_quality))
+                     shop_before=args.shop_usage_before, jpeg_quality=args.jpeg_quality, suite=args.suite))

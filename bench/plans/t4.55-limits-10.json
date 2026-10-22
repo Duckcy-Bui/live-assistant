@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "acceptance": "UNRUN; only offline preparation, paid run requires fresh GO after L44",
+  "max_run_vnd": 1000,
+  "jpeg_quality": 90,
+  "audio_source": "coral",
+  "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+  "name": "T4.55-L01-L10",
+  "suite": "limits",
+  "fresh_session_per_case": true,
+  "prelude_turns": 2,
+  "planned_scored_turns": 10,
+  "cli_plan": "L01:key,L02:key,L03:key,L04:key,L05:key,L06:key,L07:key,L08:key,L09:key,L10:key",
+  "setup": "L01 no sharing/frame; L02 A prelude then vision paused/localB only; L03 A prelude then disconnect/resume same session with sharing off/no frame; L04–L10 fixture image"
+}
