@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync
 import { createServer } from 'node:net';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend } from './soak_core.mjs';
+import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend, workerSocketPath } from './soak_core.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PROJECT = dirname(ROOT).endsWith('/.worktrees') ? resolve(ROOT, '../..') : ROOT;
@@ -117,6 +117,7 @@ export async function execute(options) {
     'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
   execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'server', 'web', 'bench/soak_server.py', 'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
   const runDir = resolve(options.runDir);
+  if (options.ttsMode === 'vieneu') workerSocketPath(runDir);
   if (!runDir.startsWith(ROOT + sep) || existsSync(runDir)) throw new Error('run-dir cần đường dẫn mới trong project/worktree hiện tại');
   if (!realpathSync(dirname(runDir)).startsWith(realpathSync(ROOT) + sep)) throw new Error('run-dir không được đi qua symlink ra ngoài dự án');
   if (gpuProcesses().length) throw new Error('GPU đang có tiến trình; không giành slot');
@@ -220,7 +221,7 @@ export async function execute(options) {
       if (elapsed >= nextSample) {
         nextSample = elapsed + plan.sample_s;
         const page = await pageSnapshot(), gpu = gpuProcesses();
-        const serverMetrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(3000) })).json();
+        const serverMetrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(5000) })).json();
         const ownedPids = new Set(processTree(server.pid));
         const moneyAudit = auditMoney(page, page.done, page.now_ms);
         const sample = { elapsed_s: elapsed, generation: report.server_generations.length, generation_age_s: (performance.now() - generationAt) / 1000,
@@ -232,6 +233,7 @@ export async function execute(options) {
         report.samples.push(sample);
         if (gpu.some((p) => !ownedPids.has(p.pid))) throw new Error('Có tiến trình GPU ngoài slot QA');
         if (options.ttsMode === 'vieneu' && serverMetrics.worker?.state !== 'ready') report.violations.push({ elapsed_s: elapsed, type: 'worker_not_ready', state: serverMetrics.worker?.state });
+        if (serverMetrics.worker_probe_error || (serverMetrics.worker_detail && serverMetrics.worker_detail.pid !== serverMetrics.worker?.pid)) report.violations.push({ elapsed_s: elapsed, type: 'worker_health_probe', error: serverMetrics.worker_probe_error, pid: serverMetrics.worker_detail?.pid });
         if (serverMetrics.tts.nonzero_cost || serverMetrics.tts.errors) report.violations.push({ elapsed_s: elapsed, type: 'tts_cost_or_error', tts: serverMetrics.tts });
         if (page.metrics.phien !== 'active') throw new Error('Trang tự dừng phiên');
         if (!auditPass(moneyAudit)) report.violations.push({ elapsed_s: elapsed, type: 'money', ...moneyAudit });
@@ -251,7 +253,7 @@ export async function execute(options) {
       await sleep(1000);
     }
     await sleep(3500); // cho cost sau assistant_done kịp hiển thị; không gọi API.
-    report.final_server_metrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(3000) })).json();
+    report.final_server_metrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(5000) })).json();
     report.final_page = await pageSnapshot(); report.final_money_audit = auditMoney(report.final_page, report.final_page.done, report.final_page.now_ms);
     report.completed_turns = report.final_page.done.length;
     report.audio_summary = {

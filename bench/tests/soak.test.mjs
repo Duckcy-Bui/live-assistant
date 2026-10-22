@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend } from '../soak_core.mjs';
+import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend, workerSocketPath } from '../soak_core.mjs';
 import { parseArgs, dependenciesReady, preload } from '../soak_g2.mjs';
 
 const hash = (b) => createHash('sha256').update(b).digest('hex');
@@ -105,4 +105,45 @@ test('biến thể VieNeu cần T4.40, không cho TTS shop thật', () => {
   const rows = makePlan().dependencies.map((id) => `| ${id} | qa | test | done |`).join('\n');
   assert.equal(dependenciesReady(rows, 'vieneu'), false);
   assert.equal(dependenciesReady(rows + '\n| T4.40 | qa | test | done |', 'vieneu'), true);
+});
+
+
+test('socket giới hạn107byte, tính UTF8 thay vì số ký tự', () => {
+  assert.equal(Buffer.byteLength(workerSocketPath('/' + 'x'.repeat(99))), 107);
+  assert.throws(() => workerSocketPath('/' + 'x'.repeat(100)));
+  assert.throws(() => workerSocketPath('/' + 'é'.repeat(50)));
+});
+
+test('Player thật ở chế độ tắt tiếng vẫn chờ hết audio mới ACK end', async () => {
+  const { Player } = await import('../../web/player.js');
+  const names = ['AudioContext', 'GainNode', 'AudioBuffer', 'AudioBufferSourceNode', 'setTimeout'];
+  const original = Object.fromEntries(names.map((name) => [name, globalThis[name]]));
+  const timers = [], sources = [], events = [];
+  class Context { currentTime = 0; state = 'running'; destination = {}; }
+  globalThis.AudioContext = Context;
+  globalThis.GainNode = class { constructor(_c, opts) { assert.equal(opts.gain, 0); } connect() {} };
+  globalThis.AudioBuffer = class {
+    constructor(opts) { this.duration = opts.length / opts.sampleRate; this.samples = new Float32Array(opts.length); }
+    getChannelData() { return this.samples; }
+  };
+  globalThis.AudioBufferSourceNode = class { constructor() { sources.push(this); } connect() {} start() {} };
+  globalThis.setTimeout = (fn) => { timers.push(fn); return 1; };
+  try {
+    const player = new Player({ tatTieng: true, baoTrangThai: (msg) => events.push(msg) });
+    player.batDauCau(1, 0, 24000);
+    player.goi({ turn: 1, seg: 0, rate: 24000, pcm: new Int16Array(24000) });
+    player.ketThucCau(1, 0); // nhận tts_end trong khi clock AudioContext chưa chạy hết.
+    assert.equal(events.length, 0);
+    player.ctx.currentTime = 0.02; timers.forEach((fn) => fn());
+    assert.deepEqual(events.map((e) => e.state), ['start']);
+    player.ctx.currentTime = 1.0; sources[0].onended();
+    assert.deepEqual(events.map((e) => e.state), ['start']);
+    player.ctx.currentTime = 1.02; sources[0].onended();
+    assert.deepEqual(events.map((e) => e.state), ['start', 'end']);
+    assert.equal(events.at(-1).played_ms, 1000);
+  } finally {
+    for (const name of names) {
+      if (original[name] === undefined) delete globalThis[name]; else globalThis[name] = original[name];
+    }
+  }
 });

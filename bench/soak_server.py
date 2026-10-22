@@ -6,6 +6,7 @@ import argparse
 import asyncio
 from dataclasses import replace
 import shlex
+import struct
 import tomllib
 import ipaddress
 import json
@@ -53,6 +54,7 @@ def loopback_only(event, args):
 class ShopGuard:
     """Giữ vị trí/mốc hedge của shop, tuyệt đối không tạo client hoặc đọc key."""
     name, sample_rate, cancel_billing = 'openai', 24000, 'free'
+    sends_text_out = True  # Giả lập đúng notice tts_text_sent; không gửi chữ thật ra ngoài.
 
     def __init__(self, counters):
         self.counters = counters
@@ -68,12 +70,39 @@ class ShopGuard:
         return 0.0
 
 
+def worker_socket_path(run_dir):
+    path = str(Path(run_dir) / 'v.sock')
+    if len(path.encode('utf-8')) >= 108:
+        raise ValueError('Socket VieNeu cần dưới108byte; chọn run-dir ngắn trong dự án')
+    return path
+
+
+async def probe_worker(socket_path):
+    """Chỉ đọc health qua Unix socket, không mở phiên synth hay API."""
+    async def read():
+        reader, writer = await asyncio.open_unix_connection(socket_path)
+        try:
+            writer.write(b'{"op":"health"}\n')
+            await writer.drain()
+            head = await reader.readexactly(5)
+            size = struct.unpack('<I', head[1:])[0]
+            if head[:1] != b'M' or size > 65536:
+                raise ValueError('Health frame sai')
+            info = json.loads(await reader.readexactly(size))
+            return {key: info.get(key) for key in ('pid', 'uptime_s', 'synth', 'cancelled', 'voices')}
+        finally:
+            writer.close()
+            await writer.wait_closed()
+    return await asyncio.wait_for(read(), 1)
+
+
 def vieneu_config(run_dir):
     """Chỉ gọi lúc execute; thiếu T4.40/chain/cache thì dừng trước khi nạp model."""
     from server.voice.tts import vieneu_local  # noqa: F401 - interface phải được lead gộp
     run_dir = Path(run_dir).resolve()
     if not run_dir.is_relative_to(ROOT) or not run_dir.is_dir():
         raise ValueError('run-dir phải có sẵn trong cây dự án')
+    socket_path = worker_socket_path(run_dir)
     conf = tomllib.loads((ROOT / 'config/config.toml').read_text())
     chain = conf.get('tts', {}).get('chain', [])
     if [item.get('engine') for item in chain] != ['vieneu_local', 'openai', 'piper']:
@@ -86,14 +115,14 @@ def vieneu_config(run_dir):
     wrapper.write_text('#!/bin/bash\nexec ' + shlex.quote(str(python)) + ' ' +
                        shlex.quote(str(ROOT / 'bench/soak_worker.py')) + ' "$@"\n')
     wrapper.chmod(0o700)
-    primary.update(worker_python=str(wrapper), worker_socket=str(run_dir / 'vieneu.sock'))
+    primary.update(worker_python=str(wrapper), worker_socket=socket_path)
     return conf
 
 
 class VoiceMetrics:
     def __init__(self):
         self.guard = {'calls': 0}
-        self.tts = {'engines': {}, 'errors': 0, 'nonzero_cost': 0, 'fallbacks': 0}
+        self.tts = {'engines': {}, 'errors': 0, 'nonzero_cost': 0, 'fallbacks': 0, 'text_sent_notices': 0}
 
     def record(self, event):
         if not isinstance(event, dict):
@@ -106,6 +135,8 @@ class VoiceMetrics:
                 self.tts['engines'][engine] = self.tts['engines'].get(engine, 0) + 1
         elif event.get('type') == 'voice.error' and event.get('stage') == 'tts':
             self.tts['errors'] += 1
+        elif event.get('type') == 'voice.notice' and event.get('code') == 'tts_text_sent':
+            self.tts['text_sent_notices'] += 1
         elif event.get('type') == 'voice.notice' and event.get('code') == 'provider_fallback':
             self.tts['fallbacks'] += 1
 
@@ -151,8 +182,16 @@ def create_soak_app(port=8770, tts_mode='fake', run_dir=None):
     from starlette.responses import JSONResponse
 
     async def metrics(_request):
-        health = meta['health']() if meta['health'] else {}
-        return JSONResponse({'worker': health.get('vieneu'), 'guard': monitor.guard, 'tts': monitor.tts})
+        health = await asyncio.to_thread(meta['health']) if meta['health'] else {}
+        worker = health.get('vieneu')
+        detail, error = None, None
+        if worker and worker.get('state') == 'ready':
+            try:
+                detail = await probe_worker(worker['socket'])
+            except (OSError, ValueError, asyncio.TimeoutError, asyncio.IncompleteReadError) as exc:
+                error = type(exc).__name__
+        return JSONResponse({'worker': worker, 'worker_detail': detail, 'worker_probe_error': error,
+                             'guard': monitor.guard, 'tts': monitor.tts})
 
     app.router.routes.insert(0, Route('/soak-metrics', metrics))
     return app
