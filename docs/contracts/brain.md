@@ -92,7 +92,7 @@ Contract đã đối chiếu frontend `be24519`, WebSocket mục 4.14. `[brain.p
 
 ### Trang đo, brain quyết định xin ảnh
 
-`welcome.observe` và `observe_config` gồm available, enabled, paused_reason (null|budget), change_bp_min, small_total_bp_min, tile_bp_min, grid, stable_ms_min, stable_delta_bp, stable_samples, candidate_min_gap_ms; giá trị lấy từ `[brain.observe]` qua ObservePolicy. Trang giữ baseline xám thu nhỏ riêng với diff hội thoại. Lập baseline đầu hoặc sau nguồn/resize/resume/reset không gửi model.
+`welcome.observe` và `observe_config` gồm available, enabled, paused_reason (null|budget|rate_limit), retry_at_ms (Unix ms server hoặc null), change_bp_min, small_total_bp_min, tile_bp_min, grid, stable_ms_min, stable_delta_bp, stable_samples, candidate_min_gap_ms; giá trị lấy từ `[brain.observe]` qua ObservePolicy. Trang giữ baseline xám thu nhỏ riêng với diff hội thoại. Lập baseline đầu hoặc sau nguồn/resize/resume/reset không gửi model.
 
 - `observe_candidate`: source_epoch, baseline_id, revision (số nguyên); change_bp so baseline, tile_max_bp trong lưới, stable_ms, visual_idle_ms (null nếu không đo được), visible, frame_seq, t_ms. Đổi đủ và đủ mẫu ổn định mới gửi, mỗi bộ ba tối đa một lần. Brain không dùng thao tác phím/chuột trên trang LA để suy người dùng kẹt ở cửa sổ chia sẻ.
 - `observe_invalidate`: bộ ba **mới**, reason changed|hidden|source; gửi ngay khi ảnh đổi tiếp/ẩn/đổi nguồn, không đợi ổn định. Brain hủy task cũ và bỏ kết quả tới muộn. Candidate mới thay việc cũ, không xếp hàng; quá 120 giây thì bỏ (đúng 120 còn hợp lệ).

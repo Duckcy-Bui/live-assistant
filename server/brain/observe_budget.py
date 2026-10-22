@@ -73,7 +73,18 @@ class ObserveAccounting:
         speech=[g for g in all_groups if g['speech'] and self._age(
             g['speech_wall'] if g['speech_wall'] is not None else g['wall'],
             g['speech_mono'] if g['speech_mono'] is not None else g['mono'])<policy.window_s]
-        return {'views':len(groups),'speeches':len(speech),'frames':len(frames),'held_vnd':float(held),
+        def frees_slot(remaining, limit):
+            # Khi config hạ trần, có thể phải đợi nhiều hơn một lượt hết hạn.
+            return sorted(remaining)[len(remaining)-limit] if len(remaining)>=limit else 0
+        view_left=[max(policy.window_s-self._age(g['wall'],g['mono']),
+            policy.window_s-self._age(g['llm_wall'],g['llm_mono']) if g['llm_wall'] is not None else 0) for g in groups]
+        speech_left=[policy.window_s-self._age(
+            g['speech_wall'] if g['speech_wall'] is not None else g['wall'],
+            g['speech_mono'] if g['speech_mono'] is not None else g['mono']) for g in speech]
+        frame_left=[policy.window_s-self._age(*r) for r in frames]
+        rate_wait=max(frees_slot(view_left,policy.max_views),frees_slot(speech_left,policy.max_speeches),
+                      frees_slot(frame_left,policy.max_frames))
+        return {'rate_limit_wait_s':rate_wait,'views':len(groups),'speeches':len(speech),'frames':len(frames),'held_vnd':float(held),
                 'observe_vnd':float(self._rolling_amount(conn,policy.window_s,source='observe')),
                 'hour_vnd':float(self._rolling_amount(conn,policy.window_s)),
                 'view_wait_s':max([0]+[policy.view_cooldown_s-self._age(g['wall'],g['mono']) for g in groups]),

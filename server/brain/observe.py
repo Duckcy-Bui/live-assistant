@@ -38,6 +38,7 @@ class Observer:
         self.clock=self.ledger.clock
         self.enabled=False
         self.paused_reason=None
+        self.retry_at_ms=None
         self.visible=False
         self.pending=None
         self.latest_key=None
@@ -51,7 +52,7 @@ class Observer:
 
     def config(self):
         p=self.policy
-        return {'enabled':self.enabled,'available':self.brain.policy.observe,'paused_reason':self.paused_reason,
+        return {'enabled':self.enabled,'available':self.brain.policy.observe,'paused_reason':self.paused_reason,'retry_at_ms':self.retry_at_ms,
                 'change_bp_min':p.change_bp,'small_total_bp_min':p.small_change_bp,
                 'tile_bp_min':p.tile_change_bp,'grid':p.grid,'stable_ms_min':p.stable_ms,
                 'stable_delta_bp':p.stable_delta_bp,'stable_samples':p.stable_samples,
@@ -137,7 +138,9 @@ class Observer:
         self.user_busy=False
         self.user_last=self.clock.mono()
         if disable: self.enabled=False
-        if disable: self.paused_reason=None
+        if disable:
+            self.paused_reason=None
+            self.retry_at_ms=None
         if disable and was_enabled:
             await self.brain.ctx.send({'type':'observe_config',**self.config()})
 
@@ -226,11 +229,15 @@ class Observer:
                 exhausted=(snap['observe_vnd']+snap['held_vnd']+upper>p.observe_vnd or
                            snap['hour_vnd']+snap['held_vnd']+upper>p.hour_vnd or
                            daily['total_vnd']+snap['held_vnd']+upper>daily['cap_vnd'])
-                self.paused_reason='budget' if exhausted else None
+                limited=snap['rate_limit_wait_s']>0
+                self.paused_reason='budget' if exhausted else 'rate_limit' if limited else None
+                wait=max(snap['rate_limit_wait_s'],snap['view_wait_s'],snap['speech_wait_s'])
+                self.retry_at_ms=(self.clock.wall()+wait)*1000 if self.paused_reason=='rate_limit' else None
                 await b.ctx.set_observe(**self.config())
                 return
             if self.paused_reason is not None:
                 self.paused_reason=None
+                self.retry_at_ms=None
                 await b.ctx.set_observe(**self.config())
             frame=await self._frame(c,group_id)
             if frame is None: return
