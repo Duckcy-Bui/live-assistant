@@ -128,3 +128,42 @@ def test_gpu_rejects_garbage_and_noise(real_stt):
     assert real_stt.transcribe_sync(load16k('tts-1__nova__s5.mp3'), PROMPT).rejected is not None
     noise = np.random.default_rng(0).normal(0, 0.03, 32000).astype(np.float32)
     assert real_stt.transcribe_sync(noise, PROMPT).rejected is not None
+
+
+# ---------- nạp model không ra mạng (lỗi bản thật: GET huggingface.co lúc khởi động) ----------
+
+def test_models_path_relative_to_repo_root():
+    from server.voice.config import MAIN_ROOT
+    assert SttConfig().models_path() == MAIN_ROOT / 'models'
+    assert SttConfig(models_dir='/tmp/x').models_path().as_posix() == '/tmp/x'
+    assert SttConfig().local_files_only is True
+
+
+def test_missing_model_gives_clear_error_without_network(tmp_path, monkeypatch):
+    import socket
+
+    def no_net(*a, **k):
+        raise AssertionError('không được kết nối mạng khi nạp model')
+    monkeypatch.setattr(socket.socket, 'connect', no_net)
+    from server.voice import stt as S
+    cfg = SttConfig(models_dir=str(tmp_path / 'trong'), device='cpu', compute_type='int8')
+    with pytest.raises(RuntimeError, match='server.voice.stt --download'):
+        S.get_model(cfg)
+
+
+@pytest.mark.gpu
+def test_load_real_model_offline():
+    """Tiến trình mới, chặn mọi kết nối socket: model trong models/ vẫn nạp được."""
+    import subprocess
+    import sys
+    if not has_gpu():
+        pytest.skip('không có GPU')
+    code = ("import socket\n"
+            "def no(*a, **k): raise SystemExit('KẾT NỐI MẠNG: ' + repr(a))\n"
+            "socket.socket.connect = no\n"
+            "from server.voice.stt import get_model\n"
+            "from server.voice.config import SttConfig\n"
+            "get_model(SttConfig())\nprint('OK')\n")
+    from conftest import ROOT
+    r = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0 and 'OK' in r.stdout, r.stderr[-500:]

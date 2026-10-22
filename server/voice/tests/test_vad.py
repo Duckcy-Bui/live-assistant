@@ -121,3 +121,9 @@ def test_reset_drops_partial_utterance(stream):
     assert [e.kind for e in evs] == ['speech_start']
     v.reset()
     assert v.in_speech is False and v.samples == 0 and v.utt == []
+
+
+def test_no_max_utterance_when_zero(stream):
+    x, truth = stream
+    evs = run(x, VadConfig(max_utterance_s=0, end_silence_ms=5000))
+    assert not any(e.forced for e in evs if e.kind == 'speech_end')

@@ -7,7 +7,7 @@ speculative_stt = true           # L-17
 end_of_turn_silence_ms = 5000    # L-17: im lặng chừng này mới chốt lượt
 commit_words = ["xong", "hết"]   # nói đứng riêng ở cuối câu để gửi ngay
 max_partials_per_turn = 4        # L-22
-max_turn_s = 120
+max_turn_s = 0                   # L-25: 0 = không giới hạn thời gian nói trước khi chốt lượt
 log_text = false                 # không ghi chữ người dùng vào trace
 # vad_trace_path = "data/traces/vad.jsonl"   # chỉ bật khi đo GĐ3 (chỉ có số, không audio, không chữ)
 
@@ -24,7 +24,8 @@ model = "large-v3-turbo"
 compute_type = "float16"         # "int8_float16" nếu cần nhường VRAM (1,1 GB thay vì 2,1 GB)
 beam_size = 5
 language = "vi"
-# models_dir = "/home/duckcy/work/live-assistant/models"
+models_dir = "models"            # tương đối theo gốc repo; model đã có sẵn ở đó
+local_files_only = true          # không gọi huggingface.co lúc khởi động (mất mạng vẫn chạy)
 
 [tts]
 base_url = "https://api.shopaikey.com"

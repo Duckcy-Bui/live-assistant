@@ -294,7 +294,7 @@ half_duplex = true            # GĐ2 dùng loa: bật (spike mục 4); tai nghe:
 log_text = false
 speculative_stt = true        # L-17 đã duyệt: partial ở khoảng ngừng ≥700 ms (mục 10)
 end_of_turn_silence_ms = 5000 # L-17
-max_turn_s = 120
+max_turn_s = 0                # L-25: không giới hạn
 commit_words = ["xong", "hết"]
 max_partials_per_turn = 4     # L-22
 
@@ -361,7 +361,7 @@ Test (pytest, không gọi API thật):
 - Có ba cách chốt sớm, ghi ở `user.utterance.commit_by`:
   - `key`: trang gửi `{"type": "turn_commit", "by": "key"}` khi người dùng bấm Enter hoặc Space. Tầng /ws chuyển cho `voice.on_client()`.
   - `voice_word`: "xong" / "hết" (có thể kèm "rồi") **đứng riêng ở cuối**, tức là ở đầu câu hoặc ngay sau dấu câu, ví dụ "… README. Xong." Từ này bị bỏ khỏi `text`. Còn "Hãy đọc hết." hay "Làm xong chưa?" thì **không** tính.
-  - `max_len`: lượt dài quá `max_turn_s` (120 s).
+  - `max_len`: lượt dài quá `max_turn_s`. Mặc định là 0, tức không giới hạn (L-25); chỉ xảy ra nếu đặt giá trị > 0.
 - Lượt chốt do hết 5 s thì `commit_by` là `silence`.
 - `turn_final_ms` là lúc chốt, cũng là mốc tính độ trễ theo L-21. `speech_end_ms` là khung có giọng cuối cùng; khung này lấy theo VAD, không còn là lúc chốt trừ ngưỡng im lặng.
 

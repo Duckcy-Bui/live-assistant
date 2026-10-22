@@ -33,7 +33,7 @@ class SttConfig:
     beam_size: int = 5
     language: str = 'vi'
     device: str = 'cuda'
-    models_dir: str = str(MAIN_ROOT / 'models')
+    models_dir: str = 'models'      # tương đối thì tính theo gốc repo (cây chính); xem models_path()
     # Luật chặn ảo giác (docs/contracts/voice.md mục 3.3)
     min_audio_ms: int = 300
     no_speech_prob_max: float = 0.6
@@ -41,6 +41,11 @@ class SttConfig:
     compression_ratio_max: float = 2.4
     # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
     temperatures: tuple[float, ...] = (0.0,)
+    local_files_only: bool = True   # không gọi huggingface.co lúc khởi động; tải riêng bằng: python -m server.voice.stt --download
+
+    def models_path(self) -> Path:
+        p = Path(self.models_dir).expanduser()
+        return p if p.is_absolute() else MAIN_ROOT / p
 
 
 @dataclass
@@ -72,10 +77,11 @@ class VoiceConfig:
     # GĐ3 (docs/spike/full-duplex-plan.md): full-duplex = half_duplex False. Cờ đo: ghi xác suất VAD từng khối
     # (chỉ số, không audio, không chữ) ra JSONL cục bộ để quét ngưỡng offline. Mặc định tắt.
     vad_trace_path: str | None = None
+    echo_tail_ms: int = 300    # sau khi trang báo phát xong: còn tiếng vọng/âm dư; vẫn coi như "đang nói" chừng này
     log_text: bool = False
     speculative_stt: bool = True   # L-17: phát user.utterance_partial ở mỗi khoảng ngừng (đã duyệt)
     end_of_turn_silence_ms: int = 5000   # L-17: chỉ chốt lượt khi im lặng chừng này
-    max_turn_s: float = 120.0            # một lượt dài nhất (có thể gồm nhiều đoạn ngừng)
+    max_turn_s: float = 0.0              # L-25: 0 = không giới hạn thời gian nói trước khi chốt lượt
     commit_words: tuple[str, ...] = ('xong', 'hết')   # L-17: nói ở cuối câu để gửi ngay
     max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
     vad: VadConfig = field(default_factory=VadConfig)
@@ -95,8 +101,9 @@ class VoiceConfig:
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
                   speculative_stt=d.get('speculative_stt', True),
                   vad_trace_path=d.get('vad_trace_path'),
+                  echo_tail_ms=d.get('echo_tail_ms', 300),
                   end_of_turn_silence_ms=d.get('end_of_turn_silence_ms', 5000),
-                  max_turn_s=d.get('max_turn_s', 120.0),
+                  max_turn_s=d.get('max_turn_s', 0.0),
                   commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),
                   max_partials_per_turn=d.get('max_partials_per_turn', 4),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))

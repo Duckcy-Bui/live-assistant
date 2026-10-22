@@ -101,3 +101,37 @@ def test_fixture_engine_plays_sample_files_free():
         return pcm, meta
     pcm, meta = asyncio.run(go())
     assert len(pcm) / 2 / 24000 > 2 and meta['model'] == 'W01.mp3' and e.cost_vnd('x', 1) == 0
+
+
+def test_echo_tail_after_playback_half_and_full_duplex():
+    """Ngay sau khi trợ lý nói xong vẫn còn đuôi vọng: half-duplex bỏ qua VAD, full-duplex dùng ngưỡng khi-đang-nói."""
+    from server.voice.tts import FakeTts
+
+    async def go(half):
+        r = Rig(half_duplex=half, echo_tail_ms=400)
+        s = r.make(engine=FakeTts(ms_per_char=5))
+        st = s.speak(1)
+        st.feed('Xong.')
+        st.end()
+        await asyncio.sleep(0.02)
+        await s.on_client({'type': 'tts_state', 'turn': 1, 'seg': 0, 'state': 'end', 'played_ms': 10})
+        await st.done()
+        await asyncio.sleep(0.01)
+        await r.silence(0.1)
+        in_tail = (s.vad_stale, s.vad.speaking)
+        await asyncio.sleep(0.45)
+        await r.silence(0.1)
+        after = (s.vad_stale, s.vad.speaking)
+        return in_tail, after
+    half_tail, half_after = asyncio.run(go(True))
+    assert half_tail[0] is True and half_after[0] is False      # half: bỏ VAD trong đuôi, dùng lại sau đó
+    full_tail, full_after = asyncio.run(go(False))
+    assert full_tail == (False, True)                            # full: vẫn nghe, nhưng với ngưỡng khi-đang-nói
+    assert full_after == (False, False)                          # hết đuôi: về ngưỡng thường
+
+
+def test_set_half_duplex_at_runtime():
+    r = Rig(half_duplex=True)
+    s = r.make()
+    s.set_half_duplex(False)
+    assert s.half_duplex is False

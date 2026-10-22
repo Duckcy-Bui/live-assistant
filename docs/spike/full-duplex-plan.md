@@ -14,6 +14,8 @@ Người viết: la-voice. Ngày 22/10/2026. Trạng thái: **kế hoạch, chư
 | `half_duplex` | `true`: không nghe khi đang nói. `false`: full-duplex | `true` |
 | `vad.threshold_while_speaking` | Ngưỡng xác suất để báo bắt đầu nói **khi trợ lý đang nói** (`null` = dùng `threshold` 0,5) | `null` |
 | `vad.min_speech_ms_while_speaking` | Thời lượng tiếng tối thiểu khi trợ lý đang nói | 300 |
+| `echo_tail_ms` | Sau khi trang báo phát xong (`tts_state end/stopped`), coi như loa còn kêu thêm chừng này. Half-duplex thì bỏ qua VAD trong khoảng này; full-duplex thì dùng ngưỡng khi-đang-nói. Có thể quét giá trị này trong M1 | 300 |
+| `set_half_duplex(on)` (runtime) | Đổi chế độ khi đang chạy, ví dụ trang báo đã chuyển sang tai nghe. Bridge có hàm cùng tên | — |
 | `vad_trace_path` | **Cờ đo:** ghi xác suất VAD của mỗi khối 32 ms ra JSONL cục bộ, kèm mốc `tts` và `speech_start`. **Chỉ có số**, không audio, không chữ | `null` |
 
 Công cụ, đều không tốn tiền:
