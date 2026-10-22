@@ -130,3 +130,48 @@ def test_la_ctl_that(ctl):
 def test_endpoint_tat_khi_khong_cau_hinh_token(server):
     port, _ = server
     assert post(port, {"target": "listen", "action": "toggle"}, {TOKEN_HEADER: "x" * 40}).status_code == 503
+
+
+# ---------- T5.8: lỗi la-qa tìm (symlink token, target không phải chuỗi) ----------
+
+def test_tu_choi_symlink_token_va_thu_muc(tmp_path):
+    that = tmp_path / "that"
+    that.mkdir(mode=0o700)
+    f = that / "control-token"
+    ensure_token(f)
+    # file token là symlink tới file 600 hợp lệ → từ chối
+    d = tmp_path / "la"
+    d.mkdir(mode=0o700)
+    (d / "control-token").symlink_to(f)
+    with pytest.raises(TokenError, match="symlink"):
+        ensure_token(d / "control-token")
+    # thư mục chứa là symlink → từ chối
+    (tmp_path / "la-link").symlink_to(that)
+    with pytest.raises(TokenError, match="symlink"):
+        ensure_token(tmp_path / "la-link" / "control-token")
+    # thư mục quyền lỏng → từ chối
+    os.chmod(that, 0o755)
+    with pytest.raises(TokenError, match="700"):
+        ensure_token(f)
+
+
+def test_la_ctl_tu_choi_symlink(tmp_path):
+    that = tmp_path / "that"
+    that.mkdir(mode=0o700)
+    f = that / "control-token"
+    ensure_token(f)
+    d = tmp_path / "la"
+    d.mkdir(mode=0o700)
+    (d / "control-token").symlink_to(f)
+    r = subprocess.run([sys.executable, str(REPO / "bin/la-ctl"), "--port", "9", "--token-file",
+                        str(d / "control-token"), "listen", "toggle"], capture_output=True, text=True, timeout=10)
+    assert r.returncode != 0 and "symlink" in r.stderr
+    assert f.read_text().strip() not in r.stdout + r.stderr
+
+
+@pytest.mark.parametrize("body", [{"target": []}, {"target": {}}, {"target": ["listen"], "action": "toggle"},
+                                  {"target": "listen", "action": ["toggle"]}, {"target": "listen", "action": {}},
+                                  {"target": 1, "action": "toggle"}, [], "listen"])
+def test_target_action_khong_phai_chuoi_tra_400(ctl, body):
+    port, _, token, _ = ctl
+    assert post(port, body, {TOKEN_HEADER: token}).status_code == 400
