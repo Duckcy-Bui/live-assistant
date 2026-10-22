@@ -85,12 +85,16 @@ class RealBackend:
         self.tts = Vieneu(mode='v3turbo', device=device)
         self.in_rate = self.tts.sample_rate
         self.voices = [v[1] if isinstance(v, (tuple, list)) else v for v in self.tts.list_preset_voices()]   # (nhãn, id) -> id
+        if default_voice not in self.voices:     # giọng lạ: không chết lặp vô hạn, lùi về giọng chính L-37
+            fb = 'Ngọc Huyền' if 'Ngọc Huyền' in self.voices else self.voices[0]
+            print(f'giọng {default_voice!r} không có trong gói, dùng {fb!r}', file=sys.stderr, flush=True)
+            default_voice = fb
         self.default_voice = default_voice
         self._voice_cache = {}
         self.name = 'vieneu-v3-turbo'
 
     def _voice(self, name):
-        name = name or self.default_voice
+        name = name if name in self.voices else self.default_voice
         if name not in self._voice_cache:
             self._voice_cache[name] = self.tts.get_preset_voice(name)
         return self._voice_cache[name]

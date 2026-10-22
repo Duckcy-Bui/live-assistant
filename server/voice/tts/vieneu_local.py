@@ -189,6 +189,11 @@ def cleanup_stale(sock: str) -> list[int]:
                 pass
     if not os.path.exists(pidfile_for(sock)):
         remove_socket_safely(sock)                    # socket mồ côi không có PID file
+    for old in glob.glob(os.path.join(_socket_dir(), f'{SOCKET_PREFIX}*.sock')):
+        tag = os.path.basename(old)[len(SOCKET_PREFIX):-len('.sock')]
+        if tag.isdigit() and int(tag) != os.getpid() and not _alive(int(tag)) \
+                and not os.path.exists(pidfile_for(old)):
+            remove_socket_safely(old)                 # socket mặc định của máy chủ đã chết (bản trước T4.43)
     return killed
 
 
@@ -307,7 +312,9 @@ class VieneuSupervisor:
                 log.warning('vieneu worker không khởi động được: %s', self.last_error)
                 return   # thiếu venv/python: không thử lại vòng vô tận
             ready = False
+            tail: list[str] = []
             for line in self.proc.stdout:            # đọc tới dòng ready, rồi xả log của worker
+                tail = (tail + [line.rstrip()[:300]])[-10:]
                 if not ready and line.startswith('{') and '"ready": true' in line:
                     ready = True
                     self.ready_ms = int((time.monotonic() - t0) * 1000)
@@ -324,7 +331,8 @@ class VieneuSupervisor:
             self.restarts += 1
             self.last_error = f'worker thoát mã {code}'
             delay = RESTART_BACKOFF_S[min(attempt, len(RESTART_BACKOFF_S) - 1)]
-            log.warning('vieneu worker chết (mã %s); khởi động lại sau %.0f s', code, delay)
+            log.warning('vieneu worker chết (mã %s); khởi động lại sau %.0f s. Log cuối:\n%s', code, delay,
+                        '\n'.join(tail))
             self.state = 'restarting'
             _notify('tts_local_recovering', {'restarts': self.restarts, 'exit_code': code})
             attempt += 1

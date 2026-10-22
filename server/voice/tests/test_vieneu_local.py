@@ -734,3 +734,18 @@ def test_supervisor_stop_escalates_to_sigkill(worker, monkeypatch):
     t = time.monotonic()
     sup.stop()
     assert not vl._alive(pid) and 0.4 <= time.monotonic() - t <= 3.0
+
+
+def test_cleanup_removes_dead_servers_default_sockets_only(sockdir, monkeypatch):
+    import socket as so
+    monkeypatch.setenv('XDG_RUNTIME_DIR', sockdir)
+    dead = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{_dead_pid()}.sock')
+    live = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{os.getppid()}.sock')
+    plain = os.path.join(sockdir, f'{vl.SOCKET_PREFIX}{_dead_pid()}x.sock')
+    for path in (dead, live):
+        s = so.socket(so.AF_UNIX)
+        s.bind(path)
+        s.close()
+    open(plain, 'w').close()
+    vl.cleanup_stale(os.path.join(sockdir, 'moi.sock'))
+    assert not os.path.exists(dead) and os.path.exists(live) and os.path.exists(plain)
