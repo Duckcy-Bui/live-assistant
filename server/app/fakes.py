@@ -216,6 +216,8 @@ class FakeVoice:
         t_ms = now_ms() if t_ms is None else t_ms   # đồng hồ máy chủ (tầng /ws đã quy đổi)
         dur = len(pcm16) // 32  # ms ở 16 kHz s16
         loud = _rms_dbfs(pcm16) > cfg.loud_dbfs
+        if getattr(self, "half_duplex", False) and self.state == "speaking":
+            return   # half-duplex: không nghe khi đang nói (không nói chen được)
         if not self._talking:
             self._loud_ms = self._loud_ms + dur if loud else 0
             need = cfg.min_speech_ms_while_speaking if self.state in ("speaking", "thinking") else cfg.min_speech_ms
@@ -244,6 +246,9 @@ class FakeVoice:
                                    "revision": 1, "text": self._text()})
         if self._quiet_ms >= cfg.end_silence_ms:
             await self._speech_end(t_ms + dur)
+
+    def set_half_duplex(self, on: bool) -> None:
+        self.half_duplex = on
 
     def set_listening(self, on: bool) -> None:
         self.listening = on

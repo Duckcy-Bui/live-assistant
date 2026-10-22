@@ -12,6 +12,19 @@ bin/live-assistant --fake     # thử không tốn tiền, không cần GPU
 - Đã có máy chủ sẵn sàng ở cổng đó thì script chỉ mở trình duyệt. Cổng bị chương trình khác chiếm thì script dừng.
 - `/ready` trả 200 khi voice đã nạp và làm nóng (kể cả `degraded`). Mỗi phản hồi HTTP có CSP `default-src 'none'; script-src 'self'; connect-src 'self' ws://127.0.0.1:{port}…`: trang không tải gì từ bên ngoài.
 
+## Bài đo M1–M4 của la-voice (T5.2, `docs/spike/full-duplex-plan.md`), 0đ
+```bash
+# Điều kiện A (loa + AEC Firefox) hoặc C (tai nghe): full-duplex, TTS đọc file mẫu g2, brain giả, ghi trace VAD (chỉ có số)
+bin/live-assistant --config config/config.toml --brain fake --tts fixture \
+  --voice-set half_duplex=false --voice-set 'vad_trace_path="data/traces/duplex-A.jsonl"'
+# Điều kiện B (đối chứng, tắt AEC/NS/AGC): như trên, đổi tên trace, rồi mở trang với ?aec=0
+#   http://127.0.0.1:8770/?aec=0
+```
+- Trợ lý đọc liên tục bằng cách gõ câu hỏi (FakeBrain trả 3 câu, `fixture` phát lần lượt các file `tests/fixtures/tts/g2`).
+- M3 cần `log_text`: thêm `--voice-set log_text=true`. Câu đọc là câu mẫu.
+- Không đổi mặc định: `config/config.toml` vẫn là `half_duplex = true` khi dùng loa (L-09). Ô "Tôi đang dùng tai nghe" trên trang chuyển full-duplex cho phiên đó.
+- Test offline cho đường này: `server/app/tests/test_duplex_m.py` (bridge thật + `fixture` + FakeBrain + `vad_trace_path`; nói chen bằng giọng mẫu, `tts_stop` khoảng 500 ms sau khi bắt đầu nói, đã gồm `min_speech_ms_while_speaking`).
+
 ## Chạy (L-24)
 ```bash
 cd ~/work/live-assistant          # hoặc worktree la-frontend
@@ -29,9 +42,9 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
 
 ## Test
 ```bash
-.venv/bin/python -m pytest server/app/tests -q     # 48 test, ~20 s: server uvicorn thật + client websockets
+.venv/bin/python -m pytest server/app/tests -q     # 53 test, ~35 s: server uvicorn thật + client websockets
 node --test web/tests/*.test.mjs                   # 19 unit test JS (codec khớp Python, đồng hồ, backoff, khung, resampler)
-node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 36 kiểm tra (gồm câu chữ ui-copy), ~45 s
+node web/tests/smoke-ws-firefox.mjs                # Firefox 153 headless ↔ /ws ↔ voice/brain giả, 41 kiểm tra (gồm câu chữ ui-copy, tai nghe, dừng loa), ~50 s
 node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws), 10 kiểm tra
 ```
 `server/app/tests/test_voice_that.py` chạy **voice thật qua `server/voice/bridge.py`**: VAD Silero thật trên fixture giọng TTS, STT theo kịch bản, TTS giả, không cần GPU. Test tự bỏ qua nếu thiếu `faster-whisper` hoặc `ffmpeg`. Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.

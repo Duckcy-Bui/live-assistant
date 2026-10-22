@@ -32,6 +32,23 @@ def load_config(path: str | None) -> dict:
     return tomllib.loads(p.read_text())
 
 
+def apply_voice_set(conf: dict, items: list[str]) -> None:
+    """--voice-set khoá=giá_trị (giá trị theo cú pháp TOML; khoá có dấu chấm, vd vad.threshold_while_speaking=0.7)."""
+    for item in items:
+        key, sep, raw = item.partition("=")
+        if not sep or not key.strip():
+            sys.exit(f"Lỗi cấu hình: --voice-set cần dạng khoá=giá_trị, nhận {item!r}")
+        try:
+            value = tomllib.loads(f"v = {raw}")["v"]
+        except tomllib.TOMLDecodeError:
+            value = raw   # chuỗi không có ngoặc kép
+        node = conf.setdefault("voice", {})
+        *path, last = key.strip().split(".")
+        for part in path:
+            node = node.setdefault(part, {})
+        node[last] = value
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Live Assistant: máy chủ /ws và trang web, chỉ ở 127.0.0.1")
     ap.add_argument("--config", default=None, help="config/config.toml (L-24)")
@@ -41,10 +58,13 @@ def main() -> None:
     ap.add_argument("--tts", default=None, help="ghi đè engine TTS của voice thật (fake|openai|gemini|piper)")
     ap.add_argument("--port", type=int, default=None, help="ghi đè [app].port")
     ap.add_argument("--speed", type=float, default=1.0, help="tốc độ của voice/brain giả (chỉ để thử)")
+    ap.add_argument("--voice-set", action="append", default=[], metavar="KHOÁ=GIÁ_TRỊ",
+                    help="ghi đè [voice] khi đo, vd half_duplex=false, vad_trace_path=\"data/traces/duplex-A.jsonl\"")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
     conf = load_config(args.config)
+    apply_voice_set(conf, args.voice_set)
     app_cfg = conf.get("app", {})
     host = app_cfg.get("host", HOST)
     if host != HOST:

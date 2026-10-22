@@ -673,3 +673,48 @@ def test_l26_brain_xin_khung_luc_soan_va_unchanged_lam_moi_xac_nhan(server):
             await p.until_type("pong")
             assert p.types().count("frame_request") == n_truoc
     run(t())
+
+
+# ---------- T5.2: tai nghe / loa ----------
+
+def test_tai_nghe_bat_noi_chen_loa_thi_khong():
+    async def t(port, app):
+        async with page(port) as p:
+            w = await p.hello()   # không báo tai nghe → loa
+            assert w["features"]["barge_in"] is False and w["audio_device"] == {"headphones": False, "half_duplex": True}
+            s = next(iter(app.state.hub.sessions.values()))
+            assert s.voice.half_duplex is True
+            # loa: đang nói thì không nghe, nên không nói chen được
+            await p.send({"type": "text_in", "text": "kể dài"})
+            turn = (await p.until_type("user_text", final=True))["turn"]
+            await p.until(is_tts)
+            await p.audio(600, True)
+            await p.send({"type": "ping", "t_ms": 1})
+            await p.until_type("pong")
+            assert not any(isinstance(m, dict) and m.get("type") == "tts_stop" for m in p.got)
+            await p.until_type("assistant_done", turn=turn, timeout=10)
+            # tai nghe: full-duplex
+            await p.send({"type": "audio_device", "headphones": True, "by": "page"})
+            d = await p.until_type("audio_device")
+            assert d == {"type": "audio_device", "headphones": True, "half_duplex": False, "barge_in": True}
+            assert s.voice.half_duplex is False
+            await p.send({"type": "text_in", "text": "kể nữa"})
+            turn = (await p.until_type("user_text", final=True, turn=turn + 1))["turn"]
+            await p.until(lambda m: is_tts(m) and m.turn == turn)
+            await p.audio(400, True)
+            assert (await p.until_type("tts_stop", turn=turn))["reason"] == "barge_in"
+            # sai kiểu thì bỏ qua, giữ nguyên
+            await p.send({"type": "audio_device", "headphones": "có"})
+            assert (await p.until_type("audio_device"))["headphones"] is True
+    with run_server(speed=5.0, features={"barge_in": False}) as (port, app):
+        run(t(port, app))
+
+
+def test_cau_hinh_full_duplex_thi_loa_van_noi_chen(server):
+    port, _ = server
+
+    async def t():
+        async with page(port) as p:
+            w = await p.hello(audio_device={"headphones": False})
+            assert w["features"]["barge_in"] is True and w["audio_device"]["half_duplex"] is False
+    run(t())
