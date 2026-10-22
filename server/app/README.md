@@ -24,7 +24,42 @@ bin/la-ctl --notify listen toggle   # như trên, kèm thông báo GNOME (dùng 
 - **Chặn trình duyệt:** request có `Origin` hoặc `Sec-Fetch-Site` bị từ chối (403), kể cả khi token đúng; `Host` phải đúng `127.0.0.1:<port>`. Nhờ vậy trang web lạ đang mở trong Firefox không gửi lệnh vào máy chủ được.
 - Phiên đã dừng (L-10) thì phím tắt không bật lại nghe được: bấm "Bắt đầu" trên trang.
 
-**Gán phím** (chủ dự án tự chạy; agent không tự gán). Ví dụ: Super+Alt+L nghe, Super+Alt+V nhìn, Super+Alt+R chọn lại cửa sổ. Trước khi gán, kiểm phím chưa bị dùng:
+### Cho chủ dự án: gán 3 phím tắt (để la-po đưa vào user-guide)
+Cần làm một lần, sau khi đã chạy `bin/live-assistant` ít nhất một lần (lần chạy đó tạo token cho phím tắt).
+
+**Cách 1: bằng Cài đặt GNOME** (GNOME 46). Làm 3 lần, mỗi lần một dòng trong bảng:
+1. Mở **Cài đặt** → **Bàn phím** → **Xem và tuỳ chỉnh phím tắt** → **Phím tắt tự tạo** → bấm **+**.
+2. Điền **Tên** và **Lệnh** theo bảng, bấm **Đặt phím tắt…**, nhấn tổ hợp phím, rồi bấm **Thêm**.
+
+| Tên | Lệnh | Phím gợi ý |
+|---|---|---|
+| Live Assistant: nghe | `/home/duckcy/work/live-assistant/bin/la-ctl --notify listen toggle` | Super+Alt+L |
+| Live Assistant: nhìn | `/home/duckcy/work/live-assistant/bin/la-ctl --notify vision toggle` | Super+Alt+V |
+| Live Assistant: chọn lại cửa sổ | `/home/duckcy/work/live-assistant/bin/la-ctl --notify rechoose` | Super+Alt+R |
+
+Nếu GNOME báo phím đã được dùng, chọn tổ hợp khác. Đừng ghi đè phím có sẵn.
+
+**Kiểm thử:** mở Live Assistant, bấm **Bắt đầu**, rồi nhấn Super+Alt+L.
+- Góc màn hình hiện thông báo "Nghe: đã tạm dừng", và trên trang dòng **Nghe** đổi thành "Đã tạm dừng nghe".
+- Nhấn lại thì về "Đang nghe".
+
+**Mỗi phím làm gì:**
+- **Nghe:** tạm dừng hoặc tiếp tục nghe.
+- **Nhìn:** tạm dừng hoặc tiếp tục nhìn (cần đang chia sẻ cửa sổ).
+- **Chọn lại cửa sổ:** trang nhắc bạn bấm nút "Chọn lại cửa sổ". Firefox bắt buộc bạn tự bấm để chọn cửa sổ, nên phím tắt không mở hộp thoại thay được.
+- Phím tắt **không** bật lại được phiên đã dừng. Muốn tiếp tục thì bấm **Bắt đầu** trên trang.
+
+**Khi phím không chạy:** thông báo GNOME cho biết lý do.
+| Thông báo | Cách xử lý |
+|---|---|
+| "Live Assistant chưa chạy ở 127.0.0.1:8770." | Chạy `bin/live-assistant` |
+| "Chưa có token…" | Chạy Live Assistant ít nhất một lần |
+| "Chưa có trang Live Assistant nào đang mở." | Mở trang trong Firefox |
+| "Phiên đã dừng…" | Bấm **Bắt đầu** trên trang |
+
+**Cách 2: bằng lệnh** (cho người quen terminal), xem đoạn dưới.
+
+**Gán phím bằng lệnh** (chủ dự án tự chạy; agent không tự gán). Ví dụ: Super+Alt+L nghe, Super+Alt+V nhìn, Super+Alt+R chọn lại cửa sổ. Trước khi gán, kiểm phím chưa bị dùng:
 ```bash
 gsettings list-recursively | grep -iE "<Super><Alt>(l|v|r)'" || echo "chưa dùng"
 ```
