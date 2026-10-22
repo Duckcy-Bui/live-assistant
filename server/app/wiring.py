@@ -14,7 +14,10 @@ from .session import BrainFactory, VoiceFactory
 
 
 class WiringError(RuntimeError):
-    pass
+    """retryable=True: lỗi tạm (vd chưa có mạng để lấy bảng giá); systemd được phép khởi động lại."""
+    def __init__(self, message: str, *, retryable: bool = False):
+        super().__init__(message)
+        self.retryable = retryable
 
 
 def voice_factory(kind: str, *, speed: float = 1.0, end_of_turn_ms: int = 5000,
@@ -59,7 +62,7 @@ def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3, conf: 
             return asyncio.run(RuntimeFactory.load(config_path))
         return make_brain_factory(conf)
     except ConfigError as e:
-        raise WiringError(f"brain: {e}") from e
+        raise WiringError(f"brain: {e}", retryable="bảng giá" in str(e)) from e
 
 
 def voice_meta(kind: str, *, conf: dict | None = None, tts_engine: str | None = None) -> dict:

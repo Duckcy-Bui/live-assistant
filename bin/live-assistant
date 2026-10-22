@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Chạy Live Assistant: khởi động máy chủ (chỉ 127.0.0.1), chờ /ready, kiểm CSP, rồi mở Firefox.
-# Máy chủ chạy tới khi bấm Ctrl+C trong cửa sổ terminal này. Không cài service (GĐ4 mới làm live-assistant.service).
+# Máy chủ chạy tới khi bấm Ctrl+C trong cửa sổ terminal này.
 #
 #   bin/live-assistant                 # module thật, config/config.toml
 #   bin/live-assistant --fake          # voice + brain giả: không gọi API, không cần GPU
 #   bin/live-assistant --no-browser    # không tự mở Firefox
 #   bin/live-assistant --config PATH --wait 300
 #   bin/live-assistant --brain fake --tts fixture --voice-set half_duplex=false   # bài đo M1–M4 (GĐ3), 0đ
+#   bin/live-assistant --service       # cho systemd (ops/live-assistant.service): chạy máy chủ ở foreground, không mở trình duyệt
+#   bin/live-assistant --open          # cho file .desktop: chỉ mở trang; chưa chạy thì nhờ systemd (nếu đã cài) khởi động
 #
 # Biến môi trường: LA_PYTHON (mặc định .venv/bin/python của repo), LA_FIREFOX (mặc định firefox).
 # Script không đọc, in hay ghi key; key do module voice/brain tự đọc từ đường dẫn trong config.
@@ -19,6 +21,7 @@ CONFIG="$GOC/config/config.toml"
 FAKE=()
 THEM=()          # tham số chuyển thẳng cho server.app
 MO_TRINH_DUYET=1
+CHE_DO=chay      # chay | service | open
 CHO_S=180
 
 while [[ $# -gt 0 ]]; do
@@ -27,8 +30,10 @@ while [[ $# -gt 0 ]]; do
     --config) CONFIG="$2"; shift 2 ;;
     --no-browser) MO_TRINH_DUYET=0; shift ;;
     --wait) CHO_S="$2"; shift 2 ;;
+    --service) CHE_DO=service; MO_TRINH_DUYET=0; shift ;;
+    --open) CHE_DO=open; shift ;;
     --voice|--brain|--tts|--voice-set) THEM+=("$1" "$2"); shift 2 ;;
-    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Không hiểu tham số: $1 (xem --help)" >&2; exit 2 ;;
   esac
 done
@@ -52,6 +57,13 @@ PY
 )"
 URL="http://127.0.0.1:${PORT}"
 
+bao() {   # in ra, và hiện thông báo GNOME khi chạy từ file .desktop (không có terminal)
+  echo "$1" >&2
+  if [[ $CHE_DO == open ]] && command -v notify-send >/dev/null; then
+    notify-send --app-name="Live Assistant" "Live Assistant" "$1" || true
+  fi
+}
+
 mo_firefox() {
   [[ $MO_TRINH_DUYET -eq 1 ]] || { echo "Mở trong Firefox: $URL/"; return; }
   echo "Mở Firefox: $URL/"
@@ -70,20 +82,44 @@ kiem_csp() {
   echo "CSP: trang chỉ tải từ 127.0.0.1:${PORT}, không tải gì từ bên ngoài."
 }
 
+# --open (file .desktop): không tự giữ máy chủ. Đã chạy thì mở trang; chưa chạy mà service đã cài thì nhờ systemd.
+if [[ $CHE_DO == open ]]; then
+  if ! curl -fsS "$URL/ready" >/dev/null 2>&1; then
+    if systemctl --user cat live-assistant.service >/dev/null 2>&1; then
+      systemctl --user start live-assistant.service || { bao "Không khởi động được live-assistant.service (xem data/logs/)."; exit 1; }
+      for ((i = 0; i < CHO_S; i++)); do curl -fsS "$URL/ready" >/dev/null 2>&1 && break; sleep 1; done
+    fi
+  fi
+  if ! curl -fsS "$URL/ready" >/dev/null 2>&1; then
+    bao "Live Assistant chưa chạy. Mở terminal và chạy: $GOC/bin/live-assistant"
+    exit 1
+  fi
+  kiem_csp || { bao "Trang thiếu Content-Security-Policy chặt; không mở."; exit 1; }
+  mo_firefox
+  exit 0
+fi
+
 # Đã có máy chủ chạy ở cổng này thì chỉ mở trình duyệt.
-if curl -fsS "$URL/ready" >/dev/null 2>&1; then
+if [[ $CHE_DO == chay ]] && curl -fsS "$URL/ready" >/dev/null 2>&1; then
   echo "Live Assistant đã chạy sẵn ở $URL."
   kiem_csp && mo_firefox
   exit 0
 fi
 if ss -ltn "sport = :${PORT}" 2>/dev/null | grep -q LISTEN; then
-  echo "Cổng ${PORT} đang bị chương trình khác dùng, mà không phải Live Assistant đã sẵn sàng. Dừng lại." >&2
-  exit 1
+  echo "Cổng ${PORT} đang bị chương trình khác dùng (có thể Live Assistant đã chạy). Dừng lại." >&2
+  exit 3   # systemd: RestartPreventExitStatus=3, không thử lại liên tục
 fi
 
 THU_MUC_LOG="$GOC/data/logs"   # data/ đã nằm trong .gitignore
 mkdir -p "$THU_MUC_LOG"
 LOG="$THU_MUC_LOG/server-$(date +%F).log"
+
+# --service: thay tiến trình bằng máy chủ (exec) để systemd theo dõi và gửi SIGTERM trực tiếp.
+if [[ $CHE_DO == service ]]; then
+  echo "$(date '+%F %T') live-assistant --service: khởi động (${FAKE[*]:-module thật}${THEM[*]:+ ${THEM[*]}})" >>"$LOG"
+  cd "$GOC"
+  exec "$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" "${THEM[@]}" >>"$LOG" 2>&1
+fi
 echo "Khởi động máy chủ (${FAKE[*]:-module thật}${THEM[*]:+ ${THEM[*]}})… log: $LOG"
 cd "$GOC"
 "$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" "${THEM[@]}" >>"$LOG" 2>&1 &

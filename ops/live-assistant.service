@@ -1,0 +1,29 @@
+# Live Assistant chạy nền (GĐ4, T5.10). systemd --user. CHỈ cài sau khi chủ dự án duyệt GĐ4.
+# Cài/gỡ: server/app/README.md mục "Chạy nền". Kiểm: systemd-analyze --user verify ops/live-assistant.service
+[Unit]
+Description=Live Assistant (máy chủ trong máy, chỉ 127.0.0.1:8770)
+Documentation=file:///home/duckcy/work/live-assistant/server/app/README.md
+# Cần phiên đồ hoạ (PipeWire, GPU của người dùng). Thoát phiên thì dừng theo.
+After=graphical-session.target pipewire.service
+PartOf=graphical-session.target
+# Lỗi liên tiếp: tối đa 5 lần trong 5 phút rồi dừng hẳn (xem data/logs/).
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/home/duckcy/work/live-assistant
+# --service: chạy máy chủ ở foreground (exec), log vào data/logs/server-YYYY-MM-DD.log, không mở trình duyệt.
+# Máy chủ luôn chỉ nghe ở 127.0.0.1 (S2); host khác trong config thì máy chủ từ chối chạy.
+ExecStart=/home/duckcy/work/live-assistant/bin/live-assistant --service --config /home/duckcy/work/live-assistant/config/config.toml
+Restart=on-failure
+RestartSec=5
+# 2 = lỗi cấu hình, 3 = cổng đã bị chiếm: sửa xong mới chạy lại, không thử liên tục. 75 = lỗi tạm (chưa có mạng): thử lại.
+RestartPreventExitStatus=2 3
+TimeoutStopSec=15
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

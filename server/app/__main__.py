@@ -21,6 +21,8 @@ from .wiring import WiringError, brain_factory, voice_factory, voice_meta
 from .ws import AppConfig, create_app
 
 HOST = "127.0.0.1"
+EXIT_CAU_HINH = 2   # lỗi cấu hình: không tự khởi động lại
+EXIT_TAM = 75       # EX_TEMPFAIL: vd chưa lấy được bảng giá (chưa có mạng); systemd thử lại
 
 
 def load_config(path: str | None) -> dict:
@@ -28,7 +30,8 @@ def load_config(path: str | None) -> dict:
         return {}
     p = Path(path)
     if not p.is_file():
-        sys.exit(f"Lỗi cấu hình: không thấy file {p}")
+        print(f"Lỗi cấu hình: không thấy file {p}", file=sys.stderr)
+        sys.exit(EXIT_CAU_HINH)
     return tomllib.loads(p.read_text())
 
 
@@ -37,7 +40,8 @@ def apply_voice_set(conf: dict, items: list[str]) -> None:
     for item in items:
         key, sep, raw = item.partition("=")
         if not sep or not key.strip():
-            sys.exit(f"Lỗi cấu hình: --voice-set cần dạng khoá=giá_trị, nhận {item!r}")
+            print(f"Lỗi cấu hình: --voice-set cần dạng khoá=giá_trị, nhận {item!r}", file=sys.stderr)
+            sys.exit(EXIT_CAU_HINH)
         try:
             value = tomllib.loads(f"v = {raw}")["v"]
         except tomllib.TOMLDecodeError:
@@ -68,7 +72,8 @@ def main() -> None:
     app_cfg = conf.get("app", {})
     host = app_cfg.get("host", HOST)
     if host != HOST:
-        sys.exit(f"Lỗi cấu hình: [app].host phải là {HOST} (S2), đang là {host!r}")
+        print(f"Lỗi cấu hình: [app].host phải là {HOST} (S2), đang là {host!r}", file=sys.stderr)
+        sys.exit(EXIT_CAU_HINH)
     port = args.port or int(app_cfg.get("port", 8770))
     voice_conf = conf.get("voice", {})
     end_of_turn_ms = int(voice_conf.get("end_of_turn_silence_ms", 5000))
@@ -80,7 +85,9 @@ def main() -> None:
         bf = brain_factory(brain_kind, speed=args.speed, conf=conf, config_path=args.config)
         meta = voice_meta(voice_kind, conf=conf, tts_engine=args.tts)
     except WiringError as e:
-        sys.exit(f"Lỗi cấu hình: {e}")
+        print(f"Lỗi cấu hình: {e}", file=sys.stderr)
+        # Mã thoát cho systemd (ops/live-assistant.service): 75 = lỗi tạm, được khởi động lại; 2 = sửa cấu hình rồi chạy lại.
+        sys.exit(EXIT_TAM if e.retryable else EXIT_CAU_HINH)
 
     # Tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1); chủ dự án ghi đè được ở [app].
     llm = "không gửi ra ngoài (chế độ giả)" if brain_kind == "fake" else "ShopAIKey (Claude)"
