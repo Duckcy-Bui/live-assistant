@@ -63,7 +63,7 @@ class MemoryAccounting:
             if group is None or conn.execute('SELECT 1 FROM requests WHERE id=?',(rid,)).fetchone(): return False
             if stage=='llm' and (group['kind']!='summary' or group['attempts']>=2): return False
             hold=Decimal(group[stage+'_hold']);snap=self._memory_snapshot(conn,p)
-            if (amount>hold or Decimal(str(snap['memory_vnd']))+Decimal(str(snap['held_vnd']))>Decimal(str(p.memory_vnd))
+            if amount>0 and (amount>hold or Decimal(str(snap['memory_vnd']))+Decimal(str(snap['held_vnd']))>Decimal(str(p.memory_vnd))
                 or not self._admit_general(conn,Decimal(0),self.day())): return False
             if stage=='tts' and amount>0 and not group['speech']:
                 if snap['speeches']>=p.max_speech_groups: return False

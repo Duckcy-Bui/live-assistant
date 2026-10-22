@@ -27,7 +27,9 @@ class CommandRuntime:
         await self._send_cost(ev['turn'])
 
     async def _control_reply(self, ev, reply, *, speak=True, wait_for_frame=False):
-        if not speak or not self.ctx.active or self.engine.budget.snapshot()['blocked']:
+        # L-47: hết tiền vẫn cho Speaker thử giọng 0đ. Request TTS trả tiền
+        # phải qua reserve như thường; không chặn toàn bộ local_reply ở đây.
+        if not speak or not self.ctx.active:
             if wait_for_frame and self.ctx.active:
                 self.control_task = asyncio.create_task(self._frame_control_text(ev))
             else:
@@ -77,7 +79,7 @@ class CommandRuntime:
                      f'Đã chuyển sang hồ sơ {self.profile.name}.')
         elif action == 'deep_next':
             if self.engine.budget.snapshot()['blocked']:
-                reply, speak = 'Đã tới giới hạn tiền API. Chưa thể nghĩ kỹ cho câu hỏi mới.', False
+                reply = 'Đã tới giới hạn tiền API. Chưa thể nghĩ kỹ cho câu hỏi mới.'
             else:
                 self.next_heavy = True
                 reply = ('Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.'

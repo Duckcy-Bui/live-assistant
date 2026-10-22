@@ -143,7 +143,7 @@ class ObserveAccounting:
                 return False
             hold=Decimal(group[stage+'_hold'])
             snap=self._observe_snapshot(conn,policy)
-            if (amount>hold or Decimal(str(snap['observe_vnd']))+Decimal(str(snap['held_vnd']))>Decimal(str(policy.observe_vnd))
+            if amount>0 and (amount>hold or Decimal(str(snap['observe_vnd']))+Decimal(str(snap['held_vnd']))>Decimal(str(policy.observe_vnd))
                 or not self._admit_general(conn,Decimal(0),self.day())): return False
             if stage=='tts' and not group['speech']:
                 if snap['speeches']>=policy.max_speeches or snap['speech_wait_s']>0: return False

@@ -130,13 +130,11 @@ class AfterTextDeadlineTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_no_text_at_12_still_total_deadline(self):
         # Admission hedge chậm: gửi t=5, deadline chữ riêng t=13; tổng vẫn t=12.
-        reserve=self.ledger.reserve;calls=0
-        async def delayed_reserve(*args):
-            nonlocal calls
-            calls+=1
-            if calls==2:await self.timers.sleep(1.1)
-            return await reserve(*args)
-        self.ledger.reserve=delayed_reserve
+        reserve=self.ledger.reserve_hedge
+        async def delayed_reserve(*args, **kwargs):
+            await self.timers.sleep(1.1)
+            return await reserve(*args, **kwargs)
+        self.ledger.reserve_hedge=delayed_reserve
         task=self.begin(primary_no_header=True)
         await until(lambda:bool(self.http.calls))
         await self.step(3.9);await self.step(5)

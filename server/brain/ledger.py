@@ -48,7 +48,10 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
     async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40):
         return await self.reserve_with_reason(request_id, upper_vnd, bucket=bucket, bucket_cap=bucket_cap) == 'reserved'
 
-    async def reserve_with_reason(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40):
+    async def reserve_hedge(self, request_id, upper_vnd, *, on_deferred=None):
+        return await self.reserve_with_reason(request_id, upper_vnd, unsent_on_cancel=True) == 'reserved'
+
+    async def reserve_with_reason(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40, unsent_on_cancel=False):
         """Lý do admission lấy trong cùng giao dịch, không suy đoán từ snapshot sau đó."""
         amount, day = money(upper_vnd), self.day()
         if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
@@ -57,10 +60,12 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
         try:
             return await asyncio.shield(task)
         except asyncio.CancelledError:
-            # SQLite có thể đã commit dù caller huỷ: giữ tiền, hoàn tất trạng thái sau khi thread trả.
+            # SQLite có thể commit sau khi caller huỷ. Hedge còn ở admission chắc
+            # chắn chưa gửi HTTP (L-47); các caller khác vẫn giữ unknown như cũ.
             def completed(result):
                 if not result.cancelled() and result.exception() is None and result.result() == 'reserved':
-                    self.mark_unknown(request_id)
+                    if unsent_on_cancel: self.settle(request_id, 0, 'final')
+                    else: self.mark_unknown(request_id)
             task.add_done_callback(completed)
             raise
 
@@ -70,9 +75,9 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
             if conn.execute("SELECT 1 FROM requests WHERE id=?", (request_id,)).fetchone():
                 return 'duplicate'  # Không cho cùng id gọi upstream lần hai.
             total = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE day=?", (day,))), Decimal(0))
-            if total >= self.cap or total + amount > self.cap or not self._admit_general(conn, amount, day):
+            if amount > 0 and (total >= self.cap or total + amount > self.cap or not self._admit_general(conn, amount, day)):
                 return 'budget'
-            if bucket is not None:
+            if amount > 0 and bucket is not None:
                 subtotal = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE bucket=?", (bucket,))), Decimal(0))
                 if subtotal + amount > bucket_cap:
                     return 'speculative_cap'
@@ -138,15 +143,15 @@ class TurnBudgetGate:
     async def reserve_hedge(self, request_id, upper_vnd, *, on_deferred=None):
         """L-46: chỉ hoãn admission vì trần soạn sẵn; promote không bỏ trần ngày."""
         if not self.speculative:
-            return await self.reserve(request_id, upper_vnd)
+            return await self.ledger.reserve_hedge(request_id, upper_vnd)
         reason = await self.ledger.reserve_with_reason(
-            request_id, upper_vnd, bucket=self.bucket, bucket_cap=self.cap)
+            request_id, upper_vnd, bucket=self.bucket, bucket_cap=self.cap, unsent_on_cancel=True)
         if reason != 'speculative_cap':
             return reason == 'reserved'
         if on_deferred: on_deferred()
         # Event không mất tín hiệu nếu promote xảy ra trong khi SQLite đang chạy.
         await self._promoted.wait()
-        return await self.reserve(request_id, upper_vnd)
+        return await self.ledger.reserve_hedge(request_id, upper_vnd)
 
     def settle(self, request_id, vnd, status):
         return self.ledger.settle(request_id, vnd, status)
