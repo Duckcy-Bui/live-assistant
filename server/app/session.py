@@ -301,10 +301,15 @@ class AppSession:
         return meta
 
     # --- tự quan sát (T5.6, websocket.md 4.14) ---
-    async def set_observe(self, enabled: bool, thresholds: dict | None = None) -> None:
-        await self.send({"type": "observe_config", **(thresholds or {}), "enabled": bool(enabled)})
+    async def set_observe(self, enabled: bool | None = None, thresholds: dict | None = None, **config) -> None:
+        """Gửi observe_config. Brain gọi set_observe(**config) với enabled, available, các ngưỡng (websocket.md 4.14)."""
+        cfg = {**(thresholds or {}), **config}
+        if enabled is not None:
+            cfg["enabled"] = enabled
+        cfg["enabled"] = bool(cfg.get("enabled", False))
+        await self.send({"type": "observe_config", **cfg})
 
-    async def observe_reset(self, source_epoch: int, baseline_id: int, revision: int, reason: str = "handled") -> None:
+    async def observe_reset(self, baseline_id: int, reason: str = "handled", *, source_epoch: int, revision: int) -> None:
         await self.send({"type": "observe_reset", "source_epoch": source_epoch, "baseline_id": baseline_id,
                          "revision": revision, "reason": reason})
 

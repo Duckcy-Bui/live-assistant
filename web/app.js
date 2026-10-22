@@ -259,7 +259,9 @@ document.addEventListener('visibilitychange', () => nhatKy(`Tab chuyển sang ${
 // Trang đo và báo; máy chủ quyết định có xin khung. Mặc định tắt; chỉ chạy khi brain trả observe_config enabled.
 const qs = {
   available: false, enabled: false, paused_reason: null,
-  cfg: { change_bp_min: 800, small_total_bp_min: 100, tile_bp_min: 2500, grid: 4, stable_ms_min: 2000, candidate_min_gap_ms: 2000 },
+  cfg: { change_bp_min: 800, small_total_bp_min: 100, tile_bp_min: 2500, grid: 4, stable_ms_min: 2000,
+    stable_delta_bp: 100, stable_samples: 2, candidate_min_gap_ms: 2000 },
+  soMauOnDinh: 0,                        // số lần lấy mẫu liền nhau đổi < stable_delta_bp
   source_epoch: 0, baseline_id: 0, revision: 0,
   moc: null, thuTruoc: null, rong: 0, cao: 0,
   lucDoiLon: 0, lucDoiBatKy: null,      // performance.now() của lần đổi ≥1% / đổi bất kỳ gần nhất
@@ -324,13 +326,14 @@ function qsMau(thu, rong, cao, bayGio) {
   qs.rong = rong; qs.cao = cao;
   const truoc = qs.thuTruoc && qs.thuTruoc.length === thu.length ? qs.thuTruoc : null;
   if (!truoc || coDoiBatKy(thu, truoc)) qs.lucDoiBatKy = bayGio;
-  if (!truoc || tiLeDoi(thu, truoc) >= 0.01) qs.lucDoiLon = bayGio;
+  if (!truoc || tiLeDoi(thu, truoc) * 10000 >= qs.cfg.stable_delta_bp) { qs.lucDoiLon = bayGio; qs.soMauOnDinh = 0; }
+  else qs.soMauOnDinh++;
   qs.thuTruoc = thu;
   if (!qsDuDieuKien()) return;
-  const onDinh = bayGio - qs.lucDoiLon >= qs.cfg.stable_ms_min;
+  const onDinh = bayGio - qs.lucDoiLon >= qs.cfg.stable_ms_min && qs.soMauOnDinh >= qs.cfg.stable_samples;
   if (!qs.moc) { if (onDinh) qs.moc = thu; return; }               // mốc chuẩn: không gửi, không gọi model
   if (qs.boMo !== null) {
-    if (qs.anhUngVien && tiLeDoi(thu, qs.anhUngVien) >= 0.01) qsHuy('changed');
+    if (qs.anhUngVien && tiLeDoi(thu, qs.anhUngVien) * 10000 >= qs.cfg.stable_delta_bp) qsHuy('changed');
     return;
   }
   if (!onDinh || bayGio - qs.lucGuiUngVien < qs.cfg.candidate_min_gap_ms || qs.daGuiBo.has(khoaBo())) return;
@@ -872,7 +875,7 @@ const ketNoi = new KetNoi({
         dem.qsResetLyDo = m.reason;
         const b = boBa();
         if (m.source_epoch === b.source_epoch && m.baseline_id === b.baseline_id && m.revision === b.revision) {
-          const onDinh = performance.now() - qs.lucDoiLon >= qs.cfg.stable_ms_min;
+          const onDinh = performance.now() - qs.lucDoiLon >= qs.cfg.stable_ms_min && qs.soMauOnDinh >= qs.cfg.stable_samples;
           qsLapMoc(onDinh ? qs.thuTruoc : null);   // mốc mới từ trạng thái ổn định hiện tại
         }
         break;

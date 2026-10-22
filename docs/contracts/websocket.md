@@ -457,12 +457,13 @@ Căn cứ `docs/spec/observe-mode.md`. **Không đổi frame binary.** Mọi s�
 ```
 Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`available = false` thì giữ tắt) rồi luôn trả `observe_config`. Trang **không** tự bật khi chưa nhận `observe_config` có `enabled: true`.
 
-**Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(enabled, thresholds)` (thresholds gồm cả `available`, `paused_reason`), tầng /ws gửi:
+**Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(**config)`, tầng /ws gửi nguyên các khoá:
 ```json
 {"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
  "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
- "stable_ms_min": 2000, "candidate_min_gap_ms": 2000}
+ "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 ```
+- "Ổn định" nghĩa là `stable_samples` lần lấy mẫu liền nhau đều đổi < `stable_delta_bp` so với mẫu trước, **và** `stable_ms ≥ stable_ms_min`. Trang dùng `stable_delta_bp` cả cho nhánh `observe_invalidate changed`.
 - `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
 - `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
 
@@ -485,7 +486,7 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 - Gửi khi `visible`, `stable_ms ≥ stable_ms_min`, **và** (`change_bp ≥ change_bp_min` hoặc (`change_bp ≥ small_total_bp_min` và `tile_max_bp ≥ tile_bp_min`)).
 - `change_bp`: phần vạn điểm ảnh thu nhỏ đổi **so với mốc** (ngưỡng điểm ảnh 24/255 như mục 3.3). Đây **không** phải `diff_bp` của FRAME_IN.
 - `tile_max_bp`: mức đổi lớn nhất trong lưới `grid × grid` ô so với mốc. `tiles_changed`: số ô có mức đổi ≥ `tile_bp_min`.
-- `stable_ms`: thời gian đơn điệu (performance.now) từ lần lấy mẫu gần nhất mà khung đổi ≥1% so với mẫu trước. Cần ≥2 khoảng lấy mẫu liền nhau đều <1%.
+- `stable_ms`: thời gian đơn điệu (performance.now) từ lần lấy mẫu gần nhất mà khung đổi ≥ `stable_delta_bp` so với mẫu trước.
 - `visual_idle_ms`: thời gian đơn điệu từ lần lấy mẫu gần nhất mà **ảnh nguồn đổi bất kỳ** (≥1 điểm ảnh thu nhỏ lệch >24/255, kể cả con trỏ hay dấu nháy). Không đo được thì `null`; brain bỏ nhánh "kẹt" khi `null`.
 - Trang **không** gửi `interaction_age_ms`: thao tác trên trang Live Assistant không chứng minh được thao tác trong nguồn.
 - `frame_seq`: `seq` của FRAME_IN gần nhất trang đã gửi trên kết nối này (`null` nếu chưa gửi).
@@ -493,7 +494,7 @@ Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`avail
 - Tầng /ws quy `t_ms` về giờ máy chủ rồi chuyển nguyên cho `brain.on_client`.
 
 **`observe_invalidate`** (trang → máy chủ), gửi **ngay**, không chờ ổn định, khi đang có ca mở (đã gửi candidate cho bộ ba hiện tại mà chưa nhận reset, hoặc đang có `frame_request` `observe` chờ trả lời) và xảy ra một trong:
-- `reason: "changed"`: khung đổi ≥1% so với lúc gửi candidate. Trang tăng `revision` và giữ mốc cũ. Khi ổn định lại và vẫn đủ ngưỡng thì gửi candidate với **cùng** `revision` mới này.
+- `reason: "changed"`: khung đổi ≥ `stable_delta_bp` so với lúc gửi candidate. Trang tăng `revision` và giữ mốc cũ. Khi ổn định lại và vẫn đủ ngưỡng thì gửi candidate với **cùng** `revision` mới này.
 - `reason: "hidden"`: trang chuyển sang ẩn. Trang tăng `revision`.
 - `reason: "source"`: đổi nguồn hoặc các lý do làm tăng `source_epoch`. Trang lập mốc mới.
 ```json
@@ -524,9 +525,9 @@ Không khớp thì `Frame.observe = None`. `frame_unchanged` không mang metadat
 Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi cả ba** khớp bộ ba hiện tại. Lệch thì bỏ qua, để không xoá ca mới hơn.
 
 **`ctx`** cho brain:
-- `await ctx.set_observe(enabled: bool, thresholds: dict)` → gửi `observe_config` (gọi sau mỗi `observe_set`, khi đổi hồ sơ, khi hết hoặc có lại quỹ).
+- `await ctx.set_observe(**config)` (`enabled`, `available`, `paused_reason` và các ngưỡng) → gửi `observe_config`. Gọi sau mỗi `observe_set`, khi đổi hồ sơ, khi hết hoặc có lại quỹ. Kiểu cũ `set_observe(enabled, thresholds)` vẫn nhận.
 - `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)` → `Frame` có `.observe`, hoặc `None`.
-- `await ctx.observe_reset(source_epoch, baseline_id, revision, reason)`.
+- `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
 
 ## 5. Kết nối lại

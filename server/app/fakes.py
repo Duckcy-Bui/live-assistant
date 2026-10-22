@@ -344,7 +344,7 @@ VOICE_STOP_SESSION = ("dừng phiên", "kết thúc phiên")  # L-10
 
 
 OBS_THRESHOLDS = {"change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
-                  "stable_ms_min": 2000, "candidate_min_gap_ms": 2000}
+                  "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
 
 
 class FakeBrain:
@@ -371,7 +371,7 @@ class FakeBrain:
 
     async def _set_obs(self, enabled: bool) -> None:
         self.obs_enabled = bool(enabled) and self.obs_available
-        await self.ctx.set_observe(self.obs_enabled, self._obs_cfg())
+        await self.ctx.set_observe(**self._obs_cfg())
 
     async def _obs_case(self, c: dict) -> None:
         key = (c["source_epoch"], c["baseline_id"], c["revision"])
@@ -380,7 +380,8 @@ class FakeBrain:
                                              revision=key[2])
             self.obs_log.append({"event": "frame", "key": key, "observe": f.observe if f else None})
             # "handled" khi có khung với metadata khớp ca; "no_frame" khi không (để test thấy được từ trang)
-            await self.ctx.observe_reset(*key, reason="handled" if f is not None and f.observe else "no_frame")
+            await self.ctx.observe_reset(key[1], "handled" if f is not None and f.observe else "no_frame",
+                                         source_epoch=key[0], revision=key[2])
         except asyncio.CancelledError:
             self.obs_log.append({"event": "cancelled", "key": key})
             raise
