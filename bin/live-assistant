@@ -85,7 +85,8 @@ echo "Khởi động máy chủ (${FAKE[*]:-module thật})… log: $LOG"
 cd "$GOC"
 "$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" >>"$LOG" 2>&1 &
 PID=$!
-trap 'echo; echo "Tắt máy chủ…"; kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null; exit 0' INT TERM
+# wait trả 143/130 khi máy chủ bị tắt bằng tín hiệu; `|| true` để set -e không thoát trước `exit 0`.
+trap 'echo; echo "Tắt máy chủ…"; kill "$PID" 2>/dev/null || true; wait "$PID" 2>/dev/null || true; exit 0' INT TERM
 
 echo -n "Chờ máy chủ sẵn sàng (nạp Whisper/VAD có thể mất vài chục giây)"
 for ((i = 0; i < CHO_S; i++)); do
