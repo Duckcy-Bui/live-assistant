@@ -63,8 +63,8 @@ class TtsConfig:
     first_clause_min_chars: int = 25
     prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
     # L-29: hedge so le giữa các tầng của chuỗi (giây, tính từ lúc bắt đầu câu hoặc lúc promote).
-    # L-31/T4.20: chuỗi chỉ còn openai → Piper. Câu đầu thêm Piper lúc 2,5 s, câu sau lúc 4,0 s.
-    hedge_first_s: tuple[float, ...] = (2.5,)
+    # L-31/T4.20: chuỗi chỉ còn openai → Piper. L-32: câu đầu thêm Piper lúc 1,8 s, câu sau lúc 4,0 s.
+    hedge_first_s: tuple[float, ...] = (1.8,)
     hedge_rest_s: tuple[float, ...] = (4.0,)
     # T4.20: Gemini TTS bị shop tính 1.911–3.822đ mỗi lần stream bị ngắt sau byte đầu. Chuỗi có Gemini thì
     # từ chối khởi động, trừ khi bật rõ cờ này.

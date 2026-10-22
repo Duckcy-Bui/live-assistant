@@ -404,7 +404,7 @@ Test (pytest, không gọi API thật):
 - Câu đầu tối đa `first_segment_max_chars` = 60 ký tự. Cắt ở dấu phẩy cuối cùng trong giới hạn nếu phần trước ≥15 ký tự, nếu không thì ở ranh giới từ. Không mất chữ.
 
 ## 12. Bỏ Gemini khỏi chuỗi TTS (L-31, T4.20)
-- Chuỗi mặc định và `config/config.toml`: `gpt-4o-mini-tts` → Piper. Mốc Piper: câu đầu 2,5 s (`hedge_first_s = [2.5]`), câu sau 4,0 s (`hedge_rest_s = [4.0]`). Mục 11 (cuộc đua) vẫn giữ nguyên, chỉ còn 2 tầng.
+- Chuỗi mặc định và `config/config.toml`: `gpt-4o-mini-tts` → Piper. Mốc Piper: câu đầu **1,8 s theo L-32** (`hedge_first_s = [1.8]`; L-31 ban đầu là 2,5 s), câu sau 4,0 s (`hedge_rest_s = [4.0]`). Mục 11 (cuộc đua) vẫn giữ nguyên, chỉ còn 2 tầng.
 - Lý do: huỷ Gemini TTS sau byte đầu bị shop tính 1.911–3.822đ mỗi lần; huỷ trước byte đầu thì 0đ (`docs/spike/voice.md` mục 10).
 - Lúc khởi động, `check_tts_chain()` (được gọi trong `make_voice_factory` và `warmup`) ném `VoiceConfigError` nếu chuỗi còn `engine = "gemini"`, trừ khi đặt `[tts].allow_gemini_tts = true`.
 - Code engine Gemini vẫn giữ.
