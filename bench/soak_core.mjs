@@ -39,6 +39,28 @@ export function readPcmWav(raw, expectedHash) {
 
 export const turnKey = (row) => `${row.session_id}:${row.turn}`;
 
+// Audio phải được trang ACK end; worker synth thành công chưa chứng minh đã phát.
+export function auditAudio(done, restartSession) {
+  const rows = [...new Map(done.filter((d) => !d.interrupted).map((d) => [turnKey(d), d])).values()];
+  const known = (d) => Number.isInteger(d.sentences_total) && d.sentences_total >= 0 &&
+    Number.isInteger(d.sentences_played) && d.sentences_played >= 0;
+  const after = rows.filter((d) => d.session_id === restartSession);
+  return {
+    checked: rows.length,
+    unknown: rows.filter((d) => !known(d)).map(turnKey),
+    incomplete: rows.filter((d) => known(d) && d.sentences_played !== d.sentences_total).map(turnKey),
+    no_sentences: rows.filter((d) => known(d) && d.sentences_total === 0).map(turnKey),
+    after_restart_session: restartSession ?? null,
+    after_restart_turns: after.length,
+    after_restart_proven: typeof restartSession === 'string' && after.length > 0 &&
+      after.every((d) => known(d) && d.sentences_total > 0 && d.sentences_played === d.sentences_total),
+  };
+}
+
+export function audioAuditPass(audit) {
+  return !audit.unknown.length && !audit.incomplete.length && !audit.no_sentences.length && audit.after_restart_proven;
+}
+
 export function auditMoney(snapshot, done, nowMs, settleGraceMs = 3000) {
   const dom = snapshot.dom_rows ?? [], hook = snapshot.money?.dongs ?? [];
   const eligible = [...new Map(done.filter((d) => nowMs - d.at_ms >= settleGraceMs).map((d) => [turnKey(d), d])).values()];

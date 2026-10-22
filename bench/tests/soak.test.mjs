@@ -3,6 +3,41 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend, workerSocketPath } from '../soak_core.mjs';
 import { parseArgs, dependenciesReady, preload } from '../soak_g2.mjs';
+import { auditAudio, audioAuditPass } from '../soak_core.mjs';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+
+test('audio cùng turn1 của hai phiên không che lỗi mất âm sau restart', () => {
+  const rows = [{session_id:'old',turn:1,sentences_total:2,sentences_played:2},
+    {session_id:'new',turn:1,sentences_total:2,sentences_played:0}];
+  const audit = auditAudio(rows,'new');
+  assert.deepEqual(audit.incomplete,['new:1']);
+  assert.equal(audioAuditPass(audit),false);
+  rows[1].sentences_played=2;
+  assert.equal(audioAuditPass(auditAudio(rows,'new')),true);
+});
+test('thiếu số, lượt không câu, hoặc thiếu phiên sau restart không được coi đạt', () => {
+  for (const counts of [[null,null],[0,0],[2,1]]) {
+    assert.equal(audioAuditPass(auditAudio([{session_id:'new',turn:1,
+      sentences_total:counts[0],sentences_played:counts[1]}],'new')),false);
+  }
+  assert.equal(audioAuditPass(auditAudio([],'new')),false);
+});
+test('turn bị ngắt có chủ đích không che hoặc thay bằng chứng phiên sau restart', () => {
+  const rows=[{session_id:'old',turn:4,interrupted:true,sentences_total:3,sentences_played:0},
+    {session_id:'new',turn:1,sentences_total:1,sentences_played:1}];
+  assert.equal(audioAuditPass(auditAudio(rows,'new')),true);
+  assert.equal(audioAuditPass(auditAudio(rows.slice(0,1),'new')),false);
+});
+test('artifact soak3 bất biến trượt chốt audio mới với đủ37lượt không ACK', () => {
+  const path=new URL('../results/t5.20-run3/final-report.json.gz',import.meta.url);
+  const r=JSON.parse(gunzipSync(readFileSync(path)));
+  const sid=r.actions.find((a)=>a.type==='server_restart').after_session;
+  const audit=auditAudio(r.final_page.done,sid);
+  assert.equal(r.status,'COMPLETED_REVIEW_REQUIRED'); // giữ nguyên bằng chứng cũ
+  assert.equal(audit.incomplete.length,37);
+  assert.equal(audioAuditPass(audit),false);
+});
 
 const hash = (b) => createHash('sha256').update(b).digest('hex');
 function wav(rate = 16000) {

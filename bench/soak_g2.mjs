@@ -5,7 +5,7 @@ import { createServer } from 'node:net';
 import { homedir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend, workerSocketPath } from './soak_core.mjs';
+import { makePlan, readPcmWav, auditMoney, auditPass, auditAudio, audioAuditPass, memoryTrend, workerSocketPath } from './soak_core.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PROJECT = dirname(ROOT).endsWith('/.worktrees') ? resolve(ROOT, '../..') : ROOT;
@@ -273,6 +273,9 @@ export async function execute(options) {
       unknown_counts: report.final_page.done.filter((d) => d.sentences_total === null || d.sentences_played === null).length,
       interrupted_turns: report.final_page.done.filter((d) => d.interrupted).length,
     };
+    const restarted = report.actions.find((a) => a.type === 'server_restart');
+    report.final_audio_audit = auditAudio(report.final_page.done, restarted?.after_session);
+    if (!audioAuditPass(report.final_audio_audit)) report.violations.push({ type: 'audio_delivery', ...report.final_audio_audit });
     if (report.final_server_metrics.tts.nonzero_cost || report.final_server_metrics.tts.errors) report.violations.push({ type: 'final_tts_cost_or_error', tts: report.final_server_metrics.tts });
     report.tts_generations = report.server_generations.map((_, i) => ({ generation: i + 1,
       metrics: i + 1 === report.server_generations.length ? report.final_server_metrics :
