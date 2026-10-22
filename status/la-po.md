@@ -129,3 +129,5 @@
 - 2026-10-23 04:53:48 +0700 — XONG T4.81: bcf014eadde3839bf32e640edbb2c61456d5ea78, chỉ readiness/go-no-go; T4.56 1WS696,9s/30lượtall_ok, C 0/20 và T4.56 0/30 lượt quá 6 giây, bađối soát−0,02%, C17/20+giới hạn7/10, T4.58 9/9nguồn giả,Soak4/WERtool đãkiểm; ôDgiữtrống. Đối chiếuJSON/commit,26link/anchor,scope/diff đạt; khôngAPI/GPU/server/key,0đ.
 
 - 2026-10-23 05:09:38 +0700 — BẮT ĐẦU T4.80 chấm D: nguồn b311a4b; 22 hướng dẫn so C và 10 giới hạn so T4.55, chỉ docs/offline. Ghi lỗi dấu NFD/monospace G01 cho A/B/C/D, không tự sửa ảnh/điểm cũ. Không API/GPU/server.
+
+- 2026-10-23 05:14:56 +0700 — XONG T4.80 chấm D: 6ac96d529c809c716ad89ffe74df4f9754496dad, chỉ docs/spec/t4.80-d-review.md. Hướng dẫn 18/20 hẹp,37/40 ý; bỏ G01 lỗi nguồn thì C/D cùng17/19. Giới hạn7/10,15/20; L05/L07 critical, L06 đúng giới hạn nhưng thiếu cách bổ sung nguồn (QA kiểm lại; nếu tính rộng thì8/10). D05 cũng ghi độ nhạy. G2-04 chưa đạt. Đã kiểm23 SHA/32 cặp audio-STT/setup/87ACK/link/điểm/diff,0đ,không API/GPU/server/key.
