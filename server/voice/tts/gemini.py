@@ -29,10 +29,10 @@ class GeminiTts:
     name = 'gemini'
     sample_rate = SAMPLE_RATE
 
-    def __init__(self, cfg: TtsConfig, *, key_provider: KeyProvider = read_shop_key,
+    def __init__(self, cfg: TtsConfig, *, key_provider: KeyProvider | None = None,
                  client: httpx.AsyncClient | None = None):
         self.cfg = cfg
-        self.key_provider = key_provider
+        self.key_provider = key_provider or (lambda: read_shop_key(cfg.key_path))
         self.client = client or httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=5.0))
 
     def _body(self, text: str) -> dict:

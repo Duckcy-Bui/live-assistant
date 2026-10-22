@@ -22,9 +22,9 @@ from typing import Any
 from .config import VoiceConfig
 from .session import VoiceSession
 from .speaker import BudgetGate, SpeechStream
-from .stt import Stt, get_model
+from .health import health, warmup
+from .stt import Stt
 from .tts import TtsEngine
-from .vad import _session as _vad_session
 
 
 def _get(ev: Any, key: str, default=None):
@@ -95,10 +95,15 @@ class VoiceBridge:
         await self.hooks.emit(ev)
 
 
-def preload(cfg: VoiceConfig) -> None:
-    """Nạp Whisper và Silero một lần cho cả process, trước khi nhận kết nối (lần đầu mất ~2 s, chặn event loop)."""
-    get_model(cfg.stt)
-    _vad_session()
+def preload(cfg: VoiceConfig) -> dict:
+    """Nạp và làm nóng Whisper, Silero, Piper một lần cho cả process, trước khi nhận kết nối (chặn vài giây).
+    Trả số đo ms. Tình trạng xem bằng voice_health()."""
+    return warmup(cfg)
+
+
+def voice_health() -> dict:
+    """Cho tầng /ws: {'ready', 'status', 'gpu', 'models', 'warmup', 'problems', ...}. Xem server/voice/health.py."""
+    return health()
 
 
 def make_voice_factory(cfg: VoiceConfig | None = None, *, load_models: bool = True,
