@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-23T04:24:13+07:00",
+  "grant": "la-lead04:21 GO T4.55 only after C commit4aa9516; no T4.56",
+  "server_revision": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "runner_revision": "67ce2901eeb1fddf015841f51e664e4fde31e518",
+  "runner_code_revision": "30b00ee",
+  "plan": {
+    "schema_version": 1,
+    "acceptance": "UNRUN; only offline preparation, paid run requires fresh GO after L44",
+    "max_run_vnd": 1000,
+    "jpeg_quality": 90,
+    "audio_source": "coral",
+    "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+    "name": "T4.55-L01-L10",
+    "suite": "limits",
+    "fresh_session_per_case": true,
+    "prelude_turns": 2,
+    "planned_scored_turns": 10,
+    "cli_plan": "L01:key,L02:key,L03:key,L04:key,L05:key,L06:key,L07:key,L08:key,L09:key,L10:key",
+    "setup": "L01 no sharing/frame; L02 A prelude then vision paused/localB only; L03 A prelude then disconnect/resume same session with sharing off/no frame; L04–L10 fixture image"
+  },
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_start_offset": 229709,
+  "server_log": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand/data/logs/server-2026-10-23.log",
+  "server_log_start_offset": 24592,
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "audio_fixture_entries": 11,
+  "jpeg_quality": 90,
+  "cap_vnd": 1000,
+  "trace.jsonl": {
+    "bytes": 17962,
+    "sha256": "38a1d92da6a2b8b8a222c719e8bf45bcf0e4896dd5dd61d7e2ae06a2ef89978b",
+    "start": 229709,
+    "end": 247671
+  },
+  "server.log": {
+    "bytes": 6139,
+    "sha256": "725fc950661c8f8f4177b60691b37662308896e59c88b41a85b3a7099d9bc90d",
+    "start": 24592,
+    "end": 30731
+  },
+  "finished_at": "2026-10-23T04:29:33+07:00",
+  "candidate_head_after": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "candidate_diff_after": []
+}

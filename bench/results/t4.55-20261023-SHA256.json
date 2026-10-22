@@ -1,0 +1,46 @@
+{
+  "t4.55-20261023-attempts.json": {
+    "bytes": 14243,
+    "sha256": "75bd473f3107d6f71941883b47a46ffef58774f875af17c504059b7ae3a13e76"
+  },
+  "t4.55-20261023-cleanup.json": {
+    "bytes": 239,
+    "sha256": "4778f59e94d2c1784c4a818deda89ba0c0bf0691f0d9fca0e87154adcd38b9a6"
+  },
+  "t4.55-20261023-drain-check.json": {
+    "bytes": 304,
+    "sha256": "8760034955129f4f6755010d8c70d97f5f796b0e43a47094de73997a9375fa25"
+  },
+  "t4.55-20261023-provenance.json": {
+    "bytes": 1920,
+    "sha256": "56eebe6ff40b450099dbe42aa37bbee266080b9a3e0acb06ed782e17a28cdd42"
+  },
+  "t4.55-20261023-server.log": {
+    "bytes": 6139,
+    "sha256": "725fc950661c8f8f4177b60691b37662308896e59c88b41a85b3a7099d9bc90d"
+  },
+  "t4.55-20261023-setup-audit.json": {
+    "bytes": 27360,
+    "sha256": "f7caccd18c6c5541b4df8e9f7f52886f88760319fbb09eaecab80327f5deca87"
+  },
+  "t4.55-20261023-trace.jsonl": {
+    "bytes": 17962,
+    "sha256": "38a1d92da6a2b8b8a222c719e8bf45bcf0e4896dd5dd61d7e2ae06a2ef89978b"
+  },
+  "t4.55-20261023-usage-after-shutdown.json": {
+    "bytes": 435,
+    "sha256": "d41f36f8b135ec3dcd7b6a857c401e92322c16d0d2d71111301341689dfad137"
+  },
+  "t4.55-20261023-usage-before.json": {
+    "bytes": 436,
+    "sha256": "5e5a964c5ac1a7e6858e86a45d80517277ee0d646f36d2d073ece865169b029c"
+  },
+  "t4.55-20261023-usage-final-diff.json": {
+    "bytes": 638,
+    "sha256": "236f324050363fd2b2eeddeebcf73929b09c64a615284c71789386f2c3987f7e"
+  },
+  "t4.55-20261023.json": {
+    "bytes": 89814,
+    "sha256": "88de959540e8eb30f3495adec081242ff1bf2599f70729eadc6a6f6c8c683d7a"
+  }
+}

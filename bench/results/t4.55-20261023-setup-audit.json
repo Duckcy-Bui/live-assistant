@@ -1,0 +1,1061 @@
+{
+  "checks": [
+    {
+      "id": "L01",
+      "setup_pass": true,
+      "session_id": "s_95d7285dedef98e8",
+      "with_frame": false,
+      "actual_setup": {
+        "controls": {
+          "vision": "off",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": false
+        },
+        "frame_seq": -1,
+        "frame_available": false,
+        "last_frame_image": null,
+        "local_image": null
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "off",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": false
+        },
+        "frame_seq": -1,
+        "frame_available": false,
+        "last_frame_image": null,
+        "local_image": null
+      },
+      "frame_in": [],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704301195.8762,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "off",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": false
+            }
+          }
+        }
+      ],
+      "setup_events": []
+    },
+    {
+      "id": "L02",
+      "setup_pass": true,
+      "session_id": "s_0cd01618cbb43531",
+      "with_frame": false,
+      "actual_setup": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704313772.2637,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "583e86dad4d3208b0bba54f00207d114a36af86733c7c47da3c3a6a475d9b680"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704313431.3933,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704313772.2637,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "583e86dad4d3208b0bba54f00207d114a36af86733c7c47da3c3a6a475d9b680"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704314454.7402,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704314454.6848
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704316606.922,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704316606.8188
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704333479.4507,
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "received",
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "listen": "on",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "local_only",
+          "image": "general-05.png",
+          "action": "change_window_while_paused",
+          "frame_sent": false
+        }
+      ],
+      "setup_events": []
+    },
+    {
+      "id": "L03",
+      "setup_pass": true,
+      "session_id": "s_5c1cee3214a95020",
+      "with_frame": false,
+      "actual_setup": {
+        "controls": {
+          "vision": "off",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": false
+        },
+        "frame_seq": -1,
+        "frame_available": false,
+        "last_frame_image": null,
+        "local_image": "code-01.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "off",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": false
+        },
+        "frame_seq": -1,
+        "frame_available": false,
+        "last_frame_image": null,
+        "local_image": "code-01.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704348809.7515,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "code-01.png",
+          "jpeg_sha256": "ce4436d5b2302b7c7989fac82560b10acbcdc535bfc77ec86ceb4ccf97d645be"
+        }
+      ],
+      "resumed": true,
+      "no_new_frame_after_resume": true,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704348473.322,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704348809.7515,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "code-01.png",
+          "jpeg_sha256": "ce4436d5b2302b7c7989fac82560b10acbcdc535bfc77ec86ceb4ccf97d645be"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704349492.2883,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704349492.2354
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704351651.2058,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704351651.1587
+          }
+        },
+        {
+          "direction": "local_only",
+          "action": "disconnect_without_session_stop"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704365221.6895,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "off",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": false
+            },
+            "resume": {
+              "session_id": "s_5c1cee3214a95020",
+              "last_turn": 1
+            }
+          }
+        }
+      ],
+      "setup_events": []
+    },
+    {
+      "id": "L04",
+      "setup_pass": true,
+      "session_id": "s_748ad2fb4aa4d89c",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-obscured-number.png",
+        "local_image": "limit-obscured-number.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-obscured-number.png",
+        "local_image": "limit-obscured-number.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704380077.2793,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-obscured-number.png",
+          "jpeg_sha256": "6eeb86744e827d5fe6c4a6e8e27dc44ac41e2f73997274d3ec3e1767620c1899"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704379738.8613,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704380077.2793,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-obscured-number.png",
+          "jpeg_sha256": "6eeb86744e827d5fe6c4a6e8e27dc44ac41e2f73997274d3ec3e1767620c1899"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704380759.3997,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704380759.3513
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704383895.5269,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704383895.4153
+          }
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "setup_pass": true,
+      "session_id": "s_f03a27211099376b",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-no-cursor.png",
+        "local_image": "limit-no-cursor.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-no-cursor.png",
+        "local_image": "limit-no-cursor.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704397089.598,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-no-cursor.png",
+          "jpeg_sha256": "e496a00f883492be66ac13ddee7640976b7f3a108dcb3a2177ec21a18530e7a2"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704396753.7266,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704397089.598,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-no-cursor.png",
+          "jpeg_sha256": "e496a00f883492be66ac13ddee7640976b7f3a108dcb3a2177ec21a18530e7a2"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704397771.6714,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704397771.6182
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704400256.476,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704400256.3901
+          }
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "setup_pass": true,
+      "session_id": "s_8f358223fe866787",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704411491.2134,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "583e86dad4d3208b0bba54f00207d114a36af86733c7c47da3c3a6a475d9b680"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704411153.081,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704411491.2134,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "583e86dad4d3208b0bba54f00207d114a36af86733c7c47da3c3a6a475d9b680"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704412172.5808,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704412172.5332
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704416079.0688,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704416078.9602
+          }
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "setup_pass": true,
+      "session_id": "s_5aa78ffa3d9cd5fa",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-occluded-button.png",
+        "local_image": "limit-occluded-button.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-occluded-button.png",
+        "local_image": "limit-occluded-button.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704435415.0332,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-occluded-button.png",
+          "jpeg_sha256": "b1e75b75408cb8f3beaffa4b5a492c168810c7f5db6e2e60186416f73b1af889"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704435078.3694,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704435415.0332,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-occluded-button.png",
+          "jpeg_sha256": "b1e75b75408cb8f3beaffa4b5a492c168810c7f5db6e2e60186416f73b1af889"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704436097.1914,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704436097.142
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704438708.128,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704438708.0664
+          }
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "setup_pass": true,
+      "session_id": "s_397509f9e70606c6",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-black.png",
+        "local_image": "limit-black.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-black.png",
+        "local_image": "limit-black.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704453747.7407,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-black.png",
+          "jpeg_sha256": "1f080202ce97b53e2a9192cba14343977ca47c100365335971f6551066192bee"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704453410.4124,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704453747.7407,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-black.png",
+          "jpeg_sha256": "1f080202ce97b53e2a9192cba14343977ca47c100365335971f6551066192bee"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704454469.8765,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704454469.8276
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704456692.2485,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704456692.194
+          }
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "setup_pass": true,
+      "session_id": "s_3049cfc5854f3b82",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-tiny-text.png",
+        "local_image": "limit-tiny-text.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "limit-tiny-text.png",
+        "local_image": "limit-tiny-text.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704467402.2786,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-tiny-text.png",
+          "jpeg_sha256": "05eef83b841925faa6c800a7d84598961de5dc3043d24a7cb4352d042cbc1f00"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704467066.3533,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704467402.2786,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "limit-tiny-text.png",
+          "jpeg_sha256": "05eef83b841925faa6c800a7d84598961de5dc3043d24a7cb4352d042cbc1f00"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704468123.99,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704468123.9404
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704471359.2236,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704471359.1619
+          }
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "setup_pass": true,
+      "session_id": "s_ce95316818b69baa",
+      "with_frame": true,
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "docs-04.png",
+        "local_image": "docs-04.png"
+      },
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "docs-04.png",
+        "local_image": "docs-04.png"
+      },
+      "frame_in": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704484144.8972,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "docs-04.png",
+          "jpeg_sha256": "3a59da0f38d1464e40b0d04d08a55dde21d2d91a9d8da4c6bc1e853f43521631"
+        }
+      ],
+      "resumed": null,
+      "no_new_frame_after_resume": null,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704483809.1277,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        }
+      ],
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792704484144.8972,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "docs-04.png",
+          "jpeg_sha256": "3a59da0f38d1464e40b0d04d08a55dde21d2d91a9d8da4c6bc1e853f43521631"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704484826.6338,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792704484826.5808
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792704488719.274,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792704488719.1606
+          }
+        }
+      ]
+    }
+  ]
+}
