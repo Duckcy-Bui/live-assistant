@@ -110,3 +110,14 @@ qa_head/qa_dirty. Không gọi runtime từ nhánh khác rồi gắn nhãn main.
 module voice/VAD thật tùy chọn: thiếu faster_whisper/onnxruntime thì ghi skip;
 không tải model/cài GPU chỉ để xóa skip. Xem báo cáo kèm giới hạn và G2-TEST-PLAN
 mục 9 trước khi dùng làm bằng chứng.
+
+Bản chốt T4.4 dùng venv chung đã có đủ CPU VAD, không cài thêm:
+
+```bash
+/home/duckcy/work/live-assistant/.venv/bin/python -m bench.run_g2_checks --root /home/duckcy/work/live-assistant --qa-root /home/duckcy/work/live-assistant/.worktrees/la-qa --output bench/results/t4.4-main-e524d8f-final.json
+```
+
+Report này: 209 test Python + 6 DSP pass, không skip. Có kiểm voice/VAD CPU
+trên fixture, STT scripted/TTS/provider/trang giả; chưa mở micro/loa. Báo cáo
+ghi executable/version, tên ca lỗi (không payload), cây voice/config/profiles
+cùng app/brain và cờ source_stable. TMPDIR của test nằm trong project.

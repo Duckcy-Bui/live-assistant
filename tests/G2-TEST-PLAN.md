@@ -210,18 +210,21 @@ phải giữ UNRUN và báo riêng. Test công cụ đo/DSP không thay cho PRE 
 
 ## 9. Trạng thái bằng chứng T4.4
 
-- Runtime được kiểm trực tiếp từ main40efb13 đã gộp T4.1/L-26. Runner xác nhận
+- Runtime được kiểm trực tiếp từ main e524d8f đã gộp T4.1/L-26, adapter app
+  và voice (bản cuối trước bàn giao). Runner xác nhận
   đường dẫn import server thuộc cây chính; bộ QA/bench lấy từ nhánh la-qa qua
   --qa-root vì chưa gộp. Report ghi riêng hai HEAD và dirty flag.
-- Báo cáo bench/results/t4.4-main-40efb13.json: QA123, app WS44, engine11,
-  session15, config6, DSP6 pass. Một module voice/VAD thật skip vì thiếu
-  faster_whisper trong venv QA; không suy ra voice thật đã được kiểm.
+- Báo cáo chốt bench/results/t4.4-main-e524d8f-final.json: QA124, app WS50,
+  engine11, session15, config7, adapter2, DSP6 pass (215 tổng, không skip).
+  Venv chung có sẵn thư viện, VAD CPU trên âm fixture và vòng voice/brain thật
+  đã chạy; STT scripted, TTS/LLM/provider/trang vẫn giả. Không có chất lượng
+  Whisper/giọng đọc/model hoặc số đo âm thanh thiết bị thật từ các test này.
 - 8 ca QA tests/integration/test_app_brain.py dùng AppSession, BrainSession,
   Engine, AsyncProvider, Ledger thật; chỉ giả HTTP (MockTransport), voice và
   trang. Kiểm cache xác nhận qua tuổi 5s/promote, không audio trước final,
   noACK/seq sai/timeout, resume khi chờ ảnh, pause và phí bản soạn bị bỏ;
-  thêm clock playback từ app đi vào bench L-21. Report bản chốt kèm hậu tố
-  -final ghi số QA sau ca clock bổ sung. Đây chưa phải trình duyệt/âm thanh thật.
+  thêm clock playback từ app đi vào bench L-21. Đây chưa phải trình duyệt
+  hoặc âm thanh thiết bị thật.
 - tests/integration/test_brain_budget.py kiểm trần prep20đ dùng chung LLM/TTS,
   unknown không refund, trần ngày khi promote, HTTP401 không hedge và stream
   aclose khi hủy. Ca truncated-stream tắt hedge riêng để kiểm reserve1attempt;
@@ -235,3 +238,13 @@ phải giữ UNRUN và báo riêng. Test công cụ đo/DSP không thay cho PRE 
 - Chưa chạy phiên10phút/owner/model thật, chưa đối soát shop. G2-01..05 vẫn
   UNRUN; T4.6 thực hiện các phép đo này trước khi nghiệm thu. Giữ báo cáo cũ
   để truy nguồn; báo cáo offline xanh không tự chấm đạt nghiệm thu.
+
+Lịch sử report: main40efb13 pass với venv QA có một module skip; main5068ac0
+trong venv chung ghi app49pass/1fail, chưa giữ được ID lỗi ở runner cũ. Giữ
+nguyên report này; bản runner mới lưu failed_cases không payload. Trên main
+e524d8f, app chạy tách lại50/50 và report đầy đủ50/50; không kết luận nguyên
+nhân lỗi lịch sử đã được xác định chỉ từ việc chạy lại xanh.
+
+Kiểm lại detached5068ac0 cùng venv: app50/50 pass; xem
+bench/results/t4.4-recheck-5068ac0.json. Lỗi lịch sử không tái hiện được,
+nguyên nhân vẫn chưa rõ; không xóa hoặc chuyển báo cáo lỗi cũ thành PASS.
