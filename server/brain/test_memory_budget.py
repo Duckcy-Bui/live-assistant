@@ -100,3 +100,57 @@ async def test_actual_overrun_blocks_further_admission_without_hiding_money(env)
     ledger.settle('r',201,'estimated');ledger.close_memory('g')
     assert ledger.snapshot()['total_vnd']==201
     assert not ledger.begin_memory('new',p,summary=True,speak=False)
+
+
+@pytest.mark.anyio
+async def test_delayed_tts_window_outlives_group_hold_after_restart(env,tmp_path):
+    ledger,p,clock=env
+    p=replace(p,max_speech_groups=1)
+    assert ledger.begin_memory('g',p,summary=True,speak=True)
+    clock.advance(120)
+    assert await ledger.reserve_memory('tts',5,'g','tts',p)
+    ledger.mark_unknown('tts')
+    again=BudgetLedger(tmp_path/'ledger',20000,clock=clock,memory_policy=p)
+    clock.advance(3479)
+    assert again.memory_snapshot(p)==dict(generations=1,speeches=1,held_vnd=60,memory_vnd=5)
+    clock.advance(1)  # nhóm hết hạn; request TTS mới 3480 giây tuổi
+    assert again.memory_snapshot(p)==dict(generations=0,speeches=1,held_vnd=0,memory_vnd=5)
+    assert not again.begin_memory('next',p,summary=False,speak=True)
+    clock.advance(119)
+    assert not again.begin_memory('next',p,summary=False,speak=True)
+    clock.advance(1)
+    assert again.memory_snapshot(p)==dict(generations=0,speeches=0,held_vnd=0,memory_vnd=0)
+    assert again.begin_memory('next',p,summary=False,speak=True)
+    assert again.snapshot()['total_vnd']==5  # unknown ngày không bị cửa sổ giờ xóa
+
+
+@pytest.mark.anyio
+async def test_midnight_preserves_memory_hold_and_hourly_unknown(env):
+    ledger,p,clock=env
+    p=replace(p,hour_vnd=100)
+    ledger.memory_policy=p
+    ledger.day=lambda:'2026-10-22'
+    assert ledger.begin_memory('g',p,summary=True,speak=True)
+    assert await ledger.reserve_memory('llm',20,'g','llm',p)
+    ledger.mark_unknown('llm')
+    clock.advance(1);ledger.day=lambda:'2026-10-23'
+    assert ledger.snapshot()['total_vnd']==0
+    assert ledger.memory_snapshot(p)==dict(generations=1,speeches=0,held_vnd=45,memory_vnd=20)
+    assert not await ledger.reserve('too_much',36)
+    assert await ledger.reserve('fits',35)
+
+
+@pytest.mark.parametrize('jump',['wall_back','reboot'])
+def test_clock_discontinuity_does_not_free_memory_holds(env,tmp_path,jump):
+    ledger,p,clock=env
+    p=replace(p,max_generations=1)
+    assert ledger.begin_memory('g',p,summary=True,speak=True)
+    wall=clock.wall()
+    clock.advance(3601)
+    if jump=='wall_back': clock.epoch-=7200
+    else:
+        clock.now=10
+        clock.epoch=wall+3601-clock.now
+    again=BudgetLedger(tmp_path/'ledger',20000,clock=clock,memory_policy=p)
+    assert again.memory_snapshot(p)==dict(generations=1,speeches=0,held_vnd=65,memory_vnd=0)
+    assert not again.begin_memory('next',p,summary=True,speak=False)

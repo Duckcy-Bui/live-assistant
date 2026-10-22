@@ -11,6 +11,7 @@ from server.brain.memory import empty_content
 from server.brain.memory_policy import MemoryPolicy
 from server.brain.memory_schema import MemoryError, content, parse_summary
 from server.brain.memory_store import MemoryStore
+from server.brain.test_observe_budget import FakeClock
 
 
 VALUE = {**empty_content(), 'title': 'Kiểm thử', 'pending': ['Chưa chạy test'],
@@ -87,6 +88,35 @@ def test_delete_invalidates_old_epoch_across_store_restart(store):
         restarted.save('chung',note['id'],'session-1',VALUE,SCOPE,epoch=epoch,revision=0,confirmed=True)
     assert restarted.previous('chung', 'new') is None
     assert store.state('code')['epoch'] == 0
+
+
+def test_confirmed_edit_renews_expiry_but_read_after_restart_does_not(tmp_path):
+    clock=FakeClock();store=MemoryStore(tmp_path/'memory',now=clock.wall)
+    original=save(store)
+    clock.advance(29*86400)
+    edited=save(store,note=original,value={**VALUE,'goal':'Đã sửa có xác nhận'})
+    assert edited['created_at']==original['created_at']
+    assert edited['expires_at']==clock.wall()+30*86400
+    store=MemoryStore(store.root,now=clock.wall)
+    clock.advance(86400)  # mốc hết hạn cũ không xóa bản đã sửa
+    assert store.cleanup()=={}
+    assert store.get('chung',edited['id'])[0]==edited
+    clock.advance(29*86400-1)
+    assert store.previous('chung','next')['expires_at']==edited['expires_at']
+    clock.advance(1)
+    assert store.previous('chung','next') is None
+    assert store.cleanup()=={'chung':1}
+
+
+def test_wall_rollback_rejects_edit_without_mutating_note_or_epoch(tmp_path):
+    clock=FakeClock();store=MemoryStore(tmp_path/'memory',now=clock.wall)
+    note=save(store);state=store.state('chung')
+    path=store.root/'chung'/(note['id']+'.json');before=path.read_bytes()
+    clock.epoch-=1
+    with pytest.raises(MemoryError,match='clock_error'):
+        save(store,note=note,value={**VALUE,'goal':'Không được ghi khi giờ lùi'})
+    assert path.read_bytes()==before
+    assert store.state('chung')==state
 
 
 def test_disable_keeps_local_note_but_blocks_recall_and_save(store):
