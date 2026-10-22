@@ -56,8 +56,9 @@ class Rig:
     async def feed(self, x: np.ndarray, realtime=False):
         pcm = to_pcm16(x)
         for i in range(0, len(pcm), 640):
-            await self.s.feed_mic(pcm[i:i + 640], T0 + self.pos_ms)
             self.pos_ms += 20
+            # như trang thật (L-30): t_ms = Date.now() lúc nhận gói từ worklet = CUỐI gói
+            await self.s.feed_mic(pcm[i:i + 640], T0 + self.pos_ms)
             await asyncio.sleep(0.02 if realtime else 0)
 
     async def silence(self, sec, realtime=False):
@@ -400,3 +401,31 @@ def test_speech_start_reports_prev_state_and_was_speaking():
     r = asyncio.run(go())
     ev = r.ev('user.speech_start')[0]
     assert ev['prev_state'] == 'speaking' and ev['was_speaking'] is True and ev['barge_in'] is True
+
+
+def test_l30_t_ms_is_end_of_packet():
+    """Gói đầu tiên mang t_ms = T0 + 20 (cuối gói). Mẫu 0 của luồng phải quy về T0, không phải T0 + 20."""
+    async def go():
+        r = Rig()
+        s = r.make()
+        await r.feed(np.zeros(320 * 5, np.float32))   # 5 gói 20 ms
+        return s
+    s = asyncio.run(go())
+    assert s._t_ms_at(0) == T0
+    assert s._t_ms_at(320 * 2 + 160) == T0 + 50
+    assert s.last_end_ms == T0 + 100
+
+
+def test_l30_without_t_ms_uses_receive_time_as_end():
+    import time as _t
+
+    async def go():
+        r = Rig()
+        s = r.make()
+        before = _t.time() * 1000
+        await s.feed_mic(b'\x00\x00' * 320)
+        after = _t.time() * 1000
+        return s, before, after
+    s, before, after = asyncio.run(go())
+    assert before - 20 <= s._t_ms_at(0) <= after - 20 + 1
+    assert before <= s.last_end_ms <= after + 1
