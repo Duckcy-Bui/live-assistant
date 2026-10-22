@@ -114,3 +114,7 @@
 2026-10-23T05:06:29+07:00 — Bắt đầu T4.78 trả tiền theo GO la-lead05:06: đúng script b4fe690 trên la-brain-t4.78, tối đa24POST Haiku4.5/cap300đ qua ledger; plan/prompt/profile từmain v5, usage trước/sau keybrain riêng. Gặp lỗi/unknown/quỹ thìdừng, khôngretry. Không GPU/8770.
 
 2026-10-23T05:12:19+07:00 — T4.78 GO05:06 hoàn tất, commit213c704d67a2a58496caf27cf7ad33f1f03170fc (parentb4fe690). 24/24POST HTTP200/complete/estimated, unknown0; ledger205,94275đ/shop200,551đ/lệch+2,6885%, cap300đ. B tăng361input/cặp. Đã trả slot05:07:57+07, khôngAPIthêm/GPU/8770. Báo cáo+nguyênvăn24câu đã pin, chờla-po chấmdấuthanh, không tựđổikíchthước.
+
+2026-10-23T05:30:46+07:00 — Bắt đầu T4.84/L-46 trên la-brain-t4.84 từ main6551d85: hoãn hedge chỉ khi bị trần soạn sẵn, mở sau promote qua ngân sách ngày; test timer giả N03/ngày hết. Chỉ test lẻ brain, không API/GPU/8770 trong lần đo E.
+
+2026-10-23T05:34:52+07:00 — T4.84/L-46 xong source/test d5ae816f2ad2cd54756f9dda71c1decc6c71636b (la-brain-t4.84, nền6551d85). 73 test brain liên quan PASS; N03 có request hedge sau promote và đủ câu, ngày hết vẫn từ chối; không gửi muộn sau cancel/winner/deadline. Đã gửi lead và nhờ la-voice review chéo. Chưa gộp; không API/key thật/GPU/8770, chỉ test lẻ trong E.

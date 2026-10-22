@@ -228,3 +228,11 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - T4.78-REPORT.md +T4.78-ANSWERS.md (24câu nguyênvăn, kiểm từngký tự vớiJSON), t4.78-result.json/t4.78-plan-20261023.json/t4.78-analysis-20261023.json. Allsource/artifacthash/24ID/matrix/tiềntừngusageDecimal/unknown0 kiểmPASS offline.
 - Quan sát sơ bộ đểla-pochấm: D02 A dùngmàu/mầu3lần, B dùngmẫu3lần nhưngcả6vẫn'lựa chọn' thay'lượt'. G01 phủnhậnnhãn ởR21(A),R13(B). Quickmustinclude G01cả6passchuỗi khôngchứngminhđúng; C03/D01 cầnchấmsố/ý/điềukiện. Không kếtluậnphóngảnhđạt haytựđổiconfig.
 - Bước tiếp leadreview/gộp vàgiao la-pođọc T4.78-ANSWERS.md. Không cóGO chạytiếp, khôngAPIthêm. Dùngscriptplanmodechỉkhicần, không--run. Không cầntestlại mã khôngđổi; kiểmartifactđãPASS.
+
+### 2026-10-23T05:34:52+07:00 — T4.84 sẵn review
+- Nhánh la-brain-t4.84, commit sạch `d5ae816f2ad2cd54756f9dda71c1decc6c71636b`, nền main6551d85. Không gồm các nhánh thử nghiệm khác; chưa gộp main.
+- Ledger.reserve_with_reason lấy reserved/duplicate/budget/speculative_cap trong transaction; public reserve vẫn bool. TurnBudgetGate.reserve_hedge chỉ hoãn do bucket40, chờ promote rồi reserve lại ngày cùng id. TrackedGate giữ mapping tiền. TTS reserve không đổi.
+- Engine dừng attempt chưa gửi khi cancel/winner/deadline, không đưa vào nhóm drain và không gửi muộn. HTTP đã gửi giữ L36; giữ hai attempt, hedge3,9, deadline L44/L25. TTFT từ lúc gửi sau admission.
+- 73 test liên quan PASS: test_deferred_hedge10, runtime/session/after_text_deadline41, cancel_cost/drain_notice13, cost_tracker9. N03 timer giả 0/3,9/4,07/8,021/8,2 thành công; daycap/race/cancel/winner/deadline cũng qua. Notes server/brain/T4.84-NOTES.md và contract brain.md có chi tiết.
+- Lệnh: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m unittest server.brain.test_deferred_hedge -q. Chỉ test lẻ khi E đang chạy, không cả server, API, key thật, GPU, port8770.
+- Đã dùng Herdr gửi lead hash và nhờ la-voice review chéo. Tiếp nhận review, sửa bằng commit nối tiếp nếu có; lead tự gộp/đo thật khi có GO. Không WIP/stash.

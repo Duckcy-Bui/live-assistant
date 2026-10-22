@@ -288,3 +288,9 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Sau đủca hoặc chặn: chờEOFdrain, Ctrl+C đúnglauncher, kiểmGPU0/8770/PIDworker, usageaftershutdown/diff, copytrace+SHA và commitT4.83-E-REPORT+JSON. Không chạy thêmlimits/soak hoặcmodelthử.
 
 2026-10-23T05:22:53+07:00 — T4.83 E RUNNING: main7dd3340 app sạch, startup05:22:21, launcherPTY82206/server1567639/worker1567750 ready; runnerPTY72241 guidance22coral/fresh/JPEG90/cap1000. Usagebefore1511.77đ,trace346202/log12305. Tắt đúng82206 sau EOF, cleanup/usageaftershutdown/diff/commitT4.83-E; không API/GPU khác.
+
+2026-10-23T05:26:43+07:00 — E N03provider_error: primaryaca37d48 header_timeout8021ms/noheader/HTTPunknown; hedgea7b61072 budget_denied chưa gửi. N03audio0/0,reasonerror,latencynull; shopcase+4.3875đ,khôngretry. Đãbáolead,tiếpplanvìchưalỗilặp; cònlauncher82206/runner72241/server1567639/worker1567750.
+
+2026-10-23T05:30:54+07:00 — T4.83 E gầnxong: 21ca/2prelude,shop+196.7355đ; chỉN03header_timeout chưaheader (8s),hedgebudgetdenied,noretry;G01/G05 ảnhmớiđãgửi/ACK. Tiếp chờ72241exit,drain,Ctr+C82206,cleanupGPU/8770/PID1567639/1567750,GETaftershutdown/diff vàhashreport.
+
+2026-10-23T05:31:52+07:00 — E runtimeXONG22ca+2prelude,runner72241exit0;Ctrl+C82206exit0,cleanup05:31:33 server1567639/worker1567750 tắt/socket/pidfilemất/GPU0/8770trống,đãtrảslot. Shop205.2895đ/ledger222.7989đ +8.53%/withintrue;unknownDelta21.4094đ N03header_timeout/noheader,khônggán0. ĐanghậukiểmJSON/traceSSE/logcaptured/reportT4.83-E;khôngAPI/GPUmới.

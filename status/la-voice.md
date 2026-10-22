@@ -116,3 +116,4 @@
 - 2026-10-23 04:03 T4.70 xong (fec03dc): chạy thật fixture VieNeu WER 2,4% (TTS, không phải owner); GPU đã trả. Đã báo la-lead
 - 2026-10-23 04:21 bắt đầu T4.76: sửa ghi chú --diff của shop_usage theo L-43
 - 2026-10-23 04:22 T4.76 xong (f7f0708): ghi chú --diff shop_usage theo L-43; đã báo la-lead
+- 2026-10-23 05:35 bắt đầu review chéo T4.84/L-46 (la-brain d5ae816), chỉ đọc + test lẻ offline
