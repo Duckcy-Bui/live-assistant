@@ -1,6 +1,8 @@
-# Lệnh nói tiếng Việt — chuẩn bị giai đoạn 3
+# Lệnh nói tiếng Việt — giai đoạn 2 và chuẩn bị giai đoạn 3
 
-T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa chuẩn bị tình huống thử. Căn cứ: PLAN.md, L-08, **L-10–L-14**, `profiles/manifest.toml`, `docs/spec/ui-copy.md`. Đây là đặc tả hành vi; chưa chứng minh tính năng đã chạy. Các mã VC bên dưới là mã tài liệu, không phải tên message WebSocket mới.
+T3.1, cập nhật T4.5 ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa chuẩn bị tình huống thử. Căn cứ: PLAN.md, L-08, **L-10–L-22**, `profiles/manifest.toml`, `docs/spec/ui-copy.md`. GĐ1 và các ngưỡng đã được chủ dự án duyệt; đây vẫn là đặc tả, chưa chứng minh tính năng đã chạy. Các mã VC là mã tài liệu, không phải tên message WebSocket mới.
+
+VC-15 là cách gửi ngay từ GĐ2. Các nhóm nhớ việc, đổi hồ sơ bằng giọng và nói chen được kiểm chứng ở GĐ3; nút điều khiển L-10 và phím gửi vẫn là lối thao tác trong GĐ2.
 
 ## 1. Quy tắc nhận lệnh
 
@@ -12,6 +14,7 @@ T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa ch
 - Tạm dừng nghe/nhìn và dừng phiên không cần hỏi xác nhận thêm khi ý định đã rõ. Lặp lệnh đặt trạng thái giữ nguyên trạng thái, không xóa ghi chú hay đặt lại tiền. Cùng một lượt được truyền lại chỉ xử lý một lần; hai yêu cầu “nói lại” được người dùng chủ động nói ở hai lượt là hai yêu cầu riêng, vẫn chịu ngân sách.
 - Theo L-10, **hủy câu trả lời** và **dừng phiên** là hai việc khác nhau. Nói chen có thể làm lời cũ ngừng ngay trước khi nhận dạng xong; việc đó chưa đồng nghĩa người dùng đã ra lệnh dừng phiên.
 - Với từ ngắn như “dừng”, dùng trạng thái phát lời **ngay trước khi người dùng bắt đầu nói chen**. Không đợi tới khi nhận dạng xong mới thấy loa đã ngừng rồi kết luận thiếu ngữ cảnh. Chốt ý định trên bản nhận dạng cuối; không lấy chữ tạm “dừng phiên” để kết thúc phiên khi cả câu có thể là “dừng phiên là gì?”. Cơ chế nói chen vẫn được ngừng âm thanh cũ sớm, độc lập với việc chốt lệnh.
+- L-17 bật soạn nền từ chữ STT tạm, nhưng phần đệm không được phát trước chốt lượt. L-22 chỉ cho mở bản soạn khi ngừng ≥700 ms và chữ đổi; STT tạm chạy ở 450 ms. Ngừng dưới 5 giây rồi nói tiếp vẫn một lượt: bỏ bản soạn cũ, đếm lại, không thi hành lệnh điều khiển chỉ vì thấy từ khóa tạm.
 - Micro đã tắt thì không thể nghe lệnh bật lại. Không giữ một luồng nghe bí mật để bắt “tiếp tục nghe”. Dùng nút hoặc phím tắt. GĐ2 dùng loa có thể chưa nghe lệnh nói trong lúc trợ lý phát lời theo L-09; nút và Esc vẫn dùng được.
 
 ## 2. Chuyển hồ sơ việc
@@ -60,10 +63,10 @@ T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa ch
 ### VC-09 — Nghĩ kỹ, dùng model nặng
 
 - **Cách nói:** “Nghĩ kỹ đi.”; “Suy nghĩ kỹ trước khi trả lời nhé.”; “Dùng model nặng cho câu này.”; “Nghĩ kỹ đi, vì sao bước này sai?”
-- **Chính sách model theo L-11:** chỉ yêu cầu nghĩ kỹ rõ ràng mới chọn Sonnet 5.5; không tự nâng model vì thấy câu khó. Lượt thường dùng Haiku 4.5. Nếu Sonnet chưa có chữ sau 5 giây, có thể mở Haiku dự phòng; lượt thường có yêu cầu Haiku thứ hai sau 3,9 giây. Mỗi lượt tối đa hai lần gọi, giới hạn chờ chữ đầu 8 giây và toàn lượt 12 giây; không dùng Gemini làm LLM. Thông báo “Đang nghĩ kỹ…” chỉ là trạng thái, không tính là tiếng trả lời có ích.
+- **Chính sách model theo L-11/L-22:** chỉ yêu cầu nghĩ kỹ rõ ràng mới chọn Sonnet 5.5; không tự nâng model vì thấy câu khó. Lượt thường dùng Haiku 4.5. Sonnet chưa có chữ sau 5 giây có thể mở Haiku dự phòng; lượt thường mở Haiku thứ hai sau 3,9 giây. Mỗi bản soạn tối đa hai attempt, mỗi phiên hai request LLM đồng thời; tối đa bốn bản soạn nền và 20đ/lượt, vượt thì chờ soạn một bản lúc chốt. Giới hạn chờ chữ đầu 8 giây/toàn lượt 12 giây theo contract brain; không dùng Gemini làm LLM. “Đang nghĩ kỹ…” chỉ là trạng thái, không phải tiếng trả lời có ích.
 - **Hành vi đề xuất:** câu có kèm câu hỏi áp dụng model nặng cho chính câu hỏi đó. Câu đứng riêng áp dụng cho câu hỏi đang chờ được xử lý; nếu không có câu hỏi chờ thì đánh dấu **một câu hỏi nội dung tiếp theo**. Không tự chạy lại một yêu cầu đã gửi hoặc đổi sang model nặng cho cả buổi. Cờ chờ chỉ dùng một lần, xóa khi đổi hồ sơ, dừng phiên hoặc mất kết nối; không tiêu thụ bởi lệnh điều khiển khác. Muốn phân tích lại câu đã trả lời thì người dùng phải nói rõ, chẳng hạn “Nghĩ kỹ lại câu hỏi vừa rồi”; việc này là lượt gọi mới và vẫn tính tiền.
 - **Câu đáp:** nếu đánh dấu câu sau: “Tôi sẽ nghĩ kỹ cho câu hỏi tiếp theo.” Nếu có câu hỏi ngay, trả lời nội dung trực tiếp; không thêm câu đệm chỉ để có tiếng sớm. Không báo đã dùng model nặng khi mới chỉ đặt cờ.
-- **Giới hạn:** ép model không vượt trần tiền, trạng thái dừng, quyền gửi dữ liệu hoặc lỗi nhà cung cấp. Nếu Haiku dự phòng thắng, giao diện phải báo model nhanh đã trả lời; không nhận câu đó do Sonnet tạo. Tính tiền cả lần gọi bị hủy hoặc thiếu usage theo L-11. Thời hạn xử lý không tự nới mục tiêu độ trễ lượt nặng; thay đổi mục tiêu vẫn chờ chủ dự án theo architecture.md.
+- **Giới hạn:** ép model không vượt trần tiền, trạng thái dừng, quyền gửi dữ liệu hoặc lỗi nhà cung cấp. Nếu Haiku dự phòng thắng, giao diện báo model nhanh đã trả lời; không nhận câu đó do Sonnet tạo. Tính tiền mọi bản soạn/attempt bị hủy hoặc thiếu usage. L-19/L-21 đã duyệt lượt nghĩ kỹ ≤10 giây từ `turn_final_ms`; lượt thường GĐ3 ≤3,5 giây. Không đổi nhãn lượt nghĩ kỹ sang thường khi dự phòng thắng.
 - **Dễ nhầm:** “Đừng nghĩ kỹ, trả lời ngắn thôi” không ép model nặng; “Cụm từ nghĩ kỹ đi có tự nhiên không?” là câu hỏi về cách viết. Độ dài câu trả lời không tự chứng minh đã chọn model nặng.
 
 ### VC-10 — Nói lại
@@ -107,7 +110,17 @@ T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa ch
 - **Câu đáp:** “Buổi này bạn đã {kết quả có căn cứ}.” Tiếp theo nói việc còn lại; không đọc dữ liệu riêng tư không cần thiết. Nếu phiên chưa có nội dung: “Buổi này chưa có nội dung để tóm tắt.” Nếu hết tiền: báo chưa tạo được bản tóm tắt mới, không bịa một bản như đã xử lý xong.
 - **Dễ nhầm:** “Tóm tắt buổi họp trong tài liệu này” là tóm tắt nguồn được chỉ định, không phải ký ức phiên; “Đừng tóm tắt buổi này” không tạo tóm tắt. “Tóm tắt rồi dừng phiên” là câu ghép, xử lý theo mục 7.
 
-## 7. Câu ghép, trạng thái và chi phí
+## 7. Gửi câu hỏi ngay
+
+### VC-15 — Gửi ngay bằng “xong”/“hết” ở cuối câu (L-17)
+
+- **Cách nói:** “Lỗi này nói gì, xong.”; “Chỉ giúp tôi bước tiếp theo, hết.”; khi đã có câu hỏi đang chờ: “Xong.” hoặc “Hết.”
+- **Hành vi:** hiểu từ cuối là dấu người dùng chủ động gửi, chốt ngay thay vì đợi đủ 5 giây. Bỏ đúng từ dấu kết thúc khỏi câu hỏi gửi model và lịch sử nội dung; giữ nguyên phần câu hỏi. Chốt một lần, dùng bản soạn hợp lệ nếu có; không gọi thêm chỉ để lặp yêu cầu đã chuẩn bị. Nếu bản cũ bị hủy hoặc nội dung thay đổi, chỉ phát câu trả lời hợp với nội dung chốt. Không phát trước `turn_final_ms`.
+- **Câu đáp:** không đọc “đã gửi”; giao diện hiện “Đã gửi câu hỏi.” rồi phát câu trả lời khi sẵn sàng. Nếu không có câu hỏi đang chờ: “Chưa có câu hỏi đang chờ gửi.” Không gửi marker đơn lẻ thành câu hỏi cho model.
+- **Dễ nhầm:** “Công việc chưa xong”, “Dung lượng đã hết”, “Đọc chữ hết”, “Viết câu có từ xong” là nội dung, không tự chốt hoặc xóa từ. “Xong rồi hãy dừng” không có marker ở cuối. Nếu không chắc đó là nội dung hay dấu gửi, không cắt chữ; có thể tiếp tục chờ hoặc hỏi rõ. Lời trích/âm trợ lý/ảnh có chữ xong không chốt lượt. “Hết” không thay cho dừng phiên.
+- **Phím tương đương:** Enter/Space trên vùng điều khiển trang khi có lượt chờ. Không chặn thao tác gõ, phím lặp do giữ phím, bộ gõ tiếng Việt hoặc hộp thoại trình duyệt/GNOME; không gửi hai lần cùng lượt. Micro đã tắt thì không thể dùng marker nói để bật lại.
+
+## 8. Câu ghép, trạng thái và chi phí
 
 | Tình huống | Cách xử lý đề xuất cho la-brain |
 |---|---|
@@ -120,11 +133,11 @@ T3.1, ngày 22/10/2026. Dành cho la-brain nhận diện ý định và la-qa ch
 | Đã hết ngân sách nhưng người dùng nói “nghĩ kỹ đi” | Không gọi model; nêu giới hạn tiền. Lệnh dừng/tạm dừng vẫn phải hoạt động |
 | Lệnh trùng do gửi lại sau mất kết nối | Chỉ áp dụng một lần; không tự bật nguồn, lặp âm thanh hay cộng thêm cuộc gọi |
 
-Các dòng có nhãn **đề xuất** làm rõ hành vi chưa được L-08/L-10 quyết định hết; la-lead review trước khi la-brain chốt cách triển khai. Không thêm ngưỡng độ tin cậy nhận dạng hoặc thời gian thực thi mới ở tài liệu này. Ngưỡng nói chen và thời gian phản hồi theo `acceptance.md`; thời gian tạm dừng đề xuất vẫn theo L-04.
+Các dòng có nhãn **đề xuất** là chi tiết hành vi để la-lead/la-brain đối chiếu contract, không phải ngưỡng đang chờ chủ dự án. L-18 đã duyệt các ngưỡng L-04; ngưỡng nói chen, tạm dừng và thời gian phản hồi theo `acceptance.md`. Không thêm ngưỡng độ tin cậy nhận dạng hoặc thời gian thực thi mới ở tài liệu này.
 
 Mọi lần gọi model/TTS phát sinh từ nghĩ kỹ, nói lại, nhớ việc hoặc tóm tắt đều chịu ngân sách chung, kể cả thử lại. Không gọi model chỉ để tạo câu xác nhận điều khiển rõ ràng. Khi cần báo dừng mà không còn được gọi TTS, dùng chữ trên giao diện; không đọc key hoặc dữ liệu riêng tư thành tiếng.
 
-## 8. Bảng đối chiếu cho người triển khai
+## 9. Bảng đối chiếu cho người triển khai
 
 | Ý định | Đích xử lý | Ràng buộc |
 |---|---|---|
@@ -137,13 +150,16 @@ Mọi lần gọi model/TTS phát sinh từ nghĩ kỹ, nói lại, nhớ việc
 | VC-12 | `session_stop` theo L-10 | Dừng nguồn và chặn gọi mới; chỉ bật lại bằng nút/phím tắt |
 | VC-13 | Ghi chú buổi trước của hồ sơ hiện tại | Thiếu ghi chú thì nói rõ, không bịa |
 | VC-14 | Tóm tắt phiên hiện tại | Không tự lưu hoặc kết thúc phiên |
+| VC-15 | Chốt lượt gửi ngay | Marker cuối câu có chủ ý; bỏ marker, không gửi trùng, không nhầm với dừng phiên |
 
 la-brain chuyển yêu cầu điều khiển cho tầng kết nối và voice; không chỉ yêu cầu model nói “đã dừng” mà bỏ qua thay đổi trạng thái thật. Tên trường và xác nhận trên dây theo contract do la-lead gộp; các tên mới ngoài L-10 cần đối chiếu contract, không suy ra trực tiếp từ mã VC.
 
-## 9. Chuẩn bị kiểm thử
+## 10. Chuẩn bị kiểm thử
 
 Với mỗi VC, la-qa chuẩn bị ít nhất một cách nói chuẩn, một biến thể tự nhiên, một câu phủ định/nhắc đến lệnh và trạng thái trước/sau. Chấm **ý định và tác động thật**: đúng câu trả lời mẫu mà không đổi đúng trạng thái vẫn là lỗi. Dùng hồ sơ, âm thanh giả và ảnh mẫu trong `tests/fixtures/`; không dùng màn hình cá nhân.
 
 Kiểm tra riêng: “dừng” khi đang phát và khi im; “dừng phiên” khi đang phát hoặc đang chờ; gói lời đến muộn sau hủy; lệnh bật nghe khi micro tắt; tiếp tục nhìn khi nguồn đã hết; nghĩ kỹ chỉ một câu; nói lại sau bị ngắt; thiếu ghi chú; hết ngân sách; câu trích dẫn từ ảnh; lệnh lặp sau nối lại; câu ghép mâu thuẫn. Đo thời gian bằng các mốc đã chốt trong acceptance, không dùng câu xác nhận nhanh làm bằng chứng tác động đã xảy ra.
+
+VC-15 cần thử cả xong/hết có chủ ý và thuộc nội dung, marker đơn lẻ có/không có câu chờ, nhấn Enter/Space ở vùng điều khiển và trong ô nhập. Thử ngừng dưới 5 giây rồi nói tiếp, nhiều lần STT ra cùng chữ, đạt 4 bản soạn hoặc 20đ, hủy khi có byte TTS tới muộn: không phát trước chốt, không gửi trùng, ghi đủ tiền mọi bản bỏ.
 
 T3.1 chỉ bàn giao đặc tả. Chưa có số đo nhận đúng lệnh, chưa có kiểm thử giọng thật và chưa nghiệm thu GĐ3.
