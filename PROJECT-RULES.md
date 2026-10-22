@@ -22,6 +22,9 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 | B6 | Chỉ gửi **1 khung hình mới nhất**, và chỉ khi màn hình đổi. System prompt ngắn, lịch sử được tóm tắt. Lý do: cache không ăn khi gọi qua shop |
 | B7 | Key nằm ở `~/.config/shopaikey/key` (quyền 600). Key gọi được 182 model, trong đó có Claude. Cổng kiểu Anthropic: `https://api.shopaikey.com`, đường dẫn `/v1/messages`, xác thực bằng `Authorization: Bearer` |
 
+| B8 | **Chờ im lặng khoảng 5 giây mới chốt lượt** (L-17). Trong lúc chờ, app soạn sẵn câu trả lời ở nền. Muốn gửi ngay thì nói "xong"/"hết" hoặc bấm Enter/Space |
+| B9 | Lượt thường dùng Haiku 4.5; lệnh "nghĩ kỹ" dùng Sonnet 5.5 (≤10 s); hedge cùng họ Claude (L-11, L-19) |
+
 ## C. Chi phí
 | Mã | Nội dung |
 |---|---|
@@ -35,7 +38,7 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 |---|---|---|---|
 | D0 | Ngày 0: dựng repo, watchdog, tự chạy lại sau khi bật máy, thử khởi động lại một lần | tối 22/10 | Không cần làm gì |
 | D1 | GĐ0: thử từng linh kiện (Whisper, TTS, VAD, tiếng vọng) | sáng 23/10 | Nghe thử, chọn giọng |
-| D2 | GĐ1: thiết kế chi tiết | 23/10 | **Duyệt** |
+| D2 | GĐ1: thiết kế chi tiết | **Đã duyệt 22/10** (L-17..L-21) | Xong |
 | D3 | GĐ2: MVP. Từ lúc nói xong đến lúc nghe được câu đầu tiên ≤6 s | 24–25/10 | **Nghiệm thu** |
 | D4 | GĐ3: cảm giác liên tục. Câu đầu ≤3,5 s (lượt nhẹ) và ≤5 s (lượt nặng), nói chen thì dừng trong ≤0,5 s, ≤7.000đ/giờ | 26–27/10 | **Nghiệm thu** |
 | D5 | GĐ4: dùng hằng ngày, có 3 ngày dùng thử | 28/10 – khoảng 01/11 | **Nghiệm thu, nhận bàn giao** |
