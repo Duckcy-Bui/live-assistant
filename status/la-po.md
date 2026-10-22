@@ -127,3 +127,5 @@
 - 2026-10-23 04:50:36 +0700 — BẮT ĐẦU T4.81: cập nhật readiness/go-no-go theo C,T4.55,T4.56,Soak4,T4.70; giữ trống số D đang đo,chỉdocs. KhôngAPI/GPU/server; v6c309ec6 giữ ứng viên chưagộp.
 
 - 2026-10-23 04:53:48 +0700 — XONG T4.81: bcf014eadde3839bf32e640edbb2c61456d5ea78, chỉ readiness/go-no-go; T4.56 1WS696,9s/30lượtall_ok, C 0/20 và T4.56 0/30 lượt quá 6 giây, bađối soát−0,02%, C17/20+giới hạn7/10, T4.58 9/9nguồn giả,Soak4/WERtool đãkiểm; ôDgiữtrống. Đối chiếuJSON/commit,26link/anchor,scope/diff đạt; khôngAPI/GPU/server/key,0đ.
+
+- 2026-10-23 05:09:38 +0700 — BẮT ĐẦU T4.80 chấm D: nguồn b311a4b; 22 hướng dẫn so C và 10 giới hạn so T4.55, chỉ docs/offline. Ghi lỗi dấu NFD/monospace G01 cho A/B/C/D, không tự sửa ảnh/điểm cũ. Không API/GPU/server.

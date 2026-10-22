@@ -110,3 +110,5 @@
 2026-10-23T04:34:44+07:00 — Bắt đầu T4.78 chỉ soạn script offline trên la-brain-t4.78 từ main88c46b9 (v5). 4ca×2kíchthước×3lần, 24POST dự kiến/cap300đ; fixtureJPEG90/Lanczos, prompt/profilemain, khôngSTT. Chưa GO, khôngAPI/key/GPU/8770.
 
 2026-10-23T04:44:18+07:00 — T4.78 script offline xong b4fe690ef53c5089c688b7663a2d13c9246a84f7 trên la-brain-t4.78 từ88c46b9. 13test+2subtest PASS4,06s; đủ24request giả/ma trận/ảnh/prompt/v5/ledger/usage/fence/quỹ/drain. CHƯA chạy trả tiền, chờ T4.56 xong và GO riêng; không key thật/API/GPU/8770.
+
+2026-10-23T05:06:29+07:00 — Bắt đầu T4.78 trả tiền theo GO la-lead05:06: đúng script b4fe690 trên la-brain-t4.78, tối đa24POST Haiku4.5/cap300đ qua ledger; plan/prompt/profile từmain v5, usage trước/sau keybrain riêng. Gặp lỗi/unknown/quỹ thìdừng, khôngretry. Không GPU/8770.
