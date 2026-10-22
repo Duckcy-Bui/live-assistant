@@ -90,7 +90,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.traces = []
         self.brain = BrainSession(self.ctx, self.voice, self.engine, self.catalog, trace=self.traces.append)
         self.voice.brain = self.brain
-    async def asyncTearDown(self): await self.brain.close()
+    async def asyncTearDown(self):
+        await self.brain.close()
+        release = getattr(self.provider, 'release', None) or getattr(self.provider, 'wait', None)
+        if release: release.set()
+        await self.engine.wait_drained()
     def partial(self, revision=1, text='Hỏi thử một câu.', turn=1):
         return {'type': 'user.utterance_partial', 'utt_id': turn, 'turn': turn, 'revision': revision,
                 'text': text, 'profile_epoch': 1, 'speech_end_mono_ns': time.monotonic_ns()-800_000_000,
@@ -105,6 +109,8 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                  'turn_final_ms': time.time()*1000}
         await self.brain.on_voice_event(event)
         await asyncio.wait_for(asyncio.shield(self.brain.draft.task), 3)
+        pending=[s.tts for s in self.voice.streams if s.turn==event['turn'] and s.tts]
+        if pending: await asyncio.gather(*pending)
         return event
 
     async def test_prefetch_silent_until_final_then_promote_without_second_llm(self):
@@ -146,7 +152,10 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.brain.on_voice_event(self.partial())
         await asyncio.sleep(.07)
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
-        self.assertEqual(self.provider.active,0)
+        self.assertEqual(self.provider.active,2)
+        self.assertEqual(len(self.engine.draining),2)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],10)
+        self.provider.release.set(); await self.engine.wait_drained()
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
         self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
@@ -218,6 +227,8 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.final(p)
         self.assertEqual(self.brain.draft.error, 'first_text_timeout')
         self.assertEqual(self.provider.calls,1)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.provider.release.set(); await self.engine.wait_drained()
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
         self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
@@ -230,6 +241,8 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.brain.draft.finished)
         await self.final(p)
         self.assertEqual(self.provider.calls,2)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.provider.release.set(); await self.engine.wait_drained()
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
         self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))

@@ -61,6 +61,7 @@ def interrupted_usage(last_usage, usage_source, output_bytes, bytes_at_usage, in
     if last_usage is None:
         return Usage(input_bound, streamed_tokens(output_bytes)), {
             'input_source': 'request_bound', 'output_source': 'stream_utf8_div3'}
+    zero_input = last_usage.input_tokens + last_usage.cache_read_tokens + last_usage.cache_write_tokens == 0
     if usage_source == 'message_start':
         output = max(last_usage.output_tokens, streamed_tokens(output_bytes))
         output_source = 'stream_utf8_div3' if output_bytes else 'message_start'
@@ -68,5 +69,5 @@ def interrupted_usage(last_usage, usage_source, output_bytes, bytes_at_usage, in
         extra = output_bytes - bytes_at_usage
         output = last_usage.output_tokens + streamed_tokens(extra)
         output_source = 'usage_plus_stream_utf8_div3' if extra else 'usage'
-    return Usage(last_usage.input_tokens, output, last_usage.cache_read_tokens, last_usage.cache_write_tokens), {
-        'input_source': 'usage', 'output_source': output_source}
+    return Usage(input_bound if zero_input else last_usage.input_tokens, output, last_usage.cache_read_tokens, last_usage.cache_write_tokens), {
+        'input_source': 'request_bound_zero_usage' if zero_input else 'usage', 'output_source': output_source}

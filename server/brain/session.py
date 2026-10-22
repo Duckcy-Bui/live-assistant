@@ -92,6 +92,14 @@ class BrainSession(CommandRuntime):
                 self.request_ids.add(event['attempt_id'])
             upstream_trace(event)
             self.trace(event)
+            if event.get('type') == 'attempt_end' and event.get('discard_reason'):
+                update = asyncio.create_task(self._send_cost())
+                update.add_done_callback(lambda t: None if t.cancelled() else t.exception())
+            if event.get('type') == 'drain_warning':
+                task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
+                    'code': 'llm_drain_incomplete',
+                    'message': 'Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần.'}))
+                task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
         engine.trace = record
         self.observer = Observer(self, observe_policy)
 
@@ -256,7 +264,9 @@ class BrainSession(CommandRuntime):
             d.gate.promote()
             if d.heavy:
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
-                                     'message': 'Đang nghĩ kỹ.'})
+                                     'message': ('Đang dùng model nhanh cho câu hỏi này.'
+                                                 if self.engine.policy.heavy_model == self.engine.policy.light_model
+                                                 else 'Đang nghĩ kỹ.')})
             if d.frame_unavailable:
                 await self._frame_notice(d)
             for text in d.buffered:
@@ -460,4 +470,4 @@ class BrainSession(CommandRuntime):
             await self.observer.reset('close', disable=True)
             self.next_heavy = False
             await self._cancel('session_close')
-        await self.engine.provider.aclose()
+        await self.engine.aclose()

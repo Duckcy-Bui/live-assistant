@@ -304,6 +304,9 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         await self.brain.on_voice_event(self.partial(text='Câu hỏi đang soạn'))
         await asyncio.wait_for(started.wait(),1)
         await self.command('Dừng phiên',2)
+        self.assertEqual(self.provider.active,1)
+        self.assertEqual(len(self.engine.draining),1)
+        self.provider.release.set(); await self.engine.wait_drained()
         self.assertEqual(self.provider.active,0)
         self.assertEqual(self.provider.closed,1)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
@@ -363,6 +366,7 @@ class AppCommandTests(unittest.IsolatedAsyncioTestCase):
         from types import SimpleNamespace
         await fixtures.SessionTests.asyncSetUp(self)
         await self.brain.close()
+        self.engine = fixtures.BrainEngine(self.provider,self.ledger,self.rates,self.engine.policy)
         self.tts = FakeTts(ms_per_char=1)
         self.tts.cost_vnd = lambda *args, **kwargs: .5
         cfg = VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1))

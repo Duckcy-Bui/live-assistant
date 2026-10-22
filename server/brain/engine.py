@@ -1,5 +1,6 @@
-"""Hedge có một winner; cancel/timeout giữ tiền loser, không trộn text."""
+"""L-36: bỏ output, đọc nốt HTTP ở nền để lấy usage; chỉ đóng drain khi chạm trần."""
 import asyncio
+from collections import OrderedDict
 from dataclasses import dataclass, field, asdict
 import time
 from uuid import uuid4
@@ -11,22 +12,26 @@ from .usage_estimation import request_input_bound, interrupted_usage
 
 @dataclass(frozen=True)
 class Policy:
-    light_model: str = "claude-haiku-4-5-20251001"
-    heavy_model: str = "claude-sonnet-5-5"
-    light_hedge_model: str = "claude-haiku-4-5-20251001"
-    heavy_hedge_model: str = "claude-haiku-4-5-20251001"
+    light_model: str = 'claude-haiku-4-5-20251001'
+    heavy_model: str = 'claude-haiku-4-5-20251001'
+    light_hedge_model: str = 'claude-haiku-4-5-20251001'
+    heavy_hedge_model: str = 'claude-haiku-4-5-20251001'
     light_hedge_after_s: float = 3.9
     heavy_hedge_after_s: float = 5
     attempt_first_text_timeout_s: float = 8
     total_turn_timeout_s: float = 12
     close_timeout_s: float = .5
+    header_timeout_s: float = 8
+    stream_idle_timeout_s: float = 30
+    drain_timeout_s: float = 90
+    max_draining: int = 4
     hedge_enabled: bool = True
     max_output_tokens: int = 160
 
 
 @dataclass
 class Generation:
-    text: str = ""
+    text: str = ''
     model: str | None = None
     first_text_ms: float | None = None
     attempts: list = field(default_factory=list)
@@ -40,182 +45,218 @@ class BrainEngine:
         self.trace = trace or (lambda event: None)
         self.credit_to_vnd = credit_to_vnd
         self.reserve_estimator = reserve_estimator
-        self.busy = False
-        self.poisoned = False
+        self.busy = self.poisoned = self.closing = False
         self.pending = set()
+        self.draining = OrderedDict()
+        self._close_task = None
 
-    async def generate(self, prompt, *, on_text, system="", image=None, history=(), heavy=False, budget=None, policy=None):
-        if self.busy or self.poisoned:
-            raise ProviderError("engine_not_ready")
+    async def _abort(self, attempt, reason, policy):
+        if attempt['task'].done(): return
+        attempt['force_unknown'] = reason
+        attempt['task'].cancel()
+        self.trace({'type': 'drain_warning', 'level': 'WARNING', 'model': attempt['row']['model'],
+                    'attempt_id': attempt['row']['attempt_id'], 'outcome': reason, 'at_ms': time.time()*1000})
+
+        try:
+            await asyncio.wait_for(asyncio.shield(attempt['task']), policy.close_timeout_s * 2)
+        except TimeoutError:
+            self.poisoned = True  # Không mở HTTP mới khi cổng cũ không chịu đóng.
+
+    async def _detach(self, attempt, reason, policy):
+        if attempt['task'].done() or not attempt['deliver']: return
+        attempt['deliver'] = False
+        attempt['row']['discard_reason'] = reason
+        rid = attempt['row']['attempt_id']
+        self.draining[rid] = attempt
+        while len(self.draining) > policy.max_draining:
+            _, oldest = self.draining.popitem(last=False)
+            await self._abort(oldest, 'drain_capacity', policy)
+        if attempt['task'].done(): return
+        async def expire():
+            await asyncio.sleep(policy.drain_timeout_s)
+            await self._abort(attempt, 'drain_timeout', policy)
+        attempt['drain_timer'] = asyncio.create_task(expire())
+
+    async def wait_drained(self):
+        """Dùng khi shutdown/test cần chờ settle; không truyền cancellation vào HTTP."""
+        while self.pending:
+            await asyncio.shield(asyncio.gather(*tuple(self.pending), return_exceptions=True))
+
+    async def aclose(self):
+        self.closing = True
+        async def finish():
+            await self.wait_drained()
+            await self.provider.aclose()
+        if self._close_task is None:
+            self._close_task = asyncio.create_task(finish())
+        if not self.pending:
+            await asyncio.shield(self._close_task)
+        # Phiên đóng không chặn UI; task giữ provider sống tới khi mọi drain settle.
+
+    async def generate(self, prompt, *, on_text, system='', image=None, history=(), heavy=False, budget=None, policy=None):
+        if self.busy or self.poisoned or self.closing:
+            raise ProviderError('engine_not_ready')
         self.busy = True
         gate = budget or self.budget
-        result = Generation()
-        queue = asyncio.Queue(maxsize=64)
-        tasks = {}
-        winner = None
         policy = policy or self.policy
+        result = Generation()
+        queue = asyncio.Queue()
+        attempts = {}
+        winner = None
         primary_model = policy.heavy_model if heavy else policy.light_model
         hedge_model = policy.heavy_hedge_model if heavy else policy.light_hedge_model
         hedge_delay = policy.heavy_hedge_after_s if heavy else policy.light_hedge_after_s
-        start = time.monotonic()
+        started = time.monotonic()
 
-        async def pump(model, label):
-            attempt_id = str(uuid4())
-            attempt_started = time.monotonic()
-            row = {"attempt_id": attempt_id, "model": model, "source": label, "state": "reserving",
-                   "usage": None, "cost": None, "started_ms": time.time() * 1000, "ttft_ms": None}
-            result.attempts.append(row)
-            reserved = False
-            complete = False
+        async def pump(attempt):
+            row = attempt['row']; model = row['model']; label = row['source']; rid = row['attempt_id']
+            reserved = complete = False
             generator = None
             output_bytes = bytes_at_usage = 0
             usage_source = None
             input_bound = None
+            error = None
+            timer = None
+            async def first_expired():
+                await asyncio.sleep(policy.attempt_first_text_timeout_s)
+                if attempt['deliver']:
+                    queue.put_nowait(('error', label, 'first_text_timeout'))
+                    await self._detach(attempt, 'first_text_timeout', policy)
             try:
                 rate = self.rates[model]
                 upper = (self.reserve_estimator(rate, prompt, system, image, history, policy.max_output_tokens,
-                                                 self.credit_to_vnd) if self.reserve_estimator else rate["reserve_vnd"])
-                # Tính trước HTTP; dùng cùng envelope/ảnh như admission khi thiếu usage đầu.
+                                                self.credit_to_vnd) if self.reserve_estimator else rate['reserve_vnd'])
                 try:
                     input_bound = request_input_bound(prompt, system, image, history)
                 except ProviderError:
-                    # Provider giả có thể dùng byte ảnh fixture không phải JPEG. Production
-                    # reserve_estimator đã từ chối ảnh này trước khi reserve/HTTP.
                     input_bound = request_input_bound(prompt, system, None, history) + (1600 if image else 0)
-                reserved = await gate.reserve(attempt_id, upper)
-                if not reserved:
-                    raise ProviderError("budget_denied")
-                row["state"] = "running"
-                self.trace({"type": "attempt_start", "model": model, "attempt_id": attempt_id,
-                            "source": label, "at_ms": row["started_ms"]})
-                generator = self.provider.stream(model, prompt, system=system, image=image,
-                                                  history=history, max_tokens=policy.max_output_tokens)
-                async with asyncio.timeout(policy.attempt_first_text_timeout_s) as first_deadline:
-                    async for event in generator:
-                        if event.kind == "text" and event.text:
-                            output_bytes += len(event.text.encode("utf-8"))
-                            first_deadline.reschedule(None)
-                            if row["ttft_ms"] is None:
-                                row["ttft_ms"] = (time.monotonic() - attempt_started) * 1000
-                            await queue.put(("text", label, event.text))
-                        elif event.kind == "usage":
-                            row["usage"] = event.usage
-                            usage_source = event.usage_source
-                            bytes_at_usage = output_bytes
-                        elif event.kind == "done":
-                            complete = True
-                if not complete:
-                    raise ProviderError("truncated_stream")
-                row["state"] = "complete"
-                await queue.put(("done", label, None))
+                reserved = await gate.reserve(rid, upper)
+                if not reserved: raise ProviderError('budget_denied')
+                if not attempt['deliver']:
+                    row['state'] = 'cancelled_before_send'
+                    return
+                row['state'] = 'running'
+                self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
+                            'source': label, 'at_ms': row['started_ms']})
+                timer = asyncio.create_task(first_expired())
+                stream = getattr(self.provider, 'stream_with_deadlines', None)
+                options = ({'header_timeout_s': policy.header_timeout_s,
+                            'read_idle_timeout_s': policy.stream_idle_timeout_s} if stream is not None else {})
+                generator = (stream or self.provider.stream)(model, prompt, system=system, image=image,
+                    history=history, max_tokens=policy.max_output_tokens, **options)
+                async for event in generator:
+                    if event.kind == 'text' and event.text:
+                        output_bytes += len(event.text.encode('utf-8'))
+                        timer.cancel()
+                        if row['ttft_ms'] is None:
+                            row['ttft_ms'] = (time.monotonic()-row['mono'])*1000
+                        if attempt['deliver']: queue.put_nowait(('text', label, event.text))
+                    elif event.kind == 'usage':
+                        row['usage'] = event.usage
+                        usage_source = event.usage_source
+                        bytes_at_usage = output_bytes
+                    elif event.kind == 'done': complete = True
+                if not complete: raise ProviderError('truncated_stream')
+                row['state'] = 'complete'
             except asyncio.CancelledError:
-                row["state"] = "cancelled"
-                raise
-            except TimeoutError:
-                row["state"] = "first_text_timeout"
-                await queue.put(("error", label, "first_text_timeout"))
-            except (ProviderError, KeyError) as error:
-                code = str(error) if isinstance(error, ProviderError) else "missing_rate"
-                row["state"] = code
-                await queue.put(("error", label, code))
+                row['state'] = attempt.get('force_unknown') or 'process_cancelled'
+                error = row['state']
+                # Cancellation chỉ từ trần drain hoặc tiến trình thoát; không từ lượt UI.
+            except (ProviderError, KeyError) as exc:
+                error = str(exc) if isinstance(exc, ProviderError) else 'missing_rate'
+                row['state'] = error
+                if error == 'stream_idle_timeout':
+                    self.trace({'type': 'drain_warning', 'level': 'WARNING', 'model': model,
+                                'attempt_id': rid, 'outcome': error, 'at_ms': time.time()*1000})
             except Exception:
-                row["state"] = "attempt_error"
-                await queue.put(("error", label, "attempt_error"))
+                error = row['state'] = 'attempt_error'
             finally:
-                try:
-                    if generator is not None:
-                        async with asyncio.timeout(policy.close_timeout_s):
-                            await generator.aclose()
-                except (TimeoutError, Exception):
-                    self.poisoned = True
-                    row["close_failed"] = True
+                if timer: timer.cancel()
+                drain_timer = attempt.get('drain_timer')
+                if drain_timer: drain_timer.cancel()
+                if generator is not None:
+                    try:
+                        async with asyncio.timeout(policy.close_timeout_s): await generator.aclose()
+                    except (TimeoutError, Exception):
+                        self.poisoned = True
+                        row['close_failed'] = True
                 if reserved:
-                    # Hủy sau khi đã mở stream: dùng input usage đầu + output đã nhận.
-                    # Không biến lỗi HTTP/JSON/network thành giá 0; các lỗi đó giữ unknown.
-                    if (not complete and generator is not None and input_bound is not None and
-                            row['state'] in {'cancelled', 'first_text_timeout'}):
-                        row['usage'], row['usage_basis'] = interrupted_usage(
-                            row['usage'], usage_source, output_bytes, bytes_at_usage, input_bound)
-                    if row["usage"] is not None and (complete or "usage_basis" in row):
-                        cost = estimate(row["usage"], self.rates[model],
-                                        adjustment=self.rates[model].get("adjustment", 1), credit_to_vnd=self.credit_to_vnd)
-                        row["cost"] = cost
-                        if cost is not None:
-                            gate.settle(attempt_id, cost["vnd"], "estimated")
-                        else:
-                            gate.mark_unknown(attempt_id)
+                    if complete and row['usage'] is not None and not attempt.get('force_unknown'):
+                        # Zero input/cache trên request không rỗng không phải bằng chứng miễn phí.
+                        if usage_source == 'message_start' or sum((row['usage'].input_tokens, row['usage'].cache_read_tokens, row['usage'].cache_write_tokens)) == 0:
+                            row['usage'], row['usage_basis'] = interrupted_usage(
+                                row['usage'], usage_source, output_bytes, bytes_at_usage, input_bound)
+                        row['cost'] = estimate(row['usage'], self.rates[model],
+                            adjustment=self.rates[model].get('adjustment', 1), credit_to_vnd=self.credit_to_vnd)
+                        if row['cost'] is not None: gate.settle(rid, row['cost']['vnd'], 'estimated')
+                        else: gate.mark_unknown(rid)
                     else:
-                        gate.mark_unknown(attempt_id)
-                self.trace({"type": "attempt_end", "attempt_id": attempt_id, "model": model,
-                            "source": label, "outcome": row["state"], "at_ms": time.time() * 1000,
-                            "cost": row["cost"], "usage": asdict(row["usage"]) if row["usage"] else None,
-                            "usage_basis": row.get("usage_basis"), "output_bytes": output_bytes,
-                            "ttft_ms": row["ttft_ms"], "elapsed_ms": (time.monotonic() - attempt_started) * 1000})
+                        # Stream bị ép đóng/lỗi/thiếu usage cuối: giữ nguyên reservation.
+                        gate.mark_unknown(rid)
+                self.trace({'type': 'attempt_end', 'attempt_id': rid, 'model': model, 'source': label,
+                    'outcome': row['state'], 'discard_reason': row.get('discard_reason'), 'at_ms': time.time()*1000,
+                    'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
+                    'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
+                    'ttft_ms': row['ttft_ms'], 'elapsed_ms': (time.monotonic()-row['mono'])*1000})
+                self.draining.pop(rid, None)
+                if attempt['deliver']: queue.put_nowait(('error' if error else 'done', label, error))
 
         def launch(model, label):
-            tasks[label] = asyncio.create_task(pump(model, label))
+            row = {'attempt_id': str(uuid4()), 'model': model, 'source': label, 'state': 'reserving',
+                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': time.monotonic(), 'ttft_ms': None}
+            result.attempts.append(row)
+            attempt = {'row': row, 'deliver': True}
+            attempts[label] = attempt
+            task = attempt['task'] = asyncio.create_task(pump(attempt))
+            self.pending.add(task)
+            def settled(task):
+                self.pending.discard(task)
+                if not task.cancelled() and task.exception() is not None: self.poisoned = True
+            task.add_done_callback(settled)
 
         ended = set()
+        reason = 'cancelled'
         try:
             async with asyncio.timeout(policy.total_turn_timeout_s):
-                launch(primary_model, "primary")
+                launch(primary_model, 'primary')
                 while True:
-                    wait = max(0, hedge_delay - (time.monotonic() - start)) if policy.hedge_enabled and not result.hedged and winner is None else None
+                    wait = max(0, hedge_delay-(time.monotonic()-started)) if policy.hedge_enabled and not result.hedged and winner is None else None
                     try:
-                        if wait is None:
-                            kind, label, payload = await queue.get()
-                        else:
-                            kind, label, payload = await asyncio.wait_for(queue.get(), wait)
+                        if wait is None: kind, label, payload = await queue.get()
+                        else: kind, label, payload = await asyncio.wait_for(queue.get(), wait)
                     except TimeoutError:
-                        try:
-                            kind, label, payload = queue.get_nowait()
+                        try: kind, label, payload = queue.get_nowait()
                         except asyncio.QueueEmpty:
-                            result.hedged = True
-                            launch(hedge_model, "hedge")
-                            continue
-                    if kind == "text":
+                            result.hedged = True; launch(hedge_model, 'hedge'); continue
+                    if kind == 'text':
                         if winner is None:
                             winner = label
-                            result.model = primary_model if label == "primary" else hedge_model
-                            result.first_text_ms = time.time() * 1000
-                            self.trace({"type": "attempt_selected", "model": result.model,
-                                        "source": label, "at_ms": result.first_text_ms, "hedged": result.hedged})
-                            for other, task in tasks.items():
-                                if other != winner:
-                                    task.cancel()
+                            result.model = attempts[label]['row']['model']
+                            result.first_text_ms = time.time()*1000
+                            self.trace({'type': 'attempt_selected', 'model': result.model,
+                                'attempt_id': attempts[label]['row']['attempt_id'], 'source': label,
+                                'at_ms': result.first_text_ms, 'hedged': result.hedged})
+                            for other, attempt in attempts.items():
+                                if other != winner: await self._detach(attempt, 'hedge_lost', policy)
                         if label == winner:
                             result.text += payload
                             await on_text(payload)
                     else:
                         ended.add(label)
                         if label == winner:
-                            if kind == "error":
-                                raise ProviderError(payload)
+                            if kind == 'error': raise ProviderError(payload)
+                            reason = 'complete'
                             return result
-                        if winner is None and kind == "error" and (payload in {"http_401", "http_403", "missing_rate"} or
-                                                                  (payload == "budget_denied" and label == "primary")):
+                        if winner is None and kind == 'error' and (payload in {'http_401', 'http_403', 'missing_rate'} or
+                                                                  (payload == 'budget_denied' and label == 'primary')):
                             raise ProviderError(payload)
                         if winner is None and policy.hedge_enabled and not result.hedged:
-                            result.hedged = True
-                            launch(hedge_model, "hedge")
-                        elif winner is None and ended >= tasks.keys():
-                            raise ProviderError(payload or "empty_stream")
+                            result.hedged = True; launch(hedge_model, 'hedge')
+                        elif winner is None and ended >= attempts.keys():
+                            raise ProviderError(payload or 'empty_stream')
         except TimeoutError:
-            raise ProviderError("total_turn_timeout") from None
+            reason = 'total_turn_timeout'
+            raise ProviderError(reason) from None
         finally:
-            for task in tasks.values():
-                if not task.done() and not task.cancelling():
-                    task.cancel()
-            if tasks:
-                done, pending = await asyncio.wait(tasks.values(), timeout=policy.close_timeout_s * 2)
-                for task in done:
-                    if not task.cancelled():
-                        error = task.exception()
-                        if error is not None:
-                            self.poisoned = True
-                if pending:
-                    self.poisoned = True
-                    self.pending.update(pending)
-                    for task in pending:
-                        task.add_done_callback(self.pending.discard)
+            for attempt in attempts.values(): await self._detach(attempt, reason, policy)
             self.busy = False

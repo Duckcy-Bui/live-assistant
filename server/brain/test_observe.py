@@ -256,7 +256,9 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.sleep(.02) # hedge thường 5 ms; nhánh observe phải chỉ một request
         self.assertEqual(len(self.provider.calls),1)
         await self.brain.on_voice_event({'type':'user.speech_start','turn':1,'utt_id':1,'was_speaking':False})
-        self.assertEqual(self.provider.active,0)
+        self.assertEqual(self.provider.active,1)
+        self.assertEqual(len(self.engine.draining),1)
+        self.provider.wait.set(); await self.engine.wait_drained()
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
         self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
@@ -268,6 +270,8 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         await self.candidate(); await asyncio.wait_for(self.provider.entered.wait(),1)
         await self.brain.on_client({'type':'observe_invalidate','source_epoch':1,'baseline_id':1,
                                     'revision':2,'visible':False})
+        self.assertEqual(self.provider.active,1)
+        self.provider.wait.set(); await self.engine.wait_drained()
         self.assertEqual(self.provider.active,0)
         self.assertFalse(self.voice.streams)
         self.assertEqual(self.resets[-1][2]['revision'],1) # Không reset revision mới.

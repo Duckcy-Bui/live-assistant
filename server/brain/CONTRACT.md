@@ -17,9 +17,9 @@ await brain.on_disconnect()
 await brain.close()
 ```
 
-`ctx`: id, active, controls, latest_frame(), async request_frame(reason,timeout), next_turn(), async send(dict). `voice`: set_stt_prompt(prompt) trả epoch; speak(turn,prefetch=True,budget=gate) trả SpeechStream có feed/end/done/cancel/promote. `BrainEngine(provider,budget,rates,Policy,trace=callback,reserve_estimator=...)` chạy một generation tại một thời điểm; `generate(prompt,on_text=async_callback,system,image,history,heavy,budget)` trả Generation. Provider inject được, `stream(...)` là async generator của StreamEvent(text|usage|done); AsyncProvider dùng HTTPX async và đóng response context khi huỷ. Không dùng urllib trong vòng hội thoại.
+`ctx`: id, active, controls, latest_frame(), async request_frame(reason,timeout), next_turn(), async send(dict). `voice`: set_stt_prompt(prompt) trả epoch; speak(turn,prefetch=True,budget=gate) trả SpeechStream có feed/end/done/cancel/promote. `BrainEngine(provider,budget,rates,Policy,trace=callback,reserve_estimator=...)` chạy một generation tại một thời điểm; `generate(prompt,on_text=async_callback,system,image,history,heavy,budget)` trả Generation. Provider inject được, `stream(...)` là async generator của StreamEvent(text|usage|done); AsyncProvider dùng HTTPX async; L-36 giữ pump HTTP độc lập khi caller huỷ và đọc nốt để lấy usage cuối. Không dùng urllib trong vòng hội thoại.
 
-Một BrainSession chỉ có một draft đang hoạt động. Mỗi draft tối đa hai attempt (primary + hedge), toàn session tối đa hai HTTP LLM active. Đóng stream không xong thì engine bị khoá, không mở generation mới. UUID request là định danh ledger, không lấy từ nội dung model. Error chỉ có mã; không echo body upstream/key.
+Một BrainSession chỉ có một draft đang hoạt động. Mỗi draft tối đa hai attempt (primary + hedge), toàn session tối đa hai HTTP LLM active phục vụ output và tối đa bốn stream drain nền riêng (L-36). Đóng stream không xong thì engine bị khoá, không mở generation mới. UUID request là định danh ledger, không lấy từ nội dung model. Error chỉ có mã; không echo body upstream/key.
 
 ## 2. Soạn sẵn và chốt lượt (L-17/L-22)
 
@@ -27,7 +27,7 @@ Voice chạy STT tạm ở450ms và chỉ phát `user.utterance_partial` sau kho
 
 Partial có turn, utt_id, revision, text, profile_epoch, speech_end_ms, speech_end_mono_ns. Brain mở `voice.speak(turn,prefetch=True,budget=turn_gate)` và LLM; text vào SpeechStream.feed để tổng hợp trước câu đầu. Chữ và PCM chỉ đệm RAM; không assistant_text, tts_start hoặc audio trước final. Voice giới hạn prefetch_segments=1.
 
-`user.speech_resume` huỷ LLM và prefetch, bỏ buffer. Mọi tiền LLM/TTS đã reserve vẫn được ghi. Không dùng lại partial đã bị huỷ. Quá4 bản thì chỉ chạy một generation lúc final. Mỗi draft vẫn có tối đa một hedge.
+`user.speech_resume` huỷ kết quả LLM và prefetch, bỏ buffer; HTTP LLM đã gửi tiếp tục drain theo L-36. Mọi tiền LLM/TTS đã reserve vẫn được ghi. Không dùng lại partial đã bị huỷ. Quá4 bản thì chỉ chạy một generation lúc final. Mỗi draft vẫn có tối đa một hedge.
 
 `user.utterance` có turn_final_ms, from_partial_revision, profile_epoch, commit_by=silence|key|voice_word|max_len. Voice chốt khi im khoảng5000ms hoặc gửi ngay; voice bỏ từ cuối “xong”/“hết”. Nếu revision/chữ/profile/ảnh phù hợp, brain promote draft có sẵn, không gọi LLM lần nữa. Nếu khác hoặc draft đã thất bại, huỷ rồi soạn một bản final. Promote đổi gate cho các request mới sang ngân sách ngày, giữ nguyên chi phí soạn sẵn cũ, xả chữ đúng thứ tự và gọi stream.promote().
 
@@ -43,12 +43,12 @@ Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ả
 
 ## 4. Model, hedge và deadline
 
-Cấu hình duy nhất `config/config.toml` mục brain.policy. Khi voice_commands=false (mặc định), Haiku4.5 mặc định; chỉ tiền tố lệnh “nghĩ kỹ” hoặc “nghĩ kĩ” dùng Sonnet5.5 (L-28: NFC, không phân biệt hoa/thường, bỏ dấu câu đầu câu; phải khớp hai từ đầu), UI báo “Đang nghĩ kỹ” sau final. Không dùng Gemini làm LLM. “Vĩ kĩ…” là lỗi STT, không tự sửa thành lệnh; không nhận lệnh nằm giữa câu.
+Cấu hình duy nhất `config/config.toml` mục brain.policy. Khi voice_commands=false (mặc định), Haiku4.5 mặc định; tiền tố lệnh “nghĩ kỹ” hoặc “nghĩ kĩ” chọn heavy_model; theo L-36 tạm dùng Haiku4.5, vẫn giữ khả năng cấu hình Sonnet5.5 (L-28: NFC, không phân biệt hoa/thường, bỏ dấu câu đầu câu; phải khớp hai từ đầu), UI báo “Đang dùng model nhanh cho câu hỏi này.” khi heavy_model=light_model; nếu khác thì “Đang nghĩ kỹ” sau final. Không dùng Gemini làm LLM. “Vĩ kĩ…” là lỗi STT, không tự sửa thành lệnh; không nhận lệnh nằm giữa câu.
 
 - Haiku chậm3,9s chưa text: thêm đúng1 Haiku; Sonnet chậm5s: thêm1 Haiku. Lỗi mạng trước text có thể hedge sớm; 401/403/giá thiếu/ngân sách primary bị từ chối thì không retry.
-- Text không rỗng đầu tiên chọn winner. Ping/usage không thắng. Chỉ text winner đi vào speaker/UI; loser bị cancel ngay. Sau text mà lỗi thì dừng, không nối chữ từ model khác.
+- Text không rỗng đầu tiên chọn winner. Ping/usage không thắng. Chỉ text winner đi vào speaker/UI; loser ngừng phát ngay, đọc nốt stream ở nền (drain). Sau text mà lỗi thì dừng, không nối chữ từ model khác.
 - Deadline text từng attempt8s, deadline cả generation12s. Timer monotonic. Budget từ chối hedge không làm huỷ primary đang hợp lệ.
-- Barge-in, disconnect, stop, pause nhìn và revision mới huỷ stream rồi mới mở generation mới. HTTPX response.aclose được kiểm thử bằng AsyncByteStream thật qua MockTransport, chưa phải kiểm thử mất mạng ngoài máy.
+- Barge-in, disconnect, stop, pause nhìn, revision mới và deadline chỉ ngừng phát và chuyển HTTP đã gửi sang drain. Drain không chặn generation mới. Session.close hoãn đóng provider tới khi drain xong; không chặn UI. Kill/reboot có thể để ledger reserved/unknown. HTTPX được test qua AsyncByteStream/MockTransport offline, chưa chứng minh hoá đơn shop.
 
 L-25: promote không reset các deadline của generation đã chạy. Draft hết hạn trước final bị loại; final không có draft dùng được thì mở đúng một generation mới với8/12s riêng. Không có deadline brain trước final theo độ dài lời nói. Watchdog độc lập từ turn_final_ms: sau12s chưa tts_first_byte_ms hoặc playback_start_ms thì huỷ mọi tác vụ của lượt, báo lỗi ngắn. TTS byte server chưa chứng minh âm thanh thật sự phát ở loa; nghiệm thu vẫn dùng ACK/calibration L-21.
 
@@ -58,7 +58,9 @@ BudgetLedger SQLite WAL, giao dịch BEGIN IMMEDIATE để admission liên tiế
 
 TurnBudgetGate dùng cùng bucket session/turn/utt cho mọi revision và cả LLM/TTS, trần40đ trước promote (L-27, thay mức20đ cũ). Tổng estimated/final + unknown/reserved so với ngày≤20000đ. Từ80% phát notice; admission không đủ tiền thì từ chối trước request. Không xoá request khi huỷ/timeout; settle theo chính sách T4.25 dưới đây. Voice tự settle và phát voice.cost; brain chỉ cộng hiển thị theo ID, không settle lần hai. Theo L-27, voice hoãn câu TTS bị từ chối ngân sách soạn sẵn tới khi promote; không bỏ câu. Sau promote, request mới dùng ngân sách ngày qua cùng gate.
 
-T4.25 (22/10): LLM đã mở stream rồi bị hủy (loser, nói chen, superseded, chốt chặn) hoặc hết hạn chữ đầu được settle `estimated`, không giữ trần output trong `unknown`. Input lấy usage mới nhất có nguồn từ message_start; chưa nhận thì dùng bound request UTF-8/envelope/ảnh của admission, tính với giá input thường. Output ưu tiên usage message_delta tích lũy; chưa có thì ước `ceil(tổng byte UTF-8 đã nhận / 3)`, lấy ít nhất output_tokens ở message_start. Đây không phải tokenizer Claude chính thức hay token chưa tới client. Log ghi usage, usage_basis (input_source/output_source), output_bytes; không ghi text. Lỗi HTTP/mạng/SSE hỏng, thiếu giá hoặc hủy ngay trong giao dịch reserve chưa mở stream vẫn giữ unknown. Không release hoặc xoá request; amount được điều chỉnh theo estimate và bucket/ngày cùng nhìn số đó. TTS theo chính sách engine của voice (T4.22), không đổi trong T4.25.
+L-36/T4.33 thay chính sách T4.25: không settle ngay theo phần token đã nhận khi huỷ lượt. Stream đã gửi (loser, nói chen, superseded, stop, deadline) được đọc nốt trong pump độc lập; không đưa chữ tới UI/TTS/history. Chỉ settle estimated sau message_stop bằng usage cuối. Nếu input+cache tổng bằng 0 trên request không rỗng, dùng request_bound (UTF-8/envelope/ảnh) với basis input_source=request_bound_zero_usage; output dùng usage cuối, hoặc ước byte/3 nếu chỉ có message_start. Input=0 nhưng cache>0 vẫn giữ usage thật, không tính hai lần.
+
+[brain.policy] header_timeout_s=8: không nhận header đúng hạn thì đóng, unknown ở mức trần. stream_idle_timeout_s=30 tính theo byte sau header (ping/byte chia nhỏ cũng làm mới); drain_timeout_s=90 từ khi chuyển sang nền; max_draining=4 (schema 1..4). Drain đầy thì đóng stream drain cũ nhất trước khi trả quyền mở request tiếp theo. Chạm idle/drain/cap: đóng, giữ toàn bộ reservation unknown, trace drain_warning level=WARNING chỉ model/request_id/outcome và timestamp; notice code llm_drain_incomplete báo có thể đã bị tính tiền. Nếu cổng đóng không xong trong close_timeout_s, engine khoá để không mở quá số HTTP. Lỗi HTTP/mạng/SSE hỏng hoặc thiếu usage cuối cũng unknown. Drain xong cập nhật cost lại, kể cả lượt đã có assistant_done. Không release/xoá request hoặc sửa ledger thật trong test. TTS theo chính sách riêng của voice, không đổi ở T4.33.
 
 Giá mới từ GET /pricing theo claude_code, adjustment=1. Factor0,5 cũ là metadata, không nhân lần nữa. Mỗi factory giữ snapshot giá; khởi động lại factory để nạp bảng mới. Dự phòng LLM dựa byte UTF-8 + envelope, ảnh JPEG≤1280px dự phòng theo diện tích (ít nhất1600 token), max output và giá input/cache cao hơn. Đây là **ước tính admission**, không bảo đảm hoá đơn phía shop có trần cứng; usage vượt dự phòng vẫn ghi đủ và chặn các request tiếp theo theo số đã ghi. Cache không được dùng để dự báo tiết kiệm. Chỉ chủ dự án đối soát usage thật.
 
@@ -70,7 +72,7 @@ Mốc chính L-21: `playback_start_ms − turn_final_ms + device_roundtrip_ms`. 
 
 Trace allowlist không nội dung: attempt_start/end/selected, speculative_promoted/discarded, model, group, pricing_version, hour Asia/Bangkok, outcome, ttft_ms, cost. Timeout và cancellation giữ nguyên trong log, không xoá đuôi phân bố. File operational.jsonl chỉ chứa metadata; thống kê lỗi theo model/giờ từ các attempt_end.
 
-Test offline: `server/brain/.venv/bin/python -m unittest discover -s server/brain -p 'test_*.py' -v`. Test gồm hedge/timeout/cancel, HTTP close, ledger đồng thời/ngày/ID, promote/discard/cap700ms/4bản/40đ, profile epoch, ảnh lặp và pause nhìn, schema/config/trace. Smoke thật dùng `python -m server.brain.smoke_runtime --live --output server/brain/<file-moi>.json`, đúng1 LLM, không TTS; đây chưa phải nghiệm thu mic→loa.
+Test offline: `server/brain/.venv/bin/python -m unittest discover -s server/brain -p 'test_*.py' -v`. Test gồm hedge/timeout/cancel, HTTP close, ledger đồng thời/ngày/ID, promote/discard/cap700ms/4bản/40đ, profile epoch, ảnh lặp và pause nhìn, schema/config/trace. L-36 HOLD: không chạy smoke/API thật cho tới khi la-lead mở lại; test offline không chứng minh phí huỷ tại shop.
 
 ## 7. Lệnh nói T5.1 (VC-01–VC-12)
 

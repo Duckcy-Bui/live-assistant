@@ -21,11 +21,13 @@ class FakeProvider:
         self.delays = delays
         self.fail_after_text = fail_after_text
         self.calls = 0; self.active = 0; self.peak = 0; self.closed = 0
+        self.release = asyncio.Event()
     async def stream(self, model, prompt, **kwargs):
         index = self.calls; self.calls += 1
         self.active += 1; self.peak = max(self.peak, self.active)
         try:
-            await asyncio.sleep(self.delays[index])
+            try: await asyncio.wait_for(self.release.wait(), self.delays[index])
+            except TimeoutError: pass
             yield StreamEvent("text", text=f"reply-{index}")
             if self.fail_after_text:
                 raise ProviderError("network_error")
@@ -44,51 +46,69 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.policy = Policy(light_hedge_after_s=.04, attempt_first_text_timeout_s=.2,
                              total_turn_timeout_s=.4, close_timeout_s=.05, hedge_enabled=True)
         self.output = []
+        self.engines = []
+    def engine(self, provider, policy=None):
+        engine=BrainEngine(provider,self.ledger,RATES,policy or self.policy)
+        self.engines.append(engine)
+        return engine
+    async def asyncTearDown(self):
+        for engine in self.engines:
+            engine.provider.release.set()
+            await engine.wait_drained()
     async def emit(self, text): self.output.append(text)
 
     async def test_fast_primary_no_hedge(self):
-        p = FakeProvider([.001]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+        p = FakeProvider([.001]); engine = self.engine(p)
         result = await engine.generate("fixture", on_text=self.emit)
         self.assertEqual(result.text, "reply-0")
         self.assertEqual(p.calls, 1); self.assertEqual(p.closed, 1)
         self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"], .4875)
 
     async def test_hedge_winner_loser_closed_and_estimated(self):
-        p = FakeProvider([.3, .001]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+        p = FakeProvider([.3, .001]); engine = self.engine(p)
         result = await engine.generate("fixture", on_text=self.emit)
         self.assertEqual(result.text, "reply-1")
+        self.assertEqual(p.active,1)
+        p.release.set(); await engine.wait_drained()
         self.assertEqual(self.output, ["reply-1"])
         self.assertEqual(p.peak, 2); self.assertEqual(p.closed, 2); self.assertEqual(p.active, 0)
         snapshot = self.ledger.snapshot()
-        self.assertAlmostEqual(snapshot["total_vnd"], 1.34225)
+        self.assertAlmostEqual(snapshot["total_vnd"], .975)
         self.assertEqual(snapshot["unknown_vnd"], 0)
 
-    async def test_cancel_closes_requests_and_estimates_input(self):
-        p = FakeProvider([10, 10]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
+    async def test_cancel_drains_requests_and_uses_final_usage(self):
+        p = FakeProvider([10, 10]); engine = self.engine(p)
         task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
         await asyncio.sleep(.07); task.cancel()
         with self.assertRaises(asyncio.CancelledError): await task
+        self.assertEqual(p.active, 2)
+        self.assertEqual(self.ledger.snapshot()["unknown_vnd"],40)
+        p.release.set(); await engine.wait_drained()
         self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
         self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 0)
         self.assertFalse(self.output)
-        self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"],1.7095)
+        self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"],.975)
 
     async def test_first_text_timeout_without_hedge(self):
         p = FakeProvider([10]); policy = replace(self.policy, hedge_enabled=False, attempt_first_text_timeout_s=.02)
         with self.assertRaisesRegex(ProviderError, "first_text_timeout"):
-            await BrainEngine(p, self.ledger, RATES, policy).generate("fixture", on_text=self.emit)
+            await self.engine(p,policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.closed, 0)
+        p.release.set(); await self.engines[-1].wait_drained()
         self.assertEqual(p.closed, 1)
 
-    async def test_total_deadline_closes_both(self):
+    async def test_total_deadline_detaches_both(self):
         p = FakeProvider([10, 10]); policy = replace(self.policy, total_turn_timeout_s=.08)
         with self.assertRaisesRegex(ProviderError, "total_turn_timeout"):
-            await BrainEngine(p, self.ledger, RATES, policy).generate("fixture", on_text=self.emit)
+            await self.engine(p,policy).generate("fixture", on_text=self.emit)
+        self.assertEqual(p.active, 2)
+        p.release.set(); await self.engines[-1].wait_drained()
         self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
 
     async def test_after_text_error_never_hedges_or_splices(self):
         p = FakeProvider([.001], fail_after_text=True)
         with self.assertRaisesRegex(ProviderError, "network_error"):
-            await BrainEngine(p, self.ledger, RATES, self.policy).generate("fixture", on_text=self.emit)
+            await self.engine(p).generate("fixture", on_text=self.emit)
         self.assertEqual(p.calls, 1); self.assertEqual(self.output, ["reply-0"])
         self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 20)
 
@@ -114,7 +134,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.ledger.cap = 1
         p = FakeProvider([0])
         with self.assertRaisesRegex(ProviderError, "budget_denied"):
-            await BrainEngine(p, self.ledger, RATES, self.policy).generate("fixture", on_text=self.emit)
+            await self.engine(p).generate("fixture", on_text=self.emit)
         self.assertEqual(p.calls, 0)
 
 

@@ -19,7 +19,7 @@ def read_shop_key():
 class AsyncProvider:
     def __init__(self, *, client=None, key_reader=read_shop_key):
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
-                                                 timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=4))
+                                                 timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
         self.key_reader = key_reader
 
@@ -27,7 +27,8 @@ class AsyncProvider:
         if self.owns_client:
             await self.client.aclose()
 
-    async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160):
+    async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160,
+                     header_timeout_s=8, read_idle_timeout_s=30):
         body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens)
         if len(history) > 8 or any(m.get("role") not in {"user", "assistant"} or
                                   not isinstance(m.get("content"), str) for m in history):
@@ -41,13 +42,20 @@ class AsyncProvider:
         parts = []
         size = 0
         try:
-            async with self.client.stream("POST", "https://api.shopaikey.com/v1/messages",
-                                          json=body, headers=headers) as response:
+            manager = self.client.stream("POST", "https://api.shopaikey.com/v1/messages",
+                json=body, headers=headers, timeout=httpx.Timeout(connect=header_timeout_s,
+                    read=None, write=header_timeout_s, pool=header_timeout_s))
+            try:
+                async with asyncio.timeout(header_timeout_s):
+                    response = await manager.__aenter__()
+            except TimeoutError:
+                raise ProviderError("header_timeout") from None
+            try:
                 if response.status_code != 200:
                     raise ProviderError("http_" + str(response.status_code))
                 if "text/event-stream" not in response.headers.get("content-type", ""):
                     raise ProviderError("not_sse")
-                async for line in response.aiter_lines():
+                async for line in idle_lines(response, read_idle_timeout_s):
                     if line.startswith("data:"):
                         part = line[5:].removeprefix(" ")
                         size += len(part)
@@ -80,9 +88,34 @@ class AsyncProvider:
                                       raw_usage.get("cache_creation_input_tokens", 0))
                         yield StreamEvent("usage", usage=usage, elapsed_s=time.monotonic() - start, usage_source=kind)
                 raise ProviderError("truncated_stream")
+            finally:
+                await manager.__aexit__(None, None, None)
         except asyncio.CancelledError:
             raise
         except httpx.HTTPError:
             raise ProviderError("network_error") from None
         except (ValueError, KeyError, TypeError, AttributeError, UnicodeError):
             raise ProviderError("invalid_sse") from None
+
+
+    stream_with_deadlines = stream
+
+
+async def idle_lines(response, timeout):
+    """Đếm timeout theo byte nhận, không theo dòng SSE/token; không giữ nội dung trên đĩa."""
+    iterator = response.aiter_bytes().__aiter__()
+    pending = b''
+    while True:
+        try:
+            chunk = await asyncio.wait_for(anext(iterator), timeout)
+        except StopAsyncIteration:
+            if pending: yield pending.decode('utf-8').rstrip('\r')
+            return
+        except TimeoutError:
+            raise ProviderError('stream_idle_timeout') from None
+        pending += chunk
+        while b'\n' in pending:
+            line, pending = pending.split(b'\n', 1)
+            yield line.decode('utf-8').rstrip('\r')
+        if len(pending) > 1_000_000:
+            raise ProviderError('sse_too_large')
