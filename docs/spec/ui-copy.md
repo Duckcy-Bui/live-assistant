@@ -53,7 +53,8 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Đã gửi ngay/chốt hết thời gian chờ | Đã gửi câu hỏi. |
 | Đã đạt giới hạn soạn nền L-22 | Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi. |
 | Đang chờ câu trả lời | Đang chuẩn bị câu trả lời… |
-| Lượt đã chọn Sonnet theo L-11 | Đang nghĩ kỹ… |
+| Lượt đã chọn Sonnet theo L-11, khi chính sách cho phép | Đang nghĩ kỹ… |
+| Lượt nghĩ kỹ trong chính sách tạm L-36 | Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng. |
 | Haiku dự phòng đã tạo câu trả lời cho lượt nghĩ kỹ | Lượt này dùng model nhanh dự phòng. |
 | Đang phát giọng | Đang trả lời — bạn có thể nói chen. |
 | Có nguồn hình và đang lấy hình | Đang nhìn: {tên cửa sổ} |
@@ -73,7 +74,7 @@ Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đ
 
 Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
-“Đang nghĩ kỹ…” là trạng thái khi đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
+**L-36 đang HOLD mọi API thật, kể cả một request thử; tạm không dùng Sonnet.** Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead mở lại quyền gọi thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
 Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
 
@@ -92,6 +93,7 @@ Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có 
 | Ngân sách phát triển chung | API phát triển hôm nay, cả team: {đã dùng}đ / 20.000đ |
 | Đạt 80% trần | Đã dùng 16.000đ, bằng 80% ngân sách API phát triển hôm nay. Đã báo người điều phối. |
 | Đạt 100% trần | Đã hết ngân sách API phát triển hôm nay: 20.000đ. Phiên vẫn bật, đã ngừng gọi API trả tiền. |
+| API đang HOLD theo L-36 | Đang tạm ngừng gọi API thật theo điều phối. Chỉ thử bằng dữ liệu giả tới khi được mở lại. |
 | Không đủ tiền cho lần gọi mới | Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời. |
 | Chưa biết tổng chi phí team | Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền. |
 
@@ -277,7 +279,7 @@ Yêu cầu L-34 đang triển khai ở T5.17/T5.18. Chỉ hiển thị trạng t
 | Dừng phiên và đã bỏ chặn | **Đã dừng phiên. Đã bỏ giữ máy thức.** Nếu chưa xác nhận bỏ chặn: **Đã dừng phiên. Đang bỏ giữ máy thức…** |
 | Hết trần tiền ngày | **Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.** Gợi ý: “Nghe/nhìn giữ theo lựa chọn hiện tại. Không có cuộc gọi API trả tiền mới. Bạn vẫn có thể tạm dừng hoặc Dừng phiên.” |
 
-Hết tiền không tự tăng trần, lách sang provider khác hay gọi TTS xác nhận; chỉ báo chữ. Mất kết nối không tự bật lại nguồn người dùng đã tạm dừng. Nguồn đã bị Firefox thu hồi phải có người bấm chọn lại. Sau Dừng phiên, không tự khôi phục phiên/nguồn hoặc lấy lý do mạng nối lại để gọi model. Các mã sự kiện mới cho nối lại/inhibit do frontend/brain chốt trong contract; đây chỉ quy định chữ và điều kiện hiển thị, không tự đặt mã.
+Hết tiền không tự tăng trần, lách sang provider khác hay gọi TTS xác nhận; chỉ báo chữ. Mất kết nối không tự bật lại nguồn người dùng đã tạm dừng. Nguồn đã bị Firefox thu hồi phải có người bấm chọn lại. Sau Dừng phiên, không tự khôi phục phiên/nguồn hoặc lấy lý do mạng nối lại để gọi model. Theo L-36, dừng/hủy ngừng phát và bỏ kết quả cho người dùng; stream LLM đã gửi có thể còn được đọc nốt ở nền để tính đủ tiền, không phát kết quả muộn hoặc mở request mới. Không ghi “mọi kết nối API đã đóng” khi chỉ mới dừng phát. Các mã sự kiện mới cho nối lại/inhibit do frontend/brain chốt trong contract; đây chỉ quy định chữ và điều kiện hiển thị, không tự đặt mã.
 
 ## 12. Nhận giọng nói lỗi và khôi phục (bổ sung T5.19)
 

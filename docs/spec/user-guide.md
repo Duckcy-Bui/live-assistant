@@ -1,6 +1,6 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-T5.19, cập nhật ngày 22/10/2026 theo L-34/L-35. Phiên liên tục và bảng tiền từng lượt là yêu cầu mới, **đang triển khai/kiểm ở T5.15–T5.18**, chưa có bằng chứng chạy dài. Các bước đã có vẫn dùng như dưới đây. **Tài liệu chưa phải nghiệm thu GĐ2–4.** Nếu đang áp dụng lệnh dừng API thật L-31, chỉ thử `--fake`; la-lead thông báo khi được chạy thật.
+T5.19, cập nhật ngày 22/10/2026 theo L-34/L-35/L-36. Phiên liên tục và bảng tiền từng lượt là yêu cầu mới, **đang triển khai/kiểm ở T5.15–T5.18**, chưa có bằng chứng chạy dài. Các bước đã có vẫn dùng như dưới đây. **Tài liệu chưa phải nghiệm thu GĐ2–4.** **L-36 đang HOLD toàn bộ API thật, kể cả một request thử. Chỉ dùng `--fake` tới khi la-lead thông báo mở lại.** Sonnet tạm ngừng; lệnh nghĩ kỹ chuyển sang Haiku theo bản sửa T4.33 đang triển khai.
 
 ## Mục lục
 
@@ -47,7 +47,7 @@ Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; trang đếm 
 | Bạn muốn | Cách dùng hiện tại |
 |---|---|
 | Đổi hồ sơ | Chọn hồ sơ trên trang |
-| Nghĩ kỹ một câu | Mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**; chọn Sonnet, model dự phòng thắng phải báo rõ |
+| Nghĩ kỹ một câu | Mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**; **L-36 tạm dùng Haiku, không Sonnet**. Trang phải ghi rõ model nhanh; API vẫn đang HOLD |
 | Hủy lời cũ, giữ phiên | **Hủy câu trả lời/Esc** |
 | Dừng nhìn | **Tạm dừng nhìn**; bật lại bằng **Tiếp tục nhìn** hoặc phím tắt |
 | Dừng nghe | **Tạm dừng nghe**; bật lại bằng nút/phím tắt vì micro đã dừng |
@@ -95,12 +95,12 @@ Tiền shop được đối chiếu bằng hai lần chụp số usage trước/
 
 L-24 dùng **`config/config.toml`** chung với `[app]`, `[voice]`, `[brain]`/`[brain.policy]`, `[tts]`, `[cost]`; loader/schema do la-brain bàn giao. Không dùng tệp bench cũ thay cho app thật.
 
-Dừng phiên/máy chủ, sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Chỉ thử câu có API khi la-lead đã cho phép theo L-31; đang dừng API thì dùng fake. Lỗi thì khôi phục bản sao; chưa hỗ trợ đổi nóng trong hướng dẫn này.
+Dừng phiên/máy chủ, sao lưu cấu hình trong dự án, sửa **giá trị đã có** theo [schema](../../config/SCHEMA.md), rồi khởi động lại. Theo L-36, không thử câu có API dù chỉ một request; chờ la-lead mở lại, hiện dùng fake. Lỗi thì khôi phục bản sao; chưa hỗ trợ đổi nóng trong hướng dẫn này.
 
 | Phần | Giá trị cần biết |
 |---|---|
 | `[[tts.chain]]` | Trong mục `engine="openai"`, sửa giọng hợp lệ ở `voice` nếu cần; hiện `model="gpt-4o-mini-tts"`, `voice="coral"`. Giữ mục Piper dự phòng; **không thêm/bật lại Gemini** theo L-31 |
-| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; `heavy_model`: `claude-sonnet-5-5`; `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
+| `[brain.policy]` | `light_model`: `claude-haiku-4-5-20251001`; L-36 yêu cầu `heavy_model` tạm cùng Haiku (T4.33 đang sửa, không tự bật Sonnet); `voice_commands=false` giữ đến sau nghiệm thu GĐ2 |
 | `[voice]` | `end_of_turn_silence_ms=5000`, `speculative_stt=true`, mặc định `half_duplex=true` khi dùng loa; dùng ô tai nghe cho phiên thay vì tự bật nói chen cho loa |
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 
