@@ -575,9 +575,13 @@ class AppSession:
 
     async def _on_voice_event(self, ev: Any) -> None:
         # Voice (bridge) tự gửi user_text và turn_pending xuống trang; tầng /ws chỉ xin khung và ghi mốc.
-        if not self.active:
-            return
         t = event_type(ev)
+        if not self.active:
+            # T5.15: tiền TTS đến muộn sau Dừng phiên vẫn chuyển cho brain để upsert đúng dòng tiền (engine/event).
+            # Lời nói, âm thanh và các event khác của phiên đã dừng thì bỏ.
+            if t == "voice.cost":
+                await self.brain.on_voice_event(ev)
+            return
         if isinstance(ev, dict):
             utt = ev.get("utt_id")
             if t == "user.speech_start":

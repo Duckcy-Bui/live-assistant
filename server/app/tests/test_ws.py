@@ -745,3 +745,27 @@ def test_fake_voice_finish_control():
         assert v.finish_control(7) is False
         await sp.cancel("user_stop")
     asyncio.run(t())
+
+
+def test_voice_cost_muon_sau_dung_phien_van_toi_brain(server):
+    """T5.15: voice.cost đến sau session_stop vẫn chuyển brain (upsert tiền TTS); lời nói thì bỏ."""
+    port, app = server
+
+    async def t():
+        async with page(port) as p:
+            await p.hello()
+            s = next(iter(app.state.hub.sessions.values()))
+            nhan = []
+            goc = s.brain.on_voice_event
+
+            async def spy(ev):
+                nhan.append(ev.get("type") if isinstance(ev, dict) else getattr(ev, "type", ""))
+                await goc(ev)
+            s.brain.on_voice_event = spy
+            await p.send({"type": "session_stop", "by": "button"})
+            await p.until_type("session_stop")
+            await s._on_voice_event({"type": "user.speech_start", "utt_id": "u9"})
+            await s._on_voice_event({"type": "voice.cost", "turn_id": 3, "tts_request_id": "tts-9", "engine": "openai",
+                                     "vnd": 4.1, "status": "estimated"})
+            assert nhan == ["voice.cost"], nhan
+    run(t())
