@@ -44,6 +44,8 @@ class Draft:
     first_text_ms: float | None = None
     error: str | None = None
     finished: bool = False
+    frame_checked: bool = False
+    frame_unavailable: bool = False
 
 
 class BrainSession:
@@ -95,14 +97,14 @@ class BrainSession:
                                  'code': 'budget_100' if snap['blocked'] else 'budget_80',
                                  'message': 'Tiền API (gồm phần chưa đối soát) đã tới ngưỡng ngân sách.'})
 
-    def _frame(self):
+    def _frame(self, *, check_age=True):
         if not self.ctx.active or self.ctx.controls.get('vision') != 'on':
             return None
         frame = self.ctx.latest_frame()
         if frame is None:
             return None
         confirmed = getattr(frame, 'last_confirmed_mono', frame.received_mono)
-        if (time.monotonic() - confirmed) * 1000 > self.policy.max_frame_age_ms:
+        if check_age and (time.monotonic() - confirmed) * 1000 > self.policy.max_frame_age_ms:
             return None
         return frame.jpeg
 
@@ -182,7 +184,7 @@ class BrainSession:
                    ev.get('from_partial_revision') == d.event.get('revision') and
                    ev.get('profile_epoch') == d.event.get('profile_epoch') and
                    normalized(ev['text']) == normalized(d.text) and
-                   d.image == self._frame())
+                   d.frame_checked and d.image == self._frame(check_age=False))
         if not matches:
             await self._cancel('superseded')
             d = self._start(ev, speculative=False)
@@ -195,6 +197,8 @@ class BrainSession:
             if normalized(d.text).startswith('nghĩ kỹ'):
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
                                      'message': 'Đang nghĩ kỹ.'})
+            if d.frame_unavailable:
+                await self._frame_notice(d)
             for text in d.buffered:
                 await self.ctx.send({'type': 'assistant_text', 'turn': turn, 'delta': text})
             d.buffered.clear()
@@ -224,12 +228,30 @@ class BrainSession:
         gate = TurnBudgetGate(self.engine.budget, f'{self.ctx.id}:{ev.get("turn")}:{ev.get("utt_id")}',
                               self.policy.speculative_cap_vnd, speculative=speculative)
         speech = self.voice.speak(ev['turn'], prefetch=True, budget=gate)
-        d = Draft(dict(ev), profile, ev['text'].strip(), self._frame(), gate, speech, speculative)
+        d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative)
         self.draft = d
         # Snapshot trước khi _final thêm user hiện tại vào history: không gửi trùng lời hỏi.
         context = self._context(profile)
         d.task = asyncio.create_task(self._run(d, context))
         return d
+
+    async def _frame_notice(self, d):
+        await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'frame_unavailable',
+                             'message': 'Không có ảnh hiện tại.'})
+
+    async def _refresh_frame(self, d):
+        if self.ctx.active and self.ctx.controls.get('vision') == 'on':
+            # L-26: từng draft xin xác nhận riêng. Huỷ _run cũng huỷ wait; không chặn voice events.
+            try:
+                frame = await asyncio.wait_for(self.ctx.request_frame('user_spoke',
+                    timeout=self.policy.max_frame_age_ms / 1000), self.policy.max_frame_age_ms / 1000)
+            except TimeoutError:
+                frame = None
+            d.image = self._frame() if frame is not None else None
+            d.frame_unavailable = d.image is None
+        d.frame_checked = True
+        if d.frame_unavailable and d.promoted:
+            await self._frame_notice(d)
 
     async def _run(self, d, context):
         async def text(delta):
@@ -242,7 +264,9 @@ class BrainSession:
                 else:
                     d.buffered.append(delta)
         try:
-            d.result = await self.engine.generate(d.text, on_text=text, system=d.profile.system_prompt,
+            await self._refresh_frame(d)
+            prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
+            d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
                                                   image=d.image, history=context,
                                                   heavy=normalized(d.text).startswith('nghĩ kỹ'), budget=d.gate)
             d.speech.end()
