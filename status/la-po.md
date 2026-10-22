@@ -21,3 +21,4 @@
 
 - 2026-10-22 20:34:38 +0700 — Bắt đầu T4.14: cập nhật quickstart/kịch bản GĐ2 theo launcher đang chạy, L-19/L-21/L-28 và giới hạn TTS/STT. Chỉ tài liệu, không chạy app/API.
 - 2026-10-22 20:38:43 +0700 — Xong tài liệu T4.14: 38f6805; quickstart/kịch bản GĐ2 dùng launcher, nghĩ kỹ/kĩ, L-21, giới hạn TTS/STT; L-25–28 đồng bộ. Kiểm nội dung/Markdown/link/git show --check đạt; worktree sạch. Chờ review, chưa chạy app/đo thật; key không đọc/API0đ.
+- 2026-10-22 20:40:30 +0700 — Bắt đầu T4.15: chấm9câu tự thử theo must_include/critical_errors, tách STT/Piper, mất câu đầu và model/prompt; sửa profiles chỉ loại(c). Không API/server.

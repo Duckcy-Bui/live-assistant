@@ -20,3 +20,5 @@
 - 2026-10-22T20:13:01+07:00 | done/review | T4.6 hỗ trợ ráp: app_adapter5d51b1a +fixảnh1280 commit tiếp, startup thật HTTP200/WSwelcome4profiles/pong PASS,0LLM/0TTS; đã dừng tiến trình thử. Bằng chứng server/brain/startup-20261022.json. Chờ QA/lead tích hợp mic→loa, không claimG2.
 
 - 2026-10-22T20:34:49+07:00 | doing | T4.11: L27 trần soạn sẵn40đ, L28 tiền tố nghĩ kĩ/kỹ, đối chiếu giữ chỗ từ ledger có sẵn; chỉ test offline.
+
+- 2026-10-22T20:42:19+07:00 | review | T4.11 ec801af: cap40đ/default/schema/docs, nghĩ kĩ/kỹ, assistant_done metadata4field.57test brain PASS;13test tích hợp PASS,3test QA còn kỳ vọng20đ đã báo T4.12 (1fail,2deselected).0API thật. Ledger98815466 giữ17.7896875đ/usage7.26375đ estimated, tái tính khớp, không đổi thuật toán.
