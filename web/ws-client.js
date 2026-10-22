@@ -8,6 +8,11 @@ const NGHEN_KHUNG = 512 * 1024;
 const NGHEN_DONG = 2 * 1024 * 1024;
 const KHOA_PHIEN = 'la.session_id';
 
+// Đồng bộ đồng hồ kiểu NTP từ một cặp ping/pong (websocket.md mục 4.2). Trả {offset_ms (máy chủ − trang), rtt_ms}.
+export function doDongHo(t1, t2, t3, t4) {
+  return { offset_ms: ((t2 - t1) + (t3 - t4)) / 2, rtt_ms: Math.max(0, (t4 - t1) - (t3 - t2)) };
+}
+
 // Thời gian chờ trước lần thử thứ `lan` (0-based), cộng ngẫu nhiên 0–20%.
 export function thoiGianChoS(lan, ngauNhien = Math.random()) {
   const goc = lan < BACKOFF_S.length ? BACKOFF_S[lan] : 10;
@@ -30,6 +35,13 @@ export class KetNoi {
     this.khungCho = null;   // khung mới nhất chờ gửi khi hết nghẽn
     this.boKhung = 0;
     this.dungHan = false;   // bị đóng 4000/4001/4003: chờ người dùng bấm "Kết nối lại"
+    this.mauDongHo = [];    // 20 mẫu {offset_ms, rtt_ms} gần nhất
+    this.dongHo = null;     // mẫu có rtt nhỏ nhất
+  }
+
+  // Quy thời điểm của máy chủ về đồng hồ trang (chưa đo thì coi như cùng đồng hồ).
+  sangGioTrang(tMayChu) {
+    return tMayChu - (this.dongHo?.offset_ms ?? 0);
   }
 
   mo() {
@@ -60,6 +72,10 @@ export class KetNoi {
           ghiPhien(m.session_id);
           this.onTrangThai({ ketNoi: 'da-noi', resumed: m.resumed });
           this.#batNhip();
+          // 3 ping nhanh để có offset đồng hồ ngay từ đầu
+          for (const ms of [0, 200, 400]) setTimeout(() => this.#ping(), ms);
+        } else if (m.type === 'pong' && typeof m.server_rx_ms === 'number') {
+          this.#nhanPong(m, Date.now());
         }
         this.onJson(m);
       } else {
@@ -86,9 +102,21 @@ export class KetNoi {
     clearInterval(this.nhip);
     this.nhip = setInterval(() => {
       if (Date.now() - this.lucNhan > IM_LANG_MS) { this.ws.close(4008, 'im lặng'); return; }
-      this.guiJson({ type: 'ping', t_ms: Date.now() });
+      this.#ping();
       this.#guiKhungCho();
     }, PING_MS);
+  }
+
+  #ping() {
+    this.guiJson({ type: 'ping', t_ms: Date.now(), ...(this.dongHo ? { clock: this.dongHo } : {}) });
+  }
+
+  #nhanPong(m, t4) {
+    if (typeof m.t_ms !== 'number') return;
+    const mau = doDongHo(m.t_ms, m.server_rx_ms, m.server_tx_ms ?? m.server_rx_ms, t4);
+    this.mauDongHo.push(mau);
+    if (this.mauDongHo.length > 20) this.mauDongHo.shift();
+    this.dongHo = this.mauDongHo.reduce((a, b) => (b.rtt_ms < a.rtt_ms ? b : a));
   }
 
   guiJson(msg) {

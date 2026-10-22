@@ -14,6 +14,18 @@ export class Player {
     this.dangPhat = false;
   }
 
+  // Gọi trong thao tác của người dùng (bấm "Bắt đầu") để có AudioContext và outputLatency sớm.
+  chuanBi() {
+    this.#mo();
+  }
+
+  // Ước tính độ trễ đường ra (L-14b), ms; trình duyệt không có thì null.
+  doTre() {
+    const c = this.ctx;
+    const ms = (x) => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 10000) / 10 : null);
+    return { sample_rate: c?.sampleRate ?? null, output_latency_ms: ms(c?.outputLatency), base_latency_ms: ms(c?.baseLatency) };
+  }
+
   #mo() {
     if (!this.ctx) {
       this.ctx = new AudioContext();
@@ -71,7 +83,9 @@ export class Player {
         c.batDau = luc;
         const tMs = Date.now() + (luc - ctx.currentTime) * 1000;
         setTimeout(() => {
-          if (!c.dung) this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'start', t_ms: Date.now() });
+          if (c.dung) return;
+          const { output_latency_ms, base_latency_ms } = this.doTre();
+          this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'start', t_ms: Date.now(), output_latency_ms, base_latency_ms });
         }, Math.max(0, tMs - Date.now()));
       }
       this.lucTiepTheo = luc + buf.duration;

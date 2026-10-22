@@ -38,3 +38,9 @@ test('backoff kết nối lại: 0,5 → 1 → 2 → 4 → 8 → 10 s, cộng �
   assert.deepEqual([0, 1, 2, 3, 4, 5, 9].map((i) => thoiGianChoS(i, 0)), [0.5, 1, 2, 4, 8, 10, 10]);
   assert.equal(thoiGianChoS(0, 1), 0.6);
 });
+
+test('đồng bộ đồng hồ kiểu NTP', async () => {
+  const { doDongHo } = await import('../ws-client.js');
+  // trang chậm hơn máy chủ 5000 ms, mỗi chiều 2 ms, máy chủ xử lý 1 ms
+  assert.deepEqual(doDongHo(1000, 6002, 6003, 1005), { offset_ms: 5000, rtt_ms: 4 });
+});

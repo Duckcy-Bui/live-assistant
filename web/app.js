@@ -31,7 +31,7 @@ function thongBao(chu) {
 }
 
 // Đếm cho smoke test và file số đo.
-const dem = { audioGui: 0, khungGui: 0, khungYeuCau: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, json: {} };
+const dem = { audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
 
 // ---------- Trạng thái phiên ----------
 let phien = 'stopped';   // 'active' | 'stopped' (trang là nơi biết micro có bật thật hay không)
@@ -43,6 +43,7 @@ const mh = {
   thuDaGui: null, thuTruoc: null, lucGui: -Infinity, lucBatDauDoi: null,
   soMau: 0, soMauKhiAn: 0, cacKhung: [], thoiDiemGui: [], urlXemTruoc: null, henPhut: null,
   nguon: null, daGuiLanNao: false, seq: 0,
+  seqDaGui: null,   // seq của FRAME_IN gần nhất đã gửi trên kết nối này (L-13 frame_unchanged); máy chủ xoá cache thì về null
 };
 const canvasGui = document.createElement('canvas');
 const ctxGui = canvasGui.getContext('2d');
@@ -138,6 +139,7 @@ function dungChiaSe() {
   clearInterval(mh.henPhut);
   const s = mh.stream;
   mh.stream = null;
+  mh.seqDaGui = null;
   s?.getTracks().forEach((t) => t.stop());
   mh.video?.remove();
   mh.video = null;
@@ -148,6 +150,7 @@ function dungChiaSe() {
 function datTamNhin(tam, guiDi) {
   if (!mh.stream || mh.tamNhin === tam) return;
   mh.tamNhin = tam;
+  if (tam) mh.seqDaGui = null;   // máy chủ xoá khung khi tạm dừng nhìn
   nhatKy(tam ? 'Tạm dừng nhìn: không lấy khung nữa.' : 'Tiếp tục nhìn.');
   if (guiDi) ketNoi.guiJson({ type: 'controls', vision: tam ? 'paused' : 'on', by: 'page' });
   if (!tam) layMau({ ep: true, ma: REASON.visionResumed });
@@ -159,7 +162,8 @@ const maHoaJpeg = () => new Promise((ok) => canvasGui.toBlob(ok, 'image/jpeg', c
 // ep: gửi kể cả khi không đổi; ma: reason khi ép; reqId: trả lời frame_request
 async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
   const v = mh.video;
-  if (!v || v.readyState < 2 || !v.videoWidth || mh.dangXuLy || mh.tamNhin) return false;
+  if (mh.dangXuLy) return 'ban';
+  if (!v || v.readyState < 2 || !v.videoWidth || mh.tamNhin) return false;
   mh.dangXuLy = true;
   try {
     mh.soMau++;
@@ -182,6 +186,12 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     if (doiVoiDaGui < cfg.nguongTiLe) mh.lucBatDauDoi = null;
     else mh.lucBatDauDoi ??= bayGio;
     const msDangDoi = mh.lucBatDauDoi === null ? 0 : bayGio - mh.lucBatDauDoi;
+    // L-13: máy chủ xin khung mà màn hình không đổi so với khung đã gửi thì không gửi lại byte.
+    if (reqId && mh.seqDaGui !== null && doiVoiDaGui < cfg.nguongTiLe) {
+      ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now() });
+      dem.khungKhongDoi++;
+      return false;
+    }
     const qd = quyetDinhGui({ doiVoiDaGui, doiVoiMauTruoc, msTuLanGui: bayGio - mh.lucGui, msDangDoi, ep }, cfg);
     $('mh-doi').textContent = `${(doiVoiDaGui * 100).toFixed(1)}% so với khung đã gửi · ${qd.lyDo}`;
     if (!qd.gui) return false;
@@ -200,8 +210,9 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     mh.urlXemTruoc = URL.createObjectURL(blob);
     $('xem-truoc').src = mh.urlXemTruoc;
     if (phien === 'active') {
-      const buf = encodeFrameIn(mh.seq++, await blob.arrayBuffer(), { width: gui.rong, height: gui.cao, diffBp: doiVoiDaGui * 10000, reason: lyDo, reqId });
-      if (ketNoi.guiKhung(buf)) { dem.khungGui++; mh.daGuiLanNao = true; }
+      const seq = mh.seq++;
+      const buf = encodeFrameIn(seq, await blob.arrayBuffer(), { width: gui.rong, height: gui.cao, diffBp: doiVoiDaGui * 10000, reason: lyDo, reqId });
+      if (ketNoi.guiKhung(buf)) { dem.khungGui++; mh.daGuiLanNao = true; mh.seqDaGui = seq; }
     }
     capNhatManHinh(bayGio);
     return true;
@@ -375,7 +386,10 @@ function ketThucGhi() {
 
 // ---------- Phiên: Bắt đầu / Dừng phiên / Dừng câu trả lời ----------
 function trangThaiTrang() {
+  const latency = mc.stream?.getAudioTracks()[0]?.getSettings().latency;
   return {
+    audio_in: { format: 's16le', rate: 16000, frame_ms: 20, input_latency_ms: typeof latency === 'number' ? Math.round(latency * 10000) / 10 : null },
+    audio_out: player.doTre(),
     session: phien,
     controls: { vision: trangThaiNhin(), listen: mc.tamNghe ? 'paused' : 'on' },
     sharing: mh.stream ? { active: true, width: mh.nguon?.rong, height: mh.nguon?.cao, surface: mh.nguon?.displaySurface } : { active: false },
@@ -394,6 +408,7 @@ async function batDau(by = 'button') {
     return;
   }
   phien = 'active';
+  player.chuanBi();
   thongBao('');
   ketNoi.guiJson({ type: 'session_start', by, ...trangThaiTrang() });
   if (mh.stream) layMau({ ep: true, ma: mh.daGuiLanNao ? REASON.visionResumed : REASON.first });
@@ -405,6 +420,7 @@ async function batDau(by = 'button') {
 function dungPhien(by = 'button', guiDi = true) {
   if (phien === 'stopped' && !mc.stream && !mh.stream) return;
   phien = 'stopped';
+  anDemNguoc();
   player.dung();
   tatMicro();
   if (mh.stream) dungChiaSe();
@@ -418,6 +434,37 @@ function dungTraLoi(reason) {
   player.dung();
   ketNoi.guiJson({ type: 'interrupt', reason });
   nhatKy(`Dừng câu trả lời (${reason}).`);
+}
+
+// ---------- Cửa sổ chờ 5 s (L-17) ----------
+let trangThaiXuLy = 'idle';
+const cho = { turn: null, commitAtTrang: 0, hen: null };
+
+function hienDemNguoc(turn, commitAtMayChu) {
+  cho.turn = turn;
+  cho.commitAtTrang = ketNoi.sangGioTrang(commitAtMayChu);
+  $('dem-nguoc').hidden = false;
+  clearInterval(cho.hen);
+  const ve = () => {
+    const con = Math.max(0, cho.commitAtTrang - Date.now()) / 1000;
+    $('dem-nguoc-giay').textContent = con > 0 ? `${con.toFixed(1).replace('.', ',')} s` : 'đang gửi…';
+  };
+  ve();
+  cho.hen = setInterval(ve, 100);
+}
+
+function anDemNguoc() {
+  clearInterval(cho.hen);
+  cho.turn = null;
+  $('dem-nguoc').hidden = true;
+}
+
+function guiNgay(by) {
+  if (phien !== 'active' || (cho.turn === null && trangThaiXuLy !== 'user_speaking')) return false;
+  ketNoi.guiJson({ type: 'turn_commit', by, t_ms: Date.now() });
+  dem.guiNgay++;
+  nhatKy(`Gửi ngay (${by}).`);
+  return true;
 }
 
 // ---------- Hội thoại ----------
@@ -472,11 +519,14 @@ const ketNoi = new KetNoi({
     const den = $('den-ket-noi');
     if (k === 'da-noi') {
       den.textContent = daNoiLanNao ? 'Đã kết nối lại.' : 'Đã kết nối';
+      mh.seqDaGui = null;   // máy chủ không giữ khung qua lần mất kết nối
       if (daNoiLanNao && resumed === false) vachPhienMoi();
       daNoiLanNao = true;
       if (mh.stream && phien === 'active') layMau({ ep: true, ma: mh.daGuiLanNao ? REASON.reconnect : REASON.first });
     } else if (k === 'mat') {
       player.dung();   // máy chủ không còn nghe được nói chen
+      anDemNguoc();
+      mh.seqDaGui = null;
       den.textContent = `Mất kết nối. Đang thử kết nối lại… (${choS.toFixed(1)} s)`;
     } else if (k === 'dung') {
       player.dung();
@@ -499,7 +549,13 @@ const ketNoi = new KetNoi({
         break;
       }
       case 'state':
+        trangThaiXuLy = m.state;
         $('den-xu-ly').textContent = NHAN_XU_LY[m.state] ?? m.state;
+        if (m.state !== 'user_speaking') anDemNguoc();
+        break;
+      case 'turn_pending':
+        if (m.state === 'waiting' && typeof m.commit_at_ms === 'number') hienDemNguoc(m.turn, m.commit_at_ms);
+        else anDemNguoc();
         break;
       case 'controls':
         // Lệnh từ giọng nói / phím tắt / máy chủ: trang làm theo. Lệnh do chính trang gửi thì đã áp dụng rồi.
@@ -518,8 +574,14 @@ const ketNoi = new KetNoi({
       case 'frame_request': {
         dem.khungYeuCau++;
         const why = !mh.stream ? 'not_sharing' : mh.tamNhin ? 'paused' : null;
-        if (why) ketNoi.guiJson({ type: 'frame_unavailable', id: m.id, why });
-        else layMau({ ep: true, ma: REASON.requested, reqId: m.id });
+        if (why) {
+          ketNoi.guiJson({ type: 'frame_unavailable', id: m.id, why });
+        } else {
+          const thu = async (lan) => {
+            if ((await layMau({ ep: true, ma: REASON.requested, reqId: m.id })) === 'ban' && lan < 10) setTimeout(() => thu(lan + 1), 50);
+          };
+          thu(0);
+        }
         break;
       }
       case 'user_text':
@@ -529,7 +591,8 @@ const ketNoi = new KetNoi({
         } else {
           const el = dongHoiThoai(m.turn, 'user');
           el.textContent = m.text;
-          el.classList.toggle('tam', !m.final);
+          el.classList.toggle('tam', !m.final);   // chữ tạm (final:false) in nghiêng
+          if (m.final && m.turn === cho.turn) anDemNguoc();
         }
         break;
       case 'assistant_text':
@@ -551,9 +614,16 @@ const ketNoi = new KetNoi({
         dem.ttsStop++;
         player.dung(m.turn);
         break;
-      case 'cost':
-        if (typeof m.session === 'number') $('den-chi-phi').textContent = `Phiên này: ${Math.round(m.session).toLocaleString('vi-VN')}đ`;
+      case 'cost': {
+        const d = (x) => `${Math.round(x).toLocaleString('vi-VN')}đ`;
+        const phan = [];
+        if (typeof m.session === 'number') phan.push(`Phiên này: ${d(m.session)}`);
+        if (typeof m.today === 'number') phan.push(`Hôm nay: ${d(m.today)}${typeof m.day_cap === 'number' ? ` / ${d(m.day_cap)}` : ''}`);
+        if (typeof m.hour_rate === 'number') phan.push(`≈ ${d(m.hour_rate)}/giờ`);
+        $('den-chi-phi').textContent = phan.length ? phan.join(' · ') : 'Chưa tính được chi phí.';
+        dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null };
         break;
+      }
       case 'profile':
         $('ho-so').value = m.id;
         thongBao(`Đã chuyển sang hồ sơ ${m.name}.`);
@@ -603,6 +673,7 @@ $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
 $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
 $('ho-so').onchange = (e) => ketNoi.guiJson({ type: 'profile_set', id: e.target.value });
+$('btn-gui-ngay-luot').onclick = () => guiNgay('button');
 $('form-chu').onsubmit = (e) => {
   e.preventDefault();
   const chu = $('o-chu').value.trim();
@@ -614,6 +685,13 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && phien === 'active') {
     e.preventDefault();
     dungTraLoi('esc');
+    return;
+  }
+  // L-17: Enter/Space gửi ngay lượt đang chờ; không bắt phím khi đang gõ chữ hay đang đứng trên nút/ô chọn.
+  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+    const el = e.target;
+    if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, [contenteditable]'))) return;
+    if (guiNgay(e.key === 'Enter' ? 'enter' : 'space')) e.preventDefault();
   }
 });
 
@@ -639,6 +717,8 @@ function soDo() {
       jpegByte: tk, cacKhung: mh.cacKhung,
     },
     loaDangKeu: player.dangKeu(),
+    dongHo: ketNoi.dongHo,
+    demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
 }
 window.__laSoDo = soDo;
