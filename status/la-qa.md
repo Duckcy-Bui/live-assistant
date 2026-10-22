@@ -159,3 +159,5 @@
 2026-10-23T04:02:46+07:00 — Soak4 xong3604.832773s;75done/247/247ACK, gen1 37/122/122 gen2 38/125/125;75dòngtiền đủ0đ,0guard/TTSerror/API/GET. Cleanup04:02:33 all_clear:true,5PID tắt/GPU0/8770trống/profile/socket/pidfile dọn, đã trả slot cho lead. Đang nén/SHA/summary/commit báo cáo; Node PTY25294 exit0, observer24495 exit0.
 
 2026-10-23T04:05:38+07:00 — XONG T5.20 Soak4 review bf258f0:75lượt247/247ACK, sau restart125/125,3604.832773s. GPUclear restart≤0.919371s;0guard/API/GET/TTSerror,75dòngtiền đủ0đ. Cleanup04:02:33 all_clear. Raw đã chuyển .worktrees/la-qa/.scratch/soak4-runtime; code76test offlinePASS T4.67 38d5725+585e7e2. Chờ GO C, không gọi API/GPU.
+
+2026-10-23T04:09:21+07:00 — BẮT ĐẦU T4.68 C theo GOlead04:08: SERVER_REV62fd72e, candidate sạch; runner main30b00ee (HEAD2eabe26 chỉ điều phối), GPU/8770trống kiểm04:08:48.22ca coral/fresh/L33/JPEG90, cap1000đ; usagebefore/case/prelude/aftershutdown bắtbuộc; Haiku4.5, Sonnet tắt. Chuẩn bịpreflight/startup, chưa gọi generation.
