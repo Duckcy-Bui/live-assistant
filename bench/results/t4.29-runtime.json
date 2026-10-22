@@ -1,0 +1,19 @@
+{
+  "server_revision_declared": "0b89d05",
+  "main_head_startup": "cc1afa1a037ad0c23edeab1f22e87fdd4eb9a66d",
+  "started_at": "2026-10-22T22:20:45+07:00",
+  "trace_offset_before": 92654,
+  "log_offset_before": 36631,
+  "api_grant": "la-lead22:20 QAonlyT4.29",
+  "state": "stopped-HOLD-financial-mismatch",
+  "api_hold_after": true,
+  "server_pid": 688008,
+  "launcher_pty": 52318,
+  "server_ready": true,
+  "stopped_at": "2026-10-22T22:30:56+07:00",
+  "launcher_exit": 0,
+  "bench_exit": 0,
+  "port_8770_empty": true,
+  "gpu_compute_processes": 0,
+  "api_gets": 2
+}

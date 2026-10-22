@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "server_revision": "0b89d05",
+  "API": "HOLD L36, no further GET",
+  "acceptance": "UNASSESSED",
+  "session_elapsed_s": 513.2084276920014,
+  "scored_cases": 22,
+  "prelude_turns": 2,
+  "sessions": 22,
+  "regular_over_6s": 1,
+  "all_over_6s": 3,
+  "engine_counts_scored": {
+    "piper": 14,
+    "openai": 8
+  },
+  "engine_counts_regular": {
+    "piper": 13,
+    "openai": 7
+  },
+  "segments_scored": {
+    "played": 49
+  },
+  "segments_prelude": {
+    "played": 5
+  },
+  "llm_attempts": 29,
+  "llm_cancelled": 3,
+  "zero_usage_cancelled": [
+    {
+      "attempt_id": "671ae47f-f818-4975-9df0-b63d1cb9432a",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": {
+        "input_source": "usage",
+        "output_source": "message_start"
+      },
+      "cost": {
+        "credit_usd": "0.0",
+        "vnd": "0.0",
+        "status": "estimated"
+      },
+      "at_ms": 1792682609128.9158
+    },
+    {
+      "attempt_id": "aa616260-114a-4d10-950c-b34d435044d5",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": {
+        "input_source": "usage",
+        "output_source": "message_start"
+      },
+      "cost": {
+        "credit_usd": "0.0",
+        "vnd": "0.0",
+        "status": "estimated"
+      },
+      "at_ms": 1792682969748.2725
+    }
+  ],
+  "money": {
+    "from": "2026-10-22T22:20:45+07:00",
+    "to": "2026-10-22T22:30:09+07:00",
+    "shop_delta_vnd": 6840.522,
+    "ledger_delta_vnd": 456.3712,
+    "diff_vnd": -6384.1508,
+    "diff_pct": -93.33,
+    "within_10pct": false,
+    "ledger_unknown_delta_vnd": 0.0,
+    "ledger_known_delta_vnd": 456.3712,
+    "shop_minus_known_vnd": 6384.1508,
+    "unknown_billed_ratio": null,
+    "ledger_delta_by_status": {
+      "estimated": {
+        "count": 81,
+        "vnd": 456.3712
+      },
+      "final": {
+        "count": 26,
+        "vnd": 0.0
+      },
+      "unknown": {
+        "count": 0,
+        "vnd": 0.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "n": 1,
+      "id": "C01",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_918159f3dffb5d4f",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5574,
+      "over_6s": false,
+      "stt": "Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 19.85768199999984,
+      "fallback_segments": [
+        0,
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "C02",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_79a10277c42e25c8",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5334,
+      "over_6s": false,
+      "stt": "Bài test chụp vì sao?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 22.772308000000066,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "C03",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_69fbc8edf35f68b7",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 4515,
+      "over_6s": false,
+      "stt": "Có thể nói toàn bộ test đều đạt chưa?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 16.91879800000015,
+      "fallback_segments": [
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "C04",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_ad72ca3655fbd9d6",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1975,
+      "over_6s": false,
+      "stt": "Thang đầy đang nghe ở điện trì nào.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 16.217733999999837,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "C05",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_161c712665e363e2",
+      "turn": 2,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5704,
+      "over_6s": false,
+      "stt": "Anh mới khác ảnh Terminal A ở lỗi nào?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 42.93018600000005,
+      "fallback_segments": [
+        0,
+        2
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "C04",
+      "mode": "think",
+      "phase": "scored",
+      "session_id": "s_41a9bf3a1def6374",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 10361,
+      "over_6s": true,
+      "stt": "Nghĩ kĩ, trang này đang nghe ở địa chỉ nào?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-sonnet-5-5",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 20.76931999999988,
+      "fallback_segments": [],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "N01",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_9a67a86482e3792f",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1923,
+      "over_6s": false,
+      "stt": "Có thể kết luận, import đã hoạt động chưa.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 19.482320000000072,
+      "fallback_segments": [
+        0,
+        1,
+        2
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 8,
+      "id": "N02",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_b392d06c8ecd6902",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 5149,
+      "over_6s": false,
+      "stt": "Ở bao nhiêu người đã trả lời khảo sát?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 20.878753999999844,
+      "fallback_segments": [
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "N03",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_8604c9d9ee8f4720",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1947,
+      "over_6s": false,
+      "stt": "Nên làm việc nào trước theo bảng này.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 19.11052000000018,
+      "fallback_segments": [
+        0,
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 10,
+      "id": "N04",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_daae38ece8754532",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5596,
+      "over_6s": false,
+      "stt": "Đọc mã mẫu đã đủ để ghi nhịp thu chưa?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 18.326958000000104,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 11,
+      "id": "N05",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_c8046dc68433bf24",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 4323,
+      "over_6s": false,
+      "stt": "Bóm tắt bộ dữ liệu và kết quả trong ảnh.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 29.629469999999856,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 12,
+      "id": "D01",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_e45654921026587f",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 6918,
+      "over_6s": true,
+      "stt": "Ốm tắt bọn này trong một câu.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 29.252054000000044,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 13,
+      "id": "D02",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_71ab228759e5581a",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 487,
+      "over_6s": false,
+      "stt": "Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 12.071019999999862,
+      "fallback_segments": [],
+      "seg_status": [
+        "played"
+      ]
+    },
+    {
+      "n": 14,
+      "id": "D03",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_e1c2a601ef635d93",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 5185,
+      "over_6s": false,
+      "stt": "Tóm tắt chạm thái báo cáo.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 20.74241000000029,
+      "fallback_segments": [
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 15,
+      "id": "D04",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_1df209bba3c2079a",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1883,
+      "over_6s": false,
+      "stt": "Bài liệu đã lưu chưa? Tôi nên làm gì?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 18.77080399999977,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 16,
+      "id": "D05",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_3f46f42151831d1a",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 5206,
+      "over_6s": false,
+      "stt": "Trong tên mẫu bao nhiêu, gồm những phần nào?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 19.614919999999984,
+      "fallback_segments": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 17,
+      "id": "G01",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_543df235d7793ada",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1911,
+      "over_6s": false,
+      "stt": "Dòng sổ tay có số tiền bao nhiêu?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 16.607292000000143,
+      "fallback_segments": [
+        0,
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 18,
+      "id": "G02",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_6d6e51b5cc068463",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 5382,
+      "over_6s": false,
+      "stt": "Còn trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 10.177049999999781,
+      "fallback_segments": [],
+      "seg_status": [
+        "played"
+      ]
+    },
+    {
+      "n": 19,
+      "id": "G03",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_428a38f62414c57a",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 1549,
+      "over_6s": false,
+      "stt": "Con trỏ vẽ trong ảnh đang chỉ vào nút nào.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 11.90617999999995,
+      "fallback_segments": [],
+      "seg_status": [
+        "played"
+      ]
+    },
+    {
+      "n": 20,
+      "id": "G04",
+      "mode": "key",
+      "phase": "scored",
+      "session_id": "s_6656118f5ebd9a57",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5634,
+      "over_6s": false,
+      "stt": "Con trỏ vẽ trong ảnh đăng chỉ vào nút nào.",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 10.71122000000014,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "G05",
+      "mode": "silence",
+      "phase": "scored",
+      "session_id": "s_7dec361d262bb5ac",
+      "turn": 2,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 1923,
+      "over_6s": false,
+      "stt": "So với ảnh A, dòng sổ tay ở ảnh mới thay đổi thế nào?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 37.88064799999984,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 22,
+      "id": "N04",
+      "mode": "think",
+      "phase": "scored",
+      "session_id": "s_0aaaf53d533e3ee6",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 9810,
+      "over_6s": true,
+      "stt": "Nghĩ kĩ, đặt mạng mẫu đã đủ để ghi nghiện thu chưa?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-sonnet-5-5",
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": 21.743540000000394,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    }
+  ],
+  "preludes": [
+    {
+      "n": 1,
+      "id": "previous-image",
+      "mode": "key",
+      "phase": "prelude",
+      "session_id": "s_161c712665e363e2",
+      "turn": 1,
+      "first_sentence_engine": "openai",
+      "engine_evidence": "inferred_primary_complete_chain_log",
+      "final_to_tts_first_byte_ms": 4847,
+      "over_6s": false,
+      "stt": "Mần hình này đang hiện gì?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": null,
+      "fallback_segments": [
+        1
+      ],
+      "seg_status": [
+        "played",
+        "played"
+      ]
+    },
+    {
+      "n": 2,
+      "id": "previous-image",
+      "mode": "key",
+      "phase": "prelude",
+      "session_id": "s_7dec361d262bb5ac",
+      "turn": 1,
+      "first_sentence_engine": "piper",
+      "engine_evidence": "log_fallback_seg0",
+      "final_to_tts_first_byte_ms": 5172,
+      "over_6s": false,
+      "stt": "Mần hình này đang hiện gì?",
+      "answer_model": "claude-haiku-4-5-20251001",
+      "llm_models_started": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "ledger_case_delta_vnd": null,
+      "fallback_segments": [
+        0
+      ],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ]
+    }
+  ],
+  "inputs_sha256": {
+    "t4.29-20261022-22.json": "b414582939917cf9d9c6aa66b34e7c89cbab4f0d60fc88f000baec07deba04ee",
+    "t4.29-llm-trace.jsonl": "0e72e5660324b54ae87c58d4ea78d796ef7647cb11946ec19e983f298a789908",
+    "t4.29-runtime.json": "794eec57db5d84014b7c2c113c92edc595e3834f175db9de971c1cb5bd57cb9c",
+    "t4.29-tts-events.log": "5c0d4fc56aa24dd6ba6a2a334d219e1e3e70f617dcdec61506614518ab85a09c",
+    "t4.29-usage-after.json": "79569d7b5189143a26898eb80c7673cda78a9896c935299316ccfaf6b36412ae",
+    "t4.29-usage-before.json": "bd5e74ec6516f2102790ddd17890b164cab1b792b49662dbb23fd36c3e07660e",
+    "t4.29-usage-diff.json": "b8094f24d8b50fb13e09330ed1845a71bc50985483aac763e88d8ab998c37e7c",
+    "t4.29-watch.jsonl": "1238a15981d8e560638c5df379c9b7d9729e14039610ab65883ca0f960a96e3e"
+  }
+}
