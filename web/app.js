@@ -7,6 +7,7 @@ import { Player } from './player.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
+const AEC = thamSo.get('aec') !== '0';   // aec=0: tắt khử vọng/lọc ồn/tự chỉnh mức để đo đối chứng (GĐ3)
 const cfg = {
   ...MAC_DINH,
   chuKyMs: Number(thamSo.get('chu_ky')) || MAC_DINH.chuKyMs,
@@ -287,7 +288,7 @@ async function batMicro() {
   mc.stream = GIA
     ? await nguonMicroGia()
     : await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+        audio: { echoCancellation: AEC, noiseSuppression: AEC, autoGainControl: AEC, channelCount: 1 },
       });
   mc.ctx = new AudioContext();
   await mc.ctx.audioWorklet.addModule('pcm-worklet.js');
@@ -301,7 +302,7 @@ async function batMicro() {
   const st = mc.stream.getAudioTracks()[0].getSettings();
   $('mc-tan-so').textContent = `${mc.ctx.sampleRate} Hz → 16000 Hz`;
   $('mc-loc').textContent = GIA ? 'nguồn giả' : `echoCancellation=${st.echoCancellation} · noiseSuppression=${st.noiseSuppression} · autoGainControl=${st.autoGainControl}`;
-  nhatKy(`Bật micro: AudioContext ${mc.ctx.sampleRate} Hz.`);
+  nhatKy(`Bật micro: AudioContext ${mc.ctx.sampleRate} Hz${AEC ? '' : ' (aec=0: TẮT khử vọng/lọc ồn/AGC)'}.`);
 }
 
 function tatMicro() {
@@ -440,9 +441,10 @@ function dungTraLoi(reason) {
 let trangThaiXuLy = 'idle';
 const cho = { turn: null, commitAtTrang: 0, hen: null };
 
-function hienDemNguoc(turn, commitAtMayChu) {
+function hienDemNguoc(turn, deadlineMayChu, remainingMs) {
   cho.turn = turn;
-  cho.commitAtTrang = ketNoi.sangGioTrang(commitAtMayChu);
+  // Có offset đồng hồ thì theo deadline_ms (đồng hồ máy chủ); chưa có thì theo remaining_ms.
+  cho.commitAtTrang = ketNoi.dongHo && typeof deadlineMayChu === 'number' ? ketNoi.sangGioTrang(deadlineMayChu) : Date.now() + remainingMs;
   $('dem-nguoc').hidden = false;
   clearInterval(cho.hen);
   const ve = () => {
@@ -554,7 +556,7 @@ const ketNoi = new KetNoi({
         if (m.state !== 'user_speaking') anDemNguoc();
         break;
       case 'turn_pending':
-        if (m.state === 'waiting' && typeof m.commit_at_ms === 'number') hienDemNguoc(m.turn, m.commit_at_ms);
+        if (typeof m.remaining_ms === 'number') hienDemNguoc(m.turn, m.deadline_ms, m.remaining_ms);
         else anDemNguoc();
         break;
       case 'controls':
@@ -691,7 +693,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
     const el = e.target;
     if (el instanceof HTMLElement && (el.closest('input, textarea, select, button, [contenteditable]'))) return;
-    if (guiNgay(e.key === 'Enter' ? 'enter' : 'space')) e.preventDefault();
+    if (guiNgay('key')) e.preventDefault();
   }
 });
 

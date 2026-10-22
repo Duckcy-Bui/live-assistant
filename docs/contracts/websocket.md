@@ -178,20 +178,20 @@ Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lư�
 
 **Cửa sổ chờ 5 s (L-17).** Lượt chỉ được chốt khi người dùng im lặng `end_of_turn_silence_ms` (mặc định 5000, chỉnh trong config), hoặc khi người dùng "gửi ngay". Trong lúc chờ, máy chủ soạn sẵn câu trả lời ở nền nhưng **không phát gì** trước khi chốt lượt.
 
-**`turn_pending`** (máy chủ → trang): bật/tắt đồng hồ đếm ngược "Đang chờ bạn nói tiếp…".
+**`turn_pending`** (máy chủ → trang, voice gửi qua bridge): bật/tắt đồng hồ đếm ngược "Đang chờ bạn nói tiếp…".
 ```json
-{"type": "turn_pending", "turn": 13, "state": "waiting", "silence_start_ms": 1792670401900, "commit_at_ms": 1792670406900, "end_of_turn_silence_ms": 5000}
-{"type": "turn_pending", "turn": 13, "state": "resumed"}
+{"type": "turn_pending", "turn": 13, "remaining_ms": 4550, "deadline_ms": 1792670406900}
+{"type": "turn_pending", "turn": 13, "remaining_ms": null, "deadline_ms": null}
 ```
-- `waiting`: người dùng đã ngừng nói. `commit_at_ms` là lúc máy chủ sẽ chốt lượt, theo **đồng hồ máy chủ**. Trang tự quy về đồng hồ của mình bằng offset đo qua ping (mục 4.2), rồi đếm ngược.
-- `resumed`: người dùng nói tiếp, nên trang ẩn đồng hồ. Lần ngừng sau, máy chủ gửi `waiting` mới.
+- `remaining_ms` là số: người dùng đã ngừng nói, còn chừng ấy ms nữa thì máy chủ chốt lượt. `deadline_ms` là lúc chốt, theo **đồng hồ máy chủ**. Trang quy `deadline_ms` về đồng hồ của mình bằng offset đo qua ping (mục 4.2) rồi đếm ngược. Chưa đo được offset thì đếm theo `remaining_ms`.
+- `remaining_ms: null`: người dùng nói tiếp, nên trang **ẩn** đồng hồ. Lần ngừng sau, máy chủ gửi số mới.
 - Lượt đã chốt thì trang nhận `user_text final: true` và ẩn đồng hồ, không cần message riêng.
 
-**`turn_commit`** (trang → máy chủ): người dùng bấm Enter/Space (khi con trỏ không ở trong ô nhập) hoặc nút "Gửi ngay".
+**`turn_commit`** (trang → máy chủ): người dùng bấm Enter/Space (khi con trỏ không ở trong ô nhập hay trên nút) hoặc nút "Gửi ngay".
 ```json
-{"type": "turn_commit", "by": "enter", "t_ms": 1792670403100}
+{"type": "turn_commit", "by": "key", "t_ms": 1792670403100}
 ```
-- `by`: `enter`, `space` hoặc `button`. Máy chủ chốt lượt đang chờ ngay lập tức; `turn_final_ms` là lúc máy chủ nhận message này. Không có lượt nào đang chờ thì máy chủ bỏ qua.
+- `by`: `key` (Enter/Space) hoặc `button`. Tầng /ws chuyển cho `voice.on_client` với `t_ms` theo giờ máy chủ. Voice chốt lượt đang chờ ngay. Không có lượt nào đang chờ thì bỏ qua.
 - Nói "xong" hoặc "hết" ở cuối câu cũng gửi ngay. Việc này voice tự nhận ra (bỏ từ đó khỏi chữ), trang không gửi gì.
 
 **`text_in`** (trang → máy chủ): người dùng gõ vào ô chữ thay vì nói.
@@ -462,23 +462,21 @@ def make_voice(hooks: VoiceHooks, cfg: VoiceConfig | None = None, *, tts_engine:
 | `await on_client(msg)` | `tts_state` (đã quy đổi `t_ms`, kèm `t_ms_page`, `output_latency_ms`), `interrupt {reason}`, `turn_commit {by, t_ms}` (L-17, `t_ms` đã quy đổi) | Voice tự huỷ phần đang nói khi nhận `interrupt`; nhận `turn_commit` thì chốt lượt đang chờ ngay |
 | `await close()` | Phiên hết hạn hoặc máy chủ tắt | |
 
-Voice gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `tts_end`, `tts_stop`. **Voice không gửi `user_text`**; /ws tạo `user_text` từ sự kiện.
+Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `tts_end`, `tts_stop`, **`user_text`** (từ `user.transcript_preview`, `user.utterance`, `user.utterance_rejected`) và **`turn_pending`** (từ `user.turn_pending`, `user.speech_resume`). Voice lấy `turn` bằng `hooks.next_turn()` lúc `speech_start` và gắn `turn` vào mọi sự kiện.
 
-/ws xử lý sự kiện của voice rồi chuyển tiếp cho brain (thêm trường `turn`):
+/ws xử lý sự kiện của voice rồi chuyển nguyên cho brain:
 | Sự kiện | /ws làm |
 |---|---|
-| `user.speech_start {utt_id, …}` | Cấp `turn = next_turn()`, nhớ `utt_id → turn`, gửi `frame_request` (L-03) |
-| `user.transcript_preview {utt_id, revision, text}` | Gửi `user_text {turn, text, final: false}` |
-| `user.turn_pending {utt_id, silence_start_ms, commit_at_ms, end_of_turn_silence_ms}` (L-17) | Gửi `turn_pending {turn, state: "waiting", …}` |
-| `user.speech_resume {utt_id, …}` | Gửi `turn_pending {turn, state: "resumed"}` |
-| `user.utterance {utt_id, text, speech_end_ms, turn_final_ms, …}` | Gửi `user_text {turn, text, final: true}` |
-| `user.utterance_rejected {utt_id, reason}` | Gửi `user_text {turn, text: "", final: true, dropped: true}` |
-| Sự kiện khác | Chỉ chuyển tiếp, thêm `turn` nếu biết `utt_id` |
+| `user.speech_start {utt_id, turn, …}` | Gửi `frame_request` (L-03). Sự kiện thiếu `turn` thì /ws cấp bằng `next_turn()` |
+| `user.utterance {turn, speech_end_ms, turn_final_ms, …}` | Ghi mốc `speech_end_ms`, `turn_final_ms` của lượt (cho `ctx.turn_timing`) |
+| Sự kiện khác | Chỉ chuyển tiếp |
 
 ### 11.2 Brain (`BrainLike`, la-brain viết adapter)
 `brain_factory(ctx, voice) -> BrainLike` với `welcome_info()`, `resume_messages()`, `on_voice_event(ev)`, `on_client(msg)`, `on_disconnect()`, `close()`.
 
-`on_client(msg)` nhận: `text_in`, `profile_set`, `interrupt`, `session_stop`, `session_start`, và **`controls {vision, listen, by}` mỗi khi nhìn/nghe đổi**, để brain huỷ attempt đang mang ảnh khi tạm dừng nhìn.
+`on_client(msg)` nhận: `text_in`, `profile_set`, `interrupt`, `session_stop`, `session_start`, và **`{"type": "controls", "vision": "on"|"paused"|"off", "listen": "on"|"paused", "by": …}` mỗi khi nhìn hoặc nghe đổi** (kể cả lúc kết nối lại hay `session_start` làm đổi trạng thái), để brain huỷ bản soạn/attempt đang mang ảnh khi `vision` khác `on`. Không có message `vision_paused` riêng.
+
+**Khung cache (L-13, L-17).** Khung trong `ctx` còn dùng được khi đủ ba điều: `latest_frame()` khác `None`, `controls.vision == "on"`, và `epoch` của khung bằng epoch lúc brain lấy. Tầng /ws xoá khung và tăng epoch mỗi khi tạm dừng nhìn, dừng chia sẻ, dừng phiên hay mất kết nối. Trang chỉ gửi khung khi màn hình đổi, nên một khung cũ mà vẫn hợp lệ nghĩa là màn hình chưa đổi. `last_confirmed_mono` được làm mới khi có `frame_unchanged` hợp lệ lúc `speech_start`. Có áp TTL hay không là việc brain quyết định.
 
 `ctx` (`AppSession`) cho brain:
 | Hàm | Trả về |
@@ -490,3 +488,20 @@ Voice gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `
 | `await stop_session(by="voice")` | Lệnh nói "dừng phiên" (L-10) |
 | `next_turn()` | Số lượt cho `text_in` |
 | `turn_timing(turn)` | `{tts_first_byte_ms, playback_start_ms, output_latency_ms, client_stopped_ms}` của lượt, theo đồng hồ máy chủ |
+
+### 11.3 Chạy (L-24)
+```bash
+.venv/bin/python -m server.app --config config/config.toml          # module thật
+.venv/bin/python -m server.app --config config/config.toml --fake   # voice + brain giả
+```
+- Mục `[app]`: `host` (chỉ được là `127.0.0.1`, khác thì máy chủ từ chối chạy), `port` (mặc định 8770), `idle_timeout_s`, `session_ttl_s`.
+- Mục `[voice]`: chuyển nguyên cho `VoiceConfig.from_dict`.
+- Brain thật: `server/brain/app_adapter.py:make_brain_factory(conf) -> (ctx, voice) -> BrainLike`.
+- Ghi đè khi thử: `--voice fake|real`, `--brain fake|real`, `--tts fake`, `--port`.
+
+### 11.4 Tham số URL của trang
+| Tham số | Nghĩa |
+|---|---|
+| `aec=0` | Tắt `echoCancellation`, `noiseSuppression` và `autoGainControl` của micro. Chỉ dùng khi đo đối chứng (GĐ3). Mặc định bật cả ba |
+| `nguong`, `chu_ky` | Ngưỡng đổi màn hình (vd `0.02`) và chu kỳ lấy mẫu (ms) |
+| `nguon=gia`, `tu_chay=1`, `tat_loa=1`, `mic_chu_ky`, `doi_moi`, `ws=0` | Chỉ dùng cho test tự động: nguồn hình/tiếng giả, tự bắt đầu, tắt loa, không nối /ws |
