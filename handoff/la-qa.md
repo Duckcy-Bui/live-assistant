@@ -1,29 +1,11 @@
 # Bàn giao la-qa
 
-Cập nhật: 2026-10-22T19:21:22+07:00
+Cập nhật: 2026-10-22T19:27:19+07:00
 
-## Đã xong / đang chờ
-- T1.6/T0.2 đã được lead nghiệm thu, gộp, systemd observe pass và bật timer. QA không sửa runtime cây chính.
-- T0.2b commit `dd82422`: 76 test pass; quota Claude usage/5-hour/weekly/opus/session, Asia/Saigon, reset dòng kế, giờ không timezone theo máy, relative Codex neo lần thấy đầu. Commit đã là ancestor của main lúc kiểm tra; lead sở hữu việc review/gộp code timer.
-- T2.5 commit `32fab7a`, chờ review: tests/G2-TEST-PLAN.md và tests/fixtures/g2/. Worktree la-qa sạch sau commit.
-- Bộ GĐ2: 26 PNG 1280×720 tự vẽ bằng Pillow, 20 ca hướng dẫn chia 5 ca mỗi profile L-08, 10 ca giới hạn, 30 lượt owner A–J ×3 vòng. cases.json/owner-turns.csv có câu hỏi, expected, setup; grading-template.csv tất cả chưa đo. Có SHA256SUMS, viewer chỉ ảnh, contact-sheet.
-- 82 test pass (76 nền/watchdog + 6 kiểm cấu trúc fixture), git diff --check pass. Đã xem contact-sheet và ảnh general-03 đủ cỡ, không thấy cắt chữ. Chưa mở viewer trong browser, chưa gọi model/chạy tích hợp/owner; không coi test cấu trúc là chất lượng model.
-
-## Căn cứ / điểm cần lead chốt
-- Plan đọc acceptance.md/g2-owner-session main, voice/websocket trên nhánh owner, có 7 Git blob truy xuất được. Dùng manifest mới và WER 30 câu/379 từ sau a7a4e61 (W09–W16 mới).
-- L-10: interrupt chỉ hủy lượt; session_stop Dừng phiên chặn nghe/nhìn/API; startup cần thao tác mới. Có bổ sung test dự phòng TTS L-12 (coral→Gemini→Piper) dưới dạng kế hoạch, chưa thực thi.
-- Đề nghị lead chốt ngoại lệ B6: WS reason5 vẫn gửi frame khi speech_start dù ảnh đứng yên. Chốt mapping L-01 speech_end_ms là âm cuối, turn_final_ms riêng; wire ví dụ chưa đủ mapping. Chốt playback/calibration loa thật trước owner.
-- Mũi tên vàng trong ảnh là vẽ sẵn, không phải proof cursor capture. 3 thẻ owner C yêu cầu con trỏ thật di chuyển tới nút KHÁC mũi tên vẽ, setup ghi trước; nếu stream không có cursor thật không ghi đạt G2-05. L01 không gửi placeholder; L02 pause rồi chỉ đổi hình cục bộ; L03 ngắt/xóa frame.
-
-## Bước tiếp theo
-- Lead review/gộp `32fab7a`, xử lý các điểm contract khi thiết kế. Sau đó QA nhận việc test tích hợp bản gộp khi module/app sẵn sàng và giao diện được duyệt.
-- Không gọi API thật trước khi lead xác nhận ngân sách toàn team + dữ liệu/nơi nhận. Không tự đọc/gửi w1:pN (NestWidget held), các pane riêng hay w2. Không thay thiết bị âm thanh hệ thống.
-- API thêm trong T0.2b/T2.5: 0đ. Chỉ ghi code/asset trong project, pip cache ~/.cache; không cài hệ thống.
-
-## Lệnh test / xem nguồn
-Trong /home/duckcy/work/live-assistant/.worktrees/la-qa:
-```bash
-.venv/bin/python -m pytest -c tests/pytest.ini
-.venv/bin/python tests/fixtures/g2/build_fixtures.py
-```
-Generator cần Pillow (tests/fixtures/g2/requirements.txt); chỉ dựng lại source/template, không ghi kết quả thật vào fixture. Mở tests/fixtures/g2/viewer.html trong Firefox chỉ để chia sẻ ảnh; đáp án để cửa sổ khác không chia sẻ.
+- T0.2b dd82422 và T2.5 32fab7a đã gộp main. Giữ nguyên 26 ảnh/20+10 ca/30 lượt owner và template chưa đo.
+- Nhận T4.4 sau chỉ đạo mới: merge main tới 9bf9ab4 (fast-forward), worktree la-qa sạch. Bộ server/app/tests chạy thật localhost với voice/brain giả: 39 pass/10,60 s; không API.
+- Đang chuẩn bị bench/timing, click fixture/tool, cập nhật G2-TEST-PLAN theo L-11/L-13/L-14. L-14 mốc tts_first_byte_ms là lúc server gửi byte xuống, khác vendor-first-byte; end-to-end=playback_start_ms+output_latency_ms-speech_end_ms. Thiếu calibration giữ null.
+- Đã nhắn frontend về ping/timing/unchanged và voice về click. Click-mic gồm output+âm truyền+input; không gán roundtrip thành output nếu chưa có correction. Chờ voice chốt capture interface, không đổi thiết bị hệ thống.
+- Tiếp: code/test công cụ đo offline, update plan, rồi test trên commit tích hợp mới khi owner báo. Chưa có vòng module thật/main T4.1–T4.3, chưa đo loa thật hay API; thiết kế chờ chủ duyệt.
+- Lệnh: `.venv/bin/python -m pytest -c tests/pytest.ini`; `.venv/bin/python -m pytest server/app/tests -q`. .venv đã cài deps server/app/requirements.txt bằng pip cache ~/.cache.
+- Ownership QA tests/ bench/ + watchdog; không sửa module owner, không w1:pN/w2, không key, không hệ thống.

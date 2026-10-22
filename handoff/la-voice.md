@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 19:25
+Cập nhật: 2026-10-22 19:28
 
 ## Đang làm
-Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 5c61660 (đã merge main 686e075).
+Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 23d4dad (đã merge main 686e075).
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
@@ -18,7 +18,7 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
   - `vad.py`: StreamingVad, Silero ONNX. Có `speech_start`/`pause`/`resume`/`end`; `pause`/`end` kèm audio.
   - `stt.py`: `Stt` (faster-whisper, model dùng chung, chạy trong thread riêng) và `judge()` chặn ảo giác. Thư viện CUDA nạp bằng ctypes, không cần LD_LIBRARY_PATH.
   - `tts/`: Protocol `TtsEngine`, `FakeTts`, `OpenAiTts` (pcm, chờ byte đầu tối đa `timeout_s`), `FallbackTts`, `make_engine()` + `register()`. Mặc định gpt-4o-mini-tts coral (L-05), dự phòng tts-1 alloy.
-  - `tests/`: 50 test (3 test cần GPU). Không gọi API thật; engine openai test bằng `httpx.MockTransport`.
+  - `tests/`: 92 test (3 test cần GPU). Không gọi API thật; engine openai test bằng `httpx.MockTransport`.
 
 ## Chế độ WER cục bộ (xong, cho nghiệm thu GĐ2)
 - `server/voice/wer.py`: chấm điểm theo `g2-owner-session.md` mục 3 (NFC, viết thường, bỏ dấu câu; WER tổng = tổng lỗi / tổng từ; kết quả theo hồ sơ; từ kỹ thuật nghe sai lấy theo `initial_prompt`).
@@ -31,9 +31,13 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
 - `tts/gemini.py` và `tts/piper.py`. Chuỗi L-12: gpt-4o-mini-tts → Gemini → Piper `vi_VN-vais1000-medium` (`~/.cache/piper`).
 - Contract: yêu cầu của brain (mốc L-01, `profile_epoch`, partial/resume, `voice.cost` có `tts_request_id`), tên mốc L-14.
 
+- `session.py` (23d4dad): VoiceSession ghép VAD → STT sớm ở 450 ms (dùng lại khi chốt nếu không nói tiếp) → sự kiện `user.*`; `speak()` → SpeechStream; nói chen; `half_duplex`; tạm dừng nghe; prompt theo `profile_epoch`; quy mốc `speech_end_ms` theo `t_ms` của gói. Thêm event `user.transcript_preview` (chỉ để hiện chữ tạm trên trang).
+- Mốc L-14: nằm trong `user.utterance` và `SpeechResult.timing`. Chưa viết JSONL trace riêng (brain/qa ghi).
+
 ## Bước tiếp theo
-1. `session.py` (VoiceSession: state, nói chen, `half_duplex`, `set_stt_prompt` theo epoch, STT sớm, `speculative_stt`) và `trace.py` (mốc L-14).
-2. Từ điển đọc từ tiếng Anh cho Piper (README, npm…) nếu cần.
+1. Ghi `user.transcript_preview` vào contract (hoặc thay bằng `user_text final:false` do tầng /ws gửi).
+2. Chạy thử VoiceSession end-to-end với FakeTts qua server/app của la-frontend khi có.
+3. Từ điển đọc từ tiếng Anh cho Piper (README, npm…) nếu cần.
 
 ## Lệnh test
 - `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider` (tất cả, khoảng 10 s, cần GPU)

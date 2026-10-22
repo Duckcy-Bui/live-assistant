@@ -33,7 +33,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T2.4c | Rút gợi ý Whisper NestWidget còn bốn tên, chờ WER giọng thật | la-po | review (34f250d; giữ ba hồ sơ khác và bộ lời chuẩn) |
 | T2.5 | Kế hoạch test | la-qa | done (32fab7a, gộp 68c9fdd) |
 | T2.5b | Đồng bộ QA L-11–L-14, công cụ đo trace và test GĐ2 offline | la-qa | Merge main, plan thống nhất ảnh/timing/model; test có bằng chứng, chưa thay nghiệm thu live | doing |
-| T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | review: docs/architecture.md đã gửi chủ dự án duyệt |
+| T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | done (chủ dự án duyệt 22/10, L-17..L-21) |
 
 ## GĐ3 chuẩn bị
 | ID | Việc | Người làm | Trạng thái |
@@ -43,9 +43,9 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 ## GĐ2: MVP (bắt đầu chuẩn bị 22/10; một số API có thể đổi sau khi chủ dự án duyệt GĐ1)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
-| T4.1 | Brain runtime: provider async có cancel/aclose thật, hedge theo L-11, ledger chi phí, kèm khung mới nhất mỗi lượt theo L-13, bộ điều phối lượt (voice → brain → speaker) | la-brain | Test với provider giả: hedge, cancel, timeout 8 s/12 s, đúng tiền của loser; chạy được 1 lượt thật ≤ vài chục đồng | todo |
+| T4.1 | Brain runtime: provider async có cancel/aclose thật, hedge theo L-11, ledger chi phí, kèm khung mới nhất mỗi lượt theo L-13, bộ điều phối lượt (voice → brain → speaker) | la-brain | Test với provider giả: hedge, cancel, timeout 8 s/12 s, đúng tiền của loser; chạy được 1 lượt thật ≤ vài chục đồng | doing |
 | T4.2 | Voice session.py + trace theo L-14, nối speaker | la-voice | Test pass; trace JSONL có đủ các mốc L-14, không có text/audio | doing |
 | T4.3 | server/app nối module thật: ping đồng bộ đồng hồ, trang báo `playback_start_ms` và `outputLatency`, đồng hồ chi phí trên UI, nút L-10 | la-frontend | Chạy được cả vòng với fake; có lệnh chạy app đầy đủ ở 127.0.0.1 | todo |
-| T4.4 | Test tích hợp GĐ2 trên bản gộp; bộ đo độ trễ đầu cuối; công cụ đo `output_latency_ms` bằng click (phối hợp la-voice) | la-qa | Bộ test chạy trên main, xuất báo cáo theo G2-TEST-PLAN | todo |
-| T4.5 | Hướng dẫn chạy GĐ2 cho chủ dự án (1 trang) và chốt kịch bản buổi nghiệm thu theo bản thiết kế đã duyệt | la-po | `docs/spec/g2-quickstart.md` | todo |
+| T4.4 | Test tích hợp GĐ2 trên bản gộp; bộ đo độ trễ đầu cuối; công cụ đo `output_latency_ms` bằng click (phối hợp la-voice) | la-qa | Bộ test chạy trên main, xuất báo cáo theo G2-TEST-PLAN | doing (main 9bf9ab4; WS fake 39 pass; bench trace/click offline) |
+| T4.5 | Hướng dẫn chạy GĐ2 cho chủ dự án (1 trang) và chốt kịch bản buổi nghiệm thu theo bản thiết kế đã duyệt | la-po | `docs/spec/g2-quickstart.md` | doing |
 | T4.6 | Gộp, chạy thử đầu cuối (fake rồi API thật ít), chuẩn bị buổi nghiệm thu | la-lead | Chạy được 10 phút không lỗi trước khi mời chủ dự án | todo |
