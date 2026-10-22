@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-23T01:48:54+07:00",
+  "gpu_compute": "",
+  "port_8770_connect_ex": 111,
+  "pids_alive": {
+    "1029113": false,
+    "1029247": false,
+    "1080662": false,
+    "1080818": false,
+    "1029449": false
+  },
+  "firefox_profile_exists": false,
+  "worker_socket_exists": false,
+  "worker_pidfile_exists": false
+}

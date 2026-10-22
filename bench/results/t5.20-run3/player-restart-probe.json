@@ -1,0 +1,13 @@
+{
+  "mode": "offline-real-Player-mocked-WebAudio",
+  "old_turn": 39,
+  "new_turn": 1,
+  "stopped_through": 39,
+  "old_ack": [
+    "start",
+    "end"
+  ],
+  "new_sources": 0,
+  "new_ack": [],
+  "accepted": false
+}
