@@ -314,6 +314,8 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
             for task in list(p.tasks): task.cancel()
             await asyncio.gather(mic, rt, *p.tasks, return_exceptions=True)
             checkpoint()
+    # Chờ WS đóng để snapshot gồm cả các reserve được mark_unknown khi detach.
+    checkpoint()
 
 
 if __name__ == "__main__":

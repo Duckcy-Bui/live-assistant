@@ -159,7 +159,8 @@ def test_cancelled_llm_and_tts_both_keep_turn_reservations(tmp_path):
     asyncio.run(scenario())
 
 
-def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tmp_path):
+@pytest.mark.parametrize('prior', ['full_reserved', 'second_revision'])
+def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tmp_path, prior):
     # Cổng HTTP thật không được gọi: FakeTts chỉ sinh PCM trong RAM.
     pytest.importorskip('numpy')
     from server.voice.config import TtsConfig
@@ -173,8 +174,21 @@ def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tm
     async def scenario():
         book = ledger(tmp_path)
         gate = TurnBudgetGate(book, 'turn-1', cap_vnd=40)
-        assert await gate.reserve('llm-preparing', 32)
-        gate.mark_unknown('llm-preparing')
+        if prior == 'full_reserved':
+            assert await gate.reserve('llm-preparing', 32)
+            gate.mark_unknown('llm-preparing')
+            before_total, before_unknown = 32, 32
+        else:
+            # L-27: bản đầu giữ chỗ ~28đ vừa40, usage LLM xuống7.26đ.
+            # Revision2 mở được LLM nhưng TTS mới sẽ vượt40, phải hoãn.
+            assert await gate.reserve('llm-1', 17.7896875)
+            assert await gate.reserve('tts-1', 10.5)
+            assert book.snapshot()['total_vnd'] == pytest.approx(28.2896875)
+            gate.settle('llm-1', 7.26375, 'estimated')
+            gate.mark_unknown('tts-1')
+            assert await gate.reserve('llm-2', 17.7896875)
+            gate.mark_unknown('llm-2')
+            before_total, before_unknown = 35.5534375, 28.2896875
         engine = PricedTts(ms_per_char=1)
         controls, audio, events = [], [], []
         refused = asyncio.Event()
@@ -207,8 +221,8 @@ def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tm
             assert result.spoken_text == text
             assert len(engine.calls) == 1 and audio
             assert not [e for e in events if e['type'] == 'voice.error']
-            assert book.snapshot()['total_vnd'] == 42.5
-            assert book.snapshot()['unknown_vnd'] == 32
+            assert book.snapshot()['total_vnd'] == pytest.approx(before_total + 10.5)
+            assert book.snapshot()['unknown_vnd'] == pytest.approx(before_unknown)
         finally:
             await speech.cancel('test_cleanup')
     asyncio.run(scenario())

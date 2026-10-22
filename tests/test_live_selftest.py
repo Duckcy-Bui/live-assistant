@@ -1,8 +1,11 @@
 """Kiểm công cụ live bằng dữ liệu giả; không mở WS/GPU/Piper/API."""
 import sqlite3
+import asyncio
+import datetime
 
 import pytest
 
+from bench import live_selftest as live
 from bench.live_selftest import Page, parse_plan, spent, summarize
 
 
@@ -61,3 +64,30 @@ def test_playback_end_uses_segment_sample_rate():
     page.on_tts_end({'turn': 1, 'seg': 0, 'samples': 1600})
     assert page.cursor == 1100
     assert scheduled[0][0] == 1100 and scheduled[0][1]['played_ms'] == 100
+
+
+def seed_ledger(path, amount):
+    with sqlite3.connect(path) as conn:
+        conn.execute('CREATE TABLE requests(day TEXT, amount TEXT, status TEXT)')
+        conn.execute('INSERT INTO requests VALUES (?,?,?)', (datetime.date.today().isoformat(), str(amount), 'unknown'))
+
+
+def test_daily_cap_stops_before_websocket_or_creating_report(tmp_path, monkeypatch):
+    ledger, output = tmp_path / 'ledger.sqlite3', tmp_path / 'report.json'
+    seed_ledger(ledger, 20000)
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Không được nối WS khi đã chạm trần ngày')
+    monkeypatch.setattr(live, 'connect', forbidden)
+    with pytest.raises(RuntimeError, match='trần ngày'):
+        asyncio.run(live.main(output, [('C01', 'key')], ledger=ledger))
+    assert not output.exists()
+
+
+def test_existing_report_is_not_overwritten_or_used_for_another_paid_run(tmp_path, monkeypatch):
+    ledger, output = tmp_path / 'ledger.sqlite3', tmp_path / 'report.json'
+    seed_ledger(ledger, 327)
+    output.write_text('original evidence')
+    monkeypatch.setattr(live, 'connect', lambda *a, **kw: pytest.fail('Không được nối WS'))
+    with pytest.raises(FileExistsError):
+        asyncio.run(live.main(output, [('C01', 'key')], ledger=ledger))
+    assert output.read_text() == 'original evidence'
