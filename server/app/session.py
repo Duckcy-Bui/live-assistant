@@ -100,6 +100,18 @@ class Frame:
     received_mono: float
     last_confirmed_mono: float     # lần cuối biết khung còn đúng: lúc nhận, hoặc lúc frame_unchanged hợp lệ
     epoch: int                     # "kỷ nguyên nhìn"; tăng mỗi lần khung bị xoá
+    observe: dict | None = None    # T5.6: số liệu tự quan sát của lần trả lời frame_request gần nhất, chỉ khi khớp
+
+
+OBS_KEYS = ("source_epoch", "baseline_id", "revision")
+OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms", "visible", "frame_seq")
+
+
+def _obs_meta(msg: dict) -> dict | None:
+    """Lấy metadata quan sát hợp lệ (websocket.md 4.14); thiếu bộ ba thì None."""
+    if not all(isinstance(msg.get(k), int) and not isinstance(msg.get(k), bool) for k in OBS_KEYS):
+        return None
+    return {k: msg.get(k) for k in OBS_META}
 
 
 # ---------- Kết nối ----------
@@ -206,6 +218,8 @@ class AppSession:
         self._turn = 0
         self._req = 0
         self._pending: dict[int, asyncio.Future] = {}
+        self._req_obs: dict[int, dict] = {}     # id frame_request → bộ ba brain yêu cầu (có thể rỗng)
+        self._meta_for: dict[int, dict] = {}    # id frame_request → frame_meta vừa nhận, chờ FRAME_IN
         self._tasks: set[asyncio.Task] = set()
         self._utt_turn: OrderedDict[Any, int] = OrderedDict()
         self._timing: OrderedDict[int, dict] = OrderedDict()
@@ -254,21 +268,79 @@ class AppSession:
     def latest_frame(self) -> Frame | None:
         return self._frame
 
-    async def request_frame(self, reason: str = "user_spoke", timeout: float = 1.0) -> Frame | None:
-        """Gửi frame_request và chờ: khung mới, hoặc khung cache được frame_unchanged xác nhận; không có thì None."""
+    async def request_frame(self, reason: str = "user_spoke", timeout: float = 1.0, *,
+                            source_epoch: int | None = None, baseline_id: int | None = None,
+                            revision: int | None = None) -> Frame | None:
+        """Gửi frame_request và chờ: khung mới, hoặc khung cache được frame_unchanged xác nhận; không có thì None.
+        Có bộ ba quan sát (T5.6) thì Frame.observe chỉ được gắn khi metadata trang trả khớp bộ ba đó."""
         if not self.active or self.controls["vision"] != "on" or self.conn is None:
             return None
         self._req = (self._req % 0xFFFFFFFF) + 1
         rid = self._req
         fut = asyncio.get_running_loop().create_future()
         self._pending[rid] = fut
-        await self.send({"type": "frame_request", "id": rid, "reason": reason})
+        want = {k: v for k, v in (("source_epoch", source_epoch), ("baseline_id", baseline_id),
+                                  ("revision", revision)) if v is not None}
+        self._req_obs[rid] = want
+        await self.send({"type": "frame_request", "id": rid, "reason": reason, **want})
         try:
             return await asyncio.wait_for(fut, timeout)
         except asyncio.TimeoutError:
             return None
         finally:
             self._pending.pop(rid, None)
+            self._req_obs.pop(rid, None)
+            self._meta_for.pop(rid, None)
+
+    def _match_obs(self, rid: int, meta: dict | None, frame_seq: int) -> dict | None:
+        if meta is None or meta.get("frame_seq") != frame_seq:
+            return None
+        want = self._req_obs.get(rid, {})
+        if any(meta.get(k) != v for k, v in want.items()):
+            return None
+        return meta
+
+    # --- tự quan sát (T5.6, websocket.md 4.14) ---
+    async def set_observe(self, enabled: bool | None = None, thresholds: dict | None = None, **config) -> None:
+        """Gửi observe_config. Brain gọi set_observe(**config) với enabled, available, các ngưỡng (websocket.md 4.14)."""
+        cfg = {**(thresholds or {}), **config}
+        if enabled is not None:
+            cfg["enabled"] = enabled
+        cfg["enabled"] = bool(cfg.get("enabled", False))
+        await self.send({"type": "observe_config", **cfg})
+
+    async def observe_reset(self, baseline_id: int, reason: str = "handled", *, source_epoch: int, revision: int) -> None:
+        await self.send({"type": "observe_reset", "source_epoch": source_epoch, "baseline_id": baseline_id,
+                         "revision": revision, "reason": reason})
+
+    def on_frame_meta(self, msg: dict) -> None:
+        rid = msg.get("req_id")
+        if isinstance(rid, int) and rid in self._pending:
+            meta = _obs_meta(msg)
+            if meta is not None:
+                self._meta_for[rid] = meta
+
+    async def on_observe(self, msg: dict) -> bool:
+        """observe_set / observe_candidate / observe_invalidate → brain (t_ms quy về giờ máy chủ). False nếu sai dạng."""
+        t = msg.get("type")
+        if t == "observe_set":
+            if not isinstance(msg.get("enabled"), bool):
+                return False
+            out = {"type": t, "enabled": msg["enabled"], "by": "page"}
+        else:
+            meta = _obs_meta(msg)
+            if meta is None:
+                return False
+            out = {"type": t, **meta}
+            if t == "observe_candidate":
+                out["tiles_changed"] = msg.get("tiles_changed")
+            else:
+                out["reason"] = msg.get("reason") if msg.get("reason") in ("changed", "hidden", "source") else "changed"
+            out["t_ms"] = self.clock.to_server(msg.get("t_ms"))
+            if not self.active and t == "observe_candidate":
+                return True   # phiên đã dừng: bỏ ứng viên
+        await self.brain.on_client(out)
+        return True
 
     def request_frame_nowait(self, reason: str = "user_spoke") -> None:
         t = asyncio.create_task(self.request_frame(reason, timeout=3.0))
@@ -400,8 +472,9 @@ class AppSession:
             return
         self.stats.frames += 1
         now = time.monotonic()
+        obs = self._match_obs(f.req_id, self._meta_for.pop(f.req_id, None), f.seq) if f.req_id else None
         self._frame = Frame(f.jpeg, f.width, f.height, f.seq, f.reason, f.req_id,
-                            self.clock.to_server(f.t_ms), now, now, self._epoch)
+                            self.clock.to_server(f.t_ms), now, now, self._epoch, obs)
         fut = self._pending.get(f.req_id) if f.req_id else None
         if fut and not fut.done():
             fut.set_result(self._frame)
@@ -418,6 +491,8 @@ class AppSession:
               and msg.get("frame_seq") == f.seq and f.epoch == self._epoch)
         if ok:
             f.last_confirmed_mono = time.monotonic()
+            # Metadata quan sát đi thẳng trong frame_unchanged; không có thì không dùng lại metadata cũ.
+            f.observe = self._match_obs(rid, _obs_meta(msg), f.seq)
             self.stats.frames_unchanged_ok += 1
         else:
             self.stats.frames_unchanged_rejected += 1

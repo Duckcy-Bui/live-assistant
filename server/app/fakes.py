@@ -343,8 +343,13 @@ DEFAULT_PROFILE = "chung"
 VOICE_STOP_SESSION = ("dừng phiên", "kết thúc phiên")  # L-10
 
 
+OBS_THRESHOLDS = {"change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
+                  "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
+
+
 class FakeBrain:
-    def __init__(self, ctx: AppSession, voice: Any, think_s: float = 0.3, speed: float = 1.0):
+    def __init__(self, ctx: AppSession, voice: Any, think_s: float = 0.3, speed: float = 1.0,
+                 observe_available: bool = False, observe_thresholds: dict | None = None):
         self.ctx = ctx
         self.voice = voice
         self.think_s = think_s / speed
@@ -354,9 +359,35 @@ class FakeBrain:
         self.cost_session = 0.0
         self._task: asyncio.Task | None = None
         self._cancel_reason = "error"
+        # T5.6: tự quan sát giả, không LLM/TTS; chỉ xin khung, ghi Frame.observe rồi reset.
+        self.obs_available = observe_available
+        self.obs_enabled = False
+        self.obs_thresholds = {**OBS_THRESHOLDS, **(observe_thresholds or {})}
+        self.obs_task: asyncio.Task | None = None
+        self.obs_log: list[dict] = []
+
+    def _obs_cfg(self) -> dict:
+        return {"available": self.obs_available, "enabled": self.obs_enabled, "paused_reason": None, **self.obs_thresholds}
+
+    async def _set_obs(self, enabled: bool) -> None:
+        self.obs_enabled = bool(enabled) and self.obs_available
+        await self.ctx.set_observe(**self._obs_cfg())
+
+    async def _obs_case(self, c: dict) -> None:
+        key = (c["source_epoch"], c["baseline_id"], c["revision"])
+        try:
+            f = await self.ctx.request_frame("observe", timeout=2.0, source_epoch=key[0], baseline_id=key[1],
+                                             revision=key[2])
+            self.obs_log.append({"event": "frame", "key": key, "observe": f.observe if f else None})
+            # "handled" khi có khung với metadata khớp ca; "no_frame" khi không (để test thấy được từ trang)
+            await self.ctx.observe_reset(key[1], "handled" if f is not None and f.observe else "no_frame",
+                                         source_epoch=key[0], revision=key[2])
+        except asyncio.CancelledError:
+            self.obs_log.append({"event": "cancelled", "key": key})
+            raise
 
     def welcome_info(self) -> dict:
-        return {"profile": dict(self.profile), "profiles": [dict(p) for p in PROFILES]}
+        return {"profile": dict(self.profile), "profiles": [dict(p) for p in PROFILES], "observe": self._obs_cfg()}
 
     def resume_messages(self) -> list[dict]:
         return [{"type": "history", "items": self.history[-40:]}, self._cost(None)]
@@ -382,6 +413,19 @@ class FakeBrain:
             self._start(turn, msg["text"])
         elif t in ("interrupt", "session_stop"):
             await self._cancel("user_stop")
+        elif t == "observe_set":
+            await self._set_obs(msg.get("enabled"))
+        elif t == "observe_candidate":
+            self.obs_log.append({"event": "candidate", **msg})
+            if self.obs_enabled and (self.obs_task is None or self.obs_task.done()):
+                self.obs_task = asyncio.create_task(self._obs_case(msg))
+        elif t == "observe_invalidate":
+            self.obs_log.append({"event": "invalidate", **msg})
+            if self.obs_task is not None and not self.obs_task.done():
+                self.obs_task.cancel()
+        elif t == "controls" and msg.get("vision") in ("paused", "off"):
+            if self.obs_task is not None and not self.obs_task.done():
+                self.obs_task.cancel()
         elif t == "profile_set":
             p = next((p for p in PROFILES if p["id"] == msg.get("id")), None)
             if p is None:
@@ -390,9 +434,14 @@ class FakeBrain:
                 return
             self.profile = p
             await self.ctx.send({"type": "profile", **p, "by": "page"})
+            if self.obs_enabled:
+                await self._set_obs(False)   # đổi hồ sơ thì tắt tự quan sát (4.14)
 
     async def on_disconnect(self) -> None:
         await self._cancel("error")
+        self.obs_enabled = False          # kết nối lại bắt đầu với enabled = false (4.14)
+        if self.obs_task is not None and not self.obs_task.done():
+            self.obs_task.cancel()
 
     async def close(self) -> None:
         await self._cancel("error")
@@ -468,6 +517,6 @@ class FakeBrain:
                 "day_cap": 20000, "hour_rate": None, "estimated": True, "last": last}
 
 
-def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000):
+def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000, observe: bool = False):
     cfg = FakeVoiceConfig(speed=speed, end_silence_ms=end_of_turn_ms)
-    return (lambda hooks: FakeVoice(hooks, cfg)), (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed))
+    return (lambda hooks: FakeVoice(hooks, cfg)), (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, observe))

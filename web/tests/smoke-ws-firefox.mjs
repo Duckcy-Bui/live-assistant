@@ -20,7 +20,8 @@ const thuMucCfg = mkdtempSync(join(tmpdir(), 'la-cfg-'));
 const cauHinh = join(thuMucCfg, 'config.toml');
 const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, không đụng ~/.config
 // half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
+// cảnh giả đổi ~5,9% (dưới ngưỡng spec 8%), nên hạ change_bp_min cho test; cũng kiểm ngưỡng đi từ config tới trang
 const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
   { encoding: 'utf8' }).trim();
 const may = spawn(PY, ['-m', 'server.app', '--config', cauHinh, '--fake'], { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -138,6 +139,22 @@ try {
   ghi(`phím tắt rechoose: "${await chu('thong-bao')}" + nút được làm nổi`,
     await choDen("document.getElementById('btn-chia-se').classList.contains('nhac')", 3)
     && (await chu('thong-bao')).startsWith('Bấm “Chọn lại cửa sổ”'));
+
+  // T5.6: tự quan sát (brain giả: xin khung observe rồi reset; không LLM/TTS)
+  ghi(`tự quan sát: nút hiện khi available, chữ "${await chu('quan-sat-chu')}"`,
+    !(await chay("document.getElementById('btn-quan-sat').hidden")) && (await chu('quan-sat-chu')) === 'Tự quan sát đang tắt.');
+  await chay("document.getElementById('btn-quan-sat').click(); true");
+  ghi('tự quan sát: brain xác nhận bật, ngưỡng lấy từ config', await choDen("window.__laSoDo().quanSat.enabled && window.__laSoDo().quanSat.change_bp_min === 300", 3)
+    && (await chu('quan-sat-chu')) === 'Đã bật tự quan sát cho cửa sổ đang chia sẻ.');
+  // màn hình giả đổi cảnh mỗi 10 s; sau khi ổn định ≥2 s trang gửi candidate
+  ghi('tự quan sát: có candidate → máy chủ xin khung observe → observe_reset',
+    await choDen("(d => d.qsUngVien >= 1 && d.qsYeuCau >= 1 && d.qsReset >= 1)(window.__laSoDo().dem)", 25));
+  ghi(`tự quan sát: metadata của trang khớp ở máy chủ (observe_reset reason "${(await soDo()).dem.qsResetLyDo}")`,
+    (await soDo()).dem.qsResetLyDo === 'handled');
+  const qsd = (await soDo()).quanSat;
+  ghi(`tự quan sát: sau reset lập mốc mới (baseline_id ${qsd.baseline_id}, revision ${qsd.revision})`, qsd.boMo === null && qsd.revision === 0);
+  await chay("document.getElementById('btn-quan-sat').click(); true");
+  ghi('tự quan sát: tắt lại', await choDen("!window.__laSoDo().quanSat.enabled && document.getElementById('quan-sat-chu').textContent === 'Tự quan sát đang tắt.'", 3));
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");
