@@ -48,3 +48,4 @@
 - 2026-10-22 23:02:05 +0700 — la-po duyệt câu gợi ý suspend (ui-copy mục 11, adcc1a4); code 02d1157 khớp nguyên văn cả hai mode, không cần sửa.
 - 2026-10-22 23:12:00 +0700 — 2654680 (websocket 4.8/4.9 theo T5.15; credit = đồng/credit_to_vnd), f3940e2 (voice.cost muộn sau Dừng phiên vẫn tới brain), ce2f456 T5.21 xong (ghi chép con trỏ Wayland, nút Kiểm con trỏ, danh sách G2-05 ở docs/spike/g2-05.md). unit 32/32, smoke-firefox 12/12, smoke-ws 81/81. Chờ la-po chốt câu chữ kiểm con trỏ.
 - 2026-10-22 23:13:37 +0700 — bắt đầu T5.24 (trang cài đặt GĐ4).
+- 2026-10-22 23:30:20 +0700 — T5.24 xong phần mình: 9eb5cb8 (trang Cài đặt qua /ws, data/settings.json 0600); 8e52b5c (ui-copy 13–14); 5bbdc4a (tts_text_sent, tts_local_*). pytest 91/91, unit 35/35, smoke-ws 88/88, smoke-firefox 12/12. Chờ hook apply_settings của la-brain/la-voice và la-po duyệt câu Cài đặt.

@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 23:22:24 +0700.
+Cập nhật: 2026-10-22 23:28:05 +0700.
+
+## Đang làm T5.25 — rà câu chữ tĩnh
+
+- Nguồn snapshot **main 0a14ba6b8ea6814e2dff7b7f983e90c4e2c3a1b3**, đã lấy vào nhánh riêng nhưng không gộp v4 vào main. Rà mọi chữ trang/nhật ký hiển thị và notice server so ui-copy; công cụ graph không có, dùng tìm chuỗi/đọc nguồn.
+- Đầu ra docs/spec/t5.25-ui-copy-review.md: file:dòng, câu cũ → câu mới, lý do/owner; bổ sung ui-copy khi thiếu. Không sửa web/server/config, không chạy browser/app/model/API.
+- Cần tránh hứa quá về con trỏ/giữ máy thức/khôi phục/giọng local/tiền; không thay tên model/giọng mà người dùng cần để đối soát bằng mã nội bộ khác. Commit docs phải cherry-pick riêng để v4 vẫn giữ ngoài main.
 
 ## T5.23 và câu chữ T5.21 xong — CHERRY-PICK DOCS RIÊNG
 

@@ -79,3 +79,5 @@
 - 2026-10-22T23:15:50+07:00 T5.20 tiếp tục kiểm harness offline trên main a4a58e0 đã có T5.15–T5.18; chưa GO GPU, không chạy model/API.
 
 - 2026-10-22T23:19:58+07:00 T5.20 PREPARED fc037fa trên main a4a58e0: 449 Python +19 Node PASS; plan/syntax offline OK. Harness 60 phút chưa chạy, chờ review+GO GPU; HOLD API, không giữ server/GPU.
+
+- 2026-10-22T23:27:16+07:00 Bắt đầu biến thể T5.20 VieNeu thật +brain giả +shop guard theo lead23:26. Chỉ chuẩn bị offline, chưa GO GPU; L36HOLD/API0.
