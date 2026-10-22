@@ -16,3 +16,8 @@
   (a) assistant_done.timing.speech_end_ms phải là lúc thật sự nói xong (= lúc VAD báo − 700 ms); nếu không, độ trễ đo được thấp hơn thật ~0,7 s.
   (b) Ai viết /ws và quản lý phiên phía máy chủ (websocket.md §10.1).
   (c) frame_request lúc speech_start: websocket.md giao cho la-voice; đề xuất voice chỉ phát sự kiện user.speech_start, còn tầng /ws gửi frame_request.
+- 2026-10-22 19:00 đo tiếng vọng loa theo L-06: KHÔNG ĐẠT. Micro tích hợp bão hoà (Capture 100% +30 dB, Internal Mic Boost +10 dB; nền −3,9 dBFS, 19% mẫu chạm trần). Whisper nghe lại giọng trợ lý (WER 0,21). Đề xuất half_duplex=true khi dùng loa; xin phép hạ Capture về ~50% rồi đo lại. BT chưa đo (chưa kết nối). Chi tiết ở docs/spike/voice.md mục 4
+- 2026-10-22 19:01 L-09 trước khi tạm hạ mức thu: Capture = Front Left: Capture 63 [100%] [30.00dB] [on];Front Right: Capture 63 [100%] [30.00dB] [on]; Internal Mic Boost = Front Left: 1 [33%] [10.00dB];Front Right: 1 [33%] [10.00dB]; Lệnh trả về: amixer -c 1 sset Capture 63 (giá trị thô, tức 100%, +30 dB, on)
+- 2026-10-22 19:02 L-09 đã đo lại ở Capture 50% (thô 32, +6,75 dB), rồi trả về bằng trap: amixer -c 1 -q sset Capture 63. Kiểm tra sau khi trả: Front Left/Right Capture 63 [100%] [30.00dB] [on]; Internal Mic Boost không đổi (1, +10 dB). Kết quả ở 50%: nền −27,6 dBFS, 0% chạm trần; Whisper vẫn nghe lại câu trợ lý (WER 0,21); VAD vẫn báo nhầm vì có tiếng Firefox đang phát ra loa
+- 2026-10-22 19:06 xong đợt 1 lõi voice (commit 24007f3): StreamingVad, Stt + chặn ảo giác (thêm low_confidence, bắt từ lặp, chỉ nhiệt độ 0: chậm nhất 630 ms), TtsEngine fake/openai/fallback; 42/42 test pass (40 không cần GPU). Tiếp: gemini engine, splitter/speaker, session
+- 2026-10-22 19:06 bắt đầu chế độ WER cục bộ cho buổi nghiệm thu GĐ2

@@ -6,7 +6,8 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
 | T0.1 | Repo git, thư mục, worktree từng agent, sinh agent vào các pane herdr | la-lead | 5 agent chạy trong workspace `live-assistant`, mỗi agent một worktree | doing |
-| T0.2 | Viết `ops/watchdog.sh` cùng mẫu nhận biết hết quota, và systemd user timer chạy mỗi 10 phút (Q1–Q6) | la-qa | Chạy thử, trong `ops/watchdog.log` có dòng phân loại đủ 7 agent (đang chạy / rảnh / bị chặn / hết quota / treo). Gửi la-lead review trước khi bật timer | doing |
+| T0.2 | Viết `ops/watchdog.sh` cùng mẫu nhận biết hết quota, và systemd user timer chạy mỗi 10 phút (Q1–Q6) | la-qa | Chạy thử, trong `ops/watchdog.log` có dòng phân loại đủ 7 agent (đang chạy / rảnh / bị chặn / hết quota / treo). Gửi la-lead review trước khi bật timer | done (c749ebe; lead review 36 test + systemd observe, timer đã bật) |
+| T0.2b | Bổ sung quota Claude weekly/opus/session, Asia/Saigon, reset tương đối Codex + test | la-qa | Commit parser/test, la-lead review/gộp vào code timer cây chính | doing |
 | T0.3 | Viết `ops/team-up.sh`, `ops/team.toml`, `ops/sessions.json` và `la-team.service`, để bật máy lại thì team tự chạy (Q7) | la-brain (xong T1.3 rồi mới làm) | Đọc được `team.toml`, resume đúng phiên kèm model và effort, tự xử lý hộp thoại tin cậy. la-lead thử khởi động lại máy một lần | doing |
 
 ## GĐ0: thử từng linh kiện (sáng 23/10)
@@ -17,7 +18,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T1.3 | Viết khung adapter nhà cung cấp (kiểu Anthropic qua shop, kiểu OpenAI cho Gemini): streaming, đọc `usage`, quy đổi ra credit và VND, công cụ đo độ trễ | la-brain | Có `server/brain/providers.py` và bench. Đo lại Sonnet 5.5, Haiku 4.5, Gemini flash-lite có ảnh. Cách tính chi phí khớp trang usage của shop (hệ số 0,5) | done (609d41e, la-lead đã review 22/10) |
 | T1.4 | Làm prototype trang Firefox: getDisplayMedia (cửa sổ + con trỏ), lấy khung hình khi màn hình đổi, micro bằng AudioWorklet ra PCM 16 kHz, phục vụ tĩnh ở 127.0.0.1 | la-frontend | Trang chạy được, có hướng dẫn mở thử, ghi số khung hình mỗi phút và kích thước JPEG. Kết quả ở `docs/spike/frontend.md` | review (la-frontend `032c8f6`; chờ chủ dự án mở thử) |
 | T1.5 | Viết tiêu chí nghiệm thu GĐ2–4, bản nháp hồ sơ việc v1 (Code, Nghiên cứu NestWidget, Viết tài liệu, Chung), câu chữ tiếng Việt cho giao diện | la-po | `docs/spec/acceptance.md`, `profiles/*.md`, `docs/spec/ui-copy.md` | done (ee827a5, la-lead đã review 22/10) |
-| T1.6 | Dựng khung test (pytest), cấu trúc `bench/`, quy ước số đo | la-qa | `pytest` chạy xanh với test mẫu. `bench/README.md` | review (7 test pass; nhánh la-qa) |
+| T1.6 | Dựng khung test (pytest), cấu trúc `bench/`, quy ước số đo | la-qa | `pytest` chạy xanh với test mẫu. `bench/README.md` | done (01dca56; lead review 36 test toàn bộ khung) |
 
 ## GĐ1: thiết kế (23/10), la-lead gộp từ kết quả GĐ0
 | ID | Việc | Người làm | Trạng thái |
@@ -26,6 +27,6 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T2.2 | Interface module brain | la-brain | todo |
 | T2.3 | Giao thức WebSocket | la-frontend | done-nháp (df90354, la-voice đã đối chiếu e759ce7) |
 | T2.7 | Tầng `/ws` phía máy chủ ở `server/app/` (quyết định L-02) | la-frontend | todo |
-| T2.4 | Prompt hồ sơ v1 | la-po | doing |
+| T2.4 | Prompt hồ sơ v1 | la-po | done (dbfe4fa, la-lead đã review và gộp) |
 | T2.5 | Kế hoạch test | la-qa | todo |
 | T2.6 | Gộp thành `docs/architecture.md` và đưa chủ dự án **duyệt** | la-lead | todo |
