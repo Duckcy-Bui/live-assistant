@@ -1,30 +1,29 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 18:56:29 +0700
+Cập nhật: 2026-10-22 19:08:27 +0700
 
 ## Đang làm
-T2.3 (giao thức WebSocket): bản nháp xong, trạng thái `review`. File `docs/contracts/websocket.md` trên nhánh `la-frontend`, commit `df90354`. Chờ la-lead gộp vào thiết kế GĐ1 và trả lời 3 câu hỏi ở mục 10 (ai viết `/ws` phía máy chủ; giữ `text_in` trong MVP; giữ phiên 10 phút + 20 lượt lịch sử).
-- Tóm tắt: JSON cho điều khiển; binary header 16 byte `<BBHId` (kind, ver, flags, seq, t_ms). AUDIO_IN 0x01 PCM 16 kHz; FRAME_IN 0x02 + `<HHHBBI` (w, h, diff_bp, reason, 0, req_id) + JPEG; TTS_OUT 0x81 + `<IHH` (turn, seg, rate) + PCM 24 kHz. Nói chen: máy chủ gửi `tts_stop`, trang dừng ≤50 ms rồi báo `tts_state stopped played_ms`. Kết nối lại: backoff 0,5→10 s, `hello.resume.session_id`, mã 4000/4001/4003 thì không thử lại.
-
-T1.4 (trước đó):
-T1.4 (prototype trang Firefox). Phần agent đã xong, trạng thái `review`. Chờ la-lead review và chủ dự án mở thử theo mục 3 của `docs/spike/frontend.md`.
-
-## Xong đến đâu
-- Nhánh `la-frontend`, commit `032c8f6` (worktree `.worktrees/la-frontend`).
-- `web/`: trang tĩnh, `serve.py` (chỉ 127.0.0.1:8770), luật gửi khung trong `frame-diff.js`, micro → PCM 16 kHz Int16 gói 20 ms trong `pcm-worklet.js` + `resampler.js`, nhịp lấy mẫu trong Worker.
-- Chưa nối WebSocket/máy chủ. Khung và âm thanh chỉ đo trong trang.
-- Số đo nguồn giả: JPEG 1280×800 ≈ 36 KB; màn hình đổi mỗi 10 s → mỗi cảnh 1 khung, con trỏ không làm gửi thêm; đổi liên tục → trần ≈15 khung/phút; micro 50 gói/giây ở 48 kHz.
+T2.7: tầng `/ws` phía máy chủ ở `server/app/` (L-02, L-03). Nhánh `la-frontend`, commit `8701535`.
+- Xong: khung chạy được với voice và brain giả. Gồm `protocol.py` (codec), `ws.py` (Hub: Origin, hello/welcome, vòng nhận, 4001/4003/4008, giữ phiên 10 phút), `session.py` (AppSession: controls, khung trong RAM, next_turn, frame_request), `fakes.py`, `__main__.py`. Có 35 test pytest dùng server uvicorn thật và client websockets.
+- `docs/contracts/websocket.md` đã chỉnh cho khớp code: bỏ frame_request sau welcome, thêm notice `server_error`, nói rõ thứ tự message giữa voice và brain không cố định, `turn` dùng chung một bộ đếm.
+- `server/app/README.md` mô tả giao diện đề xuất. Cần la-voice xác nhận 4 điểm (`next_turn`, VoiceSession sống theo phiên, `AudioOut`, trường của `user.utterance`). Cần la-brain xác nhận `BrainLike` cùng các hàm `ctx`.
 
 ## Bước tiếp theo
-1. Nhận kết quả mở thử của chủ dự án (con trỏ có hiện trên Wayland không, tab nền, file JSON số đo 5 phút). Cập nhật mục 5–6 của `docs/spike/frontend.md`, chỉnh ngưỡng nếu cần.
-2. Sau khi T2.3 được duyệt: viết `web/protocol.js` (mã hoá/giải mã gói theo hợp đồng) + unit test, nối trang vào `/ws`, phát TTS và kết nối lại.
+1. Khi contract brain có: viết adapter `voice_factory`/`brain_factory` thật trong `server/app/` (thêm cờ `--fake` / mặc định thật), test tích hợp với fake engine của voice.
+2. `web/protocol.js` (codec JS, test chéo với `server/app/protocol.py`), nối trang vào `/ws`: gửi AUDIO_IN/FRAME_IN, phát TTS_OUT (AudioBuffer 24 kHz, đệm ≥100 ms), `tts_state`, kết nối lại với backoff, ô chữ, đèn trạng thái.
+3. Smoke Firefox headless: trang (nguồn giả) ↔ `python -m server.app` (giả) đủ một lượt nói và một lần nói chen.
 
 ## Lệnh test
 ```bash
 cd /home/duckcy/work/live-assistant/.worktrees/la-frontend
-node --test web/tests/*.test.mjs                               # unit, 12 test
-node web/tests/smoke-firefox.mjs                               # Firefox headless, nguồn giả, ~40 s
-SMOKE_DOI_MOI=500 SMOKE_GIAY=40 node web/tests/smoke-firefox.mjs  # màn hình đổi liên tục
-python3 web/serve.py                                           # mở http://127.0.0.1:8770/ (thêm ?nguon=gia để thử không cần màn hình thật)
+.venv/bin/pip install -r server/app/requirements.txt         # nếu chưa có .venv
+.venv/bin/python -m pytest server/app/tests -q                # 35 test, ~10 s
+.venv/bin/python -m server.app --port 8770                    # chạy thử (voice/brain giả), http://127.0.0.1:8770/
+node --test web/tests/*.test.mjs                              # 12 unit test của trang
+node web/tests/smoke-firefox.mjs                              # Firefox headless, nguồn giả (T1.4)
 ```
-Smoke test không gọi API, không dùng màn hình hay micro thật.
+Không test nào gọi API thật hay dùng màn hình/micro thật.
+
+## Đã xong trước đó
+- T1.4 (`032c8f6`): prototype trang + `docs/spike/frontend.md`. Phần thử màn hình thật gộp vào nghiệm thu GĐ2 (L-06).
+- T2.3 (`df90354`, đã chỉnh trong `8701535`): `docs/contracts/websocket.md`.
