@@ -163,22 +163,46 @@ class MoneyPipelineTests(unittest.IsolatedAsyncioTestCase):
         fixture=Path(self.tmp.name)/'money.json'
         result=Path(self.tmp.name)/'table.json'
         fixture.write_text(json.dumps(artifact,ensure_ascii=False))
-        await asyncio.to_thread(subprocess.run,
-            ['node',str(Path(__file__).with_name('money_table_node.mjs')),str(fixture),str(result)],
-            cwd=Path(__file__).resolve().parents[2],check=True,capture_output=True,text=True,timeout=15)
-        report=json.loads(result.read_text())
-        for name,rate in [('main',Decimal(3250)),('resumed',Decimal(3250)),('exchangeProbe',Decimal(2000))]:
-            exported=list(csv.DictReader(io.StringIO(report[name]['csv'].lstrip('\ufeff'))))
-            self.assertEqual(len(exported),6)
-            self.assertEqual(sum(Decimal(r['tong_vnd']) for r in exported),total)
-            for row in exported:
-                llm,tts,discarded=map(Decimal,expected[int(row['luot'])])
-                self.assertEqual((int(row['token_vao']),int(row['token_ra'])),tokens[int(row['luot'])])
-                if row['luot']=='2':
-                    self.assertEqual(set(row['model_thuc_te'].split(', ')),{MODEL,'claude-haiku-fixture'})
-                for key,value in [('llm_vnd',llm),('tts_vnd',tts),('trong_do_da_huy_vnd',discarded)]:
-                    self.assertEqual(Decimal(row[key]),value)
-                self.assertEqual(Decimal(row['credit_to_vnd']),rate)
-                self.assertLess(abs(Decimal(row['tong_credit'])-(llm+tts)/rate),Decimal('1e-18'))
+        for ref,turn_key in [('cd4af5d','luot'),('a52be6f','turn')]:
+            with self.subTest(web=ref):
+                await asyncio.to_thread(subprocess.run,
+                    ['node',str(Path(__file__).with_name('money_table_node.mjs')),str(fixture),str(result),ref],
+                    cwd=Path(__file__).resolve().parents[2],check=True,capture_output=True,text=True,timeout=15)
+                report=json.loads(result.read_text())
+                def read_csv(name):
+                    raw=report[name]['csv'].lstrip('\ufeff')
+                    if turn_key=='turn':
+                        self.assertTrue(raw.splitlines()[-1].startswith('#'))
+                        self.assertEqual(raw.splitlines()[0].split(',')[:2],['session_id','turn'])
+                    # Bỏ record chú thích; csv vẫn xử lý trường có dấu phẩy/quote.
+                    return list(csv.DictReader(io.StringIO('\n'.join(
+                        line for line in raw.splitlines() if not line.startswith('#')))))
+                for name,rate in [('main',Decimal(3250)),('resumed',Decimal(3250)),('exchangeProbe',Decimal(2000))]:
+                    exported=read_csv(name)
+                    self.assertEqual(len(exported),6)
+                    self.assertEqual(sum(Decimal(r['tong_vnd']) for r in exported),total)
+                    for row in exported:
+                        turn=int(row[turn_key])
+                        llm,tts,discarded=map(Decimal,expected[turn])
+                        if turn_key=='turn':
+                            self.assertNotIn('luot',row)
+                            self.assertEqual(row['session_id'],self.app.id)
+                        self.assertEqual((int(row['token_vao']),int(row['token_ra'])),tokens[turn])
+                        if turn==2:
+                            self.assertEqual(set(row['model_thuc_te'].split(', ')),{MODEL,'claude-haiku-fixture'})
+                        for key,value in [('llm_vnd',llm),('tts_vnd',tts),('trong_do_da_huy_vnd',discarded)]:
+                            self.assertEqual(Decimal(row[key]),value)
+                        self.assertEqual(Decimal(row['credit_to_vnd']),rate)
+                        self.assertLess(abs(Decimal(row['tong_credit'])-(llm+tts)/rate),Decimal('1e-18'))
+                if turn_key=='turn':
+                    self.assertEqual(read_csv('totalsOnly'),read_csv('main'))
+                    self.assertEqual(report['totalsOnly']['rows'],report['main']['rows'])
+                    combined=read_csv('multiSession')
+                    self.assertEqual(len(combined),7)
+                    self.assertEqual(len({(r['session_id'],r['turn']) for r in combined}),7)
+                    for row in combined:
+                        rate=Decimal(2000) if row['session_id']==self.app.id else Decimal(3250)
+                        self.assertEqual(Decimal(row['credit_to_vnd']),rate)
+                        self.assertLess(abs(Decimal(row['tong_credit'])-Decimal(row['tong_vnd'])/rate),Decimal('1e-18'))
         target=os.getenv('LA_MONEY_AUDIT_OUT')
         if target:Path(target).write_text(json.dumps(artifact,ensure_ascii=False,indent=2)+'\n')

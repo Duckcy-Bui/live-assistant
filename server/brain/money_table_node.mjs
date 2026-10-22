@@ -20,11 +20,13 @@ assert.equal(first.rows.length,6);assert.equal(first.snapshot.tong.session,Numbe
 money=m.taoBangTien({$:id=>dom[id],khiGuiChuShop:t=>notices.push(t)});notices=[];
 money.datSession(input.session_id);money.nhanCost({...input.final,last:null});
 const resumed=read();assert.deepEqual(resumed,first);assert.equal(notices.length,0);
+money.nhanCost({...input.final,rows:null,last:null,credit_to_vnd:2000});
+const totalsOnly=read();
 money.nhanCost({...input.final,credit_to_vnd:2000});const exchangeProbe=read();
 money.phienMoi();money.datSession('second-fixture-session');
 money.nhanCost({...input.final,rows:null,last:input.final.rows[0],session:input.final.rows[0].total_vnd});
 const multiSession=read();
 assert.equal(multiSession.rows.filter(r=>r.turn===1).length,2);
-const report={kind:'node-production-module-minimal-dom',web_ref:ref,web_sha256:createHash('sha256').update(source).digest('hex'),main:first,resumed,exchangeProbe,multiSession};
+const report={kind:'node-production-module-minimal-dom',web_ref:ref,web_sha256:createHash('sha256').update(source).digest('hex'),main:first,resumed,totalsOnly,exchangeProbe,multiSession};
 writeFileSync(outputPath,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({result:'PASS',total:first.snapshot.tong.session,rows:first.rows.length,web_ref:ref}));
