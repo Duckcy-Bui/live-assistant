@@ -39,13 +39,19 @@ class Generation:
     hedged: bool = False
 
 
+class Timers:
+    sleep = staticmethod(asyncio.sleep)
+    timeout = staticmethod(asyncio.timeout)
+
+
 class BrainEngine:
-    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250, reserve_estimator=None):
+    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250, reserve_estimator=None, timers=None):
         self.provider, self.budget, self.rates = provider, budget, rates
         self.policy = policy or Policy()
         self.trace = trace or (lambda event: None)
         self.credit_to_vnd = credit_to_vnd
         self.reserve_estimator = reserve_estimator
+        self.timers = timers or Timers()
         self.busy = self.poisoned = self.closing = False
         self.pending = set()
         self.draining = OrderedDict()
@@ -77,7 +83,7 @@ class BrainEngine:
             if not attempt['task'].done(): self.draining[rid] = attempt
         if attempt['task'].done(): return
         async def expire():
-            await asyncio.sleep(policy.drain_timeout_s)
+            await self.timers.sleep(policy.drain_timeout_s)
             await self._abort(attempt, 'drain_90s', policy)
         attempt['drain_timer'] = asyncio.create_task(expire())
 
@@ -122,7 +128,7 @@ class BrainEngine:
             error = None
             timer = None
             async def first_expired():
-                await asyncio.sleep(policy.attempt_first_text_timeout_s)
+                await self.timers.sleep(policy.attempt_first_text_timeout_s)
                 if attempt['deliver']:
                     queue.put_nowait(('error', label, 'first_text_timeout'))
                     await self._detach(attempt, 'first_text_timeout', policy)
@@ -181,7 +187,7 @@ class BrainEngine:
                 if drain_timer: drain_timer.cancel()
                 if generator is not None:
                     try:
-                        async with asyncio.timeout(policy.close_timeout_s): await generator.aclose()
+                        async with self.timers.timeout(policy.close_timeout_s): await generator.aclose()
                     except (TimeoutError, Exception):
                         self.poisoned = True
                         row['close_failed'] = True
@@ -222,7 +228,7 @@ class BrainEngine:
         ended = set()
         reason = 'cancelled'
         try:
-            async with asyncio.timeout(policy.total_turn_timeout_s):
+            async with self.timers.timeout(policy.total_turn_timeout_s):
                 launch(primary_model, 'primary')
                 while True:
                     wait = max(0, hedge_delay-(time.monotonic()-started)) if policy.hedge_enabled and not result.hedged and winner is None else None

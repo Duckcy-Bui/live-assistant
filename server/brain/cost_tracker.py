@@ -136,6 +136,8 @@ class CostTracker:
             'hour_rate': costs['hour_rate'], 'hour_window_s': 3600,
             'last': rows.get(self.last_turn if turn is None else turn),
             'unknown_vnd': daily['unknown_vnd'], 'includes_reservations': True,
-            'credit_to_vnd': float(self.exchange)}
+            'credit_to_vnd': float(self.exchange),
+            'includes_hedge': any(i.get('source') == 'hedge' for i in self.requests.values()),
+            'includes_cancelled_drafts': any(i['run'].discarded for i in self.requests.values())}
         if include_rows: message['rows'] = list(rows.values())
         return message

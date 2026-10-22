@@ -7,6 +7,7 @@ import time
 import unicodedata
 
 from .ledger import TurnBudgetGate
+from .cost_tracker import CostTracker, TrackedGate
 from .commands import parse_command
 from .command_runtime import CommandRuntime
 from .observe import Observer
@@ -62,6 +63,7 @@ class Draft:
     finished: bool = False
     frame_checked: bool = False
     frame_unavailable: bool = False
+    cost_run: object = None
 
 
 class BrainSession(CommandRuntime):
@@ -87,14 +89,17 @@ class BrainSession(CommandRuntime):
         self.request_ids = set()
         self.tts_ids = set()
         self.drain_notice_at = None
+        self.costs = CostTracker(engine.budget, self.request_ids, engine.credit_to_vnd)
         upstream_trace = engine.trace
         def record(event):
             if event.get('attempt_id'):
                 self.request_ids.add(event['attempt_id'])
+            self.costs.trace(event)
             upstream_trace(event)
             self.trace(event)
             if event.get('type') == 'attempt_end' and event.get('discard_reason'):
-                update = asyncio.create_task(self._send_cost())
+                info = self.costs.requests.get(event.get('attempt_id'))
+                update = asyncio.create_task(self._send_cost(info['run'].turn if info else None))
                 update.add_done_callback(lambda t: None if t.cancelled() else t.exception())
             now = self.engine.budget.clock.mono()
             if event.get('type') == 'drain_warning' and (self.drain_notice_at is None or
@@ -125,19 +130,15 @@ class BrainSession(CommandRuntime):
         return {'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
                 'profiles': [{'id': p.id, 'name': p.name} for p in self.catalog.profiles.values()]}
 
-    def _cost(self):
-        snapshot = self.engine.budget.snapshot()
-        session = sum(row['vnd'] for key, row in snapshot['requests'].items() if key in self.request_ids)
-        return {'type': 'cost', 'currency': 'VND', 'session': session, 'today': snapshot['total_vnd'],
-                'day_cap': snapshot['cap_vnd'], 'hour_rate': None, 'last': None,
-                'unknown_vnd': snapshot['unknown_vnd'], 'includes_reservations': True}
+    def _cost(self, turn=None, *, include_rows=False):
+        return self.costs.snapshot(turn=turn, include_rows=include_rows)
 
     def resume_messages(self):
         return [{'type': 'history', 'items': [{k: v for k, v in row.items() if k not in {'profile', 'kind'}}
-                                              for row in self.history[-40:]]}, self._cost()]
+                                              for row in self.history[-40:]]}, self._cost(include_rows=True)]
 
-    async def _send_cost(self):
-        await self.ctx.send(self._cost())
+    async def _send_cost(self, turn=None):
+        await self.ctx.send(self._cost(turn))
         snap = self.engine.budget.snapshot()
         if snap['warn']:
             await self.ctx.send({'type': 'notice', 'level': 'error' if snap['blocked'] else 'warn',
@@ -173,7 +174,8 @@ class BrainSession(CommandRuntime):
             rid = ev.get('tts_request_id')
             if rid and rid not in self.tts_ids:
                 self.tts_ids.add(rid); self.request_ids.add(rid)
-                await self._send_cost()  # Voice đã settle/mark_unknown, không settle lần hai.
+                turn = self.costs.voice(ev)
+                await self._send_cost(turn)  # Voice đã settle; cập nhật cả lượt cũ khi event đến muộn.
             return
         await self.observer.voice_event(ev)
         if kind not in {'user.speech_start', 'user.speech_resume', 'user.utterance_partial',
@@ -307,10 +309,13 @@ class BrainSession(CommandRuntime):
         profile = self.epochs.get(ev.get('profile_epoch'), self.profile)
         gate = TurnBudgetGate(self.engine.budget, f'{self.ctx.id}:{ev.get("turn")}:{ev.get("utt_id")}',
                               self.policy.speculative_cap_vnd, speculative=speculative)
-        speech = self.voice.speak(ev['turn'], prefetch=True, budget=gate)
+        cost_run = self.costs.run(ev['turn'], ev.get('revision'))
+        speech = self.voice.speak(ev['turn'], prefetch=True,
+                                  budget=TrackedGate(gate, self.costs, cost_run, 'tts'))
+        gate = TrackedGate(gate, self.costs, cost_run, 'llm')
         d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative,
                   heavy=self._heavy(ev['text']) if heavy is None else heavy,
-                  local_reply=local_reply, wait_for_frame=wait_for_frame)
+                  local_reply=local_reply, wait_for_frame=wait_for_frame, cost_run=cost_run)
         self.draft = d
         # Snapshot trước khi _final thêm user hiện tại vào history: không gửi trùng lời hỏi.
         context = self._context(profile)
@@ -382,6 +387,7 @@ class BrainSession(CommandRuntime):
         if d.finished:
             return
         d.finished = True
+        self.costs.finish(d.cost_run, promoted=d.promoted)
         if d.audio_watchdog and d.audio_watchdog is not asyncio.current_task():
             d.audio_watchdog.cancel()
         if d.promoted:
@@ -412,7 +418,7 @@ class BrainSession(CommandRuntime):
                         'revision': d.event.get('revision'), 'outcome': d.error, 'at_ms': time.time() * 1000})
         d.image = None
         d.buffered.clear()
-        await self._send_cost()
+        await self._send_cost(d.event['turn'])
         await self.observer.tick()
 
     async def _cancel(self, reason):

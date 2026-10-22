@@ -120,3 +120,32 @@ Trước khung/Haiku giữ cả phần LLM 20đ và TTS 25đ trong quỹ observe
 Lượt/tiền lưu timestamp wall + monotonic, dùng tuổi nhỏ hơn để chống hết hạn sớm khi giờ máy đổi; clock lùi/reboot chưa xác định tuổi giữ bảo thủ. Request cũ chưa có timestamp tính vào giờ đầu migration; group dở do crash giữ hold tới hết cửa sổ. Đây là admission ước tính, không bảo đảm hoá đơn shop, nhất là request bị hủy (L-31). Test offline dùng clock/provider/TTS/ACK giả; chưa có OBS-B/D/E hoặc nghiệm thu giọng thật. Cờ vẫn false và không gọi API để thử.
 
 Bổ sung L-36 lúc22:49: chỉ ba điều kiện chủ động đóng stream đã có header là idle30s, drain90s, poolfull. Trace `drain_warning` có `reason=idle_30s|drain_90s|pool_full`, `level=WARNING`, model, attempt_id và request_id; không nội dung. Pool đầy phải đóng cũ nhất theo lúc vào drain TRƯỚC nhận stream mới. Notice `llm_drain_incomplete` tối đa một lần/60s mỗi phiên; `drain_notice_interval_s=60`, schema không cho thấp hơn60. Header timeout là trường hợp chưa có stream, tách riêng. Sau message_stop vẫn đọc đến EOF vật lý; SSE/UTF-8/cấu trúc sai thì ngừng parse nhưng tiếp tục drain byte, không tự thêm lý do đóng thứ tư. Nếu EOF mà dữ liệu sai thì unknown. Kill/reboot hoặc upstream tự ngắt nằm ngoài ba điều kiện chủ động này.
+
+## 9. Bảng tiền từng lượt — T5.15 / L-35
+
+`cost.last` là snapshot thay thế của một lượt (`turn`), không phải delta để cộng lần nữa. Gửi khi xong draft/final, khi `voice.cost` đến và khi drain LLM settle. Event có thể đến sau `assistant_done`, có thể cập nhật lượt cũ: trang **upsert theo turn**, không thêm dòng trùng và không tự chốt sau một khoảng chờ. `completed=true` nghĩa là lượt đã có kết quả cuối/control hoàn tất, không có nghĩa tiền đã đối soát. Draft bị bỏ trước final có completed=false nhưng tiền vẫn hiện/cộng phiên. Reconnect cùng BrainSession gửi `cost.rows` là toàn bộ các dòng RAM hiện có để dựng lại bảng; không lưu nội dung hội thoại vào ledger.
+
+```json
+{"type":"cost","currency":"VND","session":25,"today":300,"day_cap":20000,
+ "hour_rate":180,"hour_window_s":3600,"credit_to_vnd":3250,
+ "unknown_vnd":8,"includes_reservations":true,"includes_hedge":true,
+ "includes_cancelled_drafts":true,
+ "last":{"turn":7,"completed":true,"llm_model":"claude-haiku-4-5-20251001",
+   "models":["claude-haiku-4-5-20251001"],"input_tokens":1200,"output_tokens":40,
+   "llm_vnd":5,"tts_vnd":8,"discarded_vnd":3,"total_vnd":13,"credit_usd":0.004,
+   "estimated":true,"unknown":true,
+   "tts_by_engine":{"openai":{"vnd":8,"credit_usd":0.00246153846,"requests":1,"estimated":false,"unknown":true}},
+   "llm_attempts":[{"request_id":"uuid","model":"claude-haiku-4-5-20251001",
+      "source":"primary","revision":1,"input_tokens":1200,"output_tokens":40,
+      "vnd":5,"cost_status":"estimated","discarded":false,"usage_basis":null}]}}
+```
+
+- `models` chứa các model thực sự được giữ tiền, gồm mọi revision và hedge; loại trùng tên. `llm_model` là winner của bản được promote, null nếu chưa chọn. `llm_attempts` có từng request, source=primary|hedge, revision hoặc null. Admission bị từ chối không giả thành request có tiền. Khi còn reserve mà chưa có trace start, model/source có thể null.
+- Token cộng toàn bộ attempt trong lượt, kể cả hedge/soạn bị bỏ. Input = input_tokens + cache_read_tokens + cache_write_tokens (Anthropic tách cache); không đếm hai lần. Thiếu usage ở bất kỳ request LLM có tiền nào thì tổng tương ứng null, không giả0. Lượt không gọi LLM có token0. `usage_basis` nêu estimate fallback; không coi estimate là tokenizer/hoá đơn thật.
+- `llm_vnd` + `tts_vnd` = `total_vnd`. `discarded_vnd` là **phần con đã nằm trong tổng**, gồm LLM và TTS thuộc draft không promote; không cộng thêm. Hedge loser đã nằm trong LLM, không tự tính là draft bị bỏ.
+- Tiền lấy từ ledger theo request_id; `voice.cost` cung cấp mapping turn_id/tts_request_id/engine/model. Mỗi TTS ID được xử lý một lần; event đến muộn vẫn gắn đúng draft gốc. TTS vừa reserve chưa có event tạm nằm trong `tts_by_engine.unknown`, chuyển sang engine thật khi có event. Piper final0đ vẫn có bucket/requests kể cả không reserve; không làm tăng tổng. Brain không settle TTS lần hai.
+- Mọi credit tính lại bằng VND / `cost.credit_to_vnd`, không hardcode3250 hoặc tin tỷ giá riêng trong event. `estimated=true` nếu có khoản estimated; `unknown=true` nếu còn reserved/unknown. Có thể đồng thời true. Chưa đối soát shop thì không quảng cáo là giá cuối đã xác nhận.
+- `session` gồm toàn bộ request của BrainSession, kể cả request ngày trước và quan sát im không có lượt phát. `today`/`unknown_vnd` theo ngày ledger Asia/Bangkok; `hour_rate` là tiền thật đang ghi trong **3600 giây trượt của toàn ledger**, gồm reserved/unknown, không ngoại suy10phút. Clock chống lùi/reboot giống admission. Giữ tiền trong ledger là estimate, không phải cam kết trần phí shop.
+- Không đóng phiên khi hết ngân sách (L-34); điều khiển chỉ chữ có dòng0đ. Quan sát có nói gắn cả LLM/TTS vào turn âm thanh; quan sát im không tạo turn giả, vẫn tính phiên/ngày/giờ.
+
+T4.33 dùng Timers injectable (`sleep`, `timeout`) cho test deadline; production dùng asyncio. Hai test observe frame/cooldown dùng FakeClock và ManualTimers riêng cho deadline LLM để tải CPU không làm sai cửa sổ logic; không dùng test fake làm bằng chứng G2 hoặc phí shop.

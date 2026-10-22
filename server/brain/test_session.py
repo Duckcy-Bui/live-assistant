@@ -150,7 +150,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.provider.delays = [10, 10, .001]
         self.engine.policy = self.policy
         await self.brain.on_voice_event(self.partial())
-        await asyncio.sleep(.07)
+        await asyncio.wait_for(self.provider.two_active.wait(),3)
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
         self.assertEqual(self.provider.active,2)
         self.assertEqual(len(self.engine.draining),2)

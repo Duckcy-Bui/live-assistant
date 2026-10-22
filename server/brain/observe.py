@@ -7,6 +7,7 @@ import math
 from uuid import uuid4
 
 from .observe_budget import ObserveGate
+from .cost_tracker import TrackedGate
 from .observe_policy import ObservePolicy
 from .observe_prompt import system_prompt, parse_decision, label_key
 from .providers import ProviderError
@@ -218,6 +219,7 @@ class Observer:
         group_id=str(uuid4())
         speech=None; result=None; llm=None; turn=None; label=None
         outcome='skipped'; admitted=False; eligible_ms=self.clock.wall()*1000
+        cost_run=b.costs.run(None)
         try:
             if not self._valid(c): return
             if not b.engine.policy.light_model.startswith('claude-haiku-'): return
@@ -258,6 +260,7 @@ class Observer:
                 if sum(map(len,chunks))>p.max_sentence_chars+p.max_label_chars+256: raise ProviderError('observe_json_overflow')
             self.ledger.mark_observe_seen('image',image_key)
             gate=ObserveGate(self.ledger,group_id,'llm',p,lambda:self._valid(c,idle=False),b.request_ids.add)
+            gate=TrackedGate(gate,b.costs,cost_run,'llm')
             llm=await b.engine.generate(prompt,on_text=collect,system=system,image=frame.jpeg,history=(),budget=gate,
                 policy=replace(b.engine.policy,hedge_enabled=False,max_output_tokens=p.max_output_tokens))
             self.ledger.finish_observe_llm(group_id)
@@ -275,8 +278,9 @@ class Observer:
                 if again is None or digest(again.jpeg)!=digest(frame.jpeg): outcome='frame_changed'; return
             if not self._valid(c): return
             turn=b.ctx.next_turn()
+            cost_run.turn=turn; b.costs.touch(turn)
             gate=ObserveGate(self.ledger,group_id,'tts',p,lambda:self._valid(c,idle=False),b.request_ids.add)
-            speech=b.voice.speak(turn,prefetch=True,budget=gate)
+            speech=b.voice.speak(turn,prefetch=True,budget=TrackedGate(gate,b.costs,cost_run,'tts'))
             speech.feed_sentence(decision['cau']); speech.end()
             # JSON hoàn chỉnh và chốt quyền trước promote; không giả turn_final_ms của người dùng.
             if not self._valid(c,idle=False): return
@@ -308,9 +312,10 @@ class Observer:
                     'interrupted':not result.completed,'timing':timing,
                     **{k:getattr(result,k,None) for k in ('sentences_total','sentences_played','deferred','failed_segs',
                                                         'seg_status','unplayed_segs','reason')}})
+                b.costs.finish(cost_run,promoted=True)
                 self.assistant_last=self.clock.mono()
             if admitted:
                 self.ledger.close_observe(group_id)
-                await b._send_cost()
+                await b._send_cost(turn)
             await self._reset_page(c,outcome)
             self._trace(group_id,outcome)

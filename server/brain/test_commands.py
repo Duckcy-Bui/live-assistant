@@ -197,8 +197,10 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.stops,[{'by':'voice'}])
         self.assertFalse(self.voice.streams)
         self.assertEqual(self.provider.calls,0)
-        self.assertEqual(self.ctx.messages[-2]['state'],'stopped')
-        self.assertIn('Đã dừng phiên.',self.ctx.messages[-1]['message'])
+        stopped=next(i for i,m in enumerate(self.ctx.messages) if m.get('state')=='stopped')
+        confirmed=next(i for i,m in enumerate(self.ctx.messages) if 'Đã dừng phiên.' in m.get('message',''))
+        self.assertLess(stopped,confirmed)
+        self.assertEqual(self.ctx.messages[-1]['type'],'cost')
         await self.command('Nghĩ kỹ câu hỏi mới',2)
         self.assertEqual(self.provider.calls,0)
 
