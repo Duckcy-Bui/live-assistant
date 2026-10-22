@@ -34,12 +34,21 @@ timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
 prefetch_segments = 1
-hedge_first_s = [1.8]            # L-32: câu đầu: Piper lúc 1,8 s nếu openai chưa có tiếng
-hedge_rest_s = [4.0]             # L-31: các câu sau: Piper lúc 4,0 s
+hedge_first_s = [1.0, 2.8]       # L-37: câu đầu: shop lúc 1,0 s nếu VieNeu chưa có tiếng; Piper lúc 2,8 s.
+                                 # Tính từ lúc worker VieNeu thật sự bắt đầu câu (không tính xếp hàng).
+hedge_rest_s = [-0.5, 1.5]       # T4.40: câu sau: tính từ lúc câu trước dự kiến phát xong; shop sớm 0,5 s,
+                                 # Piper muộn 1,5 s. Câu sau kịp trước lúc đó thì không mở shop.
 first_segment_max_chars = 60     # L-29: câu đầu ngắn để shop tổng hợp nhanh
 
 # Chuỗi dự phòng L-12 sửa theo L-31: engine chính trước. ĐÃ BỎ Gemini: huỷ Gemini TTS sau byte đầu bị shop
 # tính 1.911–3.822đ/lần. Thêm lại Gemini thì phải đặt allow_gemini_tts = true, nếu không máy chủ từ chối chạy.
+[[tts.chain]]
+engine = "vieneu_local"          # L-37: VieNeu-TTS v3 Turbo chạy trong máy (worker riêng, venv riêng), 0đ
+model = "vieneu-v3-turbo"
+voice = "Ngọc Huyền"             # ID giọng: xem docs/spike/vieneu-voices.md
+worker_python = "~/.cache/la-voice-ttsr/venv-vieneu/bin/python"
+worker_device = "cuda"
+
 [[tts.chain]]
 engine = "openai"
 model = "gpt-4o-mini-tts"

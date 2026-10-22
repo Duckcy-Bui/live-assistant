@@ -28,6 +28,7 @@ AUDIO_TOKENS_PER_S = 25
 class GeminiTts:
     name = 'gemini'
     sample_rate = SAMPLE_RATE
+    sends_text_out = True    # T5.23
 
     def __init__(self, cfg: TtsConfig, *, key_provider: KeyProvider | None = None,
                  client: httpx.AsyncClient | None = None):
