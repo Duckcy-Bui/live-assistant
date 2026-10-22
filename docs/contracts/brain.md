@@ -176,3 +176,32 @@ Trang gửi một envelope `memory_request {request_id,op,profile_id,...}`. requ
 `note`: `{version:1,id,session_id,profile_id,revision,created_at,updated_at,expires_at,confirmed:true,content,scope}`; timestamp lưu theo Unix giây UTC, UI hiển thị giờ địa phương. `list.notes` chỉ gồm id/revision/title/scope/updated_at/expires_at. `get` trả đầy đủ. Mỗi session/profile một note hiện hành; save tiếp cần xác nhận và tăng revision, không giữ bản sao cũ. Sửa note cũ giữ session_id và scope.end_ms gốc, không biến thành buổi gần nhất. Các mã lỗi chính: disabled, stopped, busy, budget, conflict, not_found, expired, invalid, unsafe_content, io. Lỗi chỉ có mã/câu cục bộ, không echo dữ liệu từ file/model.
 
 Không khôi phục nháp từ đĩa. Khi reconnect còn cùng AppSession, gửi memory_state; UI gọi lại list/get cục bộ. Stop hủy việc tạo/phát nhưng giữ nháp đã có trong RAM để người dùng xác nhận lưu cục bộ. Disconnect/profile change hủy việc đang chạy; đóng BrainSession bỏ nháp. Xóa/tắt đổi epoch bền vững để task/draft trước đó không thể lưu muộn. UI chỉ báo thành công xóa khi brain xác minh xong.
+
+
+### Ghi chú triển khai T5.11
+
+Kho `MemoryStore` dùng lock + atomic replace/fsync/readback, epoch ghi trước thay đổi;
+file lỗi/khác profile/symlink/hardlink không nạp và không tự xóa. Hết hạn được lọc trước
+khi đọc; cleanup lúc mở kho và mỗi cleanup_interval_s, không gia hạn do đọc.
+Idempotency kiểm lại epoch bền vững trước trả cache, kể cả process khác đã xóa.
+Guard epoch khi đang tạo/phát để ngăn output muộn; khi LLM đã gửi, hủy output vẫn drain
+theo L-36, không đóng HTTP sớm. Nháp RAM tối đa8, cache thao tác tối đa512/phiên; đầy
+thì trả busy, không quên ID để lặp request trả tiền.
+
+Nguồn tóm tắt tách riêng RAM 40 message/12000 ký tự: chỉ user final và spoken_text theo
+ACK; không lấy partial, control, memory recall hay soạn chưa promote. `missing_ack_count`
+đếm đoạn unacked nếu SpeechResult có seg_status. Phạm vi bị cắt ghi tail_only, không đọc
+log để bù. Không tự đưa kho nhớ vào context hỏi đáp. Nhánh phân tích một bản cũ theo yêu
+cầu riêng chưa có thao tác chọn/gửi trong v2; VC13 chỉ ghép cục bộ, VC14 chỉ nguồn buổi này.
+
+`RuntimeFactory(..., memory_store=...)` và `make_brain_factory(..., memory_store=...)`
+cho QA inject kho tạm. `MemoryStore(now=...)` và ledger.clock inject giờ; controller có
+`maintenance=False` cho test chủ động dọn. Brain thật vẫn dùng Engine/Ledger/Store,
+không thay bằng model runtime giả. Summary và lời nhắc có dòng cost theo lượt, TTS/drain
+muộn upsert đúng run; tiền đã chạy không bị xóa khi xóa ghi chú. Không coi test giả là
+MEM-A (9/10 cặp buổi), phí shop hay nghiệm thu thời gian/giọng thật.
+
+Hook T5.24: `brain.apply_settings({'voice_commands': bool}) -> set[str]` (cũng nhận
+keyword), copy SessionPolicy riêng mỗi phiên, áp từ lượt kế để draft/final cùng chính
+sách. `cost.last/rows.tts_text_sent` giữ dấu voice.notice tts_text_sent theo turn/request;
+đó là tín hiệu gửi chữ của voice, không phải xác nhận giá hoặc việc đã phát audio.

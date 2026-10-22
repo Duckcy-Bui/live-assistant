@@ -17,7 +17,7 @@ def safe_text(text):
     if any(ord(c)<32 and c not in '\n\t' for c in text): raise MemoryError('invalid_content')
     # Chặn mẫu credential/binary/transcript rõ ràng; không lưu hay echo phần khớp.
     patterns=(r'(?i)\b(?:sk-|AIza|ghp_|github_pat_)[A-Za-z0-9_-]{8,}',
-        r'(?i)(?:api[_ -]?key|password|passwd|secret|authorization|mật\s*khẩu|khóa\s*api|khoá\s*api)\s*[:=]\s*\S+',
+        r'(?i)(?:api[_ -]?key|password|passwd|secret|authorization|mật\s*khẩu|khóa\s*api|khoá\s*api)\s*(?:[:=]|\blà\b|\bis\b)\s*\S+',
         r'(?i)\bbearer\s+\S+',r'-----BEGIN [A-Z ]*PRIVATE KEY-----',
         r'(?i)data:(?:image|audio)/',r'[A-Za-z0-9+/=_-]{48,}',
         r'(?im)^\s*(?:user|assistant|system|người dùng|trợ lý)\s*:',
@@ -40,7 +40,7 @@ def content(value,p):
     if not isinstance(value['done'],list) or len(value['done'])>p.max_done: raise MemoryError('invalid_content')
     out['done']=[]
     for row in value['done']:
-        if not isinstance(row,dict) or set(row)!={'text','source'} or row['source'] not in SOURCES:
+        if not isinstance(row,dict) or set(row)!={'text','source'} or not isinstance(row['source'],str) or row['source'] not in SOURCES:
             raise MemoryError('invalid_source')
         text=safe_text(row['text'])
         if not text: raise MemoryError('invalid_content')

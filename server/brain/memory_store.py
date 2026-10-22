@@ -102,7 +102,7 @@ class MemoryStore:
             self._write(state_path,state)
             return state
         state=self._read(state_path)
-        if (not isinstance(state,dict) or set(state)!={'version','epoch','enabled'} or state['version']!=1 or
+        if (not isinstance(state,dict) or set(state)!={'version','epoch','enabled'} or state['version']!=1 or type(state['version']) is not int or
             type(state['epoch']) is not int or state['epoch']<0 or type(state['enabled']) is not bool):
             raise MemoryError('invalid_state')
         return state
@@ -143,7 +143,7 @@ class MemoryStore:
 
     def _scope(self,s):
         keys={'kind','start_ms','end_ms','message_count','interrupted_count','missing_ack_count'}
-        if not isinstance(s,dict) or set(s)!=keys or s['kind'] not in {'available_session','tail_only','manual'}:
+        if not isinstance(s,dict) or set(s)!=keys or not isinstance(s['kind'],str) or s['kind'] not in {'available_session','tail_only','manual'}:
             raise MemoryError('invalid_scope')
         for key in ('message_count','interrupted_count','missing_ack_count'):
             if type(s[key]) is not int or s[key]<0: raise MemoryError('invalid_scope')
@@ -155,7 +155,7 @@ class MemoryStore:
     def _list(self,path,profile,*,expired=False):
         records=[];warnings=[]
         for file in path.iterdir():
-            if not re.fullmatch('[a-f0-9]{32}\.json',file.name): continue
+            if not re.fullmatch(r'[a-f0-9]{32}\.json',file.name): continue
             try: record=self._record(file,profile)
             except (MemoryError,OSError):
                 warnings.append('invalid_file');continue
@@ -198,6 +198,7 @@ class MemoryStore:
             if any(r['session_id']==session_id and r['id']!=note_id for r in all_rows):
                 raise MemoryError('session_already_saved')
             now=self.now()
+            if old and now < old['updated_at']: raise MemoryError('clock_error')
             record={'version':1,'id':note_id,'session_id':session_id,'profile_id':profile,
                 'revision':revision+1,'created_at':old['created_at'] if old else now,'updated_at':now,
                 'expires_at':now+self.policy.retention_days*86400,'confirmed':True,'content':value,'scope':scope}
@@ -213,7 +214,13 @@ class MemoryStore:
         rows,_=self._list(path,profile,expired=True)
         alive=sorted((r for r in rows if r['expires_at']>self.now()),key=lambda r:r['updated_at'],reverse=True)
         ids={r['id'] for r in rows if r['expires_at']<=self.now()}|{r['id'] for r in alive[self.policy.max_notes:]}
-        for rid in ids: (path/(rid+'.json')).unlink()
+        for rid in ids:
+            target=path/(rid+'.json');target.unlink()
+            if target.exists() or target.is_symlink(): raise MemoryError('delete_failed')
+        if ids:
+            directory=os.open(path,os.O_DIRECTORY|os.O_NOFOLLOW)
+            try: os.fsync(directory)
+            finally: os.close(directory)
         return len(ids)
 
     def cleanup(self):

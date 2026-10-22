@@ -156,7 +156,8 @@ class BrainSession(CommandRuntime):
 
     def resume_messages(self):
         return [{'type': 'history', 'items': [{k: v for k, v in row.items() if k not in {'profile', 'kind'}}
-                                              for row in self.history[-40:]]}, self._cost(include_rows=True)]
+                                              for row in self.history[-40:]]},
+                {'type':'memory_state', **self.memory.info()}, self._cost(include_rows=True)]
 
     async def _send_cost(self, turn=None):
         await self.ctx.send(self._cost(turn))
@@ -426,7 +427,8 @@ class BrainSession(CommandRuntime):
             spoken = result.spoken_text
             self.memory.capture({'turn': d.event['turn'], 'role':'assistant', 'text':spoken,
                 'profile':d.profile.id, 'kind':'control' if d.local_reply is not None else 'content',
-                'interrupted':not result.completed})
+                'interrupted':not result.completed,
+                'missing_ack_count':sum(s=='unacked' for s in getattr(result,'seg_status',[]) or [])})
             interrupted = not result.completed or d.error is not None
             if spoken:
                 self.observer.assistant_last = self.observer.clock.mono()

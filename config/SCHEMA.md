@@ -7,7 +7,7 @@
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
 | brain | brain | key_path đúng~/.config/shopaikey/key, profiles_dir tương đối repo; log_text/save_frames=false |
-| brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, tổng≤12s, max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands và observe: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng |
+| brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, tổng≤12s, max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
 | tts / tts.chain | voice | key_path đúng đường dẫn được chỉ định, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
 | cost | brain | daily_vnd≤20000, credit_to_vnd>0, /pricing cố định, ledger_path/trace_path trong cây chính, group và adjustment cấu hình được |
@@ -28,3 +28,30 @@ Ledger thêm request_clock, observe_groups, observe_frames, observe_seen (chỉ 
 `brain.policy.heavy_model` tạm mặc định Haiku4.5 giống light_model; code Sonnet vẫn giữ. Các ngưỡng dương hữu hạn: `header_timeout_s=8`, `stream_idle_timeout_s=30` (byte sau header), `drain_timeout_s=90` (từ khi bỏ output); `max_draining=4` số nguyên 1..4. Nhóm drain độc lập với tối đa hai HTTP phục vụ generation, không chặn lượt mới. Đủ nhóm drain thì đóng cũ nhất, hết idle/deadline cũng đóng; mọi trường hợp ép đóng giữ unknown trần và WARNING/notice không nội dung. Khi phiên đóng, provider chỉ đóng sau khi nhóm drain settle. Kill/reboot giữ reserved/unknown. Các timeout chữ8s/tổng12s là deadline output, không phải lệnh huỷ upstream. HOLD mọi API thật theo L-36.
 
 Bổ sung L-36 lúc22:49: chỉ ba điều kiện chủ động đóng stream đã có header là idle30s, drain90s, poolfull. Trace `drain_warning` có `reason=idle_30s|drain_90s|pool_full`, `level=WARNING`, model, attempt_id và request_id; không nội dung. Pool đầy phải đóng cũ nhất theo lúc vào drain TRƯỚC nhận stream mới. Notice `llm_drain_incomplete` tối đa một lần/60s mỗi phiên; `drain_notice_interval_s=60`, schema không cho thấp hơn60. Header timeout là trường hợp chưa có stream, tách riêng. Sau message_stop vẫn đọc đến EOF vật lý; SSE/UTF-8/cấu trúc sai thì ngừng parse nhưng tiếp tục drain byte, không tự thêm lý do đóng thứ tư. Nếu EOF mà dữ liệu sai thì unknown. Kill/reboot hoặc upstream tự ngắt nằm ngoài ba điều kiện chủ động này.
+
+
+## T5.11 — ghi nhớ (chờ duyệt, mặc định tắt)
+
+`brain.policy.memory=false` là cổng chính; không tạo `data/memory` khi tắt. Khi bật,
+`RuntimeFactory` dùng `data/memory/v1` trong cây chính, riêng từng hồ sơ có enabled=false
+ban đầu. Kho chỉ lưu bản xác nhận, không lưu nháp hay transcript. Test inject
+`memory_store=MemoryStore(temp_path)` vào RuntimeFactory/make_brain_factory, tuyệt đối
+không bật kho thật để thử. Cấu hình không có đường dẫn key mới.
+
+`[brain.memory]` là `MemoryPolicy`, mọi số phải dương hữu hạn, trường nguyên không nhận
+bool/float, khoá lạ bị từ chối. Mặc định: retention_days=30, max_notes=20,
+max_content_chars=1500, max_file_bytes=8192, max_title_words=8, max_title_chars=80,
+max_done=3, max_pending=2, max_uncertain=2, max_next_chars=160,
+max_source_messages=40, max_source_chars=12000, cleanup_interval_s=86400,
+window_s=3600, max_generations=3, max_speech_groups=3, memory_vnd=200,
+hour_vnd=7000, llm_reserve_vnd=40, tts_reserve_vnd=25, max_output_tokens=512,
+confirm_ttl_s=300, epoch_check_s=0.1, max_operations=512, max_drafts=8.
+Nội dung/file/đầu ra không vượt 1500 ký tự/8192 byte/512 token; dọn tối thiểu mỗi ngày.
+Quỹ LLM+TTS không vượt quỹ nhớ; quỹ nhớ không vượt quỹ giờ chung.
+
+Ledger thêm bảng `memory_groups` (chỉ ID, thời gian, tiền, đếm); mọi request vào ledger
+chung một lần, source=memory. Hai attempt dùng chung hold40đ; toàn nhóm TTS dùng chung
+hold25đ. Count generation tính khi nhận nhóm kể cả lỗi/hủy; count nhóm TTS trả tiền
+bắt đầu ở request có reserve>0. Reserve/unknown vẫn giữ khi đóng nhóm; chỉ trả phần
+hold chưa chuyển thành request. L-36 drain áp dụng y như hội thoại, kể cả khi stop/xóa.
+Cửa sổ/quỹ dùng SQLite chung nhiều phiên và qua restart; không reset khi đổi hồ sơ.

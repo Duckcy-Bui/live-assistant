@@ -7,6 +7,7 @@ import json
 import re
 from uuid import uuid4
 
+from .cost_tracker import TrackedGate
 from .memory_budget import MemoryGate
 from .memory_policy import MemoryPolicy
 from .memory_schema import MemoryError, PROFILES, content, parse_summary, safe_text
@@ -31,10 +32,10 @@ class MemoryController:
         self.policy=policy or MemoryPolicy()
         self.clock=brain.engine.budget.clock
         self.drafts={};self.operations={};self.confirmations={}
-        self.sources={p:[] for p in PROFILES};self.truncated=set();self.missing={p:0 for p in PROFILES}
+        self.sources={p:[] for p in PROFILES};self.truncated=set();self.missing={p:0 for p in PROFILES};self.interrupted={p:0 for p in PROFILES}
         self.task=None;self.task_profile=None;self.reason='cancelled';self.serial=0
         self.cleanup_task=None
-        if store is not None:
+        if self.available:
             store.listeners.add(self)
             if maintenance:
                 self.cleanup_task=asyncio.create_task(self._maintenance())
@@ -96,8 +97,9 @@ class MemoryController:
     def capture(self,row,*,at_ms=None):
         if not self.available or row.get('kind') in {'control','memory'}: return
         profile=row['profile']
-        if row['role']=='assistant' and not row.get('text'):
-            self.missing[profile]+=1;return
+        self.interrupted[profile]+=bool(row.get('interrupted',False))
+        if row['role']=='assistant':
+            self.missing[profile]+=row.get('missing_ack_count', int(not bool(row.get('text'))))
         if not row.get('text'): return
         entry={'role':row['role'],'text':row['text'],'at_ms':at_ms if at_ms is not None else self.clock.wall()*1000,
                'turn':row['turn'],'interrupted':bool(row.get('interrupted',False))}
@@ -111,7 +113,7 @@ class MemoryController:
             'start_ms':rows[0]['at_ms'] if rows and not manual else now,
             'end_ms':rows[-1]['at_ms'] if rows and not manual else now,
             'message_count':len(rows) if not manual else 0,
-            'interrupted_count':sum(r['interrupted'] for r in rows) if not manual else 0,
+            'interrupted_count':self.interrupted[profile] if not manual else 0,
             'missing_ack_count':self.missing[profile] if not manual else 0}
 
     def _draft(self,profile,value,scope,*,record=None):
@@ -126,9 +128,14 @@ class MemoryController:
         return draft
 
     async def _result(self,msg,ok=True,**extra):
+        if 'state' in extra: extra['state']={k:v for k,v in extra['state'].items() if k!='version'}
         result={'type':'memory_result','request_id':msg['request_id'],'op':msg['op'],
                 'profile_id':msg['profile_id'],'ok':ok,**extra}
-        if msg['request_id'] in self.operations: self.operations[msg['request_id']]['result']=result
+        if msg['request_id'] in self.operations:
+            operation = self.operations[msg['request_id']]
+            operation['result'] = result
+            try: operation['epoch'] = self.store.state(msg['profile_id'])['epoch'] if self.available else None
+            except (MemoryError, OSError): operation['epoch'] = None
         await self.brain.ctx.send(result)
         return result
 
@@ -158,7 +165,14 @@ class MemoryController:
                 # Không ghi đè kết quả gốc khi ID bị dùng sai.
                 await self.brain.ctx.send({'type':'memory_result','request_id':rid,'profile_id':profile,
                     'op':op,'ok':False,'code':'conflict'});return
-            if old.get('result'): await self.brain.ctx.send(old['result'])
+            if old.get('result'):
+                result = old['result']
+                if self.available and old.get('epoch') is not None:
+                    try:
+                        if self.store.state(profile)['epoch'] != old['epoch']: raise MemoryError('stale_epoch')
+                        if result.get('note'): self.store.get(profile, result['note']['id'])
+                    except (MemoryError, OSError): return await self._error(msg, 'conflict')
+                await self.brain.ctx.send(result)
             return
         if len(self.operations)>=self.policy.max_operations: return await self._error(msg,'busy')
         self.operations[rid]={'fingerprint':fingerprint}
@@ -253,11 +267,14 @@ class MemoryController:
     async def _run(self,msg):
         b,p=self.brain,self.policy;profile=msg['profile_id'];group=uuid4().hex
         summary=msg['op']=='summarize';speak=msg.get('speak',False);stop_after=msg.get('_stop_after',False)
-        epoch=self.store.state(profile)['epoch'];serial=self.serial
-        current=lambda:self._current(profile,epoch,serial)
-        guard=asyncio.create_task(self._guard(profile,epoch,serial,asyncio.current_task()))
+        guard=None;run=None
         speech=None;result=None;admitted=False;cancelled=False;turn=msg.get('_turn');generation=None
         try:
+            epoch=self.store.state(profile)['epoch'];serial=self.serial
+            current=lambda:self._current(profile,epoch,serial)
+            guard=asyncio.create_task(self._guard(profile,epoch,serial,asyncio.current_task()))
+            if turn is None: turn=b.ctx.next_turn()
+            run=b.costs.run(turn)
             if summary:
                 rows=list(self.sources[profile])
                 if not rows: raise MemoryError('no_source')
@@ -274,7 +291,7 @@ class MemoryController:
                     size+=len(delta)
                     if size>p.max_file_bytes: raise MemoryError('invalid_summary')
                 gate=MemoryGate(b.engine.budget,group,'llm',p,current,b.request_ids.add)
-                generation=await b.engine.generate(prompt,on_text=collect,system=SYSTEM,image=None,history=(),budget=gate,
+                generation=await b.engine.generate(prompt,on_text=collect,system=SYSTEM,image=None,history=(),budget=TrackedGate(gate,b.costs,run,'llm'),
                     policy=replace(b.engine.policy,max_output_tokens=p.max_output_tokens))
                 b.engine.budget.finish_memory_llm(group)
                 if not current(): raise MemoryError('stale_epoch')
@@ -294,7 +311,7 @@ class MemoryController:
                     'message':'Chưa đủ ngân sách đọc; lời nhắc đã hiện bằng chữ.'});return
             if turn is None: turn=b.ctx.next_turn()
             gate=MemoryGate(b.engine.budget,group,'tts',p,current,b.request_ids.add)
-            speech=b.voice.speak(turn,prefetch=True,budget=gate)
+            speech=b.voice.speak(turn,prefetch=True,budget=TrackedGate(gate,b.costs,run,'tts'))
             speech.feed(reply);speech.end()
             if not current(): raise MemoryError('stale_epoch')
             await b.ctx.send({'type':'assistant_text','turn':turn,'delta':reply,'source':'memory'})
@@ -307,7 +324,8 @@ class MemoryController:
             await self._error(msg,str(error) if isinstance(error,MemoryError) else 'io')
         except Exception: await self._error(msg,'summary_failed')
         finally:
-            guard.cancel();await asyncio.gather(guard,return_exceptions=True)
+            if guard:
+                guard.cancel();await asyncio.gather(guard,return_exceptions=True)
             if speech is not None:
                 if result is None:
                     await speech.cancel(self.reason if cancelled else 'memory_error');result=await speech.done()
@@ -319,7 +337,10 @@ class MemoryController:
                     'interrupted':not result.completed,'timing':dict(speech.timing),
                     **{k:getattr(result,k,None) for k in ('sentences_total','sentences_played','deferred','failed_segs',
                         'seg_status','unplayed_segs','reason')}})
-            if admitted: b.engine.budget.close_memory(group);await b._send_cost()
+            if admitted: b.engine.budget.close_memory(group)
+            if run is not None:
+                b.costs.finish(run,promoted=True)
+                await b._send_cost(turn)
             if turn is not None and b.ctx.active: b.voice.finish_control(turn)
             if stop_after and not cancelled and b.ctx.active: await b.ctx.stop_session(by='voice')
 
