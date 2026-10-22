@@ -13,12 +13,18 @@ def normalized(text):
     return ' '.join(re.sub(r'[^\w\s]|_', ' ', unicodedata.normalize('NFC', text).lower()).split())
 
 
+def is_deep_thought(text):
+    """L-28: hai chính tả của tiền tố; không sửa lỗi nhận dạng STT thành lệnh."""
+    words = normalized(text).split()
+    return len(words) >= 2 and words[0] == 'nghĩ' and words[1] in {'kĩ', 'kỹ'}
+
+
 @dataclass
 class SessionPolicy:
     speculative: bool = True
     settle_ms: int = 700
     max_drafts: int = 4
-    speculative_cap_vnd: float = 20
+    speculative_cap_vnd: float = 40
     max_frame_age_ms: int = 2000
     max_history_turns: int = 4
     max_context_chars: int = 12000
@@ -194,7 +200,7 @@ class BrainSession:
         async with d.output_lock:
             d.promoted = True
             d.gate.promote()
-            if normalized(d.text).startswith('nghĩ kỹ'):
+            if is_deep_thought(d.text):
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
                                      'message': 'Đang nghĩ kỹ.'})
             if d.frame_unavailable:
@@ -268,7 +274,7 @@ class BrainSession:
             prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
             d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
                                                   image=d.image, history=context,
-                                                  heavy=normalized(d.text).startswith('nghĩ kỹ'), budget=d.gate)
+                                                  heavy=is_deep_thought(d.text), budget=d.gate)
             d.speech.end()
             await d.ready.wait()
             await d.speech.done()
@@ -304,7 +310,11 @@ class BrainSession:
             timing['llm_first_text_ms'] = d.first_text_ms
             await self.ctx.send({'type': 'assistant_done', 'turn': d.event['turn'], 'text': spoken,
                                  'model': d.result.model if d.result else None, 'with_frame': d.image is not None,
-                                 'interrupted': interrupted, 'timing': timing})
+                                 'interrupted': interrupted, 'timing': timing,
+                                 'sentences_total': getattr(result, 'sentences_total', None),
+                                 'sentences_played': getattr(result, 'sentences_played', None),
+                                 'deferred': getattr(result, 'deferred', None),
+                                 'failed_segs': getattr(result, 'failed_segs', None)})
         else:
             self.trace({'type': 'speculative_discarded', 'turn': d.event['turn'],
                         'revision': d.event.get('revision'), 'outcome': d.error, 'at_ms': time.time() * 1000})
