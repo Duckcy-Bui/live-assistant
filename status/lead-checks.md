@@ -59,3 +59,4 @@
 2026-10-23T00:24:58+07:00 la-lead: gộp hàng chờ sau soak (po 3962457/ac32ab4/e15b805, brain 03b871a, frontend bcc8070, voice c01742a, qa 9f6ed08). Server 499, web 40 pass; tests 6 FAIL (VC-14 kỳ vọng cũ) → T4.44 la-qa. Soak FAIL ở restart (worker VieNeu chưa trả GPU) → T4.43 la-voice.
 2026-10-23T00:26:42+07:00 la-lead cron: la-voice T4.43 (nguyên nhân: uvicorn phát lại SIGTERM, atexit bị bỏ qua). la-qa T4.44. la-frontend → T4.45, la-po → T5.29. la-brain T4.42. HOLD API.
 2026-10-23T00:36:26+07:00 la-lead cron: 6 agent working. la-voice đo T4.43 trên GPU. Gộp frontend 9e68bdf; 8dd394d (cờ observe/memory) chờ sau G2 (T5.30). Chủ dự án chưa tạo key riêng. HOLD API.
+2026-10-23T00:46:40+07:00 la-lead cron: soak lần 3 chạy (server 1029113, worker 1029247). Giao T4.46 brain, T5.31 frontend, T5.32 po; la-voice nghỉ. Chủ dự án chưa tạo key riêng. HOLD API.

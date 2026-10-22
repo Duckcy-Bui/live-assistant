@@ -60,3 +60,4 @@
 - 2026-10-23 00:32:54 +0700 — ghi nhận L-38/39/40, HOLD API; đã hỏi lead cách cho chủ dự án bật tự quan sát/nhớ (config cờ tổng hay khoá Cài đặt).
 - 2026-10-23 00:36:12 +0700 — L-41: 9e68bdf (câu Cài đặt chờ G2), 8dd394d nhánh la-frontend-g2-co (chỉ đổi observe/memory = true, gộp sau G2). Vẫn chờ T4.43 + GPU để thử ô chọn giọng thật.
 - 2026-10-23 00:39:31 +0700 — 7ad4817: câu Cài đặt khi cờ tổng đã mở (la-po 333c857). Vẫn chờ T4.43 + GPU.
+- 2026-10-23 00:42:02 +0700 — lead 00:41: soak T5.20 lần 3 (~65 phút). Không GPU/8770/model; test offline CUDA_VISIBLE_DEVICES=. Nghỉ chờ.
