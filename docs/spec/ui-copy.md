@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.25 ngày 22/10/2026. Các mục 8–16 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.25 ngày 22/10/2026. Các mục 8–17 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -411,3 +411,36 @@ Nhãn tiền chốt mục 10: **Tiền trả lời (đ)**, **Tiền đọc theo 
 Trong mục Đo đạc, dùng các nhãn **“Con trỏ do trình duyệt báo”**, **“Ảnh gửi gần nhất”**, **“Dung lượng ảnh trung bình / lớn nhất”**, **“Tần số âm thanh”**, **“Xử lý tiếng micro”**. Giá trị nguồn: “Cửa sổ” / “Toàn màn hình” / “Tab trình duyệt” / “Chưa rõ kiểu nguồn”. Con trỏ: “Luôn hiện” / “Hiện khi di chuyển” / “Không hiện” / “Trình duyệt chưa báo; kiểm tra ảnh xem trước”. Đây là cài đặt trình duyệt báo, không xác nhận con trỏ có trong ảnh.
 
 Các bộ lọc: **“Khử vọng: {Bật/Tắt/Chưa rõ} · Giảm ồn: {Bật/Tắt/Chưa rõ} · Tự chỉnh mức micro: {Bật/Tắt/Chưa rõ}”**. Nhật ký dùng “Trang đang hiển thị” / “Trang đang chạy nền”, “Đã dừng phiên”, “Đã hủy câu trả lời”, “Đã gửi câu hỏi”, “Cài đặt: đã lưu” / “Cài đặt: chưa lưu được”. Nếu cần nêu bộ phận, dùng “giọng đọc”, “lệnh nói”, “giữ máy thức”; không lộ `tts_voice`/`voice_commands`/`inhibit` hoặc `page`/`voice`/`reason` cho người dùng. Mã trong bản số đo/CSV dành cho đối soát không đổi. Không biến mọi lỗi micro thành lỗi quyền; không đưa nguyên lỗi thư viện, đường dẫn hoặc gói giao thức lên thông báo chính.
+
+
+## 17. Kiểm micro và loa (T5.26)
+
+Duyệt nháp frontend `32c4e71`: `web/device-check.js` mục `CHU_THIET_BI`, `web/index.html` mục `kiem-tb` và đường phát âm thử trong `app.js`. Chỉ đọc nguồn, không phát thử/nạp model hoặc dùng thiết bị. Các câu dưới thay câu nháp tương ứng; không thay ngưỡng đo hoặc tự chỉnh mức thu của máy.
+
+| Vị trí/trạng thái | Nội dung chốt |
+|---|---|
+| Tiêu đề | Kiểm micro và loa |
+| Ghi chú | Vạch mức và âm thử được xử lý trong trang, không gọi dịch vụ đọc. Khi phiên bật và chưa tạm dừng nghe, lời nói vẫn có thể thành câu hỏi gửi tới trợ lý. |
+| Tên micro | Micro: {tên thiết bị} |
+| Không có tên micro | Micro: trình duyệt không báo tên |
+| Đầu ra mặc định | Loa: thiết bị ra mặc định của hệ thống |
+| Trình duyệt xác nhận đầu ra khác | Loa: thiết bị đã chọn trong trình duyệt |
+| `chuaBatMic` | Bấm Bắt đầu để bật micro rồi kiểm mức tiếng. |
+| `chua_du` | Đang đo mức micro… |
+| `chua_ro_tieng` | Chưa nghe rõ tiếng nói so với tiếng nền. Hãy nói thử một câu; nếu vạch vẫn thấp, nói gần micro hơn. |
+| `hoi_nho` | Mức tiếng có vẻ hơi nhỏ. Nói gần micro hơn; nếu vẫn nhỏ, tăng mức thu micro trong cài đặt âm thanh của máy. |
+| `vua` | Mức micro vừa. |
+| `qua_to` | Micro đang thu quá to, tiếng có thể bị méo. Nói xa micro hơn hoặc giảm mức thu micro trong cài đặt âm thanh của máy. |
+| `tamNghe` | Đang tạm dừng nghe nên không đo mức micro. |
+| Nút | Phát âm thử |
+| Gợi ý nút | Phát hai tiếng ngắn tạo trong trang, không gọi dịch vụ đọc. |
+| `dangPhat` | Đang phát âm thử… |
+| `daPhat` | Đã thử phát hai tiếng “ting”. Bạn có nghe thấy không? |
+| `loiPhat` | Chưa phát được âm thử. Kiểm loa hoặc tai nghe rồi thử lại. |
+| Nhật ký phát lỗi | Chưa phát được âm thử. Kiểm loa hoặc tai nghe rồi thử lại. |
+
+**Lý do chỉnh:** ghi chú chỉ mô tả phép đo/tạo âm trong trang, không ngụ ý cả phiên ngừng gửi dữ liệu hoặc không tốn tiền. Trong `app.js`, gói micro vẫn theo luồng phiên thường, chỉ ngừng gửi ngắn khi phát âm thử để hạn chế nghe lại âm; không hướng dẫn nói câu riêng tư để thử. “Bắt đầu” mở phiên nghe bình thường, không phải nút mở một phép thử tách biệt.
+
+Mức 50% theo L-20 là thiết lập đã chốt lúc trước; trang không đọc mức Capture hiện tại nên bỏ “đang đặt 50%”. Người dùng có thể đã đổi thiết bị hoặc mức thu. Bộ đo dùng độ lớn và chênh với tiếng nền, không nhận dạng được nội dung hoặc chứng minh tiếng đã méo; vì vậy nói “có vẻ hơi nhỏ”, “có thể bị méo”. “Mức micro vừa” chỉ là đánh giá mức theo ngưỡng tạm, không xác nhận WER/tiếng vọng/G2 đã đạt.
+
+“Đã thử phát” chỉ xác nhận trang đã chạy phép thử, vẫn cần người dùng nghe và trả lời; không tự chấm loa đạt. Giữ hai nhãn đầu ra theo thông tin trình duyệt thực sự có; không tự điền tên loa khi chỉ biết mặc định. Tạm dừng nghe phải ngừng đo theo đường xử lý micro hiện có; không tự bật lại để kiểm. Nhật ký không hiện nguyên `e.name` thay lời giải thích. Các mã trạng thái trong bảng chỉ dành cho người triển khai, không hiển thị cho người dùng.
