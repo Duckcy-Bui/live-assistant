@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-23T04:45:11+07:00",
+  "attempt_started": 33,
+  "attempt_ended": 34,
+  "pending_attempts": [],
+  "ledger_statuses": [
+    [
+      "estimated",
+      119,
+      1008.878
+    ],
+    [
+      "final",
+      284,
+      0.0
+    ],
+    [
+      "unknown",
+      3,
+      58.5446875
+    ]
+  ],
+  "continuity": {
+    "session_count": 1,
+    "connection_count": 1,
+    "executed_cases": 30,
+    "successful_cases": 30,
+    "all_ok": true,
+    "unrun_cases": 0,
+    "elapsed_s": 696.9374688180033,
+    "minimum_cases": 30,
+    "minimum_s": 600,
+    "connection_closed_early": false,
+    "one_connection": true,
+    "time_and_count_met": true
+  },
+  "session_elapsed_s": 697.2999990140015
+}

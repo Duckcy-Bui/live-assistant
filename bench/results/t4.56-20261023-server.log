@@ -1,0 +1,74 @@
+2026-10-23 04:32:48,475 faster_whisper INFO Processing audio with duration 00:04.352
+2026-10-23 04:32:49,130 faster_whisper INFO Processing audio with duration 00:04.352
+2026-10-23 04:32:57,059 server.voice.tts WARNING vieneu worker sẵn sàng sau 6262 ms (pid 1507145, lần khởi động 1)
+Live Assistant (voice=real, brain=real): http://127.0.0.1:8770/
+2026-10-23 04:33:23,477 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 04:33:23,477 la.app INFO kết nối: phiên s_538be9b6b4c5534f, resumed=False
+2026-10-23 04:33:27,480 faster_whisper INFO Processing audio with duration 00:03.808
+2026-10-23 04:33:30,573 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:33:51,561 faster_whisper INFO Processing audio with duration 00:02.176
+2026-10-23 04:33:54,820 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:34:13,400 faster_whisper INFO Processing audio with duration 00:02.848
+2026-10-23 04:34:16,613 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:34:32,781 faster_whisper INFO Processing audio with duration 00:02.208
+2026-10-23 04:34:35,944 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:34:52,741 faster_whisper INFO Processing audio with duration 00:02.208
+2026-10-23 04:34:56,288 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:35:14,281 faster_whisper INFO Processing audio with duration 00:03.136
+2026-10-23 04:35:17,889 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:35:40,541 faster_whisper INFO Processing audio with duration 00:03.168
+2026-10-23 04:35:43,431 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:36:00,900 faster_whisper INFO Processing audio with duration 00:02.624
+2026-10-23 04:36:03,946 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:36:21,061 faster_whisper INFO Processing audio with duration 00:02.816
+2026-10-23 04:36:24,286 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:36:41,500 faster_whisper INFO Processing audio with duration 00:03.264
+2026-10-23 04:36:44,890 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:37:02,701 faster_whisper INFO Processing audio with duration 00:03.232
+2026-10-23 04:37:05,539 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:37:25,020 faster_whisper INFO Processing audio with duration 00:02.528
+2026-10-23 04:37:28,289 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:37:46,641 faster_whisper INFO Processing audio with duration 00:04.096
+2026-10-23 04:37:50,246 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:38:05,240 faster_whisper INFO Processing audio with duration 00:02.720
+2026-10-23 04:38:08,201 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:38:29,300 faster_whisper INFO Processing audio with duration 00:03.104
+2026-10-23 04:38:32,437 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:38:49,821 faster_whisper INFO Processing audio with duration 00:03.616
+2026-10-23 04:38:52,796 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:39:08,820 faster_whisper INFO Processing audio with duration 00:02.592
+2026-10-23 04:39:12,504 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:39:29,580 faster_whisper INFO Processing audio with duration 00:03.328
+2026-10-23 04:39:32,675 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:39:49,400 faster_whisper INFO Processing audio with duration 00:03.104
+2026-10-23 04:39:52,633 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:40:09,441 faster_whisper INFO Processing audio with duration 00:03.136
+2026-10-23 04:40:12,592 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:40:28,401 faster_whisper INFO Processing audio with duration 00:02.144
+2026-10-23 04:40:31,128 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:40:46,200 faster_whisper INFO Processing audio with duration 00:04.576
+2026-10-23 04:40:49,062 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:41:06,361 faster_whisper INFO Processing audio with duration 00:03.808
+2026-10-23 04:41:09,997 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:41:27,400 faster_whisper INFO Processing audio with duration 00:02.144
+2026-10-23 04:41:32,071 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:41:53,341 faster_whisper INFO Processing audio with duration 00:02.848
+2026-10-23 04:41:56,213 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:42:12,721 faster_whisper INFO Processing audio with duration 00:02.208
+2026-10-23 04:42:15,751 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:42:38,201 faster_whisper INFO Processing audio with duration 00:02.176
+2026-10-23 04:42:41,289 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:43:00,461 faster_whisper INFO Processing audio with duration 00:03.136
+2026-10-23 04:43:03,370 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:43:23,781 faster_whisper INFO Processing audio with duration 00:03.168
+2026-10-23 04:43:26,653 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:43:43,261 faster_whisper INFO Processing audio with duration 00:02.624
+2026-10-23 04:43:46,090 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:44:03,400 faster_whisper INFO Processing audio with duration 00:02.816
+2026-10-23 04:44:06,570 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:44:23,841 faster_whisper INFO Processing audio with duration 00:03.200
+2026-10-23 04:44:26,634 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:44:43,820 faster_whisper INFO Processing audio with duration 00:03.200
+2026-10-23 04:44:46,660 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 04:45:00,416 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 04:45:00,418 la.app INFO mất kết nối: phiên s_538be9b6b4c5534f

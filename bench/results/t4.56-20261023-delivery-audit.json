@@ -1,0 +1,1873 @@
+{
+  "summary": {
+    "turns": 33,
+    "seg_ack_pairs": 89
+  },
+  "turns": [
+    {
+      "case_n": 1,
+      "id": "C01",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 1,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704803479.0688,
+      "case_finished_ms": 1792704827267.2334,
+      "final_to_tts_first_byte_ms": 3822,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 378240
+    },
+    {
+      "case_n": 2,
+      "id": "C02",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 2,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704829151.9727,
+      "case_finished_ms": 1792704848786.8296,
+      "final_to_tts_first_byte_ms": 5,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 299520
+    },
+    {
+      "case_n": 3,
+      "id": "C03",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 3,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704850335.0564,
+      "case_finished_ms": 1792704867571.4004,
+      "final_to_tts_first_byte_ms": 3735,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 245760
+    },
+    {
+      "case_n": 4,
+      "id": "C04",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 4,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704870336.6987,
+      "case_finished_ms": 1792704887547.4065,
+      "final_to_tts_first_byte_ms": 17,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 240000
+    },
+    {
+      "case_n": 5,
+      "id": "C05",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 6,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704910961.154,
+      "case_finished_ms": 1792704935384.2944,
+      "final_to_tts_first_byte_ms": 4099,
+      "total": 4,
+      "played": 4,
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 403200
+    },
+    {
+      "case_n": 6,
+      "id": "N01",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 7,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704937143.5054,
+      "case_finished_ms": 1792704956487.6204,
+      "final_to_tts_first_byte_ms": 2,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 268800
+    },
+    {
+      "case_n": 7,
+      "id": "N02",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 8,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704958032.1123,
+      "case_finished_ms": 1792704972143.5344,
+      "final_to_tts_first_byte_ms": 3598,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 178560
+    },
+    {
+      "case_n": 8,
+      "id": "N03",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 9,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704978035.2817,
+      "case_finished_ms": 1792704994927.3389,
+      "final_to_tts_first_byte_ms": 6,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 218880
+    },
+    {
+      "case_n": 9,
+      "id": "N04",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 10,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704998037.3875,
+      "case_finished_ms": 1792705017721.8984,
+      "final_to_tts_first_byte_ms": 4032,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 288000
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705019273.117,
+      "case_finished_ms": 1792705040728.4697,
+      "final_to_tts_first_byte_ms": 2,
+      "total": 6,
+      "played": 6,
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 318720
+    },
+    {
+      "case_n": 11,
+      "id": "D01",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 12,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705042272.2773,
+      "case_finished_ms": 1792705055404.9585,
+      "final_to_tts_first_byte_ms": 4027,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 147840
+    },
+    {
+      "case_n": 12,
+      "id": "D02",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 13,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705062275.51,
+      "case_finished_ms": 1792705075394.7468,
+      "final_to_tts_first_byte_ms": 488,
+      "total": 1,
+      "played": 1,
+      "seg_status": [
+        "played"
+      ],
+      "received_audio_samples": 84480
+    },
+    {
+      "case_n": 13,
+      "id": "D03",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 14,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705082278.0664,
+      "case_finished_ms": 1792705104441.097,
+      "final_to_tts_first_byte_ms": 3876,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 362880
+    },
+    {
+      "case_n": 14,
+      "id": "D04",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 15,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705105986.7275,
+      "case_finished_ms": 1792705120046.3354,
+      "final_to_tts_first_byte_ms": 9,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 144000
+    },
+    {
+      "case_n": 15,
+      "id": "D05",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 16,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705125989.1777,
+      "case_finished_ms": 1792705138990.5447,
+      "final_to_tts_first_byte_ms": 3700,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 126720
+    },
+    {
+      "case_n": 16,
+      "id": "G01",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 17,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705145991.501,
+      "case_finished_ms": 1792705159166.7505,
+      "final_to_tts_first_byte_ms": 9,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 134400
+    },
+    {
+      "case_n": 17,
+      "id": "G02",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 18,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705165993.8955,
+      "case_finished_ms": 1792705178514.024,
+      "final_to_tts_first_byte_ms": 3864,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 117120
+    },
+    {
+      "case_n": 18,
+      "id": "G03",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 19,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705185996.2966,
+      "case_finished_ms": 1792705198865.9055,
+      "final_to_tts_first_byte_ms": 13,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 113280
+    },
+    {
+      "case_n": 19,
+      "id": "G04",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 20,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705205997.9023,
+      "case_finished_ms": 1792705217824.5894,
+      "final_to_tts_first_byte_ms": 3956,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 101760
+    },
+    {
+      "case_n": 20,
+      "id": "G05",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 22,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705241306.4175,
+      "case_finished_ms": 1792705260786.939,
+      "final_to_tts_first_byte_ms": 6,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 236160
+    },
+    {
+      "case_n": 21,
+      "id": "C01",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 23,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705262335.2107,
+      "case_finished_ms": 1792705283467.024,
+      "final_to_tts_first_byte_ms": 4189,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 305280
+    },
+    {
+      "case_n": 22,
+      "id": "C02",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 24,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705285022.7446,
+      "case_finished_ms": 1792705308472.806,
+      "final_to_tts_first_byte_ms": 882,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 370560
+    },
+    {
+      "case_n": 23,
+      "id": "C03",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 25,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705310257.5964,
+      "case_finished_ms": 1792705327045.0994,
+      "final_to_tts_first_byte_ms": 3591,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 238080
+    },
+    {
+      "case_n": 24,
+      "id": "C04",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 26,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705330260.0977,
+      "case_finished_ms": 1792705354267.3235,
+      "final_to_tts_first_byte_ms": 10,
+      "total": 4,
+      "played": 4,
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 403200
+    },
+    {
+      "case_n": 25,
+      "id": "C05",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 28,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705377138.4597,
+      "case_finished_ms": 1792705398854.446,
+      "final_to_tts_first_byte_ms": 3467,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 353280
+    },
+    {
+      "case_n": 26,
+      "id": "N01",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 29,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705400405.969,
+      "case_finished_ms": 1792705417726.6584,
+      "final_to_tts_first_byte_ms": 5,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 220800
+    },
+    {
+      "case_n": 27,
+      "id": "N02",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 30,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705420407.9958,
+      "case_finished_ms": 1792705434307.9353,
+      "final_to_tts_first_byte_ms": 3482,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 176640
+    },
+    {
+      "case_n": 28,
+      "id": "N03",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 31,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705440410.0898,
+      "case_finished_ms": 1792705456387.265,
+      "final_to_tts_first_byte_ms": 5,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 197760
+    },
+    {
+      "case_n": 29,
+      "id": "N04",
+      "scope": "scored",
+      "mode": "key",
+      "turn": 32,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705460412.3008,
+      "case_finished_ms": 1792705475904.4019,
+      "final_to_tts_first_byte_ms": 3297,
+      "total": 2,
+      "played": 2,
+      "seg_status": [
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 205440
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "mode": "silence",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705480415.1372,
+      "case_finished_ms": 1792705496427.4526,
+      "final_to_tts_first_byte_ms": 17,
+      "total": 5,
+      "played": 5,
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 188160
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "mode": "key",
+      "turn": 5,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792704890338.8525,
+      "case_finished_ms": 1792704910674.6702,
+      "final_to_tts_first_byte_ms": 4300,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 322560
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "mode": "key",
+      "turn": 21,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705226000.1157,
+      "case_finished_ms": 1792705241268.4956,
+      "final_to_tts_first_byte_ms": 3546,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 218880
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "mode": "key",
+      "turn": 27,
+      "session_id": "s_538be9b6b4c5534f",
+      "case_started_ms": 1792705355817.2202,
+      "case_finished_ms": 1792705376850.2063,
+      "final_to_tts_first_byte_ms": 3804,
+      "total": 3,
+      "played": 3,
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "received_audio_samples": 351360
+    }
+  ],
+  "segments": [
+    {
+      "case_n": 1,
+      "id": "C01",
+      "scope": "scored",
+      "turn": 1,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 72960,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704811302.1284,
+        "end": 1792704814342.891
+      }
+    },
+    {
+      "case_n": 1,
+      "id": "C01",
+      "scope": "scored",
+      "turn": 1,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 136320,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704814343.0657,
+        "end": 1792704820022.8022
+      }
+    },
+    {
+      "case_n": 1,
+      "id": "C01",
+      "scope": "scored",
+      "turn": 1,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 168960,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704820022.8894,
+        "end": 1792704827062.8884
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 2,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 113280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704836101.6086,
+        "end": 1792704840822.5046
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 2,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 78720,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704840822.6616,
+        "end": 1792704844102.4326
+      }
+    },
+    {
+      "case_n": 2,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 2,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 107520,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704844102.5144,
+        "end": 1792704848582.3013
+      }
+    },
+    {
+      "case_n": 3,
+      "id": "C03",
+      "scope": "scored",
+      "turn": 3,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 84480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704857126.7944,
+        "end": 1792704860647.2788
+      }
+    },
+    {
+      "case_n": 3,
+      "id": "C03",
+      "scope": "scored",
+      "turn": 3,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 161280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704860647.3923,
+        "end": 1792704867367.6165
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 4,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 138240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704877341.9487,
+        "end": 1792704883102.2183
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 4,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 101760,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704883102.141,
+        "end": 1792704887342.5925
+      }
+    },
+    {
+      "case_n": 5,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 6,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 96000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704918378.9565,
+        "end": 1792704922379.8076
+      }
+    },
+    {
+      "case_n": 5,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 6,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704922379.9707,
+        "end": 1792704924779.6777
+      }
+    },
+    {
+      "case_n": 5,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 6,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 165120,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704924779.8916,
+        "end": 1792704931660.043
+      }
+    },
+    {
+      "case_n": 5,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 6,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 3,
+      "samples": 84480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704931659.8738,
+        "end": 1792704935179.7175
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "N01",
+      "scope": "scored",
+      "turn": 7,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 65280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704945082.2598,
+        "end": 1792704947803.1675
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "N01",
+      "scope": "scored",
+      "turn": 7,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 132480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704947803.249,
+        "end": 1792704953322.4333
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "N01",
+      "scope": "scored",
+      "turn": 7,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 71040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704953322.553,
+        "end": 1792704956283.4136
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "N02",
+      "scope": "scored",
+      "turn": 8,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 65280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704964498.2786,
+        "end": 1792704967218.9036
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "N02",
+      "scope": "scored",
+      "turn": 8,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 38400,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704967219.0264,
+        "end": 1792704968819.3367
+      }
+    },
+    {
+      "case_n": 7,
+      "id": "N02",
+      "scope": "scored",
+      "turn": 8,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 74880,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704968819.5618,
+        "end": 1792704971938.9
+      }
+    },
+    {
+      "case_n": 8,
+      "id": "N03",
+      "scope": "scored",
+      "turn": 9,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 74880,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704985602.6077,
+        "end": 1792704988723.465
+      }
+    },
+    {
+      "case_n": 8,
+      "id": "N03",
+      "scope": "scored",
+      "turn": 9,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 46080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704988723.3813,
+        "end": 1792704990643.2395
+      }
+    },
+    {
+      "case_n": 8,
+      "id": "N03",
+      "scope": "scored",
+      "turn": 9,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 97920,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704990643.052,
+        "end": 1792704994722.945
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "N04",
+      "scope": "scored",
+      "turn": 10,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 38400,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705005515.9705,
+        "end": 1792705007116.2893
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "N04",
+      "scope": "scored",
+      "turn": 10,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 195840,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705007116.3684,
+        "end": 1792705015276.71
+      }
+    },
+    {
+      "case_n": 9,
+      "id": "N04",
+      "scope": "scored",
+      "turn": 10,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 53760,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705015277.086,
+        "end": 1792705017517.289
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 65280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705027243.2192,
+        "end": 1792705029963.4126
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 34560,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705029963.5676,
+        "end": 1792705031403.9397
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 36480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705031404.044,
+        "end": 1792705032924.166
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 3,
+      "samples": 30720,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705032924.0598,
+        "end": 1792705034203.3647
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 4,
+      "samples": 36480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705034203.4387,
+        "end": 1792705035723.745
+      }
+    },
+    {
+      "case_n": 10,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 11,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 5,
+      "samples": 115200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705035723.8274,
+        "end": 1792705040524.433
+      }
+    },
+    {
+      "case_n": 11,
+      "id": "D01",
+      "scope": "scored",
+      "turn": 12,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 51840,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705049039.1458,
+        "end": 1792705051199.5664
+      }
+    },
+    {
+      "case_n": 11,
+      "id": "D01",
+      "scope": "scored",
+      "turn": 12,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 96000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705051199.7478,
+        "end": 1792705055199.973
+      }
+    },
+    {
+      "case_n": 12,
+      "id": "D02",
+      "scope": "scored",
+      "turn": 13,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 84480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705071669.0852,
+        "end": 1792705075190.1453
+      }
+    },
+    {
+      "case_n": 13,
+      "id": "D03",
+      "scope": "scored",
+      "turn": 14,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 97920,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705089116.382,
+        "end": 1792705093196.5366
+      }
+    },
+    {
+      "case_n": 13,
+      "id": "D03",
+      "scope": "scored",
+      "turn": 14,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 142080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705093196.713,
+        "end": 1792705099116.9116
+      }
+    },
+    {
+      "case_n": 13,
+      "id": "D03",
+      "scope": "scored",
+      "turn": 14,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 122880,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705099116.6663,
+        "end": 1792705104237.1687
+      }
+    },
+    {
+      "case_n": 14,
+      "id": "D04",
+      "scope": "scored",
+      "turn": 15,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 26880,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705113843.0261,
+        "end": 1792705114961.9834
+      }
+    },
+    {
+      "case_n": 14,
+      "id": "D04",
+      "scope": "scored",
+      "turn": 15,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 51840,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705114962.0544,
+        "end": 1792705117121.992
+      }
+    },
+    {
+      "case_n": 14,
+      "id": "D04",
+      "scope": "scored",
+      "turn": 15,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 65280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705117122.2283,
+        "end": 1792705119841.8608
+      }
+    },
+    {
+      "case_n": 15,
+      "id": "D05",
+      "scope": "scored",
+      "turn": 16,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 69120,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705133504.8765,
+        "end": 1792705136385.2532
+      }
+    },
+    {
+      "case_n": 15,
+      "id": "D05",
+      "scope": "scored",
+      "turn": 16,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705136385.3728,
+        "end": 1792705138785.7341
+      }
+    },
+    {
+      "case_n": 16,
+      "id": "G01",
+      "scope": "scored",
+      "turn": 17,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705153361.421,
+        "end": 1792705155761.9985
+      }
+    },
+    {
+      "case_n": 16,
+      "id": "G01",
+      "scope": "scored",
+      "turn": 17,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 76800,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705155762.086,
+        "end": 1792705158961.9805
+      }
+    },
+    {
+      "case_n": 17,
+      "id": "G02",
+      "scope": "scored",
+      "turn": 18,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 63360,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705173427.746,
+        "end": 1792705176068.299
+      }
+    },
+    {
+      "case_n": 17,
+      "id": "G02",
+      "scope": "scored",
+      "turn": 18,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 53760,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705176068.4802,
+        "end": 1792705178308.1367
+      }
+    },
+    {
+      "case_n": 18,
+      "id": "G03",
+      "scope": "scored",
+      "turn": 19,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 65280,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705193941.188,
+        "end": 1792705196661.7144
+      }
+    },
+    {
+      "case_n": 18,
+      "id": "G03",
+      "scope": "scored",
+      "turn": 19,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 48000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705196662.0217,
+        "end": 1792705198661.5088
+      }
+    },
+    {
+      "case_n": 19,
+      "id": "G04",
+      "scope": "scored",
+      "turn": 20,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 67200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705213380.0933,
+        "end": 1792705216180.674
+      }
+    },
+    {
+      "case_n": 19,
+      "id": "G04",
+      "scope": "scored",
+      "turn": 20,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 34560,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705216180.4636,
+        "end": 1792705217620.0068
+      }
+    },
+    {
+      "case_n": 20,
+      "id": "G05",
+      "scope": "scored",
+      "turn": 22,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 142080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705250741.4736,
+        "end": 1792705256661.8975
+      }
+    },
+    {
+      "case_n": 20,
+      "id": "G05",
+      "scope": "scored",
+      "turn": 22,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 94080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705256661.7524,
+        "end": 1792705260582.0156
+      }
+    },
+    {
+      "case_n": 21,
+      "id": "C01",
+      "scope": "scored",
+      "turn": 23,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 69120,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705270542.441,
+        "end": 1792705273423.0452
+      }
+    },
+    {
+      "case_n": 21,
+      "id": "C01",
+      "scope": "scored",
+      "turn": 23,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 236160,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705273422.9688,
+        "end": 1792705283262.751
+      }
+    },
+    {
+      "case_n": 22,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 24,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 132480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705292826.4915,
+        "end": 1792705298347.199
+      }
+    },
+    {
+      "case_n": 22,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 24,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 101760,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705298347.3208,
+        "end": 1792705302586.8
+      }
+    },
+    {
+      "case_n": 22,
+      "id": "C02",
+      "scope": "scored",
+      "turn": 24,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 136320,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705302587.069,
+        "end": 1792705308267.6326
+      }
+    },
+    {
+      "case_n": 23,
+      "id": "C03",
+      "scope": "scored",
+      "turn": 25,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 80640,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705316919.4487,
+        "end": 1792705320279.9905
+      }
+    },
+    {
+      "case_n": 23,
+      "id": "C03",
+      "scope": "scored",
+      "turn": 25,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 157440,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705320280.0466,
+        "end": 1792705326840.724
+      }
+    },
+    {
+      "case_n": 24,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 26,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 151680,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705337262.191,
+        "end": 1792705343583.3865
+      }
+    },
+    {
+      "case_n": 24,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 26,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 55680,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705343583.5947,
+        "end": 1792705345903.076
+      }
+    },
+    {
+      "case_n": 24,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 26,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 55680,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705345903.2268,
+        "end": 1792705348222.7292
+      }
+    },
+    {
+      "case_n": 24,
+      "id": "C04",
+      "scope": "scored",
+      "turn": 26,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 3,
+      "samples": 140160,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705348223.0186,
+        "end": 1792705354062.6953
+      }
+    },
+    {
+      "case_n": 25,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 28,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 96000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705383928.0842,
+        "end": 1792705387929.8123
+      }
+    },
+    {
+      "case_n": 25,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 28,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 103680,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705387929.9204,
+        "end": 1792705392248.6487
+      }
+    },
+    {
+      "case_n": 25,
+      "id": "C05",
+      "scope": "scored",
+      "turn": 28,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 153600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705392248.5657,
+        "end": 1792705398648.8694
+      }
+    },
+    {
+      "case_n": 26,
+      "id": "N01",
+      "scope": "scored",
+      "turn": 29,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705408321.9128,
+        "end": 1792705410722.7048
+      }
+    },
+    {
+      "case_n": 26,
+      "id": "N01",
+      "scope": "scored",
+      "turn": 29,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 163200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705410722.7842,
+        "end": 1792705417522.1484
+      }
+    },
+    {
+      "case_n": 27,
+      "id": "N02",
+      "scope": "scored",
+      "turn": 30,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 57600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705426742.802,
+        "end": 1792705429143.4275
+      }
+    },
+    {
+      "case_n": 27,
+      "id": "N02",
+      "scope": "scored",
+      "turn": 30,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 119040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705429143.5676,
+        "end": 1792705434103.1875
+      }
+    },
+    {
+      "case_n": 28,
+      "id": "N03",
+      "scope": "scored",
+      "turn": 31,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 72960,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705447942.0525,
+        "end": 1792705450982.8425
+      }
+    },
+    {
+      "case_n": 28,
+      "id": "N03",
+      "scope": "scored",
+      "turn": 31,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 124800,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705450983.0044,
+        "end": 1792705456182.2124
+      }
+    },
+    {
+      "case_n": 29,
+      "id": "N04",
+      "scope": "scored",
+      "turn": 32,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 38400,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705467137.9841,
+        "end": 1792705468738.9683
+      }
+    },
+    {
+      "case_n": 29,
+      "id": "N04",
+      "scope": "scored",
+      "turn": 32,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 167040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705468739.141,
+        "end": 1792705475699.2634
+      }
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 48000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705488381.8162,
+        "end": 1792705490382.9329
+      }
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 28800,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705490383.0942,
+        "end": 1792705491582.5754
+      }
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 32640,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705491582.505,
+        "end": 1792705492942.4749
+      }
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 3,
+      "samples": 42240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705492942.6528,
+        "end": 1792705494702.6926
+      }
+    },
+    {
+      "case_n": 30,
+      "id": "N05",
+      "scope": "scored",
+      "turn": 33,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 4,
+      "samples": 36480,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705494702.8926,
+        "end": 1792705496222.3037
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 5,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 153600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704897028.4905,
+        "end": 1792704903429.997
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 5,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 96000,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704903429.9001,
+        "end": 1792704907428.8958
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 5,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 72960,
+      "rate": 24000,
+      "acks": {
+        "start": 1792704907429.1208,
+        "end": 1792704910469.6365
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 21,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 61440,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705231943.1523,
+        "end": 1792705234503.8022
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 21,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 115200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705234503.9077,
+        "end": 1792705239303.8198
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 21,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 42240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705239304.0864,
+        "end": 1792705241063.5312
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 27,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 0,
+      "samples": 138240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705362005.0862,
+        "end": 1792705367766.0112
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 27,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 1,
+      "samples": 119040,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705367766.1062,
+        "end": 1792705372725.7168
+      }
+    },
+    {
+      "case_n": null,
+      "id": "previous-image",
+      "scope": "prelude",
+      "turn": 27,
+      "session_id": "s_538be9b6b4c5534f",
+      "seg": 2,
+      "samples": 94080,
+      "rate": 24000,
+      "acks": {
+        "start": 1792705372725.5935,
+        "end": 1792705376645.851
+      }
+    }
+  ]
+}
