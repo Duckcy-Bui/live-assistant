@@ -10,7 +10,7 @@ from collections.abc import AsyncIterator
 import httpx
 
 from ..config import TtsConfig
-from .base import SAMPLE_RATE, VND_PER_USD, KeyProvider, TtsError, read_shop_key
+from .base import SAMPLE_RATE, KeyProvider, TtsError, read_shop_key, usd_to_vnd
 
 # USD / 1M đơn vị, theo https://api.shopaikey.com/pricing (đã gồm hệ số nhóm, 22/10/2026).
 PRICE_PER_CHAR = {'tts-1': 18.0, 'tts-1-1106': 18.0, 'tts-1-hd': 36.0, 'tts-1-hd-1106': 36.0}
@@ -91,4 +91,4 @@ class OpenAiTts:
         else:
             usd = (len(text) / 3 * GPT4O_MINI_TTS_IN
                    + audio_ms / 60000 * AUDIO_TOKENS_PER_MIN * GPT4O_MINI_TTS_OUT) / 1e6
-        return usd * VND_PER_USD
+        return usd_to_vnd(usd)

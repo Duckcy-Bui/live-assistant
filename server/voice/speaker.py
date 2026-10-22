@@ -21,7 +21,7 @@ from typing import Literal, Protocol
 from .config import TtsConfig
 from .textnorm import SentenceSplitter, for_tts
 from .tts import FallbackTts, TtsEngine, TtsError
-from .tts.base import VND_PER_USD
+from .tts.base import credit_to_vnd
 
 log = logging.getLogger('server.voice.tts')
 
@@ -151,7 +151,7 @@ class SpeechStream:
 
     async def emit(self, ev: dict) -> None:
         if ev.get('type') == 'voice.cost' and ev.get('vnd') is not None:
-            ev = {**ev, 'credit_usd': round(ev['vnd'] / VND_PER_USD, 6)}   # L-35: bảng tiền credit và đồng
+            ev = {**ev, 'credit_usd': round(ev['vnd'] / credit_to_vnd(), 6)}   # L-35: bảng tiền credit và đồng
         await self._emit_raw(ev)
 
     # ---------- phía brain ----------

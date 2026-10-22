@@ -26,7 +26,7 @@ from pathlib import Path
 import httpx
 
 from server.voice.config import MAIN_ROOT, TtsConfig
-from server.voice.tts.base import VND_PER_USD, read_shop_key
+from server.voice.tts.base import credit_to_vnd, read_shop_key
 
 USAGE_PATH = '/v1/dashboard/billing/usage'
 LEDGER = MAIN_ROOT / 'server/brain/runtime-data/ledger.sqlite3'
@@ -34,7 +34,7 @@ TOLERANCE = 0.10   # G2: đồng hồ chi phí lệch ≤10% so với shop
 
 
 def cents_to_vnd(cents: float) -> float:
-    return cents / 100 * VND_PER_USD
+    return cents / 100 * credit_to_vnd()
 
 
 def fetch_usage_cents(client: httpx.Client | None = None, key_provider=None, base_url: str | None = None) -> float:
@@ -77,7 +77,7 @@ def ledger_snapshot(path: Path = LEDGER, day: str | None = None) -> dict | None:
 def snapshot(client: httpx.Client | None = None, key_provider=None, ledger_path: Path | None = LEDGER) -> dict:
     cents = fetch_usage_cents(client, key_provider)
     return {'at': dt.datetime.now().astimezone().isoformat(timespec='seconds'),   # giống `date -Is`
-            'total_usage_cents': cents, 'vnd': round(cents_to_vnd(cents), 4), 'vnd_per_usd': VND_PER_USD,
+            'total_usage_cents': cents, 'vnd': round(cents_to_vnd(cents), 4), 'vnd_per_usd': credit_to_vnd(),
             'endpoint': USAGE_PATH, 'ledger': ledger_snapshot(ledger_path) if ledger_path else None}
 
 

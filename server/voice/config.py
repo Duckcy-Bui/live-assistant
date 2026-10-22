@@ -127,6 +127,10 @@ class VoiceConfig:
         prefetch_segments) và [[tts.chain]]: danh sách engine theo thứ tự dự phòng, phần tử đầu là engine chính.
         Mỗi phần tử: engine, model, voice, instructions, local_dir (Piper).
         """
+        rate = (data.get('cost') or {}).get('credit_to_vnd')
+        if rate:
+            from .tts.base import set_credit_to_vnd
+            set_credit_to_vnd(rate)   # một nguồn tỷ giá với brain ([cost].credit_to_vnd)
         voice = dict(data.get('voice', {}))
         tts = data.get('tts')
         if tts is not None:
