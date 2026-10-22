@@ -6,7 +6,7 @@ import sys
 from unittest.mock import patch
 
 import pytest
-from bench.soak_server import describe, loopback_only, create_soak_app, ShopGuard, VoiceMetrics, vieneu_config
+from bench.soak_server import describe, loopback_only, create_soak_app, ShopGuard, VoiceMetrics, vieneu_config, worker_socket_path, probe_worker
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,7 +99,7 @@ def test_voice_metrics_count_engine_with_audio_separately_from_guard_attempt():
     m.record({'type': 'voice.notice', 'code': 'provider_fallback', 'engine': 'piper'})
     m.record({'type': 'voice.error', 'stage': 'tts', 'text': 'không lưu'})
     m.record({'type': 'voice.cost', 'engine': 'openai', 'vnd': 1})
-    assert m.tts == {'engines': {'vieneu_local': 1}, 'errors': 1, 'fallbacks': 1, 'nonzero_cost': 1}
+    assert m.tts == {'engines': {'vieneu_local': 1}, 'errors': 1, 'fallbacks': 1, 'nonzero_cost': 1, 'text_sent_notices': 0}
     assert 'không lưu' not in str(m.tts)
 
 
@@ -155,9 +155,10 @@ def test_worker_config_socket_and_wrapper_stay_in_run_directory(tmp_path):
         '[[tts.chain]]\nengine="vieneu_local"\nworker_python="' + str(python) +
         '"\n[[tts.chain]]\nengine="openai"\n[[tts.chain]]\nengine="piper"\n')
     with patch('bench.soak_server.ROOT', root), \
-         patch.dict(sys.modules, {'server.voice.tts.vieneu_local': ModuleType('server.voice.tts.vieneu_local')}):
+         patch.dict(sys.modules, {'server.voice.tts.vieneu_local': ModuleType('server.voice.tts.vieneu_local')}), \
+         patch('bench.soak_server.worker_socket_path', return_value=str(run / 'v.sock')):
         conf = vieneu_config(run)
-        assert conf['tts']['chain'][0]['worker_socket'] == str(run / 'vieneu.sock')
+        assert conf['tts']['chain'][0]['worker_socket'] == str(run / 'v.sock')
         wrapper = Path(conf['tts']['chain'][0]['worker_python'])
         assert wrapper.parent == run and wrapper.stat().st_mode & 0o777 == 0o700
         assert 'soak_worker.py' in wrapper.read_text()
@@ -173,3 +174,73 @@ def test_worker_wrapper_rejects_other_entrypoint_before_running_it():
                             capture_output=True, text=True, timeout=5)
     assert result.returncode != 0
     assert 'chỉ được mở worker VieNeu' in result.stderr
+
+
+@pytest.mark.parametrize('prefix', ['/' + 'x' * 100, '/' + 'é' * 50])
+def test_socket_length_counts_utf8_bytes(prefix):
+    with pytest.raises(ValueError):
+        worker_socket_path(prefix)
+    assert len(worker_socket_path('/' + 'x' * 99).encode()) == 107
+
+
+def test_worker_probe_reads_only_health_frame_without_synth_or_network():
+    import asyncio
+    from unittest.mock import AsyncMock
+    import struct
+    async def run():
+        info = {'pid': 123, 'uptime_s': 20, 'synth': 3, 'cancelled': 1, 'voices': ['Ngọc Huyền'], 'secret_extra': 'discard'}
+        payload = json.dumps(info).encode()
+        reader = AsyncMock()
+        reader.readexactly.side_effect = [b'M' + struct.pack('<I', len(payload)), payload]
+        writer = AsyncMock()
+        writer.write = __import__('unittest.mock', fromlist=['Mock']).Mock()
+        writer.close = __import__('unittest.mock', fromlist=['Mock']).Mock()
+        with patch('asyncio.open_unix_connection', new=AsyncMock(return_value=(reader, writer))):
+            result = await probe_worker('/project/v.sock')
+        writer.write.assert_called_once_with(b'{"op":"health"}\n')
+        writer.close.assert_called_once()
+        assert result['pid'] == 123 and result['synth'] == 3
+        assert 'secret_extra' not in result
+    asyncio.run(run())
+
+
+def test_guard_emits_text_sent_notice_through_real_speech_stream_offline():
+    import asyncio
+    from server.voice.speaker import SpeechStream
+    from server.voice.config import TtsConfig
+    from server.voice.tts import FallbackTts
+    async def run():
+        class Local:
+            name, sample_rate, cancel_billing = 'vieneu_local', 24000, 'free'
+            async def synth(self, text, meta=None):
+                await asyncio.sleep(0.02)
+                if meta is not None:
+                    meta.update(engine=self.name, cost_final=True)
+                yield b'\x00\x00' * 2400
+            def cost_vnd(self, *_args, **_kwargs):
+                return 0.0
+        monitor, events = VoiceMetrics(), []
+        st = None
+        async def emit(event):
+            monitor.record(event)
+            events.append(event)
+        async def ctl(msg):
+            if msg['type'] == 'tts_end':
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': msg['seg'], 'state': 'start'})
+                await asyncio.sleep(0.1)
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': msg['seg'], 'state': 'end', 'played_ms': 100})
+        async def audio(_msg):
+            pass
+        guard = ShopGuard(monitor.guard)
+        cfg = TtsConfig(hedge_first_s=(0.001,), prefetch_segments=1)
+        st = SpeechStream(1, FallbackTts(Local(), guard), cfg, send_audio=audio, send_control=ctl, emit=emit)
+        st.feed('Đây là câu mẫu.')
+        st.end()
+        result = await asyncio.wait_for(st.done(), 2)
+        assert result.sentences_played == 1
+        assert monitor.guard['calls'] == 1
+        assert monitor.tts['text_sent_notices'] == 1
+        assert monitor.tts['nonzero_cost'] == 0
+        assert monitor.tts['engines'] == {'vieneu_local': 1}
+        assert any(e.get('text_sent') is True for e in events if e['type'] == 'voice.cost' and e['engine'] == 'openai')
+    asyncio.run(run())

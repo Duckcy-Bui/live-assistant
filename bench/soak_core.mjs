@@ -1,5 +1,6 @@
 // Hàm thuần T5.20: kế hoạch, WAV fixture, đối chiếu bảng tiền. Không spawn/network/GPU.
 import { createHash } from 'node:crypto';
+import { join } from 'node:path';
 
 export function makePlan(durationS = 3600, ttsMode = 'fake') {
   if (!['fake', 'vieneu'].includes(ttsMode)) throw new Error('Chỉ hỗ trợ fake hoặc vieneu, không TTS shop');
@@ -68,4 +69,11 @@ export function memoryTrend(samples, key, warmupS = 600) {
   return { status: 'MEASURED', count: points.length, first: points[0][key], last: points.at(-1)[key],
     min: Math.min(...points.map((p) => p[key])), max: Math.max(...points.map((p) => p[key])),
     delta: points.at(-1)[key] - points[0][key] };
+}
+
+
+export function workerSocketPath(runDir) {
+  const path = join(runDir, 'v.sock');
+  if (Buffer.byteLength(path, 'utf8') >= 108) throw new Error('Socket VieNeu cần dưới108byte; chọn run-dir ngắn trong dự án');
+  return path;
 }
