@@ -126,7 +126,7 @@ def test_http401_engine_does_not_hedge_or_echo_response(tmp_path):
     asyncio.run(scenario())
 
 
-def test_cancelled_llm_and_tts_both_keep_turn_reservations(tmp_path):
+def test_cancelled_llm_estimate_and_unknown_tts_share_turn_cap(tmp_path):
     async def scenario():
         started = asyncio.Event()
         class Hanging(BytesStream):
@@ -153,9 +153,76 @@ def test_cancelled_llm_and_tts_both_keep_turn_reservations(tmp_path):
                 await task
             gate.mark_unknown("tts-in-flight")
         assert body.closed
-        assert book.snapshot()["unknown_vnd"] == 14
-        assert not await gate.reserve("new-revision", 27)
+        snap = book.snapshot()
+        assert snap["unknown_vnd"] == 6  # T4.25 chỉ LLM hủy có thể estimated; TTS vẫn unknown.
+        assert snap["total_vnd"] == pytest.approx(6.85475)
+        end = next(x for x in trace if x["type"] == "attempt_end")
+        assert end["usage_basis"]["input_source"] == "request_bound"
+        assert end["usage"]["input_tokens"] == 263
+        assert snap["requests"][end["attempt_id"]] == {"vnd": .85475, "status": "estimated"}
+        assert await gate.reserve("new-revision", 27)
+        assert not await gate.reserve("too-much", 7)
         assert len([x for x in trace if x["type"] == "attempt_start"]) == 1
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('events,expected,input_source,output_source', [
+    ([], .85475, 'request_bound', 'stream_utf8_div3'),
+    ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100}}}],
+     .325, 'usage', 'message_start'),
+    ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100, 'output_tokens': 1}}},
+      {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'áááááá'}}],
+     .39, 'usage', 'stream_utf8_div3'),
+    ([{'type': 'message_start', 'message': {'usage': {'input_tokens': 100, 'output_tokens': 1,
+        'cache_read_input_tokens': 20, 'cache_creation_input_tokens': 30}}},
+      {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'áááááá'}},
+      {'type': 'message_delta', 'usage': {'output_tokens': 7}},
+      {'type': 'content_block_delta', 'delta': {'type': 'text_delta', 'text': 'abc'}}],
+     .583375, 'usage', 'usage_plus_stream_utf8_div3'),
+])
+def test_cancel_cost_persists_and_releases_only_llm_surplus_not_unknown_tts(
+        tmp_path, events, expected, input_source, output_source):
+    async def scenario():
+        waiting = asyncio.Event()
+        class Paused(BytesStream):
+            async def __aiter__(self):
+                for event in events:
+                    yield sse(event)
+                waiting.set()
+                await asyncio.Future()
+        body, trace = Paused([]), []
+        async def handler(request):
+            return httpx.Response(200, headers={'content-type': 'text/event-stream'}, stream=body)
+        book = ledger(tmp_path)
+        gate = TurnBudgetGate(book, 'same-turn', cap_vnd=40)
+        assert await gate.reserve('tts', 6)
+        gate.mark_unknown('tts')
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            engine = BrainEngine(AsyncProvider(client=client, key_reader=lambda: 'fixture-key'),
+                                 book, RATES, Policy(hedge_enabled=False), trace=trace.append)
+            async def text(delta): pass
+            task = asyncio.create_task(engine.generate('fixture', on_text=text, budget=gate))
+            await asyncio.wait_for(waiting.wait(), 1)
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+        assert body.closed
+        end = next(e for e in trace if e['type'] == 'attempt_end')
+        assert end['usage_basis'] == {'input_source': input_source, 'output_source': output_source}
+        assert float(end['cost']['vnd']) == pytest.approx(expected)
+        assert 'áá' not in json.dumps(trace, ensure_ascii=False)
+        reopened = ledger(tmp_path)
+        snap = reopened.snapshot()
+        assert snap['unknown_vnd'] == 6
+        assert snap['total_vnd'] == pytest.approx(6 + expected)
+        assert snap['requests']['tts'] == {'vnd': 6, 'status': 'unknown'}
+        assert snap['requests'][end['attempt_id']]['status'] == 'estimated'
+        # Mở kết nối khác không trả lại TTS hoặc phục hồi reserve LLM cũ=8đ.
+        next_revision = TurnBudgetGate(reopened, 'same-turn', cap_vnd=40)
+        assert await next_revision.reserve('next-llm', 27)
+        assert await next_revision.reserve('next-tts', 6)
+        assert not await next_revision.reserve('over-cap', 1)
+        assert len(snap['requests']) == 2 and engine.busy is False
     asyncio.run(scenario())
 
 
