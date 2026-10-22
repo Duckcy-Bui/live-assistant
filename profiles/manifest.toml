@@ -11,7 +11,8 @@ initial_prompt = "Python, JavaScript, TypeScript, terminal, traceback, Git, comm
 [profiles.nestwidget]
 name = "Nghiên cứu NestWidget"
 system_prompt = "nghien-cuu-nestwidget.md"
-initial_prompt = "NestWidget, AI Generation, Shopify, Instagram, shoppable, UGC, widget, Brief, Shot, Canvas, Clip versions, Merge, Enhance, Brand Context, Assistant, Video workflow, Outfy."
+# Tạm theo số đo TTS của la-voice; chốt lại sau giọng thật ở buổi GĐ2.
+initial_prompt = "NestWidget, Brand Context, Outfy, Shot."
 
 [profiles.viet-tai-lieu]
 name = "Viết tài liệu"

@@ -27,12 +27,12 @@ Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung c�
 | Chọn nguồn hình | Chia sẻ cửa sổ | Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox. |
 | Đổi nguồn hình | Chọn lại cửa sổ | Chọn nội dung khác để chia sẻ. |
 | Mở phiên | Bắt đầu | Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép. |
-| Kết thúc phiên | Dừng | Dừng nghe, nhìn và lời đang phát. Tiền đã phát sinh vẫn được tính. |
+| Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút hoặc phím tắt. |
 | Ngắt micro | Tạm dừng nghe | Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại. |
 | Bật lại micro | Tiếp tục nghe | Trợ lý có thể nghe bạn trở lại. |
 | Ngắt nhìn | Tạm dừng nhìn | Ngừng lấy và gửi hình mới. |
 | Bật lại nhìn | Tiếp tục nhìn | Dùng hình mới từ cửa sổ đang chia sẻ. |
-| Hủy lời đang phát | Dừng câu trả lời | Dừng lời cũ; bạn có thể hỏi câu mới. |
+| Hủy lời đang phát | Hủy câu trả lời | Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng. |
 | Khu vực lời nói | Bạn nói | Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng. |
 | Khu vực trả lời | Trợ lý trả lời |  |
 | Cài đặt | Cài đặt | Giọng đọc, hồ sơ việc và giới hạn chi phí. |
@@ -55,13 +55,16 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Chưa có hình mới | Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại. |
 | Không thấy con trỏ | Chưa thấy con trỏ trong hình được chia sẻ. Bạn có thể nói tên mục cần xem. |
 | Đã đổi hồ sơ | Đã chuyển sang hồ sơ {tên hồ sơ}. |
-| Đã dừng phiên | Đã dừng |
+| Đã hủy lượt trả lời | Đã hủy câu trả lời |
+| Đã dừng phiên | Đã dừng phiên. Bật lại bằng nút hoặc phím tắt. |
 | Đang nối lại | Mất kết nối. Đang thử kết nối lại… |
 | Nối lại thành công | Đã kết nối lại. |
 
 Không dùng “Đang nhìn” nếu chỉ còn ảnh cũ hoặc nguồn đã dừng. Không dùng “Đã kết nối lại” để ngụ ý micro hoặc chia sẻ màn hình đã tự bật lại. Khi micro dừng, nút và phím tắt là cách tiếp tục; không bảo người dùng nói “tiếp tục nghe” qua micro đang tắt.
 
 Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đã hoạt động và được kiểm thử. Ở giai đoạn 2, dùng “Đang trả lời…” nếu chức năng này chưa sẵn sàng. Tương tự, chỉ hiện lựa chọn đổi hồ sơ, ghi nhớ và dịch vụ dự phòng khi chức năng tương ứng đã có.
+
+Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
 ## 4. Chi phí
 
@@ -106,7 +109,13 @@ Không đưa key, địa chỉ xác thực, nội dung màn hình hay lỗi máy
 - “Chuyển sang chế độ nghiên cứu NestWidget.”
 - “Chuyển sang chế độ viết tài liệu.” / “Chuyển sang chế độ chung.”
 - “Nghĩ kỹ đi.”
+- “Nói lại.”
+- “Dừng.” / “Thôi.” khi trợ lý đang nói: chỉ hủy câu trả lời.
+- “Dừng phiên.” / “Kết thúc phiên.” Bật lại bằng nút hoặc phím tắt.
 - “Lần trước mình dừng ở đâu?”
+- “Tóm tắt buổi.”
+
+Biến thể tự nhiên, hành vi và các câu dễ nhận nhầm nằm ở `docs/spec/voice-commands.md`.
 
 ## 7. Cách kiểm tra nội dung
 

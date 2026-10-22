@@ -25,7 +25,7 @@ Nếu một mục chưa sẵn sàng, báo la-lead phần còn thiếu trước k
 | Phút 0–2 | Nghe giới thiệu ngắn; cho phép micro; bấm “Chia sẻ cửa sổ”, tự chọn cửa sổ mẫu trong hộp thoại GNOME | la-frontend kiểm tra có hình và con trỏ thật; la-qa ghi kết quả cho phép/chặn/chọn nguồn; không chụp màn hình riêng tư |
 | Phút 2–5 | Đọc 30 câu mẫu bằng giọng thường ngày, khoảng một câu mỗi 6 giây; không cần đọc như phát thanh viên | la-voice nhận dạng trong máy, không trả lời bằng TTS; la-qa giữ văn bản chuẩn và bản nhận dạng theo mã câu, không lưu âm thanh mặc định |
 | Phút 5–15 | Hỏi đáp liên tục 10 phút với các thẻ ở mục 4; khoảng 30 lượt, tránh nói chen khi lời cũ chưa xong | la-qa đo từng lượt ≤6 giây và lỗi; la-frontend theo dõi hình mới/con trỏ; ghi tổng tiền cả model và giọng đọc |
-| Phút 15–18 | Thử tạm dừng nhìn, tạm dừng nghe rồi bật lại bằng nút; bấm Dừng; xem kết quả cùng la-lead | Ghi thời điểm dừng và trạng thái; la-qa trình số đã có, phần chưa đối chiếu giữ là chưa đo; chủ dự án quyết định qua la-lead |
+| Phút 15–18 | Thử tạm dừng nhìn/nghe rồi bật lại bằng nút; thử Hủy câu trả lời/Esc, rồi Dừng phiên; xem kết quả cùng la-lead | Ghi thời điểm dừng và trạng thái; la-qa trình số đã có, phần chưa đối chiếu giữ là chưa đo; chủ dự án quyết định qua la-lead |
 | Phút 18–20, nếu cần | Nêu một điểm khó dùng hoặc thử lại lỗi thao tác rõ ràng | Giữ nguyên kết quả cũ, ghi lý do và lượt thử lại; không thay thế lượt chậm bằng lượt nhanh |
 
 Nếu đọc 30 câu cần lâu hơn, có thể dùng phần dự phòng cuối buổi. Nếu vượt 20 phút, dừng việc mở rộng kịch bản và báo la-lead số mẫu còn thiếu; không tự coi đủ mẫu. Một câu bị đọc vấp phải ghi lý do đọc lại; không loại câu chỉ vì Whisper nhận sai.
@@ -67,7 +67,7 @@ Giữ phiên chạy liền 10 phút. Nếu lỗi kết nối, treo, mất câu h
 
 1. Bấm “Tạm dừng nhìn”, đổi hình mẫu, hỏi nội dung hiện tại. Trợ lý phải nói không thấy hình mới; bộ đo xác nhận không có lần lấy/gửi ảnh mới sau khi tạm dừng có hiệu lực.
 2. Bấm “Tạm dừng nghe”, nói một câu mẫu. Câu này không được thành yêu cầu. Bật lại bằng nút hoặc phím tắt; không yêu cầu dùng giọng nói qua micro đang tắt.
-3. Bấm “Dừng” khi trợ lý đang phát lời. Kiểm tra dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới; vẫn cộng tiền đã phát sinh. Không biến thao tác này thành phép đo nói chen của GĐ3.
+3. Khi trợ lý đang phát, bấm “Hủy câu trả lời” hoặc Esc: lời cũ dừng, phiên và nghe/nhìn vẫn giữ. Hỏi một câu mới để xác nhận phiên còn dùng được. Sau đó bấm “Dừng phiên”: dừng nghe/nhìn/phát và chặn cuộc gọi mới; vẫn tính tiền đã phát sinh, bật lại bằng nút/phím tắt. Đây là hai mức theo L-10, không phải phép đo nhận lệnh nói chen của GĐ3.
 4. la-qa xác nhận không có ảnh màn hình lưu mặc định. Nếu phát hiện dữ liệu riêng tư bị gửi/lưu sai, dừng phần liên quan và báo la-lead theo S1–S5.
 
 ## 6. Kết quả la-lead trình sau buổi
