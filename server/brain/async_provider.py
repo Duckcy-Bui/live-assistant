@@ -1,29 +1,33 @@
 """Provider Anthropic async cho L-11; đóng HTTP thật khi task bị huỷ."""
 import asyncio
 import json
-from pathlib import Path
 import time
 
 import httpx
 
 from .providers import ProviderError, StreamEvent, Usage, request_body
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
 
 
-def read_shop_key():
-    key = Path(SHOP_KEY_PATH).expanduser().read_text().strip()
+def read_shop_key(key_path=SHOP_KEY_PATH):
+    try:
+        path = brain_key_path(key_path)
+    except ValueError:
+        raise ProviderError('invalid_key_path') from None
+    key = path.read_text().strip()
     if not key or "\r" in key or "\n" in key:
         raise ProviderError("invalid_key")
     return key
 
 
 class AsyncProvider:
-    def __init__(self, *, client=None, key_reader=read_shop_key, timeout_factory=asyncio.timeout,
-                 monotonic=time.monotonic):
+    def __init__(self, *, client=None, key_reader=None, timeout_factory=asyncio.timeout,
+                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH):
+        self.key_path = brain_key_path(key_path)
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
-        self.key_reader = key_reader
+        self.key_reader = key_reader if key_reader is not None else lambda: read_shop_key(self.key_path)
         self.timeout_factory = timeout_factory
         self.monotonic = monotonic
 

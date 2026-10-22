@@ -9,7 +9,7 @@ from .engine import Policy
 from .session import SessionPolicy
 from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
 
 
 class ConfigError(ValueError):
@@ -79,18 +79,22 @@ def parse_config(data, path):
     if type(app.get('port')) is not int or not 1 <= app['port'] <= 65535:
         raise ConfigError('app.port không hợp lệ')
     key_path = Path(SHOP_KEY_PATH).expanduser()
-    for name, section in (('brain', brain), ('tts', tts)):
-        if Path(section.get('key_path', '')).expanduser() != key_path:
-            raise ConfigError(f'{name}.key_path phải trỏ đúng key được chỉ định')
-    def safe_tree(value):
+    try:
+        brain_key_path(brain.get('key_path'))
+    except ValueError:
+        raise ConfigError('brain.key_path phải đúng một trong hai đường dẫn được chỉ định') from None
+    if not isinstance(tts.get('key_path'), str) or Path(tts['key_path']).expanduser() != key_path:
+        raise ConfigError('tts.key_path phải trỏ đúng key hiện tại được chỉ định')
+    def safe_tree(value, location=()):
         if isinstance(value, dict):
             if set(value) & {'api_key', 'key', 'token', 'authorization'}:
                 raise ConfigError('Chỉ ghi key_path, không ghi key trong config')
-            if 'key_path' in value and Path(value['key_path']).expanduser() != key_path:
-                raise ConfigError('key_path phải đúng đường dẫn được chỉ định')
-            for child in value.values(): safe_tree(child)
+            if 'key_path' in value and location != ('brain',):
+                if not isinstance(value['key_path'], str) or Path(value['key_path']).expanduser() != key_path:
+                    raise ConfigError('key_path ngoài brain phải đúng key hiện tại được chỉ định')
+            for name, child in value.items(): safe_tree(child, location + (name,))
         elif isinstance(value, list):
-            for child in value: safe_tree(child)
+            for child in value: safe_tree(child, location + ('[]',))
     safe_tree(sections)
     profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()
     if not profiles.is_relative_to(root):

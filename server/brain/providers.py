@@ -8,9 +8,8 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Iterable, Iterator
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
 
 
 class ProviderError(Exception):
@@ -141,11 +140,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ProviderError("Không chuyển tiếp request có key")
 
 
-def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45, **kwargs):
+def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45,
+           key_path=SHOP_KEY_PATH, **kwargs):
+    try:
+        selected_key = brain_key_path(key_path)
+    except ValueError:
+        raise ProviderError('invalid_key_path') from None
     body = request_body(protocol, model, prompt, **kwargs)
     # Shop là endpoint duy nhất đã được duyệt gửi dữ liệu ở spike này.
     path = "/v1/messages" if protocol == "anthropic" else "/v1/chat/completions"
-    key = Path(SHOP_KEY_PATH).expanduser().read_text().strip()
+    key = selected_key.read_text().strip()
     if not key or "\n" in key or "\r" in key:
         raise ProviderError("Key không hợp lệ")
     headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json",

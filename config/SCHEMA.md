@@ -6,7 +6,7 @@
 |---|---|---|
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
-| brain | brain | key_path đúng~/.config/shopaikey/live-assistant.key, profiles_dir tương đối repo; log_text/save_frames=false |
+| brain | brain | key_path đúng một trong ~/.config/shopaikey/live-assistant.key hoặc ~/.config/shopaikey/live-assistant-brain.key (T4.69); mặc định giữ key hiện tại; profiles_dir tương đối repo; log_text/save_frames=false |
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, chờ chọn chữ đầu≤12s; total_after_text_timeout_s mặc định30, >=total_turn_timeout_s và <=30 (từ request thắng), max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng; frame_change_hint: boolean, mặc định trong code false, main bật true từ e36b5af (T4.41, đo cùng prompt v4 ở lần B); thêm gợi ý ảnh đổi/giống bằng metadata, không thêm ảnh |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
 | tts / tts.chain | voice | key_path đúng~/.config/shopaikey/live-assistant.key, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
@@ -56,7 +56,18 @@ bắt đầu ở request có reserve>0. Reserve/unknown vẫn giữ khi đóng n
 hold chưa chuyển thành request. L-36 drain áp dụng y như hội thoại, kể cả khi stop/xóa.
 Cửa sổ/quỹ dùng SQLite chung nhiều phiên và qua restart; không reset khi đổi hồ sơ.
 
-T4.47/L-42: `server.brain.credentials.SHOP_KEY_PATH` là hằng số đường dẫn duy nhất cho schema và provider LLM. Chỉ cho key riêng Live Assistant ở trên (chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser); từ chối key cũ và mọi key_path lồng khác. Loader chỉ kiểm đường dẫn, không đọc key. Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
+T4.47/L-42, mở rộng T4.69: `server.brain.credentials.SHOP_KEY_PATH` giữ đường dẫn
+key Live Assistant hiện tại. `BRAIN_KEY_PATH` thêm đúng đường dẫn
+`~/.config/shopaikey/live-assistant-brain.key`, chỉ được khai ở `[brain].key_path`.
+Chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser; từ chối key cũ
+`~/.config/shopaikey/key` và mọi đường dẫn ngoài danh sách. `[tts].key_path` và
+key_path lồng ở các mục khác vẫn chỉ cho key hiện tại (coral dùng nhóm cheap).
+Loader chỉ kiểm tên đường dẫn, không stat/mở file hoặc kiểm nội dung. Runtime
+truyền đường dẫn brain đã chọn tới AsyncProvider; provider sync cũng nhận
+key_path với cùng allowlist. Đọc key đã chọn khi gọi, không tự thử key còn lại
+nếu file thiếu/rỗng/lỗi hoặc model không có kênh. Không ghi đường dẫn/nội dung key
+vào trace. `config/config.toml` không đổi mặc định; đây là chuẩn bị chưa bật.
+Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
 
 T4.60: `[cost.model_groups]` tối đa64 mục, tên model bắt đầu `claude-`, giá trị là
 tên nhóm không rỗng (chữ/số/gạch dưới/gạch ngang, tối đa128 ký tự). Model không
