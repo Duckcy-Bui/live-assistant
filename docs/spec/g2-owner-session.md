@@ -1,18 +1,23 @@
 # Buổi nghiệm thu giai đoạn 2 cùng chủ dự án
 
-Bản kịch bản T2.4, ngày 22/10/2026. Thời lượng dự kiến **18 phút**, tối đa khoảng **20 phút**. Theo L-06, gom thử chia sẻ cửa sổ thật qua GNOME và đo giọng thật vào cùng buổi. Đây là kế hoạch tổ chức, chưa phải kết quả nghiệm thu.
+Bản kịch bản T2.4, cập nhật T4.5 ngày 22/10/2026 theo L-10–L-14. Thời lượng dự kiến **18 phút**, tối đa khoảng **20 phút**. Theo L-06, gom thử chia sẻ cửa sổ thật qua GNOME và đo giọng thật vào cùng buổi. Đây là kế hoạch tổ chức, chưa phải kết quả nghiệm thu. Bản hướng dẫn một trang cho chủ dự án: `docs/spec/g2-quickstart.md`.
+
+**Trạng thái duyệt:** architecture.md vẫn chờ chủ dự án. Trước buổi thật, la-lead ghi quyết định Q1 (có gửi STT tạm sớm hay không), Q3 (mục tiêu/cách xử lý lượt nghĩ kỹ), các ngưỡng L-04 và mức micro theo Q4. Khi chưa có duyệt, giữ `speculative_stt=false`, không tự nới ngưỡng lượt nặng; chỉ chuẩn bị tài liệu và thử giả. Không ghi kịch bản là đã chốt theo thiết kế được duyệt khi chưa có quyết định đó.
 
 ## 1. Chuẩn bị trước, không tính vào thời gian của chủ dự án
 
 la-lead chỉ mời chủ dự án khi la-qa xác nhận các mục sau đã sẵn sàng:
 
 - Bản GĐ2 đã chạy được trên Firefox; có micro, giọng đọc và bộ đo đến lúc phát âm ra loa. Địa chỉ ứng dụng là `127.0.0.1`; la-lead cung cấp đường dẫn đang chạy thật, không yêu cầu chủ dự án tự chạy lệnh.
-- Ghi đúng `speech_end_ms` theo L-01; tách `turn_final_ms`; biết cách đối chiếu mốc giữa trình duyệt và máy chủ. Có số đo từng lượt, không chỉ số trung bình.
+- Ghi đúng `speech_end_ms` theo L-01, tách `turn_final_ms`; dùng các tên L-14: `llm_first_text_ms`, `tts_first_byte_ms`, `playback_start_ms`, `output_latency_ms`. Quy đổi mốc phát về đồng hồ máy chủ bằng ping WS; kiểm tra phần chậm đầu ra bằng tiếng click/thu micro một lần cho từng thiết bị, không tự đổi thiết bị của chủ dự án. Độ trễ = `playback_start_ms + output_latency_ms − speech_end_ms`. Thiếu căn chỉnh/đo thiết bị thì chưa kết luận đạt tiếng ra loa; không dùng 0 thay số thiếu.
 - la-voice đã kiểm tra tiếng vọng bằng loa và micro trong máy theo L-06; ghi hạn chế còn lại. Không dùng thời gian của buổi này để thay việc đo tiếng vọng.
 - Quyền gửi dữ liệu và nơi nhận đã được chủ dự án duyệt. Có đủ ngân sách API **của cả team**, đã tính cả TTS và các lượt thử lại. la-lead chốt khoản dành cho buổi này trước; không tự nâng trần 20.000đ/ngày.
+- Kiểm tra cấu hình theo L-11: lượt thường Haiku 4.5, mở thêm Haiku sau 3,9 giây chưa có chữ; Sonnet chỉ khi yêu cầu nghĩ kỹ, mở Haiku dự phòng sau 5 giây. Tối đa hai lần gọi, giới hạn chữ đầu 8 giây/toàn lượt 12 giây, không Gemini LLM. Đây là giới hạn xử lý, không thay ngưỡng GĐ2 ≤6 giây. Ghi model yêu cầu/model trả lời thật và tiền của cả hai yêu cầu.
+- Kiểm tra chuỗi giọng đọc L-12 bằng lỗi giả trước: coral → Gemini TTS → Piper cục bộ. Không đổi sang dịch vụ ngoài phạm vi dữ liệu đã được phép. Nếu chưa có giọng dự phòng đã kiểm chứng, ghi rõ hạn chế; không hứa chỉ có chữ là đã đạt phần nghe.
 - Có chế độ chỉ nhận dạng giọng nói trong máy, không gọi model trả lời hoặc TTS, để đọc 30 câu WER. Nếu chưa có công cụ này, báo la-lead chuẩn bị trước; kịch bản không giả định một nút hay lệnh chưa tồn tại.
 - Chốt trước danh sách từ Whisper trong `profiles/manifest.toml`, commit cấu hình và bộ 30 câu ở `docs/spec/g2-wer-script.tsv`. Không đưa câu chuẩn vào `initial_prompt`.
 - la-qa chuẩn bị các nguồn hình mẫu trong `tests/fixtures/` và đáp án. Dùng một cửa sổ thật mở các nguồn này: lỗi terminal, trang tài liệu, bảng số và trang có nút/nhãn rõ. Tạo sẵn ít nhất hai phiên bản có khác biệt để kiểm tra ảnh mới. Nếu cần thêm tệp mẫu, la-qa tạo trong phần mình sở hữu.
+- Bộ mẫu đã được la-lead gộp tại `tests/fixtures/g2/`: mở `viewer.html` để chia sẻ nguồn hình, giữ `owner-turns.csv`, `cases.json` và bảng chấm ở cửa sổ không chia sẻ. Theo README và `SHA256SUMS`; không dựng lại bộ mẫu trong lúc chấm. Mũi tên vàng vẽ sẵn chỉ là nội dung ảnh: thẻ C phải dùng con trỏ thật di chuyển sang vị trí khác như setup đã ghi.
 - Tránh cửa sổ riêng tư: tắt thông báo, đóng nội dung cá nhân, không chọn cả màn hình có dữ liệu thật. Việc bấm hộp thoại chia sẻ là thật; **nội dung được chia sẻ vẫn là dữ liệu mẫu**.
 - la-qa chạy các ca tự động và chấm độ đúng theo `acceptance.md` trước buổi. Buổi 18 phút không thay thế toàn bộ bộ kiểm thử hoặc các tiêu chí đề xuất còn chờ duyệt theo L-04.
 
@@ -46,6 +51,8 @@ Chỉ dùng lời đọc của chủ dự án trong buổi làm mẫu giọng th
 
 la-qa đánh số mỗi lượt, gắn với nguồn hình/đáp án đã chuẩn bị và mốc phát tiếng. Hỏi tự nhiên theo câu gợi ý, không cần đúng từng chữ. Để đủ 30 lượt, dùng 10 thẻ dưới đây **ba vòng**, mỗi vòng đổi chi tiết hoặc phiên bản của hình mẫu. Đáp án của từng vòng phải viết trước khi thử.
 
+Dùng thứ tự đã chuẩn bị trong `tests/fixtures/g2/owner-turns.csv` (R1-A đến R3-J, hồ sơ Chung), không tự đổi đáp án theo lời model. Theo L-13, khi cửa sổ đứng yên trang trả `unchanged` và không tải lại khung; máy chủ vẫn kèm khung còn hợp lệ vào mỗi câu hỏi. Thử cả câu hỏi tiếp về cùng hình và tình huống đổi hình. Khi quá `max_frame_age_ms` phải báo thiếu ảnh hiện tại; đây không phải lỗi được phép che bằng ảnh cũ. Giá trị tuổi ảnh phải được ghi từ cấu hình buổi thử, không tự đặt một ngưỡng mới ở kịch bản.
+
 | Thẻ | Câu gợi ý của chủ dự án | Điều cần quan sát |
 |---|---|---|
 | A | “Lỗi này nói gì?” | Đọc đúng lỗi terminal trong ảnh mẫu; không báo đã sửa |
@@ -77,8 +84,9 @@ Giữ phiên chạy liền 10 phút. Nếu lỗi kết nối, treo, mất câu h
 | Chia sẻ cửa sổ thật | Có/không mở được hộp thoại; chủ dự án chọn được cửa sổ; có hình và con trỏ; nguồn chỉ chứa dữ liệu mẫu |
 | Giọng thật | Số câu đã đọc, số từ chuẩn, số từ thay/bỏ/thêm, WER chung/theo hồ sơ và lỗi thuật ngữ |
 | Phiên liên tục | Giờ bắt đầu/kết thúc từ bộ đo, thời lượng, số lượt và mọi lần gián đoạn |
-| Độ trễ | Từng lượt tính từ `speech_end_ms`; trung vị, mốc 95%, lớn nhất và số lượt vượt 6 giây/lỗi |
-| Chi phí | Tiền ứng dụng, tiền shop cùng phiên, sai lệch ±10%; tính đủ giọng đọc; tổng ngân sách team còn lại |
+| Độ trễ | `playback_start_ms + output_latency_ms − speech_end_ms` từng lượt; thiết bị/căn chỉnh ping/phép đo click; trung vị, mốc 95%, lớn nhất và số lượt vượt 6 giây/lỗi |
+| Chi phí | Tiền ứng dụng, tiền shop cùng phiên, sai lệch ±10%; tính đủ giọng đọc và cả yêu cầu dự phòng/bị hủy; khoản chưa đối soát giữ rõ; tổng ngân sách team còn lại |
+| Cấu hình/duyệt | Mã commit, Q1/Q3 đã trả lời hay còn chờ, model thực tế, giọng chính/dự phòng, tuổi ảnh và `speculative_stt` |
 | An toàn và trải nghiệm | Kết quả nghe/nhìn/dừng; điều khó dùng; phát hiện dữ liệu không nên gửi/lưu |
 | Quyết định | Đạt / không đạt / chưa đủ bằng chứng cho từng tiêu chí; la-lead trình chủ dự án kết luận |
 
