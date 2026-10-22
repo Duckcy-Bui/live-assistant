@@ -11,11 +11,22 @@ from .test_ws import run
 GIA = [sys.executable, "-c", "import time; time.sleep(600)"]
 
 
-def test_lenh_mac_dinh_dung_gnome_hoac_systemd():
-    cmd = default_inhibit_cmd()
+def test_che_do_mac_dinh_chi_chan_ngu_khong_chan_khoa():
+    cmd = default_inhibit_cmd()                      # mặc định "suspend" (phương án b)
     assert cmd is None or cmd[0] in ("gnome-session-inhibit", "systemd-inhibit")
     if cmd and cmd[0] == "gnome-session-inhibit":
-        assert "--inhibit-only" in cmd and "idle:suspend" in cmd
+        assert cmd[cmd.index("--inhibit") + 1] == "suspend" and "--inhibit-only" in cmd
+    if cmd and cmd[0] == "systemd-inhibit":
+        assert "--what=sleep" in cmd
+    ca = default_inhibit_cmd("idle+suspend")          # phương án a: chặn cả tự khoá
+    if ca and ca[0] == "gnome-session-inhibit":
+        assert ca[ca.index("--inhibit") + 1] == "idle:suspend"
+    try:
+        default_inhibit_cmd("idle")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("giá trị lạ phải bị từ chối")
 
 
 def test_inhibitor_bat_tat_nhieu_lan():

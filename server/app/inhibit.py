@@ -1,4 +1,4 @@
-"""Chặn máy tự ngủ/khoá màn hình trong lúc phiên bật (L-34, T5.17); tắt phiên thì bỏ chặn.
+"""Chặn máy tự ngủ (và tuỳ chọn cả tự khoá màn hình) trong lúc phiên bật (L-34, T5.17); tắt phiên thì bỏ chặn.
 
 Dùng gnome-session-inhibit (GNOME tôn trọng cả idle lẫn suspend), không có thì systemd-inhibit.
 Chặn = giữ một tiến trình con chạy; bỏ chặn = kết thúc tiến trình đó. Không cần quyền root.
@@ -14,13 +14,21 @@ log = logging.getLogger("la.app")
 LY_DO = "Live Assistant: phiên đang bật"
 
 
-def default_inhibit_cmd() -> list[str] | None:
+CHE_DO = ("suspend", "idle+suspend")
+
+
+def default_inhibit_cmd(che_do: str = "suspend") -> list[str] | None:
+    """che_do "suspend" (mặc định, phương án b): chỉ chặn máy tự ngủ; màn hình vẫn tự khoá được.
+    "idle+suspend" (phương án a): chặn cả tự ngủ lẫn tự khoá màn hình do không dùng."""
+    if che_do not in CHE_DO:
+        raise ValueError(f"[app].inhibit phải là false, \"suspend\" hoặc \"idle+suspend\", nhận {che_do!r}")
+    ca_idle = che_do == "idle+suspend"
     if shutil.which("gnome-session-inhibit"):
         return ["gnome-session-inhibit", "--app-id", "live-assistant", "--reason", LY_DO,
-                "--inhibit", "idle:suspend", "--inhibit-only"]
+                "--inhibit", "idle:suspend" if ca_idle else "suspend", "--inhibit-only"]
     if shutil.which("systemd-inhibit"):
-        return ["systemd-inhibit", "--what=idle:sleep", "--who=Live Assistant", f"--why={LY_DO}", "--mode=block",
-                "sleep", "infinity"]
+        return ["systemd-inhibit", f"--what={'idle:sleep' if ca_idle else 'sleep'}", "--who=Live Assistant",
+                f"--why={LY_DO}", "--mode=block", "sleep", "infinity"]
     return None
 
 
