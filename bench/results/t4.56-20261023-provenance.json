@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-23T04:32:37+07:00",
+  "grant": "la-lead04:30 GO T4.56 only after T4.55 commit224ae12",
+  "server_revision": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "runner_revision": "95fe0cf07f8add65b623b735e3f2203f6daf0e06",
+  "runner_code_revision": "30b00ee",
+  "plan": {
+    "schema_version": 1,
+    "acceptance": "UNRUN; only offline preparation, paid run requires fresh GO after L44",
+    "max_run_vnd": 1000,
+    "jpeg_quality": 90,
+    "audio_source": "coral",
+    "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+    "name": "T4.56-30-continuous",
+    "suite": "continuous",
+    "fresh_session_per_case": false,
+    "turn_interval_s": 20,
+    "min_duration_s": 600,
+    "planned_scored_turns": 30,
+    "prelude_turns": 3,
+    "turns": [
+      {
+        "id": "C01",
+        "mode": "key"
+      },
+      {
+        "id": "C02",
+        "mode": "silence"
+      },
+      {
+        "id": "C03",
+        "mode": "key"
+      },
+      {
+        "id": "C04",
+        "mode": "silence"
+      },
+      {
+        "id": "C05",
+        "mode": "key"
+      },
+      {
+        "id": "N01",
+        "mode": "silence"
+      },
+      {
+        "id": "N02",
+        "mode": "key"
+      },
+      {
+        "id": "N03",
+        "mode": "silence"
+      },
+      {
+        "id": "N04",
+        "mode": "key"
+      },
+      {
+        "id": "N05",
+        "mode": "silence"
+      },
+      {
+        "id": "D01",
+        "mode": "key"
+      },
+      {
+        "id": "D02",
+        "mode": "silence"
+      },
+      {
+        "id": "D03",
+        "mode": "key"
+      },
+      {
+        "id": "D04",
+        "mode": "silence"
+      },
+      {
+        "id": "D05",
+        "mode": "key"
+      },
+      {
+        "id": "G01",
+        "mode": "silence"
+      },
+      {
+        "id": "G02",
+        "mode": "key"
+      },
+      {
+        "id": "G03",
+        "mode": "silence"
+      },
+      {
+        "id": "G04",
+        "mode": "key"
+      },
+      {
+        "id": "G05",
+        "mode": "silence"
+      },
+      {
+        "id": "C01",
+        "mode": "key"
+      },
+      {
+        "id": "C02",
+        "mode": "silence"
+      },
+      {
+        "id": "C03",
+        "mode": "key"
+      },
+      {
+        "id": "C04",
+        "mode": "silence"
+      },
+      {
+        "id": "C05",
+        "mode": "key"
+      },
+      {
+        "id": "N01",
+        "mode": "silence"
+      },
+      {
+        "id": "N02",
+        "mode": "key"
+      },
+      {
+        "id": "N03",
+        "mode": "silence"
+      },
+      {
+        "id": "N04",
+        "mode": "key"
+      },
+      {
+        "id": "N05",
+        "mode": "silence"
+      }
+    ],
+    "cli_plan": "C01:key,C02:silence,C03:key,C04:silence,C05:key,N01:silence,N02:key,N03:silence,N04:key,N05:silence,D01:key,D02:silence,D03:key,D04:silence,D05:key,G01:silence,G02:key,G03:silence,G04:key,G05:silence,C01:key,C02:silence,C03:key,C04:silence,C05:key,N01:silence,N02:key,N03:silence,N04:key,N05:silence",
+    "scope": "20guidance+10repeat, all existing pinned coral; no owner cursor/device acceptance"
+  },
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_start_offset": 247671,
+  "server_log": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand/data/logs/server-2026-10-23.log",
+  "server_log_start_offset": 30731,
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "audio_fixture_entries": 21,
+  "jpeg_quality": 90,
+  "cap_vnd": 1000,
+  "trace.jsonl": {
+    "bytes": 47400,
+    "sha256": "e5b0c4eb72e62a3a2120458d9f98a1dfa94c8679ef7bf0096490ea90fc27f151",
+    "start": 247671,
+    "end": 295071
+  },
+  "server.log": {
+    "bytes": 7110,
+    "sha256": "e7f05c2f28b6d4e48259906bbbf1215463aa5804d3d5d4c3689075649c15d020",
+    "start": 30731,
+    "end": 37841
+  },
+  "finished_at": "2026-10-23T04:45:47+07:00",
+  "candidate_head_after": "62fd72e05a55c2fe3ece18ab9a25ad3750b38525",
+  "candidate_diff_after": []
+}
