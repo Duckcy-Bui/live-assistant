@@ -1,10 +1,10 @@
 """T4.17/T4.21: chụp số tiền đã dùng của key ShopAIKey để đối soát với ledger (tiêu chí G2 "lệch ≤10%").
 
 Shop chỉ có GET /v1/dashboard/billing/usage: tổng cộng dồn của cả KEY, đơn vị cent USD credit
-(start_date/end_date bị bỏ qua). Cả team dùng chung key, nên chỉ chụp trước/sau khi không ai khác gọi API.
-L-42: key này còn dùng chung với dự án AB Slides của chủ dự án (vd gemini-2.5-flash lúc 22:25). Delta ở đây là của
-CẢ KEY, không chứng minh được request nào là của Live Assistant: phải đối chiếu với log usage theo request của shop,
-hoặc dùng key riêng.
+(start_date/end_date bị bỏ qua).
+L-43: Live Assistant dùng key riêng (~/.config/shopaikey/live-assistant.key), không còn chung với AB Slides (L-42).
+Delta ở đây là của riêng Live Assistant nhưng vẫn là của CẢ KEY: gồm mọi agent/lần chạy dùng key này trong khoảng
+chụp. Vì vậy mỗi lúc chỉ một lần chạy được GO (L-43), và chỉ chụp trước/sau khi không lần chạy nào khác gọi API.
 Mỗi lần chụp đúng 1 GET, chỉ đọc, không đổi gì trên tài khoản. Không in, không ghi key.
 
 Chụp (kèm tổng ledger theo trạng thái ngay lúc đó, đọc sqlite ở chế độ chỉ đọc):
@@ -32,6 +32,8 @@ from server.voice.config import MAIN_ROOT, REPO_ROOT, TtsConfig, load_voice_conf
 from server.voice.tts.base import credit_to_vnd, read_shop_key
 
 USAGE_PATH = '/v1/dashboard/billing/usage'
+DIFF_NOTE = ('delta của cả key riêng Live Assistant (L-43: ~/.config/shopaikey/live-assistant.key), gồm mọi agent và '
+             'lần chạy dùng key này trong khoảng chụp; chỉ quy cho một lần chạy khi không lần chạy nào khác gọi API')
 LEDGER = MAIN_ROOT / 'server/brain/runtime-data/ledger.sqlite3'
 TOLERANCE = 0.10   # G2: đồng hồ chi phí lệch ≤10% so với shop
 
@@ -112,7 +114,7 @@ def diff(a: dict, b: dict, ledger_before=None, ledger_after=None) -> dict:
     lb, ub = _ledger_value(ledger_before, a)
     la, ua = _ledger_value(ledger_after, b)
     out = {'from': a['at'], 'to': b['at'], 'shop_delta_vnd': shop,
-           'note': 'delta của cả key (L-42: dùng chung với AB Slides); đối chiếu log usage theo request của shop'}
+           'note': DIFF_NOTE}
     if lb is not None and la is not None:
         led = round(la - lb, 4)
         out['ledger_delta_vnd'] = led
