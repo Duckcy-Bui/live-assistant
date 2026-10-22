@@ -1,0 +1,200 @@
+"""Worker TTS VieNeu-TTS v3 Turbo (L-37, T4.40). Chạy trong TIẾN TRÌNH RIÊNG bằng python của venv riêng
+(~/.cache/la-voice-ttsr/venv-vieneu), để torch/transformers của VieNeu không đụng thư viện CUDA của faster-whisper.
+
+Không import gì từ server/. Nghe trên Unix socket (quyền 0600). HF_HUB_OFFLINE=1: không gọi mạng khi chạy.
+Giao thức: client gửi 1 dòng JSON, worker trả các khung [1 byte loại][4 byte độ dài LE][dữ liệu]:
+  M: JSON meta (sample_rate, ...)   A: PCM s16le mono 24 kHz   E: JSON kết thúc (thống kê)   X: JSON lỗi
+Yêu cầu: {"op": "synth", "text": "...", "voice": "Ngọc Huyền"} hoặc {"op": "health"}.
+Client đóng kết nối giữa chừng thì worker dừng sinh tiếng ngay (chạy trong máy nên không tốn tiền).
+Các yêu cầu synth được xếp hàng, chạy lần lượt (RTF ~0,6 nên vẫn kịp phát).
+
+  python server/voice/vieneu_worker.py --socket /run/user/1000/x.sock [--device cuda] [--fake]
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import struct
+import sys
+import threading
+import time
+
+OUT_RATE = 24000
+
+
+def frame(kind: bytes, payload: bytes) -> bytes:
+    return kind + struct.pack('<I', len(payload)) + payload
+
+
+class RealBackend:
+    def __init__(self, device: str, default_voice: str):
+        import numpy as np
+        import soxr
+        from vieneu import Vieneu
+        self.np, self.soxr = np, soxr
+        self.tts = Vieneu(mode='v3turbo', device=device)
+        self.in_rate = self.tts.sample_rate
+        self.voices = [v[1] if isinstance(v, (tuple, list)) else v for v in self.tts.list_preset_voices()]   # (nhãn, id) -> id
+        self.default_voice = default_voice
+        self._voice_cache = {}
+        self.name = 'vieneu-v3-turbo'
+
+    def _voice(self, name):
+        name = name or self.default_voice
+        if name not in self._voice_cache:
+            self._voice_cache[name] = self.tts.get_preset_voice(name)
+        return self._voice_cache[name]
+
+    def synth(self, text, voice, stop: threading.Event):
+        np = self.np
+        rs = self.soxr.ResampleStream(self.in_rate, OUT_RATE, 1, dtype='float32')
+        gen = self.tts.infer_stream(text, voice=self._voice(voice))
+        try:
+            for chunk in gen:
+                if stop.is_set():
+                    break
+                y = rs.resample_chunk(np.asarray(chunk, dtype=np.float32).reshape(-1))
+                if len(y):
+                    yield (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
+            if not stop.is_set():
+                y = rs.resample_chunk(np.zeros(0, np.float32), last=True)
+                if len(y):
+                    yield (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
+        finally:
+            gen.close()
+
+
+class FakeBackend:
+    """Cho test offline: không cần GPU/model. Tham số qua biến môi trường LA_FAKE_* (độ trễ, chết giữa chừng)."""
+
+    def __init__(self, *_):
+        import math
+        self.math = math
+        self.voices = ['Ngọc Huyền', 'Minh Quân']
+        self.default_voice = 'Ngọc Huyền'
+        self.name = 'fake'
+        self.first_delay = float(os.environ.get('LA_FAKE_FIRST_DELAY', '0'))
+        self.die_after = int(os.environ.get('LA_FAKE_DIE_AFTER_REQUESTS', '0'))
+        self.n = 0
+
+    def synth(self, text, voice, stop: threading.Event):
+        self.n += 1
+        if self.die_after and self.n >= self.die_after:
+            os._exit(3)                      # giả lập worker chết
+        time.sleep(self.first_delay)
+        n = int(len(text) * 0.07 * OUT_RATE)
+        step = OUT_RATE // 10
+        for i in range(0, n, step):
+            if stop.is_set():
+                break
+            m = min(step, n - i)
+            yield b''.join(struct.pack('<h', int(3000 * self.math.sin(2 * self.math.pi * 220 * (i + k) / OUT_RATE)))
+                           for k in range(m))
+            time.sleep(0.005)
+
+
+async def serve(backend, path: str) -> None:
+    lock = asyncio.Lock()
+    started = time.monotonic()
+    count = {'synth': 0, 'cancelled': 0}
+
+    async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        try:
+            req = json.loads((await reader.readline()).decode('utf-8') or '{}')
+        except Exception:  # noqa: BLE001
+            writer.close()
+            return
+        op = req.get('op')
+        try:
+            if op == 'health':
+                info = {'ok': True, 'backend': backend.name, 'pid': os.getpid(), 'uptime_s': round(time.monotonic() - started, 1),
+                        'voices': backend.voices, 'default_voice': backend.default_voice, **count}
+                writer.write(frame(b'M', json.dumps(info, ensure_ascii=False).encode()))
+                await writer.drain()
+                return
+            if op != 'synth' or not isinstance(req.get('text'), str):
+                writer.write(frame(b'X', b'{"error": "bad_request"}'))
+                await writer.drain()
+                return
+            async with lock:
+                count['synth'] += 1
+                writer.write(frame(b'M', json.dumps({'sample_rate': OUT_RATE, 'format': 's16le'}).encode()))
+                await writer.drain()
+                loop = asyncio.get_running_loop()
+                q: asyncio.Queue = asyncio.Queue()
+                stop = threading.Event()
+                t0 = time.monotonic()
+
+                def produce():
+                    try:
+                        for pcm in backend.synth(req['text'], req.get('voice'), stop):
+                            loop.call_soon_threadsafe(q.put_nowait, pcm)
+                        loop.call_soon_threadsafe(q.put_nowait, None)
+                    except Exception as e:  # noqa: BLE001
+                        loop.call_soon_threadsafe(q.put_nowait, e)
+
+                th = threading.Thread(target=produce, daemon=True)
+                th.start()
+                first = None
+                nbytes = 0
+                try:
+                    while (item := await q.get()) is not None:
+                        if isinstance(item, Exception):
+                            writer.write(frame(b'X', json.dumps({'error': type(item).__name__}).encode()))
+                            await writer.drain()
+                            return
+                        first = first if first is not None else time.monotonic() - t0
+                        nbytes += len(item)
+                        writer.write(frame(b'A', item))
+                        await writer.drain()            # client đã ngắt -> ném lỗi -> dừng sinh tiếng
+                    writer.write(frame(b'E', json.dumps({'first_s': first, 'total_s': time.monotonic() - t0,
+                                                         'audio_ms': nbytes // 2 * 1000 // OUT_RATE}).encode()))
+                    await writer.drain()
+                except (ConnectionError, BrokenPipeError):
+                    count['cancelled'] += 1
+                finally:
+                    stop.set()
+                    await asyncio.to_thread(th.join, 30)
+        except (ConnectionError, BrokenPipeError):
+            pass
+        finally:
+            try:
+                writer.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    if os.path.exists(path):
+        os.unlink(path)
+    old = os.umask(0o177)
+    try:
+        server = await asyncio.start_unix_server(handle, path=path)
+    finally:
+        os.umask(old)
+    print(json.dumps({'ready': True, 'socket': path, 'backend': backend.name}), flush=True)
+    async with server:
+        await server.serve_forever()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--socket', required=True)
+    ap.add_argument('--device', default='cuda')
+    ap.add_argument('--voice', default='Ngọc Huyền')
+    ap.add_argument('--fake', action='store_true')
+    a = ap.parse_args()
+    os.environ.setdefault('HF_HUB_OFFLINE', '1')
+    backend = FakeBackend() if a.fake else RealBackend(a.device, a.voice)
+    if not a.fake:   # làm nóng: lượt đầu không chậm
+        for _ in backend.synth('Xin chào.', None, threading.Event()):
+            pass
+    try:
+        asyncio.run(serve(backend, a.socket))
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
