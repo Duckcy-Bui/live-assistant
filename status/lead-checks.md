@@ -127,3 +127,4 @@
 - 06:26 cron: la-frontend T4.87; còn lại rảnh; chưa có key brain. Không quota/chặn.
 - 06:31 kiểm team (watchdog): la-frontend T4.87 (từ 06:10) vẫn chạy; còn lại rảnh.
 - 06:36 cron: cả team rảnh, main ca28821 xanh; chờ chủ dự án (G2-04, giờ buổi G2/reboot, T4.42); chưa có key brain.
+- 06:41 kiểm team (watchdog): cả team rảnh, chờ chủ dự án; không giao thêm việc tốn tiền khi chưa có quyết định.
