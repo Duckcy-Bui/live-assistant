@@ -22,6 +22,17 @@ PATTERNS = [re.compile(s) for s in (OPS / "quota-patterns.txt").read_text().spli
     "Quota exhausted", "RESOURCE_EXHAUSTED: quota unavailable",
     "You have exceeded your current quota",
     "You've hit your limit · resets 10pm (Asia/Bangkok)",
+    "Claude usage limit reached… Your limit will reset at 3pm (Asia/Saigon)",
+    "5-hour limit reached ∙ resets 3am",
+    "You've hit your limit · resets 3am (Asia/Saigon)",
+    "Weekly limit reached · resets 3am (Asia/Saigon)",
+    "Opus limit reached · resets 3am (Asia/Saigon)",
+    "Session limit reached · resets 3am (Asia/Saigon)",
+    "Claude Code weekly usage limit reached · resets 3am (Asia/Saigon)",
+    "You've hit your weekly limit · resets 3am",
+    "You've hit your opus limit · resets 3am",
+    "You've reached your session limit · resets 3am",
+    "You've hit your usage limit. Please try again in 1 hour 2 minutes.",
 ])
 def test_quota_real_signals(signal):
     assert wd.quota_signal(signal, PATTERNS)
@@ -32,6 +43,9 @@ def test_quota_real_signals(signal):
     "Write a watchdog that detects usage limit reached",
     'pattern = "usage limit reached"',
     "quota", "No quota exhausted errors found", "• Working (3m · esc to interrupt)",
+    "The weekly limit reached pattern needs tests",
+    "Your weekly limit is 100 requests", "Opus limit will reset at 3am",
+    "Session limit has not been reached", '"5-hour limit reached ∙ resets 3am"',
 ])
 def test_quota_not_triggered_by_prose(text):
     assert wd.quota_signal(text, PATTERNS) is None
@@ -40,9 +54,59 @@ def test_quota_not_triggered_by_prose(text):
 def test_reset_time_and_ambiguous_timezone():
     assert wd.reset_time("usage limit reached; resets at 10pm (Asia/Bangkok)", NOW) == "2026-10-22T22:00:00+07:00"
     assert wd.reset_time("usage limit reached; try again at 2026-10-22T21:00:00+07:00", NOW) == "2026-10-22T21:00:00+07:00"
-    assert wd.reset_time("usage limit reached; resets at 10pm", NOW) is None
+    assert wd.reset_time("usage limit reached; resets at 10pm", NOW) == "2026-10-22T22:00:00+07:00"
     assert wd.reset_time("usage limit reached; resets at 10pm (America/Los_Angeles)", NOW) is None
     assert wd.reset_time("usage limit reached; resets at 25:99 (Asia/Bangkok)", NOW) is None
+
+
+@pytest.mark.parametrize(("signal", "expected"), [
+    ("Claude usage limit reached… Your limit will reset at 3pm (Asia/Saigon)", "2026-10-23T15:00:00+07:00"),
+    ("5-hour limit reached ∙ resets 3am", "2026-10-23T03:00:00+07:00"),
+    ("You've hit your limit · resets 3am (Asia/Saigon)", "2026-10-23T03:00:00+07:00"),
+    ("Weekly limit reached ∙ resets at 12am (Asia/Saigon)", "2026-10-23T00:00:00+07:00"),
+    ("Opus limit reached ∙ resets 12pm (Asia/Saigon)", "2026-10-23T12:00:00+07:00"),
+    ("Session limit reached ∙ resets 23:30 (Asia/Bangkok)", "2026-10-22T23:30:00+07:00"),
+    ("Try again in 1 hour 2 minutes", "2026-10-22T20:02:00+07:00"),
+    ("try again in 2 hours, 3 minutes and 4 seconds.", "2026-10-22T21:03:04+07:00"),
+    ("try again in 1 minute", "2026-10-22T19:01:00+07:00"),
+    ("try again in 1 day 2 hours", "2026-10-23T21:00:00+07:00"),
+    ("Your limit will reset at 2026-10-29T15:00:00Z", "2026-10-29T15:00:00+00:00"),
+])
+def test_supported_reset_formats(signal, expected):
+    assert wd.reset_time(signal, NOW) == expected
+
+
+@pytest.mark.parametrize("signal", [
+    "try again in -1 hour", "try again in 1.5 hours", "try again in 0 minutes",
+    "try again in 1 hour 2 bananas", "try again in an hour", "try again later",
+    "resets 13pm (Asia/Saigon)", "resets 0am (Asia/Saigon)",
+    "weekly limit reached; resets Oct 29 at 3pm (Asia/Saigon)",
+    "resets 3am (Unknown/Zone)",
+])
+def test_unrecognized_reset_stays_unknown(signal):
+    assert wd.reset_time(signal, NOW) is None
+
+
+def test_separate_reset_line_is_parsed_but_prose_is_not_joined():
+    signal = wd.quota_signal("Claude usage limit reached\nYour limit will reset at 3pm (Asia/Saigon)", PATTERNS)
+    assert wd.reset_time(signal, NOW) == "2026-10-23T15:00:00+07:00"
+    signal = wd.quota_signal("Session limit reached\nPrivate user text unrelated to quota", PATTERNS)
+    assert signal == "Session limit reached"
+
+
+def test_relative_reset_is_anchored_to_first_notice_not_each_poll():
+    text = "You've hit your usage limit. Please try again in 1 hour 2 minutes."
+    first = wd.classify(dict(agent_status="idle"), text, {}, NOW, PATTERNS)
+    second = wd.classify(dict(agent_status="idle"), text, first, NOW + timedelta(minutes=10), PATTERNS)
+    assert first["reset_at"] == second["reset_at"] == "2026-10-22T20:02:00+07:00"
+    assert not wd.due_reset(second, NOW + timedelta(hours=1, minutes=3))
+    assert wd.due_reset(second, NOW + timedelta(hours=1, minutes=4))
+
+
+def test_explicit_saigon_rejected_when_machine_timezone_differs():
+    other = datetime.fromisoformat("2026-10-22T12:00:00+00:00")
+    assert wd.reset_time("resets 3pm (Asia/Saigon)", other) is None
+    assert wd.reset_time("resets 3pm", other) == "2026-10-22T15:00:00+00:00"
 
 
 def test_hung_needs_previous_observation_not_mtime():
