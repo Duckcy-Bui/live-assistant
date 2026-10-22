@@ -81,3 +81,4 @@
 - 02:44: gộp T4.59 (ad3dd48, L-45), T4.54 (ddac5c1), ứng viên B vào main (e36b5af). T4.51 f60bca6 chờ la-voice review chéo; la-lead chạy cả bộ test trên main (gồm GPU, GPU trống). la-frontend chạy smoke trên main; la-qa T4.55/T4.56 offline; la-po T4.53 rồi T4.57; la-brain T4.60/T4.61 offline.
 - 02:45 cron: 5 agent đang chạy (la-po T4.53, la-qa T4.55/T4.56 offline, la-brain T4.60/T4.61, la-voice review chéo T4.51, la-frontend smoke trên main). Không quota/chặn. la-lead chạy cả bộ test main (bắt đầu 02:44:18).
 - 02:48 kiểm team (watchdog): gộp T4.58 phần 3 (751e150); la-frontend nhận T4.62 (cỡ chữ khung buổi G2 thật); còn lại đang chạy như 02:45.
+- 02:56 cron: la-frontend rảnh → T4.64 (hướng dẫn khớp trang); la-po T4.63; la-qa T4.55/T4.56 offline (c04a8e2 WIP); la-brain T4.60/T4.61 sắp gửi hash; la-voice review chéo T4.51 (từ 02:42). Không quota/chặn.

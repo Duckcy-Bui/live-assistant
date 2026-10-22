@@ -95,3 +95,5 @@
 - 2026-10-23 02:49:43 +0700 — Xong T4.53: status/la-po-tasks-audit.md, 36 dòng tại main751e150/TASKS SHA a0ed5f3 + T4.62 mới sau mốc. 110 hash kiểm ancestor/-x, thêm2 hash T4.58; không sửa TASKS. Chuyển T4.57 docs L-36–45/A-B; không API/GPU/8770, 0đ.
 
 - 2026-10-23 02:54:49 +0700 — Xong T4.57: b64e743350a795c87941318e978d58a160138606, chỉ 3 docs G2 theo L-36–45/A-B. B16/20 chưa đạt; VieNeu→coral→Piper, Sonnet tắt, L-43 GO/key riêng; Haiku5.5/L-44 chưa đo. Kiểm28 link/anchor, bảng/UTF-8/số liệu/diff đạt; không API/GPU/8770, 0đ. T4.53 đã được lead áp dụng ở2d02ac9.
+
+- 2026-10-23 02:55:55 +0700 — Bắt đầu T4.63: ứng viên prompt v5 dự phòng cho Haiku4.5 nếu Haiku5.5 không dùng được; chỉ sửa profiles/docs trên la-po, chưa gộp/chưa đo. Nhắm C03/D01/D02/N03, giữ manifest/initial_prompt, không API/GPU/8770/key.

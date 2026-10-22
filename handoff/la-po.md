@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 02:30:18 +0700.
+Cập nhật: 2026-10-23 02:55:55 +0700.
+
+## Đang làm T4.63 — prompt v5 dự phòng (2026-10-23 02:55:55 +0700)
+
+- Soạn ứng viên v5 trên la-po, CHƯA gộp/CHƯA đo, nếu Haiku5.5 không dùng được. Giữ ngắn, cả prompt ghép ≤2400 byte/hồ sơ; không nhét số/đáp án fixture. Nguồn v4 đang có trong profiles, main đã gộp 473e89b/e36b5af.
+- Nhắm bốn lỗi B: C03 bỏ số pass; D01 bỏ quan hệ kiểm nguồn trước chia sẻ; D02 đổi danh từ đi kèm số; N03 bịa bước đầu. D01 có STT méo trong B, cần ghi rõ không gọi cả bốn ca là STT đúng; C03/D02/N03 có bằng chứng lỗi nội dung độc lập.
+- Đầu ra docs/spec/t4.63-prompt-v5.md: dòng cũ/mới, lý do, byte/SHA prompt ghép và giới hạn chưa đo. Bước tiếp đọc bằng chứng B/fixture, đổi quy tắc chứ không chỉ lặp câu v4, kiểm loader chỉ đọc tệp.
+- Không API/GPU/server/8770/model/thiết bị/key; không sửa code/config/manifest/initial_prompt/TASKS,0đ. T4.57 b64e743 đã gộp main2b9dbce, không pick lại.
 
 ## T4.57 xong — commit docs riêng (2026-10-23 02:54:49 +0700)
 
