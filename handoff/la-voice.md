@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 19:43
+Cập nhật: 2026-10-22 19:49
 
 ## Đang làm
-Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 7ba5cb7 (đã merge main).
+Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 5a175b5 (đã merge main).
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
@@ -43,10 +43,15 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
   - `speak(turn, prefetch, budget)` và `promote()`.
 - GĐ3 (7ba5cb7): cờ full-duplex, trace xác suất VAD, `duplex_sweep`, engine `fixture`, `cue_prompter`. Kế hoạch đo ở `docs/spike/full-duplex-plan.md`.
 
+## Đang làm (GĐ2: khởi động, health, chạy lâu)
+- `health.py` (b2ac9dd): `warmup(cfg)` nạp và làm nóng Whisper, Silero, Piper; `health()` trả ready/degraded/error. `bridge.preload` / `bridge.voice_health`. Số đo ở `docs/spike/voice.md` mục 6.
+- L-24: `VoiceConfig.from_toml` / `load_voice_config` đọc `[voice]` + `[tts]` (`[[tts.chain]]`). File mẫu: `server/voice/config.example.toml`. Đã gửi la-brain.
+- `spike/soak.py`: đang chạy 30 phút (Whisper thật, TTS/brain giả), kết quả ghi `docs/spike/voice-bench/soak-30m.json`. Xong thì ghi số vào voice.md mục 7.
+
 ## Bước tiếp theo
-1. Chờ la-frontend nối `make_voice_factory`, `turn_commit`/`turn_pending`, `t_ms`; sau đó chạy thử end-to-end.
-2. Chạy M1/M4 của kế hoạch full-duplex khi trang thật có `aec=0`.
-3. Từ điển đọc từ tiếng Anh cho Piper nếu cần.
+1. Ghi kết quả soak (VRAM, RSS, task) vào voice.md mục 7, báo la-lead.
+2. Chờ la-frontend nối bridge, rồi chạy thử end-to-end.
+3. Đo GĐ3 full-duplex trong buổi nghiệm thu GĐ3 (L-lead).
 
 ## Lệnh test
 - `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider` (tất cả, khoảng 10 s, cần GPU)

@@ -1,15 +1,26 @@
 # Bàn giao la-qa
 
-Cập nhật: 2026-10-22T19:44:59+07:00
+Cập nhật: 2026-10-22T20:10:52+07:00
 
-- Đang T4.4 + T2.5b; đã merge main tới e69c704; source QA mới chưa commit (sắp WIP trước 30 phút).
-- Quyết định mới L-17..22: silence5s, STT450ms, prepare>=700ms/chữ đổi, revision<=2attempt, session<=2LLM, turn<=4draft + final, prep<=20đ; no audio trước final, dropped vẫn tính tiền. L-18 duyệt ngưỡng; G3 heavy<=10s.
-- bench/timing.py tính perceived=playback_start-turn_final+device_roundtrip theo L21; báo thêm playback-speech_end+roundtrip. Calibration thiết bị/điều kiện phải khớp; thiếu roundtrip thì cần cả input/output browser estimates; thiếu dữ liệu giữ null, không coi đạt. Test QA 99 pass.
-- bench/calibration/ trang click cùng AudioContext, nguồn giữ RAM, không đổi thiết bị; nút fake không mic/loa. 6 test DSP pass. Chưa kiểm trang: browser plugin setup báo iab unavailable, đã theo troubleshooting; không dùng browser khác thay thế. Chưa mic/loa thật.
-- .venv đã cài deps server/app, bộ server/app/tests ở bản gộp trước L17: 39 pass/10,60s, localhost fake voice/brain, khôngAPI. Có lỗi collection pytest QA lấn owner thiếunumpy sau merge; đã cấu hình norecursedirs server/ops và chạy lại QA99pass.
-- Đã nhắn frontend timing/ping/unchanged, voice click (đồng ý đo trongbrowser; AECoff/inlatencyunknown), brain testpromote/discard/cost. Brain đang AsyncProvider/BrainEngine/BudgetLedger + orchestrator chưacommit; báo sẽ gửi API để QA test thật.
-- Tiếp: updateplan L21/L22, mockreport + WIPcommit; rerun appfake trực tiếpmain; khi runtimecommitmerge thì viết/runtest integration thật, không dùng toy runtime làm proof.
-- Commands: `.venv/bin/python -m pytest -c tests/pytest.ini`; `node --test bench/calibration/dsp.test.mjs`; `.venv/bin/python -m pytest server/app/tests -q`.
-- Ownership tests/bench/watchdog la-qa; coordmain absolute; khôngkey/API/thiếtbịâmthanh/w1:pN/w2.
+## Đang làm
+T4.4 hoàn thiện trên bản gộp. Đã merge main 296a8c6 rồi 40efb13 (L-26), HEAD QA b756b59. L-23 đã thỏa; không merge thêm nhánh WIP.
 
-- Cập nhật mới: WIP QA `6a4b9dc` đã commit; merge `6eaad44` la-brain vào la-qa để chạy runtime/ledger injectable thật, không gọiAPI. 99QA+6DSP pass; 39WSfake trực tiếp main (10,59s). Đang thêm kiểm L22 TurnBudgetGate; chờ BrainSession promote/discard. Backend Browser iab khôngcó, chưatestHTML/thiếtbị thật.
+## Bằng chứng mới
+- 7 ca tích hợp QA mới PASS: AppSession + BrainSession + Engine + AsyncProvider + Ledger thật, HTTP MockTransport, cổng voice/page giả.
+- Kiểm ảnh tĩnh xác nhận lại qua tuổi 5s, promote không gọi LLM lần hai, không upload JPEG lần hai, không phát trước final; thiếu ACK/wrong seq/timeout không gửi cache và có notice; resume hủy chờ ảnh trước HTTP/tiền; pause không xin ảnh; phí discard giữ lại và final chỉ tính một lần.
+- Sửa ca truncated-stream QA: tắt hedge riêng để assert reserve 1 attempt. Default mới bật hedge đúng L-11.
+- Bộ owner L-25 đã thay assert thời gian hẹp; lỗi trước là 44ms >40ms, đã báo brain.
+- Runner đang mở rộng session/config và --qa-root để chạy test QA chưa gộp với runtime main. Assert đường dẫn module server thuộc root được kiểm, không lẫn runtime worktree QA.
+
+## Còn lại
+Chạy đủ report mới trực tiếp main40efb13, cập nhật plan/README, commit và báo lead. Không gọi API thật, không đọc key, không thay thiết bị. Browser iab unavailable; click DSP pass không chứng minh trang hoặc đo loa/micro. G2-01..05 vẫn UNRUN cho buổi nghiệm thu T4.6.
+
+## Lệnh
+```bash
+.venv/bin/python -m pytest -c tests/pytest.ini tests -q
+.venv/bin/python -m bench.run_g2_checks --root /home/duckcy/work/live-assistant --qa-root /home/duckcy/work/live-assistant/.worktrees/la-qa --output bench/results/t4.4-main-40efb13.json
+node --test bench/calibration/dsp.test.mjs
+```
+
+## Việc đã bàn giao
+Watchdog 81b4800 được lead cherry-pick ec3367e; 76 test watchdog trên main, timer chạy bản đó. Các phần cũ T1.6/T0.2/T0.2b/T2.5 đã gộp. QA6a4b9dc/a6fd709 chứa bộ đo L-21/click, runtime budget tests và runner; chưa đủ nghiệm thu live.

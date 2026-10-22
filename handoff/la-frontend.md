@@ -1,29 +1,41 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 19:08:27 +0700
+Cập nhật: 2026-10-22 20:08:03 +0700
 
 ## Đang làm
-T2.7: tầng `/ws` phía máy chủ ở `server/app/` (L-02, L-03). Nhánh `la-frontend`, commit `8701535`.
-- Xong: khung chạy được với voice và brain giả. Gồm `protocol.py` (codec), `ws.py` (Hub: Origin, hello/welcome, vòng nhận, 4001/4003/4008, giữ phiên 10 phút), `session.py` (AppSession: controls, khung trong RAM, next_turn, frame_request), `fakes.py`, `__main__.py`. Có 35 test pytest dùng server uvicorn thật và client websockets.
-- `docs/contracts/websocket.md` đã chỉnh cho khớp code: bỏ frame_request sau welcome, thêm notice `server_error`, nói rõ thứ tự message giữa voice và brain không cố định, `turn` dùng chung một bộ đếm.
-- `server/app/README.md` mô tả giao diện đề xuất. Cần la-voice xác nhận 4 điểm (`next_turn`, VoiceSession sống theo phiên, `AudioOut`, trường của `user.utterance`). Cần la-brain xác nhận `BrainLike` cùng các hàm `ctx`.
+T4.8 (giao diện theo `docs/spec/ui-copy.md` + `bin/live-assistant`). Phần của mình đã xong, chờ review. Nhánh `la-frontend`, commit `52254df` (T4.8 chính ở `9167032`, đã merge main `55b8fa4`). T4.3 đã gộp vào main (`c754076`).
 
-## Bước tiếp theo
-1. Khi contract brain có: viết adapter `voice_factory`/`brain_factory` thật trong `server/app/` (thêm cờ `--fake` / mặc định thật), test tích hợp với fake engine của voice.
-2. `web/protocol.js` (codec JS, test chéo với `server/app/protocol.py`), nối trang vào `/ws`: gửi AUDIO_IN/FRAME_IN, phát TTS_OUT (AudioBuffer 24 kHz, đệm ≥100 ms), `tts_state`, kết nối lại với backoff, ô chữ, đèn trạng thái.
-3. Smoke Firefox headless: trang (nguồn giả) ↔ `python -m server.app` (giả) đủ một lượt nói và một lần nói chen.
+## Xong đến đâu
+- **Trang**:
+  - Phần "Trước khi bắt đầu": hướng dẫn, phạm vi, riêng tư với tên nơi nhận dữ liệu lấy từ `welcome.privacy`.
+  - Thanh trạng thái có nhãn: Hệ thống (health), Kết nối, Nghe, Nhìn ("Đang nhìn: tên cửa sổ", tên chỉ hiện trên trang), Xử lý, Chi phí.
+  - Câu chữ ui-copy cho: đếm ngược "Đang chờ bạn nói tiếp — còn N giây.", "Đã gửi câu hỏi.", "Đang nghĩ kỹ…", "Lượt này dùng model nhanh dự phòng.", soạn nền (drafting/limit), "Đang trả lời — bạn có thể nói chen." (chỉ khi `features.barge_in`), "Đã hủy câu trả lời", "Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.".
+  - Nút: "Hủy câu trả lời" (Esc), "Gửi ngay", "Chọn lại cửa sổ".
+  - Bảng câu chữ theo `notice.code`: tts_fallback, tts_fallback_local, tts_failed, budget_*, stt_dropped, slow, no_current_frame…
+  - Enter/Space chỉ gửi khi có lượt đang chờ.
+- **Server**:
+  - `GET /ready` (200 khi voice đã sẵn sàng, kể cả degraded; 503 khi chưa) và `GET /health`.
+  - Đẩy `health` xuống trang khi đổi. `welcome` có thêm `health`, `features.barge_in` (= not half_duplex), `privacy`.
+  - CSP chặt trên mọi phản hồi HTTP.
+  - `voice.notice provider_fallback` → `notice tts_fallback(_local)`; `voice.error stage=tts` → `notice tts_failed`.
+  - `tts_state` được chuyển cho cả brain (L-25).
+  - L-26: `request_frame` trả khung khi `unchanged` hợp lệ (đã làm mới `last_confirmed_mono`), trả None khi tạm dừng nhìn.
+- **bin/live-assistant**: khởi động `server.app --config config/config.toml` (hoặc `--fake`), ghi log vào `data/logs/`, chờ `/ready` (mặc định tối đa 180 s), kiểm CSP rồi mới mở Firefox thường (`--new-tab`). Đã có máy chủ thì chỉ mở trình duyệt. Ctrl+C tắt máy chủ.
+- **Hợp đồng** `docs/contracts/websocket.md`: welcome (health/features/privacy), chi phí (estimated/pending/includes_*/team_*), mã notice mới, 4.11 (health, turn_info, /ready, CSP), L-26.
+
+## Chờ người khác
+- la-brain: gửi `turn_info {turn, think_hard, draft, answered_by}`, các trường cost mới, `notice no_current_frame`; commit `RuntimeFactory`/`load_config` để mình nối brain thật vào `wiring.py` (đang chờ `make_brain_factory`).
+- la-voice: thêm `engine` vào `voice.notice provider_fallback` để trang chọn đúng câu Gemini hay Piper.
+- la-po: câu chữ cho dòng "Hệ thống" (sẵn sàng/có hạn chế/đang khởi động/lỗi) chưa có trong ui-copy; tạm dùng "Sẵn sàng", "Chạy được, có hạn chế: …", "Đang khởi động phần nghe và đọc…", "Chưa dùng được phần nghe và đọc: …".
+- Chưa làm (chưa có nguồn tín hiệu hoặc thuộc GĐ4): "Không thấy con trỏ…", "Chưa được phép gửi" (chờ thiết kế xác nhận), "Cài đặt".
 
 ## Lệnh test
 ```bash
 cd /home/duckcy/work/live-assistant/.worktrees/la-frontend
-.venv/bin/pip install -r server/app/requirements.txt         # nếu chưa có .venv
-.venv/bin/python -m pytest server/app/tests -q                # 35 test, ~10 s
-.venv/bin/python -m server.app --port 8770                    # chạy thử (voice/brain giả), http://127.0.0.1:8770/
-node --test web/tests/*.test.mjs                              # 12 unit test của trang
-node web/tests/smoke-firefox.mjs                              # Firefox headless, nguồn giả (T1.4)
+.venv/bin/python -m pytest server/app/tests -q         # 48 test
+node --test web/tests/*.test.mjs                       # 19 test
+node web/tests/smoke-ws-firefox.mjs                    # 36 kiểm tra (gồm câu chữ ui-copy)
+node web/tests/smoke-firefox.mjs                       # 10 kiểm tra
+bin/live-assistant --fake --no-browser                 # thử script chạy
 ```
-Không test nào gọi API thật hay dùng màn hình/micro thật.
-
-## Đã xong trước đó
-- T1.4 (`032c8f6`): prototype trang + `docs/spike/frontend.md`. Phần thử màn hình thật gộp vào nghiệm thu GĐ2 (L-06).
-- T2.3 (`df90354`, đã chỉnh trong `8701535`): `docs/contracts/websocket.md`.
+Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.
