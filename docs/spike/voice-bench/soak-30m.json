@@ -312,6 +312,30 @@
    "tasks": 0,
    "streams": 8,
    "asyncio_tasks": 1
+  },
+  {
+   "t_s": 750.4,
+   "turns": 1326,
+   "rejected": 5,
+   "vram_process_mib": 2180,
+   "vram_gpu_used_mib": 2395,
+   "rss_mib": 998.9,
+   "stt_ms_p50": 502.0,
+   "tasks": 0,
+   "streams": 8,
+   "asyncio_tasks": 1
+  },
+  {
+   "t_s": 780.1,
+   "turns": 1379,
+   "rejected": 5,
+   "vram_process_mib": 2180,
+   "vram_gpu_used_mib": 2395,
+   "rss_mib": 997.9,
+   "stt_ms_p50": 502.0,
+   "tasks": 0,
+   "streams": 8,
+   "asyncio_tasks": 1
   }
  ]
 }

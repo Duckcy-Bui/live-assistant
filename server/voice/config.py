@@ -76,7 +76,7 @@ class VoiceConfig:
     log_text: bool = False
     speculative_stt: bool = True   # L-17: phát user.utterance_partial ở mỗi khoảng ngừng (đã duyệt)
     end_of_turn_silence_ms: int = 5000   # L-17: chỉ chốt lượt khi im lặng chừng này
-    max_turn_s: float = 120.0            # một lượt dài nhất (có thể gồm nhiều đoạn ngừng)
+    max_turn_s: float = 0.0              # L-25: 0 = không giới hạn thời gian nói trước khi chốt lượt
     commit_words: tuple[str, ...] = ('xong', 'hết')   # L-17: nói ở cuối câu để gửi ngay
     max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
     vad: VadConfig = field(default_factory=VadConfig)
@@ -98,7 +98,7 @@ class VoiceConfig:
                   vad_trace_path=d.get('vad_trace_path'),
                   echo_tail_ms=d.get('echo_tail_ms', 300),
                   end_of_turn_silence_ms=d.get('end_of_turn_silence_ms', 5000),
-                  max_turn_s=d.get('max_turn_s', 120.0),
+                  max_turn_s=d.get('max_turn_s', 0.0),
                   commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),
                   max_partials_per_turn=d.get('max_partials_per_turn', 4),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))

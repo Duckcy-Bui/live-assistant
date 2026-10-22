@@ -154,7 +154,7 @@ class StreamingVad:
         sil_ms = self.run_sil * CHUNK_MS
         if sil_ms >= cfg.end_silence_ms:
             return self._end()
-        if len(self.utt) * CHUNK >= cfg.max_utterance_s * SR:
+        if cfg.max_utterance_s and len(self.utt) * CHUNK >= cfg.max_utterance_s * SR:
             return self._end(forced=True)
         if not self.paused and sil_ms >= cfg.early_stt_ms:
             self.paused = True
