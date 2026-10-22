@@ -21,7 +21,7 @@ from server.voice.session import VoiceSession
 from server.voice.stt import Stt
 from server.voice.tts import FakeTts
 
-from .conftest import page, run_server
+from .conftest import IDLE_THAT, page, run_server
 
 FIX = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "tts"
 CAU = "Bạn mở file README rồi chạy lệnh npm install nhé."
@@ -88,5 +88,6 @@ def test_voice_session_that_qua_ws():
             assert any(isinstance(m, TtsOut) and m.turn == turn and m.rate == 24000 for m in p.got)
             print(f"\n[đo] turn_final − speech_end = {tm['turn_final_ms'] - tm['speech_end_ms']:.0f} ms; "
                   f"playback_start − turn_final = {tm['playback_start_ms'] - tm['turn_final_ms']:.0f} ms (brain/TTS giả)")
-    with run_server(speed=1.0, think_s=0.05, voice_factory=voice_that()) as (port, _):
+    # T4.87: client test không ping; khi máy bận, STT/brain/TTS thật có thể im quá 3 s → dùng ngưỡng idle như bản chạy thật
+    with run_server(speed=1.0, think_s=0.05, voice_factory=voice_that(), idle_timeout_s=IDLE_THAT) as (port, _):
         asyncio.run(asyncio.wait_for(t(port), 40))
