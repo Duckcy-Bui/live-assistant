@@ -97,3 +97,4 @@
 - 2026-10-23 00:23 bắt đầu rà shutdown worker VieNeu (T5.20 RETRY1 fail ở restart30p), offline
 - 2026-10-23 00:25 bắt đầu T4.43: dựng lại lỗi offline (uvicorn 0.54 phát lại SIGTERM sau khi tắt êm → bỏ qua atexit → worker mồ côi); sửa supervisor/worker/dọn worker cũ
 - 2026-10-23 00:30 T4.43: đo trên GPU (GO la-lead 00:24, ~2 phút): SIGTERM/SIGKILL/khởi động lại nhanh với worker thật
+- 2026-10-23 00:38 T4.43 xong (45512d3): nguyên nhân uvicorn phát lại SIGTERM, atexit không chạy; GPU: SIGTERM 0,48 s, SIGKILL 0,23 s, khởi động lại nhanh tối đa 1 worker; GPU đã trả. Đã báo la-lead, la-qa

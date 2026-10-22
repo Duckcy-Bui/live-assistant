@@ -107,3 +107,5 @@
 - 2026-10-23T00:33:35+07:00 NhậnL38/L39/L40:duyệtngưỡngobserve/memory,inhibit=suspend,giữmặcđịnhtắt. Cậpnhậtghi chúQA vềT4.29delta keydùngchung,khôngquyphíSonnet/chấmcostriêngLA. VẫnHOLDAPI/GET0,GPU0;chỉdocs.
 
 - 2026-10-23T00:35:56+07:00 QA cậpnhật6f13198: L38duyệtbộobserve nhưng40camodelvẫnUNRUN;L40suspend;G203T4.29UNASSESSEDriêngLA vìkeydùngchung. GiữrawJSON/within_10pctfalse,khôngquy6.840đchoSonnet.4fixturetestsPASS/SHAkhớp. Configmemory/observevẫnfalse;HOLDAPI/GET0/GPU0.
+
+- 2026-10-23T00:40:17+07:00 T4.43 đãcómain(ancestor45512d3). QAkiểmargvparent-pid/socket/voice quaexecwrapper:25harnessPASS0.58s,khôngmởworker/model/GPU/API. Giữgrace10s/nvidia-smi,chờGOsoakmới.

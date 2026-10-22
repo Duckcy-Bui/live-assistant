@@ -70,3 +70,5 @@
 2026-10-23T00:33:17+07:00 — Đã nhận/đọc decisions L-38/L-39/L-40: observe/memory đã duyệt ngưỡng nhưng mặc định tắt, inhibit=suspend thuộc app. Ghi nhận lead báo usage gemini-2.5-flash cùng key; nguyên nhân T4.29 chưa xác nhận. HOLD API giữ nguyên; T4.41/42 chưa gộp, không đổi code/cờ.
 
 2026-10-23T00:36:15+07:00 — Bắt đầu patch riêng comment config memory/observe theo L-38/L-39/L-41; giữ false, không đổi runtime.
+
+2026-10-23T00:36:41+07:00 — Xong patch comment riêng d3248d67872b057bf7bb75fb1dc0c73d042955d7: chỉ2comment config/config.toml, L-38/L-39 đã duyệt, bật sau G2 theo L-41; memory/observe vẫn false. Parse TOML trước/sau bằng nhau PASS. Cherry-pick riêng, không merge HEAD có T4.41/42 đang giữ.

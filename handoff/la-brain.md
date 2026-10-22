@@ -123,3 +123,7 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Đã đọc cây chính docs/decisions.md L-38/L-39/L-40: ngưỡng/quỹ/nghiệm thu observe và memory được chủ dự án duyệt; thay thế ghi chú “chờ duyệt Q1–Q8” trước đây. Mặc định vẫn tắt, người dùng tự bật; L-40 app.inhibit=suspend, không tự sửa phần app. Duyệt thiết kế không đồng nghĩa đã nghiệm thu OBS/MEM.
 - Theo tin lead00:32 (brain chưa tự xem ảnh shop): usage lúc22:25 có nhiều gemini-2.5-flash không stream, khoảng2,6k input/tới1,9k output,15–58đ/request cùng key; lead xác nhận Live Assistant không gọi model này. Đây là bằng chứng nghi chương trình khác dùng key, chưa đủ phân bổ toàn bộ6.840đ; không quy cho phí hủy Sonnet.
 - HOLD mọi API vẫn còn tới khi chủ dự án xác nhận hoặc có key riêng và lead mở lại. Không đọc/đổi key, không sửa ledger hay bật Sonnet. T4.42/82cdf76 giữ chưa gộp; cap100đ còn đề xuất. T4.41/09369bb cũng chưa gộp. Head82cdf76 sạch, không thay code/cờ trong lượt cập nhật này. Chờ hash T4.43 nếu cần review chỉ đọc; khôngGPU/8770 trong soak.
+
+### 2026-10-23T00:36:41+07:00 — comment config L-41
+- Commit riêng `d3248d67872b057bf7bb75fb1dc0c73d042955d7`, chỉ2comment config/config.toml. Memory đã duyệt L-39, observe đã duyệt L-38; bật cờ tổng ngay sau nghiệm thu G2 theo L-41. Giá trị cả2vẫnfalse. TOML parse trước/sau bằng nhau PASS; không cần chạy lại suite cho comment.
+- Lead cherry-pick RIÊNG hash này nếu cần gộp: parent có T4.41/09369bb và T4.42/82cdf76 chưa được gộp. Không merge HEAD la-brain. Không API/GPU/8770. Nhánh sạch; tiếp chờ review T4.43 khi có hash.

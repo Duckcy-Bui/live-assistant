@@ -1,19 +1,16 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:35:12 +0700.
+Cập nhật: 2026-10-23 00:38:06 +0700.
 
-## T5.29 ĐANG SỬA THEO REVIEW L-38..L-41 — KHÔNG PICK HASH CŨ
+## T5.29 xong — HASH MỚI THAY BẢN CŨ, CHỜ REVIEW
 
-- Lead chưa gộp 1d1e3f0, yêu cầu gửi bản mới thay thế. Đang sửa PROJECT-RULES.md và ui-copy mục 15 theo L-41. Q1–Q8 đã duyệt, (b) đã chọn; cả hai tính năng mặc định tắt, chỉ mở sẵn sau buổi G2. Tiền key chung chưa tách LA; nghi chương trình khác gọi gemini-2.5-flash, phí hủy Sonnet vẫn chưa xác nhận. HOLD không đổi, thêm việc key riêng. Sẽ amend commit T5.29 để lead chỉ cherry-pick một hash mới đầy đủ; không sửa code/API/GPU.
-
-## Bản T5.29 trước review mới (1d1e3f0, chưa gộp)
-
-- **1d1e3f01f21f2be4b5e37f9f769de7eb8bae9a3b**, chỉ PROJECT-RULES.md trên nhánh la-po; sửa file gốc theo giao việc rõ của lead. TASKS review. Giữ đủ **53 mã mục đúng thứ tự**, E/R/Q/S nguyên byte. Không đụng code cây chính hoặc phần soak.
-- B3/B9: Sonnet tạm tắt, cả nghĩ kỹ/kĩ dùng Haiku; B4 VieNeu chính Ngọc Huyền → gpt-4o-mini-tts shop → Piper, chữ vẫn ra ngoài nếu shop request mở. B6/B8: hình mới nhất/cache/lượt so sánh L-33, soạn nền 40đ L-27. A1 phiên liên tục L-34; C2 bảng tiền L-35; C3 HOLD vẫn giữ qua ngày mới.
-- C: ~17.450đ/87% theo mốc L-36 22:33, từ 18:40, không nhận là số chốt cuối ngày. L-31 phí hủy Gemini 1.911/3.822đ, tổng thí nghiệm5.799đ; L-36 shop6.840,52 vs app456,37 lệch93,33%, nghi Sonnet nhưng chưa xác nhận. Không cộng lại các khoảng đo vào tổng. Đối chiếu docs/decisions.md và bench/results/T4.29-REPORT.md, không truy vấn shop.
-- D: GĐ2 tự test, chưa nghiệm thu/còn lỗi và giọng thật/loa-micro/cửa sổ/con trỏ/đối soát; GĐ3 ngưỡng3,5/10/0,5 giây/7.000đ; giữ các mốc ngày kế hoạch là dự kiến. Thêm chờ Q1–Q8 (8 câu chính sách, phân biệt Q giám sát), chọn giữ máy thức(a)/(b), log22:20–22:31, giờG2, giờreboot. Không tự hỏi chủ dự án.
-- Kiểm: git show --check 1d1e3f0; UTF-8/bảng/link/53mã/suffix E/R/Q/S nguyên/diff đúng1file; v4 nguyên so23e4712 vàchưa là ancestor main. Không API/key/GPU/server/model/thiết bị/browser, CUDA_VISIBLE_DEVICES rỗng,0đ.
-- Đang báo lead qua Herdr; bước tiếp chờ review/cherry-pick riêng **1d1e3f0**, không merge la-po vì v4 23e4712 vẫn giữ ngoài main. Các commit docs trước đã được lead cherry-pick: 316fb2a→3962457, e697332→ac32ab4, 091c816→e15b805.
+- **333c857285b38270ff8cab7134221805840e0f23** THAY **1d1e3f0**, đã amend bản cuối chưa gộp theo yêu cầu lead chỉ cherry-pick bản mới. **Chỉ pick 333c857**, không pick lại 1d1e3f0 và không merge la-po vì prompt v4 23e4712 vẫn giữ ngoài main. Đúng 2 docs: PROJECT-RULES.md và docs/spec/ui-copy.md; TASKS review.
+- Giữ đủ 53 mã mục theo thứ tự, toàn bộ E/R/Q/S nguyên byte. B3/B9 Haiku, Sonnet tạm tắt L-36; B4 VieNeu chính Ngọc Huyền → shop → Piper, chữ gửi khi request shop mở; B8 40đ; A1 phiên liên tục, C bảng tiền và HOLD không tự gỡ qua ngày mới.
+- L-38/L-39: Q1–Q8 đã duyệt, cả hai mặc định tắt; L-40 đã chọn (b) chỉ chặn tự ngủ; đã bỏ các việc này khỏi mục chờ. L-41: chỉ mở cờ tổng sau buổi nghiệm thu GĐ2, không tự bật chế độ của phiên/hồ sơ. Mục chờ còn log shop, key riêng LA, giờ G2, giờ reboot. Đã duyệt không nhận là nghiệm thu đạt.
+- C: ~17.450đ/87% tại mốc 22:33 từ 18:40 là số trên key chung, chưa tách riêng LA/chốt cuối ngày. L-31 phí Gemini đã đo; L-36 shop 6.840,52đ vs app 456,37đ, lệch 93,33%. Theo ảnh usage chủ dự án do lead báo lại, nhiều request gemini-2.5-flash lúc 22:25 không từ LA; **nghi do chương trình khác dùng chung key; nghi phí huỷ Sonnet chưa xác nhận**, không gán nguyên nhân chắc chắn. Vẫn HOLD đến khi owner xác nhận hoặc có key riêng và lead mở lại.
+- ui-copy mục 15: chốt nguyên câu frontend 9e68bdf **“Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2.”** khi cờ tổng còn tắt. Khi mở sẵn: **“Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt.”** Phân biệt mở sẵn với chế độ thực sự bật. Không sửa web/server/config giữa soak.
+- Kiểm: git show --check 333c857; UTF-8/bảng/link, 53 mã/E-R-Q-S nguyên, danh sách chờ đúng 4 việc, câu L-41 khớp, diff đúng 2 docs. v4 nguyên so 23e4712/chưa ancestor main; 1d1e3f0 chưa ở main khi amend. Không API/key/GPU/server/model/thiết bị/browser; kiểm Python với CUDA_VISIBLE_DEVICES rỗng, 0đ.
+- Đã báo lead/frontend qua Herdr; đọc lại cả hai có output mới và ô nhập trống. Bước tiếp chờ review. Các docs trước đã gộp: 316fb2a→3962457, e697332→ac32ab4, 091c816→e15b805. Không cần gộp lại.
 
 ## T5.28 xong — CHERRY-PICK DOCS RIÊNG
 
