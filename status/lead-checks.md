@@ -19,3 +19,4 @@
 2026-10-22T20:34:52+07:00 la-lead cron: 5 agent la-* working, đã nhận T4.10/T4.13/T4.14 lúc 20:34 (la-brain T4.11, la-qa T4.12 chưa ghi status mới). Không ai hết quota/treo. Server thử đã tắt, GPU trống.
 2026-10-22T20:47:29+07:00 la-lead cron: la-frontend done T4.13 → gộp d9a7cae, giao T5.2. la-po T4.15, la-voice T4.10, la-brain T5.1, la-qa T4.12 (chờ T4.10) đang chạy. Không ai hết quota/treo.
 2026-10-22T20:58:06+07:00 la-lead: gộp T4.10 (ec81427), QA T4.12 test (abffabd), L-29 (b514192). GO GPU cho la-qa chạy bench 16 lượt baseline. la-voice T4.16 offline, la-brain T5.1, la-frontend T5.2, la-po T5.3.
+2026-10-22T20:59:44+07:00 la-lead cron: la-frontend done T5.2 → gộp 97c815c, giao T5.4. la-qa có GO GPU (8770 chưa bật lúc 20:59), la-voice T4.16, la-brain T5.1, la-po T5.3 đang chạy. Không ai hết quota/treo.

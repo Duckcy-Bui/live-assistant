@@ -36,3 +36,6 @@ Bench db83c59/a1ac26c đã được lead review. Thứ tự main: T4.10 rồi nh
 
 ## Chờ tín hiệu tiếp tục — 2026-10-22T20:53:56+07:00
 Giữ nguyên mã đã review, HEAD QA a1ac26c. Chưa nhận **GO GPU**, chưa bật8770, chưa chạy16lượt/API. T4.12 chưa hoàn thành phầnlive. Lead sẽ gộpT4.10 rồiQA và gửi hashSERVER_REV; khi nhận mới chạy launcher từcâychính, saukếtthúcCtrl+CterminalQA/kiểm8770vàGPU. Đã đọc tiếnđộla-voice20:52: owner cònhoànthiệnđiềukhiểnlượt; khôngcanthiệp.
+
+## GO GPU — 2026-10-22T20:58:35+07:00
+Lead đã cấp GO GPU20:58, SERVER_REV=b514192. Đã kiểm8770trống/GPUkhôngprocess; được bật đúng launcher từ cây chính và chạy16lượt baseline trướcL29. XongCtrl+C đúngsessionQA, kiểm8770vàGPUrồibáo. Không sửa config hay thiếtbị.
