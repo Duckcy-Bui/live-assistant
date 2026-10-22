@@ -155,6 +155,14 @@ class ConfigTests(unittest.TestCase):
 class DrainConfigTests(unittest.TestCase):
     setUp=ConfigTests.setUp
     altered=ConfigTests.altered
+    def test_l44_after_text_bound_default_and_validation(self):
+        key='total_after_text_timeout_s = 30.0'
+        self.assertEqual(load_config(self.config).policy.total_after_text_timeout_s,30)
+        self.assertEqual(self.altered(key,'# '+key).policy.total_after_text_timeout_s,30)
+        self.assertEqual(self.altered(key,'total_after_text_timeout_s = 12').policy.total_after_text_timeout_s,12)
+        for value in ('11.9','30.1','0','-1','true','nan','inf','"30"'):
+            with self.subTest(value=value),self.assertRaises(ConfigError):
+                self.altered(key,'total_after_text_timeout_s = '+value)
     def test_l36_policy_defaults_and_rejected_thresholds(self):
         policy=load_config(self.config).policy
         self.assertEqual(policy.heavy_model,policy.light_model)

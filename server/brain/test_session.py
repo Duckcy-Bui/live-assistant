@@ -133,8 +133,16 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('speculative_discarded', [e['type'] for e in self.traces])
 
     async def test_l22_normalization_settle_and_four_drafts_then_final(self):
-        too_early={**self.partial(), 'speech_end_mono_ns':time.monotonic_ns()-450_000_000}
-        await self.brain.on_voice_event(too_early)
+        from unittest.mock import patch
+        from server.brain.testing_timers import ManualTimers
+        self.engine.timers=ManualTimers()
+        self.provider.release.set()  # Không dùng delay1ms cho nội dung luôn sẵn.
+        self.ctx.controls['vision']='off'  # Test cửa L22, không phụ thuộc tuổi ảnh.
+        now=10_000_000_000
+        # CPU bị treo >250ms không biến input450ms thành đủ700ms.
+        with patch('server.brain.session.time.monotonic_ns',return_value=now):
+            too_early={**self.partial(), 'speech_end_mono_ns':now-450_000_000}
+            await self.brain.on_voice_event(too_early)
         self.assertEqual(self.provider.calls, 0)
         for i in range(4):
             await self.brain.on_voice_event(self.partial(i+1, f'Câu {i}'))
@@ -143,7 +151,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.brain.on_voice_event(self.partial(5, 'CÂU 3!!!'))
         await self.brain.on_voice_event(self.partial(6, 'Câu khác'))
         self.assertEqual(self.provider.calls,4)
-        await self.final(self.partial(6, 'Câu khác'))
+        final={**self.partial(6, 'Câu khác'),'type':'user.utterance',
+               'from_partial_revision':6,'turn_final_ms':time.time()*1000}
+        await self.brain.on_voice_event(final)
+        # Không có mốc chờ3s thật ở helper; chỉ đợi completion của generation.
+        await self.brain.draft.task
         self.assertEqual(self.provider.calls,5)
 
     async def test_cancel_live_draft_estimates_cost_and_two_active_ceiling(self):
