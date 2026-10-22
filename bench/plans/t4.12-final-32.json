@@ -174,5 +174,6 @@
     "think": 2
   },
   "acceptance": "UNASSESSED",
-  "requires": "new GO GPU and SERVER_REV from la-lead after voice releases8770/GPU"
+  "requires": "L31 HOLD: explicit API resume from la-lead, T4.19/L30 and T4.20 merged, then new GO GPU/SERVER_REV",
+  "audio_timestamp": "L30 end-of-packet send time after full20ms"
 }

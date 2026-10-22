@@ -102,6 +102,27 @@ def test_client_counts_audio_samples_from_packets_without_saving_pcm():
     assert len(scheduled) == 1
 
 
+def test_l30_mic_waits_for_full_packet_and_timestamps_at_send(monkeypatch):
+    clock, sent = [1000.0], []
+    class StopMic(Exception):
+        pass
+    class Socket:
+        async def send(self, packet):
+            sent.append((clock[0], P.decode_binary(packet)))
+            if len(sent) == 2:
+                raise StopMic()
+    async def sleep(seconds):
+        clock[0] += seconds * 1000
+    monkeypatch.setattr(P, 'now_ms', lambda: clock[0])
+    monkeypatch.setattr(live.asyncio, 'sleep', sleep)
+    with pytest.raises(StopMic):
+        asyncio.run(Page(Socket()).mic())
+    assert [t for t, _ in sent] == [1020, 1040]
+    assert [packet.t_ms for _, packet in sent] == [1020, 1040]
+    assert [packet.seq for _, packet in sent] == [0, 1]
+    assert all(len(packet.pcm) == 640 for _, packet in sent)
+
+
 def seed_ledger(path, amount):
     with sqlite3.connect(path) as conn:
         conn.execute('CREATE TABLE requests(day TEXT, amount TEXT, status TEXT)')

@@ -152,12 +152,14 @@ class Page:
         t0 = P.now_ms()
         i = 0
         while True:
-            t = t0 + 20 * i
+            # L-30: đủ20ms audio mới có gói; timestamp là lúc gửi/nhận gói,
+            # không phải mốc bắt đầu20ms nằm trước đó.
+            t = t0 + 20 * (i + 1)
             await asyncio.sleep(max(0.0, (t - P.now_ms()) / 1000))
             chunk = bytes(self.queue[:CHUNK])
             del self.queue[:CHUNK]
             chunk = chunk.ljust(CHUNK, b"\x00")
-            await self.ws.send(P.encode_audio_in(self.audio_seq, chunk, t))
+            await self.ws.send(P.encode_audio_in(self.audio_seq, chunk, P.now_ms()))
             self.audio_seq += 1
             i += 1
 
