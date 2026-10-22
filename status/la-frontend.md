@@ -83,3 +83,4 @@
 - 2026-10-23 02:59:30 +0700 — T4.64 xong: d37eac8 (9 chỗ lệch hướng dẫn ↔ trang).
 - 2026-10-23 03:02:28 +0700 — bắt đầu T4.65 (Space/Enter sau khi bấm chuột; câu thinking_deep FakeBrain). Chỉ code + unit (Soak 4).
 - 2026-10-23 03:03:43 +0700 — T4.65 code: d26f8bd (unit 50/50). Chờ soak xong để chạy smoke.
+- 2026-10-23 03:05:58 +0700 — 088d8cf: tooltip Gửi ngay (la-po 84db85f).

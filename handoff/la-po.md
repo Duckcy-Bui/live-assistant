@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 02:55:55 +0700.
+Cập nhật: 2026-10-23 03:05:46 +0700.
+
+## T4.64 phần PO xong — chỉ gộp commit docs này (2026-10-23 03:05:46 +0700)
+
+- **84db85fb6cfb801a1a44c03672e3c87d74786be7**, đúng 4 docs: daily-use-card.md, user-guide.md, g2-owner-session.md, ui-copy.md. Chốt đủ 9 điểm theo báo cáo frontend **d37eac8**, DOM nguồn **fbd4dad**; chỉ đọc báo cáo/mã, không tự chạy DOM hoặc thiết bị. **Chỉ cherry-pick 84db85f**, không merge la-po vì v5 **21a2581** đang giữ ngoài main.
+- Luồng đúng: chọn hồ sơ/chia sẻ nguồn → Bắt đầu → cho phép micro nếu Firefox hỏi; Dừng phiên tắt cả chia sẻ, mở lại chọn nguồn lại nếu cần nhìn rồi Bắt đầu. Gửi ngay bằng nút khi đếm ngược hoặc bấm chỗ trống rồi Enter/Space; trên nút phím thao tác nút đó. Ô nhập giữ Enter gửi chữ/Space dấu cách. ui-copy chốt tooltip để frontend áp, không sửa web/code.
+- Đồng bộ nhãn tiền/credit CSV/Mức dùng quy đổi, notice Haiku nguyên văn, đường Đo đạc → Màn hình → Khung gửi gần nhất, vạch micro sau Bắt đầu/khi đang nghe. Trong các docs này bỏ HOLD tuyệt đối/key chung hiện hành đã cũ, dùng key riêng/GO từng lần theo L-43; không đổi quyền hay trần API.
+- Kiểm offline: 35 link/anchor, bảng/UTF-8/fence, 9 đề xuất, phạm vi đúng 4 docs; diff/show --check đạt. V5 nguyên byte so 21a2581, worktree sạch. Không API/server/browser/DOM/GPU/model/8770/thiết bị/key, 0đ. Chưa kiểm runtime độc lập, vẫn cần frontend áp tooltip/test.
+- Tiếp theo báo lead/frontend hash docs để review; v5 CHƯA gộp/CHƯA đo, chỉ dùng sau lead quyết định phương án dự phòng. Không tự chạy đo Haiku 5.5 hoặc dùng GO của ai khác.
 
 ## T4.63 xong — GIỮ NGOÀI MAIN; tiếp rà T4.64 (2026-10-23 03:01:39 +0700)
 
@@ -186,3 +194,5 @@ for key, profile in load_profiles(Path('profiles')).profiles.items():
 PY2
 git status --short --branch
 ```
+
+- 2026-10-23 03:05:53 +0700 — Đã gửi 21a2581 (giữ ngoài main) và 84db85f (docs riêng) cho lead; frontend đã nhận chốt tooltip T4.64, đọc lại thấy ô nhập frontend trống. Không chạy thêm API/runtime.

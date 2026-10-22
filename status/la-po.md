@@ -99,3 +99,5 @@
 - 2026-10-23 02:55:55 +0700 — Bắt đầu T4.63: ứng viên prompt v5 dự phòng cho Haiku4.5 nếu Haiku5.5 không dùng được; chỉ sửa profiles/docs trên la-po, chưa gộp/chưa đo. Nhắm C03/D01/D02/N03, giữ manifest/initial_prompt, không API/GPU/8770/key.
 
 - 2026-10-23 03:01:39 +0700 — Xong T4.63: 21a25817769fe89ff6049c1838381f7fb479d5da, 4 tệp prompt + docs/spec/t4.63-prompt-v5.md; CHƯA gộp/CHƯA đo. Loader nạp đúng, prompt ghép2088/2355/2306/2012 byte, dưới2400. Giữ manifest/Whisper/chung.md, không API/GPU/8770/key,0đ. Tiếp nhận rà hướng dẫn T4.64 từ frontend, docs riêng.
+
+- 2026-10-23 03:05:46 +0700 — Xong phần PO T4.64: 84db85fb6cfb801a1a44c03672e3c87d74786be7, chốt 9 điểm frontend d37eac8 trong 3 hướng dẫn + ui-copy; sửa mô tả HOLD/key chung đã cũ theo L-43. Kiểm 35 link/anchor, bảng/UTF-8/phạm vi/diff đạt; không tự chạy DOM/API/GPU/8770. V5 21a2581 nguyên, CHƯA gộp/CHƯA đo; chỉ cherry-pick 84db85f cho docs.

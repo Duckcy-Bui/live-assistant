@@ -96,3 +96,5 @@
 2026-10-23T03:00:15+07:00 — Xong offline T4.60 phần 1 + T4.61, commit 9538a1e72047af68453086a99d96aa74132f6520, parent f60bca6; chờ review. 267 test + 154 subtest PASS 27,38 s. Nhóm giá từng model, preflight từ chối thiếu/sai giá; header_ms trace. Policy vẫn Haiku 4.5. T4.60 phần 2 chờ GO, chưa gọi API/pricing/usage, không key/GPU/8770.
 
 2026-10-23T03:02:19+07:00 — Bắt đầu T4.60 phần 2 theo GO lead03:01: đúng 1 POST Haiku5.5/ảnh docs-02 JPEG90/max_tokens60/cap20đ, usage trước/sau, key riêng; không retry/model khác/GPU/8770. Đã fast-forward worktree tới main a36de7c, không đổi code main. Sau probe sửa Timers.monotonic theo loop.time ở commit riêng.
+
+2026-10-23T03:05:56+07:00 — Xong T4.60 probe theo GO03:01: c1c06b4, đúng1POST Haiku5.5, HTTP503/header330,465ms, TTFT/usage null/answer rỗng; dừng không retry. Shop delta0đ, ledger giữ unknown18,7403125đ, không tự release. Slot API đã trả. Commit riêng b867b3d đổi Timers.monotonic sang loop.time, 24test offline PASS1,71s; chờ review/gộp sau soak. Không GPU/8770, không đổi code main.
