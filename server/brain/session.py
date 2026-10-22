@@ -111,7 +111,7 @@ class BrainSession(CommandRuntime):
                 self.drain_notice_at = now
                 task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
                     'code': 'llm_drain_incomplete',
-                    'message': 'Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần.'}))
+                    'message': 'Chi phí chưa được xác nhận đủ. Đang tạm tính cả khoản dự phòng; cần đối soát với shop.'}))
                 task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
         engine.trace = record
         self.observer = Observer(self, observe_policy)
@@ -165,7 +165,8 @@ class BrainSession(CommandRuntime):
         if snap['warn']:
             await self.ctx.send({'type': 'notice', 'level': 'error' if snap['blocked'] else 'warn',
                                  'code': 'budget_100' if snap['blocked'] else 'budget_80',
-                                 'message': 'Tiền API (gồm phần chưa đối soát) đã tới ngưỡng ngân sách.'})
+                                 'message': ('Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.' if snap['blocked']
+                                             else 'Đã tới mức cảnh báo chi phí. Phiên vẫn bật.')})
 
     def _frame(self, *, check_age=True):
         if not self.ctx.active or self.ctx.controls.get('vision') != 'on':
@@ -302,9 +303,9 @@ class BrainSession(CommandRuntime):
             d.gate.promote()
             if d.heavy:
                 await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'thinking_deep',
-                                     'message': ('Đang dùng model nhanh cho câu hỏi này.'
-                                                 if self.engine.policy.heavy_model == self.engine.policy.light_model
-                                                 else 'Đang nghĩ kỹ.')})
+                                     'message': ('Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng.'
+                                                 if self.engine.policy.heavy_model.startswith('claude-haiku-')
+                                                 else 'Đang nghĩ kỹ…')})
             if d.frame_unavailable:
                 await self._frame_notice(d)
             for text in d.buffered:
@@ -356,7 +357,7 @@ class BrainSession(CommandRuntime):
 
     async def _frame_notice(self, d):
         await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'frame_unavailable',
-                             'message': 'Không có ảnh hiện tại.'})
+                             'message': 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.'})
 
     async def _refresh_frame(self, d):
         if self.ctx.active and self.ctx.controls.get('vision') == 'on':
