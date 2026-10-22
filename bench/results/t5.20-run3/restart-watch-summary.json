@@ -1,0 +1,27 @@
+{
+  "old_server": 1029113,
+  "old_worker": 1029247,
+  "samples": 271,
+  "first_gpu_zero": {
+    "at": "2026-10-22T18:13:09.779033+00:00",
+    "elapsed_s": 1801.6500313282013,
+    "old_server_alive": false,
+    "old_worker_alive": false,
+    "gpu": [],
+    "wall_mono_difference_s": -6.653603122686036e-05
+  },
+  "restart_action": {
+    "at_s": 1800,
+    "type": "server_restart",
+    "expect": "new-session-auto-with-same-controls",
+    "actual_elapsed_s": 1800.6522938389999,
+    "before_visibility": "hidden",
+    "after_visibility": "hidden",
+    "before_session": "s_65d77f5671940716",
+    "after_session": "s_bd81056cfc927823"
+  },
+  "gpu_clear_upper_bound_s": 0.9977374892014268,
+  "within_5s_upper_bound": true,
+  "max_abs_wall_mono_difference_s": 0.0002418469994154293,
+  "method": "first GPU-empty query completion minus pre-SIGTERM action start (upper bound)"
+}
