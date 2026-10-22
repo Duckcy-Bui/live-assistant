@@ -1,0 +1,74 @@
+[
+ {
+  "chars": 21,
+  "first_s": 5.67,
+  "audio_s": 1.8,
+  "res": "ok"
+ },
+ {
+  "chars": 58,
+  "first_s": 1.28,
+  "audio_s": 3.5,
+  "res": "ok"
+ },
+ {
+  "chars": 119,
+  "first_s": 10.06,
+  "audio_s": 6.9,
+  "res": "ok"
+ },
+ {
+  "chars": 197,
+  "first_s": 9.64,
+  "audio_s": 11.7,
+  "res": "ok"
+ },
+ {
+  "chars": 21,
+  "first_s": 2.61,
+  "audio_s": 1.75,
+  "res": "ok"
+ },
+ {
+  "chars": 58,
+  "first_s": 1.33,
+  "audio_s": 3.95,
+  "res": "ok"
+ },
+ {
+  "chars": 119,
+  "first_s": 5.51,
+  "audio_s": 7.8,
+  "res": "ok"
+ },
+ {
+  "chars": 197,
+  "first_s": 2.48,
+  "audio_s": 11.35,
+  "res": "ok"
+ },
+ {
+  "chars": 21,
+  "first_s": 3.02,
+  "audio_s": 3.8,
+  "res": "ok"
+ },
+ {
+  "chars": 58,
+  "first_s": 2.82,
+  "audio_s": 3.45,
+  "res": "ok"
+ },
+ {
+  "chars": 119,
+  "first_s": 5.34,
+  "audio_s": 8.55,
+  "res": "ok"
+ },
+ {
+  "chars": 197,
+  "first_s": 6.3,
+  "audio_s": 12.3,
+  "res": "ok"
+ }
+]
