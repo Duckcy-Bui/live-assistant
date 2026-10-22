@@ -2,7 +2,6 @@
 from dataclasses import fields
 from datetime import datetime
 import json
-import math
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,54 +15,15 @@ from .ledger import BudgetLedger
 from .profiles import load_profiles
 from .providers import ProviderError, Usage
 from .session import BrainSession
+from .usage_estimation import jpeg_dimensions, reserve_request
 
 
-def jpeg_dimensions(data):
-    """Chỉ đọc marker JPEG trong RAM; không decode/lưu ảnh."""
-    if not data.startswith(b'\xff\xd8') or len(data) > 2_000_000:
-        raise ProviderError('invalid_frame')
-    i = 2
-    while i + 4 <= len(data):
-        if data[i] != 255:
-            raise ProviderError('invalid_frame')
-        while i < len(data) and data[i] == 255:
-            i += 1
-        if i >= len(data): break
-        marker = data[i]; i += 1
-        if marker in {0xD8, 0xD9, 0x01} or 0xD0 <= marker <= 0xD7:
-            continue
-        if i + 2 > len(data): break
-        length = int.from_bytes(data[i:i+2], 'big')
-        if length < 2 or i + length > len(data): break
-        if marker in {0xC0, 0xC1, 0xC2} and length >= 8:
-            h = int.from_bytes(data[i+3:i+5], 'big')
-            w = int.from_bytes(data[i+5:i+7], 'big')
-            if not 0 < w <= 1280 or not 0 < h <= 1280:
-                raise ProviderError('frame_dimensions')
-            return w, h
-        if marker == 0xDA: break
-        i += length
-    raise ProviderError('invalid_frame')
-
-
-def reserve_request(rate, prompt, system, image, history, max_tokens, exchange=3250):
-    # Dự phòng theo byte UTF-8 + envelope; ảnh JPEG <=1280px dự phòng theo diện tích (tối thiểu1600 token).
-    # Đây là ước tính admission, không phải hoá đơn; usage vượt dự phòng vẫn ghi đủ.
-    input_bound = 256 + len(prompt.encode()) + len(system.encode())
-    input_bound += sum(len(m['content'].encode()) + 128 for m in history)
-    if image is not None:
-        width, height = jpeg_dimensions(image)
-        input_bound += max(1600, math.ceil(width * height / 512) + 128)
-    conservative = dict(rate)
-    conservative['input'] = max(rate['input'], rate.get('cacheWrite') or 0, rate.get('cacheRead') or 0)
-    return estimate(Usage(input_bound, max_tokens), conservative,
-                    adjustment=rate.get('adjustment', 1), credit_to_vnd=exchange)['vnd']
 
 
 class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
-              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id'}
+              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes'}
     def __init__(self, path, *, group, pricing_version):
         self.path, self.group, self.version = Path(path), group, pricing_version
         self.path.parent.mkdir(parents=True, exist_ok=True)

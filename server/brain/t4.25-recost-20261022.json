@@ -1,0 +1,67 @@
+{
+  "mode": "offline_counterfactual",
+  "acceptance": "UNASSESSED",
+  "shop_delta_vnd": 604.383,
+  "original_total_vnd": 695.611215,
+  "tts_repriced_total_vnd": 683.203027,
+  "tts_repriced_diff_pct": 13.041403712546515,
+  "old_unknown_llm_vnd": 95.411875,
+  "cancelled_llm": [
+    {
+      "attempt_id": "bfe16a0f-81a8-45e1-8ad6-ec8ab46642fa",
+      "case_id": "C01",
+      "turn": 1,
+      "old_reserved_vnd": 20.6171875,
+      "input_usage": null,
+      "output_bytes_observed": 0,
+      "input_bound_recovered": 4435,
+      "fallback_estimated_vnd": 14.41375,
+      "basis": "request_bound; no received text per ttft_ms=null; no historical usage retained"
+    },
+    {
+      "attempt_id": "8990fc85-79aa-4b85-ab16-d10385e26a0e",
+      "case_id": "C03",
+      "turn": 3,
+      "old_reserved_vnd": 24.838125,
+      "input_usage": null,
+      "output_bytes_observed": 0,
+      "input_bound_recovered": 5474,
+      "fallback_estimated_vnd": 17.7905,
+      "basis": "request_bound; no received text per ttft_ms=null; no historical usage retained"
+    },
+    {
+      "attempt_id": "70dc3f99-4b14-46fd-a690-7bc3781b72c1",
+      "case_id": "G02",
+      "turn": 18,
+      "old_reserved_vnd": 21.515,
+      "input_usage": null,
+      "output_bytes_observed": 0,
+      "input_bound_recovered": 4656,
+      "fallback_estimated_vnd": 15.132,
+      "basis": "request_bound; no received text per ttft_ms=null; no historical usage retained"
+    },
+    {
+      "attempt_id": "f24e625c-dae1-40fc-a4f6-3220aeabfb4c",
+      "case_id": "N01",
+      "turn": 24,
+      "old_reserved_vnd": 28.4415625,
+      "input_usage": null,
+      "output_bytes_observed": 0,
+      "input_bound_recovered": 6361,
+      "fallback_estimated_vnd": 20.67325,
+      "basis": "request_bound; no received text per ttft_ms=null; no historical usage retained"
+    }
+  ],
+  "fallback_llm_estimated_vnd": 68.0095,
+  "projected_total_vnd": 655.800652,
+  "projected_diff_pct": 8.507461659245877,
+  "projected_within_10pct": true,
+  "limitations": [
+    "Log cũ không có message_start usage; dự báo giả sử cả 4 request thiếu usage đầu.",
+    "Input bound bảo thủ từ request, output nhận được 0; server có thể đã sinh token chưa gửi tới client.",
+    "TTS theo phép quy đổi offline 34d9d42; không phải hóa đơn từng request.",
+    "Không sửa ledger thật, không sửa bench gốc; cần lượt được cho phép sau này để nghiệm thu G2-03."
+  ],
+  "source_result": "t4.12-final-20261022-32.json",
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2"
+}
