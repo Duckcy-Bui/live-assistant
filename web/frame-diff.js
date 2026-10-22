@@ -8,7 +8,7 @@ export const MAC_DINH = {
   nguongTiLe: 0.01,    // màn hình "đổi đáng kể" khi ≥1% điểm ảnh thu nhỏ đổi
   choOnDinhMs: 3000,   // đang cuộn/gõ liên tục thì vẫn gửi sau tối đa 3 s
   canhDaiToiDa: 1280,  // JPEG cạnh dài ≤1280 px
-  chatLuongJpeg: 0.7,
+  chatLuongJpeg: 0.9,  // T4.39: token ảnh tính theo số điểm ảnh, không theo độ nén; máy chủ gửi welcome.frame.jpeg_quality
 };
 
 // Kích thước ảnh JPEG: giữ tỉ lệ, cạnh dài không quá `canhDai`, không phóng to.

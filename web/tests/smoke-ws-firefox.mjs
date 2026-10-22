@@ -94,6 +94,7 @@ try {
   await choDen(`window.__laSoDo().dem.xong > ${xongShop}`, 10);
   ghi('ui-copy 13: "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." + dòng tiền có data-tts-text-sent',
     await choDen("document.getElementById('thong-bao').textContent === 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.' && document.querySelectorAll('#bt-bang tr[data-tts-text-sent]').length === 1 && document.querySelector('#bt-bang tr[data-tts-text-sent] td[data-cot=tts]').textContent.endsWith('Đã gửi chữ sang dịch vụ đọc của shop')", 5));
+  ghi('T4.39: trang dùng jpeg_quality 0.9 từ welcome.frame', await chay('window.__laSoDo().cauHinh.chatLuongJpeg') === 0.9);
   // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
   const anh = await chay('JSON.stringify(window.__laTien())');
   const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");

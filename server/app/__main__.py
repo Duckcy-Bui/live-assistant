@@ -119,6 +119,12 @@ def main() -> None:
         cfg.inhibit_cmd_for = lambda _mode: list(lenh_thu)
         if cfg.inhibit_cmd is not None:
             cfg.inhibit_cmd = list(lenh_thu)
+    # T4.39: chất lượng JPEG khung gửi lên (trang lấy từ welcome.frame.jpeg_quality).
+    q = app_cfg.get("jpeg_quality", cfg.frame["jpeg_quality"])
+    if isinstance(q, bool) or not isinstance(q, (int, float)) or not 0.5 <= q <= 1.0:
+        print(f"Lỗi cấu hình: [app].jpeg_quality phải là số trong 0.5–1.0, nhận {q!r}", file=sys.stderr)
+        sys.exit(EXIT_CAU_HINH)
+    cfg.frame = {**cfg.frame, "jpeg_quality": float(q)}
     # T5.4: token cho bin/la-ctl (phím tắt GNOME); file quyền 600, tạo lần đầu.
     cfg.control_token_path = Path(app_cfg.get("control_token_path", "~/.config/live-assistant/control-token")).expanduser()
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):
