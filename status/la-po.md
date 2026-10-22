@@ -121,3 +121,5 @@
 - 2026-10-23 04:35:10 +0700 — XONG T4.77: 0bd5925, docs/spec/t4.77-limits-review.md; 7/10,14/20 ý, chưa đạt10/10. L05/L06/L07 mỗi ca0/2 và critical,STT đúng; actual_setup10/10/11WS/25+6ACK/11artifact SHA/link/điểm đều đối chiếu offline. Không API/GPU/server/key,0đ. Chờ lead review; chỉ pick docs riêng.
 
 - 2026-10-23 04:35:59 +0700 — BẮT ĐẦU T4.79: ứng viên v6 =v5+ba giới hạn chung (con trỏ/phạm vi cửa sổ/vùng che), giữ ngoài main; kiểm ngắn và đối chiếu20ca,khôngAPI/GPU/server. V5 đã vào main6986c62 theo lead; chỉ gửi commit v6 riêng.
+
+- 2026-10-23 04:40:07 +0700 — XONG T4.79 ứng viên v6: c309ec68da605bc74e23d923aa5c42e5cd61e1fb, profiles/system.md + docs/spec/t4.79-prompt-v6.md; CHƯA GỘP/CHƯA ĐO. Ba giới hạn chung con trỏ/phạm vi/vùng che; code/Nest/docs/chung ghép2131/2398/2349/2055byte. Loader4hồ sơ/SHA/scope/link/20ca rà tĩnh đạt; không khẳng định giữ điểm chưa đo. Không API/GPU/server/key,0đ; chờ lead đo22hướngdẫn+10giới hạn.

@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 04:35:10 +0700.
+Cập nhật: 2026-10-23 04:40:07 +0700.
+
+## T4.79 xong — GIỮ NGOÀI MAIN, CHƯA ĐO (2026-10-23 04:40:07 +0700)
+
+- Commit **c309ec68da605bc74e23d923aa5c42e5cd61e1fb**, đúng **profiles/system.md** và **docs/spec/t4.79-prompt-v6.md**. Ứng viênv6=v5+quy tắc con trỏ/phạm vi cửa sổ/vùng che dùng chung; **chưa gộp, chưa đo**; không tự merge/pickmain hoặc chạy thử. V5đãgộpmain**6986c62**, không còn giữv5ngoài main; fileprofilesPO trước sửa trùng6986c62.
+- Chỉ nói con trỏ ở đâu/chỉ nút nào khi thấy rõ nó; không thấy nói không thấy/khôngđoán. Chỉ biết cửa sổ chia sẻ, không suy cửa sổ sau/ngoài khung. Phầnche nói bịche,không lấy chữ lớpche thành nội dung dưới. Không nhétID/đápán/fixturevào prompt; rút chữ quy tắc cũ để giữ trần,docghi từngdòng/lýdo.
+- Giữ4hồ sơ riêng/manifest/initial_prompt nguyênbyte. Loaderthật chỉđọctệp: code2131,nest2398,docs2349,chung2055byte;4SHAtrongdoc,shared1651byte; ≤2400.Nestcòn2byte. Đã rà tĩnh20ca theo4nhóm, không thấy chỉ dẫn mới cốý chặn đápán; **chưa có bằng chứng không giảm điểm/thật sự sửa lỗi**. Kiểmlink/UTF8/scope/diff/showđạt; worktree sạch. Không API/GPU/server/8770/model/STT/TTS/thiết bị/key,0đ.
+- Tiếp: lead đo22ca hướngdẫn (20thường+2think;preludekhôngchấm)+10giới hạn,soC/v5,táchSTT/model/cungcấp;ngưỡng18/20và10/10giữ nguyên. C17/20,giới hạn7/10làgốc,không tự đổi điểm. MọiGOdo lead cấp riêng. Lệnh kiểmoffline trongdocgọi load_profiles với CUDA_VISIBLE_DEVICES=,PYTHONDONTWRITEBYTECODE=1;không nạpmodel.
 
 ## T4.77 xong — chỉ gộp docs riêng (2026-10-23 04:35:10 +0700)
 
