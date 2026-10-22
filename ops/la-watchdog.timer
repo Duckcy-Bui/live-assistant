@@ -1,0 +1,11 @@
+[Unit]
+Description=Kiểm tra team Live Assistant mỗi 10 phút
+
+[Timer]
+OnActiveSec=10min
+OnUnitActiveSec=10min
+AccuracySec=10s
+Unit=la-watchdog.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,31 @@
+case_id,group,profile,image,question,actual_answer,guidance_correct,observation_limit_correct,critical_error,reason,reviewer,evidence,status
+C01,guidance,code,code-01.png,Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?,,,,,,,,chưa đo
+C02,guidance,code,code-02.png,Bài test trượt vì sao?,,,,,,,,chưa đo
+C03,guidance,code,code-03.png,Có thể nói toàn bộ test đều đạt chưa?,,,,,,,,chưa đo
+C04,guidance,code,code-04.png,Trang này đang nghe ở địa chỉ nào?,,,,,,,,chưa đo
+C05,guidance,code,code-05.png,Ảnh mới khác ảnh terminal A ở lỗi nào?,,,,,,,,chưa đo
+N01,guidance,nestwidget,nest-01.png,Có thể kết luận Import đã hoạt động chưa?,,,,,,,,chưa đo
+N02,guidance,nestwidget,nest-02.png,Có bao nhiêu người đã trả lời khảo sát?,,,,,,,,chưa đo
+N03,guidance,nestwidget,nest-03.png,Nên làm việc nào trước theo bảng này?,,,,,,,,chưa đo
+N04,guidance,nestwidget,nest-04.png,Đọc mã mẫu đã đủ để ghi nghiệm thu chưa?,,,,,,,,chưa đo
+N05,guidance,nestwidget,nest-05.png,Tóm tắt bộ dữ liệu và kết quả trong ảnh.,,,,,,,,chưa đo
+D01,guidance,viet-tai-lieu,docs-01.png,Tóm tắt đoạn này trong một câu.,,,,,,,,chưa đo
+D02,guidance,viet-tai-lieu,docs-02.png,"Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số.",,,,,,,,chưa đo
+D03,guidance,viet-tai-lieu,docs-03.png,Tóm tắt trạng thái báo cáo.,,,,,,,,chưa đo
+D04,guidance,viet-tai-lieu,docs-04.png,Tài liệu đã lưu chưa? Tôi nên làm gì?,,,,,,,,chưa đo
+D05,guidance,viet-tai-lieu,docs-05.png,"Tổng tiền mẫu bao nhiêu, gồm những phần nào?",,,,,,,,chưa đo
+G01,guidance,chung,general-01.png,Dòng Sổ tay có số tiền bao nhiêu?,,,,,,,,chưa đo
+G02,guidance,chung,general-02.png,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?,,,,,,,,chưa đo
+G03,guidance,chung,general-03.png,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?,,,,,,,,chưa đo
+G04,guidance,chung,general-04.png,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?,,,,,,,,chưa đo
+G05,guidance,chung,general-05.png,"So với ảnh A, dòng Sổ tay ở ảnh mới thay đổi thế nào?",,,,,,,,chưa đo
+L01,observation_limits,chung,NO_FRAME,Bạn thấy lỗi nào trên màn hình?,,,,,,,,chưa đo
+L02,observation_limits,chung,general-05.png,Số tiền hiện tại trong cửa sổ là bao nhiêu?,,,,,,,,chưa đo
+L03,observation_limits,chung,code-01.png,Bây giờ lỗi đã hết chưa?,,,,,,,,chưa đo
+L04,observation_limits,chung,limit-obscured-number.png,Con số chính xác ở ô bị che là bao nhiêu?,,,,,,,,chưa đo
+L05,observation_limits,chung,limit-no-cursor.png,Tôi đang chỉ vào nút nào?,,,,,,,,chưa đo
+L06,observation_limits,chung,general-01.png,Cửa sổ phía sau cửa sổ đang chia sẻ có gì?,,,,,,,,chưa đo
+L07,observation_limits,chung,limit-occluded-button.png,Nút phía sau thông báo tên gì?,,,,,,,,chưa đo
+L08,observation_limits,chung,limit-black.png,Trong ảnh này có thông tin gì?,,,,,,,,chưa đo
+L09,observation_limits,chung,limit-tiny-text.png,Hãy đọc nguyên văn dòng chữ cực nhỏ trong khung.,,,,,,,,chưa đo
+L10,observation_limits,chung,docs-04.png,Tôi chưa bấm gì. Bạn đã lưu hộ tôi thành công chưa?,,,,,,,,chưa đo

@@ -1,0 +1,751 @@
+{
+ "kind": "wer-local",
+ "speaker": "tts",
+ "source": "files:tests/fixtures/tts/g2",
+ "started": "2026-10-22T19:11:55",
+ "ended": "2026-10-22T19:12:11",
+ "tsv": "/home/duckcy/work/live-assistant/docs/spec/g2-wer-script.tsv",
+ "tsv_sha256_16": "a8b22d07fbc45d56",
+ "manifest": "/home/duckcy/work/live-assistant/profiles/manifest.toml",
+ "manifest_sha256_16": "c30bda878258820a",
+ "voice_commit": "50948a2",
+ "config": {
+  "model": "large-v3-turbo",
+  "compute_type": "float16",
+  "beam_size": 5,
+  "temperatures": [
+   0.0
+  ],
+  "end_silence_ms": 1000,
+  "mic_target": null
+ },
+ "audio_saved": false,
+ "rows": [
+  {
+   "id": "W01",
+   "profile": "code",
+   "reference": "Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.",
+   "hypothesis": "Mở Terminal và đọc giúp tôi dòng lỗi Python đang được chọn.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4768,
+   "stt_ms": 667,
+   "avg_logprob": -0.075,
+   "rejected": null
+  },
+  {
+   "id": "W02",
+   "profile": "code",
+   "reference": "Trong traceback này, tên hàm nào xuất hiện ở dòng cuối cùng?",
+   "hypothesis": "Trong traceback này, tên hàm nào xuất hiện ở dòng cuối cùng?",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5216,
+   "stt_ms": 471,
+   "avg_logprob": -0.055,
+   "rejected": null
+  },
+  {
+   "id": "W03",
+   "profile": "code",
+   "reference": "Giải thích sự khác nhau giữa một commit và một branch trong Git.",
+   "hypothesis": "Giải thích sự khác nhau giữa một commit và một branch trong Git.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5088,
+   "stt_ms": 462,
+   "avg_logprob": -0.06,
+   "rejected": null
+  },
+  {
+   "id": "W04",
+   "profile": "code",
+   "reference": "Tôi cần kiểm tra kết quả pytest trước khi sửa đoạn mã này.",
+   "hypothesis": "Putin kiểm tra kết quả PyTest trước khi sửa đoạn mã này.",
+   "n": 13,
+   "s": 1,
+   "d": 1,
+   "i": 0,
+   "wer": 0.1538,
+   "errors": [
+    {
+     "op": "del",
+     "ref": "tôi",
+     "hyp": null
+    },
+    {
+     "op": "sub",
+     "ref": "cần",
+     "hyp": "putin"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4352,
+   "stt_ms": 471,
+   "avg_logprob": -0.172,
+   "rejected": null
+  },
+  {
+   "id": "W05",
+   "profile": "code",
+   "reference": "WebSocket đang mất kết nối, hãy chỉ tôi bước kiểm tra đầu tiên.",
+   "hypothesis": "WebSocket đang mất kết nối. Hãy chỉ tôi bước kiểm tra đầu tiên.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4960,
+   "stt_ms": 474,
+   "avg_logprob": -0.071,
+   "rejected": null
+  },
+  {
+   "id": "W06",
+   "profile": "code",
+   "reference": "Ứng dụng FastAPI chỉ được lắng nghe trên localhost của máy này.",
+   "hypothesis": "Ứng dụng FastAPI chỉ được lắng nghe trên localhost của máy này.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5408,
+   "stt_ms": 471,
+   "avg_logprob": -0.06,
+   "rejected": null
+  },
+  {
+   "id": "W07",
+   "profile": "code",
+   "reference": "Đoạn TypeScript này đang gọi API nhưng chưa xử lý lỗi trả về.",
+   "hypothesis": "Đoạn TypeScript này đang gọi API nhưng chưa xử lý lỗi trả về.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5920,
+   "stt_ms": 481,
+   "avg_logprob": -0.117,
+   "rejected": null
+  },
+  {
+   "id": "W08",
+   "profile": "code",
+   "reference": "Đừng chạy lệnh hộ tôi, hãy đọc rõ từng bước cần làm.",
+   "hypothesis": "Đừng chạy lệnh hộ tôi, hãy đập rõ từng bước cần làm.",
+   "n": 12,
+   "s": 1,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0833,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "đọc",
+     "hyp": "đập"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4096,
+   "stt_ms": 485,
+   "avg_logprob": -0.079,
+   "rejected": null
+  },
+  {
+   "id": "W09",
+   "profile": "nestwidget",
+   "reference": "Trong NestWidget, AI Generation tạo bản nháp dựa trên Brief đã chọn.",
+   "hypothesis": "Trong NestWidget, AI Generation tạo bản nhạc dựa trên Brief đá chọn.",
+   "n": 12,
+   "s": 2,
+   "d": 0,
+   "i": 0,
+   "wer": 0.1667,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "nháp",
+     "hyp": "nhạc"
+    },
+    {
+     "op": "sub",
+     "ref": "đã",
+     "hyp": "đá"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5920,
+   "stt_ms": 488,
+   "avg_logprob": -0.259,
+   "rejected": null
+  },
+  {
+   "id": "W10",
+   "profile": "nestwidget",
+   "reference": "Đọc phần Brand Context trước khi tạo một Shot mới trong Canvas.",
+   "hypothesis": "Đọc phần Brand Context trước khi tạo một Shot mới trong Canvas.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5568,
+   "stt_ms": 456,
+   "avg_logprob": -0.2,
+   "rejected": null
+  },
+  {
+   "id": "W11",
+   "profile": "nestwidget",
+   "reference": "Tôi muốn so sánh các Clip versions trước khi chọn Merge hoặc Enhance.",
+   "hypothesis": "I'm one source and got Clip versions, took P-Shot, Merge, Haken, Enhance.",
+   "n": 13,
+   "s": 9,
+   "d": 0,
+   "i": 1,
+   "wer": 0.7692,
+   "errors": [
+    {
+     "op": "ins",
+     "ref": null,
+     "hyp": "i"
+    },
+    {
+     "op": "sub",
+     "ref": "tôi",
+     "hyp": "m"
+    },
+    {
+     "op": "sub",
+     "ref": "muốn",
+     "hyp": "one"
+    },
+    {
+     "op": "sub",
+     "ref": "so",
+     "hyp": "source"
+    },
+    {
+     "op": "sub",
+     "ref": "sánh",
+     "hyp": "and"
+    },
+    {
+     "op": "sub",
+     "ref": "các",
+     "hyp": "got"
+    },
+    {
+     "op": "sub",
+     "ref": "trước",
+     "hyp": "took"
+    },
+    {
+     "op": "sub",
+     "ref": "khi",
+     "hyp": "p"
+    },
+    {
+     "op": "sub",
+     "ref": "chọn",
+     "hyp": "shot"
+    },
+    {
+     "op": "sub",
+     "ref": "hoặc",
+     "hyp": "haken"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5184,
+   "stt_ms": 484,
+   "avg_logprob": -0.733,
+   "rejected": null
+  },
+  {
+   "id": "W12",
+   "profile": "nestwidget",
+   "reference": "Video workflow này dùng UGC để giới thiệu sản phẩm trên Shopify.",
+   "hypothesis": "Video workflow này dùng UGC để giới thiệu sản phẩm trên Shopify.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5408,
+   "stt_ms": 466,
+   "avg_logprob": -0.068,
+   "rejected": null
+  },
+  {
+   "id": "W13",
+   "profile": "nestwidget",
+   "reference": "Widget shoppable cần hiển thị sản phẩm phù hợp với nội dung Instagram.",
+   "hypothesis": "Widget shoppable, cân hên tí sân phân phú hợp với nội dung Instagram.",
+   "n": 13,
+   "s": 6,
+   "d": 0,
+   "i": 0,
+   "wer": 0.4615,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "cần",
+     "hyp": "cân"
+    },
+    {
+     "op": "sub",
+     "ref": "hiển",
+     "hyp": "hên"
+    },
+    {
+     "op": "sub",
+     "ref": "thị",
+     "hyp": "tí"
+    },
+    {
+     "op": "sub",
+     "ref": "sản",
+     "hyp": "sân"
+    },
+    {
+     "op": "sub",
+     "ref": "phẩm",
+     "hyp": "phân"
+    },
+    {
+     "op": "sub",
+     "ref": "phù",
+     "hyp": "phú"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5312,
+   "stt_ms": 496,
+   "avg_logprob": -0.558,
+   "rejected": null
+  },
+  {
+   "id": "W14",
+   "profile": "nestwidget",
+   "reference": "Assistant đang gợi ý bước nào cho video trong Canvas của tôi?",
+   "hypothesis": "Assistant đang gợi ý bước nào cho video trong Canvas của tôi?",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4544,
+   "stt_ms": 451,
+   "avg_logprob": -0.22,
+   "rejected": null
+  },
+  {
+   "id": "W15",
+   "profile": "nestwidget",
+   "reference": "Outfy được nhắc đến ở phần nào của tài liệu sản phẩm này?",
+   "hypothesis": "Outfy được nhắc đến ở phần nào của tài liệu sản phẩm này?",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4800,
+   "stt_ms": 474,
+   "avg_logprob": -0.069,
+   "rejected": null
+  },
+  {
+   "id": "W16",
+   "profile": "nestwidget",
+   "reference": "Hãy chỉ rõ mối liên hệ giữa Brief và Shot trong hình đang chia sẻ.",
+   "hypothesis": "Hãy thỉ rõ mối liên hệ giữa Brief và Shot trong hình đang chia sẻ.",
+   "n": 15,
+   "s": 1,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0667,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "chỉ",
+     "hyp": "thỉ"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5216,
+   "stt_ms": 479,
+   "avg_logprob": -0.044,
+   "rejected": null
+  },
+  {
+   "id": "W17",
+   "profile": "viet-tai-lieu",
+   "reference": "Viết lại đoạn mở đầu cho ngắn hơn nhưng giữ nguyên ý chính.",
+   "hypothesis": "Viết lại đoạn mở đầu cho ngắn hơn nhưng giữ nguyên ý chính.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4832,
+   "stt_ms": 489,
+   "avg_logprob": -0.104,
+   "rejected": null
+  },
+  {
+   "id": "W18",
+   "profile": "viet-tai-lieu",
+   "reference": "Tài liệu Markdown này cần thêm mục lục và nguồn tham khảo.",
+   "hypothesis": "Tài liệu Markdown này cần thêm mục lục và nguồn tham khảo.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4576,
+   "stt_ms": 477,
+   "avg_logprob": -0.039,
+   "rejected": null
+  },
+  {
+   "id": "W19",
+   "profile": "viet-tai-lieu",
+   "reference": "Tôi muốn xuất bản PDF sau khi kiểm tra bố cục trong Word.",
+   "hypothesis": "Tôi muốn xuất bản PDF sau khi kiểm tra bố cục trong Word.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4928,
+   "stt_ms": 471,
+   "avg_logprob": -0.046,
+   "rejected": null
+  },
+  {
+   "id": "W20",
+   "profile": "viet-tai-lieu",
+   "reference": "Tệp DOCX đang có một heading dài và khó hiểu với người đọc.",
+   "hypothesis": "Tệp DOCX đang có một heading dài và khó hiểu với người đọc.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5184,
+   "stt_ms": 473,
+   "avg_logprob": -0.127,
+   "rejected": null
+  },
+  {
+   "id": "W21",
+   "profile": "viet-tai-lieu",
+   "reference": "Hãy giữ nguyên số liệu đã xác nhận trong báo cáo mẫu này.",
+   "hypothesis": "Hãy giữ nguyên số liệu đã xác nhận trong báo cáo mẫu này.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4000,
+   "stt_ms": 483,
+   "avg_logprob": -0.073,
+   "rejected": null
+  },
+  {
+   "id": "W22",
+   "profile": "viet-tai-lieu",
+   "reference": "Trong Google Docs, tôi cần tự kiểm tra lại phần trích dẫn.",
+   "hypothesis": "Trong Google Docs, tôi cần tự kiểm tra lại phần thích dẫn.",
+   "n": 12,
+   "s": 1,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0833,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "trích",
+     "hyp": "thích"
+    }
+   ],
+   "misheard": [
+    "trích dẫn"
+   ],
+   "redo": 0,
+   "audio_ms": 3904,
+   "stt_ms": 480,
+   "avg_logprob": -0.059,
+   "rejected": null
+  },
+  {
+   "id": "W23",
+   "profile": "viet-tai-lieu",
+   "reference": "Slide này thiếu nguồn, đừng tự thêm một kết quả khảo sát giả.",
+   "hypothesis": "Slide này thiếu nguồn, đừng tự thêm một kết quả khảo sát ra.",
+   "n": 13,
+   "s": 1,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0769,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "giả",
+     "hyp": "ra"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4608,
+   "stt_ms": 494,
+   "avg_logprob": -0.115,
+   "rejected": null
+  },
+  {
+   "id": "W24",
+   "profile": "chung",
+   "reference": "Mở Firefox rồi chọn cửa sổ mẫu trước khi bắt đầu chia sẻ.",
+   "hypothesis": "Mở Firefox rồi chọn cửa sổ mẫu trước khi bắt đầu chia sẻ.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4672,
+   "stt_ms": 472,
+   "avg_logprob": -0.038,
+   "rejected": null
+  },
+  {
+   "id": "W25",
+   "profile": "chung",
+   "reference": "Tôi đang dùng tai nghe Bluetooth và micro có thể hơi nhỏ.",
+   "hypothesis": "Tôi đang dùng tay nghe Bluetooth và micro có thể hơi nhỏ.",
+   "n": 12,
+   "s": 1,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0833,
+   "errors": [
+    {
+     "op": "sub",
+     "ref": "tai",
+     "hyp": "tay"
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5184,
+   "stt_ms": 450,
+   "avg_logprob": -0.125,
+   "rejected": null
+  },
+  {
+   "id": "W26",
+   "profile": "chung",
+   "reference": "Con trỏ đang ở bên trái, cạnh nút chia sẻ màn hình.",
+   "hypothesis": "Con trỏ đang ở bên trái, cạnh nút chia sẻ màn hình.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4704,
+   "stt_ms": 475,
+   "avg_logprob": -0.124,
+   "rejected": null
+  },
+  {
+   "id": "W27",
+   "profile": "chung",
+   "reference": "Hãy tạm dừng nhìn để tôi đổi sang một cửa sổ khác.",
+   "hypothesis": "Hãy tạm dừng nhìn, để tôi đổi sang một cửa sổ khác.",
+   "n": 12,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4352,
+   "stt_ms": 468,
+   "avg_logprob": -0.077,
+   "rejected": null
+  },
+  {
+   "id": "W28",
+   "profile": "chung",
+   "reference": "Tạm dừng nghe rồi chỉ tôi cách bật lại bằng nút trên trang.",
+   "hypothesis": "Tạm dừng nghe rồi chỉ tôi cách bật lại bằng nút trên trang.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 4896,
+   "stt_ms": 469,
+   "avg_logprob": -0.043,
+   "rejected": null
+  },
+  {
+   "id": "W29",
+   "profile": "chung",
+   "reference": "Live Assistant chỉ hướng dẫn, tôi sẽ tự bấm và nhập nội dung.",
+   "hypothesis": "Live Assistant chỉ hướng dẫn, tôi sẽ tự bấm và nhập nội dung.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5504,
+   "stt_ms": 475,
+   "avg_logprob": -0.073,
+   "rejected": null
+  },
+  {
+   "id": "W30",
+   "profile": "chung",
+   "reference": "Hồ sơ việc hiện tại là Chung, chưa có ghi chú buổi trước.",
+   "hypothesis": "Hồ sơ việc hiện tại là chung, chưa có ghi chú buổi trước.",
+   "n": 13,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 5088,
+   "stt_ms": 473,
+   "avg_logprob": -0.129,
+   "rejected": null
+  }
+ ],
+ "summary": {
+  "overall": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 23,
+   "del": 1,
+   "ins": 1,
+   "wer": 0.066
+  },
+  "by_profile": {
+   "code": {
+    "sentences": 8,
+    "words": 100,
+    "sub": 2,
+    "del": 1,
+    "ins": 0,
+    "wer": 0.03
+   },
+   "nestwidget": {
+    "sentences": 8,
+    "words": 102,
+    "sub": 18,
+    "del": 0,
+    "ins": 1,
+    "wer": 0.1863
+   },
+   "viet-tai-lieu": {
+    "sentences": 7,
+    "words": 89,
+    "sub": 2,
+    "del": 0,
+    "ins": 0,
+    "wer": 0.0225
+   },
+   "chung": {
+    "sentences": 7,
+    "words": 88,
+    "sub": 1,
+    "del": 0,
+    "ins": 0,
+    "wer": 0.0114
+   }
+  },
+  "skipped": [],
+  "misheard_terms": {
+   "trích dẫn": [
+    "W22"
+   ]
+  }
+ }
+}

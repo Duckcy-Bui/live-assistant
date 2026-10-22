@@ -1,0 +1,63 @@
+:root {
+  --nen: #f6f6f4;
+  --khoi: #ffffff;
+  --chu: #1d1d1b;
+  --phu: #6b6b66;
+  --vien: #dddcd6;
+  --nhan: #2f6f4e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #1a1a19;
+    --khoi: #242422;
+    --chu: #ecebe6;
+    --phu: #a3a29b;
+    --vien: #3a3a37;
+    --nhan: #6fbf91;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--nen);
+  color: var(--chu);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+header small { color: var(--phu); font-weight: normal; font-size: 0.9rem; }
+.ghi-chu { color: var(--phu); margin: 0 0 16px; }
+main { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.khoi { background: var(--khoi); border: 1px solid var(--vien); border-radius: 8px; padding: 16px; min-width: 0; }
+.khoi.rong { grid-column: 1 / -1; }
+.khoi h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.nut { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  background: var(--nen);
+  color: var(--chu);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.dang-bat { border-color: var(--nhan); color: var(--nhan); }
+.so-do { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.so-do dt { color: var(--phu); }
+.so-do dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+meter { width: 100%; height: 14px; margin-bottom: 8px; }
+figure { margin: 12px 0 0; }
+#xem-truoc { max-width: 100%; border: 1px solid var(--vien); border-radius: 4px; display: block; min-height: 40px; }
+figcaption { color: var(--phu); font-size: 0.85rem; margin-top: 4px; }
+#nhat-ky {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  font-size: 0.82rem;
+  background: var(--nen);
+  padding: 8px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
