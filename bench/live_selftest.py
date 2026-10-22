@@ -243,6 +243,10 @@ def summarize(results, before, after):
                             if mode == 'think' else None,
                         'fallback_count': sum(sum(n.get('code') in ('tts_fallback', 'tts_fallback_local')
                                                   for n in r.get('notices', [])) for r in rows),
+                        'tts_text_sent_notices': sum(sum(n.get('code') == 'tts_text_sent'
+                                                   for n in r.get('notices', [])) for r in rows),
+                        'tts_text_sent_turns': sum(any(n.get('code') == 'tts_text_sent'
+                                                   for n in r.get('notices', [])) for r in rows),
                         'deferred_sentences': sum(r['deferred'] for r in rows) if
                             all(type(r.get('deferred')) is int for r in rows) else None}
     return {'by_mode': groups, 'ledger_delta_vnd': after['total_vnd'] - before['total_vnd']
@@ -600,6 +604,8 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         f.write('{}\n')
     results = []
     session_start = monotonic()
+    connected_start = None
+    connected_duration = 0.0
     report = {'schema_version': 5, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
               'device_roundtrip_ms': None, 'playback_simulated': True,
               'server_revision_declared': server_revision,
@@ -612,6 +618,8 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
               'session_started_ms': P.now_ms(),
               'shop_usage_before': guard.before, 'shop_usage_after': guard.current,
+              'shop_usage_after_scope': 'after_last_case_or_prelude_before_shutdown',
+              'financial_finalization': 'PENDING_POST_SHUTDOWN_SNAPSHOT_AND_DIFF',
               'shop_delta_run_vnd': 0, 'shop_gets_after_cases': 0,
               'health_not_ready': [], 'connection_closed_early': False}
 
@@ -621,16 +629,26 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                       ledger_after=after, summary=summarize(results, before, after),
                       shop_usage_after=guard.current, shop_delta_run_vnd=guard.delta_vnd,
                       shop_gets_after_cases=guard.calls,
+                      connected_s=monotonic()-connected_start if connected_start is not None else connected_duration,
                       session_elapsed_s=monotonic()-session_start)
         if suite == 'continuous':
             executed=sum(not r.get('no_target_turn',False) for r in results)
+            successful=sum(not r.get('error') and r.get('status') != 'UNRUN' and
+                not r.get('interrupted') and not r.get('dropped') and bool(r.get('answer')) and
+                type(r.get('sentences_total')) is int and r['sentences_total'] > 0 and
+                r.get('sentences_played') == r['sentences_total'] and
+                r.get('seg_status') == ['played'] * r['sentences_total'] for r in results)
+            all_ok=(successful == len(plan) and not report.get('stopped') and
+                not any(report.get(k) for k in ('connection_closed_early','cleanup_error',
+                                                'ack_callback_errors','health_not_ready','reader_error')))
             report['continuity']={'session_count':len(report['session_ids']),
                 'connection_count':len(report.get('connections',[])), 'executed_cases':executed,
+                'successful_cases':successful, 'all_ok':all_ok,
                 'unrun_cases':sum(r.get('status')=='UNRUN' for r in results),
-                'elapsed_s':report['session_elapsed_s'], 'minimum_cases':30,'minimum_s':600,
+                'elapsed_s':report['connected_s'], 'minimum_cases':30,'minimum_s':600,
                 'connection_closed_early':report['connection_closed_early'],
                 'one_connection':len(report.get('connections',[]))==1,
-                'time_and_count_met':executed>=30 and report['session_elapsed_s']>=600}
+                'time_and_count_met':executed>=30 and report['connected_s']>=600}
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     def admitted():
@@ -696,14 +714,24 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                 await sleep(pause)
         else:
             async with page_connection(report) as connection:
-                for cid, mode in plan:
-                    pause = await execute(connection, cid, mode)
-                    if pause is False: break
-                    await sleep(pause)
-        if len(results) == len(plan) and not report.get('stopped'):
+                connected_start = monotonic()
+                try:
+                    for cid, mode in plan:
+                        pause = await execute(connection, cid, mode)
+                        if pause is False: break
+                        await sleep(pause)
+                    if len(results) == len(plan) and not report.get('stopped'):
+                        await sleep(max(0, min_duration_s-(monotonic()-connected_start)))
+                finally:
+                    connected_duration = monotonic()-connected_start
+                    connected_start = None
+        if (suite != 'continuous' and fresh_session_per_case and
+                len(results) == len(plan) and not report.get('stopped')):
             await sleep(max(0, min_duration_s-(monotonic()-session_start)))
     finally:
-        # Sau đóng WS, gồm cả tiền phát sinh khi hủy/detach, không sửa ledger.
+        # Ledger tại thời điểm này; KHÔNG đợi drain hoặc GET usage sau session_stop.
+        # Chốt tiền bằng shop_usage --out after.json SAU shutdown, rồi --diff before after.
+        # Drain có thể tiếp tục tới 90 s (L-36); ảnh sau ca cuối chưa phải tiền cuối.
         checkpoint()
 
 
