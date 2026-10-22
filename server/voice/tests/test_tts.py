@@ -428,3 +428,18 @@ def test_piper_uses_lexicon_only_when_enabled(monkeypatch):
     P.PiperTts(TtsConfig(engine='piper'))._synth_sync('Mở README.')
     P.PiperTts(TtsConfig(engine='piper', piper_lexicon=False))._synth_sync('Mở README.')
     assert seen == ['Mở rít mi.', 'Mở README.']
+
+
+
+def test_credit_rate_from_shared_config():
+    from server.voice.tts import base as B
+    from server.voice.tts.openai import OpenAiTts as O
+    e = O(TtsConfig(model='tts-1'), key_provider=lambda: SECRET)
+    try:
+        VoiceConfig.from_toml({'cost': {'credit_to_vnd': 4000}})
+        assert B.credit_to_vnd() == 4000
+        assert e.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 4000)
+    finally:
+        B.set_credit_to_vnd(3250)
+    cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
+    assert B.credit_to_vnd() == 3250 and cfg.tts.engine == 'openai'

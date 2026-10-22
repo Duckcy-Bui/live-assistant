@@ -14,7 +14,7 @@ from collections.abc import AsyncIterator
 import httpx
 
 from ..config import TtsConfig
-from .base import SAMPLE_RATE, VND_PER_USD, KeyProvider, TtsError, read_shop_key
+from .base import SAMPLE_RATE, KeyProvider, TtsError, read_shop_key, usd_to_vnd
 
 # USD / 1M token (vào, ra), theo https://api.shopaikey.com/pricing nhóm gemini (hệ số 1,5), 22/10/2026.
 PRICE = {
@@ -104,4 +104,4 @@ class GeminiTts:
             tout = usage.get('candidatesTokenCount', 0)
         else:
             tin, tout = len(text) // 3, audio_ms / 1000 * AUDIO_TOKENS_PER_S
-        return (tin * pin + tout * pout) / 1e6 * VND_PER_USD
+        return usd_to_vnd((tin * pin + tout * pout) / 1e6)
