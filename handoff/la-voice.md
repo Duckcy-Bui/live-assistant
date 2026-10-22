@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 19:15
+Cập nhật: 2026-10-22 19:35
 
 ## Đang làm
-Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 24007f3.
+Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất f3b7584.
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
@@ -18,12 +18,18 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
   - `vad.py`: StreamingVad, Silero ONNX. Có `speech_start`/`pause`/`resume`/`end`; `pause`/`end` kèm audio.
   - `stt.py`: `Stt` (faster-whisper, model dùng chung, chạy trong thread riêng) và `judge()` chặn ảo giác. Thư viện CUDA nạp bằng ctypes, không cần LD_LIBRARY_PATH.
   - `tts/`: Protocol `TtsEngine`, `FakeTts`, `OpenAiTts` (pcm, chờ byte đầu tối đa `timeout_s`), `FallbackTts`, `make_engine()` + `register()`. Mặc định gpt-4o-mini-tts coral (L-05), dự phòng tts-1 alloy.
-  - `tests/`: 42 test (2 test cần GPU). Không gọi API thật; engine openai test bằng `httpx.MockTransport`.
+  - `tests/`: 50 test (3 test cần GPU). Không gọi API thật; engine openai test bằng `httpx.MockTransport`.
+
+## Chế độ WER cục bộ (xong, cho nghiệm thu GĐ2)
+- `server/voice/wer.py`: chấm điểm theo `g2-owner-session.md` mục 3 (NFC, viết thường, bỏ dấu câu; WER tổng = tổng lỗi / tổng từ; kết quả theo hồ sơ; từ kỹ thuật nghe sai lấy theo `initial_prompt`).
+- `server/voice/wer_session.py`: micro (pw-record) hoặc file → VAD (im lặng 1000 ms) → Whisper. Phím r/s/q. Kết quả JSON ở `data/wer/` của cây chính. Không lưu âm thanh, trừ khi bật `--save-audio DIR`.
+- Chạy thử: `tests/fixtures/tts/g2/` (30 câu, TTS coral). Kết quả ở `docs/spike/voice-bench/g2-wer-tts-coral.json`: WER 6,6%.
+- Buổi thật: `cd ~/work/live-assistant/.worktrees/la-voice && .venv/bin/python -m server.voice.wer_session --speaker owner`. Phải chạy trong terminal có người ngồi, vì cần đọc phím.
 
 ## Bước tiếp theo
-1. `tts/gemini.py` (streamGenerateContent SSE, cách gọi đã có trong `spike/tts_probe.py`), có test mock.
-2. `textnorm.py` và `SentenceSplitter`, rồi `speaker.py` (SpeechStream: feed/end/cancel, `max_inflight`, gói ~100 ms, `spoken_text` theo `tts_state`).
-3. `session.py` (VoiceSession: state, nói chen, `half_duplex`), `trace.py` (mốc theo L-01: `speech_end_ms`, `turn_final_ms`).
+1. `textnorm.py` và `SentenceSplitter`, rồi `speaker.py` (SpeechStream: feed/end/cancel, `max_inflight`, gói ~100 ms, `spoken_text` theo `tts_state`).
+2. `session.py` (VoiceSession: state, nói chen, `half_duplex`), `trace.py` (mốc theo L-01: `speech_end_ms`, `turn_final_ms`).
+3. `tts/gemini.py` để sau cùng (L-05). Cách gọi đã có trong `spike/tts_probe.py`.
 
 ## Lệnh test
 - `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider` (tất cả, khoảng 10 s, cần GPU)

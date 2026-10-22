@@ -7,3 +7,5 @@
 2026-10-22T19:07:53+07:00 la-lead: gộp dd82422 (T0.2b, 76/76 test) vào main, timer dùng mẫu quota mới
 2026-10-22T19:10:33+07:00 la-lead: gộp a7a4e61 (T2.4b + GĐ1 brief); báo từ vựng/TSV mới; giao T3.1 cho la-po
 2026-10-22T19:12:28+07:00 la-lead: gộp T0.3 (156d3d0, xung đột sessions.json lấy bản la-brain); tạo ops/herdr.env; chưa bật la-team.service, chờ T0.3b; chốt L-10
+2026-10-22T19:13:20+07:00 la-lead: gộp la-voice f3b7584 (WER mode, 47 test non-gpu pass); hỏi danh sách từ nghe sai của hồ sơ NestWidget
+2026-10-22T19:16:24+07:00 la-lead cron: 5/5 la-* đang chạy (brain T2.2+bench, frontend L-10, po T3.1, qa T2.5, voice session); watchdog notify 19:14 OK; không có quota/chặn/treo
