@@ -75,3 +75,4 @@
 - 2026-10-23 02:00:24 +0700 — T4.39 rebase lên 2b12ddc: da6e5ac (nhánh la-frontend-t4.39). L-43: API chỉ khi lead GO; giờ không API/GPU/8770.
 - 2026-10-23 02:28:21 +0700 — bắt đầu T4.58 (bảng tự test G2-05), chỉ đọc/viết; chưa chạy test (la-qa đo B).
 - 2026-10-23 02:29:33 +0700 — T4.58 phần 1: 75250ce (bảng G2-05). Chờ lead báo B xong để chạy smoke trên la-lead-cand.
+- 2026-10-23 02:38:27 +0700 — T4.58 phần 2: 82f8160 (nút Hủy, tạm dừng riêng nguồn); smoke-ws 98, smoke-firefox 16. Chờ lead quyết gộp ứng viên rồi chạy smoke trên main.

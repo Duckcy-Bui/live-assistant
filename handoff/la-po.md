@@ -2,6 +2,13 @@
 
 Cập nhật: 2026-10-23 02:30:18 +0700.
 
+## Đang làm T4.54 — ưu tiên trước T4.53 (2026-10-23 02:37:58 +0700)
+
+- B đã gộp main f41306b, nguồn QA 4f3a75d; đọc bench/results/T4.29-B-REPORT.md và t4.29-B-20261023-22.json. Đầu ra riêng docs/spec/t4.54-b-g2-04-review.md, so từng cặp ID/mode với A T4.49 (01262dd → main 1445b9b).
+- Đủ 20 thường + 2 think, hai prelude không chấm. N01 không trả lời do deadline tổng 12 s: loại (b), không gán lỗi model; G05B/N04 think là bổ sung vì A UNRUN. Chú ý C03 thiếu 3 pass, D01, D02 đổi lượt thành lựa chọn khi đánh giá ảnh/STT.
+- T4.53 tạm nhường ưu tiên: bản nháp ở status/la-po-tasks-audit.md; đã đọc toàn bộ 40 dòng chưa done trọn vẹn tới main 9e2b417, TASKS SHA 9535f646cb90da6213c40dce297c013f7b6e1d7e07fb2316a0078569d0080fd7. Chưa ghi bảng kết luận; không sửa TASKS. Quay lại hoàn tất sau chấm B.
+- Chỉ Python đọc JSON/tài liệu/hash và git; không gọi API, không GPU/server/8770/model/thiết bị/key; không tái dùng GO B. Không merge la-po: prompt v4 23e4712 vẫn ngoài main; chỉ cherry-pick docs riêng.
+
 ## Đang làm T4.53 — ưu tiên T4.54 khi B có hash
 
 - Đầu ra cây chính **status/la-po-tasks-audit.md**; KHÔNG sửa TASKS.md theo lệnh lead. Rà 35 dòng chưa done trọn vẹn, gồm bảng 4 cột/5 cột và done có điều kiện. Snapshot main 812d0ef, TASKS SHA f10875f3ec0eeef567e4cd4de53b338a7a62d1ad2b0bc2601f83206e54600b7b. File audit đã có bản nháp, chưa chốt đề xuất.

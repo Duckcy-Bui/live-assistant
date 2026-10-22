@@ -191,6 +191,17 @@ try {
   s = await soDo();
   ghi(`Esc không dừng phiên (phiên ${s.phien}/${s.mayChuPhien}, micro mở ${s.micro.dangMo}, chia sẻ ${s.manHinh.dangChiaSe})`,
     s.phien === 'active' && s.mayChuPhien === 'active' && s.micro.dangMo && s.manHinh.dangChiaSe && !s.loaDangKeu);
+  // T4.58: bấm đúng nút "Hủy câu trả lời" (L-10): chỉ hủy lượt, phiên/micro/chia sẻ giữ nguyên
+  const truocNutHuy = await soDo();
+  await chay("document.getElementById('o-chu').value='kể dài'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('nút Hủy: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 10));
+  ghi('nút "Hủy câu trả lời" đang bật khi trợ lý trả lời', !(await chay("document.getElementById('btn-dung-tra-loi').disabled")));
+  await chay("document.getElementById('btn-dung-tra-loi').click(); true");
+  ghi('nút Hủy: "Đã hủy câu trả lời", máy chủ trả tts_stop',
+    await choDen(`document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời' && window.__laSoDo().dem.ttsStop > ${truocNutHuy.dem.ttsStop}`, 5));
+  s = await soDo();
+  ghi(`nút Hủy không dừng phiên (phiên ${s.phien}/${s.mayChuPhien}, micro mở ${s.micro.dangMo}, chia sẻ ${s.manHinh.dangChiaSe}, loa ${s.loaDangKeu})`,
+    s.phien === 'active' && s.mayChuPhien === 'active' && s.micro.dangMo && s.manHinh.dangChiaSe && !s.loaDangKeu);
   await chay("window.__laDieuKhien.datTamNghe(false, true); true");
 
   // T5.4: phím tắt GNOME qua bin/la-ctl → controls by "shortcut" → trang đổi trạng thái
