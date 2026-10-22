@@ -12,6 +12,8 @@ Tốn tiền thật (~10–40đ/lượt). la-lead viết cho T4.6; la-qa sở h�
 """
 import asyncio
 import argparse
+from contextlib import asynccontextmanager
+import hashlib
 import io
 import json
 import math
@@ -20,6 +22,8 @@ import sqlite3
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +40,8 @@ CASES = {c["id"]: c for c in json.loads((G2 / "cases.json").read_text())["guidan
 PIPER = str(PROJECT / ".venv/bin/piper")
 VOICE = Path.home() / ".cache/piper/vi_VN-vais1000-medium.onnx"
 LEDGER = PROJECT / "server/brain/runtime-data/ledger.sqlite3"
+QUESTION_MANIFEST = ROOT / 'tests/fixtures/tts/g2-questions/manifest.json'
+PREVIOUS_QUESTION = 'Màn hình này đang hiện gì?'
 CHUNK = 640  # 20 ms PCM s16 16 kHz
 
 
@@ -46,6 +52,64 @@ def speak_local(text: str) -> bytes:
     return subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
                            "-f", "s16le", "-ar", "16000", "-ac", "1", "-"],
                           input=raw, capture_output=True, check=True).stdout
+
+
+def question_text(case, mode, source):
+    if mode != 'think':
+        return case['question']
+    if source == 'coral':
+        if case['id'] not in {'C04', 'N04'}:
+            raise ValueError('Coral chỉ có think fixture C04/N04 đã chốt')
+        return ('Nghĩ kĩ, ' if case['id'] == 'N04' else 'Nghĩ kỹ, ') + case['question']
+    return 'Nghĩ kỹ: ' + case['question']
+
+
+def coral_audio(case, mode, manifest=QUESTION_MANIFEST):
+    """Chỉ đọc WAV fixture đã pin; tuyệt đối không fallback TTS/API khi thiếu."""
+    manifest = Path(manifest)
+    items = json.loads(manifest.read_text())['items']
+    audio_id = {'C04': 'C04-nghi-ky', 'N04': 'N04-nghi-ki'}.get(case['id']) if mode == 'think' else case['id']
+    matches = [item for item in items if item['id'] == audio_id]
+    if len(matches) != 1:
+        raise ValueError(f'Thiếu/trùng audio fixture {audio_id}')
+    item = matches[0]
+    if (item['source'] != case['id'] or item['text'] != question_text(case, mode, 'coral') or
+            item['model'] != 'gpt-4o-mini-tts' or item['voice'] != 'coral'):
+        raise ValueError(f'Audio fixture không khớp câu/nguồn/giọng {audio_id}')
+    candidate = manifest.parent/item['file']
+    file = candidate.resolve()
+    if file.parent != manifest.parent.resolve() or candidate.is_symlink():
+        raise ValueError('Audio phải nằm trực tiếp trong thư mục fixture')
+    raw = file.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+        raise ValueError(f'Audio hash không khớp {audio_id}')
+    with wave.open(io.BytesIO(raw), 'rb') as wav:
+        if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getcomptype()) != (1, 2, 16000, 'NONE'):
+            raise ValueError('Audio cần WAV PCM s16 mono 16000Hz')
+        pcm = wav.readframes(wav.getnframes())
+        if not pcm or len(pcm) != wav.getnframes()*2:
+            raise ValueError('Audio fixture rỗng/bị cắt')
+    return pcm, {'id': audio_id, 'file': item['file'], 'sha256': item['sha256']}
+
+
+def previous_case(case):
+    return {**case, 'id': 'previous-image', 'image': case['previous_image'],
+            'question': PREVIOUS_QUESTION, 'expected': 'Mô tả đúng ảnh A, không tự thao tác.',
+            'must_include': [], 'previous_image': None}
+
+
+def preload_audio(plan, source):
+    if source == 'piper':
+        return {}
+    if source != 'coral':
+        raise ValueError('audio-source cần piper hoặc coral')
+    cached = {}
+    for cid, mode in plan:
+        case = CASES[cid]
+        cached[(cid, mode)] = coral_audio(case, mode)
+        if case.get('previous_image'):
+            cached[('previous-image', 'key')] = coral_audio(previous_case(case), 'key')
+    return cached
 
 
 def jpeg_of(png: Path) -> tuple[bytes, int, int]:
@@ -201,7 +265,8 @@ class Page:
                                     "played_ms": round(played)})
 
 
-async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asyncio.Queue) -> dict:
+async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asyncio.Queue,
+                   *, audio_source='piper', audio_cache=None) -> dict:
     case_started_ms = P.now_ms()
     if profile_now[0] != case["profile"]:
         await p.send({"type": "profile_set", "id": case["profile"]})
@@ -212,15 +277,18 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
                 break
     jpeg, w, h = jpeg_of(G2 / case["image"])
     await p.frame(jpeg, w, h)
-    q = case["question"]
-    if mode == "think":
-        q = "Nghĩ kỹ: " + q
-    pcm = await asyncio.to_thread(speak_local, q)  # giữ cadence mic/reader khi Piper tổng hợp.
+    q = question_text(case, mode, audio_source)
+    audio_pin = None
+    if audio_source == 'coral':
+        pcm, audio_pin = audio_cache[(case['id'], mode)]
+    else:
+        pcm = await asyncio.to_thread(speak_local, q)  # giữ cadence mic/reader khi Piper tổng hợp.
     await asyncio.sleep(0.5)
     rec = {"id": case["id"], "profile": case["profile"], "mode": mode, "question": q,
            "audio_ms": round(len(pcm) / 32), "expected": case["expected"], "must_include": case["must_include"],
            "stt": None, "answer": None, "notices": [], "frame_requests": 0, "t_send_ms": P.now_ms(),
-           'case_started_ms': case_started_ms}
+           'case_started_ms': case_started_ms, 'audio_source': audio_source, 'audio_fixture': audio_pin,
+           'image': case['image'], 'frame_seq': p.frame_seq}
     p.queue += pcm
     committed = False
     turn = None
@@ -245,7 +313,7 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
                 rec["dropped"] = True
                 return rec
         elif t == "notice":
-            rec["notices"].append({k: m.get(k) for k in ("level", "code", "message")})
+            rec["notices"].append({k: m.get(k) for k in ("level", "code", "message", "engine", "seg")})
         elif t == "assistant_done" and (turn is None or m.get("turn") == turn):
             rec.update(answer=m.get("text"), model=m.get("model"), with_frame=m.get("with_frame"),
                        interrupted=m.get("interrupted"), timing=m.get("timing") or {},
@@ -274,52 +342,21 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
     return rec
 
 
-async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
-               server_revision=None, turn_interval_s=0, min_duration_s=0):
-    out = out.resolve()
-    if not out.is_relative_to(PROJECT):
-        raise ValueError('Report phải nằm trong project')
-    out.parent.mkdir(parents=True, exist_ok=True)
-    before = spent(ledger)
-    if before['total_vnd'] >= 20000:
-        raise RuntimeError('Đã chạm trần ngày; không mở lượt trả tiền')
-    # File mới riêng cho lần chạy, checkpoint sau mỗi lượt để không mất số liệu.
-    with out.open('x') as f:
-        f.write('{}\n')
-    results = []
-    session_start = None
-    report = {'schema_version': 3, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
-              'device_roundtrip_ms': None, 'playback_simulated': True,
-              'server_revision_declared': server_revision,
-              'ledger_path': str(ledger), 'ledger_before': before, 'planned_turns': len(plan),
-              'max_run_vnd_between_turns': max_run_vnd, 'results': results,
-              'turn_interval_s': turn_interval_s, 'min_duration_s': min_duration_s,
-              'health_not_ready': [], 'connection_closed_early': False}
-
-    def checkpoint():
-        after = spent(ledger)
-        report.update(checked_at=subprocess.check_output(['date', '-Is'], text=True).strip(),
-                      ledger_after=after, summary=summarize(results, before, after),
-                      session_elapsed_s=time.monotonic()-session_start if session_start is not None else None)
-        out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-
-    checkpoint()
+@asynccontextmanager
+async def page_connection(report):
+    """Không gửi resume: mỗi context là phiên mới, chia sẻ một Whisper phía server."""
     async with connect(f"ws://127.0.0.1:{PORT}/ws", origin=f"http://127.0.0.1:{PORT}",
                        max_size=8 * 1024 * 1024) as ws:
         p = Page(ws)
-        await p.send({"type": "hello", "proto": 1, "client": "la-qa-selftest",
-                      "controls": {"vision": "on", "listen": "on"},
-                      "sharing": {"active": True, "width": 1280, "height": 720, "surface": "window"}})
-        inbox: asyncio.Queue = asyncio.Queue()
-        welcome = None
-
+        inbox = asyncio.Queue()
+        closing = False
         async def reader():
             try:
                 async for raw in ws:
                     m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
                     if isinstance(m, P.TtsOut):
                         p.on_tts(m)
-                    elif m.get("type") == "tts_end":
+                    elif m.get('type') == 'tts_end':
                         p.on_tts_end(m)
                     elif m.get('type') == 'tts_stop':
                         for task in list(p.tasks): task.cancel()
@@ -327,8 +364,9 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                     elif m.get('type') == 'health' and m.get('ready') is False:
                         report['health_not_ready'].append({'at_ms': P.now_ms(), 'status': m.get('status')})
                     await inbox.put(m)
-                report['connection_closed_early'] = True
-                await inbox.put({'type': 'benchmark_connection_closed'})
+                if not closing:
+                    report['connection_closed_early'] = True
+                    await inbox.put({'type': 'benchmark_connection_closed'})
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -336,61 +374,169 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                 report['reader_error'] = type(exc).__name__
                 await inbox.put({'type': 'benchmark_connection_closed'})
         rt = asyncio.create_task(reader())
-        while welcome is None:
-            m = await asyncio.wait_for(inbox.get(), 10)
-            if isinstance(m, dict) and m.get("type") == "welcome":
-                welcome = m
-        if welcome.get("session") != "active":
-            await p.send({"type": "session_start", "by": "button",
-                          "controls": {"vision": "on", "listen": "on"},
-                          "sharing": {"active": True, "width": 1280, "height": 720, "surface": "window"}})
-        mic = asyncio.create_task(p.mic())
-        session_start = time.monotonic()
-        report['session_started_ms'] = P.now_ms()
-        profile_now = [welcome.get("profile", {}).get("id")]
-        report['welcome_keys'] = sorted(welcome)
+        mic = None
         try:
+            await p.send({'type': 'hello', 'proto': 1, 'client': 'la-qa-selftest',
+                          'controls': {'vision': 'on', 'listen': 'on'},
+                          'sharing': {'active': True, 'width': 1280, 'height': 720, 'surface': 'window'}})
+            while True:
+                m = await asyncio.wait_for(inbox.get(), 10)
+                if m.get('type') == 'benchmark_connection_closed':
+                    raise ConnectionError('WS đóng trước welcome')
+                if m.get('type') == 'welcome':
+                    welcome = m
+                    break
+            if welcome.get('resumed'):
+                raise RuntimeError('Máy chủ đã resume dù runner yêu cầu phiên mới')
+            session_id = welcome.get('session_id')
+            if not isinstance(session_id, str) or not session_id:
+                raise RuntimeError('Welcome thiếu session_id')
+            if session_id in report['session_ids']:
+                raise RuntimeError('Máy chủ tái dùng session_id giữa các phiên')
+            report['session_ids'].append(session_id)
+            report['welcome_keys'] = sorted(welcome)
+            if welcome.get('session') != 'active':
+                await p.send({'type': 'session_start', 'by': 'button',
+                              'controls': {'vision': 'on', 'listen': 'on'},
+                              'sharing': {'active': True, 'width': 1280, 'height': 720, 'surface': 'window'}})
+            mic = asyncio.create_task(p.mic())
+            yield SimpleNamespace(page=p, inbox=inbox, session_id=session_id,
+                                  profile=[welcome.get('profile', {}).get('id')])
+        finally:
+            closing = True
+            if mic: mic.cancel()
+            # VC12: dừng nguồn và chờ hiệu lực trước khi mở session tiếp, không gọi TTS xác nhận.
+            if mic and not report['connection_closed_early']:
+                try:
+                    await p.send({'type': 'session_stop', 'by': 'button'})
+                    async with asyncio.timeout(3):
+                        while True:
+                            m = await inbox.get()
+                            if isinstance(m, dict) and m.get('type') == 'session_stop': break
+                            if isinstance(m, dict) and m.get('type') == 'benchmark_connection_closed':
+                                raise ConnectionError('WS đóng khi đang dừng phiên')
+                except Exception as exc:
+                    report['cleanup_error'] = type(exc).__name__
+            rt.cancel()
+            for task in list(p.tasks): task.cancel()
+            await asyncio.gather(*([mic] if mic else []), rt, *p.tasks, return_exceptions=True)
+            report['microphone_packets_sent'] += p.audio_seq
+            report['ack_callback_errors'].extend(p.callback_errors)
+
+
+async def run_guidance_case(connection, case, mode, report, *, audio_source, audio_cache, admitted):
+    """L33: A có một lượt đọc riêng; chỉ B được đưa vào danh sách chấm."""
+    prelude = None
+    if case.get('previous_image'):
+        prelude = await run_case(connection.page, previous_case(case), 'key', connection.profile,
+                                 connection.inbox, audio_source=audio_source, audio_cache=audio_cache)
+        prelude.update(phase='previous_image', scored=False, parent_case=case['id'],
+                       session_id=connection.session_id)
+        report['prelude_results'].append(prelude)
+        if prelude.get('interrupted') or prelude.get('error') or not prelude.get('answer'):
+            return {'id': case['id'], 'mode': mode, 'error': 'prelude_failed'}
+        if not admitted():
+            return {'id': case['id'], 'mode': mode, 'error': 'budget_after_prelude'}
+    result = await run_case(connection.page, case, mode, connection.profile, connection.inbox,
+                            audio_source=audio_source, audio_cache=audio_cache)
+    result.update(session_id=connection.session_id, scored=True,
+                  context_prelude_turn=prelude.get('turn') if prelude else None)
+    return result
+
+
+async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
+               server_revision=None, turn_interval_s=0, min_duration_s=0,
+               audio_source='piper', fresh_session_per_case=False):
+    out = out.resolve()
+    if not out.is_relative_to(PROJECT):
+        raise ValueError('Report phải nằm trong project')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    before = spent(ledger)
+    if before['total_vnd'] >= 20000:
+        raise RuntimeError('Đã chạm trần ngày; không mở lượt trả tiền')
+    # Pin hết audio trước khi mở WS, không fallback sang giọng khác khi thiếu fixture.
+    audio_cache = preload_audio(plan, audio_source)
+    with out.open('x') as f:
+        f.write('{}\n')
+    results = []
+    session_start = time.monotonic()
+    report = {'schema_version': 4, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
+              'device_roundtrip_ms': None, 'playback_simulated': True,
+              'server_revision_declared': server_revision,
+              'ledger_path': str(ledger), 'ledger_before': before, 'planned_turns': len(plan),
+              'max_run_vnd_between_turns': max_run_vnd, 'results': results, 'prelude_results': [],
+              'turn_interval_s': turn_interval_s, 'min_duration_s': min_duration_s,
+              'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case,
+              'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
+              'session_started_ms': P.now_ms(),
+              'health_not_ready': [], 'connection_closed_early': False}
+
+    def checkpoint():
+        after = spent(ledger)
+        report.update(checked_at=subprocess.check_output(['date', '-Is'], text=True).strip(),
+                      ledger_after=after, summary=summarize(results, before, after),
+                      session_elapsed_s=time.monotonic()-session_start)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+
+    def admitted():
+        balance = spent(ledger)
+        return (balance['day'] == before['day'] and balance['total_vnd'] < 20000 and
+                balance['total_vnd'] - before['total_vnd'] < max_run_vnd)
+
+    async def execute(connection, cid, mode):
+        if not admitted():
+            report['stopped'] = 'budget_or_day_changed'
+            return False
+        case_before, case_start = spent(ledger), time.monotonic()
+        try:
+            rec = await run_guidance_case(connection, CASES[cid], mode, report,
+                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted)
+        except (asyncio.TimeoutError, ConnectionError) as exc:
+            rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
+                   else 'connection_closed', 'case_finished_ms': P.now_ms()}
+        if rec.get('error'):
+            report['stopped'] = rec['error']
+            if not report['connection_closed_early']:
+                await connection.page.send({'type': 'interrupt', 'reason': 'button'})
+        rec.update(ledger_before=case_before, ledger_after=spent(ledger))
+        results.append(rec)
+        checkpoint()
+        print(json.dumps({k: rec.get(k) for k in ('id','mode','ms','failed_segs','deferred','error')},
+                         ensure_ascii=False), flush=True)
+        if rec.get('error'): return False
+        return case_pause_s(time.monotonic()-case_start, turn_interval_s)
+
+    checkpoint()
+    try:
+        if fresh_session_per_case:
             for cid, mode in plan:
-                balance = spent(ledger)
-                if (balance['day'] != before['day'] or balance['total_vnd'] >= 20000 or
-                        balance['total_vnd'] - before['total_vnd'] >= max_run_vnd):
+                if not admitted():
                     report['stopped'] = 'budget_or_day_changed'
                     break
-                case_before = balance
-                case_start = time.monotonic()
-                try:
-                    rec = await run_case(p, CASES[cid], mode, profile_now, inbox)
-                except (asyncio.TimeoutError, ConnectionError) as exc:
-                    rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
-                           else 'connection_closed', 'case_finished_ms': P.now_ms()}
-                    # Không bắt đầu câu sau khi lượt cũ vẫn còn chạy.
-                    if not report['connection_closed_early']:
-                        await p.send({'type': 'interrupt', 'reason': 'button'})
-                    report['stopped'] = rec['error']
-                rec.update(ledger_before=case_before, ledger_after=spent(ledger))
-                results.append(rec)
+                async with page_connection(report) as connection:
+                    pause = await execute(connection, cid, mode)
                 checkpoint()
-                print(json.dumps({k: rec.get(k) for k in ('id', 'mode', 'ms', 'failed_segs', 'deferred', 'error')},
-                                 ensure_ascii=False), flush=True)
-                if rec.get('error'): break
-                await asyncio.sleep(case_pause_s(time.monotonic()-case_start, turn_interval_s))
-            if len(results) == len(plan) and not report.get('stopped'):
-                await asyncio.sleep(max(0, min_duration_s - (time.monotonic()-session_start)))
-        finally:
-            report['microphone_packets_sent'] = p.audio_seq
-            report['ack_callback_errors'] = p.callback_errors
-            mic.cancel(); rt.cancel()
-            for task in list(p.tasks): task.cancel()
-            await asyncio.gather(mic, rt, *p.tasks, return_exceptions=True)
-            checkpoint()
-    # Chờ WS đóng để snapshot gồm cả các reserve được mark_unknown khi detach.
-    checkpoint()
+                if pause is False or report.get('cleanup_error'): break
+                await asyncio.sleep(pause)
+        else:
+            async with page_connection(report) as connection:
+                for cid, mode in plan:
+                    pause = await execute(connection, cid, mode)
+                    if pause is False: break
+                    await asyncio.sleep(pause)
+        if len(results) == len(plan) and not report.get('stopped'):
+            await asyncio.sleep(max(0, min_duration_s-(time.monotonic()-session_start)))
+    finally:
+        # Sau đóng WS, gồm cả tiền phát sinh khi hủy/detach, không sửa ledger.
+        checkpoint()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('plan', type=parse_plan)
+    parser.add_argument('--audio-source', choices=('piper', 'coral'), default='piper')
+    parser.add_argument('--fresh-session-per-case', action='store_true')
     parser.add_argument('--ledger', type=Path, default=LEDGER)
     parser.add_argument('--max-run-vnd', type=float, default=2000)
     parser.add_argument('--server-revision', help='Hash lead xác nhận cho tiến trình server đang chạy')
@@ -403,4 +549,5 @@ if __name__ == "__main__":
         parser.error('Thời gian phải hữu hạn, không âm')
     asyncio.run(main(args.output, args.plan, ledger=args.ledger, max_run_vnd=args.max_run_vnd,
                      server_revision=args.server_revision, turn_interval_s=args.turn_interval_s,
-                     min_duration_s=args.min_duration_s))
+                     min_duration_s=args.min_duration_s,
+                     audio_source=args.audio_source, fresh_session_per_case=args.fresh_session_per_case))
