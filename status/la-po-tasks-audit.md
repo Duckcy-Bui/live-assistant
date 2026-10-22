@@ -5,7 +5,7 @@ Hoàn tất đối chiếu **2026-10-23 02:48:20 +0700**. Chỉ đề xuất; **
 - Mốc main: `751e1505230accea155dfbbb6bdb9ad43531f472`. SHA256 TASKS cây chính: `a0ed5f3ad5bdca2cda943f9b7b214a380fb6fe2e39bbe056efd14cfaaeedc8cf`. File điều phối có thể có thay đổi chưa commit của lead; không đồng nhất với blob TASKS tại commit main.
 - Rà **36 dòng chưa đóng trọn vẹn**, gồm done-nháp/code/offline/có điều kiện. Dòng done trọn vẹn không mở lại. T4.50 đã được lead đóng trong lúc rà, ghi chuyển tiếp cuối bảng.
 - Kiểm lịch sử main, merge và nguồn cherry-pick -x; có object ở nhánh không chứng minh đã gộp. Không lấy test thành phần thay nghiệm thu; không chạy test/runtime/API/GPU.
-- Đã nhường ưu tiên T4.54 lúc B có hash, sau đó cập nhật cả lần gộp B02:44. Nhận định chỉ đúng tại mốc trên; lead kiểm thay đổi mới trước khi áp dụng.
+- Đã nhường ưu tiên T4.54 lúc B có hash, sau đó cập nhật cả lần gộp B 02:44. Nhận định chỉ đúng tại mốc trên; lead kiểm thay đổi mới trước khi áp dụng.
 
 ## Bảng đề xuất
 
@@ -17,50 +17,50 @@ Hoàn tất đối chiếu **2026-10-23 02:48:20 +0700**. Chỉ đề xuất; **
 | T0.3 | review (la-brain; 12 test giả; chờ lead review/reboot) | **Review: code đã gộp, chờ reboot** | 156d3d0 → 40cf0e3. Chờ CHỦ DỰ ÁN chọn giờ reboot; lead thử cả team tự trở lại ≤10 phút. 12 test giả không thay bài thật. |
 | T0.3b | review (ce8fc4e; 19 test, systemd verify PASS) | **Review: code đã gộp, chờ reboot** | ce8fc4e → 0557532. 19 test/systemd verify có trong báo cáo; cần lead xác nhận bật service và giờ reboot được CHỦ DỰ ÁN đồng ý, không suy từ commit rằng service đã chạy. |
 | T1.1 | review (thiếu đo tiếng vọng + mẫu giọng thật, cần chủ dự án) | **Giữ review thiết bị thật** | be29da8, 6ec699c, caf2db7: đã có Whisper/VAD/đo đường loa thô và kế hoạch nói chen. Sửa “thiếu đo tiếng vọng” thành còn đo với Firefox/thiết bị đang dùng, tai nghe và WER giọng CHỦ DỰ ÁN trong G2/G3. |
-| T1.2 | review (chờ chủ dự án nghe, chọn giọng) | **Done phần spike; nghe thật ở G2** | be29da8: voice.md ghi khoảng460đ ≤2.000đ, mẫu/độ trễ có. d676be8/L-37 đã chọn mặc định Ngọc Huyền, không còn chờ chọn giọng để đóng spike. CHỦ DỰ ÁN vẫn nghe/đánh giá thật ở G2. Không cộng phí thí nghiệm về sau vào spike cũ. |
+| T1.2 | review (chờ chủ dự án nghe, chọn giọng) | **Done phần spike; nghe thật ở G2** | be29da8: voice.md ghi khoảng 460đ ≤2.000đ, mẫu/độ trễ có. d676be8/L-37 đã chọn mặc định Ngọc Huyền, không còn chờ chọn giọng để đóng spike. CHỦ DỰ ÁN vẫn nghe/đánh giá thật ở G2. Không cộng phí thí nghiệm về sau vào spike cũ. |
 | T1.4 | done phần agent (`032c8f6`); thử màn hình thật gộp vào nghiệm thu GĐ2 (L-06) | **Giữ done phần agent** | 032c8f6 → fd99b6d; còn chia sẻ cửa sổ/con trỏ thật với CHỦ DỰ ÁN theo L-06. Smoke giả không thay nghiệm thu. |
 | T2.1 | done-nháp (fe321df, e759ce7) | **Done hợp đồng, bỏ nháp** | fe321df, e759ce7, 5c61660, 2789ad2, 8f2880b: đã cập nhật L-14/L-17/L-22, dùng trong app thật; chưa phải nghiệm thu thiết bị. |
 | T2.3 | done-nháp (df90354, la-voice đã đối chiếu e759ce7) | **Done hợp đồng, bỏ nháp** | df90354, a52be6f: WebSocket đã có các mục dùng trong app/bảng tiền hiện tại, không còn vướng nháp đầu. |
-| T2.7 | doing: khung + voice/brain giả xong (`8701535`, 35 test); chờ contract brain để nối module thật | **Done phần nối module** | 8701535, 7a473ba, 5d51b1a, 283648f: đã nối module thật và chạy A, bỏ chờ contract brain. Bài10 phút/không lỗi theo T4.6/T4.56 vẫn mở. |
+| T2.7 | doing: khung + voice/brain giả xong (`8701535`, 35 test); chờ contract brain để nối module thật | **Done phần nối module** | 8701535, 7a473ba, 5d51b1a, 283648f: đã nối module thật và chạy A, bỏ chờ contract brain. Bài 10 phút/không lỗi theo T4.6/T4.56 vẫn mở. |
 | T2.4c | review (34f250d; giữ ba hồ sơ khác và bộ lời chuẩn) | **Done sửa gợi ý** | 34f250d → 332f13b. Bốn tên đã gộp, WER giọng thật vẫn thuộc G2 với CHỦ DỰ ÁN; không giữ review commit đã đạt. |
 | T2.5b | doing | **Done kế hoạch/công cụ/test offline** | a6fd709, dc1f8dd, c8f3037 → 64e996d: kế hoạch v3 L-11–L-26, 215 kiểm thử T4.4 bao phủ bước đồng bộ cũ. Không phải nghiệm thu live; cập nhật L-43–45 là T4.57. |
 | T5.6 | done code (ac1d133 + frontend be24519 gộp main; observe=false; OBS-B/D/E chưa chạy; ngưỡng chờ duyệt Q1–Q4) | **Giữ done code; bỏ chờ duyệt** | ac1d133 → 697af49; be24519 → ab2ffb0; 34a13b3, 30a9ddd: Q1–Q4 đã duyệt L-38. observe=false tới sau G2 theo L-41/T5.30; OBS-B/D/E chưa đo, API cần GO riêng. |
 | T5.12 | review: v2 theo brain.md mục 9 (`df21556`) + câu chữ ui-copy mục 9 (`24b1635`), đã trong main; chờ brain thật T5.11 để thử nối (hiện FakeBrain) | **Done code/offline** | df21556, 24b1635 → 3ea1b9c; d54b912 → bcc8070; 03b871a: bỏ chờ brain thật T5.11, đã có nối theo contract thật. Chính sách L-39 đã duyệt; mở cờ sau G2, chưa ghi nghiệm thu model/owner. |
-| T5.13 | done offline (f0de83a gộp f1c54f8; 40 ca OBS-A chờ duyệt Q1–Q4 mới chạy model) | **Giữ done offline; đổi lý do chờ** | f0de83a → f1c54f8; 34a13b3, 30a9ddd:40 ca sẵn, chưa chạy model. Không còn chờ Q1–Q4; chờ G2/mở cờ T5.30 và GO la-lead L-43. |
+| T5.13 | done offline (f0de83a gộp f1c54f8; 40 ca OBS-A chờ duyệt Q1–Q4 mới chạy model) | **Giữ done offline; đổi lý do chờ** | f0de83a → f1c54f8; 34a13b3, 30a9ddd: 40 ca sẵn, chưa chạy model. Không còn chờ Q1–Q4; chờ G2/mở cờ T5.30 và GO la-lead L-43. |
 | T4.2 | doing | **Done phần session/trace/nối** | 23d4dad → a314421; 319757f → 0c9d464; c8f3037 → 64e996d: có session/bridge/mốc trace và test T4.4, đã dùng A/B. Không đồng nhất với đo loa/thiết bị thật. |
 | T4.6 | doing (bản thật chạy từ main 20:18; tự test 9 lượt 20:21–20:26, xem docs/spike/t4.6-lead-selftest-20261022.md; chờ T4.10–T4.12 rồi chạy lại 10 phút) | **Giữ doing; đổi phụ thuộc** | fe36c3a, 7a473ba, 5d51b1a, 4f3a75d: T4.10–12 đã qua; B có N01 mất câu/N02 chậm. Chờ L-44 và T4.56 một phiên ≥10 phút/≥30 lượt trên bản cuối; sau đủ điều kiện mới hỏi CHỦ DỰ ÁN giờ G2. |
-| T4.17 | doing (số đo phí huỷ xong, voice.md mục 10; cần công cụ chụp usage T4.21) | **Done công cụ/báo cáo** | 21a8dca, d7ec0aa → 5b4fff4; 34d9d42: shop_usage/recost_run/bảng32 lượt đã có, bỏ chờ T4.21. Phí huỷ Gemini được đo, nghi Sonnet không còn căn cứ sau L-42; đối soát G2 vẫn đánh giá riêng. |
-| T4.29 | done có sự cố: 22 ca 0 lỗi, shop +6.840,52đ vs ledger +456,37đ (L-36); chờ chủ dự án xem log usage shop | **Done lần chạy cũ; bỏ chờ log** | f28a94e → 45257d0; 6f13198 → a0538f8; 79ed1b2, 2b12ddc: giữ raw6.840,52đ/456,37đ, G2-03 cũ UNASSESSED key chung. CHỦ DỰ ÁN đã xác nhận AB Slides L-42/key riêng L-43; không gọi đây là phí huỷ Sonnet xác nhận. |
-| T4.12 | done bản cuối: 32/32, 676 s, 0 lỗi/0 mất câu; Enter p50/p90 5538/7069 ms (7/15 >6 s); chờ 5 s 1143/1961 ms; nghĩ kỹ 0/2 vào Sonnet (STT Piper); tiền shop 604,38đ vs ledger 695,61đ (+15,09%, code trước T4.22) | **Giữ done báo cáo cũ** | e606f3e, ccaaa37 → 06f4004:32/32 là đã chạy, không phải32 nội dung đúng/G2 đạt. Giữ số thô; key chung không quy hết chênh phí cho Live Assistant, không thay bằng số A/B. |
+| T4.17 | doing (số đo phí huỷ xong, voice.md mục 10; cần công cụ chụp usage T4.21) | **Done công cụ/báo cáo** | 21a8dca, d7ec0aa → 5b4fff4; 34d9d42: shop_usage/recost_run/bảng 32 lượt đã có, bỏ chờ T4.21. Phí huỷ Gemini được đo, nghi Sonnet không còn căn cứ sau L-42; đối soát G2 vẫn đánh giá riêng. |
+| T4.29 | done có sự cố: 22 ca 0 lỗi, shop +6.840,52đ vs ledger +456,37đ (L-36); chờ chủ dự án xem log usage shop | **Done lần chạy cũ; bỏ chờ log** | f28a94e → 45257d0; 6f13198 → a0538f8; 79ed1b2, 2b12ddc: giữ raw 6.840,52đ/456,37đ, G2-03 cũ UNASSESSED key chung. CHỦ DỰ ÁN đã xác nhận AB Slides L-42/key riêng L-43; không gọi đây là phí huỷ Sonnet xác nhận. |
+| T4.12 | done bản cuối: 32/32, 676 s, 0 lỗi/0 mất câu; Enter p50/p90 5538/7069 ms (7/15 >6 s); chờ 5 s 1143/1961 ms; nghĩ kỹ 0/2 vào Sonnet (STT Piper); tiền shop 604,38đ vs ledger 695,61đ (+15,09%, code trước T4.22) | **Giữ done báo cáo cũ** | e606f3e, ccaaa37 → 06f4004: 32/32 là đã chạy, không phải 32 nội dung đúng/G2 đạt. Giữ số thô; key chung không quy hết chênh phí cho Live Assistant, không thay bằng số A/B. |
 | T4.32 | review (2e83227; đã cập nhật T4.29/L-36; bảng 1 trang) | **Done bản tài liệu đã giao** | 2e83227 → a104d2c: đã gộp cập nhật T4.29. Cập nhật A/B/L-43–45 là T4.57 mới. |
-| T4.42 | review chờ log shop (82cdf76 trên 09369bb, sonnet_enabled=false; trần 100đ/lượt nghĩ kỹ là đề xuất, chưa duyệt; CHƯA gộp) | **Giữ review, đổi lý do chờ** | 82cdf76, 09369bb ngoài main. 79ed1b2, 2b12ddc: log/key đã rõ L-42/L-43, bỏ chờ log. Sonnet vẫn tắt; trần100đ/lượt nghĩ kỹ là ĐỀ XUẤT cần CHỦ DỰ ÁN duyệt và lead quyết mở/GO. Đo B Haiku không thay đo Sonnet. |
-| T5.30 | chờ G2 | **Giữ chờ G2** | 8dd394d ngoài main; 30a9ddd, b70954d: chính sách đã duyệt, còn CHỦ DỰ ÁN nghiệm thu G2, lead gộp cờ và cấp GO bộ40 ca. Không mở sớm. |
-| T4.51 | review chéo (f60bca6; la-lead đã đọc engine/config, la-voice đang review) | **Review bản sửa** | f60bca6: có test offline, chờ kiểm gộp tại mốc bên dưới. B chưa dùng L-44, N01 cần đo lại; không tự tính fix đã chữa xong lần B. Quyết định5811957. |
-| T4.52 | review chéo (f60bca6, cùng T4.51) | **Review bản sửa** | f60bca6: ghi1.012 test +137 subtest,50 vòng/ca dưới tải trong ghi chú; chờ lead gộp nếu còn ngoài main, không đóng chỉ vì object tồn tại. |
+| T4.42 | review chờ log shop (82cdf76 trên 09369bb, sonnet_enabled=false; trần 100đ/lượt nghĩ kỹ là đề xuất, chưa duyệt; CHƯA gộp) | **Giữ review, đổi lý do chờ** | 82cdf76, 09369bb ngoài main. 79ed1b2, 2b12ddc: log/key đã rõ L-42/L-43, bỏ chờ log. Sonnet vẫn tắt; trần 100đ/lượt nghĩ kỹ là ĐỀ XUẤT cần CHỦ DỰ ÁN duyệt và lead quyết mở/GO. Đo B Haiku không thay đo Sonnet. |
+| T5.30 | chờ G2 | **Giữ chờ G2** | 8dd394d ngoài main; 30a9ddd, b70954d: chính sách đã duyệt, còn CHỦ DỰ ÁN nghiệm thu G2, lead gộp cờ và cấp GO bộ 40 ca. Không mở sớm. |
+| T4.51 | review chéo (f60bca6; la-lead đã đọc engine/config, la-voice đang review) | **Review bản sửa** | f60bca6: có test offline, chờ kiểm gộp tại mốc bên dưới. B chưa dùng L-44, N01 cần đo lại; không tự tính fix đã chữa xong lần B. Quyết định 5811957. |
+| T4.52 | review chéo (f60bca6, cùng T4.51) | **Review bản sửa** | f60bca6: ghi 1.012 test +137 subtest, 50 vòng/ca dưới tải trong ghi chú; chờ lead gộp nếu còn ngoài main, không đóng chỉ vì object tồn tại. |
 | T4.53 | todo | **Review: bản rà đã xong** | 0274dda giao việc; đầu ra status/la-po-tasks-audit.md này do lead tự commit. Không sửa TASKS, không tự commit cây chính. |
-| T4.55 | chờ T4.50 | **Bỏ chờ B; làm offline trước** | 812d0ef, 4f3a75d: B xong, chuẩn bị runner10 ca giới hạn đúng setup. Chạy thật cần GO mới, chưa có báo cáo gộp tại mốc rà. |
-| T4.56 | chờ T4.50 + T4.51 | **Chờ bản cuối/GO, bỏ chờ B** | 812d0ef, e36b5af, 5811957: B đã gộp; còn L-44/lead chọn bản cuối và GO cho ≥10 phút/≥30 lượt liên tục. Fresh-session-per-case8–9 phút không thay bài này, chưa đo. |
-| T4.57 | todo (T4.54 xong) | **Doing sau bản rà** | 812d0ef, ddac5c1, e36b5af: T4.54 đã xong; lead giao02:44 cập nhật ba docs L-36–45, B16/20 và hướng thử Haiku5.5/L-44. Không còn chờ B chấm. |
-| T4.58 | done phần offline (gộp 82f8160: 9/9 mục đạt với nguồn giả; còn portal thật, con trỏ thật trong buổi); chạy lại smoke trên main sau khi gộp ứng viên | **Giữ done offline; chờ chạy lại bản cuối** | 82f8160 → ef43a17:9/9 nguồn giả, smoke-ws98/98, Firefox16/16. Portal/con trỏ/loa-micro thật cần CHỦ DỰ ÁN trong G2; smoke bản cuối sau gộp ứng viên chưa tự coi đã chạy. |
-| T4.60 | todo (sau T4.51) | **Giữ todo/doing theo agent** | ab23cd0, 1240671: tách offline nhóm giá/preflight và1 probe sau GO, trần20đ. Haiku5.5 chưa được đo khả dụng/chất lượng, không ghi là mặc định đã thay. |
-| T4.61 | todo (làm cùng T4.60 phần 1) | **Giữ todo, chưa thấy bản gộp** | ec7d537: mới giao header_ms, offline cùng T4.60 phần1. Không suy từ assignment hoặc TTFT rằng trace header đã xong. |
-| T5.19 | review (3796b5c + 5f17259 bổ sung STT; ui-copy + user-guide, chỉ docs); bổ sung suspend adcc1a4, cherry-pick riêng để giữ v4 chưa gộp | **Done tài liệu** | 3796b5c → 084cea7; 5f17259 → da39f8f; adcc1a4 → 87aaec9: bản chính/STT/suspend đã gộp;87aaec9 có nguồn -x, không cần gộp toàn nhánh v4. |
-| T5.20 | FAILED lần 3: đủ 3604,6 s, 4 lỗi cố ý qua, GPU về 0 sau 0,998 s; NHƯNG phiên mới sau restart 0/122 câu được phát (Player.daDungDen không reset) → la-frontend sửa, rồi chạy lại | **Giữ FAILED/chờ chạy lại** | 19b06b4 → a3a2edb; 3675131 → 2d29a39; 7a80505 → 7719f94: lỗi Player đã sửa/gộp, bỏ chờ frontend viết fix. Chưa thấy soak≥60 phút đạt sau fix; unit/smoke/A/B ngắn không thay soak. Chờ lead xếp slot. |
+| T4.55 | chờ T4.50 | **Bỏ chờ B; làm offline trước** | 812d0ef, 4f3a75d: B xong, chuẩn bị runner 10 ca giới hạn đúng setup. Chạy thật cần GO mới, chưa có báo cáo gộp tại mốc rà. |
+| T4.56 | chờ T4.50 + T4.51 | **Chờ bản cuối/GO, bỏ chờ B** | 812d0ef, e36b5af, 5811957: B đã gộp; còn L-44/lead chọn bản cuối và GO cho ≥10 phút/≥30 lượt liên tục. Fresh-session-per-case 8–9 phút không thay bài này, chưa đo. |
+| T4.57 | todo (T4.54 xong) | **Doing sau bản rà** | 812d0ef, ddac5c1, e36b5af: T4.54 đã xong; lead giao 02:44 cập nhật ba docs L-36–45, B 16/20 và hướng thử Haiku 5.5/L-44. Không còn chờ B chấm. |
+| T4.58 | done phần offline (gộp 82f8160: 9/9 mục đạt với nguồn giả; còn portal thật, con trỏ thật trong buổi); chạy lại smoke trên main sau khi gộp ứng viên | **Done offline trên bản B đã gộp** | 82f8160 → ef43a17; adb6c9c → 751e150: đã chạy lại main e36b5af, 9/9 nguồn giả, unit 46/46, pytest 94 + 2 bỏ qua, smoke-ws 99/99, Firefox 16/16, a11y 19/19. Portal/con trỏ/loa-micro thật vẫn cần CHỦ DỰ ÁN trong G2; không còn chờ chạy lại nguồn giả trên bản B. |
+| T4.60 | todo (sau T4.51) | **Giữ todo/doing theo agent** | ab23cd0, 1240671: tách offline nhóm giá/preflight và 1 probe sau GO, trần 20đ. Haiku 5.5 chưa được đo khả dụng/chất lượng, không ghi là mặc định đã thay. |
+| T4.61 | todo (làm cùng T4.60 phần 1) | **Giữ todo, chưa thấy bản gộp** | ec7d537: mới giao header_ms, offline cùng T4.60 phần 1. Không suy từ assignment hoặc TTFT rằng trace header đã xong. |
+| T5.19 | review (3796b5c + 5f17259 bổ sung STT; ui-copy + user-guide, chỉ docs); bổ sung suspend adcc1a4, cherry-pick riêng để giữ v4 chưa gộp | **Done tài liệu** | 3796b5c → 084cea7; 5f17259 → da39f8f; adcc1a4 → 87aaec9: bản chính/STT/suspend đã gộp; 87aaec9 có nguồn -x, không cần gộp toàn nhánh v4. |
+| T5.20 | FAILED lần 3: đủ 3604,6 s, 4 lỗi cố ý qua, GPU về 0 sau 0,998 s; NHƯNG phiên mới sau restart 0/122 câu được phát (Player.daDungDen không reset) → la-frontend sửa, rồi chạy lại | **Giữ FAILED/chờ chạy lại** | 19b06b4 → a3a2edb; 3675131 → 2d29a39; 7a80505 → 7719f94: lỗi Player đã sửa/gộp, bỏ chờ frontend viết fix. Chưa thấy soak ≥60 phút đạt sau fix; unit/smoke/A/B ngắn không thay soak. Chờ lead xếp slot. |
 | T5.14 | review bổ sung (d6b4647; đồng bộ rate_limit/retry_at_ms đã chốt; bản đầu e90122d đã gộp) | **Done tài liệu** | d6b4647 → da39f8f; e90122d → 1c68446; 4bb92b0: bản đầu/bổ sung rate_limit/retry_at đã gộp, frontend đã áp; chính sách L-38/L-39 đã duyệt. |
 
 ## Phần cần chủ dự án
 
 - **T0.3/T0.3b:** chọn giờ reboot để lead kiểm team tự trở lại ≤10 phút. Chưa có bài thật chứng minh trong phạm vi rà.
-- **T1.1/T1.4, phần nghe T1.2/G2:** hẹn đo WER giọng thật, loa-micro/tai nghe, chia sẻ cửa sổ/con trỏ thật. G2 chưa nghiệm thu, B16/20 chưa đạt18/20.
-- **T4.42:** trần100đ/lượt nghĩ kỹ còn là đề xuất cần duyệt; Sonnet vẫn tắt. Nguồn chương trình dùng key chung/key riêng đã giải quyết, không giữ blocker log cũ.
-- **Không còn chờ duyệt:** Q1–Q8 (L-38/L-39), chặn ngủ(b) (L-40), AB Slides (L-42), key riêng (L-43). Mở cờ quan sát/nhớ vẫn phải chờ nghiệm thu G2 theo L-41, không phải xin duyệt chính sách lần nữa.
+- **T1.1/T1.4, phần nghe T1.2/G2:** hẹn đo WER giọng thật, loa-micro/tai nghe, chia sẻ cửa sổ/con trỏ thật. G2 chưa nghiệm thu, B 16/20 chưa đạt 18/20.
+- **T4.42:** trần 100đ/lượt nghĩ kỹ còn là đề xuất cần duyệt; Sonnet vẫn tắt. Nguồn chương trình dùng key chung/key riêng đã giải quyết, không giữ blocker log cũ.
+- **Không còn chờ duyệt:** Q1–Q8 (L-38/L-39), chặn ngủ (b) (L-40), AB Slides (L-42), key riêng (L-43). Mở cờ quan sát/nhớ vẫn phải chờ nghiệm thu G2 theo L-41, không phải xin duyệt chính sách lần nữa.
 - GO API/slot máy/GPU, review/gộp code/xếp soak do lead điều phối. API chỉ mở có điều kiện L-43; không ghi HOLD tuyệt đối còn nguyên hoặc tự hiểu được phép gọi.
 
 ## Chuyển tiếp và kiểm lịch sử
 
-- T4.50 đã đóng: nguồn4f3a75d, mergef41306b, đủ22 ca đích; N01 mất câu/N02 chậm. Done lần chạy không có nghĩa G2 đạt.
-- T4.38/T4.41: nguồn23e4712/83193f5 không ancestor nhưng bản -x473e89b/53c313c đã ở main qua e36b5af. T4.39 dùng rebase thay0a4d2ac: efa4b2b ghi nguồn -xda6e5ac. Không kết luận chưa gộp chỉ vì hash gốc không ancestor.
-- T5.19: adcc1a4→87aaec9; T0.2c:81b4800→ec3367e, cần đọc -x.
+- Đã đóng trong lúc rà: **T4.50** nguồn `4f3a75d`, merge `f41306b`, đủ 22 ca đích (N01 mất câu/N02 chậm); **T4.54** `4aa9ec6` → `ddac5c1`; **T4.38/T4.41/T4.39** gộp B `e36b5af`; **T4.59** `f51bfe7` → `ad3dd48`. Các dòng này được rà khi còn mở ở đầu buổi, nay không nằm trong 36 dòng còn mở. Done lần chạy/code không có nghĩa G2 đạt.
+- T4.38/T4.41: nguồn 23e4712/83193f5 không ancestor nhưng bản -x 473e89b/53c313c đã ở main qua e36b5af. T4.39 dùng rebase thay 0a4d2ac: efa4b2b ghi nguồn -x da6e5ac. Không kết luận chưa gộp chỉ vì hash gốc không ancestor.
+- T5.19: adcc1a4→87aaec9; T0.2c: 81b4800→ec3367e, cần đọc -x.
 - T4.51/T4.52: nếu main gộp sau mốc rà, chuyển done code/offline bằng hash gộp mới, vẫn giữ bài đo sau L-44 chưa chạy. T4.53 file điều phối do lead tự commit.
 
 Kiểm Git tự động cho các hash dẫn (không phải kết quả runtime):
@@ -179,3 +179,11 @@ Kiểm Git tự động cho các hash dẫn (không phải kết quả runtime):
 | `fe36c3a` | `fe36c3a6d5ccdf4b52095e2487db9585c1a411a7` | Có | — |
 
 Đã kiểm mỗi dòng chưa đóng có đúng một đề xuất, hash tồn tại/ancestor/-x tại đúng mốc, tiêu chí và lớp bằng chứng. Không sửa TASKS/code/config/profiles, không đọc key hoặc chạy API/GPU/8770/thiết bị. **Chi phí0đ**. File này ở cây chính; la-lead tự commit.
+
+Bổ sung hash `adb6c9c` = `adb6c9c3f01eebfd7d34d2a5419fdb71d4b4bb68`, có trong lịch sử mốc main đã ghi.
+
+Bổ sung hash `751e150` = `751e1505230accea155dfbbb6bdb9ad43531f472`, có trong lịch sử mốc main đã ghi.
+
+## Bổ sung sau mốc rà
+
+- **T4.62** vừa được giao ở `bf56f41` sau mốc main nêu trên: giữ **todo**. Chưa có commit triển khai trong lịch sử được rà. Phần viewer lấp vừa cửa sổ có quyền sửa/test offline; cạnh 1568 vẫn là đề xuất CHƯA bật, chờ lead xem ước tính token/tiền và kết quả nguồn giả. Chưa có quyết định chủ dự án mới được yêu cầu trong dòng giao việc.

@@ -77,3 +77,4 @@
 - 2026-10-23 02:29:33 +0700 — T4.58 phần 1: 75250ce (bảng G2-05). Chờ lead báo B xong để chạy smoke trên la-lead-cand.
 - 2026-10-23 02:38:27 +0700 — T4.58 phần 2: 82f8160 (nút Hủy, tạm dừng riêng nguồn); smoke-ws 98, smoke-firefox 16. Chờ lead quyết gộp ứng viên rồi chạy smoke trên main.
 - 2026-10-23 02:47:55 +0700 — T4.58 phần 3: adb6c9c (main e36b5af: unit 46, pytest 94+2, smoke-ws 99, smoke-firefox 16, smoke-a11y 19).
+- 2026-10-23 02:49:16 +0700 — bắt đầu T4.62 (viewer.html lấp cửa sổ; đề xuất cạnh dài 1568).
