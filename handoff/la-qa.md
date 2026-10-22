@@ -48,3 +48,6 @@ T4.12 e606f3e: đủ8artifact, đã gửi hash lead. Chưa đạt nghiệm thu v
 
 ## 2026-10-22T22:03:19+07:00 — T5.7 xong
 Commit af306af trên nền main b4b7506: tests/test_voice_command_attacks.py + tests/T5.7-REPORT.md; 150 PASS/2.61s. 44 câu Dễ nhầm nguyên bản/NFD và tác động thực; VC12 chặn late voice/text/API và cancel pending; one-shot heavy qua partial/promote, profile/stop/disconnect. Không API/GPU. Control C1/C2 đã owner sửa, lead xác nhận185PASS, không retest riêng. T4.12 e606f3e đã gộp06f4004. Tiếp: la-brain yêu cầu cập nhật test_cancelled_llm_and_tts_both_keep_turn_reservations theoT4.25 estimatedLLM/unknownTTS6; đợi hash được lead gộp main, khôngmergeWIP. Lệnh kiểmvoice: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_voice_command_attacks.py -q. HOLD API.
+
+## 2026-10-22T22:09:27+07:00 — T4.25/T4.29 và T5.13
+T5.7af306af đãgộpfd9cbd5/335PASSlead. Main6f5d5d5 cóT4.25; testintegratione05627c:LLMestimatedusage/bound/UTF8/cache/TTSunknown/reopenbucket,162PASSgộp150voice+12budget. T4.29pland11ce5b gồm8Enter+4silence/240s,min2000đcap; chưaAPI/GPU, chờT4.28+GOmới. Enginecâuđầu logfallbackseg0,OpenAIlabelinferred nếuđủchain/log;thiếunull. TiếpT5.13offline: testObservefakeclock và40fixture(5nói/5immỗi4hồsơ),chưaapproveQ1Q4/chưađomodel.

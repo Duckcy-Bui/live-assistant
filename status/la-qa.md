@@ -57,3 +57,5 @@
 - 2026-10-22T22:03:19+07:00 T5.7 xong, chờ review af306af: 150 test lệnh nói PASS offline, không lỗi mới; C1/C2 control đã được T5.8 sửa. Tiếp test ngân sách T4.25 khi main gộp. HOLD API/GPU.
 
 - 2026-10-22T22:04:49+07:00 Bắt đầu T5.13 trên main88e32ec đã có T5.6: test observer/budget fake-clock offline và40fixture20nói20im, chưa modelthật/chưaAPI/GPU. T4.25 chờleadgộp đểđổi1testintegration.
+
+- 2026-10-22T22:09:27+07:00 T4.25 testse05627c:162PASS(12budget+150voice). T4.29 pland11ce5b đãgửireview, HOLDchờT4.28+GOAPI/GPU. TiếpT5.13offline, khôngserver/GPU.

@@ -71,3 +71,4 @@
 - 2026-10-22 21:59 bắt đầu T4.27: từ điển phiên âm cho Piper (offline)
 - 2026-10-22 22:05 T4.27 xong (305a891, 257d183): từ điển Piper, WER trung bình 17,2% → 14,3% (đo lặp 4 lần mỗi cấu hình); GPU trống
 - 2026-10-22 22:07 bắt đầu T4.28 (L-32): mốc Piper câu đầu 1,8 s
+- 2026-10-22 22:07 T4.28 xong (3f8943c): hedge_first_s=[1.8]; 163 test offline
