@@ -7,6 +7,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 
+try:   # L-42/T4.47: một nguồn với brain (chỉ là đường dẫn, không đọc file)
+    from server.brain.credentials import SHOP_KEY_PATH
+except ImportError:
+    SHOP_KEY_PATH = '~/.config/shopaikey/live-assistant.key'
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # Worktree của agent nằm trong .worktrees/<tên>; model dùng chung ở cây chính.
 MAIN_ROOT = REPO_ROOT.parents[1] if REPO_ROOT.parent.name == '.worktrees' else REPO_ROOT
@@ -56,7 +61,7 @@ class TtsConfig:
     voice: str = 'coral'
     instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
     base_url: str = 'https://api.shopaikey.com'
-    key_path: str = '~/.config/shopaikey/key'   # chỉ ĐƯỜNG DẪN tới key (L-24), không bao giờ là key
+    key_path: str = SHOP_KEY_PATH       # chỉ ĐƯỜNG DẪN tới key (L-24, L-42), không bao giờ là key
     local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     piper_lexicon: bool = True          # T4.27: phiên âm từ kỹ thuật tiếng Anh trước khi đưa cho Piper
     # T4.40 (L-37): engine vieneu_local chạy trong worker riêng bằng python của venv riêng

@@ -27,7 +27,7 @@ def credit_to_vnd() -> float:
 
 def usd_to_vnd(usd: float) -> float:
     return usd * _credit_to_vnd
-KEY_PATH = '~/.config/shopaikey/key'
+from ..config import SHOP_KEY_PATH as KEY_PATH   # noqa: E402 - L-42: key riêng, cùng hằng số với brain
 
 
 class TtsError(Exception):

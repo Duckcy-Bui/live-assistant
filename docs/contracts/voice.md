@@ -201,7 +201,7 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 - **Dự phòng:**
   - Nếu chưa có byte đầu tiên sau `timeout_s` (mặc định 6 s), hoặc lỗi 5xx/429, thì thử lại **một lần** bằng `fallback`.
   - Nếu vẫn lỗi: phát `voice.error`, bỏ câu đó, và gửi chữ của câu xuống giao diện để người dùng vẫn đọc được.
-- Key chỉ đọc qua hàm đọc key dùng chung của brain/config (`~/.config/shopaikey/key`). Không bao giờ ghi key vào log hay trace.
+- Key chỉ đọc qua `[tts].key_path` của config (L-42: `~/.config/shopaikey/live-assistant.key`, key riêng; không dùng key chung với AB Slides). Không bao giờ ghi key vào log hay trace.
 - **Câu đệm** (GĐ3): các câu ngắn cố định như "Để mình xem…" được tổng hợp một lần rồi lưu cache trong `data/voice-cache/` (gitignore), dùng lại nhiều lần nên tốn 0đ.
 
 ## 4. Sự kiện và message

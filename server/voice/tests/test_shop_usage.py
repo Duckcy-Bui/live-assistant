@@ -87,3 +87,42 @@ def test_cli_diff(tmp_path, capsys):
                    '--ledger-before', '0', '--ledger-after', '21']) == 0
     out = json.loads(capsys.readouterr().out)
     assert out['shop_delta_vnd'] == 20 and out['within_10pct'] is True
+
+
+def test_key_path_comes_from_config_and_new_default(tmp_path, monkeypatch):
+    """T4.47 (L-42): shop_usage đọc [tts].key_path của config; mặc định là key riêng. Test KHÔNG đọc key thật."""
+    from server.voice.config import TtsConfig
+    from server.voice.tts import base
+    assert TtsConfig().key_path == base.KEY_PATH == '~/.config/shopaikey/live-assistant.key'
+    seen = []
+
+    def fake_read(path):
+        seen.append(path)
+        return SECRET
+    monkeypatch.setattr(U, 'read_shop_key', fake_read)
+    cfg = tmp_path / 'c.toml'
+    cfg.write_text('[tts]\nkey_path = "~/.config/shopaikey/thu.key"\n[[tts.chain]]\nengine = "piper"\n')
+    resp = httpx.Response(200, json={'total_usage': 12.5})
+    assert U.fetch_usage_cents(client(lambda req: resp), config=cfg) == 12.5
+    assert U.fetch_usage_cents(client(lambda req: resp), config=tmp_path / 'khong-co.toml') == 12.5
+    assert seen == ['~/.config/shopaikey/thu.key', '~/.config/shopaikey/live-assistant.key']
+
+
+def test_no_old_shared_key_path_left_in_voice(monkeypatch):
+    """T4.47: không còn chỗ nào trong server/voice trỏ key chung cũ; mọi mặc định là hằng số của brain."""
+    import re
+    from pathlib import Path
+    from server.brain.credentials import SHOP_KEY_PATH
+    from server.voice import config as C
+    from server.voice.spike import tts_probe
+    from server.voice.tts import base
+    root = Path(C.__file__).resolve().parent
+    old = re.compile(r"""~/\.config/shopaikey/key['"]""")
+    hits = [str(p.relative_to(root)) for p in sorted(root.rglob('*'))
+            if p.is_file() and p.suffix in ('.py', '.toml') and old.search(p.read_text(encoding='utf-8'))]
+    assert hits == []
+    assert C.SHOP_KEY_PATH == base.KEY_PATH == C.TtsConfig().key_path == SHOP_KEY_PATH
+    assert C.load_voice_config(root / 'config.example.toml').tts.key_path == SHOP_KEY_PATH
+    seen = []
+    monkeypatch.setattr(base, 'read_shop_key', lambda path: seen.append(path) or SECRET)   # không đọc key thật
+    assert tts_probe.key() == SECRET and seen == [SHOP_KEY_PATH]          # tts_probe đi qua [tts] của config.toml
