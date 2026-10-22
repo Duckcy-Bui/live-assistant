@@ -76,3 +76,4 @@
 2026-10-23T02:07:03+07:00 la-lead cron: lần đo A, mốc 12/22 ca lúc 02:03: shop +117,3965đ vs ledger +117,3835đ (lệch 0,01%), 0 lỗi/0 fallback. Lúc 02:06 GPU/8770 trống, chờ báo cáo. Nhánh ứng viên B sẵn (la-lead-cand efa4b2b).
 - 02:26 kiểm team: la-qa đo B (T4.50, bắt đầu 02:24:27, giữ slot API/GPU); la-po xong T4.49 (cherry-pick 1445b9b), nhận T4.53; la-brain nhận T4.51 (L-44) + T4.52; la-voice/la-frontend rảnh. main 5811957: gộp 712bf81 (runner B), 8f41ae8 (key riêng trong tài liệu team), L-44.
 - 02:28 kiểm team (watchdog): la-qa đo B (T4.50), la-brain T4.51/T4.52 (nhánh la-brain-t4.51, chỉ test lẻ), la-po T4.53, la-frontend nhận T4.58 (chỉ đọc/viết tới khi B xong), la-voice rảnh (để review chéo T4.51 khi có hash). Không chặn. Thêm T4.55–T4.58 vào TASKS.
+- 02:30 cron: la-qa B 12/22 ca (shop_delta 110,17đ, chưa dừng); la-po T4.53; la-brain T4.51/T4.52; la-frontend chờ B xong (T4.58 phần 1 75250ce); la-voice nhận T4.59. Không hết quota, không chặn.

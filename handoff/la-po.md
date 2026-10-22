@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 02:24:44 +0700.
+Cập nhật: 2026-10-23 02:30:18 +0700.
+
+## Đang làm T4.53 — ưu tiên T4.54 khi B có hash
+
+- Đầu ra cây chính **status/la-po-tasks-audit.md**; KHÔNG sửa TASKS.md theo lệnh lead. Rà 35 dòng chưa done trọn vẹn, gồm bảng 4 cột/5 cột và done có điều kiện. Snapshot main 812d0ef, TASKS SHA f10875f3ec0eeef567e4cd4de53b338a7a62d1ad2b0bc2601f83206e54600b7b. File audit đã có bản nháp, chưa chốt đề xuất.
+- Cần chứng minh main có commit gộp hoặc cherry-pick -x, không coi commit còn ở branch là đã vào main. Tách code đã gộp với đo loa/micro/reboot/G2/chạy dài chưa đạt; chính sách Q1–Q8 đã duyệt, log key đã chốt L-42/L-43, trần Sonnet còn chờ.
+- T4.50 B đang chạy; khi la-qa gửi hash phải ưu tiên chấm T4.54 theo T4.49, so cặp ID/mode hoàn tất; G05B/N04 think là bổ sung. Báo cáo A 01262dd đã vào main 1445b9b, không pick lại.
+- Bước tiếp: tra từng hash/status trong log main, ghi đề xuất vào file audit; không commit file điều phối (lead tự commit). Không API/GPU/8770/model/thiết bị/key; không dùng key cũ hoặc tái dùng GO A/B.
 
 ## T4.49 xong — CHERRY-PICK DOCS RIÊNG
 
