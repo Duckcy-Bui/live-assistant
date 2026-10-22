@@ -37,7 +37,7 @@ class BudgetLedger:
         finally:
             conn.close()
 
-    async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=20):
+    async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40):
         amount, day = money(upper_vnd), self.day()
         if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
             raise ValueError("request_id không hợp lệ")
@@ -98,8 +98,8 @@ class BudgetLedger:
 
 
 class TurnBudgetGate:
-    """L-22: cùng bucket cho mọi revision/LLM/TTS của một lượt, trước promote."""
-    def __init__(self, ledger, bucket, cap_vnd=20, *, speculative=True):
+    """L-22/L-27: cùng bucket cho mọi revision/LLM/TTS của một lượt, trước promote."""
+    def __init__(self, ledger, bucket, cap_vnd=40, *, speculative=True):
         self.ledger, self.bucket, self.cap = ledger, bucket, cap_vnd
         self.speculative = speculative
 

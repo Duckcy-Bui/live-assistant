@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
+import unicodedata
 import time
 from uuid import uuid4
 
@@ -255,3 +256,75 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
         self.assertEqual(self.provider.calls,0)
         self.assertIsNone(self.brain.draft)
+
+    async def test_l27_llm_and_first_tts_fit_shared_40_then_block_more(self):
+        a=TurnBudgetGate(self.ledger,'l27'); b=TurnBudgetGate(self.ledger,'l27')
+        self.assertEqual(self.brain.policy.speculative_cap_vnd,40)
+        self.assertTrue(await a.reserve('llm-first',12))
+        self.assertTrue(await b.reserve('tts-first',10.5))
+        a.mark_unknown('llm-first'); b.mark_unknown('tts-first')
+        self.assertTrue(await a.reserve('llm-second',12))
+        self.assertFalse(await b.reserve('tts-second',10.5))
+        self.assertEqual(self.ledger.snapshot()['total_vnd'],34.5)
+        b.promote()
+        self.assertTrue(await b.reserve('tts-second',10.5))
+        self.assertEqual(self.ledger.snapshot()['total_vnd'],45)
+        # Trần ngày vẫn độc lập với cap soạn sẵn và vẫn chặn sau promote.
+        self.ledger.cap=45
+        self.assertFalse(await b.reserve('after-day-cap',1))
+
+    async def test_l28_variants_route_model_and_notice_without_rewriting_stt(self):
+        captured=[]
+        original=self.provider.stream
+        async def stream(model,prompt,**kwargs):
+            captured.append((model,prompt))
+            async for event in original(model,prompt,**kwargs): yield event
+        self.provider.stream=stream
+        heavy=self.engine.policy.heavy_model
+        self.engine.rates[heavy]=dict(self.rates[MODEL])
+        for text,expected_heavy in [
+            ('Nghĩ kỹ, kiểm tra lỗi này.',True),
+            ('… “NGHĨ KĨ”, kiểm tra lỗi này.',True),
+            (unicodedata.normalize('NFD','“Nghĩ kĩ” kiểm tra lỗi.'),True),
+            ('Vĩ kĩ kiểm tra lỗi này.',False),
+            ('Bạn hãy nghĩ kỹ về lỗi.',False),
+            ('Nghĩ kỹnăng là gì?',False),
+        ]:
+            with self.subTest(text=text):
+                offset=len(self.ctx.messages)
+                await self.brain.on_client({'type':'text_in','text':text})
+                await asyncio.wait_for(asyncio.shield(self.brain.draft.task),3)
+                self.assertEqual(captured[-1],(heavy if expected_heavy else MODEL,text))
+                notices=[m for m in self.ctx.messages[offset:] if m.get('code')=='thinking_deep']
+                self.assertEqual(bool(notices),expected_heavy)
+
+    async def test_assistant_done_sentence_counts_null_when_port_lacks_them(self):
+        await self.final(self.partial())
+        done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
+        self.assertIsNone(done['sentences_total']); self.assertIsNone(done['sentences_played'])
+        self.assertIsNone(done['deferred']); self.assertIsNone(done['failed_segs'])
+
+    async def test_assistant_done_passes_speaker_sentence_counts(self):
+        p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
+        speech=self.voice.streams[-1]
+        original=speech.done
+        async def done_with_counts():
+            result=await original()
+            result.sentences_total=3; result.sentences_played=1
+            result.deferred=2; result.failed_segs=[1]
+            return result
+        speech.done=done_with_counts
+        await self.final(p)
+        done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
+        self.assertEqual(done['sentences_total'],3); self.assertEqual(done['sentences_played'],1)
+        self.assertEqual(done['deferred'],2); self.assertEqual(done['failed_segs'],[1])
+
+    async def test_l28_partial_ki_variant_selects_sonnet_but_notice_waits_for_final(self):
+        self.engine.rates[self.engine.policy.heavy_model]=dict(self.rates[MODEL])
+        p=self.partial(text='… Nghĩ kĩ, kiểm tra lỗi này.')
+        await self.brain.on_voice_event(p); await self.draft_ready()
+        self.assertEqual(self.brain.draft.result.model,self.engine.policy.heavy_model)
+        self.assertFalse([m for m in self.ctx.messages if m.get('code')=='thinking_deep'])
+        await self.final(p)
+        self.assertTrue([m for m in self.ctx.messages if m.get('code')=='thinking_deep'])
+        self.assertEqual(self.provider.calls,1)

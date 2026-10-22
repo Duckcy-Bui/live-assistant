@@ -19,3 +19,5 @@
 - 2026-10-22T20:14:55+07:00 T4.4 kiểm venv chung trên main5068ac0: QA124/runtime11/session15/config7/DSP6 pass; app49pass/1fail. Đang tách lỗi, chưa chốt review. Không API/key/thiết bị; report giữ nguyên để truy nguồn.
 
 - 2026-10-22T20:19:29+07:00 Xong phần T4.4, chuyển review: c8f3037 trên la-qa; merge main e524d8f, 209 Python +6 DSP PASS, không skip; nguồn không đổi trong lúc test. Báo cáo main/giới hạn đã commit. API 0đ, không key/thiết bị. Một lỗi lịch sử5068ac0 không tái hiện (recheck50/50), giữ report lỗi và báo lead. G2-01..05 chưa nghiệm thu.
+
+- 2026-10-22T20:35:02+07:00 Bắt đầu T4.12: nhận live_selftest, cập nhật L-27 cap40 + test TTS hoãn tới promote. Chờ T4.10/T4.11 gộp trước16 lượt; chưa bật8770/GPU/API.

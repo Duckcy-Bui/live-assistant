@@ -25,11 +25,13 @@ class ConfigTests(unittest.TestCase):
         self.assertTrue(cfg.policy.hedge_enabled); self.assertTrue(cfg.session_policy.speculative)
         self.assertTrue(cfg.voice['speculative_stt']); self.assertEqual(cfg.voice['end_of_turn_silence_ms'],5000)
         self.assertEqual(cfg.session_policy.max_drafts,4)
+        self.assertEqual(cfg.session_policy.speculative_cap_vnd,40)
+        self.assertEqual(cfg.cost['daily_vnd'],20000)
         self.assertEqual(cfg.tts['chain'][0]['voice'],'coral')
     def test_reject_network_exposure_secret_paths_and_higher_caps(self):
         for old,new in [('127.0.0.1','0.0.0.0'), ('~/.config/shopaikey/key','/tmp/key'),
                         ('daily_vnd = 20000','daily_vnd = 20001'), ('settle_ms = 700','settle_ms = 450'),
-                        ('max_drafts = 4','max_drafts = 5'), ('speculative_cap_vnd = 20','speculative_cap_vnd = 21'),
+                        ('max_drafts = 4','max_drafts = 5'), ('speculative_cap_vnd = 40','speculative_cap_vnd = 41'),
                         ('log_text = false','log_text = true'), ('key_path =','api_key ='),
                         ('server/brain/runtime-data/ledger.sqlite3','../../../outside.sqlite3')]:
             with self.subTest(new=new), self.assertRaises(ConfigError): self.altered(old,new)
@@ -68,3 +70,9 @@ class ConfigTests(unittest.TestCase):
         jpeg = b'\xff\xd8\xff\xc0\x00\x0b\x08\x02\xd0\x05\x00\x01\x01\x11\x00'
         self.assertEqual(jpeg_dimensions(jpeg),(1280,720))
         self.assertGreater(float(reserve_request(RATES[MODEL],'fixture','',jpeg,[],160)),0)
+
+    def test_l27_default_and_lower_custom_cap_remain_configurable(self):
+        default = self.altered('speculative_cap_vnd = 40', '# speculative_cap_vnd = 40')
+        lower = self.altered('speculative_cap_vnd = 40', 'speculative_cap_vnd = 20')
+        self.assertEqual(default.session_policy.speculative_cap_vnd,40)
+        self.assertEqual(lower.session_policy.speculative_cap_vnd,20)
