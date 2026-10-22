@@ -1,4 +1,4 @@
-"""VC01..12: nhận cả câu từ người dùng, không tìm từ khoá trong ảnh/lời model."""
+"""VC01..14: nhận cả câu từ người dùng, không tìm từ khoá trong ảnh/lời model."""
 from dataclasses import dataclass
 import re
 import unicodedata
@@ -33,6 +33,10 @@ PROFILES = {'code':'code', 'lập trình':'code', 'nestwidget':'nestwidget',
             'nghiên cứu nestwidget':'nestwidget', 'viết tài liệu':'viet-tai-lieu',
             'soạn tài liệu':'viet-tai-lieu', 'chung':'chung'}
 PHRASES = {
+    'memory_recall': ('lần trước mình dừng ở đâu','buổi trước tôi đang làm tới đâu','nhắc lại việc đang dở lần trước','mình tiếp tục việc hôm trước từ đâu'),
+    'memory_summary': ('tóm tắt buổi','tóm tắt buổi làm việc này','nhắc ngắn những việc mình vừa làm'),
+    'memory_summary_day': ('tổng kết cuộc trò chuyện hôm nay',),
+    'memory_summary_stop': ('tóm tắt rồi dừng phiên',),
     'pause_listen': ('tạm dừng nghe','ngừng nghe tôi một lát','tắt nghe','đừng nghe nữa'),
     'resume_listen': ('tiếp tục nghe','bật micro trở lại','bật nghe trở lại'),
     'pause_vision': ('tạm dừng nhìn','ngừng xem màn hình một lát','đừng nhìn nữa','tắt nhìn'),

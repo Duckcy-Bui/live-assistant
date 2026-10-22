@@ -8,6 +8,7 @@ import sqlite3
 from zoneinfo import ZoneInfo
 
 from .observe_budget import ObserveAccounting, Clock
+from .memory_budget import MemoryAccounting
 
 
 def money(value):
@@ -17,10 +18,11 @@ def money(value):
     return amount
 
 
-class BudgetLedger(ObserveAccounting):
-    def __init__(self, path: Path, cap_vnd=20000, *, day=None, clock=None, observe_policy=None):
+class BudgetLedger(ObserveAccounting, MemoryAccounting):
+    def __init__(self, path: Path, cap_vnd=20000, *, day=None, clock=None, observe_policy=None, memory_policy=None):
         self.clock = clock or Clock()
         self.observe_policy = observe_policy
+        self.memory_policy = memory_policy
         self.path = Path(path)
         self.cap = money(cap_vnd)
         self.day = day or (lambda: datetime.now(ZoneInfo("Asia/Bangkok")).date().isoformat())
@@ -32,6 +34,7 @@ class BudgetLedger(ObserveAccounting):
             if "bucket" not in {row[1] for row in conn.execute("PRAGMA table_info(requests)")}:
                 conn.execute("ALTER TABLE requests ADD COLUMN bucket TEXT")
             self._init_observe(conn)
+            self._init_memory(conn)
 
     @contextmanager
     def _connect(self):

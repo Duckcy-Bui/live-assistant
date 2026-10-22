@@ -67,7 +67,7 @@ class Observer:
 
     def _idle(self):
         b=self.brain
-        return (not self.user_busy and not b.engine.busy and not b.engine.poisoned and
+        return (not self.user_busy and not (getattr(b,'memory',None) and b.memory.busy) and not b.engine.busy and not b.engine.poisoned and
                 not (b.draft and not b.draft.finished) and getattr(b.voice,'state',None)=='idle')
 
     def _valid(self,candidate,*,idle=True):

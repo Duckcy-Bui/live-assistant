@@ -11,6 +11,7 @@ from .cost_tracker import CostTracker, TrackedGate
 from .commands import parse_command
 from .command_runtime import CommandRuntime
 from .observe import Observer
+from .memory import MemoryController
 from .providers import ProviderError
 
 
@@ -26,6 +27,7 @@ def is_deep_thought(text):
 
 @dataclass
 class SessionPolicy:
+    memory: bool = False
     observe: bool = False
     voice_commands: bool = False
     speculative: bool = True
@@ -67,7 +69,7 @@ class Draft:
 
 
 class BrainSession(CommandRuntime):
-    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None):
+    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None, memory_store=None, memory_policy=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
         self.policy = policy or SessionPolicy()
         self.trace = trace or (lambda event: None)
@@ -111,6 +113,7 @@ class BrainSession(CommandRuntime):
                 task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
         engine.trace = record
         self.observer = Observer(self, observe_policy)
+        self.memory = MemoryController(self, memory_store, memory_policy)
 
     @asynccontextmanager
     async def _serial(self):
@@ -127,7 +130,7 @@ class BrainSession(CommandRuntime):
                 self._lock_owner = None
 
     def welcome_info(self):
-        return {'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
+        return {'memory': self.memory.info(), 'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
                 'profiles': [{'id': p.id, 'name': p.name} for p in self.catalog.profiles.values()]}
 
     def _cost(self, turn=None, *, include_rows=False):
@@ -157,7 +160,7 @@ class BrainSession(CommandRuntime):
         return frame.jpeg
 
     def _context(self, profile):
-        rows = [r for r in self.history if r['profile'] == profile.id and r.get('kind') != 'control'][-self.policy.max_history_turns * 2:]
+        rows = [r for r in self.history if r['profile'] == profile.id and r.get('kind') not in {'control','memory'}][-self.policy.max_history_turns * 2:]
         result, length = [], 0
         for row in reversed(rows):
             if length + len(row['text']) > self.policy.max_context_chars:
@@ -177,6 +180,8 @@ class BrainSession(CommandRuntime):
                 turn = self.costs.voice(ev)
                 await self._send_cost(turn)  # Voice đã settle; cập nhật cả lượt cũ khi event đến muộn.
             return
+        if kind in {'user.speech_start', 'user.speech_resume'}:
+            await self.memory.cancel('barge_in')
         await self.observer.voice_event(ev)
         if kind not in {'user.speech_start', 'user.speech_resume', 'user.utterance_partial',
                         'user.utterance', 'user.utterance_rejected'}:
@@ -261,6 +266,7 @@ class BrainSession(CommandRuntime):
         d.event.update(ev)
         self.history.append({'turn': turn, 'role': 'user', 'text': ev['text'], 'profile': d.profile.id})
         self.history = self.history[-40:]
+        self.memory.capture(self.history[-1], at_ms=ev['turn_final_ms'])
         await self._promote(d, ev)
 
     async def _promote(self, d, ev):
@@ -393,6 +399,9 @@ class BrainSession(CommandRuntime):
         if d.promoted:
             result = await d.speech.done()
             spoken = result.spoken_text
+            self.memory.capture({'turn': d.event['turn'], 'role':'assistant', 'text':spoken,
+                'profile':d.profile.id, 'kind':'control' if d.local_reply is not None else 'content',
+                'interrupted':not result.completed})
             interrupted = not result.completed or d.error is not None
             if spoken:
                 self.observer.assistant_last = self.observer.clock.mono()
@@ -422,6 +431,7 @@ class BrainSession(CommandRuntime):
         await self.observer.tick()
 
     async def _cancel(self, reason):
+        await self.memory.cancel(reason)
         control, self.control_task = self.control_task, None
         if control and not control.done():
             control.cancel()
@@ -439,6 +449,9 @@ class BrainSession(CommandRuntime):
     async def on_client(self, msg):
         async with self._serial():
             kind = msg.get('type')
+            if kind == 'memory_request':
+                await self.memory.on_client(msg)
+                return
             if kind in {'observe_set', 'observe_candidate', 'observe_invalidate'}:
                 await self.observer.on_client(msg)
                 return
@@ -480,4 +493,5 @@ class BrainSession(CommandRuntime):
             await self.observer.reset('close', disable=True)
             self.next_heavy = False
             await self._cancel('session_close')
+        await self.memory.close()
         await self.engine.aclose()
