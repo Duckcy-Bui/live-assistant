@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.25 ngày 22/10/2026. Các mục 8–17 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.29 ngày 23/10/2026. Các mục 8–17 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -358,8 +358,8 @@ Căn cứ [websocket.md mục 4.17](../contracts/websocket.md#417-cài-đặt-ch
 | Không hỗ trợ giữ máy thức | Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực. |
 | Bật lệnh nói | Bật lệnh nói (ví dụ “dừng phiên”, “đổi hồ sơ”) |
 | Gợi ý lệnh nói | Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý. |
-| Tự quan sát/ghi nhớ chưa được phép bật | Chờ duyệt. Chưa bật được ở đây. |
-| Tự quan sát/ghi nhớ đã có trong cấu hình | Đã bật trong cấu hình. |
+| Tự quan sát/ghi nhớ đã duyệt, chưa mở sẵn trước buổi GĐ2 (L-38/L-39/L-41) | Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2. |
+| Tự quan sát/ghi nhớ đã sẵn sàng sau khi mở cờ tổng (L-41) | Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt. |
 | Hai nút | Lưu cài đặt / Về mặc định |
 | Đang lưu | Đang lưu… |
 | Đã ghi được và không còn phần chờ áp dụng | Đã lưu cài đặt. |
@@ -373,7 +373,7 @@ Căn cứ [websocket.md mục 4.17](../contracts/websocket.md#417-cài-đặt-ch
 
 “Đã lưu” chỉ xác nhận ghi được cài đặt, không xác nhận giọng mới đã phát hay máy đã được giữ thức. Chỉ báo giữ máy thức theo `keep_awake.active` và mode đã xác nhận ở mục 11. `applied=now` của lệnh nói nghĩa là đã nhận và có hiệu lực từ lượt mới. Không hứa tự có tác dụng vào một thời điểm chưa biết. Khi tắt phiên, các cài đặt vẫn được lưu; không tự mở phiên để áp dụng.
 
-“Về mặc định” gửi yêu cầu bỏ phần ghi đè ngay khi bấm; chỉ báo thành công sau phản hồi. Không hứa hoàn tác các tác động đã xảy ra. Tự quan sát/ghi nhớ ở đây chỉ báo việc có trong cấu hình, không xác nhận chức năng đang quan sát/đã lưu ghi chú hay đã được nghiệm thu. Giữ điều kiện hiển thị/cho phép đúng contract.
+“Về mặc định” gửi yêu cầu bỏ phần ghi đè ngay khi bấm; chỉ báo thành công sau phản hồi. Không hứa hoàn tác các tác động đã xảy ra. Theo L-38/L-39, chính sách tự quan sát/ghi nhớ đã được duyệt. Theo L-41, chỉ mở cờ tổng sau buổi nghiệm thu GĐ2; trước đó dùng nguyên câu “Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2.”, không giữ câu “Chờ duyệt”. Khi đã mở cờ tổng, chỉ báo “Đã sẵn sàng”, không suy chức năng đang bật hoặc đã lưu ghi chú. Tự quan sát tắt mặc định theo phiên, nhớ tắt mặc định theo hồ sơ; người dùng chủ động bật bằng nút riêng theo giao diện đã có. Đã duyệt/mở sẵn không xác nhận tính năng đã nghiệm thu; giữ điều kiện hiển thị/cho phép đúng contract.
 
 Duyệt hậu tố trong ô tiền giọng **“· Đã gửi chữ sang dịch vụ đọc của shop”** khi `cost.last.tts_text_sent=true`. Thông báo đầy đủ vẫn theo mục 13. Cờ này ghi việc đã gửi, kể cả sau đó giọng trong máy thắng; không suy từ engine đang phát, khoản tiền bằng 0 hoặc lần nối lại. Không hiển thị đường dẫn file, mã khóa cài đặt hay mã lỗi thay cho lời giải thích. Các ID/khóa trong CSV/số đo phục vụ đối soát vẫn giữ nguyên.
 
