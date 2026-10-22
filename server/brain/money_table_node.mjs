@@ -1,0 +1,30 @@
+// Cổng DOM tối thiểu chỉ cho bảng tiền; chạy nguyên module frontend, không mô phỏng công thức tiền.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const [inputPath,outputPath,ref='cd4af5d']=process.argv.slice(2);
+const input=JSON.parse(readFileSync(inputPath,'utf8'));
+const source=execFileSync('git',['show',`${ref}:web/cost-table.js`],{encoding:'utf8'});
+const m=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const body={rows:[],set textContent(v){this.rows=[]},insertRow(){const row={dataset:{},cells:[],insertCell(){const cell={dataset:{},textContent:''};this.cells.push(cell);return cell;}};this.rows.push(row);return row;}};
+const dom={'bt-bang':{tBodies:[body]},'bt-tong-phien':{},'bt-tong-ngay':{},'bt-gio':{},'bt-thong-bao':{}};
+let notices=[];
+let money=m.taoBangTien({$:id=>dom[id],khiGuiChuShop:t=>notices.push(t)});
+const read=()=>({snapshot:money.anhChup(),csv:money.csv(),rows:body.rows.filter(r=>'turn' in r.dataset).map(r=>({turn:Number(r.dataset.turn),state:r.dataset.trangThai,cells:Object.fromEntries(r.cells.map(c=>[c.dataset.cot,c.textContent]))})),totals:Object.fromEntries(['bt-tong-phien','bt-tong-ngay','bt-gio'].map(id=>[id,dom[id].textContent]))});
+money.datSession(input.session_id);
+for(const e of input.messages){if(e.type==='cost')money.nhanCost(e);else money.xongLuot(e.turn);}
+money.nhanCost(input.final);
+const first=read();money.nhanCost(input.final);assert.deepEqual(read(),first);
+assert.equal(first.rows.length,6);assert.equal(first.snapshot.tong.session,Number(input.expected_total_vnd));
+money=m.taoBangTien({$:id=>dom[id],khiGuiChuShop:t=>notices.push(t)});notices=[];
+money.datSession(input.session_id);money.nhanCost({...input.final,last:null});
+const resumed=read();assert.deepEqual(resumed,first);assert.equal(notices.length,0);
+money.nhanCost({...input.final,credit_to_vnd:2000});const exchangeProbe=read();
+money.phienMoi();money.datSession('second-fixture-session');
+money.nhanCost({...input.final,rows:null,last:input.final.rows[0],session:input.final.rows[0].total_vnd});
+const multiSession=read();
+assert.equal(multiSession.rows.filter(r=>r.turn===1).length,2);
+const report={kind:'node-production-module-minimal-dom',web_ref:ref,web_sha256:createHash('sha256').update(source).digest('hex'),main:first,resumed,exchangeProbe,multiSession};
+writeFileSync(outputPath,JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({result:'PASS',total:first.snapshot.tong.session,rows:first.rows.length,web_ref:ref}));

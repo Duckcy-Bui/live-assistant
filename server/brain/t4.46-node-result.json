@@ -1,0 +1,1795 @@
+{
+  "kind": "node-production-module-minimal-dom",
+  "web_ref": "cd4af5d",
+  "web_sha256": "b53da0563cc83a34bfd0cbde01c3a8c1573e90a7bc89ecd4e7c633d5aef00ba6",
+  "main": {
+    "snapshot": {
+      "session_id": "command-app",
+      "phien": 0,
+      "credit_to_vnd": 3250,
+      "tong": {
+        "session": 16.01761,
+        "today": 16.01761,
+        "day_cap": 20000,
+        "hour_rate": 16.01761,
+        "credit_to_vnd": 3250
+      },
+      "dongs": [
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 6,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 5,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5,
+            "tts_vnd": 0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0,
+            "total_vnd": 5,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 4,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 3,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 2,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 1,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        }
+      ]
+    },
+    "csv": "luot,model_thuc_te,token_vao,token_ra,llm_vnd,tts_vnd,tts_theo_giong,trong_do_da_huy_vnd,tong_vnd,tong_credit,credit_to_vnd,uoc_tinh,con_khoan_chua_xac_dinh,xong,trang_thai,da_gui_chu_giong_shop\n6,claude-haiku-4-5-20251001,100,10,0.4875,2.5,openai:2.5,0,2.9875,0.0009192307692307692,3250,true,true,true,Ước tính — còn khoản chưa xác định,true\n5,claude-haiku-4-5-20251001,1000,0,5,0,,0,5,0.0015384615384615385,3250,false,true,true,Ước tính — còn khoản chưa xác định,false\n4,claude-haiku-4-5-20251001,200,20,0.975,0.55555,openai:0.55555;vieneu_local:0,1.04305,1.53055,0.00047093846153846154,3250,true,false,true,Ước tính,true\n3,claude-haiku-4-5-20251001,700,70,3.4125,0,piper:0,1.4625,3.4125,0.00105,3250,true,false,true,Ước tính,false\n2,\"claude-haiku-fixture, claude-haiku-4-5-20251001\",280,28,1.365,1.23456,openai:1.23456,0,2.59956,0.0007998646153846153,3250,true,false,true,Ước tính,true\n1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00015,3250,true,false,true,Ước tính,false\n",
+    "rows": [
+      {
+        "turn": 6,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "6",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "OpenAI: 2,5đ (chưa xác định) · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0009",
+          "tong": "3đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 5,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "5",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "1.000 / 0",
+          "llm": "5đ",
+          "tts": "0đ",
+          "da_huy": "0đ",
+          "credit": "0,0015",
+          "tong": "5đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 4,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "4",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "200 / 20",
+          "llm": "1đ",
+          "tts": "OpenAI: 0,6đ · VieNeu: 0đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "1đ",
+          "credit": "0,0005",
+          "tong": "1,5đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 3,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "3",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "700 / 70",
+          "llm": "3,4đ",
+          "tts": "Piper: 0đ",
+          "da_huy": "1,5đ",
+          "credit": "0,0011",
+          "tong": "3,4đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 2,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "2",
+          "model": "claude-haiku-fixture, claude-haiku-4-5-20251001",
+          "token": "280 / 28",
+          "llm": "1,4đ",
+          "tts": "OpenAI: 1,2đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0008",
+          "tong": "2,6đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 1,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "1",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "VieNeu: 0đ",
+          "da_huy": "0đ",
+          "credit": "0,0002",
+          "tong": "0,5đ",
+          "trang_thai": "Ước tính"
+        }
+      }
+    ],
+    "totals": {
+      "bt-tong-phien": "Phiên này: 0,0049 credit · 16đ",
+      "bt-tong-ngay": "Hôm nay: 0,0049 credit · 16đ / 20.000đ",
+      "bt-gio": "Mức dùng quy đổi: 0,0049 credit/giờ · 16đ/giờ"
+    }
+  },
+  "resumed": {
+    "snapshot": {
+      "session_id": "command-app",
+      "phien": 0,
+      "credit_to_vnd": 3250,
+      "tong": {
+        "session": 16.01761,
+        "today": 16.01761,
+        "day_cap": 20000,
+        "hour_rate": 16.01761,
+        "credit_to_vnd": 3250
+      },
+      "dongs": [
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 6,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 5,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5,
+            "tts_vnd": 0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0,
+            "total_vnd": 5,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 4,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 3,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 2,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 1,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        }
+      ]
+    },
+    "csv": "luot,model_thuc_te,token_vao,token_ra,llm_vnd,tts_vnd,tts_theo_giong,trong_do_da_huy_vnd,tong_vnd,tong_credit,credit_to_vnd,uoc_tinh,con_khoan_chua_xac_dinh,xong,trang_thai,da_gui_chu_giong_shop\n6,claude-haiku-4-5-20251001,100,10,0.4875,2.5,openai:2.5,0,2.9875,0.0009192307692307692,3250,true,true,true,Ước tính — còn khoản chưa xác định,true\n5,claude-haiku-4-5-20251001,1000,0,5,0,,0,5,0.0015384615384615385,3250,false,true,true,Ước tính — còn khoản chưa xác định,false\n4,claude-haiku-4-5-20251001,200,20,0.975,0.55555,openai:0.55555;vieneu_local:0,1.04305,1.53055,0.00047093846153846154,3250,true,false,true,Ước tính,true\n3,claude-haiku-4-5-20251001,700,70,3.4125,0,piper:0,1.4625,3.4125,0.00105,3250,true,false,true,Ước tính,false\n2,\"claude-haiku-fixture, claude-haiku-4-5-20251001\",280,28,1.365,1.23456,openai:1.23456,0,2.59956,0.0007998646153846153,3250,true,false,true,Ước tính,true\n1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00015,3250,true,false,true,Ước tính,false\n",
+    "rows": [
+      {
+        "turn": 6,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "6",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "OpenAI: 2,5đ (chưa xác định) · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0009",
+          "tong": "3đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 5,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "5",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "1.000 / 0",
+          "llm": "5đ",
+          "tts": "0đ",
+          "da_huy": "0đ",
+          "credit": "0,0015",
+          "tong": "5đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 4,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "4",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "200 / 20",
+          "llm": "1đ",
+          "tts": "OpenAI: 0,6đ · VieNeu: 0đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "1đ",
+          "credit": "0,0005",
+          "tong": "1,5đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 3,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "3",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "700 / 70",
+          "llm": "3,4đ",
+          "tts": "Piper: 0đ",
+          "da_huy": "1,5đ",
+          "credit": "0,0011",
+          "tong": "3,4đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 2,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "2",
+          "model": "claude-haiku-fixture, claude-haiku-4-5-20251001",
+          "token": "280 / 28",
+          "llm": "1,4đ",
+          "tts": "OpenAI: 1,2đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0008",
+          "tong": "2,6đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 1,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "1",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "VieNeu: 0đ",
+          "da_huy": "0đ",
+          "credit": "0,0002",
+          "tong": "0,5đ",
+          "trang_thai": "Ước tính"
+        }
+      }
+    ],
+    "totals": {
+      "bt-tong-phien": "Phiên này: 0,0049 credit · 16đ",
+      "bt-tong-ngay": "Hôm nay: 0,0049 credit · 16đ / 20.000đ",
+      "bt-gio": "Mức dùng quy đổi: 0,0049 credit/giờ · 16đ/giờ"
+    }
+  },
+  "exchangeProbe": {
+    "snapshot": {
+      "session_id": "command-app",
+      "phien": 0,
+      "credit_to_vnd": 2000,
+      "tong": {
+        "session": 16.01761,
+        "today": 16.01761,
+        "day_cap": 20000,
+        "hour_rate": 16.01761,
+        "credit_to_vnd": 2000
+      },
+      "dongs": [
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 6,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 5,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5,
+            "tts_vnd": 0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0,
+            "total_vnd": 5,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 4,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 3,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 2,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 1,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        }
+      ]
+    },
+    "csv": "luot,model_thuc_te,token_vao,token_ra,llm_vnd,tts_vnd,tts_theo_giong,trong_do_da_huy_vnd,tong_vnd,tong_credit,credit_to_vnd,uoc_tinh,con_khoan_chua_xac_dinh,xong,trang_thai,da_gui_chu_giong_shop\n6,claude-haiku-4-5-20251001,100,10,0.4875,2.5,openai:2.5,0,2.9875,0.0014937499999999999,2000,true,true,true,Ước tính — còn khoản chưa xác định,true\n5,claude-haiku-4-5-20251001,1000,0,5,0,,0,5,0.0025,2000,false,true,true,Ước tính — còn khoản chưa xác định,false\n4,claude-haiku-4-5-20251001,200,20,0.975,0.55555,openai:0.55555;vieneu_local:0,1.04305,1.53055,0.000765275,2000,true,false,true,Ước tính,true\n3,claude-haiku-4-5-20251001,700,70,3.4125,0,piper:0,1.4625,3.4125,0.00170625,2000,true,false,true,Ước tính,false\n2,\"claude-haiku-fixture, claude-haiku-4-5-20251001\",280,28,1.365,1.23456,openai:1.23456,0,2.59956,0.00129978,2000,true,false,true,Ước tính,true\n1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00024375,2000,true,false,true,Ước tính,false\n",
+    "rows": [
+      {
+        "turn": 6,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "6",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "OpenAI: 2,5đ (chưa xác định) · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0015",
+          "tong": "3đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 5,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "5",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "1.000 / 0",
+          "llm": "5đ",
+          "tts": "0đ",
+          "da_huy": "0đ",
+          "credit": "0,0025",
+          "tong": "5đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 4,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "4",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "200 / 20",
+          "llm": "1đ",
+          "tts": "OpenAI: 0,6đ · VieNeu: 0đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "1đ",
+          "credit": "0,0008",
+          "tong": "1,5đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 3,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "3",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "700 / 70",
+          "llm": "3,4đ",
+          "tts": "Piper: 0đ",
+          "da_huy": "1,5đ",
+          "credit": "0,0017",
+          "tong": "3,4đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 2,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "2",
+          "model": "claude-haiku-fixture, claude-haiku-4-5-20251001",
+          "token": "280 / 28",
+          "llm": "1,4đ",
+          "tts": "OpenAI: 1,2đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0013",
+          "tong": "2,6đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 1,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "1",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "VieNeu: 0đ",
+          "da_huy": "0đ",
+          "credit": "0,0002",
+          "tong": "0,5đ",
+          "trang_thai": "Ước tính"
+        }
+      }
+    ],
+    "totals": {
+      "bt-tong-phien": "Phiên này: 0,0080 credit · 16đ",
+      "bt-tong-ngay": "Hôm nay: 0,0080 credit · 16đ / 20.000đ",
+      "bt-gio": "Mức dùng quy đổi: 0,0080 credit/giờ · 16đ/giờ"
+    }
+  },
+  "multiSession": {
+    "snapshot": {
+      "session_id": "second-fixture-session",
+      "phien": 1,
+      "credit_to_vnd": 3250,
+      "tong": {
+        "session": 0.4875,
+        "today": 16.01761,
+        "day_cap": 20000,
+        "hour_rate": 16.01761,
+        "credit_to_vnd": 3250
+      },
+      "dongs": [
+        {
+          "session_id": "second-fixture-session",
+          "phien": 1,
+          "turn": 1,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 6,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 6,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "41ce5659-c25d-4c0d-9d1c-5783ba3c15bb",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 2.5,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 2.5,
+                "requests": 1,
+                "estimated": false,
+                "unknown": true,
+                "credit_usd": 0.0007692307692307692
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.9875,
+            "credit_usd": 0.0009192307692307692,
+            "estimated": true,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 5,
+          "trang_thai": "Ước tính — còn khoản chưa xác định",
+          "last": {
+            "turn": 5,
+            "completed": true,
+            "llm_model": null,
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 1000,
+            "output_tokens": 0,
+            "llm_attempts": [
+              {
+                "request_id": "cdcefc17-f6f7-42d6-ba49-5f3d5eb780b5",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 1000,
+                "output_tokens": 0,
+                "usage_basis": null,
+                "vnd": 5,
+                "cost_status": "unknown",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 5,
+            "tts_vnd": 0,
+            "tts_by_engine": {},
+            "discarded_vnd": 0,
+            "total_vnd": 5,
+            "credit_usd": 0.0015384615384615385,
+            "estimated": false,
+            "unknown": true
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 4,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 4,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 200,
+            "output_tokens": 20,
+            "llm_attempts": [
+              {
+                "request_id": "cd93dfec-fbe7-4b05-9a2f-4fc38d9738ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "33bea529-7aa8-4718-b092-9e45850a2a32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.975,
+            "tts_vnd": 0.55555,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 0.55555,
+                "requests": 1,
+                "estimated": true,
+                "unknown": false,
+                "credit_usd": 0.00017093846153846154
+              },
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.04305,
+            "total_vnd": 1.53055,
+            "credit_usd": 0.00047093846153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 3,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 3,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 700,
+            "output_tokens": 70,
+            "llm_attempts": [
+              {
+                "request_id": "45bc8dee-d15b-40cf-85a2-20b00704e59f",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": 1,
+                "input_tokens": 300,
+                "output_tokens": 30,
+                "usage_basis": null,
+                "vnd": 1.4625,
+                "cost_status": "estimated",
+                "discarded": true
+              },
+              {
+                "request_id": "879548d8-2d38-402b-ad9c-ac0e3a038e53",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 400,
+                "output_tokens": 40,
+                "usage_basis": null,
+                "vnd": 1.95,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 3.4125,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "piper": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 1.4625,
+            "total_vnd": 3.4125,
+            "credit_usd": 0.00105,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 2,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 2,
+            "completed": true,
+            "llm_model": "claude-haiku-fixture",
+            "tts_text_sent": true,
+            "models": [
+              "claude-haiku-4-5-20251001",
+              "claude-haiku-fixture"
+            ],
+            "input_tokens": 280,
+            "output_tokens": 28,
+            "llm_attempts": [
+              {
+                "request_id": "8f1c6356-0ea8-406b-8dd3-d69a7c9a74ff",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 200,
+                "output_tokens": 20,
+                "usage_basis": null,
+                "vnd": 0.975,
+                "cost_status": "estimated",
+                "discarded": false
+              },
+              {
+                "request_id": "59f9fb9a-5e93-4206-be83-a00cb6a07738",
+                "model": "claude-haiku-fixture",
+                "source": "hedge",
+                "revision": null,
+                "input_tokens": 80,
+                "output_tokens": 8,
+                "usage_basis": null,
+                "vnd": 0.39,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 1.365,
+            "tts_vnd": 1.23456,
+            "tts_by_engine": {
+              "openai": {
+                "vnd": 1.23456,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0.0003798646153846154
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 2.59956,
+            "credit_usd": 0.0007998646153846154,
+            "estimated": true,
+            "unknown": false
+          }
+        },
+        {
+          "session_id": "command-app",
+          "phien": 0,
+          "turn": 1,
+          "trang_thai": "Ước tính",
+          "last": {
+            "turn": 1,
+            "completed": true,
+            "llm_model": "claude-haiku-4-5-20251001",
+            "tts_text_sent": false,
+            "models": [
+              "claude-haiku-4-5-20251001"
+            ],
+            "input_tokens": 100,
+            "output_tokens": 10,
+            "llm_attempts": [
+              {
+                "request_id": "447de46b-7548-44ac-8be5-e9e6cb6dcb32",
+                "model": "claude-haiku-4-5-20251001",
+                "source": "primary",
+                "revision": null,
+                "input_tokens": 100,
+                "output_tokens": 10,
+                "usage_basis": null,
+                "vnd": 0.4875,
+                "cost_status": "estimated",
+                "discarded": false
+              }
+            ],
+            "llm_vnd": 0.4875,
+            "tts_vnd": 0,
+            "tts_by_engine": {
+              "vieneu_local": {
+                "vnd": 0,
+                "requests": 1,
+                "estimated": false,
+                "unknown": false,
+                "credit_usd": 0
+              }
+            },
+            "discarded_vnd": 0,
+            "total_vnd": 0.4875,
+            "credit_usd": 0.00015,
+            "estimated": true,
+            "unknown": false
+          }
+        }
+      ]
+    },
+    "csv": "luot,model_thuc_te,token_vao,token_ra,llm_vnd,tts_vnd,tts_theo_giong,trong_do_da_huy_vnd,tong_vnd,tong_credit,credit_to_vnd,uoc_tinh,con_khoan_chua_xac_dinh,xong,trang_thai,da_gui_chu_giong_shop\n1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00015,3250,true,false,true,Ước tính,false\n6,claude-haiku-4-5-20251001,100,10,0.4875,2.5,openai:2.5,0,2.9875,0.0009192307692307692,3250,true,true,true,Ước tính — còn khoản chưa xác định,true\n5,claude-haiku-4-5-20251001,1000,0,5,0,,0,5,0.0015384615384615385,3250,false,true,true,Ước tính — còn khoản chưa xác định,false\n4,claude-haiku-4-5-20251001,200,20,0.975,0.55555,openai:0.55555;vieneu_local:0,1.04305,1.53055,0.00047093846153846154,3250,true,false,true,Ước tính,true\n3,claude-haiku-4-5-20251001,700,70,3.4125,0,piper:0,1.4625,3.4125,0.00105,3250,true,false,true,Ước tính,false\n2,\"claude-haiku-fixture, claude-haiku-4-5-20251001\",280,28,1.365,1.23456,openai:1.23456,0,2.59956,0.0007998646153846153,3250,true,false,true,Ước tính,true\n1,claude-haiku-4-5-20251001,100,10,0.4875,0,vieneu_local:0,0,0.4875,0.00015,3250,true,false,true,Ước tính,false\n",
+    "rows": [
+      {
+        "turn": 1,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "1",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "VieNeu: 0đ",
+          "da_huy": "0đ",
+          "credit": "0,0002",
+          "tong": "0,5đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 6,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "6",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "OpenAI: 2,5đ (chưa xác định) · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0009",
+          "tong": "3đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 5,
+        "state": "chua_xac_dinh",
+        "cells": {
+          "luot": "5",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "1.000 / 0",
+          "llm": "5đ",
+          "tts": "0đ",
+          "da_huy": "0đ",
+          "credit": "0,0015",
+          "tong": "5đ",
+          "trang_thai": "Ước tính — còn khoản chưa xác định"
+        }
+      },
+      {
+        "turn": 4,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "4",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "200 / 20",
+          "llm": "1đ",
+          "tts": "OpenAI: 0,6đ · VieNeu: 0đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "1đ",
+          "credit": "0,0005",
+          "tong": "1,5đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 3,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "3",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "700 / 70",
+          "llm": "3,4đ",
+          "tts": "Piper: 0đ",
+          "da_huy": "1,5đ",
+          "credit": "0,0011",
+          "tong": "3,4đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 2,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "2",
+          "model": "claude-haiku-fixture, claude-haiku-4-5-20251001",
+          "token": "280 / 28",
+          "llm": "1,4đ",
+          "tts": "OpenAI: 1,2đ · Đã gửi chữ sang dịch vụ đọc của shop",
+          "da_huy": "0đ",
+          "credit": "0,0008",
+          "tong": "2,6đ",
+          "trang_thai": "Ước tính"
+        }
+      },
+      {
+        "turn": 1,
+        "state": "uoc_tinh",
+        "cells": {
+          "luot": "1",
+          "model": "claude-haiku-4-5-20251001",
+          "token": "100 / 10",
+          "llm": "0,5đ",
+          "tts": "VieNeu: 0đ",
+          "da_huy": "0đ",
+          "credit": "0,0002",
+          "tong": "0,5đ",
+          "trang_thai": "Ước tính"
+        }
+      }
+    ],
+    "totals": {
+      "bt-tong-phien": "Phiên này: 0,0002 credit · 0,5đ",
+      "bt-tong-ngay": "Hôm nay: 0,0049 credit · 16đ / 20.000đ",
+      "bt-gio": "Mức dùng quy đổi: 0,0049 credit/giờ · 16đ/giờ"
+    }
+  }
+}
