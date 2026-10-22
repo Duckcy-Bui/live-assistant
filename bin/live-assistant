@@ -122,10 +122,33 @@ if [[ $CHE_DO == service ]]; then
 fi
 echo "Khởi động máy chủ (${FAKE[*]:-module thật}${THEM[*]:+ ${THEM[*]}})… log: $LOG"
 cd "$GOC"
-"$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" "${THEM[@]}" >>"$LOG" 2>&1 &
+# T4.45: máy chủ chạy trong nhóm tiến trình riêng (setsid), nên mọi tiến trình con (worker VieNeu, chặn ngủ…) cùng
+# nhóm PGID = PID. Tắt thì gửi TERM cho cả nhóm, đợi, rồi KILL những gì còn lại: không để worker mồ côi giữ GPU
+# kể cả khi máy chủ thoát mà không kịp dọn (vd uvicorn phát lại SIGTERM nên atexit không chạy, T4.43).
+# Script không bật job control nên tiến trình nền không phải trưởng nhóm: setsid không fork, $! là PID máy chủ.
+setsid "$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" "${THEM[@]}" >>"$LOG" 2>&1 &
 PID=$!
-# wait trả 143/130 khi máy chủ bị tắt bằng tín hiệu; `|| true` để set -e không thoát trước `exit 0`.
-trap 'echo; echo "Tắt máy chủ…"; kill "$PID" 2>/dev/null || true; wait "$PID" 2>/dev/null || true; exit 0' INT TERM
+CHO_TAT_S="${LA_STOP_WAIT:-10}"   # giây chờ cả nhóm tự thoát sau TERM, rồi mới KILL
+
+nhom_con_song() { kill -0 -- "-$PID" 2>/dev/null; }
+
+dung_nhom() {   # TERM cả nhóm → đợi tới CHO_TAT_S giây → KILL phần còn lại. Gọi nhiều lần không sao.
+  nhom_con_song || return 0
+  kill -TERM -- "-$PID" 2>/dev/null || true
+  for ((j = 0; j < CHO_TAT_S * 10; j++)); do
+    nhom_con_song || break
+    sleep 0.1
+  done
+  if nhom_con_song; then
+    echo "Còn tiến trình chưa thoát sau ${CHO_TAT_S} s; buộc dừng cả nhóm." >&2
+    kill -KILL -- "-$PID" 2>/dev/null || true
+  fi
+  wait "$PID" 2>/dev/null || true
+}
+
+# Ctrl+C/TERM: dọn cả nhóm. EXIT: lớp chặn cuối khi script thoát vì lý do khác (lỗi khởi động, set -e…).
+trap 'echo; echo "Tắt máy chủ…"; dung_nhom; exit 0' INT TERM
+trap 'dung_nhom' EXIT
 
 echo -n "Chờ máy chủ sẵn sàng (nạp Whisper/VAD có thể mất vài chục giây)"
 for ((i = 0; i < CHO_S; i++)); do
@@ -142,11 +165,13 @@ done
 echo
 if [[ "$ma" != "200" ]]; then
   echo "Quá ${CHO_S} s mà máy chủ chưa sẵn sàng. Tình trạng: $(curl -s "$URL/ready" || echo 'không trả lời')" >&2
-  kill "$PID" 2>/dev/null
-  exit 1
+  exit 1        # trap EXIT dọn cả nhóm
 fi
 echo "Sẵn sàng: $(curl -s "$URL/ready")"
-kiem_csp || { kill "$PID"; exit 1; }
+kiem_csp || exit 1
 mo_firefox
 echo "Máy chủ đang chạy. Bấm Ctrl+C ở đây để tắt."
-wait "$PID"
+ma_thoat=0
+wait "$PID" || ma_thoat=$?
+# Máy chủ tự thoát: tiến trình con có thể còn sót trong nhóm; trap EXIT dọn nốt.
+exit "$ma_thoat"
