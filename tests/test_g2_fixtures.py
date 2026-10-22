@@ -4,7 +4,11 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import struct
+import subprocess
+
+import pytest
 
 ROOT = Path(__file__).parent / "fixtures/g2"
 
@@ -70,6 +74,43 @@ def test_image_hashes_match_manifest_pin():
         digest, name = line.split("  ")
         assert (ROOT / name).resolve().parent == ROOT.resolve()
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+
+
+@pytest.fixture(scope="module")
+def mono_glyphs():
+    # Đọc đúng font generator đang dùng; run_path không gọi main/sinh lại ảnh.
+    generator = runpy.run_path(str(ROOT / "build_fixtures.py"))
+    font = Path(generator["MONO"])
+    assert font.is_file(), f"Thiếu font mono: {font}"
+    charset = subprocess.run(
+        ["fc-query", "--format=%{charset}", str(font)],
+        check=True, capture_output=True, text=True, timeout=5,
+    ).stdout
+    assert charset.strip(), f"Không đọc được glyph của {font}"
+    covered = set()
+    for interval in charset.split():
+        bounds = interval.split("-")
+        covered.update(range(int(bounds[0], 16), int(bounds[-1], 16) + 1))
+    return covered
+
+
+@pytest.mark.parametrize(
+    "name,line_number,line",
+    [(name, number, line)
+     for name, spec in load()["images"].items()
+     if spec["kind"] in {"terminal", "table"}
+     for number, line in enumerate(spec["lines"], 1)],
+    ids=[f"{name}:line-{number}"
+         for name, spec in load()["images"].items()
+         if spec["kind"] in {"terminal", "table"}
+         for number, _ in enumerate(spec["lines"], 1)],
+)
+def test_mono_font_has_glyph_for_every_line(mono_glyphs, name, line_number, line):
+    missing = sorted({char for char in line if ord(char) not in mono_glyphs})
+    assert not missing, (
+        f"{name}, dòng {line_number}: thiếu glyph "
+        + ", ".join(f"{char!r} U+{ord(char):04X}" for char in missing)
+    )
 
 
 def test_viewer_does_not_load_answers_and_missing_frame_is_not_a_placeholder():
