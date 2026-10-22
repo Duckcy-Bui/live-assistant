@@ -16,10 +16,13 @@ KEY_PATH = '~/.config/shopaikey/key'
 class TtsError(Exception):
     """Lỗi TTS. Không bao giờ chứa key. retryable=True: nên thử engine dự phòng."""
 
-    def __init__(self, message: str, *, status: int | None = None, retryable: bool = True):
+    def __init__(self, message: str, *, status: int | None = None, retryable: bool = True, kind: str = 'other'):
+        """kind (để ghi log, không chứa chữ): 'http' | 'timeout_first_byte' | 'timeout' | 'network' | 'not_audio'
+        | 'no_audio' | 'upstream' | 'config' | 'other'."""
         super().__init__(message)
         self.status = status
         self.retryable = retryable
+        self.kind = 'http' if status is not None and kind == 'other' else kind
 
 
 @runtime_checkable

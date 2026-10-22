@@ -62,7 +62,7 @@ class GeminiTts:
                     except StopAsyncIteration:
                         break
                     except asyncio.TimeoutError:
-                        raise TtsError(f'{self.cfg.model}: quá {self.cfg.timeout_s}s chưa có byte đầu') from None
+                        raise TtsError(f'{self.cfg.model}: quá {self.cfg.timeout_s}s chưa có byte đầu', kind='timeout_first_byte') from None
                     line = line.strip()
                     if not line.startswith('data:'):
                         continue
@@ -73,7 +73,7 @@ class GeminiTts:
                     if 'error' in ev:
                         msg = str(ev['error'].get('message', ev['error']) if isinstance(ev['error'], dict)
                                   else ev['error'])[:200]
-                        raise TtsError(f'{self.cfg.model}: {msg}')
+                        raise TtsError(f'{self.cfg.model}: {msg}', kind='upstream')
                     if ev.get('usageMetadata') and meta is not None:
                         meta['usage'] = ev['usageMetadata']
                     for c in ev.get('candidates', []):
@@ -83,7 +83,7 @@ class GeminiTts:
                                 continue
                             mime = d.get('mimeType', '')
                             if 'rate=' in mime and int(mime.split('rate=')[1].split(';')[0]) != SAMPLE_RATE:
-                                raise TtsError(f'{self.cfg.model}: tần số lạ {mime}', retryable=False)
+                                raise TtsError(f'{self.cfg.model}: tần số lạ {mime}', retryable=False, kind='config')
                             data = carry + base64.b64decode(d['data'])
                             cut = len(data) - len(data) % 2
                             carry = data[cut:]
@@ -91,11 +91,11 @@ class GeminiTts:
                                 got = True
                                 yield data[:cut]
         except httpx.TimeoutException as e:
-            raise TtsError(f'{self.cfg.model}: timeout ({type(e).__name__})') from None
+            raise TtsError(f'{self.cfg.model}: timeout ({type(e).__name__})', kind='timeout') from None
         except httpx.TransportError as e:
-            raise TtsError(f'{self.cfg.model}: lỗi mạng ({type(e).__name__})') from None
+            raise TtsError(f'{self.cfg.model}: lỗi mạng ({type(e).__name__})', kind='network') from None
         if not got:
-            raise TtsError(f'{self.cfg.model}: không có audio trong phản hồi')
+            raise TtsError(f'{self.cfg.model}: không có audio trong phản hồi', kind='no_audio')
 
     def cost_vnd(self, text: str, audio_ms: int, usage: dict | None = None) -> float:
         pin, pout = PRICE.get(self.cfg.model, PRICE['gemini-3.1-flash-tts-preview'])

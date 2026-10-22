@@ -1,0 +1,114 @@
+{
+ "scenario": "burst",
+ "idle_s": 8.0,
+ "rows": [
+  {
+   "label": "b00",
+   "start_s": 0.0,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 0.934,
+   "total_s": 0.946,
+   "bytes": 74400,
+   "sent_headers_s": 0.038,
+   "got_headers_s": 0.934,
+   "connect_s": 0.028
+  },
+  {
+   "label": "b01",
+   "start_s": 0.015,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.053,
+   "bytes": 0,
+   "sent_headers_s": 0.024,
+   "got_headers_s": null,
+   "connect_s": 0.013
+  },
+  {
+   "label": "b02",
+   "start_s": 0.015,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.053,
+   "bytes": 0,
+   "sent_headers_s": 0.023,
+   "got_headers_s": null,
+   "connect_s": 0.012
+  },
+  {
+   "label": "b10",
+   "start_s": 31.069,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 0.942,
+   "total_s": 0.95,
+   "bytes": 69600,
+   "sent_headers_s": 0.021,
+   "got_headers_s": 0.942,
+   "connect_s": 0.01
+  },
+  {
+   "label": "b11",
+   "start_s": 31.07,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.052,
+   "bytes": 0,
+   "sent_headers_s": 0.021,
+   "got_headers_s": null,
+   "connect_s": 0.01
+  },
+  {
+   "label": "b12",
+   "start_s": 31.07,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.021,
+   "total_s": 1.041,
+   "bytes": 136800,
+   "sent_headers_s": 0.021,
+   "got_headers_s": 1.02,
+   "connect_s": 0.01
+  },
+  {
+   "label": "b20",
+   "start_s": 62.122,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.202,
+   "total_s": 1.219,
+   "bytes": 91200,
+   "sent_headers_s": 0.022,
+   "got_headers_s": 1.202,
+   "connect_s": 0.01
+  },
+  {
+   "label": "b21",
+   "start_s": 62.122,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.136,
+   "total_s": 1.151,
+   "bytes": 103200,
+   "sent_headers_s": 0.022,
+   "got_headers_s": 1.136,
+   "connect_s": 0.01
+  },
+  {
+   "label": "b22",
+   "start_s": 62.123,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.052,
+   "bytes": 0,
+   "sent_headers_s": 0.022,
+   "got_headers_s": null,
+   "connect_s": 0.01
+  }
+ ]
+}

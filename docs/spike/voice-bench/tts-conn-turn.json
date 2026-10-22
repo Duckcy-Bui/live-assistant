@@ -1,0 +1,150 @@
+{
+ "scenario": "turn",
+ "idle_s": 5.0,
+ "rows": [
+  {
+   "label": "t0a",
+   "start_s": 0.0,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.114,
+   "total_s": 1.126,
+   "bytes": 91200,
+   "sent_headers_s": 0.045,
+   "got_headers_s": 1.113,
+   "connect_s": 0.036
+  },
+  {
+   "label": "t0b",
+   "start_s": 0.02,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 2.439,
+   "total_s": 2.692,
+   "bytes": 124800,
+   "sent_headers_s": 0.025,
+   "got_headers_s": 2.439,
+   "connect_s": 0.016
+  },
+  {
+   "label": "t0c",
+   "start_s": 1.126,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 1.603,
+   "total_s": 1.84,
+   "bytes": 57600,
+   "sent_headers_s": 0.0,
+   "got_headers_s": 1.603,
+   "connect_s": null
+  },
+  {
+   "label": "t1a",
+   "start_s": 7.971,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.72,
+   "total_s": 1.933,
+   "bytes": 96000,
+   "sent_headers_s": 0.015,
+   "got_headers_s": 1.719,
+   "connect_s": 0.007
+  },
+  {
+   "label": "t1b",
+   "start_s": 7.972,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 11.092,
+   "total_s": 11.108,
+   "bytes": 79200,
+   "sent_headers_s": 0.014,
+   "got_headers_s": 11.092,
+   "connect_s": 0.006
+  },
+  {
+   "label": "t1c",
+   "start_s": 9.904,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.879,
+   "total_s": 0.884,
+   "bytes": 60000,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.878,
+   "connect_s": null
+  },
+  {
+   "label": "t2a",
+   "start_s": 24.084,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 0.882,
+   "total_s": 0.894,
+   "bytes": 74400,
+   "sent_headers_s": 0.015,
+   "got_headers_s": 0.882,
+   "connect_s": 0.007
+  },
+  {
+   "label": "t2b",
+   "start_s": 24.085,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.609,
+   "total_s": 1.806,
+   "bytes": 81600,
+   "sent_headers_s": 0.015,
+   "got_headers_s": 1.609,
+   "connect_s": 0.006
+  },
+  {
+   "label": "t2c",
+   "start_s": 24.978,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.775,
+   "total_s": 0.785,
+   "bytes": 76800,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.775,
+   "connect_s": null
+  },
+  {
+   "label": "t3a",
+   "start_s": 30.895,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 2.027,
+   "total_s": 2.26,
+   "bytes": 88800,
+   "sent_headers_s": 0.015,
+   "got_headers_s": 2.027,
+   "connect_s": 0.006
+  },
+  {
+   "label": "t3b",
+   "start_s": 30.895,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 0.918,
+   "total_s": 0.931,
+   "bytes": 88800,
+   "sent_headers_s": 0.014,
+   "got_headers_s": 0.918,
+   "connect_s": 0.006
+  },
+  {
+   "label": "t3c",
+   "start_s": 33.155,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.917,
+   "total_s": 0.999,
+   "bytes": 74400,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.917,
+   "connect_s": null
+  }
+ ]
+}

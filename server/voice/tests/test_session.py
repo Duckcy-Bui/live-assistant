@@ -362,3 +362,41 @@ def test_prefetch_promote_plays_in_order():
     assert n_before == 0 and synth_before == 1, 'chỉ soạn sẵn prefetch_segments=1 câu'
     assert [c['seg'] for c in r.controls if c['type'] == 'tts_start'] == [0, 1, 2]
     assert res.timing['promote_ms'] and len(s.engine.calls) == 3
+
+
+def test_finish_control_returns_to_idle_without_speech():
+    async def go():
+        r = Rig()
+        s = r.make()
+        await r.silence(0.3)
+        await r.feed(load16k(SENT))
+        await r.silence(1.2)
+        await asyncio.sleep(0.05)
+        u = r.ev('user.utterance')[0]
+        assert s.state == 'thinking'
+        assert s.finish_control(u['turn'] + 1) is False      # lượt khác: không đổi
+        ok = s.finish_control(u['turn'])
+        await asyncio.sleep(0.02)
+        return r, s, ok
+    r, s, ok = asyncio.run(go())
+    assert ok and s.state == 'idle' and r.audio == [] and s.stream is None
+    assert [c['state'] for c in r.controls if c['type'] == 'state'][-1] == 'idle'
+
+
+def test_speech_start_reports_prev_state_and_was_speaking():
+    from server.voice.tts import FakeTts
+
+    async def go():
+        r = Rig(half_duplex=False)
+        s = r.make(engine=FakeTts(ms_per_char=200, chunk_ms=20))
+        st = s.speak(1)
+        st.feed('Một câu trả lời dài để còn đang phát khi người dùng nói chen.')
+        st.end()
+        await asyncio.sleep(0.05)
+        await r.feed(load16k(SENT))
+        await asyncio.sleep(0.05)
+        await st.done()
+        return r
+    r = asyncio.run(go())
+    ev = r.ev('user.speech_start')[0]
+    assert ev['prev_state'] == 'speaking' and ev['was_speaking'] is True and ev['barge_in'] is True

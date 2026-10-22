@@ -1,0 +1,126 @@
+{
+ "scenario": "seq",
+ "idle_s": 8.0,
+ "rows": [
+  {
+   "label": "s0",
+   "start_s": 0.0,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.072,
+   "bytes": 0,
+   "sent_headers_s": 0.041,
+   "got_headers_s": null,
+   "connect_s": 0.028
+  },
+  {
+   "label": "s1",
+   "start_s": 30.573,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 0.887,
+   "total_s": 0.907,
+   "bytes": 74400,
+   "sent_headers_s": 0.015,
+   "got_headers_s": 0.887,
+   "connect_s": 0.009
+  },
+  {
+   "label": "s2",
+   "start_s": 31.981,
+   "new_conn": false,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.031,
+   "bytes": 0,
+   "sent_headers_s": 0.001,
+   "got_headers_s": null,
+   "connect_s": null
+  },
+  {
+   "label": "s3",
+   "start_s": 62.513,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.041,
+   "bytes": 0,
+   "sent_headers_s": 0.012,
+   "got_headers_s": null,
+   "connect_s": 0.005
+  },
+  {
+   "label": "s4",
+   "start_s": 93.055,
+   "new_conn": true,
+   "result": "timeout:None",
+   "first_byte_s": null,
+   "total_s": 30.073,
+   "bytes": 0,
+   "sent_headers_s": 0.042,
+   "got_headers_s": null,
+   "connect_s": 0.035
+  },
+  {
+   "label": "s5",
+   "start_s": 123.629,
+   "new_conn": true,
+   "result": "ok",
+   "first_byte_s": 1.166,
+   "total_s": 1.184,
+   "bytes": 117600,
+   "sent_headers_s": 0.05,
+   "got_headers_s": 1.166,
+   "connect_s": 0.019
+  },
+  {
+   "label": "s6",
+   "start_s": 125.314,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.881,
+   "total_s": 0.887,
+   "bytes": 76800,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.881,
+   "connect_s": null
+  },
+  {
+   "label": "s7",
+   "start_s": 126.702,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.889,
+   "total_s": 0.897,
+   "bytes": 84000,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.889,
+   "connect_s": null
+  },
+  {
+   "label": "s8",
+   "start_s": 128.1,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.816,
+   "total_s": 0.821,
+   "bytes": 72000,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.815,
+   "connect_s": null
+  },
+  {
+   "label": "s9",
+   "start_s": 129.422,
+   "new_conn": false,
+   "result": "ok",
+   "first_byte_s": 0.939,
+   "total_s": 0.947,
+   "bytes": 84000,
+   "sent_headers_s": 0.001,
+   "got_headers_s": 0.939,
+   "connect_s": null
+  }
+ ]
+}

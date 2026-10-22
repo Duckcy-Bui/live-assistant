@@ -66,6 +66,9 @@ class VoiceBridge:
 
     # ---------- thêm cho brain ----------
 
+    def finish_control(self, turn_id: int) -> bool:
+        return self.session.finish_control(turn_id)
+
     def set_half_duplex(self, on: bool) -> None:
         self.session.set_half_duplex(on)
 

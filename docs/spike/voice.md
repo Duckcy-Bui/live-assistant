@@ -222,3 +222,40 @@ Kết quả thô: `docs/spike/voice-bench/*.json`.
 - **Kết luận:** không thấy rò rỉ VRAM, task hay stream. RAM đi ngang trong phần đo được không bị ảnh hưởng bởi swap.
 - **Lưu ý cho GĐ4:** máy có 23,7 GB RAM, nhưng swap đã dùng 5,9 GB khi cả team đang chạy. Khi chạy thật chỉ có ứng dụng này nên sẽ nhẹ hơn. Nếu sau này thấy lượt đầu chậm sau lúc rảnh lâu, nghi trước tiên là bị đẩy ra swap.
 - **VRAM khi chạy chung:** trong lúc đo có thêm một tiến trình khác giữ một bản Whisper nữa (2.180 MiB, `.venv` ở gốc repo, chỗ la-lead ráp T4.6). Hai bản cộng lại vẫn còn ~1,7 GB trống trên card 6 GB. Thêm bản thứ ba thì CUDA báo OOM (đã gặp ở test). Khi chạy thật chỉ nên có một tiến trình giữ Whisper.
+
+## 8. T4.10: `gpt-4o-mini-tts` không trả header (đo 22/10, 20:38–20:46)
+Script `server/voice/spike/tts_conn_probe.py` gọi API thật qua chính `OpenAiTts`, mỗi request một câu rất ngắn. Trace của httpcore cho biết request mở kết nối TCP mới hay dùng lại, lúc gửi xong header, lúc nhận header. Một request bị coi là treo khi chờ quá 30 s, tức `read timeout` của httpx.
+
+| Kịch bản | Số request | Treo (không có header sau 30 s) | Trong đó trên kết nối TCP **mới** | Có header nhưng > 6 s |
+|---|---|---|---|---|
+| `seq`: nối tiếp, cách 0,5 s, client chung (20:40) | 10 | **4** | 3 | 0 |
+| `burst`: 3 × 3 request song song (20:42) | 9 | **4** | 4 | 0 |
+| `turn`: mỗi lượt 2 song song + 1 sau đó, giống bản thật (20:38 và 20:44) | 24 | 0 | 0 | 1 (11,1 s) |
+| `turn_nokeep`: như `turn`, không giữ kết nối (20:45) | 12 | 0 | 0 | 0 |
+
+Request thành công: thời gian chờ header p50 1,02 s, p90 2,01 s, lớn nhất 11,1 s (n=47).
+
+**Kết luận:**
+1. **Không phải do kết nối keep-alive đã chết.** 7/8 request treo nằm trên kết nối TCP vừa mở. Kịch bản không giữ kết nối cũng không tốt hơn.
+2. **Không chỉ do gửi song song.** Gửi nối tiếp từng cái một vẫn treo 4/10.
+3. Request treo **dồn vào từng khoảng thời gian**: 8/8 rơi vào 20:40–20:43, còn 20:44–20:46 thì 0/24. Request đã gửi xong header nhưng phía shop (hoặc kênh OpenAI phía sau) không trả lời. Đây là lỗi ở phía nhà cung cấp, client không sửa được.
+4. Mẫu "request thứ 3 trở đi" trong tự test của la-lead nhiều khả năng chỉ là trùng hợp với khoảng shop bị nghẽn. Request thứ 3 thường mở lúc request đầu vừa xong, đúng khi tải đang cao.
+5. Nhận một bản sẵn có chưa giúp được: request treo là treo hẳn, nên chờ thêm vô ích. Hiện chưa biết request treo có bị tính tiền không. Billing của cả team tăng 120đ trong lúc đo, nhưng số này lẫn cả các request của agent khác.
+
+**Độ dài câu so với thời gian chờ byte đầu** (20:52–20:54; 3 lần mỗi mức, gửi nối tiếp, `docs/spike/voice-bench/tts-len-vs-ttfb.json`):
+| Số ký tự | Byte đầu (s), 3 lần | Trung vị |
+|---|---|---|
+| 21 | 5,67 · 2,61 · 3,02 | 3,02 |
+| 58 | 1,28 · 1,33 · 2,82 | 1,33 |
+| 119 | 10,06 · 5,51 · 5,34 | 5,51 |
+| 197 | 9,64 · 2,48 · 6,30 | 6,30 |
+
+Shop trả audio OpenAI sau khi tổng hợp xong **cả câu**, nên câu dài thì chờ lâu hơn. Nhiễu theo thời điểm vẫn lớn: có lần câu 21 ký tự mất 5,7 s.
+
+**Tự test bản thật sau khi sửa** (`bench/live_selftest.py`, 9 lượt, máy chủ chạy từ nhánh la-voice `9a1d4e5`, 20:47–20:51, tốn 219đ theo ledger):
+- **Mất câu: 0/9 lượt.** Lần trước, D02 và G02 mất câu đầu. Lần này C02 có 1 câu bị trần soạn sẵn từ chối, được hoãn tới promote rồi phát bình thường (L-27).
+- **Chuyển dự phòng: 1 lần.** C01, câu 2: openai timeout byte đầu, chuyển sang gemini. Log WARNING ghi đủ engine, seg, kind.
+- Lúc khởi động không có request nào tới huggingface.co.
+- Thời gian chờ byte đầu TTS của câu đầu (`tts_request` → `tts_api_first_byte`), 9 lượt: 1,05 · 1,25 · 1,25 · 1,65 · 2,54 · 2,76 · 2,87 · 3,26 · 5,24 s.
+
+  Đây là phần lớn nhất của độ trễ còn lại khi chốt bằng Enter. Tính từ `turn_final_ms` đến `playback_start_ms`, các lượt chốt bằng Enter mất 4,1–8,7 s.

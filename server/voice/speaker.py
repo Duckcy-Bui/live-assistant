@@ -11,6 +11,7 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 import uuid
 from collections.abc import Awaitable, Callable
@@ -20,6 +21,8 @@ from typing import Literal, Protocol
 from .config import TtsConfig
 from .textnorm import SentenceSplitter, for_tts
 from .tts import FallbackTts, TtsEngine, TtsError
+
+log = logging.getLogger('server.voice.tts')
 
 UPPER_MS_PER_CHAR = 120 * 1.5   # trần ước tính thời lượng audio để giữ ngân sách (đo: ~66 ms/ký tự)
 STOP_ACK_TIMEOUT_S = 0.3
@@ -64,6 +67,8 @@ class SpeechResult:
     cost_unknown: int = 0
     reason: str | None = None
     timing: dict = field(default_factory=dict)   # mốc L-14 (giờ Unix ms, đồng hồ máy chủ)
+    deferred: int = 0                             # L-27: câu soạn sẵn bị trần lượt từ chối, đã hoãn tới promote
+    failed_segs: list = field(default_factory=list)   # câu không phát được chút audio nào (để đếm câu mất)
 
 
 @dataclass
@@ -104,6 +109,7 @@ class SpeechStream:
         self.any_audio = False
         self.cost_vnd = 0.0
         self.cost_unknown = 0
+        self.deferred = 0        # L-27: số câu soạn sẵn bị trần lượt từ chối và được hoãn tới promote
         self.timing: dict[str, float] = {}
         self.promoted = not prefetch
         self._promote_ev = asyncio.Event()
@@ -265,8 +271,25 @@ class SpeechStream:
         """Một request TTS. Trả True nếu đã có audio (thành công, hoặc lỗi sau byte đầu)."""
         req = uuid.uuid4().hex
         upper = eng.cost_vnd(seg.say, int(len(seg.say) * UPPER_MS_PER_CHAR))
-        if not await self.budget.reserve(req, upper):
+        ok = await self.budget.reserve(req, upper)
+        if not ok and not self.promoted:
+            # L-27: bản soạn sẵn bị trần lượt từ chối -> hoãn câu tới lúc promote rồi xin lại (ngân sách ngày),
+            # không bao giờ bỏ câu vì trần soạn sẵn. Thử lại vài lần phòng brain đổi gate chậm hơn promote().
+            self.deferred += 1
+            log.info('tts hoãn câu tới promote (trần soạn sẵn): engine=%s turn=%s seg=%d', eng.name, self.turn_id,
+                     seg.idx)
+            await self._promote_ev.wait()
+            for delay in (0.0, 0.05, 0.2):
+                if delay:
+                    await asyncio.sleep(delay)
+                req = uuid.uuid4().hex
+                if await self.budget.reserve(req, upper):
+                    ok = True
+                    break
+        if not ok:
             seg.error = 'budget'
+            log.warning('tts bỏ câu vì hết ngân sách: engine=%s turn=%s seg=%d attempt=%d', eng.name, self.turn_id,
+                        seg.idx, attempt)
             await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'budget', 'turn_id': self.turn_id,
                              'seg': seg.idx, 'message': 'Hết ngân sách cho TTS, bỏ câu này'})
             return False
@@ -285,7 +308,7 @@ class SpeechStream:
             except StopAsyncIteration:
                 first = None
             except asyncio.TimeoutError:
-                raise TtsError(f'quá {self.cfg.timeout_s}s chưa có byte đầu') from None
+                raise TtsError(f'quá {self.cfg.timeout_s}s chưa có byte đầu', kind='timeout_first_byte') from None
             if first is not None:
                 nbytes += len(first)
                 seg.queue.put_nowait(first)
@@ -298,6 +321,9 @@ class SpeechStream:
         except TtsError as e:
             await it.aclose()
             self._unknown(req, base, meta, nbytes)
+            log.warning('tts lỗi: engine=%s model=%s turn=%s seg=%d attempt=%d kind=%s status=%s after_first_byte=%s',
+                        eng.name, meta.get('model') or getattr(getattr(eng, 'cfg', None), 'model', None), self.turn_id,
+                        seg.idx, attempt, getattr(e, 'kind', 'other'), getattr(e, 'status', None), bool(nbytes))
             if nbytes:
                 seg.error = 'after_first_byte'
                 await self.emit({'type': 'voice.error', 'stage': 'tts', 'code': 'tts_failed', 'turn_id': self.turn_id,
@@ -305,6 +331,8 @@ class SpeechStream:
                 return True
             seg.error = str(e)[:200]
             if attempt + 1 < len(self.engines) and e.retryable:
+                log.warning('tts chuyển dự phòng: %s -> %s turn=%s seg=%d kind=%s', eng.name,
+                            self.engines[attempt + 1].name, self.turn_id, seg.idx, getattr(e, 'kind', 'other'))
                 await self.emit({'type': 'voice.notice', 'code': 'provider_fallback', 'turn_id': self.turn_id,
                                  'seg': seg.idx})
             return False
@@ -364,7 +392,8 @@ class SpeechStream:
             return
         spoken, played = self._spoken()
         res = SpeechResult(self.turn_id, completed and not self.cancelled, spoken, len(self.segs), played,
-                           round(self.cost_vnd, 3), self.cost_unknown, self.cancelled, dict(self.timing))
+                           round(self.cost_vnd, 3), self.cost_unknown, self.cancelled, dict(self.timing),
+                           self.deferred, [s.idx for s in self.segs if s.error and not s.samples])
         self._result.set_result(res)
         await self.emit({'type': 'assistant.speech_done', **asdict(res)})
 
