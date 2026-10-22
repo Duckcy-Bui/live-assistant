@@ -34,6 +34,7 @@ class StreamEvent:
     text: str = ""
     usage: Usage | None = None
     elapsed_s: float = 0
+    usage_source: str | None = None
 
 
 def sse_data(lines: Iterable[bytes]) -> Iterator[str]:
@@ -84,8 +85,8 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
                 elif kind == "message_stop":
                     yield StreamEvent("done", elapsed_s=time.monotonic() - start)
                     return
-                if kind in {"message_start", "message_delta"} and {"input_tokens", "output_tokens"} <= raw_usage.keys():
-                    usage = Usage(raw_usage["input_tokens"], raw_usage["output_tokens"],
+                if kind in {"message_start", "message_delta"} and "input_tokens" in raw_usage:
+                    usage = Usage(raw_usage["input_tokens"], raw_usage.get("output_tokens", 0),
                                   raw_usage.get("cache_read_input_tokens", 0),
                                   raw_usage.get("cache_creation_input_tokens", 0))
             else:
@@ -102,7 +103,8 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
                     raise ValueError()
                 yield StreamEvent("text", text=text, elapsed_s=time.monotonic() - start)
             if usage is not None:
-                yield StreamEvent("usage", usage=usage, elapsed_s=time.monotonic() - start)
+                yield StreamEvent("usage", usage=usage, elapsed_s=time.monotonic() - start,
+                                  usage_source=kind if protocol == "anthropic" else "openai")
         except (ValueError, KeyError, TypeError, IndexError):
             raise ProviderError("SSE không đúng cấu trúc") from None
     raise ProviderError("Stream bị ngắt trước dấu kết thúc")

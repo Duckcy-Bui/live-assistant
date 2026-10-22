@@ -1,11 +1,12 @@
 """Hedge có một winner; cancel/timeout giữ tiền loser, không trộn text."""
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 import time
 from uuid import uuid4
 
 from .costs import estimate
 from .providers import ProviderError
+from .usage_estimation import request_input_bound, interrupted_usage
 
 
 @dataclass(frozen=True)
@@ -67,10 +68,20 @@ class BrainEngine:
             reserved = False
             complete = False
             generator = None
+            output_bytes = bytes_at_usage = 0
+            usage_source = None
+            input_bound = None
             try:
                 rate = self.rates[model]
                 upper = (self.reserve_estimator(rate, prompt, system, image, history, policy.max_output_tokens,
                                                  self.credit_to_vnd) if self.reserve_estimator else rate["reserve_vnd"])
+                # Tính trước HTTP; dùng cùng envelope/ảnh như admission khi thiếu usage đầu.
+                try:
+                    input_bound = request_input_bound(prompt, system, image, history)
+                except ProviderError:
+                    # Provider giả có thể dùng byte ảnh fixture không phải JPEG. Production
+                    # reserve_estimator đã từ chối ảnh này trước khi reserve/HTTP.
+                    input_bound = request_input_bound(prompt, system, None, history) + (1600 if image else 0)
                 reserved = await gate.reserve(attempt_id, upper)
                 if not reserved:
                     raise ProviderError("budget_denied")
@@ -82,12 +93,15 @@ class BrainEngine:
                 async with asyncio.timeout(policy.attempt_first_text_timeout_s) as first_deadline:
                     async for event in generator:
                         if event.kind == "text" and event.text:
+                            output_bytes += len(event.text.encode("utf-8"))
                             first_deadline.reschedule(None)
                             if row["ttft_ms"] is None:
                                 row["ttft_ms"] = (time.monotonic() - attempt_started) * 1000
                             await queue.put(("text", label, event.text))
                         elif event.kind == "usage":
                             row["usage"] = event.usage
+                            usage_source = event.usage_source
+                            bytes_at_usage = output_bytes
                         elif event.kind == "done":
                             complete = True
                 if not complete:
@@ -116,7 +130,13 @@ class BrainEngine:
                     self.poisoned = True
                     row["close_failed"] = True
                 if reserved:
-                    if complete and row["usage"] is not None:
+                    # Hủy sau khi đã mở stream: dùng input usage đầu + output đã nhận.
+                    # Không biến lỗi HTTP/JSON/network thành giá 0; các lỗi đó giữ unknown.
+                    if (not complete and generator is not None and input_bound is not None and
+                            row['state'] in {'cancelled', 'first_text_timeout'}):
+                        row['usage'], row['usage_basis'] = interrupted_usage(
+                            row['usage'], usage_source, output_bytes, bytes_at_usage, input_bound)
+                    if row["usage"] is not None and (complete or "usage_basis" in row):
                         cost = estimate(row["usage"], self.rates[model],
                                         adjustment=self.rates[model].get("adjustment", 1), credit_to_vnd=self.credit_to_vnd)
                         row["cost"] = cost
@@ -128,7 +148,9 @@ class BrainEngine:
                         gate.mark_unknown(attempt_id)
                 self.trace({"type": "attempt_end", "attempt_id": attempt_id, "model": model,
                             "source": label, "outcome": row["state"], "at_ms": time.time() * 1000,
-                            "cost": row["cost"], "ttft_ms": row["ttft_ms"], "elapsed_ms": (time.monotonic() - attempt_started) * 1000})
+                            "cost": row["cost"], "usage": asdict(row["usage"]) if row["usage"] else None,
+                            "usage_basis": row.get("usage_basis"), "output_bytes": output_bytes,
+                            "ttft_ms": row["ttft_ms"], "elapsed_ms": (time.monotonic() - attempt_started) * 1000})
 
         def launch(model, label):
             tasks[label] = asyncio.create_task(pump(model, label))

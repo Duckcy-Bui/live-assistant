@@ -53,24 +53,25 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p.calls, 1); self.assertEqual(p.closed, 1)
         self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"], .4875)
 
-    async def test_hedge_winner_loser_closed_and_charged_unknown(self):
+    async def test_hedge_winner_loser_closed_and_estimated(self):
         p = FakeProvider([.3, .001]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
         result = await engine.generate("fixture", on_text=self.emit)
         self.assertEqual(result.text, "reply-1")
         self.assertEqual(self.output, ["reply-1"])
         self.assertEqual(p.peak, 2); self.assertEqual(p.closed, 2); self.assertEqual(p.active, 0)
         snapshot = self.ledger.snapshot()
-        self.assertAlmostEqual(snapshot["total_vnd"], 20.4875)
-        self.assertEqual(snapshot["unknown_vnd"], 20)
+        self.assertAlmostEqual(snapshot["total_vnd"], 1.34225)
+        self.assertEqual(snapshot["unknown_vnd"], 0)
 
-    async def test_cancel_closes_requests_and_keeps_reservation(self):
+    async def test_cancel_closes_requests_and_estimates_input(self):
         p = FakeProvider([10, 10]); engine = BrainEngine(p, self.ledger, RATES, self.policy)
         task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
         await asyncio.sleep(.07); task.cancel()
         with self.assertRaises(asyncio.CancelledError): await task
         self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
-        self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 40)
+        self.assertEqual(self.ledger.snapshot()["unknown_vnd"], 0)
         self.assertFalse(self.output)
+        self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"],1.7095)
 
     async def test_first_text_timeout_without_hedge(self):
         p = FakeProvider([10]); policy = replace(self.policy, hedge_enabled=False, attempt_first_text_timeout_s=.02)

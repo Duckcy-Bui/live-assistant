@@ -249,7 +249,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         await self.finish()
         self.assertEqual(len(self.voice.streams),1)
 
-    async def test_barge_in_cancels_one_attempt_unknown_and_no_late_audio(self):
+    async def test_barge_in_cancels_one_attempt_estimated_and_no_late_audio(self):
         self.provider.wait=asyncio.Event()
         await self.candidate()
         await asyncio.wait_for(self.provider.entered.wait(),1)
@@ -257,7 +257,9 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.provider.calls),1)
         await self.brain.on_voice_event({'type':'user.speech_start','turn':1,'utt_id':1,'was_speaking':False})
         self.assertEqual(self.provider.active,0)
-        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
+        self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
         self.assertFalse(self.voice.outputs)
         self.assertEqual(self.ledger.observe_snapshot(self.p)['held_vnd'],0)
 

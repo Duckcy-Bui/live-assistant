@@ -140,14 +140,16 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.final(self.partial(6, 'Câu khác'))
         self.assertEqual(self.provider.calls,5)
 
-    async def test_cancel_live_draft_preserves_unknown_and_two_active_ceiling(self):
+    async def test_cancel_live_draft_estimates_cost_and_two_active_ceiling(self):
         self.provider.delays = [10, 10, .001]
         self.engine.policy = self.policy
         await self.brain.on_voice_event(self.partial())
         await asyncio.sleep(.07)
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
         self.assertEqual(self.provider.active,0)
-        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],10)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
+        self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
         await self.final(self.partial(2,'Câu mới'))
         self.assertLessEqual(self.provider.peak,2)
 
@@ -216,7 +218,9 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.final(p)
         self.assertEqual(self.brain.draft.error, 'first_text_timeout')
         self.assertEqual(self.provider.calls,1)
-        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
+        self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
 
     async def test_l25_expired_draft_allows_one_fresh_final(self):
         self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.1)
@@ -226,7 +230,9 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.brain.draft.finished)
         await self.final(p)
         self.assertEqual(self.provider.calls,2)
-        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertGreater(self.ledger.snapshot()['total_vnd'],0)
+        self.assertTrue(all(r['status']=='estimated' for r in self.ledger.snapshot()['requests'].values()))
 
     async def test_l26_static_old_capture_confirmed_per_draft_and_promoted(self):
         self.ctx.frame.received_mono=time.monotonic()-100
