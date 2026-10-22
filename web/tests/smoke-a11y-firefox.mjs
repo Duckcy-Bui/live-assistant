@@ -121,7 +121,7 @@ try {
   await choDen("document.getElementById('den-xu-ly').textContent.startsWith('Đang trả lời')", 8);
   ghi('Esc trên ô chọn hồ sơ không hủy câu trả lời', !(await chan('#ho-so', 'Escape')) && (await chay("document.getElementById('den-xu-ly').textContent")).startsWith('Đang trả lời'));
   ghi('Esc trên nền trang → "Đã hủy câu trả lời"', await chan('body', 'Escape') && await choDen("document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời'", 5));
-  ghi('meter mức micro có aria-valuenow/valuetext', await chay("(m => m.getAttribute('role') === 'meter' && m.hasAttribute('aria-valuenow') && !!m.getAttribute('aria-valuetext'))(document.getElementById('tb-vach-mic'))"));
+  ghi('meter mức micro có aria-valuenow/valuetext', await chay("(m => m.getAttribute('role') === 'meter' && m.hasAttribute('aria-valuenow') && /^(Chưa có số đo|Mức âm rất thấp|-?\\d+ đề xi ben so với mức tối đa)$/.test(m.getAttribute('aria-valuetext')))(document.getElementById('tb-vach-mic'))"));
   ghi(`không có lỗi trong console trang`, loiTrang.length === 0);
   if (loiTrang.length) console.log(loiTrang.join('\n'));
   ketQua = kiem.every(([, d]) => d) ? 0 : 1;

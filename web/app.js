@@ -575,7 +575,9 @@ function veKiemMic() {
   const m = kiemTB.cuoi;
   const vm = $('tb-vach-mic');
   vm.setAttribute('aria-valuenow', String(m ? Math.max(-60, Math.round(m.rmsDb)) : -60));
-  vm.setAttribute('aria-valuetext', !m || m.rmsDb <= -60 ? 'Chưa có tiếng' : `${Math.round(m.rmsDb)} dBFS`);
+  // ui-copy 18: tín hiệu thấp không có nghĩa là hoàn toàn không có tiếng; số cùng giá trị aria-valuenow
+  vm.setAttribute('aria-valuetext', !m ? 'Chưa có số đo' : m.rmsDb <= -60 ? 'Mức âm rất thấp'
+    : `${Math.round(m.rmsDb)} đề xi ben so với mức tối đa`);
 }
 setInterval(veKiemMic, 500);
 
