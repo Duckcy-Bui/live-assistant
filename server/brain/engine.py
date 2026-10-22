@@ -81,6 +81,11 @@ class BrainEngine:
         if attempt['task'].done() or not attempt['deliver']: return
         attempt['deliver'] = False
         attempt['row']['discard_reason'] = reason
+        if 'sent_mono' not in attempt:
+            # Admission/chờ promote chưa có HTTP: không vào drain và không được
+            # thức dậy gửi request muộn sau khi bản soạn đã bị bỏ.
+            attempt['task'].cancel()
+            return
         rid = attempt['row']['attempt_id']
         async with self._drain_lock:
             while len(self.draining) >= policy.max_draining:
@@ -149,7 +154,12 @@ class BrainEngine:
                     input_bound = request_input_bound(prompt, system, image, history)
                 except ProviderError:
                     input_bound = request_input_bound(prompt, system, None, history) + (1600 if image else 0)
-                reserved = await gate.reserve(rid, upper)
+                reserve_hedge = getattr(gate, 'reserve_hedge', None) if label == 'hedge' else None
+                if reserve_hedge is not None:
+                    def deferred(): row['state'] = 'waiting_promote'
+                    reserved = await reserve_hedge(rid, upper, on_deferred=deferred)
+                else:
+                    reserved = await gate.reserve(rid, upper)
                 if not reserved: raise ProviderError('budget_denied')
                 if not attempt['deliver']:
                     row['state'] = 'cancelled_before_send'
@@ -157,6 +167,8 @@ class BrainEngine:
                 row['state'] = 'running'
                 # Mốc gửi của từng attempt, sau reserve; hedge có mốc riêng.
                 attempt['sent_mono'] = self.timers.monotonic()
+                row['mono'] = attempt['sent_mono']
+                row['started_ms'] = time.time()*1000
                 self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
                             'source': label, 'at_ms': row['started_ms']})
                 timer = asyncio.create_task(first_expired())
@@ -182,9 +194,10 @@ class BrainEngine:
                 if not complete: raise ProviderError('truncated_stream')
                 row['state'] = 'complete'
             except asyncio.CancelledError:
-                row['state'] = attempt.get('force_unknown') or 'process_cancelled'
+                row['state'] = (attempt.get('force_unknown') or
+                                ('process_cancelled' if 'sent_mono' in attempt else 'cancelled_before_send'))
                 error = row['state']
-                # Cancellation chỉ từ trần drain hoặc tiến trình thoát; không từ lượt UI.
+                # HTTP đã gửi chỉ bị cancel từ trần drain/thoát tiến trình.
             except (ProviderError, KeyError) as exc:
                 error = str(exc) if isinstance(exc, ProviderError) else 'missing_rate'
                 row['state'] = error

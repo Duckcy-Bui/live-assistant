@@ -21,6 +21,12 @@ class TrackedGate:
         self.tracker.register(request_id, self.run, self.kind)
         return await self.gate.reserve(request_id, upper_vnd)
 
+    async def reserve_hedge(self, request_id, upper_vnd, *, on_deferred=None):
+        self.tracker.register(request_id, self.run, self.kind)
+        reserve = getattr(self.gate, 'reserve_hedge', None)
+        if reserve is None: return await self.gate.reserve(request_id, upper_vnd)
+        return await reserve(request_id, upper_vnd, on_deferred=on_deferred)
+
     def settle(self, *args): return self.gate.settle(*args)
     def mark_unknown(self, *args): return self.gate.mark_unknown(*args)
     def promote(self): return self.gate.promote()
