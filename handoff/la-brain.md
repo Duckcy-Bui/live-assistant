@@ -83,3 +83,29 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Hai commit riêng đã gửi lead CHERRY-PICK: 2ecff9b (cost.last/rows.tts_text_sent,9test PASS) và8ce5445 (apply_settings dict/keyword, policy riêng từng phiên, áp từ lượt mới;26test+70subtest PASS).
 - Memory:36test store/quỹ/controller mới PASS; toànbrain178test+112subtest PASS trước hook. Đang thêm AppSession/VoiceBridge/HTTP giả +test race/ACK và schema/doc; dữ liệu chỉ trong thư mục tạm server/brain. HOLD API; memory=false; không đụng data thật.
 - Test: venvchung pytest server/brain/test_memory_*.py (TMPDIR/--basetemp trong server/brain).
+
+### 2026-10-22T23:47:18.170941+07:00 — T5.11 kiểm cuối; T5.25 câu chữ xen
+- Memory hoàn thiện1ea7a8b, followup2cf3e9d, đã merge main c2ff5de có VieNeu. Chưa gửi hash final vì đang kiểm rộng. Không GPU/server8770/API, CUDA_VISIBLE_DEVICES=; QA giữ GPU soak từ23:43.
+- Bản trước PASS225test+121subtest; runtime/store mới37PASS. Sau merge, hai ca test_cancel_cost cũ lệ thuộc20ms bộc lộ khi CPU bận: đã dùng ManualTimers cho firsttext/total. Thử áp ManualTimers cho hedge không đúng vì hedge vẫn dùng wait_for thật, gây vòng đợi test; đã SIGINT đúng pytest riêng PID916050 sau xác minh cwd/argv. Không đụng tiến trình khác. Đã sửa ca hedge: lượt kế tắt hedge rõ theo scope, không chờ timer giả cho hedge. Tiếp chạy lại kiểm CPU offline.
+- Lead23:45 giao câu chữ T5.25 theo316fb2a: sửa6dòng brain, commit riêng và gửi hash; đang làm trước kết thúc memory.
+
+### 2026-10-22T23:50:34.463511+07:00 — bàn giao T5.11
+- Hash cuối sạch `4c0071704969a635e4b534be3bf29fa6edf7891e`, nhánh la-brain. Đã merge main `c2ff5de` có VieNeu. **Đây là bản T5.11 đã hoàn thiện để review toàn nhánh**, gồm WIP4b550f6 đã khôi phục thành1a475e1 và các commit hoàn thiện sau; không chỉ cherry-pick4c00717 vì phần chính nằm ở1a475e1/1ea7a8b.
+- MemoryStore/controller/quỹ/schema/VC13–14: nháp RAM, xác nhận mới lưu, quản lý/xóa cục bộ, epoch chống task/cache cũ hồi sinh;30ngày/20bản,dirs0700/files0600, không ảnh/audio/raw transcript/key. VC13 khôngLLM, VC14 khôngảnh; nguồn userfinal +ACKassistant cùngprofile; TTS/drain muộn cập nhật cost.
+- Cờ memory=false, không tạo kho thật. Chưa có duyệt Q1–Q4, chưa MEM-A/C/live/shop. Nhánh gửi một ghi chú cũ cho LLM phân tích thêm chưa có thao tác trong UIv2, đã báo lead; không tự gửi kho vào context.
+- Bằng chứng cuối: **235test+121subtest PASS**,19,00s, gồm45test memory mới. Notes `server/brain/T5.11-NOTES.md`; contract `docs/contracts/brain.md` mục10. Lệnh: CUDA_VISIBLE_DEVICES= venvchung pytest -q server/brain tests/integration server/app/tests/test_brain_that.py::test_brain_that_voice_gia_go_chu server/app/tests/test_memory.py server/app/tests/test_settings.py, TMPDIR/basetemp trong server/brain.
+- Test old drain: firsttext/total dùng ManualTimers; ca hedge tắt hedge ở lượt kế để kiểm riêng khả năng mở lượt khi drain, tránh CPU bận tạo thêm attempt. Lần thử timer giả cho hedge trước đó đã ngắt đúng pytest của mình; bản cuối không còn vòng chờ đó.
+- Patch xen riêng đã báo lead: `d4a2a70` testconfig L37;`2ecff9b` tts_text_sent;`8ce5445` settings hook (frontend đã kiểm chéo971b2d6);`f5b0940` câu chữ T5.25 (45test+76subtestPASS), cũng nằm trong HEAD cuối. Không áp/gộp vào main từ phía brain.
+- QA giữ GPU từ23:43 khoảng65phút; brain khôngGPU,không8770,khôngpreload,khôngAPI. Bước tiếp: lead review/gộp SAU soak, QA test Store tạm qua RuntimeFactory(memory_store=...), giữ HOLD.
+
+### 2026-10-22T23:58:38+07:00 — OBS/MEM fake-clock sau review
+- Commit sạch `6a3395e1ac61579815af532a8cb5b59cb7ddaf76` trên `4c00717`; chỉ 3 file test và T5.11-NOTES.md, không đổi runtime. Lead đã review T5.11 và dự kiến gộp toàn hash sau soak; có thể gộp thêm followup này.
+- 8 ca mới: TTS muộn giữ cửa sổ riêng sau khi hold nhóm hết hạn/mở lại SQLite; nửa đêm giữ quỹ giờ; wall rollback/reboot giữ hold bảo thủ; sửa xác nhận gia hạn ghi chú 30 ngày nhưng đọc không gia hạn; clock rollback không đổi file/epoch; ảnh/nhãn OBS chống lặp qua SQLite restart và hết đúng 3600 s, không kéo dài khi bị chặn.
+- Bằng chứng: focused 39 PASS; toàn brain 199 test +121 subtest PASS,19,71 s. Lệnh: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q server/brain; TMPDIR/--basetemp đặt trong thư mục tạm server/brain. Không API/GPU/Whisper/VieNeu/8770/data thật.
+- Bước tiếp: chờ lead gộp sau soak và QA kiểm độc lập; HOLD API/GPU vẫn còn, không tự khởi động service/server. Không còn WIP của lượt bổ sung test này.
+
+### 2026-10-23T00:11:17+07:00 — T4.41 hoàn tất offline, GIỮ CHƯA GỘP
+- Commit riêng `09369bbb0984acb83c61dd0463a90849fdcb0fd0` trên6a3395e; nhánh sạch. **Lead chỉ gộp tới6a3395e cho T5.11 sau soak; KHÔNG merge HEAD la-brain lúc này**, vì T4.41 cần giữ lại để đo cùng prompt v4.
+- Cờ brain.policy.frame_change_hint=false, schema boolean; bật mới thêm dòng “Ảnh hiện tại khác ảnh lượt trước”/“Ảnh giống lượt trước”. So epoch/seq của khung được xác nhận với lượt hỏi LLM chốt trước cùng hồ sơ. Không có metadata/ACK/ảnh thì không đoán; draft bỏ không làm mốc; promote mới cập nhật; stop/disconnect xóa. Không thêm ảnh/history/transcript.
+- 8 test runtime metadata + test config; focused21test+30subtest PASS. Kiểm rộng252test+121subtest PASS,19,08s: CUDA_VISIBLE_DEVICES= venvchung python -m pytest -q server/brain tests/integration server/app/tests/test_brain_that.py::test_brain_that_voice_gia_go_chu server/app/tests/test_memory.py server/app/tests/test_settings.py; TMPDIR/basetemp tạm trong server/brain. Notes server/brain/T4.41-NOTES.md.
+- Không API/GPU/8770/data thật; chưa đo cải thiện G05/C05. Bước tiếp: chờ lead review và lịch đo khi mở API; không tự bật cờ hay chạy server/service.

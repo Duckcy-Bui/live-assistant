@@ -85,3 +85,17 @@
 - 2026-10-22T23:33:11+07:00 T5.20 VieNeu PREPARED cb82c48: 455 Python +20 Node PASS offline; plan VieNeu/Whisper thật, brain fake, shop guard. Chưa chạy; chờ T4.40 gộp +review +GO GPU. L36HOLD/API0/GPU0.
 
 - 2026-10-22T23:41:29+07:00 Nhận interface T4.40 cuối48f55f2, mainc2ff5de đã gộp. Rà offline socket<108byte/sends_text_out/ACK thực giờ trước khi chốt soak. Chưa GO GPU; API0/GPU0.
+
+- 2026-10-22T23:44:32+07:00 Đã nhận GO GPU23:43/c2ff5de; T4.40 follow-up bench/tests đã commit,459Python+22NodePASS. Chờ lead gộp fix và cập nhật SERVER_REV/TASKS T4.40 done để gate cho chạy; chưa bậtGPU/API.
+
+- 2026-10-22T23:45:53+07:00 T5.20 đã launch harness PTY80757 từ main6ddcf8a, treekhớp21ce514, GO23:43/23:44. Run bench/results/s520-2345; warmup chưa tính60phút. Brainfake/ShopGuard, không API/GET usage; GPU slot QA.
+
+- 2026-10-22T23:49:42+07:00 RETRY1 T5.20 đã launch PTY42516 theo lead23:49; apprev21ce514, harnessfix365d9ee, startupHEAD6412645 chỉcoordkhác. Run bench/results/s520-r1; profileexception~/.mozilla doleadcấp. API0/GET0. Nếustartupfailnữa:dừng/báo,khôngretry.
+
+- 2026-10-23T00:00:46+07:00 T5.20 RETRY1 elapsed623s: WSdrop600s đãresume cùngs_1992744f2a4d423c, phiênactive;11done,guard0,ttsError0,workerRestart0,VRAM3692MiB,0violation. KhôngAPI/GETquađêm;tiếpđo.
+
+- 2026-10-23T00:10:18+07:00 T5.20 phút20: background tại1200.378s,visibilityhidden thật,cùngsession;24done,guard0/error0/workerrestart0/0violation. VRAM3692;browserRSS1481 do mởtabphụ. Tiếp chạy nền vàrestart phút30.
+
+- 2026-10-23T00:20:52+07:00 T5.20 RETRY1 FAILED tại1800s restart: GPU chưa trống khi restart (worker930422 sauSIGTERM+10s),1811.108s tổng/36done/guard0/TTSerror0. Đãexit1/PTy42516;port8770trống,profileđãdọn;GPU0 kiểm00:20:01+00:20:12. Chưađủ60phút,khôngtựretry. Báolead,đangbàogiaoartifact/hash.
+
+- 2026-10-23T00:24:28+07:00 T5.20 bàn giao720a9b1 +6c5e151(CSVLF), báo cáoFAILED đủartifact/gzip/CSV/cleanup. Khôngtựretry;slotGPUđãtrả. T5.11 đãgộpmain03b871a,chuẩnbịkiểmofflineSAUsoaktheobàngiao. API0/GPU0.

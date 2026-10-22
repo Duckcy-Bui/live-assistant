@@ -52,3 +52,15 @@
 2026-10-22T23:23:31.662348+07:00 — Xong commit riêng L-37 d4a2a70: test_config đọc chain từ TOML, 11 test +21 subtest PASS offline; đã báo lead. Tiếp T5.11, HOLD API.
 
 2026-10-22T23:33:13.824421+07:00 — Xong hook T5.24 riêng8ce5445 và cost notice2ecff9b, đã gửi lead cherry-pick. T5.11 đang kiểm offline;36test memory PASS, chưa bàn giao. HOLD API.
+
+2026-10-22T23:50:34.463511+07:00 — Xong T5.11 source/test:4c0071704969a635e4b534be3bf29fa6edf7891e,235test+121subtest PASS trên main c2ff5de. memory=false; chỉ thư mục tạm; CUDA_VISIBLE_DEVICES=; không GPU/8770/API/key/ledger thật. T5.25 riêngf5b0940 đã gửi. Chờ lead review/gộp sau soak.
+
+2026-10-22T23:51:47.968816+07:00 — Bắt đầu bổ sung OBS/MEM fake-clock theo lead23:51, sau review4c00717. Chỉ CPU/fake, CUDA_VISIBLE_DEVICES=; khôngGPU/8770/API/data thật.
+
+2026-10-22T23:58:38+07:00 — Xong bổ sung OBS/MEM fake-clock: 6a3395e1ac61579815af532a8cb5b59cb7ddaf76; 8 ca mới, nhóm liên quan 39 PASS, toàn brain 199 test +121 subtest PASS (19,71 s). Chỉ test/notes trên 4c00717; không API/GPU/8770/data thật. Chờ lead gộp sau soak.
+
+2026-10-23T00:07:01+07:00 — Bắt đầu T4.41: gợi ý ảnh đổi/giống qua metadata, cờ mặc định tắt chờ đo; commit riêng chưa gộp. Offline, HOLD API/GPU/8770.
+
+2026-10-23T00:11:17+07:00 — Xong code/test T4.41 riêng 09369bbb0984acb83c61dd0463a90849fdcb0fd0, CHƯA GỘP theo lead. frame_change_hint=false; metadata epoch/seq, không thêm ảnh. 252 test +121 subtest PASS,19,08 s. Không API/GPU/8770. Chờ đo cùng prompt v4; chỉ gộp tới 6a3395e cho T5.11 sau soak.
+
+2026-10-23T00:16:46+07:00 — Bắt đầu T4.42: plan + prototype Sonnet sau cờ tắt, trần lượt và delayed Haiku/drain; chỉ offline, chưa gộp. HOLD API/GPU/8770.

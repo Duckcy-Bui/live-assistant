@@ -1,8 +1,12 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 23:30:20 +0700
+Cập nhật: 2026-10-22 23:59:48 +0700
 
 ## Đang làm
+Mới nhất (nhánh la-frontend, chờ lead gộp sau soak T5.20 ~00:50): `cd4af5d` T5.25 (câu chữ phần mình theo bảng 316fb2a; dòng la-brain/la-voice lead chuyển), `2a33474` T5.26 câu chữ ui-copy 17, `9dd3ba2` khớp hook voice 7a389ee (id giọng có dấu, [] = ẩn ô chọn; chưa thử VoiceBridge thật), `d54b912` epoch ghi nhớ lấy từ memory_result.state (T5.11 4c00717). Việc sau soak: thử Cài đặt với VoiceBridge thật + brain thật.
+
+T5.26 (kiểm micro/loa): `32c4e71` (web/device-check.js, mục #kiem-tb, g2-05.md bước 3b); câu chữ chờ la-po. GPU/8770 đang cấm theo lead 23:43 (la-qa soak ~65 phút): chỉ test offline, pytest thì CUDA_VISIBLE_DEVICES= và bỏ test_voice_that.
+
 T5.24 (trang Cài đặt): xong phần mình `9eb5cb8` (server/app/settings.py, web/settings.js, websocket.md 4.17; hook tuỳ chọn voice.voice_catalog/apply_settings, brain.apply_settings chờ la-voice/la-brain). `8e52b5c` câu chữ ui-copy 13–14. `5bbdc4a` tts_text_sent (cost.last) + notice tts_local_*. Test: pytest 91, unit 35, smoke-ws 88 (dùng settings_path tạm + inhibit_test_cmd), smoke-firefox 12.
 
 Không làm dở việc nào. Mới nhất (nhánh la-frontend, sau main cc4fe83):

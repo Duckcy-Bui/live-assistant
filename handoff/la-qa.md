@@ -65,3 +65,31 @@ Server giữ chain L37 từ config, cài registry ShopGuard trước warmup/Voic
 455 test Python PASS/6.88s toàn tests; 20 Node PASS; sau bổ sung assert proxy event/metrics cùng test thì 20 test harness PASS/0.45s. Syntax +dry plan/describe đều PASS. KHÔNG chạy worker/model/server/Firefox/GPU, không API/GET usage. T4.40 mới đọc interface qua git show; phải gộp mới có module/chain để execute.
 Lệnh sau GO: node bench/soak_g2.mjs --execute --duration-s 3600 --tts-mode vieneu --port 8770 --server-revision REV --gpu-grant GRANT --run-dir /home/duckcy/work/live-assistant/bench/results/RUN. Không thực thi khi chưa được lead cấp REV/GRANT mới. Vẫn UNRUN, không kết luận RAM/VRAM hoặc chất lượng VieNeu.
 Bước tiếp lead review/gộp cb82c48 +T4.40, cấp GPU; QA giữ HOLD API và không giữ GPU/server.
+
+## 2026-10-22T23:45:53+07:00 — T5.20 đang chạy theo GO
+Lead đãgộp7e1a239/main21ce514, T4.40done. GO23:43 được23:44xácnhận. Harness đangchạy PTY80757 từcâychính6ddcf8a (chỉcoordkhác21ce514, treecheckserver/web/benchPASS). Run: /home/duckcy/work/live-assistant/bench/results/s520-2345. Modelwarmup chưa tính60phút; phải chờtrangready. Node quảnlýserver/Firefox, workerchild; tựSIGTERMownedservertrướckhimởthếhệmới. KhôngdùngGPU/APIởlanekhác;0API/GET.
+Theo dõi report.json vàstdoutPTY80757 mỗi~phút; status/handoff≤15phút. LịchWS10p/nền20p/restart30p/foreground40p; giữcâymãmainbấtbiến, khôngmergecode. Nếu cólỗi phải giữartifact vàcleanupPIDđãxácminh; khôngtựretrytoànrun. Kếtthúc báoporttrống/GPU0, copyartifact sangQAworktree/commit vàgửilead.
+
+## 2026-10-22T23:49:42+07:00 — RETRY1 đang warmup
+Lầnđầu s520-2345 FAILED trước0phút doAppArmorlockprofile trongproject. GPU/8770đãtrống23:46:38; reportcũgpu_afterchụpsớmworkerđanggiảiphóng,khôngsửaartifact. Fixd85e3c8đãgộp365d9ee; lead23:49xácnhậnGO RETRY1,giữslot. NodePTY42516đangchạy từmain6412645(chỉcoordkhác), app tree=21ce514. Run /home/duckcy/work/live-assistant/bench/results/s520-r1. Profile mkdtemp0700 ~/.mozilla/la-qa-soak-*;servertemp/log/reporttrongproject. KhôngAPI/GETusage,brainfake,shopguard. Startupfailnữathìstop+reportkhôngretry. Theo dõi report/stdout;timer60phúttừtrangready.
+
+## 2026-10-22T23:51:04+07:00 — T5.11 xếp sau soak
+Nhận snapshot sạch4c0071704969a635e4b534be3bf29fa6edf7891e nềnc2ff5de từla-brain,235test+121subtest offlinePASS. Chưatest/merge: làm SAU soak theo lead. Interface MemoryStore(temp_path,now=clock.wall), RuntimeFactory/make_brain_factory(memory_store=store), BrainSession(memory_store=store,memory_policy=...),ledger.clock/provider_factory; MemoryController(maintenance=False) khi cleanupchủđộng. Contractbrain.md mục10,45testmemory,memory=false,0data thật/GPU/API. Chờreviewmain hoặc detached snapshot, khôngmergeWIP.
+
+## 2026-10-23T00:00:46+07:00 — soak phút10
+Run s520-r1/PTy42516 vẫn RUNNING; timer start23:49:39.214+07, enddựkiến00:49:39. WSclose thực600.083s, resumed cùngsession s_1992744f2a4d423c, nghe/nhìnbật. Tại623s:11done,guard0,TTSerror0,workerrestart0,0violation,VRAM3692(Whisper2180/VieNeu1512),RAMserver2460MiB/browser1369MiB. Chuẩn bịnền1200s/restart1800s/trởlại2400s. App/servercodechưađổi;API0/GET0, dùsangngày23vẫnHOLD.
+Bước tiếp theo dõi fault/money/health;khôngtestT5.11xen. Script tổnghợpoffline bench/soak_summary.py commit5430ccd chỉởQAworktree,khônggộpvàoruntime. Tiền/bảngdòngđangtheoassistant_done;cuốibáocáophânbệtinput/turnhoàntất/giánđoạn.
+
+## 2026-10-23T00:05:23+07:00 — checkpoint15phút
+Run s520-r1 vẫn RUNNING, elapsed906s/17done/guard0/error0/workerrestart0/0violation,VRAM3692. Snapshot riêng bench/results/t5.20/checkpoint-15min.json cùng startup-failed-2345.json và summary/CSV đãcommit WIP trênQA;khôngchạmvàocâymãmain. Bước tiếp fault nền1200s/restart1800s,giữslotGPUvàHOLDAPI/GET0.
+
+## 2026-10-23T00:10:18+07:00 — mốc nền1200s
+Background thực1200.378s: visibilityvisible→hidden,cùngsession s_1992744f2a4d423c. Tại1209s:24done,guard0,TTSerror0,workerrestart0,0violation,VRAM3692MiB,RAMserver2464/browser1481. BrowserRSScóbướcnhảy~95MiB do tabphụmới,khôngquyngayròrỉ. Bước tiếp đo lượt trongnền vàrestartserver1800s;NodePTY42516/bench/results/s520-r1đangchạy,khôngAPI/GET. Handofftiếptheo≤15phút.
+
+## 2026-10-23T00:20:52+07:00 — T5.20 bịchặn ởrestart,khôngchạytiếp
+Run s520-r1 RETRY1 đãexit1/PTy42516. report.statusFAILED/error GPU chưa trống khi restart,elapsed1811.108498469s,stopped00:19:50.323+07. Mởđúng1server930226/worker930422,khôngmởWhisperthứ2. Cuốisnapshot1794s:36done,tabhidden,guard0,TTSerror0,workerrestart0,0violation,moneyOK. Restartserver1800sSIGTERM+đợiexit+10sGPUclear vẫnthấyworker1512MiB nênfailclosed. Artifactgpu_after còn930422; kiểmngoàiharness00:20:01+00:20:12 thìGPU0,8770trống,pidkhôngcòn;giữartifactkhôngsửasố. Profile~/.mozilla/la-qa-soak-57HpwCđãxoáowned,theoreport.
+Đãbáolead,bàn giaoartifact/summary/hash đanglàm. KHÔNGtựretry,khôngcấpWhisper/GPUmới. API0/GET0vẫnHOLD. T5.20chưađạt60phút,WS10presumesame/nền20phiddenđãđạt,serverrestart30pFAIL,foreground40pUNRUN. Sau bàn giao mớiđọcT5.11nếuleadchođihướngđó;khôngsửaowner server/voice shutdown.
+
+## 2026-10-23T00:24:28+07:00 — hash bàn giao soak
+720a9b1 báo cáo/artefactcuối +6c5e151chuẩnhoáCSVLF(giữnguyênsố),c3715a9snapshot15p,5430ccdtổnghợpoffline. Báocáobench/results/t5.20/T5.20-REPORT.md. Raw11.4MBnén661258B lossless/SHAraw5027778edb0a10ea509e807b8ce151bcbe239e708db664cf255b41a429fc042e. 40injected/36done/12hidden/119segACK,VieNeu119/Piper0/guard0,36dòngtiền0đ. API0/GET0. ServerRSSsauwarmup+5.98MiB,Firefox+97.62MiB(cótabphụ),VRAM3692flat. RestartFAILsau30p vìGPUchưatrốngsau10s;chưakhẳngđịnhrootcause. Kiểm00:22:12GPU0/porttrống/pid/profileđãdọn;khôngretry.
+Bước tiếp: lead/voice ràshutdown. Mainđãreview/gộpT5.11tới03b871a (bàngiao4c00717vàcácfixsettings);QAkiểmofflineT5.11theolịchsau soak,khôngdùngGPU/API.

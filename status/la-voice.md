@@ -89,3 +89,9 @@
 - 2026-10-22 23:20 T4.40: la-lead GO GPU, bắt đầu đo 30 câu qua đường thật
 - 2026-10-22 23:33 T4.40: đo lại 30 câu trên GPU sau khi sửa hedge (1a9ed6d)
 - 2026-10-22 23:40 T4.40 xong (48f55f2): đo GPU 23:37: 0/30 lần gọi shop, byte đầu p50 0,112 s, tự dậy 7,6 s, 0đ; GPU đã trả. T5.23 tín hiệu tts_text_sent/tts_local_* xong. Đã báo la-lead
+- 2026-10-22 23:44 nhận lệnh la-lead 23:43: la-qa giữ GPU ~65 phút (soak T5.20). Không dùng GPU, không bật 8770, không nạp Whisper/VieNeu; test offline chạy với CUDA_VISIBLE_DEVICES= -m 'not gpu'. Đang chờ việc
+- 2026-10-22 23:44 bắt đầu T5.24: hook voice_catalog()/apply_settings({'tts_voice'}) (offline, không GPU)
+- 2026-10-22 23:49 T5.24 xong (7a389ee): voice_catalog/apply_settings; T5.25 xong (d836aad): chữ STT đã đúng ui-copy 12 từ 1a9ed6d, thêm test ghim. Offline: voice 197, app 92, brain 145 pass. Đã báo la-lead, la-frontend
+- 2026-10-22 23:56 bắt đầu T5.27: chuẩn bị bài đo nói chen GĐ3 M1–M4 cho chuỗi L-37 (offline, không GPU)
+- 2026-10-23 00:16 T5.27 xong (caf2db7): hướng dẫn docs/spike/duplex-l37.md, fixture g2-vieneu, duplex_score, duplex_dryrun; chạy thử −60 dB: M1 0, M2 4/4; −30 dB: không đạt (đúng). Offline, voice+app 295 pass. Đã báo la-lead
+- 2026-10-23 00:23 bắt đầu rà shutdown worker VieNeu (T5.20 RETRY1 fail ở restart30p), offline

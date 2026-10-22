@@ -1,14 +1,29 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 23:36:32 +0700.
+Cập nhật: 2026-10-23 00:02:15 +0700.
 
-## Đang làm T5.25 — rà câu chữ tĩnh
+## T5.28 xong — CHERRY-PICK DOCS RIÊNG
 
-- Đã so thêm Cài đặt T5.24 và bản frontend 5bbdc4a; lấy main f91f27d để chốt mốc dòng hiện tại. Sẽ duyệt trong ui-copy mục 15, tách đã lưu/chưa áp dụng, sửa lời hứa khóa màn hình. Con trỏ/nhãn gửi chữ shop đã sửa ở frontend được ghi là đã xử lý, không giao trùng. Đang viết bảng lỗi stop, lỗi giao thức, sức khỏe hệ thống, bảng tiền và nhật ký kỹ thuật. Chưa sửa code; API 0đ, L-36 giữ nguyên.
+- **091c816d73b5c17fdc9c2588eb63f3651a5da2cc**, đúng 2 file docs/spec/g3-owner-session.md và acceptance.md. TASKS review. Nội dung ngày 23/10/2026 sau nửa đêm. Mục GĐ3 dùng Haiku cho cả thường/nghĩ kỹ, giữ nhãn/ngưỡng 3,5/10 giây và không gán số Haiku cho Sonnet. L-36 HOLD vẫn giữ, kể cả usage; chỉ đo shop sau lead mở lại.
+- L-37: VieNeu trong máy, Ngọc Huyền; chuỗi VieNeu → gpt-4o-mini-tts shop → Piper, không Gemini. Ghi chữ đã gửi/tiền khi shop request đã mở kể cả local thắng. M1–M3 coral là đối chứng, cần xác nhận với đúng VieNeu/thiết bị thật; khi HOLD phải chặn tầng shop, brain giả. Không chạy GPU/server khi la-qa đang soak.
+- Nhớ/tự quan sát chờ Q1–Q8; liên kết hai bộ Q1–Q4 ở mục 8 của từng spec, không tự đổi số hoặc duyệt chính sách. Giữ ngưỡng nhớ >=9/10 nhưng chưa đo trước duyệt. Ghi rõ bảng thiếu độ trễ/cỡ mẫu/loa-micro/WER/60 phút đối soát/lệnh-hồ sơ/Sonnet và phần chờ; không gán đạt từ test thành phần hoặc soak brain giả.
+- Giữ đủ G3-01..06, ngưỡng/cỡ mẫu và mốc L-21. Ngoài mục 4 chỉ đổi metadata và 1 ô mục cách đo 20→40đ theo L-27 để tránh mâu thuẫn; các mục 1–3 còn lại và 5–7 nguyên. Kiểm UTF-8/bảng đủ cột/link tồn tại/chính sách/phạm vi/git diff --check đạt. Prompt v4 nguyên so 23e4712, chưa ở main. Không API/key/server/browser/GPU/model/thiết bị; kiểm tài liệu với CUDA_VISIBLE_DEVICES rỗng, 0đ.
+- Test lại: git show --check 091c816; đọc 2 docs; git diff 23e4712 -- profiles/ phải rỗng. Đã báo lead qua Herdr, đọc lại thấy thông điệp đã nhận, lead có output mới và ô nhập trống; chờ review. Lead chỉ cherry-pick **091c816** (sau 316fb2a và e697332 khi xử lý hàng docs), không merge nhánh la-po vì prompt v4 giữ riêng. Không sửa code cây chính giữa soak.
 
-- Nguồn snapshot **main 0a14ba6b8ea6814e2dff7b7f983e90c4e2c3a1b3**, đã lấy vào nhánh riêng nhưng không gộp v4 vào main. Rà mọi chữ trang/nhật ký hiển thị và notice server so ui-copy; công cụ graph không có, dùng tìm chuỗi/đọc nguồn.
-- Đầu ra docs/spec/t5.25-ui-copy-review.md: file:dòng, câu cũ → câu mới, lý do/owner; bổ sung ui-copy khi thiếu. Không sửa web/server/config, không chạy browser/app/model/API.
-- Cần tránh hứa quá về con trỏ/giữ máy thức/khôi phục/giọng local/tiền; không thay tên model/giọng mà người dùng cần để đối soát bằng mã nội bộ khác. Commit docs phải cherry-pick riêng để v4 vẫn giữ ngoài main.
+## Duyệt câu chữ T5.26 xong — commit tài liệu riêng
+
+- **e697332**, chỉ ui-copy mục 17. So nguồn frontend 32c4e71: riêng tư giới hạn phép đo trong trang nhưng phiên vẫn xử lý câu hỏi; bỏ mức thu “đang đặt 50%” vì không đọc Capture; mức cao chỉ có thể méo, không chắc đã méo; “Đã thử phát” vẫn hỏi chủ dự án có nghe không. Tạm nghe giữ câu cũ vì track/worklet đã ngừng. Chỉ duyệt nội dung, không kiểm bằng thiết bị.
+- Bảng/UTF-8/diff đạt. Không API/server/GPU/model, giữ L-36 và lượt GPU la-qa. Lead cherry-pick riêng e697332 SAU 316fb2a; không merge nhánh la-po vì v4 vẫn giữ riêng.
+- Đã gửi lead/frontend qua Herdr; đọc lại thấy frontend có thông điệp trong hàng đợi, lead đã nhận và ô nhập trống. Bước tiếp theo chờ review/tích hợp sau soak; không sửa web/ ở cây chính.
+
+## T5.25 xong — CHERRY-PICK DOCS RIÊNG
+
+- Commit **316fb2affc00ce10bc6a6aca9d899c39c2f73917**, chỉ docs/spec/ui-copy.md và docs/spec/t5.25-ui-copy-review.md. TASKS review. Bảng 46 dòng đề nghị sửa, 92 tham chiếu file:dòng từ main **f91f27d** (đã lấy vào nhánh riêng). Không sửa code. Phần đã đúng/sửa ở 8e52b5c và 5bbdc4a tách riêng, không giao trùng.
+- ui-copy mục 15 duyệt Cài đặt T5.24: phân biệt lưu/áp dụng; lệnh nói từ lượt mới; máy vẫn có thể tự khóa; không hứa tự có tác dụng sau này; không đưa đường dẫn/mã khóa ra lời giải thích. Duyệt hậu tố TTS theo tts_text_sent, kể cả shop không thắng. Mục 16 bổ sung lỗi và số đo dễ hiểu. Nhãn tiền: Tiền trả lời (đ), Tiền đọc theo giọng (đ); giữ model/token/credit và khóa CSV/số đo.
+- Chỗ ưu tiên: mở lại phiên chỉ nút Bắt đầu; riêng tư giọng local/shop; thông báo giọng dự phòng theo engine; lời hứa cài đặt. Các dòng brain/voice chuyển qua la-lead đúng sở hữu, không yêu cầu frontend sửa chéo.
+- Bằng chứng: UTF-8, bảng đủ cột, đường dẫn tồn tại, mọi dòng so git show f91f27d, git diff --check/show --check; diff chỉ 2 docs. Prompt v4 giữ nguyên so 23e4712, chưa là ancestor main. Không server/browser/model/STT/TTS/GPU/thiết bị/API, không đọc key; 0đ.
+- Kiểm lại: git show --check 316fb2a; đọc docs/spec/t5.25-ui-copy-review.md; git diff 23e4712 -- profiles/ phải rỗng. Không chạy app/API thật, không nạp GPU: L-36 HOLD và GPU la-qa giữ từ 23:43 tới khi lead báo.
+- Đã báo lead/frontend qua Herdr; đọc lại frontend đã nhận xử lý, lead có thông điệp trong hàng đợi và ô nhập không còn bản nháp chưa gửi. Bước tiếp theo chờ review. **Chỉ cherry-pick 316fb2a**, không merge la-po vì prompt v4 23e4712 vẫn giữ riêng chưa gộp.
 
 ## T5.23 và câu chữ T5.21 xong — CHERRY-PICK DOCS RIÊNG
 

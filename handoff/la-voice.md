@@ -1,17 +1,15 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 23:40
+Cập nhật: 2026-10-23 00:16
 
-## Đang làm: T4.40 (L-37) xong, chờ la-lead gộp
-Nhánh `la-voice`, worktree `.worktrees/la-voice`. Hash cuối 48f55f2 (gộp d676be8..48f55f2).
-- Worker `server/voice/vieneu_worker.py` + supervisor/engine `server/voice/tts/vieneu_local.py`; chuỗi vieneu_local (Ngọc Huyền) → openai coral → Piper.
-- Mốc hedge (speaker `_synth`):
-  - seg 0: 1,0 / 2,8 s tính từ khung M của worker.
-  - seg ≥1: lấy mốc muộn hơn giữa mốc của seg 0 và lúc câu trước dự kiến phát xong + `[-0.5, 1.5]` (`_play_end`).
-- T5.23: `voice.notice tts_text_sent` (+ `voice.cost text_sent`), `tts_local_recovering/ready` qua bridge.
-- Đo GPU 23:37: 0/30 lần gọi shop, byte đầu p50 0,112 s, tự dậy 7,6 s. Số liệu `data/tts-bench/vieneu-path-2337/rows.json`. Contract voice.md mục 14.
-- Treo: hook T5.24 `voice_catalog()` / `apply_settings({'tts_voice'})` la-frontend xin, chờ la-lead giao. `server/brain/test_config.py:30` do la-brain sửa.
-- Lệnh test: `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`. Đo lại (cần GO GPU): `.venv/bin/python -m server.voice.spike.vieneu_path_bench --out data/tts-bench/vieneu-path-<giờ>`.
+## Đang làm: chờ việc (T5.24, T5.25, T5.27 xong, chờ gộp sau soak)
+Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối caf2db7.
+- T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
+- T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
+- T5.25 (d836aad): test ghim STT_NOTICES theo ui-copy 12.
+- T5.27 (caf2db7): bài đo nói chen M1–M4 cho L-37. Hướng dẫn `docs/spike/duplex-l37.md`; fixture `tests/fixtures/tts/g2-vieneu`; `server/voice/spike/duplex_score.py` (chấm), `duplex_dryrun.py` (chạy thử không người, `CUDA_VISIBLE_DEVICES=`). Buổi đo thật chờ GPU + người đọc.
+- 23:43–~00:48: la-qa giữ GPU (soak T5.20). Không dùng GPU, không bật 8770, không nạp Whisper/VieNeu tới khi la-lead báo.
+- Lệnh test: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
