@@ -46,3 +46,6 @@ Lead đã cấp GO GPU20:58, SERVER_REV=b514192. Đã kiểm8770trống/GPUkhôn
 ## Baseline kết thúc — 2026-10-22T21:07:34+07:00
 Bench16/16xong, PTY31341exit0. LauncherPTY75332Ctrl+C/exit0 lúc21:06:19; ss8770trống, nvidia-smi query-compute-apps rỗng. Không cònserver/GPUcủaQA. Báo cáo baseline t4.12-selftest-20261022-16.json, meta t4.12-baseline-runtime.json. Key6436/11047ms, silence3143/6267ms (7/8 timingmỗimode); N01key3câukhôngaudio/L25, G02silence-18ms rawinvalid. deferred0/fallback7; tiền546.60346→1087.7312225đ, unknown87.96372→259.3961825đ.
 Lead báo cópytestGPUtranhchấp81s kếtthúctrước21:05:33; đangxinexactwindow đểgắnnhãn, giữrawkhôngrerun. Lead sẽcấpGPUvoice tựtestL29 trước; QAchuẩnbịplan≥30lượt/10phút trộnkey/silence+2nghĩkỹ, CHỜ GO GPUlầnsau.
+
+## L-31 HOLD — 2026-10-22T21:23:17+07:00
+DỪNG mọi API thật, kể cả LLM/TTS/thửnghiệm/đốisoát. QA chỉ offline/fake; khôngserver/GPU từ21:06:19. Plan32 đanghoãn tới leadcho phépAPIlại + T4.19/L30(góicuối20ms) + T4.20(bỏGemini) gộp + GO GPUmới. Ledgerbaseline1087.7312225đkhôngphảiusage shopđãđốisoát vìGeminihuỷcóthể1911–3822đ/lần. KhôngtựgọiAPIkiểmgiá.
