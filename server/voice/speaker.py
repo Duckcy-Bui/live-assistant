@@ -65,6 +65,10 @@ class SpeechResult:
     reason: str | None = None
     timing: dict = field(default_factory=dict)   # mốc L-14 (giờ Unix ms, đồng hồ máy chủ)
 
+    @property
+    def first_audio_sent_ms(self) -> float | None:   # tên cũ mà brain giả của server/app đọc
+        return self.timing.get('tts_first_byte_ms')
+
 
 @dataclass
 class _Seg:

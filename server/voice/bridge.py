@@ -1,0 +1,105 @@
+"""Cầu nối module voice với tầng /ws (server/app của la-frontend, L-02).
+
+server/app tạo voice bằng `voice_factory(VoiceHooks)` rồi gọi theo `VoiceLike` (server/app/session.py).
+Dùng:
+    from server.voice.bridge import make_voice_factory
+    voice_factory = make_voice_factory(VoiceConfig.from_dict(toml['voice']))   # nạp Whisper/VAD ngay lúc này
+    app = create_app(conf, voice_factory, brain_factory)
+
+Bridge làm thêm ba việc so với VoiceSession:
+- lấy số lượt bằng hooks.next_turn() lúc speech_start (dùng chung bộ đếm với brain);
+- gửi `user_text` xuống trang (final:false khi có chữ tạm, final:true khi chốt, dropped:true khi bị loại),
+  theo websocket.md mục 4.4;
+- cho brain gắn sổ ngân sách sau khi tạo (`set_budget`), vì AppSession tạo voice trước brain.
+
+Trước khi thiết kế được duyệt, API có thể đổi.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from .config import VoiceConfig
+from .session import VoiceSession
+from .speaker import BudgetGate, SpeechStream
+from .stt import Stt, get_model
+from .tts import TtsEngine
+from .vad import _session as _vad_session
+
+
+def _get(ev: Any, key: str, default=None):
+    return ev.get(key, default) if isinstance(ev, dict) else getattr(ev, key, default)
+
+
+class VoiceBridge:
+    def __init__(self, hooks: Any, cfg: VoiceConfig | None = None, *, stt: Stt | None = None,
+                 engine: TtsEngine | None = None, budget: BudgetGate | None = None):
+        self.hooks = hooks
+        self.cfg = cfg or VoiceConfig()
+        self.session = VoiceSession(self.cfg, self._emit, hooks.send_audio, hooks.send_control,
+                                    stt=stt, engine=engine, budget=budget,
+                                    next_turn=getattr(hooks, 'next_turn', None))
+
+    # ---------- VoiceLike ----------
+
+    async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None:
+        """t_ms: t_ms của gói AUDIO_IN đã quy về đồng hồ máy chủ (L-14). Không có thì dùng giờ nhận gói."""
+        await self.session.feed_mic(pcm16, t_ms)
+
+    def set_listening(self, on: bool) -> None:
+        self.session.set_listening(on)
+
+    def set_stt_prompt(self, prompt: str | None) -> int:
+        return self.session.set_stt_prompt(prompt)
+
+    def speak(self, turn_id: int) -> SpeechStream:
+        return self.session.speak(turn_id)
+
+    async def on_client(self, msg: dict) -> None:
+        await self.session.on_client(msg)
+
+    async def close(self) -> None:
+        await self.session.close()
+
+    # ---------- thêm cho brain ----------
+
+    def set_budget(self, budget: BudgetGate | None) -> None:
+        """Brain gọi sau khi tạo: mọi request TTS từ lượt sau sẽ xin ngân sách qua sổ này."""
+        self.session.budget = budget
+
+    @property
+    def state(self) -> str:
+        return self.session.state
+
+    # ---------- bên trong ----------
+
+    async def _emit(self, ev: dict) -> None:
+        t = _get(ev, 'type')
+        turn = _get(ev, 'turn')
+        if t == 'user.transcript_preview':
+            await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': ev['text'], 'final': False})
+        elif t == 'user.utterance':
+            await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': ev['text'], 'final': True})
+        elif t == 'user.utterance_rejected':
+            await self.hooks.send_control({'type': 'user_text', 'turn': turn, 'text': '', 'final': True,
+                                           'dropped': True})
+        await self.hooks.emit(ev)
+
+
+def preload(cfg: VoiceConfig) -> None:
+    """Nạp Whisper và Silero một lần cho cả process, trước khi nhận kết nối (lần đầu mất ~2 s, chặn event loop)."""
+    get_model(cfg.stt)
+    _vad_session()
+
+
+def make_voice_factory(cfg: VoiceConfig | None = None, *, load_models: bool = True,
+                       **kw) -> Callable[[Any], VoiceBridge]:
+    """Trả voice_factory cho create_app(). kw (stt, engine, budget) chủ yếu để test."""
+    cfg = cfg or VoiceConfig()
+    if load_models and 'stt' not in kw:
+        preload(cfg)
+
+    def factory(hooks: Any) -> VoiceBridge:
+        return VoiceBridge(hooks, cfg, **{k: (v() if callable(v) and k in ('stt', 'engine') else v)
+                                          for k, v in kw.items()})
+    return factory

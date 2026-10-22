@@ -28,12 +28,14 @@ def _now_ms() -> float:
 class VoiceSession:
     def __init__(self, cfg: VoiceConfig, emit: Emit, send_audio: Callable[[AudioOut], Awaitable[None]],
                  send_control: Emit, *, stt: Stt | None = None, engine: TtsEngine | None = None,
-                 budget: BudgetGate | None = None):
+                 budget: BudgetGate | None = None, next_turn: Callable[[], int] | None = None):
         self.cfg = cfg
         self.emit, self.send_audio, self.send_control = emit, send_audio, send_control
         self.stt = stt or Stt(cfg.stt)
         self.engine = engine or make_engine(cfg.tts)
         self.budget = budget
+        self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
+        self.utt_turn: int | None = None
         self.vad = StreamingVad(cfg.vad)
         self.listening = True
         self.state = 'idle'
@@ -169,12 +171,15 @@ class VoiceSession:
             if self.pending_prompt is not None:
                 self.prompt, self.pending_prompt = self.pending_prompt[0], None
             self.utt_epoch = self.epoch
+            self.utt_turn = self.next_turn() if self.next_turn else self.utt_id
             self.utt_start_ms = self._t_ms_at(end_sample - cfg.min_speech_ms * SR // 1000)
             barge = self.state in ('thinking', 'speaking')
             if barge and self.stream and not self.stream._result.done():
                 self._spawn(self.stream.cancel('barge_in'))
+            self.turn = self.utt_turn
             self._set_state('user_speaking')
-            await self.emit({'type': 'user.speech_start', 'utt_id': self.utt_id, 't_mono_ns': ev.t_mono_ns,
+            await self.emit({'type': 'user.speech_start', 'utt_id': self.utt_id, 'turn': self.utt_turn,
+                             't_mono_ns': ev.t_mono_ns,
                              'profile_epoch': self.utt_epoch, 'speech_start_ms': self.utt_start_ms,
                              'barge_in': barge})
         elif ev.kind == 'speech_pause':
@@ -184,7 +189,8 @@ class VoiceSession:
             self.early = self._spawn(self._early_stt(self.utt_id, self.revision, ev.audio, ev.t_mono_ns))
         elif ev.kind == 'speech_resume':
             self.resumed_after = self.revision
-            await self.emit({'type': 'user.speech_resume', 'utt_id': self.utt_id, 'revision': self.revision,
+            await self.emit({'type': 'user.speech_resume', 'utt_id': self.utt_id, 'turn': self.utt_turn,
+                             'revision': self.revision,
                              't_mono_ns': ev.t_mono_ns})
         elif ev.kind == 'speech_end':
             await self._final(ev, end_sample)
@@ -192,9 +198,11 @@ class VoiceSession:
     async def _early_stt(self, utt_id: int, rev: int, audio, t_mono_ns: int) -> SttResult:
         r = await self.stt.transcribe(audio, self.prompt)
         if r.rejected is None and utt_id == self.utt_id and rev > self.resumed_after:
-            await self.emit({'type': 'user.transcript_preview', 'utt_id': utt_id, 'revision': rev, 'text': r.text})
+            await self.emit({'type': 'user.transcript_preview', 'utt_id': utt_id, 'turn': self.utt_turn,
+                             'revision': rev, 'text': r.text})
             if self.cfg.speculative_stt:
-                await self.emit({'type': 'user.utterance_partial', 'utt_id': utt_id, 'revision': rev,
+                await self.emit({'type': 'user.utterance_partial', 'utt_id': utt_id, 'turn': self.utt_turn,
+                                 'revision': rev,
                                  'text': r.text, 'profile_epoch': self.utt_epoch, 't_mono_ns': time.monotonic_ns()})
         return r
 
@@ -216,7 +224,7 @@ class VoiceSession:
         if r is None:
             r = await self.stt.transcribe(ev.audio, self.prompt)
         stt_done_ms = _now_ms()
-        base = {'utt_id': utt_id, 'profile_epoch': self.utt_epoch, 'audio_ms': r.audio_ms, 'stt_ms': r.stt_ms,
+        base = {'utt_id': utt_id, 'turn': self.utt_turn, 'profile_epoch': self.utt_epoch, 'audio_ms': r.audio_ms, 'stt_ms': r.stt_ms,
                 'speech_start_ms': self.utt_start_ms, 'speech_end_ms': speech_end_ms,
                 'speech_end_mono_ns': speech_end_mono, 'turn_final_ms': turn_final_ms,
                 'turn_final_mono_ns': ev.t_mono_ns, 'stt_done_ms': stt_done_ms}
