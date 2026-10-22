@@ -73,3 +73,4 @@
 - 2026-10-23 01:44:35 +0700 — GẤP: kiểm L-34 player sau restart (daDungDen theo turn).
 - 2026-10-23 01:49:17 +0700 — GẤP L-34 sửa xong: 7a80505 (Player.datLai khi session_id đổi). unit 46, smoke-ws 94; đối chứng bỏ sửa trượt.
 - 2026-10-23 02:00:24 +0700 — T4.39 rebase lên 2b12ddc: da6e5ac (nhánh la-frontend-t4.39). L-43: API chỉ khi lead GO; giờ không API/GPU/8770.
+- 2026-10-23 02:28:21 +0700 — bắt đầu T4.58 (bảng tự test G2-05), chỉ đọc/viết; chưa chạy test (la-qa đo B).
