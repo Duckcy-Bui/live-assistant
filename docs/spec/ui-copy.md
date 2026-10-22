@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.29 ngày 23/10/2026. Các mục 8–17 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.31 ngày 23/10/2026. Các mục 8–18 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -444,3 +444,31 @@ Duyệt nháp frontend `32c4e71`: `web/device-check.js` mục `CHU_THIET_BI`, `w
 Mức 50% theo L-20 là thiết lập đã chốt lúc trước; trang không đọc mức Capture hiện tại nên bỏ “đang đặt 50%”. Người dùng có thể đã đổi thiết bị hoặc mức thu. Bộ đo dùng độ lớn và chênh với tiếng nền, không nhận dạng được nội dung hoặc chứng minh tiếng đã méo; vì vậy nói “có vẻ hơi nhỏ”, “có thể bị méo”. “Mức micro vừa” chỉ là đánh giá mức theo ngưỡng tạm, không xác nhận WER/tiếng vọng/G2 đã đạt.
 
 “Đã thử phát” chỉ xác nhận trang đã chạy phép thử, vẫn cần người dùng nghe và trả lời; không tự chấm loa đạt. Giữ hai nhãn đầu ra theo thông tin trình duyệt thực sự có; không tự điền tên loa khi chỉ biết mặc định. Tạm dừng nghe phải ngừng đo theo đường xử lý micro hiện có; không tự bật lại để kiểm. Nhật ký không hiện nguyên `e.name` thay lời giải thích. Các mã trạng thái trong bảng chỉ dành cho người triển khai, không hiển thị cho người dùng.
+
+## 18. Nhãn cho trình đọc màn hình (T5.31)
+
+Chốt theo nháp frontend `1e15342`, ngày 23/10/2026. Các nhãn ẩn dành cho công cụ đọc màn hình; không gọi thêm LLM/TTS của ứng dụng để đọc nhãn. Đây là duyệt câu chữ, chưa kiểm bằng Orca hoặc bàn phím trên thiết bị thật.
+
+| Vị trí/điều kiện | Câu chốt |
+|---|---|
+| Lời người dùng đã chốt, không bị bỏ | Bạn nói: {lời đã chốt} |
+| Trả lời đã xong lượt | Trợ lý trả lời: {nội dung cuối trên trang} |
+| Tiêu đề vùng trạng thái | Trạng thái |
+| Tiêu đề vùng điều khiển | Điều khiển |
+| Ô gõ câu hỏi | Gõ câu hỏi |
+| Danh sách hội thoại | Các lượt hội thoại |
+| Vùng nhật ký | Nhật ký |
+| Tên vạch mức | Mức micro |
+| Chưa có mẫu micro | Chưa có số đo |
+| Có mẫu nhưng mức ≤−60 dBFS | Mức âm rất thấp |
+| Có mẫu, mức >−60 dBFS | {n} đề xi ben so với mức tối đa |
+| Ô việc ghi nhận | Việc đã ghi nhận {n} |
+| Ô chọn nguồn | Nguồn thông tin của việc {n} |
+| Ô việc còn dở | Việc còn dở {n} |
+| Ô điều chưa chắc | Điều chưa chắc {n} |
+
+Tiền tố “Bạn nói” chỉ đọc ở bản chốt; không đọc mỗi lần chữ tạm đổi hoặc gọi câu bị bỏ là câu đã nhận. Tiền tố trợ lý đọc một lần khi xong lượt, lấy đúng nội dung cuối; nếu bị ngắt phải giữ dấu báo bị ngắt, không nhận đã phát đủ. Nếu lời không phát thành tiếng được nhưng còn chữ trên trang, vẫn có thể đọc chữ đó qua công cụ đọc màn hình; không đổi thành xác nhận loa đã phát.
+
+Trong form, `{n}` bắt đầu từ **1**, khớp đúng hàng và ô chọn nguồn tương ứng. “Nguồn thông tin” nói về “Bạn cho biết / Trợ lý đã nói / Bạn đã xác nhận”, không phải đường dẫn tệp; “đã ghi nhận” chưa có nghĩa việc đã hoàn thành hoặc đã được xác nhận.
+
+Với micro, không dùng “Chưa có tiếng” chung cho cả chưa nhận mẫu và tín hiệu rất nhỏ. `{n}` ở giá trị mức là số có dấu đã làm tròn theo thang dBFS hiện tại, không phải độ ồn phòng đo bằng máy đo âm; không đổi thang số khi đổi cách đọc đơn vị. Không biến vạch đo thành vùng tự đọc liên tục mỗi 0,5 giây. Giữ đếm ngược đọc lúc bắt đầu, không đọc lại từng giây. Cần thử bằng công cụ đọc màn hình thật để kiểm cách đọc số, tiếng Việt và việc đọc chồng lên giọng trợ lý; test nguồn/không giao diện chưa chứng minh phần này đạt.
