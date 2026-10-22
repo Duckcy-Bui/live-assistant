@@ -61,6 +61,16 @@ def test_cancelled_sentences_are_counted_but_missing_ack_is_separate():
     assert result['interrupted_turns'] == 1 and result['missing_turns'] == 1
 
 
+def test_text_sent_to_shop_is_counted_even_if_local_voice_wins():
+    rows = [{'mode':'key','notices':[{'code':'tts_text_sent'},{'code':'tts_text_sent'}]},
+            {'mode':'key','notices':[{'code':'tts_fallback_local'}]},
+            {'mode':'key'}]
+    snapshot = {'day':'fake','total_vnd':0,'unknown_vnd':0}
+    result = summarize(rows,snapshot,snapshot)['by_mode']['key']
+    assert result['tts_text_sent_notices']==2 and result['tts_text_sent_turns']==1
+    assert result['fallback_count']==1 # gửi chữ không có nghĩa shop thắng hedge
+
+
 def test_think_route_counts_only_observed_sonnet_and_pacing_preserves_time():
     snapshot = {'day': 'a', 'total_vnd': 10, 'unknown_vnd': 2}
     result = summarize([{'mode': 'think', 'model': 'claude-sonnet-5-5'},

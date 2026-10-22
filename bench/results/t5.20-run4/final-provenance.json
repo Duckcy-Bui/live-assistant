@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-23T04:03:22+07:00",
+  "source": "main/bench/results/t5.20-run4/report.json",
+  "server_revision": "a36de7c",
+  "harness_revision": "39fcdaef3ce025dae4d6a78638930ed87d30760a",
+  "main_head_at_packaging": "09bb74800388e602cf78c40167331b1031bae0a9",
+  "frozen_paths_checked": [
+    "server",
+    "web",
+    "config",
+    "bin",
+    "bench/soak_g2.mjs",
+    "bench/soak_worker.py",
+    "bench/soak_core.mjs"
+  ],
+  "frozen_paths_diff_from_server_revision": [
+    "server/brain/T4.60-PROBE.md",
+    "server/brain/engine.py",
+    "server/brain/probe_t460.py",
+    "server/brain/t4.60-probe-20261023.json",
+    "server/brain/test_after_text_deadline.py"
+  ],
+  "raw_bytes": 44113267,
+  "raw_sha256": "232436d371df0377c890ff46843b5e9e31d0e18ca91620c126df56f40b9ef6b5",
+  "gzip_bytes": 2051590,
+  "gzip_sha256": "c89120911ef477b0bdccd016b65b543a091ebeb7dd222dc8c16f7c44b70bc925",
+  "decompressed_matches_source": true,
+  "last_main_before_post_run_merge": "1167e164ff66a0368b39fa9428b92b64dc636c44",
+  "last_main_before_post_run_merge_diff": [],
+  "post_run_merge": {
+    "hash": "09bb748",
+    "committed_at": "2026-10-23T04:03:03+07:00",
+    "soak_stopped_at": "2026-10-23T04:02:20.735+07:00",
+    "note": "diff l\u00fac \u0111\u00f3ng g\u00f3i ph\u00e1t sinh sau shutdown v\u00e0 sau khi \u0111\u00e3 tr\u1ea3 GPU; kh\u00f4ng thu\u1ed9c b\u1ea3n soak"
+  },
+  "raw_archive": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/soak4-runtime"
+}
