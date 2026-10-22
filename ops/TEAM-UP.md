@@ -31,6 +31,16 @@ Trước cài unit, lead chuẩn bị `ops/herdr.env` (không chứa key API) đ
 
 `python3 -m unittest discover -s ops -p 'test_team_up.py' -v`; `bash -n ops/team-up.sh`; dry-run plan. Test giả không restart agent thật.
 
-Chưa cài/bật service/timer; chưa rehearsal trust dialog trên pane thật; chưa reboot. `systemd-analyze --user verify` ở worktree báo executable cây chính chưa tồn tại, cần chạy lại sau tích hợp. La-lead thực hiện bài reboot ≤10 phút và kiểm tra output mới từng agent; hiện có 6 agent enabled, la-verify chỉ tham gia GĐ2. Không được báo đạt mốc 7 agent từ test giả.
+Chưa cài/bật service/timer; chưa rehearsal trust dialog trên pane thật; chưa reboot. Sau khi T0.3 được gộp, `systemd-analyze --user verify ops/la-team.service` đã PASS (22/10). La-lead thực hiện bài reboot và kiểm tra output mới từng agent; hiện có 6 agent enabled, la-verify chỉ tham gia GĐ2. Không được báo đạt mốc 7 agent từ test giả.
 
 Cú pháp Codex được kiểm tra bằng `codex resume --help` cài trên máy; tài liệu tham khảo: https://learn.chatgpt.com/docs/developer-commands?surface=cli. Cú pháp Herdr lấy trực tiếp từ các nhóm lệnh CLI. Không chạy lệnh resume/start nào trên phiên thật trong gói T0.3 này.
+
+## T0.3b — chờ Herdr trước khi khôi phục
+
+Sau đăng nhập, Herdr server có thể chưa chạy cho tới khi chủ dự án mở terminal Herdr. `--apply` chờ tối đa **1.200 giây**, poll mỗi 5 giây bằng `herdr status server`, rồi workspace list/agent list chỉ đọc. Không tự mở server hoặc gửi lệnh vào pane trong giai đoạn chờ. Khi chưa sẵn sàng, chỉ gọi notify-send một lần nhắc mở terminal và chạy herdr; không có notification daemon thì vẫn chờ và ghi rõ trong log.
+
+Khi server tương thích: chờ ít nhất 20 giây cho Herdr khôi phục, đồng thời yêu cầu snapshot topology team ổn định ít nhất hai lần liên tiếp. Snapshot gồm ID pane/session/kind/name của agent enabled và số pane/tab của workspace live-assistant; thay đổi title/status làm việc không reset ổn định. Không lưu metadata của workspace khác. Server mất kết nối hoặc CLI lỗi thì reset quá trình ổn định, vẫn dùng deadline ban đầu. Timeout từng subprocess không vượt thời gian còn lại.
+
+Mỗi trạng thái WAIT/NOTIFY/READY/BLOCKED được ghi giờ từ date vào `ops/team-up.log` và stdout/journal. Hết 20 phút ghi BLOCKED, thoát khác 0, không restart agent và không bật watchdog. Không tự restart service vô hạn. Lead kiểm tra nguyên nhân rồi chạy lại. Service TimeoutStartSec=1800 dành 20 phút chờ + tối đa 10 phút khôi phục; không thể tuyên bố đạt ≤10 phút tính từ reboot nếu chủ chưa mở Herdr.
+
+19 test ops PASS, gồm đồng hồ giả chờ đúng 1.200 giây, notification một lần/thất bại, server lên trễ, topology đổi liên tục, giới hạn timeout subprocess và các guard của T0.3. Chưa chạy wait thật 20 phút, chưa gửi notification thật, chưa bật unit hoặc reboot. `ops/herdr.env` do la-lead tạo ở cây chính, không được commit.

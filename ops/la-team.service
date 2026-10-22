@@ -10,7 +10,8 @@ WorkingDirectory=/home/duckcy/work/live-assistant
 # HERDR_ENV=1 và thông tin session/socket cần có để kết nối đúng server.
 EnvironmentFile=/home/duckcy/work/live-assistant/ops/herdr.env
 ExecStart=/home/duckcy/work/live-assistant/ops/team-up.sh --apply --start-watchdog
-TimeoutStartSec=600
+# Tối đa 20 phút chờ chủ dự án mở Herdr, rồi tối đa 10 phút phục hồi.
+TimeoutStartSec=1800
 RemainAfterExit=yes
 
 [Install]

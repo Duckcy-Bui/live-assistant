@@ -97,6 +97,11 @@ def resume_args(a):
 
 
 class Herdr:
+    def server_ready(self, timeout_s=5):
+        p = subprocess.run(["herdr", "status", "server"], capture_output=True,
+                           text=True, timeout=timeout_s)
+        return p.returncode == 0 and "status: running" in p.stdout and "endpoint_compatible: yes" in p.stdout
+
     def read(self, pane):
         p = subprocess.run(["herdr", "agent", "read", pane, "--source", "detection", "--lines", "30"],
                            capture_output=True, text=True, timeout=10)
@@ -104,8 +109,8 @@ class Herdr:
             raise Blocked("Không đọc được hộp thoại agent")
         return p.stdout
 
-    def call(self, *args, tolerate=False):
-        p = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=40)
+    def call(self, *args, tolerate=False, timeout_s=40):
+        p = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=timeout_s)
         try:
             result = json.loads(p.stdout if p.returncode == 0 else p.stderr)
         except ValueError:
@@ -113,6 +118,76 @@ class Herdr:
         if p.returncode and not tolerate:
             raise Blocked("Herdr thất bại: " + str(result.get("error", {}).get("code", "unknown")))
         return result.get("result", result)
+
+
+def notify_open_herdr():
+    try:
+        subprocess.run(["notify-send", "Live Assistant đang chờ Herdr",
+                        "Mở terminal và chạy herdr để khôi phục team. Chờ tối đa 20 phút."],
+                       capture_output=True, timeout=2, check=True)
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def wait_for_herdr(h, config, sessions, log, *, clock=time.monotonic, sleep=time.sleep,
+                   notify=notify_open_herdr):
+    """Chỉ đọc trạng thái; không khởi động server, không điều khiển pane trong lúc chờ."""
+    timeout = config["herdr_wait_s"]
+    poll = config["herdr_poll_s"]
+    grace = config["herdr_restore_grace_s"]
+    required = config["herdr_stable_samples"]
+    if not (0 < timeout <= 1200 and 0 < poll <= 30 and 0 <= grace < timeout and required >= 2):
+        raise Blocked("Cấu hình chờ Herdr không hợp lệ")
+    deadline = clock() + timeout
+    previous = None
+    stable = 0
+    ready_since = None
+    notified = False
+    last_reason = None
+    ids = {a["session_id"] for a in sessions["agents"].values() if a.get("enabled")}
+    while clock() < deadline:
+        try:
+            if not h.server_ready(timeout_s=min(5, deadline - clock())):
+                raise Blocked("Herdr server chưa chạy hoặc endpoint chưa tương thích")
+            if ready_since is None:
+                ready_since = clock()
+            remaining = deadline - clock()
+            if remaining <= 0:
+                break
+            workspaces = h.call("workspace", "list", timeout_s=min(5, remaining))["workspaces"]
+            remaining = deadline - clock()
+            if remaining <= 0:
+                break
+            agents = h.call("agent", "list", timeout_s=min(5, remaining))["agents"]
+            if clock() >= deadline:
+                break
+            snapshot = (
+                sorted((w["workspace_id"], w.get("pane_count"), w.get("tab_count"))
+                       for w in workspaces if w.get("label") == config["workspace_label"]),
+                sorted((a["pane_id"], a.get("name") or "", a.get("agent") or "", sid(a) or "")
+                       for a in agents if a.get("name") in NAMES - {"la-verify"} or sid(a) in ids))
+            stable = stable + 1 if snapshot == previous else 1
+            previous = snapshot
+            if stable >= required and clock() - ready_since >= grace:
+                log("READY: Herdr tương thích; topology team ổn định " + str(stable) + " lần")
+                return
+            reason = "WAIT: Herdr đang khôi phục pane; chờ topology ổn định"
+        except (Blocked, OSError, KeyError, ValueError, subprocess.SubprocessError):
+            stable, previous, ready_since = 0, None, None
+            reason = "WAIT: Herdr chưa sẵn sàng; chưa điều khiển pane nào"
+            if not notified:
+                result = notify()
+                log("NOTIFY: đã nhắc mở Herdr" if result else "NOTIFY: không gửi được; hãy mở terminal herdr")
+                notified = True
+        if reason != last_reason:
+            log(reason)
+            last_reason = reason
+        remaining = deadline - clock()
+        if remaining > 0:
+            sleep(min(poll, remaining))
+    log("BLOCKED: hết " + str(timeout) + " giây chờ Herdr/topology; không restart agent, không bật watchdog")
+    raise Blocked("Herdr chưa sẵn sàng sau thời hạn chờ; cần lead kiểm tra rồi chạy lại")
 
 
 def sid(agent):
@@ -284,6 +359,15 @@ def main():
     with (ROOT / "ops/team-up.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
+        def log(message):
+            line = stamp() + " " + message
+            print(line, flush=True)
+            with (ROOT / "ops/team-up.log").open("a") as output:
+                output.write(line + "\n")
+
+        h = Herdr()
+        wait_for_herdr(h, config, sessions, log)
+
         def save():
             sessions["updated_at"] = stamp()
             temporary = path.with_suffix(".team-up.tmp")
@@ -294,7 +378,12 @@ def main():
                 os.fsync(out.fileno())
             temporary.replace(path)
 
-        restore(Herdr(), config, sessions, save, start_watchdog=args.start_watchdog)
+        try:
+            restore(h, config, sessions, save, start_watchdog=args.start_watchdog)
+        except Blocked as error:
+            log("BLOCKED: " + str(error))
+            raise
+        log("SUBMITTED: đã khôi phục và báo lead; còn chờ xác minh output mới/reboot")
 
 
 if __name__ == "__main__":
