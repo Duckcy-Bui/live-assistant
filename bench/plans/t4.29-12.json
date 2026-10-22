@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "T4.29-L32-12",
+  "scope": "controlled_live_fixture_L32_T425_piper_lexicon",
+  "cli_plan": "C01:key,N02:silence,C05:key,N02:key,D03:silence,D03:key,G02:key,G01:silence,N01:key,G01:key,C01:silence,C04:key",
+  "expected_counts": {"key": 8, "silence": 4, "think": 0},
+  "turn_interval_s": 20,
+  "min_duration_s": 240,
+  "max_run_vnd": 2000,
+  "acceptance": "UNASSESSED",
+  "requires": "T4.28 reviewed and merged; new la-lead GO API + GPU with SERVER_REV; others HOLD during shop delta",
+  "turns": [
+    {"n": 1, "id": "C01", "mode": "key"},
+    {"n": 2, "id": "N02", "mode": "silence"},
+    {"n": 3, "id": "C05", "mode": "key"},
+    {"n": 4, "id": "N02", "mode": "key"},
+    {"n": 5, "id": "D03", "mode": "silence"},
+    {"n": 6, "id": "D03", "mode": "key"},
+    {"n": 7, "id": "G02", "mode": "key"},
+    {"n": 8, "id": "G01", "mode": "silence"},
+    {"n": 9, "id": "N01", "mode": "key"},
+    {"n": 10, "id": "G01", "mode": "key"},
+    {"n": 11, "id": "C01", "mode": "silence"},
+    {"n": 12, "id": "C04", "mode": "key"}
+  ]
+}
