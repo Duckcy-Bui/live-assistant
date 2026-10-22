@@ -70,3 +70,30 @@ def test_long_sentence_cut_at_comma():
 
 def test_punctuation_only_dropped():
     assert split_stream('... ! Xin chào.') == ['Xin chào.']
+
+
+# ---------- L-29 (b): câu đầu ≤ 60 ký tự ----------
+
+LONG = ('Lỗi này xuất hiện vì biến môi trường PATH chưa có thư mục chứa lệnh npm nên terminal không tìm thấy '
+        'chương trình. Bạn thêm đường dẫn vào PATH.')
+
+
+@pytest.mark.parametrize('step', [1, 7, 500])
+def test_first_segment_capped_at_word_boundary(step):
+    out = split_stream(LONG, step, first_max_chars=60)
+    assert len(out[0]) <= 60 and not out[0].endswith(' ')
+    assert LONG.startswith(out[0])
+    assert ' '.join(out).replace('  ', ' ') == LONG       # không mất chữ nào
+    assert all(len(x) > 0 for x in out)
+
+
+def test_first_segment_prefers_comma_within_limit():
+    text = 'Bạn mở file cấu hình của shell trước, rồi thêm đường dẫn vào cuối dòng PATH và lưu lại nhé.'
+    out = split_stream(text, first_clause_min_chars=1000, first_max_chars=60)
+    assert out[0] == 'Bạn mở file cấu hình của shell trước,'
+
+
+def test_short_first_sentence_unchanged_and_later_sentences_not_capped():
+    text = 'Được rồi. ' + 'Câu thứ hai này dài hơn sáu mươi ký tự rất nhiều nhưng không bị cắt vì không phải câu đầu.'
+    out = split_stream(text, first_max_chars=60)
+    assert out == ['Được rồi.', 'Câu thứ hai này dài hơn sáu mươi ký tự rất nhiều nhưng không bị cắt vì không phải câu đầu.']
