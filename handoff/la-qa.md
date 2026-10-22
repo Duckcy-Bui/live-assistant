@@ -93,3 +93,8 @@ Run s520-r1 RETRY1 đãexit1/PTy42516. report.statusFAILED/error GPU chưa trố
 ## 2026-10-23T00:24:28+07:00 — hash bàn giao soak
 720a9b1 báo cáo/artefactcuối +6c5e151chuẩnhoáCSVLF(giữnguyênsố),c3715a9snapshot15p,5430ccdtổnghợpoffline. Báocáobench/results/t5.20/T5.20-REPORT.md. Raw11.4MBnén661258B lossless/SHAraw5027778edb0a10ea509e807b8ce151bcbe239e708db664cf255b41a429fc042e. 40injected/36done/12hidden/119segACK,VieNeu119/Piper0/guard0,36dòngtiền0đ. API0/GET0. ServerRSSsauwarmup+5.98MiB,Firefox+97.62MiB(cótabphụ),VRAM3692flat. RestartFAILsau30p vìGPUchưatrốngsau10s;chưakhẳngđịnhrootcause. Kiểm00:22:12GPU0/porttrống/pid/profileđãdọn;khôngretry.
 Bước tiếp: lead/voice ràshutdown. Mainđãreview/gộpT5.11tới03b871a (bàngiao4c00717vàcácfixsettings);QAkiểmofflineT5.11theolịchsau soak,khôngdùngGPU/API.
+
+## 2026-10-23T00:28:33+07:00 — T4.44 bàn giao085f3db
+Sửa6kỳvọngcũtrongtests/test_voice_command_attacks.py: CROSS_VCnhậndiệnTóm tắt buổi=>memory_summary vàTóm tắt rồi dừng phiên=>memory_summary_stop,khôngcoilàVC12. Mastermemory=falseghirõtrongrig. Lệnhđơnkhôngdừngphiên;câughépdisabledbằngchữtrướcrồidừngđúngvoice-commandsmụccâughép(hiệnmục8),khôngLLM/TTS/nháp/store/chi phí/nguồnvượtý. Khôngsửabrain. Đãnhắnbrainvềdiễngiảispec. Focused150PASS/2.81s;fulltests459PASS/7.39s;gitdiffcheckOK.
+2rawdirectorycủaQAđãrename từmainbench/results/s520-2345,s520-r1 sangQAworktreebench/results cùngtên;mainkhôngcòn. bench/results/.gitignorethêm2mẫuchỉrawđó;artifactcommitbench/results/t5.20giữnguyên. TestCLI: venvchung python -m pytest -c tests/pytest.ini tests/test_voice_command_attacks.py -q;hoặctests/.
+Bước tiếp leadgộp085f3db/mainxanh;soaklần2chờvoiceT4.43vàGOmới,khôngtựretry. T5.11offlineđãđọccontract/schema,cònchờlàmsaulànkhẩnnày;memory=false,khôngdata/GPU/API.

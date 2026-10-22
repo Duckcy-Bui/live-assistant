@@ -1,10 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:02:15 +0700.
+Cập nhật: 2026-10-23 00:27:46 +0700.
+
+## Đang làm T5.29 — tóm tắt quy tắc cho chủ dự án
+
+- Chỉ sửa PROJECT-RULES.md theo giao việc riêng của lead (ngoài vùng docs/spec thường lệ nhưng đã được giao rõ). Giữ nguyên mã mục, E/R/Q/S nguyên; L-36 Sonnet tạm tắt/HOLD, L-37 VieNeu chính, C tiền tối 22/10/2 sự cố hủy, D tự test chưa nghiệm thu. Thêm danh sách chờ Q1–Q8, khóa màn hình, log shop, giờ G2/reboot.
+- Đã so main không có khác biệt PROJECT-RULES trước khi sửa. Tiền ~17.450đ theo mốc L-36 lúc 22:33 là số tạm tổng hợp, không lấy số cộng dồn tài khoản 82.315đ làm tiền dự án hoặc cộng lại delta T4.29. Không kết luận Sonnet gây chênh lệch khi chưa rõ. Bước tiếp: kiểm nguồn/giữ mã, commit riêng, báo lead. Không API/GPU/server; không làm thay đổi soak.
 
 ## T5.28 xong — CHERRY-PICK DOCS RIÊNG
 
-- **091c816d73b5c17fdc9c2588eb63f3651a5da2cc**, đúng 2 file docs/spec/g3-owner-session.md và acceptance.md. TASKS review. Nội dung ngày 23/10/2026 sau nửa đêm. Mục GĐ3 dùng Haiku cho cả thường/nghĩ kỹ, giữ nhãn/ngưỡng 3,5/10 giây và không gán số Haiku cho Sonnet. L-36 HOLD vẫn giữ, kể cả usage; chỉ đo shop sau lead mở lại.
+- **091c816d73b5c17fdc9c2588eb63f3651a5da2cc**, đúng 2 file docs/spec/g3-owner-session.md và acceptance.md. Lead đã cherry-pick thành e15b805; nội dung ngày 23/10/2026 sau nửa đêm. Mục GĐ3 dùng Haiku cho cả thường/nghĩ kỹ, giữ nhãn/ngưỡng 3,5/10 giây và không gán số Haiku cho Sonnet. L-36 HOLD vẫn giữ, kể cả usage; chỉ đo shop sau lead mở lại.
 - L-37: VieNeu trong máy, Ngọc Huyền; chuỗi VieNeu → gpt-4o-mini-tts shop → Piper, không Gemini. Ghi chữ đã gửi/tiền khi shop request đã mở kể cả local thắng. M1–M3 coral là đối chứng, cần xác nhận với đúng VieNeu/thiết bị thật; khi HOLD phải chặn tầng shop, brain giả. Không chạy GPU/server khi la-qa đang soak.
 - Nhớ/tự quan sát chờ Q1–Q8; liên kết hai bộ Q1–Q4 ở mục 8 của từng spec, không tự đổi số hoặc duyệt chính sách. Giữ ngưỡng nhớ >=9/10 nhưng chưa đo trước duyệt. Ghi rõ bảng thiếu độ trễ/cỡ mẫu/loa-micro/WER/60 phút đối soát/lệnh-hồ sơ/Sonnet và phần chờ; không gán đạt từ test thành phần hoặc soak brain giả.
 - Giữ đủ G3-01..06, ngưỡng/cỡ mẫu và mốc L-21. Ngoài mục 4 chỉ đổi metadata và 1 ô mục cách đo 20→40đ theo L-27 để tránh mâu thuẫn; các mục 1–3 còn lại và 5–7 nguyên. Kiểm UTF-8/bảng đủ cột/link tồn tại/chính sách/phạm vi/git diff --check đạt. Prompt v4 nguyên so 23e4712, chưa ở main. Không API/key/server/browser/GPU/model/thiết bị; kiểm tài liệu với CUDA_VISIBLE_DEVICES rỗng, 0đ.

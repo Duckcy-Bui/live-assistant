@@ -101,3 +101,5 @@
 - 2026-10-23T00:24:28+07:00 T5.20 bàn giao720a9b1 +6c5e151(CSVLF), báo cáoFAILED đủartifact/gzip/CSV/cleanup. Khôngtựretry;slotGPUđãtrả. T5.11 đãgộpmain03b871a,chuẩnbịkiểmofflineSAUsoaktheobàngiao. API0/GPU0.
 
 - 2026-10-23T00:25:34+07:00 Bắt đầu GẤP T4.44: sửa6kỳvọng VC14 cũ; giữ master memory=false, không lưu/VC12/tácđộngngoàiý. Đã chuyển2raws520-2345,s520-r1 từcâychínhvàoQAbench/results;khôngcònrawuntrackedmain. T5.11testtạmchờ,T5.20retrychờT4.43+GOmới,API0/GPU0.
+
+- 2026-10-23T00:28:33+07:00 T4.44 xong085f3db:150testlệnhnóiPASS/2.81s,toàn459PASS/7.39s. VC14masterfalse:disabled,khôngkho/nháp/API/TTS/tiền;compoundbáolỗirồidừngtheospec,memory_summarykhôngdừng. 2rawđãchuyểnQA/ignore. Chờleadgộp;API0/GPU0.

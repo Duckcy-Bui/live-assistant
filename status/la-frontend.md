@@ -54,3 +54,4 @@
 - 2026-10-22 23:44:56 +0700 — T5.26 xong phần mình: 32c4e71 (kiểm micro/loa trong trang). unit 38, smoke-ws 93, smoke-firefox 12; offline, không GPU/8770 (lệnh lead 23:43). Chờ la-po duyệt câu; hook voice T5.24 chờ la-voice được giao.
 - 2026-10-22 23:59:42 +0700 — cd4af5d (T5.25 câu chữ phần mình), 2a33474 (T5.26 ui-copy 17), 9dd3ba2 (hook voice 7a389ee), d54b912 (epoch nhớ theo T5.11). Offline, không GPU/8770. pytest 91+2 bỏ qua, unit 40, smoke-ws 93, smoke-firefox 12.
 - 2026-10-23 00:00:04 +0700 — lead 23:59: d54b912 (gồm 32c4e71, cd4af5d, 2a33474, 9dd3ba2) chờ gộp sau soak ~00:50. Dòng brain/voice T5.25 đã xong ở la-brain f5b0940, la-voice d836aad. Việc kế: thử ô chọn giọng với VoiceBridge thật sau soak; tới lúc đó không GPU/8770.
+- 2026-10-23 00:26:47 +0700 — bắt đầu T4.45 (launcher setsid + dọn nhóm tiến trình).

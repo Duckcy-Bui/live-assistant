@@ -61,3 +61,5 @@
 - 2026-10-22 23:57:07 +0700 — Bắt đầu T5.28: cập nhật g3-owner-session.md và acceptance.md mục GĐ3 theo L-36/L-37, Q1–Q8 chờ duyệt; ghi rõ chưa đo. Chỉ docs, không API/GPU/server; giữ lượt soak la-qa.
 
 - 2026-10-23 00:01:52 +0700 — Xong T5.28, chờ review: 091c816, đúng 2 docs. GĐ3 nghĩ kỹ=Haiku theo L-36; VieNeu chính/dự phòng đúng L-37; Q1–Q8 chờ duyệt, chưa đo ghi riêng. Giữ ngưỡng/cỡ mẫu; sửa 1 ô cách đo chung 20→40đ L-27 cho nhất quán. Kiểm UTF-8/bảng/link/phạm vi/diff đạt, v4 nguyên/chưa main. Không API/server/GPU/model/thiết bị/key; CUDA_VISIBLE_DEVICES rỗng, 0đ.
+
+- 2026-10-23 00:27:46 +0700 — Bắt đầu T5.29: chỉ PROJECT-RULES.md trên la-po, theo L-27..L-37; giữ mã, ngắn, tách tiền thật/ước tính, GĐ2 tự test/chưa nghiệm thu và các việc chờ chủ dự án. Không API/server/GPU; lead review trước khi gộp.
