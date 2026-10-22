@@ -27,3 +27,4 @@
 2026-10-22T21:32:44+07:00 la-lead: gộp T4.21 (5b4fff4). Cho la-qa riêng API + GO GPU chạy bản cuối 32 lượt (SERVER_REV 5b4fff4), chụp usage trước/sau. Agent khác vẫn HOLD L-31.
 2026-10-22T21:36:54+07:00 la-lead cron: la-qa chạy bản cuối (server 597653, GPU). la-frontend xong T5.8 (239a27b, chờ gộp sau lượt đo). la-voice → T4.22/T4.23, la-po → T5.9. la-brain T5.6 WIP 14 file, handoff 21:26.
 2026-10-22T21:46:37+07:00 la-lead cron: la-qa final 17/32 (21:43, 363 s, 0 lỗi, +366đ). la-frontend xong T5.6/T5.8 → giao T5.10. la-voice chờ GPU (T4.23). la-brain T5.6 WIP commit bb68fdb 21:38. la-po T5.9. Hàng gộp sau lượt đo: frontend 239a27b..be24519, voice c46e13b+65d2b26.
+2026-10-22T21:52:34+07:00 la-lead: bản cuối T4.12 xong 21:49 (32/32, 11m16s, 0 lỗi). G2-02 chưa đạt ở chế độ Enter (7/15 >6 s), G2-03 +15,09% (trước T4.22). Gộp frontend T5.6/T5.8, voice c46e13b/65d2b26/0b92850, po T5.9 (cdda7c7). GO GPU la-voice T4.23 + tính lại tiền.

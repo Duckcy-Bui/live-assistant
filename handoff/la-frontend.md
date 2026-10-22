@@ -1,8 +1,11 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 21:07:45 +0700
+Cập nhật: 2026-10-22 21:50:10 +0700
 
 ## Đang làm
+T5.10 xong (`6dfbdd2`, chưa cài: ops/live-assistant.service, ops/live-assistant.desktop, bin/live-assistant --service|--open; hướng dẫn cài/gỡ ở server/app/README.md). Chờ lead review và gộp: T5.8 `239a27b` (/control chặn symlink token, 400 cho target/action không phải chuỗi; test la-qa 48/48); T5.6 phần app/web `81a88b7` + `be24519` (tự quan sát theo websocket.md 4.14, la-brain đã xác nhận; mặc định tắt). Tất cả offline (L-31).
+
+Trước đó:
 T5.4 (phím tắt GNOME): xong phần mình, chờ review, commit `d225bdc`; thêm `63927e0` (FakeVoice.finish_control cho la-brain T5.1).
 - `POST /control` (server/app/control.py): token `~/.config/live-assistant/control-token` (600/700, tạo lần đầu chạy thật), header `X-LA-Control-Token`, `hmac.compare_digest`; chặn `Origin`/`Sec-Fetch-Site` (403), `Host` khác 127.0.0.1:port (403), thiếu token 401, sai 403, chưa cấu hình 503, lệnh sai 400, không có trang/phiên dừng/chưa chia sẻ 409.
 - `bin/la-ctl listen|vision toggle|pause|resume`, `bin/la-ctl rechoose`, `--notify`. Lệnh → `controls by:"shortcut"`; rechoose → `rechoose_request` (trang nhắc + làm nổi nút).

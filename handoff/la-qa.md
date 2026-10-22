@@ -36,3 +36,9 @@ Cập nhật: 2026-10-22T21:26:04+07:00
 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_live_selftest.py tests/integration/test_brain_budget.py -q
 ```
 Không chạy launcher/live_selftest/real-provider tests lúc HOLD. Lệnh live nằm trong plan và chỉ dùng sau phépAPI+GOGPUmới. Trước lầnchạy sau merge main đãreview, khôngmerge nhánhWIP.
+
+## Đang chạy FINAL32 — 2026-10-22T21:43:34+07:00
+PhépAPIriêngQA+GOGPU21:32, SERVER_REV5b4fff4; launcherPTY70506/server597653, benchPTY36655. Mainchạy805b41b codeequal5b4fff4. Usagebefoređãchụp ởcâychínhbench/results/t4.12-final-usage-before.json; JSONrun/livewatch/meta cũngởcâychính. Đang17/32, elapsed363.0s, khôngruntimeerror/unplayed/Gemini, think1trượtSTT/Haiku. Maxrun2000đ; ngoàiQA mọiagentHOLD. XongCtrl+C đúng70506, kiểm8770/GPU, chạyshop_usageaftervà--diff rồiHOLDlại. T5.7control WIPccaaa37tạmgiữ,2lỗiđãbáolead/owner, commandtests chưaviếtxong.
+
+## FINAL32 ĐÃ XONG, HOLD LẠI — 2026-10-22T21:50:31+07:00
+Run32/32, elapsed676.183885s. BenchPTY36655exit0; launcherPTY70506Ctrl+Cexit0 lúc21:49:00; ss8770trống/nvidia-smi0compute. Usagebefore21:35:15/after21:49:05,2GETtheophép, diffchỉlocal; KHÔNG thêmAPI. Shop604.383đ/ledger695.6112đ =>15.09%/within_10pctfalse, unknowndelta172.7988đ. Key5538/7069ms, silence1143/1961ms;2thinkđềunghetrượt/Haiku(0Sonnet),khônggửibù. Runtime32khônglỗi,segstatusđềupháthết,unplayed0,deferred0,fallback8,khôngGemini. Raw/meta/usage/diff/watchởcâychínhbench/results/t4.12-final-*.json(.jsonl); đangcopyvềnhánhQAđểcommit. TrởlạiL31HOLD. T5.7controlWIPccaaa37 cầnresumeoffline,commandtests chưaxong.

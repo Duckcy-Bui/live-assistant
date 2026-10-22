@@ -28,3 +28,9 @@
 - 2026-10-22 21:20:54 +0700 — T5.6 contract bổ sung bật/tắt: commit 4647ed3.
 - 2026-10-22 21:23:02 +0700 — ghi nhận L-31 (dừng mọi lần gọi API thật). Việc của mình vẫn offline/fake; tiếp T5.6 code.
 - 2026-10-22 21:31:47 +0700 — T5.6 phần app/web xong: commit 81a88b7 (contract 8ddbd61 + 4647ed3). pytest 66/66, smoke Firefox 52/52 (metadata trang khớp ở máy chủ), unit 20/20, prototype 10/10. Offline, 0đ (L-31).
+- 2026-10-22 21:33:08 +0700 — sửa 2 lỗi QA tìm (T5.7): token symlink được chấp nhận; target không phải chuỗi gây 500
+- 2026-10-22 21:35:50 +0700 — T5.8 xong: commit 239a27b. tests/test_control_attacks.py (la-qa, chạy bản chép tạm, không sửa) 48/48; app 76/76 (2 lần); smoke 52/52.
+- 2026-10-22 21:37:44 +0700 — T5.6 khớp chữ ký la-brain: commit be24519.
+- 2026-10-22 21:39:31 +0700 — la-brain XÁC NHẬN contract tự quan sát websocket.md 4.14 tại be24519 (observe_set, invalidate, visual_idle_ms, reset bộ ba, Frame.observe, paused_reason null|budget). Chờ lead review/gộp: 239a27b (T5.8), 81a88b7 + be24519 (T5.6 phần app/web).
+- 2026-10-22 21:47:08 +0700 — bắt đầu T5.10 (ops/live-assistant.service, --service, .desktop, hướng dẫn cài/gỡ; KHÔNG cài)
+- 2026-10-22 21:50:10 +0700 — T5.10 xong phần mình: commit 6dfbdd2. systemd-analyze --user verify và desktop-file-validate đạt; thử --service (exec, /ready, SIGTERM đóng cổng), cổng bận exit 3, host sai exit 2, --open mở Firefox (giả) khi đang chạy / báo khi chưa chạy. Không cài/enable/copy gì vào ~/.config/systemd hay ~/.local/share/applications. App 76/76.

@@ -43,3 +43,11 @@
 - 2026-10-22T21:26:04+07:00 Xong chuẩn bị offline T4.12: plan32 def0e0f+5d0f1e0 được lead review/gộp mainb709dde, 19testliênquanPASS. Giữ L31HOLD; chưa chạy32lượt. Hai think chỉ quaPiper/mic, trượtlệnhghiFAIL khôngtext_in. QAkhôngserver/GPU/API; chờ phépAPI+lầnGOGPUmới.
 
 - 2026-10-22T21:27:30+07:00 Bắt đầu T5.7 trên main8420d9c: ASGI/HTTPfake tấn côngcontrol và commandruntime fakeports, không API/GPU. Chỉ sửatests, báo lỗiowner/lead; L31HOLDgiữnguyên.
+
+- 2026-10-22T21:35:14+07:00 Tạm dừng T5.7 theo lịchGPU: testcontrol WIPccaaa37(42PASS6FAIL/2lỗiđãbáo). Nhận riêngphépAPI+GOGPUchoT4.12cuối SERVER_REV5b4fff4; merge main805b41b runtimeequivalent. Sẽ chụpusagebefore,1server,32lượt,Ctrl+C,after/diff; dừngnếucap2000/lỗilặp/Gemini. SauđólạiHOLD.
+
+- 2026-10-22T21:37:22+07:00 T4.12 final32đãbắtđầu; serverQA597653/PTy70506, GPU1process2180MiB, 8770ready/CSPđạt. Usagebefoređãchụp1GET, chainopenai+piper, khôngGemini. TheoGO5b4fff4, chỉQAcóphépAPI; T5.7tạmdừng.
+
+- 2026-10-22T21:43:34+07:00 T4.12 finalđang17/32, elapsed363.0s; khôngruntimeerror/unplayed/Gemini. Think1STTtrượt/Haikuđãbáolead. Ledgerdelta366.25đ, chờđủ32rồiCtrl+C/usageafter/diff vàHOLD.
+
+- 2026-10-22T21:50:31+07:00 FinalT4.12xong32/32/676.18s, serverQA70506Ctrl+C/exit0/8770trống/GPUcompute0. Usagebefore/afterđúng2GET, diffshop604.383đ/ledger695.6112đ/15.09%=>within_10pctfalse. Runtime0lỗi/câumất,2thinkSTTtrượt/Haiku. TrởlạiL31HOLD mọiAPI; khônggọibù. SẽcommitreportvàtiếpT5.7offline.

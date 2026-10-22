@@ -61,3 +61,7 @@
 - 2026-10-22 21:27 T4.20 xong (21a8dca): bỏ Gemini, Piper 2,5/4,0 s, chặn lúc khởi động; 285 test voice/app/brain + 133 tests/ pass offline (không mạng). Usage shop từ 18:40: 9.862đ
 - 2026-10-22 21:31 bắt đầu T4.21: server/voice/spike/shop_usage.py (1 GET usage, --diff với ledger)
 - 2026-10-22 21:32 T4.21 xong (d7ec0aa): shop_usage --out/--diff; 7 test offline; 1 GET thật lúc 21:31:52: 2.297,471 cent (không đổi từ 21:23)
+- 2026-10-22 21:37 bắt đầu T4.22: hiệu chỉnh cost_vnd gpt-4o-mini-tts theo số shop; settle request openai bị huỷ theo giá đủ (offline)
+- 2026-10-22 21:42 T4.22 xong (65d2b26): giá openai 1410 token/phút (±7% so shop), huỷ openai settle giá đủ, Piper huỷ 0đ; 155 test offline. Chờ --diff lần chạy cuối của la-qa để kiểm ≤10%
+- 2026-10-22 21:43 T4.23: đã cho 3 giọng Piper đọc 30 câu WER bằng CPU; chờ GPU trống để chạy bước Whisper
+- 2026-10-22 21:52 GO GPU T4.23: Whisper nghe lại 3 giọng Piper
