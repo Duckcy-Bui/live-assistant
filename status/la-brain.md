@@ -50,3 +50,5 @@
 2026-10-22T23:23:10.892942+07:00 — Bắt đầu tiếp T5.11; ưu tiên commit riêng test_config tương thích L-37 theo lead23:20. Đã merge main aa9f578. HOLD API, chỉ test offline.
 
 2026-10-22T23:23:31.662348+07:00 — Xong commit riêng L-37 d4a2a70: test_config đọc chain từ TOML, 11 test +21 subtest PASS offline; đã báo lead. Tiếp T5.11, HOLD API.
+
+2026-10-22T23:33:13.824421+07:00 — Xong hook T5.24 riêng8ce5445 và cost notice2ecff9b, đã gửi lead cherry-pick. T5.11 đang kiểm offline;36test memory PASS, chưa bàn giao. HOLD API.

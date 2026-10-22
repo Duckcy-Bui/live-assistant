@@ -40,3 +40,4 @@
 2026-10-22T23:06:20+07:00 la-lead cron: 6 agent working. GPU 840607 (la-voice T4.37, GO tới 23:19). la-brain có 7d4dc89 T5.15 (chưa báo). Gộp QA T4.33 (defb1c1), cherry-pick po adcc1a4 (87aaec9). HOLD API.
 2026-10-22T23:16:22+07:00 la-lead cron: gộp T5.15 (16f8a44), frontend shape (d9e94ce), T5.21 (5c80d59). la-brain → T5.11 tiếp. la-voice T4.40 (VieNeu), la-po T5.23, la-frontend T5.24, la-qa T5.20 harness. GPU trống, đĩa trống 44 GB. HOLD API.
 2026-10-22T23:26:31+07:00 la-lead cron: la-po → T5.25; la-qa chờ T4.40 để soak với VieNeu thật. la-voice sửa hedge xếp hàng T4.40 rồi đo lại. Cherry-pick d4a2a70 (95dd803), 2ecff9b (6d3d1a8). la-brain T5.11, la-frontend T5.24. HOLD API.
+2026-10-22T23:36:44+07:00 la-lead: gộp T5.20 biến thể VieNeu (6796edb), cherry-pick hook apply_settings 8ce5445 (d0e3c55), frontend 971b2d6 (f91f27d); brain+app 237 pass. Chờ T4.40 (la-voice) rồi GO soak.

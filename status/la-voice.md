@@ -87,3 +87,4 @@
 - 2026-10-22 23:09 đã dọn F5: ~/.cache/la-voice-ttsr 20 GB → 7,5 GB, đĩa trống 32 → 44 GB
 - 2026-10-22 23:19 T4.40 phần offline xong (d676be8, 644ddaf): worker + engine vieneu_local, chuỗi L-37, health; 10 test mới, voice 183 pass. Chờ GPU để đo 30 câu qua đường thật
 - 2026-10-22 23:20 T4.40: la-lead GO GPU, bắt đầu đo 30 câu qua đường thật
+- 2026-10-22 23:33 T4.40: đo lại 30 câu trên GPU sau khi sửa hedge (1a9ed6d)
