@@ -8,6 +8,7 @@ from .engine import Policy
 from .session import SessionPolicy
 from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
+from .credentials import SHOP_KEY_PATH
 
 
 class ConfigError(ValueError):
@@ -76,7 +77,7 @@ def parse_config(data, path):
         raise ConfigError('S2: app.host phải là 127.0.0.1')
     if type(app.get('port')) is not int or not 1 <= app['port'] <= 65535:
         raise ConfigError('app.port không hợp lệ')
-    key_path = Path('~/.config/shopaikey/key').expanduser()
+    key_path = Path(SHOP_KEY_PATH).expanduser()
     for name, section in (('brain', brain), ('tts', tts)):
         if Path(section.get('key_path', '')).expanduser() != key_path:
             raise ConfigError(f'{name}.key_path phải trỏ đúng key được chỉ định')

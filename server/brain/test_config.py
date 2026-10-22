@@ -3,8 +3,10 @@ from pathlib import Path
 import tempfile
 import tomllib
 import unittest
+from unittest.mock import patch
 
-from server.brain.config import load_config, ConfigError
+from server.brain.config import load_config, parse_config, ConfigError
+from server.brain.credentials import SHOP_KEY_PATH
 from server.brain.runtime import jpeg_dimensions, reserve_request, RuntimeFactory, OperationalTrace
 from server.brain.providers import ProviderError
 from server.brain.test_runtime import MODEL, RATES
@@ -30,7 +32,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(cfg.cost['daily_vnd'],20000)
         self.assertEqual(cfg.tts['chain'], tomllib.loads(self.content)['tts']['chain'])
     def test_reject_network_exposure_secret_paths_and_higher_caps(self):
-        for old,new in [('127.0.0.1','0.0.0.0'), ('~/.config/shopaikey/key','/tmp/key'),
+        for old,new in [('127.0.0.1','0.0.0.0'), (SHOP_KEY_PATH,'/tmp/key'),
                         ('daily_vnd = 20000','daily_vnd = 20001'), ('settle_ms = 700','settle_ms = 450'),
                         ('max_drafts = 4','max_drafts = 5'), ('speculative_cap_vnd = 40','speculative_cap_vnd = 41'),
                         ('log_text = false','log_text = true'), ('key_path =','api_key ='),
@@ -97,6 +99,32 @@ class ConfigTests(unittest.TestCase):
                         ('stable_ms = 2000','stable_ms = true'),('max_views = 12','max_views = 0'),
                         ('tile_change_bp = 2500','tile_change_bp = 10001'),('hour_vnd = 7000','hour_vnd = nan')]:
             with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
+
+    def test_dedicated_key_only_for_brain_tts_and_nested_paths_without_reading(self):
+        self.assertEqual(SHOP_KEY_PATH,'~/.config/shopaikey/live-assistant.key')
+        data=tomllib.loads(self.content)
+        for section in ('brain','tts'):
+            self.assertEqual(data[section]['key_path'],SHOP_KEY_PATH)
+        with patch.object(Path,'read_text',side_effect=AssertionError('no file read')), \
+             patch.object(Path,'open',side_effect=AssertionError('no file open')):
+            parse_config(data,self.config)
+            for section in ('brain','tts'):
+                for value in ('~/.config/shopaikey/key','/tmp/key'):
+                    with self.subTest(section=section,path=value),self.assertRaises(ConfigError):
+                        parse_config({**data,section:{**data[section],'key_path':value}},self.config)
+            with self.assertRaises(ConfigError):
+                parse_config({**data,'tts':{**data['tts'],'chain':[{'key_path':'~/.config/shopaikey/key'}]}},self.config)
+
+    def test_provider_readers_use_dedicated_path_only_offline(self):
+        from server.brain.async_provider import read_shop_key
+        from server.brain.providers import stream
+        # Empty fixture stops before HTTP; neither key file is opened.
+        for reader in (read_shop_key,lambda:next(stream('anthropic',MODEL,'fixture'))):
+            with self.subTest(reader=reader), \
+                 patch.object(Path,'read_text',autospec=True,return_value='') as read, \
+                 patch('urllib.request.build_opener',side_effect=AssertionError('no HTTP')):
+                with self.assertRaises(ProviderError):reader()
+                read.assert_called_once_with(Path(SHOP_KEY_PATH).expanduser())
 
     def test_memory_disabled_bounds_and_injectable_thresholds(self):
         cfg=load_config(self.config)

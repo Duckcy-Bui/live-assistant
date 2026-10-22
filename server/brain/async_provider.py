@@ -7,10 +7,11 @@ import time
 import httpx
 
 from .providers import ProviderError, StreamEvent, Usage, request_body
+from .credentials import SHOP_KEY_PATH
 
 
 def read_shop_key():
-    key = Path("~/.config/shopaikey/key").expanduser().read_text().strip()
+    key = Path(SHOP_KEY_PATH).expanduser().read_text().strip()
     if not key or "\r" in key or "\n" in key:
         raise ProviderError("invalid_key")
     return key

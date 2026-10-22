@@ -6,7 +6,7 @@ host = "127.0.0.1"
 port = 8770
 
 [brain]
-key_path = "~/.config/shopaikey/key"
+key_path = "~/.config/shopaikey/live-assistant.key"
 profiles_dir = "profiles"
 log_text = false
 save_frames = false
@@ -144,7 +144,7 @@ language = "vi"
 
 [tts]
 base_url = "https://api.shopaikey.com"
-key_path = "~/.config/shopaikey/key"
+key_path = "~/.config/shopaikey/live-assistant.key"
 timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
