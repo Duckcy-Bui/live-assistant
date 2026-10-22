@@ -1,0 +1,59 @@
+{
+ "updated_at": "2026-10-22T18:35:06+0700",
+ "workspace": "w3",
+ "agents": {
+  "la-po": {
+   "pane": "w3:p1",
+   "kind": "codex",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "session_id": null,
+   "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po"
+  },
+  "la-voice": {
+   "pane": "w3:p3",
+   "kind": "claude",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "session_id": "3b9dec83-d876-4474-910f-a855cc1809d9",
+   "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice"
+  },
+  "la-brain": {
+   "pane": "w3:p2",
+   "kind": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high",
+   "session_id": null,
+   "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain"
+  },
+  "la-frontend": {
+   "pane": "w3:p4",
+   "kind": "claude",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "session_id": "867faf37-da85-444a-83a2-f06f9a3a19cd",
+   "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend"
+  },
+  "la-qa": {
+   "pane": "w3:p5",
+   "kind": "codex",
+   "model": "gpt-6.1-sol",
+   "effort": "high",
+   "session_id": null,
+   "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa"
+  },
+  "la-lead": {
+   "pane": "w1:pH",
+   "kind": "claude",
+   "model": "claude-opus-5-5",
+   "effort": "max",
+   "session_id": "6c412a57-59ff-4d4a-8ea6-c20e1b429c3b",
+   "cwd": "/home/duckcy"
+  },
+  "la-verify": {
+   "pane": "w1:pN",
+   "kind": "agy",
+   "note": "joins at GD2"
+  }
+ }
+}

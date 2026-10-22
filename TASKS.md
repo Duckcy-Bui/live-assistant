@@ -6,18 +6,18 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
 | T0.1 | Repo git, thư mục, worktree từng agent, sinh agent vào các pane herdr | la-lead | 5 agent chạy trong workspace `live-assistant`, mỗi agent một worktree | doing |
-| T0.2 | Viết `ops/watchdog.sh` cùng mẫu nhận biết hết quota, và systemd user timer chạy mỗi 10 phút (Q1–Q6) | la-qa | Chạy thử, trong `ops/watchdog.log` có dòng phân loại đủ 7 agent (đang chạy / rảnh / bị chặn / hết quota / treo). Gửi la-lead review trước khi bật timer | todo |
-| T0.3 | Viết `ops/team-up.sh`, `ops/team.toml`, `ops/sessions.json` và `la-team.service`, để bật máy lại thì team tự chạy (Q7) | la-brain (xong T1.2 rồi mới làm) | Đọc được `team.toml`, resume đúng phiên kèm model và effort, tự xử lý hộp thoại tin cậy. la-lead thử khởi động lại máy một lần | todo |
+| T0.2 | Viết `ops/watchdog.sh` cùng mẫu nhận biết hết quota, và systemd user timer chạy mỗi 10 phút (Q1–Q6) | la-qa | Chạy thử, trong `ops/watchdog.log` có dòng phân loại đủ 7 agent (đang chạy / rảnh / bị chặn / hết quota / treo). Gửi la-lead review trước khi bật timer | doing |
+| T0.3 | Viết `ops/team-up.sh`, `ops/team.toml`, `ops/sessions.json` và `la-team.service`, để bật máy lại thì team tự chạy (Q7) | la-brain (xong T1.3 rồi mới làm) | Đọc được `team.toml`, resume đúng phiên kèm model và effort, tự xử lý hộp thoại tin cậy. la-lead thử khởi động lại máy một lần | todo |
 
 ## GĐ0: thử từng linh kiện (sáng 23/10)
 | ID | Việc | Người làm | Xong khi | Trạng thái |
 |---|---|---|---|---|
-| T1.1 | Tạo `.venv`, cài faster-whisper + CUDA, đo trên RTX 3050. Thử VAD Silero. Đo tiếng vọng khi dùng loa và khi dùng tai nghe Bluetooth | la-voice | Báo cáo `docs/spike/voice.md`: tốc độ nhận dạng câu 5 s (mục tiêu ≤1 s), VRAM dùng, độ đúng với tiếng Việt có lẫn từ kỹ thuật tiếng Anh (mẫu do TTS tạo, sau đó thêm mẫu thật của chủ dự án) | todo |
-| T1.2 | Thử các TTS tiếng Việt mà key gọi được. Mỗi giọng xuất một file mẫu để chủ dự án nghe | la-voice | Các file trong `tests/fixtures/tts/`, kèm bảng độ trễ ra tiếng và chi phí. Tổng chi phí thử ≤2.000đ | todo |
-| T1.3 | Viết khung adapter nhà cung cấp (kiểu Anthropic qua shop, kiểu OpenAI cho Gemini): streaming, đọc `usage`, quy đổi ra credit và VND, công cụ đo độ trễ | la-brain | Có `server/brain/providers.py` và bench. Đo lại Sonnet 5.5, Haiku 4.5, Gemini flash-lite có ảnh. Cách tính chi phí khớp trang usage của shop (hệ số 0,5) | todo |
-| T1.4 | Làm prototype trang Firefox: getDisplayMedia (cửa sổ + con trỏ), lấy khung hình khi màn hình đổi, micro bằng AudioWorklet ra PCM 16 kHz, phục vụ tĩnh ở 127.0.0.1 | la-frontend | Trang chạy được, có hướng dẫn mở thử, ghi số khung hình mỗi phút và kích thước JPEG. Kết quả ở `docs/spike/frontend.md` | todo |
-| T1.5 | Viết tiêu chí nghiệm thu GĐ2–4, bản nháp hồ sơ việc v1 (Code, Nghiên cứu NestWidget, Viết tài liệu, Chung), câu chữ tiếng Việt cho giao diện | la-po | `docs/spec/acceptance.md`, `profiles/*.md`, `docs/spec/ui-copy.md` | todo |
-| T1.6 | Dựng khung test (pytest), cấu trúc `bench/`, quy ước số đo | la-qa | `pytest` chạy xanh với test mẫu. `bench/README.md` | todo |
+| T1.1 | Tạo `.venv`, cài faster-whisper + CUDA, đo trên RTX 3050. Thử VAD Silero. Đo tiếng vọng khi dùng loa và khi dùng tai nghe Bluetooth | la-voice | Báo cáo `docs/spike/voice.md`: tốc độ nhận dạng câu 5 s (mục tiêu ≤1 s), VRAM dùng, độ đúng với tiếng Việt có lẫn từ kỹ thuật tiếng Anh (mẫu do TTS tạo, sau đó thêm mẫu thật của chủ dự án) | review (thiếu đo tiếng vọng + mẫu giọng thật, cần chủ dự án) |
+| T1.2 | Thử các TTS tiếng Việt mà key gọi được. Mỗi giọng xuất một file mẫu để chủ dự án nghe | la-voice | Các file trong `tests/fixtures/tts/`, kèm bảng độ trễ ra tiếng và chi phí. Tổng chi phí thử ≤2.000đ | review (chờ chủ dự án nghe, chọn giọng) |
+| T1.3 | Viết khung adapter nhà cung cấp (kiểu Anthropic qua shop, kiểu OpenAI cho Gemini): streaming, đọc `usage`, quy đổi ra credit và VND, công cụ đo độ trễ | la-brain | Có `server/brain/providers.py` và bench. Đo lại Sonnet 5.5, Haiku 4.5, Gemini flash-lite có ảnh. Cách tính chi phí khớp trang usage của shop (hệ số 0,5) | doing |
+| T1.4 | Làm prototype trang Firefox: getDisplayMedia (cửa sổ + con trỏ), lấy khung hình khi màn hình đổi, micro bằng AudioWorklet ra PCM 16 kHz, phục vụ tĩnh ở 127.0.0.1 | la-frontend | Trang chạy được, có hướng dẫn mở thử, ghi số khung hình mỗi phút và kích thước JPEG. Kết quả ở `docs/spike/frontend.md` | review (la-frontend `032c8f6`; chờ chủ dự án mở thử) |
+| T1.5 | Viết tiêu chí nghiệm thu GĐ2–4, bản nháp hồ sơ việc v1 (Code, Nghiên cứu NestWidget, Viết tài liệu, Chung), câu chữ tiếng Việt cho giao diện | la-po | `docs/spec/acceptance.md`, `profiles/*.md`, `docs/spec/ui-copy.md` | doing |
+| T1.6 | Dựng khung test (pytest), cấu trúc `bench/`, quy ước số đo | la-qa | `pytest` chạy xanh với test mẫu. `bench/README.md` | review (7 test pass; nhánh la-qa) |
 
 ## GĐ1: thiết kế (23/10), la-lead gộp từ kết quả GĐ0
 | ID | Việc | Người làm | Trạng thái |
