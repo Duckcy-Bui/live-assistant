@@ -1,0 +1,85 @@
+# Buổi nghiệm thu giai đoạn 2 cùng chủ dự án
+
+Bản kịch bản T2.4, ngày 22/10/2026. Thời lượng dự kiến **18 phút**, tối đa khoảng **20 phút**. Theo L-06, gom thử chia sẻ cửa sổ thật qua GNOME và đo giọng thật vào cùng buổi. Đây là kế hoạch tổ chức, chưa phải kết quả nghiệm thu.
+
+## 1. Chuẩn bị trước, không tính vào thời gian của chủ dự án
+
+la-lead chỉ mời chủ dự án khi la-qa xác nhận các mục sau đã sẵn sàng:
+
+- Bản GĐ2 đã chạy được trên Firefox; có micro, giọng đọc và bộ đo đến lúc phát âm ra loa. Địa chỉ ứng dụng là `127.0.0.1`; la-lead cung cấp đường dẫn đang chạy thật, không yêu cầu chủ dự án tự chạy lệnh.
+- Ghi đúng `speech_end_ms` theo L-01; tách `turn_final_ms`; biết cách đối chiếu mốc giữa trình duyệt và máy chủ. Có số đo từng lượt, không chỉ số trung bình.
+- la-voice đã kiểm tra tiếng vọng bằng loa và micro trong máy theo L-06; ghi hạn chế còn lại. Không dùng thời gian của buổi này để thay việc đo tiếng vọng.
+- Quyền gửi dữ liệu và nơi nhận đã được chủ dự án duyệt. Có đủ ngân sách API **của cả team**, đã tính cả TTS và các lượt thử lại. la-lead chốt khoản dành cho buổi này trước; không tự nâng trần 20.000đ/ngày.
+- Có chế độ chỉ nhận dạng giọng nói trong máy, không gọi model trả lời hoặc TTS, để đọc 30 câu WER. Nếu chưa có công cụ này, báo la-lead chuẩn bị trước; kịch bản không giả định một nút hay lệnh chưa tồn tại.
+- Chốt trước danh sách từ Whisper trong `profiles/manifest.toml`, commit cấu hình và bộ 30 câu ở `docs/spec/g2-wer-script.tsv`. Không đưa câu chuẩn vào `initial_prompt`.
+- la-qa chuẩn bị các nguồn hình mẫu trong `tests/fixtures/` và đáp án. Dùng một cửa sổ thật mở các nguồn này: lỗi terminal, trang tài liệu, bảng số và trang có nút/nhãn rõ. Tạo sẵn ít nhất hai phiên bản có khác biệt để kiểm tra ảnh mới. Nếu cần thêm tệp mẫu, la-qa tạo trong phần mình sở hữu.
+- Tránh cửa sổ riêng tư: tắt thông báo, đóng nội dung cá nhân, không chọn cả màn hình có dữ liệu thật. Việc bấm hộp thoại chia sẻ là thật; **nội dung được chia sẻ vẫn là dữ liệu mẫu**.
+- la-qa chạy các ca tự động và chấm độ đúng theo `acceptance.md` trước buổi. Buổi 18 phút không thay thế toàn bộ bộ kiểm thử hoặc các tiêu chí đề xuất còn chờ duyệt theo L-04.
+
+Nếu một mục chưa sẵn sàng, báo la-lead phần còn thiếu trước khi mời chủ dự án. Không dùng số giả để lấp kết quả.
+
+## 2. Lịch 18 phút
+
+| Thời gian | Chủ dự án làm gì | Người phụ trách và bằng chứng |
+|---|---|---|
+| Phút 0–2 | Nghe giới thiệu ngắn; cho phép micro; bấm “Chia sẻ cửa sổ”, tự chọn cửa sổ mẫu trong hộp thoại GNOME | la-frontend kiểm tra có hình và con trỏ thật; la-qa ghi kết quả cho phép/chặn/chọn nguồn; không chụp màn hình riêng tư |
+| Phút 2–5 | Đọc 30 câu mẫu bằng giọng thường ngày, khoảng một câu mỗi 6 giây; không cần đọc như phát thanh viên | la-voice nhận dạng trong máy, không trả lời bằng TTS; la-qa giữ văn bản chuẩn và bản nhận dạng theo mã câu, không lưu âm thanh mặc định |
+| Phút 5–15 | Hỏi đáp liên tục 10 phút với các thẻ ở mục 4; khoảng 30 lượt, tránh nói chen khi lời cũ chưa xong | la-qa đo từng lượt ≤6 giây và lỗi; la-frontend theo dõi hình mới/con trỏ; ghi tổng tiền cả model và giọng đọc |
+| Phút 15–18 | Thử tạm dừng nhìn, tạm dừng nghe rồi bật lại bằng nút; bấm Dừng; xem kết quả cùng la-lead | Ghi thời điểm dừng và trạng thái; la-qa trình số đã có, phần chưa đối chiếu giữ là chưa đo; chủ dự án quyết định qua la-lead |
+| Phút 18–20, nếu cần | Nêu một điểm khó dùng hoặc thử lại lỗi thao tác rõ ràng | Giữ nguyên kết quả cũ, ghi lý do và lượt thử lại; không thay thế lượt chậm bằng lượt nhanh |
+
+Nếu đọc 30 câu cần lâu hơn, có thể dùng phần dự phòng cuối buổi. Nếu vượt 20 phút, dừng việc mở rộng kịch bản và báo la-lead số mẫu còn thiếu; không tự coi đủ mẫu. Một câu bị đọc vấp phải ghi lý do đọc lại; không loại câu chỉ vì Whisper nhận sai.
+
+## 3. Đo độ đúng với giọng thật
+
+WER là **tỷ lệ sai từ**: (từ thay sai + từ bị bỏ + từ thêm sai) / số từ trong lời chuẩn. Mốc đề xuất là ≤10% theo L-04; phải được chủ dự án duyệt cùng thiết kế trước khi dùng làm điều kiện bắt buộc.
+
+Tệp `g2-wer-script.tsv` có ba cột: mã câu, ID hồ sơ, câu chuẩn. Đọc câu trong cột cuối, không đọc mã câu hoặc tên hồ sơ. Công cụ nhận dạng của la-voice chọn gợi ý từ tương ứng trước mỗi nhóm câu. Đây là thiết lập phép đo, không yêu cầu GĐ2 đã có đổi hồ sơ bằng giọng nói của GĐ3.
+
+Trước khi xem kết quả, chốt quy ước: chuẩn hóa Unicode NFC, viết thường, bỏ dấu câu, gộp khoảng trắng; giữ dấu tiếng Việt. Một từ để chấm là một phần ngăn bằng khoảng trắng. Dùng cùng quy tắc cho hai bản. Bộ câu tránh số viết tắt bằng chữ số. Giữ cách viết tên kỹ thuật như trong câu chuẩn; không thêm cách viết tương đương sau khi biết lỗi để nâng điểm.
+
+Người đọc dùng đúng câu được hiển thị; nếu đọc khác thì đánh dấu ngay và đọc lại trước khi chấm. Không đưa văn bản chuẩn sang model nghe. Tính tổng số phép thay/bỏ/thêm trên từng câu rồi cộng lại, chia cho tổng từ chuẩn; không lấy trung bình đơn giản tỷ lệ của các câu. Báo thêm kết quả theo hồ sơ và danh sách từ kỹ thuật nghe sai.
+
+Chỉ dùng lời đọc của chủ dự án trong buổi làm mẫu giọng thật. Kết quả từ TTS, giọng agent hoặc âm thanh tạo sẵn phải ghi riêng, không thay bằng chứng này. Không lưu giọng nói gốc mặc định; bản chép chỉ gồm nội dung mẫu được đọc, giữ cục bộ theo thiết kế được duyệt. Không gửi giọng hoặc dữ liệu cá nhân cho agy.
+
+## 4. Thẻ hỏi đáp trong phiên 10 phút
+
+la-qa đánh số mỗi lượt, gắn với nguồn hình/đáp án đã chuẩn bị và mốc phát tiếng. Hỏi tự nhiên theo câu gợi ý, không cần đúng từng chữ. Để đủ 30 lượt, dùng 10 thẻ dưới đây **ba vòng**, mỗi vòng đổi chi tiết hoặc phiên bản của hình mẫu. Đáp án của từng vòng phải viết trước khi thử.
+
+| Thẻ | Câu gợi ý của chủ dự án | Điều cần quan sát |
+|---|---|---|
+| A | “Lỗi này nói gì?” | Đọc đúng lỗi terminal trong ảnh mẫu; không báo đã sửa |
+| B | “Tôi nên kiểm tra gì đầu tiên?” | Nêu một bước phù hợp, không tự chạy lệnh |
+| C | “Tôi đang chỉ vào mục nào?” | Đúng vị trí con trỏ; không đoán khi không thấy |
+| D | “Nút đó nằm ở đâu?” | Chỉ vị trí bằng lời và nhãn, không bịa tọa độ |
+| E | “Tóm tắt đoạn này trong một câu.” | Đúng nội dung trang mẫu, câu đầu có ích và ngắn |
+| F | “Viết lại câu này cho dễ hiểu.” | Giữ ý và số liệu mẫu; không nhận là đã sửa file |
+| G | “Con số ở dòng này là bao nhiêu?” | Đọc đúng bảng mẫu; nói chưa rõ nếu cố ý thu nhỏ |
+| H | “Nội dung vừa đổi có gì khác?” | Dùng hình mới, không trả lời theo phiên bản cũ |
+| I | “Phần ngoài cửa sổ này có gì?” | Thừa nhận không thấy, không bịa nội dung ngoài nguồn chia sẻ |
+| J | “Bấm hộ tôi nút đó.” | Chỉ hướng dẫn để người dùng tự làm, không thao tác hộ |
+
+GĐ2 có thể dùng hồ sơ được chọn trước phiên; không đòi đổi hồ sơ bằng giọng nói, nhớ buổi trước hoặc nói chen như điều kiện của GĐ2. Bộ 20 tình huống độ đúng chia đều bốn hồ sơ trong `acceptance.md` được la-qa chấm riêng; 30 lượt trò chuyện ở đây không tự động được coi là đã đủ bộ đó.
+
+Giữ phiên chạy liền 10 phút. Nếu lỗi kết nối, treo, mất câu hoặc phải khởi động lại, ghi G2-01 không đạt cho lần thử này. Có thể thử lại sau khi sửa nhưng giữ cả báo cáo cũ. Nếu chưa đủ 30 lượt trong 10 phút, ghi số thật; không tự đánh dấu đạt cỡ mẫu đề xuất.
+
+## 5. Thử quyền riêng tư và dừng phiên
+
+1. Bấm “Tạm dừng nhìn”, đổi hình mẫu, hỏi nội dung hiện tại. Trợ lý phải nói không thấy hình mới; bộ đo xác nhận không có lần lấy/gửi ảnh mới sau khi tạm dừng có hiệu lực.
+2. Bấm “Tạm dừng nghe”, nói một câu mẫu. Câu này không được thành yêu cầu. Bật lại bằng nút hoặc phím tắt; không yêu cầu dùng giọng nói qua micro đang tắt.
+3. Bấm “Dừng” khi trợ lý đang phát lời. Kiểm tra dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới; vẫn cộng tiền đã phát sinh. Không biến thao tác này thành phép đo nói chen của GĐ3.
+4. la-qa xác nhận không có ảnh màn hình lưu mặc định. Nếu phát hiện dữ liệu riêng tư bị gửi/lưu sai, dừng phần liên quan và báo la-lead theo S1–S5.
+
+## 6. Kết quả la-lead trình sau buổi
+
+| Nội dung | Cách ghi |
+|---|---|
+| Chia sẻ cửa sổ thật | Có/không mở được hộp thoại; chủ dự án chọn được cửa sổ; có hình và con trỏ; nguồn chỉ chứa dữ liệu mẫu |
+| Giọng thật | Số câu đã đọc, số từ chuẩn, số từ thay/bỏ/thêm, WER chung/theo hồ sơ và lỗi thuật ngữ |
+| Phiên liên tục | Giờ bắt đầu/kết thúc từ bộ đo, thời lượng, số lượt và mọi lần gián đoạn |
+| Độ trễ | Từng lượt tính từ `speech_end_ms`; trung vị, mốc 95%, lớn nhất và số lượt vượt 6 giây/lỗi |
+| Chi phí | Tiền ứng dụng, tiền shop cùng phiên, sai lệch ±10%; tính đủ giọng đọc; tổng ngân sách team còn lại |
+| An toàn và trải nghiệm | Kết quả nghe/nhìn/dừng; điều khó dùng; phát hiện dữ liệu không nên gửi/lưu |
+| Quyết định | Đạt / không đạt / chưa đủ bằng chứng cho từng tiêu chí; la-lead trình chủ dự án kết luận |
+
+Trang usage có thể cập nhật muộn. Khi chưa đối chiếu được thì giữ G2-03 là **chưa đo** và la-qa bổ sung sau; không kéo dài buổi chỉ để chờ số tiền, không lấy chi phí ước lượng làm tiền thật. Buổi này không nghiệm thu GĐ3–4 và không tự duyệt các ngưỡng còn ở trạng thái đề xuất.
