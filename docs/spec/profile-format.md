@@ -43,6 +43,8 @@ la-brain chuyển chuỗi này cho module voice theo hồ sơ đang chọn, qua 
 
 Gợi ý có thể giúp nghe đúng tên kỹ thuật nhưng cũng có thể làm nhận nhầm. Đo tỷ lệ sai từ và báo riêng lỗi kỹ thuật; không mặc định có danh sách là độ đúng đã tăng.
 
+**Điều chỉnh NestWidget, 22/10/2026:** theo chỉ đạo la-lead sau báo cáo `status/la-voice.md` lúc 19:17 ở cây chính, tạm chỉ giữ `NestWidget, Brand Context, Outfy, Shot`. la-voice báo WER trên giọng TTS coral là 18,6% với danh sách dài, 14,7% khi không có gợi ý, 37,3% khi bọc gợi ý trong câu tiếng Việt. Đây là số đo TTS do la-voice báo cáo, không phải giọng chủ dự án và chưa phải kết quả của danh sách bốn tên mới. Giữ nguyên ba hồ sơ khác và bộ lời chuẩn WER; chốt lại danh sách sau số đo giọng thật ở buổi GĐ2.
+
 ## 4. Xử lý cấu hình thiếu hoặc sai
 
 Các mục này là đề xuất xử lý lỗi để la-brain đối chiếu khi làm bộ nạp:
