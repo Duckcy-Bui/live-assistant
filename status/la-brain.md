@@ -30,3 +30,5 @@
 - 2026-10-22T21:13:53.547820+07:00 Bắt đầu T5.6: đọc observe-mode, chốt contract frontend, runtime sau observe=false; test offline, không API. T5.1 3e881f7 đã lead review đạt, chờ gộp sau lượt đo voice.
 
 - 2026-10-22T21:51:35.153346+07:00: T5.6 tiếp tục kiểm tra tích hợp sau merge main cdda7c7; 116 test brain PASS, không API thật.
+
+- 2026-10-22T21:53:45.327179+07:00: T5.6 xong source/test, chờ review ac1d133 (bao gồm WIP92eff69). 116 brain +23 integration PASS; nền main cdda7c7; observe=false, không API thật. OBS-B/D/E chưa chạy.
