@@ -1,10 +1,10 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:46:23 +0700.
+Cập nhật: 2026-10-22 22:47:02 +0700.
 
 ## Hoàn tất, chờ review
 
-- **T4.36 + cập nhật T4.32: 2e8322727e9878407b1834a12ac210bbe4083d9f**. Hai file docs/spec/t4.36-g2-04-review.md và docs/spec/g2-readiness.md. TASKS cả hai đã review; đang báo la-lead.
+- **T4.36 + cập nhật T4.32: 2e8322727e9878407b1834a12ac210bbe4083d9f**. Hai file docs/spec/t4.36-g2-04-review.md và docs/spec/g2-readiness.md. TASKS cả hai đã review; đã gửi la-lead qua Herdr và đọc lại thấy thông điệp trong hàng đợi, ô nhập trống.
 - Nguồn QA **f28a94e**, đã gộp main45257d0, kết quả t4.29-20261022-22.json SHA-256 **b414582939917cf9d9c6aa66b34e7c89cbab4f0d60fc88f000baec07deba04ee**. Đã đọc đúng blob và so với file, không sửa artifact QA.
 - Hai mươi ca thường **14/20 qua hai cột hẹp,32/40 ý**, so bộ20ca T4.24 **10/20,25/40 ý**. Hai think riêng **2/2,3/3 ý**; tổng22 là16/22,35/43, không thay mẫu20. Hai prelude không chấm. Không kết luận tăng do prompt vì âm/history/setup cùng đổi.
 - N01 STT đã đúng Import nhưng trả lời chưa nói rõ chưa chạy thử: giữ0/1, nêu thận trọng/tiêu chí để review. Nếu QA chấp nhận ý này như tương đương thì15/20 vẫn chưa đạt18/20. N02 đủ ý nhưng critical suy0; D02 chữ số giữ/đổi cả đơn vị30-2 nên0/2, nhãn critical cầnQA review như lần trước. G01 câu chính20k dù câu sau nhắc120k vẫn0/1 vì tự mâu thuẫn. R05/R09/R14/R16 đạt hẹp nhưng có ý thêm sai, không nhận là toàn bộ hướng dẫn đúng.

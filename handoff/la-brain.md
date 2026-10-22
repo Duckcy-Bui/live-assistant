@@ -50,3 +50,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-22 22:35:36 +0700 — ưu tiên T4.33
 - T5.15 WIP `fa7eb0f` nhánh `la-brain-wip-t5.15`: tracker/ledger mới, chưa tích hợp hay test. Không stash.
 - T4.33: tạm heavy=Haiku, không huỷ HTTP LLM đã gửi; detach/drain rồi settle usage cuối, vẫn tối đa2 HTTP/session. Không header có deadline và unknown trần; input+cache0 fallback request_bound. Test offline bằng SSE giả.
+
+### 2026-10-22 22:48:12 +0700 — T4.33 đang kiểm cuối
+- Engine pump độc lập/drain, heavy=Haiku, header8s/idlebyte30s/drain90s/max4 cấu hình được. Caller cancel không đóng HTTP; provider đóng sau drain; usage0 fallback có basis. WARNING + notice không nội dung.
+- 127 brain +98 subtest đã PASS trước bổ sungschema/cap6/heartbeat. Broadcheck phát hiện5 integration QA cũ assert close ngay; đã báo la-qa. Đang chạy lại toànbrain+app fake sau sửa tương thích port và race fixture TTS. Không API/không sửa ledger thật.
+- T5.11 WIP4b550f6 ở la-brain-wip-t5.11; T5.15 WIPfa7eb0f ở la-brain-wip-t5.15, không stash. Tiếp theo commit T4.33 gửilead/QA, rồi T5.15.
