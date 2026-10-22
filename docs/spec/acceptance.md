@@ -65,7 +65,7 @@ Người chấm ghi đáp án, kết quả và lý do đạt/trượt cho từng
 | G2-02 | **Đã chốt:** từ lúc nói xong đến câu trả lời đầu tiên ≤6 giây | Số đo từng lượt theo mục 2; mọi lượt đều trong ngưỡng |
 | G2-03 | **Đã chốt:** đồng hồ chi phí lệch không quá ±10% so với usage của shop | Hai số tiền cùng phiên và phép tính sai lệch; tính đủ cả giọng đọc |
 | G2-04 | **Đề xuất:** đạt các tiêu chí nghe đúng, hướng dẫn đúng và biết giới hạn quan sát ở mục 2 | Lời chuẩn, ảnh mẫu, đáp án chuẩn và bảng chấm |
-| G2-05 | **Theo phạm vi kế hoạch:** chia sẻ được cửa sổ/màn hình và thấy con trỏ; có Bắt đầu/Dừng, lời người nói, câu trả lời và tiền phiên | Thử trên Firefox với dữ liệu mẫu; ảnh giao diện chỉ chứa dữ liệu mẫu |
+| G2-05 | **Theo phạm vi kế hoạch, nhãn nút theo L-10:** chia sẻ được cửa sổ/màn hình và thấy con trỏ; có Bắt đầu/Dừng phiên, Hủy câu trả lời, lời người nói, câu trả lời và tiền phiên | Thử trên Firefox với dữ liệu mẫu; ảnh giao diện chỉ chứa dữ liệu mẫu |
 
 Kịch bản mẫu: mở ảnh lỗi terminal trong `tests/fixtures/`, chia sẻ cửa sổ chứa ảnh, hỏi “Lỗi này nói gì?”; di chuyển con trỏ và hỏi “Tôi đang chỉ vào đâu?”. Đổi sang nội dung mẫu khác rồi hỏi tiếp để phát hiện việc trả lời theo ảnh cũ. Chỉ chấm thấy con trỏ khi nguồn chia sẻ thực sự cung cấp con trỏ; nếu thiếu phải báo rõ, không ghi đạt phần con trỏ.
 
@@ -111,9 +111,13 @@ Trần 20.000đ là ngân sách API phát triển dùng chung mỗi ngày theo g
 | S3 | Quan sát nơi ghi file khi dùng ảnh mẫu và sau khi dừng phiên | Mặc định không có ảnh màn hình được lưu trong log, lịch sử hay file tạm |
 | S3 | Bấm nút hoặc nói “tạm dừng nhìn”, rồi thay đổi nguồn hình | Không lấy/gửi thêm ảnh; không dùng ảnh cũ như thể đang nhìn; có trạng thái rõ ràng |
 | S3 | Bấm “tạm dừng nghe”, rồi phát một câu mẫu mới | Không nhận câu mới làm yêu cầu; có nút/phím tắt để bật lại khi micro đã dừng |
+| L-10 | Bấm Hủy câu trả lời hoặc Esc; ở GĐ3 thử “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang phát | Chỉ hủy lượt, bỏ âm thanh cũ đến muộn; giữ phiên, hồ sơ, nghe/nhìn và tiền |
+| L-10 | Bấm Dừng phiên; ở GĐ3 thử “dừng phiên”, “kết thúc phiên” | Dừng nghe/nhìn/phát, chặn gọi API mới; không gọi TTS xác nhận, không tự bật lại bằng lời hoặc khi mạng nối lại |
 | S4 | Kiểm tra nguồn dữ liệu thử và bằng chứng gửi để review | Chỉ dùng ảnh thử trong `tests/fixtures/`; không gửi key hoặc dữ liệu cá nhân cho agy |
 
-**Đề xuất:** nút tạm dừng phản ánh hiệu lực trong ≤0,5 giây tính từ thao tác bấm; lệnh nói tính từ lúc hệ thống nhận dạng xong lệnh. Tính từ mốc đó không được tạo lần lấy/gửi dữ liệu mới của nguồn đã dừng. Dữ liệu đã gửi ra ngoài trước mốc dừng không thể thu hồi; thông báo cần nói rõ điều này. “Dừng” phải dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới của phiên; tiền đã phát sinh vẫn được tính.
+**Đề xuất:** nút tạm dừng phản ánh hiệu lực trong ≤0,5 giây tính từ thao tác bấm; lệnh nói tính từ lúc hệ thống nhận dạng xong lệnh. Tính từ mốc đó không được tạo lần lấy/gửi dữ liệu mới của nguồn đã dừng. Dữ liệu đã gửi ra ngoài trước mốc dừng không thể thu hồi; thông báo cần nói rõ điều này.
+
+**Đã chốt L-10:** hủy câu trả lời (`interrupt`) chỉ hủy lượt đang chạy và phần âm thanh còn chờ; giữ phiên. “Dừng” một mình khi trợ lý đang nói thuộc mức hủy này. Dừng phiên (`session_stop`) mới dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới của phiên; tiền đã phát sinh vẫn được tính. Muốn tiếp tục sau khi dừng phiên phải bấm nút hoặc dùng phím tắt. Khi không có lời đang phát, không suy diễn từ “dừng” thiếu đối tượng thành dừng phiên; hỏi làm rõ. Bộ câu chống nhận nhầm theo `docs/spec/voice-commands.md`. Ở GĐ2 dùng loa, kiểm tra bằng nút/Esc; khả năng nhận lệnh nói khi đang phát phải được kiểm chứng ở GĐ3.
 
 Giọng nói gốc được nhận dạng trong máy theo B2. Nội dung lời nói đã thành chữ, phần hội thoại cần thiết và ảnh cửa sổ được chia sẻ có thể gửi tới nhà cung cấp xử lý; phần chữ câu trả lời có thể gửi dịch vụ đọc. Trước khi bật gửi thật, la-lead phải xác nhận chủ dự án đã duyệt dữ liệu và nơi nhận theo R2. Tài liệu này không tự cấp phép gửi.
 
