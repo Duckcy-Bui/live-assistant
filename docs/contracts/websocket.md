@@ -445,12 +445,34 @@ Căn cứ `docs/spec/observe-mode.md`. **Không đổi frame binary.** Mọi s�
 - `revision` về 0 khi lập mốc mới, và tăng mỗi lần trang gửi `observe_invalidate`.
 - Brain chỉ giữ việc của **đúng** bộ ba hiện tại; bộ ba khác là cũ.
 
-**Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]`; không có thì coi như tắt. Khi đổi, brain gọi `await ctx.set_observe(enabled, thresholds)`, tầng /ws gửi:
+**Bật/tắt (hai tầng).**
+- `available` là cổng chính: `[brain.policy].observe`, mặc định `false`.
+- `enabled` là lựa chọn của người dùng trong phiên. Mỗi phiên mới và mỗi lần kết nối lại đều bắt đầu với `enabled = false`.
+- Đổi hồ sơ thì brain tắt `enabled`.
+- Tạm dừng nhìn hoặc tạm dừng nghe thì **giữ** `enabled`, nhưng trang lập mốc mới và không tính hay gửi gì cho tới khi đủ điều kiện lại: phiên chạy, đang nghe, đang nhìn, có nguồn hợp lệ, trang đang hiện.
+
+**`observe_set`** (trang → máy chủ), từ nút riêng "Tự quan sát: Tắt/Bật" (chỉ hiện khi `available`):
 ```json
-{"type": "observe_config", "enabled": false, "change_bp_min": 800, "small_total_bp_min": 100,
- "tile_bp_min": 2500, "grid": 4, "stable_ms_min": 2000, "candidate_min_gap_ms": 2000}
+{"type": "observe_set", "enabled": true, "by": "page"}
 ```
-`enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
+Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`available = false` thì giữ tắt) rồi luôn trả `observe_config`. Trang **không** tự bật khi chưa nhận `observe_config` có `enabled: true`.
+
+**Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(enabled, thresholds)` (thresholds gồm cả `available`, `paused_reason`), tầng /ws gửi:
+```json
+{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
+ "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
+ "stable_ms_min": 2000, "candidate_min_gap_ms": 2000}
+```
+- `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
+- `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
+
+**Chữ trạng thái** (observe-mode.md mục 6; chỉ hiện chữ, không đọc thành tiếng, không thay đèn nhìn/nghe):
+| Điều kiện ở trang | Chữ |
+|---|---|
+| `enabled = false` | "Tự quan sát đang tắt." |
+| `enabled` và đủ điều kiện | "Đã bật tự quan sát cho cửa sổ đang chia sẻ." |
+| `enabled` mà đang tạm dừng nghe | "Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe." |
+| `paused_reason = "budget"` | "Đã hết ngân sách tự quan sát trong giờ này." |
 
 **Mốc chuẩn (baseline) do trang giữ.** Mốc là ảnh xám thu nhỏ (80 px, như mục 3.3) ở trạng thái **ổn định**, không phải khung gửi gần nhất của hội thoại. Lập mốc mới **không** gửi gì và **không** gọi model.
 
@@ -502,10 +524,10 @@ Không khớp thì `Frame.observe = None`. `frame_unchanged` không mang metadat
 Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi cả ba** khớp bộ ba hiện tại. Lệch thì bỏ qua, để không xoá ca mới hơn.
 
 **`ctx`** cho brain:
-- `await ctx.set_observe(enabled: bool, thresholds: dict)` → gửi `observe_config`.
+- `await ctx.set_observe(enabled: bool, thresholds: dict)` → gửi `observe_config` (gọi sau mỗi `observe_set`, khi đổi hồ sơ, khi hết hoặc có lại quỹ).
 - `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)` → `Frame` có `.observe`, hoặc `None`.
 - `await ctx.observe_reset(source_epoch, baseline_id, revision, reason)`.
-- Brain nhận `observe_candidate` và `observe_invalidate` qua `on_client`.
+- Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
 
 ## 5. Kết nối lại
 **Trang:**
