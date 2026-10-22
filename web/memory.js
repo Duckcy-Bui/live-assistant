@@ -1,4 +1,4 @@
-// Giao diện ghi nhớ qua các buổi (T5.12; websocket.md 4.15 v2, brain.md mục 9). Kho do brain giữ.
+// Giao diện ghi nhớ qua các buổi (T5.12; websocket.md 4.15 v2, brain.md mục 10). Kho do brain giữ.
 // Một cổng: memory_request {request_id, op, profile_id, ...} → memory_result {request_id, op, ok, ...}; memory_state đẩy xuống.
 // Nội dung ghi chú là dữ liệu không đáng tin: chỉ hiển thị bằng textContent, không bao giờ dùng HTML.
 const NGUON = { user_reported: 'Bạn cho biết', assistant_said: 'Trợ lý đã nói', user_confirmed: 'Bạn đã xác nhận' };
@@ -76,7 +76,7 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
     $('gn-bat').classList.toggle('dang-bat', p.enabled);
     $('gn-trang-thai').textContent = p.enabled ? `Đang lưu được ghi chú cho hồ sơ ${tenHoSo(pid)}.` : 'Ghi nhớ đang tắt cho hồ sơ này.';
     $('gn-xoa-het').disabled = !p.count;
-    // Tóm tắt chỉ cho hồ sơ đang trò chuyện (brain.md mục 9).
+    // Tóm tắt chỉ cho hồ sơ đang trò chuyện (brain.md mục 10).
     $('gn-tom-tat').disabled = pid !== hoSoHienTai();
   }
 

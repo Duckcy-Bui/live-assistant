@@ -1,0 +1,150 @@
+"""T5.24: cài đặt chạy qua /ws (websocket.md 4.17), lưu data/settings.json 0600. Offline, thư mục tạm, lệnh chặn giả."""
+import asyncio
+import json
+import os
+import stat
+import sys
+
+from server.app.fakes import fake_factories
+from server.app.settings import SettingsStore
+
+from .conftest import page, run_server
+from .test_ws import run
+
+GIA = [sys.executable, "-c", "import time; time.sleep(600)"]
+CMD = {"inhibit_cmd": GIA, "inhibit_mode": "suspend", "inhibit_cmd_for": lambda _m: list(GIA)}
+
+
+def ka_cuoi(p):
+    return [m for m in p.got if isinstance(m, dict) and m.get("type") == "keep_awake"][-1]
+
+
+def kq(p, rid):
+    return p.until(lambda m: isinstance(m, dict) and m.get("type") == "settings_result" and m.get("request_id") == rid)
+
+
+async def dat(p, rid, rev, **changes):
+    await p.send({"type": "settings_set", "request_id": rid, "expected_revision": rev, "changes": changes})
+    return await kq(p, rid)
+
+
+def test_welcome_luu_va_ap_dung_luc_chay(tmp_path):
+    f = tmp_path / "data" / "settings.json"
+
+    async def t(port, app):
+        hub = app.state.hub
+        async with page(port) as p:
+            w = (await p.hello())["settings"]
+            assert w["revision"] == 0 and w["overridden"] == [] and w["load_error"] is None
+            assert w["values"] == {"tts_voice": None, "voice_commands": False, "inhibit": "suspend"}
+            assert [g["id"] for g in w["voices"]] == ["ngoc_huyen", "giong_nam_gia"] and w["inhibit_supported"] is True
+            r = await dat(p, "a1", 0, tts_voice="giong_nam_gia", voice_commands=True)
+            assert r["ok"] is True and r["settings"]["revision"] == 1
+            assert r["settings"]["applied"] == {"tts_voice": "now", "voice_commands": "now"}
+            s = next(iter(hub.sessions.values()))
+            assert s.voice.tts_voice == "giong_nam_gia" and s.brain.voice_commands is True
+            # file 0600, chỉ các khoá đã ghi đè, không có key/đường dẫn key
+            assert stat.S_IMODE(os.stat(f).st_mode) == 0o600
+            assert json.loads(f.read_text()) == {"version": 1, "values": {"tts_voice": "giong_nam_gia", "voice_commands": True}}
+            # đổi chế độ chặn ngủ lúc chạy → keep_awake theo chế độ mới; false → không chặn
+            r = await dat(p, "a2", 1, inhibit="idle+suspend")
+            # keep_awake gửi trước settings_result (đổi chặn xong mới trả kết quả)
+            assert r["ok"] and ka_cuoi(p) == {"type": "keep_awake", "active": True, "mode": "idle+suspend", "supported": True}
+            r = await dat(p, "a3", 2, inhibit=False)
+            assert r["ok"] and ka_cuoi(p) == {"type": "keep_awake", "active": False, "mode": None, "supported": False}
+            assert not hub.inhibitor.active
+            # về mặc định của config: xoá khoá khỏi file
+            r = await dat(p, "a4", 3, voice_commands=None, tts_voice=None)
+            assert r["settings"]["overridden"] == ["inhibit"] and r["settings"]["values"]["voice_commands"] is False
+            assert s.voice.tts_voice is None
+            # giá trị bằng mặc định cũng không ghi đè
+            r = await dat(p, "a5", 4, inhibit="suspend")
+            assert r["settings"]["overridden"] == [] and json.loads(f.read_text())["values"] == {}
+    with run_server(settings_path=f, **CMD) as (port, app):
+        run(t(port, app))
+
+    # khởi động lại: chế độ đã lưu được áp ngay
+    f.write_text(json.dumps({"version": 1, "values": {"inhibit": False, "tts_voice": "ngoc_huyen"}}))
+    os.chmod(f, 0o600)
+
+    async def t2(port, app):
+        async with page(port) as p:
+            w = await p.hello()
+            assert w["keep_awake"]["supported"] is False and w["settings"]["values"]["inhibit"] is False
+            assert w["settings"]["applied"] == {"tts_voice": "now"}
+            assert next(iter(app.state.hub.sessions.values())).voice.tts_voice == "ngoc_huyen"
+    with run_server(settings_path=f, **CMD) as (port, app):
+        run(t2(port, app))
+
+
+def test_tu_choi_sai_va_xung_dot(tmp_path):
+    f = tmp_path / "settings.json"
+
+    async def t(port):
+        async with page(port) as p:
+            await p.hello()
+            for rid, ch, code in [("b1", {"api_key": "x"}, "invalid"), ("b2", {"tts_voice": "khong_co"}, "invalid"),
+                                  ("b3", {"inhibit": "idle"}, "invalid"), ("b4", {"voice_commands": "true"}, "invalid"),
+                                  ("b5", {}, "invalid")]:
+                await p.send({"type": "settings_set", "request_id": rid, "expected_revision": 0, "changes": ch})
+                r = await kq(p, rid)
+                assert r["ok"] is False and r["code"] == code, (rid, r)
+            r = await dat(p, "b6", 7, voice_commands=True)
+            assert r["code"] == "conflict" and r["settings"]["revision"] == 0
+            await p.send({"type": "settings_set", "request_id": "x" * 65, "expected_revision": 0, "changes": {}})
+            assert (await p.until_type("notice"))["code"] == "bad_packet"
+            assert not f.exists()                       # không lưu gì khi sai
+    with run_server(settings_path=f, **CMD) as (port, _):
+        run(t(port))
+
+
+def test_hook_chua_co_thi_pending(tmp_path):
+    """Brain/voice thật chưa có apply_settings: đã lưu nhưng báo pending, không giả là đã áp; không có danh sách giọng."""
+    vf, bf = fake_factories(speed=20.0)
+
+    def vf2(hooks):
+        v = vf(hooks)
+        v.voice_catalog = None
+        v.apply_settings = None
+        return v
+
+    def bf2(ctx, voice):
+        b = bf(ctx, voice)
+        b.apply_settings = None
+        return b
+
+    async def t(port):
+        async with page(port) as p:
+            w = (await p.hello())["settings"]
+            assert w["voices"] is None
+            r = await dat(p, "c1", 0, voice_commands=True)
+            assert r["ok"] is True and r["settings"]["applied"] == {"voice_commands": "pending"}
+            r = await dat(p, "c2", 1, tts_voice="ngoc_huyen")
+            assert r["code"] == "unsupported"
+    with run_server(voice_factory=vf2, brain_factory=bf2, settings_path=tmp_path / "s.json") as (port, _):
+        run(t(port))
+
+
+def test_file_khong_an_toan_hoac_sai_thi_bo_qua(tmp_path):
+    f = tmp_path / "settings.json"
+    f.write_text(json.dumps({"version": 1, "values": {"voice_commands": True}}))
+    os.chmod(f, 0o644)
+    s = SettingsStore(f)
+    s.load()
+    assert s.values == {} and s.load_error == "unsafe"
+    os.chmod(f, 0o600)
+    f.write_text('{"version": 1, "values": {"api_key": "sk-x"}}')
+    s.load()
+    assert s.values == {} and s.load_error == "invalid"
+    that = tmp_path / "that.json"
+    that.write_text(json.dumps({"version": 1, "values": {"voice_commands": True}}))
+    os.chmod(that, 0o600)
+    link = tmp_path / "link.json"
+    link.symlink_to(that)
+    s = SettingsStore(link)
+    s.load()
+    assert s.values == {} and s.load_error == "unreadable"
+    s = SettingsStore(that)
+    s.load()
+    assert s.values == {"voice_commands": True} and s.load_error is None
+    asyncio.run(asyncio.sleep(0))

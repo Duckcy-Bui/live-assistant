@@ -22,7 +22,14 @@ export function nhanTrangThai(last) {
   return 'Đã có usage — chưa đối soát shop';
 }
 
+// Lượt đã mở request TTS shop: chữ câu trả lời đã gửi ra ngoài (ui-copy 13), kể cả khi VieNeu thắng.
+const GUI_SHOP = ' · Đã gửi chữ sang dịch vụ đọc của shop';
+
 export function chuTts(last) {
+  return chuTtsGoc(last) + (last?.tts_text_sent ? GUI_SHOP : '');
+}
+
+function chuTtsGoc(last) {
   const e = last?.tts_by_engine;
   if (!e || !Object.keys(e).length) return so(last?.tts_vnd) ? dong(last.tts_vnd) : '–';
   return Object.entries(e).map(([k, v]) => `${TEN_ENGINE[k] ?? k}: ${dong(v?.vnd)}${v?.unknown || k === 'unknown' ? ' (chưa xác định)' : ''}`).join(' · ');
@@ -40,7 +47,7 @@ export function chuToken(last) {
 
 // CSV: cùng nhãn, số gốc, hệ số quy đổi và trạng thái; không có câu hỏi/trả lời/ảnh/token xác thực.
 const COT = ['luot', 'model_thuc_te', 'token_vao', 'token_ra', 'llm_vnd', 'tts_vnd', 'tts_theo_giong', 'trong_do_da_huy_vnd',
-  'tong_vnd', 'tong_credit', 'credit_to_vnd', 'uoc_tinh', 'con_khoan_chua_xac_dinh', 'xong', 'trang_thai'];
+  'tong_vnd', 'tong_credit', 'credit_to_vnd', 'uoc_tinh', 'con_khoan_chua_xac_dinh', 'xong', 'trang_thai', 'da_gui_chu_giong_shop'];
 const oCsv = (v) => {
   const x = v === null || v === undefined ? '' : String(v);
   return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
@@ -50,11 +57,11 @@ export function taoCsv(dongs, heSo) {
     last?.llm_vnd ?? '', last?.tts_vnd ?? '',
     Object.entries(last?.tts_by_engine ?? {}).map(([k, v]) => `${k}:${v?.vnd ?? ''}`).join(';'),
     last?.discarded_vnd ?? '', last?.total_vnd ?? '', creditCuaDong(last, heSo) ?? '', heSo ?? '',
-    last?.estimated ?? '', last?.unknown ?? '', last?.completed ?? '', nhanTrangThai(last)]);
+    last?.estimated ?? '', last?.unknown ?? '', last?.completed ?? '', nhanTrangThai(last), last?.tts_text_sent ?? '']);
   return [COT, ...hang].map((r) => r.map(oCsv).join(',')).join('\n') + '\n';
 }
 
-export function taoBangTien({ $ }) {
+export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
   const dongs = [];            // [{turn, last|null, phien, session}] mới nhất ở đầu
   let heSo = null;
   let phien = 0;
@@ -85,6 +92,7 @@ export function taoBangTien({ $ }) {
       tr.dataset.turn = d.turn;
       tr.dataset.phien = d.phien;
       if (d.session) tr.dataset.session = d.session;
+      if (l?.tts_text_sent) tr.dataset.ttsTextSent = '1';
       tr.dataset.trangThai = l ? (l.completed === false ? 'dang_cap_nhat' : l.unknown ? 'chua_xac_dinh' : l.estimated ? 'uoc_tinh' : 'co_usage') : 'cho_tien';
       const cr = creditCuaDong(l, heSo);
       [String(d.turn), chuModel(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
@@ -105,9 +113,10 @@ export function taoBangTien({ $ }) {
       : 'Mức dùng mỗi giờ: chưa đủ số liệu';
   }
 
-  function upsert(last) {
+  function upsert(last, baoMoi = true) {
     if (!last || typeof last.turn !== 'number') return;
     const d = tim(last.turn);
+    if (baoMoi && last.tts_text_sent && !d?.last?.tts_text_sent) khiGuiChuShop(last.turn);   // rows khi nối lại: không báo lại
     if (d) d.last = last;
     else dongs.unshift({ turn: last.turn, last, phien, session: sessionId });
     dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
@@ -118,7 +127,7 @@ export function taoBangTien({ $ }) {
     // Mỗi tin cost: hệ số, tổng, dòng của lượt (upsert), toàn bộ dòng khi nối lại (rows).
     nhanCost(c) {
       if (so(c.credit_to_vnd)) heSo = c.credit_to_vnd;
-      if (Array.isArray(c.rows)) for (const r of c.rows) upsert(r);
+      if (Array.isArray(c.rows)) for (const r of c.rows) upsert(r, false);
       if (c.last) upsert(c.last);
       tongCuoi = { session: c.session ?? null, today: c.today ?? null, day_cap: c.day_cap ?? null,
         hour_rate: c.hour_rate ?? null, credit_to_vnd: heSo };

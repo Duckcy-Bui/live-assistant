@@ -5,7 +5,7 @@
 //
 // Micro giả im lặng (mic_chu_ky=0); test tự "nói" bằng window.__laDieuKhien.noiGia(ms).
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ const thuMucCfg = mkdtempSync(join(tmpdir(), 'la-cfg-'));
 const cauHinh = join(thuMucCfg, 'config.toml');
 const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, không đụng ~/.config
 // half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\ninhibit = false\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\ninhibit = false\nsettings_path = "${join(thuMucCfg, 'settings.json')}"\ninhibit_test_cmd = ["sleep", "600"]\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
 // cảnh giả đổi ~5,9% (dưới ngưỡng spec 8%), nên hạ change_bp_min cho test; cũng kiểm ngưỡng đi từ config tới trang
 const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
   { encoding: 'utf8' }).trim();
@@ -87,6 +87,12 @@ try {
   const csvTien = await chay('window.__laCsvTien()');
   ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
     csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+  // ui-copy 13: lượt có request TTS shop → báo đã gửi chữ, đánh dấu dòng tiền (FakeBrain: câu có "giọng shop")
+  const xongShop = (await soDo()).dem.xong;
+  await chay("document.getElementById('o-chu').value='thử đọc bằng giọng shop'; document.getElementById('form-chu').requestSubmit(); true");
+  await choDen(`window.__laSoDo().dem.xong > ${xongShop}`, 10);
+  ghi('ui-copy 13: "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." + dòng tiền có data-tts-text-sent',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.' && document.querySelectorAll('#bt-bang tr[data-tts-text-sent]').length === 1 && document.querySelector('#bt-bang tr[data-tts-text-sent] td[data-cot=tts]').textContent.endsWith('Đã gửi chữ sang dịch vụ đọc của shop')", 5));
   // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
   const anh = await chay('JSON.stringify(window.__laTien())');
   const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");
@@ -95,15 +101,26 @@ try {
   // T5.21: "Kiểm con trỏ" với nguồn giả có con trỏ chạy vòng → thấy; không gửi khung nào thêm
   const khungTruocCT = (await soDo()).dem.khungGui;
   await chay("document.getElementById('btn-kiem-con-tro').click(); true");
-  ghi(`T5.21: kiểm con trỏ "${await chu('con-tro-chu')}"`, (await chu('con-tro-chu')) === 'Di chuột qua lại trong cửa sổ đang chia sẻ, trong 5 giây…');
-  ghi('T5.21: nguồn giả có con trỏ → "Đã thấy con trỏ…"',
-    await choDen("document.getElementById('con-tro-chu').textContent.startsWith('Đã thấy con trỏ chuột')", 8));
+  ghi(`T5.21: kiểm con trỏ "${await chu('con-tro-chu')}"`, (await chu('con-tro-chu')) === 'Di chuột qua lại trong cửa sổ đang chia sẻ trong 5 giây…');
+  ghi('T5.21: nguồn giả có con trỏ → "Phát hiện chuyển động giống con trỏ…"',
+    await choDen("document.getElementById('con-tro-chu').textContent.startsWith('Phát hiện chuyển động giống con trỏ.')", 8));
   const ct = (await soDo()).conTro;
   ghi(`T5.21: ${JSON.stringify(ct)}; khung gửi không tăng vì kiểm`, ct?.ketQua === 'thay' && (await soDo()).dem.khungGui - khungTruocCT <= 1);
   // ui-copy mục 11: dòng phiên; smoke tắt inhibit nên phải báo chưa giữ được máy thức (không báo thành công)
   ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
     (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
     && (await chu('giu-thuc')) === 'Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.');
+  // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
+  ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
+    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đang bật trong cấu hình.'"));
+  await chay(`(() => { document.getElementById('cd-giong').value = 'giong_nam_gia'; document.getElementById('cd-lenh-noi').checked = true;
+    document.querySelector('input[name=cd-giu-thuc][value="idle+suspend"]').checked = true; document.getElementById('cd-luu').click(); return true; })()`);
+  ghi(`T5.24: lưu "${await chu('cd-thong-bao')}"`, await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.'", 5));
+  ghi(`T5.24: đổi chế độ lúc chạy → "${await chu('giu-thuc')}"`,
+    await choDen("document.getElementById('giu-thuc').textContent.startsWith('Đang giữ máy thức trong lúc phiên bật. Ngăn máy tự ngủ hoặc tự khóa')", 5));
+  const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
+  ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
+    (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'giong_nam_gia' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true);
 
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
@@ -271,6 +288,14 @@ try {
   await chay("document.getElementById('o-chu').value='sau khi khởi động lại'; document.getElementById('form-chu').requestSubmit(); true");
   ghi('L-34: hỏi đáp tiếp được sau khi nối lại', await choDen(`window.__laSoDo().dem.xong > ${xongTruoc2}`, 15));
   ghi(`L-34: micro vẫn gửi sau nối lại (${truocRestart.dem.audioGui} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > truocRestart.dem.audioGui + 50);
+
+  // T5.24: cài đặt còn sau khi máy chủ khởi động lại; "Về mặc định" bỏ hết ghi đè
+  const cdSau = (await soDo()).caiDat;
+  ghi(`T5.24: sau khởi động lại vẫn dùng cài đặt đã lưu ${JSON.stringify(cdSau?.values)}`,
+    cdSau?.values.tts_voice === 'giong_nam_gia' && cdSau?.values.inhibit === 'idle+suspend' && cdSau?.applied?.tts_voice === 'now');
+  await chay("document.getElementById('cd-mac-dinh').click(); true");
+  ghi('T5.24: về mặc định → không giữ máy thức (cấu hình smoke inhibit=false)',
+    await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('giu-thuc').textContent.startsWith('Chưa giữ được máy thức') && window.__laSoDo().caiDat.overridden.length === 0", 5));
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");

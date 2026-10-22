@@ -155,6 +155,8 @@ Mở `http://127.0.0.1:8770/` trong Firefox.
   - `"idle+suspend"` (phương án a): chặn cả tự khoá màn hình do không dùng. Chủ dự án chưa chọn phương án này.
   - `false`: tắt.
   - Dùng `gnome-session-inhibit`, không có thì `systemd-inhibit`. Màn hình khoá mà GNOME ngắt chia sẻ cửa sổ thì trang nhắc bấm "Chọn lại cửa sổ"; phiên (nghe) vẫn chạy.
+- `[app].settings_path` (T5.24): file cài đặt chạy, mặc định `data/settings.json` (quyền 0600). Trang đổi giọng đọc, chế độ giữ máy thức và lệnh nói ở mục "Cài đặt"; config.toml vẫn là mặc định, "Về mặc định" xoá phần ghi đè. Hợp đồng: websocket.md mục 4.17.
+- `[app].inhibit_test_cmd` (chỉ để test): danh sách lệnh giả thay `gnome-session-inhibit`/`systemd-inhibit`, để smoke đổi chế độ giữ máy thức mà không chặn ngủ máy thật.
 - `[voice]` và `[tts]`: đọc bằng `VoiceConfig.from_toml`, gồm cả `end_of_turn_silence_ms` (L-17) và `half_duplex` (nếu `true` thì trang không hứa "bạn có thể nói chen").
 - `[app].privacy_llm`, `[app].privacy_tts`: tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1). Không ghi thì máy chủ tự suy ra từ cấu hình.
 - Voice thật cần venv có `faster-whisper` cùng thư viện CUDA (`nvidia-cublas-cu12`, `nvidia-cudnn-cu12`). Thiếu thì máy chủ báo lỗi rõ ràng và gợi ý dùng `--voice fake`.
