@@ -66,6 +66,8 @@ class VoiceSession:
         self.vad_stale = False  # đã bỏ qua VAD (half_duplex) -> phải reset trước khi dùng lại
         self.stream: SpeechStream | None = None
         self.streams: dict[int, SpeechStream] = {}
+        self.half_duplex = cfg.half_duplex
+        self.echo_until = 0.0   # time.monotonic(): tới lúc này vẫn có thể còn tiếng của trợ lý lọt vào micro
         self.turn: int | None = None
         self.utt_start_ms: float | None = None
         self._tasks: set[asyncio.Task] = set()
@@ -78,11 +80,14 @@ class VoiceSession:
         start = self.mic
         self.packets.append((start, t_ms if t_ms is not None else _now_ms()))
         self.mic += len(pcm16) // 2
-        if self.cfg.half_duplex and self.state == 'speaking':
+        echo = self.state == 'speaking' or time.monotonic() < self.echo_until
+        if self.half_duplex and echo:
             self.vad_stale = True
             return   # đang nói qua loa: không nghe để khỏi tự ngắt lời mình (spike mục 4)
         if self.vad_stale:
             self._reset_vad(start)
+        # full-duplex: khi loa có thể còn kêu thì dùng ngưỡng *_while_speaking (full-duplex-plan.md)
+        self.vad.set_speaking(echo or self.state == 'thinking')
         for ev in self.vad.push(pcm16):
             await self._on_vad(ev)
 
@@ -100,6 +105,11 @@ class VoiceSession:
             self.packets.clear()
             if self.state == 'user_speaking':
                 self._set_state('idle')
+
+    def set_half_duplex(self, on: bool) -> None:
+        """Đổi chế độ khi đang chạy, vd trang báo đã chuyển sang tai nghe (full-duplex) hoặc loa (half-duplex)."""
+        self.half_duplex = on
+        self._trace_mark('half_duplex', on=on)
 
     def set_stt_prompt(self, prompt: str | None) -> int:
         """Có hiệu lực từ speech_start kế tiếp; đoạn đang nói dở vẫn dùng prompt cũ. Trả profile_epoch mới."""
@@ -337,5 +347,7 @@ class VoiceSession:
 
     async def _after_speech(self, st: SpeechStream) -> None:
         await st.done()
+        if st.any_audio:
+            self.echo_until = time.monotonic() + self.cfg.echo_tail_ms / 1000
         if self.stream is st and self.state in ('thinking', 'speaking'):
             self._set_state('idle')

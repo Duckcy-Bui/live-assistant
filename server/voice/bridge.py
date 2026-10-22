@@ -66,6 +66,9 @@ class VoiceBridge:
 
     # ---------- thêm cho brain ----------
 
+    def set_half_duplex(self, on: bool) -> None:
+        self.session.set_half_duplex(on)
+
     def set_budget(self, budget: BudgetGate | None) -> None:
         """Brain gọi sau khi tạo: mọi request TTS từ lượt sau sẽ xin ngân sách qua sổ này."""
         self.session.budget = budget

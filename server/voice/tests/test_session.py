@@ -190,7 +190,7 @@ def test_half_duplex_ignores_speech_while_speaking():
         await asyncio.sleep(0.05)
         events_while = list(r.events)
         await st.cancel('user_stop')
-        await asyncio.sleep(0.05)
+        await asyncio.sleep(0.35)       # hết echo_tail_ms (300 ms, tính theo đồng hồ thật)
         await r.silence(0.3)
         await r.feed(load16k(SENT))   # nói sau khi trợ lý im: nghe bình thường
         await r.silence(1.2)

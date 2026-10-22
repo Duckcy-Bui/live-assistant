@@ -72,6 +72,7 @@ class VoiceConfig:
     # GĐ3 (docs/spike/full-duplex-plan.md): full-duplex = half_duplex False. Cờ đo: ghi xác suất VAD từng khối
     # (chỉ số, không audio, không chữ) ra JSONL cục bộ để quét ngưỡng offline. Mặc định tắt.
     vad_trace_path: str | None = None
+    echo_tail_ms: int = 300    # sau khi trang báo phát xong: còn tiếng vọng/âm dư; vẫn coi như "đang nói" chừng này
     log_text: bool = False
     speculative_stt: bool = True   # L-17: phát user.utterance_partial ở mỗi khoảng ngừng (đã duyệt)
     end_of_turn_silence_ms: int = 5000   # L-17: chỉ chốt lượt khi im lặng chừng này
@@ -95,6 +96,7 @@ class VoiceConfig:
         cfg = cls(half_duplex=d.get('half_duplex', True), log_text=d.get('log_text', False),
                   speculative_stt=d.get('speculative_stt', True),
                   vad_trace_path=d.get('vad_trace_path'),
+                  echo_tail_ms=d.get('echo_tail_ms', 300),
                   end_of_turn_silence_ms=d.get('end_of_turn_silence_ms', 5000),
                   max_turn_s=d.get('max_turn_s', 120.0),
                   commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),

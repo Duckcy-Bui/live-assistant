@@ -106,7 +106,7 @@ def test_full_turn_through_ws():
     types = p.types()
     assert 'tts_start' in types and any(t.startswith('TTS_OUT t1') for t in types)
     assert done['interrupted'] is False and done['text'].startswith('Mình nghe: Bạn mở file README nhé.')
-    assert done['timing']['speech_end_ms'] is not None and done['timing']['first_audio_sent_ms'] is not None
+    assert done['timing']['speech_end_ms'] is not None and done['timing']['turn_final_ms'] is not None
     assert [m['state'] for m in p.got if isinstance(m, dict) and m.get('type') == 'state'][:2] == [
         'user_speaking', 'thinking']
 
