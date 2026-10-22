@@ -119,7 +119,7 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "session": "active",
  "controls": {"vision": "on", "listen": "on"},
  "frame": {"interval_ms": 1000, "threshold": 0.01, "pixel_delta": 24, "settle_ms": 3000,
-           "max_edge": 1280, "jpeg_quality": 0.7},
+           "max_edge": 1280, "jpeg_quality": 0.9},
  "state": "idle",
  "health": {"ready": true, "status": "ready", "problems": []},
  "features": {"barge_in": false},
@@ -721,7 +721,7 @@ trang  ── FRAME_IN reason 6, rồi AUDIO_IN tiếp ──▶
 | Thứ | Giới hạn |
 |---|---|
 | Message JSON | ≤64 KB |
-| FRAME_IN | ≤2 MB (thực tế khoảng 30–40 KB) |
+| FRAME_IN | ≤2 MB (thực tế: JPEG 0,9 trên 26 ảnh G2 1280×720 trung bình 77,5 KiB, lớn nhất 108 KiB; T4.39) |
 | AUDIO_IN | 160–4096 mẫu mỗi gói |
 | TTS_OUT | ≤256 KB mỗi gói |
 | `text_in.text` | ≤4 000 ký tự |
