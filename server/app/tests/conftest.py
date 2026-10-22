@@ -100,10 +100,13 @@ class Page:
                                 and all(m.get(k) == v for k, v in match.items()), timeout)
 
     async def audio(self, ms: int, loud: bool):
+        # Gửi liền một lúc, nhưng t_ms tăng 20 ms mỗi gói như đồng hồ âm thanh của trang thật.
         data = pcm(ms, loud)
+        self.audio_t = max(getattr(self, "audio_t", 0.0), P.now_ms())
         for i in range(0, len(data), 640):
-            await self.ws.send(P.encode_audio_in(self.audio_seq, data[i:i + 640]))
+            await self.ws.send(P.encode_audio_in(self.audio_seq, data[i:i + 640], self.audio_t))
             self.audio_seq += 1
+            self.audio_t += 20
 
     async def frame(self, reason: int, req_id: int = 0):
         await self.ws.send(P.encode_frame_in(self.frame_seq, JPEG, 1280, 800, reason, req_id))

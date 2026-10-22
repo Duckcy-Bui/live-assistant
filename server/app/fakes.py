@@ -188,40 +188,41 @@ class FakeVoice:
         self._quiet_ms = 0
         self._utt_ms = 0
         self._early_sent = False
-        self._utt_turn = 0
         self._last_loud_ms = 0.0
         self._start_ms = 0.0
+        self._utt_id = getattr(self, "_utt_id", 0)
 
     async def set_state(self, state: str, turn: int | None = None) -> None:
         self.state = state
         await self.hooks.send_control({"type": "state", "state": state, "turn": turn, "t_ms": now_ms()})
 
     # --- API VoiceSession ---
-    async def feed_mic(self, pcm16: bytes) -> None:
+    async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None:
         if not self.listening:
             return
         cfg = self.cfg
+        t_ms = now_ms() if t_ms is None else t_ms   # đồng hồ máy chủ (tầng /ws đã quy đổi)
         dur = len(pcm16) // 32  # ms ở 16 kHz s16
         loud = _rms_dbfs(pcm16) > cfg.loud_dbfs
         if not self._talking:
             self._loud_ms = self._loud_ms + dur if loud else 0
             need = cfg.min_speech_ms_while_speaking if self.state in ("speaking", "thinking") else cfg.min_speech_ms
             if self._loud_ms >= need:
-                await self._speech_start()
+                await self._speech_start(t_ms)
             return
         self._utt_ms += dur
         if loud:
             self._quiet_ms = 0
             self._early_sent = False
-            self._last_loud_ms = now_ms()
+            self._last_loud_ms = t_ms + dur
             return
         self._quiet_ms += dur
         if self._quiet_ms >= cfg.early_stt_ms and not self._early_sent:
             self._early_sent = True
-            await self.hooks.send_control({"type": "user_text", "turn": self._utt_turn,
-                                           "text": self._text(), "final": False})
+            await self.hooks.emit({"type": "user.transcript_preview", "utt_id": self._utt_id, "revision": 1,
+                                   "text": self._text()})
         if self._quiet_ms >= cfg.end_silence_ms:
-            await self._speech_end()
+            await self._speech_end(t_ms + dur)
 
     def set_listening(self, on: bool) -> None:
         self.listening = on
@@ -249,34 +250,33 @@ class FakeVoice:
 
     # --- nội bộ ---
     def _text(self) -> str:
-        return f"câu thử số {self._utt_turn}"
+        return f"câu thử số {self._utt_id}"
 
-    async def _speech_start(self) -> None:
+    # Như VoiceSession thật: sự kiện mang utt_id, không mang turn; tầng /ws cấp turn và tạo user_text.
+    async def _speech_start(self, t_ms: float) -> None:
         self._talking = True
         self._utt_ms = self._loud_ms
         self._quiet_ms = 0
-        self._start_ms = now_ms() - self._loud_ms
-        self._last_loud_ms = now_ms()
-        self._utt_turn = self.hooks.next_turn()
+        self._start_ms = t_ms - self._loud_ms
+        self._last_loud_ms = t_ms
+        self._utt_id += 1
         if self.current is not None:  # nói chen: voice tự dừng phần đang nói (voice.md mục 5)
             await self.current.cancel("barge_in")
-        await self.set_state("user_speaking", self._utt_turn)
-        await self.hooks.emit({"type": "user.speech_start", "turn": self._utt_turn, "t_ms": self._start_ms})
+        await self.set_state("user_speaking")
+        await self.hooks.emit({"type": "user.speech_start", "utt_id": self._utt_id, "speech_start_ms": self._start_ms})
 
-    async def _speech_end(self) -> None:
-        turn, audio_ms = self._utt_turn, self._utt_ms - self._quiet_ms
-        speech_end_ms = self._last_loud_ms  # L-01: lúc thật sự nói xong
+    async def _speech_end(self, turn_final_ms: float) -> None:
+        utt, audio_ms = self._utt_id, self._utt_ms - self._quiet_ms
+        speech_end_ms = self._last_loud_ms  # L-01: khung có giọng cuối
         text = self._text()
         self._reset_vad()
         if audio_ms < self.cfg.min_utterance_ms:
-            await self.hooks.send_control({"type": "user_text", "turn": turn, "text": "", "final": True, "dropped": True})
-            await self.hooks.emit({"type": "user.utterance_rejected", "utt_id": turn, "reason": "too_short"})
-            await self.set_state("idle", turn)
+            await self.hooks.emit({"type": "user.utterance_rejected", "utt_id": utt, "reason": "too_short"})
+            await self.set_state("idle")
             return
-        await self.hooks.send_control({"type": "user_text", "turn": turn, "text": text, "final": True})
-        await self.set_state("thinking", turn)
-        await self.hooks.emit({"type": "user.utterance", "utt_id": turn, "turn": turn, "text": text,
-                               "audio_ms": audio_ms, "stt_ms": 0, "speech_end_ms": speech_end_ms,
+        await self.set_state("thinking")
+        await self.hooks.emit({"type": "user.utterance", "utt_id": utt, "text": text, "audio_ms": audio_ms,
+                               "stt_ms": 0, "speech_end_ms": speech_end_ms, "turn_final_ms": turn_final_ms,
                                "stt_done_ms": now_ms()})
 
 
@@ -314,7 +314,7 @@ class FakeBrain:
         if t == "user.speech_start":
             await self._cancel("barge_in")
         elif t == "user.utterance":
-            self._start(ev["turn"], ev["text"], ev.get("speech_end_ms"), ev.get("stt_done_ms"))
+            self._start(ev["turn"], ev["text"])
 
     async def on_client(self, msg: dict) -> None:
         t = msg.get("type")
@@ -327,7 +327,7 @@ class FakeBrain:
             turn = self.ctx.next_turn()
             await self.ctx.send({"type": "user_text", "turn": turn, "text": msg["text"], "final": True})
             await self.ctx.send({"type": "state", "state": "thinking", "turn": turn, "t_ms": now_ms()})
-            self._start(turn, msg["text"], now_ms(), now_ms())
+            self._start(turn, msg["text"])
         elif t in ("interrupt", "session_stop"):
             await self._cancel("user_stop")
         elif t == "profile_set":
@@ -345,8 +345,8 @@ class FakeBrain:
     async def close(self) -> None:
         await self._cancel("error")
 
-    def _start(self, turn: int, text: str, speech_end_ms: float | None, stt_done_ms: float | None) -> None:
-        self._task = asyncio.create_task(self._reply(turn, text, speech_end_ms, stt_done_ms))
+    def _start(self, turn: int, text: str) -> None:
+        self._task = asyncio.create_task(self._reply(turn, text))
 
     async def _cancel(self, reason: str) -> None:
         t = self._task
@@ -358,7 +358,7 @@ class FakeBrain:
             except asyncio.CancelledError:
                 pass
 
-    async def _reply(self, turn: int, user_text: str, speech_end_ms, stt_done_ms) -> None:
+    async def _reply(self, turn: int, user_text: str) -> None:
         frame = self.ctx.latest_frame()
         answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
         speech = None
@@ -380,22 +380,26 @@ class FakeBrain:
                 res = await speech.done()
             else:
                 res = None
-            await self._finish(turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms, True)
+            await self._finish(turn, user_text, answer, res, frame, first_token_ms, True)
             raise
-        await self._finish(turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms,
-                           not res.completed)
+        await self._finish(turn, user_text, answer, res, frame, first_token_ms, not res.completed)
 
-    async def _finish(self, turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms, interrupted):
+    async def _finish(self, turn, user_text, answer, res, frame, first_token_ms, interrupted):
         text = res.spoken_text if (interrupted and res is not None) else ("" if interrupted else answer)
         self.history += [{"turn": turn, "role": "user", "text": user_text},
                          {"turn": turn, "role": "assistant", "text": text, "interrupted": interrupted}]
         await self.ctx.send({
             "type": "assistant_done", "turn": turn, "text": text, "model": "fake",
             "with_frame": frame is not None, "interrupted": interrupted,
-            "timing": {"speech_end_ms": speech_end_ms, "stt_done_ms": stt_done_ms,
-                       "first_token_ms": first_token_ms,
-                       "first_audio_sent_ms": getattr(res, "first_audio_sent_ms", None)}})
+            "timing": self._timing(turn, first_token_ms)})
         await self.ctx.send(self._cost(turn, frame is not None))
+
+    def _timing(self, turn: int, llm_first_text_ms: float | None) -> dict:
+        # Tên mốc L-14, đồng hồ máy chủ. Mốc của voice/trang lấy từ tầng /ws (ctx.turn_timing).
+        t = self.ctx.turn_timing(turn)
+        return {"speech_end_ms": t.get("speech_end_ms"), "turn_final_ms": t.get("turn_final_ms"),
+                "llm_first_text_ms": llm_first_text_ms, "tts_first_byte_ms": t.get("tts_first_byte_ms"),
+                "playback_start_ms": t.get("playback_start_ms"), "output_latency_ms": t.get("output_latency_ms")}
 
     def _cost(self, turn: int | None, with_frame: bool = False) -> dict:
         last = None if turn is None else {"turn": turn, "llm_model": "fake", "input_tokens": 0, "output_tokens": 0,
