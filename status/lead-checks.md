@@ -74,3 +74,4 @@
 2026-10-23T01:49:16+07:00 la-lead cron: soak 3 KHÔNG ĐẠT: phiên mới sau restart 0/122 câu được phát (Player.daDungDen). la-frontend sửa; la-voice T4.47 voice; la-qa guard key. HOLD API.
 2026-10-23T01:57:41+07:00 la-lead cron: L-43 mở API (key riêng, 2 request thử 2,13đ). GO lần đo A cho la-qa (main 2b12ddc). la-frontend/la-brain rebase T4.39/T4.41 cho nhánh ứng viên lần đo B. la-po/la-voice nghỉ.
 2026-10-23T02:07:03+07:00 la-lead cron: lần đo A, mốc 12/22 ca lúc 02:03: shop +117,3965đ vs ledger +117,3835đ (lệch 0,01%), 0 lỗi/0 fallback. Lúc 02:06 GPU/8770 trống, chờ báo cáo. Nhánh ứng viên B sẵn (la-lead-cand efa4b2b).
+- 02:26 kiểm team: la-qa đo B (T4.50, bắt đầu 02:24:27, giữ slot API/GPU); la-po xong T4.49 (cherry-pick 1445b9b), nhận T4.53; la-brain nhận T4.51 (L-44) + T4.52; la-voice/la-frontend rảnh. main 5811957: gộp 712bf81 (runner B), 8f41ae8 (key riêng trong tài liệu team), L-44.

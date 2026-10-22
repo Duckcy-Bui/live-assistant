@@ -1,6 +1,17 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 01:12:18 +0700.
+Cập nhật: 2026-10-23 02:24:44 +0700.
+
+## T4.49 xong — CHERRY-PICK DOCS RIÊNG
+
+- **01262ddbd2ff40aa00f5fcf3b8c9d1e7400039b7**, chỉ `docs/spec/t4.49-a-g2-04-review.md`; TASKS review. Nguồn QA commit 283648f, máy chủ 2b12ddc: prompt v3, coral, VieNeu, key riêng, JPEG 80. Không sửa artifact hoặc profiles.
+- A: **14/19 ca thường, 32/37 ý**. T4.36 trên cùng 19 ca cũng 14/19 và 32/37; bản cũ đầy đủ 14/20 có G05B không đạt. Không kết luận tỷ lệ tăng là cải thiện. Năm ca không đạt: C03, N05, D01, D02, G01. N03/D03/D05 qua hai cột hẹp nhưng còn hướng dẫn sai.
+- N01/N02 tốt hơn, N05/D01 kém hơn. D02 từ 0/2 lên 1/2 nhưng vẫn không đạt: theo tiền lệ chấp nhận “30 câu hỏi”, còn 2 lượt lỗi bị đổi thành 2 lựa chọn mỗi câu. Lỗi nội dung rõ; nhãn critical về đổi đơn vị để QA review.
+- C04 nghĩ kỹ đạt 1/1 ý; notice xác nhận Haiku. **G05B và N04 nghĩ kỹ UNRUN**. Raw R21 chỉ có prelude_failed/no_target_turn; không có dòng N04 nghĩ kỹ. C05A cùng phiên/turn 1, B turn 2. G05A lỗi header 8 giây/tổng 12 giây, có audio partial nhưng answer cuối rỗng; B chưa mở. Hai prelude không chấm.
+- 47 đoạn của 20 lượt hoàn tất đều ACK played; chỉ là phát giả lập, chưa đo tai người hoặc WER giọng thật. Khoảng 8% coral là số nguồn, không tính lại ở đây. C02 có backtick; 8/20 câu đầu quá 12 từ.
+- B dự kiến đổi v4/gợi ý đổi ảnh/JPEG 0,9: so đúng cặp ID/mode hoàn tất ở cả hai tập; G05B/N04 nếu B chạy là kết quả bổ sung. G2-04 chưa đạt 18/20, còn thiếu WER thật và 10 ca giới hạn.
+- Kiểm: bảng 20 lượt chấm + 2 UNRUN, tổng với 19 ca cũ, must_include/ảnh, 20 session, 47 ACK, nhìn trực tiếp 4 fixture, 7 input SHA và 4 hash báo cáo, UTF-8/bảng/link. Link kiểm theo cây chính vì artifact A chưa có ở worktree PO cũ; không merge code giữa chuẩn bị B. `git show --check 01262dd` đạt, worktree sạch, v4 nguyên so 23e4712.
+- Không API/server/browser/GPU/8770/STT/TTS/thiết bị/key; chỉ đọc dữ liệu bằng Python với CUDA_VISIBLE_DEVICES rỗng, chi phí 0đ. L-43 cần GO riêng, không tái dùng GO A/B. Đã báo lead qua Herdr; đọc lại thấy lead có output mới về tài liệu và ô nhập trống. Bước tiếp chờ review/lệnh mới. **Chỉ cherry-pick 01262dd**, không merge la-po vì v4 giữ riêng.
 
 ## Chú thích T4.48 xong — CHERRY-PICK DOCS RIÊNG
 

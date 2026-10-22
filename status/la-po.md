@@ -81,3 +81,7 @@
 - 2026-10-23 01:11:31 +0700 — Bắt đầu chốt chú thích làm tròn T4.48 theo frontend a52be6f, chỉ ui-copy mục 10; so xuất số gốc ở nguồn, không API/server/GPU/browser.
 
 - 2026-10-23 01:11:57 +0700 — Xong chốt chú thích T4.48: f4eb6bb, ui-copy mục 10, giữ nguyên cả hai câu frontend a52be6f. Nêu số gốc chưa có nghĩa đã đối soát và dòng # là chú thích, không là lượt tính tiền. So nguồn CSV, UTF-8/bảng/phạm vi/diff đạt; không API/GPU/server/thiết bị/key, 0đ.
+
+- 2026-10-23 02:12:05 +0700 — Bắt đầu T4.49: chấm lần A từ T4.29-A-REPORT/JSON, 19 thường +1 nghĩ kỹ; G05B/N04 UNRUN, 2 prelude không chấm. So T4.36 14/20, tách STT/nội dung/phát thiếu. Chỉ docs/offline, không nhận GO API L-43; không API/GPU/8770/model/key hoặc sửa main code.
+
+- 2026-10-23 02:23:28 +0700 — Xong T4.49: 01262dd, docs/spec/t4.49-a-g2-04-review.md. A: 14/19 ca thường, 32/37 ý; T4.36 cùng19ca cũng14/19,32/37 (bản đầy đủ14/20,32/40). Think C04 1/1, N04/G05B UNRUN,2prelude riêng. N01/N02 tốt lên; N05/D01 kém, C03/G01 còn lỗi,D02 đổi2lỗi thành lựa chọn. SHA/tổng/must/ảnh/link cây tích hợp/bảng/diff đạt; v4 nguyên. Chỉ offline, không API/GPU/server/STT/TTS/key,0đ.

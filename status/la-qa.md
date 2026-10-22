@@ -127,3 +127,9 @@
 2026-10-23T01:58:15+07:00 — Bắt đầu lần đo A, quyền mới lead01:57/L43, SERVER_REV2b12ddc. 22ca coral/fresh/L33+2prelude, trần1000đ; usage trước/sau vàsautừngca. Main/QArev2b12ddc, GPU/8770đãtrống;chỉkeyriêngqua module,khôngđọc/in/copykey. Sẽdừngownedlauncher/kiểmGPU0/cổngtrốngvàbànbiaograph. Khôngchạysoak60phút hoặcđoBtronggrantnày.
 
 - 2026-10-23T02:03:19+07:00 ĐoAđangchạyPTY84598/server1155720/worker1156017/launcher67442:12/22ca+1prelude,shop+117.3965đ vsledger+117.3835đ,0lỗi/0fallback/0Gemini,APIđượccấpL43/cap1000;GPUđangQAgiữ.
+
+2026-10-23T02:07:04+07:00 — ĐoAđãdừngđúngrunnerởG05prelude_failed:20ca scoredhoàntất,G05Bchưachạy,N04thinkUNRUN. G05Aprovider_error/interrupted,3câu played0(partial/unacked/cancelled). Khôngchạybù. Ctrl+CPTY67442exit0;GPU='',8770connect_ex=111,pidserver/workerđãthoát. Usageafterđãchụp1GET,đangchốttrace/report/tiềnvàbáolead. KhôngAPItiếpchograntA.
+
+- 2026-10-23T02:14:53+07:00 T4.29A bàn giao283648f:20scored/19thường+1think,2prelude,453.717s;G05B/N04thinkUNRUN. Shop192.6405đ vsledger208.8393đ,+8.41%,withintrue,unknown19.6991đ. PrimaryG05Aheader_timeout8.018s/noHTTPcode;hedgeHTTP200drainEOF,total_turn_timeout12s. GPU0/8770trống. RunnerB adcdfd5/491PASSoffline:UNRUNcontinue+JPEG90,đangchờGO mới.
+
+2026-10-23T02:24:27+07:00 — BẮTĐẦU T4.29B, GO mới lead02:23/L43. Serverứngviênefa4b2b/câysạch,runneradcdfd5ởmain,JPEG90/coral/fresh22ca+2prelude,cap1000. GPU/8770đãtrống;ledger/traceởmain,logserverởcandidate. Chụpusagebeforetrướcbậtserver,sautừngca/prelude,sauCtrl+C. Khôngsoak60p/khôngrequestngoàiphạmvi;cuối kiểmGPU0/cổng/PIDworker.
