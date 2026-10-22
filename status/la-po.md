@@ -20,3 +20,4 @@
 - 2026-10-22 20:09:32 +0700 — Xong phần tài liệu T4.9, chuyển review: 7d0f792d25b04e2d9b74d734ae6c8ff597569d2c. g4-trial-log.md mẫu3ngày ≥60phút/30lượt, sự cố/can thiệp/tiền/tổng kết đều chưa ghi; ops-runbook.md nguồn TEAM-UP/watchdog/decisions, đúng unit/quota/L-24/micro/stop-resume team. Kiểm tra Markdown/link/trường dữ liệu/thứ tự stop monitor-agent-lead và git show --check đạt, worktree sạch. Chỉ soạn docs, không chạy reboot/service/quota/watchdog/stop team/amixer, không đọc key/API0đ.
 
 - 2026-10-22 20:34:38 +0700 — Bắt đầu T4.14: cập nhật quickstart/kịch bản GĐ2 theo launcher đang chạy, L-19/L-21/L-28 và giới hạn TTS/STT. Chỉ tài liệu, không chạy app/API.
+- 2026-10-22 20:38:43 +0700 — Xong tài liệu T4.14: 38f6805; quickstart/kịch bản GĐ2 dùng launcher, nghĩ kỹ/kĩ, L-21, giới hạn TTS/STT; L-25–28 đồng bộ. Kiểm nội dung/Markdown/link/git show --check đạt; worktree sạch. Chờ review, chưa chạy app/đo thật; key không đọc/API0đ.
