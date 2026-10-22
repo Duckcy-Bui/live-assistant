@@ -1,16 +1,25 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:15:14 +0700.
+Cập nhật: 2026-10-22 22:18:48 +0700.
 
-## Đang làm
+## Đã xong và đang chờ
 
-- T4.32 bản đầu 6ceb9e8 đã gộp 324e9e1; tiếp tục chờ T4.29 để cập nhật. Bảng chưa xác nhận nghiệm thu.
-- T5.14 đang làm: ui-copy cho observe_config/paused_reason và memory_request/memory_result theo 9774b5f v2; chưa sửa code/contract.
-- T4.24 đã review/gộp main 0403f1a. Đã merge main mới vào nhánh riêng; không sửa main/code người khác.
-- T4.29 đang chờ T4.30/T4.31 và GO API của lead; không coi dự báo tiền T4.25 là kết quả đo mới. Sẽ cập nhật bảng sau kết quả đã commit.
-- Chỉ docs, không API/key/server/GPU; L-31 vẫn áp dụng phần việc PO.
+- T5.14: **e90122df649f372e52ef92c2336bd80bee6e3a9c**, chỉ docs/spec/ui-copy.md. TASKS đã sang review, đang báo la-lead và la-frontend.
+- Mục 8: nút/trạng thái tự quan sát, đúng observe_config và paused_reason null/budget, trạng thái nguồn/phiên/nghe/nhìn dựa vào trang. Không tự đặt enum mới. Mục 9: 9 op/9 code memory_request/memory_result theo nháp v2 9774b5f, xác nhận lưu/xóa, bỏ nháp khác xóa bản lưu, 30 ngày chưa duyệt, quản lý cục bộ sau Dừng phiên, chỉ summarize gọi model trong phiên hoạt động.
+- Điểm cần chốt với brain/frontend: mục 4.14 chưa có tín hiệu riêng cho trần số lần xem/nói/khung theo giờ. Đã chuẩn bị câu chữ, chưa được dùng budget thay trần số lần hoặc tự thêm paused_reason. Không chặn hoàn thành phần câu chữ này.
+- Dọn hai mâu thuẫn cũ ngay trong file: trần soạn nền 40đ L-27; chuỗi OpenAI → Piper, không Gemini L-31/32.
+- Kiểm offline: 9 op/9 code, câu chữ bắt buộc v2, enum paused_reason, bảng/link/anchor/UTF-8/khoảng trắng, git show --check đạt; nhánh sạch. Không API/key/token/server/thiết bị, 0đ.
+- T4.32 bản đầu **6ceb9e8** đã review/gộp main324e9e1. Chờ cập nhật sau T4.29 đã commit; TASKS vẫn doing, chưa tự nhận task hoàn tất. Chưa có kết quả T4.29; đang chờ runner T4.30/audio coral T4.31/GO của lead.
 
-## Tiếp theo và kiểm
+## Bước tiếp theo
 
-- Kiểm tiêu chí, số đo/nguồn, link và độ dài; commit bản đầu để lead review, cập nhật sau T4.29.
-- Kiểm offline: git diff --check; kiểm link và tổng theo JSON đã commit, không chạy selftest/API.
+- La-lead/frontend review T5.14, brain/frontend chốt tín hiệu trần số lần và contract nhớ chính thức.
+- Khi T4.29 commit, đọc nguồn đã commit, cập nhật g2-readiness.md về số lượt/mode, latency byte so L-21 thật, engine, tiền/đối soát và nội dung; không tự chạy API bù.
+
+## Lệnh kiểm offline
+
+```bash
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check --stat e90122d
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show e90122d:docs/spec/ui-copy.md
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po status --short --branch
+```

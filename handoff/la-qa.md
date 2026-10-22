@@ -51,3 +51,6 @@ Commit af306af trên nền main b4b7506: tests/test_voice_command_attacks.py + t
 
 ## 2026-10-22T22:09:27+07:00 — T4.25/T4.29 và T5.13
 T5.7af306af đãgộpfd9cbd5/335PASSlead. Main6f5d5d5 cóT4.25; testintegratione05627c:LLMestimatedusage/bound/UTF8/cache/TTSunknown/reopenbucket,162PASSgộp150voice+12budget. T4.29pland11ce5b gồm8Enter+4silence/240s,min2000đcap; chưaAPI/GPU, chờT4.28+GOmới. Enginecâuđầu logfallbackseg0,OpenAIlabelinferred nếuđủchain/log;thiếunull. TiếpT5.13offline: testObservefakeclock và40fixture(5nói/5immỗi4hồsơ),chưaapproveQ1Q4/chưađomodel.
+
+## 2026-10-22T22:18:33+07:00 — T4.30 xong, plan22ca
+377452f:bench/live_selftest.py schema4, --audio-source coral validate32wav(riêngneededplan)+sha/text/source/model/voice/WAV16k trướcWS;--fresh-session-per-case noresume/uniqueid/VC12ACKclose. C05/G05 theoL33: A+câu previous-image neutral tronglượtriêng, Bchấmsau;prelude_result riêng vàkiểmcapgiữalượt. Plan22(10key10silence2think)+2prelude(max24requestturns),22session,min440s,max2000đ. tests/360PASS/3.90s. HOLD_API/GPU,chờT4.31gộp+GO,S reportreadenginevia timestamp+session/turn/seg0. Khôngchạytrướccấpquyền. T5.13đangchuẩnbịoffline, chưa40fixture. Lệnh kiểm: .venv cây chính/python -m pytest -c tests/pytest.ini tests/ -q.

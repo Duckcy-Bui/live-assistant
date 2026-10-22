@@ -59,3 +59,5 @@
 - 2026-10-22T22:04:49+07:00 Bắt đầu T5.13 trên main88e32ec đã có T5.6: test observer/budget fake-clock offline và40fixture20nói20im, chưa modelthật/chưaAPI/GPU. T4.25 chờleadgộp đểđổi1testintegration.
 
 - 2026-10-22T22:09:27+07:00 T4.25 testse05627c:162PASS(12budget+150voice). T4.29 pland11ce5b đãgửireview, HOLDchờT4.28+GOAPI/GPU. TiếpT5.13offline, khôngserver/GPU.
+
+- 2026-10-22T22:18:33+07:00 T4.30+planT4.29 377452f review:360PASSoffline;coralpin/freshsession/L33hai lượtsoảnh. ChưaAPI/GPU;tiếpT5.13offlinechờT4.31+GOmới.
