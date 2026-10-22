@@ -1,8 +1,18 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-22 22:05:52 +0700
+Cập nhật: 2026-10-22 23:00:30 +0700
 
 ## Đang làm
+Không làm dở việc nào. Mới nhất (nhánh la-frontend, sau main cc4fe83):
+- `4bb92b0` ui-copy mục 8 bản d6b4647 (web/observe-copy.js).
+- `02d1157` ui-copy mục 11/12; tin `keep_awake` (websocket.md 4.16; Inhibitor chỉ active khi tiến trình chặn sống sau 0,3 s, có khoá); L-36/T4.33 (bỏ "Đang nghĩ kỹ…", notice thinking_deep/llm_drain_incomplete); selector bảng tiền cho QA T5.20: `#bt-bang tr[data-session][data-turn][data-trang-thai]`, `td[data-cot]`, `window.__laTien()`.
+- `0a4d2ac` T4.39 `[app].jpeg_quality` mặc định 0.9 → welcome.frame → trang; `?jpeg=0.7` đo đối chứng. Nằm ở nhánh riêng `la-frontend-t4.39` (lead gộp riêng sau khi đo cùng T4.38); `la-frontend` KHÔNG chứa commit này.
+- T5.12 v2 đã trong main; chỉ còn thử nối khi la-brain có T5.11 thật.
+- Ghi chú QA: emulation.setNetworkConditions offline KHÔNG cắt WS 127.0.0.1; ngắt thật bằng restart server hoặc kill -STOP >15 s rồi -CONT. Tab nền thật: browsingContext.create+activate → visibilityState hidden.
+- Chờ la-po duyệt câu ngoài ui-copy: gợi ý chế độ suspend "Ngăn máy tự ngủ do không dùng; màn hình vẫn có thể tự khóa. Bấm Dừng phiên để bỏ chặn."
+- Test: `.venv/bin/python -m pytest -q server/app/tests` (86; test_brain_that/test_voice_that chập chờn khi máy tải cao), `node --test web/tests/*.test.mjs` (27), `node web/tests/smoke-ws-firefox.mjs` (79, cổng 8774, inhibit=false).
+
+Cũ hơn:
 T5.12 (giao diện ghi nhớ): xong theo nháp contract `websocket.md` 4.15 (`a2f40b7`), code `bd2f84b`. Chờ la-brain (T5.11) xác nhận tên message/trường; nếu đổi thì sửa `web/memory.js`, `server/app/session.py` (`_memory_invalid`, `MEMORY_TYPES`) và FakeBrain `_mem`.
 
 T5.10 xong (`6dfbdd2`, chưa cài: ops/live-assistant.service, ops/live-assistant.desktop, bin/live-assistant --service|--open; hướng dẫn cài/gỡ ở server/app/README.md). Chờ lead review và gộp: T5.8 `239a27b` (/control chặn symlink token, 400 cho target/action không phải chuỗi; test la-qa 48/48); T5.6 phần app/web `81a88b7` + `be24519` (tự quan sát theo websocket.md 4.14, la-brain đã xác nhận; mặc định tắt). Tất cả offline (L-31).

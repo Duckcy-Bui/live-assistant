@@ -46,3 +46,6 @@ Leadđãgộpe124b93+f0de83avàomainf1c54f8/421PASS. QAmergemain7f05f79. T5.20ch
 
 ## 2026-10-22T22:58:09+07:00 — T4.33 attack
 Đãtestdetachedf2a1fec11ca7PASS4FAIL(3reasonlog+noticeunlimited),báoownerfix7b2f550;detached7b11/11PASS. Scratchproject .scratch/qa-t433-f2a1fec vàqa-t433-7b2f550 doQA tạo. Main57ab43eđãgộp7b+frontendselector02d1157,QAmergexong. tests/integration/test_brain_drain.py mới;5testbudgetcũđãđổiEOF,scratch7b12PASS. FullQAđangràkỳvọngstop/observercũđểkhôngđòiđóngHTTPngay. T5.20harnessđangchuẩnbịFirefoxBiDi+coralquaAudioWorklet,tabnềnthật/WSdrop/restartserver/bảngtiền __laTien;chưaexecute,chờT5.15+GO GPU. L36APIHOLD.
+
+## 2026-10-22T23:03:17+07:00 — hash1403ec9
+14drainattack+5budgetcũEOF+stop/observeQAtheodrain;toàn435PASS7.51s trênmain57ab43e. Đãgửileadreview. 2scratchđãgitworktreemovevàoworktreeQA/.scratch,pytestnorecursedirs.scratchđãcommit(ngăndouble--allow-live-api). T5.20codeharnessvẫnđangviết,chưaexecute. Frontendchốtselectors#bt-bangtr[data-session][data-turn],window.__laTien,ff.taoTab/kichHoat/lenh;tabnềnthậtBiDi,WSdropcóthểwrapper.close hoặcSTOP20s/CONTđúngPIDserverQA. L36HOLD/API0/GPU0.

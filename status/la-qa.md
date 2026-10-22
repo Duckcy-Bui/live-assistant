@@ -73,3 +73,5 @@
 - 2026-10-22T22:46:02+07:00 Bắt đầu T5.20 harness soak≥60phút offline;chỉchạykhiT4.33/T5.15/T5.16/T5.17đãgộp+GO GPU. ChuẩnbịtesttấncôngdrainT4.33,chờinterface/hashreview. L36HOLD/API0,khôngserver/GPU.
 
 - 2026-10-22T22:58:09+07:00 T4.33detached7b2f550:11/11attackPASSsauownerfix4FAIL. QAmergemain57ab43eđãreview. ĐangcậpnhậttestQAstop/observerchoL36drain,khôngđóngHTTPsớm;chuẩnbịharnesssoak0đ,CHƯẠCHẠYGPU/API.
+
+- 2026-10-22T23:03:17+07:00 T4.33QA1403ec9review:14attack+5budgetdrainEOF;toànQA435PASS/7.51s. Scratchđãmove.worktrees/la-qa/.scratch,norecursedirsđãthêm. TiếpcodeharnessT5.20,chưaGPU/server/API;L36HOLD.

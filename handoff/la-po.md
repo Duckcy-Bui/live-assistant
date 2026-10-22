@@ -1,6 +1,18 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:54:55 +0700.
+Cập nhật: 2026-10-22 23:04:40 +0700.
+
+## Đang làm T5.22
+
+- Viết docs/spec/g2-go-no-go.md khoảng một trang: cổng mời cho G2-01..05, phần đo trong buổi, thiếu gì thì hoãn; cổng mới ghi đề xuất cho lead chốt, không sửa acceptance. Thứ tự ngày mai: chủ dự án xem log shop → lead xác nhận nguyên nhân L-36/mở API → một lần chạy sạch G2-03 → đo v4+JPEG0,9 → kiểm đủ rồi mời.
+- Chỉ docs, không API/server; commit mới phải cherry-pick riêng, không merge nhánh có prompt v4. Suspend adcc1a4 đã cherry-pick thành87aaec9.
+
+## Câu chữ suspend đã duyệt — CHERRY-PICK DOCS RIÊNG
+
+- **adcc1a465d3a91c4c948b7af0cbfe504e69e28c6**, chỉ `docs/spec/ui-copy.md`, mục 11. Duyệt nguyên văn: “Ngăn máy tự ngủ do không dùng; màn hình vẫn có thể tự khóa. Bấm Dừng phiên để bỏ chặn.”
+- Hai hàng riêng cho `suspend` và `idle+suspend`; chỉ hiển thị giữ máy thức khi phiên bật và `keep_awake.active=true`, đúng mode từ máy chủ. Không thay chủ dự án chọn phương án chặn khóa hoặc tự đổi cấu hình.
+- Đối chiếu source frontend02d1157/contract4.16, bảng/UTF-8/khoảng trắng/git show --check đạt. Chỉ ui-copy thay đổi; prompt v4 nguyên byte so23e4712, v4 chưa ởmain, worktree sạch. Không API/server/thiết bị/cấu hình,0đ.
+- **Lead chỉ cherry-pick adcc1a4; KHÔNG merge cả la-po**, vì cha commit chứa v4 chưa được phép gộp. Đã báo frontend và lead qua Herdr; frontend trả lời xác nhận cả hai mode khớp code 02d1157, không cần sửa code. TASKS/status đã ghi.
 
 ## T4.38 đã chuẩn bị xong — CHƯA GỘP MAIN
 

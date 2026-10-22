@@ -43,3 +43,6 @@
 - 2026-10-22 22:32:22 +0700 — T5.17 xong phần mình: commit f6edd09. smoke Firefox 72/72 (tab nền 50 gói/s + lượt xong; hết tiền giữ phiên; đóng chia sẻ nhắc; máy chủ khởi động lại → tự nối, phiên mới cùng nghe/nhìn, hỏi đáp tiếp), pytest 83/83 (chặn ngủ bằng lệnh giả), unit 23/23. Không dùng 8770/GPU, không chặn ngủ thật khi test. Tiếp T5.16.
 - 2026-10-22 22:35:12 +0700 — ghi nhận L-36 (HOLD API thật); việc của mình vẫn offline.
 - 2026-10-22 22:38:56 +0700 — T5.17 chế độ chặn theo lead 22:36: commit 92b6ea7 (mặc định suspend). T5.16: d2e2384.
+- 2026-10-22 23:00:30 +0700 — 4bb92b0 (ui-copy 8 bản d6b4647), 02d1157 (ui-copy 11/12, keep_awake 4.16, L-36 thinking_deep/llm_drain_incomplete, selector bảng tiền cho QA T5.20), 0a4d2ac (T4.39 JPEG 0,9: G2 41,8→77,5 KiB/ảnh). pytest 86/86, unit 27/27, smoke 79/79. Đã báo hash cho lead và trả lời la-qa T5.20. Rảnh, chờ việc.
+- 2026-10-22 23:01:29 +0700 — T4.39 tách sang nhánh la-frontend-t4.39 (0a4d2ac); la-frontend về 02d1157. T5.12: v2 đã trong main (df21556+24b1635), contract nhớ không đổi từ đó; smoke phủ bật/tóm tắt/lưu/sửa/nhắc/xoá (79/79), pytest phủ cờ tắt. Chờ brain thật T5.11.
+- 2026-10-22 23:02:05 +0700 — la-po duyệt câu gợi ý suspend (ui-copy mục 11, adcc1a4); code 02d1157 khớp nguyên văn cả hai mode, không cần sửa.
