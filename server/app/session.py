@@ -421,6 +421,8 @@ class AppSession:
         elif st == "stopped":
             self._mark(turn, "client_stopped_ms", t_server)
         await self.voice.on_client(out)
+        # L-25: brain dùng tts_state start (giờ máy chủ) để biết lượt đã thật sự phát tiếng.
+        await self.brain.on_client(out)
 
     # --- nội bộ ---
     def _drop_frames(self) -> None:
@@ -445,7 +447,17 @@ class AppSession:
                     self._utt_turn.popitem(last=False)
                 # L-03: voice chỉ phát sự kiện; tầng /ws xin khung mới lúc người dùng bắt đầu nói.
                 self.request_frame_nowait("user_spoke")
-            turn = ev.get("turn") or self._utt_turn.get(utt)
+            if t == "voice.notice" and ev.get("code") == "provider_fallback":
+                # L-12: TTS chuyển sang tầng dự phòng. Câu chữ theo docs/spec/ui-copy.md mục 5.
+                local = ev.get("engine") == "piper"
+                await self.send({"type": "notice", "level": "warn", "code": "tts_fallback_local" if local else "tts_fallback",
+                                 "engine": ev.get("engine"),
+                                 "message": "Đang dùng giọng đọc trong máy. Chất giọng có thể khác." if local
+                                 else "Đang dùng giọng đọc dự phòng."})
+            elif t == "voice.error" and ev.get("stage") == "tts":
+                await self.send({"type": "notice", "level": "warn", "code": "tts_failed",
+                                 "message": "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."})
+            turn = ev.get("turn") or ev.get("turn_id") or self._utt_turn.get(utt)
             if turn is not None:
                 ev = {**ev, "turn": turn}
                 if t == "user.utterance":

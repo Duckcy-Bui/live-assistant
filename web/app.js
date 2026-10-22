@@ -112,6 +112,7 @@ async function chiaSe() {
   $('mh-con-tro').textContent = st.cursor ?? 'trình duyệt không báo (xem ảnh xem trước)';
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
   mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
+  mh.tenNguon = GIA ? 'nguồn giả' : track.label;
   track.addEventListener('ended', () => {
     if (!mh.stream) return;
     nhatKy('Nguồn chia sẻ đã dừng (từ hệ thống hoặc trình duyệt).');
@@ -410,6 +411,7 @@ async function batDau(by = 'button') {
   }
   phien = 'active';
   player.chuanBi();
+  $('gioi-thieu').open = false;
   thongBao('');
   ketNoi.guiJson({ type: 'session_start', by, ...trangThaiTrang() });
   if (mh.stream) layMau({ ep: true, ma: mh.daGuiLanNao ? REASON.visionResumed : REASON.first });
@@ -427,44 +429,120 @@ function dungPhien(by = 'button', guiDi = true) {
   if (mh.stream) dungChiaSe();
   if (guiDi) ketNoi.guiJson({ type: 'session_stop', by });
   nhatKy(`Dừng phiên (${by}).`);
-  thongBao('Đã dừng. Bấm “Bắt đầu” để tiếp tục.');
+  thongBao('Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.');
   capNhatNut();
 }
 
 function dungTraLoi(reason) {
   player.dung();
+  tamThoi = 'Đã hủy câu trả lời';
+  veXuLy();
   ketNoi.guiJson({ type: 'interrupt', reason });
   nhatKy(`Dừng câu trả lời (${reason}).`);
 }
 
-// ---------- Cửa sổ chờ 5 s (L-17) ----------
+// ---------- Câu chữ trạng thái (docs/spec/ui-copy.md) ----------
 let trangThaiXuLy = 'idle';
+let tinhNang = { barge_in: true };      // welcome.features
+let tamThoi = null;                     // "Đã gửi câu hỏi." / "Đã hủy câu trả lời" tới khi state đổi
+let luotHienTai = null;
+const thongTinLuot = new Map();         // turn → {think_hard, draft, answered_by} (turn_info của brain)
+
+function veXuLy() {
+  let chu;
+  if (phien !== 'active') chu = mc.soGoi ? 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.' : 'Chưa bắt đầu';
+  else if (cho.turn !== null) chu = `Đang chờ bạn nói tiếp — còn ${Math.max(0, Math.ceil((cho.commitAtTrang - Date.now()) / 1000))} giây.`;
+  else if (tamThoi) chu = tamThoi;
+  else {
+    const info = thongTinLuot.get(luotHienTai) ?? {};
+    chu = {
+      idle: mc.tamNghe ? 'Đã tạm dừng nghe' : 'Đang nghe',
+      user_speaking: 'Đang nhận lời nói…',
+      thinking: info.think_hard ? 'Đang nghĩ kỹ…' : 'Đang chuẩn bị câu trả lời…',
+      // Chỉ hứa nói chen khi máy chủ báo tính năng này đang bật (half_duplex thì không).
+      speaking: tinhNang.barge_in ? 'Đang trả lời — bạn có thể nói chen.' : 'Đang trả lời…',
+      budget_paused: 'Đã dừng gọi API thật.',
+      stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
+      error: 'Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau.',
+    }[trangThaiXuLy] ?? '–';
+  }
+  $('den-xu-ly').textContent = chu;
+  if (cho.turn !== null) $('dem-nguoc-chu').textContent = chu;
+  // Bản soạn nền (L-17/L-22): chỉ hiện trạng thái, không hiện nội dung đang đệm.
+  const draft = cho.turn !== null ? thongTinLuot.get(cho.turn)?.draft : null;
+  const soan = draft === 'drafting' ? 'Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp.'
+    : draft === 'limit' ? 'Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi.' : '';
+  $('soan-nen').textContent = soan;
+  $('soan-nen').hidden = !soan;
+}
+
+// Câu chữ cho notice theo code (ui-copy mục 4–5). Code có số liệu (budget_80/100) dùng message của máy chủ.
+const CAU_THONG_BAO = {
+  budget_insufficient: 'Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Đã dừng gọi API thật.',
+  budget_unknown: 'Chưa xác nhận được ngân sách còn lại của cả team. Tạm dừng gọi API thật.',
+  provider_error: 'Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau.',
+  tts_fallback: 'Đang dùng giọng đọc dự phòng.',
+  tts_fallback_local: 'Đang dùng giọng đọc trong máy. Chất giọng có thể khác.',
+  tts_failed: 'Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới.',
+  stt_dropped: 'Tôi chưa nghe rõ. Bạn nói lại câu vừa rồi nhé.',
+  slow: 'Câu trả lời đang chậm. Bạn có thể dừng chờ và thử lại.',
+  turn_cancelled: 'Đã hủy câu trả lời',
+  no_current_frame: 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.',
+  session_stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
+};
+
+function veHeThong(h) {
+  const loi = (h.problems ?? []).join('; ');
+  $('den-he-thong').textContent = h.status === 'ready' ? 'Sẵn sàng'
+    : h.status === 'degraded' ? `Chạy được, có hạn chế: ${loi}`
+    : h.status === 'error' ? `Chưa dùng được phần nghe và đọc: ${loi}`
+    : 'Đang khởi động phần nghe và đọc…';
+}
+
+function veChiPhi(m) {
+  const d = (x) => `${Math.round(x).toLocaleString('vi-VN')}đ`;
+  const chinh = [];
+  if (typeof m.session !== 'number') chinh.push('Chưa tính được chi phí.');
+  // Còn khoản giữ chỗ/chưa đối soát (brain: includes_reservations, unknown_vnd) thì là số tạm tính.
+  else chinh.push(m.estimated || m.includes_reservations ? `Chi phí tạm tính: ${d(m.session)}` : `Phiên này: ${d(m.session)}`);
+  if (typeof m.today === 'number' && typeof m.day_cap === 'number') chinh.push(`Chi phí hôm nay: ${d(m.today)} / ${d(m.day_cap)}`);
+  if (typeof m.team_today === 'number') chinh.push(`API phát triển hôm nay, cả team: ${d(m.team_today)} / ${d(m.team_cap ?? 20000)}`);
+  $('den-chi-phi').textContent = chinh.join(' · ');
+  const them = [];
+  if (m.pending || m.unknown_vnd > 0) them.push('Đang cập nhật chi phí. Một số cuộc gọi chưa có số tiền cuối cùng.');
+  if (m.includes_hedge) them.push('Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy.');
+  if (m.includes_cancelled_drafts) them.push('Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy.');
+  $('den-chi-phi-them').textContent = them.join(' ');
+}
+
+// ---------- Cửa sổ chờ 5 s (L-17) ----------
 const cho = { turn: null, commitAtTrang: 0, hen: null };
 
 function hienDemNguoc(turn, deadlineMayChu, remainingMs) {
   cho.turn = turn;
   // Có offset đồng hồ thì theo deadline_ms (đồng hồ máy chủ); chưa có thì theo remaining_ms.
   cho.commitAtTrang = ketNoi.dongHo && typeof deadlineMayChu === 'number' ? ketNoi.sangGioTrang(deadlineMayChu) : Date.now() + remainingMs;
+  luotHienTai = turn;
   $('dem-nguoc').hidden = false;
   clearInterval(cho.hen);
-  const ve = () => {
-    const con = Math.max(0, cho.commitAtTrang - Date.now()) / 1000;
-    $('dem-nguoc-giay').textContent = con > 0 ? `${con.toFixed(1).replace('.', ',')} s` : 'đang gửi…';
-  };
-  ve();
-  cho.hen = setInterval(ve, 100);
+  veXuLy();
+  cho.hen = setInterval(veXuLy, 200);
 }
 
 function anDemNguoc() {
   clearInterval(cho.hen);
   cho.turn = null;
   $('dem-nguoc').hidden = true;
+  veXuLy();
 }
 
+// Chỉ gửi khi đang có lượt chờ (ui-copy mục 3).
 function guiNgay(by) {
-  if (phien !== 'active' || (cho.turn === null && trangThaiXuLy !== 'user_speaking')) return false;
+  if (phien !== 'active' || cho.turn === null) return false;
   ketNoi.guiJson({ type: 'turn_commit', by, t_ms: Date.now() });
   dem.guiNgay++;
+  tamThoi = 'Đã gửi câu hỏi.';
+  anDemNguoc();
   nhatKy(`Gửi ngay (${by}).`);
   return true;
 }
@@ -500,11 +578,6 @@ function vachPhienMoi() {
 }
 
 // ---------- Kết nối /ws ----------
-const NHAN_XU_LY = {
-  idle: 'Đang nghe', user_speaking: 'Đang nhận lời nói…', thinking: 'Đang chuẩn bị câu trả lời…',
-  speaking: 'Đang trả lời…', budget_paused: 'Đã dừng gọi API thật (hết ngân sách).', stopped: 'Đã dừng', error: 'Có lỗi',
-};
-
 const player = new Player({
   tatTieng: thamSo.get('tat_loa') === '1',
   baoTrangThai: (m) => {
@@ -529,7 +602,7 @@ const ketNoi = new KetNoi({
       player.dung();   // máy chủ không còn nghe được nói chen
       anDemNguoc();
       mh.seqDaGui = null;
-      den.textContent = `Mất kết nối. Đang thử kết nối lại… (${choS.toFixed(1)} s)`;
+      den.textContent = 'Mất kết nối. Đang thử kết nối lại…';
     } else if (k === 'dung') {
       player.dung();
       den.textContent = ma === 4001 ? 'Đã mở ở tab khác.' : `Kết nối bị từ chối (mã ${ma}).`;
@@ -547,14 +620,37 @@ const ketNoi = new KetNoi({
         const sel = $('ho-so');
         sel.textContent = '';
         for (const p of m.profiles ?? []) sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
-        if (m.state) $('den-xu-ly').textContent = NHAN_XU_LY[m.state] ?? m.state;
+        tinhNang = { barge_in: true, ...m.features };
+        if (m.health) veHeThong(m.health);
+        if (m.privacy) {
+          $('noi-xu-ly').textContent = m.privacy.llm ?? 'nhà cung cấp xử lý';
+          $('noi-doc').textContent = m.privacy.tts ?? 'dịch vụ đọc';
+        }
+        if (m.state) trangThaiXuLy = m.state;
+        veXuLy();
         break;
       }
       case 'state':
+        // "Đã hủy câu trả lời" / "Đã gửi câu hỏi." giữ tới khi có hoạt động mới, không mất khi về idle.
+        if (m.state !== trangThaiXuLy && m.state !== 'idle') tamThoi = null;
         trangThaiXuLy = m.state;
-        $('den-xu-ly').textContent = NHAN_XU_LY[m.state] ?? m.state;
+        if (typeof m.turn === 'number') luotHienTai = m.turn;
         if (m.state !== 'user_speaking') anDemNguoc();
+        else veXuLy();
         break;
+      case 'health':
+        veHeThong(m);
+        break;
+      case 'turn_info': {
+        const cu = thongTinLuot.get(m.turn) ?? {};
+        const moi = { ...cu };
+        for (const k of ['think_hard', 'draft', 'answered_by']) if (k in m) moi[k] = m[k];
+        thongTinLuot.set(m.turn, moi);
+        if (thongTinLuot.size > 50) thongTinLuot.delete(thongTinLuot.keys().next().value);
+        if (m.answered_by === 'hedge' && moi.think_hard) thongBao('Lượt này dùng model nhanh dự phòng.');
+        veXuLy();
+        break;
+      }
       case 'turn_pending':
         if (typeof m.remaining_ms === 'number') hienDemNguoc(m.turn, m.deadline_ms, m.remaining_ms);
         else anDemNguoc();
@@ -616,16 +712,10 @@ const ketNoi = new KetNoi({
         dem.ttsStop++;
         player.dung(m.turn);
         break;
-      case 'cost': {
-        const d = (x) => `${Math.round(x).toLocaleString('vi-VN')}đ`;
-        const phan = [];
-        if (typeof m.session === 'number') phan.push(`Phiên này: ${d(m.session)}`);
-        if (typeof m.today === 'number') phan.push(`Hôm nay: ${d(m.today)}${typeof m.day_cap === 'number' ? ` / ${d(m.day_cap)}` : ''}`);
-        if (typeof m.hour_rate === 'number') phan.push(`≈ ${d(m.hour_rate)}/giờ`);
-        $('den-chi-phi').textContent = phan.length ? phan.join(' · ') : 'Chưa tính được chi phí.';
-        dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null };
+      case 'cost':
+        veChiPhi(m);
+        dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };
         break;
-      }
       case 'profile':
         $('ho-so').value = m.id;
         thongBao(`Đã chuyển sang hồ sơ ${m.name}.`);
@@ -634,7 +724,8 @@ const ketNoi = new KetNoi({
         for (const it of m.items ?? []) dongHoiThoai(it.turn, it.role).textContent = it.text + (it.interrupted ? ' (bị ngắt)' : '');
         break;
       case 'notice':
-        thongBao(m.message);
+        thongBao(CAU_THONG_BAO[m.code] ?? m.message);
+        dem.notice = [...(dem.notice ?? []), m.code].slice(-20);
         nhatKy(`notice ${m.code}: ${m.message}`);
         break;
       default:
@@ -649,25 +740,32 @@ function capNhatNut() {
   $('btn-bat-dau').disabled = dangChay;
   $('btn-dung-phien').disabled = !dangChay;
   $('btn-dung-tra-loi').disabled = !dangChay;
-  $('btn-chia-se').disabled = !!mh.stream;
+  $('btn-chia-se').textContent = mh.stream ? 'Chọn lại cửa sổ' : 'Chia sẻ cửa sổ';
+  $('btn-chia-se').title = mh.stream ? 'Chọn nội dung khác để chia sẻ.' : 'Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.';
   $('btn-dung-chia-se').disabled = !mh.stream;
   $('btn-tam-nhin').disabled = !mh.stream;
   $('btn-tam-nhin').textContent = mh.tamNhin ? 'Tiếp tục nhìn' : 'Tạm dừng nhìn';
+  $('btn-tam-nhin').title = mh.tamNhin ? 'Dùng hình mới từ cửa sổ đang chia sẻ.' : 'Ngừng lấy và gửi hình mới.';
   $('btn-gui-ngay').disabled = !mh.stream;
   $('btn-tam-nghe').disabled = !mc.stream;
   $('btn-tam-nghe').textContent = mc.tamNghe ? 'Tiếp tục nghe' : 'Tạm dừng nghe';
+  $('btn-tam-nghe').title = mc.tamNghe ? 'Trợ lý có thể nghe bạn trở lại.' : 'Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại.';
   $('btn-ghi-thu').disabled = !mc.stream || !!mc.ghi;
   $('o-chu').disabled = !dangChay;
   $('btn-gui-chu').disabled = !dangChay;
-  $('den-phien').textContent = dangChay ? 'Đang chạy' : (mc.soGoi ? 'Đã dừng' : 'Chưa bắt đầu');
-  $('den-nghe').textContent = !mc.stream ? 'Micro tắt' : mc.tamNghe ? 'Đã tạm dừng nghe' : 'Đang nghe';
-  $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${GIA ? 'nguồn giả' : 'cửa sổ đã chọn'}`;
+  $('den-nghe').textContent = !mc.stream ? (mc.soGoi ? 'Đã dừng phiên' : 'Chưa bắt đầu') : mc.tamNghe ? 'Đã tạm dừng nghe' : 'Đang nghe';
+  // Tên cửa sổ chỉ hiện trên trang, không gửi đi.
+  $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${mh.tenNguon || 'cửa sổ đã chọn'}`;
+  veXuLy();
 }
 
 $('btn-bat-dau').onclick = () => batDau('button');
 $('btn-dung-phien').onclick = () => dungPhien('button');
 $('btn-dung-tra-loi').onclick = () => dungTraLoi('button');
-$('btn-chia-se').onclick = chiaSe;
+$('btn-chia-se').onclick = async () => {
+  if (mh.stream) dungChiaSe();   // "Chọn lại cửa sổ"
+  await chiaSe();
+};
 $('btn-dung-chia-se').onclick = dungChiaSe;
 $('btn-tam-nhin').onclick = () => datTamNhin(!mh.tamNhin, true);
 $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
