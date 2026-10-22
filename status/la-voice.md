@@ -42,3 +42,6 @@
 - 2026-10-22 19:39 xong L-17/L-22 phía voice (c9a3295, contract 8f2880b), bridge (319757f); 105 test pass. Cần la-frontend: turn_commit, turn_pending, nối make_voice_factory, truyền t_ms vào feed_mic. Tiếp: kế hoạch đo full-duplex GĐ3
 - 2026-10-22 19:43 xong chuẩn bị GĐ3 full-duplex (7ba5cb7): cờ half_duplex=false + threshold_while_speaking, trace xác suất VAD (vad_trace_path, chỉ số), duplex_sweep, engine TTS fixture 0đ, cue_prompter; kế hoạch docs/spike/full-duplex-plan.md (M1 tự ngắt, M2 bắt nói chen, M3 WER câu nói chen, M4 media). 110 test pass
 - 2026-10-22 19:44 bắt đầu: nạp sẵn và làm nóng (Whisper/Silero/Piper), health/ready cho voice, chạy thử 30 phút theo dõi VRAM
+- 2026-10-22 19:49 xong warmup/health (b2ac9dd) + số đo khởi động (voice.md mục 6): STT lượt đầu 734–751 ms → 534–549 ms nhờ làm nóng; Piper câu đầu ~1,2 s → 19–27 ms; warmup 4,2–4,5 s; VRAM 2.180 MiB. L-24: VoiceConfig.from_toml + config.example.toml, đã báo la-brain. Đang chạy soak 30 phút
+- 2026-10-22 20:01 full-duplex sau cờ: echo_tail_ms + set_half_duplex (a8adda6); L-25 bỏ giới hạn độ dài lượt (5a175b5). 115 test không GPU pass. Soak 30 phút đang chạy: tới phút 12, 1.275 lượt, VRAM process đứng yên 2.180 MiB, RSS ~1.000 MiB
+- 2026-10-22 20:05 thêm server/voice/requirements.txt (0f9b226), pip --dry-run trên venv trống: giải được, exit 0

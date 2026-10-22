@@ -1,59 +1,50 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 19:44:42 +0700.
+Cập nhật: 2026-10-22 20:09:32 +0700.
 
 ## Đang làm và tiến độ
 
-- T4.5 đã hoàn thành phần soạn theo thiết kế GĐ1 được chủ dự án duyệt, chuyển `review`; HEAD `e4be9280e615c544ff0a207b08d62dab8a031428`, nhánh `la-po`.
-- Worktree `/home/duckcy/work/live-assistant/.worktrees/la-po` sạch sau commit. Không gộp vào main, không push, không sửa code thuộc người khác.
-- Đã đọc trực tiếp quyết định L-17..L-22 ở cây chính và nhận chỉ đạo la-lead. Q1/Q3 đã chốt, không còn để cờ chờ duyệt trong tài liệu hiện hành.
+- T4.5 (`e4be928`) và T4.7 (`3a774a1`) đã được la-lead review đạt và gộp.
+- T4.9 hoàn thành phần tài liệu, chuyển `review`: `7d0f792d25b04e2d9b74d734ae6c8ff597569d2c`.
+- Nhánh `la-po`, worktree `/home/duckcy/work/live-assistant/.worktrees/la-po`; đã merge main fast-forward tới `c3aa3b0` trước khi làm. Worktree sạch sau commit; không gộp main, không push, không merge nhánh WIP.
+- `docs/ops-runbook.md` nằm ngoài docs/spec nhưng được user/la-lead giao trực tiếp ở T4.9; chỉ tạo đúng tệp này, không sửa ops/ hoặc code của agent khác.
 
-## Đồng bộ main và chuỗi commit bàn giao
+## Hai tệp bàn giao
 
-- Gộp main lần đầu bằng fast-forward tới `5a1daaa`.
-- `cc44d73`: đồng bộ acceptance/ui-copy/voice-commands theo L-11..L-14 trước khi có thay đổi duyệt mới.
-- `aa4beee`: merge main tới parent `2435831`, không xung đột.
-- `af82851`: tạo g2-quickstart.md và cập nhật kịch bản T4.5 ban đầu.
-- `1f86604`: merge main tới parent `a314421`, không xung đột.
-- `e4be9280e615c544ff0a207b08d62dab8a031428`: bản cập nhật cuối cùng theo L-17..L-22, sửa L-14b và thay mọi trạng thái duyệt cũ.
-- Nhờ la-lead **review/gộp nhánh la-po**. Nếu cherry-pick, cần chuỗi cc44d73, af82851 rồi e4be928; chỉ lấy e4be928 sẽ thiếu commit tạo quickstart. Bản cuối trên HEAD thay phần công thức/chờ duyệt của các commit trước.
+1. `docs/spec/g4-trial-log.md` (88 dòng): mẫu ba ngày làm việc liền, ≥60 phút/≥30 lượt/ngày/có nhìn màn hình theo G4-01/G4-02 và L-18. Có metadata đợt thử, bảng3ngày, chi tiết từng ngày, bảng sự cố/can thiệp tay và tổng kết. Mọi kết quả để chưa ghi/chưa đánh giá, không số0 giả. Phân biệt thao tác dùng thường với thao tác cứu app, vẫn ghi mọi lần khởi động lại tay; tiền chưa biết không cộng như0. Giữ riêng độ trễ turn_final/roundtrip và số tham khảo speech_end.
+2. `docs/ops-runbook.md` (103 dòng/1133 từ): nguồn ops/TEAM-UP.md, ops/watchdog-README.md, docs/decisions.md. Bảy mục: phạm vi, reboot/Herdr/team-up, quota, watchdog, model/giọng/micro, dừng/resume team, ghi nhận sau thao tác.
 
-## Năm tài liệu ở trạng thái cuối
+## Nội dung vận hành quan trọng
 
-1. `docs/spec/g2-quickstart.md`: 32 dòng/571 từ theo khoảng trắng, khoảng một trang; Firefox/127.0.0.1:8770, hồ sơ Chung, cửa sổ mẫu/con trỏ thật, chờ 5 giây và gửi ngay, hai mức dừng, lịch 18–20 phút, chữ tạm gửi đi/tiền soạn nền hủy vẫn tính, ngưỡng GĐ2 và giọng thật đã duyệt.
-2. `docs/spec/g2-owner-session.md`: chốt theo L-17..L-22; giữ 30 thẻ R1-A..R3-J và WER 30 câu/379 từ; thêm thao tác ở R1-A (ngừng/nói tiếp/chờ 5 s), R1-B/R1-D (xong/hết), R2-A/R2-B (Enter/Space); kiểm tra giới hạn bằng fake trước, không đốt tiền thật để chạm trần trong buổi owner. Cấu hình, model thực tế, hai số độ trễ và tiền mọi bản hủy đều phải ghi.
-3. `docs/spec/acceptance.md`: giữ 17 mã tiêu chí; L-18 đã duyệt toàn bộ ngưỡng từng đề xuất; L-19 GĐ3 thường ≤3,5 s/nghĩ kỹ ≤10 s. Theo L-21, chính thức tính `playback_start_ms - turn_final_ms + device_roundtrip_ms`; vẫn báo thêm số từ speech_end_ms. Theo L-14b, giữ output riêng với roundtrip, measured/estimated/null, không dùng số thiếu thành 0 hoặc tính đạt. Có ma trận chờ/gửi ngay/soạn/hủy.
-4. `docs/spec/ui-copy.md`: đếm ngược chờ nói tiếp, đặt lại khi nói tiếp, trạng thái chuẩn bị chưa phát, Gửi ngay/Enter/Space/xong/hết, giới hạn soạn không đồng nghĩa micro đã tắt, tiền soạn bị hủy; không đọc đếm ngược qua TTS. Giữ L-10 rõ Hủy câu trả lời khác Dừng phiên.
-5. `docs/spec/voice-commands.md`: từ 14 lên **15 ý định**, thêm VC-15 gửi ngay. Không cắt từ trong “công việc chưa xong”, “dung lượng đã hết” hoặc lời trích; chỉ bỏ marker cuối câu có chủ ý. Enter/Space không chặn ô nhập/bộ gõ/hộp thoại và không gửi lặp. Cập nhật model/ngưỡng/soạn nền, giữ đúng ID L-08.
-
-## Giới hạn và trạng thái đã chốt
-
-- L-17: end_of_turn_silence_ms=5000, speculative_stt=true, chữ/byte TTS chỉ đệm RAM, không phát trước turn_final_ms; nói tiếp dưới 5 s vẫn cùng lượt và hủy bản cũ.
-- L-22: STT tạm 450 ms; soạn khi ngừng ≥700 ms và chữ đổi; mỗi revision ≤2 attempt, mỗi phiên ≤2 request LLM đồng thời, mỗi lượt ≤4 bản soạn nền/20đ, vượt thì ngừng soạn nền và chỉ soạn một bản lúc chốt. Tiền mọi bản hủy vẫn tính.
-- L-18 duyệt cỡ mẫu/độ đúng/phục hồi/tạm dừng; L-19 nghĩ kỹ 10 s; L-20 micro đã do la-lead hạ 50%, tôi không đổi; L-21 đổi điểm bắt đầu đo.
-- Giữ gợi ý Whisper NestWidget bốn tên ở manifest; bộ WER không đổi, chờ đo giọng thật để chốt chất lượng gợi ý.
+- Theo L-15: la-team.service đã được cho enable, không tự coi README cũ ghi chưa bật là trạng thái hiện tại; kiểm tra systemd/journal khi vận hành. Mở Herdr sau đăng nhập, team-up chờ tối đa20phút; resume đúng ID/model/effort/cờ, cần output mới. Không hứa ≤10phút từ reboot nếu Herdr chưa mở.
+- Quota: ghi giờ/reset/timezone, rõ giờ thì reset+2phút, chưa rõ/thử chưa thành công chờ30phút; nghi treo20+10phút. PO thay lead chỉ điều phối, không gộp/duyệt thiết kế.
+- Watchdog observe khác --notify; timer10phút, không spam prompt hoặc tạo timer thứ hai; đọc log/state tối thiểu, không raw pane.
+- Model/giọng app theo L-24 ở config/config.toml; model/effort/session agent do lead giữ trong ops/sessions.json. Không đổi lẫn hai loại. Lệnh thật --config, --fake, live-assistant.service/127.0.0.1:8770 ghi đúng; chưa kiểm chứng runtime launcher/schema/service trong phần việc này.
+- Micro: đúng lệnh `amixer -c 1 sset Capture 63`, kiểm bằng `amixer -c 1 sget Capture`; nêu100%/+30dB, ảnh hưởng app khác, không tự trả mỗi lần thoát. Hiện50% theo L-20; chỉ là hướng dẫn khi chủ dự án muốn trả mức cũ.
+- Dừng team: tắt đúng lịch trong phiên lead; disable --now la-watchdog.timer/la-team.service rồi stop la-watchdog.service trước khi yêu cầu agent lưu WIP/handoff và thoát. Stop unit oneshot không chứng minh agent đã thoát. Xác minh enabled/name/pane/session, bảo vệ pane cá nhân/w2/la-verify disabled; Ctrl+C chỉ đúng agent đã bàn giao idle/done, tối đa2lần, cần shell thật, không kill/đóng workspace. Lead cuối, báo thiếu chứng cứ nếu chưa xác nhận toàn bộ.
+- Resume sau yêu cầu chạy lại: Herdr đúng phiên, plan/apply, xác nhận output mới, enable la-team.service và enable --now la-watchdog.timer. Không tự resume khi chủ dự án vẫn yêu cầu dừng.
 
 ## Đã kiểm tra gì
 
-- Đối chiếu quyết định mới ở cây chính, đọc lại thay đổi và rà không còn nhãn Q1/Q3 chờ duyệt hoặc speculative=false trong năm tài liệu hiện hành.
-- Kiểm tra Python: năm tệp UTF-8, dấu xuống dòng/khoảng trắng/bảng Markdown; 17 mã tiêu chí duy nhất, 15 mã VC đủ cách nói/hành vi/câu đáp/dễ nhầm; bốn ID khớp manifest.
-- Kiểm tra đủ 5 s/STT450/soạn700/chữ đổi, giới hạn 2/2/4/20đ, hai công thức đo, marker/phím/chống nhận nhầm. Quickstart ≤600 từ theo khoảng trắng.
-- Đối chiếu bộ QA đã gộp: 30 lượt hồ sơ Chung, 3 lượt con trỏ thật, các mã được dùng còn tồn tại. WER vẫn 30 câu/379 từ; manifest NestWidget vẫn đúng bốn tên. Không sửa fixture/đáp án.
-- `git diff --cached --check` và `git show --check`: đạt. Worktree sạch.
-- Chưa chạy app thật, kiểm thử ý định/runtime, gửi ngay, đo click, giọng thật hoặc buổi nghiệm thu. Không thay số chưa đo bằng kết quả tài liệu.
-- Không đọc key, không gọi API ShopAIKey, không cài gói, không đổi thiết bị/micro. Chi phí API phần việc này: 0đ.
+- Đọc các nguồn được giao và unit/script shell hiện có; không thực thi chúng.
+- Python kiểm UTF-8, khoảng trắng, bảng/code fence/link; ba dòng ngày1/2/3 đúng và đều chưa ghi/chưa đánh giá; không số0 giả trong dữ liệu.
+- Kiểm đủ trường phút/lượt/sự cố/can thiệp/tiền/tổng kết, G4-01/G4-02 và mốc latency đúng.
+- Kiểm tên unit/config/lệnh micro, reset+2/retry30; thứ tự stop monitor trước prompt agent, trước phím thoát, lead cuối; có lưu ý oneshot khác agent-exit và scope protected/disabled.
+- Mọi lệnh trong khối bash không chứa sudo/rm/kill hàng loạt/reboot. Đây là rà nội dung, không chạy các lệnh trong runbook.
+- `git diff --cached --check` trước commit và `git show --check` sau commit: đạt. Worktree sạch.
+- Chưa có nhật ký ba ngày thật; chưa chạy reboot, quota-resume, watchdog notify, shutdown team, khôi phục micro hoặc launcher/service/config mới.
+- Không đọc key, gọi API, cài gói, đổi micro/thiết bị/service hoặc dừng agent. API phần việc này0đ.
 
 ## Lệnh kiểm tra lại
 
 ```bash
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check e4be9280e615c544ff0a207b08d62dab8a031428
-git -C /home/duckcy/work/live-assistant/.worktrees/la-po diff --stat a314421..e4be9280e615c544ff0a207b08d62dab8a031428 -- docs/spec
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --check 7d0f792d25b04e2d9b74d734ae6c8ff597569d2c
+git -C /home/duckcy/work/live-assistant/.worktrees/la-po show --stat 7d0f792d25b04e2d9b74d734ae6c8ff597569d2c
 git -C /home/duckcy/work/live-assistant/.worktrees/la-po status --short --branch
-wc -w -l /home/duckcy/work/live-assistant/.worktrees/la-po/docs/spec/g2-quickstart.md
 ```
 
 ## Bước tiếp theo
 
-- Đã gửi la-lead HEAD và chuỗi commit qua Herdr; đọc lại thấy báo cáo trong hàng đợi của la-lead, ô nhập không còn chứa báo cáo. Chờ review/gộp và chuyển brain/voice/frontend/QA phần L-17..L-22 cùng thao tác buổi nghiệm thu.
-- la-qa/la-voice thực hiện kiểm thử và phép đo thiết bị; la-lead chuẩn bị bản tích hợp chạy 10 phút trước khi mời chủ dự án. T4.5 không tự tuyên bố runtime đã sẵn sàng.
-- Tôi tiếp tục phần việc được la-lead giao; mọi quyết định cần chủ dự án vẫn đi qua la-lead.
+- Đã gửi la-lead commit T4.9 qua Herdr để review/gộp; đã đọc lại pane w1:pH, thấy nguyên thông điệp và ô nhập trống. Runbook cần người vận hành xác nhận khi thực sự chạy, không lấy kiểm tài liệu làm bằng chứng vận hành.
+- Điền mẫu ngày dùng thử thật khi GĐ4 sẵn sàng; còn thiếu thì giữ chưa ghi, chưa kết luận đạt3ngày hoặc dừng toàn bộ team.
+- Tôi tiếp tục nhiệm vụ được giao; không thực hiện các thao tác stop/reboot/micro chỉ vì có trong tài liệu.

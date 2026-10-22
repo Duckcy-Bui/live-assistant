@@ -9,41 +9,55 @@
 <body>
   <header>
     <h1>Live Assistant</h1>
-    <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ. Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”.</p>
+    <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ.</p>
     <p id="che-do" class="ghi-chu"></p>
   </header>
 
+  <details id="gioi-thieu" class="khoi" open>
+    <summary>Trước khi bắt đầu</summary>
+    <ul class="gioi-thieu">
+      <li>Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”.</li>
+      <li>Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung.</li>
+      <li>Trợ lý chỉ thấy hình được gửi từ cửa sổ hoặc màn hình bạn chia sẻ, không thấy mọi thứ trên máy.</li>
+      <li id="rieng-tu">Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới <b id="noi-xu-ly">…</b>. Chữ câu trả lời được gửi tới <b id="noi-doc">…</b>. Mặc định không lưu hình màn hình trên máy.</li>
+      <li>Nên chọn một cửa sổ và đóng nội dung riêng tư trước khi chia sẻ.</li>
+      <li>Tạm dừng ngăn gửi dữ liệu mới. Dữ liệu đã gửi trước đó không thể thu hồi.</li>
+    </ul>
+  </details>
+
   <section class="khoi den" aria-live="polite">
+    <span><b>Hệ thống</b> <span id="den-he-thong">Đang kiểm tra…</span></span>
     <span><b>Kết nối</b> <span id="den-ket-noi">Đang kết nối…</span></span>
-    <span><b>Phiên</b> <span id="den-phien">Chưa bắt đầu</span></span>
     <span><b>Nghe</b> <span id="den-nghe">Chưa bắt đầu</span></span>
     <span><b>Nhìn</b> <span id="den-nhin">Chưa chia sẻ cửa sổ</span></span>
-    <span><b>Xử lý</b> <span id="den-xu-ly">–</span></span>
+    <span><b>Xử lý</b> <span id="den-xu-ly">Chưa bắt đầu</span></span>
     <span><b>Chi phí</b> <span id="den-chi-phi">Chưa tính được chi phí.</span></span>
+    <span id="den-chi-phi-them" class="ghi-chu"></span>
   </section>
 
-  <section class="khoi">
+  <section class="khoi" id="vung-dieu-khien">
     <div class="nut">
       <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
-      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát. Tiền đã phát sinh vẫn được tính.">Dừng phiên</button>
-      <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ; bạn có thể hỏi câu mới. Phím tắt: Esc.">Dừng câu trả lời (Esc)</button>
+      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút hoặc phím tắt.">Dừng phiên</button>
+      <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng.">Hủy câu trả lời</button>
       <span class="ngan"></span>
-      <button id="btn-chia-se">Chia sẻ cửa sổ</button>
+      <button id="btn-chia-se" title="Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.">Chia sẻ cửa sổ</button>
       <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
-      <button id="btn-tam-nhin" disabled>Tạm dừng nhìn</button>
-      <button id="btn-tam-nghe" disabled>Tạm dừng nghe</button>
-      <label>Hồ sơ việc <select id="ho-so"></select></label>
+      <button id="btn-tam-nhin" disabled title="Ngừng lấy và gửi hình mới.">Tạm dừng nhìn</button>
+      <button id="btn-tam-nghe" disabled title="Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại.">Tạm dừng nghe</button>
+      <label title="Chọn cách trợ lý hỗ trợ bạn. Đổi hồ sơ để tập trung vào việc đang làm.">Hồ sơ việc <select id="ho-so"></select></label>
     </div>
-    <p id="thong-bao" class="thong-bao" role="status"></p>
     <p id="dem-nguoc" class="dem-nguoc" role="status" hidden>
-      Đang chờ bạn nói tiếp… <b id="dem-nguoc-giay"></b>
-      <button id="btn-gui-ngay-luot" type="button">Gửi ngay</button>
-      <span class="ghi-chu">(Enter / Space)</span>
+      <span id="dem-nguoc-chu"></span>
+      <button id="btn-gui-ngay-luot" type="button" title="Enter/Space trên vùng điều khiển, hoặc nói “xong”/“hết” ở cuối câu để gửi ngay.">Gửi ngay</button>
     </p>
+    <p id="soan-nen" class="ghi-chu" role="status" hidden></p>
+    <p id="thong-bao" class="thong-bao" role="status"></p>
   </section>
 
   <section class="khoi">
     <h2>Hội thoại</h2>
+    <p class="ghi-chu">Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng.</p>
     <ol id="hoi-thoai"></ol>
     <form id="form-chu">
       <input id="o-chu" type="text" maxlength="4000" placeholder="Hoặc gõ câu hỏi rồi Enter" disabled>

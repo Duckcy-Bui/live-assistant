@@ -13,3 +13,5 @@
 2026-10-22T19:26:55+07:00 la-lead cron: 5/5 la-* đang chạy GĐ2 (T4.1–T4.5); không có quota/chặn/treo; chờ chủ dự án trả lời Q1–Q4 (GĐ1)
 2026-10-22T19:36:16+07:00 la-lead cron: 5/5 la-* đang chạy GĐ2 (voice bridge 319757f xong, brain T4.1, frontend T4.3, qa T4.4, po T4.5); không có quota/chặn/treo
 2026-10-22T19:46:17+07:00 la-lead cron: 5/5 la-* đang chạy (brain T4.1 L17/L22, voice warmup/health, frontend T4.3+turn_commit, qa T4.4, po T4.7); la-qa "treo" 19:44 là báo nhầm, đã giao sửa watchdog
+2026-10-22T19:48:33+07:00 la-lead: cherry-pick watchdog 81b4800 → main ec3367e (giảm báo treo nhầm), không gộp nhánh la-qa (L-23)
+2026-10-22T20:08:23+07:00 la-lead T4.6: .venv chung tạo xong (2,7 GB); main 200/202 test pass; lỗi tích hợp: voice test first_audio_sent_ms, brain app_adapter thiếu, Whisper gọi HF lúc khởi động; fake mode chạy được 127.0.0.1:8770
