@@ -1,6 +1,7 @@
 from dataclasses import replace
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 
 from server.brain.config import load_config, ConfigError
@@ -27,7 +28,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(cfg.session_policy.max_drafts,4)
         self.assertEqual(cfg.session_policy.speculative_cap_vnd,40)
         self.assertEqual(cfg.cost['daily_vnd'],20000)
-        self.assertEqual(cfg.tts['chain'][0]['voice'],'coral')
+        self.assertEqual(cfg.tts['chain'], tomllib.loads(self.content)['tts']['chain'])
     def test_reject_network_exposure_secret_paths_and_higher_caps(self):
         for old,new in [('127.0.0.1','0.0.0.0'), ('~/.config/shopaikey/key','/tmp/key'),
                         ('daily_vnd = 20000','daily_vnd = 20001'), ('settle_ms = 700','settle_ms = 450'),
