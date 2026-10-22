@@ -55,3 +55,5 @@
 - 2026-10-22T21:57:54+07:00 T4.12 report e606f3e xong; HOLD API lại. Bắt đầu tiếp T5.7 offline, merge main đã review để retest T5.8; không giữ GPU/server.
 
 - 2026-10-22T22:03:19+07:00 T5.7 xong, chờ review af306af: 150 test lệnh nói PASS offline, không lỗi mới; C1/C2 control đã được T5.8 sửa. Tiếp test ngân sách T4.25 khi main gộp. HOLD API/GPU.
+
+- 2026-10-22T22:04:49+07:00 Bắt đầu T5.13 trên main88e32ec đã có T5.6: test observer/budget fake-clock offline và40fixture20nói20im, chưa modelthật/chưaAPI/GPU. T4.25 chờleadgộp đểđổi1testintegration.
