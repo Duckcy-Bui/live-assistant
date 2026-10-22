@@ -65,3 +65,5 @@
 - 2026-10-23 00:27:46 +0700 — Bắt đầu T5.29: chỉ PROJECT-RULES.md trên la-po, theo L-27..L-37; giữ mã, ngắn, tách tiền thật/ước tính, GĐ2 tự test/chưa nghiệm thu và các việc chờ chủ dự án. Không API/server/GPU; lead review trước khi gộp.
 
 - 2026-10-23 00:32:23 +0700 — Xong T5.29, chờ lead review: 1d1e3f0, chỉ PROJECT-RULES.md. Giữ 53 mã mục đúng thứ tự, E/R/Q/S nguyên byte. Cập nhật Haiku/VieNeu, 40đ, tiền ~17.450đ tại mốc L-36 (chưa chốt cuối ngày), 2 sự cố hủy tách đã rõ/nghi vấn, GĐ2 tự test/chưa nghiệm thu và 5 nhóm chờ chủ dự án. UTF-8/bảng/link/phạm vi/diff đạt; v4 nguyên/chưa main. Không API/server/GPU/model/thiết bị/key, 0đ.
+
+- 2026-10-23 00:35:12 +0700 — Tiếp tục T5.29 theo review mới: L-38/L-39 đã duyệt, L-40 chọn (b), bỏ khỏi mục chờ; thêm key riêng; sửa nghi vấn tiền shared key theo ảnh usage la-lead báo. Bổ sung ui-copy Cài đặt theo L-41, mặc định tắt/mở sẵn sau buổi G2. Sẽ gửi hash thay 1d1e3f0 chưa gộp; vẫn HOLD API.

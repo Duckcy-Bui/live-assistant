@@ -1,8 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 00:32:23 +0700.
+Cập nhật: 2026-10-23 00:35:12 +0700.
 
-## T5.29 xong — CHERRY-PICK RIÊNG, CHỜ LEAD REVIEW
+## T5.29 ĐANG SỬA THEO REVIEW L-38..L-41 — KHÔNG PICK HASH CŨ
+
+- Lead chưa gộp 1d1e3f0, yêu cầu gửi bản mới thay thế. Đang sửa PROJECT-RULES.md và ui-copy mục 15 theo L-41. Q1–Q8 đã duyệt, (b) đã chọn; cả hai tính năng mặc định tắt, chỉ mở sẵn sau buổi G2. Tiền key chung chưa tách LA; nghi chương trình khác gọi gemini-2.5-flash, phí hủy Sonnet vẫn chưa xác nhận. HOLD không đổi, thêm việc key riêng. Sẽ amend commit T5.29 để lead chỉ cherry-pick một hash mới đầy đủ; không sửa code/API/GPU.
+
+## Bản T5.29 trước review mới (1d1e3f0, chưa gộp)
 
 - **1d1e3f01f21f2be4b5e37f9f769de7eb8bae9a3b**, chỉ PROJECT-RULES.md trên nhánh la-po; sửa file gốc theo giao việc rõ của lead. TASKS review. Giữ đủ **53 mã mục đúng thứ tự**, E/R/Q/S nguyên byte. Không đụng code cây chính hoặc phần soak.
 - B3/B9: Sonnet tạm tắt, cả nghĩ kỹ/kĩ dùng Haiku; B4 VieNeu chính Ngọc Huyền → gpt-4o-mini-tts shop → Piper, chữ vẫn ra ngoài nếu shop request mở. B6/B8: hình mới nhất/cache/lượt so sánh L-33, soạn nền 40đ L-27. A1 phiên liên tục L-34; C2 bảng tiền L-35; C3 HOLD vẫn giữ qua ngày mới.

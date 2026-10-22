@@ -66,3 +66,7 @@
 2026-10-23T00:16:46+07:00 — Bắt đầu T4.42: plan + prototype Sonnet sau cờ tắt, trần lượt và delayed Haiku/drain; chỉ offline, chưa gộp. HOLD API/GPU/8770.
 
 2026-10-23T00:26:38+07:00 — Xong plan/prototype T4.42 82cdf762c92f922faf5fd7ee828034b31f60def5, CHƯA GỘP. sonnet_enabled=false, sonnet_fallback=false; Sonnet sau final, fallback sau N, drain L36, cap chung LLM/TTS 100đ là đề xuất chưa duyệt. 262 test +127 subtest PASS,24,51s; không API/GPU/8770.
+
+2026-10-23T00:33:17+07:00 — Đã nhận/đọc decisions L-38/L-39/L-40: observe/memory đã duyệt ngưỡng nhưng mặc định tắt, inhibit=suspend thuộc app. Ghi nhận lead báo usage gemini-2.5-flash cùng key; nguyên nhân T4.29 chưa xác nhận. HOLD API giữ nguyên; T4.41/42 chưa gộp, không đổi code/cờ.
+
+2026-10-23T00:36:15+07:00 — Bắt đầu patch riêng comment config memory/observe theo L-38/L-39/L-41; giữ false, không đổi runtime.

@@ -103,3 +103,7 @@
 - 2026-10-23T00:25:34+07:00 Bắt đầu GẤP T4.44: sửa6kỳvọng VC14 cũ; giữ master memory=false, không lưu/VC12/tácđộngngoàiý. Đã chuyển2raws520-2345,s520-r1 từcâychínhvàoQAbench/results;khôngcònrawuntrackedmain. T5.11testtạmchờ,T5.20retrychờT4.43+GOmới,API0/GPU0.
 
 - 2026-10-23T00:28:33+07:00 T4.44 xong085f3db:150testlệnhnóiPASS/2.81s,toàn459PASS/7.39s. VC14masterfalse:disabled,khôngkho/nháp/API/TTS/tiền;compoundbáolỗirồidừngtheospec,memory_summarykhôngdừng. 2rawđãchuyểnQA/ignore. Chờleadgộp;API0/GPU0.
+
+- 2026-10-23T00:33:35+07:00 NhậnL38/L39/L40:duyệtngưỡngobserve/memory,inhibit=suspend,giữmặcđịnhtắt. Cậpnhậtghi chúQA vềT4.29delta keydùngchung,khôngquyphíSonnet/chấmcostriêngLA. VẫnHOLDAPI/GET0,GPU0;chỉdocs.
+
+- 2026-10-23T00:35:56+07:00 QA cậpnhật6f13198: L38duyệtbộobserve nhưng40camodelvẫnUNRUN;L40suspend;G203T4.29UNASSESSEDriêngLA vìkeydùngchung. GiữrawJSON/within_10pctfalse,khôngquy6.840đchoSonnet.4fixturetestsPASS/SHAkhớp. Configmemory/observevẫnfalse;HOLDAPI/GET0/GPU0.
