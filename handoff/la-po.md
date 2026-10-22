@@ -1,8 +1,10 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 19:21:44 +0700.
+Cập nhật: 2026-10-22 19:27:27 +0700.
 
 ## Đang làm và tiến độ
+
+- Đang làm T4.5: g2-quickstart.md một trang và đồng bộ kịch bản theo L-11..L-14. Đã merge main lần đầu tới 5a1daaa, commit tài liệu cc44d73, merge main lần hai aa4beee (main parent 2435831), không xung đột. Thiết kế và Q1/Q3 chưa duyệt; giữ cấu hình và tiêu chí chờ quyết định, không tự chốt.
 
 - T1.5 (`ee827a5`), T2.4 (`dbfe4fa`), T2.4b (`a7a4e61`) đã được la-lead review đạt và gộp theo thông báo.
 - T3.1 xong phần soạn, trạng thái `review`: commit `985add6`.

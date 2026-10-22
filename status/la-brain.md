@@ -10,3 +10,5 @@
 - 2026-10-22T19:21:26+07:00 — T2.2 review c4cedd2: 16 test brain PASS; 24 lượt phân bố + 1 probe Haiku5.5 (503 không channel). Chi phí 62,2037đ estimated + 104,169đ reserved unknown =166,3727đ ≤300đ. Contract đề nghị L-11 đã cập nhật theo bench. Bắt đầu T0.3b, không bật service.
 
 - 2026-10-22T19:25:19+07:00 — T0.3b review ce8fc4e: 19 test ops PASS; systemd-analyze verify PASS; chưa bật service/reboot. Đã merge main vào la-brain theo chỉ đạo. Tiếp đồng bộ L-13/L-14 và chuẩn bị GĐ2 offline.
+
+- 2026-10-22T19:27:43+07:00 — Bắt đầu T4.1 sau merge main; runtime async/hedge/ledger/orchestrator, test offline trước 1 lượt API thật theo task.

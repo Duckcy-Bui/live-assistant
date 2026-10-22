@@ -7,3 +7,4 @@
 - 2026-10-22T19:07:40+07:00 — T0.2b hoàn tất, commit dd82422, 76 test pass; chờ lead gộp parser vào main. Bắt đầu T2.5 kế hoạch test và bộ ảnh giả/đáp án/chấm trong tests/fixtures/g2/ theo g2-owner-session.md.
 - 2026-10-22T19:21:22+07:00 — T2.5 hoàn tất chờ review, commit 32fab7a: kế hoạch GĐ2 + 26 PNG giả, 20 ca hướng dẫn/10 ca giới hạn/30 lượt owner có đáp án; template chưa đo. 82 test pass; xem contact sheet + ảnh controls đủ cỡ; diff check sạch; chưa chạy model/buổi owner, API 0đ.
 - 2026-10-22T19:24:10+07:00 — Bắt đầu GĐ2 QA theo L-11–L-14: merge main vào la-qa, cập nhật plan và công cụ đo/kiểm trace offline; không gọi API thật khi thiết kế đang chờ duyệt.
+- 2026-10-22T19:27:19+07:00 — Nhận T4.4, merge main 9bf9ab4; 39/39 test WS fake pass (10,60 s). Đang bộ đo trace L-14 + click offline, đã báo voice/lead về phân biệt roundtrip và output latency.
