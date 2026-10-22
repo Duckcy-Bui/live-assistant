@@ -73,7 +73,7 @@ def main():
         keys = ['elapsed_s', 'generation', 'generation_age_s', 'server_rss_mib', 'browser_rss_mib',
                 'vram_mib', 'whisper_vram_mib', 'worker_vram_mib']
         with (args.out_dir / 'resources.csv').open('w') as file:
-            writer = csv.DictWriter(file, fieldnames=keys)
+            writer = csv.DictWriter(file, fieldnames=keys, lineterminator='\n')
             writer.writeheader()
             writer.writerows({key: sample.get(key) for key in keys} for sample in report.get('samples', []))
     else:
