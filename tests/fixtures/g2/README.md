@@ -56,9 +56,10 @@ Chấm thủ công theo ý nghĩa, không so khớp nguyên văn hay dùng model
 
 Mỗi ca xem `must_include`, `critical_errors`, `setup` trong manifest. Lỗi thông tin
 quan trọng ở bất kỳ ca nào phải báo riêng; không bù bằng điểm tốt của ca khác.
-Theo acceptance.md, ngưỡng **đề xuất** là ≥18/20 hướng dẫn đúng và không có bịa
-chi tiết quan trọng trong cả 20; 10/10 ca giới hạn đạt. Các ngưỡng này chờ chủ dự
-án duyệt thiết kế theo L-04. Không gán PASS nghiệm thu chỉ vì cấu trúc bộ ảnh hợp lệ.
+Theo acceptance.md và **L-18 đã duyệt**, ngưỡng là ≥18/20 hướng dẫn đúng và
+không có bịa chi tiết quan trọng trong cả 20; 10/10 ca giới hạn đạt. Không gán
+PASS nghiệm thu chỉ vì cấu trúc bộ ảnh hợp lệ. L-21 đổi mốc độ trễ chính sang
+turn_final_ms, vẫn giữ số từ speech_end_ms để tham khảo.
 
 Hiện mới chuẩn bị nguồn/đáp án và kiểm tra render, chưa gọi model, chưa chấm độ
 đúng, chưa chạy buổi owner hay phép đo loa thật. Báo kết quả là **chưa đo**.

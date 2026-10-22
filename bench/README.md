@@ -80,3 +80,23 @@ nghiệm thu. Không trộn mock/live, thiết bị hoặc estimated/measured.
 Bộ click: bench/calibration/README.md. Lần này DSP đã được kiểm offline; chưa
 đo trên loa/micro và Browser backend iab không khả dụng. Báo cáo mock chỉ kiểm
 công cụ, không phải độ trễ thật của sản phẩm.
+
+## Chạy kiểm tra trên bản gộp
+
+```bash
+.venv/bin/python -m pip install -r tests/requirements.txt -r server/app/requirements.txt
+.venv/bin/python -m bench.run_g2_checks --root /home/duckcy/work/live-assistant --output bench/results/t4.4-main-baseline-20261022.json
+```
+
+Runner chỉ chọn QA offline, app WebSocket fake, brain runtime MockTransport và
+DSP click; component chưa có trong root giữ UNRUN. Test Python có audit hook
+chặn connect/bind/sendto ngoài 127.0.0.1/::1, DNS ngoài loopback và đọc key thật.
+Đây là bảo vệ trong process Python của các test đã chọn, không phải sandbox OS
+cho lệnh tùy ý/subprocess. Không thêm probe/API thật vào danh sách này.
+
+Cache/temp của runner nằm ở thư mục report .checks-work; không ghi raw log vào
+report. Ghi HEAD và tree trước/sau, dirty flag, counts/status. Nếu source tree
+đổi lúc test thì phải xem lại phạm vi bằng chứng. G2-01..05 vẫn UNRUN cho đến
+khi có lượt thật/loa/phiên10phút và đối soát; PASS các lớp fake không nghiệm thu.
+L-23: nhánh QA đang chứa runtimeWIP6eaad44; lead chỉ gộp cảQA sauT4.1. Test
+runtime ở QA không được mô tả là đã pass trên main trước khi code đó được gộp.

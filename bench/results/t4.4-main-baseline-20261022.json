@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-22T19:55:25+07:00",
+  "root": "/home/duckcy/work/live-assistant",
+  "source_head_before": "ec3367e7c98fcc804d1b22a3e86727d0b82d7719",
+  "source_trees_before": {
+    "tests": "05ad38ab545924d27c2695261b9d15c3fb5b2031",
+    "bench": "2b635d7ba9f530001e10afb4dc08697ad19fa640",
+    "server/app": "eefec2e2414ad4b17c3080941a1d9f4f081763f7",
+    "server/brain": "4c064e69c3b27139aac224c725ca8b727f96fc11"
+  },
+  "source_dirty_before": false,
+  "mode": "offline_and_local_fake",
+  "acceptance": "UNASSESSED",
+  "api_calls": 0,
+  "python_test_guard": "loopback_only_and_no_real_key_read",
+  "checks": [
+    {
+      "name": "qa_offline",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 89
+      }
+    },
+    {
+      "name": "app_fake_websocket",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 39
+      }
+    },
+    {
+      "name": "brain_runtime_mock",
+      "status": "UNRUN",
+      "reason": "component_not_in_tested_tree"
+    },
+    {
+      "name": "click_dsp_mock",
+      "status": "UNRUN",
+      "reason": "component_not_in_tested_tree"
+    }
+  ],
+  "source_head_after": "ec3367e7c98fcc804d1b22a3e86727d0b82d7719",
+  "source_trees_changed": [],
+  "g2_acceptance": {
+    "G2-01": "UNRUN",
+    "G2-02": "UNRUN",
+    "G2-03": "UNRUN",
+    "G2-04": "UNRUN",
+    "G2-05": "UNRUN"
+  },
+  "limitations": [
+    "fake_provider_not_model_quality",
+    "no_browser_or_device_proof",
+    "no_10_minute_owner_session",
+    "no_shop_usage_reconciliation",
+    "PRE_orchestrator_requires_runtime_tests"
+  ]
+}

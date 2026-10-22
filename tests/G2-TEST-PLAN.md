@@ -1,6 +1,6 @@
 # Kế hoạch test GĐ2 — T2.5
 
-Người chuẩn bị: la-qa, bản v2 theo L-11 đến L-22, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
+Người chuẩn bị: la-qa, bản v2 theo L-11 đến L-25, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
 quả test sản phẩm hoặc nghiệm thu.** Test fixture/watchdog xanh không chứng minh
 vòng voice → brain → loa đã chạy. Chưa gọi API thật trong công việc T2.5 này.
 
@@ -18,9 +18,9 @@ Các object ID dưới đây ghi lại đúng nội dung đã đọc để revie
 | `docs/contracts/websocket.md`, la-frontend | `14407e3ac4d1e030f5b90d44d82c64db9da99434` |
 | `profiles/manifest.toml`, main sau a7a4e61 | `c9f7471e3756e513ad19d3725de9a483ac07f2df` |
 | `docs/spec/g2-wer-script.tsv`, main sau a7a4e61 | `75cc5c523cf24bdb35679a89121b8cfc842a3b4d` |
-| `docs/decisions.md`, main gồm L-22 | `2f5303dfae0c8314d480ab23ca36a1f178361248` |
+| `docs/decisions.md`, main gồm L-25 | `f966d5398f03d35802a94c0b0a1303f562dbc15b` |
 
-Quyết định L-17–L-22 đã được chủ dự án duyệt và là căn cứ hiện tại nếu các
+Quyết định L-17–L-22 và phần làm rõ L-25 là căn cứ hiện tại nếu các
 contract/acceptance nền trong bảng chưa cập nhật kịp. L-18 duyệt các ngưỡng trước
 đây ghi đề xuất. Giao thức theo owner frontend; code/contract đang được đồng bộ,
 không tự sửa thư mục owner. L-10 tách interrupt/session_stop; L-13 tách ảnh gửi
@@ -28,7 +28,7 @@ lên khi đổi và ảnh cache kèm từng request; L-14 đặt tên mốc, L-1
 thiết bị, **L-21 lấy turn_final_ms làm mốc chính**, speech_end_ms là số tham khảo.
 
 L-11: Haiku 4.5 mặc định, hedge Haiku ở 3,9 s; chỉ dùng Sonnet cho nghĩ kỹ,
-hedge Haiku ở 5 s; không Gemini LLM. Deadline chữ đầu 8 s/attempt, cả lượt 12 s.
+hedge Haiku ở 5 s; không Gemini LLM. Deadline từng bản soạn 8 s chữ đầu/12 s tổng; final+12 s là chốt chặn riêng (L-25).
 L-12/L-16: TTS coral → Gemini TTS → Piper cục bộ. L-19: GĐ3 nghĩ kỹ ≤10 s,
 lượt thường ≤3,5 s. GĐ2 vẫn ≤6 s. Không suy ra các ngưỡng đã đạt từ bench cũ.
 
@@ -38,6 +38,12 @@ và chữ đã khác sau chuẩn hóa. LLM + byte TTS đầu soạn trong RAM, k
 trước final; nói tiếp thì hủy, chi phí vẫn ghi. L-22 giới hạn 2 attempt/revision,
 2 LLM active/session, 4 bản soạn/turn, trần prep 20đ/turn; chạm giới hạn thì
 ngừng soạn sẵn, chỉ soạn một bản cuối khi chốt. Không bỏ tiền của bản bị hủy.
+
+L-25 làm rõ deadline: mỗi bản soạn có 8 s chữ đầu/12 s tổng từ lúc request;
+promote giữ deadline cũ, không reset. Không có bản dùng được thì mở một bản tại
+final, có 8/12 s riêng. Người dùng chưa chốt có thể nói bao lâu cũng được;
+không lấy timer bản soạn để kết thúc lượt của người dùng. Thêm chốt chặn:
+final+12 s chưa phát gì thì báo lỗi ngắn và hủy tất cả request/buffer.
 
 ## 2. Các lớp bằng chứng
 
@@ -186,8 +192,9 @@ thì giữ G2-03 chưa đo, không kéo dài buổi chỉ để đợi usage.
 | PRE-08 | Prep total LLM+TTS+loser+unknown tới20đ/turn thì dừng prep. Reservation trước gọi, không đợi cost event sau mới chặn; bản final vẫn phải qua trần team |
 | PRE-09 | Discard: tiền LLM/TTS đã chạy vẫn có ledger entry (final/estimated/unknown). Unknown giữ reserve, event trùng không cộng đôi; tiền hiện UI, không refund/release miễn phí |
 | PRE-10 | Promote: phí prep được dùng đúng một lần, không nhân đôi khi final/ack/cost replay. TTS first API byte có thể trước final, nhưng tts_first_byte_ms xuống trang không trước final |
-| PRE-11 | Winner có text rồi lỗi không nối loser; primary401/403 không hedge; deadline8s/attempt,12s/turn không reset khi hedge; Haiku/Sonnet theoL11, không Gemini LLM |
+| PRE-11 | Winner có text rồi lỗi không nối loser; primary401/403 không hedge; mỗi bản soạn8s chữ đầu/12s tổng không reset khi hedge/promote; Haiku/Sonnet theoL11, không Gemini LLM |
 | PRE-12 | Tính báo cáo cả số latency từ final và speech_end; timeout/prep bị bỏ không được xóa khỏi mẫu/cost. Bản soạn xong sớm không chứng minh âm ra loa sớm trước final |
+| PRE-13 | L25: bản soạn hết hạn trước final vẫn được mở bản khác theoL22; promote lúc gần hạn không reset; không có bản dùng được mới tạo finalrequest8/12s riêng. Nói dài trước final không tự kết thúc; final+12s chưa audio phải lỗi ngắn/hủy hết |
 
 Các ca PRE phải gọi BrainEngine/BrainSession/ledger runtime thật với provider,
 speaker và clock giả có điều khiển. Không tự viết toy orchestrator để làm PASS.

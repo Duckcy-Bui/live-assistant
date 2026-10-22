@@ -72,6 +72,21 @@ def test_speculative_first_text_may_arrive_before_final():
     assert assess_turn(row(llm_first_text_ms=1200))["perceived_latency_ms"] == 3500
 
 
+def test_five_second_window_is_excluded_from_primary_but_retained_in_reference():
+    result = assess_turn(row(turn_final_ms=6000, llm_first_text_ms=3000,
+                             tts_api_first_byte_ms=4000, tts_first_byte_ms=6020, playback_start_ms=6100))
+    assert result["perceived_latency_ms"] == 300
+    assert result["latency_from_speech_end_ms"] == 5300
+    assert result["eligible_for_measured_check"]
+
+
+def test_prepared_tts_api_byte_before_final_is_allowed_but_sent_pcm_is_not():
+    result = assess_turn(row(turn_final_ms=6000, llm_first_text_ms=3000,
+                             tts_api_first_byte_ms=4000, tts_first_byte_ms=5900, playback_start_ms=6100))
+    assert result["perceived_latency_ms"] is None
+    assert "inverted_turn_final_ms_tts_first_byte_ms" in result["reasons"]
+
+
 def test_missing_milestone_keeps_incomplete_label():
     result = assess_turn(row(llm_first_text_ms=None))
     assert result["perceived_latency_ms"] == 3500 and not result["eligible_for_measured_check"]
