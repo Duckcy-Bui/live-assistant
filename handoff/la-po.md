@@ -1,10 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:19:36 +0700.
+Cập nhật: 2026-10-22 22:23:47 +0700.
 
-## Đã xong và đang chờ
+## Đang làm, đã xong và đang chờ
 
-- T5.14: **e90122df649f372e52ef92c2336bd80bee6e3a9c**, chỉ docs/spec/ui-copy.md. TASKS đã sang review; đã gửi la-lead và la-frontend qua Herdr. Đọc lại thấy lead có thông điệp trong hàng đợi/ô nhập trống; frontend đang làm, nguồn visible có ô nhập trống (không đọc lịch sử bằng cuộn khi agent đang chạy).
+- Ưu tiên T5.19 theo L-34/L-35: ui-copy/user-guide bảng tiền credit/VND, ước tính/cộng dồn/CSV, tự nối lại/chặn ngủ, hết tiền giữ phiên. T5.15–18 đang triển khai nên không nhận đã chạy thật. Chỉ docs, không API.
+- T5.14: **e90122df649f372e52ef92c2336bd80bee6e3a9c**, chỉ docs/spec/ui-copy.md. Đã review/gộp main1c68446; đã gửi la-lead và la-frontend qua Herdr. Đọc lại thấy lead có thông điệp trong hàng đợi/ô nhập trống; frontend đang làm, nguồn visible có ô nhập trống (không đọc lịch sử bằng cuộn khi agent đang chạy).
 - Mục 8: nút/trạng thái tự quan sát, đúng observe_config và paused_reason null/budget, trạng thái nguồn/phiên/nghe/nhìn dựa vào trang. Không tự đặt enum mới. Mục 9: 9 op/9 code memory_request/memory_result theo nháp v2 9774b5f, xác nhận lưu/xóa, bỏ nháp khác xóa bản lưu, 30 ngày chưa duyệt, quản lý cục bộ sau Dừng phiên, chỉ summarize gọi model trong phiên hoạt động.
 - Điểm cần chốt với brain/frontend: mục 4.14 chưa có tín hiệu riêng cho trần số lần xem/nói/khung theo giờ. Đã chuẩn bị câu chữ, chưa được dùng budget thay trần số lần hoặc tự thêm paused_reason. Không chặn hoàn thành phần câu chữ này.
 - Dọn hai mâu thuẫn cũ ngay trong file: trần soạn nền 40đ L-27; chuỗi OpenAI → Piper, không Gemini L-31/32.

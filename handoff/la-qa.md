@@ -54,3 +54,6 @@ T5.7af306af đãgộpfd9cbd5/335PASSlead. Main6f5d5d5 cóT4.25; testintegratione
 
 ## 2026-10-22T22:18:33+07:00 — T4.30 xong, plan22ca
 377452f:bench/live_selftest.py schema4, --audio-source coral validate32wav(riêngneededplan)+sha/text/source/model/voice/WAV16k trướcWS;--fresh-session-per-case noresume/uniqueid/VC12ACKclose. C05/G05 theoL33: A+câu previous-image neutral tronglượtriêng, Bchấmsau;prelude_result riêng vàkiểmcapgiữalượt. Plan22(10key10silence2think)+2prelude(max24requestturns),22session,min440s,max2000đ. tests/360PASS/3.90s. HOLD_API/GPU,chờT4.31gộp+GO,S reportreadenginevia timestamp+session/turn/seg0. Khôngchạytrướccấpquyền. T5.13đangchuẩnbịoffline, chưa40fixture. Lệnh kiểm: .venv cây chính/python -m pytest -c tests/pytest.ini tests/ -q.
+
+## 2026-10-22T22:20:45+07:00 — T4.29 đượcGO
+Lead22:20 cấpAPIriêngQA+GPU,SERVER_REV0b89d05;maincc1afa1(đốichiếucodeequaltrướcbật),audio23entrypinPASS;8770/GPUtrống. Sẽrun22case+2prelude,results bench/results/t4.29-20261022-22.json,usagebefore/after;max2000đ. T5.13xenoffline nhưngchưaviếtcode/40fixture. XongdừngđúngPTYQA,usageafter+diff,rồiHOLD.
