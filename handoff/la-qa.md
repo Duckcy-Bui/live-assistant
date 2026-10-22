@@ -135,3 +135,7 @@ ObserverPTY2580windowđến1845srồihoànthànhsummary;NodePTY96365tiếpchạy
 Foreground2400.438815889s:visible,tranggiữnewsessions_bd81056cfc927823. Tại2427.888s49done/23hidden,guard0/TTSerror0/workerrestartunexpected0/0violation,moneyOK,VRAM3692MiB. Cả4faultWS/nền/restart/foregroundđãđạtphầnhànhvi;chưađủ60p.
 WIPc591024đãlưusnapshot40pnén+SHA+summary/CSVvàobserverraw271mẫu/summary. CậntrênGPUclear0.997737489s,clockdriftmax0.000241847s. ObserverPTY2580exit0;NodePTY96365tiếpchạy;timerend01:43:08.
 Bước tiếp đủ60p,tựshutdownownedserver/FF,kiểmGPU0/8770trống/profile+pidfile/socketđãdọn,rồicopy/nénraw/summaryCSV/báocáo/commit. GiữAPI0/GET0 vàslotGPUQAđếnkhibáoxong. Chưađổimainapp,khôngtestT5.11xen.
+
+## 2026-10-23T01:33:41+07:00 — soak3 phút50, tiếpđếnđủ60
+Tại3010sstdout62done,tabvisible/newsessions_bd81056cfc927823,guard0/error0/restartworkerunexpected0/0violation,moneyOK. Đãqua4faultvàđủ≥60done;chưađủthờigian3600s. VRAMcómẫu3756MiBở2805s,rồivề3692ở2816s;khôngghiphẳngtuyệtđối. RSSserver~2952MiB,Firefoxdaođộng1415–1515vàđang1459.
+Bước tiếp giữNodePTY96365đến01:43:08,harnessdừngêmownedserver/FF;kiểmGPU0/cổng8770trống/profile+socket+pidfiledọn. Observerraw/summaryđãlưuc591024,maxclockdrift0.000242s,GPUclearupper0.997738s. Saukếtthúc copy/nén/report/commitvàthôngbáotrảslot;khôngAPI/GET. ĐồngthờicậpnhậtdiễngiảiL42ABSlides(T4.29)saulượtđo,khôngđổiraw.
