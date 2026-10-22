@@ -23,25 +23,25 @@ def ledger(tmp_path, cap=100):
     return BudgetLedger(tmp_path / "fixture.sqlite3", cap_vnd=cap, day=lambda: "2026-10-22")
 
 
-def test_llm_and_tts_compete_for_same_20d_turn_cap(tmp_path):
+def test_llm_and_tts_compete_for_same_40d_turn_cap(tmp_path):
     async def scenario():
         book = ledger(tmp_path)
-        first, second = TurnBudgetGate(book, "turn-1"), TurnBudgetGate(book, "turn-1")
-        accepted = await asyncio.gather(first.reserve("llm", 12), second.reserve("tts", 12))
+        first, second = TurnBudgetGate(book, "turn-1", cap_vnd=40), TurnBudgetGate(book, "turn-1", cap_vnd=40)
+        accepted = await asyncio.gather(first.reserve("llm", 24), second.reserve("tts", 24))
         assert sum(accepted) == 1
         request = "llm" if accepted[0] else "tts"
         first.mark_unknown(request)
-        assert not await second.reserve("next-revision", 9)
-        assert book.snapshot()["unknown_vnd"] == 12
+        assert not await second.reserve("next-revision", 17)
+        assert book.snapshot()["unknown_vnd"] == 24
         # Một lượt khác có bucket khác nhưng vẫn chung trần ngày.
-        assert await TurnBudgetGate(book, "turn-2").reserve("other-turn", 9)
+        assert await TurnBudgetGate(book, "turn-2", cap_vnd=40).reserve("other-turn", 17)
     asyncio.run(scenario())
 
 
 def test_promote_keeps_prep_cost_and_global_cap(tmp_path):
     async def scenario():
         book = ledger(tmp_path, cap=25)
-        gate = TurnBudgetGate(book, "turn-1")
+        gate = TurnBudgetGate(book, "turn-1", cap_vnd=40)
         assert await gate.reserve("llm-prep", 12)
         gate.settle("llm-prep", 4, "estimated")
         assert await gate.reserve("tts-prep", 8)
@@ -60,15 +60,15 @@ def test_promote_keeps_prep_cost_and_global_cap(tmp_path):
 def test_discarded_tts_unknown_is_not_refunded_by_next_revision(tmp_path):
     async def scenario():
         book = ledger(tmp_path)
-        old = TurnBudgetGate(book, "turn-1")
-        assert await old.reserve("discarded-tts", 13)
+        old = TurnBudgetGate(book, "turn-1", cap_vnd=40)
+        assert await old.reserve("discarded-tts", 33)
         old.mark_unknown("discarded-tts")
-        new = TurnBudgetGate(book, "turn-1")
+        new = TurnBudgetGate(book, "turn-1", cap_vnd=40)
         assert not await new.reserve("revision-2-tts", 8)
-        assert book.snapshot()["total_vnd"] == book.snapshot()["unknown_vnd"] == 13
+        assert book.snapshot()["total_vnd"] == book.snapshot()["unknown_vnd"] == 33
         # Restart process/same ledger không biến tiền bị hủy thành miễn phí.
         reopened = BudgetLedger(book.path, day=lambda: "2026-10-22")
-        assert reopened.snapshot()["unknown_vnd"] == 13
+        assert reopened.snapshot()["unknown_vnd"] == 33
     asyncio.run(scenario())
 
 
@@ -138,7 +138,7 @@ def test_cancelled_llm_and_tts_both_keep_turn_reservations(tmp_path):
         async def handler(request):
             return httpx.Response(200, headers={"content-type": "text/event-stream"}, stream=body)
         book, trace = ledger(tmp_path), []
-        gate = TurnBudgetGate(book, "turn-1")
+        gate = TurnBudgetGate(book, "turn-1", cap_vnd=40)
         assert await gate.reserve("tts-in-flight", 6)
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             engine = BrainEngine(AsyncProvider(client=client, key_reader=lambda: "fixture-key"), book, RATES, trace=trace.append)
@@ -154,6 +154,61 @@ def test_cancelled_llm_and_tts_both_keep_turn_reservations(tmp_path):
             gate.mark_unknown("tts-in-flight")
         assert body.closed
         assert book.snapshot()["unknown_vnd"] == 14
-        assert not await gate.reserve("new-revision", 7)
+        assert not await gate.reserve("new-revision", 27)
         assert len([x for x in trace if x["type"] == "attempt_start"]) == 1
+    asyncio.run(scenario())
+
+
+def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tmp_path):
+    # Cổng HTTP thật không được gọi: FakeTts chỉ sinh PCM trong RAM.
+    pytest.importorskip('numpy')
+    from server.voice.config import TtsConfig
+    from server.voice.speaker import SpeechStream
+    from server.voice.tts import FakeTts
+
+    class PricedTts(FakeTts):
+        def cost_vnd(self, text, audio_ms, usage=None):
+            return 10.5
+
+    async def scenario():
+        book = ledger(tmp_path)
+        gate = TurnBudgetGate(book, 'turn-1', cap_vnd=40)
+        assert await gate.reserve('llm-preparing', 32)
+        gate.mark_unknown('llm-preparing')
+        engine = PricedTts(ms_per_char=1)
+        controls, audio, events = [], [], []
+        refused = asyncio.Event()
+        original_reserve = gate.reserve
+        async def reserve(rid, upper):
+            accepted = await original_reserve(rid, upper)
+            if not accepted:
+                refused.set()
+            return accepted
+        gate.reserve = reserve
+        async def send_audio(packet): audio.append(packet)
+        async def emit(event): events.append(event)
+        async def control(msg):
+            controls.append(msg)
+            if msg['type'] == 'tts_end':
+                speech.on_client({'type': 'tts_state', 'turn': 1, 'seg': msg['seg'], 'state': 'end',
+                                  'played_ms': msg['samples'] * 1000 / 24000})
+        speech = SpeechStream(1, engine, TtsConfig(engine='fake', timeout_s=1),
+                              send_audio=send_audio, send_control=control, emit=emit,
+                              budget=gate, prefetch=True)
+        text = 'Bạn mở file README trước nhé.'
+        try:
+            speech.feed(text); speech.end()
+            await asyncio.wait_for(refused.wait(), 1)
+            assert not engine.calls and not audio and not controls
+            gate.promote()
+            await speech.promote()
+            result = await asyncio.wait_for(speech.done(), 1)
+            assert result.completed and result.sentences_total == result.sentences_played == 1
+            assert result.spoken_text == text
+            assert len(engine.calls) == 1 and audio
+            assert not [e for e in events if e['type'] == 'voice.error']
+            assert book.snapshot()['total_vnd'] == 42.5
+            assert book.snapshot()['unknown_vnd'] == 32
+        finally:
+            await speech.cancel('test_cleanup')
     asyncio.run(scenario())

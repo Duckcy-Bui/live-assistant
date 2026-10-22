@@ -37,7 +37,7 @@ L-17: chốt sau 5000 ms im lặng (config được); gửi ngay bằng từ cu�
 hoặc Enter/Space, có countdown. STT tạm 450 ms; L-22 chỉ mở bản soạn từ 700 ms
 và chữ đã khác sau chuẩn hóa. LLM + byte TTS đầu soạn trong RAM, không phát
 trước final; nói tiếp thì hủy, chi phí vẫn ghi. L-22 giới hạn 2 attempt/revision,
-2 LLM active/session, 4 bản soạn/turn, trần prep 20đ/turn; chạm giới hạn thì
+2 LLM active/session, 4 bản soạn/turn, trần prep 40đ/turn (L-27); chạm giới hạn thì
 ngừng soạn sẵn, chỉ soạn một bản cuối khi chốt. Không bỏ tiền của bản bị hủy.
 
 L-25 làm rõ deadline: mỗi bản soạn có 8 s chữ đầu/12 s tổng từ lúc request;
@@ -196,7 +196,7 @@ thì giữ G2-03 chưa đo, không kéo dài buổi chỉ để đợi usage.
 | PRE-05 | Xong/hết ở cuối câu và Enter/Space chốt ngay, bỏ từ gửi khỏi transcript; từ nằm giữa câu/trích dẫn không tự chốt; phím trong ô nhập/IME xử lý theo contract UI, không gửi hai lần |
 | PRE-06 | Mỗi revision≤2attempt (chính+hedge), session≤2LLM active; revision mới chỉ mở khi cũ đóng. Race token/hedge/cancel không tạo request thứ3 |
 | PRE-07 | Pause/nói tiếp nhiều lần: tối đa4bản soạn; pause tiếp theo ngừng speculative, chỉ một bản final; đếm riêng final với4bản soạn trước |
-| PRE-08 | Prep total LLM+TTS+loser+unknown tới20đ/turn thì dừng prep. Reservation trước gọi, không đợi cost event sau mới chặn; bản final vẫn phải qua trần team |
+| PRE-08 | L-27: prep total LLM+TTS+loser+unknown tới40đ/turn thì dừng prep. TTS bị từ chối khi prep phải hoãn tới promote, không bỏ câu; sau promote chịu trần ngày. Reservation trước gọi, không đợi cost event sau mới chặn; bản final vẫn phải qua trần team |
 | PRE-09 | Discard: tiền LLM/TTS đã chạy vẫn có ledger entry (final/estimated/unknown). Unknown giữ reserve, event trùng không cộng đôi; tiền hiện UI, không refund/release miễn phí |
 | PRE-10 | Promote: phí prep được dùng đúng một lần, không nhân đôi khi final/ack/cost replay. TTS first API byte có thể trước final, nhưng tts_first_byte_ms xuống trang không trước final |
 | PRE-11 | Winner có text rồi lỗi không nối loser; primary401/403 không hedge; mỗi bản soạn8s chữ đầu/12s tổng không reset khi hedge/promote; Haiku/Sonnet theoL11, không Gemini LLM |
@@ -225,7 +225,7 @@ phải giữ UNRUN và báo riêng. Test công cụ đo/DSP không thay cho PRE 
   noACK/seq sai/timeout, resume khi chờ ảnh, pause và phí bản soạn bị bỏ;
   thêm clock playback từ app đi vào bench L-21. Đây chưa phải trình duyệt
   hoặc âm thanh thiết bị thật.
-- tests/integration/test_brain_budget.py kiểm trần prep20đ dùng chung LLM/TTS,
+- tests/integration/test_brain_budget.py kiểm trần prep40đ theo L-27 dùng chung LLM/TTS,
   unknown không refund, trần ngày khi promote, HTTP401 không hedge và stream
   aclose khi hủy. Ca truncated-stream tắt hedge riêng để kiểm reserve1attempt;
   owner runtime kiểm riêng hedge2attempt và tiền loser.
