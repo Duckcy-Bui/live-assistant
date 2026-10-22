@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-23T04:19:16+07:00",
+  "attempt_started": 24,
+  "attempt_ended": 24,
+  "pending_attempts": [],
+  "ledger_statuses": [
+    [
+      "estimated",
+      73,
+      603.616
+    ],
+    [
+      "final",
+      164,
+      0.0
+    ],
+    [
+      "unknown",
+      3,
+      58.5446875
+    ]
+  ],
+  "types": {
+    "final_started": 14,
+    "attempt_start": 24,
+    "attempt_selected": 24,
+    "attempt_end": 24,
+    "speculative_promoted": 10
+  }
+}
