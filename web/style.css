@@ -84,3 +84,17 @@ details main { margin-top: 12px; }
 .gioi-thieu li { margin: 2px 0; }
 #den-chi-phi-them { flex-basis: 100%; }
 button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
+#ghi-nho label { display: block; margin: 6px 0; }
+#ghi-nho input, #ghi-nho textarea, #ghi-nho select { font: inherit; padding: 4px 6px; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: var(--chu); max-width: 100%; }
+#ghi-nho label input, #ghi-nho label textarea { width: 100%; }
+#ghi-nho fieldset { border: 1px solid var(--vien); border-radius: 6px; margin: 6px 0; display: grid; gap: 4px; }
+.gn-hang { display: flex; gap: 6px; flex-wrap: wrap; }
+.gn-hang input { flex: 1; min-width: 0; }
+#gn-dem.qua { color: #c0392b; font-weight: 600; }
+#gn-ds { list-style: none; padding: 0; margin: 0 0 8px; }
+#gn-ds li { padding: 4px 0; border-bottom: 1px solid var(--vien); overflow-wrap: anywhere; }
+#gn-ds li button { margin-left: 4px; }
+.gn-xem { background: var(--nen); border-radius: 4px; padding: 8px; margin: 8px 0; overflow-wrap: anywhere; }
+.gn-xem p { margin: 2px 0; }
+.gn-xac-nhan { border: 1px solid #c0392b; border-radius: 6px; padding: 6px 8px; }
+.nhan-phu { font-size: 0.8rem; font-weight: normal; border: 1px solid var(--vien); border-radius: 4px; padding: 1px 6px; color: var(--phu); }

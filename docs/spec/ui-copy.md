@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.14 ngày 22/10/2026. Các mục 8–9 đối chiếu mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.19 ngày 22/10/2026. Các mục 8–12 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -28,7 +28,7 @@ Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung c�
 | Đổi nguồn hình | Chọn lại cửa sổ | Chọn nội dung khác để chia sẻ. |
 | Mở phiên | Bắt đầu | Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép. |
 | Chốt câu hỏi đang chờ theo L-17 | Gửi ngay | Enter/Space trên vùng điều khiển, hoặc nói “xong”/“hết” ở cuối câu để gửi ngay. |
-| Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút hoặc phím tắt. |
+| Kết thúc phiên | Dừng phiên | Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bật lại bằng nút Bắt đầu. |
 | Ngắt micro | Tạm dừng nghe | Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại. |
 | Bật lại micro | Tiếp tục nghe | Trợ lý có thể nghe bạn trở lại. |
 | Ngắt nhìn | Tạm dừng nhìn | Ngừng lấy và gửi hình mới. |
@@ -63,11 +63,11 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Không thấy con trỏ | Chưa thấy con trỏ trong hình được chia sẻ. Bạn có thể nói tên mục cần xem. |
 | Đã đổi hồ sơ | Đã chuyển sang hồ sơ {tên hồ sơ}. |
 | Đã hủy lượt trả lời | Đã hủy câu trả lời |
-| Đã dừng phiên | Đã dừng phiên. Bật lại bằng nút hoặc phím tắt. |
-| Đang nối lại | Mất kết nối. Đang thử kết nối lại… |
+| Đã dừng phiên | Đã dừng phiên. Bấm Bắt đầu để mở lại. |
+| Đang nối lại | Mất kết nối. Phiên vẫn bật, đang tự kết nối lại… |
 | Nối lại thành công | Đã kết nối lại. |
 
-Không dùng “Đang nhìn” nếu chỉ còn ảnh cũ hoặc nguồn đã dừng. Không dùng “Đã kết nối lại” để ngụ ý micro hoặc chia sẻ màn hình đã tự bật lại. Khi micro dừng, nút và phím tắt là cách tiếp tục; không bảo người dùng nói “tiếp tục nghe” qua micro đang tắt.
+Không dùng “Đang nhìn” nếu chỉ còn ảnh cũ hoặc nguồn đã dừng. Theo L-34, nối lại giữ lựa chọn nghe/nhìn trước đó; chỉ báo nguồn đã sẵn sàng khi trang thực sự nhận lại nguồn. Nguồn đã mất quyền cần người dùng chọn lại. Khi người dùng chủ động tạm dừng micro, không tự bật hoặc bảo nói “tiếp tục nghe” qua micro đang tắt.
 
 Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đã hoạt động và được kiểm thử. Ở giai đoạn 2, dùng “Đang trả lời…” nếu chức năng này chưa sẵn sàng. Tương tự, chỉ hiện lựa chọn đổi hồ sơ, ghi nhớ và dịch vụ dự phòng khi chức năng tương ứng đã có.
 
@@ -91,9 +91,9 @@ Enter/Space chỉ gửi khi đang ở vùng điều khiển của trang và có 
 | Chưa có số liệu | Chưa tính được chi phí. Không hiển thị 0đ khi thiếu số liệu. |
 | Ngân sách phát triển chung | API phát triển hôm nay, cả team: {đã dùng}đ / 20.000đ |
 | Đạt 80% trần | Đã dùng 16.000đ, bằng 80% ngân sách API phát triển hôm nay. Đã báo người điều phối. |
-| Đạt 100% trần | Đã hết ngân sách API phát triển hôm nay: 20.000đ. Đã dừng gọi API thật. |
-| Không đủ tiền cho lần gọi mới | Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Đã dừng gọi API thật. |
-| Chưa biết tổng chi phí team | Chưa xác nhận được ngân sách còn lại của cả team. Tạm dừng gọi API thật. |
+| Đạt 100% trần | Đã hết ngân sách API phát triển hôm nay: 20.000đ. Phiên vẫn bật, đã ngừng gọi API trả tiền. |
+| Không đủ tiền cho lần gọi mới | Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời. |
+| Chưa biết tổng chi phí team | Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền. |
 
 Chỉ hiển thị “Đã báo người điều phối” khi đã thực sự báo. Phân biệt ngân sách phát triển của cả team với giới hạn sử dụng hằng ngày người dùng đặt trong cài đặt. Với giới hạn sử dụng, dùng “Chi phí hôm nay: {đã dùng}đ / {giới hạn}đ”; không tự đặt giới hạn mới thay chủ dự án.
 
@@ -130,7 +130,7 @@ Theo L-31/L-32, giọng chính OpenAI → Piper trong máy; không dùng Gemini 
 - “Lỗi này nói gì, xong.” / “Chỉ bước tiếp theo, hết.” để gửi câu hỏi ngay.
 - “Nói lại.”
 - “Dừng.” / “Thôi.” khi trợ lý đang nói: chỉ hủy câu trả lời.
-- “Dừng phiên.” / “Kết thúc phiên.” Bật lại bằng nút hoặc phím tắt.
+- “Dừng phiên.” / “Kết thúc phiên.” Bật lại bằng nút Bắt đầu.
 - “Lần trước mình dừng ở đâu?”
 - “Tóm tắt buổi.”
 
@@ -159,12 +159,16 @@ L-17/L-18/L-19/L-21 đã được chủ dự án duyệt: không hiển thị Q1
 | Phiên đang dừng / trang đang ẩn | “Tự quan sát tạm ngừng vì phiên đã dừng.” / “Tự quan sát tạm ngừng khi trang không hiển thị.” |
 | Người dùng đang nói / trợ lý đang trả lời | “Tự quan sát đang chờ cuộc trò chuyện.” Không chen lời nhắc vào lượt đang chạy. |
 | `enabled=true`, `paused_reason="budget"` | **“Đã hết ngân sách tự quan sát trong giờ này.”** Gợi ý: “Đã tạm ngừng nhắc tự động. Bạn vẫn có thể hỏi nếu ngân sách chung còn đủ.” |
+| `enabled=true`, `paused_reason="rate_limit"` | **“Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động.”** Không coi đây là hết ngân sách chung hay dừng phiên. |
+| `retry_at_ms` hợp lệ, đã căn giờ bằng ping | **“Có thể kiểm tra lại sau {giờ địa phương}.”** Chỉ hiện mốc máy chủ gửi, không tự hẹn thêm 60 phút. |
 | Đổi hồ sơ / phiên mới / nối lại, máy chủ xác nhận `enabled=false` | “Tự quan sát đang tắt.” Không tự bật lại theo trạng thái của buổi trước. |
 | Chưa hiểu `paused_reason` mới | “Tự quan sát đang tạm ngừng.” Giữ nguyên trạng thái được máy chủ xác nhận, không coi là sẵn sàng. |
 
 **Trần giờ:** “giờ này” là 60 phút trượt, không hứa mở lại đúng đầu giờ. Bật/tắt hoặc đổi hồ sơ không đặt lại tiền/số lần. Chỉ hết quỹ quan sát không đồng nghĩa nghe/nhìn hay cả cuộc trò chuyện đã dừng. Khi đang tắt, nhãn chính vẫn là tắt; nếu đồng thời hết quỹ có thể hiện lời giải thích riêng. Khi máy chủ trả `paused_reason=null` cũng phải kiểm điều kiện trang trước khi báo sẵn sàng.
 
-**Chạm trần số lần:** câu chữ chuẩn bị là “Tự quan sát đã chạm giới hạn số lần trong 60 phút gần nhất. Đã tạm ngừng nhắc tự động.” Tuy nhiên mục 4.14 **chưa có mã riêng** cho trần số lần xem/nói/khung; chỉ có `null` và `budget`. Không đặt thêm giá trị `paused_reason`, không suy chạm trần từ im lặng, không dùng `budget` thay cho trần số lần. Cần brain/frontend chốt tín hiệu trước khi hiện thông báo này. Không tự gắn giờ đếm ngược khi máy chủ chưa cung cấp.
+**Thứ tự trạng thái chính:** cổng không khả dụng → ẩn; `enabled=false` → tắt. Khi đã bật: phiên dừng → tạm dừng nghe → tạm dừng nhìn → nguồn không hợp lệ → trang ẩn → lý do chặn `budget`/`rate_limit`/lý do chưa biết → đang trò chuyện → đủ điều kiện. “Đang cập nhật” là thông báo thao tác riêng, không tự đổi nhãn bật/tắt đã xác nhận. Lý do ngân sách/giới hạn vẫn có thể hiện ở dòng phụ nếu đang tạm dừng nguồn.
+
+**Tín hiệu trần giờ đã chốt trong 4.14:** `paused_reason` gồm `null`, `budget`, `rate_limit`; không suy từ im lặng và không dùng hết tiền thay chạm trần số lần. `retry_at_ms` là mốc giờ máy chủ; trang căn theo offset ping rồi hiển thị giờ địa phương. `null`, thiếu mốc hoặc chưa căn được giờ thì bỏ dòng hẹn, chỉ giữ lý do tạm ngừng. Qua mốc đó chưa bảo đảm sẽ lên tiếng: vẫn chờ trạng thái máy chủ và đủ điều kiện quan sát/ngân sách. Không tự bật lại tính năng đang tắt.
 
 ## 9. Nhớ qua các buổi (T5.14)
 
@@ -217,3 +221,78 @@ Dùng mã `code` của `memory_result ok=false`. Với `save` lỗi, giữ dòng
 **Quy tắc hiển thị:** sau Dừng phiên vẫn có thể xem/sửa/lưu nháp đã có và xóa bằng thao tác cục bộ; không tạo tóm tắt LLM/TTS mới. Lưu/xóa chỉ theo kết quả đúng yêu cầu, hồ sơ và phiên bản; phản hồi cũ không được ghi đè hồ sơ đang xem. Khi xóa, hiện đúng dữ liệu `delete_preview` rồi dùng `confirm_token` do brain cấp, không tự dựng số lượng hoặc token. Hủy hộp thoại không gửi `delete`. Các mã/ID/epoch/revision/token chỉ là dữ liệu triển khai, không xuất hiện trong luồng người dùng.
 
 **Riêng tư:** “Ghi chú lưu trong máy, tách theo hồ sơ; không lưu ảnh màn hình hay âm thanh. Xem, sửa, lưu và xóa không gọi model. Đóng trang/app có thể làm mất bản nháp chưa lưu.” Chỉ nhắc lại khi đọc được bản hợp lệ, chưa hết hạn; không tự gửi kho hồ sơ khác lên model. Không ghi nội dung nháp/ghi chú vào log lỗi, không render HTML từ ghi chú hay `message`.
+
+## 10. Bảng tiền từng lượt (T5.19, L-35)
+
+Đây là yêu cầu mới theo [L-35](../decisions.md), đang triển khai ở T5.15/T5.16; câu chữ không phải bằng chứng bảng đã chạy. Bảng có tên **Chi phí từng lượt**, mới nhất ở trên. Sau `assistant_done`, thêm đúng một dòng cho lượt; tin `cost.last` đến sau hoặc cập nhật thì sửa đúng dòng, không cộng lặp. Chưa có `last` thật hiển thị **Đang cập nhật**, không tự điền 0 hay dùng tiền lượt trước.
+
+| Cột | Nhãn và cách đọc |
+|---|---|
+| Lượt | **Lượt** — số lượt của phiên. |
+| Model đã dùng | **Model thực tế** — model trả lời và các model dự phòng thực sự đã được gọi; không ghi Sonnet đã trả lời nếu Haiku thắng. |
+| Số token | **Token vào / ra** — lượng chữ quy đổi để tính tiền. Số chưa biết hiện “Chưa rõ”; số suy ra phải có nhãn ước tính. |
+| Tiền model | **LLM (đ)** — gồm các lần gọi chính, dự phòng và bản soạn đã hủy của lượt. |
+| Tiền giọng đọc | **TTS theo giọng (đ)** — tách theo engine thật; Piper hiện **“Piper: 0đ”** khi đã dùng, không suy cả lượt miễn phí. |
+| Phần hủy | **Trong đó đã hủy (đ)** — phần tiền của bản soạn/yêu cầu đã hủy, đã nằm trong LLM/TTS. **Không cộng khoản này lần hai** vào tổng. |
+| Credit của lượt | **Tổng credit ($)** — `{credit}` credit. Chữ `$` là ký hiệu credit shop, không tự đổi theo tỷ giá USD. |
+| Tiền của lượt | **Tổng (đ)** — `{số tiền}đ`, gồm LLM và TTS của tất cả request thuộc lượt, mỗi request tính một lần. |
+| Mức xác nhận | **Trạng thái chi phí** — câu chữ theo bảng dưới. |
+
+| Trạng thái dữ liệu | Nhãn |
+|---|---|
+| Có khoản `estimated` | **Ước tính** — tiền chưa đối chiếu shop. |
+| Có khoản `unknown` | **Ước tính — còn khoản chưa xác định**. Không ghi 0đ hoặc bỏ phần đang giữ chỗ. |
+| Đang chờ dữ liệu của lượt | **Đang cập nhật**. Tổng chưa đủ thì không trình bày như số cuối. |
+| Usage đã đầy đủ nhưng chưa đối soát shop | **Đã có usage — chưa đối soát shop**. `final` không tự có nghĩa đã khớp hóa đơn. |
+| Có đối soát thật bằng `shop_usage` | **Đã đối soát shop: {khoảng thời gian} — lệch {tỷ lệ}%**. Chỉ gắn cho phạm vi đã đo; không coi mọi dòng là hóa đơn riêng từng request. |
+
+Dùng `cost.credit_to_vnd` thực tế: hiện **1 credit = 3.250đ**, credit = tiền đồng / hệ số. Tính từ số gốc trước làm tròn; nhãn ước tính đi cùng cả credit và đồng. Thiếu hệ số thì **“Chưa quy đổi được credit”**, không tự dùng tỷ giá khác.
+
+| Dòng cộng dồn / nút | Chữ hiển thị |
+|---|---|
+| Tổng phiên | **Phiên này: {credit} credit · {số tiền}đ** |
+| Tổng ngày | **Hôm nay: {credit} credit · {số tiền}đ / {trần ngày}đ** |
+| Tốc độ chi phí từ `hour_rate` có dữ liệu | **Mức dùng quy đổi: {credit} credit/giờ · {số tiền}đ/giờ**. Đây là tốc độ quy đổi, không phải tiền chắc chắn sẽ dùng hoặc đủ bằng chứng nghiệm thu 60 phút. |
+| Chưa có số theo giờ | **Mức dùng mỗi giờ: chưa đủ số liệu** |
+| Tải bảng trong máy | Nút **Tải CSV**. Gợi ý: “Tải bảng chi phí đang hiển thị về máy, không gửi ra ngoài.” |
+| Tải thành công / lỗi | **Đã tải bảng chi phí.** / **Chưa tải được bảng chi phí. Thử lại.** Chỉ báo tải thành công khi đã tạo lượt tải. |
+
+Dòng cộng dồn lấy đúng tổng phiên/ngày của máy chủ; không cộng các bản cập nhật của cùng lượt. Bảng giữ số liệu thiếu/ước tính rõ ràng. CSV có cùng nhãn, số gốc, hệ số quy đổi và trạng thái để so lại; không xuất key/token xác thực, câu hỏi, câu trả lời hay ảnh. Các cột token vào/ra chỉ là số lượng tính tiền, khác token xác thực. Phiên mới sau nối lại phải có nhãn **Phiên mới**; không biến số phiên cũ thành tiền phiên mới hoặc đặt tiền ngày về 0.
+
+## 11. Phiên liên tục, nối lại và giữ máy thức (T5.19, L-34)
+
+Yêu cầu L-34 đang triển khai ở T5.17/T5.18. Chỉ hiển thị trạng thái thành công khi có xác nhận thực, không dùng câu chữ thay bằng chứng chạy dài. Phiên giữ bật khi im lặng, tab ở nền, mạng lỗi ngắn hoặc chạm trần tiền. **Dừng phiên** (hoặc VC-12 khi nhóm lệnh nói được bật) mới là thao tác kết thúc; **Tạm dừng nghe/nhìn** và **Hủy câu trả lời/Esc** vẫn giữ phiên.
+
+| Điều kiện | Chữ hiển thị / hành động |
+|---|---|
+| Phiên đã bật | **Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.** |
+| Tab chạy nền | **Phiên vẫn bật khi bạn chuyển sang cửa sổ khác.** Không suy điều này chỉ từ kết nối WebSocket nếu nguồn đã mất. |
+| Mất kết nối | **Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…** Không hiện như đang nghe/nhìn nếu chưa có nguồn hoạt động. |
+| Đã nối lại đúng phiên | **Đã kết nối lại. Tiếp tục phiên trước.** Giữ trạng thái nguồn thật và lựa chọn tạm dừng của người dùng. |
+| Máy chủ khởi động lại / máy vừa thức dậy | **Đang khôi phục kết nối… Phiên vẫn được yêu cầu bật.** |
+| Không còn nối lại được phiên cũ, tạo phiên mới thành công | **Phiên mới — phiên trước không còn để nối lại. Đang tiếp tục với lựa chọn nghe/nhìn trước đó.** Không nói đã khôi phục lịch sử khi máy chủ không còn lịch sử đó. |
+| Nguồn chia sẻ đã đóng / mất quyền | **Cửa sổ đã ngừng chia sẻ. Bấm Chọn lại cửa sổ để nhìn tiếp.** Dùng nút **Chia sẻ cửa sổ** nếu chưa có nguồn. Không tự mở hộp thoại hay chọn nguồn hộ. |
+| Giữ máy thức đã được xác nhận | **Đang giữ máy thức trong lúc phiên bật.** Gợi ý: “Ngăn máy tự ngủ hoặc tự khóa do không dùng. Bấm Dừng phiên để bỏ chặn.” |
+| Chặn ngủ chưa thành công / không hỗ trợ | **Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.** Không hiển thị trạng thái thành công; báo người phụ trách kiểm tra. |
+| Dừng phiên và đã bỏ chặn | **Đã dừng phiên. Đã bỏ giữ máy thức.** Nếu chưa xác nhận bỏ chặn: **Đã dừng phiên. Đang bỏ giữ máy thức…** |
+| Hết trần tiền ngày | **Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.** Gợi ý: “Nghe/nhìn giữ theo lựa chọn hiện tại. Không có cuộc gọi API trả tiền mới. Bạn vẫn có thể tạm dừng hoặc Dừng phiên.” |
+
+Hết tiền không tự tăng trần, lách sang provider khác hay gọi TTS xác nhận; chỉ báo chữ. Mất kết nối không tự bật lại nguồn người dùng đã tạm dừng. Nguồn đã bị Firefox thu hồi phải có người bấm chọn lại. Sau Dừng phiên, không tự khôi phục phiên/nguồn hoặc lấy lý do mạng nối lại để gọi model. Các mã sự kiện mới cho nối lại/inhibit do frontend/brain chốt trong contract; đây chỉ quy định chữ và điều kiện hiển thị, không tự đặt mã.
+
+## 12. Nhận giọng nói lỗi và khôi phục (bổ sung T5.19)
+
+Căn cứ T5.18 **`d317755`**, [voice.md mục 13](../contracts/voice.md). Chỉ thông báo bằng chữ; không gọi LLM/TTS để đọc lỗi. Các câu dưới thay câu tạm trong `bridge.STT_NOTICES`; la-voice cập nhật code, la-po chỉ chốt nội dung.
+
+| Mã / dữ liệu thật | Câu chữ chốt |
+|---|---|
+| `notice code=stt_recovering`, `level=warn` | **Nhận giọng nói gặp lỗi. Đang khôi phục; phiên vẫn bật. Chờ thông báo sẵn sàng rồi nói lại.** |
+| `notice code=stt_recovered`, `level=info` | **Nhận giọng nói đã hoạt động lại. Bạn có thể nói lại câu vừa bị bỏ.** |
+| `notice code=stt_unavailable`, `level=error` | **Chưa khôi phục được nhận giọng nói. Phiên vẫn bật, đang tự thử lại.** |
+| Voice bỏ lượt vì `reason=stt_error`; trang nhận `user_text {final:true, dropped:true, text:""}` | Thông báo lượt: **Đã bỏ câu vừa rồi vì lỗi nhận giọng nói. Hãy chờ khôi phục rồi nói lại.** Chỉ dùng khi biết đúng nguyên nhân STT; xóa chữ nhận dạng không còn hợp lệ của lượt theo contract. |
+| `user_text dropped=true` nhưng chưa có nguyên nhân xác nhận | **Câu vừa rồi chưa nhận được rõ. Bạn nói lại nhé.** Không tự quy mọi lượt bỏ vì tiếng ồn/nhận dạng không tin cậy thành STT hỏng. |
+
+**Phân biệt mã:** `stt_error` là lý do bỏ lượt phía voice, **không phải notice mới**. Bridge v1 trong `d317755` chỉ chuyển ba notice `stt_recovering`, `stt_recovered`, `stt_unavailable`; `user_text dropped` chưa mang `reason`. Vì vậy trang dùng câu bỏ lượt chung khi chưa biết lý do, đồng thời hiện notice khôi phục; không tự ghép một notice không có ID lượt vào mọi dòng bị bỏ. `voice.error code=stt_failed` là chi tiết vận hành, không đưa mã lỗi/CUDA/đường dẫn ra giao diện.
+
+Chỉ báo khôi phục xong sau `stt_recovered`, không khi vừa nhận micro hoặc hết một khoảng chờ. Khôi phục bộ nhận dạng không tự bật lại nghe nếu bạn đã Tạm dừng nghe/Dừng phiên; đèn nghe tiếp tục theo nguồn thật. Trong lúc khôi phục, lượt mới có thể bị bỏ nên không mời nói liên tục hoặc hứa sẽ xử lý lại câu cũ. Không tự gọi lại model cho lượt bị bỏ; tiền bản soạn đã phát sinh vẫn ghi, không hứa lượt lỗi miễn phí.
+
+Thông báo khôi phục chưa thành công dùng khi máy chủ thực sự phát `stt_unavailable` (T5.18 gửi ở lần thử 1 và 3); không tự tạo đếm ngược hoặc lặp cảnh báo theo từng gói micro. Không bảo người dùng gõ vào ô hỏi nếu trang chưa có ô đó. Nếu lỗi kéo dài, nhờ người phụ trách kiểm tra; không tự kết thúc phiên hoặc yêu cầu bấm Bắt đầu lại khi phiên còn bật.

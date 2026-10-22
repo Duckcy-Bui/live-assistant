@@ -20,7 +20,7 @@ const thuMucCfg = mkdtempSync(join(tmpdir(), 'la-cfg-'));
 const cauHinh = join(thuMucCfg, 'config.toml');
 const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, không đụng ~/.config
 // half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
 // cảnh giả đổi ~5,9% (dưới ngưỡng spec 8%), nên hạ change_bp_min cho test; cũng kiểm ngưỡng đi từ config tới trang
 const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
   { encoding: 'utf8' }).trim();
@@ -155,6 +155,42 @@ try {
   ghi(`tự quan sát: sau reset lập mốc mới (baseline_id ${qsd.baseline_id}, revision ${qsd.revision})`, qsd.boMo === null && qsd.revision === 0);
   await chay("document.getElementById('btn-quan-sat').click(); true");
   ghi('tự quan sát: tắt lại', await choDen("!window.__laSoDo().quanSat.enabled && document.getElementById('quan-sat-chu').textContent === 'Tự quan sát đang tắt.'", 3));
+
+  // T5.12: ghi nhớ qua các buổi (kho giả trong RAM, không LLM/TTS)
+  await chay("document.getElementById('ghi-nho').open = true; true");
+  ghi('ghi nhớ: mục hiện khi available, hồ sơ chưa có ghi chú',
+    await choDen("!document.getElementById('ghi-nho').hidden && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3));
+  await chay("document.getElementById('gn-tom-tat').click(); true");
+  ghi('ghi nhớ: có bản nháp "Chưa lưu"; đang tắt thì không lưu được',
+    await choDen("!document.getElementById('gn-form').hidden && document.getElementById('gn-form-nhan').textContent === 'Nháp tóm tắt' && document.getElementById('gn-form-nhan-phu').textContent === 'Chưa lưu'", 3)
+    && await chay("document.getElementById('gn-luu').disabled") && (await chu('gn-luu-ly-do')) === 'Bật ghi nhớ cho hồ sơ Chung để lưu bản nháp.');
+  await chay("document.getElementById('gn-bat').click(); true");
+  ghi('ghi nhớ: bật cho hồ sơ này', await choDen("document.getElementById('gn-bat').textContent === 'Ghi nhớ cho hồ sơ Chung: Bật' && document.getElementById('gn-thong-bao').textContent === 'Đã bật ghi nhớ cho hồ sơ Chung.'", 3));
+  const HTML_DOC = '<img src=x onerror=alert(1)>Sửa lỗi';
+  // bật xong thì nháp cũ mang epoch cũ: brain từ chối (conflict); tóm tắt lại để có nháp mới rồi lưu
+  await chay("document.getElementById('gn-tom-tat').click(); true");
+  await choDen("document.getElementById('gn-form-nhan-phu').textContent === 'Chưa lưu' && !document.getElementById('gn-luu').disabled", 3);
+  await chay(`(() => { const t = document.getElementById('gn-title'); t.value = ${JSON.stringify(HTML_DOC)}; t.dispatchEvent(new Event('input', { bubbles: true }));
+    document.getElementById('gn-next').value = 'Chạy pytest'; document.getElementById('gn-luu').click(); return true; })()`);
+  ghi(`ghi nhớ: lưu xong "${await chu('gn-thong-bao')}"`, await choDen("document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu ghi chú cho hồ sơ')", 3));
+  ghi('ghi nhớ: danh sách có 1 bản, tiêu đề hiện nguyên chữ (không chạy HTML)',
+    await choDen(`document.querySelectorAll('#gn-ds li[data-id]').length === 1 && document.querySelector('#gn-ds li b').textContent === ${JSON.stringify(HTML_DOC)} && !document.querySelector('#ghi-nho img')`, 3));
+  await chay("[...document.querySelectorAll('#gn-ds li button')].find(b => b.textContent === 'Xem / sửa').click(); true");
+  ghi('ghi nhớ: Xem / sửa mở "Bản đã lưu" đúng nội dung', await choDen("document.getElementById('gn-form-nhan').textContent === 'Bản đã lưu' && document.getElementById('gn-next').value === 'Chạy pytest'", 3));
+  await chay("const n = document.getElementById('gn-next'); n.value = 'Chạy lại toàn bộ test'; n.dispatchEvent(new Event('input', { bubbles: true })); true");
+  ghi('ghi nhớ: sửa thì hiện "Chưa lưu thay đổi"', (await chu('gn-form-nhan-phu')) === 'Chưa lưu thay đổi');
+  await chay("document.getElementById('gn-luu').click(); true");
+  ghi('ghi nhớ: Sửa rồi lưu (revision mới)', await choDen("document.getElementById('gn-form').hidden && document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu')", 3));
+  await chay("document.getElementById('gn-nhac').click(); true");
+  ghi('ghi nhớ: "Lần trước mình dừng ở đâu?" nhắc từ ghi chú, không gọi model',
+    await choDen("document.getElementById('gn-xem').textContent.includes('Bước tiếp theo: Chạy lại toàn bộ test')", 3));
+  await chay("document.getElementById('gn-xoa-het').click(); true");
+  await choDen("!document.getElementById('gn-xac-nhan').hidden", 3);
+  ghi(`ghi nhớ: hỏi xác nhận "${await chu('gn-xac-nhan-chu')}" / nút "${await chu('gn-xac-nhan-co')}"`,
+    (await chu('gn-xac-nhan-chu')) === 'Xóa 1 ghi chú của hồ sơ Chung? Các hồ sơ khác được giữ nguyên.' && (await chu('gn-xac-nhan-co')) === 'Xóa 1 ghi chú');
+  await chay("document.getElementById('gn-xac-nhan-co').click(); true");
+  const daXoa = await choDen("document.getElementById('gn-thong-bao').textContent === 'Đã xóa 1 ghi chú của hồ sơ Chung.' && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3);
+  ghi(`ghi nhớ: xóa xong "${await chu('gn-thong-bao')}"`, daXoa);
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");
