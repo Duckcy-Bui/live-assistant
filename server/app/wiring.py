@@ -40,7 +40,10 @@ def voice_factory(kind: str, *, speed: float = 1.0, end_of_turn_ms: int = 5000,
 def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3, conf: dict | None = None,
                   config_path: str | None = None) -> BrainFactory:
     if kind == "fake":
-        return lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed)
+        brain_conf = (conf or {}).get("brain", {})
+        obs = bool(brain_conf.get("policy", {}).get("observe", False))
+        th = brain_conf.get("observe") if isinstance(brain_conf.get("observe"), dict) else None
+        return lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed, obs, th)
     if kind != "real":
         raise WiringError(f"brain={kind!r}")
     if not conf:

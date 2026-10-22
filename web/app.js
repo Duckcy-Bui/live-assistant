@@ -1,6 +1,6 @@
 // Trang Live Assistant: chia sẻ cửa sổ, micro → PCM 16 kHz, nối /ws (docs/contracts/websocket.md), phát TTS.
 // Hai mức dừng (L-10): "Dừng câu trả lời"/Esc → interrupt; "Dừng phiên" → session_stop (tắt micro, chia sẻ, loa).
-import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, quyetDinhGui, demTrongCuaSo } from './frame-diff.js';
+import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
@@ -32,7 +32,7 @@ function thongBao(chu) {
 }
 
 // Đếm cho smoke test và file số đo.
-const dem = { dungLoaMs: [], audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
+const dem = { qsUngVien: 0, qsHuy: 0, qsYeuCau: 0, qsReset: 0, dungLoaMs: [], audioGui: 0, khungGui: 0, khungYeuCau: 0, khungKhongDoi: 0, ttsNhan: 0, ttsState: {}, ttsStop: 0, xong: 0, biNgat: 0, guiNgay: 0, json: {} };
 
 // ---------- Trạng thái phiên ----------
 let phien = 'stopped';   // 'active' | 'stopped' (trang là nơi biết micro có bật thật hay không)
@@ -131,6 +131,7 @@ async function chiaSe() {
   Object.assign(mh, { thuDaGui: null, thuTruoc: null, lucGui: -Infinity, lucBatDauDoi: null, tamNhin: false });
   nhip.postMessage({ chuKyMs: cfg.chuKyMs });
   mh.henPhut = setInterval(baoCaoPhut, 60000);
+  qsDoiNguon();
   nhatKy(`Bắt đầu chia sẻ: ${st.width}×${st.height}. Chu kỳ ${cfg.chuKyMs} ms, ngưỡng ${(cfg.nguongTiLe * 100).toFixed(1)}%.`);
   ketNoi.guiJson({ type: 'controls', vision: 'on', by: 'page' });
   capNhatNut();
@@ -142,6 +143,7 @@ function dungChiaSe() {
   const s = mh.stream;
   mh.stream = null;
   mh.seqDaGui = null;
+  qsDoiNguon();
   s?.getTracks().forEach((t) => t.stop());
   mh.video?.remove();
   mh.video = null;
@@ -153,6 +155,7 @@ function datTamNhin(tam, guiDi) {
   if (!mh.stream || mh.tamNhin === tam) return;
   mh.tamNhin = tam;
   if (tam) mh.seqDaGui = null;   // máy chủ xoá khung khi tạm dừng nhìn
+  if (tam) qsLapMoc(); else qsDoiNguon();   // 4.14: tạm dừng giữ enabled nhưng lập mốc mới; tiếp tục nhìn = đổi nguồn
   nhatKy(tam ? 'Tạm dừng nhìn: không lấy khung nữa.' : 'Tiếp tục nhìn.');
   if (guiDi) ketNoi.guiJson({ type: 'controls', vision: tam ? 'paused' : 'on', by: 'page' });
   if (!tam) layMau({ ep: true, ma: REASON.visionResumed });
@@ -182,6 +185,7 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     const thu = doSang(ctxThu.getImageData(0, 0, tn.rong, tn.cao).data);
 
     const bayGio = performance.now();
+    qsMau(thu, tn.rong, tn.cao, bayGio);
     const doiVoiDaGui = tiLeDoi(thu, mh.thuDaGui, cfg.nguongDiemAnh);
     const doiVoiMauTruoc = tiLeDoi(thu, mh.thuTruoc, cfg.nguongDiemAnh);
     mh.thuTruoc = thu;
@@ -190,7 +194,7 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     const msDangDoi = mh.lucBatDauDoi === null ? 0 : bayGio - mh.lucBatDauDoi;
     // L-13: máy chủ xin khung mà màn hình không đổi so với khung đã gửi thì không gửi lại byte.
     if (reqId && mh.seqDaGui !== null && doiVoiDaGui < cfg.nguongTiLe) {
-      ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now() });
+      ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now(), ...qsMeta() });
       dem.khungKhongDoi++;
       return false;
     }
@@ -213,6 +217,8 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     $('xem-truoc').src = mh.urlXemTruoc;
     if (phien === 'active') {
       const seq = mh.seq++;
+      // T5.6: frame_meta ngay trước FRAME_IN trả lời frame_request (websocket.md 4.14)
+      if (reqId) ketNoi.guiJson({ type: 'frame_meta', req_id: reqId, frame_seq: seq, ...qsMeta() });
       const buf = encodeFrameIn(seq, await blob.arrayBuffer(), { width: gui.rong, height: gui.cao, diffBp: doiVoiDaGui * 10000, reason: lyDo, reqId });
       if (ketNoi.guiKhung(buf)) { dem.khungGui++; mh.daGuiLanNao = true; mh.seqDaGui = seq; }
     }
@@ -248,6 +254,126 @@ function baoCaoPhut() {
 }
 
 document.addEventListener('visibilitychange', () => nhatKy(`Tab chuyển sang ${document.visibilityState}.`));
+
+// ---------- Tự quan sát (T5.6, websocket.md 4.14) ----------
+// Trang đo và báo; máy chủ quyết định có xin khung. Mặc định tắt; chỉ chạy khi brain trả observe_config enabled.
+const qs = {
+  available: false, enabled: false, paused_reason: null,
+  cfg: { change_bp_min: 800, small_total_bp_min: 100, tile_bp_min: 2500, grid: 4, stable_ms_min: 2000, candidate_min_gap_ms: 2000 },
+  source_epoch: 0, baseline_id: 0, revision: 0,
+  moc: null, thuTruoc: null, rong: 0, cao: 0,
+  lucDoiLon: 0, lucDoiBatKy: null,      // performance.now() của lần đổi ≥1% / đổi bất kỳ gần nhất
+  boMo: null, anhUngVien: null,         // ca mở: bộ ba đã gửi candidate mà chưa reset
+  daGuiBo: new Set(), lucGuiUngVien: -Infinity, yeuCauCho: 0,
+};
+const boBa = () => ({ source_epoch: qs.source_epoch, baseline_id: qs.baseline_id, revision: qs.revision });
+const khoaBo = () => `${qs.source_epoch}:${qs.baseline_id}:${qs.revision}`;
+const qsDuDieuKien = () => qs.enabled && phien === 'active' && !!mh.stream && !mh.tamNhin && !mc.tamNghe
+  && document.visibilityState === 'visible';
+
+function qsLapMoc(moc = null) {
+  qs.baseline_id++;
+  qs.revision = 0;
+  qs.moc = moc;
+  qs.boMo = null;
+  qs.anhUngVien = null;
+}
+
+function qsHuy(reason) {
+  qs.revision++;
+  qs.boMo = null;
+  qs.anhUngVien = null;
+  dem.qsHuy++;
+  ketNoi.guiJson({ type: 'observe_invalidate', ...boBa(), reason, t_ms: Date.now() });
+}
+
+// Đổi nguồn (chia sẻ mới, chọn lại, đổi kích thước, tiếp tục nhìn, session_start, kết nối lại).
+function qsDoiNguon() {
+  const dangMo = qs.boMo !== null || qs.yeuCauCho > 0;
+  qs.source_epoch++;
+  qsLapMoc();
+  if (qs.enabled && dangMo) {
+    dem.qsHuy++;
+    ketNoi.guiJson({ type: 'observe_invalidate', ...boBa(), reason: 'source', t_ms: Date.now() });
+  }
+}
+
+function qsSoDo(bayGio = performance.now()) {
+  const t = qs.thuTruoc;
+  const o = qs.moc && t ? doiTheoO(t, qs.moc, qs.rong, qs.cao, qs.cfg.grid, qs.cfg.tile_bp_min) : null;
+  return {
+    change_bp: qs.moc && t ? Math.round(tiLeDoi(t, qs.moc) * 10000) : null,
+    tile_max_bp: o ? o.maxBp : null,
+    tiles_changed: o ? o.soO : null,
+    stable_ms: t ? Math.round(bayGio - qs.lucDoiLon) : null,
+    visual_idle_ms: qs.lucDoiBatKy === null ? null : Math.round(bayGio - qs.lucDoiBatKy),
+    visible: document.visibilityState === 'visible',
+  };
+}
+
+// Metadata gửi kèm mọi lần trả lời frame_request (frame_meta / frame_unchanged).
+function qsMeta() {
+  const { change_bp, tile_max_bp, stable_ms, visual_idle_ms, visible } = qsSoDo();
+  return { ...boBa(), change_bp, tile_max_bp, stable_ms, visual_idle_ms, visible };
+}
+
+// Gọi ở mỗi lần lấy mẫu với ảnh xám thu nhỏ hiện tại.
+function qsMau(thu, rong, cao, bayGio) {
+  if (!qs.enabled) { qs.thuTruoc = thu; return; }
+  if (qs.thuTruoc && (rong !== qs.rong || cao !== qs.cao)) qsDoiNguon();   // đổi kích thước nguồn
+  qs.rong = rong; qs.cao = cao;
+  const truoc = qs.thuTruoc && qs.thuTruoc.length === thu.length ? qs.thuTruoc : null;
+  if (!truoc || coDoiBatKy(thu, truoc)) qs.lucDoiBatKy = bayGio;
+  if (!truoc || tiLeDoi(thu, truoc) >= 0.01) qs.lucDoiLon = bayGio;
+  qs.thuTruoc = thu;
+  if (!qsDuDieuKien()) return;
+  const onDinh = bayGio - qs.lucDoiLon >= qs.cfg.stable_ms_min;
+  if (!qs.moc) { if (onDinh) qs.moc = thu; return; }               // mốc chuẩn: không gửi, không gọi model
+  if (qs.boMo !== null) {
+    if (qs.anhUngVien && tiLeDoi(thu, qs.anhUngVien) >= 0.01) qsHuy('changed');
+    return;
+  }
+  if (!onDinh || bayGio - qs.lucGuiUngVien < qs.cfg.candidate_min_gap_ms || qs.daGuiBo.has(khoaBo())) return;
+  const sd = qsSoDo(bayGio);
+  const du = sd.change_bp >= qs.cfg.change_bp_min
+    || (sd.change_bp >= qs.cfg.small_total_bp_min && sd.tile_max_bp >= qs.cfg.tile_bp_min);
+  if (!du) return;
+  qs.daGuiBo.add(khoaBo());
+  qs.boMo = khoaBo();
+  qs.anhUngVien = thu;
+  qs.lucGuiUngVien = bayGio;
+  dem.qsUngVien++;
+  ketNoi.guiJson({ type: 'observe_candidate', ...boBa(), ...sd, frame_seq: mh.seqDaGui, t_ms: Date.now() });
+}
+
+function qsCauHinh(c) {
+  if (!c) return;
+  const bat = !!c.enabled && !!c.available;
+  qs.available = !!c.available;
+  qs.paused_reason = c.paused_reason ?? null;
+  for (const k of Object.keys(qs.cfg)) if (typeof c[k] === 'number') qs.cfg[k] = c[k];
+  if (bat && !qs.enabled) qsLapMoc();
+  if (!bat) { qs.boMo = null; qs.anhUngVien = null; }
+  qs.enabled = bat;
+  veQuanSat();
+}
+
+function veQuanSat() {
+  const nut = $('btn-quan-sat');
+  nut.hidden = !qs.available;
+  nut.textContent = qs.enabled ? 'Tự quan sát: Bật' : 'Tự quan sát: Tắt';
+  nut.classList.toggle('dang-bat', qs.enabled);
+  const chu = !qs.available ? '' : !qs.enabled ? 'Tự quan sát đang tắt.'
+    : qs.paused_reason === 'budget' ? 'Đã hết ngân sách tự quan sát trong giờ này.'
+    : mc.tamNghe ? 'Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe.'
+    : 'Đã bật tự quan sát cho cửa sổ đang chia sẻ.';
+  $('quan-sat-chu').textContent = chu;
+  $('quan-sat-chu').hidden = !chu;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && qs.enabled && (qs.boMo !== null || qs.yeuCauCho > 0)) qsHuy('hidden');
+});
 
 // ---------- Micro ----------
 const mc = {
@@ -351,6 +477,8 @@ function datTamNghe(tam, guiDi) {
   mc.tamNghe = tam;
   mc.stream.getAudioTracks().forEach((t) => (t.enabled = !tam));
   mc.node?.port.postMessage({ loai: 'nghe', bat: !tam });
+  qsLapMoc();
+  veQuanSat();
   if (guiDi) ketNoi.guiJson({ type: 'controls', listen: tam ? 'paused' : 'on', by: 'page' });
   nhatKy(tam ? 'Tạm dừng nghe.' : 'Tiếp tục nghe.');
   capNhatNut();
@@ -411,6 +539,7 @@ async function batDau(by = 'button') {
     return;
   }
   phien = 'active';
+  qsDoiNguon();
   player.chuanBi();
   $('gioi-thieu').open = false;
   thongBao('');
@@ -596,6 +725,7 @@ const ketNoi = new KetNoi({
     if (k === 'da-noi') {
       den.textContent = daNoiLanNao ? 'Đã kết nối lại.' : 'Đã kết nối';
       mh.seqDaGui = null;   // máy chủ không giữ khung qua lần mất kết nối
+      qsDoiNguon();
       if (daNoiLanNao && resumed === false) vachPhienMoi();
       daNoiLanNao = true;
       if (mh.stream && phien === 'active') layMau({ ep: true, ma: mh.daGuiLanNao ? REASON.reconnect : REASON.first });
@@ -622,6 +752,8 @@ const ketNoi = new KetNoi({
         sel.textContent = '';
         for (const p of m.profiles ?? []) sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
         tinhNang = { barge_in: true, ...m.features };
+        qs.enabled = false;                       // mỗi kết nối bắt đầu tắt (4.14)
+        qsCauHinh(m.observe ?? { available: false, enabled: false });
         if (m.audio_device) $('tai-nghe').checked = !!m.audio_device.headphones;
         if (m.health) veHeThong(m.health);
         if (m.privacy) {
@@ -673,15 +805,20 @@ const ketNoi = new KetNoi({
         break;
       case 'frame_request': {
         dem.khungYeuCau++;
+        const laQuanSat = m.reason === 'observe';
+        if (laQuanSat) { dem.qsYeuCau++; qs.yeuCauCho++; }
         const why = !mh.stream ? 'not_sharing' : mh.tamNhin ? 'paused' : null;
         if (why) {
           ketNoi.guiJson({ type: 'frame_unavailable', id: m.id, why });
         } else {
           const thu = async (lan) => {
-            if ((await layMau({ ep: true, ma: REASON.requested, reqId: m.id })) === 'ban' && lan < 10) setTimeout(() => thu(lan + 1), 50);
+            const kq = await layMau({ ep: true, ma: REASON.requested, reqId: m.id });
+            if (kq === 'ban' && lan < 10) { setTimeout(() => thu(lan + 1), 50); return; }
+            if (laQuanSat) qs.yeuCauCho = Math.max(0, qs.yeuCauCho - 1);
           };
           thu(0);
         }
+        if (why && laQuanSat) qs.yeuCauCho = Math.max(0, qs.yeuCauCho - 1);
         break;
       }
       case 'user_text':
@@ -725,6 +862,19 @@ const ketNoi = new KetNoi({
         dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
         if (dem.dungLoaMs.length > 50) dem.dungLoaMs.shift();
         dem.ttsStop++;
+        break;
+      }
+      case 'observe_config':
+        qsCauHinh(m);
+        break;
+      case 'observe_reset': {
+        dem.qsReset++;
+        dem.qsResetLyDo = m.reason;
+        const b = boBa();
+        if (m.source_epoch === b.source_epoch && m.baseline_id === b.baseline_id && m.revision === b.revision) {
+          const onDinh = performance.now() - qs.lucDoiLon >= qs.cfg.stable_ms_min;
+          qsLapMoc(onDinh ? qs.thuTruoc : null);   // mốc mới từ trạng thái ổn định hiện tại
+        }
         break;
       }
       case 'rechoose_request':
@@ -801,6 +951,10 @@ $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
 $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
 $('ho-so').onchange = (e) => ketNoi.guiJson({ type: 'profile_set', id: e.target.value });
+$('btn-quan-sat').onclick = () => {
+  // Chỉ đổi khi brain trả observe_config (4.14); trang không tự bật.
+  ketNoi.guiJson({ type: 'observe_set', enabled: !qs.enabled, by: 'page' });
+};
 $('tai-nghe').onchange = (e) => {
   ketNoi.guiJson({ type: 'audio_device', headphones: e.target.checked, by: 'page' });
   nhatKy(e.target.checked ? 'Đang dùng tai nghe: cho phép nói chen.' : 'Dùng loa: không nghe khi trợ lý đang nói.');
@@ -850,6 +1004,7 @@ function soDo() {
     },
     loaDangKeu: player.dangKeu(),
     dongHo: ketNoi.dongHo,
+    quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
 }

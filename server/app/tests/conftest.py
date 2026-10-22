@@ -28,9 +28,9 @@ def _free_port() -> int:
 
 @contextlib.contextmanager
 def run_server(speed: float = 20.0, think_s: float = 0.05, end_of_turn_ms: int = 700, voice_factory=None,
-               brain_factory=None, **cfg):
+               brain_factory=None, observe: bool = False, **cfg):
     port = _free_port()
-    vf, bf = fake_factories(speed=speed, think_s=think_s, end_of_turn_ms=end_of_turn_ms)
+    vf, bf = fake_factories(speed=speed, think_s=think_s, end_of_turn_ms=end_of_turn_ms, observe=observe)
     vf, bf = voice_factory or vf, brain_factory or bf
     conf = AppConfig(port=port, **{"hello_timeout_s": 1.0, "idle_timeout_s": 3.0, **cfg})
     app = create_app(conf, vf, bf)

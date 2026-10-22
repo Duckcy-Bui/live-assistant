@@ -42,3 +42,20 @@ test('quyetDinhGui theo các tình huống', () => {
 test('demTrongCuaSo đếm 60 s gần nhất', () => {
   assert.equal(demTrongCuaSo([0, 1000, 59000, 61000, 120000], 120000), 2);
 });
+
+test('doiTheoO: hộp thoại nhỏ ở một ô 4×4', async () => {
+  const { doiTheoO, coDoiBatKy } = await import('../frame-diff.js');
+  const rong = 80, cao = 45;
+  const a = new Uint8Array(rong * cao).fill(30);
+  const b = a.slice();
+  // tô 10×6 điểm ở góc trên trái (ô 0 có 20×12 = 240 điểm) → 60/240 = 25%
+  for (let y = 0; y < 6; y++) for (let x = 0; x < 10; x++) b[y * rong + x] = 220;
+  const r = doiTheoO(a, b, rong, cao, 4, 2500);
+  assert.equal(r.maxBp, 2500);
+  assert.equal(r.soO, 1);
+  assert.ok(tiLeDoi(a, b) < 0.02);                       // toàn ảnh chỉ ~1,7%
+  assert.equal(doiTheoO(a, a, rong, cao).maxBp, 0);
+  assert.equal(coDoiBatKy(a, a), false);
+  const c = a.slice(); c[100] = 255;
+  assert.equal(coDoiBatKy(a, c), true);                  // 1 điểm (con trỏ) vẫn tính là có đổi
+});
