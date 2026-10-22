@@ -1,0 +1,192 @@
+"""Test TTS plug-in. Không gọi API thật: engine openai chạy trên httpx.MockTransport."""
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from server.voice.config import TtsConfig, VoiceConfig
+from server.voice.tts import FakeTts, FallbackTts, TtsError, make_engine
+from server.voice.tts.base import SAMPLE_RATE, TtsEngine
+from server.voice.tts.openai import OpenAiTts
+
+SECRET = 'sk-test-KHONG-DUOC-LO'
+
+
+def collect(engine, text='Xin chào.', meta=None):
+    async def go():
+        return [c async for c in engine.synth(text, meta)]
+    return asyncio.run(go())
+
+
+# ---------- fake + registry ----------
+
+def test_fake_length_and_format():
+    e = FakeTts(ms_per_char=50)
+    chunks = collect(e, 'abcdefghij')  # 10 ký tự -> 500 ms
+    pcm = b''.join(chunks)
+    assert len(pcm) == 500 * SAMPLE_RATE // 1000 * 2
+    assert all(len(c) % 2 == 0 for c in chunks)
+    assert isinstance(e, TtsEngine)
+
+
+def test_registry_default_is_openai_coral_with_fallback():
+    cfg = VoiceConfig().tts
+    assert (cfg.engine, cfg.model, cfg.voice) == ('openai', 'gpt-4o-mini-tts', 'coral')  # L-05
+    e = make_engine(cfg, key_provider=lambda: SECRET)
+    assert isinstance(e, FallbackTts) and isinstance(e.primary, OpenAiTts)
+    assert e.fallback.cfg.model == 'tts-1'
+
+
+def test_registry_fake_and_unknown():
+    assert isinstance(make_engine(TtsConfig(engine='fake')), FakeTts)
+    with pytest.raises(ValueError):
+        make_engine(TtsConfig(engine='khong-co'))
+
+
+def test_config_from_dict():
+    cfg = VoiceConfig.from_dict({'tts': {'engine': 'fake', 'voice': 'x', 'la': 1,
+                                         'fallback': {'engine': 'fake'}}, 'vad': {'end_silence_ms': 800}})
+    assert cfg.tts.engine == 'fake' and cfg.tts.fallback.engine == 'fake' and cfg.vad.end_silence_ms == 800
+    assert cfg.half_duplex is True  # L-09
+
+
+# ---------- fallback ----------
+
+def test_fallback_on_error_before_first_byte():
+    reasons = []
+    fb = FallbackTts(FakeTts(fail='before_first'), FakeTts(ms_per_char=10), on_fallback=reasons.append)
+    meta = {}
+    pcm = b''.join(collect(fb, 'abc', meta))
+    assert len(pcm) == 30 * SAMPLE_RATE // 1000 * 2
+    assert reasons and 'fallback_reason' in meta
+
+
+def test_fallback_on_first_byte_timeout():
+    fb = FallbackTts(FakeTts(fail='hang'), FakeTts(ms_per_char=10), first_byte_timeout_s=0.05)
+    assert b''.join(collect(fb, 'abc'))
+
+
+def test_no_fallback_after_first_byte():
+    primary, backup = FakeTts(fail='after_first'), FakeTts()
+    with pytest.raises(TtsError):
+        collect(FallbackTts(primary, backup), 'abcdefghijklmnop')
+    assert backup.calls == []
+
+
+def test_no_fallback_on_auth_error():
+    primary, backup = FakeTts(fail='before_first', fail_status=401), FakeTts()
+    primary_err = TtsError('x', status=401, retryable=False)
+
+    async def boom(text, meta=None):
+        raise primary_err
+        yield b''
+    primary.synth = boom
+    with pytest.raises(TtsError):
+        collect(FallbackTts(primary, backup))
+    assert backup.calls == []
+
+
+def test_cancel_stops_engine():
+    async def go():
+        e = FakeTts(ms_per_char=1000, chunk_ms=20)
+        got = []
+
+        async def consume():
+            async for c in e.synth('abcdefghij'):
+                got.append(c)
+                await asyncio.sleep(0.01)
+        t = asyncio.create_task(consume())
+        await asyncio.sleep(0.05)
+        t.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await t
+        return got
+    got = asyncio.run(go())
+    assert 0 < len(got) < 500  # dừng giữa chừng, không chạy hết 10 s audio
+
+
+# ---------- openai (mock HTTP) ----------
+
+def mock_engine(handler, **cfg_kw):
+    cfg = TtsConfig(**cfg_kw)
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    return OpenAiTts(cfg, key_provider=lambda: SECRET, client=client)
+
+
+def test_openai_request_and_streaming_odd_chunks():
+    seen = {}
+
+    async def body():
+        for part in (b'\x01', b'\x02\x03', b'\x04\x05\x06', b'\x07'):  # cắt lẻ byte
+            yield part
+
+    def handler(req: httpx.Request):
+        seen['url'] = str(req.url)
+        seen['auth'] = req.headers['authorization']
+        seen['body'] = json.loads(req.content)
+        return httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=body())
+
+    e = mock_engine(handler)
+    meta = {}
+    chunks = collect(e, 'Bạn mở file README nhé.', meta)
+    assert seen['url'] == 'https://api.shopaikey.com/v1/audio/speech'
+    assert seen['auth'] == 'Bearer ' + SECRET
+    assert seen['body'] == {'model': 'gpt-4o-mini-tts', 'input': 'Bạn mở file README nhé.', 'voice': 'coral',
+                            'response_format': 'pcm',
+                            'instructions': TtsConfig().instructions}
+    assert all(len(c) % 2 == 0 for c in chunks)
+    assert b''.join(chunks) == bytes(range(1, 7))  # byte lẻ cuối cùng bị bỏ
+    assert meta == {'engine': 'openai', 'model': 'gpt-4o-mini-tts'}
+
+
+def test_openai_tts1_has_no_instructions():
+    seen = {}
+
+    def handler(req):
+        seen['body'] = json.loads(req.content)
+        return httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=b'\x00\x00')
+    collect(mock_engine(handler, model='tts-1', voice='alloy'))
+    assert 'instructions' not in seen['body']
+
+
+@pytest.mark.parametrize('status,retryable', [(500, True), (429, True), (401, False)])
+def test_openai_http_error(status, retryable):
+    e = mock_engine(lambda req: httpx.Response(status, json={'error': {'message': 'lỗi'}}))
+    with pytest.raises(TtsError) as ei:
+        collect(e)
+    assert ei.value.status == status and ei.value.retryable is retryable
+    assert SECRET not in str(ei.value)
+
+
+def test_openai_json_200_is_error():
+    e = mock_engine(lambda req: httpx.Response(200, json={'error': 'model không có'}))
+    with pytest.raises(TtsError) as ei:
+        collect(e)
+    assert 'không phải audio' in str(ei.value) and SECRET not in str(ei.value)
+
+
+def test_openai_first_byte_timeout():
+    async def slow():
+        await asyncio.sleep(1)
+        yield b'\x00\x00'
+    e = mock_engine(lambda req: httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=slow()),
+                    timeout_s=0.05)
+    with pytest.raises(TtsError, match='byte đầu'):
+        collect(e)
+
+
+def test_openai_network_error():
+    def handler(req):
+        raise httpx.ConnectError('không nối được')
+    with pytest.raises(TtsError) as ei:
+        collect(mock_engine(handler))
+    assert ei.value.retryable and SECRET not in str(ei.value)
+
+
+def test_openai_cost():
+    mini = OpenAiTts(TtsConfig(), key_provider=lambda: SECRET)
+    # ~58đ / phút audio đo ở spike
+    assert 50 <= mini.cost_vnd('x' * 50, 60_000) <= 65
+    tts1 = OpenAiTts(TtsConfig(model='tts-1'), key_provider=lambda: SECRET)
+    assert tts1.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 3250)

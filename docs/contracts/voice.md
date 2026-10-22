@@ -107,7 +107,7 @@ class SttResult:
     avg_logprob: float
     no_speech_prob: float
     compression_ratio: float
-    rejected: str | None   # None nếu dùng được; ngược lại ghi lý do: 'empty' | 'too_short' | 'no_speech' | 'hallucination'
+    rejected: str | None   # None nếu dùng được; ngược lại: 'empty' | 'too_short' | 'no_speech' | 'low_confidence' | 'hallucination'
 
 class Stt:
     def __init__(self, cfg: SttConfig): ...                   # nạp model một lần
@@ -116,7 +116,9 @@ class Stt:
 Luật loại bỏ kết quả, để chặn ảo giác (spike gặp 1 ca Whisper bịa ra câu khác hẳn):
 - Đoạn ngắn hơn 300 ms → `too_short`.
 - `no_speech_prob > 0.6` và `avg_logprob < -1.0` → `no_speech`.
-- `compression_ratio > 2.4`, hoặc text khớp danh sách câu ảo giác quen thuộc ("hãy đăng ký kênh", "cảm ơn các bạn đã theo dõi"…) → `hallucination`.
+- `compression_ratio > 2.4`, hoặc text khớp danh sách câu ảo giác quen thuộc ("hãy đăng ký kênh", "cảm ơn các bạn đã theo dõi"…), hoặc một từ lặp liền nhau ≥4 lần ("từ, từ, từ, từ") → `hallucination`.
+- `avg_logprob < -1.0` → `low_confidence`. Cần luật này vì đo trên `large-v3-turbo`, `no_speech_prob` gần như luôn bằng 0, nên luật `no_speech` ở trên hầu như không bao giờ kích hoạt.
+- Chỉ giải mã ở nhiệt độ 0 (`temperatures = [0.0]`). Vòng giải mã lại ở nhiệt độ cao làm câu rác mất 2,6–3,1 s. Với nhiệt độ 0, 33 fixture chạy tối đa 630 ms.
 
 Kết quả bị loại vẫn được ghi vào trace, nhưng **không** gửi lên brain.
 
@@ -284,6 +286,9 @@ compute_type = "float16"      # "int8_float16" nếu cần nhường VRAM (1,1 G
 beam_size = 5
 language = "vi"
 models_dir = "models"         # tính từ thư mục gốc repo
+temperatures = [0.0]
+avg_logprob_min = -1.0
+compression_ratio_max = 2.4
 
 [voice.tts]
 engine = "openai"             # "openai" | "gemini" | "fake"; chủ dự án chọn sau khi nghe thử

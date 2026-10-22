@@ -50,7 +50,7 @@ class OpenAiTts:
                 if 'json' in ctype or 'text/' in ctype:
                     detail = (await r.aread())[:200].decode('utf-8', 'replace')
                     raise TtsError(f'{self.cfg.model}: không phải audio ({ctype}): {detail}')
-                it = r.aiter_raw()
+                it = r.aiter_bytes()
                 carry = b''
                 first = True
                 while True:

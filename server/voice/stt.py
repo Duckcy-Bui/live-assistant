@@ -23,15 +23,17 @@ import numpy as np
 from .config import SttConfig
 
 SR = 16000
-Reject = Literal['empty', 'too_short', 'no_speech', 'hallucination']
+Reject = Literal['empty', 'too_short', 'no_speech', 'low_confidence', 'hallucination']
 
 # Câu Whisper hay bịa khi gặp im lặng hoặc nhiễu (so khớp sau khi chuẩn hoá, chứa là loại).
 HALLUCINATION_PHRASES = (
     'hãy đăng ký kênh', 'đăng ký kênh', 'hãy subscribe', 'cảm ơn các bạn đã theo dõi',
     'cảm ơn các bạn đã xem', 'hẹn gặp lại các bạn trong những video tiếp theo',
     'các bạn có thể nhận thêm những bộ phim', 'like và share', 'ghiền mì gõ',
-    'subtitles by', 'thanks for watching', 'amara.org',
+    'subtitles by', 'thanks for watching', 'amara.org', 'la la school', 'lalaschool',
+    'để không bỏ lỡ những video',
 )
+MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ": Whisper lặp từ khi gặp nhiễu
 
 
 @dataclass
@@ -77,9 +79,24 @@ def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig) -> tuple[str, floa
         return text, avg_lp, no_sp, cr, 'empty'
     if no_sp > cfg.no_speech_prob_max and avg_lp < cfg.avg_logprob_min:
         return text, avg_lp, no_sp, cr, 'no_speech'
-    if cr > cfg.compression_ratio_max or any(p in _norm(text) for p in map(_norm, HALLUCINATION_PHRASES)):
+    norm = _norm(text)
+    if (cr > cfg.compression_ratio_max or any(p in norm for p in map(_norm, HALLUCINATION_PHRASES))
+            or _max_run(norm.split()) >= MAX_SAME_WORD_RUN):
         return text, avg_lp, no_sp, cr, 'hallucination'
+    # large-v3-turbo gần như luôn cho no_speech_prob = 0, nên cần thêm luật chỉ dựa vào avg_logprob.
+    if avg_lp < cfg.avg_logprob_min:
+        return text, avg_lp, no_sp, cr, 'low_confidence'
     return text, avg_lp, no_sp, cr, None
+
+
+def _max_run(words: list[str]) -> int:
+    best = run = 0
+    prev = None
+    for w in words:
+        run = run + 1 if w == prev else 1
+        prev = w
+        best = max(best, run)
+    return best
 
 
 _cuda_loaded = False
@@ -139,7 +156,8 @@ class Stt:
         if audio_ms < self.cfg.min_audio_ms:
             return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short')
         segs, _ = self.model.transcribe(audio, language=self.cfg.language, beam_size=self.cfg.beam_size,
-                                        initial_prompt=prompt or None, condition_on_previous_text=False)
+                                        initial_prompt=prompt or None, condition_on_previous_text=False,
+                                        temperature=self.cfg.temperatures)
         stats = [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
         text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg)
         return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),

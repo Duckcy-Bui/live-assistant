@@ -111,8 +111,12 @@ class StreamingVad:
             min_sp = cfg.min_speech_ms_while_speaking if self.speaking else cfg.min_speech_ms
             keep = (min_sp + cfg.pre_roll_ms) // CHUNK_MS + 1
             del self.pre[:-keep]
-            self.run_sp = self.run_sp + 1 if p >= cfg.threshold else 0
-            if self.run_sp * CHUNK_MS >= min_sp:
+            # Trễ hai ngưỡng như lúc kết thúc: khối nằm giữa neg_threshold và threshold không đặt lại bộ đếm.
+            if p >= cfg.threshold:
+                self.run_sp += 1
+            elif p < cfg.neg_threshold:
+                self.run_sp = 0
+            if self.run_sp >= max(1, round(min_sp / CHUNK_MS)):
                 self.in_speech, self.run_sil, self.paused = True, 0, False
                 self.utt, self.pre = self.pre, []
                 return self._event('speech_start')

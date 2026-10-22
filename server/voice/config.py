@@ -37,6 +37,8 @@ class SttConfig:
     no_speech_prob_max: float = 0.6
     avg_logprob_min: float = -1.0
     compression_ratio_max: float = 2.4
+    # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
+    temperatures: tuple[float, ...] = (0.0,)
 
 
 @dataclass
