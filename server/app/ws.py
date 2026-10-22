@@ -199,6 +199,8 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "frame_unavailable":
             session.on_frame_unavailable(msg.get("id"))
+        elif t == "turn_commit":
+            await session.on_turn_commit(msg)
         elif t == "frame_unchanged":
             session.on_frame_unchanged(msg)
         elif t == "hello":

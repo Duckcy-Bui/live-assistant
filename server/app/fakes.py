@@ -27,7 +27,7 @@ class FakeVoiceConfig:
     min_speech_ms: int = 200
     min_speech_ms_while_speaking: int = 300
     early_stt_ms: int = 450
-    end_silence_ms: int = 700
+    end_silence_ms: int = 5000      # L-17 end_of_turn_silence_ms
     min_utterance_ms: int = 300
     ms_per_char: int = 55            # độ dài giọng giả theo số ký tự
     ack_grace_s: float = 1.5         # chờ tts_state end của câu cuối thêm chừng này
@@ -212,6 +212,8 @@ class FakeVoice:
             return
         self._utt_ms += dur
         if loud:
+            if self._early_sent:
+                await self.hooks.emit({"type": "user.speech_resume", "utt_id": self._utt_id})
             self._quiet_ms = 0
             self._early_sent = False
             self._last_loud_ms = t_ms + dur
@@ -221,6 +223,10 @@ class FakeVoice:
             self._early_sent = True
             await self.hooks.emit({"type": "user.transcript_preview", "utt_id": self._utt_id, "revision": 1,
                                    "text": self._text()})
+            await self.hooks.emit({"type": "user.turn_pending", "utt_id": self._utt_id,
+                                   "silence_start_ms": self._last_loud_ms,
+                                   "commit_at_ms": self._last_loud_ms + cfg.end_silence_ms,
+                                   "end_of_turn_silence_ms": cfg.end_silence_ms})
         if self._quiet_ms >= cfg.end_silence_ms:
             await self._speech_end(t_ms + dur)
 
@@ -240,6 +246,8 @@ class FakeVoice:
         t = msg.get("type")
         if t == "tts_state" and self.current is not None:
             self.current.ack(msg)
+        elif t == "turn_commit" and self._talking:
+            await self._speech_end(msg.get("t_ms") or now_ms())
         elif t == "interrupt" and self.current is not None:
             await self.current.cancel("user_stop")
             await self.set_state("idle")
@@ -408,6 +416,6 @@ class FakeBrain:
                 "day_cap": 20000, "hour_rate": None, "last": last}
 
 
-def fake_factories(speed: float = 1.0, think_s: float = 0.3):
-    cfg = FakeVoiceConfig(speed=speed)
+def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000):
+    cfg = FakeVoiceConfig(speed=speed, end_silence_ms=end_of_turn_ms)
     return (lambda hooks: FakeVoice(hooks, cfg)), (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed))

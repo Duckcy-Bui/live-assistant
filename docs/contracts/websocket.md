@@ -176,6 +176,24 @@ Máy chủ đánh số `turn` (u32, tăng dần trong một phiên). Một lư�
 - `final: false`: kết quả chạy sớm (khi im lặng được 400–500 ms). `final: true`: đã chốt hết lượt (700 ms).
 - Máy chủ bỏ lượt (tiếng ồn, Whisper bịa chữ): gửi `{"type": "user_text", "turn": 13, "text": "", "final": true, "dropped": true}`. Trang xoá dòng của lượt đó.
 
+**Cửa sổ chờ 5 s (L-17).** Lượt chỉ được chốt khi người dùng im lặng `end_of_turn_silence_ms` (mặc định 5000, chỉnh trong config), hoặc khi người dùng "gửi ngay". Trong lúc chờ, máy chủ soạn sẵn câu trả lời ở nền nhưng **không phát gì** trước khi chốt lượt.
+
+**`turn_pending`** (máy chủ → trang): bật/tắt đồng hồ đếm ngược "Đang chờ bạn nói tiếp…".
+```json
+{"type": "turn_pending", "turn": 13, "state": "waiting", "silence_start_ms": 1792670401900, "commit_at_ms": 1792670406900, "end_of_turn_silence_ms": 5000}
+{"type": "turn_pending", "turn": 13, "state": "resumed"}
+```
+- `waiting`: người dùng đã ngừng nói. `commit_at_ms` là lúc máy chủ sẽ chốt lượt, theo **đồng hồ máy chủ**. Trang tự quy về đồng hồ của mình bằng offset đo qua ping (mục 4.2), rồi đếm ngược.
+- `resumed`: người dùng nói tiếp, nên trang ẩn đồng hồ. Lần ngừng sau, máy chủ gửi `waiting` mới.
+- Lượt đã chốt thì trang nhận `user_text final: true` và ẩn đồng hồ, không cần message riêng.
+
+**`turn_commit`** (trang → máy chủ): người dùng bấm Enter/Space (khi con trỏ không ở trong ô nhập) hoặc nút "Gửi ngay".
+```json
+{"type": "turn_commit", "by": "enter", "t_ms": 1792670403100}
+```
+- `by`: `enter`, `space` hoặc `button`. Máy chủ chốt lượt đang chờ ngay lập tức; `turn_final_ms` là lúc máy chủ nhận message này. Không có lượt nào đang chờ thì máy chủ bỏ qua.
+- Nói "xong" hoặc "hết" ở cuối câu cũng gửi ngay. Việc này voice tự nhận ra (bỏ từ đó khỏi chữ), trang không gửi gì.
+
 **`text_in`** (trang → máy chủ): người dùng gõ vào ô chữ thay vì nói.
 ```json
 {"type": "text_in", "text": "giải thích lỗi trên màn hình"}
@@ -441,7 +459,7 @@ def make_voice(hooks: VoiceHooks, cfg: VoiceConfig | None = None, *, tts_engine:
 |---|---|---|
 | `await feed_mic(pcm16, t_ms)` | Mỗi AUDIO_IN khi phiên chạy và đang nghe | `t_ms` **đã quy về đồng hồ máy chủ** |
 | `set_listening(on)` | `controls.listen`, dừng/bắt đầu phiên, mất/có kết nối | |
-| `await on_client(msg)` | `tts_state` (đã quy đổi `t_ms`, kèm `t_ms_page`, `output_latency_ms`), `interrupt {reason}` | Voice tự huỷ phần đang nói khi nhận `interrupt` |
+| `await on_client(msg)` | `tts_state` (đã quy đổi `t_ms`, kèm `t_ms_page`, `output_latency_ms`), `interrupt {reason}`, `turn_commit {by, t_ms}` (L-17, `t_ms` đã quy đổi) | Voice tự huỷ phần đang nói khi nhận `interrupt`; nhận `turn_commit` thì chốt lượt đang chờ ngay |
 | `await close()` | Phiên hết hạn hoặc máy chủ tắt | |
 
 Voice gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `tts_end`, `tts_stop`. **Voice không gửi `user_text`**; /ws tạo `user_text` từ sự kiện.
@@ -451,6 +469,8 @@ Voice gửi thẳng xuống trang bằng `send_control`: `state`, `tts_start`, `
 |---|---|
 | `user.speech_start {utt_id, …}` | Cấp `turn = next_turn()`, nhớ `utt_id → turn`, gửi `frame_request` (L-03) |
 | `user.transcript_preview {utt_id, revision, text}` | Gửi `user_text {turn, text, final: false}` |
+| `user.turn_pending {utt_id, silence_start_ms, commit_at_ms, end_of_turn_silence_ms}` (L-17) | Gửi `turn_pending {turn, state: "waiting", …}` |
+| `user.speech_resume {utt_id, …}` | Gửi `turn_pending {turn, state: "resumed"}` |
 | `user.utterance {utt_id, text, speech_end_ms, turn_final_ms, …}` | Gửi `user_text {turn, text, final: true}` |
 | `user.utterance_rejected {utt_id, reason}` | Gửi `user_text {turn, text: "", final: true, dropped: true}` |
 | Sự kiện khác | Chỉ chuyển tiếp, thêm `turn` nếu biết `utt_id` |

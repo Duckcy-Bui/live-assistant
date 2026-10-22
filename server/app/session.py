@@ -395,6 +395,13 @@ class AppSession:
             self.stats.frames_unchanged_rejected += 1
         fut.set_result(f if ok else None)
 
+    async def on_turn_commit(self, msg: dict) -> None:
+        """L-17: người dùng bấm gửi ngay. Voice chốt lượt đang chờ; turn_final_ms là lúc máy chủ nhận."""
+        if not self.active:
+            return
+        await self.voice.on_client({"type": "turn_commit", "by": msg.get("by"), "t_ms": P.now_ms(),
+                                    "t_ms_page": msg.get("t_ms")})
+
     def on_frame_unavailable(self, rid: Any) -> None:
         fut = self._pending.get(rid) if isinstance(rid, int) else None
         if fut and not fut.done():
@@ -442,6 +449,13 @@ class AppSession:
                 ev = {**ev, "turn": turn}
                 if t == "user.transcript_preview":
                     await self.send({"type": "user_text", "turn": turn, "text": ev.get("text", ""), "final": False})
+                elif t == "user.turn_pending":
+                    await self.send({"type": "turn_pending", "turn": turn, "state": "waiting",
+                                     "silence_start_ms": ev.get("silence_start_ms"),
+                                     "commit_at_ms": ev.get("commit_at_ms"),
+                                     "end_of_turn_silence_ms": ev.get("end_of_turn_silence_ms")})
+                elif t == "user.speech_resume":
+                    await self.send({"type": "turn_pending", "turn": turn, "state": "resumed"})
                 elif t == "user.utterance":
                     await self.send({"type": "user_text", "turn": turn, "text": ev.get("text", ""), "final": True})
                     self._mark(turn, "speech_end_ms", ev.get("speech_end_ms"))

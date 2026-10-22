@@ -539,3 +539,42 @@ def test_brain_duoc_bao_khi_controls_doi():
     finally:
         FakeBrain.on_client = orig
     assert ("paused", "on", "page") in seen and ("paused", "paused", "page") in seen
+
+
+# ---------- L-17: cửa sổ chờ và gửi ngay ----------
+
+def test_turn_pending_resumed_va_turn_commit():
+    async def t(port):
+        async with page(port) as p:
+            await p.hello()
+            await p.audio(400, True)
+            await p.audio(500, False)                       # ngừng 500 ms: bắt đầu đếm ngược
+            w = await p.until_type("turn_pending", state="waiting")
+            turn = w["turn"]
+            assert w["end_of_turn_silence_ms"] == 5000
+            assert w["commit_at_ms"] - w["silence_start_ms"] == 5000
+            await p.audio(300, True)                        # nói tiếp: huỷ đếm ngược, vẫn cùng lượt
+            assert (await p.until_type("turn_pending", state="resumed"))["turn"] == turn
+            await p.audio(500, False)
+            await p.until_type("turn_pending", state="waiting", turn=turn)
+            t0 = time.monotonic()
+            await p.send({"type": "turn_commit", "by": "enter", "t_ms": P.now_ms()})
+            final = await p.until_type("user_text", final=True, turn=turn)
+            assert final["text"] and time.monotonic() - t0 < 0.5   # không phải chờ hết 5 s
+            done = await p.until_type("assistant_done", turn=turn, timeout=10)
+            assert done["timing"]["turn_final_ms"] is not None
+    with run_server(end_of_turn_ms=5000) as (port, _):
+        run(t(port))
+
+
+def test_turn_commit_khi_khong_cho_bi_bo_qua(server):
+    port, _ = server
+
+    async def t():
+        async with page(port) as p:
+            await p.hello()
+            await p.send({"type": "turn_commit", "by": "space"})
+            await p.send({"type": "ping", "t_ms": 1})
+            await p.until_type("pong")
+            assert "user_text" not in p.types() and "notice" not in p.types()
+    run(t())
