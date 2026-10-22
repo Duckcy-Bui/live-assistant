@@ -1,6 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-22 22:33:34 +0700.
+Cập nhật: 2026-10-22 22:37:58 +0700.
+
+## Đang làm T4.36
+
+- Chấm nguồn QA f28a94e (đã ở main45257d0), ghi docs/spec/t4.36-g2-04-review.md:20thường+2think, không chấm2prelude. Cùng rubricT4.24, tách STT/model, so bộ20ca cũ10/20. Đang đọc từng câu, chưa chốt điểm. Sau đó cập nhật g2-readiness T4.32 với nguồn mới.
+- L-36 HOLD mọi API, không cả1request. Nguồn tiền cho thấy lệch93,33%; không suy nguyên nhân Sonnet đã được xác nhận.
 
 ## Đã xong
 
@@ -12,7 +17,7 @@ Cập nhật: 2026-10-22 22:33:34 +0700.
 - Kiểm offline hai docs: nội dung L-34/L-35, hệ số config3250, bảng/link/anchor/fence/UTF-8/khoảng trắng, git show --check đạt; worktree sạch. Không API/key/token/server/GPU/thiết bị, 0đ.
 - T5.14 **e90122d** đã review/gộp main1c68446, đã báo frontend/lead. Điểm thiếu tín hiệu đã được brain/frontend chốt và gộp: rate_limit/retry_at_ms. Bổ sung docs **d6b464771108fb499c016026251b8d8b0fcc6988**: đúng enum, ưu tiên trạng thái, giờ địa phương theo ping, thiếu mốc không hẹn, không hẹn cứng60phút/tự bật. Đang báo lead/frontend.
 
-## Đang chờ T4.32
+## T4.32 sẽ chốt sau T4.36
 
 - Bản đầu **6ceb9e8** đã review/gộp main324e9e1. Task vẫn doing để cập nhật sau T4.29 đã commit; không tự đánh dấu hoàn tất.
 - T4.29 đã được lead GO API+GPU, SERVER_REV0b89d05, 22 ca coral/phiên riêng/ảnh A theo L-33. Status QA22:30:56 báo chạy xong nhưng SHOPDELTA bất thường vượt caprun, API HOLD; chưa có artifact đã commit. Không dùng status thay kết quả đã commit hoặc kết luận nguyên nhân phí.

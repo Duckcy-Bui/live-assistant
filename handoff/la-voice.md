@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-22 19:49
+Cập nhật: 2026-10-22 22:41
 
 ## Đang làm
-Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất 5a175b5 (đã merge main).
+Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktree `.worktrees/la-voice`, commit mới nhất fde809e (đã merge main).
 
 ## Xong
 - T1.1, T1.2 (review): báo cáo `docs/spike/voice.md`, 33 file TTS ở `tests/fixtures/tts/`.
@@ -48,10 +48,15 @@ Cài lõi module voice theo `docs/contracts/voice.md`. Nhánh `la-voice`, worktr
 - L-24: `VoiceConfig.from_toml` / `load_voice_config` đọc `[voice]` + `[tts]` (`[[tts.chain]]`). File mẫu: `server/voice/config.example.toml`. Đã gửi la-brain.
 - `spike/soak.py`: đang chạy 30 phút (Whisper thật, TTS/brain giả), kết quả ghi `docs/spike/voice-bench/soak-30m.json`. Xong thì ghi số vào voice.md mục 7.
 
+## Đang làm: T4.37 (nghiên cứu TTS tiếng Việt chạy trong máy trên GPU)
+- Ứng viên: VieNeu-TTS v3 Turbo (Apache-2.0, 0,1B, 23 giọng sẵn, streaming, 48 kHz); F5-TTS ViVoice của hynt (CC-BY-NC-SA-4.0, chỉ nghiên cứu phi thương mại, cần giọng mẫu); viXTTS (Coqui CPML phi thương mại, để sau).
+- Venv riêng ở `~/.cache/la-voice-ttsr/` (`venv-vieneu`, `venv-f5`, `f5-src`, `f5-vivoice`). KHÔNG đụng `.venv` chung khi la-lead chưa duyệt.
+- GPU: phải hỏi la-lead trước mỗi lần đo dài. Không gọi API trả tiền (L-36 đang HOLD).
+- Đo: WER (Whisper nghe lại 30 câu WER), byte đầu/RTF, VRAM khi chạy chung với Whisper 2,2 GB, độ ổn định.
+
 ## Bước tiếp theo
-1. Ghi kết quả soak (VRAM, RSS, task) vào voice.md mục 7, báo la-lead.
-2. Chờ la-frontend nối bridge, rồi chạy thử end-to-end.
-3. Đo GĐ3 full-duplex trong buổi nghiệm thu GĐ3 (L-lead).
+1. Cài xong thì viết harness đo (chạy bằng python của từng venv), xin la-lead GPU, rồi đo.
+2. Ghi kết quả vào voice.md mục 16 và đề xuất.
 
 ## Lệnh test
 - `.venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider` (tất cả, khoảng 10 s, cần GPU)

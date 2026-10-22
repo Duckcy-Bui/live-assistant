@@ -1,62 +1,42 @@
 # Bàn giao la-qa
 
-Cập nhật: 2026-10-22T21:26:04+07:00
+Cập nhật: 2026-10-22T22:44:33+07:00
 
-## Trạng thái hiện tại — L-31 HOLD
-- DỪNG mọi API thật, kể cả LLM/TTS/thí nghiệm/đối soát. Chỉ offline/fake.
-- QA không giữ server/GPU: đã Ctrl+C đúng terminal PTY75332, launcher exit0 lúc21:06:19; ss8770trống và nvidia-smi không compute process. Pid472575 đã dừng. Không dừng server của la-voice hoặc agent khác.
-- Bản cuối32lượt **CHƯA CHẠY**. Chỉ tiếp tục sau khi lead cho phép API lại **và** gửi GO GPU mới/SERVER_REV. La-voice sửa T4.19/L30 và T4.20 bỏ Gemini; không tự suy đã được phép từ việc main đổi.
-- Plan đã được lead review21:24, gộp def0e0f+5d0f1e0 vào mainb709dde. Giữ nguyên plan trong lúc chờ.
+## Trạng thái: HOLD API theo L-36
+- Không gọi bất kỳ API thật nào, kể cả GET usage/1request thử, cho tới phép mới của la-lead. Hai phép T4.12/T4.29 đã dùng hết. Không suy main đổi thành phép chạy.
+- QA không giữ server/GPU. T4.29: bench PTY8644 exit0; Ctrl+C đúng launcher PTY52318/server688008 exit0. Kiểm22:30:09:8770trống, nvidia-smi không compute process. Không khôi phục PID/slot cũ hoặc dừng tiến trình người khác.
+- Chỉ test offline/fake, không Whisper/GPU/thiết bị thật. Nhánh la-qa, code worktree; TASKS/status/handoff luôn cây chính bằng đường dẫn tuyệt đối. Không merge WIP peer, chỉ merge main đã review.
 
-## Baseline16 lượt trước L-29 — đã xong
-- GO GPU20:58; SERVER_REV=b514192, HEADstartup8ac4e3e có code server/config/profiles/web/bin giống b514192. BenchPTY31341exit0, không chạy lại.
-- Báo cáo: bench/results/T4.12-BASELINE.md; JSONthô t4.12-selftest-20261022-16.json; meta t4.12-baseline-runtime.json; annotation+SHA256 t4.12-baseline-analysis.json.
-- Key8lượt/7timing hợp lệ: p50/p90 final→byte TTS=6436/11047ms. Silence8/7:3143/6267ms. Missing/âm không thay0.
-- N01:key turn5: L25hủy final+12s trước audio, total3/played0/failed_segs[]; 1lượt khôngaudio/3câu chưa phát. Tổng29câu/26played. Trace final_audio_timeout xác nhận. Deferred0, fallback7(key2/silence5), khớp logmetadata.
-- G02:silence=-18ms, raw giữ nguyên; baselinev1 có sai lệch quy ướcAUDIO_IN±20ms, không coiâm làlatency0.
-- GPUtranhchấp theo lead trong[21:04:03,21:05:26]+07. Lượt13–16 chắc chắn; lượt12gắn nhãn bảo thủ do chỉ biếtcậntrên kếtthúc từcasekế. N01timeout trước khoảngGPU này. Không loại số/không rerun baseline.
-- Ledger546.60346→1087.7312225đ, delta541.1277625đ; unknown87.96372→259.3961825đ. Đây KHÔNG phảiusage shopđãđốisoát: L31phát hiện hủyGemini saubyteđầu cóthể1911–3822đ/lần. Không gọiAPIkiểmhoáđơn khiHOLD.
+## T4.29: báo cáo đã gộp, tiền FAIL
+- Commit f28a94e + ea9815c, lead gộp main45257d0. Báo cáo bench/results/T4.29-REPORT.md; JSON thô t4.29-20261022-22.json + usage before/after/diff + runtime/watch + analysis + llm-trace + logTTSmetadata.
+- SERVER_REV0b89d05, mainstartupcc1afa1 codeequal.22ca (20guidance10key/10silence+2think),2preludeL33 riêng,22session,513.208s.49+5segplayed,0lost/runtimeerror/deferred/Gemini.
+- 1/20thường>6s: D01key6918ms. Keyp50/p905478/5704ms;silence1923/4323. Cả2think nhậntrigger/mởSonnetprimary nhưngHaikuwinner;C04=10361ms,N04=9810ms. STTnội dungvẫncósai,POđangchấmG2-04,khôngrunbù.
+- Shop75474.7305→82315.2525đ = **6840.522đ**, vượttrầnrun2000. Ledger2117.53841→2573.909598đ=456.371188đ,unknownDelta0, lệch−93.33%/within_10pctfalse. Watchledgerkhôngthấyvượtnênkhôngchặnđược. L36HOLDđãbáokhẩn.
+- Trace104event/29LLMends/3cancel;haiSonnetcancelusageinput/output/cache0,costestimated0,usage_basisusage/message_start. Chưaquychênhlệchchohairequest;rawSSEkhônglưu,chỉUsageđãparse. Trace SHA256 0e72e5660324b54ae87c58d4ea78d796ef7647cb11946ec19e983f298a789908.
+- Chỉcóshoptrước/sautoànphiên, khôngbiếttiềnthậttừngca. KhônggọithêmAPIđểđiềutra,khôngsửaledger/artifactcũđểghiđạt.
 
-## Plan32 bản cuối — đã review, đang hoãn
-- bench/T4.12-FINAL-PLAN.md, bench/plans/t4.12-final-32.json:15Enter+15silence+2think(vịtrí8/25), đủ20fixtureG2. Interval20s/case +min-duration600s, kỳvọng≥640s nếu đủ32; micro20ms/gói liên tục.
-- Maxrun2000đ kiểmgiữalượt, trầnngày20000đ do runtime giữ; ledgerRO đọc lại sau khiđượcGO. Không dựa số lịch sử để cấpAPI.
-- L30: chờđủ20msaudio rồi gửi; t_ms=giờgửi thực/cuốigói, giốngtrang. Đã cóunit testgói20/40ms, khôngclampclock.
-- Thu case_started/finished, sampleTTS_OUT/ACKtừngseg, trạngthái health/WS, seg_status/unplayed_segs/reason; phânbiệtfailed/cancelled/pending khôngaudio vớipartial/unacked.
-- Hai think phải kiểm modelSonnet thực. Piper từng bịWhisper nghe thành“Vĩ kĩ”; trượt thì ghi thấtbại nhậnlệnh, **không đổi text_in** hoặc tựgửi bù để làmđẹp số.
-- 19testliênquan offlinePASS sauL30; trướcđó toànQA136PASS. KhôngAPI/GPU trongtest này.
+## T4.34: chờ review e124b93
+- bench/live_selftest.py schema5, bắtbuộc --shop-usage-before từsnapshotđượccấpphép. ShopGuard chụp1GETsau mỗi ca, kểcảpreludeA trướcB; ghi delta case/run vàsnapshot. Capđạt/vượt,lỗiGET/giátrị/bộđếmlùi =>dừng,khôngretry/khôngmởcatiếp,khôngGETtrùngchoBchưachạy.
+- Tiềnshopthậtlàchốt song songledgerRO. Khônglogbody/exceptionHTTP. Keymodulechỉđọcđườngdẫnquyđịnh.
+-42test runnerPASS;testspike6800d/ledgerthấpchặnnextcase,preludeblockB,MockTransportthậtexact1GET. Ghi chúbench/T4.34-NOTES.md.
+- ChưachạyAPI/runtimebảnmới; kiểm sauca vẫn có thểvượttrầntrongmộtrequest,khônghứahardcapshop. LầnchạysauphảiđượcleadcấpphépcảsốGETmới(22ca+2prelude=24GETsauca,ngoàibaseline).
 
-## Hash
-- bc228de: baseline16, báo cáo/annotationGPU vàJSONgiữnguyên.
-- def0e0f: côngcụ/plan32, trạngthái từngcâu, phút/cadence.
-- 5d0f1e0: timestampL30 vàHOLDL31; HEADQAsạch. Lead đã gộp mainb709dde.
-- T4.4c8f3037 đã gộp64e996d; report215PASS cũ. Watchdog81b4800 đã cherry-pickec3367e, timerdo leadquảnlý.
+## T5.13: chờ review f0de83a
+-47testcontroller/budgetobserve vớiApp/Brain/Engine/Ledger/Voice/SpeechStream thật,portprovider/frame/TTS/ACK+clockgiả;4testfixture. Gating,5/10squiet,60/180scooldown,12/6/24rolling,400đobserve/7000giờchung,hold/unknown/huỷ/restart/midnight/race,privacyoff,toggle vàthreshold/TTLbiênđãPASS.
+- tests/fixtures/observe/:40ca(5nói5immỗihồsơ,20/20),44PNG+contactsheet,đápán/bảngchấmrỗng/hash/viewer/builder. TênIDOBS-A theoTASK, specgọibộmodel40caOBS-B;READMEphânbiệt. Metadata setupchưaphảisốđoFirefox. ModelUNRUN,chờchủdựánduyệtQ1–Q4+GOmới;observe=falsegiữ.
+- Báocáotests/T5.13-REPORT.md. Khônglỗisảnphẩmmớitrongphạmvikỉểmnày;khôngcoilàOBS-B/D/EhoặcnghiệmthuG3.
 
-## Lệnh được phép lúc HOLD
+## Test cuối
 ```bash
-/home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_live_selftest.py tests/integration/test_brain_budget.py -q
+/home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/ -q
 ```
-Không chạy launcher/live_selftest/real-provider tests lúc HOLD. Lệnh live nằm trong plan và chỉ dùng sau phépAPI+GOGPUmới. Trước lầnchạy sau merge main đãreview, khôngmerge nhánhWIP.
+**421PASS/6.05s** trênworktree cóe124b93+f0de83a, offline/API0/GPU0. KhôngruntestservercóGPUkhiagentkhácgiữslot. Khôngpush/mergevàomain.
 
-## Đang chạy FINAL32 — 2026-10-22T21:43:34+07:00
-PhépAPIriêngQA+GOGPU21:32, SERVER_REV5b4fff4; launcherPTY70506/server597653, benchPTY36655. Mainchạy805b41b codeequal5b4fff4. Usagebefoređãchụp ởcâychínhbench/results/t4.12-final-usage-before.json; JSONrun/livewatch/meta cũngởcâychính. Đang17/32, elapsed363.0s, khôngruntimeerror/unplayed/Gemini, think1trượtSTT/Haiku. Maxrun2000đ; ngoàiQA mọiagentHOLD. XongCtrl+C đúng70506, kiểm8770/GPU, chạyshop_usageaftervà--diff rồiHOLDlại. T5.7control WIPccaaa37tạmgiữ,2lỗiđãbáolead/owner, commandtests chưaviếtxong.
+## Việc trước đã hoàn thành
+- T5.7af306af:150commandtestPASS;leadgộpfd9cbd5. ControlC1/C2đãT5.8sửa,testsccaaa37đãgộp06f4004.
+- T4.25teste05627c:LLMestimated/TTSunknown6/reopenbucket40;leadđãgộp6f17301.
+- T4.30/planL33377452f:coralpin/freshsession/preludeA;đãgộp0b89d05.
+- T4.12e606f3eđãgộp06f4004:32ca676.184s,shop604.383đ/ledger695.6112đ(+15.09%FAIL),7Enter>6s,0/2SonnetdoSTT;khôngchạylại. Baseline16bc228degiữGPUtranhchấp[21:04:03,21:05:26]+07 vàrawâm−18ms.
+- Watchdog81b4800đãcherry-pickec3367e, timerdoleadquảnlý;T4.4c8f3037đãgộp64e996d.
 
-## FINAL32 ĐÃ XONG, HOLD LẠI — 2026-10-22T21:50:31+07:00
-Run32/32, elapsed676.183885s. BenchPTY36655exit0; launcherPTY70506Ctrl+Cexit0 lúc21:49:00; ss8770trống/nvidia-smi0compute. Usagebefore21:35:15/after21:49:05,2GETtheophép, diffchỉlocal; KHÔNG thêmAPI. Shop604.383đ/ledger695.6112đ =>15.09%/within_10pctfalse, unknowndelta172.7988đ. Key5538/7069ms, silence1143/1961ms;2thinkđềunghetrượt/Haiku(0Sonnet),khônggửibù. Runtime32khônglỗi,segstatusđềupháthết,unplayed0,deferred0,fallback8,khôngGemini. Raw/meta/usage/diff/watchởcâychínhbench/results/t4.12-final-*.json(.jsonl); đangcopyvềnhánhQAđểcommit. TrởlạiL31HOLD. T5.7controlWIPccaaa37 cầnresumeoffline,commandtests chưaxong.
-
-## 2026-10-22T21:57:54+07:00 — report đã commit
-T4.12 e606f3e: đủ8artifact, đã gửi hash lead. Chưa đạt nghiệm thu vì lệch tiền15.09%,7key>6s,0/2Sonnet; không chạy bù. HOLD API/GPU. Đang tiếp T5.7 offline: kiểm fixT5.8 trên main review rồi thêm command tests. Lệnh: .venv cây chính/python -m pytest -c tests/pytest.ini tests/test_control_attacks.py tests/test_voice_command_attacks.py -q (file voice đang soạn).
-
-## 2026-10-22T22:03:19+07:00 — T5.7 xong
-Commit af306af trên nền main b4b7506: tests/test_voice_command_attacks.py + tests/T5.7-REPORT.md; 150 PASS/2.61s. 44 câu Dễ nhầm nguyên bản/NFD và tác động thực; VC12 chặn late voice/text/API và cancel pending; one-shot heavy qua partial/promote, profile/stop/disconnect. Không API/GPU. Control C1/C2 đã owner sửa, lead xác nhận185PASS, không retest riêng. T4.12 e606f3e đã gộp06f4004. Tiếp: la-brain yêu cầu cập nhật test_cancelled_llm_and_tts_both_keep_turn_reservations theoT4.25 estimatedLLM/unknownTTS6; đợi hash được lead gộp main, khôngmergeWIP. Lệnh kiểmvoice: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_voice_command_attacks.py -q. HOLD API.
-
-## 2026-10-22T22:09:27+07:00 — T4.25/T4.29 và T5.13
-T5.7af306af đãgộpfd9cbd5/335PASSlead. Main6f5d5d5 cóT4.25; testintegratione05627c:LLMestimatedusage/bound/UTF8/cache/TTSunknown/reopenbucket,162PASSgộp150voice+12budget. T4.29pland11ce5b gồm8Enter+4silence/240s,min2000đcap; chưaAPI/GPU, chờT4.28+GOmới. Enginecâuđầu logfallbackseg0,OpenAIlabelinferred nếuđủchain/log;thiếunull. TiếpT5.13offline: testObservefakeclock và40fixture(5nói/5immỗi4hồsơ),chưaapproveQ1Q4/chưađomodel.
-
-## 2026-10-22T22:18:33+07:00 — T4.30 xong, plan22ca
-377452f:bench/live_selftest.py schema4, --audio-source coral validate32wav(riêngneededplan)+sha/text/source/model/voice/WAV16k trướcWS;--fresh-session-per-case noresume/uniqueid/VC12ACKclose. C05/G05 theoL33: A+câu previous-image neutral tronglượtriêng, Bchấmsau;prelude_result riêng vàkiểmcapgiữalượt. Plan22(10key10silence2think)+2prelude(max24requestturns),22session,min440s,max2000đ. tests/360PASS/3.90s. HOLD_API/GPU,chờT4.31gộp+GO,S reportreadenginevia timestamp+session/turn/seg0. Khôngchạytrướccấpquyền. T5.13đangchuẩnbịoffline, chưa40fixture. Lệnh kiểm: .venv cây chính/python -m pytest -c tests/pytest.ini tests/ -q.
-
-## 2026-10-22T22:20:45+07:00 — T4.29 đượcGO
-Lead22:20 cấpAPIriêngQA+GPU,SERVER_REV0b89d05;maincc1afa1(đốichiếucodeequaltrướcbật),audio23entrypinPASS;8770/GPUtrống. Sẽrun22case+2prelude,results bench/results/t4.29-20261022-22.json,usagebefore/after;max2000đ. T5.13xenoffline nhưngchưaviếtcode/40fixture. XongdừngđúngPTYQA,usageafter+diff,rồiHOLD.
-
-## 2026-10-22T22:30:56+07:00 — T4.29 XONG, CẢNH BÁO TIỀN/HOLD
-Bench8644exit0,launcher52318Ctrl+Cexit0/server688008dừng;ss8770trống,nvidia-smi0compute22:30:09.22ca+2prelude,logruntime0error/unplayed0;SHOPbefore75474.7305/after82315.2525=>delta6840.522đ,ledgerdelta456.371188đ. VƯỢTcaprun2000đkhôngđượcthấyqua ledger;KHÔNGthêmAPI,đãbáolead. Artifact ởcâychínhbench/results/t4.29-*.json;đangcopytrace/logsafe/read-onlyđểphântích. Khôngrerun/khôngchụpusagelạilấyđẹp. T5.13ởQAuntracked:36controllerPASS+4fixturePASS,40fixtuređãdựngnhưngchưađomodel;chưađượcreview.
+Bước tiếp: lead review/gộp e124b93 và f0de83a; chờla-brain ràT5.15/usage0 offline,POchấmG2-04; nhậnviệcoffline tiếp. GiữHOLDAPI,khôngchạylạibench.
