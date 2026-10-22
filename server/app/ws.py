@@ -239,6 +239,11 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "frame_unavailable":
             session.on_frame_unavailable(msg.get("id"))
+        elif t == "frame_meta":
+            session.on_frame_meta(msg)
+        elif t in ("observe_set", "observe_candidate", "observe_invalidate"):
+            if not await session.on_observe(msg):
+                self._notice(conn, "warn", "bad_packet", f"{t} sai định dạng.")
         elif t == "audio_device":
             await session.set_audio_device(msg)
         elif t == "turn_commit":

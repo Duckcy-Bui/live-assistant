@@ -65,3 +65,35 @@ export function demTrongCuaSo(thoiDiem, bayGio, cuaSoMs = 60000) {
   for (let i = thoiDiem.length - 1; i >= 0 && bayGio - thoiDiem[i] <= cuaSoMs; i--) n++;
   return n;
 }
+
+// Tự quan sát (websocket.md 4.14): mức đổi theo lưới grid×grid ô giữa hai ảnh xám cùng kích thước.
+// Trả { maxBp, soO } — maxBp: phần vạn điểm ảnh đổi của ô đổi nhiều nhất; soO: số ô đổi ≥ nguongOBp.
+export function doiTheoO(a, b, rong, cao, grid = 4, nguongOBp = 2500, nguongDiemAnh = MAC_DINH.nguongDiemAnh) {
+  if (!a || !b || a.length !== b.length || a.length !== rong * cao) return { maxBp: 10000, soO: grid * grid };
+  const doi = new Uint32Array(grid * grid);
+  const tong = new Uint32Array(grid * grid);
+  for (let y = 0; y < cao; y++) {
+    const oy = Math.min(grid - 1, Math.floor((y * grid) / cao));
+    for (let x = 0; x < rong; x++) {
+      const o = oy * grid + Math.min(grid - 1, Math.floor((x * grid) / rong));
+      const i = y * rong + x;
+      tong[o]++;
+      if (Math.abs(a[i] - b[i]) > nguongDiemAnh) doi[o]++;
+    }
+  }
+  let maxBp = 0;
+  let soO = 0;
+  for (let o = 0; o < grid * grid; o++) {
+    const bp = tong[o] ? Math.round((doi[o] * 10000) / tong[o]) : 0;
+    maxBp = Math.max(maxBp, bp);
+    if (bp >= nguongOBp) soO++;
+  }
+  return { maxBp, soO };
+}
+
+// Có đổi bất kỳ điểm ảnh nào (dùng cho visual_idle_ms: kể cả con trỏ, dấu nháy).
+export function coDoiBatKy(a, b, nguongDiemAnh = MAC_DINH.nguongDiemAnh) {
+  if (!a || !b || a.length !== b.length) return true;
+  for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > nguongDiemAnh) return true;
+  return false;
+}

@@ -155,6 +155,14 @@ class SpeechStream:
         for s in self.splitter.feed(text_delta):
             self._add(s)
 
+    def feed_sentence(self, text: str) -> None:
+        """Một câu đã hoàn chỉnh (vd câu quan sát của brain): đọc nguyên một đoạn TTS, không qua SentenceSplitter
+        (không cắt ở ; , hay giới hạn 60 ký tự). Vẫn chuẩn hoá chữ, xin ngân sách, hedge L-29, cancel/promote như cũ.
+        Không trộn với feed() trong cùng một stream."""
+        if self.ended or self.cancelled:
+            return
+        self._add(text.strip())
+
     def end(self) -> None:
         if self.ended or self.cancelled:
             return
@@ -400,7 +408,7 @@ class SpeechStream:
         except asyncio.CancelledError:
             await it.aclose()
             if sent:
-                self._unknown(req, base, meta, nbytes)
+                self._unknown(req, base, meta, nbytes, eng, seg.say)
                 if race.winner is not None and race.winner != attempt:
                     log.info('tts huỷ bản thua: engine=%s turn=%s seg=%d attempt=%d', eng.name, self.turn_id,
                              seg.idx, attempt)
@@ -409,7 +417,7 @@ class SpeechStream:
             raise
         except TtsError as e:
             await it.aclose()
-            self._unknown(req, base, meta, nbytes)
+            self._unknown(req, base, meta, nbytes, eng, seg.say)
             log.warning('tts lỗi: engine=%s model=%s turn=%s seg=%d attempt=%d kind=%s status=%s after_first_byte=%s',
                         eng.name, meta.get('model') or getattr(getattr(eng, 'cfg', None), 'model', None), self.turn_id,
                         seg.idx, attempt, getattr(e, 'kind', 'other'), getattr(e, 'status', None), bool(nbytes))
@@ -430,7 +438,24 @@ class SpeechStream:
         await self.emit({**base, 'model': meta.get('model'), 'vnd': round(vnd, 3), 'cost_status': status,
                          'audio_ms': audio_ms})
 
-    def _unknown(self, req: str, base: dict, meta: dict, nbytes: int) -> None:
+    def _unknown(self, req: str, base: dict, meta: dict, nbytes: int, eng: TtsEngine | None = None,
+                 text: str = '') -> None:
+        policy = getattr(eng, 'cancel_billing', None) if eng is not None else None
+        if policy == 'free':
+            self.budget.settle(req, 0.0, 'final')
+            return
+        if policy == 'full':
+            # T4.22: shop tính đủ tiền cả khi huỷ (2/3 lần đo) -> settle theo giá đủ ước tính, không giữ ở mức trần.
+            vnd = eng.full_cost_vnd(text)
+            self.budget.settle(req, vnd, 'estimated')
+            self.cost_vnd += vnd
+            ev = {**base, 'model': meta.get('model'), 'vnd': round(vnd, 3), 'cost_status': 'estimated',
+                  'billing_assumed': 'full_on_cancel', 'audio_ms': nbytes // 2 * 1000 // self.rate}
+            try:
+                asyncio.get_running_loop().create_task(self.emit(ev))
+            except RuntimeError:
+                pass
+            return
         self.budget.mark_unknown(req)
         self.cost_unknown += 1
         ev = {**base, 'model': meta.get('model'), 'vnd': None, 'cost_status': 'unknown',

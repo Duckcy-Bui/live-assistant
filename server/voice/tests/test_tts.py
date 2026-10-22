@@ -189,8 +189,13 @@ def test_openai_network_error():
 
 def test_openai_cost():
     mini = OpenAiTts(TtsConfig(), key_provider=lambda: SECRET)
-    # ~58đ / phút audio đo ở spike
-    assert 50 <= mini.cost_vnd('x' * 50, 60_000) <= 65
+    # T4.22: hiệu chỉnh theo số shop tính thật (voice.md mục 10): mỗi câu phải lệch ≤10%
+    text = 'Bạn mở file README rồi chạy lệnh npm install nhé.'
+    for audio_ms, shop_vnd in ((4700, 4.882), (4600, 4.882), (3300, 3.945)):
+        assert abs(mini.cost_vnd(text, audio_ms) - shop_vnd) <= 0.10 * shop_vnd, (audio_ms, mini.cost_vnd(text, audio_ms))
+    # giá đủ ước tính khi không có audio (request bị huỷ): 70 ms/ký tự
+    assert mini.full_cost_vnd(text) == pytest.approx(mini.cost_vnd(text, len(text) * 70))
+    assert mini.cancel_billing == 'full'
     tts1 = OpenAiTts(TtsConfig(model='tts-1'), key_provider=lambda: SECRET)
     assert tts1.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 3250)
 

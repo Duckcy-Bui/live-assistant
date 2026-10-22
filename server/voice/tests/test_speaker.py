@@ -468,3 +468,85 @@ def test_seg_status_mixed():
         return await s.done()
     r = run(go())
     assert r.seg_status == ['played', 'partial', 'unacked'] and r.unplayed_segs == [1, 2]
+
+
+# ---------- feed_sentence (la-brain T5.6: câu quan sát là một đoạn TTS) ----------
+
+def test_feed_sentence_is_one_segment_one_request():
+    text = 'Màn hình đang báo lỗi build; dòng 42 thiếu dấu chấm phẩy, bạn sửa rồi chạy lại npm test nhé.'
+    async def go():
+        eng = SlowFake()
+        h = Harness(eng)
+        s = h.start()
+        s.feed_sentence(text)
+        s.end()
+        return h, eng, await s.done()
+    h, eng, r = run(go())
+    assert eng.calls == [text] and r.sentences_total == 1 and r.sentences_played == 1
+    assert [m['seg'] for m in h.controls if m['type'] == 'tts_start'] == [0]
+    assert len([c for c in h.ev('voice.cost')]) == 1
+
+
+def test_feed_sentence_keeps_prefetch_budget_and_race():
+    async def go():
+        gate = TurnGate(cap=-1)                           # mọi reserve lúc soạn sẵn đều bị từ chối
+        a, b = Delayed('openai', None), Delayed('piper', 0.0)
+        h = Harness(chain(a, b), hedge_cfg(), budget=gate)
+        s = h.stream = SpeechStream(1, h.engine, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                    emit=h.emit, budget=gate, prefetch=True)
+        s.feed_sentence('Câu quan sát; có dấu chấm phẩy nhưng vẫn là một đoạn.')
+        s.end()
+        await asyncio.sleep(0.05)
+        assert a.calls == [] and h.audio == []            # đang soạn sẵn và bị trần từ chối: hoãn (L-27)
+        gate.promote()
+        await s.promote()
+        return h, a, b, await s.done()
+    h, a, b, r = run(go())
+    assert r.sentences_total == 1 and r.sentences_played == 1 and r.deferred >= 1
+    assert len(a.calls) == 1 and len(b.calls) == 1        # openai treo -> piper thắng ở mốc hedge (L-29)
+
+
+def test_feed_sentence_after_cancel_ignored():
+    async def go():
+        eng = SlowFake()
+        h = Harness(eng)
+        s = h.start()
+        await s.cancel('user_stop')
+        s.feed_sentence('Không được đọc.')
+        return eng
+    assert run(go()).calls == []
+
+
+# ---------- T4.22: request openai bị huỷ được settle theo giá đủ ----------
+
+def test_cancelled_openai_loser_settled_full_price_not_unknown():
+    from server.voice.tts.openai import OpenAiTts
+
+    class OpenAiLike(Delayed):
+        cancel_billing = 'full'
+
+        def cost_vnd(self, text, audio_ms, usage=None):
+            return audio_ms / 1000.0          # 1đ mỗi giây audio, cho dễ kiểm
+
+        def full_cost_vnd(self, text):
+            return self.cost_vnd(text, len(text) * 70)
+    a, b = OpenAiLike('openai', None), Delayed('piper', 0.0)
+    h, res, _, _ = run_hedge([a, b], text='Một câu ngắn.')
+    costs = {x['engine']: x for x in h.ev('voice.cost')}
+    assert costs['openai']['cost_status'] == 'estimated' and costs['openai']['billing_assumed'] == 'full_on_cancel'
+    assert costs['openai']['vnd'] == pytest.approx(len('Một câu ngắn.') * 70 / 1000, abs=1e-3)
+    statuses = [x[0] for x in h.budget.log if x[1] == costs['openai']['tts_request_id']]
+    assert 'unknown' not in statuses and 'settle' in statuses
+    assert res.cost_unknown == 0
+    assert OpenAiTts.cancel_billing == 'full'
+
+
+def test_cancelled_local_engine_settles_zero():
+    class PiperLike(Delayed):
+        cancel_billing = 'free'
+    a, b = Delayed('openai', 0.15), PiperLike('piper', None)
+    h, res, _, _ = run_hedge([a, b])          # piper bắn ở 0,10 s rồi thua openai ở 0,15 s
+    rid = [x for x in h.budget.log if x[0] == 'reserve']
+    assert len(rid) == 2
+    piper_id = rid[1][1]
+    assert ('settle', piper_id, 'final') in h.budget.log and ('unknown', piper_id) not in h.budget.log

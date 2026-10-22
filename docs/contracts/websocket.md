@@ -436,6 +436,100 @@ Smoke Firefox đo khoảng từ lúc nhận `tts_stop` đến lúc gửi xong `t
   - Từ chối: có `Origin` hoặc `Sec-Fetch-Site` → 403; `Host` khác `127.0.0.1:{port}` → 403; thiếu token → 401; sai token → 403; chưa cấu hình token → 503; lệnh sai → 400; chưa có trang đang mở, phiên đã dừng, hoặc `vision` khi chưa chia sẻ → 409.
   - Trả về: 200 `{"ok": true, "controls": {...}}`. Không trả, không log token.
 
+### 4.14 Tự quan sát (T5.6, đã chốt với la-brain; mặc định tắt)
+Căn cứ `docs/spec/observe-mode.md`. **Không đổi frame binary.** Mọi số liệu đi bằng JSON gắn với `req_id`/`frame_seq`. Trang đo và báo; **máy chủ (brain) quyết định** có xin khung `observe` hay không (người dùng rảnh, nghỉ 60/180 s, trần, tiền). Cờ bật là `[brain.policy].observe = false`; mọi ngưỡng nằm ở `[brain.observe]`.
+
+**Bộ ba nhận diện ca:** `(source_epoch, baseline_id, revision)`, đều là số nguyên do trang đếm.
+- `source_epoch` tăng khi: bắt đầu chia sẻ, chọn lại cửa sổ, đổi kích thước nguồn, tiếp tục nhìn, `session_start`, kết nối lại.
+- `baseline_id` tăng mỗi lần lập mốc mới: các lúc trên, khi `enabled` chuyển sang `true`, và khi `observe_reset` hợp lệ.
+- `revision` về 0 khi lập mốc mới, và tăng mỗi lần trang gửi `observe_invalidate`.
+- Brain chỉ giữ việc của **đúng** bộ ba hiện tại; bộ ba khác là cũ.
+
+**Bật/tắt (hai tầng).**
+- `available` là cổng chính: `[brain.policy].observe`, mặc định `false`.
+- `enabled` là lựa chọn của người dùng trong phiên. Mỗi phiên mới và mỗi lần kết nối lại đều bắt đầu với `enabled = false`.
+- Đổi hồ sơ thì brain tắt `enabled`.
+- Tạm dừng nhìn hoặc tạm dừng nghe thì **giữ** `enabled`, nhưng trang lập mốc mới và không tính hay gửi gì cho tới khi đủ điều kiện lại: phiên chạy, đang nghe, đang nhìn, có nguồn hợp lệ, trang đang hiện.
+
+**`observe_set`** (trang → máy chủ), từ nút riêng "Tự quan sát: Tắt/Bật" (chỉ hiện khi `available`):
+```json
+{"type": "observe_set", "enabled": true, "by": "page"}
+```
+Tầng /ws chuyển nguyên cho `brain.on_client`. Brain quyết định (`available = false` thì giữ tắt) rồi luôn trả `observe_config`. Trang **không** tự bật khi chưa nhận `observe_config` có `enabled: true`.
+
+**Cấu hình.** `welcome.observe` lấy từ `brain.welcome_info()["observe"]` (gồm `available`, `enabled`, ngưỡng); không có thì coi như không có tính năng. Khi đổi, brain gọi `await ctx.set_observe(**config)`, tầng /ws gửi nguyên các khoá:
+```json
+{"type": "observe_config", "available": true, "enabled": false, "paused_reason": null,
+ "change_bp_min": 800, "small_total_bp_min": 100, "tile_bp_min": 2500, "grid": 4,
+ "stable_ms_min": 2000, "stable_delta_bp": 100, "stable_samples": 2, "candidate_min_gap_ms": 2000}
+```
+- "Ổn định" nghĩa là `stable_samples` lần lấy mẫu liền nhau đều đổi < `stable_delta_bp` so với mẫu trước, **và** `stable_ms ≥ stable_ms_min`. Trang dùng `stable_delta_bp` cả cho nhánh `observe_invalidate changed`.
+- `enabled: false`: trang không tính và không gửi gì của mục này. Trang không tự đặt ngưỡng.
+- `paused_reason`: `null` hoặc `"budget"` (hết quỹ quan sát trong giờ). Brain đặt; trang chỉ hiển thị.
+
+**Chữ trạng thái** (observe-mode.md mục 6; chỉ hiện chữ, không đọc thành tiếng, không thay đèn nhìn/nghe):
+| Điều kiện ở trang | Chữ |
+|---|---|
+| `enabled = false` | "Tự quan sát đang tắt." |
+| `enabled` và đủ điều kiện | "Đã bật tự quan sát cho cửa sổ đang chia sẻ." |
+| `enabled` mà đang tạm dừng nghe | "Tự quan sát tạm ngừng vì bạn đã tạm dừng nghe." |
+| `paused_reason = "budget"` | "Đã hết ngân sách tự quan sát trong giờ này." |
+
+**Mốc chuẩn (baseline) do trang giữ.** Mốc là ảnh xám thu nhỏ (80 px, như mục 3.3) ở trạng thái **ổn định**, không phải khung gửi gần nhất của hội thoại. Lập mốc mới **không** gửi gì và **không** gọi model.
+
+**`observe_candidate`** (trang → máy chủ): màn hình đã đổi đủ so với mốc **và** đã ổn định.
+```json
+{"type": "observe_candidate", "source_epoch": 3, "baseline_id": 5, "revision": 1,
+ "change_bp": 1240, "tile_max_bp": 3100, "tiles_changed": 3, "stable_ms": 2150,
+ "visual_idle_ms": 2150, "visible": true, "frame_seq": 41, "t_ms": 1792670401230}
+```
+- Gửi khi `visible`, `stable_ms ≥ stable_ms_min`, **và** (`change_bp ≥ change_bp_min` hoặc (`change_bp ≥ small_total_bp_min` và `tile_max_bp ≥ tile_bp_min`)).
+- `change_bp`: phần vạn điểm ảnh thu nhỏ đổi **so với mốc** (ngưỡng điểm ảnh 24/255 như mục 3.3). Đây **không** phải `diff_bp` của FRAME_IN.
+- `tile_max_bp`: mức đổi lớn nhất trong lưới `grid × grid` ô so với mốc. `tiles_changed`: số ô có mức đổi ≥ `tile_bp_min`.
+- `stable_ms`: thời gian đơn điệu (performance.now) từ lần lấy mẫu gần nhất mà khung đổi ≥ `stable_delta_bp` so với mẫu trước.
+- `visual_idle_ms`: thời gian đơn điệu từ lần lấy mẫu gần nhất mà **ảnh nguồn đổi bất kỳ** (≥1 điểm ảnh thu nhỏ lệch >24/255, kể cả con trỏ hay dấu nháy). Không đo được thì `null`; brain bỏ nhánh "kẹt" khi `null`.
+- Trang **không** gửi `interaction_age_ms`: thao tác trên trang Live Assistant không chứng minh được thao tác trong nguồn.
+- `frame_seq`: `seq` của FRAME_IN gần nhất trang đã gửi trên kết nối này (`null` nếu chưa gửi).
+- Mỗi bộ ba gửi `observe_candidate` **tối đa một** lần. Hai lần gửi cách nhau ≥ `candidate_min_gap_ms`.
+- Tầng /ws quy `t_ms` về giờ máy chủ rồi chuyển nguyên cho `brain.on_client`.
+
+**`observe_invalidate`** (trang → máy chủ), gửi **ngay**, không chờ ổn định, khi đang có ca mở (đã gửi candidate cho bộ ba hiện tại mà chưa nhận reset, hoặc đang có `frame_request` `observe` chờ trả lời) và xảy ra một trong:
+- `reason: "changed"`: khung đổi ≥ `stable_delta_bp` so với lúc gửi candidate. Trang tăng `revision` và giữ mốc cũ. Khi ổn định lại và vẫn đủ ngưỡng thì gửi candidate với **cùng** `revision` mới này.
+- `reason: "hidden"`: trang chuyển sang ẩn. Trang tăng `revision`.
+- `reason: "source"`: đổi nguồn hoặc các lý do làm tăng `source_epoch`. Trang lập mốc mới.
+```json
+{"type": "observe_invalidate", "source_epoch": 3, "baseline_id": 5, "revision": 2, "reason": "changed", "t_ms": 1792670402100}
+```
+Bộ ba trong message là bộ ba **mới** (sau khi tăng). Brain huỷ ngay mọi LLM/TTS/`frame_request` của bộ ba khác.
+
+**Xin khung:** `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)`. Tầng /ws gửi `frame_request {"id", "reason": "observe", "source_epoch", "baseline_id", "revision"}`. Trang trả:
+1. **Màn hình đã đổi** so với khung gửi gần nhất: gửi `frame_meta` **ngay trước** FRAME_IN (`reason = 5`, `req_id = id`):
+   ```json
+   {"type": "frame_meta", "req_id": 57, "frame_seq": 42, "source_epoch": 3, "baseline_id": 5, "revision": 1,
+    "change_bp": 1260, "tile_max_bp": 3100, "stable_ms": 2900, "visual_idle_ms": 2900, "visible": true}
+   ```
+2. **Không đổi:** `frame_unchanged` mang thẳng các trường trên, `frame_seq` là khung cache.
+- Số đo lấy tại **thời điểm trả lời**, vẫn so với cùng mốc. Trang trả metadata cho mọi `frame_request`; riêng `reason: "observe"` thì bắt buộc.
+
+**`Frame.observe`** (dict hoặc `None`) do tầng /ws gắn, **chỉ khi khớp hết**:
+- `frame_meta.req_id` bằng `id` đang chờ, và `frame_meta.frame_seq` bằng `seq` của FRAME_IN đến ngay sau;
+- với `frame_unchanged`: `frame_seq` bằng khung cache (luật L-26);
+- `source_epoch`/`baseline_id`/`revision` của metadata bằng giá trị trong request, nếu request có ghi.
+
+Không khớp thì `Frame.observe = None`. `frame_unchanged` không mang metadata thì cũng `Frame.observe = None`: **không** dùng lại metadata cũ của khung cache. Brain dùng `Frame.observe` để kiểm đúng ca; lệch thì huỷ.
+
+**`observe_reset`** (máy chủ → trang) sau khi brain xét xong một ca (đã nói, chọn im, lỗi hay huỷ):
+```json
+{"type": "observe_reset", "source_epoch": 3, "baseline_id": 5, "revision": 1, "reason": "handled"}
+```
+Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi cả ba** khớp bộ ba hiện tại. Lệch thì bỏ qua, để không xoá ca mới hơn.
+
+**`ctx`** cho brain:
+- `await ctx.set_observe(**config)` (`enabled`, `available`, `paused_reason` và các ngưỡng) → gửi `observe_config`. Gọi sau mỗi `observe_set`, khi đổi hồ sơ, khi hết hoặc có lại quỹ. Kiểu cũ `set_observe(enabled, thresholds)` vẫn nhận.
+- `await ctx.request_frame("observe", timeout=2.0, source_epoch=…, baseline_id=…, revision=…)` → `Frame` có `.observe`, hoặc `None`.
+- `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
+- Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
