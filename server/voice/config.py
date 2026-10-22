@@ -62,8 +62,12 @@ class TtsConfig:
     first_clause_min_chars: int = 25
     prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
     # L-29: hedge so le giữa các tầng của chuỗi (giây, tính từ lúc bắt đầu câu hoặc lúc promote).
-    hedge_first_s: tuple[float, ...] = (1.8, 3.0)   # câu đầu: tầng 2 lúc 1,8 s, tầng 3 lúc 3,0 s
-    hedge_rest_s: tuple[float, ...] = (3.0, 5.0)    # các câu sau
+    # L-31/T4.20: chuỗi chỉ còn openai → Piper. Câu đầu thêm Piper lúc 2,5 s, câu sau lúc 4,0 s.
+    hedge_first_s: tuple[float, ...] = (2.5,)
+    hedge_rest_s: tuple[float, ...] = (4.0,)
+    # T4.20: Gemini TTS bị shop tính 1.911–3.822đ mỗi lần stream bị ngắt sau byte đầu. Chuỗi có Gemini thì
+    # từ chối khởi động, trừ khi bật rõ cờ này.
+    allow_gemini_tts: bool = False
     first_segment_max_chars: int = 60               # L-29 (b): câu đầu ngắn để shop tổng hợp nhanh
     fallback: TtsConfig | None = None
 
@@ -90,11 +94,9 @@ class VoiceConfig:
     max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
-    # L-12: gpt-4o-mini-tts → Gemini TTS → Piper cục bộ. Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
+    # L-12 sửa theo L-31 (T4.20): gpt-4o-mini-tts → Piper cục bộ. Đã bỏ Gemini (phí huỷ sau byte đầu rất lớn).
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
-        fallback=TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', instructions='',
-                           fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
-                                              instructions=''))))
+        fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='', instructions='')))
 
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:
@@ -146,6 +148,27 @@ def tts_from_section(sec: dict) -> TtsConfig:
         kw.setdefault('instructions', '')
         node = TtsConfig(**kw, fallback=node)
     return node
+
+
+class VoiceConfigError(ValueError):
+    pass
+
+
+def tts_chain(cfg: TtsConfig | None) -> list[TtsConfig]:
+    out = []
+    while cfg is not None:
+        out.append(cfg)
+        cfg = cfg.fallback
+    return out
+
+
+def check_tts_chain(cfg: VoiceConfig) -> None:
+    """T4.20/L-31: không cho chạy với Gemini trong chuỗi TTS, trừ khi [tts].allow_gemini_tts = true."""
+    chain = tts_chain(cfg.tts)
+    if any(c.engine == 'gemini' for c in chain) and not cfg.tts.allow_gemini_tts:
+        raise VoiceConfigError(
+            'Chuỗi [[tts.chain]] còn engine "gemini". Shop tính 1.911–3.822đ mỗi lần huỷ Gemini TTS sau byte đầu '
+            '(L-31). Bỏ Gemini khỏi chuỗi, hoặc đặt [tts].allow_gemini_tts = true nếu thật sự muốn.')
 
 
 def load_voice_config(path: str | Path) -> VoiceConfig:
