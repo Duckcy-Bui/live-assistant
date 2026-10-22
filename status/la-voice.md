@@ -124,3 +124,4 @@
 - 2026-10-23 06:08 sửa voice cho L-47 (8c533b1): tầng bị từ chối ngân sách sang tầng sau; voice 263 pass; app 96 + 1 chập chờn có sẵn trên main (test_voice_session_that_qua_ws). Đã báo la-lead, la-brain
 - 2026-10-23 06:10 T4.86: rebase la-cand-haiku55 lên main mới (làm thay cho la-brain)
 - 2026-10-23 06:13 T4.86: rebase la-cand-haiku55 lên a3d956b, hash 8b428d0; brain+app 362, voice 263 pass; đã báo la-lead
+- 2026-10-23 06:34 nhận tin la-frontend: T4.87 (211266c) sửa test_voice_session_that_qua_ws chập chờn ở server/app, không cần sửa phía voice
