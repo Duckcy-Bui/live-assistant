@@ -5,11 +5,12 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 import httpx
 
 from server.brain.async_provider import AsyncProvider
-from server.brain.engine import BrainEngine, Policy
+from server.brain.engine import BrainEngine, Policy, Timers
 from server.brain.ledger import BudgetLedger
 from server.brain.providers import ProviderError
 from server.brain.test_cancel_cost import start, text, wire
@@ -57,6 +58,17 @@ class HttpFixture:
         self.timers.advance(1000)
         await engine.wait_drained()
         await self.client.aclose()
+
+
+class ProductionClockTests(unittest.IsolatedAsyncioTestCase):
+    async def test_rescheduled_deadline_uses_loop_clock_with_different_epoch(self):
+        loop = asyncio.get_running_loop()
+        # Event loop có quyền dùng gốc thời gian khác time.monotonic().
+        loop_now = time.monotonic() + 10000
+        with patch.object(loop, 'time', return_value=loop_now):
+            async with Timers.timeout(None) as deadline:
+                deadline.reschedule(Timers.monotonic() + 30)
+                self.assertEqual(deadline.when() - loop.time(), 30)
 
 
 class AfterTextDeadlineTests(unittest.IsolatedAsyncioTestCase):
