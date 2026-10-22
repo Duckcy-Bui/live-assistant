@@ -110,6 +110,25 @@ try {
   ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
     (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
     && (await chu('giu-thuc')) === 'Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.');
+  // T5.26: kiểm micro và loa trong trang (micro giả 220 Hz bật/tắt mỗi 0,5 s)
+  ghi(`T5.26: micro im → "${await chu('tb-mic-chu')}"`, (await soDo()).kiemThietBi.ketQua === 'chua_ro_tieng');
+  const xongTruocNoi = (await soDo()).dem.xong;
+  await chay('window.__laDieuKhien.noiGia(1500)');
+  ghi(`T5.26: tên micro "${await chu('tb-mic')}", vạch mức chạy khi có tiếng`,
+    (await chu('tb-mic')) === 'nguồn giả' && await choDen('window.__laSoDo().kiemThietBi.vachPhanTram > 0', 2));
+  await ngu(1000);
+  const klMic = (await soDo()).kiemThietBi;
+  ghi(`T5.26: đánh giá micro khi có tiếng ${JSON.stringify(klMic)} → "${await chu('tb-mic-chu')}"`,
+    ['vua', 'hoi_nho', 'qua_to'].includes(klMic.ketQua) && klMic.noiDb > klMic.nenDb);
+  await choDen(`window.__laSoDo().dem.xong > ${xongTruocNoi}`, 15);   // chờ lượt nói giả xong rồi mới kiểm tiếp
+  const { audioGui: guiTruocAm, ttsNhan: ttsTruocAm } = (await soDo()).dem;
+  const ttsStateTruoc = JSON.stringify((await soDo()).dem.ttsState);
+  await chay("document.getElementById('btn-am-thu').click(); true");
+  const daPhatAm = await choDen("document.getElementById('tb-loa-chu').textContent.startsWith('Đã phát âm thử.') && window.__laSoDo().kiemThietBi.amThu === 1", 3);
+  ghi('T5.26: phát âm thử trong trang, không có gói TTS hay tts_state mới', daPhatAm
+    && (await soDo()).dem.ttsNhan === ttsTruocAm && JSON.stringify((await soDo()).dem.ttsState) === ttsStateTruoc);
+  await ngu(1200);
+  ghi(`T5.26: micro gửi tiếp sau âm thử (${guiTruocAm} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > guiTruocAm + 20);
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
     await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đang bật trong cấu hình.'"));

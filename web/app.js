@@ -9,6 +9,7 @@ import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
 import { taoCaiDat } from './settings.js';
+import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -497,6 +498,8 @@ async function batMicro() {
   await mc.ctx.resume();
   mc.tamNghe = false;
   const st = mc.stream.getAudioTracks()[0].getSettings();
+  $('tb-mic').textContent = GIA ? 'nguồn giả' : mc.stream.getAudioTracks()[0].label || CHU_THIET_BI.micKhongTen;
+  kiemTB.mau = [];
   $('mc-tan-so').textContent = `${mc.ctx.sampleRate} Hz → 16000 Hz`;
   $('mc-loc').textContent = GIA ? 'nguồn giả' : `echoCancellation=${st.echoCancellation} · noiseSuppression=${st.noiseSuppression} · autoGainControl=${st.autoGainControl}`;
   nhatKy(`Bật micro: AudioContext ${mc.ctx.sampleRate} Hz${AEC ? '' : ' (aec=0: TẮT khử vọng/lọc ồn/AGC)'}.`);
@@ -530,10 +533,62 @@ function tatMicro() {
   mc.nguonGiaCtx?.close();
   Object.assign(mc, { stream: null, ctx: null, node: null, nguonGiaCtx: null, gainGia: null, ghi: null });
   $('muc-am').value = -60;
+  Object.assign(kiemTB, { mau: [], cuoi: null, dinhGiu: -90 });
+  $('tb-vach').style.width = '0%';
+  $('tb-dinh').style.left = '0%';
+}
+
+// T5.26: kiểm micro và loa trong trang (không gửi đi, không gọi TTS).
+const kiemTB = { mau: [], cuoi: null, cho: false, dinhGiu: -90, amThu: 0, chanGuiDen: 0 };
+function veVachMic() {
+  kiemTB.cho = false;
+  const m = kiemTB.cuoi;
+  if (!m) return;
+  kiemTB.dinhGiu = Math.max(m.dinhDb, kiemTB.dinhGiu - 1.5);   // đỉnh tụt chậm cho dễ nhìn
+  $('tb-vach').style.width = `${phanTramVach(m.rmsDb)}%`;
+  $('tb-dinh').style.left = `${phanTramVach(kiemTB.dinhGiu)}%`;
+}
+function veKiemMic() {
+  const kl = danhGiaMic(kiemTB.mau);
+  $('tb-mic-chu').textContent = !mc.stream ? CHU_THIET_BI.chuaBatMic : mc.tamNghe ? CHU_THIET_BI.tamNghe : CHU_THIET_BI[kl.ketQua];
+  kiemTB.ketLuan = kl;
+}
+setInterval(veKiemMic, 500);
+
+async function phatAmThu() {
+  $('tb-loa-chu').textContent = CHU_THIET_BI.dangPhat;
+  try {
+    player.chuanBi();
+    const ctx = player.ctx;
+    $('tb-loa').textContent = ctx.sinkId ? 'thiết bị đã chọn trong trình duyệt' : CHU_THIET_BI.loaMacDinh;
+    const t = ctx.currentTime + 0.05;
+    for (const [i, f] of [[0, 880], [1, 1320]]) {
+      const o = new OscillatorNode(ctx, { frequency: f });
+      const g = new GainNode(ctx, { gain: 0 });
+      g.gain.setValueAtTime(0, t + i * 0.25);
+      g.gain.linearRampToValueAtTime(0.25, t + i * 0.25 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.25 + 0.2);
+      o.connect(g).connect(player.ra);
+      o.start(t + i * 0.25);
+      o.stop(t + i * 0.25 + 0.22);
+    }
+    // Micro sẽ nghe lại âm thử qua loa: không gửi gói micro trong lúc phát để không thành lượt nói.
+    kiemTB.chanGuiDen = performance.now() + 900;
+    kiemTB.amThu++;
+    await new Promise((ok) => setTimeout(ok, 600));
+    $('tb-loa-chu').textContent = CHU_THIET_BI.daPhat;
+  } catch (e) {
+    nhatKy(`Phát âm thử lỗi: ${e.name}`);
+    $('tb-loa-chu').textContent = CHU_THIET_BI.loiPhat;
+  }
 }
 
 function nhanGoi(goi) {
   mc.soGoi++;
+  kiemTB.cuoi = mucGoi(goi);
+  kiemTB.mau.push(kiemTB.cuoi);
+  if (kiemTB.mau.length > KIEM_MIC.cuaSoGoi) kiemTB.mau.shift();
+  if (!kiemTB.cho) { kiemTB.cho = true; requestAnimationFrame(veVachMic); }
   for (let i = 0; i < goi.length; i++) {
     const x = goi[i] / 32768;
     mc.tongBinhPhuong += x * x;
@@ -545,7 +600,7 @@ function nhanGoi(goi) {
     mc.tongBinhPhuong = 0;
     mc.soMauDo = 0;
   }
-  if (phien === 'active' && !mc.tamNghe && ketNoi.sanSang) {
+  if (phien === 'active' && !mc.tamNghe && ketNoi.sanSang && performance.now() >= kiemTB.chanGuiDen) {
     ketNoi.guiAmThanh(encodeAudioIn(mc.seq++, goi));
     dem.audioGui++;
   }
@@ -1126,6 +1181,8 @@ $('btn-chia-se').onclick = async () => {
 };
 $('btn-dung-chia-se').onclick = dungChiaSe;
 $('btn-kiem-con-tro').onclick = kiemConTro;
+$('btn-am-thu').onclick = phatAmThu;
+$('tb-loa').textContent = CHU_THIET_BI.loaMacDinh;
 $('btn-tam-nhin').onclick = () => datTamNhin(!mh.tamNhin, true);
 $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
 $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
@@ -1192,6 +1249,7 @@ function soDo() {
     bangTien: bangTien.soDo(),
     conTro: kiemCT.ketQua,
     caiDat: caiDat.soDo(),
+    kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
