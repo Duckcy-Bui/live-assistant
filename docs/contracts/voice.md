@@ -254,32 +254,33 @@ Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen =
   2. Khi đang ở `speaking`, phải có tiếng liên tục ≥300 ms (thay vì 200 ms) mới tính là nói chen.
   3. `half_duplex = true`: bỏ qua VAD khi đang `speaking`, tức là tắt nói chen. Đây là phương án dự phòng nếu bài đo tiếng vọng bằng loa không đạt. Khi dùng tai nghe thì để mặc định `false`.
 
-## 6. Đo độ trễ
+## 6. Đo độ trễ (tên mốc theo L-14)
 - Mỗi lượt có một `trace_id`.
-- Theo websocket.md, các mốc đi qua giao thức tính bằng `t_ms` theo giờ Unix. Trang và máy chủ chạy chung một máy nên dùng chung đồng hồ.
-- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`, rồi đổi sang `t_ms` khi gửi đi.
+- Các mốc `*_ms` dùng giờ Unix theo đồng hồ **máy chủ**. Mốc do trang báo được quy về đồng hồ máy chủ bằng offset đo qua ping WS (L-14).
+- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`. Hai đồng hồ không trừ chéo khi chưa quy đổi.
 - Vị trí trong luồng mic được quy về `t_ms` của gói AUDIO_IN chứa mẫu đó.
 
-| Mốc | Ai ghi |
-|---|---|
-| `user_start_true` = `speech_start` − 200 ms | voice |
-| `user_end_true` = `speech_end` − 700 ms | voice |
-| `vad_end` | voice |
-| `stt_done` | voice |
-| `utterance_emitted` | voice |
-| `brain_first_token` | brain |
-| `first_sentence_ready` | voice (splitter) |
-| `tts_request`, `tts_first_byte` | voice |
-| `audio_first_sent` | voice |
-| `play_start` = `t_ms` của `tts_state start` seg 0 | trang |
-| `bargein_cancel` (voice), `client_stopped` = `t_ms` của `tts_state stopped` (trang) |
+| Mốc | Định nghĩa | Ai ghi |
+|---|---|---|
+| `speech_start_ms` | Khung có giọng đầu tiên = lúc VAD báo `speech_start` − `min_speech_ms` | voice |
+| **`speech_end_ms`** | Khung có giọng cuối cùng = lúc VAD chốt − `end_silence_ms` (L-01) | voice |
+| `turn_final_ms` | Lúc VAD chốt lượt | voice |
+| `stt_done_ms`, `utterance_emitted_ms` | Xong Whisper, phát `user.utterance` | voice |
+| `llm_first_text_ms` | Chữ đầu tiên của model | brain |
+| `first_sentence_ready_ms` | Splitter có câu đầu | voice |
+| `tts_request_ms`, `tts_api_first_byte_ms` | Gửi request TTS, nhận byte đầu từ API (nội bộ voice) | voice |
+| **`tts_first_byte_ms`** | Máy chủ gửi gói TTS_OUT đầu tiên xuống trang (L-14) | voice |
+| **`playback_start_ms`** | `tts_state start` của seg 0, đã quy về đồng hồ máy chủ | trang → ws |
+| **`output_latency_ms`** | `AudioContext.outputLatency`, cộng phần đo một lần cho mỗi thiết bị bằng tiếng click (L-14) | trang / qa |
+| `bargein_cancel_ms` | Voice gọi `cancel('barge_in')` | voice |
+| `client_stopped_ms` | `tts_state stopped`, đã quy đổi | trang → ws |
 
 | Chỉ số | Công thức | Mục tiêu |
 |---|---|---|
-| **Trễ câu đầu** | `play_start − user_end_true` | GĐ2 ≤6 s; GĐ3 ≤3,5 s (lượt nhẹ), ≤5 s (lượt nặng) |
-| Phần tai | `utterance_emitted − user_end_true` | ≈0,7–0,8 s |
-| Phần TTS | `tts_first_byte − tts_request` | ≤1,5 s |
-| **Dừng khi nói chen** | `client_stopped − user_start_true` | ≤0,5 s |
+| **Trễ câu đầu (nghiệm thu)** | `playback_start_ms + output_latency_ms − speech_end_ms` | GĐ2 ≤6 s; GĐ3 ≤3,5 s (lượt nhẹ), ≤5 s (lượt nặng) |
+| Phần tai | `utterance_emitted_ms − speech_end_ms` | ≈0,7–0,8 s |
+| Phần TTS | `tts_api_first_byte_ms − tts_request_ms` | ≤1,5 s |
+| **Dừng khi nói chen** | `client_stopped_ms + output_latency_ms − speech_start_ms` | ≤0,5 s |
 
 - Ghi mỗi lượt một dòng JSONL vào `data/traces/YYYY-MM-DD.jsonl` (gitignore).
 - Mặc định **không ghi text** (`log_text = false`) và **không bao giờ ghi audio**.
