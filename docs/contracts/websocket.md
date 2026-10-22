@@ -530,7 +530,7 @@ Trang lập mốc mới từ trạng thái ổn định hiện tại **chỉ khi
 - `await ctx.observe_reset(baseline_id, reason, *, source_epoch, revision)`.
 - Brain nhận `observe_set`, `observe_candidate` và `observe_invalidate` qua `on_client`.
 
-### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 theo đề xuất la-brain; chờ la-brain chốt; mặc định tắt)
+### 4.15 Ghi nhớ qua các buổi (T5.11/T5.12, v2 đã chốt với la-brain theo brain.md mục 9; mặc định tắt)
 Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
 - **Brain giữ kho ghi chú** (T5.11). Trang chỉ gửi yêu cầu và hiển thị.
 - **Quản lý (list/get/set_enabled/draft_new/save/delete) chạy cục bộ, không gọi API**, và vẫn dùng được sau Dừng phiên. Chỉ `summarize` gọi model; `summarize` chỉ chạy khi phiên đang hoạt động, cho hồ sơ hội thoại hiện tại.
@@ -546,36 +546,28 @@ Căn cứ `docs/spec/memory.md`. Thay nháp `a2f40b7`.
   - Việc do máy chủ khởi xướng (VC-14 bằng giọng nói, trạng thái đổi) dùng `memory_result` với `"request_id": null`.
 - Phong bì sai: có `request_id` hợp lệ thì tầng /ws trả `memory_result {ok: false, code: "invalid"}`, không thì `notice bad_packet`.
 
-**Cổng bật.** `[brain.policy].memory = false` là cổng chính; bật/tắt riêng từng hồ sơ. `welcome.memory` lấy từ `brain.welcome_info()["memory"]`:
-```json
-{"available": true, "profiles": {"code": {"enabled": false, "epoch": 3}, "nestwidget": {"enabled": true, "epoch": 1},
- "viet-tai-lieu": {"enabled": false, "epoch": 0}, "chung": {"enabled": false, "epoch": 0}}}
-```
-`available = false` thì trang ẩn toàn bộ mục "Ghi nhớ". `epoch` của hồ sơ tăng khi bật/tắt hoặc xoá; tác vụ mang `expected_epoch` cũ sẽ bị từ chối.
+**Chi tiết op, trường và mã lỗi: theo `docs/contracts/brain.md` mục 9 (la-brain).** Tóm tắt phần trang dùng:
+- **Trạng thái:** `welcome.memory` và message đẩy `memory_state`: `{available, profiles: {id: {enabled, epoch, count}}}`. Cổng chính `[brain.policy].memory = false`; bật riêng từng hồ sơ. `available = false` thì trang ẩn mục "Ghi nhớ".
+- **Nội dung:** `{title, goal, done: [{text, source}], pending: [str], next_step, uncertain: [str]}`. `source` ∈ `user_reported` | `assistant_said` | `user_confirmed`. `title` ≤8 từ/80 ký tự; `done` ≤3; `pending` ≤2; `next_step` ≤160; `uncertain` ≤2; tổng ≤1.500 ký tự.
+- **`scope`** (chỉ đọc): `{kind: available_session | tail_only | manual, start_ms, end_ms, message_count, interrupted_count, missing_ack_count}`.
+- **`draft`:** `{draft_id, summary_id, profile_id, content, scope, expected_epoch, expected_revision, can_save}`. Khi lưu, trang dùng đúng `expected_*` lấy từ draft, không tự thay bằng `epoch` mới.
+- **`note`** đầy đủ có `revision`, `created_at`/`updated_at`/`expires_at` tính bằng **giây** Unix (trang hiển thị giờ địa phương). `list.notes` chỉ có `id, revision, title, scope, updated_at, expires_at`.
 
-**Nội dung** (`content`, object văn bản thuần; brain kiểm giới hạn memory.md mục 2):
-```json
-{"title": "…", "goal": "…", "done": [{"text": "…", "source": "user_said"}], "pending": ["…"], "next_step": "…", "uncertain": ["…"]}
-```
-- `source` ∈ `user_said` | `assistant_said` | `user_confirmed`. `title` ≤80; `done` ≤3; `pending` ≤2; `next_step` ≤160; `uncertain` ≤2; tổng ≤1.500 ký tự.
-- `scope` là metadata riêng, chỉ đọc, trang không gửi lại: `{"kind": "full" | "tail_only", "from_ms", "to_ms", "turns", "missing"}`.
-
-**Các `op`:**
-| `op` | Trường gửi | `memory_result` khi `ok` |
+| `op` | Trang gửi | `memory_result` khi `ok` |
 |---|---|---|
-| `list` | `profile_id` | `enabled, epoch, items: [{summary_id, title, scope, saved_at, expires_at, revision}]` |
-| `get` | `profile_id, summary_id` | `summary_id, content, scope, saved_at, expires_at, draft_id, expected_revision`. Mở xem cũng tạo bản nháp RAM để sửa |
-| `set_enabled` | `profile_id, enabled, expected_epoch` | `enabled, epoch` (mới) |
-| `draft_new` | `profile_id, content` | `draft_id`: ghi chú viết tay, chỉ ở RAM |
-| `summarize` | `speak` (nút trên trang: `false`) | `draft_id, profile_id, content, scope, can_save` |
-| `save` | `profile_id, draft_id, content, expected_epoch, expected_revision` (`null` khi bản mới), `confirmed: true` | `summary_id, revision` |
-| `discard` | `draft_id` | — (xoá bản nháp RAM khi bấm "Bỏ bản nháp") |
-| `delete_preview` | `profile_id, summary_id` (`null` = cả hồ sơ) | `confirm_token, count, title` (`title` khi xoá một bản) |
-| `delete` | `profile_id, confirm_token, confirmed: true` | `deleted_count, epoch` |
+| `list` | — | `state {enabled, epoch}`, `notes`, `warnings` |
+| `get` | `summary_id` | `note`, `draft`. Nút "Xem" gửi `discard` cho draft ngay sau khi hiện; "Sửa" mới giữ draft |
+| `set_enabled` | `enabled, expected_epoch` | `state` |
+| `draft_new` | `content` | `draft` (ghi tay; trang lưu ngay khi người dùng đã bấm Lưu) |
+| `summarize` | `speak` (nút: `false`) | lần 1 `pending: true`; lần 2 `pending: false` + `draft`. Chỉ cho hồ sơ đang trò chuyện, khi phiên đang chạy |
+| `save` | `draft_id, content, expected_epoch, expected_revision, confirmed: true` | `note`, `state`, `removed_count` |
+| `discard` | `draft_id` | — |
+| `delete_preview` | `summary_id` hoặc `null` (cả hồ sơ) | `confirm_token, count, titles, expected_epoch` |
+| `delete` | `confirm_token, confirmed: true` | `deleted_count`, `state` |
+| `recall` | `speak` (nút: `false`) | `text` (ghép tại máy, không LLM) |
 
-- **Lưu và xoá đều cần thao tác xác nhận của người dùng.** Trang chỉ gửi `save`/`delete` khi người dùng bấm, luôn kèm `confirmed: true`.
-- **Xoá:** trang hiện đúng tên hồ sơ, số bản và tiêu đề lấy từ `delete_preview`, rồi gửi `confirm_token`. Kho đổi giữa lúc xem trước và lúc xác nhận thì brain trả `conflict`.
-- **Mã lỗi** (`ok: false`): `disabled`, `invalid`, `too_long`, `conflict` (epoch/revision/token cũ), `not_found`, `budget`, `stopped`, `io`, `busy`.
+- Cùng `request_id` + cùng payload: trả lại kết quả cũ. Cùng `request_id` + payload khác: `conflict`. Việc do máy chủ khởi xướng (VC-14/recall bằng giọng nói) dùng `request_id: null`.
+- **Mã lỗi:** `disabled, stopped, busy, budget, conflict, not_found, expired, invalid, unsafe_content, io` (thêm `too_long` cho vượt giới hạn).
 
 **Câu chữ trên trang** (memory.md, ui-copy):
 | Tình huống | Chữ |

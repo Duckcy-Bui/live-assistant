@@ -167,6 +167,9 @@ try {
   await chay("document.getElementById('gn-bat').click(); true");
   ghi('ghi nhớ: bật cho hồ sơ này', await choDen("document.getElementById('gn-bat').textContent === 'Ghi nhớ cho hồ sơ này: Bật' && !document.getElementById('gn-luu').disabled", 3));
   const HTML_DOC = '<img src=x onerror=alert(1)>Sửa lỗi';
+  // bật xong thì nháp cũ mang epoch cũ: brain từ chối (conflict); tóm tắt lại để có nháp mới rồi lưu
+  await chay("document.getElementById('gn-tom-tat').click(); true");
+  await choDen("document.getElementById('gn-form-nhan').textContent.includes('Chưa lưu') && !document.getElementById('gn-luu').disabled", 3);
   await chay(`(() => { const t = document.getElementById('gn-title'); t.value = ${JSON.stringify(HTML_DOC)}; t.dispatchEvent(new Event('input', { bubbles: true }));
     document.getElementById('gn-next').value = 'Chạy pytest'; document.getElementById('gn-luu').click(); return true; })()`);
   ghi(`ghi nhớ: lưu xong "${await chu('gn-thong-bao')}"`, await choDen("document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu ghi chú cho hồ sơ')", 3));
@@ -177,11 +180,15 @@ try {
   await chay("[...document.querySelectorAll('#gn-ds li button')].find(b => b.textContent === 'Sửa').click(); true");
   await choDen("document.getElementById('gn-form-nhan').textContent === 'Sửa ghi chú'", 3);
   await chay("document.getElementById('gn-next').value = 'Chạy lại toàn bộ test'; document.getElementById('gn-luu').click(); true");
-  ghi('ghi nhớ: Sửa rồi lưu (version mới)', await choDen("document.getElementById('gn-form').hidden && document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu')", 3));
+  ghi('ghi nhớ: Sửa rồi lưu (revision mới)', await choDen("document.getElementById('gn-form').hidden && document.getElementById('gn-thong-bao').textContent.startsWith('Đã lưu')", 3));
+  await chay("document.getElementById('gn-nhac').click(); true");
+  ghi('ghi nhớ: "Lần trước mình dừng ở đâu?" nhắc từ ghi chú, không gọi model',
+    await choDen("document.getElementById('gn-xem').textContent.includes('Bước tiếp theo: Chạy lại toàn bộ test')", 3));
   await chay("document.getElementById('gn-xoa-het').click(); true");
   ghi(`ghi nhớ: hỏi xác nhận "${await chu('gn-xac-nhan-chu')}"`, (await chu('gn-xac-nhan-chu')).startsWith('Xóa 1 ghi chú của hồ sơ Chung?'));
   await chay("document.getElementById('gn-xac-nhan-co').click(); true");
-  ghi(`ghi nhớ: xóa xong "${await chu('gn-thong-bao')}"`, await choDen("document.getElementById('gn-thong-bao').textContent === 'Đã xóa 1 ghi chú của hồ sơ Chung.' && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3));
+  const daXoa = await choDen("document.getElementById('gn-thong-bao').textContent === 'Đã xóa 1 ghi chú của hồ sơ Chung.' && document.getElementById('gn-ds').textContent === 'Chưa có ghi chú cho hồ sơ này.'", 3);
+  ghi(`ghi nhớ: xóa xong "${await chu('gn-thong-bao')}"`, daXoa);
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");

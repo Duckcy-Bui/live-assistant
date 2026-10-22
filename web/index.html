@@ -74,7 +74,9 @@
       <label title="Xem ghi chú của hồ sơ khác không đổi hồ sơ đang trò chuyện.">Hồ sơ
         <select id="gn-ho-so"><option value="code">Code</option><option value="nestwidget">Nghiên cứu NestWidget</option><option value="viet-tai-lieu">Viết tài liệu</option><option value="chung">Chung</option></select></label>
       <button id="gn-bat" type="button" title="Bật chỉ cho phép lưu ghi chú trong máy cho hồ sơ này. Mỗi hồ sơ bật riêng.">Ghi nhớ cho hồ sơ này: Tắt</button>
-      <button id="gn-tom-tat" type="button" title="Tạo bản nháp từ buổi này (có tính tiền). Bạn xem và sửa trước khi lưu.">Tóm tắt buổi</button>
+      <button id="gn-tom-tat" type="button" title="Tạo bản nháp từ buổi này của hồ sơ đang trò chuyện (có tính tiền). Bạn xem và sửa trước khi lưu.">Tóm tắt buổi</button>
+      <button id="gn-viet-tay" type="button" title="Tự viết ghi chú, không gọi model.">Viết ghi chú</button>
+      <button id="gn-nhac" type="button" title="Nhắc việc đang dở theo ghi chú đã lưu, không gọi model.">Lần trước mình dừng ở đâu?</button>
     </div>
     <p id="gn-trang-thai" class="ghi-chu"></p>
     <p id="gn-thong-bao" class="thong-bao" role="status"></p>
@@ -84,11 +86,11 @@
       <label>Mục tiêu <textarea id="gn-goal" rows="2" maxlength="1500"></textarea></label>
       <fieldset><legend>Đã làm được</legend>
           <div class="gn-hang"><input id="gn-done-0" maxlength="300" placeholder="Kết quả 1">
-            <select id="gn-src-0"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+            <select id="gn-src-0"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
           <div class="gn-hang"><input id="gn-done-1" maxlength="300" placeholder="Kết quả 2">
-            <select id="gn-src-1"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+            <select id="gn-src-1"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
           <div class="gn-hang"><input id="gn-done-2" maxlength="300" placeholder="Kết quả 3">
-            <select id="gn-src-2"><option value="user_said">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
+            <select id="gn-src-2"><option value="user_reported">Bạn cho biết</option><option value="assistant_said">Trợ lý đã nói</option><option value="user_confirmed">Bạn xác nhận</option></select></div>
       </fieldset>
       <fieldset><legend>Đang dở</legend><input id="gn-pending-0" maxlength="300"><input id="gn-pending-1" maxlength="300"></fieldset>
       <label>Bước tiếp theo <input id="gn-next" maxlength="160"></label>

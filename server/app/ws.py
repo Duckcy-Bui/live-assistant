@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
-from .session import MEMORY_TYPES, AppSession, BrainFactory, Conn, VoiceFactory
+from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
 log = logging.getLogger("la.app")
 
@@ -239,9 +239,9 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "frame_unavailable":
             session.on_frame_unavailable(msg.get("id"))
-        elif t.startswith("memory_"):
-            if t not in MEMORY_TYPES or not await session.on_memory(msg):
-                self._notice(conn, "warn", "bad_packet", f"{t} sai định dạng.")
+        elif t == "memory_request":
+            if not await session.on_memory(msg):
+                self._notice(conn, "warn", "bad_packet", "memory_request thiếu request_id hợp lệ.")
         elif t == "frame_meta":
             session.on_frame_meta(msg)
         elif t in ("observe_set", "observe_candidate", "observe_invalidate"):
