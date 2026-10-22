@@ -207,3 +207,16 @@ sách. `cost.last/rows.tts_text_sent` giữ dấu voice.notice tts_text_sent the
 đó là tín hiệu gửi chữ của voice, không phải xác nhận giá hoặc việc đã phát audio.
 
 T4.51: AsyncProvider nhận timeout_factory (mặc định asyncio.timeout) để test header và byte-idle bằng timer giả cùng engine; watchdog final_audio_timeout dùng timer engine nhưng vẫn tính độc lập từ turn_final_ms. Không đổi giá/quota/usage, ngưỡng hedge hoặc trần drain L-36.
+
+T4.60: giá LLM lấy đúng nhóm `[cost.model_groups].<model>` khi có, nếu không dùng
+`cost.claude_group`. Preflight kiểm model primary/hedge đang cấu hình, không tự
+tìm nhóm khác khi thiếu. Nhóm giá là giả định chi phí được khai rõ, không phải
+tham số điều khiển kênh của shop; quyền gọi model cần probe riêng. Trace group
+theo model thực tế của từng attempt, cùng pricing_version; adjustment chỉ nhân một lần.
+
+T4.61: `attempt_end.header_ms: number|null` là thời gian monotonic từ ngay trước
+khi mở HTTP stream tới lúc nhận response headers; bao gồm chờ pool/connect/send.
+Không có header (timeout/lỗi kết nối hoặc provider fake không báo) thì null;
+0 là giá trị đo hợp lệ. Ghi cả request lỗi HTTP và attempt đã chuyển sang drain.
+AsyncProvider phát event nội bộ `headers` với elapsed_s; engine chỉ giữ số mili giây,
+không gửi raw headers/status body/key vào trace hay UI. TTFT vẫn đo riêng tới chữ đầu.

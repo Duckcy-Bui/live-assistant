@@ -161,6 +161,7 @@ class AsyncHttpTests(unittest.IsolatedAsyncioTestCase):
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             provider = AsyncProvider(client=client, key_reader=lambda: "fake-key")
             generator = provider.stream(MODEL, "fixture")
+            self.assertEqual((await anext(generator)).kind, 'headers')
             task = asyncio.create_task(anext(generator))
             await asyncio.sleep(.01); task.cancel()
             with self.assertRaises(asyncio.CancelledError): await task

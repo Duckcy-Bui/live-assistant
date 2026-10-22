@@ -115,6 +115,11 @@ historical_claude_factor = 0.5 # metadata; KHÔNG nhân thêm vào giá nhóm tr
 historical_factor_basis = "Bảng 16:15 22/10: Sonnet 4/20; giá nhóm hiện tại đã gồm hệ số."
 group_evidence = "la-lead đối soát 22/10: usage Claude & Claude Code API, Sonnet khớp 2/10."
 
+[cost.model_groups]
+# T4.60: pricing_version a42d372ccf0b5dd13ecf71203521f9d2, lead đọc trước02:40 23/10.
+# Chỉ khai nhóm giá; policy vẫn Haiku4.5. Chưa xác nhận key gọi được Haiku5.5; probe cần GO riêng.
+"claude-haiku-5-5" = "claude_code_max"
+
 # Mục [voice] và [tts] cho config/config.toml (L-24). la-voice sở hữu hai mục này; la-brain viết loader chung.
 # Bỏ khoá nào thì dùng mặc định trong server/voice/config.py. File chỉ chứa ĐƯỜNG DẪN tới key, không chứa key.
 

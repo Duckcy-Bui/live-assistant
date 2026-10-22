@@ -10,7 +10,7 @@
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, chờ chọn chữ đầu≤12s; total_after_text_timeout_s mặc định30, >=total_turn_timeout_s và <=30 (từ request thắng), max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
 | tts / tts.chain | voice | key_path đúng~/.config/shopaikey/live-assistant.key, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
-| cost | brain | daily_vnd≤20000, credit_to_vnd>0, /pricing cố định, ledger_path/trace_path trong cây chính, group và adjustment cấu hình được |
+| cost | brain | daily_vnd≤20000, credit_to_vnd>0, /pricing cố định, ledger_path/trace_path trong cây chính, claude_group mặc định cho model không có override; model_groups là bảng model Claude → tên nhóm giá; adjustment cấu hình được |
 
 Trong worktree, đường dẫn profiles tương đối gốc worktree; ledger/trace tương đối cây chính để các phiên dùng cùng sổ tiền. Không có hai file policy: brain-policy.toml đã chuyển vào brain.policy. `brain.json` và haiku55-bench.json chỉ còn phục vụ spike lịch sử.
 
@@ -57,3 +57,14 @@ hold chưa chuyển thành request. L-36 drain áp dụng y như hội thoại, 
 Cửa sổ/quỹ dùng SQLite chung nhiều phiên và qua restart; không reset khi đổi hồ sơ.
 
 T4.47/L-42: `server.brain.credentials.SHOP_KEY_PATH` là hằng số đường dẫn duy nhất cho schema và provider LLM. Chỉ cho key riêng Live Assistant ở trên (chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser); từ chối key cũ và mọi key_path lồng khác. Loader chỉ kiểm đường dẫn, không đọc key. Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
+
+T4.60: `[cost.model_groups]` tối đa64 mục, tên model bắt đầu `claude-`, giá trị là
+tên nhóm không rỗng (chữ/số/gạch dưới/gạch ngang, tối đa128 ký tự). Model không
+khai riêng dùng `cost.claude_group` (thiếu thì `claude_code`). Preflight kiểm tất
+cả model primary/hedge đang cấu hình: mỗi nhóm và model phải xuất hiện đúng một
+lần, giá input/output hữu hạn không âm và tính theo token. Thiếu giá/model trong
+nhóm đã khai thì từ chối trước khi tạo ledger/provider; không tự dò nhóm rẻ hơn.
+Mapping model chưa dùng chỉ kiểm cú pháp, không bắt buộc có giá lúc khởi động.
+Config chuẩn bị Haiku5.5 → claude_code_max, nhưng policy vẫn Haiku4.5. Bảng nhóm
+giá không buộc upstream định tuyến qua nhóm đó, không chứng minh key có kênh;
+phải probe/đối soát theo GO riêng. Trace ghi group riêng theo model + pricing_version.
