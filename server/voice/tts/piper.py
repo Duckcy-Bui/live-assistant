@@ -53,6 +53,9 @@ class PiperTts:
         self.path = os.path.join(os.path.expanduser(cfg.local_dir or DEFAULT_DIR), f'{voice}.onnx')
 
     def _synth_sync(self, text: str) -> bytes:
+        if self.cfg.piper_lexicon:
+            from .piper_lexicon import apply
+            text = apply(text)
         if not os.path.exists(self.path):
             raise TtsError(f'piper: chưa tải model {self.path}', retryable=False, kind='config')
         with _lock:   # một model ONNX dùng chung; Piper rất nhanh nên khoá đơn giản là đủ

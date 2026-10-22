@@ -57,6 +57,7 @@ class TtsConfig:
     base_url: str = 'https://api.shopaikey.com'
     key_path: str = '~/.config/shopaikey/key'   # chỉ ĐƯỜNG DẪN tới key (L-24), không bao giờ là key
     local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
+    piper_lexicon: bool = True          # T4.27: phiên âm từ kỹ thuật tiếng Anh trước khi đưa cho Piper
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
