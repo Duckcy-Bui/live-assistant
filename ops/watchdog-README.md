@@ -38,8 +38,13 @@ mode, phân loại đủ 7 agent, sự kiện gửi/dự kiến gửi. Observe g
 lead. Không dùng riêng từ `quota` vì dễ nhận nhầm code/hướng dẫn thành hết quota.
 Các nhãn: đang chạy, rảnh, bị chặn, hết quota, treo, lỗi, chưa rõ, chưa tham gia.
 
-Output đã bỏ một số dòng spinner/UI, hash không đổi >20 phút khi Herdr còn
-working → **nghi treo**: hỏi một lần; 10 phút sau vẫn không đổi → báo lead xử lý.
+Watchdog theo dõi đồng thời hash pane (đã bỏ một số dòng spinner/UI), mtime
+status/handoff của đúng lane, HEAD refs/heads/la-<vai-trò> và agent_status Herdr.
+Chỉ khi TẤT CẢ dấu hiệu không đổi >20 phút và Herdr còn working mới **nghi treo**:
+hỏi một lần; 10 phút sau vẫn không có dấu hiệu mới thì báo lead xử lý. Metadata
+chỉ đọc sau khi tên/pane được cho phép, không đọc nội dung status/handoff.
+Quota reset vẫn cần output mới sau prompt; status/handoff/commit không đủ để
+xác nhận resumed. State cũ chưa có activity snapshot được baseline lại một lần.
 Đây là dấu hiệu cần kiểm tra, không khẳng định tiến trình đã chết. Thay đổi
 layout, UI chưa nhận diện, output nằm ngoài cửa sổ đọc có thể làm sai dấu hiệu;
 không kill/restart tự động. Phiên mới có session ID khác không kế thừa quota cũ.
@@ -89,3 +94,10 @@ Nhận mẫu Claude usage, 5-hour, weekly, opus và session limit; kiểm tra â
 với câu hướng dẫn và chuỗi code. 76 test offline pass sau bổ sung. Theo thông
 báo la-lead, T0.2 đã được gộp và timer đã bật; T0.2b phải được lead review/gộp
 vào cây chính thì timer mới dùng parser mới. QA không đổi unit/runtime cây chính.
+
+## Giảm báo treo nhầm (sau L-23)
+
+Bổ sung 7 ca: status/handoff/commit đổi khi footer đứng yên; agent_status đổi;
+21 phút mọi dấu hiệu đứng yên mới hung; metadata mới không xác nhận quota resume;
+không thu metadata của lane bị cấm/disabled; không đọc nội dung status/handoff.
+Tổng suite QA tại lần kiểm: 106 pass. Không đổi unit/timer hoặc bật lại dịch vụ.
