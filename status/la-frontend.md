@@ -85,3 +85,5 @@
 - 2026-10-23 03:03:43 +0700 — T4.65 code: d26f8bd (unit 50/50). Chờ soak xong để chạy smoke.
 - 2026-10-23 03:05:58 +0700 — 088d8cf: tooltip Gửi ngay (la-po 84db85f).
 - 2026-10-23 03:07:09 +0700 — la-po 82cc07c: docs nói rõ Tab tới nút thì Enter/Space thao tác nút; tooltip 088d8cf giữ nguyên, không cần sửa.
+- 2026-10-23 03:20:04 +0700 — bắt đầu T4.73 ([app].max_edge, mặc định 1280). Chỉ code + unit (Soak 4).
+- 2026-10-23 03:20:57 +0700 — T4.73 code: 0dee73d (unit 51, pytest cấu hình 2/2). Smoke chờ soak.

@@ -86,3 +86,4 @@
 - 03:06 cron: Soak 4 đang chạy (GPU server 2180 MiB + worker 1512 MiB); la-brain T4.69; la-po xong T4.63/T4.66; la-voice nhận T4.70; la-frontend chờ soak để smoke T4.65. Không quota/chặn.
 - 03:08 kiểm team (watchdog): la-po nhận T4.71 (trang phương án G2-04 cho chủ dự án); la-frontend chờ soak (smoke T4.65); la-qa soak + sửa runner; la-brain T4.69; la-voice T4.70.
 - 03:16 cron: Soak 4 đang chạy (tới 04:02); la-po T4.72; la-brain/la-voice/la-frontend rảnh, chờ soak (gộp c1c06b4, b867b3d, 38d5725, T4.65, 825509e sau soak). Không quota/chặn.
+- 03:26 cron: Soak 4 đang chạy (tới 04:02); la-brain/la-frontend/la-po/la-voice rảnh chờ soak (đã chuẩn bị T4.69, T4.73, T4.74, T4.75); không quota/chặn.

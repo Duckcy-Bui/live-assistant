@@ -102,3 +102,7 @@
 2026-10-23T03:07:17+07:00 — Bắt đầu T4.69 nhánh riêng la-brain-t4.69 từ main1a1acd1. Chỉ chuẩn bị schema/provider cho2keybrain, TTS giữ key hiện tại; không đổi config mặc định, không key thật/API/GPU/8770. Báo cáo probe c1c06b4 và loop.time b867b3d ở nhánh la-brain-t4.51, chờ lead gộp sau soak.
 
 2026-10-23T03:10:07+07:00 — Xong chuẩn bị T4.69: e187a6b747af2af94228d79653f92f198c709282, nhánh riêng la-brain-t4.69 từ1a1acd1. 236test+194subtest PASS11,82s; config mặc định không đổi, chưa gộp/bật. Brain2path, TTS1path, key cũ từ chối, runtime/provider đọc đúng đường đã chọn không fallback. Không đọc key thật/API/GPU/8770.
+
+2026-10-23T03:21:40+07:00 — Bắt đầu T4.75 trên nhánh riêng la-brain-t4.75 từ main400fc86: bảng tham số từng model, Haiku5.5 thinking disabled, không sampling, test parser thinking. Không API/key/GPU/8770; chưa gộp khi soak. T4.69 giữ riêng e187a6b.
+
+2026-10-23T03:25:50+07:00 — Xong chuẩn bị T4.75: 0f3291c82b11dce134cd417d83eb08fa674fe19d, nhánh riêng la-brain-t4.75 từ400fc86. Bảng brain.model_requests, Haiku5.5 thinking disabled; cấm sampling, thiếu disabled chặn trước key/HTTP; requestHaiku4.5 giữ nguyên. Parser có/khôngthinking PASS, TTFT chỉtext, usage giữđủ. 237test+176subtest PASS11,43s; chưa gộp/chưa bật/API0/GPU0.

@@ -149,3 +149,5 @@
 2026-10-23T03:10:20+07:00 — T4.67 đang sửa offline runner: chốt tiền post-shutdown riêng; đo600s trong WS; all_ok/đếm tts_text_sent. Soak4 vẫn RUNNING, không thêm Firefox/GPU/API.
 
 2026-10-23T03:11:18+07:00 — T4.67 xong offline38d5725:75PASS OFFLINE_GUARD; post-shutdown snapshot/diff bắt buộc, connected_s/all_ok/tts_text_sent. Soak4 tiếp RUNNING, chưa nghiệm thu.
+
+2026-10-23T03:16:59+07:00 — Soak4 vẫn RUNNING 18lượt 59/59ACK; WSresume cùng phiên;0guard/0API/0GET. Lưu WIP báo cáo, chưa kết luận.

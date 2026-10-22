@@ -107,3 +107,9 @@
 - 2026-10-23 03:09:38 +0700 — Bắt đầu T4.71: một trang phương án G2-04, đối chiếu ledger/trace A-B và probe c1c06b4; chỉ docs, không API/GPU/server/8770/model/key. Tách giá ước tính/chưa đo và việc cần chủ dự án.
 
 - 2026-10-23 03:15:07 +0700 — Xong T4.71: e2ba387, một trang 613 từ theo khoảng trắng; bốn phương án và ước tính ledger A208,8393/22=9,49đ, B232,6846/24=9,70đ, có unknown/giọng shop; Haiku5.5 probe503 chưa chứng minh key mới hết lỗi. Chỉ docs,0đ. Bắt đầu T4.72: áp5 đề xuất WER825509e, hash riêng, không nạp model/server/API/GPU.
+
+- 2026-10-23 03:18:12 +0700 — Xong T4.72: 6e1d5a98c13f994179f7b173c3074c2c590119c8, chỉ g2-owner-session.md. Áp 5 đề xuất825509e: CLI/micro, dừng server trước WER guard2600MiB, r+lý do/giữattempt/s/q, data/wer owner0600, mục6 capture_volume/lầnđọclại/đườngdẫn. Lịch WER trước app, giữ phiên10phút; kiểm11 link/anchor/bảng/UTF-8/scope/diff đạt. Không chạy WER/model/API/GPU/8770/key,0đ.
+
+- 2026-10-23 03:20:47 +0700 — Bắt đầu T4.74: chỉ bổ sung g2-04-options.md, đối chiếu tài liệu API Anthropic về mặc định thinking/effort và ảnh High-resolution. Chỉ đọc web chính thức/tệp, không gọi ShopAIKey/LLM/TTS/GPU/server/8770/key; chưa đo Haiku5.5.
+
+- 2026-10-23 03:24:54 +0700 — Xong T4.74: 04e8143fd1cdae2211df04834eb5ac36e269d507, chỉ g2-04-options.md. Thinking adaptive/medium mặc định, disabled chỉ low/medium/high; ảnh High-resolution2576px/4784token vs Standard1568px/1568token. Có3 link Anthropic đã đọc, tất cả là tài liệu/chưa đo; sửa mốc9–10đ không coi là giá5.5, phải đếm lại token. Kiểm nguồn/bảng/link/UTF-8/scope/diff đạt; chỉ đọc web công khai, không gọi ShopAIKey/LLM/TTS/GPU/server/8770/key,0đ.

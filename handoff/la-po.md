@@ -1,6 +1,29 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 03:15:07 +0700.
+Cập nhật: 2026-10-23 03:24:54 +0700.
+
+## T4.74 xong — chỉ commit docs riêng (2026-10-23 03:24:54 +0700)
+
+- **04e8143fd1cdae2211df04834eb5ac36e269d507**, đúng **docs/spec/g2-04-options.md**; 21 dòng/~701 từ cách trắng, vẫn bảng4phươngán. Main đối chiếu đầu việc **26e9139**; file trước sửa trùng main. Lead chỉ pick **04e8143**, không merge la-po vì v5 **21a2581** còn giữ riêng.
+- Tài liệu Anthropic xác nhận Haiku5.5 mặc định adaptive thinking/effort medium. Muốn ưu tiên độ trễ gửi thinking disabled, chỉ low/medium/high; xhigh/max400. Ghi phải đo lại độ trễ/đúng, không hứa tắt là đạt≤6s. Chỉ docs, không sửa request/config/code.
+- High-resolution: cạnh dài2576px/4784token ảnh, Haiku4.5 Standard1568px/1568token. Khung lớn có thể rõ chữ nhỏ nhưng tốn token; đây là trần chứ không phải mọiảnh4784token. Có3nguồn platform.claude.com/docs đã mở: prompting Haiku5.5#use-effort-to-control-thinking, vision#resolution-and-token-cost, models/haiku-5-5/migration-guide#recount-tokens.
+- Migration còn ghi cùng chữ đầu vào tăng khoảng30% token; vì vậy sửa ô tiền Haiku5.5: cùng đơn giá nhưng9–10đ chỉ là mốc A/B Haiku4.5, giá/lượt5.5 chưa đo, cần đếm lại token. Ô Sonnet dùng giả định cùng lượng token thay vì cùng lượng chữ. Không biến thông tin tài liệu thành kết quả shop/độ đúng đã đo; probe503/unknown vẫn giữ.
+- Kiểm nguồn/điều kiệneffort/cácsốpx-token/3URLchínhthức, local links, bảng/UTF-8/phạmvi1doc/diff/show đạt; profiles v5 nguyên so21a2581, worktree sạch. Chỉ đọc web tài liệu công khai; không ShopAPI/LLM/TTS/GPU/server/browserapp/8770/model/key,0đ.
+- Tiếp theo lead review/pick04e8143; chờ kết quả T4.68 để chấm soB, không tự chạy probe/Soak/QA hoặc tái dùng GO. T4.71 e2ba387/T4.72 6e1d5a9 đã gửi, không pick lại nếu đã gộp.
+
+## Đang làm T4.74 — thông tin API Haiku 5.5 (2026-10-23 03:20:47 +0700)
+
+- Chỉ docs/spec/g2-04-options.md: Haiku5.5 thinking mặc định adaptive/medium, gửi thinking disabled chỉ ở low/medium/high, cần đo lại; ảnh High-resolution2576px/4784token so Standard1568px/1568token Haiku4.5. Ghi rõ tài liệu, chưa đo.
+- Đang kiểm các trang chính thức platform.claude.com/docs (prompting Haiku5.5, migration-guide, vision). Không sử dụng kết quả diễn đàn/nguồn thứ cấp, không gọi model hoặc ShopAPI.
+- Giữ bảng một trang và điều kiện giá9–10đ chỉ khi token/request tương tự; cỡ ảnh lớn/thinking có thể tăng tiền/trễ. Không sửa code/config/profiles hoặc tự mở T4.68/Soak/8770/GPU. T4.71 e2ba387 và T4.72 6e1d5a9 đã gửi; v5 21a2581 giữ riêng khỏi main.
+
+## T4.71 và T4.72 xong — hai commit docs riêng (2026-10-23 03:18:12 +0700)
+
+- **T4.71 e2ba387**: docs/spec/g2-04-options.md, một trang 613 từ; 4 phương án/tiền/rủi ro/việc chủ dự án. A ledger208,8393/22lượt=9,49đ; B232,6846/24=9,70đ, gồm dạo đầu/lỗi/dự phòng/unknown. V5/Haiku5.5 khoảng9–10đ giả định lượng chữ/request tương tự, Sonnet18–20đ giả định×2, OCR0đ API nhưng chữ thêm/công sức/trễ chưa đo. T4.60 probe503 không có câu trả lời, key mới chưa chắc hết503; giữ unknown18,7403đ không gọi là đã thu hay miễn phí. T4.69 chuẩn bị key tách chưa bật; nếu tách phải cộng cả2key khi đối soát. V5 ghi chưa đo tới khi T4.68 có số. Không tuyên bố D01 STT đúng/N03 hẹp là hướng dẫn đúng.
+- **T4.72 6e1d5a98c13f994179f7b173c3074c2c590119c8**: chỉ docs/spec/g2-owner-session.md. Áp đủ5 đề xuất từ **825509e:docs/spike/wer-g2-t4.70.md**. CLI `.venv/bin/python -m server.voice.wer_session --speaker owner`, chọn mic qua --mic-target, dừng đúng server/dịch vụ trước WER vì6GB không đủ2Whisper+VieNeu, guard2600MiB. WER xong lưu/thoát rồi mới mở app; lịch0–1 giới thiệu,1–4WER,4–5mởapp,5–15phiên10phút, giữ bước think/dừng tới20; nạp lâu không rút phiên/hứa đủmẫu.
+- Owner không thấy transcript/WER từngcâu, r có3lýdo/giữattempts và redo_total, s bỏqua/q dừng; WER tính lượtcuối, thiếu/bỏqua không đủ30câu. Lưu data/wer/<giờ>-owner.json cây chính0600/khôngcommit/khôngaudio với lệnh đã ghi; mục6 gồm lầnđọclại/lýdo/capture_volume/đườngdẫn. Capture50% kiểm riêng, không suy trực tiếp từ wpctl volume; WER imlặng chưa thay M3.
+- Kiểm offline T4.71:4phươngán/613từ/bảng/link/source/rounding, scope1doc; T4.72:5đềxuất/lifecycle/lịch/11link-anchor/bảng/UTF-8/scope1doc; diff/show --check đạt, profilesv5 nguyên so21a2581, worktree sạch. Không API/GPU/model/WER/server/browser/8770/micro/loa/key,0đ.
+- Lead chỉ cherry-pick **e2ba387** và **6e1d5a9** cho docs, không merge la-po/v5. T4.63 **21a2581** mới có trong ứng viên T4.68, không tự gộp main. Sau khi QA gửi kết quả T4.68 sẽ chấm theo T4.54 và so B; chưa có hash kết quả C, không tự gọi đo hoặc dùng lại GO.
 
 ## T4.71 xong; đang làm T4.72 (2026-10-23 03:15:07 +0700)
 
