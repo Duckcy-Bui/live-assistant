@@ -51,6 +51,7 @@ raise SystemExit(pytest.main(sys.argv[1:]))
         ("brain_runtime_mock", root / "server/brain/test_runtime.py", base + [str(root / "server/brain/test_runtime.py"), "--basetemp=" + str(scratch / "brain")]),
         ("brain_session_mock", root / "server/brain/test_session.py", base + [str(root / "server/brain/test_session.py"), "--basetemp=" + str(scratch / "session")]),
         ("brain_config_mock", root / "server/brain/test_config.py", base + [str(root / "server/brain/test_config.py"), "--basetemp=" + str(scratch / "config")]),
+        ("brain_app_adapter_mock", root / "server/brain/test_app_adapter.py", base + [str(root / "server/brain/test_app_adapter.py"), "--basetemp=" + str(scratch / "adapter")]),
         ("click_dsp_mock", qa_root / "bench/calibration/dsp.test.mjs", ["node", "--test", str(qa_root / "bench/calibration/dsp.test.mjs")]),
     ]
 
@@ -62,15 +63,17 @@ def run(root, output, qa_root=None):
     scratch = output.parent / ".checks-work"
     scratch.mkdir(exist_ok=True)
     before = git(root, "rev-parse", "HEAD")
-    trees = {name: git(root, "rev-parse", "HEAD:" + name) for name in ("tests", "bench", "server/app", "server/brain")}
+    trees = {name: git(root, "rev-parse", "HEAD:" + name) for name in
+             ("tests", "bench", "server/app", "server/brain", "server/voice", "config", "profiles")}
     report = dict(schema_version=1, recorded_at=subprocess.check_output(["date", "-Is"], text=True).strip(),
                   root=str(root), source_head_before=before, source_trees_before=trees,
                   source_dirty_before=bool(git(root, "status", "--porcelain", "--", "tests", "bench", "server/app", "server/brain")),
                   mode="offline_and_local_fake", acceptance="UNASSESSED", api_calls=0,
                   qa_root=str(qa_root), qa_head=git(qa_root, "rev-parse", "HEAD"),
                   qa_dirty=bool(git(qa_root, "status", "--porcelain", "--", "tests", "bench")),
+                  python_executable=sys.executable, python_version=sys.version.split()[0],
                   python_test_guard="loopback_only_and_no_real_key_read", checks=[])
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(scratch))
     for name, required, command in checks(root, scratch, qa_root):
         if not required.exists():
             report["checks"].append(dict(name=name, status="UNRUN", reason="component_not_in_tested_tree"))
@@ -85,19 +88,25 @@ def run(root, output, qa_root=None):
             if name == "click_dsp_mock":
                 for label, count in re.findall(r"(?:ℹ|#) (tests|pass|fail) (\d+)", text):
                     counts[label] = int(count)
+            failed_cases = []
+            for line in text.splitlines():
+                match = re.match(r"FAILED ([A-Za-z0-9_./:-]+)", line)
+                if match:
+                    failed_cases.append(match[1])  # Không giữ param payload / assertion value.
             report["checks"].append(dict(name=name, status="PASS" if process.returncode == 0 else "FAIL",
-                                         exit_code=process.returncode, counts=counts))
+                                         exit_code=process.returncode, counts=counts, failed_cases=failed_cases))
         except (OSError, subprocess.TimeoutExpired):
             report["checks"].append(dict(name=name, status="FAIL", reason="runner_unavailable_or_timeout"))
     report["source_head_after"] = git(root, "rev-parse", "HEAD")
     report["source_trees_changed"] = [name for name, tree in trees.items() if git(root, "rev-parse", "HEAD:" + name) != tree]
+    report["source_stable"] = not report["source_trees_changed"]
     report["g2_acceptance"] = {code: "UNRUN" for code in ("G2-01", "G2-02", "G2-03", "G2-04", "G2-05")}
     report["limitations"] = ["fake_provider_not_model_quality", "no_browser_or_device_proof", "no_10_minute_owner_session",
                              "no_shop_usage_reconciliation", "voice_port_and_page_port_are_fakes",
                              "optional_real_voice_dependencies_may_be_skipped"]
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"report": str(output), "checks": report["checks"], "acceptance": "UNASSESSED"}, ensure_ascii=False))
-    return 1 if any(c["status"] == "FAIL" for c in report["checks"]) else 0
+    return 1 if not report["source_stable"] or any(c["status"] == "FAIL" for c in report["checks"]) else 0
 
 
 def main():
