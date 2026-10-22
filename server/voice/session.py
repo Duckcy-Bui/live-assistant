@@ -62,6 +62,7 @@ class VoiceSession:
         self.last_partial: tuple[int, list[str]] | None = None   # (revision, chữ đã chuẩn hoá)
         self.packets: deque[tuple[int, float]] = deque(maxlen=2000)   # (mẫu đầu gói, t_ms) ~40 s
         self.mic = 0            # số mẫu micro đã nhận (khi đang nghe)
+        self.last_end_ms: float | None = None   # t_ms của cuối gói AUDIO_IN mới nhất
         self.vad_offset = 0     # vị trí trong luồng micro ứng với mẫu 0 của VAD (sau mỗi lần reset)
         self.vad_stale = False  # đã bỏ qua VAD (half_duplex) -> phải reset trước khi dùng lại
         self.stream: SpeechStream | None = None
@@ -78,7 +79,11 @@ class VoiceSession:
         if not self.listening:
             return
         start = self.mic
-        self.packets.append((start, t_ms if t_ms is not None else _now_ms()))
+        dur_ms = len(pcm16) / 2 * 1000 / SR
+        # t_ms của trang là lúc bắt đầu gói; không có thì lấy giờ nhận gói = lúc gói kết thúc, nên lùi lại dur_ms.
+        t_start = t_ms if t_ms is not None else _now_ms() - dur_ms
+        self.packets.append((start, t_start))
+        self.last_end_ms = t_start + dur_ms
         self.mic += len(pcm16) // 2
         echo = self.state == 'speaking' or time.monotonic() < self.echo_until
         if self.half_duplex and echo:
@@ -202,11 +207,11 @@ class VoiceSession:
                 best = (start, t)
             else:
                 break
-        now = _now_ms()
         if best is None:
-            return now
-        # Không mốc nào được ở tương lai: khi gói đến dồn (hoặc trang chưa gửi t_ms) vị trí mẫu có thể vượt giờ thật.
-        return min(best[1] + (sample - best[0]) * 1000 / SR, now)
+            return self.last_end_ms if self.last_end_ms is not None else _now_ms()
+        # Không mốc nào muộn hơn cuối gói mới nhất đã nhận (cùng đồng hồ với t_ms của trang): mốc không ở tương lai.
+        t = best[1] + (sample - best[0]) * 1000 / SR
+        return min(t, self.last_end_ms) if self.last_end_ms is not None else t
 
     def _cancel_early(self) -> None:
         if self.early and not self.early.done():
