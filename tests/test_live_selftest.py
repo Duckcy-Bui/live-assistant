@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import wave
 
 import pytest
+from PIL import Image
 
 from bench import live_selftest as live
 from bench.live_selftest import Page, parse_plan, spent, summarize, case_pause_s
@@ -209,19 +210,22 @@ def test_coral_preflight_failure_never_connects_or_creates_report(tmp_path, monk
 
 
 @pytest.mark.parametrize('cid', ['C05', 'G05'])
-def test_l33_previous_image_gets_own_turn_in_same_session_before_scored_b(tmp_path, monkeypatch, cid):
+@pytest.mark.parametrize('quality', [80, 90])
+def test_l33_previous_image_gets_own_turn_in_same_session_before_scored_b(tmp_path, monkeypatch, cid, quality):
     calls, connection = [], SimpleNamespace(page=object(), profile=['chung'], inbox=object(), session_id='fresh-1')
     async def run(page, case, mode, profile, inbox, **kwargs):
-        calls.append((page,case,mode,profile,inbox))
+        calls.append((page,case,mode,profile,inbox,kwargs))
         return {'id':case['id'], 'mode':mode, 'turn':len(calls), 'answer':'Mô tả mẫu.'}
     monkeypatch.setattr(live,'run_case',run)
     report={'prelude_results':[]}
     result=asyncio.run(live.run_guidance_case(connection,live.CASES[cid],'silence',report,
-                                           audio_source='coral',audio_cache={},admitted=lambda:True))
+                                           audio_source='coral',audio_cache={},admitted=lambda:True,
+                                           jpeg_quality=quality))
     assert [c[1]['image'] for c in calls] == [live.CASES[cid]['previous_image'], live.CASES[cid]['image']]
     assert calls[0][1]['question'] == live.PREVIOUS_QUESTION
     assert calls[0][2] == 'key' and calls[1][2] == 'silence'
     assert all(c[0] is connection.page and c[3] is connection.profile for c in calls)
+    assert [c[5]['jpeg_quality'] for c in calls] == [quality, quality]
     assert report['prelude_results'][0]['scored'] is False
     assert report['prelude_results'][0]['session_id'] == result['session_id'] == 'fresh-1'
     assert result['scored'] is True and result['context_prelude_turn'] == 1
@@ -268,7 +272,8 @@ def test_fresh_session_per_case_isolates_context_and_records_session_ids(tmp_pat
 
 
 @pytest.mark.parametrize('invalid', [None, 'resumed', 'reused', 'missing_id'])
-def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatch, invalid):
+@pytest.mark.parametrize('historical_disconnect', [False, True])
+def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatch, invalid, historical_disconnect):
     sockets=[]
     class Socket:
         def __init__(self): self.messages=[]; self.inbox=asyncio.Queue()
@@ -287,7 +292,7 @@ def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatc
         s=Socket(); sockets.append(s); yield s
     monkeypatch.setattr(live,'connect',connect)
     report={'session_ids':['fixture-1'] if invalid=='reused' else [], 'health_not_ready':[],
-            'connection_closed_early':False,'microphone_packets_sent':0,'ack_callback_errors':[]}
+            'connection_closed_early':historical_disconnect,'microphone_packets_sent':0,'ack_callback_errors':[]}
     async def scenario():
         async with live.page_connection(report) as c:
             assert c.session_id == 'fixture-1'
@@ -296,7 +301,8 @@ def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatc
     else:
         asyncio.run(scenario())
         assert sockets[0].messages[-1]['type']=='session_stop'
-        assert not report.get('cleanup_error') and not report['connection_closed_early']
+        assert not report.get('cleanup_error')
+        assert report['connection_closed_early'] is historical_disconnect
     assert sockets[0].messages[0]['type']=='hello'
     assert 'resume' not in sockets[0].messages[0]
 
@@ -396,3 +402,93 @@ def test_prelude_shop_spike_stops_b_without_duplicate_get(monkeypatch):
     assert paid==['previous-image'] and len(calls)==1 and row['no_target_turn']
     assert row['error']=='shop_run_cap'
     assert report['prelude_results'][0]['shop_delta_case_vnd']==3000
+
+
+@pytest.mark.parametrize('failure', ['interrupted', 'provider_error', 'missing_answer', 'timeout', 'connection_closed'])
+def test_failed_prelude_is_unrun_then_next_case_uses_fresh_session(tmp_path, monkeypatch, failure):
+    ledger, out = tmp_path/'ledger', tmp_path/'report.json'
+    seed_ledger(ledger, 10)
+    calls, sessions, gets = [], [], []
+    class Page:
+        async def send(self, msg):
+            pytest.fail('UNRUN prelude không cần gửi interrupt lần nữa')
+    @asynccontextmanager
+    async def connection(report):
+        sid = f'fixture-{len(sessions)}'
+        sessions.append(sid); report['session_ids'].append(sid)
+        yield SimpleNamespace(session_id=sid, page=Page(), profile=[], inbox=None)
+    async def run(page, case, mode, profile, inbox, **kwargs):
+        calls.append((case['id'], kwargs['jpeg_quality']))
+        if case['id'] == 'previous-image':
+            if failure == 'timeout': raise TimeoutError
+            if failure == 'connection_closed': raise ConnectionError
+            return {'id':case['id'], 'mode':mode, 'answer':'' if failure == 'missing_answer' else 'Ảnh A.',
+                    'interrupted':failure == 'interrupted',
+                    'error':'provider_error' if failure == 'provider_error' else None}
+        return {'id':case['id'], 'mode':mode, 'answer':'Câu trả lời mẫu.'}
+    def snapshot():
+        gets.append(1)
+        return {'at':'fixture', 'vnd':1000+len(gets)*3}
+    async def sleep(*args): pass
+    monkeypatch.setattr(live, 'page_connection', connection)
+    monkeypatch.setattr(live, 'run_case', run)
+    monkeypatch.setattr(live.asyncio, 'sleep', sleep)
+    asyncio.run(live.main(out, [('C05','key'),('N04','think')], ledger=ledger, jpeg_quality=90,
+                         fresh_session_per_case=True, shop_before={'at':'fixture','vnd':1000},
+                         shop_snapshotter=snapshot))
+    data = json.loads(out.read_text())
+    assert calls == [('previous-image',90),('N04',90)] # không gửi ảnh B, không gọi bù
+    assert sessions == ['fixture-0','fixture-1']
+    assert data['results'][0]['status'] == 'UNRUN' and data['results'][0]['scored'] is False
+    assert data['results'][0]['error'] == 'prelude_failed'
+    assert data['results'][1]['scored'] is True and data['results'][1]['session_id'] == 'fixture-1'
+    assert 'stopped' not in data and len(data['prelude_results']) == 1
+    assert data['shop_gets_after_cases'] == len(gets) == 2 # prelude + ca sau, không GET trùng cho B
+    assert data['jpeg_quality'] == 90
+
+
+@pytest.mark.parametrize('failure', ['cap', 'usage_unavailable'])
+def test_failed_prelude_still_stops_run_when_money_guard_fails(tmp_path, monkeypatch, failure):
+    ledger, out = tmp_path/'ledger', tmp_path/'report.json'; seed_ledger(ledger,10)
+    calls, gets = [], []
+    class Page:
+        async def send(self, msg): pass
+    @asynccontextmanager
+    async def connection(report):
+        yield SimpleNamespace(session_id='fixture',page=Page(),profile=[],inbox=None)
+    async def run(page, case, mode, profile, inbox, **kwargs):
+        calls.append(case['id'])
+        return {'id':case['id'],'mode':mode,'answer':'Ảnh A.','interrupted':True}
+    def snapshot():
+        gets.append(1)
+        if failure == 'usage_unavailable': raise RuntimeError('fake HTTP unavailable')
+        return {'at':'fixture','vnd':2000}
+    monkeypatch.setattr(live,'page_connection',connection)
+    monkeypatch.setattr(live,'run_case',run)
+    asyncio.run(live.main(out,[('C05','key'),('N04','think')],ledger=ledger,max_run_vnd=1000,
+                         fresh_session_per_case=True,shop_before={'at':'fixture','vnd':1000},
+                         shop_snapshotter=snapshot))
+    data=json.loads(out.read_text())
+    assert calls == ['previous-image'] and len(gets) == 1
+    assert data['stopped'] == ('shop_run_cap' if failure == 'cap' else 'shop_usage_unavailable')
+    assert len(data['results']) == 1 and data['results'][0].get('status') != 'UNRUN'
+
+
+def test_jpeg_quality_changes_actual_fixture_encoding_preserves_default_80():
+    png=live.G2/live.CASES['C01']['image']
+    default,w,h=live.jpeg_of(png)
+    q80,w80,h80=live.jpeg_of(png,80)
+    q90,w90,h90=live.jpeg_of(png,90)
+    assert default == q80 and q80 != q90
+    with Image.open(io.BytesIO(q80)) as a, Image.open(io.BytesIO(q90)) as b:
+        assert a.size == b.size == (w,h) == (w80,h80) == (w90,h90)
+        assert a.quantization != b.quantization
+
+
+@pytest.mark.parametrize('quality', [0,101,True,90.0,'90',None])
+def test_invalid_jpeg_quality_rejected_before_ledger_network_or_report(tmp_path, monkeypatch, quality):
+    out=tmp_path/'report.json'
+    monkeypatch.setattr(live,'spent',lambda *a:pytest.fail('Không đọc ledger khi chất lượng sai'))
+    with pytest.raises(ValueError,match='jpeg-quality'):
+        asyncio.run(live.main(out,[('C01','key')],jpeg_quality=quality))
+    assert not out.exists()

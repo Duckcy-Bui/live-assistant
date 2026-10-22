@@ -113,10 +113,17 @@ def preload_audio(plan, source):
     return cached
 
 
-def jpeg_of(png: Path) -> tuple[bytes, int, int]:
+def check_jpeg_quality(quality):
+    if type(quality) is not int or not 1 <= quality <= 100:
+        raise ValueError('jpeg-quality cần số nguyên 1..100')
+    return quality
+
+
+def jpeg_of(png: Path, quality=80) -> tuple[bytes, int, int]:
+    check_jpeg_quality(quality)
     im = Image.open(png).convert("RGB")
     b = io.BytesIO()
-    im.save(b, "JPEG", quality=80)
+    im.save(b, "JPEG", quality=quality)
     return b.getvalue(), im.width, im.height
 
 
@@ -309,7 +316,7 @@ class Page:
 
 
 async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asyncio.Queue,
-                   *, audio_source='piper', audio_cache=None) -> dict:
+                   *, audio_source='piper', audio_cache=None, jpeg_quality=80) -> dict:
     case_started_ms = P.now_ms()
     if profile_now[0] != case["profile"]:
         await p.send({"type": "profile_set", "id": case["profile"]})
@@ -318,7 +325,7 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
             if isinstance(m, dict) and m.get("type") == "profile":
                 profile_now[0] = m["id"]
                 break
-    jpeg, w, h = jpeg_of(G2 / case["image"])
+    jpeg, w, h = jpeg_of(G2 / case["image"], jpeg_quality)
     await p.frame(jpeg, w, h)
     q = question_text(case, mode, audio_source)
     audio_pin = None
@@ -331,7 +338,7 @@ async def run_case(p: Page, case: dict, mode: str, profile_now: list, inbox: asy
            "audio_ms": round(len(pcm) / 32), "expected": case["expected"], "must_include": case["must_include"],
            "stt": None, "answer": None, "notices": [], "frame_requests": 0, "t_send_ms": P.now_ms(),
            'case_started_ms': case_started_ms, 'audio_source': audio_source, 'audio_fixture': audio_pin,
-           'image': case['image'], 'frame_seq': p.frame_seq}
+           'image': case['image'], 'frame_seq': p.frame_seq, 'jpeg_quality': jpeg_quality}
     p.queue += pcm
     committed = False
     turn = None
@@ -393,7 +400,9 @@ async def page_connection(report):
         p = Page(ws)
         inbox = asyncio.Queue()
         closing = False
+        connection_lost = False
         async def reader():
+            nonlocal connection_lost
             try:
                 async for raw in ws:
                     m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
@@ -408,11 +417,13 @@ async def page_connection(report):
                         report['health_not_ready'].append({'at_ms': P.now_ms(), 'status': m.get('status')})
                     await inbox.put(m)
                 if not closing:
+                    connection_lost = True
                     report['connection_closed_early'] = True
                     await inbox.put({'type': 'benchmark_connection_closed'})
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
+                connection_lost = True
                 report['connection_closed_early'] = True
                 report['reader_error'] = type(exc).__name__
                 await inbox.put({'type': 'benchmark_connection_closed'})
@@ -449,7 +460,7 @@ async def page_connection(report):
             closing = True
             if mic: mic.cancel()
             # VC12: dừng nguồn và chờ hiệu lực trước khi mở session tiếp, không gọi TTS xác nhận.
-            if mic and not report['connection_closed_early']:
+            if mic and not connection_lost:
                 try:
                     await p.send({'type': 'session_stop', 'by': 'button'})
                     async with asyncio.timeout(3):
@@ -468,12 +479,18 @@ async def page_connection(report):
 
 
 async def run_guidance_case(connection, case, mode, report, *, audio_source, audio_cache, admitted,
-                            after_prelude=None):
+                            after_prelude=None, jpeg_quality=80):
     """L33: A có một lượt đọc riêng; chỉ B được đưa vào danh sách chấm."""
     prelude = None
     if case.get('previous_image'):
-        prelude = await run_case(connection.page, previous_case(case), 'key', connection.profile,
-                                 connection.inbox, audio_source=audio_source, audio_cache=audio_cache)
+        try:
+            prelude = await run_case(connection.page, previous_case(case), 'key', connection.profile,
+                                     connection.inbox, audio_source=audio_source, audio_cache=audio_cache,
+                                     jpeg_quality=jpeg_quality)
+        except (asyncio.TimeoutError, ConnectionError) as exc:
+            prelude = {'id': 'previous-image', 'mode': 'key', 'error':
+                       'timeout' if isinstance(exc, TimeoutError) else 'connection_closed',
+                       'case_finished_ms': P.now_ms()}
         prelude.update(phase='previous_image', scored=False, parent_case=case['id'],
                        session_id=connection.session_id)
         report['prelude_results'].append(prelude)
@@ -481,11 +498,13 @@ async def run_guidance_case(connection, case, mode, report, *, audio_source, aud
             return {'id':case['id'], 'mode':mode, 'error':prelude.get('error','shop_run_cap'),
                     'no_target_turn':True}
         if prelude.get('interrupted') or prelude.get('error') or not prelude.get('answer'):
-            return {'id': case['id'], 'mode': mode, 'error': 'prelude_failed', 'no_target_turn':True}
+            return {'id': case['id'], 'mode': mode, 'error': 'prelude_failed', 'status': 'UNRUN',
+                    'no_target_turn': True, 'scored': False, 'session_id': connection.session_id,
+                    'prelude_error': prelude.get('error') or prelude.get('reason') or 'missing_answer'}
         if not admitted():
             return {'id': case['id'], 'mode': mode, 'error': 'budget_after_prelude', 'no_target_turn':True}
     result = await run_case(connection.page, case, mode, connection.profile, connection.inbox,
-                            audio_source=audio_source, audio_cache=audio_cache)
+                            audio_source=audio_source, audio_cache=audio_cache, jpeg_quality=jpeg_quality)
     result.update(session_id=connection.session_id, scored=True,
                   context_prelude_turn=prelude.get('turn') if prelude else None)
     return result
@@ -493,7 +512,9 @@ async def run_guidance_case(connection, case, mode, report, *, audio_source, aud
 
 async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run_vnd=2000,
                server_revision=None, turn_interval_s=0, min_duration_s=0,
-               audio_source='piper', fresh_session_per_case=False, shop_before=None, shop_snapshotter=None):
+               audio_source='piper', fresh_session_per_case=False, shop_before=None, shop_snapshotter=None,
+               jpeg_quality=80):
+    check_jpeg_quality(jpeg_quality)
     out = out.resolve()
     if not out.is_relative_to(PROJECT):
         raise ValueError('Report phải nằm trong project')
@@ -523,6 +544,7 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
               'max_run_vnd_between_turns': max_run_vnd, 'results': results, 'prelude_results': [],
               'turn_interval_s': turn_interval_s, 'min_duration_s': min_duration_s,
               'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case,
+              'jpeg_quality': jpeg_quality,
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
               'session_started_ms': P.now_ms(),
               'shop_usage_before': guard.before, 'shop_usage_after': guard.current,
@@ -555,22 +577,25 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
         case_before, case_start = spent(ledger), time.monotonic()
         try:
             rec = await run_guidance_case(connection, CASES[cid], mode, report,
-                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted, after_prelude=shop_after)
+                audio_source=audio_source, audio_cache=audio_cache, admitted=admitted, after_prelude=shop_after,
+                jpeg_quality=jpeg_quality)
         except (asyncio.TimeoutError, ConnectionError) as exc:
             rec = {'id': cid, 'mode': mode, 'error': 'timeout' if isinstance(exc, TimeoutError)
                    else 'connection_closed', 'case_finished_ms': P.now_ms()}
         if not rec.get('no_target_turn'):
             await shop_after(rec)
-        if rec.get('error'):
+        prelude_unrun = (rec.get('status') == 'UNRUN' and rec.get('error') == 'prelude_failed'
+                         and rec.get('no_target_turn') is True)
+        if rec.get('error') and not prelude_unrun:
             report['stopped'] = rec['error']
             if not report['connection_closed_early']:
                 await connection.page.send({'type': 'interrupt', 'reason': 'button'})
         rec.update(ledger_before=case_before, ledger_after=spent(ledger))
         results.append(rec)
         checkpoint()
-        print(json.dumps({k: rec.get(k) for k in ('id','mode','ms','failed_segs','deferred','error')},
+        print(json.dumps({k: rec.get(k) for k in ('id','mode','status','ms','failed_segs','deferred','error')},
                          ensure_ascii=False), flush=True)
-        if rec.get('error'): return False
+        if rec.get('error') and not prelude_unrun: return False
         return case_pause_s(time.monotonic()-case_start, turn_interval_s)
 
     checkpoint()
@@ -604,6 +629,7 @@ if __name__ == "__main__":
     parser.add_argument('plan', type=parse_plan)
     parser.add_argument('--audio-source', choices=('piper', 'coral'), default='piper')
     parser.add_argument('--fresh-session-per-case', action='store_true')
+    parser.add_argument('--jpeg-quality', type=int, default=80, help='Chất lượng JPEG 1..100; A=80, B=90')
     parser.add_argument('--shop-usage-before', type=Path, required=True,
                         help='Snapshot shop trước phiên đã được cấp phép; một GET sau mỗi ca/prelude')
     parser.add_argument('--ledger', type=Path, default=LEDGER)
@@ -612,6 +638,10 @@ if __name__ == "__main__":
     parser.add_argument('--turn-interval-s', type=float, default=0, help='Khoảng tối thiểu từ đầu case tới case kế')
     parser.add_argument('--min-duration-s', type=float, default=0, help='Thời lượng phiên tối thiểu nếu không dừng vì lỗi')
     args = parser.parse_args()
+    try:
+        check_jpeg_quality(args.jpeg_quality)
+    except ValueError as exc:
+        parser.error(str(exc))
     if not math.isfinite(args.max_run_vnd) or args.max_run_vnd <= 0:
         parser.error('max-run-vnd phải dương hữu hạn')
     if any(not math.isfinite(v) or v < 0 for v in (args.turn_interval_s, args.min_duration_s)):
@@ -620,4 +650,4 @@ if __name__ == "__main__":
                      server_revision=args.server_revision, turn_interval_s=args.turn_interval_s,
                      min_duration_s=args.min_duration_s,
                      audio_source=args.audio_source, fresh_session_per_case=args.fresh_session_per_case,
-                     shop_before=args.shop_usage_before))
+                     shop_before=args.shop_usage_before, jpeg_quality=args.jpeg_quality))
