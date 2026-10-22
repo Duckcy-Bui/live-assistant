@@ -46,6 +46,10 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
             conn.close()
 
     async def reserve(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40):
+        return await self.reserve_with_reason(request_id, upper_vnd, bucket=bucket, bucket_cap=bucket_cap) == 'reserved'
+
+    async def reserve_with_reason(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40):
+        """Lý do admission lấy trong cùng giao dịch, không suy đoán từ snapshot sau đó."""
         amount, day = money(upper_vnd), self.day()
         if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
             raise ValueError("request_id không hợp lệ")
@@ -55,7 +59,7 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
         except asyncio.CancelledError:
             # SQLite có thể đã commit dù caller huỷ: giữ tiền, hoàn tất trạng thái sau khi thread trả.
             def completed(result):
-                if not result.cancelled() and result.exception() is None and result.result():
+                if not result.cancelled() and result.exception() is None and result.result() == 'reserved':
                     self.mark_unknown(request_id)
             task.add_done_callback(completed)
             raise
@@ -64,17 +68,17 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
         with self._connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
             if conn.execute("SELECT 1 FROM requests WHERE id=?", (request_id,)).fetchone():
-                return False  # Không cho cùng id gọi upstream lần hai.
+                return 'duplicate'  # Không cho cùng id gọi upstream lần hai.
             total = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE day=?", (day,))), Decimal(0))
             if total >= self.cap or total + amount > self.cap or not self._admit_general(conn, amount, day):
-                return False
+                return 'budget'
             if bucket is not None:
                 subtotal = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE bucket=?", (bucket,))), Decimal(0))
                 if subtotal + amount > bucket_cap:
-                    return False
+                    return 'speculative_cap'
             conn.execute("INSERT INTO requests VALUES (?,?,?,?,?,?)", (request_id, day, str(amount), str(amount), "reserved", bucket))
             self._stamp_request(conn, request_id)
-            return True
+            return 'reserved'
 
     def settle(self, request_id, vnd, status="estimated"):
         if status not in {"estimated", "final"}:
@@ -124,10 +128,25 @@ class TurnBudgetGate:
     def __init__(self, ledger, bucket, cap_vnd=40, *, speculative=True):
         self.ledger, self.bucket, self.cap = ledger, bucket, cap_vnd
         self.speculative = speculative
+        self._promoted = asyncio.Event()
+        if not speculative: self._promoted.set()
 
     async def reserve(self, request_id, upper_vnd):
         return await self.ledger.reserve(request_id, upper_vnd,
                                          bucket=self.bucket if self.speculative else None, bucket_cap=self.cap)
+
+    async def reserve_hedge(self, request_id, upper_vnd, *, on_deferred=None):
+        """L-46: chỉ hoãn admission vì trần soạn sẵn; promote không bỏ trần ngày."""
+        if not self.speculative:
+            return await self.reserve(request_id, upper_vnd)
+        reason = await self.ledger.reserve_with_reason(
+            request_id, upper_vnd, bucket=self.bucket, bucket_cap=self.cap)
+        if reason != 'speculative_cap':
+            return reason == 'reserved'
+        if on_deferred: on_deferred()
+        # Event không mất tín hiệu nếu promote xảy ra trong khi SQLite đang chạy.
+        await self._promoted.wait()
+        return await self.reserve(request_id, upper_vnd)
 
     def settle(self, request_id, vnd, status):
         return self.ledger.settle(request_id, vnd, status)
@@ -137,3 +156,4 @@ class TurnBudgetGate:
 
     def promote(self):
         self.speculative = False
+        self._promoted.set()
