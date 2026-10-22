@@ -1,0 +1,22 @@
+[
+  {
+    "session_id": "s_65d77f5671940716",
+    "done": 37,
+    "first_turn": 1,
+    "last_turn": 39,
+    "sentences_total": 122,
+    "sentences_played": 122,
+    "failed_segs": 0,
+    "unknown_unplayed_segs": 37
+  },
+  {
+    "session_id": "s_bd81056cfc927823",
+    "done": 37,
+    "first_turn": 1,
+    "last_turn": 39,
+    "sentences_total": 122,
+    "sentences_played": 0,
+    "failed_segs": 0,
+    "unknown_unplayed_segs": 37
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "raw_sha256": "8408be95a832d1a63af3a9d6f9fa700562c791c44b1a6cdf14f190fc318805e2",
+  "gzip_sha256": "fb86684bbfe3915d8e1863c037b8363f082da8edf484a5f6e99848306838def0",
+  "raw_bytes": 43640583,
+  "gzip_bytes": 2027217,
+  "lossless_verified": true,
+  "source": "bench/results/s520-3/report.json",
+  "server_revision": "49e6d7f",
+  "harness_revision": "a743a72c379922529d56c9b82b515c4d45a6f4fd"
+}
