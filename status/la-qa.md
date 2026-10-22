@@ -21,3 +21,5 @@
 - 2026-10-22T20:19:29+07:00 Xong phần T4.4, chuyển review: c8f3037 trên la-qa; merge main e524d8f, 209 Python +6 DSP PASS, không skip; nguồn không đổi trong lúc test. Báo cáo main/giới hạn đã commit. API 0đ, không key/thiết bị. Một lỗi lịch sử5068ac0 không tái hiện (recheck50/50), giữ report lỗi và báo lead. G2-01..05 chưa nghiệm thu.
 
 - 2026-10-22T20:35:02+07:00 Bắt đầu T4.12: nhận live_selftest, cập nhật L-27 cap40 + test TTS hoãn tới promote. Chờ T4.10/T4.11 gộp trước16 lượt; chưa bật8770/GPU/API.
+
+- 2026-10-22T20:47:51+07:00 T4.12: db83c59 (WIP), 131PASS/2ca hoãn TTS chờ T4.10. Bị chặn phần live: chờ T4.10 gộp + lead xác nhận slot8770 theo yêu cầu20:35. Plan16lượt/8key8silence ở bench/T4.12-PLAN.md; đã xin lead, chưa bật server/GPU/API. Ledger RO327.24614đ.
