@@ -70,3 +70,4 @@
 - 2026-10-23 01:10:22 +0700 — T4.48 xong: a52be6f (CSV session_id/turn, hệ số theo dòng, chú thích làm tròn). unit 44, smoke-ws 93, smoke-a11y 19.
 - 2026-10-23 01:12:10 +0700 — la-brain kiểm T4.48 a52be6f PASS (50cd8a9). Giới hạn đã ghi ở report của họ: dòng dựng lại từ rows khi nối lại lấy hệ số tại lúc nối lại, không phải hệ số lịch sử.
 - 2026-10-23 01:12:13 +0700 — la-po duyệt nguyên 2 câu T4.48 (ui-copy 10, f4eb6bb); không cần sửa code.
+- 2026-10-23 01:44:35 +0700 — GẤP: kiểm L-34 player sau restart (daDungDen theo turn).
