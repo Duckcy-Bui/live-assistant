@@ -1,0 +1,135 @@
+// T5.31: khả năng truy cập trên Firefox headless thật (voice/brain GIẢ, nguồn thử, không loa, không API/GPU).
+// Kiểm: mốc trang, tên truy cập của mọi điều khiển đang hiện, tương phản và cỡ chữ của chữ đang hiện,
+// thứ tự Tab, focus nhìn thấy được, thao tác bằng bàn phím (Enter/Space/Esc), vùng đọc cho lời nói và câu trả lời.
+//
+// Chạy:  node web/tests/smoke-a11y-firefox.mjs   (cổng SMOKE_CONG, mặc định 8775)
+import { spawn } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { moFirefox, ngu } from './firefox-bidi.mjs';
+
+const GOC = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
+const CONG = Number(process.env.SMOKE_CONG || 8775);
+const thuMuc = mkdtempSync(join(tmpdir(), 'la-a11y-'));
+const cauHinh = join(thuMuc, 'config.toml');
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${join(thuMuc, 'token')}"\ninhibit = false\nsettings_path = "${join(thuMuc, 'settings.json')}"\n\n[voice]\nend_of_turn_silence_ms = 1500\n\n[brain.policy]\nobserve = true\nmemory = true\n`);
+const may = spawn(join(GOC, '.venv', 'bin', 'python'), ['-m', 'server.app', '--config', cauHinh, '--fake'],
+  { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CUDA_VISIBLE_DEVICES: '' } });
+await new Promise((ok, loi) => {
+  const hen = setTimeout(() => loi(new Error('server/app không chạy sau 15 s')), 15000);
+  may.stdout.on('data', (d) => { if (String(d).includes('http://127.0.0.1')) { clearTimeout(hen); ok(); } });
+});
+const ff = await moFirefox();
+const { chay, loiTrang } = ff;
+const kiem = [];
+const ghi = (ten, dat) => { kiem.push([ten, dat]); console.log(`${dat ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); };
+const choDen = async (bt, giay = 10) => { for (let i = 0; i < giay * 10; i++) { if (await chay(bt)) return true; await ngu(100); } return false; };
+const phim = async (...ds) => {   // WebDriver: Tab = \uE004
+  const actions = ds.flatMap((v) => [{ type: 'keyDown', value: v }, { type: 'keyUp', value: v }]);
+  await ff.lenh('input.performActions', { context: ff.ctx, actions: [{ type: 'key', id: 'banphim', actions }] });
+};
+const TAB = '';
+const dangFocus = () => chay("(e => e ? (e.id || e.tagName.toLowerCase()) : '')(document.activeElement)");
+
+// Hàm chạy trong trang: tên truy cập (giản lược theo accname), tương phản và cỡ chữ của phần tử đang hiện.
+const KIEM_TRANG = `(() => {
+  const hien = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !e.closest('[hidden], .sr-only') && (!e.closest('details:not([open])') || e.tagName === 'SUMMARY'); };
+  const ten = (e) => (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(' ').map((i) => document.getElementById(i)?.textContent).join(' ')
+    || (e.id && document.querySelector('label[for="' + e.id + '"]')?.textContent) || e.closest('label')?.textContent
+    || (!['INPUT', 'SELECT', 'TEXTAREA'].includes(e.tagName) && e.textContent) || e.getAttribute('title') || '').trim();
+  const thieuTen = [...document.querySelectorAll('button, input, select, textarea, summary, [role=meter], [tabindex]')]
+    .filter((e) => hien(e) && !ten(e)).map((e) => e.id || e.outerHTML.slice(0, 60));
+  const rgb = (s) => (s.match(/[0-9.]+/g) || []).map(Number);
+  const kenh = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const L = ([r, g, b]) => 0.2126 * kenh(r) + 0.7152 * kenh(g) + 0.0722 * kenh(b);
+  const nen = (e) => { for (let x = e; x; x = x.parentElement) { const c = rgb(getComputedStyle(x).backgroundColor); if (c.length >= 3 && (c[3] ?? 1) > 0.5) return c; } return [255, 255, 255]; };
+  const kemTuongPhan = [], chuNho = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    const e = n.parentElement;
+    if (!n.textContent.trim() || !e || !hien(e) || e.closest('button:disabled, input:disabled, [aria-hidden=true]')) continue;
+    const s = getComputedStyle(e);
+    const a = L(rgb(s.color)), b = L(nen(e));
+    const r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const px = parseFloat(s.fontSize);
+    const lon = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
+    if (r < (lon ? 3 : 4.5)) kemTuongPhan.push((e.id || e.tagName) + ':' + r.toFixed(2));
+    if (px < 13.5) chuNho.push((e.id || e.tagName) + ':' + px);
+  }
+  return JSON.stringify({ thieuTen, kemTuongPhan: [...new Set(kemTuongPhan)], chuNho: [...new Set(chuNho)],
+    main: document.querySelectorAll('main').length, h1: document.querySelectorAll('h1').length });
+})()`;
+
+let ketQua = 1;
+try {
+  // Không tự chạy: người dùng tự bấm bằng bàn phím
+  await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tat_loa=1&mic_chu_ky=0`);
+  await choDen("document.getElementById('den-ket-noi').textContent === 'Đã kết nối'", 10);
+  const k = JSON.parse(await chay(KIEM_TRANG));
+  ghi(`mốc: 1 <main> (${k.main}), 1 <h1> (${k.h1})`, k.main === 1 && k.h1 === 1);
+  ghi(`mọi điều khiển đang hiện có tên truy cập ${JSON.stringify(k.thieuTen)}`, k.thieuTen.length === 0);
+  ghi(`tương phản chữ ≥ 4.5 (chữ lớn ≥ 3) ${JSON.stringify(k.kemTuongPhan)}`, k.kemTuongPhan.length === 0);
+  ghi(`cỡ chữ ≥ 13.5px ${JSON.stringify(k.chuNho)}`, k.chuNho.length === 0);
+
+  // Mở mọi mục (Cài đặt, Ghi nhớ, Đo đạc…) rồi kiểm lại tên, tương phản, cỡ chữ
+  await chay("document.querySelectorAll('details').forEach((d) => { d.open = true; }); document.getElementById('gn-viet-tay').click(); true");
+  await ngu(500);
+  const k2 = JSON.parse(await chay(KIEM_TRANG));
+  ghi(`mở mọi mục: tên truy cập ${JSON.stringify(k2.thieuTen)}`, k2.thieuTen.length === 0);
+  ghi(`mở mọi mục: tương phản ${JSON.stringify(k2.kemTuongPhan)} · cỡ chữ ${JSON.stringify(k2.chuNho)}`, !k2.kemTuongPhan.length && !k2.chuNho.length);
+  await chay("document.querySelectorAll('details').forEach((d) => { d.open = d.id === 'gioi-thieu' || d.id === 'kiem-tb'; }); true");
+
+  // Thứ tự Tab: đi từ đầu trang theo thứ tự đọc; nút bị khoá bỏ qua; focus có viền nhìn thấy
+  await chay('document.activeElement?.blur(); window.focus(); true');
+  const thuTu = [];
+  for (let i = 0; i < 8; i++) { await phim(TAB); thuTu.push(await dangFocus()); }
+  const iBat = thuTu.indexOf('btn-bat-dau'), iChia = thuTu.indexOf('btn-chia-se');
+  ghi(`Tab: ${thuTu.join(' → ')}`, iBat >= 0 && iChia > iBat && !thuTu.includes('btn-dung-phien'));
+  // Firefox headless không có focus hệ điều hành: phím giả không kích hoạt nút và :focus-visible không khớp
+  // (viền focus kiểm ở web/tests/a11y-style.test.mjs). Ở đây kiểm bộ bắt phím của trang KHÔNG chặn Enter/Space trên
+  // nút/summary/ô chọn (để trình duyệt tự kích hoạt), còn trên nền trang thì Space gửi ngay và Esc hủy câu trả lời.
+  const chan = (sel, key) => chay(`(e => { const ev = new KeyboardEvent('keydown', { key: ${JSON.stringify(key)}, bubbles: true, cancelable: true });
+    e.dispatchEvent(ev); return ev.defaultPrevented; })(document.querySelector(${JSON.stringify(sel)}))`);
+  await chay("document.getElementById('btn-chia-se').click(); true");
+  ghi('chia sẻ (nút thật)', await choDen("document.getElementById('btn-chia-se').textContent === 'Chọn lại cửa sổ'", 5));
+  await chay("document.getElementById('btn-bat-dau').click(); true");
+  ghi('bắt đầu phiên (nút thật)', await choDen("document.getElementById('den-phien').textContent.startsWith('Phiên đang bật')", 5));
+
+  // Vùng đọc: lời nói đã chốt và câu trả lời xong được đọc một lần, không đọc từng mẩu chữ
+  await chay("document.getElementById('o-chu').value = 'thử bàn phím'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('vùng đọc: "Trợ lý trả lời: …" khi câu trả lời xong',
+    await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Trợ lý trả lời: Mình nghe: thử bàn phím')", 10));
+  ghi('vùng đọc là aria-live polite, nguyên khối; danh sách hội thoại không tự đọc từng mẩu',
+    await chay("(d => d.getAttribute('aria-live') === 'polite' && d.getAttribute('aria-atomic') === 'true')(document.getElementById('doc-hoi-thoai')) && !document.getElementById('hoi-thoai').hasAttribute('aria-live')"));
+  await chay("window.__laDieuKhien.noiGia(1500); true");
+  ghi('vùng đọc: đọc một lần lúc bắt đầu chờ "Đang chờ bạn nói tiếp…"',
+    await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Đang chờ bạn nói tiếp')", 6));
+  // Đang đếm ngược: Space/Enter trên nút, summary, ô chọn không bị trang chặn; Space trên nền trang thì gửi ngay
+  const khongChan = [];
+  for (const [sel, key] of [['#btn-tam-nghe', ' '], ['#btn-tam-nghe', 'Enter'], ['#kiem-tb > summary', ' '], ['#ho-so', 'Enter'], ['#tai-nghe', ' ']]) {
+    if (await chan(sel, key)) khongChan.push(`${sel}+${key}`);
+  }
+  ghi(`đang đếm ngược: không chặn Enter/Space trên nút, summary, ô chọn ${JSON.stringify(khongChan)}`, khongChan.length === 0);
+  ghi('đang đếm ngược: Space trên nền trang → gửi ngay', await chan('body', ' ') && await choDen("document.getElementById('dem-nguoc').hidden", 3));
+  ghi('vùng đọc: "Bạn nói: …" khi lời nói được chốt', await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Bạn nói: ')", 8));
+
+  // Esc: hủy câu trả lời; trên ô chọn thì để trình duyệt đóng danh sách
+  await chay("document.getElementById('o-chu').value = 'kể dài'; document.getElementById('form-chu').requestSubmit(); true");
+  await choDen("document.getElementById('den-xu-ly').textContent.startsWith('Đang trả lời')", 8);
+  ghi('Esc trên ô chọn hồ sơ không hủy câu trả lời', !(await chan('#ho-so', 'Escape')) && (await chay("document.getElementById('den-xu-ly').textContent")).startsWith('Đang trả lời'));
+  ghi('Esc trên nền trang → "Đã hủy câu trả lời"', await chan('body', 'Escape') && await choDen("document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời'", 5));
+  ghi('meter mức micro có aria-valuenow/valuetext', await chay("(m => m.getAttribute('role') === 'meter' && m.hasAttribute('aria-valuenow') && !!m.getAttribute('aria-valuetext'))(document.getElementById('tb-vach-mic'))"));
+  ghi(`không có lỗi trong console trang`, loiTrang.length === 0);
+  if (loiTrang.length) console.log(loiTrang.join('\n'));
+  ketQua = kiem.every(([, d]) => d) ? 0 : 1;
+  console.log(`${kiem.filter(([, d]) => d).length}/${kiem.length} đạt`);
+} catch (e) {
+  console.error(e);
+} finally {
+  await ff.dong();
+  may.kill();
+}
+process.exitCode = ketQua;

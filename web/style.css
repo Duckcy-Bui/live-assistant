@@ -5,6 +5,7 @@
   --phu: #6b6b66;
   --vien: #dddcd6;
   --nhan: #2f6f4e;
+  --do: #c0392b;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -15,6 +16,7 @@
     --phu: #a3a29b;
     --vien: #3a3a37;
     --nhan: #6fbf91;
+    --do: #e8705f;
   }
 }
 * { box-sizing: border-box; }
@@ -23,12 +25,12 @@ body {
   padding: 16px;
   background: var(--nen);
   color: var(--chu);
-  font: 15px/1.45 system-ui, sans-serif;
+  font: 16px/1.5 system-ui, sans-serif;   /* T5.31: chữ cơ bản 16px; chữ phụ không dưới 0.85rem (13.6px) */
 }
 header h1 { margin: 0 0 4px; font-size: 1.4rem; }
 header small { color: var(--phu); font-weight: normal; font-size: 0.9rem; }
 .ghi-chu { color: var(--phu); margin: 0 0 16px; }
-main { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.luoi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 .khoi { background: var(--khoi); border: 1px solid var(--vien); border-radius: 8px; padding: 16px; min-width: 0; }
 .khoi.rong { grid-column: 1 / -1; }
 .khoi h2 { margin: 0 0 12px; font-size: 1.05rem; }
@@ -55,7 +57,7 @@ figcaption { color: var(--phu); font-size: 0.85rem; margin-top: 4px; }
   margin: 0;
   max-height: 260px;
   overflow: auto;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   background: var(--nen);
   padding: 8px;
   border-radius: 4px;
@@ -76,7 +78,7 @@ label select { font: inherit; margin-left: 4px; }
 #form-chu { display: flex; gap: 8px; }
 #o-chu { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: var(--chu); }
 details > summary { cursor: pointer; font-weight: 600; }
-details main { margin-top: 12px; }
+details .luoi { margin-top: 12px; }
 .dem-nguoc { margin: 8px 0 0; padding: 6px 10px; border: 1px dashed var(--nhan); border-radius: 6px; }
 .dem-nguoc b { font-variant-numeric: tabular-nums; }
 .dem-nguoc .ghi-chu { margin: 0; }
@@ -90,14 +92,14 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 #ghi-nho fieldset { border: 1px solid var(--vien); border-radius: 6px; margin: 6px 0; display: grid; gap: 4px; }
 .gn-hang { display: flex; gap: 6px; flex-wrap: wrap; }
 .gn-hang input { flex: 1; min-width: 0; }
-#gn-dem.qua { color: #c0392b; font-weight: 600; }
+#gn-dem.qua { color: var(--do); font-weight: 600; }
 #gn-ds { list-style: none; padding: 0; margin: 0 0 8px; }
 #gn-ds li { padding: 4px 0; border-bottom: 1px solid var(--vien); overflow-wrap: anywhere; }
 #gn-ds li button { margin-left: 4px; }
 .gn-xem { background: var(--nen); border-radius: 4px; padding: 8px; margin: 8px 0; overflow-wrap: anywhere; }
 .gn-xem p { margin: 2px 0; }
-.gn-xac-nhan { border: 1px solid #c0392b; border-radius: 6px; padding: 6px 8px; }
-.nhan-phu { font-size: 0.8rem; font-weight: normal; border: 1px solid var(--vien); border-radius: 4px; padding: 1px 6px; color: var(--phu); }
+.gn-xac-nhan { border: 1px solid var(--do); border-radius: 6px; padding: 6px 8px; }
+.nhan-phu { font-size: 0.85rem; font-weight: normal; border: 1px solid var(--vien); border-radius: 4px; padding: 1px 6px; color: var(--phu); }
 .bang-cuon { overflow-x: auto; }
 #bt-bang { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 #bt-bang th, #bt-bang td { border-bottom: 1px solid var(--vien); padding: 4px 6px; text-align: left; white-space: nowrap; }
@@ -108,3 +110,7 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 .vach-mic { position: relative; height: 10px; max-width: 420px; background: var(--vien); border-radius: 5px; overflow: hidden; }
 #tb-vach { height: 100%; width: 0; background: var(--nhan); transition: width 60ms linear; }
 #tb-dinh { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--chu); }
+
+/* T5.31: khả năng truy cập */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:where(button, input, select, textarea, summary, a, [tabindex]):focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
