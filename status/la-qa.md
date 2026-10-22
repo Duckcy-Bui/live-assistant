@@ -31,3 +31,5 @@
 - 2026-10-22T20:58:35+07:00 Nhận GO GPU20:58, SERVER_REV=b514192 (baseline trước L-29). Cổng8770 trống/GPU không compute process đã kiểm; bắt đầu launcher cây chính và16lượt theo plan, maxrun2000/ngày20000.
 
 - 2026-10-22T20:59:21+07:00 T4.12 live đang chạy: serverQA pid472575, PTY75332, ready/CSPđạt, đúng1GPUprocess2180MiB. Bench16lượt đã bắt đầu; SERVER_REVb514192, HEADstartup8ac4e3e runtimeequal. Ledger trước546.60346đ (không phải327đ cũ).
+
+- 2026-10-22T21:01:39+07:00 T4.12 live baseline đang chạy 5/16; không sửa cấu hình. Checkpoint chi tăng 243.13đ; server472575/PTy75332/GPUđược cấp riêng. Chưa kết luận nghiệm thu.
