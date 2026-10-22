@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+MONO = "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf"
 SCENES, CORRECT, LIMITS = {}, [], []
 
 

@@ -61,17 +61,44 @@ không có bịa chi tiết quan trọng trong cả 20; 10/10 ca giới hạn đ
 PASS nghiệm thu chỉ vì cấu trúc bộ ảnh hợp lệ. L-21 đổi mốc độ trễ chính sang
 turn_final_ms, vẫn giữ số từ speech_end_ms để tham khảo.
 
-Hiện mới chuẩn bị nguồn/đáp án và kiểm tra render, chưa gọi model, chưa chấm độ
-đúng, chưa chạy buổi owner hay phép đo loa thật. Báo kết quả là **chưa đo**.
+Template trong bộ nguồn luôn để **chưa đo**. Kết quả model của các lần chạy thật
+nằm riêng ở `bench/results/`; việc kiểm cấu trúc hay render fixture không thay
+cho chấm câu trả lời, buổi owner hoặc phép đo loa thật.
+
+## T4.82 — sửa font ảnh mẫu ngày 23/10/2026
+
+**Các lần đo A/B/C/D đã dùng ảnh hỏng ở G01/G05 và code-*.** Font mono cũ
+DejaVu Sans Mono thiếu glyph tiếng Việt trong nội dung, làm dấu bị tách hoặc
+sai vị trí, chẳng hạn “Sổ tay”, “Số tiền mẫu”, “Dự kiến”, “đổi”. Vì vậy lỗi đọc
+những dòng này có thể đến từ ảnh nguồn; không quy toàn bộ cho model hoặc STT.
+Kết quả, trace và hash ảnh của những lần đo cũ được giữ nguyên; việc sửa nguồn
+ảnh không đổi điểm đã chấm hoặc chứng minh model đã đọc đúng ảnh mới.
+
+Đã đổi sang **Liberation Mono Regular** và sinh lại toàn bộ fixture. Các ảnh có
+nội dung tiếng Việt bị ảnh hưởng là `general-01.png`, `general-05.png`,
+`owner-table-03.png` (bảng dùng trong buổi owner), `code-01.png`, `code-04.png`,
+`code-05.png`. Cả `code-02.png` và `code-03.png` cũng được vẽ lại bằng font mono
+mới để nhất quán. `contact-sheet.png` và `SHA256SUMS` theo bộ ảnh mới; câu hỏi,
+đáp án và setup trong `cases.json` không đổi, manifest này không chứa SHA ảnh.
+Các ca giới hạn và lượt owner dùng lại những ảnh trên cũng phải dùng bộ đã sửa.
+
+Test glyph kiểm từng ký tự trong từng dòng của cả 8 ảnh mono (32 dòng), đọc
+charset của đúng file font generator sử dụng. Đối chứng với font cũ: 15/32 dòng
+trượt vì thiếu glyph; sau sửa, cả 38 test fixture đạt. QA đã mở trực tiếp cả 8
+PNG mới ở 1280×720: chữ “Sổ tay”, “Số tiền mẫu”, “Dự kiến”, “đổi” và câu
+“Không có kết quả kiểm thử trong cửa sổ này.” hiển thị đúng dấu, không bị cắt.
+Kiểm glyph không thay cho kiểm cách đặt dấu khi đổi font hoặc dựng lại về sau.
 
 ## Dựng lại / kiểm cấu trúc
 
 ```bash
 .venv/bin/python -m pip install -r tests/fixtures/g2/requirements.txt
 .venv/bin/python tests/fixtures/g2/build_fixtures.py
-.venv/bin/python -m pytest -c tests/pytest.ini
+.venv/bin/python -m pytest -c tests/pytest.ini tests/test_g2_fixtures.py -q
 ```
 
-Font DejaVu Sans/Mono đọc từ `/usr/share/fonts/truetype/dejavu/`, không cài font
-hệ thống. PNG đã commit sẵn, chỉ cần Pillow khi dựng lại; test cấu trúc không
-phụ thuộc Pillow. Không dựng lại trong khi người chấm đang sửa template.
+Font thường: `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`. Font mono:
+`/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf`. Dùng font có
+sẵn trên máy, không cài hay sửa font hệ thống. PNG đã commit sẵn; dựng lại và
+test glyph cần Pillow, test glyph còn dùng `fc-query` của Fontconfig để đọc
+charset (không gọi mạng). Không dựng lại khi người chấm đang sửa template.
