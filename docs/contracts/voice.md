@@ -1,6 +1,8 @@
 # Contract module voice (T2.1, bản nháp v1)
 
-Người viết: la-voice. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào `docs/architecture.md`**.
+Người viết: la-voice. Ngày 22/10/2026. Trạng thái: **nháp, chờ la-lead gộp vào `docs/architecture.md`. Trước khi thiết kế được duyệt, API có thể đổi.**
+
+Giao thức trên dây (frame binary, tên message JSON) theo `docs/contracts/websocket.md` của la-frontend (df90354). Nếu hai file lệch nhau thì websocket.md thắng.
 Căn cứ: số đo ở `docs/spike/voice.md` và prototype micro của la-frontend (`web/pcm-worklet.js`).
 
 ## 0. Phạm vi
@@ -28,10 +30,11 @@ trình duyệt ◀─PCM TTS── transport ◀─send_audio()── VoiceSessi
 | STT bên trong | float32, 16 kHz, một đoạn nói ≤30 s | — | Đoạn dài hơn 30 s thì cắt ép |
 | TTS, server → trình duyệt | PCM s16le, mono, **24 kHz** | khoảng 100 ms (2400 mẫu = 4800 byte) | Cả `gpt-4o-mini-tts` (`response_format=pcm`) lẫn Gemini TTS đều trả 24 kHz, nên không cần chuyển mã. Nếu engine trả tần số khác, engine phải tự đổi về 24 kHz |
 
-Đề xuất cho T2.3, khung binary của WebSocket:
-- 1 byte loại: `0x01` là mic, `0x02` là TTS.
-- Với TTS, thêm header gồm `turn_id` (u32 LE), `seq` (u16 LE), `sentence` (u16 LE), rồi đến PCM.
-- Message điều khiển gửi dạng JSON text.
+Khung binary theo websocket.md mục 3:
+- Header chung 16 byte `<BBHId`: `kind`, `ver`, `flags`, `seq`, `t_ms`.
+- Mic là `0x01` AUDIO_IN.
+- TTS là `0x81` TTS_OUT, có thêm header riêng `<IHH`: `turn`, `seg`, `rate`.
+- `0x02` là FRAME_IN (khung hình), không thuộc voice.
 
 ## 2. Hành vi đã chốt từ số đo
 | Tham số | Giá trị | Lý do |
@@ -124,7 +127,7 @@ class SpeechStream:
     turn_id: int
     def feed(self, text_delta: str) -> None        # brain đẩy chữ theo stream
     def end(self) -> None                          # brain viết xong
-    async def cancel(self, reason: str) -> None    # nói chen hoặc brain hủy: dừng ngay
+    async def cancel(self, reason: str) -> None    # 'barge_in' | 'user_stop' | 'superseded' | 'error': dừng ngay
     async def done(self) -> SpeechResult           # chờ đọc xong hoặc chờ bị hủy
 
 @dataclass
@@ -155,7 +158,7 @@ class SpeechResult:
 **Hủy (`cancel`):**
 1. Hủy các task HTTP TTS đang chạy (tiền của câu đang tổng hợp dở vẫn có thể bị tính).
 2. Bỏ các câu còn chờ.
-3. Gửi `{"type": "tts.stop", "turn_id"}` xuống trình duyệt. Trình duyệt **xả ngay** bộ đệm phát và trả ack `tts.stopped`.
+3. Gửi `{"type": "tts_stop", "turn", "reason", "t_ms"}` xuống trình duyệt. Trình duyệt **xả ngay** bộ đệm phát và trả `tts_state` với `state: "stopped"` kèm `played_ms`.
 
 ### 3.5 TTS là plug-in
 ```python
@@ -187,16 +190,18 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 | Message | Khi nào | Trường |
 |---|---|---|
 | binary `0x01` + PCM | Liên tục, mỗi 20 ms | — |
-| `tts.playing` | Bắt đầu phát gói đầu tiên của một câu | `turn_id`, `sentence`, `client_delay_ms` (từ lúc nhận gói đến lúc phát thật) |
-| `tts.played` | Phát xong một câu | `turn_id`, `sentence` |
-| `tts.stopped` | Đã xả bộ đệm sau `tts.stop` | `turn_id`, `sentence`, `played_ms` |
+| `tts_state` `start` | Mẫu đầu tiên của câu ra loa | `turn`, `seg`, `t_ms` |
+| `tts_state` `end` | Phát hết câu | `turn`, `seg`, `played_ms`, `t_ms` |
+| `tts_state` `stopped` | Đã dừng sau `tts_stop`, hoặc bị dừng giữa chừng | `turn`, `seg`, `played_ms`, `t_ms` |
+| `interrupt` | Người dùng bấm Dừng hoặc nhấn Esc | `reason` |
 
 ### 4.2 Voice → trình duyệt
 | Message | Khi nào |
 |---|---|
-| binary `0x02` + header + PCM | Audio TTS |
-| `tts.stop {turn_id}` | Hủy (nói chen) |
-| `voice.state {state}` | Đổi trạng thái (mục 5), để hiện đèn báo |
+| `tts_start` / binary `0x81` TTS_OUT / `tts_end` | Audio TTS của một câu (`seg`) |
+| `tts_stop {turn, reason, t_ms}` | Hủy. `reason`: `barge_in` \| `user_stop` \| `superseded` \| `error` |
+| `state {state, turn, t_ms}` | Đổi trạng thái (mục 5) |
+| `user_text {turn, text, final, dropped?}` | `final:false` khi có kết quả STT sớm (450 ms); `final:true` khi chốt lượt (700 ms); `dropped:true` khi kết quả bị loại |
 
 ### 4.3 Voice → orchestrator/brain (`VoiceEvent`)
 | `type` | Trường | Ý nghĩa với brain |
@@ -212,14 +217,15 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 ## 5. Trạng thái và nói chen
 | Trạng thái | Vào khi | Ra khi |
 |---|---|---|
-| `idle` | Chưa có ai nói | `speech_start` → `listening` |
-| `listening` | Người dùng đang nói | `speech_end` + kết quả hợp lệ → `thinking`; kết quả bị loại → `idle` |
+| `idle` | Chưa có ai nói | `speech_start` → `user_speaking` |
+| `user_speaking` | Người dùng đang nói | `speech_end` + kết quả hợp lệ → `thinking`; kết quả bị loại → `idle` |
 | `thinking` | Chờ brain trả chữ | Câu đầu bắt đầu phát → `speaking` |
 | `speaking` | Đang phát | Đọc xong → `idle` |
-| `paused` | `set_listening(False)` | `set_listening(True)` → `idle` |
+
+Tạm dừng nghe không phải một `state` riêng. Nó là `controls.listen = paused` (websocket.md mục 4.3). Khi đó voice gọi `set_listening(False)`, đặt lại VAD và bỏ câu đang nói dở.
 
 **Nói chen:**
-- Đang ở `thinking` hoặc `speaking` mà có `speech_start` thì gọi `cancel('barge_in')` cho lượt đang nói, rồi chuyển sang `listening`.
+- Đang ở `thinking` hoặc `speaking` mà có `speech_start` thì gọi `cancel('barge_in')` cho lượt đang nói, rồi chuyển sang `user_speaking`.
 - Mục tiêu GĐ3 là ≤0,5 s, tính từ lúc người dùng bắt đầu nói đến lúc loa tắt. Ước tính: VAD ~0,2 s + đường WS trên localhost + xả bộ đệm của trình duyệt (<50 ms) ≈ 0,25–0,3 s.
 - **Rủi ro tiếng vọng:** nếu loa lọt vào micro thì trợ lý tự ngắt lời chính mình. Có ba lớp xử lý:
   1. Khử vọng của Firefox.
@@ -228,8 +234,9 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 
 ## 6. Đo độ trễ
 - Mỗi lượt có một `trace_id`.
-- Mọi mốc thời gian lấy từ `time.monotonic_ns()` phía server. Trình duyệt chỉ báo các khoảng thời gian tương đối (`client_delay_ms`), nên không cần đồng bộ đồng hồ.
-- Đi qua localhost nên coi trễ một chiều ≈ 0.
+- Theo websocket.md, các mốc đi qua giao thức tính bằng `t_ms` theo giờ Unix. Trang và máy chủ chạy chung một máy nên dùng chung đồng hồ.
+- Bên trong voice vẫn đo khoảng thời gian bằng `time.monotonic_ns()`, rồi đổi sang `t_ms` khi gửi đi.
+- Vị trí trong luồng mic được quy về `t_ms` của gói AUDIO_IN chứa mẫu đó.
 
 | Mốc | Ai ghi |
 |---|---|
@@ -242,8 +249,8 @@ def make_engine(cfg: TtsConfig) -> TtsEngine        # chọn engine theo cfg.eng
 | `first_sentence_ready` | voice (splitter) |
 | `tts_request`, `tts_first_byte` | voice |
 | `audio_first_sent` | voice |
-| `play_start` = `audio_first_sent` + `client_delay_ms` | voice (từ ack) |
-| `bargein_cancel`, `client_stopped` | voice |
+| `play_start` = `t_ms` của `tts_state start` seg 0 | trang |
+| `bargein_cancel` (voice), `client_stopped` = `t_ms` của `tts_state stopped` (trang) |
 
 | Chỉ số | Công thức | Mục tiêu |
 |---|---|---|
@@ -306,7 +313,7 @@ Test (pytest, không gọi API thật):
 - **Engine thật:** chạy tay `pytest -m live_api`, mỗi engine đúng 1 câu ngắn (~5–20đ).
 
 ## 9. Điểm cần la-lead / module khác chốt
-1. **T2.3 (la-frontend):** khung binary `0x01`/`0x02` và các ack `tts.playing` / `tts.played` / `tts.stopped`. Trình duyệt cần một AudioWorklet phát PCM 24 kHz có hàm xả bộ đệm tức thì.
+1. **T2.3 (la-frontend):** đã đối chiếu với websocket.md và theo bản đó. Còn một điểm cần chốt: `assistant_done.timing.speech_end_ms` phải là lúc người dùng **thật sự** nói xong (`vad_end − end_silence_ms`), không phải lúc VAD báo. Nếu lấy lúc VAD báo thì độ trễ đo được thấp hơn thật khoảng 0,7 s.
 2. **T2.2 (la-brain):**
    - Brain nhận `user.utterance`, đẩy chữ vào `SpeechStream.feed()`.
    - Khi có `user.speech_start` lúc đang chạy thì hủy request LLM.
