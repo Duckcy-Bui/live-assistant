@@ -61,6 +61,10 @@ class TtsConfig:
     max_inflight: int = 2
     first_clause_min_chars: int = 25
     prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
+    # L-29: hedge so le giữa các tầng của chuỗi (giây, tính từ lúc bắt đầu câu hoặc lúc promote).
+    hedge_first_s: tuple[float, ...] = (1.8, 3.0)   # câu đầu: tầng 2 lúc 1,8 s, tầng 3 lúc 3,0 s
+    hedge_rest_s: tuple[float, ...] = (3.0, 5.0)    # các câu sau
+    first_segment_max_chars: int = 60               # L-29 (b): câu đầu ngắn để shop tổng hợp nhanh
     fallback: TtsConfig | None = None
 
     @classmethod

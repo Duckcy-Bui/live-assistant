@@ -327,6 +327,9 @@ timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
 prefetch_segments = 1
+hedge_first_s = [1.8, 3.0]    # L-29
+hedge_rest_s = [3.0, 5.0]     # L-29
+first_segment_max_chars = 60  # L-29
 fallback = { engine = "openai", model = "tts-1", voice = "alloy" }
 ```
 `initial_prompt` cho STT **không** nằm ở đây. Danh sách từ đó nằm trong hồ sơ việc (`profiles/*.md`, của la-po), và orchestrator truyền vào bằng `set_stt_prompt()`.
@@ -383,3 +386,19 @@ Test (pytest, không gọi API thật):
 **Message WS mới cần la-frontend thêm vào websocket.md:**
 - Trang → máy chủ: `turn_commit {by: "key"}`.
 - Máy chủ → trang: `turn_pending {turn, remaining_ms, deadline_ms}`. Khi `remaining_ms` là null thì ẩn đếm ngược.
+
+## 11. Hedge so le giữa các tầng TTS (L-29)
+- Mỗi câu chạy đua giữa các tầng của chuỗi L-12 (`gpt-4o-mini-tts` → Gemini → Piper). Mỗi tầng là **một request riêng**, có `tts_request_id` riêng.
+- Tầng sau bắt đầu ở các mốc sau, nếu tới lúc đó chưa có byte đầu:
+  - câu 0: 1,8 s và 3,0 s (`hedge_first_s`);
+  - câu ≥1: 3,0 s và 5,0 s (`hedge_rest_s`).
+- Mốc tính từ lúc bắt đầu câu. Với stream soạn sẵn thì **chưa hedge cho tới khi promote**; mốc tính lại từ lúc promote.
+- Nếu mọi request đang chạy đều đã lỗi (lỗi HTTP, mạng, hết `timeout_s`) thì sang tầng sau **ngay**, không chờ mốc.
+- Lỗi không thử lại được (401/403), hoặc hết tiền ngày: dừng cả chuỗi.
+- Request ra byte đầu trước **thắng**. Các request còn lại bị huỷ ngay:
+  - nếu đã gửi: `mark_unknown` và `voice.cost {cost_status: "unknown"}`;
+  - nếu chưa kịp gửi: `settle(0, "final")`.
+- Lỗi sau khi đã có byte đầu thì không chuyển tầng (không ghép được hai giọng trong một câu).
+- `voice.notice {code: "provider_fallback", seg, engine}`: **một lần mỗi câu**, chỉ khi tầng thắng không phải tầng đầu.
+- Log: `tts hedge`, `tts huỷ bản thua` (INFO); `tts lỗi`, `tts chuyển dự phòng` (WARNING). Không có chữ, không có key.
+- Câu đầu tối đa `first_segment_max_chars` = 60 ký tự. Cắt ở dấu phẩy cuối cùng trong giới hạn nếu phần trước ≥15 ký tự, nếu không thì ở ranh giới từ. Không mất chữ.
