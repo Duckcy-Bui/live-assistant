@@ -23,7 +23,7 @@ from .usage_estimation import jpeg_dimensions, reserve_request
 class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
-              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes'}
+              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level'}
     def __init__(self, path, *, group, pricing_version):
         self.path, self.group, self.version = Path(path), group, pricing_version
         self.path.parent.mkdir(parents=True, exist_ok=True)

@@ -113,8 +113,11 @@ def parse_config(data, path):
     except TypeError:
         raise ConfigError('brain.policy không hợp lệ') from None
     for name in ('light_hedge_after_s', 'heavy_hedge_after_s', 'attempt_first_text_timeout_s',
-                 'total_turn_timeout_s', 'close_timeout_s', 'max_output_tokens'):
+                 'total_turn_timeout_s', 'close_timeout_s', 'header_timeout_s', 'stream_idle_timeout_s',
+                 'drain_timeout_s', 'max_output_tokens'):
         positive(getattr(policy, name), 'brain.policy.' + name)
+    if type(policy.max_draining) is not int or not 1 <= policy.max_draining <= 4:
+        raise ConfigError('max_draining cần số nguyên 1..4 (L-36)')
     if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:
         raise ConfigError('Deadline vượt L-11')
     if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool or type(session.voice_commands) is not bool or type(session.observe) is not bool:

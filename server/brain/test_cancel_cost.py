@@ -1,4 +1,4 @@
-"""T4.25: SSE HTTP giả + engine/ledger thật; không đọc key hoặc gọi mạng."""
+"""L-36: HTTP SSE giả nhưng engine/ledger thật; không key thật hay mạng."""
 import asyncio
 from dataclasses import replace
 import json
@@ -15,21 +15,23 @@ from server.brain.providers import ProviderError
 from server.brain.test_runtime import MODEL, RATES
 
 
-class PausedSSE(httpx.AsyncByteStream):
-    def __init__(self, events):
-        self.events=events
-        self.waiting=asyncio.Event()
-        self.closed=False
-    async def __aiter__(self):
-        for event in self.events:
-            yield ('data: '+json.dumps(event,ensure_ascii=False)+'\n\n').encode()
-        self.waiting.set()
-        await asyncio.Future()
-    async def aclose(self): self.closed=True
-
-
 def start(**usage): return {'type':'message_start','message':{'usage':usage}}
 def text(value): return {'type':'content_block_delta','delta':{'type':'text_delta','text':value}}
+def wire(event): return ('data: '+json.dumps(event,ensure_ascii=False)+'\n\n').encode()
+
+
+class ControlledSSE(httpx.AsyncByteStream):
+    def __init__(self, initial=(), tail=()):
+        self.initial, self.tail = initial, tail
+        self.waiting, self.release = asyncio.Event(), asyncio.Event()
+        self.closed = False
+    async def __aiter__(self):
+        for event in self.initial: yield wire(event)
+        self.waiting.set()
+        await self.release.wait()
+        for event in self.tail: yield wire(event)
+        yield wire({'type':'message_stop'})
+    async def aclose(self): self.closed = True
 
 
 class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
@@ -37,95 +39,163 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         self.tmp=tempfile.TemporaryDirectory(dir=Path(__file__).parent)
         self.addCleanup(self.tmp.cleanup)
         self.ledger=BudgetLedger(Path(self.tmp.name)/'ledger.sqlite3')
-        self.trace=[]
+        self.trace=[]; self.output=[]; self.bodies=[]; self.engines=[]; self.clients=[]
         self.policy=Policy(hedge_enabled=False,total_turn_timeout_s=2)
+    async def asyncTearDown(self):
+        for body in self.bodies: body.release.set()
+        for engine in self.engines:
+            await asyncio.wait_for(engine.wait_drained(),2)
+            await engine.aclose()
+        for client in self.clients: await client.aclose()
+    def engine(self, bodies, *, policy=None, handler=None):
+        self.bodies.extend(bodies)
+        queue=iter(bodies)
+        async def response(request):
+            return httpx.Response(200,headers={'content-type':'text/event-stream'},stream=next(queue))
+        client=httpx.AsyncClient(transport=httpx.MockTransport(handler or response))
+        self.clients.append(client)
+        engine=BrainEngine(AsyncProvider(client=client,key_reader=lambda:'fixture'),self.ledger,RATES,
+                           policy or self.policy,trace=self.trace.append)
+        self.engines.append(engine)
+        return engine
+    async def output_text(self, delta): self.output.append(delta)
+    async def begin(self, engine, body):
+        task=asyncio.create_task(engine.generate('fixture',on_text=self.output_text))
+        await asyncio.wait_for(body.waiting.wait(),1)
+        return task
+    async def cancel(self, task):
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError): await task
+    def ends(self): return [e for e in self.trace if e['type']=='attempt_end']
 
-    async def run_cancel(self,events,*,policy=None,timeout=False):
-        body=PausedSSE(events)
-        async def handler(request):
-            return httpx.Response(200,headers={'content-type':'text/event-stream'},stream=body)
-        async def output(delta): pass
-        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            provider=AsyncProvider(client=client,key_reader=lambda:'fixture-not-a-key')
-            engine=BrainEngine(provider,self.ledger,RATES,policy or self.policy,trace=self.trace.append)
-            task=asyncio.create_task(engine.generate('fixture',on_text=output))
-            await asyncio.wait_for(body.waiting.wait(),1)
-            if timeout:
-                with self.assertRaisesRegex(ProviderError,'total_turn_timeout|first_text_timeout'): await task
-            else:
-                task.cancel()
-                with self.assertRaises(asyncio.CancelledError): await task
-            self.assertFalse(engine.busy)
-        self.assertTrue(body.closed)
-        snapshot=self.ledger.snapshot()
-        self.assertEqual(snapshot['unknown_vnd'],0)
-        self.assertTrue(all(r['status']=='estimated' for r in snapshot['requests'].values()))
-        return [e for e in self.trace if e['type']=='attempt_end'][-1]
+    async def test_cancel_drops_output_drains_final_usage_without_closing(self):
+        body=ControlledSSE([start(input_tokens=100,output_tokens=0)],
+            [text('secret late output'),{'type':'message_delta','usage':{'output_tokens':20}}])
+        engine=self.engine([body]); task=await self.begin(engine,body)
+        await self.cancel(task)
+        self.assertFalse(body.closed); self.assertFalse(engine.busy)
+        self.assertEqual(len(engine.draining),1)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],20)
+        body.release.set(); await engine.wait_drained()
+        self.assertFalse(self.output); self.assertTrue(body.closed)
+        self.assertEqual(self.ends()[0]['usage']['output_tokens'],20)
+        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.65)
+        self.assertNotIn('secret late',json.dumps(self.trace))
 
-    async def test_input_without_output_at_message_start_is_available_before_cancel(self):
-        end=await self.run_cancel([start(input_tokens=1000)])
-        self.assertEqual(end['usage']['input_tokens'],1000)
-        self.assertEqual(end['usage']['output_tokens'],0)
-        self.assertEqual(end['usage_basis']['input_source'],'usage')
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],3.25)
+    async def test_hedge_loser_drains_and_new_turn_can_start(self):
+        loser=ControlledSSE([start(input_tokens=300)], [{'type':'message_delta','usage':{'output_tokens':20}}])
+        winner=ControlledSSE([start(input_tokens=200),text('win'),{'type':'message_delta','usage':{'output_tokens':2}}])
+        winner.release.set()
+        next_turn=ControlledSSE([start(input_tokens=10),text('next'),{'type':'message_delta','usage':{'output_tokens':1}}])
+        next_turn.release.set()
+        engine=self.engine([loser,winner,next_turn],policy=replace(self.policy,hedge_enabled=True,light_hedge_after_s=.02))
+        result=await engine.generate('fixture',on_text=self.output_text)
+        self.assertTrue(result.hedged); self.assertFalse(loser.closed)
+        self.assertEqual(self.output,['win'])
+        await engine.generate('next',on_text=self.output_text)
+        self.assertEqual(self.output,['win','next'])
+        loser.release.set(); await engine.wait_drained()
+        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],2.03125)
+        self.assertEqual(next(e for e in self.ends() if e.get('discard_reason')=='hedge_lost')['usage']['output_tokens'],20)
 
-    async def test_cancel_after_text_estimates_unicode_bytes_without_recording_content(self):
-        # 12 UTF-8 bytes -> 4 estimated tokens, independent of chunk boundaries.
-        end=await self.run_cancel([start(input_tokens=100,output_tokens=1),text('áá'),text('áááá')])
-        self.assertEqual(end['output_bytes'],12)
-        self.assertEqual(end['usage']['output_tokens'],4)
-        self.assertEqual(end['usage_basis']['output_source'],'stream_utf8_div3')
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.39)
-        self.assertNotIn('áá',json.dumps(self.trace,ensure_ascii=False))
+    async def test_zero_input_fallback_but_real_cache_usage_preserved(self):
+        for usage, expected in [({'input_tokens':0},263),({'input_tokens':0,'cache_read_input_tokens':100},0)]:
+            body=ControlledSSE([start(**usage)],[{'type':'message_delta','usage':{'output_tokens':3}}])
+            engine=self.engine([body]); task=await self.begin(engine,body)
+            await self.cancel(task); body.release.set(); await engine.wait_drained()
+            end=self.ends()[-1]
+            self.assertEqual(end['usage']['input_tokens'],expected)
+            if expected:self.assertEqual(end['usage_basis']['input_source'],'request_bound_zero_usage')
+            else:self.assertEqual(end['usage']['cache_read_tokens'],100)
+            self.assertGreater(float(end['cost']['vnd']),0)
 
-    async def test_last_cumulative_usage_wins_without_message_stop_and_cache_not_doubled(self):
-        end=await self.run_cancel([start(input_tokens=100,output_tokens=1,
-            cache_read_input_tokens=20,cache_creation_input_tokens=30),text('Một câu dài bất kỳ.'),
-            {'type':'message_delta','usage':{'output_tokens':7}}])
-        self.assertEqual(end['usage'],dict(input_tokens=100,output_tokens=7,cache_read_tokens=20,cache_write_tokens=30))
-        self.assertEqual(end['usage_basis']['output_source'],'usage')
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.567125)
+    async def test_first_text_and_total_deadline_only_detach(self):
+        for policy, error in [(replace(self.policy,attempt_first_text_timeout_s=.02),'first_text_timeout'),
+                              (replace(self.policy,total_turn_timeout_s=.02),'total_turn_timeout')]:
+            body=ControlledSSE([start(input_tokens=100)],[{'type':'message_delta','usage':{'output_tokens':2}}])
+            engine=self.engine([body],policy=policy); task=await self.begin(engine,body)
+            with self.assertRaisesRegex(ProviderError,error): await task
+            self.assertFalse(body.closed)
+            body.release.set(); await engine.wait_drained()
+            self.assertEqual(self.ends()[-1]['usage']['output_tokens'],2)
 
-    async def test_before_usage_uses_request_input_only_not_max_output_reservation(self):
-        end=await self.run_cancel([{'type':'ping'}])
-        self.assertEqual(end['usage'],dict(input_tokens=263,output_tokens=0,cache_read_tokens=0,cache_write_tokens=0))
-        self.assertEqual(end['usage_basis']['input_source'],'request_bound')
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.85475)
+    async def test_no_headers_timeout_keeps_full_unknown(self):
+        async def handler(request): await asyncio.Future()
+        engine=self.engine([],policy=replace(self.policy,header_timeout_s=.02),handler=handler)
+        with self.assertRaisesRegex(ProviderError,'header_timeout'):
+            await engine.generate('fixture',on_text=self.output_text)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],20)
+        self.assertIsNone(self.ends()[0]['cost'])
 
-    async def test_total_deadline_settles_text_received(self):
-        end=await self.run_cancel([start(input_tokens=100),text('abc')],
-            policy=replace(self.policy,total_turn_timeout_s=.1),timeout=True)
-        self.assertEqual(end['usage']['output_tokens'],1)
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.34125)
+    async def test_idle_and_drain_deadline_keep_unknown_and_warning(self):
+        for policy, code in [(replace(self.policy,stream_idle_timeout_s=.02),'stream_idle_timeout'),
+                             (replace(self.policy,drain_timeout_s=.02),'drain_timeout')]:
+            body=ControlledSSE([start(input_tokens=100)])
+            engine=self.engine([body],policy=policy); task=await self.begin(engine,body)
+            await self.cancel(task); await asyncio.wait_for(engine.wait_drained(),1)
+            self.assertTrue(body.closed)
+            self.assertEqual(self.ends()[-1]['outcome'],code)
+            warning=next(e for e in reversed(self.trace) if e['type']=='drain_warning')
+            self.assertEqual(warning['level'],'WARNING')
+            self.assertEqual(warning['outcome'],code)
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],40)
 
-    async def test_first_text_timeout_settles_reported_input(self):
-        end=await self.run_cancel([start(input_tokens=100)],
-            policy=replace(self.policy,attempt_first_text_timeout_s=.1),timeout=True)
-        self.assertEqual(end['outcome'],'first_text_timeout')
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],.325)
+    async def test_capacity_evicts_oldest_not_new_foreground(self):
+        bodies=[ControlledSSE([start(input_tokens=100)]) for _ in range(5)]
+        engine=self.engine(bodies)
+        for body in bodies:
+            await self.cancel(await self.begin(engine,body))
+        self.assertEqual(len(engine.draining),4)
+        for _ in range(100):
+            if bodies[0].closed: break
+            await asyncio.sleep(.001)
+        self.assertTrue(bodies[0].closed)
+        self.assertTrue(all(not b.closed for b in bodies[1:]))
+        self.assertEqual(next(e for e in self.trace if e['type']=='drain_warning')['outcome'],'drain_capacity')
 
-    async def test_hedge_loser_uses_own_usage(self):
-        first=PausedSSE([start(input_tokens=300)])
-        calls=0
-        async def handler(request):
-            nonlocal calls
-            calls+=1
-            if calls==1:
-                return httpx.Response(200,headers={'content-type':'text/event-stream'},stream=first)
-            payload=[start(input_tokens=200,output_tokens=1),text('win'),
-                {'type':'message_delta','usage':{'output_tokens':2}},{'type':'message_stop'}]
-            return httpx.Response(200,headers={'content-type':'text/event-stream'},
-                content=''.join('data: '+json.dumps(e)+'\n\n' for e in payload))
-        chunks=[]
-        async def output(delta): chunks.append(delta)
-        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-            engine=BrainEngine(AsyncProvider(client=client,key_reader=lambda:'fixture'),self.ledger,RATES,
-                replace(self.policy,hedge_enabled=True,light_hedge_after_s=.03),trace=self.trace.append)
-            result=await engine.generate('fixture',on_text=output)
-        self.assertTrue(result.hedged)
-        self.assertEqual(chunks,['win'])
-        self.assertTrue(first.closed)
-        self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'],1.6575)
+    async def test_close_session_defers_provider_close_until_drain(self):
+        body=ControlledSSE([start(input_tokens=100)],[{'type':'message_delta','usage':{'output_tokens':2}}])
+        engine=self.engine([body]); closed=asyncio.Event()
+        async def close(): closed.set()
+        engine.provider.aclose=close
+        task=await self.begin(engine,body); await self.cancel(task)
+        await engine.aclose()
+        self.assertFalse(closed.is_set()); self.assertFalse(body.closed)
+        body.release.set(); await asyncio.wait_for(closed.wait(),1)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
-        loser=next(e for e in self.trace if e.get('outcome')=='cancelled')
-        self.assertEqual(loser['usage']['input_tokens'],300)
+
+
+    async def test_four_drains_allow_two_more_foreground_http(self):
+        bodies=[ControlledSSE([start(input_tokens=100)],[{'type':'message_delta','usage':{'output_tokens':1}}]) for _ in range(6)]
+        engine=self.engine(bodies)
+        for body in bodies[:4]: await self.cancel(await self.begin(engine,body))
+        engine.policy=replace(engine.policy,hedge_enabled=True,light_hedge_after_s=.02)
+        task=await self.begin(engine,bodies[4])
+        await asyncio.wait_for(bodies[5].waiting.wait(),1)
+        self.assertEqual(len(engine.draining),4)
+        self.assertEqual(len(engine.pending),6)
+        self.assertTrue(all(not body.closed for body in bodies))
+        await self.cancel(task)
+        self.assertLessEqual(len(engine.draining),4)
+        self.assertTrue(bodies[0].closed and bodies[1].closed)
+
+    async def test_idle_deadline_refreshes_on_bytes_without_sse_line(self):
+        class Heartbeat(httpx.AsyncByteStream):
+            closed=False
+            async def __aiter__(self):
+                # Mỗi chunk là byte, không có newline tới cuối; tổng thời gian > idle.
+                for chunk in [b':',b'p',b'i',b'n',b'g',b'\n\n']:
+                    yield chunk
+                    await asyncio.sleep(.01)
+                yield wire(start(input_tokens=10))
+                yield wire(text('ok'))
+                yield wire({'type':'message_delta','usage':{'output_tokens':1}})
+                yield wire({'type':'message_stop'})
+            async def aclose(self): self.closed=True
+        body=Heartbeat()
+        async def handler(request): return httpx.Response(200,headers={'content-type':'text/event-stream'},stream=body)
+        engine=self.engine([],policy=replace(self.policy,stream_idle_timeout_s=.04),handler=handler)
+        result=await engine.generate('fixture',on_text=self.output_text)
+        self.assertEqual(result.text,'ok')
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assertTrue(body.closed)

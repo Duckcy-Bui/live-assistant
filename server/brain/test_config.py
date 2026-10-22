@@ -96,3 +96,16 @@ class ConfigTests(unittest.TestCase):
                         ('stable_ms = 2000','stable_ms = true'),('max_views = 12','max_views = 0'),
                         ('tile_change_bp = 2500','tile_change_bp = 10001'),('hour_vnd = 7000','hour_vnd = nan')]:
             with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
+
+
+class DrainConfigTests(unittest.TestCase):
+    setUp=ConfigTests.setUp
+    altered=ConfigTests.altered
+    def test_l36_policy_defaults_and_rejected_thresholds(self):
+        policy=load_config(self.config).policy
+        self.assertEqual(policy.heavy_model,policy.light_model)
+        self.assertEqual((policy.header_timeout_s,policy.stream_idle_timeout_s,policy.drain_timeout_s,policy.max_draining),(8,30,90,4))
+        for old,new in [('max_draining = 4','max_draining = 5'),('max_draining = 4','max_draining = true'),
+                        ('max_draining = 4','max_draining = 0'),('drain_timeout_s = 90','drain_timeout_s = inf'),
+                        ('stream_idle_timeout_s = 30','stream_idle_timeout_s = 0')]:
+            with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
