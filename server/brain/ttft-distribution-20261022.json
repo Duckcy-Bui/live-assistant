@@ -1,0 +1,679 @@
+{
+  "started_at": "2026-10-22T19:12:10+07:00",
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+  "pricing_source": "https://api.shopaikey.com/pricing",
+  "config_sha256": "41b3ebde90ff899cc3dbcea38ef7c543cba7059d995f6c0145570854b695064f",
+  "fixture_sha256": "01c8f000bffc9edc86ef0a30a3abb250f4485877bd1bf09d9067ab4a3ddc5d31",
+  "max_tokens": 80,
+  "budget_vnd": 300,
+  "planned_reserve_vnd": "264.88800000000000624000",
+  "usage_reconciled": false,
+  "results": [
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 1,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:12:10+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại"
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 1,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:13:03+07:00",
+      "first_text_s": 3.3569953229998646,
+      "total_s": 3.8189396839998153,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 35,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000849",
+        "vnd": "2.759250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 1,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:13:07+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.05487545899996
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 2,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:13:37+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.05313620700008
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 2,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:14:07+07:00",
+      "first_text_s": 2.794152366999697,
+      "total_s": 3.183573607999733,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 37,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000859",
+        "vnd": "2.791750",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 2,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:14:10+07:00",
+      "first_text_s": 2.2175668730001235,
+      "total_s": 2.2191455530000894,
+      "usage": {
+        "input_tokens": 1113,
+        "output_tokens": 21,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.0007434000000000001218",
+        "vnd": "2.4160500000000003958500",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 3,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:14:12+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.056378180000138
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 3,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:14:42+07:00",
+      "first_text_s": 2.6049018720000277,
+      "total_s": 2.832789149999826,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 27,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000809",
+        "vnd": "2.629250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 3,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:14:45+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.05789695800013
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 4,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:15:15+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.04834183999992
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 4,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:15:45+07:00",
+      "first_text_s": 2.9591044979997605,
+      "total_s": 4.146940664999875,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 42,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000884",
+        "vnd": "2.873000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 4,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:15:50+07:00",
+      "first_text_s": 9.363295496999854,
+      "total_s": 9.372285388999899,
+      "usage": {
+        "input_tokens": 1113,
+        "output_tokens": 28,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.0007686000000000001253",
+        "vnd": "2.4979500000000004072250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 5,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:15:59+07:00",
+      "first_text_s": 5.155364667000413,
+      "total_s": 6.014115195000159,
+      "usage": {
+        "input_tokens": 684,
+        "output_tokens": 42,
+        "cache_read_tokens": 38,
+        "cache_write_tokens": 224
+      },
+      "cost": {
+        "credit_usd": "0.0023556",
+        "vnd": "7.6557000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 5,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:05+07:00",
+      "first_text_s": 2.4648069780000696,
+      "total_s": 2.777735949000089,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 32,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000834",
+        "vnd": "2.710500",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 5,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:08+07:00",
+      "first_text_s": 1.7622160659998372,
+      "total_s": 1.8305323919998955,
+      "usage": {
+        "input_tokens": 1113,
+        "output_tokens": 19,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.0007362000000000001208",
+        "vnd": "2.3926500000000003926000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 6,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:10+07:00",
+      "first_text_s": 5.499138795999897,
+      "total_s": 6.619115693999902,
+      "usage": {
+        "input_tokens": 684,
+        "output_tokens": 53,
+        "cache_read_tokens": 38,
+        "cache_write_tokens": 224
+      },
+      "cost": {
+        "credit_usd": "0.0024656",
+        "vnd": "8.0132000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 6,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:16+07:00",
+      "first_text_s": 3.1159292120000828,
+      "total_s": 3.437375926000186,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 41,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000879",
+        "vnd": "2.856750",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 6,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:20+07:00",
+      "first_text_s": 3.35870865600009,
+      "total_s": 3.4264355269997395,
+      "usage": {
+        "input_tokens": 1113,
+        "output_tokens": 22,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.0007470000000000001223",
+        "vnd": "2.4277500000000003974750",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 7,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:23+07:00",
+      "first_text_s": 7.102530674999798,
+      "total_s": 7.633027858999867,
+      "usage": {
+        "input_tokens": 684,
+        "output_tokens": 36,
+        "cache_read_tokens": 38,
+        "cache_write_tokens": 224
+      },
+      "cost": {
+        "credit_usd": "0.0022956",
+        "vnd": "7.4607000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 7,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:16:31+07:00",
+      "first_text_s": 2.816220221000094,
+      "total_s": 3.030311351000364,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 27,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000809",
+        "vnd": "2.629250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 7,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:16:34+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.05412327499971
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 8,
+      "rate": {
+        "input": 2,
+        "completion": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:17:04+07:00",
+      "first_text_s": 8.409969895999893,
+      "total_s": 9.065964841000095,
+      "usage": {
+        "input_tokens": 684,
+        "output_tokens": 36,
+        "cache_read_tokens": 38,
+        "cache_write_tokens": 224
+      },
+      "cost": {
+        "credit_usd": "0.0022956",
+        "vnd": "7.4607000",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "protocol": "anthropic",
+      "group": "claude_code",
+      "adjustment": 1,
+      "sample": 8,
+      "rate": {
+        "input": 1,
+        "completion": 5,
+        "cacheRead": 0.1,
+        "cacheWrite": 1.25,
+        "quotaType": 0
+      },
+      "state": "complete",
+      "started_at": "2026-10-22T19:17:13+07:00",
+      "first_text_s": 2.7846148939997875,
+      "total_s": 3.0681970609998643,
+      "usage": {
+        "input_tokens": 674,
+        "output_tokens": 27,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "cost": {
+        "credit_usd": "0.000809",
+        "vnd": "2.629250",
+        "status": "estimated"
+      }
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "protocol": "openai",
+      "group": "gemini",
+      "adjustment": 1,
+      "sample": 8,
+      "rate": {
+        "input": 0.6000000000000001,
+        "completion": 3.6000000000000005,
+        "cacheRead": 0.06000000000000001,
+        "cacheWrite": null,
+        "quotaType": 0
+      },
+      "state": "error",
+      "started_at": "2026-10-22T19:17:16+07:00",
+      "first_text_s": null,
+      "total_s": null,
+      "usage": null,
+      "cost": null,
+      "error": "Kết nối stream thất bại",
+      "error_elapsed_s": 30.056690957999763
+    }
+  ],
+  "summary": {
+    "claude-sonnet-5-5": {
+      "n": 4,
+      "p50_s": 6.300834735499848,
+      "p90_s": 8.409969895999893,
+      "max_s": 8.409969895999893,
+      "attempts": 8,
+      "errors": 4
+    },
+    "claude-haiku-4-5-20251001": {
+      "n": 8,
+      "p50_s": 2.8051862939998955,
+      "p90_s": 3.3569953229998646,
+      "max_s": 3.3569953229998646,
+      "attempts": 8,
+      "errors": 0
+    },
+    "gemini-3.1-flash-lite": {
+      "n": 4,
+      "p50_s": 2.7881377645001066,
+      "p90_s": 9.363295496999854,
+      "max_s": 9.363295496999854,
+      "attempts": 8,
+      "errors": 4
+    }
+  },
+  "estimated_or_reserved_vnd": "156.9477000000000047131500"
+}
