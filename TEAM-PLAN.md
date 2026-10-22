@@ -47,7 +47,7 @@ Chốt ngày 22/10/2026 theo lời chủ dự án: "chốt team agent này… l�
 - **Bị chặn:** agent ghi vào `status/` và nhắn la-lead. Chỉ la-lead hỏi chủ dự án, và gom nhiều câu vào một lần.
 - **Tiền API khi dev:** trần **20.000đ/ngày** cho cả team, theo trang usage của shop. Đến 80% thì la-lead báo chủ dự án. Đến 100% thì dừng mọi gọi API thật, chỉ chạy test với dữ liệu giả.
 - **An toàn:**
-  - Key chỉ đọc từ `~/.config/shopaikey/key`, không in, không ghi log, không commit.
+  - Key chỉ đọc từ `~/.config/shopaikey/live-assistant.key` (L-42/L-43; key cũ `~/.config/shopaikey/key` dùng chung với AB Slides nên không dùng), không in, không ghi log, không commit.
   - Server chỉ nghe trên `127.0.0.1`.
   - Dữ liệu test lấy từ `tests/fixtures/`, không dùng ảnh màn hình cá nhân.
   - Không `rm` file của người khác.

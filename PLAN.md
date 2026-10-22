@@ -28,7 +28,7 @@ Máy chủ Python chạy trong máy (FastAPI + WebSocket)
   ├─ Đồng hồ chi phí: tính từ `usage` ra credit rồi ra VND, có giới hạn mỗi ngày
   └─ Ghi chép: log phiên, tóm tắt, ghi chú → thư mục `data/` để Claude Code đọc lại
 ```
-- Cấu hình (`config.toml`): base URL, tên model, hồ sơ việc, giới hạn chi phí. Key đọc từ `~/.config/shopaikey/key` (quyền 600) và không bao giờ ghi vào log.
+- Cấu hình (`config.toml`): base URL, tên model, hồ sơ việc, giới hạn chi phí. Key đọc từ `~/.config/shopaikey/live-assistant.key` (quyền 600; key riêng từ L-43) và không bao giờ ghi vào log.
 - Riêng tư: có nút và câu lệnh "tạm dừng nhìn" / "tạm dừng nghe", đèn báo trạng thái. Mặc định **không lưu khung hình** xuống ổ đĩa.
 
 ## 3. Các giai đoạn

@@ -23,10 +23,10 @@ Bạn là một agent trong team `la-*` đang xây **Live Assistant**: trợ lý
 - Đang làm thay cho agent khác (vì nó hết quota) thì ghi trong mỗi commit: `làm thay cho la-xxx`.
 
 ## An toàn
-- Key API chỉ đọc từ `~/.config/shopaikey/key`. **Không in ra, không ghi log, không commit, không chép sang file khác.**
+- Key API chỉ đọc từ `~/.config/shopaikey/live-assistant.key` (key riêng của Live Assistant, L-42/L-43). Không dùng key cũ `~/.config/shopaikey/key`, vì key đó dùng chung với dự án AB Slides. **Không in ra, không ghi log, không commit, không chép sang file khác.**
 - Máy chủ chỉ lắng nghe ở `127.0.0.1`.
 - Không dùng ảnh màn hình cá nhân làm dữ liệu test. Chỉ dùng `tests/fixtures/`.
-- Tiền API khi dev có trần 20.000đ/ngày cho cả team. Gọi API thật ít thôi, ưu tiên test với dữ liệu giả.
+- Tiền API khi dev có trần 20.000đ/ngày cho cả team. Gọi API thật ít thôi, ưu tiên test với dữ liệu giả. Mỗi lần chạy trả tiền phải có GO của la-lead và trần `--max-run-vnd`; mỗi lúc chỉ một lần chạy (L-43).
 - Không `rm` file của người khác. Không đụng workspace w2 và các pane riêng của chủ dự án.
 - Shell của máy là zsh. Script nhiều dòng thì chạy bằng `/bin/bash` hoặc python.
 

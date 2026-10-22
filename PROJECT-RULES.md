@@ -20,7 +20,7 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 | B4 | **Miệng:** VieNeu chạy trong máy, giọng chính **Ngọc Huyền**. Dự phòng: `gpt-4o-mini-tts` của shop → Piper trong máy; không còn Gemini TTS (L-37). Khi gọi shop dự phòng, chữ câu trả lời vẫn ra ngoài, kể cả giọng trong máy thắng sau đó |
 | B5 | Giao diện là trang web mở trong Firefox, nói chuyện với máy chủ Python chạy ở `127.0.0.1` |
 | B6 | Trang chỉ gửi hình lên máy chủ khi màn hình đổi. Mỗi lượt hỏi, model nhận tối đa **một hình mới nhất còn hợp lệ trong RAM**; so với màn hình trước dựa vào lời đã mô tả. Giữ prompt ngắn, tóm tắt lịch sử chữ vì shop không giảm giá cache (L-13/L-33) |
-| B7 | Key nằm ở `~/.config/shopaikey/key` (quyền 600). Key gọi được 182 model, trong đó có Claude. Cổng kiểu Anthropic: `https://api.shopaikey.com`, đường dẫn `/v1/messages`, xác thực bằng `Authorization: Bearer` |
+| B7 | Key nằm ở `~/.config/shopaikey/live-assistant.key` (quyền 600), là key riêng của Live Assistant từ L-43. Key cũ `~/.config/shopaikey/key` dùng chung với AB Slides nên không dùng (L-42). Key gọi được 182 model, trong đó có Claude. Cổng kiểu Anthropic: `https://api.shopaikey.com`, đường dẫn `/v1/messages`, xác thực bằng `Authorization: Bearer` |
 | B8 | **Chờ im lặng khoảng 5 giây mới chốt lượt**. Trong lúc chờ có thể soạn sẵn; nói tiếp thì bỏ bản cũ, tiền đã dùng vẫn tính. Gửi ngay bằng “xong”/“hết” ở cuối câu hoặc Enter/Space ở vùng điều khiển. Trần soạn nền **40đ/lượt**, tối đa bốn bản; thiếu tiền đọc thì hoãn tới lúc chốt, không bỏ câu (L-17/L-22/L-27) |
 | B9 | Nhận cả “nghĩ kỹ” và “nghĩ kĩ”. Hiện **vẫn dùng Haiku**, phải báo đúng model. Mục tiêu từ lúc chốt lượt: thường ≤3,5 giây, nghĩ kỹ ≤10 giây ở GĐ3; chưa phải số đo đã đạt (L-19/L-21/L-28/L-36) |
 
