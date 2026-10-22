@@ -143,3 +143,15 @@ Bước tiếp giữNodePTY96365đến01:43:08,harnessdừngêmownedserver/FF;ki
 ## 2026-10-23T01:47:39+07:00 — soak3 kết thúc, phát hiện âm thanh sau restart
 T5.20 lần3 đủ3604.595s/74done, GPU0/8770trống/FFdọn. CHƯA ĐẠT: phiênmớisau restart37done/122câu played0; phiêncũ122/122. Đã báo lead/frontend, đang reprooffline+chốtbằngchứng, API0/GET0/HOLD L42.
 Run main bench/results/s520-3; raw giữ nguyên status COMPLETED_REVIEW_REQUIRED/exit0/violations[] nhưng không đủ điều kiện audio. Nghi Player.daDungDen giữ39 khi phiên mới đánh lại turn1, frontend đang rà owned web. RestartGPUclear cậntrên0.997738s PASS. Bước tiếp repro thuần Player không GPU/API, nén lossless/summary/cleanup/report/commit, chuyển own raw sang QA, bàn giao hash. Không tự chạy lại.
+
+## 2026-10-23T01:51:49+07:00 — bàn giao T5.20 lần3 và T4.47
+- Hash guard riêng fb20c38: bench/run_g2_checks.py chặn realpath key chung + key riêng L42, test HOME giả/builtin/bytes/Path/os.open/symlink;13PASS0.34s. Khôngkeythật/API/GPU.
+- Hash report19b06b4 (parentfb20c38): bench/results/t5.20-run3/T5.20-REPORT.md + rawgzip lossless/SHA +354mẫu CSV +audio theo2phiên+cleanup+Playerrepro. 3604.595s,74done,23hidden,guard0/tts_error0/workerrestartngoàiý0,74dòngtiền0đđủ.
+- KHÔNGĐẠTaudio: trước restart122/122played, sau0/122(37done). Repro actualPlayer/mockWebAudio exit1 xácnhậndaDungDen39bỏturn1. Frontendxácnhận/fix7a80505chờleadgộp;khôngchỉnhweb/kếtluậnfixđạtsoak. RawCOMPLETED_REVIEW_REQUIREDexit0giữnguyên;harnesschưacógateaudio.
+- RestartGPUclearupper0.997737489s≤5,observer271mẫuvàdriftmax0.000242s;khôngkhẳngđịnhtimestampkillchínhxác. Thu dọn01:48:54GPU0/port8770trống/5PIDkhôngcòn/profile+socket+pidfilekhôngcòn;đãtrảslotchoLead.
+- Raw42MBđãchuyểntừmainbench/results/s520-3sangQAbench/results/s520-3vàignore;artifactgitgzip2MBgiữnguyên43.640.583byteSHA8408be95a832d1a63af3a9d6f9fa700562c791c44b1a6cdf14f190fc318805e2.
+- T4.29diễngiảiL42ABSlidesđãcậpnhật19b06b4,khôngsửaraw/within10pctfalse;G203riêngappUNASSESSED.
+- Test: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/test_offline_guard.py -q (13PASS);node --test bench/tests/soak.test.mjs(22PASS). Repro node bench/player_restart_probe.mjs cốýexit1trêncodeđo,khôngphảitestxanh;khôngchạyGPUlại.
+Bước tiếp leadreviewreport/fixfrontendvàcấpquyềnmớinếuchạysoak. T5.11QAofflinecònxếphàngsauurgentsoak. GiữHOLDAPI/GET0;keyriêngkhôngtựgỡHOLD.
+
+2026-10-23T01:52:24+07:00 — follow-up report 3675131: ghi rõ Firefoxstderr EPERM/GleanPermissionDenied/channelerror khôngtimestamp, khôngquylượtcụthể hoặcgọi sạchlỗi;22harness+13guardPASS. MainTASKS đãđượcleadđổiFAILEDsoak3 nênQAkhôngghiđè. Leadđãcherrypickguardfb20c38 thànhf63fcca/toànmain471PASS (theopanelead01:50,khôngphảibộQAchạy). Dừngruntime/khôngtựretry, chờGOmới.

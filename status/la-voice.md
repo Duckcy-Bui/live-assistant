@@ -101,3 +101,4 @@
 - 2026-10-23 00:42 nhận lệnh la-lead 00:41: soak T5.20 lần 3 giữ GPU ~65 phút. Không dùng GPU/8770, không nạp model; test offline với CUDA_VISIBLE_DEVICES= -m 'not gpu'. Đang chờ việc
 - 2026-10-23 00:52 L-42: báo la-lead bằng chứng L-31 (huỷ Gemini 1.911/3.822đ) cũng là delta của cả key, có thể lẫn AB Slides; shop_usage thêm cảnh báo (77e47cb). HOLD API giữ
 - 2026-10-23 01:45 bắt đầu T4.47: đổi key_path mặc định của voice sang ~/.config/shopaikey/live-assistant.key (offline, không đọc key)
+- 2026-10-23 01:53 T4.47 voice xong (91bafd4): key_path mặc định dùng SHOP_KEY_PATH của brain; shop_usage/tts_probe đọc qua config. Voice+app 310, brain 202 pass. Đã báo la-lead

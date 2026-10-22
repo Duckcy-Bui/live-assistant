@@ -119,3 +119,7 @@
 - 2026-10-23T01:24:22+07:00 Soak3 phút40PASS:foreground2400.439s,samenewsession,49done/23hidden,guard0/error0/unexpectedrestart0/0violation. WIPc591024gồmobserver271mẫu/GPUclearupper0.997738s. Tiếp60pđến01:43:08,API0/GET0.
 
 - 2026-10-23T01:47:39+07:00 T5.20 lần3 đủ3604.595s/74done, GPU0/8770trống/FFdọn. CHƯA ĐẠT: phiênmớisau restart37done/122câu played0; phiêncũ122/122. Đã báo lead/frontend, đang reprooffline+chốtbằngchứng, API0/GET0/HOLD L42.
+
+- 2026-10-23T01:51:49+07:00 Bàn giao19b06b4 T5.20soak3:3604.595s/74done/74dòngtiền/guard0/workerrestartngoàiý0/API0/GET0. FAILaudio sau restart37done122câu played0; rootcausePlayer đãfrontendxácnhận/fix7a80505chờreview. GPUclearupper0.997738s;cleanup01:48:54GPU0/8770trống/PID/profile/socket/pidfileđãdọn. RawđãchuyểnQA. T4.47fb20c38 13testPASS chặncả2key;HOLDAPIgiữ.
+
+- 2026-10-23T01:52:24+07:00 Đãgửilead19b06b4+3675131 reportsoak3/FAILaudio vàfb20c38guard13PASS;runtimeđãthu dọn,API/GET0HOLD. Chờreview/GOmới;TASKleadđãghiFAILED,khôngchạysoaklạikhichưacấpquyền.

@@ -71,3 +71,4 @@
 - 2026-10-23 01:12:10 +0700 — la-brain kiểm T4.48 a52be6f PASS (50cd8a9). Giới hạn đã ghi ở report của họ: dòng dựng lại từ rows khi nối lại lấy hệ số tại lúc nối lại, không phải hệ số lịch sử.
 - 2026-10-23 01:12:13 +0700 — la-po duyệt nguyên 2 câu T4.48 (ui-copy 10, f4eb6bb); không cần sửa code.
 - 2026-10-23 01:44:35 +0700 — GẤP: kiểm L-34 player sau restart (daDungDen theo turn).
+- 2026-10-23 01:49:17 +0700 — GẤP L-34 sửa xong: 7a80505 (Player.datLai khi session_id đổi). unit 46, smoke-ws 94; đối chứng bỏ sửa trượt.
