@@ -110,17 +110,36 @@ try {
   ghi(`mục 11: "${await chu('den-phien')}" / "${await chu('giu-thuc')}"`,
     (await chu('den-phien')) === 'Phiên đang bật — chạy đến khi bạn bấm Dừng phiên.'
     && (await chu('giu-thuc')) === 'Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.');
+  // T5.26: kiểm micro và loa trong trang (micro giả 220 Hz bật/tắt mỗi 0,5 s)
+  ghi(`T5.26: micro im → "${await chu('tb-mic-chu')}"`, (await soDo()).kiemThietBi.ketQua === 'chua_ro_tieng');
+  const xongTruocNoi = (await soDo()).dem.xong;
+  await chay('window.__laDieuKhien.noiGia(1500)');
+  ghi(`T5.26: tên micro "${await chu('tb-mic')}", vạch mức chạy khi có tiếng`,
+    (await chu('tb-mic')) === 'nguồn thử' && await choDen('window.__laSoDo().kiemThietBi.vachPhanTram > 0', 2));
+  await ngu(1000);
+  const klMic = (await soDo()).kiemThietBi;
+  ghi(`T5.26: đánh giá micro khi có tiếng ${JSON.stringify(klMic)} → "${await chu('tb-mic-chu')}"`,
+    ['vua', 'hoi_nho', 'qua_to'].includes(klMic.ketQua) && klMic.noiDb > klMic.nenDb);
+  await choDen(`window.__laSoDo().dem.xong > ${xongTruocNoi}`, 15);   // chờ lượt nói giả xong rồi mới kiểm tiếp
+  const { audioGui: guiTruocAm, ttsNhan: ttsTruocAm } = (await soDo()).dem;
+  const ttsStateTruoc = JSON.stringify((await soDo()).dem.ttsState);
+  await chay("document.getElementById('btn-am-thu').click(); true");
+  const daPhatAm = await choDen("document.getElementById('tb-loa-chu').textContent === 'Đã thử phát hai tiếng “ting”. Bạn có nghe thấy không?' && window.__laSoDo().kiemThietBi.amThu === 1", 3);
+  ghi('T5.26: phát âm thử trong trang, không có gói TTS hay tts_state mới', daPhatAm
+    && (await soDo()).dem.ttsNhan === ttsTruocAm && JSON.stringify((await soDo()).dem.ttsState) === ttsStateTruoc);
+  await ngu(1200);
+  ghi(`T5.26: micro gửi tiếp sau âm thử (${guiTruocAm} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > guiTruocAm + 20);
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
-    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đang bật trong cấu hình.'"));
-  await chay(`(() => { document.getElementById('cd-giong').value = 'giong_nam_gia'; document.getElementById('cd-lenh-noi').checked = true;
+    await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã bật trong cấu hình.'"));
+  await chay(`(() => { document.getElementById('cd-giong').value = 'Hải Đăng'; document.getElementById('cd-lenh-noi').checked = true;
     document.querySelector('input[name=cd-giu-thuc][value="idle+suspend"]').checked = true; document.getElementById('cd-luu').click(); return true; })()`);
   ghi(`T5.24: lưu "${await chu('cd-thong-bao')}"`, await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.'", 5));
   ghi(`T5.24: đổi chế độ lúc chạy → "${await chu('giu-thuc')}"`,
     await choDen("document.getElementById('giu-thuc').textContent.startsWith('Đang giữ máy thức trong lúc phiên bật. Ngăn máy tự ngủ hoặc tự khóa')", 5));
   const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
   ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
-    (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'giong_nam_gia' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true);
+    (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'Hải Đăng' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true);
 
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
@@ -292,7 +311,7 @@ try {
   // T5.24: cài đặt còn sau khi máy chủ khởi động lại; "Về mặc định" bỏ hết ghi đè
   const cdSau = (await soDo()).caiDat;
   ghi(`T5.24: sau khởi động lại vẫn dùng cài đặt đã lưu ${JSON.stringify(cdSau?.values)}`,
-    cdSau?.values.tts_voice === 'giong_nam_gia' && cdSau?.values.inhibit === 'idle+suspend' && cdSau?.applied?.tts_voice === 'now');
+    cdSau?.values.tts_voice === 'Hải Đăng' && cdSau?.values.inhibit === 'idle+suspend' && cdSau?.applied?.tts_voice === 'now');
   await chay("document.getElementById('cd-mac-dinh').click(); true");
   ghi('T5.24: về mặc định → không giữ máy thức (cấu hình smoke inhibit=false)',
     await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('giu-thuc').textContent.startsWith('Chưa giữ được máy thức') && window.__laSoDo().caiDat.overridden.length === 0", 5));
@@ -308,7 +327,7 @@ try {
   ghi(`Dừng phiên: không gửi thêm âm thanh/khung (${sauDung.dem.audioGui}→${sau2s.dem.audioGui}, ${sauDung.dem.khungGui}→${sau2s.dem.khungGui})`,
     sau2s.dem.audioGui === sauDung.dem.audioGui && sau2s.dem.khungGui === sauDung.dem.khungGui);
   ghi('Dừng phiên: ô chữ bị khoá', await chay("document.getElementById('o-chu').disabled"));
-  ghi(`ui-copy: "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.');
+  ghi(`ui-copy: "${await chu('den-xu-ly')}"`, (await chu('den-xu-ly')) === 'Đã dừng phiên. Bấm Bắt đầu để mở lại.');
 
   // 5) Bắt đầu lại bằng nút
   await chay("document.getElementById('btn-bat-dau').click(); true");

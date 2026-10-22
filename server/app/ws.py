@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
-from .settings import KHOA, SettingsStore, kiem_gia_tri
+from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
 log = logging.getLogger("la.app")
@@ -109,7 +109,8 @@ class Hub:
 
     @staticmethod
     def voice_catalog(session: AppSession) -> list[dict] | None:
-        """Danh sách giọng do voice cung cấp (`voice_catalog()`, sau T4.40); voice chưa hỗ trợ thì None."""
+        """Danh sách giọng do voice cung cấp (`voice_catalog()`, la-voice 7a389ee). id = tên giọng của gói (có dấu).
+        Voice chưa hỗ trợ hoặc chuỗi không có VieNeu (trả []) thì None: trang ẩn ô chọn giọng."""
         fn = getattr(session.voice, "voice_catalog", None)
         if not callable(fn):
             return None
@@ -118,8 +119,9 @@ class Hub:
         except Exception as e:  # voice lỗi thì coi như chưa có danh sách
             log.warning("voice_catalog lỗi: %s", type(e).__name__)
             return None
-        return [{"id": g["id"], "name": g["name"]} for g in list(ds or [])[:50]
-                if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
+        ds = [{"id": g["id"], "name": g["name"]} for g in list(ds or [])[:50]
+              if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
+        return ds or None
 
     def settings_info(self, session: AppSession) -> dict:
         return {"revision": self.settings.revision, "values": self.settings_values(), "defaults": dict(self.mac_dinh),
@@ -150,7 +152,7 @@ class Hub:
     async def on_settings_set(self, conn: Conn, session: AppSession, msg: dict) -> None:
         rid = msg.get("request_id")
         if not isinstance(rid, str) or not 0 < len(rid) <= 64:
-            self._notice(conn, "warn", "bad_packet", "settings_set thiếu request_id hợp lệ.")
+            self._notice(conn, "warn", "bad_packet", chi_tiet="settings_set thiếu request_id hợp lệ")
             return
 
         def tra(ok: bool, code: str | None = None, message: str | None = None) -> None:
@@ -159,18 +161,18 @@ class Hub:
 
         changes = msg.get("changes")
         if not isinstance(changes, dict) or not changes:
-            return tra(False, "invalid", "changes phải là object có ít nhất một khoá.")
+            return tra(False, "invalid", CAU_CAI_DAT_SAI)
         giong = self.voice_catalog(session)
         for k, v in changes.items():
             if k not in KHOA:
-                return tra(False, "invalid", f"khoá lạ: {k}")
+                return tra(False, "invalid", CAU_CAI_DAT_SAI)
             if k == "tts_voice" and v is not None and giong is None:
-                return tra(False, "unsupported", "Phần đọc chưa có danh sách giọng.")
+                return tra(False, "unsupported", "Chưa có danh sách giọng để chọn.")
             loi = kiem_gia_tri(k, v, giong)
             if loi:
                 return tra(False, "invalid", loi)
         if msg.get("expected_revision") != self.settings.revision:
-            return tra(False, "conflict", "Cài đặt vừa đổi ở nơi khác. Tải lại rồi thử lại.")
+            return tra(False, "conflict", "Cài đặt đã thay đổi ở nơi khác. Đã tải giá trị mới; kiểm tra rồi lưu lại.")
         moi = dict(self.settings.values)
         for k, v in changes.items():
             if v is None or v == self.mac_dinh.get(k):
@@ -310,14 +312,14 @@ class Hub:
                     await self._on_text(conn, session, msg["text"])
             except Exception:
                 log.exception("lỗi xử lý message")
-                self._notice(conn, "error", "server_error", "Máy chủ gặp lỗi khi xử lý một message.")
+                self._notice(conn, "error", "server_error")
 
     # ---------- binary ----------
     async def _on_binary(self, conn: Conn, session: AppSession, data: bytes) -> None:
         try:
             pkt = P.decode_binary(data)
         except P.PacketError as e:
-            self._notice(conn, "warn", e.code, str(e))
+            self._notice(conn, "warn", e.code, chi_tiet=str(e))
             return
         if isinstance(pkt, P.AudioIn):
             await session.on_audio(pkt)
@@ -328,14 +330,14 @@ class Hub:
     async def _on_text(self, conn: Conn, session: AppSession, text: str) -> None:
         rx_ms = P.now_ms()
         if len(text.encode()) > P.MAX_JSON_BYTES:
-            self._notice(conn, "warn", "too_large", "Message JSON vượt 64 KB, đã bỏ.")
+            self._notice(conn, "warn", "too_large", chi_tiet="JSON vượt 64 KB")
             return
         try:
             msg = json.loads(text)
         except json.JSONDecodeError:
             msg = None
         if not isinstance(msg, dict) or not isinstance(msg.get("type"), str):
-            self._notice(conn, "warn", "bad_packet", "Message JSON sai định dạng.")
+            self._notice(conn, "warn", "bad_packet", chi_tiet="JSON sai định dạng")
             return
         t = msg["type"]
         if t == "ping":
@@ -347,7 +349,7 @@ class Hub:
             try:
                 await session.set_controls(msg.get("vision"), msg.get("listen"), by="page")
             except ValueError as e:
-                self._notice(conn, "warn", "bad_packet", f"controls sai: {e}")
+                self._notice(conn, "warn", "bad_packet", chi_tiet=f"controls sai: {e}")
         elif t == "tts_state":
             await session.on_tts_state(msg)
         elif t == "interrupt":
@@ -364,9 +366,9 @@ class Hub:
             if not session.active:
                 self._notice(conn, "warn", "session_stopped", "Phiên đã dừng. Bấm “Bắt đầu” để tiếp tục.")
             elif not isinstance(body, str) or not body.strip():
-                self._notice(conn, "warn", "bad_packet", "text_in rỗng.")
+                self._notice(conn, "warn", "bad_packet", "Chưa có câu hỏi để gửi.")
             elif len(body) > P.MAX_TEXT_IN_CHARS:
-                self._notice(conn, "warn", "too_large", f"text_in dài quá {P.MAX_TEXT_IN_CHARS} ký tự.")
+                self._notice(conn, "warn", "too_large", f"Câu hỏi quá dài. Giới hạn {P.MAX_TEXT_IN_CHARS} ký tự.")
             else:
                 await session.brain.on_client(msg)
         elif t == "profile_set":
@@ -375,12 +377,12 @@ class Hub:
             session.on_frame_unavailable(msg.get("id"))
         elif t == "memory_request":
             if not await session.on_memory(msg):
-                self._notice(conn, "warn", "bad_packet", "memory_request thiếu request_id hợp lệ.")
+                self._notice(conn, "warn", "bad_packet", chi_tiet="memory_request thiếu request_id hợp lệ")
         elif t == "frame_meta":
             session.on_frame_meta(msg)
         elif t in ("observe_set", "observe_candidate", "observe_invalidate"):
             if not await session.on_observe(msg):
-                self._notice(conn, "warn", "bad_packet", f"{t} sai định dạng.")
+                self._notice(conn, "warn", "bad_packet", chi_tiet=f"{t} sai định dạng")
         elif t == "audio_device":
             await session.set_audio_device(msg)
         elif t == "settings_set":
@@ -390,12 +392,22 @@ class Hub:
         elif t == "frame_unchanged":
             session.on_frame_unchanged(msg)
         elif t == "hello":
-            self._notice(conn, "warn", "bad_packet", "hello chỉ gửi một lần đầu kết nối.")
+            self._notice(conn, "warn", "bad_packet", chi_tiet="hello gửi lần hai")
         else:
             log.info("bỏ qua type lạ %r", t)
 
     # ---------- tiện ích ----------
-    def _notice(self, conn: Conn, level: str, code: str, message: str) -> None:
+    # ui-copy mục 16: câu người dùng thấy; chi tiết giao thức chỉ ghi log để chẩn đoán.
+    CAU_NOTICE = {
+        "bad_packet": "Dữ liệu gửi chưa hợp lệ. Thử lại thao tác vừa rồi.",
+        "too_large": "Dữ liệu gửi quá lớn nên đã bỏ. Thử lại với nội dung ngắn hơn.",
+        "server_error": "Máy chủ chưa xử lý được yêu cầu. Bạn có thể thử lại sau.",
+    }
+
+    def _notice(self, conn: Conn, level: str, code: str, message: str | None = None, *, chi_tiet: str | None = None) -> None:
+        if chi_tiet:
+            log.info("notice %s: %s", code, chi_tiet)
+        message = message or self.CAU_NOTICE.get(code) or chi_tiet or code
         key = (id(conn), code)
         now = time.monotonic()
         if now - self._notice_at.get(key, -1e9) < self.cfg.notice_every_s:

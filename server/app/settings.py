@@ -21,21 +21,25 @@ MAX_VOICE_ID = 64
 MAX_FILE = 4096
 
 
+# ui-copy mục 16: lý do trả về là câu người dùng đọc, không lộ tên khoá (tts_voice/inhibit/voice_commands).
+CAU_CAI_DAT_SAI = "Lựa chọn cài đặt chưa hợp lệ. Chọn lại rồi lưu."
+
+
 def kiem_gia_tri(khoa: str, v: Any, giong: list[dict] | None) -> str | None:
     """Trả lý do sai (chuỗi) hoặc None nếu hợp lệ. `None` luôn hợp lệ: nghĩa là về mặc định của config."""
     if v is None:
         return None
     if khoa == "tts_voice":
         if not isinstance(v, str) or not 0 < len(v) <= MAX_VOICE_ID:
-            return "tts_voice phải là chuỗi 1–64 ký tự"
+            return CAU_CAI_DAT_SAI
         if giong is not None and v not in {g["id"] for g in giong}:
-            return "giọng không có trong danh sách"
+            return "Giọng này không có trong danh sách. Chọn lại giọng."
         return None
     if khoa == "inhibit":
-        return None if v is False or v in INHIBIT else 'inhibit phải là false, "suspend" hoặc "idle+suspend"'
+        return None if v is False or v in INHIBIT else CAU_CAI_DAT_SAI
     if khoa == "voice_commands":
-        return None if isinstance(v, bool) else "voice_commands phải là true/false"
-    return f"khoá lạ: {khoa}"
+        return None if isinstance(v, bool) else CAU_CAI_DAT_SAI
+    return CAU_CAI_DAT_SAI
 
 
 class SettingsStore:

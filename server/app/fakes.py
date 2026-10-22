@@ -249,8 +249,8 @@ class FakeVoice:
         if self._quiet_ms >= cfg.end_silence_ms:
             await self._speech_end(t_ms + dur)
 
-    # T5.24: danh sách giọng giả cho tới khi voice thật có voice_catalog() (T4.40, L-37 VieNeu).
-    GIONG_GIA = ({"id": "ngoc_huyen", "name": "Ngọc Huyền (giả)"}, {"id": "giong_nam_gia", "name": "Giọng nam (giả)"})
+    # T5.24: giống voice thật (la-voice 7a389ee): id = tên giọng của gói, có dấu.
+    GIONG_GIA = ({"id": "Ngọc Huyền", "name": "Ngọc Huyền"}, {"id": "Hải Đăng", "name": "Hải Đăng"})
 
     def voice_catalog(self) -> list[dict]:
         return [dict(g) for g in self.GIONG_GIA]
@@ -533,6 +533,7 @@ class FakeBrain:
                      "content": msg["content"], "scope": d["scope"]}
                 notes[n["id"]] = n
                 del self.mem_drafts[d["draft_id"]]
+                pref["epoch"] += 1                         # brain.md mục 10: lưu cũng đổi epoch (nháp cũ không lưu đè)
                 removed = 0
                 while len(notes) > 20:                  # giữ tối đa 20 bản: bỏ bản cũ nhất, có báo
                     del notes[min(notes, key=lambda k: notes[k]["updated_at"])]

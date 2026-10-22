@@ -15,7 +15,7 @@ const LOI = {
   io: 'Chưa hoàn tất thao tác với ghi chú trong máy. Thử lại sau.',
   busy: 'Đang xử lý yêu cầu trước. Vui lòng chờ.',
   expired: 'Ghi chú đã hết hạn 30 ngày và không còn được dùng.',
-  unsafe_content: 'Có nội dung không được phép lưu (vd mật khẩu, key). Sửa rồi lưu lại.',
+  unsafe_content: 'Có nội dung không được phép lưu (ví dụ mật khẩu, khóa truy cập). Sửa rồi lưu lại.',
 };
 const LOI_KHAC = 'Chưa thực hiện được yêu cầu ghi nhớ. Kiểm tra kết nối rồi thử lại.';
 
@@ -37,8 +37,8 @@ export function nhanPhamVi(scope) {
     const tu = gio(scope.start_ms), den = gio(scope.end_ms);
     return `Bản nháp chỉ dựa trên phần cuối buổi, có thể thiếu việc trước đó.${tu && den ? ` (${tu}–${den})` : ''}`;
   }
-  const chinh = { tail_only: 'Chỉ đoạn cuối còn trong RAM', manual: 'Ghi tay', available_session: 'Phần buổi còn dữ liệu' }[scope.kind]
-    ?? scope.kind;
+  const chinh = { tail_only: 'Chỉ đoạn cuối còn trong RAM', manual: 'Ghi tay', available_session: 'Phần buổi còn dữ liệu' }[scope.kind];
+  if (!chinh) return 'Chưa rõ phạm vi dữ liệu của bản nháp.';   // ui-copy 16: không hiện enum lạ
   const them = [];
   if (typeof scope.message_count === 'number' && scope.kind !== 'manual') them.push(`${scope.message_count} lời`);
   if (scope.interrupted_count) them.push(`${scope.interrupted_count} bị ngắt`);
@@ -251,6 +251,11 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
       if (m.op === 'list' && m.profile_id === hoSoDangXem()) $('gn-ds').textContent = '';   // lỗi tải ≠ danh sách rỗng
       if (st.nhap) capNhatDem();
       return;
+    }
+    // brain.md mục 10: epoch của kho tăng cả khi lưu/xóa; luôn lấy state trả về, không tự đoán epoch.
+    if (m.state && typeof m.state.epoch === 'number' && m.profile_id) {
+      st.profiles[m.profile_id] = { ...(st.profiles[m.profile_id] ?? {}), ...m.state };
+      ve();
     }
     switch (m.op) {
       case 'list':

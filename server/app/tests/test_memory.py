@@ -49,6 +49,7 @@ def test_luong_v2_bat_tom_tat_luu_sua_xoa():
                      expected_revision=0, confirmed=True)
             r = await kq(p, "v3")
             assert r["ok"] is True and r["note"]["revision"] == 1 and r["removed_count"] == 0
+            assert r["state"]["epoch"] == 2                                   # lưu cũng tăng epoch
             sid = r["note"]["id"]
             # cùng request_id + cùng payload: trả lại; khác payload: conflict
             await yc(p, "v3", "save", draft_id=d["draft_id"], content=ND, expected_epoch=d["expected_epoch"],
@@ -83,7 +84,7 @@ def test_luong_v2_bat_tom_tat_luu_sua_xoa():
             assert pv["count"] == 1 and pv["titles"] == [ND["title"]]
             await yc(p, "d1", "delete", confirm_token=pv["confirm_token"], confirmed=True)
             r = await kq(p, "d1")
-            assert r["deleted_count"] == 1 and r["state"]["epoch"] == 2
+            assert r["deleted_count"] == 1 and r["state"]["epoch"] == 4     # bật 1, lưu 2, sửa-lưu 3, xoá 4
             await yc(p, "d2", "delete", confirm_token=pv["confirm_token"], confirmed=True)
             assert (await kq(p, "d2"))["code"] == "conflict"
     with run_server(speed=5.0, memory=True) as (port, _):

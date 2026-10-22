@@ -103,3 +103,8 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 #bt-bang th, #bt-bang td { border-bottom: 1px solid var(--vien); padding: 4px 6px; text-align: left; white-space: nowrap; }
 #bt-bang td.vach { text-align: center; color: var(--phu); }
 #bang-tien p { margin: 2px 0; }
+
+/* T5.26: vạch mức micro (−60..0 dBFS), vạch đỉnh mảnh */
+.vach-mic { position: relative; height: 10px; max-width: 420px; background: var(--vien); border-radius: 5px; overflow: hidden; }
+#tb-vach { height: 100%; width: 0; background: var(--nhan); transition: width 60ms linear; }
+#tb-dinh { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--chu); }

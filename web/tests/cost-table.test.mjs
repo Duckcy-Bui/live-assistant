@@ -11,7 +11,7 @@ test('nhãn trạng thái theo ui-copy mục 10', () => {
   assert.equal(nhanTrangThai({ ...L, completed: false }), 'Đang cập nhật');
   assert.equal(nhanTrangThai({ ...L, unknown: true }), 'Ước tính — còn khoản chưa xác định');
   assert.equal(nhanTrangThai(L), 'Ước tính');
-  assert.equal(nhanTrangThai({ ...L, estimated: false }), 'Đã có usage — chưa đối soát shop');
+  assert.equal(nhanTrangThai({ ...L, estimated: false }), 'Đã có số liệu sử dụng — chưa đối soát shop');
 });
 
 test('credit: ưu tiên số máy chủ, thiếu thì đ / credit_to_vnd, không hệ số thì null', () => {
@@ -44,4 +44,9 @@ test('lượt đã mở request TTS shop: ô TTS và CSV có dấu "đã gửi c
   assert.ok(!chuTts(L).includes('shop'));
   const csv = taoCsv([{ turn: 13, last: l }], 3250).split('\n');
   assert.ok(csv[0].endsWith(',da_gui_chu_giong_shop') && csv[1].endsWith(',true'));
+});
+
+test('ui-copy 16: engine lạ hiện "Chưa rõ giọng", VieNeu chỉ khi engine vieneu_local', () => {
+  assert.equal(chuTts({ tts_by_engine: { la_qua: { vnd: 2 } } }), 'Chưa rõ giọng: 2đ (chưa xác định)');
+  assert.equal(chuTts({ tts_by_engine: { vieneu_local: { vnd: 0 }, fake: { vnd: 0 } } }), 'VieNeu: 0đ · Nguồn thử: 0đ');
 });

@@ -636,13 +636,13 @@ Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ du
 
 **`welcome.settings`** (và `settings_result.settings`):
 ```json
-{"revision": 3, "values": {"tts_voice": "ngoc_huyen", "inhibit": "suspend", "voice_commands": false},
+{"revision": 3, "values": {"tts_voice": "Ngọc Huyền", "inhibit": "suspend", "voice_commands": false},
  "defaults": {"tts_voice": null, "inhibit": "suspend", "voice_commands": false},
- "overridden": ["tts_voice"], "voices": [{"id": "ngoc_huyen", "name": "Ngọc Huyền"}],
+ "overridden": ["tts_voice"], "voices": [{"id": "Ngọc Huyền", "name": "Ngọc Huyền"}, {"id": "Hải Đăng", "name": "Hải Đăng"}],
  "inhibit_supported": true, "applied": {"tts_voice": "now"}, "load_error": null}
 ```
 - `values`: giá trị đang dùng (mặc định + ghi đè). `overridden`: các khoá đang ghi đè.
-- `voices`: danh sách từ `voice.voice_catalog()`. `null` nếu voice chưa hỗ trợ; khi đó không chọn giọng được.
+- `voices`: danh sách từ `voice.voice_catalog()` (25 giọng VieNeu, thứ tự theo bảng của gói). `id` = tên giọng có dấu, ví dụ `"Ngọc Huyền"`. `null` nếu voice chưa hỗ trợ hoặc chuỗi giọng không có VieNeu (`[]`); khi đó trang ẩn ô chọn giọng.
 - `applied[khoá]`: `"now"` (đã có tác dụng ở phiên này), `"pending"` (đã lưu nhưng voice/brain chưa có hook), `"error"`.
 - `revision`: tăng mỗi lần lưu, để phát hiện ghi chồng.
 - `load_error`: `null` | `"unreadable"` | `"unsafe"` | `"invalid"`.
@@ -783,7 +783,7 @@ Voice (bridge) gửi thẳng xuống trang bằng `send_control`: `state`, `tts_
 
 **Cài đặt chạy (T5.24, tuỳ chọn, la-voice làm sau T4.40):**
 - `voice_catalog() -> list[{"id": str, "name": str}]`: danh sách giọng VieNeu chọn được.
-- `apply_settings({"tts_voice": id | None}) -> set[str]`: đổi giọng cho các câu sau; trả các khoá đã áp. `None` = giọng mặc định.
+- `apply_settings({"tts_voice": id | None}) -> set[str]`: đổi giọng VieNeu từ câu sau, chỉ trong phiên đó; trả `{"tts_voice"}` nếu áp, `set()` nếu id lạ hoặc không có VieNeu (trang báo chưa có hiệu lực). `None` = giọng trong config (Ngọc Huyền). Không đổi giọng shop hay Piper. Đã có ở la-voice `7a389ee`.
 
 Chưa có hai hàm này thì trang không chọn được giọng. FakeVoice đã có bản giả.
 

@@ -2,7 +2,8 @@
 // Mỗi lượt đúng một dòng, mới nhất ở trên; tin cost.last cập nhật đè theo turn (upsert), không cộng lặp.
 // Không tự cộng các dòng ra tổng: tổng phiên/ngày/giờ lấy đúng số của máy chủ.
 // `unknown`: TTS đã giữ chỗ nhưng chưa có sự kiện engine (brain.md mục 9); hiện như khoản chưa xác định.
-const TEN_ENGINE = { openai: 'OpenAI', gemini: 'Gemini', piper: 'Piper', fixture: 'Fixture', fake: 'Giả', unknown: 'Chưa rõ giọng' };
+// Engine lạ hiện "Chưa rõ giọng" (ui-copy 16), không đoán; VieNeu chỉ khi engine báo đúng vieneu_local.
+const TEN_ENGINE = { openai: 'OpenAI', gemini: 'Gemini', piper: 'Piper', vieneu_local: 'VieNeu', fixture: 'Nguồn mẫu', fake: 'Nguồn thử', unknown: 'Chưa rõ giọng' };
 
 const so = (x) => typeof x === 'number' && Number.isFinite(x);
 export const dong = (x) => (so(x) ? `${x.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}đ` : '–');
@@ -19,7 +20,7 @@ export function nhanTrangThai(last) {
   if (!last || last.completed === false) return 'Đang cập nhật';
   if (last.unknown) return 'Ước tính — còn khoản chưa xác định';
   if (last.estimated) return 'Ước tính';
-  return 'Đã có usage — chưa đối soát shop';
+  return 'Đã có số liệu sử dụng — chưa đối soát shop';
 }
 
 // Lượt đã mở request TTS shop: chữ câu trả lời đã gửi ra ngoài (ui-copy 13), kể cả khi VieNeu thắng.
@@ -32,7 +33,7 @@ export function chuTts(last) {
 function chuTtsGoc(last) {
   const e = last?.tts_by_engine;
   if (!e || !Object.keys(e).length) return so(last?.tts_vnd) ? dong(last.tts_vnd) : '–';
-  return Object.entries(e).map(([k, v]) => `${TEN_ENGINE[k] ?? k}: ${dong(v?.vnd)}${v?.unknown || k === 'unknown' ? ' (chưa xác định)' : ''}`).join(' · ');
+  return Object.entries(e).map(([k, v]) => `${TEN_ENGINE[k] ?? 'Chưa rõ giọng'}: ${dong(v?.vnd)}${v?.unknown || !(k in TEN_ENGINE) || k === 'unknown' ? ' (chưa xác định)' : ''}`).join(' · ');
 }
 
 export function chuModel(last) {

@@ -17,3 +17,7 @@ test('nhanPhamVi', () => {
   assert.equal(nhanPhamVi({ kind: 'manual', message_count: 0 }), 'Ghi tay');
   assert.equal(nhanPhamVi(null), '');
 });
+
+test('ui-copy 16: phạm vi lạ không hiện enum', () => {
+  assert.equal(nhanPhamVi({ kind: 'loai_moi' }), 'Chưa rõ phạm vi dữ liệu của bản nháp.');
+});

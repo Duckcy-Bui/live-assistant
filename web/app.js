@@ -9,6 +9,7 @@ import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
 import { taoCaiDat } from './settings.js';
+import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -79,7 +80,7 @@ async function nguonGia() {
     g.drawImage(anh, 40 + (canh % 5) * 90, 40 + (canh % 3) * 60, anh.width * 1.5, anh.height * 1.5);
     g.fillStyle = '#ffffff';
     g.font = '28px sans-serif';
-    g.fillText(`nguồn giả · cảnh ${canh}`, 40, c.height - 40);
+    g.fillText(`nguồn thử · cảnh ${canh}`, 40, c.height - 40);
     if (thamSo.get('con_tro') === '0') return;   // giả hệ thống không vẽ con trỏ vào khung (T5.21)
     const a = now / 700;
     const x = 800 + 300 * Math.cos(a);
@@ -110,17 +111,22 @@ async function chiaSe() {
           audio: false,
         });
   } catch (e) {
-    nhatKy(`Không chia sẻ được: ${e.name}: ${e.message}`);
-    thongBao('Bạn chưa chia sẻ cửa sổ. Có thể thử chia sẻ lại hoặc tiếp tục hỏi bằng lời.');
+    // ui-copy 16: hủy hộp thoại không phải lỗi; lỗi khác dùng câu chung, không hiện lỗi trình duyệt nguyên văn
+    const chu = e?.name === 'NotAllowedError' ? 'Bạn chưa chia sẻ cửa sổ. Có thể thử chia sẻ lại hoặc tiếp tục hỏi bằng lời.'
+      : 'Chưa chia sẻ được cửa sổ. Chọn lại nguồn và kiểm tra quyền Firefox.';
+    nhatKy(chu);
+    thongBao(chu);
     return;
   }
   const track = mh.stream.getVideoTracks()[0];
   const st = track.getSettings();
-  $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${st.displaySurface ?? 'displaySurface không rõ'}`;
-  $('mh-con-tro').textContent = st.cursor ?? 'trình duyệt không báo (xem ảnh xem trước)';
+  const kieu = { window: 'Cửa sổ', monitor: 'Toàn màn hình', browser: 'Tab trình duyệt' }[st.displaySurface] ?? 'Chưa rõ kiểu nguồn';
+  $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${kieu}`;
+  $('mh-con-tro').textContent = { always: 'Luôn hiện', motion: 'Hiện khi di chuyển', never: 'Không hiện' }[st.cursor]
+    ?? 'Trình duyệt chưa báo; kiểm tra ảnh xem trước';
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
   mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
-  mh.tenNguon = GIA ? 'nguồn giả' : track.label;
+  mh.tenNguon = GIA ? 'nguồn thử' : track.label;
   track.addEventListener('ended', chiaSeBiDong);
 
   mh.video = document.createElement('video');
@@ -186,7 +192,8 @@ async function kiemConTro() {
     }
     const kl = !mh.stream ? { ketQua: 'chua_du' } : ketLuanConTro(mau);
     kiemCT.ketQua = { ...kl, soMau: mau.length };
-    nhatKy(`Kiểm con trỏ: ${kl.ketQua} (${mau.length} mẫu, ${kl.viTri ?? 0} vị trí, ${kl.mauLon ?? 0} mẫu đổi lớn).`);
+    const moTa = { thay: 'có chuyển động giống con trỏ', khong_thay: 'chưa thấy', man_hinh_doi: 'nội dung đang đổi', chua_du: 'chưa đủ hình' }[kl.ketQua];
+    nhatKy(`Kiểm con trỏ: ${moTa} (${mau.length} mẫu, ${kl.viTri ?? 0} vị trí, ${kl.mauLon ?? 0} mẫu đổi lớn).`);
     baoConTro(CHU_CON_TRO[kl.ketQua]);
   } finally {
     kiemCT.dangChay = false;
@@ -307,10 +314,10 @@ function baoCaoPhut() {
   soPhut++;
   const n = demTrongCuaSo(mh.thoiDiemGui, performance.now());
   const tk = thongKeJpeg();
-  nhatKy(`Phút ${soPhut}: ${n} khung trong 60 s qua; tổng ${mh.cacKhung.length} khung / ${mh.soMau} lần lấy mẫu; JPEG tb ${tk ? kb(tk.tb) : '–'}; tab ${document.visibilityState}.`);
+  nhatKy(`Phút ${soPhut}: ${n} khung trong 60 s qua; tổng ${mh.cacKhung.length} khung / ${mh.soMau} lần lấy mẫu; JPEG tb ${tk ? kb(tk.tb) : '–'}; ${document.visibilityState === 'hidden' ? 'trang đang chạy nền' : 'trang đang hiển thị'}.`);
 }
 
-document.addEventListener('visibilitychange', () => nhatKy(`Tab chuyển sang ${document.visibilityState}.`));
+document.addEventListener('visibilitychange', () => nhatKy(document.visibilityState === 'hidden' ? 'Trang đang chạy nền.' : 'Trang đang hiển thị.'));
 
 // ---------- Tự quan sát (T5.6, websocket.md 4.14) ----------
 // Trang đo và báo; máy chủ quyết định có xin khung. Mặc định tắt; chỉ chạy khi brain trả observe_config enabled.
@@ -497,9 +504,14 @@ async function batMicro() {
   await mc.ctx.resume();
   mc.tamNghe = false;
   const st = mc.stream.getAudioTracks()[0].getSettings();
+  $('tb-mic').textContent = GIA ? 'nguồn thử' : mc.stream.getAudioTracks()[0].label || CHU_THIET_BI.micKhongTen;
+  kiemTB.mau = [];
   $('mc-tan-so').textContent = `${mc.ctx.sampleRate} Hz → 16000 Hz`;
-  $('mc-loc').textContent = GIA ? 'nguồn giả' : `echoCancellation=${st.echoCancellation} · noiseSuppression=${st.noiseSuppression} · autoGainControl=${st.autoGainControl}`;
-  nhatKy(`Bật micro: AudioContext ${mc.ctx.sampleRate} Hz${AEC ? '' : ' (aec=0: TẮT khử vọng/lọc ồn/AGC)'}.`);
+  // ui-copy 16: theo số thật trình duyệt báo; undefined là "Chưa rõ", không phải Tắt
+  const bt = (v) => (v === true ? 'Bật' : v === false ? 'Tắt' : 'Chưa rõ');
+  $('mc-loc').textContent = GIA ? 'nguồn thử'
+    : `Khử vọng: ${bt(st.echoCancellation)} · Giảm ồn: ${bt(st.noiseSuppression)} · Tự chỉnh mức micro: ${bt(st.autoGainControl)}`;
+  nhatKy(`Micro đã bật (${mc.ctx.sampleRate} Hz).${AEC ? '' : ' Đã tắt khử vọng, giảm ồn và tự chỉnh mức micro để đo đối chứng.'}`);
 }
 
 // L-34: micro bị đóng ngoài ý muốn (rút tai nghe, đổi thiết bị, máy thức dậy) mà phiên còn bật: tự mở lại.
@@ -518,7 +530,7 @@ async function micBiDong() {
       capNhatNut();
       return;
     } catch (e) {
-      thongBao('Chưa được phép dùng micro. Cho phép micro trong Firefox rồi thử lại.');
+      thongBao(cauLoiMicro(e));
       await new Promise((r) => setTimeout(r, 3000));
     }
   }
@@ -530,10 +542,62 @@ function tatMicro() {
   mc.nguonGiaCtx?.close();
   Object.assign(mc, { stream: null, ctx: null, node: null, nguonGiaCtx: null, gainGia: null, ghi: null });
   $('muc-am').value = -60;
+  Object.assign(kiemTB, { mau: [], cuoi: null, dinhGiu: -90 });
+  $('tb-vach').style.width = '0%';
+  $('tb-dinh').style.left = '0%';
+}
+
+// T5.26: kiểm micro và loa trong trang (không gửi đi, không gọi TTS).
+const kiemTB = { mau: [], cuoi: null, cho: false, dinhGiu: -90, amThu: 0, chanGuiDen: 0 };
+function veVachMic() {
+  kiemTB.cho = false;
+  const m = kiemTB.cuoi;
+  if (!m) return;
+  kiemTB.dinhGiu = Math.max(m.dinhDb, kiemTB.dinhGiu - 1.5);   // đỉnh tụt chậm cho dễ nhìn
+  $('tb-vach').style.width = `${phanTramVach(m.rmsDb)}%`;
+  $('tb-dinh').style.left = `${phanTramVach(kiemTB.dinhGiu)}%`;
+}
+function veKiemMic() {
+  const kl = danhGiaMic(kiemTB.mau);
+  $('tb-mic-chu').textContent = !mc.stream ? CHU_THIET_BI.chuaBatMic : mc.tamNghe ? CHU_THIET_BI.tamNghe : CHU_THIET_BI[kl.ketQua];
+  kiemTB.ketLuan = kl;
+}
+setInterval(veKiemMic, 500);
+
+async function phatAmThu() {
+  $('tb-loa-chu').textContent = CHU_THIET_BI.dangPhat;
+  try {
+    player.chuanBi();
+    const ctx = player.ctx;
+    $('tb-loa').textContent = ctx.sinkId ? 'thiết bị đã chọn trong trình duyệt' : CHU_THIET_BI.loaMacDinh;
+    const t = ctx.currentTime + 0.05;
+    for (const [i, f] of [[0, 880], [1, 1320]]) {
+      const o = new OscillatorNode(ctx, { frequency: f });
+      const g = new GainNode(ctx, { gain: 0 });
+      g.gain.setValueAtTime(0, t + i * 0.25);
+      g.gain.linearRampToValueAtTime(0.25, t + i * 0.25 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.25 + 0.2);
+      o.connect(g).connect(player.ra);
+      o.start(t + i * 0.25);
+      o.stop(t + i * 0.25 + 0.22);
+    }
+    // Micro sẽ nghe lại âm thử qua loa: không gửi gói micro trong lúc phát để không thành lượt nói.
+    kiemTB.chanGuiDen = performance.now() + 900;
+    kiemTB.amThu++;
+    await new Promise((ok) => setTimeout(ok, 600));
+    $('tb-loa-chu').textContent = CHU_THIET_BI.daPhat;
+  } catch (e) {
+    nhatKy(CHU_THIET_BI.loiPhat);   // ui-copy 17: không hiện e.name
+    $('tb-loa-chu').textContent = CHU_THIET_BI.loiPhat;
+  }
 }
 
 function nhanGoi(goi) {
   mc.soGoi++;
+  kiemTB.cuoi = mucGoi(goi);
+  kiemTB.mau.push(kiemTB.cuoi);
+  if (kiemTB.mau.length > KIEM_MIC.cuaSoGoi) kiemTB.mau.shift();
+  if (!kiemTB.cho) { kiemTB.cho = true; requestAnimationFrame(veVachMic); }
   for (let i = 0; i < goi.length; i++) {
     const x = goi[i] / 32768;
     mc.tongBinhPhuong += x * x;
@@ -545,7 +609,7 @@ function nhanGoi(goi) {
     mc.tongBinhPhuong = 0;
     mc.soMauDo = 0;
   }
-  if (phien === 'active' && !mc.tamNghe && ketNoi.sanSang) {
+  if (phien === 'active' && !mc.tamNghe && ketNoi.sanSang && performance.now() >= kiemTB.chanGuiDen) {
     ketNoi.guiAmThanh(encodeAudioIn(mc.seq++, goi));
     dem.audioGui++;
   }
@@ -619,14 +683,21 @@ function trangThaiTrang() {
   };
 }
 
+// ui-copy 16: chỉ nói thiếu quyền khi trình duyệt báo đúng nguyên nhân đó.
+function cauLoiMicro(e) {
+  return e?.name === 'NotAllowedError' || e?.name === 'SecurityError'
+    ? 'Chưa được phép dùng micro. Cho phép micro trong Firefox rồi thử lại.'
+    : 'Chưa mở được micro. Kiểm tra kết nối, quyền Firefox và micro đang chọn rồi thử lại.';
+}
+
 async function batDau(by = 'button') {
   if (phien === 'active') return;
   $('btn-bat-dau').disabled = true;
   try {
     await batMicro();
   } catch (e) {
-    nhatKy(`Không bật được micro: ${e.name}: ${e.message}`);
-    thongBao('Chưa được phép dùng micro. Cho phép micro trong Firefox rồi thử lại.');
+    nhatKy(cauLoiMicro(e));
+    thongBao(cauLoiMicro(e));
     capNhatNut();
     return;
   }
@@ -653,8 +724,8 @@ function dungPhien(by = 'button', guiDi = true) {
   tatMicro();
   if (mh.stream) dungChiaSe();
   if (guiDi) ketNoi.guiJson({ type: 'session_stop', by });
-  nhatKy(`Dừng phiên (${by}).`);
-  thongBao('Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.');
+  nhatKy('Đã dừng phiên.');
+  thongBao('Đã dừng phiên. Bấm Bắt đầu để mở lại.');
   capNhatNut();
 }
 
@@ -663,7 +734,7 @@ function dungTraLoi(reason) {
   tamThoi = 'Đã hủy câu trả lời';
   veXuLy();
   ketNoi.guiJson({ type: 'interrupt', reason });
-  nhatKy(`Dừng câu trả lời (${reason}).`);
+  nhatKy('Đã hủy câu trả lời.');
 }
 
 // ---------- Câu chữ trạng thái (docs/spec/ui-copy.md) ----------
@@ -675,7 +746,7 @@ const thongTinLuot = new Map();         // turn → {think_hard, draft, answered
 
 function veXuLy() {
   let chu;
-  if (phien !== 'active') chu = mc.soGoi ? 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.' : 'Chưa bắt đầu';
+  if (phien !== 'active') chu = mc.soGoi ? 'Đã dừng phiên. Bấm Bắt đầu để mở lại.' : 'Chưa bắt đầu';
   else if (cho.turn !== null) chu = `Đang chờ bạn nói tiếp — còn ${Math.max(0, Math.ceil((cho.commitAtTrang - Date.now()) / 1000))} giây.`;
   else if (tamThoi) chu = tamThoi;
   else {
@@ -689,7 +760,7 @@ function veXuLy() {
       // Chỉ hứa nói chen khi máy chủ báo tính năng này đang bật (half_duplex thì không).
       speaking: tinhNang.barge_in ? 'Đang trả lời — bạn có thể nói chen.' : 'Đang trả lời…',
       budget_paused: 'Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.',
-      stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
+      stopped: 'Đã dừng phiên. Bấm Bắt đầu để mở lại.',
       error: 'Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau.',
     }[trangThaiXuLy] ?? '–';
   }
@@ -710,10 +781,12 @@ function veXuLy() {
 const CAU_THONG_BAO = {
   budget_insufficient: 'Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời.',
   budget_unknown: 'Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền.',
-  llm_drain_incomplete: 'Một yêu cầu đã đóng trước khi có đủ số tiền. Có thể đã bị tính phí; tạm giữ mức trần.',
+  llm_drain_incomplete: 'Chi phí chưa được xác nhận đủ. Đang tạm tính cả khoản dự phòng; cần đối soát với shop.',
+  bad_packet: 'Dữ liệu gửi chưa hợp lệ. Thử lại thao tác vừa rồi.',
+  server_error: 'Máy chủ chưa xử lý được yêu cầu. Bạn có thể thử lại sau.',
   provider_error: 'Dịch vụ trả lời đang gặp lỗi. Bạn có thể thử lại sau.',
-  tts_fallback: 'Đang dùng giọng đọc dự phòng.',
-  tts_fallback_local: 'Đang dùng giọng đọc trong máy. Chất giọng có thể khác.',
+  tts_fallback: 'Đang dùng giọng đọc dự phòng. Chất giọng có thể khác.',
+  tts_fallback_local: 'Đang dùng giọng Piper trong máy. Chất giọng có thể khác.',
   tts_failed: 'Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới.',
   stt_dropped: 'Tôi chưa nghe rõ. Bạn nói lại câu vừa rồi nhé.',
   // ui-copy mục 12 (voice.md mục 13)
@@ -727,15 +800,29 @@ const CAU_THONG_BAO = {
   tts_local_recovering: 'Đang khôi phục giọng VieNeu trong máy.',
   tts_local_ready: 'Giọng VieNeu trong máy đã sẵn sàng.',
   tts_text_sent: 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.',
-  session_stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
+  session_stopped: 'Đã dừng phiên. Bấm Bắt đầu để mở lại.',
 };
+
+// Câu cho notice: theo mã (ui-copy); giọng dự phòng nêu engine đã xác nhận; too_large của câu hỏi giữ câu máy chủ
+// (có giới hạn ký tự); mã lạ dùng message của máy chủ.
+const TEN_GIONG_DU_PHONG = { openai: 'OpenAI', gemini: 'Gemini' };
+function cauThongBao(m) {
+  if (m.code === 'tts_fallback' && TEN_GIONG_DU_PHONG[m.engine]) {
+    return `Đang dùng giọng đọc dự phòng ${TEN_GIONG_DU_PHONG[m.engine]}. Chất giọng có thể khác.`;
+  }
+  if (m.code === 'too_large' || (m.code === 'bad_packet' && m.message === 'Chưa có câu hỏi để gửi.')) {
+    return m.message || 'Dữ liệu gửi quá lớn nên đã bỏ. Thử lại với nội dung ngắn hơn.';
+  }
+  return CAU_THONG_BAO[m.code] ?? m.message;
+}
 
 function veHeThong(h) {
   const loi = (h.problems ?? []).join('; ');
   $('den-he-thong').textContent = h.status === 'ready' ? 'Sẵn sàng'
-    : h.status === 'degraded' ? `Chạy được, có hạn chế: ${loi}`
-    : h.status === 'error' ? `Chưa dùng được phần nghe và đọc: ${loi}`
+    : h.status === 'degraded' ? 'Hệ thống chạy được nhưng có chức năng chưa sẵn sàng.'
+    : h.status === 'error' ? 'Phần nghe hoặc đọc chưa sẵn sàng. Nhờ người phụ trách kiểm tra.'
     : 'Đang khởi động phần nghe và đọc…';
+  $('den-he-thong').title = loi;   // chi tiết kỹ thuật chỉ ở gợi ý khi rê chuột, không ở dòng chính
 }
 
 function veChiPhi(m) {
@@ -782,7 +869,7 @@ function guiNgay(by) {
   dem.guiNgay++;
   tamThoi = 'Đã gửi câu hỏi.';
   anDemNguoc();
-  nhatKy(`Gửi ngay (${by}).`);
+  nhatKy('Đã gửi câu hỏi.');
   return true;
 }
 
@@ -853,7 +940,10 @@ const ketNoi = new KetNoi({
         : 'Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…';
     } else if (k === 'dung') {
       player.dung();
-      den.textContent = ma === 4001 ? 'Đã mở ở tab khác.' : `Kết nối bị từ chối (mã ${ma}).`;
+      den.textContent = { 4000: 'Chưa kết nối được do dữ liệu mở phiên không hợp lệ. Thử tải lại trang.',
+        4001: 'Phiên này đang được mở ở tab khác.',
+        4003: 'Trang này chưa được phép kết nối. Mở lại trang Live Assistant của máy.' }[ma]
+        ?? 'Chưa kết nối được. Kiểm tra trang đang mở rồi chọn Kết nối lại.';
       den.append(' ', Object.assign(document.createElement('button'), { textContent: 'Kết nối lại', onclick: () => ketNoi.mo() }));
     } else {
       den.textContent = 'Đang kết nối…';
@@ -1038,9 +1128,12 @@ const ketNoi = new KetNoi({
         for (const it of m.items ?? []) dongHoiThoai(it.turn, it.role).textContent = it.text + (it.interrupted ? ' (bị ngắt)' : '');
         break;
       case 'notice':
-        thongBao(CAU_THONG_BAO[m.code] ?? m.message);
+      {
+        const chu = cauThongBao(m);
+        thongBao(chu);
         dem.notice = [...(dem.notice ?? []), m.code].slice(-20);
-        nhatKy(`notice ${m.code}: ${m.message}`);
+        nhatKy(chu);
+      }
         break;
       default:
         break;
@@ -1126,6 +1219,8 @@ $('btn-chia-se').onclick = async () => {
 };
 $('btn-dung-chia-se').onclick = dungChiaSe;
 $('btn-kiem-con-tro').onclick = kiemConTro;
+$('btn-am-thu').onclick = phatAmThu;
+$('tb-loa').textContent = CHU_THIET_BI.loaMacDinh;
 $('btn-tam-nhin').onclick = () => datTamNhin(!mh.tamNhin, true);
 $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
 $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
@@ -1192,6 +1287,7 @@ function soDo() {
     bangTien: bangTien.soDo(),
     conTro: kiemCT.ketQua,
     caiDat: caiDat.soDo(),
+    kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
@@ -1207,11 +1303,11 @@ function taiSoDo() {
 
 // ---------- Khởi động ----------
 $('che-do').textContent = GIA
-  ? 'Chế độ NGUỒN GIẢ: hình từ tests/fixtures, tiếng là âm 220 Hz. Không dùng màn hình hay micro thật.'
+  ? 'Đang dùng nguồn thử: ảnh và âm thanh mẫu, không dùng màn hình hay micro thật.'
   : 'Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung. Mặc định không lưu hình màn hình trên máy.';
 capNhatNut();
 if (thamSo.get('ws') !== '0') ketNoi.mo();
-nhatKy(`Trang sẵn sàng${GIA ? ' (nguồn giả)' : ''}.`);
+nhatKy(`Trang sẵn sàng${GIA ? ' (nguồn thử)' : ''}.`);
 
 if (thamSo.get('tu_chay') === '1') {
   window.__laSanSang = (async () => { await chiaSe(); await batDau('button'); })();

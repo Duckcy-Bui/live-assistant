@@ -56,6 +56,18 @@ VoiceFactory = Callable[[VoiceHooks], VoiceLike]
 BrainFactory = Callable[["AppSession", VoiceLike], BrainLike]
 
 
+# ui-copy mục 16 / T5.25: chỉ nêu engine đã xác nhận; câu Piper chỉ khi engine=piper.
+TEN_GIONG_DU_PHONG = {"openai": "OpenAI", "gemini": "Gemini"}
+
+
+def cau_tts_fallback(engine: Any) -> str:
+    if engine == "piper":
+        return "Đang dùng giọng Piper trong máy. Chất giọng có thể khác."
+    ten = TEN_GIONG_DU_PHONG.get(engine)
+    return f"Đang dùng giọng đọc dự phòng {ten}. Chất giọng có thể khác." if ten else \
+        "Đang dùng giọng đọc dự phòng. Chất giọng có thể khác."
+
+
 def event_type(ev: Any) -> str:
     """VoiceEvent có thể là dict hoặc object có thuộc tính `type`."""
     return ev.get("type", "") if isinstance(ev, dict) else getattr(ev, "type", "")
@@ -596,9 +608,7 @@ class AppSession:
                 # L-12: TTS chuyển sang tầng dự phòng. Câu chữ theo docs/spec/ui-copy.md mục 5.
                 local = ev.get("engine") == "piper"
                 await self.send({"type": "notice", "level": "warn", "code": "tts_fallback_local" if local else "tts_fallback",
-                                 "engine": ev.get("engine"),
-                                 "message": "Đang dùng giọng đọc trong máy. Chất giọng có thể khác." if local
-                                 else "Đang dùng giọng đọc dự phòng."})
+                                 "engine": ev.get("engine"), "message": cau_tts_fallback(ev.get("engine"))})
             elif t == "voice.error" and ev.get("stage") == "tts":
                 await self.send({"type": "notice", "level": "warn", "code": "tts_failed",
                                  "message": "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."})
