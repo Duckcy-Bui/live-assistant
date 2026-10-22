@@ -173,6 +173,10 @@ class BrainSession(CommandRuntime):
         ev = ev if isinstance(ev, dict) else vars(ev)
         kind = ev.get('type')
         # Voice emit có thể gọi lại trong speech.cancel(); không giữ lock ở nhánh này.
+        if kind == 'voice.notice' and ev.get('code') == 'tts_text_sent':
+            turn = self.costs.text_sent(ev)
+            if turn is not None: await self._send_cost(turn)
+            return
         if kind == 'voice.cost':
             rid = ev.get('tts_request_id')
             if rid and rid not in self.tts_ids:

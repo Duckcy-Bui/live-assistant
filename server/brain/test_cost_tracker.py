@@ -140,6 +140,20 @@ class TurnCostTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.brain._cost()['hour_rate'],0)
 
 
+    async def test_shop_text_notice_survives_resume_without_inventing_cost(self):
+        await self.final(self.partial(turn=1)); await self.final(self.partial(turn=2))
+        before = self.brain._cost()['session']
+        notice = {'type':'voice.notice','code':'tts_text_sent','turn_id':1,
+                  'engine':'openai','request_id':self.voice.streams[0].request_id}
+        await self.brain.on_voice_event(notice)
+        await self.brain.on_voice_event(notice)
+        rows = self.brain._cost(include_rows=True)['rows']
+        self.assertTrue(rows[0]['tts_text_sent'])
+        self.assertFalse(rows[1]['tts_text_sent'])
+        self.assertEqual(self.brain._cost()['session'],before)
+        self.assertTrue(self.brain.resume_messages()[-1]['rows'][0]['tts_text_sent'])
+
+
 class CostBridgeTests(unittest.IsolatedAsyncioTestCase):
     from server.brain.test_commands import AppCommandTests as _fixtures
     setUp=_fixtures.setUp
