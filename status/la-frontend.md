@@ -23,3 +23,6 @@
 - 2026-10-22 21:07:37 +0700 — T5.4 xong phần mình: d225bdc. FakeVoice.finish_control cho la-brain T5.1: 63927e0. pytest 60/60, smoke Firefox 46/46, unit 19/19, prototype 10/10. Không tạo token thật trong test; không gán phím GNOME.
 - 2026-10-22 21:14:00 +0700 — bắt đầu chốt contract quan sát (T5.6) với la-brain
 - 2026-10-22 21:15:00 +0700 — T5.6: nháp contract quan sát ở websocket.md 4.14 (commit d794a40), chờ la-brain xác nhận rồi mới code server/app + web.
+- 2026-10-22 21:18:28 +0700 — Hướng dẫn gán 3 phím tắt GNOME cho chủ dự án: commit 5321a4b, server/app/README.md mục 'Cho chủ dự án: gán 3 phím tắt'. GỬI la-po: nhờ đưa vào docs/spec/user-guide.md (bảng Tên/Lệnh/Phím, kiểm thử, bảng lỗi). Lưu ý user-guide dòng 53–54 ghi 'bật lại bằng nút/phím tắt' cho Dừng phiên: phím tắt KHÔNG bật lại phiên đã dừng (chỉ nghe/nhìn trong phiên đang chạy). Không nhắn trực tiếp được la-po (không có trong danh sách phiên).
+- 2026-10-22 21:19:35 +0700 — T5.6 contract đã chốt với la-brain (4 chỉnh): commit 8ddbd61. Bắt đầu code server/app + web (mặc định tắt).
+- 2026-10-22 21:20:54 +0700 — T5.6 contract bổ sung bật/tắt: commit 4647ed3.
