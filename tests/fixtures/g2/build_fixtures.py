@@ -248,7 +248,7 @@ def main():
     # Gallery chỉ có ảnh/ID; đáp án không đi vào cửa sổ dùng làm nguồn chia sẻ.
     options = "".join(f'<option value="{name}.png">{html.escape(name)}</option>' for name in SCENES)
     gallery = '''<!doctype html><html lang="vi"><meta charset="utf-8"><title>Nguồn hình mẫu GĐ2</title>
-<style>body{margin:0;background:#dfe7f1;font:18px sans-serif}nav{padding:10px}img{display:block;max-width:100%;height:auto;margin:auto}</style>
+<style>html,body{height:100%}body{margin:0;background:#dfe7f1;font:18px sans-serif;display:flex;flex-direction:column}nav{padding:10px;flex:none}img{display:block;flex:1;min-height:0;width:100%;object-fit:contain}</style>
 <nav>Chỉ nguồn hình mẫu · <select id="pick">''' + options + '''</select></nav><img id="frame" alt="Nguồn hình mẫu">
 <script>const p=document.querySelector('#pick'),f=document.querySelector('#frame');function show(){f.src=p.value}p.onchange=show;show();</script></html>'''
     (ROOT / "viewer.html").write_text(gallery)

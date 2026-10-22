@@ -623,12 +623,14 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                       shop_gets_after_cases=guard.calls,
                       session_elapsed_s=monotonic()-session_start)
         if suite == 'continuous':
+            executed=sum(not r.get('no_target_turn',False) for r in results)
             report['continuity']={'session_count':len(report['session_ids']),
-                'connection_count':len(report.get('connections',[])), 'executed_cases':len(results),
+                'connection_count':len(report.get('connections',[])), 'executed_cases':executed,
+                'unrun_cases':sum(r.get('status')=='UNRUN' for r in results),
                 'elapsed_s':report['session_elapsed_s'], 'minimum_cases':30,'minimum_s':600,
                 'connection_closed_early':report['connection_closed_early'],
                 'one_connection':len(report.get('connections',[]))==1,
-                'time_and_count_met':len(results)>=30 and report['session_elapsed_s']>=600}
+                'time_and_count_met':executed>=30 and report['session_elapsed_s']>=600}
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     def admitted():

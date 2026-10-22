@@ -12,7 +12,7 @@ from tests.test_live_selftest import seed_ledger
 PLAN=json.loads((live.ROOT/'bench/plans/t4.56-continuous-30.json').read_text())
 
 
-@pytest.mark.parametrize('failure',[None,'connection_closed','shop_run_cap'])
+@pytest.mark.parametrize('failure',[None,'connection_closed','shop_run_cap','prelude_failed'])
 def test_30_turns_keep_one_connection_and_fake_clock_pacing(tmp_path, monkeypatch, failure):
     ledger,out=tmp_path/'ledger',tmp_path/'out.json';seed_ledger(ledger,10)
     state={'t':0.0,'opens':0,'turns':0,'gets':0,'pauses':[]}
@@ -26,6 +26,9 @@ def test_30_turns_keep_one_connection_and_fake_clock_pacing(tmp_path, monkeypatc
     async def run(c,case,mode,report,**kwargs):
         state['turns']+=1;state['t']+=1
         if failure=='connection_closed' and state['turns']==14: raise ConnectionError
+        if failure=='prelude_failed' and state['turns']==5:
+            return {'id':case['id'],'mode':mode,'status':'UNRUN','error':'prelude_failed',
+                    'no_target_turn':True,'scored':False}
         return {'id':case['id'],'mode':mode,'session_id':c.session_id,'turn':state['turns'],
                 'answer':'fake','scored':True,'sentences_total':1,'sentences_played':1,'seg_status':['played']}
     async def sleep(seconds):
@@ -46,6 +49,10 @@ def test_30_turns_keep_one_connection_and_fake_clock_pacing(tmp_path, monkeypatc
         assert len({x['turn'] for x in r['results']})==30
         assert all(x['session_id']=='one-session' for x in r['results'])
         assert state['gets']==30 and all(x==19 for x in state['pauses'][:30])
+    elif failure=='prelude_failed':
+        assert len(r['results'])==30 and 'stopped' not in r
+        assert c['executed_cases']==29 and c['unrun_cases']==1
+        assert not c['time_and_count_met'] # 30 dòng không có nghĩa 30 lượt đã hỏi
     else:
         assert r['stopped']==failure and not c['time_and_count_met']
         assert state['turns']==(14 if failure=='connection_closed' else 5)

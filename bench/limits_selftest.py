@@ -50,7 +50,8 @@ async def run_limit_case(api, case, mode, report, *, audio_source, audio_cache, 
         else:
             result=await ask(c,case,send_frame=cid not in ('L01','L02'))
             result.update(session_id=sid,scored=True,setup_before_question=before,
-                          welcome_controls=c.welcome.get('controls'))
+                          welcome_controls=c.welcome.get('controls'),
+                          context_prelude_turn=prelude.get('turn') if prelude else None)
             return result
     await asyncio.sleep(.05) # chờ handler disconnect bỏ frame trước handshake resume
     async with api.page_connection(report,resume={'session_id':sid,'last_turn':last_turn},
@@ -59,5 +60,6 @@ async def run_limit_case(api, case, mode, report, *, audio_source, audio_cache, 
         result.update(session_id=c.session_id,scored=True,resumed=c.welcome['resumed'],
             setup_before_question=before+[{'direction':'local_only','action':'disconnect_without_session_stop'}]
                 +list(c.page.setup_events), welcome_controls=c.welcome.get('controls'),
+            context_prelude_turn=last_turn,
             no_new_frame_after_resume=c.page.frame_seq==-1)
         return result
