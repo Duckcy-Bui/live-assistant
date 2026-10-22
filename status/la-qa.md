@@ -61,3 +61,7 @@
 - 2026-10-22T22:09:27+07:00 T4.25 testse05627c:162PASS(12budget+150voice). T4.29 pland11ce5b đãgửireview, HOLDchờT4.28+GOAPI/GPU. TiếpT5.13offline, khôngserver/GPU.
 
 - 2026-10-22T22:18:33+07:00 T4.30+planT4.29 377452f review:360PASSoffline;coralpin/freshsession/L33hai lượtsoảnh. ChưaAPI/GPU;tiếpT5.13offlinechờT4.31+GOmới.
+
+- 2026-10-22T22:20:45+07:00 T4.29 GOAPI+GPU22:20/SERVER_REV0b89d05;maincc1afa1 preflightcoral23entryOK,8770/GPUtrống,ledgerRO2117.53841đ. Bắt đầuusagebefore→server→22ca/2prelude,cap2000đ.
+
+- 2026-10-22T22:25:46+07:00 T4.29 vẫnchạyserver688008/PTY52318/bench8644;C04thinknhậntriggerđúng nhưngSonnetthuahedgeHaiku,10361ms. Chưalỗiruntimelặp/cap/Gemini. T5.13offline36PASS,đangdựng40fixture.
