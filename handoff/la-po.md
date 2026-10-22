@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 04:40:07 +0700.
+Cập nhật: 2026-10-23 04:53:48 +0700.
+
+## T4.81 xong — chỉ cherry-pick docs riêng (2026-10-23 04:53:48 +0700)
+
+- Commit **bcf014eadde3839bf32e640edbb2c61456d5ea78**, chỉ sửa **docs/spec/g2-readiness.md** và **docs/spec/g2-go-no-go.md**; nguồn main đối chiếu **2b3a464**. Chỉ cherry-pick commit docs này, không merge la-po vì v6 **c309ec6** còn là ứng viên đang đo.
+- G2-01 đạt tự test: T4.56/900346d, một WS trong 696,9 giây, 30/30 lượt, all_ok, 80+9 ACK. G2-02: C 0/20 và T4.56 0/30 lượt quá 6 giây tới byte TTS; chưa phải độ trễ nghe L-21. G2-03: C/T4.55/T4.56 đều −0,02%, unknown không tăng; tiền khớp ba báo cáo/snapshot.
+- G2-04 chưa đạt: C 17/20, giới hạn 7/10; ba critical giới hạn có STT đúng. G2-05: T4.58 9/9 nguồn giả, chưa portal/con trỏ thật. Soak 4/bf258f0 đạt chốt phát/tiền/cleanup, brain giả, 247 ACK; không thay độ đúng LLM/loa. Công cụ WER T4.70 đã kiểm, 2,4% là TTS trên 30 câu/379 từ; micro/giọng chủ dự án chưa đo.
+- **Mọi ô số D để trống**, chờ artifact và bài chấm; không điền C thay D. Cổng mời vẫn HOÃN vì G2-04. Buổi chủ dự án mới chốt giọng thật, loa/micro, portal, con trỏ, bàn phím và tiền buổi. Chưa nghiệm thu G2.
+- Đã đối chiếu raw C/T4.56, ba financial diff, commit trên main, 26 link/anchor, bảng D trống và profiles nguyên; diff/show đạt, worktree sạch. Chỉ docs, không API/GPU/server/8770/model/thiết bị/key, 0đ. Lệnh kiểm: git show --check bcf014e; đọc JSON bằng Python stdlib.
+- Tiếp: báo lead review/gộp docs riêng, chờ giao chấm D khi QA commit. Không tự đo hoặc dùng GO của QA.
 
 ## T4.79 xong — GIỮ NGOÀI MAIN, CHƯA ĐO (2026-10-23 04:40:07 +0700)
 
