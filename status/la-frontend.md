@@ -81,3 +81,5 @@
 - 2026-10-23 02:51:22 +0700 — T4.62 xong: 6e21449 (viewer lấp cửa sổ; đề xuất cạnh dài 1456 chưa bật).
 - 2026-10-23 02:56:34 +0700 — bắt đầu T4.64 (đối chiếu hướng dẫn với trang).
 - 2026-10-23 02:59:30 +0700 — T4.64 xong: d37eac8 (9 chỗ lệch hướng dẫn ↔ trang).
+- 2026-10-23 03:02:28 +0700 — bắt đầu T4.65 (Space/Enter sau khi bấm chuột; câu thinking_deep FakeBrain). Chỉ code + unit (Soak 4).
+- 2026-10-23 03:03:43 +0700 — T4.65 code: d26f8bd (unit 50/50). Chờ soak xong để chạy smoke.

@@ -94,3 +94,5 @@
 2026-10-23T02:41:32+07:00 — Xong T4.51/T4.52 f60bca6 trên5811957: 1012test+137subtestPASS/4GPUbỏqua; kiểmcuối61+15subtestPASS; lặp2caflaky50vòng/ca dướiCPUload100PASS. KhôngAPI/GPU. Bắt đầu T4.60 phần1+T4.61 offline;probe Haiku5.5 chờGO.
 
 2026-10-23T03:00:15+07:00 — Xong offline T4.60 phần 1 + T4.61, commit 9538a1e72047af68453086a99d96aa74132f6520, parent f60bca6; chờ review. 267 test + 154 subtest PASS 27,38 s. Nhóm giá từng model, preflight từ chối thiếu/sai giá; header_ms trace. Policy vẫn Haiku 4.5. T4.60 phần 2 chờ GO, chưa gọi API/pricing/usage, không key/GPU/8770.
+
+2026-10-23T03:02:19+07:00 — Bắt đầu T4.60 phần 2 theo GO lead03:01: đúng 1 POST Haiku5.5/ảnh docs-02 JPEG90/max_tokens60/cap20đ, usage trước/sau, key riêng; không retry/model khác/GPU/8770. Đã fast-forward worktree tới main a36de7c, không đổi code main. Sau probe sửa Timers.monotonic theo loop.time ở commit riêng.

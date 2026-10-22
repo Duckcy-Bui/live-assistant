@@ -108,3 +108,5 @@
 - 2026-10-23 02:40 T4.59 xong (f51bfe7): textnorm sửa 14 loại lỗi theo câu trả lời A+B, báo cáo docs/spike/textnorm-t4.59.md; voice 255, app 95 pass. Chờ la-lead xác nhận đổi cắt câu đầu. Đã báo la-lead
 - 2026-10-23 02:42 bắt đầu review chéo T4.51/T4.52 la-brain f60bca6 (offline)
 - 2026-10-23 02:58 review chéo T4.51/T4.52 (f60bca6): ĐẠT, 3 góp ý không chặn; đã báo la-lead
+- 2026-10-23 03:02 bắt đầu T4.67: review chéo runner T4.55/T4.56 của la-qa (4ed25b0), offline CPU nhẹ
+- 2026-10-23 03:04 T4.67 review runner T4.55/T4.56: 3 yêu cầu đạt; 1 lỗi tiền (thiếu shop_usage sau shutdown, live_selftest.py:704-707) + 3 nhẹ; đã báo la-lead
