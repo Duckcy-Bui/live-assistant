@@ -117,6 +117,32 @@ def test_hung_needs_previous_observation_not_mtime():
     assert wd.classify({"agent_status": "idle"}, "stable output", first, NOW + timedelta(minutes=21), PATTERNS)["state"] == "idle"
 
 
+@pytest.mark.parametrize("key", ["status_mtime_ns", "handoff_mtime_ns", "branch_commit"])
+def test_lane_metadata_activity_prevents_false_hung(key):
+    signals = dict(status_mtime_ns=1, handoff_mtime_ns=2, branch_commit="commit-a")
+    first = wd.classify({"agent_status": "working"}, "footer", {}, NOW, PATTERNS, signals)
+    signals = signals | {key: "changed"}
+    second = wd.classify({"agent_status": "working"}, "footer", first, NOW + timedelta(minutes=21), PATTERNS, signals)
+    assert second["state"] == "working"
+    assert second["last_output"] == first["last_output"]
+    assert second["last_activity"] > first["last_activity"]
+    assert wd.classify({"agent_status": "working"}, "footer", second, NOW + timedelta(minutes=40), PATTERNS, signals)["state"] == "working"
+    assert wd.classify({"agent_status": "working"}, "footer", second, NOW + timedelta(minutes=42), PATTERNS, signals)["state"] == "hung"
+
+
+def test_herdr_state_change_counts_as_activity():
+    first = wd.classify({"agent_status": "idle"}, "footer", {}, NOW, PATTERNS)
+    second = wd.classify({"agent_status": "working"}, "footer", first, NOW + timedelta(minutes=21), PATTERNS)
+    assert second["state"] == "working"
+
+
+def test_metadata_activity_does_not_confirm_quota_resume():
+    old = dict(quota_since=NOW.isoformat(), awaiting_reset=True, reset_digest=wd.output_digest("queued prompt"))
+    result = wd.classify({"agent_status": "working"}, "queued prompt", old, NOW, PATTERNS,
+                         dict(status_mtime_ns=123, branch_commit="new-commit"))
+    assert result["state"] == "quota" and "resumed_at" not in result
+
+
 def test_spinner_changes_are_not_new_output():
     assert wd.output_digest("result\n• Working (2m · esc to interrupt)") == wd.output_digest("result\n• Working (3m · esc to interrupt)")
 
@@ -190,6 +216,25 @@ def test_observe_logs_all_seven_but_never_prompts_or_reads_held(project):
     assert not any(c[0] == "prompt" for c in fake.calls)
     assert not (project / "ops/watchdog-state.json").exists()
     assert (project / "status/quota.md").read_text() == "# Quota\n"
+
+
+def test_observe_uses_only_allowed_lane_metadata(project, monkeypatch):
+    names = []
+    def signals(root, name):
+        names.append(name)
+        return dict(status_mtime_ns=1, handoff_mtime_ns=2, branch_commit="a")
+    monkeypatch.setattr(wd, "activity_signals", signals)
+    wd.run(project, OPS / "quota-patterns.txt", NOW, api=FakeHerdr(agents()))
+    assert set(names) == {"la-lead", "la-po", "la-qa"}
+
+
+def test_status_and_handoff_mtimes_are_collected_without_content(project):
+    (project / "status/la-qa.md").write_text("private-sentinel")
+    (project / "handoff").mkdir()
+    (project / "handoff/la-qa.md").write_text("private-sentinel")
+    result = wd.activity_signals(project, "la-qa")
+    assert isinstance(result["status_mtime_ns"], int) and isinstance(result["handoff_mtime_ns"], int)
+    assert result["branch_commit"] is None and "private" not in str(result)
 
 
 def test_lead_quota_routes_po_and_never_persists_pane_text(project):

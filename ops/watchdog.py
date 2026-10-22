@@ -109,19 +109,40 @@ def reset_time(signal, now):
     return when.isoformat()
 
 
-def classify(agent, output, old, now, patterns):
+def activity_signals(root, name):
+    """Chỉ metadata của lane được phép, không đọc nội dung status/handoff."""
+    def mtime(path):
+        try:
+            return path.stat().st_mtime_ns
+        except OSError:
+            return None
+    commit = None
+    if (root / ".git").exists():
+        try:
+            commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "--verify", f"refs/heads/{name}"],
+                                             text=True, stderr=subprocess.DEVNULL, timeout=3).strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return {"status_mtime_ns": mtime(root / "status" / f"{name}.md"),
+            "handoff_mtime_ns": mtime(root / "handoff" / f"{name}.md"), "branch_commit": commit}
+
+
+def classify(agent, output, old, now, patterns, signals=None):
     session = (agent.get("agent_session") or {}).get("value")
     if session and session != old.get("session_id"):
         old = {}
     digest = output_digest(output)
     changed = digest != old.get("digest")
     fresh = now.timestamp() if changed else old.get("last_output", now.timestamp())
-    record = dict(old, digest=digest, last_output=fresh)
+    status = agent.get("agent_status", "unknown")
+    activity = {"digest": digest, "agent_status": status, **(signals or {})}
+    active = activity != old.get("activity")
+    last_activity = now.timestamp() if active else old.get("last_activity", now.timestamp())
+    record = dict(old, digest=digest, last_output=fresh, activity=activity, last_activity=last_activity)
     if session:
         record["session_id"] = session
-    if changed:
+    if active:
         record.pop("hung_prompt", None)
-    status = agent.get("agent_status", "unknown")
     signal = quota_signal(output, patterns)
     # Reset cần output mới sau prompt VÀ trạng thái working, không chỉ prompt thành công.
     if old.get("awaiting_reset") and old.get("reset_digest") and digest != old["reset_digest"] and status == "working" and not signal:
@@ -142,7 +163,7 @@ def classify(agent, output, old, now, patterns):
         state = "blocked"
     elif status in {"idle", "done"}:
         state = "idle"
-    elif status == "working" and now.timestamp() - fresh > 1200:
+    elif status == "working" and now.timestamp() - last_activity > 1200:
         state = "hung"
     else:
         state = "working" if status == "working" else "unknown"
@@ -199,7 +220,7 @@ def run(root, patterns_path, now, notify=False, api=call_herdr):
         try:
             output = api("read", name, "--source", "recent-unwrapped")
             # CLI read hiện tại trả raw text; không lưu text xuống đĩa.
-            current[name] = classify(agent, output, state.get(name, {}), now, patterns)
+            current[name] = classify(agent, output, state.get(name, {}), now, patterns, activity_signals(root, name))
         except (subprocess.SubprocessError, ValueError):
             current[name] = dict(state.get(name, {}), state="error", reason="không đọc được pane")
     events = []
@@ -246,6 +267,7 @@ def run(root, patterns_path, now, notify=False, api=call_herdr):
                     record["hung_prompt"] = now.timestamp()
                     # Không coi echo của chính lời nhắc là agent đã trả lời.
                     record["digest"] = prompt_digests.get(name, record["digest"])
+                    record["activity"]["digest"] = record["digest"]
             elif now.timestamp() - last >= 600:
                 events.append(f"hung_escalate:{name}")
         else:
