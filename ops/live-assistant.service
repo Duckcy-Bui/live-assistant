@@ -20,7 +20,12 @@ Restart=on-failure
 RestartSec=5
 # 2 = lỗi cấu hình, 3 = cổng đã bị chiếm: sửa xong mới chạy lại, không thử liên tục. 75 = lỗi tạm (chưa có mạng): thử lại.
 RestartPreventExitStatus=2 3
-TimeoutStopSec=15
+# T4.45: khi dừng, systemd gửi SIGTERM cho MỌI tiến trình trong cgroup của unit (cả worker VieNeu, kể cả khi
+# tiến trình con tự tách nhóm/phiên), đợi TimeoutStopSec rồi SIGKILL phần còn lại. Không đổi sang process/mixed/none.
+KillMode=control-group
+SendSIGKILL=yes
+# Đủ cho máy chủ dừng phiên, trả GPU của worker và bỏ chặn ngủ (thường dưới 5 s); quá hạn thì bị KILL.
+TimeoutStopSec=20
 Environment=PYTHONUNBUFFERED=1
 UMask=0077
 NoNewPrivileges=yes
