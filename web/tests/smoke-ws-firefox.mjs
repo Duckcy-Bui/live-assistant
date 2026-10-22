@@ -4,7 +4,7 @@
 // Chạy:  node web/tests/smoke-ws-firefox.mjs        (~60 s; cần .venv có fastapi/uvicorn)
 //
 // Micro giả im lặng (mic_chu_ky=0); test tự "nói" bằng window.__laDieuKhien.noiGia(ms).
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -16,9 +16,13 @@ const CONG = Number(process.env.SMOKE_CONG || 8774);
 const PY = join(GOC, '.venv', 'bin', 'python');
 
 // Cấu hình tạm: cửa sổ chờ chốt lượt 1,5 s thay vì 5 s (L-17) cho test nhanh.
-const cauHinh = join(mkdtempSync(join(tmpdir(), 'la-cfg-')), 'config.toml');
+const thuMucCfg = mkdtempSync(join(tmpdir(), 'la-cfg-'));
+const cauHinh = join(thuMucCfg, 'config.toml');
+const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, không đụng ~/.config
 // half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n`);
+const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
+  { encoding: 'utf8' }).trim();
 const may = spawn(PY, ['-m', 'server.app', '--config', cauHinh, '--fake'], { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'] });
 await new Promise((ok, loi) => {
   const hen = setTimeout(() => loi(new Error('server/app không chạy sau 15 s')), 15000);
@@ -120,6 +124,20 @@ try {
   ghi(`Esc không dừng phiên (phiên ${s.phien}/${s.mayChuPhien}, micro mở ${s.micro.dangMo}, chia sẻ ${s.manHinh.dangChiaSe})`,
     s.phien === 'active' && s.mayChuPhien === 'active' && s.micro.dangMo && s.manHinh.dangChiaSe && !s.loaDangKeu);
   await chay("window.__laDieuKhien.datTamNghe(false, true); true");
+
+  // T5.4: phím tắt GNOME qua bin/la-ctl → controls by "shortcut" → trang đổi trạng thái
+  ghi(`la-ctl listen pause: "${laCtl('listen', 'pause')}"`, true);
+  ghi('phím tắt: trang hiện "Đã tạm dừng nghe", nút "Tiếp tục nghe"',
+    await choDen("document.getElementById('den-nghe').textContent === 'Đã tạm dừng nghe' && document.getElementById('btn-tam-nghe').textContent === 'Tiếp tục nghe'", 3));
+  laCtl('listen', 'resume');
+  ghi('phím tắt: tiếp tục nghe', await choDen("document.getElementById('den-nghe').textContent === 'Đang nghe'", 3));
+  laCtl('vision', 'toggle');
+  ghi('phím tắt: tạm dừng nhìn', await choDen("document.getElementById('den-nhin').textContent === 'Đã tạm dừng nhìn'", 3));
+  laCtl('vision', 'toggle');
+  laCtl('rechoose');
+  ghi(`phím tắt rechoose: "${await chu('thong-bao')}" + nút được làm nổi`,
+    await choDen("document.getElementById('btn-chia-se').classList.contains('nhac')", 3)
+    && (await chu('thong-bao')).startsWith('Bấm “Chọn lại cửa sổ”'));
 
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");

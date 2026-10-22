@@ -727,6 +727,13 @@ const ketNoi = new KetNoi({
         dem.ttsStop++;
         break;
       }
+      case 'rechoose_request':
+        // T5.4: phím tắt không mở được hộp thoại chia sẻ (cần thao tác của người dùng): chỉ nhắc bấm nút.
+        thongBao(mh.stream ? 'Bấm “Chọn lại cửa sổ” để chọn nội dung khác để chia sẻ.' : 'Bấm “Chia sẻ cửa sổ” để chọn cửa sổ hoặc màn hình.');
+        $('btn-chia-se').classList.add('nhac');
+        $('btn-chia-se').focus();
+        dem.nhacChonLai = (dem.nhacChonLai ?? 0) + 1;
+        break;
       case 'audio_device':
         tinhNang = { ...tinhNang, barge_in: !!m.barge_in };
         $('tai-nghe').checked = !!m.headphones;
@@ -783,6 +790,7 @@ $('btn-bat-dau').onclick = () => batDau('button');
 $('btn-dung-phien').onclick = () => dungPhien('button');
 $('btn-dung-tra-loi').onclick = () => dungTraLoi('button');
 $('btn-chia-se').onclick = async () => {
+  $('btn-chia-se').classList.remove('nhac');
   if (mh.stream) dungChiaSe();   // "Chọn lại cửa sổ"
   await chiaSe();
 };

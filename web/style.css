@@ -83,3 +83,4 @@ details main { margin-top: 12px; }
 .gioi-thieu { margin: 8px 0 0; padding-left: 20px; }
 .gioi-thieu li { margin: 2px 0; }
 #den-chi-phi-them { flex-basis: 100%; }
+button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }

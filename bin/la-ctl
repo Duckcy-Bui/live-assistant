@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Điều khiển Live Assistant từ phím tắt GNOME (T5.4). Gọi POST http://127.0.0.1:<port>/control.
+
+    bin/la-ctl listen toggle|pause|resume     # tạm dừng / tiếp tục nghe
+    bin/la-ctl vision toggle|pause|resume     # tạm dừng / tiếp tục nhìn
+    bin/la-ctl rechoose                       # nhắc bấm "Chọn lại cửa sổ" trên trang
+    bin/la-ctl --notify listen toggle         # hiện kết quả bằng thông báo GNOME (khi gọi từ phím tắt)
+
+Token đọc từ ~/.config/live-assistant/control-token (máy chủ tạo lần đầu chạy, quyền 600). Không in token.
+Cổng lấy từ [app].port của config/config.toml (mặc định 8770). Mã thoát: 0 được, 1 lỗi, 2 sai cú pháp.
+"""
+import argparse
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tomllib
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+GOC = Path(__file__).resolve().parent.parent
+TOKEN_HEADER = "X-LA-Control-Token"
+TEN = {"listen": "Nghe", "vision": "Nhìn"}
+TRANG_THAI = {"on": "đang bật", "paused": "đã tạm dừng", "off": "chưa chia sẻ cửa sổ"}
+
+
+def bao(msg: str, notify: bool, loi: bool = False) -> None:
+    print(msg, file=sys.stderr if loi else sys.stdout)
+    if notify and shutil.which("notify-send"):
+        subprocess.run(["notify-send", "--app-name=Live Assistant", "-u", "normal" if not loi else "critical",
+                        "Live Assistant", msg], check=False)
+
+
+def doc_token(path: Path) -> str:
+    st = path.stat()
+    if st.st_mode & (stat.S_IRWXG | stat.S_IRWXO):
+        raise SystemExit(f"{path} phải có quyền 600 (chmod 600 {path}).")
+    return path.read_text().strip()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="la-ctl", description="Điều khiển Live Assistant (phím tắt GNOME)")
+    ap.add_argument("--notify", action="store_true", help="hiện kết quả bằng notify-send")
+    ap.add_argument("--port", type=int, default=None)
+    ap.add_argument("--config", default=str(GOC / "config" / "config.toml"))
+    ap.add_argument("--token-file", default=os.environ.get("LA_CONTROL_TOKEN_FILE",
+                                                           "~/.config/live-assistant/control-token"))
+    ap.add_argument("target", choices=("listen", "vision", "rechoose"))
+    ap.add_argument("action", nargs="?", choices=("toggle", "pause", "resume"))
+    a = ap.parse_args()
+    if (a.target == "rechoose") != (a.action is None):
+        ap.error("listen/vision cần toggle|pause|resume; rechoose không có tham số")
+
+    port = a.port
+    if port is None:
+        cfg = Path(a.config)
+        port = tomllib.loads(cfg.read_text()).get("app", {}).get("port", 8770) if cfg.is_file() else 8770
+    token_path = Path(a.token_file).expanduser()
+    try:
+        token = doc_token(token_path)
+    except FileNotFoundError:
+        bao("Chưa có token. Hãy chạy Live Assistant (bin/live-assistant) ít nhất một lần.", a.notify, loi=True)
+        return 1
+
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{port}/control", method="POST",
+        data=json.dumps({"target": a.target, "action": a.action}).encode(),
+        headers={"Content-Type": "application/json", TOKEN_HEADER: token})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # không đi qua proxy
+    try:
+        with opener.open(req, timeout=3) as r:
+            body = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get("error", "")
+        except ValueError:
+            msg = ""
+        bao(f"Không thực hiện được: {msg or e.code}", a.notify, loi=True)
+        return 1
+    except (urllib.error.URLError, OSError):
+        bao(f"Live Assistant chưa chạy ở 127.0.0.1:{port}.", a.notify, loi=True)
+        return 1
+
+    if a.target == "rechoose":
+        bao("Đã nhắc trên trang: bấm “Chọn lại cửa sổ”.", a.notify)
+    else:
+        bao(f"{TEN[a.target]}: {TRANG_THAI.get(body['controls'][a.target], body['controls'][a.target])}", a.notify)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

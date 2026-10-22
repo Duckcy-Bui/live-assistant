@@ -16,6 +16,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import protocol as P
+from .control import TokenError, check_request, ensure_token, parse_command
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
 log = logging.getLogger("la.app")
@@ -40,6 +41,7 @@ class AppConfig:
     health_poll_s: float = 5.0
     features: dict = field(default_factory=lambda: {"barge_in": True})
     privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None})   # tên nơi nhận dữ liệu đang dùng thật
+    control_token_path: Path | None = None   # T5.4: file token cho POST /control; None = tắt endpoint
 
     @property
     def allowed_origins(self) -> set[str]:
@@ -264,6 +266,24 @@ class Hub:
                 del self.sessions[sid]
                 await s.close()
 
+    async def control(self, target: str, action: str | None) -> tuple[int, dict]:
+        """Lệnh từ phím tắt (bin/la-ctl) → controls by "shortcut", giống nút trên trang (T5.4)."""
+        session = next((s for s in self.sessions.values() if s.conn is not None and s.conn is self.active), None)
+        if session is None:
+            return 409, {"ok": False, "error": "Chưa có trang Live Assistant nào đang mở."}
+        if not session.active:
+            return 409, {"ok": False, "error": "Phiên đã dừng. Bấm “Bắt đầu” trên trang."}
+        if target == "rechoose":
+            # getDisplayMedia cần thao tác của người dùng: chỉ nhắc trên trang.
+            await session.send({"type": "rechoose_request", "by": "shortcut"})
+            return 200, {"ok": True, "controls": dict(session.controls)}
+        cur = session.controls[target]
+        if target == "vision" and cur == "off":
+            return 409, {"ok": False, "error": "Chưa chia sẻ cửa sổ."}
+        new = {"pause": "paused", "resume": "on"}.get(action) or ("paused" if cur == "on" else "on")
+        await session.set_controls(**{target: new}, by="shortcut")
+        return 200, {"ok": True, "controls": dict(session.controls)}
+
     async def shutdown(self) -> None:
         if self.active is not None:
             await self.active.close(P.CLOSE_GOING_AWAY, "shutdown")
@@ -300,6 +320,30 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
         h = await asyncio.to_thread(hub.health_full)
         return JSONResponse({"ready": bool(h.get("ready")), "status": h.get("status"), "problems": h.get("problems", [])},
                             status_code=200 if h.get("ready") else 503)
+
+    token = None
+    if cfg.control_token_path is not None:
+        try:
+            token = ensure_token(cfg.control_token_path)
+        except (TokenError, OSError) as e:
+            log.warning("Tắt điều khiển phím tắt: %s", e)   # lỗi không chứa token
+
+    @app.post("/control")
+    async def control_ep(request: Request):
+        deny = check_request(request.headers, token, cfg.port)
+        if deny is not None:
+            log.warning("Từ chối /control: %s", deny[1])
+            return JSONResponse({"ok": False, "error": deny[1]}, status_code=deny[0])
+        raw = await request.body()
+        try:
+            cmd = parse_command(json.loads(raw)) if len(raw) <= 1024 else None
+        except ValueError:
+            cmd = None
+        if cmd is None:
+            return JSONResponse({"ok": False, "error": "Lệnh không hợp lệ."}, status_code=400)
+        log.info("/control: %s %s", cmd[0], cmd[1] or "")
+        code, body = await hub.control(*cmd)
+        return JSONResponse(body, status_code=code)
 
     policy = csp(cfg.port)
 
