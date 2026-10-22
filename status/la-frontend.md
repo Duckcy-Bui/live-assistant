@@ -88,3 +88,4 @@
 - 2026-10-23 03:20:04 +0700 — bắt đầu T4.73 ([app].max_edge, mặc định 1280). Chỉ code + unit (Soak 4).
 - 2026-10-23 03:20:57 +0700 — T4.73 code: 0dee73d (unit 51, pytest cấu hình 2/2). Smoke chờ soak.
 - 2026-10-23 04:06:37 +0700 — T4.65+T4.73 đạt ở 0dee73d: unit 51, pytest 95+2, smoke-ws 100, smoke-firefox 16, smoke-a11y 20. Đã gửi lead.
+- 2026-10-23 06:10:36 +0700 — bắt đầu T4.87 (test_voice_session_that_qua_ws chập chờn).

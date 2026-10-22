@@ -121,3 +121,4 @@
 - 05:56 cron: la-voice review T4.85 + làm T4.86; la-brain chờ review; còn lại rảnh. Không quota/chặn. Chờ chủ dự án quyết định theo báo cáo sáng.
 - 06:00 kiểm team (watchdog): la-voice review T4.85; còn lại rảnh, chờ quyết định của chủ dự án.
 - 06:06 cron: la-voice sửa speaker.py (tầng TTS bị từ chối ngân sách phải sang tầng sau) để gộp cùng T4.85; còn lại rảnh. Không quota/chặn.
+- 06:10 kiểm team (watchdog): la-frontend T4.87; la-voice đưa ứng viên Haiku 5.5 lên main mới; còn lại rảnh, chờ chủ dự án.
