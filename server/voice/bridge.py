@@ -22,7 +22,7 @@ from typing import Any
 
 from .config import VoiceConfig
 from .session import VoiceSession
-from .speaker import BudgetGate, SpeechStream
+from .speaker import BudgetGate, SpeechStream, _flatten
 from .health import health, warmup
 from .stt import Stt
 from .tts import TtsEngine
@@ -98,6 +98,31 @@ class VoiceBridge:
 
     def set_half_duplex(self, on: bool) -> None:
         self.session.set_half_duplex(on)
+
+    # ---------- cài đặt chạy (T5.24, websocket.md 11.1) ----------
+
+    def _local_engines(self) -> list:
+        return [e for e in _flatten(self.session.engine) if isinstance(e, vieneu_local.VieneuLocalTts)]
+
+    def voice_catalog(self) -> list[dict]:
+        """Giọng VieNeu chọn được: [{'id', 'name'}], ID = tên đúng của gói (dùng được trong config). Chuỗi TTS
+        không có vieneu_local thì rỗng."""
+        if not self._local_engines():
+            return []
+        return [{'id': v, 'name': v} for v in vieneu_local.VOICES]
+
+    def apply_settings(self, values: dict) -> set[str]:
+        """{'tts_voice': id | None}: đổi giọng VieNeu của phiên này, áp từ câu bắt đầu tổng hợp sau lúc gọi (câu đang
+        đọc giữ giọng cũ). None = giọng trong config. ID lạ hoặc chuỗi không có VieNeu thì không áp. Trả các khoá đã áp."""
+        applied: set[str] = set()
+        if 'tts_voice' in values:
+            v = values['tts_voice']
+            engines = self._local_engines()
+            if engines and (v is None or v in vieneu_local.VOICES):
+                for e in engines:
+                    e.voice = v
+                applied.add('tts_voice')
+        return applied
 
     def set_budget(self, budget: BudgetGate | None) -> None:
         """Brain gọi sau khi tạo: mọi request TTS từ lượt sau sẽ xin ngân sách qua sổ này."""
