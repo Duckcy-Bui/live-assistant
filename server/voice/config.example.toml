@@ -1,0 +1,52 @@
+# Mục [voice] và [tts] cho config/config.toml (L-24). la-voice sở hữu hai mục này; la-brain viết loader chung.
+# Bỏ khoá nào thì dùng mặc định trong server/voice/config.py. File chỉ chứa ĐƯỜNG DẪN tới key, không chứa key.
+
+[voice]
+half_duplex = true               # true khi dùng loa (L-09); tai nghe có thể đặt false (xem docs/spike/full-duplex-plan.md)
+speculative_stt = true           # L-17
+end_of_turn_silence_ms = 5000    # L-17: im lặng chừng này mới chốt lượt
+commit_words = ["xong", "hết"]   # nói đứng riêng ở cuối câu để gửi ngay
+max_partials_per_turn = 4        # L-22
+max_turn_s = 120
+log_text = false                 # không ghi chữ người dùng vào trace
+# vad_trace_path = "data/traces/vad.jsonl"   # chỉ bật khi đo GĐ3 (chỉ có số, không audio, không chữ)
+
+[voice.vad]
+threshold = 0.5
+neg_threshold = 0.35
+min_speech_ms = 200
+min_speech_ms_while_speaking = 300
+early_stt_ms = 450
+settle_ms = 700                  # L-22
+
+[voice.stt]
+model = "large-v3-turbo"
+compute_type = "float16"         # "int8_float16" nếu cần nhường VRAM (1,1 GB thay vì 2,1 GB)
+beam_size = 5
+language = "vi"
+# models_dir = "/home/duckcy/work/live-assistant/models"
+
+[tts]
+base_url = "https://api.shopaikey.com"
+key_path = "~/.config/shopaikey/key"
+timeout_s = 6
+max_inflight = 2
+first_clause_min_chars = 25
+prefetch_segments = 1
+
+# Chuỗi dự phòng L-12, theo thứ tự: engine chính trước.
+[[tts.chain]]
+engine = "openai"
+model = "gpt-4o-mini-tts"
+voice = "coral"                  # L-05
+instructions = "Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải."
+
+[[tts.chain]]
+engine = "gemini"
+model = "gemini-2.5-flash-preview-tts"
+voice = "Kore"
+
+[[tts.chain]]
+engine = "piper"
+model = "vi_VN-vais1000-medium"
+local_dir = "~/.cache/piper"

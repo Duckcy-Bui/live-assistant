@@ -50,6 +50,7 @@ class TtsConfig:
     voice: str = 'coral'
     instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
     base_url: str = 'https://api.shopaikey.com'
+    key_path: str = '~/.config/shopaikey/key'   # chỉ ĐƯỜNG DẪN tới key (L-24), không bao giờ là key
     local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
@@ -102,3 +103,41 @@ class VoiceConfig:
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])
         return cfg
+
+    @classmethod
+    def from_toml(cls, data: dict) -> VoiceConfig:
+        """Đọc config/config.toml đã parse (L-24): mục [voice] (gồm [voice.vad], [voice.stt]) và mục [tts].
+
+        [tts] có các khoá chung (base_url, key_path, timeout_s, max_inflight, first_clause_min_chars,
+        prefetch_segments) và [[tts.chain]]: danh sách engine theo thứ tự dự phòng, phần tử đầu là engine chính.
+        Mỗi phần tử: engine, model, voice, instructions, local_dir (Piper).
+        """
+        voice = dict(data.get('voice', {}))
+        tts = data.get('tts')
+        if tts is not None:
+            voice['tts'] = tts_from_section(tts)
+        cfg = cls.from_dict({k: v for k, v in voice.items() if k != 'tts'})
+        if 'tts' in voice:
+            cfg.tts = voice['tts'] if isinstance(voice['tts'], TtsConfig) else TtsConfig.from_dict(voice['tts'])
+        return cfg
+
+
+def tts_from_section(sec: dict) -> TtsConfig:
+    """[tts] + [[tts.chain]] -> TtsConfig lồng nhau qua .fallback. Không có chain thì đọc như một engine."""
+    common = {k: v for k, v in sec.items() if k != 'chain'}
+    chain = sec.get('chain')
+    if not chain:
+        return TtsConfig.from_dict(common)
+    known = {f.name for f in fields(TtsConfig)} - {'fallback'}
+    node = None
+    for item in reversed(chain):
+        kw = {k: v for k, v in {**common, **item}.items() if k in known}
+        kw.setdefault('instructions', '')
+        node = TtsConfig(**kw, fallback=node)
+    return node
+
+
+def load_voice_config(path: str | Path) -> VoiceConfig:
+    import tomllib
+    with open(path, 'rb') as f:
+        return VoiceConfig.from_toml(tomllib.load(f))

@@ -41,7 +41,7 @@ class TtsEngine(Protocol):
 KeyProvider = Callable[[], str]
 
 
-def read_shop_key() -> str:
-    """Đọc key ShopAIKey. Tạm thời đặt ở đây; sẽ thay bằng hàm đọc key dùng chung của brain/config."""
-    with open(os.path.expanduser(KEY_PATH)) as f:
+def read_shop_key(path: str = KEY_PATH) -> str:
+    """Đọc key ShopAIKey từ đường dẫn trong cấu hình ([tts].key_path, L-24). Không in, không log."""
+    with open(os.path.expanduser(path)) as f:
         return f.read().strip()
