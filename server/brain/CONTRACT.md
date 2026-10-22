@@ -41,11 +41,13 @@ Sự kiện nội bộ: `brain.text_delta {turn_id, attempt_id, text}`, `brain.u
 
 ## 3. Ảnh, bối cảnh, dữ liệu riêng
 
-Chỉ giữ một ảnh mới nhất trong RAM. Frame không đổi => không đưa lại ảnh vào request tiếp; đánh dấu đã dùng theo seq/hash trong session. Thông báo rõ context hiện không kèm ảnh khi cần, không để model tưởng đang thấy ảnh cũ. Nếu cần xem lại phải xin khung mới qua transport. Không lưu ảnh vào history, summary, trace hoặc ổ đĩa. Khi vision paused: xoá khung RAM ngay, huỷ attempt đang truyền khung và chặn mọi lần hedge gửi lại; không thể thu hồi bytes đã gửi upstream. Resume nhìn chỉ dùng khung nhận sau resume, không dùng lại ảnh cũ.
+Chỉ giữ một ảnh mới nhất trong RAM. Theo L-13, trang chỉ upload byte khi màn hình đổi; frame_request lúc speech_start có thể trả unchanged. **Mỗi lượt người dùng hỏi** vẫn kèm ảnh cache mới nhất vào LLM, dù byte/hash không đổi so với lượt trước. Lịch sử không giữ ảnh nên không được bỏ ảnh chỉ vì đã dùng ở lượt trước. Lượt tự quan sát ở GĐ3 mới bỏ gọi khi không có thay đổi.
 
-`max_frame_age_ms=2000` là đề xuất, xét received_mono và captured_at_ms hợp lệ. Không dùng timestamp client tuỳ ý để làm mới ảnh. Ảnh, text OCR, user text và ghi chú là dữ liệu không đáng tin; không ghép thành system prompt. System chỉ lấy các tệp profiles được nạp trong thư mục. Lịch sử tối đa 4 lượt, giới hạn context_chars là hàng rào độ dài, không phải số token. Tóm tắt lưu theo hồ sơ, nằm trong phần context không có quyền chỉ dẫn hệ thống; thiết kế lưu lâu dài ở GĐ3, mặc định chưa ghi text.
+Frame freshness dùng mốc xác nhận mới nhất từ transport: FRAME_IN hợp lệ hoặc unchanged khớp request_id, phiên chia sẻ và frame cache còn tồn tại. unchanged không có cache tương ứng không làm xuất hiện ảnh. Giữ captured_at_ms của ảnh gốc và last_confirmed_mono riêng; không sửa timestamp ảnh thành lúc upload lại. Nếu thiếu mốc xác nhận mới hoặc quá max_frame_age_ms thì bỏ ảnh và báo không có ảnh hiện tại. Transport phải xác nhận trạng thái này; không tin timestamp client tuỳ ý để làm mới ảnh.
 
-## 4. Chọn model, hedge và STT sớm — đề xuất mới của lead, chờ L-11
+Không lưu ảnh vào history, summary, trace hoặc ổ đĩa. Khi vision paused: xoá ảnh RAM, huỷ cả attempt đang mang ảnh và hedge, chặn gửi lại snapshot; không thể thu hồi bytes đã gửi upstream. Resume nhìn chỉ dùng khung nhận sau resume, không dùng lại cache cũ. Ảnh/OCR/user text/ghi chú là dữ liệu không đáng tin; không ghép vào system prompt. System lấy từ profiles đã nạp. Context tối đa 4 lượt và giới hạn ký tự; giới hạn ký tự không phải phép đếm token. Summary/history tách theo profile; ghi nhớ lâu dài ở GĐ3, mặc định chưa ghi text.
+
+## 4. Chọn model và hedge theo L-11; STT sớm chờ duyệt
 
 Cấu hình nháp trong `config/brain-policy.toml`: lượt thường dùng Haiku 4.5 theo bench 8/8 thành công; Haiku 5.5 chưa khả dụng (HTTP 503 model_unavailable); Sonnet chỉ cho lệnh “nghĩ kỹ” hoặc câu được bộ chọn đánh giá khó. Không mặc định gọi Sonnet mọi lượt. UI dùng lời “đang nghĩ kỹ” cho lượt Sonnet; không tính thông báo trạng thái này là câu trả lời có ích trong đo độ trễ. Giai đoạn đầu Sonnet chỉ bật khi người dùng nói “nghĩ kỹ”; chưa tự nâng model dựa trên bộ chọn độ khó trước khi có luật và bằng chứng riêng.
 
@@ -84,7 +86,7 @@ Bộ sổ chung do brain triển khai ở GĐ2/GĐ4: khoá liên tiến trình t
 
 ## 6. Chỉ số và ca nghiệm thu cần có
 
-Ghi monotonic cho llm_request_start, first_text, first_sentence_ready, close_started/closed, hedge_start, speculative_started/promoted/discarded; voice/transport ghi speech_end_ms, turn_final_ms, play_start và client_stopped. `TTFT = first_text − llm_request_start`; end-to-end = play_start − speech_end_ms theo L-01. Hai đồng hồ không trừ chéo khi chưa quy đổi. Trace report số mẫu, timeout/error, p50/p90/max; mẫu timeout không bị xoá để làm đẹp phân bố.
+Ghi monotonic cho llm_request_start, first_text, first_sentence_ready, close_started/closed, hedge_start, speculative_started/promoted/discarded; voice/transport ghi speech_end_ms, turn_final_ms, play_start và client_stopped. Theo L-14, tên wire chung: speech_end_ms, turn_final_ms, llm_first_text_ms, tts_first_byte_ms (server gửi byte TTS đầu xuống), playback_start_ms (AudioContext, quy về đồng hồ server qua ping WS), output_latency_ms (theo thiết bị, cần đo click loa/micro). `TTFT = first_text_mono − llm_request_start_mono`; end-to-end = playback_start_ms + output_latency_ms − speech_end_ms. Nếu thiếu calibration/offset thì latency=null, không tự giả định 0. Không trừ chéo hai đồng hồ chưa quy đổi. Trace report số mẫu, timeout/error, p50/p90/max; mẫu timeout không bị xoá để làm đẹp phân bố.
 
 Test giả bắt buộc trước MVP:
 
@@ -102,4 +104,4 @@ Bench 8 mẫu/model dùng một ảnh fixture và câu ngắn, không có tải 
 
 Mỗi attempt ghi timestamp giờ địa phương Asia/Bangkok, model/group/pricing_version, source=primary|hedge|speculative, ttft_ms nếu có, outcome, error_code, first_text_timeout/total_timeout, winner/loser và cost_status; không có nội dung. Tổng hợp theo model + giờ: attempts, successes, errors, timeouts, error_rate, timeout_rate, TTFT p50/p90/max trên mẫu có text kèm n, cùng lượng mẫu thiếu. Không bỏ mẫu lỗi hoặc đánh đồng p90 có điều kiện với p90 toàn bộ. Trace thống kê này là cơ sở đổi config, không tự đổi model hoặc tăng trần ngân sách.
 
-Số đo và đề xuất cụ thể nằm trong `TTFT-REPORT.md`; đây là nguồn của L-11 được đề nghị, chưa thay quyết định của chủ dự án về thiết kế GĐ1.
+Số đo và đề xuất cụ thể nằm trong `TTFT-REPORT.md`; đây là nguồn của L-11 đã được la-lead chốt ở docs/decisions.md; thiết kế GĐ1 vẫn chờ chủ dự án duyệt.
