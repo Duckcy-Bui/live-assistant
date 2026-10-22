@@ -102,6 +102,19 @@ class BudgetLedger(ObserveAccounting):
                 "unknown_vnd": float(sum((money(r[1]) for r in rows if r[2] in {"reserved", "unknown"}), Decimal(0))),
                 "requests": {r[0]: {"vnd": float(money(r[1])), "status": r[2]} for r in rows}}
 
+    def cost_snapshot(self, request_ids):
+        """Dòng của phiên qua nửa đêm + tổng giờ trượt toàn ledger; chỉ đọc metadata."""
+        ids = list(request_ids)
+        rows = []
+        with self._connect() as conn:
+            for offset in range(0, len(ids), 500):
+                chunk = ids[offset:offset + 500]
+                marks = ','.join('?' for _ in chunk)
+                rows.extend(conn.execute(f'SELECT id,amount,status FROM requests WHERE id IN ({marks})', chunk))
+            hour = self._rolling_amount(conn, 3600)
+        return {'hour_rate': float(hour), 'requests': {
+            rid: {'vnd': amount, 'status': status} for rid, amount, status in rows}}
+
 
 class TurnBudgetGate:
     """L-22/L-27: cùng bucket cho mọi revision/LLM/TTS của một lượt, trước promote."""

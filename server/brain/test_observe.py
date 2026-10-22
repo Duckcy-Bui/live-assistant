@@ -148,6 +148,10 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('quyet_dinh',self.voice.streams[0].text)
         done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
         self.assertEqual(done['source'],'observe')
+        row=self.brain._cost()['last']
+        self.assertEqual(row['turn'],done['turn'])
+        self.assertGreater(row['llm_vnd'],0); self.assertGreater(row['tts_vnd'],0)
+        self.assertEqual(row['total_vnd'],self.ledger.snapshot()['total_vnd'])
         self.assertIn('observe_eligible_ms',done['timing'])
         self.assertNotIn('turn_final_ms',done['timing'])
         self.assertEqual(self.brain.history[0]['kind'],'observe')
@@ -169,6 +173,8 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.provider.calls),1)
 
     async def test_idle_and_both_quiet_windows_and_candidate_expiry(self):
+        from server.brain.testing_timers import ManualTimers
+        self.engine.timers=ManualTimers() # frame/cooldown dùng self.clock; deadline LLM chỉ tiến khi test cho phép.
         self.voice.state='speaking'
         await self.candidate(); self.assertIsNone(self.obs.task)
         self.clock.advance(120)
@@ -237,15 +243,16 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.voice.streams),1)
 
     async def test_expired_frame_recheck_max_two_and_no_wrong_image_speech(self):
+        from server.brain.testing_timers import ManualTimers
+        self.engine.timers=ManualTimers()
         self.provider.answer=SPEAK
         self.provider.after_reply=lambda:self.clock.advance(3)
         await self.candidate(); await self.finish()
         self.assertEqual(len(self.frames),2)
         self.assertEqual(len(self.voice.streams),1)
-        await self.next_candidate(seconds=180)
-        # thứ hai đã bắt đầu task nhưng chưa chạy, đổi image khi provider trả JSON
         def change(): self.clock.advance(3); self.image=b'changed-during-model'
-        self.provider.after_reply=change
+        self.provider.after_reply=change # cấu hình trước khi tạo task, không dựa vào scheduling.
+        await self.next_candidate(seconds=180)
         await self.finish()
         self.assertEqual(len(self.voice.streams),1)
 
@@ -420,6 +427,10 @@ class ObserveAppTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.audio)
         done=[m for m in self.sent if m['type']=='assistant_done'][-1]
         self.assertEqual(done['source'],'observe')
+        row=self.brain._cost()['last']
+        self.assertEqual(row['turn'],done['turn'])
+        self.assertGreater(row['llm_vnd'],0); self.assertGreater(row['tts_vnd'],0)
+        self.assertEqual(row['total_vnd'],self.ledger.snapshot()['total_vnd'])
         self.assertEqual(done['sentences_played'],1)
         self.assertNotIn('turn_final_ms',done['timing'])
         self.assertFalse([m for m in self.sent if m['type']=='user_text'])

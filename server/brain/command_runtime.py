@@ -21,6 +21,9 @@ class CommandRuntime:
         await self.ctx.send({'type': 'notice', 'level': 'info', 'code': 'voice_command', 'message': reply})
         if self.ctx.active:
             self.voice.finish_control(ev['turn'])
+        self.costs.touch(ev['turn'])
+        self.costs.turns[ev['turn']]['completed'] = True
+        await self._send_cost(ev['turn'])
 
     async def _control_reply(self, ev, reply, *, speak=True, wait_for_frame=False):
         if not speak or not self.ctx.active or self.engine.budget.snapshot()['blocked']:

@@ -22,9 +22,11 @@ class FakeProvider:
         self.fail_after_text = fail_after_text
         self.calls = 0; self.active = 0; self.peak = 0; self.closed = 0
         self.release = asyncio.Event()
+        self.two_active = asyncio.Event()
     async def stream(self, model, prompt, **kwargs):
         index = self.calls; self.calls += 1
         self.active += 1; self.peak = max(self.peak, self.active)
+        if self.active >= 2: self.two_active.set()
         try:
             try: await asyncio.wait_for(self.release.wait(), self.delays[index])
             except TimeoutError: pass
@@ -79,7 +81,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_cancel_drains_requests_and_uses_final_usage(self):
         p = FakeProvider([10, 10]); engine = self.engine(p)
         task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
-        await asyncio.sleep(.07); task.cancel()
+        await asyncio.wait_for(p.two_active.wait(),3); task.cancel()
         with self.assertRaises(asyncio.CancelledError): await task
         self.assertEqual(p.active, 2)
         self.assertEqual(self.ledger.snapshot()["unknown_vnd"],40)
