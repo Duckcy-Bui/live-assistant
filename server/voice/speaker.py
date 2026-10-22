@@ -68,7 +68,12 @@ class SpeechResult:
     reason: str | None = None
     timing: dict = field(default_factory=dict)   # mốc L-14 (giờ Unix ms, đồng hồ máy chủ)
     deferred: int = 0                             # L-27: câu soạn sẵn bị trần lượt từ chối, đã hoãn tới promote
-    failed_segs: list = field(default_factory=list)   # câu không phát được chút audio nào (để đếm câu mất)
+    failed_segs: list = field(default_factory=list)   # câu không phát được chút audio nào vì TTS lỗi / hết tiền
+    # Trạng thái từng câu: 'played' (trang báo phát hết) | 'partial' (dừng giữa câu) | 'unacked' (đã gửi audio,
+    # trang chưa báo) | 'failed' (TTS lỗi / hết tiền) | 'cancelled' (lượt bị huỷ trước khi câu có audio) |
+    # 'pending' (chưa xong khi kết thúc). Lý do huỷ cả lượt nằm ở `reason`.
+    seg_status: list = field(default_factory=list)
+    unplayed_segs: list = field(default_factory=list)  # mọi câu không phải 'played'
 
 
 class _Race:
@@ -451,6 +456,17 @@ class SpeechStream:
             except asyncio.TimeoutError:
                 return
 
+    def _seg_status(self, s: _Seg) -> str:
+        if s.client == 'end':
+            return 'played'
+        if s.client == 'stopped' or (s.client == 'start' and self.cancelled):
+            return 'partial'
+        if s.samples:
+            return 'unacked'
+        if s.error:
+            return 'failed'
+        return 'cancelled' if self.cancelled else 'pending'
+
     def _spoken(self) -> tuple[str, int]:
         parts, played = [], 0
         for s in self.segs:
@@ -473,7 +489,9 @@ class SpeechStream:
         spoken, played = self._spoken()
         res = SpeechResult(self.turn_id, completed and not self.cancelled, spoken, len(self.segs), played,
                            round(self.cost_vnd, 3), self.cost_unknown, self.cancelled, dict(self.timing),
-                           self.deferred, [s.idx for s in self.segs if s.error and not s.samples])
+                           self.deferred, [s.idx for s in self.segs if s.error and not s.samples],
+                           st := [self._seg_status(s) for s in self.segs],
+                           [i for i, x in enumerate(st) if x != 'played'])
         self._result.set_result(res)
         await self.emit({'type': 'assistant.speech_done', **asdict(res)})
 

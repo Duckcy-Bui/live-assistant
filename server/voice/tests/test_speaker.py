@@ -436,3 +436,35 @@ def test_error_before_first_byte_skips_wait():
     h, res, timing, _ = run_hedge([a, b])
     lat = timing['tts_api_first_byte_ms'] - timing['tts_request_ms']
     assert lat < 80, 'lỗi ngay thì sang tầng sau ngay, không chờ mốc hedge'
+
+
+# ---------- đếm câu chưa phát (baseline N01: huỷ ở chốt chặn 12 s trước khi có audio) ----------
+
+def test_cancel_before_any_audio_marks_segments_cancelled():
+    async def go():
+        h = Harness(Delayed('openai', None), TtsConfig(engine='fake', timeout_s=30, hedge_first_s=(), hedge_rest_s=()))
+        s = h.start()
+        s.feed('Câu một. Câu hai. Câu ba.')
+        s.end()
+        await asyncio.sleep(0.05)
+        await s.cancel('timeout')          # brain huỷ ở chốt chặn 12 s
+        return await s.done()
+    r = run(go())
+    assert r.sentences_total == 3 and r.sentences_played == 0 and r.failed_segs == []
+    assert r.seg_status == ['cancelled'] * 3 and r.unplayed_segs == [0, 1, 2] and r.reason == 'timeout'
+
+
+def test_seg_status_mixed():
+    async def go():
+        h = Harness(SlowFake(), auto_ack=False)
+        s = h.start()
+        s.feed('Câu một. Câu hai. Câu ba.')
+        s.end()
+        while sum(m['type'] == 'tts_end' for m in h.controls) < 3:
+            await asyncio.sleep(0.01)
+        s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 0, 'state': 'end', 'played_ms': 100})
+        s.on_client({'type': 'tts_state', 'turn': 7, 'seg': 1, 'state': 'start'})
+        await s.cancel('barge_in')
+        return await s.done()
+    r = run(go())
+    assert r.seg_status == ['played', 'partial', 'unacked'] and r.unplayed_segs == [1, 2]
