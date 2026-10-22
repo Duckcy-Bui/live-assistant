@@ -93,6 +93,16 @@ try {
     [`có tín hiệu (mức ${micro.dbCuoi} dBFS)`, micro.dbCuoi !== null],
     [`không có lỗi/cảnh báo trong console trang`, loiTrang.length === 0],
   ];
+  // S3: tạm dừng nhìn và tạm dừng nghe phải ngừng lấy khung và ngừng gói âm thanh ngay.
+  await chay(ctx, "document.getElementById('btn-tam-nhin').click(); document.getElementById('btn-tam-nghe').click(); true");
+  await ngu(500);
+  const truoc = JSON.parse(await chay(ctx, 'JSON.stringify(window.__laSoDo())'));
+  await ngu(3000);
+  const sau = JSON.parse(await chay(ctx, 'JSON.stringify(window.__laSoDo())'));
+  kiem.push(
+    [`tạm dừng nhìn: số lần lấy mẫu đứng yên (${truoc.manHinh.soMau} → ${sau.manHinh.soMau})`, sau.manHinh.soMau === truoc.manHinh.soMau],
+    [`tạm dừng nghe: số gói đứng yên (${truoc.micro.soGoi20ms} → ${sau.micro.soGoi20ms})`, sau.micro.soGoi20ms === truoc.micro.soGoi20ms],
+  );
   for (const [ten, dat] of kiem) console.log(`${dat ? 'ĐẠT ' : 'HỎNG'}  ${ten}`);
   if (loiTrang.length) console.log(loiTrang.join('\n'));
   console.log(JSON.stringify({ trinhDuyet: sd.trinhDuyet, giayChay: sd.giayChay, manHinh: { ...m, cacKhung: m.cacKhung }, micro }, null, 2));

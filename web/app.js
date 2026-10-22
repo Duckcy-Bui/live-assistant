@@ -39,8 +39,8 @@ const mh = {
   cacKhung: [],          // {t, byte, rong, cao, doi, lyDo, msMaHoa}: chỉ số đo, không có ảnh
   thoiDiemGui: [],
   urlXemTruoc: null,
-  hen: null,
   henPhut: null,
+  nguon: null,           // {rong, cao, displaySurface, cursor}: không giữ tên cửa sổ để file số đo không lộ tiêu đề
 };
 const canvasGui = document.createElement('canvas');
 const ctxGui = canvasGui.getContext('2d');
@@ -98,6 +98,7 @@ async function chiaSe() {
   const st = track.getSettings();
   $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${st.displaySurface ?? 'displaySurface không rõ'}`;
   $('mh-con-tro').textContent = st.cursor ?? 'trình duyệt không báo (xem ảnh xem trước)';
+  mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
   track.addEventListener('ended', () => { nhatKy('Nguồn chia sẻ đã dừng (từ hệ thống hoặc trình duyệt).'); dungChiaSe(); });
 
   mh.video = document.createElement('video');
@@ -111,7 +112,7 @@ async function chiaSe() {
   Object.assign(mh, { thuDaGui: null, thuTruoc: null, lucGui: -Infinity, lucBatDauDoi: null });
   nhip.postMessage({ chuKyMs: cfg.chuKyMs });
   mh.henPhut = setInterval(baoCaoPhut, 60000);
-  nhatKy(`Bắt đầu chia sẻ: ${$('mh-nguon').textContent}. Chu kỳ ${cfg.chuKyMs} ms, ngưỡng ${(cfg.nguongTiLe * 100).toFixed(1)}%.`);
+  nhatKy(`Bắt đầu chia sẻ: ${st.width}×${st.height}. Chu kỳ ${cfg.chuKyMs} ms, ngưỡng ${(cfg.nguongTiLe * 100).toFixed(1)}%.`);
   $('mh-trang-thai').textContent = 'đang nhìn';
   $('btn-chia-se').disabled = true;
   for (const id of ['btn-dung-chia-se', 'btn-tam-nhin', 'btn-gui-ngay']) $(id).disabled = false;
@@ -351,8 +352,7 @@ function soDo() {
     cauHinh: cfg,
     giayChay: Number(giayChay.toFixed(1)),
     manHinh: {
-      nguon: $('mh-nguon').textContent,
-      conTro: $('mh-con-tro').textContent,
+      nguon: mh.nguon,
       soMau: mh.soMau,
       soMauKhiAn: mh.soMauKhiAn,
       soKhungGui: mh.cacKhung.length,
