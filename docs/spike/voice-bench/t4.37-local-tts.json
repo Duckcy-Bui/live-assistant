@@ -1,0 +1,916 @@
+{
+ "vieneu": {
+  "summary": {
+   "engine": "vieneu",
+   "voice": "Ngọc Huyền",
+   "load_s": 56.8,
+   "sample_rate": 48000,
+   "torch_peak_alloc_mib": 1089,
+   "nvidia_smi_proc_mib": 1512,
+   "first_s_p50": 0.11,
+   "first_s_max": 0.126,
+   "rtf_p50": 0.6054999999999999
+  },
+  "voices": [
+   "⭐ Adam bựa — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Trúc Ly — Nữ · Bắc · Phong cách tự nhiên",
+   "⭐ Thiện Minh — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Mai Anh — Nữ · Bắc · Phong cách tin tức",
+   "⭐ Hải Đăng — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Thùy Dung — Nữ · Nam · Phong cách tin tức",
+   "⭐ Thiền Tâm Đức — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Ngọc Huyền — Nữ · Bắc · Giọng đọc tự nhiên",
+   "⭐ Quang Sơn — Nam · Trung · Phong cách tự nhiên",
+   "⭐ Ngọc Trân — Nữ · Trung · Phong cách tự nhiên",
+   "Minh Đức — Nam · Bắc · Phong cách tin tức",
+   "Phạm Tuyên — Nam · Bắc · Phong cách tự nhiên",
+   "Thái Sơn — Nam · Nam · Phong cách kể chuyện",
+   "Xuân Vĩnh — Nam · Bắc · Phong cách tự nhiên",
+   "Thanh Bình — Nam · Bắc · Phong cách kể chuyện",
+   "Ngọc Linh — Nữ · Bắc · Phong cách kể chuyện",
+   "Đoan Trang — Nữ · Bắc · Phong cách tự nhiên",
+   "Thục Đoan — Nữ · Nam · Phong cách kể chuyện",
+   "Minh Triết — Nam · Nam · Phong cách tin tức",
+   "Mỹ Duyên — Nữ · Nam · Phong cách đọc truyện",
+   "Quỳnh Anh — Nữ · Bắc · Phong cách đọc truyện",
+   "Đức Trí — Nam · Nam · Phong cách đọc truyện",
+   "Kim Thanh — Nữ · Nam · Phong cách đọc truyện",
+   "Adam — Nam · Nam · Giọng đọc tự nhiên",
+   "Quốc Tuấn — Nam · Bắc · Phong cách tự nhiên"
+  ],
+  "wer": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 6,
+   "del": 0,
+   "ins": 0,
+   "wer": 0.0158
+  },
+  "by_profile": {
+   "code": 0.01,
+   "nestwidget": 0.0294,
+   "viet-tai-lieu": 0.0112,
+   "chung": 0.0114
+  },
+  "misheard": {
+   "pytest": [
+    "W04"
+   ],
+   "shot": [
+    "W10"
+   ]
+  },
+  "rows": [
+   {
+    "id": "W01",
+    "chars": 59,
+    "first_s": 0.126,
+    "total_s": 2.009,
+    "audio_s": 3.28,
+    "rtf": 0.612
+   },
+   {
+    "id": "W02",
+    "chars": 60,
+    "first_s": 0.12,
+    "total_s": 2.076,
+    "audio_s": 3.44,
+    "rtf": 0.603
+   },
+   {
+    "id": "W03",
+    "chars": 64,
+    "first_s": 0.116,
+    "total_s": 2.004,
+    "audio_s": 3.28,
+    "rtf": 0.611
+   },
+   {
+    "id": "W04",
+    "chars": 58,
+    "first_s": 0.115,
+    "total_s": 1.883,
+    "audio_s": 3.12,
+    "rtf": 0.604
+   },
+   {
+    "id": "W05",
+    "chars": 63,
+    "first_s": 0.115,
+    "total_s": 2.193,
+    "audio_s": 3.6,
+    "rtf": 0.609
+   },
+   {
+    "id": "W06",
+    "chars": 63,
+    "first_s": 0.119,
+    "total_s": 2.239,
+    "audio_s": 3.68,
+    "rtf": 0.608
+   },
+   {
+    "id": "W07",
+    "chars": 61,
+    "first_s": 0.112,
+    "total_s": 2.262,
+    "audio_s": 3.76,
+    "rtf": 0.602
+   },
+   {
+    "id": "W08",
+    "chars": 52,
+    "first_s": 0.11,
+    "total_s": 1.915,
+    "audio_s": 3.2,
+    "rtf": 0.598
+   },
+   {
+    "id": "W09",
+    "chars": 68,
+    "first_s": 0.11,
+    "total_s": 2.605,
+    "audio_s": 4.32,
+    "rtf": 0.603
+   },
+   {
+    "id": "W10",
+    "chars": 63,
+    "first_s": 0.115,
+    "total_s": 2.076,
+    "audio_s": 3.44,
+    "rtf": 0.603
+   },
+   {
+    "id": "W11",
+    "chars": 69,
+    "first_s": 0.113,
+    "total_s": 2.49,
+    "audio_s": 4.16,
+    "rtf": 0.599
+   },
+   {
+    "id": "W12",
+    "chars": 64,
+    "first_s": 0.109,
+    "total_s": 2.602,
+    "audio_s": 4.32,
+    "rtf": 0.602
+   },
+   {
+    "id": "W13",
+    "chars": 70,
+    "first_s": 0.11,
+    "total_s": 2.416,
+    "audio_s": 4.0,
+    "rtf": 0.604
+   },
+   {
+    "id": "W14",
+    "chars": 61,
+    "first_s": 0.112,
+    "total_s": 2.227,
+    "audio_s": 3.68,
+    "rtf": 0.605
+   },
+   {
+    "id": "W15",
+    "chars": 57,
+    "first_s": 0.116,
+    "total_s": 1.887,
+    "audio_s": 3.12,
+    "rtf": 0.605
+   },
+   {
+    "id": "W16",
+    "chars": 66,
+    "first_s": 0.109,
+    "total_s": 2.038,
+    "audio_s": 3.36,
+    "rtf": 0.607
+   },
+   {
+    "id": "W17",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 1.88,
+    "audio_s": 3.12,
+    "rtf": 0.603
+   },
+   {
+    "id": "W18",
+    "chars": 58,
+    "first_s": 0.111,
+    "total_s": 1.811,
+    "audio_s": 2.96,
+    "rtf": 0.612
+   },
+   {
+    "id": "W19",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 1.999,
+    "audio_s": 3.28,
+    "rtf": 0.609
+   },
+   {
+    "id": "W20",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 2.107,
+    "audio_s": 3.52,
+    "rtf": 0.599
+   },
+   {
+    "id": "W21",
+    "chars": 57,
+    "first_s": 0.109,
+    "total_s": 1.726,
+    "audio_s": 2.88,
+    "rtf": 0.599
+   },
+   {
+    "id": "W22",
+    "chars": 58,
+    "first_s": 0.11,
+    "total_s": 1.997,
+    "audio_s": 3.28,
+    "rtf": 0.609
+   },
+   {
+    "id": "W23",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.035,
+    "audio_s": 3.36,
+    "rtf": 0.606
+   },
+   {
+    "id": "W24",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 2.001,
+    "audio_s": 3.28,
+    "rtf": 0.61
+   },
+   {
+    "id": "W25",
+    "chars": 57,
+    "first_s": 0.112,
+    "total_s": 2.04,
+    "audio_s": 3.36,
+    "rtf": 0.607
+   },
+   {
+    "id": "W26",
+    "chars": 51,
+    "first_s": 0.109,
+    "total_s": 1.883,
+    "audio_s": 3.12,
+    "rtf": 0.604
+   },
+   {
+    "id": "W27",
+    "chars": 50,
+    "first_s": 0.109,
+    "total_s": 1.623,
+    "audio_s": 2.64,
+    "rtf": 0.615
+   },
+   {
+    "id": "W28",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 1.849,
+    "audio_s": 3.04,
+    "rtf": 0.608
+   },
+   {
+    "id": "W29",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.393,
+    "audio_s": 3.92,
+    "rtf": 0.61
+   },
+   {
+    "id": "W30",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 1.852,
+    "audio_s": 3.04,
+    "rtf": 0.609
+   }
+  ]
+ },
+ "vieneu2": {
+  "summary": {
+   "engine": "vieneu",
+   "voice": "Ngọc Huyền",
+   "load_s": 5.2,
+   "sample_rate": 48000,
+   "torch_peak_alloc_mib": 1089,
+   "nvidia_smi_proc_mib": 1512,
+   "first_s_p50": 0.1105,
+   "first_s_max": 0.284,
+   "rtf_p50": 0.614
+  },
+  "voices": [
+   "⭐ Adam bựa — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Trúc Ly — Nữ · Bắc · Phong cách tự nhiên",
+   "⭐ Thiện Minh — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Mai Anh — Nữ · Bắc · Phong cách tin tức",
+   "⭐ Hải Đăng — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Thùy Dung — Nữ · Nam · Phong cách tin tức",
+   "⭐ Thiền Tâm Đức — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Ngọc Huyền — Nữ · Bắc · Giọng đọc tự nhiên",
+   "⭐ Quang Sơn — Nam · Trung · Phong cách tự nhiên",
+   "⭐ Ngọc Trân — Nữ · Trung · Phong cách tự nhiên",
+   "Minh Đức — Nam · Bắc · Phong cách tin tức",
+   "Phạm Tuyên — Nam · Bắc · Phong cách tự nhiên",
+   "Thái Sơn — Nam · Nam · Phong cách kể chuyện",
+   "Xuân Vĩnh — Nam · Bắc · Phong cách tự nhiên",
+   "Thanh Bình — Nam · Bắc · Phong cách kể chuyện",
+   "Ngọc Linh — Nữ · Bắc · Phong cách kể chuyện",
+   "Đoan Trang — Nữ · Bắc · Phong cách tự nhiên",
+   "Thục Đoan — Nữ · Nam · Phong cách kể chuyện",
+   "Minh Triết — Nam · Nam · Phong cách tin tức",
+   "Mỹ Duyên — Nữ · Nam · Phong cách đọc truyện",
+   "Quỳnh Anh — Nữ · Bắc · Phong cách đọc truyện",
+   "Đức Trí — Nam · Nam · Phong cách đọc truyện",
+   "Kim Thanh — Nữ · Nam · Phong cách đọc truyện",
+   "Adam — Nam · Nam · Giọng đọc tự nhiên",
+   "Quốc Tuấn — Nam · Bắc · Phong cách tự nhiên"
+  ],
+  "wer": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 7,
+   "del": 0,
+   "ins": 1,
+   "wer": 0.0211
+  },
+  "by_profile": {
+   "code": 0.02,
+   "nestwidget": 0.0098,
+   "viet-tai-lieu": 0.0337,
+   "chung": 0.0227
+  },
+  "misheard": {
+   "typescript": [
+    "W07"
+   ],
+   "docx": [
+    "W20"
+   ]
+  },
+  "rows": [
+   {
+    "id": "W01",
+    "chars": 59,
+    "first_s": 0.11,
+    "total_s": 2.073,
+    "audio_s": 3.44,
+    "rtf": 0.603
+   },
+   {
+    "id": "W02",
+    "chars": 60,
+    "first_s": 0.111,
+    "total_s": 2.04,
+    "audio_s": 3.36,
+    "rtf": 0.607
+   },
+   {
+    "id": "W03",
+    "chars": 64,
+    "first_s": 0.109,
+    "total_s": 1.92,
+    "audio_s": 3.2,
+    "rtf": 0.6
+   },
+   {
+    "id": "W04",
+    "chars": 58,
+    "first_s": 0.11,
+    "total_s": 1.88,
+    "audio_s": 3.12,
+    "rtf": 0.603
+   },
+   {
+    "id": "W05",
+    "chars": 63,
+    "first_s": 0.109,
+    "total_s": 2.224,
+    "audio_s": 3.68,
+    "rtf": 0.604
+   },
+   {
+    "id": "W06",
+    "chars": 63,
+    "first_s": 0.11,
+    "total_s": 2.263,
+    "audio_s": 3.76,
+    "rtf": 0.602
+   },
+   {
+    "id": "W07",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.382,
+    "audio_s": 3.92,
+    "rtf": 0.608
+   },
+   {
+    "id": "W08",
+    "chars": 52,
+    "first_s": 0.116,
+    "total_s": 1.892,
+    "audio_s": 3.12,
+    "rtf": 0.607
+   },
+   {
+    "id": "W09",
+    "chars": 68,
+    "first_s": 0.11,
+    "total_s": 2.648,
+    "audio_s": 4.4,
+    "rtf": 0.602
+   },
+   {
+    "id": "W10",
+    "chars": 63,
+    "first_s": 0.109,
+    "total_s": 2.074,
+    "audio_s": 3.44,
+    "rtf": 0.603
+   },
+   {
+    "id": "W11",
+    "chars": 69,
+    "first_s": 0.109,
+    "total_s": 2.688,
+    "audio_s": 4.32,
+    "rtf": 0.622
+   },
+   {
+    "id": "W12",
+    "chars": 64,
+    "first_s": 0.12,
+    "total_s": 3.976,
+    "audio_s": 4.16,
+    "rtf": 0.956
+   },
+   {
+    "id": "W13",
+    "chars": 70,
+    "first_s": 0.172,
+    "total_s": 3.66,
+    "audio_s": 4.0,
+    "rtf": 0.915
+   },
+   {
+    "id": "W14",
+    "chars": 61,
+    "first_s": 0.19,
+    "total_s": 3.758,
+    "audio_s": 3.68,
+    "rtf": 1.021
+   },
+   {
+    "id": "W15",
+    "chars": 57,
+    "first_s": 0.143,
+    "total_s": 3.138,
+    "audio_s": 3.28,
+    "rtf": 0.957
+   },
+   {
+    "id": "W16",
+    "chars": 66,
+    "first_s": 0.14,
+    "total_s": 3.715,
+    "audio_s": 3.76,
+    "rtf": 0.988
+   },
+   {
+    "id": "W17",
+    "chars": 59,
+    "first_s": 0.207,
+    "total_s": 3.242,
+    "audio_s": 3.36,
+    "rtf": 0.965
+   },
+   {
+    "id": "W18",
+    "chars": 58,
+    "first_s": 0.141,
+    "total_s": 2.921,
+    "audio_s": 2.96,
+    "rtf": 0.987
+   },
+   {
+    "id": "W19",
+    "chars": 57,
+    "first_s": 0.14,
+    "total_s": 3.051,
+    "audio_s": 3.2,
+    "rtf": 0.954
+   },
+   {
+    "id": "W20",
+    "chars": 59,
+    "first_s": 0.13,
+    "total_s": 3.443,
+    "audio_s": 3.6,
+    "rtf": 0.956
+   },
+   {
+    "id": "W21",
+    "chars": 57,
+    "first_s": 0.284,
+    "total_s": 2.818,
+    "audio_s": 2.96,
+    "rtf": 0.952
+   },
+   {
+    "id": "W22",
+    "chars": 58,
+    "first_s": 0.198,
+    "total_s": 3.094,
+    "audio_s": 3.2,
+    "rtf": 0.967
+   },
+   {
+    "id": "W23",
+    "chars": 61,
+    "first_s": 0.283,
+    "total_s": 3.476,
+    "audio_s": 3.44,
+    "rtf": 1.011
+   },
+   {
+    "id": "W24",
+    "chars": 57,
+    "first_s": 0.125,
+    "total_s": 3.171,
+    "audio_s": 3.36,
+    "rtf": 0.944
+   },
+   {
+    "id": "W25",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 2.127,
+    "audio_s": 3.52,
+    "rtf": 0.604
+   },
+   {
+    "id": "W26",
+    "chars": 51,
+    "first_s": 0.11,
+    "total_s": 1.857,
+    "audio_s": 3.04,
+    "rtf": 0.611
+   },
+   {
+    "id": "W27",
+    "chars": 50,
+    "first_s": 0.11,
+    "total_s": 1.624,
+    "audio_s": 2.64,
+    "rtf": 0.615
+   },
+   {
+    "id": "W28",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 1.816,
+    "audio_s": 2.96,
+    "rtf": 0.613
+   },
+   {
+    "id": "W29",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.307,
+    "audio_s": 3.84,
+    "rtf": 0.601
+   },
+   {
+    "id": "W30",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 1.927,
+    "audio_s": 3.2,
+    "rtf": 0.602
+   }
+  ]
+ },
+ "vieneu3": {
+  "summary": {
+   "engine": "vieneu",
+   "voice": "Minh Quân",
+   "load_s": 6.4,
+   "sample_rate": 48000,
+   "torch_peak_alloc_mib": 1089,
+   "nvidia_smi_proc_mib": 1512,
+   "first_s_p50": 0.109,
+   "first_s_max": 0.118,
+   "rtf_p50": 0.6085
+  },
+  "voices": [
+   "⭐ Adam bựa — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Trúc Ly — Nữ · Bắc · Phong cách tự nhiên",
+   "⭐ Thiện Minh — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Mai Anh — Nữ · Bắc · Phong cách tin tức",
+   "⭐ Hải Đăng — Nam · Bắc · Phong cách tự nhiên",
+   "⭐ Thùy Dung — Nữ · Nam · Phong cách tin tức",
+   "⭐ Thiền Tâm Đức — Nam · Bắc · Phong cách kể chuyện",
+   "⭐ Ngọc Huyền — Nữ · Bắc · Giọng đọc tự nhiên",
+   "⭐ Quang Sơn — Nam · Trung · Phong cách tự nhiên",
+   "⭐ Ngọc Trân — Nữ · Trung · Phong cách tự nhiên",
+   "Minh Đức — Nam · Bắc · Phong cách tin tức",
+   "Phạm Tuyên — Nam · Bắc · Phong cách tự nhiên",
+   "Thái Sơn — Nam · Nam · Phong cách kể chuyện",
+   "Xuân Vĩnh — Nam · Bắc · Phong cách tự nhiên",
+   "Thanh Bình — Nam · Bắc · Phong cách kể chuyện",
+   "Ngọc Linh — Nữ · Bắc · Phong cách kể chuyện",
+   "Đoan Trang — Nữ · Bắc · Phong cách tự nhiên",
+   "Thục Đoan — Nữ · Nam · Phong cách kể chuyện",
+   "Minh Triết — Nam · Nam · Phong cách tin tức",
+   "Mỹ Duyên — Nữ · Nam · Phong cách đọc truyện",
+   "Quỳnh Anh — Nữ · Bắc · Phong cách đọc truyện",
+   "Đức Trí — Nam · Nam · Phong cách đọc truyện",
+   "Kim Thanh — Nữ · Nam · Phong cách đọc truyện",
+   "Adam — Nam · Nam · Giọng đọc tự nhiên",
+   "Quốc Tuấn — Nam · Bắc · Phong cách tự nhiên"
+  ],
+  "wer": {
+   "sentences": 30,
+   "words": 379,
+   "sub": 14,
+   "del": 0,
+   "ins": 1,
+   "wer": 0.0396
+  },
+  "by_profile": {
+   "code": 0.06,
+   "nestwidget": 0.0588,
+   "viet-tai-lieu": 0.0225,
+   "chung": 0.0114
+  },
+  "misheard": {
+   "pytest": [
+    "W04"
+   ]
+  },
+  "rows": [
+   {
+    "id": "W01",
+    "chars": 59,
+    "first_s": 0.11,
+    "total_s": 1.92,
+    "audio_s": 3.2,
+    "rtf": 0.6
+   },
+   {
+    "id": "W02",
+    "chars": 60,
+    "first_s": 0.11,
+    "total_s": 1.998,
+    "audio_s": 3.28,
+    "rtf": 0.609
+   },
+   {
+    "id": "W03",
+    "chars": 64,
+    "first_s": 0.11,
+    "total_s": 1.886,
+    "audio_s": 3.12,
+    "rtf": 0.605
+   },
+   {
+    "id": "W04",
+    "chars": 58,
+    "first_s": 0.109,
+    "total_s": 1.696,
+    "audio_s": 2.8,
+    "rtf": 0.606
+   },
+   {
+    "id": "W05",
+    "chars": 63,
+    "first_s": 0.11,
+    "total_s": 2.193,
+    "audio_s": 3.6,
+    "rtf": 0.609
+   },
+   {
+    "id": "W06",
+    "chars": 63,
+    "first_s": 0.111,
+    "total_s": 2.076,
+    "audio_s": 3.44,
+    "rtf": 0.604
+   },
+   {
+    "id": "W07",
+    "chars": 61,
+    "first_s": 0.11,
+    "total_s": 1.881,
+    "audio_s": 3.12,
+    "rtf": 0.603
+   },
+   {
+    "id": "W08",
+    "chars": 52,
+    "first_s": 0.118,
+    "total_s": 1.671,
+    "audio_s": 2.72,
+    "rtf": 0.614
+   },
+   {
+    "id": "W09",
+    "chars": 68,
+    "first_s": 0.109,
+    "total_s": 2.387,
+    "audio_s": 3.92,
+    "rtf": 0.609
+   },
+   {
+    "id": "W10",
+    "chars": 63,
+    "first_s": 0.109,
+    "total_s": 1.92,
+    "audio_s": 3.2,
+    "rtf": 0.6
+   },
+   {
+    "id": "W11",
+    "chars": 69,
+    "first_s": 0.109,
+    "total_s": 2.227,
+    "audio_s": 3.68,
+    "rtf": 0.605
+   },
+   {
+    "id": "W12",
+    "chars": 64,
+    "first_s": 0.109,
+    "total_s": 2.458,
+    "audio_s": 4.08,
+    "rtf": 0.602
+   },
+   {
+    "id": "W13",
+    "chars": 70,
+    "first_s": 0.109,
+    "total_s": 2.074,
+    "audio_s": 3.44,
+    "rtf": 0.603
+   },
+   {
+    "id": "W14",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.189,
+    "audio_s": 3.6,
+    "rtf": 0.608
+   },
+   {
+    "id": "W15",
+    "chars": 57,
+    "first_s": 0.109,
+    "total_s": 1.621,
+    "audio_s": 2.64,
+    "rtf": 0.614
+   },
+   {
+    "id": "W16",
+    "chars": 66,
+    "first_s": 0.11,
+    "total_s": 1.853,
+    "audio_s": 3.04,
+    "rtf": 0.61
+   },
+   {
+    "id": "W17",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 1.733,
+    "audio_s": 2.88,
+    "rtf": 0.602
+   },
+   {
+    "id": "W18",
+    "chars": 58,
+    "first_s": 0.109,
+    "total_s": 1.819,
+    "audio_s": 2.96,
+    "rtf": 0.614
+   },
+   {
+    "id": "W19",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 1.889,
+    "audio_s": 3.12,
+    "rtf": 0.605
+   },
+   {
+    "id": "W20",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 2.045,
+    "audio_s": 3.36,
+    "rtf": 0.609
+   },
+   {
+    "id": "W21",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 1.666,
+    "audio_s": 2.72,
+    "rtf": 0.612
+   },
+   {
+    "id": "W22",
+    "chars": 58,
+    "first_s": 0.11,
+    "total_s": 1.817,
+    "audio_s": 2.96,
+    "rtf": 0.614
+   },
+   {
+    "id": "W23",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 1.818,
+    "audio_s": 2.96,
+    "rtf": 0.614
+   },
+   {
+    "id": "W24",
+    "chars": 57,
+    "first_s": 0.11,
+    "total_s": 2.044,
+    "audio_s": 3.36,
+    "rtf": 0.608
+   },
+   {
+    "id": "W25",
+    "chars": 57,
+    "first_s": 0.109,
+    "total_s": 1.81,
+    "audio_s": 2.96,
+    "rtf": 0.611
+   },
+   {
+    "id": "W26",
+    "chars": 51,
+    "first_s": 0.109,
+    "total_s": 1.694,
+    "audio_s": 2.8,
+    "rtf": 0.605
+   },
+   {
+    "id": "W27",
+    "chars": 50,
+    "first_s": 0.109,
+    "total_s": 1.469,
+    "audio_s": 2.4,
+    "rtf": 0.612
+   },
+   {
+    "id": "W28",
+    "chars": 59,
+    "first_s": 0.109,
+    "total_s": 1.731,
+    "audio_s": 2.88,
+    "rtf": 0.601
+   },
+   {
+    "id": "W29",
+    "chars": 61,
+    "first_s": 0.109,
+    "total_s": 2.002,
+    "audio_s": 3.28,
+    "rtf": 0.61
+   },
+   {
+    "id": "W30",
+    "chars": 57,
+    "first_s": 0.109,
+    "total_s": 1.659,
+    "audio_s": 2.72,
+    "rtf": 0.61
+   }
+  ]
+ },
+ "concurrent_vram_peak_mib": 3861,
+ "f5": {
+  "result": "CUDA OOM khi chạy một mình (tiến trình 5,6 GiB) trên RTX 3050 6 GB, 2 lần",
+  "license": "CC-BY-NC-SA-4.0 non-commercial research only"
+ }
+}
