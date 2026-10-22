@@ -1,6 +1,6 @@
 # Tiêu chí nghiệm thu giai đoạn 2–4
 
-Bản yêu cầu đã duyệt, cập nhật T4.5 ngày 22/10/2026 theo L-17–L-22. Người soạn: la-po.
+Bản yêu cầu đã duyệt; mục GĐ3 cập nhật T5.28 ngày 23/10/2026 theo L-27/L-36/L-37. Người soạn: la-po.
 
 Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJECT-RULES.md`, `PLAN.md` và quyết định mới hơn tại `docs/decisions.md`. Chủ dự án đã duyệt GĐ1: L-18 duyệt toàn bộ ngưỡng từng đề xuất, L-19 đổi lượt nghĩ kỹ thành ≤10 giây, L-21 đổi mốc đo sang lúc chốt lượt. Thiết kế được duyệt chưa phải sản phẩm đã nghiệm thu.
 
@@ -44,7 +44,7 @@ Ghi số lượt, trung vị, mốc mà 95% lượt không vượt quá và giá
 | Ngừng 450 ms; ngừng 700 ms; chữ không đổi | STT tạm ở 450 ms; chỉ soạn ở ≥700 ms và chữ đổi; không gọi lại LLM/TTS chỉ vì nhận cùng chữ |
 | Nói thêm “xong”/“hết” theo ý gửi ngay; Enter/Space | Chốt sớm một lần, bỏ từ gửi khỏi câu hỏi, không nhân đôi request khi chuyển bản soạn thành bản chốt |
 | Từ xong/hết thuộc nội dung hoặc lời trích | Không tự chốt và không xóa từ; ví dụ “công việc chưa xong”, “đọc từ hết” |
-| Nhiều lần ngừng/nói tiếp hoặc hedge | Không quá bốn bản soạn nền/lượt, hai attempt/bản, hai request LLM đồng thời/phiên; đạt trần soạn 20đ thì không mở bản soạn nền mới |
+| Nhiều lần ngừng/nói tiếp hoặc hedge | Không quá bốn bản soạn nền/lượt, hai attempt/bản, hai request LLM đồng thời/phiên; đạt trần soạn 40đ theo L-27 thì không mở bản soạn nền mới |
 | Hủy/đổi ý/dừng phiên khi đang soạn | Hủy bản không còn hợp lệ; bỏ kết quả muộn; không phát trước chốt; chi phí đã phát sinh vẫn ghi |
 
 ### Chi phí
@@ -91,22 +91,28 @@ Kịch bản mẫu: mở ảnh lỗi terminal trong `tests/fixtures/`, chia sẻ
 
 ## 4. Giai đoạn 3: trò chuyện liên tục
 
-Giữ các yêu cầu giai đoạn 2; thay ngưỡng độ trễ bằng ngưỡng dưới đây.
+Giữ các yêu cầu giai đoạn 2; thay ngưỡng độ trễ bằng ngưỡng dưới đây. **Theo L-36, tạm không dùng Sonnet: cả lượt thường và lượt yêu cầu “nghĩ kỹ” đều chạy Haiku. L-37 chọn giọng chính VieNeu trong máy, mặc định Ngọc Huyền.** Giữ nhãn yêu cầu nghĩ kỹ và ngưỡng ≤10 giây; không đổi thành lượt thường để làm đẹp số đo. Kịch bản chi tiết: [g3-owner-session.md](g3-owner-session.md).
 
 | Mã | Tiêu chí | Bằng chứng cần giữ |
 |---|---|---|
-| G3-01 | **L-19/L-21:** câu đầu ≤3,5 giây ở lượt thường; ≤10 giây ở lượt nghĩ kỹ, tính từ chốt lượt | Số đo từng lượt, nhãn nhẹ/nặng và model thực sự dùng |
-| G3-02 | **Đã chốt:** nói chen thì lời cũ dừng trong ≤0,5 giây | Số đo từng lần nói chen; không phát tiếp phần âm thanh cũ sau khi dừng |
-| G3-03 | **Đã chốt:** chi phí ≤7.000đ/giờ khi nói liên tục | Phiên theo cách đo mục 2; tổng tiền gồm mọi lời đọc và cuộc gọi nền |
-| G3-04 | **Theo phạm vi kế hoạch:** câu “nghĩ kỹ đi” chọn lượt nặng; đổi hồ sơ bằng giọng nói; nhớ buổi trước | Bảng tình huống, hồ sơ trước/sau, nhánh xử lý thực tế và câu trả lời |
-| G3-05 | **Theo B6/L-13:** trang chỉ tải khung lên khi màn hình đổi; mỗi lượt hỏi, máy chủ kèm tối đa một khung mới nhất đang giữ trong RAM nếu còn hợp lệ; tự quan sát chỉ gọi khi hình đổi | Tách số lần tải khung trang→máy chủ và số lần kèm ảnh máy chủ→model; đứng yên thì trả `unchanged`, câu hỏi tiếp vẫn có ảnh hợp lệ; quá `max_frame_age_ms` thì báo thiếu ảnh hiện tại |
-| G3-06 | **Đã duyệt L-18:** đạt toàn bộ bảng độ đúng ở mục 2 | Bảng chấm đủ các mẫu nghe, nhìn, hồ sơ và ghi nhớ |
+| G3-01 | **L-19/L-21:** câu đầu ≤3,5 giây ở lượt thường; ≤10 giây ở lượt nghĩ kỹ, tính từ chốt lượt. Trong chính sách L-36, cả hai nhóm dùng Haiku | Ít nhất 30 lượt mỗi nhóm; `playback_start_ms − turn_final_ms + device_roundtrip_ms`, model/giọng thực tế và lỗi từng lượt. Không ghi là đã đo Sonnet |
+| G3-02 | **Đã chốt:** nói chen thì lời cũ dừng trong ≤0,5 giây | 20 lần nói chen đầu/giữa/cuối câu; đo đến âm cũ ngừng ở loa, không phát lại gói cũ. M1/M3 và từng thiết bị có kết quả riêng |
+| G3-03 | **Đã chốt:** chi phí ≤7.000đ/giờ khi nói liên tục | Phiên đủ 60 phút theo mục 2; gồm LLM, giọng shop dự phòng, mọi bản soạn/thử lại/hủy và khoản chưa đối soát. VieNeu/Piper 0đ tiền API giọng không làm cả phiên miễn phí |
+| G3-04 | Lệnh “nghĩ kỹ đi”/“nghĩ kĩ” giữ ý định nghĩ kỹ nhưng **chọn Haiku theo L-36**; đổi hồ sơ bằng giọng đúng 20/20. **Nhớ buổi trước đang chờ duyệt Q1–Q8**, chưa bật nghiệm thu thật | Ca lệnh, hồ sơ trước/sau, model thực sự dùng và thông báo đúng. Ngưỡng nhớ đã duyệt ≥9/10 cặp buổi, không bịa việc xong, vẫn giữ cho lần đo sau duyệt; chưa có số thì ghi chưa đo |
+| G3-05 | **B6/L-13:** trang chỉ tải khung lên khi màn hình đổi; mỗi lượt hỏi máy chủ kèm tối đa một khung mới nhất trong RAM nếu còn hợp lệ. **Tự quan sát chờ duyệt Q1–Q8**, không tự bật để lấy số đo | Tách lần tải trang→máy chủ và kèm ảnh máy chủ→model; ảnh đứng yên trả `unchanged`, lượt hỏi tiếp vẫn có ảnh hợp lệ; quá `max_frame_age_ms` thì báo thiếu hình hiện tại. Phần quan sát ghi chờ duyệt/chưa đo |
+| G3-06 | **Đã duyệt L-18:** đạt toàn bộ bảng độ đúng ở mục 2; phần nhớ vẫn giữ ngưỡng nhưng chờ duyệt chính sách trước khi đo thật | Bảng chấm đủ mẫu nghe, nhìn, hồ sơ; ghi riêng phần nhớ chưa đo. Thiếu phần này thì chưa đủ bằng chứng đạt toàn bộ G3-06, không tự bỏ khỏi mẫu |
 
-Thử nói chen vào đầu, giữa và cuối câu, gồm lúc còn âm thanh chờ phát. Sau đó hỏi câu mới; lời cũ không được phát trở lại. Thử tiếng trợ lý lọt vào micro với loa và tai nghe Bluetooth: không được tự tạo vòng hỏi đáp. Nếu một cách dùng chưa hỗ trợ được thì ghi rõ hạn chế và chuyển la-lead xử lý, không bỏ âm thầm khỏi báo cáo.
+Thử tiếng trợ lý lọt vào micro với loa và tai nghe Bluetooth: không được tự tạo vòng hỏi đáp. Mỗi thiết bị được kết luận riêng. Sau khi nói chen, lời cũ không được phát lại; phiên, hồ sơ và lựa chọn nghe/nhìn còn giữ. Nếu chỉ đo từ VAD/cue hoặc tín hiệu dừng của trang, ghi là ước tính; chưa có mốc âm thật và hiệu chuẩn thì chưa chứng minh dừng ở loa ≤0,5 giây. Không lấy thời gian chờ chốt 5 giây làm thời gian dừng lời cũ.
 
-**L-11 là chính sách xử lý, không thay ngưỡng nghiệm thu:** lượt thường dùng Haiku 4.5, chưa có chữ sau 3,9 giây thì mở thêm một yêu cầu Haiku. Sonnet 5.5 chỉ dùng khi người dùng yêu cầu “nghĩ kỹ”; sau 5 giây chưa có chữ thì mở Haiku dự phòng, báo model thực sự trả lời. Không dùng Gemini làm LLM. Theo L-22, mỗi bản soạn tối đa hai attempt (một chính, một hedge), mỗi phiên tối đa hai request LLM đang chạy. Một lượt được tối đa bốn bản soạn nền; vượt số này thì ngừng soạn nền, chỉ soạn một bản lúc chốt nếu chưa có bản hợp lệ. Trần tiền soạn sẵn mỗi lượt 20đ, tính cả LLM/TTS và mọi bản bị hủy; khi không còn ngân sách soạn nền thì chờ chốt, bản chốt vẫn chịu ngân sách API chung. Các mốc chờ chữ đầu 8 giây/toàn lượt 12 giây áp dụng theo contract brain; không tự đặt lại timer để che timeout. Các giới hạn xử lý này không tự chứng minh đạt ngưỡng nghiệm thu. L-19/L-21 đã chốt GĐ2 ≤6 giây, GĐ3 thường ≤3,5 giây và nghĩ kỹ ≤10 giây từ `turn_final_ms`. Giữ nhãn lượt người dùng yêu cầu nghĩ kỹ dù Haiku dự phòng thắng; ghi model thật, không đổi nhãn để làm đẹp số đo.
+**L-36 đang HOLD mọi API thật, kể cả một lần thử hoặc gọi lấy usage.** Chỉ đo phần dùng shop sau khi la-lead cho phép lại và cấp ngân sách. Lệnh nghĩ kỹ không mở lại Sonnet hoặc quyền gọi API. Chính sách tạm thay nhánh Sonnet của L-11 bằng Haiku; không dùng Gemini làm LLM. Giữ model thực tế và mọi lần gọi chính/dự phòng trong bằng chứng. Khi có quyết định cho dùng lại Sonnet, cần đo riêng trên đúng cấu hình đó; số Haiku hiện tại không thay số Sonnet.
 
-**L-12:** giọng đọc ưu tiên `gpt-4o-mini-tts` coral, rồi Gemini TTS, rồi Piper `vi_VN` trong máy. Thử lỗi giả để kiểm tra chuyển nguồn đúng thứ tự, không đọc trùng câu, không vượt ngân sách hoặc gửi tới nơi chưa được phép. Piper cần được chuẩn bị và kiểm thử trước; việc ghi tên trong thiết kế chưa chứng minh đã chạy. Mọi lượt đọc qua dự phòng vẫn thuộc phép đo đầu cuối, không bỏ khỏi mẫu vì chậm hơn.
+**Giới hạn L-22/L-27 và cách hủy L-36:** mỗi bản soạn tối đa hai attempt, mỗi phiên tối đa hai request LLM đang chạy; mỗi lượt tối đa bốn bản soạn nền. Vượt giới hạn thì ngừng soạn sẵn, chỉ soạn một bản lúc chốt nếu cần và còn ngân sách. Trần soạn nền **40đ/lượt theo L-27**, tính cả LLM/TTS và phần hủy; không tự tăng trần hoặc bỏ tiền khi chưa phát. Lượt đã gửi lên LLM mà bị bỏ do nói tiếp/nói chen/dừng/hết hạn vẫn được đọc nốt ở nền để lấy usage, kết quả muộn không được phát. Thiếu số xác nhận giữ `unknown`/ước tính, không ghi 0đ hoặc đã đối soát. Giới hạn và timeout theo cấu hình/contract brain hiện hành, không tự đặt lại đồng hồ để che chậm.
+
+**L-37 thay chuỗi giọng L-12/L-29/L-31/L-32:** VieNeu trong máy → `gpt-4o-mini-tts` của shop → Piper trong máy; không còn Gemini TTS. Khi VieNeu chưa có âm sau 1,0 giây, tầng shop có thể được mở. Chỉ cần request shop đã mở thì chữ câu trả lời đã ra ngoài và có thể có phí, kể cả VieNeu thắng sau đó; phải ghi thông báo/cờ và chi phí tương ứng. Thử lỗi giả để kiểm chuyển giọng, không đọc trùng hoặc phát kết quả đã hủy. Lượt dùng dự phòng vẫn nằm trong mẫu độ trễ/độ đúng/chi phí, ghi giọng thật, không loại mẫu chậm.
+
+**Tự quan sát và nhớ qua buổi đang chờ chủ dự án duyệt Q1–Q8 qua la-lead.** Tám câu gồm bốn câu ở mục 8 của [observe-mode.md](observe-mode.md) và bốn câu ở mục 8 của [memory.md](memory.md); mỗi tài liệu đang đánh số nội bộ Q1–Q4. Không coi các trần giờ, chính sách lưu/xóa/gửi dữ liệu, ngưỡng quan sát hoặc tốc độ nhớ được đề xuất ở đó là đã duyệt chỉ vì đã có code/giao diện. Giữ tính năng tắt; có thể kiểm điều khiển bằng fake/fixture mà không gọi API, không gửi dữ liệu riêng. Chưa duyệt thì ghi chờ duyệt/chưa đo, không ghi đạt hoặc tự miễn phần đó khỏi nghiệm thu GĐ3.
+
+**Trạng thái bằng chứng T5.28:** đây là cập nhật tiêu chí, không có lần đo nghiệm thu GĐ3 mới. Chưa có bộ kết quả đủ để kết luận G3-01..G3-06 theo cấu hình Haiku + VieNeu và giọng thật: độ trễ nghe đầu cuối, dừng nói chen trên từng thiết bị, WER im/chen, 60 phút chi phí đối soát, lệnh/hồ sơ và các phần nhớ/quan sát phải có bảng riêng. Số byte đầu của VieNeu hoặc WER Whisper nghe giọng tổng hợp là số thành phần, không thay các số đó. Soak dùng brain giả không chứng minh chi phí/độ đúng model; đang chạy thì chưa ghi kết quả. Sonnet chưa đo trong chính sách mới và không được chạy khi HOLD.
 
 ## 5. Giai đoạn 4: dùng hằng ngày
 
