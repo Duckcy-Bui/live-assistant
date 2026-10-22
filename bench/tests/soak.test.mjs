@@ -93,3 +93,16 @@ test('preload ghi đúng session từ welcome, không lưu chữ hội thoại',
     assert.equal(window.__qaSoak.cutWs(), true); assert.equal(ws.code, 4008);
   } finally { delete globalThis.window; delete globalThis.document; }
 });
+
+
+test('biến thể VieNeu cần T4.40, không cho TTS shop thật', () => {
+  const plan = makePlan(3600, 'vieneu');
+  assert.equal(plan.tts, 'vieneu_local+shop_guard+piper');
+  assert.equal(plan.dependencies.includes('T4.40'), true);
+  assert.throws(() => makePlan(3600, 'openai'));
+  assert.equal(parseArgs(['--tts-mode', 'vieneu']).ttsMode, 'vieneu');
+  assert.throws(() => parseArgs(['--tts-mode', 'openai']));
+  const rows = makePlan().dependencies.map((id) => `| ${id} | qa | test | done |`).join('\n');
+  assert.equal(dependenciesReady(rows, 'vieneu'), false);
+  assert.equal(dependenciesReady(rows + '\n| T4.40 | qa | test | done |', 'vieneu'), true);
+});

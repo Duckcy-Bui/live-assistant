@@ -1,0 +1,43 @@
+{
+  "duration_s": 3600,
+  "interval_s": 45,
+  "sample_s": 10,
+  "dependencies": [
+    "T4.33",
+    "T5.15",
+    "T5.16",
+    "T5.17",
+    "T5.18",
+    "T4.40"
+  ],
+  "needs_gpu_grant": true,
+  "brain": "fake",
+  "tts": "vieneu_local+shop_guard+piper",
+  "whisper": "real-cached-only",
+  "paid_api_calls": 0,
+  "shop_usage_gets": 0,
+  "acceptance": "UNRUN",
+  "faults": [
+    {
+      "at_s": 600,
+      "type": "ws_close",
+      "code": 4008,
+      "expect": "resumed-same-session"
+    },
+    {
+      "at_s": 1200,
+      "type": "background",
+      "expect": "visibility-hidden"
+    },
+    {
+      "at_s": 1800,
+      "type": "server_restart",
+      "expect": "new-session-auto-with-same-controls"
+    },
+    {
+      "at_s": 2400,
+      "type": "foreground",
+      "expect": "visibility-visible"
+    }
+  ]
+}
