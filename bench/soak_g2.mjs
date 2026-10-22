@@ -1,7 +1,8 @@
 // T5.20 chuẩn bị: --plan không mở Firefox/server/GPU. --execute chỉ sau GO GPU của lead.
 import { spawn, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, realpathSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, realpathSync, readdirSync, mkdtempSync, rmSync, chmodSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { homedir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makePlan, readPcmWav, auditMoney, auditPass, memoryTrend, workerSocketPath } from './soak_core.mjs';
@@ -113,8 +114,7 @@ export function preload() {
 export async function execute(options) {
   if (!existsSync(PY)) throw new Error('Thiếu venv Python của dự án');
   if (!dependenciesReady(readFileSync(join(PROJECT, 'TASKS.md'), 'utf8'), options.ttsMode)) throw new Error('Chưa đủ bản gộp dependency của biến thể soak');
-  execFileSync('git', ['diff', '--quiet', options.revision, 'HEAD', '--', 'server', 'web', 'bench/soak_server.py',
-    'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
+  execFileSync('git', ['diff', '--quiet', options.revision, 'HEAD', '--', 'server', 'web', 'config', 'bin'], { cwd: ROOT });
   execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'server', 'web', 'bench/soak_server.py', 'bench/soak_g2.mjs', 'bench/soak_core.mjs', 'bench/soak_worker.py'], { cwd: ROOT });
   const runDir = resolve(options.runDir);
   if (options.ttsMode === 'vieneu') workerSocketPath(runDir);
@@ -130,24 +130,32 @@ export async function execute(options) {
     return { id, pcm: readPcmWav(readFileSync(join(ROOT, 'tests/fixtures/tts/g2-questions', item.file)), item.sha256) };
   });
   mkdirSync(runDir, { mode: 0o700 }); mkdirSync(join(runDir, 'tmp'), { mode: 0o700 });
-  process.env.TMPDIR = join(runDir, 'tmp'); // Firefox helper chỉ ghi profile trong dự án.
+  process.env.TMPDIR = join(runDir, 'tmp'); // Chỉ server dùng tmp trong dự án; profile Firefox tách bên dưới.
+  const profileBase = mkdtempSync(join(homedir(), '.mozilla', 'la-qa-soak-'));
+  chmodSync(profileBase, 0o700); // Ngoại lệ được lead23:47 cho phép rõ ràng (AppArmor Firefox).
   const wrapper = join(runDir, 'firefox-wrapper');
-  writeFileSync(wrapper, `#!/bin/bash\nprintf '%s\\n' "$$" > ${shellQuote(join(runDir, 'firefox.pid'))}\nexec /usr/bin/firefox "$@"\n`, { mode: 0o700 });
+  writeFileSync(wrapper, `#!/bin/bash\nprintf '%s\\n' "$$" > ${shellQuote(join(runDir, 'firefox.pid'))}\nunset TMPDIR\nexec 2> >(tee ${shellQuote(join(runDir, 'firefox.stderr.log'))} >&2)\nexec /usr/bin/firefox "$@"\n`, { mode: 0o700 });
   const { moFirefox } = await import('../web/tests/firefox-bidi.mjs');
   const plan = makePlan(options.duration, options.ttsMode);
   const report = { schema_version: 1, plan, server_revision: options.revision, gpu_grant: options.grant,
+    harness_revision: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(), firefox_profile_base: profileBase,
     status: 'RUNNING', started_at: new Date().toISOString(), samples: [], actions: [], utterances: [], violations: [],
     paid_api_calls: 0, shop_usage_gets: 0, actual_soak: true, server_generations: [] };
   let server = null, ff = null, browserPid = null, backgroundTab = null, generationAt = 0;
   let started = null;
   const checkpoint = () => writeFileSync(join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   checkpoint();
+  async function waitGpuClear() {
+    const deadline = performance.now() + 10000;
+    while (gpuProcesses().length && performance.now() < deadline) await sleep(1000);
+  }
   async function stopServer() {
     if (!server) return;
-    if (server.exitCode !== null || server.signalCode !== null) { server = null; return; }
+    if (server.exitCode !== null || server.signalCode !== null) { server = null; await waitGpuClear(); return; }
     const child = server; child.kill('SIGTERM');
     await bounded(new Promise((ok) => child.once('exit', ok)), 30000, 'Server QA chưa exit sau SIGTERM');
     server = null;
+    await waitGpuClear();
   }
   async function startServer() {
     if (server) throw new Error('Không mở Whisper thứ hai');
@@ -187,7 +195,10 @@ export async function execute(options) {
   }
   try {
     await startServer();
-    ff = await bounded(moFirefox(wrapper), 45000, 'Firefox boot timeout'); browserPid = Number(readFileSync(join(runDir, 'firefox.pid'), 'utf8'));
+    process.env.TMPDIR = profileBase; // helper tạo profile trong cây được AppArmor cho phép.
+    try { ff = await bounded(moFirefox(wrapper), 45000, 'Firefox boot timeout'); }
+    finally { process.env.TMPDIR = join(runDir, 'tmp'); }
+    browserPid = Number(readFileSync(join(runDir, 'firefox.pid'), 'utf8'));
     if (!ff.lenh || !ff.taoTab || !ff.kichHoat) throw new Error('Thiếu Firefox BiDi interface đã gộp');
     await bounded(ff.lenh('script.addPreloadScript', { functionDeclaration: preload.toString(), contexts: [ff.ctx] }), 10000, 'Preload timeout');
     await bounded(ff.mo(`http://127.0.0.1:${options.port}/?nguon=gia&tu_chay=1&tat_loa=1&mic_chu_ky=0`), 30000, 'Navigate timeout');
@@ -282,7 +293,7 @@ export async function execute(options) {
     // xác nhận cmdline vẫn chứa profile của run để tránh đụng PID tái sử dụng.
     if (existsSync(join(runDir, 'firefox.pid'))) {
       const pid = Number(readFileSync(join(runDir, 'firefox.pid'), 'utf8'));
-      const owned = () => { try { return readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes(join(runDir, 'tmp')); } catch { return false; } };
+      const owned = () => { try { return readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes(profileBase); } catch { return false; } };
       if (owned()) {
         try { process.kill(pid, 'SIGTERM'); } catch { /* đã exit */ }
         const deadline = performance.now() + 10000;
@@ -290,6 +301,7 @@ export async function execute(options) {
         if (owned()) report.browser_cleanup_error = 'Firefox thuộc run chưa exit';
       }
     }
+    if (!report.browser_cleanup_error) { rmSync(profileBase, { recursive: true, force: true }); report.firefox_profile_removed = !existsSync(profileBase); }
     try { await stopServer(); } catch (error) { report.cleanup_error = error.message; }
     try { await freePort(options.port); report.port_free_after = true; } catch { report.port_free_after = false; }
     report.browser_log = ff?.loiTrang ?? [];
