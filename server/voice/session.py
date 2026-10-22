@@ -144,6 +144,16 @@ class VoiceSession:
         self._spawn(self._after_speech(st))
         return st
 
+    def finish_control(self, turn_id: int) -> bool:
+        """Lượt chỉ xác nhận bằng chữ (vd lệnh "im đi", "dừng"): brain không gọi speak(). Trả state thinking về idle.
+        Không tạo speech, không gọi API. Trả False nếu lượt đó không còn là lượt hiện tại hoặc đang có stream."""
+        if self.turn != turn_id or self.state != 'thinking':
+            return False
+        if self.stream and not self.stream._result.done() and self.stream.turn_id == turn_id:
+            return False
+        self._set_state('idle')
+        return True
+
     async def commit(self, by: str = 'key') -> bool:
         """Gửi ngay (L-17): chốt lượt đang nói mà không chờ hết 5 s. Trả False nếu không có lượt nào đang mở."""
         ev = self.vad.force_end()
@@ -233,6 +243,9 @@ class VoiceSession:
             self.utt_epoch = self.epoch
             self.utt_turn = self.next_turn() if self.next_turn else self.utt_id
             self.utt_start_ms = self._t_ms_at(end_sample - cfg.min_speech_ms * SR // 1000)
+            prev_state = self.state
+            # loa có thể đang kêu: state speaking, hoặc còn trong đuôi vọng sau khi trang báo phát xong
+            was_speaking = prev_state == 'speaking' or time.monotonic() < self.echo_until
             barge = self.state in ('thinking', 'speaking')
             if barge and self.stream and not self.stream._result.done():
                 self._spawn(self.stream.cancel('barge_in'))
@@ -244,7 +257,7 @@ class VoiceSession:
             await self.emit({'type': 'user.speech_start', 'utt_id': self.utt_id, 'turn': self.utt_turn,
                              't_mono_ns': ev.t_mono_ns,
                              'profile_epoch': self.utt_epoch, 'speech_start_ms': self.utt_start_ms,
-                             'barge_in': barge})
+                             'barge_in': barge, 'prev_state': prev_state, 'was_speaking': was_speaking})
         elif ev.kind == 'speech_pause':
             self.revision += 1
             self._cancel_early()
