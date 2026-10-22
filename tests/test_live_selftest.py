@@ -2,6 +2,12 @@
 import sqlite3
 import asyncio
 import datetime
+from contextlib import asynccontextmanager
+import hashlib
+import io
+import json
+from types import SimpleNamespace
+import wave
 
 import pytest
 
@@ -148,3 +154,146 @@ def test_existing_report_is_not_overwritten_or_used_for_another_paid_run(tmp_pat
     with pytest.raises(FileExistsError):
         asyncio.run(live.main(output, [('C01', 'key')], ledger=ledger))
     assert output.read_text() == 'original evidence'
+
+
+def audio_manifest(tmp_path, case=None, mode='key'):
+    case = case or live.CASES['C01']
+    audio_id = {'C04': 'C04-nghi-ky', 'N04': 'N04-nghi-ki'}.get(case['id']) if mode == 'think' else case['id']
+    data = io.BytesIO()
+    with wave.open(data, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+        w.writeframes(b'\1\0'*640)
+    file = tmp_path/(audio_id+'.wav'); file.write_bytes(data.getvalue())
+    item = {'id': audio_id, 'source': case['id'], 'text': live.question_text(case, mode, 'coral'),
+            'file': file.name, 'sha256': hashlib.sha256(file.read_bytes()).hexdigest(),
+            'model': 'gpt-4o-mini-tts', 'voice': 'coral', 'format': 'wav pcm_s16le mono 16000 Hz'}
+    manifest = tmp_path/'manifest.json'
+    manifest.write_text(json.dumps({'items': [item]}))
+    return manifest, item, file
+
+
+@pytest.mark.parametrize('cid,mode', [('C01','key'), ('C04','think'), ('N04','think')])
+def test_coral_reads_pinned_wav_pcm_without_header_or_synthesis(tmp_path, cid, mode):
+    case = live.CASES[cid]
+    manifest, item, _ = audio_manifest(tmp_path, case, mode)
+    pcm, pin = live.coral_audio(case, mode, manifest)
+    assert pcm == b'\1\0'*640 and not pcm.startswith(b'RIFF')
+    assert pin['id'] == item['id'] and pin['sha256'] == item['sha256']
+
+
+@pytest.mark.parametrize('bad', ['text','source','sha256','missing','duplicate','path','rate','voice'])
+def test_coral_rejects_wrong_or_missing_fixture(tmp_path, bad):
+    manifest, item, file = audio_manifest(tmp_path)
+    if bad in {'text', 'source', 'sha256', 'voice'}:
+        item[bad] = 'wrong'
+    if bad == 'path': item['file'] = '../outside.wav'
+    if bad == 'rate':
+        with wave.open(str(file), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000)
+            w.writeframes(b'\0'*1280)
+        item['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()
+    items = [] if bad == 'missing' else [item, item] if bad == 'duplicate' else [item]
+    manifest.write_text(json.dumps({'items': items}))
+    with pytest.raises(ValueError):
+        live.coral_audio(live.CASES['C01'], 'key', manifest)
+
+
+def test_coral_preflight_failure_never_connects_or_creates_report(tmp_path, monkeypatch):
+    ledger, out = tmp_path/'ledger', tmp_path/'out.json'
+    seed_ledger(ledger, 10)
+    monkeypatch.setattr(live, 'coral_audio', lambda *a: (_ for _ in ()).throw(ValueError('thiếu fixture')))
+    monkeypatch.setattr(live, 'connect', lambda *a, **kw: pytest.fail('Không được nối WS'))
+    with pytest.raises(ValueError, match='thiếu fixture'):
+        asyncio.run(live.main(out, [('C01','key')], ledger=ledger, audio_source='coral'))
+    assert not out.exists()
+
+
+@pytest.mark.parametrize('cid', ['C05', 'G05'])
+def test_l33_previous_image_gets_own_turn_in_same_session_before_scored_b(tmp_path, monkeypatch, cid):
+    calls, connection = [], SimpleNamespace(page=object(), profile=['chung'], inbox=object(), session_id='fresh-1')
+    async def run(page, case, mode, profile, inbox, **kwargs):
+        calls.append((page,case,mode,profile,inbox))
+        return {'id':case['id'], 'mode':mode, 'turn':len(calls), 'answer':'Mô tả mẫu.'}
+    monkeypatch.setattr(live,'run_case',run)
+    report={'prelude_results':[]}
+    result=asyncio.run(live.run_guidance_case(connection,live.CASES[cid],'silence',report,
+                                           audio_source='coral',audio_cache={},admitted=lambda:True))
+    assert [c[1]['image'] for c in calls] == [live.CASES[cid]['previous_image'], live.CASES[cid]['image']]
+    assert calls[0][1]['question'] == live.PREVIOUS_QUESTION
+    assert calls[0][2] == 'key' and calls[1][2] == 'silence'
+    assert all(c[0] is connection.page and c[3] is connection.profile for c in calls)
+    assert report['prelude_results'][0]['scored'] is False
+    assert report['prelude_results'][0]['session_id'] == result['session_id'] == 'fresh-1'
+    assert result['scored'] is True and result['context_prelude_turn'] == 1
+
+
+def test_l33_budget_after_prelude_stops_before_second_paid_turn(monkeypatch):
+    calls=[]
+    async def run(*args, **kwargs):
+        calls.append(args[1]['image'])
+        return {'turn':1,'answer':'Ảnh A.'}
+    monkeypatch.setattr(live,'run_case',run)
+    connection=SimpleNamespace(page=None,profile=[],inbox=None,session_id='new')
+    report={'prelude_results':[]}
+    result=asyncio.run(live.run_guidance_case(connection,live.CASES['C05'],'key',report,
+                                            audio_source='coral',audio_cache={},admitted=lambda:False))
+    assert calls == [live.CASES['C05']['previous_image']]
+    assert result['error'] == 'budget_after_prelude' and len(report['prelude_results']) == 1
+
+
+@pytest.mark.parametrize('fresh,expected_sessions',[ (False,1),(True,2)])
+def test_fresh_session_per_case_isolates_context_and_records_session_ids(tmp_path, monkeypatch, fresh, expected_sessions):
+    ledger,out=tmp_path/'ledger',tmp_path/'out.json'
+    seed_ledger(ledger,10)
+    connections=[]
+    @asynccontextmanager
+    async def page(report):
+        c=SimpleNamespace(session_id=f's{len(connections)}', page=object())
+        connections.append(c)
+        report['session_ids'].append(c.session_id)
+        yield c
+    async def run(c, case, mode, report, **kwargs):
+        return {'id':case['id'],'mode':mode,'session_id':c.session_id,'answer':'Mẫu.'}
+    async def sleep(*args): pass
+    monkeypatch.setattr(live,'page_connection',page)
+    monkeypatch.setattr(live,'run_guidance_case',run)
+    monkeypatch.setattr(live.asyncio,'sleep',sleep)
+    asyncio.run(live.main(out,[('C01','key'),('G01','silence')],ledger=ledger,fresh_session_per_case=fresh))
+    report=json.loads(out.read_text())
+    assert len(connections) == expected_sessions
+    assert len(set(r['session_id'] for r in report['results'])) == expected_sessions
+    assert report['fresh_session_per_case'] is fresh
+
+
+@pytest.mark.parametrize('invalid', [None, 'resumed', 'reused', 'missing_id'])
+def test_connection_sends_no_resume_and_waits_for_stop_before_release(monkeypatch, invalid):
+    sockets=[]
+    class Socket:
+        def __init__(self): self.messages=[]; self.inbox=asyncio.Queue()
+        async def send(self, raw):
+            if isinstance(raw, bytes): return
+            msg=json.loads(raw); self.messages.append(msg)
+            if msg['type']=='hello':
+                await self.inbox.put(json.dumps({'type':'welcome','session':'active','profile':{'id':'chung'},
+                    'session_id':None if invalid=='missing_id' else 'fixture-1','resumed':invalid=='resumed'}))
+            elif msg['type']=='session_stop':
+                await self.inbox.put(json.dumps({'type':'session_stop'}))
+        def __aiter__(self): return self
+        async def __anext__(self): return await self.inbox.get()
+    @asynccontextmanager
+    async def connect(*args, **kwargs):
+        s=Socket(); sockets.append(s); yield s
+    monkeypatch.setattr(live,'connect',connect)
+    report={'session_ids':['fixture-1'] if invalid=='reused' else [], 'health_not_ready':[],
+            'connection_closed_early':False,'microphone_packets_sent':0,'ack_callback_errors':[]}
+    async def scenario():
+        async with live.page_connection(report) as c:
+            assert c.session_id == 'fixture-1'
+    if invalid:
+        with pytest.raises(RuntimeError): asyncio.run(scenario())
+    else:
+        asyncio.run(scenario())
+        assert sockets[0].messages[-1]['type']=='session_stop'
+        assert not report.get('cleanup_error') and not report['connection_closed_early']
+    assert sockets[0].messages[0]['type']=='hello'
+    assert 'resume' not in sockets[0].messages[0]
