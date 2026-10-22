@@ -3,12 +3,12 @@
 Từ gốc worktree:
 
 ```bash
-python3 -m venv .venv-qa
-.venv-qa/bin/python -m pip install -r tests/requirements.txt
-.venv-qa/bin/python -m pytest -c tests/pytest.ini
+python3 -m venv .venv
+.venv/bin/python -m pip install -r tests/requirements.txt
+.venv/bin/python -m pytest -c tests/pytest.ini
 ```
 
-`.venv-qa/` là môi trường cục bộ, không đưa vào git. `tests/probes/` chứa probe
+`.venv/` là môi trường cục bộ, không đưa vào git. `tests/probes/` chứa probe
 gọi shop có sẵn, không nằm trong tập pytest mặc định. Test `live_api` bị skip
 trừ khi có `--allow-live-api`; cờ này không thay việc kiểm tra ngân sách team
 20.000đ/ngày và quyền gửi dữ liệu. Khung T1.6 không cần key hay API thật.
