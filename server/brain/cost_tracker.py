@@ -75,14 +75,18 @@ class CostTracker:
         if run.turn is not None and promoted:
             self.turns[run.turn].update(completed=True, model=run.model)
 
-    def rows(self, ledger_rows):
+    def rows(self, ledger_rows, only=None):
         result = {}
+        grouped = {}
+        for rid, info in self.requests.items():
+            turn = info['run'].turn
+            if only is None or turn in only: grouped.setdefault(turn, []).append((rid, info))
         for turn, meta in self.turns.items():
+            if only is not None and turn not in only: continue
             llm, tts, discarded = Decimal(0), Decimal(0), Decimal(0)
             attempts, engines, statuses = [], {}, []
-            for rid, info in self.requests.items():
+            for rid, info in grouped.get(turn, ()):
                 run = info['run']
-                if run.turn != turn: continue
                 row = ledger_rows.get(rid)
                 if row is None:
                     # Piper có thể báo 0đ mà không cần reserve; không suy đoán request thiếu event.
@@ -129,15 +133,16 @@ class CostTracker:
     def snapshot(self, *, turn=None, include_rows=False):
         daily = self.ledger.snapshot()
         costs = self.ledger.cost_snapshot(self.request_ids)
-        rows = self.rows(costs['requests'])
+        selected = self.last_turn if turn is None else turn
+        rows = self.rows(costs['requests'], only=None if include_rows else {selected})
         total = sum((Decimal(r['vnd']) for r in costs['requests'].values()), Decimal(0))
         message = {'type': 'cost', 'currency': 'VND', 'session': float(total),
             'today': daily['total_vnd'], 'day_cap': daily['cap_vnd'],
             'hour_rate': costs['hour_rate'], 'hour_window_s': 3600,
-            'last': rows.get(self.last_turn if turn is None else turn),
+            'last': rows.get(selected),
             'unknown_vnd': daily['unknown_vnd'], 'includes_reservations': True,
             'credit_to_vnd': float(self.exchange),
             'includes_hedge': any(i.get('source') == 'hedge' for i in self.requests.values()),
             'includes_cancelled_drafts': any(i['run'].discarded for i in self.requests.values())}
-        if include_rows: message['rows'] = list(rows.values())
+        message['rows'] = list(rows.values()) if include_rows else None
         return message

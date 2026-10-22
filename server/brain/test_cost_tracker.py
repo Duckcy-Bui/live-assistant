@@ -138,3 +138,24 @@ class TurnCostTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.brain._cost()['session'],9)
         clock.advance(1)
         self.assertEqual(self.brain._cost()['hour_rate'],0)
+
+
+class CostBridgeTests(unittest.IsolatedAsyncioTestCase):
+    from server.brain.test_commands import AppCommandTests as _fixtures
+    setUp=_fixtures.setUp
+    asyncSetUp=_fixtures.asyncSetUp
+    asyncTearDown=_fixtures.asyncTearDown
+    final=_fixtures.final
+
+    async def test_real_voice_bridge_cost_event_has_turn_engine_and_ledger_amount(self):
+        await self.final('Một câu hỏi thử.',1)
+        row=self.brain._cost()['last']
+        self.assertEqual(row['turn'],1)
+        self.assertTrue(row['completed'])
+        self.assertGreater(row['llm_vnd'],0)
+        self.assertGreater(row['tts_vnd'],0)
+        self.assertNotIn('unknown',row['tts_by_engine'])
+        self.assertEqual(sum(b['vnd'] for b in row['tts_by_engine'].values()),row['tts_vnd'])
+        self.assertEqual(row['total_vnd'],self.ledger.snapshot()['total_vnd'])
+        self.assertEqual(row['input_tokens'],100)
+        self.assertEqual(row['output_tokens'],10)

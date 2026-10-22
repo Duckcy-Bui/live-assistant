@@ -148,6 +148,10 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('quyet_dinh',self.voice.streams[0].text)
         done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
         self.assertEqual(done['source'],'observe')
+        row=self.brain._cost()['last']
+        self.assertEqual(row['turn'],done['turn'])
+        self.assertGreater(row['llm_vnd'],0); self.assertGreater(row['tts_vnd'],0)
+        self.assertEqual(row['total_vnd'],self.ledger.snapshot()['total_vnd'])
         self.assertIn('observe_eligible_ms',done['timing'])
         self.assertNotIn('turn_final_ms',done['timing'])
         self.assertEqual(self.brain.history[0]['kind'],'observe')
@@ -423,6 +427,10 @@ class ObserveAppTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.audio)
         done=[m for m in self.sent if m['type']=='assistant_done'][-1]
         self.assertEqual(done['source'],'observe')
+        row=self.brain._cost()['last']
+        self.assertEqual(row['turn'],done['turn'])
+        self.assertGreater(row['llm_vnd'],0); self.assertGreater(row['tts_vnd'],0)
+        self.assertEqual(row['total_vnd'],self.ledger.snapshot()['total_vnd'])
         self.assertEqual(done['sentences_played'],1)
         self.assertNotIn('turn_final_ms',done['timing'])
         self.assertFalse([m for m in self.sent if m['type']=='user_text'])
