@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.23 ngày 22/10/2026. Các mục 8–14 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.25 ngày 22/10/2026. Các mục 8–16 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -11,7 +11,7 @@ Bản nội dung hiển thị, cập nhật T5.23 ngày 22/10/2026. Các mục 8
 | Hướng dẫn | Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”. |
 | Phạm vi | Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung. |
 | Giới hạn quan sát | Trợ lý chỉ thấy hình được gửi từ cửa sổ hoặc màn hình bạn chia sẻ, không thấy mọi thứ trên máy. |
-| Riêng tư | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. Giọng đọc chính VieNeu chạy trong máy. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}. Mặc định không lưu hình màn hình trên máy. |
+| Riêng tư | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. Khi dùng giọng VieNeu trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}. Mặc định không lưu hình màn hình trên máy. |
 | Chia sẻ an toàn | Nên chọn một cửa sổ và đóng nội dung riêng tư trước khi chia sẻ. |
 | Dữ liệu đã gửi | Tạm dừng ngăn gửi dữ liệu mới. Dữ liệu đã gửi trước đó không thể thu hồi. |
 | Chưa được phép gửi | Chưa bật gửi dữ liệu ra ngoài. Cần hoàn tất phần cho phép trước khi trò chuyện. |
@@ -36,7 +36,7 @@ Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung c�
 | Hủy lời đang phát | Hủy câu trả lời | Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng. |
 | Khu vực lời nói | Bạn nói | Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng. |
 | Khu vực trả lời | Trợ lý trả lời |  |
-| Cài đặt | Cài đặt | Giọng đọc, hồ sơ việc và giới hạn chi phí. |
+| Cài đặt | Cài đặt | Giọng đọc, giữ máy thức và lệnh nói. |
 
 ## 3. Trạng thái luôn nhìn thấy được
 
@@ -74,7 +74,7 @@ Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đ
 
 Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
 
-**L-36 đang HOLD mọi API thật, kể cả một request thử; tạm không dùng Sonnet.** Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead mở lại quyền gọi thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
+**L-36 đang HOLD mọi API thật, kể cả một request thử; tạm không dùng Sonnet.** Khi xác nhận lệnh nghĩ kỹ cho lượt tiếp theo trong chính sách tạm, dùng “Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.” Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead mở lại quyền gọi thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
 Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
 
@@ -236,9 +236,9 @@ Dùng mã `code` của `memory_result ok=false`. Với `save` lỗi, giữ dòng
 | Lượt | **Lượt** — số lượt của phiên. |
 | Model đã dùng | **Model thực tế** — model trả lời và các model dự phòng thực sự đã được gọi; không ghi Sonnet đã trả lời nếu Haiku thắng. |
 | Số token | **Token vào / ra** — lượng chữ quy đổi để tính tiền. Số chưa biết hiện “Chưa rõ”; số suy ra phải có nhãn ước tính. |
-| Tiền model | **LLM (đ)** — gồm các lần gọi chính, dự phòng và bản soạn đã hủy của lượt. |
-| Tiền giọng đọc | **TTS theo giọng (đ)** — tách theo engine thật; VieNeu/Piper hiện **“VieNeu: 0đ”** / **“Piper: 0đ”** khi đã dùng. Model và shop dự phòng vẫn có thể tính tiền; không suy cả lượt miễn phí. Giọng chưa có tên thì chỉ hiện tên engine đã xác nhận. |
-| Phần hủy | **Trong đó đã hủy (đ)** — phần tiền của bản soạn/yêu cầu đã hủy, đã nằm trong LLM/TTS. **Không cộng khoản này lần hai** vào tổng. |
+| Tiền model | **Tiền trả lời (đ)** — gồm các lần gọi chính, dự phòng và bản soạn đã hủy của lượt. |
+| Tiền giọng đọc | **Tiền đọc theo giọng (đ)** — tách theo engine thật; VieNeu/Piper hiện **“VieNeu: 0đ”** / **“Piper: 0đ”** khi đã dùng. Model và shop dự phòng vẫn có thể tính tiền; không suy cả lượt miễn phí. Giọng chưa có tên thì chỉ hiện tên engine đã xác nhận. |
+| Phần hủy | **Trong đó đã hủy (đ)** — phần tiền của bản soạn/yêu cầu đã hủy, đã nằm trong tiền trả lời/tiền đọc. **Không cộng khoản này lần hai** vào tổng. |
 | Credit của lượt | **Tổng credit ($)** — `{credit}` credit. Chữ `$` là ký hiệu credit shop, không tự đổi theo tỷ giá USD. |
 | Tiền của lượt | **Tổng (đ)** — `{số tiền}đ`, gồm LLM và TTS của tất cả request thuộc lượt, mỗi request tính một lần. |
 | Mức xác nhận | **Trạng thái chi phí** — câu chữ theo bảng dưới. |
@@ -248,7 +248,7 @@ Dùng mã `code` của `memory_result ok=false`. Với `save` lỗi, giữ dòng
 | Có khoản `estimated` | **Ước tính** — tiền chưa đối chiếu shop. |
 | Có khoản `unknown` | **Ước tính — còn khoản chưa xác định**. Không ghi 0đ hoặc bỏ phần đang giữ chỗ. |
 | Đang chờ dữ liệu của lượt | **Đang cập nhật**. Tổng chưa đủ thì không trình bày như số cuối. |
-| Usage đã đầy đủ nhưng chưa đối soát shop | **Đã có usage — chưa đối soát shop**. `final` không tự có nghĩa đã khớp hóa đơn. |
+| Usage đã đầy đủ nhưng chưa đối soát shop | **Đã có số liệu sử dụng — chưa đối soát shop**. `final` không tự có nghĩa đã khớp hóa đơn. |
 | Có đối soát thật bằng `shop_usage` | **Đã đối soát shop: {khoảng thời gian} — lệch {tỷ lệ}%**. Chỉ gắn cho phạm vi đã đo; không coi mọi dòng là hóa đơn riêng từng request. |
 
 Dùng `cost.credit_to_vnd` thực tế: hiện **1 credit = 3.250đ**, credit = tiền đồng / hệ số. Tính từ số gốc trước làm tròn; nhãn ước tính đi cùng cả credit và đồng. Thiếu hệ số thì **“Chưa quy đổi được credit”**, không tự dùng tỷ giá khác.
@@ -314,6 +314,8 @@ Theo L-37; T4.40 đang tích hợp, không coi câu chữ là bằng chứng đ�
 | Chỉ đọc bằng VieNeu, chưa mở request shop | “Câu trả lời được đọc trong máy, không gửi thêm chữ ra ngoài để tạo giọng.” |
 | VieNeu đang khôi phục theo trạng thái máy chủ | “Đang khôi phục giọng VieNeu trong máy.” Không nhận đã khôi phục xong hoặc tự suy shop đang được dùng. |
 | Có yêu cầu shop dự phòng đã mở | “Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.” Không chờ tới lúc shop thắng mới thông báo việc gửi chữ. |
+| Đã chuyển sang engine dự phòng, có tên đã xác nhận | “Đang dùng giọng đọc dự phòng {tên giọng}. Chất giọng có thể khác.” Nếu chưa biết tên, dùng “Đang dùng giọng đọc dự phòng. Chất giọng có thể khác.” |
+| Đã chuyển sang Piper | “Đang dùng giọng Piper trong máy. Chất giọng có thể khác.” Chỉ dùng khi engine xác nhận là Piper. |
 | VieNeu đã sẵn sàng trở lại | “Giọng VieNeu trong máy đã sẵn sàng.” Không suy mọi đoạn sau đã dùng VieNeu nếu còn giọng khác đang phát. |
 | Engine `unknown`, có khoản tiền | **“Chưa rõ giọng: {số tiền}đ (chưa xác định)”** — duyệt nhãn của frontend `2654680`. Đây là khoản TTS chưa xác định, không nhận đã chọn giọng hoặc giá đã chốt. |
 | Engine/chi phí chưa đủ dữ liệu | “Chưa rõ giọng: đang cập nhật chi phí.” Không thay số thiếu bằng 0đ. |
@@ -337,3 +339,75 @@ Tên Ngọc Huyền là mặc định dự án; Hải Đăng là mặc định c
 **Lý do sửa câu dương:** thuật toán chỉ tìm vùng ảnh nhỏ di chuyển qua nhiều vị trí, chưa nhận dạng hình dạng con trỏ; nội dung nhỏ chuyển động vẫn có thể giống con trỏ. Vì vậy không dùng câu chắc chắn “Đã thấy con trỏ chuột…” chỉ từ kết quả tự kiểm. Trong buổi G2 vẫn nhìn ảnh xem trước bằng mắt và hỏi model theo kịch bản; nút này không tự chấm G2-05 đạt.
 
 Phép kiểm không gửi thêm khung, không gọi model hoặc lưu ảnh để kiểm. Luồng chia sẻ bình thường vẫn theo trạng thái nghe/nhìn đã chọn; không dùng gợi ý “không gửi đi” để ngụ ý toàn phiên không còn gửi hình. Thông báo thiếu mẫu/nội dung đổi không phải bằng chứng không có con trỏ. Không dùng phép kiểm để tự bật nguồn đã tạm dừng hoặc mở hộp thoại chia sẻ.
+
+
+## 15. Cài đặt hằng ngày (T5.24, chốt T5.25)
+
+Căn cứ [websocket.md mục 4.17](../contracts/websocket.md#417-cài-đặt-chạy-t524-gđ4), bản nguồn main `f91f27d`. Câu chữ dưới duyệt nháp `9eb5cb8`/`5bbdc4a` với các chỉnh sửa đã ghi trong [bảng rà T5.25](t5.25-ui-copy-review.md). Đây là duyệt nội dung; không thay kết quả kiểm thử tính năng.
+
+| Vị trí/điều kiện | Nội dung chốt |
+|---|---|
+| Ghi chú đầu mục | Cài đặt được lưu trong máy. “Về mặc định” bỏ các thay đổi tại đây và dùng lại cấu hình ban đầu. |
+| Nhãn giọng | Giọng VieNeu trong máy |
+| Lựa chọn giọng mặc định | Theo cấu hình |
+| Có tên giọng được máy chủ xác nhận | Giọng đang chọn: {tên giọng} |
+| Giữ máy thức | Giữ máy thức khi phiên bật |
+| Chế độ chỉ chặn ngủ `suspend` | Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa |
+| Chế độ chặn ngủ và khóa do không dùng `idle+suspend` | Chặn tự ngủ và tự khóa do không dùng |
+| Tắt giữ máy thức | Không giữ máy thức |
+| Không hỗ trợ giữ máy thức | Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực. |
+| Bật lệnh nói | Bật lệnh nói (ví dụ “dừng phiên”, “đổi hồ sơ”) |
+| Gợi ý lệnh nói | Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý. |
+| Tự quan sát/ghi nhớ chưa được phép bật | Chờ duyệt. Chưa bật được ở đây. |
+| Tự quan sát/ghi nhớ đã có trong cấu hình | Đã bật trong cấu hình. |
+| Hai nút | Lưu cài đặt / Về mặc định |
+| Đang lưu | Đang lưu… |
+| Đã ghi được và không còn phần chờ áp dụng | Đã lưu cài đặt. |
+| Có phần chưa áp dụng, kể cả `pending` hoặc `error` | Đã lưu cài đặt. {phần} chưa có hiệu lực ở phiên này. |
+| Xung đột, máy chủ đã trả giá trị mới | Cài đặt đã thay đổi ở nơi khác. Đã tải giá trị mới; kiểm tra rồi lưu lại. |
+| Không ghi được | Chưa lưu được cài đặt. |
+| Giá trị không hợp lệ | Chưa lưu: {lý do dễ hiểu}. |
+| Không có danh sách giọng | Chưa có danh sách giọng để chọn. |
+| Không đọc được phần đã lưu, đã dùng mặc định | Không đọc được cài đặt đã lưu; đang dùng mặc định. |
+| Chưa đổi gì | Chưa có thay đổi. |
+
+“Đã lưu” chỉ xác nhận ghi được cài đặt, không xác nhận giọng mới đã phát hay máy đã được giữ thức. Chỉ báo giữ máy thức theo `keep_awake.active` và mode đã xác nhận ở mục 11. `applied=now` của lệnh nói nghĩa là đã nhận và có hiệu lực từ lượt mới. Không hứa tự có tác dụng vào một thời điểm chưa biết. Khi tắt phiên, các cài đặt vẫn được lưu; không tự mở phiên để áp dụng.
+
+“Về mặc định” gửi yêu cầu bỏ phần ghi đè ngay khi bấm; chỉ báo thành công sau phản hồi. Không hứa hoàn tác các tác động đã xảy ra. Tự quan sát/ghi nhớ ở đây chỉ báo việc có trong cấu hình, không xác nhận chức năng đang quan sát/đã lưu ghi chú hay đã được nghiệm thu. Giữ điều kiện hiển thị/cho phép đúng contract.
+
+Duyệt hậu tố trong ô tiền giọng **“· Đã gửi chữ sang dịch vụ đọc của shop”** khi `cost.last.tts_text_sent=true`. Thông báo đầy đủ vẫn theo mục 13. Cờ này ghi việc đã gửi, kể cả sau đó giọng trong máy thắng; không suy từ engine đang phát, khoản tiền bằng 0 hoặc lần nối lại. Không hiển thị đường dẫn file, mã khóa cài đặt hay mã lỗi thay cho lời giải thích. Các ID/khóa trong CSV/số đo phục vụ đối soát vẫn giữ nguyên.
+
+## 16. Lỗi, số đo và nhật ký dễ hiểu (T5.25)
+
+Áp dụng cùng một câu khi thông báo đến từ máy chủ hoặc trang; không để nhật ký hiện lại phiên bản thô của thông báo đã được làm rõ. Không đọc lỗi bằng TTS hoặc gọi model để viết lỗi.
+
+| Mã/điều kiện | Nội dung chốt |
+|---|---|
+| `llm_drain_incomplete` | Chi phí chưa được xác nhận đủ. Đang tạm tính cả khoản dự phòng; cần đối soát với shop. |
+| `budget_80`, cảnh báo nhưng chưa chặn | Đã tới mức cảnh báo chi phí. Phiên vẫn bật. |
+| `budget_100`, đã chặn | Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời. |
+| `frame_unavailable` | Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại. |
+| `server_error` | Máy chủ chưa xử lý được yêu cầu. Bạn có thể thử lại sau. |
+| `bad_packet`, không có lý do cụ thể dễ hiểu | Dữ liệu gửi chưa hợp lệ. Thử lại thao tác vừa rồi. |
+| `too_large`, dữ liệu chung | Dữ liệu gửi quá lớn nên đã bỏ. Thử lại với nội dung ngắn hơn. |
+| Câu hỏi gõ trống | Chưa có câu hỏi để gửi. |
+| Câu hỏi gõ quá dài | Câu hỏi quá dài. Giới hạn {số ký tự} ký tự. |
+| Không mở được micro, chưa rõ nguyên nhân | Chưa mở được micro. Kiểm tra kết nối, quyền Firefox và micro đang chọn rồi thử lại. |
+| Chỉ khi xác nhận thiếu quyền micro | Chưa được phép dùng micro. Cho phép micro trong Firefox rồi thử lại. |
+| Không chia sẻ được cửa sổ | Chưa chia sẻ được cửa sổ. Chọn lại nguồn và kiểm tra quyền Firefox. |
+| Sức khỏe hệ thống hạn chế | Hệ thống chạy được nhưng có chức năng chưa sẵn sàng. |
+| Sức khỏe hệ thống lỗi | Phần nghe hoặc đọc chưa sẵn sàng. Nhờ người phụ trách kiểm tra. |
+| Đóng kết nối 4000 | Chưa kết nối được do dữ liệu mở phiên không hợp lệ. Thử tải lại trang. |
+| Đóng kết nối 4001 | Phiên này đang được mở ở tab khác. |
+| Đóng kết nối 4003 | Trang này chưa được phép kết nối. Mở lại trang Live Assistant của máy. |
+| Chưa rõ lý do kết nối bị từ chối | Chưa kết nối được. Kiểm tra trang đang mở rồi chọn Kết nối lại. |
+| Lỗi cài đặt không nhận diện được | Chưa lưu được cài đặt. Kiểm tra lựa chọn rồi thử lại. |
+| Cài đặt không hợp lệ | Lựa chọn cài đặt chưa hợp lệ. Chọn lại rồi lưu. |
+| Giọng không có trong danh sách | Giọng này không có trong danh sách. Chọn lại giọng. |
+| Phạm vi ghi chú chưa rõ | Chưa rõ phạm vi dữ liệu của bản nháp. |
+
+Nhãn tiền chốt mục 10: **Tiền trả lời (đ)**, **Tiền đọc theo giọng (đ)**. Giải thích phần hủy: **“‘Trong đó đã hủy’ đã nằm trong tiền trả lời và tiền đọc, không cộng thêm.”** Giữ tên model/giọng thực tế, token và credit vì người dùng cần kiểm tiền; thiếu dữ liệu không tự điền 0. Không hiển thị tên engine lạ: dùng “Chưa rõ giọng”. “Đã có số liệu sử dụng” chưa phải đã đối soát shop.
+
+Trong mục Đo đạc, dùng các nhãn **“Con trỏ do trình duyệt báo”**, **“Ảnh gửi gần nhất”**, **“Dung lượng ảnh trung bình / lớn nhất”**, **“Tần số âm thanh”**, **“Xử lý tiếng micro”**. Giá trị nguồn: “Cửa sổ” / “Toàn màn hình” / “Tab trình duyệt” / “Chưa rõ kiểu nguồn”. Con trỏ: “Luôn hiện” / “Hiện khi di chuyển” / “Không hiện” / “Trình duyệt chưa báo; kiểm tra ảnh xem trước”. Đây là cài đặt trình duyệt báo, không xác nhận con trỏ có trong ảnh.
+
+Các bộ lọc: **“Khử vọng: {Bật/Tắt/Chưa rõ} · Giảm ồn: {Bật/Tắt/Chưa rõ} · Tự chỉnh mức micro: {Bật/Tắt/Chưa rõ}”**. Nhật ký dùng “Trang đang hiển thị” / “Trang đang chạy nền”, “Đã dừng phiên”, “Đã hủy câu trả lời”, “Đã gửi câu hỏi”, “Cài đặt: đã lưu” / “Cài đặt: chưa lưu được”. Nếu cần nêu bộ phận, dùng “giọng đọc”, “lệnh nói”, “giữ máy thức”; không lộ `tts_voice`/`voice_commands`/`inhibit` hoặc `page`/`voice`/`reason` cho người dùng. Mã trong bản số đo/CSV dành cho đối soát không đổi. Không biến mọi lỗi micro thành lỗi quyền; không đưa nguyên lỗi thư viện, đường dẫn hoặc gói giao thức lên thông báo chính.
