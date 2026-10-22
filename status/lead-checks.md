@@ -44,3 +44,4 @@
 2026-10-22T23:37:10+07:00 la-lead cron: la-voice đo lại T4.40 sau sửa hedge (1a9ed6d). la-qa chờ T4.40. la-frontend → T5.26. la-po T5.25, la-brain T5.11. HOLD API.
 2026-10-22T23:44:58+07:00 la-lead: gộp la-qa 7e1a239 (21ce514), SERVER_REV soak = 21ce514.
 2026-10-22T23:46:21+07:00 la-lead cron: soak T5.20 VieNeu chạy từ 23:45 (PTY80757, run s520-2345, tree = 21ce514). Agent khác offline, không GPU/8770. Hàng chờ gộp sau soak: frontend 32c4e71, po 316fb2a + sửa câu chữ T5.25. HOLD API.
+2026-10-22T23:48:46+07:00 la-lead: HÀNG CHỜ GỘP SAU SOAK (đúng hash, cherry-pick nếu ghi rõ): frontend 32c4e71 (T5.26); po 316fb2a, e697332 (cherry-pick); brain f5b0940 (cherry-pick). Soak retry chờ la-qa sửa profile Firefox (AppArmor).
