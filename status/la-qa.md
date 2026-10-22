@@ -35,3 +35,5 @@
 - 2026-10-22T21:01:39+07:00 T4.12 live baseline đang chạy 5/16; không sửa cấu hình. Checkpoint chi tăng 243.13đ; server472575/PTy75332/GPUđược cấp riêng. Chưa kết luận nghiệm thu.
 
 - 2026-10-22T21:04:26+07:00: baseline đang 13/16, chi tăng 497.27đ; server472575 trongPTY75332, benchPTY31341. N01:key turn5 không audio/L25cancel, total3played0failed_segs[]; đã báo lead. Không sửa code/config trongrun.
+
+- 2026-10-22T21:07:34+07:00 Baseline16/16xong, serverQA đãCtrl+C/exit0; 8770trống, GPUcompute0. Keyp50/p906436/11047ms, silence3143/6267ms (mỗi mode7/8 timing). 1lượthủy3câutrước audio, deferred0/fallback7; ledger+541.1277625đ. Giữ số và đánh nhãn GPUtranhchấp theo lead, khôngchạylại. ChờGO GPUlầnsaucho≥30lượt/10phút sauL29.

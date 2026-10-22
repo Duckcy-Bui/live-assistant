@@ -115,7 +115,7 @@ def parse_config(data, path):
         positive(getattr(policy, name), 'brain.policy.' + name)
     if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:
         raise ConfigError('Deadline vượt L-11')
-    if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool:
+    if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool or type(session.voice_commands) is not bool:
         raise ConfigError('Các cờ brain phải là boolean')
     if type(policy.max_output_tokens) is not int or policy.max_output_tokens > 512:
         raise ConfigError('max_output_tokens vượt giới hạn runtime')
