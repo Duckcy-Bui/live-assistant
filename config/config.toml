@@ -12,6 +12,7 @@ log_text = false
 save_frames = false
 
 [brain.policy]
+voice_commands = false # T5.1: chỉ bật sau nghiệm thu G2
 heavy_model = "claude-sonnet-5-5"
 light_model = "claude-haiku-4-5-20251001"
 light_hedge_model = "claude-haiku-4-5-20251001"

@@ -303,6 +303,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
         self.assertIsNone(done['sentences_total']); self.assertIsNone(done['sentences_played'])
         self.assertIsNone(done['deferred']); self.assertIsNone(done['failed_segs'])
+        for key in ('seg_status','unplayed_segs','reason'): self.assertIsNone(done[key])
 
     async def test_assistant_done_passes_speaker_sentence_counts(self):
         p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
@@ -312,12 +313,16 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             result=await original()
             result.sentences_total=3; result.sentences_played=1
             result.deferred=2; result.failed_segs=[1]
+            result.seg_status=['played','failed','cancelled']; result.unplayed_segs=[1,2]
+            result.reason='final_audio_timeout'
             return result
         speech.done=done_with_counts
         await self.final(p)
         done=[m for m in self.ctx.messages if m['type']=='assistant_done'][0]
         self.assertEqual(done['sentences_total'],3); self.assertEqual(done['sentences_played'],1)
         self.assertEqual(done['deferred'],2); self.assertEqual(done['failed_segs'],[1])
+        self.assertEqual(done['seg_status'],['played','failed','cancelled'])
+        self.assertEqual(done['unplayed_segs'],[1,2]); self.assertEqual(done['reason'],'final_audio_timeout')
 
     async def test_l28_partial_ki_variant_selects_sonnet_but_notice_waits_for_final(self):
         self.engine.rates[self.engine.policy.heavy_model]=dict(self.rates[MODEL])
@@ -328,3 +333,23 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         await self.final(p)
         self.assertTrue([m for m in self.ctx.messages if m.get('code')=='thinking_deep'])
         self.assertEqual(self.provider.calls,1)
+
+    async def test_cancel_reason_reaches_first_speaker_cancel(self):
+        self.provider.delays=[10]
+        started=asyncio.Event()
+        original=self.provider.stream
+        async def stream(*args, **kwargs):
+            started.set()
+            async for event in original(*args, **kwargs): yield event
+        self.provider.stream=stream
+        await self.brain.on_voice_event(self.partial())
+        await asyncio.wait_for(started.wait(),1)
+        speech=self.brain.draft.speech
+        reasons=[]
+        cancel=speech.cancel
+        async def recording_cancel(reason):
+            reasons.append(reason)
+            await cancel(reason)
+        speech.cancel=recording_cancel
+        await self.brain._cancel('final_audio_timeout')
+        self.assertEqual(reasons[0],'final_audio_timeout')
