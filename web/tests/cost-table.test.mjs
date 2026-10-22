@@ -34,6 +34,14 @@ test('CSV: số gốc, hệ số, trạng thái; trích dẫn đúng; không có
   assert.equal(dong.length, 3);
   assert.ok(dong[0].startsWith('luot,model_thuc_te,token_vao'));
   assert.ok(dong[1].startsWith('3,claude-haiku-4-5,2150,,38.2,4.1,openai:4.1;piper:0,3,42.3,'));
-  assert.ok(dong[1].endsWith(',3250,true,false,true,Ước tính'));
-  assert.ok(dong[2].endsWith('Đang cập nhật'));
+  assert.ok(dong[1].endsWith(',3250,true,false,true,Ước tính,'));     // cột cuối: da_gui_chu_giong_shop (trống)
+  assert.ok(dong[2].endsWith('Đang cập nhật,'));
+});
+
+test('lượt đã mở request TTS shop: ô TTS và CSV có dấu "đã gửi chữ"', () => {
+  const l = { ...L, tts_text_sent: true };
+  assert.ok(chuTts(l).endsWith(' · Đã gửi chữ sang dịch vụ đọc của shop'));
+  assert.ok(!chuTts(L).includes('shop'));
+  const csv = taoCsv([{ turn: 13, last: l }], 3250).split('\n');
+  assert.ok(csv[0].endsWith(',da_gui_chu_giong_shop') && csv[1].endsWith(',true'));
 });

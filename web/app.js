@@ -723,6 +723,10 @@ const CAU_THONG_BAO = {
   slow: 'Câu trả lời đang chậm. Bạn có thể dừng chờ và thử lại.',
   turn_cancelled: 'Đã hủy câu trả lời',
   no_current_frame: 'Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.',
+  // ui-copy mục 13 (L-37): VieNeu trong máy và tầng shop
+  tts_local_recovering: 'Đang khôi phục giọng VieNeu trong máy.',
+  tts_local_ready: 'Giọng VieNeu trong máy đã sẵn sàng.',
+  tts_text_sent: 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.',
   session_stopped: 'Đã dừng phiên. Bật lại bằng nút hoặc phím tắt.',
 };
 
@@ -1045,7 +1049,7 @@ const ketNoi = new KetNoi({
 });
 
 // ---------- Bảng tiền từng lượt (T5.16, L-35) ----------
-const bangTien = taoBangTien({ $ });
+const bangTien = taoBangTien({ $, khiGuiChuShop: () => thongBao(CAU_THONG_BAO.tts_text_sent) });
 
 // ---------- Ghi nhớ qua các buổi (T5.12, websocket.md 4.15) ----------
 const tenHoSoMap = { code: 'Code', nestwidget: 'Nghiên cứu NestWidget', 'viet-tai-lieu': 'Viết tài liệu', chung: 'Chung' };

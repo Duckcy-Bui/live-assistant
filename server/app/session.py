@@ -110,7 +110,7 @@ OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms"
 
 _ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 PROFILE_IDS = ("code", "nestwidget", "viet-tai-lieu", "chung")
-# brain.md mục 9 / websocket.md 4.15 v2: một cổng memory_request; tầng /ws chỉ kiểm phong bì.
+# brain.md mục 10 / websocket.md 4.15 v2: một cổng memory_request; tầng /ws chỉ kiểm phong bì.
 MEMORY_OPS = ("list", "get", "set_enabled", "draft_new", "summarize", "save", "discard", "delete_preview",
               "delete", "recall")
 

@@ -87,6 +87,12 @@ try {
   const csvTien = await chay('window.__laCsvTien()');
   ghi('bảng tiền: CSV có tiêu đề cột và dòng lượt 1, không có chữ hội thoại',
     csvTien.startsWith('luot,model_thuc_te,') && csvTien.split('\n').some((l) => l.startsWith('1,fake,')) && !csvTien.includes('câu thử'));
+  // ui-copy 13: lượt có request TTS shop → báo đã gửi chữ, đánh dấu dòng tiền (FakeBrain: câu có "giọng shop")
+  const xongShop = (await soDo()).dem.xong;
+  await chay("document.getElementById('o-chu').value='thử đọc bằng giọng shop'; document.getElementById('form-chu').requestSubmit(); true");
+  await choDen(`window.__laSoDo().dem.xong > ${xongShop}`, 10);
+  ghi('ui-copy 13: "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." + dòng tiền có data-tts-text-sent',
+    await choDen("document.getElementById('thong-bao').textContent === 'Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop.' && document.querySelectorAll('#bt-bang tr[data-tts-text-sent]').length === 1 && document.querySelector('#bt-bang tr[data-tts-text-sent] td[data-cot=tts]').textContent.endsWith('Đã gửi chữ sang dịch vụ đọc của shop')", 5));
   // T5.20: selector ổn định tr[data-session][data-turn] + td[data-cot], ảnh chụp tiền window.__laTien()
   const anh = await chay('JSON.stringify(window.__laTien())');
   const sel = await chay("(() => { const a = window.__laTien(); const tr = document.querySelector(`#bt-bang tr[data-session=\"${a.session_id}\"][data-turn=\"1\"]`); return !!tr && tr.querySelector('td[data-cot=tong]').textContent + '|' + tr.dataset.trangThai; })()");

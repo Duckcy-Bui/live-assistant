@@ -366,7 +366,7 @@ MEM_TTL_S = 30 * 24 * 3600
 
 
 def kiem_noi_dung_nho(c: Any) -> str | None:
-    """Giới hạn brain.md mục 9 / memory.md mục 2: trả code lỗi (invalid/too_long/unsafe_content) hoặc None."""
+    """Giới hạn brain.md mục 10 / memory.md mục 2: trả code lỗi (invalid/too_long/unsafe_content) hoặc None."""
     if not isinstance(c, dict) or set(c) - MEM_KEYS:
         return "invalid"
     title, goal, nxt = c.get("title", ""), c.get("goal", ""), c.get("next_step", "")
@@ -392,6 +392,7 @@ class FakeBrain:
     def __init__(self, ctx: AppSession, voice: Any, think_s: float = 0.3, speed: float = 1.0,
                  observe_available: bool = False, observe_thresholds: dict | None = None,
                  memory_available: bool = False):
+        self.tts_text_sent_turns: set[int] = set()
         self.ctx = ctx
         self.voice = voice
         self.think_s = think_s / speed
@@ -408,7 +409,7 @@ class FakeBrain:
         self.obs_thresholds = {**OBS_THRESHOLDS, **(observe_thresholds or {})}
         self.obs_task: asyncio.Task | None = None
         self.obs_log: list[dict] = []
-        # T5.12: kho ghi nhớ giả trong RAM theo brain.md mục 9 (bản thật: la-brain T5.11, data/memory).
+        # T5.12: kho ghi nhớ giả trong RAM theo brain.md mục 10 (bản thật: la-brain T5.11, data/memory).
         self.mem_available = memory_available
         self.mem_prefs = {p["id"]: {"enabled": False, "epoch": 0} for p in PROFILES}
         self.mem_notes: dict[str, dict[str, dict]] = {p["id"]: {} for p in PROFILES}
@@ -669,6 +670,8 @@ class FakeBrain:
 
     async def _reply(self, turn: int, user_text: str) -> None:
         frame = self.ctx.latest_frame()
+        if "giọng shop" in user_text.lower():   # bản giả: coi như hedge TTS đã mở request shop cho lượt này
+            self.tts_text_sent_turns.add(turn)
         if "nghĩ kỹ" in user_text.lower():   # L-11 lượt nặng; L-36/T4.33: model nặng tạm là Haiku
             await self.ctx.send({"type": "turn_info", "turn": turn, "think_hard": True})
             await self.ctx.send({"type": "notice", "level": "info", "code": "thinking_deep",
@@ -732,7 +735,9 @@ class FakeBrain:
                     "tts_by_engine": {"fake": {"vnd": 0.0, "credit_usd": 0.0, "estimated": True, "unknown": False,
                                                "requests": 1}} if completed else {},
                     "discarded_vnd": 0.0, "total_vnd": 0.0, "credit_usd": 0.0, "estimated": True,
-                    "unknown": not completed, "completed": completed, "with_frame": with_frame, "llm_attempts": []}
+                    "unknown": not completed, "completed": completed, "with_frame": with_frame, "llm_attempts": [],
+                    # ui-copy 13: lượt đã mở request TTS shop (chữ đã gửi ra ngoài), kể cả khi VieNeu thắng
+                    "tts_text_sent": turn in self.tts_text_sent_turns}
             self.cost_rows[turn] = last
         return {"type": "cost", "currency": "VND", "credit_to_vnd": 3250, "session": self.cost_session, "today": 0.0,
                 "day_cap": 20000, "hour_rate": None, "hour_window_s": 3600, "estimated": True, "last": last, "rows": None}
