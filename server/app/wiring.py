@@ -62,7 +62,8 @@ def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3, conf: 
 def voice_meta(kind: str, *, conf: dict | None = None, tts_engine: str | None = None) -> dict:
     """Thông tin cho welcome và /ready: hàm health, có nói chen không, nơi nhận chữ để đọc (ui-copy mục 1)."""
     if kind == "fake":
-        return {"health": None, "barge_in": True, "tts": "không gửi ra ngoài (chế độ giả)"}
+        hd = bool((conf or {}).get("voice", {}).get("half_duplex", False))
+        return {"health": None, "barge_in": not hd, "tts": "không gửi ra ngoài (chế độ giả)"}
     from server.voice.bridge import voice_health
     from server.voice.config import VoiceConfig
     cfg = VoiceConfig.from_toml(conf or {})

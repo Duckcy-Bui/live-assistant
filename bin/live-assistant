@@ -6,6 +6,7 @@
 #   bin/live-assistant --fake          # voice + brain giả: không gọi API, không cần GPU
 #   bin/live-assistant --no-browser    # không tự mở Firefox
 #   bin/live-assistant --config PATH --wait 300
+#   bin/live-assistant --brain fake --tts fixture --voice-set half_duplex=false   # bài đo M1–M4 (GĐ3), 0đ
 #
 # Biến môi trường: LA_PYTHON (mặc định .venv/bin/python của repo), LA_FIREFOX (mặc định firefox).
 # Script không đọc, in hay ghi key; key do module voice/brain tự đọc từ đường dẫn trong config.
@@ -16,6 +17,7 @@ PY="${LA_PYTHON:-$GOC/.venv/bin/python}"
 FIREFOX="${LA_FIREFOX:-firefox}"
 CONFIG="$GOC/config/config.toml"
 FAKE=()
+THEM=()          # tham số chuyển thẳng cho server.app
 MO_TRINH_DUYET=1
 CHO_S=180
 
@@ -25,7 +27,8 @@ while [[ $# -gt 0 ]]; do
     --config) CONFIG="$2"; shift 2 ;;
     --no-browser) MO_TRINH_DUYET=0; shift ;;
     --wait) CHO_S="$2"; shift 2 ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --voice|--brain|--tts|--voice-set) THEM+=("$1" "$2"); shift 2 ;;
+    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Không hiểu tham số: $1 (xem --help)" >&2; exit 2 ;;
   esac
 done
@@ -81,9 +84,9 @@ fi
 THU_MUC_LOG="$GOC/data/logs"   # data/ đã nằm trong .gitignore
 mkdir -p "$THU_MUC_LOG"
 LOG="$THU_MUC_LOG/server-$(date +%F).log"
-echo "Khởi động máy chủ (${FAKE[*]:-module thật})… log: $LOG"
+echo "Khởi động máy chủ (${FAKE[*]:-module thật}${THEM[*]:+ ${THEM[*]}})… log: $LOG"
 cd "$GOC"
-"$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" >>"$LOG" 2>&1 &
+"$PY" -m server.app "${CONFIG_ARGS[@]}" "${FAKE[@]}" "${THEM[@]}" >>"$LOG" 2>&1 &
 PID=$!
 # wait trả 143/130 khi máy chủ bị tắt bằng tín hiệu; `|| true` để set -e không thoát trước `exit 0`.
 trap 'echo; echo "Tắt máy chủ…"; kill "$PID" 2>/dev/null || true; wait "$PID" 2>/dev/null || true; exit 0' INT TERM

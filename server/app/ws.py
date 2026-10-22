@@ -101,7 +101,8 @@ class Hub:
         session = self.sessions.get(resume_id) if isinstance(resume_id, str) else None
         resumed = session is not None
         if session is None:
-            session = AppSession("s_" + secrets.token_hex(8), self.voice_factory, self.brain_factory)
+            session = AppSession("s_" + secrets.token_hex(8), self.voice_factory, self.brain_factory,
+                                 half_duplex_default=not self.cfg.features.get("barge_in", True))
             self.sessions[session.id] = session
 
         conn = Conn(ws)
@@ -117,7 +118,8 @@ class Hub:
             **session.brain.welcome_info(),
             "session": "active" if session.active else "stopped",
             "health": {k: v for k, v in self.last_health.items() if k != "type"},
-            "features": dict(self.cfg.features), "privacy": dict(self.cfg.privacy),
+            "features": {**self.cfg.features, **session.features()}, "privacy": dict(self.cfg.privacy),
+            "audio_device": {"headphones": session.headphones, "half_duplex": session.half_duplex},
             "controls": dict(session.controls), "frame": dict(self.cfg.frame),
             "state": "idle" if session.active else "stopped",
         })
@@ -235,6 +237,8 @@ class Hub:
             await session.brain.on_client(msg)
         elif t == "frame_unavailable":
             session.on_frame_unavailable(msg.get("id"))
+        elif t == "audio_device":
+            await session.set_audio_device(msg)
         elif t == "turn_commit":
             await session.on_turn_commit(msg)
         elif t == "frame_unchanged":

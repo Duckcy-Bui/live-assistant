@@ -188,8 +188,12 @@ class SessionStats:
 class AppSession:
     MAX_TURNS_KEPT = 64
 
-    def __init__(self, session_id: str, voice_factory: VoiceFactory, brain_factory: BrainFactory):
+    def __init__(self, session_id: str, voice_factory: VoiceFactory, brain_factory: BrainFactory,
+                 half_duplex_default: bool = False):
         self.id = session_id
+        # T5.2: loa → half-duplex theo cấu hình (L-09); trang báo đang dùng tai nghe → full-duplex.
+        self.half_duplex_default = half_duplex_default
+        self.headphones = False
         self.controls = {"vision": "off", "listen": "on"}
         self.active = True               # False khi đã dừng phiên (L-10, session_stop)
         self.sharing: dict | None = None
@@ -325,12 +329,36 @@ class AppSession:
         # Brain cần biết để huỷ attempt đang mang ảnh khi tạm dừng nhìn (xoá khung trong ctx là chưa đủ).
         await self.brain.on_client({"type": "controls", **self.controls, "by": by})
 
+    @property
+    def half_duplex(self) -> bool:
+        return self.half_duplex_default and not self.headphones
+
+    def features(self) -> dict:
+        return {"barge_in": not self.half_duplex}
+
+    def _apply_audio_device(self, dev: Any) -> bool:
+        """Trả True nếu chế độ đổi. Cấu hình full-duplex (đo GĐ3) thì tai nghe hay loa đều full-duplex."""
+        if not isinstance(dev, dict) or not isinstance(dev.get("headphones"), bool):
+            return False
+        before = self.half_duplex
+        self.headphones = dev["headphones"]
+        set_hd = getattr(self.voice, "set_half_duplex", None)
+        if set_hd is not None:
+            set_hd(self.half_duplex)
+        return before != self.half_duplex
+
+    async def set_audio_device(self, dev: dict) -> None:
+        self._apply_audio_device(dev)
+        await self.send({"type": "audio_device", "headphones": self.headphones,
+                         "half_duplex": self.half_duplex, **self.features()})
+
     # --- vòng đời kết nối ---
     async def attach(self, conn: Conn, hello: dict) -> None:
         conn.on_tts_sent = self._on_tts_sent
         self.conn = conn
         self.detached_mono = None
         self.active = hello.get("session", "active") != "stopped"
+        self._apply_audio_device(hello.get("audio_device") or {"headphones": False})
         await self._apply_page_state(hello, "page")
 
     async def detach(self, conn: Conn) -> None:

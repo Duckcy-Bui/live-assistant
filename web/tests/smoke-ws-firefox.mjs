@@ -17,7 +17,8 @@ const PY = join(GOC, '.venv', 'bin', 'python');
 
 // Cấu hình tạm: cửa sổ chờ chốt lượt 1,5 s thay vì 5 s (L-17) cho test nhanh.
 const cauHinh = join(mkdtempSync(join(tmpdir(), 'la-cfg-')), 'config.toml');
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\n\n[voice]\nend_of_turn_silence_ms = 1500\n`);
+// half_duplex = true như L-09 (loa): chỉ nói chen được sau khi tick "Tôi đang dùng tai nghe" (T5.2).
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n`);
 const may = spawn(PY, ['-m', 'server.app', '--config', cauHinh, '--fake'], { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'] });
 await new Promise((ok, loi) => {
   const hen = setTimeout(() => loi(new Error('server/app không chạy sau 15 s')), 15000);
@@ -49,8 +50,8 @@ try {
   const dn = (await soDo()).demNguoc;
   ghi(`L-17: còn ${dn?.conMs} ms (cửa sổ 1500 ms)`, dn && dn.conMs > 0 && dn.conMs <= 1500);
   ghi('ui-copy: đếm ngược "Đang chờ bạn nói tiếp — còn N giây."', /^Đang chờ bạn nói tiếp — còn \d giây\.$/.test(await chu('den-xu-ly')));
-  ghi('ui-copy: đang phát "Đang trả lời — bạn có thể nói chen." (bản giả có nói chen)',
-    await choDen("document.getElementById('den-xu-ly').textContent === 'Đang trả lời — bạn có thể nói chen.'", 10));
+  ghi('ui-copy: dùng loa (half-duplex) thì hiện "Đang trả lời…", không hứa nói chen',
+    await choDen("document.getElementById('den-xu-ly').textContent === 'Đang trả lời…'", 10));
   ghi('lượt 1 xong', await choDen('window.__laSoDo().dem.xong >= 1', 15));
   ghi(`ui-copy: chi phí "${await chu('den-chi-phi')}"`, (await chu('den-chi-phi')).startsWith('Chi phí tạm tính: 0đ'));
   ghi('L-17: chốt lượt thì ẩn đếm ngược', await chay("document.getElementById('dem-nguoc').hidden"));
@@ -66,6 +67,11 @@ try {
   const ht = JSON.parse(await chay('JSON.stringify(window.__laHoiThoai())'));
   ghi(`hội thoại hiện chữ hai bên: ${JSON.stringify(ht.slice(0, 2))}`, ht.some((x) => x.startsWith('Bạn nói')) && ht.some((x) => x.startsWith('Trợ lý trả lời')));
 
+  // T5.2: tick "Tôi đang dùng tai nghe" → máy chủ chuyển full-duplex
+  await chay("const c = document.getElementById('tai-nghe'); c.checked = true; c.dispatchEvent(new Event('change')); true");
+  ghi('T5.2: tai nghe → máy chủ xác nhận nói chen được (audio_device.barge_in)',
+    await choDen("window.__laSoDo().dem.json.audio_device >= 1", 3));
+
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
   await choDen("!document.getElementById('dem-nguoc').hidden", 5);
@@ -74,6 +80,8 @@ try {
   ghi('Enter: gửi turn_commit, lượt chốt ngay (không chờ hết 1,5 s)',
     await choDen("window.__laSoDo().dem.guiNgay >= 1 && document.getElementById('dem-nguoc').hidden", 1) && Date.now() - tEnter < 1000);
   ghi('lượt 2: loa bắt đầu kêu', await choDen('window.__laSoDo().loaDangKeu', 15));
+  ghi('ui-copy: tai nghe → "Đang trả lời — bạn có thể nói chen."',
+    await choDen("document.getElementById('den-xu-ly').textContent === 'Đang trả lời — bạn có thể nói chen.'", 5));
   await ngu(800);
   const tChen = Date.now();
   await chay('window.__laDieuKhien.noiGia(1000)');
@@ -81,6 +89,8 @@ try {
   const msChen = Date.now() - tChen;
   ghi(`nói chen: loa im sau ${msChen} ms kể từ lúc bắt đầu nói (gồm 300 ms VAD giả, đo theo vòng hỏi 100 ms) ≤ 500 ms`, msChen <= 500);
   ghi('nói chen: assistant_done bị ngắt', await choDen('window.__laSoDo().dem.biNgat >= 1', 5));
+  const dl = (await soDo()).dem.dungLoaMs;
+  ghi(`T5.2: nhận tts_stop → dừng mọi nguồn âm + gửi tts_state stopped: ${dl.join(', ')} ms (≤ 50 ms)`, dl.length >= 1 && Math.max(...dl) <= 50);
   s = await soDo();
   ghi(`trang báo tts_state stopped (${s.dem.ttsState.stopped ?? 0})`, (s.dem.ttsState.stopped ?? 0) >= 1);
   await choDen('window.__laSoDo().dem.xong >= 3', 15);   // chờ lượt 3 (câu nói chen) trả lời xong
