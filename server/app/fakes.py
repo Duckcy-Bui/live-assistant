@@ -1,0 +1,402 @@
+"""Voice và brain giả, để chạy và test tầng /ws khi chưa có module thật. Không gọi mạng, không tốn tiền.
+
+FakeVoice theo API VoiceSession trong docs/contracts/voice.md:
+- VAD theo năng lượng (RMS > -35 dBFS là có tiếng), tính theo thời gian của luồng âm thanh, không theo đồng hồ;
+- "STT" trả câu cố định; TTS là sóng sin 24 kHz, gửi gói 100 ms đúng nhịp thời gian thật (chia cho `speed`).
+FakeBrain trả lời bằng câu cố định, có nói chen, huỷ, lịch sử, chi phí 0đ.
+"""
+from __future__ import annotations
+
+import asyncio
+import math
+import re
+from array import array
+from dataclasses import dataclass, field
+from typing import Any
+
+from .protocol import now_ms
+from .session import AppSession, VoiceHooks
+
+TTS_RATE = 24000
+
+
+@dataclass
+class FakeVoiceConfig:
+    speed: float = 1.0               # >1 để test chạy nhanh hơn thời gian thật (chỉ ảnh hưởng nhịp TTS)
+    loud_dbfs: float = -35.0
+    min_speech_ms: int = 200
+    min_speech_ms_while_speaking: int = 300
+    early_stt_ms: int = 450
+    end_silence_ms: int = 700
+    min_utterance_ms: int = 300
+    ms_per_char: int = 55            # độ dài giọng giả theo số ký tự
+    ack_grace_s: float = 1.5         # chờ tts_state end của câu cuối thêm chừng này
+
+
+@dataclass
+class AudioOut:
+    turn: int
+    seg: int
+    rate: int
+    pcm: bytes
+
+
+@dataclass
+class SpeechResult:
+    turn_id: int
+    completed: bool
+    spoken_text: str
+    sentences_total: int
+    sentences_played: int
+    cost_vnd: float = 0.0
+    first_audio_sent_ms: float | None = None
+
+
+def _rms_dbfs(pcm: bytes) -> float:
+    a = array("h")
+    a.frombytes(pcm)
+    if not a:
+        return -120.0
+    s = sum(x * x for x in a) / len(a)
+    return 10 * math.log10(s / (32768.0 ** 2) + 1e-12)
+
+
+def _sine(ms: int, hz: float = 330.0, amp: float = 0.2) -> bytes:
+    n = TTS_RATE * ms // 1000
+    a = array("h", (int(amp * 32767 * math.sin(2 * math.pi * hz * i / TTS_RATE)) for i in range(n)))
+    return a.tobytes()
+
+
+_SENT_END = re.compile(r"(.+?[.!?…])(\s+|$)", re.S)
+
+
+class FakeSpeech:
+    def __init__(self, voice: "FakeVoice", turn: int):
+        self.voice = voice
+        self.turn_id = turn
+        self._buf = ""
+        self._queue: asyncio.Queue = asyncio.Queue()
+        self._sentences: list[str] = []
+        self._played: set[int] = set()
+        self._acked_end = asyncio.Event()
+        self._last_seg = -1
+        self._ended = False
+        self._cancelled = False
+        self._first_audio_ms: float | None = None
+        self._result: asyncio.Future = asyncio.get_running_loop().create_future()
+        self._task = asyncio.create_task(self._run())
+
+    def feed(self, delta: str) -> None:
+        self._buf += delta
+        while (m := _SENT_END.match(self._buf)):
+            self._push(m.group(1).strip())
+            self._buf = self._buf[m.end():]
+
+    def end(self) -> None:
+        if self._buf.strip():
+            self._push(self._buf.strip())
+        self._buf = ""
+        self._ended = True
+        self._queue.put_nowait(None)
+
+    def _push(self, s: str) -> None:
+        self._sentences.append(s)
+        self._queue.put_nowait(s)
+
+    def ack(self, msg: dict) -> None:
+        if msg.get("turn") != self.turn_id:
+            return
+        if msg.get("state") == "end" and isinstance(msg.get("seg"), int):
+            self._played.add(msg["seg"])
+            if msg["seg"] == self._last_seg and self._ended and self._queue.empty():
+                self._acked_end.set()
+
+    async def cancel(self, reason: str) -> None:
+        if self._result.done() or self._cancelled:
+            return
+        self._cancelled = True
+        self._task.cancel()
+        await self.voice.hooks.send_control({"type": "tts_stop", "turn": self.turn_id, "reason": reason, "t_ms": now_ms()})
+        self._finish(False)
+
+    async def done(self) -> SpeechResult:
+        return await asyncio.shield(self._result)
+
+    def _finish(self, completed: bool) -> None:
+        if self._result.done():
+            return
+        played = sorted(i for i in self._played if i < len(self._sentences))
+        self._result.set_result(SpeechResult(
+            self.turn_id, completed, " ".join(self._sentences[i] for i in played),
+            len(self._sentences), len(played), 0.0, self._first_audio_ms))
+        if self.voice.current is self:
+            self.voice.current = None
+
+    async def _run(self) -> None:
+        cfg = self.voice.cfg
+        h = self.voice.hooks
+        seg = 0
+        play_end = asyncio.get_running_loop().time()
+        try:
+            while True:
+                s = await self._queue.get()
+                if s is None:
+                    break
+                ms = min(4000, max(300, cfg.ms_per_char * len(s)))
+                pcm = _sine(ms)
+                if seg == 0:
+                    await self.voice.set_state("speaking", self.turn_id)
+                await h.send_control({"type": "tts_start", "turn": self.turn_id, "seg": seg,
+                                      "rate": TTS_RATE, "format": "s16le", "text": s})
+                step = TTS_RATE * 2 // 10  # 100 ms
+                for i in range(0, len(pcm), step):
+                    if self._first_audio_ms is None:
+                        self._first_audio_ms = now_ms()
+                    await h.send_audio(AudioOut(self.turn_id, seg, TTS_RATE, pcm[i:i + step]))
+                    await asyncio.sleep(0.1 / cfg.speed)
+                await h.send_control({"type": "tts_end", "turn": self.turn_id, "seg": seg, "samples": len(pcm) // 2})
+                self._last_seg = seg
+                play_end = asyncio.get_running_loop().time()
+                seg += 1
+            if seg:
+                try:
+                    await asyncio.wait_for(self._acked_end.wait(), cfg.ack_grace_s / cfg.speed)
+                except asyncio.TimeoutError:
+                    # Trang không ack (vd client test): coi như đã phát hết những gì đã gửi.
+                    self._played.update(range(seg))
+            self._finish(True)
+            if self.voice.state == "speaking":
+                await self.voice.set_state("idle", self.turn_id)
+        except asyncio.CancelledError:
+            self._finish(False)
+            raise
+
+
+class FakeVoice:
+    def __init__(self, hooks: VoiceHooks, cfg: FakeVoiceConfig | None = None):
+        self.hooks = hooks
+        self.cfg = cfg or FakeVoiceConfig()
+        self.listening = True
+        self.state = "idle"
+        self.current: FakeSpeech | None = None
+        self.stt_prompt: str | None = None
+        self._reset_vad()
+
+    def _reset_vad(self) -> None:
+        self._talking = False
+        self._loud_ms = 0
+        self._quiet_ms = 0
+        self._utt_ms = 0
+        self._early_sent = False
+        self._utt_turn = 0
+        self._last_loud_ms = 0.0
+        self._start_ms = 0.0
+
+    async def set_state(self, state: str, turn: int | None = None) -> None:
+        self.state = state
+        await self.hooks.send_control({"type": "state", "state": state, "turn": turn, "t_ms": now_ms()})
+
+    # --- API VoiceSession ---
+    async def feed_mic(self, pcm16: bytes) -> None:
+        if not self.listening:
+            return
+        cfg = self.cfg
+        dur = len(pcm16) // 32  # ms ở 16 kHz s16
+        loud = _rms_dbfs(pcm16) > cfg.loud_dbfs
+        if not self._talking:
+            self._loud_ms = self._loud_ms + dur if loud else 0
+            need = cfg.min_speech_ms_while_speaking if self.state in ("speaking", "thinking") else cfg.min_speech_ms
+            if self._loud_ms >= need:
+                await self._speech_start()
+            return
+        self._utt_ms += dur
+        if loud:
+            self._quiet_ms = 0
+            self._early_sent = False
+            self._last_loud_ms = now_ms()
+            return
+        self._quiet_ms += dur
+        if self._quiet_ms >= cfg.early_stt_ms and not self._early_sent:
+            self._early_sent = True
+            await self.hooks.send_control({"type": "user_text", "turn": self._utt_turn,
+                                           "text": self._text(), "final": False})
+        if self._quiet_ms >= cfg.end_silence_ms:
+            await self._speech_end()
+
+    def set_listening(self, on: bool) -> None:
+        self.listening = on
+        if not on:
+            self._reset_vad()
+
+    def set_stt_prompt(self, prompt: str | None) -> None:
+        self.stt_prompt = prompt
+
+    def speak(self, turn_id: int) -> FakeSpeech:
+        self.current = FakeSpeech(self, turn_id)
+        return self.current
+
+    async def on_client(self, msg: dict) -> None:
+        t = msg.get("type")
+        if t == "tts_state" and self.current is not None:
+            self.current.ack(msg)
+        elif t == "interrupt" and self.current is not None:
+            await self.current.cancel("user_stop")
+            await self.set_state("idle")
+
+    async def close(self) -> None:
+        if self.current is not None:
+            await self.current.cancel("error")
+
+    # --- nội bộ ---
+    def _text(self) -> str:
+        return f"câu thử số {self._utt_turn}"
+
+    async def _speech_start(self) -> None:
+        self._talking = True
+        self._utt_ms = self._loud_ms
+        self._quiet_ms = 0
+        self._start_ms = now_ms() - self._loud_ms
+        self._last_loud_ms = now_ms()
+        self._utt_turn = self.hooks.next_turn()
+        if self.current is not None:  # nói chen: voice tự dừng phần đang nói (voice.md mục 5)
+            await self.current.cancel("barge_in")
+        await self.set_state("user_speaking", self._utt_turn)
+        await self.hooks.emit({"type": "user.speech_start", "turn": self._utt_turn, "t_ms": self._start_ms})
+
+    async def _speech_end(self) -> None:
+        turn, audio_ms = self._utt_turn, self._utt_ms - self._quiet_ms
+        speech_end_ms = self._last_loud_ms  # L-01: lúc thật sự nói xong
+        text = self._text()
+        self._reset_vad()
+        if audio_ms < self.cfg.min_utterance_ms:
+            await self.hooks.send_control({"type": "user_text", "turn": turn, "text": "", "final": True, "dropped": True})
+            await self.hooks.emit({"type": "user.utterance_rejected", "utt_id": turn, "reason": "too_short"})
+            await self.set_state("idle", turn)
+            return
+        await self.hooks.send_control({"type": "user_text", "turn": turn, "text": text, "final": True})
+        await self.set_state("thinking", turn)
+        await self.hooks.emit({"type": "user.utterance", "utt_id": turn, "turn": turn, "text": text,
+                               "audio_ms": audio_ms, "stt_ms": 0, "speech_end_ms": speech_end_ms,
+                               "stt_done_ms": now_ms()})
+
+
+PROFILES = [
+    {"id": "code", "name": "Code"},
+    {"id": "nestwidget", "name": "Nghiên cứu NestWidget"},
+    {"id": "docs", "name": "Viết tài liệu"},
+    {"id": "general", "name": "Chung"},
+]
+
+
+class FakeBrain:
+    def __init__(self, ctx: AppSession, voice: Any, think_s: float = 0.3, speed: float = 1.0):
+        self.ctx = ctx
+        self.voice = voice
+        self.think_s = think_s / speed
+        self.word_s = 0.02 / speed
+        self.profile = PROFILES[0]
+        self.history: list[dict] = []
+        self.cost_session = 0.0
+        self._task: asyncio.Task | None = None
+        self._cancel_reason = "error"
+
+    def welcome_info(self) -> dict:
+        return {"profile": dict(self.profile), "profiles": [dict(p) for p in PROFILES]}
+
+    def resume_messages(self) -> list[dict]:
+        return [{"type": "history", "items": self.history[-40:]}, self._cost(None)]
+
+    async def on_voice_event(self, ev: Any) -> None:
+        t = ev.get("type") if isinstance(ev, dict) else getattr(ev, "type", "")
+        if t == "user.speech_start":
+            await self._cancel("barge_in")
+        elif t == "user.utterance":
+            self._start(ev["turn"], ev["text"], ev.get("speech_end_ms"), ev.get("stt_done_ms"))
+
+    async def on_client(self, msg: dict) -> None:
+        t = msg.get("type")
+        if t == "text_in":
+            await self._cancel("superseded")
+            turn = self.ctx.next_turn()
+            await self.ctx.send({"type": "user_text", "turn": turn, "text": msg["text"], "final": True})
+            await self.ctx.send({"type": "state", "state": "thinking", "turn": turn, "t_ms": now_ms()})
+            self._start(turn, msg["text"], now_ms(), now_ms())
+        elif t == "interrupt":
+            await self._cancel("user_stop")
+        elif t == "profile_set":
+            p = next((p for p in PROFILES if p["id"] == msg.get("id")), None)
+            if p is None:
+                await self.ctx.send({"type": "notice", "level": "warn", "code": "bad_packet",
+                                     "message": f"Không có hồ sơ {msg.get('id')!r}."})
+                return
+            self.profile = p
+            await self.ctx.send({"type": "profile", **p, "by": "page"})
+
+    async def on_disconnect(self) -> None:
+        await self._cancel("error")
+
+    async def close(self) -> None:
+        await self._cancel("error")
+
+    def _start(self, turn: int, text: str, speech_end_ms: float | None, stt_done_ms: float | None) -> None:
+        self._task = asyncio.create_task(self._reply(turn, text, speech_end_ms, stt_done_ms))
+
+    async def _cancel(self, reason: str) -> None:
+        t = self._task
+        if t is not None and not t.done():
+            self._cancel_reason = reason
+            t.cancel()
+            try:
+                await t
+            except asyncio.CancelledError:
+                pass
+
+    async def _reply(self, turn: int, user_text: str, speech_end_ms, stt_done_ms) -> None:
+        frame = self.ctx.latest_frame()
+        answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
+        speech = None
+        first_token_ms = None
+        try:
+            await asyncio.sleep(self.think_s)
+            speech = self.voice.speak(turn)
+            for w in re.findall(r"\S+\s*", answer):
+                if first_token_ms is None:
+                    first_token_ms = now_ms()
+                await self.ctx.send({"type": "assistant_text", "turn": turn, "delta": w})
+                speech.feed(w)
+                await asyncio.sleep(self.word_s)
+            speech.end()
+            res = await speech.done()
+        except asyncio.CancelledError:
+            if speech is not None:
+                await speech.cancel(self._cancel_reason)
+                res = await speech.done()
+            else:
+                res = None
+            await self._finish(turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms, True)
+            raise
+        await self._finish(turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms,
+                           not res.completed)
+
+    async def _finish(self, turn, user_text, answer, res, frame, speech_end_ms, stt_done_ms, first_token_ms, interrupted):
+        text = res.spoken_text if (interrupted and res is not None) else ("" if interrupted else answer)
+        self.history += [{"turn": turn, "role": "user", "text": user_text},
+                         {"turn": turn, "role": "assistant", "text": text, "interrupted": interrupted}]
+        await self.ctx.send({
+            "type": "assistant_done", "turn": turn, "text": text, "model": "fake",
+            "with_frame": frame is not None, "interrupted": interrupted,
+            "timing": {"speech_end_ms": speech_end_ms, "stt_done_ms": stt_done_ms,
+                       "first_token_ms": first_token_ms,
+                       "first_audio_sent_ms": getattr(res, "first_audio_sent_ms", None)}})
+        await self.ctx.send(self._cost(turn, frame is not None))
+
+    def _cost(self, turn: int | None, with_frame: bool = False) -> dict:
+        last = None if turn is None else {"turn": turn, "llm_model": "fake", "input_tokens": 0, "output_tokens": 0,
+                                          "with_frame": with_frame, "llm": 0.0, "tts": 0.0, "stt": 0}
+        return {"type": "cost", "currency": "VND", "session": self.cost_session, "today": 0.0,
+                "day_cap": 20000, "hour_rate": None, "last": last}
+
+
+def fake_factories(speed: float = 1.0, think_s: float = 0.3):
+    cfg = FakeVoiceConfig(speed=speed)
+    return (lambda hooks: FakeVoice(hooks, cfg)), (lambda ctx, voice: FakeBrain(ctx, voice, think_s, speed))
