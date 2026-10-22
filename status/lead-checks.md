@@ -31,3 +31,4 @@
 2026-10-22T21:57:49+07:00 la-lead cron: gộp la-qa bản cuối + T5.7 control (06f4004, tests 185 pass), T5.10 (06a798f). la-frontend → T5.12. la-brain T4.25 (ưu tiên), la-voice T4.26 (API ≤10 req/50đ), la-po T4.24, la-qa T5.7 phần lệnh nói.
 2026-10-22T22:07:10+07:00 la-lead cron: 6 agent chạy hoặc chờ nhau (la-frontend chờ la-brain chốt contract nhớ v2 9774b5f). la-voice T4.28, la-qa sửa test T4.25 + T5.13, la-po T4.24 (19 phút, chưa treo), la-brain T5.11. 8770/GPU trống, HOLD API. Main xanh trừ 1 test kỳ vọng cũ T4.25.
 2026-10-22T22:17:04+07:00 la-lead cron: 6 agent working. la-voice T4.31 (API ≤34 req/200đ), la-qa T4.30+T5.13, la-po T5.14, la-brain T5.11, la-frontend chờ la-brain chốt contract nhớ v2. 8770/GPU trống. Không quota/treo.
+2026-10-22T22:20:01+07:00 la-lead: gộp T4.31 (0b89d05). GO API+GPU cho la-qa chạy T4.29 (22 ca, SERVER_REV 0b89d05). Agent khác HOLD API.
