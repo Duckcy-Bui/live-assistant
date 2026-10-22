@@ -15,13 +15,23 @@ from .base import SAMPLE_RATE, VND_PER_USD, KeyProvider, TtsError, read_shop_key
 # USD / 1M đơn vị, theo https://api.shopaikey.com/pricing (đã gồm hệ số nhóm, 22/10/2026).
 PRICE_PER_CHAR = {'tts-1': 18.0, 'tts-1-1106': 18.0, 'tts-1-hd': 36.0, 'tts-1-hd-1106': 36.0}
 GPT4O_MINI_TTS_IN = 0.72      # token chữ vào
-GPT4O_MINI_TTS_OUT = 14.4     # token audio ra, ~1250 token/phút
-AUDIO_TOKENS_PER_MIN = 1250
+GPT4O_MINI_TTS_OUT = 14.4     # token audio ra
+# Hiệu chỉnh T4.22 theo số shop tính thật (voice.md mục 10, 22/10 21:16): 3 câu đọc hết ứng với 22,0–25,3 token/s.
+# Chọn 23,5 token/s để sai số lớn nhất ±7% (trước đây 1250 token/phút, thấp hơn shop 6–19%).
+AUDIO_TOKENS_PER_MIN = 1410
+# Ước thời lượng câu khi không có audio (request bị huỷ/lỗi): giọng coral, trung vị 30 câu g2 = 70 ms/ký tự.
+MS_PER_CHAR = 70
 
 
 class OpenAiTts:
     name = 'openai'
     sample_rate = SAMPLE_RATE
+    # T4.22: shop vẫn tính đủ tiền ở 2/3 request bị huỷ trước header (voice.md mục 10). Speaker settle các request
+    # bị huỷ/lỗi của engine này theo giá đủ ước tính của câu, thay vì để unknown ở mức trần.
+    cancel_billing = 'full'
+
+    def full_cost_vnd(self, text: str) -> float:
+        return self.cost_vnd(text, len(text) * MS_PER_CHAR)
 
     def __init__(self, cfg: TtsConfig, *, key_provider: KeyProvider | None = None,
                  client: httpx.AsyncClient | None = None):
