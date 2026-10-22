@@ -1,0 +1,14 @@
+[Unit]
+Description=Live Assistant watchdog (sau review la-lead)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/duckcy/work/live-assistant
+Environment=HERDR_ENV=1
+Environment=HERDR_SOCKET_PATH=/home/duckcy/.config/herdr/herdr.sock
+Environment=PATH=/home/duckcy/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/bash /home/duckcy/work/live-assistant/ops/watchdog.sh --notify
+TimeoutStartSec=5min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
