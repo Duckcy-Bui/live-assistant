@@ -27,8 +27,14 @@ def _gemini(cfg: TtsConfig, **kw) -> TtsEngine:
     return GeminiTts(cfg, **kw)
 
 
+def _piper(cfg: TtsConfig, **kw) -> TtsEngine:
+    from .piper import PiperTts
+    return PiperTts(cfg)
+
+
 register('openai', _openai)
 register('gemini', _gemini)
+register('piper', _piper)
 register('fake', lambda cfg, **kw: FakeTts())
 
 

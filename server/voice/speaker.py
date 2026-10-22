@@ -274,7 +274,7 @@ class SpeechStream:
             return False
         audio_ms = nbytes // 2 * 1000 // eng.sample_rate
         vnd = eng.cost_vnd(seg.say, audio_ms, meta.get('usage'))
-        status = 'final' if meta.get('usage') else 'estimated'
+        status = 'final' if meta.get('usage') or meta.get('cost_final') else 'estimated'
         self.budget.settle(req, vnd, status)
         self.cost_vnd += vnd
         await self.emit({**base, 'model': meta.get('model'), 'vnd': round(vnd, 3), 'cost_status': status,

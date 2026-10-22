@@ -48,6 +48,7 @@ class TtsConfig:
     voice: str = 'coral'
     instructions: str = 'Nói tiếng Việt giọng miền Bắc, tự nhiên, rõ ràng, tốc độ vừa phải.'
     base_url: str = 'https://api.shopaikey.com'
+    local_dir: str = '~/.cache/piper'   # chỉ engine piper dùng
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
@@ -68,9 +69,11 @@ class VoiceConfig:
     speculative_stt: bool = False  # phát user.utterance_partial; chờ duyệt R2
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
-    # L-12: gpt-4o-mini-tts → Gemini TTS → (Piper cục bộ, sẽ thêm). Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
+    # L-12: gpt-4o-mini-tts → Gemini TTS → Piper cục bộ. Bỏ tts-1 vì cùng nhà cung cấp, sập cùng lúc.
     tts: TtsConfig = field(default_factory=lambda: TtsConfig(
-        fallback=TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', instructions='')))
+        fallback=TtsConfig(engine='gemini', model='gemini-2.5-flash-preview-tts', voice='Kore', instructions='',
+                           fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
+                                              instructions=''))))
 
     @classmethod
     def from_dict(cls, d: dict) -> VoiceConfig:

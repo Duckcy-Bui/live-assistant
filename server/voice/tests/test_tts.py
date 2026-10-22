@@ -2,6 +2,8 @@
 import asyncio
 import json
 
+import numpy as np
+
 import httpx
 import pytest
 
@@ -35,7 +37,9 @@ def test_registry_default_is_openai_coral_with_fallback():
     assert (cfg.engine, cfg.model, cfg.voice) == ('openai', 'gpt-4o-mini-tts', 'coral')  # L-05
     e = make_engine(cfg, key_provider=lambda: SECRET)
     assert isinstance(e, FallbackTts) and isinstance(e.primary, OpenAiTts)
-    assert e.fallback.cfg.model == 'gemini-2.5-flash-preview-tts'  # L-12, không còn tts-1
+    # L-12: gpt-4o-mini-tts → Gemini → Piper, không còn tts-1
+    assert e.fallback.primary.cfg.model == 'gemini-2.5-flash-preview-tts'
+    assert e.fallback.fallback.name == 'piper'
 
 
 def test_registry_fake_and_unknown():
@@ -249,3 +253,35 @@ def test_gemini_errors(resp, match):
 
 def test_gemini_registered():
     assert isinstance(make_engine(TtsConfig(engine='gemini', voice='Kore'), key_provider=lambda: SECRET), GeminiTts)
+
+
+# ---------- piper (cục bộ) ----------
+
+import os  # noqa: E402
+
+from server.voice.tts.piper import PiperTts, resample_int16  # noqa: E402
+
+PIPER_MODEL = os.path.expanduser('~/.cache/piper/vi_VN-vais1000-medium.onnx')
+
+
+def test_resample_length_and_identity():
+    pcm = (np.sin(np.arange(22050) / 10) * 10000).astype('<i2').tobytes()
+    out = resample_int16(pcm, 22050, 24000)
+    assert len(out) // 2 == 24000
+    assert resample_int16(pcm, 24000, 24000) == pcm
+
+
+def test_piper_missing_model_not_retryable(tmp_path):
+    e = PiperTts(TtsConfig(engine='piper', model='khong-co', local_dir=str(tmp_path)))
+    with pytest.raises(TtsError) as ei:
+        collect(e)
+    assert ei.value.retryable is False
+
+
+@pytest.mark.skipif(not os.path.exists(PIPER_MODEL), reason='chưa tải model Piper')
+def test_piper_real_synth():
+    e = make_engine(TtsConfig(engine='piper', model='vi_VN-vais1000-medium'))
+    meta = {}
+    pcm = b''.join(collect(e, 'Hồ sơ việc hiện tại là Chung.', meta))
+    assert 1.0 < len(pcm) / 2 / 24000 < 4.0
+    assert meta['engine'] == 'piper' and meta['cost_final'] and e.cost_vnd('x', 1000) == 0
