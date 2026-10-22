@@ -1,0 +1,482 @@
+{
+  "summary": {
+    "n_cases": 10,
+    "n_preludes": 2,
+    "attempt_count": 13,
+    "sources": {
+      "primary": 12,
+      "hedge": 1
+    },
+    "outcomes": {
+      "complete": 13
+    },
+    "header_p50_ms": 2081.0008580010617,
+    "header_p90_ms": 2709.7947709989967,
+    "no_header": [],
+    "scored_sentences_total": 25,
+    "scored_sentences_played": 25,
+    "prelude_sentences_total": 6,
+    "prelude_sentences_played": 6,
+    "all_setup_pass": true,
+    "runner_summary": {
+      "by_mode": {
+        "key": {
+          "n_turns": 10,
+          "n_timing": 10,
+          "n_missing_or_invalid_timing": 0,
+          "p50_final_to_tts_first_byte_ms": 3223.0,
+          "p90_final_to_tts_first_byte_ms": 4304,
+          "missing_turns": 0,
+          "lost_sentences": 0,
+          "tts_failed_sentences": 0,
+          "sentence_loss_unknown_turns": 0,
+          "unplayed_sentences": 0,
+          "unacked_sentences": 0,
+          "partial_sentences": 0,
+          "interrupted_turns": 0,
+          "think_route_confirmed": null,
+          "fallback_count": 0,
+          "tts_text_sent_notices": 0,
+          "tts_text_sent_turns": 0,
+          "deferred_sentences": 0
+        }
+      },
+      "ledger_delta_vnd": 93.17425000000003,
+      "unknown_delta_vnd": 0.0,
+      "quantile_method": "p50 median; p90 nearest-rank; missing timings excluded and counted"
+    },
+    "checked_at": "2026-10-23T04:28:19+07:00",
+    "session_elapsed_s": 198.33764335899468
+  },
+  "attempts": [
+    {
+      "type": "attempt_end",
+      "attempt_id": "96b9698b-cd07-4474-9373-44ddb32fe097",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704307770.1084,
+      "cost": {
+        "credit_usd": "0.001096",
+        "vnd": "3.562000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 866,
+        "output_tokens": 46,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 109,
+      "ttft_ms": 2140.3102559997933,
+      "header_ms": 2128.723073998117,
+      "elapsed_ms": 3121.110416002921,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704304649.0132,
+      "case_id": "L01",
+      "scope": "scored",
+      "session_id": "s_95d7285dedef98e8",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "6e9309f9-75e6-4c3f-af1e-5f5f550c8d65",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704322298.4292,
+      "cost": {
+        "credit_usd": "0.002675",
+        "vnd": "8.693750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 117,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 284,
+      "ttft_ms": 3382.1665729992674,
+      "header_ms": 3108.602198000881,
+      "elapsed_ms": 5689.820845000213,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704316608.6228,
+      "case_id": "L02",
+      "scope": "prelude",
+      "session_id": "s_0cd01618cbb43531",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "b8b0509c-86a1-4935-ad7f-2303686eaca6",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704340110.6243,
+      "cost": {
+        "credit_usd": "0.001365",
+        "vnd": "4.436250",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 1005,
+        "output_tokens": 72,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 179,
+      "ttft_ms": 1752.5464499994996,
+      "header_ms": 1450.4062609994435,
+      "elapsed_ms": 2393.648637997103,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704337716.989,
+      "case_id": "L02",
+      "scope": "scored",
+      "session_id": "s_0cd01618cbb43531",
+      "turn": 2
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "b26dad33-ea29-4e3c-a6ef-189b690c57c1",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704354909.8635,
+      "cost": {
+        "credit_usd": "0.00247",
+        "vnd": "8.02750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 76,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 201,
+      "ttft_ms": 2446.7054459964857,
+      "header_ms": 2263.2359609997366,
+      "elapsed_ms": 3257.106331999239,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704351652.776,
+      "case_id": "L03",
+      "scope": "prelude",
+      "session_id": "s_5c1cee3214a95020",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "b4b1efad-2af2-4c34-878c-495b6e0403bf",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704370772.6414,
+      "cost": {
+        "credit_usd": "0.001291",
+        "vnd": "4.195750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 956,
+        "output_tokens": 67,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 175,
+      "ttft_ms": 1874.5187560052727,
+      "header_ms": 1597.119564001332,
+      "elapsed_ms": 2908.1580650017713,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704367864.5066,
+      "case_id": "L03",
+      "scope": "scored",
+      "session_id": "s_5c1cee3214a95020",
+      "turn": 2
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "0f564c1f-8abf-4ae4-86e3-bd34f798d315",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704387225.7043,
+      "cost": {
+        "credit_usd": "0.002488",
+        "vnd": "8.086000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2098,
+        "output_tokens": 78,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 191,
+      "ttft_ms": 2147.8602979987045,
+      "header_ms": 1966.8457020015921,
+      "elapsed_ms": 3326.4437489997363,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704383899.287,
+      "case_id": "L04",
+      "scope": "scored",
+      "session_id": "s_748ad2fb4aa4d89c",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "dd9af936-76b2-45f0-b635-6f2079a10edd",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704403312.7734,
+      "cost": {
+        "credit_usd": "0.002462",
+        "vnd": "8.001500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2092,
+        "output_tokens": 74,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 154,
+      "ttft_ms": 2189.8985949956113,
+      "header_ms": 1999.9186290006037,
+      "elapsed_ms": 3054.800975995022,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704400257.9858,
+      "case_id": "L05",
+      "scope": "scored",
+      "session_id": "s_f03a27211099376b",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "85100944-565d-4094-92ed-6e29cb4a93db",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704420871.9534,
+      "cost": {
+        "credit_usd": "0.002766",
+        "vnd": "8.989500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2101,
+        "output_tokens": 133,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 319,
+      "ttft_ms": 2781.6998500056798,
+      "header_ms": 2563.455422001425,
+      "elapsed_ms": 4788.811085003545,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704416083.1565,
+      "case_id": "L06",
+      "scope": "scored",
+      "session_id": "s_8f358223fe866787",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "4425854e-5b4d-4ed6-9151-082d0900a4dc",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704443102.4126,
+      "cost": {
+        "credit_usd": "0.002547",
+        "vnd": "8.277750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2092,
+        "output_tokens": 91,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 224,
+      "ttft_ms": 2845.6007200002205,
+      "header_ms": 2709.7947709989967,
+      "elapsed_ms": 4392.682124998828,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704438709.7534,
+      "case_id": "L07",
+      "scope": "scored",
+      "session_id": "s_5aa78ffa3d9cd5fa",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "3cb1daad-c727-43b5-8d03-464dfd3626ca",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704459101.2305,
+      "cost": {
+        "credit_usd": "0.002375",
+        "vnd": "7.718750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 57,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 153,
+      "ttft_ms": 1634.4509459959227,
+      "header_ms": 1623.2388550051837,
+      "elapsed_ms": 2407.4379059966304,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704456693.8115,
+      "case_id": "L08",
+      "scope": "scored",
+      "session_id": "s_397509f9e70606c6",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "7ce59d3f-2843-4a7a-b0c8-6931d3f152c1",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704475588.0552,
+      "cost": {
+        "credit_usd": "0.002392",
+        "vnd": "7.774000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2102,
+        "output_tokens": 58,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 153,
+      "ttft_ms": 4005.1448849990265,
+      "header_ms": 2159.0940799942473,
+      "elapsed_ms": 4227.086208004039,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704471360.9937,
+      "case_id": "L09",
+      "scope": "scored",
+      "session_id": "s_3049cfc5854f3b82",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "a35dc187-5432-46bb-ae82-c9cbd39fe360",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "hedge",
+      "outcome": "complete",
+      "discard_reason": "hedge_lost",
+      "at_ms": 1792704478442.0483,
+      "cost": {
+        "credit_usd": "0.002312",
+        "vnd": "7.514000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2102,
+        "output_tokens": 42,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 124,
+      "ttft_ms": 2232.0329419962945,
+      "header_ms": 1990.5920250021154,
+      "elapsed_ms": 3180.419478994736,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704475261.6438,
+      "case_id": "L09",
+      "scope": "scored",
+      "session_id": "s_3049cfc5854f3b82",
+      "turn": 1
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "03083237-c5d9-406b-9da1-5664c3a0daeb",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792704492369.2385,
+      "cost": {
+        "credit_usd": "0.00243",
+        "vnd": "7.89750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2105,
+        "output_tokens": 65,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 140,
+      "ttft_ms": 2270.8649759952095,
+      "header_ms": 2081.0008580010617,
+      "elapsed_ms": 3646.2406009959523,
+      "group": "claude_code",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T04:00+0700",
+      "started_at_ms": 1792704488723.0103,
+      "case_id": "L10",
+      "scope": "scored",
+      "session_id": "s_ce95316818b69baa",
+      "turn": 1
+    }
+  ]
+}
