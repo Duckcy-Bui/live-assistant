@@ -230,3 +230,9 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T04:09:21+07:00 — BẮT ĐẦU T4.68 C theo GOlead04:08: SERVER_REV62fd72e, candidate sạch; runner main30b00ee (HEAD2eabe26 chỉ điều phối), GPU/8770trống kiểm04:08:48.22ca coral/fresh/L33/JPEG90, cap1000đ; usagebefore/case/prelude/aftershutdown bắtbuộc; Haiku4.5, Sonnet tắt. Chuẩn bịpreflight/startup, chưa gọi generation.
 
 2026-10-23T04:15:54+07:00 — C RUNNING T4.68: 14ca,1prelude;shop+128.2645đ/1000, ledger+128.25150. ServerPTY14353/PID1477358,worker1477484;runnerPTY61504.62fd72e candidate, mainrunner30b00ee. Chưa lỗi; C04think notice thinking_deep/Haiku4.5. Tiếp đủ22ca; so attempt_start/end ở traceoffset195620 chờdrain, Ctrl+C đúngPTY14353, kiểmcleanup rồi GETaftershutdown/diff bắtbuộc. Thu trace/header_ms mỗiattempt, p50/p90/noheader,commit reportT4.68-C. Không API khác.
+
+2026-10-23T04:21:13+07:00 — C runtime xong:22ca+2prelude/22phiên,UNRUN0;24/24attempt complete/đãdrain, Ctrl+C launcher14353exit0. Cleanup04:19:29 server1477358/worker1477484 tắt,GPU0/8770trống;usageaftershutdown04:19:30 shop+201.929đ ledger+201.8965đ withintrue/unknownDelta0.0/20thường>6s,51/51+6/6ACK.Đang đónggói report/hash/trace; khôngAPI/GPU tiếp, GO C đã dùng.
+
+2026-10-23T04:23:35+07:00 — XONG C T4.68 review4aa95163899efe8b27c1c4a1aafc1bcf9bde2703, reportT4.68-C-REPORT.md +JSON/trace/headerSHA.22ca+2prelude22phiên/57ACKđủ,0/20>6s;header24/24 p50/p902460.388/3321.001ms,noheader0. Shop201.929đ/ledger201.8965đ withintrue,unknownDelta0. Cleanupđãtrả04:19:29;rawmainđãchuyểnQA.scratch/t4.68-C-raw đểkhôngchặnmerge. TheoGOlead04:21 sẽbắtđầuT4.55 saugửihash;T4.56chưaGO.
+
+2026-10-23T04:24:13+07:00 — BẮT ĐẦU T4.55 theoGO04:21 saugửihashC4aa9516.Ứngviên62fd72e sạch/runner30b00ee;fixturehash khớp,11audio coralpin.10ca limits+2prelude/JPEG90/cap1000. Traceoffset229709,logoffset24592. Usagebefore/ca/prelude/aftershutdown bắtbuộc;T4.56chưaGO.

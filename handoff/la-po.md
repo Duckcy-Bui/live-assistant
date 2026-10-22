@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 03:24:54 +0700.
+Cập nhật: 2026-10-23 04:22:21 +0700.
+
+## Đang chuẩn bị chấm T4.68/C (2026-10-23 04:22:21 +0700)
+
+- Lead báo C xong04:19:29,22ca đích+2prelude/UNRUN0/0trên20 thường>6s; QA đang commit raw/report. **Chờ hash QA trước chốt kết quả nội dung**. Artifact prefix bench/results/t4.68-C-20261023* đã thấy ở cây chính nhưng chưa coi là bản commit cuối.
+- Đầu ra **docs/spec/t4.68-c-g2-04-review.md**,20thường+2think,prelude không chấm; từng cặp ID/mode với B **ddac5c1/T4.54** và A **1445b9b/T4.49**. Giữ tiền lệ D05 mẫu đạt hẹp/có độ nhạy, N03 ưu tiên sai ghi riêng, D02 số+đơn vị chấm theo nghĩa. Không sửa raw/prompt hoặc tự chạy lại.
+- C main **30b00ee** +v5 **21a2581**, GO mới **62fd72e**; cần kiểm provenance hash cuối thay vì TASKS cũ9974321. So với B có v5, L-44deadline/T4.51, chuẩn hoá TTS/L-45/T4.59, trace/header/giáT4.60, frontend/key focus/cỡ khung T4.65/T4.73 và runnerT4.67; xác nhận phần nào thực sự đổi ảnh/audio/context, không gán toàn bộ khác biệt cho prompt.
+- Tiếp: chuẩn bị bảng mẫu từ cases.json và A/B, kiểm phiên/ảnh/prelude/audio theo provenance khi có hash; ghi SHA đầu vào. Chỉ docs/đọc tệp/Git, không API/GPU/server/browser/8770/Whisper/VieNeu/micro/loa/key,0đ. Main/docs các task cũ đã gộp không pick lại; không merge la-po/v5.
 
 ## T4.74 xong — chỉ commit docs riêng (2026-10-23 03:24:54 +0700)
 

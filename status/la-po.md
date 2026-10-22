@@ -113,3 +113,5 @@
 - 2026-10-23 03:20:47 +0700 — Bắt đầu T4.74: chỉ bổ sung g2-04-options.md, đối chiếu tài liệu API Anthropic về mặc định thinking/effort và ảnh High-resolution. Chỉ đọc web chính thức/tệp, không gọi ShopAIKey/LLM/TTS/GPU/server/8770/key; chưa đo Haiku5.5.
 
 - 2026-10-23 03:24:54 +0700 — Xong T4.74: 04e8143fd1cdae2211df04834eb5ac36e269d507, chỉ g2-04-options.md. Thinking adaptive/medium mặc định, disabled chỉ low/medium/high; ảnh High-resolution2576px/4784token vs Standard1568px/1568token. Có3 link Anthropic đã đọc, tất cả là tài liệu/chưa đo; sửa mốc9–10đ không coi là giá5.5, phải đếm lại token. Kiểm nguồn/bảng/link/UTF-8/scope/diff đạt; chỉ đọc web công khai, không gọi ShopAIKey/LLM/TTS/GPU/server/8770/key,0đ.
+
+- 2026-10-23 04:22:21 +0700 — Bắt đầu chuẩn bị chấm T4.68/C theo lead04:21; đầu ra docs/spec/t4.68-c-g2-04-review.md. So ID/mode với B(ddac5c1)/A; chờ hash QA để khóa đầu vào trước chấm cuối. 20 thường/2think,2prelude không chấm; tách STT/cung cấp/model. Không API/GPU/8770/model/key.
