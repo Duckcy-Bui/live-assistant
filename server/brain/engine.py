@@ -43,7 +43,11 @@ class Generation:
 class Timers:
     sleep = staticmethod(asyncio.sleep)
     timeout = staticmethod(asyncio.timeout)
-    monotonic = staticmethod(time.monotonic)
+
+    @staticmethod
+    def monotonic():
+        # Absolute deadline phải cùng đồng hồ với asyncio.timeout.reschedule.
+        return asyncio.get_running_loop().time()
 
 
 class BrainEngine:
