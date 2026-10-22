@@ -252,6 +252,11 @@ export function taoGhiNho({ gui, tenHoSo, hoSoHienTai, nhatKy }) {
       if (st.nhap) capNhatDem();
       return;
     }
+    // brain.md mục 10: epoch của kho tăng cả khi lưu/xóa; luôn lấy state trả về, không tự đoán epoch.
+    if (m.state && typeof m.state.epoch === 'number' && m.profile_id) {
+      st.profiles[m.profile_id] = { ...(st.profiles[m.profile_id] ?? {}), ...m.state };
+      ve();
+    }
     switch (m.op) {
       case 'list':
         if (m.profile_id === hoSoDangXem()) { st.notes = m.notes ?? []; veDanhSach(); }
