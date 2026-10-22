@@ -98,3 +98,5 @@
 2026-10-23T03:02:19+07:00 — Bắt đầu T4.60 phần 2 theo GO lead03:01: đúng 1 POST Haiku5.5/ảnh docs-02 JPEG90/max_tokens60/cap20đ, usage trước/sau, key riêng; không retry/model khác/GPU/8770. Đã fast-forward worktree tới main a36de7c, không đổi code main. Sau probe sửa Timers.monotonic theo loop.time ở commit riêng.
 
 2026-10-23T03:05:56+07:00 — Xong T4.60 probe theo GO03:01: c1c06b4, đúng1POST Haiku5.5, HTTP503/header330,465ms, TTFT/usage null/answer rỗng; dừng không retry. Shop delta0đ, ledger giữ unknown18,7403125đ, không tự release. Slot API đã trả. Commit riêng b867b3d đổi Timers.monotonic sang loop.time, 24test offline PASS1,71s; chờ review/gộp sau soak. Không GPU/8770, không đổi code main.
+
+2026-10-23T03:07:17+07:00 — Bắt đầu T4.69 nhánh riêng la-brain-t4.69 từ main1a1acd1. Chỉ chuẩn bị schema/provider cho2keybrain, TTS giữ key hiện tại; không đổi config mặc định, không key thật/API/GPU/8770. Báo cáo probe c1c06b4 và loop.time b867b3d ở nhánh la-brain-t4.51, chờ lead gộp sau soak.

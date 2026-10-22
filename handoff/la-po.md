@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 03:05:46 +0700.
+Cập nhật: 2026-10-23 03:07:05 +0700.
+
+## T4.64 bổ sung sau phản hồi frontend (2026-10-23 03:07:05 +0700)
+
+- Docs có **82cc07c** sau **84db85f**, mỗi commit chỉ 4 docs. Lead cherry-pick **84db85f rồi 82cc07c** nếu chưa có bản đầu. **KHÔNG gộp 21a2581/v5** hoặc toàn la-po.
+- Frontend đã áp tooltip nguyên văn ở **088d8cf**. T4.65 **d26f8bd** đang chờ gộp: cú bấm chuột bỏ focus, phím Tab giữ focus. Docs chỉ rõ “dùng Tab để chọn nút thì Enter/Space thao tác nút đó”, vẫn hướng dẫn bấm chỗ trống trước khi gửi phím; đúng cả trước/sau bản mới. Không thay tooltip hoặc tự nhận T4.65 đã chạy main.
+- Đã đọc diff d26f8bd, kiểm 4 dòng mô tả Tab, tooltip ui-copy nguyên byte so 84db85f, v5 nguyên so 21a2581; diff/show --check đạt. Không chạy code/API/GPU/8770/browser/thiết bị/model,0đ. Tiếp theo chờ lead review docs; v5 giữ riêng/chưa đo.
 
 ## T4.64 phần PO xong — chỉ gộp commit docs này (2026-10-23 03:05:46 +0700)
 

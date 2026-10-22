@@ -110,3 +110,4 @@
 - 2026-10-23 02:58 review chéo T4.51/T4.52 (f60bca6): ĐẠT, 3 góp ý không chặn; đã báo la-lead
 - 2026-10-23 03:02 bắt đầu T4.67: review chéo runner T4.55/T4.56 của la-qa (4ed25b0), offline CPU nhẹ
 - 2026-10-23 03:04 T4.67 review runner T4.55/T4.56: 3 yêu cầu đạt; 1 lỗi tiền (thiếu shop_usage sau shutdown, live_selftest.py:704-707) + 3 nhẹ; đã báo la-lead
+- 2026-10-23 03:06 bắt đầu T4.70: kiểm wer_session theo g2-owner-session.md (chạy khô, không Whisper/GPU tới khi soak 4 xong)

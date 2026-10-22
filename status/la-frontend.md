@@ -84,3 +84,4 @@
 - 2026-10-23 03:02:28 +0700 — bắt đầu T4.65 (Space/Enter sau khi bấm chuột; câu thinking_deep FakeBrain). Chỉ code + unit (Soak 4).
 - 2026-10-23 03:03:43 +0700 — T4.65 code: d26f8bd (unit 50/50). Chờ soak xong để chạy smoke.
 - 2026-10-23 03:05:58 +0700 — 088d8cf: tooltip Gửi ngay (la-po 84db85f).
+- 2026-10-23 03:07:09 +0700 — la-po 82cc07c: docs nói rõ Tab tới nút thì Enter/Space thao tác nút; tooltip 088d8cf giữ nguyên, không cần sửa.
