@@ -211,3 +211,7 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T03:33:54+07:00 — Soak4 restart action1800.63569242s đã xong. Oldserver1297803/worker1297939 tắt; GPUclear cận trên0.9193708276807229s. Gen2 1402413/worker1402590 ready/restarts0, session s_6632628bdea525d7, lượt đầu4/4ACK. Observer PTY24495 đã exit0,270mẫu đã chép so byte về nhánh QA. Node PTY25294 còn chạy, GPU chưa trả. Tiếp foreground2400s (~03:42:16), đủ3600s/cleanup/report.
 
 2026-10-23T03:42:47+07:00 — Soak4 RUNNING 2427.9s:50done; gen1 37lượt122/122ACK, gen2 13lượt42/42ACK. Foreground2400.419800031s visible đúng phiên mới;0guard/0TTSerror/0workerrestart, VRAM3692MiB. Node PTY25294 còn chạy, GPU chưa trả; observer đã xong. Tiếp đủ3600s (~04:02:16), cleanup, chốt raw/SHA/summary/report. KhôngAPI/GET.
+
+2026-10-23T03:48:53+07:00 — T4.67 bổ sung bảo toàn --min-duration-s cho suite limits (bản chuyển600s vàoWS chỉ dành continuous);76PASS OFFLINE_GUARD, khôngWS/Firefox/GPU/API thêm. Soak4 vẫn RUNNING,58done, phiên mới70/70ACK;0guard/0TTSerror.
+
+2026-10-23T03:52:16+07:00 — Soak4 vẫn RUNNING elapsed2989.6s, tab visible sau2400.420s; 62done, mọi lượt đãdone có ACKđủ,0guard/TTSerror/workerrestart. Node PTY25294 còn chạy, target04:02:16+07; observer PTY24495 đãexit0 và pin069bfe4. Tiếp đủ3600s, kiểm cleanup/cổng8770/GPU/profile/socket/pidfile, nénraw/SHA/summary/report và trảGPU. T4.67 runner38d5725+585e7e2,76PASS offline; khôngAPI/GETusage.
