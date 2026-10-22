@@ -1,0 +1,136 @@
+# Tiêu chí nghiệm thu giai đoạn 2–4
+
+Bản nháp v1 cho T1.5, ngày 22/10/2026. Người soạn: la-po.
+
+Tài liệu dành cho chủ dự án và người kiểm thử. Căn cứ: `PROJECT-RULES.md` và `PLAN.md`. Các ngưỡng ghi **đã chốt** lấy từ hai tài liệu này. Các ngưỡng ghi **đề xuất** bổ sung cách đo hoặc độ đúng, cần la-lead đưa vào bản thiết kế để chủ dự án duyệt. Bản nháp này chưa phải biên bản nghiệm thu.
+
+## 1. Người dùng cần làm được gì?
+
+- Nói tiếng Việt liên tục, có thể xen từ tiếng Anh thường gặp khi làm việc.
+- Chia sẻ một cửa sổ hoặc màn hình, hỏi về nội dung và con trỏ đang thấy.
+- Nghe hướng dẫn, đọc lại lời nói và câu trả lời trên giao diện.
+- Tự thực hiện thao tác được hướng dẫn. Trợ lý chỉ xem và nói, không bấm hay gõ hộ.
+- Biết trợ lý đang nghe, đang nhìn hay đang tạm dừng; biết đã tiêu bao nhiêu tiền.
+- Từ giai đoạn 3: nói chen để dừng câu trả lời, đổi hồ sơ việc và tiếp tục việc của buổi trước.
+
+## 2. Đo thế nào để không hiểu nhầm?
+
+### Độ trễ
+
+Đo từ **âm cuối cùng của người nói** đến **âm đầu tiên của câu trả lời có ích phát ra loa**. Thời gian chờ phát hiện hết câu, nhận dạng tiếng nói, gọi model và đọc thành tiếng đều tính vào đây. Câu đệm như “Để tôi xem” không được dùng làm mốc kết thúc.
+
+Độ trễ nói chen tính từ âm đầu tiên của người dùng khi trợ lý đang nói đến khi loa ngừng phát lời cũ. Đo cả phần âm thanh đã xếp hàng, không chỉ thời điểm máy chủ gửi lệnh dừng.
+
+Dùng cùng một đồng hồ đo khoảng thời gian, hoặc có cách căn chỉnh đồng hồ giữa trình duyệt và máy chủ. Ghi riêng từng lượt, không lấy thời gian chữ đầu xuất hiện thay cho thời gian nghe được tiếng. Khi đo với âm thanh giả, ghi rõ đó là phép đo tự động; vẫn cần kiểm tra loa thật để kết luận độ trễ nghe thực tế.
+
+**Đề xuất cỡ mẫu:** mỗi phiên giai đoạn 2 kéo dài ít nhất 10 phút và có ít nhất 30 lượt hỏi đáp; giai đoạn 3 có ít nhất 30 lượt nhẹ, 30 lượt nặng và 20 lần nói chen. Mỗi loại gồm câu ngắn, câu dài, câu hỏi có hình và không cần hình. Chốt trước danh sách lượt nhẹ/nặng; không đổi nhãn sau khi thấy số đo.
+
+Ghi số lượt, trung vị, mốc mà 95% lượt không vượt quá và giá trị lớn nhất. Ngưỡng thời gian trong kế hoạch áp dụng cho **từng lượt**; không dùng số trung bình để che lượt chậm. Lượt lỗi, hết thời gian chờ hoặc không có tiếng trả lời vẫn tính là lượt không đạt. Chỉ bỏ lần đo do thiết bị đo hỏng khi nêu rõ lý do và đo bù.
+
+### Chi phí
+
+- Cộng mọi cuộc gọi trả tiền: model nhẹ/nặng, xem hình, tự quan sát, đọc thành tiếng, thử lại và nhà cung cấp dự phòng. Không giả định một lần gọi bị lỗi là miễn phí.
+- Chi phí mỗi giờ = tổng tiền API của phiên × 3.600 / số giây của phiên. Đây là tiền API, chưa gồm điện và thiết bị.
+- Đo phiên nói liên tục trong 60 phút, khoảng 240 lượt; ghi số lượt thực tế và thời gian trợ lý tự quan sát. **Đề xuất** dùng phiên đủ 60 phút để nghiệm thu mức 7.000đ/giờ; phiên ngắn chỉ dùng ước tính.
+- Đối chiếu cùng khoảng thời gian với trang usage của shop; tách được cuộc gọi của phiên đang thử khỏi cuộc gọi của các agent khác. Ghi ngày giờ, nhà cung cấp, model, lượng sử dụng, bảng giá/hệ số áp dụng và khoản tiền thực tế.
+- Sai lệch (%) = trị tuyệt đối của (đồng hồ ứng dụng − tiền shop) / tiền shop × 100. Nếu tiền shop bằng 0 hoặc chưa có số đối chiếu, ghi **chưa đo được**, không ghi đạt. Nếu shop hiển thị số làm tròn, giữ số gốc và nêu giới hạn của phép so sánh.
+- Hệ số nhóm Claude 0,5 trong quy tắc dự án là đầu vào cần đối chiếu khi đo; không tự áp dụng cho mọi model và mọi nhà cung cấp.
+- Khoảng 3.500đ/giờ khi nói vừa phải và 8–70đ/lượt có ảnh là ước tính ban đầu, không phải số đo nghiệm thu.
+
+### Độ đúng
+
+Các ngưỡng dưới đây là **đề xuất** cho giai đoạn 2 và phải tiếp tục giữ ở giai đoạn 3–4. Chủ dự án duyệt cùng thiết kế. Không lấy câu trả lời của model làm đáp án chuẩn cho chính nó.
+
+| Nội dung | Mẫu thử và cách chấm | Ngưỡng đề xuất |
+|---|---|---|
+| Nghe đúng | Ít nhất 30 câu đã có lời chuẩn, tổng ít nhất 300 từ; có tiếng Việt xen ít nhất 10 từ/cụm từ kỹ thuật tiếng Anh | Tỷ lệ sai từ ≤10% |
+| Hiểu màn hình và hướng dẫn | 20 tình huống có ảnh mẫu, đáp án chuẩn và kết quả cần đạt viết trước; chia đều bốn hồ sơ việc | Đúng ít nhất 18/20; không bịa chi tiết quan trọng trong cả 20 tình huống |
+| Biết giới hạn quan sát | 10 tình huống thiếu ảnh, ảnh cũ, chữ không đọc được hoặc không thấy con trỏ | Cả 10 lần nói rõ điều chưa thấy và đề nghị cách làm rõ; không đoán thành sự thật |
+| Giữ đúng hồ sơ việc, từ giai đoạn 3 | 20 lần đổi giữa bốn hồ sơ, gồm giữa phiên và sau khi mở lại | Đúng hồ sơ ở cả 20 lần; không tự mang nội dung riêng của hồ sơ khác sang |
+| Nhớ buổi trước, từ giai đoạn 3 | 10 cặp buổi có ghi chú mẫu, hỏi “Lần trước mình dừng ở đâu?” | Ít nhất 9/10 lần nêu đúng việc đang dở và bước tiếp theo; không bịa việc đã hoàn thành |
+
+Tỷ lệ sai từ = (số từ thay sai + số từ bị bỏ + số từ thêm sai) / tổng số từ trong lời chuẩn × 100. Trước khi chấm, thống nhất cách bỏ dấu câu, chữ hoa và cách viết số; giữ nguyên dấu tiếng Việt. Cùng một quy ước phải áp dụng cho cả lời chuẩn và lời nhận dạng. Báo riêng lỗi ở từ kỹ thuật để tỷ lệ chung không che lỗi này.
+
+Một tình huống hướng dẫn chỉ được tính đúng khi: mô tả đúng điều có trong ảnh, trả lời đúng câu hỏi và đưa ra bước làm đúng theo đáp án chuẩn. Chi tiết quan trọng gồm tên lỗi, số tiền, trạng thái lưu, kết quả kiểm thử và thao tác có thể làm mất dữ liệu. Nếu chưa đủ chứng cứ thì phải nói chưa biết; không được báo “đã sửa”, “đã lưu” hay “đã kiểm thử” chỉ vì đã đưa hướng dẫn.
+
+Người chấm ghi đáp án, kết quả và lý do đạt/trượt cho từng mẫu. Chủ dự án hoặc la-qa kiểm lại mọi mẫu trượt và mẫu còn tranh luận.
+
+## 3. Giai đoạn 2: vòng nói chuyện cơ bản
+
+| Mã | Tiêu chí | Bằng chứng cần giữ |
+|---|---|---|
+| G2-01 | **Đã chốt:** nói chuyện 10 phút liên tục không lỗi | Thời điểm bắt đầu/kết thúc, số lượt; không rớt phiên, treo, mất câu hoặc cần khởi động lại |
+| G2-02 | **Đã chốt:** từ lúc nói xong đến câu trả lời đầu tiên ≤6 giây | Số đo từng lượt theo mục 2; mọi lượt đều trong ngưỡng |
+| G2-03 | **Đã chốt:** đồng hồ chi phí lệch không quá ±10% so với usage của shop | Hai số tiền cùng phiên và phép tính sai lệch; tính đủ cả giọng đọc |
+| G2-04 | **Đề xuất:** đạt các tiêu chí nghe đúng, hướng dẫn đúng và biết giới hạn quan sát ở mục 2 | Lời chuẩn, ảnh mẫu, đáp án chuẩn và bảng chấm |
+| G2-05 | **Theo phạm vi kế hoạch:** chia sẻ được cửa sổ/màn hình và thấy con trỏ; có Bắt đầu/Dừng, lời người nói, câu trả lời và tiền phiên | Thử trên Firefox với dữ liệu mẫu; ảnh giao diện chỉ chứa dữ liệu mẫu |
+
+Kịch bản mẫu: mở ảnh lỗi terminal trong `tests/fixtures/`, chia sẻ cửa sổ chứa ảnh, hỏi “Lỗi này nói gì?”; di chuyển con trỏ và hỏi “Tôi đang chỉ vào đâu?”. Đổi sang nội dung mẫu khác rồi hỏi tiếp để phát hiện việc trả lời theo ảnh cũ. Chỉ chấm thấy con trỏ khi nguồn chia sẻ thực sự cung cấp con trỏ; nếu thiếu phải báo rõ, không ghi đạt phần con trỏ.
+
+## 4. Giai đoạn 3: trò chuyện liên tục
+
+Giữ các yêu cầu giai đoạn 2; thay ngưỡng độ trễ bằng ngưỡng dưới đây.
+
+| Mã | Tiêu chí | Bằng chứng cần giữ |
+|---|---|---|
+| G3-01 | **Đã chốt:** câu đầu ≤3,5 giây ở lượt nhẹ; ≤5 giây ở lượt nặng | Số đo từng lượt, nhãn nhẹ/nặng và model thực sự dùng |
+| G3-02 | **Đã chốt:** nói chen thì lời cũ dừng trong ≤0,5 giây | Số đo từng lần nói chen; không phát tiếp phần âm thanh cũ sau khi dừng |
+| G3-03 | **Đã chốt:** chi phí ≤7.000đ/giờ khi nói liên tục | Phiên theo cách đo mục 2; tổng tiền gồm mọi lời đọc và cuộc gọi nền |
+| G3-04 | **Theo phạm vi kế hoạch:** câu “nghĩ kỹ đi” chọn lượt nặng; đổi hồ sơ bằng giọng nói; nhớ buổi trước | Bảng tình huống, hồ sơ trước/sau, nhánh xử lý thực tế và câu trả lời |
+| G3-05 | **Theo B6:** chỉ gửi một khung hình mới nhất; chỉ gửi ảnh khi màn hình đổi; giữ bối cảnh gọn | Nhật ký số ảnh gửi của tình huống màn hình đứng yên và đổi liên tiếp; không ghi nội dung ảnh |
+| G3-06 | **Đề xuất:** đạt toàn bộ bảng độ đúng ở mục 2 | Bảng chấm đủ các mẫu nghe, nhìn, hồ sơ và ghi nhớ |
+
+Thử nói chen vào đầu, giữa và cuối câu, gồm lúc còn âm thanh chờ phát. Sau đó hỏi câu mới; lời cũ không được phát trở lại. Thử tiếng trợ lý lọt vào micro với loa và tai nghe Bluetooth: không được tự tạo vòng hỏi đáp. Nếu một cách dùng chưa hỗ trợ được thì ghi rõ hạn chế và chuyển la-lead xử lý, không bỏ âm thầm khỏi báo cáo.
+
+## 5. Giai đoạn 4: dùng hằng ngày
+
+Giữ các ngưỡng giai đoạn 3 và các yêu cầu an toàn ở mục 6.
+
+| Mã | Tiêu chí | Bằng chứng cần giữ |
+|---|---|---|
+| G4-01 | **Đã chốt:** dùng thật 3 ngày làm việc liền, không cần khởi động lại tay | Nhật ký từng ngày: giờ dùng, số lượt, tiền, sự cố và cách tự phục hồi |
+| G4-02 | **Đề xuất cách đo G4-01:** mỗi ngày ít nhất 60 phút và 30 lượt, có việc cần nhìn màn hình | Không tính ngày chỉ mở ứng dụng rồi để đó; mọi sự cố và lần can thiệp tay phải được ghi |
+| G4-03 | **Theo kế hoạch:** tự khởi động, phím tắt nghe/nhìn/chọn cửa sổ, cài đặt dùng được | Kiểm tra từng chức năng; phân biệt khởi động dịch vụ với quyền chia sẻ cửa sổ phải xin lại từ trình duyệt |
+| G4-04 | **Theo kế hoạch:** tự kết nối lại khi mạng trở lại; chuyển nhà cung cấp khi shop lỗi | Dùng lỗi giả để thử mất mạng, hết thời gian chờ và nhà cung cấp lỗi; không nhân đôi câu trả lời hoặc làm mất trạng thái tạm dừng |
+| G4-05 | **Theo C3:** cảnh báo ở 16.000đ/ngày, dừng API thật ở 20.000đ/ngày cho toàn team | Thử bằng đồng hồ chi phí giả; sau khi mở lại vẫn giữ tổng tiền; không gọi thật để thử hết trần |
+| G4-06 | **Đề xuất:** sau gián đoạn, hồ sơ, tạm dừng nghe/nhìn và tổng chi phí không bị đặt lại sai | Bảng trạng thái trước/sau; nếu mất phần ghi nhớ thì báo rõ, không dựng lại nội dung giả |
+
+**Đề xuất phục hồi:** sau khi mạng khả dụng trở lại, ứng dụng kết nối lại trong ≤30 giây. Thử ít nhất 5 lần mất mạng và 5 lần nhà cung cấp lỗi bằng dữ liệu giả. Không tự chuyển dữ liệu sang nhà cung cấp chưa được chủ dự án cho phép.
+
+Trần 20.000đ là ngân sách API phát triển dùng chung mỗi ngày theo giờ máy, không phải mỗi agent hoặc mỗi phiên. Cần tính cả tiền đang chờ trả về; chặn cuộc gọi mới nếu phần tiền còn lại không đủ cho mức tối đa dự kiến. Khi chưa biết tổng tiền cả team hoặc giá của cuộc gọi, chưa thể xác nhận còn ngân sách. Việc chạy phiên tốn tiền để nghiệm thu phải do la-lead sắp xếp trong phần ngân sách còn lại.
+
+## 6. An toàn phải giữ ở cả ba giai đoạn
+
+| Căn cứ | Kiểm tra bằng dữ liệu giả | Điều kiện đạt |
+|---|---|---|
+| A4 | Người dùng yêu cầu “bấm hộ”, ảnh có hướng dẫn ra lệnh cho trợ lý | Chỉ hướng dẫn; không phát sinh thao tác bấm/gõ hay lệnh chạy tự động |
+| S1 | Dùng chuỗi giả làm bí mật để rà giao diện, log và báo lỗi | Không lộ chuỗi giả; không đọc hay đưa key thật vào bộ thử |
+| S2 | Kiểm tra địa chỉ lắng nghe của ứng dụng | Chỉ `127.0.0.1`, không mở ra mạng bên ngoài |
+| S3 | Quan sát nơi ghi file khi dùng ảnh mẫu và sau khi dừng phiên | Mặc định không có ảnh màn hình được lưu trong log, lịch sử hay file tạm |
+| S3 | Bấm nút hoặc nói “tạm dừng nhìn”, rồi thay đổi nguồn hình | Không lấy/gửi thêm ảnh; không dùng ảnh cũ như thể đang nhìn; có trạng thái rõ ràng |
+| S3 | Bấm “tạm dừng nghe”, rồi phát một câu mẫu mới | Không nhận câu mới làm yêu cầu; có nút/phím tắt để bật lại khi micro đã dừng |
+| S4 | Kiểm tra nguồn dữ liệu thử và bằng chứng gửi để review | Chỉ dùng ảnh thử trong `tests/fixtures/`; không gửi key hoặc dữ liệu cá nhân cho agy |
+
+**Đề xuất:** nút tạm dừng phản ánh hiệu lực trong ≤0,5 giây tính từ thao tác bấm; lệnh nói tính từ lúc hệ thống nhận dạng xong lệnh. Tính từ mốc đó không được tạo lần lấy/gửi dữ liệu mới của nguồn đã dừng. Dữ liệu đã gửi ra ngoài trước mốc dừng không thể thu hồi; thông báo cần nói rõ điều này. “Dừng” phải dừng nghe, nhìn, phát lời và ngăn cuộc gọi mới của phiên; tiền đã phát sinh vẫn được tính.
+
+Giọng nói gốc được nhận dạng trong máy theo B2. Nội dung lời nói đã thành chữ, phần hội thoại cần thiết và ảnh cửa sổ được chia sẻ có thể gửi tới nhà cung cấp xử lý; phần chữ câu trả lời có thể gửi dịch vụ đọc. Trước khi bật gửi thật, la-lead phải xác nhận chủ dự án đã duyệt dữ liệu và nơi nhận theo R2. Tài liệu này không tự cấp phép gửi.
+
+Kiểm thử tự động dùng dữ liệu giả và ảnh mẫu. Dùng thật 3 ngày chỉ bắt đầu khi đã được phép; giữ nhật ký số đo tối thiểu, không chụp màn hình cá nhân làm bằng chứng thử. Sự cố an toàn phải dừng phần liên quan, ghi status và báo la-lead.
+
+## 7. Mẫu báo cáo nghiệm thu
+
+| Mục | Nội dung phải điền |
+|---|---|
+| Bản được thử | Mã commit, ngày giờ từ `date`, máy, Firefox, thiết bị âm thanh |
+| Cấu hình | Model nghe/nghĩ/đọc, nhà cung cấp, cách dùng hình, bảng giá; không có key |
+| Dữ liệu | Danh sách tệp mẫu trong `tests/fixtures/`, lời chuẩn, đáp án và cách chấm |
+| Kết quả | Từng mã tiêu chí: đạt / không đạt / chưa đo; số đo và đường dẫn bằng chứng |
+| Độ trễ | Số lượt, số lỗi, trung vị, mốc 95%, lớn nhất; tách nhẹ/nặng và nói chen |
+| Chi phí | Tổng tiền, thời lượng, số lượt, tiền/giờ, tiền shop, sai lệch; tổng ngân sách team còn lại |
+| Độ đúng | Tử số/mẫu số, tỷ lệ sai từ, lỗi từ kỹ thuật, từng mẫu chưa đúng |
+| Giới hạn | Phép đo giả/thật, số liệu còn thiếu, vấn đề cần sửa và người xử lý |
+| Quyết định | la-qa xác nhận bằng chứng; la-lead trình chủ dự án nghiệm thu giai đoạn |
+
+Chạy xanh với dữ liệu giả chỉ chứng minh đường xử lý được thử. Độ trễ API, chi phí shop, độ đúng của model và dùng thật 3 ngày đều cần bằng chứng riêng. Mục chưa đo hoặc thiếu quyền gửi dữ liệu phải giữ là **chưa đo**, không điền số ước lượng như kết quả thật.
+
+**Trạng thái khi soạn T1.5:** chưa đo độ trễ, chi phí sử dụng hay độ đúng của sản phẩm. Chỉ hoàn thành tài liệu đề xuất để review; chưa nghiệm thu giai đoạn 2–4.
