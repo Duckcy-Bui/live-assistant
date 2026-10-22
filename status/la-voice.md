@@ -105,3 +105,5 @@
 - 2026-10-23 01:58 nhận L-43: API mở bằng key riêng nhưng chỉ khi la-lead cấp GO, mỗi lúc một lần chạy. Lúc này la-qa giữ slot đo A: không gọi API, không GPU/8770. Không dùng key cũ. Đang chờ việc
 - 2026-10-23 02:30 bắt đầu T4.59: rà textnorm với câu trả lời thật lần A (offline, không GPU/API/TTS; chưa chạy cả bộ test tới khi B xong)
 - 2026-10-23 02:35 T4.59: la-lead báo B xong 02:34 (được chạy cả bộ test, vẫn không API/GPU); thêm file B sau khi xong phần A
+- 2026-10-23 02:40 T4.59 xong (f51bfe7): textnorm sửa 14 loại lỗi theo câu trả lời A+B, báo cáo docs/spike/textnorm-t4.59.md; voice 255, app 95 pass. Chờ la-lead xác nhận đổi cắt câu đầu. Đã báo la-lead
+- 2026-10-23 02:42 bắt đầu review chéo T4.51/T4.52 la-brain f60bca6 (offline)

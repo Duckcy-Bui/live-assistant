@@ -2,6 +2,14 @@
 
 Cập nhật: 2026-10-23 02:30:18 +0700.
 
+## T4.54 xong; tiếp tục T4.53 (2026-10-23 02:43:00 +0700)
+
+- Commit riêng **4aa9ec6**, chỉ docs/spec/t4.54-b-g2-04-review.md. Đã gửi la-lead qua Herdr, cần đọc lại ô nhập để chắc đã nhận. **Chỉ cherry-pick commit này**, không merge la-po vì prompt v4 giữ riêng.
+- B 16/20 hẹp, 35/40 ý giao được; C03/D01/D02 thiếu ý, N01 rỗng deadline (b), không chấm nội dung model. D05 nhận chữ “mẫu” theo tiền lệ; ghi độ nhạy nếu cần rõ “dữ liệu giả” thì 15/20, vẫn dưới 18/20.
+- 18 cặp thường có trả lời hai bên: A 13/18, 31/36 → B 15/18, 32/36. N05/G01 trượt→đạt; không có nội dung hoàn tất đạt→trượt, D02 vẫn trượt và mất thêm một ý. N01 là suy giảm vận hành. G05B 3/3, N04 think 2/2 là bổ sung vì A UNRUN. 2 think đều Haiku, không Sonnet.
+- Kiểm offline 22 dòng, 22 session, 2 prelude, 48 ACK, 20 cặp hash audio, 7 input SHA, điểm/link/bảng/UTF-8, git show --check; profiles nguyên. Không API/model/GPU/8770/thiết bị/key, 0đ.
+- Tiếp theo hoàn tất status/la-po-tasks-audit.md (T4.53), không sửa TASKS; cập nhật theo main mới nhưng giữ snapshot cho từng nhận định.
+
 ## Đang làm T4.54 — ưu tiên trước T4.53 (2026-10-23 02:37:58 +0700)
 
 - B đã gộp main f41306b, nguồn QA 4f3a75d; đọc bench/results/T4.29-B-REPORT.md và t4.29-B-20261023-22.json. Đầu ra riêng docs/spec/t4.54-b-g2-04-review.md, so từng cặp ID/mode với A T4.49 (01262dd → main 1445b9b).
