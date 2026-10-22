@@ -16,3 +16,4 @@
 - 2026-10-22 20:12:58 +0700 — commit 7a473ba (nhánh la-frontend, đã merge main a70e458): wiring brain thật = make_brain_factory(conf) (có app_adapter) hoặc RuntimeFactory.load(path) (main chưa có app_adapter); voice giả tương thích BrainSession; test tích hợp brain thật (provider giả) + voice thật qua bridge PASS; pytest 50/50, smoke 36/36, unit 19/19. Khởi động thử --config config/config.toml --voice fake: tải bảng giá công khai OK, /ready 200. Báo la-brain: text_in → user_text thiếu final:true (websocket.md 4.4); brain chưa gửi turn_info.
 - 2026-10-22 20:34:15 +0700 — bắt đầu T4.13 (trap launcher thoát 0; đổi first_audio_sent_ms)
 - 2026-10-22 20:35:13 +0700 — T4.13 xong: commit 4a0009f. Launcher: SIGTERM và SIGINT đều thoát mã 0, cổng đóng; pytest 50/50.
+- 2026-10-22 20:45:17 +0700 — T4.13 bổ sung xong: commit 164dc1f (merge main ad0e25a). pytest 50/50, smoke Firefox 38/38 (gồm ca failed_segs), unit 19/19.
