@@ -76,14 +76,17 @@ class VoiceSession:
     # ---------- API ----------
 
     async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None:
+        """t_ms: giờ (ms, đồng hồ máy chủ) lúc trang nhận gói từ worklet = cuối gói (L-30)."""
         if not self.listening:
             return
         start = self.mic
         dur_ms = len(pcm16) / 2 * 1000 / SR
-        # t_ms của trang là lúc bắt đầu gói; không có thì lấy giờ nhận gói = lúc gói kết thúc, nên lùi lại dur_ms.
-        t_start = t_ms if t_ms is not None else _now_ms() - dur_ms
+        # L-30: t_ms của AUDIO_IN là CUỐI gói (websocket.md 3.2: Date.now() lúc trang nhận gói từ worklet).
+        # Không có t_ms thì lấy giờ máy chủ nhận gói, cũng coi là cuối gói.
+        t_end = t_ms if t_ms is not None else _now_ms()
+        t_start = t_end - dur_ms
         self.packets.append((start, t_start))
-        self.last_end_ms = t_start + dur_ms
+        self.last_end_ms = t_end
         self.mic += len(pcm16) // 2
         echo = self.state == 'speaking' or time.monotonic() < self.echo_until
         if self.half_duplex and echo:

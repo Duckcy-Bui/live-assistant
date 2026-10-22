@@ -43,7 +43,7 @@ class VoiceBridge:
     # ---------- VoiceLike ----------
 
     async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None:
-        """t_ms: t_ms của gói AUDIO_IN đã quy về đồng hồ máy chủ (L-14). Không có thì dùng giờ nhận gói."""
+        """t_ms: t_ms của gói AUDIO_IN (CUỐI gói, L-30), đã quy về đồng hồ máy chủ (L-14). Không có thì dùng giờ nhận gói."""
         await self.session.feed_mic(pcm16, t_ms)
 
     def set_listening(self, on: bool) -> None:
