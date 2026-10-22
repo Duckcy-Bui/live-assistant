@@ -405,6 +405,9 @@ class VoiceSession:
                 'speech_start_ms': self.utt_start_ms, 'speech_end_ms': speech_end_ms,
                 'speech_end_mono_ns': speech_end_mono, 'turn_final_ms': turn_final_ms,
                 'turn_final_mono_ns': ev.t_mono_ns, 'stt_done_ms': stt_done_ms}
+        # T5.27 (M3): mốc kết quả STT trong trace; chữ CHỈ có khi bật log_text (buổi đo, câu mẫu)
+        self._trace_mark('utterance', utt_id=utt_id, turn=self.utt_turn, speech_start_ms=self.utt_start_ms,
+                         rejected=r.rejected, **({'text': r.text} if self.cfg.log_text and not r.rejected else {}))
         if r.rejected:
             if self.state == 'user_speaking':
                 self._set_state('idle')
