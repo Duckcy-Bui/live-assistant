@@ -725,7 +725,7 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
                 finally:
                     connected_duration = monotonic()-connected_start
                     connected_start = None
-        if (suite != 'continuous' and fresh_session_per_case and
+        if ((suite == 'limits' or fresh_session_per_case) and
                 len(results) == len(plan) and not report.get('stopped')):
             await sleep(max(0, min_duration_s-(monotonic()-session_start)))
     finally:

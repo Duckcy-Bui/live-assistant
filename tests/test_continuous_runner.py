@@ -101,3 +101,19 @@ def test_paid_plans_are_pinned_and_limits_cannot_run_as_guidance(tmp_path):
     assert live.preload_audio(live.parse_plan(PLAN['cli_plan']),'coral')
     with pytest.raises(ValueError,match='suite'):
         asyncio.run(live.main(tmp_path/'out.json',[('L01','key')]))
+
+
+def test_limits_keeps_optional_run_duration_without_claiming_continuity(tmp_path,monkeypatch):
+    # --min-duration-s trước đây dùng được cho các suite khác; không mất khi sửa continuous.
+    from bench import limits_selftest
+    ledger,out=tmp_path/'ledger',tmp_path/'out.json';seed_ledger(ledger,10)
+    clock=[0.0]
+    async def run(*args,**kwargs): return {'id':'L01','mode':'key','answer':'fake'}
+    async def sleep(seconds): clock[0]+=seconds
+    monkeypatch.setattr(limits_selftest,'run_limit_case',run)
+    monkeypatch.setattr(live,'page_connection',lambda *a,**kw:pytest.fail('WS fake không mở'))
+    asyncio.run(live.main(out,[('L01','key')],suite='limits',ledger=ledger,min_duration_s=20,
+        shop_before={'at':'fake','vnd':0},shop_snapshotter=lambda:{'at':'fake','vnd':0},
+        clock=lambda:clock[0],sleeper=sleep))
+    report=json.loads(out.read_text())
+    assert clock[0]==report['session_elapsed_s']==20 and 'continuity' not in report
