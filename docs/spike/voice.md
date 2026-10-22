@@ -389,3 +389,42 @@ Piper đọc 30 câu `g2-wer-script.tsv` (379 từ), rồi chế độ WER cục
 - Các từ vẫn hay bị nghe sai: Brief, Shot, Canvas, NestWidget, Brand Context, Clip versions, UGC, Instagram. Đây là giới hạn của Piper và espeak vi; viết lại bằng chính tả tiếng Việt chỉ giúp được một phần.
 - Khi người nghe đã biết tên sản phẩm, lỗi giảm khoảng 6 điểm (26,5 → 20,7%). Nghĩa là với chủ dự án vốn quen các tên này, Piper dễ nghe hơn con số 29,6%.
 - Gợi ý cho la-po (không thuộc voice): `initial_prompt` của hồ sơ NestWidget hiện chỉ có 4 tên. Thêm Brief, Canvas, AI Generation, Shopify… có thể giúp Whisper nghe **giọng thật** của chủ dự án tốt hơn. Nhưng trước đây thêm danh sách tiếng Anh dài từng kéo Whisper sang tiếng Anh (voice.md mục 8), nên phải đo bằng giọng thật trước khi đổi.
+
+## 16. T4.37: TTS tiếng Việt chạy trong máy trên GPU (22/10, 22:59–23:07)
+- Không gọi API trả tiền; chỉ tải model từ Hugging Face.
+- Mỗi model một venv riêng ở `~/.cache/la-voice-ttsr/`, không đụng `.venv` chung.
+- Harness: `server/voice/spike/local_tts_bench.py`. Số thô: `docs/spike/voice-bench/t4.37-local-tts.json`. Mẫu nghe: `tests/fixtures/tts/vieneu/`.
+
+| Model | License | Kết quả trên RTX 3050 6 GB |
+|---|---|---|
+| **VieNeu-TTS v3 Turbo** (`pnnbao-ump/VieNeu-TTS-v3-Turbo`, gói `vieneu` 3.8.3) | **Apache-2.0** (thẻ model ghi rõ được dùng cả thương mại) | Xem bảng dưới |
+| F5-TTS ViVoice (`hynt/F5-TTS-Vietnamese-ViVoice`) | CC-BY-NC-SA-4.0, "Non-commercial research use only": dùng hằng ngày cho cá nhân là **vùng xám** | **CUDA hết VRAM** ngay cả khi chạy một mình (tiến trình 5,6 GiB), 2/2 lần. Có lẽ `model_last.pt` là checkpoint huấn luyện. Không vừa card khi chạy cùng Whisper |
+| viXTTS (`capleaf/viXTTS`) | Coqui Public Model License (phi thương mại) | Không đo: license, và thẻ model ghi không tương thích thư viện TTS gốc |
+
+**VieNeu v3 Turbo** đọc 30 câu WER (`infer_stream`, 48 kHz, PyTorch trên GPU). Whisper nghe lại có prompt hồ sơ.
+
+| Lần | Giọng | Byte đầu p50 / max | RTF | WER (Whisper) | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | Ngọc Huyền (nữ, Bắc) | **0,110 / 0,126 s** | 0,61 | **1,6%** | Nạp lần đầu 57 s (gồm tải model); đã cache thì 5–6 s |
+| 2 | Ngọc Huyền | 0,111 / 0,284 s | 0,61 | 2,1% | Chạy **cùng lúc** với Whisper 2,2 GB đang nhận dạng |
+| 3 | Minh Quân (nam, Bắc, mặc định) | 0,109 / 0,118 s | 0,61 | 4,0% | |
+
+- **VRAM:** tiến trình VieNeu 1.512 MiB (torch đỉnh 1.089 MiB). Chạy chung với Whisper, đỉnh của cả card là **3.861 / 6.144 MiB**, còn khoảng 2,2 GB trống.
+- **So sánh trên cùng bộ 30 câu:**
+
+| Engine | WER | Byte đầu | Tiền |
+|---|---|---|---|
+| gpt-4o-mini-tts coral (shop) | 6,6% | trung vị 2,9 s, có lúc treo | ~4–5đ/câu |
+| Piper vais1000 + từ điển | 14,3% | ~0,07 s | 0đ |
+| **VieNeu v3 Turbo** | **1,6–4,0%** | **0,11 s** | **0đ** |
+
+- RTF 0,61 nghĩa là sinh nhanh hơn tốc độ đọc. Stream sẽ không bị đứt giữa câu khi chỉ có một luồng.
+- Có 23–25 giọng sẵn (Bắc, Trung, Nam); danh sách nằm trong file JSON.
+- Gói tự gắn watermark không nghe thấy. Muốn tắt thì dùng `apply_watermark=False`; Apache-2.0 cho phép.
+- Đường suy luận không gửi gì ra ngoài. Chỉ `vieneu/serve.py` (không dùng) gọi `api.ipify.org`. Khi chạy nên đặt `HF_HUB_OFFLINE=1`.
+
+**Đề xuất** (chưa làm, cần la-lead và chủ dự án duyệt):
+1. Đưa VieNeu v3 Turbo vào chuỗi TTS. Hướng mạnh nhất là **làm engine chính**: byte đầu 0,11 s so với 2,9 s, 0đ, WER thấp hơn. Chuỗi mới: VieNeu → `gpt-4o-mini-tts` → Piper.
+2. Chạy VieNeu trong **tiến trình riêng** dùng venv riêng (torch 2.8 cu128, transformers 5.x), nói chuyện với server qua 127.0.0.1 hoặc pipe. Không gộp vào `.venv` chung, để tránh xung đột thư viện CUDA với ctranslate2/faster-whisper. Engine voice mới (`vieneu_local`) gọi tiến trình đó; stream PCM 48 kHz, đổi về 24 kHz (hoặc khai `rate=48000` trong TTS_OUT).
+3. Chủ dự án nghe vài giọng để chọn giọng mặc định (mẫu ở `tests/fixtures/tts/vieneu/`).
+4. Nếu chạy VieNeu trên GPU: tổng VRAM khoảng 3,9 GB, ổn. Phương án dự phòng là VieNeu ONNX trên CPU (tác giả báo byte đầu 140–400 ms), chưa đo.
