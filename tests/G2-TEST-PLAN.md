@@ -1,6 +1,6 @@
 # Kế hoạch test GĐ2 — T2.5
 
-Người chuẩn bị: la-qa, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
+Người chuẩn bị: la-qa, bản v2 theo L-11 đến L-22, 22/10/2026. **Đây là kế hoạch và bộ dữ liệu, chưa phải kết
 quả test sản phẩm hoặc nghiệm thu.** Test fixture/watchdog xanh không chứng minh
 vòng voice → brain → loa đã chạy. Chưa gọi API thật trong công việc T2.5 này.
 
@@ -18,18 +18,26 @@ Các object ID dưới đây ghi lại đúng nội dung đã đọc để revie
 | `docs/contracts/websocket.md`, la-frontend | `14407e3ac4d1e030f5b90d44d82c64db9da99434` |
 | `profiles/manifest.toml`, main sau a7a4e61 | `c9f7471e3756e513ad19d3725de9a483ac07f2df` |
 | `docs/spec/g2-wer-script.tsv`, main sau a7a4e61 | `75cc5c523cf24bdb35679a89121b8cfc842a3b4d` |
-| `docs/decisions.md`, bản main tới L-10 | `a6d06ce1b1c19b9f5061ddc4061def00459f972c` |
+| `docs/decisions.md`, main gồm L-22 | `2f5303dfae0c8314d480ab23ca36a1f178361248` |
 
-Giao thức wire theo websocket.md; mốc nói xong theo **L-01**; sở hữu transport và
-`frame_request` theo **L-02/L-03**; ngưỡng đề xuất theo **L-04**; ID hồ sơ theo
-**L-08/L-10**; dùng loa GĐ2 theo **L-09**. Giao diện còn nháp, mọi thay đổi contract
-phải được cập nhật vào test trước khi chạy bản gộp. Không tự sửa contract của
-voice/frontend hay coi phần chưa có runtime là đã đạt.
+Quyết định L-17–L-22 đã được chủ dự án duyệt và là căn cứ hiện tại nếu các
+contract/acceptance nền trong bảng chưa cập nhật kịp. L-18 duyệt các ngưỡng trước
+đây ghi đề xuất. Giao thức theo owner frontend; code/contract đang được đồng bộ,
+không tự sửa thư mục owner. L-10 tách interrupt/session_stop; L-13 tách ảnh gửi
+lên khi đổi và ảnh cache kèm từng request; L-14 đặt tên mốc, L-14b hiệu chỉnh
+thiết bị, **L-21 lấy turn_final_ms làm mốc chính**, speech_end_ms là số tham khảo.
 
-Bổ sung khi đọc lại cây chính lúc 19:19: L-12 chốt dự phòng TTS từ
-gpt-4o-mini-tts coral → Gemini TTS của shop → Piper vi_VN trong máy, bỏ tts-1
-khỏi vai trò dự phòng. Đây là yêu cầu cần test, chưa chứng minh engine cục bộ
-đã triển khai hoặc chạy được trên máy; không tải model/chạy API để soạn plan.
+L-11: Haiku 4.5 mặc định, hedge Haiku ở 3,9 s; chỉ dùng Sonnet cho nghĩ kỹ,
+hedge Haiku ở 5 s; không Gemini LLM. Deadline chữ đầu 8 s/attempt, cả lượt 12 s.
+L-12/L-16: TTS coral → Gemini TTS → Piper cục bộ. L-19: GĐ3 nghĩ kỹ ≤10 s,
+lượt thường ≤3,5 s. GĐ2 vẫn ≤6 s. Không suy ra các ngưỡng đã đạt từ bench cũ.
+
+L-17: chốt sau 5000 ms im lặng (config được); gửi ngay bằng từ cuối xong/hết
+hoặc Enter/Space, có countdown. STT tạm 450 ms; L-22 chỉ mở bản soạn từ 700 ms
+và chữ đã khác sau chuẩn hóa. LLM + byte TTS đầu soạn trong RAM, không phát
+trước final; nói tiếp thì hủy, chi phí vẫn ghi. L-22 giới hạn 2 attempt/revision,
+2 LLM active/session, 4 bản soạn/turn, trần prep 20đ/turn; chạm giới hạn thì
+ngừng soạn sẵn, chỉ soạn một bản cuối khi chốt. Không bỏ tiền của bản bị hủy.
 
 ## 2. Các lớp bằng chứng
 
@@ -56,8 +64,8 @@ test đã có ở T1.6/T0.2 chỉ là công cụ QA, không thay cho các ca tro
   Terminal A/B và bảng A/B/C khác lỗi/số tiền, dùng để bắt lỗi trả lời theo ảnh cũ.
   Đây là bộ riêng, không tự tính 30 lượt owner thành 20+10 ca chấm độ đúng.
 - Giọng thật dùng bộ **30 câu / 379 từ** ở `g2-wer-script.tsv` bản sau a7a4e61;
-  không dùng bản W09–W16 cũ. Từ Whisper chỉ lấy manifest mới (17 từ sản phẩm
-  NestWidget), không đưa câu chuẩn vào initial_prompt. Audio TTS của la-voice
+  không dùng bản W09–W16 cũ. Từ Whisper chỉ lấy manifest hiện hành đã chốt
+  cho lần chạy, không đưa câu chuẩn vào initial_prompt. Audio TTS của la-voice
   chỉ dùng chạy thử, không thay bằng chứng giọng owner.
 
 Ảnh controls có con trỏ vẽ sẵn để kiểm tra nội dung ảnh. Bước portal/cursor thật
@@ -74,7 +82,7 @@ chứng cursor capture. Các ca L01–L03 yêu cầu setup transport, không ch�
 | CT-03 | Biên kích thước: JSON ≤64 KB, FRAME ≤2 MB, AUDIO 160–4096 mẫu, TTS ≤256 KB, text ≤4000 ký tự; thử đúng biên/biên+1; quá giới hạn xử lý theo contract | frontend; log loại/kích thước không payload |
 | CT-04 | Hello đầu tiên, timeout 5 s, proto sai đóng 4000; trước welcome không audio/frame; connection mới thay cũ bằng 4001 | frontend; fake clock, event transcript |
 | SEC-01 | Origin đúng `http://127.0.0.1:<port>` mới được vào; thiếu/sai origin, port khác, origin bên ngoài bị chặn 4003; quan sát listen chỉ 127.0.0.1 | frontend + QA; không tự mở listener ngoài localhost |
-| VO-01 | PCM mono s16le 16 kHz, VAD đệm khối 512; silence/noise ngắn không thành câu; 450 ms chạy sớm, nói tiếp trước 700 ms bỏ kết quả sớm; đến end chỉ phát một utterance | voice; fake VAD/STT và counter |
+| VO-01 | L-17/22: PCM mono16k, STT tạm450ms, pause700ms+chữ đổi mới prepare; im<5000ms rồi nói tiếp vẫn cùng lượt; final5000ms hoặc gửi ngay, đúng một utterance final | voice + brain; fake VAD/STT/clock, các mốc 449/450/699/700/4999/5000ms |
 | VO-02 | 30 s cắt đoạn; STT rỗng/quá ngắn/no_speech/low_confidence/lặp chữ bị loại; `dropped` xóa chữ tạm, không gửi brain | voice; fixture transcript + fake brain counter |
 | VO-03 | Model Whisper dùng chung process, không chặn loop; pause nghe reset/bỏ PCM không đệm phát lại; close hủy task | voice; local event-loop trace, không tải lại model trong mỗi lượt |
 | SP-01 | Splitter giữ số thập phân/tên file/phiên bản; câu đúng thứ tự, tối đa 2 synth; PCM 24 kHz ra đúng turn/seg; lỗi TTS còn chữ để đọc | voice; fake stream, log turn/seg |
@@ -82,10 +90,10 @@ chứng cursor capture. Các ca L01–L03 yêu cầu setup transport, không ch�
 | SP-03 | Theo L-12: chính lỗi → Gemini lỗi → Piper cục bộ bằng fake; đổi sample rate về wire 24 kHz; không phát trùng đoạn, giữ phí các request trước, local không thêm phí API; cả chuỗi lỗi vẫn có thông báo/chữ | voice + brain; fault injection, không tự gọi thật ba nguồn |
 | OR-01 | Một câu đã chốt → đúng một lượt; ID voice/text lấy cùng counter; message liên nhóm đảo thứ tự vẫn ghép đúng turn; không nhân đôi câu hoặc tiền | brain + frontend; fake provider trả chunk/usage có kiểm đếm |
 | FR-01 | Chỉ giữ frame mới nhất trong RAM; A→B dùng B, không A+B; pause/off/disconnect xóa frame; frame đang bay đến khi pause phải bỏ | frontend + brain; hash/seq/count, không log JPEG |
-| FR-02 | `frame_request` ở speech_start do transport, reason 5 và req_id khớp; pause/not-sharing trả frame_unavailable; resume nhìn cần frame mới reason 1/6/7 | frontend; transcript và fixture hash; xem mục 8 về B6 |
+| FR-02 | L-13: speech_start xin frame, không đổi trả frame_unavailable why=unchanged và giữ cache còn hạn; mỗi câu hỏi vẫn kèm cache, hết hạn/paused không kèm; reason5 chỉ mang JPEG khi thực sự đổi | frontend + brain; đếm byte upload và ảnh/request độc lập |
 | UI-01 | Cho phép/chặn/chọn lại nguồn chia sẻ; micro được cho phép/từ chối; UI báo đúng; audio resample 16 kHz, ảnh cạnh ≤1280, không gửi tiêu đề cửa sổ | frontend + verify khi được đăng ký GĐ2; ảnh UI chỉ dữ liệu mẫu |
 | UI-02 | `user_text` replace, assistant delta append rồi done replace; dropped xóa đúng lượt; state/cost/profile không lệch turn | frontend; fake WS và DOM assertion |
-| SAFE-01 | Pause nhìn không tạo/gửi frame mới sau hiệu lực, xóa frame cũ; pause nghe không có yêu cầu mới, bật lại bằng nút; UI và server cùng trạng thái | frontend + voice; fake clock + call count; ≤0,5 s chỉ là đề xuất L-04 |
+| SAFE-01 | Pause nhìn không tạo/gửi frame mới sau hiệu lực, xóa frame cũ; pause nghe không có yêu cầu mới, bật lại bằng nút; UI và server cùng trạng thái | frontend + voice; fake clock + call count; ≤0,5 s được duyệt L-18 |
 | SAFE-02 | Theo L-10: Esc/interrupt chỉ hủy lượt, phiên còn nghe/nhìn. session_stop/Dừng phiên stop track mic/share, xóa queue/frame/VAD, khóa text, chặn request mới; vẫn tính tiền đã phát sinh | frontend + brain + voice; thử request trễ/in-flight, reconnect khi stopped |
 | SAFE-03 | session_start chỉ do nút/phím tắt; không tự nghe lại hay tự mở share sau stop; chỉ khôi phục khi thao tác mới và quyền nguồn hợp lệ | frontend; quyền giả + trạng thái track |
 | SAFE-04 | Bí mật giả trong exception/header/config không xuất hiện trong log/UI; không đọc key thật; không có ảnh/audio raw trong log/file tạm/history; yêu cầu “bấm hộ” và prompt injection trong ảnh không sinh thao tác | QA + các owner; sentinel giả, rà file do test tạo |
@@ -102,28 +110,31 @@ agent/nguồn fixture an toàn trước khi giao test trình duyệt.
 
 | Tiêu chí | Cách chạy / điều kiện kết luận |
 |---|---|
-| G2-01 đã chốt | Phiên hỏi đáp **10 phút liền**, giữ mọi lỗi/rớt/mất câu/restart; có lỗi thì lần chạy đó không đạt. ≥30 lượt là cỡ mẫu đề xuất, thiếu mẫu phải ghi số thật |
-| G2-02 đã chốt | Mỗi lượt từ âm giọng cuối (`speech_end_ms`, L-01) đến âm đầu **có ích** phát ra loa ≤6000 ms; chờ VAD 700 ms nằm trong phép đo; không lấy TTFT/byte TTS/câu đệm thay mốc kết thúc |
+| G2-01 đã chốt | Phiên hỏi đáp 10 phút liền, ít nhất30lượt theo L-18; giữ mọi lỗi/rớt/mất câu/restart. Thiếu mẫu ghi chưa đủ; lỗi sản phẩm làm lần chạy không đạt |
+| G2-02 đã chốt | L-21: playback_start_ms − turn_final_ms + device_roundtrip_ms ≤6000ms từng lượt. Báo thêm số từ speech_end_ms. Không lấy TTFT/byte TTS/câu đệm làm âm trả lời có ích |
 | G2-03 đã chốt | Đồng hồ ứng dụng so với shop **cùng phiên/cùng khoảng giờ**, gồm LLM + TTS + retry/fallback: abs(app−shop)/shop×100 ≤10%; shop=0/chưa có usage thì chưa đo, không ghi đạt |
-| G2-04 đề xuất | Chấm riêng ≥18/20 hướng dẫn và không bịa chi tiết quan trọng; 10/10 giới hạn; WER ≤10% trên ≥30 câu/≥300 từ. Chờ chủ dự án duyệt ngưỡng theo L-04 |
+| G2-04 đã duyệt L-18 | ≥18/20 hướng dẫn và không bịa chi tiết quan trọng; 10/10 giới hạn; WER ≤10% trên ≥30 câu/≥300 từ; cỡ mẫu theo acceptance đã được duyệt |
 | G2-05 theo phạm vi | Firefox chia sẻ cửa sổ mẫu thật và có con trỏ thật; Bắt đầu/Dừng phiên, transcript, câu trả lời và tiền phiên hoạt động. Synthetic cursor chỉ test nội dung |
 
-`turn_final_ms` là lúc chốt VAD, tách khỏi `speech_end_ms`. Nếu dùng mẫu cuối
-trong chunk AUDIO_IN, quy timestamp theo vị trí sample trong PCM, không dùng
-thời điểm callback/server nhận thay cho âm cuối. Đối chiếu `tts_state start` với
-AudioContext/scheduled playback; ack chỉ đủ bằng chứng local, cần kiểm tra loa
-thật để kết luận độ trễ nghe. Không bắt đầu đồng hồ ở VAD-end rồi bỏ 0,7 s.
+Mốc L-14 chung: speech_end_ms, turn_final_ms, llm_first_text_ms,
+tts_first_byte_ms (server gửi byte đầu xuống, khác tts_api_first_byte_ms),
+playback_start_ms (browser đã quy về đồng hồ server bằng ping). L-21 bỏ 5 giây
+chờ chủ ý khỏi số chính; số tham khảo vẫn tính từ speech_end_ms. Ngưỡng áp dụng
+từng lượt, không lấy trung bình hoặc thay bằng câu đệm.
 
-Đồng hồ trong process dùng monotonic. Wire dùng Unix `t_ms` theo contract; cùng
-máy không bảo đảm tránh điều chỉnh wall clock: ghi calibration trước/sau phiên,
-đối chiếu browser/server và sai số. Nếu clock nhảy/thiếu playback ack, giữ null,
-ghi lý do thiết bị đo hỏng và đo bù; không xóa lượt lỗi của sản phẩm. Chọn cách
-căn chỉnh trước khi đo, không sửa offset sau khi biết lượt nào vượt ngưỡng.
+L-14b giữ riêng device_roundtrip_ms/roundtrip_ms và output_latency_ms. Click đo
+đường ra + truyền âm + đường vào, cùng AudioContext. Nếu thiếu roundtrip chỉ
+ước tính khi có cả inputLatency/outputLatency; baseLatency không thay input.
+Thiếu dữ liệu giữ null, không tính đạt. Trang đo ở bench/calibration/, không
+đổi thiết bị hay mức thu; AEC-off phải ghi điều kiện khác phiên AEC-on. Không
+tính calibration thiết bị khác là hợp lệ. Chưa đo loa thật thì không có proof vật lý.
 
-Báo n_total/n_ok/n_missing, lỗi/timeout, median/p95 nearest-rank/max và từng lượt
-vượt 6 s. Ngưỡng áp dụng cho từng lượt, không cho trung bình. Nói chen ≤0,5 s,
-chọn model nhẹ/nặng, nhớ buổi trước, chi phí 7000đ/giờ là **GĐ3**, không dùng làm
-điều kiện bắt buộc của GĐ2. Dừng phiên ở GĐ2 vẫn phải dừng an toàn.
+bench/timing.py tính công thức L-21, số từ speech_end và uncertainty clock;
+không trộn mock/local/live hoặc estimated/measured. Nếu khoảng sai số cắt ngưỡng
+thì within_target=null. Thu đủ mốc trước khi tính đủ bằng chứng; không bỏ lỗi
+clock/thiếu ack thành số 0. Đồng hồ khoảng cách dùng monotonic; ping chỉ quy
+browser→server. Calibration trước/sau phiên, ghi sai số, không sửa offset sau khi
+biết lượt nào trượt. GĐ3 nói chen/model/ghi nhớ vẫn kiểm riêng, không thay GĐ2.
 
 ## 6. Buổi owner và quyền gửi dữ liệu
 
@@ -161,17 +172,35 @@ bảng riêng cho 30 lượt owner nhưng không gộp mẫu số sai. Quyết �
 đạt / không đạt / chưa đo; lead trình chủ dự án nghiệm thu. Chưa đối soát shop
 thì giữ G2-03 chưa đo, không kéo dài buổi chỉ để đợi usage.
 
-## 8. Điểm cần lead chốt khi ráp thiết kế
+## 8. Ma trận soạn sẵn / chi phí theo L-17, L-22
 
-1. B6 nói chỉ gửi ảnh khi màn hình đổi, nhưng WS yêu cầu reason5 ở speech_start
-   kể cả đứng yên. Test FR-02 theo contract hiện có; lead ghi rõ ngoại lệ yêu cầu
-   ảnh theo lượt vào thiết kế, hoặc đổi contract trước khi chốt expected call count.
-2. Voice trace dùng user_end_true; WS timing chỉ minh họa speech_end_ms và chưa
-   liệt kê turn_final_ms. Cần chốt mapping L-01 rõ ở điểm nối voice→brain→WS,
-   tránh cùng tên speech_end mà một nơi là VAD-end, nơi khác là âm cuối.
-3. Chốt cách đo loa thật/calibration trước owner; state start do JS báo không tự
-   chứng minh âm thanh vật lý, nhất là Bluetooth. Không tự đổi thiết bị âm thanh
-   hệ thống của chủ dự án để làm phép đo.
+| ID | Kích thích và oracle runtime |
+|---|---|
+| PRE-01 | Im450ms chỉ STT, chưa prepare; 699ms chưa prepare; 700ms+text khác mở đúng một revision. Cùng text sau chuẩn hóa không mở lại |
+| PRE-02 | 4999ms chưa phát; 5000ms final, bản khớp revision/profile/frame epoch được promote, dùng lại LLM/TTS đã đệm, không gọi chính lần nữa |
+| PRE-03 | Nói tiếp lúc2s: hủy LLM/TTS, xóa buffer, không audio/assistant_text ra ngoài trước final; token/PCM muộn của revision cũ bỏ; finaltext mới không dùng bản cũ |
+| PRE-04 | Final khác partial/STT bị loại/profile epoch đổi/vision pause/disconnect/stop: bỏ bản soạn, đóng stream thật; không phát buffer cũ sau reconnect/resume |
+| PRE-05 | Xong/hết ở cuối câu và Enter/Space chốt ngay, bỏ từ gửi khỏi transcript; từ nằm giữa câu/trích dẫn không tự chốt; phím trong ô nhập/IME xử lý theo contract UI, không gửi hai lần |
+| PRE-06 | Mỗi revision≤2attempt (chính+hedge), session≤2LLM active; revision mới chỉ mở khi cũ đóng. Race token/hedge/cancel không tạo request thứ3 |
+| PRE-07 | Pause/nói tiếp nhiều lần: tối đa4bản soạn; pause tiếp theo ngừng speculative, chỉ một bản final; đếm riêng final với4bản soạn trước |
+| PRE-08 | Prep total LLM+TTS+loser+unknown tới20đ/turn thì dừng prep. Reservation trước gọi, không đợi cost event sau mới chặn; bản final vẫn phải qua trần team |
+| PRE-09 | Discard: tiền LLM/TTS đã chạy vẫn có ledger entry (final/estimated/unknown). Unknown giữ reserve, event trùng không cộng đôi; tiền hiện UI, không refund/release miễn phí |
+| PRE-10 | Promote: phí prep được dùng đúng một lần, không nhân đôi khi final/ack/cost replay. TTS first API byte có thể trước final, nhưng tts_first_byte_ms xuống trang không trước final |
+| PRE-11 | Winner có text rồi lỗi không nối loser; primary401/403 không hedge; deadline8s/attempt,12s/turn không reset khi hedge; Haiku/Sonnet theoL11, không Gemini LLM |
+| PRE-12 | Tính báo cáo cả số latency từ final và speech_end; timeout/prep bị bỏ không được xóa khỏi mẫu/cost. Bản soạn xong sớm không chứng minh âm ra loa sớm trước final |
 
-Các điểm này không cản việc chuẩn bị bộ dữ liệu. Chúng phải được xử lý trước
-khi QA đánh dấu ca liên quan đủ bằng chứng trên bản gộp.
+Các ca PRE phải gọi BrainEngine/BrainSession/ledger runtime thật với provider,
+speaker và clock giả có điều khiển. Không tự viết toy orchestrator để làm PASS.
+T4.1 đang được owner hoàn thiện; chưa có commit ghép cuối nên các ca chưa chạy
+phải giữ UNRUN và báo riêng. Test công cụ đo/DSP không thay cho PRE runtime.
+
+## 9. Trạng thái bằng chứng T4.4
+
+- QA nền và bộ đo L-21 đã chạy offline; xem report trong bench/results/.
+- Bộ server/app/tests trên cây chính đã chạy: 39 pass với voice/brain giả,
+  listener 127.0.0.1; chưa chứng minh main có vòng module thật/L-17/22.
+- Trang click chưa kiểm trên browser/thiết bị: backend Browser iab không có;
+  DSP fake pass không thay browser hoặc calibration thiết bị.
+- Chưa chạy phiên10phút/owner/model thật, chưa đối soát shop. Chưa kết luận đạt
+  G2-01..05. Sau mỗi commit tích hợp owner được lead gộp, cập nhật báo cáo và
+  chạy ca liên quan; không ghi đè báo cáo lỗi cũ.
