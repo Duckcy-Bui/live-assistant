@@ -52,3 +52,9 @@ Leadđãgộpe124b93+f0de83avàomainf1c54f8/421PASS. QAmergemain7f05f79. T5.20ch
 
 ## 2026-10-22T23:15:50+07:00 — T5.20 chuẩn bị
 Đã fast-forward main a4a58e0 (T5.15 d283102 đã gộp, frontend cost shape có). Harness mới bench/soak_{core,g2}.mjs và soak_server.py đang kiểm offline, chưa execute. Phiên đo 60 phút tính từ trang sẵn sàng, WAV coral đi qua AudioWorklet/WS/VAD/Whisper thật; brain/TTS fake cố định, 0 shop GET. Fault WS 10 phút, nền 20 phút, restart 30 phút, foreground 40 phút. Chờ GO GPU mới. Bước tiếp thêm test hàm thuần, plan và hash để lead review.
+
+## 2026-10-22T23:19:58+07:00 — T5.20 fc037fa chờ review/GO GPU
+Đã commit bench/soak_g2.mjs +soak_core.mjs +soak_server.py, plan Markdown/JSON, tests Node/Python. Main a4a58e0 đã chứa T5.15 d283102, T5.16–T5.18 và T4.33; không merge WIP peer. 449 test Python PASS/7.04s, 19 Node PASS, node --check/dry plan và Python describe OK. Chưa mở Firefox/server/Whisper/GPU, API0/GET0.
+Lệnh offline: node --test bench/tests/soak.test.mjs; /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini tests/ -q --tb=line.
+Chạy sau review+GO mới theo bench/T5.20-PLAN.md từ cây chính có harness. 3600s từ trang ready, mỗi45s audio coral qua AudioWorklet tới Whisper thật; fake brain/TTS cố định và audit hook chặn connect ngoài loopback. WSdrop600s, background1200s, server restart1800s (đợi cũ exit/GPU0), foreground2400s. Bảng tiền đối chiếu session_id+turn và late cost; cần60done/10hidden done. RAM/VRAM báo trend sau warmup theo thế hệ, CHƯA có kết luận ổn định. Mặc định inhibit=suspend, không tự bật idle+suspend. Profile/log trong project/run-dir, chỉ cleanup PID sở hữu; kết thúc phải porttrống/GPU0.
+Bước tiếp: lead review/gộp fc037fa rồi cấp GPU; chưa có GO thì giữ PREPARED/UNRUN và HOLD API. Scratch2worktree chỉ ở .worktrees/la-qa/.scratch, không nằm cây chính và không commit.

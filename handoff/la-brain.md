@@ -73,3 +73,7 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - T4.33 `f2a1fec` + `7b2f550` đã main; HOLD L-36 vẫn hiệu lực. Không chạy thử API dù một request.
 - T5.11 vẫn PAUSED theo lead22:22: nhánh `la-brain-wip-t5.11`, commit `4b550f6`, chưa review/test memory mới. Không stash. Nhánh `la-brain-wip-t5.15`/fa7eb0f chỉ checkpoint cũ, bản hoàn chỉnh ở d283102.
 - Bước tiếp: chờ review/QA T5.15, xử lý lỗi offline nếu có; chỉ trở lại T5.11 khi được điều phối lại.
+
+### 2026-10-22T23:23:31.662348+07:00 — L-37 test cấu hình, tiếp T5.11
+- Đã merge main aa9f578. Commit riêng sạch `d4a2a7004e0e9c3f7f84bec518652cc78c1825db`, chỉ test_config.py đối chiếu chuỗi TTS với TOML, không cố định coral ở đầu. Lead đã nhận hash; 11 test +21 subtest PASS (`pytest -q server/brain/test_config.py`, TMPDIR/basetemp trong server/brain). Không API.
+- T5.11 được lead23:16 cho tiếp tục từ `la-brain-wip-t5.11`/`4b550f6`; chưa lấy WIP vào nhánh hiện tại. Bước tiếp: khôi phục WIP, giữ cost/drain mới, bổ sung test memory với thư mục tạm; memory=false, không đụng data thật.
