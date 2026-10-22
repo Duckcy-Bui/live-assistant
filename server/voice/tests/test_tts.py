@@ -397,3 +397,34 @@ def test_run_with_project_config_never_calls_gemini():
     assert not any('gemini' in p for p in seen)
     assert {e['engine'] for e in events if e['type'] == 'voice.cost'} <= {'openai', 'piper'}
     assert [x.name for x in st.engines] == ['openai', 'piper']
+
+
+# ---------- T4.27: từ điển phiên âm Piper ----------
+
+from server.voice.tts.piper_lexicon import apply as lex  # noqa: E402
+
+
+@pytest.mark.parametrize('src,want', [
+    ('Bạn mở file README rồi chạy npm install nhé.', 'Bạn mở phai rít mi rồi chạy en pi em in xtôn nhé.'),
+    ('Trong Google Docs, mở NestWidget.', 'Trong gu gồ đóc, mở nét uýt dịt.'),
+    ('Dùng github và GIT.', 'Dùng ghít hắp và ghít.'),          # không phân biệt hoa thường, cụm dài trước
+    ('Gitlab và APIs không đổi.', 'Gitlab và APIs không đổi.'),    # đúng ranh giới từ
+    ('Câu thuần Việt giữ nguyên.', 'Câu thuần Việt giữ nguyên.'),
+])
+def test_piper_lexicon(src, want):
+    assert lex(src) == want
+
+
+def test_piper_uses_lexicon_only_when_enabled(monkeypatch):
+    from server.voice.tts import piper as P
+    seen = []
+
+    class V:
+        def synthesize(self, text):
+            seen.append(text)
+            return []
+    monkeypatch.setattr(P, '_load', lambda path: V())
+    monkeypatch.setattr(P.os.path, 'exists', lambda p: True)
+    P.PiperTts(TtsConfig(engine='piper'))._synth_sync('Mở README.')
+    P.PiperTts(TtsConfig(engine='piper', piper_lexicon=False))._synth_sync('Mở README.')
+    assert seen == ['Mở rít mi.', 'Mở README.']
