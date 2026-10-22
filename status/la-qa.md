@@ -185,3 +185,5 @@
 2026-10-23T05:05:52+07:00 — D2XONG/cảT4.80D runtimeđãkếtthúc:guidance22+2prelude56ACKđủ/24EOF,limits10+2prelude31ACKđủ/12EOF,10setupPASS. CleanupD1 04:59:32(PID1528091/1528231),D2 05:04:54(PID1541150/1541282)all_clearGPU0/8770trống;đãtrảslot. Usagefinal D1shop202.761/ledger202.722,D2shop84.8185/ledger84.7925đ,withintrue/unknownDelta0 cả2. Trace/logmỗirunđãcắttrướcAPIkhác. Đangcopy/SHA/commitT4.80-Dchung;khôngAPI/GPUmớisauGO này.
 
 2026-10-23T05:08:32+07:00 — XONGT4.80Dreviewb311a4b2c683cd11c07d9471a1255361398422ae,reportT4.80-D-REPORT.md+JSON/SHA2run.Guidance22+2prelude56ACKđủ,limits10+2prelude31ACKđủ/10setupPASS;0>6s/UNRUN/fallback/unknownmới. Shop202.761+84.8185=287.5795đ;ledger287.5145đ,withintrue cả2. CleanupD1 04:59:32/D2 05:04:54GPU0/8770trống/PIDtắt,đãtrảslot. RawmainđãchuyểnQA.scratch/t4.80-D-raw,khôngchặnmerge. Chờla-pochấm,khôngAPI/GPUmới.
+
+- 2026-10-23T05:18:52+07:00: Bắt đầu T4.82: đổi font mono fixture, kiểm glyph và xem lại ảnh; offline, không API/GPU.
