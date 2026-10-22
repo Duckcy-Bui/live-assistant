@@ -109,7 +109,8 @@ class Hub:
 
     @staticmethod
     def voice_catalog(session: AppSession) -> list[dict] | None:
-        """Danh sách giọng do voice cung cấp (`voice_catalog()`, sau T4.40); voice chưa hỗ trợ thì None."""
+        """Danh sách giọng do voice cung cấp (`voice_catalog()`, la-voice 7a389ee). id = tên giọng của gói (có dấu).
+        Voice chưa hỗ trợ hoặc chuỗi không có VieNeu (trả []) thì None: trang ẩn ô chọn giọng."""
         fn = getattr(session.voice, "voice_catalog", None)
         if not callable(fn):
             return None
@@ -118,8 +119,9 @@ class Hub:
         except Exception as e:  # voice lỗi thì coi như chưa có danh sách
             log.warning("voice_catalog lỗi: %s", type(e).__name__)
             return None
-        return [{"id": g["id"], "name": g["name"]} for g in list(ds or [])[:50]
-                if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
+        ds = [{"id": g["id"], "name": g["name"]} for g in list(ds or [])[:50]
+              if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
+        return ds or None
 
     def settings_info(self, session: AppSession) -> dict:
         return {"revision": self.settings.revision, "values": self.settings_values(), "defaults": dict(self.mac_dinh),

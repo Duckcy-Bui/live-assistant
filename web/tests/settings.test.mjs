@@ -5,7 +5,7 @@ import { thayDoi, chuApDung } from '../settings.js';
 test('thayDoi chỉ gửi khoá khác giá trị máy chủ; null = về mặc định', () => {
   const dang = { tts_voice: null, inhibit: 'suspend', voice_commands: false };
   assert.deepEqual(thayDoi(dang, { tts_voice: null, inhibit: 'suspend', voice_commands: false }), {});
-  assert.deepEqual(thayDoi(dang, { tts_voice: 'ngoc_huyen', inhibit: false, voice_commands: false }), { tts_voice: 'ngoc_huyen', inhibit: false });
+  assert.deepEqual(thayDoi(dang, { tts_voice: 'Ngọc Huyền', inhibit: false, voice_commands: false }), { tts_voice: 'Ngọc Huyền', inhibit: false });
 });
 
 test('chuApDung báo phần đã lưu nhưng chưa có tác dụng', () => {

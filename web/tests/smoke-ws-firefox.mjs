@@ -132,14 +132,14 @@ try {
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
     await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã bật trong cấu hình.'"));
-  await chay(`(() => { document.getElementById('cd-giong').value = 'giong_nam_gia'; document.getElementById('cd-lenh-noi').checked = true;
+  await chay(`(() => { document.getElementById('cd-giong').value = 'Hải Đăng'; document.getElementById('cd-lenh-noi').checked = true;
     document.querySelector('input[name=cd-giu-thuc][value="idle+suspend"]').checked = true; document.getElementById('cd-luu').click(); return true; })()`);
   ghi(`T5.24: lưu "${await chu('cd-thong-bao')}"`, await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.'", 5));
   ghi(`T5.24: đổi chế độ lúc chạy → "${await chu('giu-thuc')}"`,
     await choDen("document.getElementById('giu-thuc').textContent.startsWith('Đang giữ máy thức trong lúc phiên bật. Ngăn máy tự ngủ hoặc tự khóa')", 5));
   const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
   ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
-    (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'giong_nam_gia' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true);
+    (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'Hải Đăng' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true);
 
   // 2) Lượt 2 gửi ngay bằng Enter (L-17), rồi nói chen khi loa đang kêu
   await chay('window.__laDieuKhien.noiGia(1200)');
@@ -311,7 +311,7 @@ try {
   // T5.24: cài đặt còn sau khi máy chủ khởi động lại; "Về mặc định" bỏ hết ghi đè
   const cdSau = (await soDo()).caiDat;
   ghi(`T5.24: sau khởi động lại vẫn dùng cài đặt đã lưu ${JSON.stringify(cdSau?.values)}`,
-    cdSau?.values.tts_voice === 'giong_nam_gia' && cdSau?.values.inhibit === 'idle+suspend' && cdSau?.applied?.tts_voice === 'now');
+    cdSau?.values.tts_voice === 'Hải Đăng' && cdSau?.values.inhibit === 'idle+suspend' && cdSau?.applied?.tts_voice === 'now');
   await chay("document.getElementById('cd-mac-dinh').click(); true");
   ghi('T5.24: về mặc định → không giữ máy thức (cấu hình smoke inhibit=false)',
     await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('giu-thuc').textContent.startsWith('Chưa giữ được máy thức') && window.__laSoDo().caiDat.overridden.length === 0", 5));
