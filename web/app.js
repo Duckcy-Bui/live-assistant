@@ -7,6 +7,7 @@ import { Player } from './player.js';
 import { taoGhiNho } from './memory.js';
 import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
+import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -78,6 +79,7 @@ async function nguonGia() {
     g.fillStyle = '#ffffff';
     g.font = '28px sans-serif';
     g.fillText(`nguồn giả · cảnh ${canh}`, 40, c.height - 40);
+    if (thamSo.get('con_tro') === '0') return;   // giả hệ thống không vẽ con trỏ vào khung (T5.21)
     const a = now / 700;
     const x = 800 + 300 * Math.cos(a);
     const y = 500 + 200 * Math.sin(a);
@@ -148,6 +150,47 @@ function chiaSeBiDong() {
   thongBao('Cửa sổ đã ngừng chia sẻ. Bấm Chọn lại cửa sổ để nhìn tiếp.');
   $('btn-chia-se').classList.add('nhac');
   if (phien === 'active') document.title = '⚠ Chọn lại cửa sổ · Live Assistant';
+}
+
+// T5.21 (G2-05): "di chuột để kiểm". So ảnh xám 640 px của nguồn đang chia sẻ mỗi 200 ms trong 5 s, chỉ trong
+// trang (không gửi khung, không gọi model). Thấy vùng nhỏ đổi rồi dời qua ≥3 chỗ → hình có con trỏ.
+const kiemCT = { dangChay: false, canvas: document.createElement('canvas'), ketQua: null };
+const ctxCT = kiemCT.canvas.getContext('2d', { willReadFrequently: true });
+function baoConTro(chu) {
+  $('con-tro-chu').textContent = chu;
+  $('con-tro-chu').hidden = !chu;
+}
+async function kiemConTro() {
+  if (kiemCT.dangChay) return;
+  if (!mh.stream || !mh.video) { baoConTro(CHU_CON_TRO.chuaChiaSe); return; }
+  if (mh.tamNhin) { baoConTro(CHU_CON_TRO.tamNhin); return; }
+  kiemCT.dangChay = true;
+  capNhatNut();
+  baoConTro(CHU_CON_TRO.dangKiem);
+  const v = mh.video;
+  const mau = [];
+  let truoc = null;
+  const t = performance.now();
+  try {
+    while (performance.now() - t < KIEM_CON_TRO.thoiGianMs && mh.stream && !mh.tamNhin) {
+      if (v.videoWidth) {
+        const tn = kichThuocThuNho(v.videoWidth, v.videoHeight, Math.min(KIEM_CON_TRO.rong, v.videoWidth));
+        if (kiemCT.canvas.width !== tn.rong || kiemCT.canvas.height !== tn.cao) Object.assign(kiemCT.canvas, { width: tn.rong, height: tn.cao });
+        ctxCT.drawImage(v, 0, 0, tn.rong, tn.cao);
+        const xam = doSang(ctxCT.getImageData(0, 0, tn.rong, tn.cao).data);
+        if (truoc) mau.push(doiTheoONho(truoc, xam, tn.rong, tn.cao));
+        truoc = xam;
+      }
+      await new Promise((ok) => setTimeout(ok, KIEM_CON_TRO.chuKyMs));
+    }
+    const kl = !mh.stream ? { ketQua: 'chua_du' } : ketLuanConTro(mau);
+    kiemCT.ketQua = { ...kl, soMau: mau.length };
+    nhatKy(`Kiểm con trỏ: ${kl.ketQua} (${mau.length} mẫu, ${kl.viTri ?? 0} vị trí, ${kl.mauLon ?? 0} mẫu đổi lớn).`);
+    baoConTro(CHU_CON_TRO[kl.ketQua]);
+  } finally {
+    kiemCT.dangChay = false;
+    capNhatNut();
+  }
 }
 
 function dungChiaSe() {
@@ -1017,6 +1060,7 @@ function capNhatNut() {
   $('btn-chia-se').textContent = mh.stream || mh.biDong ? 'Chọn lại cửa sổ' : 'Chia sẻ cửa sổ';
   $('btn-chia-se').title = mh.stream ? 'Chọn nội dung khác để chia sẻ.' : 'Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.';
   $('btn-dung-chia-se').disabled = !mh.stream;
+  $('btn-kiem-con-tro').disabled = !mh.stream || mh.tamNhin || kiemCT.dangChay;
   $('btn-tam-nhin').disabled = !mh.stream;
   $('btn-tam-nhin').textContent = mh.tamNhin ? 'Tiếp tục nhìn' : 'Tạm dừng nhìn';
   $('btn-tam-nhin').title = mh.tamNhin ? 'Dùng hình mới từ cửa sổ đang chia sẻ.' : 'Ngừng lấy và gửi hình mới.';
@@ -1069,6 +1113,7 @@ $('btn-chia-se').onclick = async () => {
   await chiaSe();
 };
 $('btn-dung-chia-se').onclick = dungChiaSe;
+$('btn-kiem-con-tro').onclick = kiemConTro;
 $('btn-tam-nhin').onclick = () => datTamNhin(!mh.tamNhin, true);
 $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
 $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
@@ -1133,6 +1178,7 @@ function soDo() {
     dongHo: ketNoi.dongHo,
     ghiNho: ghiNho.soDo(),
     bangTien: bangTien.soDo(),
+    conTro: kiemCT.ketQua,
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };

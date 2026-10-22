@@ -53,6 +53,19 @@ try {
     [`tạm dừng nhìn: số lần lấy mẫu đứng yên (${truoc.manHinh.soMau} → ${sau.manHinh.soMau})`, sau.manHinh.soMau === truoc.manHinh.soMau],
     [`tạm dừng nghe: số gói đứng yên (${truoc.micro.soGoi20ms} → ${sau.micro.soGoi20ms})`, sau.micro.soGoi20ms === truoc.micro.soGoi20ms],
   );
+  // T5.21: nguồn giả không vẽ con trỏ (?con_tro=0) → "Chưa thấy con trỏ…"; có con trỏ → "Đã thấy…"
+  await chay("document.getElementById('btn-tam-nhin').click(); true");
+  await chay("document.getElementById('btn-kiem-con-tro').click(); true");
+  await ngu(5800);
+  kiem.push([`kiểm con trỏ (nguồn có con trỏ): ${await chay("document.getElementById('con-tro-chu').textContent")}`,
+    (await chay("document.getElementById('con-tro-chu').textContent")).startsWith('Đã thấy con trỏ chuột')]);
+  await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tu_chay=1&ws=0&doi_moi=600000&con_tro=0`);
+  await chay('window.__laSanSang.then(() => true)');
+  await ngu(1500);
+  await chay("document.getElementById('btn-kiem-con-tro').click(); true");
+  await ngu(5800);
+  const ctKhong = await chay("document.getElementById('con-tro-chu').textContent");
+  kiem.push([`kiểm con trỏ (nguồn không có con trỏ): ${ctKhong}`, ctKhong.startsWith('Chưa thấy con trỏ trong hình.')]);
   for (const [ten, dat] of kiem) console.log(`${dat ? 'ĐẠT ' : 'HỎNG'}  ${ten}`);
   if (loiTrang.length) console.log(loiTrang.join('\n'));
   console.log(JSON.stringify({ trinhDuyet: sd.trinhDuyet, giayChay: sd.giayChay, manHinh: { ...m, cacKhung: m.cacKhung }, micro }, null, 2));
