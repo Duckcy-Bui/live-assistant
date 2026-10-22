@@ -9,6 +9,7 @@ import unicodedata
 from .ledger import TurnBudgetGate
 from .commands import parse_command
 from .command_runtime import CommandRuntime
+from .observe import Observer
 from .providers import ProviderError
 
 
@@ -24,6 +25,7 @@ def is_deep_thought(text):
 
 @dataclass
 class SessionPolicy:
+    observe: bool = False
     voice_commands: bool = False
     speculative: bool = True
     settle_ms: int = 700
@@ -63,7 +65,7 @@ class Draft:
 
 
 class BrainSession(CommandRuntime):
-    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None):
+    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
         self.policy = policy or SessionPolicy()
         self.trace = trace or (lambda event: None)
@@ -91,6 +93,7 @@ class BrainSession(CommandRuntime):
             upstream_trace(event)
             self.trace(event)
         engine.trace = record
+        self.observer = Observer(self, observe_policy)
 
     @asynccontextmanager
     async def _serial(self):
@@ -107,7 +110,7 @@ class BrainSession(CommandRuntime):
                 self._lock_owner = None
 
     def welcome_info(self):
-        return {'profile': {'id': self.profile.id, 'name': self.profile.name},
+        return {'observe': self.observer.config(), 'profile': {'id': self.profile.id, 'name': self.profile.name},
                 'profiles': [{'id': p.id, 'name': p.name} for p in self.catalog.profiles.values()]}
 
     def _cost(self):
@@ -160,8 +163,10 @@ class BrainSession(CommandRuntime):
                 self.tts_ids.add(rid); self.request_ids.add(rid)
                 await self._send_cost()  # Voice đã settle/mark_unknown, không settle lần hai.
             return
+        await self.observer.voice_event(ev)
         if kind not in {'user.speech_start', 'user.speech_resume', 'user.utterance_partial',
                         'user.utterance', 'user.utterance_rejected'}:
+            await self.observer.tick()
             return
         async with self._serial():
             if self.closed or not self.ctx.active or self.ctx.controls.get('listen') in {'paused', 'off'}:
@@ -179,6 +184,7 @@ class BrainSession(CommandRuntime):
                 await self._partial(ev, key)
             else:
                 await self._final(ev, key)
+            await self.observer.tick()
 
     async def _partial(self, ev, key):
         if not self.policy.speculative or ev.get('turn') in self.final_turns:
@@ -310,6 +316,8 @@ class BrainSession(CommandRuntime):
             except TimeoutError:
                 frame = None
             d.image = self._frame() if frame is not None else None
+            if d.image is not None and d.local_reply is None:
+                self.observer.mark_question_frame(frame, d.profile)
             d.frame_unavailable = d.image is None
         d.frame_checked = True
         if d.frame_unavailable and d.promoted and d.local_reply is None:
@@ -367,6 +375,7 @@ class BrainSession(CommandRuntime):
             spoken = result.spoken_text
             interrupted = not result.completed or d.error is not None
             if spoken:
+                self.observer.assistant_last = self.observer.clock.mono()
                 self.history.append({'turn': d.event['turn'], 'role': 'assistant', 'text': spoken,
                                      'interrupted': interrupted, 'profile': d.profile.id,
                                      'kind': 'control' if d.local_reply is not None else 'content'})
@@ -390,6 +399,7 @@ class BrainSession(CommandRuntime):
         d.image = None
         d.buffered.clear()
         await self._send_cost()
+        await self.observer.tick()
 
     async def _cancel(self, reason):
         control, self.control_task = self.control_task, None
@@ -409,7 +419,16 @@ class BrainSession(CommandRuntime):
     async def on_client(self, msg):
         async with self._serial():
             kind = msg.get('type')
+            if kind in {'observe_set', 'observe_candidate', 'observe_invalidate'}:
+                await self.observer.on_client(msg)
+                return
+            if kind in {'text_in', 'interrupt'}:
+                self.observer.user_last = self.observer.clock.mono()
+                await self.observer.cancel('user_request')
+            if kind == 'controls':
+                await self.observer.reset('controls')
             if kind == 'session_stop':
+                await self.observer.reset('session_stop', disable=True)
                 self.next_heavy = False
             if kind in {'interrupt', 'session_stop', 'vision_paused', 'vision_off'} or (
                     kind == 'controls' and msg.get('vision') in {'paused', 'off'}):
@@ -432,11 +451,13 @@ class BrainSession(CommandRuntime):
     async def on_disconnect(self):
         async with self._serial():
             self.next_heavy = False
+            await self.observer.reset('disconnect', disable=True)
             await self._cancel('disconnect')
 
     async def close(self):
         async with self._serial():
             self.closed = True
+            await self.observer.reset('close', disable=True)
             self.next_heavy = False
             await self._cancel('session_close')
         await self.engine.provider.aclose()

@@ -7,7 +7,7 @@
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
 | brain | brain | key_path đúng~/.config/shopaikey/key, profiles_dir tương đối repo; log_text/save_frames=false |
-| brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, tổng≤12s, max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands: boolean, mặc định false, chỉ bật sau nghiệm thu G2 |
+| brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, tổng≤12s, max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands và observe: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
 | tts / tts.chain | voice | key_path đúng đường dẫn được chỉ định, base_url đúngshop; adapter voice chọn chuỗi và nạp mặc định |
 | cost | brain | daily_vnd≤20000, credit_to_vnd>0, /pricing cố định, ledger_path/trace_path trong cây chính, group và adjustment cấu hình được |
@@ -15,3 +15,10 @@
 Trong worktree, đường dẫn profiles tương đối gốc worktree; ledger/trace tương đối cây chính để các phiên dùng cùng sổ tiền. Không có hai file policy: brain-policy.toml đã chuyển vào brain.policy. `brain.json` và haiku55-bench.json chỉ còn phục vụ spike lịch sử.
 
 `await RuntimeFactory.load(config_path)` lấy giá nhóm mới, tạo ledger, profile và callable dùng làm brain_factory(ctx,voice). Nếu không có giá/model tương ứng thì không mở phiên trả tiền. Factory không tự chạy server/service. Lệnh app do frontend nối: `python -m server.app --config config/config.toml`, `--fake` mới dùng fake.
+
+
+T5.6 thêm `[brain.observe]` (ObservePolicy). Toàn bộ ngưỡng có giá trị mặc định trong config.toml và chỉnh được sau duyệt Q1–Q4: cửa sổ 3600 s, nghỉ xem/nói 60/180 s, rảnh người/trợ lý 5/10 s, candidate 120 s, khung chờ/tươi 2 s, ổn định 2000 ms, đổi 800 bp hoặc 100 bp + ô 2500 bp, lưới 4, 2 mẫu <100 bp; 12 nhóm xem, 6 lượt nói, 24 khung (2/nhóm), quỹ quan sát 400đ trong quỹ giờ chung 7000đ, giữ chỗ LLM/TTS 20/25đ. JSON tối đa 128 token, một câu 12 từ/160 ký tự, nhãn 64 ký tự, prompt 1600 byte, tối đa 4 nhãn RAM, nhánh gợi ý sau 90 s. Schema từ chối NaN/inf, bool thay số, số không dương, khoá lạ, tỷ lệ >10000 bp và quỹ không nhất quán.
+
+`brain.policy.observe` là master gate, không tự bật phiên. Mỗi phiên opt-in riêng bằng observe_set; kết nối lại/đổi hồ sơ tắt, pause nguồn giữ lựa chọn nhưng xoá baseline/candidate. Khi master bật, ledger áp dụng quỹ giờ chung cho mọi request mới. Khi master tắt, không thêm hạn mức giờ vào hội thoại, nhưng vẫn tôn trọng khoản giữ chỗ quan sát chưa hết hạn trong cùng ledger nếu có.
+
+Ledger thêm request_clock, observe_groups, observe_frames, observe_seen (chỉ timestamp, số tiền, ID, băm). Các phiên dùng cùng file SQLite; hạn mức và giữ chỗ được cập nhật cùng transaction với sổ ngày. Khoản giữ chỗ cho TTS chưa mở request được trả khi im/kết thúc, request đã mở không release. Dùng tuổi nhỏ hơn giữa monotonic và wall clock để không cho hết hạn sớm khi giờ máy đổi; rollback/reboot chưa xác định được tuổi giữ hạn mức bảo thủ. Request cũ chưa có timestamp được tính vào giờ đầu từ lúc migration; không giả usage giờ bằng 0. Group chưa đóng do crash giữ quỹ tới hết cửa sổ. Không dùng bảng giá tĩnh để giả số đã dùng.

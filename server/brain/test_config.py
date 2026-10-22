@@ -84,3 +84,15 @@ class ConfigTests(unittest.TestCase):
         for value in ('1', '"false"'):
             with self.assertRaises(ConfigError):
                 self.altered('voice_commands = false','voice_commands = '+value)
+
+    def test_observe_disabled_thresholds_configurable_and_validated(self):
+        cfg=load_config(self.config)
+        self.assertFalse(cfg.session_policy.observe)
+        self.assertEqual(cfg.observe_policy.observe_vnd,400)
+        self.assertEqual(cfg.observe_policy.max_views,12)
+        self.assertEqual(cfg.observe_policy.max_speeches,6)
+        self.assertEqual(self.altered('view_cooldown_s = 60','view_cooldown_s = 90').observe_policy.view_cooldown_s,90)
+        for old,new in [('observe = false','observe = 1'),('observe_vnd = 400','observe_vnd = 8000'),
+                        ('stable_ms = 2000','stable_ms = true'),('max_views = 12','max_views = 0'),
+                        ('tile_change_bp = 2500','tile_change_bp = 10001'),('hour_vnd = 7000','hour_vnd = nan')]:
+            with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)

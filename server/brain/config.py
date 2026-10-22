@@ -6,6 +6,7 @@ import tomllib
 
 from .engine import Policy
 from .session import SessionPolicy
+from .observe_policy import ObservePolicy
 
 
 class ConfigError(ValueError):
@@ -24,6 +25,7 @@ class AppConfig:
     cost: dict
     policy: Policy
     session_policy: SessionPolicy
+    observe_policy: ObservePolicy
 
     def as_dict(self):
         return {name: getattr(self, name) for name in ('app', 'voice', 'brain', 'tts', 'cost')}
@@ -115,7 +117,7 @@ def parse_config(data, path):
         positive(getattr(policy, name), 'brain.policy.' + name)
     if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:
         raise ConfigError('Deadline vượt L-11')
-    if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool or type(session.voice_commands) is not bool:
+    if type(policy.hedge_enabled) is not bool or type(session.speculative) is not bool or type(session.voice_commands) is not bool or type(session.observe) is not bool:
         raise ConfigError('Các cờ brain phải là boolean')
     if type(policy.max_output_tokens) is not int or policy.max_output_tokens > 512:
         raise ConfigError('max_output_tokens vượt giới hạn runtime')
@@ -134,4 +136,19 @@ def parse_config(data, path):
         positive(getattr(session, name), name)
     if session.max_history_turns > 4:
         raise ConfigError('History runtime tối đa 4 lượt')
-    return AppConfig(path, root, main, **sections, policy=policy, session_policy=session)
+    obs_raw = brain.get('observe', {})
+    if not isinstance(obs_raw, dict) or set(obs_raw) - {f.name for f in fields(ObservePolicy)}:
+        raise ConfigError('brain.observe có khoá không hợp lệ')
+    obs = ObservePolicy(**obs_raw)
+    for f in fields(ObservePolicy):
+        value = getattr(obs, f.name)
+        positive(value, 'brain.observe.' + f.name)
+        if isinstance(getattr(ObservePolicy(), f.name), int) and type(value) is not int:
+            raise ConfigError('brain.observe.' + f.name + ': cần số nguyên')
+    for name in ('change_bp', 'small_change_bp', 'tile_change_bp', 'stable_delta_bp'):
+        positive(getattr(obs, name), 'brain.observe.' + name, 10000)
+    if obs.max_output_tokens > 512 or obs.max_group_frames > obs.max_frames or obs.small_change_bp > obs.change_bp:
+        raise ConfigError('Ngưỡng observe không nhất quán')
+    if obs.observe_vnd > obs.hour_vnd or obs.llm_reserve_vnd + obs.tts_reserve_vnd > obs.observe_vnd:
+        raise ConfigError('Quỹ observe không nhất quán')
+    return AppConfig(path, root, main, **sections, policy=policy, session_policy=session, observe_policy=obs)

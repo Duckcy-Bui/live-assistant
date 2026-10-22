@@ -7,6 +7,8 @@ from pathlib import Path
 import sqlite3
 from zoneinfo import ZoneInfo
 
+from .observe_budget import ObserveAccounting, Clock
+
 
 def money(value):
     amount = Decimal(str(value))
@@ -15,8 +17,10 @@ def money(value):
     return amount
 
 
-class BudgetLedger:
-    def __init__(self, path: Path, cap_vnd=20000, *, day=None):
+class BudgetLedger(ObserveAccounting):
+    def __init__(self, path: Path, cap_vnd=20000, *, day=None, clock=None, observe_policy=None):
+        self.clock = clock or Clock()
+        self.observe_policy = observe_policy
         self.path = Path(path)
         self.cap = money(cap_vnd)
         self.day = day or (lambda: datetime.now(ZoneInfo("Asia/Bangkok")).date().isoformat())
@@ -27,6 +31,7 @@ class BudgetLedger:
                          "reserved TEXT NOT NULL, amount TEXT NOT NULL, status TEXT NOT NULL, bucket TEXT)")
             if "bucket" not in {row[1] for row in conn.execute("PRAGMA table_info(requests)")}:
                 conn.execute("ALTER TABLE requests ADD COLUMN bucket TEXT")
+            self._init_observe(conn)
 
     @contextmanager
     def _connect(self):
@@ -58,13 +63,14 @@ class BudgetLedger:
             if conn.execute("SELECT 1 FROM requests WHERE id=?", (request_id,)).fetchone():
                 return False  # Không cho cùng id gọi upstream lần hai.
             total = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE day=?", (day,))), Decimal(0))
-            if total >= self.cap or total + amount > self.cap:
+            if total >= self.cap or total + amount > self.cap or not self._admit_general(conn, amount, day):
                 return False
             if bucket is not None:
                 subtotal = sum((money(r[0]) for r in conn.execute("SELECT amount FROM requests WHERE bucket=?", (bucket,))), Decimal(0))
                 if subtotal + amount > bucket_cap:
                     return False
             conn.execute("INSERT INTO requests VALUES (?,?,?,?,?,?)", (request_id, day, str(amount), str(amount), "reserved", bucket))
+            self._stamp_request(conn, request_id)
             return True
 
     def settle(self, request_id, vnd, status="estimated"):
