@@ -11,7 +11,7 @@ initial_prompt = "Python, JavaScript, TypeScript, terminal, traceback, Git, comm
 [profiles.nestwidget]
 name = "Nghiên cứu NestWidget"
 system_prompt = "nghien-cuu-nestwidget.md"
-initial_prompt = "NestWidget, widget, Canvas, Import, Reject, Regenerate, preview, checkpoint, manifest, runtime, source, acceptance, handoff."
+initial_prompt = "NestWidget, AI Generation, Shopify, Instagram, shoppable, UGC, widget, Brief, Shot, Canvas, Clip versions, Merge, Enhance, Brand Context, Assistant, Video workflow, Outfy."
 
 [profiles.viet-tai-lieu]
 name = "Viết tài liệu"

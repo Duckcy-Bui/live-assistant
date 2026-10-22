@@ -7,14 +7,14 @@ W05	code	WebSocket đang mất kết nối, hãy chỉ tôi bước kiểm tra �
 W06	code	Ứng dụng FastAPI chỉ được lắng nghe trên localhost của máy này.
 W07	code	Đoạn TypeScript này đang gọi API nhưng chưa xử lý lỗi trả về.
 W08	code	Đừng chạy lệnh hộ tôi, hãy đọc rõ từng bước cần làm.
-W09	nestwidget	Tóm tắt phần mô tả Canvas trong tài liệu NestWidget đang mở này.
-W10	nestwidget	Phần Import có nói rõ loại dữ liệu đầu vào được hỗ trợ không?
-W11	nestwidget	So sánh chức năng Reject với Regenerate theo nội dung đang nhìn thấy.
-W12	nestwidget	Trang preview này chỉ là bản xem thử, chưa phải kết quả nghiệm thu.
-W13	nestwidget	Hãy đọc tên checkpoint và chỉ rõ nguồn của thông tin đó.
-W14	nestwidget	Tệp manifest liệt kê những thành phần nào trong phạm vi nghiên cứu này?
-W15	nestwidget	Mô tả source không đủ để kết luận runtime đã hoạt động đúng.
-W16	nestwidget	Bản handoff cần ghi rõ việc đang dở và bước tiếp theo.
+W09	nestwidget	Trong NestWidget, AI Generation tạo bản nháp dựa trên Brief đã chọn.
+W10	nestwidget	Đọc phần Brand Context trước khi tạo một Shot mới trong Canvas.
+W11	nestwidget	Tôi muốn so sánh các Clip versions trước khi chọn Merge hoặc Enhance.
+W12	nestwidget	Video workflow này dùng UGC để giới thiệu sản phẩm trên Shopify.
+W13	nestwidget	Widget shoppable cần hiển thị sản phẩm phù hợp với nội dung Instagram.
+W14	nestwidget	Assistant đang gợi ý bước nào cho video trong Canvas của tôi?
+W15	nestwidget	Outfy được nhắc đến ở phần nào của tài liệu sản phẩm này?
+W16	nestwidget	Hãy chỉ rõ mối liên hệ giữa Brief và Shot trong hình đang chia sẻ.
 W17	viet-tai-lieu	Viết lại đoạn mở đầu cho ngắn hơn nhưng giữ nguyên ý chính.
 W18	viet-tai-lieu	Tài liệu Markdown này cần thêm mục lục và nguồn tham khảo.
 W19	viet-tai-lieu	Tôi muốn xuất bản PDF sau khi kiểm tra bố cục trong Word.
