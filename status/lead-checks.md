@@ -46,3 +46,4 @@
 2026-10-22T23:46:21+07:00 la-lead cron: soak T5.20 VieNeu chạy từ 23:45 (PTY80757, run s520-2345, tree = 21ce514). Agent khác offline, không GPU/8770. Hàng chờ gộp sau soak: frontend 32c4e71, po 316fb2a + sửa câu chữ T5.25. HOLD API.
 2026-10-22T23:48:46+07:00 la-lead: HÀNG CHỜ GỘP SAU SOAK (đúng hash, cherry-pick nếu ghi rõ): frontend 32c4e71 (T5.26); po 316fb2a, e697332 (cherry-pick); brain f5b0940 (cherry-pick). Soak retry chờ la-qa sửa profile Firefox (AppArmor).
 2026-10-22T23:49:20+07:00 la-lead: gộp fix AppArmor la-qa (365d9ee); la-qa RETRY 1 soak.
+2026-10-22T23:49:39+07:00 la-lead: thêm hàng chờ sau soak: voice 7a389ee+d836aad (merge d836aad).
