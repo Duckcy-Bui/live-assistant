@@ -274,10 +274,13 @@ Yêu cầu L-34 đang triển khai ở T5.17/T5.18. Chỉ hiển thị trạng t
 | Máy chủ khởi động lại / máy vừa thức dậy | **Đang khôi phục kết nối… Phiên vẫn được yêu cầu bật.** |
 | Không còn nối lại được phiên cũ, tạo phiên mới thành công | **Phiên mới — phiên trước không còn để nối lại. Đang tiếp tục với lựa chọn nghe/nhìn trước đó.** Không nói đã khôi phục lịch sử khi máy chủ không còn lịch sử đó. |
 | Nguồn chia sẻ đã đóng / mất quyền | **Cửa sổ đã ngừng chia sẻ. Bấm Chọn lại cửa sổ để nhìn tiếp.** Dùng nút **Chia sẻ cửa sổ** nếu chưa có nguồn. Không tự mở hộp thoại hay chọn nguồn hộ. |
-| Giữ máy thức đã được xác nhận | **Đang giữ máy thức trong lúc phiên bật.** Gợi ý: “Ngăn máy tự ngủ hoặc tự khóa do không dùng. Bấm Dừng phiên để bỏ chặn.” |
+| Phiên bật; `keep_awake.active=true`, `mode="suspend"` | **Đang giữ máy thức trong lúc phiên bật.** Gợi ý: **“Ngăn máy tự ngủ do không dùng; màn hình vẫn có thể tự khóa. Bấm Dừng phiên để bỏ chặn.”** |
+| Phiên bật; `keep_awake.active=true`, `mode="idle+suspend"` | **Đang giữ máy thức trong lúc phiên bật.** Gợi ý: “Ngăn máy tự ngủ hoặc tự khóa do không dùng. Bấm Dừng phiên để bỏ chặn.” |
 | Chặn ngủ chưa thành công / không hỗ trợ | **Chưa giữ được máy thức. Máy vẫn có thể tự ngủ hoặc tự khóa.** Không hiển thị trạng thái thành công; báo người phụ trách kiểm tra. |
 | Dừng phiên và đã bỏ chặn | **Đã dừng phiên. Đã bỏ giữ máy thức.** Nếu chưa xác nhận bỏ chặn: **Đã dừng phiên. Đang bỏ giữ máy thức…** |
 | Hết trần tiền ngày | **Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.** Gợi ý: “Nghe/nhìn giữ theo lựa chọn hiện tại. Không có cuộc gọi API trả tiền mới. Bạn vẫn có thể tạm dừng hoặc Dừng phiên.” |
+
+**Gợi ý giữ máy thức đã duyệt theo frontend `02d1157`, contract mục 4.16:** dùng đúng `keep_awake.mode` máy chủ xác nhận, chỉ báo đã giữ khi `active=true`. Chế độ `suspend` chỉ chặn tự ngủ, không hứa ngăn tự khóa; không dùng câu của `idle+suspend` cho chế độ này. Đây là duyệt câu chữ theo chế độ đang dùng, không thay quyết định của chủ dự án về việc chặn tự khóa hoặc tự đổi cấu hình.
 
 Hết tiền không tự tăng trần, lách sang provider khác hay gọi TTS xác nhận; chỉ báo chữ. Mất kết nối không tự bật lại nguồn người dùng đã tạm dừng. Nguồn đã bị Firefox thu hồi phải có người bấm chọn lại. Sau Dừng phiên, không tự khôi phục phiên/nguồn hoặc lấy lý do mạng nối lại để gọi model. Theo L-36, dừng/hủy ngừng phát và bỏ kết quả cho người dùng; stream LLM đã gửi có thể còn được đọc nốt ở nền để tính đủ tiền, không phát kết quả muộn hoặc mở request mới. Không ghi “mọi kết nối API đã đóng” khi chỉ mới dừng phát. Các mã sự kiện mới cho nối lại/inhibit do frontend/brain chốt trong contract; đây chỉ quy định chữ và điều kiện hiển thị, không tự đặt mã.
 
