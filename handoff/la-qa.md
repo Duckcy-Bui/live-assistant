@@ -205,3 +205,7 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 2026-10-23T03:11:18+07:00 — T4.67 commit38d5725 đã chốt, gửi lead review. Worktree chỉ còn .scratch/ untracked của QA; không merge sửa này vào cây chính đang soak. Report Soak4 đúng tên final-report.json (harness cập nhật); theo dõi bằng helper đã dùng.
 
 2026-10-23T03:16:59+07:00 — Soak4 checkpoint875.5s: 18lượt/59/59câu ACK, ws_close600.181s resume cùng phiên, guard0, worker0restart, VRAM3692. Raw RUNNING đúng đường dẫn bench/results/t5.20-run4/report.json; final-report.json chỉ sinh lúc chốt (đính chính dòng trước). Node PTY25294; observer PTY24495. Tiếp background20/restart30/foreground40, đủ3600s rồi cleanup+SHA+report; khôngAPI/GET. T4.67 hash38d5725 đã gửi lead;75PASS offline.
+
+2026-10-23T03:27:03+07:00 — Soak4 RUNNING elapsed1481.0s, tab hidden thật từ1200.345s; 31done, guard0/TTSerror0; không thiếu dòng tiền đã chờ cập nhật. Node PTY25294, observer PTY24495 đang chờ1785s. Tiếp restart tại1800s (~03:32:16), kiểm oldworker/GPU0≤5s, phiên mới ACK; đủ3600s/cleanup/report. KhôngAPI/GET/GPU phụ. T4.67 38d5725 đã chốt75PASS; WIPreport8919546.
+
+2026-10-23T03:33:54+07:00 — Soak4 restart action1800.63569242s đã xong. Oldserver1297803/worker1297939 tắt; GPUclear cận trên0.9193708276807229s. Gen2 1402413/worker1402590 ready/restarts0, session s_6632628bdea525d7, lượt đầu4/4ACK. Observer PTY24495 đã exit0,270mẫu đã chép so byte về nhánh QA. Node PTY25294 còn chạy, GPU chưa trả. Tiếp foreground2400s (~03:42:16), đủ3600s/cleanup/report.
