@@ -18,12 +18,14 @@ def read_shop_key():
 
 
 class AsyncProvider:
-    def __init__(self, *, client=None, key_reader=read_shop_key, timeout_factory=asyncio.timeout):
+    def __init__(self, *, client=None, key_reader=read_shop_key, timeout_factory=asyncio.timeout,
+                 monotonic=time.monotonic):
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
         self.key_reader = key_reader
         self.timeout_factory = timeout_factory
+        self.monotonic = monotonic
 
     async def aclose(self):
         if self.owns_client:
@@ -39,7 +41,7 @@ class AsyncProvider:
         key = self.key_reader()
         headers = {"Authorization": "Bearer " + key, "anthropic-version": "2023-06-01",
                    "Accept": "text/event-stream"}
-        start = time.monotonic()
+        start = self.monotonic()
         raw_usage = {}
         parts = []
         size = 0
@@ -53,6 +55,8 @@ class AsyncProvider:
             except TimeoutError:
                 raise ProviderError("header_timeout") from None
             try:
+                # Chỉ gửi thời lượng, không chuyển tiếp giá trị header hoặc nội dung.
+                yield StreamEvent('headers', elapsed_s=self.monotonic()-start)
                 invalid = ('http_' + str(response.status_code)) if response.status_code != 200 else (
                     'not_sse' if 'text/event-stream' not in response.headers.get('content-type', '') else None)
                 stopped = False
@@ -77,19 +81,19 @@ class AsyncProvider:
                         elif kind == 'content_block_delta' and data['delta'].get('type') == 'text_delta':
                             text = data['delta']['text']
                             if not isinstance(text, str): raise ProviderError('invalid_text')
-                            if text: yield StreamEvent('text', text=text, elapsed_s=time.monotonic()-start)
+                            if text: yield StreamEvent('text', text=text, elapsed_s=self.monotonic()-start)
                         elif kind == 'message_stop':
                             stopped = True  # Đợi EOF vật lý; không đóng ngay ở dấu kết thúc JSON.
                         if kind in {'message_start', 'message_delta'} and 'input_tokens' in raw_usage:
                             usage = Usage(raw_usage['input_tokens'], raw_usage.get('output_tokens', 0),
                                 raw_usage.get('cache_read_input_tokens', 0), raw_usage.get('cache_creation_input_tokens', 0))
-                            yield StreamEvent('usage', usage=usage, elapsed_s=time.monotonic()-start, usage_source=kind)
+                            yield StreamEvent('usage', usage=usage, elapsed_s=self.monotonic()-start, usage_source=kind)
                     except (ProviderError, ValueError, KeyError, TypeError, AttributeError, UnicodeError):
                         invalid = 'invalid_sse'
                         parts, size = [], 0
                 if invalid: raise ProviderError(invalid)
                 if not stopped: raise ProviderError('truncated_stream')
-                yield StreamEvent('done', elapsed_s=time.monotonic()-start)
+                yield StreamEvent('done', elapsed_s=self.monotonic()-start)
 
             finally:
                 await manager.__aexit__(None, None, None)

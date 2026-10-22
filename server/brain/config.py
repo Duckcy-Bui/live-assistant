@@ -1,6 +1,7 @@
 """Schema L-24. Loader chỉ đọc TOML, không đọc key, không nạp model/gọi API."""
 from dataclasses import dataclass, fields
 import math
+import re
 from pathlib import Path
 import tomllib
 
@@ -101,6 +102,17 @@ def parse_config(data, path):
     positive(cost.get('daily_vnd'), 'cost.daily_vnd', 20000)
     positive(cost.get('credit_to_vnd'), 'cost.credit_to_vnd')
     positive(cost.get('adjustment', 1), 'cost.adjustment')
+    group_name = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}\Z')
+    default_group = cost.get('claude_group', 'claude_code')
+    if not isinstance(default_group, str) or not group_name.fullmatch(default_group):
+        raise ConfigError('cost.claude_group không hợp lệ')
+    model_groups = cost.get('model_groups', {})
+    if not isinstance(model_groups, dict) or len(model_groups) > 64:
+        raise ConfigError('cost.model_groups phải là bảng model -> nhóm, tối đa64 mục')
+    for model, group in model_groups.items():
+        if (not isinstance(model, str) or not re.fullmatch(r'claude-[A-Za-z0-9_.:-]{1,128}', model)
+                or not isinstance(group, str) or not group_name.fullmatch(group)):
+            raise ConfigError('cost.model_groups có model/nhóm không hợp lệ')
     for name in ('ledger_path', 'trace_path'):
         location = (main / cost.get(name, '')).resolve()
         if not location.is_relative_to(main) or location == main:

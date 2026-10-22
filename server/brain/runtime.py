@@ -24,13 +24,14 @@ from .usage_estimation import jpeg_dimensions, reserve_request
 class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
-              'turn', 'revision', 'ttft_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level', 'reason', 'request_id'}
-    def __init__(self, path, *, group, pricing_version):
+              'turn', 'revision', 'ttft_ms', 'header_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level', 'reason', 'request_id'}
+    def __init__(self, path, *, group, pricing_version, model_groups=None):
         self.path, self.group, self.version = Path(path), group, pricing_version
+        self.model_groups = dict(model_groups or {})
         self.path.parent.mkdir(parents=True, exist_ok=True)
     def __call__(self, event):
         safe = {k: v for k, v in event.items() if k in self.fields}
-        safe.update(group=self.group, pricing_version=self.version,
+        safe.update(group=self.model_groups.get(safe.get('model'), self.group), pricing_version=self.version,
                     hour=datetime.now(ZoneInfo('Asia/Bangkok')).strftime('%Y-%m-%dT%H:00%z'))
         with self.path.open('a', encoding='utf-8') as out:
             out.write(json.dumps(safe, ensure_ascii=False) + '\n')
@@ -40,6 +41,8 @@ class RuntimeFactory:
     def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None, memory_store=None):
         self.config = config
         self.provider_factory = provider_factory
+        # Preflight trước khi tạo ledger/kho nhớ/provider: không dò nhóm khác khi thiếu.
+        self.rates, self.model_groups = resolve_model_rates(config, pricing)
         self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'],
             observe_policy=config.observe_policy if config.session_policy.observe else None,
             memory_policy=config.memory_policy if config.session_policy.memory else None)
@@ -51,21 +54,8 @@ class RuntimeFactory:
             self.memory_store = memory_store or MemoryStore(config.main_root / 'data/memory/v1', config.memory_policy)
             self.memory_store.cleanup()
         self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
-        group_name = config.cost.get('claude_group', 'claude_code')
-        try:
-            group = next(g for g in pricing['groups'] if g['name'] == group_name)
-            names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith('_model')}
-            self.rates = {}
-            for name in names:
-                rate = dict(next(m for m in group['models'] if m['name'] == name))
-                rate['adjustment'] = config.cost.get('adjustment', 1)
-                if estimate(Usage(1, 1), rate, adjustment=rate['adjustment']) is None:
-                    raise ValueError()
-                self.rates[name] = rate
-        except (KeyError, StopIteration, ValueError, TypeError):
-            raise ConfigError('Thiếu giá nhóm/model đã cấu hình; không mở phiên trả tiền') from None
-        self.trace = trace or OperationalTrace(config.cost['trace_path'], group=group_name,
-                                               pricing_version=pricing.get('pricing_version'))
+        self.trace = trace or OperationalTrace(config.cost['trace_path'], group=config.cost.get('claude_group', 'claude_code'),
+                                               pricing_version=pricing.get('pricing_version'), model_groups=self.model_groups)
 
     def __call__(self, ctx, voice):
         engine = BrainEngine(self.provider_factory(), self.ledger, self.rates, self.config.policy,
@@ -85,3 +75,26 @@ class RuntimeFactory:
             except (httpx.HTTPError, ValueError):
                 raise ConfigError('Không nạp được bảng giá mới; chưa mở phiên trả tiền') from None
         return cls(config, pricing, **kwargs)
+
+
+def resolve_model_rates(config, pricing):
+    """Giá nhóm đã khai cho các model primary/hedge đang cấu hình; không I/O/key/API."""
+    default = config.cost.get('claude_group', 'claude_code')
+    overrides = config.cost.get('model_groups', {})
+    names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith('_model')}
+    rates, selected = {}, {}
+    try:
+        for name in sorted(names):
+            group_name = overrides.get(name, default)
+            groups = [g for g in pricing['groups'] if g['name'] == group_name]
+            if len(groups) != 1: raise ValueError()
+            matches = [m for m in groups[0]['models'] if m['name'] == name]
+            if len(matches) != 1: raise ValueError()
+            rate = dict(matches[0])
+            rate['adjustment'] = config.cost.get('adjustment', 1)
+            if estimate(Usage(1, 1), rate, adjustment=rate['adjustment']) is None:
+                raise ValueError()
+            rates[name], selected[name] = rate, group_name
+    except (KeyError, ValueError, TypeError, ArithmeticError):
+        raise ConfigError('Thiếu hoặc không hợp lệ giá nhóm/model đã cấu hình; không mở phiên trả tiền') from None
+    return rates, selected

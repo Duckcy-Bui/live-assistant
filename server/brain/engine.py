@@ -93,6 +93,9 @@ class BrainEngine:
         """Dùng khi shutdown/test cần chờ settle; không truyền cancellation vào HTTP."""
         while self.pending:
             await asyncio.shield(asyncio.gather(*tuple(self.pending), return_exceptions=True))
+            # gather các task đã xong có thể trả ngay, callback settled còn đang
+            # chờ event loop. Nhường một bước để không quay kín trên pending cũ.
+            await asyncio.sleep(0)
 
     async def aclose(self):
         self.closing = True
@@ -159,7 +162,9 @@ class BrainEngine:
                 generator = (stream or self.provider.stream)(model, prompt, system=system, image=image,
                     history=history, max_tokens=policy.max_output_tokens, **options)
                 async for event in generator:
-                    if event.kind == 'text' and event.text:
+                    if event.kind == 'headers':
+                        if row['header_ms'] is None: row['header_ms'] = event.elapsed_s * 1000
+                    elif event.kind == 'text' and event.text:
                         output_bytes += len(event.text.encode('utf-8'))
                         timer.cancel()
                         if row['ttft_ms'] is None:
@@ -212,13 +217,15 @@ class BrainEngine:
                     'outcome': row['state'], 'discard_reason': row.get('discard_reason'), 'at_ms': time.time()*1000,
                     'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
                     'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
-                    'ttft_ms': row['ttft_ms'], 'elapsed_ms': (self.timers.monotonic()-row['mono'])*1000})
+                    'ttft_ms': row['ttft_ms'], 'header_ms': row['header_ms'],
+                    'elapsed_ms': (self.timers.monotonic()-row['mono'])*1000})
                 self.draining.pop(rid, None)
                 if attempt['deliver']: queue.put_nowait(('error' if error else 'done', label, error))
 
         def launch(model, label):
             row = {'attempt_id': str(uuid4()), 'model': model, 'source': label, 'state': 'reserving',
-                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(), 'ttft_ms': None}
+                   'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(),
+                   'ttft_ms': None, 'header_ms': None}
             result.attempts.append(row)
             attempt = {'row': row, 'deliver': True}
             attempts[label] = attempt
