@@ -1571,6 +1571,9 @@ nguonNho = taoNguon({
 });
 // T5.97: Document PiP trước, không được thì cửa sổ phụ. Gọi moThuGon ngay trong cú bấm, không await gì trước nó
 // (requestWindow / window.open cần kích hoạt người dùng).
+// audit la-po C09: lời người đọc trong Nhật ký thay cho mã kỹ thuật của moThuGon
+const lyDoPip = (ma) => ({ unsupported: 'trình duyệt không hỗ trợ', NotAllowedError: 'chưa cho phép',
+  dong_khi_nap: 'đã đóng khi đang nạp', het_gio: 'chưa nạp được' }[ma] ?? 'chưa nạp được');
 let dangMoThuGon = false;   // lead 18:13: bấm lần hai trong lúc đang mở thì không mở thêm khung
 $('btn-thu-gon').onclick = async () => {
   if (thuGon) { thuGon.cuaSo.focus?.(); return; }
@@ -1584,7 +1587,7 @@ $('btn-thu-gon').onclick = async () => {
   }
   thuGon = h && !h.daDong ? h : null;   // 495c41a: người dùng đóng PiP lúc đang nạp → daDong
   if (!h) thongBao(CHU_MINI.khongMoDuoc);   // ui-copy 26 (la-po b6639f7)
-  else nhatKy(`Thu gọn: ${h.kieu}${h.loiPip ? ` (PiP: ${h.loiPip})` : ''}${h.daDong ? ', đã đóng lúc đang nạp' : ''}.`);
+  else nhatKy(`Thu gọn: ${h.kieu === 'pip' ? 'khung nổi' : 'cửa sổ nhỏ dự phòng'}${h.loiPip ? ` (khung nổi ${lyDoPip(h.loiPip)})` : ''}${h.daDong ? ', đã đóng khi đang nạp' : ''}.`);
 };
 window.addEventListener('pagehide', () => nguonNho.dong());
 window.__laCuaSoNho = () => thuGon?.cuaSo ?? null;   // chỉ cho smoke: cửa sổ thu gọn đã mở (cùng origin)
