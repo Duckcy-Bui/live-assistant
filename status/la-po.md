@@ -304,3 +304,5 @@
 - 2026-10-23 16:46:27 +0700 — XONG câu chữ nguồn Wayland: 8e11da28c7479aec22e6251b23696e2c80006708, ui-copy24/25 + review. Chốt nguyên văn NHAC_CHUA_RO và nhãn giá trị thô; screen theo mediaSource chưa rõ, chỉ displaySurface=monitor chặn G2. Đã báo frontend/lead; diff/show check đạt, worktree sạch. Chỉ docs, không test/API/runtime, 0đ; chờ buổi bù.
 
 - 2026-10-23 16:52:02 +0700 — BẮT ĐẦU cập nhật g3-g4-status theo lead16:50: T5.85/L52, T5.86 brain/trang chờ, T5.65/67, T5.83/81/89; giữ còn thiếu G2 bù/OBS-A sau G2/3 ngày thật. Chỉ đọc nguồn và viết docs,0đ, hash riêng.
+
+- 2026-10-23 16:55:18 +0700 — XONG cập nhật g3-g4-status theo lead16:50: ef64b0beda9052f7398580802fe213c67fa37407, chỉ1docs. Main ghim f19d8fe; T5.85 bật/L52, T5.86 brain đã có/trang chờ sau G2 bù, T5.65/67/83/81/89 có bằng chứng. Còn G2 bù, OBS-A sau G2/T5.30 và3ngày thật; không tự nghiệm thu. Kiểm25đích link/14hash ancestor/trangT586 chưa ancestor, diff/show đạt, worktree sạch. Không test/app/API/GPU/Firefox,0đ.

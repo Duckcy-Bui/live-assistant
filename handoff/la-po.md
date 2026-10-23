@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:46:27 +0700.
+Cập nhật: 2026-10-23 16:55:18 +0700.
+
+## GĐ3/GĐ4 cập nhật theo lead16:50 — ef64b0b
+
+- Hash riêng **ef64b0beda9052f7398580802fe213c67fa37407**, chỉ docs/spec/g3-g4-status.md. Ghim main **f19d8fe9fe0bf2d04e0b2cda73b7b863bfa45f7b**. T5.85 bật thu header muộn/L52/quỹ160đ; T5.86 brain896b021 đã có, trang2f9b792 chưa thuộc pin, chờ sau G2 bù. Cờ observe/memory vẫn tắt; OBS-A/T5.30 sau nghiệm thu G2 và GO.
+- Cập nhật nhật ký T5.65 + tổng hợp ngày T5.67; đánh dấu T5.83/reader chấm nghĩa T5.81, cổng sạch T5.89. Phân biệt fixture/source với bằng chứng thật, tiền unknown vẫn tính. G2 bù/OBS-A/3 ngày thật là phần còn thiếu; Q1–Q5 GĐ4 vẫn chưa tự chọn. T5.57 có code nhưng cờ nguồn dự phòng tắt; cache tắt và STT tạm có code không tự thành số đo đạt.
+- Kiểm25đích liên kết ở pinmain,14hash thuộcmain và trangT586 chưa thuộc; diff/show check đạt, worktree sạch. Chỉ đọc Git/tài liệu/config, không đọc key/hội thoại thật hoặc chạy công cụ/test/app/API/GPU/8770/Firefox;0đ. Kiểm docs: git show --check ef64b0b. Tiếp gửi lead hash rồi chờ buổi bù; không mở việc mới.
+- QA báo công cụ hậu kiểm bdd2ef1 chờ review/gộp: chưa đưa vào cột đã có trên main, không chạy lệnh dry/live/GET từ tin bàn giao.
 
 ## Chốt nguồn chưa rõ trên Wayland — 8e11da2
 
