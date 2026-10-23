@@ -189,3 +189,68 @@ def test_wer_refuses_when_gpu_busy(tmp_path, monkeypatch, capsys):
                        free=1500)
     assert rc == 3 and 'Dừng máy chủ Live Assistant' in capsys.readouterr().err and not out.exists()
 
+
+
+# ---------- T5.45: thu hỏng (STT loại) thì mời đọc lại, giữ lượt cũ; WER như app; đóng pw-record ----------
+
+class _RejectFirstStt(_FakeStt):
+    def transcribe_sync(self, audio, prompt):
+        from types import SimpleNamespace
+        _FakeStt.prompts.append(prompt)
+        if len(_FakeStt.prompts) == 1:
+            return SimpleNamespace(text='Hãy subscribe cho kênh La La School', audio_ms=1600, stt_ms=5,
+                                   avg_logprob=-0.28, rejected='hallucination')
+        return SimpleNamespace(text='Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.', audio_ms=4900,
+                               stt_ms=5, avg_logprob=-0.2, rejected=None)
+
+
+def test_wer_rejected_capture_asks_reread_and_keeps_attempt(tmp_path, monkeypatch, capsys):
+    import server.voice.wer_session as W
+    monkeypatch.setattr(W, 'Stt', _RejectFirstStt)
+    monkeypatch.setattr(W, 'Keys', _ScriptKeys)
+    monkeypatch.setattr(W, 'gpu_free_mib', lambda: 6000)
+    monkeypatch.setattr(W, 'capture_volume', lambda t: None)
+    _ScriptKeys.script = []
+    out = tmp_path / 'r.json'
+    assert W.main(['--tsv', str(TSV), '--manifest', str(MANIFEST), '--out', str(out), '--auto-next-s', '0.01',
+                   '--speaker', 'tts', '--files-dir', str(FIX / 'g2'), '--only', 'W01']) == 0
+    res = json.loads(out.read_text())
+    row = res['rows'][0]
+    assert row['wer'] == 0 and row['redo'] == 1 and row['rejected'] is None
+    assert [a['reason'] for a in row['attempts']] == ['stt_tu_choi:hallucination']
+    assert row['attempts'][0]['hypothesis'].startswith('Hãy subscribe')            # lượt hỏng vẫn được giữ
+    assert res['summary']['overall_as_app']['sentences'] == 1 and res['summary']['rejected'] == []
+    assert res['ended'] is not None and 'Chưa nghe rõ' in capsys.readouterr().out
+
+
+def test_wer_summary_as_app_excludes_rejected_rows():
+    from server.voice.wer import Item, score_row, summarize
+    a = score_row(Item('A', 'code', 'một hai ba'), 'một hai ba', None)
+    b = score_row(Item('B', 'code', 'bốn năm sáu'), 'Có.', None)
+    b['rejected'] = 'low_confidence'
+    kept = [r for r in (a, b) if not r.get('rejected')]
+    assert summarize([a, b])['overall']['wer'] > 0 and summarize(kept)['overall']['wer'] == 0
+
+
+def test_mic_close_kills_when_terminate_ignored(monkeypatch):
+    import subprocess
+    import time
+    import server.voice.wer_session as W
+    src = W.MicSource.__new__(W.MicSource)
+    src.proc = subprocess.Popen(['bash', '-c', 'trap "" TERM; sleep 30'])
+    time.sleep(0.2)
+    t = time.monotonic()
+    src.close()                                     # trước đây: TimeoutExpired và mất 'ended'
+    assert src.proc.poll() is not None and time.monotonic() - t < 5
+
+
+def test_wer_saves_ended_even_if_source_close_fails(tmp_path, monkeypatch):
+    import server.voice.wer_session as W
+
+    def boom(self):
+        raise RuntimeError('đóng nguồn lỗi')
+    monkeypatch.setattr(W.FileSource, 'close', boom)
+    with pytest.raises(RuntimeError):
+        _run_wer(tmp_path, monkeypatch, ['--speaker', 'tts', '--files-dir', str(FIX / 'g2'), '--only', 'W02'])
+    res = json.loads((tmp_path / 'r.json').read_text())
+    assert res['ended'] is not None and [r['id'] for r in res['rows']] == ['W02']

@@ -41,6 +41,7 @@ from .vad import SR, StreamingVad
 from .wer import Item, load_profiles, load_tsv, score_row, summarize
 
 PACKET = 640  # 20 ms PCM s16le 16 kHz, giống gói AUDIO_IN của trang
+MAX_AUTO_REDO = 2   # T5.45: kết quả STT bị loại thì tự mời đọc lại tối đa chừng này lần, sau đó ghi như thường
 REDO_REASONS = {'1': 'doc_vap', '2': 'doc_khac_cau', '3': 'on_hoac_bi_ngat'}
 REDO_PROMPT = '   Lý do đọc lại: 1 = đọc vấp/sai chữ · 2 = đọc khác câu hiển thị · 3 = tiếng ồn/bị ngắt'
 
@@ -112,8 +113,14 @@ class MicSource:
         self.drain()
 
     def close(self):
-        self.proc.terminate()
-        self.proc.wait(timeout=2)
+        """T5.45: pw-record có lúc không thoát trong 2 s sau terminate (buổi G2 ném TimeoutExpired, mất 'ended')."""
+        if self.proc.poll() is None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait(timeout=2)
 
 
 class FileSource:
@@ -262,6 +269,9 @@ def main(argv=None) -> int:
 
     vad_cfg = VadConfig(end_silence_ms=a.end_silence_ms, early_stt_ms=10 ** 6)
     stt_cfg = SttConfig(compute_type=a.compute)
+    vol = None if a.files_dir else capture_volume(a.mic_target)
+    if vol and not vol.split()[-1].startswith('0.5'):
+        print(f'CHÚ Ý: mức thu micro đang là {vol!r}, quy định L-20 là 50% (Volume: 0.50). Ở 100% micro dễ bão hoà.')
     free = gpu_free_mib()
     if free is not None and free < a.min_free_mib:
         print(f'Lỗi: GPU chỉ còn {free} MiB trống, cần ≥ {a.min_free_mib} MiB. Dừng máy chủ Live Assistant '
@@ -281,7 +291,7 @@ def main(argv=None) -> int:
         'config': {'model': stt_cfg.model, 'compute_type': stt_cfg.compute_type, 'beam_size': stt_cfg.beam_size,
                    'temperatures': list(stt_cfg.temperatures), 'end_silence_ms': a.end_silence_ms,
                    'mic_target': a.mic_target,
-                   'capture_volume': None if a.files_dir else capture_volume(a.mic_target),
+                   'capture_volume': vol,
                    'gpu_free_mib_before': free, 'show_result': show},
         'audio_saved': bool(a.save_audio), 'rows': [], 'summary': None,
     }
@@ -289,6 +299,10 @@ def main(argv=None) -> int:
     def save():
         result['summary'] = summarize(result['rows'])
         result['summary']['redo_total'] = sum(len(r.get('attempts', [])) for r in result['rows'])
+        # T5.45: WER của đúng những câu app sẽ chuyển cho brain (app loại câu bị judge từ chối)
+        kept = [r for r in result['rows'] if not r.get('rejected')]
+        result['summary']['overall_as_app'] = summarize(kept)['overall']
+        result['summary']['rejected'] = [r['id'] for r in result['rows'] if r.get('rejected')]
         tmp = out.with_suffix('.tmp')
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # bản chép giọng chủ dự án: chỉ user này
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
@@ -303,6 +317,7 @@ def main(argv=None) -> int:
             prof = profiles[item.profile]
             redo = 0
             attempts: list[dict] = []          # mọi lượt đọc lại của câu này, kèm lý do (không bị thay âm thầm)
+            auto_redo = 0
             while True:
                 print(f'[{k}/{len(items)} · {item.id} · {prof.name}]')
                 print(f'   \033[1m{item.reference}\033[0m')
@@ -328,6 +343,15 @@ def main(argv=None) -> int:
                 row = score_row(item, r.text, prof)
                 row.update(redo=redo, audio_ms=r.audio_ms, stt_ms=r.stt_ms, avg_logprob=r.avg_logprob,
                            rejected=r.rejected)
+                if r.rejected and auto_redo < MAX_AUTO_REDO:
+                    # T5.45: app thật sẽ loại kết quả này (ảo giác/không nghe rõ, vd W12 buổi G2 chỉ thu 1,6 s
+                    # rồi Whisper bịa câu). Coi là thu hỏng, không phải nghe sai: giữ lượt này kèm lý do, đọc lại.
+                    attempts.append({k2: row[k2] for k2 in ('hypothesis', 'n', 's', 'd', 'i', 'wer', 'errors')}
+                                    | {'reason': f'stt_tu_choi:{r.rejected}', 'audio_ms': r.audio_ms})
+                    auto_redo += 1
+                    redo += 1
+                    print(f'   Chưa nghe rõ câu này ({r.rejected}, {r.audio_ms} ms). Bạn đọc lại giúp nhé.\n')
+                    continue
                 if a.save_audio:
                     import soundfile as sf
                     sf.write(a.save_audio / f'{item.id}-{redo}.wav', audio, SR)
@@ -357,10 +381,10 @@ def main(argv=None) -> int:
             if quit_:
                 break
     finally:
+        result['ended'] = dt.datetime.now().isoformat(timespec='seconds')
+        save()                                   # lưu trước khi đóng nguồn: đóng lỗi cũng không mất kết quả
         keys.close()
         src.close()
-        result['ended'] = dt.datetime.now().isoformat(timespec='seconds')
-        save()
 
     s = result['summary']
     o = s['overall']

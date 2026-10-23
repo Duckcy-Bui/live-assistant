@@ -44,6 +44,10 @@ class SttConfig:
     no_speech_prob_max: float = 0.6
     avg_logprob_min: float = -1.0
     compression_ratio_max: float = 2.4
+    # T5.45: câu có quá chừng này từ mỗi giây audio (gồm cả im lặng cuối) là ảo giác (W12 buổi G2: 14 từ/1,6 s)
+    max_words_per_s: float = 7.0
+    # T5.45: thêm từ của hồ sơ làm `hotwords` cho faster-whisper; TẮT tới khi có số đo với giọng thật
+    hotwords: bool = False
     # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
     temperatures: tuple[float, ...] = (0.0,)
     timeout_s: float = 10.0         # T5.18: Whisper treo quá chừng này thì bỏ lượt, đổi thread, nạp lại model

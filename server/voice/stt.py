@@ -32,6 +32,9 @@ HALLUCINATION_PHRASES = (
     'các bạn có thể nhận thêm những bộ phim', 'like và share', 'ghiền mì gõ',
     'subtitles by', 'thanks for watching', 'amara.org', 'la la school', 'lalaschool',
     'để không bỏ lỡ những video',
+    # T5.45 (buổi G2, W12: "Hãy subscribe cho kênh La La School để không bỏ lỡ những video hấp dẫn")
+    'subscribe cho kênh', 'đăng ký cho kênh', 'nhấn chuông thông báo', 'bấm chuông thông báo', 'những video hấp dẫn',
+    'video tiếp theo nhé', 'vietsub', 'phụ đề bởi',
 )
 MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ" hoặc "sản phẩm" ×4: Whisper lặp khi gặp nhiễu
 
@@ -98,6 +101,8 @@ def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig,
     if no_sp > cfg.no_speech_prob_max and avg_lp < cfg.avg_logprob_min:
         return text, avg_lp, no_sp, cr, 'no_speech'
     norm = _norm(text)
+    if len(norm.split()) > cfg.max_words_per_s * max(audio_ms, 1) / 1000:
+        return text, avg_lp, no_sp, cr, 'hallucination'   # nói nhanh tới mức không thể: Whisper bịa câu dài từ đoạn ngắn
     if (cr > cfg.compression_ratio_max or any(p in norm for p in map(_norm, HALLUCINATION_PHRASES))
             or _max_run(norm.split()) >= MAX_SAME_WORD_RUN or _echoes_prompt(norm.split(), prompt)):
         return text, avg_lp, no_sp, cr, 'hallucination'
@@ -211,9 +216,10 @@ class Stt:
         t0 = time.monotonic()
         if audio_ms < self.cfg.min_audio_ms:
             return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short')
+        kw = {'hotwords': prompt} if self.cfg.hotwords and prompt else {}
         segs, _ = self.model.transcribe(audio, language=self.cfg.language, beam_size=self.cfg.beam_size,
                                         initial_prompt=prompt or None, condition_on_previous_text=False,
-                                        temperature=self.cfg.temperatures)
+                                        temperature=self.cfg.temperatures, **kw)
         stats = [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
         text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg, prompt)
         return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),

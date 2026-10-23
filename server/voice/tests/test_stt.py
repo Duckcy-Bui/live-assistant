@@ -167,3 +167,44 @@ def test_resolve_installed_model_offline(monkeypatch):
     monkeypatch.setattr(socket, 'create_connection', no_net)
     path = download_model(cfg.model, cache_dir=str(cfg.models_path()), local_files_only=True)
     assert (Path(path) / 'model.bin').exists()
+
+
+# ---------- T5.45: buổi G2 giọng thật (W12 ảo giác, W17 thu hỏng) ----------
+
+def _seg(text, lp=-0.28, ns=0.0, cr=1.2, end=1.6):
+    return SegStat(text, 0.0, end, lp, ns, cr)
+
+
+def test_g2_w12_youtube_outro_rejected():
+    text = 'Hãy subscribe cho kênh La La School Để không bỏ lỡ những video hấp dẫn'
+    assert judge([_seg(text)], 1600, SttConfig())[-1] == 'hallucination'
+
+
+@pytest.mark.parametrize('text', ['Đừng quên bấm chuông thông báo nhé', 'Vietsub bởi nhóm dịch',
+                                  'Subscribe cho kênh của mình nhé'])
+def test_new_outro_phrases_rejected(text):
+    assert judge([_seg(text, end=3.0)], 3000, SttConfig())[-1] == 'hallucination'
+
+
+def test_impossible_speaking_rate_rejected_even_without_known_phrase():
+    """Câu dài lạ (không nằm trong danh sách) bịa từ đoạn audio ngắn: >7 từ/giây là không thể."""
+    text = 'Một hai ba bốn năm sáu bảy tám chín mười mười một mười hai'
+    assert judge([_seg(text, end=1.6)], 1600, SttConfig())[-1] == 'hallucination'
+    # câu đọc thật nhanh nhất của buổi G2: 13 từ trong 4,2 s (W08) vẫn được nhận
+    real = 'Đừng chạy lệnh hồ tôi hay đọc rõ từng bước cần làm thêm nữa'
+    assert judge([_seg(real, lp=-0.1, end=4.2)], 4192, SttConfig())[-1] is None
+
+
+def test_hotwords_off_by_default_and_passed_when_enabled():
+    seen = []
+
+    class M:
+        def transcribe(self, audio, **kw):
+            seen.append(kw)
+            return iter([SimpleNamespace(text='Giải thích commit và branch trong Git.', start=0.0, end=3.0,
+                                         avg_logprob=-0.2, no_speech_prob=0.0, compression_ratio=1.1)]), None
+    audio = np.zeros(16000 * 3, np.float32)
+    Stt(SttConfig(), model=M()).transcribe_sync(audio, 'Git, commit, branch.')
+    Stt(SttConfig(hotwords=True), model=M()).transcribe_sync(audio, 'Git, commit, branch.')
+    assert 'hotwords' not in seen[0] and seen[1]['hotwords'] == 'Git, commit, branch.'
+    assert seen[0]['initial_prompt'] == seen[1]['initial_prompt'] == 'Git, commit, branch.'
