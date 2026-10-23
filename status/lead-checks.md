@@ -136,3 +136,4 @@
 - 08:16 cron: gộp T4.88 (47043d3); probe Sonnet 5.5 không ra chữ (8,16đ); la-brain probe Sonnet 5 + 4.6; la-frontend T4.91; còn lại rảnh. Không quota/chặn.
 - 08:26 cron: la-qa lần đo F (Sonnet 4.6, ứng viên d386ea3); la-frontend T4.91; còn lại rảnh. Không quota/chặn.
 - 08:30: lần đo F (Sonnet 4.6) dừng 3 lỗi/5 ca đầu, shop +148,2đ; Sonnet qua shop hiện không dùng được; còn Haiku 5.5 (chờ key Claude Code Max).
+- 08:37 cron: gộp T4.91 (9e5264c); la-qa chốt báo cáo F; chưa có key brain. Không quota/chặn.

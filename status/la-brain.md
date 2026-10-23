@@ -144,3 +144,5 @@
 - 2026-10-23T08:19:57+07:00 — BẮT ĐẦU T4.89b offline: la-brain-cand-f từ main21efd25 (có47043d3); primary/hedgeSonnet4.6, heavyH4.5, key thường, capsoạn60/ngày20000. Báo cáo2probe aff88cd đã commit trước, không API mới.
 
 - 2026-10-23T08:23:24+07:00 — XONG T4.89b F: d386ea33485cec14980f70ff28fdad5db44ed76f trên la-brain-cand-f từ main21efd25. Brain/app391+235subPASS74,50s; Sonnet4.6/light+hedge, heavyH4.5, capsoạn60/ngày20000, no thinking. Đã gửi lead/QA, chờ GO riêng QA32ca; khôngAPI/GPU/8770 trong bướcF.
+
+- 2026-10-23T08:37:11+07:00 — BẮT ĐẦU cập nhật ghi chú T4.91: đã xác minh b01fd4f thuộc main9e5264c; đọc diff và báo cáo owner. Chỉ sửa T4.89-PLAN.md trên nhánh riêng la-brain-t4.91-notes, giữ pin ứng viên F d386ea3.
