@@ -13,8 +13,9 @@ from server.brain.test_runtime import FakeProvider, MODEL, RATES
 from server.brain.test_session import FakeContext, FakeVoice
 
 ROOT=Path(__file__).resolve().parents[2]
-PRICING={'pricing_version':'fixture','groups':[{'name':'claude_code','models':[
-    {'name':MODEL,**RATES[MODEL]}, {'name':'claude-sonnet-5-5',**RATES[MODEL]}]}]}
+PRICING={'pricing_version':'fixture','groups':[{'name':'claude_code_max','models':[
+    {'name':MODEL,**RATES[MODEL]}, {'name':'claude-haiku-5-5',**RATES[MODEL]}, {'name':'claude-sonnet-5-5',**RATES[MODEL]}]},
+    {'name':'claude_code','models':[{'name':MODEL,**RATES[MODEL]}]}]}
 
 
 class AdapterTests(unittest.IsolatedAsyncioTestCase):

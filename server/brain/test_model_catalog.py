@@ -45,8 +45,9 @@ class CatalogTests(unittest.TestCase):
         rows={r['id']:r for r in catalog.rows()}
         self.assertAlmostEqual(rows[MODEL]['est_vnd_per_turn'],10.725)
         self.assertAlmostEqual(rows[SONNET]['est_vnd_per_turn'],21.45)
-        self.assertEqual(rows[H55]['reason'],'no_key')
-        present.add(BRAIN_KEY_PATH);self.assertTrue(catalog.available(H55))
+        self.assertTrue(rows[H55]['available'])
+        present.clear();self.assertEqual({r['id']:r for r in catalog.rows()}[H55]['reason'],'no_key')
+        present.add(SHOP_KEY_PATH);self.assertTrue(catalog.available(H55))
         present.clear();self.assertFalse(catalog.available(MODEL))
         for bad in ({}, {MODEL:{**ALL_RATES[MODEL],'completion':None}}, {MODEL:{**ALL_RATES[MODEL],'input':-1}}):
             row=ModelCatalog(bad,MODEL_KEY_PATHS,key_present=lambda p:True).rows()[0]
@@ -55,7 +56,7 @@ class CatalogTests(unittest.TestCase):
     def test_model_key_config_rejects_old_or_wrong_model_mapping(self):
         import tomllib
         data=tomllib.loads((ROOT/'config/config.toml').read_text())
-        for model,path in ((H55,SHOP_KEY_PATH),(MODEL,BRAIN_KEY_PATH),(SONNET,'~/.config/shopaikey/key'),('claude-fixture','/tmp/key')):
+        for model,path in ((H55,BRAIN_KEY_PATH),(MODEL,BRAIN_KEY_PATH),('claude-fixture',BRAIN_KEY_PATH),(SONNET,'~/.config/shopaikey/key'),('claude-fixture','/tmp/key')):
             with self.subTest(model=model,path=path),self.assertRaises(ConfigError):
                 cfg=deepcopy(data);cfg['brain']['model_key_paths'][model]=path
                 parse_config(cfg,ROOT/'config/config.toml')
@@ -93,8 +94,8 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
             def read(path):return 'fixture-brain' if path==BRAIN_KEY_PATH else 'fixture-shop'
             with patch('server.brain.async_provider.read_shop_key',side_effect=read) as reader:
                 for name in (MODEL,H55,SONNET,H55+'-20261001'):[e async for e in p.stream(name,'fixture')]
-            self.assertEqual([c.args[0] for c in reader.call_args_list],[SHOP_KEY_PATH,BRAIN_KEY_PATH,SHOP_KEY_PATH,BRAIN_KEY_PATH])
-            self.assertEqual(seen,['Bearer fixture-shop','Bearer fixture-brain','Bearer fixture-shop','Bearer fixture-brain'])
+            self.assertEqual([c.args[0] for c in reader.call_args_list],[SHOP_KEY_PATH]*4)
+            self.assertEqual(seen,['Bearer fixture-shop']*4)
             self.assertEqual(p.key_path,Path(SHOP_KEY_PATH).expanduser())
 
     async def test_unknown_models_use_shop_key_even_when_brain_default_is_max(self):
@@ -166,7 +167,7 @@ class SelectionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_unavailable_model_does_not_override_pending_valid_choice(self):
         self.assertEqual(self.brain.apply_settings(light_model=SONNET),{'light_model'})
-        self.brain.models.key_present=lambda p:p!=BRAIN_KEY_PATH
+        self.brain.models.rates.pop(H55)
         for model in (H55,'unknown',True,{},[]):
             self.assertEqual(self.brain.apply_settings(light_model=model),set())
         await self.brain.on_client({'type':'text_in','text':'fixture'})

@@ -165,7 +165,8 @@ class DrainConfigTests(unittest.TestCase):
                 self.altered(key,'total_after_text_timeout_s = '+value)
     def test_l36_policy_defaults_and_rejected_thresholds(self):
         policy=load_config(self.config).policy
-        self.assertEqual(policy.heavy_model,policy.light_model)
+        self.assertEqual(policy.heavy_model,'claude-haiku-4-5-20251001')
+        self.assertEqual(policy.light_model,'claude-haiku-5-5')
         self.assertEqual((policy.header_timeout_s,policy.stream_idle_timeout_s,policy.drain_timeout_s,policy.max_draining),(8,30,90,4))
         for old,new in [('max_draining = 4','max_draining = 5'),('drain_notice_interval_s = 60','drain_notice_interval_s = 59'),('max_draining = 4','max_draining = true'),
                         ('max_draining = 4','max_draining = 0'),('drain_timeout_s = 90','drain_timeout_s = inf'),

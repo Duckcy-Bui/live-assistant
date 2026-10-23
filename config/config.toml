@@ -12,14 +12,14 @@ log_text = false
 save_frames = false
 
 [brain.model_requests."claude-haiku-5-5"]
-# T4.75: chuẩn bị, chưa bật model. Không gửi temperature/top_p/top_k.
+# L-50: mặc định H5.5 cho lượt thường, thinking tắt. Không gửi temperature/top_p/top_k.
 thinking = { type = "disabled" }
 
 [brain.model_key_paths]
-# L-48: key cố định theo model, catalog chỉ stat; không dùng key cũ.
+# L-49: mọi model dùng key hiện tại; catalog chỉ stat, không dùng key cũ.
 claude-haiku-4-5-20251001 = "~/.config/shopaikey/live-assistant.key"
 claude-sonnet-5-5 = "~/.config/shopaikey/live-assistant.key"
-claude-haiku-5-5 = "~/.config/shopaikey/live-assistant-brain.key"
+claude-haiku-5-5 = "~/.config/shopaikey/live-assistant.key"
 
 [brain.policy]
 memory = false # Đã duyệt L-39; bật cờ ngay sau nghiệm thu G2 (L-41), prefs riêng mỗi hồ sơ
@@ -27,8 +27,8 @@ observe = false # Đã duyệt L-38; bật cờ ngay sau nghiệm thu G2 (L-41)
 voice_commands = false # T5.1: chỉ bật sau nghiệm thu G2
 frame_change_hint = true # T4.41: bật trên main từ e36b5af, đã đo cùng prompt v4 ở lần B (T4.54)
 heavy_model = "claude-haiku-4-5-20251001" # L-36: tạm dùng model nhanh, giữ code Sonnet
-light_model = "claude-haiku-4-5-20251001"
-light_hedge_model = "claude-haiku-4-5-20251001"
+light_model = "claude-haiku-5-5"
+light_hedge_model = "claude-haiku-5-5"
 heavy_hedge_model = "claude-haiku-4-5-20251001"
 light_hedge_after_s = 3.9 # p90 3.357 + 0.5, làm tròn
 heavy_hedge_after_s = 5.0

@@ -33,7 +33,7 @@ class Shop:
         self.calls.append((request.method,request.url.path))
         if request.method=='GET' and request.url.path=='/pricing':
             return httpx.Response(200,json={'pricing_version':'fixture-price','groups':[
-                {'name':'claude_code','models':[{'name':MODEL,**RATES[MODEL]}]}]})
+                {'name':group,'models':[{'name':MODEL,**RATES[MODEL]}]} for group in ('claude_code','claude_code_max')]})
         if request.method=='GET' and request.url.path.endswith('/usage'):
             self.assert_key(request)
             return httpx.Response(200,json={'total_usage':str(self.total)})
@@ -56,7 +56,7 @@ class Shop:
 
 class PlanTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):cls.plan,cls.images,cls.config=build_plan()
+    def setUpClass(cls):cls.plan,cls.images,cls.config=build_plan(ROOT)
     def test_matrix_profiles_exact_prompts_and_dimensions(self):
         self.assertEqual(len(self.plan['rows']),24)
         self.assertEqual(Counter((r['case'],r['variant']) for r in self.plan['rows']),
@@ -96,7 +96,7 @@ class PlanTests(unittest.TestCase):
             if '.config/shopaikey' in str(path):raise AssertionError('no key')
             return original(path,*a,**kw)
         with patch.object(Path,'read_text',read),patch('httpx.AsyncClient',side_effect=AssertionError('no HTTP')):
-            plan,_,_=build_plan()
+            plan,_,_=build_plan(ROOT)
         self.assertEqual(plan['requests'],24)
 
 
@@ -104,7 +104,7 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.temp=tempfile.TemporaryDirectory(dir=ROOT/'server/brain');self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
-        self.plan,self.images,self.config=build_plan()
+        self.plan,self.images,self.config=build_plan(ROOT)
         self.ledger=BudgetLedger(self.root/'ledger')
     async def run_fixture(self,shop,**kw):
         return await execute(self.plan,self.images,self.config,go_ref='OFFLINE-TEST-NOT-GO',

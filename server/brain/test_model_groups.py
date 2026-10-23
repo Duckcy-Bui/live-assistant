@@ -34,10 +34,25 @@ class ModelGroupTests(unittest.TestCase):
     def setUp(self):
         self.path=ROOT/'config/config.toml'
         self.cfg=load_config(self.path)
+        # Các ca chọn nhóm bên dưới cố ý dùng bảng cũ để kiểm routing nhiều nhóm.
+        self.cfg=replace(self.cfg,policy=replace(self.cfg.policy,light_model=MODEL,light_hedge_model=MODEL),
+                         cost={**self.cfg.cost,'claude_group':'claude_code',
+                                      'model_groups':{H55:'claude_code_max'}})
         self.data=tomllib.loads(self.path.read_text())
         self.tmp=tempfile.TemporaryDirectory(dir=ROOT/'server/brain');self.addCleanup(self.tmp.cleanup)
         self.cfg=replace(self.cfg,cost={**self.cfg.cost,'ledger_path':str(Path(self.tmp.name)/'ledger'),
                                        'trace_path':str(Path(self.tmp.name)/'trace.jsonl')})
+    def test_t496_current_config_uses_declared_prices_and_existing_key(self):
+        from server.brain.credentials import SHOP_KEY_PATH
+        cfg=load_config(self.path)
+        rates,groups=resolve_model_rates(cfg,pricing(),names={MODEL,H55})
+        self.assertEqual(groups,{MODEL:'claude_code',H55:'claude_code_max'})
+        self.assertEqual(rates[MODEL]['input'],1)  # Override H4.5 thắng default Max giá9.
+        self.assertEqual(rates[H55]['input'],2)
+        self.assertEqual(rates[MODEL]['adjustment'],1)
+        self.assertEqual(cfg.brain['model_key_paths'][H55],SHOP_KEY_PATH)
+        self.assertEqual(cfg.tts['key_path'],SHOP_KEY_PATH)
+
     def mixed(self):
         return replace(self.cfg,policy=replace(self.cfg.policy,light_model=H55,light_hedge_model=MODEL))
 
@@ -98,4 +113,5 @@ class ModelGroupTests(unittest.TestCase):
                 parse_config({**self.data,'cost':{**self.data['cost'],'claude_group':bad}},self.path)
         data=deepcopy(self.data);data['cost'].pop('claude_group');data['cost'].pop('model_groups')
         cfg=parse_config(data,self.path)
+        cfg=replace(cfg,policy=replace(cfg.policy,light_model=MODEL,light_hedge_model=MODEL))
         self.assertEqual(resolve_model_rates(cfg,pricing())[1],{MODEL:'claude_code'})
