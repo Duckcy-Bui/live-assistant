@@ -188,3 +188,4 @@
 2026-10-23 14:15 T5.77 xong (7cced1d): viết tắt, Bước 1., v.v., URL dài trong cắt câu đầu + đọc viết tắt; voice 380 pass; đã báo la-lead
 2026-10-23 14:17 T5.77 review: d9e3bf9 (nhãn danh sách chỉ ở đầu câu/dòng; bỏ lần/cách); voice 384 pass; đã báo la-lead
 2026-10-23 14:19 bắt đầu review chéo T5.76 (la-frontend 6671527): frame-diff, layMau, frame_fresh/frame_age_ms
+2026-10-23 14:23 review T5.76 xong: 1 cao (frame_fresh gán nhầm lượt), 2 vừa (frame_age theo lúc nhận; con trỏ sót ở 2560/3840 nền tối), 2 thấp; đã báo la-lead và la-frontend

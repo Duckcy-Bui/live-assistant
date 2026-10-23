@@ -456,3 +456,7 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - QA F3: lỗi đầu về giao tiếng/usage/cap/ngày/setup/prelude dừng mọi request trả tiền mới; không dùng luật3/5 cũ, không chạy nốt nửa cặp. Hedge thua/drain EOF đủusage không tự làm dừng; unknown/header_timeout thua vẫn chặn. Checkpoint shop chỉ khi hết pending/unknown; exposure=max(L,S+P) với P là request mới ngoài tập checkpoint, không cộng L+S. Cap giữ1.500AB/750mỗiarm +60cache riêng; không thêm mẫu/quỹ.
 - Chưa chạy test/parser/bench trong commit này; chỉ đọc review/file/diff và viết docs. Review QA đã nhận qua tin14:06 và bench/T5.70-REVIEW.md bản docs chưa ghim commit; không báo runtime PASS. G2 đã hết theo lead14:06 nhưng GPU/8770/Firefox vẫn chưa được dùng; không API.
 - Bước tiếp: lead/PO duyệt gate và ghim nguyên văn câuB, main sau gom +runner/gate/telemetry/payload tests trước GO. Không tự triển khai hoặc chạy trả tiền từ plan.
+
+### 2026-10-23T14:22:59+07:00 — T5.79 bắt đầu
+- T5.70 đã gửi 87c90ec cho lead/QA; chuyển nhánh la-brain-t5.79 từ main. Chỉ đọc artifact metadata, không đọc transcript/ảnh thật, không sửa ledger. CPU unit nhỏ được phép sau lead14:06; API/GPU/8770/Firefox vẫn cấm.
+- Nguồn G2: data/acceptance/g2-20261023-134558/qa-unknown-requests.json + usage snapshots; H/I và probe lịch sử trong bench/results. Tiếp: phân loại header_timeout, kiểm bằng chứng theo request so với tổng, viết plan + test. Sau đó đọc observe theo yêu cầu lead14:18.

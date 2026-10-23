@@ -222,3 +222,5 @@
 - 2026-10-23T14:00:22+07:00: START bổ sung plan T5.70 theo review voice và lead14:00: telemetry delta/đoạn đầu, giữ ngưỡng phẩy25, cùng main sau gộp la-post-g2. Chờ review QA trước gửi hash mới. Chỉ đọc file/viết docs, không test/API/GPU.
 
 - 2026-10-23T14:15:27+07:00: DONE bổ sung plan T5.70 87c90ec294f39702766bffc66870d442e1103d0a (tiếp e3a4d49). Đã tiếp thu review voice + QA F1–F3; chỉ sửa2file docs/manifest, không test/parser/bench/API/GPU/8770/Firefox. Ngưỡng25 hai arm, cùng main sau la-post-g2; telemetry delta/đoạn; gate paired−100ms/p90 không tăng, pin rubric I/D05, stop tài chính/giao tiếng ngay lỗi đầu. Chưa GO.
+
+- 2026-10-23T14:22:59+07:00 — START T5.79 trên la-brain-t5.79 từ main: đối chiếu metadata G2/H/I/lần trước, đề xuất unknown_no_header và test offline; không đổi ledger/mặc định, không API/key/GPU/8770/Firefox. Sau đó kiểm cursor-only với observe T5.76.

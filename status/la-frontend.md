@@ -152,3 +152,4 @@
 2026-10-23 14:10 T5.73 xong: la-post-g2 2dfe38c; JS 86, app 141, brain 344, voice(not gpu) 363. docs g2-05 mục 5: 14c41e5 (la-frontend). Bắt đầu T5.76.
 2026-10-23 14:12 bắt đầu T5.76 (so khung theo ô, frame_fresh/frame_age_ms) nhánh la-frontend-t5.76.
 2026-10-23 14:17 T5.76 xong: 6671527 (nhánh la-frontend-t5.76; JS 76, app 128).
+2026-10-23 14:22 T5.76 dấu nháy: f4e870f (JS 77; commit message ghi nhầm 78, đã báo lead).

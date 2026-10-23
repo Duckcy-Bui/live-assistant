@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:13:04 +0700.
+Cập nhật: 2026-10-23 14:22:26 +0700.
+
+## Báo cáo G2 sơ bộ đã điền (14:22)
+
+- Hash riêng **e99267ce8f4afd0fdfb95ee97f5cedc54d26cfa5**, chỉ **docs/spec/g2-result.md**, nhãn **SƠ BỘ — provisional** ngay đầu và ở các số. Theo QA/lead14:16 và đọc cost-diff-2.json/lead-checks/g2-05mục5; không đọc hội thoại riêng hoặc chạy parser/usage mới.
+- SID **s_04cc809483e7a236**,18assistant_done/17phát theo log; final→playback p50 3323/p904793/max6556ms turn26. Tách rõ **L21null do chưa click/inputLatency**, không gán 0 hoặc gọi số thô là nghe thật. Chưa chốt phân nhóm thường/nghĩ kỹ, số câu đã hỏi/thời lượng liên tục/lỗi/ngắt không tự đoán;18done không chứng minh30lượt khônglỗi. Bảng30thẻ/nội dung giữUNRUN, mapping theo thứtự làprovisional chờownerxácnhận.
+- Tiền nguồn **data/acceptance/g2-20261023-134558/cost-diff-2.json**: shop252,044đ ổnđịnh14:02/14:06; ledger380,4718đ=229,8506known+150,6212unknown, hiểnthị380,47=229,85+150,62. Lệch50,95%/within=false, **G2-03chưađạt** hiện tại;5unknown header_timeout≈8s chưaheader/usage vẫngiữ, **T5.79đangxem**. Known-only8,8% chỉchẩnđoán, không đổikếtluận.
+- Sai lệch: chia sẻ cảmànhình; khôngthấycontrỏ thật doframe-diff/khungcũ theoT5.76/lead14:07 (điềutra chưađoFirefoxsau sửa); thôngbáoriêngtưTTSsai theoT5.74. Không nhận with_frame=true làảnhmới, khôngchấmcáccaCtheomappingtạm; bản sửa vềsau khôngxóakếtquảbuổi. WER9,5% đãđạtgiữnguyên; cácphầnnghĩkỹ/điềukhiển/nộidungcònthiếu, khôngchốttổngG2.
+- Đã đọcsoátnhữngphần sửa, so số với nguồn, gitdiffcheckđạt, commitmộtfile/worktreesạch. **0đ, chỉdocs**, khôngtest/GPU/8770/Firefox/API; CPUđượcphép theo14:06 nhưngkhôngchạytestcho docs. Tiếp: gửi leadhashe99267c, chờbảngchấm/hộithoại hoặcowner tựchấm/mapping/hiệuchỉnh/T5.79; khôngtựđiềnnộidung.
+- T5.67 review vẫnchờhashQA; nguồnnhắcmonitor **32c04ed** đã lênmain **c84a27b** theolead-checks14:14. Cácviệcđãgửi/trạngtháichưachọn giữ trongphầnbêndưới.
 
 ## Nhắc nguồn monitor và chọn cửa sổ đã xong (14:13)
 
