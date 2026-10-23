@@ -69,8 +69,18 @@ class ShopUsage:
             raise ValueError('usage_exchange_invalid')
         self.transport = transport
         self.now = now or (lambda: datetime.now().astimezone().isoformat())
+        self.failed = False
 
     async def __call__(self):
+        if self.failed:
+            raise UsageError('usage_already_failed_no_retry')
+        try:
+            return await self._snapshot()
+        except BaseException:
+            self.failed = True
+            raise
+
+    async def _snapshot(self):
         # Slot và ngày kiểm trước đọc key, rồi kiểm lại sau response.
         self.slot.require()
         day = self.day()

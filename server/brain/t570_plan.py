@@ -114,7 +114,8 @@ def build_plan(root):
             'runner_pins': {name: digest((HERE / name).read_bytes()) for name in
                             ('t570_plan.py', 't570_budget.py', 't570_binding.py', 't570_analysis.py',
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
-                             't570_controller.py', 'runner_t570.py')},
+                             't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
+                             'runner_t570.py')},
             'live_binding_reviewed': False}
     plan['sha256'] = digest(canonical(plan))
     return plan, cats

@@ -115,6 +115,12 @@ class UsageTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(UsageError,'usage_http_'+str(status)): await usage()
             self.assertEqual(len(self.calls),before+1)
 
+    async def test_finalizer_cannot_retry_usage_after_checkpoint_failure(self):
+        usage=self.usage(lambda req:httpx.Response(503))
+        with self.assertRaisesRegex(UsageError,'usage_http_503'):await usage()
+        with self.assertRaisesRegex(UsageError,'usage_already_failed_no_retry'):await usage()
+        self.assertEqual(len(self.calls),1)
+
     async def test_malformed_or_sensitive_error_sanitized(self):
         for raw in (b'bad', b'{"total_usage": -1}', b'{"total_usage": "NaN"}', b'{}'):
             with self.subTest(raw=raw), self.assertRaises(UsageError):

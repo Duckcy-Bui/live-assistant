@@ -1,0 +1,211 @@
+"""Entrypoint thư viện WS T5.70. CLI/live vẫn ĐÓNG; test inject mọi I/O ngoài.
+
+    EntryPorts.fixture(...) chỉ dành test. Không có --run/--allow-live ở đây.
+    Giá dùng snapshot ghim trong plan; không tự GET giá hay đổi nhóm khi thiếu.
+"""
+import asyncio
+from dataclasses import dataclass
+from decimal import Decimal
+import importlib.util
+from pathlib import Path
+import secrets
+import sqlite3
+
+import httpx
+
+from .async_provider import AsyncProvider
+from .bench_t478 import Journal, now
+from .ledger import money
+from .config import load_config
+from .runner_t570 import QACaseDriver, execute
+from .t570_binding import RuntimeBinding
+from .t570_budget import ExperimentBudget
+from .t570_controller import HarnessController, private_qa_api, uvicorn_server
+from .t570_finalize import RunFinalizer, settle_offsets
+from .t570_plan import canonical, digest, verify_pins
+from .t570_slot import RunSlot
+from .t570_startup import prepare_real_voice
+from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
+
+LIVE_ENTRYPOINT_ENABLED = False
+SHARED_SLOT = 'data/api-run-slot.json'
+
+
+def execution_plan(plan, *, port, settle_s, pricing):
+    """Tham số phải được lead GO theo SHA mới; không tự điền lịch settle."""
+    if type(port) is not int or not 1024 <= port <= 65535 or port == 8770:
+        raise ValueError('dedicated_port_required')
+    result = {k:v for k,v in plan.items() if k != 'sha256'}
+    result['execution'] = dict(port=port, settle_s=list(settle_offsets(settle_s)),
+        pricing_sha256=digest(canonical(pricing)), day_basis='local_window_cumulative_key',
+        shared_slot=SHARED_SLOT)
+    result['sha256'] = digest(canonical(result))
+    return result
+
+
+def ledger_admission(ledger):
+    """Reserved mọi ngày đều chặn startup; unknown cũ vẫn nằm trong tiền ngày."""
+    with sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True) as conn:
+        pending = conn.execute("SELECT count(*) FROM requests WHERE status='reserved'").fetchone()[0]
+        rows = conn.execute('SELECT amount FROM requests WHERE day=?', (ledger.day(),)).fetchall()
+    return dict(reserved_count=pending,
+        remaining=ledger.cap - sum((money(row[0]) for row in rows), Decimal(0)))
+
+
+@dataclass
+class EntryPorts:
+    prepare_voice: object = prepare_real_voice
+    server_factory: object = uvicorn_server
+    connect: object = None
+    usage_transport: object = None
+    key_reader: object = None
+    provider_factory: object = None
+    fixture_mode: bool = False
+
+    def validate(self):
+        if not self.fixture_mode:
+            if not LIVE_ENTRYPOINT_ENABLED:
+                raise ValueError('live_entrypoint_closed_pending_review_GO')
+            return
+        if (self.prepare_voice is prepare_real_voice or self.server_factory is uvicorn_server or
+                not all(callable(x) for x in (self.connect,self.key_reader,self.provider_factory)) or
+                not isinstance(self.usage_transport,httpx.MockTransport)):
+            raise ValueError('fixture_requires_all_external_ports_fake')
+
+
+class WSExperiment:
+    """Một instance/một lần chạy; giữ handles khi BLOCKED để caller xử lý.
+
+    Không có finally tự hủy task/stream, close worker hoặc trả slot. Startup và
+    kết thúc dùng journal riêng; report execute vẫn giữ 60 đích/8 prelude UNRUN
+    nếu bị chặn. Các lỗi chỉ ghi type/phase, không ghi nội dung ngoại lệ.
+    """
+    def __init__(self, config, pricing, plan, catalogs, ledger, *, ports=None):
+        self.config,self.pricing,self.plan,self.catalogs,self.ledger=config,pricing,plan,catalogs,ledger
+        self.ports=ports or EntryPorts()
+        self.slot=self.voice=self.binding=self.controller=self.startup=None
+        self.started=False
+
+    async def run(self, *, output, go_ref, expected_plan, clean_before):
+        self.ports.validate()  # trước mkdir, DB/key/network/model
+        if self.started: raise ValueError('experiment_already_started')
+        self.started=True
+        plan=self.plan
+        if (not go_ref.strip() or expected_plan != plan.get('sha256') or
+                expected_plan != digest(canonical({k:v for k,v in plan.items() if k!='sha256'}))):
+            raise ValueError('GO_or_plan_mismatch')
+        verify_pins(self.config.root,plan)
+        if not self.ports.fixture_mode and load_config(self.config.path) != self.config:
+            raise ValueError('config_object_differs_from_pinned_file')
+        execution=plan.get('execution',{})
+        if (execution.get('pricing_sha256') != digest(canonical(self.pricing)) or
+                execution.get('day_basis') != 'local_window_cumulative_key' or
+                execution.get('shared_slot') != SHARED_SLOT):
+            raise ValueError('execution_plan_missing_or_changed')
+        offsets=settle_offsets(execution.get('settle_s'))
+        if (self.config.session_policy.observe or self.config.session_policy.memory or
+                self.config.session_policy.voice_commands or
+                self.config.brain['key_path'] != KEY_PATH or self.config.tts['key_path'] != KEY_PATH or
+                any(path != KEY_PATH for path in self.config.brain['model_key_paths'].values())):
+            raise ValueError('measurement_features_or_key_changed')
+        if not self.ports.fixture_mode and self.ledger.path.resolve()!=Path(self.config.cost['ledger_path']).resolve():
+            raise ValueError('shared_ledger_required')
+        if self.ledger.cap != money(self.config.cost['daily_vnd']) or self.ledger.cap > 20000:
+            raise ValueError('daily_cap_changed')
+        data=Path(self.config.main_root)/'data'
+        if data.is_symlink():
+            raise ValueError('shared_data_symlink')
+        data.mkdir(mode=0o700,parents=True,exist_ok=True)
+        output=Path(output).resolve()
+        if not output.is_relative_to(Path(self.config.main_root).resolve()):
+            raise ValueError('artifact_outside_project')
+        if output.exists():
+            raise ValueError('artifact_exists_no_rerun')
+        state={'task':'T5.70','state':'PREFLIGHT','plan_sha256':expected_plan,
+               'go_ref':go_ref,'at':now(),'slot_released':False}
+        self.startup=Journal(output.with_name(output.name+'.startup.json'),state)
+        phase='slot'
+        budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
+        try:
+            admission=ledger_admission(self.ledger)
+            self.slot=RunSlot(Path(self.config.main_root)/SHARED_SLOT,day=self.ledger.day)
+            state['slot']=self.slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,
+                port=execution['port'],ledger_day=budget.day,
+                clean_before=(clean_before is True and admission['reserved_count']==0),
+                daily_remaining_vnd=admission['remaining'],max_run_vnd=budget.run_cap)
+            self.startup.save()
+            # Trước khi warmup cũng phải có fence bền, không startup lại sau lỗi.
+            runtime=data/('t570-'+expected_plan[:12])
+            runtime.mkdir(mode=0o700,exist_ok=False)
+            reader=self.ports.key_reader or PinnedKey(self.slot)
+            phase='voice_startup';state['state']='VOICE_STARTUP';self.startup.save()
+            self.voice=await self.ports.prepare_voice(self.config,reader,runtime)
+            state['voice_readiness']=self.voice.readiness
+            if self.voice.readiness.get('ready') is not True:
+                raise ValueError('voice_not_ready')
+            self.slot.require()
+            provider_factory=self.ports.provider_factory or (lambda: AsyncProvider(
+                key_reader=reader,model_requests=self.config.brain.get('model_requests',{}),
+                model_key_paths=self.config.brain['model_key_paths']))
+            self.binding=RuntimeBinding(self.config,self.pricing,budget,self.catalogs,
+                self.voice.factory,provider_factory=provider_factory)
+            from server.app.ws import AppConfig, create_app
+            cfg=AppConfig(port=execution['port'],health=self.voice.health,
+                fixtures_dir=None,web_dir=None,session_ttl_s=600,
+                privacy={'llm':'ShopAIKey (Claude)','tts':'theo cấu hình đã ghim','tts_mode':'shop'},
+                features={'barge_in':not self.config.voice.get('half_duplex',True),
+                          'end_of_turn_ms':self.config.voice.get('end_of_turn_silence_ms',5000)},
+                settings_defaults={'tts_voice':None,'voice_commands':False,
+                                   'light_model':self.config.policy.light_model})
+            cfg.frame={**cfg.frame,'jpeg_quality':.9,'max_edge':1280}
+            def app_factory():
+                return create_app(cfg,self.binding.voice_factory,self.binding.brain_factory)
+            self.controller=HarnessController(slot=self.slot,app_factory=app_factory,
+                driver=self.binding,server_factory=self.ports.server_factory)
+            # Server shutdown chỉ xong sau khi supervisor của harness đã dừng.
+            server_shutdown=self.controller.shutdown
+            async def shutdown():
+                result=await server_shutdown()
+                if result.get('stopped') is True:
+                    closed=await self.voice.close()
+                    if not isinstance(closed,dict) or closed.get('stopped') is not True:
+                        return {'stopped':False,'reason':'voice_shutdown_unconfirmed'}
+                    self.controller.shutdown_mono=asyncio.get_running_loop().time()
+                return result
+            self.controller.shutdown=shutdown
+            phase='server_startup';state['state']='SERVER_STARTUP';self.startup.save()
+            await self.controller.start(plan_sha256=expected_plan)
+            # Cùng callback /ready của app, không chỉ cờ uvicorn.started.
+            readiness=await asyncio.to_thread(self.voice.health)
+            if readiness.get('ready') is not True: raise ValueError('voice_readiness_lost')
+            phase='ws_binding'
+            from websockets.asyncio.client import connect
+            api=private_qa_api(self.config.root/'bench/live_selftest.py',controller=self.controller,
+                               connect=self.ports.connect or connect)
+            spec=importlib.util.spec_from_file_location('_t570_limits_'+secrets.token_hex(8),
+                                                       self.config.root/'bench/limits_selftest.py')
+            limits=importlib.util.module_from_spec(spec);spec.loader.exec_module(limits)
+            audio=api.preload_audio([(p['case_id'],p['mode']) for p in plan['pairs']],'coral')
+            driver=QACaseDriver(api,limits,self.binding,audio)
+            driver.offline_fixture=self.ports.fixture_mode
+            usage=ShopUsage(slot=self.slot,key_reader=reader,day=self.ledger.day,
+                credit_to_vnd=self.config.cost['credit_to_vnd'],transport=self.ports.usage_transport)
+            phase='execute';state['state']='EXECUTING';self.startup.save()
+            report=await execute(plan,self.catalogs,budget,driver,usage,output=output,
+                fence=runtime/'execute.started.json',expected_plan=expected_plan,go_ref=go_ref)
+            journal=Journal.__new__(Journal);journal.path=output;journal.data=report
+            phase='finalization'
+            finalizer=RunFinalizer(budget=budget,driver=driver,controller=self.controller,
+                usage=usage,wait_until=self.controller.wait_until,save=journal.save,
+                key_path=KEY_PATH,credit_to_vnd=self.config.cost['credit_to_vnd'],offsets=offsets)
+            state['finalization']=await finalizer.finish(report)
+            state['state']='FINISHED' if state['finalization']['state']=='SNAPSHOTS_COMPLETE' else 'BLOCKED'
+            self.startup.save()
+            return report
+        except Exception as exc:
+            if self.controller and self.controller.gate:
+                await self.controller.stop_new_turns()
+            budget.stop('entrypoint_error')
+            state.update(state='BLOCKED',error_phase=phase,error_type=type(exc).__name__)
+            self.startup.save()
+            return {'state':'BLOCKED','startup':state}

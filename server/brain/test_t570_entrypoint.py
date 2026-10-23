@@ -1,0 +1,261 @@
+"""Entrypoint WS thật qua ASGI trong RAM; không TCP/GPU/API/key thật."""
+import asyncio
+from dataclasses import replace, fields
+from decimal import Decimal
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import httpx
+
+from .config import load_config
+from .ledger import BudgetLedger
+from .t570_entrypoint import EntryPorts, WSExperiment, execution_plan, ledger_admission, SHARED_SLOT, QACaseDriver
+from .t570_plan import build_plan, digest, canonical
+from .t570_startup import VoiceReady, prepare_real_voice
+from .test_runtime import FakeProvider
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+class MemorySocket:
+    def __init__(self, gate, url, origin, headers):
+        self.gate,self.url,self.origin,self.headers=gate,url,origin,headers
+        self.inbox,self.outbox=asyncio.Queue(),asyncio.Queue()
+
+    async def __aenter__(self):
+        scope={'type':'websocket','asgi':{'version':'3.0'},'scheme':'ws',
+            'path':'/ws','raw_path':b'/ws','query_string':b'',
+            'headers':[(b'origin',self.origin.encode()),
+                *[(k.lower().encode(),v.encode()) for k,v in self.headers.items()]],
+            'server':('127.0.0.1',18770),'client':('127.0.0.1',23456), 'subprotocols':[]}
+        await self.inbox.put({'type':'websocket.connect'})
+        self.task=asyncio.create_task(self.gate(scope,self.inbox.get,self.outbox.put))
+        accepted=await asyncio.wait_for(self.outbox.get(),2)
+        if accepted['type']!='websocket.accept':raise AssertionError(accepted)
+        return self
+
+    async def send(self, data):
+        await self.inbox.put({'type':'websocket.receive',
+            'text':data if isinstance(data,str) else None,
+            'bytes':data if isinstance(data,bytes) else None})
+
+    async def recv(self):
+        event=await asyncio.wait_for(self.outbox.get(),3)
+        if event['type']!='websocket.send':raise AssertionError(event)
+        return event.get('text') if event.get('text') is not None else event.get('bytes')
+
+    async def __aexit__(self,*args):
+        await self.inbox.put({'type':'websocket.disconnect','code':1000})
+        await asyncio.wait_for(self.task,3)
+
+
+class MemoryServer:
+    def __init__(self,gate,port):
+        self.gate,self.port=gate,port
+        self.started=False;self.exit=asyncio.Event()
+    @property
+    def should_exit(self):return self.exit.is_set()
+    @should_exit.setter
+    def should_exit(self,value):
+        if value:self.exit.set()
+    async def serve(self):
+        async with self.gate.app.router.lifespan_context(self.gate.app):
+            self.started=True
+            await self.exit.wait()
+    def connect(self,url,*,origin,additional_headers,**kwargs):
+        return MemorySocket(self.gate,url,origin,additional_headers)
+
+
+class StartupTests(unittest.IsolatedAsyncioTestCase):
+    async def test_real_startup_wiring_uses_same_reader_without_reading_it(self):
+        cfg=load_config(ROOT/'config/config.toml')
+        calls=[];reader=lambda: (_ for _ in ()).throw(AssertionError('key must remain unread'))
+        def preload(config):calls.append(('preload',config))
+        def factory(config,**kw):calls.append(('factory',kw));return lambda hooks:None
+        sup=SimpleNamespace(stop=lambda:calls.append(('stop',None)))
+        with tempfile.TemporaryDirectory(dir=ROOT) as td, \
+             patch('server.voice.health._state',{'status':'cold'}), \
+             patch('server.voice.bridge.preload',preload), \
+             patch('server.voice.bridge.voice_health',lambda:dict(ready=True,status='ready',models={})), \
+             patch('server.voice.bridge.make_voice_factory',factory), \
+             patch('server.voice.tts.vieneu_local.supervisor_for',return_value=sup), \
+             patch('server.voice.tts.make_engine') as make_engine, \
+             patch('socket.socket',side_effect=AssertionError('network forbidden')):
+            voice=await prepare_real_voice(cfg,reader,Path(td))
+            self.assertTrue(voice.readiness['ready'])
+            kwargs=next(row[1] for row in calls if row[0]=='factory')
+            self.assertFalse(kwargs['load_models'])
+            kwargs['engine']()
+            self.assertIs(make_engine.call_args.kwargs['key_provider'],reader)
+            self.assertTrue(str(calls[0][1].tts.worker_socket).startswith(td))
+            await voice.close()
+            self.assertEqual([c[0] for c in calls],['preload','factory','stop'])
+
+    async def test_default_live_path_is_closed_before_any_io(self):
+        with self.assertRaisesRegex(ValueError,'live_entrypoint_closed'):
+            await WSExperiment(None,None,None,None,None).run(
+                output='/must-not-exist',go_ref='not GO',expected_plan='',clean_before=False)
+
+
+class EntryTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.tmp=tempfile.TemporaryDirectory(dir=ROOT);self.addCleanup(self.tmp.cleanup)
+        cfg=load_config(ROOT/'config/config.toml')
+        self.cfg=replace(cfg,main_root=Path(self.tmp.name))
+        self.ledger=BudgetLedger(Path(self.tmp.name)/'ledger.sqlite3',cap_vnd=cfg.cost['daily_vnd'])
+        plan,self.catalogs=build_plan(ROOT)
+        self.pricing={'pricing_version':'fixture','groups':[]}
+        groups={}
+        for f in fields(cfg.policy):
+            if not f.name.endswith('_model'):continue
+            model=getattr(cfg.policy,f.name)
+            group=cfg.cost['model_groups'].get(model,cfg.cost['claude_group'])
+            groups.setdefault(group,{})[model]=dict(name=model,quotaType=0,input=1,completion=5,cacheRead=.1,cacheWrite=1.25)
+        self.pricing['groups']=[dict(name=k,models=list(v.values())) for k,v in groups.items()]
+        # Hai lượt fixture A/B qua WS, không tự gọi 60 ca/âm coral trong test CPU.
+        plan={**plan,'pairs':[{**plan['pairs'][0],'prelude':False}]}
+        self.plan=execution_plan(plan,port=18770,settle_s=[0],pricing=self.pricing)
+        self.calls=[];self.exp=None;self.server=None
+
+    def ports(self, *, ready=True):
+        async def prepare(config,reader,runtime):
+            from server.voice.bridge import VoiceBridge
+            from server.voice.config import VoiceConfig,TtsConfig
+            from server.voice.tts import FakeTts
+            self.calls.append('voice_startup')
+            async def close():self.calls.append('voice_close');return {'stopped':True}
+            def factory(hooks):
+                voice=VoiceBridge(hooks,VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1)),
+                    stt=SimpleNamespace(),engine=FakeTts(ms_per_char=1))
+                voice.capture_level=lambda:None  # không gọi wpctl của máy
+                return voice
+            return VoiceReady(factory,lambda:dict(ready=ready,status='ready' if ready else 'cold'),
+                              close,dict(ready=ready,status='ready' if ready else 'cold'))
+        def server_factory(gate,port):
+            self.calls.append('server_startup');self.server=MemoryServer(gate,port);return self.server
+        def connect(*a,**kw):return self.server.connect(*a,**kw)
+        def usage(req):
+            self.calls.append('usage')
+            with self.ledger._connect() as conn:
+                amount=sum((Decimal(r[0]) for r in conn.execute('SELECT amount FROM requests')),Decimal(0))
+            cents=100 + amount/Decimal(str(self.cfg.cost['credit_to_vnd']))*100
+            return httpx.Response(200,json={'total_usage':str(cents)})
+        return EntryPorts(prepare_voice=prepare,server_factory=server_factory,connect=connect,
+            usage_transport=httpx.MockTransport(usage),key_reader=lambda:'fixture-key',
+            provider_factory=lambda:FakeProvider([0]),fixture_mode=True)
+
+    async def run_exp(self,ports):
+        self.exp=WSExperiment(self.cfg,self.pricing,self.plan,self.catalogs,self.ledger,ports=ports)
+        try:
+            return await self.exp.run(output=Path(self.tmp.name)/'result.json',
+                go_ref='offline fixture only',expected_plan=self.plan['sha256'],clean_before=True)
+        finally:
+            if self.exp.slot:self.addCleanup(self.exp.slot.abandon_handle)
+
+    async def test_preexisting_reserved_blocks_before_voice_or_get(self):
+        await self.ledger.reserve('old',10)
+        result=await self.run_exp(self.ports())
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertEqual(self.calls,[])
+        self.assertEqual(ledger_admission(self.ledger)['reserved_count'],1)
+
+    async def test_not_ready_keeps_slot_without_usage_or_server(self):
+        result=await self.run_exp(self.ports(ready=False))
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertEqual(self.calls,['voice_startup'])
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+
+    async def test_settle_missing_rejected_before_slot(self):
+        self.plan['execution']['settle_s']=[]
+        self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
+        with self.assertRaisesRegex(ValueError,'settle_schedule_missing'):
+            await self.run_exp(self.ports())
+        self.assertEqual(self.calls,[])
+
+    async def test_pricing_changed_rejected_before_slot(self):
+        self.pricing['pricing_version']='changed'
+        with self.assertRaisesRegex(ValueError,'execution_plan_missing_or_changed'):
+            await self.run_exp(self.ports())
+        self.assertEqual(self.calls,[])
+
+    async def test_existing_artifact_rejected_before_startup(self):
+        (Path(self.tmp.name)/'result.json').write_text('{"historical":true}')
+        with self.assertRaisesRegex(ValueError,'artifact_exists_no_rerun'):
+            await self.run_exp(self.ports())
+        self.assertEqual(self.calls,[])
+        self.assertEqual((Path(self.tmp.name)/'result.json').read_text(),'{"historical":true}')
+
+    async def test_shared_data_symlink_rejected_without_writes_through_it(self):
+        target=Path(self.tmp.name)/'other';target.mkdir()
+        (Path(self.tmp.name)/'data').symlink_to(target,target_is_directory=True)
+        with self.assertRaisesRegex(ValueError,'shared_data_symlink'):
+            await self.run_exp(self.ports())
+        self.assertEqual(list(target.iterdir()),[])
+        self.assertEqual(self.calls,[])
+
+    async def test_unknown_day_money_kept_in_headroom(self):
+        await self.ledger.reserve('unknown-old',19000)
+        self.ledger.mark_unknown('unknown-old')
+        self.assertEqual(ledger_admission(self.ledger)['remaining'],1000)
+        result=await self.run_exp(self.ports())
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertEqual(self.calls,[])
+
+    async def test_usage_failure_has_no_second_http_at_finalization(self):
+        ports=self.ports();count=[]
+        def fail(request):count.append(request.method);return httpx.Response(503)
+        ports.usage_transport=httpx.MockTransport(fail)
+        from server.voice.vad import StreamingVad
+        with patch('server.voice.session.StreamingVad',side_effect=lambda config,on_prob=None:
+                StreamingVad(config,on_prob=on_prob,model=False)), \
+             patch('socket.socket',side_effect=AssertionError('network forbidden')):
+            result=await self.run_exp(ports)
+        self.assertEqual(count,['GET'])
+        self.assertEqual(result['state'],'stopped')
+        self.assertEqual(result['results'],[])
+        self.assertEqual(result['financial_finalization']['state'],'BLOCKED_ERROR')
+        self.assertEqual(self.calls[-1],'voice_close')
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+
+    async def test_complete_ws_to_brain_voice_ledger_shutdown_usage(self):
+        from server.voice.vad import StreamingVad
+        async def run(driver,pair,report,after_prelude,admitted):
+            uri=f'ws://127.0.0.1:{driver.api.PORT}/ws';samples=0
+            async with driver.api.connect(uri,origin=f'http://127.0.0.1:{driver.api.PORT}') as ws:
+                await ws.send(json.dumps(dict(type='hello',proto=1,client='fixture',
+                    controls={'listen':'on','vision':'off'},sharing={'active':False})))
+                while True:
+                    msg=json.loads(await ws.recv())
+                    if msg['type']=='welcome':
+                        self.assertEqual(msg['features']['end_of_turn_ms'],5000)
+                        sid=msg['session_id'];break
+                await ws.send(json.dumps({'type':'text_in','text':pair['question']}))
+                while True:
+                    raw=await ws.recv()
+                    if isinstance(raw,bytes):samples+=len(raw)//2;continue
+                    msg=json.loads(raw)
+                    if msg['type']=='tts_end':
+                        for state in ('start','end'):
+                            await ws.send(json.dumps(dict(type='tts_state',turn=msg['turn'],seg=msg['seg'],
+                                state=state,played_ms=msg['samples']*1000/24000)))
+                    if msg['type']=='assistant_done':
+                        return dict(id=pair['case_id'],mode=pair['mode'],session_id=sid,turn=msg['turn'],
+                            answer=msg['text'],model=msg['model'],timing=msg['timing'],
+                            seg_status=msg['seg_status'],received_audio_samples=samples)
+        with patch('server.voice.session.StreamingVad',side_effect=lambda config,on_prob=None:
+                StreamingVad(config,on_prob=on_prob,model=False)), \
+             patch.object(QACaseDriver,'run',run), \
+             patch('socket.socket',side_effect=AssertionError('network forbidden')):
+            result=await self.run_exp(self.ports())
+        self.assertEqual(result.get('state'),'complete',result)
+        self.assertEqual(len(result['results']),2)
+        self.assertEqual(result['financial_finalization']['state'],'SNAPSHOTS_COMPLETE')
+        self.assertEqual(self.calls[:3],['voice_startup','server_startup','usage'])
+        self.assertEqual(self.calls[-2:],['voice_close','usage'])
+        self.assertTrue(self.exp.controller.task.done())
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+        self.assertFalse(result['financial_finalization']['may_release_slot'])
