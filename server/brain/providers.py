@@ -113,12 +113,17 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
 
 def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
                  image: bytes | None = None, media_type: str = "image/jpeg", max_tokens: int = 160,
-                 model_requests=None):
+                 model_requests=None, system_cache_prefix: str | None = None):
     if protocol not in {"anthropic", "openai"} or not 1 <= max_tokens <= 8192:
         raise ValueError("Cấu hình request không hợp lệ")
     options = options_for_model(model, model_requests)
     if options and protocol != 'anthropic':
         raise ValueError('Tham số model này chỉ được hỗ trợ qua Anthropic Messages')
+    if system_cache_prefix is not None:
+        if (protocol != 'anthropic' or not isinstance(system_cache_prefix, str)
+                or not system_cache_prefix.strip() or not isinstance(system, str)
+                or not (system == system_cache_prefix or system.startswith(system_cache_prefix + '\n\n'))):
+            raise ValueError('Prefix cache phải khớp nguyên văn system/profile ổn định')
     content = [{"type": "text", "text": prompt}]
     if image is not None:
         if media_type not in {"image/jpeg", "image/png", "image/webp"} or len(image) > 5_000_000:
@@ -133,7 +138,14 @@ def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
     if protocol == "anthropic":
         body.update(options)
         if system:
-            body["system"] = system
+            if system_cache_prefix is None:
+                body["system"] = system
+            else:
+                body["system"] = [{"type": "text", "text": system_cache_prefix,
+                                   "cache_control": {"type": "ephemeral", "ttl": "5m"}}]
+                suffix = system[len(system_cache_prefix):]
+                if suffix:
+                    body["system"].append({"type": "text", "text": suffix})
     else:
         body["stream_options"] = {"include_usage": True}
         if system:

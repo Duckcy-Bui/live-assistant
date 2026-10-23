@@ -126,3 +126,11 @@ T4.103: ở giá Haiku 5.5 Max và Haiku 4.5 claude_code (output 5 credit/triệ
 - Khi bật prototype: tối đa hai attempt tuần tự (không hedge), 5xx/header timeout hoặc 429 kéo dài mới đủ điều kiện; phải kết thúc HTTP nguồn chính và chưa có chữ. Không reset deadline/trần tiền. Circuit dùng chung RAM trong một factory, không có probe nền.
 - Khoá lạ bị từ chối để tránh cấu hình endpoint/key không có hiệu lực nhưng bị hiểu nhầm là đã dùng.
 - Ledger thêm bảng metadata `request_providers`; chi phí `llm_attempts[].provider`, `llm_by_provider` là phần phân rã của `llm_vnd`, không cộng thêm vào tổng. Backup fixture dùng giá/tỷ giá riêng; đơn vị credit chung trên trang vẫn là quy đổi từ VND, không phải hoá đơn nguồn khác.
+T5.40 thêm `[brain].cache_system_prompt` (boolean, mặc định `false`). Khi bật,
+RuntimeFactory truyền bốn prefix system+profile nguyên văn cho AsyncProvider.
+Chỉ prefix khớp trọn block mới được đánh dấu `cache_control={type="ephemeral",
+ttl="5m"}`; phần system nối thêm (vd thiếu ảnh), history, ảnh và câu hỏi ở phía
+sau, không có marker. Không thêm automatic cache_control cấp request, padding
+hoặc keepalive. Không khớp hồ sơ thì không yêu cầu cache. Đổi hồ sơ/prompt đổi
+prefix. Giá/ledger dựa usage thật; reserve vẫn dự phòng cache miss. Chưa bật trong
+config sản phẩm cho tới khi probe qua shop và được lead duyệt.

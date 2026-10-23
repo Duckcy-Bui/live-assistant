@@ -50,9 +50,11 @@ class RuntimeFactory:
         self.validate_fallback(config, provider_factory, fallback_target_factory)
         self.fallback_target_factory = fallback_target_factory if self.fallback_policy.enabled else None
         self.fallback_circuit = (fallback_circuit or CircuitBreaker(self.fallback_policy)) if self.fallback_policy.enabled else None
+        self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
+        prefixes = tuple(p.system_prompt for p in self.catalog.profiles.values()) if config.brain.get('cache_system_prompt', False) else ()
         self.provider_factory = (partial(AsyncProvider, key_path=config.brain['key_path'],
                                          model_requests=config.brain.get('model_requests', {}),
-                                         model_key_paths=config.brain['model_key_paths'])
+                                         model_key_paths=config.brain['model_key_paths'], system_cache_prefixes=prefixes)
                                  if provider_factory is AsyncProvider else provider_factory)
         # Preflight trước khi tạo ledger/kho nhớ/provider: không dò nhóm khác khi thiếu.
         self.rates, self.model_groups = resolve_model_rates(config, pricing)
@@ -76,7 +78,6 @@ class RuntimeFactory:
             self.ledger.memory_policy = config.memory_policy
             self.memory_store = memory_store or MemoryStore(config.main_root / 'data/memory/v1', config.memory_policy)
             self.memory_store.cleanup()
-        self.catalog = load_profiles(config.root / config.brain.get('profiles_dir', 'profiles'))
         self.trace = trace or OperationalTrace(config.cost['trace_path'], group=config.cost.get('claude_group', 'claude_code'),
                                                pricing_version=pricing.get('pricing_version'), model_groups=self.model_groups)
 

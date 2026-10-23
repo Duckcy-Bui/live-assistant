@@ -26,7 +26,11 @@ def read_shop_key(key_path=SHOP_KEY_PATH):
 
 class AsyncProvider:
     def __init__(self, *, client=None, key_reader=None, timeout_factory=asyncio.timeout,
-                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None, model_key_paths=None):
+                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None, model_key_paths=None, system_cache_prefixes=()):
+        if (not isinstance(system_cache_prefixes, (list, tuple)) or len(system_cache_prefixes) > 4
+                or any(not isinstance(p, str) or not p.strip() for p in system_cache_prefixes)):
+            raise ValueError('Prefix cache không hợp lệ')
+        self.system_cache_prefixes = tuple(system_cache_prefixes)
         self.key_path = brain_key_path(key_path)
         self.model_key_paths = validate_model_key_paths({} if model_key_paths is None else model_key_paths)
         self.model_requests = validate_model_requests({} if model_requests is None else model_requests)
@@ -43,8 +47,10 @@ class AsyncProvider:
 
     async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160,
                      header_timeout_s=8, read_idle_timeout_s=30):
+        prefix = max((p for p in self.system_cache_prefixes
+                      if system == p or system.startswith(p + '\n\n')), key=len, default=None)
         body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens,
-                            model_requests=self.model_requests)
+                            model_requests=self.model_requests, system_cache_prefix=prefix)
         if len(history) > 8 or any(m.get("role") not in {"user", "assistant"} or
                                   not isinstance(m.get("content"), str) for m in history):
             raise ProviderError("invalid_history")

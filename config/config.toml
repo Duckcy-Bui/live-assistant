@@ -10,6 +10,7 @@ key_path = "~/.config/shopaikey/live-assistant.key"
 profiles_dir = "profiles"
 log_text = false
 save_frames = false
+cache_system_prompt = false # T5.40: chỉ bật sau probe cacheRead qua shop
 
 [brain.model_requests."claude-haiku-5-5"]
 # L-50: mặc định H5.5 cho lượt thường, thinking tắt. Không gửi temperature/top_p/top_k.

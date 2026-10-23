@@ -107,6 +107,8 @@ def parse_config(data, path):
         brain['model_key_paths'] = validate_model_key_paths(brain.get('model_key_paths', {}))
     except ValueError as exc:
         raise ConfigError(str(exc)) from None
+    if type(brain.get('cache_system_prompt', False)) is not bool:
+        raise ConfigError('brain.cache_system_prompt phải là boolean')
     profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()
     if not profiles.is_relative_to(root):
         raise ConfigError('brain.profiles_dir phải nằm trong dự án')
