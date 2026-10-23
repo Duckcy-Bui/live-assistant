@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:43:25 +0700.
+Cập nhật: 2026-10-23 17:46:57 +0700.
+
+## Đối chiếu mini cd03211 xong — 43c216f
+
+- **43c216fe2a131af895be4f1adfa98f820e7d68e1**, chỉ bổ sung docs/spec/t5.95-la-ui-copy-review.md. Pin **cd03211187fc560e517af389d4c7c2fc294e1fd0**. Câu báo/nút khớp ui-copy26; R03 vẫn xử lý đúng ở mã. Đã tách câu đầu trước cắt ≤160, tránh cắt dấu thập phân 3.5; CSS có clamp hai dòng. Chỉ đối chiếu mã, chưa thử UI thật.
+- **R06/P2:** mini-bridge49 nối (bị ngắt) sau câu trích, mini.js19/html20 đưa chung mn-cau; CSS43–45 clamp toàn vùng hai dòng nên có thể che dấu ngắt. Cần giữ dấu trạng thái thấy được ngoài phần câu bị cắt; chưa render nên không tuyên bố tái hiện Firefox.
+- **R07/P3:** regex bridge38 chỉ nhận dấu kết câu nếu tiếp ngay bằng trắng/hết chuỗi; ví dụ “Đã lưu.” Bạn có thể đóng hộp thoại. có dấu đóng nháy sau chấm đầu nên có thể lấy sang câu2. Cần đối chiếu câu đầu có nháy; chưa chạy test.
+- Đang gửi lead/voice/frontend kết quả và file:dòng. R01/R02/R04/R05 app/index cũ chưa có hash sửa nên vẫn mở; không dùng thay đổi mini để đóng. Diff/show check đạt, worktree sạch, 0đ; không code/test/API/GPU/877x/Firefox. Tiếp chờ bản sửa, không mở việc mới.
+- PROJECT-RULES ff003bf đã lên main theo lead17:43. Các bàn giao trước giữ nguyên; tin mời UI vẫn hai chỗ chờ M3, nháp user-guide chờ la-ui gộp/kiểm.
 
 ## PROJECT-RULES L-51–L-53 xong — ff003bf; chờ hash sửa UI
 

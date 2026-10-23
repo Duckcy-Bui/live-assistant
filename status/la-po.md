@@ -342,3 +342,5 @@
 - 2026-10-23 17:43:25 +0700 — XONG PROJECT-RULES theo lead 17:40: ff003bf35e0a04e2dda59fbeff53745e97bdc628, chỉ một file. Thêm ba dòng L-51/L-52/L-53; rút đoạn L-52 dài về dòng tóm tắt, cập nhật phạm vi tiêu đề đến L-53. Đã đối chiếu quyết định và README/license font trên la-ui: Be Vietnam Pro OFL 1.1, JetBrains Mono Apache 2.0 theo gói dùng. Diff/show check đạt, worktree sạch; không code/test/API/GPU/877x/Firefox, 0đ. Chờ hash sửa frontend/voice để rà chữ.
 
 - 2026-10-23 17:45:06 +0700 — ĐANG RÀ cd03211 theo lead17:43: câu báo mini, câu đầu/160ký tự/hai dòng và giữ dấu ngắt; chỉ đọc source và viết kết quả, không sửa code/test/UI/API.
+
+- 2026-10-23 17:46:57 +0700 — XONG rà cd03211 theo lead 17:43: 43c216fe2a131af895be4f1adfa98f820e7d68e1, chỉ bổ sung report. Câu báo đúng; R03 vẫn đóng ở mức mã; câu đầu đã tách rồi cắt ≤160, CSS hai dòng. Còn R06/P2 dấu bị ngắt cùng vùng line-clamp có thể bị che; R07/P3 kết câu trước dấu đóng nháy chưa nhận. Chỉ suy từ mã, chưa render/chạy test; R01/02/04/05 app cũ vẫn chờ hash. Diff/show đạt, worktree sạch, 0đ; không code/API/GPU/877x/Firefox.

@@ -577,3 +577,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Phát hiện source: shop_usage là tổng cộng dồn cả key, không có ngày shop. Note đề xuất day_basis local_window_cumulative_key, ngày ledger trước/sau GET; cần chốt rõ trước GO. Chưa viết transport đọc key/GET, chưa controller/server/slot thật.
 - Toàn phần mới UNRUN theo lead17:35. Chỉ git diff --check sạch; không pytest/import/CLI/API/GPU/server/Firefox. Lệnh tương lai khi được phép: CUDA_VISIBLE_DEVICES= .venv chính/bin/python -m pytest -q server/brain/test_t570_finalize.py (venv chính=/home/duckcy/work/live-assistant/.venv). Không lấy số test cũ làm PASS cho WIP này.
 - Review app T5.93 đã bàn giao7a337b8 và lên main; M1 dc3a237 kiểm lại đạt. Chờ M3 của frontend. File untracked t5.70-preflight.json cũ không dùng xin GO.
+
+### 2026-10-23 17:47:00 +0700 — day_basis theo lead17:45
+- Commit docs riêng 502b475d9b0b5f3908a14d691623d41d99f2be99, nhánh la-brain-t5.70-runner, cha cd961d0 (WIP code vẫn UNRUN/chưa gộp). Chỉ đổi T5.70-RUNNER.md.
+- T5.70/T5.40/OBS-A: usage-before ngay trước run đến usage-after sau drain, cùng key/ngày ledger giờ máy; qua nửa đêm từ chối. Đang chạy đổi ngày thì ngừng request mới, drain nốt, không reset baseline. Tiền/trần ngày lấy ledger, shop_day=null.
+- Diff check sạch; không test/API/GPU/server. Chờ M3 frontend; live binding vẫn chưa có GO.

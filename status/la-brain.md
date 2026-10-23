@@ -282,3 +282,5 @@
 - 2026-10-23 17:41:02 +0700 — WIP T5.70 cd961d0dcebdd37ba28c00b423c46d2672ea0462: chỉ viết t570_finalize + test giả (UNRUN), pin và note live binding. Chưa nối CLI/HTTP/controller thật, không API/GPU/server/test. Giữ live_binding_reviewed=false. Mốc viết này xong, chưa tuyên bố implementation đạt. Chờ M3 frontend để review khi có hash.
 
 - 2026-10-23 17:46:13 +0700 — START docs riêng: chốt day_basis/cửa sổ usage cho T5.70, T5.40 và OBS-A theo lead17:45; không đổi code, không test/API.
+
+- 2026-10-23 17:47:00 +0700 — DONE docs day_basis: 502b475d9b0b5f3908a14d691623d41d99f2be99, chỉ T5.70-RUNNER.md. Đối soát cùng key/ngày ledger giờ máy; tiền ngày lấy ledger. Diff check sạch, không test/API.
