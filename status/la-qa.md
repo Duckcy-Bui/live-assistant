@@ -317,3 +317,5 @@
 2026-10-23T17:43:53+07:00 — T5.94 review gốc đã commit 8d72161a50229b4e2f976dcae5a184f9629b598d (1cao/4vừa, 12unitPASS+CPUprobe). Bắt đầu kiểm sửa cd03211187fc560e517af389d4c7c2fc294e1fd0 bằng probe CPU; không Firefox/cổng/GPU/API.
 
 2026-10-23T17:46:18+07:00 — Xong kiểm T5.94 cd03211: 17/17 unit PASS54,26ms+CPU probes. CSP/SID/client+dedup/freshness/câu đầu wire đạt; còn2vừa ACK sai cmd vẫn nhận và nhãn ngắt còn trong clamp. Hash gitrevparse36ccd2341e4b9c55f82f1be46c2e0c839eca690f, report bench/T5.94-MINI-REVIEW.md; đã báo owner sửa, không Firefox/cổng/GPU/API.
+
+2026-10-23T17:47:42+07:00 — Xong review source smoke7a2e745, b8d789d0c5ed75a0319993247220744add6895de: atomicSpace/gate cải thiện; còn2rủi ro vừa waiter sau trigger/Escwait-dispatch khác evaluation,1thấp final chưa same-turn chặt. Không runtime/Firefox/test mới, đã gửi frontend/lead. T5.94 chờ owner sửa ACKcmd+nhãnngắt.
