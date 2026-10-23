@@ -170,3 +170,43 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 /* T5.83: đánh dấu thẻ G2 (chỉ khi ?do_g2=1) */
 .g2-cau-tiep { margin: 4px 0; font-weight: 600; }
 #g2-ban-chep { box-sizing: border-box; width: 100%; font: 0.9em var(--so-font); padding: 4px 6px; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: var(--chu); }
+
+/* T5.92 (L-53 artboard 3 "Cài đặt", docs/design/ui-l53): token màu chỉ trong khung Cài đặt; la-ui thống nhất toàn trang sau. */
+.l53-cd {
+  /* T5.91: bí danh của token toàn trang (style.css :root), giữ tên --l53-* của T5.92 */
+  --l53-nen: var(--nen); --l53-khung: var(--khoi); --l53-o: var(--o); --l53-vien: var(--vien); --l53-vien2: var(--vien-nhat);
+  --l53-chu: var(--chu); --l53-phu: var(--phu); --l53-nghe: var(--nghe); --l53-nghe2: var(--nhan); --l53-tren-nghe: var(--nut-chinh-chu);
+  --l53-noi: var(--noi);
+  background: var(--l53-nen); color: var(--l53-chu); border-color: var(--l53-vien2); border-radius: 16px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+.l53-cd .cd-dau { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 4px; }
+.l53-cd .cd-dau h2 { margin: 0; font-size: 20px; font-weight: 700; flex: 1; }
+.l53-cd .cd-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0; }
+.l53-cd .cd-the { background: var(--l53-khung); border: 1px solid var(--l53-vien2); border-radius: 16px; padding: 18px;
+  display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.l53-cd .cd-the h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.l53-cd .cd-o { display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.l53-cd .cd-o legend { padding: 0; margin-bottom: 6px; }
+.l53-cd .cd-hang { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.l53-cd .cd-ghi { margin: 0; font-size: 14px;   /* bản vẽ 13px; T5.31 đặt tối thiểu 0.85rem */ color: var(--l53-phu); }
+.l53-cd .cd-trang-thai { margin: 0; font-size: 14px; }
+.l53-cd select { height: 44px; background: var(--l53-nen); color: var(--l53-chu); border: 1px solid var(--l53-vien);
+  border-radius: 10px; padding: 0 10px; font-size: 15px; font-family: inherit; max-width: 100%; }
+.l53-cd button { min-height: 44px; border-radius: 10px; font-size: 15px; font-family: inherit; padding: 0 16px; cursor: pointer; }
+.l53-cd .cd-chinh { background: var(--l53-nghe); color: var(--l53-tren-nghe); border: none; font-weight: 700; }
+.l53-cd .cd-phu { background: var(--l53-o); color: var(--l53-chu); border: 1px solid var(--l53-vien); }
+.l53-cd button:disabled { opacity: 0.5; cursor: not-allowed; }
+.l53-cd button:focus-visible, .l53-cd select:focus-visible, .l53-cd input:focus-visible { outline: 2px solid var(--l53-nghe2); outline-offset: 2px; }
+.l53-cd .cd-chon { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 15px; }
+.l53-cd .cd-chon input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.l53-cd .cd-2cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 14px; }
+.l53-cd .cd-so { font-family: 'JetBrains Mono', monospace; font-size: 15px; }
+.l53-cd .cd-thanh { height: 8px; border-radius: 999px; background: var(--l53-vien2); overflow: hidden; }
+.l53-cd #cd-thanh-day { width: 0; height: 100%; background: var(--l53-nghe); }
+.l53-cd #cd-thanh-day.canh-bao { background: var(--l53-noi); }
+.l53-cd .cd-phim { display: grid; grid-template-columns: 1fr max-content; gap: 8px 12px; margin: 0; font-size: 14px; }
+.l53-cd .cd-phim dd { margin: 0; }
+.l53-cd kbd { font-family: 'JetBrains Mono', monospace; font-size: 14px; padding: 2px 6px; border-radius: 6px;
+  background: var(--l53-o); border: 1px solid var(--l53-vien); }
+.l53-cd .thong-bao { color: var(--l53-nghe2); }

@@ -224,32 +224,90 @@
       <button id="gn-xac-nhan-co" type="button">Xóa ghi chú</button> <button id="gn-xac-nhan-khong" type="button">Giữ lại</button></p>
   </details>
 
-  <details id="cai-dat" class="khoi" hidden>
+  <details id="cai-dat" class="khoi l53-cd" hidden>
     <summary>Cài đặt</summary>
-    <p class="ghi-chu">Cài đặt được lưu trong máy. “Về mặc định” bỏ các thay đổi tại đây và dùng lại cấu hình ban đầu.</p>
-    <dl class="so-do">
-      <dt id="cd-giong-nhan"><label for="cd-giong">Giọng VieNeu trong máy</label></dt>
-      <dd id="cd-giong-o"><select id="cd-giong"></select> <span id="cd-giong-chu" class="ghi-chu"></span></dd>
-      <dt id="cd-model-nhan"><label for="cd-model">Model trả lời lượt thường</label></dt>
-      <dd id="cd-model-o"><select id="cd-model"></select> <span id="cd-model-chu" class="ghi-chu"></span>
-        <span class="ghi-chu">Ước tính chỉ gồm tiền model cho một lần gọi, chưa gồm giọng đọc và lần gọi dự phòng. Ảnh hoặc câu dài có thể tốn hơn. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo.</span></dd>
-      <dt>Giữ máy thức khi phiên bật</dt>
-      <dd>
-        <label><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa</label><br>
-        <label><input type="radio" name="cd-giu-thuc" value="idle+suspend"> Chặn tự ngủ và tự khóa do không dùng</label><br>
-        <label><input type="radio" name="cd-giu-thuc" value="off"> Không giữ máy thức</label>
-        <span id="cd-giu-thuc-chu" class="ghi-chu"></span>
-      </dd>
-      <dt>Lệnh nói</dt>
-      <dd><label><input type="checkbox" id="cd-lenh-noi"> Bật lệnh nói (ví dụ “dừng phiên”, “đổi hồ sơ”)</label>
-        <span class="ghi-chu">Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý.</span></dd>
-      <dt id="cd-dung-thu-nhan" hidden>Nhật ký dùng thử</dt>
-      <dd id="cd-dung-thu-o" hidden><label><input type="checkbox" id="cd-dung-thu"> Hiện khung Nhật ký dùng thử</label>
-        <span class="ghi-chu">Chỉ ẩn hoặc hiện khung trên trình duyệt này. Ẩn khung không dừng ghi thời gian; muốn nghỉ, bấm “Nghỉ” trước.</span></dd>
-      <dt>Tự quan sát</dt><dd id="cd-quan-sat">–</dd>
-      <dt>Ghi nhớ qua các buổi</dt><dd id="cd-ghi-nho">–</dd>
-    </dl>
-    <div class="nut"><button id="cd-luu" type="button">Lưu cài đặt</button> <button id="cd-mac-dinh" type="button">Về mặc định</button></div>
+    <!-- T5.92 (L-53 artboard 3, docs/design/ui-l53/Settings.dc.html): giữ nguyên các id cd-* cũ; câu chữ nháp, chốt theo ui-copy (T5.95). -->
+    <div class="cd-dau">
+      <button id="cd-ve-phien" type="button" class="cd-phu">← Về phiên</button>
+      <h2 id="cd-tieu-de">Cài đặt</h2>
+      <button id="cd-luu" type="button" class="cd-chinh">Lưu cài đặt</button>
+    </div>
+    <p class="cd-ghi">Cài đặt được lưu trong máy. “Về mặc định” bỏ các thay đổi tại đây và dùng lại cấu hình ban đầu.</p>
+    <div class="cd-luoi">
+      <section class="cd-the" aria-labelledby="cd-h-model">
+        <h3 id="cd-h-model">Model trả lời</h3>
+        <div class="cd-o" id="cd-model-nhan-o">
+          <label id="cd-model-nhan" for="cd-model">Lượt thường</label>
+          <div id="cd-model-o"><select id="cd-model"></select>
+            <p id="cd-model-chu" class="cd-ghi"></p>
+            <p class="cd-ghi">Ước tính chỉ gồm tiền model cho một lần gọi, chưa gồm giọng đọc và lần gọi dự phòng. Ảnh hoặc câu dài có thể tốn hơn. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo.</p></div>
+        </div>
+        <div class="cd-o">
+          <span>Khi nói “nghĩ kỹ”</span>
+          <p id="cd-model-ky" class="cd-ghi">Theo cấu hình máy chủ.</p>
+        </div>
+        <p class="cd-ghi">Model được báo đúng ở mỗi câu trả lời.</p>
+      </section>
+
+      <section class="cd-the" aria-labelledby="cd-h-giong">
+        <h3 id="cd-h-giong">Giọng đọc</h3>
+        <div class="cd-o">
+          <label id="cd-giong-nhan" for="cd-giong">Giọng chính (trong máy)</label>
+          <div id="cd-giong-o" class="cd-hang"><select id="cd-giong"></select>
+            <button id="cd-nghe-thu" type="button" class="cd-phu">Nghe thử</button></div>
+          <p id="cd-giong-chu" class="cd-ghi"></p>
+          <p id="cd-nghe-thu-chu" class="cd-ghi" role="status"></p>
+        </div>
+        <p class="cd-ghi">Khi giọng trong máy lỗi, dùng giọng dự phòng của ShopAIKey (gpt-4o-mini-tts): chữ câu trả lời được gửi tới ShopAIKey.</p>
+      </section>
+
+      <section class="cd-the" aria-labelledby="cd-h-tien">
+        <h3 id="cd-h-tien">Chi phí</h3>
+        <div class="cd-2cot">
+          <div><span class="cd-ghi">Trần mỗi ngày</span><div id="cd-tran" class="cd-so">—</div></div>
+          <div><span class="cd-ghi">Đã dùng hôm nay</span><div id="cd-da-dung" class="cd-so">—</div></div>
+        </div>
+        <div class="cd-thanh" aria-hidden="true"><div id="cd-thanh-day"></div></div>
+        <p class="cd-ghi">Cảnh báo ở 80%. Chạm trần thì phiên vẫn bật nhưng chưa thể trả lời.</p>
+      </section>
+
+      <section class="cd-the" aria-labelledby="cd-h-qs">
+        <h3 id="cd-h-qs">Tự quan sát và nhớ</h3>
+        <div class="cd-o"><span>Tự quan sát màn hình</span>
+          <p class="cd-ghi">Trợ lý tự lên tiếng khi màn hình đổi đáng kể.</p>
+          <p id="cd-quan-sat" class="cd-trang-thai">–</p></div>
+        <div class="cd-o"><span>Nhớ qua các buổi</span>
+          <p class="cd-ghi">Lưu tóm tắt cuối buổi theo từng hồ sơ; bạn xem và duyệt trước khi lưu.</p>
+          <p id="cd-ghi-nho" class="cd-trang-thai">–</p></div>
+      </section>
+
+      <section class="cd-the" aria-labelledby="cd-h-may">
+        <h3 id="cd-h-may">Máy và quyền riêng tư</h3>
+        <fieldset class="cd-o"><legend>Giữ máy thức khi phiên bật</legend>
+          <label class="cd-chon"><input type="radio" name="cd-giu-thuc" value="suspend"> Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa</label>
+          <label class="cd-chon"><input type="radio" name="cd-giu-thuc" value="idle+suspend"> Chặn tự ngủ và tự khóa do không dùng</label>
+          <label class="cd-chon"><input type="radio" name="cd-giu-thuc" value="off"> Không giữ máy thức</label>
+          <p id="cd-giu-thuc-chu" class="cd-ghi"></p>
+        </fieldset>
+        <label class="cd-chon"><input type="checkbox" id="cd-lenh-noi"> Lệnh bằng giọng nói (ví dụ “dừng phiên”, “đổi hồ sơ”)</label>
+        <p class="cd-ghi">Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý.</p>
+        <div id="cd-dung-thu-nhan" hidden></div>
+        <div id="cd-dung-thu-o" hidden><label class="cd-chon"><input type="checkbox" id="cd-dung-thu"> Hiện khung Nhật ký dùng thử</label>
+          <p class="cd-ghi">Chỉ ẩn hoặc hiện khung trên trình duyệt này. Ẩn khung không dừng ghi thời gian; muốn nghỉ, bấm “Nghỉ” trước.</p></div>
+        <p class="cd-ghi">Mặc định không lưu hình màn hình trên máy. Chỉ chia sẻ một cửa sổ, không chia sẻ cả màn hình.</p>
+      </section>
+
+      <section class="cd-the" aria-labelledby="cd-h-phim">
+        <h3 id="cd-h-phim">Phím tắt</h3>
+        <dl class="cd-phim">
+          <dt>Tạm dừng / tiếp tục nghe</dt><dd><kbd>Super+Alt+L</kbd></dd>
+          <dt>Tạm dừng / tiếp tục nhìn</dt><dd><kbd>Super+Alt+V</kbd></dd>
+          <dt>Hủy câu trả lời</dt><dd><kbd>Esc</kbd></dd>
+        </dl>
+        <p class="cd-ghi">Super+Alt+L và Super+Alt+V là phím của GNOME, chỉ dùng được sau khi đã gán (xem Hướng dẫn). Esc dùng ngay trên trang.</p>
+      </section>
+    </div>
+    <div class="nut"><button id="cd-mac-dinh" type="button" class="cd-phu">Về mặc định</button></div>
     <p id="cd-thong-bao" class="thong-bao" role="status"></p>
   </details>
 

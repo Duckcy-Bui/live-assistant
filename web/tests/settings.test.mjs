@@ -30,3 +30,63 @@ test('T5.57: model chỉ dùng làm nguồn dự phòng không vào ô chọn mo
   assert.deepEqual(modelChoChon(ds).map((m) => m.id), ['a', 'c']);
   assert.deepEqual(modelChoChon(undefined), []);
 });
+
+// ---------- T5.92/T5.93 (L-53): khung Cài đặt mới ----------
+import { chuNgheThu, chuTien, CAU_NGHE_THU, NGHE_THU_CACH_MS, taoCaiDat } from '../settings.js';
+
+test('chuNgheThu theo mã máy chủ; mã lạ thì câu chung, không hiện mã', () => {
+  assert.equal(chuNgheThu({ ok: true }), 'Đang phát câu nghe thử.');
+  assert.match(chuNgheThu({ ok: false, code: 'busy' }), /đang nói/);
+  assert.match(chuNgheThu({ ok: false, code: 'rate_limited' }), /vài giây/);
+  assert.match(chuNgheThu({ ok: false, code: 'tts_local_unavailable' }), /chưa sẵn sàng/);
+  assert.equal(chuNgheThu({ ok: false, code: 'xyz' }), 'Chưa nghe thử được. Thử lại sau.');
+});
+
+test('chuTien: số máy chủ, cảnh báo từ 80%, thiếu số thì "—"', () => {
+  assert.deepEqual(chuTien({ tran_vnd: 20000, da_dung_vnd: 3456 }),
+    { tran: '20.000đ', daDung: '3.456đ (17%)', pct: 17.28, canhBao: false });
+  assert.equal(chuTien({ tran_vnd: 20000, da_dung_vnd: 16000 }).canhBao, true);
+  assert.equal(chuTien({ tran_vnd: 20000, da_dung_vnd: 25000 }).pct, 100);
+  assert.deepEqual(chuTien(null), { tran: '—', daDung: '—', pct: null, canhBao: false });
+});
+
+function giaDom() {
+  const el = {};
+  const $ = (id) => (el[id] ??= { id, hidden: false, disabled: false, textContent: '', value: '', open: true, style: {},
+    classList: { toggle(c, on) { this[c] = on; } }, append() {} });
+  globalThis.document = { querySelectorAll: () => [] };
+  return { el, $ };
+}
+
+test('Nghe thử: gửi tts_preview với giọng ở ô (rỗng = null), khoá nút, nhận kết quả đúng request_id', () => {
+  const { el, $ } = giaDom();
+  const gui = [];
+  const cd = taoCaiDat({ $, gui: (m) => gui.push(m) });
+  $('cd-giong').value = 'Mai Anh';
+  el['cd-nghe-thu'].onclick();
+  assert.deepEqual({ ...gui[0], request_id: 'x' }, { type: 'tts_preview', request_id: 'x', voice: 'Mai Anh', text: CAU_NGHE_THU });
+  assert.equal(el['cd-nghe-thu'].disabled, true);
+  assert.equal(cd.nhanNgheThu({ request_id: 'khac', ok: true }), false);
+  assert.equal(cd.nhanNgheThu({ request_id: gui[0].request_id, ok: false, code: 'busy' }), true);
+  assert.match(el['cd-nghe-thu-chu'].textContent, /đang nói/);
+  $('cd-giong').value = '';
+  el['cd-nghe-thu'].onclick();
+  assert.equal(gui[1].voice, null);
+  assert.ok(NGHE_THU_CACH_MS >= 3000);
+});
+
+test('Về phiên đóng khung (hoặc gọi veVePhien); capNhatTien vẽ thanh và cảnh báo', () => {
+  const { el, $ } = giaDom();
+  const cd = taoCaiDat({ $, gui: () => {} });
+  el['cd-ve-phien'].onclick();
+  assert.equal(el['cai-dat'].open, false);
+  let goi = 0;
+  const { el: el2, $: $2 } = giaDom();
+  taoCaiDat({ $: $2, gui: () => {}, veVePhien: () => goi++ });
+  el2['cd-ve-phien'].onclick();
+  assert.equal(goi, 1);
+  cd.capNhatTien({ tran_vnd: 20000, da_dung_vnd: 17000 });
+  assert.equal(el['cd-da-dung'].textContent, '17.000đ (85%)');
+  assert.equal(el['cd-thanh-day'].style.width, '85%');
+  assert.equal(el['cd-thanh-day'].classList['canh-bao'], true);
+});

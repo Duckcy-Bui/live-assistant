@@ -31,7 +31,34 @@ export function chuApDung(applied, khoaVuaDoi) {
   return `Đã lưu cài đặt. ${phan[0].toUpperCase()}${phan.slice(1)} chưa có hiệu lực ở phiên này.`;
 }
 
-export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
+// T5.92/T5.93 (L-53): "Nghe thử" giọng. Câu cố định nháp, chờ la-po chốt vào ui-copy (T5.95). Máy chủ chỉ đọc bằng VieNeu
+// trong máy (0đ), tối đa 1 lần/3 s, chỉ khi phiên không đang nói (voice.md mục 17).
+export const CAU_NGHE_THU = 'Xin chào, đây là giọng đọc của trợ lý Live Assistant.';
+export const NGHE_THU_CACH_MS = 3000;
+const LOI_NGHE_THU = {
+  busy: 'Trợ lý đang nói hoặc đang nghe bạn. Thử lại khi phiên rảnh.',
+  rate_limited: 'Vừa nghe thử xong. Chờ vài giây rồi thử lại.',
+  tts_local_unavailable: 'Giọng trong máy chưa sẵn sàng. Chưa thể nghe thử.',
+  no_local_tts: 'Máy chủ không có giọng trong máy để nghe thử.',
+  bad_voice: 'Giọng này không có trong danh sách.',
+  unsupported: 'Máy chủ chưa hỗ trợ nghe thử.',
+};
+export function chuNgheThu(m) {
+  if (m?.ok) return 'Đang phát câu nghe thử.';
+  return LOI_NGHE_THU[m?.code] ?? 'Chưa nghe thử được. Thử lại sau.';
+}
+
+// Chi phí trong ngày (L-35/L-43): số của máy chủ (tin cost), trang không tự tính. Cảnh báo từ 80%.
+const dong = (x) => `${Math.round(x).toLocaleString('vi-VN')}đ`;
+export function chuTien(t) {
+  const tran = typeof t?.tran_vnd === 'number' && t.tran_vnd > 0 ? t.tran_vnd : null;
+  const da = typeof t?.da_dung_vnd === 'number' && t.da_dung_vnd >= 0 ? t.da_dung_vnd : null;
+  const pct = tran !== null && da !== null ? Math.min(100, (da / tran) * 100) : null;
+  return { tran: tran === null ? '—' : dong(tran), daDung: da === null ? '—' : dong(da) + (pct === null ? '' : ` (${Math.round(pct)}%)`),
+    pct, canhBao: pct !== null && pct >= 80 };
+}
+
+export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
   let st = null;            // welcome.settings / settings_result.settings
   let cong = { quanSat: false, ghiNho: false };
   const cho = new Map();    // request_id → khoá đã gửi
@@ -105,6 +132,23 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
   };
   $('cd-mac-dinh').onclick = () => guiDoi(Object.fromEntries((st?.overridden ?? []).map((k) => [k, null])));
 
+  // "← Về phiên": đóng khung Cài đặt (la-ui có thể truyền veVePhien để chuyển màn hình).
+  $('cd-ve-phien').onclick = () => {
+    if (veVePhien) veVePhien();
+    else $('cai-dat').open = false;
+  };
+
+  // Nghe thử: giọng đang chọn ở ô (chưa cần lưu); "Theo cấu hình" = null, máy chủ đọc bằng giọng hiện tại của phiên.
+  const choNgheThu = new Set();
+  $('cd-nghe-thu').onclick = () => {
+    const rid = `nt${Date.now().toString(36)}${dem++}`;
+    choNgheThu.add(rid);
+    $('cd-nghe-thu').disabled = true;
+    setTimeout(() => { $('cd-nghe-thu').disabled = false; }, NGHE_THU_CACH_MS);
+    $('cd-nghe-thu-chu').textContent = 'Đang chuẩn bị câu nghe thử…';
+    gui({ type: 'tts_preview', request_id: rid, voice: $('cd-giong').value || null, text: CAU_NGHE_THU });
+  };
+
   return {
     batDau(s, c) { st = s ?? null; cong = c; $('cai-dat').hidden = !st; ve(); },
     nhanKetQua(m) {
@@ -121,6 +165,20 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
       else bao(m.message ? `Chưa lưu: ${m.message.replace(/\.$/, '')}.` : 'Chưa lưu được cài đặt. Kiểm tra lựa chọn rồi thử lại.');
       nhatKy(`Cài đặt: ${m.ok ? 'đã lưu' : 'chưa lưu được'} (${khoa.map((k) => TEN_KHOA[k] ?? k).join(', ')}).`);
       return true;
+    },
+    // tts_preview_result {request_id, ok, code}: app chuyển vào đây (T5.93).
+    nhanNgheThu(m) {
+      if (!choNgheThu.delete(m?.request_id)) return false;
+      $('cd-nghe-thu-chu').textContent = chuNgheThu(m);
+      return true;
+    },
+    // {tran_vnd, da_dung_vnd} từ tin cost của máy chủ; thiếu thì giữ "—".
+    capNhatTien(t) {
+      const c = chuTien(t);
+      $('cd-tran').textContent = c.tran;
+      $('cd-da-dung').textContent = c.daDung;
+      $('cd-thanh-day').style.width = `${c.pct ?? 0}%`;
+      $('cd-thanh-day').classList.toggle('canh-bao', c.canhBao);
     },
     soDo: () => (st ? { revision: st.revision, values: st.values, overridden: st.overridden, applied: st.applied } : null),
     // T5.44 (ui-copy 20): model lượt thường theo giá trị máy chủ đã lưu, tên theo danh sách của brain.
