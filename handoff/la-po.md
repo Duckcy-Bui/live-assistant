@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:50:02 +0700.
+Cập nhật: 2026-10-23 14:55:01 +0700.
+
+## P2 T5.67 đã được QA sửa; đã đối chiếu chỉ đọc
+
+- Hash **ac7dc148d144ba2bdd782dd81eb29e3826cd4ac0**: kiểm assistant_done có turn đúng int dương, tám biến thể sai vào lỗi nguồn và chặn ngày đạt dù30lượt khác đủ; cost tổng turn=null vẫn giữ. Đã đọc diff implementation và hai test bổ sung.
+- Cập nhật status/la-po-t5.67-review.md: đóng P2 ở mức mã/test, không khẳng định đã lênmain hoặc nghiệm thu.32unittest CPU PASS0,057s là số QA báo, không chạy lại. Không sửa code, không commit file điều phối.
+- Tiếp: báo lead/QA kết quả đối chiếu; lead tự gộp. Chỉdocs/đọc,0đ; không test/app/API/GPU/Firefox. T5.80 bản cuối f9281c8, L-51 d9df533 đã gửi như phần dưới.
 
 ## T5.80 bản cuối và review T5.67 đã xong
 

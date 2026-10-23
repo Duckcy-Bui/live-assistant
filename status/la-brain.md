@@ -228,3 +228,5 @@
 - 2026-10-23T14:37:18+07:00 — DONE T5.79 b4b7cc74ede3e1ddce4e9cdfd287da368d9f18b3: plan+audit69SHA+10unittest PASS0,034s, tái lậpJSONkhớp. F no-header có shop tăng; kịch bản input-bound trừ output vẫn không khớp±10%. Không đổi ledger/default/API. START kiểm observe/cursor T5.76 theo lead14:18 trên nhánh mới main6325950.
 
 - 2026-10-23T14:41:00+07:00 — T5.86 note/test hiện trạng ca57c2c8b00932ad0bf5b7f92e8f0ff9eae32df1, 2test CPU PASS0,125s. Chỉ JPEG đổi/cùngrevision/diffbp1 cũng bỏquan sátvẫn tính tiền. Không đổi runtime. START T5.85 theoL51; T5.86contract/code làm sau.
+
+- 2026-10-23T14:54:32+07:00 — DONE prototype T5.85 2fe59d00103ebe0b55038aacea85921aa8125be7: collect_late_headers=false; thuheader30s khireserve<=40, user8/12s/pool4/ngày giữ nguyên. 37test+50subtest PASS4,96s, off-equivalence13/13. Dữliệuthật recoverable=null, G2cóthể0–5; khôngAPI. TiếpcontractT5.86.
