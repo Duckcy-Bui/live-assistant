@@ -1,14 +1,14 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 13:42
+Cập nhật: 2026-10-23 14:10
 
-## Đang làm: chờ việc; MÁY YÊN từ 13:13 (G2): không GPU/8770/Firefox/API/test nặng tới khi la-lead báo xong
+## Đang làm: chờ việc. G2 xong 14:01; được test CPU; CHƯA GPU/8770/Firefox/API tới khi chủ dự án tắt máy chủ
 - T5.72 xong: 2de7a42 (sửa textnorm) + 6a94128 (test hiện trạng) + 7fc7024 (rủi ro "3 100"); gộp sau G2 theo thứ tự đó. Việc sau: TP. HCM, v.v., URL dài.
 - T5.68 = 50ff445 + 8bb6a9a (đã rebase; thay 7161df8 + d2bbda4), gộp sau G2: docs/spike/t5.68-commit-reuse.md; cờ [voice] commit_reuse_tail_voice_ms (mặc định 0); trường đo stt_source/stt_wait_ms. Treo: sau G2 lấy g = turn_final_ms − speech_end_ms của lượt key để điền tiết kiệm thật; la-brain chép thêm trường vào timing (server/brain/session.py:515).
 - T5.71 xong 9e44c4a: `.venv/bin/python -m server.voice.spike.wer_compare <cũ.json> <mới.json>` (chỉ số + mã câu); test server/voice/tests/test_wer_compare.py.
 - T5.65 (la-frontend) kiểm lại c8c3c28: đạt.
 - Treo: nghe thử first_clause_min_chars 25→10 sau G2 (T5.58).
-- Việc sau G2 (la-lead 13:48): `server/voice/tests/conftest.py:34` has_gpu() chỉ kiểm `nvidia-smi -L`, không xét CUDA_VISIBLE_DEVICES, nên `CUDA_VISIBLE_DEVICES=` vẫn chạy fixture real_stt (`test_stt.py:107`) và thử nạp Whisper (đã thấy 2 lỗi lúc 13:32). Sửa: CUDA_VISIBLE_DEVICES rỗng hoặc '-1' thì has_gpu() = False; thêm pytest_collection_modifyitems tự skip mọi test `@pytest.mark.gpu` khi không có GPU (marker gpu đã đăng ký ở conftest.py:16). Test: chạy test_stt với `CUDA_VISIBLE_DEVICES=` phải ra skip, không error, không nạp model.
+- T5.75 xong c06a3a6: conftest gpu_hidden()/has_gpu() + tự skip test @pytest.mark.gpu; test_gpu_gate.py.
 - Test T5.68: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -m "not gpu" server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py server/voice/tests/test_vad.py`
 
 ## Việc cũ
