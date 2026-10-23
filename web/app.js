@@ -11,6 +11,7 @@ import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-
 import { taoCaiDat } from './settings.js';
 import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
+import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from './canh-bao-tien.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -764,6 +765,25 @@ let tinhNang = { barge_in: true };      // welcome.features
 let tamThoi = null;                     // "Đã gửi câu hỏi." / "Đã hủy câu trả lời" tới khi state đổi
 let luotHienTai = null;
 const thongTinLuot = new Map();         // turn → {think_hard, draft, answered_by} (turn_info của brain)
+// T5.44: trần tiền ngày. Tin cost là nguồn chính (today/day_cap); notice budget_80/100 và state budget_paused bổ sung.
+// Brain gửi cost trước rồi mới gửi notice, nên mỗi tin cost đặt lại mức theo notice.
+let chiPhiCuoi = null;
+let mucTranThongBao = null;
+let modelCuoi = null;                   // cost.last.llm_model của lượt gần nhất
+
+function mucTranHienTai() {
+  return mucCaoNhat(mucTheoChiPhi(chiPhiCuoi), mucTranThongBao, trangThaiXuLy === 'budget_paused' ? 'cham' : null);
+}
+
+function veTranTien() {
+  const muc = mucTranHienTai();
+  $('den-tran-tien').textContent = muc ? CAU_TRAN[muc] : '';
+  $('den-tran-tien').hidden = !muc;
+}
+
+function veModel() {
+  $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel);
+}
 
 function veXuLy() {
   let chu;
@@ -792,14 +812,17 @@ function veXuLy() {
   const draft = cho.turn !== null ? thongTinLuot.get(cho.turn)?.draft : null;
   const soan = draft === 'drafting' ? 'Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp.'
     : draft === 'limit' ? 'Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi.'
-    : phien === 'active' && trangThaiXuLy === 'budget_paused'
+    : phien === 'active' && mucTranHienTai() === 'cham'
       ? 'Nghe/nhìn giữ theo lựa chọn hiện tại. Không có cuộc gọi API trả tiền mới. Bạn vẫn có thể tạm dừng hoặc Dừng phiên.' : '';
   $('soan-nen').textContent = soan;
   $('soan-nen').hidden = !soan;
+  veTranTien();
 }
 
-// Câu chữ cho notice theo code (ui-copy mục 4–5). Code có số liệu (budget_80/100) dùng message của máy chủ.
+// Câu chữ cho notice theo code (ui-copy mục 4–5; budget_80/100 theo mục 16).
 const CAU_THONG_BAO = {
+  budget_80: CAU_TRAN.gan,
+  budget_100: CAU_TRAN.cham,
   budget_insufficient: 'Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời.',
   budget_unknown: 'Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền.',
   llm_drain_incomplete: 'Chi phí chưa được xác nhận đủ. Đang tạm tính cả khoản dự phòng; cần đối soát với shop.',
@@ -1018,6 +1041,7 @@ const ketNoi = new KetNoi({
         if (m.state) trangThaiXuLy = m.state;
         nhanGiuThuc(m.keep_awake);
         caiDat.batDau(m.settings, { quanSat: !!m.observe?.available, ghiNho: !!m.memory?.available });
+        veModel();
         veXuLy();
         break;
       }
@@ -1037,6 +1061,7 @@ const ketNoi = new KetNoi({
         break;
       case 'settings_result':
         caiDat.nhanKetQua(m);
+        veModel();
         break;
       case 'turn_info': {
         const cu = thongTinLuot.get(m.turn) ?? {};
@@ -1161,6 +1186,11 @@ const ketNoi = new KetNoi({
       case 'cost':
         bangTien.nhanCost(m);
         veChiPhi(m);
+        chiPhiCuoi = m;
+        mucTranThongBao = null;
+        if (typeof m.last?.llm_model === 'string') modelCuoi = m.last.llm_model;
+        veTranTien();
+        veModel();
         dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };
         break;
       case 'profile':
@@ -1176,6 +1206,10 @@ const ketNoi = new KetNoi({
         const chu = cauThongBao(m);
         thongBao(chu);
         dem.notice = [...(dem.notice ?? []), m.code].slice(-20);
+        if (mucTheoThongBao(m.code)) {
+          mucTranThongBao = mucCaoNhat(mucTranThongBao, mucTheoThongBao(m.code));
+          veXuLy();
+        }
         nhatKy(chu);
       }
         break;
@@ -1332,6 +1366,8 @@ function soDo() {
     bangTien: bangTien.soDo(),
     conTro: kiemCT.ketQua,
     caiDat: caiDat.soDo(),
+    tranTien: mucTranHienTai(),
+    model: $('den-model').textContent,
     kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,

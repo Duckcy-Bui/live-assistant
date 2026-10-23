@@ -353,6 +353,7 @@ PROFILES = [
     {"id": "chung", "name": "Chung"},
 ]
 DEFAULT_PROFILE = "chung"
+DAY_CAP_GIA = 20000            # trần tiền ngày giả (L-43: 20.000đ/ngày cho cả team khi dev)
 VOICE_STOP_SESSION = ("dừng phiên", "kết thúc phiên")  # L-10
 
 
@@ -400,6 +401,7 @@ class FakeBrain:
         self.profile = next(p for p in PROFILES if p["id"] == DEFAULT_PROFILE)
         self.history: list[dict] = []
         self.cost_session = 0.0
+        self.today = 0.0          # T5.44: tiền hôm nay giả (đổi bằng câu gõ "giả lập gần trần"/"giả lập hết tiền")
         self.cost_rows: dict[int, dict] = {}
         self._task: asyncio.Task | None = None
         self._cancel_reason = "error"
@@ -598,11 +600,15 @@ class FakeBrain:
     async def on_client(self, msg: dict) -> None:
         t = msg.get("type")
         if t == "text_in":
-            if msg["text"].strip().lower() == "giả lập hết tiền":
-                # Test L-34: chạm trần tiền ngày thì chỉ ngừng gọi API trả tiền và báo; phiên vẫn bật.
-                await self.ctx.send({"type": "notice", "level": "error", "code": "budget_100",
-                                     "message": "Đã hết ngân sách API phát triển hôm nay: 20.000đ. Đã dừng gọi API thật."})
-                await self.ctx.send({"type": "state", "state": "budget_paused", "turn": None, "t_ms": now_ms()})
+            lenh = msg["text"].strip().lower()
+            if lenh in ("giả lập gần trần", "giả lập hết tiền", "giả lập đặt lại tiền"):
+                # T5.44: tiền hôm nay tới 80% trần / chạm trần / về 0. Như brain thật (_send_cost): cost trước, notice
+                # sau. Test L-34: chạm trần thì chỉ ngừng gọi API trả tiền và báo; phiên vẫn bật.
+                self.today = {"giả lập gần trần": DAY_CAP_GIA * 0.8, "giả lập hết tiền": float(DAY_CAP_GIA)}.get(lenh, 0.0)
+                await self.ctx.send(self._cost(None))
+                await self._budget_notice()
+                if lenh == "giả lập hết tiền":
+                    await self.ctx.send({"type": "state", "state": "budget_paused", "turn": None, "t_ms": now_ms()})
                 return
             if msg["text"].strip().lower() in VOICE_STOP_SESSION:
                 # Bản giả coi câu gõ như lệnh nói, để thử đường ctx.stop_session(by="voice").
@@ -691,6 +697,9 @@ class FakeBrain:
             await self.ctx.send({"type": "notice", "level": "info", "code": "thinking_deep",
                                  "message": "Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng."})   # như brain thật
         answer = f"Mình nghe: {user_text}. Đây là câu trả lời giả số {turn}. Không có model thật nào được gọi."
+        if self.today >= DAY_CAP_GIA:
+            # L-47: đã chạm trần thì không gọi model trả tiền; câu báo 0đ vẫn đọc bằng giọng trong máy.
+            answer = "Đã chạm trần tiền hôm nay. Chưa thể trả lời câu hỏi mới."
         speech = None
         first_token_ms = None
         try:
@@ -730,8 +739,18 @@ class FakeBrain:
             "failed_segs": [0] if "lỗi giọng" in user_text.lower() else ([] if res is not None else None)})
         # Như brain thật: tiền TTS có thể đến muộn → gửi dòng chưa xong, rồi cập nhật đè cùng lượt.
         await self.ctx.send(self._cost(turn, frame is not None, completed=False))
+        await self._budget_notice()
         asyncio.get_running_loop().call_later(0.05, lambda: asyncio.ensure_future(
             self.ctx.send(self._cost(turn, frame is not None, completed=True))))
+
+    async def _budget_notice(self) -> None:
+        """Như brain thật (session._send_cost): sau tin cost, từ 80% trần thì báo budget_80, chạm trần thì budget_100."""
+        if self.today >= DAY_CAP_GIA * 0.8:
+            cham = self.today >= DAY_CAP_GIA
+            await self.ctx.send({"type": "notice", "level": "error" if cham else "warn",
+                                 "code": "budget_100" if cham else "budget_80",
+                                 "message": ("Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời." if cham
+                                             else "Đã tới mức cảnh báo chi phí. Phiên vẫn bật.")})
 
     def _timing(self, turn: int, llm_first_text_ms: float | None) -> dict:
         # Tên mốc L-14, đồng hồ máy chủ. Mốc của voice/trang lấy từ tầng /ws (ctx.turn_timing).
@@ -753,8 +772,8 @@ class FakeBrain:
                     # ui-copy 13: lượt đã mở request TTS shop (chữ đã gửi ra ngoài), kể cả khi VieNeu thắng
                     "tts_text_sent": turn in self.tts_text_sent_turns}
             self.cost_rows[turn] = last
-        return {"type": "cost", "currency": "VND", "credit_to_vnd": 3250, "session": self.cost_session, "today": 0.0,
-                "day_cap": 20000, "hour_rate": None, "hour_window_s": 3600, "estimated": True, "last": last, "rows": None}
+        return {"type": "cost", "currency": "VND", "credit_to_vnd": 3250, "session": self.cost_session, "today": self.today,
+                "day_cap": DAY_CAP_GIA, "hour_rate": None, "hour_window_s": 3600, "estimated": True, "last": last, "rows": None}
 
 
 def fake_factories(speed: float = 1.0, think_s: float = 0.3, end_of_turn_ms: int = 5000, observe: bool = False,

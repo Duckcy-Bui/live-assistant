@@ -120,5 +120,11 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
       return true;
     },
     soDo: () => (st ? { revision: st.revision, values: st.values, overridden: st.overridden, applied: st.applied } : null),
+    // T5.44: model lượt thường máy chủ đang dùng (giá trị đã lưu) và tên theo danh sách của brain; thiếu thì null.
+    modelDangDung() {
+      const id = st?.values?.light_model;
+      return id ? { id, name: (st.models ?? []).find((m) => m.id === id)?.name ?? id } : null;
+    },
+    tenModel: (id) => (st?.models ?? []).find((m) => m.id === id)?.name ?? id,
   };
 }

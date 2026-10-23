@@ -369,12 +369,12 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 ### 4.10 Thông báo và lỗi
 **`notice`** (máy chủ → trang):
 ```json
-{"type": "notice", "level": "warn", "code": "budget_80", "message": "Đã dùng 80% tiền API hôm nay (16.000đ / 20.000đ)."}
+{"type": "notice", "level": "warn", "code": "budget_80", "message": "Đã tới mức cảnh báo chi phí. Phiên vẫn bật."}
 ```
 | `code` | `level` | Khi nào |
 |---|---|---|
 | `budget_80` | warn | Tiền ngày đạt 80% |
-| `budget_100` | error | Chạm trần. Máy chủ chuyển `state` sang `budget_paused` |
+| `budget_100` | error | Chạm trần. Brain thật không gửi `state budget_paused` (chỉ bản giả gửi). Câu báo 0đ vẫn đọc bằng giọng trong máy (L-47) |
 | `provider_fallback` | warn | Nhà cung cấp chính lỗi, đã chuyển sang dự phòng |
 | `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
@@ -393,6 +393,12 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 | `stt_recovering` / `stt_recovered` / `stt_unavailable` | warn / info / error | Voice (voice.md mục 13) đang khôi phục / đã khôi phục / chưa khôi phục được nhận giọng nói. Câu chữ ui-copy mục 12 |
 
 Trang có sẵn bảng câu chữ theo `code` (ui-copy mục 4–5). `message` của máy chủ chỉ dùng khi trang không biết `code` đó.
+
+T5.44, trần tiền ngày:
+- Brain gửi `budget_80`/`budget_100` ngay sau mỗi tin `cost` (`session._send_cost`). Ngưỡng giống `today`/`day_cap` của tin đó: từ 80% và từ 100%.
+- Trang hiện cảnh báo cố định ở thanh trạng thái (`#den-tran-tien`, câu ui-copy mục 16). Mức là mức cao nhất trong ba nguồn: tin `cost` mới nhất, notice đến sau tin đó, và `state budget_paused`.
+- Tin `cost` mới có `today` dưới 80% trần thì cảnh báo ẩn, ví dụ khi sang ngày mới.
+- Bản giả (`--fake`) giả lập bằng câu gõ: `giả lập gần trần` (16.000đ), `giả lập hết tiền` (20.000đ), `giả lập đặt lại tiền` (0đ). Khi đã chạm trần, câu hỏi mới nhận câu báo 0đ có tiếng thay cho câu trả lời.
 | `bad_packet` | warn | Nhận gói binary hoặc JSON sai định dạng |
 | `too_large` | warn | Message vượt giới hạn ở mục 7, đã bị bỏ |
 | `server_error` | error | Máy chủ lỗi khi xử lý một message. Kết nối vẫn giữ |

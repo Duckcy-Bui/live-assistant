@@ -146,6 +146,8 @@ try {
   await chay("document.getElementById('cd-model').value = 'claude-sonnet-5-5'; document.getElementById('cd-luu').click(); true");
   ghi('T4.88: lưu model Sonnet 5.5 → "Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt"',
     await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('cd-model-chu').textContent === 'Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt'", 5));
+  // T5.44: thanh trạng thái hiện model lượt thường đang dùng (theo cài đặt máy chủ vừa lưu)
+  ghi(`T5.44: mục Model "${await chu('den-model')}"`, await choDen("document.getElementById('den-model').textContent === 'Sonnet 5.5'", 3));
   const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
   ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
     (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'Hải Đăng' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true
@@ -294,13 +296,31 @@ try {
   await ff.kichHoat(ff.ctx);
   await choDen("document.visibilityState === 'visible'", 3);
 
-  // (b) chạm trần tiền: chỉ ngừng gọi API trả tiền, phiên vẫn bật
+  // (b) T5.44: tới 80% trần tiền ngày: cảnh báo hiện cố định ở thanh trạng thái (không chỉ dòng thông báo thoáng qua)
+  await chay("document.getElementById('o-chu').value='giả lập gần trần'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi(`T5.44 80%: "${await chu('den-tran-tien')}" · "${await chu('den-chi-phi')}"`,
+    await choDen("(e => !e.hidden && e.textContent === 'Đã tới mức cảnh báo chi phí. Phiên vẫn bật.')(document.getElementById('den-tran-tien'))", 3)
+    && (await chu('den-chi-phi')).includes('Chi phí hôm nay: 16.000đ / 20.000đ') && await choDen("document.getElementById('thong-bao').textContent === 'Đã tới mức cảnh báo chi phí. Phiên vẫn bật.'", 3));
+  // chạm trần tiền: chỉ ngừng gọi API trả tiền, phiên vẫn bật
   await chay("document.getElementById('o-chu').value='giả lập hết tiền'; document.getElementById('form-chu').requestSubmit(); true");
   await choDen("document.getElementById('den-xu-ly').textContent === 'Phiên vẫn bật — đã chạm trần tiền hôm nay, tạm ngừng trả lời.'", 3);
+  ghi(`T5.44 chạm trần: "${await chu('den-tran-tien')}" · "${await chu('den-chi-phi')}" · gợi ý "${await chu('soan-nen')}"`,
+    await choDen("(e => !e.hidden && e.textContent === 'Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.')(document.getElementById('den-tran-tien'))", 3)
+    && (await chu('den-chi-phi')).includes('Chi phí hôm nay: 20.000đ / 20.000đ') && (await chu('soan-nen')).includes('Không có cuộc gọi API trả tiền mới.'));
   const a0 = (await soDo()).dem.audioGui;
   await ngu(1000);
   const sauTran = await soDo();
   ghi('L-34 chạm trần tiền: phiên vẫn bật, micro vẫn gửi', sauTran.phien === 'active' && sauTran.micro.dangMo && sauTran.dem.audioGui > a0 + 30);
+  // L-47: lúc chạm trần, câu báo 0đ vẫn phát bằng giọng trong máy; cảnh báo vẫn giữ sau lượt đó
+  const { start: start47 = 0, end: end47 = 0 } = sauTran.dem.ttsState;
+  await chay("document.getElementById('o-chu').value='hỏi lúc hết tiền'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi(`L-47 chạm trần: vẫn phát tiếng câu báo (tts_state ${JSON.stringify((await soDo()).dem.ttsState)}), cảnh báo giữ nguyên`,
+    await choDen(`(s => (s.start ?? 0) > ${start47} && (s.end ?? 0) > ${end47})(window.__laSoDo().dem.ttsState)`, 10)
+    && await choDen("[...document.querySelectorAll('#hoi-thoai li')].some((li) => li.textContent.includes('Đã chạm trần tiền hôm nay. Chưa thể trả lời câu hỏi mới.'))", 3)
+    && await choDen("window.__laSoDo().tranTien === 'cham' && !document.getElementById('den-tran-tien').hidden", 3));
+  // Tiền về dưới 80% (ngày mới): cảnh báo tự ẩn
+  await chay("document.getElementById('o-chu').value='giả lập đặt lại tiền'; document.getElementById('form-chu').requestSubmit(); true");
+  ghi('T5.44: tiền về 0 thì cảnh báo trần ẩn', await choDen("document.getElementById('den-tran-tien').hidden && window.__laSoDo().tranTien === null", 3));
 
   // (c) chia sẻ bị đóng: nhắc chọn lại (getDisplayMedia cần người bấm), phiên vẫn nghe
   await chay("window.__laDieuKhien.giaLapDongChiaSe(); true");
