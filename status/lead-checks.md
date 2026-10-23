@@ -727,3 +727,4 @@
 - 10-24 05:45 cron: không đổi, team nghỉ.
 - 10-24 05:55 cron: không đổi, team nghỉ.
 - 10-24 06:05 cron: không đổi; lead đã đọc nháp báo cáo sáng của po, sẽ gửi bản rút gọn khi chủ dự án nhắn.
+- 10-24 06:15 cron: không đổi, team nghỉ.
