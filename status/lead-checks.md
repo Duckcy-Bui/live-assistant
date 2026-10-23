@@ -308,3 +308,4 @@
 - 16:26 gộp brain drain summary 85994bc + T5.87 thấp fe65f2e (brain 385, ops 105).
 - 16:27 gộp qa JSON export compat 546b454 → f0d747d; test ghim SHA g2-card.js, sẽ cập nhật sau T5.83 sửa.
 - 16:28 voice review: drain summary 1 vừa (cohort cộng dồn) → brain sửa; T5.87 thấp ĐẠT.
+- 16:28 frontend T5.83 sửa 03eca06 (node 116, app 164, smoke-ws 122/122, a11y 20/20); voice review gấp. Lệch ui-copy 25 (Câu tiếp: {nhãn}) → po sửa docs.

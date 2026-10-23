@@ -165,3 +165,4 @@
 2026-10-23 16:08 bắt đầu T5.86 phần app/trang (neo candidate, OBS_META 3 trường, frame_meta req_id 0) nhánh la-frontend-t5.86.
 2026-10-23 16:13 smoke trên main 9513d33 (T5.83): ws 121/121 (gồm ?do_g2=1), a11y 20/20.
 2026-10-23 16:13 bắt đầu sửa T5.83 (chặn Xác nhận thẻ khi monitor/không rõ, ẩn mã; test ghim nói chen/promote) nhánh la-frontend-t5.83b.
+2026-10-23 16:28 xong T5.83 sửa (monitor, ẩn mã, P2 la-po, test c): 03eca06; node 116/0, pytest app 164, smoke-ws 122/122, a11y 20/20; đã báo lead/po/qa
