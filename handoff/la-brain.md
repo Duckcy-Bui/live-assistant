@@ -517,3 +517,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - df0909477cf8bf8486bfa406eb4543c6810cb31d, la-brain-t5.85-probe trên9596b5d; chỉ2docs, không runner/API. 6lượt tối đa/80đ/hedge tự nhiên; đề xuất60output, giữ40guard/30header. Nếu thiếu tiền hoặc không có lateheader thì dừng/chưa đủ bằng chứng, không tự thêm mẫu.
 - CANDIDATE chấp nhận end cancelled_before_send không start, dedup bản lặp hệt, conflict ID vẫn chặn; cohort không chứng minh cảngày sạch. Kiểm git diff --check đạt. Lead nhận.
 - Tiếp4thấp T5.87 từ main đãgộp f0c037a, chỉfakeHerdr/CPU. Khôngcheck-live/pane thật vì3agent đãvềClaude.
+
+### 2026-10-23T16:26:02+07:00 — T5.85 tổng kết và T5.87 bốn thấp
+- Lead16:19 bỏ probe riêng; main35ebd92 đã bật9596b5d và cóplan df09094, nhưngplan KHÔNGcấpGO. Khôngviếtrunner hoặcAPI.
+- Hash 73e70546a5b97787476c24971a9cf8e143730e44, nhánhla-brain-t5.85-summary từmain dc41c67.5filebrain: DrainSummary+sessionhooks+test+notes. LogINFO LLM_DRAIN_SUMMARY theo session/cohort; stop→stopping nếu pending, chờpumpschụptạistop→drained/incomplete. unknownđếmstatusledger, khôngreserved; recoveredchỉsent/discard/known, lateheaderriêng; poolfullIDdedup. KhôngTTS/toànngày/G203proof.42test+12sub PASS4,41s (lệnhT5.85-SUMMARY.md), off13/13.
+- Hash257495c5d710127f13eb1d19b2ecd0d779414f13 nhánhla-brain-t5.87-review-fixes từmain đãgộpops4492752.4fileops. Resume cầnlockkhớp, chờkiro_session_lock cóhạn; proc_root inject; quit chỉUIchỉdẫn vàvềshell; pane run tolerateerror rồiverifykhôngretry.105test+27sub PASS0,42s. Lệnh CUDA_VISIBLE_DEVICES= .venvchung/bin/python -m pytest -q ops/test_team_up.py ops/test_team_up_kiro.py ops/test_team_up_reboot.py. Chưa chạyKiro/check-live/reboot thật; baagentđãvềClaude.
+- Haihashsạchđãgửi lead/voice/QA; chờreview, khônggộpmain. Worktreehiệnởla-brain-t5.85-summary sạch. Không đọckey/API/GPU/server/Firefox.

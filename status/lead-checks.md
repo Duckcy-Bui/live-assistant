@@ -305,3 +305,4 @@
 - 16:20 watchdog: po giao tin mời G2 bù; 4 agent khác đang chạy.
 - 16:20 gộp voice test_wer fix 950d530 → cceb82a.
 - 16:25 cron: ghi L-52 (bật T5.85); po cập nhật docs chi phí; voice chờ hash T5.83 frontend; brain T5.87 thấp; qa T5.81 JSON compat.
+- 16:26 gộp brain drain summary 85994bc + T5.87 thấp fe65f2e (brain 385, ops 105).
