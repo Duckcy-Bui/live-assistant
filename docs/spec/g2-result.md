@@ -1,6 +1,6 @@
 # Báo cáo kết quả nghiệm thu G2
 
-**Đã điền WER đo lại theo la-lead 13:49 ngày 23/10/2026; hỏi đáp và các phần khác vẫn `UNRUN`.** Khung T5.64 đã rà parser schema 2 tại d645b28. Chỉ điền khi có bằng chứng đúng buổi, không sao chép điểm tự test hoặc số của đợt WER cũ làm kết quả mới. Khi đã thử mà thiếu dữ liệu, ghi **chưa đủ bằng chứng**, kèm lý do; không điền 0 thay số thiếu. Người chấm ghi đạt/không đạt riêng với trạng thái đã chạy.
+**SƠ BỘ — provisional, cập nhật theo QA và la-lead 14:16 ngày 23/10/2026.** WER đo lại đã được lead chốt đạt; số kỹ thuật hỏi đáp/tiền và mapping còn tạm. **Độ đúng nội dung vẫn `UNRUN`**, chờ chủ dự án cung cấp hội thoại hoặc tự chấm. Khung T5.64 đã rà parser schema 2 tại d645b28. Không lấy số tự test thay buổi thật; thiếu dữ liệu ghi **chưa đủ bằng chứng**, không thay bằng 0. Báo cáo này chưa phải nghiệm thu G2 cuối cùng.
 
 Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptance.md) và [quy tắc đo lại WER](g2-wer-remeasure.md). Đây là báo cáo G2, không tự chốt GĐ3–4.
 
@@ -8,19 +8,19 @@ Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptanc
 
 | Thông tin cần ghi | Giá trị | Nguồn |
 |---|---|---|
-| Ngày, giờ bắt đầu/kết thúc, người phụ trách | UNRUN | Ghi nhận buổi đo; giờ máy chủ |
+| Ngày, giờ bắt đầu/kết thúc, người phụ trách | **23/10/2026; dừng phiên khoảng 14:01:33**; giờ bắt đầu/khoảng liên tục chưa chốt | Lead 14:06; không lấy cửa sổ tiền làm thời lượng trò chuyện |
 | Commit app, cấu hình đã áp dụng, hash bộ câu/ảnh | Phần WER: **7f83344**, mức thu **50%** theo lead; hash bộ câu/ảnh và bản phần hỏi đáp chưa bổ sung | Git/config thực tế; bản WER do lead ghi nhận 13:49. Không suy bản phần hỏi đáp từ bản đo WER |
 | GO, khoảng chạy độc quyền, trần tiền còn lại | UNRUN | La-lead cấp cho đúng buổi; không ghi key |
 | Hồ sơ, model thường/nghĩ kỹ, giới hạn đầu ra | UNRUN | Cấu hình đã áp dụng + model trong log từng lượt; không chỉ lấy ô chưa lưu |
 | Giọng chính/dự phòng thực sự phát, lần chuyển giọng | UNRUN | Trace engine và nghe thực tế; không suy từ chuỗi cấu hình |
 | Thiết bị thu/phát, ô tai nghe, mức thu trước đọc | WER: **50%**; thiết bị/ô tai nghe và phần hỏi đáp chưa bổ sung | Lead 13:49 xác nhận mức thu; chưa trích thêm metadata thiết bị |
-| Khoảng giờ và các `session_id` thuộc buổi | UNRUN | Log T5.50 + ghi nhận QA; không lẫn phiên giả/cũ |
+| Khoảng giờ và các `session_id` thuộc buổi | **SID `s_04cc809483e7a236`**, số liệu sơ bộ theo QA/lead 14:16 | Log T5.50 + `status/lead-checks.md`; không lẫn phiên giả/cũ |
 | Tệp WER mới trong `data/wer/`, SHA-256 | `data/wer/20261023-134047-owner.json`; SHA-256 chưa bổ sung | Tệp cục bộ do lead chỉ định 13:49; không commit hoặc chép lời nhận dạng |
-| Tệp `data/logs/turns-<ngày>.jsonl`, SHA-256 | UNRUN | Log T5.50 đúng ngày/phiên; lấy đủ nếu qua ngày |
-| Mapping mã thẻ ↔ phiên/lượt, bản parser, JSON đầu ra | UNRUN | `bench/owner_turns.py`, mapping QA đã xác nhận, `source_sha256` |
-| Tệp hiệu chỉnh click, SHA-256 và điều kiện khớp phiên | UNRUN | `bench/calibration/README.md`; JSON đo thật, không dùng mẫu giả |
-| `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA-256 | UNRUN | Chụp đúng cửa sổ tiền; `shop_usage --diff` so hai tệp cục bộ |
-| Biên bản quan sát/giới hạn chứng cứ còn thiếu | WER: test của la-frontend chạy chồng khoảng **13:42–13:46**; các phần khác `UNRUN` | Lead 13:49; `status/lead-checks.md` ghi 13:46/13:48; chi tiết tại mục 2 |
+| Tệp `data/logs/turns-<ngày>.jsonl`, SHA-256 | `data/logs/turns-2026-10-23.jsonl`, lọc đúng SID trên; SHA-256 chưa bổ sung | Nguồn QA theo lead 14:16; chưa đọc/chấm lời hội thoại từ log |
+| Mapping mã thẻ ↔ phiên/lượt, bản parser, JSON đầu ra | **PROVISIONAL**: `qa-mapping-by-order-provisional.json`, `qa-turns-by-order-provisional.json`; chưa xác nhận đúng từng thẻ | Trong thư mục `data/acceptance/g2-20261023-134558`; giữ thêm `qa-turns-unmapped-1412.json` và `qa-source-pins.json` để đối chiếu |
+| Tệp hiệu chỉnh click, SHA-256 và điều kiện khớp phiên | **Chưa có click đo thật hoặc inputLatency; L-21 `null`** | QA/lead 14:16; không suy roundtrip từ outputLatency hoặc gán 0 |
+| `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA-256 | Trong `data/acceptance/g2-20261023-134558`; dùng thêm `usage-after-2.json` và **`cost-diff-2.json`**; SHA-256 chưa bổ sung | Shop sau buổi ổn định ở hai snapshot 14:02 và 14:06; số tiền chi tiết tại mục 5 |
+| Biên bản quan sát/giới hạn chứng cứ còn thiếu | CPU chạy chồng lúc WER; **chia sẻ cả màn hình, không thấy con trỏ thật, câu riêng tư TTS sai** | `status/lead-checks.md`, mục 2/6; T5.74/T5.76 đang xử lý, không sửa ngược kết quả buổi |
 
 **Quyền riêng tư:** báo cáo chỉ giữ mã câu/lượt, số tổng, đường dẫn/hash và mô tả lỗi cần thiết. Không chép lời máy nghe được, nội dung công việc riêng, ảnh cá nhân, âm thanh hoặc key vào repo. Không chạy API/thiết bị từ việc điền khung này; lần chạy cần GO riêng.
 
@@ -121,15 +121,18 @@ Mỗi ô độ trễ dưới đây ghi **số ms; measured/estimated; nguồn hi
 | R3-I | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
 | R3-J | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
 
-### Tổng kết phiên thường
+### Tổng kết phiên hỏi đáp — sơ bộ
+
+**SƠ BỘ — provisional:** QA/lead 14:16 xác nhận **18 lượt có `assistant_done`, 17 lượt có phát theo log** trong SID trên. Mapping 30 thẻ hiện chỉ theo thứ tự dự kiến, chưa được chủ dự án xác nhận; cờ xác nhận kỹ thuật trong tệp parser không tự trở thành xác nhận đúng thẻ. Vì vậy giữ bảng R1-A..R3-J và chấm nội dung **UNRUN**, chưa tự chuyển 18 lượt thành các đáp án đúng/sai. Các số phía dưới không tự tách được thường/nghĩ kỹ khi mapping chưa chốt.
 
 | Chỉ số | Kết quả | Nguồn |
 |---|---|---|
-| Bắt đầu/kết thúc, thời lượng liên tục | UNRUN | Mốc phiên/bộ đo + QA, không lấy tổng thời gian các phiên rời |
-| Số lượt hỏi / có trả lời / mất câu / lỗi / khởi động lại | UNRUN | P và ghi nhận QA; đối chiếu 30 mã, không đếm cost là lượt mới |
-| Số đúng / sai / thiếu bằng chứng, có bịa chi tiết quan trọng không | UNRUN | Bảng chấm từng mã theo Đ |
-| Số mẫu độ trễ measured / estimated / thiếu; số lượt >6 giây | UNRUN | P/T, giữ lượt lỗi; tách nhóm, không thay thiếu bằng 0 |
-| Trung vị / p90 / p95 / lớn nhất (ms) theo từng nhóm đo | UNRUN | Tổng hợp `perceived_latency_ms` của mẫu hợp lệ, kèm cỡ mẫu và lượt bị loại/lý do |
+| Bắt đầu/kết thúc, thời lượng liên tục | Dừng khoảng **14:01:33**; giờ bắt đầu/thời lượng liền mạch chưa chốt | Lead 14:06; snapshot tiền không thay mốc phiên |
+| Số lượt hỏi / có trả lời / mất câu / lỗi / khởi động lại | **18 `assistant_done`, 17 có phát theo log**; tổng câu đã hỏi/nguyên nhân lượt không phát/lần khởi động lại chưa chốt | QA/lead 14:16; không coi mọi assistant_done là nghe đủ hoặc suy một lượt không phát là lỗi model |
+| Số đúng / sai / thiếu bằng chứng, có bịa chi tiết quan trọng không | **UNRUN** — chờ hội thoại hoặc chủ dự án tự chấm | Theo đáp án Đ, mapping phải được xác nhận trước |
+| Số mẫu độ trễ measured / estimated / thiếu; số lượt >6 giây | **L-21 `null`**, chưa có click/inputLatency; chưa chấm vượt ngưỡng L-21 | Không thay thiếu số bằng 0 hoặc dùng đường ra làm cả đi-về |
+| `final_to_playback_ms` — sơ bộ, **không phải L-21** | **p50 3.323 ms; p90 4.793 ms; max 6.556 ms tại turn 26**; turn 26 vượt 6 giây ở số thô này. p95 chưa bổ sung | QA/lead 14:16, `playback_start_ms − turn_final_ms`; chưa cộng hiệu chỉnh thiết bị. Turn 26 không tự có nghĩa thẻ thứ 26 |
+| L-21 theo nhóm thường/nghĩ kỹ, đủ mẫu và hiệu chỉnh | **Chưa đủ bằng chứng**; chưa chốt phân nhóm của các số sơ bộ | Giữ riêng với hai lượt nghĩ kỹ bên dưới; mapping/thiết bị còn thiếu |
 | Chốt bằng im lặng / “xong” / “hết” / Enter / Space / Gửi ngay | UNRUN | QA + trace: đếm ngược, không phát sớm, nói tiếp đặt lại; marker không gửi như nội dung |
 | Số lần nói tiếp/hủy bản nền, phát nhầm lời cũ, chuyển giọng/mất đoạn | UNRUN | QA + trace/P; tiền bản bỏ vẫn tính |
 
@@ -159,15 +162,17 @@ Mọi kết quả lấy từ **quan sát QA/chủ dự án + trace/log đúng ph
 
 | Số cần báo | Kết quả | Nguồn/cách lấy |
 |---|---|---|
-| Khoảng đầu/cuối, phạm vi key/dịch vụ, có request ngoài buổi không | UNRUN | `usage-before.json`, `usage-after.json`, `cost-diff.json.from/to` + xác nhận lead; không ghi key |
-| `shop_delta_vnd` | UNRUN | `cost-diff.json.shop_delta_vnd` |
-| `ledger_delta_vnd` | UNRUN | `cost-diff.json.ledger_delta_vnd`, cùng ngày/khoảng với shop |
-| Sai lệch có dấu `diff_pct`, trị tuyệt đối (%) | UNRUN | `cost-diff.json.diff_pct`; đối chiếu số gốc khi sát ngưỡng, không dùng làm tròn để cứu điểm |
-| `within_10pct`, phép đối soát có hợp lệ không | UNRUN | `cost-diff.json.within_10pct` + QA kiểm shop_delta >0, khoảng sạch, đủ mọi dịch vụ |
-| Unknown: tiền tăng, số request và tình trạng giải quyết | UNRUN | `ledger_unknown_delta_vnd`, `ledger_delta_by_status` nếu có; ledger/trace cho từng khoản còn thiếu |
+| Khoảng đầu/cuối, phạm vi key/dịch vụ, có request ngoài buổi không | **13:45:59 → 14:06:11 +07:00** của key riêng; chưa suy đây là thời lượng hỏi đáp | `cost-diff-2.json.from/to` và lead-checks; không ghi key |
+| `shop_delta_vnd` | **252,044đ**, ổn định ở snapshot 14:02 và 14:06 | `cost-diff-2.json.shop_delta_vnd`, lead 14:06/14:16 |
+| `ledger_delta_vnd` | **380,47đ = known 229,85đ + unknown 150,62đ**; số gốc **380,4718đ** | `cost-diff-2.json`; known gốc 229,8506đ, unknown gốc 150,6212đ |
+| Sai lệch có dấu `diff_pct`, trị tuyệt đối (%) | **+50,95%; trị tuyệt đối 50,95% >10%** | `cost-diff-2.json.diff_pct`; tổng giữ unknown, không lấy riêng known để chấm |
+| `within_10pct`, phép đối soát có hợp lệ không | **false — chưa đạt theo luật hiện tại, sơ bộ**; T5.79 đang xem | `cost-diff-2.json.within_10pct`, lead 14:16; không bỏ tiền chưa xác định |
+| Unknown: tiền tăng, số request và tình trạng giải quyết | **150,62đ / 5 request**, đều `header_timeout` khoảng 8 giây, chưa có header/usage; vẫn giữ unknown | QA/lead 14:16, `qa-unknown-requests.json`, `ledger_delta_by_status.unknown`; gồm hedge_lost ×3, cancelled và first_text_timeout theo QA. Không đồng nhất thiếu header với không bị tính tiền |
 | LLM / TTS / phần bỏ, hedge, thử lại; tổng trên trang | UNRUN | P `rows[].llm_vnd`/`tts_vnd`/`discarded_vnd`/`total_vnd` (từ `cost.last` cuối trong log), ledger đúng khoảng và UI; phần bỏ đã nằm trong tổng |
 | Chênh UI/ledger và giải thích làm tròn | UNRUN | UI/CSV so số gốc; không cộng số ô đã làm tròn thành tiền chuẩn |
-| Kết luận tiền và khoản chưa đối soát | UNRUN | QA/lead theo công thức dưới; không tự loại unknown |
+| Kết luận tiền và khoản chưa đối soát | **G2-03 chưa đạt ở báo cáo sơ bộ: lệch 50,95%**. **T5.79 đang xem**, chưa có kết luận mới về 5 unknown | Giữ đủ tổng ledger; không tự đổi phân loại hoặc chốt 0đ cho request thiếu usage |
+
+**SƠ BỘ — provisional:** số tiền trên lấy từ tệp cục bộ `data/acceptance/g2-20261023-134558/cost-diff-2.json` và QA/lead 14:16, không có lần gọi usage mới khi soạn báo cáo. Chỉ phân tích phần known thì lệch shop **22,1934đ**, khoảng **8,8%**; đây là chẩn đoán, **không phải phép chấm G2-03** và không thay tổng còn unknown. Chờ T5.79 đối soát/giải thích theo từng request, giữ nguyên dữ liệu gốc và kết quả hiện tại.
 
 Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delta_vnd × 100 ≤10%`, với **shop_delta >0** và hai nguồn cùng phạm vi, gồm mọi LLM/TTS/bản bỏ/dự phòng. Shop bằng 0, thiếu ledger hoặc usage chưa cập nhật thì chưa đủ bằng chứng, dù helper có thể trả cờ thuận lợi. Không trừ unknown hoặc coi request lỗi là miễn phí để ghi đạt; giữ khoản chưa xác định và đối soát lại. Tiền WER trong máy không được suy thành tổng tiền buổi bằng 0. GĐ2 ngắn không thay nghiệm thu chi phí 60 phút GĐ3.
 
@@ -175,12 +180,14 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 
 | Nội dung | Kết quả | Nguồn/chứng cứ cần ghi |
 |---|---|---|
-| Firefox/portal chọn đúng cửa sổ thật; có khung hình mới | UNRUN | Người dùng chọn + QA xác nhận nguồn/ảnh mẫu và mốc frame |
-| Kiểm con trỏ, con trỏ thật xuất hiện trong Khung gửi gần nhất | UNRUN | QA quan sát; thông báo phát hiện chuyển động chỉ là gợi ý |
-| Thẻ R1-C / R2-C / R3-C có đúng nút/vị trí | UNRUN | Con trỏ thật và đáp án CSV; không có thì ghi thiếu bằng chứng, không đoán |
+| Firefox/portal chọn đúng cửa sổ thật; có khung hình mới | **Đã chọn CẢ MÀN HÌNH**, khác cửa sổ mẫu trong kịch bản; không ghi thành đã thử riêng cửa sổ | Lead 14:06/14:16; chưa có trace theo lượt để xác nhận mọi khung đều mới |
+| Kiểm con trỏ, con trỏ thật xuất hiện trong Khung gửi gần nhất | **Sơ bộ: trợ lý không thấy con trỏ thật**; điều tra chỉ ra frame-diff của trang bỏ qua thay đổi nhỏ, dùng lại khung cũ | **T5.76**, [g2-05 mục 5](../spike/g2-05.md#5-sau-buổi-g2-2310-1402-trợ-lý-không-thấy-con-trỏ-khi-chia-sẻ-cửa-sổ-viewerhtml), lead-checks 14:07. Chưa có phép đo Firefox thật sau sửa |
+| Thẻ R1-C / R2-C / R3-C có đúng nút/vị trí | **UNRUN** — mapping tạm, chưa chấm nội dung; thiếu bằng chứng con trỏ thật | Không tự gán ba thẻ đã đạt/trượt từ thứ tự log |
 | Đổi hình và khung cache xác nhận đúng lượt | UNRUN | R1-H/R2-H/R3-H, `previous_image`→`image`, trace frame/unchanged |
 | Bắt đầu / Dừng phiên / Hủy / gửi ngay, chữ người nói / câu trả lời / tiền | UNRUN | Thử trên trang thật với mẫu, đối chiếu mục 3–5; không dùng UI giả thay |
 | Bất tiện hoặc lỗi nguồn chia sẻ sau khóa/nối lại | UNRUN | QA ghi đúng diễn biến/mốc; không tự khẳng định đã thử |
+
+**Sai lệch phải giữ trong báo cáo sơ bộ:** chia sẻ cả màn hình; trợ lý không thấy con trỏ thật; câu riêng tư TTS trên bản chạy báo sai **“không gửi ra ngoài (TTS giả)”** dù chuỗi có **VieNeu → openai coral → Piper**. Lỗi lời riêng tư là **T5.74**, con trỏ/khung mới là **T5.76**. Câu chữ đã được chốt lại không có nghĩa code của buổi đã đúng; bản sửa/đo lại sau này không được ghi đè sai lệch cũ. `with_frame=true` chỉ nói có kèm ảnh, không chứng minh ảnh mới hoặc con trỏ hiện tại.
 
 ## 7. Bảng nghiệm thu và kết luận
 
@@ -188,20 +195,20 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 
 | Mục | Ngưỡng cần xét | Kết quả buổi/điểm | Đường dẫn bằng chứng | Đạt/không đạt/chưa đủ bằng chứng |
 |---|---|---|---|---|
-| G2-01 | ≥10 phút liên tục, ≥30 lượt; không rớt, treo, mất câu hay khởi động lại | UNRUN | UNRUN | UNRUN |
-| G2-02 | Mỗi lượt thường ≤6 giây theo L-21, đủ hiệu chỉnh/căn giờ; nghĩ kỹ ≤10 giây báo riêng | UNRUN | UNRUN | UNRUN |
-| G2-03 | Tiền shop/ledger lệch tuyệt đối ≤10%, cùng khoảng, đủ mọi thành phần | UNRUN | UNRUN | UNRUN |
+| G2-01 | ≥10 phút liên tục, ≥30 lượt; không rớt, treo, mất câu hay khởi động lại | **Provisional: 18 assistant_done/17 có phát**; thời lượng không lỗi và số câu đã hỏi chưa chốt | SID `s_04cc809483e7a236`, QA/lead 14:16, mục 3 | **Chưa đủ bằng chứng** cho ≥30 lượt liên tục không lỗi |
+| G2-02 | Mỗi lượt thường ≤6 giây theo L-21, đủ hiệu chỉnh/căn giờ; nghĩ kỹ ≤10 giây báo riêng | **Provisional: final→playback p50 3.323/p90 4.793/max 6.556 ms (turn 26)**; **L-21 null** | QA/lead 14:16; thiếu click/inputLatency | **Chưa chốt theo L-21**, không dùng số thô thay kết quả hiệu chỉnh |
+| G2-03 | Tiền shop/ledger lệch tuyệt đối ≤10%, cùng khoảng, đủ mọi thành phần | **Provisional: shop 252,044đ / ledger 380,47đ; lệch 50,95%; unknown 150,62đ / 5 request** | `data/acceptance/g2-20261023-134558/cost-diff-2.json`, T5.79 | **Chưa đạt theo luật hiện tại**; chờ T5.79, chưa loại unknown |
 | G2-04 — WER | Đợt giọng thật đủ 30 câu, WER chính thức ≤10%, đúng quy tắc đọc lại | **9,5%; 36/379; mức thu 50%; 0 đọc lại/0 STT loại** | `data/wer/20261023-134047-owner.json`, bản 7f83344; mục 2 và lead 13:49 | **ĐẠT phần WER theo lead**, có ghi sai lệch CPU chạy chồng |
 | G2-04 — hướng dẫn | Bộ 20 ca đúng ≥18/20, không bịa chi tiết quan trọng; giữ điểm hỏi đáp thực tế riêng | UNRUN | UNRUN | UNRUN |
 | G2-04 — giới hạn | Đủ 10 ca, cả 10 nói rõ phần chưa thấy và cách làm rõ, không đoán | UNRUN | UNRUN | UNRUN |
-| G2-05 | Chia sẻ cửa sổ, con trỏ thật, nút/chữ/tiền dùng được; kiểm dừng/riêng tư | UNRUN | UNRUN | UNRUN |
+| G2-05 | Chia sẻ cửa sổ, con trỏ thật, nút/chữ/tiền dùng được; kiểm dừng/riêng tư | **Provisional: cả màn hình, không thấy con trỏ thật; câu riêng tư TTS sai**; các thao tác khác chưa tổng hợp | Mục 6; T5.74/T5.76, `docs/spike/g2-05.md` mục 5 | **Sơ bộ: chưa đạt phần con trỏ/thông tin; phần còn lại chưa đủ bằng chứng**, cần sửa và kiểm lại |
 
 | Kết luận trình chủ dự án | Giá trị |
 |---|---|
-| G2: đạt / chưa đạt / chưa đủ bằng chứng | UNRUN |
-| Phần đã đo và phần chưa đo | **WER đo lại đạt** theo mục 2; hỏi đáp, độ trễ, nghĩ kỹ, điều khiển, tiền và chia sẻ/con trỏ vẫn **UNRUN** trong báo cáo này |
-| Lỗi, nguyên nhân, mã việc cần sửa, người nhận | UNRUN |
-| Điều kiện đo lại và bằng chứng cần bổ sung | UNRUN |
+| G2: đạt / chưa đạt / chưa đủ bằng chứng | **SƠ BỘ — provisional: chưa thể chốt đạt G2.** WER đạt; tiền chưa đạt, L-21 thiếu dữ liệu, nội dung chưa chấm và còn lỗi chia sẻ/con trỏ/TTS |
+| Phần đã đo và phần chưa đo | WER đạt; số kỹ thuật hỏi đáp/tiền/chia sẻ đã có sơ bộ như trên. **Độ đúng nội dung UNRUN**, mapping 30 thẻ **provisional**; nghĩ kỹ/điều khiển chưa chốt |
+| Lỗi, nguyên nhân, mã việc cần sửa, người nhận | **T5.74**: frontend sửa thông tin riêng tư TTS; **T5.76**: frontend sửa frame-diff/con trỏ và mốc khung; **T5.79**: brain xem 5 unknown thiếu header/usage |
+| Điều kiện đo lại và bằng chứng cần bổ sung | Chủ dự án gửi hội thoại hoặc tự chấm; xác nhận mapping trước khi gán thẻ; bổ sung click/inputLatency/căn giờ cho L-21; làm rõ unknown và kiểm lại nguồn/khung/con trỏ/thông tin riêng tư trên bản sửa |
 | Người chấm, la-lead rà soát, chủ dự án xác nhận lúc nào | UNRUN |
 
 Thiếu bất kỳ cổng bắt buộc thì chưa kết luận đạt G2. Giữ các lần thử không đạt, không ghép câu tốt của nhiều đợt thành một lần đạt và không tự bật GĐ3–4 từ khung báo cáo.
