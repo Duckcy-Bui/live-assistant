@@ -446,3 +446,4 @@
 - 18:40 brain T5.70 sửa V1/T1–T3 b461e1206f2aa120317153dcb4bc8d02bc8a957c (79 PASS CPU); voice kiểm lại sau P2, po review runner trên hash này; brain sang T5.40.
 - 18:41 frontend la-ui 4e08bce8160f419ab8d8906029805750cda21449 (lọc WS ghim cổng, hook T5.96, R10, 1,5 giây); qa kiểm lại → gộp. P2 micro mất commit riêng sau.
 - 18:41 voice sửa 2 P2 batch2 5d39d8e (428 passed not gpu); runner brain đã truyền stream_id (runner_t570.py:253), tương thích; qa kiểm lại sau la-ui.
+- 18:41 watchdog: cả 6 đang chạy; chờ qa kiểm 4e08bce để gộp la-ui.
