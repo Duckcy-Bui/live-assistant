@@ -196,3 +196,5 @@
 - 2026-10-23T12:37:42+07:00 — Bắt đầu tài liệu ops/README mục sau reboot cho chủ dự án; chỉ sửa tài liệu offline, T5.40 vẫn chờ GO sau G2.
 
 - 2026-10-23T12:37:57+07:00 — Xong ops/README sau reboot, commit da02ddf55d2323a625598119d831d8b7d2ef4aa9 (la-brain-ops-readme, nền main291b7c2). Chỉ 1 file tài liệu; diff-check/lệnh journal chỉ đọc/liên kết đạt. Không chạy service/pane/API/GPU/test nặng.
+
+- 2026-10-23T12:38:56+07:00 — Bắt đầu T5.57: quyết định/plan dự phòng LLM và prototype provider giả sau cờ tắt. Chọn nhà cung cấp/key thật để chủ dự án quyết; không API/key/GPU.

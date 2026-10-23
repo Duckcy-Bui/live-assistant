@@ -178,3 +178,4 @@
 - 12:37 gộp T4.90b team_up (73 test); chờ reboot thật.
 - 12:37 gộp T5.54 0af8e26; giao frontend T5.56 log sức khoẻ GĐ4; nhắc qa sửa parser (stt_done/llm_first_text, roundtrip từ calibration).
 - 12:38 gộp ops/README da02ddf; giao la-brain T5.57 dự phòng nhà cung cấp (offline, cờ tắt).
+- 12:40 gộp T5.41 plan/runner (23+12 pass).
