@@ -66,6 +66,7 @@ def build_plan(root):
              'docs/spec/t4.101-i-review.md', 'tests/fixtures/g2/cases.json',
              'server/voice/speaker.py', 'server/voice/textnorm.py', 'server/voice/session.py',
              'server/voice/spike/first_clause_replay.py',
+             'server/voice/health.py', 'server/voice/bridge.py', 'server/voice/config.py',
              'bench/live_selftest.py', 'bench/limits_selftest.py',
              'tests/fixtures/tts/g2-questions/manifest.json'}
     for path in (root / 'profiles').glob('*.md'):
@@ -104,12 +105,17 @@ def build_plan(root):
         'docs/spec/t4.101-i-review.md'], text=True).strip()
     if rubric_blob != spec['rubric']['git_blob']:
         raise ValueError('rubric_changed_needs_review')
+    from .t570_startup import HARNESS_TTS_OVERRIDE
+    warmup = {**next(p for p in pairs if p['case_id']=='D02'),
+              'pair':-1,'mode':'key','prelude':False,'arm':'A','scored':False}
     plan = {'schema_version': 1, 'task': 'T5.70', 'status': 'offline_preparation_not_GO',
             'measurement_revision': subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip(),
             'pins': pins, 'jpeg_pins': jpeg_pins,
             'source_plan_sha256': digest((HERE / 't5.70-plan.json').read_bytes()),
             'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 1500, 'max_arm_vnd': 750,
             'first_clause_min_chars': 25, 'first_clause_any_comma': False,
+            'harness_tts_override':HARNESS_TTS_OVERRIDE,
+            'warmup':warmup, 'readiness_policy':{'ready_timeout_s':180,'restart_timeout_s':30,'poll_s':1},
             'jpeg_quality': 90, 'audio_source': 'coral',
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
                          for arm, cat in cats.items()},
@@ -117,6 +123,8 @@ def build_plan(root):
                             ('t570_plan.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
+                             't570_readiness.py', 't570_environment.py',
+                             't570_approval.py', 't570_parent.py', 't570_cli.py',
                              'runner_t570.py')},
             'live_binding_reviewed': False}
     plan['sha256'] = digest(canonical(plan))

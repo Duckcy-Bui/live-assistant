@@ -26,11 +26,12 @@ class PinnedKey:
     Chỉ đọc tại lời gọi có slot hợp lệ, không đọc trong constructor/catalog.
     Tests đổi HOME sang thư mục tạm, không mở key thật.
     """
-    def __init__(self, slot, key_path=KEY_PATH):
+    def __init__(self, slot, key_path=KEY_PATH, *, inherited_stamp=None):
         if key_path != KEY_PATH:
             raise ValueError('T570_single_key_only')
         self.slot, self.path = slot, Path(key_path).expanduser()
-        self._stamp = self._value = None
+        self._stamp = tuple(inherited_stamp) if inherited_stamp is not None else None
+        self._value = None
 
     def __call__(self):
         self.slot.require()
@@ -50,7 +51,8 @@ class PinnedKey:
                 value = raw.decode('ascii').strip()
                 if not value or any(c.isspace() for c in value):
                     raise UsageError('key_invalid')
-                if self._stamp is not None and (self._stamp != stamp(after) or self._value != value):
+                if self._stamp is not None and (self._stamp != stamp(after) or
+                        (self._value is not None and self._value != value)):
                     raise UsageError('key_changed')
                 self._stamp, self._value = stamp(after), value
             finally:

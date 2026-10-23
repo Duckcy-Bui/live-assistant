@@ -201,7 +201,15 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
             return httpx.Response(200,json={'total_usage':str(cents)})
         return EntryPorts(prepare_voice=prepare,server_factory=server_factory,connect=connect,
             usage_transport=httpx.MockTransport(usage),key_reader=lambda:'fixture-key',
-            provider_factory=lambda:FakeProvider([0]),fixture_mode=True)
+            provider_factory=lambda:FakeProvider([0]),fixture_mode=True,
+            environment_probe=lambda port:{'compute_pids':[],'port':port,'listening':False},
+            readiness_waiter=self.fake_readiness_wait)
+
+    async def fake_readiness_wait(self, fetch):
+        from .test_t570_readiness import Clock
+        from .t570_readiness import wait_readiness
+        clock=Clock()
+        return await wait_readiness(fetch,clock=clock.now,sleep=clock.sleep)
 
     async def run_exp(self,ports):
         self.exp=WSExperiment(self.cfg,self.pricing,self.plan,self.catalogs,self.ledger,ports=ports)
@@ -224,14 +232,15 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls,['voice_startup','voice_close'])
         self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
 
-    async def test_degraded_or_worker_not_ready_closes_before_server(self):
+    async def test_restarting_gets_bounded_wait_then_owned_startup_closes(self):
         state=healthy();state.update(status='degraded',vieneu={'state':'restarting','pid':123})
         result=await self.run_exp(self.ports(health=lambda:state))
-        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(self.calls,['voice_startup','server_startup','voice_close'])
         self.assertEqual(result['state'],'BLOCKED')
         saved=json.loads((Path(self.tmp.name)/'result.json.startup.json').read_text())
         self.assertEqual(saved['voice_readiness'],{'ok':False,'why':['status_degraded','vieneu_worker_restarting']})
-        self.assertEqual(saved['voice_close'],{'stopped':True,'phase':'before_server','requested':True})
+        self.assertTrue(saved['voice_close']['stopped'])
+        self.assertEqual(saved['readiness_wait']['why'],['worker_restart_timeout'])
         self.assertEqual(ledger_admission(self.ledger)['reserved_count'],0)
 
     async def test_worker_failed_even_if_status_ready(self):
@@ -265,11 +274,11 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         result=await self.run_exp(self.ports(health=health))
         self.assertEqual(result['state'],'BLOCKED')
         self.assertTrue(result['startup']['voice_readiness']['ok'])
-        self.assertFalse(result['startup']['voice_readiness_after_server']['ok'])
-        self.assertEqual(self.calls,['voice_startup','server_startup'])
+        self.assertFalse(result['startup']['readiness_wait']['ok'])
+        self.assertEqual(self.calls,['voice_startup','server_startup','voice_close'])
         self.assertFalse(self.exp.controller.gate.accepting)
         # Test owns fake server; no attempt/stream exists. Production keeps handles.
-        await self.exp.controller.shutdown()
+        self.assertTrue(self.exp.controller.task.done())
 
     def test_privacy_uses_entire_chain_and_same_app_policy(self):
         for chain,expected in [
@@ -369,8 +378,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                     msg=json.loads(await ws.recv())
                     if msg['type']=='welcome':
                         self.assertEqual(msg['features']['end_of_turn_ms'],5000)
-                        self.assertEqual(msg['privacy']['tts_mode'],'shop')
-                        self.assertEqual(msg['privacy']['tts'],'ShopAIKey (gpt-4o-mini-tts)')
+                        self.assertEqual(msg['privacy']['tts_mode'],'local')
+                        self.assertEqual(msg['privacy']['tts'],'trong máy')
                         sid=msg['session_id'];break
                 await ws.send(json.dumps({'type':'text_in','text':pair['question']}))
                 while True:

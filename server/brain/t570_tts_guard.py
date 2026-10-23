@@ -55,7 +55,8 @@ class TtsMeasurementGuard:
     def check_complete(self, phase):
         """Không tự đợi thêm: dùng cổng drain/admission hiện có; thiếu chứng cứ thì dừng."""
         if self.report is not None:
-            for row in [*self.report.get('results', []), *self.report.get('prelude_results', [])]:
+            for row in [*self.report.get('results', []), *self.report.get('prelude_results', []),
+                        *self.report.get('warmup_results', [])]:
                 identity = (row.get('session_id'), row.get('turn'))
                 if (row.get('received_audio_samples', 0) > 0 and identity not in self.local_evidence
                         and not self.invalid(row)):
@@ -93,7 +94,7 @@ class TtsMeasurementGuard:
         report['tts_guard_events'] = self.events
         report['tts_pending_evidence'] = list(self.pending.values())
         report['tts_unresolved_evidence'] = self.unresolved
-        for row in [*report.get('results', []), *report.get('prelude_results', [])]:
+        for row in [*report.get('results', []), *report.get('prelude_results', []), *report.get('warmup_results', [])]:
             if self.invalid(row):
                 row.update(measurement_valid=False)
                 known_fallback = any(self.matches(e, row) for e in self.events)

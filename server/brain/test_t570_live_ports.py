@@ -62,7 +62,15 @@ class SlotTests(unittest.TestCase):
                     slot.release(lead_ref='fixture GO only', finalization=state)
                 with self.assertRaises(ValueError):
                     slot.release(lead_ref='new fixture release', finalization={'state':'BLOCKED_DRAIN'})
-                slot.release(lead_ref='new fixture release', finalization=state)
+                from . import t570_environment
+                with patch.object(t570_environment,'probe_environment',return_value={
+                        'compute_pids':[123],'listening':False}):
+                    with self.assertRaisesRegex(ValueError,'slot_release_environment_not_clean'):
+                        slot.release(lead_ref='new fixture release', finalization=state)
+                    self.assertTrue(slot.path.exists())
+                with patch.object(t570_environment,'probe_environment',return_value={
+                        'compute_pids':[],'listening':False}):
+                    slot.release(lead_ref='new fixture release', finalization=state)
                 self.assertFalse(slot.path.exists())
             finally: slot.abandon_handle()
 
@@ -170,6 +178,8 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
             task=asyncio.create_task(event.wait())
             binding=RuntimeBinding.__new__(RuntimeBinding)
             binding.budget=budget;binding.speeches={};binding.starts=set();binding.ends=set()
+            from .t570_tts_guard import TtsMeasurementGuard
+            binding.tts_guard=TtsMeasurementGuard(budget)
             voice=SimpleNamespace(session=SimpleNamespace(stream=None,state='idle',_tasks={task}))
             brain=SimpleNamespace(engine=SimpleNamespace(pending=set()),draft=None)
             binding.sessions=[(brain,voice)]

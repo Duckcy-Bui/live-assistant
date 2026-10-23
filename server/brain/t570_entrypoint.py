@@ -24,11 +24,14 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE
+from .t570_readiness import wait_readiness, ReadinessBlocked
+from .t570_environment import EnvironmentGuard, probe_environment
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 
 LIVE_ENTRYPOINT_ENABLED = False
 SHARED_SLOT = 'data/api-run-slot.json'
+APPROVED_SETTLE_S = [0,30,120]
 
 
 def execution_plan(plan, *, port, settle_s, pricing):
@@ -60,6 +63,8 @@ class EntryPorts:
     usage_transport: object = None
     key_reader: object = None
     provider_factory: object = None
+    environment_probe: object = probe_environment
+    readiness_waiter: object = wait_readiness
     fixture_mode: bool = False
 
     def validate(self):
@@ -68,6 +73,7 @@ class EntryPorts:
                 raise ValueError('live_entrypoint_closed_pending_review_GO')
             return
         if (self.prepare_voice is prepare_real_voice or self.server_factory is uvicorn_server or
+                self.environment_probe is probe_environment or
                 not all(callable(x) for x in (self.connect,self.key_reader,self.provider_factory)) or
                 not isinstance(self.usage_transport,httpx.MockTransport)):
             raise ValueError('fixture_requires_all_external_ports_fake')
@@ -85,9 +91,11 @@ class WSExperiment:
         self.config,self.pricing,self.plan,self.catalogs,self.ledger=config,pricing,plan,catalogs,ledger
         self.ports=ports or EntryPorts()
         self.slot=self.voice=self.binding=self.controller=self.startup=None
+        self.environment=EnvironmentGuard(self.ports.environment_probe)
         self.started=False
 
-    async def run(self, *, output, go_ref, expected_plan, clean_before):
+    async def run(self, *, output, go_ref, expected_plan, clean_before, inherited_slot=None,
+                  defer_settle=False, approval=None):
         self.ports.validate()  # trước mkdir, DB/key/network/model
         if self.started: raise ValueError('experiment_already_started')
         self.started=True
@@ -104,6 +112,15 @@ class WSExperiment:
                 execution.get('shared_slot') != SHARED_SLOT):
             raise ValueError('execution_plan_missing_or_changed')
         offsets=settle_offsets(execution.get('settle_s'))
+        if plan.get('harness_tts_override') != HARNESS_TTS_OVERRIDE:
+            raise ValueError('harness_tts_override_not_pinned')
+        if not self.ports.fixture_mode:
+            if list(offsets)!=APPROVED_SETTLE_S or not defer_settle:
+                raise ValueError('live_requires_parent_finalization')
+            from .t570_approval import ApprovalFile
+            if not isinstance(approval,ApprovalFile):raise ValueError('GO_file_required')
+            grant=approval.verify(plan,self.ledger.day())
+            if grant['go_ref']!=go_ref:raise ValueError('GO_ref_mismatch')
         if (self.config.session_policy.observe or self.config.session_policy.memory or
                 self.config.session_policy.voice_commands or
                 self.config.brain['key_path'] != KEY_PATH or self.config.tts['key_path'] != KEY_PATH or
@@ -130,33 +147,45 @@ class WSExperiment:
         budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
         try:
             admission=ledger_admission(self.ledger)
-            self.slot=RunSlot(Path(self.config.main_root)/SHARED_SLOT,day=self.ledger.day)
-            state['slot']=self.slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,
-                port=execution['port'],ledger_day=budget.day,
-                clean_before=(clean_before is True and admission['reserved_count']==0),
-                daily_remaining_vnd=admission['remaining'],max_run_vnd=budget.run_cap)
+            self.slot=inherited_slot or RunSlot(Path(self.config.main_root)/SHARED_SLOT,day=self.ledger.day)
+            if inherited_slot is None:
+                state['slot']=self.slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,
+                    port=execution['port'],ledger_day=budget.day,
+                    clean_before=(clean_before is True and admission['reserved_count']==0),
+                    daily_remaining_vnd=admission['remaining'],max_run_vnd=budget.run_cap)
+            else:
+                self.slot.require()
+                if (self.slot.record['plan_sha256']!=expected_plan or self.slot.record['go_ref']!=go_ref
+                        or admission['reserved_count'] or self.slot.record['pid']==__import__('os').getpid()):
+                    raise ValueError('inherited_slot_invalid')
+                state['slot']={k:v for k,v in self.slot.record.items() if k!='owner'}
             self.startup.save()
             # Trước khi warmup cũng phải có fence bền, không startup lại sau lỗi.
             runtime=data/('t570-'+expected_plan[:12])
             runtime.mkdir(mode=0o700,exist_ok=False)
+            state['environment_checks']=self.environment.checks
+            await self.environment.check('before_startup')
+            effective_config=harness_config(self.config)
             reader=self.ports.key_reader or PinnedKey(self.slot)
             phase='voice_startup';state['state']='VOICE_STARTUP';self.startup.save()
-            self.voice=await self.ports.prepare_voice(self.config,reader,runtime)
-            self.voice.readiness=measurement_readiness(await asyncio.to_thread(self.voice.health))
+            self.voice=await self.ports.prepare_voice(effective_config,reader,runtime)
+            health=await asyncio.to_thread(self.voice.health)
+            self.voice.readiness=measurement_readiness(health)
             state['voice_readiness']=self.voice.readiness
             self.startup.save()
-            if not self.voice.readiness['ok']:
+            if not self.voice.readiness['ok'] and (health.get('vieneu') or {}).get('state')!='restarting':
                 raise ValueError('voice_not_ready')
             self.slot.require()
             provider_factory=self.ports.provider_factory or (lambda: AsyncProvider(
                 key_reader=reader,model_requests=self.config.brain.get('model_requests',{}),
                 model_key_paths=self.config.brain['model_key_paths']))
-            self.binding=RuntimeBinding(self.config,self.pricing,budget,self.catalogs,
-                self.voice.factory,provider_factory=provider_factory,health_reader=self.voice.health)
+            self.binding=RuntimeBinding(effective_config,self.pricing,budget,self.catalogs,
+                self.voice.factory,provider_factory=provider_factory,health_reader=self.voice.health,
+                environment=self.environment)
             from server.app.ws import AppConfig, create_app
             cfg=AppConfig(port=execution['port'],health=self.voice.health,
                 fixtures_dir=None,web_dir=None,session_ttl_s=600,
-                privacy={'llm':'ShopAIKey (Claude)',**tts_privacy_fields(self.config)},
+                privacy={'llm':'ShopAIKey (Claude)',**tts_privacy_fields(effective_config)},
                 features={'barge_in':not self.config.voice.get('half_duplex',True),
                           'end_of_turn_ms':self.config.voice.get('end_of_turn_silence_ms',5000)},
                 settings_defaults={'tts_voice':None,'voice_commands':False,
@@ -180,12 +209,17 @@ class WSExperiment:
             phase='server_startup';state['state']='SERVER_STARTUP';self.startup.save()
             server_start_attempted=True  # Sau đây có thể có ASGI/task, không tự stop worker khi lỗi.
             await self.controller.start(plan_sha256=expected_plan)
-            # Cùng callback /ready của app, không chỉ cờ uvicorn.started.
-            readiness=measurement_readiness(await asyncio.to_thread(self.voice.health))
+            await self.controller.stop_new_turns()
+            phase='readiness_wait'
+            transport=httpx.ASGITransport(app=self.controller.gate) if self.ports.fixture_mode else None
+            async def fetch(path):return await self.controller.readiness_get(path,transport=transport)
+            readiness=await self.ports.readiness_waiter(fetch)
             self.voice.readiness=readiness
             state['voice_readiness_after_server']=readiness
             self.startup.save()
             if not readiness['ok']: raise ValueError('voice_readiness_lost')
+            self.slot.require()
+            self.controller.gate.accepting=True
             phase='ws_binding'
             from websockets.asyncio.client import connect
             api=private_qa_api(self.config.root/'bench/live_selftest.py',controller=self.controller,
@@ -196,12 +230,22 @@ class WSExperiment:
             audio=api.preload_audio([(p['case_id'],p['mode']) for p in plan['pairs']],'coral')
             driver=QACaseDriver(api,limits,self.binding,audio)
             driver.offline_fixture=self.ports.fixture_mode
+            driver.approval_verified=not self.ports.fixture_mode
             usage=ShopUsage(slot=self.slot,key_reader=reader,day=self.ledger.day,
                 credit_to_vnd=self.config.cost['credit_to_vnd'],transport=self.ports.usage_transport)
             phase='execute';state['state']='EXECUTING';self.startup.save()
             report=await execute(plan,self.catalogs,budget,driver,usage,output=output,
                 fence=runtime/'execute.started.json',expected_plan=expected_plan,go_ref=go_ref)
             journal=Journal.__new__(Journal);journal.path=output;journal.data=report
+            if defer_settle:
+                await self.controller.stop_new_turns()
+                report['child_shutdown']=await self.controller.shutdown()
+                report['financial_finalization']='PENDING_PARENT_EXIT_GPU_SOCKET_CHECK'
+                report['environment_checks']=self.environment.checks
+                journal.save()
+                state['state']='CHILD_STOPPED' if report['child_shutdown'].get('stopped') else 'BLOCKED'
+                self.startup.save()
+                return report
             phase='finalization'
             finalizer=RunFinalizer(budget=budget,driver=driver,controller=self.controller,
                 usage=usage,wait_until=self.controller.wait_until,save=journal.save,
@@ -211,6 +255,8 @@ class WSExperiment:
             self.startup.save()
             return report
         except Exception as exc:
+            if isinstance(exc,ReadinessBlocked):
+                state['readiness_wait']={'ok':False,'why':[exc.reason],'checks':exc.checks}
             if not server_start_attempted:
                 if isinstance(exc, VoiceStartupError):
                     state['voice_close']={'phase':'before_server','requested':True,**exc.cleanup}
@@ -223,6 +269,10 @@ class WSExperiment:
                         state['voice_close']['stopped']=isinstance(closed,dict) and closed.get('stopped') is True
                     except Exception as close_exc:
                         state['voice_close']['error_type']=type(close_exc).__name__
+            elif phase=='readiness_wait' and self.binding is not None and not self.binding.sessions:
+                # Chưa cho WS nào vào: chỉ dọn startup OWNED, không có stream để hủy.
+                await self.controller.stop_new_turns()
+                state['voice_close']=await self.controller.shutdown()
             if self.controller and self.controller.gate:
                 await self.controller.stop_new_turns()
             budget.stop('entrypoint_error')

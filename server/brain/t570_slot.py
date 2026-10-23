@@ -18,6 +18,7 @@ class RunSlot:
         self.path, self.day = Path(path), day
         self.fd = None
         self.record = None
+        self.guard = None
 
     def acquire(self, *, go_ref, plan_sha256, port, ledger_day, clean_before,
                 daily_remaining_vnd, max_run_vnd):
@@ -60,6 +61,7 @@ class RunSlot:
             raise ValueError('slot_changed')
         if same_day and self.day() != self.record['day']:
             raise ValueError('day_changed')
+        if same_day and self.guard is not None:self.guard()
 
     def release(self, *, lead_ref, finalization):
         """Chỉ sau lệnh lead mới; không được gọi tự động bởi finalizer/finally."""
@@ -69,6 +71,16 @@ class RunSlot:
                 finalization.get('state') != 'SNAPSHOTS_COMPLETE' or
                 finalization.get('shutdown', {}).get('stopped') is not True):
             raise ValueError('slot_release_needs_lead_and_finalization')
+        # Kể cả crash rồi khôi phục: không dùng snapshot GPU cũ để trả slot.
+        from .t570_environment import probe_environment
+        try:
+            current=probe_environment(self.record['port'])
+        except Exception:
+            raise ValueError('slot_release_cleanup_unverified') from None
+        runtime=self.path.parent/('t570-'+self.record['plan_sha256'][:12])/'vieneu.sock'
+        if (current.get('compute_pids')!=[] or current.get('listening') is not False or
+                runtime.exists() or runtime.is_symlink()):
+            raise ValueError('slot_release_environment_not_clean')
         os.unlink(self.path)
         parent = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
         try: os.fsync(parent)

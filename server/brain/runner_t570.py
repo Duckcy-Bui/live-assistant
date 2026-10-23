@@ -121,12 +121,12 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
     if budget.run_cap > plan['max_run_vnd'] or budget.arm_cap > plan['max_arm_vnd']:
         raise ValueError('cap_mismatch')
     if not getattr(driver, 'offline_fixture', False):
-        if not plan.get('live_binding_reviewed'):
+        if not plan.get('live_binding_reviewed') and not getattr(driver,'approval_verified',False):
             raise ValueError('live_binding_not_reviewed')
         verify_pins(driver.binding.config.root, plan)
     exclusive_json(Path(fence), {'task': 'T5.70', 'go_ref': go_ref, 'plan_sha256': expected_plan, 'at': now()})
     report = {'task': 'T5.70', 'plan': plan, 'go_ref': go_ref, 'state': 'preflight',
-              'results': [], 'prelude_results': [], 'health_not_ready': [], 'telemetry': [],
+              'results': [], 'prelude_results': [], 'warmup_results':[], 'health_not_ready': [], 'telemetry': [],
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
               'cost_events': [], 'connection_closed_early': False,
               'financial_finalization': 'PENDING_POST_SHUTDOWN_SNAPSHOT_AND_DIFF',
@@ -166,6 +166,17 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
 
     try:
         await checkpoint()  # Chưa có baseline/ngày/cổng sạch thì không gửi request.
+        if plan.get('warmup') is not None:
+            warmup=plan['warmup'];arm=warmup['arm']
+            telemetry=FixtureTelemetry(arm,warmup['case_id'],budget.stop)
+            await driver.select(warmup,arm,catalogs[arm],budget.arm(arm),telemetry)
+            result=await driver.run(warmup,report,after_prelude,lambda:budget.reason is None)
+            result.update(arm=arm,pair=-1,case_id=warmup['case_id'],scored=False)
+            report['warmup_results'].append(result)
+            report['warmup_telemetry']=telemetry.artifact()
+            failure=delivery_failure(result) or driver.validate_fixture(result)
+            if failure:budget.stop('warmup_'+failure)
+            await checkpoint()
         for pair in plan['pairs']:
             for arm in pair['order']:
                 if budget.reason:
@@ -218,6 +229,11 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         report['attempt_trace'] = getattr(binding, 'events', [])
         report['request_payloads'] = getattr(binding, 'payloads', [])
         report['readiness_checks'] = getattr(binding, 'readiness_checks', [])
+        report['gaps'] = getattr(binding, 'gaps', [])
+        report['environment_checks'] = getattr(getattr(binding, 'environment', None), 'checks', [])
+        report['budget_state'] = {'day':budget.day,'owners':dict(budget.owners),
+            'shop_baseline':None if budget.shop_baseline is None else str(budget.shop_baseline),
+            'shop_delta':str(budget.shop_delta),'reason':budget.reason}
         sync_tts_guard()
         from .t570_analysis import summarize
         report['paired_latency'] = summarize(report)

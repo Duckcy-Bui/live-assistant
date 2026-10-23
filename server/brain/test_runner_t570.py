@@ -182,9 +182,11 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         result=await execute(plan,cats,self.run,driver,usage,output=self.root/'out.json',
                              fence=self.root/'fence.json',expected_plan=plan['sha256'],go_ref='offline-fixture')
         self.assertEqual(result['state'],'complete')
-        self.assertEqual(len(driver.calls),60)
+        self.assertEqual(len(driver.calls),61)
+        self.assertEqual(len(result['warmup_results']),1)
+        self.assertIs(result['warmup_results'][0]['scored'],False)
         self.assertEqual(len(result['prelude_results']),8)
-        self.assertEqual(driver.calls,[(p['pair'],a) for p in plan['pairs'] for a in p['order']])
+        self.assertEqual(driver.calls,[(-1,'A')]+[(p['pair'],a) for p in plan['pairs'] for a in p['order']])
         with self.assertRaises(FileExistsError):
             await execute(plan,cats,self.run,driver,usage,output=self.root/'out2.json',
                           fence=self.root/'fence.json',expected_plan=plan['sha256'],go_ref='offline-fixture')
@@ -193,7 +195,7 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
                              fence=self.root/'fence2.json',expected_plan=plan['sha256'],go_ref='offline-fixture')
         self.assertEqual(result['state'],'stopped')
         self.assertEqual(len(driver.calls),1)
-        self.assertEqual(sum(r['status']=='UNRUN' for r in result['schedule']),59)
+        self.assertEqual(sum(r['status']=='UNRUN' for r in result['schedule']),60)
 
     async def test_real_speech_hook_exact_delta_and_cut(self):
         from server.voice.tests.test_speech_telemetry import _speak, TEXT
@@ -316,6 +318,8 @@ class StopGateTests(unittest.IsolatedAsyncioTestCase):
 
     async def setup_driver(self):
         self.plan, self.cats = build_plan(ROOT)
+        self.plan.pop('warmup')  # cô lập cổng lỗi từng ca; mồi được kiểm trong RunTests
+        self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
         self.good = dict(answer='fixture', received_audio_samples=1, seg_status=['played'],
                          timing={k: 1 for k in ('turn_final_ms', 'llm_first_text_ms',
                                                'first_sentence_ready_ms', 'tts_first_byte_ms')})

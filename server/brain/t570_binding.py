@@ -10,11 +10,14 @@ from .t570_tts_guard import TtsMeasurementGuard
 
 class RuntimeBinding:
     def __init__(self, config, pricing, budget, catalogs, voice_factory, *, provider_factory=None,
-                 health_reader=None):
+                 health_reader=None, environment=None):
         self.config, self.budget, self.catalogs = config, budget, catalogs
         self.base_voice_factory = voice_factory
         self.active = None
         self.health_reader = health_reader
+        self.environment = environment
+        self.last_activity_mono = None
+        self.gaps = []
         self.readiness_checks = []
         self.tts_guard = TtsMeasurementGuard(budget)
         self.voice_origins = {}
@@ -43,7 +46,8 @@ class RuntimeBinding:
             raise ValueError('measurement_stopped')
         from .t570_startup import measurement_readiness
         try:
-            readiness = measurement_readiness(await asyncio.to_thread(self.health_reader))
+            health = await asyncio.to_thread(self.health_reader)
+            readiness = measurement_readiness(health)
         except Exception:
             readiness = {'ok':False, 'why':['health_read_error']}
         self.readiness_checks.append({'pair':pair.get('pair'), 'case_id':pair['case_id'],
@@ -51,8 +55,17 @@ class RuntimeBinding:
         if not readiness['ok']:
             self.budget.stop('voice_not_ready_before_pair')
             raise ValueError('voice_not_ready_before_pair')
+        if self.environment is not None:
+            try:
+                await self.environment.check('before_pair',health)
+            except Exception:
+                self.budget.stop('environment_not_clean')
+                raise
         if self.budget.reason:
             raise ValueError('measurement_stopped')
+        now = asyncio.get_running_loop().time()
+        self.gaps.append({'pair':pair.get('pair'),'arm':arm,'case_id':pair['case_id'],
+                          'gap_s':None if self.last_activity_mono is None else now-self.last_activity_mono})
         self.active = (pair, arm, collector)
 
     def voice_factory(self, hooks):
@@ -64,6 +77,7 @@ class RuntimeBinding:
         origin = dict(pair=pair.get('pair'), case_id=pair['case_id'], arm=arm, session_id=None)
         old_emit = hooks.emit
         async def emit(event):
+            self.last_activity_mono = asyncio.get_running_loop().time()
             # Trước app lọc event khi phiên đã dừng: tiền/notice muộn vẫn được nhìn thấy.
             self.tts_guard.observe(event, origin)
             await old_emit(event)
@@ -89,6 +103,7 @@ class RuntimeBinding:
         opening_run = None
         old_trace = brain.engine.trace
         def trace(event):
+            self.last_activity_mono = asyncio.get_running_loop().time()
             rid = event.get('attempt_id')
             info = brain.costs.requests.get(rid)
             run = info['run'] if info else None

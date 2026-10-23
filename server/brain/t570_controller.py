@@ -9,6 +9,7 @@ import importlib.util
 import json
 from pathlib import Path
 import secrets
+import httpx
 
 from .runner_t570 import drain_clean
 
@@ -102,6 +103,19 @@ class HarnessController:
         if self.gate is None:
             raise ValueError('harness_not_started')
         self.gate.accepting = False
+
+    async def readiness_get(self, path, *, transport=None):
+        if path not in {'/ready','/health'}:
+            raise ValueError('readiness_path_invalid')
+        self.slot.require()
+        async with httpx.AsyncClient(transport=transport,timeout=5,trust_env=False,follow_redirects=False) as client:
+            async with client.stream('GET',f'http://127.0.0.1:{self.slot.record["port"]}{path}',
+                    headers={'X-T570-Token':self.token}) as response:
+                body=b''
+                async for part in response.aiter_bytes():
+                    body+=part
+                    if len(body)>65536: raise ValueError('readiness_body_too_large')
+                return response.status_code, json.loads(body)
 
     async def shutdown(self, timeout_s=30):
         if self.task is None or self.gate.accepting:

@@ -3,6 +3,22 @@ import asyncio
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+HARNESS_TTS_OVERRIDE = {'engine':'vieneu_local','fallback':None,
+                        'hedge_first_s':[],'hedge_rest_s':[]}
+
+
+def harness_config(config):
+    """Override lead21:22 chỉ trong harness; giữ đúng giọng/cấu hình node VieNeu đã ghim."""
+    import copy
+    chain = config.tts.get('chain', [])
+    local = [node for node in chain if node.get('engine') == 'vieneu_local']
+    if len(local) != 1:
+        raise ValueError('harness_requires_one_vieneu_node')
+    tts = copy.deepcopy(config.tts)
+    tts.update(hedge_first_s=[],hedge_rest_s=[],chain=[copy.deepcopy(local[0])])
+    tts['chain'][0].update(fallback=None,hedge_first_s=[],hedge_rest_s=[])
+    return replace(config,tts=tts)
+
 
 @dataclass
 class VoiceReady:
