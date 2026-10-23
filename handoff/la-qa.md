@@ -344,3 +344,7 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Bước tiếp: leadreview/gộp report,la-poxem mẫu đãcó/caUNRUN. Chờphépmới;khôngretry,khôngtiếplimits/API/GETusage/GPU. Kiểm lại chỉSHA/JSONoffline;manifestt4.89-F-guidance-20261023-SHA256SUMS. T4.90 trướcđãgộpmain21efd25,khôngcàisystemd/applydoQA.
 
 2026-10-23T09:12:57+07:00 — BẮT ĐẦU T4.94 H theo GO09:11, server detachedce59367 la-lead-cand-h sạch, runner main. Hai run guidance22cap1000 rồi limits10cap600; H5.5thường/H4.5heavy, giáMaxcả2/keyhiệntại L49, settingscandidateabsentcầnkiểm. GPU0/8770trống09:11:57. Chuẩn bị wrapper localcanh3mấttiếng/5đầutựngắtrunner (khôngsửamainrunner), testoffline trướcstartup; snapshotusagecuốirunvàsaushutdownđểtáchtiềnvềtrễ,khôngfenceprobeT492.
+
+2026-10-23T09:17:01+07:00 — H run1guidance RUNNING: ce59367/app sạch/settingsabsent, usagebefore1929.8045đ09:15:30,startup09:15:45. Launcher29544/server246283/worker246434, controllerPTY46203/runnerPID247232. H5.5normal/H4.5think/Maxcả2,cap1000/JPEG90/coral/fresh. Tựcanh3noaudio/5đầu mỗi50ms,ngắt đúngchild. Tiếp chốtEOFdrain/CtrlC29544/cleanup/GETaftershutdown+táchtiềnvềtrễ, rồi run2limitscap600 nếu khôngSTOP.
+
+2026-10-23T09:22:06+07:00 — H run1 đang chạy 14ca/1prelude, first5cleared/no stop, shop+100.425đ. Tất cảđãcóaudio/ACK, N02key10042ms>6s giữnguyên. Controller46203/runnerPIDtrongprovenance,launcher29544/server246283/worker246434. Tiếpđủ22/24turn,drain/CtrlC29544/cleanup/usageaftershutdown+táchtiềntrễ, rồi limitscap600. Chưa trảslot toànH.
