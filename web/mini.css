@@ -40,6 +40,8 @@ button:focus-visible { outline: 3px solid var(--nghe-chu); outline-offset: 2px; 
 #mn-tieu-de { margin: 0; font-size: 15px; font-weight: 600; flex: 1; min-width: 0; color: var(--nghe-chu); }
 .trich { background: var(--o); border-radius: 12px; padding: 10px 12px; margin: 0; }
 .trich figcaption { font-size: 14px; color: var(--phu); }
+/* "(bị ngắt)" ở phần tử riêng ngoài vùng cắt hai dòng để không bị cắt mất (ui-copy ca20965). */
+#mn-bi-ngat { margin: 0; font-size: 14px; color: var(--phu); }
 #mn-cau {
   margin: 0; font-size: 14px; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;

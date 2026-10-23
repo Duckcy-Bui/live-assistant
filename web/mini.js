@@ -6,7 +6,7 @@ import { taoDich, tieuDe, catCau, chuTien, chuHoSo, sacThai, CHU } from './mini-
 // lệnh đó khoá tới khi có ack để bấm hai lần không gửi hai lệnh.
 export function moTa({ st, mat, cho = [] }) {
   if (mat || !st) {
-    return { tieuDe: CHU.matCuaSoChinh, sacThai: 'canh-bao', cau: '', hoSo: '', tien: '',
+    return { tieuDe: CHU.matCuaSoChinh, sacThai: 'canh-bao', cau: '', biNgat: false, hoSo: '', tien: '',
       nghe: { chu: 'Tạm dừng nghe', tat: true }, nhin: { chu: 'Tạm dừng nhìn', tat: true },
       huy: { tat: true }, moRong: { tat: true } };
   }
@@ -16,7 +16,9 @@ export function moTa({ st, mat, cho = [] }) {
   const m = {
     tieuDe: tieuDe(st),
     sacThai: sacThai(st),
-    cau: catCau(st.cau),
+    // nhãn "(bị ngắt)" vẽ ở #mn-bi-ngat, ngoài vùng clamp hai dòng của #mn-cau
+    cau: catCau(st.cau ? { text: st.cau.text } : null),
+    biNgat: st.cau?.interrupted === true,
     hoSo: chuHoSo(st),
     tien: chuTien(st.tien),
     nghe: { chu: tamNghe ? 'Tiếp tục nghe' : 'Tạm dừng nghe', tat: !chay },
@@ -39,6 +41,7 @@ function gan(doc, loc) {
     $('mn-tieu-de').textContent = m.tieuDe;
     doc.body.dataset.sacThai = m.sacThai;
     $('mn-cau').textContent = m.cau;
+    $('mn-bi-ngat').hidden = !m.biNgat;
     $('mn-ho-so').textContent = m.hoSo;
     $('mn-tien').textContent = m.tien;
     $('mn-nghe').textContent = m.nghe.chu;

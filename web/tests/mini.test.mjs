@@ -64,6 +64,10 @@ test('câu đầu (la-lead 17:38): chỉ câu đầu tiên, cắt ở dấu kế
   assert.equal(cauDau('Ừm… để mình xem.'), 'Ừm…');
   assert.equal(cauDau('Chưa có dấu kết câu'), 'Chưa có dấu kết câu');
   assert.equal(cauDau('  Dòng 1.\nDòng 2.  '), 'Dòng 1.');
+  // R07 (la-po): dấu kết câu trước dấu đóng nháy/ngoặc
+  assert.equal(cauDau('“Đã lưu.” Bạn có thể đóng hộp thoại.'), '“Đã lưu.”');
+  assert.equal(cauDau('Bấm "Lưu." Rồi đóng.'), 'Bấm "Lưu."');
+  assert.equal(cauDau('(Xong rồi!) Tiếp nhé.'), '(Xong rồi!)');
   assert.equal(catCau({ text: 'Bấm Lưu. Rồi bấm Đóng.', interrupted: true }), 'Bấm Lưu. (bị ngắt)');
   // trang chính chỉ gửi câu đầu qua kênh
   assert.equal(chuanTrangThai({ cau: { text: 'Câu một. Câu hai dài hơn nhiều.' } }).cau.text, 'Câu một.');
@@ -263,6 +267,40 @@ test('lệnh đang chờ ack khoá nút của lệnh đó; quá 3,5 s không ack
   gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S2', state: ST }); await xa();
   d2.kiem();
   assert.deepEqual(ve.at(-1).cho, []);
+});
+
+test('ack sai cmd (đúng sid/client/id) không xoá lệnh chờ, không gọi khiAck', async () => {
+  const { Kenh } = taoBus();
+  const c = dongHo();
+  const ve = [];
+  const acks = [];
+  const d = taoDich({ sid: 'S1', ve: (x) => ve.push(x), Kenh, ...c, khiAck: (a) => acks.push(a) });
+  const gia = new Kenh(tenKenh('S1'));
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S1', state: ST }); await xa();
+  const id = d.gui('listen_toggle');
+  gia.postMessage({ type: 'ack', v: PHIEN_BAN, sid: 'S1', client: d.client, id, cmd: 'interrupt', ok: true }); await xa();
+  assert.deepEqual(acks, []);
+  assert.deepEqual(ve.at(-1).cho, ['listen_toggle'], 'vẫn chờ');
+  gia.postMessage({ type: 'ack', v: PHIEN_BAN, sid: 'S1', client: d.client, id, ok: true }); await xa();
+  assert.deepEqual(acks, [], 'ack thiếu cmd cũng không nhận');
+  gia.postMessage({ type: 'ack', v: PHIEN_BAN, sid: 'S1', client: d.client, id, cmd: 'listen_toggle', ok: true }); await xa();
+  assert.deepEqual(acks, [{ id, cmd: 'listen_toggle', ok: true, code: null }]);
+  assert.deepEqual(ve.at(-1).cho, []);
+});
+
+test('câu bị ngắt: "(bị ngắt)" là nhãn riêng ngoài vùng cắt hai dòng, không nối vào câu', () => {
+  const dai = `${'Bạn mở menu Tệp, chọn Xuất, rồi chọn định dạng PDF '.repeat(5)}xong.`;
+  const m = moTa({ st: chuanTrangThai({ ...ST, cau: { text: dai, interrupted: true } }), mat: false });
+  assert.equal(m.biNgat, true);
+  assert.doesNotMatch(m.cau, /bị ngắt/);
+  assert.ok(m.cau.length <= CAU_TOI_DA && m.cau.endsWith('…'));
+  assert.equal(moTa({ st: chuanTrangThai(ST), mat: false }).biNgat, false);
+  assert.equal(moTa({ st: null, mat: true }).biNgat, false);
+  const trang = readFileSync(new URL('../mini.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../mini.css', import.meta.url), 'utf8');
+  assert.match(trang, /<p id="mn-cau"><\/p>\s*<p id="mn-bi-ngat" hidden>\(bị ngắt\)<\/p>/, 'nhãn nằm ngoài #mn-cau');
+  const khoiBiNgat = css.match(/#mn-bi-ngat\s*\{[^}]*\}/)[0];
+  assert.doesNotMatch(khoiBiNgat, /line-clamp|overflow:\s*hidden/);
 });
 
 test('gui() kiểm hạn trực tiếp: quá 3,5 s không có state thì không gửi dù nhịp kiểm chưa chạy', async () => {

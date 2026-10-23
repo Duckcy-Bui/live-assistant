@@ -35,7 +35,7 @@ export const CHU = {
 // giữ "(bị ngắt)". Trang hiện tối đa hai dòng (mini.css).
 export function cauDau(text) {
   const t = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
-  const m = /[.!?…]+(?=\s|$)/.exec(t);
+  const m = /[.!?…]+[”"’'»)\]]*(?=\s|$)/.exec(t);      // dấu đóng nháy/ngoặc sau dấu kết câu vẫn thuộc câu (la-po R07)
   return m ? t.slice(0, m.index + m[0].length) : t;
 }
 
@@ -177,7 +177,8 @@ export function taoDich({ sid, ve, Kenh = globalThis.BroadcastChannel, henGio = 
       if (data?.v !== PHIEN_BAN || data.sid !== sid) return;           // bắt buộc đúng sid
       if (data.type === 'state') { st = chuanTrangThai(data.state); cuoi = bayGio(); mat = false; veLai(); }
       else if (data.type === 'bye') { mat = true; cuoi = null; veLai(); }
-      else if (data.type === 'ack' && data.client === client && cho.has(data.id)) {
+      // ack phải đúng client, id VÀ cmd của lệnh đang chờ; sai cmd thì giữ lệnh chờ (la-qa)
+      else if (data.type === 'ack' && data.client === client && cho.get(data.id)?.cmd === data.cmd) {
         const c = cho.get(data.id);
         cho.delete(data.id);
         khiAck({ id: data.id, cmd: c.cmd, ok: data.ok === true, code: data.code ?? null });
