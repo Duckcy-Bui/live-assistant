@@ -1,0 +1,154 @@
+{
+  "mode": "offline_counterfactual",
+  "source_commit": "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb",
+  "rate_commit": "ce593675ec9263d7ba0a8b882075c278ab88c9db",
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+  "credit_to_vnd": 3250,
+  "adjustment": 1,
+  "changed_model": "claude-haiku-4-5-20251001",
+  "old_group": "claude_code_max",
+  "new_group": "claude_code",
+  "old_rate": {
+    "name": "claude-haiku-4-5-20251001",
+    "input": 2,
+    "completion": 10,
+    "price": 0,
+    "quotaType": 0,
+    "cacheRead": 0.2,
+    "cacheWrite": 2.5,
+    "channels": 6,
+    "description": "Anthropic's compact, low-latency model snapshot optimized for high-speed multimodal generation.",
+    "icon": "Claude.Color",
+    "tags": "chat,vision,multimodal,200k,long-context",
+    "vendor_id": 50,
+    "owner_by": "",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ]
+  },
+  "new_rate": {
+    "name": "claude-haiku-4-5-20251001",
+    "input": 1,
+    "completion": 5,
+    "price": 0,
+    "quotaType": 0,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25,
+    "channels": 5,
+    "description": "Anthropic's compact, low-latency model snapshot optimized for high-speed multimodal generation.",
+    "icon": "Claude.Color",
+    "tags": "chat,vision,multimodal,200k,long-context",
+    "vendor_id": 50,
+    "owner_by": "",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "adjustment": 1
+  },
+  "runs": {
+    "guidance": {
+      "attempt_count": 27,
+      "attempt_count_by_model": {
+        "claude-haiku-5-5": 25,
+        "claude-haiku-4-5-20251001": 2
+      },
+      "original_by_model_vnd": {
+        "claude-haiku-5-5": "134.42812500",
+        "claude-haiku-4-5-20251001": "32.636500"
+      },
+      "projected_by_model_vnd": {
+        "claude-haiku-5-5": "134.42812500",
+        "claude-haiku-4-5-20251001": "16.318250"
+      },
+      "changed_attempts": [
+        {
+          "attempt_id": "07b1b74e-48a9-4634-adb4-53f5a6ef8b7e",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "case_id": "C04",
+          "scope": "scored",
+          "usage": {
+            "input_tokens": 2154,
+            "output_tokens": 62,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "before_vnd": "16.016000",
+          "after_vnd": "8.008000",
+          "reduction_vnd": "8.008000"
+        },
+        {
+          "attempt_id": "c83c401f-53f5-4230-81c1-da12dd22a6d4",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "primary",
+          "case_id": "N04",
+          "scope": "scored",
+          "usage": {
+            "input_tokens": 2262,
+            "output_tokens": 59,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "before_vnd": "16.620500",
+          "after_vnd": "8.310250",
+          "reduction_vnd": "8.310250"
+        }
+      ],
+      "unsent_without_cost_ids": [
+        "8007b52a-2598-4ec4-b851-6818c1dc3080",
+        "09275bd3-1c97-4867-91d5-d6b89fa75ff6"
+      ],
+      "original_trace_vnd": "167.06462500",
+      "trace_vs_ledger_rounding_vnd": "0.00002500",
+      "shop_delta_vnd": "150.7675",
+      "original_ledger_vnd": "167.0646",
+      "projected_ledger_vnd": "150.746350",
+      "reduction_vnd": "16.318250",
+      "original_difference_pct": "10.80942510819639511167857794",
+      "projected_difference_pct": "-0.01402822226275556734707413733",
+      "projected_within_10pct": true
+    },
+    "limits": {
+      "attempt_count": 13,
+      "attempt_count_by_model": {
+        "claude-haiku-5-5": 13
+      },
+      "original_by_model_vnd": {
+        "claude-haiku-5-5": "62.34962500",
+        "claude-haiku-4-5-20251001": "0"
+      },
+      "projected_by_model_vnd": {
+        "claude-haiku-5-5": "62.34962500",
+        "claude-haiku-4-5-20251001": "0"
+      },
+      "changed_attempts": [],
+      "unsent_without_cost_ids": [],
+      "original_trace_vnd": "62.34962500",
+      "trace_vs_ledger_rounding_vnd": "-0.00007500",
+      "shop_delta_vnd": "62.3545",
+      "original_ledger_vnd": "62.3497",
+      "projected_ledger_vnd": "62.3497",
+      "reduction_vnd": "0",
+      "original_difference_pct": "-0.007697920759528181606780585202",
+      "projected_difference_pct": "-0.007697920759528181606780585202",
+      "projected_within_10pct": true
+    }
+  },
+  "input_sha256": {
+    "ce593675ec9263d7ba0a8b882075c278ab88c9db:server/brain/t4.92-pricing-go0901-20261023.json": "6353885ed808df91cabc784475f3e30d3fd1023da9ad56ff43ddf69c59ab9ca0",
+    "ce593675ec9263d7ba0a8b882075c278ab88c9db:server/brain/t4.78-result.json": "c7672a56e513c25952a0fef2f5f4a60b5708416206140e4cae9ec6a2be25f267",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-guidance-20261023-attempts.json": "40acb62eebff87e12889bc369b97ee739a743e36b6f5b3e2cc88b82b523027d8",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-guidance-20261023-trace.jsonl": "f8f25cb40a427e36e85e28f5f8548a6072919c78da2f08fe61adb878934a8d48",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-guidance-20261023-usage-final-diff.json": "9b6292d3c1129c629c5314bf539947684a88c247f6dc50ad6cb4642dd9e0fd50",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-limits-20261023-attempts.json": "5ce3a2202aed9f8acb4ab86d0dedec6ff507cbd7d74d86997c41723448df3403",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-limits-20261023-trace.jsonl": "500a4994c84c7a54a1a1807192615d64676c2c2c30d518ff735a60a5fddcc583",
+    "8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb:bench/results/t4.94-H-limits-20261023-usage-final-diff.json": "099bf4a9dffb212af19c7ae801f303b9c53bb37a735a2112250a5f53ca03fe7f"
+  },
+  "limitations": [
+    "Không sửa ledger hoặc artifact QA; đây là tính lại offline.",
+    "Shop là tổng theo key sau shutdown, không phải hóa đơn từng attempt.",
+    "Tổng trace phải khớp delta ledger trong sai số làm tròn; không bỏ hedge/hủy."
+  ]
+}

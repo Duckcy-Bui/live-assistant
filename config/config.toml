@@ -127,6 +127,8 @@ historical_factor_basis = "Bảng 16:15 22/10: Sonnet 4/20; giá nhóm hiện t�
 group_evidence = "la-lead đối soát 22/10: usage Claude & Claude Code API, Sonnet khớp 2/10."
 
 [cost.model_groups]
+# T4.96: trace H đối soát H4.5 giá1/5 nhóm thường, H5.5 giá1/5 nhóm Max; không factor tay.
+"claude-haiku-4-5-20251001" = "claude_code"
 # T4.60: pricing_version a42d372ccf0b5dd13ecf71203521f9d2, lead đọc trước02:40 23/10.
 # Chỉ khai nhóm giá; policy vẫn Haiku4.5. Chưa xác nhận key gọi được Haiku5.5; probe cần GO riêng.
 "claude-haiku-5-5" = "claude_code_max"
