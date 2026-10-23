@@ -356,3 +356,5 @@
 - 2026-10-23 17:54:53 +0700 — XONG rà b134227 theo lead17:51: 7acea6d76caf66850fc64ec82fc7823a1d8e3a13, chỉ report. R01/R02/R04/R05 gốc đã sửa ở mức mã; còn R08/P2 câu riêng tư trong Cài đặt index271 cố định shop/model, chưa theo privacy/chuỗi runtime. Đã báo frontend ngay khi M3 WIP; không chờ hoàn tất. Diff/show đạt, worktree sạch; không code/test/API/GPU/877x/Firefox,0đ.
 
 - 2026-10-23 17:58:46 +0700 — ĐANG RÀ R08 bản 19842c2 của voice: chỉ đọc mã; kiểm truyền privacy và câu dự phòng, không code/test/API/GPU/877x/Firefox.
+
+- 2026-10-23 17:59:26 +0700 — XONG đối chiếu sửa R08: 7155a49ba344ecacad8201693f958d896ef9fe39: rà 19842c2, panel đã dùng helper; R08 chờ truyền privacy từ app. Câu fallback thiếu tts_mode còn VieNeu, đã đề nghị giọng trong máy. Đã gửi frontend/voice/lead qua Herdr; chỉ đọc mã, diff/show đạt, không test/UI/API/GPU/877x/Firefox, 0đ.

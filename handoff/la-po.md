@@ -1,6 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:54:53 +0700.
+Cập nhật: 2026-10-23 17:59:26 +0700.
+
+## Rà R08 19842c2 — còn chờ tích hợp
+
+- 7155a49ba344ecacad8201693f958d896ef9fe39: rà 19842c2, panel đã dùng helper; R08 chờ truyền privacy từ app. Câu fallback thiếu tts_mode còn VieNeu, đã đề nghị giọng trong máy. Đã gửi frontend/voice/lead qua Herdr; chỉ đọc mã, diff/show đạt, không test/UI/API/GPU/877x/Firefox, 0đ.
+- Chờ hash frontend nối privacy và voice sửa fallback; không tự sửa code hoặc chạy UI. Kiểm docs: git show --check 7155a49.
 
 ## Rà M3 WIP b134227 xong — 7acea6d
 

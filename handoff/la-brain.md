@@ -597,3 +597,9 @@ Phần không thấy hồi quy: __main__.py:79,95 gửi end_of_turn_ms từ cùn
 - Nhánh la-brain-review-ui-server từ main f6027e1, hash e98c66cb34b9acfb5e808034a6ed30b8cba1a48d. Chỉ file server/brain/LA-UI-SERVER-REVIEW.md, không lẫn WIP runner.
 - Review ghim b134227, main2372a15/base2f5ec08; lỗi M1 stop/detach preview ngoài draft, khác M1 speech_start đã sửa. L1 state FakeVoice thiếu preview. Đã gửi lead/frontend.
 - Chờ la-frontend gửi M3 kèm bản sửa M1; không mở việc mới. Runner T5.70 giữ la-brain-t5.70-runner/502b475 (cha WIP cd961d0 UNRUN); không GO API/GPU/server.
+
+### 2026-10-23 18:00:06 +0700 — M1 stop/detach đã kiểm lại
+- Bằng chứng f05bf4cd96b79ef30fc1d6fc2700f299d8c46626, nhánh la-brain-review-ui-server, cha e98c66c. Report LA-UI-SERVER-REVIEW.md cập nhật và script reviews/t593_lifecycle_recheck.py.
+- Scratch .worktrees/la-brain-review-t593-app đang ở HEAD b134227 với patch23556fb được cherry-pick --no-commit (4 file voice/contract/test staged), chỉ dùng review, không nhầm với la-ui/main.
+- 4/4 Event: stop trước byte0→0; stop đang phát1→1; detach/resume trước byte0→0; detach/resume đang phát1→1; PCM resumed0, user_stop, synth đóng, ledger0. Một log LLM_DRAIN_SUMMARY unavailable của harness được ghi rõ, không thuộc phép kiểm này.
+- Đã báo lead/voice/frontend đạt; không API/GPU/worker/server/browser. Chờ M3 và L1 state FakeVoice, không dùng kiểm M1 này làm nghiệm thu M3.

@@ -290,3 +290,5 @@
 - 2026-10-23 17:55:19 +0700 — DONE commit docs riêng review server la-ui: e98c66cb34b9acfb5e808034a6ed30b8cba1a48d, chỉ server/brain/LA-UI-SERVER-REVIEW.md. Ghim b134227/main2372a15/base2f5ec08, một VỪA stop/detach preview và một THẤP state fake. Không test/code/API. Chờ M3 + sửa M1.
 
 - 2026-10-23 17:57:38 +0700 — START kiểm M1 stop/detach: bản ghép scratch b134227 +23556fb, Event/synth/VAD giả; stop trước byte/đang phát/resume sớm. Không API/GPU/cổng.
+
+- 2026-10-23 18:00:06 +0700 — DONE M1 23556fb ĐẠT 4/4 Event trên scratch b134227+23556fb: stop/detach-resume trước byte và đang phát, không thêm PCM, reason user_stop/synth đóng, ledger0. Bằng chứng f05bf4cd96b79ef30fc1d6fc2700f299d8c46626. Không API/GPU/worker/socket/browser.
