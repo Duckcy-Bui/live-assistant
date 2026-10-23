@@ -357,3 +357,4 @@
 - 17:28 gộp qa review smoke-a11y d58be0e → 565d8b8.
 - 17:28 gộp po ui-copy mini b6639f7 → 2decc90.
 - 17:29 gộp brain review T5.92/T5.93 f2a3218 → d054151; voice sửa M1 theo script.
+- 17:30 la-ui 6686b5e nối Cài đặt + Nghe thử (smoke-ws 127/127); a11y chập chờn chỉ ở la-ui (main 5/5); voice sửa 2 thấp settings; brain review binding.
