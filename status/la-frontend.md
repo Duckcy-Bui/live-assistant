@@ -156,3 +156,5 @@
 2026-10-23 14:29 T5.76 review la-voice: 274ccde 5cd4052 73a1f0c e329aa6 (JS 81).
 2026-10-23 14:34 la-post-g2 1fcb191: smoke-ws 109/109, a11y 20/20, pytest app (gồm voice_that, GPU 14:33:06–14:34:10) 142 pass.
 2026-10-23 14:35 T5.76 cde1bde (null khi lần xin cuối hết giờ).
+2026-10-23 14:44 T5.76-r bbc9687: JS 95, app 146, ws 109/109, a11y 20/20, firefox 16/16.
+2026-10-23 14:44 bắt đầu T5.78 (nhắc khi chia sẻ cả màn hình) nhánh la-frontend-t5.78.

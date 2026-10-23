@@ -1,6 +1,20 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:38:57 +0700.
+Cập nhật: 2026-10-23 14:45:39 +0700.
+
+## Hai việc mới đã xong; T5.82 có bản sửa năm click
+
+- **T5.80: cherry-pick 9b054ba rồi 0f90a77**. Hash cuối **0f90a77637310a0562989231d5e103c7367bf1a6**; file g2-retake.md đã thay3click bằng5click≈11giây/ít nhất3mẫu đạt/PSR≥8. Yêu cầu lead duyệt/gộp T5.82 d165fe5 hoặc kế tiếp trước đo, không hướng dẫn chủ dự án đo bản3click cũ. Lệnh localhost127.0.0.1:8776, app tắt khi click, thiết bị/processing phải khớp; mock/null không là đo thật.
+- **L-51: d9df5334ea33207f73f7dcd0b6ad58649c4f00a8**, chỉ g2-result/g2-go-no-go. Giữ luật≤10% trên tổng có unknown; số cũ252,044/380,47đ lệch50,95% vẫn chưa đạt. T5.79 đã có chẩn đoán, T5.85 đang sửa chưa đo đạt; trần ngày giữ đầy đủ khoản giữ chỗ. T5.84 hủy, không tạo câu hỏi.
+- Đã đọc soát diff/nguồn, git diff --check đạt;0đ, không chạy app/test/GPU/Firefox/API, không đọc dữ liệu hội thoại riêng hoặc key. Tiếp: báo lead ba hash theo thứ tự9b054ba→d9df533→0f90a77; chỉdocs, không merge nhánh la-po.
+- T5.67 đã lênmain6325950; review chéo chỉ đọc bddbfb5+e4697bc theo g4-acceptance-method.md còn phải hoàn tất sau hai docs mới. Kiểmdocs: git show --check 0f90a77; git show --check d9df533.
+
+## T5.80 xong; đang cập nhật G2-03 theo L-51
+
+- Hash riêng **9b054ba79c556b49766ecb1ed1a599b5c6a25bbc**, chỉ docs/spec/g2-retake.md: 11 bước, 30 thẻ có đánh dấu SID/turn thật, hai lượt phụ X→Y→X tách riêng, hai nghĩ kỹ và một thử Hủy. WER giữ 9,5%, micro50%, cửa sổ viewer, hội thoại0600 cục bộ không commit. Lệnh click đúng lead14:28; ba click≈6giây T5.82, thiếu ba mẫu rõ/null hoặc khác processing chưa là L-21 hợp lệ.
+- Đã đọc soát nguồn/nhãn/link và git diff --cached --check; worktree sạch. Không app/test/GPU/Firefox/API,0đ. Chưa gửi lead vì ô nhập đang có chữ của chủ dự án lúc14:41, không ghi đè.
+- Tiếp: hash riêng hai file g2-result/g2-go-no-go theo L-51: giữ cách chấm tổng gồm unknown, G2-03 vẫn chưa đạt; T5.79 đã có chẩn đoán, T5.85 sửa hệ thống chưa chứng minh đã đạt. T5.84 hủy, không tạo status/owner-questions-g2-03.md.
+- T5.67 đã lên main6325950 theo lead14:36; sau docs mới review chéo chỉ đọc bddbfb5/e4697bc (hash đúng trong TASKS), không đánh giá từ trạng thái đã gộp. Kiểm docs: git show --check 9b054ba.
 
 ## Đang hoàn tất T5.80; T5.84 đã hủy theo lead 14:38
 

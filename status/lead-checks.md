@@ -278,3 +278,4 @@
 - 14:39 brain: cursor-only frame làm observe bỏ lượt (digest JPEG) → T5.86 trước T5.30.
 - 14:39 gộp click_sim 91a9a9d (voice 5774943). Watchdog: 5/5 chạy.
 - 14:41 gộp T5.86 note+test hiện trạng 07d507b.
+- 14:46 gộp T5.76 + T5.74 → main 67b9cc0 (app 151, JS 99 trên bản ghép); po d9df533 → 0e5d9bc; calibration d165fe5 chờ sửa sàn corr.
