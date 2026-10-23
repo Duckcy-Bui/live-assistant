@@ -584,3 +584,4 @@
 - 23:24 voice A2 lần 2 (23:18–23:23): gói vi-VN tải success, installed [en-US, vi-VN]; 33 câu qua EXTRA_AUDIO_SOURCE: 14 ok nhưng chuỗi rỗng, 16 disconnected → chưa có WER (nghi on-device bỏ qua audio source); TTS âm đầu 90–129 ms (lần đầu ~1 s). Lead cài a9f30f1 (de96eb37) cho frontend; voice sửa A2 + chế độ đọc trực tiếp.
 - 23:25 cron: A2 màn hình CHẠY: 43 khung, mã hóa JPEG tb 13 ms p95 21 ms, 80 KB tb/126 KB max @576x1280. brain bắt đầu port Kotlin lõi; po soạn A3/A4; voice sửa A2 nhận dạng; qa ini+vectors v2.
 - 23:25 chủ dự án xác nhận khung nổi Android nằm trên app khác và kéo được (A2 đạt phần khung nổi).
+- 23:26 voice A2 sửa 831549a (1 recognizer, log sự kiện âm, nút đọc trực tiếp 5 câu) → frontend ghép vào la-android, lead cài, giao voice.
