@@ -603,3 +603,9 @@ Phần không thấy hồi quy: __main__.py:79,95 gửi end_of_turn_ms từ cùn
 - Scratch .worktrees/la-brain-review-t593-app đang ở HEAD b134227 với patch23556fb được cherry-pick --no-commit (4 file voice/contract/test staged), chỉ dùng review, không nhầm với la-ui/main.
 - 4/4 Event: stop trước byte0→0; stop đang phát1→1; detach/resume trước byte0→0; detach/resume đang phát1→1; PCM resumed0, user_stop, synth đóng, ledger0. Một log LLM_DRAIN_SUMMARY unavailable của harness được ghi rõ, không thuộc phép kiểm này.
 - Đã báo lead/voice/frontend đạt; không API/GPU/worker/server/browser. Chờ M3 và L1 state FakeVoice, không dùng kiểm M1 này làm nghiệm thu M3.
+
+### 2026-10-23 18:08:45 +0700 — Review M3 hoàn tất
+- M3 27345d1: ĐẠT production; app preview 5 PASS, Event lifecycle 4/4, audio guard chặn 2 ca stop/kết nối cũ và giữ audio lượt thường. Một THẤP: fakes.py:352 idle sau interrupt thiếu turn/preview. Report da4e7fe9717b726d9837c86b68b7f3874824178d. Không API/GPU/cổng/browser.
+- Nhánh la-brain-review-ui-server; chỉ commit docs LA-UI-SERVER-REVIEW.md. Scratch la-brain-review-t593-app ghim sạch 27345d1 (không còn patch staged b134227).
+- Test tái lập: CUDA_VISIBLE_DEVICES= venv chính/bin/python -m pytest -q server/app/tests/test_tts_preview.py; Event script tại server/brain/reviews/t593_lifecycle_recheck.py, chạy với PYTHONPATH checkout M3. Chỉ CPU và fake.
+- Đã gửi lead/frontend; chờ owner sửa điểm thấp. Runner T5.70 giữ nguyên nhánh la-brain-t5.70-runner/502b475; phần live binding cd961d0 UNRUN. Không mở việc mới.
