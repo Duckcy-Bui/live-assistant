@@ -368,3 +368,4 @@
 - 17:38 qa review T5.94: CAO CSS inline bị CSP chặn → mini.css; SID/ack/dedup/clock; chốt câu đầu = câu đầu tiên ≤160 ký tự → voice sửa.
 - 17:38 voice review la-ui M2: ĐẠT có điều kiện (V1 preview state làm 'Đang trả lời'; T1–T3) → frontend M3 + voice cờ preview.
 - 17:39 gộp po câu đầu mini ca20965 + report R03 56e33d0; tin mời UI mới (status/g2-retake-invite-ui-l53.md) chờ la-ui.
+- 17:40 watchdog: po cập nhật PROJECT-RULES L-51..L-53.

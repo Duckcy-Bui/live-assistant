@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:33:26 +0700.
+Cập nhật: 2026-10-23 17:40:14 +0700.
+
+## Tin mời UI L53 và câu đầu mini đã xong
+
+- File điều phối **/home/duckcy/work/live-assistant/status/g2-retake-invite-ui-l53.md**, **13bước/18dòng**, khôngcommitriêng. Theo M2ccdc493: Điều khiển/G2 ởcộtphải, xemtrước Màn hình đang chia sẻ dướiG2; cuộnxuốngcuốitrangmở Đođạc→Mànhình→Nguồn. Càiđặt ởđầutrangmởpanel. Hai chỗ **CHƯA CHỐT M3**: đóng/Vềphiênpanel vàvịtrícuốiĐođạc. Chỉgửisaula-ui gộp/kiểm+GO; bảnmờicũgiữnguyên. Đãgửilead.
+- **ca20965bd2a555d6cfc5bd05e7da9c1fe4b174d0**, chỉui-copy26theolead17:38: mini “câuđầu” làcâuđầutiêncủađápán,≤160kýtự,tốiđa2dòng, giữnguyênchữ/cắtdấu…/dấubịngắttrạngtháiriêng. Đãgửi lead/voice/frontend/QA, nhắckiinơi cấp cau.text chominivìhelpercắt160cảchuỗichưađủchứngminhđúngcâuđầu. Khôngsửacode/viếttest.
+- **56e33d0ba5b4115ff800deda9dee94a7c2fd1921** bổsung reportUI: đãđọc8cc5f9a mini-bridge16–22/50. R03sửađúngởmã, phiênkhôngbậtkhôngbáovẫnbật; CHU.hetTien/khongMoDuocđúngb6639f7. ChưanghiệmthuUI; R01/R02/R04/R05vàghépM2vẫnchờhashsửa. Đãbáovoice/frontend/lead.
+- Đọclạitinmời/đếmbước-dòng/diffshow đạt, worktreesạch;0đ, khôngcode/test/API/GPU/877x/Firefox. TiếpchờhashM3/sửađểđốichiếuvàchốthainhãnchưachắc, khôngtựchạybuổibù. Kiểmdocs: git show --check ca20965; git show --check 56e33d0. Nhápguidead955b7 vẫnchờla-ui.
 
 ## Review chữ UI/mini xong — 9336986; hai câu mini b6639f7
 
