@@ -135,20 +135,32 @@ hoặc keepalive. Không khớp hồ sơ thì không yêu cầu cache. Đổi h�
 prefix. Giá/ledger dựa usage thật; reserve vẫn dự phòng cache miss. Chưa bật trong
 config sản phẩm cho tới khi probe qua shop và được lead duyệt.
 
-## T5.85 — thu header muộn, prototype L-51 (tắt)
+## T5.85 — thu header muộn, prototype L-51
 
-`brain.policy.collect_late_headers=false` (boolean). Khi bật riêng để thử,
+`brain.policy.collect_late_headers` (boolean, schema mặc địnhfalse;
+config ứng viên G2 bù bậttrue, chưa phải quyền chạy). Khi bật riêng để thử,
 request ở provider có capability và giữ chỗ không quá
 `header_collect_max_reserved_vnd=40` (số dương hữu hạn, tối đa40) được chờ
 response header tới `header_collect_timeout_s=30` giây từ lúc gửi (>= cả
-header_timeout_s và attempt_first_text_timeout_s, tối đa30). Connect/write/pool
+header_timeout_s và attempt_first_text_timeout_s, tối đa30; ràng buộc khoảng
+này chỉ kiểm khi cờ bật, kiểu số dương hữu hạn luôn kiểm). Connect/write/pool
 vẫn8s; giao chữ đầu vẫn8s, tổng chờ chữ12s, chốt chặn chưa audio12s không đổi.
 Sau khi bỏ giao kết quả, pump vẫn thu header/EOF/usage; không POST thêm.
 Nhóm drain chung max4, oldest eviction và idle30s/drain90s giữ L-36. Phần
-no-header đủ điều kiện trong drain giữ tối đa4×40=160đ; không giải phóng tiền
+no-header đủ điều kiện trong drain giữ tối đa4×40=160đ **mỗi engine/phiên**;
+phiên cũ còn drain khi mở phiên mới thì tổng có thể lớn hơn160đ. Không giải phóng tiền
 cho tới settle, trần ngày/bucket vẫn kiểm như cũ. Request >40đ giữ timeout
 header cũ. Không bật cùng `brain.fallback_provider.enabled` trong prototype
 này: nhà cung cấp dự phòng cần EOF/đóng trước khi mở nguồn mới (T5.57).
 Không có provider thật mới, không sửa giá hay tự trừ unknown. Cờ tắt giữ
-request body, trace và ledger theo corpus off-equivalence T5.63. Bật đo thật
+request body, thứ tự trace nghiệp vụ và ledger theo corpus off-equivalence T5.63
+(bỏ các trường metadata mới khi so với bản cũ). Bật đo thật
 cần review/GO riêng; số thu được usage muộn trên dữ liệu thật hiện chưa đo.
+
+`attempt_start`/`attempt_end` thêm `collect_header` boolean và
+`effective_header_timeout_s` số giây hoặc null:30 khi đủ guard thu muộn,
+hạn header cũ khi bị guard/fallback/capability chặn. Null nếu không gửi hoặc
+provider không có interface deadline, không giả biết hạn của provider đó.
+Trường này là hạn chờ response header; connect/write/pool vẫn theo hạn cũ.
+Header timeout không có warning riêng; QA phân loại theo outcome +hạn này,
+không gắn mọi header_timeout thành30 chỉ vì config bật.

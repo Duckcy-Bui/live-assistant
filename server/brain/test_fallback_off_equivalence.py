@@ -15,7 +15,8 @@ class EquivalenceTests(unittest.TestCase):
         result = compare()
         self.assertTrue(result['equal'])
         self.assertEqual([case['case'] for case in result['cases']], list(CASES))
-        self.assertEqual(result['dropped_trace_fields'], ['provider', 'provider_pricing_version'])
+        self.assertEqual(result['dropped_trace_fields'],
+                         ['collect_header', 'effective_header_timeout_s', 'provider', 'provider_pricing_version'])
 
 
 class MissingRateTests(unittest.IsolatedAsyncioTestCase):
@@ -40,6 +41,8 @@ class MissingRateTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(estimates)
                 self.assertEqual(provider.calls, 0)
                 self.assertEqual([e['type'] for e in events], ['attempt_end'])
+                self.assertFalse(events[0]['collect_header'])
+                self.assertIsNone(events[0]['effective_header_timeout_s'])
                 with ledger._connect() as conn:
                     self.assertEqual(conn.execute('SELECT count(*) FROM requests').fetchone()[0], 0)
                 self.assertEqual(ledger.snapshot()['total_vnd'], 0)

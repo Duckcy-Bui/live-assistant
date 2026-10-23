@@ -155,7 +155,7 @@ def parse_config(data, path):
         raise ConfigError('collect_late_headers phải là boolean')
     if policy.collect_late_headers and parse_fallback(brain.get('fallback_provider', {})).enabled:
         raise ConfigError('T5.85 chưa hỗ trợ bật cùng fallback_provider')
-    if not max(policy.header_timeout_s, policy.attempt_first_text_timeout_s) <= policy.header_collect_timeout_s <= 30:
+    if policy.collect_late_headers and not max(policy.header_timeout_s, policy.attempt_first_text_timeout_s) <= policy.header_collect_timeout_s <= 30:
         raise ConfigError('header_collect_timeout_s phải >= hạn header/chữ đầu và <=30')
     if policy.header_collect_max_reserved_vnd > 40:
         raise ConfigError('T5.85 thử offline: header_collect_max_reserved_vnd phải <=40')

@@ -198,19 +198,6 @@ class BrainEngine:
                 if not attempt['deliver']:
                     row['state'] = 'cancelled_before_send'
                     return
-                row['state'] = 'running'
-                # Mốc gửi của từng attempt, sau reserve; hedge có mốc riêng.
-                attempt['sent_mono'] = self.timers.monotonic()
-                row['mono'] = attempt['sent_mono']
-                row['started_ms'] = time.time()*1000
-                self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
-                            'source': label, 'provider': row['provider'],
-                            'provider_pricing_version': row['provider_pricing_version'], 'at_ms': row['started_ms']})
-                if row['provider'] != 'shopaikey':
-                    self.trace({'type': 'provider_fallback', 'attempt_id': rid,
-                                'provider': row['provider'], 'model': model,
-                                'reason': attempt['route_reason'], 'at_ms': row['started_ms']})
-                timer = asyncio.create_task(first_expired())
                 provider = attempt['provider']
                 stream = getattr(provider, 'stream_with_deadlines', None)
                 header_limit = (min(policy.header_timeout_s, policy.attempt_first_text_timeout_s)
@@ -225,6 +212,24 @@ class BrainEngine:
                     and Decimal(str(upper)) <= Decimal(str(policy.header_collect_max_reserved_vnd)))
                 if attempt['collect_header']:
                     options['header_collect_timeout_s'] = policy.header_collect_timeout_s
+                row['collect_header'] = attempt['collect_header']
+                row['effective_header_timeout_s'] = (policy.header_collect_timeout_s if attempt['collect_header']
+                                                     else header_limit if stream is not None else None)
+                row['state'] = 'running'
+                # Mốc gửi của từng attempt, sau reserve; hedge có mốc riêng.
+                attempt['sent_mono'] = self.timers.monotonic()
+                row['mono'] = attempt['sent_mono']
+                row['started_ms'] = time.time()*1000
+                self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
+                            'source': label, 'provider': row['provider'],
+                            'provider_pricing_version': row['provider_pricing_version'], 'at_ms': row['started_ms'],
+                            'collect_header': row['collect_header'],
+                            'effective_header_timeout_s': row['effective_header_timeout_s']})
+                if row['provider'] != 'shopaikey':
+                    self.trace({'type': 'provider_fallback', 'attempt_id': rid,
+                                'provider': row['provider'], 'model': model,
+                                'reason': attempt['route_reason'], 'at_ms': row['started_ms']})
+                timer = asyncio.create_task(first_expired())
                 generator = (stream or provider.stream)(model, prompt, system=system, image=image,
                     history=history, max_tokens=policy.max_output_tokens, **options)
                 async for event in generator:
@@ -298,6 +303,8 @@ class BrainEngine:
                     'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
                     'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
                     'ttft_ms': row['ttft_ms'], 'header_ms': row['header_ms'],
+                    'collect_header': row['collect_header'],
+                    'effective_header_timeout_s': row['effective_header_timeout_s'],
                     'elapsed_ms': (self.timers.monotonic()-row['mono'])*1000})
                 self.draining.pop(rid, None)
                 if attempt['deliver']: queue.put_nowait(('error' if error else 'done', label, error))
@@ -309,7 +316,7 @@ class BrainEngine:
                    'provider': selected.provider_id if selected else 'shopaikey',
                    'provider_pricing_version': selected.pricing_version if selected else None,
                    'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(),
-                   'ttft_ms': None, 'header_ms': None}
+                   'ttft_ms': None, 'header_ms': None, 'collect_header': False, 'effective_header_timeout_s': None}
             result.attempts.append(row)
             attempt = {'row': row, 'deliver': True,
                        'provider': selected.provider if selected else self.provider,

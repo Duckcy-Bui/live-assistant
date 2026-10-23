@@ -47,7 +47,7 @@ attempt_first_text_timeout_s = 8.0
 hedge_enabled = true
 close_timeout_s = 0.5
 header_timeout_s = 8
-collect_late_headers = false # T5.85/L-51: prototype offline, chưa bật thật
+collect_late_headers = true # Ứng viên G2 bù: chỉ dùng sau review + GO riêng của lead
 header_collect_timeout_s = 30 # Từ lúc gửi; hạn giao chữ8s không đổi
 header_collect_max_reserved_vnd = 40 # Chỉ request <=40đ được thu header muộn; pool4 giữ <=160đ
 stream_idle_timeout_s = 30

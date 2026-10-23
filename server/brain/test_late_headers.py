@@ -80,6 +80,13 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
 
     def ends(self): return [e for e in self.events if e['type']=='attempt_end']
 
+    def assert_header_policy(self, enabled, seconds):
+        events=[e for e in self.events if e['type'] in {'attempt_start','attempt_end'}]
+        self.assertEqual(len(events),2)
+        for event in events:
+            self.assertEqual(event['collect_header'],enabled)
+            self.assertEqual(event['effective_header_timeout_s'],seconds)
+
     async def test_off_still_times_out_header_at_eight(self):
         task = self.generate(policy=replace(self.engine.policy, collect_late_headers=False))
         await until(lambda: len(self.calls)==1)
@@ -89,6 +96,48 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ends()[0]['outcome'], 'header_timeout')
         self.assertTrue(self.calls[0]['cancelled'])
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 20)
+        self.assert_header_policy(False,8)
+
+    async def test_header_at_eight_runs_before_first_text_timer(self):
+        detached=[]
+        original=self.engine._detach
+        async def detach(attempt,reason,policy):
+            detached.append((asyncio.current_task() is attempt['task'],attempt['deliver'],reason))
+            return await original(attempt,reason,policy)
+        self.engine._detach=detach
+        task=self.generate()
+        await until(lambda: len(self.calls)==1)
+        # Hai sự kiện cùng mốc8; chỉ đánh thức HTTP trước, chưa đánh thức timer.
+        self.clock.now=8
+        self.headers_and_eof(0)
+        with self.assertRaisesRegex(ProviderError,'^first_text_timeout$'): await task
+        await self.engine.wait_drained()
+        self.assertIn((True,True,'first_text_timeout'),detached)
+        self.assertFalse(self.output)
+        self.assertEqual(self.ends()[0]['header_ms'],8000)
+        self.assertEqual(self.ends()[0]['outcome'],'complete')
+        self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
+        self.assert_header_policy(True,30)
+
+    async def test_provider_without_collection_capability_reports_eight(self):
+        self.provider.supports_header_collection=False
+        task=self.generate()
+        await until(lambda: len(self.calls)==1)
+        await self.step(8.01)
+        await asyncio.gather(task,return_exceptions=True)
+        await self.engine.wait_drained()
+        self.assert_header_policy(False,8)
+
+    async def test_injected_fallback_keeps_old_header_limit(self):
+        from .fallback import FallbackTarget, FallbackPolicy, CircuitBreaker
+        self.engine.fallback_target=FallbackTarget(self.provider,MODEL,RATES[MODEL])
+        self.engine.fallback_circuit=CircuitBreaker(FallbackPolicy(enabled=True),clock=self.clock.monotonic)
+        task=self.generate()
+        await until(lambda: len(self.calls)==1)
+        self.headers_and_eof(0)
+        await task
+        await self.engine.wait_drained()
+        self.assert_header_policy(False,8)
 
     async def test_user_error_at_eight_but_close_waits_for_usage_at_ten(self):
         task = self.generate()
@@ -171,6 +220,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.calls[0]['cancelled'])
         self.assertEqual(self.ends()[0]['outcome'], 'header_timeout')
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 41)
+        self.assert_header_policy(False,8)
 
     async def test_pool_evicts_only_oldest_and_reservations_stay_in_day_cap(self):
         for i in range(5):
@@ -205,6 +255,8 @@ class LateHeadersConfigTests(unittest.TestCase):
     def test_defaults_and_invalid_limits(self):
         from .test_config import ROOT
         data = tomllib.loads((ROOT/'config/config.toml').read_text())
+        # Kiểm mặc định schema, độc lập với cờ ON trong config ứng viên G2 bù.
+        data['brain']['policy'].pop('collect_late_headers', None)
         self.assertFalse(parse_config(data, ROOT/'config/config.toml').policy.collect_late_headers)
         changed = __import__('copy').deepcopy(data)
         changed['brain']['policy']['collect_late_headers'] = True
@@ -216,5 +268,30 @@ class LateHeadersConfigTests(unittest.TestCase):
                           ('header_collect_max_reserved_vnd',0), ('header_collect_timeout_s', True)):
             with self.subTest(key=key,value=value):
                 changed = __import__('copy').deepcopy(data)
+                changed['brain']['policy']['collect_late_headers'] = True
                 changed['brain']['policy'][key] = value
                 with self.assertRaises(ConfigError): parse_config(changed, ROOT/'config/config.toml')
+
+    def test_off_does_not_restrict_existing_header_timeout(self):
+        from .test_config import ROOT
+        data=tomllib.loads((ROOT/'config/config.toml').read_text())
+        data['brain']['policy'].update(collect_late_headers=False,header_timeout_s=45)
+        self.assertEqual(parse_config(data,ROOT/'config/config.toml').policy.header_timeout_s,45)
+        data['brain']['policy']['collect_late_headers']=True
+        with self.assertRaises(ConfigError): parse_config(data,ROOT/'config/config.toml')
+
+    def test_trace_allowlist_keeps_effective_limit_without_content(self):
+        from .runtime import OperationalTrace
+        import json
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as root:
+            path=Path(root)/'trace.jsonl'
+            trace=OperationalTrace(path,group='fixture',pricing_version='fixture')
+            for kind in ('attempt_start','attempt_end'):
+                trace({'type':kind,'collect_header':True,'effective_header_timeout_s':30,
+                       'prompt':'fixture-only-do-not-store','key':'fixture-secret'})
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            self.assertEqual(len(rows),2)
+            for row in rows:
+                self.assertTrue(row['collect_header'])
+                self.assertEqual(row['effective_header_timeout_s'],30)
+                self.assertNotIn('prompt',row); self.assertNotIn('key',row)

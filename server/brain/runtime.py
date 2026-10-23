@@ -27,7 +27,8 @@ from .fallback import parse_fallback, CircuitBreaker, FallbackTarget
 class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
-              'turn', 'revision', 'ttft_ms', 'header_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level', 'reason', 'request_id', 'provider', 'provider_pricing_version'}
+              'turn', 'revision', 'ttft_ms', 'header_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level', 'reason', 'request_id', 'provider', 'provider_pricing_version',
+              'collect_header', 'effective_header_timeout_s'}
     def __init__(self, path, *, group, pricing_version, model_groups=None):
         self.path, self.group, self.version = Path(path), group, pricing_version
         self.model_groups = dict(model_groups or {})
