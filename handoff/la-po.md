@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:21:43 +0700.
+Cập nhật: 2026-10-23 17:33:26 +0700.
+
+## Review chữ UI/mini xong — 9336986; hai câu mini b6639f7
+
+- **933698607f3c9d733a5b3da448bc0dc2bcce0b34**, chỉ docs/spec/t5.95-la-ui-copy-review.md. Pin **ccdc4933f7d399e205318c693601137963d5b59e** index/app và **5933a1b3d5952aae380b4ba60a5dd674cf4a6cb3** mini.html/mini.js/mini-bridge.js, đối chiếu ui-copy1–26. Chỉđọcsource, khôngsửa code hoặcchạytest/UI.
+- R01 app1452: chipNghe chỉkiểmmicro/tạmnghe, vẫn Đangnghe khi halfduplexloa đangnói. R02 app1313/1318: cófailed_segs thì giữnguyênstream nhưng bỏnhánh thêm (bịngắt), cầngiữdấunếuinterrupted. R03 mini-bridge16/46: ket_noi=false ưu tiêntrướcphiên, nên phiendadungvẫnbáophiênbật. P3index54đồngbộcâukiểmtên/số; index29mẫuriêngtưđầudùnggiọngtrongmáy chung thay hardcodeVieNeu. Cácnhánhcodechỉlàbằngchứngtĩnh, chưatạolỗithật.
+- 4nhómUI26chưaghépởM2 đượcghiRIÊNG: dải5môtả; trạngtháivừanóichen sauxácnhận; thẻprofile/phiên/hômnay/loạinguồn; CàiđặtmớiT592/93 chưavàocc. Khônggọilàvoicechưalàm hoặcđổichữcũsmokehàngloạt. Chuỗihelperkhác/messagemáychủđộng chưađượcnhậnđãràhết.
+- **b6639f7a0207ef9fb263e3907a96c18007695c00**, chỉui-copy26, theo lead17:27. CHU.hetTien giữnguyênbudget100. Câu mởkhunglỗi: Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính. Nullkhôngchứngminhchắcdochặn. Đãgửivoice/frontend/lead; trongreportnhắckhinốinútphảidùngcâunày.
+- Diff/show đạt, worktreesạch,0đ; khôngtest/app/API/GPU/877x/Firefox. Tiếp gửireportfrontend+voice+lead, chờhashsửaràđúngđiểm. Nhápguidead955b7 vẫnCHỜla-ui gộp/kiểm trướcmain; khônglấydesign/source/unitthànhnghiệmthu.
 
 ## Nháp user-guide UI mới xong — ad955b7, CHỜ la-ui gộp
 
