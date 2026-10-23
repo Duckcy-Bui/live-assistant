@@ -4,6 +4,7 @@ from pathlib import Path
 import shlex
 import tempfile
 import json
+import io
 import unittest
 from unittest.mock import patch
 
@@ -35,7 +36,12 @@ class KiroHerdr(FakeHerdr):
             if name in self.bad_flags and record['kind']=='kiro': argv += ['chat']
             if name not in self.bad_flags: argv += record['launch_args']
             argv = self.resumed_argv.get(pane, argv)
-            return {'process_info': {'shell_pid': 1, 'foreground_processes': [{'pid': 2, 'argv': argv}]}}
+            ps=[{'pid':2,'ppid':1,'argv':argv}]
+            if record['kind']=='kiro':
+                ps += [{'pid':3,'ppid':2,'argv':['/fixture/kiro-cli-chat',*argv[1:]]},
+                       {'pid':4,'ppid':3,'argv':['bun','/fixture/tui.js']}]
+                # acp PID5 là con của bun, giữ lock nhưng không thuộc foreground.
+            return {'process_info': {'shell_pid': 1, 'foreground_processes': ps}}
         if args[:2] == ('pane', 'run'):
             self.calls.append(args)
             pane, command = args[2:]
@@ -240,6 +246,44 @@ class KiroTests(unittest.TestCase):
         self.assertFalse(self.saves)
 
 
+    def test_check_live_read_only_all_three_with_null_herdr_sessions(self):
+        h=KiroHerdr(self.sessions,status='working')
+        before=copy.deepcopy(self.sessions)
+        result=t.check_live(h,self.config,self.sessions)
+        self.assertTrue(result['ok'])
+        self.assertEqual(set(result['agents']),{'la-lead','la-voice','la-frontend'})
+        self.assertEqual(self.sessions,before)
+        self.assertTrue(all(c[:2] in {('workspace','list'),('agent','list'),('pane','process-info')} for c in h.calls))
+        self.assertEqual(result['agents']['la-voice']['session_id'],VOICE)
+
+    def test_check_live_failure_does_not_mutate_or_read_protected_pane(self):
+        h=KiroHerdr(self.sessions)
+        next(a for a in h.agents if a['name']=='la-voice')['pane_id']='w1:pN'
+        result=t.check_live(h,self.config,self.sessions)
+        self.assertFalse(result['ok'])
+        self.assertFalse(any('w1:pN' in c for c in h.calls))
+        self.assertTrue(all(c[:2] in {('workspace','list'),('agent','list'),('pane','process-info')} for c in h.calls))
+
+    def test_check_live_cli_never_enters_apply_or_saves(self):
+        h=KiroHerdr(self.sessions); out=io.StringIO()
+        with patch.object(t,'load_config',return_value=(self.config,self.sessions,Path('unused'))), \
+             patch.object(t,'Herdr',return_value=h), patch.object(t.subprocess,'run',side_effect=AssertionError('no subprocess')), \
+             patch.dict(t.os.environ,{'HERDR_ENV':'1'}), patch('sys.argv',['team_up.py','--check-live']), \
+             patch('sys.stdout',out):
+            t.main()
+        self.assertTrue(json.loads(out.getvalue())['ok'])
+        self.assertFalse(self.saves)
+
+    def test_check_live_cannot_apply_or_start_watchdog(self):
+        with patch('sys.argv',['team_up.py','--check-live','--apply']), patch('sys.stderr',io.StringIO()):
+            with self.assertRaises(SystemExit) as error: t.main()
+            self.assertEqual(error.exception.code,2)
+        with patch.object(t,'load_config',return_value=(self.config,self.sessions,Path('unused'))), \
+             patch('sys.argv',['team_up.py','--check-live','--start-watchdog']), patch.object(t,'Herdr') as herdr:
+            with self.assertRaises(t.Blocked): t.main()
+            herdr.assert_not_called()
+
+
 class KiroLockTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
@@ -247,8 +291,8 @@ class KiroLockTests(unittest.TestCase):
         self.root=Path(temp.name); self.store=self.root/'sessions'; self.proc=self.root/'proc'
         self.store.mkdir(); self.proc.mkdir()
         self.cwd='/home/duckcy/work/live-assistant/.worktrees/la-voice'
-        self.process(10,1,100); self.process(20,10,200); self.process(30,20,300)
-        self.record(VOICE,30,self.cwd)
+        self.process(10,1,100); self.process(20,10,200); self.process(30,20,300); self.process(40,30,400)
+        self.record(VOICE,40,self.cwd)
 
     def process(self,pid,parent,start,state='S'):
         directory=self.proc/str(pid); directory.mkdir(exist_ok=True)
@@ -295,3 +339,34 @@ class KiroLockTests(unittest.TestCase):
             return original(pid,root)
         with patch.object(t,'_process_stamp',side_effect=stamp):
             self.assertEqual(self.ids(),set())
+
+
+    def test_full_foreground_tree_lock_acp_outside_foreground(self):
+        spec={'kind':'kiro','cwd':self.cwd,'session_id':VOICE,
+              'launch_args':['chat','--model','claude-opus-5.5','--effort','max','-a']}
+        ps=[{'pid':30,'ppid':20,'argv':['bun','tui.js']},
+            {'pid':20,'ppid':10,'argv':['kiro-cli-chat',*spec['launch_args']]},
+            {'pid':10,'ppid':1,'argv':['kiro-cli',*spec['launch_args']]}]
+        info={'shell_pid':1,'foreground_processes':ps}
+        class ReadOnlyHerdr:
+            def call(self,*args):
+                assert args==('pane','process-info','--pane','w3:p3')
+                return {'process_info':info}
+        original=t.kiro_lock_sessions
+        def reader(pids,cwd,**kw):
+            return original(pids,cwd,**kw,sessions_root=self.store,proc_root=self.proc)
+        with patch.object(t,'kiro_lock_sessions',side_effect=reader):
+            self.assertEqual(t.verify_kiro_session(ReadOnlyHerdr(),'w3:p3',spec),VOICE)
+        self.assertEqual(t.kiro_foreground_root(info,spec)['pid'],10)
+        self.assertTrue(t.process_flags(ReadOnlyHerdr(),'w3:p3',spec))
+        # Hai root độc lập dưới shell thì không đoán.
+        ps.append({'pid':50,'ppid':1,'argv':['kiro-cli',*spec['launch_args']]})
+        with self.assertRaises(t.Blocked): t.kiro_foreground_root(info,spec)
+
+    def test_root_parent_falls_back_to_proc_when_herdr_omits_ppid(self):
+        spec={'kind':'kiro'}
+        info={'shell_pid':1,'foreground_processes':[{'pid':20,'argv':['kiro-cli-chat','chat']},
+                                                   {'pid':10,'argv':['kiro-cli','chat']}]}
+        original=t._process_stamp
+        with patch.object(t,'_process_stamp',side_effect=lambda pid,root:original(pid,self.proc)):
+            self.assertEqual(t.kiro_foreground_root(info,spec)['pid'],10)

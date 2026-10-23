@@ -57,3 +57,23 @@ CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q \
 Fixture `ops/fixtures/team-up-legacy/` chụp cấu hình từ `326c0aa`, chỉ dùng để
 kiểm hồi quy Codex/Claude độc lập với phiên đang vận hành. Không dùng fixture
 để apply. Bản sửa chưa chứng minh khôi phục sau reboot thật; cần lead hẹn thử.
+
+Kiro thật có nhiều tiến trình foreground: `kiro-cli chat` → `kiro-cli-chat
+chat` → `bun tui.js`; ACP giữ lock là con cháu nhưng không nằm trong danh
+sách foreground. Script chọn CLI trực tiếp dưới `shell_pid` của pane, không
+đòi toàn foreground chỉ có một CLI. Nếu Herdr thiếu ppid thì đọc `/proc/<pid>/stat`;
+không xác định được đúng một root dưới shell thì chặn.
+
+Lead có thể kiểm **chỉ đọc** trước khi gộp hoặc reboot:
+
+```sh
+python3 /home/duckcy/work/live-assistant/.worktrees/la-brain/ops/team_up.py \
+  --config /home/duckcy/work/live-assistant/ops/team.toml --check-live
+```
+
+Lệnh cần `HERDR_ENV=1`, kiểm ba Kiro đã cấu hình bằng Herdr metadata, process-info,
+/proc và metadata lock/cwd; xuất JSON ok/session/pane/cwd/status hoặc lý do chặn.
+Không đọc `.jsonl`, không xuất argv/prompt, không ghi sessions/log/lock, không
+rename/start/stop/send-keys/prompt hay service. Không dùng chung --apply hoặc
+--start-watchdog. Đây là kiểm danh tính đang sống, không chứng minh reboot.
+La-brain mới kiểm chế độ này bằng Herdr/proc/lock giả; lead chạy lấy chứng cứ thật.

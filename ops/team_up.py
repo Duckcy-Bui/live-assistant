@@ -197,12 +197,28 @@ def kiro_lock_sessions(pids, cwd, *, session_id=None, sessions_root=None, proc_r
     return found
 
 
+def kiro_foreground_root(info, spec):
+    """Kiro có wrapper + chat + bun cùng foreground; lấy CLI trực tiếp dưới shell."""
+    shell_pid = info.get("shell_pid")
+    if type(shell_pid) is not int or shell_pid <= 0:
+        raise Blocked("Kiro: thiếu shell PID")
+    processes = [p for p in info["foreground_processes"] if cli_process(p.get("argv", []), spec)]
+    roots = []
+    for process in processes:
+        parent = process.get("parent_pid", process.get("ppid"))
+        if type(parent) is not int:
+            try: parent = _process_stamp(process.get("pid"), Path("/proc"))[0]
+            except (OSError, ValueError, IndexError): continue
+        if parent == shell_pid:
+            roots.append(process)
+    if len(roots) != 1:
+        raise Blocked("Kiro: không xác định được CLI gốc duy nhất dưới shell của pane")
+    return roots[0]
+
+
 def verify_kiro_session(h, pane, spec, *, resumed=False):
     info = h.call("pane", "process-info", "--pane", pane)["process_info"]
-    processes = [p for p in info["foreground_processes"] if cli_process(p.get("argv", []), spec)]
-    if len(processes) != 1:
-        raise Blocked("Kiro: không xác định được foreground CLI duy nhất")
-    process = processes[0]
+    process = kiro_foreground_root(info, spec)
     expected = spec.get("session_id")
     argv = process["argv"]
     positions = [i for i, arg in enumerate(argv) if arg == "--resume-id"]
@@ -352,6 +368,8 @@ def choose_agent(name, spec, agents, workspace):
 
 def process_flags(h, pane, spec):
     info = h.call("pane", "process-info", "--pane", pane)["process_info"]
+    if spec["kind"] == "kiro":
+        return flags_present(kiro_foreground_root(info, spec)["argv"], spec["launch_args"])
     for p in info["foreground_processes"]:
         argv = p.get("argv", [])
         if cli_process(argv, spec):
@@ -766,13 +784,50 @@ def restore(h, config, sessions, save, *, start_watchdog=False, log=print):
         raise Blocked("Khôi phục một phần; BLOCKED: " + ", ".join(blocked))
 
 
+def check_live(h, config, sessions):
+    """Chỉ đọc danh tính ba Kiro. Không lưu/rename/start/prompt/phím/service."""
+    workspaces = h.call("workspace", "list")["workspaces"]
+    matches = [w["workspace_id"] for w in workspaces if w.get("label") == config["workspace_label"]]
+    if len(matches) != 1:
+        raise Blocked("check-live: workspace chưa duy nhất")
+    agents = h.call("agent", "list")["agents"]
+    result = {"mode": "check-live", "ok": True, "agents": {}}
+    for name in ("la-lead", "la-voice", "la-frontend"):
+        try:
+            spec = sessions["agents"][name]
+            if spec["kind"] != "kiro" or not spec.get("enabled"):
+                raise Blocked("Chưa cấu hình Kiro enabled")
+            live = choose_agent(name, spec, agents, matches[0])
+            if live is None: raise Blocked("Không thấy agent đã cấu hình")
+            pane = live["pane_id"]
+            verified = verify_kiro_session(h, pane, spec)
+            if not process_flags(h, pane, spec): raise Blocked("Thiếu cờ đã cấu hình")
+            result["agents"][name] = {"ok": True, "pane": pane, "cwd": spec["cwd"],
+                                      "session_id": verified, "status": live.get("agent_status")}
+        except (Blocked, OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            result["ok"] = False
+            result["agents"][name] = {"ok": False, "reason": str(error) if isinstance(error, Blocked) else type(error).__name__}
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, default=Path(__file__).with_name("team.toml"))
-    p.add_argument("--apply", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true")
+    mode.add_argument("--check-live", action="store_true")
     p.add_argument("--start-watchdog", action="store_true")
     args = p.parse_args()
     config, sessions, path = load_config(args.config)
+    if args.check_live:
+        if args.start_watchdog:
+            raise Blocked("check-live không được bật watchdog")
+        if os.environ.get("HERDR_ENV") != "1":
+            raise Blocked("check-live cần môi trường Herdr")
+        result = check_live(Herdr(), config, sessions)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if not result["ok"]: raise SystemExit(1)
+        return
     if not args.apply:
         print(json.dumps({"mode": "plan", "agents": {n: {"pane": a["pane"], "cwd": a["cwd"],
               "argv": [executable(a), *resume_args(a)]} for n, a in sessions["agents"].items() if a.get("enabled")}},
