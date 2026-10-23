@@ -444,3 +444,4 @@
 - 18:36 voice hợp đồng sẵn sàng 4faafcc+d47d482 (measure_ready); review a5bf606: V1 VỪA degraded coi là ready → brain sửa, T2 lead chốt close().
 - 18:38 qa review sớm t570-batch2 468a34c: 2 P2 đo (cut piece lệch, telemetry trộn stream) → voice sửa.
 - 18:40 brain T5.70 sửa V1/T1–T3 b461e1206f2aa120317153dcb4bc8d02bc8a957c (79 PASS CPU); voice kiểm lại sau P2, po review runner trên hash này; brain sang T5.40.
+- 18:41 frontend la-ui 4e08bce8160f419ab8d8906029805750cda21449 (lọc WS ghim cổng, hook T5.96, R10, 1,5 giây); qa kiểm lại → gộp. P2 micro mất commit riêng sau.
