@@ -338,3 +338,5 @@
 [2026-10-23 21:19:35 +0700] START ứng viên T5.70 từ main f0994c2: ghép brain tới f2e4238, C3 chờ voice nhận; readiness180/30, settle[0,30,120], CLI đòi fileGO; cờlivevẫnfalse. ChỉCPU, khôngGO/API/GPU.
 
 [2026-10-23 21:46:40 +0700] PAUSED TESTS: G2 đóng băng: đã gửi SIGINT đúng pytest sở hữu PID95931 và cwd la-brain; exec session57884 kết thúc exit2. KHÔNG chạy test mới tới lead báo xong. Bộ runner+voice chưa hoàn tất, không báo PASS. WIP d2e64e2 trên la-brain-t570-live-gated, cờFalse; khôngAPI/GPU/worker thật/key/Firefox/cổng. Chỉ code/docs nhẹ được phép; docs GO-REQUEST và test tiếp còn chờ.
+
+[2026-10-23 22:16:49 +0700] RESUME CPU theo lead22:15/L55: tiếp ứng viên la-brain-t570-live-gated d2e64e2, chưa GO/livefalse. Bộ bị ngắt261test/90subtest không tính toàn bộPASS; hoàn tất source/docs rồi chạy runner+voice notgpu.

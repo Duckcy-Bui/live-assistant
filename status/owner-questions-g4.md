@@ -1,6 +1,6 @@
 # Chọn cách tính ba ngày dùng thử GĐ4
 
-**T5.62 — 23/10/2026. Chưa duyệt.** Mời chọn một chữ cho mỗi câu; các đề xuất dưới đây chưa có hiệu lực. Nguồn: [cách đo GĐ4, mục 6](../docs/spec/g4-acceptance-method.md#6-câu-hỏi-để-la-lead-gom-cho-chủ-dự-án).
+**T5.62 — 23/10/2026. **Đã chốt L-56 (23/10 22:18): Q1=a, Q2=b, Q3=a, Q4=a, Q5=b.**** Mời chọn một chữ cho mỗi câu; các đề xuất dưới đây chưa có hiệu lực. Nguồn: [cách đo GĐ4, mục 6](../docs/spec/g4-acceptance-method.md#6-câu-hỏi-để-la-lead-gom-cho-chủ-dự-án).
 
 **Đã chốt, không cần chọn lại:** ba ngày làm việc liền, mỗi ngày ít nhất **60 phút dùng thật và 30 lượt**, có dùng tính năng nhìn; không khởi động lại tay để cứu app. Mạng có lại thì app phục hồi trong **30 giây**. Vẫn giữ ngưỡng độ trễ, độ đúng, tiền và riêng tư đã duyệt.
 

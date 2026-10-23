@@ -305,3 +305,4 @@
 - 21:44 T1.1 đã vào main a9c59cf (vad_trace_path bật). Chờ việc, không GPU.
 - 21:45 ĐÓNG BĂNG (G2 bù): không có tiến trình test/GPU nào của la-voice đang chạy; chỉ đọc/viết docs nhẹ tới khi lead báo xong.
 - 22:16 hết đóng băng; việc mới: (1) trace session_start khi Bắt đầu + session_id, (2) ledger TTS 0đ thiếu kind/SID
+- 22:17 (2) phân tích ledger TTS: do brain TurnBudgetGate bucket=None sau promote; đề xuất (a)(b)(c) gửi lead+QA. Đang (1).

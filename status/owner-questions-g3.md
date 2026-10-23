@@ -1,6 +1,6 @@
 # Chủ dự án chọn hướng cho câu đầu GĐ3
 
-**T5.69 — 23/10/2026. Chưa duyệt.** La-lead hỏi sau G2; chưa đổi mục tiêu hoặc mở lần thử trả tiền. Có thể trả lời **G3=a/b/c/d**, hoặc nêu cách khác.
+**T5.69 — 23/10/2026. **Đã chốt L-57 (23/10 22:18): G3=a.**** La-lead hỏi sau G2; chưa đổi mục tiêu hoặc mở lần thử trả tiền. Có thể trả lời **G3=a/b/c/d**, hoặc nêu cách khác.
 
 **Vướng ở đâu?** Mục tiêu đang duyệt là nghe câu đầu có ích trong **3,5 giây sau khi chốt lượt**. Dữ liệu H/I cho lượt bấm Enter: một nửa gửi được âm đầu trong **4,02 giây**, 90% trong **5,19 giây**; chỉ **9/40** trong 3,5 giây. Riêng đợi phản hồi đầu từ shop có trung vị **2,94 giây**; số này gồm đường truyền/xử lý phía dịch vụ, chưa tách được nguyên nhân. Khi đã có đoạn đầu, giọng trong máy chỉ cần khoảng **0,12 giây** để gửi âm.
 
