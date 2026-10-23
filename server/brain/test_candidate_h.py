@@ -28,7 +28,7 @@ class CandidateConfigTests(unittest.TestCase):
         self.assertEqual(cfg.brain['model_key_paths'][H55],SHOP_KEY_PATH)
         body=request_body('anthropic',H55,'fixture',model_requests=cfg.brain['model_requests'])
         self.assertEqual(body['thinking'],{'type':'disabled'})
-        self.assertEqual(cfg.policy.max_output_tokens,160)
+        self.assertEqual(cfg.policy.max_output_tokens,240)
         self.assertEqual(cfg.cost['model_groups'][MODEL],'claude_code')
         self.assertEqual(cfg.cost['model_groups'][H55],'claude_code_max')
         for name in ('output_config','temperature','top_p','top_k'):self.assertNotIn(name,body)
@@ -44,7 +44,7 @@ class CandidateRuntimeTests(unittest.IsolatedAsyncioTestCase):
             cfg=load_config(ROOT/'config/config.toml');ledger=BudgetLedger(Path(folder)/'ledger',1000)
             provider=FakeProvider([0]*5);provider.release.set();calls=[];original=provider.stream
             async def stream(model,*args,**kwargs):
-                calls.append(model)
+                calls.append((model,kwargs['max_tokens']))
                 async for ev in original(model,*args,**kwargs):yield ev
             provider.stream=stream
             factory=RuntimeFactory(cfg,PRICING,ledger=ledger,provider_factory=lambda:provider,trace=lambda e:None)
@@ -58,7 +58,7 @@ class CandidateRuntimeTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(brain.apply_settings(light_model=None),{'light_model'})
                 await brain.on_client({'type':'text_in','text':'fixture two'});await brain.draft.task
                 await brain.on_client({'type':'text_in','text':'nghĩ kỹ fixture three'});await brain.draft.task
-                self.assertEqual(calls,[MODEL,H55,MODEL])
+                self.assertEqual(calls,[(MODEL,240),(H55,240),(MODEL,240)])
                 self.assertEqual(brain.draft.engine_policy.light_hedge_model,H55)
                 self.assertEqual(factory.config.policy.light_model,H55)
             finally:await brain.close();await brain.engine.wait_drained()
@@ -66,17 +66,21 @@ class CandidateRuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_cap40_admits_primary_holds_hedge_and_keeps_day_gate(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
             ledger=BudgetLedger(Path(folder)/'ledger',1000)
+            from server.brain.test_output_budget import fixture_reserves, pricing
+            from server.brain.runtime import resolve_model_rates
+            cfg=load_config(ROOT/'config/config.toml');rates,_=resolve_model_rates(cfg,pricing())
+            reserve=next(row['after'] for row in fixture_reserves(cfg,rates) if row['id']=='D02')
             gate=TurnBudgetGate(ledger,'fixture-turn',40)
-            self.assertTrue(await gate.reserve('primary','21.2996875'))
+            self.assertTrue(await gate.reserve('primary',reserve))
             self.assertTrue(await gate.reserve('tts-shop','10.5'))
             deferred=asyncio.Event()
-            task=asyncio.create_task(gate.reserve_hedge('hedge','21.2996875',on_deferred=deferred.set))
+            task=asyncio.create_task(gate.reserve_hedge('hedge',reserve,on_deferred=deferred.set))
             try:
                 await asyncio.wait_for(deferred.wait(),10)
                 self.assertFalse(task.done())
                 self.assertEqual(len(ledger.snapshot()['requests']),2)
                 gate.promote();self.assertTrue(await task)
-                self.assertAlmostEqual(ledger.snapshot()['total_vnd'],53.099375)
+                self.assertAlmostEqual(ledger.snapshot()['total_vnd'],2*float(reserve)+10.5)
             finally:
                 if not task.done():task.cancel()
                 await asyncio.gather(task,return_exceptions=True)

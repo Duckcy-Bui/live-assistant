@@ -69,7 +69,7 @@ truyền bảng model_key_paths tới AsyncProvider; model có entry dùng đún
 model ngoài bảng luôn dùng live-assistant.key, không dùng brain.key_path làm dự phòng; provider sync cũng nhận
 key_path với cùng allowlist. Đọc key đã chọn khi gọi, không tự thử key còn lại
 nếu file thiếu/rỗng/lỗi hoặc model không có kênh. Không ghi đường dẫn/nội dung key
-vào trace. L-50: model mặc định light/light hedge là Haiku5.5 thinking disabled, max160; heavy/heavy hedge giữ Haiku4.5.
+vào trace. L-50: model mặc định light/light hedge là Haiku5.5 thinking disabled; heavy/heavy hedge giữ Haiku4.5. T4.103: trần cấu hình chung light/heavy là 240 token (schema vẫn 1..512).
 Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
 
 T4.60: `[cost.model_groups]` tối đa64 mục, tên model bắt đầu `claude-`, giá trị là
@@ -114,3 +114,5 @@ không lấy giá Max H4.5 rồi nhân0,5. Hướng dẫn tính lại150,74635đ
 (−0,014028%); giới hạn giữ62,3497đ so62,3545đ (−0,007698%). Xem
 [phép tính và bằng chứng](../server/brain/T4.96-RECOST-H.md). Không sửa ledger
 cũ, model mặc định, key hoặc trần ngân sách trong patch giá dành cho main.
+
+T4.103: ở giá Haiku 5.5 Max và Haiku 4.5 claude_code (output 5 credit/triệu token, tỷ giá 3250), tăng trần 160→240 thêm tối đa 1,30đ phần output mỗi request. Catalog tự dùng trần cấu hình: mẫu 2500 input + 240 output = 12,025đ/model; đây không phải giá giữ chỗ ảnh/lịch sử hoặc tổng LLM+TTS. Trần soạn sẵn vẫn 40đ.

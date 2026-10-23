@@ -1,0 +1,141 @@
+{
+  "base_commit": "fd83c124a574a61dd7b8ab030426250bf69b7f9c",
+  "calculated_at": "2026-10-23T10:41:09+07:00",
+  "method": "offline reserve_request; question nguyên văn, system+profile hiện tại, JPEG90 nguyên kích thước, history rỗng, không frame-change hint",
+  "pricing": "T4.96 H4.5 claude_code, H5.5 claude_code_max; input1/cacheWrite1.25/output5; credit_to_vnd3250, adjustment1",
+  "profile_sha256": {
+    "profiles/chung.md": "c30a6432ae1ddebf000f1a867972e1cdbab9faece9aeac409f811f4e6748086f",
+    "profiles/code.md": "33b07720147029f7d2dde1b74b2b1c21439ccbc6beeebe7af4d274f0abf3dbbb",
+    "profiles/nghien-cuu-nestwidget.md": "9be2b8b18d2f75dc36046642823d46069bb097993a2dbae3148bce298fa77756",
+    "profiles/system.md": "26a02c777ecbafb75c431b244f6904e0ba9c9dc3662c5396ec5bb87e46ab76de",
+    "profiles/viet-tai-lieu.md": "22c397fb339775ddb973d3e8cb8e780c2d074be6fd61cd2bb950616e61e36907"
+  },
+  "output_tokens_before": 160,
+  "output_tokens_after": 240,
+  "increment_per_attempt_vnd": "1.3",
+  "catalog_before_vnd": "10.725",
+  "catalog_after_vnd": "12.025",
+  "speculative_cap_vnd": 40,
+  "rows": [
+    {
+      "id": "C01",
+      "before": "20.3368750",
+      "after": "21.6368750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "C02",
+      "before": "20.2068750",
+      "after": "21.5068750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "C03",
+      "before": "20.3043750",
+      "after": "21.6043750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "C04",
+      "before": "20.27593750",
+      "after": "21.57593750",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "C05",
+      "before": "20.30031250",
+      "after": "21.60031250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "N01",
+      "before": "21.4093750",
+      "after": "22.7093750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "N02",
+      "before": "21.39718750",
+      "after": "22.69718750",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "N03",
+      "before": "21.3768750",
+      "after": "22.6768750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "N04",
+      "before": "21.41343750",
+      "after": "22.71343750",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "N05",
+      "before": "21.4093750",
+      "after": "22.7093750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "D01",
+      "before": "21.1493750",
+      "after": "22.4493750",
+      "delta": "1.3000000"
+    },
+    {
+      "id": "D02",
+      "before": "21.26718750",
+      "after": "22.56718750",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "D03",
+      "before": "21.1250",
+      "after": "22.4250",
+      "delta": "1.3000"
+    },
+    {
+      "id": "D04",
+      "before": "21.17781250",
+      "after": "22.47781250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "D05",
+      "before": "21.21843750",
+      "after": "22.51843750",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "G01",
+      "before": "19.95906250",
+      "after": "21.25906250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "G02",
+      "before": "20.00781250",
+      "after": "21.30781250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "G03",
+      "before": "20.00781250",
+      "after": "21.30781250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "G04",
+      "before": "20.00781250",
+      "after": "21.30781250",
+      "delta": "1.30000000"
+    },
+    {
+      "id": "G05",
+      "before": "20.08093750",
+      "after": "21.38093750",
+      "delta": "1.30000000"
+    }
+  ]
+}
