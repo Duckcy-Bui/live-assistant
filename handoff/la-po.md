@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:45:39 +0700.
+Cập nhật: 2026-10-23 14:50:02 +0700.
+
+## T5.80 bản cuối và review T5.67 đã xong
+
+- **T5.80 hash cuối f9281c8ea32f77c96e83a9dd558acb52c29671da**. Đã gửi lead chuỗi9b054ba→0f90a77→f9281c8; bản cuối bỏ PSR/correlation/ngưỡng theo lead14:46, chỉ5click/≥3/≈11giây/weak_match tăng loa1nấc. Phải dùng T5.82 mới đã lead duyệt/gộp. Công cụ còn sửa, không giữ hash bản trung gian thành bản owner phải đo. Các yếu tố30thẻ/calibration/cửa sổ/hội thoại0600 và không đọc WER lại nguyên.
+- **d9df533 L-51/T5.85 đã lênmain0e5d9bc** theo lead14:46. G2-03 giữ tổng unknown/khoản giữ chỗ, lệch50,95% chưa đạt, đang sửa T5.85. Không tạo câu hỏi đã hủy.
+- **Review T5.67 hoàn tất chỉ đọc**, file điều phối status/la-po-t5.67-review.md. Đọc e4697bc (kế thừa bddbfb5) và main6325950; blobg4_daily giống nhau. MộtP2: assistant_done có turn sai kiểu/null được read_logs nhận rồi turns_day bỏ không báo nguồn thiếu, có thể cho ngày đạt khi30lượt khác đủ. Đề nghị QA kiểm schema theo type và ca âm; không sửa QAcode hoặc tự chạy lại test. Các điểm tiền0/0 chỉ ghi giới hạn khi đối soát G2, không tự thay luật GĐ4.
+- Git diff --check đạt, worktree sạch; không app/test/GPU/Firefox/API,0đ. Đã báo lead các hash; tiếp báo QA/lead review rồi chờ sửa/việc tiếp. Kiểm docs: git show --check f9281c8; git show --check d9df533.
 
 ## Hai việc mới đã xong; T5.82 có bản sửa năm click
 

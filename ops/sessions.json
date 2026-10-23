@@ -20,22 +20,21 @@
     },
     "la-voice": {
       "pane": "w3:p3",
-      "kind": "claude",
-      "model": "claude-opus-5-5",
-      "effort": "high",
-      "session_id": "3b9dec83-d876-4474-910f-a855cc1809d9",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
+      "effort": "max",
+      "session_id": null,
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice",
       "enabled": true,
       "launch_args": [
+        "chat",
         "--model",
-        "claude-opus-5-5",
+        "claude-opus-5.5",
         "--effort",
-        "high",
-        "--permission-mode",
-        "auto",
-        "--add-dir",
-        "/home/duckcy/work/live-assistant"
-      ]
+        "max",
+        "-a"
+      ],
+      "note": "23/10 14:5x chuyển từ Claude sang kiro-cli; team_up.py chưa hỗ trợ kind kiro, khôi phục sau reboot cần làm tay"
     },
     "la-brain": {
       "pane": "w3:p2",
@@ -55,22 +54,21 @@
     },
     "la-frontend": {
       "pane": "w3:p4",
-      "kind": "claude",
-      "model": "claude-opus-5-5",
-      "effort": "high",
-      "session_id": "867faf37-da85-444a-83a2-f06f9a3a19cd",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
+      "effort": "max",
+      "session_id": null,
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend",
       "enabled": true,
       "launch_args": [
+        "chat",
         "--model",
-        "claude-opus-5-5",
+        "claude-opus-5.5",
         "--effort",
-        "high",
-        "--permission-mode",
-        "auto",
-        "--add-dir",
-        "/home/duckcy/work/live-assistant"
-      ]
+        "max",
+        "-a"
+      ],
+      "note": "23/10 14:5x chuyển từ Claude sang kiro-cli; team_up.py chưa hỗ trợ kind kiro, khôi phục sau reboot cần làm tay"
     },
     "la-qa": {
       "pane": "w3:p7",
@@ -89,20 +87,21 @@
       ]
     },
     "la-lead": {
-      "pane": "w1:pH",
-      "kind": "claude",
-      "model": "claude-opus-5-5",
+      "pane": "w3:p8",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
       "effort": "max",
-      "session_id": "6c412a57-59ff-4d4a-8ea6-c20e1b429c3b",
+      "session_id": null,
       "cwd": "/home/duckcy",
       "launch_args": [
-        "--dangerously-skip-permissions",
+        "chat",
         "--model",
-        "claude-opus-5-5",
+        "claude-opus-5.5",
         "--effort",
-        "max"
+        "max",
+        "-a"
       ],
-      "note": "Owner granted full permissions 22/10 18:4x (L-07)",
+      "note": "23/10 14:5x chuyển từ Claude sang kiro-cli; team_up.py chưa hỗ trợ kind kiro, khôi phục sau reboot cần làm tay",
       "enabled": true
     },
     "la-verify": {

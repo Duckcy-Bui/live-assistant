@@ -1,14 +1,45 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 13:49:19 +0700
+Cập nhật: 2026-10-23 14:51:00 +0700 — CHUYỂN SANG kiro-cli (lead 14:50). Mọi worktree đã commit sạch.
 
-## Đang làm
-MÁY YÊN (G2 hỏi đáp từ 13:46): không chạy test/node/pytest, không commit, chỉ đọc/viết docs tới khi lead báo xong.
-Việc chờ sau G2:
-1. T5.73 nhánh gom `la-post-g2` (worktree .worktrees/la-post-g2, HEAD 4668ce6, đã có (1)–(4)). Còn: pick (5) 5dbdb6f, be3c8b1 (T5.40 đã giải xung đột, KHÔNG dùng 46002cb/92bacec), (6) 2de7a42, 6a94128, 7fc7024 (T5.72). Rồi test: unit JS; pytest app --ignore test_voice_that; brain; voice với -m 'not gpu' (HỎI lead trước). Đã có: JS 86 + app 141 (trên 5179715), brain 337 (trên 4668ce6).
-2. Sửa privacy TTS (lead 13:48): server/app/wiring.py:69-84 voice_meta xét engine đầu chuỗi = vieneu_local, rơi vào else → "không gửi ra ngoài (TTS giả)", SAI (coral của shop vẫn nhận chữ khi dự phòng). Kế hoạch: duyệt tts_chain(cfg.tts) (server/voice/config.py:189); engine shop đầu tiên (openai/gemini) trong chuỗi → "ShopAIKey ({model})", vd "ShopAIKey (gpt-4o-mini-tts)"; chuỗi không có shop → câu riêng (xin la-po), fake → giữ câu giả; --tts override giữ như cũ. Trang dùng welcome.privacy.tts ở #noi-doc (câu ui-copy 1: "Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới …"). Test: config với chuỗi vieneu_local+openai+piper, chỉ vieneu_local+piper, chỉ openai, fake, --tts. Câu chốt: ui-copy mục 1 (la-po 4259793). Đoạn "{Thông tin giọng đọc theo chuỗi đang dùng}" chọn cả đoạn: có shop → "Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {ShopAIKey (model)}."; chỉ trong máy → "Giọng đọc chỉ chạy trong máy; chữ câu trả lời không gửi ra ngoài để tạo giọng."; fake → "Không gửi ra ngoài (chế độ giả)." (không ghép sau "được gửi tới"). Bản thật chưa rõ chuỗi: không tự gán giả/trong máy. Dự kiến welcome.privacy thêm tts_mode: "shop"|"local"|"fake"|null (websocket.md, của mình), trang chọn câu theo tts_mode; index.html #rieng-tu tách phần giọng đọc thành span riêng.
+## Đang làm (đọc trước)
+**T5.78 XONG, CHỜ LEAD GỘP:** nhánh `la-frontend-t5.78`, worktree `.worktrees/la-frontend-t5.78`, HEAD `336528e` (đã rebase lên main 298e0c3, giải xung đột import app.js + smoke-ws). Nhắc khi chia sẻ cả màn hình (ui-copy 24): `web/share-warn.js`, `#nhac-nguon`. Đã chạy sau rebase: unit JS 100 pass; smoke-ws 110/110; smoke-a11y 20/20 (headless 8774/8775). CHƯA gửi hash 336528e cho lead → bước đầu tiên: gửi lead hash + số này.
 
-Hai nhánh chờ gộp SAU G2 (lead): (1) T5.65 nhật ký dùng thử trên `la-frontend`: ea7499d, cd95e0a, e531857, 91ce741→17e1e7e, c8c3c28 (la-voice kiểm lại ĐẠT). (2) T5.57 phần trang/contract trên `la-frontend-t5.57` (worktree .worktrees/la-frontend-t5.57, có symlink .venv): d9b393f, 5c8431c, 46e957e; gộp cùng la-brain-t5.57 5cfd897. Sau G2: trong từng worktree kiểm 8770/wer_session bằng ps (loại zsh -c), chạy `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` và smoke-a11y (headless 8774/8775), gửi hash + số pass. Câu chữ nháp chờ la-po: T5.65 (mất kết nối, chưa chắc đã ghi, write_failed, khoảng bị chặn). Máy yên tới khi lead báo.
+**Việc kế tiếp theo thứ tự lead giao:**
+1. **T5.83** — ô đánh dấu thẻ G2, chỉ hiện khi `?do_g2=1`. Contract của la-qa: `/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/T5.81-PLAN.md`. Tên đã thống nhất:
+   - trang→máy chủ `card_mark {request_id, run_id, card_id, card_attempt_id}`; máy chủ→trang `card_mark_result {request_id, ok, marker_id, code}`;
+   - máy chủ chụp marker đang armed vào lượt lúc `user.speech_start` (server/app/session.py, chỗ `next_turn()` trong `_on_voice_event`);
+   - log turns: khoá top-level `acceptance {run_id, card_id, card_attempt_id, marker_id}` hoặc null (UNMARKED) trên dòng assistant_done và cost; cost muộn giữ nhãn lượt gốc;
+   - welcome mới, mất kết nối, hoặc phiên mới → bỏ arm; lặp request_id không tạo marker mới; ID là chuỗi không rỗng, card_id thuộc enum 30 thẻ R1-A..R3-J (`tests/fixtures/g2/owner-turns.csv`);
+   - KHÔNG đưa vào prompt LLM/khung; xuất hội thoại cục bộ JSON `{schema_version:1, messages:[{session_id, turn, role, text, acceptance}]}` để chủ dự án tự lưu file 0600, không đẩy text lên máy chủ/log.
+2. **T5.86** — sau T5.83: trang gửi `candidate_change_bp`/`candidate_tile_max_bp` so với ảnh candidate của observe, kèm ref seq/source_epoch/baseline/revision, theo contract la-brain sẽ gửi (la-brain note ca57c2c nhánh la-brain-observe-cursor). Mục đích: khung chỉ đổi con trỏ không huỷ tự quan sát. Chưa có contract → chờ.
+
+**Nhánh còn chờ gộp:** `la-frontend-t5.57` HEAD `6b504a0` (T5.57 phần trang/contract: d9b393f 5c8431c 46e957e 6b504a0) — đã vào la-post-g2 và main (db8b86c). Kiểm `git cherry main la-frontend-t5.57`, nếu đã có thì bỏ worktree khi lead cho.
+**Đã gộp main hôm nay:** T5.73 la-post-g2 (db8b86c), T5.76-r (…bbc9687), T5.74 (f7d3866, fe2ce75) → main 67b9cc0. Docs con trỏ g2-05 mục 5: `14c41e5` trên `la-frontend` (chỉ docs) — hỏi lead đã pick chưa.
+**Worktree có thể dọn (hỏi lead, không --force):** la-frontend-t5.74, la-frontend-t5.76, la-frontend-t5.76-r, la-post-g2, la-frontend-g2-batch (mỗi cái có symlink .venv → .venv cây chính, chưa track; xoá symlink trước khi `git worktree remove`).
+
+## Quy tắc riêng đã nhận (bắt buộc)
+- Máy yên khi lead báo (buổi đo của chủ dự án): không GPU, không 8770, không Firefox/smoke, không test nặng; chỉ đọc/viết docs. Kiểm tiến trình bằng `ps -eo cmd | grep … | grep -v -E "grep|zsh -c"` (pgrep -f tự khớp lệnh của agent khác).
+- GPU: mỗi lúc một tiến trình, BÁO lead và chờ "GO GPU" trước. Test voice luôn `CUDA_VISIBLE_DEVICES= pytest server/voice/tests -m 'not gpu'` (has_gpu() chỉ kiểm nvidia-smi). Hỏi lead trước khi chạy cả bộ voice.
+- Không API khi chưa có GO. Firefox chỉ headless, cổng tạm (8774 ws, 8775 a11y, 8771 smoke-firefox), không 8770.
+- Heredoc luôn `<<'EOF'` (có nháy) khi nội dung có backtick/$; muốn chèn biến thì truyền qua biến môi trường/tham số.
+- Số test trong commit message/tin báo lấy từ lệnh chạy ngay trước (vd `N=$(node --test … | grep '^ℹ pass' | awk '{print $3}')`), không ghi tay. Đã gửi hash thì không amend, gửi đính chính.
+- Gom nhánh: `git cherry-pick -x`; xung đột ở file không phải của mình → abort, báo lead + tác giả, không tự giải.
+- Không merge nhánh chưa review của agent khác vào nhánh mình (L-23); thử chéo dùng worktree tạm detached.
+- Test/smoke dùng config tạm phải tắt hoặc trỏ log ra thư mục tạm: `turn_log_dir`, `health_log_dir`, `trial_log_dir`.
+- Không PLACEHOLDER, không bịa số; mọi "xong" kèm số pass thật.
+- Gửi tin: `herdr agent prompt w1:pH "…"` (lead), `herdr agent prompt la-brain|la-voice|la-qa|la-po "…"`.
+
+## Lệnh test
+- Unit JS: `node --test web/tests/*.test.mjs`
+- pytest app (CPU): `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/app/tests --ignore=server/app/tests/test_voice_that.py -p no:cacheprovider` (worktree mới cần `ln -s /home/duckcy/work/live-assistant/.venv .venv`)
+- brain: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/brain -p no:cacheprovider`
+- Smoke headless: `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` (8774), `node web/tests/smoke-a11y-firefox.mjs` (8775), `node web/tests/smoke-firefox.mjs` (8771)
+- health/trial: `.venv/bin/python -m server.app.health_report [--day D] [--json]`
+
+## Bối cảnh kỹ thuật hôm nay (tóm tắt)
+- T5.44 cảnh báo trần tiền/mục Model; T5.48 tts_stop_timing; T5.49 mic_level; T5.50 log turns JSONL; T5.56/T5.61 health log + health_report (boot_id, heartbeat, tách ngày); T5.65 nhật ký dùng thử trial-<ngày>.jsonl; T5.76 so khung theo ô (con trỏ = đổi; lọc A→B→A 20 s cho lấy mẫu định kỳ; frame_request câu hỏi không lọc; frame_fresh/frame_age_ms trong log turns); T5.74 tts_mode; T5.78 nhắc cả màn hình. Hợp đồng: docs/contracts/websocket.md; điều tra con trỏ: docs/spike/g2-05.md mục 5.
+
 
 Việc chờ cũ: ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
 

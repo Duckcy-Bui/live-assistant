@@ -283,3 +283,4 @@
 - 14:46 cron: brain T5.85, frontend T5.78, po review T5.67, qa sửa sàn corr click; voice giao thêm ca click_sim + review T5.85.
 - 14:47 gộp T5.80 bản cuối f9281c8 → d8c9b36.
 - 14:47 gộp click_sim adverse 01f6989.
+- 14:53 chuyển la-voice (w3:p3), la-frontend (w3:p4), la-lead (w3:p8) sang kiro-cli claude-opus-5.5 effort max -a; handoff đã ghi trước; phiên Claude la-lead w1:pH bỏ tên, ngừng điều phối. ops/sessions.json kind=kiro (team_up chưa hỗ trợ).

@@ -1,20 +1,58 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 14:37
+Cập nhật: 2026-10-23 14:51 (bàn giao cho bản kiro-cli theo la-lead 14:50)
 
-## Đang làm: chờ việc. Hết máy yên 14:30; GPU mỗi lúc một tiến trình và chỉ khi la-lead báo (14:31 GPU đang cấp cho la-frontend); không API khi chưa GO; Firefox chỉ headless
-- 14:37: main 6325950 (HEAD 3950fdf) đã gộp T5.68, T5.72, T5.77 (và T5.75 trước đó); nhánh la-voice đã đưa về main. Việc mới tách từ main.
-- 14:34–14:36 đã review: T5.76 la-frontend (đến e329aa6) ĐẠT; trang đo click la-qa b9d968c CHƯA ĐẠT (đề xuất PSR ≥ 8, lề arm ≥0,5 s, 5 click cần ≥3). Chờ la-qa sửa rồi chạy lại mô phỏng: script click_probe2.mjs / click_psr.mjs ở scratchpad (có thể mất).
-- T5.82 xong (không sửa): lệnh cho chủ dự án `cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8776 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8776/`.
-- Pane: la-lead w1:pH, la-brain w3:p2, la-frontend w3:p4, la-po w3:p6, la-qa w3:p7.
-- T5.72 xong: 2de7a42 (sửa textnorm) + 6a94128 (test hiện trạng) + 7fc7024 (rủi ro "3 100"); gộp sau G2 theo thứ tự đó.
-- T5.77 xong 7cced1d + d9e3bf9 (sau T5.72): viết tắt TP./TS.…, "Bước 1.", "v.v.", URL dài; for_tts đọc viết tắt.
-- T5.68 = 50ff445 + 8bb6a9a (đã rebase; thay 7161df8 + d2bbda4), gộp sau G2: docs/spike/t5.68-commit-reuse.md; cờ [voice] commit_reuse_tail_voice_ms (mặc định 0); trường đo stt_source/stt_wait_ms. Treo: sau G2 lấy g = turn_final_ms − speech_end_ms của lượt key để điền tiết kiệm thật; la-brain chép thêm trường vào timing (server/brain/session.py:515).
-- T5.71 xong 9e44c4a: `.venv/bin/python -m server.voice.spike.wer_compare <cũ.json> <mới.json>` (chỉ số + mã câu); test server/voice/tests/test_wer_compare.py.
-- T5.65 (la-frontend) kiểm lại c8c3c28: đạt.
-- Treo: nghe thử first_clause_min_chars 25→10 sau G2 (T5.58).
-- T5.75 xong c06a3a6: conftest gpu_hidden()/has_gpu() + tự skip test @pytest.mark.gpu; test_gpu_gate.py.
-- Test T5.68: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -m "not gpu" server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py server/voice/tests/test_vad.py`
+## 0. Đọc trước khi làm
+- Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
+- Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **01f6989** (sạch, không có thay đổi chưa commit).
+  - Nhánh = main 3950fdf + 2 commit chưa gộp: 5774943, 01f6989 (đều chỉ là `server/voice/spike/click_sim.mjs`).
+- File điều phối sửa ở CÂY CHÍNH bằng đường dẫn tuyệt đối: `/home/duckcy/work/live-assistant/{status/la-voice.md,handoff/la-voice.md}`. la-lead tự commit chúng.
+- Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại: la-lead **w1:pH**, la-brain **w3:p2**, la-frontend **w3:p4**, la-po **w3:p6**, la-qa **w3:p7** (la-qa/la-po đã đổi pane; gửi lỗi `agent_not_found` thì chạy `herdr agent list`).
+
+## 1. Đang làm / bước kế tiếp
+1. **CHỜ hash T5.85 của la-brain** (L-51: attempt bị tách khi chưa có header vẫn chờ ở nền tới khi có usage, có trần; cờ tắt; xem lại hedge khi shop chậm). Khi có hash: review chéo, chỉ đọc code + pytest CPU (`CUDA_VISIBLE_DEVICES=`), kiểm 4 điểm la-lead giao 14:46:
+   (a) không làm chậm lượt người dùng (chờ nền không chặn turn/TTS);
+   (b) giới hạn số request nền (trần số lượng, thời gian);
+   (c) drain theo L-36 (request đã gửi được đọc nốt ở nền để ghi chi phí; kết quả cũ không phát lại; thiếu số giữ "chưa xác định", không ghi 0đ);
+   (d) off-equivalence: cờ tắt thì hành vi giống hệt trước.
+   Báo file:dòng cho la-lead và la-brain.
+2. **Chờ la-qa** sửa tiếp trang đo click (T5.82; nhánh la-qa, bản trước d165fe5) theo review 14:45/14:48: thêm sàn tương quan chuẩn hoá ≈0,15 bên cạnh PSR ≥ 8, nền ≈0 thì trả unavailable (no_noise_floor), loại cửa sổ năng lượng <1e-8 khỏi nền. Khi có hash: chạy `node server/voice/spike/click_sim.mjs <đường dẫn dsp.mjs của la-qa>` (worktree la-qa: `.worktrees/la-qa/bench/calibration/dsp.mjs`) và kiểm bảng 3 phải toàn ĐÚNG; bảng 1 các ca 0,2…0,01 phải 120,00 ms, 0,005 và chỉ nhiễu phải null. `bench/` thuộc la-qa: KHÔNG sửa.
+3. Việc treo sau G2 (chưa giao lại):
+   - T5.68: lấy giờ bấm Enter thật g = turn_final_ms − speech_end_ms của các lượt commit_by=key trong log G2, điền vào bảng của `docs/spike/t5.68-commit-reuse.md`; la-brain sẽ chép stt_source/stt_wait_ms vào timing (server/brain/session.py:515).
+   - T5.58: nghe thử first_clause_min_chars 25→10 (cần GPU + VieNeu, xin la-lead trước); CHƯA đổi mặc định.
+
+## 2. Hash đã gửi hôm nay (tất cả đã vào main trừ ghi chú)
+- T5.58 735d233/097f5d3/bc6f614 → main 74b141d. T5.71 9e44c4a → main 30bd8c0. T5.75 c06a3a6 → main d6f738d.
+- T5.68 50ff445 + 8bb6a9a (bản rebase của 7161df8 + d2bbda4), T5.72 2de7a42/6a94128/7fc7024, T5.77 7cced1d/d9e3bf9 → gộp main 6325950 (la-post-g2).
+- T5.82: không sửa bench; script mô phỏng của la-voice 5774943 + 01f6989 (CHƯA gộp main; la-lead quyết).
+- Review đã gửi: T5.65 (la-frontend, đạt ở c8c3c28), T5.76 (la-frontend, đạt ở e329aa6), T5.70 kế hoạch (la-brain), trang đo click b9d968c (chưa đạt) và d165fe5 (đạt mục tiêu chính, còn 1 vừa).
+
+## 3. Quy tắc riêng đã nhận hôm nay
+- R8: mọi giờ trong status/tin nhắn/doc lấy từ `date`, không ước lượng kiểu "12:1x".
+- Heredoc luôn có nháy: `<<'EOF'` (zsh). Script nhiều dòng chạy bằng python hoặc `/bin/bash`.
+- Không để chữ giữ chỗ (kiểu "điền sau", chữ hoa giữ chỗ) trong file hay tin nhắn.
+- KHÔNG rebase/amend commit đã báo hash mà chưa gộp; nếu buộc đổi hash thì báo ngay hash cũ→mới cho la-lead (lỗi 13:37: la-frontend pick d2bbda4 bị xung đột). Sửa sau review thì làm commit MỚI. Trước `git rebase main` xem `git cherry main HEAD`.
+- la-lead gộp bằng `cherry-pick -x`; commit của mình nên đứng riêng, ít phụ thuộc, ghi rõ thứ tự pick.
+- GPU: mỗi lúc một tiến trình, phải báo/xin la-lead trước; 14:31 GPU đang cấp cho la-frontend — chưa được dùng tới khi la-lead báo. Trước khi chạy GPU: cổng 8770 trống, không `wer_session`/`bin/live-assistant`, nvidia-smi trống; bench tự nhường GPU mỗi ca (`server/voice/spike/bargein_bench.other_gpu_users`, bỏ qua `server.app --fake`).
+- Không API khi chưa có GO của la-lead (L-43, trần `--max-run-vnd`, mỗi lúc một lần chạy). Key chỉ `~/.config/shopaikey/live-assistant.key`, không in/log/commit.
+- Firefox chỉ headless. Không đụng workspace w2 và pane riêng của chủ dự án.
+- Khi la-lead báo "máy yên": dừng mọi test/bench (kể cả CPU), chỉ đọc file và viết docs. Hiện KHÔNG máy yên (hết 14:30).
+- Dữ liệu giọng chủ dự án ở `data/wer` (0600): không chép chữ nghe được vào repo; công cụ chỉ in số + mã câu (wer_compare).
+- Không sửa thư mục của người khác (`bench/`, `tests/` thuộc la-qa; `web/`, `server/app` thuộc la-frontend; `server/brain` thuộc la-brain): chỉ review và báo file:dòng.
+- Commit kết thúc bằng dòng `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (theo cấu hình phiên hiện tại; bản kiro dùng dòng attribution của nó).
+
+## 4. Lệnh test
+- Cả bộ voice, CPU (≈100 s): `cd /home/duckcy/work/live-assistant/.worktrees/la-voice && CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -p no:cacheprovider server/voice/tests` → lần cuối 384 pass, 4 skip (test @gpu tự skip khi CUDA_VISIBLE_DEVICES rỗng/-1, T5.75).
+- Nhanh: `... pytest -q server/voice/tests/test_first_cut.py server/voice/tests/test_textnorm.py server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py`
+- Mô phỏng click: `node server/voice/spike/click_sim.mjs [dsp.mjs]` (không phát tiếng).
+- Thử bench VieNeu không GPU: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m server.voice.spike.first_audio_bench --fake --n 1 --n-idle 1 --n-stream 1 --idle 1 --out /tmp/x.json`.
+- So WER: `.venv/bin/python -m server.voice.spike.wer_compare <cũ.json> <mới.json>` (chỉ số + mã câu).
+- Đo click thật (chủ dự án tự chạy, KHÔNG agent): `cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8776 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8776/`.
+
+## 5. Tài liệu đã viết hôm nay (trong repo)
+- docs/spike/t5.58-first-audio.md (câu đầu→TTS_OUT VieNeu 110–137 ms; cắt phẩy là đòn bẩy lớn nhất).
+- docs/spike/t5.68-commit-reuse.md (Enter đã dùng lại bản STT tạm; stt_ms ≈ 476 + 3,4 ms/s audio).
+- server/voice/tests/test_first_cut.py (hiện trạng cắt câu đầu + T5.72/T5.77).
 
 ## Việc cũ
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
