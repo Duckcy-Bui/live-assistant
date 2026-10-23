@@ -297,3 +297,4 @@
 - 16:08 voice: T5.85-g2 9596b5d ĐẠT (brain 370 +330, off-equiv equal). Rủi ro chấp nhận: pool đầy _abort chờ ≤1 s trên đường người dùng. Bật cờ chỉ sau probe có GO.
 - 16:10 gộp T5.83 → 9513d33, T5.87 → f0c037a. Voice review T5.83 riêng tư/luồng; frontend smoke lại + T5.86 trang.
 - 16:13 voice review T5.83: ĐẠT, 1 vừa (mã thẻ lộ khi chia sẻ cả màn hình) → frontend chặn monitor + ẩn mã; po ghi runbook.
+- 16:13 gộp po fa94a9f (PROJECT-RULES/TEAM-PLAN về Claude, kiro dự phòng) → a85d938.

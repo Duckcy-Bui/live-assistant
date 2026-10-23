@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:02:51 +0700.
+Cập nhật: 2026-10-23 16:13:52 +0700.
+
+## Claude chính đã sửa; đang soát T5.83 và cập nhật nhắc nhãn
+
+- Hash riêng **fa94a9f4207331146eba2815b01d62aea7413153** thay3757abb (không gộp3757abb): PROJECT-RULES/TEAM-PLAN trở lại Claude Code, lead w1:pH từ16:06; kiro dự phòng khi Claude hết quota, handoff đầy đủ/resume đúng phiên cũ, timerla-lead-nhac tạm. Đã gửi lead.
+- Frontend đã bàn giao **93bcd14**, bản hoàn chỉnh để soát (cây mã giống dac0a3f, sửa message). Đã đọc source web/g2-card.js/web/index.html và block app.js1006–1078 chỉ đọc. Đang lập danh sách lệch với ui-copy25; không test/code/app/Firefox. Một chỗ ngữ nghĩa cần báo: ACK mất khi đang đổi A→B có thể bị câu chọn-khác nhãn cũ che câu cảnh báo, dòng Câu tiếp vẫn A. Câu lỗi run_id mới chưa trong ui-copy cần PO chốt.
+- Lead16:13 giao hash riêng g2-retake: xác nhận trước nói; ồn ăn nhãn làm câu thật UNMARKED thì xác nhận lại/hỏi lại; guard đánh dấu khi monitor là T5.83 sửa, vẫn nháp chờ gộp. Tiếp hoàn tất docs này rồi review chữ và gửi frontend/lead. 0đ, không chạy test/API/GPU/Firefox.
 
 ## Đã điền lệnh T5.89 theo hash QA
 
