@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:19:42 +0700.
+Cập nhật: 2026-10-23 16:25:03 +0700.
+
+## Tin mời G2 bù đã soạn, không commit riêng
+
+- File điều phối **/home/duckcy/work/live-assistant/status/g2-retake-invite.md**, 18 dòng/13 bước, để lead dán chat sau khi sẵn sàng/GO. Nguồn kịch bản main **71e6ace**, đọc launcher/cửa sổ viewer/README; không chạy lệnh nào. Thời lượng 10–15 phút là ước tính, không hứa đạt, không đọc WER lại.
+- Đủ tắt app đang chạy sau kiểm sạch, micro50%, click8776/5click/JSON/weak_match, bin/live-assistant rồi đổi URL ?do_g2=1, mở viewer riêng/chia sẻ Window, 30 thẻ xác nhận trước nói, hai phụ X→Y→X ngay tại R1-C, noise→UNMARKED xác nhận mới, hai nghĩ kỹ, tạm/Hủy/Dừng, Chép JSON dán tệp0600 đã có, báo lead và giữ server cho QA kiểm cổng sạch.
+- Launcher hiện không có tham số URL/query nên tin dùng lệnh bin/live-assistant sẵn có rồi dán địa chỉ vào Firefox; không bịa flag. Tệp hoi-thoai.json rỗng0600 và thư mục0700 đã kiểm metadata bằng ls, không đọc hội thoại. Calibration JSON để QA lưu vào đúng thư mục buổi.
+- Chỉ file điều phối/status/handoff ở cây chính, **không commit riêng**, worktree vẫn sạch; 0đ, không test/app/API/GPU/Firefox. Tiếp gửi lead đường dẫn; chờ hash frontend sửa P2/guard để đối chiếu lại. Các hash fa94a9f/e456171/ac4fe6d đã gửi trước; bước11 8ae9866 đã lên main.
 
 ## Ba việc riêng đã xong; review chữ T5.83 có một P2
 

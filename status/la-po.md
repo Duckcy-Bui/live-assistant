@@ -280,3 +280,7 @@
 - 2026-10-23 16:13:52 +0700 — XONG bản thay 3757abb: fa94a9f4207331146eba2815b01d62aea7413153, chỉ PROJECT-RULES/TEAM-PLAN; Claude chính/kiro dự phòng/handoff-resume phiên cũ/timer tạm. Đã báo lead, diffcheck đạt,0đ. BẮT ĐẦU soát chữ T5.83 bàn giao93bcd14 và docs g2-retake theo lead16:13, hash tách riêng.
 
 - 2026-10-23 16:19:42 +0700 — XONG g2-retake lead 16:13: e456171b8c8c067eaa1c1302a54a63c2cb3bdbd9, xác nhận trước nói/ồn ăn nhãn/câu thật UNMARKED xác nhận attempt mới rồi hỏi lại/guard monitor nháp. XONG soát chữ T5.83 bản93bcd14: ac4fe6d2ab1c67da28d3209a48a4715c424afa54, review file:dòng và ui-copy25 bổ sung; một P2 cảnh báo ACK bị che, đã gửi frontend + lead. Không sửa code hoặc chạy test/runtime; diffcheck đạt, worktree sạch, 0đ.
+
+- 2026-10-23 16:23:19 +0700 — BẮT ĐẦU tin mời G2 bù lead 16:20: status/g2-retake-invite.md cây chính, dưới 25 dòng/lệnh copy được/theo kịch bản main71e6ace. Chỉ file điều phối, không commit riêng; không chạy các lệnh. 0đ.
+
+- 2026-10-23 16:25:03 +0700 — XONG tin mời lead 16:20: status/g2-retake-invite.md cây chính, 18 dòng/13 bước, đủ lệnh micro/click 8776/launcher/URL do_g2/viewer, 30 thẻ + phụ/điều khiển/JSON0600/báo lead. Theo kịch bản main71e6ace, có thời lượng ước tính/không hứa kết quả; không commit riêng. Đọc soát/đếm dòng/xem launcher và metadata tệp0600; không chạy các lệnh, 0đ.
