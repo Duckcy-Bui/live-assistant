@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:19:14 +0700.
+Cập nhật: 2026-10-23 13:23:20 +0700.
+
+## Câu chữ T5.57 xong (2026-10-23 13:23:20 +0700)
+
+- Hash riêng **4d02a0ae657f58d1fc71098e78a1ee8de36f670a**, chỉ append **ui-copy.md mục23**, 46 dòng. Nguồn prototype6a09501/T5.63f421eb1; không sửa code/contract/config hoặc chọn nguồn thật. Giữ mục1–22 nguyên văn.
+- Notice **llm_provider_fallback / warn**: “Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung.” Dấu “Lượt này dùng nguồn dự phòng” gắn đúng lượt, độc lập throttle notice60giây. Không nhận thử là trả lời thành công, không nói đã khôi phục. Tất cả nguồn chính/lỗi/dự phòng/unknown vẫn trong tổng và trần ngày chung, không cộng phân nguồn lần nữa.
+- Dòng nguồn trong Model tách đang thử/nguồn thực sự tạo đáp án/thử nhưng thất bại, tên do máy chủ xác nhận; giữ Theo cài đặt. Thiếu tên dùng lời chung, không tên fixture/group/key/URL. Cờ tắt không có notice/dấu/dòng dự phòng ở lượt mới; lịch sử tiền/sự kiện cũ không sửa hồi tố.
+- Cần báo lead chốt contract: notice hiện chỉ type/level/code/message, **thiếu mã phiên/lượt/tên nguồn**. cost.last.llm_attempts[].provider và llm_by_provider có cả request lỗi/bản bỏ, không tự suy nguồn thắng. UI cần danh tính lượt, nguồn thực sự bắt đầu và kết quả/nguồn tạo đáp án; docs không tự đặt khóa giao thức. Chưa có dữ liệu thì không đoán gắn theo lượt đang mở.
+- Kiểm append-only/mã/mức/notice/badge/trần/cờ tắt/diff/show đạt; worktree sạch. **0đ, giữ máy yên13:13**, không API/GPU/8770/Firefox/smoke/test nặng, không chạy prototype hoặc đọc key. Tiếp: gửi lead hash và điểm cần chốt brain/frontend; chờ review. Kiểm nhẹ: `git show --check 4d02a0a`.
+- Hướng dẫn Nhật ký T5.65 **225371c** đã gửi lead13:19, chờ gộp sau code/G2; ui-copy22 đã main49592cd, PROJECT-RULES đã main19bf010.
 
 ## Hướng dẫn Nhật ký dùng thử T5.65 xong (2026-10-23 13:19:14 +0700)
 

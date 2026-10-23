@@ -411,3 +411,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - check_t563_offline.py ghim main b5fd918bbe4d1a58e9c9d62381d5d7bd5dcb0bbf, nạp12module core nguyên bản từ git vào tmp dự án, chạy2process tách biệt, AsyncProvider/Engine/SQLite thật với HTTP MockTransport, clock/UUID cố định. 13/13 ca bằng nhau: thường, hedge cả2winner, chữ đầu/header timeout, SSE hỏng, hết tiền/thiếu giá, cancel/close/drain EOF/idle30/90s/đổi giá khi drain. So cả bytebody, thứ tựtrace, timeline ledgerHTTP, tiền; chỉ bỏ2metadata provider. Artifact t5.63-equivalence.json có SHA source, đã kiểm lại khớp checkout.
 - Test: CUDA_VISIBLE_DEVICES= venvchung -m pytest -q server/brain/test_fallback_off_equivalence.py server/brain/test_fallback.py --tb=short:21 test+15subtest PASS2,28s. Notes: server/brain/T5.63-NOTES.md, lệnh runner ở đó. Không API/key/GPU/8770/app/Firefox/testnặng. Không chứng minh app/WS/G2 hay mọi interleaving; schema metadata mới vẫn bổ sung.
 - Bước tiếp lead review sâu/gộp sau G2; T5.40 vẫn chờ slotGO3POST60đ sauG2; T5.47 vẫn giữ ứng viên308fefb. Không tự chạy probe hoặc kích hoạt fallback.
+
+### 2026-10-23T13:21:48+07:00 — T5.66 đang hoàn tất; T5.57 bổ sung tiếp theo
+- Nhánh la-brain-t5.66, 60 lượt nhẹ H/I đã nối trace và tính 6 đoạn, 12 nguồn SHA; chỉ stdlib đọc artifact. 40 lượt Enter: p50 4,021s/p90 5,186s; 20 lượt silence tách riêng. H/I có 37/67 request cache_read>0, không được suy luôn cache miss. Đang viết báo cáo, chưa commit.
+- Sau báo cáo chuyển la-brain-t5.57 làm yêu cầu lead13:19 provider theo lượt + tên model dự phòng + câu notice PO. Cờ tắt, không gộp main. MÁY YÊN: không API/key/GPU/8770/app/Firefox/test nặng. T5.40 vẫn chờ GO.
+- Tái lập nhẹ: CUDA_VISIBLE_DEVICES= python3 -m server.brain.analyze_t566.
