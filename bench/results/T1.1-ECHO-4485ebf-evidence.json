@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "at": "2026-10-23T21:29:19+07:00",
+  "candidate": "4485ebfa2060cce845f8ffa197bcedc7e5a3b1d3",
+  "chain": [
+    "4f2587bd3ecbed3ed51b575f93dd60b49ab9159f",
+    "13ff262e58b39b1c78f577473b973bac7c736db6",
+    "699459cb5e73e86e3d7a3d3391e97b231259e1d9",
+    "4485ebfa2060cce845f8ffa197bcedc7e5a3b1d3"
+  ],
+  "unit": {
+    "pass": 10,
+    "seconds": 0.21,
+    "files": [
+      "server/voice/tests/test_echo_bargein_report.py"
+    ]
+  },
+  "probe": {
+    "mode": "CPU fixture only",
+    "source": "4485ebfa2060cce845f8ffa197bcedc7e5a3b1d3",
+    "cli_session_start": {
+      "exit": 0,
+      "stdout": "loa: loa phát 1.0 s; speech_start 1 (lúc phát 0, đuôi vọng 1, lúc im 0); giả 1 / thật 0; tỉ lệ giả 1.0; giả mỗi phút loa 60.0; lý do {'khong_co_utterance': 1}\ntai_nghe: loa phát 0.5 s; speech_start 1 (lúc phát 1, đuôi vọng 0, lúc im 0); giả 0 / thật 1; tỉ lệ giả 0.0; giả mỗi phút loa 0.0; lý do {}\nsố phiên (mốc session_start): 2\n"
+    },
+    "thinking_not_audio": {
+      "tai_nghe": {
+        "speech_start": 1,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 1,
+        "barge_in_mark": 1,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 0.0,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": null
+      }
+    },
+    "permissions_umask_022": {
+      "file_mode": "0o600",
+      "parent_mode": "0o700",
+      "ancestor_mode": "0o755",
+      "marks": "session_start",
+      "contains_text_field": false
+    },
+    "overlapping_play": {
+      "loa": {
+        "speech_start": 0,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 0,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 1.5,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": 0.0
+      }
+    },
+    "mode_switch_during_play": {
+      "loa": {
+        "speech_start": 0,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 0,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 0.5,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": 0.0
+      },
+      "tai_nghe": {
+        "speech_start": 0,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 0,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 0.5,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": 0.0
+      }
+    },
+    "symlink": {
+      "rejected": false,
+      "target_modified": true,
+      "target_mode": "0o600"
+    }
+  },
+  "closed": [
+    "R1 CLI",
+    "R2 thinking is not playback",
+    "R3 new trace file600 and leaf directory700",
+    "R4 playback union split at mode switch"
+  ],
+  "open": [
+    "R5 symlink/hardlink/nonregular trace path not checked before fchmod/write"
+  ],
+  "raw_evidence": [
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe-fixed.py",
+      "sha256": "b0993c672a7f65a5b2eac2e923df93c0d9e9d77673f5694a3eca2540bdba55b8"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe-fixed.json",
+      "sha256": "839a1c7d22428863c239b7ec334c25d6437aff1080467ef1a798429c4d6f589b"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/unit-4485ebf.log",
+      "sha256": "505b048eca0d279784a20a5e90abdc0747042c3bbb94819870216bec62b927e6"
+    }
+  ],
+  "source_sha256": {
+    "server/voice/session.py": "4dfa5ad430f5e01cd8c41ba125701f271e119fc02c12a77da5fa84b2ad8815d1",
+    "server/voice/spike/echo_bargein_report.py": "16375e7050dcf8dde18b9acffd8e2179dfe864cbd99e278be903ced0ff565a0e",
+    "server/voice/tests/test_echo_bargein_report.py": "377f4e91e5018fe8555555c4d758fc580e51eaf852f345987e5ea8ced748b391"
+  },
+  "scope": "CPU fake/tiny fixture only; no owner log/key/audio/network/worker/GPU/server/Firefox"
+}
