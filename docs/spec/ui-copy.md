@@ -866,7 +866,7 @@ Giữ câu chỉ cách gửi bằng lời: **“Ngừng một nhịp rồi nói 
 |---|---|
 | Phiên | Chưa bắt đầu / Đang chạy / Đã dừng, theo trạng thái đã xác nhận. Hết tiền vẫn Đang chạy nếu phiên chưa dừng. |
 | Nghe | Đang nghe / Đã tạm dừng nghe. Khi dùng loa đang phát và micro nghỉ tránh vọng, mô tả **Tạm nghỉ khi trợ lý nói** nếu biết trạng thái này; không báo người dùng đã bấm tạm dừng. |
-| Nhìn | Chưa chia sẻ cửa sổ / Đã tạm dừng nhìn / Cửa sổ: {tên} / Toàn màn hình: {tên}. Chỉ dùng tên loại khi đã xác định; chưa rõ thì **Đang chia sẻ — chưa rõ kiểu nguồn**, giữ lời nhắc mục 24/25. |
+| Nhìn | Chưa chia sẻ cửa sổ / Đã tạm dừng nhìn / Cửa sổ: {tên} / Toàn màn hình: {tên} / Tab trình duyệt: {tên}. Chỉ dùng tên loại khi metadata đã xác định; `browser` dùng **Tab trình duyệt: {tên}**. Chưa rõ thì **Đang chia sẻ — chưa rõ kiểu nguồn**, giữ lời nhắc mục 24/25; không suy loại từ tên cửa sổ hoặc tab. |
 | Hồ sơ việc | Chung / Code / Nghiên cứu NestWidget / Viết tài liệu, đúng ID hồ sơ đang áp dụng. |
 | Model | Giữ **Theo cài đặt: {tên}** và dấu model/nguồn lượt vừa rồi theo mục 20/23; không lấy ô chưa lưu làm model đang chạy. |
 | Chi phí phiên | {số tiền}đ, đúng tổng phiên; phần ước tính/chưa xác định dùng nhãn mục 4/12. |
