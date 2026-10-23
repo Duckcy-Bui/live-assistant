@@ -286,3 +286,5 @@
 - 2026-10-23 16:25:03 +0700 — XONG tin mời lead 16:20: status/g2-retake-invite.md cây chính, 18 dòng/13 bước, đủ lệnh micro/click 8776/launcher/URL do_g2/viewer, 30 thẻ + phụ/điều khiển/JSON0600/báo lead. Theo kịch bản main71e6ace, có thời lượng ước tính/không hứa kết quả; không commit riêng. Đọc soát/đếm dòng/xem launcher và metadata tệp0600; không chạy các lệnh, 0đ.
 
 - 2026-10-23 16:26:44 +0700 — BẮT ĐẦU docs L-52 lead16:25: PROJECT-RULES mục C và user-guide phần tiền; giữ chỗ nền ≤160đ/phiên trong trần ngày, hạn trả lời cũ/pool đầy thêm≤1s. Đọc quyết định từ main50af7f5; không đổi config hoặc chạy API/tool/test. Hash riêng.
+
+- 2026-10-23 16:37:46 +0700 — ĐANG LÀM đối chiếu T5.83 b83633c: chốt 5 câu ẩn mã sau ACK; theo lead16:30 nguồn chưa rõ chỉ cảnh báo, không chặn; đồng bộ ui-copy24/25, g2-retake và review. L-52 đã commit riêng6e3d58b; 0đ, chỉ đọc mã/viết docs, không test/runtime.

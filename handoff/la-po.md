@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:25:03 +0700.
+Cập nhật: 2026-10-23 16:37:46 +0700.
+
+## T5.83 đang hoàn tất đối chiếu b83633c; L-52 đã có hash riêng
+
+- Chốt 5 câu ẩn mã theo frontend16:28; P2 mất ACK đã sửa ở mức đọc mã. Theo lead16:30, nguồn chưa rõ chỉ cảnh báo “Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer.”, vẫn cho xác nhận. Nguồn monitor mới chặn. Đã đọc g2-card.js/share-warn.js/app.js tại b83633c; không chạy test hoặc UI.
+- Đang commit đúng ui-copy.md/g2-retake.md/t5.83-ui-copy-review.md. Tin mời cây chính đã đổi sang Đã đánh dấu câu tiếp, không commit riêng. Tiếp gửi hash frontend+lead. L-52 commit6e3d58b đã báo lead; B T5.70 nguyên văn/SHA ở status/la-po-t5.70-confirmation.md đã gửi brain.
+- 0đ, không API/GPU/8770/Firefox/server. Kiểm: git diff --check; không thử lệnh sản phẩm.
 
 ## Tin mời G2 bù đã soạn, không commit riêng
 

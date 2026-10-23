@@ -299,3 +299,5 @@
 2026-10-23T16:27:10+07:00 — Xong exportT5.83→readerT5.81:546b4545f6b17fbff251c5a9b0afbdbfc0d79460;4Node/44PythonPASS,JSONhàmtrangthật5lượt9message,dữliệugiả. Đãgửilead/frontend/PO;tiếpnhậnreview73e70546và257495c5riêngtheobrain16:26,offline.
 
 2026-10-23T16:32:11+07:00 — T5.81 fixture546b454 đã lên mainf0d747d; đã gửi adapter/cohort H/I cho brain T5.70. Chờ main gộp frontend03eca064 rồi cập nhật pin/SHA bằng commit mới. Không API/GPU/Firefox/server.
+
+2026-10-23T16:36:18+07:00 — Bắt đầu công cụ hậu kiểm G2 bù theo lead16:35: drain→usage→diff→timing→content0600→drain summary→bảng nháp. Mặc định fixture/dry-run; live chỉ theo cờ GO, không chạy GET trong đợt code/test.

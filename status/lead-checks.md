@@ -312,3 +312,4 @@
 - 16:30 gộp cohort fix 82f9139 (brain 387) + po L-52 docs 6e3d58b. Voice: T5.83 03eca06 CAO (Firefox không báo displaySurface → chặn suốt) → frontend dùng mediaSource, chỉ chặn monitor/screen.
 - 16:31 GO voice T5.70 hook đo (mặc định None, gộp sau G2 bù).
 - 16:35 cron: qa giao script sau buổi bù (dry-run fixture); voice hook T5.70; brain T5.70 runner; frontend T5.83 displaySurface; po chữ T5.83.
+- 16:37 gộp T5.83 sửa (03eca06 + b83633c) → f0411b1; qa cập nhật SHA fixture. Voice hook T5.70 180467a chờ sau G2.
