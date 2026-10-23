@@ -134,8 +134,16 @@ class RuntimeBinding:
             pending = self.starts - self.ends
             reserved = [r for r in rows.values() if r['status'] == 'reserved']
             active = any(brain.engine.pending for brain, _ in self.sessions)
+            # STT/callback đã nhận có thể chưa tạo attempt_start. Không chụp sạch
+            # chỉ vì engine và sổ tiền đang rỗng trong khe này.
+            draft_pending = any(getattr(brain, 'draft', None) is not None and
+                not brain.draft.task.done() for brain, _ in self.sessions)
+            voice_pending = any(
+                any(not task.done() for task in getattr(voice.session, '_tasks', ())) or
+                getattr(voice.session, 'state', 'idle') in {'user_speaking', 'thinking', 'speaking'}
+                for _, voice in self.sessions)
             speech_pending = any(not task.done() for task in self.speeches.values())
-            if not pending and not reserved and not active and not speech_pending:
+            if not pending and not reserved and not active and not speech_pending and not draft_pending and not voice_pending:
                 break
             if asyncio.get_running_loop().time() >= deadline:
                 self.budget.stop('drain_deadline')
@@ -146,7 +154,8 @@ class RuntimeBinding:
                 self.budget.stop('speech_completion_error')
         return {'pending_ids':sorted(pending), 'reserved_count':len(reserved),
                 'reserved_vnd':sum(float(r['vnd']) for r in reserved),
-                'engine_pending':active, 'speech_pending':speech_pending}
+                'engine_pending':active, 'speech_pending':speech_pending,
+                'draft_pending':draft_pending, 'voice_pending':voice_pending}
 
     def validate_fixture(self, row):
         pair, arm, collector = self.active

@@ -11,7 +11,8 @@ from .t570_plan import build_plan, canonical, digest, verify_pins
 def drain_clean(snapshot):
     return (snapshot.get('pending_ids') == [] and snapshot.get('reserved_count') == 0
             and snapshot.get('reserved_vnd') == 0 and not snapshot.get('engine_pending')
-            and not snapshot.get('speech_pending'))
+            and not snapshot.get('speech_pending') and not snapshot.get('draft_pending')
+            and not snapshot.get('voice_pending'))
 
 
 def delivery_failure(row):

@@ -1,0 +1,83 @@
+"""Slot bền của harness; bổ sung cho GO của lead, không tự cấp quyền chạy."""
+import os
+from pathlib import Path
+import re
+import secrets
+import stat
+
+from .t570_plan import canonical
+
+
+class RunSlot:
+    """Một file chung cho mọi run; crash/đổi ngày KHÔNG tự thu hồi slot.
+
+    Caller truyền đường trong dự án đã được lead chốt. Không dùng một file riêng
+    theo run: như vậy hai run sẽ không loại trừ nhau. Không tự tìm/giết PID cũ.
+    """
+    def __init__(self, path, *, day):
+        self.path, self.day = Path(path), day
+        self.fd = None
+        self.record = None
+
+    def acquire(self, *, go_ref, plan_sha256, port, ledger_day, clean_before,
+                daily_remaining_vnd, max_run_vnd):
+        from .ledger import money
+        if self.fd is not None:
+            raise ValueError('slot_already_owned')
+        if (not isinstance(go_ref, str) or not go_ref.strip() or
+                not re.fullmatch('[a-f0-9]{64}', plan_sha256)):
+            raise ValueError('slot_GO_required')
+        if type(port) is not int or not 1024 <= port <= 65535 or port == 8770:
+            raise ValueError('slot_dedicated_port_required')
+        if ledger_day != self.day() or clean_before is not True:
+            raise ValueError('slot_day_or_previous_drain')
+        if not 0 < money(max_run_vnd) <= 1500 or money(daily_remaining_vnd) < money(max_run_vnd):
+            raise ValueError('slot_daily_headroom')
+        record = dict(task='T5.70', go_ref=go_ref, plan_sha256=plan_sha256,
+                      port=port, day=ledger_day, max_run_vnd=str(money(max_run_vnd)),
+                      owner=secrets.token_hex(16), pid=os.getpid(), state='held')
+        fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            raw = canonical(record)
+            with os.fdopen(os.dup(fd), 'wb') as out:
+                out.write(raw); out.flush(); os.fsync(out.fileno())
+            parent = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try: os.fsync(parent)
+            finally: os.close(parent)
+        except BaseException:
+            os.close(fd)  # file vẫn giữ để lead kiểm, không âm thầm thu hồi
+            raise
+        self.fd, self.record = fd, record
+        return {k:v for k,v in record.items() if k != 'owner'}
+
+    def require(self, *, same_day=True):
+        if self.fd is None:
+            raise ValueError('slot_not_owned')
+        st, actual = os.fstat(self.fd), os.stat(self.path, follow_symlinks=False)
+        if (not stat.S_ISREG(actual.st_mode) or actual.st_nlink != 1 or
+                (st.st_dev, st.st_ino) != (actual.st_dev, actual.st_ino) or
+                os.pread(self.fd, 8192, 0) != canonical(self.record)):
+            raise ValueError('slot_changed')
+        if same_day and self.day() != self.record['day']:
+            raise ValueError('day_changed')
+
+    def release(self, *, lead_ref, finalization):
+        """Chỉ sau lệnh lead mới; không được gọi tự động bởi finalizer/finally."""
+        self.require(same_day=False)
+        if (not isinstance(lead_ref, str) or not lead_ref.strip() or
+                lead_ref == self.record['go_ref'] or
+                finalization.get('state') != 'SNAPSHOTS_COMPLETE' or
+                finalization.get('shutdown', {}).get('stopped') is not True):
+            raise ValueError('slot_release_needs_lead_and_finalization')
+        os.unlink(self.path)
+        parent = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try: os.fsync(parent)
+        finally: os.close(parent)
+        os.close(self.fd)
+        self.fd = None
+
+    def abandon_handle(self):
+        """Đóng FD nhưng GIỮ file: lỗi/crash không giải phóng slot cho run khác."""
+        if self.fd is not None:
+            os.close(self.fd)
+            self.fd = None

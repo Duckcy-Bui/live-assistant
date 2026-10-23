@@ -1,4 +1,4 @@
-"""T5.70 finalizer: test mới CHƯA CHẠY theo la-lead 17:35; tất cả cổng giả."""
+"""T5.70 finalizer: tất cả cổng giả, không HTTP/server/model."""
 from decimal import Decimal
 from types import SimpleNamespace
 import unittest
