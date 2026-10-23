@@ -100,12 +100,29 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p.closed, 1)
 
     async def test_total_deadline_detaches_both(self):
-        p = FakeProvider([10, 10]); policy = replace(self.policy, total_turn_timeout_s=.08)
-        with self.assertRaisesRegex(ProviderError, "total_turn_timeout"):
-            await self.engine(p,policy).generate("fixture", on_text=self.emit)
-        self.assertEqual(p.active, 2)
-        p.release.set(); await self.engines[-1].wait_drained()
-        self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
+        from server.brain.testing_timers import ManualTimers
+        p = FakeProvider([float('inf'), float('inf')])
+        policy = replace(self.policy, total_turn_timeout_s=.08)
+        engine = self.engine(p,policy); engine.timers = clock = ManualTimers()
+        task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
+        try:
+            # Chờ admission/hedge timer thật sự sẵn; giờ nghiệp vụ không tự chạy
+            # khi SQLite/thread bị tranh CPU. 30s chỉ chống test treo.
+            async with asyncio.timeout(30):
+                while p.active != 1 or not any(at == .04 for at, _ in clock.waiters):
+                    await asyncio.sleep(.001)
+                clock.advance(.041)
+                await p.two_active.wait()
+                clock.advance(.04)
+                with self.assertRaisesRegex(ProviderError, "total_turn_timeout"):
+                    await task
+            self.assertEqual(p.active, 2)
+            p.release.set(); await engine.wait_drained()
+            self.assertEqual(p.active, 0); self.assertEqual(p.closed, 2)
+        finally:
+            if not task.done(): task.cancel()
+            p.release.set()
+            await asyncio.gather(task, return_exceptions=True)
 
     async def test_after_text_error_never_hedges_or_splices(self):
         from server.brain.testing_timers import ManualTimers

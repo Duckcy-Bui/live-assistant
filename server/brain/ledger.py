@@ -55,6 +55,9 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
         return await self.reserve_with_reason(request_id, upper_vnd, bucket=bucket, bucket_cap=bucket_cap) == 'reserved'
 
     async def reserve_hedge(self, request_id, upper_vnd, *, on_deferred=None, bucket=None):
+        if bucket is None:
+            # Giữ nguyên call contract khi không có metadata lượt (T5.63 off).
+            return await self.reserve_with_reason(request_id, upper_vnd, unsent_on_cancel=True) == 'reserved'
         return await self.reserve_with_reason(request_id, upper_vnd, bucket=bucket, bucket_cap=None, unsent_on_cancel=True) == 'reserved'
 
     async def reserve_with_reason(self, request_id, upper_vnd, *, bucket=None, bucket_cap=40, unsent_on_cancel=False):
