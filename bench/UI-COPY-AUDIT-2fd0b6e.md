@@ -52,3 +52,9 @@ Các câu đề nghị mới là kết quả PO review, chưa được áp vào 
 **Tiếng Anh và dấu:** tám file chính đều không có ký tự thay thế U+FFFD hay dòng khác dạng NFC trong lần quét đọc. Nhãn tĩnh tiếng Việt đủ dấu; các tên Live Assistant/Firefox/GNOME/Model/Code, JSON/CSV/API/token, Esc/Enter/Space, đơn vị ms/Hz/dBFS/WAV và trường displaySurface/mediaSource là tên/đơn vị hoặc dữ liệu đo được giữ có chủ ý, không phải câu tiếng Anh chưa dịch. Các mã lý do ở C09 nên dịch trước khi đưa cho người dùng. Không xác nhận chữ/font không bị cắt hoặc đọc đúng bằng trình đọc màn hình từ kiểm nguồn này.
 
 **Tin sau thời điểm ghim:** frontend18:40 báo `4e08bce8160f419ab8d8906029805750cda21449` sửa C01/C02/C04, C03 đang làm riêng. Chưa đọc hash đó trong audit này; **không đổi kết luận của pin2fd0b6e thành đã sửa**. Cần đối chiếu hash mới, không chạy lại smoke/API từ báo cáo.
+
+## Soát tiếp câu micro — eb90733 / 425bec0
+
+Theo frontend18:57, đọc `eb90733dd2e3e370366758e4d8806bf66ebd285c`: ô Nghe và dải chính đã dùng **Micro chưa sẵn sàng** khi mất micro; câu **Đang thử mở lại; phiên vẫn bật.** đúng khi vòng thử còn chạy. **C03 chưa đóng đầy đủ:** vòng app:580 dừng ở20 lần nhưng mô tả ở851 luôn nói đang thử và không có nhánh hết thử. Cần dùng câu hết thử đã chốt thêm vào ui-copy26.
+
+Đọc tiếp `425bec0:web/app.js:1532–1537` và `mini-bridge.js:57–71/100–103`: gói mini có chờ/phát mẫu nhưng chưa có trạng thái thiếu micro; vẫn có thể hiện **Đang nghe** khi stream đã null. Dùng **Micro chưa sẵn sàng** cho mini, cùng điều kiện phiên còn bật; giữ khác tạm dừng do người dùng. Đã báo frontend/voice/lead; chỉ đọc mã, không chạy smoke/test hoặc rút micro thật. Các số đếm/phát hiện của pin2fd phía trên giữ làm lịch sử, không cộng thành lỗi mới độc lập.

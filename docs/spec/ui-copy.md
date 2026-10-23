@@ -919,6 +919,7 @@ Dùng **Hủy câu trả lời/Esc** để ngừng mẫu; đợi âm thật mớ
 | Nút vào / ra | Thu gọn / Mở rộng |
 | Gợi ý Thu gọn | Mở khung điều khiển nhỏ gọn. Phiên vẫn bật. |
 | Nhãn trạng thái | Dùng cùng trạng thái và điều kiện tai nghe/loa của bảng trên; không hiện vừa nói chen khi dùng loa. |
+| Micro mất hoặc chưa mở lại được khi phiên còn bật | Ô Nghe và mini: **Micro chưa sẵn sàng**; dải: **Micro chưa sẵn sàng.** Khi còn tự thử: **Đang thử mở lại; phiên vẫn bật.** Khi đã ngừng tự thử: **Chưa mở lại được micro. Kiểm tra micro rồi bấm Dừng phiên và Bắt đầu để thử lại.** Không giữ Đang nghe hoặc Đang thử khi trạng thái đó đã hết; không coi là người dùng chủ động tạm dừng. |
 | Mẫu Nghe thử ở khung thu gọn | **Đang chuẩn bị mẫu…** khi đang chờ; **Đang phát mẫu…** chỉ khi mẫu đang phát có xác nhận preview. Cùng câu với Cài đặt, không hiện Đang nghe khi micro đang nghỉ vì mẫu. **Hủy** dừng riêng mẫu, giữ phiên; không tự chuyển sang giọng shop khi mẫu lỗi. |
 | Chạm trần tiền, `CHU.hetTien` | Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời. |
 | Không mở được cửa sổ thu gọn, gồm bị trình duyệt chặn | Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính. |
