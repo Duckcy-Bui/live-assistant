@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-10-24T00:17:56+07:00",
+  "reviewed_revision": "f6054e65a870e9e2a40833679b38446485ca955a",
+  "verdict": "BLOCKED_F605_PENDING_OWNER_FIXES",
+  "suites": [
+    {
+      "name": "vn.live.assistant.brain.QaStreamReviewTest",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "ac67c2e6de7688e7ac24e8f423c5adcce7d94881fbce93c75e9b8e24993c3f3d",
+      "cases": [
+        {
+          "name": "failingConsumerDoesNotCloseTransportOrLoseFinalUsage",
+          "failure": null
+        },
+        {
+          "name": "forcedDrainSettlesWithoutWaitingForServerEof",
+          "failure": "java.util.concurrent.TimeoutException"
+        },
+        {
+          "name": "emptyFinalUsageDoesNotTurnSpokenOutputIntoZeroTokens",
+          "failure": "java.lang.AssertionError: Thiếu usage đầu ra phải giữ unknown hoặc ước tính theo chữ đã stream"
+        },
+        {
+          "name": "cancellingPublicSettlementFutureCannotFinishShutdownBeforeEof",
+          "failure": "java.lang.AssertionError: Future ngoài UI không được chốt drain nội bộ trước EOF"
+        }
+      ]
+    }
+  ],
+  "log_sha256": "397752277fd747c3d58e7338bde3ebdc6eb3c1fc362639bfd726246c141ce2f9",
+  "probe_sha256": "66ce7ef81214c1a03da287ccb4238c73d4f83639d2ce2962c1efca1390046744",
+  "source_sha256": {
+    "ShopMessagesClient.kt": "114a0c483bb2ccf10f0563c60015bafb5f4f3b8a5174fbefd2393f5d9df978ba",
+    "MessagesSse.kt": "b4140a6e18daa957a8decacd600e832536aca36e5cc5bcdb449a4f9247bb7648",
+    "StartRejected.kt": "b522a05085fbfac61e7dac1c3452ab723c5c4165cf851b434066d362d872db59",
+    "Pricing.kt": "99ef09668887a9f75b15831daa0774559efa934c2a91e0aefc6e191521d34e0d",
+    "StreamJson.kt": "b3c708b5acd2e182e0e44815653a26b8c8b05f40257187e055f61539992998cc"
+  },
+  "actual_real_api_calls": 0,
+  "keys": "fixture literal only",
+  "http": "127.0.0.1 random ephemeral fixture only",
+  "adb_used": false,
+  "gpu_used": false,
+  "grants_go": false,
+  "android_default_tokens": 240,
+  "default_decision": "lead00:12 correction supersedes proposed16000:11",
+  "forced_close_limit": "2s real wait after synthetic1s drain, held server EOF; failure is JVM transport evidence only"
+}
