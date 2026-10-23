@@ -143,8 +143,11 @@ export class KetNoi {
     this.dongHo = this.mauDongHo.reduce((a, b) => (b.rtt_ms < a.rtt_ms ? b : a));
   }
 
+  // true khi đã giao cho socket; false khi chưa sẵn sàng (tin bị bỏ, người gọi tự quyết thử lại hay báo).
   guiJson(msg) {
-    if (this.sanSang) this.ws.send(JSON.stringify(msg));
+    if (!this.sanSang) return false;
+    this.ws.send(JSON.stringify(msg));
+    return true;
   }
 
   guiAmThanh(buf) {

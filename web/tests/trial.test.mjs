@@ -41,3 +41,61 @@ test('câu lỗi: câu chốt của máy chủ hiện nguyên; lý do khác có 
   assert.equal(chuLoi({ code: 'io', message: 'Ổ đĩa đầy.' }), 'Chưa ghi được: Ổ đĩa đầy.');
   assert.equal(chuLoi({ ok: false }), 'Chưa ghi được. Thử lại.');
 });
+
+// ---------- review la-voice T5.65 (CAO 1): không khoá nút mãi ----------
+import { taoNhatKyDungThu, CAU_CHUA_GUI, CAU_CHUA_CHAC } from '../trial.js';
+
+globalThis.Option ??= class { constructor(text, value) { Object.assign(this, { text, value }); } };   // node không có DOM
+
+function dungKhung(guiDuoc) {
+  const els = {};
+  const $ = (id) => (els[id] ??= { id, hidden: false, disabled: false, checked: true, value: '', textContent: '', maxLength: 0,
+    append() {}, onclick: null, onchange: null });
+  const hen = [];
+  const daGui = [];
+  const k = taoNhatKyDungThu({ $, gui: (m) => { daGui.push(m); return guiDuoc(); },
+    henGio: (f, ms) => { hen.push({ f, ms, huy: false }); return hen.length - 1; }, huyHen: (i) => { if (hen[i]) hen[i].huy = true; } });
+  k.batDau({ using: false, since_ms: null, today: { use_s: 0, rescues: 0 } });
+  return { $, k, hen, daGui };
+}
+
+test('chưa gửi được (socket chưa sẵn sàng): không đặt chờ, không khoá nút, báo mất kết nối', () => {
+  const { $, hen } = dungKhung(() => false);
+  $('dt-bat-dau').onclick();
+  assert.equal($('dt-thong-bao').textContent, CAU_CHUA_GUI);
+  assert.equal(hen.length, 0);
+  assert.equal($('dt-bat-dau').disabled, false);
+});
+
+test('mất trial_result: sau 5 s mở khoá, báo chưa chắc đã ghi; kết quả đến muộn bị bỏ', () => {
+  const { $, k, hen, daGui } = dungKhung(() => true);
+  $('dt-khong-cuu').onclick();
+  assert.equal($('dt-khong-cuu').disabled, true);
+  assert.equal(hen[0].ms, 5000);
+  hen[0].f();
+  assert.equal($('dt-thong-bao').textContent, CAU_CHUA_CHAC);
+  assert.equal($('dt-khong-cuu').disabled, false);
+  assert.equal(k.nhanKetQua({ request_id: daGui[0].request_id, ok: true }), false);
+});
+
+test('welcome (nối lại) xoá yêu cầu còn chờ, huỷ hẹn giờ, báo chưa chắc đã ghi', () => {
+  const { $, k, hen } = dungKhung(() => true);
+  $('dt-bat-dau').onclick();
+  assert.equal($('dt-nghi').disabled, true);
+  k.batDau({ using: true, since_ms: Date.now(), today: { use_s: 10, rescues: 0 } });
+  assert.equal(hen[0].huy, true);
+  assert.equal($('dt-thong-bao').textContent, CAU_CHUA_CHAC);
+  assert.equal($('dt-nghi').disabled, false);
+});
+
+test('kết quả đúng lúc: huỷ hẹn giờ, báo đã ghi; write_failed hiện lý do máy chủ, giữ ô ghi chú', () => {
+  const { $, k, hen, daGui } = dungKhung(() => true);
+  $('dt-loai-cuu').value = 'ctrl_c';
+  $('dt-ghi-chu-cuu').value = 'treo';
+  $('dt-cuu').onclick();
+  k.nhanKetQua({ request_id: daGui[0].request_id, ok: false, code: 'write_failed', message: 'máy chủ không ghi được file nhật ký trên máy',
+    state: { using: false, today: { use_s: 0, rescues: 0 } } });
+  assert.equal(hen[0].huy, true);
+  assert.equal($('dt-thong-bao').textContent, 'Chưa ghi được: máy chủ không ghi được file nhật ký trên máy.');
+  assert.equal($('dt-ghi-chu-cuu').value, 'treo');
+});

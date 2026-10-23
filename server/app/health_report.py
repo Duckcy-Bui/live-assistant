@@ -29,7 +29,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .trial_log import day_summary as trial_day, read_trial
+from .trial_log import STOP_EVENTS, day_summary as trial_day, read_trial
 
 REPO = Path(__file__).resolve().parents[2]
 HEARTBEAT_S = 60.0
@@ -238,12 +238,16 @@ def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[d
     # T5.65: nhật ký dùng thử do người dùng tự bấm (trial-*.jsonl); khoảng chưa bấm Nghỉ tính tới lúc báo cáo, đánh dấu
     # use_open để người đọc xác nhận lại.
     trial, trial_bad = read_trial(folder)
+    # Mốc chặn khoảng quên bấm Nghỉ: phiên/máy chủ dừng, và lúc lần chạy chết/mất nhịp (sự kiện cuối của nó).
+    stops = sorted([e["at_ms"] for e in events if e["event"] in STOP_EVENTS]
+                   + [r["end_at"] for r in tl["runs"] if r["end"] not in ("stop", "running")])
+    hom_nay = day_of(now)
     out = []
     for d in days:
         r = summarize_day(events, tl, d, bad.get(d, 0))
         d0, d1 = day_bounds(d)
-        r["trial"] = {**trial_day(trial, d, now), "bad_lines": trial_bad.get(d, 0),
-                      "logged": any(d0 <= e["at_ms"] < d1 for e in trial)}
+        r["trial"] = {**trial_day(trial, d, now, stops), "bad_lines": trial_bad.get(d, 0),
+                      "logged": any(d0 <= e["at_ms"] < d1 for e in trial), "is_today": d == hom_nay}
         out.append(r)
     return out
 
@@ -256,6 +260,20 @@ def gio(s: float) -> str:
     return f"{s / 3600:.2f} giờ"
 
 
+def _gio_phut(ms: float) -> str:
+    return datetime.fromtimestamp(ms / 1000).strftime("%H:%M")
+
+
+def _chu_chua_nghi(x: dict, hom_nay: bool) -> str:
+    """Khoảng quên bấm Nghỉ (review la-voice T5.65): in giờ bắt đầu; "đang tạm tính" chỉ cho khoảng còn mở hôm nay."""
+    tu = _gio_phut(x["start_ms"])
+    if x["kind"] == "open" and hom_nay:
+        return f" Còn khoảng chưa bấm “Nghỉ” từ {tu}; đang tạm tính tới lúc báo cáo, cần xác nhận."
+    if x["kind"] == "cut":
+        return f" Khoảng từ {tu} chưa bấm “Nghỉ”; đã tính tới lúc phiên hoặc máy chủ dừng ({_gio_phut(x['end_ms'])}), cần xác nhận."
+    return f" Khoảng từ {tu} chưa bấm “Nghỉ” và chưa có mốc dừng; đã tính hết phần trong ngày, cần xác nhận."
+
+
 def text_trial(t: dict | None) -> str:
     """Dòng nhật ký dùng thử (T5.65). Không có lần cứu tay nào mà chưa bấm "đã kiểm" thì ghi rõ là chưa xác nhận,
     không coi là 0 (spec GĐ4 mục 4.4)."""
@@ -265,7 +283,7 @@ def text_trial(t: dict | None) -> str:
     cuu = (f"Cứu bằng tay: {t['rescues']} lần (khởi động lại: {t['manual_restarts']}, can thiệp khác: "
            f"{t['other_interventions']})." if t["rescues"] else "Cứu bằng tay: 0 lần, đã kiểm."
            if t["rescue_none_checked"] else "Cứu bằng tay: chưa ghi; không coi là 0.")
-    mo = " Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới lúc báo cáo, cần xác nhận." if t["use_open"] else ""
+    mo = "".join(_chu_chua_nghi(x, t.get("is_today", False)) for x in t.get("unconfirmed", []))
     return (f"  Dùng thật theo thao tác đã ghi: {gio(t['use_s'])} ({int(t['use_s'] // 60)} phút, "
             f"{len(t['use_intervals'])} khoảng).{mo} {cuu} Sự cố đã ghi: {len(t['incidents'])}."
             + (f" ({t['bad_lines']} dòng hỏng)" if t.get("bad_lines") else ""))

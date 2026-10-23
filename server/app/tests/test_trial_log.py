@@ -2,6 +2,7 @@
 trong tiến trình, không mở cổng), FakeBrain/FakeVoice, không GPU/API."""
 import json
 import stat
+import unicodedata
 from datetime import datetime
 
 from starlette.testclient import TestClient
@@ -50,7 +51,7 @@ def test_khoang_dung_that_khong_trung_cat_theo_ngay_va_nhom_cuu_tay():
           _e("rescue", "2026-10-25 09:05:00", rescue="reload_page", note="trang treo"),
           _e("incident", "2026-10-25 09:06:00", note="mất mạng 2 phút"),
           _e("use_start", "2026-10-25 10:00:00")]
-    assert use_intervals(ds, None) == [(_ms("2026-10-24 23:30:00"), _ms("2026-10-25 00:30:00"), False)]
+    assert use_intervals(ds, None) == [(_ms("2026-10-24 23:30:00"), _ms("2026-10-25 00:30:00"), "closed")]
     n1 = day_summary(ds, "2026-10-24", _ms("2026-10-25 11:00:00"))
     n2 = day_summary(ds, "2026-10-25", _ms("2026-10-25 11:00:00"))
     assert (n1["use_s"], n2["use_s"]) == (1800.0, 1800.0 + 3600.0)     # 30' ngày đầu; 30' + 1 giờ còn mở tới 11:00
@@ -81,8 +82,8 @@ def test_bao_cao_co_cuu_va_khoang_mo(tmp_path):
     _ghi(tmp_path, [_e("use_start", "2026-10-24 08:00:00"), _e("rescue", "2026-10-24 08:20:30", rescue="reboot"),
                     _e("rescue", "2026-10-24 08:40:00", rescue="reload_page"), _e("incident", "2026-10-24 08:41:00", note="x")])
     chu = health_report.text(health_report.report_day(tmp_path, "2026-10-24", now_ms=_ms("2026-10-24 09:00:59")))
-    assert ("Dùng thật theo thao tác đã ghi: 1.02 giờ (60 phút, 1 khoảng). Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới "
-            "lúc báo cáo, cần xác nhận. Cứu bằng tay: 2 lần (khởi động lại: 1, can thiệp khác: 1). Sự cố đã ghi: 1.") in chu
+    assert ("Dùng thật theo thao tác đã ghi: 1.02 giờ (60 phút, 1 khoảng). Còn khoảng chưa bấm “Nghỉ” từ 08:00; đang tạm "
+            "tính tới lúc báo cáo, cần xác nhận. Cứu bằng tay: 2 lần (khởi động lại: 1, can thiệp khác: 1). Sự cố đã ghi: 1.") in chu
 
 
 def test_trang_thai_cho_trang(tmp_path):
@@ -153,3 +154,94 @@ def test_tat_nhat_ky_thi_welcome_null_va_tu_choi(tmp_path):
         kq = _cho(ws, "trial_result", request_id="x")
         assert (kq["ok"], kq["code"], kq["state"]) == (False, "unsupported", None)
     assert not (tmp_path / "logs").exists()
+
+
+# ---------- review la-voice T5.65 (lead 13:21) ----------
+
+def _ghi_health(folder, ds):
+    for d in ds:
+        f = folder / f"health-{datetime.fromtimestamp(d['at_ms'] / 1000):%Y-%m-%d}.jsonl"
+        with f.open("a") as h:
+            h.write(json.dumps(d) + "\n")
+
+
+def test_quen_nghi_bi_chan_o_lan_dung_phien_va_bat_dau_lai_mo_khoang_moi(tmp_path):
+    # Bắt đầu 20:00 ngày 22, quên Nghỉ; 23:00 dừng phiên; hôm sau 09:00 bấm Bắt đầu lại, 10:00 Nghỉ.
+    _ghi(tmp_path, [_e("use_start", "2026-10-22 20:00:00"), _e("use_start", "2026-10-23 09:00:00"),
+                    _e("use_stop", "2026-10-23 10:00:00")])
+    _ghi_health(tmp_path, [{"v": 1, "event": "session_stop", "at_ms": _ms("2026-10-22 23:00:00"), "pid": 1,
+                            "run_id": "r1", "session_id": "s1", "by": "button"}])
+    n22, n23, n24 = health_report.report(tmp_path, ["2026-10-22", "2026-10-23", "2026-10-24"],
+                                         now_ms=_ms("2026-10-24 12:00:00"))
+    assert (n22["trial"]["use_s"], n23["trial"]["use_s"], n24["trial"]["use_s"]) == (3 * 3600.0, 3600.0, 0.0)
+    assert n22["trial"]["unconfirmed"][0]["kind"] == "cut" and n23["trial"]["unconfirmed"] == []
+    assert "Khoảng từ 20:00 chưa bấm “Nghỉ”; đã tính tới lúc phiên hoặc máy chủ dừng (23:00), cần xác nhận." \
+        in health_report.text(n22)
+    assert "đang tạm tính" not in health_report.text(n22)
+
+
+def test_quen_nghi_khong_co_moc_dung_ngay_da_qua_khong_noi_tam_tinh(tmp_path):
+    _ghi(tmp_path, [_e("use_start", "2026-10-22 20:00:00")])
+    n22, n23 = health_report.report(tmp_path, ["2026-10-22", "2026-10-23"], now_ms=_ms("2026-10-23 01:00:00"))
+    assert (n22["trial"]["use_s"], n23["trial"]["use_s"]) == (4 * 3600.0, 3600.0)
+    assert "chưa có mốc dừng; đã tính hết phần trong ngày, cần xác nhận" in health_report.text(n22)
+    assert "Còn khoảng chưa bấm “Nghỉ” từ 20:00; đang tạm tính tới lúc báo cáo" in health_report.text(n23)
+
+
+def test_may_chu_chet_khong_server_stop_cung_chan_khoang(tmp_path):
+    _ghi(tmp_path, [_e("use_start", "2026-10-24 08:00:00")])
+    _ghi_health(tmp_path, [{"v": 1, "event": "server_start", "at_ms": _ms("2026-10-24 07:00:00"), "pid": 1, "run_id": "r1",
+                            "boot_id": "b", "heartbeat_s": 60},
+                           {"v": 1, "event": "heartbeat", "at_ms": _ms("2026-10-24 09:00:00"), "pid": 1, "run_id": "r1"}])
+    r = health_report.report_day(tmp_path, "2026-10-24", now_ms=_ms("2026-10-24 15:00:00"))   # r1 mất nhịp: stale
+    assert r["trial"]["use_s"] == 3600.0 and r["trial"]["unconfirmed"][0]["kind"] == "cut"
+
+
+def test_dong_ho_lui_giu_thu_tu_ghi(tmp_path):
+    # Bắt đầu ghi lúc 10:00; NTP lùi giờ; Nghỉ ghi at_ms 09:59:55. Theo thứ tự ghi: khoảng rỗng, không thành khoảng mở.
+    _ghi(tmp_path, [_e("use_start", "2026-10-24 10:00:00"), _e("use_stop", "2026-10-24 09:59:55")])
+    r = health_report.report_day(tmp_path, "2026-10-24", now_ms=_ms("2026-10-24 12:00:00"))
+    assert (r["trial"]["use_s"], r["trial"]["use_open"]) == (0.0, False)
+    assert page_state(tmp_path, now_ms=_ms("2026-10-24 12:00:00"))["using"] is False
+
+
+def test_ghi_chu_nfc_giu_zwj_bo_bidi():
+    nfd = "Tie\u0302\u0301ng Vie\u0323\u0302t"                   # "Tiếng Việt" dạng NFD
+    assert clean_note(nfd) == "Tiếng Việt"
+    assert clean_note("👩\u200d💻 xong") == "👩\u200d💻 xong"      # ZWJ trong emoji giữ nguyên
+    assert clean_note("a\u202eb\u2028c") == "a b c"                  # bidi và ngắt dòng U+2028 bị thay
+    dai = clean_note(("ệ" * 299) + "👩\u200d💻")
+    assert len(dai) <= NOTE_MAX and not dai.endswith("\u200d") and "\u200d" not in dai[-1:]
+    assert len(clean_note(unicodedata.normalize("NFD", "ệ" * 400))) == NOTE_MAX   # cắt theo chữ đã NFC
+
+
+def test_ghi_loi_tra_write_failed_va_chmod_file_co_san(tmp_path):
+    from server.app.jsonl_log import JsonlLog
+    f = tmp_path / "logs"
+    f.mkdir()
+    lg = JsonlLog(f, "trial")
+    lg.path_for().write_text("")
+    lg.path_for().chmod(0o664)
+    assert lg.append({"v": 1}) is True
+    assert stat.S_IMODE(lg.path_for().stat().st_mode) == 0o600
+    hong = JsonlLog(tmp_path / "la-file", "trial")
+    (tmp_path / "la-file").write_text("không phải thư mục")
+    assert hong.append({"v": 1}) is False
+
+
+def test_trang_bao_write_failed_va_chong_trung_request_id(tmp_path):
+    h = {"origin": f"http://127.0.0.1:{PORT}"}
+    app = _app(tmp_path)
+    with TestClient(app) as c, c.websocket_connect("/ws", headers=h) as ws:
+        _hello(ws)
+        for _ in range(2):          # gửi lại cùng request_id: chỉ 1 dòng, lần 2 duplicate
+            ws.send_json({"type": "trial_event", "request_id": "cuu1", "kind": "rescue", "rescue": "ctrl_c"})
+            kq = _cho(ws, "trial_result", request_id="cuu1")
+            assert kq["ok"] is True
+        assert kq["duplicate"] is True and kq["state"]["today"]["rescues"] == 1
+        app.state.hub.trial_log.append = lambda rec: False          # giả đầy đĩa
+        ws.send_json({"type": "trial_event", "request_id": "cuu2", "kind": "rescue", "rescue": "reboot"})
+        kq = _cho(ws, "trial_result", request_id="cuu2")
+        assert (kq["ok"], kq["code"]) == (False, "write_failed") and kq["state"]["today"]["rescues"] == 1
+    f = next((tmp_path / "logs").glob("trial-*.jsonl"))
+    assert len(f.read_text().splitlines()) == 1

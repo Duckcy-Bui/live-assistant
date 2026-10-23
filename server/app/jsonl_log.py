@@ -34,16 +34,23 @@ class JsonlLog:
     def path_for(self, day: str | None = None) -> Path:
         return self.folder / f"{self.name}-{day or time.strftime('%Y-%m-%d')}.jsonl"
 
-    def append(self, rec: dict) -> None:
+    def append(self, rec: dict) -> bool:
+        """True khi dòng đã ghi đủ vào file. Lỗi (đầy đĩa, quyền, mất thư mục) trả False, không ném lỗi.
+        File có sẵn với quyền lỏng hơn 0600 được chmod lại về 0600 (review la-voice T5.65)."""
         try:
             line = (json.dumps(sach(rec), ensure_ascii=False, allow_nan=False, default=str) + "\n").encode()
             self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
             fd = os.open(self.path_for(), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
             try:
-                os.write(fd, line)
+                if os.fstat(fd).st_mode & 0o077:
+                    os.fchmod(fd, 0o600)
+                if os.write(fd, line) != len(line):
+                    raise OSError("ghi thiếu")
             finally:
                 os.close(fd)
+            return True
         except Exception as e:  # không bao giờ làm hỏng đường chạy chính
             if not self._warned:
                 log.warning("không ghi được log %s: %s", self.name, type(e).__name__)
                 self._warned = True
+            return False

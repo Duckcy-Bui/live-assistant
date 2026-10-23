@@ -8,6 +8,7 @@ import json
 import logging
 import secrets
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -90,6 +91,7 @@ class Hub:
         self.health_log = (HealthLog(cfg.health_log_dir, cfg.health_heartbeat_s)
                            if cfg.health_log_dir is not None else None)
         self.trial_log = TrialLog(cfg.trial_log_dir) if cfg.trial_log_dir is not None else None
+        self._trial_rid: OrderedDict[str, dict] = OrderedDict()   # T5.65: 200 request_id gần nhất (chống ghi trùng)
         self.started_mono = time.monotonic()
         self._hb_mono = self.started_mono
         self.settings.load()
@@ -259,16 +261,27 @@ class Hub:
             conn.send_json({"type": "trial_result", "request_id": rid, "ok": False, "code": "unsupported",
                             "message": "Máy chủ chưa bật nhật ký dùng thử.", "state": None})
             return
-        rec, loi = trial_record(msg)
-        if rec is not None:
-            # Ngữ cảnh máy chủ biết lúc bấm (không phải chữ người dùng): hồ sơ việc, nhìn bật/tắt, phiên bật/dừng.
-            pf = getattr(session.brain, "profile", None)
-            pf = pf.get("id") if isinstance(pf, dict) else getattr(pf, "id", None)
-            self.trial_log.event({**rec, "profile": pf if isinstance(pf, str) else None,
-                                  "vision": session.controls.get("vision"), "session_active": session.active},
-                                 session.id)
-        conn.send_json({"type": "trial_result", "request_id": rid, "ok": rec is not None,
-                        "code": None if rec is not None else "invalid", "message": loi,
+        # Cùng request_id gửi lại (vd hai tab, gửi lại sau khi nối lại): trả lại kết quả cũ, không ghi thêm dòng.
+        da_co = self._trial_rid.get(rid)
+        if da_co is None:
+            rec, loi = trial_record(msg)
+            ok, code = False, "invalid"
+            if rec is not None:
+                # Ngữ cảnh máy chủ biết lúc bấm (không phải chữ người dùng): hồ sơ việc, nhìn bật/tắt, phiên bật/dừng.
+                pf = getattr(session.brain, "profile", None)
+                pf = pf.get("id") if isinstance(pf, dict) else getattr(pf, "id", None)
+                ok = self.trial_log.event({**rec, "profile": pf if isinstance(pf, str) else None,
+                                           "vision": session.controls.get("vision"),
+                                           "session_active": session.active}, session.id)
+                code, loi = (None, None) if ok else ("write_failed", "máy chủ không ghi được file nhật ký trên máy")
+            da_co = {"ok": ok, "code": code, "message": loi}
+            self._trial_rid[rid] = da_co
+            while len(self._trial_rid) > 200:
+                self._trial_rid.popitem(last=False)
+            lap = False
+        else:
+            lap = True
+        conn.send_json({"type": "trial_result", "request_id": rid, **da_co, "duplicate": lap,
                         "state": await asyncio.to_thread(trial_page_state, self.cfg.trial_log_dir)})
 
     def health_full(self) -> dict:

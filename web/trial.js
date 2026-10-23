@@ -41,6 +41,12 @@ export function chuLoi(m) {
   return m?.message ? `Chưa ghi được: ${m.message.replace(/\.$/, '')}.` : 'Chưa ghi được. Thử lại.';
 }
 
+// Review la-voice T5.65 (CAO 1): không để nút bị khoá mãi khi tin không tới máy chủ hoặc mất trial_result.
+// Câu nháp chờ la-po.
+export const CAU_CHUA_GUI = 'Chưa ghi được vì đang mất kết nối. Thử lại khi trang đã kết nối.';
+export const CAU_CHUA_CHAC = 'Chưa nhận được xác nhận nên chưa chắc đã ghi. Xem dòng trạng thái trước khi bấm lại.';
+export const CHO_XAC_NHAN_MS = 5000;
+
 const CAU_DA_GHI = {
   use_start: 'Đã ghi: bắt đầu dùng thật.',
   use_stop: 'Đã ghi: nghỉ.',
@@ -49,10 +55,12 @@ const CAU_DA_GHI = {
   incident: 'Đã ghi sự cố.',
 };
 
-export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
+// gui(msg) → true nếu đã giao cho socket. henGio/huyHen/choMs: chỉ để test thay đồng hồ.
+export function taoNhatKyDungThu({ $, gui, nhatKy = () => {}, henGio = setTimeout, huyHen = clearTimeout,
+  choMs = CHO_XAC_NHAN_MS }) {
   let st = null;
   let coMayChu = false;
-  const cho = new Map();   // request_id → kind
+  const cho = new Map();   // request_id → {kind, hen}
   let dem = 0;
   const bao = (chu) => { $('dt-thong-bao').textContent = chu; };
 
@@ -68,11 +76,23 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
     $('dt-nhac-nghi').hidden = st?.using !== true;
   }
 
+  // Bỏ mọi yêu cầu đang chờ (hết giờ chờ, hoặc kết nối mới): mở khoá nút và nói rõ chưa chắc đã ghi.
+  function boCho() {
+    if (!cho.size) return;
+    for (const { hen } of cho.values()) huyHen(hen);
+    cho.clear();
+    bao(CAU_CHUA_CHAC);
+  }
+
   function guiSuKien(kind, them = {}) {
     if (!coMayChu) return;
     const request_id = `dt${Date.now().toString(36)}${dem++}`;
-    cho.set(request_id, kind);
-    gui({ type: 'trial_event', request_id, kind, ...them });
+    if (!gui({ type: 'trial_event', request_id, kind, ...them })) {   // chưa giao được cho socket: không đặt chờ
+      bao(CAU_CHUA_GUI);
+      return;
+    }
+    const hen = henGio(() => { if (cho.has(request_id)) { boCho(); ve(); } }, choMs);
+    cho.set(request_id, { kind, hen });
     bao('Đang ghi…');
     ve();
   }
@@ -103,11 +123,14 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
 
   return {
     // welcome.trial: null = máy chủ không ghi nhật ký dùng thử (ẩn cả tuỳ chọn trong Cài đặt).
-    batDau(trial) { coMayChu = trial !== null && trial !== undefined; st = trial ?? null; ve(); },
+    // welcome (kể cả nối lại): trạng thái mới của máy chủ; yêu cầu còn chờ từ kết nối cũ thì không chắc đã ghi.
+    batDau(trial) { boCho(); coMayChu = trial !== null && trial !== undefined; st = trial ?? null; ve(); },
     nhanKetQua(m) {
-      const kind = cho.get(m.request_id);
-      if (!kind) return false;
+      const c = cho.get(m.request_id);
+      if (!c) return false;
+      huyHen(c.hen);
       cho.delete(m.request_id);
+      const { kind } = c;
       if (m.state) st = m.state;
       if (m.ok) {
         bao(CAU_DA_GHI[kind]);
