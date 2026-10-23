@@ -571,3 +571,4 @@
 - 23:10 GỘP T5.70 (31 commit + qa 5901cc5) → main 91c9586; CPU brain 501, voice 478, app 173, tests 738, node 281 (lỗi treo collect do tests/.pytest-tmp cũ trong cand, đã dọn). Ledger 4fa46d0 chặn: test_fallback_off_equivalence FAIL (options bucket null) → brain. qa 2 P2 vectors bce3713 → brain. Máy A06 mất nối 23:06, chủ dự án vắng → frontend trả máy, ghép 2 nhánh Android.
 - 23:11 cron: máy A06 chưa nối lại; voice review android-ui-copy, po thêm T6.x Android vào TASKS; brain sửa ledger equivalence + vectors; frontend ghép 2 nhánh Android; qa review vectors.
 - 23:11 frontend ghép Android la-android b146da5 (voice 40471fb/cb4d728/bbbcd7b + màn hình 536616c), APK chung 22,3 MB, không INTERNET. Chờ chủ dự án cắm máy.
+- 23:12 voice review android-ui-copy: đúng + 4 góp ý → po sửa; voice sang A3 module NhanDang/GiongDoc Kotlin.
