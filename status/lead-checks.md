@@ -630,3 +630,4 @@
 - 10-24 00:11 frontend GO-request A3 76c4671 gộp main; lead chốt max_tokens 160 (theo L-50), giữ trần giờ 7k. 4 câu chủ dự án trong doc → hỏi sáng.
 - 10-24 00:12 ĐÍNH CHÍNH: PC max_output_tokens=240 (config:59), không 160 → Android chốt 240 như PC; brain/frontend sửa.
 - 10-24 00:15 cron: gộp GO-request A3 bản 240 (e9a887c); brain sửa stream; qa chờ; voice/frontend/po rảnh hoặc xong việc (qua đêm).
+- 10-24 00:16 brain stream V1/V2 f6054e6 (113 JVM); 2 P2 còn sửa; qa chờ hash cuối; po khớp câu lỗi với bảng mã.
