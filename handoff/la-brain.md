@@ -563,3 +563,10 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Báo cáo/lệnh tái lập: server/brain/T5.92-T5.93-REVIEW.md. Hai checkout review giữ nguyên: .worktrees/la-brain-review-t593 (aa2d4dc), la-brain-review-t592 (3845652). Temp do mình tạo .review-t593-tmp trong dự án.
 - Tiếp: đợi hash sửa voice rồi kiểm lại M1; chờ commit app M2/M3/tts_preview để review binding nếu lead giao. Không tự làm live runner. T5.70 giữ nhánh la-brain-t5.70-runner/b457025; live binding vẫn HOLD sau G2 bù. File untracked t5.70-preflight.json cũ không dùng GO.
 - Quyền hiện tại: chỉ CPU nhẹ; không API/GPU/877x/Firefox.
+
+### 2026-10-23 17:35:47 +0700 — Review binding T5.93 hoàn tất
+- Hash7a337b8cc2cb90a4ad536e01be7a4a282b7aa3fa, nhánh la-brain-review-t592-t593 (cha f2a3218, đã lênmain). Chỉ report/scripts/JSON trong server/brain. Report T5.93-APP-REVIEW.md.
+- App6686b5e ĐẠT: owner3 PASS; reviewer đi Hub._on_text/AppSession/RuntimeFactory/BrainSession/VoiceBridge/SpeechStream thật với synth/VAD/provider giả, SQLite tạm. Khôngsocket.7ID sai,2preview, rate3s qua detach/attach,0ledger/logturns/history/LLM. Interrupt quaHub user_stop/noPCM mới.
+- VoiceM1 dc3a237 ĐẠT:1unit0,27s +2ca Event; speech_start trướcbyte hủybarge_in/audio0/stateuser_speaking. Checkout la-brain-review-t593 đã chuyển từaa2d4dc sangdc3a237; bản review ban đầu giữpintrongreport. Checkoutapp .worktrees/la-brain-review-t593-app=6686b5e.
+- Hai thấp gửi frontend: FakeVoice.phat task không được lưu/hủy khiinterrupt/close; webapp tts_stop chưa xóa nhãnĐangphátmẫu. Khôngchặn bindingproduction. Chờ ownerhashnếu cầnkiểmlại.
+- T5.70 vẫn b457025 nhánhla-brain-t5.70-runner/HOLD; chỉ đã ràsource livebindingcònthiếu lifecycle/slot/usage-after-shutdown, chưaviếtcode haychạy. KhôngAPI/GPU/877x/Firefox.
