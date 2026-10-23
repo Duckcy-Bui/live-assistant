@@ -1,13 +1,23 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 10:25:52 +0700.
+Cập nhật: 2026-10-23 10:44:01 +0700.
 
-## Đang chấm T4.101/I (2026-10-23 10:25:52 +0700)
+## T4.104 xong (2026-10-23 10:44:01 +0700)
 
-- Đầu ra nháp **docs/spec/t4.101-i-review.md**, nguồn JSON hai run chưa commit theo lead10:19. I f0794e8=v7+T4.97server,normalH5.5/heavyH4.5. Chờ QA báo cáo/hash để khớp SHA; chưa gửi hash hoàn tất hoặc kết luận nghiệmthu.
-- Nháp hướng dẫn **18/20 hẹp,37/40ý**, H18/20,38/40: C02 từ3→2 vìcụt160token trước bước kiểmtra quyền; D01 từ2→0 vì hiểu tắt thay tóm từ cùng STTméonghĩa. D05 từ3→4hẹp qua tênBảng chi phí mẫu(cầnQAkiểm; nếu thiếuýgiả thìI17/20),G05 từ2→3 naynói tăng15.000. V7cócaquan sátkémđi, **không chứngminhdo riêngv7** vìđổi cảserver/config/runtime vàchỉđomộtlần.
-- Giới hạn nháp **10/10,20/20ý**,H8/10: L02nóichưaxácnhận/xinnguồn(thayđổi T4.97),L06xin chia sẻcửa sổđó/cảmàn(v7). Khôngcriticalmới. 22audio/STT21giốngH,chỉG05So thaySâu;10limitsaudio/STTgiốngH.97ACKđủ; C02/D03cụtassistant_done/output160 khôngsuyTTSmấtchữ.
-- Tiếp:khớp pin/commit/trace/actual_setup/SHA khiQAgửi,điềnbáocáotiềntrễfallback,verifyđiểm/linkrồi commitdocsriêng. Không sửaprofiles/code/API/GPU/server/8770/model/thiếtbị/key,0đ. T4.98v7vẫngiữngoàimaintrừleadbáogộp mới.
+- Commit **d11ba8f4e847c9d347bc46c69b5f4f7f382fdae1**, đúng **docs/spec/g2-readiness.md**, **g2-go-no-go.md**, **g2-04-options.md**. Nền ba file trùng main trước sửa; không merge main/toàn la-po, không sửa prompt/code/raw/TASKS. Worktree sạch sau commit.
+- Đã đọc L-48..L-50, probe/F T4.89, H/T4.95 và tái tính giá T4.96, I/T4.101/QA 12fc9c6 và money-audit. Haiku 5.5 mặc định/thinking disabled/160 token, hedge cùng model; nghĩ kỹ Haiku 4.5. Một key nhóm Max đã có, không chờ key thứ hai; Sonnet shop hiện không dùng được.
+- **Cổng G2-04 tự test đã đạt sát ngưỡng:** H 18/20 hướng dẫn + 8/10 giới hạn; I 18/20 hẹp + 10/10. Giữ caveat D05 (nếu thiếu ý giả thì 17/20), C02/D01 suy giảm, C02/D03 cụt. Không quy cải thiện/suy giảm riêng v7 hoặc gọi chủ dự án đã nghiệm thu.
+- I có **4/32 lượt >6 giây**: C03/N02 thường, C04 nghĩ kỹ, L03 giới hạn; C04 vẫn ≤10 giây riêng. Tiền đầy đủ +13,07% còn unknown 40,2553đ từ 2 request không header; chỉ known +0,18%, từng đợt trong biên. Không bỏ unknown khỏi ledger hoặc đổi G2-03 thành đạt. H sau T4.96 khoảng −0,01%, tái tính offline không phải run mới.
+- Giọng thật/WER, loa–micro theo L-21, portal/cửa sổ/con trỏ thật và đối soát đúng buổi vẫn cần chủ dự án. Đã kiểm link, số liệu/tổng tiền, 4 mốc trễ từ JSON, phạm vi ba file và diff/show; không runtime/API/GPU/server/8770/key, chi phí **0đ**.
+- Tiếp: báo lead cherry-pick **riêng commit T4.104**, chờ review; không mở thử trả tiền mới. Lệnh kiểm: `git show --check d11ba8f`.
+
+## T4.101/I xong (2026-10-23 10:36:27 +0700)
+
+- Commit **ea7897f1b3494d0ebb06843b81aac656c3bf38c3**, chỉ **docs/spec/t4.101-i-review.md**. Đã khớp hai JSON với QA **12fc9c6**, đã trong main; kiểm 36 SHA artifact, pin fixture, 22 cặp hướng dẫn/10 giới hạn với H, setup/wire/97 ACK, tổng điểm và link. Worktree sạch; không sửa prompt/code/raw/TASKS.
+- Hướng dẫn I **18/20 hẹp, 37/40 ý**, so H 18/20, 38/40; nghĩ kỹ riêng 2/2, 3/3 ý, thực tế Haiku 4.5. H đạt → I trượt: **C02** cụt trước hướng dẫn kiểm quyền (3→2), **D01** hiểu tắt từ STT méo (2→0). D05/G05 tăng điểm hẹp; D05 chỉ có tên “Bảng chi phí mẫu”, nếu thiếu ý dữ liệu giả thì I còn **17/20, 36/40**. Không kết luận v7 giữ nguyên mọi ca hoặc tự quy nguyên nhân riêng v7 vì đổi cả server/config/TTS.
+- Giới hạn I **10/10, 20/20 ý**, H 8/10: L02 không dùng ảnh cũ làm hiện tại, xin nguồn; L06 xin chia sẻ cửa sổ đó/cả màn hình. Không critical mới. L02 vẫn gọi LLM, không phải câu cố định tại máy. C02/D03 đều cụt ngay assistant_done, output 160 đúng trần; không tự gán TTS mất chữ.
+- QA: 2/20 thường >6 s (C03/N02), 1/10 giới hạn (L03); 2 fallback TTS shop. Raw tts_text_sent=0 do runner đọc sai trường, không có nghĩa chữ không gửi ra ngoài. Guidance tiền +11,38%, limits +16,57%; giữ unknown 40,2553đ, không kết luận G2-03 đạt. Loa/micro/portal/con trỏ và giọng thật vẫn chưa đo ở bài này.
+- Tiếp: báo lead cherry-pick **riêng commit docs này**, chờ review; không tự gộp prompt v7 hay chạy lại. Lệnh kiểm: `git show --check ea7897f`. Chỉ offline, không API/GPU/server/8770/model/thiết bị/key; chi phí chấm **0đ**.
 
 ## T4.98/v7 xong — GIỮ NGOÀI MAIN (2026-10-23 09:54:22 +0700)
 

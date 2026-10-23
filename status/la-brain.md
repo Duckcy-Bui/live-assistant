@@ -172,3 +172,9 @@
 - 2026-10-23T10:22:12+07:00 — Bắt đầu review chéo T4.100/5a72249: timeout hàng đợi VieNeu, huỷ và L25 12s; sửa riêng cost_tracker nhận tts_request_id. Offline, không API/GPU/8770.
 
 - 2026-10-23T10:25:18+07:00 — Xong review T4.100/5a72249: ĐẠT offline, 8 test voice + 2 ghép brain/SpeechStream pass; L25 final+12s vẫn huỷ dù queue30s. Cost fix 25f811f (10 test pass), báo cáo/test 5b02322. Không API/GPU/8770. Đã gửi lead/voice.
+
+- 2026-10-23T10:37:43+07:00 — Bắt đầu T4.103: nâng đầu ra H5.5 lượt thường 240, kiểm reserve/catalog/schema và giá tăng; chỉ offline, không API/GPU.
+
+- 2026-10-23T10:41:45+07:00 — Xong T4.103: 6200886eec8e73e10a866a2282ea3de2a1f3b606, trần chung240 cả light/heavy theo lead10:37. 46test+81subpass1,71s offline. Delta output1,30đ/request; D02reserve22,5671875đ (+TTS mẫu10,5=33,0671875<40). Catalog12,025đ; cap40 giữ nguyên. Không API/GPU/8770.
+
+- 2026-10-23T10:45:51+07:00 — Bắt đầu sửa test T4.78 pin max_tokens160 trong plan fixture, không lệ thuộc config240; offline, không sửa runner/artifact lịch sử.

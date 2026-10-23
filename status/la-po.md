@@ -157,3 +157,9 @@
 - 2026-10-23 09:54:22 +0700 — XONG T4.98 ứng viênv7: 454e774e8329380d66b9da3d1149e6671ae449f3, chỉ profiles/system.md+docs/spec/t4.98-prompt-v7.md, CHƯA GỘP/CHƯA ĐO. Hỏi ngoài khung: nói không thấy/khôngđoán rồi mời chia sẻ cửa sổ đó/cả màn hình. Promptghép2123/2390/2341/2047byte; loader/SHA/scope/link/ràtĩnh30ca đạt. Hồ sơriêng/manifest/initial_prompt nguyên. L02brain phụtráchserver,0đ,khôngAPI/GPU/server/key.
 
 - 2026-10-23 10:20:04 +0700 — BẮT ĐẦU T4.101: chấm I/f0794e8 (v7+L02server) so H,20thường+2think/10giới hạn; chờ QAhash để đối chiếu, chỉ docs/offline. Không API/GPU/server.
+
+- 2026-10-23 10:36:27 +0700 — XONG T4.101: ea7897f1b3494d0ebb06843b81aac656c3bf38c3, chỉ docs/spec/t4.101-i-review.md. I hướng dẫn 18/20 hẹp, 37/40 ý (D05 nếu chưa đủ ý giả: 17/20, 36/40); nghĩ kỹ riêng 2/2; giới hạn 10/10, 20/20 ý so H 8/10. C02/D01 kém H; D05/G05 tăng hẹp; chưa quy riêng v7 vì đổi cả server. Khớp QA 12fc9c6, 36 SHA, setup/97 ACK, điểm/link/phạm vi. G2-03 I ngoài ±10%, không che unknown. Không API/GPU/server/key, chi phí chấm 0đ.
+
+- 2026-10-23 10:38:46 +0700 — BẮT ĐẦU T4.104: cập nhật g2-readiness.md, g2-go-no-go.md và g2-04-options.md theo L-48..L-50, H/I và kết luận cổng G2-04 tự test đạt sát ngưỡng. Chỉ docs/offline, không API/GPU/server.
+
+- 2026-10-23 10:44:01 +0700 — XONG T4.104: d11ba8f4e847c9d347bc46c69b5f4f7f382fdae1, chỉ 3 docs g2-readiness/g2-go-no-go/g2-04-options. Theo L-48..L-50: Haiku 5.5 mặc định, Sonnet shop không dùng được; H 18/20+8/10, I 18/20 hẹp+10/10, cổng G2-04 tự test đạt sát ngưỡng. Giữ D05 nhạy cách chấm/C02-D01 suy giảm; I 4/32 >6 s, tổng tiền +13,07% có unknown, known +0,18% không thay đối soát tổng. Link/điểm/mốc/math/phạm vi/diff/show đạt; không API/GPU/server/key, 0đ.
