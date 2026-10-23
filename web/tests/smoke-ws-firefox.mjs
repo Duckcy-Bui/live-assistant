@@ -24,7 +24,7 @@ const fileToken = join(thuMucCfg, 'control-token');   // T5.4: token tạm, khô
 const thuMucLog = join(thuMucCfg, 'logs');
 const dsLog = () => (existsSync(join(GOC, 'data', 'logs')) ? readdirSync(join(GOC, 'data', 'logs')).sort().join('|') : '');
 const logCayTruoc = dsLog();
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\ninhibit = false\nsettings_path = "${join(thuMucCfg, 'settings.json')}"\nturn_log_dir = "${thuMucLog}"\nhealth_log_dir = "${thuMucLog}"\ninhibit_test_cmd = ["sleep", "600"]\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${fileToken}"\ninhibit = false\nsettings_path = "${join(thuMucCfg, 'settings.json')}"\nturn_log_dir = "${thuMucLog}"\nhealth_log_dir = "${thuMucLog}"\ntrial_log_dir = "${thuMucLog}"\ninhibit_test_cmd = ["sleep", "600"]\n\n[voice]\nend_of_turn_silence_ms = 1500\nhalf_duplex = true\n\n[brain.policy]\nobserve = true\nmemory = true\n\n[brain.observe]\nchange_bp_min = 300\n`);
 // cảnh giả đổi ~5,9% (dưới ngưỡng spec 8%), nên hạ change_bp_min cho test; cũng kiểm ngưỡng đi từ config tới trang
 const laCtl = (...a) => execFileSync('python3', [join(GOC, 'bin/la-ctl'), '--port', String(CONG), '--token-file', fileToken, ...a],
   { encoding: 'utf8' }).trim();

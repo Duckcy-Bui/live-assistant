@@ -14,7 +14,7 @@ const GOC = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const CONG = Number(process.env.SMOKE_CONG || 8775);
 const thuMuc = mkdtempSync(join(tmpdir(), 'la-a11y-'));
 const cauHinh = join(thuMuc, 'config.toml');
-writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${join(thuMuc, 'token')}"\ninhibit = false\nsettings_path = "${join(thuMuc, 'settings.json')}"\nturn_log_dir = "${join(thuMuc, 'logs')}"\nhealth_log_dir = "${join(thuMuc, 'logs')}"\n\n[voice]\nend_of_turn_silence_ms = 1500\n\n[brain.policy]\nobserve = true\nmemory = true\n`);
+writeFileSync(cauHinh, `[app]\nhost = "127.0.0.1"\nport = ${CONG}\ncontrol_token_path = "${join(thuMuc, 'token')}"\ninhibit = false\nsettings_path = "${join(thuMuc, 'settings.json')}"\nturn_log_dir = "${join(thuMuc, 'logs')}"\nhealth_log_dir = "${join(thuMuc, 'logs')}"\ntrial_log_dir = "${join(thuMuc, 'logs')}"\n\n[voice]\nend_of_turn_silence_ms = 1500\n\n[brain.policy]\nobserve = true\nmemory = true\n`);
 const may = spawn(join(GOC, '.venv', 'bin', 'python'), ['-m', 'server.app', '--config', cauHinh, '--fake'],
   { cwd: GOC, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CUDA_VISIBLE_DEVICES: '' } });
 await new Promise((ok, loi) => {

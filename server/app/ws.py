@@ -20,6 +20,7 @@ from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
 from .health_log import HealthLog, boot_id, git_commit
+from .trial_log import TrialLog, page_state as trial_page_state, record_from_msg as trial_record
 from .turn_log import TurnLog
 from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
@@ -55,6 +56,7 @@ class AppConfig:
     turn_log_dir: Path | None = None         # T5.50: data/logs (turns-<ngày>.jsonl); None = không ghi (test)
     health_log_dir: Path | None = None       # T5.56: data/logs (health-<ngày>.jsonl); None = không ghi (test)
     health_heartbeat_s: float = 60.0         # T5.61: nhịp heartbeat trong health log
+    trial_log_dir: Path | None = None        # T5.65: data/logs (trial-<ngày>.jsonl); None = tắt nhật ký dùng thử
     settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
 
     @property
@@ -87,6 +89,7 @@ class Hub:
         self.turn_log = TurnLog(cfg.turn_log_dir) if cfg.turn_log_dir is not None else None
         self.health_log = (HealthLog(cfg.health_log_dir, cfg.health_heartbeat_s)
                            if cfg.health_log_dir is not None else None)
+        self.trial_log = TrialLog(cfg.trial_log_dir) if cfg.trial_log_dir is not None else None
         self.started_mono = time.monotonic()
         self._hb_mono = self.started_mono
         self.settings.load()
@@ -245,6 +248,24 @@ class Hub:
         await self.apply_to_session(session, changes.keys())
         tra(True)
 
+    # ---------- nhật ký dùng thử (T5.65, websocket.md 4.19) ----------
+    async def on_trial_event(self, conn: Conn, session: AppSession, msg: dict) -> None:
+        """Chủ dự án bấm trong khung "Nhật ký dùng thử": ghi trial-<ngày>.jsonl rồi trả trạng thái mới."""
+        rid = msg.get("request_id")
+        if not isinstance(rid, str) or not 0 < len(rid) <= 64:
+            self._notice(conn, "warn", "bad_packet", chi_tiet="trial_event thiếu request_id hợp lệ")
+            return
+        if self.trial_log is None:
+            conn.send_json({"type": "trial_result", "request_id": rid, "ok": False, "code": "unsupported",
+                            "message": "Máy chủ chưa bật nhật ký dùng thử.", "state": None})
+            return
+        rec, loi = trial_record(msg)
+        if rec is not None:
+            self.trial_log.event(rec, session.id)
+        conn.send_json({"type": "trial_result", "request_id": rid, "ok": rec is not None,
+                        "code": None if rec is not None else "invalid", "message": loi,
+                        "state": await asyncio.to_thread(trial_page_state, self.cfg.trial_log_dir)})
+
     def health_full(self) -> dict:
         if self.cfg.health is None:
             return {"ready": True, "status": "ready", "problems": []}
@@ -328,6 +349,7 @@ class Hub:
             "state": "idle" if session.active else "stopped",
             "keep_awake": self.keep_awake(),
             "settings": self.settings_info(session),
+            "trial": await asyncio.to_thread(trial_page_state, self.cfg.trial_log_dir),   # T5.65; None = tắt
         })
         conn.welcomed = True
         if resumed:
@@ -467,6 +489,8 @@ class Hub:
             await session.set_audio_device(msg)
         elif t == "settings_set":
             await self.on_settings_set(conn, session, msg)
+        elif t == "trial_event":
+            await self.on_trial_event(conn, session, msg)
         elif t == "turn_commit":
             await session.on_turn_commit(msg)
         elif t == "frame_unchanged":

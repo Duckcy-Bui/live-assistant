@@ -29,7 +29,7 @@ def _chuan_bi(tmp: Path, nhan: str) -> tuple[list[str], dict, int, str]:
     cfg.write_text(f'[app]\nhost = "127.0.0.1"\nport = {port}\ninhibit = false\n'
                    f'control_token_path = "{tmp / "token"}"\nsettings_path = "{tmp / "settings.json"}"\n'
                    # T5.50/T5.56: không ghi lẫn turns/health vào data/logs thật của cây đang chạy test
-                   'turn_log_dir = ""\nhealth_log_dir = ""\n')
+                   'turn_log_dir = ""\nhealth_log_dir = ""\ntrial_log_dir = ""\n')
     # Python giả: khi chạy máy chủ thì sinh hai "worker" cùng nhóm, một cái bỏ qua SIGTERM (phải bị KILL).
     py = tmp / "py"
     py.write_text(f"""#!/bin/bash

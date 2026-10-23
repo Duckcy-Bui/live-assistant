@@ -115,6 +115,9 @@ def main() -> None:
     # T5.56: sự kiện sức khoẻ (khởi động, nối lại, phiên, lỗi) cho dùng nhiều ngày; [app].health_log_dir = "" để tắt.
     hl = app_cfg.get("health_log_dir", str(REPO / "data" / "logs"))
     cfg.health_log_dir = Path(hl).expanduser() if isinstance(hl, str) and hl else None
+    # T5.65: nhật ký dùng thử (chủ dự án tự bấm trên trang); [app].trial_log_dir = "" để tắt.
+    tr = app_cfg.get("trial_log_dir", str(REPO / "data" / "logs"))
+    cfg.trial_log_dir = Path(tr).expanduser() if isinstance(tr, str) and tr else None
     vc = conf.get("brain", {}).get("policy", {}).get("voice_commands", False)
     lm = conf.get("brain", {}).get("policy", {}).get("light_model")
     cfg.settings_defaults = {"tts_voice": None, "voice_commands": vc is True,

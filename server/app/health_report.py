@@ -29,6 +29,8 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from .trial_log import day_summary as trial_day, read_trial
+
 REPO = Path(__file__).resolve().parents[2]
 HEARTBEAT_S = 60.0
 
@@ -230,9 +232,20 @@ def summarize_day(events: list[dict], tl: dict, day: str, bad_lines: int = 0) ->
 
 
 def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[dict]:
+    now = time.time() * 1000 if now_ms is None else now_ms
     events, bad = read_all(folder)
-    tl = timeline(events, time.time() * 1000 if now_ms is None else now_ms)
-    return [summarize_day(events, tl, d, bad.get(d, 0)) for d in days]
+    tl = timeline(events, now)
+    # T5.65: nhật ký dùng thử do người dùng tự bấm (trial-*.jsonl); khoảng chưa bấm Nghỉ tính tới lúc báo cáo, đánh dấu
+    # use_open để người đọc xác nhận lại.
+    trial, trial_bad = read_trial(folder)
+    out = []
+    for d in days:
+        r = summarize_day(events, tl, d, bad.get(d, 0))
+        d0, d1 = day_bounds(d)
+        r["trial"] = {**trial_day(trial, d, now), "bad_lines": trial_bad.get(d, 0),
+                      "logged": any(d0 <= e["at_ms"] < d1 for e in trial)}
+        out.append(r)
+    return out
 
 
 def report_day(folder: Path, day: str, now_ms: float | None = None) -> dict:
@@ -243,11 +256,25 @@ def gio(s: float) -> str:
     return f"{s / 3600:.2f} giờ"
 
 
+def text_trial(t: dict | None) -> str:
+    """Dòng nhật ký dùng thử (T5.65). Không có lần cứu tay nào mà chưa bấm "đã kiểm" thì ghi rõ là chưa xác nhận,
+    không coi là 0 (spec GĐ4 mục 4.4)."""
+    if not t or not (t["logged"] or t["use_s"]):
+        return "  dùng thật (người dùng ghi): chưa có nhật ký dùng thử cho ngày này"
+    cuu = (f"{t['rescues']} (khởi động lại tay {t['manual_restarts']}, can thiệp khác {t['other_interventions']})"
+           if t["rescues"] else "0, đã kiểm" if t["rescue_none_checked"] else "chưa ghi (không coi là 0)")
+    mo = "; còn khoảng chưa bấm Nghỉ, tính tới lúc báo cáo — cần xác nhận" if t["use_open"] else ""
+    return (f"  dùng thật (người dùng ghi): {gio(t['use_s'])} ({round(t['use_s'] / 60)} phút, "
+            f"{len(t['use_intervals'])} khoảng){mo}; cứu tay: {cuu}; sự cố: {len(t['incidents'])}"
+            + (f"; {t['bad_lines']} dòng hỏng" if t.get("bad_lines") else ""))
+
+
 def text(r: dict) -> str:
     if r.get("no_data"):
         return (f"{r['day']}: chưa có log sức khoẻ cho ngày này"
                 + (f" ({r['bad_lines']} dòng hỏng)" if r["bad_lines"] else "")
-                + ". Không kết luận được gì; các số 0 không có nghĩa là không có lỗi.")
+                + ". Không kết luận được gì; các số 0 không có nghĩa là không có lỗi."
+                + (f"\n{text_trial(r['trial'])}" if r.get("trial") else ""))
     dong = [f"{r['day']}: {r['events']} sự kiện" + (f", {r['bad_lines']} dòng hỏng" if r["bad_lines"] else ""),
             f"  máy chủ: khởi động {r['server_starts']}, dừng sạch {r['server_stops']}, khởi động lại không sạch "
             f"{r['unclean_restarts']} (tiến trình chết {r['crashes']}, máy khởi động lại {r['reboots']}); "
@@ -260,6 +287,8 @@ def text(r: dict) -> str:
             f"  lỗi app: {json.dumps(r['errors'], ensure_ascii=False) if r['errors'] else 'không'}",
             f"  giữ máy thức: {json.dumps(r['inhibit'], ensure_ascii=False)}; mức tiền: "
             f"{', '.join(b['event'] for b in r['budget']) or 'không'}"]
+    if "trial" in r:
+        dong.append(text_trial(r["trial"]))
     return "\n".join(dong)
 
 

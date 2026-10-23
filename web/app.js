@@ -14,6 +14,7 @@ import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './devi
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
+import { taoNhatKyDungThu } from './trial.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -1053,6 +1054,7 @@ const ketNoi = new KetNoi({
         if (m.state) trangThaiXuLy = m.state;
         nhanGiuThuc(m.keep_awake);
         caiDat.batDau(m.settings, { quanSat: !!m.observe?.available, ghiNho: !!m.memory?.available });
+        dungThu.batDau(m.trial);
         veModel();
         veXuLy();
         break;
@@ -1082,6 +1084,9 @@ const ketNoi = new KetNoi({
         if (n) nhatKy(`Mức thu micro: ${Math.round(m.volume * 100)}%${m.muted ? ' (tắt tiếng)' : ''}.`);
         break;
       }
+      case 'trial_result':
+        dungThu.nhanKetQua(m);
+        break;
       case 'settings_result':
         caiDat.nhanKetQua(m);
         veModel();
@@ -1257,6 +1262,8 @@ const ghiNho = taoGhiNho({
 
 // ---------- Cài đặt (T5.24, websocket.md 4.17) ----------
 const caiDat = taoCaiDat({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
+// ---------- Nhật ký dùng thử (T5.65, websocket.md 4.19) ----------
+const dungThu = taoNhatKyDungThu({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
 
 // ---------- Nút và trạng thái hiển thị ----------
 function capNhatNut() {
@@ -1390,6 +1397,7 @@ function soDo() {
     bangTien: bangTien.soDo(),
     conTro: kiemCT.ketQua,
     caiDat: caiDat.soDo(),
+    dungThu: dungThu.soDo(),
     tranTien: mucTranHienTai(),
     model: $('den-model').textContent,
     kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },

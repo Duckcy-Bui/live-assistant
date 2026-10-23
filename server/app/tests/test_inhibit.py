@@ -111,7 +111,7 @@ def test_jpeg_quality_sai_la_loi_cau_hinh(tmp_path):
     from pathlib import Path
     cfg = tmp_path / "config.toml"
     cfg.write_text('[app]\nhost = "127.0.0.1"\nport = 8795\ninhibit = false\njpeg_quality = 70\n'
-                   'turn_log_dir = ""\nhealth_log_dir = ""\n')   # T5.56: không ghi lẫn data/logs nếu lỡ chạy tới lifespan
+                   'turn_log_dir = ""\nhealth_log_dir = ""\ntrial_log_dir = ""\n')   # T5.56: không ghi lẫn data/logs nếu lỡ chạy tới lifespan
     r = subprocess.run([sys.executable, "-m", "server.app", "--config", str(cfg), "--fake"],
                        cwd=Path(__file__).resolve().parents[3], capture_output=True, text=True, timeout=30)
     assert r.returncode == 2 and "jpeg_quality" in r.stderr
@@ -124,7 +124,7 @@ def test_max_edge_sai_la_loi_cau_hinh(tmp_path):
     for gia_tri in ("1568", "1280.0", "true"):
         cfg = tmp_path / "config.toml"
         cfg.write_text(f'[app]\nhost = "127.0.0.1"\nport = 8795\ninhibit = false\nmax_edge = {gia_tri}\n'
-                       'turn_log_dir = ""\nhealth_log_dir = ""\n')
+                       'turn_log_dir = ""\nhealth_log_dir = ""\ntrial_log_dir = ""\n')
         r = subprocess.run([sys.executable, "-m", "server.app", "--config", str(cfg), "--fake"],
                            cwd=Path(__file__).resolve().parents[3], capture_output=True, text=True, timeout=30,
                            env={**__import__("os").environ, "CUDA_VISIBLE_DEVICES": ""})
