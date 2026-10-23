@@ -1466,6 +1466,10 @@ const ketNoi = new KetNoi({
       case 'audio_device':
         tinhNang = { ...tinhNang, barge_in: !!m.barge_in };
         $('tai-nghe').checked = !!m.headphones;
+        // ui-copy 26 C12 (edc50ab): thiết bị và nói chen đều lấy từ ACK, không suy từ riêng barge_in.
+        nhatKy(m.headphones
+          ? (m.barge_in ? 'Đang dùng tai nghe: cho phép nói chen.' : 'Đang dùng tai nghe; nói chen chưa sẵn sàng.')
+          : (m.barge_in ? 'Đang dùng loa; máy chủ cho phép nói chen.' : 'Dùng loa: không nghe khi trợ lý đang nói.'));
         veXuLy();
         break;
       case 'cost':
@@ -1684,7 +1688,8 @@ $('btn-quan-sat').onclick = () => {
 };
 $('tai-nghe').onchange = (e) => {
   ketNoi.guiJson({ type: 'audio_device', headphones: e.target.checked, by: 'page' });
-  nhatKy(e.target.checked ? 'Đang dùng tai nghe: cho phép nói chen.' : 'Dùng loa: không nghe khi trợ lý đang nói.');
+  // audit la-po C12: mới gửi yêu cầu; báo đã áp dụng khi máy chủ xác nhận (audio_device)
+  nhatKy(e.target.checked ? 'Đã yêu cầu dùng tai nghe; chờ xác nhận nói chen.' : 'Đã yêu cầu dùng loa; chờ máy chủ xác nhận.');
 };
 $('btn-gui-ngay-luot').onclick = () => guiNgay('button');
 $('form-chu').onsubmit = (e) => {
