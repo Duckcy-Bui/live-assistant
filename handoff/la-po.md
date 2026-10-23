@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 12:41:47 +0700.
+Cập nhật: 2026-10-23 12:46:04 +0700.
+
+## Đang làm T5.59 (2026-10-23 12:46:04 +0700)
+
+- Viết spec riêng đo GĐ4 ba ngày liên tiếp; không sửa acceptance hoặc đặt ngưỡng mới thay chủ dự án. Đã đọc G4-01..06, L-18 (≥60 phút/≥30 lượt/ngày, phục hồi≤30s), mẫu g4-trial-log. Chỉ docs/0đ, giữ máy yên.
+- Đã hỏi frontend qua Herdr đúng giao lead: schema **d557703**, README mục log sức khỏe T5.56, CHƯA GỘP. Có server_start/stop, ws_connect/reconnect/disconnect, session_start/stop/resume/expired, inhibit_on/off, budget_80/100, app_error; at_ms/event/pid, session_id. Không run_id/boot_id/heartbeat; tổng session_active_s không phải dùng thật; qua nửa đêm có thể cộng trùng; still_running không chứng minh đang sống; unclean_restarts không phân biệt crash/reboot/kill.
+- Tiếp: đọc schema commit để chốt tên, soạn cách đối chiếu health+turns+nhật ký người dùng, bảng hành động tay/tự động và câu hỏi owner (lịch ngày làm việc, reboot, reload/khởi động worker, thay bản có kế hoạch, ngưỡng lỗi/downtime). Báo lead các thiếu kỹ thuật riêng, không tự giao sửa code hoặc đọc log thật.
+- Commit riêng khi xong; status/handoff cây chính để lead commit. Không GPU/8770/API/Firefox/smoke/test nặng hoặc thao tác máy.
 
 ## T5.55 xong; T5.43 đã chốt TASKS (2026-10-23 12:41:47 +0700)
 
