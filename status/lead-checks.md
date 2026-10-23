@@ -438,3 +438,4 @@
 - 18:27 qa P2 lọc WS smoke quá rộng → frontend sửa (ghim CONG, anchor, giữ ignored, test negative).
 - 18:29 po docs a7ab898 theo 2fd0b6e; câu 1,5 giây + thứ tự R10 → frontend cùng commit P2/hook.
 - 18:31 watchdog: voice viết hợp đồng 'voice sẵn sàng' cho T5.70; po soát chữ toàn la-ui 2fd0b6e; brain/frontend/qa đang chạy.
+- 18:34 qa premerge 95428b8: app171/tests738/node205, smoke-mini 26/26, smoke-ws 139/139, PiP đạt; còn P2 lọc WS chờ frontend. qa review t570-batch2 468a34c.
