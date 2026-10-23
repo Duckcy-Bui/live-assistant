@@ -1,12 +1,31 @@
 // Tín hiệu click và matched filter dùng chung cho trang đo và test offline.
 export function makeClick(rate) {
   if (!Number.isFinite(rate) || rate < 8000 || rate > 192000) throw new Error('sample_rate');
-  const n = Math.round(rate * .008), out = new Float32Array(n);
+  const duration = .04, n = Math.round(rate * duration), out = new Float32Array(n);
+  const endHz = Math.min(6500, rate * .45), chirp = (endHz - 900) / (2 * duration);
   for (let i = 0; i < n; i++) {
     const t = i / rate;
-    out[i] = .18 * Math.sin(2 * Math.PI * (900 * t + 70000 * t * t)) * Math.sin(Math.PI * i / (n - 1)) ** 2;
+    out[i] = .18 * Math.sin(2 * Math.PI * (900 * t + chirp * t * t)) * Math.sin(Math.PI * i / (n - 1)) ** 2;
   }
   return out;
+}
+
+export function summarizeClicks(clicks) {
+  if (!Array.isArray(clicks) || clicks.length < 3 || clicks.length > 5) throw new Error('click_count');
+  const values = clicks.filter(c => c?.status === 'click_detected' && Number.isFinite(c.device_roundtrip_ms)
+    && c.device_roundtrip_ms >= 0).map(c => c.device_roundtrip_ms).sort((a, b) => a - b);
+  const median = xs => xs.length % 2 ? xs[(xs.length - 1) / 2] : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2;
+  const enough = values.length >= 3, center = enough ? median(values) : null;
+  const mean = enough ? values.reduce((a, b) => a + b, 0) / values.length : null;
+  return {
+    status: enough ? 'click_detected' : 'unavailable',
+    reason: enough ? null : clicks.some(c => c?.reason === 'weak_match') ? 'weak_match' : 'insufficient_clicks',
+    device_roundtrip_ms: center, n_requested: clicks.length, n_detected: values.length,
+    spread_ms: enough ? values.at(-1) - values[0] : null,
+    stddev_ms: enough ? Math.sqrt(values.reduce((s, x) => s + (x - mean) ** 2, 0) / values.length) : null,
+    median_absolute_deviation_ms: enough ? median(values.map(x => Math.abs(x - center)).sort((a, b) => a - b)) : null,
+    method: 'median_of_at_least_3_template_matches', clicks,
+  };
 }
 
 export function findClick(samples, reference, { sampleRate, captureStartFrame, scheduledFrame, minCorrelation = .65 }) {
