@@ -314,3 +314,4 @@
 - 22:25 bắt đầu review phần voice ứng viên T5.70 f7f6e37
 - 22:26 review voice ứng viên T5.70 f7f6e37 ĐẠT (179 + 90 sub), thấp 1. Chờ việc.
 - 22:26 la-qa: 032135f voice/echo ĐẠT (2a61349); caveat chưa chứng minh concurrent interleave/IO giữa stream. Chờ việc.
+- 22:35 brain 6558e86 (Ctrl+C/PIN2, bỏ dòng allowed thừa). Xin QA kiểm; voice không được giao thêm. Chờ việc.

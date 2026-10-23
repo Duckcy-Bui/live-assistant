@@ -206,3 +206,12 @@
 2026-10-23 21:44 chủ dự án chốt UI L-53 (L-54, main fb58361); chờ việc. Còn treo: T5.86 la-frontend-t5.86c 7b3c966 gộp sau buổi bù
 2026-10-23 21:45 ĐÓNG BĂNG máy theo lead 21:45 (G2 bù): không GPU/API/Firefox/smoke/877x/pytest/npm; không có tiến trình nào của tôi đang chạy; chỉ đọc/viết docs nhẹ
 2026-10-23 22:25 G2 bù: ô Nguồn a0a206d; con trỏ: kết luận/đề xuất e64a308 (g2-05 mục 6), chưa sửa code; bắt đầu A1 Android L-58
+2026-10-23 22:29 A1 Android: SDK 485 MB ở ~/Android/Sdk (platform-tools 37.0.1, build-tools 35.0.0, android-35); BỊ CHẶN build: máy chỉ có JRE 21, không javac; hỏi lead (a) apt JDK hay (b) Temurin 21 trong ~/Android
+2026-10-23 22:33 A1 Android xong phần máy tính: la-android cfb7c07. APK debug 22.174.277 byte (BUILD SUCCESSFUL 1m20s).
+  Lệnh: cmdline-tools 23.0 (commandlinetools-linux-16111833, SHA1 kiểm theo repository2-3.xml) giải nén vào ~/Android/Sdk/cmdline-tools/latest;
+  sdkmanager --sdk_root=~/Android/Sdk --licenses; sdkmanager "platform-tools" "build-tools;35.0.0" "platforms;android-35";
+  Temurin JDK 21.0.13+9 (github adoptium/temurin21-binaries, sha256sum -c file .sha256.txt) vào ~/Android/jdk-21;
+  cd android && ANDROID_HOME=~/Android/Sdk JAVA_HOME=~/Android/jdk-21 ./gradlew --no-daemon assembleDebug.
+  Dung lượng: ~/Android/Sdk 635M, ~/Android/jdk-21 346M, ~/.gradle 1.1G (tổng ~2.1 GB).
+  Chờ chủ dự án cắm máy để chạy android/tools/doc-may.sh; chưa cài APK.
+2026-10-23 22:33 A1: lead tự chạy doc-may.sh khi máy hiện 'device'; chưa cài APK tới khi chủ dự án đồng ý; tôi chờ

@@ -372,3 +372,5 @@
 - 2026-10-23T22:13:28.562602+07:00 — BLOCKED hậukiểm buổi1: pending0/reserved0, nhưng34TTS0đ thiếu kind/27NULLchưa gán; cohort chờ leadxácminh, hoi-thoai.json trống. Chưa chạy --live/GETafter/Ctrl+C; báo lead ngay.
 
 - 2026-10-23T22:20:07.645095+07:00 — DONE G2 buổi1 L55: report8a45041231868c886ec965ac2753d1679789f078 bench/G2-RETAKE-1-RESULT.md; before1GET22:01/after1GET22:15:41sauPID/8770sạch; shop129,2915/ledger129,2785/−0,01%withintrue/unknownmới0. 11UNMARKED/ACK32/32 khôngchấm. TiếpSTARTtestgiảreaderTTSrequests theo22:17,chờbrainhash/khôngsửadatathật.
+
+- 2026-10-23T22:33:47.991326+07:00 — ACTIVE T570 review toànnhánhf7f6e37 từf0994c2,CPU-only:2P2đãbáosớm(CtrlCcha khôngstopcon;coreledgerngoàipinbytecùngHEADlọt). BrainxácnhậnCtrlC,đangfix;CLIFalse/khôngGO. Trace032reviewĐẠT2a613494,14unit+5probe. TestTTSWIPd0c893060 REDchờreview4fa46d0SAUT570theolead22:29.

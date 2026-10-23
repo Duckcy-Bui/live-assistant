@@ -344,3 +344,5 @@
 - 2026-10-23T22:24:48+07:00 DONE CPU T5.70 f7f6e378527cbf8ce7f57ce47a9c79f382bc3d4e; 568+90sub, focused49+34sub; CLI=false/chưa GO. Bắt đầu ledger/TTS metadata riêng.
 
 - 2026-10-23T22:29:00+07:00 DONE ledger/TTS metadata 4fa46d0cd4b50dae5553300929acc0fb92e988e7; 76+13sub CPU. Tiếp sửa P2 Ctrl+C T5.70, CLI vẫnFalse.
+
+- 2026-10-23T22:34:59+07:00 DONE sửa review T5.70 6558e860bf1f854f231b647e42e821bca603cb5c; 79+55sub CPU, CLI=false, chờ QA/lead. Ledger riêng4fa46d0 đã gửi.
