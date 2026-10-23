@@ -178,6 +178,13 @@ try {
   ghi('phát mẫu: bấm Hủy gửi interrupt', await choDen(chinh, "window.__goi.at(-1) === 'interrupt'"));
   await chayO(chinh, "window.__st = { ...window.__st, luot: 'nghe' }; window.__nguon.phat(); true");
 
+  // C03: phiên bật mà chưa có micro
+  await chayO(chinh, "window.__st = { ...window.__st, nghe: 'chua_san_sang' }; window.__nguon.phat(); true");
+  ghi('C03: "Micro chưa sẵn sàng", nút nghe khoá, màu cảnh báo', await choDen(nho,
+    "document.getElementById('mn-tieu-de').textContent === 'Micro chưa sẵn sàng' && document.getElementById('mn-nghe').disabled && document.body.dataset.sacThai === 'canh-bao'"));
+  await chayO(chinh, "window.__st = { ...window.__st, nghe: 'dang_nghe' }; window.__nguon.phat(); true");
+  await choDen(nho, "document.getElementById('mn-tieu-de').textContent !== 'Micro chưa sẵn sàng'");
+
   // chống lặp: gửi lại cùng (client, id) từ một kênh khác trong trang chính giả → không gọi hàm lần nữa
   const lap = JSON.parse(await chayO(chinh, `(async () => {
     const k = new BroadcastChannel(window.__B.tenKenh('${SID}'));

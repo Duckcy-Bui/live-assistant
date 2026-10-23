@@ -21,6 +21,9 @@ export const CHU = {
   // trang chính hiện khi moCuaSoNho trả null (la-po b6639f7); null chưa chứng minh bị chặn nên không nói nguyên nhân
   khongMoDuoc: 'Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính.',
   tamDungNghe: 'Đã tạm dừng nghe',
+  // C03 (la-lead 21:18 duyệt; la-po 4778f11): phiên bật nhưng chưa có micro (mất / mở lại lỗi). Cảnh báo, không phải
+  // người dùng tạm dừng; không ghi "Đang thử…" (trang chính biết còn thử hay đã hết, khung nhỏ thì không).
+  micChuaSanSang: 'Micro chưa sẵn sàng',
   noiChen: 'Bạn vừa nói chen',
   dangNoi: 'Đang nói',
   // Nghe thử (ui-copy 26, la-po 4743641; cùng chữ với Cài đặt): đang chờ âm / đã có âm (state preview speaking)
@@ -70,6 +73,7 @@ export function tieuDe(st) {
   if (st.phien === 'da_dung') return CHU.daDung;
   if (st.phien !== 'dang_chay') return CHU.chuaBatDau;
   if (st.het_tien) return CHU.hetTien;
+  if (st.nghe === 'chua_san_sang') return CHU.micChuaSanSang;
   if (st.nghe === 'tam_dung') return CHU.tamDungNghe;
   if (st.luot === 'phat_mau') return CHU.phatMau;
   if (st.luot === 'chuan_bi_mau') return CHU.chuanBiMau;
@@ -94,7 +98,7 @@ export const chuHoSo = (st) => [st?.ho_so, st?.model].filter((x) => typeof x ===
 
 // Màu (chỉ bổ trợ chữ): nghe / nói / nói chen / cảnh báo.
 export function sacThai(st) {
-  if (!st || st.ket_noi === false || st.het_tien || st.phien !== 'dang_chay') return 'canh-bao';
+  if (!st || st.ket_noi === false || st.het_tien || st.phien !== 'dang_chay' || st.nghe === 'chua_san_sang') return 'canh-bao';
   if (st.nghe === 'tam_dung') return 'tam-dung';
   if (st.luot === 'noi_chen' && st.tai_nghe === true) return 'noi-chen';
   if (st.luot === 'noi' || st.luot === 'phat_mau') return 'noi';
@@ -108,7 +112,7 @@ export function chuanTrangThai(raw) {
   return {
     phien: mot(r.phien, ['chua_bat_dau', 'dang_chay', 'da_dung']) ?? 'chua_bat_dau',
     ket_noi: r.ket_noi !== false,
-    nghe: mot(r.nghe, ['dang_nghe', 'tam_dung']) ?? 'dang_nghe',
+    nghe: mot(r.nghe, ['dang_nghe', 'tam_dung', 'chua_san_sang']) ?? 'dang_nghe',
     luot: mot(r.luot, ['nghe', 'cho_noi_tiep', 'chuan_bi', 'noi', 'noi_chen', 'chuan_bi_mau', 'phat_mau']) ?? 'nghe',
     tai_nghe: r.tai_nghe === true,
     nhin: mot(r.nhin, ['off', 'paused', 'on']) ?? 'off',

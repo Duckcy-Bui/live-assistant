@@ -21,7 +21,8 @@ export function moTa({ st, mat, cho = [] }) {
     biNgat: st.cau?.interrupted === true,
     hoSo: chuHoSo(st),
     tien: chuTien(st.tien),
-    nghe: { chu: tamNghe ? 'Tiếp tục nghe' : 'Tạm dừng nghe', tat: !chay },
+    // chua_san_sang: không có micro để tạm dừng/tiếp tục (trang chính tự mở lại); khoá nút, không coi là tạm dừng
+    nghe: { chu: tamNghe ? 'Tiếp tục nghe' : 'Tạm dừng nghe', tat: !chay || st.nghe === 'chua_san_sang' },
     nhin: { chu: st.nhin === 'paused' ? 'Tiếp tục nhìn' : 'Tạm dừng nhìn', tat: !chay || st.nhin === 'off' },
     // chuan_bi_mau / phat_mau: Hủy dừng mẫu, giữ phiên
     huy: { tat: !chay || !['noi', 'noi_chen', 'chuan_bi', 'chuan_bi_mau', 'phat_mau'].includes(st.luot) },

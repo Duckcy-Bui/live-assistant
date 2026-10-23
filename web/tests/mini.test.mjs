@@ -620,3 +620,25 @@ test('Nghe thử (ui-copy 26, la-po 4743641): chờ âm "Đang chuẩn bị mẫ
     assert.equal(tieuDe({ ...st, het_tien: true }), CHU.hetTien);
   }
 });
+
+test('C03: phiên bật mà chưa có micro → nghe="chua_san_sang": "Micro chưa sẵn sàng", cảnh báo, khoá nút nghe, không coi là tạm dừng', () => {
+  const st = chuanTrangThai({ ...ST, luot: 'nghe', nghe: 'chua_san_sang' });
+  assert.equal(st.nghe, 'chua_san_sang', 'giá trị hợp lệ, không rơi về dang_nghe');
+  assert.equal(tieuDe(st), 'Micro chưa sẵn sàng');
+  assert.equal(CHU.micChuaSanSang, 'Micro chưa sẵn sàng');
+  assert.doesNotMatch(tieuDe(st), /Đang thử|tạm dừng/i);
+  assert.equal(sacThai(st), 'canh-bao');
+  const m = moTa({ st, mat: false });
+  assert.equal(m.nghe.tat, true);
+  assert.equal(m.nghe.chu, 'Tạm dừng nghe', 'không đổi thành "Tiếp tục nghe" như khi tạm dừng');
+  assert.equal(m.nhin.tat, false, 'nút nhìn không bị ảnh hưởng');
+  // ưu tiên: mất kết nối / phiên dừng / trần tiền đứng trước; đứng trước tạm dừng nghe và trạng thái lượt
+  assert.equal(tieuDe({ ...st, ket_noi: false }), CHU.matKetNoi);
+  assert.equal(tieuDe({ ...st, phien: 'da_dung' }), CHU.daDung);
+  assert.equal(tieuDe({ ...st, het_tien: true }), CHU.hetTien);
+  assert.equal(tieuDe({ ...st, luot: 'noi' }), 'Micro chưa sẵn sàng');
+  assert.equal(tieuDe({ ...st, luot: 'phat_mau' }), 'Micro chưa sẵn sàng');
+  // dang_nghe / tam_dung giữ như cũ
+  assert.equal(tieuDe({ ...st, nghe: 'tam_dung' }), 'Đã tạm dừng nghe');
+  assert.equal(chuanTrangThai({ ...ST, nghe: 'la' }).nghe, 'dang_nghe');
+});
