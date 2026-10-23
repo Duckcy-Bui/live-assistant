@@ -275,3 +275,7 @@
 2026-10-23T14:54:15+07:00 — T567P2 đãsửaac7dc148d144ba2bdd782dd81eb29e3826cd4ac0/32CPUtestPASS,đãgửileadPO. T582final28testđangchạycorrfloor/noisefloor/falsepositivegõ,giữfullscaleNULLtheochốt14:52;T581PLANđãgửifrontend/runnerWIPtiếpsaufixcalib. KhôngAPI/GPU/8770/Firefox/mic/loa. Leadmớiw3:p8kirocùngtên.
 
 2026-10-23T15:09:10+07:00 — T5.81 đang hoàn thiện runner 0600 (23 test fixture PASS); tiếp thu PO: tách 5 lượt phụ, đề xuất bỏ arm có ACK, UNMARKED không cộng 30 và không tự FAIL. Không API/GPU/Firefox.
+
+2026-10-23T15:17:00+07:00 — T5.81 xong phần QA/chờ review: c35b0bdabbaa3629e8a12a605081627bb529456e + PLAN302de3f; 32 test CPU PASS0,051s. Contract6 khoá theo lead15:13; auxiliary riêng/UNMARKED không FAIL/không cộng30; reader0600/human rubric/SHA; không hội thoại thật/API/GPU.
+
+2026-10-23T15:23:23+07:00 — Bắt đầu tìm rò trạng thái giữa tests/ gây 4 VirtualSessionTests fail trong cả bộ; sau đó review đo T5.85 2fe59d0. Chỉ CPU offline, không API/GPU/8770/Firefox.

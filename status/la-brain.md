@@ -236,3 +236,5 @@
 - 2026-10-23T15:10:32+07:00 — DONE phần brain T5.86 493c865 (parent ca57c2c): contract neo candidate + runtime, 43test/35subtest CPU PASS3,45s; không API. Chờ ghép frontend sau T5.83; observe=false, chưa nghiệm thu.
 
 - 2026-10-23T15:13:41+07:00 — START T5.87 ops Kiro bằng Herdr giả; đồng thời chuẩn bị commit config riêng collect_late_headers=true, không gộp/chạy thật.
+
+- 2026-10-23T15:22:31+07:00 — DONE T5.87 562b90e: Kiro pane run/quote, resume-id hoặc resume theo cwd, xác minh rồi rename; 87 test +22 subtest PASS0,39s Herdr giả. sessions-proposal gửi lead, không sửa sessions thật. Tiếp commit config header collection riêng.

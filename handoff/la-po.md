@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 15:08:00 +0700.
+Cập nhật: 2026-10-23 15:23:44 +0700.
+
+## Cập nhật theo bản chốt T5.83 và ui-copy 25 đã xong
+
+- Hash thật **3a2506c31618fbfaadf998984463c56b8463c489**, đúng 3 docs: g2-retake.md bước 5/6/8/9/10 và chuẩn bị tệp bước 1; t5.83-card-mark-draft.md; ui-copy.md mục 25. Đã gửi **frontend trực tiếp** và lead qua Herdr theo tên agent, không dùng pane lead cũ.
+- Khớp lead 15:13 và plan QA **c35b0bd:bench/T5.81-PLAN.md**: kind card/auxiliary, 5 mã phụ, clear ACK, nhãn một lần tại speech_start, revision cùng lượt giữ snapshot, câu bị bỏ hỏi lại với attempt mới. Vẫn ghi T5.83 là **nháp tới khi gộp/kiểm**, không sửa code/contract hoặc g2-result lịch sử.
+- ui-copy 25 chốt tên ô/nhóm/nút/trạng thái, Câu tiếp/Chưa đánh dấu, card_turn, drop/ACK/clear/kết nối, Chép hội thoại JSON. Drop không đoán lý do; lỗi không bảo tải lại mất RAM; không ACK không hứa nhãn đã đặt/đã bỏ. Clipboard lỗi có ô chọn sẵn thì hướng dẫn Ctrl+C; n mục chép là messages, không số dòng hoặc thẻ đạt.
+- Kịch bản dùng nhóm 30 thẻ chính/Lượt phụ với đủ 5 tên; sau bấm cho kiểm C phải rê lại đích viewer. JSON user final/assistant_done.text, không thay stream hoặc suy phát đủ. QA đã báo file dự kiến data/acceptance/g2-retake-20261023-151617/hoi-thoai.json rỗng 0600; không tự mở/đọc lời hoặc coi rỗng là có dữ liệu. Mốc/tiền vẫn parser schema 2, nội dung schema 1 riêng ghép SID/turn/hash.
+- Đã đọc soát diff/nguồn, git diff --cached --check đạt; worktree sạch. 0đ, không test/app/API/GPU/Firefox. Tiếp: lead review/gộp; frontend áp nguyên văn rồi báo hash, QA kiểm đường marker/clipboard trước đổi nháp thành hướng dẫn hiện có. Lệnh kiểm docs: git show --check 3a2506c.
 
 ## Soát G2 bù theo main2c40e9a và nháp T5.83 đã xong
 
