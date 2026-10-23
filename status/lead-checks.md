@@ -336,3 +336,4 @@
 - 17:06 cron: giao frontend gap UI (chỉ đọc), qa checklist UI, voice rà ui-copy trạng thái; brain T5.70 runner; po rà g2-retake.
 - 17:07 L-53 chủ dự án duyệt UI → giao T5.91 frontend (chính, nhánh la-ui), T5.92 voice (Cài đặt) + T5.93 (Nghe thử), T5.94 brain (thu gọn nổi, WS phụ), T5.95 po (ui-copy), T5.96 qa (test UI).
 - 17:09 gộp po g2-retake d748356 → b771332.
+- 17:09 T5.94 contract duyệt: role=mini + token RAM từ welcome, lệnh listen/vision toggle + interrupt, preview ≤160 ký tự là prefix câu đầu.

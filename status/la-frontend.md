@@ -174,3 +174,4 @@
 2026-10-23 16:51 lead chọn cách 1 cho thấp-a T5.86 (la-brain sửa brain.md mục 8), không sửa code mẫu neo; T5.86 = 2f9b792 + 2d89e0d gộp sau buổi bù; tiếp tục giữ máy yên
 2026-10-23 17:00 unit bản chép JSON (Hủy + nói chen): 6aa700c nhánh la-frontend-g2-chep; g2-card 17, node 118/0; không smoke; đã báo lead
 2026-10-23 17:02 test đủ 5 lượt phụ: c7501d0 nhánh la-frontend-g2-aux; g2-card 18, node 119/0, test_card_mark 13; không smoke; đã báo lead
+2026-10-23 17:09 bắt đầu T5.91 (UI L-53) nhánh la-ui; M0 docs be4c1fb; chờ lead chốt nền tối/sáng (R3)
