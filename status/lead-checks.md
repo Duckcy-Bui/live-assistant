@@ -707,3 +707,4 @@
 - 10-24 03:16 cron: T5.30/T5.86 đã gộp; po cập nhật TASKS; còn lại nghỉ (việc tiếp cần chủ dự án/GO/máy).
 - 10-24 03:18 po after-g2-plan T5.30 7203d9a gộp; TASKS T5.30 cập nhật.
 - 10-24 03:21 watchdog: tất cả rảnh; giao brain cài RAM override 3 cờ cho T5.70 (offline); còn lại nghỉ tới sáng.
+- 10-24 03:25 brain T5.70 feature isolation 5cffcf3 (1275 PASS brain+tests) → qa review.
