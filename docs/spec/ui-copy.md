@@ -492,13 +492,13 @@ Chốt câu chữ theo nháp frontend **beb989a**, trang Cài đặt và bổ su
 | Không dùng được, `reason=no_price` | {tên model} — chưa dùng được: chưa có bảng giá của shop cho model này |
 | Không dùng được, lý do khác/chưa biết | {tên model} — chưa dùng được: chưa sẵn sàng |
 | Giá trị máy chủ trả trong `settings.values.light_model` | Theo cài đặt: {nhãn model như trên} |
-| Ghi chú dưới ô chọn | Tiền mỗi lượt chỉ là ước tính theo bảng giá; ảnh, câu dài hoặc lần gọi dự phòng có thể làm tăng tiền. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo. |
+| Ghi chú dưới ô chọn | Ước tính chỉ gồm tiền model cho một lần gọi, chưa gồm giọng đọc và lần gọi dự phòng. Ảnh hoặc câu dài có thể tốn hơn. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo. |
 | Máy chủ từ chối vì model chưa dùng được | Model này chưa dùng được. Chọn model khác. |
 | ID không có trong danh sách model | Model này không có trong danh sách. Chọn lại model. |
 | Chưa có danh sách để chọn | Chưa có danh sách model để chọn. |
 | Tên phần trong thông báo chưa có hiệu lực, khóa `light_model` | model trả lời |
 
-**Điều kiện hiển thị:** danh sách/tên/trạng thái dùng được/tiền ước tính lấy từ `settings.models` của máy chủ; không viết cứng tên hoặc tự tính tiền ở trang. `{X}` dùng số Việt Nam theo cách hiển thị tiền đã có; số 0 được xác nhận vẫn hiện 0đ, `null`/thiếu số không thay bằng 0. Nhãn “khoảng” không phải trần tiền hoặc cam kết mọi lượt bằng nhau, không xác nhận tiền đã đối soát shop. Model `available=false` không chọn được; giữ đúng mã lý do giao thức, chỉ đổi lời người dùng thấy, không lộ đường dẫn key hoặc mã lỗi nội bộ.
+**Điều kiện hiển thị:** danh sách/tên/trạng thái dùng được/tiền ước tính lấy từ `settings.models` của máy chủ; không viết cứng tên hoặc tự tính tiền ở trang. `{X}` dùng số Việt Nam theo cách hiển thị tiền đã có; số 0 được xác nhận vẫn hiện 0đ, `null`/thiếu số không thay bằng 0. Nhãn “khoảng” không phải trần tiền hoặc cam kết mọi lượt bằng nhau, không xác nhận tiền đã đối soát shop. Theo thông tin la-brain do frontend xác nhận sau commit 4b3eb52, `est_vnd_per_turn` hiện tính **một request LLM với 2.500 token vào/160 token ra**, không gồm TTS hoặc hedge. Đây là cơ sở ước tính nội bộ, không ghi cứng số token ở trang và không gọi khoản này là tổng tiền cả lượt; tiền thực tế xem bảng tiền từng lượt. Model `available=false` không chọn được; giữ đúng mã lý do giao thức, chỉ đổi lời người dùng thấy, không lộ đường dẫn key hoặc mã lỗi nội bộ.
 
 **Lưu và áp dụng:** dùng **“Theo cài đặt”**, thay câu nháp **“Đang dùng”**; đây là giá trị từ máy chủ, không đổi dòng này theo lựa chọn chưa lưu. Khi đổi ô chọn phải bấm **Lưu cài đặt**; chỉ báo thành công sau phản hồi. `applied.light_model=now` nghĩa là đã nhận để dùng từ lượt mới; không đổi lượt đang soạn/nói. Nếu `pending` hoặc `error`, dùng câu mục 15: **“Đã lưu cài đặt. Model trả lời chưa có hiệu lực ở phiên này.”** (viết hoa ở đầu câu) Không báo model mới đang trả lời khi chưa áp dụng. Model thực sự được gọi/thắng ở từng lượt xem bảng tiền mục 10, không suy từ ô chọn.
 
