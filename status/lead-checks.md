@@ -448,3 +448,4 @@
 - 18:41 voice sửa 2 P2 batch2 5d39d8e (428 passed not gpu); runner brain đã truyền stream_id (runner_t570.py:253), tương thích; qa kiểm lại sau la-ui.
 - 18:41 watchdog: cả 6 đang chạy; chờ qa kiểm 4e08bce để gộp la-ui.
 - 18:41 voice kiểm b461e12: V1/T1/T2 ĐẠT; T3 chưa (privacy chỉ engine đầu) → brain dùng tts_privacy(chain); lead rút chỉ thị 'mặc định local'.
+- 18:42 qa review batch2 gốc e462db4 (42 unit, 1000 so sánh, 2 P2); 5d39d8e kiểm sau la-ui 4e08bce.
