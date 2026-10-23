@@ -274,7 +274,7 @@ class Hub:
                 ok = self.trial_log.event({**rec, "profile": pf if isinstance(pf, str) else None,
                                            "vision": session.controls.get("vision"),
                                            "session_active": session.active}, session.id)
-                code, loi = (None, None) if ok else ("write_failed", "máy chủ không ghi được file nhật ký trên máy")
+                code, loi = (None, None) if ok else ("write_failed", "máy chủ không ghi được tệp nhật ký trong máy")
             da_co = {"ok": ok, "code": code, "message": loi}
             self._trial_rid[rid] = da_co
             while len(self._trial_rid) > 200:

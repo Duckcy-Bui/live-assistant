@@ -35,15 +35,21 @@ export function chuTrangThai(st) {
   return `${dau} Hôm nay đã ghi: ${chuThoiLuong(t.use_s)} dùng thật · ${cuu}${so(t.incidents) && t.incidents > 0 ? ` · đã ghi ${t.incidents} sự cố` : ''}.`;
 }
 
-// Câu khi lưu không thành công (ui-copy 22): câu của máy chủ cho invalid/unsupported đã là câu chốt.
+// Câu khi lưu không thành công (ui-copy 22): câu của máy chủ cho invalid/unsupported đã là câu chốt. Kết quả trùng
+// (duplicate) mà lỗi là kết quả lỗi của lần gửi trước, chưa có dòng lưu mới.
 export function chuLoi(m) {
+  if (m?.duplicate === true) {
+    return m.message ? `Lần gửi trước chưa ghi được: ${m.message.replace(/\.$/, '')}.`
+      : 'Lần gửi trước chưa ghi được. Kiểm lại trước khi thử lần mới.';
+  }
   if (m?.message && (m.code === 'invalid' || m.code === 'unsupported')) return m.message;
   return m?.message ? `Chưa ghi được: ${m.message.replace(/\.$/, '')}.` : 'Chưa ghi được. Thử lại.';
 }
 
 // Review la-voice T5.65 (CAO 1): không để nút bị khoá mãi khi tin không tới máy chủ hoặc mất trial_result.
-// Câu nháp chờ la-po.
-export const CAU_CHUA_GUI = 'Chưa ghi được vì đang mất kết nối. Thử lại khi trang đã kết nối.';
+// Câu chữ ui-copy 22 (bổ sung la-po b2920e1).
+export const CAU_CHUA_GUI = 'Chưa gửi được vì trang đang mất kết nối. Thử lại khi đã kết nối.';
+export const CAU_DA_GHI_TRUOC = 'Thao tác này đã được ghi trước đó; không ghi thêm lần nữa.';
 export const CAU_CHUA_CHAC = 'Chưa nhận được xác nhận nên chưa chắc đã ghi. Xem dòng trạng thái trước khi bấm lại.';
 export const CHO_XAC_NHAN_MS = 5000;
 
@@ -137,7 +143,7 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {}, henGio = setTimeou
       const { kind } = c;
       if (m.state) st = m.state;
       if (m.ok) {
-        bao(CAU_DA_GHI[kind]);
+        bao(m.duplicate === true ? CAU_DA_GHI_TRUOC : CAU_DA_GHI[kind]);
         if (kind === 'rescue') { sel.value = ''; $('dt-ghi-chu-cuu').value = ''; }
         if (kind === 'incident') $('dt-su-co').value = '';
         nhatKy(`Nhật ký dùng thử: ${CAU_DA_GHI[kind]}`);

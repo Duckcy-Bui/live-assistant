@@ -175,7 +175,7 @@ def test_quen_nghi_bi_chan_o_lan_dung_phien_va_bat_dau_lai_mo_khoang_moi(tmp_pat
                                          now_ms=_ms("2026-10-24 12:00:00"))
     assert (n22["trial"]["use_s"], n23["trial"]["use_s"], n24["trial"]["use_s"]) == (3 * 3600.0, 3600.0, 0.0)
     assert n22["trial"]["unconfirmed"][0]["kind"] == "cut" and n23["trial"]["unconfirmed"] == []
-    assert "Khoảng từ 20:00 chưa bấm “Nghỉ”; đã tính tới lúc phiên hoặc máy chủ dừng (23:00), cần xác nhận." \
+    assert "Khoảng từ 20:00 chưa bấm “Nghỉ”; tạm tính đến mốc phiên hoặc máy chủ dừng (23:00), cần xác nhận." \
         in health_report.text(n22)
     assert "đang tạm tính" not in health_report.text(n22)
 
@@ -184,8 +184,10 @@ def test_quen_nghi_khong_co_moc_dung_ngay_da_qua_khong_noi_tam_tinh(tmp_path):
     _ghi(tmp_path, [_e("use_start", "2026-10-22 20:00:00")])
     n22, n23 = health_report.report(tmp_path, ["2026-10-22", "2026-10-23"], now_ms=_ms("2026-10-23 01:00:00"))
     assert (n22["trial"]["use_s"], n23["trial"]["use_s"]) == (4 * 3600.0, 3600.0)
-    assert "chưa có mốc dừng; đã tính hết phần trong ngày, cần xác nhận" in health_report.text(n22)
-    assert "Còn khoảng chưa bấm “Nghỉ” từ 20:00; đang tạm tính tới lúc báo cáo" in health_report.text(n23)
+    assert "Khoảng từ 20:00 chưa bấm “Nghỉ” và chưa có mốc dừng; tạm tính đến hết ngày này, cần xác nhận." \
+        in health_report.text(n22)
+    # khoảng bắt đầu từ ngày trước: giờ kèm ngày
+    assert "Còn khoảng chưa bấm “Nghỉ” từ 20:00 ngày 22/10; đang tạm tính tới lúc báo cáo" in health_report.text(n23)
 
 
 def test_may_chu_chet_khong_server_stop_cung_chan_khoang(tmp_path):

@@ -261,7 +261,7 @@ def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[d
         r = summarize_day(events, tl, d, bad.get(d, 0))
         d0, d1 = day_bounds(d)
         r["trial"] = {**trial_day(trial, d, now, stops), "bad_lines": trial_bad.get(d, 0),
-                      "logged": any(d0 <= e["at_ms"] < d1 for e in trial), "is_today": d == hom_nay}
+                      "logged": any(d0 <= e["at_ms"] < d1 for e in trial), "is_today": d == hom_nay, "day": d}
         out.append(r)
     return out
 
@@ -274,18 +274,22 @@ def gio(s: float) -> str:
     return f"{s / 3600:.2f} giờ"
 
 
-def _gio_phut(ms: float) -> str:
-    return datetime.fromtimestamp(ms / 1000).strftime("%H:%M")
+def _gio_phut(ms: float, day: str) -> str:
+    """Giờ-phút theo giờ máy; thuộc ngày khác ngày đang báo cáo thì kèm ngày (ui-copy 22)."""
+    t = datetime.fromtimestamp(ms / 1000)
+    return t.strftime("%H:%M") if t.strftime("%Y-%m-%d") == day else t.strftime("%H:%M ngày %d/%m")
 
 
-def _chu_chua_nghi(x: dict, hom_nay: bool) -> str:
-    """Khoảng quên bấm Nghỉ (review la-voice T5.65): in giờ bắt đầu; "đang tạm tính" chỉ cho khoảng còn mở hôm nay."""
-    tu = _gio_phut(x["start_ms"])
+def _chu_chua_nghi(x: dict, hom_nay: bool, day: str) -> str:
+    """Khoảng quên bấm Nghỉ (ui-copy 22, bổ sung b2920e1): in giờ bắt đầu; "tới lúc báo cáo" chỉ cho khoảng còn mở
+    của hôm nay."""
+    tu = _gio_phut(x["start_ms"], day)
     if x["kind"] == "open" and hom_nay:
         return f" Còn khoảng chưa bấm “Nghỉ” từ {tu}; đang tạm tính tới lúc báo cáo, cần xác nhận."
     if x["kind"] == "cut":
-        return f" Khoảng từ {tu} chưa bấm “Nghỉ”; đã tính tới lúc phiên hoặc máy chủ dừng ({_gio_phut(x['end_ms'])}), cần xác nhận."
-    return f" Khoảng từ {tu} chưa bấm “Nghỉ” và chưa có mốc dừng; đã tính hết phần trong ngày, cần xác nhận."
+        return (f" Khoảng từ {tu} chưa bấm “Nghỉ”; tạm tính đến mốc phiên hoặc máy chủ dừng "
+                f"({_gio_phut(x['end_ms'], day)}), cần xác nhận.")
+    return f" Khoảng từ {tu} chưa bấm “Nghỉ” và chưa có mốc dừng; tạm tính đến hết ngày này, cần xác nhận."
 
 
 def text_trial(t: dict | None) -> str:
@@ -297,7 +301,7 @@ def text_trial(t: dict | None) -> str:
     cuu = (f"Cứu bằng tay: {t['rescues']} lần (khởi động lại: {t['manual_restarts']}, can thiệp khác: "
            f"{t['other_interventions']})." if t["rescues"] else "Cứu bằng tay: 0 lần, đã kiểm."
            if t["rescue_none_checked"] else "Cứu bằng tay: chưa ghi; không coi là 0.")
-    mo = "".join(_chu_chua_nghi(x, t.get("is_today", False)) for x in t.get("unconfirmed", []))
+    mo = "".join(_chu_chua_nghi(x, t.get("is_today", False), t.get("day", "")) for x in t.get("unconfirmed", []))
     return (f"  Dùng thật theo thao tác đã ghi: {gio(t['use_s'])} ({int(t['use_s'] // 60)} phút, "
             f"{len(t['use_intervals'])} khoảng).{mo} {cuu} Sự cố đã ghi: {len(t['incidents'])}."
             + (f" ({t['bad_lines']} dòng hỏng)" if t.get("bad_lines") else ""))

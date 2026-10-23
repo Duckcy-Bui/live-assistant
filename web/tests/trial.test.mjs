@@ -93,10 +93,10 @@ test('kết quả đúng lúc: huỷ hẹn giờ, báo đã ghi; write_failed hi
   $('dt-loai-cuu').value = 'ctrl_c';
   $('dt-ghi-chu-cuu').value = 'treo';
   $('dt-cuu').onclick();
-  k.nhanKetQua({ request_id: daGui[0].request_id, ok: false, code: 'write_failed', message: 'máy chủ không ghi được file nhật ký trên máy',
+  k.nhanKetQua({ request_id: daGui[0].request_id, ok: false, code: 'write_failed', message: 'máy chủ không ghi được tệp nhật ký trong máy',
     state: { using: false, today: { use_s: 0, rescues: 0 } } });
   assert.equal(hen[0].huy, true);
-  assert.equal($('dt-thong-bao').textContent, 'Chưa ghi được: máy chủ không ghi được file nhật ký trên máy.');
+  assert.equal($('dt-thong-bao').textContent, 'Chưa ghi được: máy chủ không ghi được tệp nhật ký trong máy.');
   assert.equal($('dt-ghi-chu-cuu').value, 'treo');
 });
 
@@ -110,4 +110,15 @@ test('kết quả đến muộn: không báo "Đã ghi" nhưng vẫn làm mới 
     state: { using: true, since_ms: luc, today: { use_s: 60, rescues: 0 } } }), false);
   assert.equal($('dt-thong-bao').textContent, CAU_CHUA_CHAC);
   assert.ok($('dt-trang-thai').textContent.startsWith('Đang ghi thời gian dùng thật từ 09:00.'));
+});
+
+test('ui-copy 22 bổ sung: kết quả trùng (duplicate) — ok thì "đã được ghi trước đó", lỗi thì "lần gửi trước chưa ghi được"', () => {
+  assert.equal(CAU_CHUA_GUI, 'Chưa gửi được vì trang đang mất kết nối. Thử lại khi đã kết nối.');
+  const { $, k, daGui } = dungKhung(() => true);
+  $('dt-khong-cuu').onclick();
+  k.nhanKetQua({ request_id: daGui[0].request_id, ok: true, duplicate: true, state: { using: false, today: { use_s: 0, rescues: 0 } } });
+  assert.equal($('dt-thong-bao').textContent, 'Thao tác này đã được ghi trước đó; không ghi thêm lần nữa.');
+  assert.equal(chuLoi({ ok: false, duplicate: true, code: 'write_failed', message: 'máy chủ không ghi được tệp nhật ký trong máy' }),
+    'Lần gửi trước chưa ghi được: máy chủ không ghi được tệp nhật ký trong máy.');
+  assert.equal(chuLoi({ ok: false, duplicate: true }), 'Lần gửi trước chưa ghi được. Kiểm lại trước khi thử lần mới.');
 });
