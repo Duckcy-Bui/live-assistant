@@ -149,3 +149,9 @@
 - 2026-10-23 07:48:42 +0700 — XONG bổ sung T4.88: c1c76948366b9a26251e6c76f3f36c07d408b854, chỉ ui-copy mục19. Ghi chú giờ nói rõ chỉ tiền model một lần gọi, chưa gồm giọng đọc/dự phòng; cơ sở2500/160token giữ nội bộ. Diff/bảng/scope đạt, không code/API/GPU/server,0đ.
 
 - 2026-10-23 09:28:51 +0700 — BẮT ĐẦU T4.95: chấm nháp hướng dẫn H (ce59367,Haiku5.5) so E, chờ QA commit/SHA và10ca giới hạn. Chỉ docs/offline, không API/GPU/server. Sẽ kiểm lại nhất quán must_include từng ý, không chốt từ JSON chưa commit.
+
+- 2026-10-23 09:48:18 +0700 — XONG T4.95: 5ad53d4107107da32c834434d4e8d5f8f062c4b5, chỉ docs/spec/t4.95-h-review.md. H hướng dẫn18/20,38/40 ý; giới hạn8/10,17/20 ý (criticalL02ảnhcũ,L06thiếucáchlàmrõ). E đã công bố17/20,35/40; hiệu chỉnh G05 thiếu15.000→E16/20,34/40, ghi rõ lỗi chấm. N03H phục hồi cung cấp; think vẫnH4.5. Khớp nguồn8cf6fee/37SHA/32bảng/102ACK/setup/pins; G2-04HOÃN,0đ,khôngAPI/GPU/server/key.
+
+- 2026-10-23 09:49:21 +0700 — BẮT ĐẦU T4.98: ứng viên v7 thêm cách cho xem nguồn ngoài khung (chia sẻ cửa sổ đó/cả màn hình), viết chung, giữ ngoài main. Chỉ profiles+docs; L02 do brain sửa server. Không API/GPU/server.
+
+- 2026-10-23 09:54:22 +0700 — XONG T4.98 ứng viênv7: 454e774e8329380d66b9da3d1149e6671ae449f3, chỉ profiles/system.md+docs/spec/t4.98-prompt-v7.md, CHƯA GỘP/CHƯA ĐO. Hỏi ngoài khung: nói không thấy/khôngđoán rồi mời chia sẻ cửa sổ đó/cả màn hình. Promptghép2123/2390/2341/2047byte; loader/SHA/scope/link/ràtĩnh30ca đạt. Hồ sơriêng/manifest/initial_prompt nguyên. L02brain phụtráchserver,0đ,khôngAPI/GPU/server/key.

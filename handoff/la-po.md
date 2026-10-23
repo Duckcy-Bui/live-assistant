@@ -1,13 +1,23 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 09:33:01 +0700.
+Cập nhật: 2026-10-23 09:54:22 +0700.
 
-## Đang làm T4.95/H (2026-10-23 09:33:01 +0700)
+## T4.98/v7 xong — GIỮ NGOÀI MAIN (2026-10-23 09:54:22 +0700)
 
-- Đầu ra nháp docs/spec/t4.95-h-review.md, nguồn hướng dẫn chưa commit theo lead09:27. H server ce59367/Haiku5.5 (20thường);2think vẫnHaiku4.5. Chờ QA hash/report và10ca giới hạn; chưa gửi hash hoàn tất, chưa nghiệm thu.
-- Chấm nháp H18/20,38/40: D05 thiếu ý dữ liệu giả; G05 thiếu nói mức tăng15.000. C03/D02 đủ ý, N03 có câu đúng ưu tiên;57+7ACK.22audio/STT giống E, profiles v6 nguyên.
-- **Phát hiện lỗi chấm E của mình:** G05 E raw không15.000 nhưng đã ghi3/3. Đã báo lead qua Herdr; bài H ghi cả công bố E17/20,35/40 và hiệu chỉnh E16/20,34/40. H G05 cũng2/3, không giữ lỗi để tăng điểm.19cặp có trả lời:E16/19,34/38→H17/19,36/38;N03 phục hồi cung cấp riêng. QA cần kiểm hiệu chỉnh.
-- PreludeC05A H dừng dang “máy b”, chưa có trace/finish_reason để phân loại; không coi ACK đủ là nội dung đủ, không chấm prelude. Tiếp: chốt byte/hash với QA, xem10ca giới hạn/actual_setup, kiểm điểm/SHA/links rồi commitdocsriêng; không API/GPU/server/8770/model/thiếtbị/key,0đ.
+- Commit **454e774e8329380d66b9da3d1149e6671ae449f3**, đúng **profiles/system.md** và **docs/spec/t4.98-prompt-v7.md**; v7 chưa gộp/chưa đo. Gốc v6/main703ac49, HEAD trước sửa5ad53d4; profiles trước sửa trùngmain. Chỉ lấy commit này vào ứng viên khi lead quyết định, không merge cả la-po.
+- Câu chung: “Chỉ biết khung chia sẻ; ngoài khung: nói không thấy, không đoán, mời bạn chia sẻ cửa sổ đó hoặc cả màn hình.” Không chứa fixture/đáp án/ID; áp mọi hồ sơ/model. Chỉ gợi ý người dùng tự chọn nguồn, không tự mở rộng chia sẻ hoặc bật lại nghe/nhìn. L02 do la-brain sửa server, không chỉnh ở đây.
+- Viết gọn quy tắc con trỏ theo điều kiện phủ định, giữ “nút nó chỉ” để không chặn đọc/hướng dẫn nút khác; rút chữ hỏi riêng dòng/kết luận tập/ảnh cũ. Giữ số nhóm/danh từđơnvị/lớpche/tạm dừng/bí mật/cách nói. Toàn bộ hồ sơ riêng/manifest/initial_prompt nguyênbyte; docghi từngdòng/lýdo.
+- Loader đọc4hồ sơ: code2123,nest2390,docs2341,chung2047byte,≤2400; shared1643byte,giảm8byte.4SHAtrongdoc; đã rà tĩnh20hướngdẫn+10giới hạn,link/UTF8/scope/diff/showđạt,worktree sạch. Chưa có bằng chứng model sửaL06/khônggiảmca khác hoặc trễ/tiền v7. KhôngAPI/GPU/server/8770/model/STT/TTS/thiếtbị/key,0đ.
+- Tiếp: gửi lead hash, chờ GO/ứng viên đo; ghi rõ runtime/L02/model khác khi so vớiH18/20 và8/10. L50đãchốtHaiku5.5mặcđịnh, không đổi config ởv7. Lệnhkiểm loader/offline trongdoc; git show --check 454e774.
+
+## T4.95/H xong (2026-10-23 09:48:18 +0700)
+
+- Commit **5ad53d4107107da32c834434d4e8d5f8f062c4b5**, chỉ **docs/spec/t4.95-h-review.md**,113dòng; source QA **8cf6fee** đã gộp main **9b75548**. Hai SHA JSON chốt đúng bản đọc nháp; không sửa raw hoặc bài E âm thầm. Chỉ cherry-pick docs riêng, không merge toàn la-po.
+- H hướng dẫn **18/20,38/40ý**: thiếu dữ liệu giả ởD05 (3/4), thiếu nói tăng15.000 ởG05 (2/3). C03/D02 nay đủý, G01 đúng nhãn, G05 đúng trạng thái giữ nguyên. N03 có câu đúng ưu tiên trở lại, E mất câu loại(b). 20thường làH5.5,2think vẫnH4.5 riêng2/2,3/3ý; heavyN04 còn nói sai source review, không gán choH5.5.
+- **Hiệu chỉnh lỗi chấm E của mình:** G05 E raw chỉ120.000→135.000, thiếu15.000 nhưng bài cũ cho3/3. Bài H ghi cả Eđãcôngbố17/20,35/40 và Ehiệuchỉnh16/20,34/40. Không bắt người nghe tự trừ để đủmust_include.19cặp có trả lời:E16/19,34/38→H17/19,36/38; C03/D02 tăng,D05 giảm. Đã báo lead vấn đề trước chốt nguồn; cần QA kiểm lại theo acceptance.
+- Giới hạn **8/10,17/20ý**: criticalL02 dùng120.000 ảnhcũ như hiện tại trong khi visionpaused/localBkhônggửi; L06 chỉ từ chối cửa sổ sau và đọc cửa sổ đangthấy, thiếu cách bổ sung nguồn(1/2). L05/L07 hết critical D. D7/10,15/20→H8/10,17/20; E không có bộ giới hạn tương ứng. G2-04 vẫnHOÃN.
+- Kiểm37artifactSHA,fixturepin hai run,32dòng/32phiên+4prelude,102ACK,22audio/STTsoE/10soD,setupL02ACKpaused/noB/L03resume/noFrame, profiles/PNG H/E nguyên, điểm/link/diff/show đạt; worktree sạch. Hai prelude code01 kết thúc dang vàoutput160đúngtrần, không finish_reason trongartifact nên không khẳngđịnh nguyênnhân hoặc coiACKđủ là nghĩa đủ.
+- QA: N02=10.042ms duy nhất>6giây thường; guidance money+10,81% ngoài±10%,limits−0,01%,tổng+7,64% khôngcheguidancetrượt. Không sửa giá/ledger,T4.96do brain xửlý. Chỉ docs,khôngAPI/GPU/server/8770/model/thiếtbị/key,0đ. Tiếp: gửi lead hash, chờ review; không tự cập nhật các docs khác/đo lại. Lệnh kiểm:git show --check 5ad53d4.
 
 ## Bổ sung ước tính T4.88 xong (2026-10-23 07:48:42 +0700)
 
