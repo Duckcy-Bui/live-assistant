@@ -133,3 +133,49 @@ def test_play_time_is_union_split_at_mode_change():
                       {'t_ms': 6400.0, 'mark': 'tts', 'state': 'stopped', 'turn': 1, 'seg': 0},
                       {'t_ms': 9000.0, 'mark': 'tts', 'state': 'start', 'turn': 2, 'seg': 0}]
     assert E.classify(mo)['tai_nghe']['loa_phat_s'] == 0.4, 'phần mở dở trước khi nối lại và cuối trace không tính'
+
+
+def test_open_trace_rejects_symlink_hardlink_and_nonregular(tmp_path, caplog):
+    """Review la-qa R5: không đi theo symlink, từ chối hard link / không phải file thường; đích không bị đổi quyền hay
+    ghi thêm. VoiceSession gặp trace hỏng thì tắt trace, phiên vẫn chạy."""
+    import asyncio
+    import os
+    import stat
+    import pytest
+    from server.voice.session import _open_trace
+    from server.voice.tests.test_session import Rig
+    dich = tmp_path / 'dich.txt'
+    dich.write_text('x', encoding='utf-8')
+    os.chmod(dich, 0o644)
+    link = tmp_path / 'link.jsonl'
+    link.symlink_to(dich)
+    with pytest.raises(ValueError):
+        _open_trace(str(link))
+    cung = tmp_path / 'cung.jsonl'
+    os.link(dich, cung)
+    with pytest.raises(ValueError, match='hard link'):
+        _open_trace(str(cung))
+    with pytest.raises(ValueError):
+        _open_trace(str(tmp_path))                      # thư mục, không phải file
+    assert dich.read_text(encoding='utf-8') == 'x' and stat.S_IMODE(dich.stat().st_mode) == 0o644
+
+    async def go():
+        r = Rig(vad_trace_path=str(link))
+        s = r.make()
+        tr = s._trace
+        await s.close()
+        return tr
+    assert asyncio.run(go()) is None
+    assert any('tắt vad_trace' in m for m in caplog.messages)
+
+
+def test_open_trace_new_parent_dirs_are_0700(tmp_path):
+    import stat
+    from server.voice.session import _open_trace
+    import os
+    os.chmod(tmp_path, 0o755)
+    p = tmp_path / 'a' / 'b' / 'c' / 't.jsonl'
+    _open_trace(str(p)).close()
+    for d in (tmp_path / 'a', tmp_path / 'a' / 'b', tmp_path / 'a' / 'b' / 'c'):
+        assert stat.S_IMODE(d.stat().st_mode) == 0o700, d
+    assert stat.S_IMODE(tmp_path.stat().st_mode) == 0o755, 'thư mục có sẵn không bị đổi quyền'

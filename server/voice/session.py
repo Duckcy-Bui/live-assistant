@@ -32,15 +32,30 @@ def _now_ms() -> float:
 
 
 def _open_trace(path: str):
-    """T1.1: trace đo (chỉ số) mở như log riêng của app: thư mục 0700 (tạo nếu thiếu), file 0600, chỉ append; file có
-    sẵn quyền lỏng hơn thì chmod về 0600 (review la-qa)."""
+    """T1.1: trace đo (chỉ số) mở như log riêng của app: thư mục 0700 (mọi cấp mới tạo), file 0600, chỉ append; file có
+    sẵn quyền lỏng hơn thì chmod về 0600. Không đi theo symlink (O_NOFOLLOW), từ chối file không thường hoặc có hard
+    link (nlink ≠ 1) TRƯỚC khi fchmod/ghi (review la-qa R5); lỗi thì đóng fd và ném ValueError."""
     import os
-    folder = os.path.dirname(path) or '.'
-    os.makedirs(folder, mode=0o700, exist_ok=True)
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
-    if os.fstat(fd).st_mode & 0o077:
-        os.fchmod(fd, 0o600)
-    return os.fdopen(fd, 'a', encoding='utf-8')
+    import stat
+    from pathlib import Path
+    folder = Path(os.path.dirname(path) or '.')
+    for d in reversed([folder, *folder.parents]):
+        if not d.exists():
+            d.mkdir(mode=0o700)
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    except OSError as e:
+        raise ValueError(f'trace: không mở được ({type(e).__name__})') from None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            raise ValueError('trace: không phải file thường hoặc có hard link')
+        if st.st_mode & 0o077:
+            os.fchmod(fd, 0o600)
+        return os.fdopen(fd, 'a', encoding='utf-8')
+    except BaseException:
+        os.close(fd)
+        raise
 
 
 class VoiceSession:
@@ -55,7 +70,12 @@ class VoiceSession:
         self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
         self.utt_turn: int | None = None
         # L-17: một lượt chỉ chốt khi im lặng end_of_turn_silence_ms; ngừng ngắn hơn vẫn là cùng lượt.
-        self._trace = _open_trace(cfg.vad_trace_path) if cfg.vad_trace_path else None
+        self._trace = None
+        if cfg.vad_trace_path:
+            try:
+                self._trace = _open_trace(cfg.vad_trace_path)
+            except ValueError as e:   # trace chỉ để đo: hỏng thì tắt trace, phiên voice vẫn chạy
+                log.warning('%s; tắt vad_trace cho phiên này', e)
         self.vad = StreamingVad(replace(cfg.vad, end_silence_ms=cfg.end_of_turn_silence_ms,
                                         max_utterance_s=cfg.max_turn_s),
                                 on_prob=self._trace_prob if self._trace else None)
