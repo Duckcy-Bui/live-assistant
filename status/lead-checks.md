@@ -261,3 +261,4 @@
 - 14:20 la-post-g2 1fcb191 (T5.77 thêm, voice 376 pass).
 - 14:22 T5.76 f4e870f lọc dấu nháy; yêu cầu frame_request so với khung đã gửi, không lọc A→B→A (thẻ C).
 - 14:23 voice review T5.76: 1 cao (frame_fresh gán nhầm lượt), 2 vừa (age từ received; sót con trỏ 2560/3840 nền tối), 2 thấp → frontend sửa (1)–(4).
+- 14:23 gộp báo cáo G2 sơ bộ (a238c33).
