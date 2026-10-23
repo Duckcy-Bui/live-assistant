@@ -10,12 +10,13 @@ from server.app.turn_log import TurnLog
 class ConnGia:
     def __init__(self):
         self.gui = []
+        self.tts = []
 
     def send_json(self, m):
         self.gui.append(m)
 
-    def send_tts(self, *_a):
-        pass
+    def send_tts(self, turn, *_a):
+        self.tts.append(turn)
 
 
 def _phien(tmp_path=None):
@@ -109,3 +110,42 @@ def test_voice_khong_co_ham_hoac_loi_thi_bao_ma_khong_roi_ket_noi():
         await s.on_tts_preview({"type": "tts_preview", "request_id": "u3", "voice": None})
         assert _cua(s, "tts_preview_result")[-1]["code"] == "error"
     asyncio.run(t())
+
+
+def test_state_cua_luot_mau_co_co_preview_luot_thuong_khong():
+    """Review la-brain L1: FakeVoice như voice thật (voice.md mục 17)."""
+    s = _phien()
+
+    async def t():
+        await s.on_tts_preview({"type": "tts_preview", "request_id": "p1", "voice": None})
+        mau = _cua(s, "tts_preview_result")[-1]["turn"]
+        await asyncio.sleep(0.8)
+        await s.voice.set_state("thinking", mau + 1)                  # lượt thường
+        st = _cua(s, "state")
+        assert [m["preview"] for m in st if m["turn"] == mau] == [True, True]    # speaking rồi idle
+        assert all("preview" not in m for m in st if m["turn"] != mau)
+    asyncio.run(t())
+
+
+def test_dung_phien_hoac_tach_ket_noi_luc_dang_phat_mau_thi_khong_con_goi_am():
+    """Review la-brain M1: set_listening(False) của stop_session/detach hủy mẫu; _send_audio chặn thêm."""
+    async def t(cach):
+        s = _phien()
+        await s.on_tts_preview({"type": "tts_preview", "request_id": "p1", "voice": None})
+        mau = _cua(s, "tts_preview_result")[-1]["turn"]
+        await asyncio.sleep(0.25)                                     # đang phát (0,6 s)
+        assert s.conn.tts and set(s.conn.tts) == {mau}
+        conn = s.conn
+        n = len(conn.tts)
+        if cach == "dung":
+            await s.stop_session("button")
+        else:
+            await s.detach(conn)
+            s.conn = conn                                             # nối lại sớm bằng kết nối khác vẫn không nhận phần còn lại
+            s._preview_conn = object()
+        await asyncio.sleep(0.6)
+        assert len(conn.tts) == n, cach
+        stop = [m for m in conn.gui if m.get("type") == "tts_stop" and m.get("turn") == mau]
+        assert stop and stop[-1]["preview"] is True, cach
+    for cach in ("dung", "tach"):
+        asyncio.run(t(cach))

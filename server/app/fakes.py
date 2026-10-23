@@ -206,9 +206,12 @@ class FakeVoice:
         self._utt_id = getattr(self, "_utt_id", 0)
         self._turn = getattr(self, "_turn", 0)
 
-    async def set_state(self, state: str, turn: int | None = None) -> None:
+    async def set_state(self, state: str, turn: int | None = None, preview: bool = False) -> None:
         self.state = state
-        await self.hooks.send_control({"type": "state", "state": state, "turn": turn, "t_ms": now_ms()})
+        m = {"type": "state", "state": state, "turn": turn, "t_ms": now_ms()}
+        if preview:
+            m["preview"] = True   # T5.93 (review la-brain L1): như voice thật, state của lượt Nghe thử có cờ
+        await self.hooks.send_control(m)
 
     # --- API VoiceSession ---
     async def feed_mic(self, pcm16: bytes, t_ms: float | None = None) -> None:
@@ -273,6 +276,11 @@ class FakeVoice:
         self.listening = on
         if not on:
             self._reset_vad()
+            # Như voice thật (la-voice 23556fb): dừng nghe (dừng phiên, tách kết nối, tạm dừng nghe) thì hủy Nghe thử
+            task = getattr(self, "_preview_task", None)
+            if task is not None and not task.done():
+                asyncio.get_running_loop().create_task(self._huy_mau("user_stop"))
+                self.state = "idle"
 
     def set_stt_prompt(self, prompt: str | None) -> int:
         self.stt_prompt = prompt
@@ -302,7 +310,7 @@ class FakeVoice:
 
         async def phat() -> None:
             h = self.hooks
-            await self.set_state("speaking", turn)
+            await self.set_state("speaking", turn, preview=True)
             await h.send_control({"type": "tts_start", "turn": turn, "seg": 0, "rate": TTS_RATE, "format": "s16le",
                                   "text": text, "preview": True})
             pcm = _sine(600)
@@ -312,7 +320,7 @@ class FakeVoice:
                 await asyncio.sleep(0.1 / self.cfg.speed)
             await h.send_control({"type": "tts_end", "turn": turn, "seg": 0, "samples": len(pcm) // 2, "preview": True})
             if self.state == "speaking":
-                await self.set_state("idle", turn)
+                await self.set_state("idle", turn, preview=True)
         self._preview_turn = turn
         self._preview_task = asyncio.get_running_loop().create_task(phat())   # lưu để interrupt/close hủy được
         return {"ok": True, "turn": turn, "voice": voice}

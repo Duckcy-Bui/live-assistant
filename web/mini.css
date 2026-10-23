@@ -1,3 +1,7 @@
+/* T5.91: font tự host như style.css (CSP font-src 'self'; license trong web/fonts). */
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; font-display: swap; src: url('fonts/BeVietnamPro-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 600; font-display: swap; src: url('fonts/BeVietnamPro-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 700; font-display: swap; src: url('fonts/BeVietnamPro-Bold.ttf') format('truetype'); }
 /* T5.94 cửa sổ "Thu gọn nổi" (L-53 artboard 4). File riêng vì CSP style-src 'self' chặn CSS nội tuyến. */
 :root {
   color-scheme: dark;

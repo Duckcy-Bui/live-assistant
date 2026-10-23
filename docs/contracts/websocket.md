@@ -852,7 +852,8 @@ Máy chủ trả:
 ```
 - `ok: false` kèm `code`: `session_stopped` (phiên đã dừng), `unsupported` (voice chưa có T5.93), `error` (voice lỗi), hoặc mã của voice: `bad_voice`, `bad_text`, `no_local_tts`, `busy`, `rate_limited`, `tts_local_unavailable`, `no_turn`.
 - Chỉ VieNeu trong máy, **0đ**: không tầng shop/Piper, không xin ngân sách, không có tin `cost`. Tối đa 1 lần mỗi 3 s; chỉ khi phiên rảnh. Không qua brain: không có `user_text`, `assistant_done`, dòng log lượt hay mục `history`.
-- `ok: true` mới chỉ là đã nhận. Âm đi như lượt thường: `TTS_OUT` theo `turn`, `state` speaking rồi idle. Mọi `tts_start`/`tts_end` của lượt này có thêm `"preview": true`. Trang báo “Đang phát mẫu…” khi nhận `tts_start` có `preview: true`; không đưa lượt này vào hội thoại hay bảng tiền.
+- `ok: true` mới chỉ là đã nhận. Âm đi như lượt thường: `TTS_OUT` theo `turn`, `state` speaking rồi idle. Mọi tin điều khiển của lượt này (`tts_start`, `tts_end`, `tts_stop`, và `state` từ la-voice 544505d) có thêm `"preview": true`; lượt thường không có trường này.
+- Trang: `tts_start` có `preview` → “Đang phát mẫu…”. `state` có `preview` (hoặc cùng `turn` với `tts_preview_result`) không đổi trạng thái xử lý, lượt hiện tại hay dòng trạng thái. Xoá “Đang phát mẫu…” khi `state` idle của lượt mẫu (trang đã phát xong và báo), khi `tts_stop` có `preview`, hoặc khi Player dừng lượt đó. Không xoá ở `tts_end` (máy chủ mới gửi xong đoạn, trang còn đang phát). Dùng loa thì ô Nghe ghi “Tạm nghỉ khi trợ lý nói” trong lúc phát mẫu. Không đưa lượt này vào hội thoại hay bảng tiền.
 - `turn` lấy từ bộ đếm lượt chung của phiên: lượt sau của người dùng có số lớn hơn.
 - Dừng: `interrupt`/Esc như lượt thường.
 

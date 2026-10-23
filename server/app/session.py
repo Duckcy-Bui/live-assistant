@@ -335,6 +335,12 @@ class AppSession:
         turn = getattr(a, "turn", None)
         if turn is None:
             turn = getattr(a, "turn_id")
+        # T5.93 (review la-brain M1): voice hủy mẫu trong set_listening(False) mà stop_session/detach gọi (la-voice
+        # 23556fb). Lớp chặn thêm ở đây: âm của lượt Nghe thử chỉ đi tới đúng kết nối đã yêu cầu, khi phiên còn chạy.
+        if turn is not None and turn == getattr(self, "_preview_turn", None) and (
+                not self.active or self.conn is not getattr(self, "_preview_conn", None)):
+            self.stats.dropped_preview = getattr(self.stats, "dropped_preview", 0) + 1
+            return
         self.conn.send_tts(turn, a.seg, a.rate, a.pcm)
 
     def _note_frame_reply(self, rid: int, fresh: bool, f: Frame) -> None:
@@ -699,6 +705,8 @@ class AppSession:
         ok = isinstance(kq, dict) and kq.get("ok") is True
         code = None if ok else (kq.get("code") if isinstance(kq, dict) and isinstance(kq.get("code"), str) else "error")
         turn = kq.get("turn") if ok and isinstance(kq.get("turn"), int) else None
+        if turn is not None:
+            self._preview_turn, self._preview_conn = turn, self.conn   # _send_audio chỉ gửi mẫu tới kết nối này
         await self.send({"type": "tts_preview_result", "request_id": rid, "ok": ok, "code": code, "turn": turn})
         return True
 

@@ -17,7 +17,7 @@ import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
-import { taoNguon, moCuaSoNho } from './mini-bridge.js';
+import { taoNguon, moCuaSoNho, CHU as CHU_MINI } from './mini-bridge.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -1137,6 +1137,7 @@ const player = new Player({
   baoDoDung: DO_NOI_CHEN ? (m) => { dem.doNoiChen = [...(dem.doNoiChen ?? []), m].slice(-50); ketNoi.guiJson(m); } : null,
   baoTrangThai: (m) => {
     dem.ttsState[m.state] = (dem.ttsState[m.state] ?? 0) + 1;
+    if (m.state === 'stopped' && luotMau !== null && m.turn === luotMau) caiDat.xongMau();   // T5.93: mẫu bị dừng ở trang
     ketNoi.guiJson(m);
   },
 });
@@ -1222,7 +1223,7 @@ const ketNoi = new KetNoi({
         }
         if (m.state) trangThaiXuLy = m.state;
         nhanGiuThuc(m.keep_awake);
-        caiDat.batDau(m.settings, { quanSat: !!m.observe?.available, ghiNho: !!m.memory?.available });
+        caiDat.batDau(m.settings, { quanSat: !!m.observe?.available, ghiNho: !!m.memory?.available, privacy: m.privacy });   // R08
         dungThu.batDau(m.trial);
         veModel();
         veXuLy();
@@ -1528,7 +1529,7 @@ nguonNho = taoNguon({
 });
 $('btn-thu-gon').onclick = () => {   // phải mở trong sự kiện bấm, nếu không trình duyệt chặn cửa sổ bật lên
   cuaSoNho = moCuaSoNho(MA_TRANG);
-  if (!cuaSoNho) thongBao('Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính.');
+  if (!cuaSoNho) thongBao(CHU_MINI.khongMoDuoc);   // ui-copy 26 (la-po b6639f7)
 };
 window.addEventListener('pagehide', () => nguonNho.dong());
 window.__laCuaSoNho = () => cuaSoNho;   // chỉ cho smoke: đọc cửa sổ thu gọn đã mở (cùng origin)
@@ -1557,6 +1558,7 @@ function capNhatNut() {
   $('o-chu').disabled = !dangChay;
   $('btn-gui-chu').disabled = !dangChay;
   veNghe();
+  veDai();
   // Tên cửa sổ chỉ hiện trên trang, không gửi đi.
   $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${mh.tenNguon || 'cửa sổ đã chọn'}`;
   vePhien();
@@ -1604,6 +1606,8 @@ $('btn-am-thu').onclick = phatAmThu;
 $('tb-loa').textContent = CHU_THIET_BI.loaMacDinh;
 $('btn-tam-nhin').onclick = () => datTamNhin(!mh.tamNhin, true);
 $('btn-tam-nghe').onclick = () => datTamNghe(!mc.tamNghe, true);
+// T5.91 M3: nút trong dải trạng thái gọi đúng hàm của nút cũ
+$('dai-nut').onclick = () => { if (mc.tamNghe) datTamNghe(false, true); else dungTraLoi('button'); };
 $('btn-gui-ngay').onclick = () => layMau({ ep: true, ma: REASON.button });
 $('btn-ghi-thu').onclick = ghiThu;
 $('btn-tai-so-do').onclick = taiSoDo;
@@ -1675,6 +1679,7 @@ function soDo() {
     model: $('den-model').textContent,
     kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },
     quanSat: { available: qs.available, enabled: qs.enabled, ...boBa(), coMoc: !!qs.moc, boMo: qs.boMo, ...qs.cfg },
+    tinhNang: { ...tinhNang },
     demNguoc: cho.turn !== null ? { turn: cho.turn, conMs: Math.round(cho.commitAtTrang - Date.now()) } : null,
   };
 }

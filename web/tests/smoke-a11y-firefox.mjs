@@ -104,17 +104,18 @@ try {
     await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Trợ lý trả lời: Mình nghe: thử bàn phím')", 10));
   ghi('vùng đọc là aria-live polite, nguyên khối; danh sách hội thoại không tự đọc từng mẩu',
     await chay("(d => d.getAttribute('aria-live') === 'polite' && d.getAttribute('aria-atomic') === 'true')(document.getElementById('doc-hoi-thoai')) && !document.getElementById('hoi-thoai').hasAttribute('aria-live')"));
-  await chay("window.__laDieuKhien.noiGia(1500); true");
-  ghi('vùng đọc: đọc một lần lúc bắt đầu chờ "Đang chờ bạn nói tiếp…"',
-    await choDen("document.getElementById('doc-hoi-thoai').textContent.startsWith('Đang chờ bạn nói tiếp')", 6));
-  // Đếm ngược chỉ còn ~1 s (end_silence 1500 − early_stt 450). Review la-qa d58be0e: không dùng nhiều lượt BiDi trong
-  // khoảng đó. Trong MỘT lần chạy trên trang: chờ đếm ngược của lượt đang chờ (conMs > 0, khung hiện), rồi liền một mạch
-  // thử 5 phím không bị chặn, bấm chuột "Phát âm thử" (T4.65), Space từ chỗ focus hiện tại. Hết hạn thì báo HỎNG.
+  // Đếm ngược chỉ còn ~1 s (end_silence 1500 − early_stt 450). Review la-qa d58be0e + b8d789d: kích nói giả, chờ đếm
+  // ngược và bấm đều trong MỘT lần chạy trên trang (không có lượt BiDi nào xen giữa): thử 5 phím không bị chặn, bấm chuột
+  // "Phát âm thử" (T4.65), Space từ chỗ focus hiện tại. Hết hạn thì báo HỎNG, không thử lại.
   const dn = JSON.parse(await chay(`new Promise((xong) => {
+    const truocNoi = window.__laSoDo().dem;
+    window.__laDieuKhien.noiGia(1500);
     const t0 = Date.now();
     const thu = () => {
       const d = window.__laSoDo().demNguoc;
-      if (d && d.conMs > 0 && !document.getElementById('dem-nguoc').hidden) {
+      // vùng đọc đặt chữ sau 50 ms (docChoTrinhDoc): chờ cả chữ "Đang chờ bạn nói tiếp" trong cùng vòng chờ
+      const docCho = document.getElementById('doc-hoi-thoai').textContent;
+      if (d && d.conMs > 0 && !document.getElementById('dem-nguoc').hidden && docCho.startsWith('Đang chờ bạn nói tiếp')) {
         const truoc = window.__laSoDo().dem;
         const chanPhim = (e, key) => { const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }); e.dispatchEvent(ev); return ev.defaultPrevented; };
         const khongChan = [['#btn-tam-nghe', ' '], ['#btn-tam-nghe', 'Enter'], ['#kiem-tb > summary', ' '], ['#ho-so', 'Enter'], ['#tai-nghe', ' ']]
@@ -125,20 +126,21 @@ try {
         const focus = document.activeElement?.id || document.activeElement?.tagName;
         const chanSpace = chanPhim(document.activeElement || document.body, ' ');
         const sau = window.__laSoDo().dem;
-        xong(JSON.stringify({ turn: d.turn, conMs: d.conMs, khongChan, boFocus, focus, chanSpace,
-          guiNgay: sau.guiNgay - truoc.guiNgay, xongTruoc: truoc.xong }));
+        xong(JSON.stringify({ turn: d.turn, conMs: d.conMs, docCho, khongChan, boFocus, focus, chanSpace,
+          guiNgay: sau.guiNgay - truoc.guiNgay, xongTruoc: truocNoi.xong }));
       } else if (Date.now() - t0 > 6000) xong(JSON.stringify({ hetHan: true, demNguoc: d }));
       else setTimeout(thu, 10);
     };
     thu();
   })`));
   const coDem = !dn.hetHan;
+  ghi(`vùng đọc: đọc một lần lúc bắt đầu chờ "${dn.docCho}"`, coDem && dn.docCho.startsWith('Đang chờ bạn nói tiếp'));
   ghi(`đang đếm ngược (lượt ${dn.turn}, còn ${dn.conMs} ms): không chặn Enter/Space trên nút, summary, ô chọn ${JSON.stringify(dn.khongChan ?? dn)}`,
     coDem && dn.khongChan.length === 0);
   ghi('T4.65: sau cú bấm chuột, nút "Phát âm thử" không còn giữ focus', coDem && dn.boFocus);
   ghi(`đang đếm ngược: Space từ chỗ focus hiện tại (${dn.focus}) → gửi ngay đúng 1 lần`, coDem && dn.chanSpace && dn.guiNgay === 1);
-  // Lời của đúng lượt đó được chốt (gửi ngay và tự chốt đều ẩn đếm ngược, nên chờ chữ final của lượt này)
-  const daChot = coDem && await choDen(`!!document.querySelector('#hoi-thoai li.user[data-turn="${dn.turn}"]')
+  // Lời của đúng lượt đó đã chốt: chữ final (span không có lớp .tam) của lượt này, và vùng đọc "Bạn nói: …"
+  const daChot = coDem && await choDen(`(s => !!s && !!s.textContent)(document.querySelector('#hoi-thoai li.user[data-turn="${dn.turn}"] > span:not(.tam)'))
     && document.getElementById('doc-hoi-thoai').textContent.startsWith('Bạn nói: ')`, 8);
   ghi(`vùng đọc: "Bạn nói: …" khi lời nói của lượt ${dn.turn} được chốt`, daChot);
 
@@ -146,16 +148,26 @@ try {
   const truocXong = daChot && await choDen(`window.__laSoDo().dem.xong > ${dn.xongTruoc ?? 0} && !window.__laSoDo().loaDangKeu
     && document.getElementById('den-xu-ly').textContent !== 'Đang trả lời…'`, 15);
   ghi(`lượt ${dn.turn} trả lời xong trước khi hỏi câu dài`, truocXong);
-  if (truocXong) await chay("document.getElementById('o-chu').value = 'kể dài'; document.getElementById('form-chu').requestSubmit(); true");
-  const dangTraLoi = truocXong && await choDen(`[...document.querySelectorAll('#hoi-thoai li.user')].some((l) => Number(l.dataset.turn) > ${dn.turn ?? 0})
-    && document.getElementById('den-xu-ly').textContent.startsWith('Đang trả lời')`, 8);
-  const escChon = dangTraLoi ? JSON.parse(await chay(`(() => {
-    const ev = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
-    document.getElementById('ho-so').dispatchEvent(ev);
-    return JSON.stringify({ chan: ev.defaultPrevented, xuLy: document.getElementById('den-xu-ly').textContent });
-  })()`)) : null;
-  ghi(`Esc trên ô chọn hồ sơ không hủy câu trả lời ${JSON.stringify(escChon)}`, !!escChon && !escChon.chan && escChon.xuLy.startsWith('Đang trả lời'));
-  ghi('Esc trên nền trang → "Đã hủy câu trả lời"', dangTraLoi && await chan('body', 'Escape') && await choDen("document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời'", 5));
+  // Gửi câu dài, chờ lượt mới đang trả lời, rồi Esc trên ô chọn + chụp trạng thái + Esc trên nền trang trong cùng callback
+  const esc = truocXong ? JSON.parse(await chay(`new Promise((xong) => {
+    document.getElementById('o-chu').value = 'kể dài'; document.getElementById('form-chu').requestSubmit();
+    const t0 = Date.now();
+    const thu = () => {
+      const luot = Math.max(0, ...[...document.querySelectorAll('#hoi-thoai li.user')].map((l) => Number(l.dataset.turn)));
+      if (luot > ${dn.turn ?? 0} && document.getElementById('den-xu-ly').textContent.startsWith('Đang trả lời')) {
+        const escTren = (e) => { const ev = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }); e.dispatchEvent(ev); return ev.defaultPrevented; };
+        const chanChon = escTren(document.getElementById('ho-so'));
+        const xuLyChon = document.getElementById('den-xu-ly').textContent;
+        const chanNen = escTren(document.body);
+        xong(JSON.stringify({ luot, chanChon, xuLyChon, chanNen }));
+      } else if (Date.now() - t0 > 8000) xong(JSON.stringify({ hetHan: true }));
+      else setTimeout(thu, 10);
+    };
+    thu();
+  })`)) : { hetHan: true };
+  ghi(`Esc trên ô chọn hồ sơ không hủy câu trả lời (lượt ${esc.luot}) ${JSON.stringify(esc)}`, !esc.hetHan && !esc.chanChon && esc.xuLyChon.startsWith('Đang trả lời'));
+  ghi(`Esc trên nền trang → "Đã hủy câu trả lời" (lượt ${esc.luot})`, !esc.hetHan && esc.chanNen
+    && await choDen("document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời'", 5));
   ghi('meter mức micro có aria-valuenow/valuetext', await chay("(m => m.getAttribute('role') === 'meter' && m.hasAttribute('aria-valuenow') && /^(Chưa có số đo|Mức âm rất thấp|-?\\d+ đề xi ben so với mức tối đa)$/.test(m.getAttribute('aria-valuetext')))(document.getElementById('tb-vach-mic'))"));
   ghi(`không có lỗi trong console trang`, loiTrang.length === 0);
   if (loiTrang.length) console.log(loiTrang.join('\n'));

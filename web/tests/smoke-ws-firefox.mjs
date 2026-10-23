@@ -157,6 +157,9 @@ try {
   ghi(`T5.91: bố cục hai cột (cửa sổ ${boCuc.rong}px: trái ${Math.round(boCuc.trai)}, phải ${Math.round(boCuc.phai)})`,
     boCuc.xemTruoc && boCuc.dieuKhien && boCuc.micro && boCuc.hoiThoai
     && (boCuc.rong < 900 ? boCuc.trenPhai > boCuc.trenTrai : boCuc.phai > boCuc.trai && Math.abs(boCuc.trenPhai - boCuc.trenTrai) < 2));
+  // la-po R08 (la-voice 19842c2): câu riêng tư giọng trong Cài đặt lấy theo chuỗi giọng thật (ở đây: chế độ giả)
+  ghi(`R08: riêng tư giọng trong Cài đặt "${await chu('cd-rieng-tu-giong')}"`,
+    (await chu('cd-rieng-tu-giong')).includes('chế độ giả') && !(await chu('cd-rieng-tu-giong')).includes('ShopAIKey'));
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
     await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt.'"));
@@ -239,6 +242,42 @@ try {
   ghi(`nút Hủy không dừng phiên (phiên ${s.phien}/${s.mayChuPhien}, micro mở ${s.micro.dangMo}, chia sẻ ${s.manHinh.dangChiaSe}, loa ${s.loaDangKeu})`,
     s.phien === 'active' && s.mayChuPhien === 'active' && s.micro.dangMo && s.manHinh.dangChiaSe && !s.loaDangKeu);
   await chay("window.__laDieuKhien.datTamNghe(false, true); true");
+
+  // T5.91 M3: dải trạng thái lượt (artboard 2, ui-copy 26). Cấu hình smoke: half_duplex (dùng loa), chốt câu 1,5 s.
+  const dai = async () => JSON.parse(await chay(`JSON.stringify((d => ({ an: d.hidden, sac: d.dataset.sac,
+    tieuDe: document.getElementById('dai-tieu-de').textContent, moTa: document.getElementById('dai-mo-ta').textContent,
+    nut: document.getElementById('dai-nut').hidden ? null : document.getElementById('dai-nut').textContent }))(document.getElementById('dai-trang-thai')))`));
+  const coNghe = await choDen("document.getElementById('dai-tieu-de').textContent === 'Đang nghe' && !window.__laSoDo().loaDangKeu", 10);
+  const dNghe = await dai();
+  ghi(`T5.91: dải "${dNghe.tieuDe}" — "${dNghe.moTa}"`, coNghe && !dNghe.an && dNghe.sac === 'nghe' && dNghe.nut === null
+    && dNghe.moTa === 'Nói xong, im khoảng 2 giây để gửi. Muốn gửi sớm, bấm Gửi ngay.');
+  await chay("document.getElementById('btn-tam-nghe').click(); true");
+  const coTam = await choDen("document.getElementById('dai-tieu-de').textContent === 'Đã tạm dừng nghe'", 3);
+  const dTam = await dai();
+  await chay("document.getElementById('dai-nut').click(); true");
+  ghi(`T5.91: dải "${dTam.tieuDe}" — "${dTam.moTa}", nút "${dTam.nut}" bật lại nghe`, coTam && dTam.sac === 'tam'
+    && dTam.moTa === 'Lời nói lúc này không thành câu hỏi. Phiên vẫn bật.' && dTam.nut === 'Tiếp tục nghe'
+    && await choDen("document.getElementById('btn-tam-nghe').textContent === 'Tạm dừng nghe' && document.getElementById('dai-tieu-de').textContent === 'Đang nghe'", 3));
+  // Đang nói: thử cả dùng loa (la-po R01: ô Nghe "Tạm nghỉ khi trợ lý nói") và tai nghe (nói chen), rồi trả lại tai nghe
+  const datTaiNghe = async (bat) => {
+    await chay(`((c) => { c.checked = ${bat}; c.dispatchEvent(new Event('change')); return true; })(document.getElementById('tai-nghe'))`);
+    return choDen(`window.__laSoDo().tinhNang.barge_in === ${bat}`, 5);
+  };
+  for (const [taiNghe, moTa, nghe] of [[false, 'Bấm Hủy câu trả lời hoặc Esc để ngừng lời này.', 'Tạm nghỉ khi trợ lý nói'],
+    [true, 'Bạn có thể nói chen, hoặc bấm Hủy câu trả lời hay Esc.', 'Đang nghe']]) {
+    const daDoi = await datTaiNghe(taiNghe);
+    await choDen("!window.__laSoDo().loaDangKeu && document.getElementById('dai-tieu-de').textContent === 'Đang nghe'", 10);
+    await chay("document.getElementById('o-chu').value = 'kể dài'; document.getElementById('form-chu').requestSubmit(); true");
+    const coNoi = await choDen("document.getElementById('dai-tieu-de').textContent === 'Đang nói'", 10);
+    const dNoi = await dai();
+    const ngheKhiNoi = await chu('den-nghe');
+    ghi(`T5.91: dải "${dNoi.tieuDe}" (${taiNghe ? 'tai nghe' : 'loa'}) — "${dNoi.moTa}"; ô Nghe "${ngheKhiNoi}"`, daDoi && coNoi && dNoi.sac === 'noi'
+      && dNoi.moTa === moTa && dNoi.nut === 'Hủy câu trả lời' && ngheKhiNoi === nghe);
+    await chay("document.getElementById('dai-nut').click(); true");
+    ghi(`T5.91: nút Hủy câu trả lời trong dải (${taiNghe ? 'tai nghe' : 'loa'}) gọi đúng hàm Hủy, không dừng phiên`,
+      await choDen("document.getElementById('den-xu-ly').textContent === 'Đã hủy câu trả lời' && window.__laSoDo().mayChuPhien === 'active'", 5)
+      && await choDen("document.getElementById('den-nghe').textContent === 'Đang nghe'", 5));
+  }
 
   // T5.4: phím tắt GNOME qua bin/la-ctl → controls by "shortcut" → trang đổi trạng thái
   ghi(`la-ctl listen pause: "${laCtl('listen', 'pause')}"`, true);
