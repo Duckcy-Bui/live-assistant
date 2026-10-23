@@ -286,6 +286,16 @@ try {
       && await choDen("document.getElementById('den-nghe').textContent === 'Đang nghe'", 5));
   }
 
+  // la-po audit 2fd0b6e: micro bị đóng, lần mở lại đầu lỗi → "Micro chưa sẵn sàng", phiên vẫn bật; mở lại được → "Đang nghe"
+  const daGiaLap = await chay('window.__laDieuKhien.giaLapMatMicro(1)');
+  const matMic = daGiaLap === true && await choDen("document.getElementById('dai-tieu-de').textContent === 'Micro chưa sẵn sàng.' && document.getElementById('den-nghe').textContent === 'Micro chưa sẵn sàng'", 3);
+  const dMat = await dai();
+  const phienKhiMat = (await soDo()).mayChuPhien;
+  ghi(`mất micro, mở lại lỗi → dải "${dMat.tieuDe} ${dMat.moTa}", ô Nghe "${await chu('den-nghe')}", phiên ${phienKhiMat}`,
+    matMic && dMat.sac === 'canh-bao' && dMat.moTa === 'Đang thử mở lại; phiên vẫn bật.' && phienKhiMat === 'active');
+  ghi('mở lại micro được → dải và ô Nghe về "Đang nghe", micro mở',
+    await choDen("document.getElementById('dai-tieu-de').textContent === 'Đang nghe' && document.getElementById('den-nghe').textContent === 'Đang nghe' && window.__laSoDo().micro.dangMo", 8));
+
   // T5.4: phím tắt GNOME qua bin/la-ctl → controls by "shortcut" → trang đổi trạng thái
   ghi(`la-ctl listen pause: "${laCtl('listen', 'pause')}"`, true);
   ghi('phím tắt: trang hiện "Đã tạm dừng nghe", nút "Tiếp tục nghe"',

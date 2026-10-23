@@ -539,6 +539,8 @@ function noiGia(ms) {
 }
 
 async function batMicro() {
+  // Chỉ cho smoke (giaLapMoMicroLoi): giả lập lần mở micro bị lỗi để kiểm trạng thái "Micro chưa sẵn sàng".
+  if (mc.thuLoiMo > 0) { mc.thuLoiMo--; throw new DOMException('giả lập', 'NotReadableError'); }
   mc.stream = GIA
     ? await nguonMicroGia()
     : await navigator.mediaDevices.getUserMedia({
@@ -574,6 +576,7 @@ async function micBiDong() {
   const tamNghe = mc.tamNghe;
   nhatKy('Micro bị đóng; đang mở lại…');
   tatMicro();
+  veNghe(); veDai(); nguonNho?.phat();   // la-po audit 2fd0b6e: không còn mời "Đang nghe" khi chưa có micro
   for (; phien === 'active' && lanMoLaiMic < 20; lanMoLaiMic++) {
     try {
       await batMicro();
@@ -584,6 +587,7 @@ async function micBiDong() {
       return;
     } catch (e) {
       thongBao(cauLoiMicro(e));
+      veNghe(); veDai();
       await new Promise((r) => setTimeout(r, 3000));
     }
   }
@@ -836,13 +840,15 @@ function veModel() {
 
 // Ô Nghe (la-po R01, review la-voice T1): dùng loa (không nói chen) thì micro nghỉ khi trợ lý đang nói, kể cả mẫu Nghe thử.
 function veNghe() {
-  $('den-nghe').textContent = !mc.stream ? (mc.soGoi ? 'Đã dừng phiên' : 'Chưa bắt đầu') : mc.tamNghe ? 'Đã tạm dừng nghe'
+  $('den-nghe').textContent = !mc.stream ? (phien === 'active' ? 'Micro chưa sẵn sàng' : mc.soGoi ? 'Đã dừng phiên' : 'Chưa bắt đầu')
+    : mc.tamNghe ? 'Đã tạm dừng nghe'
     : !tinhNang.barge_in && (trangThaiXuLy === 'speaking' || dangPhatMau) ? 'Tạm nghỉ khi trợ lý nói' : 'Đang nghe';
 }
 
 // T5.91 M3: dải trạng thái lượt trên khung hội thoại (artboard 2, ui-copy 26). Chữ và màu cùng đổi.
 function moTaDai() {
   if (phien !== 'active' || !ketNoi.sanSang) return null;
+  if (!mc.stream) return { sac: 'canh-bao', tieuDe: 'Micro chưa sẵn sàng.', moTa: 'Đang thử mở lại; phiên vẫn bật.' };   // la-po audit 2fd0b6e
   if (mucTranHienTai() === 'cham') return { sac: 'canh-bao', tieuDe: 'Đã chạm trần tiền.', moTa: 'Phiên vẫn bật nhưng chưa thể trả lời.' };
   if (mc.tamNghe) return { sac: 'tam', tieuDe: 'Đã tạm dừng nghe', moTa: 'Lời nói lúc này không thành câu hỏi. Phiên vẫn bật.', nut: 'Tiếp tục nghe' };
   if (cho.turn !== null) {
@@ -1739,6 +1745,14 @@ window.__laDieuKhien = {
   batDau, dungPhien, dungTraLoi, datTamNhin, datTamNghe, noiGia,
   // Chỉ cho test: giả lập hệ thống đóng chia sẻ (track 'ended' như khi bấm "Dừng chia sẻ" của GNOME).
   giaLapDongChiaSe: () => chiaSeBiDong(),
+  // Chỉ cho test: như track micro 'ended' (gọi thẳng micBiDong), `soLanLoi` lần mở lại đầu bị lỗi. Xong thì không để lại
+  // lần lỗi nào cho lần bật micro sau. Trả false nếu không ở trạng thái micBiDong xử lý (phiên không chạy / không có micro).
+  giaLapMatMicro: (soLanLoi = 0) => {
+    if (phien !== 'active' || !mc.stream) return false;
+    mc.thuLoiMo = soLanLoi;
+    micBiDong().finally(() => { mc.thuLoiMo = 0; });
+    return true;
+  },
   // Chỉ cho test (T5.83): giả lập getSettings() ({displaySurface, mediaSource}) để thử chặn Xác nhận thẻ và nhắc nguồn.
   giaLapLoaiNguon: (st) => {
     const ln = loaiNguon(st);
