@@ -120,3 +120,7 @@ button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 /* T5.31: khả năng truy cập */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 :where(button, input, select, textarea, summary, a, [tabindex]):focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+
+/* T5.83: đánh dấu thẻ G2 (chỉ khi ?do_g2=1) */
+.g2-cau-tiep { margin: 4px 0; font-weight: 600; }
+#g2-ban-chep { box-sizing: border-box; width: 100%; font: 0.9em monospace; padding: 4px 6px; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: var(--chu); }

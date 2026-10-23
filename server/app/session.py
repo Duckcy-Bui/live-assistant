@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Protocol
 
 from . import protocol as P
+from .card_mark import CardMarks
 from .health_log import HealthLog
 from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 
@@ -295,6 +296,7 @@ class AppSession:
         self._active_since: float | None = None    # monotonic lúc phiên bật (T5.56: thời gian phiên)
         self._budget_logged: set[tuple[str, str]] = set()   # (code, ngày) đã ghi health
         self.settings_applied: dict = {}     # T5.24: khoá cài đặt → "now" | "pending" | "error" (Hub ghi)
+        self.cards = CardMarks()             # T5.83: đánh dấu thẻ G2 (arm một lần, chụp lúc user.speech_start)
 
     # --- dùng chung cho voice/brain ---
     def next_turn(self) -> int:
@@ -320,7 +322,8 @@ class AppSession:
             tt = self.turn_timing(turn) if isinstance(turn, int) else None
             if tt is not None and msg.get("type") == "assistant_done":
                 tt = {**tt, **self._frame_info(turn)}
-            self.turn_log.write(self.id, msg, tt)
+            # T5.83: nhãn thẻ đã chụp lúc speech_start của lượt (cost muộn vẫn lấy bản chụp đó); null = UNMARKED.
+            self.turn_log.write(self.id, msg, tt, self.cards.acceptance_for(turn))
 
     async def _send_audio(self, a: Any) -> None:
         if self.conn is None:
@@ -501,6 +504,7 @@ class AppSession:
             self.health("session_stop", by=by, active_s=self.active_seconds())
             self._active_since = None
         self.active = False
+        self.cards.disarm()              # T5.83: phiên sau phải xác nhận thẻ lại
         if self.on_active_change:
             await self.on_active_change()
         self.voice.set_listening(False)
@@ -511,6 +515,7 @@ class AppSession:
 
     async def start_session(self, msg: dict, by: str = "button") -> None:
         self.active = True
+        self.cards.disarm()              # T5.83: phiên mới không mang marker của trước đó
         self.mark_active(by)
         await self._apply_page_state(msg, by)
         await self.brain.on_client({"type": "session_start", "by": by})
@@ -585,6 +590,7 @@ class AppSession:
         conn.on_tts_sent = self._on_tts_sent
         self.conn = conn
         self.detached_mono = None
+        self.cards.disarm()              # T5.83: welcome mới → xác nhận thẻ lại; nhãn đã chụp của các lượt giữ nguyên
         self.active = hello.get("session", "active") != "stopped"
         self._apply_audio_device(hello.get("audio_device") or {"headphones": False})
         await self._apply_page_state(hello, "page")
@@ -594,6 +600,7 @@ class AppSession:
             return
         self.conn = None
         self.detached_mono = time.monotonic()
+        self.cards.disarm()              # T5.83: mất kết nối → bỏ arm
         self._drop_frames()
         self.voice.set_listening(False)
         await self.brain.on_disconnect()
@@ -655,6 +662,23 @@ class AppSession:
         else:
             self.stats.frames_unchanged_rejected += 1
         fut.set_result(f if ok else None)
+
+    async def on_card_mark(self, msg: dict) -> bool:
+        """T5.83 card_mark → card_mark_result. Trả False nếu request_id sai (tầng /ws báo bad_packet).
+        Không chuyển cho brain: mã thẻ không vào prompt LLM."""
+        kq = self.cards.handle(msg, self.active)
+        if kq is None:
+            return False
+        await self.send({"type": "card_mark_result", "request_id": msg["request_id"], **kq})
+        return True
+
+    def history_with_acceptance(self, m: dict) -> dict:
+        """T5.83: tin history lúc nối lại thêm `acceptance` cho từng mục (null = UNMARKED), để bản chép hội thoại
+        của trang giữ nhãn đã chụp. Tin khác giữ nguyên."""
+        if not isinstance(m, dict) or m.get("type") != "history" or not isinstance(m.get("items"), list):
+            return m
+        return {**m, "items": [{**it, "acceptance": self.cards.acceptance_for(it.get("turn"))}
+                               if isinstance(it, dict) else it for it in m["items"]]}
 
     async def on_memory(self, msg: dict) -> bool:
         """memory_request (websocket.md 4.15 v2): kiểm phong bì rồi chuyển nguyên cho brain, kể cả sau Dừng phiên.
@@ -756,6 +780,10 @@ class AppSession:
                 self._utt_turn[utt] = turn
                 while len(self._utt_turn) > self.MAX_TURNS_KEPT:
                     self._utt_turn.popitem(last=False)
+                # T5.83: chụp marker đang arm vào lượt rồi bỏ arm; trang cần biết để gắn nhãn vào bản chép hội thoại.
+                acc = self.cards.capture(turn)
+                if acc is not None:
+                    await self.send({"type": "card_turn", "turn": turn, "acceptance": acc})
                 # L-03: voice chỉ phát sự kiện; tầng /ws xin khung mới lúc người dùng bắt đầu nói.
                 self.request_frame_nowait("user_spoke")
             if t == "voice.notice" and ev.get("code") == "provider_fallback":

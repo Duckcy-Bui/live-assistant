@@ -73,6 +73,26 @@
     <p id="thong-bao" class="thong-bao" role="status"></p>
   </section>
 
+  <section id="the-g2" class="khoi" aria-labelledby="tieu-de-the-g2" hidden>
+    <h2 id="tieu-de-the-g2">Đánh dấu thẻ G2</h2>
+    <p class="ghi-chu">Chọn thẻ hoặc lượt phụ, bấm “Xác nhận thẻ”, chờ xác nhận rồi mới hỏi. Không đọc mã thẻ thành tiếng. Mỗi lần xác nhận chỉ gắn cho một câu hỏi.</p>
+    <p id="g2-ma-buoi" class="ghi-chu"></p>
+    <div class="nut">
+      <label for="g2-the">Thẻ hoặc lượt phụ</label>
+      <select id="g2-the"></select>
+      <button id="g2-xac-nhan" type="button" disabled>Xác nhận thẻ</button>
+      <button id="g2-bo-nhan" type="button" disabled title="Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên.">Bỏ nhãn</button>
+    </div>
+    <p id="g2-cau-tiep" class="g2-cau-tiep" role="status">Chưa đánh dấu</p>
+    <p id="g2-trang-thai" class="ghi-chu" role="status"></p>
+    <div class="nut">
+      <button id="g2-chep" type="button">Chép hội thoại (JSON)</button>
+    </div>
+    <p class="ghi-chu">Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ.</p>
+    <p id="g2-chep-chu" class="thong-bao" role="status"></p>
+    <textarea id="g2-ban-chep" readonly hidden rows="8" aria-label="Bản chép hội thoại (JSON)"></textarea>
+  </section>
+
   <section id="dung-thu" class="khoi" aria-labelledby="tieu-de-dung-thu" hidden>
     <h2 id="tieu-de-dung-thu">Nhật ký dùng thử</h2>
     <p class="ghi-chu">Bấm khi bắt đầu dùng thật hoặc nghỉ, ghi mỗi lần phải cứu app bằng tay và sự cố. Nhật ký lưu thời điểm bạn bấm và ghi chú tự nhập; không tự chép nội dung hội thoại.</p>

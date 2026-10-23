@@ -393,6 +393,7 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
   {"turn": 12, "role": "assistant", "text": "…", "interrupted": false}]}
 ```
 Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh sách này. Cùng lúc, tin `cost` sau `welcome` mang `rows` (mục 4.8) để trang dựng lại bảng tiền; dòng tiền có thể còn lượt cũ hơn 20 lượt của `history`.
+T5.83: tầng /ws thêm vào mỗi mục khoá `acceptance` (nhãn thẻ G2 đã chụp của lượt, 6 khoá, hoặc `null`; mục 4.20).
 
 ### 4.10 Thông báo và lỗi
 **`notice`** (máy chủ → trang):
@@ -790,6 +791,51 @@ Khung "Nhật ký dùng thử" trên trang: mặc định ẩn, bật trong Cài
 - Khoảng chưa bấm Nghỉ được tính tới lúc báo cáo và đánh dấu `use_open` để người đọc xác nhận lại.
 - Không có lần cứu tay nào và chưa bấm "đã kiểm" thì báo cáo ghi "chưa ghi (không coi là 0)".
 
+### 4.20 Đánh dấu thẻ G2 (T5.83; plan la-qa `bench/T5.81-PLAN.md`, chốt lead 15:13 ngày 23/10)
+Chỉ để chấm buổi G2 bù. Trang chỉ hiện khung khi URL có **`?do_g2=1`**; không có thì trang như cũ (khung ẩn, không gửi `card_mark`). Máy chủ luôn nhận `card_mark`. Mã thẻ **không** chuyển cho brain, không vào prompt LLM hay khung hình; chỉ vào log lượt (`acceptance`, `server/app/README.md`) và bản chép hội thoại của trang. Mã: `server/app/card_mark.py`, `web/g2-card.js`; câu chữ ui-copy mục 25.
+
+**`card_mark`** (trang → máy chủ):
+```json
+{"type": "card_mark", "request_id": "cm-mh3k2x-1a2b3c", "action": "mark", "kind": "card", "run_id": "g2-bu-20261023",
+ "card_id": "R1-A", "auxiliary_id": null, "card_attempt_id": "R1-A-1"}
+{"type": "card_mark", "request_id": "cm-mh3k2y-4d5e6f", "action": "mark", "kind": "auxiliary", "run_id": "g2-bu-20261023",
+ "card_id": null, "auxiliary_id": "think_ky", "card_attempt_id": "think_ky-1"}
+{"type": "card_mark", "request_id": "cm-mh3k2z-7a8b9c", "action": "clear"}
+```
+- `request_id`, `run_id`, `card_attempt_id`: chuỗi `[A-Za-z0-9_-]{1,64}`. Thiếu hoặc sai `request_id` thì máy chủ báo `notice bad_packet`, không có `card_mark_result`.
+- `action`: `"mark"` (mặc định) hoặc `"clear"` (chỉ cần `request_id`).
+- `kind`: `"card"` (mặc định) thì `card_id` thuộc 30 mã `R1-A`…`R3-J` của `tests/fixtures/g2/owner-turns.csv` và `auxiliary_id` null/thiếu. `"auxiliary"` thì `card_id` null/thiếu và `auxiliary_id` thuộc `cursor_y`, `cursor_x_return`, `think_ky`, `think_ki`, `cancel` (lượt phụ ngoài 30 thẻ: con trỏ sang Y, về lại X sau R1-C; Nghĩ kỹ; Nghĩ kĩ; thử Hủy).
+- Trang: `run_id` lấy từ `?run_id=`, không có thì `g2-bu-<YYYYMMDD>` (giờ máy); `?run_id=` sai dạng thì không gửi. `card_attempt_id` = `<card_id|auxiliary_id>-<n>`, `n` đếm theo `run_id` trong `localStorage`, nên tải lại trang không trùng.
+
+**`card_mark_result`** (máy chủ → trang):
+```json
+{"type": "card_mark_result", "request_id": "cm-mh3k2x-1a2b3c", "ok": true, "marker_id": "m_9f3c1a2b4d5e6f70", "code": null}
+{"type": "card_mark_result", "request_id": "cm-mh3k2z-7a8b9c", "ok": true, "marker_id": null, "code": null}
+```
+- Đặt nhãn thành công: máy chủ cấp `marker_id` (chuỗi mờ, `m_` + 16 hex) và **arm** marker đó, thay marker đang arm (nếu có). Bỏ nhãn thành công: `marker_id: null`, hết arm.
+- Lỗi: `ok: false`, `marker_id: null`, `code` là một trong `bad_action`, `bad_kind`, `unknown_card` (card_id ngoài 30 mã, hoặc kind auxiliary mà có card_id), `unknown_auxiliary` (auxiliary_id ngoài 5 mã, hoặc kind card mà có auxiliary_id), `bad_run_id`, `bad_attempt_id`, `session_stopped` (phiên đang dừng), `duplicate_request`. Lỗi không đổi trạng thái arm.
+- Lặp `request_id` không tạo marker mới, không đổi trạng thái: cùng nội dung và trạng thái arm vẫn như ngay sau lần đầu thì máy chủ gửi lại đúng kết quả cũ; còn lại `duplicate_request`. Máy chủ nhớ 256 `request_id` gần nhất của phiên.
+- Trang chỉ coi là đã xác nhận khi ACK đúng `request_id` đang chờ, `ok: true` và có `marker_id` (bỏ nhãn: `marker_id: null`). Chờ quá 3 s thì báo chưa chắc, mở lại nút; ACK muộn của đúng request đó vẫn được nhận.
+
+**Arm dùng một lần.** Lúc `user.speech_start` cấp `(session_id, turn)`, máy chủ chụp marker đang arm vào lượt rồi **bỏ arm**: câu sau, kể cả nói chen, không thừa kế nhãn. `user.speech_start` sau của cùng lượt không ghi đè bản chụp và không tiêu marker mới. Lượt bị bỏ (STT loại) không tự trả lại marker; muốn hỏi lại phải xác nhận lần mới (`card_attempt_id` mới). Lượt do gõ chữ (`text_in`) và lượt tự quan sát không qua `user.speech_start` nên luôn UNMARKED. Máy chủ bỏ arm khi: gắn kết nối mới (`welcome`), mất kết nối, `session_start`, `session_stop`. Nhãn đã chụp của các lượt giữ nguyên qua kết nối lại (tối đa 512 lượt gần nhất của phiên).
+
+**`card_turn`** (máy chủ → trang), gửi ngay lúc chụp, chỉ khi lượt nhận nhãn:
+```json
+{"type": "card_turn", "turn": 7, "acceptance": {"run_id": "g2-bu-20261023", "kind": "card", "card_id": "R1-A",
+ "auxiliary_id": null, "card_attempt_id": "R1-A-1", "marker_id": "m_9f3c1a2b4d5e6f70"}}
+```
+`acceptance` luôn đúng 6 khoá `{run_id, kind, card_id, auxiliary_id, card_attempt_id, marker_id}`. Cùng dict này nằm ở khoá `acceptance` của dòng log lượt (`null` = UNMARKED) và của từng mục `history` lúc nối lại (mục 4.9).
+
+**Bản chép hội thoại** (chỉ ở trang, nút "Chép hội thoại (JSON)"): ghi vào clipboard khi người dùng bấm; trình duyệt chặn thì hiện ô chữ đã chọn sẵn để Ctrl+C. Không gửi lên máy chủ, không ghi file, không thêm chữ vào log.
+```json
+{"schema_version": 1, "messages": [
+ {"session_id": "s_8f3a…", "turn": 7, "role": "user", "text": "Lỗi này nói gì?", "acceptance": {…6 khoá…}},
+ {"session_id": "s_8f3a…", "turn": 7, "role": "assistant", "text": "…", "acceptance": {…cùng dict…}}]}
+```
+- Mỗi lượt tối đa một mục `user` (bản `user_text` final cuối; lượt bị bỏ thì không có) và một mục `assistant` (nguyên `assistant_done.text`, không thay bằng chữ đã stream; chưa có `assistant_done` thì không có mục). `acceptance` lấy từ `card_turn`/`history` của máy chủ, không theo thẻ đang chọn.
+- Sắp theo phiên (thứ tự gặp) rồi theo `turn`. Trang giữ tối đa 500 lượt trong RAM; tải lại trang thì chỉ còn `history` (20 lượt gần nhất), nên chép trước khi tải lại.
+- Reader của QA: `bench/owner_content.py` (`parse_conversation`, `log_markers`).
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.
@@ -964,4 +1010,5 @@ Chưa có hai hàm này thì trang không chọn được giọng. FakeVoice đ�
 |---|---|
 | `aec=0` | Tắt `echoCancellation`, `noiseSuppression` và `autoGainControl` của micro. Chỉ dùng khi đo đối chứng (GĐ3, điều kiện B). Mặc định bật cả ba |
 | `nguong`, `chu_ky` | Ngưỡng đổi màn hình (vd `0.02`) và chu kỳ lấy mẫu (ms) |
+| `do_g2=1`, `run_id` | T5.83: hiện khung "Đánh dấu thẻ G2" (mục 4.20) cho buổi G2 bù; `run_id` là mã buổi (`[A-Za-z0-9_-]{1,64}`), không có thì `g2-bu-<YYYYMMDD>`. Không có `do_g2=1` thì khung ẩn |
 | `nguon=gia`, `tu_chay=1`, `tat_loa=1`, `mic_chu_ky`, `doi_moi`, `ws=0` | Chỉ dùng cho test tự động: nguồn hình/tiếng giả, tự bắt đầu, tắt loa, không nối /ws |

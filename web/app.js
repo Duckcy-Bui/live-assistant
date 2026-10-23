@@ -17,6 +17,7 @@ import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
+import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -1002,6 +1003,80 @@ function vachPhienMoi() {
   dong.clear();
 }
 
+// ---------- Đánh dấu thẻ G2 (T5.83, ui-copy mục 25): chỉ khi ?do_g2=1; không có thì khung ẩn, trang như cũ ----------
+const theG2 = batTheG2(thamSo) ? taoTheG2({
+  gui: (m) => ketNoi.guiJson(m),
+  coKetNoi: () => ketNoi.sanSang,
+  runId: maLanChay(thamSo),
+  luuTru: (() => { try { return window.localStorage; } catch { return null; } })(),
+}) : null;
+
+function veTheG2() {
+  if (!theG2) return;
+  const coKetNoi = ketNoi.sanSang;
+  $('g2-cau-tiep').textContent = chuCauTiep(theG2);
+  $('g2-trang-thai').textContent = chuTrangThai(theG2, $('g2-the').value, coKetNoi);
+  $('g2-xac-nhan').disabled = !coKetNoi || theG2.dangCho || theG2.runId === null;
+  $('g2-bo-nhan').disabled = !coKetNoi || theG2.dangCho;
+}
+
+// Gửi xong thì hẹn giờ chờ ACK: quá CHO_ACK_MS mà chưa có card_mark_result đúng request thì báo chưa chắc.
+function choAckG2(requestId) {
+  if (requestId) setTimeout(() => { if (theG2.hetHanCho(requestId)) veTheG2(); }, CHO_ACK_MS);
+  veTheG2();
+}
+
+// Chép bản JSON vào clipboard; trình duyệt chặn thì hiện ô chữ đã chọn sẵn để Ctrl+C. Không gửi lên máy chủ.
+async function chepHoiThoaiG2() {
+  const o = $('g2-ban-chep');
+  const bao = (chu, cach) => { $('g2-chep-chu').textContent = chu; dem.g2Chep = cach; };
+  let ban, chu;
+  try {
+    ban = theG2.banChep();
+    chu = JSON.stringify(ban, null, 2);
+  } catch {
+    o.hidden = true;
+    bao(CHU_CHEP.loi, 'loi');
+    return;
+  }
+  if (!ban.messages.length) {
+    o.hidden = true;
+    bao(CHU_CHEP.rong, 'rong');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(chu);
+    o.hidden = true;
+    o.value = '';
+    bao(CHU_CHEP.daChep(ban.messages.length), 'clipboard');
+  } catch {
+    o.value = chu;
+    o.hidden = false;
+    o.focus();
+    o.select();
+    bao(CHU_CHEP.thuCong, 'o_chu');
+  }
+}
+
+if (theG2) {
+  const sel = $('g2-the');
+  const nhom = new Map();
+  for (const o of cacLuaChon()) {
+    if (!nhom.has(o.nhom)) {
+      const g = Object.assign(document.createElement('optgroup'), { label: o.nhom });
+      nhom.set(o.nhom, g);
+      sel.append(g);
+    }
+    nhom.get(o.nhom).append(new Option(o.nhan, o.value));
+  }
+  $('g2-ma-buoi').textContent = `Mã buổi: ${theG2.runId ?? String(thamSo.get('run_id')).slice(0, 80)}`;
+  sel.onchange = veTheG2;
+  $('g2-xac-nhan').onclick = () => choAckG2(theG2.xacNhan(sel.value));
+  $('g2-bo-nhan').onclick = () => choAckG2(theG2.boNhan());
+  $('g2-chep').onclick = chepHoiThoaiG2;
+  $('the-g2').hidden = false;
+}
+
 // ---------- Kết nối /ws ----------
 const player = new Player({
   tatTieng: thamSo.get('tat_loa') === '1',
@@ -1029,16 +1104,21 @@ const ketNoi = new KetNoi({
       if (daNoiLanNao && resumed === false) vachPhienMoi();
       daNoiLanNao = true;
       if (mh.stream && phien === 'active') layMau({ ep: true, ma: mh.daGuiLanNao ? REASON.reconnect : REASON.first });
+      veTheG2();
     } else if (k === 'mat') {
       player.dung();   // máy chủ không còn nghe được nói chen
       anDemNguoc();
       mh.seqDaGui = null;
+      theG2?.boArm('mat_ket_noi');   // T5.83: máy chủ cũng bỏ arm khi mất kết nối
+      veTheG2();
       // Thử vài lần chưa được (máy chủ khởi động lại / máy vừa thức dậy): đổi sang câu "đang khôi phục".
       den.textContent = phien !== 'active' ? 'Mất kết nối. Đang thử kết nối lại…'
         : lan >= 3 ? 'Đang khôi phục kết nối… Phiên vẫn được yêu cầu bật.'
         : 'Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…';
     } else if (k === 'dung') {
       player.dung();
+      theG2?.boArm('mat_ket_noi');
+      veTheG2();
       den.textContent = { 4000: 'Chưa kết nối được do dữ liệu mở phiên không hợp lệ. Thử tải lại trang.',
         4001: 'Phiên này đang được mở ở tab khác.',
         4003: 'Trang này chưa được phép kết nối. Mở lại trang Live Assistant của máy.' }[ma]
@@ -1056,6 +1136,8 @@ const ketNoi = new KetNoi({
       case 'welcome': {
         if (phienMayChuId !== null && m.session_id !== phienMayChuId) datLaiTheoPhienMoi();
         phienMayChuId = m.session_id;
+        theG2?.boArm('ket_noi_lai');   // T5.83: welcome mới → xác nhận thẻ lại
+        veTheG2();
         mayChuPhien = m.session;
         bangTien.datSession(m.session_id);
         // T4.39: chất lượng JPEG theo cấu hình máy chủ, trừ khi URL có ?jpeg= (đo đối chứng).
@@ -1148,9 +1230,19 @@ const ketNoi = new KetNoi({
       case 'session_stop':
         mayChuPhien = 'stopped';
         if (m.by === 'voice' || m.by === 'server') dungPhien(m.by, false);
+        theG2?.boArm('phien_dung');
+        veTheG2();
         break;
       case 'session_start':
         mayChuPhien = 'active';
+        theG2?.boArm('phien_moi');
+        veTheG2();
+        break;
+      case 'card_mark_result':
+        if (theG2?.nhanKetQua(m)) veTheG2();
+        break;
+      case 'card_turn':
+        if (theG2?.nhanLuot(phienMayChuId, m)) veTheG2();
         break;
       case 'frame_request': {
         dem.khungYeuCau++;
@@ -1177,10 +1269,12 @@ const ketNoi = new KetNoi({
             : 'Câu vừa rồi chưa nhận được rõ. Bạn nói lại nhé.');
           dong.get(`${m.turn}:user`)?.closest('li')?.remove();
           dong.delete(`${m.turn}:user`);
+          if (m.final && theG2?.boUser(phienMayChuId, m.turn)) veTheG2();
         } else {
           const el = dongHoiThoai(m.turn, 'user');
           el.textContent = m.text;
           el.classList.toggle('tam', !m.final);   // chữ tạm (final:false) in nghiêng
+          if (m.final) theG2?.ghiUser(phienMayChuId, m.turn, m.text);
           if (m.final && m.turn === cho.turn) anDemNguoc();
           if (m.final && m.text) docChoTrinhDoc(`Bạn nói: ${m.text}`);
         }
@@ -1191,6 +1285,7 @@ const ketNoi = new KetNoi({
       case 'assistant_done': {
         dem.xong++;
         bangTien.xongLuot(m.turn);
+        theG2?.ghiTroLy(phienMayChuId, m.turn, m.text);   // T5.83: nguyên assistant_done.text, không dùng chữ đã stream
         // T5.57: nguồn của lượt vừa xong; lượt thường (không có trường nguồn) xoá dấu cũ, không mang sang.
         if (nguonDangThu?.turn === m.turn) nguonDangThu = null;
         // "Đã thử" theo fallback_tried của lượt (la-brain 279e220), không suy từ notice (bị giới hạn 1 lần/60 s).
@@ -1270,6 +1365,7 @@ const ketNoi = new KetNoi({
         break;
       case 'history':
         for (const it of m.items ?? []) dongHoiThoai(it.turn, it.role).textContent = it.text + (it.interrupted ? ' (bị ngắt)' : '');
+        theG2?.napLichSu(phienMayChuId, m.items);
         break;
       case 'notice':
       {
@@ -1443,6 +1539,7 @@ function soDo() {
     conTro: kiemCT.ketQua,
     caiDat: caiDat.soDo(),
     dungThu: dungThu.soDo(),
+    theG2: theG2 ? { ...theG2.soDo(), chep: dem.g2Chep ?? null } : null,   // T5.83; null = không có ?do_g2=1
     tranTien: mucTranHienTai(),
     model: $('den-model').textContent,
     kiemThietBi: { ...kiemTB.ketLuan, amThu: kiemTB.amThu, mic: $('tb-mic').textContent, vachPhanTram: parseFloat($('tb-vach').style.width) || 0 },
@@ -1464,6 +1561,7 @@ $('che-do').textContent = GIA
   ? 'Đang dùng nguồn thử: ảnh và âm thanh mẫu, không dùng màn hình hay micro thật.'
   : 'Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung. Mặc định không lưu hình màn hình trên máy.';
 capNhatNut();
+veTheG2();
 if (thamSo.get('ws') !== '0') ketNoi.mo();
 nhatKy(`Trang sẵn sàng${GIA ? ' (nguồn thử)' : ''}.`);
 
@@ -1478,3 +1576,4 @@ window.__laDieuKhien = {
 window.__laCsvTien = () => bangTien.csv();
 window.__laTien = () => bangTien.anhChup();   // T5.20: ảnh chụp tiền (rows theo session_id + turn, tổng của máy chủ)
 window.__laHoiThoai = () => [...$('hoi-thoai').children].map((li) => li.textContent);
+window.__laBanChepG2 = () => theG2?.banChep() ?? null;   // T5.83: bản chép JSON (cùng dữ liệu nút Chép hội thoại)

@@ -90,7 +90,8 @@ def test_ban_ghi_cost_bo_rows_dem_so_dong_nan_thanh_null():
     r = turn_record("s1", {"type": "cost", "session": 3.0, "today": float("nan"), "last": None,
                            "rows": [{"turn": 1}, {"turn": 2}]}, None, at_ms=1.0)
     assert r == {"v": 1, "at_ms": 1.0, "session_id": "s1", "type": "cost", "turn": None,
-                 "cost": {"session": 3.0, "today": None, "last": None}, "cost_rows_n": 2, "turn_timing": None}
+                 "cost": {"session": 3.0, "today": None, "last": None}, "cost_rows_n": 2, "turn_timing": None,
+                 "acceptance": None}   # T5.83: khoá luôn có, null = UNMARKED
     assert turn_record("s1", {"type": "assistant_text", "delta": "x"}, None) is None
     # last không phải dict không làm lỗi
     assert turn_record("s1", {"type": "cost", "last": [1]}, None, at_ms=1.0)["turn"] is None

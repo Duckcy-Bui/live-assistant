@@ -373,7 +373,7 @@ class Hub:
         conn.welcomed = True
         if resumed:
             for m in session.brain.resume_messages():
-                conn.send_json(m)
+                conn.send_json(session.history_with_acceptance(m))
         log.info("kết nối: phiên %s, resumed=%s", session.id, resumed)
 
         t_noi = time.monotonic()
@@ -499,6 +499,9 @@ class Hub:
         elif t == "memory_request":
             if not await session.on_memory(msg):
                 self._notice(conn, "warn", "bad_packet", chi_tiet="memory_request thiếu request_id hợp lệ")
+        elif t == "card_mark":
+            if not await session.on_card_mark(msg):
+                self._notice(conn, "warn", "bad_packet", chi_tiet="card_mark thiếu request_id hợp lệ")
         elif t == "frame_meta":
             session.on_frame_meta(msg)
         elif t in ("observe_set", "observe_candidate", "observe_invalidate"):

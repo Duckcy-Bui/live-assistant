@@ -54,6 +54,9 @@ try {
   ghi(`ui-copy: Hệ thống "${await chu('den-he-thong')}"`, (await chu('den-he-thong')) === 'Sẵn sàng');
   // T5.78 (ui-copy 24): nguồn giả (canvas) không có displaySurface → không đoán, không nhắc "cả màn hình"
   ghi('T5.78: nguồn không rõ displaySurface thì không hiện nhắc cả màn hình', await chay("document.getElementById('nhac-nguon').hidden && !document.getElementById('nhac-nguon').textContent"));
+  // T5.83: không có ?do_g2=1 thì khung đánh dấu thẻ ẩn, trang không giữ trạng thái thẻ hay bản chép (như cũ)
+  ghi('T5.83: không có ?do_g2=1 thì khung thẻ G2 ẩn, không có trạng thái thẻ/bản chép',
+    await chay("document.getElementById('the-g2').hidden && window.__laSoDo().theG2 === null && window.__laBanChepG2() === null"));
   ghi(`ui-copy: nơi nhận dữ liệu "${await chu('noi-xu-ly')}" / "${await chu('rieng-tu-giong')}"`,
     (await chu('noi-xu-ly')).includes('chế độ giả') && (await chu('rieng-tu-giong')) === 'Không gửi ra ngoài (chế độ giả).');
 
@@ -403,6 +406,90 @@ try {
     mhCuoi.soKhungLay >= 1 && mhCuoi.soKhungLay === mhCuoi.cacKhung.length && mhCuoi.cacKhung.length <= 300
     && mhCuoi.soMau >= mhCuoi.soKhungLay && mhCuoi.soKhungLay >= dKhung && (await chu('mh-gui')) === String(mhCuoi.soKhungLay)
     && soDongNk >= 1 && soDongNk <= 500);
+
+  // T5.83: trước pha ?do_g2=1, mọi dòng log lượt có acceptance null (trang như cũ thì máy chủ không gắn nhãn)
+  const fileTurns = () => readdirSync(thuMucLog).filter((f) => /^turns-.*\.jsonl$/.test(f)).map((f) => join(thuMucLog, f));
+  const dongTurns = () => fileTurns().flatMap((f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+  const truocG2 = dongTurns();
+  ghi(`T5.83: trước khi bật ?do_g2=1, ${truocG2.length} dòng log lượt đều có acceptance null, v=1`,
+    truocG2.length > 0 && truocG2.every((d) => 'acceptance' in d && d.acceptance === null && d.v === 1));
+  // T5.83: tải lại trang với ?do_g2=1 (nguồn giả tự chạy), đánh dấu thẻ cho câu kế tiếp
+  await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tu_chay=1&tat_loa=1&mic_chu_ky=0&do_g2=1&run_id=smoke-t583`);
+  await chay('window.__laSanSang.then(() => true)');
+  ghi(`T5.83 ?do_g2=1: hiện khung, 35 mục (30 thẻ chính + 5 lượt phụ), "${await chu('g2-ma-buoi')}", "${await chu('g2-cau-tiep')}"`,
+    await chay(`(() => { const s = document.getElementById('g2-the');
+      return !document.getElementById('the-g2').hidden && s.options.length === 35 && s.labels[0].textContent === 'Thẻ hoặc lượt phụ'
+        && [...s.querySelectorAll('optgroup')].map((g) => g.label + ':' + g.children.length).join() === '30 thẻ chính:30,Lượt phụ:5'
+        && s.value === 'card:R1-A'; })()`)
+    && (await chu('g2-ma-buoi')) === 'Mã buổi: smoke-t583' && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
+  ghi('T5.83: phiên chạy và đã kết nối thì nút Xác nhận thẻ bấm được',
+    await choDen("window.__laSoDo().mayChuPhien === 'active' && !document.getElementById('g2-xac-nhan').disabled", 10));
+  await chay("document.getElementById('g2-xac-nhan').click(); true");
+  ghi(`T5.83: ACK card_mark_result → "${await chu('g2-cau-tiep')}" / "${await chu('g2-trang-thai')}"`,
+    await choDen("!!window.__laSoDo().theG2.arm?.marker_id", 5)
+    && (await chu('g2-cau-tiep')) === 'Câu tiếp: thẻ R1-A' && (await chu('g2-trang-thai')) === 'Đã xác nhận thẻ R1-A (lần 1). Bây giờ hãy hỏi.');
+  const markerG2 = (await soDo()).theG2.arm.marker_id;
+  await chay('window.__laDieuKhien.noiGia(1500)');
+  ghi('T5.83: bắt đầu nói → card_turn gắn nhãn vào lượt, nhãn dùng hết ("Chưa đánh dấu")',
+    await choDen(`(t => t.suKien?.loai === 'gan' && t.suKien.acc.marker_id === '${markerG2}' && !t.arm)(window.__laSoDo().theG2)`, 10)
+    && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
+  const luotG2 = (await soDo()).theG2.suKien.turn;
+  ghi(`T5.83: lượt ${luotG2} trả lời xong, bản chép có câu hỏi và câu trả lời`,
+    await choDen(`window.__laBanChepG2().messages.filter((m) => m.turn === ${luotG2}).map((m) => m.role).join() === 'user,assistant'`, 15));
+  const xongG2 = (await soDo()).dem.xong;
+  await choDen("document.getElementById('den-xu-ly').textContent !== 'Đang trả lời…'", 10);   // loa (half-duplex) im đã
+  await ngu(500);
+  await chay('window.__laDieuKhien.noiGia(1500)');                       // câu sau, không xác nhận lại
+  await choDen(`window.__laSoDo().dem.xong > ${xongG2}`, 15);
+  const banG2 = JSON.parse(await chay('JSON.stringify(window.__laBanChepG2())'));
+  const luotSau = Math.max(...banG2.messages.map((m) => m.turn));
+  const accG2 = banG2.messages.filter((m) => m.turn === luotG2).map((m) => m.acceptance);
+  ghi(`T5.83: bản chép schema 1; lượt ${luotG2} mang cùng nhãn 6 khoá ở user và assistant; lượt ${luotSau} không xác nhận lại thì null`,
+    banG2.schema_version === 1 && luotSau > luotG2
+    && banG2.messages.every((m) => Object.keys(m).join() === 'session_id,turn,role,text,acceptance')
+    && accG2.length === 2 && accG2.every((a) => JSON.stringify(a) === JSON.stringify({ run_id: 'smoke-t583', kind: 'card', card_id: 'R1-A',
+      auxiliary_id: null, card_attempt_id: accG2[0].card_attempt_id, marker_id: markerG2 }))
+    && /^R1-A-\d+$/.test(accG2[0].card_attempt_id)
+    && banG2.messages.filter((m) => m.turn === luotSau).every((m) => m.acceptance === null));
+  // Lượt phụ rồi Bỏ nhãn: chỉ báo đã bỏ sau ACK
+  await chay("const s = document.getElementById('g2-the'); s.value = 'aux:think_ky'; s.dispatchEvent(new Event('change')); document.getElementById('g2-xac-nhan').click(); true");
+  await choDen("window.__laSoDo().theG2.arm?.chon === 'aux:think_ky'", 5);
+  const cauTiepPhu = await chu('g2-cau-tiep');
+  await chay("document.getElementById('g2-bo-nhan').click(); true");
+  ghi(`T5.83: lượt phụ "${cauTiepPhu}" rồi Bỏ nhãn → "${await chu('g2-trang-thai')}"`,
+    cauTiepPhu === 'Câu tiếp: lượt phụ Nghĩ kỹ'
+    && await choDen("window.__laSoDo().theG2.suKien?.loai === 'da_bo' && !window.__laSoDo().theG2.arm", 5)
+    && (await chu('g2-trang-thai')) === 'Đã bỏ nhãn. Câu hỏi tiếp theo sẽ không có nhãn.' && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
+  // Chép hội thoại (JSON): bấm có user activation (clipboard thật của Firefox headless); trình duyệt chặn thì phải hiện ô chữ
+  const bamChep = "document.getElementById('g2-chep').click(); true";
+  try {
+    await ff.lenh('script.evaluate', { expression: bamChep, target: { context: ff.ctx }, awaitPromise: true, userActivation: true });
+  } catch { await chay(bamChep); }
+  await choDen("!!window.__laSoDo().theG2.chep", 5);
+  const cachChep = (await soDo()).theG2.chep;
+  const nG2 = (await chay('window.__laBanChepG2().messages.length'));
+  ghi(`T5.83: Chép hội thoại (${cachChep}) → "${await chu('g2-chep-chu')}"`,
+    cachChep === 'clipboard' ? (await chu('g2-chep-chu')) === `Đã chép ${nG2} mục hội thoại (JSON). Dán vào tệp QA đã tạo sẵn; chỉ lưu trong máy.`
+      && await chay("document.getElementById('g2-ban-chep').hidden")
+      : cachChep === 'o_chu' && await chay("(o => !o.hidden && JSON.stringify(JSON.parse(o.value)) === JSON.stringify(window.__laBanChepG2()))(document.getElementById('g2-ban-chep'))")
+      && (await chu('g2-chep-chu')) === 'Chưa chép tự động được. Bấm Ctrl+C để chép phần đã chọn, rồi dán vào tệp QA đã tạo sẵn.');
+  // Đối chiếu bằng reader của QA (bench/owner_content.py, T5.81): bản chép và log lượt cùng nhãn, không xung đột
+  const sidG2 = banG2.messages.find((m) => m.turn === luotG2).session_id;
+  const logG2 = fileTurns().map((f) => readFileSync(f, 'utf8')).join('');
+  const rd = JSON.parse(execFileSync(PY, ['-c', `import sys, json
+from bench.owner_content import parse_conversation, log_markers
+d = json.loads(sys.stdin.read())
+rows, fmt = parse_conversation(d["conv"].encode())
+found, bad = log_markers(d["log"].encode(), d["sid"])
+print(json.dumps({"fmt": fmt, "rows": [[r["session_id"], r["turn"], r["acceptance"], r["issues"]] for r in rows],
+                  "log": {str(k): v for k, v in found.items()}, "bad": bad}))`],
+  { cwd: GOC, input: JSON.stringify({ conv: JSON.stringify(banG2), log: logG2, sid: sidG2 }), encoding: 'utf8' }));
+  const hangG2 = rd.rows.find(([s, t]) => s === sidG2 && t === luotG2);
+  const hangSau = rd.rows.find(([s, t]) => s === sidG2 && t === luotSau);
+  ghi(`T5.83: reader QA đọc được bản chép (${rd.fmt}, ${rd.rows.length} lượt) và log (${Object.keys(rd.log).length} lượt, ${rd.bad.length} dòng hỏng); lượt ${luotG2} khớp marker, lượt ${luotSau} UNMARKED`,
+    rd.fmt === 'json' && rd.bad.length === 0 && hangG2?.[2]?.marker_id === markerG2 && hangG2[3].length === 0
+    && rd.log[String(luotG2)]?.acceptance?.marker_id === markerG2 && rd.log[String(luotG2)].conflict === false
+    && hangSau?.[2] === null && rd.log[String(luotSau)]?.acceptance === null);
   ghi(`không có lỗi/cảnh báo trong console trang${loiTrang.length ? ': ' + loiTrang.join(' | ') : ''}`, loiTrang.length === 0);
   // T5.50/T5.56: log lượt và sức khoẻ ghi vào thư mục tạm của smoke; data/logs của cây không thêm file nào.
   const fileLog = existsSync(thuMucLog) ? readdirSync(thuMucLog) : [];
