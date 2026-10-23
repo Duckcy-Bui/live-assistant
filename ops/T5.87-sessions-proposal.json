@@ -1,0 +1,58 @@
+{
+  "agents": {
+    "la-lead": {
+      "pane": "w3:p8",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
+      "effort": "max",
+      "session_id": "a0c7ea65-e26f-4d57-8aa2-48e97e0bcaf1",
+      "cwd": "/home/duckcy/work/live-assistant",
+      "enabled": true,
+      "launch_args": [
+        "chat",
+        "--model",
+        "claude-opus-5.5",
+        "--effort",
+        "max",
+        "-a"
+      ],
+      "note": "T5.87: Kiro, resume đúng cwd; cần thử reboot thật sau review"
+    },
+    "la-voice": {
+      "pane": "w3:p3",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
+      "effort": "max",
+      "session_id": "8e1ce2e7-0e76-48b1-bc47-2d54c8d1c91d",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice",
+      "enabled": true,
+      "launch_args": [
+        "chat",
+        "--model",
+        "claude-opus-5.5",
+        "--effort",
+        "max",
+        "-a"
+      ],
+      "note": "T5.87: Kiro, resume đúng cwd; cần thử reboot thật sau review"
+    },
+    "la-frontend": {
+      "pane": "w3:p4",
+      "kind": "kiro",
+      "model": "claude-opus-5.5",
+      "effort": "max",
+      "session_id": "8b87f1b9-0db9-4943-b0aa-92c3ed4c8c06",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend",
+      "enabled": true,
+      "launch_args": [
+        "chat",
+        "--model",
+        "claude-opus-5.5",
+        "--effort",
+        "max",
+        "-a"
+      ],
+      "note": "T5.87: Kiro, resume đúng cwd; cần thử reboot thật sau review"
+    }
+  }
+}

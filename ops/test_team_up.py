@@ -87,7 +87,7 @@ class FakeHerdr:
 
 class TeamUpTests(unittest.TestCase):
     def setUp(self):
-        self.config, self.sessions, _ = t.load_config(Path(__file__).with_name("team.toml"))
+        self.config, self.sessions, _ = t.load_config(Path(__file__).parent / "fixtures/team-up-legacy/team.toml")
 
     def test_plan_preserves_exact_resume_flags(self):
         a = self.sessions["agents"]["la-brain"]
@@ -235,7 +235,7 @@ class ForkHerdr(FakeHerdr):
 
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
-        self.config, self.sessions, _ = t.load_config(Path(__file__).with_name("team.toml"))
+        self.config, self.sessions, _ = t.load_config(Path(__file__).parent / "fixtures/team-up-legacy/team.toml")
         self.logs, self.saved = [], []
 
     def save(self):
@@ -431,7 +431,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_plan_only_even_with_watchdog_flag_never_constructs_herdr(self):
         out=io.StringIO()
-        with patch('sys.argv',['team_up.py','--start-watchdog']),patch('sys.stdout',out),patch.object(t,'Herdr') as herdr,patch.object(t.subprocess,'run') as run:
+        with patch('sys.argv',['team_up.py','--start-watchdog','--config',str(Path(__file__).parent / 'fixtures/team-up-legacy/team.toml')]),patch('sys.stdout',out),patch.object(t,'Herdr') as herdr,patch.object(t.subprocess,'run') as run:
             t.main()
         self.assertEqual(json.loads(out.getvalue())['mode'],'plan')
         self.assertEqual(len(json.loads(out.getvalue())['agents']),6)
@@ -530,7 +530,7 @@ class RolloutTests(unittest.TestCase):
 
 class WaitTests(unittest.TestCase):
     def setUp(self):
-        self.config, self.sessions, _ = t.load_config(Path(__file__).with_name("team.toml"))
+        self.config, self.sessions, _ = t.load_config(Path(__file__).parent / "fixtures/team-up-legacy/team.toml")
         self.clock = Clock()
         self.logs = []
         self.notifications = []

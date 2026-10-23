@@ -63,7 +63,7 @@ class ClaudeExitHerdr(FakeHerdr):
 
 class RebootTests(unittest.TestCase):
     def setUp(self):
-        self.config, self.sessions, _ = t.load_config(Path(__file__).with_name('team.toml'))
+        self.config, self.sessions, _ = t.load_config(Path(__file__).parent / "fixtures/team-up-legacy/team.toml")
         self.clock = Clock()
         self.logs = []
         self.saves = []
@@ -321,7 +321,7 @@ class RebootTests(unittest.TestCase):
                 config = {**self.config, key: value}
                 with patch.object(t.tomllib, 'loads', return_value=config):
                     with self.assertRaises(t.Blocked):
-                        t.load_config(Path(__file__).with_name('team.toml'))
+                        t.load_config(Path(__file__).parent / "fixtures/team-up-legacy/team.toml")
 
     def test_only_complete_lock_modal_is_recognized(self):
         for option in ('[f] Fork', 'f Fork this conversation', 'f: Fork conversation'):

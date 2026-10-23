@@ -17,3 +17,35 @@
 Không tự xóa khóa Codex, đóng pane lạ hay khởi động lại service liên tục. Nếu đã quá 20 phút mới mở Herdr, báo lead để kiểm tra và chạy lại bộ khôi phục.
 
 Bản sửa T4.90b đã qua test giả; vẫn chờ một lần reboot thật để xác nhận. Hướng dẫn kỹ thuật cho lead: [TEAM-UP.md](TEAM-UP.md).
+
+### Kiro sau reboot (T5.87)
+
+`team_up.py` nhận `kind="kiro"` cho la-lead/la-voice/la-frontend. Lead sửa
+`ops/sessions.json` ở cây chính; không chép phiên cũ từ fixture kiểm thử.
+`launch_args` phải là `["chat", "--model", "claude-opus-5.5", "--effort", "max", "-a"]`
+(giá trị model/effort khớp trường tương ứng). Cwd lead là cây chính,
+voice/frontend là worktree được giao. Kiro lưu phiên theo cwd, nên sai cwd
+sẽ bị chặn trước khi chạy.
+
+Có UUID thì thêm `--resume-id <UUID>`; `session_id=null` hoặc thiếu thì thêm
+`--resume`, lấy phiên gần nhất trong đúng cwd. ID mới chỉ được giữ sau khi
+Herdr báo đúng kind/cwd, UUID hợp lệ và CLI đủ cờ; phiên vừa mở còn phải ready.
+Không thấy ID hoặc ID khác cấu hình thì báo BLOCKED, không đoán hoặc mở lại.
+
+Đường mở dùng `herdr pane run <pane> <lệnh đã quote từng đối số>` với
+`kiro-cli chat ...`, rồi kiểm ready/ID/cwd/cờ và đặt tên. Không dùng
+`herdr agent start --kind kiro` vì chưa xác nhận nó có tự thêm `chat` hay không.
+Pane phải là shell đúng cwd; không chèn `cd`, không đọc/gửi phím vào pane bảo vệ.
+CLI idle thiếu cờ được Ctrl-C, kiểm lại danh tính/trạng thái, `/quit`, chờ shell
+rồi resume; CLI đang working không bị dừng. Codex/Claude vẫn giữ đường cũ.
+
+Test chỉ Herdr giả, không reboot hoặc chạy Kiro thật:
+
+```sh
+CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q \
+  ops/test_team_up.py ops/test_team_up_reboot.py ops/test_team_up_kiro.py
+```
+
+Fixture `ops/fixtures/team-up-legacy/` chụp cấu hình từ `326c0aa`, chỉ dùng để
+kiểm hồi quy Codex/Claude độc lập với phiên đang vận hành. Không dùng fixture
+để apply. Bản sửa chưa chứng minh khôi phục sau reboot thật; cần lead hẹn thử.

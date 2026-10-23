@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import stat
 import subprocess
 import time
@@ -60,15 +61,23 @@ def load_config(path):
             raise Blocked("Thiếu enabled")
         if not a["enabled"]:
             continue
-        uuid.UUID(a["session_id"])
+        if a["kind"] not in {"codex", "claude", "kiro"}:
+            raise Blocked("Agent kind không hỗ trợ")
+        if a["kind"] == "kiro" and name not in {"la-lead", "la-voice", "la-frontend"}:
+            raise Blocked("Kiro chỉ được dùng cho ba agent đã giao T5.87")
+        if a["kind"] == "kiro":
+            a.setdefault("session_id", None)
+        if a.get("session_id") is not None or a["kind"] != "kiro":
+            uuid.UUID(a["session_id"])
         expected = ROOT / ".worktrees" / name
-        if name == "la-lead":
+        if name == "la-lead" and a["kind"] == "kiro":
+            if a["cwd"] != str(ROOT):
+                raise Blocked("Kiro la-lead phải chạy trong cây chính")
+        elif name == "la-lead":
             if a["session_id"] != LEAD_ID or a["cwd"] != "/home/duckcy":
                 raise Blocked("la-lead không khớp L-07")
         elif Path(a["cwd"]).resolve() != expected:
             raise Blocked("cwd worker ngoài worktree được giao")
-        if a["kind"] not in {"codex", "claude"}:
-            raise Blocked("Agent kind không hỗ trợ")
         args = a["launch_args"]
         if not isinstance(args, list) or not all(isinstance(v, str) for v in args):
             raise Blocked("launch_args phải là list string")
@@ -77,12 +86,15 @@ def load_config(path):
                     ["--model", a["model"], "--effort", a["effort"]])
         if not flags_present(args, required):
             raise Blocked("Thiếu model/effort/cờ quyền trong launch_args")
-        allowed = (required if a["kind"] == "codex" else
+        allowed = (["chat", *required, "-a"] if a["kind"] == "kiro" else
+                   required if a["kind"] == "codex" else
                    required + (["--dangerously-skip-permissions"] if name == "la-lead" else
                                ["--permission-mode", "auto", "--add-dir", str(ROOT)]))
         # Không chạy shell snippet hoặc cờ ngoài tập đã review trong sessions.
         if sorted(args) != sorted(allowed) or not flags_present(args, allowed):
             raise Blocked("launch_args ngoài cấu hình được phép")
+        if a["kind"] == "kiro" and args[0] != "chat":
+            raise Blocked("Kiro launch_args phải bắt đầu bằng chat")
     return config, sessions, sessions_path
 
 
@@ -106,8 +118,23 @@ def flags_present(argv, required):
 
 
 def resume_args(a):
+    if a["kind"] == "kiro":
+        return [*a["launch_args"], *(["--resume-id", a["session_id"]]
+                if a.get("session_id") else ["--resume"])]
     return (["resume", a["session_id"]] if a["kind"] == "codex" else
             ["--resume", a["session_id"]]) + a["launch_args"]
+
+
+def executable(spec):
+    return "kiro-cli" if spec["kind"] == "kiro" else spec["kind"]
+
+
+def cli_process(argv, spec):
+    if not argv:
+        return False
+    if spec["kind"] == "kiro":
+        return Path(argv[0]).name in {"kiro-cli", "kiro-cli-chat"} and argv[1:2] == ["chat"]
+    return Path(argv[0]).name == spec["kind"]
 
 
 class Herdr:
@@ -218,7 +245,10 @@ def sid(agent):
 
 def choose_agent(name, spec, agents, workspace):
     # Chỉ dùng metadata để tìm đúng session; không đọc nội dung pane ngoài team.
-    matches = [a for a in agents if a.get("name") == name or sid(a) == spec["session_id"]]
+    expected_id = spec.get("session_id")
+    matches = [a for a in agents if a.get("name") == name or
+               (expected_id is not None and sid(a) == expected_id) or
+               (spec["kind"] == "kiro" and expected_id is None and a.get("pane_id") == spec["pane"])]
     if len(matches) > 1:
         raise Blocked(name + ": có nhiều pane nhận cùng danh tính")
     if not matches:
@@ -227,10 +257,15 @@ def choose_agent(name, spec, agents, workspace):
     pane = a["pane_id"]
     if pane in PROTECTED or pane.startswith("w2:"):
         raise Blocked(name + ": pane bị bảo vệ")
-    if a.get("workspace_id") != workspace and not (name == "la-lead" and pane == "w1:pH"):
+    if a.get("workspace_id") != workspace and not (name == "la-lead" and spec["kind"] == "claude" and pane == "w1:pH"):
         raise Blocked(name + ": nằm ngoài workspace được phép")
-    if a.get("agent") != spec["kind"] or sid(a) != spec["session_id"]:
+    if a.get("agent") != spec["kind"] or (expected_id is not None and sid(a) != expected_id):
         raise Blocked(name + ": sai kind hoặc session")
+    if expected_id is None:
+        try:
+            uuid.UUID(sid(a))
+        except (ValueError, TypeError, AttributeError):
+            raise Blocked(name + ": Kiro chưa báo session ID hợp lệ") from None
     if a.get("name") not in {None, name}:
         raise Blocked(name + ": pane đang có tên agent khác")
     if a.get("foreground_cwd", a.get("cwd")) != spec["cwd"]:
@@ -242,7 +277,7 @@ def process_flags(h, pane, spec):
     info = h.call("pane", "process-info", "--pane", pane)["process_info"]
     for p in info["foreground_processes"]:
         argv = p.get("argv", [])
-        if argv and Path(argv[0]).name == spec["kind"]:
+        if cli_process(argv, spec):
             return flags_present(argv, spec["launch_args"])
     return False
 
@@ -327,7 +362,7 @@ def stop_idle(h, name, pane, spec, workspace, timeout, *, sleep=time.sleep, cloc
         if current.get("agent_status") not in {"idle", "done"} and not locked:
             raise Blocked(name + ": thay đổi trạng thái trong lúc thoát; không dừng")
         info = h.call("pane", "process-info", "--pane", pane)["process_info"]
-        if not any(p.get("argv") and Path(p["argv"][0]).name == spec["kind"]
+        if not any(cli_process(p.get("argv", []), spec)
                    for p in info["foreground_processes"]):
             raise Blocked(name + ": foreground không còn là CLI đã xác minh")
 
@@ -341,8 +376,8 @@ def stop_idle(h, name, pane, spec, workspace, timeout, *, sleep=time.sleep, cloc
             return
         if not second and clock() >= second_at:
             check()
-            if spec["kind"] == "claude":
-                h.call("agent", "prompt", pane, "/exit")
+            if spec["kind"] in {"claude", "kiro"}:
+                h.call("agent", "prompt", pane, "/quit" if spec["kind"] == "kiro" else "/exit")
             else:
                 h.call("agent", "send-keys", pane, "ctrl+c")
             second = True
@@ -417,6 +452,18 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
         if a.get("agent"):
             if a["agent"] != spec["kind"]:
                 raise Blocked(name + ": khởi động nhầm session")
+            if spec["kind"] == "kiro":
+                if a.get("foreground_cwd", a.get("cwd")) != spec["cwd"]:
+                    raise Blocked(name + ": Kiro khởi động sai cwd")
+                if spec.get("session_id") is None and sid(a) and a.get("agent_status") in {"idle", "done"} and process_flags(h, pane, spec):
+                    try:
+                        uuid.UUID(sid(a))
+                    except (ValueError, TypeError, AttributeError):
+                        raise Blocked(name + ": Kiro trả session ID không hợp lệ") from None
+                    if save is None:
+                        raise Blocked(name + ": thiếu hàm lưu session Kiro")
+                    spec["session_id"] = sid(a)
+                    save()
             if fork_pid is not None:
                 phase = "fork_rollout"
                 if codex_pid(h, pane, spec) != fork_pid:
@@ -466,7 +513,7 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
                 log(f"FORK_WAIT: {name}: pane={pane} pid={fork_pid}; bấm f cho đúng hộp thoại khoá phiên")
                 sleep(1)
                 continue
-            if sid(a) == spec["session_id"] and status in {"idle", "done"}:
+            if sid(a) is not None and sid(a) == spec["session_id"] and status in {"idle", "done"}:
                 if process_flags(h, pane, spec):
                     return
             if status == "blocked":
@@ -491,6 +538,8 @@ def restore_agent(h, name, spec, config, workspace, save, log, *, sleep=None, cl
     if live is not None:
         pane = live["pane_id"]
         spec["pane"] = pane
+        if spec["kind"] == "kiro" and spec.get("session_id") is None:
+            spec["session_id"] = sid(live)
         save()
         # Đặt lại tên cả khi agent đang working/thiếu cờ: không gửi phím hay ngắt lượt.
         register_name(h, name, spec, pane, workspace)
@@ -543,7 +592,13 @@ def restore_agent(h, name, spec, config, workspace, save, log, *, sleep=None, cl
         if remaining <= 0:
             raise Blocked(name + ": hết thời hạn khởi động/retry; giữ pane để lead kiểm tra")
         try:
-            h.call("agent", "start", name, "--kind", spec["kind"], "--pane", pane,
+            if spec["kind"] == "kiro":
+                # Đường đã chạy thật: Herdr agent start chưa rõ có tự thêm chat.
+                # saved_shell ở trên đã xác minh pane/cwd; không dùng cd hoặc shell snippet.
+                h.call("pane", "run", pane, shlex.join([executable(spec), *resume_args(spec)]),
+                       timeout_s=min(40, remaining))
+            else:
+                h.call("agent", "start", name, "--kind", spec["kind"], "--pane", pane,
                    "--timeout", str(max(1, int(min(30, remaining) * 1000))), "--", *resume_args(spec),
                    tolerate=True, timeout_s=min(40, remaining))
         except subprocess.TimeoutExpired:
@@ -588,7 +643,7 @@ def restore(h, config, sessions, save, *, start_watchdog=False, log=print):
             if selected[name] is None:
                 if any(a.get("pane_id") == spec["pane"] for a in agents):
                     raise Blocked("saved pane giữ agent khác/thiếu session ID")
-                if name == "la-lead" and any(a.get("pane_id") == "w1:pH" for a in agents):
+                if name == "la-lead" and spec["kind"] == "claude" and any(a.get("pane_id") == "w1:pH" for a in agents):
                     raise Blocked("w1:pH giữ session khác; không phục hồi lead trùng")
         except failures as error:
             record_blocked(name, error)
@@ -632,7 +687,7 @@ def main():
     config, sessions, path = load_config(args.config)
     if not args.apply:
         print(json.dumps({"mode": "plan", "agents": {n: {"pane": a["pane"], "cwd": a["cwd"],
-              "argv": [a["kind"], *resume_args(a)]} for n, a in sessions["agents"].items() if a.get("enabled")}},
+              "argv": [executable(a), *resume_args(a)]} for n, a in sessions["agents"].items() if a.get("enabled")}},
               ensure_ascii=False, indent=2))
         return
     if os.environ.get("HERDR_ENV") != "1":

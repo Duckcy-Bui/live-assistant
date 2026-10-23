@@ -1,0 +1,116 @@
+{
+  "updated_at": "2026-10-23T12:07:04+07:00",
+  "workspace": "w3",
+  "agents": {
+    "la-po": {
+      "pane": "w3:p6",
+      "kind": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "session_id": "01a16634-2cb1-7f21-ac23-d7e0674c53e1",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po",
+      "enabled": true,
+      "launch_args": [
+        "-m",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "--dangerously-bypass-approvals-and-sandbox"
+      ]
+    },
+    "la-voice": {
+      "pane": "w3:p3",
+      "kind": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "session_id": "3b9dec83-d876-4474-910f-a855cc1809d9",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice",
+      "enabled": true,
+      "launch_args": [
+        "--model",
+        "claude-opus-5-5",
+        "--effort",
+        "high",
+        "--permission-mode",
+        "auto",
+        "--add-dir",
+        "/home/duckcy/work/live-assistant"
+      ]
+    },
+    "la-brain": {
+      "pane": "w3:p2",
+      "kind": "codex",
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "session_id": "01a1672a-7979-7031-ae07-39b4391d88f5",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
+      "enabled": true,
+      "launch_args": [
+        "-m",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=high",
+        "--dangerously-bypass-approvals-and-sandbox"
+      ]
+    },
+    "la-frontend": {
+      "pane": "w3:p4",
+      "kind": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "session_id": "867faf37-da85-444a-83a2-f06f9a3a19cd",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend",
+      "enabled": true,
+      "launch_args": [
+        "--model",
+        "claude-opus-5-5",
+        "--effort",
+        "high",
+        "--permission-mode",
+        "auto",
+        "--add-dir",
+        "/home/duckcy/work/live-assistant"
+      ]
+    },
+    "la-qa": {
+      "pane": "w3:p7",
+      "kind": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "session_id": "01a16637-b3c1-7352-8e67-52ffe08eb5de",
+      "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
+      "enabled": true,
+      "launch_args": [
+        "-m",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "--dangerously-bypass-approvals-and-sandbox"
+      ]
+    },
+    "la-lead": {
+      "pane": "w1:pH",
+      "kind": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "max",
+      "session_id": "6c412a57-59ff-4d4a-8ea6-c20e1b429c3b",
+      "cwd": "/home/duckcy",
+      "launch_args": [
+        "--dangerously-skip-permissions",
+        "--model",
+        "claude-opus-5-5",
+        "--effort",
+        "max"
+      ],
+      "note": "Owner granted full permissions 22/10 18:4x (L-07)",
+      "enabled": true
+    },
+    "la-verify": {
+      "pane": "w1:pN",
+      "kind": "agy",
+      "note": "joins at GD2",
+      "enabled": false
+    }
+  },
+  "schema_version": 1
+}
