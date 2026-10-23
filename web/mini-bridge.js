@@ -212,8 +212,8 @@ export function taoDich({ sid, ve, Kenh = globalThis.BroadcastChannel, henGio = 
 }
 
 // ---------- mở cửa sổ nhỏ (trang chính gọi trong sự kiện bấm nút "Thu gọn") ----------
-// Firefox (giả thiết, xem docs/spike/t5.94-mini.md): chưa có document Picture-in-Picture cho trang; dùng cửa sổ phụ
-// window.open. Không gọi là "luôn nằm trên mọi ứng dụng".
+// Dùng cửa sổ phụ window.open. Firefox 153 có Document Picture-in-Picture (đã kiểm headless, docs/spike/t5.94-mini.md)
+// nhưng bản này chưa dùng: chuyển sang PiP là task riêng. Không gọi là "luôn nằm trên mọi ứng dụng".
 export function moCuaSoNho(sid, { w = globalThis.window } = {}) {
   if (!sidHopLe(sid)) return null;
   const url = `mini.html?sid=${encodeURIComponent(sid)}`;

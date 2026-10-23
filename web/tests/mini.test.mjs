@@ -384,9 +384,8 @@ test('BroadcastChannel thật của node: khứ hồi một lệnh', async () =>
   nguon.dong(); dich.dong();
 });
 
-test('moCuaSoNho dùng window.open dạng popup, tên theo kênh; không gọi documentPictureInPicture (giả thiết Firefox)', () => {
-  // Giả thiết (docs/spike/t5.94-mini.md): Firefox chưa bật Document Picture-in-Picture cho trang web. Chưa kiểm trên
-  // Firefox thật; nếu có thì cũng không dùng ở bản này.
+test('moCuaSoNho dùng window.open dạng popup, tên theo kênh; không gọi documentPictureInPicture', () => {
+  // Firefox 153 có Document PiP (smoke-mini-firefox, docs/spike/t5.94-mini.md) nhưng bản này cố ý chưa dùng.
   const goi = [];
   const w = {
     open: (...a) => { goi.push(a); return { closed: false }; },
