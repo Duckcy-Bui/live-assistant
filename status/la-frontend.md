@@ -149,3 +149,4 @@
 2026-10-23 13:49 privacy TTS: đã xin câu la-po; code làm sau G2 trên nhánh riêng (lead 13:49).
 2026-10-23 14:02 bắt đầu điều tra con trỏ khi chia sẻ cửa sổ (Wayland/portal), chưa chạy Firefox.
 2026-10-23 14:07 điều tra con trỏ: gửi lead; nghi vấn chính frame_unchanged (thumbnail 80 px, ngưỡng 1%); ghi g2-05.md mục 5 (chưa commit).
+2026-10-23 14:10 T5.73 xong: la-post-g2 2dfe38c; JS 86, app 141, brain 344, voice(not gpu) 363. docs g2-05 mục 5: 14c41e5 (la-frontend). Bắt đầu T5.76.

@@ -249,3 +249,4 @@
 - 14:06 nới máy yên (CPU được, GPU/8770 chờ chủ dự án tắt máy chủ). Giao voice T5.75, frontend T5.74 sau con trỏ, po nhắc chọn cửa sổ.
 - 14:07 con trỏ: Firefox có vẽ con trỏ (PipeWire metadata + DesktopAndCursorComposer); lỗi ở trang frame-diff 80 px/1% → khung cũ. Giao frontend T5.76 so theo ô + log frame_fresh.
 - 14:10 gộp T5.75 d6f738d; qa hồi phục sau 'model at capacity' (Codex, tạm thời, không phải quota), review T5.70 8ef24ef; voice giao T5.77.
+- 14:11 la-post-g2 2dfe38c sẵn (test CPU pass), chờ smoke; gộp docs con trỏ g2-05 14c41e5.
