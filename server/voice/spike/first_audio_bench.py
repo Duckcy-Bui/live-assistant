@@ -51,6 +51,7 @@ FIRST = {
              'chưa được mở trên máy.'),
 }
 PING = 'Ừ.'
+PARTS = ('cold', 'warm', 'idle', 'ping', 'stream', 'leadin1')
 # Ca luồng chữ: dấu phẩy đầu ở ký tự 12 (< 25 nên mặc định KHÔNG cắt ở đó), dấu phẩy sau ở ký tự 47.
 STREAM_TEXT = ('Mình xem rồi, lỗi nằm ở dòng cấu hình cổng mạng, cụ thể là giá trị port của máy chủ cơ sở dữ liệu '
                'đang trùng. Bạn mở file cấu hình ra nhé.')
@@ -195,38 +196,44 @@ async def run(a) -> dict:
     clocks = {}
     stopped = None
     try:
-        b.new_worker()
-        # cold: mỗi độ dài một worker mới
-        for i, length in enumerate(FIRST):
-            if i:
+        parts = set(a.parts)
+        if 'cold' in parts:                           # mỗi độ dài một worker mới
+            for length in FIRST:
                 b.new_worker()
-            await b.case('cold', length, FIRST[length])
-        for _ in range(a.n):
-            for length, text in FIRST.items():
-                await b.case('warm', length, text, gap_s=0.3)
-        if not a.fake:                                # xung GPU khi rảnh (không đo câu nào trong lúc này)
+                await b.case('cold', length, FIRST[length])
+        if parts & {'warm', 'idle', 'ping', 'stream'}:
+            b.new_worker()
+        if 'warm' in parts:
+            for _ in range(a.n):
+                for length, text in FIRST.items():
+                    await b.case('warm', length, text, gap_s=0.3)
+        if 'idle' in parts and not a.fake:           # xung GPU khi rảnh (không đo câu nào trong lúc này)
             last = 0.0
-            for g in (0.5, 3.0, 10.0):
+            for g in sorted({0.5, 3.0, 10.0, *a.idle}):
                 await asyncio.sleep(g - last)
                 last = g
                 clocks[f'idle_{g:g}s'] = gpu_clock()
-        for gap in a.idle:
+        if 'idle' in parts:
+            for gap in a.idle:
+                for _ in range(a.n_idle):
+                    for length, text in FIRST.items():
+                        await b.case('idle', length, text, gap_s=gap)
+        if 'ping' in parts:
             for _ in range(a.n_idle):
                 for length, text in FIRST.items():
-                    await b.case('idle', length, text, gap_s=gap)
-        for _ in range(a.n_idle):
-            for length, text in FIRST.items():
-                await b.case('ping', length, text, gap_s=max(a.idle), ping=True)
-        for cps in a.cps:
-            for _ in range(a.n_stream):
-                for label, first_min in (('default', tcfg.first_clause_min_chars), ('comma10', 10)):
-                    cfg = dataclasses.replace(b.tts, first_clause_min_chars=first_min)
-                    await b.case('stream', label, STREAM_TEXT, gap_s=0.3, cps=cps, cfg=cfg,
-                                 extra={'first_clause_min_chars': first_min})
-        b.new_worker({'LA_VIENEU_LEADIN_FRAMES': '1'})
-        for _ in range(a.n):
-            for length, text in FIRST.items():
-                await b.case('leadin1', length, text, gap_s=0.3)
+                    await b.case('ping', length, text, gap_s=max(a.idle), ping=True)
+        if 'stream' in parts:
+            for cps in a.cps:
+                for _ in range(a.n_stream):
+                    for label, first_min in (('default', tcfg.first_clause_min_chars), ('comma10', 10)):
+                        cfg = dataclasses.replace(b.tts, first_clause_min_chars=first_min)
+                        await b.case('stream', label, STREAM_TEXT, gap_s=0.3, cps=cps, cfg=cfg,
+                                     extra={'first_clause_min_chars': first_min})
+        if 'leadin1' in parts:
+            b.new_worker({'LA_VIENEU_LEADIN_FRAMES': '1'})
+            for _ in range(a.n):
+                for length, text in FIRST.items():
+                    await b.case('leadin1', length, text, gap_s=0.3)
     except Stop as e:
         stopped = str(e)
         print(stopped, flush=True)
@@ -262,6 +269,7 @@ def main(argv=None) -> int:
     ap.add_argument('--n-stream', type=int, default=3)
     ap.add_argument('--idle', type=float, nargs='+', default=[3.0, 10.0])
     ap.add_argument('--cps', type=float, nargs='+', default=[80.0, 250.0], help='tốc độ chữ của ca luồng chữ')
+    ap.add_argument('--parts', nargs='+', default=list(PARTS), choices=PARTS)
     ap.add_argument('--fake', action='store_true', help='worker giả, chạy CPU (thử logic)')
     ap.add_argument('--max-minutes', type=float, default=10.0)
     a = ap.parse_args(argv)

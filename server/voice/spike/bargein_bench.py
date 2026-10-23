@@ -55,7 +55,9 @@ def other_gpu_users() -> list[str]:
     import subprocess
     r = subprocess.run(['pgrep', '-af', 'wer_session|bin/live-assistant|server[.]app'], capture_output=True, text=True)
     me = str(os.getpid())
-    return [ln for ln in r.stdout.splitlines() if ln.split()[0] != me and 'pgrep' not in ln]
+    # `server.app --fake` (smoke của la-frontend/la-qa, CUDA_VISIBLE_DEVICES=) không dùng GPU: không cần nhường
+    return [ln for ln in r.stdout.splitlines() if ln.split()[0] != me and 'pgrep' not in ln
+            and not ('server.app' in ln and ' --fake' in ln and 'wer_session' not in ln)]
 
 
 def now_ms() -> float:
