@@ -885,7 +885,7 @@ Trong hội thoại giữ **“Lời nhận dạng có thể sai; kiểm lại t
 | Khi nói “nghĩ kỹ” | Dòng thông tin **Dùng {model theo cấu hình máy chủ}**. Chỉ làm ô chọn nếu server thật có hỗ trợ lưu lựa chọn này; không dựng từ hai tên mặc định trên artboard. |
 | Giọng chính (trong máy) | {tên giọng}. Giữ **Theo cấu hình** / **Giọng đang chọn: {tên}** như mục 15; chỉ gọi trong máy khi engine đã xác nhận. |
 | Giọng dự phòng / riêng tư | Dùng nguyên đoạn **Thông tin giọng đọc** ở mục 1, xét cả chuỗi thật. Với shop: **Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}.** Tên ví dụ: ShopAIKey (gpt-4o-mini-tts). |
-| Nút nghe mẫu, khi đã có chức năng | Nghe thử / Đang phát mẫu… / Chưa phát được mẫu giọng. Không báo đang phát trước khi có âm; nếu mẫu gọi shop phải giữ lời báo gửi chữ/tiền, không coi nhãn Nghe thử là 0đ. |
+| Nút nghe mẫu, sau khi T5.93 gộp/kiểm | Nghe thử / Đang chuẩn bị mẫu… / Đang phát mẫu… / Chưa phát được mẫu giọng. **Mẫu chỉ đọc trong máy, 0đ. Nghe thử chưa đổi giọng đã lưu.** Theo contract voice mục17, không dùng shop/Piper dự phòng cho mẫu; chưa có âm không báo đang phát. |
 | Chi phí | Trần mỗi ngày / Đã dùng hôm nay. **Cảnh báo ở 80%. Chạm trần thì phiên vẫn bật nhưng chưa thể trả lời.** Chỉ cho sửa trần nếu server hỗ trợ; không tự tăng 20.000đ từ UI mới. |
 | Tự quan sát màn hình | Có thể nhắc khi thấy việc đáng chú ý trong cửa sổ đang chia sẻ. Giữ nút tắt và trạng thái tạm ngừng/quỹ theo mục 8. |
 | Nhớ qua các buổi | Bạn yêu cầu tóm tắt, xem và duyệt trước khi lưu theo từng hồ sơ. Không mô tả là tự lưu cuối mọi buổi; giữ xem/sửa/xóa/hết hạn 30 ngày theo mục 9. |
@@ -898,18 +898,32 @@ Trong hội thoại giữ **“Lời nhận dạng có thể sai; kiểm lại t
 
 Không mặc định nêu mọi giọng là VieNeu/Ngọc Huyền hoặc mọi lượt là Haiku 5.5: lấy cấu hình/nguồn phát thật. Chuỗi chỉ giọng trong máy dùng câu riêng mục 1; đã gửi shop rồi giọng trong máy thắng vẫn giữ dấu gửi chữ. Cờ tắt không thành đã được bật chỉ vì UI có ô chọn.
 
+### Nghe thử — chốt theo T5.93
+
+Nguồn: `2f373ae:docs/contracts/voice.md` mục17, phần voice đã làm, app/UI còn chờ tích hợp. Câu cố định gửi cho nghe thử: **“Xin chào. Đây là giọng đọc bạn đang nghe thử.”** Không dùng nội dung hội thoại làm mẫu. Chỉ khi phiên rảnh, tối đa một lần mỗi 3 giây; không tự bật lại hoặc gọi dịch vụ trả tiền khi mẫu lỗi.
+
+| Tình huống | Câu chốt |
+|---|---|
+| `busy` | Đang có lượt nói hoặc trả lời. Chờ xong rồi nghe thử. |
+| `rate_limited` | Chờ ít nhất 3 giây rồi bấm Nghe thử. |
+| `bad_voice` | Giọng này không có trong danh sách. Chọn lại giọng. |
+| `no_local_tts` / `tts_local_unavailable` | Giọng trong máy chưa sẵn sàng. Chưa phát được mẫu giọng. |
+| `bad_text` / `no_turn` hoặc lỗi khác | Chưa phát được mẫu giọng. |
+
+Dùng **Hủy câu trả lời/Esc** để ngừng mẫu; đợi âm thật mới báo đang phát. Mẫu 0đ không thay lời riêng tư của câu trả lời bình thường: chuỗi trả lời có shop vẫn có thể gửi chữ theo mục1. Không báo “đã đổi giọng” từ kết quả nghe thử.
+
 ### Thu gọn nổi
 
 | Vị trí | Câu chốt |
 |---|---|
 | Nút vào / ra | Thu gọn / Mở rộng |
-| Gợi ý Thu gọn | Giữ điều khiển nhỏ gọn trong trang. Phiên vẫn bật. |
+| Gợi ý Thu gọn | Mở khung điều khiển nhỏ gọn. Phiên vẫn bật. |
 | Nhãn trạng thái | Dùng cùng trạng thái và điều kiện tai nghe/loa của bảng trên; không hiện vừa nói chen khi dùng loa. |
 | Trích câu gần nhất | Câu vừa trả lời; tối đa hai dòng của chữ thật, cắt bằng dấu …, không viết lại nghĩa. Chưa có thì **Chưa có câu trả lời.** Câu bị ngắt giữ dấu **(bị ngắt)**. |
 | Hồ sơ / model / tiền | {hồ sơ} · {model thật}; **Phiên {số tiền}đ**, giữ nhãn ước tính/chưa xác định. |
 | Ngắt lời | **Hủy câu trả lời**, hoặc nhãn ngắn **Hủy** kèm tên truy cập **Hủy câu trả lời**. Giữ tác dụng khác Dừng phiên. |
 | Dừng phiên / nghe | Giữ điều khiển Dừng phiên và Tạm dừng nghe / Tiếp tục nghe hoặc đường mở lại dễ dùng; thu gọn không ngừng nghe/nhìn và không dừng phiên. |
 
-Không gọi khung này là luôn nằm trên mọi ứng dụng nếu chỉ thu gọn trong trang. Bản vẽ có dạng khung và viên thuốc; cùng trạng thái, tiền và nút phải có cùng nghĩa, không tạo thêm một phiên. Trạng thái mất kết nối/trần tiền/tạm dừng nghe ưu tiên hơn trích câu gần nhất; màu chỉ bổ trợ chữ.
+Theo kế hoạch T5.94, khung thu gọn dùng cửa sổ phụ cùng trang chính; không gọi là luôn nằm trên mọi ứng dụng khi chưa có hỗ trợ đó trên Firefox. Giữ trang chính mở để điều khiển phiên. Bản vẽ có dạng khung và viên thuốc; cùng trạng thái, tiền và nút phải có cùng nghĩa, không tạo thêm một phiên. Trạng thái mất kết nối/trần tiền/tạm dừng nghe ưu tiên hơn trích câu gần nhất; màu chỉ bổ trợ chữ.
 
 **Kiểm khi triển khai, chưa chạy trong T5.95:** năm trạng thái có chữ đúng, hai chế độ loa/tai nghe, đuôi vọng, cờ quan sát/nhớ trước/sau G2, chuỗi giọng có/không shop, model chưa lưu/khác model thắng, 80%/100%/unknown và thu gọn/mở rộng giữ phiên. Giữ smoke/a11y/đánh dấu thẻ; không coi đọc artboard là nghiệm thu UI thật. **0đ, chỉ docs.**
