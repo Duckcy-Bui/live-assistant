@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "day_cap_zero_and_duplicate",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "paid",
+          "vnd": "5000"
+        },
+        {
+          "op": "reserve",
+          "id": "over",
+          "vnd": ".01"
+        },
+        {
+          "op": "reserve",
+          "id": "local",
+          "vnd": "0"
+        },
+        {
+          "op": "settle",
+          "id": "local",
+          "vnd": "0",
+          "status": "final"
+        },
+        {
+          "op": "reserve",
+          "id": "local",
+          "vnd": "0"
+        }
+      ]
+    },
+    {
+      "id": "fractional_boundary",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "vnd": "4999.9999"
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "vnd": ".0001"
+        },
+        {
+          "op": "reserve",
+          "id": "c",
+          "vnd": ".0001"
+        }
+      ]
+    },
+    {
+      "id": "settle_unknown_duplicate",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "vnd": "20"
+        },
+        {
+          "op": "unknown",
+          "id": "a"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "vnd": "7.25",
+          "status": "estimated"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "vnd": "7.25",
+          "status": "estimated"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "vnd": "8",
+          "status": "estimated"
+        },
+        {
+          "op": "settle",
+          "id": "a",
+          "vnd": "7.25",
+          "status": "final"
+        }
+      ]
+    },
+    {
+      "id": "spec_cap_promote",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "draft",
+          "vnd": "39"
+        },
+        {
+          "op": "reserve",
+          "id": "tts",
+          "vnd": "2"
+        },
+        {
+          "op": "promote"
+        },
+        {
+          "op": "hedge",
+          "id": "hedge",
+          "vnd": "50"
+        },
+        {
+          "op": "reserve",
+          "id": "local",
+          "vnd": "0"
+        }
+      ],
+      "speculative": true
+    },
+    {
+      "id": "hour_across_midnight",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "yesterday",
+          "vnd": "4000"
+        },
+        {
+          "op": "advance",
+          "seconds": 60
+        },
+        {
+          "op": "reserve",
+          "id": "today",
+          "vnd": "3000"
+        },
+        {
+          "op": "reserve",
+          "id": "hour-denied",
+          "vnd": ".01"
+        },
+        {
+          "op": "reserve",
+          "id": "local",
+          "vnd": "0"
+        },
+        {
+          "op": "advance",
+          "seconds": 3540
+        },
+        {
+          "op": "reserve",
+          "id": "after-expiry",
+          "vnd": "1"
+        }
+      ]
+    },
+    {
+      "id": "hour_boundary_3599_3600",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "vnd": "4000"
+        },
+        {
+          "op": "advance",
+          "seconds": 60
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "vnd": "3000"
+        },
+        {
+          "op": "advance",
+          "seconds": 3539
+        },
+        {
+          "op": "reserve",
+          "id": "denied",
+          "vnd": "1"
+        },
+        {
+          "op": "advance",
+          "seconds": 1
+        },
+        {
+          "op": "reserve",
+          "id": "accepted",
+          "vnd": "1"
+        }
+      ]
+    },
+    {
+      "id": "reboot_keeps_pending",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "pending",
+          "vnd": "4000"
+        },
+        {
+          "op": "advance",
+          "seconds": 60
+        },
+        {
+          "op": "reserve",
+          "id": "today",
+          "vnd": "3000"
+        },
+        {
+          "op": "reboot"
+        },
+        {
+          "op": "advance",
+          "seconds": 3600
+        },
+        {
+          "op": "reserve",
+          "id": "blocked",
+          "vnd": "1"
+        }
+      ]
+    },
+    {
+      "id": "wall_rewind_keeps_hour",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "a",
+          "vnd": "4000"
+        },
+        {
+          "op": "advance",
+          "seconds": 60
+        },
+        {
+          "op": "reserve",
+          "id": "b",
+          "vnd": "3000"
+        },
+        {
+          "op": "rewind_wall",
+          "seconds": 3600
+        },
+        {
+          "op": "advance",
+          "seconds": 3600
+        },
+        {
+          "op": "reserve",
+          "id": "c",
+          "vnd": "1"
+        }
+      ]
+    },
+    {
+      "id": "invalid_amounts",
+      "family": "ledger",
+      "steps": [
+        {
+          "op": "reserve",
+          "id": "negative",
+          "vnd": "-1"
+        },
+        {
+          "op": "reserve",
+          "id": "nan",
+          "vnd": "NaN"
+        },
+        {
+          "op": "reserve",
+          "id": "infinite",
+          "vnd": "Infinity"
+        },
+        {
+          "op": "reserve",
+          "id": "",
+          "vnd": "0"
+        },
+        {
+          "op": "settle",
+          "id": "missing",
+          "vnd": "0",
+          "status": "estimated"
+        }
+      ]
+    },
+    {
+      "id": "price_normal",
+      "family": "price",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1",
+        "cacheWrite": "1.25"
+      },
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "price_all_cache",
+      "family": "price",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1",
+        "cacheWrite": "1.25"
+      },
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "cache_read_tokens": 20,
+        "cache_write_tokens": 30
+      }
+    },
+    {
+      "id": "price_zero",
+      "family": "price",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1",
+        "cacheWrite": "1.25"
+      },
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": "price_bool_token",
+      "family": "price",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1",
+        "cacheWrite": "1.25"
+      },
+      "usage": {
+        "input_tokens": true,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "price_missing_cache",
+      "family": "price",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1"
+      },
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1,
+        "cache_write_tokens": 5
+      }
+    },
+    {
+      "id": "reserve_utf8_history_no_cache_discount",
+      "family": "price",
+      "operation": "reserve",
+      "rate": {
+        "quotaType": 0,
+        "input": "1",
+        "completion": "5",
+        "cacheRead": ".1",
+        "cacheWrite": "1.25"
+      },
+      "text": "Mẫu có 3 lượt. 🐈",
+      "system": "Bạn chỉ xem.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Đã thấy 1,5 GB."
+        }
+      ]
+    },
+    {
+      "id": "prompt_chung",
+      "family": "prompt",
+      "profile": "chung",
+      "text": "Viết lại câu đầu, giữ 3 lượt."
+    },
+    {
+      "id": "prompt_code",
+      "family": "prompt",
+      "profile": "code",
+      "text": "Viết lại câu đầu, giữ 3 lượt."
+    },
+    {
+      "id": "prompt_nestwidget",
+      "family": "prompt",
+      "profile": "nestwidget",
+      "text": "Viết lại câu đầu, giữ 3 lượt."
+    },
+    {
+      "id": "prompt_viet-tai-lieu",
+      "family": "prompt",
+      "profile": "viet-tai-lieu",
+      "text": "Viết lại câu đầu, giữ 3 lượt."
+    },
+    {
+      "id": "prompt_cache",
+      "family": "prompt",
+      "profile": "chung",
+      "cache": true,
+      "text": "Câu hỏi 🐈. é"
+    },
+    {
+      "id": "prompt_dated_model",
+      "family": "prompt",
+      "model": "claude-haiku-5-5-20261001",
+      "text": "3 passed"
+    },
+    {
+      "id": "prompt_image_history",
+      "family": "prompt",
+      "image_hex": "ffd8ffd9",
+      "text": "Ảnh fixture.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Chào"
+        },
+        {
+          "role": "assistant",
+          "content": "Đã chào."
+        }
+      ]
+    },
+    {
+      "id": "prompt_bad_profile",
+      "family": "prompt",
+      "profile": "../private",
+      "text": "fixture"
+    },
+    {
+      "id": "reconcile_exact",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "10",
+          "status": "estimated"
+        }
+      ],
+      "pending_ids": []
+    },
+    {
+      "id": "reconcile_ten_percent",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "11",
+          "status": "estimated"
+        }
+      ],
+      "pending_ids": []
+    },
+    {
+      "id": "reconcile_over_ten",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "11.00001",
+          "status": "estimated"
+        }
+      ],
+      "pending_ids": []
+    },
+    {
+      "id": "reconcile_unknown_included",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "20",
+          "status": "unknown"
+        }
+      ],
+      "pending_ids": []
+    },
+    {
+      "id": "reconcile_reserved_arithmetic_pass",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "10",
+          "status": "reserved"
+        }
+      ],
+      "pending_ids": [
+        "r"
+      ]
+    },
+    {
+      "id": "reconcile_zero",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100.0"
+      },
+      "requests": [
+        {
+          "id": "r",
+          "vnd": "0",
+          "status": "final"
+        }
+      ],
+      "pending_ids": []
+    },
+    {
+      "id": "reconcile_changed_day",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-24",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110"
+      },
+      "requests": []
+    },
+    {
+      "id": "reconcile_changed_key",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "other-key",
+        "credit_to_vnd": "3250",
+        "total_vnd": "110"
+      },
+      "requests": []
+    },
+    {
+      "id": "reconcile_changed_decrease",
+      "family": "reconcile",
+      "before": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "100"
+      },
+      "after": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "99"
+      },
+      "requests": []
+    },
+    {
+      "id": "go_fits",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "20000"
+      },
+      "android_day_vnd": "4000",
+      "run_cap_vnd": "1000"
+    },
+    {
+      "id": "go_team_denied",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "20500"
+      },
+      "android_day_vnd": "0",
+      "run_cap_vnd": "1000"
+    },
+    {
+      "id": "go_local_denied",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "11000"
+      },
+      "android_day_vnd": "4900",
+      "run_cap_vnd": "101"
+    },
+    {
+      "id": "go_missing_scope",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "other",
+        "credit_to_vnd": "3250",
+        "total_vnd": "11000"
+      },
+      "android_day_vnd": "0",
+      "run_cap_vnd": "10"
+    },
+    {
+      "id": "go_rate_changed",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "1",
+        "total_vnd": "20000"
+      },
+      "android_day_vnd": "4000",
+      "run_cap_vnd": "1000"
+    },
+    {
+      "id": "go_rate_missing",
+      "family": "before_go",
+      "day_start": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "credit_to_vnd": "3250",
+        "total_vnd": "1000"
+      },
+      "before_go": {
+        "day": "2026-10-23",
+        "key_ref": "fixture-key-v1",
+        "total_vnd": "20000"
+      },
+      "android_day_vnd": "4000",
+      "run_cap_vnd": "1000"
+    }
+  ]
+}

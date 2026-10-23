@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -12,12 +13,49 @@ from .android_vector_oracle import evaluate
 
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'server/brain/android_vectors'
-INPUT=BASE/'inputs-v1.json'
+INPUT=BASE/'inputs-v2.json'
 
 
 def canonical(value):return json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False).encode()+b'\n'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args]).decode().strip()
+
+
+def fixed_manifest():
+    # Mỗi lần lấy dict mới, caller không đổi được baseline qua nested dict.
+    return {
+        'schema_version':1,'oracle':'server.brain.android_vector_oracle.evaluate',
+        'python_version':sys.version.split()[0],'platform_policy':'android-dev-lead-20261023-2255',
+        'caps':{'local_day_vnd':'5000','hour_vnd':'7000','team_day_vnd':'20000'},
+        'money_encoding':'decimal_string_no_rounding','network':'forbidden','runtime_proof':False}
+
+
+
+def unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('duplicate_json_key')
+        result[key]=value
+    return result
+
+
+def validate_manifest(manifest):
+    fixed=fixed_manifest()
+    keys=set(fixed)|{'oracle_revision','source_sha256','vector_count','files'}
+    if not isinstance(manifest,dict) or set(manifest)!=keys:
+        raise ValueError('manifest_metadata_invalid')
+    # Canonical JSON so cả kiểu: false không được coi bằng 0, true không bằng 1.
+    if canonical({k:manifest[k] for k in fixed})!=canonical(fixed):
+        raise ValueError('manifest_metadata_invalid')
+    def hash_value(value,length):return isinstance(value,str) and re.fullmatch('[0-9a-f]{'+str(length)+'}',value)
+    if (not hash_value(manifest['oracle_revision'],40) or
+            type(manifest['vector_count']) is not int or manifest['vector_count']<0 or
+            not isinstance(manifest['source_sha256'],dict) or not manifest['source_sha256'] or
+            any(not isinstance(k,str) or not hash_value(v,64) for k,v in manifest['source_sha256'].items()) or
+            not isinstance(manifest['files'],dict) or set(manifest['files'])!={'vectors.json'} or
+            not hash_value(manifest['files']['vectors.json'],64)):
+        raise ValueError('manifest_metadata_invalid')
+    return manifest
 
 
 def sources():
@@ -57,12 +95,9 @@ async def export(path):
         if sha(raw)!=digest:raise ValueError('oracle_source_uncommitted')
     payload=await results();raw=canonical(payload)
     if sources()!=pinned:raise ValueError('oracle_changed_during_export')
-    manifest={'schema_version':1,'oracle_revision':revision,'source_sha256':pinned,
-        'oracle':'server.brain.android_vector_oracle.evaluate',
-        'python_version':sys.version.split()[0],'platform_policy':'android-dev-lead-20261023-2255',
-        'caps':{'local_day_vnd':'5000','hour_vnd':'7000','team_day_vnd':'20000'},
-        'money_encoding':'decimal_string_no_rounding','network':'forbidden','runtime_proof':False,
+    manifest={**fixed_manifest(),'oracle_revision':revision,'source_sha256':pinned,
         'vector_count':len(payload['vectors']),'files':{'vectors.json':sha(raw)}}
+    validate_manifest(manifest)
     path.mkdir(mode=0o700)
     (path/'vectors.json').write_bytes(raw)
     (path/'manifest.json').write_bytes(canonical(manifest))
@@ -71,7 +106,7 @@ async def export(path):
 
 async def check(path):
     path=target(path)
-    manifest=json.loads((path/'manifest.json').read_text())
+    manifest=validate_manifest(json.loads((path/'manifest.json').read_text(),object_pairs_hook=unique_object))
     if manifest['source_sha256']!=sources():raise ValueError('oracle_source_changed')
     for name,digest in manifest['source_sha256'].items():
         raw=subprocess.check_output(['git','-C',str(ROOT),'show',manifest['oracle_revision']+':'+name])

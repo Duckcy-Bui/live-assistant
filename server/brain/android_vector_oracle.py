@@ -96,7 +96,12 @@ def reconcile(case):
 def before_android_go(case):
     """Tính số hỗ trợ lead, không cấp GO hoặc thay slot/quyền chạy."""
     a,b=case['day_start'],case['before_go']
-    if a['day']!=b['day'] or a['key_ref']!=b['key_ref']:return {'error':'scope_changed'}
+    try:
+        rate_a,rate_b=money(a['credit_to_vnd']),money(b['credit_to_vnd'])
+    except (KeyError,TypeError,ValueError,ArithmeticError):
+        return {'error':'scope_changed'}
+    if (a['day']!=b['day'] or a['key_ref']!=b['key_ref'] or
+            rate_a<=0 or rate_b<=0 or rate_a!=rate_b):return {'error':'scope_changed'}
     spent=money(b['total_vnd'])-money(a['total_vnd'])
     if spent<0:return {'error':'usage_decreased'}
     run=money(case['run_cap_vnd']);local=money(case['android_day_vnd'])

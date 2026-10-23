@@ -2,7 +2,7 @@
 
 Bản thiết kế offline theo L-58 (23/10/2026): app Kotlin độc lập trên Samsung
 Galaxy A06, làm song song với bản máy tính. **Chưa có code Kotlin, gọi mạng hay kết quả trên điện thoại.** Bộ đầu tiên
-36 vector CPU ở `server/brain/android_vectors/v1/`; oracle và giới hạn đọc trong
+38 vector CPU ở `server/brain/android_vectors/v2/`; oracle và giới hạn đọc trong
 [README vector](../../server/brain/android_vectors/README.md). Các mục ghi “đề xuất” cần
 review; không thay quyết định về micro/màn hình/đưa dữ liệu ra ngoài máy.
 
@@ -207,7 +207,7 @@ khi crash; request dở được chỉ rõ reserved/unknown, không báo “đã
 
 ## 8. Test vector Python → JSON → Kotlin (đã xuất đợt 1, phần mở rộng còn đề xuất)
 
-Đợt 1 nằm trong `server/brain/android_vectors/v1/` (brain sở hữu). 36 ca gồm
+Bản sửa v2 nằm trong `server/brain/android_vectors/v2/` (brain sở hữu). 38 ca gồm
 ledger, giá/giữ chỗ, prompt, đối soát và quỹ trước GO; chưa có SSE/drain/session/
 Keystore. Bảng dưới là phạm vi đầy đủ để xuất dần, không phải tất cả đã chạy. Exporter Python
 chỉ dùng provider/clock/key/TTS fixture và SQLite tạm; không đọc key thật, không

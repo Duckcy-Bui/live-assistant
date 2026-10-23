@@ -1,5 +1,6 @@
 """So luật Android đã chốt với kết quả Python thật; không tự dựng output golden."""
 import json
+import copy
 from pathlib import Path
 import tempfile
 import unittest
@@ -81,7 +82,7 @@ class VectorTests(unittest.IsolatedAsyncioTestCase):
              patch('server.brain.providers.stream',side_effect=AssertionError('offline')):
             a=canonical(await results());b=canonical(await results())
         self.assertEqual(a,b)
-        self.assertEqual(len(json.loads(a)['vectors']),36)
+        self.assertEqual(len(json.loads(a)['vectors']),38)
         with self.assertRaises(ValueError):target(ROOT/'data/not-allowed')
 
     async def test_check_rejects_changed_oracle_and_artifact(self):
@@ -89,7 +90,7 @@ class VectorTests(unittest.IsolatedAsyncioTestCase):
         release=Path(self.tmp.name)/'release';release.mkdir()
         raw=canonical({'schema_version':1,'vectors':[]})
         pins={'server/brain/ledger.py':exporter.sha(b'fixture source')}
-        manifest={'oracle_revision':'a'*40,'source_sha256':pins,'files':{
+        manifest={**exporter.fixed_manifest(),'oracle_revision':'a'*40,'source_sha256':pins,'files':{
             'vectors.json':exporter.sha(raw)},'vector_count':0}
         (release/'manifest.json').write_bytes(canonical(manifest))
         (release/'vectors.json').write_bytes(raw)
@@ -101,3 +102,39 @@ class VectorTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError,'vector_artifact_changed'):await exporter.check(release)
         with patch.object(exporter,'sources',return_value={**pins,'new.py':'x'}):
             with self.assertRaisesRegex(ValueError,'oracle_source_changed'):await exporter.check(release)
+
+    async def test_before_go_rate_scope_is_required_positive_and_unchanged(self):
+        from .android_vector_oracle import before_android_go
+        for value in ('1','0','-1','NaN','Infinity',True,None):
+            with self.subTest(value=value):
+                case=copy.deepcopy(self.cases['go_fits'])
+                case['before_go']['credit_to_vnd']=value
+                self.assertEqual(before_android_go(case),{'error':'scope_changed'})
+        self.assertEqual(await self.run_case('go_rate_changed'),{'error':'scope_changed'})
+        self.assertEqual(await self.run_case('go_rate_missing'),{'error':'scope_changed'})
+        equal=copy.deepcopy(self.cases['go_fits'])
+        equal['before_go']['credit_to_vnd']='3250.00'
+        self.assertTrue(before_android_go(equal)['headroom_ok'])
+
+    async def test_manifest_metadata_tampering_rejected_before_source_or_eval(self):
+        from . import export_android_vectors as exporter
+        manifest={**exporter.fixed_manifest(),'oracle_revision':'a'*40,
+            'source_sha256':{'server/brain/ledger.py':'b'*64},'vector_count':38,
+            'files':{'vectors.json':'c'*64}}
+        changes=[('caps',{'local_day_vnd':'500000','hour_vnd':'7000','team_day_vnd':'20000'}),
+            ('schema_version',2),('schema_version',True),('platform_policy','other'),
+            ('money_encoding','float'),('runtime_proof',True),('runtime_proof',0),
+            ('network','allowed'),('oracle','other'),('vector_count',True),
+            ('python_version','0.0'),('oracle_revision','bad'),('files',{}),
+            ('source_sha256',{}),('extra',1)]
+        for name,value in changes:
+            altered={**manifest,name:value}
+            with self.subTest(field=name,value=value), \
+                 patch.object(Path,'read_text',return_value=json.dumps(altered)), \
+                 patch.object(exporter,'sources',side_effect=AssertionError('metadata must fail first')):
+                with self.assertRaisesRegex(ValueError,'manifest_metadata_invalid'):
+                    await exporter.check(Path(self.tmp.name))
+        duplicate=canonical(manifest).decode().rstrip()[:-1]+',"runtime_proof":false}'
+        with patch.object(Path,'read_text',return_value=duplicate):
+            with self.assertRaisesRegex(ValueError,'duplicate_json_key'):
+                await exporter.check(Path(self.tmp.name))
