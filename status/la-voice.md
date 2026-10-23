@@ -259,3 +259,4 @@
 - 17:58 R08 19842c2 (settings 12, npm 127 passed). Tiếp T5.97.
 - 18:01 T5.97 xong b49b699: PiP chính + popup dự phòng; mini 22, npm 141, smoke 26/26 x2. Chờ việc.
 - 18:02 R08 fallback 6e8f7ae (npm 128 passed). Chờ M3 la-frontend.
+- 18:02 la-po xác nhận R08 6e8f7ae đúng ui-copy (report 9bf6559). Chờ M3.
