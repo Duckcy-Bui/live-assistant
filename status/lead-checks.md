@@ -396,3 +396,4 @@
 - 17:57 voice M1 preview 23556fb (cancel_preview qua set_listening(False)); brain kiểm lại.
 - 17:57 qa T5.96 headless trên la-ui b134227: 6 pha scan PASS, Tab/Shift+Tab 4 pha PASS, CSS 28/28 (min 4,905), 42 unit; không lỗi tương phản/tên/44px/màu-only.
 - 17:58 voice R08 19842c2 (câu riêng tư Cài đặt theo privacy thật).
+- 17:59 brain kiểm M1 23556fb ĐẠT 4/4 (stop/detach trước byte và đang phát, resume 0 PCM).
