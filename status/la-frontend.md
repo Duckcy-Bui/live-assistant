@@ -175,3 +175,4 @@
 2026-10-23 17:00 unit bản chép JSON (Hủy + nói chen): 6aa700c nhánh la-frontend-g2-chep; g2-card 17, node 118/0; không smoke; đã báo lead
 2026-10-23 17:02 test đủ 5 lượt phụ: c7501d0 nhánh la-frontend-g2-aux; g2-card 18, node 119/0, test_card_mark 13; không smoke; đã báo lead
 2026-10-23 17:09 bắt đầu T5.91 (UI L-53) nhánh la-ui; M0 docs be4c1fb; chờ lead chốt nền tối/sáng (R3)
+2026-10-23 17:13 T5.91 M1 e9e2e95 (token tối, font tự host, 44px); node 121/0; smoke chưa chạy (hỏi lead buổi bù)

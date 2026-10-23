@@ -340,3 +340,4 @@
 - 17:10 chốt T5.91 M0 (be4c1fb): font tự host, 0.85rem, luôn tối, chữ 'Gửi', Cài đặt panel cùng trang, trần tiền chỉ hiển thị, thu gọn = BroadcastChannel (bỏ WS phụ của brain).
 - 17:10 gộp qa UI checklist 0f58466 → 553224a.
 - 17:11 T5.93 voice 2f373ae xong → frontend nối app trong la-ui.
+- 17:13 T5.91 M1 e9e2e95 (token tối, font tự host, 44px; node 121); cho smoke headless.
