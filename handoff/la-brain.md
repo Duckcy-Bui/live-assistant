@@ -570,3 +570,10 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - VoiceM1 dc3a237 ĐẠT:1unit0,27s +2ca Event; speech_start trướcbyte hủybarge_in/audio0/stateuser_speaking. Checkout la-brain-review-t593 đã chuyển từaa2d4dc sangdc3a237; bản review ban đầu giữpintrongreport. Checkoutapp .worktrees/la-brain-review-t593-app=6686b5e.
 - Hai thấp gửi frontend: FakeVoice.phat task không được lưu/hủy khiinterrupt/close; webapp tts_stop chưa xóa nhãnĐangphátmẫu. Khôngchặn bindingproduction. Chờ ownerhashnếu cầnkiểmlại.
 - T5.70 vẫn b457025 nhánhla-brain-t5.70-runner/HOLD; chỉ đã ràsource livebindingcònthiếu lifecycle/slot/usage-after-shutdown, chưaviếtcode haychạy. KhôngAPI/GPU/877x/Firefox.
+
+### 2026-10-23 17:41:02 +0700 — T5.70 chỉ viết, chưa chạy
+- Nhánh la-brain-t5.70-runner, WIP cd961d0dcebdd37ba28c00b423c46d2672ea0462, cha b457025. Thêm t570_finalize.py (cổng inject kết thúc run) + test_t570_finalize.py, cập nhật runner pins và T5.70-RUNNER.md. Không sửa runner execute hay mở CLI --run.
+- Drain chưa sạch: BLOCKED, không shutdown/GET usage cuối/trả slot. Drain sạch mới shutdown xác nhận, rồi usage theo offsets được duyệt. Unknown giữ trong tổng; arithmetic ±10% tách khỏi nghiệm thu và quyền trả slot.
+- Phát hiện source: shop_usage là tổng cộng dồn cả key, không có ngày shop. Note đề xuất day_basis local_window_cumulative_key, ngày ledger trước/sau GET; cần chốt rõ trước GO. Chưa viết transport đọc key/GET, chưa controller/server/slot thật.
+- Toàn phần mới UNRUN theo lead17:35. Chỉ git diff --check sạch; không pytest/import/CLI/API/GPU/server/Firefox. Lệnh tương lai khi được phép: CUDA_VISIBLE_DEVICES= .venv chính/bin/python -m pytest -q server/brain/test_t570_finalize.py (venv chính=/home/duckcy/work/live-assistant/.venv). Không lấy số test cũ làm PASS cho WIP này.
+- Review app T5.93 đã bàn giao7a337b8 và lên main; M1 dc3a237 kiểm lại đạt. Chờ M3 của frontend. File untracked t5.70-preflight.json cũ không dùng xin GO.
