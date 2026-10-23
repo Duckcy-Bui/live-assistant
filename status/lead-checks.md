@@ -381,3 +381,4 @@
 - 17:47 gộp po rà chữ cd03211 43c216f; R07 (dấu kết câu trước nháy đóng) → voice.
 - 17:47 brain day_basis 502b475 (nhánh runner); po ghi vào after-g2-plan.
 - 17:47 gộp qa phụ lục a11y b8d789d; 2 vừa + 1 thấp → frontend M3.
+- 17:48 voice T5.94 đợt 3 71a8909 (ack cmd, nhãn ngắt riêng, câu đầu nháy đóng); qa kiểm lại.
