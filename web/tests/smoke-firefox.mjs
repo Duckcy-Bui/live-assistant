@@ -34,7 +34,7 @@ try {
   const khungMongDoi = lienTuc ? 1 + Math.floor((GIAY - 1) / 4) : Math.floor((GIAY * 1000) / DOI_MOI) + 1;
   const saiSo = lienTuc ? 2 : 1;
   const kiem = [
-    [`khung gửi ${m.soKhungLay} ≈ ${khungMongDoi} (±${saiSo})${lienTuc ? ': đổi liên tục bị chặn trần' : ': con trỏ chạy không làm gửi thêm'}`, Math.abs(m.soKhungLay - khungMongDoi) <= saiSo],
+    [`khung gửi ${m.soKhungLay} ≈ ${khungMongDoi} (±${saiSo})${lienTuc ? ': đổi liên tục bị chặn trần' : ': con trỏ nguồn giả chạy vòng tròn (chu kỳ ~4,4 s) bị bộ lọc đổi qua lại có chu kỳ bỏ qua (T5.76), không gửi thêm'}`, Math.abs(m.soKhungLay - khungMongDoi) <= saiSo],
     [`số lần lấy mẫu ${m.soMau} ≈ ${GIAY} (±3)`, Math.abs(m.soMau - GIAY) <= 3],
     [`JPEG cạnh dài ≤1280`, m.cacKhung.every((k) => Math.max(k.rong, k.cao) <= 1280)],
     [`JPEG có dữ liệu (tb ${m.jpegByte?.tb} byte)`, (m.jpegByte?.tb ?? 0) > 1000],
