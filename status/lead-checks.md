@@ -325,3 +325,4 @@
 - 16:52 gộp qa g2_retake_after → 4b474d5. Mọi công cụ cho G2 bù đã sẵn; chờ chủ dự án.
 - 16:53 gộp brain contract T5.86 6d6c7dc → bc6ba7e; T5.70 runner WIP 91deac8 dừng theo máy yên.
 - 16:55 gộp po g3-g4-status ef64b0b → d6a1b4f.
+- 16:55 cron: tất cả chờ buổi G2 bù (máy yên); không cổng 877x.
