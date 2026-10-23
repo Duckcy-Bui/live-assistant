@@ -362,3 +362,4 @@
 - 17:31 voice sửa M1 T5.93 dc3a237 (test 6+124 pass); frontend cherry-pick, brain kiểm lại.
 - 17:33 la-ui: a11y hết chập chờn 7a2e745 (21/21 ×5), M1 ec39c93.
 - 17:33 gộp po report soát chữ la-ui → 80e5110; 3 P2 (chip Nghe khi loa phát, mất dấu bị ngắt, mini phiên đã dừng) → frontend/voice.
+- 17:35 cron: po soạn tin mời G2 bù cho UI mới; còn lại đang chạy.
