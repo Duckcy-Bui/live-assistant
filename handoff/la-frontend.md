@@ -1,8 +1,10 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 12:38:02 +0700
+Cập nhật: 2026-10-23 12:43:12 +0700
 
 ## Đang làm
+T5.56 xong `d557703` trên la-frontend (từ main 5b051af): health-<ngày>.jsonl + `python -m server.app.health_report`. Schema ở server/app/README.md. Test: `pytest server/app/tests/test_health_log.py` (3, TestClient không cổng). Chờ lead review/gộp.
+
 T5.54 xong `60d7ce2` (test_turn_log_qa, parser QA không diagnostics), chờ lead gộp; la-qa đã nhận, giữ TIMES như cũ. Không làm dở việc nào.
 
 Không làm dở việc nào. T5.44/T5.48/T5.49/T5.50/T5.51 đã gộp main (5d03f8b, lead 12:31, kèm voice 37e1da4/91ea3e2). Nhánh la-frontend = main; bản cũ ở backup/la-frontend-truoc-g2. Đang chờ G2: máy yên (không GPU/8770/API/Firefox/test nặng). Worktree .worktrees/la-frontend-g2-batch còn giữ (có symlink .venv), xoá khi lead cho.
