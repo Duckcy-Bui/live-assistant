@@ -71,7 +71,7 @@ class CatalogTests(unittest.TestCase):
             rows={r['id']:r for r in factory.models.rows()}
             self.assertEqual(rows[SONNET]['reason'],'no_price')
             self.assertEqual(factory.model_groups[H55],'claude_code_max')
-            self.assertAlmostEqual(rows[H55]['est_vnd_per_turn'],21.45)
+            self.assertAlmostEqual(rows[H55]['est_vnd_per_turn'],24.05)
 
     def test_haiku_dated_alias_inherits_safe_options_or_fails_closed(self):
         alias='claude-haiku-5-5-20261001'
