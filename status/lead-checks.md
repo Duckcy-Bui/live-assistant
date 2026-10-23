@@ -628,3 +628,4 @@
 - 10-24 00:08 po nháp câu lỗi trả lời Android 884df19 gộp main (NHÁP, chờ bảng mã brain).
 - 10-24 00:09 watchdog: po cập nhật báo cáo sáng; frontend soạn GO-request A3 (INTERNET + key Keystore + trần); voice nghỉ.
 - 10-24 00:11 frontend GO-request A3 76c4671 gộp main; lead chốt max_tokens 160 (theo L-50), giữ trần giờ 7k. 4 câu chủ dự án trong doc → hỏi sáng.
+- 10-24 00:12 ĐÍNH CHÍNH: PC max_output_tokens=240 (config:59), không 160 → Android chốt 240 như PC; brain/frontend sửa.
