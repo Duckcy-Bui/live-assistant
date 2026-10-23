@@ -250,3 +250,4 @@
 - 14:07 con trỏ: Firefox có vẽ con trỏ (PipeWire metadata + DesktopAndCursorComposer); lỗi ở trang frame-diff 80 px/1% → khung cũ. Giao frontend T5.76 so theo ô + log frame_fresh.
 - 14:10 gộp T5.75 d6f738d; qa hồi phục sau 'model at capacity' (Codex, tạm thời, không phải quota), review T5.70 8ef24ef; voice giao T5.77.
 - 14:11 la-post-g2 2dfe38c sẵn (test CPU pass), chờ smoke; gộp docs con trỏ g2-05 14c41e5.
+- 14:14 gộp po docs nhắc cả màn hình c84a27b (ui-copy 24, g2-owner-session, user-guide); giao frontend T5.78.

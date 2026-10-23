@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:59:29 +0700.
+Cập nhật: 2026-10-23 14:13:04 +0700.
+
+## Nhắc nguồn monitor và chọn cửa sổ đã xong (14:13)
+
+- Hash riêng **32c04ed382799ffcc7e147d2b408039be0ffe742**, đúng3file **ui-copy.md mục24**, **g2-owner-session.md**, **user-guide.md**. Không sửaweb/code/contract/config hoặc tựđổi nguồn đang chia sẻ.
+- Câu đề xuất khi `track.getSettings().displaySurface === 'monitor'`: “Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm ‘Chọn lại cửa sổ’ để chỉ chia sẻ một cửa sổ.” Khôngchặn/khôngtựđóngnguồn/khôngbật nhìn; thiếu trường thì không đoánmonitor/window. Lời nhắc mô tả phạmvi khi hình đượcgửi, không nhận mọi khungvideo đều gửiliên tục; đề xuất chưa thànhruntimeproof.
+- Hướng dẫnGNOME chọn mục Cửa sổ/Window và ảnh/tiêuđềcửa sổ, tránhdesktop/Màn hình/Screen/Entire Screen; tên tùy ngônngữ. Kiểm loại nguồn ở Đođạc→Màn hình; khung mới sau đổi mới làbằngchứng, không dùng ảnhcũ. Chọnsai thì Tạm dừngnhìn→Chọn lại→kiểm loại→Tiếp tụcnhìn→kiểmkhungmới. G2 cửa sổviewer riêng, đáp án ngoài nguồn; không tìm thấy thìHủy/nhờkiểm, khôngchọnmonitorchỉđểđiqua.
+- Kịchbản ghiđúng buổi23/10 đãchọncảmànhình theo lead14:06, khôngsuy đã thử riêngcửasổmẫu. Mởđầu đồngbộWER9,5% đãđạt/buổi hỏiđáp kếtthúc chờchốt; khôngđiền điểm hỏiđáp hoặcchốt G2/G2-05.
+- Đã đọcsoát3diff và link/anchor mới, gitdiffcheckđạt; commitriêng,worktreesạch. **Chỉdocs0đ, không test, khôngGPU/8770/Firefox/API**. Theo lead14:06 CPUđượcphép nếuẩnGPU, nhưng việc này khôngcầntest; 8770 vẫn do chủdựán mở, chưa đượcdùng. Tiếp: gửi lead/frontendhash đểreview/triểnkhai sau theo phâncông; không tựmở portal/chụp màn hình thật.
+- T5.67 vẫn chờ hashQA để reviewchỉđọc. Các hash trước WER3f2cac8/câuriêngtư4259793 đã gửi; giữtrạngthái cònthiếu metadata và cácđềxuất chưađượcchọn trong bàn giao bên dưới.
 
 ## WER và câu riêng tư TTS đã gửi hash riêng (13:59)
 
