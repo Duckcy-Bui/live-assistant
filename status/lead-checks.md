@@ -355,3 +355,4 @@
 - 17:28 brain review: T5.93 1 vừa (preview không đặt thinking → nói lúc chờ byte đầu không hủy) → voice sửa; T5.92 ĐẠT.
 - 17:28 voice GPU Nghe thử thật: tới TTS_OUT đầu 114–140 ms, chỉ vieneu_local, shop/Piper 0, worker gỡ sạch.
 - 17:28 gộp qa review smoke-a11y d58be0e → 565d8b8.
+- 17:28 gộp po ui-copy mini b6639f7 → 2decc90.
