@@ -364,3 +364,5 @@
 - 2026-10-23 18:03:04 +0700 — XONG rà câu fallback R08: 9bf65590cb2d83959171e7ef26e42efc9a0f3c8a xác nhận 6e8f7ae: hai câu fallback đã dùng giọng trong máy, giữ điều kiện shop. R08 còn chờ app truyền privacy; la-ui 5282de2 app1225 chưa có lúc đọc. Đã báo voice/frontend/lead qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ, diff/show đạt.
 
 - 2026-10-23 18:04:53 +0700 — ĐANG RÀ M3 27345d1 theo frontend/lead18:03: năm điểm R01/02/04/05/08 đã ghép ở mã; đối chiếu dải trạng thái mục26, không test/UI/API/GPU.
+
+- 2026-10-23 18:05:28 +0700 — XONG rà M3: e3e32eca0ed36e881b4cd36e7abd84ae0cf2b711: rà đúng M3 27345d1c05707348c1570956c664caac9e0526d9. R01/R02/R04/R05/R08 đã ghép ở mã; privacy app1226 và fallback generic đã có trong nội dung. Dải khớp câu mục26, còn R09/P2 dải mời nghe lúc mẫu loa và R10/P2 chưa bảo vệ đúng lượt/kết quả dừng cho câu Đã ngừng. Đã báo frontend/lead/voice qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ. Diff/show đạt.

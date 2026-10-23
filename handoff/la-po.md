@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 18:03:04 +0700.
+Cập nhật: 2026-10-23 18:05:28 +0700.
+
+## Rà M3 xong — e3e32ec
+
+- e3e32eca0ed36e881b4cd36e7abd84ae0cf2b711: rà đúng M3 27345d1c05707348c1570956c664caac9e0526d9. R01/R02/R04/R05/R08 đã ghép ở mã; privacy app1226 và fallback generic đã có trong nội dung. Dải khớp câu mục26, còn R09/P2 dải mời nghe lúc mẫu loa và R10/P2 chưa bảo vệ đúng lượt/kết quả dừng cho câu Đã ngừng. Đã báo frontend/lead/voice qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ. Diff/show đạt.
+- Không giữ R08 mở vì tin bàn giao cũ: đường dữ liệu và câu đều đã có ở pin này. Chưa chốt M3 hay nghiệm thu UI từ source/test do agent khác báo.
+- Tiếp chờ frontend sửa R09/R10, không sửa code hoặc mở runtime. Kiểm docs: git show --check e3e32ec.
 
 ## Câu fallback R08 đã sửa — 9bf6559
 
