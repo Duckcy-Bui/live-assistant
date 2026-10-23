@@ -39,6 +39,9 @@ export const NGHE_THU_CACH_MS = 3000;
 export const CHU_CHUAN_BI_MAU = 'Đang chuẩn bị mẫu…';
 export const CHU_DANG_PHAT_MAU = 'Đang phát mẫu…';
 export const CHU_CHUA_PHAT_MAU = 'Chưa phát được mẫu giọng.';
+// Review la-frontend 17:30: mất kết nối hoặc không bao giờ có tts_start thì không để chữ đứng mãi.
+export const MAU_CHO_TOI_DA_MS = 8000;     // từ lúc bấm tới tts_start preview
+export const MAU_PHAT_TOI_DA_MS = 20000;   // từ tts_start tới tts_end preview (câu mẫu khoảng 3 s)
 const LOI_NGHE_THU = {
   busy: 'Đang có lượt nói hoặc trả lời. Chờ xong rồi nghe thử.',
   rate_limited: 'Chờ ít nhất 3 giây rồi bấm Nghe thử.',
@@ -62,7 +65,8 @@ export function chuTien(t) {
     pct, canhBao: pct !== null && pct >= 80 };
 }
 
-export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
+// gui(m) trả false khi chưa gửi được (ws-client guiJson); giá trị khác coi là đã gửi.
+export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null, henGio = setTimeout, huyHen = clearTimeout }) {
   let st = null;            // welcome.settings / settings_result.settings
   let cong = { quanSat: false, ghiNho: false };
   const cho = new Map();    // request_id → khoá đã gửi
@@ -123,7 +127,11 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
     cho.set(rid, Object.keys(changes));
     $('cd-luu').disabled = true;
     bao('Đang lưu…');
-    gui({ type: 'settings_set', request_id: rid, expected_revision: st.revision, changes });
+    if (gui({ type: 'settings_set', request_id: rid, expected_revision: st.revision, changes }) === false) {
+      cho.delete(rid);
+      $('cd-luu').disabled = false;
+      bao('Chưa lưu được cài đặt.');
+    }
   }
 
   $('cd-luu').onclick = () => {
@@ -144,17 +152,44 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
 
   // Nghe thử: giọng đang chọn ở ô (chưa cần lưu); "Theo cấu hình" = null, máy chủ đọc bằng giọng hiện tại của phiên.
   const choNgheThu = new Set();
+  let henMau = null;
+  let henNut = null;
+  const chuMau = (c) => { $('cd-nghe-thu-chu').textContent = c; };
+  // Hết giờ: còn "Đang chuẩn bị mẫu…" thì báo chưa phát được; còn "Đang phát mẫu…" thì xoá chữ.
+  function datHenMau(ms) {
+    huyHen(henMau);
+    henMau = henGio(() => {
+      henMau = null;
+      choNgheThu.clear();
+      const c = $('cd-nghe-thu-chu').textContent;
+      if (c === CHU_CHUAN_BI_MAU) chuMau(CHU_CHUA_PHAT_MAU);
+      else if (c === CHU_DANG_PHAT_MAU) chuMau('');
+    }, ms);
+  }
+  function datLaiMau() {
+    huyHen(henMau);
+    huyHen(henNut);
+    henMau = henNut = null;
+    choNgheThu.clear();
+    chuMau('');
+    $('cd-nghe-thu').disabled = false;
+  }
   $('cd-nghe-thu').onclick = () => {
     const rid = `nt${Date.now().toString(36)}${dem++}`;
-    choNgheThu.add(rid);
     $('cd-nghe-thu').disabled = true;
-    setTimeout(() => { $('cd-nghe-thu').disabled = false; }, NGHE_THU_CACH_MS);
-    $('cd-nghe-thu-chu').textContent = CHU_CHUAN_BI_MAU;
-    gui({ type: 'tts_preview', request_id: rid, voice: $('cd-giong').value || null, text: CAU_NGHE_THU });
+    henNut = henGio(() => { henNut = null; $('cd-nghe-thu').disabled = false; }, NGHE_THU_CACH_MS);
+    if (gui({ type: 'tts_preview', request_id: rid, voice: $('cd-giong').value || null, text: CAU_NGHE_THU }) === false) {
+      chuMau(CHU_CHUA_PHAT_MAU);      // chưa gửi được (mất kết nối): báo ngay, không chờ
+      return;
+    }
+    choNgheThu.add(rid);
+    chuMau(CHU_CHUAN_BI_MAU);
+    datHenMau(MAU_CHO_TOI_DA_MS);
   };
 
   return {
-    batDau(s, c) { st = s ?? null; cong = c; $('cai-dat').hidden = !st; ve(); },
+    // welcome mới (kể cả sau mất kết nối): xoá trạng thái Nghe thử cũ.
+    batDau(s, c) { st = s ?? null; cong = c; $('cai-dat').hidden = !st; datLaiMau(); ve(); },
     nhanKetQua(m) {
       const khoa = cho.get(m.request_id);
       if (!khoa) return false;
@@ -173,14 +208,17 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
     // tts_preview_result {request_id, ok, code}: app chuyển vào đây (T5.93).
     nhanNgheThu(m) {
       if (!choNgheThu.delete(m?.request_id)) return false;
-      $('cd-nghe-thu-chu').textContent = chuNgheThu(m);
+      if (!(m.ok && $('cd-nghe-thu-chu').textContent === CHU_DANG_PHAT_MAU)) chuMau(chuNgheThu(m));   // đã có âm thì giữ
+      if (!m.ok) { huyHen(henMau); henMau = null; }
       return true;
     },
     // tts_start có preview: true (đã có âm của mẫu): app gọi để báo đang phát; tts_end preview thì gọi xongMau.
-    dangPhatMau() { $('cd-nghe-thu-chu').textContent = CHU_DANG_PHAT_MAU; },
+    dangPhatMau() { chuMau(CHU_DANG_PHAT_MAU); datHenMau(MAU_PHAT_TOI_DA_MS); },
     xongMau() {
+      huyHen(henMau);
+      henMau = null;
       const c = $('cd-nghe-thu-chu').textContent;
-      if (c === CHU_DANG_PHAT_MAU || c === CHU_CHUAN_BI_MAU) $('cd-nghe-thu-chu').textContent = '';
+      if (c === CHU_DANG_PHAT_MAU || c === CHU_CHUAN_BI_MAU) chuMau('');
     },
     // {tran_vnd, da_dung_vnd} từ tin cost của máy chủ; thiếu thì giữ "—".
     capNhatTien(t) {
