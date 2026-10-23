@@ -122,3 +122,4 @@
 2026-10-23 12:36 bắt đầu T5.54 (test đầu-cuối log T5.50 với parser QA bench/owner_turns.py), offline.
 2026-10-23 12:37 T5.54 xong: 60d7ce2 (pytest test_turn_log_qa 2 pass, parser không diagnostics).
 2026-10-23 12:38 bắt đầu T5.56 (log sức khoẻ health-<ngày>.jsonl + script tổng hợp), offline.
+2026-10-23 12:43 T5.56 xong: d557703 (test_health_log 3 pass không cổng; pytest app trừ voice_that 116 pass cổng tạm; test_launcher 2 pass sau khi tắt log trong config tạm).

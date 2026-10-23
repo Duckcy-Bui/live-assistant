@@ -181,3 +181,4 @@
 - 12:40 gộp T5.41 plan/runner (23+12 pass).
 - 12:41 gộp T5.42 GPU 18a624c (24/24, p90 364 ms); giao la-voice T5.58.
 - 12:42 gộp T5.55 aa24419; giao la-po T5.59.
+- 12:44 gộp T5.56 (116 pass). data/logs/turns-2026-10-23.jsonl bị test 12:24 ghi 39 dòng fake → đổi tên .test-1224-khong-phai-G2.jsonl (không xoá).

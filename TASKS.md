@@ -162,7 +162,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.53 | Kiểm luật >7 từ/giây trên 252 câu thật/TTS: max 5,52, 0 câu vượt; giữ ngưỡng 7 | la-voice | Báo cáo số | done (a7b5aac → main) |
 | T5.54 | Test đầu-cuối TurnLog → bench/owner_turns.py với AppSession + FakeBrain | la-frontend | pytest | done (60d7ce2 → main 0af8e26) |
 | T5.55 | user-guide cho T5.44/T5.49/T5.50 | la-po | Docs | done (98a2181 → main) |
-| T5.56 | GĐ4: log sức khoẻ data/logs/health-<ngày>.jsonl (khởi động, phiên, nối lại, inhibit, trần, lỗi) + tổng hợp theo ngày | la-frontend | Test FakeBrain + hash | doing |
+| T5.56 | GĐ4: log sức khoẻ data/logs/health-<ngày>.jsonl (khởi động, phiên, nối lại, inhibit, trần, lỗi) + tổng hợp theo ngày | la-frontend | Test FakeBrain + hash | done (d557703 → main) |
 | T5.57 | GĐ4: chuyển nhà cung cấp dự phòng khi shop lỗi: plan + cài sau cờ tắt với provider giả; nhà cung cấp/key thật chờ chủ dự án | la-brain | Plan + test + hash | doing |
 | T5.58 | GĐ3 câu đầu ≤3,5 s: đo/giảm thời gian câu đầu → gói TTS_OUT đầu (VieNeu), lạnh/ấm, theo độ dài câu | la-voice | Số trước/sau + hash | doing |
 | T5.59 | GĐ4: chốt cách đo '3 ngày làm việc liền không khởi động lại tay' dựa trên log sức khoẻ T5.56; câu hỏi cho chủ dự án | la-po | Docs + hash | doing |
