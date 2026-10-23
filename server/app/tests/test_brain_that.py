@@ -39,9 +39,15 @@ class FakeProvider:
 def brain_that(tmp: Path) -> RuntimeFactory:
     config = load_config(REPO / "config" / "config.toml")
     group = config.cost.get("claude_group", "claude_code")
-    names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith("_model")}
+    nhom_model = config.cost.get("model_groups", {}) or {}
+    # Mọi model trong policy và trong cost.model_groups (catalog L-48), mỗi model đặt vào đúng nhóm giá của config
+    # (T4.92: nhóm có thể là claude_code hoặc Max). Không viết cứng tên nhóm, nên fixture đúng khi config đổi nhóm.
+    names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith("_model")} | set(nhom_model)
     rate = {"quotaType": 0, "input": 1, "completion": 5, "cacheRead": .1, "cacheWrite": 1.25}
-    pricing = {"pricing_version": "test", "groups": [{"name": group, "models": [{"name": n, **rate} for n in names]}]}
+    nhom: dict[str, list] = {}
+    for n in sorted(names):
+        nhom.setdefault(nhom_model.get(n, group), []).append({"name": n, **rate})
+    pricing = {"pricing_version": "test", "groups": [{"name": g, "models": ms} for g, ms in nhom.items()]}
     return RuntimeFactory(config, pricing, provider_factory=FakeProvider,
                           ledger=BudgetLedger(tmp / "ledger.sqlite3", cap_vnd=1000),
                           trace=OperationalTrace(tmp / "trace.jsonl", group=group, pricing_version="test"))
