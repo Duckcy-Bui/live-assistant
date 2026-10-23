@@ -176,7 +176,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.67 | GĐ4: script QA một dòng/ngày (phút thật, lượt, cứu tay, tự phục hồi, lỗi, tiền, trạng thái) từ health+turns+trial; Q1–Q5 là tham số chưa chốt | la-qa | Fixture test + hash | done (bddbfb5+e4697bc → main 6325950; sửa P2 la-po ac7dc148 → 091900a) |
 | T5.68 | GĐ3: lượt Enter dùng lại STT tạm khi sau đó chỉ có im lặng (tiết kiệm ~0,5 s), quy tắc an toàn + test giả | la-voice | Thiết kế + test + hash | done (qua la-post-g2 → main) |
 | T5.69 | Cập nhật g3-g4-status theo T5.41/42/58/66; status/owner-questions-g3.md về mục tiêu câu đầu ≤3,5 s | la-po | Docs + hash | done (7ef9c48 → main 8d68a43; status/owner-questions-g3.md) |
-| T5.70 | Plan A/B 'câu đầu ngắn' (prompt) + gộp probe T5.40 cho lần đo trả tiền sau G2; chữ prompt la-po duyệt | la-brain | Plan + hash | ready plan (93d0aeb + e3a4d49 + 87c90ec; đã tiếp thu voice/QA, chưa GO) |
+| T5.70 | Plan A/B 'câu đầu ngắn' (prompt) + gộp probe T5.40 cho lần đo trả tiền sau G2; chữ prompt la-po duyệt | la-brain | Plan + hash | plan + runner offline (b457025, chuỗi 5 commit); live binding sau G2 bù + hook voice |
 | T5.71 | wer_compare.py: so hai lần WER owner (tổng/hồ sơ/đọc lại/capture_volume/từ kỹ thuật/câu đổi), chỉ mã câu và số | la-voice | Test fixture + hash | done (9e44c4a → main 30bd8c0) |
 | T5.72 | Test bộ cắt câu đầu với số/đơn vị/viết tắt/URL/tên file; sửa lỗi rõ làm vỡ số/đơn vị | la-voice | Test + hash | done (qua la-post-g2 → main) |
 | T5.73 | Nhánh gom sau G2 la-post-g2: T5.65 + T5.57 (brain+trang) + T5.68 + T5.40, test không GPU/8770; smoke sau G2 | la-frontend | Hash + số pass | done (la-post-g2 → main db8b86c; smoke-ws 109/109, a11y 20/20, app đủ GPU 142) |

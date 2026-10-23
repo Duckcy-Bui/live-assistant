@@ -542,3 +542,11 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-23T17:10:29+07:00 — T5.94 dừng trước code; trở lại T5.70
 - Lead17:10 chuyển mini sang window.open/BroadcastChannel do frontend làm. Nhánh la-ui-mini từ 2f5ec08 chưa có commit hay sửa code/contract; không có server WIP cần gộp.
 - Trở lại la-brain-t5.70-runner HEAD c212b67, dependency voice replay 00c9b91 (=6b49a59). Đã có cổng dừng/prelude UNRUN/drain cuối, mapping stream/revision, thống kê theo cặp. 25 test +14 subtest runner và 5 analysis test đạt CPU; tiếp hoàn thiện offline, không API/GPU/877x/Firefox.
+
+### 2026-10-23T17:18:14+07:00 — T5.70 mốc offline b457025
+- HEAD `b457025fa00364c0b400f32dd83c1f948d7f3bb7`, nhánh la-brain-t5.70-runner. Chuỗi riêng: voice hook266b2d7 (=180467a), WIP91deac8, voice replay00c9b91 (=6b49a59), WIPc212b67, b457025. Chưa tự gộp main; không cherry-pick mỗi HEAD vì cần các file ở commit trước.
+- Core: pair30/60 đích+8 prelude, PO pinB, SQL gate ngày/run/arm; tiền unknown giữ đủ, lỗi đầu dừng admission; prelude hỏng để đích UNRUN; cuối drain còn dở không complete. Dùng lại setup QA limits thật với transport giả L02/L03. Telemetry exactdelta+offset, cutreason, stream/revision/winner cũ không dính bản mới. Payload hashes theo request và bảng giá; nguyên generator provider, không đổi drain.
+- Pipeline CPU mới dùng AppSession + RuntimeFactory/BrainSession + VoiceBridge/VoiceSession + SpeechStream thật, SQLite tạm; provider/FakeTts inject, VAD replay không model, socket bị chặn. Hai arm có PCM/ACK giả và replay khớp. Không gọi model/API, không STT/WS thật, không nghiệm thu loa.
+- Lệnh trong server/brain/T5.70-RUNNER.md. Kết hợp3file brain31pass+14subtest4,79s; sau thêm CLIanalysis6pass0,32s (tổng32test+14subtest hiện có). Không chạy cả bộ. CLI --analyze hỗ trợ pair_review; thiếu review giữ metricsnull/qualityUNASSESSED, tỷ lệ thiếu giữ mẫu số.
+- Chưa hoàn tất adapter slot/usage theo key/ngày/after-shutdown và lifecycle server thật; live_binding_reviewed=false, CLI không --run. Cần hoàn thiện/review trước GO, không dùng chứng cứ fake thay live. File untracked t5.70-preflight.json vẫn là bản cũ, phải lập lại sau khi có revision đo chung.
+- T5.94 server đã hủy theo lead17:10 trước khi sửa file; nhánh la-ui-mini chỉ trỏ main2f5ec08, không có WIP server. Frontend làm BroadcastChannel.
