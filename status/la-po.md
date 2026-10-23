@@ -346,3 +346,7 @@
 - 2026-10-23 17:46:57 +0700 — XONG rà cd03211 theo lead 17:43: 43c216fe2a131af895be4f1adfa98f820e7d68e1, chỉ bổ sung report. Câu báo đúng; R03 vẫn đóng ở mức mã; câu đầu đã tách rồi cắt ≤160, CSS hai dòng. Còn R06/P2 dấu bị ngắt cùng vùng line-clamp có thể bị che; R07/P3 kết câu trước dấu đóng nháy chưa nhận. Chỉ suy từ mã, chưa render/chạy test; R01/02/04/05 app cũ vẫn chờ hash. Diff/show đạt, worktree sạch, 0đ; không code/API/GPU/877x/Firefox.
 
 - 2026-10-23 17:48:07 +0700 — BẮT ĐẦU day_basis theo lead17:47: đọc502b475/T5.70-RUNNER, thêm một đoạn ngắn after-g2-plan cho mọi lần trả tiền; không chạy công cụ/GET, hash riêng.
+
+- 2026-10-23 17:49:52 +0700 — XONG day_basis: fe0686bc7ef3b4dec62036a66bb596b900970727, chỉ một đoạn after-g2-plan theo lead17:47/502b475. Cùng key/ngày ledger giờ máy, before ngay trước/after sau drain, qua nửa đêm từ chối, tiền ngày từ ledger/shop_day=null.
+
+- 2026-10-23 17:49:52 +0700 — XONG đối chiếu mini71a8909: 45b416dbf7bfaa247400dab21a4ad138d0bd83aa bổ sung report, R06/R07 đóng ở mức mã; dấu ngắt ngoài clamp và dấu đóng nháy được giữ. QA báo riêng0a388ec source+CPU19/19/10nhóm, PO không chạy lại/không nhận render hoặc wiring thật đã kiểm. Cả hai hash diff/show đạt, worktree sạch; không code/test/API/GPU/877x/Firefox,0đ. Chờ hash sửa app/index.

@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:46:57 +0700.
+Cập nhật: 2026-10-23 17:49:52 +0700.
+
+## Day_basis xong — fe0686b; mini R06/R07 đóng ở mức mã
+
+- **fe0686bc7ef3b4dec62036a66bb596b900970727**, chỉ thêm một đoạn docs/spec/after-g2-plan.md. Theo lead17:47, đọc502b475: mọi lần trả tiền dùng day_basis=local_window_cumulative_key; usage-before ngay trước run, usage-after sau mọi request drain; cùng key/ngày ledger theo giờ máy. Kiểm ngày trước/sau GET; qua nửa đêm ngừng request mới/vẫn drain, giữ cửa sổ không hợp lệ, không reset baseline. Tiền/trần ngày từ ledger, shop chỉ delta cửa sổ, shop_day=null. Không chạy adapter/probe/GET.
+- **45b416dbf7bfaa247400dab21a4ad138d0bd83aa**, chỉ bổ sung report UI: đọc71a89094571bb91d49c52a01c184c947776cbc94. R06 có mn-bi-ngat ngoài mn-cau/clamp, moTa tách trạng thái; R07 nhận dấu đóng nháy/ngoặc sau kết câu. Đóng hai điểm ở mức mã; R03 vẫn đúng, chưa render. R01/R02/R04/R05 app/index cũ vẫn chờ hash sửa; không nhận code mini là đã tích hợp thật.
+- QA vừa báo riêng **0a388ecbcf150f02895ae9cba60f61e57209d502**, bench/T5.94-MINI-REVIEW.md: source+CPU19/19 và10nhóm probe, không render/wiring. Đây là bằng chứng QA báo; PO không chạy lại hoặc tự nhận đã kiểm ACK/SID/CSP.
+- Đã kiểm diff/show cả hai hash, worktree sạch,0đ; không code/test/API/GPU/877x/Firefox/audio. Tiếp gửi lead hai hash, gửi voice/frontend xác nhận R06/R07 source, chờ bản sửa tiếp. Lệnh kiểm docs: git show --check fe0686b; git show --check 45b416d.
 
 ## Đối chiếu mini cd03211 xong — 43c216f
 
