@@ -1,0 +1,26 @@
+[
+  {
+    "case": "interrupt_before_first_byte",
+    "initial_state": "idle",
+    "cancel_reason": "user_stop",
+    "completed": false,
+    "synth_closed": true,
+    "cost_events": 0,
+    "budget_calls": []
+  },
+  {
+    "case": "speech_start_before_first_byte",
+    "initial_state": "idle",
+    "state_before_audio": "user_speaking",
+    "state_after_audio": "speaking",
+    "audio_chunks": 1,
+    "barge_in": [
+      false
+    ],
+    "cancel_reason": "user_stop",
+    "completed": false,
+    "synth_closed": true,
+    "cost_events": 0,
+    "budget_calls": []
+  }
+]
