@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-10-23T23:50:10+07:00",
+  "reviewed_revision": "a56a659a251b4bd62c036fd4452805c029c8d225",
+  "base_revision": "a9f30f14ee14d32d069f7d2f83f2760a02ba2dc7",
+  "verdict": "PASS_CORE_JVM_ONLY",
+  "git_tracked_clean_after_build": true,
+  "command": "JAVA_HOME=/home/duckcy/Android/jdk-21 ANDROID_HOME=/home/duckcy/Android/Sdk GRADLE_USER_HOME=/home/duckcy/.gradle ./gradlew --offline --no-daemon --max-workers=2 testDebugUnitTest",
+  "cwd_relative_to_detached_checkout": "android",
+  "gradle_log_sha256": "f23c6bee67153bb38f0ae9fcbd5a8d1ef4e0dbfe31159f569c3d30b6ca93b8e4",
+  "build_successful_seconds": 10,
+  "gradle_tasks_executed": 22,
+  "suites": [
+    {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "vn.live.assistant.brain.BrainInvariantsTest",
+      "time_s": "0.055",
+      "xml_sha256": "cec3923762c5ff3d0195e598daa7166881b7739ec1a087c62d3890c1a403a5cc"
+    },
+    {
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "vn.live.assistant.brain.PythonVectorsTest",
+      "time_s": "0.038",
+      "xml_sha256": "59bd091a89569cdd1c81ff76f6f162098eaf34230c279a77443befb43db9d317"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "vn.live.assistant.chup.DoKhungTest",
+      "time_s": "0.008",
+      "xml_sha256": "b687e6d87b385351e85463e49f98b16c4176a87f6ddff5a5025ee4bef7706142"
+    }
+  ],
+  "total_tests": 50,
+  "brain_tests": 46,
+  "fixture_checks": {
+    "v1_manifest.json_unchanged": true,
+    "v1_vectors.json_unchanged": true,
+    "source_profiles/chung.md": true,
+    "source_profiles/code.md": true,
+    "source_profiles/manifest.toml": true,
+    "source_profiles/nghien-cuu-nestwidget.md": true,
+    "source_profiles/system.md": true,
+    "source_profiles/viet-tai-lieu.md": true,
+    "profiles_json_sha": true,
+    "shared_markdown_exact": true,
+    "private_markdown_exact": true,
+    "manifest_specs_exact": true,
+    "default_profile_exact": true
+  },
+  "vector_family_counts": {
+    "ledger": 9,
+    "price": 6,
+    "prompt": 8,
+    "reconcile": 9,
+    "before_go": 4
+  },
+  "source_sha256": {
+    "android/app/build.gradle.kts": "a6a759bfcd3c29b19ddff2473e98b2afd49383a7584592c9aa86b297a28e3ce8",
+    "android/app/src/main/java/vn/live/assistant/brain/BudgetLedger.kt": "9cbe4bab2df6dbd180f9fada5eef287f59dd0b31e60f9739a98604a53548687c",
+    "android/app/src/main/java/vn/live/assistant/brain/Money.kt": "c2df8010c07e942cec2273433a718cf640dbe7c3103f33d4fe6d7c379129ac66",
+    "android/app/src/main/java/vn/live/assistant/brain/Pricing.kt": "bb2115a22471a141f9f3e8ab382454f8ac6850d2c3b3bcbb25aecd52d30e26cd",
+    "android/app/src/main/java/vn/live/assistant/brain/PromptBuilder.kt": "d6570580b1ab9a1267ab85751e498a1eddb164c0845a680a8f87a8741ce03f55",
+    "android/app/src/main/java/vn/live/assistant/brain/README.md": "d5b6ee4b92429e69aaa13dc87ddeb8973cef2893442909298ffd5f310a007326",
+    "android/app/src/main/java/vn/live/assistant/brain/Reconciliation.kt": "25e8f4de25baddf2e692ea5e84eeeaafc1d880635a65cd13e25d25ea0b094ea3",
+    "android/app/src/main/java/vn/live/assistant/brain/SqliteLedgerStore.kt": "89ba6ef1e7b8ecc4bef8c90f9f21c28a6ca756cf9e658a58ee7429dbb5c5333a",
+    "android/app/src/test/java/vn/live/assistant/brain/BrainInvariantsTest.kt": "fee1ade95f3ddb8d4520c0fc10b706300cae1fb9cb91fc21dceae983a280a101",
+    "android/app/src/test/java/vn/live/assistant/brain/PythonVectorsTest.kt": "b6833285e3df27569b4f62ed3546f25f06cfdc9725bf96fe8d434a9fb12abfbe",
+    "android/app/src/test/java/vn/live/assistant/brain/TestLedgerStore.kt": "afa6e08886b630d56e16ab3e6bf8084d835d6bee60c479c5d6944090191f899a",
+    "android/app/src/test/resources/brain/PROVENANCE.json": "dae5e6265326658a88195065662a047d9324e78addc95ed386994b7d1c1714e6",
+    "android/app/src/test/resources/brain/profiles-v1.json": "dbadee51d85de744edd41915245c4d2f2a07b29f3f5d0aca21e59f5066c6c148",
+    "android/app/src/test/resources/brain/v1/manifest.json": "cea942732403174eb17b68ad4aca09103935a0c2a456886a3484f62406ef8679",
+    "android/app/src/test/resources/brain/v1/vectors.json": "6feb7cd45340d39f20d6dc80921acc7915468cbfee42a6aa88945713ab1ffe95"
+  },
+  "artifact_revision": "bce37132a73057f6920bb2e0baaf5751fbcc11e6",
+  "oracle_revision": "3b0495e402aef58fb6a06fd6c17f08a45eb67798",
+  "kotlin_v2_executed": false,
+  "android_sqlite_runtime_tested": false,
+  "network_sender_tested": false,
+  "adb_used": false,
+  "gpu_used": false,
+  "api_calls": 0,
+  "real_key_read": false,
+  "grants_go": false,
+  "limits": [
+    "JVM store is RAM transaction/reopen model, not actual SQLite durability",
+    "No instrumentation/device session/HTTP-SSE/drain/Keystore proof",
+    "v2 Python accepted separately; a56a659 runs v1 only"
+  ]
+}
