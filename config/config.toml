@@ -158,7 +158,7 @@ commit_words = ["xong", "hết"]   # nói đứng riêng ở cuối câu để g
 max_partials_per_turn = 4        # L-22
 max_turn_s = 0 # L-25: không giới hạn trước final
 log_text = false                 # không ghi chữ người dùng vào trace
-# vad_trace_path = "data/traces/vad.jsonl"   # chỉ bật khi đo GĐ3 (chỉ có số, không audio, không chữ)
+vad_trace_path = "data/traces/g2-retake.jsonl"   # T1.1 (la-lead 18:52): bật cho buổi G2 bù — chỉ có số, không audio, không chữ (log_text = false); đọc bằng server.voice.spike.echo_bargein_report
 
 [voice.vad]
 threshold = 0.5

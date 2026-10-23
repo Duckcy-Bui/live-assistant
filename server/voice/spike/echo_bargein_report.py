@@ -4,7 +4,8 @@ Nguồn: trace voice (`[voice].vad_trace_path`, chỉ số liệu, không audio)
 - `tts` start/end/stopped (trang báo câu nào đang ra loa) → khoảng loa đang phát;
 - `speech_start` {barge_in, turn} → VAD bắt đầu nghe thấy tiếng;
 - `utterance` {turn, rejected} → kết quả STT của đoạn đó (rejected khác null = không thành câu hỏi);
-- `half_duplex` {on} → đổi loa (on=true) / tai nghe (on=false) giữa phiên.
+- `half_duplex` {on} → đổi loa (on=true) / tai nghe (on=false) giữa phiên;
+- `session_start` {half_duplex} → phiên mới (nối lại thì số lượt đếm lại từ 1) và chế độ lúc đầu phiên.
 Tuỳ chọn: turn log (`data/logs/turns-*.jsonl`) để đếm câu trả lời bị ngắt theo lý do.
 
 Một `speech_start` lúc loa đang phát (hoặc barge_in=true), hoặc trong đuôi vọng (≤ echo_tail_ms sau khi câu dừng), là
@@ -52,10 +53,16 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
     last_stop = None                          # t_ms câu cuối dừng/hết
     play_ms = Counter()                       # tổng thời gian loa phát theo chế độ
     starts: list[dict] = []
-    utts: dict = {}
+    utts: dict = {}                           # (phiên, turn) → rejected
+    phien = 0
     for m in marks:
         k, t = m['mark'], m['t_ms']
-        if k == 'half_duplex':
+        if k == 'session_start':
+            phien += 1
+            mode = 'loa' if m.get('half_duplex') else 'tai_nghe'
+            playing.clear()
+            last_stop = None
+        elif k == 'half_duplex':
             mode = 'loa' if m.get('on') else 'tai_nghe'
         elif k == 'tts':
             key = (m.get('turn'), m.get('seg'))
@@ -73,9 +80,9 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
                 ctx = 'duoi_vong'
             else:
                 ctx = 'im'
-            starts.append({'turn': m.get('turn'), 'ctx': ctx, 'mode': mode, 'barge_in': m.get('barge_in') is True})
+            starts.append({'key': (phien, m.get('turn')), 'ctx': ctx, 'mode': mode, 'barge_in': m.get('barge_in') is True})
         elif k == 'utterance':
-            utts.setdefault(m.get('turn'), m.get('rejected'))
+            utts.setdefault((phien, m.get('turn')), m.get('rejected'))
     res = {md: {'speech_start': 0, 'dang_phat': 0, 'duoi_vong': 0, 'im': 0, 'barge_in_mark': 0,
                 'gia_dang_phat': 0, 'that_dang_phat': 0, 'gia_duoi_vong': 0, 'that_duoi_vong': 0,
                 'ly_do_gia': Counter(), 'loa_phat_s': round(play_ms[md] / 1000, 1)} for md in MODES}
@@ -86,18 +93,19 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
         r['barge_in_mark'] += s['barge_in']
         if s['ctx'] == 'im':
             continue
-        if s['turn'] in utts and utts[s['turn']] is None:
+        if s['key'] in utts and utts[s['key']] is None:
             r[f"that_{s['ctx']}"] += 1
         else:
             r[f"gia_{s['ctx']}"] += 1
-            r['ly_do_gia'][str(utts[s['turn']]) if s['turn'] in utts else 'khong_co_utterance'] += 1
+            r['ly_do_gia'][str(utts[s['key']]) if s['key'] in utts else 'khong_co_utterance'] += 1
     for r in res.values():
         nghi = r['dang_phat'] + r['duoi_vong']
         gia = r['gia_dang_phat'] + r['gia_duoi_vong']
         r['ti_le_gia'] = round(gia / nghi, 3) if nghi else None
         r['gia_moi_phut_loa'] = round(gia / (r['loa_phat_s'] / 60), 2) if r['loa_phat_s'] else None
         r['ly_do_gia'] = dict(sorted(r['ly_do_gia'].items()))
-    return {md: r for md, r in res.items() if r['speech_start'] or r['loa_phat_s']}
+    out = {md: r for md, r in res.items() if r['speech_start'] or r['loa_phat_s']}
+    return {**out, 'so_phien': phien} if phien else out
 
 
 def turn_interrupts(path: Path) -> dict:

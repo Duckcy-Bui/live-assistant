@@ -1,0 +1,9 @@
+{"t_ms":100.0,"mark":"session_start","half_duplex":false}
+{"t_ms":1000.0,"mark":"tts","state":"start","turn":1,"seg":0}
+{"t_ms":1500.0,"mark":"speech_start","barge_in":true,"turn":2}
+{"t_ms":1501.0,"mark":"tts","state":"stopped","turn":1,"seg":0}
+{"t_ms":2600.0,"mark":"utterance","utt_id":1,"turn":2,"speech_start_ms":1400.0,"rejected":null}
+{"t_ms":5000.0,"mark":"session_start","half_duplex":true}
+{"t_ms":6000.0,"mark":"tts","state":"start","turn":1,"seg":0}
+{"t_ms":7000.0,"mark":"tts","state":"end","turn":1,"seg":0}
+{"t_ms":7100.0,"mark":"speech_start","barge_in":false,"turn":2}

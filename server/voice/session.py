@@ -43,6 +43,9 @@ class VoiceSession:
         self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
         self.utt_turn: int | None = None
         # L-17: một lượt chỉ chốt khi im lặng end_of_turn_silence_ms; ngừng ngắn hơn vẫn là cùng lượt.
+        if cfg.vad_trace_path:   # T1.1: tạo thư mục nếu thiếu, để buổi đo không hỏng ngay lúc mở phiên
+            import os
+            os.makedirs(os.path.dirname(cfg.vad_trace_path) or '.', exist_ok=True)
         self._trace = open(cfg.vad_trace_path, 'a', encoding='utf-8') if cfg.vad_trace_path else None
         self.vad = StreamingVad(replace(cfg.vad, end_silence_ms=cfg.end_of_turn_silence_ms,
                                         max_utterance_s=cfg.max_turn_s),
@@ -73,6 +76,8 @@ class VoiceSession:
         self.preview_stream: SpeechStream | None = None   # T5.93: stream 'Nghe thử' gần nhất
         self._preview_cut: SpeechStream | None = None     # preview đã bị cắt: chặn PCM ngay, không chờ task cancel
         self.half_duplex = cfg.half_duplex
+        # T1.1: mốc đầu phiên trong trace (nối lại = phiên mới, lượt đếm lại từ 1) kèm chế độ loa/tai nghe lúc đầu
+        self._trace_mark('session_start', half_duplex=self.half_duplex)
         self.echo_until = 0.0   # time.monotonic(): tới lúc này vẫn có thể còn tiếng của trợ lý lọt vào micro
         self.turn: int | None = None
         self.utt_start_ms: float | None = None

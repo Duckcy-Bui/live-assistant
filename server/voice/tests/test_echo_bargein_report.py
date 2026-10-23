@@ -48,3 +48,29 @@ def test_never_outputs_text(capsys):
     assert d['turn_log']['bi_ngat'] == 2 and d['theo_che_do']['tai_nghe']['gia_dang_phat'] == 2
     assert E.main([str(FX / 'trace-gia.jsonl')]) == 0
     assert 'CHỮ_KHÔNG_ĐƯỢC_IN' not in capsys.readouterr().out
+
+
+def test_sessions_do_not_mix_turns_and_set_start_mode():
+    """Nối lại = phiên mới, số lượt đếm lại từ 1: utterance của lượt 2 phiên 1 không được tính cho lượt 2 phiên 2.
+    Mốc session_start đặt chế độ lúc đầu phiên."""
+    r = E.classify(E.load_marks(FX / 'trace-2-phien.jsonl'))
+    assert r['so_phien'] == 2
+    assert (r['tai_nghe']['dang_phat'], r['tai_nghe']['that_dang_phat'], r['tai_nghe']['gia_dang_phat']) == (1, 1, 0)
+    assert (r['loa']['duoi_vong'], r['loa']['gia_duoi_vong']) == (1, 1)
+    assert r['loa']['ly_do_gia'] == {'khong_co_utterance': 1}
+
+
+def test_voice_session_writes_session_start_and_creates_trace_dir(tmp_path):
+    """VoiceSession thật: thư mục trace chưa có thì tạo; dòng đầu là mốc session_start kèm half_duplex."""
+    import asyncio
+    from server.voice.tests.test_session import Rig
+    path = tmp_path / 'chua' / 'co' / 'g2-retake.jsonl'
+
+    async def go():
+        r = Rig(half_duplex=True, vad_trace_path=str(path))
+        s = r.make()
+        await s.close()
+    asyncio.run(go())
+    first = json.loads(path.read_text(encoding='utf-8').splitlines()[0])
+    assert first['mark'] == 'session_start' and first['half_duplex'] is True
+    assert E.classify(E.load_marks(path)) == {'so_phien': 1}
