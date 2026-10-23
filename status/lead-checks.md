@@ -581,3 +581,4 @@
 - 23:18 frontend sửa khung=0 a9f30f1 (race resize/HandlerThread); xếp lượt sau voice.
 - 23:19 watchdog: voice đang chạy (tin lead xếp hàng), không hết quota. po thêm T6.1–T6.5 TASKS + sửa android-ui-copy f494470 (gộp).
 - 23:23 GỘP ledger TTS 4fa46d0+fb04f81+qa d0c8930/4691bf5 → main (brain 505, tests 754, app 173). brain vectors v2 18580d2/8e7fd64 → qa kiểm lại.
+- 23:24 voice A2 lần 2 (23:18–23:23): gói vi-VN tải success, installed [en-US, vi-VN]; 33 câu qua EXTRA_AUDIO_SOURCE: 14 ok nhưng chuỗi rỗng, 16 disconnected → chưa có WER (nghi on-device bỏ qua audio source); TTS âm đầu 90–129 ms (lần đầu ~1 s). Lead cài a9f30f1 (de96eb37) cho frontend; voice sửa A2 + chế độ đọc trực tiếp.
