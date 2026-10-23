@@ -189,3 +189,4 @@
 - 12:52 T5.60 72a3dc6 chờ smoke trước khi gộp; báo qa về giới hạn DOM.
 - 12:52 gộp T5.59 fcea2f3 (spec nghiệm thu GĐ4, Q1–Q5 chờ chủ dự án); giao T5.61 frontend, T5.62 po.
 - 12:55 gộp T5.60 (smoke-ws 109/109, a11y 20/20).
+- 12:56 cron: 5/5 có việc (voice T5.58 lượt 2 GPU đang chạy nền; VieNeu byte đầu ~0,11–0,12 s, thời gian chờ chữ câu đầu mới là phần đáng giảm), brain T5.57, frontend T5.61, po T5.62, qa review T5.56.

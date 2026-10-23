@@ -392,3 +392,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Worktree gốc hiện nhánh la-brain-ops-readme; HEAD da02ddf55d2323a625598119d831d8b7d2ef4aa9, nền main291b7c2 đã gồm T4.90b db70ba2. Chỉ thêm ops/README.md (19 dòng) cho chủ dự án: mở Herdr, journalctl user service theo boot, ý nghĩa WAIT/RETRY/FORK/SUBMITTED, khi nào gọi lead xử lý tay. Nêu rõ chưa xác minh reboot thật.
 - Kiểm diff --check, lệnh journal chỉ đọc và liên kết TEAM-UP.md. Không cần chạy test runtime cho sửa tài liệu; không API/GPU/8770/Firefox/Herdr/service thật. Worktree sạch.
 - Bước tiếp chờ G2 và GO riêng cho T5.40 (46002cb); chưa chạy probe. T5.47 vẫn giữ ứng viên308fefb, chưa gộp theo L-41.
+
+### 2026-10-23T12:51:33.731772+07:00 — T5.57 đang kiểm offline
+- Nhánh la-brain-t5.57 từ main; prototype fallback_provider.enabled=false. Chưa có quyết định nguồn/key LLM dự phòng; chỉ binding fixture inject, runtime thật từ chối bật trước GET/key. Circuit shared RAM, 5xx/header/429 kéo dài; không hedge khi bật, chuyển cùng bản soạn chỉ sau EOF/đóng trước header. L-36 drain và deadline giữ nguyên.
+- Đã có 15 test mới +15 subtest PASS (provider giả/HTTP MockTransport, clock thủ công), đang kiểm hồi quy brain và viết T5.57-PLAN.md/SCHEMA. Ledger chỉ thêm bảng metadata request_providers; không mở ledger thật. Không API/key/GPU/8770/app/Firefox.
+- Bước tiếp: hoàn tất plan các lựa chọn để chủ dự án quyết, rà diff/test rồi commit sạch. Lệnh: CUDA_VISIBLE_DEVICES= .venv chung -m pytest -q server/brain/test_fallback.py; chọn thêm các file brain liên quan, không pytest server/app. T5.40 vẫn chờ GO sau G2.

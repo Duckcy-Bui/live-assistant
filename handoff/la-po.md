@@ -1,13 +1,16 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 12:46:04 +0700.
+Cập nhật: 2026-10-23 12:51:53 +0700.
 
-## Đang làm T5.59 (2026-10-23 12:46:04 +0700)
+## T5.59 xong (2026-10-23 12:51:53 +0700)
 
-- Viết spec riêng đo GĐ4 ba ngày liên tiếp; không sửa acceptance hoặc đặt ngưỡng mới thay chủ dự án. Đã đọc G4-01..06, L-18 (≥60 phút/≥30 lượt/ngày, phục hồi≤30s), mẫu g4-trial-log. Chỉ docs/0đ, giữ máy yên.
-- Đã hỏi frontend qua Herdr đúng giao lead: schema **d557703**, README mục log sức khỏe T5.56, CHƯA GỘP. Có server_start/stop, ws_connect/reconnect/disconnect, session_start/stop/resume/expired, inhibit_on/off, budget_80/100, app_error; at_ms/event/pid, session_id. Không run_id/boot_id/heartbeat; tổng session_active_s không phải dùng thật; qua nửa đêm có thể cộng trùng; still_running không chứng minh đang sống; unclean_restarts không phân biệt crash/reboot/kill.
-- Tiếp: đọc schema commit để chốt tên, soạn cách đối chiếu health+turns+nhật ký người dùng, bảng hành động tay/tự động và câu hỏi owner (lịch ngày làm việc, reboot, reload/khởi động worker, thay bản có kế hoạch, ngưỡng lỗi/downtime). Báo lead các thiếu kỹ thuật riêng, không tự giao sửa code hoặc đọc log thật.
-- Commit riêng khi xong; status/handoff cây chính để lead commit. Không GPU/8770/API/Firefox/smoke/test nặng hoặc thao tác máy.
+- Commit **4ba8864fa2e318163e867fbd497121357816cb11**, chỉ **docs/spec/g4-acceptance-method.md**, spec riêng; không sửa acceptance/triển khai/code/config hoặc tự bật thử3ngày. Hash riêng sau T5.55 đã pick aa24419; T5.43 TASKS đãdone.
+- Đã hỏi frontend qua Herdr đúng giao lead, xác nhận schema **d557703** trên la-frontend, **chưa gộp lúc bàn giao**; đã đọc README mục “Log sức khoẻ cho dùng nhiều ngày”. 14 sự kiện đúng tên server/ws/session/inhibit/budget/app_error, at_ms/event/pid, session_id; không run_id/boot_id/heartbeat. Không đọc log thật/chạy health_report.
+- Spec: ngày phải ≥60phút **dùng thật**, ≥30lượt, có nhìn và nhật ký xác nhận; không lấy giờ phiên BẬT/uptime, không cộng trùng phiên hoặc dòngcost. Ba nguồn health+turns+nhật ký chủ dự án; model/tiền/mốc từlog không thay chấm nội dung. Ctrl+C chạy lại hoặc systemctl restart tay đểcứuapp phải ghi restarttay; tự nối không phảitay nhưng vẫn làsự cố. Reboot/reload/worker/nângcấp còn câu cầnownerquyết, không tự miễn trừ.
+- Giữ0restarttay vàmốcphụchồi mạng≤30s đãduyệt; giữngưỡngĐ3/C3/S1–S5. **5 câu chưa chốt** ở mục6: lịchngàylàmviệc, reboot, tải lại/worker, cập nhật có kế hoạch, số lỗi tựhồi phục/tổnggiánđoạn. Không chọnphươngánthay chủ dự án; không chốtngày đạt nếu câu hỏi còn ảnh hưởng.
+- Giới hạn T5.56 cần lead/QA lưu ý: thiếu stop/start chỉ biết không sạch không biết crash/reboot; still_running có thể sai nếu chết chưa restart; khôngheartbeat nên không biết giờ chết; qua nửa đêm tổng session_active_s có thể cộng trùng; app_error không bao hếtvoice/brain; wallclock cóthểnhảy. Đề nghị kỹ thuật tách ngày/định danh/giám sát trước tự động chốt, không tự giao người khác sửa hoặc giả định đã có.
+- Đã rà14tênsựkiện/cỡmẫu/ngưỡng/câu hỏi/link/phạm vi/diff/show; worktree sạch. Chỉ docs,0đ; khôngAPI/GPU/8770/model/Firefox/smoke/testnặng/reboot/thao tác máy. Giữ máy yên tới lead báo xongG2.
+- Tiếp: báo lead hash +5câu hỏi để gomowner + cácgiớihạnT5.56; frontend FYI schemađược dùng, nếuđổi gửi hashmới. Lệnhkiểm: `git show --check 4ba8864`.
 
 ## T5.55 xong; T5.43 đã chốt TASKS (2026-10-23 12:41:47 +0700)
 
