@@ -1,0 +1,13 @@
+{
+  "invalid_ids": 7,
+  "accepted": 2,
+  "interrupt_before_byte": "user_stop",
+  "voice": "Mai Anh",
+  "fixed_text": true,
+  "audio_packets": 1,
+  "rate_after_reconnect": "rate_limited",
+  "history_items": 0,
+  "ledger_requests": 0,
+  "turn_log_files": 0,
+  "provider_calls": 0
+}
