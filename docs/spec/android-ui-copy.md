@@ -215,6 +215,22 @@ Lỗi ngay tại `start` lấy từ **`StartRejected.code.wire`**; kết quả s
 
 **Còn chờ thiết bị và bản ghép:** chưa Android HTTP/TLS/SQLite/Keystore, Handler/loa hoặc client + bridge + coordinator thật. Chốt unknown sau hạn drain không chứng minh transport đã thoát; shutdown vẫn chờ transport thật, không dùng timer 90 giây để báo sạch. Android **giữ 240 token như PC** theo đính chính lead 00:12; không có/chờ commit 160. Bảng mã và QA JVM không cấp GO hoặc thay nghiệm thu A3/A4.
 
+### 6.3. Bản nối A3 chưa có key/quyền mạng — `ee7241e`
+
+Chốt theo lead/frontend **02:25 ngày 24/10**, đối chiếu `CauPhien.kt`, `CauLoiTraLoi.kt` và `CauHinhTraLoi.kt` tại `ee7241e`. Bản này có đường nối câu hỏi thật vào client, nhưng chưa có key/quyền mạng để gửi yêu cầu thật. APK mẫu `abba1e4` vẫn dùng chú thích mục 6.1; không thay lẫn hai bản.
+
+| Vị trí | Câu chốt |
+|---|---|
+| `BAN_THU` của bản nối | Bản nối thử chưa có key và quyền mạng nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
+| Dòng tiền khi đã có số chốt của yêu cầu | Tiền của yêu cầu: {vnd}đ. |
+| Câu chung cho lỗi nội bộ chưa có câu riêng, như `missing_usage`, `ledger_error`, `client_closed` | App gặp lỗi khi xử lý yêu cầu này. Nhờ team kiểm tra bản thử. |
+
+**Điều kiện dùng:** chú thích bản nối chỉ đúng khi chưa có key/quyền mạng như bản ghim; không nói câu hỏi đã chuyển tới dịch vụ trong khi chưa gửi. Nút mẫu và câu hỏi thật phải phân biệt rõ; nút mẫu không gửi yêu cầu trả lời. Khi bản có key/mạng đã được duyệt và ghép đúng, thay bằng câu riêng tư theo đường xử lý thật ở mục 4; câu chữ này không cấp quyền mạng, key hoặc GO.
+
+`{vnd}` lấy từ settlement đã có số chốt hợp lệ, không lấy từ khoản giữ chỗ hoặc chỉ từ delivery. Khoản UNKNOWN dùng câu tiền chưa xác định ở mục 6.2; null/thiếu số không tự thành 0. Điều kiện nói chưa gửi/không phát sinh tiền vẫn là NOT_SENT + FINAL + vnd=0. Không cộng một yêu cầu thành tiền cả lượt và không gọi số chốt nội bộ là đã đối soát shop.
+
+Câu chung tả lỗi xử lý trong app, **không quy thành lỗi kết nối** khi chưa có bằng chứng. Giữ nguyên chữ đã nhận và trạng thái tiền tương ứng; thiếu usage/lỗi ledger không xóa khoản chưa rõ hoặc báo đã trả lời/đã đối soát. Câu lỗi mạng thật vẫn theo mục 6.2. Chỉ dùng câu chung trong nhánh lỗi; `complete`/reason null và các mã Hủy/Dừng/điều khiển không thành thông báo lỗi này. Không hiện raw code/exception/key, không tự gửi lại yêu cầu hoặc thêm nút chưa có.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
