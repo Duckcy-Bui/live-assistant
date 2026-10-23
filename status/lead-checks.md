@@ -509,3 +509,4 @@
 - 21:23 qa sơ bộ T1.1 13ff262: 2 P2 (TypeError CLI, đếm barge_in lúc thinking) + quyền trace → lead chốt 0700/0600; voice sửa. Đổi tên lại pane w1:pH = la-lead.
 - 21:25 po nhận invite G2 bù, trả quyền điều phối cho lead; quota.md đánh dấu lead/voice/frontend đã trả lại 21:18.
 - 21:25 gỡ câu hỏi brain #2: cleanup T5.70 chọn 1 = harness chạy tiến trình con, cha chờ thoát + kiểm GPU/socket rồi settle. Voice T1.1 sửa 699459c → qa kiểm lại.
+- 21:26 qa T1.1 report e1e00d5: thêm R4 mẫu số giờ phát; lead chốt chia theo mốc đổi mode + union đoạn chồng → voice sửa.
