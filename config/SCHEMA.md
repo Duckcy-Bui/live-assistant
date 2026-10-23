@@ -107,3 +107,10 @@ khai riêng; entry riêng vẫn phải disabled. Mất key trước HTTP: key_un
 settle 0 final, không thử hedge, notice thiếu khóa truy cập. Không ghi lỗi OS/key.
 Đối soát G2-03 phải chụp usage trước/sau riêng cho từng key được dùng; không cộng
 usage của hai key như thể cùng một tài khoản. TTS luôn dùng live-assistant.key.
+
+T4.96 (đối soát H, nguồn QA8cf6fee): model_groups khai H4.5→claude_code và
+H5.5→claude_code_max. Cả hai giá input1/output5 theo nhóm riêng, adjustment1;
+không lấy giá Max H4.5 rồi nhân0,5. Hướng dẫn tính lại150,74635đ so shop150,7675đ
+(−0,014028%); giới hạn giữ62,3497đ so62,3545đ (−0,007698%). Xem
+[phép tính và bằng chứng](../server/brain/T4.96-RECOST-H.md). Không sửa ledger
+cũ, model mặc định, key hoặc trần ngân sách trong patch giá dành cho main.
