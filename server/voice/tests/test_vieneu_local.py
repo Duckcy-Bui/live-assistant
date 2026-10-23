@@ -935,3 +935,133 @@ def test_coral_hangs_piper_at_mark_no_hang():
     assert res.sentences_played == 1 and len(piper.calls) == 1 and took < 4.0, took   # Piper ở mốc 2,8 s
     cost = [e for e in events if e['type'] == 'voice.cost' and e['engine'] == 'openai']
     assert cost and cost[0]['cost_status'] == 'estimated'          # đã gửi, không biết shop có tính: giữ giá đủ
+
+
+# ---------- T4.100: lần đo I — câu sau xếp hàng sau câu dài bị timeout byte đầu rồi rơi xuống coral ----------
+
+def _qcfg(timeout_s=1.0):
+    return TtsConfig(engine='fake', timeout_s=timeout_s, hedge_first_s=(1.0, 2.8), hedge_rest_s=(-0.5, 1.5))
+
+
+def test_queue_wait_not_counted_in_first_byte_timeout():
+    """Như C02 seg3: câu trước dài (3 s audio), câu sau xếp hàng 1,5 s > timeout_s=1,0 s rồi ra tiếng ngay.
+    Trước khi sửa: timeout_first_byte -> chuyển coral (tốn tiền, gửi chữ ra ngoài)."""
+    v = Rec('vieneu_local', [(0.0, 0.0, 3 * OUT_RATE), (1.5, 0.1, 2400)], reports_start=True)
+    shop = Rec('openai', [(None, 0.1, 2400)], sends_text_out=True)
+    res, events, t0, starts = play_realtime([v, shop, Rec('piper', [(None, 0.0, 2400)])], _qcfg(),
+                                            'Câu một khá dài ở đây. Câu hai.')
+    assert res.completed and res.sentences_played == 2 and shop.calls == []
+    assert not [e for e in events if e['type'] in ('voice.error', 'voice.notice')]
+
+
+def test_started_but_silent_still_times_out_from_start():
+    v = Rec('vieneu_local', [(0.3, None, 0)], reports_start=True)          # bắt đầu lúc 0,3 s rồi treo
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    res, events, t0, _ = play_realtime([v, piper], _qcfg(), 'Một câu.')
+    assert len(piper.calls) == 1 and 1.25 <= piper.calls[0] - t0 <= 1.6, piper.calls[0] - t0   # 0,3 + 1,0
+    assert res.sentences_played == 1
+
+
+def test_queue_wait_has_its_own_cap(monkeypatch):
+    from server.voice import speaker as sp
+    monkeypatch.setattr(sp, 'QUEUE_MAX_S', 0.6)
+    v = Rec('vieneu_local', [(None, None, 0)], reports_start=True)         # không bao giờ tới lượt
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    res, events, t0, _ = play_realtime([v, piper], _qcfg(timeout_s=5.0), 'Một câu.')
+    assert len(piper.calls) == 1 and 0.55 <= piper.calls[0] - t0 <= 1.0, piper.calls[0] - t0
+    assert res.sentences_played == 1
+
+
+def test_worker_drops_request_closed_while_queued(worker):
+    """Bản soạn bị huỷ khi còn xếp hàng: worker không sinh câu đó, nhường GPU cho câu đang cần."""
+    cfg, _ = worker(env={'LA_FAKE_RTF': '0.5'})
+
+    async def go():
+        async def req(text):
+            r, w = await asyncio.open_unix_connection(cfg.worker_socket)
+            w.write((json.dumps({'op': 'synth', 'text': text}, ensure_ascii=False) + '\n').encode())
+            await w.drain()
+            return r, w
+        ra, wa = await req('Câu đang đọc khá dài để còn chiếm worker một lúc.')
+        await asyncio.sleep(0.2)
+        rb, wb = await req('Câu của bản soạn bị huỷ.')
+        await asyncio.sleep(0.1)
+        wb.close()                                        # huỷ khi B còn xếp hàng
+        while True:                                       # đọc hết A
+            head = await ra.readexactly(5)
+            n = struct.unpack('<I', head[1:])[0]
+            await ra.readexactly(n)
+            if head[:1] == b'E':
+                break
+        wa.close()
+        for _ in range(100):
+            info = await worker_health(cfg.worker_socket)
+            if info['dropped_queued']:
+                return info
+            await asyncio.sleep(0.02)
+        return info
+    info = asyncio.run(go())
+    assert info['synth'] == 1 and info['dropped_queued'] == 1
+
+
+def test_worker_stops_when_client_closes_mid_synth(worker):
+    cfg, _ = worker(env={'LA_FAKE_RTF': '0.5'})
+
+    async def go():
+        r, w = await asyncio.open_unix_connection(cfg.worker_socket)
+        w.write((json.dumps({'op': 'synth', 'text': 'Một câu rất dài. ' * 10}) + '\n').encode())
+        await w.drain()
+        await r.readexactly(5)
+        w.close()                                         # không đọc tiếp, đóng ngay
+        t = time.monotonic()
+        for _ in range(200):
+            info = await worker_health(cfg.worker_socket)
+            if info['cancelled']:
+                return info, time.monotonic() - t
+            await asyncio.sleep(0.02)
+        return info, time.monotonic() - t
+    info, took = asyncio.run(go())
+    assert info['cancelled'] == 1 and took < 1.0, (info, took)   # câu dài ~6 s audio, dừng ngay khi client đóng
+
+
+def test_tts_text_sent_reaches_hooks_through_voice_bridge():
+    """T4.100: tts_text_sent phải tới hooks.emit (app chuyển cho brain -> cost.last.tts_text_sent)."""
+    from server.voice.bridge import VoiceBridge
+    from server.voice.config import SttConfig, VoiceConfig
+    from server.voice.stt import Stt
+    from server.voice.tests.test_session import ScriptedModel
+    from server.voice.tests.test_speaker import chain
+    coral, seen = _coral(200, b'\x01\x00' * 4800, 'audio/pcm')
+
+    class Hooks:
+        def __init__(self):
+            self.events, self.st = [], None
+
+        async def send_audio(self, a):
+            pass
+
+        async def send_control(self, m):
+            if m['type'] == 'tts_end':
+                self.st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'start'})
+                self.st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'end', 'played_ms': 100})
+
+        async def emit(self, e):
+            self.events.append(e)
+
+    async def go():
+        hk = Hooks()
+        cfg = VoiceConfig()
+        cfg.tts = rest_cfg()
+        b = VoiceBridge(hk, cfg, stt=Stt(SttConfig(), model=ScriptedModel(['x'])),
+                        engine=chain(_DeadVieneu('vieneu_local', [(None, 0, 0)]), coral, Rec('piper', [(None, 0.0, 2400)])))
+        hk.st = b.speak(1)
+        hk.st.feed('Một câu trả lời.')
+        hk.st.end()
+        await asyncio.wait_for(hk.st.done(), 20)
+        await b.close()
+        return hk.events
+    events = asyncio.run(go())
+    sent = [e for e in events if e.get('type') == 'voice.notice' and e.get('code') == 'tts_text_sent']
+    assert len(sent) == 1 and sent[0]['turn_id'] == 1 and sent[0]['engine'] == 'openai' and seen
+    cost = [e for e in events if e.get('type') == 'voice.cost' and e.get('engine') == 'openai']
+    assert cost and cost[0]['text_sent'] is True and cost[0]['tts_request_id'] == sent[0]['tts_request_id']
