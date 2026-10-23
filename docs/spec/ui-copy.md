@@ -503,3 +503,22 @@ Chốt câu chữ theo nháp frontend **beb989a**, trang Cài đặt và bổ su
 **Lưu và áp dụng:** dùng **“Theo cài đặt”**, thay câu nháp **“Đang dùng”**; đây là giá trị từ máy chủ, không đổi dòng này theo lựa chọn chưa lưu. Khi đổi ô chọn phải bấm **Lưu cài đặt**; chỉ báo thành công sau phản hồi. `applied.light_model=now` nghĩa là đã nhận để dùng từ lượt mới; không đổi lượt đang soạn/nói. Nếu `pending` hoặc `error`, dùng câu mục 15: **“Đã lưu cài đặt. Model trả lời chưa có hiệu lực ở phiên này.”** (viết hoa ở đầu câu) Không báo model mới đang trả lời khi chưa áp dụng. Model thực sự được gọi/thắng ở từng lượt xem bảng tiền mục 10, không suy từ ô chọn.
 
 Khi máy chủ chưa có hook (`models=null`), giữ cách ẩn ô chọn theo contract, không hiển thị một danh sách giả hoặc mời người dùng gọi thử. “Theo cấu hình” dùng model mặc định do máy chủ trả, không viết cứng Haiku 4.5 trong nhãn. Các câu lỗi/lý do ở trên thay nháp tương ứng trong trang hoặc máy chủ; không đổi key `light_model`, mã `invalid`, điều kiện ngân sách hay quyền gọi API theo L-43.
+
+
+## 20. Model trên thanh trạng thái và cảnh báo trần cố định (T5.44)
+
+Duyệt câu chữ từ nháp frontend **9c6ea23**, có sửa phần tên model theo cài đặt. Đây là duyệt lời hiển thị, chưa xác nhận code đã áp hoặc đã thử giao diện; giữ hạn chế của buổi G2, không chạy Firefox/smoke/API để duyệt câu.
+
+| Vị trí/điều kiện | Câu chốt |
+|---|---|
+| Nhãn mục trên thanh trạng thái | Model |
+| Đã xác định model lượt thường theo cài đặt máy chủ | Theo cài đặt: {tên model} |
+| Model thực tế lượt vừa rồi khác model theo cài đặt | Theo cài đặt: {tên model} (lượt vừa rồi: {tên khác}) |
+| Chưa xác định được model theo cài đặt, đã biết model lượt vừa rồi | Lượt vừa rồi: {tên model} |
+| Chưa xác định được cả hai | Theo cấu hình máy chủ |
+| Cảnh báo cố định `budget_80` | Đã tới mức cảnh báo chi phí. Phiên vẫn bật. |
+| Cảnh báo cố định `budget_100` | Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời. |
+
+**Ý nghĩa và nguồn:** “Theo cài đặt” lấy giá trị máy chủ đã lưu, không lấy ô chọn chưa lưu, không tự xác nhận giá trị đã áp dụng thành công. Giữ thông báo pending/error mục 15/19. Chỉ phần “lượt vừa rồi” nói model thực tế từ `cost.last.llm_model`; không dùng tên model theo cài đặt để điền thay khi thiếu số liệu lượt. Nếu hai model cùng ID thì không lặp phần ngoặc. Tên lấy từ danh sách máy chủ xác nhận, không viết cứng Sonnet/Haiku hoặc suy từ tên nhóm giá. Khi chưa có danh sách/tên hợp lệ để xác định model theo cài đặt, dùng các câu dự phòng trong bảng; không lấy một tên đoán làm model đang trả lời. Loại bản giả `fake` khỏi tên model thật.
+
+**Cảnh báo trần:** dùng nguyên văn hai câu mục 16, không thêm câu khác hoặc đổi ý nghĩa ngưỡng. Câu cảnh báo xuất hiện cố định không chứng minh đã chạm trần thật; việc gộp tín hiệu cost/notice/state và dọn trạng thái theo ngày/phiên do frontend kiểm theo contract. Không dùng lần gọi thật để thử cạn ngân sách. Việc này chỉ bổ sung lời hiển thị, không đổi ngưỡng tiền, mã giao thức, quyền gọi API hoặc các câu mục 16/19.
