@@ -436,3 +436,4 @@
 - 18:26 voice review e761dcb ĐẠT 0 điểm mới; rút THẤP 2 M3 (end_of_turn_ms có từ 27345d1). Còn chờ qa premerge, hook T5.96, po docs.
 - 18:27 po review T5.70 7e198f8 ĐẠT offline (b03351a); chưa đủ GO live: PinnedKey provider/TTS, slot chung/readiness/finalizer/settle → brain mốc kế.
 - 18:27 qa P2 lọc WS smoke quá rộng → frontend sửa (ghim CONG, anchor, giữ ignored, test negative).
+- 18:29 po docs a7ab898 theo 2fd0b6e; câu 1,5 giây + thứ tự R10 → frontend cùng commit P2/hook.
