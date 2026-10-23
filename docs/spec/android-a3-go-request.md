@@ -78,7 +78,7 @@ Theo android-a3-a4 mục 3.
 |---|---|
 | Số lượt | 5 lượt hỏi thường trong một phiên, chủ dự án nói |
 | Trần lần chạy | **300đ** (`--max-run-vnd 300` tương đương trên máy). Đây là đề xuất, lead tính lại cận giữ chỗ theo giá trước GO. |
-| Model | `claude-haiku-5-5`, thinking tắt, hồ sơ Chung. **`max_tokens` 160 trên Android, lead chốt 00:11.** Máy tính hiện dùng 240 (T4.103); brain đổi mặc định Android trong commit riêng, vector Python vẫn truyền 240 tường minh. |
+| Model | `claude-haiku-5-5`, thinking tắt, hồ sơ Chung. **`max_tokens` 240, giống máy tính** (`config/config.toml` `max_output_tokens = 240`, T4.103; lead chốt 00:12, thay chốt 160 lúc 00:11). |
 | Nguồn hình | Một app thử của team (không có dữ liệu riêng), chủ dự án tự chọn trong hộp Android |
 | Dừng ngay khi | Số đã dùng + giữ chỗ không còn đủ cho lượt mới; lỗi quyền, ảnh, nhận dạng hoặc usage. Không tự thử lại, không chạy bù. |
 | Ghi lại | Hash APK, nhãn phiên bản key, GO ref; mọi yêu cầu (ID, lượt, có ảnh hay không, tuổi khung, tiền, trạng thái); usage-before/after; sổ Android trước/sau |
@@ -98,7 +98,7 @@ Lượt máy sáng nay bằng APK `abba1e4` (chưa có mạng) lấy các bằng
 | Ai | Việc |
 |---|---|
 | la-frontend | Manifest INTERNET + `network_security_config` + `dataExtractionRules`; màn key + kho Keystore. Nối client brain vào phiên: mỗi phiên một client, `stopDelivery` theo Hủy/Dừng phiên, lỗi trả lời tách khỏi lỗi giọng đọc, luôn post về luồng chính; giữ dịch vụ phiên tới khi `shutdown()` xong. Pick la-voice `6adae6b` (đọc chữ theo dòng). |
-| la-brain | Bảng mã đóng + `StartRejected` + `SendPhase` (not_sent / body_started kèm trạng thái giữ chỗ) + `empty_response`; chốt 0đ khi lỗi trước khi ghi body (đang sửa). Lý do trần (ngày / giờ / quỹ GO) hiện là UNKNOWN vì cổng ngân sách chưa tách; chưa tách thì UI dùng câu quỹ chung. `max_tokens` 160 mặc định Android. Kho SQLite chạy thật trên Android, nối đọc key từ Keystore qua `keyProvider`. |
+| la-brain | Bảng mã đóng + `StartRejected` + `SendPhase` (not_sent / body_started kèm trạng thái giữ chỗ) + `empty_response`; chốt 0đ khi lỗi trước khi ghi body (đang sửa). Lý do trần (ngày / giờ / quỹ GO) hiện là UNKNOWN vì cổng ngân sách chưa tách; chưa tách thì UI dùng câu quỹ chung. Giữ `max_tokens` mặc định 240 như máy tính (lead 00:12). Kho SQLite chạy thật trên Android, nối đọc key từ Keystore qua `keyProvider`. |
 | la-qa | Kiểm instrumentation sổ tiền trên A06; kiểm vector; công cụ đọc sổ Android cho đối soát. |
 | la-po | Bỏ NHÁP mục 6.2 khi có bảng mã; câu màn key; câu riêng tư A3 có model. |
 | la-lead | Review, cấp GO (ref, trần, slot máy), usage-before/after, HOLD máy tính trong cửa sổ chạy. |
@@ -108,6 +108,6 @@ Lượt máy sáng nay bằng APK `abba1e4` (chưa có mạng) lấy các bằng
 1. Đồng ý thêm quyền INTERNET, chỉ gọi `api.shopaikey.com`, kèm các giới hạn ở mục 1?
 2. Đồng ý tự nhập key Live Assistant một lần trên điện thoại (gõ hoặc dán), lưu bằng Keystore, không qua adb?
 3. Đồng ý trần trên máy 5.000đ/ngày + 7.000đ/giờ trượt (lead đã chốt giữ), cùng việc lead kiểm usage shop trước và sau?
-4. Đồng ý lượt thử A3: 5 lượt, trần 300đ, Haiku 5.5 với `max_tokens` 160, sau khi lượt máy sáng qua cổng?
+4. Đồng ý lượt thử A3: 5 lượt, trần 300đ, Haiku 5.5 với `max_tokens` 240 như máy tính, sau khi lượt máy sáng qua cổng?
 
 **Chỉ tài liệu, 0đ:** khi soạn không dùng A06/adb, không build, không gọi API hay xem usage.
