@@ -1,25 +1,9 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 12:43:12 +0700
+Cập nhật: 2026-10-23 13:04:17 +0700
 
 ## Đang làm
-T5.56 xong `d557703` trên la-frontend (từ main 5b051af): health-<ngày>.jsonl + `python -m server.app.health_report`. Schema ở server/app/README.md. Test: `pytest server/app/tests/test_health_log.py` (3, TestClient không cổng). Chờ lead review/gộp.
-
-T5.54 xong `60d7ce2` (test_turn_log_qa, parser QA không diagnostics), chờ lead gộp; la-qa đã nhận, giữ TIMES như cũ. Không làm dở việc nào.
-
-Không làm dở việc nào. T5.44/T5.48/T5.49/T5.50/T5.51 đã gộp main (5d03f8b, lead 12:31, kèm voice 37e1da4/91ea3e2). Nhánh la-frontend = main; bản cũ ở backup/la-frontend-truoc-g2. Đang chờ G2: máy yên (không GPU/8770/API/Firefox/test nặng). Worktree .worktrees/la-frontend-g2-batch còn giữ (có symlink .venv), xoá khi lead cho.
-
-T5.50 (lead 12:18, gấp): XONG `b9320ae` trên nhánh RIÊNG `la-frontend-t5.50` (worktree .worktrees/la-frontend-t5.50, từ main 7e3b415). Log JSONL data/logs/turns-<ngày>.jsonl; schema ở server/app/README.md. Test `pytest server/app/tests/test_turn_log.py` (4, không cổng). Chờ lead review/gộp.
-
-T5.49 (lead 12:17): phần app/trang xong `c9610be` + `26cef6d` trên la-frontend (ngưỡng ±0,02 như voice 37e1da4; websocket.md 4.18; pytest test_mic_level 4). Còn: câu chữ la-po (nháp ở web/mic-level.js); thử với VoiceBridge thật khi máy được dùng.
-
-T5.48 (lead 12:12): XONG phần trang/app `43d7a10`. `?do_noi_chen=1` → sau tts_stop trang gửi `tts_stop_timing` (websocket.md 4.12); máy chủ quy giờ, ghi mốc client_stop_rx_ms/client_silent_ms/client_audible_silent_ms, log `tts_stop_timing {...}`, chuyển voice.on_client. Tên chốt với la-voice + la-qa. Test: `node --test web/tests/*.test.mjs` (62), `pytest server/app/tests/test_do_noi_chen.py` (3, không cổng). Chưa thử Firefox thật (máy yên vì G2).
-
-T5.44 (lead 11:14): cảnh báo trần tiền ngày + model đang dùng + tiền hôm nay. Code xong, WIP `9c6ea23` + ui-copy 20 `e87957a` (nhánh la-frontend).
-- Trang: `#den-tran-tien` (cảnh báo cố định, câu ui-copy 16), `#den-model` (model lượt thường theo cài đặt máy chủ; lượt vừa rồi khác thì ghi thêm), tiền hôm nay đã có ở `#den-chi-phi`. Logic thuần ở `web/canh-bao-tien.js`.
-- FakeBrain: gõ `giả lập gần trần` / `giả lập hết tiền` / `giả lập đặt lại tiền`; chạm trần thì câu báo 0đ vẫn có tiếng (L-47).
-- Đã chạy: `node --test web/tests/*.test.mjs` 58 pass; `pytest server/app/tests/test_tran_tien.py` 1 pass.
-- CHƯA chạy (la-lead 11:18: G2 đang chạy, cấm Firefox/smoke/test nặng/GPU/8770): `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` (đã thêm 6 kiểm tra T5.44), smoke-a11y, cả bộ `pytest server/app/tests`. Bước tiếp: khi lead báo G2 xong thì chạy ba bộ đó, sửa nếu trượt, gửi hash cuối cho lead (pane w1:pH). Câu chữ la-po đã chốt ở ui-copy 20 (981c78d), đã áp.
+Không làm dở việc nào. Đã gộp main: T5.54 (0af8e26), T5.56 (e2467b5), cách ly log test (8c63f57), T5.60, T5.61 (89aed84), no_data (7124ae9). Nhánh la-frontend = main. health_report: `.venv/bin/python -m server.app.health_report [--day D] [--json]`; cây chính chưa có health-*.jsonl (máy chủ thật chưa chạy bản mới). Máy yên chờ G2: không GPU/8770/API/Firefox/test nặng trừ khi lead cho.
 
 Việc chờ cũ: ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
 

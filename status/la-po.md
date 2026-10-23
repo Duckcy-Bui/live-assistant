@@ -201,3 +201,5 @@
 - 2026-10-23 13:01:03 +0700 — BẮT ĐẦU T5.64: khung g2-result.md, mọi số kết quả UNRUN; đối chiếu owner_turns/cost-diff/data-wer và ngưỡng G2. Chỉ docs, hash riêng, 0đ, giữ máy yên.
 
 - 2026-10-23 13:05:01 +0700 — XONG T5.64: a8e5402ab94a3f393710755f9f52a4b6d5825adf, chỉ docs/spec/g2-result.md (176 dòng). Đủ30mã R1-A..R3-J từ CSV, WER30câu/capture_volume/đọc lại, L-21+roundtrip hoặc estimated, nghĩ kỹ×2, dừng, tiền shop/ledger/diff/unknown, cửa sổ/con trỏ,5cổng và kết luận. Mọi kết quả UNRUN; nguồn owner_turns/cost-diff/data-wer ghi rõ, parser không chấm lời,30thẻ không thay20+10ca. Kiểm mã/link/phạm vi/diff/show đạt, worktree sạch;0đ, khôngAPI/GPU/8770/Firefox/test nặng,giữmáyyên.
+
+- 2026-10-23 13:06:11 +0700 — BẮT ĐẦU rà PROJECT-RULES theo giao13:05: cập nhật L-46..L-50, Haiku5.5/keyMax/logturns-health và thông tin cũ liên quan; giữ S1–S5/mã mục, chỉ docs/hash riêng,0đ,giữmáyyên.

@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:00:22 +0700.
+Cập nhật: 2026-10-23 13:05:01 +0700.
+
+## T5.64 xong (2026-10-23 13:05:01 +0700)
+
+- Commit riêng **a8e5402ab94a3f393710755f9f52a4b6d5825adf**, chỉ **docs/spec/g2-result.md**, 176 dòng. Không merge main, không đưa điều phối vào commit; worktree sạch. T5.62 đã được lead duyệt13:00, lead tự commit file câu hỏi cây chính.
+- Khung có metadata/bản chạy/GO/thiết bị/nguồn hash; WER đủ30câu, capture_volume50% kiểm trước đọc, attempts/lý do, overall chính thức và as_app chẩn đoán; không sao điểm cũ hay lời nghe vào repo. Mọi ô kết quả **UNRUN**, chưa ghi số giả hay kết luận nghiệm thu.
+- 30dòng R1-A..R3-J đúng thứ tự owner-turns.csv; nguồn P=parser owner_turns đúng phiên+mapping confirmed, Đ=expected/setup+người chấm, T=mốc+click/ping. Có L-21 và số tham khảo từ speech_end, measured/estimated/thiếu; không lấy byte TTS/câu đệm làm mốc, không cộng roundtrip hai lần. Hai lượt nghĩ kỹ riêng, không cộng vào30thường. Tách STT/cung cấp/model, không miễn lỗi dùng thật.
+- Đủ tạm dừng nghe/nhìn, Hủy/Esc, Dừng phiên/mở lại, riêng tư; cost-diff shop/ledger/diff_pct/unknown, UI và tiền bản bỏ/hedge; chia sẻ/con trỏ thật. Bảng G2-01..05 gồm ba nhánhG2-04 và kết luận. Nêu30thẻChung không thay20ca bốn hồ sơ+10giới hạn, giữ bằng chứng thiếu, không tự bậtGĐ3–4.
+- Chỉ đọc code/tài liệu main cho schema, không đọc log/giọng riêng, không chạy parser hoặc app/API/GPU/8770/model/Firefox/smoke/test nặng; **0đ**, giữ máy yên. Đã kiểm nhẹ mã CSV, toàn bộ ô thẻUNRUN, nguồn/công thức/link/5cổng, staged diff và show check đạt.
+- Tiếp: gửi la-lead hash riêng để cherry-pick/review, chờ báo cáo QA rồi điền theo phân công; không tự đọc hoặc chạy buổi đo. Lệnh kiểm: `git show --check a8e5402`.
 
 ## T5.62 xong (2026-10-23 13:00:22 +0700)
 
