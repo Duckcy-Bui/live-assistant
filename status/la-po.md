@@ -294,3 +294,7 @@
 - 2026-10-23 16:41:05 +0700 — BẮT ĐẦU bổ sung tin mời theo lead16:40: đọc Đo đạc → Nguồn sau chia sẻ viewer, chưa rõ vẫn tiếp tục nếu chọn đúng cửa sổ. Chỉ file điều phối, không commit riêng.
 
 - 2026-10-23 16:41:05 +0700 — XONG bổ sung tin mời lead16:40: status/g2-retake-invite.md bước6 có Đo đạc → Nguồn/đọc cho lead hai ví dụ/nguồn chưa rõ vẫn tiếp tục nếu đúng viewer. Đọc lại đạt, giữ18 dòng, không commit riêng; không chạy lệnh/test/API. Chờ buổi bù, không mở việc mới.
+
+- 2026-10-23 16:41:44 +0700 — BẮT ĐẦU sửa tin mời theo lead16:41/la-voice: thời gian đo click và cách nói Xong riêng; giữ dưới20 dòng, không commit riêng.
+
+- 2026-10-23 16:41:44 +0700 — XONG tin mời lead16:41: bước4 khoảng15 giây/chờ kết quả; bước7 ngừng một nhịp nói rõ Xong. rồi im, chưa gửi thì bấm Gửi ngay. Đọc lại đạt, 18 dòng, không commit riêng. Không test/lệnh app/API; tiếp chờ buổi bù.

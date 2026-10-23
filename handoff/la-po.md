@@ -1,6 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:41:05 +0700.
+Cập nhật: 2026-10-23 16:41:44 +0700.
+
+## Tin mời sửa thêm theo lead16:41/la-voice
+
+- status/g2-retake-invite.md bước4: “khoảng 15 giây, chờ tới khi hiện kết quả”; bước7: ngừng một nhịp rồi nói rõ “Xong.”, sau đó im; nếu chưa thấy gửi thì bấm Gửi ngay. Đọc lại đạt,18 dòng (dưới20), không commit riêng.
+- Giữ bước đọc Đo đạc → Nguồn theo16:40. Không chạy lệnh/test/API/GPU/Firefox; chờ buổi bù, không mở việc mới.
 
 ## Tin mời cập nhật theo lead16:40; chờ buổi bù
 

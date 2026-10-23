@@ -226,3 +226,4 @@
 2026-10-23 16:31 bắt đầu T5.70 hook đo (GO la-lead 16:31): on_cut/telemetry/speech_telemetry, mặc định None
 2026-10-23 16:36 T5.70 hook đo xong 180467a (gộp sau G2 bù); test_speech_telemetry 29, voice CPU 413+4 skip; đã báo la-lead và la-brain
 2026-10-23 16:38 rà T5.83 f0411b1: logic đúng; rủi ro cao: Wayland/PipeWire có thể luôn báo mediaSource 'screen' nên vẫn chặn khi chọn cửa sổ; đề nghị kiểm 1 phút trên Firefox thật; đã báo la-lead và la-frontend
+2026-10-23 16:41 rà g2-retake-invite.md: khớp code (8776, nút, 5 click, weak_match); 2 gợi ý câu chữ (thời lượng 12–15 s; 'xong' phải đứng riêng sau ngừng); đã báo la-po và la-lead. Chờ hash 'screen = không rõ' của la-frontend
