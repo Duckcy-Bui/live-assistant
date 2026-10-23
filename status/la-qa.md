@@ -309,3 +309,5 @@
 2026-10-23T17:03:01+07:00 — Xong dry-run fixture + checklistpreGO 0f8ee18258d93f83bf21baa0937dc720ad7da1cc. CLI7bước/exit0/0GET lúc17:00:13, dir0700/all0600/outputSHAkhớp; nguồnthật/cổng/GPU/usagebeforeUNRUN. Đãbáolead/PO; chờGOmới, vẫnchỉCPU nhẹ tớiMÁYYÊN.
 
 2026-10-23T17:06:12+07:00 — Bắt đầu checklist nghiệm thu UI mới theo lead17:06, chỉ docs/bench, không test/browser/API/GPU/877x.
+
+2026-10-23T17:28:16+07:00 — Xong T5.96 helper599432d0ec7cff75fff3b26957c49bdba6795dfe:34CPU/DOM-BiDi giảPASS31,39ms+20CSSpairsla-uiPASS. Checklistdocs0f58466 riêng;reviewflakySpace/Esc d58be0eec9b366c549d628f9b4466e11eb5cc1ed đã gửi lead/frontend. KhôngFirefox/877x/API/GPU;runtimeUNRUN,frontend gắn hook trênla-ui.
