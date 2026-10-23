@@ -6,7 +6,9 @@ from server.voice import bridge as B
 from server.voice.bridge import VoiceBridge
 from server.voice.config import SttConfig, VoiceConfig
 from server.voice.stt import Stt
-from server.voice.tests.test_session import ScriptedModel
+from conftest import load16k
+
+from server.voice.tests.test_session import SENT, Rig, ScriptedModel
 from server.voice.tests.test_speaker import chain
 from server.voice.tests.test_vieneu_local import Rec, sockdir, worker  # noqa: F401 - fixture
 from server.voice.tts.vieneu_local import VieneuLocalTts
@@ -139,3 +141,92 @@ def test_preview_refused_when_busy_or_worker_not_ready(worker):
     assert busy['code'] == 'busy' and busy2['code'] == 'busy'
     assert down == {'ok': False, 'code': 'tts_local_unavailable'}
     assert shop.calls == [] and piper.calls == [] and h2.audio == []
+
+
+def test_speech_while_preview_waits_first_byte_cancels_preview():
+    """Review la-brain 17:29: preview chờ byte đầu (state còn idle) mà người dùng nói thì phải hủy preview; byte đến
+    muộn không được phát và không đưa state từ user_speaking sang speaking. Dùng loa (half_duplex mặc định)."""
+    async def go():
+        r = Rig()
+        s = r.make()
+        slow = Rec('vieneu_local', [(None, 0.6, 24000)])       # byte đầu sau 0,6 s
+        st = s.preview(7, slow, TEXT)
+        await asyncio.sleep(0.05)
+        state_waiting = s.state
+        await r.feed(load16k(SENT))                            # người dùng nói trong lúc chờ
+        res = await asyncio.wait_for(st.done(), 2)
+        await asyncio.sleep(0.7)                               # quá lúc byte đầu lẽ ra tới
+        return r, s, res, state_waiting
+    r, s, res, state_waiting = asyncio.run(go())
+    assert state_waiting == 'idle'
+    assert r.ev('user.speech_start'), 'micro vẫn nghe khi preview chưa có tiếng'
+    assert res.reason == 'barge_in' and not res.completed
+    assert [a for a in r.audio if a.turn == 7] == [], 'không phát tiếng preview sau khi người dùng nói'
+    assert s.state != 'speaking'
+
+
+def test_m1_brain_repro_speech_start_before_first_byte():
+    """Script tái hiện M1 của la-brain (server/brain/reviews/t593_preview_review.py, main d054151) chuyển thành test:
+    synth/VAD giả theo Event, không worker/socket/API. speech_start lúc preview còn chờ byte đầu thì preview bị hủy
+    (barge_in), byte thả sau đó không xuống trang, state không sang speaking, không chạm ngân sách/tiền."""
+    import time
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from server.voice import session as session_mod
+    from server.voice.config import TtsConfig
+    from server.voice.tts import vieneu_local as vl
+    from server.voice.vad import StreamingVad, VadEvent
+
+    class BombBudget:
+        def __init__(self):
+            self.calls = []
+
+        async def reserve(self, *a):
+            self.calls.append('reserve')
+            raise AssertionError('preview chạm budget.reserve')
+
+        def settle(self, *a):
+            self.calls.append('settle')
+
+        def mark_unknown(self, *a):
+            self.calls.append('mark_unknown')
+
+    async def go():
+        started, release, closed = asyncio.Event(), asyncio.Event(), asyncio.Event()
+
+        async def synth(self, text, meta=None):
+            started.set()
+            try:
+                await release.wait()
+                yield bytes(4800)
+            finally:
+                closed.set()
+        h = Hooks()
+        with patch.object(vl, 'supervisor_for', return_value=SimpleNamespace(state='ready')), \
+             patch.object(vl.VieneuLocalTts, 'synth', synth), \
+             patch.object(session_mod, 'StreamingVad',
+                          side_effect=lambda cfg, on_prob=None: StreamingVad(cfg, on_prob, model=False)):
+            budget = BombBudget()
+            b = VoiceBridge(h, VoiceConfig(), stt=SimpleNamespace(),
+                            engine=vl.VieneuLocalTts(TtsConfig(voice='Mai Anh')), budget=budget)
+            assert (await b.preview_voice(None, 'Đây là câu nghe thử.'))['voice'] == 'Mai Anh'
+            st = b.session.stream
+            await asyncio.wait_for(started.wait(), 1)
+            initial = b.state
+            await b.session._on_vad(VadEvent('speech_start', 0, time.monotonic_ns()))
+            res = await asyncio.wait_for(st.done(), 1)
+            release.set()
+            await asyncio.sleep(0.05)
+            out = dict(initial=initial, state=b.state, audio=list(h.audio), res=res, closed=closed.is_set(),
+                       budget=budget.calls, cost=[e for e in h.events if e.get('type') == 'voice.cost'],
+                       speech_start=[e for e in h.events if e.get('type') == 'user.speech_start'])
+            await b.close()
+            return out
+    o = asyncio.run(go())
+    assert o['initial'] == 'idle'
+    assert o['res'].reason == 'barge_in' and not o['res'].completed and o['closed']
+    assert o['audio'] == [], 'không phát tiếng preview sau speech_start'
+    assert o['state'] == 'user_speaking'
+    assert o['budget'] == [] and o['cost'] == []
+    assert len(o['speech_start']) == 1

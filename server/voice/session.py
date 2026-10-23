@@ -70,6 +70,7 @@ class VoiceSession:
         self.vad_stale = False  # đã bỏ qua VAD (half_duplex) -> phải reset trước khi dùng lại
         self.stream: SpeechStream | None = None
         self.streams: dict[int, SpeechStream] = {}
+        self.preview_stream: SpeechStream | None = None   # T5.93: stream 'Nghe thử' gần nhất
         self.half_duplex = cfg.half_duplex
         self.echo_until = 0.0   # time.monotonic(): tới lúc này vẫn có thể còn tiếng của trợ lý lọt vào micro
         self.turn: int | None = None
@@ -145,14 +146,19 @@ class VoiceSession:
     def preview(self, turn_id: int, engine: TtsEngine, text: str, send_control: Emit | None = None) -> SpeechStream:
         """T5.93 'Nghe thử': đọc một câu cố định bằng `engine` (VieNeu riêng, không tầng dự phòng), 0đ, không xin ngân
         sách, không gửi sự kiện tiền/notice cho brain. Đi qua state speaking như lượt trả lời để half_duplex vẫn chặn
-        micro (không tự nghe lại tiếng mình). Nơi gọi đã kiểm state idle."""
+        micro (không tự nghe lại tiếng mình). Nơi gọi đã kiểm state idle.
+        Lúc chờ byte đầu state vẫn idle (không giả làm 'thinking'); người dùng nói thì _on_vad hủy preview đang chờ,
+        và byte đến muộn không đưa state từ user_speaking sang speaking."""
         async def bo(_ev):
             pass
+
+        def first_audio():
+            if not st.cancelled and self.state == 'idle':
+                self._set_state('speaking')
         self.turn = turn_id
         st = SpeechStream(turn_id, engine, self.cfg.tts, send_audio=self.send_audio,
-                          send_control=send_control or self.send_control, emit=bo,
-                          on_first_audio=lambda: self._set_state('speaking'))
-        self.stream = st
+                          send_control=send_control or self.send_control, emit=bo, on_first_audio=first_audio)
+        self.stream = self.preview_stream = st
         self.streams[turn_id] = st
         while len(self.streams) > 8:
             self.streams.pop(next(iter(self.streams)))
@@ -289,7 +295,9 @@ class VoiceSession:
             # loa có thể đang kêu: state speaking, hoặc còn trong đuôi vọng sau khi trang báo phát xong
             was_speaking = prev_state == 'speaking' or time.monotonic() < self.echo_until
             barge = self.state in ('thinking', 'speaking')
-            if barge and self.stream and not self.stream._result.done():
+            # T5.93: 'Nghe thử' đang chờ byte đầu (state idle) cũng phải dừng khi người dùng nói
+            preview_pending = self.stream is not None and self.stream is self.preview_stream
+            if (barge or preview_pending) and self.stream and not self.stream._result.done():
                 self._spawn(self.stream.cancel('barge_in'))
             else:
                 self._drop_prefetch()

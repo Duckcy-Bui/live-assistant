@@ -569,5 +569,6 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - Chỉ VieNeu trong máy, **0đ**: dùng bản `VieneuLocalTts` riêng với giọng `voice`, **không** có tầng shop/Piper dự phòng, không xin ngân sách, không gửi `voice.cost`/`voice.notice` cho brain. Giọng đã chọn của phiên không đổi.
 - Chỉ khi phiên `idle` (không đang nói, không chờ trả lời, người dùng không đang nói); tối đa 1 lần mỗi 3 s (`PREVIEW_MIN_INTERVAL_S`), tính từ lần được nhận.
 - Lượt dùng số từ `hooks.next_turn()`. Audio đi như lượt thường (`TTS_OUT` theo turn); mọi tin điều khiển của lượt (`tts_start`, `tts_end`, …) có thêm `preview: true`. State đi qua `speaking` rồi về `idle` như lượt trả lời, để half_duplex vẫn chặn micro.
+- Lúc chờ byte đầu, state vẫn là `idle`, micro vẫn nghe. Nếu có `speech_start` trong lúc này, voice hủy preview (`cancel('barge_in')`). Byte đến sau đó không xuống trang, state không chuyển sang `speaking` (review M1 của la-brain, main d054151).
 - Trả `{'ok': True, 'turn', 'voice'}` hoặc `{'ok': False, 'code'}`, code: `bad_voice` (không có trong `voice_catalog()`), `bad_text` (rỗng hoặc > 200 ký tự), `no_local_tts`, `busy`, `rate_limited`, `tts_local_unavailable` (worker VieNeu chưa sẵn sàng; không rơi sang dịch vụ ngoài), `no_turn`.
 - Dừng nghe thử: `interrupt` như lượt thường.
