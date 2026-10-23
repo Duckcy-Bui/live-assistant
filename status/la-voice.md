@@ -288,3 +288,10 @@
 - 18:49 T1.1 echo_bargein_report f0d0d78 (4 + 388 passed). Đề nghị bật vad_trace_path cho retake. Chờ việc.
 - 18:52 bắt đầu GPU một lần trên main e4db245
 - 18:55 GPU main e4db245 đã chạy 18:53:03–18:55:09 trước khi đọc tin hoãn: voice 398 passed, test_voice_that 1 passed; GPU trống. Đã báo lead.
+- 21:18 quay lại sau reset quota: đọc lead-checks + handoff; việc (1) mini chua_san_sang, (2) review C3 046388b, (3) vad_trace_path la-voice-echo
+- 21:19 (3) la-voice-echo 13ff262 vad_trace_path + session_start; đã báo lead. Đang (1).
+- 21:20 (1) mini C03 149bc26 (188 + 29/29). Tiếp (2) review C3.
+- 21:20 (2) C3 046388b NHẬN (29 passed). Xong 3 việc 21:18. Chờ việc.
+- 21:21 bắt đầu review T5.70-GO-REQUEST.md (9114ad1) phần voice
+- 21:22 review GO-REQUEST 9114ad1 phần voice đã gửi: cần sửa dòng dừng TTS shop (hedge 1,0 s mở shop không cần lỗi), nên thêm kiểm sẵn sàng mỗi cặp, GPU tiến trình lạ, lạnh/ấm.
+- 21:22 la-brain w3:p2 bị chặn (cần nhập tay); góp ý lưu handoff/la-voice-review-t570-go.txt, đã báo lead. Chờ việc.

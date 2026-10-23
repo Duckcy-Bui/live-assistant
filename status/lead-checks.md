@@ -505,3 +505,4 @@
 - 21:20 voice C03 mini 149bc26 (la-ui-mini-mic, smoke-mini 29/29) → frontend nối app.js trangThaiNho; voice sang review C3.
 - 21:21 voice NHẬN C3 046388b; brain thêm mã vieneu_pid_invalid; voice review GO-request 9114ad1 phần voice.
 - 21:22 voice review GO-request: lead quyết harness A/B chỉ VieNeu (hedge tắt, override harness), thêm readiness mỗi cặp, kiểm GPU tiến trình lạ, gap_s + lượt mồi, chứng cứ cleanup nvidia-smi/socket → brain.
+- 21:23 brain chặn bởi câu hỏi cách ký file GO → lead chọn 1: JSON phê duyệt + SHA256 công bố trong lead-checks (không gọi là chữ ký mật mã). Đã gửi lại quyết định TTS harness (A)(B)(C) cho brain.

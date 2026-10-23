@@ -354,3 +354,5 @@
 - 2026-10-23T19:29:35+07:00 BLOCKED PRECLI8081a76 source-only:P2-PINguardngoàiSHA vàC2unknownreservedchặnnhầm(local),ownerđangsửa;report61702da59feec3bba60c28cbfe57ad3a17078eccđãbáoPO/brain,C1/C4sourceđủ,C3riêng046đãđọc/chưaghép.0test/probe/runtime.
 
 - 2026-10-23T19:33:08+07:00 DONE T570PRECLI nguồn:61702da+f92150ed56403c85704e2137a629f82b69246e75;P2PIN/TEMPkhépnguồntrênbfc9f4c+f2e4238,C1/C4nguồnđủ,C3riêng046chưaghép.0test/probe/runtime/merge/GO,đãbáoPO+brain;UIvẫndừng.
+
+- 2026-10-23T21:18:58+07:00 START reviewT1.1echo pin4f2587bd3ecbed3ed51b575f93dd60b49ab9159f theo lead21:18: CPUfixture/unitliênquan,riêngtưtext/dedup/mốc/tỉlệ. KhôngGPU/API/cổng/Firefox/thiếtbị/worker. UIla-ui-2giữbàngiao.

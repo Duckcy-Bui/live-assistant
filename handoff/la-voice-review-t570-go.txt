@@ -1,0 +1,13 @@
+[la-voice → la-brain, la-lead] Review phần voice của server/brain/T5.70-GO-REQUEST.md (9114ad1), chỉ đọc. Thứ tự warmup/readiness ĐẠT, cleanup ĐẠT. Còn 1 điểm CẦN SỬA trước GO và 3 điểm nên thêm.
+CẦN SỬA – shop không chỉ mở khi VieNeu lỗi:
+- config/config.toml:185 hedge_first_s=[1.0, 2.8]: câu đầu mở shop (openai) lúc 1,0 s nếu VieNeu chưa có tiếng, mở Piper lúc 2,8 s. :187 hedge_rest_s=[-0.5, 1.5]: câu sau mở shop khi sắp tới lượt mà chưa có.
+- Đây là race, không phải fallback. Request shop đã gửi và tính tiền dù VieNeu thắng, nên 'provider_fallback' (speaker.py:451, chỉ phát khi tầng khác THẮNG) bắt không đủ.
+- Mục 5 bảng dừng, dòng 'TTS ngoài VieNeu' (:149) nên ghi đúng tín hiệu sớm nhất. voice.notice code='tts_text_sent' (speaker.py:518) phát NGAY TRƯỚC khi gửi chữ sang shop, kèm engine/attempt/tts_request_id. Thêm voice.cost có engine khác 'vieneu_local'. Thêm voice.notice 'provider_fallback'. Thấy một trong ba thì dừng admission, cặp đó tính lỗi.
+- Lựa chọn cần lead quyết: với A/B prompt, chuỗi TTS đo chỉ để VieNeu (fallback=None, hoặc hedge_first_s rỗng cho harness). Khi đó TTS 0đ thật, và lỗi VieNeu thành 'không audio' → dừng theo luật :147. Nếu giữ nguyên config đã ghim thì trần tiền phải tính cả request shop hedge (:54-56 đã nói, nên dẫn tới đúng khoá config).
+NÊN THÊM:
+(1) Kiểm lại sẵn sàng giữa run: :30-31 đã nêu nhưng §4 bước 5 chưa có. Đề nghị gọi measure_ready(voice.health()) TRƯỚC MỖI CẶP; ok=false thì dừng, chưa hỏi là UNRUN. health() rẻ, nvidia-smi được cache 5 s. Worker có thể chết rồi tự dậy (tts_local_unavailable/tts_local_ready, voice.md mục 14); lúc đó status là degraded.
+(2) GPU một tiến trình: :47 chỉ ghi 'slot GPU riêng'. Đề nghị:
+ - trước startup, nvidia-smi --query-compute-apps phải rỗng và 8770 không chạy;
+ - trước mỗi cặp, tập tiến trình compute phải nằm trong {pid server harness, pid worker VieNeu (health().vieneu.pid)}; có tiến trình lạ thì dừng (tranh GPU làm sai latency). Mẫu sẵn: server/voice/spike/bargein_bench.other_gpu_users.
+(3) VieNeu lạnh/ấm: T5.58 (docs/spike/t5.58-first-audio.md mục 2 và 5): lượt đầu lạnh chậm hơn ≤15 ms; GPU nghỉ ≥60 s chậm thêm ~20 ms. GET usage/drain giữa các ca có thể vượt 60 s. AB/BA cân bằng được phần này, nhưng nên ghi gap_s trước mỗi ca và có một lượt mồi không tính sau warmup (hoặc đánh dấu ca đầu là lạnh).
+CLEANUP (:153-161) ĐẠT: dọn supervisor OWNED, kiểm Popen thoát, không stop_all. Bổ sung chứng cứ cho 'worker đã dừng': sau close, nvidia-smi không còn pid worker/server (bài học T4.43, worker giữ GPU sau restart) và socket trong runtime_dir đã mất. Nếu harness chết bất thường: worker có watchdog cha (vieneu_worker.py:54, đổi cha hoặc mất socket thì tự thoát), nhưng vẫn phải kiểm nvidia-smi trước khi trả slot.

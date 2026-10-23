@@ -334,3 +334,5 @@
 [2026-10-23 19:16:56 +0700] START sửa C1/C2/C4 harness theo contract, từng commit; C3 dự phòng voice riêng đúng health.py/test_health. Chỉ CPU fixture, CLI=false, không live; bàn giao trước20:45.
 
 [2026-10-23 19:31:56 +0700] DONE sửa C1/C2/C4 và bàn giao C3 riêng; report fa76b12f980561e90ec83ee3c51d81d0a6613553 server/brain/T5.70-PRECLI-FIXES.md. Brain chuỗi2b71ef7→87002f6→8081a76→bfc9f4c→f2e4238 (readiness từng nhánh, guard event muộn, pin any_comma=false/guard, tách pending khỏi fallback). C3 046388bb73f2f811be71ddc64eb2f19c77a2cae6 nhánh la-brain-voice-t570-c3 cha6650fb2 đúng2file voice, có làm thay cho la-voice; chưa ghép vào brain/main. 25fixture C3:9gốc khớp+14âm+2dương,6mismatch lịch sử giữ nguyên. Chờ QA/lead; CLI=false, chưa GO. Không live, không sửa web/app; dừng phần dự phòng voice trước20:45.
+
+[2026-10-23 21:19:35 +0700] START ứng viên T5.70 từ main f0994c2: ghép brain tới f2e4238, C3 chờ voice nhận; readiness180/30, settle[0,30,120], CLI đòi fileGO; cờlivevẫnfalse. ChỉCPU, khôngGO/API/GPU.
