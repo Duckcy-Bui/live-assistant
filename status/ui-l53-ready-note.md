@@ -9,6 +9,6 @@ Chưa kiểm trên màn hình thật việc khung nhỏ có luôn nằm trên �
 Khi xong, bấm **Dừng phiên**; đóng khung nhỏ không thay cho dừng phiên.
 
 ## lệch invite — nội bộ, không gửi chủ dự án
-- Invite đã đổi dòng nguồn sang `2fd0b6e` theo lead18:25. Không thấy lệch tên nút/vị trí: Cài đặt ở đầu trang, Về phiên trong panel, G2 dưới Điều khiển, xem trước dưới G2, Đo đạc sau Cài đặt; Gửi và Gửi ngay là hai nút riêng.
+- Invite đã đổi dòng nguồn sang main `e4db245` theo lead18:52. Không thấy lệch tên nút/vị trí: Cài đặt ở đầu trang, Về phiên trong panel, G2 dưới Điều khiển, xem trước dưới G2, Đo đạc sau Cài đặt; Gửi và Gửi ngay là hai nút riêng.
 - Invite không chép câu riêng tư nên không có câu cũ cần đổi. `2fd0b6e` đã dùng thông tin giọng thật ở đầu trang và panel (R08); chỉ Nghe thử là 0đ trong máy, không suy cả câu trả lời đều trong máy.
 - PiP: nút đã nối cách chính/dự phòng ở `2fd0b6e`. Invite vẫn giữ bản đầy đủ, chưa dùng Thu gọn khi đo. R10 và cách hiện 1,5 giây có góp ý riêng trong báo cáo M3; chưa kiểm vị trí hiển thị thật.

@@ -460,3 +460,4 @@
 - 18:53 brain sửa R1/R2 d7affb3 (84 PASS) → po kiểm lại; brain ghép T5.70+batch2 lên main mới.
 - 18:54 gộp po user-guide bỏ NHÁP d1b8296; invite nguồn e4db245.
 - 18:55 voice GPU main e4db245 đã chạy 18:53:03–18:55:09 (trước tin hoãn): voice 398 passed, test_voice_that 1 passed; GPU sạch. Không GPU tiếp tới khi lead nhắn.
+- 18:55 cron: cả 6 đang chạy.

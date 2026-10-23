@@ -286,3 +286,5 @@
 - 18:45 mini Nghe thử 6803d95 (npm 161, smoke 28/28 cổng 8790). Chờ việc.
 - 18:45 bắt đầu công cụ đếm barge-in giả do vọng từ log phiên (offline)
 - 18:49 T1.1 echo_bargein_report f0d0d78 (4 + 388 passed). Đề nghị bật vad_trace_path cho retake. Chờ việc.
+- 18:52 bắt đầu GPU một lần trên main e4db245
+- 18:55 GPU main e4db245 đã chạy 18:53:03–18:55:09 trước khi đọc tin hoãn: voice 398 passed, test_voice_that 1 passed; GPU trống. Đã báo lead.

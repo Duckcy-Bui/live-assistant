@@ -400,3 +400,9 @@
 - 2026-10-23 18:52:06 +0700 — XONG chốt copy mini mẫu:47436419f19802e649829eb5691d0a2833b0358e;đã gửi voice/frontend/lead.
 
 - 2026-10-23 18:52:06 +0700 — XONG review runner phần2: f6a42ce4dee0d074f62025d317321cf00fb6c5ca phụ lục runner đúng5212983bf2a7e38e43357c2c16f5e18ad9e7a6f4.79test+40subtest PASS9,25s/1GPUdeselected. HaiP2 đã probe/báo brain+lead:health/preload throw trước server thiếucleanup ownsupervisor; close có thểTrue khi proc giả cònalive. Slot/plan/GET/liveFalse/privacy đạt offline; CHƯA đóng cleanup/CHƯA GO. Không key thật/API/GPU/listener/Firefox,0đ.
+
+- 2026-10-23 18:54:25 +0700 — BẮT ĐẦU cập nhật user-guide sau gộp main e4db245 theo lead18:52; bỏ nhãn nháp/chờ gộp của hướng dẫn, giữ giới hạn màn hình thật, sửa dòng nguồn invite cây chính. Tiếp kiểm3probe runner d7affb3 theo lead18:53. Chỉ docs/CPUoffline, khôngAPI/GPU/key thật/cổng.
+
+- 2026-10-23 18:55:20 +0700 — XONG user-guide sau main e4db245:d1b82962c74d58e680f59bc01c5b40574d704eaf;invite đổi nguồnfullhash, giữ giới hạnmàn hình thật. Đã gửi lead.
+
+- 2026-10-23 18:55:20 +0700 — BẮT ĐẦU kiểm3probe R1/R2 trên d7affb3bec2f76be510de13504cf1efbcd52957c theo lead18:53;đã đọcdiff startup/entrypoint. ChỉCPUfixture/auditguard, khôngAPI/GPU/worker/key thật/cổng.
