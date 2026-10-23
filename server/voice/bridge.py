@@ -104,6 +104,20 @@ class VoiceBridge:
     def _local_engines(self) -> list:
         return [e for e in _flatten(self.session.engine) if isinstance(e, vieneu_local.VieneuLocalTts)]
 
+    def capture_level(self) -> dict | None:
+        """T5.49 (tên chốt với la-frontend): mức thu micro nguồn mặc định của PipeWire, CHỈ ĐỌC, đồng bộ, ≤2 s.
+        {'volume': 1.0, 'muted': False, 'target': '@DEFAULT_AUDIO_SOURCE@', 'expected': 0.5, 'ok': False};
+        đọc không được thì None (không ném lỗi). App gọi trong asyncio.to_thread lúc session_start."""
+        from .mic_level import read_capture_level
+        try:
+            lv = read_capture_level()
+        except Exception:  # noqa: BLE001
+            return None
+        if lv['volume'] is None:
+            return None
+        return {'volume': lv['volume'], 'muted': bool(lv['muted']), 'target': lv['node'],
+                'expected': lv['expected'], 'ok': lv['ok']}
+
     def voice_catalog(self) -> list[dict]:
         """Giọng VieNeu chọn được: [{'id', 'name'}], ID = tên đúng của gói (dùng được trong config). Chuỗi TTS
         không có vieneu_local thì rỗng."""

@@ -38,6 +38,7 @@ import numpy as np
 from .config import MAIN_ROOT, REPO_ROOT, SttConfig, VadConfig
 from .stt import Stt
 from .vad import SR, StreamingVad
+from .mic_level import EXPECTED as EXPECTED_LEVEL, parse_wpctl, read_capture_level
 from .wer import Item, load_profiles, load_tsv, score_row, summarize
 
 PACKET = 640  # 20 ms PCM s16le 16 kHz, giống gói AUDIO_IN của trang
@@ -208,13 +209,8 @@ def gpu_free_mib() -> int | None:
 
 
 def capture_volume(target: str | None) -> str | None:
-    """Mức thu micro lúc đo (g2-owner-session mục 6: Capture 50% đã kiểm lại). Chỉ đọc, không đổi."""
-    try:
-        r = subprocess.run(['wpctl', 'get-volume', target or '@DEFAULT_AUDIO_SOURCE@'], capture_output=True,
-                           text=True, timeout=5)
-        return r.stdout.strip() or None
-    except (OSError, subprocess.TimeoutExpired):
-        return None
+    """Mức thu micro lúc đo (g2-owner-session mục 6: Capture 50% đã kiểm lại). Chỉ đọc, không đổi (T5.49: mic_level)."""
+    return read_capture_level(target)['raw']
 
 
 def _git_head() -> str | None:
@@ -270,7 +266,8 @@ def main(argv=None) -> int:
     vad_cfg = VadConfig(end_silence_ms=a.end_silence_ms, early_stt_ms=10 ** 6)
     stt_cfg = SttConfig(compute_type=a.compute)
     vol = None if a.files_dir else capture_volume(a.mic_target)
-    if vol and not vol.split()[-1].startswith('0.5'):
+    v, muted = parse_wpctl(vol)
+    if v is not None and (abs(v - EXPECTED_LEVEL) > 0.02 or muted):
         print(f'CHÚ Ý: mức thu micro đang là {vol!r}, quy định L-20 là 50% (Volume: 0.50). Ở 100% micro dễ bão hoà.')
     free = gpu_free_mib()
     if free is not None and free < a.min_free_mib:
