@@ -586,3 +586,4 @@
 - 23:25 chủ dự án xác nhận khung nổi Android nằm trên app khác và kéo được (A2 đạt phần khung nổi).
 - 23:26 voice A2 sửa 831549a (1 recognizer, log sự kiện âm, nút đọc trực tiếp 5 câu) → frontend ghép vào la-android, lead cài, giao voice.
 - 23:26 brain A3 port Kotlin la-brain-android-a3 từ a9f30f1: cho sửa build.gradle phần test (frontend review).
+- 23:27 frontend A2 màn hình ĐẠT (64 khung/72 s, mã hóa tb 13,3 ms p95 21,1, 80 KB tb; khung nổi trên app khác + kéo được), báo cáo da7da35. Lead cài 01ab151 (2e2f0a87), giao voice đo nhận dạng.
