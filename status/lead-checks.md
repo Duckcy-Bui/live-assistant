@@ -236,3 +236,5 @@
 - 13:43 brain rebase T5.40: 5dbdb6f + be3c8b1 (off-equiv 13/13); báo frontend.
 - 13:46 G2 hỏi đáp: GO trần 3.000đ, usage-before data/acceptance/g2-20261023-134558 13:45:59; WER đo lại 9,5% ĐẠT (data/wer/20261023-134047-owner.json, mức thu 50%). Lead SIGTERM pytest la-post-g2 (263278, 265149, bắt đầu 13:41) vì la-frontend kẹt lệnh, không nhận tin dừng.
 - 13:47 cron: không test nào chạy, 8770 chưa mở (chủ dự án chưa bật app). Team giữ máy yên cho G2 hỏi đáp.
+- 13:48 frontend xác nhận: pytest brain+voice ở la-post-g2 chạy ~13:42–13:46 (CUDA_VISIBLE_DEVICES rỗng, nhưng test_gpu_* không bị skip), chồng 2–3 phút lúc chủ dự án đọc WER → ghi vào báo cáo G2 như sai lệch. Lỗi câu riêng tư wiring.py:83 ('TTS giả' khi engine vieneu_local) → sửa sau G2.
+- 13:49 watchdog: po giao điền WER đo lại vào g2-result (docs, máy yên).

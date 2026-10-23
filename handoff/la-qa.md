@@ -436,3 +436,11 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Q1–Q5chưachốtmặcđịnh; policyfixturechỉgiảlập,khôngphảiquyếtđịnhowner. EvidenceQAngày/SID/coverage/G3/giánđoạn/phânloại/tiềnsau drainphảicóchứngcứriêng. Tiềnquan sát/appcountergiữriêngchốtshop/ledger; unknownkhônggán0. Statuschỉngàytừngphần; acceptanceunassessed,khôngtựchốtchuỗiba ngày.
 - 30/30unittestPASS0,046s dưới OFFLINE_GUARD+auditchặnbind/connect/sendto/Popen, SHA5fixturekhớp; gitdiff--checkOK. LệnhtesttrongNOTESmụcKiểmchứngoffline. Khôngchạm logowner,khôngruntime/GPU/8770/API/GETusage/Firefox/testnặng. Tracked sạch,chỉ.scratchuntrackedcũcủaQA.
 - Bướctiếp: la-lead+la-po reviewđúnghash; dùngschemaT5.65saugộpđểđốichiếu. Máy yên13:13 vẫnhiệulực; G2chưacósốmớidoQAđo, mọiGO/slotcũkhôngtáidùng. ChờSID/usage-before/GOmớichoownerG2; QA chỉđọclogkhiđượcgiao.
+
+## 2026-10-23T13:47:05+07:00 — G2 bắt đầu, QA chỉ đọc
+- Theo lead13:46: dừng cả test CPU; hiện không có process test/pytest/node/bench nào của QA đang chạy. Không chạy parser, checksum/test hoặc phép đo mới trong buổi hỏi đáp. Chỉ đọc file và viết docs, không gọi API/GETusage hoặc dùng GPU/8770/Firefox.
+- GO của buổi thuộc người dùng/la-lead: main c83bc4f, trần3000đ; thườngH5.5/nghĩkỹH4.5/max240. Không phải GO cho QA tự khởi động app/probe.
+- Đã đọc baseline mới data/acceptance/g2-20261023-134558/usage-before.json: at13:45:59, shop2455,1605đ; ledger2963,0515đ, unknown601,1639đ. Không lấy tổng nền thành tiền buổi. Baseline11:26 giữ lịch sử do reboot/chưa chạy.
+- Lead báo WER data/wer/20261023-134047-owner.json=36/379=9,5%, mức thu50%,0 đọc lại; QA chưa tự kiểm số này.
+- Log dự kiến data/logs/turns-2026-10-23.jsonl chưa tồn tại ở lần đọc đầu; chưa có mã phiên/mapping đã xác nhận cho R1-A..R3-J. Khi có, chỉ đọc metadata turn_final/playback/model/cost.last, giữ các lượt chưa ghép riêng, không suy final_started=turn_final hoặc thiếu hiệu chỉnh=0.
+- T5.67 đã chốt trước GO: e4697bc6589dcdd9d8a83c9b827784dfd08a2bce + bddbfb559e2474c46e77053137c725e69cd43585; 30testPASS0,046s trước13:46. Notes/script/tests/fixture ở worktreeQA; còn chờ lead/PO review, không chạy lại test trong lúc G2.

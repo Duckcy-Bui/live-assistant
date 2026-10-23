@@ -8,6 +8,7 @@ Cập nhật: 2026-10-23 13:42
 - T5.71 xong 9e44c4a: `.venv/bin/python -m server.voice.spike.wer_compare <cũ.json> <mới.json>` (chỉ số + mã câu); test server/voice/tests/test_wer_compare.py.
 - T5.65 (la-frontend) kiểm lại c8c3c28: đạt.
 - Treo: nghe thử first_clause_min_chars 25→10 sau G2 (T5.58).
+- Việc sau G2 (la-lead 13:48): `server/voice/tests/conftest.py:34` has_gpu() chỉ kiểm `nvidia-smi -L`, không xét CUDA_VISIBLE_DEVICES, nên `CUDA_VISIBLE_DEVICES=` vẫn chạy fixture real_stt (`test_stt.py:107`) và thử nạp Whisper (đã thấy 2 lỗi lúc 13:32). Sửa: CUDA_VISIBLE_DEVICES rỗng hoặc '-1' thì has_gpu() = False; thêm pytest_collection_modifyitems tự skip mọi test `@pytest.mark.gpu` khi không có GPU (marker gpu đã đăng ký ở conftest.py:16). Test: chạy test_stt với `CUDA_VISIBLE_DEVICES=` phải ra skip, không error, không nạp model.
 - Test T5.68: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -m "not gpu" server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py server/voice/tests/test_vad.py`
 
 ## Việc cũ

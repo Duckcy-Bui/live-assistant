@@ -1,8 +1,13 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 13:34:39 +0700
+Cập nhật: 2026-10-23 13:49:19 +0700
 
 ## Đang làm
+MÁY YÊN (G2 hỏi đáp từ 13:46): không chạy test/node/pytest, không commit, chỉ đọc/viết docs tới khi lead báo xong.
+Việc chờ sau G2:
+1. T5.73 nhánh gom `la-post-g2` (worktree .worktrees/la-post-g2, HEAD 4668ce6, đã có (1)–(4)). Còn: pick (5) 5dbdb6f, be3c8b1 (T5.40 đã giải xung đột, KHÔNG dùng 46002cb/92bacec), (6) 2de7a42, 6a94128, 7fc7024 (T5.72). Rồi test: unit JS; pytest app --ignore test_voice_that; brain; voice với -m 'not gpu' (HỎI lead trước). Đã có: JS 86 + app 141 (trên 5179715), brain 337 (trên 4668ce6).
+2. Sửa privacy TTS (lead 13:48): server/app/wiring.py:69-84 voice_meta xét engine đầu chuỗi = vieneu_local, rơi vào else → "không gửi ra ngoài (TTS giả)", SAI (coral của shop vẫn nhận chữ khi dự phòng). Kế hoạch: duyệt tts_chain(cfg.tts) (server/voice/config.py:189); engine shop đầu tiên (openai/gemini) trong chuỗi → "ShopAIKey ({model})", vd "ShopAIKey (gpt-4o-mini-tts)"; chuỗi không có shop → câu riêng (xin la-po), fake → giữ câu giả; --tts override giữ như cũ. Trang dùng welcome.privacy.tts ở #noi-doc (câu ui-copy 1: "Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới …"). Test: config với chuỗi vieneu_local+openai+piper, chỉ vieneu_local+piper, chỉ openai, fake, --tts.
+
 Hai nhánh chờ gộp SAU G2 (lead): (1) T5.65 nhật ký dùng thử trên `la-frontend`: ea7499d, cd95e0a, e531857, 91ce741→17e1e7e, c8c3c28 (la-voice kiểm lại ĐẠT). (2) T5.57 phần trang/contract trên `la-frontend-t5.57` (worktree .worktrees/la-frontend-t5.57, có symlink .venv): d9b393f, 5c8431c, 46e957e; gộp cùng la-brain-t5.57 5cfd897. Sau G2: trong từng worktree kiểm 8770/wer_session bằng ps (loại zsh -c), chạy `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` và smoke-a11y (headless 8774/8775), gửi hash + số pass. Câu chữ nháp chờ la-po: T5.65 (mất kết nối, chưa chắc đã ghi, write_failed, khoảng bị chặn). Máy yên tới khi lead báo.
 
 Việc chờ cũ: ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
