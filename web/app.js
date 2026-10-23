@@ -1068,6 +1068,7 @@ const ketNoi = new KetNoi({
         const n = nhacMucThu(m);
         $('muc-thu-chu').textContent = n?.chu ?? '';
         $('muc-thu-lenh').textContent = n?.lenh ?? '';
+        $('muc-thu-ghi-chu').textContent = n?.ghiChu ?? '';
         $('muc-thu').hidden = !n;
         dem.mucThu = { volume: m.volume, muted: m.muted ?? null, nhac: !!n };
         if (n) nhatKy(`Mức thu micro: ${Math.round(m.volume * 100)}%${m.muted ? ' (tắt tiếng)' : ''}.`);
