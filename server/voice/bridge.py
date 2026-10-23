@@ -77,7 +77,11 @@ class VoiceBridge:
         await self.session.feed_mic(pcm16, t_ms)
 
     def set_listening(self, on: bool) -> None:
-        self.session.set_listening(on)
+        self.session.set_listening(on)          # False cũng hủy 'Nghe thử' đang chờ/phát
+
+    def cancel_preview(self, reason: str = 'user_stop') -> bool:
+        """Hủy 'Nghe thử' đang chờ/phát (app gọi khi Dừng phiên hoặc trang mất kết nối). True nếu có preview bị hủy."""
+        return self.session.cancel_preview(reason)
 
     def set_stt_prompt(self, prompt: str | None) -> int:
         return self.session.set_stt_prompt(prompt)

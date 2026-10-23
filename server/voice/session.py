@@ -71,6 +71,7 @@ class VoiceSession:
         self.stream: SpeechStream | None = None
         self.streams: dict[int, SpeechStream] = {}
         self.preview_stream: SpeechStream | None = None   # T5.93: stream 'Nghe thử' gần nhất
+        self._preview_cut: SpeechStream | None = None     # preview đã bị cắt: chặn PCM ngay, không chờ task cancel
         self.half_duplex = cfg.half_duplex
         self.echo_until = 0.0   # time.monotonic(): tới lúc này vẫn có thể còn tiếng của trợ lý lọt vào micro
         self.turn: int | None = None
@@ -120,9 +121,11 @@ class VoiceSession:
         self.vad_stale = False
 
     def set_listening(self, on: bool) -> None:
-        """S3 tạm dừng nghe: bỏ hẳn âm thanh và đoạn đang nói dở."""
+        """S3 tạm dừng nghe: bỏ hẳn âm thanh và đoạn đang nói dở. App gọi set_listening(False) cả khi Dừng phiên và
+        khi trang mất kết nối (detach), nên ở đây cũng hủy 'Nghe thử' đang chờ/phát (review la-brain 17:53)."""
         self.listening = on
         if not on:
+            self.cancel_preview('user_stop')
             self._cancel_early()
             self.vad_stale = True
             self.packets.clear()
@@ -143,6 +146,16 @@ class VoiceSession:
             self.prompt, self.pending_prompt, self.utt_epoch = prompt, None, self.epoch
         return self.epoch
 
+    def cancel_preview(self, reason: str = 'user_stop') -> bool:
+        """Hủy 'Nghe thử' đang chờ byte đầu hoặc đang phát. Chặn PCM của preview ngay khi gọi (không chờ task cancel
+        chạy), rồi cancel(reason) như lượt thường. Trả True nếu có preview bị hủy."""
+        st = self.preview_stream
+        if st is None or st._result.done() or self._preview_cut is st:
+            return False
+        self._preview_cut = st
+        self._spawn(st.cancel(reason))
+        return True
+
     def preview(self, turn_id: int, engine: TtsEngine, text: str, send_control: Emit | None = None) -> SpeechStream:
         """T5.93 'Nghe thử': đọc một câu cố định bằng `engine` (VieNeu riêng, không tầng dự phòng), 0đ, không xin ngân
         sách, không gửi sự kiện tiền/notice cho brain. Đi qua state speaking như lượt trả lời để half_duplex vẫn chặn
@@ -153,10 +166,14 @@ class VoiceSession:
             pass
 
         def first_audio():
-            if not st.cancelled and self.state == 'idle':
+            if not st.cancelled and self._preview_cut is not st and self.state == 'idle':
                 self._set_state('speaking')
+
+        async def send_audio(a):
+            if self._preview_cut is not st:
+                await self.send_audio(a)
         self.turn = turn_id
-        st = SpeechStream(turn_id, engine, self.cfg.tts, send_audio=self.send_audio,
+        st = SpeechStream(turn_id, engine, self.cfg.tts, send_audio=send_audio,
                           send_control=send_control or self.send_control, emit=bo, on_first_audio=first_audio)
         self.stream = self.preview_stream = st
         self.streams[turn_id] = st

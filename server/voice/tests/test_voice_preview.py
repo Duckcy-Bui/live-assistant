@@ -257,3 +257,121 @@ def test_m1_brain_repro_speech_start_before_first_byte():
     assert o['state'] == 'user_speaking'
     assert o['budget'] == [] and o['cost'] == []
     assert len(o['speech_start']) == 1
+
+
+def _preview_rig(chunks_after_release: int):
+    """VoiceBridge với VieneuLocalTts có synth giả theo Event (không worker/socket/API): chờ `release` rồi phát
+    `chunks_after_release` khối 0,1 s, mỗi khối chờ thêm `step`."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from server.voice import session as session_mod
+    from server.voice.config import TtsConfig
+    from server.voice.tts import vieneu_local as vl
+    from server.voice.vad import StreamingVad
+
+    ev = SimpleNamespace(started=asyncio.Event(), release=asyncio.Event(), step=asyncio.Event(), closed=asyncio.Event())
+
+    async def synth(self, text, meta=None):
+        ev.started.set()
+        try:
+            await ev.release.wait()
+            for _ in range(chunks_after_release):
+                yield bytes(4800)
+                await ev.step.wait()
+                ev.step.clear()
+        finally:
+            ev.closed.set()
+    patches = [patch.object(vl, 'supervisor_for', return_value=SimpleNamespace(state='ready')),
+               patch.object(vl.VieneuLocalTts, 'synth', synth),
+               patch.object(session_mod, 'StreamingVad',
+                            side_effect=lambda cfg, on_prob=None: StreamingVad(cfg, on_prob, model=False))]
+    for p in patches:
+        p.start()
+    h = Hooks()
+    b = VoiceBridge(h, VoiceConfig(), stt=SimpleNamespace(), engine=vl.VieneuLocalTts(TtsConfig(voice='Mai Anh')))
+    return b, h, ev, patches
+
+
+def test_stop_session_while_preview_waits_first_byte_no_pcm():
+    """Review la-brain 17:53: Dừng phiên / mất kết nối (app gọi set_listening(False)) lúc preview chờ byte đầu thì hủy
+    preview; byte thả sau đó không xuống trang."""
+    async def go():
+        b, h, ev, patches = _preview_rig(3)
+        try:
+            await b.preview_voice(None, TEXT)
+            st = b.session.stream
+            await asyncio.wait_for(ev.started.wait(), 1)
+            b.set_listening(False)                                  # như AppSession.stop_session / detach
+            ev.release.set()
+            ev.step.set()
+            res = await asyncio.wait_for(st.done(), 1)
+            await asyncio.sleep(0.05)
+            again = b.cancel_preview()
+            out = (res, list(h.audio), ev.closed.is_set(), b.session.state, again)
+            await b.close()
+            return out
+        finally:
+            for p in patches:
+                p.stop()
+    res, audio, closed, state, again = asyncio.run(go())
+    assert res.reason == 'user_stop' and not res.completed and closed
+    assert audio == []
+    assert state == 'idle'
+    assert again is False, 'không còn preview để hủy'
+
+
+def test_stop_session_while_preview_playing_no_more_pcm():
+    """Preview đang phát (đã có PCM): set_listening(False) chặn PCM ngay từ lúc gọi, stream kết thúc user_stop."""
+    async def go():
+        b, h, ev, patches = _preview_rig(5)
+        try:
+            await b.preview_voice(None, TEXT)
+            st = b.session.stream
+            ev.release.set()
+            for _ in range(100):
+                if h.audio:
+                    break
+                await asyncio.sleep(0.01)
+            n = len(h.audio)
+            assert b.session.state == 'speaking'
+            b.set_listening(False)
+            for _ in range(5):
+                ev.step.set()
+                await asyncio.sleep(0)
+            # trang giả xác nhận dừng để cancel không phải chờ hết 0,3 s
+            await b.on_client({'type': 'tts_state', 'turn': st.turn_id, 'seg': 0, 'state': 'stopped', 'played_ms': 0})
+            res = await asyncio.wait_for(st.done(), 1)
+            await asyncio.sleep(0.05)
+            out = (n, list(h.audio), res, b.session.state,
+                   [m for m in h.controls if m['type'] == 'tts_stop'])
+            await b.close()
+            return out
+        finally:
+            for p in patches:
+                p.stop()
+    n, audio, res, state, stops = asyncio.run(go())
+    assert n >= 1
+    assert len(audio) == n, f'có thêm {len(audio) - n} gói PCM sau khi dừng'
+    assert res.reason == 'user_stop' and not res.completed
+    assert stops and stops[0]['reason'] == 'user_stop' and stops[0]['preview'] is True
+    assert state == 'idle'
+
+
+def test_cancel_preview_does_not_touch_normal_answer(worker):
+    """cancel_preview chỉ hủy preview; set_listening(False) không hủy câu trả lời thường (giữ hành vi cũ)."""
+    cfg, _ = worker('c')
+
+    async def go():
+        b, h, *_ = make(cfg)
+        st = b.speak(300)
+        st.feed('Một câu trả lời thường đang đọc.')
+        r = b.cancel_preview()
+        b.set_listening(False)
+        await asyncio.sleep(0.05)
+        live = not st._result.done() or (await st.done()).reason != 'user_stop'
+        await st.cancel('superseded')
+        await b.close()
+        return r, live
+    r, live = asyncio.run(go())
+    assert r is False and live
