@@ -580,3 +580,4 @@
 - 23:18 voice A3 chuẩn bị 0de8ef7 (CatCau 1284 ca 0 lệch, MayGoi, ChonGiong, DocTheoDoan; 17 test). Máy A06 giao voice tải gói vi-VN trong lúc frontend sửa chụp.
 - 23:18 frontend sửa khung=0 a9f30f1 (race resize/HandlerThread); xếp lượt sau voice.
 - 23:19 watchdog: voice đang chạy (tin lead xếp hàng), không hết quota. po thêm T6.1–T6.5 TASKS + sửa android-ui-copy f494470 (gộp).
+- 23:23 GỘP ledger TTS 4fa46d0+fb04f81+qa d0c8930/4691bf5 → main (brain 505, tests 754, app 173). brain vectors v2 18580d2/8e7fd64 → qa kiểm lại.
