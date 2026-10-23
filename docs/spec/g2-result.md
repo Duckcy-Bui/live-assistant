@@ -1,6 +1,6 @@
 # Báo cáo kết quả nghiệm thu G2
 
-**Khung T5.64, rà parser schema 2 tại d645b28 — chưa có kết quả.** Mọi ô kết quả giữ `UNRUN` đến khi có bằng chứng đúng buổi. Không sao chép điểm tự test hoặc số của đợt WER cũ vào đây. Khi đã thử mà thiếu dữ liệu, đổi thành **chưa đủ bằng chứng**, kèm lý do; không điền 0 thay số thiếu. Người chấm ghi đạt/không đạt riêng với trạng thái đã chạy.
+**Đã điền WER đo lại theo la-lead 13:49 ngày 23/10/2026; hỏi đáp và các phần khác vẫn `UNRUN`.** Khung T5.64 đã rà parser schema 2 tại d645b28. Chỉ điền khi có bằng chứng đúng buổi, không sao chép điểm tự test hoặc số của đợt WER cũ làm kết quả mới. Khi đã thử mà thiếu dữ liệu, ghi **chưa đủ bằng chứng**, kèm lý do; không điền 0 thay số thiếu. Người chấm ghi đạt/không đạt riêng với trạng thái đã chạy.
 
 Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptance.md) và [quy tắc đo lại WER](g2-wer-remeasure.md). Đây là báo cáo G2, không tự chốt GĐ3–4.
 
@@ -9,18 +9,18 @@ Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptanc
 | Thông tin cần ghi | Giá trị | Nguồn |
 |---|---|---|
 | Ngày, giờ bắt đầu/kết thúc, người phụ trách | UNRUN | Ghi nhận buổi đo; giờ máy chủ |
-| Commit app, cấu hình đã áp dụng, hash bộ câu/ảnh | UNRUN | Git/config thực tế; bộ mẫu đã chốt trước buổi |
+| Commit app, cấu hình đã áp dụng, hash bộ câu/ảnh | Phần WER: **7f83344**, mức thu **50%** theo lead; hash bộ câu/ảnh và bản phần hỏi đáp chưa bổ sung | Git/config thực tế; bản WER do lead ghi nhận 13:49. Không suy bản phần hỏi đáp từ bản đo WER |
 | GO, khoảng chạy độc quyền, trần tiền còn lại | UNRUN | La-lead cấp cho đúng buổi; không ghi key |
 | Hồ sơ, model thường/nghĩ kỹ, giới hạn đầu ra | UNRUN | Cấu hình đã áp dụng + model trong log từng lượt; không chỉ lấy ô chưa lưu |
 | Giọng chính/dự phòng thực sự phát, lần chuyển giọng | UNRUN | Trace engine và nghe thực tế; không suy từ chuỗi cấu hình |
-| Thiết bị thu/phát, ô tai nghe, mức thu trước đọc | UNRUN | Người đo xác nhận; `capture_volume` trong WER |
+| Thiết bị thu/phát, ô tai nghe, mức thu trước đọc | WER: **50%**; thiết bị/ô tai nghe và phần hỏi đáp chưa bổ sung | Lead 13:49 xác nhận mức thu; chưa trích thêm metadata thiết bị |
 | Khoảng giờ và các `session_id` thuộc buổi | UNRUN | Log T5.50 + ghi nhận QA; không lẫn phiên giả/cũ |
-| Tệp WER mới trong `data/wer/`, SHA-256 | UNRUN | JSON giọng thật đủ bộ; giữ cục bộ 0600 |
+| Tệp WER mới trong `data/wer/`, SHA-256 | `data/wer/20261023-134047-owner.json`; SHA-256 chưa bổ sung | Tệp cục bộ do lead chỉ định 13:49; không commit hoặc chép lời nhận dạng |
 | Tệp `data/logs/turns-<ngày>.jsonl`, SHA-256 | UNRUN | Log T5.50 đúng ngày/phiên; lấy đủ nếu qua ngày |
 | Mapping mã thẻ ↔ phiên/lượt, bản parser, JSON đầu ra | UNRUN | `bench/owner_turns.py`, mapping QA đã xác nhận, `source_sha256` |
 | Tệp hiệu chỉnh click, SHA-256 và điều kiện khớp phiên | UNRUN | `bench/calibration/README.md`; JSON đo thật, không dùng mẫu giả |
 | `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA-256 | UNRUN | Chụp đúng cửa sổ tiền; `shop_usage --diff` so hai tệp cục bộ |
-| Biên bản quan sát/giới hạn chứng cứ còn thiếu | UNRUN | QA/chủ dự án; chỉ mã ca và tác động, không chép hội thoại riêng |
+| Biên bản quan sát/giới hạn chứng cứ còn thiếu | WER: test của la-frontend chạy chồng khoảng **13:42–13:46**; các phần khác `UNRUN` | Lead 13:49; `status/lead-checks.md` ghi 13:46/13:48; chi tiết tại mục 2 |
 
 **Quyền riêng tư:** báo cáo chỉ giữ mã câu/lượt, số tổng, đường dẫn/hash và mô tả lỗi cần thiết. Không chép lời máy nghe được, nội dung công việc riêng, ảnh cá nhân, âm thanh hoặc key vào repo. Không chạy API/thiết bị từ việc điền khung này; lần chạy cần GO riêng.
 
@@ -28,18 +28,33 @@ Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptanc
 
 Lượt chính phải đọc đủ bộ **30 câu cũ**, kiểm mức thu **50% trước câu đầu**, hotwords tắt và chốt gợi ý trước khi đọc. Không đưa câu chuẩn vào `initial_prompt`. Thử hotwords là đợt riêng có nhãn, không trộn câu tốt. Số dưới đây lấy từ **tệp WER mới**, không sửa tệp cũ.
 
+**Kết quả theo la-lead 13:49:** đọc lại bộ 30 câu ở mức thu 50%, nguồn `data/wer/20261023-134047-owner.json`, bản chạy **7f83344**. Chỉ dùng số tổng/hồ sơ và danh sách từ kỹ thuật do lead cung cấp; không chép lời máy nghe được. Những metadata chưa được bàn giao vẫn ghi rõ chưa bổ sung, không đoán từ cấu hình mặc định.
+
 | Chỉ số | Kết quả | Nguồn/cách tính |
 |---|---|---|
-| Số câu có kết quả / thiếu / bỏ qua | UNRUN | Danh sách câu trong JSON WER, đối chiếu 30 mã trong bộ chuẩn |
-| `capture_volume`, phần trăm đã xác nhận và thời điểm kiểm | UNRUN | JSON WER + ghi nhận trước đọc; mức micro mặc định có thể khác micro Firefox |
-| Thiết bị, phiên bản STT, hotwords và hash gợi ý | UNRUN | Metadata JSON WER/cấu hình đã chốt trước đọc |
-| Tổng từ chuẩn; số thay sai / bỏ sót / thêm sai | UNRUN | `summary.overall` của kết quả cuối mỗi câu |
-| WER chính thức (%) | UNRUN | `summary.overall.wer × 100`; tổng lỗi/tổng từ, không trung bình WER từng câu |
-| WER theo hồ sơ; lỗi từ kỹ thuật | UNRUN | Tổng hợp từng câu theo hồ sơ của bộ chuẩn; cùng cách chuẩn hóa |
-| Tổng lần đọc lại, số câu đọc lại; lý do bằng tay/STT tự loại | UNRUN | `attempts` và lý do trong JSON; không đếm lần đọc đầu là lần đọc lại |
-| Mã câu vẫn bị loại sau lần cuối / câu thiếu | UNRUN | Cờ STT từng câu, gồm `stt_tu_choi:*`; không chép lời nhận dạng |
-| `overall_as_app`: số câu/từ, WER và mã bị loại | UNRUN | `summary.overall_as_app`; chỉ chẩn đoán, không thay điểm chính thức |
-| Kết quả WER đủ mẫu và ≤10% | UNRUN | QA kiểm bộ đủ 30 câu, điểm gốc và quy tắc đọc lại |
+| Số câu có kết quả / thiếu / bỏ qua | **Bộ 30 câu**, tổng **379 từ chuẩn**; chưa trích riêng các cờ thiếu/bỏ qua | Bộ đo lại theo lead 13:49; không tự thêm số 0 cho cờ chưa trích |
+| `capture_volume`, phần trăm đã xác nhận và thời điểm kiểm | **50%**; chưa bổ sung chuỗi metadata và thời điểm kiểm riêng | Lead xác nhận mức thu của lần mới; không suy thiết bị Firefox từ micro mặc định |
+| Thiết bị, phiên bản STT, hotwords và hash gợi ý | Chưa bổ sung metadata của lần đo mới | Chưa tự điền từ cấu hình hoặc lần đo cũ |
+| Tổng từ chuẩn; số thay sai / bỏ sót / thêm sai | **379 từ; 22 thay + 3 bỏ + 11 thêm = 36 lỗi** | Số tổng tệp WER mới do lead cung cấp; `summary.overall` |
+| WER chính thức (%) | **9,5%** (**36/379**) | Tổng lỗi/tổng từ, không trung bình WER các câu; không dùng điểm đã lọc |
+| WER theo hồ sơ; lỗi từ kỹ thuật | Bảng hồ sơ và danh sách từ ngay dưới | Lead 13:49, cùng lần đo mới |
+| Tổng lần đọc lại, số câu đọc lại; lý do bằng tay/STT tự loại | **0 lần đọc lại; 0 câu đọc lại** | Lead 13:49 xác nhận, không tính lần đọc đầu thành đọc lại |
+| Mã câu vẫn bị loại sau lần cuối / câu thiếu | **0 câu bị STT loại**; danh sách/cờ câu thiếu chưa trích riêng | Lead 13:49; không chép lời nhận dạng |
+| `overall_as_app`: số câu/từ, WER và mã bị loại | Chưa trích chỉ số chẩn đoán; **không dùng để chốt** | Điểm chính thức là `summary.overall`, không thay bằng chỉ số đã lọc |
+| Kết quả WER đủ mẫu và ≤10% | **ĐẠT theo la-lead 13:49: 9,5% ≤10%** | Chỉ chốt phần nghe của G2-04, không chốt phần hướng dẫn/giới hạn hoặc toàn G2 |
+
+| Hồ sơ | WER đo lại |
+|---|---|
+| Code | **9,0%** |
+| NestWidget | **15,7%** |
+| Viết tài liệu | **9,0%** |
+| Chung | **3,4%** |
+
+Từ kỹ thuật **còn sai**: `branch`, `heading`, `nestwidget`; **sai mới** so với lần đầu: `docx`, `traceback`; **hết sai** ở lần này: `commit`, `git`, `micro`. Chỉ ghi từ chuẩn cần theo dõi, không chép cách máy nghe sai. WER chung đạt nhưng hồ sơ NestWidget vẫn **15,7%**; giữ hạn chế này, không gọi mọi hồ sơ đều dưới 10%.
+
+**Sai lệch điều kiện thử:** test CPU của la-frontend chạy chồng khoảng **13:42–13:46** trong thời gian đọc WER, theo lead 13:49 và các dòng 13:46/13:48 trong `status/lead-checks.md`. Giữ nguyên điểm mới **9,5%** và kết luận WER đạt của lead; chưa có đo đối chứng để quy mức ảnh hưởng của việc chạy chồng, không tự cộng/trừ lỗi hoặc suy tốc độ không bị ảnh hưởng. Từ 13:46 buổi G2 giữ máy yên cả CPU; lần cập nhật này chỉ đọc/viết tài liệu, không chạy lại WER, parser, test hoặc bộ đo.
+
+Giữ mốc lần đầu **16,09%** trong tài liệu lịch sử; điểm chẩn đoán cũ **9,6%** không phải kết quả đo lại này. Không ghép câu của hai đợt để tạo điểm mới.
 
 Chỉ đọc lại bằng tay vì đọc vấp/khác câu/ồn hoặc bị ngắt đã báo đúng lúc. Công cụ tự mời tối đa hai lần khi STT loại; giữ mọi lần hỏng/lý do, hết lượt vẫn giữ kết quả cuối trong điểm chính thức. Không đọc lại vì không thích kết quả, không bỏ câu sai để giảm WER. Đợt thiếu mẫu không được ghi đạt.
 
@@ -176,7 +191,7 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 | G2-01 | ≥10 phút liên tục, ≥30 lượt; không rớt, treo, mất câu hay khởi động lại | UNRUN | UNRUN | UNRUN |
 | G2-02 | Mỗi lượt thường ≤6 giây theo L-21, đủ hiệu chỉnh/căn giờ; nghĩ kỹ ≤10 giây báo riêng | UNRUN | UNRUN | UNRUN |
 | G2-03 | Tiền shop/ledger lệch tuyệt đối ≤10%, cùng khoảng, đủ mọi thành phần | UNRUN | UNRUN | UNRUN |
-| G2-04 — WER | Đợt giọng thật đủ 30 câu, WER chính thức ≤10%, đúng quy tắc đọc lại | UNRUN | UNRUN | UNRUN |
+| G2-04 — WER | Đợt giọng thật đủ 30 câu, WER chính thức ≤10%, đúng quy tắc đọc lại | **9,5%; 36/379; mức thu 50%; 0 đọc lại/0 STT loại** | `data/wer/20261023-134047-owner.json`, bản 7f83344; mục 2 và lead 13:49 | **ĐẠT phần WER theo lead**, có ghi sai lệch CPU chạy chồng |
 | G2-04 — hướng dẫn | Bộ 20 ca đúng ≥18/20, không bịa chi tiết quan trọng; giữ điểm hỏi đáp thực tế riêng | UNRUN | UNRUN | UNRUN |
 | G2-04 — giới hạn | Đủ 10 ca, cả 10 nói rõ phần chưa thấy và cách làm rõ, không đoán | UNRUN | UNRUN | UNRUN |
 | G2-05 | Chia sẻ cửa sổ, con trỏ thật, nút/chữ/tiền dùng được; kiểm dừng/riêng tư | UNRUN | UNRUN | UNRUN |
@@ -184,7 +199,7 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 | Kết luận trình chủ dự án | Giá trị |
 |---|---|
 | G2: đạt / chưa đạt / chưa đủ bằng chứng | UNRUN |
-| Phần đã đo và phần chưa đo | UNRUN |
+| Phần đã đo và phần chưa đo | **WER đo lại đạt** theo mục 2; hỏi đáp, độ trễ, nghĩ kỹ, điều khiển, tiền và chia sẻ/con trỏ vẫn **UNRUN** trong báo cáo này |
 | Lỗi, nguyên nhân, mã việc cần sửa, người nhận | UNRUN |
 | Điều kiện đo lại và bằng chứng cần bổ sung | UNRUN |
 | Người chấm, la-lead rà soát, chủ dự án xác nhận lúc nào | UNRUN |
