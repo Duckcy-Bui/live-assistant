@@ -216,3 +216,5 @@
 - 2026-10-23T13:37:14+07:00: DONE T5.57 fallback_tried 279e22010884f26a4e5842f71c68e3b1440cbc14;11test+5sub và2test đườngOBS/MEM PASS, off13/13 giữ. Cờ tắt, khôngAPI/GPU. Tiếp planT5.70.
 
 - 2026-10-23T13:43:10+07:00: DONE T5.73 phần brain: la-brain-t5.40-on-t5.57 be3c8b156fd8f7d2e27d069e43fe455f1a9b8289, nền279e220, CP46002cb→5dbdb6f và92bacec→be3c8b1; giữ fallback+cache. Off-equivalence13/13 +prompt_cache:6test+9sub PASS1,48s. KhôngAPI/GPU/app.
+
+- 2026-10-23T13:51:50+07:00: READY PLAN T5.70 e3a4d495c9b98c0d2d23f8f13c82d94f756d571d, nhánh la-brain-t5.70 (cần parent93d0aeb). 30 cặp A/B +8 prelude; cap đề xuất1.500 +60 cache =1.560đ. PO status13:37 ghi duyệt B; còn ghim nguyên văn/hash trước GO. Chưa runner/API/GPU; sau13:46 chỉ docs, không test.
