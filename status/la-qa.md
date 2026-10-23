@@ -279,3 +279,5 @@
 2026-10-23T15:17:00+07:00 — T5.81 xong phần QA/chờ review: c35b0bdabbaa3629e8a12a605081627bb529456e + PLAN302de3f; 32 test CPU PASS0,051s. Contract6 khoá theo lead15:13; auxiliary riêng/UNMARKED không FAIL/không cộng30; reader0600/human rubric/SHA; không hội thoại thật/API/GPU.
 
 2026-10-23T15:23:23+07:00 — Bắt đầu tìm rò trạng thái giữa tests/ gây 4 VirtualSessionTests fail trong cả bộ; sau đó review đo T5.85 2fe59d0. Chỉ CPU offline, không API/GPU/8770/Firefox.
+
+2026-10-23T15:26:19+07:00 — Fix isolation b91db05e24a6a4571c741ade8a2a192085bf2aec: tests/649PASS+44subtest36,22s; cặp continuous+g3 27PASS. Lỗi mock binding package đã import lúc collection, không phải thân test khác sửa trạng thái. Tiếp review T5.85 chỉ đọc/offline.

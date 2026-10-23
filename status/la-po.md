@@ -256,3 +256,5 @@
 - 2026-10-23 15:15:07 +0700 — BẮT ĐẦU docs lead15:13: cập nhật nháp T5.83 theo bản chốt kind/auxiliary/clear ACK/arm một lần, kịch bản bước5/6/8/9/10 và bảng lệch; soạn ui-copy25, gửi frontend trực tiếp. Chưa coi T5.83 đã gộp,0đ.
 
 - 2026-10-23 15:23:44 +0700 — XONG docs lead 15:13: 3a2506c31618fbfaadf998984463c56b8463c489, chỉ g2-retake.md/t5.83-card-mark-draft.md/ui-copy.md mục 25. Khớp bản chốt và plan QA c35b0bd; vẫn nháp tới T5.83 gộp/kiểm. Đã gửi frontend trực tiếp và lead qua Herdr. Đọc soát/git diff --cached --check đạt, worktree sạch; 0đ, không test/app/API/GPU/Firefox.
+
+- 2026-10-23 15:26:51 +0700 — BẮT ĐẦU docs lead 15:25: mục buổi bù riêng trong g2-result.md, số mới UNRUN, giữ nguyên buổi cũ; sau khi frontend gửi hash T5.83 sẽ rà chữ với ui-copy 25, chưa review WIP. 0đ, không test/app/API/GPU/Firefox.

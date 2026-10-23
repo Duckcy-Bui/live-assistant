@@ -491,3 +491,9 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - 32 unittest CPU PASS0,051s dưới OFFLINE_GUARD + audit chặn socket/Popen; SHA3fixture khớp; git diff --check sạch. Lệnh test/CLI/reviewtemplate đầy đủ trong PLAN mục Kiểm CPU/fixture. Chưa chạm hội thoại/log thật, không API/GET/GPU/server/Firefox/mic/loa.
 - Đã tạo main data/acceptance/g2-retake-20261023-151617/ quyền0700 + hoi-thoai.json rỗng0600 (stat xác minh15:16:17); không commit data. Owner chủ động dán Chép hội thoại JSON vào file trước reload; QA không tự đọc clipboard. Run_id/SID phải theo bản chạy lead cấp sau.
 - Bước tiếp lead review/cherry302+c35; frontend hoàn thiện T5.83, kiểm fixture tích hợp và PO cập nhật kịch bản nguồn sau hash gộp. QA không tự mở buổi trả tiền hoặc chạy app; chỉ dùng nguồn được phép khi lead giao. Máy yên đã hết nhưng API vẫn cầnGO/GPU1process báo trước.
+
+## 2026-10-23T15:26:19+07:00 — Fix G3 virtual session và review T5.85
+- T5.81 lead đã gộp302+c35 vào main7fc563b/13195f5. QA đã merge approvedmain, không peerWIP.
+- Commitfix riêng b91db05e24a6a4571c741ade8a2a192085bf2aec chỉtests/test_g3_cost.py. Repro4FAIL chỉ collectioncontinuous+g3-kVirtualSessionTests: package bench.live_selftest đã cache, fake chỉ ởsys.modules không được dùng. Patch đúng bindingpackage+regressionpreload/restoration.
+- Cặp27PASS1,11s; fulltests/649PASS+44subtest36,22s OFFLINE_GUARD/CUDA_VISIBLE_DEVICES rỗng; không app thật/GPU/API/Firefox. Đã gửi hash lead.
+- Bước tiếp review2fe59d0/T5.85-PLAN.md về chốt usage sau drain, thời điểm30+90 và phân loạiunknown; chỉ source +fixture CPU, không sửa phần brain/voice. Lệnh tái hiện/final: CUDA_VISIBLE_DEVICES= .venv/bin/python (exec bench.run_g2_checks.OFFLINE_GUARD) rồi pytest.main[-c,tests/pytest.ini,tests/,-q,--tb=short].
