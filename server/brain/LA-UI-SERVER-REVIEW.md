@@ -105,3 +105,48 @@ CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<checkout-ghép> \
 /home/duckcy/work/live-assistant/.venv/bin/python \
   server/brain/reviews/t593_lifecycle_recheck.py
 ```
+
+## M3 — 27345d1, kiểm lại ngày 23/10 lúc 18:07
+
+**ĐẠT phần production; còn một điểm THẤP ở fake.** Checkout kiểm độc lập ghim
+`27345d1c05707348c1570956c664caac9e0526d9`, không sửa cây la-ui hoặc main.
+Phạm vi là M1 (voice 23556fb và lớp chặn `_send_audio`), state preview fake,
+và hai điểm thấp T5.93 app. Không nghiệm thu giao diện bằng browser.
+
+Bằng chứng CPU trên đúng hash M3:
+
+- `server/app/tests/test_tts_preview.py`: **5 passed, 4,13 s**.
+- `reviews/t593_lifecycle_recheck.py`: **4/4 ca Event đạt**. Stop trước byte
+  0→0 PCM; stop đang phát 1→1; detach/resume trước byte 0→0; detach/resume
+  đang phát 1→1. Kết nối mới nhận 0 PCM mẫu cũ; reason=user_stop, synth đóng,
+  ledger requests=0. Harness như mục trước, dùng thành phần thật với synth/VAD
+  giả và chặn socket; cảnh báo tổng kết drain của harness không thuộc phép kiểm.
+- Kiểm riêng `_send_audio` (`server/app/session.py:335`): mẫu đúng kết nối đang
+  active được gửi; mẫu sau stop và mẫu sang kết nối mới đều bị bỏ (bộ đếm=2);
+  audio lượt thường có turn khác vẫn được gửi. Dùng fake connection và chặn socket.
+
+M1 đã đóng cả ở voice lẫn lớp phòng thủ app. Hai điểm thấp T5.93 ban đầu cũng
+được xử lý: task mẫu giả bị hủy, trang xóa nhãn nghe thử khi stop/idle và không
+xóa sớm chỉ vì nhận tts_end. Phần nhãn trang là kết luận đọc source, không phải
+kết quả nghe hoặc smoke. Welcome, controls, cost và turn log không thấy hồi quy
+trong phần diff máy chủ M3 so b134227.
+
+**THẤP còn lại — state fake khi interrupt.**
+`server/app/fakes.py:351`–352 hủy mẫu rồi gọi `set_state("idle")` thiếu turn và
+preview. Ca normal-complete đã có cờ, nhưng ca interrupt vẫn phát chuỗi sau
+(đã tái hiện bằng FakeVoice, Event đợi audio đầu và socket bị chặn):
+
+```text
+state speaking, turn=1, preview=true
+tts_stop, turn=1, reason=user_stop, preview=true
+state idle, turn=null                  # thiếu preview
+```
+
+Trang xóa luotMau khi nhận tts_stop (`web/app.js:1396`–1397); tin idle tiếp theo
+không còn khớp nhánh preview (`:1234`) nên chạm trạng thái xử lý lượt thường.
+Đề nghị owner dùng `set_state("idle", self._preview_turn, preview=True)` và
+thêm test interrupt. Đây là độ đúng của fake/smoke, không chặn production M3.
+Đã báo la-lead/la-frontend trước khi chốt báo cáo.
+
+Không gọi API, không đọc key, không GPU/model/worker, không mở cổng hoặc Firefox.
+Không dùng số test/smoke do frontend báo làm bằng chứng tự chạy của review này.
