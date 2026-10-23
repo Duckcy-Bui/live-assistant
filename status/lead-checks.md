@@ -246,3 +246,4 @@
 - 14:02 G2 hỏi đáp xong (Dừng phiên ~14:01:33). Chủ dự án: nhìn chung ổn, nhưng trợ lý không thấy con trỏ thật → frontend điều tra Wayland/portal. usage-after 14:02:05 lần 1: shop 252,04đ / ledger 380,47đ (unknown 150,62), chờ shop cập nhật rồi chụp lại.
 - 14:05 chủ dự án cho biết đã chia sẻ CẢ MÀN HÌNH (không phải cửa sổ mẫu) → sai lệch riêng tư G2-05, hỏi chủ dự án có nội dung riêng tư không; con trỏ vẫn không thấy.
 - 14:06 usage-after-2 14:06:11: shop Δ 252,04đ ổn định (giống 14:02); ledger Δ 380,47 (known 229,85 + unknown 150,62, 5 request). diff_pct 50,95% → G2-03 KHÔNG đạt theo luật (không trừ unknown); known-only lệch 22,19đ (8,8%). File: data/acceptance/g2-20261023-134558/cost-diff-2.json.
+- 14:06 nới máy yên (CPU được, GPU/8770 chờ chủ dự án tắt máy chủ). Giao voice T5.75, frontend T5.74 sau con trỏ, po nhắc chọn cửa sổ.
