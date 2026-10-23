@@ -213,6 +213,27 @@ def delivery_counts(row):
     return {s: states.count(s) for s in allowed}
 
 
+def apply_cost_evidence(report):
+    """last là upsert theo phiên/lượt, có thể đến sau assistant_done; rows chỉ là lịch sử."""
+    by_turn = {}
+    for index, event in enumerate(report.get('cost_events', [])):
+        sid = event.get('session_id')
+        message = event.get('message') or {}
+        last = message.get('last')
+        if (not isinstance(sid, str) or not sid or not isinstance(last, dict) or
+                type(last.get('turn')) is not int or last['turn'] <= 0):
+            continue
+        evidence = by_turn.setdefault((sid, last['turn']), {'indices': [], 'sent': None})
+        evidence['indices'].append(index)
+        flag = last.get('tts_text_sent')
+        if type(flag) is bool and evidence['sent'] is not True:
+            evidence['sent'] = flag
+    for row in report['results'] + report['prelude_results']:
+        evidence = by_turn.get((row.get('session_id'), row.get('turn')))
+        row['cost_event_indices'] = evidence['indices'][:] if evidence else []
+        row['tts_text_sent'] = evidence['sent'] if evidence else None
+
+
 def summarize(results, before, after):
     groups = {}
     for mode in ('key', 'silence', 'think'):
@@ -243,10 +264,10 @@ def summarize(results, before, after):
                             if mode == 'think' else None,
                         'fallback_count': sum(sum(n.get('code') in ('tts_fallback', 'tts_fallback_local')
                                                   for n in r.get('notices', [])) for r in rows),
-                        'tts_text_sent_notices': sum(sum(n.get('code') == 'tts_text_sent'
-                                                   for n in r.get('notices', [])) for r in rows),
-                        'tts_text_sent_turns': sum(any(n.get('code') == 'tts_text_sent'
-                                                   for n in r.get('notices', [])) for r in rows),
+                        'tts_text_sent_turns': sum(r.get('tts_text_sent') is True for r in rows),
+                        'tts_text_sent_unknown_turns': sum(type(r.get('tts_text_sent')) is not bool
+                                                           for r in rows),
+                        'tts_text_sent_source': 'cost.last.tts_text_sent',
                         'deferred_sentences': sum(r['deferred'] for r in rows) if
                             all(type(r.get('deferred')) is int for r in rows) else None}
     return {'by_mode': groups, 'ledger_delta_vnd': after['total_vnd'] - before['total_vnd']
@@ -275,6 +296,7 @@ class Page:
         self.last_frame_image = None
         self.local_image = None
         self.setup_events = []
+        self.session_id = None
 
     def snapshot_setup(self):
         return json.loads(json.dumps({'controls': self.controls, 'sharing': self.sharing,
@@ -282,6 +304,8 @@ class Page:
             'last_frame_image': self.last_frame_image, 'local_image': self.local_image}))
 
     def receive_state(self, m):
+        if m.get('type') == 'welcome':
+            self.session_id = m.get('session_id')
         if m.get('type') == 'controls':
             self.controls.update({k:m[k] for k in ('vision','listen') if k in m})
             if self.controls['vision'] != 'on': self.frame_available = False
@@ -455,6 +479,9 @@ async def page_connection(report, *, controls=None, sharing=None, resume=None):
                 async for raw in ws:
                     m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
                     if isinstance(m,dict): p.receive_state(m)
+                    if isinstance(m, dict) and m.get('type') == 'cost':
+                        report.setdefault('cost_events', []).append({'received_at_ms': P.now_ms(),
+                            'session_id': p.session_id, 'message': m})
                     if isinstance(m, P.TtsOut):
                         p.on_tts(m)
                     elif m.get('type') == 'tts_end':
@@ -606,7 +633,7 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
     session_start = monotonic()
     connected_start = None
     connected_duration = 0.0
-    report = {'schema_version': 5, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
+    report = {'schema_version': 6, 'mode': 'controlled_live_fixture', 'acceptance': 'UNASSESSED',
               'device_roundtrip_ms': None, 'playback_simulated': True,
               'server_revision_declared': server_revision,
               'suite':suite,
@@ -616,6 +643,7 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
               'audio_source': audio_source, 'fresh_session_per_case': fresh_session_per_case or suite=='limits',
               'jpeg_quality': jpeg_quality,
               'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
+              'cost_events': [],
               'session_started_ms': P.now_ms(),
               'shop_usage_before': guard.before, 'shop_usage_after': guard.current,
               'shop_usage_after_scope': 'after_last_case_or_prelude_before_shutdown',
@@ -625,6 +653,7 @@ async def main(out: Path, plan: list[tuple[str, str]], *, ledger=LEDGER, max_run
 
     def checkpoint():
         after = spent(ledger)
+        apply_cost_evidence(report)
         report.update(checked_at=subprocess.check_output(['date', '-Is'], text=True).strip(),
                       ledger_after=after, summary=summarize(results, before, after),
                       shop_usage_after=guard.current, shop_delta_run_vnd=guard.delta_vnd,
