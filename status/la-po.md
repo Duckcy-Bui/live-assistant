@@ -350,3 +350,5 @@
 - 2026-10-23 17:49:52 +0700 — XONG day_basis: fe0686bc7ef3b4dec62036a66bb596b900970727, chỉ một đoạn after-g2-plan theo lead17:47/502b475. Cùng key/ngày ledger giờ máy, before ngay trước/after sau drain, qua nửa đêm từ chối, tiền ngày từ ledger/shop_day=null.
 
 - 2026-10-23 17:49:52 +0700 — XONG đối chiếu mini71a8909: 45b416dbf7bfaa247400dab21a4ad138d0bd83aa bổ sung report, R06/R07 đóng ở mức mã; dấu ngắt ngoài clamp và dấu đóng nháy được giữ. QA báo riêng0a388ec source+CPU19/19/10nhóm, PO không chạy lại/không nhận render hoặc wiring thật đã kiểm. Cả hai hash diff/show đạt, worktree sạch; không code/test/API/GPU/877x/Firefox,0đ. Chờ hash sửa app/index.
+
+- 2026-10-23 17:53:07 +0700 — ĐANG RÀ b134227 theo lead17:51: R01/02/04/05 gốc đã có sửa ở mã; phát hiện câu riêng tư mới trong Cài đặt index271 còn cố định shop/model, báo frontend ngay. Không sửa code/test/UI.
