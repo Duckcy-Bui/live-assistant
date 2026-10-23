@@ -572,3 +572,4 @@
 - 23:11 cron: máy A06 chưa nối lại; voice review android-ui-copy, po thêm T6.x Android vào TASKS; brain sửa ledger equivalence + vectors; frontend ghép 2 nhánh Android; qa review vectors.
 - 23:11 frontend ghép Android la-android b146da5 (voice 40471fb/cb4d728/bbbcd7b + màn hình 536616c), APK chung 22,3 MB, không INTERNET. Chờ chủ dự án cắm máy.
 - 23:12 voice review android-ui-copy: đúng + 4 góp ý → po sửa; voice sang A3 module NhanDang/GiongDoc Kotlin.
+- 23:13 qa review vectors bce3713 e8f91ab: CHƯA ĐẠT 2 P2 (brain sửa). qa làm pytest.ini .pytest-tmp. A06: lsusb có, adb không thấy (USB debugging/Auto Blocker) → nhờ chủ dự án bật lại.
