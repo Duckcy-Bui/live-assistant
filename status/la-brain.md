@@ -254,3 +254,5 @@
 - 2026-10-23T16:26:02+07:00 — DONE T5.85 log cuối phiên 73e7054:42test+12sub/off13 PASS, LLM-only stopping→drained; probe riêng HỦY theo lead16:19. DONE T5.87 4thấp257495c:105test+27sub PASS. KhôngAPI/GPU/pane thật. Haihash riêng đãgửi lead/voice/QA.
 
 - 2026-10-23T16:27:21+07:00 — START T5.70 runner theo lead16:26, nhánh riêng từmain, offline CPU; chưaAPI/GPU/server. Đọc plan87c90ec và ghim prompt B/adapter fixture trước khi cài.
+
+- 2026-10-23T16:29:43+07:00 — DONE fix cohort T5.85 75bd255: mỗiID chỉ mộtcohort, kểcảdrainchồng;28test+6sub PASS, cohortfield6test PASS. TiếpT5.70 offline, khôngAPI.

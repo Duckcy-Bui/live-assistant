@@ -117,3 +117,10 @@ node web/tests/smoke-firefox.mjs                       # 10 kiểm tra
 bin/live-assistant --fake --no-browser                 # thử script chạy
 ```
 Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra loa.
+
+## 16:28 T5.83 sửa (xong, chờ lead gộp)
+- Nhánh `la-frontend-t5.83b`, worktree `.worktrees/la-frontend-t5.83b`, commit 03eca06 (nền main ed8e4d9).
+- Đã làm: chặn Xác nhận thẻ khi nguồn monitor hoặc không rõ (`chanXacNhan`); sau ACK ẩn mã, ô chọn về trống; P2 la-po (Đang chờ xác nhận / Chưa rõ nhãn câu tiếp, ưu tiên mất ACK và lỗi); 2 pytest cho thấp (c).
+- Đang chờ: la-po chốt các câu không mã (ui-copy 25 còn "Câu tiếp: {nhãn}"); la-qa cập nhật SHA g2-card.js trong fixture.
+- Test: `node --test web/tests/*.test.mjs`; `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/app/tests`; `node web/tests/smoke-ws-firefox.mjs` (8774); `node web/tests/smoke-a11y-firefox.mjs` (8775).
+- Việc kế: T5.86, tạo nhánh mới từ main và chuyển bdd3ffe sang; cập nhật websocket.md 4.14.
