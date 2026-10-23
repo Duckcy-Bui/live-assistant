@@ -320,3 +320,5 @@
 - 2026-10-23 17:14:07 +0700 — XONG T5.95: 29530004be22758f3ee14b0fbf905e50937b8bf9, chỉ ui-copy. Mục26 đủ5trạngthái/strip/càiđặt/thu gọn theo4artboardmain1bbd8f5; sửa mục3/6 Dừng/Thôi chỉtai nghe+barge, loa Hủy/Esc, chờmộtnhịp/đuôivọng0,3s. Giữnhớphảiyêucầu/duyệtlưu, privacycảchuỗi, phímGNOMEchưagánkhôngnhậnđãcó. Nguồn/link/diffshow đạt, worktree sạch; khôngtest/API/GPU/877x/Firefox,0đ.
 
 - 2026-10-23 17:15:27 +0700 — BẮT ĐẦU theo lead17:14: ui-copy26 phânbiệt Gửi (ôgõ) vớiGửi ngay (câunói), hashriêng; tiếpuser-guideUI mới bảnnháp chờla-ui gộp. Chỉdocs,0đ.
+
+- 2026-10-23 17:21:43 +0700 — XONG theo lead17:14: 1db4a9f đãmain (nútGửi/Gửingay); bổsungui26 nghethử0đ/câumẫucốđịnh407007492079024d3b9b8ef9fe1ed535611859a3, đãgửivoice+frontend vàvoiceđãáp0d921f7. Nhápuser-guideUI mới ad955b7ed7b6f663fd2f64f9f0675c6428200b17 chỉ1docs; CHỜla-ui gộp/kiểm mới đưa main. Đủgiao diện tối/Càiđặttrongtrang/Nghethử/Lưugiọng/thu gọn vàgiữtrangchính; sửa gửiXong/nguồnWayland/loa0,3s. Kiểm14linkmục/diffshow đạt, worktree sạch; khôngtest/API/GPU/877x/Firefox,0đ.

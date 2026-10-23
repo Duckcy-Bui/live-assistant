@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:14:07 +0700.
+Cập nhật: 2026-10-23 17:21:43 +0700.
+
+## Nháp user-guide UI mới xong — ad955b7, CHỜ la-ui gộp
+
+- **ad955b7ed7b6f663fd2f64f9f0675c6428200b17**, chỉ user-guide.md. Header NHÁP/chờla-ui gộp vàkiểm mới bàn giao. Có mụcnhậnbiết nền tối/5trạngthái, panelCàiđặttrongtrang/Vềphiên, nghethử0đ/chưalưugiọng, thu gọncửasổphụ/giữtrangchính/Mởrộng/Hủy khácDừngphiên. Giữnhậtkýdùngthử, updateT565đãmain theo lead17:15 (918a167); khôngcoi tínhnăngUI mới đãchạy.
+- Nói/gửi hướng dẫnngừngnhịpXong. rồiim, Gửiôgõ khácGửingaycâunói; loa nghỉđuôivọng0,3s/HủyEsc, chỉtai nghe cóvừanóichen. Nguồn mediaSource=screen chưa rõ trênWayland; cảnhbáođãcó, khôngsuy nguồn đúngtừkhôngcảnhbáo. Nhớphảiyêucầutómtắt/duyệtlưu.
+- **407007492079024d3b9b8ef9fe1ed535611859a3**, chỉui-copy26bổsung theo contractvoice17 ở2f373ae: nghethửchỉVieNeu/0đ/khôngshopPiper,phiênrảnh,1lần/3s,bảnglỗi. Câumẫuchốt “Xin chào. Đây là giọng đọc bạn đang nghe thử.” Đãgửivoice+frontend; voiceđãápở0d921f7. Thu gọnđổi chữtrongtrang→khungđiềukhiểnnhỏ, theoT594cửasổphụ/khônghứaalways-on-top. Tiếp gửi lead hashreview.
+- **1db4a9fbce2577f82085b355e0b7935d5978c0b8** phânbiệtGửi/Gửingay đãmain theo lead17:15; T5.95gốc2953000 đãmainb417385. Khôngpick guidead955b7 trướcla-ui. Kiểm14anchor/mẫucâubằngdocs/diffshowđạt, worktreesạch;0đ, khôngtest/API/GPU/877x/Firefox/server.
+- Tiếp báo lead hai hash mới, giữnhápđợiUI. Việc17:00 after-g2-plan6a4a0e6 và QAg2-retaked748356 đã gửi riêng; khôngchạyprobe/hậukiểm từdocs.
 
 ## T5.95 xong — 2953000; ba hash riêng đã có
 

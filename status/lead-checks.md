@@ -347,3 +347,4 @@
 - 17:18 T5.70 runner offline b457025; brain giao review chéo server/app la-ui + T5.93 app.
 - 17:18 T5.92 voice xong; giao voice T5.94 mini (file mới, BroadcastChannel).
 - 17:20 watchdog: brain review chéo T5.93 voice + T5.92 settings.
+- 17:21 gộp po ui-copy Nghe thử 4070074 → 4b3eb5d; user-guide UI ad955b7 giữ tới khi gộp la-ui; voice áp chữ 0d921f7.
