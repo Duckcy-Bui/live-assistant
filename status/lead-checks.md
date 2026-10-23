@@ -262,3 +262,4 @@
 - 14:22 T5.76 f4e870f lọc dấu nháy; yêu cầu frame_request so với khung đã gửi, không lọc A→B→A (thẻ C).
 - 14:23 voice review T5.76: 1 cao (frame_fresh gán nhầm lượt), 2 vừa (age từ received; sót con trỏ 2560/3840 nền tối), 2 thấp → frontend sửa (1)–(4).
 - 14:23 gộp báo cáo G2 sơ bộ (a238c33).
+- 14:26 cron: giao po T5.80 kịch bản G2 bù, qa T5.81 đánh dấu thẻ + chấm nội dung, voice T5.82 click calibration; brain T5.79; frontend T5.76 sửa review. 8770 vẫn mở.
