@@ -610,3 +610,4 @@
 - 23:53 voice 7b31167 CongDoc (sự kiện giọng, làm nóng, chờ ≤5 s) + 63dd86b sửa P2 LOI; qa kiểm lại; frontend pick.
 - 23:54 po câu A3 bản 2 cb6ff13 gộp main.
 - 23:54 qa P2 thứ 2 PhienNghe d427cfc: tiếng động hủy hẹn im, no_match/final rỗng không khôi phục → câu treo vô hạn (2 probe turns=[]) → voice sửa.
+- 23:55 la-android-a3-ui ae1291a (+CongDoc, sửa P2 #1; 52 test, lint 0 lỗi). Chờ voice: khoá recognizer chung + P2 #2 PhienNghe.
