@@ -11,12 +11,28 @@ Bản nội dung hiển thị, cập nhật T5.31 ngày 23/10/2026. Các mục 8
 | Hướng dẫn | Chọn hồ sơ việc, chia sẻ cửa sổ nếu cần, rồi bấm “Bắt đầu”. |
 | Phạm vi | Trợ lý chỉ xem và hướng dẫn. Bạn tự bấm và nhập nội dung. |
 | Giới hạn quan sát | Trợ lý chỉ thấy hình được gửi từ cửa sổ hoặc màn hình bạn chia sẻ, không thấy mọi thứ trên máy. |
-| Riêng tư | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. Khi dùng giọng VieNeu trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}. Mặc định không lưu hình màn hình trên máy. |
+| Riêng tư — bản thật | Giọng nói được nhận dạng trong máy. Chữ từ lời nói, phần hội thoại cần thiết và hình bạn chia sẻ được gửi tới {nhà cung cấp xử lý}. {Thông tin giọng đọc theo chuỗi đang dùng} Mặc định không lưu hình màn hình trên máy. |
 | Chia sẻ an toàn | Nên chọn một cửa sổ và đóng nội dung riêng tư trước khi chia sẻ. |
 | Dữ liệu đã gửi | Tạm dừng ngăn gửi dữ liệu mới. Dữ liệu đã gửi trước đó không thể thu hồi. |
 | Chưa được phép gửi | Chưa bật gửi dữ liệu ra ngoài. Cần hoàn tất phần cho phép trước khi trò chuyện. |
 
-Chỉ nêu tên nơi nhận đang dùng thật. Không điền tên nhà cung cấp dự phòng như thể đã được phép gửi tới đó. Lời nhắc này phải xuất hiện trước lần đầu gửi dữ liệu; việc xác nhận phải theo thiết kế được chủ dự án duyệt.
+**Thông tin giọng đọc — bổ sung theo yêu cầu frontend/lead 13:49, sửa code sau G2:** `{Thông tin giọng đọc theo chuỗi đang dùng}` là đoạn câu chọn theo bảng dưới, không phải tên khóa giao thức mới. Máy chủ xét **toàn bộ chuỗi `[[tts.chain]]` thực sự áp dụng**, không chỉ engine đầu tiên. Việc engine chính là VieNeu không có nghĩa nguồn dự phòng cũng ở trong máy.
+
+| Điều kiện | Câu/giá trị chốt |
+|---|---|
+| Bản thật, chuỗi có dịch vụ đọc của shop | Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}. |
+| Tên điền cho `{dịch vụ đọc dự phòng}` | ShopAIKey ({model}) |
+| Ví dụ với chuỗi VieNeu → openai coral → Piper | ShopAIKey (gpt-4o-mini-tts) |
+| Bản thật, chuỗi chỉ có VieNeu và/hoặc Piper trong máy, không có engine shop | Giọng đọc chỉ chạy trong máy; chữ câu trả lời không gửi ra ngoài để tạo giọng. |
+| Chế độ giả `--fake`, giữ giá trị mô tả nơi nhận chữ để đọc | không gửi ra ngoài (chế độ giả) |
+
+Với chuỗi có shop, lấy **dịch vụ shop đầu tiên trong chuỗi đang áp dụng**, cùng model của chính mục đó do máy chủ xác nhận; không lấy model VieNeu ở đầu chuỗi hoặc tên engine `openai` thay tên model. Cụm **ShopAIKey ({model})** chỉ nói nơi có thể nhận chữ để đọc khi được gọi, không xác nhận nguồn đó đã được dùng ở lượt vừa rồi. Việc đã gửi chữ ở từng lượt xem dấu/bảng tiền hiện có; giọng trong máy thắng sau đó không thu hồi được chữ đã gửi.
+
+Với chuỗi chỉ chạy trong máy, thay **toàn bộ đoạn thông tin giọng đọc** bằng câu tương ứng trong bảng, bỏ câu “Khi cần dịch vụ đọc dự phòng của shop…” và phần điền tên shop. Phần trước vẫn nói rõ chữ/hình có thể gửi cho model trả lời; chỉ riêng tạo giọng là ở trong máy, không gọi toàn app là ngoại tuyến.
+
+`--fake` là nhánh riêng, giữ nguyên giá trị **“không gửi ra ngoài (chế độ giả)”**. Khi hiển thị thành câu riêng cho bản giả có thể viết **“Không gửi ra ngoài (chế độ giả).”** Không ghép giá trị này vào sau câu “chữ câu trả lời được gửi tới…” hoặc dùng nó cho bản thật chỉ vì chưa nhận ra engine `vieneu_local`. Bản thật mà chưa rõ chuỗi không được tự gán là giả hoặc chỉ chạy trong máy.
+
+Chỉ nêu nơi nhận có thể được gọi trong cấu hình thật đang áp dụng và đã được duyệt; không điền tên nhà cung cấp dự phòng như thể đã có quyền gửi tới đó. Lời nhắc này phải xuất hiện trước lần đầu gửi dữ liệu; việc xác nhận vẫn theo thiết kế được chủ dự án duyệt. Bổ sung này chỉ chốt câu chữ, chưa xác nhận wiring đã sửa hoặc đã thử giao diện; giữ lệnh máy yên trong G2.
 
 ## 2. Nút, nhãn và lời gợi ý
 
