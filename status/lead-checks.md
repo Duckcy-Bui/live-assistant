@@ -170,3 +170,5 @@
 - 12:24 cherry-pick la-po T5.49 docs a41220c; giao la-po T5.52 soát g2-owner-session.
 - 12:26 T5.51 57ddbe4 nhận; cho la-frontend chạy test cổng tạm + smoke headless để gộp trước G2 hỏi đáp.
 - 12:26 cron: brain T4.90b, po T5.52, qa parser T5.50 (19+10 pass), frontend test/smoke gom, voice giao review chéo batch. Chủ dự án chưa bắt đầu WER/G2.
+- 12:26 la-frontend tự báo: heredoc không nháy chạy smoke-ws/a11y (20/20) và pytest app (104 pass) ở cây chính trên main lúc 12:23–12:25; không GPU/8770/API; cây chính sạch. Đã nhắc <<'EOF'.
+- 12:28 review T5.40 46002cb đạt (2 ghi chú: trần 4 prefix, ngưỡng 512 token); GO probe sau G2.
