@@ -556,3 +556,10 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Việc mới: review app của la-ui M2/M3 và T5.93 tts_preview→preview_voice, kiểm rò chữ, tiền, rate limit. Chờ frontend gửi hash sạch; chỉ CPU, không API/GPU/877x/Firefox. Đã nhắn xin hash + interface, không review WIP như bản bàn giao.
 
 - 2026-10-23T17:19:29+07:00: Đã đọc interface voice T5.93 tại 2f373ae (chỉ source). App M2/M3 chưa được frontend bàn giao; la-ui hiện e9e2e95/M1, chưa đánh giá PASS/FAIL app. Checklist: câu mẫu cố định/không echo arbitrary text, không gọi LLM/shop/fallback khi thiếu hook, rate limit concurrent/reconnect, không lịch sử/log chữ. Đã gửi frontend; chờ hash.
+
+### 2026-10-23 17:29:45 +0700 — Review T5.92/T5.93 xong
+- Nhánh la-brain-review-t592-t593, hash f2a32181529cc855c582effaf651f0718f45024f, nền main343d776. Chỉ báo cáo + script/bằng chứng trong server/brain; không sửa voice/web/app.
+- T5.93 aa2d4dc: owner4 PASS; reviewer2 ca Event: interrupt/no budget đúng, M1 tái hiện speech_start trước byte đầu không hủy preview, audio đổi user_speaking thành speaking. Báo file:dòng cho lead/voice/frontend, đề nghị sửa trước gộp. T5.92 3845652:8 JS PASS, không đổi tiền/heavy.
+- Báo cáo/lệnh tái lập: server/brain/T5.92-T5.93-REVIEW.md. Hai checkout review giữ nguyên: .worktrees/la-brain-review-t593 (aa2d4dc), la-brain-review-t592 (3845652). Temp do mình tạo .review-t593-tmp trong dự án.
+- Tiếp: đợi hash sửa voice rồi kiểm lại M1; chờ commit app M2/M3/tts_preview để review binding nếu lead giao. Không tự làm live runner. T5.70 giữ nhánh la-brain-t5.70-runner/b457025; live binding vẫn HOLD sau G2 bù. File untracked t5.70-preflight.json cũ không dùng GO.
+- Quyền hiện tại: chỉ CPU nhẹ; không API/GPU/877x/Firefox.

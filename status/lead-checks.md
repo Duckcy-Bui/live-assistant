@@ -356,3 +356,4 @@
 - 17:28 voice GPU Nghe thử thật: tới TTS_OUT đầu 114–140 ms, chỉ vieneu_local, shop/Piper 0, worker gỡ sạch.
 - 17:28 gộp qa review smoke-a11y d58be0e → 565d8b8.
 - 17:28 gộp po ui-copy mini b6639f7 → 2decc90.
+- 17:29 gộp brain review T5.92/T5.93 f2a3218 → d054151; voice sửa M1 theo script.
