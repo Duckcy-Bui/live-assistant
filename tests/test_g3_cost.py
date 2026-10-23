@@ -94,7 +94,7 @@ class G3CostTests(unittest.TestCase):
 
 class VirtualSessionTests(unittest.TestCase):
     def simulate(self, *, fail=False, cap=3500, day_changed=False):
-        import sys
+        import bench
         from types import SimpleNamespace
         from contextlib import asynccontextmanager
         import tempfile
@@ -122,10 +122,25 @@ class VirtualSessionTests(unittest.TestCase):
             page_connection=page,CASES={cid:dict(id=cid) for cid in g3_cost.session_plan()['cycle']},
             P=SimpleNamespace(now_ms=lambda:1000+ticks[0]*1000),run_guidance_case=case,apply_cost_evidence=lambda r:None)
         with tempfile.TemporaryDirectory(dir=g3_cost.ROOT/'tests') as directory:
-            with mock.patch.dict(sys.modules,{'bench.live_selftest':fake}):
+            # run_session dùng `from bench import live_selftest`: Python ưu tiên
+            # thuộc tính package đã có sau collection, không tra sys.modules lại.
+            # Patch đúng binding và tự khôi phục cả khi runner lỗi.
+            with mock.patch.object(bench,'live_selftest',fake,create=True):
                 result=asyncio.run(g3_cost.run_session(Path(directory)/'result.json',before=dict(vnd=0),
                     revision='fixture',max_run_vnd=cap,clock=lambda:ticks[0],sleeper=sleeper,shop_snapshotter=snapshot))
         return result,gets
+
+    def test_preloaded_real_runner_is_not_used_or_replaced_after_simulation(self):
+        import bench
+        import importlib
+        import sys
+        live=importlib.import_module('bench.live_selftest')
+        with mock.patch.object(bench,'live_selftest',live,create=True), \
+             mock.patch.object(live,'preload_audio',side_effect=AssertionError('virtual_test_used_real_runner')):
+            result,gets=self.simulate(cap=1)
+            self.assertEqual(result['stopped'],'shop_guard');self.assertEqual(len(gets),2)
+            self.assertIs(bench.live_selftest,live)
+            self.assertIs(sys.modules['bench.live_selftest'],live)
 
     def test_30min_virtual_clock_one_connection_120_turns_shop_each_case(self):
         result,gets=self.simulate()
