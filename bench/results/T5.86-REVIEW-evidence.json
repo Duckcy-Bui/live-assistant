@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "at": "2026-10-24T03:00:17+07:00",
+  "revision": "7b3c9668e8efbd4736a931e021fea22f578eefdd",
+  "verdict": "PASS_WITH_P3_REJECTED_FRAME_META",
+  "results": {
+    "web": {
+      "pass": 193,
+      "fail": 0
+    },
+    "app_observe": {
+      "pass": 11
+    },
+    "brain_cursor": {
+      "pass": 12,
+      "subtests_pass": 20
+    },
+    "smoke_ws": {
+      "pass": 142,
+      "total": 142,
+      "port": 8786,
+      "fake": true,
+      "headless": true,
+      "anchor": {
+        "reply": "new_frame",
+        "seq": 14,
+        "source_epoch": 5,
+        "baseline_id": 13,
+        "revision": 0,
+        "change_bp": 0,
+        "tile_max_bp": 0
+      }
+    },
+    "negative_probe": {
+      "exit": 1,
+      "expected": "slot cleared after rejected frame",
+      "actual": "slot retained"
+    }
+  },
+  "logs": {
+    "node": {
+      "path": ".scratch/t586-node.log",
+      "sha256": "bad558cb295c0ca87a0bbb30ac37316228c7d6052d6d30aae675c3ad806ed07b"
+    },
+    "app": {
+      "path": ".scratch/t586-app.log",
+      "sha256": "a4102f6c0cb9b51ab428695f16a44cbeb18878a3a4ee0d239625dd3e408d6dd1"
+    },
+    "brain-cursor": {
+      "path": ".scratch/t586-brain-cursor.log",
+      "sha256": "ad68192180e0129b201c35d130fc4536347f536a1cc8059674ea3624aab8dc52"
+    },
+    "smoke-ws": {
+      "path": ".scratch/t586-smoke-ws.log",
+      "sha256": "b8099f344250c103fb3846863e6f740b4792933823cd359f252bb72d1c9fd6d4"
+    },
+    "rejected-frame": {
+      "path": ".scratch/t586-rejected-frame.log",
+      "sha256": "cc8455d7bece4f5da14b810e2a209d7bb969a8de88d611117de0e5f6d1b5b176"
+    }
+  },
+  "api_calls": 0,
+  "real_key_read": false,
+  "gpu": false,
+  "adb": false,
+  "grants_go": false
+}
