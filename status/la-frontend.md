@@ -112,3 +112,4 @@
 2026-10-23 12:16 T5.48 xong phần trang/app: 43d7a10 (unit JS 62 pass, pytest test_do_noi_chen 3 pass không mở cổng); chưa thử Firefox (máy yên).
 2026-10-23 12:16 T5.48 sửa review: 80f28cd (comment AEC, test ctx null; unit 63 pass).
 2026-10-23 12:17 bắt đầu T5.49 (cảnh báo mức thu micro ≠ 0.50 lúc Bắt đầu phiên), offline.
+2026-10-23 12:18 T5.49 tạm dừng (WIP c9610be); bắt đầu T5.50 gấp (log từng lượt JSONL) ở nhánh riêng la-frontend-t5.50 từ main.
