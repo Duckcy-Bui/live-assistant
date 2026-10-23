@@ -999,3 +999,19 @@ git status --short --branch
 
 ## 2026-10-24T02:21:15+07:00 — Watchdog báo lại quota cũ, không nhận lại vai
 - Cảnh báo quota không khớp trạng thái hiện tại: lead có output làm việc mới02:15 và đã nhận lại điều phối02:12; quota đã ghi trả vai02:13:31. Lead đang điều phối frontend nối A3, đã ghi SHA APK đầy đủ. Không có bằng chứng hết quota mới, PO không nhận lại dự phòng hoặc giao việc thay lead. Không can thiệp ô nhập đang có nội dung, không gửi prompt/Enter tới lead. Giữ chỉ đạo PO nghỉ/không heartbeat, chờ việc mới; không sửa code/timer/thiết kế, không merge/GO/API/thiết bị/GPU.
+
+- 2026-10-24T02:25:44+07:00 — BẮT ĐẦU việc mới lead02:25: chốt ba câu A3 nối ee7241e (chú thích bản nối, tiền yêu cầu đã chốt, câu chung mã nội bộ). PO làm phần câu chữ, không nhận lại điều phối dự phòng; chỉ Android UI copy, không code/test/A06/adb/API/GPU.
+
+## 2026-10-24T02:28:00+07:00 — Ba câu A3 nối đã bàn giao
+
+- 2026-10-24T02:28:00+07:00 — XONG câu A3 nối theo lead/frontend02:25: f57613cf352ac58457da871242362f2c6c969292, chỉ android-ui-copy.md mục6.3 (+16 dòng). Caption nêu chưa gửi vì chưa key/quyền mạng, nút mẫu chỉ đọc câu có sẵn; giữ dòng Tiền của yêu cầu: {vnd}đ. cho settlement có số chốt hợp lệ; câu chung nội bộ “App gặp lỗi khi xử lý yêu cầu này. Nhờ team kiểm tra bản thử.”, không quy lỗi ledger/vòng đời thành mạng. Các mục cũ/bảng mã giữ nguyên; UNKNOWN/null/giữ chỗ không thành số chốt, điều khiển/complete không vào lỗi chung. Đã gửi frontend và lead qua Herdr (chưa coi là đã review); kiểm ba câu/Markdown/NFC/diff sạch, worktree sạch. Không code/test runtime/API/GET/A06/adb/GPU, 0đ. PO trở về nghỉ/chờ việc mới, không nhận lại điều phối.
+- Nguồn ee7241e trên la-android-a3-noi; các câu mới chỉ cho bản nối, APK mẫu abba1e4 vẫn mục6.1. Khi có mạng/key được duyệt phải dùng câu riêng tư đúng đường thực; việc câu chữ không cấp quyền/GO hoặc chứng minh Android runtime.
+- Bước tiếp: lead review/cherry-pick f57613c, frontend áp ba câu; PO không sửa code hoặc chạy test theo assignment này. Kiểm đọc: `git show --check --stat f57613cf352ac58457da871242362f2c6c969292`. Giữ chỉ đạo nghỉ/không heartbeat, không mở việc mới khi chưa được giao.
+
+- 2026-10-24T02:29:29+07:00 — BẮT ĐẦU lead02:29: thêm hai giới hạn khác PC vào android-a3-a4.md (nghỉ micro cả lúc chờ model, đang trả lời bỏ câu mới/cần Hủy trước), A4 phải đo/ghi riêng. Chỉ tài liệu, không code/test/API/A06/adb/GPU; PO không điều phối dự phòng.
+
+## 2026-10-24T02:32:27+07:00 — Giới hạn A3/A4 đã bổ sung
+
+- 2026-10-24T02:32:27+07:00 — XONG giới hạn A3 theo lead02:29: afaf683a70f913ee9f619f1f041791780caff556, chỉ android-a3-a4.md (+14/−1). Mục1.1 ghi nghỉ micro cả lúc chờ chữ đầu≤8giây và bỏ câu mới khi chuẩn bị/đọc, phải Hủy/chờ nghe lại/nói lại. A4 mục5 ghi mốc/độ dài nghỉ thực tế; P07/P08 kiểm chờ/phát/câu bị bỏ/Hủy→hỏi lại riêng, không thay15ca nội dung/WER; khoản đã gửi vẫn drain/tính tiền. Mẫu/ngưỡng/quỹ/đối soát giữ nguyên, kiểm NFC/Markdown/diff đạt, worktree sạch. Đã gửi lead qua Herdr, chưa coi là đã review; không code/test runtime/API/GET/A06/adb/GPU,0đ. Watchdog02:30 cảnh báo không khớp output mới của lead đã ghi lead-checks, không nhận lại vai dự phòng.
+- Nguồn: review voice ee7241e và lead02:29; source DieuPhien gọi datDangDoc(true) trước chuẩn bị model, TrangThaiPhien bỏ CauHoi khi dangTraLoi. Hạn8giây là cửa sổ chữ đầu, không thay số đo nghe lại hoặc cam kết tổng chờ8giây; chưa đo A06 từ việc docs.
+- Bước tiếp: lead review/cherry-pick afaf683; PO nghỉ/chờ việc mới, không heartbeat. Kiểm đọc: `git show --check --stat afaf683a70f913ee9f619f1f041791780caff556`. Các probe/bug mới QA/brain do lead điều phối, PO không nhận làm hoặc tự đổi acceptance.

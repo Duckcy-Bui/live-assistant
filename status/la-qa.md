@@ -408,3 +408,5 @@
 - 2026-10-24T00:44:29+07:00 START đính chính docs T6.3 theo PO00:44: status voice/lead23:32 xác nhận truc-tiep đã kéo23:31 trước rút máy. Chỉ sửa report và đoạn handoff frontend mới; không đọc dữ liệu riêng/adb, không test/build, không amend, giữ proposal/SHA tiền tố/shutdown90s.
 
 - 2026-10-24T00:45:16+07:00 DONE đính chính mốc A2 theo PO00:44: b6a3a5d926defc6cca722b52999d427339c01354, commit docs riêng/không amend. Report và handoff frontend ghi đã kéo23:31 theo bàn giao23:32, sáng xác nhận bản lưu trước gỡ/cài đè, không suy backup đủ. Giữ SHA tiền tố/shutdown90s/proposal. Không dữ liệu riêng/adb/test/build/API. DỪNG phần làm thay sau gửi hash.
+
+- 2026-10-24T02:26:18+07:00 START review A3 nối theo lead02:25, pin ee7241eae11e2bea0a70a09654b2d5d6368f8df8. Đọc source/ca đua hủy/shutdown/giá/câu0đ, JVM offline và aapt2 trên checkout QA; không sửa code peer/main, không adb/GPU/key thật/API. Việc làm thay docs trước đã dừng, đây là giao việc mới.

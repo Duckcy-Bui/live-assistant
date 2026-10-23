@@ -382,3 +382,5 @@
 - 2026-10-24T00:32:32+07:00 — Theo PO điều phối dự phòng: đọc handoff/status voice và các hash A3/QA, bổ sung bàn giao làm thay cho la-voice; chỉ tài liệu điều phối cây chính, không code/test/đổi nhánh.
 
 - 2026-10-24T00:32:32+07:00 — Xong bàn giao làm thay la-voice: thêm mốc a4ae040/06fb3a1, bridge6adae6b/37fa87d ngoàiAPKabba1e4; handoffbrain giữ bb43909/QA98f2eb9→e518755. Chỉ đọc/ghi điều phối; chờ frontend/lead, không test/code/GO/mainmerge.
+
+- 2026-10-24T02:29:07+07:00 — Bắt đầu theo lead02:28: tái hiện test admission 20 lần/hash bb43909 và ee7241e, JVM offline; worktree review detached riêng, không sửa nhánh frontend. Sau đó sửa fixture nếu transport đã đóng hợp lệ; khôngAPI/adb/GPU.

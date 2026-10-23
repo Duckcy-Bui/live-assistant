@@ -572,3 +572,11 @@
 - 2026-10-24T02:20:48+07:00 — BẮT ĐẦU kiểm cảnh báo watchdog mới, không tự nhận lại vai dự phòng.
 
 - 2026-10-24T02:21:15+07:00 — XONG kiểm: lead hoạt động sau reset, cảnh báo không khớp; ghi lead-checks, tiếp tục nghỉ theo lead02:12. Không giao việc/khởi động test/API/GPU hoặc chạm ô nhập của lead.
+
+- 2026-10-24T02:25:44+07:00 — BẮT ĐẦU việc mới lead02:25: chốt ba câu A3 nối ee7241e (chú thích bản nối, tiền yêu cầu đã chốt, câu chung mã nội bộ). PO làm phần câu chữ, không nhận lại điều phối dự phòng; chỉ Android UI copy, không code/test/A06/adb/API/GPU.
+
+- 2026-10-24T02:28:00+07:00 — XONG câu A3 nối theo lead/frontend02:25: f57613cf352ac58457da871242362f2c6c969292, chỉ android-ui-copy.md mục6.3 (+16 dòng). Caption nêu chưa gửi vì chưa key/quyền mạng, nút mẫu chỉ đọc câu có sẵn; giữ dòng Tiền của yêu cầu: {vnd}đ. cho settlement có số chốt hợp lệ; câu chung nội bộ “App gặp lỗi khi xử lý yêu cầu này. Nhờ team kiểm tra bản thử.”, không quy lỗi ledger/vòng đời thành mạng. Các mục cũ/bảng mã giữ nguyên; UNKNOWN/null/giữ chỗ không thành số chốt, điều khiển/complete không vào lỗi chung. Đã gửi frontend và lead qua Herdr (chưa coi là đã review); kiểm ba câu/Markdown/NFC/diff sạch, worktree sạch. Không code/test runtime/API/GET/A06/adb/GPU, 0đ. PO trở về nghỉ/chờ việc mới, không nhận lại điều phối.
+
+- 2026-10-24T02:29:29+07:00 — BẮT ĐẦU lead02:29: thêm hai giới hạn khác PC vào android-a3-a4.md (nghỉ micro cả lúc chờ model, đang trả lời bỏ câu mới/cần Hủy trước), A4 phải đo/ghi riêng. Chỉ tài liệu, không code/test/API/A06/adb/GPU; PO không điều phối dự phòng.
+
+- 2026-10-24T02:32:27+07:00 — XONG giới hạn A3 theo lead02:29: afaf683a70f913ee9f619f1f041791780caff556, chỉ android-a3-a4.md (+14/−1). Mục1.1 ghi nghỉ micro cả lúc chờ chữ đầu≤8giây và bỏ câu mới khi chuẩn bị/đọc, phải Hủy/chờ nghe lại/nói lại. A4 mục5 ghi mốc/độ dài nghỉ thực tế; P07/P08 kiểm chờ/phát/câu bị bỏ/Hủy→hỏi lại riêng, không thay15ca nội dung/WER; khoản đã gửi vẫn drain/tính tiền. Mẫu/ngưỡng/quỹ/đối soát giữ nguyên, kiểm NFC/Markdown/diff đạt, worktree sạch. Đã gửi lead qua Herdr, chưa coi là đã review; không code/test runtime/API/GET/A06/adb/GPU,0đ. Watchdog02:30 cảnh báo không khớp output mới của lead đã ghi lead-checks, không nhận lại vai dự phòng.
