@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { moFirefox, ngu } from './firefox-bidi.mjs';
+import { taoBoLocWs, locLoiWs } from './ws-loi-loc.mjs';
 
 const GOC = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const CONG = Number(process.env.SMOKE_CONG || 8774);
@@ -37,10 +38,9 @@ let may = khoiDongMay();
 await choMay();
 const ff = await moFirefox();
 const { chay, loiTrang } = ff;
-// Lỗi kết nối WS mà smoke CỐ Ý gây ra (tắt máy chủ giữa phiên, tải lại trang khi WS đang nối): Firefox ghi ra console
-// tuỳ thời điểm. Chỉ bỏ qua đúng loại lỗi này, trong đúng khoảng đó; lỗi khác vẫn tính.
-const WS_LOI = /can.t establish a connection to the server at ws:\/\/127\.0\.0\.1:\d+\/ws|connection to ws:\/\/127\.0\.0\.1:\d+\/ws was interrupted while the page was loading/;
-const boQuaLoiWs = (tu) => { for (let i = loiTrang.length - 1; i >= tu; i--) if (WS_LOI.test(loiTrang[i])) loiTrang.splice(i, 1); };
+// Lỗi kết nối WS mà smoke CỐ Ý gây ra (tắt máy chủ giữa phiên; tải lại trang khi WS đang nối): xem ws-loi-loc.mjs.
+const laLoiWs = taoBoLocWs(CONG);
+const loiBoQua = [];
 const soDo = async () => JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
 const kiem = [];
 const ghi = (ten, dat) => { kiem.push([ten, dat]); console.log(`${dat ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); };
@@ -257,7 +257,7 @@ try {
   const coNghe = await choDen("document.getElementById('dai-tieu-de').textContent === 'Đang nghe' && !window.__laSoDo().loaDangKeu", 10);
   const dNghe = await dai();
   ghi(`T5.91: dải "${dNghe.tieuDe}" — "${dNghe.moTa}"`, coNghe && !dNghe.an && dNghe.sac === 'nghe' && dNghe.nut === null
-    && dNghe.moTa === 'Nói xong, im khoảng 2 giây để gửi. Muốn gửi sớm, bấm Gửi ngay.');
+    && dNghe.moTa === 'Nói xong, im khoảng 1,5 giây để gửi. Muốn gửi sớm, bấm Gửi ngay.');
   await chay("document.getElementById('btn-tam-nghe').click(); true");
   const coTam = await choDen("document.getElementById('dai-tieu-de').textContent === 'Đã tạm dừng nghe'", 3);
   const dTam = await dai();
@@ -411,7 +411,7 @@ try {
   may = khoiDongMay();
   await choMay();
   ghi('L-34: tự kết nối lại sau khi máy chủ khởi động lại', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Phiên mới — phiên trước không còn để nối lại.')", 20));
-  boQuaLoiWs(loiTruocRestart);
+  locLoiWs(loiTrang, loiTruocRestart, laLoiWs, 'khởi động lại máy chủ', loiBoQua);
   const sauRestart = await soDo();
   ghi(`L-34: phiên mới tự bật với cùng nghe/nhìn (máy chủ: ${sauRestart.mayChuPhien}, micro ${sauRestart.micro.dangMo}, chia sẻ ${sauRestart.manHinh.dangChiaSe})`,
     sauRestart.phien === 'active' && sauRestart.mayChuPhien === 'active' && sauRestart.micro.dangMo && sauRestart.manHinh.dangChiaSe
@@ -522,7 +522,7 @@ try {
   const loiTruocTai = loiTrang.length;
   await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tu_chay=1&tat_loa=1&mic_chu_ky=0&do_g2=1&run_id=smoke-t583`);
   await chay('window.__laSanSang.then(() => true)');
-  boQuaLoiWs(loiTruocTai);
+  locLoiWs(loiTrang, loiTruocTai, laLoiWs, 'tải lại trang ?do_g2=1', loiBoQua);
   ghi(`T5.83 ?do_g2=1: hiện khung, 35 mục (30 thẻ chính + 5 lượt phụ), "${await chu('g2-ma-buoi')}", "${await chu('g2-cau-tiep')}"`,
     await chay(`(() => { const s = document.getElementById('g2-the');
       return !document.getElementById('the-g2').hidden && s.options.length === 35 && s.labels[0].textContent === 'Thẻ hoặc lượt phụ'
@@ -622,7 +622,8 @@ print(json.dumps({"fmt": fmt, "rows": [[r["session_id"], r["turn"], r["acceptanc
     rd.fmt === 'json' && rd.bad.length === 0 && hangG2?.[2]?.marker_id === markerG2 && hangG2[3].length === 0
     && rd.log[String(luotG2)]?.acceptance?.marker_id === markerG2 && rd.log[String(luotG2)].conflict === false
     && hangSau?.[2] === null && rd.log[String(luotSau)]?.acceptance === null);
-  ghi(`không có lỗi/cảnh báo trong console trang${loiTrang.length ? ': ' + loiTrang.join(' | ') : ''}`, loiTrang.length === 0);
+  ghi(`không có lỗi/cảnh báo trong console trang${loiTrang.length ? ': ' + loiTrang.join(' | ') : ''}`
+    + `${loiBoQua.length ? ` (bỏ qua ${loiBoQua.length} lỗi WS mong đợi: ${JSON.stringify(loiBoQua)})` : ''}`, loiTrang.length === 0);
   // T5.50/T5.56: log lượt và sức khoẻ ghi vào thư mục tạm của smoke; data/logs của cây không thêm file nào.
   const fileLog = existsSync(thuMucLog) ? readdirSync(thuMucLog) : [];
   ghi(`log smoke ở thư mục tạm: ${fileLog.join(', ')}; data/logs của cây không đổi`,

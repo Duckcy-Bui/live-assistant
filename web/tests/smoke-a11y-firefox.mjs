@@ -9,6 +9,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { moFirefox, ngu } from './firefox-bidi.mjs';
+// T5.96 (la-qa 9697236 + 459f8fc, bench/UI-REDESIGN-AUTO.md): vùng bấm 44 px, tên/aria-label, ID, trạng thái có chữ, Tab
+import { scanUiRedesign, checkMainTab, MAIN_BUTTONS, STATUS_IDS } from '../../bench/ui_redesign_a11y.mjs';
 
 const GOC = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const CONG = Number(process.env.SMOKE_CONG || 8775);
@@ -74,6 +76,18 @@ try {
   ghi(`tương phản chữ ≥ 4.5 (chữ lớn ≥ 3) ${JSON.stringify(k.kemTuongPhan)}`, k.kemTuongPhan.length === 0);
   ghi(`cỡ chữ ≥ 13.5px ${JSON.stringify(k.chuNho)}`, k.chuNho.length === 0);
 
+  // T5.96: quét UI L-53 và Tab/Shift+Tab qua mọi nút chính đang dùng được. Hỏng thì in errors/missing, không chỉ true/false.
+  const kiemL53 = async (pha) => {
+    const page = await scanUiRedesign(ff, { mainButtons: [...MAIN_BUTTONS, 'btn-thu-gon', 'btn-cai-dat', 'dai-nut', 'btn-gui-chu'],
+      statusIds: [...STATUS_IDS], expectedStatusText: { 'den-ket-noi': 'Đã kết nối' } });
+    ghi(`UI L-53 (${pha}): vùng bấm ≥ 44 px, tên/aria-label, ID, trạng thái có chữ${page.ok ? '' : ' ' + JSON.stringify(page.errors)}`, page.ok);
+    for (const reverse of [false, true]) {
+      const t = await checkMainTab(ff, { snapshot: page.snapshot, reverse });
+      ghi(`UI L-53 (${pha}): ${reverse ? 'Shift+Tab' : 'Tab'} tới đủ nút chính đang dùng được (${t.expected?.length ?? 0} nút)${t.ok ? '' : ' ' + JSON.stringify({ missing: t.missing, reason: t.reason, errors: t.errors })}`, t.ok);
+    }
+  };
+  await kiemL53('đầu trang');
+
   // Mở mọi mục (Cài đặt, Ghi nhớ, Đo đạc…) rồi kiểm lại tên, tương phản, cỡ chữ
   await chay("document.querySelectorAll('details').forEach((d) => { d.open = true; }); document.getElementById('gn-viet-tay').click(); true");
   await ngu(500);
@@ -97,6 +111,8 @@ try {
   ghi('chia sẻ (nút thật)', await choDen("document.getElementById('btn-chia-se').textContent === 'Chọn lại cửa sổ'", 5));
   await chay("document.getElementById('btn-bat-dau').click(); true");
   ghi('bắt đầu phiên (nút thật)', await choDen("document.getElementById('den-phien').textContent.startsWith('Phiên đang bật')", 5));
+  await kiemL53('phiên đang chạy');
+  await chay('document.activeElement?.blur(); true');
 
   // Vùng đọc: lời nói đã chốt và câu trả lời xong được đọc một lần, không đọc từng mẩu chữ
   await chay("document.getElementById('o-chu').value = 'thử bàn phím'; document.getElementById('form-chu').requestSubmit(); true");

@@ -18,6 +18,7 @@ import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
 import { taoNguon, moThuGon, CHU as CHU_MINI } from './mini-bridge.js';
+import { chuSoGiay } from './so-giay.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -857,7 +858,7 @@ function moTaDai() {
   if (trangThaiXuLy === 'thinking') return { sac: 'cho', tieuDe: 'Đang chuẩn bị câu trả lời…', moTa: '', nut: 'Hủy câu trả lời' };
   // R09: Nghe thử bằng loa: micro đang nghỉ, không mời nói (cùng chữ với ô Nghe)
   if (dangPhatMau && !tinhNang.barge_in) return { sac: 'tam', tieuDe: 'Tạm nghỉ khi trợ lý nói', moTa: '' };
-  const giay = Math.round((Number(tinhNang.end_of_turn_ms) || 5000) / 1000);
+  const giay = chuSoGiay(Number(tinhNang.end_of_turn_ms) || 5000);   // la-po a7ab898: 1500 ms → "1,5"
   return { sac: 'nghe', tieuDe: 'Đang nghe', moTa: `Nói xong, im khoảng ${giay} giây để gửi. Muốn gửi sớm, bấm Gửi ngay.` };
 }
 function veDai() {
@@ -1239,6 +1240,7 @@ const ketNoi = new KetNoi({
           if (m.state === 'idle') { caiDat.xongMau(); luotMau = null; }   // T2: voice về idle khi trang đã phát xong mẫu
           veNghe();
           veDai();   // R09
+          nguonNho?.phat();
           break;
         }
         // "Đã hủy câu trả lời" / "Đã gửi câu hỏi." giữ tới khi có hoạt động mới, không mất khi về idle.
@@ -1397,9 +1399,15 @@ const ketNoi = new KetNoi({
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
         const t0 = performance.now();
+        player.dung(m.turn, DO_NOI_CHEN
+          ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
+        dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
+        if (dem.dungLoaMs.length > 50) dem.dungLoaMs.shift();
+        dem.ttsStop++;
         // R10 (la-po) / review la-voice: voice gửi state user_speaking TRƯỚC tts_stop barge_in. Chỉ báo "Bạn vừa nói chen"
-        // khi đang nói chen được, tts_stop đúng lượt đang nói, và trang đã dừng lời đó (player.dung ở trên); rồi vẽ lại.
-        if (m.reason === 'barge_in' && tinhNang.barge_in && m.preview !== true && typeof m.turn === 'number' && m.turn === luotDangNoi) {
+        // khi đang nói chen được, tts_stop đúng lượt đang nói, và trang ĐÃ dừng lời đó (player.dung ngay trên, loa im).
+        if (m.reason === 'barge_in' && tinhNang.barge_in && m.preview !== true && typeof m.turn === 'number' && m.turn === luotDangNoi
+            && !player.dangKeu()) {
           nho.noiChen = true;
           luotDangNoi = null;
           veDai();
@@ -1407,13 +1415,8 @@ const ketNoi = new KetNoi({
         }
         if (m.preview === true || (luotMau !== null && m.turn === luotMau)) {   // review la-brain: dừng mẫu thì bỏ "Đang phát mẫu…"
           caiDat.xongMau(); luotMau = null; dangPhatMau = false;
-          veNghe(); veDai();
+          veNghe(); veDai(); nguonNho?.phat();
         }
-        player.dung(m.turn, DO_NOI_CHEN
-          ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
-        dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
-        if (dem.dungLoaMs.length > 50) dem.dungLoaMs.shift();
-        dem.ttsStop++;
         break;
       }
       case 'observe_config':
@@ -1518,8 +1521,9 @@ function trangThaiNho() {
     phien: phien === 'active' ? 'dang_chay' : mc.soGoi ? 'da_dung' : 'chua_bat_dau',
     ket_noi: ketNoi.sanSang,
     nghe: mc.tamNghe ? 'tam_dung' : 'dang_nghe',
+    // la-po audit 2fd0b6e: đang phát mẫu Nghe thử thì khung thu gọn không ghi "Đang nghe" (cũng không phải người dùng tạm dừng)
     luot: cho.turn !== null ? 'cho_noi_tiep' : nho.noiChen ? 'noi_chen' : trangThaiXuLy === 'thinking' ? 'chuan_bi'
-      : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
+      : trangThaiXuLy === 'speaking' || dangPhatMau ? 'noi' : 'nghe',
     tai_nghe: $('tai-nghe').checked,
     nhin: trangThaiNhin(),
     ho_so: $('ho-so').selectedOptions[0]?.text ?? null,
