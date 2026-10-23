@@ -1,9 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 12:20
+Cập nhật: 2026-10-23 12:32
 
-## Đang làm: chờ la-lead báo G2 xong để chạy T5.42 trên GPU (phần offline xong)
-Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối 91ea3e2.
+## Đang làm: chờ việc (T5.42 xong)
+Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
 - T5.25 (d836aad): test ghim STT_NOTICES theo ui-copy 12.
@@ -62,7 +62,7 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối 91ea3e2.
 - L-24: `VoiceConfig.from_toml` / `load_voice_config` đọc `[voice]` + `[tts]` (`[[tts.chain]]`). File mẫu: `server/voice/config.example.toml`. Đã gửi la-brain.
 - `spike/soak.py`: đang chạy 30 phút (Whisper thật, TTS/brain giả), kết quả ghi `docs/spike/voice-bench/soak-30m.json`. Xong thì ghi số vào voice.md mục 7.
 
-## Đang làm: chờ (T5.45 gộp; T5.48 voice f2564e5; T5.49 37e1da4; T5.42 phần GPU chờ la-lead báo G2 xong)
+## Đang làm: chờ việc (T5.42 xong)
 - Ứng viên: VieNeu-TTS v3 Turbo (Apache-2.0, 0,1B, 23 giọng sẵn, streaming, 48 kHz); F5-TTS ViVoice của hynt (CC-BY-NC-SA-4.0, chỉ nghiên cứu phi thương mại, cần giọng mẫu); viXTTS (Coqui CPML phi thương mại, để sau).
 - Venv riêng ở `~/.cache/la-voice-ttsr/` (`venv-vieneu`, `venv-f5`, `f5-src`, `f5-vivoice`). KHÔNG đụng `.venv` chung khi la-lead chưa duyệt.
 - GPU: phải hỏi la-lead trước mỗi lần đo dài. Không gọi API trả tiền (L-36 đang HOLD).

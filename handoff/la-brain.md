@@ -377,3 +377,18 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Lệnh từ ứng viên: CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m server.brain.check_t547_offline. Chỉ CPU và dữ liệu tạm trong worktree. Không API/GPU/8770/Firefox, không đọc key, không kho nhớ/ledger thật, không cả bộ test.
 - Cả ứng viên và worktree gốc sạch. Worktree gốc vẫn la-brain-t5.40 tại 46002cb; chưa chạy probe cache, chưa có GO. Không chuyển ứng viên vào main. Bước tiếp: lead review hash ứng viên, chỉ gộp theo L-41 sau G2; 40 ca model thật/độ trễ loa/soak vẫn chưa đo, cần GO riêng.
 - 2026-10-23T12:19:18+07:00: Đã gửi hash cho lead qua herdr agent prompt w1:pH (agent_prompted). Tên la-lead chưa đăng ký sau reboot; trước khi gửi đã đối chiếu session 6c412a57-59ff-4d4a-8ea6-c20e1b429c3b với ops/sessions.json và agent list. Không đổi tên hay điều khiển pane khác.
+
+### 2026-10-23T12:33:15+07:00 — T4.90b đã kiểm offline, đang chốt commit
+- Nhánh la-brain-t4.90b từ main3809c63, worktree gốc la-brain. Sửa ops/team_up.py/team.toml + test và tài liệu; không đổi main/pane/service thật. T5.47 giữ nguyên308fefb, T5.40 giữ46002cb chờ GO sau G2.
+- Journal reboot11:55 đọc cửa sổ11:58–12:08: không FORK_WAIT/FORK, chưa chứng minh f tự động đã gửi. Thêm nhận modal visible đủ tiêu đề/lựa chọn khi idle/done, giữ PID/rollout/metadata và logphase. Không đọc agent working hay recent history để gửi f.
+- Retry đúng lỗi routing bootstrap đã về shell, tối đa3start/cùngpane, backoff10s/hạnchung90s; tái dùng savedshell đúngcwd/workspace, không tạo tab lỗi lặp. Claude idle Ctrl-C rồi /exit, kiểm lại trạng thái/danh tính/foreground trước thao tác, chờ shell15s. Rename tên team sau xác minh kể cả working, không ngắt lượt.
+- 73 test PASS0,070s dưới guard cấmHerdr/process/socket thật. Testclock giả, không API/GPU/8770/Firefox/app. Lệnh: CUDA_VISIBLE_DEVICES= python3 ops/check_team_up_offline.py; bash -n ops/team-up.sh; dry-run6agent/khôngverify. Báo cáo ops/T4.90b-NOTES.md. Chưa reboot/rehearsal thật; lead review mới apply.
+- Lần testđầu fixtureForkHerdr phátmodal sangmọipane nênđãdừng đúng unittest của mình; sửa fixturephạmvi và dùngclock giả; không dừngdaemon/agent.
+- Bước tiếp commit sạch, ghi hash/status/TASKS, gửi bằng trả lời cho lead (không dùng Herdr thật theo ràng buộc T4.90b).
+- 2026-10-23T12:34:03+07:00: Đã commit T4.90b 624d4f167cb81a7f7eb0c2af9285ef49ea835fe3; worktree sạch. ops/T4.90b-NOTES.md ghi bằng chứng journal và giới hạn chưa biết chính xác trạng thái Herdr khi fork không chạy. Log test/dry-run cục bộ ở server/brain/runtime-data/t490b-offline; runner tái lập 73test. Gửi hash trong câu trả lời, không prompt pane thật trong nhiệm vụ này.
+- T5.40: lead12:28 review46002cb đạt thiết kế; CHƯA GO. Sau G2/usage-after mới cấp slot3POST60đ. Trước probe cần bổ sung plan: giới hạn4prefix gâyValueError nếu hồ sơthứ5+cờbật, và prefixH55<512token khônghitcache; ghiước tính tokenprefix trongprobe. Main đãđổi nên planhash52d2e7c cũ phải lập lại/leadduyệt; không tự dùngGOcũ.
+
+### 2026-10-23T12:37:57+07:00 — README sau reboot hoàn tất
+- Worktree gốc hiện nhánh la-brain-ops-readme; HEAD da02ddf55d2323a625598119d831d8b7d2ef4aa9, nền main291b7c2 đã gồm T4.90b db70ba2. Chỉ thêm ops/README.md (19 dòng) cho chủ dự án: mở Herdr, journalctl user service theo boot, ý nghĩa WAIT/RETRY/FORK/SUBMITTED, khi nào gọi lead xử lý tay. Nêu rõ chưa xác minh reboot thật.
+- Kiểm diff --check, lệnh journal chỉ đọc và liên kết TEAM-UP.md. Không cần chạy test runtime cho sửa tài liệu; không API/GPU/8770/Firefox/Herdr/service thật. Worktree sạch.
+- Bước tiếp chờ G2 và GO riêng cho T5.40 (46002cb); chưa chạy probe. T5.47 vẫn giữ ứng viên308fefb, chưa gộp theo L-41.

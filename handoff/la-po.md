@@ -1,6 +1,25 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 12:24:32 +0700.
+Cập nhật: 2026-10-23 12:41:47 +0700.
+
+## T5.55 xong; T5.43 đã chốt TASKS (2026-10-23 12:41:47 +0700)
+
+- Commit **98a21818087717c21f2a432b4b08e8e9372e042c**, chỉ **docs/spec/user-guide.md**, hash riêng. Nền file trùng main9130aae trước sửa, đã đọc web/canh-bao-tien.js và mic-level.js tại mốc đó, schema log T5.50 trong README; không merge cả nhánh hoặc sửa code/config.
+- Theo ui-copy16/19/20: cảnh báo cố định80%=16.000đ/100%=20.000đ với trần hiện tại; giữ nguyên hai câu, chạm trần không tự dừng phiên/chỉ chặn gọi trả tiền mới. Model hiển thị Theo cài đặt và lượt trước khác, thiếu tên có fallback; phân biệt đã lưu/đã áp/model thực tế. Thêm cách chọn model thường, tiền tham khảo chỉ phần model/request, chưa TTS/hedge. Mặc định H5.5 thường/H4.5 nghĩ kỹ, trần240, không còn cảhaiH4.5.
+- Theo ui-copy21/T5.49: nhắc mức thu/tắt tiếng lúc Bắt đầu, chỉ micro mặc định hệ thống có thể khácFirefox; giữ tới Bắt đầu sau, không tự đổi/bật. Hai lệnh wpctl chỉ chép trong guide, **chưa chạy**. Số100% không hệ số1,00; không có nhắc không chứng minh50%.
+- T5.50: thêm mục/mục lục nhật ký data/logs/turns-<ngày>.jsonl, cục bộ0600, số model/trạng thái/mốc/tiền, **không chữ hội thoại/hình/âm thanh**. Đây là nguồn QA, không thay hóa đơn/chấm nội dung; nhiều dòng cập nhật không phải nhiều lượt. Không đọc log thật trong task.
+- **T5.43:** đủ tài liệu từ2aa0877 đã pick **738a153**, file hiện main vẫn nguyên; không thiếu trong phạm vi16mục/bằng chứng/phần còn lại/chủ dự án. Theo giao12:36, đã sửa **đúng dòng T5.43** ở TASKS cây chính doing→done kèm bằng chứng, để lead tự commit; không đánh dấu GĐ3/GĐ4 đã nghiệm thu.
+- Đã kiểm link/mục lục/câu chốt/lệnh hiển thị/phạm vi/diff/show; worktree sạch, không stage điều phối. Không app/API/GPU/8770/Firefox/smoke/test nặng/wpctl/model; chi phí **0đ**. Giữ máy yên tới lead báo xong G2.
+- Tiếp: báo lead pick riêng **98a2181**, báo TASKS T5.43 đã chốt, chờ review. Lệnh kiểm: `git show --check 98a2181`.
+
+## T5.52 xong (2026-10-23 12:30:35 +0700)
+
+- Commit **ce50b69185d8435c53e1db3647bbaf88894cea9c**, chỉ **docs/spec/g2-owner-session.md**, hash riêng sau T5.46/T5.49. Nền file trùng main trước sửa; đối chiếu main **12607c76b359771b06e4a2325d5531a3c8a56592**. Không merge toàn nhánh, không sửa code/config/raw/điều phối trong worktree.
+- Cập nhật thường **Haiku 5.5**, nghĩ kỹ **Haiku 4.5**, hedge cùng model từng nhóm; max **240 token** theo T4.103, H5.5 thinking disabled. Dòng mục 1 Haiku4.5 cho mọi lượt đã bỏ; không còn T4.60 chưa khả dụng/B16 là hiện trạng. Lời nghĩ kỹ theo thinking_deep/cấu hình thực, mặc định khác model nên “Đang nghĩ kỹ…”. Không áp số H/I ở160token cho toàn main240 mới.
+- Nguồn QA **T5.50 b041a6c**, đọc schema README, **không đọc log thật**: data/logs/turns-<YYYY-MM-DD>.jsonl, file0600/thưmục0700, append, không text/ảnh. Ghép session_id+turn/mã thẻ, cost cuối không cộng trùng, mốc timing/turn_timing có thể tới muộn; at_ms là lúc ghi không phải playback. Log thiếu/mốc null không tự chấm đạt; vẫn ghép ping/hiệu chỉnh thiết bị và usage-shop.
+- WER chính thức cũ **16,09% chưa đạt**, dẫn g2-wer-remeasure/T5.46: đủ30câu cũ, kiểm **50% trước đọc**, capture_volume, hotwords tắt ở lượt chính/thử riêng, tự mời tối đa2 khi STT loại/giữattempts, overall chính thức và as_app chỉ chẩn đoán. Không chép lời nhận dạng vào repo; giữ quy tắc dữ liệu mẫu/quyền riêng tư, 5giây/gửi ngay và L-21.
+- Lời nhắc mức thu T5.49 chỉ mô tả có điều kiện khi bản code đã gộp, không coi ui-copy được duyệt là UI đã chạy. Đã rà từ khóa sai cũ/link/khối lệnh/phạm vi/diff/show; worktree sạch. Không chạy lệnh tài liệu, wpctl, API/GPU/8770/model/Firefox/smoke/test nặng, chi phí **0đ**.
+- Tiếp: gửi lead hash để cherry-pick riêng, chờ review; giữ máy yên sau reboot theo lead12:11 tới khi lead báo xong G2. T5.46 đã được duyệt/gộp12:21, T5.49 e7deb1a đã pick a41220c. Lệnh kiểm: `git show --check ce50b69`.
 
 ## T5.49 xong (2026-10-23 12:24:32 +0700)
 

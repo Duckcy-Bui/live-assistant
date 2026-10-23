@@ -1,9 +1,11 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 12:25:58 +0700
+Cập nhật: 2026-10-23 12:38:02 +0700
 
 ## Đang làm
-T5.51 (lead 12:22/12:26): nhánh GỘP `la-frontend-g2-batch` (worktree .worktrees/la-frontend-g2-batch), từ main b041a6c + cherry-pick -x T5.44/T5.48/T5.49 (7 commit, không xung đột), HEAD 57ddbe4. Lead 12:26: gộp TRƯỚC G2 hỏi đáp; đang áp ui-copy 21, chạy pytest app mở cổng tạm (trừ test_voice_that) và smoke-ws/a11y headless. Thấy 8770 mở hoặc wer_session chạy thì dừng ngay.
+T5.54 xong `60d7ce2` (test_turn_log_qa, parser QA không diagnostics), chờ lead gộp; la-qa đã nhận, giữ TIMES như cũ. Không làm dở việc nào.
+
+Không làm dở việc nào. T5.44/T5.48/T5.49/T5.50/T5.51 đã gộp main (5d03f8b, lead 12:31, kèm voice 37e1da4/91ea3e2). Nhánh la-frontend = main; bản cũ ở backup/la-frontend-truoc-g2. Đang chờ G2: máy yên (không GPU/8770/API/Firefox/test nặng). Worktree .worktrees/la-frontend-g2-batch còn giữ (có symlink .venv), xoá khi lead cho.
 
 T5.50 (lead 12:18, gấp): XONG `b9320ae` trên nhánh RIÊNG `la-frontend-t5.50` (worktree .worktrees/la-frontend-t5.50, từ main 7e3b415). Log JSONL data/logs/turns-<ngày>.jsonl; schema ở server/app/README.md. Test `pytest server/app/tests/test_turn_log.py` (4, không cổng). Chờ lead review/gộp.
 
