@@ -23,6 +23,21 @@ from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 
 log = logging.getLogger("la.app")
 SILENT_METHODS = ("onended", "not_playing", "timeout")   # T5.48, web/player.js
+MIC_LEVEL_EXPECTED = 0.5        # L-20: mức thu micro 50%
+
+
+def mic_level_msg(r: Any) -> dict | None:
+    """T5.49: tin `mic_level` cho trang từ kết quả hook voice `capture_level()` ({volume, muted, target}).
+    Không đọc được (None, sai kiểu, số lạ) thì None: trang không nhắc gì."""
+    if not isinstance(r, dict):
+        return None
+    v = r.get("volume")
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or not 0 <= v <= 10:
+        return None
+    muted = r.get("muted") if isinstance(r.get("muted"), bool) else None
+    vol = round(float(v), 2)
+    return {"type": "mic_level", "volume": vol, "muted": muted, "expected": MIC_LEVEL_EXPECTED,
+            "ok": vol == MIC_LEVEL_EXPECTED and muted is not True}
 
 
 # ---------- Cổng nối voice và brain ----------
@@ -426,6 +441,24 @@ class AppSession:
         await self.send({"type": "session_start", "by": by})
         await self.send({"type": "controls", **self.controls, "by": by})
         await self.send({"type": "state", "state": "idle", "turn": None, "t_ms": P.now_ms()})
+        t = asyncio.create_task(self._send_mic_level())
+        self._tasks.add(t)
+        t.add_done_callback(self._tasks.discard)
+
+    async def _send_mic_level(self) -> None:
+        """T5.49: lúc Bắt đầu phiên, đọc mức thu micro qua hook tuỳ chọn của voice (wpctl, chỉ đọc) ở luồng riêng
+        rồi báo trang. Voice không có hook, đọc lỗi hoặc phiên đã dừng thì không gửi. Không bao giờ đổi mức thu."""
+        fn = getattr(self.voice, "capture_level", None)
+        if not callable(fn):
+            return
+        try:
+            r = await asyncio.to_thread(fn)
+        except Exception as e:  # voice lỗi thì coi như không đọc được
+            log.warning("capture_level lỗi: %s", type(e).__name__)
+            return
+        m = mic_level_msg(r)
+        if m is not None and self.active:
+            await self.send(m)
 
     async def _apply_page_state(self, msg: dict, by: str) -> None:
         """Lấy controls/sharing từ hello hoặc session_start; trang biết thật thiết bị đang ra sao."""

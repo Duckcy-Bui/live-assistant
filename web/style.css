@@ -86,6 +86,8 @@ details .luoi { margin-top: 12px; }
 .gioi-thieu li { margin: 2px 0; }
 #den-chi-phi-them { flex-basis: 100%; }
 #den-tran-tien { flex-basis: 100%; color: var(--do); font-weight: 600; }
+.nhac-muc-thu { border: 1px solid var(--do); border-radius: 6px; padding: 6px 8px; }
+#muc-thu-lenh { user-select: all; overflow-wrap: anywhere; }
 button.nhac { outline: 3px solid var(--nhan); outline-offset: 2px; }
 #ghi-nho label { display: block; margin: 6px 0; }
 #ghi-nho input, #ghi-nho textarea, #ghi-nho select { font: inherit; padding: 4px 6px; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: var(--chu); max-width: 100%; }

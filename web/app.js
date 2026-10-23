@@ -12,6 +12,7 @@ import { taoCaiDat } from './settings.js';
 import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from './canh-bao-tien.js';
+import { nhacMucThu } from './mic-level.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -1062,6 +1063,16 @@ const ketNoi = new KetNoi({
       case 'keep_awake':
         nhanGiuThuc(m);
         break;
+      case 'mic_level': {
+        // T5.49: mức thu micro máy chủ đọc lúc Bắt đầu phiên; giữ tới lần Bắt đầu sau. Trang không tự đổi mức.
+        const n = nhacMucThu(m);
+        $('muc-thu-chu').textContent = n?.chu ?? '';
+        $('muc-thu-lenh').textContent = n?.lenh ?? '';
+        $('muc-thu').hidden = !n;
+        dem.mucThu = { volume: m.volume, muted: m.muted ?? null, nhac: !!n };
+        if (n) nhatKy(`Mức thu micro: ${Math.round(m.volume * 100)}%${m.muted ? ' (tắt tiếng)' : ''}.`);
+        break;
+      }
       case 'settings_result':
         caiDat.nhanKetQua(m);
         veModel();

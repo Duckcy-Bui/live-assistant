@@ -255,6 +255,12 @@ class FakeVoice:
     def voice_catalog(self) -> list[dict]:
         return [dict(g) for g in self.GIONG_GIA]
 
+    # T5.49: mức thu micro giả (bản thật đọc wpctl ở voice). Test đổi giá trị này; None = không đọc được.
+    MUC_THU_GIA: dict | None = {"volume": 0.5, "muted": False, "target": "@DEFAULT_AUDIO_SOURCE@"}
+
+    def capture_level(self) -> dict | None:
+        return dict(self.MUC_THU_GIA) if self.MUC_THU_GIA is not None else None
+
     def apply_settings(self, changes: dict) -> set[str]:
         if "tts_voice" in changes:
             self.tts_voice = changes["tts_voice"]
