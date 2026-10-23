@@ -893,3 +893,11 @@ git status --short --branch
 - 2026-10-23T23:54:16+07:00 — XONG câu ee6a8f5 theo lead/frontend 23:52: cb6ff13cc068cd0d61ba0932ccb24ecab897219a, chỉ android-ui-copy.md mục 3/6 (+9/−1). Chốt nguyên văn lời mời kiểm một câu và nút Thử lại; điều kiện gói/quyền/bật nghe, chưa câu thử chưa báo sẵn sàng. Đồng bộ nghỉ nghe khi trợ lý nói, lỗi quyền micro và hai thông báo Dừng chia sẻ/Dừng phiên. NFC/câu chốt/diff đạt, worktree sạch; đã gửi frontend + lead qua Herdr, ô nhập không còn tin chưa gửi, chưa coi là đã review. Không code/build/test runtime/A06/adb/API/GET/GPU, 0đ; giữ lệnh qua đêm.
 - Bước tiếp: lead review/cherry-pick cb6ff13, frontend áp mục 3/6; chưa có kiểm runtime A06 từ PO. Nháp báo cáo sáng status/morning-report-20261024.md vẫn 33 dòng, chưa gửi, cần lead cập nhật việc sau mốc 23:51 trước khi gửi.
 - Kiểm đọc: `git show --check --stat cb6ff13cc068cd0d61ba0932ccb24ecab897219a`. Chờ việc offline mới; không tự cấp GO hoặc dùng điện thoại qua đêm.
+
+- 2026-10-23T23:55:58+07:00 — BẮT ĐẦU cập nhật duy nhất cột trạng thái T6.2/T6.3 trong TASKS.md cây chính theo lead 23:55; giữ mô tả/người làm/cột bằng chứng. Đối chiếu hash A2/A3 và P2 PhienNghe #2; chỉ đọc Git/tài liệu, không API/A06/adb/GPU/test.
+
+## 2026-10-23T23:57:11+07:00 — Trạng thái Android T6.2/T6.3 đã cập nhật
+
+- 2026-10-23T23:57:11+07:00 — XONG cập nhật TASKS.md cây chính theo lead 23:55: chỉ hai ô Trạng thái T6.2 (dòng 243) và T6.3 (dòng 244). T6.2 ghi màn hình ĐẠT phần đã đo da7da35, giọng 9115775/9944b3d còn thiếu WER thật/chạy lại/pin. T6.3 ghi a56a659/8104bc4, QA dd34273 đúng phạm vi 46 lõi + 4 ảnh bản v1, số 84 test v2 là brain báo; UI ae1291a/CongDoc 7b31167/63dd86b và P2 PhienNghe #2 còn mở. Đã đối chiếu 9 hash tồn tại, kiểm giữ nguyên mô tả/người làm/cột bằng chứng và mọi dòng khác, đọc lại/NFC đạt. Không commit file điều phối; worktree la-po sạch. Chỉ tài liệu, không test/API/GET/A06/adb/GPU.
+- Tiếp: báo lead hai dòng đã sửa, lead tự commit file điều phối. QA cần kiểm lại bản voice sửa P2 #2 và v2 Kotlin; chờ nối máy sáng mới thử thiết bị. Không lấy trạng thái này làm GO hoặc nghiệm thu A3.
+- Kiểm đọc: `sed -n '243,244p' /home/duckcy/work/live-assistant/TASKS.md`. Nháp báo cáo sáng giữ chưa gửi; PO chờ việc offline mới, không dùng A06/adb/API/GPU qua đêm.

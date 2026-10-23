@@ -388,3 +388,5 @@
 - 2026-10-23T23:50:50+07:00 DONE A3 review a56a659a251b4bd62c036fd4452805c029c8d225: ĐẠT lõi JVM, commit QA dd34273d1b1991c4899bd3379b667e4de2353562. Gradle offline 50PASS=36vectorv1+10invariant+4ảnh, fail/error/skip0,10s. Fixture13kiểmSHA/byte/profiles khớp;SQLite chỉ compile, chưa runtime/A4/v2Kotlin. Không adb/GPU/API/key thật. Báo cáo bench/ANDROID-A3-BRAIN-REVIEW.md + evidence.
 
 - 2026-10-23T23:52:11+07:00 START review giọng Android A3: ghim d427cfc44af19d72368bbe6f33f6dff5e85b50ba (0de8ef7→05b118e→d427cfc), checkout QA .scratch/avoi. Đang JVM offline và rà CatCau/MayGoi/ChonGiong/DocTheoDoan/PhienNghe; không adb/API/GPU.
+
+- 2026-10-23T23:56:36+07:00 BLOCKED gộp module giọng A3: P2 LOI tự resume đã đóng bằng63dd86b (probe1PASS); P2 mất hẹn chốt sau CoTieng→no_match/finalrỗng còn mở (probe2FAIL/20s), đã gửi lead+voice. Full JVM63 29PASS/7s, fixture1284 sinhRAMkhớpSHA8200a71f; không nhận fullgreen là đóng ca âm.

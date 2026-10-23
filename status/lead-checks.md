@@ -612,3 +612,4 @@
 - 23:54 qa P2 thứ 2 PhienNghe d427cfc: tiếng động hủy hẹn im, no_match/final rỗng không khôi phục → câu treo vô hạn (2 probe turns=[]) → voice sửa.
 - 23:55 la-android-a3-ui ae1291a (+CongDoc, sửa P2 #1; 52 test, lint 0 lỗi). Chờ voice: khoá recognizer chung + P2 #2 PhienNghe.
 - 23:55 cron: frontend soạn runbook máy sáng + script pin 30 phút; po đã soạn báo cáo sáng?
+- 23:57 po cập nhật trạng thái T6.2/T6.3 TASKS.md.
