@@ -276,3 +276,4 @@
 - 14:37 gộp T5.79 audit; giao po T5.84 câu hỏi luật G2-03.
 - 14:38 chủ dự án: G2-03 = a → L-51; giao brain T5.85.
 - 14:39 brain: cursor-only frame làm observe bỏ lượt (digest JPEG) → T5.86 trước T5.30.
+- 14:39 gộp click_sim 91a9a9d (voice 5774943). Watchdog: 5/5 chạy.
