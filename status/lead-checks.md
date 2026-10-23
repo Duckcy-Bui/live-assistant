@@ -625,3 +625,4 @@
 - 10-24 00:04 qa module giọng A3 ĐẠT JVM tới a4ae040 (06fb3a1, 38 PASS, R1–R3 đóng) → gộp báo cáo main. qa chờ hash sửa stream của brain.
 - 10-24 00:05 cron: voice delta stream 6adae6b (40/0) giữ ngoài APK sáng; po soạn câu lỗi trả lời Android; brain sửa stream V1/V2; qa chờ; frontend đang chạy.
 - 10-24 00:06 qa P2 sơ bộ stream 0f0a948: message_delta thiếu usage vẫn gán source=message_delta → mất fallback output từ message_start, có thể known output 0 (tính thiếu tiền) → brain.
+- 10-24 00:08 po nháp câu lỗi trả lời Android 884df19 gộp main (NHÁP, chờ bảng mã brain).
