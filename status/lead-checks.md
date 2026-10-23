@@ -272,3 +272,4 @@
 - 14:31 GO GPU frontend test_voice_that (la-post-g2); voice tránh GPU.
 - 14:34 gộp T5.82 calibration b9d968c (qa f6a3a62; qa gửi PLACEHOLDER lần 2, đã nhắc dùng git rev-parse).
 - 14:36 GỘP la-post-g2 → main db8b86c (cherry-pick 23 commit, test CPU app 141/brain 344/JS 86 trên bản ghép; frontend smoke 109/109, a11y 20/20, app đủ GPU 142). T5.67 → 6325950. Calibration chưa đạt → qa sửa PSR.
+- 14:37 cron: 5/5 working (voice đưa nhánh về main, brain T5.79, frontend T5.76-r, po T5.80, qa T5.81 + sửa click PSR). GPU trống.
