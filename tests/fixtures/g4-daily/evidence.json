@@ -29,7 +29,8 @@
         "shop_vnd": 300,
         "unknown_vnd": 0
       },
-      "disruptions": []
+      "disruptions": [],
+      "version_config_reviewed": true
     }
   }
 }

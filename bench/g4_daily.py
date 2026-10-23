@@ -1,7 +1,6 @@
 """T5.67: một dòng/ngày GĐ4 từ health/turns/trial + bằng chứng QA. Chỉ đọc, không mạng/model."""
 import argparse
 from collections import Counter
-from datetime import datetime
 import hashlib
 import json
 import math
@@ -56,7 +55,9 @@ def read_logs(folder,prefix):
             except (ValueError,RecursionError):e=None
             ok=isinstance(e,dict) and type(e.get('v')) is int and e['v']==1 and finite(e.get('at_ms'))
             if ok and prefix=='trial':
-                ok=e.get('event') in TRIAL_EVENTS and (e['event']!='rescue' or e.get('rescue') in RESCUES)
+                ok=(isinstance(e.get('event'),str) and e['event'] in TRIAL_EVENTS
+                    and (e.get('session_id') is None or isinstance(e['session_id'],str))
+                    and (e['event']!='rescue' or isinstance(e.get('rescue'),str) and e['rescue'] in RESCUES))
             if ok and prefix=='turns':ok=e.get('type') in ('assistant_done','cost') and isinstance(e.get('session_id'),str)
             if not ok:bad.append(dict(file=path.name,line=line_number));continue
             events.append(e)
@@ -74,22 +75,37 @@ def read_health(folder):
     return events,bad,sources
 
 
-def trial_day(events,day,review):
-    d0,d1=H.day_bounds(day);opened={};intervals=[];vision=False;issues=[]
+def trial_day(events,day,review,stops=()):
+    d0,d1=H.day_bounds(day);opened=None;members=set();intervals=[];unconfirmed=[];vision=False;issues=[]
     allowed=review.get('session_ids')
     scope=set(allowed) if isinstance(allowed,list) and all(isinstance(x,str) for x in allowed) else None
+    def close(end,cut=False,vision_end=False):
+        nonlocal opened,vision
+        start=opened;opened=None
+        if end>start['at_ms']:
+            for member in (scope or members):
+                (unconfirmed if cut else intervals).append(dict(session_id=member,start=start['at_ms'],end=end))
+            if end>d0 and start['at_ms']<d1:
+                if not cut:vision|=start.get('vision')=='on' or vision_end
+                if cut:issues.append('use_interval_cut_unconfirmed')
+        else:issues.append('inverted_use_interval')
     for e in events:
         sid=e.get('session_id')
         if not isinstance(sid,str) or not sid or (scope is not None and sid not in scope):continue
-        if e['event']=='use_start':opened.setdefault(sid,e)
-        elif e['event']=='use_stop' and sid in opened:
-            start=opened.pop(sid)
-            if e['at_ms']>start['at_ms']:
-                intervals.append(dict(session_id=sid,start=start['at_ms'],end=e['at_ms']))
-                if (start.get('vision')=='on' or e.get('vision')=='on') and e['at_ms']>d0 and start['at_ms']<d1:vision=True
-            else:issues.append('inverted_use_interval')
-    open_ids=[sid for sid,e in opened.items() if e['at_ms']<d1]
-    for sid in open_ids:issues.append('unclosed_use_interval')
+        if opened is not None:
+            stop=next((x for x in stops if opened['at_ms']<x<=e['at_ms']
+                       and (x<e['at_ms'] or e['event']!='use_stop')),None)
+            if stop is not None:close(stop,cut=True)
+        if opened is not None:members.add(sid)
+        if e['event']=='use_start' and opened is None:
+            opened=e;members={sid}
+        elif e['event']=='use_stop' and opened is not None:
+            close(e['at_ms'],vision_end=e.get('vision')=='on')
+    if opened is not None:
+        stop=next((x for x in stops if x>opened['at_ms']),None)
+        if stop is not None:close(stop,cut=True)
+    open_ids=sorted(members) if opened is not None and opened['at_ms']<d1 else []
+    if open_ids:issues.append('unclosed_use_interval')
     relevant=[e for e in events if d0<=e['at_ms']<d1 and (scope is None or e.get('session_id') in scope)]
     rescue=Counter(e['rescue'] for e in relevant if e['event']=='rescue')
     none=[e['at_ms'] for e in relevant if e['event']=='rescue_none']
@@ -97,18 +113,21 @@ def trial_day(events,day,review):
     if none and prior and max(none)>min(prior):issues.append('rescue_none_conflicts_with_recorded_rescue')
     zero_checked=bool(none) and not prior
     have=bool(relevant) or any(x['end']>d0 and x['start']<d1 for x in intervals)
-    return dict(status='OBSERVED' if have else 'UNRUN',intervals=intervals,
+    checked=zero_checked or review.get('manual_actions_complete') is True
+    def count(kinds):
+        n=sum(rescue[k] for k in kinds)
+        return n if n or (have and checked) else None
+    return dict(status='OBSERVED' if have else 'UNRUN',intervals=intervals,unconfirmed_intervals=unconfirmed,
         closed_use=clipped([(x['start'],x['end']) for x in intervals],day),open_sessions=open_ids,
-        manual_server_restarts=sum(rescue[k] for k in ('ctrl_c','restart_service')) if prior or zero_checked else None,
-        reboot_rescues=rescue['reboot'] if prior or zero_checked else None,
-        other_interventions=sum(rescue[k] for k in ('reload_page','reopen_firefox','other')) if prior or zero_checked else None,
+        manual_server_restarts=count(('ctrl_c','restart_service')),reboot_rescues=count(('reboot',)),
+        other_interventions=count(('reload_page','reopen_firefox','other')),
         rescues_by_kind=dict(rescue),zero_checked=zero_checked,
         trial_incidents=sum(e['event']=='incident' for e in relevant),vision_observed=vision,issues=issues)
 
 
-def turns_day(events,day,intervals):
+def turns_day(events,day,intervals,session_ids=None):
     d0,d1=H.day_bounds(day);rows={};daily_cost=[]
-    selected={r['session_id'] for r in intervals}
+    selected={r['session_id'] for r in intervals} if session_ids is None else session_ids
     for e in events:
         sid,turn=e.get('session_id'),e.get('turn')
         if not isinstance(sid,str) or sid not in selected:continue
@@ -183,27 +202,37 @@ def daily(day,health_events,trial_events,turn_events,review=None,policy=None,bad
     review=review or {};policy=policy or {};bad=bad or []
     decisions,unresolved=policy_state(policy);missing=[];failed=[]
     if unresolved:missing.append('unchosen_policy:'+','.join(unresolved))
-    if not review.get('confirmed'):missing.append('day_review_not_confirmed')
-    tr=trial_day(trial_events,day,review)
+    if review.get('confirmed') is not True:missing.append('day_review_not_confirmed')
+    scope=review.get('session_ids')
+    if not(isinstance(scope,list) and scope and all(isinstance(s,str) and s for s in scope)):
+        missing.append('session_scope_unconfirmed')
+    if not isinstance(scope,list):scope=[e['session_id'] for e in trial_events if isinstance(e.get('session_id'),str)]
+    runs={H.run_key(e) for e in health_events if e.get('session_id') in scope}
+    he=[e for e in health_events if H.run_key(e) in runs and (not e.get('session_id') or e.get('session_id') in scope)]
+    timeline=H.timeline(he,None)
+    stops=sorted([e['at_ms'] for e in he if e['event'] in ('server_start','server_stop','session_stop','session_expired')]
+                 +[r['end_at'] for r in timeline['runs'] if r['end'] not in ('stop','running')])
+    tr=trial_day(trial_events,day,review,stops)
     if tr['status']=='UNRUN':missing.append('trial_UNRUN')
     missing.extend(tr['issues'])
     intervals=tr['intervals'];sids={x['session_id'] for x in intervals}
-    runs={H.run_key(e) for e in health_events if e.get('session_id') in sids}
-    he=[e for e in health_events if H.run_key(e) in runs and (not e.get('session_id') or e.get('session_id') in sids)]
-    health=H.summarize_day(he,H.timeline(he,None),day)
+    health=H.summarize_day(he,timeline,day)
     if health['no_data']:missing.append('health_UNRUN')
     if sids-{e.get('session_id') for e in he if isinstance(e.get('session_id'),str)}:missing.append('health_missing_session_scope')
     if bad:missing.append('invalid_source_lines')
-    turns=turns_day(turn_events,day,intervals)
+    turns=turns_day(turn_events,day,intervals,scope)
     if not turns['real_asked']:missing.append('no_confirmed_real_turns')
-    if not review.get('turns_complete'):missing.append('turn_coverage_unconfirmed')
+    if review.get('turns_complete') is not True:missing.append('turn_coverage_unconfirmed')
     if turns['incomplete'] or turns['ambiguous_without_final']:missing.append('incomplete_turn_evidence')
     d0,d1=H.day_bounds(day)
-    disruptions=[e for e in review.get('disruptions',[]) if e.get('confirmed') is True and finite(e.get('at_ms')) and d0<=e['at_ms']<d1]
+    disruptions=[]
+    for e in review.get('disruptions',[]):
+        if e.get('confirmed') is not True or not finite(e.get('at_ms')):continue
+        start,end=e.get('started_ms'),e.get('ended_ms')
+        overlaps=(finite(start) and start<d1 and (not finite(end) or end>d0))
+        if d0<=e['at_ms']<d1 or overlaps:disruptions.append(e)
     spans=[];unknown=0;automatic=0;net_recovery=[];unknown_recovery=0
     for e in disruptions:
-        at=e.get('at_ms')
-        if not finite(at) or not d0<=at<d1:continue
         automatic+=e.get('automatic') is True
         start,end=e.get('started_ms'),e.get('ended_ms')
         if finite(start) and finite(end) and end>=start:spans.append((start,end))
@@ -219,13 +248,15 @@ def daily(day,health_events,trial_events,turn_events,review=None,policy=None,bad
     use=subtract(tr['closed_use'],spans)
     minutes=seconds(use)/60 if tr['closed_use'] or review.get('usage_complete') is True else None
     if tr['status']=='UNRUN':minutes=None
-    if not review.get('usage_complete'):missing.append('usage_coverage_unconfirmed')
-    if not review.get('manual_actions_complete'):missing.append('manual_coverage_unconfirmed')
-    if not review.get('incidents_complete'):missing.append('incident_coverage_unconfirmed')
+    if review.get('usage_complete') is not True:missing.append('usage_coverage_unconfirmed')
+    if review.get('manual_actions_complete') is not True:missing.append('manual_coverage_unconfirmed')
+    if review.get('incidents_complete') is not True:missing.append('incident_coverage_unconfirmed')
     if unknown or unknown_recovery:missing.append('unknown_disruption_duration_or_recovery')
-    if (health['errors'] or health['unclean_restarts'] or health['heartbeat_gaps']) and review.get('health_signals_reviewed') is not True:
+    if (health['errors'] or health['unclean_restarts'] or health['heartbeat_gaps'] or health['ws_reconnects']
+            or health['disconnect_reasons']) and review.get('health_signals_reviewed') is not True:
         missing.append('health_signals_not_classified')
     if tr['trial_incidents'] and review.get('trial_notes_reviewed') is not True:missing.append('trial_incident_impact_unclassified')
+    if turns['turn_errors'] and review.get('turn_errors_reviewed') is not True:missing.append('turn_error_impact_unclassified')
     if (tr['manual_server_restarts'] or 0)>0:failed.append('confirmed_manual_server_restart')
     if tr['manual_server_restarts'] is None:missing.append('manual_restart_zero_not_confirmed')
     if decisions['Q1']!='chưa chốt' and day not in decisions['Q1']['working_days']:missing.append('day_not_registered')
@@ -241,9 +272,22 @@ def daily(day,health_events,trial_events,turn_events,review=None,policy=None,bad
                     if not decisions['Q2']['allow_normal_reboot']:failed.append('normal_reboot_breaks_trial')
                     elif e.get('automatic_restore') is not True:missing.append('normal_reboot_restore_not_proven')
                 else:missing.append('reboot_purpose_unclassified')
-    if decisions['Q3']!='chưa chốt' and (tr['other_interventions'] or 0)>decisions['Q3']['max_other_interventions']:
+    classified=review.get('other_action_classifications',{})
+    generic=tr['rescues_by_kind'].get('other',0)
+    values=('page_rescue','worker_rescue','planned_change','ordinary_action')
+    classified_ok=classified.get('confirmed') is True and all(type(classified.get(k)) is int and classified[k]>=0 for k in values) and sum(classified[k] for k in values)==generic
+    if generic and not classified_ok:missing.append('generic_other_action_unclassified')
+    q3_count=sum(tr['rescues_by_kind'].get(k,0) for k in ('reload_page','reopen_firefox'))
+    if classified_ok:q3_count+=classified['page_rescue']+classified['worker_rescue']
+    if decisions['Q3']!='chưa chốt' and q3_count>decisions['Q3']['max_other_interventions']:
         failed.append('other_interventions_over_selected_limit')
+    if classified_ok and classified['worker_rescue'] and decisions['Q3']!='chưa chốt':
+        worker_rule=decisions['Q3'].get('worker_restart_fails')
+        if worker_rule is True:failed.append('confirmed_worker_restart')
+        elif worker_rule is not False:missing.append('worker_restart_policy_unset')
     changes=review.get('planned_changes',[])
+    if review.get('version_config_reviewed') is not True:missing.append('version_config_not_reviewed')
+    if classified_ok and classified['planned_change'] and not changes:missing.append('planned_other_change_not_linked')
     if len(health['commits'])>1 and not changes:missing.append('version_change_unclassified')
     if changes and decisions['Q4']!='chưa chốt':
         if not decisions['Q4']['allow_registered_changes']:failed.append('version_or_config_changed')
@@ -274,20 +318,25 @@ def daily(day,health_events,trial_events,turn_events,review=None,policy=None,bad
         if financial['unknown_vnd']>0:missing.append('unsettled_money')
     else:missing.append('money_not_reconciled_after_drain')
     status='không đạt' if failed else 'chưa đủ bằng chứng' if missing else 'đạt'
-    turns_known=bool(turns['real_asked']) or bool(turn_events and sids and review.get('turns_complete'))
-    return dict(schema_version=1,day=day,status=status,scope='một ngày; không thay nghiệm thu ba ngày',
+    turns_known=bool(turns['real_asked']) or bool(turn_events and sids and review.get('turns_complete') is True)
+    return dict(schema_version=1,day=day,status=status,acceptance='unassessed',scope='một ngày; không thay nghiệm thu ba ngày',
         real_use_minutes=round(minutes,3) if minutes is not None else None,real_use_intervals=use,
+        real_use_minutes_complete=review.get('usage_complete') is True and review.get('incidents_complete') is True
+            and not tr['issues'] and not unknown and tr['status']!='UNRUN',
+        unconfirmed_use_intervals=[x for x in tr['unconfirmed_intervals'] if x['end']>d0 and x['start']<d1],
         real_turns=turns['real_asked'] if turns_known else None,with_reply=turns['with_audio_reply'] if turns_known else None,
         turn_errors=turns['turn_errors'] if turns_known else None,interrupted_turns=turns['interrupted'] if turns_known else None,
         turn_counts=turns,manual_restart_confirmed=tr['manual_server_restarts'],reboot_rescues=tr['reboot_rescues'],
-        other_manual_interventions=tr['other_interventions'],automatic_recoveries=automatic if review.get('incidents_complete') else None,
-        downtime_known_s=round(seconds(spans),3) if spans or review.get('incidents_complete') else None,
-        downtime_unknown=unknown if review.get('incidents_complete') else None,unknown_network_recovery=unknown_recovery,
+        other_manual_interventions=tr['other_interventions'],automatic_recoveries=automatic if review.get('incidents_complete') is True else None,
+        downtime_known_s=round(seconds(spans),3) if spans or review.get('incidents_complete') is True else None,
+        downtime_unknown=unknown if review.get('incidents_complete') is True else None,unknown_network_recovery=unknown_recovery,
+        network_recovery_s=net_recovery,
         health_signals=dict(app_errors=health['errors'] if not health['no_data'] else None,
             unclean_restarts=health['unclean_restarts'] if not health['no_data'] else None,
             ws_reconnects=health['ws_reconnects'] if not health['no_data'] else None,
             heartbeat_gaps=health['heartbeat_gaps'] if not health['no_data'] else None,no_data=health['no_data']),
         money=money,trial_status=tr['status'],policies=decisions,missing=sorted(set(missing)),failed=sorted(set(failed)),
+        source_issues=bad,
         limitations=['Có đáp dựa trên ACK/mốc phát, không tự chấm nội dung đúng.',
                      'ws_reconnect không tự chứng minh phục hồi tự động hoặc mốc mạng có lại.',
                      'Phút dùng thật lấy từ trial đã đóng, trừ gián đoạn có bằng chứng; không lấy uptime.'])
@@ -309,10 +358,24 @@ def main():
         row=daily(day,he,te,ue,review.get('days',{}).get(day,{}),policy,
                   tbad+ubad+hbad)
         row['sources_sha256']=sources
+        row['policy_sha256']=hashlib.sha256(args.policy.read_bytes()).hexdigest() if args.policy else None
+        row['evidence_sha256']=hashlib.sha256(args.evidence.read_bytes()).hexdigest() if args.evidence else None
         if args.format=='jsonl':lines.append(json.dumps(row,ensure_ascii=False,allow_nan=False))
         else:
             value=lambda x:'UNRUN' if x is None else str(x)
-            lines.append(f"{day} | phút thật={value(row['real_use_minutes'])} | lượt/đáp/lỗi={value(row['real_turns'])}/{value(row['with_reply'])}/{value(row['turn_errors'])} | restart tay={value(row['manual_restart_confirmed'])} | tay khác={value(row['other_manual_interventions'])} | tự phục hồi={value(row['automatic_recoveries'])} | gián đoạn biết/chưa biết={row['downtime_known_s']}s/{value(row['downtime_unknown'])} | app/unknown={value(row['money']['app_today_vnd'])}/{value(row['money']['unknown_today_vnd'])}đ | {row['status']} | Q1–Q5="+','.join(q+':'+('chưa chốt' if row['policies'][q]=='chưa chốt' else 'đã nhập') for q in QUESTIONS))
+            app_errors=row['health_signals']['app_errors']
+            app_errors=sum(app_errors.values()) if app_errors is not None else None
+            downtime='UNRUN' if row['downtime_known_s'] is None else str(row['downtime_known_s'])+'s'
+            money=row['money']
+            columns=[day,f"phút thật={value(row['real_use_minutes'])}",
+                f"lượt/đáp/lỗi={value(row['real_turns'])}/{value(row['with_reply'])}/{value(row['turn_errors'])}",
+                f"restart tay={value(row['manual_restart_confirmed'])}",f"reboot cứu={value(row['reboot_rescues'])}",
+                f"tay khác={value(row['other_manual_interventions'])}",f"tự phục hồi={value(row['automatic_recoveries'])}",
+                f"gián đoạn biết/chưa biết={downtime}/{value(row['downtime_unknown'])}",f"lỗi app={value(app_errors)}",
+                f"app/unknown quan sát={value(money['app_today_vnd'])}/{value(money['unknown_today_vnd'])}đ",
+                f"ledger/shop/unknown cuối={value(money['ledger_final_vnd'])}/{value(money['shop_delta_vnd'])}/{value(money['unknown_final_vnd'])}đ",
+                money['status'],row['status'],'Q1–Q5='+','.join(q+':'+('chưa chốt' if row['policies'][q]=='chưa chốt' else 'đã nhập') for q in QUESTIONS)]
+            lines.append(' | '.join(columns))
     text='\n'.join(lines)+'\n'
     if args.out:
         path=args.out.absolute()

@@ -1,8 +1,7 @@
 """T5.67: chỉ JSONL giả, clock/math, stdout/file riêng; không ASGI/model/socket/API."""
 from copy import deepcopy
-import contextlib
 from datetime import datetime
-import io
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -22,6 +21,13 @@ def evidence():
 def trial(kind,seconds,**fields):return dict(v=1,event=kind,at_ms=BASE+seconds*1000,session_id='g4-fixture-real',**fields)
 
 class G4DailyTests(unittest.TestCase):
+    def test_fixture_manifest_pins_all_five_synthetic_sources(self):
+        rows=(F/'SHA256SUMS').read_text().splitlines()
+        self.assertEqual(len(rows),5)
+        for line in rows:
+            digest,name=line.split('  ',1)
+            self.assertEqual(hashlib.sha256((F/name).read_bytes()).hexdigest(),digest,name)
+
     def test_complete_synthetic_evidence_passes_selected_test_parameters(self):
         r=G.daily(*evidence())
         self.assertEqual(r['status'],'đạt');self.assertEqual((r['real_use_minutes'],r['real_turns'],r['with_reply']),(70,30,30))
@@ -41,13 +47,16 @@ class G4DailyTests(unittest.TestCase):
 
     def test_open_interval_not_extended_to_health_stop_or_now(self):
         e=evidence();e[2]=[x for x in e[2] if x['event']!='use_stop'];r=G.daily(*e)
-        self.assertIn('unclosed_use_interval',r['missing']);self.assertEqual(r['status'],'chưa đủ bằng chứng')
+        self.assertIn('use_interval_cut_unconfirmed',r['missing']);self.assertEqual(r['status'],'chưa đủ bằng chứng')
+        self.assertEqual(len(r['unconfirmed_use_intervals']),1)
         self.assertEqual(r['real_use_minutes'],0) # chỉ tổng lowerbound khoảng đã đóng, không đổ70phút uptime vào.
+        self.assertEqual(r['money']['app_today_vnd'],300) # vẫn giữ tiền của SID thật, dù phút chưa xác nhận.
 
     def test_overlap_sessions_union_and_midnight_clip(self):
         events=[trial('use_start',0),trial('use_stop',4200),dict(trial('use_start',1800),session_id='second'),dict(trial('use_stop',5400),session_id='second')]
         t=G.trial_day(sorted(events,key=lambda x:x['at_ms']),DAY,{})
-        self.assertEqual(G.seconds(t['closed_use']),5400)
+        self.assertEqual(G.seconds(t['closed_use']),4200) # marker global: start lặp không mở thêm khoảng
+        self.assertEqual(G.seconds(G.union([(BASE,BASE+4200000),(BASE+1800000,BASE+5400000)])),5400)
         start=datetime.fromisoformat(DAY+'T23:50:00+07:00').timestamp()*1000
         events=[dict(trial('use_start',0),at_ms=start),dict(trial('use_stop',0),at_ms=start+1800000)]
         self.assertEqual(G.seconds(G.trial_day(events,DAY,{})['closed_use']),600)
@@ -74,7 +83,7 @@ class G4DailyTests(unittest.TestCase):
         self.assertIn('rescue_none_conflicts_with_recorded_rescue',r['missing'])
 
     def test_absence_of_rescue_records_is_not_zero_without_checked_none(self):
-        e=evidence();e[2]=[x for x in e[2] if x['event']!='rescue_none'];r=G.daily(*e)
+        e=evidence();e[2]=[x for x in e[2] if x['event']!='rescue_none'];e[4].pop('manual_actions_complete');r=G.daily(*e)
         self.assertIsNone(r['manual_restart_confirmed']);self.assertNotEqual(r['status'],'đạt')
 
     def test_reboot_and_other_interventions_use_explicit_policy_parameters(self):
@@ -146,6 +155,85 @@ class G4DailyTests(unittest.TestCase):
             p=Path(directory);(p/'trial-2026-10-23.jsonl').write_text('{bad}\n{"v":1')
             events,bad,_=G.read_logs(p,'trial');self.assertEqual(events,[]);self.assertEqual(len(bad),2)
             e=evidence();r=G.daily(*e,bad=bad);self.assertIn('invalid_source_lines',r['missing'])
+
+    def test_malformed_trial_identity_or_event_does_not_crash_or_hide_bad_line(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            path=Path(directory)/'trial-2026-10-23.jsonl'
+            rows=[dict(trial('use_start',0),session_id=[]),dict(trial('use_start',0),event=[]),
+                  trial('rescue',0,rescue=['ctrl_c']),dict(trial('use_start',0),v=True)]
+            path.write_text(''.join(json.dumps(x)+'\n' for x in rows))
+            events,bad,_=G.read_logs(path.parent,'trial')
+            self.assertEqual(events,[]);self.assertEqual(len(bad),4)
+
+    def test_disruption_from_previous_night_subtracted_from_second_day(self):
+        e=evidence();day_start=G.H.day_bounds(DAY)[0]
+        e[2]=[dict(trial('use_start',0,vision='on'),at_ms=day_start-600000),
+              dict(trial('use_stop',0,vision='on'),at_ms=day_start+4200000),trial('rescue_none',4220)]
+        incident=dict(confirmed=True,at_ms=day_start-120000,started_ms=day_start-120000,
+                      ended_ms=day_start+180000,automatic=True)
+        e[4]['disruptions']=[incident]
+        e[5]['Q5'].update(max_single_downtime_s=400,max_total_downtime_s=400)
+        r=G.daily(*e)
+        self.assertEqual(r['downtime_known_s'],180);self.assertEqual(r['real_use_minutes'],67)
+        self.assertEqual(r['automatic_recoveries'],1)
+        incident.pop('ended_ms');r=G.daily(*e)
+        self.assertEqual(r['downtime_unknown'],1);self.assertEqual(r['status'],'chưa đủ bằng chứng')
+
+    def test_late_next_day_cost_upserts_original_turn_without_new_question(self):
+        e=evidence();original=next(x for x in e[3] if x['type']=='cost' and x['turn']==1)
+        original['cost']['last']['unknown']=True
+        late=deepcopy(original);late['at_ms']=G.H.day_bounds('2026-10-24')[0]+1000
+        late['cost']['last']['unknown']=False;late['cost']['today']=999
+        e[3].append(late);r=G.daily(*e)
+        self.assertEqual(r['real_turns'],30);self.assertEqual(r['money']['unreconciled_turns'],0)
+        self.assertEqual(r['money']['app_today_vnd'],300)
+
+    def test_use_marker_survives_new_server_session_before_stop(self):
+        start=trial('use_start',0,vision='on')
+        stop=dict(trial('use_stop',4200,vision='on'),session_id='new-session')
+        t=G.trial_day([start,stop],DAY,{})
+        self.assertEqual(G.seconds(t['closed_use']),4200);self.assertEqual(t['open_sessions'],[])
+        self.assertEqual({x['session_id'] for x in t['intervals']},{'g4-fixture-real','new-session'})
+        question=dict(v=1,type='assistant_done',at_ms=BASE+100000,session_id='new-session',turn=1,
+                      model='claude-haiku-5-5',sentences_played=1,timing={'turn_final_ms':BASE+90000})
+        self.assertEqual(G.turns_day([question],DAY,t['intervals'])['real_asked'],1)
+
+    def test_health_stop_does_not_join_work_before_and_after_restart(self):
+        events=[trial('use_start',0,vision='on'),trial('use_stop',4200,vision='on')]
+        cut=G.trial_day(events,DAY,{},[BASE+1800000])
+        self.assertEqual(cut['closed_use'],[])
+        self.assertIn('use_interval_cut_unconfirmed',cut['issues'])
+        self.assertEqual(cut['unconfirmed_intervals'][0]['end'],BASE+1800000)
+        events.insert(1,trial('use_start',2400,vision='on'))
+        restart=G.trial_day(events,DAY,{},[BASE+1800000,BASE+2000000])
+        self.assertEqual(G.seconds(restart['closed_use']),1800)
+        self.assertEqual(len(restart['unconfirmed_intervals']),1)
+        # Mốc Nghỉ đúng lúc session_stop vẫn là khoảng đã xác nhận, không cắt nhầm.
+        same=G.trial_day([events[0],events[-1]],DAY,{},[BASE+4200000])
+        self.assertEqual(G.seconds(same['closed_use']),4200);self.assertEqual(same['issues'],[])
+
+    def test_generic_other_note_is_not_silently_classified_or_exempted(self):
+        e=evidence();e[2].append(trial('rescue',4220,rescue='other',note='PRIVATE-DONT-PARSE'))
+        r=G.daily(*e);self.assertEqual(r['other_manual_interventions'],1)
+        self.assertIn('generic_other_action_unclassified',r['missing'])
+        self.assertEqual(r['status'],'chưa đủ bằng chứng')
+        e[4]['other_action_classifications']=dict(confirmed=True,page_rescue=0,worker_rescue=1,planned_change=0,ordinary_action=0)
+        e[5]['Q3'].update(max_other_interventions=1,worker_restart_fails=True)
+        self.assertIn('confirmed_worker_restart',G.daily(*e)['failed'])
+
+    def test_insufficient_work_sample_is_not_made_up_with_uptime(self):
+        e=evidence();e[2]=[trial('use_start',0,vision='on'),trial('use_stop',600,vision='on'),trial('rescue_none',620)]
+        r=G.daily(*e);self.assertEqual(r['real_use_minutes'],10)
+        self.assertEqual(r['status'],'chưa đủ bằng chứng')
+        self.assertIn('insufficient_60min_30turn_sample',r['missing'])
+
+    def test_unreviewed_turn_error_or_version_change_cannot_pass(self):
+        e=evidence();e[3][0]['failed_segs']=[0]
+        self.assertIn('turn_error_impact_unclassified',G.daily(*e)['missing'])
+        e=evidence();e[4].pop('version_config_reviewed')
+        self.assertIn('version_config_not_reviewed',G.daily(*e)['missing'])
+        e[4]['planned_changes']=[dict(confirmed=True,registered=True)]
+        self.assertIn('version_or_config_changed',G.daily(*e)['failed'])
 
     def test_cli_one_line_per_day_jsonl_and_private_file(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
