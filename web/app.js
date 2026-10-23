@@ -1225,6 +1225,7 @@ const ketNoi = new KetNoi({
         if (!thamSo.get('canh_dai') && Number.isInteger(canh) && canh >= 320 && canh <= 2048) cfg.canhDaiToiDa = canh;
         const sel = $('ho-so');
         sel.textContent = '';
+        $('den-ho-so').textContent = m.profile?.name ?? '–';   // audit la-po C07
         for (const p of m.profiles ?? []) {
           sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
           tenHoSoMap[p.id] = p.name;
@@ -1480,6 +1481,7 @@ const ketNoi = new KetNoi({
         break;
       case 'profile':
         $('ho-so').value = m.id;
+        $('den-ho-so').textContent = m.name ?? '–';   // audit la-po C07: hồ sơ máy chủ đã xác nhận
         ghiNho.doiHoSoHoiThoai();
         thongBao(`Đã chuyển sang hồ sơ ${m.name}.`);
         break;
@@ -1549,7 +1551,7 @@ function trangThaiNho() {
       : luotMau !== null ? 'chuan_bi_mau' : trangThaiXuLy === 'thinking' ? 'chuan_bi' : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
     tai_nghe: $('tai-nghe').checked,
     nhin: trangThaiNhin(),
-    ho_so: $('ho-so').selectedOptions[0]?.text ?? null,
+    ho_so: $('den-ho-so').textContent === '–' ? null : $('den-ho-so').textContent,
     model: chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel),
     cau: nho.cau,
     tien: typeof c?.session === 'number'
@@ -1614,7 +1616,11 @@ function capNhatNut() {
   veNghe();
   veDai();
   // Tên cửa sổ chỉ hiện trên trang, không gửi đi.
-  $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${mh.tenNguon || 'cửa sổ đã chọn'}`;
+  // ui-copy 26 (audit la-po C06): ghi loại nguồn đã xác định (loaiNguon), chưa rõ thì không đoán
+  const ten = mh.tenNguon || 'cửa sổ đã chọn';
+  $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn'
+    : { window: `Cửa sổ: ${ten}`, monitor: `Toàn màn hình: ${ten}`, browser: `Tab trình duyệt: ${ten}` }[mh.nguon?.loai]
+      ?? 'Đang chia sẻ — chưa rõ kiểu nguồn';
   vePhien();
   veXuLy();
   nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
