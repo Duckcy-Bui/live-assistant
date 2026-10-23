@@ -21,6 +21,16 @@ claude-haiku-4-5-20251001 = "~/.config/shopaikey/live-assistant.key"
 claude-sonnet-5-5 = "~/.config/shopaikey/live-assistant.key"
 claude-haiku-5-5 = "~/.config/shopaikey/live-assistant.key"
 
+[brain.fallback_provider]
+enabled = false # T5.57: chỉ prototype inject provider giả; nguồn/key thật chờ chủ dự án
+failure_threshold = 3
+failure_window_s = 60
+open_s = 60
+max_open_s = 300
+rate_limit_count = 3
+rate_limit_min_s = 30
+notice_interval_s = 60
+
 [brain.policy]
 memory = false # Đã duyệt L-39; bật cờ ngay sau nghiệm thu G2 (L-41), prefs riêng mỗi hồ sơ
 observe = false # Đã duyệt L-38; bật cờ ngay sau nghiệm thu G2 (L-41)

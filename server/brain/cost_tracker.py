@@ -57,7 +57,7 @@ class CostTracker:
         info = self.requests.get(event.get('attempt_id'))
         if info is None or info['kind'] != 'llm': return
         if event['type'] in {'attempt_start', 'attempt_end'}:
-            info.update({k: event[k] for k in ('model', 'source', 'usage', 'usage_basis', 'outcome') if k in event})
+            info.update({k: event[k] for k in ('model', 'source', 'provider', 'usage', 'usage_basis', 'outcome') if k in event})
         if event['type'] == 'attempt_selected':
             info['run'].model = event['model']
 
@@ -98,7 +98,7 @@ class CostTracker:
         for turn, meta in self.turns.items():
             if only is not None and turn not in only: continue
             llm, tts, discarded = Decimal(0), Decimal(0), Decimal(0)
-            attempts, engines, statuses = [], {}, []
+            attempts, engines, statuses, providers = [], {}, [], {}
             for rid, info in grouped.get(turn, ()):
                 run = info['run']
                 row = ledger_rows.get(rid)
@@ -114,8 +114,14 @@ class CostTracker:
                 if run.discarded: discarded += amount
                 if info['kind'] == 'llm':
                     llm += amount
+                    provider = row.get('provider') or info.get('provider') or 'unknown'
+                    bucket = providers.setdefault(provider, {'vnd': Decimal(0), 'requests': 0,
+                                                             'estimated': False, 'unknown': False})
+                    bucket['vnd'] += amount; bucket['requests'] += 1
+                    bucket['estimated'] |= status == 'estimated'
+                    bucket['unknown'] |= status in {'reserved', 'unknown'}
                     usage = info.get('usage')
-                    attempts.append({'request_id': rid, 'model': info.get('model'),
+                    attempts.append({'request_id': rid, 'model': info.get('model'), 'provider': provider,
                         'source': info.get('source'), 'revision': run.revision,
                         'input_tokens': (usage['input_tokens'] + usage.get('cache_read_tokens', 0) +
                                          usage.get('cache_write_tokens', 0)) if usage is not None else None,
@@ -132,6 +138,7 @@ class CostTracker:
             for bucket in engines.values():
                 bucket['credit_usd'] = float(bucket['vnd'] / self.exchange)
                 bucket['vnd'] = float(bucket['vnd'])
+            for bucket in providers.values(): bucket['vnd'] = float(bucket['vnd'])
             total = llm + tts
             def tokens(key):
                 return sum(a[key] for a in attempts) if all(a[key] is not None for a in attempts) else None
@@ -139,7 +146,8 @@ class CostTracker:
                 'tts_text_sent': meta.get('tts_text_sent', False),
                 'models': list(dict.fromkeys(a['model'] for a in attempts if a['model'] is not None)),
                 'input_tokens': tokens('input_tokens'), 'output_tokens': tokens('output_tokens'),
-                'llm_attempts': attempts, 'llm_vnd': float(llm), 'tts_vnd': float(tts), 'tts_by_engine': engines,
+                'llm_attempts': attempts, 'llm_vnd': float(llm), 'llm_by_provider': providers,
+                'tts_vnd': float(tts), 'tts_by_engine': engines,
                 'discarded_vnd': float(discarded), 'total_vnd': float(total),
                 'credit_usd': float(total / self.exchange), 'estimated': 'estimated' in statuses,
                 'unknown': any(s in {'reserved', 'unknown'} for s in statuses)}

@@ -5,6 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 import sqlite3
+import re
 from zoneinfo import ZoneInfo
 
 from .observe_budget import ObserveAccounting, Clock
@@ -35,6 +36,8 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
                 conn.execute("ALTER TABLE requests ADD COLUMN bucket TEXT")
             self._init_observe(conn)
             self._init_memory(conn)
+            conn.execute('CREATE TABLE IF NOT EXISTS request_providers '
+                         '(id TEXT PRIMARY KEY, provider TEXT NOT NULL, model TEXT NOT NULL)')
 
     @contextmanager
     def _connect(self):
@@ -104,6 +107,19 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
         with self._connect() as conn:
             conn.execute("UPDATE requests SET status='unknown' WHERE id=? AND status='reserved'", (request_id,))
 
+    def tag_provider(self, request_id, provider, model):
+        """Metadata trước admission để request commit muộn vẫn có đúng nguồn tiền."""
+        if (not isinstance(request_id, str) or not 1 <= len(request_id) <= 128
+                or provider not in {'shopaikey', 'fixture_backup'}
+                or not isinstance(model, str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}', model)):
+            raise ValueError('Metadata nhà cung cấp không hợp lệ')
+        with self._connect() as conn:
+            conn.execute('BEGIN IMMEDIATE')
+            old = conn.execute('SELECT provider,model FROM request_providers WHERE id=?', (request_id,)).fetchone()
+            if old is not None and old != (provider, model):
+                raise ValueError('Không đổi nhà cung cấp của request đã gắn')
+            conn.execute('INSERT OR IGNORE INTO request_providers VALUES (?,?,?)', (request_id, provider, model))
+
     def snapshot(self, day=None):
         selected_day = self.day() if day is None else day
         with self._connect() as conn:
@@ -122,10 +138,12 @@ class BudgetLedger(ObserveAccounting, MemoryAccounting):
             for offset in range(0, len(ids), 500):
                 chunk = ids[offset:offset + 500]
                 marks = ','.join('?' for _ in chunk)
-                rows.extend(conn.execute(f'SELECT id,amount,status FROM requests WHERE id IN ({marks})', chunk))
+                rows.extend(conn.execute(f'SELECT r.id,r.amount,r.status,p.provider,p.model FROM requests r '
+                    f'LEFT JOIN request_providers p ON p.id=r.id WHERE r.id IN ({marks})', chunk))
             hour = self._rolling_amount(conn, 3600)
         return {'hour_rate': float(hour), 'requests': {
-            rid: {'vnd': amount, 'status': status} for rid, amount, status in rows}}
+            rid: {'vnd': amount, 'status': status, 'provider': provider, 'model': model}
+            for rid, amount, status, provider, model in rows}}
 
 
 class TurnBudgetGate:

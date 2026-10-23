@@ -11,6 +11,7 @@ from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
 from .credentials import SHOP_KEY_PATH, brain_key_path, validate_model_key_paths
 from .request_policy import validate_model_requests, options_for_model
+from .fallback import parse_fallback
 
 
 class ConfigError(ValueError):
@@ -75,6 +76,10 @@ def parse_config(data, path):
             raise ConfigError(f'Thiếu mục [{section}]')
         sections[section] = dict(data[section])
     app, voice, brain, tts, cost = (sections[k] for k in ('app', 'voice', 'brain', 'tts', 'cost'))
+    try:
+        parse_fallback(brain.get('fallback_provider', {}))
+    except (ValueError, TypeError) as exc:
+        raise ConfigError(str(exc)) from None
     if app.get('host') != '127.0.0.1':
         raise ConfigError('S2: app.host phải là 127.0.0.1')
     if type(app.get('port')) is not int or not 1 <= app['port'] <= 65535:

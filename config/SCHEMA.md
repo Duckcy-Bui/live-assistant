@@ -116,3 +116,13 @@ không lấy giá Max H4.5 rồi nhân0,5. Hướng dẫn tính lại150,74635đ
 cũ, model mặc định, key hoặc trần ngân sách trong patch giá dành cho main.
 
 T4.103: ở giá Haiku 5.5 Max và Haiku 4.5 claude_code (output 5 credit/triệu token, tỷ giá 3250), tăng trần 160→240 thêm tối đa 1,30đ phần output mỗi request. Catalog tự dùng trần cấu hình: mẫu 2500 input + 240 output = 12,025đ/model; đây không phải giá giữ chỗ ảnh/lịch sử hoặc tổng LLM+TTS. Trần soạn sẵn vẫn 40đ.
+
+### `[brain.fallback_provider]` — T5.57, nguồn LLM dự phòng (prototype tắt)
+
+`enabled=false` mặc định, chỉ nhận boolean. Chưa có nhà cung cấp/key thật được duyệt; bật bằng config chạy app thật bị từ chối trước GET bảng giá/key. Harness phải inject hai provider và bảng giá fixture qua `RuntimeFactory`/`make_brain_factory`. Không nhận endpoint/key/model trong bảng này. Xem `server/brain/T5.57-PLAN.md` để chốt nguồn và allowlist key với chủ dự án.
+
+- `failure_threshold=3`, `rate_limit_count=3`: số nguyên 1..10, không nhận boolean.
+- `failure_window_s=60`, `open_s=60`, `max_open_s=300`, `rate_limit_min_s=30`, `notice_interval_s=60`: số dương hữu hạn ≤3600; `open_s ≤ max_open_s`, `rate_limit_min_s ≤ failure_window_s`, `notice_interval_s ≥60`.
+- Khi bật prototype: tối đa hai attempt tuần tự (không hedge), 5xx/header timeout hoặc 429 kéo dài mới đủ điều kiện; phải kết thúc HTTP nguồn chính và chưa có chữ. Không reset deadline/trần tiền. Circuit dùng chung RAM trong một factory, không có probe nền.
+- Khoá lạ bị từ chối để tránh cấu hình endpoint/key không có hiệu lực nhưng bị hiểu nhầm là đã dùng.
+- Ledger thêm bảng metadata `request_providers`; chi phí `llm_attempts[].provider`, `llm_by_provider` là phần phân rã của `llm_vnd`, không cộng thêm vào tổng. Backup fixture dùng giá/tỷ giá riêng; đơn vị credit chung trên trang vẫn là quy đổi từ VND, không phải hoá đơn nguồn khác.

@@ -1,7 +1,7 @@
 """L-36: bỏ output, đọc nốt HTTP ở nền để lấy usage; chỉ đóng drain khi chạm trần."""
 import asyncio
 from collections import OrderedDict
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, asdict, replace
 import time
 from uuid import uuid4
 
@@ -51,13 +51,19 @@ class Timers:
 
 
 class BrainEngine:
-    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250, reserve_estimator=None, timers=None):
+    def __init__(self, provider, budget, rates, policy=None, *, trace=None, credit_to_vnd=3250, reserve_estimator=None, timers=None,
+                 fallback_target=None, fallback_circuit=None):
         self.provider, self.budget, self.rates = provider, budget, rates
         self.policy = policy or Policy()
         self.trace = trace or (lambda event: None)
         self.credit_to_vnd = credit_to_vnd
         self.reserve_estimator = reserve_estimator
         self.timers = timers or Timers()
+        self.fallback_target, self.fallback_circuit = fallback_target, fallback_circuit
+        if (fallback_target is None) != (fallback_circuit is None):
+            raise ValueError('Fallback cần cả target và circuit')
+        if fallback_circuit is not None and not fallback_circuit.policy.enabled:
+            raise ValueError('Cờ fallback chưa bật')
         self.busy = self.poisoned = self.closing = False
         self.pending = set()
         self.draining = OrderedDict()
@@ -111,6 +117,8 @@ class BrainEngine:
         async def finish():
             await self.wait_drained()
             await self.provider.aclose()
+            if self.fallback_target is not None:
+                await self.fallback_target.provider.aclose()
         if self._close_task is None:
             self._close_task = asyncio.create_task(finish())
         if not self.pending:
@@ -123,6 +131,12 @@ class BrainEngine:
         self.busy = True
         gate = budget or self.budget
         policy = policy or self.policy
+        fallback = self.fallback_target
+        circuit = self.fallback_circuit
+        if fallback is not None:
+            policy = replace(policy, hedge_enabled=False)  # Hai attempt tuần tự, không hedge nguồn.
+        ticket = circuit.acquire() if circuit is not None else None
+        ticket_finished = False
         result = Generation()
         queue = asyncio.Queue()
         attempts = {}
@@ -144,17 +158,25 @@ class BrainEngine:
             async def first_expired():
                 await self.timers.sleep(policy.attempt_first_text_timeout_s)
                 if attempt['deliver']:
+                    if (fallback is not None and row['header_ms'] is None and
+                            getattr(attempt['provider'], 'stream_with_deadlines', None) is not None):
+                        # Provider sở hữu timeout trước header (đã chặn <= deadline chữ đầu).
+                        # Hai timer cùng mốc 8 s: đợi nó đóng request và báo header_timeout,
+                        # không đổi lỗi thành first_text_timeout rồi bỏ mất đường fallback.
+                        return
                     queue.put_nowait(('error', label, 'first_text_timeout'))
                     await self._detach(attempt, 'first_text_timeout', policy)
             try:
-                rate = self.rates[model]
+                rate, exchange = attempt['rate'], attempt['exchange']
                 upper = (self.reserve_estimator(rate, prompt, system, image, history, policy.max_output_tokens,
-                                                self.credit_to_vnd) if self.reserve_estimator else rate['reserve_vnd'])
+                                                exchange) if self.reserve_estimator else rate['reserve_vnd'])
                 try:
                     input_bound = request_input_bound(prompt, system, image, history)
                 except ProviderError:
                     input_bound = request_input_bound(prompt, system, None, history) + (1600 if image else 0)
                 reserve_hedge = getattr(gate, 'reserve_hedge', None) if label == 'hedge' else None
+                if fallback is not None:
+                    self.budget.tag_provider(rid, row['provider'], model)
                 if reserve_hedge is not None:
                     def deferred(): row['state'] = 'waiting_promote'
                     reserved = await reserve_hedge(rid, upper, on_deferred=deferred)
@@ -170,16 +192,28 @@ class BrainEngine:
                 row['mono'] = attempt['sent_mono']
                 row['started_ms'] = time.time()*1000
                 self.trace({'type': 'attempt_start', 'model': model, 'attempt_id': rid,
-                            'source': label, 'at_ms': row['started_ms']})
+                            'source': label, 'provider': row['provider'],
+                            'provider_pricing_version': row['provider_pricing_version'], 'at_ms': row['started_ms']})
+                if row['provider'] != 'shopaikey':
+                    self.trace({'type': 'provider_fallback', 'provider': row['provider'], 'model': model,
+                                'reason': attempt['route_reason'], 'at_ms': row['started_ms']})
                 timer = asyncio.create_task(first_expired())
-                stream = getattr(self.provider, 'stream_with_deadlines', None)
-                options = ({'header_timeout_s': policy.header_timeout_s,
+                provider = attempt['provider']
+                stream = getattr(provider, 'stream_with_deadlines', None)
+                header_limit = (min(policy.header_timeout_s, policy.attempt_first_text_timeout_s)
+                                if fallback is not None else policy.header_timeout_s)
+                options = ({'header_timeout_s': header_limit,
                             'read_idle_timeout_s': policy.stream_idle_timeout_s} if stream is not None else {})
-                generator = (stream or self.provider.stream)(model, prompt, system=system, image=image,
+                generator = (stream or provider.stream)(model, prompt, system=system, image=image,
                     history=history, max_tokens=policy.max_output_tokens, **options)
                 async for event in generator:
                     if event.kind == 'headers':
                         if row['header_ms'] is None: row['header_ms'] = event.elapsed_s * 1000
+                        if (fallback is not None and attempt['deliver'] and
+                                self.timers.monotonic() - attempt['sent_mono'] >= policy.attempt_first_text_timeout_s):
+                            # Header thắng đúng cuộc đua timer: vẫn không gia hạn chữ đầu.
+                            queue.put_nowait(('error', label, 'first_text_timeout'))
+                            await self._detach(attempt, 'first_text_timeout', policy)
                     elif event.kind == 'text' and event.text:
                         output_bytes += len(event.text.encode('utf-8'))
                         timer.cancel()
@@ -228,14 +262,15 @@ class BrainEngine:
                         if usage_source == 'message_start' or sum((row['usage'].input_tokens, row['usage'].cache_read_tokens, row['usage'].cache_write_tokens)) == 0:
                             row['usage'], row['usage_basis'] = interrupted_usage(
                                 row['usage'], usage_source, output_bytes, bytes_at_usage, input_bound)
-                        row['cost'] = estimate(row['usage'], self.rates[model],
-                            adjustment=self.rates[model].get('adjustment', 1), credit_to_vnd=self.credit_to_vnd)
+                        row['cost'] = estimate(row['usage'], attempt['rate'],
+                            adjustment=attempt['rate'].get('adjustment', 1), credit_to_vnd=attempt['exchange'])
                         if row['cost'] is not None: gate.settle(rid, row['cost']['vnd'], 'estimated')
                         else: gate.mark_unknown(rid)
                     else:
                         # Stream bị ép đóng/lỗi/thiếu usage cuối: giữ nguyên reservation.
                         gate.mark_unknown(rid)
-                self.trace({'type': 'attempt_end', 'attempt_id': rid, 'model': model, 'source': label,
+                self.trace({'type': 'attempt_end', 'attempt_id': rid, 'model': model, 'source': label, 'provider': row['provider'],
+                    'provider_pricing_version': row['provider_pricing_version'],
                     'outcome': row['state'], 'discard_reason': row.get('discard_reason'), 'at_ms': time.time()*1000,
                     'cost': row['cost'], 'usage': asdict(row['usage']) if row['usage'] else None,
                     'usage_basis': row.get('usage_basis'), 'output_bytes': output_bytes,
@@ -244,12 +279,20 @@ class BrainEngine:
                 self.draining.pop(rid, None)
                 if attempt['deliver']: queue.put_nowait(('error' if error else 'done', label, error))
 
-        def launch(model, label):
+        def launch(model, label, *, backup=False, route_reason=None):
+            selected = fallback if backup else None
+            if selected is not None: model = selected.model
             row = {'attempt_id': str(uuid4()), 'model': model, 'source': label, 'state': 'reserving',
+                   'provider': selected.provider_id if selected else 'shopaikey',
+                   'provider_pricing_version': selected.pricing_version if selected else None,
                    'usage': None, 'cost': None, 'started_ms': time.time()*1000, 'mono': self.timers.monotonic(),
                    'ttft_ms': None, 'header_ms': None}
             result.attempts.append(row)
-            attempt = {'row': row, 'deliver': True}
+            attempt = {'row': row, 'deliver': True,
+                       'provider': selected.provider if selected else self.provider,
+                       'rate': dict(selected.rate if selected else self.rates.get(model, {})),
+                       'exchange': selected.credit_to_vnd if selected else self.credit_to_vnd,
+                       'route_reason': route_reason}
             attempts[label] = attempt
             task = attempt['task'] = asyncio.create_task(pump(attempt))
             self.pending.add(task)
@@ -262,7 +305,8 @@ class BrainEngine:
         reason = 'cancelled'
         try:
             async with self.timers.timeout(policy.total_turn_timeout_s) as deadline:
-                launch(primary_model, 'primary')
+                launch(primary_model, 'primary', backup=fallback is not None and ticket is None,
+                       route_reason='circuit_open')
                 while True:
                     wait = max(0, hedge_delay-(self.timers.monotonic()-started)) if policy.hedge_enabled and not result.hedged and winner is None else None
                     try:
@@ -284,6 +328,7 @@ class BrainEngine:
                             result.first_text_ms = time.time()*1000
                             self.trace({'type': 'attempt_selected', 'model': result.model,
                                 'attempt_id': attempts[label]['row']['attempt_id'], 'source': label,
+                                'provider': attempts[label]['row']['provider'],
                                 'at_ms': result.first_text_ms, 'hedged': result.hedged})
                             for other, attempt in attempts.items():
                                 if other != winner: await self._detach(attempt, 'hedge_lost', policy)
@@ -294,8 +339,18 @@ class BrainEngine:
                         ended.add(label)
                         if label == winner:
                             if kind == 'error': raise ProviderError(payload)
+                            if circuit is not None and attempts[label]['row']['provider'] == 'shopaikey':
+                                circuit.finish(ticket, 'complete'); ticket_finished = True
                             reason = 'complete'
                             return result
+                        if winner is None and circuit is not None and label == 'primary' and ticket is not None:
+                            qualifying = circuit.finish(ticket, payload or 'empty_stream')
+                            ticket_finished = True
+                            # EOF/đóng trước header đã xác nhận; không chạy đua với pump đang drain.
+                            if (kind == 'error' and qualifying and attempts[label]['task'].done()
+                                    and not self.poisoned):
+                                launch(primary_model, 'fallback', backup=True, route_reason=payload)
+                                continue
                         if winner is None and kind == 'error' and (payload in {'http_401', 'http_403', 'missing_rate', 'key_unavailable', 'invalid_key', 'invalid_key_path'} or
                                                                   (payload == 'budget_denied' and label == 'primary')):
                             raise ProviderError(payload)
@@ -307,5 +362,7 @@ class BrainEngine:
             reason = 'total_after_text_timeout' if winner is not None else 'total_turn_timeout'
             raise ProviderError(reason) from None
         finally:
+            if circuit is not None and not ticket_finished:
+                circuit.finish(ticket, reason)
             for attempt in attempts.values(): await self._detach(attempt, reason, policy)
             self.busy = False

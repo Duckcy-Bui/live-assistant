@@ -104,6 +104,7 @@ class BrainSession(CommandRuntime):
         self.request_ids = set()
         self.tts_ids = set()
         self.drain_notice_at = None
+        self.fallback_notice_at = None
         self.costs = CostTracker(engine.budget, self.request_ids, engine.credit_to_vnd)
         upstream_trace = engine.trace
         def record(event):
@@ -117,6 +118,14 @@ class BrainSession(CommandRuntime):
                 update = asyncio.create_task(self._send_cost(info['run'].turn if info else None))
                 update.add_done_callback(lambda t: None if t.cancelled() else t.exception())
             now = self.engine.budget.clock.mono()
+            circuit = getattr(self.engine, 'fallback_circuit', None)
+            if event.get('type') == 'provider_fallback' and circuit is not None and (
+                    self.fallback_notice_at is None or now - self.fallback_notice_at >= circuit.policy.notice_interval_s):
+                self.fallback_notice_at = now
+                task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
+                    'code': 'llm_provider_fallback',
+                    'message': 'Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; chi phí được ghi riêng.'}))
+                task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
             if event.get('type') == 'drain_warning' and (self.drain_notice_at is None or
                     now - self.drain_notice_at >= self.engine.policy.drain_notice_interval_s):
                 self.drain_notice_at = now
