@@ -518,3 +518,8 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - M2unknownchuẩn7nhóm,1ID1dòng/dedupwarning+end; ledgernguồnfinancial; discarded+lateEOFusageđãsettleknown=recoveredknownriêng. Trace9596b5dcollect_header/effective_header_timeout_sđọctrựctiếp8/30/custom/unsentnull; tracecũdeadline_unknown, khôngđoánelapsed. KhôngmergecandidateWIP.
 -37testPASS0,078s OFFLINE_GUARD+auditchặnsocket/Popen; fixtureSHA/diffcheckOK. CóCLI0/2/3, mismatchhashkhôngghioutput,0600exclusive,SQLiteWALmớinhấtkhôngđổibyteDB/WAL, thời gian/old/unassigned/conflict/multipleSID/futuretrace. LệnhtesttrongREADME. ChưadùngDB/log/usageownerthật,khôngAPI/GET/GPU/Firefox/app/loa/mic.
 -Đãgửilead/POhash+lệnhmẫuđúngsourcebiếnbuổi; mainTASKSreview/statusdone. Bướctiếpleadreview/gộp90d086b,POđiềnbước11; ứngviên9596b5dcầnvoice review/leadgộp. Buổi thửtrảtiềnnhỏphảichờGOmới; toolkhôngtựshutdown/chụpusage/chốtG203. Cổngchỉtạisnapshot saungừngsinhrequests, khônghứashopngừngcậpnhậtsau120s.
+
+## 2026-10-23T16:07:33+07:00 — xác nhận lại bàn giao T5.89
+- Lead16:06đãvềClaude w1:pH,cùngtênla-lead; voice/frontendcũngvềClaude. Khôngđụngpaneprivate/khôngtựchuyểnnhiệm vụ.
+- Theo hỏi trạngtháidone: đãgitrevparse90d086b71688cb12e9d769db399ff725a13fc306, tracked sạchchỉ.scratchcũ. T5.89xong/chờreview,37testCPU0,078sởlầnchốttrước,khôngchạylại. Đãgửilạihash+bàn giaocho lead quaagentprompt.
+- PO đãđọcREADME90d086b, docs8ae9866910fb1076f6edf614ec85bce673616079 cólệnhbước11; chưa dùngtool/nguồnthật. Mọiruntime/acceptancevẫnUNRUN,khôngAPI/GPU/GET. Bướctiếp leadreview/cherry90d086b vàcấpviệcmới/GOriêng; khôngtựchạy.

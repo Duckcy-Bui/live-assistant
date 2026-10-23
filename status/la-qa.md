@@ -287,3 +287,5 @@
 2026-10-23T15:35:00+07:00 — Bắt đầu T5.89: CLI cổng sạch và phân nhóm unknown theo phiên/ID, ledger RO + trace pin, fixture/OFFLINE_GUARD. Không sửa shop_usage.py, không API/GPU/app.
 
 2026-10-23T15:59:25+07:00 — T5.89 xong phần QA/chờreview: 90d086b71688cb12e9d769db399ff725a13fc306;37testCPU PASS0,078s, ledgerRO/WAL/hash/NULLcohort/scope/unknown1ID/deadlinemetadata. Đãgửi lead/POhash+lệnhmẫu; khôngnguồnthật/API/GPU.
+
+2026-10-23T16:07:33+07:00 — T5.89 xác nhận lại theo lead16:06: git rev-parse HEAD=90d086b71688cb12e9d769db399ff725a13fc306; đãxongoffline37testPASS, khôngchạylại. Đãgửilạihash/lệnhđúngtênla-leadsaukhivềClaude; tracked sạch/.scratchcũ. Chờreview/gộp/GOnguồnthật.

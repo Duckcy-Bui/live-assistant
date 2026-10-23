@@ -507,3 +507,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - --check-live readonly: chọnbaKiro +verifylock/root/cwd/cờ, JSON kếtquả, khôngrename/save/start/phím/log/service; cấm--apply/--start-watchdog. 100test+25sub PASS0,45s, lệnhpytest3fileopsnhưNOTES. Chưa chạycheck-live thật; lead dùng python3 /home/duckcy/work/live-assistant/.worktrees/la-brain/ops/team_up.py --config /home/duckcy/work/live-assistant/ops/team.toml --check-live. Không reboot/service/API/GPU.
 - Ưu tiênT5.85 theo15:34 đãxong9596b5d từmain523f4e6 (nhánhla-brain-t5.85-g2), collecttrue+telemetryactualdeadline+schemaoff+racerawheader8,42test+50sub/off13. Chưa gộp/GO. Lead/QA/voice đãnhận.
 - T5.86reviewvoiceĐẠT, app3metadatađangchờfrontend; thấpframe_seqdefense vàcaextraref/originalseq/None chưa sửa thêm khi chưa giao. T5.87chờleadcheck-live/review; đừngđổiops/sessionscủalead.
+
+### 2026-10-23T16:07:44+07:00 — gửi lại hash cho lead sau chuyển về Claude
+- Đã kiểm git: 9596b5d584b9a69ff0bb96c8871bf2bbb50dd256 (T5.85 tiếp, la-brain-t5.85-g2) và44927527f8b2d81cd8b9062a7db02d0473d0daf4 (T5.87 cuối, la-brain-t5.87) vẫn còn; worktree sạch. Không cần làm lại việc trong handoff lead15:35 vì đã bàn giao15:39/15:44.
+- Số test đã chạy: T5.85 42+50sub/off13; T5.87 100+25sub. Lần này chỉ đọc git/handoff, không chạy lại test hoặc API.
+- Lead16:06: lead ởClaude w1:pH, voice/frontend cũngClaude. Tiếp gửi bằng tênla-lead; KiroID trong proposal là bằng chứng lịch sử, không phải phiên đang sống. Không chạy --check-live để xác nhận Kiro khi cảba đãthoát; chờ lần cóKiro đượclead tổchức. Không sửa sessions/đụngpane.
