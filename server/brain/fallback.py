@@ -46,6 +46,7 @@ class FallbackTarget:
     credit_to_vnd: float = 3250
     provider_id: str = 'fixture_backup'
     pricing_version: str = 'fixture-v1'
+    model_name: str = 'Model dự phòng thử nghiệm'
 
     def __post_init__(self):
         from .costs import estimate
@@ -55,6 +56,9 @@ class FallbackTarget:
                 or not isinstance(self.pricing_version, str)
                 or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}', self.pricing_version)):
             raise ValueError('T5.57 chỉ nhận binding fixture; chưa duyệt nguồn thật')
+        if (not isinstance(self.model_name, str) or not self.model_name.strip()
+                or len(self.model_name) > 128 or any(ord(c) < 32 for c in self.model_name)):
+            raise ValueError('Fallback cần tên model hiển thị hợp lệ')
         if (isinstance(self.credit_to_vnd, bool) or not isinstance(self.credit_to_vnd, (int, float))
                 or not math.isfinite(self.credit_to_vnd) or self.credit_to_vnd <= 0):
             raise ValueError('Fallback thiếu giá hoặc tỷ giá')

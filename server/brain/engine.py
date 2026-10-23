@@ -202,7 +202,8 @@ class BrainEngine:
                             'source': label, 'provider': row['provider'],
                             'provider_pricing_version': row['provider_pricing_version'], 'at_ms': row['started_ms']})
                 if row['provider'] != 'shopaikey':
-                    self.trace({'type': 'provider_fallback', 'provider': row['provider'], 'model': model,
+                    self.trace({'type': 'provider_fallback', 'attempt_id': rid,
+                                'provider': row['provider'], 'model': model,
                                 'reason': attempt['route_reason'], 'at_ms': row['started_ms']})
                 timer = asyncio.create_task(first_expired())
                 provider = attempt['provider']

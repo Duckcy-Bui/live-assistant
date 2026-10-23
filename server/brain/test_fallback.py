@@ -236,13 +236,15 @@ class FallbackTests(unittest.IsolatedAsyncioTestCase):
         brain = factory(ctx, voice); voice.brain = brain
         self.engines.append(brain.engine)
         self.assertIs(brain.engine.fallback_circuit, self.circuit)
-        for _ in range(2):
-            await brain.engine.generate('fixture', on_text=self.emit)
+        for turn in (1, 2):
+            gate = TrackedGate(self.ledger, brain.costs, brain.costs.run(turn), 'llm')
+            await brain.engine.generate('fixture', on_text=self.emit, budget=gate)
         await until(lambda: any(m.get('code') == 'llm_provider_fallback' for m in ctx.messages))
         notices = [m for m in ctx.messages if m.get('code') == 'llm_provider_fallback']
         self.assertEqual(len(notices), 1)
         self.ledger.clock.advance(60)
-        await brain.engine.generate('fixture', on_text=self.emit)
+        gate = TrackedGate(self.ledger, brain.costs, brain.costs.run(3), 'llm')
+        await brain.engine.generate('fixture', on_text=self.emit, budget=gate)
         await until(lambda: sum(m.get('code') == 'llm_provider_fallback' for m in ctx.messages) == 2)
         await brain.close()
         off = replace(cfg, brain={**cfg.brain, 'fallback_provider': {'enabled': False}})

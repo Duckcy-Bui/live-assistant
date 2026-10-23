@@ -214,3 +214,16 @@ Hook T5.24: `brain.apply_settings({'voice_commands': bool}) -> set[str]` (cũng 
 keyword), copy SessionPolicy riêng mỗi phiên, áp từ lượt kế để draft/final cùng chính
 sách. `cost.last/rows.tts_text_sent` giữ dấu voice.notice tts_text_sent theo turn/request;
 đó là tín hiệu gửi chữ của voice, không phải xác nhận giá hoặc việc đã phát audio.
+
+
+## 11. T5.57 — nguồn trả lời dự phòng (prototype tắt)
+
+Chỉ khi `[brain.fallback_provider].enabled=true` với hai provider/bảng giá fixture inject:
+- `cost.last` và từng `rows[]` có `provider: str|null`, `provider_is_fallback: bool|null`. Nguồn lấy từ attempt_selected của đúng bản được promote, không suy từ tổng tiền hay model.
+- `assistant_done` có `answered_provider`, `answered_provider_is_fallback` cùng nghĩa. Chưa có winner tạo chữ, hoặc local reply: null/null; thất bại sau khi đã tạo một phần chữ vẫn giữ nguồn của phần chữ đó, với interrupted=true.
+- Draft bỏ và request lỗi/drain vẫn vào `llm_attempts[].provider`, `llm_by_provider: {id:{vnd,requests,estimated,unknown}}`. Không cộng thêm bucket vào tổng. Các event muộn không đổi nguồn thắng.
+- Cờ tắt không gửi bốn trường nguồn thắng ở trên. Metadata phân tiền có từ prototype trước vẫn giữ.
+- Notice warn code=llm_provider_fallback có `turn` int và `provider` id đang thử; câu: “Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung.” Tối đa1/60s/phiên, không nhận thử là đã thành công.
+- Model dự phòng chưa có tên trong catalog được thêm với tên `FallbackTarget.model_name`, available=false, reason=fallback_only; vẫn đủ5 trường catalog. Giá ước tính theo trần output cấu hình, không chọn làm primary qua settings.
+
+Chốt tên với la-frontend 23/10 13:23; ui-copy mục23 fb7737c. App thật vẫn từ chối bật prototype; chưa chọn nguồn/key thật và chưa có quyền gửi dữ liệu ra nguồn mới.

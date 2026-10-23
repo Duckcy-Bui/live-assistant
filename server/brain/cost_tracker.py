@@ -10,6 +10,7 @@ class CostRun:
     discarded: bool = False
     finished: bool = False
     model: str | None = None
+    provider: str | None = None
 
 
 class TrackedGate:
@@ -33,9 +34,10 @@ class TrackedGate:
 
 
 class CostTracker:
-    def __init__(self, ledger, request_ids, exchange):
+    def __init__(self, ledger, request_ids, exchange, *, provider_metadata=False):
         self.ledger, self.request_ids = ledger, request_ids
         self.exchange = Decimal(str(exchange))
+        self.provider_metadata = provider_metadata
         self.requests = {}
         self.turns = {}
         self.last_turn = None
@@ -60,6 +62,7 @@ class CostTracker:
             info.update({k: event[k] for k in ('model', 'source', 'provider', 'usage', 'usage_basis', 'outcome') if k in event})
         if event['type'] == 'attempt_selected':
             info['run'].model = event['model']
+            info['run'].provider = event.get('provider')
 
     def voice(self, event):
         rid = event.get('tts_request_id')
@@ -82,11 +85,24 @@ class CostTracker:
         self.turns[turn]['tts_text_sent'] = True
         return turn
 
+    def promote(self, run):
+        if not self.provider_metadata: return
+        self.touch(run.turn)
+        if run.turn is not None:
+            self.turns[run.turn]['answer_run'] = run
+
+    def answer_source(self, run):
+        if not self.provider_metadata: return {}
+        provider = run.provider if run is not None else None
+        return {'provider': provider,
+                'provider_is_fallback': None if provider is None else provider != 'shopaikey'}
+
     def finish(self, run, *, promoted):
         run.finished = True
         run.discarded = not promoted
         self.touch(run.turn)
         if run.turn is not None and promoted:
+            self.promote(run)
             self.turns[run.turn].update(completed=True, model=run.model)
 
     def rows(self, ledger_rows, only=None):
@@ -143,6 +159,7 @@ class CostTracker:
             def tokens(key):
                 return sum(a[key] for a in attempts) if all(a[key] is not None for a in attempts) else None
             result[turn] = {'turn': turn, 'completed': meta['completed'], 'llm_model': meta['model'],
+                **self.answer_source(meta.get('answer_run')),
                 'tts_text_sent': meta.get('tts_text_sent', False),
                 'models': list(dict.fromkeys(a['model'] for a in attempts if a['model'] is not None)),
                 'input_tokens': tokens('input_tokens'), 'output_tokens': tokens('output_tokens'),

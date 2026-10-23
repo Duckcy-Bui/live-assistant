@@ -50,3 +50,11 @@ class ModelCatalog:
 
     def available(self, model):
         return any(row['id'] == model and row['available'] for row in self.rows())
+
+
+def fallback_catalog_row(target, output_tokens):
+    """Tên do binding xác nhận; không cho chọn backup làm model chính qua settings."""
+    price = estimate(Usage(ESTIMATE_INPUT_TOKENS, output_tokens), target.rate,
+                     adjustment=target.rate.get('adjustment', 1), credit_to_vnd=target.credit_to_vnd)
+    return {'id': target.model, 'name': target.model_name, 'available': False,
+            'reason': 'fallback_only', 'est_vnd_per_turn': float(price['vnd']) if price else None}

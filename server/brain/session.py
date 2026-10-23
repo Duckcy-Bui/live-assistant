@@ -13,6 +13,7 @@ from .command_runtime import CommandRuntime
 from .observe import Observer
 from .memory import MemoryController
 from .providers import ProviderError
+from .model_catalog import fallback_catalog_row
 
 
 def normalized(text):
@@ -105,7 +106,8 @@ class BrainSession(CommandRuntime):
         self.tts_ids = set()
         self.drain_notice_at = None
         self.fallback_notice_at = None
-        self.costs = CostTracker(engine.budget, self.request_ids, engine.credit_to_vnd)
+        self.costs = CostTracker(engine.budget, self.request_ids, engine.credit_to_vnd,
+                                 provider_metadata=getattr(engine, 'fallback_circuit', None) is not None)
         upstream_trace = engine.trace
         def record(event):
             if event.get('attempt_id'):
@@ -119,12 +121,14 @@ class BrainSession(CommandRuntime):
                 update.add_done_callback(lambda t: None if t.cancelled() else t.exception())
             now = self.engine.budget.clock.mono()
             circuit = getattr(self.engine, 'fallback_circuit', None)
-            if event.get('type') == 'provider_fallback' and circuit is not None and (
+            info = self.costs.requests.get(event.get('attempt_id'))
+            notice_turn = info['run'].turn if info is not None else None
+            if event.get('type') == 'provider_fallback' and circuit is not None and type(notice_turn) is int and (
                     self.fallback_notice_at is None or now - self.fallback_notice_at >= circuit.policy.notice_interval_s):
                 self.fallback_notice_at = now
                 task = asyncio.create_task(self.ctx.send({'type': 'notice', 'level': 'warn',
-                    'code': 'llm_provider_fallback',
-                    'message': 'Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; chi phí được ghi riêng.'}))
+                    'code': 'llm_provider_fallback', 'turn': notice_turn, 'provider': event['provider'],
+                    'message': 'Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung.'}))
                 task.add_done_callback(lambda t: None if t.cancelled() else t.exception())
             if event.get('type') == 'drain_warning' and (self.drain_notice_at is None or
                     now - self.drain_notice_at >= self.engine.policy.drain_notice_interval_s):
@@ -169,7 +173,11 @@ class BrainSession(CommandRuntime):
         return applied
 
     def model_catalog(self):
-        return self.models.rows() if self.models is not None else []
+        rows = self.models.rows() if self.models is not None else []
+        target = getattr(self.engine, 'fallback_target', None)
+        if target is not None and self.engine.fallback_circuit is not None and not any(r['id'] == target.model for r in rows):
+            rows.append(fallback_catalog_row(target, self.engine.policy.max_output_tokens))
+        return rows
 
     def _begin_settings_turn(self, key):
         if key == self._settings_turn: return
@@ -339,6 +347,7 @@ class BrainSession(CommandRuntime):
         turn = ev['turn']
         async with d.output_lock:
             d.promoted = True
+            self.costs.promote(d.cost_run)
             if d.local_reply is None:
                 self._last_question_frame = d.frame_key
             d.gate.promote()
@@ -526,6 +535,7 @@ class BrainSession(CommandRuntime):
             await self.ctx.send({'type': 'assistant_done', 'turn': d.event['turn'], 'text': spoken,
                                  'model': d.result.model if d.result else None, 'with_frame': d.image is not None,
                                  'interrupted': interrupted, 'timing': timing,
+                                 **{'answered_' + k: v for k, v in self.costs.answer_source(d.cost_run).items()},
                                  'sentences_total': getattr(result, 'sentences_total', None),
                                  'sentences_played': getattr(result, 'sentences_played', None),
                                  'deferred': getattr(result, 'deferred', None),
