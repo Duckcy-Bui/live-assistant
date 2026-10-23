@@ -526,3 +526,4 @@
 - 2026-10-23T21:41:13+07:00 — PO kiểm cảnh báo watchdog quota cũ: lead có output mới21:37/tên la-lead hoạt động, tiếp tục điều phối; voice/frontend/brain/QA theo việc lead đã giao. PO đã rà12cộttrạngtháiTASKS theo main1a3acfd, không đổi mô tả, đã báo lead; không mở phân công dự phòng mới/merge/test/API/GPU.
 - 21:44 GỘP T1.1 chuỗi 4f2587b..3093190 + QA a84d09b → main a9c59cf (voice 407, app 170, brain+tests 1130, node 281); vad_trace_path bật. L-54 chủ dự án chốt UI L-53 (web fb58361). po sửa trạng thái 12 dòng TASKS.md.
 - 21:45 G2 BÙ bắt đầu (chủ dự án: làm luôn). GO G2-RETAKE-20261023-2145 trần 3.000đ, qa vận hành; đóng băng team (không GPU/API/Firefox/test nặng). App cũ pid 69599 từ 21:34 (trước trace) → khởi động lại.
+- 21:46 cron: pytest brain pid 95931 chạy lúc đóng băng (đã tự kết thúc); nhắc brain. voice/frontend xác nhận đóng băng; qa đang chuẩn bị.
