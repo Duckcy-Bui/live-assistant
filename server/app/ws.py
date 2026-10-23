@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
-from .health_log import HealthLog, git_commit
+from .health_log import HealthLog, boot_id, git_commit
 from .turn_log import TurnLog
 from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
@@ -54,6 +54,7 @@ class AppConfig:
     settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
     turn_log_dir: Path | None = None         # T5.50: data/logs (turns-<ngày>.jsonl); None = không ghi (test)
     health_log_dir: Path | None = None       # T5.56: data/logs (health-<ngày>.jsonl); None = không ghi (test)
+    health_heartbeat_s: float = 60.0         # T5.61: nhịp heartbeat trong health log
     settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
 
     @property
@@ -84,8 +85,10 @@ class Hub:
                          "inhibit": cfg.inhibit_mode or False}
         self.settings = SettingsStore(cfg.settings_path)
         self.turn_log = TurnLog(cfg.turn_log_dir) if cfg.turn_log_dir is not None else None
-        self.health_log = HealthLog(cfg.health_log_dir) if cfg.health_log_dir is not None else None
+        self.health_log = (HealthLog(cfg.health_log_dir, cfg.health_heartbeat_s)
+                           if cfg.health_log_dir is not None else None)
         self.started_mono = time.monotonic()
+        self._hb_mono = self.started_mono
         self.settings.load()
         if "inhibit" in self.settings.values:
             mode = self.settings.values["inhibit"]
@@ -101,6 +104,17 @@ class Hub:
         """T5.56: sự kiện sức khoẻ mức máy chủ (health-<ngày>.jsonl)."""
         if self.health_log is not None:
             self.health_log.event(event, **fields)
+
+    def heartbeat(self, now: float | None = None) -> bool:
+        """T5.61: một dòng `heartbeat` mỗi health_heartbeat_s giây (gọi từ vòng poll_health)."""
+        now = time.monotonic() if now is None else now
+        if self.health_log is None or now - self._hb_mono < self.cfg.health_heartbeat_s:
+            return False
+        self._hb_mono = now
+        self.health("heartbeat", uptime_s=round(now - self.started_mono, 1),
+                    sessions_active=sum(1 for s in self.sessions.values() if s.active),
+                    ws_connected=self.active is not None)
+        return True
 
     async def update_inhibit(self, *, push: bool = True, force: bool = False) -> None:
         """L-34: còn phiên nào đang bật (kể cả đang chờ nối lại trong session_ttl_s) thì chặn ngủ/khoá.
@@ -251,6 +265,7 @@ class Hub:
                     if self.active is not None:
                         self.active.send_json(msg)
                 await self._gc()
+                self.heartbeat()
             except Exception as e:  # T5.56: một vòng lỗi không được dừng hẳn vòng theo dõi (dùng nhiều ngày liền)
                 log.exception("lỗi vòng health")
                 self.health("app_error", where="health_poll", error=type(e).__name__)
@@ -523,7 +538,8 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
     async def lifespan(_app):
         _app.state.loop = asyncio.get_running_loop()
         if hub.health_log is not None:
-            hub.health("server_start", commit=await asyncio.to_thread(git_commit, REPO), port=cfg.port)
+            hub.health("server_start", commit=await asyncio.to_thread(git_commit, REPO), port=cfg.port,
+                       boot_id=boot_id(), heartbeat_s=cfg.health_heartbeat_s)
         poller = asyncio.create_task(hub.poll_health())
         yield
         poller.cancel()

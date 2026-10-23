@@ -1,131 +1,226 @@
-"""T5.56: tổng hợp data/logs/health-<ngày>.jsonl theo ngày (GĐ4: dùng thật 3 ngày liền không phải khởi động lại tay).
+"""T5.56/T5.61: tổng hợp data/logs/health-*.jsonl theo ngày (GĐ4: dùng thật 3 ngày liền không phải khởi động lại tay).
 
     .venv/bin/python -m server.app.health_report                     # hôm nay
     .venv/bin/python -m server.app.health_report --day 2026-10-23 --day 2026-10-24 --json
 
-Chỉ đọc log, không ghi gì. Số liệu mỗi ngày:
-- khởi động máy chủ, dừng sạch, khởi động lại không sạch (server_start khi tiến trình trước chưa ghi server_stop);
-- kết nối mới, nối lại, lý do mất kết nối;
-- số phiên và thời gian phiên bật (phiên còn mở lúc máy chủ khởi động lại/hết log thì tính tới sự kiện cuối của
-  tiến trình đó, đánh dấu `cut`);
-- lỗi tầng app theo chỗ và loại, giữ máy thức bật/tắt, mức tiền ngày.
+Chỉ đọc log, không ghi gì. Đọc MỌI file health-*.jsonl trong thư mục để dựng một dòng thời gian, rồi cắt theo ranh
+giới ngày giờ máy (00:00 địa phương). Nhờ vậy phiên/lần chạy qua nửa đêm được tách đúng phần của từng ngày, không cộng
+trùng (T5.61).
+
+Lần chạy máy chủ (`run_id`; log cũ chưa có thì dùng `pid:<pid>`):
+- `stop`: có server_stop.
+- Không có server_stop mà có server_start mới sau đó: `crash` nếu cùng `boot_id` (tiến trình chết: lỗi, bị kill,
+  OOM), `reboot` nếu khác `boot_id` (máy khởi động lại / mất điện), `unclean` nếu thiếu boot_id. Lúc chết ước tính
+  bằng sự kiện cuối (thường là heartbeat), sai số tối đa một nhịp heartbeat.
+- Chưa có server_stop và chưa có lần chạy mới: `running` chỉ khi sự kiện cuối cách thời điểm báo cáo không quá
+  2 nhịp heartbeat; ngược lại `stale` (không coi là còn sống; có thể đã chết hoặc máy đang ngủ).
+- `heartbeat_gaps`: khoảng giữa hai sự kiện liên tiếp của cùng lần chạy dài hơn 2 nhịp (máy ngủ, treo).
+
+Thời gian phiên bật: từ session_start tới session_stop/session_expired; lần chạy chết thì cắt ở sự kiện cuối của nó
+(`end: "cut"`); còn đang chạy thì tính tới thời điểm báo cáo. Đây là giờ phiên BẬT, không phải giờ dùng thật.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import time
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+HEARTBEAT_S = 60.0
+
+
+def _so(x) -> bool:
+    return type(x) in (int, float) and math.isfinite(x)
+
+
+def _clean(e) -> dict | None:
+    """Một dòng hợp lệ đã lọc kiểu (la-qa H04): v là đúng số nguyên 1 (không nhận True), at_ms hữu hạn, event là
+    chuỗi. Trường định danh sai kiểu thành None thay vì làm hỏng báo cáo."""
+    if not isinstance(e, dict) or type(e.get("v")) is not int or e["v"] != 1 or not isinstance(e.get("event"), str) \
+            or not _so(e.get("at_ms")):
+        return None
+    out = dict(e)
+    for k in ("run_id", "session_id", "boot_id", "commit", "by", "reason", "where", "error"):
+        if k in out and not isinstance(out[k], str):
+            out[k] = None
+    for k in ("pid", "port"):
+        if k in out and type(out[k]) is not int:
+            out[k] = None
+    for k in ("heartbeat_s", "active_s", "uptime_s"):
+        if k in out and not (_so(out[k]) and out[k] >= 0):
+            out[k] = None
+    return out
 
 
 def read_events(path: Path) -> tuple[list[dict], int]:
-    """Các dòng hợp lệ (v=1, có event, at_ms) theo thứ tự file, và số dòng bỏ qua (hỏng/dòng cuối chưa đủ)."""
+    """Các dòng hợp lệ theo thứ tự file, và số dòng bỏ qua (hỏng, sai kiểu, dòng cuối chưa đủ)."""
     events, bad = [], 0
     if not path.exists():
         return events, bad
     for line in path.read_bytes().splitlines(keepends=True):
         try:
-            e = json.loads(line) if line.endswith(b"\n") else None
-        except ValueError:
+            e = _clean(json.loads(line)) if line.endswith(b"\n") else None
+        except (ValueError, RecursionError):
             e = None
-        if isinstance(e, dict) and e.get("v") == 1 and isinstance(e.get("event"), str) \
-                and isinstance(e.get("at_ms"), (int, float)):
+        if e is not None:
             events.append(e)
         else:
             bad += 1
     return events, bad
 
 
-def summarize(events: list[dict]) -> dict:
-    starts = stops = unclean = 0
-    commits: list[str] = []
-    pid_open: set = set()            # tiến trình đã server_start nhưng chưa server_stop
-    last_at: dict = {}               # pid → at_ms sự kiện cuối
-    conn = Counter()
-    reasons = Counter()
-    errors = Counter()
-    inhibit = Counter()
-    budget: list[dict] = []
-    open_s: dict[str, dict] = {}     # session_id → {pid, start_at}
-    sessions: list[dict] = []
+def read_all(folder: Path) -> tuple[list[dict], dict[str, int]]:
+    """Mọi file health-*.jsonl, sắp theo at_ms (ổn định theo thứ tự file); số dòng hỏng theo ngày của tên file."""
+    events, bad = [], {}
+    for f in sorted(Path(folder).glob("health-*.jsonl")):
+        ev, b = read_events(f)
+        events += ev
+        bad[f.stem.removeprefix("health-")] = b
+    events.sort(key=lambda e: e["at_ms"])
+    return events, bad
 
-    def dong_phien(sid: str, active_s, how: str, at=None) -> None:
-        o = open_s.pop(sid, None)
-        if o is None and active_s is None:
-            return
-        if active_s is None and o is not None and at is not None:
-            active_s = round((at - o["start_at"]) / 1000, 1)
-        sessions.append({"session_id": sid, "active_s": active_s, "end": how})
 
-    def cat_theo_pid(pid) -> None:
-        for sid in [s for s, o in open_s.items() if o["pid"] == pid]:
-            dong_phien(sid, None, "cut", last_at.get(pid))
+def run_key(e: dict) -> str:
+    return e.get("run_id") or f"pid:{e.get('pid')}"
 
+
+def day_bounds(day: str) -> tuple[float, float]:
+    d0 = datetime.strptime(day, "%Y-%m-%d")
+    return d0.timestamp() * 1000, (d0 + timedelta(days=1)).timestamp() * 1000
+
+
+def day_of(at_ms: float) -> str:
+    return datetime.fromtimestamp(at_ms / 1000).strftime("%Y-%m-%d")
+
+
+def timeline(events: list[dict], now_ms: float) -> dict:
+    """Lần chạy, khởi động lại không sạch, khoảng phiên bật, khoảng hụt heartbeat trên toàn bộ log.
+
+    Hai lượt: (1) gom theo lần chạy để biết sự kiện cuối thật của mỗi lần chạy; (2) lần chạy không có server_stop
+    được so với server_start ĐẦU TIÊN xảy ra sau sự kiện cuối của nó: cùng boot_id là `crash`, khác là `reboot`, thiếu
+    là `unclean`. Không suy theo cổng; máy chủ chạy song song (vd bản thử cổng khác) còn heartbeat thì không bị cắt."""
+    runs: dict[str, dict] = {}
+    gaps: list[dict] = []
     for e in events:
-        ev, pid, at, sid = e["event"], e.get("pid"), e["at_ms"], e.get("session_id")
-        if ev == "server_start":
-            starts += 1
-            for cu in list(pid_open):
-                unclean += 1
-                cat_theo_pid(cu)
-                pid_open.discard(cu)
-            pid_open.add(pid)
-            if e.get("commit") and e["commit"] not in commits:
-                commits.append(e["commit"])
-        last_at[pid] = at
-        if ev == "server_stop":
-            stops += 1
-            cat_theo_pid(pid)
-            pid_open.discard(pid)
-        elif ev in ("ws_connect", "ws_reconnect"):
-            conn[ev] += 1
-            if e.get("reason"):
-                reasons[f"{ev}:{e['reason']}"] += 1
-        elif ev == "ws_disconnect":
-            reasons[str(e.get("reason"))] += 1
-        elif ev == "session_start" and isinstance(sid, str):
-            open_s.setdefault(sid, {"pid": pid, "start_at": at})
-        elif ev == "session_stop" and isinstance(sid, str):
-            dong_phien(sid, e.get("active_s"), str(e.get("by") or "stop"))
-        elif ev == "session_expired" and isinstance(sid, str):
-            dong_phien(sid, e.get("active_s") if e.get("was_active") else None, "expired", at)
-        elif ev == "session_resume":
-            conn["session_resume"] += 1
-        elif ev in ("inhibit_on", "inhibit_off"):
-            inhibit[ev] += 1
-        elif ev in ("budget_80", "budget_100"):
-            budget.append({"event": ev, "at_ms": at})
-        elif ev == "app_error":
-            errors[f"{e.get('where')}:{e.get('error')}"] += 1
-    for pid in list(pid_open):         # hết log mà tiến trình chưa dừng: phiên còn mở tính tới sự kiện cuối
-        cat_theo_pid(pid)
-    for sid in list(open_s):
-        dong_phien(sid, None, "cut", last_at.get(open_s[sid]["pid"]))
-    tong = sum(s["active_s"] for s in sessions if isinstance(s["active_s"], (int, float)))
-    return {"server_starts": starts, "server_stops": stops, "unclean_restarts": unclean,
-            "still_running": len(pid_open), "commits": commits,
-            "ws_connects": conn["ws_connect"], "ws_reconnects": conn["ws_reconnect"],
-            "session_resumes": conn["session_resume"], "disconnect_reasons": dict(reasons),
-            "sessions": len(sessions), "session_active_s": round(tong, 1), "session_list": sessions,
-            "errors": dict(errors), "inhibit": dict(inhibit), "budget": budget}
+        rk, at = run_key(e), e["at_ms"]
+        r = runs.get(rk)
+        if r is None:
+            r = runs[rk] = {"key": rk, "pid": e.get("pid"), "boot_id": None, "commit": None, "port": None,
+                            "heartbeat_s": HEARTBEAT_S, "start_at": at, "last_seen": at, "stop_at": None}
+        if e["event"] == "server_start":
+            r.update(boot_id=e.get("boot_id"), commit=e.get("commit"), port=e.get("port"),
+                     heartbeat_s=float(e.get("heartbeat_s") or HEARTBEAT_S))
+        if at - r["last_seen"] > 2 * r["heartbeat_s"] * 1000:
+            gaps.append({"run": rk, "from_at": r["last_seen"], "to_at": at, "gap_s": round((at - r["last_seen"]) / 1000, 1)})
+        r["last_seen"] = at
+        if e["event"] == "server_stop":
+            r["stop_at"] = at
+    starts = [e for e in events if e["event"] == "server_start"]
+    unclean: list[dict] = []
+    for r in runs.values():
+        if r["stop_at"] is not None:
+            r.update(end="stop", end_at=r["stop_at"])
+            continue
+        sau = next((e for e in starts if e["at_ms"] > r["last_seen"] and run_key(e) != r["key"]), None)
+        if sau is not None:
+            b0, b1 = r["boot_id"], sau.get("boot_id")
+            kind = "unclean" if not (b0 and b1) else "crash" if b0 == b1 else "reboot"
+            r.update(end=kind, end_at=r["last_seen"])
+            unclean.append({"run": r["key"], "kind": kind, "last_seen_at": r["last_seen"], "restart_at": sau["at_ms"],
+                            "gap_s": round((sau["at_ms"] - r["last_seen"]) / 1000, 1), "uncertainty_s": r["heartbeat_s"]})
+        else:
+            song = now_ms - r["last_seen"] <= 2 * r["heartbeat_s"] * 1000
+            r.update(end="running" if song else "stale", end_at=now_ms if song else r["last_seen"])
+    unclean.sort(key=lambda u: u["restart_at"])
+    sessions: list[dict] = []
+    open_s: dict[tuple[str, str], float] = {}
+    for e in events:
+        rk, at, ev, sid = run_key(e), e["at_ms"], e["event"], e.get("session_id")
+        if ev == "session_start" and sid:
+            open_s.setdefault((rk, sid), at)
+        elif ev in ("session_stop", "session_expired") and sid and (rk, sid) in open_s:
+            how = (e.get("by") or "stop") if ev == "session_stop" else "expired"
+            sessions.append({"session_id": sid, "run": rk, "start_at": open_s.pop((rk, sid)), "end_at": at, "end": how})
+    for (rk, sid), at in open_s.items():      # phiên chưa dừng: tới lúc lần chạy kết thúc (hoặc tới bây giờ)
+        r = runs[rk]
+        sessions.append({"session_id": sid, "run": rk, "start_at": at, "end_at": max(at, r["end_at"]),
+                         "end": "running" if r["end"] == "running" else "cut"})
+    return {"runs": sorted(runs.values(), key=lambda r: r["start_at"]), "unclean": unclean, "sessions": sessions,
+            "gaps": gaps}
 
 
-def report_day(folder: Path, day: str) -> dict:
-    events, bad = read_events(folder / f"health-{day}.jsonl")
-    return {"day": day, "events": len(events), "bad_lines": bad, **summarize(events)}
+def overlap_s(a0: float, a1: float, b0: float, b1: float) -> float:
+    return max(0.0, min(a1, b1) - max(a0, b0)) / 1000
+
+
+def summarize_day(events: list[dict], tl: dict, day: str, bad_lines: int = 0) -> dict:
+    d0, d1 = day_bounds(day)
+    trong = [e for e in events if d0 <= e["at_ms"] < d1]
+    ev = Counter(e["event"] for e in trong)
+    reasons = Counter(str(e.get("reason")) for e in trong if e["event"] == "ws_disconnect")
+    reasons.update(f"{e['event']}:{e['reason']}" for e in trong if e["event"] == "ws_connect" and e.get("reason"))
+    errors = Counter(f"{e.get('where')}:{e.get('error')}" for e in trong if e["event"] == "app_error")
+    runs = []
+    for r in tl["runs"]:
+        up = overlap_s(r["start_at"], r["end_at"], d0, d1)
+        if up > 0 or d0 <= r["start_at"] < d1:
+            runs.append({"run": r["key"], "pid": r["pid"], "commit": r["commit"], "boot_id": r["boot_id"],
+                         "end": r["end"] if r["end_at"] < d1 else "continues", "up_s": round(up, 1),
+                         "last_seen_at": r["last_seen"]})
+    ses = []
+    for s in tl["sessions"]:
+        sec = overlap_s(s["start_at"], s["end_at"], d0, d1)
+        if sec > 0 or d0 <= s["start_at"] < d1:
+            ses.append({"session_id": s["session_id"], "active_s": round(sec, 1), "end": s["end"] if s["end_at"] < d1
+                        else "continues", "crosses_midnight": s["start_at"] < d0 or s["end_at"] >= d1})
+    unclean = [u for u in tl["unclean"] if d0 <= u["restart_at"] < d1]
+    gaps = [g for g in tl["gaps"] if overlap_s(g["from_at"], g["to_at"], d0, d1) > 0]
+    return {
+        "day": day, "events": len(trong), "bad_lines": bad_lines,
+        "server_starts": ev["server_start"], "server_stops": ev["server_stop"], "heartbeats": ev["heartbeat"],
+        "unclean_restarts": len(unclean), "crashes": sum(u["kind"] == "crash" for u in unclean),
+        "reboots": sum(u["kind"] == "reboot" for u in unclean), "unclean_list": unclean,
+        "still_running": sum(r["end"] == "running" for r in runs),
+        "stale_runs": sum(r["end"] == "stale" for r in runs),
+        "server_up_s": round(sum(r["up_s"] for r in runs), 1), "runs": runs,
+        "commits": list(dict.fromkeys(r["commit"] for r in runs if r["commit"])),
+        "ws_connects": ev["ws_connect"], "ws_reconnects": ev["ws_reconnect"], "session_resumes": ev["session_resume"],
+        "disconnect_reasons": dict(reasons),
+        "sessions": len(ses), "session_active_s": round(sum(s["active_s"] for s in ses), 1), "session_list": ses,
+        "heartbeat_gaps": len(gaps), "heartbeat_gap_s": round(sum(g["gap_s"] for g in gaps), 1),
+        "errors": dict(errors), "inhibit": {k: ev[k] for k in ("inhibit_on", "inhibit_off") if ev[k]},
+        "budget": [{"event": e["event"], "at_ms": e["at_ms"]} for e in trong if e["event"] in ("budget_80", "budget_100")],
+    }
+
+
+def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[dict]:
+    events, bad = read_all(folder)
+    tl = timeline(events, time.time() * 1000 if now_ms is None else now_ms)
+    return [summarize_day(events, tl, d, bad.get(d, 0)) for d in days]
+
+
+def report_day(folder: Path, day: str, now_ms: float | None = None) -> dict:
+    return report(folder, [day], now_ms)[0]
+
+
+def gio(s: float) -> str:
+    return f"{s / 3600:.2f} giờ"
 
 
 def text(r: dict) -> str:
-    gio = r["session_active_s"] / 3600
     dong = [f"{r['day']}: {r['events']} sự kiện" + (f", {r['bad_lines']} dòng hỏng" if r["bad_lines"] else ""),
-            f"  máy chủ: khởi động {r['server_starts']}, dừng sạch {r['server_stops']}, "
-            f"khởi động lại không sạch {r['unclean_restarts']}, còn chạy {r['still_running']}; commit {', '.join(r['commits']) or '-'}",
+            f"  máy chủ: khởi động {r['server_starts']}, dừng sạch {r['server_stops']}, khởi động lại không sạch "
+            f"{r['unclean_restarts']} (tiến trình chết {r['crashes']}, máy khởi động lại {r['reboots']}); "
+            f"đang chạy {r['still_running']}, không còn nhịp {r['stale_runs']}; chạy {gio(r['server_up_s'])}; "
+            f"commit {', '.join(r['commits']) or '-'}",
+            f"  nhịp: {r['heartbeats']}, hụt nhịp {r['heartbeat_gaps']} lần ({gio(r['heartbeat_gap_s'])})",
             f"  kết nối: mới {r['ws_connects']}, nối lại {r['ws_reconnects']} (phiên chạy tiếp {r['session_resumes']}); "
             f"mất kết nối {json.dumps(r['disconnect_reasons'], ensure_ascii=False)}",
-            f"  phiên: {r['sessions']}, bật tổng {gio:.2f} giờ",
+            f"  phiên bật: {r['sessions']}, tổng {gio(r['session_active_s'])} (giờ phiên bật, không phải giờ dùng thật)",
             f"  lỗi app: {json.dumps(r['errors'], ensure_ascii=False) if r['errors'] else 'không'}",
             f"  giữ máy thức: {json.dumps(r['inhibit'], ensure_ascii=False)}; mức tiền: "
             f"{', '.join(b['event'] for b in r['budget']) or 'không'}"]
@@ -133,12 +228,12 @@ def text(r: dict) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Tổng hợp health-<ngày>.jsonl (T5.56). Chỉ đọc.")
+    ap = argparse.ArgumentParser(description="Tổng hợp health-*.jsonl theo ngày (T5.56/T5.61). Chỉ đọc.")
     ap.add_argument("--dir", type=Path, default=REPO / "data" / "logs")
     ap.add_argument("--day", action="append", help="YYYY-MM-DD, lặp được; mặc định hôm nay")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    ds = [report_day(a.dir, d) for d in (a.day or [time.strftime("%Y-%m-%d")])]
+    ds = report(a.dir, a.day or [time.strftime("%Y-%m-%d")])
     print(json.dumps(ds, ensure_ascii=False, indent=2) if a.json else "\n".join(text(r) for r in ds))
     return 0
 

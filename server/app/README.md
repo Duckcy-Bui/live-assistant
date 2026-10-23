@@ -225,11 +225,13 @@ Tầng /ws ghi sự kiện vào `data/logs/health-<YYYY-MM-DD>.jsonl`, cùng cá
 - quyền 0600, chỉ append;
 - đổi thư mục bằng `[app].health_log_dir`, đặt `""` để tắt; test mặc định không ghi.
 
-Mỗi dòng có `{"v": 1, "at_ms", "event", "pid", …}`. Không ghi chữ hội thoại, ảnh hay nội dung lỗi.
+Mỗi dòng có `{"v": 1, "at_ms", "event", "pid", "run_id", …}`. Không ghi chữ hội thoại, ảnh hay nội dung lỗi.
+- `run_id` (T5.61): định danh một lần chạy máy chủ (12 ký tự hex). pid có thể dùng lại sau khi khởi động lại máy.
 
 | `event` | Trường thêm | Khi nào |
 |---|---|---|
-| `server_start` | `commit`, `port` | lifespan khởi động |
+| `server_start` | `commit`, `port`, `boot_id` (`/proc/sys/kernel/random/boot_id`, null nếu đọc không được), `heartbeat_s` | lifespan khởi động |
+| `heartbeat` | `uptime_s`, `sessions_active`, `ws_connected` | mỗi `[app]`/`AppConfig.health_heartbeat_s` (mặc định 60 s; thực tế 60–65 s vì theo vòng poll_health 5 s) |
 | `server_stop` | `uptime_s` | lifespan dừng sạch. Thiếu dòng này trước `server_start` kế tiếp là khởi động lại không sạch |
 | `ws_connect` | `session_id`, `session_active`, `reason: "resume_expired"` nếu trang xin nối lại phiên đã hết hạn | kết nối mới |
 | `ws_reconnect` | `session_id`, `session_active` | nối lại đúng phiên cũ (`hello.resume`) |
@@ -247,10 +249,17 @@ Tổng hợp theo ngày (chỉ đọc):
 .venv/bin/python -m server.app.health_report                       # hôm nay
 .venv/bin/python -m server.app.health_report --day 2026-10-23 --day 2026-10-24 --json
 ```
-Báo cáo gồm:
-- số lần khởi động, dừng sạch, khởi động lại không sạch;
+Báo cáo (T5.61) đọc **mọi** file `health-*.jsonl` trong thư mục, dựng một dòng thời gian, rồi cắt theo 00:00 giờ máy:
+- phiên và lần chạy qua nửa đêm được tách đúng phần của mỗi ngày, không cộng trùng;
+- lần chạy không có `server_stop` được so với `server_start` đầu tiên sau sự kiện cuối của nó: cùng `boot_id` là `crash` (tiến trình chết), khác là `reboot` (máy khởi động lại/mất điện), thiếu `boot_id` (log cũ) là `unclean`. Lúc chết ước tính bằng sự kiện cuối, sai số tối đa một nhịp. Không suy theo cổng: máy chủ chạy song song còn heartbeat thì không bị cắt;
+- `still_running` chỉ đếm lần chạy có sự kiện cuối cách lúc báo cáo ≤ 2 nhịp; quá thì `stale_runs` (không coi là còn sống);
+- `heartbeat_gaps`: hai sự kiện liên tiếp của cùng lần chạy cách nhau > 2 nhịp (máy ngủ, treo);
+- dòng sai kiểu (`v` không phải số nguyên 1, `at_ms` không hữu hạn, …) bị bỏ và đếm ở `bad_lines`; trường định danh sai kiểu thành null.
+
+Các số trong báo cáo:
+- số lần khởi động, dừng sạch, khởi động lại không sạch (tách tiến trình chết / máy khởi động lại), giờ máy chủ chạy;
 - số kết nối mới, nối lại, và lý do mất kết nối;
-- số phiên và tổng giờ phiên bật (phiên đang mở khi tiến trình chết hoặc hết log được tính tới sự kiện cuối của tiến trình đó, đánh dấu `cut`);
+- số phiên và tổng giờ phiên BẬT trong ngày (không phải giờ dùng thật; phiên của lần chạy đã chết tính tới sự kiện cuối, đánh dấu `cut`);
 - lỗi app theo chỗ và loại, giữ máy thức, mức tiền.
 
 Vòng `poll_health` giờ bắt lỗi từng vòng: ghi `app_error` rồi chạy tiếp, không dừng hẳn.
