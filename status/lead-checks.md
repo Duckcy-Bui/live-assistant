@@ -256,3 +256,4 @@
 - 14:16 cron: po giao điền sơ bộ g2-result; brain T5.70 plan 87c90ec + T5.79; frontend T5.76; voice T5.77 sửa luật nhãn; qa chấm G2.
 - 14:17 T5.70 plan 87c90ec (gate theo cặp, rubric I, dừng ngay lỗi đầu); chưa GO.
 - 14:17 T5.77 d9e3bf9 đạt (nhãn chỉ đầu câu); đưa vào la-post-g2 bước 7.
+- 14:18 T5.76 6671527: con trỏ di 15 khung/60 s; dấu nháy 8/phút → yêu cầu bỏ qua ô đổi lặp cùng chỗ (tránh hủy observe L-38); brain kiểm observe.
