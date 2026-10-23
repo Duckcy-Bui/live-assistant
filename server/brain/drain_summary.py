@@ -10,6 +10,8 @@ class DrainSummary:
         self.emit = emit or self._log
         self.starts, self.ends, self.pool_full = set(), {}, set()
         self.tasks = {}
+        self.assigned_ids = set()
+        self.last_task = None
 
     @staticmethod
     def _log(row):
@@ -51,11 +53,15 @@ class DrainSummary:
 
     def finish(self, request_ids, reason):
         # Chụp cohort ngay: mở lại phiên không kéo request mới vào bản tổng kết cũ.
-        ids = frozenset(request_ids) | self.starts | self.ends.keys()
+        ids = (frozenset(request_ids) | self.starts | self.ends.keys()) - self.assigned_ids
         key = frozenset(ids)
-        if key in self.tasks:
-            return self.tasks[key]
+        if not ids and self.last_task is not None:
+            return self.last_task
+        # Claim ngay, không chờ drain: cohort cũ chưa xong cũng không được đếm lại.
+        self.assigned_ids.update(ids)
+        cohort = len(self.tasks) + 1
         initial = self.snapshot(ids, reason, 'stopping')
+        initial['cohort'] = cohort
         if not initial['llm_clean']:
             self.emit(initial)  # Chưa xong: tuyệt đối không ghi unknown=0 như đã đối soát.
         pumps = tuple(self.engine.pending)
@@ -65,12 +71,14 @@ class DrainSummary:
                 await asyncio.shield(asyncio.gather(*pumps, return_exceptions=True))
             await asyncio.sleep(0)  # Cho callback settle của task vừa xong hoàn tất.
             row = self.snapshot(ids, reason, 'drained')
+            row['cohort'] = cohort
             if not row['llm_clean']:
                 row['phase'] = 'incomplete'
             self.emit(row)
 
         task = asyncio.create_task(complete())
         self.tasks[key] = task
+        self.last_task = task
         def completed(value):
             if not value.cancelled() and value.exception() is not None:
                 logging.getLogger(__name__).warning('LLM_DRAIN_SUMMARY unavailable; scope=llm_session_cohort')

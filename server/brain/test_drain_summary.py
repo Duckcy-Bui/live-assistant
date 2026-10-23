@@ -85,3 +85,43 @@ class DrainSummaryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(json.loads(logs.output[0].split('LLM_DRAIN_SUMMARY ', 1)[1])['scope'],
                          'llm_session_cohort')
 
+    async def test_stop_reopen_stop_assigns_each_id_to_only_one_cohort(self):
+        async def ended(rid):
+            await self.ledger.reserve(rid, 20)
+            self.ledger.settle(rid, 2, 'estimated')
+            self.summary.record(dict(type='attempt_start', attempt_id=rid))
+            self.summary.record(dict(type='attempt_end', attempt_id=rid,
+                collect_header=True, header_ms=9000, discard_reason='hedge_lost'))
+        await ended('a')
+        first = self.summary.finish({'a'}, 'session_stop')
+        await first
+        await ended('b')
+        second = self.summary.finish({'a', 'b'}, 'session_stop')
+        await second
+        self.assertIsNot(first, second)
+        self.assertEqual([r['attempts_sent'] for r in self.lines], [1, 1])
+        self.assertEqual([r['cohort'] for r in self.lines], [1, 2])
+        self.assertEqual([r['recovered_known'] for r in self.lines], [1, 1])
+        self.assertEqual([r['late_header_attempts'] for r in self.lines], [1, 1])
+        self.assertIs(self.summary.finish({'a', 'b'}, 'session_close'), second)
+        self.assertEqual(len(self.lines), 2)
+
+    async def test_reopen_while_previous_cohort_drains_does_not_claim_it_again(self):
+        task = self.generate()
+        await until(lambda: len(self.calls) == 1)
+        await self.step(8.01)
+        await asyncio.gather(task, return_exceptions=True)
+        first = self.summary.finish(set(), 'session_stop')
+        await self.ledger.reserve('new', 20)
+        self.ledger.settle('new', 2, 'estimated')
+        self.summary.record(dict(type='attempt_start', attempt_id='new'))
+        self.summary.record(dict(type='attempt_end', attempt_id='new'))
+        second = self.summary.finish(set(), 'session_stop')
+        await self.step(10)
+        self.headers_and_eof(0)
+        await asyncio.gather(first, second)
+        final = [r for r in self.lines if r['phase'] == 'drained']
+        self.assertEqual(len(final), 2)
+        self.assertEqual(sum(r['attempts_sent'] for r in final), 2)
+        self.assertEqual(sum(r['recovered_known'] for r in final), 1)
+
