@@ -1,6 +1,6 @@
 // Trang Live Assistant: chia sẻ cửa sổ, micro → PCM 16 kHz, nối /ws (docs/contracts/websocket.md), phát TTS.
 // Hai mức dừng (L-10): "Dừng câu trả lời"/Esc → interrupt; "Dừng phiên" → session_stop (tắt micro, chia sẻ, loa).
-import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, boNhapNhay, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
+import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
@@ -254,7 +254,8 @@ function datTamNhin(tam, guiDi) {
 const maHoaJpeg = () => new Promise((ok) => canvasGui.toBlob(ok, 'image/jpeg', cfg.chatLuongJpeg));
 
 // ep: gửi kể cả khi không đổi; ma: reason khi ép; reqId: trả lời frame_request
-async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
+// khongLoc (T5.76, lead 14:22): frame_request cho câu hỏi — so với khung đã gửi bằng luật ô, không lọc dấu nháy.
+async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = false }) {
   const v = mh.video;
   if (mh.dangXuLy) return 'ban';
   if (!v || v.readyState < 2 || !v.videoWidth || mh.tamNhin) return false;
@@ -288,7 +289,8 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     else mh.lucBatDauDoi ??= bayGio;
     const msDangDoi = mh.lucBatDauDoi === null ? 0 : bayGio - mh.lucBatDauDoi;
     // L-13: máy chủ xin khung mà màn hình không đổi so với khung đã gửi thì không gửi lại byte.
-    if (reqId && mh.seqDaGui !== null && !laDoi(mDaGui, cfg)) {
+    const doiKhiXin = khongLoc ? canKhungMoiKhiXin(thu, mh.thuDaGui, tn.rong, tn.cao, cfg) : laDoi(mDaGui, cfg);
+    if (reqId && mh.seqDaGui !== null && !doiKhiXin) {
       ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now(), ...qsMeta() });
       dem.khungKhongDoi++;
       return false;
@@ -1143,7 +1145,7 @@ const ketNoi = new KetNoi({
           ketNoi.guiJson({ type: 'frame_unavailable', id: m.id, why });
         } else {
           const thu = async (lan) => {
-            const kq = await layMau({ ep: true, ma: REASON.requested, reqId: m.id });
+            const kq = await layMau({ ep: true, ma: REASON.requested, reqId: m.id, khongLoc: !laQuanSat });
             if (kq === 'ban' && lan < 10) { setTimeout(() => thu(lan + 1), 50); return; }
             if (laQuanSat) qs.yeuCauCho = Math.max(0, qs.yeuCauCho - 1);
           };

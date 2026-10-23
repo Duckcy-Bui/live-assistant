@@ -112,6 +112,14 @@ export function laDoi(m, cfg = MAC_DINH) {
   return m.tiLe >= cfg.nguongTiLe || m.soO >= 1;
 }
 
+// T5.76 (lead 14:22): máy chủ xin khung cho câu hỏi (frame_request user_spoke/bản soạn) thì so với khung ĐÃ GỬI bằng
+// luật ô, KHÔNG lọc bật/tắt: con trỏ chỉ dòng X, sang Y (đã gửi Y), quay lại X rồi hỏi thì phải gửi khung X. Mỗi câu
+// hỏi tối đa một khung mới, nên tiền LLM không đổi. Bộ lọc dấu nháy chỉ dùng cho lấy mẫu định kỳ và frame_request
+// của tự quan sát.
+export function canKhungMoiKhiXin(thu, thuDaGui, rong, cao, cfg = MAC_DINH) {
+  return laDoi(mucDoi(thu, thuDaGui, rong, cao, cfg), cfg);
+}
+
 // Quyết định có gửi khung hiện tại không.
 // - doiVoiDaGui: mức đổi so với khung gửi gần nhất (kết quả mucDoi, hoặc tỉ lệ số như trước)
 // - doiVoiMauTruoc: mức đổi so với lần lấy mẫu ngay trước (đo màn hình đã đứng yên chưa)

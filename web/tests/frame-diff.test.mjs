@@ -71,7 +71,7 @@ test('T4.73: cạnh dài 1456 — nguồn 1920×1080 thành 1456×819 (vừa m�
 });
 
 // ---------- T5.76: con trỏ di chuyển là màn hình đổi ----------
-import { mucDoi, laDoi, boNhapNhay } from '../frame-diff.js';
+import { mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin } from '../frame-diff.js';
 
 const W = 1920, H = 1080;
 // Màn hình giả: nền sáng, các dòng chữ tối (khối 6 px cao, cách 30 px) như cửa sổ viewer.
@@ -194,4 +194,16 @@ test('T5.76: dấu nháy (2×20 px, chu kỳ 530 ms) lấy mẫu lệch nhịp 6
     t.diagnostic(`dấu nháy, pha ${lech} ms: ${n} khung gửi trong 60 s (trước khi bỏ bật/tắt: 8)`);
     assert.ok(n <= 2, `${lech}: ${n}`);
   }
+});
+
+test('T5.76 (thẻ C): chỉ dòng X, sang Y (đã gửi Y), quay lại X rồi hỏi → máy chủ xin khung thì phải gửi khung X', () => {
+  const nen = manHinh();
+  const X = thuNho(veConTro(nen, 400, 300)), Y = thuNho(veConTro(nen, 900, 600));
+  const lichSu = [X, X, Y, Y];                         // 20 s gần đây: ở X, rồi sang Y (khung Y đã gửi)
+  // lấy mẫu định kỳ: X lặp lại trong 20 s nên bị coi là bật/tắt, không gửi (che chắn tự quan sát)
+  assert.equal(laDoi(boNhapNhay(mucDoi(X, Y, T.rong, T.cao), X, lichSu, T.rong, T.cao)), false);
+  // frame_request cho câu hỏi: so với khung đã gửi (Y) bằng luật ô, không lọc → khung mới X
+  assert.equal(canKhungMoiKhiXin(X, Y, T.rong, T.cao), true);
+  // con trỏ vẫn ở Y như khung đã gửi → frame_unchanged
+  assert.equal(canKhungMoiKhiXin(Y, Y, T.rong, T.cao), false);
 });
