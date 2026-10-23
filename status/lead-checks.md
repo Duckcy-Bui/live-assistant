@@ -159,3 +159,4 @@
 - 12:12 giao la-frontend T5.48 (mốc trang cho đo nói chen GĐ3, offline).
 - 12:12 cron: 5/5 working sau khôi phục (voice T5.45, brain T5.47, po T5.46, qa T5.41, frontend T5.48); G2 hỏi đáp chờ chủ dự án; 8770 tắt.
 - 12:14 gộp T5.45 code cec7227 (42 pass có GPU, 8770 tắt). Doc chờ bỏ bản ghi giọng. Đóng 2 shell chết w3:p1/w3:p5 (la-po/la-qa chạy ở tab t2/t3).
+- 12:16 cron: 5/5 working (voice T5.42/T5.48 offline, brain T5.47, po T5.46 + bổ sung T5.45, qa T5.41 WIP, frontend T5.48). Chờ chủ dự án: micro 50%, đọc lại WER, G2 hỏi đáp.

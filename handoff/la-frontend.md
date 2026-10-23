@@ -1,8 +1,10 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 11:22:53 +0700
+Cập nhật: 2026-10-23 12:16:15 +0700
 
 ## Đang làm
+T5.48 (lead 12:12): XONG phần trang/app `43d7a10`. `?do_noi_chen=1` → sau tts_stop trang gửi `tts_stop_timing` (websocket.md 4.12); máy chủ quy giờ, ghi mốc client_stop_rx_ms/client_silent_ms/client_audible_silent_ms, log `tts_stop_timing {...}`, chuyển voice.on_client. Tên chốt với la-voice + la-qa. Test: `node --test web/tests/*.test.mjs` (62), `pytest server/app/tests/test_do_noi_chen.py` (3, không cổng). Chưa thử Firefox thật (máy yên vì G2).
+
 T5.44 (lead 11:14): cảnh báo trần tiền ngày + model đang dùng + tiền hôm nay. Code xong, WIP `9c6ea23` + ui-copy 20 `e87957a` (nhánh la-frontend).
 - Trang: `#den-tran-tien` (cảnh báo cố định, câu ui-copy 16), `#den-model` (model lượt thường theo cài đặt máy chủ; lượt vừa rồi khác thì ghi thêm), tiền hôm nay đã có ở `#den-chi-phi`. Logic thuần ở `web/canh-bao-tien.js`.
 - FakeBrain: gõ `giả lập gần trần` / `giả lập hết tiền` / `giả lập đặt lại tiền`; chạm trần thì câu báo 0đ vẫn có tiếng (L-47).

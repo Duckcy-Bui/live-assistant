@@ -392,3 +392,5 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Bước tiếp: lead review/gộp T4.99 và T4.102; PO chấmI. Các báo cáo gốcH/I giữ nguyên; không tự retry hoặc mở API/GPU/GET usage mới. Tracked sạch, chỉ .scratch untracked từ các lần QA.
 
 2026-10-23T11:15:16+07:00 — BẮT ĐẦU T5.41 offline theo lead11:14: plan+runner GĐ3 nói chen≤500ms trên VAD→tts_stop→trang dừng, và chi phí≤7000đ/h từ H/I + chuẩn bị phiên30phút sau. Chưa chạy API/GPU/Firefox/server thật; đang đọc contract/mốc và tái dùng harness. Code chỉ bench/tests,coord main.
+
+2026-10-23T12:13:39+07:00 — KHÔI PHỤC sau reboot11:55:37 theo lead12:11: đã đọc handoff/gitstatus. T5.41 còn WIP 3file bench/g3_cost.py,barge_core.mjs,soak_server.py; chưatest/runtime. Giữ máy yên:khôngGPU/8770/API/Firefox/testnặng;GO11:26 không tái dùng. G2 hỏiđáp chưachạy, usage-before11:26 giữlịch sử, chờbaseline+GO mới. Chuẩn bị bảng ghi metadata, đang báo thiếu mốc trong OperationalTrace.

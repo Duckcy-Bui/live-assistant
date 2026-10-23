@@ -150,3 +150,4 @@
 - 2026-10-23 12:13 T5.45 xong (13db670); đã báo la-lead. Trả lời la-frontend OK T5.48 (+seg, chuyển timing đã quy đổi cho voice.on_client)
 - 2026-10-23 12:15 sửa doc T5.45 theo la-lead: bỏ chữ nghe được, chỉ giữ cặp từ sai ngắn; amend 13db670
 - 2026-10-23 12:15 doc T5.45 sửa xong (0bb728f, amend); đã báo la-lead. Tiếp T5.42 offline
+- 2026-10-23 12:15 T5.42/T5.48 phần voice offline: nhận tts_stop_timing ghi vào timing của lượt
