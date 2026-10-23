@@ -233,3 +233,44 @@ def test_duplex_score_end_to_end(tmp_path):
     assert rep['verdict']['m2_pass'] is True and rep['verdict']['full_duplex_on_speaker'] is True
     assert rep['m3']['wer'] == round(2 / 24, 4) and rep['m3']['pass'] is True     # 2 lỗi / 24 từ ≤ 5% + 5 điểm
     assert Path(f'{out}.md').read_text().startswith('# Nói chen GĐ3, điều kiện A')
+
+
+# ---------- T5.48 (phần voice): mốc trang thật sự im sau tts_stop ----------
+
+def test_tts_stop_timing_recorded_on_stream_and_trace(tmp_path):
+    path = tmp_path / 'vad.jsonl'
+
+    async def go():
+        r = Rig(texts=['x'], vad_trace_path=str(path))
+        s = r.make()
+        st = s.speak(7)
+        st.feed('Một câu dài để còn đang phát.')
+        st.end()
+        await asyncio.sleep(0.05)
+        msg = {'type': 'tts_stop_timing', 'turn': 7, 'seg': 0, 'reason': 'barge_in', 'rx_ms': T0 + 10.0,
+               'stopped_sent_ms': T0 + 11.0, 'silent_ms': T0 + 25.5, 'audible_silent_ms': T0 + 60.0,
+               'silent_method': 'onended', 'output_latency_ms': 34.5}
+        await s.on_client(msg)
+        await s.on_client({**msg, 'silent_ms': T0 + 999.0})                     # lần sau không ghi đè
+        await s.on_client({'type': 'tts_stop_timing', 'turn': 99, 'silent_ms': 1.0})   # lượt lạ: bỏ qua
+        await s.on_client({'type': 'tts_stop_timing', 'turn': 7, 'rx_ms': float('nan'), 'silent_method': 'x'})
+        st2 = s.speak(8)
+        await s.on_client({'type': 'tts_stop_timing', 'turn': 8, 'rx_ms': T0, 'silent_ms': None,
+                           'audible_silent_ms': None, 'silent_method': 'timeout', 'playing_nodes_at_stop': 2,
+                           'clock_rtt_ms': 3.5})                                # timeout: trang gửi null
+        timing2 = dict(st2.timing)
+        await st2.cancel('test')
+        timing = dict(st.timing)
+        await st.cancel('test')
+        await s.close()
+        return timing, timing2
+    timing, timing2 = asyncio.run(go())
+    assert 'client_silent_ms' not in timing2 and 'client_audible_silent_ms' not in timing2
+    assert timing2['client_silent_method'] == 'timeout' and timing2['client_playing_nodes_at_stop'] == 2
+    assert timing['client_output_latency_ms'] == 34.5
+    assert timing['client_stop_rx_ms'] == T0 + 10.0 and timing['client_silent_ms'] == T0 + 25.5
+    assert timing['client_audible_silent_ms'] == T0 + 60.0 and timing['client_silent_method'] == 'onended'
+    assert timing['client_stopped_sent_ms'] == T0 + 11.0
+    marks = [json.loads(l) for l in path.read_text().splitlines() if '"tts_stop_timing"' in l]
+    assert len(marks) == 4 and marks[0]['silent_ms'] == T0 + 25.5 and marks[0]['method'] == 'onended'
+    assert not any('text' in m for m in marks)

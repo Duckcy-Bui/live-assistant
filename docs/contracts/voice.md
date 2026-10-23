@@ -555,3 +555,9 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - Giả thuyết khớp nhất là shop tính theo hệ số nhóm của key. Với hệ số 2 thì ra khoảng 19 token audio/giây; với 1,2 thì phải tới 32 token/giây, không hợp lý.
 - `cost_vnd` của openai nhân `SHOP_GROUP_FACTOR = 2/1,2` và tính cả chữ `instructions` vào token chữ vào. Ước tính cho lần đo trên là 2,389đ, không thấp hơn thực tế.
 - Áp dụng cho cả giá đủ khi huỷ và mức trần giữ chỗ. Chờ đối soát ở lần đo H rồi chốt.
+
+**T5.48 — mốc trang thật sự im sau `tts_stop`** (chỉ khi trang mở với `?do_noi_chen=1`):
+- App quy đổi các mốc trang sang giờ máy chủ (offset ping/pong), rồi gọi `voice.on_client({'type': 'tts_stop_timing', 'turn', 'seg', 'reason', 'rx_ms', 'stopped_sent_ms', 'silent_ms', 'audible_silent_ms', 'silent_method', 'output_latency_ms'})`.
+- `SpeechStream.timing` ghi `client_stop_rx_ms`, `client_stopped_sent_ms`, `client_silent_ms`, `client_audible_silent_ms`, `client_silent_method`. Chỉ lấy giá trị đầu tiên của lượt, chỉ nhận số hữu hạn.
+- Trace VAD có thêm mốc `tts_stop_timing`, chỉ chứa số, không chứa chữ.
+- Tên trường chốt với la-frontend.

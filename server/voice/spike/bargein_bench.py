@@ -67,7 +67,15 @@ class TimedPage(FakePage):
 
     async def send_control(self, m: dict) -> None:
         if m['type'] == 'tts_stop':
-            self.stop_at.setdefault(m['turn'], now_ms())
+            rx = now_ms()
+            self.stop_at.setdefault(m['turn'], rx)
+            await super().send_control(m)
+            # T5.48: trang giả im ngay (không có bộ đệm loa); trang thật gửi mốc onended + outputLatency
+            t = now_ms()
+            await self.session.on_client({'type': 'tts_stop_timing', 'turn': m['turn'], 'seg': None,
+                                          'reason': m.get('reason'), 'rx_ms': rx, 'stopped_sent_ms': t,
+                                          'silent_ms': t, 'audible_silent_ms': t, 'silent_method': 'onended'})
+            return
         await super().send_control(m)
 
     async def _state(self, q, state: str) -> None:
@@ -157,10 +165,12 @@ async def run(n: int, out: Path, seed: int, fake: bool = False) -> dict:
                 await asyncio.sleep(0.01)
             ss = next((t for t, e in events[mark:] if e.get('type') == 'user.speech_start'), None)
             stop = page.stop_at.get(turn)
+            silent = st.timing.get('client_audible_silent_ms')
             row = {'i': i, 'turn': turn, 'file': files[i % len(files)].name,
                    'onset_to_speech_start_ms': round(ss - onset) if ss else None,
                    'speech_start_to_tts_stop_ms': round(stop - ss) if ss and stop else None,
                    'onset_to_tts_stop_ms': round(stop - onset) if stop else None,
+                   'onset_to_audible_silent_ms': round(silent - onset) if silent else None,
                    'tts_stop_to_worker_stopped_ms': round(worker_stop - stop) if worker_stop and stop else None,
                    'barge_in': any(e.get('type') == 'user.speech_start' and e.get('barge_in') for _, e in events[mark:])}
             rows.append(row)
@@ -175,7 +185,7 @@ async def run(n: int, out: Path, seed: int, fake: bool = False) -> dict:
         await sess.close()
         sup.stop()
     keys = ['onset_to_speech_start_ms', 'speech_start_to_tts_stop_ms', 'onset_to_tts_stop_ms',
-            'tts_stop_to_worker_stopped_ms']
+            'onset_to_audible_silent_ms', 'tts_stop_to_worker_stopped_ms']
     summary = {'n': len(rows), 'barge_in_detected': sum(r['barge_in'] for r in rows),
                'vad': {'threshold_while_speaking': vcfg.vad.threshold_while_speaking,
                        'min_speech_ms_while_speaking': vcfg.vad.min_speech_ms_while_speaking},

@@ -188,6 +188,12 @@ class VoiceSession:
             self._trace_mark('tts', state=msg.get('state'), turn=msg.get('turn'), seg=msg.get('seg'))
         if t == 'tts_state' and msg.get('turn') in self.streams:
             self.streams[msg['turn']].on_client(msg)
+        elif t == 'tts_stop_timing' and msg.get('turn') in self.streams:
+            # T5.48: mốc trang thật sự im sau tts_stop (app đã quy đổi sang giờ máy chủ); chỉ có khi đo
+            self.streams[msg['turn']].on_stop_timing(msg)
+            self._trace_mark('tts_stop_timing', turn=msg.get('turn'), seg=msg.get('seg'),
+                             silent_ms=msg.get('silent_ms'), audible_silent_ms=msg.get('audible_silent_ms'),
+                             method=msg.get('silent_method'))
         elif t == 'interrupt' and self.stream:
             await self.stream.cancel('user_stop')
 

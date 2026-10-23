@@ -247,6 +247,21 @@ class SpeechStream:
                 self.timing.setdefault('client_stopped_ms', msg['t_ms'])
             self._stop_ack.set()
 
+    STOP_TIMING_KEYS = {'rx_ms': 'client_stop_rx_ms', 'stopped_sent_ms': 'client_stopped_sent_ms',
+                        'silent_ms': 'client_silent_ms', 'audible_silent_ms': 'client_audible_silent_ms',
+                        'output_latency_ms': 'client_output_latency_ms', 'clock_rtt_ms': 'client_clock_rtt_ms',
+                        'playing_nodes_at_stop': 'client_playing_nodes_at_stop'}   # tên chốt với la-frontend (43d7a10)
+
+    def on_stop_timing(self, msg: dict) -> None:
+        """T5.48 (chỉ khi trang bật đo nói chen): các mốc *_ms đã là giờ máy chủ. Lấy lần đầu, chỉ nhận số hữu hạn."""
+        import math
+        for src, key in self.STOP_TIMING_KEYS.items():
+            v = msg.get(src)
+            if type(v) in (int, float) and math.isfinite(v):
+                self.timing.setdefault(key, float(v))
+        if isinstance(msg.get('silent_method'), str) and msg['silent_method'] in ('onended', 'not_playing', 'timeout'):
+            self.timing.setdefault('client_silent_method', msg['silent_method'])
+
     # ---------- bên trong ----------
 
     def _add(self, sentence: str) -> None:
