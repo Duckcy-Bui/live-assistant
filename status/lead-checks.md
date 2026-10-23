@@ -670,3 +670,4 @@
 - 10-24 02:25 frontend nối A3 la-android-a3-noi ee7241e (197 test, lint 0 lỗi, không INTERNET, chưa key → key_unavailable 0đ) → qa review, voice review giọng, po 3 câu.
 - 10-24 02:25 cron: qa/voice review nối A3, po chốt câu; brain/frontend chờ.
 - 10-24 02:27 po 3 câu nối A3 f57613c gộp main.
+- 10-24 02:28 qa ee7241e: 197 test có 1 FAIL StreamLifecycleRegressionTest.forcedButStillReading… (frontend cùng hash PASS) → brain điều tra flaky; không INTERNET (aapt2).
