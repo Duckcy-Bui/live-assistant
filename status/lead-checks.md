@@ -519,3 +519,4 @@
 - 21:31 frontend: rebase T5.86 nhánh mới (gộp sau bù); cho dọn worktree đã gộp (sạch + git cherry không '+', không --force, giữ nhánh).
 - 21:33 qa 697609a: R5 khép; 2 edge (mkdir PermissionError làm throw, FIFO chặn open) → voice sửa O_NONBLOCK + bắt OSError.
 - 21:35 cron: po rảnh → rà trạng thái TASKS.md; còn lại đang chạy.
+- 21:36 voice trace edge 3093190 (O_NONBLOCK, bắt OSError, echo 13, voice 407 not gpu); qa kiểm lại chuỗi tới 3093190.
