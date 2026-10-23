@@ -229,3 +229,5 @@
 2026-10-23 16:41 rà g2-retake-invite.md: khớp code (8776, nút, 5 click, weak_match); 2 gợi ý câu chữ (thời lượng 12–15 s; 'xong' phải đứng riêng sau ngừng); đã báo la-po và la-lead. Chờ hash 'screen = không rõ' của la-frontend
 2026-10-23 16:45 rà c7f34d2 (main c87695a): ĐẠT, 18 pass; nhắc báo trước chủ dự án cảnh báo chưa rõ nguồn sẽ hiện suốt buổi trên Wayland; đã báo la-lead
 2026-10-23 16:46 nhận máy yên cho G2 bù (la-lead 16:46): không GPU/8770/8776/Firefox/test nặng; không tiến trình nào của la-voice đang chạy; chờ hash T5.86 phần trang để review chỉ đọc
+2026-10-23 16:49 bắt đầu review chỉ đọc T5.86 phần trang/app 2f9b792 (đối chiếu 896b021 T5.86-NOTE.md)
+2026-10-23 16:50 review T5.86 trang/app 2f9b792: ĐẠT, thấp 2; JS 20/20, pytest 11; worktree tạm đã gỡ; đã báo la-lead và la-frontend
