@@ -476,3 +476,30 @@ Tiền tố “Bạn nói” chỉ đọc ở bản chốt; không đọc mỗi 
 Trong form, `{n}` bắt đầu từ **1**, khớp đúng hàng và ô chọn nguồn tương ứng. “Nguồn thông tin” nói về “Bạn cho biết / Trợ lý đã nói / Bạn đã xác nhận”, không phải đường dẫn tệp; “đã ghi nhận” chưa có nghĩa việc đã hoàn thành hoặc đã được xác nhận.
 
 Với micro, không dùng “Chưa có tiếng” chung cho cả chưa nhận mẫu và tín hiệu rất nhỏ. `{n}` ở giá trị mức là số có dấu đã làm tròn theo thang dBFS hiện tại, không phải độ ồn phòng đo bằng máy đo âm; không đổi thang số khi đổi cách đọc đơn vị. Không biến vạch đo thành vùng tự đọc liên tục mỗi 0,5 giây. Giữ đếm ngược đọc lúc bắt đầu, không đọc lại từng giây. Cần thử bằng công cụ đọc màn hình thật để kiểm cách đọc số, tiếng Việt và việc đọc chồng lên giọng trợ lý; test nguồn/không giao diện chưa chứng minh phần này đạt.
+
+## 19. Chọn model trả lời lượt thường (T4.88, L-48)
+
+Chốt câu chữ theo nháp frontend **beb989a**, trang Cài đặt và bổ sung contract `websocket.md` mục 4.17/11.2 trong commit đó. Duyệt nội dung, không xác nhận hook model đã gộp hoặc đã đo bằng API thật. Chỉ đổi model lượt thường; lựa chọn này không đổi model của lệnh nghĩ kỹ.
+
+| Vị trí/điều kiện | Câu chốt |
+|---|---|
+| Nhãn ô chọn | Model trả lời lượt thường |
+| Lựa chọn mặc định, có tên được máy chủ xác nhận | Theo cấu hình ({tên model mặc định}) |
+| Chưa có tên mặc định | Theo cấu hình |
+| Model dùng được, có số ước tính | {tên model} — khoảng {X}đ/lượt |
+| Model dùng được, chưa có số ước tính | {tên model} — chưa ước tính được tiền |
+| Không dùng được, `reason=no_key` | {tên model} — chưa dùng được: chưa có khóa truy cập cho model này |
+| Không dùng được, `reason=no_price` | {tên model} — chưa dùng được: chưa có bảng giá của shop cho model này |
+| Không dùng được, lý do khác/chưa biết | {tên model} — chưa dùng được: chưa sẵn sàng |
+| Giá trị máy chủ trả trong `settings.values.light_model` | Theo cài đặt: {nhãn model như trên} |
+| Ghi chú dưới ô chọn | Tiền mỗi lượt chỉ là ước tính theo bảng giá; ảnh, câu dài hoặc lần gọi dự phòng có thể làm tăng tiền. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo. |
+| Máy chủ từ chối vì model chưa dùng được | Model này chưa dùng được. Chọn model khác. |
+| ID không có trong danh sách model | Model này không có trong danh sách. Chọn lại model. |
+| Chưa có danh sách để chọn | Chưa có danh sách model để chọn. |
+| Tên phần trong thông báo chưa có hiệu lực, khóa `light_model` | model trả lời |
+
+**Điều kiện hiển thị:** danh sách/tên/trạng thái dùng được/tiền ước tính lấy từ `settings.models` của máy chủ; không viết cứng tên hoặc tự tính tiền ở trang. `{X}` dùng số Việt Nam theo cách hiển thị tiền đã có; số 0 được xác nhận vẫn hiện 0đ, `null`/thiếu số không thay bằng 0. Nhãn “khoảng” không phải trần tiền hoặc cam kết mọi lượt bằng nhau, không xác nhận tiền đã đối soát shop. Model `available=false` không chọn được; giữ đúng mã lý do giao thức, chỉ đổi lời người dùng thấy, không lộ đường dẫn key hoặc mã lỗi nội bộ.
+
+**Lưu và áp dụng:** dùng **“Theo cài đặt”**, thay câu nháp **“Đang dùng”**; đây là giá trị từ máy chủ, không đổi dòng này theo lựa chọn chưa lưu. Khi đổi ô chọn phải bấm **Lưu cài đặt**; chỉ báo thành công sau phản hồi. `applied.light_model=now` nghĩa là đã nhận để dùng từ lượt mới; không đổi lượt đang soạn/nói. Nếu `pending` hoặc `error`, dùng câu mục 15: **“Đã lưu cài đặt. Model trả lời chưa có hiệu lực ở phiên này.”** (viết hoa ở đầu câu) Không báo model mới đang trả lời khi chưa áp dụng. Model thực sự được gọi/thắng ở từng lượt xem bảng tiền mục 10, không suy từ ô chọn.
+
+Khi máy chủ chưa có hook (`models=null`), giữ cách ẩn ô chọn theo contract, không hiển thị một danh sách giả hoặc mời người dùng gọi thử. “Theo cấu hình” dùng model mặc định do máy chủ trả, không viết cứng Haiku 4.5 trong nhãn. Các câu lỗi/lý do ở trên thay nháp tương ứng trong trang hoặc máy chủ; không đổi key `light_model`, mã `invalid`, điều kiện ngân sách hay quyền gọi API theo L-43.
