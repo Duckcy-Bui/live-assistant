@@ -225,3 +225,7 @@
 - 2026-10-23 13:36:26 +0700 — BẮT ĐẦU bổ sung ui-copy22 T5.65 theo giao13:29/17e1e7e: chưa gửi/chưa chắc lưu/write_failed/duplicate và khoảng Nghỉ cut/open. Sau T5.69 đã xong7ef9c48, chỉdocs/hashriêng,0đ,giữmáyyên.
 
 - 2026-10-23 13:37:32 +0700 — XONG bổ sung ui-copy22 T5.65: b2920e1d21b7a5224d2e390d5feb03e059963a38, chỉ mục22 (1–21/23 nguyên). Theo17e1e7e: chưa gửi vs chưa chắc lưu; write_failed “tệp nhật ký”; duplicate ok/false không ghi thêm; khoảng mở hôm nay/cut/ngày cũ có giờ và cần xác nhận. Kiểm nguồn/mã/phạm vi/diff/show đạt; worktree sạch,0đ, không API/GPU/8770/Firefox/test nặng, giữ máy yên. T5.69 7ef9c48 và owner-questions-g3.md đã gửi lead; T5.70 đã duyệt câu B, chưa GO/không sửa prompt.
+
+- 2026-10-23 13:39:29 +0700 — BẮT ĐẦU rà khung G2 theo giao13:37: đối chiếu owner_turns schema2 tại d645b28; làm rõ tiền rows[] đã làm phẳng và latency.eligible_for_measured_check, giữUNRUN. T5.67 chờ hashQA rồi review chỉ đọc. Chỉdocs,0đ,giữmáyyên.
+
+- 2026-10-23 13:40:45 +0700 — XONG rà parser G2: 3b6b07cd9b8ecae558290aa1fa6a993385e14e69, chỉ g2-result.md; schema2 d645b28, bảng ánh xạ rows/latency, tiền đã làm phẳng (không P.cost.last), unknown boolean không là tiền.30dòng thẻ nguyênUNRUN; kiểm nguồn/phạm vi/diff/show đạt,0đ,worktree sạch. CHỜ HASH T5.67 của QA để review chỉ đọc theo giao13:37; không review WIP chưa pin, giữ máy yên13:13.

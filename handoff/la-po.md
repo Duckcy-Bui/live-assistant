@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:37:32 +0700.
+Cập nhật: 2026-10-23 13:40:45 +0700.
+
+## Rà parser G2 xong; chờ hash review T5.67 (2026-10-23 13:40:45 +0700)
+
+- Commit **3b6b07cd9b8ecae558290aa1fa6a993385e14e69**, chỉ g2-result.md. Đối chiếu trực tiếp **d645b28:bench/owner_turns.py**, schema2, không chạy parser/log thật. Bảng30thẻ và mọi ô kết quả giữUNRUN; bổ sung bảng ánh xạ tên trường, phân `rows[].latency` với mức hàng, `schema_version=2` đầu ra với `v=1` log đầu vào.
+- Làm rõ tiền parser ở rows[].llm_vnd/tts_vnd/discarded_vnd/total_vnd, được lấy từcost.last cuối của log, không có P.cost.last. eligible_for_measured_check nằm tronglatency; unknown là cờ không phải số tiềnunknown buổi. Giữ mapping/phiên được lọc, diagnostics/unmapped, không tự chấm nội dung hoặc công nhận OBSERVED là đã nghe đủ.
+- Kiểm số/mã30thẻ nguyên vẹn, trường có trongsource/mốc/nguồn/phạm vi/diff/show đạt,worktree sạch. **Chỉdocs0đ, giữmáyyên13:13**, không API/GPU/8770/Firefox/smoke/testnặng, không chạycode/codepathreview.
+- Theo lead13:37: **review chéo T5.67 chỉ đọc khi la-qa gửi hash**. Chưa nhận hash; statusQA mới nhất vẫndoing13:11. Không đọc/suy verdict từ WIP. Khi có: pinhash và rà theo g4-acceptance-method.md (đủngày/60phút/30lượt/cứutay, nguồnthiếukhông0, nối tựđộng khác cứu, Q1–Q5chưachọn, phútphiênBẬTkhôngphútthật, quađêm/nhịp chết/duplicate/cut/unknown), báo finding kèmfile:dòng, không sửaQAcode hoặcchạytest/app.
+- T5.69 **7ef9c48** và câu hỏi cây chính status/owner-questions-g3.md đã gửi lead; đềxuấta chưa duyệt. ui-copy22 bổsung **b2920e1** đã lênmain **9971cad** theo lead13:37. T5.70 duyệtBchữ8từ, khôngsửapromptmain/khôngGO. Tiếp: gửi lead hash3b6b07c, nhắcQA gửi hashT5.67 khi sẵn sàng, chờ đọc review. Kiểm nhẹ `git show --check 3b6b07c`.
 
 ## T5.69 và bổ sung ui-copy22 xong (2026-10-23 13:37:32 +0700)
 
