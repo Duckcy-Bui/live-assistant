@@ -263,3 +263,4 @@
 - 14:23 voice review T5.76: 1 cao (frame_fresh gán nhầm lượt), 2 vừa (age từ received; sót con trỏ 2560/3840 nền tối), 2 thấp → frontend sửa (1)–(4).
 - 14:23 gộp báo cáo G2 sơ bộ (a238c33).
 - 14:26 cron: giao po T5.80 kịch bản G2 bù, qa T5.81 đánh dấu thẻ + chấm nội dung, voice T5.82 click calibration; brain T5.79; frontend T5.76 sửa review. 8770 vẫn mở.
+- 14:28 T5.79: F cho thấy request no-header có bị tính (~23đ) → không settle 0; brain đề xuất ước tính input-only.

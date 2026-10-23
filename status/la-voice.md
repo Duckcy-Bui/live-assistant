@@ -189,3 +189,5 @@
 2026-10-23 14:17 T5.77 review: d9e3bf9 (nhãn danh sách chỉ ở đầu câu/dòng; bỏ lần/cách); voice 384 pass; đã báo la-lead
 2026-10-23 14:19 bắt đầu review chéo T5.76 (la-frontend 6671527): frame-diff, layMau, frame_fresh/frame_age_ms
 2026-10-23 14:23 review T5.76 xong: 1 cao (frame_fresh gán nhầm lượt), 2 vừa (frame_age theo lúc nhận; con trỏ sót ở 2560/3840 nền tối), 2 thấp; đã báo la-lead và la-frontend
+2026-10-23 14:26 bắt đầu T5.82: chuẩn bị đo click loa–micro (device_roundtrip_ms) theo bench/calibration/README.md; chỉ chạy thử giả, không phát loa
+2026-10-23 14:27 T5.82 xong (không sửa; bench thuộc la-qa): kiểm trang đo click, test DSP 6/6, tín hiệu giả 100 ms; lệnh một dòng cho chủ dự án; rủi ro click 8 ms yếu ở biên độ 0,02; đã báo la-lead và la-qa
