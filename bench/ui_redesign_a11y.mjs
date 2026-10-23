@@ -12,6 +12,11 @@ export const L53_PAIRS = Object.freeze([
 export const MAIN_BUTTONS = Object.freeze(['btn-bat-dau', 'btn-dung-phien', 'btn-dung-tra-loi',
   'btn-chia-se', 'btn-dung-chia-se', 'btn-kiem-con-tro', 'btn-tam-nghe', 'btn-tam-nhin', 'btn-gui-ngay-luot']);
 export const STATUS_IDS = Object.freeze(['den-he-thong', 'den-ket-noi', 'den-phien', 'den-nghe', 'den-nhin', 'den-xu-ly']);
+export const SETTINGS_PAIRS = Object.freeze([
+  ...['l53-nen', 'l53-khung', 'l53-o'].map((bg) => ['l53-chu', bg]),
+  ...['l53-nen', 'l53-khung'].flatMap((bg) => [['l53-phu', bg], ['l53-nghe2', bg]]),
+  ['l53-tren-nghe', 'l53-nghe'],
+]);
 const words = (value) => typeof value === 'string' && /[\p{L}\p{N}]/u.test(value);
 
 export function contrast(fg, bg) {
@@ -34,12 +39,26 @@ export function checkStyleCss(source, pairs = L53_PAIRS) {
   }
   const vars = Object.fromEntries([...(roots[0]?.[1] || '').matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)]
     .map((m) => [m[1], m[2].trim()]));
-  function resolve(name, seen = new Set()) {
+  const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map((m) => ({ selector: m[1].trim(), body: m[2] }));
+  const settings = blocks.filter((b) => b.selector === '.l53-cd');
+  const scopedVars = {};
+  if (settings.length > 1) errors.push('ambiguous_settings_palette');
+  for (const block of blocks) for (const m of block.body.matchAll(/--(l53-[\w-]+)\s*:\s*([^;]+);/g)) {
+    if (block.selector !== '.l53-cd') errors.push('scoped_color_redefined:'+m[1]);
+    else if (m[1] in scopedVars) errors.push('duplicate_scoped_color:'+m[1]);
+    else {
+      scopedVars[m[1]] = m[2].trim();
+      if (!/^var\(--[\w-]+\)$/.test(m[2].trim())) errors.push('scoped_color_requires_alias:'+m[1]);
+    }
+  }
+  function resolve(name, seen = new Set(), scoped = false) {
     if (seen.has(name)) throw new Error('cyclic_color_token');
-    if (!(name in vars)) throw new Error('missing_color_token');
+    const palette = scoped ? { ...vars, ...scopedVars } : vars;
+    if (!(name in palette)) throw new Error('missing_color_token');
     seen.add(name);
-    const ref = /^var\(--([\w-]+)\)$/.exec(vars[name]);
-    return ref ? resolve(ref[1], seen) : vars[name];
+    const ref = /^var\(--([\w-]+)\)$/.exec(palette[name]);
+    return ref ? resolve(ref[1], seen, scoped) : palette[name];
   }
   if (!Array.isArray(pairs) || !pairs.length) errors.push('empty_color_pairs');
   else for (const pair of pairs) {
@@ -51,14 +70,27 @@ export function checkStyleCss(source, pairs = L53_PAIRS) {
       if (ratio < 4.5) errors.push(`contrast:${fg}/${bg}`); // không làm tròn trước khi chấm
     } catch (error) { errors.push(`color_pair:${pair?.join?.('/') || 'invalid'}:${error.message}`); }
   }
+  if (settings.length) for (const [fg, bg] of SETTINGS_PAIRS) {
+    try {
+      const foreground = resolve(fg, new Set(), true), background = resolve(bg, new Set(), true);
+      const ratio = contrast(foreground, background);
+      results.push({ fg, bg, foreground, background, ratio, ok: ratio >= 4.5, scope: '.l53-cd' });
+      if (ratio < 4.5) errors.push(`contrast:.l53-cd:${fg}/${bg}`);
+    } catch (error) { errors.push(`color_pair:.l53-cd:${fg}/${bg}:${error.message}`); }
+  }
   // Cặp mới phải khai rõ: không cho đổi chữ thành màu tô hay hardcode màu ngoài tập được kiểm.
   const foregrounds = new Set((Array.isArray(pairs) ? pairs : []).filter(Array.isArray).map((p) => p[0]));
-  for (const m of css.matchAll(/(?:^|[;{}])\s*color\s*:\s*([^;}]+)/g)) {
+  const settingsForegrounds = new Set(SETTINGS_PAIRS.map(([fg]) => fg));
+  for (const block of blocks) for (const m of block.body.matchAll(/(?:^|;)\s*color\s*:\s*([^;}]+)/g)) {
     const value = m[1].trim(), ref = /^var\(--([\w-]+)\)$/.exec(value);
-    if (ref ? !foregrounds.has(ref[1]) : !['inherit', 'currentColor'].includes(value)) errors.push('uncovered_text_color:'+value);
+    const inSettings = block.selector.split(',').every((s) =>
+      /^\.l53-cd(?:$|[\s.:#>\[])/.test(s.trim()) && !/[+~]/.test(s));
+    const covered = ref && (foregrounds.has(ref[1]) ||
+      (settings.length === 1 && inSettings && settingsForegrounds.has(ref[1])));
+    if (ref ? !covered : !['inherit', 'currentColor'].includes(value)) errors.push('uncovered_text_color:'+value);
   }
   return { ok: errors.length === 0, errors, pairs: results, source_sha256: createHash('sha256').update(source).digest('hex'),
-    scope: 'L53 dark :root opaque hex6/var aliases; actual DOM/theme/alpha require smoke, not inferred here' };
+    scope: 'L53 dark :root + .l53-cd scoped aliases; actual DOM/theme/alpha require smoke, not inferred here' };
 }
 
 // Hàm khép kín để serialize sang BiDi. Không lấy text hội thoại hoặc ô người dùng đã gõ.

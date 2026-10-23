@@ -14,12 +14,18 @@ Lệnh thứ hai chạy **từ la-ui** (hoặc đưa đường dẫn style.css c
 đạt4,5:1; exit1 khi FAIL, exit2 khi không đọc/kiểm được nguồn. In sourceSHA và ratio từng cặp.
 Không lấy exit0 này thay đo vùng bấm/Tab/Firefox hoặc nghiệm thu.
 
-`checkStyleCss(css[, pairs])` → `{ok, errors, pairs, source_sha256, scope}`. Mặc định20cặp:
+`checkStyleCss(css[, pairs])` → `{ok, errors, pairs, source_sha256, scope}`. Nền chính20cặp:
 chu/phu/nhan/do trên nen/khoi/o, chữ nút chính trên nghe, chữ nói/chen trên nền tương ứng và
-khoi, chữ nghe trên nghe-nen, chu/phu trên tin-user. Màu đồ hoạ nghe/noi/chen không tự thành
+khoi, chữ nghe trên nghe-nen, chu/phu trên tin-user. Có block `.l53-cd` thì thêm8cặp của
+alias cài đặt: chu trên nen/khung/o, phu/nghe2 trên nen/khung, tren-nghe trên nghe. Màu đồ hoạ nghe/noi/chen không tự thành
 màu chữ. Token/cặp chữ mới phải được khai rõ, không hardcode màu mới ngoài tập đang kiểm.
 
-Parser cố ý giới hạn theo L-53 M1: một `:root`, dark-only, hex6 đục hoặc alias `var(--token)`.
+Parser cố ý giới hạn theo L-53: một `:root`, dark-only, hex6 đục hoặc alias `var(--token)`;
+riêng `.l53-cd` có một block alias scoped. Chỉ cho màu chữ alias trong selector có scope ấy
+(mọi nhánh nếu selector list); không cho prefix gần giống hoặc alias dùng ngoài scope. Token
+scoped bị thiếu/vòng/định nghĩa lặp/ghi đè ở descendant/root hoặc literal thay alias đều fail.
+Không bỏ qua lỗi `uncovered_text_color` để làm xanh stylesheet mới; mỗi alias chữ được đo
+thành cặp với nền thực đã khai trong phạm vi parser. Đây chưa phải computed cascade.
 Thiếu token/alias vòng/alpha/cú pháp chưa hỗ trợ thì fail, không đoán màu hoặc bỏ cặp. Đây
 không phải CSS cascade engine: gradient, alpha, inherited state, CSSOM thực cần smoke/đo thêm.
 Không làm tròn ratio trước chấm, không miễn chữ lớn xuống3:1. Existing a11y-style test của

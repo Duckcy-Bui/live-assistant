@@ -52,6 +52,43 @@ test('không comment làm giả cặp màu hoặc color-scheme', () => {
   assert.equal(checkStyleCss(css()+' /* .bad {color:#222222;} */').ok,true);
 });
 test('không có cặp màu là lỗi', () => {assert.equal(checkStyleCss(css(),[]).ok,false);});
+const settingsCss = () => css()+`
+.l53-cd { --l53-nen:var(--nen); --l53-khung:var(--khoi); --l53-o:var(--o);
+ --l53-chu:var(--chu); --l53-phu:var(--phu); --l53-nghe2:var(--nhan);
+ --l53-tren-nghe:var(--nut-chinh-chu); --l53-nghe:var(--nghe); color:var(--l53-chu); }
+.l53-cd .cd-ghi {color:var(--l53-phu);}
+.l53-cd .cd-chinh {color:var(--l53-tren-nghe);}
+.l53-cd .thong-bao {color:var(--l53-nghe2);}`;
+test('settings scoped aliases thêm8cặp thật, không bỏ sáu lượt màu chữ',()=>{
+  const r=checkStyleCss(settingsCss());assert.equal(r.ok,true);assert.equal(r.pairs.length,28);
+  assert.equal(r.pairs.filter(p=>p.scope==='.l53-cd').length,8);
+});
+test('settings alias không hợp thức hóa dùng ngoài scope hoặc tên lớp gần giống',()=>{
+  for(const selector of ['.khac','.l53-cd-khac','.l53-cd .ok, .khac','.l53-cd + .ngoai','.l53-cd ~ .ngoai'])
+    assert.ok(checkStyleCss(settingsCss()+selector+' {color:var(--l53-chu);}').errors.includes('uncovered_text_color:var(--l53-chu)'));
+});
+test('settings alias chữ trỏ màu tô tối vẫn bị chấm tương phản',()=>{
+  const r=checkStyleCss(settingsCss().replace('--l53-phu:var(--phu)','--l53-phu:var(--nghe-nen)'));
+  assert.equal(r.ok,false);assert.ok(r.errors.some(e=>e.startsWith('contrast:.l53-cd:l53-phu/')));
+});
+test('settings thiếu token, vòng alias hoặc literal override đều fail closed',()=>{
+  for(const replacement of ['', '--l53-phu:var(--l53-phu);','--l53-phu:#a3aab4;'])
+    assert.equal(checkStyleCss(settingsCss().replace('--l53-phu:var(--phu);',replacement)).ok,false);
+});
+test('settings alias bị định nghĩa lại trong descendant hoặc root không bị bỏ qua',()=>{
+  for(const selector of ['.l53-cd .cd-ghi',':root'])
+    assert.ok(checkStyleCss(settingsCss()+selector+' {--l53-phu:var(--do);}').errors.includes('scoped_color_redefined:l53-phu'));
+});
+test('hai scope settings hoặc token định nghĩa trùng không nhận giá trị cuối để báo đạt',()=>{
+  assert.equal(checkStyleCss(settingsCss()+'.l53-cd {--l53-phu:var(--phu);}').ok,false);
+  assert.equal(checkStyleCss(settingsCss().replace('--l53-phu:var(--phu);','--l53-phu:var(--phu);--l53-phu:var(--chu);')).ok,false);
+});
+test('scope class hợp lệ có pseudo và selector list toàn settings được kiểm',()=>{
+  assert.equal(checkStyleCss(settingsCss()+'.l53-cd:hover .a, .l53-cd .b {color:var(--l53-chu);}').ok,true);
+});
+test('settings foreground mới vẫn không được coverage chỉ nhờ prefix l53',()=>{
+  assert.ok(checkStyleCss(settingsCss()+'.l53-cd .bad {color:var(--l53-noi);}').errors.includes('uncovered_text_color:var(--l53-noi)'));
+});
 test('snapshot hợp lệ đo vùng bấm44x44 và trạng thái chữ', () => {assert.equal(checkUiSnapshot(good()).ok,true);});
 test('chiều rộng43 hoặc chiều cao43 đều fail dù min-height CSS khai44', () => {
   for(const key of ['width','height']){const s=good();s.buttons[0][key]=43.99;assert.ok(checkUiSnapshot(s).errors.includes('target_44px:one'));}
