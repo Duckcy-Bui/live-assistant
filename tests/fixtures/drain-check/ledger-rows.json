@@ -1,0 +1,83 @@
+[
+  {
+    "request_id": "r-header",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "20",
+    "status": "unknown",
+    "bucket": "s_fixture:1:utt",
+    "created_wall_s": 110
+  },
+  {
+    "request_id": "r-pool",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "20",
+    "status": "unknown",
+    "bucket": "s_fixture:1:utt",
+    "created_wall_s": 110
+  },
+  {
+    "request_id": "r-idle",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "20",
+    "status": "unknown",
+    "bucket": "s_fixture:1:utt",
+    "created_wall_s": 110
+  },
+  {
+    "request_id": "r-drain",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "20",
+    "status": "unknown",
+    "bucket": "s_fixture:1:utt",
+    "created_wall_s": 110
+  },
+  {
+    "request_id": "r-other",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "7.5",
+    "status": "unknown",
+    "bucket": "s_fixture:2:utt",
+    "created_wall_s": 110
+  },
+  {
+    "request_id": "r-recovered",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "3.25",
+    "status": "estimated",
+    "bucket": null,
+    "created_wall_s": 120
+  },
+  {
+    "request_id": "r-tts",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "0",
+    "status": "final",
+    "bucket": null,
+    "created_wall_s": 120
+  },
+  {
+    "request_id": "r-old",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "99",
+    "status": "reserved",
+    "bucket": "s_fixture:9:utt",
+    "created_wall_s": 50
+  },
+  {
+    "request_id": "r-foreign",
+    "day": "1970-01-01",
+    "reserved_vnd": "20",
+    "amount_vnd": "99",
+    "status": "reserved",
+    "bucket": "s_foreign:1:utt",
+    "created_wall_s": 110
+  }
+]

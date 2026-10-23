@@ -1,0 +1,1 @@
+{"v": 1, "type": "cost", "at_ms": 161000, "session_id": "s_fixture", "turn": 2, "cost": {"last": {"turn": 2, "llm_attempts": [{"request_id": "r-recovered"}]}}}

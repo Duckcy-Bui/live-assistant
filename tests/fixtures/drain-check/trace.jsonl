@@ -1,0 +1,17 @@
+{"type": "attempt_start", "attempt_id": "r-header", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_end", "attempt_id": "r-header", "at_ms": 140000, "outcome": "header_timeout", "cost": null, "usage": null, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-pool", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "drain_warning", "attempt_id": "r-pool", "request_id": "r-pool", "at_ms": 139999, "reason": "pool_full"}
+{"type": "attempt_end", "attempt_id": "r-pool", "at_ms": 140000, "outcome": "pool_full", "cost": null, "usage": null, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-idle", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "drain_warning", "attempt_id": "r-idle", "request_id": "r-idle", "at_ms": 139999, "reason": "idle_30s"}
+{"type": "attempt_end", "attempt_id": "r-idle", "at_ms": 140000, "outcome": "stream_idle_timeout", "cost": null, "usage": null, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-drain", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "drain_warning", "attempt_id": "r-drain", "request_id": "r-drain", "at_ms": 139999, "reason": "drain_90s"}
+{"type": "attempt_end", "attempt_id": "r-drain", "at_ms": 140000, "outcome": "drain_90s", "cost": null, "usage": null, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-other", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_end", "attempt_id": "r-other", "at_ms": 140000, "outcome": "complete", "cost": null, "usage": null, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-recovered", "at_ms": 120000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_end", "attempt_id": "r-recovered", "at_ms": 160000, "outcome": "complete", "discard_reason": "hedge_lost", "cost": {"vnd": "3.25", "status": "estimated"}, "usage": {"input_tokens": 100, "output_tokens": 2}, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-old", "at_ms": 50000, "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_start", "attempt_id": "r-foreign", "at_ms": 110000, "collect_header": true, "effective_header_timeout_s": 30}
