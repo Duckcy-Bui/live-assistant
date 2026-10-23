@@ -128,3 +128,4 @@
 - 06:31 kiểm team (watchdog): la-frontend T4.87 (từ 06:10) vẫn chạy; còn lại rảnh.
 - 06:36 cron: cả team rảnh, main ca28821 xanh; chờ chủ dự án (G2-04, giờ buổi G2/reboot, T4.42); chưa có key brain.
 - 06:41 kiểm team (watchdog): cả team rảnh, chờ chủ dự án; không giao thêm việc tốn tiền khi chưa có quyết định.
+- 07:36 cron: máy khởi động lại 07:15:48; la-po kẹt khóa phiên (Codex desktop), la-brain/la-qa thiếu cờ, la-team.service FAILED; chủ dự án duyệt L-48 (tự chọn model, được thử mọi model). Thêm T4.88–T4.90.
