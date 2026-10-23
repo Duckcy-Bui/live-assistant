@@ -195,3 +195,5 @@
 - 12:59 T5.61 c21019f chờ 4 test của qa.
 - 13:00 qa fd01de7 test T5.56 (dùng API cũ) → qa tự sửa adapter; frontend chờ.
 - 13:00 T5.62 xong (owner-questions-g4.md, đề xuất Q1=a,Q2=b,Q3=a,Q4=a,Q5=b chưa duyệt); giao po T5.64 khung báo cáo G2.
+- 13:01 quyết T5.61: giữ summarize() tương thích (a); qa dừng adapter, bỏ expectedFailure sau gộp.
+- 13:03 gộp T5.61 89aed84 (125 pass); test qa fd01de7 chờ gỡ 4 expectedFailure.

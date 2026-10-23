@@ -129,3 +129,5 @@
 2026-10-23 12:52 T5.60 xong: 72a3dc6 (unit JS 72; 7 chỗ sửa; smoke chưa chạy, máy yên).
 2026-10-23 12:55 T5.60: ce65bc3 (smoke-ws 109/109, a11y 20/20, unit 72). Bắt đầu T5.61.
 2026-10-23 12:59 T5.61 xong: c21019f (test_health_log 11 gồm H01–H04; chờ test expectedFailure của la-qa).
+2026-10-23 13:01 T5.61: dbe43ab (bỏ dòng định danh sai kiểu cho H04; now_ms=None). Test la-qa fd01de7 cần summarize(); hỏi lead có giữ hàm tương thích không.
+2026-10-23 13:02 T5.61 cuối: 90b99bb (test_health_log 12; test la-qa fd01de7 10/10 khi bỏ cờ xfail, 4 XPASS khi giữ nguyên).

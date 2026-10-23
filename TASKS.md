@@ -167,7 +167,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.58 | GĐ3 câu đầu ≤3,5 s: đo/giảm thời gian câu đầu → gói TTS_OUT đầu (VieNeu), lạnh/ấm, theo độ dài câu | la-voice | Số trước/sau + hash | doing |
 | T5.59 | GĐ4: chốt cách đo '3 ngày làm việc liền không khởi động lại tay' dựa trên log sức khoẻ T5.56; câu hỏi cho chủ dự án | la-po | Docs + hash | done (4ba8864 → main fcea2f3); Q1–Q5 chờ chủ dự án |
 | T5.60 | GĐ4: rà web/ rò bộ nhớ/timer/listener khi phiên chạy nhiều giờ, sửa kèm unit | la-frontend | file:dòng + test + hash | done (72a3dc6+ce65bc3 → main; smoke-ws 109/109, a11y 20/20) |
-| T5.61 | Health log: boot_id, heartbeat 60 s, tách phiên qua nửa đêm, still_running theo heartbeat | la-frontend | Test fixture + hash | doing |
+| T5.61 | Health log: boot_id, heartbeat 60 s, tách phiên qua nửa đêm, still_running theo heartbeat | la-frontend | Test fixture + hash | done (c21019f+dbe43ab+90b99bb → main 89aed84; test qa fd01de7 chờ gỡ expectedFailure) |
 | T5.62 | Tóm tắt Q1–Q5 GĐ4 cho chủ dự án (lựa chọn, ảnh hưởng, đề xuất) ở status/owner-questions-g4.md | la-po | File điều phối | done (status/owner-questions-g4.md); hỏi chủ dự án sau G2 |
 | T5.63 | Test tương đương khi fallback tắt: main vs nhánh T5.57 với provider giả (body, trace, ledger, tiền giống hệt); thiếu giá vẫn lỗi ngay | la-brain | Test + hash | doing |
 | T5.64 | Khung báo cáo kết quả G2 (WER đo lại, hỏi đáp R1-A..R3-J, độ trễ, tiền, chia sẻ/con trỏ, quyết định go/no-go), mọi ô số để trống UNRUN tới khi có log | la-po | Docs + hash | doing |

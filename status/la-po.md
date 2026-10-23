@@ -197,3 +197,5 @@
 - 2026-10-23 12:56:31 +0700 — BẮT ĐẦU T5.62: tóm tắt Q1–Q5 GĐ4 thành 2–3 lựa chọn/câu, ảnh hưởng thực/thời gian và đề xuất có lý do; ghi status/owner-questions-g4.md ở cây chính, chưa chọn thay chủ dự án. Chỉ file điều phối/docs, 0đ, giữ máy yên.
 
 - 2026-10-23 13:00:22 +0700 — XONG T5.62: status/owner-questions-g4.md ở cây chính, Q1–Q5 mỗi câu 2 lựa chọn, có tác động khó/dễ và thời gian đo lại, đề xuất kèm lý do. Gợi ý a/b/a/a/b chỉ là đề xuất chưa duyệt; giữ mức đã chốt và S1–S5, không chọn thay chủ dự án. Đã kiểm đủ lựa chọn/link nguồn/ngưỡng, worktree sạch; không commit điều phối. 0đ, không API/GPU/8770/Firefox/test nặng, giữ máy yên.
+
+- 2026-10-23 13:01:03 +0700 — BẮT ĐẦU T5.64: khung g2-result.md, mọi số kết quả UNRUN; đối chiếu owner_turns/cost-diff/data-wer và ngưỡng G2. Chỉ docs, hash riêng, 0đ, giữ máy yên.
