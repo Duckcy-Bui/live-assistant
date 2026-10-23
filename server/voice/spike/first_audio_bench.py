@@ -51,7 +51,7 @@ FIRST = {
              'chưa được mở trên máy.'),
 }
 PING = 'Ừ.'
-PARTS = ('cold', 'warm', 'idle', 'ping', 'stream', 'leadin1')
+PARTS = ('cold', 'warm', 'idle', 'ping', 'stream', 'leadin1', 'chunks')
 # Ca luồng chữ: dấu phẩy đầu ở ký tự 12 (< 25 nên mặc định KHÔNG cắt ở đó), dấu phẩy sau ở ký tự 47.
 STREAM_TEXT = ('Mình xem rồi, lỗi nằm ở dòng cấu hình cổng mạng, cụ thể là giá trị port của máy chủ cơ sở dữ liệu '
                'đang trùng. Bạn mở file cấu hình ra nhé.')
@@ -97,8 +97,11 @@ async def speak(eng, cfg, text: str, cps: float | None = None) -> dict:
             loop.call_soon(st.on_client, {'type': 'tts_state', 'turn': m['turn'], 'seg': m['seg'], 'state': 'end',
                                           'played_ms': m['samples'] * 1000 // 24000})
 
-    async def aud(_a):
-        pass
+    pkt: list[float] = []
+
+    async def aud(_a):                        # gói TTS_OUT thật (SpeechStream gom đủ ~100 ms audio mới gửi)
+        if not pkt:
+            pkt.append(now_ms())
 
     async def emit(_e):
         pass
@@ -122,7 +125,39 @@ async def speak(eng, cfg, text: str, cps: float | None = None) -> dict:
             'ready_to_req_ms': d('first_sentence_ready_ms', 'tts_request_ms'),
             'req_to_api_ms': d('tts_request_ms', 'tts_api_first_byte_ms'),
             'api_to_out_ms': d('tts_api_first_byte_ms', 'tts_first_byte_ms'),
+            'ready_to_pkt_ms': round(pkt[0] - tm['first_sentence_ready_ms']) if pkt else None,
             'text_to_out_ms': round(tm['tts_first_byte_ms'] - t_text) if 'tts_first_byte_ms' in tm else None}
+
+
+async def chunk_probe(sock: str, text: str, prebuffer_ms: float = 20.0) -> dict:
+    """Đọc thẳng socket worker: thời gian tới chunk đầu, độ dài audio chunk đầu, và lead thấp nhất = (lúc chunk i
+    cần phát nếu trang bắt đầu phát ở chunk đầu + prebuffer, như web/player.js) - lúc chunk i tới. Âm là hụt tiếng."""
+    t0 = now_ms()
+    r, w = await asyncio.open_unix_connection(sock)
+    w.write((json.dumps({'op': 'synth', 'text': text}, ensure_ascii=False) + '\n').encode())
+    await w.drain()
+    arr: list[tuple[float, float]] = []                  # (giờ tới, ms audio của chunk)
+    try:
+        while True:
+            head = await r.readexactly(5)
+            n = struct.unpack('<I', head[1:])[0]
+            body = await r.readexactly(n) if n else b''
+            if head[:1] == b'A':
+                arr.append((now_ms(), len(body) / 2 / 24))
+            elif head[:1] in (b'E', b'X'):
+                break
+    finally:
+        w.close()
+    start, have, lead = arr[0][0] + prebuffer_ms, 0.0, None
+    for i, (t, ms) in enumerate(arr):
+        if i:
+            x = start + have - t
+            lead = x if lead is None else min(lead, x)
+        have += ms
+    return {'first_chunk_ms': round(arr[0][0] - t0), 'first_chunk_audio_ms': round(arr[0][1]),
+            'second_chunk_after_ms': round(arr[1][0] - arr[0][0]) if len(arr) > 1 else None,
+            'min_lead_ms': round(lead) if lead is not None else None, 'n_chunks': len(arr),
+            'audio_ms': round(have)}
 
 
 class Stop(Exception):
@@ -142,7 +177,8 @@ class Bench:
     def guard(self) -> None:
         others = [] if self.fake else other_gpu_users()   # --fake chỉ dùng CPU: không cần nhường GPU
         if others:                                       # T5.42/T5.58: nhường GPU ngay
-            raise Stop(f'nhường GPU: {len(others)} tiến trình wer_session/live-assistant')
+            raise Stop(f'nhường GPU: {len(others)} tiến trình wer_session/live-assistant: '
+                       + ' | '.join(ln[:120] for ln in others))
         if time.monotonic() - self.t0 > self.max_s:
             raise Stop(f'hết thời gian {self.max_s / 60:.0f} phút')
 
@@ -176,7 +212,8 @@ class Bench:
             await raw_synth(self.sup.socket, PING)
             await asyncio.sleep(0.5)
         self.guard()
-        r = await speak(self.eng, cfg or self.tts, text, cps)
+        r = await (chunk_probe(self.sup.socket, text) if part.startswith('chunks') else
+                   speak(self.eng, cfg or self.tts, text, cps))
         row = {'part': part, 'length': length, 'gap_s': gap_s, 'ping': ping, 'cps': cps, **(extra or {}), **r}
         self.rows.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
@@ -229,6 +266,11 @@ async def run(a) -> dict:
                         cfg = dataclasses.replace(b.tts, first_clause_min_chars=first_min)
                         await b.case('stream', label, STREAM_TEXT, gap_s=0.3, cps=cps, cfg=cfg,
                                      extra={'first_clause_min_chars': first_min})
+        for lead in ([None, '1'] if 'chunks' in parts else []):
+            b.new_worker({'LA_VIENEU_LEADIN_FRAMES': lead} if lead else None)
+            for _ in range(a.n_idle):
+                for length, text in FIRST.items():
+                    await b.case(f"chunks{'_leadin' + lead if lead else ''}", length, text, gap_s=0.3)
         if 'leadin1' in parts:
             b.new_worker({'LA_VIENEU_LEADIN_FRAMES': '1'})
             for _ in range(a.n):
@@ -249,9 +291,10 @@ async def run(a) -> dict:
         groups.setdefault(key, []).append(r)
     stats = {}
     for key, rs in groups.items():
-        stats[key] = {'n': len(rs), 'seg0_chars': rs[0]['seg0_chars']}
-        for m in ('ready_to_out_ms', 'req_to_api_ms', 'text_to_out_ms'):
-            xs = [r[m] for r in rs if r[m] is not None]
+        stats[key] = {'n': len(rs), 'seg0_chars': rs[0].get('seg0_chars')}
+        for m in ('ready_to_out_ms', 'ready_to_pkt_ms', 'req_to_api_ms', 'text_to_out_ms', 'first_chunk_ms',
+                  'first_chunk_audio_ms', 'min_lead_ms'):
+            xs = [r[m] for r in rs if r.get(m) is not None]
             if xs:
                 stats[key][m] = {'p50': pct(xs, .5), 'p90': pct(xs, .9), 'max': max(xs)}
     summary['groups'] = stats
