@@ -10,7 +10,7 @@ const DIR = new URL('../../tests/fixtures/owner-content-page/', import.meta.url)
 const MODULE = new URL('../../web/g2-card.js', import.meta.url);
 const SID = 's_page_export_fixture';
 const RUN = 'g2-page-export-fixture';
-const SOURCE_REVISION = '62fbfa0e3532c4971351399ba5e3ab4e7bf9cf78';
+const SOURCE_REVISION = 'f0411b1f3364c29f5f32dd06a0c481207820ec21';
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 function scenario() {
@@ -121,6 +121,6 @@ test('fixture được sinh bởi hàm trang hiện tại, byte/SHA/provenance k
     const [digest, name] = line.split('  ');
     assert.equal(hash(readFileSync(new URL(name, DIR))), digest);
   }
-  assert.equal(provenance.module_sha256, '22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589');
+  assert.equal(provenance.module_sha256, '204cbf1bee3524d1795c1c8228077944fb36f0f717f06e52bb5d84d07d2a51ed');
   assert.equal(fileURLToPath(MODULE).endsWith('/web/g2-card.js'), true);
 });

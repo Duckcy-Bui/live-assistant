@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "PAGE_EXPORT_UNIT_FIXTURE",
   "acceptance": "unassessed",
-  "producer_module_sha256": "22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589",
+  "producer_module_sha256": "204cbf1bee3524d1795c1c8228077944fb36f0f717f06e52bb5d84d07d2a51ed",
   "consumer_module_sha256": "c541e4f26785a17ca40c4e9d101953111e2efe70ebddf810342d7f23053e0640",
   "source_sha256": "dcf5cd1d6eba26e69a29cbe9702b10574c58329520d44dcec88b55adcee6a54c",
   "turn_log_sha256": "f6b4ea4489badcc789c7fba62508040c359f59853e4be6cd151e547018002e35",

@@ -33,7 +33,7 @@ class PageExportReaderTests(unittest.TestCase):
 
     def test_real_page_producer_source_and_fixture_hashes_are_pinned(self):
         provenance=json.loads((F/'provenance.json').read_text())
-        self.assertEqual(provenance['source_revision'],'62fbfa0e3532c4971351399ba5e3ab4e7bf9cf78')
+        self.assertEqual(provenance['source_revision'],'f0411b1f3364c29f5f32dd06a0c481207820ec21')
         self.assertEqual(provenance['producer'],'taoTheG2().banChep()')
         self.assertEqual(C.sha((C.ROOT/'web/g2-card.js').read_bytes()),provenance['module_sha256'])
         self.assertFalse(provenance['browser_executed']);self.assertFalse(provenance['clipboard_executed'])

@@ -1,8 +1,8 @@
 # T5.83 → reader T5.81: JSON hàm trang thật, hội thoại giả
 
 Theo giao việc lead16:15 ngày23/10/2026. Producer là **`taoTheG2().banChep()` trong `web/g2-card.js` thật**
-ở main **62fbfa0e3532c4971351399ba5e3ab4e7bf9cf78** (module SHA256
-`22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589`). Không viết hàm xuất khác để giả dạng.
+ở main **f0411b1f3364c29f5f32dd06a0c481207820ec21** (module SHA256
+`204cbf1bee3524d1795c1c8228077944fb36f0f717f06e52bb5d84d07d2a51ed`). Không viết hàm xuất khác để giả dạng.
 `JSON.stringify(banChep(), null, 2)` đúng cách nút Chép hội thoại(JSON) serialize, không thêm newline.
 
 **Hội thoại, ACK máy chủ, marker và turn-log là dữ liệu giả tự tạo**. Chạy unit Node, không mở trình duyệt,

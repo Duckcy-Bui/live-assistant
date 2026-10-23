@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "source_revision": "62fbfa0e3532c4971351399ba5e3ab4e7bf9cf78",
+  "source_revision": "f0411b1f3364c29f5f32dd06a0c481207820ec21",
   "module_path": "web/g2-card.js",
-  "module_sha256": "22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589",
+  "module_sha256": "204cbf1bee3524d1795c1c8228077944fb36f0f717f06e52bb5d84d07d2a51ed",
   "producer": "taoTheG2().banChep()",
   "session_id": "s_page_export_fixture",
   "run_id": "g2-page-export-fixture",
