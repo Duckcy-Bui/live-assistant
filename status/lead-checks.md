@@ -138,3 +138,4 @@
 - 08:30: lần đo F (Sonnet 4.6) dừng 3 lỗi/5 ca đầu, shop +148,2đ; Sonnet qua shop hiện không dùng được; còn Haiku 5.5 (chờ key Claude Code Max).
 - 08:37 cron: gộp T4.91 (9e5264c); la-qa chốt báo cáo F; chưa có key brain. Không quota/chặn.
 - 08:46 cron: gộp báo cáo F (24d03f6) + bằng chứng Sonnet (4297be0); cả team rảnh; chờ chủ dự án (key Haiku 5.5, giờ buổi G2, T4.42). Không quota/chặn.
+- 08:56 cron: cả team rảnh; đã nhắc chủ dự án 3 quyết định (key Haiku 5.5, giờ buổi G2, T4.42).
