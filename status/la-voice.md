@@ -351,3 +351,4 @@
 - 23:59 bắt đầu lead 23:59: DocTheoDoan nhận delta stream, nối onText của client brain
 - 00:02 a4ae040 sửa P2 QA vượt khoá (tamDung/tiepTuc); đã báo qa/frontend/lead; tiếp việc 23:59
 - 00:05 xong lead 23:59: 6adae6b DocTheoDoan nhận delta stream (GiaoChuTraLoi, giaoQua, hetGiao cho client brain 0f0a948); 40/0; pick lên abba1e4 sạch 64/0; QA ĐẠT a4ae040 (06fb3a1); đã báo lead/frontend/brain/qa
+- 00:05 lead 00:05: 6adae6b không vào APK sáng (abba1e4), để vòng A3 nối thật sau GO; QA review sau. Nghỉ, chờ việc

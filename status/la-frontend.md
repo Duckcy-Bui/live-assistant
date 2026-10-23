@@ -240,3 +240,6 @@
 2026-10-24 00:01 la-frontend: chờ la-voice sửa P2 khoá 99dd68d, rồi pick + build APK sáng.
 2026-10-24 00:02 la-frontend: review client stream la-brain 0f0a948: nối được; cao 0, vừa 2 (sentAt trước connect → unknown khi chưa kết nối; mã lỗi chưa đóng), thấp 3; 107 tests 0 fail. Đã báo lead + brain.
 2026-10-24 00:03 la-frontend: APK sáng = la-android-a3-ui abba1e4dcfa2881ae953460dc34a9df2c79d0d5a (pick a4ae040; 57 tests 0 fail; sha256 08bb84c2…; không INTERNET; chưa cài). Đã báo lead + voice.
+2026-10-24 00:05 la-frontend: đã đọc la-voice 6adae6b, chưa pick (APK sáng chốt abba1e4), chờ lead.
+2026-10-24 00:06 la-frontend: nhận hướng sửa V1/V2 của la-brain, chờ hash.
+2026-10-24 00:08 la-frontend: đọc nháp la-po 884df19 mục 6.2; nhắn la-brain 4 trường cần cho bảng mã đóng.
