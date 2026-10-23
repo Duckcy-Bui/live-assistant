@@ -1,0 +1,170 @@
+{
+ "kind": "wer-local",
+ "speaker": "gia",
+ "source": "files:fixture",
+ "tsv": "gia.tsv",
+ "tsv_sha256_16": "aaaa",
+ "manifest": "gia.json",
+ "manifest_sha256_16": "bbbb",
+ "audio_saved": false,
+ "started": "2026-10-23T14:00:00",
+ "ended": "2026-10-23T14:10:00",
+ "voice_commit": "new1",
+ "config": {
+  "model": "gia",
+  "capture_volume": "Volume: 0.50"
+ },
+ "summary": {
+  "overall": {},
+  "by_profile": {},
+  "misheard_terms": {},
+  "skipped": [],
+  "redo_total": 3,
+  "overall_as_app": {},
+  "rejected": []
+ },
+ "rows": [
+  {
+   "id": "X01",
+   "profile": "code",
+   "reference": "chạy lệnh git status trong terminal",
+   "hypothesis": "chạy lệnh git status trong terminal",
+   "n": 6,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 3000,
+   "stt_ms": 470,
+   "avg_logprob": -0.2,
+   "rejected": null,
+   "attempts": []
+  },
+  {
+   "id": "X02",
+   "profile": "code",
+   "reference": "tạo branch mới rồi commit thay đổi",
+   "hypothesis": "tạo bờ ranh mới rồi com mít thay đổi",
+   "n": 7,
+   "s": 2,
+   "d": 0,
+   "i": 2,
+   "wer": 0.5714,
+   "errors": [
+    {
+     "op": "ins",
+     "ref": null,
+     "hyp": "bờ"
+    },
+    {
+     "op": "sub",
+     "ref": "branch",
+     "hyp": "ranh"
+    },
+    {
+     "op": "ins",
+     "ref": null,
+     "hyp": "com"
+    },
+    {
+     "op": "sub",
+     "ref": "commit",
+     "hyp": "mít"
+    }
+   ],
+   "misheard": [
+    "branch",
+    "commit"
+   ],
+   "redo": 1,
+   "audio_ms": 3100,
+   "stt_ms": 470,
+   "avg_logprob": -0.2,
+   "rejected": null,
+   "attempts": [
+    {
+     "reason": "doc_vap",
+     "hypothesis": "x",
+     "n": 6,
+     "s": 1,
+     "d": 0,
+     "i": 0,
+     "wer": 0.17,
+     "errors": [],
+     "audio_ms": 2900
+    }
+   ]
+  },
+  {
+   "id": "X03",
+   "profile": "chung",
+   "reference": "hôm nay trời mát và yên tĩnh",
+   "hypothesis": "hôm nay trời mát và yên tĩnh",
+   "n": 7,
+   "s": 0,
+   "d": 0,
+   "i": 0,
+   "wer": 0.0,
+   "errors": [],
+   "misheard": [],
+   "redo": 2,
+   "audio_ms": 3000,
+   "stt_ms": 470,
+   "avg_logprob": -0.2,
+   "rejected": null,
+   "attempts": [
+    {
+     "reason": "stt_tu_choi:hallucination",
+     "hypothesis": "y",
+     "n": 7,
+     "s": 7,
+     "d": 0,
+     "i": 3,
+     "wer": 1.43,
+     "errors": [],
+     "audio_ms": 1300
+    },
+    {
+     "reason": "doc_lai_giua_chung",
+     "hypothesis": null
+    }
+   ]
+  },
+  {
+   "id": "X04",
+   "profile": "chung",
+   "reference": "mở cửa sổ cho thoáng phòng làm việc",
+   "hypothesis": "mở cửa cho thoáng phòng làm việc",
+   "n": 8,
+   "s": 0,
+   "d": 1,
+   "i": 0,
+   "wer": 0.125,
+   "errors": [
+    {
+     "op": "del",
+     "ref": "sổ",
+     "hyp": null
+    }
+   ],
+   "misheard": [],
+   "redo": 0,
+   "audio_ms": 3400,
+   "stt_ms": 470,
+   "avg_logprob": -0.2,
+   "rejected": "low_confidence",
+   "attempts": []
+  },
+  {
+   "id": "X05",
+   "profile": "viet-tai-lieu",
+   "reference": "thêm heading cho mục cài đặt",
+   "skipped": "skip",
+   "redo": 0,
+   "attempts": []
+  }
+ ]
+}
