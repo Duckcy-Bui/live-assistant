@@ -276,6 +276,10 @@ class AppSession:
         self._req = 0
         self._pending: dict[int, asyncio.Future] = {}
         self._req_obs: dict[int, dict] = {}     # id frame_request → bộ ba brain yêu cầu (có thể rỗng)
+        self._req_reason: dict[int, str] = {}   # id frame_request → reason
+        # T5.76: các lần trang trả lời frame_request lý do user_spoke: khung mới (FRAME_IN) hay khung cũ được xác nhận
+        # (frame_unchanged). Dùng để ghi frame_fresh/frame_age_ms vào log từng lượt.
+        self._frame_replies: deque[dict] = deque(maxlen=50)
         self._meta_for: dict[int, dict] = {}    # id frame_request → frame_meta vừa nhận, chờ FRAME_IN
         self._tasks: set[asyncio.Task] = set()
         self._utt_turn: OrderedDict[Any, int] = OrderedDict()
@@ -311,7 +315,10 @@ class AppSession:
             last = msg.get("last")
             turn = msg.get("turn") if msg.get("type") == "assistant_done" else \
                 last.get("turn") if isinstance(last, dict) else None
-            self.turn_log.write(self.id, msg, self.turn_timing(turn) if isinstance(turn, int) else None)
+            tt = self.turn_timing(turn) if isinstance(turn, int) else None
+            if tt is not None and msg.get("type") == "assistant_done":
+                tt = {**tt, **self._frame_info(tt)}
+            self.turn_log.write(self.id, msg, tt)
 
     async def _send_audio(self, a: Any) -> None:
         if self.conn is None:
@@ -321,6 +328,23 @@ class AppSession:
         if turn is None:
             turn = getattr(a, "turn_id")
         self.conn.send_tts(turn, a.seg, a.rate, a.pcm)
+
+    def _note_frame_reply(self, rid: int, fresh: bool, f: Frame) -> None:
+        if self._req_reason.get(rid) != "user_spoke":
+            return
+        now_ms, now = P.now_ms(), time.monotonic()
+        self._frame_replies.append({"at_ms": now_ms, "fresh": fresh,
+                                    "frame_received_ms": now_ms - (now - f.received_mono) * 1000})
+
+    def _frame_info(self, tt: dict) -> dict:
+        """T5.76: khung của lượt = lần trả lời user_spoke đầu tiên từ turn_final_ms trở đi (brain xin khung ngay sau
+        khi chốt lượt). frame_fresh: trang gửi khung mới (true) hay xác nhận khung cũ (false); frame_age_ms: tuổi của
+        khung lúc trả lời. Không tìm được (không có turn_final_ms, nhìn tắt, quá hạn) thì null."""
+        tf = tt.get("turn_final_ms")
+        r = next((x for x in self._frame_replies if isinstance(tf, (int, float)) and x["at_ms"] >= tf), None)
+        if r is None:
+            return {"frame_fresh": None, "frame_age_ms": None}
+        return {"frame_fresh": r["fresh"], "frame_age_ms": round(r["at_ms"] - r["frame_received_ms"], 1)}
 
     def turn_timing(self, turn: int) -> dict:
         """Mốc L-14 mà tầng /ws biết về một lượt (đồng hồ máy chủ)."""
@@ -356,6 +380,7 @@ class AppSession:
         want = {k: v for k, v in (("source_epoch", source_epoch), ("baseline_id", baseline_id),
                                   ("revision", revision)) if v is not None}
         self._req_obs[rid] = want
+        self._req_reason[rid] = reason
         await self.send({"type": "frame_request", "id": rid, "reason": reason, **want})
         try:
             return await asyncio.wait_for(fut, timeout)
@@ -364,6 +389,7 @@ class AppSession:
         finally:
             self._pending.pop(rid, None)
             self._req_obs.pop(rid, None)
+            self._req_reason.pop(rid, None)
             self._meta_for.pop(rid, None)
 
     def _match_obs(self, rid: int, meta: dict | None, frame_seq: int) -> dict | None:
@@ -591,6 +617,7 @@ class AppSession:
                             self.clock.to_server(f.t_ms), now, now, self._epoch, obs)
         fut = self._pending.get(f.req_id) if f.req_id else None
         if fut and not fut.done():
+            self._note_frame_reply(f.req_id, True, self._frame)
             fut.set_result(self._frame)
 
     def on_frame_unchanged(self, msg: dict) -> None:
@@ -608,6 +635,7 @@ class AppSession:
             # Metadata quan sát đi thẳng trong frame_unchanged; không có thì không dùng lại metadata cũ.
             f.observe = self._match_obs(rid, _obs_meta(msg), f.seq)
             self.stats.frames_unchanged_ok += 1
+            self._note_frame_reply(rid, False, f)
         else:
             self.stats.frames_unchanged_rejected += 1
         fut.set_result(f if ok else None)

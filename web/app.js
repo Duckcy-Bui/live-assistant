@@ -1,6 +1,6 @@
 // Trang Live Assistant: chia sẻ cửa sổ, micro → PCM 16 kHz, nối /ws (docs/contracts/websocket.md), phát TTS.
 // Hai mức dừng (L-10): "Dừng câu trả lời"/Esc → interrupt; "Dừng phiên" → session_stop (tắt micro, chia sẻ, loa).
-import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
+import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
@@ -275,20 +275,22 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
 
     const bayGio = performance.now();
     qsMau(thu, tn.rong, tn.cao, bayGio);
-    const doiVoiDaGui = tiLeDoi(thu, mh.thuDaGui, cfg.nguongDiemAnh);
-    const doiVoiMauTruoc = tiLeDoi(thu, mh.thuTruoc, cfg.nguongDiemAnh);
+    // T5.76: so theo ô, nên con trỏ di chuyển trên nội dung đứng yên cũng là "đổi" (trước đây < 1% → không đổi).
+    const mDaGui = mucDoi(thu, mh.thuDaGui, tn.rong, tn.cao, cfg);
+    const mTruoc = mucDoi(thu, mh.thuTruoc, tn.rong, tn.cao, cfg);
+    const doiVoiDaGui = Math.min(1, mDaGui.tiLe);
     mh.thuTruoc = thu;
-    if (doiVoiDaGui < cfg.nguongTiLe) mh.lucBatDauDoi = null;
+    if (!laDoi(mDaGui, cfg)) mh.lucBatDauDoi = null;
     else mh.lucBatDauDoi ??= bayGio;
     const msDangDoi = mh.lucBatDauDoi === null ? 0 : bayGio - mh.lucBatDauDoi;
     // L-13: máy chủ xin khung mà màn hình không đổi so với khung đã gửi thì không gửi lại byte.
-    if (reqId && mh.seqDaGui !== null && doiVoiDaGui < cfg.nguongTiLe) {
+    if (reqId && mh.seqDaGui !== null && !laDoi(mDaGui, cfg)) {
       ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now(), ...qsMeta() });
       dem.khungKhongDoi++;
       return false;
     }
-    const qd = quyetDinhGui({ doiVoiDaGui, doiVoiMauTruoc, msTuLanGui: bayGio - mh.lucGui, msDangDoi, ep }, cfg);
-    $('mh-doi').textContent = `${(doiVoiDaGui * 100).toFixed(1)}% so với khung đã gửi · ${qd.lyDo}`;
+    const qd = quyetDinhGui({ doiVoiDaGui: mDaGui, doiVoiMauTruoc: mTruoc, msTuLanGui: bayGio - mh.lucGui, msDangDoi, ep }, cfg);
+    $('mh-doi').textContent = `${(doiVoiDaGui * 100).toFixed(1)}% so với khung đã gửi, ${Number.isFinite(mDaGui.soO) ? mDaGui.soO : 'mọi'} ô đổi · ${qd.lyDo}`;
     if (!qd.gui) return false;
 
     const batDau = performance.now();
