@@ -217,3 +217,5 @@
 - 2026-10-23 13:20:13 +0700 — BẮT ĐẦU câu chữ T5.57: ui-copy mục mới cho llm_provider_fallback/warn, dấu theo lượt và tên nguồn ở Model; dự phòng tính chung trần ngày, cờ tắt không hiện. Chỉ docs, hash riêng,0đ, giữ máy yên13:13.
 
 - 2026-10-23 13:23:20 +0700 — XONG câu chữ T5.57: 4d02a0ae657f58d1fc71098e78a1ee8de36f670a, chỉ ui-copy mục23; trước đó nguyên văn. Notice llm_provider_fallback/warn báo đang thử, dấu theo lượt, tên nguồn trong Model theo trạng thái, tiền chung trần ngày, cờ tắt không thêm lời. Chỉ ra notice prototype thiếu mã lượt/tên nguồn; cost phân nguồn chưa đủ suy nguồn tạo đáp án, cần contract brain/frontend. Kiểm append/mã/mức/ngữ nghĩa/diff/show đạt, worktree sạch; 0đ, giữ máy yên13:13.
+
+- 2026-10-23 13:26:50 +0700 — BẮT ĐẦU T5.69: cập nhật g3-g4-status theo T5.41/42/58/66 và soạn status/owner-questions-g3.md cây chính về ngưỡng3,5s. Chỉ docs/điều phối, số có nguồn, đề xuất chưa duyệt, hash riêng;0đ, giữ máy yên13:13.
