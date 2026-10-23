@@ -143,3 +143,7 @@
 - 2026-10-23 07:43:48 +0700 — BẮT ĐẦU chốt câu chữ T4.88 theo nháp frontend beb989a: model lượt thường/ước tính/lý do chưa dùng được/lỗi. Chỉ ui-copy; kiểm trạng thái đã lưu và lúc có hiệu lực, không sửa code/API/GPU/server.
 
 - 2026-10-23 07:46:02 +0700 — XONG duyệt câu chữ T4.88: 1836c76f2d2e308d34856d9b91db1a8dcf0f8b73, chỉ ui-copy mục19. Chốt nhãn/ước tính/lý do lỗi; đổi Đang dùng→Theo cài đặt, key→khóa truy cập, nói rõ sau lưu+áp dụng thành công mới có hiệu lực lượt tiếp. Kiểm14dòng/bảng/trạng thái/diff đạt, không sửa code/API/GPU/server,0đ.
+
+- 2026-10-23 07:48:18 +0700 — BẮT ĐẦU bổ sung T4.88 sau frontend4b3eb52: làm rõ giá tham khảo chỉ LLM một request, chưa gồm TTS/hedge theo thông tin la-brain. Chỉ ui-copy mục19, không code/API/GPU/server.
+
+- 2026-10-23 07:48:42 +0700 — XONG bổ sung T4.88: c1c76948366b9a26251e6c76f3f36c07d408b854, chỉ ui-copy mục19. Ghi chú giờ nói rõ chỉ tiền model một lần gọi, chưa gồm giọng đọc/dự phòng; cơ sở2500/160token giữ nội bộ. Diff/bảng/scope đạt, không code/API/GPU/server,0đ.

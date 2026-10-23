@@ -92,3 +92,6 @@
 - 2026-10-23 06:34:11 +0700 — T4.87 xong: 211266c (mốc tts_first_byte trước send; idle 15 s cho test module thật; tải giả 6/6 trượt → 6/6 đạt).
 - 2026-10-23 07:37:02 +0700 — bắt đầu T4.88 UI (chọn model lượt thường).
 - 2026-10-23 07:42:56 +0700 — T4.88 UI xong: beb989a (chờ hook la-brain; câu chữ chờ la-po).
+- 2026-10-23 07:47:48 +0700 — 4b3eb52: câu chữ T4.88 (ui-copy 19). Chờ hook la-brain để ghép test.
+- 2026-10-23 07:49:15 +0700 — efc1a4d: ghi chú model T4.88 (la-po c1c7694).
+- 2026-10-23 07:55:05 +0700 — 87af5f1: test tích hợp chọn model với brain thật; chờ hash hook la-brain.

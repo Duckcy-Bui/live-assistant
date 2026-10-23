@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 07:46:02 +0700.
+Cập nhật: 2026-10-23 07:48:42 +0700.
+
+## Bổ sung ước tính T4.88 xong (2026-10-23 07:48:42 +0700)
+
+- Commit **c1c76948366b9a26251e6c76f3f36c07d408b854**, chỉ ui-copy mục19, sau1836c76. Frontend đã áp bản đầu tại4b3eb52 và báo brain tính est_vnd_per_turn cho1requestLLM,2500tokenvào/160ra,khôngTTS/hedge. Không đọc key hay gọi API kiểm.
+- Đổi đúng ghi chú: “Ước tính chỉ gồm tiền model cho một lần gọi, chưa gồm giọng đọc và lần gọi dự phòng. Ảnh hoặc câu dài có thể tốn hơn. Sau khi lưu và áp dụng thành công, model mới dùng từ lượt tiếp theo.” Giữ số token ở quy tắc nội bộ, không hiện ở trang; không nhận giá tham khảo là tổng cả lượt.
+- Bảng16hàng/cácnhãn/lýdo/pending/error giữ nguyên; chỉ2dòng thay, diff/show đạt, profiles nguyên, không code/API/GPU/server/8770/model/key,0đ. Tiếp: gửi frontend áp ghi chú mới và lead pickdocsriêng; không merge la-po.
 
 ## Câu chữ T4.88 xong (2026-10-23 07:46:02 +0700)
 

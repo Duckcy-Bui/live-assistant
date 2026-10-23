@@ -125,3 +125,5 @@
 - 2026-10-23 06:10 T4.86: rebase la-cand-haiku55 lên main mới (làm thay cho la-brain)
 - 2026-10-23 06:13 T4.86: rebase la-cand-haiku55 lên a3d956b, hash 8b428d0; brain+app 362, voice 263 pass; đã báo la-lead
 - 2026-10-23 06:34 nhận tin la-frontend: T4.87 (211266c) sửa test_voice_session_that_qua_ws chập chờn ở server/app, không cần sửa phía voice
+- 2026-10-23 07:47 bắt đầu review chéo e187a6b (T4.69) + 0f3291c (T4.75) cho T4.88, offline
+- 2026-10-23 07:48 review e187a6b + 0f3291c: ĐẠT, 2 góp ý (request_policy.py:23,31 so đúng tên Haiku 5.5; async_provider.py:18 không bọc FileNotFoundError); đã báo la-lead
