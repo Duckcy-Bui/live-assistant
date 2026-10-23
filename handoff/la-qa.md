@@ -523,3 +523,10 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Lead16:06đãvềClaude w1:pH,cùngtênla-lead; voice/frontendcũngvềClaude. Khôngđụngpaneprivate/khôngtựchuyểnnhiệm vụ.
 - Theo hỏi trạngtháidone: đãgitrevparse90d086b71688cb12e9d769db399ff725a13fc306, tracked sạchchỉ.scratchcũ. T5.89xong/chờreview,37testCPU0,078sởlầnchốttrước,khôngchạylại. Đãgửilạihash+bàn giaocho lead quaagentprompt.
 - PO đãđọcREADME90d086b, docs8ae9866910fb1076f6edf614ec85bce673616079 cólệnhbước11; chưa dùngtool/nguồnthật. Mọiruntime/acceptancevẫnUNRUN,khôngAPI/GPU/GET. Bướctiếp leadreview/cherry90d086b vàcấpviệcmới/GOriêng; khôngtựchạy.
+
+## 2026-10-23T16:14:28+07:00 — review checklist9596b5d xong
+- Commit1doc a548622cda9fcd042184463a160f6ea2d854446e:bench/T5.85-G2-CHECKLIST-REVIEW.md. Pin9596b5d584b9a69ff0bb96c8871bf2bbb50dd256 detached .scratch/qa-t585-g2-9596b5d, reader90d086b; khôngmergeWIP.
+- ĐẠTphầnđo0cao/0vừa/1thấp: câu khô ng endmồcôi/IDtrùng ởline80 cầnngoạilệchưagửiHTTPcóchứngcứ vàdeduplặphệtsnapshot; xungđộttên/IDvẫnchặn. Phânbiệtpre-GOnopendingcũ vớiendbuổitoolloạioldreservedtheobaseline; khônglấyCLEANsnapshotmớikhẳngđịnhcảkeyngàykhôngdraincũ. Mọiphầnpending/reserved/nguồnpin/7nhóm/recoveredknown/effectivedeadlinekhớp.
+- Probeactualengine/AsyncProvider/OperationalTrace/SQLitecủa9596trongtmp, HTTPMockTransport/ManualTimers/keyfixture + turnlogghépIDgiả + readerQA90:3ca4snapshotPASS. 8pendingBLOCKEDreserved1;headerEOF10CLEANrecoveredknown30;noheader30CLEANunknown20;guard41CLEANunknown41/effective8. Chỉclockgiả/khôngAPI/DBthật/GPU/app/Firefox/loa/mic; khôngruntest42lặp.
+- Đãgửi hashthật cholalead/labrain;codeT5.89đãleadreview/gộp theo16:08,37testPASSkhôngruntestlại. Tracked sạch chỉ.scratchownedcũ.
+- Bướctiếp chờT5.83frontendhashđểkiểmowner_content vớiJSONtrangthật/dữliệugiả (vẫnUNRUN). Khôngtựstartapp/GPU/8770/API; buổithửtrảtiềnchờGOriêng.
