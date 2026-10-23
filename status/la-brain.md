@@ -274,3 +274,5 @@
 - 2026-10-23T17:21:06+07:00 — Bắt đầu review chéo T5.93 voice 2f373ae+aa2d4dc và T5.92 settings eaa29b0+3845652 theo lead17:20; chỉ source/unit CPU, không API/GPU/cổng/Firefox.
 
 - 2026-10-23 17:29:45 +0700 — DONE review T5.92/T5.93: f2a32181529cc855c582effaf651f0718f45024f. Voice aa2d4dc: 4 PASS, 1 VỪA đã tái hiện (preview chờ byte đầu còn idle, speech_start không hủy); interrupt/no budget/voice=null đạt. Settings3845652:8 JS PASS, tiền/heavy chỉ đọc. Không API/GPU/browser/server. Đã báo owner, chờ sửa M1.
+
+- 2026-10-23 17:30:42 +0700 — START review T5.93 app binding6686b5e: request_id/rate limit/no turns-cost-history, chỉ đọc + CPU. T5.70 live binding tạm để sau.
