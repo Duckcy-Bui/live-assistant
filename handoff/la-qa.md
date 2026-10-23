@@ -874,3 +874,15 @@ Lead02:55 giao pin7b3c966 (la-frontend-t5.86c), CPU + smoke Firefox headless8780
 ## 2026-10-24T03:07:32+07:00 — Phụ lục T5.86 P3 đóng
 
 Lead03:06 giao kiểm ngắn b6b85b523696d4e28aa0e28277d302d5ef7405ac. Probe `tests/fixtures/t586/rejected-frame.py` từ đỏ7b3c966 thành PASS/exit0, pending meta null. Hai file app observe12PASS/1,79s, diff sạch; không lặp smoke/node/brain. Commit phụ lục 9f25957066f25221bef75c930a5cdd270d8207bd sau report0c1b06a, kết luận ĐẠT scope T5.86; lead quyết gộp. Không data/memory thật/API/GPU/Firefox ở lượt này; g2-co2 không nằm trong kết luận. Lệnh kiểm như mục T5.86 trước; không còn lệnh test QA chạy. Chờ giao tiếp.
+
+## 2026-10-24T03:25:38+07:00 — T5.70 feature isolation đang review
+
+Lead03:25 chốt pin5cffcf3dc34544ec2899933ef2ff94fdde8fa651 từmain904cc17; detachedQA `.scratch/t570-isolation`. Rà diff, parsed/raw override và plan SHA/guard trước I/O, chạy CPU focused; không API/GPU/key/listener/GO. Chưa có kết luận; các báo cáo T5.86/A3 trước đã DONE.
+
+## 2026-10-24T03:28:57+07:00 — T5.70 feature isolation hoàn tất
+
+- Lead03:25 pin5cffcf3dc34544ec2899933ef2ff94fdde8fa651 từmain904cc17, checkoutQA `.scratch/t570-isolation` sạch sau test. Commit QA321441880610cea7b1fa91c37b7a9b0ba3e1265d; bench/T5.70-FEATURE-ISOLATION-REVIEW.md + evidence JSON + tests/fixtures/t570-feature-isolation/qa_review.py. Không thay code peer/main.
+- ĐẠT trong scope feature isolation: RAM deep-copy parsed/raw ba cờ false; canonical manifest trong SHA; malformed/0 không lọt; effective bật chặn trước slot/journal/key/startup. Source/config pin có đọc filesystem trước guard, không gọi là trước mọi I/O tuyệt đối. CLI=False và productconfig giữ nguyên. Hai factory A/B nhận effective, ASGI fake hoàn tất với MemoryStore constructor bị trap.
+- QA32PASS+35sub/6,92s ở hai file test_t570_entrypoint/test_t570_live_gate, 3 test QA độc lập/1,409s (18 biến thể effective sai +6manifest sai +kiểm copy/policy). Không nhận owner60+56 hoặc1275+560 thànhQA. Không lặp broadtest. Raw .scratch/t570-isolation-focused.log/-qa.log có SHA trong JSON.
+- Lệnh từ checkout: CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 TMPDIR=<QA>/.scratch/t570-review-tmp <venvchung>/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/brain/test_t570_entrypoint.py server/brain/test_t570_live_gate.py; probe cùng env thêmPYTHONPATH=. chạy <QA>/tests/fixtures/t570-feature-isolation/qa_review.py. Các exec đều xong; không API/GET/key thật/GPU/worker/listener/ADB/Firefox hoặc kho nhớ thật.
+- Bước tiếp: lead review/gộp; sinh plan mới đúng hash ghép +GO mới, không dùng GO cũ/report làm quyền live. Chờ giao mới.

@@ -422,3 +422,7 @@
 - 2026-10-24T03:06:50+07:00 START kiểm ngắn P3 T5.86 tại b6b85b5 theo frontend/lead03:06: probe QA + app observe liên quan, không lặp smoke/bộ nặng; không API/GPU hoặc dữ liệu memory thật.
 
 - 2026-10-24T03:07:32+07:00 DONE kiểm P3 T5.86 b6b85b5: 9f25957066f25221bef75c930a5cdd270d8207bd. Probe QA cũ PASS/exit0 (trước đỏ), app observe12PASS/1,79s, diff check sạch. Đóng P3, ĐẠT trong scope; không lặp smoke/node/brain, không API/GPU/Firefox hoặc data/memory thật.
+
+- 2026-10-24T03:25:38+07:00 START review T5.70 feature isolation theo lead03:25, pin5cffcf3 từmain904cc17: parsed/raw RAM override, manifest+SHA, guard trước I/O, config sản phẩm/CLI giữ nguyên. Chỉ CPU không API/GPU/listener/key; checkout QA riêng.
+
+- 2026-10-24T03:28:57+07:00 DONE review T5.70 feature isolation 5cffcf3: 321441880610cea7b1fa91c37b7a9b0ba3e1265d. ĐẠT scope CPU, không blocker. Focused32PASS+35sub/6,92s và3probe QA/1,409s (18effective+6manifest variants); live vẫn false, config sản phẩm không đổi. Chưa GO; sau ghép cần plan/GO mới. Không API/GET/key/GPU/worker/listener/ADB.

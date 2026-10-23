@@ -396,3 +396,5 @@
 - 2026-10-24T03:21:27+07:00 START lead03:21 T5.70 RAM feature isolation; nhánh la-brain-t570-feature-isolation từ main904cc17, CPU toàn brain+tests. KhôngAPI/GPU/key/CLI/mainmerge.
 
 - 2026-10-24T03:25:14+07:00 DONE T5.70 RAMoverride 5cffcf3dc34544ec2899933ef2ff94fdde8fa651 từmain904cc17; toàn server/brain+tests1275PASS+560sub/91,78s,2warningmarker. Chỉharness3false+planSHA/guard, configproductgiữ/CLIFalse; khôngAPI/GPU/mainmerge. GửiQA/lead.
+
+- 2026-10-24T03:29:10+07:00 — Nhận QA321441880610cea7b1fa91c37b7a9b0ba3e1265d, bench/T5.70-FEATURE-ISOLATION-REVIEW.md: review5cffcf3 ĐẠT scope feature isolation CPU; QA báo32PASS+35sub và3probe độc lập (24 biến thể âm +copy/policy), không blocker. Không chạy lại1275test; chưa coi là runtime/GO. CLI=false, cầnplan/GO mới theo hash ghép; chờlead, khôngAPI/GPU/listener/mainmerge.
