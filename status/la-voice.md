@@ -186,3 +186,4 @@
 2026-10-23 14:09 T5.75 xong (c06a3a6): CUDA_VISIBLE_DEVICES rỗng/-1 thì skip test gpu, không nạp Whisper; voice 371 pass 4 skip; đã báo la-lead
 2026-10-23 14:10 bắt đầu T5.77: sửa TP. HCM, v.v., Bước 1., URL dài trong cắt câu đầu (test trước)
 2026-10-23 14:15 T5.77 xong (7cced1d): viết tắt, Bước 1., v.v., URL dài trong cắt câu đầu + đọc viết tắt; voice 380 pass; đã báo la-lead
+2026-10-23 14:17 T5.77 review: d9e3bf9 (nhãn danh sách chỉ ở đầu câu/dòng; bỏ lần/cách); voice 384 pass; đã báo la-lead
