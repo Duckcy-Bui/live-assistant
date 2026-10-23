@@ -318,3 +318,5 @@
 - 2026-10-23 17:09:20 +0700 — BẮT ĐẦU T5.95 theo lead17:07: đọc4artboard docs/design/ui-l53 trênmain và L53; chốt mục26 + sửa2lệch loa/tai nghe ở mục3/6. Không mởcanvas/Firefox hoặc chạyapp/API;0đ. Hashriêng gửifrontend+voice+lead.
 
 - 2026-10-23 17:14:07 +0700 — XONG T5.95: 29530004be22758f3ee14b0fbf905e50937b8bf9, chỉ ui-copy. Mục26 đủ5trạngthái/strip/càiđặt/thu gọn theo4artboardmain1bbd8f5; sửa mục3/6 Dừng/Thôi chỉtai nghe+barge, loa Hủy/Esc, chờmộtnhịp/đuôivọng0,3s. Giữnhớphảiyêucầu/duyệtlưu, privacycảchuỗi, phímGNOMEchưagánkhôngnhậnđãcó. Nguồn/link/diffshow đạt, worktree sạch; khôngtest/API/GPU/877x/Firefox,0đ.
+
+- 2026-10-23 17:15:27 +0700 — BẮT ĐẦU theo lead17:14: ui-copy26 phânbiệt Gửi (ôgõ) vớiGửi ngay (câunói), hashriêng; tiếpuser-guideUI mới bảnnháp chờla-ui gộp. Chỉdocs,0đ.
