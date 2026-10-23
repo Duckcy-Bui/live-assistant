@@ -166,13 +166,15 @@ Mọi kết quả lấy từ **quan sát QA/chủ dự án + trace/log đúng ph
 | `shop_delta_vnd` | **252,044đ**, ổn định ở snapshot 14:02 và 14:06 | `cost-diff-2.json.shop_delta_vnd`, lead 14:06/14:16 |
 | `ledger_delta_vnd` | **380,47đ = known 229,85đ + unknown 150,62đ**; số gốc **380,4718đ** | `cost-diff-2.json`; known gốc 229,8506đ, unknown gốc 150,6212đ |
 | Sai lệch có dấu `diff_pct`, trị tuyệt đối (%) | **+50,95%; trị tuyệt đối 50,95% >10%** | `cost-diff-2.json.diff_pct`; tổng giữ unknown, không lấy riêng known để chấm |
-| `within_10pct`, phép đối soát có hợp lệ không | **false — chưa đạt theo luật hiện tại, sơ bộ**; T5.79 đang xem | `cost-diff-2.json.within_10pct`, lead 14:16; không bỏ tiền chưa xác định |
+| `within_10pct`, phép đối soát có hợp lệ không | **false — chưa đạt, sơ bộ**; L-51 giữ nguyên luật, đang sửa T5.85 | `cost-diff-2.json.within_10pct`, lead 14:16/14:38; không bỏ tiền chưa xác định |
 | Unknown: tiền tăng, số request và tình trạng giải quyết | **150,62đ / 5 request**, đều `header_timeout` khoảng 8 giây, chưa có header/usage; vẫn giữ unknown | QA/lead 14:16, `qa-unknown-requests.json`, `ledger_delta_by_status.unknown`; gồm hedge_lost ×3, cancelled và first_text_timeout theo QA. Không đồng nhất thiếu header với không bị tính tiền |
 | LLM / TTS / phần bỏ, hedge, thử lại; tổng trên trang | UNRUN | P `rows[].llm_vnd`/`tts_vnd`/`discarded_vnd`/`total_vnd` (từ `cost.last` cuối trong log), ledger đúng khoảng và UI; phần bỏ đã nằm trong tổng |
 | Chênh UI/ledger và giải thích làm tròn | UNRUN | UI/CSV so số gốc; không cộng số ô đã làm tròn thành tiền chuẩn |
-| Kết luận tiền và khoản chưa đối soát | **G2-03 chưa đạt ở báo cáo sơ bộ: lệch 50,95%**. **T5.79 đang xem**, chưa có kết luận mới về 5 unknown | Giữ đủ tổng ledger; không tự đổi phân loại hoặc chốt 0đ cho request thiếu usage |
+| Kết luận tiền và khoản chưa đối soát | **G2-03 chưa đạt ở báo cáo sơ bộ: lệch 50,95%**. L-51 chọn giữ luật; **T5.85 đang sửa**, chưa có số tiền xác nhận cho 5 unknown | Giữ đủ tổng ledger; không tự đổi phân loại hoặc chốt 0đ cho request thiếu usage |
 
-**SƠ BỘ — provisional:** số tiền trên lấy từ tệp cục bộ `data/acceptance/g2-20261023-134558/cost-diff-2.json` và QA/lead 14:16, không có lần gọi usage mới khi soạn báo cáo. Chỉ phân tích phần known thì lệch shop **22,1934đ**, khoảng **8,8%**; đây là chẩn đoán, **không phải phép chấm G2-03** và không thay tổng còn unknown. Chờ T5.79 đối soát/giải thích theo từng request, giữ nguyên dữ liệu gốc và kết quả hiện tại.
+**SƠ BỘ — provisional:** số tiền trên lấy từ tệp cục bộ `data/acceptance/g2-20261023-134558/cost-diff-2.json` và QA/lead 14:16, không có lần gọi usage mới khi soạn báo cáo. Chỉ phân tích phần known thì lệch shop **22,1934đ**, khoảng **8,8%**; đây là chẩn đoán, **không phải phép chấm G2-03** và không thay tổng còn unknown.
+
+**L-51 — chủ dự án chọn (a), 14:38:** giữ nguyên luật **≤10%, tính cả unknown**, không đổi cách chấm hoặc kết quả buổi cũ. [T5.79](../../server/brain/T5.79-PLAN.md) cho thấy request chưa có header vẫn có thể bị tính tiền; chưa có hóa đơn theo request để chốt khoản thực. Kịch bản chỉ tính input từ cận giữ chỗ cũng không khớp, chưa được dùng thay unknown. **T5.85 đang sửa hệ thống để giảm request hết giờ chưa có header hoặc lấy được usage**, chưa có bằng chứng đã sửa xong/đo đạt. **Trần ngày vẫn tính toàn bộ khoản giữ chỗ.** Chỉ đối soát lại khi có bằng chứng; không tự giảm khoản chưa xác định.
 
 Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delta_vnd × 100 ≤10%`, với **shop_delta >0** và hai nguồn cùng phạm vi, gồm mọi LLM/TTS/bản bỏ/dự phòng. Shop bằng 0, thiếu ledger hoặc usage chưa cập nhật thì chưa đủ bằng chứng, dù helper có thể trả cờ thuận lợi. Không trừ unknown hoặc coi request lỗi là miễn phí để ghi đạt; giữ khoản chưa xác định và đối soát lại. Tiền WER trong máy không được suy thành tổng tiền buổi bằng 0. GĐ2 ngắn không thay nghiệm thu chi phí 60 phút GĐ3.
 
@@ -197,7 +199,7 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 |---|---|---|---|---|
 | G2-01 | ≥10 phút liên tục, ≥30 lượt; không rớt, treo, mất câu hay khởi động lại | **Provisional: 18 assistant_done/17 có phát**; thời lượng không lỗi và số câu đã hỏi chưa chốt | SID `s_04cc809483e7a236`, QA/lead 14:16, mục 3 | **Chưa đủ bằng chứng** cho ≥30 lượt liên tục không lỗi |
 | G2-02 | Mỗi lượt thường ≤6 giây theo L-21, đủ hiệu chỉnh/căn giờ; nghĩ kỹ ≤10 giây báo riêng | **Provisional: final→playback p50 3.323/p90 4.793/max 6.556 ms (turn 26)**; **L-21 null** | QA/lead 14:16; thiếu click/inputLatency | **Chưa chốt theo L-21**, không dùng số thô thay kết quả hiệu chỉnh |
-| G2-03 | Tiền shop/ledger lệch tuyệt đối ≤10%, cùng khoảng, đủ mọi thành phần | **Provisional: shop 252,044đ / ledger 380,47đ; lệch 50,95%; unknown 150,62đ / 5 request** | `data/acceptance/g2-20261023-134558/cost-diff-2.json`, T5.79 | **Chưa đạt theo luật hiện tại**; chờ T5.79, chưa loại unknown |
+| G2-03 | Tiền shop/ledger lệch tuyệt đối ≤10%, cùng khoảng, đủ mọi thành phần, gồm unknown (L-51) | **Provisional: shop 252,044đ / ledger 380,47đ; lệch 50,95%; unknown 150,62đ / 5 request** | `data/acceptance/g2-20261023-134558/cost-diff-2.json`, T5.79, L-51 | **Chưa đạt**; giữ luật và unknown, đang sửa T5.85 |
 | G2-04 — WER | Đợt giọng thật đủ 30 câu, WER chính thức ≤10%, đúng quy tắc đọc lại | **9,5%; 36/379; mức thu 50%; 0 đọc lại/0 STT loại** | `data/wer/20261023-134047-owner.json`, bản 7f83344; mục 2 và lead 13:49 | **ĐẠT phần WER theo lead**, có ghi sai lệch CPU chạy chồng |
 | G2-04 — hướng dẫn | Bộ 20 ca đúng ≥18/20, không bịa chi tiết quan trọng; giữ điểm hỏi đáp thực tế riêng | UNRUN | UNRUN | UNRUN |
 | G2-04 — giới hạn | Đủ 10 ca, cả 10 nói rõ phần chưa thấy và cách làm rõ, không đoán | UNRUN | UNRUN | UNRUN |
@@ -207,7 +209,7 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 |---|---|
 | G2: đạt / chưa đạt / chưa đủ bằng chứng | **SƠ BỘ — provisional: chưa thể chốt đạt G2.** WER đạt; tiền chưa đạt, L-21 thiếu dữ liệu, nội dung chưa chấm và còn lỗi chia sẻ/con trỏ/TTS |
 | Phần đã đo và phần chưa đo | WER đạt; số kỹ thuật hỏi đáp/tiền/chia sẻ đã có sơ bộ như trên. **Độ đúng nội dung UNRUN**, mapping 30 thẻ **provisional**; nghĩ kỹ/điều khiển chưa chốt |
-| Lỗi, nguyên nhân, mã việc cần sửa, người nhận | **T5.74**: frontend sửa thông tin riêng tư TTS; **T5.76**: frontend sửa frame-diff/con trỏ và mốc khung; **T5.79**: brain xem 5 unknown thiếu header/usage |
+| Lỗi, nguyên nhân, mã việc cần sửa, người nhận | **T5.74**: frontend sửa thông tin riêng tư TTS; **T5.76**: frontend sửa frame-diff/con trỏ và mốc khung; **T5.79**: brain đã có chẩn đoán unknown; **T5.85 đang sửa** request thiếu header/usage theo L-51 |
 | Điều kiện đo lại và bằng chứng cần bổ sung | Chủ dự án gửi hội thoại hoặc tự chấm; xác nhận mapping trước khi gán thẻ; bổ sung click/inputLatency/căn giờ cho L-21; làm rõ unknown và kiểm lại nguồn/khung/con trỏ/thông tin riêng tư trên bản sửa |
 | Người chấm, la-lead rà soát, chủ dự án xác nhận lúc nào | UNRUN |
 
