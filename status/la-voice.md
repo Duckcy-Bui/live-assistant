@@ -219,3 +219,4 @@
 2026-10-23 16:20 sửa test_wer_session_with_files (--min-free-mib 0) 950d530; GPU test_stt+test_wer 42 pass; đã báo la-lead
 2026-10-23 16:20 950d530 đã lên main cceb82a; chờ hash bản sửa T5.83 của la-frontend để review (chặn monitor, ẩn mã, cảnh báo ACK, test nói chen/promote)
 2026-10-23 16:26 bắt đầu review la-brain 73e7054 (T5.85 LLM_DRAIN_SUMMARY) và 257495c (T5.87 4 thấp); CPU, worktree tạm
+2026-10-23 16:27 review la-brain: 73e7054 ĐẠT (vừa 1: cohort cộng dồn qua nhiều lần dừng; thấp 1), 257495c ĐẠT cả 4; brain 385+350, ops 105+27, off-eq 13/13; đã báo la-brain và la-lead; worktree tạm đã gỡ
