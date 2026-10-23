@@ -273,3 +273,5 @@
 2026-10-23T14:43:42+07:00 — XONG bản sửa T5.82 theo lead14:36/voice: gitrevparseHEAD d165fe563321149ba9b79a35046fc72a6fe6fefa;19/19DSPCPU2,601s+syntax/diffOK,khôngmic/loa/GPU/API/8770/Firefox. PSR≥8/correlationthamkhảo,5click≥3good,when+.5,8776;testscene/psrmain91a9a9d(đãmergeapprovedmain). Đãgửilead/PO/voicehashthật saugitrevparse. TiếpT5.81:contractbench/T5.81-PLAN.mdđãgửifrontend/T583,runnerfile0600/humangradechưa xong;khôngtựPASSkeyword/khôngtextthậtcommit.
 
 2026-10-23T14:54:15+07:00 — T567P2 đãsửaac7dc148d144ba2bdd782dd81eb29e3826cd4ac0/32CPUtestPASS,đãgửileadPO. T582final28testđangchạycorrfloor/noisefloor/falsepositivegõ,giữfullscaleNULLtheochốt14:52;T581PLANđãgửifrontend/runnerWIPtiếpsaufixcalib. KhôngAPI/GPU/8770/Firefox/mic/loa. Leadmớiw3:p8kirocùngtên.
+
+2026-10-23T15:09:10+07:00 — T5.81 đang hoàn thiện runner 0600 (23 test fixture PASS); tiếp thu PO: tách 5 lượt phụ, đề xuất bỏ arm có ACK, UNMARKED không cộng 30 và không tự FAIL. Không API/GPU/Firefox.

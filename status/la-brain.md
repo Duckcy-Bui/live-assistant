@@ -230,3 +230,9 @@
 - 2026-10-23T14:41:00+07:00 — T5.86 note/test hiện trạng ca57c2c8b00932ad0bf5b7f92e8f0ff9eae32df1, 2test CPU PASS0,125s. Chỉ JPEG đổi/cùngrevision/diffbp1 cũng bỏquan sátvẫn tính tiền. Không đổi runtime. START T5.85 theoL51; T5.86contract/code làm sau.
 
 - 2026-10-23T14:54:32+07:00 — DONE prototype T5.85 2fe59d00103ebe0b55038aacea85921aa8125be7: collect_late_headers=false; thuheader30s khireserve<=40, user8/12s/pool4/ngày giữ nguyên. 37test+50subtest PASS4,96s, off-equivalence13/13. Dữliệuthật recoverable=null, G2cóthể0–5; khôngAPI. TiếpcontractT5.86.
+
+- 2026-10-23T15:08:00+07:00 — T5.86 tiếp tục: frontend đã chốt candidate_ref seq/source_epoch/baseline_id/revision và hai bp số nguyên. Hoàn thiện contract brain + kiểm thử CPU; observe=false, không API/GPU/server.
+
+- 2026-10-23T15:10:32+07:00 — DONE phần brain T5.86 493c865 (parent ca57c2c): contract neo candidate + runtime, 43test/35subtest CPU PASS3,45s; không API. Chờ ghép frontend sau T5.83; observe=false, chưa nghiệm thu.
+
+- 2026-10-23T15:13:41+07:00 — START T5.87 ops Kiro bằng Herdr giả; đồng thời chuẩn bị commit config riêng collect_late_headers=true, không gộp/chạy thật.

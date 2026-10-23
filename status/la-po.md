@@ -248,3 +248,7 @@
 
 - 2026-10-23 14:55:01 +0700 — BẮT ĐẦU đối chiếu bản sửa P2 T5.67 ac7dc148d144ba2bdd782dd81eb29e3826cd4ac0 theo QA; chỉ đọc diff/test, không chạy lại.
 - 2026-10-23 14:55:01 +0700 — XONG đối chiếu ac7dc14: P2 đã xử lý trong mã/test, tám biến thể âm chặn ngày đạt; cost tổngnull không bị loại. Cập nhật status/la-po-t5.67-review.md, chưa xác nhận đã gộp hoặc runtime.32test PASS là QA báo, không chạy lại;0đ.
+
+- 2026-10-23 15:03:59 +0700 — BẮT ĐẦU docs theo lead15:03: soát g2-retake với main2c40e9a/T5.82/T5.78; đọc plan QA302de3f chỉ đọc, soạn nháp đánh dấu thẻ T5.83 chưa có và bảng lệch với g2-result/contract.0đ, không chạy test/app/API/GPU/Firefox.
+
+- 2026-10-23 15:08:00 +0700 — XONG docs lead15:03: 96b7cee1430d3485b03e15b7fa75f2dbc426f66e, chỉ g2-retake.md và t5.83-card-mark-draft.md. Soát main2c40e9a/T5.78 556dc56/plan QA302de3f WIP; đúng nút Đo5click, PSR≥8/corr≥0,15/no_noise_floor→null/3trên5; nhắc màn hình có thật, không chặn. Bước5 nháp ai bấm/trước nói/ACK/UNMARKED, bảng8điểm lệch; chưa coiT5.83 có thật. git diff --cached --check đạt, worktree sạch,0đ, không test/API/GPU/Firefox/app.

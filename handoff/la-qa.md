@@ -477,3 +477,9 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - T5.67P2la-po: đãtáihiệnlogicvàsửa read_logsassistant_donebắtbuộctype(turn)isint>0. CommitRIÊNGac7dc148d144ba2bdd782dd81eb29e3826cd4ac0,32unittestCPU PASS0,057s/8subcaseâm;costsummaryturnnullvalid. Đãgửilead/PO bằnghashgitrevparse, khôngsửaownerlogs. Lead trướcđóđãgộpbddbfb5/e469main6325950.
 - T5.81PLAN/contract ởbench/T5.81-PLAN.md đãgửifrontend saulead14:30chốt. Marker/card_mark/card_mark_result/top-levelacceptance/snapshot speech_start/noautoadvance/UNMARKED khi reconnect. Runner chưa xong do2lầncalibfixưu tiênleadgiao; sắpcommitPLANWIPtrướcdeadline30phút rồi viếtreader0600/fixtures. Khôngđộngapp/webcủafrontend. Humanchấmnghĩa/rubricowner-turns,keywordkhôngautoPASS.
 - Đãmergeapprovedmainđểimportclick_sim,khôngpeerWIP;chưachạytestbroad/GPU/API. Máy yênđãhết14:30nhưngmọiAPIvẫnHOLD/GPUcầnslot;QA chỉCPUtargettest. Lead/voice/frontendđãchuyểnkiro,cùngtên;leadw3:p8,khôngdùngpaneHcũ. Voiceprompt14:51agent_not_founddođangchuyểnđãbáolead,khônggửirawsendtext.
+
+## 2026-10-23T15:09:10+07:00 — T5.81 runner và lượt phụ
+- T5.82 d165fe5 + 5bb3bc8 đã được lead gộp main1834c62/2c40e9a (28 DSP pass); T5.67 P2 ac7dc148 đã gộp main091900a. Không còn chờ review.
+- PLAN WIP302de3f4d9cd26b23208ab9402c4144b4f1eee5f; bench/owner_content.py + tests/test_owner_content.py + fixtures tổng hợp chưa commit, 23 test CPU PASS0,043s trước cập nhật này. Không text thật.
+- PO phát hiện 5 lượt phụ có thể kế thừa marker: đang chốt đề xuất clear arm có ACK + kind auxiliary, không thêm card_id vào 30 thẻ; phải gửi frontend/lead trước khi dùng.
+- Bước tiếp: chặn trùng turn/marker, ghim rubric khi duyệt, hoàn thiện CLI/docs/test rồi commit/hash từ git rev-parse. Test chỉ CPU dưới OFFLINE_GUARD, không API/GPU/8770/Firefox.

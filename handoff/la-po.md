@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:55:01 +0700.
+Cập nhật: 2026-10-23 15:08:00 +0700.
+
+## Soát G2 bù theo main2c40e9a và nháp T5.83 đã xong
+
+- Hash riêng **96b7cee1430d3485b03e15b7fa75f2dbc426f66e**, đúng2docs: g2-retake.md và t5.83-card-mark-draft.md. Nền file khớp main2c40e9a trước sửa, không merge main/push.
+- Bước3 đúng nút **Đo 5 click bằng thiết bị thật**, PSR≥8 và correlation≥0,15; no_noise_floor làm mẫu không hợp lệ/PSRnull, cần≥3trong5mẫu mới có roundtrip. Không tự thêm ngưỡng/luật; giữ≈11giây/weak_match tăng loa1nấc/khớp điều kiện phiên. Bước4 ghi T5.78 556dc56 đã có, trang nhắc không chặn.
+- Đọc chỉ đọc planQA **302de3f:bench/T5.81-PLAN.md**, WIP. Nháp thay bước5: chủ dự án bấm Xác nhận thẻ trước nói/đợi ACK khớp; QA kiểm nhãn SID/turn rồi tích sau, mất kết nối phải chọn lại; UNMARKED giữ chưa chấm/không tính đủ30, không đoán theo thứ tự hoặc tự FAIL nội dung. **T5.83 chưa được ghi là đã có**.
+- File nháp tách8điểm lệch contract đề xuất với kịch bản/báo cáo. Nổi bật:5lượt phụ ở bước6/8/9 có nguy cơ thừa kế marker chính nhưng plan chưa có clear/phân loại; cần frontend/QA/lead chốt. Cần metadata run/card/attempt/marker, chép JSONcục bộ0600, parser/schema và cách xác nhận setup. Không sửa contract/code hoặc g2-result lịch sử.
+- Đã đọc nguồn/soát diff, git diff --cached --check đạt; worktree sạch. Chỉdocs/đọc,0đ, không test/API/GPU/Firefox/app. Tiếp: gửi lead/QA hash và bảng lệch, frontend biết điểm lượt phụ; lead gộp/review, chờ hash T5.83 rồi mới biến nháp thành hướng dẫn hiện có. Kiểm lại: git show --check 96b7cee.
 
 ## P2 T5.67 đã được QA sửa; đã đối chiếu chỉ đọc
 
