@@ -331,3 +331,6 @@
 - 23:19 A06: nhờ lead chuyển chủ dự án bấm 1b (tải gói vi-VN).
 - 23:23 A06: XONG lượt máy 23:18:36–23:23:05 (APK b146da5 lead cài; tải gói vi-VN do chủ dự án bấm 1b). Kết quả kéo về la-android-voice/android/a2-ket-qua/.
 - 23:24 sửa A2: dùng lại recognizer, log sự kiện, chế độ đọc trực tiếp
+- 23:26 A2 sửa 831549a (recognizer dùng lại, log, đọc trực tiếp). Chờ lượt máy.
+- 23:27 la-frontend trả A06 23:26; A2 voice 831549a đã vào la-android 01ab151. Chờ lead cài + GO lượt voice.
+- 23:27 A06: BẮT ĐẦU lượt voice (APK la-android 01ab151 lead cài).
