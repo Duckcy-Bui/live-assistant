@@ -167,7 +167,14 @@ class BrainEngine:
                     queue.put_nowait(('error', label, 'first_text_timeout'))
                     await self._detach(attempt, 'first_text_timeout', policy)
             try:
-                rate, exchange = attempt['rate'], attempt['exchange']
+                if fallback is None:
+                    # Cờ tắt: giữ lookup cũ, KeyError được đổi thành missing_rate
+                    # trước estimator/reservation/HTTP, không dùng bảng rỗng.
+                    rate, exchange = self.rates[model], self.credit_to_vnd
+                else:
+                    rate = dict(attempt['rate']) if 'rate' in attempt else dict(self.rates[model])
+                    exchange = attempt['exchange']
+                    attempt['rate'] = rate
                 upper = (self.reserve_estimator(rate, prompt, system, image, history, policy.max_output_tokens,
                                                 exchange) if self.reserve_estimator else rate['reserve_vnd'])
                 try:
@@ -262,8 +269,10 @@ class BrainEngine:
                         if usage_source == 'message_start' or sum((row['usage'].input_tokens, row['usage'].cache_read_tokens, row['usage'].cache_write_tokens)) == 0:
                             row['usage'], row['usage_basis'] = interrupted_usage(
                                 row['usage'], usage_source, output_bytes, bytes_at_usage, input_bound)
-                        row['cost'] = estimate(row['usage'], attempt['rate'],
-                            adjustment=attempt['rate'].get('adjustment', 1), credit_to_vnd=attempt['exchange'])
+                        settle_rate = self.rates[model] if fallback is None else attempt['rate']
+                        settle_exchange = self.credit_to_vnd if fallback is None else attempt['exchange']
+                        row['cost'] = estimate(row['usage'], settle_rate,
+                            adjustment=settle_rate.get('adjustment', 1), credit_to_vnd=settle_exchange)
                         if row['cost'] is not None: gate.settle(rid, row['cost']['vnd'], 'estimated')
                         else: gate.mark_unknown(rid)
                     else:
@@ -290,9 +299,9 @@ class BrainEngine:
             result.attempts.append(row)
             attempt = {'row': row, 'deliver': True,
                        'provider': selected.provider if selected else self.provider,
-                       'rate': dict(selected.rate if selected else self.rates.get(model, {})),
                        'exchange': selected.credit_to_vnd if selected else self.credit_to_vnd,
                        'route_reason': route_reason}
+            if selected is not None: attempt['rate'] = dict(selected.rate)
             attempts[label] = attempt
             task = attempt['task'] = asyncio.create_task(pump(attempt))
             self.pending.add(task)
