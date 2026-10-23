@@ -160,7 +160,13 @@ def _date(m: re.Match) -> str:
     return f'{read_int(d)} trên {read_int(mo)}' + (f' trên {read_int(int(y))}' if y else '')
 
 
+_SPACE_THOUSANDS = re.compile(r'(?<![\w.,])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(?!\w|[.,]\d|[ \u00a0\u202f]\d)')
+
+
 def _numbers(t: str) -> str:
+    # T5.72: nhóm nghìn viết bằng khoảng trắng ("1 000 000", kể cả khoảng trắng không ngắt) là MỘT số, không phải
+    # "1" rồi "000" "000" (trước đây đọc "một không không không…").
+    t = _SPACE_THOUSANDS.sub(lambda m: m.group(1) + re.sub(r'[ \u00a0\u202f]', '.', m.group(2)), t)
     t = re.sub(r'(?<![\w/.,])(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?(?![\w/])', _date, t)   # 22/10, 22/10/2026
     t = re.sub(rf'(?<![\w.,:])(\d{{1,2}}):(\d{{2}})(?![\w:])',
                lambda m: f'{read_int(int(m.group(1)))} giờ {read_int(int(m.group(2)))}'
@@ -216,6 +222,20 @@ _END = '.!?…;'
 _CLOSERS = '"\')]}”’»'
 
 
+def _space_before(text: str, end: int) -> int:
+    """T5.72: khoảng trắng cuối cùng trước `end` để cắt cứng, nhưng không cắt trong vòng hai từ ngay sau một số (số
+    cùng đơn vị một hoặc hai chữ): lùi về trước cả cụm để không tách "1 000 | 000", "5 | GB", "87,5 phần | trăm".
+    Không có chỗ nào như vậy thì trả chỗ cắt thường."""
+    k = text.rfind(' ', 0, end)
+    j = k
+    while j > 0:
+        w = text[:j].split()
+        if not any(x[-1].isdigit() for x in w[-2:]):
+            break
+        j = text.rfind(' ', 0, j)
+    return j if j > 0 else k
+
+
 class SentenceSplitter:
     """Nhận chữ theo dòng chảy, trả các câu đã trọn để đọc ngay.
 
@@ -260,7 +280,7 @@ class SentenceSplitter:
             k = self.buf.find(', ', lim, hard)            # câu quá dài: dấu phẩy đầu tiên sau trần, trước 2 × trần
             if k >= 0:
                 return k + 1
-            k = head.rfind(' ')
+            k = _space_before(head, len(head))
             return k if k > 0 else lim
         return cut
 
@@ -284,7 +304,7 @@ class SentenceSplitter:
         if len(b) > self.max_chars:
             head = b[:self.max_chars]
             k = head.rfind(', ')
-            k = k + 1 if k > 0 else head.rfind(' ')
+            k = k + 1 if k > 0 else _space_before(head, len(head))
             return k if k > 0 else self.max_chars
         return None
 
