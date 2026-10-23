@@ -1,0 +1,2 @@
+{"v":1,"event":"session_stop","at_ms":1792774860000.0,"pid":101,"session_id":"fixture-overnight","by":"button","active_s":120}
+{"v":1,"event":"server_stop","at_ms":1792774870000.0,"pid":101,"uptime_s":190}

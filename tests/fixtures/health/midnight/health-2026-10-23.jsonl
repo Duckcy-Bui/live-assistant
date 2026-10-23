@@ -1,0 +1,3 @@
+{"v":1,"event":"server_start","at_ms":1792774680000.0,"pid":101,"port":8770}
+{"v":1,"event":"session_start","at_ms":1792774740000.0,"pid":101,"session_id":"fixture-overnight"}
+{"v":1,"event":"app_error","at_ms":1792774790000.0,"pid":101,"where":"health_poll","error":"FixtureError"}

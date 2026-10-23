@@ -1,0 +1,9 @@
+{"v":1,"event":"server_start","at_ms":0,"pid":101,"port":8770}
+{"v":1,"event":"ws_connect","at_ms":1000,"pid":101,"session_id":"fixture-a","session_active":true}
+{"v":1,"event":"session_start","at_ms":1000,"pid":101,"session_id":"fixture-a"}
+{"v":1,"event":"ws_reconnect","at_ms":5000,"pid":101,"session_id":"fixture-a","session_active":true}
+{"v":1,"event":"session_resume","at_ms":5000,"pid":101,"session_id":"fixture-a"}
+{"v":1,"event":"ws_disconnect","at_ms":5010.0,"pid":101,"session_id":"fixture-a","reason":"replaced","code":4001}
+{"v":1,"event":"ws_disconnect","at_ms":20000,"pid":101,"session_id":"fixture-a","reason":"idle","code":4008}
+{"v":1,"event":"session_expired","at_ms":80000,"pid":101,"session_id":"fixture-a","was_active":true,"active_s":79}
+{"v":1,"event":"server_stop","at_ms":81000,"pid":101,"uptime_s":81}

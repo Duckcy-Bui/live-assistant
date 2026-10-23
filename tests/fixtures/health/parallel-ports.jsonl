@@ -1,0 +1,9 @@
+{"v":1,"event":"server_start","at_ms":0,"pid":101,"port":8770}
+{"v":1,"event":"session_start","at_ms":1000,"pid":101,"session_id":"fixture-a"}
+{"v":1,"event":"app_error","at_ms":9000,"pid":101,"where":"health_poll","error":"FixtureError"}
+{"v":1,"event":"server_start","at_ms":10000,"pid":202,"port":8775}
+{"v":1,"event":"session_start","at_ms":11000,"pid":202,"session_id":"fixture-b"}
+{"v":1,"event":"session_stop","at_ms":21000,"pid":202,"session_id":"fixture-b","by":"button","active_s":10}
+{"v":1,"event":"server_stop","at_ms":22000,"pid":202,"uptime_s":12}
+{"v":1,"event":"session_stop","at_ms":31000,"pid":101,"session_id":"fixture-a","by":"button","active_s":30}
+{"v":1,"event":"server_stop","at_ms":32000,"pid":101,"uptime_s":32}

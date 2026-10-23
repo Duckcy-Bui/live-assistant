@@ -1,0 +1,6 @@
+{"v":1,"event":"server_start","at_ms":0,"pid":101,"port":8770}
+{"v":1,"event":"session_start","at_ms":1000,"pid":101,"session_id":"fixture-a"}
+{"v":1,"event":"session_stop","at_ms":11000,"pid":101,"session_id":"fixture-a","by":"button","active_s":10}
+{"v":1,"event":"ws_disconnect","at_ms":12000,"pid":101,"session_id":"fixture-a","reason":"client"}
+{"v":1,"event":"session_expired","at_ms":72000,"pid":101,"session_id":"fixture-a","was_active":false,"active_s":null}
+{"v":1,"event":"server_stop","at_ms":73000,"pid":101}
