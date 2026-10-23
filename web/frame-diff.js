@@ -3,7 +3,9 @@
 
 export const MAC_DINH = {
   chuKyMs: 1000,       // lấy mẫu mỗi ~1 s
-  rongThuNho: 160,     // ảnh xám thu nhỏ để so, 160 px chiều ngang (T5.76: 80 px làm mất con trỏ)
+  rongThuNho: 160,     // ảnh xám thu nhỏ để so, ít nhất 160 px chiều ngang (T5.76: 80 px làm mất con trỏ)
+  pxMoiDiem: 12,       // T5.76 (review la-voice 3): mỗi điểm ảnh thu nhỏ ≈ 12 px gốc, để con trỏ 24 px vẫn thấy ở 2560/3840
+  rongThuNhoMax: 320,  // trần chiều ngang ảnh thu nhỏ (3840 / 12)
   nguongDiemAnh: 24,   // một điểm ảnh coi là "đổi" khi lệch độ sáng > 24/255
   nguongTiLe: 0.01,    // màn hình "đổi đáng kể" khi ≥1% điểm ảnh thu nhỏ đổi
   oPx: 8,              // T5.76: cạnh ô lưới trên ảnh thu nhỏ (8 px ≈ 96 px trên màn 1920)
@@ -23,6 +25,13 @@ export function kichThuocGui(rong, cao, canhDai = MAC_DINH.canhDaiToiDa) {
   if (lon <= canhDai) return { rong, cao };
   const tiLe = canhDai / lon;
   return { rong: Math.round(rong * tiLe), cao: Math.round(cao * tiLe) };
+}
+
+// T5.76: chiều ngang ảnh thu nhỏ theo độ phân giải nguồn (video), khoảng pxMoiDiem px gốc mỗi điểm, trong
+// [rongThuNho, rongThuNhoMax]. Ảnh thu nhỏ vẽ thẳng từ video, không qua canvas gửi 1280.
+export function rongThuNhoTheo(rongNguon, cfg = MAC_DINH) {
+  const lo = cfg.rongThuNho ?? MAC_DINH.rongThuNho, hi = cfg.rongThuNhoMax ?? MAC_DINH.rongThuNhoMax;
+  return Math.max(lo, Math.min(hi, Math.round(rongNguon / (cfg.pxMoiDiem ?? MAC_DINH.pxMoiDiem))));
 }
 
 export function kichThuocThuNho(rong, cao, rongThuNho = MAC_DINH.rongThuNho) {

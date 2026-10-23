@@ -1,6 +1,6 @@
 // Trang Live Assistant: chia sẻ cửa sổ, micro → PCM 16 kHz, nối /ws (docs/contracts/websocket.md), phát TTS.
 // Hai mức dừng (L-10): "Dừng câu trả lời"/Esc → interrupt; "Dừng phiên" → session_stop (tắt micro, chia sẻ, loa).
-import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
+import { MAC_DINH, kichThuocGui, kichThuocThuNho, rongThuNhoTheo, doSang, tiLeDoi, mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
@@ -264,14 +264,12 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = fa
     mh.soMau++;
     if (document.visibilityState === 'hidden') mh.soMauKhiAn++;
     const gui = kichThuocGui(v.videoWidth, v.videoHeight, cfg.canhDaiToiDa);
-    if (canvasGui.width !== gui.rong || canvasGui.height !== gui.cao) Object.assign(canvasGui, { width: gui.rong, height: gui.cao });
-    ctxGui.imageSmoothingQuality = 'high';
-    ctxGui.drawImage(v, 0, 0, gui.rong, gui.cao);
-
-    const tn = kichThuocThuNho(gui.rong, gui.cao, cfg.rongThuNho);
+    // T5.76 (review la-voice 3, 5): ảnh so vẽ thẳng từ video với ~12 px gốc mỗi điểm (con trỏ còn thấy ở 2560/3840);
+    // canvas gửi 1280 chỉ vẽ khi thật sự gửi khung.
+    const tn = kichThuocThuNho(v.videoWidth, v.videoHeight, rongThuNhoTheo(v.videoWidth, cfg));
     if (canvasThu.width !== tn.rong || canvasThu.height !== tn.cao) Object.assign(canvasThu, { width: tn.rong, height: tn.cao });
     ctxThu.imageSmoothingQuality = 'high';
-    ctxThu.drawImage(canvasGui, 0, 0, tn.rong, tn.cao);
+    ctxThu.drawImage(v, 0, 0, tn.rong, tn.cao);
     const thu = doSang(ctxThu.getImageData(0, 0, tn.rong, tn.cao).data);
 
     const bayGio = performance.now();
@@ -299,6 +297,9 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = fa
     $('mh-doi').textContent = `${(doiVoiDaGui * 100).toFixed(1)}% so với khung đã gửi, ${Number.isFinite(mDaGui.soO) ? mDaGui.soO : 'mọi'} ô đổi · ${qd.lyDo}`;
     if (!qd.gui) return false;
 
+    if (canvasGui.width !== gui.rong || canvasGui.height !== gui.cao) Object.assign(canvasGui, { width: gui.rong, height: gui.cao });
+    ctxGui.imageSmoothingQuality = 'high';
+    ctxGui.drawImage(v, 0, 0, gui.rong, gui.cao);
     const batDau = performance.now();
     const blob = await maHoaJpeg();
     const msMaHoa = performance.now() - batDau;

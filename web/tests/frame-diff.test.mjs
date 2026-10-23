@@ -71,7 +71,7 @@ test('T4.73: cạnh dài 1456 — nguồn 1920×1080 thành 1456×819 (vừa m�
 });
 
 // ---------- T5.76: con trỏ di chuyển là màn hình đổi ----------
-import { mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin } from '../frame-diff.js';
+import { mucDoi, laDoi, boNhapNhay, canKhungMoiKhiXin, rongThuNhoTheo } from '../frame-diff.js';
 
 const W = 1920, H = 1080;
 // Màn hình giả: nền sáng, các dòng chữ tối (khối 6 px cao, cách 30 px) như cửa sổ viewer.
@@ -206,4 +206,47 @@ test('T5.76 (thẻ C): chỉ dòng X, sang Y (đã gửi Y), quay lại X rồi 
   assert.equal(canKhungMoiKhiXin(X, Y, T.rong, T.cao), true);
   // con trỏ vẫn ở Y như khung đã gửi → frame_unchanged
   assert.equal(canKhungMoiKhiXin(Y, Y, T.rong, T.cao), false);
+});
+
+// ---------- T5.76 (review la-voice 3): màn độ phân giải cao, nền tối, viền con trỏ 1 px ----------
+// Mô phỏng một vùng 4×4 ô quanh con trỏ (lưới ô thẳng hàng với ảnh thu nhỏ), quét mọi độ lệch so với lưới.
+function tiLePhatHien(rongMan, rongThu, coConTro = 24, nen = 30) {
+  const k = Math.round(rongMan / rongThu);               // số px gốc mỗi điểm thu nhỏ
+  const oGoc = k * MAC_DINH.oPx, R = oGoc * 4, w = R / k;
+  const ve = (cx, cy) => {
+    const a = new Uint8Array(R * R).fill(nen);
+    for (let r = 0; r < coConTro; r++) {
+      const rong = Math.floor(r * 0.6 * coConTro / 24) + 1;
+      for (let c = 0; c < rong; c++) a[(cy + r) * R + cx + c] = c === 0 || c === rong - 1 || r === coConTro - 1 ? 255 : 0;
+    }
+    const out = new Uint8Array(w * w);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      let t = 0;
+      for (let yy = 0; yy < k; yy++) for (let xx = 0; xx < k; xx++) t += a[(y * k + yy) * R + x * k + xx];
+      out[y * w + x] = Math.round(t / (k * k));
+    }
+    return out;
+  };
+  let thay = 0, tong = 0;
+  for (let dy = 0; dy < oGoc; dy += 4) for (let dx = 0; dx < oGoc; dx += 4) {
+    const x1 = oGoc + dx, y1 = oGoc / 2 + dy;
+    tong++;
+    if (laDoi(mucDoi(ve(x1, y1), ve(x1 + oGoc, y1 + oGoc / 2), w, w))) thay++;
+  }
+  return thay / tong;
+}
+
+test('T5.76: rongThuNhoTheo ~12 px gốc mỗi điểm, trong [160, 320]', () => {
+  assert.deepEqual([1280, 1920, 2560, 3840, 5120].map((r) => rongThuNhoTheo(r)), [160, 160, 213, 320, 320]);
+});
+
+test('T5.76: con trỏ 24 px nền tối viền 1 px vẫn phát hiện ở 1920/2560/3840 (ảnh so theo tỉ lệ)', (t) => {
+  for (const rongMan of [1920, 2560, 3840]) {
+    const moi = tiLePhatHien(rongMan, rongThuNhoTheo(rongMan));
+    const cu = tiLePhatHien(rongMan, 160);
+    t.diagnostic(`${rongMan}: phát hiện ${(moi * 100).toFixed(0)}% vị trí (ảnh cố định 160 px: ${(cu * 100).toFixed(0)}%)`);
+    assert.ok(moi >= 0.95, `${rongMan}: ${moi}`);
+  }
+  // con trỏ 32 px ở 2560 nền tối
+  assert.ok(tiLePhatHien(2560, rongThuNhoTheo(2560), 32) >= 0.95);
 });
