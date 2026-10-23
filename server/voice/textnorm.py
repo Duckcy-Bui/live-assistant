@@ -298,7 +298,8 @@ class SentenceSplitter:
     """Nhận chữ theo dòng chảy, trả các câu đã trọn để đọc ngay.
 
     - Cắt sau . ! ? … ; khi theo sau là khoảng trắng (nên không cắt "3.5", "config.toml", "v1.2"), và ở xuống dòng.
-    - Câu đầu tiên còn được cắt sớm ở dấu phẩy đầu tiên nếu phần trước đã ≥ first_clause_min_chars ký tự.
+    - Câu đầu tiên còn được cắt sớm ở dấu phẩy đầu tiên nếu phần trước đã ≥ first_clause_min_chars ký tự (any_comma=True,
+      T5.90: ở dấu phẩy đầu tiên có phần trước đủ dài, không chỉ dấu phẩy đầu).
     - Câu dài quá max_chars thì cắt ở dấu phẩy (hoặc khoảng trắng) gần nhất phía trước.
     - L-29 (b): câu đầu tiên không dài quá first_max_chars: cắt ở dấu phẩy cuối cùng trong giới hạn (phần trước
       ≥ CAP_COMMA_MIN ký tự). T4.59: không có dấu phẩy thì KHÔNG cắt giữa cụm từ ("trạng ‖ thái") mà chờ hết câu,
@@ -311,8 +312,9 @@ class SentenceSplitter:
     """
 
     def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200, first_max_chars: int | None = None,
-                 on_cut=None):
+                 on_cut=None, any_comma: bool = False):
         self.first_min = first_clause_min_chars
+        self.any_comma = any_comma       # T5.90: xét mọi dấu phẩy (mặc định chỉ dấu phẩy đầu tiên)
         self.max_chars = max_chars
         self.first_max = first_max_chars
         self.on_cut = on_cut
@@ -391,9 +393,11 @@ class SentenceSplitter:
                 if j >= len(b):
                     return None  # chưa biết ký tự sau: chờ thêm
         if self.emitted == 0:
-            m = re.search(r',\s', b)
-            if m and len(b[:m.start()].strip()) >= self.first_min:
-                return self._cut(m.end(), 'first_comma')
+            for m in re.finditer(r',\s', b):
+                if len(b[:m.start()].strip()) >= self.first_min:
+                    return self._cut(m.end(), 'first_comma')
+                if not self.any_comma:
+                    break                # mặc định: chỉ dấu phẩy đầu tiên
         if len(b) > self.max_chars:
             head = b[:self.max_chars]
             k = head.rfind(', ')

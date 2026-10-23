@@ -152,7 +152,8 @@ class SpeechStream:
         self._fed = 0                    # số ký tự đã nhận qua feed() (offset Unicode của delta kế tiếp)
         self._pieces = 0                 # số đoạn splitter/feed_sentence đã trả (khớp cut.piece với segment.piece)
         self.splitter = SentenceSplitter(cfg.first_clause_min_chars, first_max_chars=cfg.first_segment_max_chars,
-                                         on_cut=self._on_cut if telemetry else None)
+                                         on_cut=self._on_cut if telemetry else None,
+                                         any_comma=cfg.first_clause_any_comma)
         self.segs: list[_Seg] = []
         self.cursor = 0
         self.ended = False

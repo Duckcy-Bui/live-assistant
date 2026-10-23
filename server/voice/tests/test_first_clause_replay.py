@@ -87,3 +87,47 @@ def test_flush_only_uses_end_time_and_gap_is_error():
           {'ev': 'delta', 'stream_id': 1, 'offset': 5, 't_ms': 2.0, 'text': 'def'}]
     with pytest.raises(ValueError, match='thiếu delta'):
         deltas_from_telemetry(ev, 1)
+
+
+# T5.90: tuỳ chọn first_clause_any_comma (mặc định False). Kỳ vọng ở 25 khi bật: (đoạn đầu, lý do)
+ANY_COMMA_25 = {
+    'phay_som': ('Mình xem rồi, lỗi nằm ở dòng cấu hình cổng của máy chủ.', 'end_punct'),   # không phẩy nào ≥25
+    'phay_xa': ('Lỗi này do thiếu thư viện requests,', 'first_comma'),                   # như hiện tại
+    'khong_phay': ('Được rồi.', 'end_punct'),
+    'phay_qua_ngan': ('Ừ, để mình kiểm tra lại dòng lệnh trong terminal.', 'end_punct'),
+    'hai_phay': ('Bạn mở file cấu hình, tìm dòng cổng mạng,', 'first_comma'),             # phẩy thứ hai, sớm hơn cap_comma
+}
+
+
+@pytest.mark.parametrize('name,text,at25,at10', CASES, ids=[c[0] for c in CASES])
+def test_any_comma_vs_current(name, text, at25, at10):
+    ds = stream(text)
+    cur, any25 = replay(ds, 25), replay(ds, 25, any_comma=True)
+    assert (any25['raw'], any25['reason']) == ANY_COMMA_25[name]
+    assert any25['raw'] == cur['raw']                    # cùng đoạn đầu trên 5 luồng: chỉ đổi lúc cắt
+    assert any25['ready_t_ms'] <= cur['ready_t_ms']
+    if name == 'hai_phay':
+        # hiện tại: chờ vượt 60 ký tự (delta 20); bật: cắt ngay khi thấy khoảng trắng sau phẩy thứ hai (ký tự 41)
+        assert (cur['delta_index'], any25['delta_index']) == (20, 41 // 3)
+        assert cur['ready_t_ms'] - any25['ready_t_ms'] == pytest.approx((20 - 41 // 3) * 12.5)
+    else:
+        assert any25['ready_t_ms'] == cur['ready_t_ms']
+    # ở 10, bật/tắt như nhau trên 5 luồng (phẩy đầu đã ≥10 hoặc chỉ có "Ừ,")
+    assert replay(ds, 10, any_comma=True) == replay(ds, 10)
+
+
+def test_any_comma_streaming_same_as_whole_and_default_off():
+    from server.voice.config import TtsConfig, VoiceConfig, tts_from_section
+    from server.voice.textnorm import SentenceSplitter
+    assert TtsConfig().first_clause_any_comma is False
+    assert tts_from_section({'first_clause_any_comma': True}).first_clause_any_comma is True
+    text = CASES[4][1]
+    for any_comma in (False, True):
+        whole = SentenceSplitter(25, first_max_chars=60, any_comma=any_comma)
+        part = SentenceSplitter(25, first_max_chars=60, any_comma=any_comma)
+        out_part = []
+        for i in range(0, len(text), 3):
+            out_part += part.feed(text[i:i + 3])
+        assert out_part + part.flush() == whole.feed(text) + whole.flush()
+    assert VoiceConfig().tts.first_clause_any_comma is False
+

@@ -77,6 +77,9 @@ class TtsConfig:
     timeout_s: float = 6.0          # thời gian chờ byte đầu tiên
     max_inflight: int = 2
     first_clause_min_chars: int = 25
+    # T5.90 (thử nghiệm, mặc định tắt): cắt sớm ở dấu phẩy BẤT KỲ có phần trước ≥ first_clause_min_chars, thay vì chỉ
+    # xét dấu phẩy đầu tiên (phẩy đầu ngắn hơn ngưỡng thì phẩy sau đủ dài vẫn được cắt, không phải chờ vượt 60 ký tự)
+    first_clause_any_comma: bool = False
     prefetch_segments: int = 1      # L-17: số câu soạn sẵn (đệm RAM) trước khi chốt lượt
     # L-29: hedge so le giữa các tầng của chuỗi (giây, tính từ lúc bắt đầu câu hoặc lúc promote).
     # L-37 (T4.40): VieNeu → gpt-4o-mini-tts → Piper. Shop chỉ được gọi khi VieNeu chưa có tiếng sau 1,0 s;

@@ -181,6 +181,7 @@ key_path = "~/.config/shopaikey/live-assistant.key"
 timeout_s = 6
 max_inflight = 2
 first_clause_min_chars = 25
+first_clause_any_comma = false   # T5.90: true = cắt ở mọi dấu phẩy có phần trước ≥ ngưỡng (chờ nghe thử sau G2 bù)
 prefetch_segments = 1
 hedge_first_s = [1.0, 2.8]       # L-37: câu đầu: shop lúc 1,0 s nếu VieNeu chưa có tiếng; Piper lúc 2,8 s.
                                  # Tính từ lúc worker VieNeu thật sự bắt đầu câu (không tính xếp hàng).

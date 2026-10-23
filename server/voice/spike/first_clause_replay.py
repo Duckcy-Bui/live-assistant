@@ -28,13 +28,13 @@ def deltas_from_telemetry(events: list[dict], stream_id: int | None = None) -> t
 
 
 def replay(deltas: list[dict], first_clause_min_chars: int, first_max_chars: int | None = None,
-           end_t_ms: float | None = None) -> dict:
+           end_t_ms: float | None = None, any_comma: bool = False) -> dict:
     """Đoạn đầu (raw, say), lý do cắt, chỉ số delta và lúc sẵn sàng giả lập với ngưỡng cho trước."""
     if first_max_chars is None:
         first_max_chars = TtsConfig().first_segment_max_chars
     cuts: list[tuple[str, str]] = []
     sp = SentenceSplitter(first_clause_min_chars, first_max_chars=first_max_chars,
-                          on_cut=lambda seg, why, info: cuts.append((seg, why)))
+                          on_cut=lambda seg, why, info: cuts.append((seg, why)), any_comma=any_comma)
     for i, d in enumerate(deltas):
         n = len(cuts)
         sp.feed(d['text'])
