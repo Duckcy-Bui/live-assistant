@@ -600,3 +600,4 @@
 - 23:39 la-android 5a031a9 (+41de5be, 9944b3d), APK f0e267e5… cho lượt máy sáng; chưa cài.
 - 23:39 watchdog: voice/frontend đang chạy (báo nhầm); brain rảnh → A3 client stream Kotlin + test HTTP giả.
 - 23:44 GỘP qa ini d5716de + vectors Android (3b0495e..8e7fd64) + qa e8f91ab/c7c831f + po android-a3-a4 9a22e14 → main (brain 516, tests 755). voice PhienNghe d427cfc; frontend A3 UI c7123f7 (33 test) → voice review, po câu nháp; brain stream client theo interface.
+- 23:45 cron: frontend rảnh → A3 UI bản 2 (nối PhienNghe + FGS micro); còn lại đang chạy.

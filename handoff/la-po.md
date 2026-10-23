@@ -862,3 +862,12 @@ git status --short --branch
 - Bước tiếp: lead review/cherry-pick f494470 và commit phần điều phối. Chờ việc mới; không tự chạy thử A06 hoặc GO. Lệnh kiểm đọc: `git show --check --stat f4944703335544859289eaca0befe35268ab0a27`.
 
 - 2026-10-23T23:32:46+07:00 — BẮT ĐẦU android-a3-a4.md theo lead23:25; A3mộtphiênvoice/xem1app/Chung/Haiku5.5/quỹ/khungnổi; A4rútgọnđềxuấtngưỡng vàGOriêng. ĐãđọcA2mới23:24–23:25:góiviđãcài,EXTRA_AUDIO_SOURCEchưachoWER;capturea9f30f1có43khung,overlayownerxácnhận;trựctiếp233019còntrênmáychưakéo. Áplệnh23:32:chỉoffline/docs,khôngA06/adb/API/GET/GPUquađêm,khôngtựcấpGO. SẽcommitnhánhPO/báohash.
+
+## 2026-10-23T23:41:41+07:00 — Android A3/A4 đã hoàn tất
+- Commit: **9a22e14c73ffd66a2cdee904022461c1e43f573d**, chỉ `docs/spec/android-a3-a4.md`. A3 tối thiểu và A4 rút gọn có mẫu, mốc đo âm thật, WER, chấm nghĩa, đối soát ledger Android/shop, quyền/riêng tư và cổng trước GO.
+- Đề xuất chưa duyệt: A3 5 lượt/300đ; A4 10 hướng dẫn + 5 giới hạn/1.000đ, hướng dẫn ≥9/10, giới hạn 5/5, WER ≤10%, câu đầu ≤6 giây. Lead cần trình chủ dự án chốt trước GO; không nới GĐ3 3,5 giây L-57. Trần Android 5.000đ/ngày và 7.000đ/giờ độc lập; team 20.000đ do lead kiểm, hai ledger không tự đồng bộ.
+- A2 cập nhật theo báo cáo 9115775 và lead-checks tới 23:39: tệp trực tiếp đã kéo trước lúc rút điện thoại, sửa thông tin chờ kéo trước đó. WER 34,4% là trên partial giọng tổng hợp; trực tiếp chỉ một câu dùng được do chạy chồng. Chưa có WER giọng thật đủ mẫu, chưa chứng minh chia sẻ riêng một app hoặc đo âm thật/đọc ledger Android. Không coi Python vector là Kotlin đạt.
+- Đã kiểm tài liệu: Unicode NFC, khoảng trắng, 8 mục, 7 liên kết và diff sạch; worktree sạch sau commit. Lệnh kiểm đọc: `git show --check --stat 9a22e14c73ffd66a2cdee904022461c1e43f573d`. Không chạy test app/SDK/build/thiết bị/API/GPU.
+- Tiếp theo: báo lead hash, chờ review và việc offline mới. Qua đêm giữ lệnh 23:32: không A06/adb, không API/GET trả tiền, không GPU nếu chưa được giao; không tự GO hoặc cài APK. File điều phối ở cây chính, không commit riêng.
+
+- 2026-10-23T23:44:40+07:00 — BẮT ĐẦU chốt câu A3 UI theo frontend/lead 23:44, nguồn c7123f7: chú thích, nút/câu mẫu, tiêu đề ô và chip lúc Dừng phiên đang chờ nguồn hình dừng. Chỉ sửa android-ui-copy.md trên la-po; không code/build/A06/adb/API/GPU, giữ lệnh qua đêm.

@@ -343,3 +343,5 @@
 - 23:38 A2 nút 2c biasing 9944b3d. Chờ việc / sáng mai đo.
 - 23:38 A3 PhienNghe (offline)
 - 23:40 A3 PhienNghe d427cfc (24 tests 0 fail). Chờ việc.
+- 23:44 review A3 UI c7123f7 (nối module giọng)
+- 23:45 review A3 UI c7123f7: đạt có điều kiện, vừa 1 (thiếu 05b118e/d427cfc → kẹt DA_TAI_CHUA_KIEM), thấp 2. Chờ việc.

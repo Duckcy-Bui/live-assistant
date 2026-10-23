@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên `la-lead`; gửi tin: `herdr agent prompt la-lead|la-qa|la-brain|la-po "…"`.
 
+## Mới nhất (2026-10-23 23:44:14 +0700) — Android, máy A06 đã rút, KHÔNG adb/API/GPU qua đêm (lead 23:32)
+- **la-android** (`.worktrees/la-android`) HEAD `5a031a9`: A1 cfb7c07, A2 màn hình (a9f30f1 sửa khung=0, docs/spike/android-a2-screen.md da7da35), các pick la-voice (01ab151, 5984a55=9115775, 99f21fd=41de5be, 5a031a9=9944b3d). APK lượt máy sáng: 22.338.685 byte, sha256 f0e267e5099265fc…
+- **A3 UI** (`.worktrees/la-android-a3-ui`, nhánh la-android-a3-ui từ 01ab151) HEAD `c7123f7`: 622f881 pick la-voice 0de8ef7 (gói giong), 256cbb2 lõi `phien/` (TrangThaiPhien, CauPhien, DieuPhien+TraLoiMau), c7123f7 MainActivity Compose + PhienChung + thông báo/khung nổi theo phiên. 33 tests 0 fail, lint 0 lỗi. Chưa cài.
+  - Chờ: la-po chốt câu nháp (CauPhien.BAN_THU/NUT_THU/CAU_HOI_MAU, TraLoiMau.CAU, tiêu đề ô). la-brain: ShopMessagesClient sẽ thay TraLoiMau qua interface NguonTraLoi.
+  - Chưa có: STT thật, FGS micro khi app nền, test UI Compose, merge các pick la-voice sau 01ab151 vào nhánh A3.
+- Review la-brain a56a659 build.gradle.kts: ĐẠT (đã báo).
+- Build: `cd android && export ANDROID_HOME=$HOME/Android/Sdk JAVA_HOME=$HOME/Android/jdk-21; ./gradlew --no-daemon --offline clean assembleDebug testDebugUnitTest`; quyền: `$ANDROID_HOME/build-tools/35.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk`.
+- Desktop còn treo: T5.86 (la-frontend-t5.86c 7b3c966) chờ gộp sau G2; con trỏ chờ lead quyết (e64a308).
+
 ## Đang làm (đọc trước)
 **T5.78 ĐÃ GỘP** (336528e → main 556dc56, lead 15:03).
 
