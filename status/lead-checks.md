@@ -607,3 +607,4 @@
 - 23:51 brain Kotlin +v2 8104bc4: JVM 84 PASS (36 v1 + 38 v2 + 10 invariant); stream WIP compile, đang test HTTP giả.
 - 23:52 frontend A3 UI bản 2 ee6a8f5 (PhienNghe nối, half_duplex, giọng chặn lượt, FGS micro; 47 test, không INTERNET) → pick A2 để một APK; po chốt 2 câu.
 - 23:53 la-android-a3-ui 923d61b = A3 bản 2 + A2 picks, 47 test, APK a6ed997e… cho sáng; voice sửa P2 + khoá recognizer chung A2/A3.
+- 23:53 voice 7b31167 CongDoc (sự kiện giọng, làm nóng, chờ ≤5 s) + 63dd86b sửa P2 LOI; qa kiểm lại; frontend pick.
