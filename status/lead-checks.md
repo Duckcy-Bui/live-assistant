@@ -432,3 +432,4 @@
 - 18:24 voice t570-batch2 468a34c (rebase sạch, 426 passed not gpu); gộp sau retake, chạy lại test khi có T5.93 preview. Voice chờ review la-ui.
 - 18:25 frontend la-ui 2fd0b6e613bab99bb732aef9619be472b8599c7d (M3 fix + T5.97 nối); giao qa premerge, voice review e761dcb, po docs theo hash; frontend gắn hook T5.96 trước gộp.
 - 18:25 cron: cả 6 đang chạy (review la-ui 2fd0b6e, T5.70 brain).
+- 18:25 brain đóng finding THẤP fakes.py:352 trên 2fd0b6e (test ghim 1 PASS); brain tiếp T5.70.
