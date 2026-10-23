@@ -574,3 +574,37 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - `set_listening(False)` (app gọi khi Dừng phiên và khi trang mất kết nối) hủy preview đang chờ hoặc đang phát (`cancel('user_stop')`). PCM của preview bị chặn ngay lúc gọi. Bridge có `cancel_preview(reason='user_stop') -> bool` để app gọi trực tiếp. Câu trả lời thường không bị ảnh hưởng.
 - Trả `{'ok': True, 'turn', 'voice'}` hoặc `{'ok': False, 'code'}`, code: `bad_voice` (không có trong `voice_catalog()`), `bad_text` (rỗng hoặc > 200 ký tự), `no_local_tts`, `busy`, `rate_limited`, `tts_local_unavailable` (worker VieNeu chưa sẵn sàng; không rơi sang dịch vụ ngoài), `no_turn`.
 - Dừng nghe thử: `interrupt` như lượt thường.
+
+## 18. "Voice sẵn sàng" cho đo và A/B (T5.70, la-lead 18:31)
+
+Viết cho runner T5.70 của la-brain (`la-brain-t5.70-runner`, mốc `7e198f8`: `t570_controller` chỉ cho GET `/ready` và `/health`). Mục này **không đổi** hành vi `/ready` cho người dùng.
+
+**Hai mức sẵn sàng:**
+
+| Mức | Ở đâu | Đúng khi | Dùng cho |
+|---|---|---|---|
+| `ready` | `GET /ready` → 200, `server/app/ws.py`; `health()['ready']` | `status` là `ready` **hoặc `degraded`** | người dùng: vẫn nói được bằng tầng sau (shop, Piper) |
+| đo được | `measure_ready(GET /health)` → `(True, [])`, `server/voice/health.py` | mọi điều kiện dưới | runner đo/A-B: đường nói phải là VieNeu trong máy |
+
+**`measure_ready(h)` đúng khi đủ cả:**
+1. `h['status'] == 'ready'`, không phải `degraded`/`loading`/`cold`/`error`.
+2. `models.whisper`, `models.silero`, `models.vieneu` đều `'loaded'`. Chuỗi TTS không có VieNeu (`vieneu: 'not_used'`) thì không đo.
+3. Whisper đã làm nóng: `warmup.whisper_text_ok is True`. `warmup()` nạp model, chạy 2 lần câu mẫu `tests/fixtures/tts/…Kore__s0.mp3`, ghi `whisper_load_ms`, `whisper_warm_ms`, `whisper_after_warm_ms`.
+4. Worker VieNeu: `vieneu.state == 'ready'` và có `pid`. Worker in dòng `{"ready": true}` sau khi nạp model và mở socket; **không** tự chạy câu nóng. Theo T5.58, câu đầu khi lạnh chỉ chậm hơn ấm ≤ 15 ms, GPU nghỉ ≥ 60 s chậm thêm ~20 ms (`docs/spike/t5.58-first-audio.md`). Runner nên cho mỗi nhánh A/B một lượt mồi không tính, hoặc ghi rõ lượt đầu là lạnh.
+5. Có GPU và VRAM còn ≥ `MIN_FREE_VRAM_MIB` (500 MiB).
+6. `problems` rỗng.
+
+Trả `(False, [mã…])` với mã ổn định: `status_<status>`, `<model>_<giá trị>`, `whisper_not_warmed`, `vieneu_worker_<state>`, `no_gpu`, `low_vram`, `problems`, `health_invalid`. Thiếu trường hoặc sai kiểu đều tính là chưa sẵn sàng (fail-closed).
+
+**Tín hiệu và thời gian chờ:**
+- Khởi động: `make_voice_factory()` → `preload()` → `warmup()` **chặn** trước khi uvicorn nhận kết nối. Whisper và Silero nạp không có hạn riêng. Worker VieNeu được `wait_ready(180)` (`READY_TIMEOUT_S`). `bin/live-assistant` chờ `/ready` tối đa 180 s (`CHO_S`, đổi bằng `--wait`).
+- Runner nên chờ `GET /ready` 200 trong ≤ 180 s, rồi đọc `GET /health` và gọi `measure_ready`. Không đạt thì chờ thêm tối đa 30 s, đọc lại mỗi 1 s: worker có thể đang `restarting`, tự dậy trong vài giây. Hết hạn thì **dừng, không đo**.
+- Trong lúc đo, worker có thể chết rồi dậy lại (`tts_local_unavailable` / `tts_local_ready`, mục 14). Runner kiểm lại `measure_ready` trước mỗi cặp A/B.
+
+**Phải fail-closed (không bắt đầu, hoặc dừng trước cặp kế tiếp):**
+- `measure_ready` trả `False`, gồm `degraded` vì worker VieNeu chưa sẵn sàng. Đo lúc này thì câu nói rơi sang shop: **tốn tiền và sai số đo**.
+- `GET /health` lỗi, hết hạn, hoặc JSON không phải dict.
+- Chuỗi TTS có Gemini: `check_tts_chain` ném lỗi ngay khi khởi động (mục 12).
+- Một lượt đo có `tts_by_engine` khác `vieneu_local` hoặc có `voice.notice tts_fallback`: lượt đó không hợp lệ. Nên dừng cả lần chạy, vì nhiều khả năng worker đã hỏng.
+
+**Không thuộc mục này:** khoá API của brain/shop (L-42/L-43) và cổng drain của runner (`server/brain/T5.70-RUNNER.md`).

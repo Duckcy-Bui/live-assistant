@@ -185,6 +185,35 @@ def health() -> dict:
             'min_free_vram_mib': MIN_FREE_VRAM_MIB}
 
 
+def measure_ready(h: dict) -> tuple[bool, list[str]]:
+    """Điều kiện CHẶT cho phép đo/A-B (T5.70, voice.md mục 18): khác `ready` của /ready (cho cả 'degraded'). Đo chỉ
+    hợp lệ khi đường nói là VieNeu trong máy đã sẵn sàng, không phải tầng dự phòng shop/Piper. Fail-closed: thiếu
+    trường hoặc sai kiểu cũng là chưa sẵn sàng. Trả (ok, mã lý do)."""
+    why: list[str] = []
+    if not isinstance(h, dict):
+        return False, ['health_invalid']
+    if h.get('status') != 'ready':
+        why.append(f"status_{h.get('status')}")
+    models = h.get('models') if isinstance(h.get('models'), dict) else {}
+    for m in ('whisper', 'silero', 'vieneu'):
+        if models.get(m) != 'loaded':
+            why.append(f'{m}_{models.get(m)}')
+    w = h.get('warmup') if isinstance(h.get('warmup'), dict) else {}
+    if w.get('whisper_text_ok') is not True:
+        why.append('whisper_not_warmed')
+    v = h.get('vieneu') if isinstance(h.get('vieneu'), dict) else {}
+    if v.get('state') != 'ready' or not v.get('pid'):
+        why.append(f"vieneu_worker_{v.get('state')}")
+    g = h.get('gpu') if isinstance(h.get('gpu'), dict) else None
+    if g is None:
+        why.append('no_gpu')
+    elif not isinstance(g.get('free_mib'), int) or g['free_mib'] < MIN_FREE_VRAM_MIB:
+        why.append('low_vram')
+    if h.get('problems'):
+        why.append('problems')
+    return not why, why
+
+
 def _reset_for_test() -> None:
     _state.update(status='cold', models={}, warmup=None, errors=[])
     _state.pop('vieneu_sup', None)

@@ -48,6 +48,48 @@ def test_no_gpu_is_error(monkeypatch):
     assert h['ready'] is False and h['status'] == 'error'
 
 
+class FakeSup:
+    def __init__(self, state, pid=4242):
+        self.state, self.pid = state, pid
+
+    def health(self):
+        return {'state': self.state, 'pid': self.pid, 'restarts': 0, 'ready_ms': 6500, 'last_error': None}
+
+
+def test_measure_ready_is_stricter_than_ready(monkeypatch):
+    """voice.md mục 18: /ready cho cả 'degraded' (nói bằng shop/Piper); đo T5.70 chỉ hợp lệ khi VieNeu sẵn sàng."""
+    fake_gpu(monkeypatch, 4000)
+
+    def full(vieneu_state='ready', vieneu_model='loaded', text_ok=True, pid=4242):
+        H._state.update(status='ready', models={'whisper': 'loaded', 'silero': 'loaded', 'piper': 'not_used',
+                                                'vieneu': vieneu_model},
+                        warmup={'total_ms': 1, 'whisper_text_ok': text_ok}, errors=[])
+        H._state['vieneu_sup'] = FakeSup(vieneu_state, pid)
+        return H.health()
+
+    h = full()
+    assert h['ready'] and H.measure_ready(h) == (True, [])
+    h = full(vieneu_state='restarting', pid=None)
+    assert h['ready'] is True and h['status'] == 'degraded', '/ready vẫn 200: tầng sau nói được'
+    ok, why = H.measure_ready(h)
+    assert not ok and 'status_degraded' in why and 'vieneu_worker_restarting' in why
+    ok, why = H.measure_ready(full(vieneu_model='not_used'))
+    assert not ok and 'vieneu_not_used' in why, 'chuỗi không có VieNeu: không đo'
+    ok, why = H.measure_ready(full(text_ok=False))
+    assert not ok and why == ['whisper_not_warmed']
+    fake_gpu(monkeypatch, 300)
+    ok, why = H.measure_ready(full())
+    assert not ok and 'low_vram' in why
+    H._reset_for_test()
+    ok, why = H.measure_ready(H.health())
+    assert not ok and 'status_cold' in why
+    # fail-closed với dữ liệu thiếu/sai kiểu (vd JSON lạ từ GET /health)
+    assert H.measure_ready({}) == (False, ['status_None', 'whisper_None', 'silero_None', 'vieneu_None',
+                                           'whisper_not_warmed', 'vieneu_worker_None', 'no_gpu'])
+    assert H.measure_ready(None) == (False, ['health_invalid'])
+    assert H.measure_ready({'status': 'ready', 'models': 'x', 'gpu': {'free_mib': '4000'}})[0] is False
+
+
 @pytest.mark.gpu
 def test_real_warmup_and_health():
     if not has_gpu():
