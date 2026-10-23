@@ -98,3 +98,4 @@
 - 2026-10-23 08:09:40 +0700 — T4.88 ghép: la-frontend-t488-ghep f368bb4 (409cc37 + UI). brain+app 388 pass ×2, unit 52, smoke-ws 102, smoke-a11y 20, smoke Cài đặt brain thật 5/5.
 - 2026-10-23 08:11:12 +0700 — bắt đầu T4.91 (test_launcher chập chờn).
 - 2026-10-23 08:35:59 +0700 — T4.91 xong: b01fd4f (nhãn worker riêng mỗi lần chạy, SIGINT mặc định; song song cũ 6/6 trượt → mới 6/6 đạt).
+- 2026-10-23 08:39:43 +0700 — T4.91 đã vào main 9e5264c; la-brain cập nhật ghi chú T4.89-PLAN.md (10b4bb5). Không việc dở.

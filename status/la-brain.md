@@ -146,3 +146,9 @@
 - 2026-10-23T08:23:24+07:00 — XONG T4.89b F: d386ea33485cec14980f70ff28fdad5db44ed76f trên la-brain-cand-f từ main21efd25. Brain/app391+235subPASS74,50s; Sonnet4.6/light+hedge, heavyH4.5, capsoạn60/ngày20000, no thinking. Đã gửi lead/QA, chờ GO riêng QA32ca; khôngAPI/GPU/8770 trong bướcF.
 
 - 2026-10-23T08:37:11+07:00 — BẮT ĐẦU cập nhật ghi chú T4.91: đã xác minh b01fd4f thuộc main9e5264c; đọc diff và báo cáo owner. Chỉ sửa T4.89-PLAN.md trên nhánh riêng la-brain-t4.91-notes, giữ pin ứng viên F d386ea3.
+
+- 2026-10-23T08:39:38+07:00 — XONG ghi chú T4.91: commit 10b4bb58c1470736f82c256235ee1845ef965df2 trên la-brain-t4.91-notes; chỉ sửa T4.89-PLAN.md. Đã xác minh b01fd4f vào main 9e5264c; giữ nguyên kết quả lịch sử, dẫn bằng chứng owner. git diff --check đạt, worktree sạch. Không chạy lại test/API/GPU.
+
+- 2026-10-23T08:40:07+07:00 — BẮT ĐẦU gói bằng chứng T4.89 theo lead 08:39: nhánh sạch từ main 24d03f6 hoặc mới hơn, chỉ 4 tài liệu + 3 JSON probe; thêm kết luận F, không mang config/code/test.
+
+- 2026-10-23T08:41:12+07:00 — XONG gói bằng chứng T4.89: b4d914ba80c6ca81ef606f3957f07185dfe29d82, nhánh la-brain-t4.89-evidence, parent main24d03f6. Đúng4MD+3JSON; JSON nguyên byte/parse đạt, diff --check đạt, worktree sạch. Đã thêm kết luận Sonnet không dùng được cho lượt thường; F d386ea3 chỉ tham chiếu, không gộp. Không API/test runtime/GPU.

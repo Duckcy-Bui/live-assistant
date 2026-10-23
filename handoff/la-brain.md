@@ -290,3 +290,15 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - CWD hiện nhánh sạch la-brain-cand-f, HEADd386ea33485cec14980f70ff28fdad5db44ed76f, parentmain21efd25 (47043d3 T488gộp). CandidateFkhôngmang configSonnet5/5.5củanhánhtrước. Light/lighthedge4.6,keythường,no thinking,heavyH4.5; configcapsoạn60, schema≤60, code defaultvẫn40, ngày20000. Thêm4.6catalog đểresetUIhoạtđộng. Khôngsửaapp/web/maincode.
 - Test full391+235subPASS74,50s, config49+133subPASS1,02s, F3PASS0,34s. Lệnh CUDA_VISIBLE_DEVICES= TMPDIR=$PWD/server/brain/runtime-data/test-t489 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q --basetemp=server/brain/runtime-data/test-t489/pytest-f-full server/brain server/app. Tất cảfake/offline, temptrongproject.
 - Đãgửi lead vàla-qa hashF; đọc server/brain/T4.89b-CANDIDATE-F.md. Caveat: D02max160reserve52,67925+TTSshop10,5>60 nênshopTTS cóthểhoãn,local0đvẫnqua; settingsđãlưucóthểghiđèdefault4.6,QAkiểmactualtrace. Bước tiếp leadreview/GOchoQA32ca, khôngtựchạy API/GPU/8770. KhôngWIP/stash; khônggộpmain.
+
+### 2026-10-23T08:39:38+07:00 — Cập nhật ghi chú launcher T4.91
+- CWD ở nhánh la-brain-t4.91-notes, HEAD 10b4bb58c1470736f82c256235ee1845ef965df2, từ nhánh báo cáo la-brain-t4.89/aff88cd. Chỉ sửa server/brain/T4.89-PLAN.md; ứng viên F d386ea3 giữ nguyên.
+- Đã xác minh b01fd4f thuộc main 9e5264c và đọc báo cáo owner docs/spike/t4.91-test-launcher-chap-chon.md: trùng nhãn worker giữa hai suite, đã sửa nhãn UUID và SIGINT mặc định; launcher không đổi. Bằng chứng owner: cặp song song cũ fail 6/6, mới pass 6/6, app 100 pass. Không nhận đó là test do brain chạy.
+- PLAN giữ kết quả lịch sử 390 pass + 262 subtests / 1 fail và isolated pass; ghi rõ lỗi test đã xử lý trên main, không biến lần cũ thành pass. git diff --check đạt, worktree sạch; không chạy lại test/API/GPU/8770 vì chỉ đổi tài liệu.
+- Main chưa có T4.89-PLAN.md: commit này cập nhật nhánh báo cáo, lead tích hợp khi nhận báo cáo; không gộp toàn nhánh ứng viên Sonnet vào main. Bước tiếp chờ lead. Kiểm tài liệu: git show 10b4bb5 -- server/brain/T4.89-PLAN.md.
+
+### 2026-10-23T08:41:12+07:00 — Gói bằng chứng Sonnet sạch để lead gộp
+- Nhánh hiện tại la-brain-t4.89-evidence; HEAD b4d914ba80c6ca81ef606f3957f07185dfe29d82, parent main 24d03f605fc736851218ed24a55f061ca93f8bd7. Chỉ 7 file trong server/brain: T4.89-PROBE.md, T4.89-NEXT-PROBES.md, T4.89-PLAN.md (giữ sửa T4.91 ở 10b4bb5), T4.89b-CANDIDATE-F.md, ba JSON probe 5.5/5/4.6.
+- Đầu cả4tài liệu nêu kết luận sau F: 5.5/5 không ra chữ; 4.6 có8/10request không header8s theo báo cáo QA c78aa18 đã gộp24d03f6. F d386ea3 giữ làm tham chiếu, không gộp. Các cấu hình/lệnh/test trong tài liệu là lịch sử, không phải GO mới; nhánh không mang config/request_policy/runner/test.
+- Kiểm: cả3JSON parse được và byte-identical với nguồn10b4bb5; đúng allowlist7file; git diff --cached --check đạt trước commit, worktree sạch sau commit. Không chạy test ứng dụng, API, GPU hoặc8770. Lead nhận hash để gộp riêng gói bằng chứng.
+- Bước tiếp chờ điều phối. Lệnh kiểm: git show --stat b4d914b; git diff b4d914b^ b4d914b --check. Giữ mọi fence probe, không chạy lại.
