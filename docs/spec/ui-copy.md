@@ -758,6 +758,8 @@ Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ả
 
 **Chốt lời theo lead 15:13 và nháp frontend 15:15 ngày 23/10/2026.** Chỉ hiện khi **`?do_g2=1`**, mặc định ẩn. Cách làm đã chốt; **chưa coi T5.83 đã gộp hoặc chạy thật**. Nhãn đo không vào prompt/ảnh chia sẻ, không tự đổi model, gửi câu hỏi, Hủy hoặc Dừng phiên.
 
+Bổ sung theo lead **16:13** và review mã **93bcd14**: nhãn chưa chắc vì ACK còn chờ/mất không được hiện như đang sẵn sàng hỏi thẻ cũ; khung G2 chặn xác nhận thẻ khi nguồn chia sẻ là cả màn hình. Các câu bổ sung chưa là bằng chứng code đã sửa/gộp.
+
 | Vị trí/điều kiện | Câu chốt |
 |---|---|
 | Tiêu đề | Đánh dấu thẻ G2 |
@@ -765,10 +767,14 @@ Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ả
 | Nhãn ô chọn | Thẻ hoặc lượt phụ |
 | Hai nhóm | 30 thẻ chính / Lượt phụ |
 | Mã buổi | Mã buổi: {run_id} |
+| Mã buổi trong địa chỉ sai định dạng | Mã buổi trong địa chỉ chưa hợp lệ. Dùng 1–64 ký tự: chữ A–Z hoặc a–z, số 0–9, dấu - hoặc _. |
+| Chặn xác nhận thẻ G2 khi nguồn là cả màn hình (lead 16:13) | Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận. |
 | Ba nút | Xác nhận thẻ / Bỏ nhãn / Chép hội thoại (JSON) |
 | Tooltip Bỏ nhãn | Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên. |
 | Ghi chú chép | Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ. |
 | Chưa có nhãn chờ / nhãn vừa dùng hết | Chưa đánh dấu |
+| Dòng cố định khi đang chờ ACK đặt/bỏ nhãn | Đang chờ xác nhận |
+| Dòng cố định khi đã mất ACK / hết thời gian chờ, chưa rõ nhãn | Chưa rõ nhãn câu tiếp |
 | Gợi ý khi chưa có nhãn | Câu hỏi lúc này sẽ không có nhãn. Chọn thẻ hoặc lượt phụ rồi bấm “Xác nhận thẻ” trước khi hỏi. |
 | Đang chờ ACK đặt nhãn | Đang xác nhận {nhãn}… Chưa hỏi câu tiếp. |
 | ACK đặt nhãn thành công — dòng cố định | Câu tiếp: {nhãn} |
@@ -794,6 +800,7 @@ Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ả
 | Không có dữ liệu để chép | Chưa có lượt nào để chép. |
 | Clipboard lỗi và đã hiện ô JSON chọn sẵn | Chưa chép tự động được. Bấm Ctrl+C để chép phần đã chọn, rồi dán vào tệp QA đã tạo sẵn. |
 | Không chuẩn bị được JSON | Chưa chuẩn bị được hội thoại để chép. Giữ trang mở và nhờ QA hỗ trợ. |
+| Nhãn trợ năng ô JSON chép thủ công | Bản chép hội thoại (JSON) |
 
 Tên lượt phụ dùng nguyên văn:
 
@@ -807,7 +814,11 @@ Tên lượt phụ dùng nguyên văn:
 
 `{nhãn}` là **“thẻ R1-A”** đến **“thẻ R3-J”**, hoặc **“lượt phụ {tên ở bảng trên}”**; ví dụ **“Câu tiếp: thẻ R1-A”**. Chỉ lấy từ danh sách được phép, không chèn lỗi máy chủ/nội dung người dùng vào nhãn. `{n}` ở câu xác nhận/gắn nhãn là số lần xác nhận của thẻ/lượt phụ, không thay `card_attempt_id` trong dữ liệu QA. `{n}` ở câu chép là số phần tử `messages`, không phải số dòng vật lý JSON hoặc số thẻ đạt.
 
+Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm **“(lần {n})”**, giữ câu còn lại; không đoán số từ thứ tự lượt. Chặn monitor chỉ áp dụng thao tác xác nhận thẻ của khung G2; lời nhắc lựa chọn nguồn chia sẻ ở mục 24 giữ nguyên. Chọn lại cửa sổ rồi kiểm khung mới trước xác nhận, không tự đổi nguồn từ câu báo.
+
 **Đúng mốc mới báo đúng lời:** đặt nhãn chỉ thành công khi `card_mark_result` khớp request đang chờ, `ok=true` và có `marker_id`; clear cần ACK khớp, `ok=true`, `marker_id=null`. ACK cũ/khác request không chuyển sang sẵn sàng. Đổi ô chọn không tự đặt nhãn. Thiếu ACK không suy yêu cầu chưa tới máy chủ hoặc tiếp tục mời nói theo trạng thái cũ. Chỉ dùng câu lỗi trùng khi máy chủ thực sự trả `duplicate_request`: plan cho phép gửi lại kết quả khi trạng thái còn khớp, và không hồi sinh nhãn đã dùng.
+
+**Ưu tiên lời chưa chắc:** khi chờ ACK dùng dòng cố định **Đang chờ xác nhận**; khi hết thời gian chờ dùng **Chưa rõ nhãn câu tiếp**, đồng thời giữ câu mất ACK tương ứng ở bảng. Các lời này và lỗi ACK phải được ưu tiên trước câu **“Đang chờ hỏi {nhãn cũ}…”** khi ô chọn khác thẻ đã xác nhận. Không xóa snapshot của lượt đã mở hoặc tự coi nhãn cũ đã bị bỏ chỉ để đổi chữ hiển thị.
 
 Sau `speech_start`, nhãn chờ dùng hết: hiện **Chưa đánh dấu** cho câu tiếp, giữ nhãn trên đúng lượt đã nhận; revision cùng lượt không tiêu thụ lần nữa. Lượt bị bỏ không tự gắn lại; xác nhận mới tạo attempt mới. Không đoán lý do “chưa nghe rõ” nếu chỉ biết lượt bị bỏ. Bỏ nhãn không xóa lịch sử/tiền. **UNMARKED** là thiếu nhãn để chấm theo thẻ, không tự đánh sai nội dung hoặc cộng vào 30 thẻ; năm lượt phụ cũng không cộng vào 30 thẻ.
 
