@@ -409,3 +409,4 @@
 - 18:05 voice review M3: 1 vừa (nói chen không hiện, trùng R10) + 2 thấp (R09, end_of_turn_ms vào features) → frontend.
 - 18:05 brain review M3 server: M1 ĐẠT; 1 thấp fake idle thiếu preview → frontend.
 - 18:05 cron: po cập nhật user-guide + tin mời UI mới theo M3; frontend sửa review M3; voice sửa T5.97 P2; qa quét M3; brain chốt report.
+- 18:06 gộp qa T5.96 M3 report 04aa7d1: 6/6 scan, 12/12 Tab gồm speaking, CSS 28/28, 0 console.
