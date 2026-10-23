@@ -706,3 +706,4 @@
 - 10-24 03:15 GỘP T5.30 L-41 (db223b3 + brain fbcfd74 + app 1b256f1) → main: app 180, brain 519, tests 755, voice 478; data/memory cây chính không đổi sau chạy. OBS-A vẫn cần GO.
 - 10-24 03:16 cron: T5.30/T5.86 đã gộp; po cập nhật TASKS; còn lại nghỉ (việc tiếp cần chủ dự án/GO/máy).
 - 10-24 03:18 po after-g2-plan T5.30 7203d9a gộp; TASKS T5.30 cập nhật.
+- 10-24 03:21 watchdog: tất cả rảnh; giao brain cài RAM override 3 cờ cho T5.70 (offline); còn lại nghỉ tới sáng.
