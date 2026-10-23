@@ -15,15 +15,29 @@ from server.voice.textnorm import SentenceSplitter, for_tts
 
 
 def deltas_from_telemetry(events: list[dict], stream_id: int | None = None) -> tuple[list[dict], float | None]:
-    """Lọc delta của một stream (theo thứ tự offset) và mốc end. Lỗ hổng offset là log thiếu: báo lỗi, không đoán."""
-    ev = [e for e in events if stream_id is None or e.get('stream_id') == stream_id]
+    """Lọc delta của một stream (theo thứ tự offset) và mốc end. Lỗ hổng offset là log thiếu: báo lỗi, không đoán.
+    Không ghép mốc giữa các stream (review la-qa 18:38): log có >1 stream_id thì bắt buộc chọn stream_id; mốc end phải
+    thuộc đúng stream đó, chỉ một lần, và không sớm hơn delta cuối."""
+    ids = {e.get('stream_id') for e in events}
+    if stream_id is None:
+        if len(ids) > 1:
+            raise ValueError(f'log có {len(ids)} stream: phải chọn stream_id')
+        stream_id = next(iter(ids), None)
+    elif stream_id not in ids:
+        raise ValueError(f'không có stream_id {stream_id} trong log')
+    ev = [e for e in events if e.get('stream_id') == stream_id]
     ds = sorted((e for e in ev if e.get('ev') == 'delta'), key=lambda e: e['offset'])
     pos = 0
     for d in ds:
         if d['offset'] != pos:
             raise ValueError(f'thiếu delta: offset {d["offset"]} khác {pos}')
         pos += len(d['text'])
-    end = next((e['t_ms'] for e in ev if e.get('ev') == 'end'), None)
+    ends = [e['t_ms'] for e in ev if e.get('ev') == 'end']
+    if len(ends) > 1:
+        raise ValueError(f'stream {stream_id} có {len(ends)} mốc end')
+    end = ends[0] if ends else None
+    if end is not None and ds and end < ds[-1]['t_ms']:
+        raise ValueError(f'mốc end {end} sớm hơn delta cuối {ds[-1]["t_ms"]}')
     return [{'t_ms': d['t_ms'], 'text': d['text']} for d in ds], end
 
 

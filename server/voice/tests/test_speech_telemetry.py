@@ -187,3 +187,25 @@ def test_segment_skipped_empty_when_for_tts_removes_all():
     segs = [e for e in ev if e['ev'] == 'segment']
     assert segs[0]['skipped_empty'] is True and segs[0]['seg'] is None and segs[0]['say'] == ''
     assert segs[1]['seg'] == 0 and s.timing['first_sentence_ready_ms'] == segs[1]['t_ms']
+
+
+def test_cut_piece_matches_segment_piece_when_one_delta_yields_many():
+    """Review la-qa 18:38: một delta cho nhiều đoạn thì cut.piece phải khớp segment.piece (trước đây [0, 0] vs [0, 1])."""
+    async def go(text):
+        ev = []
+        h = Harness(SlowFake())
+        from server.voice.speaker import SpeechStream
+        s = h.stream = SpeechStream(4, h.engine, h.cfg, send_audio=h.send_audio, send_control=h.send_control,
+                                    emit=h.emit, budget=h.budget, telemetry=ev.append)
+        s.feed(text)
+        s.end()
+        await s.done()
+        return ev
+    for text in ('Câu một. Câu hai. ', '**__**\nCâu thật. '):
+        ev = asyncio.run(go(text))
+        cuts = [e for e in ev if e['ev'] == 'cut']
+        segs = [e for e in ev if e['ev'] == 'segment']
+        assert [c['piece'] for c in cuts] == [g['piece'] for g in segs] == [0, 1], text
+        assert [c['emitted_index'] for c in cuts] == [0, 1]
+        first = next(g for g in segs if g['say'])
+        assert any(c['piece'] == first['piece'] for c in cuts), 'đoạn đọc được đầu tiên có cut tương ứng'

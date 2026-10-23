@@ -294,7 +294,11 @@ class SpeechStream:
             log.debug('telemetry lỗi: %s', type(e).__name__)
 
     def _on_cut(self, seg: str, reason: str, info: dict) -> None:
-        self._tele('cut', piece=self._pieces, reason=reason, raw_len=len(seg), **info)
+        # splitter.feed() gọi on_cut cho MỌI đoạn của một delta trước khi vòng _add chạy, nên self._pieces còn cũ (review
+        # la-qa 18:38). Mỗi đoạn splitter trả ra đều vào _add đúng thứ tự, nên piece của đoạn = emitted_index của splitter
+        # (feed_sentence không trộn với feed trong cùng stream).
+        piece = info.get('emitted_index')
+        self._tele('cut', piece=piece if isinstance(piece, int) else self._pieces, reason=reason, raw_len=len(seg), **info)
 
     def _add(self, sentence: str) -> None:
         piece, self._pieces = self._pieces, self._pieces + 1

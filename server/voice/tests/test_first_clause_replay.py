@@ -131,3 +131,27 @@ def test_any_comma_streaming_same_as_whole_and_default_off():
         assert out_part + part.flush() == whole.feed(text) + whole.flush()
     assert VoiceConfig().tts.first_clause_any_comma is False
 
+
+
+def test_deltas_from_telemetry_refuses_to_mix_streams():
+    """Review la-qa 18:38: stream 1 im lặng (end 900) + stream 2 (delta 1000, end 1500). Không chọn stream_id thì báo
+    lỗi (trước đây ghép end 900 của stream 1 → ready 900 sớm hơn delta đầu)."""
+    import pytest
+    ev = [{'ev': 'stream_start', 'stream_id': 1, 't_ms': 0}, {'ev': 'end', 'stream_id': 1, 't_ms': 900},
+          {'ev': 'stream_start', 'stream_id': 2, 't_ms': 950},
+          {'ev': 'delta', 'stream_id': 2, 't_ms': 1000, 'text': 'Chưa có dấu kết câu', 'offset': 0},
+          {'ev': 'end', 'stream_id': 2, 't_ms': 1500}]
+    with pytest.raises(ValueError, match='phải chọn stream_id'):
+        deltas_from_telemetry(ev)
+    ds, end = deltas_from_telemetry(ev, stream_id=2)
+    assert end == 1500 and replay(ds, 25, end_t_ms=end)['ready_t_ms'] == 1500
+    ds, end = deltas_from_telemetry(ev, stream_id=1)
+    assert ds == [] and end == 900
+    with pytest.raises(ValueError, match='không có stream_id'):
+        deltas_from_telemetry(ev, stream_id=3)
+    one = [e for e in ev if e['stream_id'] == 2]
+    assert deltas_from_telemetry(one)[1] == 1500, 'một stream thì không cần chọn'
+    with pytest.raises(ValueError, match='2 mốc end'):
+        deltas_from_telemetry(one + [{'ev': 'end', 'stream_id': 2, 't_ms': 1600}], stream_id=2)
+    with pytest.raises(ValueError, match='sớm hơn delta cuối'):
+        deltas_from_telemetry([one[0], one[1], {'ev': 'end', 'stream_id': 2, 't_ms': 990}])
