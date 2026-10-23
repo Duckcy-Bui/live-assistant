@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "at": "2026-10-23T19:19:19+07:00",
+  "role": "la-qa làm thay cho la-frontend",
+  "branch": "la-ui-2",
+  "baseline": "425bec0029f29c88bf09b01c317340d2c562718f",
+  "code_head": "246c18b6a4620bf98641b17dc3a3b9daed68f5f4",
+  "copy_pins": [
+    "4778f117badac2af7180837c4fa6ddba086a515f",
+    "edc50ab61a0ddfcc9a46e5c7bbc7805d9ed68822"
+  ],
+  "inherited_wip_snapshot": {
+    "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/frontend-takeover-20261023-1906",
+    "manifest_sha256": "103c6fbb83ac4b81cc168f806bd47f350e04faa98c12045d0a12d7437a688d5c",
+    "worktree_patch_sha256": "52bf8fcaf2dfe6e5f2a07af1b33243929d78d5a03b7e35a3ff4e2e9df964e9b9",
+    "original": {
+      "at": "2026-10-23T19:07:14+07:00",
+      "root": "/home/duckcy/work/live-assistant/.worktrees/la-ui-2",
+      "branch": "la-ui-2",
+      "head": "425bec0029f29c88bf09b01c317340d2c562718f",
+      "files": {
+        "web/app.js": {
+          "sha256": "1bb1007df2bf78c5aacbfe89eac9d48d90f8a2399e3e176fc81ad5472cbdc6fe",
+          "head_blob": "b1d6f92cf94be76c8c5880d0bc63dcc56244e2ab",
+          "mode": "0o664"
+        },
+        "web/cost-table.js": {
+          "sha256": "39bbf7a38e5763b659205da71e5f0d6f78be522b350b3d2735d828c7e0e0f0f1",
+          "head_blob": "c4b61ea9b5c3ea153eac2f45f4939073f0853f62",
+          "mode": "0o664"
+        },
+        "web/index.html": {
+          "sha256": "5e3d7e148f43992e4ed90b26718fd50a519cbac2665872922caec1c22adb2b45",
+          "head_blob": "d717c5659123dd34b195dd1ea9b22ccb38598d28",
+          "mode": "0o664"
+        },
+        "web/mic-level.js": {
+          "sha256": "b660d60f7e4c650827823c7be73f1cca5ac4901145eeaeb0d02731e70a0b391b",
+          "head_blob": "365e4bf2dc5080bd2346d45bf7dad06c6f5567ff",
+          "mode": "0o664"
+        },
+        "web/mini-bridge.js": {
+          "sha256": "76d739b6b59ca65755da7330b80cdda5fdc389dc6bec9bf60ed77b8778fbba7c",
+          "head_blob": "b700c6893603064bf9e17f6dca8ef7eb5a48cd38",
+          "mode": "0o664"
+        }
+      },
+      "venv": {
+        "is_symlink": true,
+        "link_target": "../../.venv"
+      },
+      "evidence_sha256": {
+        "worktree.patch": "52bf8fcaf2dfe6e5f2a07af1b33243929d78d5a03b7e35a3ff4e2e9df964e9b9",
+        "index.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status.txt": "8386def891146407940eded87c6294076387fc4dcb6297ccf0f93ed272adef10"
+      },
+      "ownership": "WIP inherited from la-frontend, not authored or yet verified by la-qa"
+    }
+  },
+  "commits": [
+    "9dc88cbee048e27f3eb947d30683c7c93877838e làm thay cho la-frontend: C03 ngừng hứa thử micro sau trần 20 lần",
+    "c50e8b7a7e41ce58f4eea560ce7c24e2dd3019f3 làm thay cho la-frontend: kiểm WIP C05 C08 C13 theo ui-copy",
+    "cbcf70f821af1e77af670e40780eff1f41cf5d4f làm thay cho la-frontend: kiểm C06 C07 nguồn chia sẻ và hồ sơ đã ACK",
+    "671bec33d0496ccc9dcd3851e3a063022d8b675c làm thay cho la-frontend: hoàn thiện C10 viết tắt câu đầu mini",
+    "122326ef5d61f5702011b226eb54c9baef739ad1 làm thay cho la-frontend: C09 Nhật ký thu gọn dùng lời đã chốt",
+    "d8367ae8ac1b8f4d1ae92c46176992bc43c39116 làm thay cho la-frontend: kiểm C11 lời giải thích dấu dự phòng",
+    "246c18b6a4620bf98641b17dc3a3b9daed68f5f4 làm thay cho la-frontend: C12 chỉ báo tai nghe sau ACK hai trường"
+  ],
+  "source_sha256": {
+    "web/app.js": "d14c4badf721681401e8251f9afa2080585d520389dee028dd3e5a164ca3f350",
+    "web/cost-table.js": "39bbf7a38e5763b659205da71e5f0d6f78be522b350b3d2735d828c7e0e0f0f1",
+    "web/index.html": "5e3d7e148f43992e4ed90b26718fd50a519cbac2665872922caec1c22adb2b45",
+    "web/mic-level.js": "b660d60f7e4c650827823c7be73f1cca5ac4901145eeaeb0d02731e70a0b391b",
+    "web/mini-bridge.js": "e21a26b62520d5440afad3cfd6c467442e73c79fbdbf4d0c38bd78b1ddc64116",
+    "web/tests/audio-device-copy.test.mjs": "681317ec54b3bd73c316c53f8bcfd531eb5a62ff0b4a925854535b23d7cc6b32",
+    "web/tests/cost-fallback-copy.test.mjs": "89f50e935cf444c4a73c823d0b8950f30915844c7dfdf19cc3786eef9d8679a9",
+    "web/tests/mic-recovery.test.mjs": "16713ee71ec60466fa52033397644c098f179a38ceb35d50292051a48401c005",
+    "web/tests/mini-abbreviations.test.mjs": "0fc952ba79a6f6f8eb75533b583e48c23b72be495b692e738fcb0f5c6b1d86e8",
+    "web/tests/mini-log-copy.test.mjs": "ee1e6120eeb49ed8c4db15c107b941b7f22a9c2a0e61f34b249e003d0f0f33ff",
+    "web/tests/ui-copy-basics.test.mjs": "92bdcc8d35aeff6c4b024953d9f77f0f2d506b3c9a0da93728e16277b3b07078",
+    "web/tests/ui-source-profile.test.mjs": "1e18d832546db04379a642c3ede1b8f0db323c09e612df1d5664f3594574ce81"
+  },
+  "unit_runs": [
+    {
+      "group": "C03 retry",
+      "pass": 6,
+      "duration_ms": 50.888944,
+      "files": [
+        "mic-recovery"
+      ]
+    },
+    {
+      "group": "C05 C08 C13",
+      "pass": 7,
+      "duration_ms": 59.675555,
+      "files": [
+        "ui-copy-basics",
+        "mic-level"
+      ]
+    },
+    {
+      "group": "C06 C07",
+      "pass": 5,
+      "duration_ms": 53.266527,
+      "files": [
+        "ui-source-profile",
+        "share-warn"
+      ]
+    },
+    {
+      "group": "C10",
+      "pass": 30,
+      "duration_ms": 121.010537,
+      "files": [
+        "mini-abbreviations",
+        "mini"
+      ]
+    },
+    {
+      "group": "C09",
+      "pass": 3,
+      "duration_ms": 49.132206,
+      "files": [
+        "mini-log-copy"
+      ]
+    },
+    {
+      "group": "C11",
+      "pass": 16,
+      "duration_ms": 26783.761486,
+      "files": [
+        "cost-fallback-copy",
+        "cost-table",
+        "gioi-han"
+      ],
+      "note": "existing 3000-row CPU case took 26.73s, not rerun; no browser/network"
+    },
+    {
+      "group": "C12",
+      "pass": 5,
+      "duration_ms": 50.243255,
+      "files": [
+        "audio-device-copy"
+      ]
+    },
+    {
+      "group": "C04 baseline",
+      "pass": 1,
+      "duration_ms": 51.480033,
+      "files": [
+        "so-giay"
+      ]
+    }
+  ],
+  "negative_before_fix": {
+    "C10": "unmodified inherited WIP made original mini first-sentence test FAIL: A. B. != A.; removed uppercase single-letter heuristic then 30 focused units PASS"
+  },
+  "blocked": {
+    "C03_mini": "Needs lead decision on local mini nghe enum extension; PO backup explicitly cannot approve; no enum/contract changes made"
+  },
+  "status": {
+    "tracked_worktree_clean": true,
+    "inherited_wip_disposition": "All five inherited WIP files reviewed and incorporated by group with original authorship disclosed; original bytes and patch retained in QA snapshot",
+    "venv_untouched": true,
+    "untracked": [
+      ".venv"
+    ]
+  },
+  "limits": {
+    "gpu": false,
+    "api": false,
+    "real_key": false,
+    "worker": false,
+    "server_ports": false,
+    "firefox": false,
+    "smoke": false,
+    "broad_suite": false,
+    "main_merge": false
+  }
+}
