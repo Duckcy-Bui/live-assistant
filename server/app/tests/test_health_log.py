@@ -255,3 +255,19 @@ def test_h04_metadata_la_khong_lam_hong_bao_cao(tmp_path):
     # định danh sai kiểu (pid/run_id/session_id) → bỏ cả dòng; cả 6 dòng đều hỏng
     assert (r["bad_lines"], r["server_starts"], r["sessions"]) == (6, 0, 0)
     assert health_report.text(r)
+
+
+def test_summarize_tong_hop_toan_khoang_khong_chia_ngay():
+    """API tương thích (lead 13:01): cộng cả khoảng log, không cắt theo ngày; now_ms=None không kết luận còn sống."""
+    ds = [_ev("server_start", "2026-10-24 23:00:00", "r1", boot_id="b1", heartbeat_s=60),
+          _ev("session_start", "2026-10-24 23:59:00", "r1", session_id="s1", by="button"),
+          _ev("session_stop", "2026-10-25 00:01:00", "r1", session_id="s1", by="button", active_s=120.0),
+          _ev("session_start", "2026-10-25 00:10:00", "r1", session_id="s2", by="button"),
+          _ev("heartbeat", "2026-10-25 00:11:00", "r1")]
+    r = health_report.summarize(ds)
+    assert r["session_list"] == [{"session_id": "s1", "active_s": 120.0, "end": "button"},
+                                 {"session_id": "s2", "active_s": 60.0, "end": "cut"}]
+    assert (r["sessions"], r["session_active_s"], r["still_running"], r["open_runs"], r["unclean_restarts"]) == (2, 180.0, 0, 1, 0)
+    # có now_ms: nhịp gần đây thì coi là đang chạy và phiên tính tới now
+    r = health_report.summarize(ds, now_ms=_ms("2026-10-25 00:12:00"))
+    assert (r["still_running"], r["open_runs"], r["session_list"][1]["end"], r["session_list"][1]["active_s"]) == (1, 0, "running", 120.0)

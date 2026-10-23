@@ -160,6 +160,29 @@ def timeline(events: list[dict], now_ms: float | None) -> dict:
             "gaps": gaps}
 
 
+def summarize(events: list[dict], now_ms: float | None = None) -> dict:
+    """Tổng hợp TOÀN KHOẢNG log được đưa vào, KHÔNG chia theo ngày (dùng report()/report_day() cho số theo ngày).
+    Giữ làm API tương thích với bản T5.56 cho fixture của la-qa (at_ms tương đối, không gắn ngày).
+    now_ms=None: không kết luận còn sống; lần chạy chưa dừng là `open`, phiên của nó cắt ở sự kiện cuối.
+    session_list: [{session_id, active_s, end}] với active_s là cả khoảng phiên trong log."""
+    tl = timeline(events, now_ms)
+    ev = Counter(e["event"] for e in events)
+    reasons = Counter(str(e.get("reason")) for e in events if e["event"] == "ws_disconnect")
+    reasons.update(f"{e['event']}:{e['reason']}" for e in events if e["event"] == "ws_connect" and e.get("reason"))
+    ses = [{"session_id": x["session_id"], "active_s": round((x["end_at"] - x["start_at"]) / 1000, 1), "end": x["end"]}
+           for x in tl["sessions"]]
+    return {"server_starts": ev["server_start"], "server_stops": ev["server_stop"], "heartbeats": ev["heartbeat"],
+            "unclean_restarts": len(tl["unclean"]), "crashes": sum(u["kind"] == "crash" for u in tl["unclean"]),
+            "reboots": sum(u["kind"] == "reboot" for u in tl["unclean"]), "unclean_list": tl["unclean"],
+            "still_running": sum(r["end"] == "running" for r in tl["runs"]),
+            "open_runs": sum(r["end"] in ("open", "stale") for r in tl["runs"]),
+            "ws_connects": ev["ws_connect"], "ws_reconnects": ev["ws_reconnect"], "session_resumes": ev["session_resume"],
+            "disconnect_reasons": dict(reasons), "sessions": len(ses),
+            "session_active_s": round(sum(x["active_s"] for x in ses), 1), "session_list": ses,
+            "heartbeat_gaps": len(tl["gaps"]),
+            "errors": dict(Counter(f"{e.get('where')}:{e.get('error')}" for e in events if e["event"] == "app_error"))}
+
+
 def overlap_s(a0: float, a1: float, b0: float, b1: float) -> float:
     return max(0.0, min(a1, b1) - max(a0, b0)) / 1000
 
