@@ -1,6 +1,6 @@
 # Báo cáo kết quả nghiệm thu G2
 
-**Khung T5.64 — chưa có kết quả.** Mọi ô kết quả giữ `UNRUN` đến khi có bằng chứng đúng buổi. Không sao chép điểm tự test hoặc số của đợt WER cũ vào đây. Khi đã thử mà thiếu dữ liệu, đổi thành **chưa đủ bằng chứng**, kèm lý do; không điền 0 thay số thiếu. Người chấm ghi đạt/không đạt riêng với trạng thái đã chạy.
+**Khung T5.64, rà parser schema 2 tại d645b28 — chưa có kết quả.** Mọi ô kết quả giữ `UNRUN` đến khi có bằng chứng đúng buổi. Không sao chép điểm tự test hoặc số của đợt WER cũ vào đây. Khi đã thử mà thiếu dữ liệu, đổi thành **chưa đủ bằng chứng**, kèm lý do; không điền 0 thay số thiếu. Người chấm ghi đạt/không đạt riêng với trạng thái đã chạy.
 
 Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptance.md) và [quy tắc đo lại WER](g2-wer-remeasure.md). Đây là báo cáo G2, không tự chốt GĐ3–4.
 
@@ -51,9 +51,25 @@ Chỉ đọc lại bằng tay vì đọc vấp/khác câu/ồn hoặc bị ngắ
 - **Nguồn Đ:** `tests/fixtures/g2/owner-turns.csv`, các cột `expected`, `image`, `previous_image`, `setup`, `real_cursor_required`, cùng ghi nhận lời thật đã nghe/hiển thị trong buổi. Parser không có chữ hội thoại và không tự chấm đúng/sai. Ghi thiếu ý nào hoặc chi tiết bịa nào; đáp án không được sửa theo model.
 - **Nguồn T:** P + mapping/hiệu chỉnh thiết bị/ping. Giữ các mốc `speech_end_ms`, `turn_final_ms`, `llm_first_text_ms`, `tts_first_byte_ms`, `playback_start_ms` trong tệp kèm. Mốc phát là câu trả lời có ích, không phải câu đệm hay byte TTS đầu. `speech_end_ms` là khung có giọng cuối; không dùng lúc VAD chốt.
 
+**Tên cột và trường của parser schema 2** (`bench/owner_turns.py` tại **d645b28**). Các đường dẫn dưới đây là chỗ lấy số, không phải kết quả đã đo:
+
+| Cột/nội dung trong báo cáo | Trường JSON đầu ra P |
+|---|---|
+| Mã thẻ; phiên/lượt | `rows[].owner_id`; `rows[].session_id`, `rows[].turn` |
+| Trạng thái có log, model | `rows[].status`, `rows[].assistant_done` nếu có; `rows[].model`. `OBSERVED` chỉ nói đã có assistant_done, không có nghĩa đáp án đúng hoặc loa phát đủ |
+| L-21 (ms) | `rows[].perceived_latency_ms` (cùng số với `rows[].latency.perceived_latency_ms`) |
+| Số từ hết lời (ms) | `rows[].latency_from_speech_end_ms` (cùng số trong `rows[].latency`) |
+| Nhãn measured/estimated; đủ điều kiện đo thật | `rows[].latency.measurement`; `rows[].latency.eligible_for_measured_check`, `rows[].latency.reasons`/`missing_milestones` |
+| Hiệu chỉnh/đồng hồ | `rows[].device_roundtrip_ms`, `input_latency_ms`, `output_latency_ms`, `device_id`, `clock_sync_uncertainty_ms`, `device_calibration`, `calibration_issue` — cùng ở mức hàng |
+| Tiền từng lượt | `rows[].llm_vnd`, `tts_vnd`, `discarded_vnd`, `total_vnd`; `estimated`/`unknown` là cờ của hàng, không phải số tiền unknown |
+| Nguồn, phiên đã lọc, dòng lỗi/chưa ghép | `source_sha256`, `allowed_session_ids`, `filtered_session_lines`, `diagnostics`, `unmapped_turns`; trong hàng có `source_lines` và `cost_line` nếu có log tiền |
+| Chấm STT/đáp án/critical hoặc tổng tiền unknown của buổi | Không có trường chấm nội dung trong parser; QA chấm theo Đ. Số tiền unknown của buổi lấy `cost-diff.json`/ledger, không cộng cờ boolean |
+
+JSON P không có đối tượng `cost.last`: parser đã lấy bản cuối từ log rồi đưa tiền vào các trường của hàng nêu trên. `schema_version=2` của **đầu ra parser** khác `v=1` của log T5.50 đầu vào. Trạng thái parser `UNRUN`/`AWAITING_LOG`/`PENDING_DONE`/`OBSERVED` không tự đổi thành đạt/không đạt; thiếu số giữ `null`, ô báo cáo chưa chạy vẫn `UNRUN`.
+
 **L-21:** độ trễ chính = `playback_start_ms − turn_final_ms + device_roundtrip_ms`. Parser ghi `perceived_latency_ms`; số tham khảo `latency_from_speech_end_ms` tính từ `speech_end_ms`. Không cộng lại đường ra hoặc trừ thêm cửa sổ chờ 5 giây.
 
-Nhãn **measured** lấy `latency.measurement=measured_device_roundtrip`: click thật đúng cặp thiết bị/điều kiện, căn giờ máy chủ và độ bất định đã xác nhận. Nhãn **estimated** lấy `estimated_browser_latencies`: dùng `input_latency_ms + output_latency_ms`, báo rõ nguồn; ước tính không thay phép đo tiếng thật. Ghi `device_roundtrip_ms` thật hoặc cặp ước tính, `clock_sync_uncertainty_ms`, `eligible_for_measured_check` và lý do trong tệp P. Thiếu căn giờ/mốc/hiệu chỉnh thì giữ số thiếu, **chưa đủ bằng chứng**, không coi `final_to_playback_ms` là toàn bộ L-21.
+Nhãn **measured** lấy `latency.measurement=measured_device_roundtrip`: click thật đúng cặp thiết bị/điều kiện, căn giờ máy chủ và độ bất định đã xác nhận. Nhãn **estimated** lấy `estimated_browser_latencies`: dùng `input_latency_ms + output_latency_ms`, báo rõ nguồn; ước tính không thay phép đo tiếng thật. Ghi `device_roundtrip_ms` thật hoặc cặp ước tính, `clock_sync_uncertainty_ms`, `latency.eligible_for_measured_check` và lý do trong tệp P. Thiếu căn giờ/mốc/hiệu chỉnh thì giữ số thiếu, **chưa đủ bằng chứng**, không coi `final_to_playback_ms` là toàn bộ L-21.
 
 Mỗi ô độ trễ dưới đây ghi **số ms; measured/estimated; nguồn hiệu chỉnh** khi có số. Đúng/sai và nguyên nhân ghi riêng: **(a) STT**, **(b) mất/cắt câu, timeout hoặc lỗi cung cấp**, **(c) model/prompt**; có thể nhiều nguyên nhân. Không miễn điểm dùng thật vì biết nguyên nhân. Chưa thấy con trỏ phải nói chưa thấy; không lấy mũi tên vẽ sẵn thay con trỏ thật.
 
@@ -134,7 +150,7 @@ Mọi kết quả lấy từ **quan sát QA/chủ dự án + trace/log đúng ph
 | Sai lệch có dấu `diff_pct`, trị tuyệt đối (%) | UNRUN | `cost-diff.json.diff_pct`; đối chiếu số gốc khi sát ngưỡng, không dùng làm tròn để cứu điểm |
 | `within_10pct`, phép đối soát có hợp lệ không | UNRUN | `cost-diff.json.within_10pct` + QA kiểm shop_delta >0, khoảng sạch, đủ mọi dịch vụ |
 | Unknown: tiền tăng, số request và tình trạng giải quyết | UNRUN | `ledger_unknown_delta_vnd`, `ledger_delta_by_status` nếu có; ledger/trace cho từng khoản còn thiếu |
-| LLM / TTS / phần bỏ, hedge, thử lại; tổng trên trang | UNRUN | P `cost.last`, ledger đúng khoảng và bảng tiền UI; `discarded_vnd` đã nằm trong `total_vnd` |
+| LLM / TTS / phần bỏ, hedge, thử lại; tổng trên trang | UNRUN | P `rows[].llm_vnd`/`tts_vnd`/`discarded_vnd`/`total_vnd` (từ `cost.last` cuối trong log), ledger đúng khoảng và UI; phần bỏ đã nằm trong tổng |
 | Chênh UI/ledger và giải thích làm tròn | UNRUN | UI/CSV so số gốc; không cộng số ô đã làm tròn thành tiền chuẩn |
 | Kết luận tiền và khoản chưa đối soát | UNRUN | QA/lead theo công thức dưới; không tự loại unknown |
 
