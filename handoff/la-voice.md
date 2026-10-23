@@ -1,10 +1,10 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 17:10 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
+Cập nhật: 2026-10-23 17:14 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
-- Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **5652744** (= main 1643f80 + 180467a hook đo + 6b49a59 replay + 5652744 T5.90 first_clause_any_comma; cả ba GỘP SAU buổi G2 bù, theo thứ tự).
+- Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **6948d3e** (= main 1643f80 + 180467a hook đo + 6b49a59 replay + 5652744 T5.90 + 6948d3e doc ứng viên; GỘP SAU buổi G2 bù, theo thứ tự).
 - Worktree tạm la-voice-rv-t585 ĐÃ GỠ lúc 16:18 (sau lượt GPU 16:15). Review sau thì tạo lại: `git worktree add --detach .worktrees/la-voice-rv <hash>`; dùng venv cây chính `/home/duckcy/work/live-assistant/.venv/bin/python`.
 - File điều phối sửa ở CÂY CHÍNH bằng đường dẫn tuyệt đối: `/home/duckcy/work/live-assistant/{status/la-voice.md,handoff/la-voice.md}`. la-lead tự commit chúng.
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.

@@ -236,3 +236,4 @@
 2026-10-23 17:00 replay 25→10 6b49a59 (7 passed in 0.09s); phát hiện luật phẩy chỉ xét phẩy đầu; G2 hỏi đáp 18/18 lượt chốt im lặng (không số Enter cho T5.68); đã báo la-lead và la-brain
 2026-10-23 17:01 bắt đầu T5.90: tuỳ chọn first_clause_any_comma (mặc định false), CPU
 2026-10-23 17:02 T5.90 xong 5652744 (first_clause_any_comma mặc định false); replay 13 passed in 0.11s; 253 passed; đã báo la-lead
+2026-10-23 17:03 doc ba ứng viên câu đầu 6948d3e; đã báo la-lead

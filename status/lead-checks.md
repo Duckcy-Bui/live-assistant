@@ -332,3 +332,4 @@
 - 17:01 voice replay 6b49a59 (25→10 lợi ~160–175 ms trên luồng giả); phát hiện chỉ xét phẩy đầu → T5.90. G2 log: 18/18 lượt chốt bằng im lặng.
 - 17:02 T5.90 5652744 xong (any_comma, mặc định tắt).
 - 17:03 gộp frontend test lượt phụ c7501d0 → 2c01128, qa pre-GO checklist 0f8ee18 → 1ed85a7. Bắt đầu thiết kế UI Claude Design (1c, 4 màn hình) theo chủ dự án.
+- 17:05 gộp after-g2-plan 6a4a0e6 → e11bf0d (tổng đề xuất 6.660đ). Canvas UI Claude Design: https://claude.ai/artifact/7CvDcNAKzcm7zEP2ZL36mK (4 artboard).

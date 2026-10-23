@@ -308,3 +308,5 @@
 - 2026-10-23 16:55:18 +0700 — XONG cập nhật g3-g4-status theo lead16:50: ef64b0beda9052f7398580802fe213c67fa37407, chỉ1docs. Main ghim f19d8fe; T5.85 bật/L52, T5.86 brain đã có/trang chờ sau G2 bù, T5.65/67/83/81/89 có bằng chứng. Còn G2 bù, OBS-A sau G2/T5.30 và3ngày thật; không tự nghiệm thu. Kiểm25đích link/14hash ancestor/trangT586 chưa ancestor, diff/show đạt, worktree sạch. Không test/app/API/GPU/Firefox,0đ.
 
 - 2026-10-23 17:02:14 +0700 — BẮT ĐẦU docs after-g2-plan theo lead17:00: thứ tự OBS-A/cache3POST/A-B/30phút; ngân sách từ plan, GO/người chạy/đo/dừng, so với trầnngày. OBS batch chưa có trần riêng, sẽ ghi đềxuất suy từ400đ/giờ. Chỉ docs,0đ.
+
+- 2026-10-23 17:05:14 +0700 — XONG after-g2-plan: 6a4a0e6a403e0d6bdfb9502a77b0968433c37f4b, chỉ1docs/24dòng. Đủ4bước theo lead17:00; trầnOBS1.600đ là đềxuất4×400đ chờlead, cache60/A-B1500/30phút3500, tổng6660đ trước tiềnđãdùng. Kiểm link/nguồntrần/phépcộng/diffshow đạt, không API/test/runtime,0đ. Tiếp rà lời nháp G2-retake theo QA0f8ee182, hashriêng.

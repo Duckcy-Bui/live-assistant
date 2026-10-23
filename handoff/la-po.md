@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:55:18 +0700.
+Cập nhật: 2026-10-23 17:05:14 +0700.
+
+## Kế hoạch sau G2 xong — 6a4a0e6; tiếp rà nhãn nháp G2 bù
+
+- **6a4a0e6a403e0d6bdfb9502a77b0968433c37f4b**, chỉ docs/spec/after-g2-plan.md,24dòng. Thứ tự lead17:00 OBS-A → cache3POST → A/B →30phút. Tổng đềxuất6.660đ: OBS1.600đ suy từ4khung×400đ/quỹgiờ (chưa có capbatch trongplan, cầnleadchốt), cache60đ, A/B1.500đ/750mỗinhánh,30phút3.500đ. Không tự coi sốdư13.340đ là tiền còn thật; luôn trừ tiền ngày/unknown/giữchỗ, một slot trảtiền L43.
+- Nguồn T5.40/T5.41 trênmain; T5.70 bản87c90ec chưa phảiGO. Thứtự cachetrướcA/B thay plan cũ, cảA/B vẫn cachefalse, lognhiễucacheupstream. Điều kiệnGO/runnerreview/tiền/ảnh/T586trang/đo/dừng/đốisoát rõ; không nghiệmthu60phút từ30phút.
+- Kiểm link pin1880f36/cap plan/phép cộng/diffshow đạt. Không test/tool/API/GPU/877x/Firefox. Tiếp báolead hash, rồi rà docs g2-retake đầu/bước4–5/11 theo QA0f8ee182 để bỏ nhãn chờgộp đã cũ, giữ chưanghiệmthuUIthật và preGO sạch mọi ngày; không chạy dry/live/GET hoặc đọc dữliệubuổithật.
 
 ## GĐ3/GĐ4 cập nhật theo lead16:50 — ef64b0b
 
