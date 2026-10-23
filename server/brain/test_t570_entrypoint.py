@@ -1,5 +1,6 @@
 """Entrypoint WS thật qua ASGI trong RAM; không TCP/GPU/API/key thật."""
 import asyncio
+from copy import deepcopy
 from dataclasses import replace, fields
 from decimal import Decimal
 import json
@@ -155,9 +156,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp=tempfile.TemporaryDirectory(dir=ROOT);self.addCleanup(self.tmp.cleanup)
         cfg=load_config(ROOT/'config/config.toml')
-        self.cfg=replace(cfg,main_root=Path(self.tmp.name),
-            session_policy=replace(cfg.session_policy,observe=False,memory=False,voice_commands=False))
-        # Harness fixture tắt tính năng phụ rõ ràng; config sản phẩm L-41 vẫn bật.
+        self.cfg=replace(cfg,main_root=Path(self.tmp.name))
+        # Cờ sản phẩm giữ nguyên: entrypoint phải tạo effective config riêng.
         self.ledger=BudgetLedger(Path(self.tmp.name)/'ledger.sqlite3',cap_vnd=cfg.cost['daily_vnd'])
         plan,self.catalogs=build_plan(ROOT)
         self.pricing={'pricing_version':'fixture','groups':[]}
@@ -221,15 +221,35 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         finally:
             if self.exp.slot:self.addCleanup(self.exp.slot.abandon_handle)
 
-    async def test_measurement_still_rejects_master_features_before_io(self):
-        base=self.cfg
+    async def test_measurement_still_rejects_effective_features_before_io(self):
+        from . import t570_entrypoint as entry
+        effective=entry.harness_config(self.cfg)
         for feature in ('observe','memory','voice_commands'):
-            with self.subTest(feature=feature):
-                self.cfg=replace(base,session_policy=replace(base.session_policy,**{feature:True}))
-                with self.assertRaisesRegex(ValueError,'measurement_features_or_key_changed'):
+            for surface in ('parsed','raw'):
+                with self.subTest(feature=feature,surface=surface):
+                    bad=replace(effective,session_policy=replace(effective.session_policy,**{feature:True}))
+                    if surface=='raw':
+                        brain=deepcopy(effective.brain);brain['policy'][feature]=True
+                        bad=replace(effective,brain=brain)
+                    with patch.object(entry,'harness_config',return_value=bad):
+                        with self.assertRaisesRegex(ValueError,'measurement_features_or_key_changed'):
+                            await self.run_exp(self.ports())
+                    self.assertEqual(self.calls,[])
+
+    async def test_feature_override_missing_or_changed_cannot_be_resealed(self):
+        original=self.plan
+        for value in (None,{}, {'observe':False,'memory':False,'voice_commands':True},
+                      {'observe':0,'memory':False,'voice_commands':False}):
+            with self.subTest(value=value):
+                self.plan=deepcopy(original)
+                if value is None:self.plan.pop('harness_feature_override')
+                else:self.plan['harness_feature_override']=value
+                self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
+                self.assertNotEqual(self.plan['sha256'],original['sha256'])
+                with self.assertRaisesRegex(ValueError,'harness_feature_override_not_pinned'):
                     await self.run_exp(self.ports())
                 self.assertEqual(self.calls,[])
-        self.cfg=base
+        self.plan=original
 
     async def test_preexisting_reserved_blocks_before_voice_or_get(self):
         await self.ledger.reserve('old',10)
@@ -381,6 +401,9 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_complete_ws_to_brain_voice_ledger_shutdown_usage(self):
         from server.voice.vad import StreamingVad
+        from . import runtime
+        self.assertTrue(self.cfg.session_policy.observe)
+        self.assertTrue(self.cfg.session_policy.memory)
         async def run(driver,pair,report,after_prelude,admitted):
             uri=f'ws://127.0.0.1:{driver.api.PORT}/ws';samples=0
             async with driver.api.connect(uri,origin=f'http://127.0.0.1:{driver.api.PORT}') as ws:
@@ -409,10 +432,17 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         with patch('server.voice.session.StreamingVad',side_effect=lambda config,on_prob=None:
                 StreamingVad(config,on_prob=on_prob,model=False)), \
              patch.object(QACaseDriver,'run',run), \
+             patch.object(runtime,'MemoryStore',side_effect=AssertionError('harness memory forbidden')), \
              patch('socket.socket',side_effect=AssertionError('network forbidden')):
             result=await self.run_exp(self.ports())
         self.assertEqual(result.get('state'),'complete',result)
         self.assertEqual(len(result['results']),2)
+        self.assertEqual(result['plan']['harness_feature_override'],
+                         {'observe':False,'memory':False,'voice_commands':False})
+        for factory in self.exp.binding.factories.values():
+            self.assertIsNone(factory.memory_store)
+            for name in ('observe','memory','voice_commands'):
+                self.assertIs(getattr(factory.config.session_policy,name),False)
         self.assertEqual(result['financial_finalization']['state'],'SNAPSHOTS_COMPLETE')
         self.assertEqual(self.calls[:3],['voice_startup','server_startup','usage'])
         self.assertEqual(self.calls[-2:],['voice_close','usage'])

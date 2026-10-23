@@ -24,7 +24,7 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE
 from .t570_readiness import wait_readiness, ReadinessBlocked
 from .t570_environment import EnvironmentGuard, probe_environment
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
@@ -122,6 +122,9 @@ class WSExperiment:
         offsets=settle_offsets(execution.get('settle_s'))
         if plan.get('harness_tts_override') != HARNESS_TTS_OVERRIDE:
             raise ValueError('harness_tts_override_not_pinned')
+        if canonical(plan.get('harness_feature_override')) != canonical(HARNESS_FEATURE_OVERRIDE):
+            raise ValueError('harness_feature_override_not_pinned')
+        effective_config=harness_config(self.config)
         if not self.ports.fixture_mode:
             if list(offsets)!=APPROVED_SETTLE_S or not defer_settle:
                 raise ValueError('live_requires_parent_finalization')
@@ -129,8 +132,9 @@ class WSExperiment:
             if not isinstance(approval,ApprovalFile):raise ValueError('GO_file_required')
             grant=approval.verify(plan,self.ledger.day())
             if grant['go_ref']!=go_ref:raise ValueError('GO_ref_mismatch')
-        if (self.config.session_policy.observe or self.config.session_policy.memory or
-                self.config.session_policy.voice_commands or
+        if (any(getattr(effective_config.session_policy,name) is not False or
+                    effective_config.brain.get('policy',{}).get(name) is not False
+                    for name in HARNESS_FEATURE_OVERRIDE) or
                 self.config.brain['key_path'] != KEY_PATH or self.config.tts['key_path'] != KEY_PATH or
                 any(path != KEY_PATH for path in self.config.brain['model_key_paths'].values())):
             raise ValueError('measurement_features_or_key_changed')
@@ -176,7 +180,6 @@ class WSExperiment:
             runtime.mkdir(mode=0o700,exist_ok=False)
             state['environment_checks']=self.environment.checks
             await self.environment.check('before_startup')
-            effective_config=harness_config(self.config)
             reader=self.ports.key_reader or PinnedKey(self.slot)
             phase='voice_startup';state['state']='VOICE_STARTUP';self.startup.save()
             self.voice=await self.ports.prepare_voice(effective_config,reader,runtime)

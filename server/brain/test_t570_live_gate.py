@@ -1,5 +1,6 @@
 """GO/parent/GPU/readiness chỉ bằng file tạm, HTTP giả, PID giả; không spawn."""
 from dataclasses import replace
+from copy import deepcopy
 from datetime import datetime
 from decimal import Decimal
 import json
@@ -70,13 +71,21 @@ class ApprovalTests(unittest.TestCase):
                               '--max-run-vnd','100','--max-arm-vnd','50'])
 
     def test_harness_override_never_changes_product_config(self):
-        cfg=load_config(ROOT/'config/config.toml');before=cfg.as_dict()
+        cfg=load_config(ROOT/'config/config.toml');before=deepcopy(cfg.as_dict())
+        original_bytes=cfg.path.read_bytes()
         effective=harness_config(cfg)
         from server.voice.config import VoiceConfig
         voice=VoiceConfig.from_toml(effective.as_dict())
         self.assertEqual(voice.tts.engine,'vieneu_local')
         self.assertIsNone(voice.tts.fallback)
         self.assertFalse(voice.tts.hedge_first_s);self.assertFalse(voice.tts.hedge_rest_s)
+        self.assertEqual(cfg.as_dict(),before)
+        self.assertEqual(cfg.path.read_bytes(),original_bytes)
+        self.assertTrue(cfg.session_policy.observe);self.assertTrue(cfg.session_policy.memory)
+        for name in ('observe','memory','voice_commands'):
+            self.assertIs(getattr(effective.session_policy,name),False)
+            self.assertIs(effective.as_dict()['brain']['policy'][name],False)
+        effective.brain['policy']['observe']=True
         self.assertEqual(cfg.as_dict(),before)
         self.assertEqual(tts_privacy_fields(effective),{'tts':'trong máy','tts_mode':'local'})
 

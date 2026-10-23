@@ -123,7 +123,7 @@ def build_plan(root):
         'docs/spec/t4.101-i-review.md'], text=True).strip()
     if rubric_blob != spec['rubric']['git_blob']:
         raise ValueError('rubric_changed_needs_review')
-    from .t570_startup import HARNESS_TTS_OVERRIDE
+    from .t570_startup import HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE
     warmup = {**next(p for p in pairs if p['case_id']=='D02'),
               'pair':-1,'mode':'key','prelude':False,'arm':'A','scored':False}
     plan = {'schema_version': 1, 'task': 'T5.70', 'status': 'offline_preparation_not_GO',
@@ -132,7 +132,8 @@ def build_plan(root):
             'source_plan_sha256': digest((HERE / 't5.70-plan.json').read_bytes()),
             'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 1500, 'max_arm_vnd': 750,
             'first_clause_min_chars': 25, 'first_clause_any_comma': False,
-            'harness_tts_override':HARNESS_TTS_OVERRIDE,
+            'harness_tts_override':dict(HARNESS_TTS_OVERRIDE),
+            'harness_feature_override':dict(HARNESS_FEATURE_OVERRIDE),
             'warmup':warmup, 'readiness_policy':{'ready_timeout_s':180,'restart_timeout_s':30,'poll_s':1},
             'jpeg_quality': 90, 'audio_source': 'coral',
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
