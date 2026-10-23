@@ -540,3 +540,4 @@
 - 22:09 G2 bù: 5 lượt đầu UNMARKED (chưa xác nhận thẻ) → nhắc chủ dự án làm lại từ R1-A; tiền +81,30đ (unknown 0). Backlog voice: trace session_start ghi lúc tạo VoiceSession (2 mốc, không SID) → thêm SID/ghi lúc Bắt đầu.
 - 22:11 G2 bù: chủ dự án dừng phiên sau 11 lượt, 0 lượt có nhãn thẻ → chưa chấm được G2; hỏi qa cách làm lại với SID mới.
 - 22:11 qa: after-tool chỉ 1 SID → tách buổi; chốt buổi 1 (11 UNMARKED, 129,28đ) bằng g2_retake_after ngay.
+- 22:13 chủ dự án dừng thử nghiệm (L-55); after-tool chặn vì 34 dòng TTS 0đ thiếu kind/SID (lỗi công cụ) → Ctrl+C ngay + 1 usage-after tay theo GO, đối soát tay.
