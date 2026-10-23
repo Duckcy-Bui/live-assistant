@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:56:26 +0700.
+Cập nhật: 2026-10-23 13:59:29 +0700.
+
+## WER và câu riêng tư TTS đã gửi hash riêng (13:59)
+
+- **WER: 3f2cac87291334003e83fb92a4b83a92fb54c951**, hai file g2-result/g2-go-no-go; đã báo lead13:56. Ghi số theo lead13:49, G2-WER9,5%ĐẠT, hỏi đáp và các phần khácUNRUN. Có CPU chồng13:42–13:46, không suy mức ảnh hưởng hoặc sửa điểm; metadata chưa cung cấp để rõ còn thiếu. Không đọc/chép lời nhận dạng từ JSON riêng.
+- **Câu riêng tư: 4259793f732d512f3581cdb2eda67902e9466065**, chỉ ui-copy mục1, các mục sau nguyên. Theo frontend/lead13:49 và đọc wiring.py: máy chủ cần xét toànchuỗi đangáp dụng; nếu cóshop, tênđiền là **ShopAIKey ({model})** của mụcshopđầu tiên (ví dụ gpt-4o-mini-tts), không modelVieNeu/engineopenai. ChỉVieNeu/Piper thì thaytoàn đoạn giọngđọc bằng “Giọng đọc chỉ chạy trong máy; chữ câu trả lời không gửi ra ngoài để tạo giọng.” --fake giữ “không gửi ra ngoài (chế độ giả)”, không ghép sau câu đượcgửitới hoặc gánnhầmVieNeuthật thànhgiả. Phầnchữ/hình gửiLLM vẫn giữrõ; không hứa toànappngoạituyến.
+- Chỉ chốt docs, code/wiring sửa sauG2. Đã đọc soát diff và phạm vi thủ công, commit riêng; worktree sạch. **Không chạy test/pytest/node/bench/script/bộ kiểm, không GPU/8770/API/Firefox** theo máy yên13:46;0đ, không sửa cấu hình/micro hoặc đọc key. Tiếp: gửi frontend và lead hash4259793, chờ review; không tự sửa code hoặc mở lại việc chạy.
+- T5.67 vẫn chờ hash QA để review chỉ đọc; T5.70 đã duyệt chữB trong plan, không sửa promptmain. Giữ nguyên các trạng thái/việc đã bàn giao bên dưới.
 
 ## WER đo lại đã điền; tiếp câu riêng tư TTS (13:56)
 

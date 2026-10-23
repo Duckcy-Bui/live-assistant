@@ -241,3 +241,5 @@
 - 13:56 cron: G2 hỏi đáp đang chạy (phiên s_04cc809483e7a236): 8 lượt, Haiku 5.5, playback−final 0,03–4,79 s, tiền phiên 168đ (trần 3.000đ). Không test nào chạy.
 - 13:57 gộp po WER đo lại vào g2-result/go-no-go (4e85deb).
 - 13:59 watchdog: trong G2, giao qa + voice review chỉ đọc plan T5.70 (e3a4d49); brain/frontend chờ sau G2.
+- 14:00 voice review T5.70: ghi delta timing, giữ 25, cùng revision → brain cập nhật plan.
+- 14:00 gộp ui-copy mục 1 câu riêng tư TTS (5c0c94c); code T5.74 sau G2.
