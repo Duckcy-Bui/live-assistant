@@ -234,3 +234,5 @@
 2026-10-23 16:50 chờ runner T5.70 của la-brain để review chỉ đọc phần dùng hook (ghép cut/segment, first_sentence_ready_ms, replay 25→10)
 2026-10-23 16:59 làm việc treo T5.68: đo g = turn_final_ms − speech_end_ms từ log lượt G2 (chỉ đọc, CPU)
 2026-10-23 17:00 replay 25→10 6b49a59 (7 passed in 0.09s); phát hiện luật phẩy chỉ xét phẩy đầu; G2 hỏi đáp 18/18 lượt chốt im lặng (không số Enter cho T5.68); đã báo la-lead và la-brain
+2026-10-23 17:01 bắt đầu T5.90: tuỳ chọn first_clause_any_comma (mặc định false), CPU
+2026-10-23 17:02 T5.90 xong 5652744 (first_clause_any_comma mặc định false); replay 13 passed in 0.11s; 253 passed; đã báo la-lead

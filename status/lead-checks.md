@@ -330,3 +330,4 @@
 - 17:00 watchdog: po soạn after-g2-plan.
 - 17:00 gộp frontend unit chép hội thoại 6aa700c → f39c831.
 - 17:01 voice replay 6b49a59 (25→10 lợi ~160–175 ms trên luồng giả); phát hiện chỉ xét phẩy đầu → T5.90. G2 log: 18/18 lượt chốt bằng im lặng.
+- 17:02 T5.90 5652744 xong (any_comma, mặc định tắt).
