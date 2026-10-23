@@ -426,3 +426,4 @@
 - 18:15 cron: voice/brain/frontend/qa đang chạy; po chờ hash frontend (cố ý). Không quota.
 - 18:17 voice eba5d29 (chuaDong sau r.text/CSS); giao T5.58 đo câu đầu (GPU, 0đ).
 - 18:17 qa: app 31F/29E do rào cổng QA (không phải lỗi UI); đã bảo chạy lại pytest không rào, dải 8780–8789 chỉ cho server tự bật.
+- 18:21 brain T5.70 mốc 7e198f8 (58 PASS CPU, fake) → po review; brain tiếp entrypoint/readiness.
