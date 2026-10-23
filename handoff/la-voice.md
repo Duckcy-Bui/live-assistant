@@ -1,12 +1,12 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 13:22
+Cập nhật: 2026-10-23 13:36
 
-## Đang làm: chờ việc; MÁY YÊN từ 13:13 (G2 của chủ dự án): không GPU/8770/Firefox/API/test nặng tới khi la-lead báo xong
-- Review T5.65 (la-frontend e531857) gửi 13:20: chưa đạt, 2 cao (trial.js khoá nút mãi khi mất tin/trial_result; ws.py ok=true khi jsonl append lỗi), 2 vừa, 3 thấp. Chờ hash mới của la-frontend: kiểm lại 2 lỗi cao bằng test (test_trial_log, trial.test.mjs; CPU).
-- T5.58 đạt, la-lead đã cherry-pick lên main 74b141d. Việc treo: nghe thử first_clause_min_chars 25→10 sau G2 (chưa bật).
-- T5.58: `docs/spike/t5.58-first-audio.md`, bench `server/voice/spike/first_audio_bench.py`, số ở data/tts-bench/t5.58-{1249,1254-b,1303-c,1306-d}.json (cây chính). Chờ la-lead review; đề xuất cắt câu đầu ở dấu phẩy (first_clause_min_chars 25→10) cần nghe thử, CHƯA đổi mặc định.
-- Bộ kiểm nhường GPU (`bargein_bench.other_gpu_users`) bỏ qua `server.app --fake` (097f5d3).
+## Đang làm: chờ việc; MÁY YÊN từ 13:13 (G2): không GPU/8770/Firefox/API/test nặng tới khi la-lead báo xong
+- T5.68 xong d2bbda4 (nhánh la-voice trên main c48b482): docs/spike/t5.68-commit-reuse.md; cờ [voice] commit_reuse_tail_voice_ms (mặc định 0); trường đo stt_source/stt_wait_ms. Treo: sau G2 lấy g = turn_final_ms − speech_end_ms của lượt key để điền tiết kiệm thật; la-brain chép thêm trường vào timing (server/brain/session.py:515).
+- T5.65 (la-frontend) kiểm lại c8c3c28: đạt.
+- Treo: nghe thử first_clause_min_chars 25→10 sau G2 (T5.58).
+- Test T5.68: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -m "not gpu" server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py server/voice/tests/test_vad.py`
 
 ## Việc cũ
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.

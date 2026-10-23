@@ -174,3 +174,4 @@
 2026-10-23 13:21 chờ hash mới T5.65 của la-frontend để kiểm lại 2 lỗi cao bằng test
 2026-10-23 13:24 bắt đầu T5.68: thiết kế dùng lại STT tạm (speculative 450 ms) khi chốt bằng Enter/xong/hết nếu đuôi chỉ là im lặng; offline, CPU
 2026-10-23 13:30 kiểm lại T5.65 17e1e7e: 2 lỗi cao đạt, quên Nghỉ đạt khi có mốc dừng; còn 1 vừa (page_state không chặn ở lần máy chủ chết) + 1 thấp; đã báo la-lead và la-frontend
+2026-10-23 13:33 T5.68 xong (d2bbda4): H/I đã dùng lại bản tạm; luật đuôi ngắn sau cờ (tắt); trường đo stt_source/stt_wait_ms; 7 test; đã báo la-lead. T5.65 c8c3c28 kiểm lại đạt
