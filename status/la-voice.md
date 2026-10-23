@@ -148,3 +148,5 @@
 - 2026-10-23 11:24 bắt đầu T5.45: phân tích WER giọng thật 16,1% (ảo giác W12/W17, từ kỹ thuật, lỗi đóng pw-record), offline, không GPU
 - 2026-10-23 12:11 sau reboot 11:55: tiếp T5.45 (WIP stt/config/wer_session/tests), máy yên (không GPU/8770/API/Firefox/test nặng)
 - 2026-10-23 12:13 T5.45 xong (13db670); đã báo la-lead. Trả lời la-frontend OK T5.48 (+seg, chuyển timing đã quy đổi cho voice.on_client)
+- 2026-10-23 12:15 sửa doc T5.45 theo la-lead: bỏ chữ nghe được, chỉ giữ cặp từ sai ngắn; amend 13db670
+- 2026-10-23 12:15 doc T5.45 sửa xong (0bb728f, amend); đã báo la-lead. Tiếp T5.42 offline
