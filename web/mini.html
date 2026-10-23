@@ -6,77 +6,7 @@
   <title>Thu gọn · Live Assistant</title>
   <!-- T5.94 "Thu gọn nổi" (L-53 artboard 4, ui-copy mục 26). Một cửa sổ phụ cùng origin; trạng thái và lệnh đi qua
        BroadcastChannel (mini-bridge.js). Cửa sổ cao dưới 150px thì chuyển sang dạng viên thuốc. -->
-  <style>
-    :root {
-      color-scheme: dark;
-      --nen: #0B0D0F;
-      --khoi: #15181B;
-      --o: #1A1D21;
-      --vien: #2A2F35;
-      --chu: #E8EAED;
-      --phu: #A3AAB4;
-      --nghe: #2F8F84;
-      --nghe-chu: #7FD8CC;
-      --noi: #F0B65A;
-      --noi-chu: #F3D9A8;
-      --noi-nen: #2A2213;
-      --noi-vien: #4A3A1C;
-      --chen: #E8894A;
-      --chen-chu: #F5C4A3;
-      --canh-bao-chu: #F5C4A3;
-      --tam-dung: #A3AAB4;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 8px;
-      background: var(--nen); color: var(--chu);
-      font: 15px/1.5 'Be Vietnam Pro', system-ui, sans-serif;
-    }
-    button {
-      font: inherit; font-size: 14px; font-weight: 600; color: var(--chu);
-      min-height: 44px; min-width: 44px; padding: 0 10px; cursor: pointer;
-      border: 1px solid var(--vien); border-radius: 12px; background: var(--o);
-    }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button:focus-visible { outline: 3px solid var(--nghe-chu); outline-offset: 2px; }
-    .khung {
-      background: var(--khoi); border: 1px solid var(--vien); border-radius: 18px; padding: 14px;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .dau { display: flex; align-items: center; gap: 10px; }
-    .cham { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--nghe); }
-    #mn-tieu-de { margin: 0; font-size: 15px; font-weight: 600; flex: 1; min-width: 0; color: var(--nghe-chu); }
-    .trich { background: var(--o); border-radius: 12px; padding: 10px 12px; margin: 0; }
-    .trich figcaption { font-size: 14px; color: var(--phu); }
-    #mn-cau {
-      margin: 0; font-size: 14px; overflow-wrap: anywhere;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .nut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    #mn-huy { background: var(--noi-nen); border-color: var(--noi-vien); color: var(--noi-chu); }
-    .chan { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--phu); }
-    .chan span { overflow-wrap: anywhere; }
-
-    body[data-sac-thai="noi"] .cham { background: var(--noi); }
-    body[data-sac-thai="noi"] #mn-tieu-de { color: var(--noi-chu); }
-    body[data-sac-thai="noi-chen"] .cham { background: var(--chen); }
-    body[data-sac-thai="noi-chen"] #mn-tieu-de { color: var(--chen-chu); }
-    body[data-sac-thai="tam-dung"] .cham { background: var(--tam-dung); }
-    body[data-sac-thai="tam-dung"] #mn-tieu-de { color: var(--chu); }
-    body[data-sac-thai="canh-bao"] .cham { background: var(--chen); }
-    body[data-sac-thai="canh-bao"] #mn-tieu-de { color: var(--canh-bao-chu); }
-
-    /* Dạng viên thuốc: chỉ chấm, tiêu đề, Hủy và Mở rộng. */
-    @media (max-height: 150px) {
-      body { padding: 4px; }
-      .khung { border-radius: 999px; padding: 6px 8px 6px 14px; flex-direction: row; align-items: center; }
-      .dau { flex: 1; min-width: 0; }
-      #mn-tieu-de { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .trich, .chan, #mn-nghe, #mn-nhin { display: none; }
-      .nut { display: flex; }
-      #mn-huy, #mn-mo-rong { border-radius: 999px; }
-    }
-  </style>
+  <link rel="stylesheet" href="mini.css">
 </head>
 <body data-sac-thai="canh-bao">
   <main class="khung">

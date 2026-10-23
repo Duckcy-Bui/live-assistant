@@ -17,6 +17,7 @@ import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
+import { taoNguon, moCuaSoNho } from './mini-bridge.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -805,6 +806,8 @@ const thongTinLuot = new Map();         // turn → {think_hard, draft, answered
 // Brain gửi cost trước rồi mới gửi notice, nên mỗi tin cost đặt lại mức theo notice.
 let chiPhiCuoi = null;
 let mucTranThongBao = null;
+let nguonNho = null;                    // T5.94: nguồn trạng thái cho cửa sổ thu gọn (mini-bridge.js)
+const nho = { cau: null, noiChen: false };   // T5.94: câu trả lời gần nhất; vừa có tts_stop barge_in
 let modelCuoi = null;                   // cost.last.llm_model của lượt gần nhất
 // T5.57: nguồn trả lời dự phòng. dangThu: {turn, name} từ notice llm_provider_fallback của lượt chưa xong;
 // nguonCuoi: trường nguồn trong assistant_done của lượt vừa rồi (null với lượt thường hoặc khi cờ tắt).
@@ -824,6 +827,7 @@ function veTranTien() {
 function veModel() {
   const them = chuNguonDuPhong(nguonDangThu, nguonCuoi);
   $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel) + (them ? ` · ${them}` : '');
+  nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
 }
 
 function veXuLy() {
@@ -858,6 +862,7 @@ function veXuLy() {
   $('soan-nen').textContent = soan;
   $('soan-nen').hidden = !soan;
   veTranTien();
+  nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
 }
 
 // Câu chữ cho notice theo code (ui-copy mục 4–5; budget_80/100 theo mục 16).
@@ -926,6 +931,7 @@ function veChiPhi(m) {
   if (m.includes_hedge) them.push('Tiền gồm cả yêu cầu dự phòng và yêu cầu đã hủy.');
   if (m.includes_cancelled_drafts) them.push('Tiền gồm cả câu trả lời đã soạn sẵn rồi hủy.');
   $('den-chi-phi-them').textContent = them.join(' ');
+  nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
 }
 
 // ---------- Cửa sổ chờ 5 s (L-17) ----------
@@ -1187,6 +1193,7 @@ const ketNoi = new KetNoi({
         // "Đã hủy câu trả lời" / "Đã gửi câu hỏi." giữ tới khi có hoạt động mới, không mất khi về idle.
         if (m.state !== trangThaiXuLy && m.state !== 'idle') tamThoi = null;
         trangThaiXuLy = m.state;
+        if (m.state !== 'user_speaking') nho.noiChen = false;   // T5.94: "Bạn vừa nói chen" chỉ tới khi lượt mới chốt
         if (typeof m.turn === 'number') luotHienTai = m.turn;
         if (m.state !== 'user_speaking') anDemNguoc();
         else veXuLy();
@@ -1297,6 +1304,7 @@ const ketNoi = new KetNoi({
         break;
       case 'assistant_done': {
         dem.xong++;
+        nho.cau = { text: typeof m.text === 'string' ? m.text : '', interrupted: m.interrupted === true };   // T5.94
         bangTien.xongLuot(m.turn);
         theG2?.ghiTroLy(phienMayChuId, m.turn, m.text);   // T5.83: nguyên assistant_done.text, không dùng chữ đã stream
         // T5.57: nguồn của lượt vừa xong; lượt thường (không có trường nguồn) xoá dấu cũ, không mang sang.
@@ -1334,6 +1342,7 @@ const ketNoi = new KetNoi({
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
         const t0 = performance.now();
+        if (m.reason === 'barge_in') nho.noiChen = true;   // T5.94: lời cũ đã dừng vì nói chen (ui-copy 26)
         player.dung(m.turn, DO_NOI_CHEN
           ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
         dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
@@ -1433,6 +1442,45 @@ $('btn-cai-dat').onclick = () => {
   p.scrollIntoView({ block: 'start' });
   p.querySelector('summary').focus();
 };
+// ---------- Thu gọn nổi (T5.94, mini-bridge.js; lead 17:10: cửa sổ phụ cùng origin + BroadcastChannel, không WS phụ) ----
+// Kênh theo mã ngẫu nhiên của lần tải trang này (không theo session_id): phiên máy chủ đổi thì cửa sổ nhỏ vẫn nối được.
+const MA_TRANG = crypto.randomUUID().replace(/-/g, '');
+let cuaSoNho = null;
+function trangThaiNho() {
+  const c = chiPhiCuoi;
+  return {
+    phien: phien === 'active' ? 'dang_chay' : mc.soGoi ? 'da_dung' : 'chua_bat_dau',
+    ket_noi: ketNoi.sanSang,
+    nghe: mc.tamNghe ? 'tam_dung' : 'dang_nghe',
+    luot: cho.turn !== null ? 'cho_noi_tiep' : nho.noiChen ? 'noi_chen' : trangThaiXuLy === 'thinking' ? 'chuan_bi'
+      : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
+    tai_nghe: $('tai-nghe').checked,
+    nhin: trangThaiNhin(),
+    ho_so: $('ho-so').selectedOptions[0]?.text ?? null,
+    model: chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel),
+    cau: nho.cau,
+    tien: typeof c?.session === 'number'
+      ? { vnd: c.session, uoc_tinh: !!(c.estimated || c.includes_reservations), chua_xac_dinh: !!(c.pending || c.unknown_vnd > 0) } : null,
+    het_tien: mucTranHienTai() === 'cham',
+  };
+}
+nguonNho = taoNguon({
+  sid: MA_TRANG,
+  layTrangThai: trangThaiNho,
+  lenh: {   // đúng các hàm của nút trên trang chính
+    listen_toggle: () => { if (phien === 'active') datTamNghe(!mc.tamNghe, true); },
+    vision_toggle: () => { if (!mh.stream) throw new Error('chưa chia sẻ'); datTamNhin(!mh.tamNhin, true); },
+    interrupt: () => dungTraLoi('button'),
+    expand: () => { cuaSoNho?.close(); cuaSoNho = null; window.focus(); },
+  },
+});
+$('btn-thu-gon').onclick = () => {   // phải mở trong sự kiện bấm, nếu không trình duyệt chặn cửa sổ bật lên
+  cuaSoNho = moCuaSoNho(MA_TRANG);
+  if (!cuaSoNho) thongBao('Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính.');
+};
+window.addEventListener('pagehide', () => nguonNho.dong());
+window.__laCuaSoNho = () => cuaSoNho;   // chỉ cho smoke: đọc cửa sổ thu gọn đã mở (cùng origin)
+
 // ---------- Nhật ký dùng thử (T5.65, websocket.md 4.19) ----------
 const dungThu = taoNhatKyDungThu({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
 
@@ -1461,6 +1509,7 @@ function capNhatNut() {
   $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${mh.tenNguon || 'cửa sổ đã chọn'}`;
   vePhien();
   veXuLy();
+  nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
 }
 
 // Phiên và giữ máy thức (ui-copy mục 11, websocket.md 4.16). Chỉ báo đã giữ/đã bỏ khi máy chủ xác nhận.

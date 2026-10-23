@@ -223,7 +223,12 @@ test('moCuaSoNho dùng window.open dạng popup, tên theo kênh; không gọi d
 });
 
 test('mini.html: đủ id, chữ ≥ 14px, màu qua biến, Hủy có tên "Hủy câu trả lời", nút ≥ 44px', () => {
-  const html = readFileSync(new URL('../mini.html', import.meta.url), 'utf8');
+  const trang = readFileSync(new URL('../mini.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../mini.css', import.meta.url), 'utf8');
+  // CSP style-src 'self': không có <style> hay style="" inline; kiểu nằm trong mini.css (T5.91 nối la-ui)
+  assert.doesNotMatch(trang, /<style|style="/);
+  assert.match(trang, /<link rel="stylesheet" href="mini\.css">/);
+  const html = `${trang}\n${css}`;
   for (const id of ['mn-tieu-de', 'mn-cau', 'mn-nghe', 'mn-nhin', 'mn-huy', 'mn-mo-rong', 'mn-ho-so', 'mn-tien']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }

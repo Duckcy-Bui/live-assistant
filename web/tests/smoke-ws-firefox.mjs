@@ -407,6 +407,23 @@ try {
   ghi('T5.92: "Về phiên" đóng panel Cài đặt, focus về nút Cài đặt ở header',
     await chay("!document.getElementById('cai-dat').open && document.activeElement === document.getElementById('btn-cai-dat')"));
 
+  // T5.94: Thu gọn → cửa sổ phụ cùng origin (window.open), trạng thái/lệnh qua BroadcastChannel, không WS phụ
+  await ff.lenh('script.evaluate', { expression: "document.getElementById('btn-thu-gon').click(); true", target: { context: ff.ctx },
+    awaitPromise: true, userActivation: true });
+  const nhoSan = await choDen("(w => !!w && !w.closed && !!w.document.getElementById('mn-tieu-de') && w.document.getElementById('mn-tieu-de').textContent === 'Đang nghe')(window.__laCuaSoNho())", 6);
+  const nhoChu = nhoSan ? JSON.parse(await chay("(d => JSON.stringify({ tieuDe: d.getElementById('mn-tieu-de').textContent, cau: d.getElementById('mn-cau').textContent, tien: d.getElementById('mn-tien').textContent, hoSo: d.getElementById('mn-ho-so').textContent }))(window.__laCuaSoNho().document)")) : null;
+  ghi(`T5.94: cửa sổ thu gọn mở, nhận trạng thái ${JSON.stringify(nhoChu)}`, nhoSan && /^Phiên [0-9.,]+đ/.test(nhoChu.tien) && nhoChu.cau.length > 0);
+  const wsTruoc = (await soDo()).ketNoi;
+  await chay("window.__laCuaSoNho().document.getElementById('mn-nghe').click(); true");
+  const daTamNghe = await choDen("document.getElementById('btn-tam-nghe').textContent === 'Tiếp tục nghe' && window.__laCuaSoNho().document.getElementById('mn-tieu-de').textContent === 'Đã tạm dừng nghe'", 5);
+  await chay("window.__laCuaSoNho().document.getElementById('mn-nghe').click(); true");
+  const daNgheLai = await choDen("document.getElementById('btn-tam-nghe').textContent === 'Tạm dừng nghe'", 5);
+  ghi('T5.94: nút nghe ở cửa sổ thu gọn gọi đúng hàm của trang chính (tạm dừng rồi tiếp tục nghe), cùng một phiên',
+    daTamNghe && daNgheLai && JSON.stringify((await soDo()).ketNoi) === JSON.stringify(wsTruoc) && (await soDo()).mayChuPhien === 'active');
+  await chay("window.__laCuaSoNho().document.getElementById('mn-mo-rong').click(); true");
+  ghi('T5.94: Mở rộng đóng cửa sổ thu gọn, phiên vẫn chạy',
+    await choDen("!window.__laCuaSoNho() && window.__laSoDo().mayChuPhien === 'active'", 5));
+
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");
   ghi('Dừng phiên: máy chủ xác nhận stopped', await choDen("window.__laSoDo().mayChuPhien === 'stopped'", 5));
