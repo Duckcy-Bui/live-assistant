@@ -393,3 +393,4 @@
 - 17:55 gộp po rà R01–R05 7acea6d; R08 (riêng tư Cài đặt cố định shop) → voice.
 - 17:55 gộp brain LA-UI-SERVER-REVIEW e98c66c.
 - 17:55 cron: frontend M3 (status 17:33, đang chạy dài); voice T5.97 + chờ cancel_preview (ưu tiên đã gửi 17:52); qa quét helper; po rà; brain chờ M3.
+- 17:57 voice M1 preview 23556fb (cancel_preview qua set_listening(False)); brain kiểm lại.
