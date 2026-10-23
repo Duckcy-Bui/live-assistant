@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -123,10 +124,19 @@ class VoiceMetrics:
     def __init__(self):
         self.guard = {'calls': 0}
         self.tts = {'engines': {}, 'errors': 0, 'nonzero_cost': 0, 'fallbacks': 0, 'text_sent_notices': 0}
+        self.speech_starts = []
 
     def record(self, event):
         if not isinstance(event, dict):
             return
+        if event.get('type') == 'user.speech_start':
+            wall_ms, mono_ns = time.time()*1000, time.monotonic_ns()
+            detected_ns = event.get('t_mono_ns')
+            self.speech_starts.append({k: event.get(k) for k in
+                ('turn','speech_start_ms','barge_in','prev_state','t_mono_ns')})
+            self.speech_starts[-1]['detected_server_ms'] = (wall_ms-(mono_ns-detected_ns)/1e6
+                if type(detected_ns) is int and detected_ns<=mono_ns else None)
+            self.speech_starts = self.speech_starts[-100:]
         if event.get('type') == 'voice.cost':
             if event.get('vnd', 0) != 0:
                 self.tts['nonzero_cost'] += 1
@@ -178,6 +188,8 @@ def create_soak_app(port=8770, tts_mode='fake', run_dir=None):
     cfg.inhibit_mode = 'suspend'
     cfg.control_token_path = None  # Không tạo/sửa token dưới ~/.config.
     app = create_app(cfg, vf, bf)
+    import subprocess
+    source_revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     from starlette.routing import Route
     from starlette.responses import JSONResponse
 
@@ -191,7 +203,10 @@ def create_soak_app(port=8770, tts_mode='fake', run_dir=None):
             except (OSError, ValueError, asyncio.TimeoutError, asyncio.IncompleteReadError) as exc:
                 error = type(exc).__name__
         return JSONResponse({'worker': worker, 'worker_detail': detail, 'worker_probe_error': error,
-                             'guard': monitor.guard, 'tts': monitor.tts})
+                             'guard': monitor.guard, 'tts': monitor.tts,
+                             'speech_starts': monitor.speech_starts,
+                             'probe': {'voice':'real','vad':'silero_onnx_cpu','brain':'fake',
+                                       'tts_mode':tts_mode,'source_revision':source_revision}})
 
     app.router.routes.insert(0, Route('/soak-metrics', metrics))
     return app
