@@ -310,3 +310,4 @@
 - 16:28 voice review: drain summary 1 vừa (cohort cộng dồn) → brain sửa; T5.87 thấp ĐẠT.
 - 16:28 frontend T5.83 sửa 03eca06 (node 116, app 164, smoke-ws 122/122, a11y 20/20); voice review gấp. Lệch ui-copy 25 (Câu tiếp: {nhãn}) → po sửa docs.
 - 16:30 gộp cohort fix 82f9139 (brain 387) + po L-52 docs 6e3d58b. Voice: T5.83 03eca06 CAO (Firefox không báo displaySurface → chặn suốt) → frontend dùng mediaSource, chỉ chặn monitor/screen.
+- 16:31 GO voice T5.70 hook đo (mặc định None, gộp sau G2 bù).

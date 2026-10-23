@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 16:21 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
+Cập nhật: 2026-10-23 16:36 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,9 @@ Cập nhật: 2026-10-23 16:21 (16:06 la-voice về lại phiên Claude cũ; 14:
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 16:34: review T5.83 sửa 03eca06 CHƯA ĐẠT (CAO: Firefox 153 không báo displaySurface — libxul.so 0 chuỗi, các trường MediaTrackSettings khác có — nên chanXacNhan chặn Xác nhận suốt buổi; đề xuất chỉ chặn 'monitor', không rõ thì cảnh báo, hoặc dùng mediaSource). Worktree tạm `.worktrees/la-voice-rv` đang ở 03eca06 để kiểm bản sửa tiếp; xong thì `git worktree remove`.
+- 16:33: review la-brain 73e7054 (ĐẠT, vừa: cohort cộng dồn) và 257495c (ĐẠT). la-brain đã sửa cohort ở 75bd255 (chưa review; chỉ làm nếu được nhờ).
+- 16:35: đề xuất interface hook đo T5.70 cho la-brain (SentenceSplitter on_cut(seg, reason, info) với reason theo đúng nhánh code; SpeechStream telemetry(dict); VoiceSession.speech_telemetry). CHỜ GO la-lead rồi mới sửa code voice (commit riêng, gộp sau G2 bù).
 - 16:20 CHỜ hash bản sửa T5.83 của la-frontend (theo review 16:16): kiểm chặn chia sẻ monitor/ẩn mã thẻ khi ?do_g2=1, cảnh báo ACK ưu tiên, test nói chen và bản soạn promote. Review bằng worktree tạm detached + test CPU (test_card_mark, test_turn_log, g2-card.test.mjs).
 - 16:18: GO GPU một lần (la-lead 16:15) xong trên main 62fbfa0: voice 387 pass 1 fail (test_wer_session_with_files thiếu VRAM vì Whisper đã nạp trong cùng pytest; chạy riêng pass), test_voice_that 1 pass. Đề xuất sửa test (--min-free-mib 0 hoặc xoá _models) chờ la-lead đồng ý. Review T5.83 9513d33 đã gửi 16:16 (ĐẠT, vừa 1: mã thẻ trên trang lọt khung khi chia sẻ cả màn hình).
 0. **Xong 16:11–16:15: kiểm lại T5.85 9596b5d** (+ bổ sung 5 ý la-lead 16:08, off-eq 13/13) và **review T5.87** 562b90e→3193e1e→4492752 (ĐẠT, thấp 4; ops 100+25 subtest; không chạy --check-live). Worktree tạm la-voice-rv-t585 hiện ở 4492752: ĐẠT; (1)(3) đã sửa, (2)(4) đã ghi trong T5.85-G2-CANDIDATE.md; brain 370+330 subtest, plan 42+50, off-eq equal. Đã báo la-lead w1:pH + la-brain. Nhánh ứng viên đặt collect_late_headers=true (config.toml:50), cần GO trước khi gộp. Chờ việc tiếp; worktree tạm có thể `git worktree remove` khi la-lead không cần kiểm thêm.

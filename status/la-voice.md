@@ -222,3 +222,4 @@
 2026-10-23 16:27 review la-brain: 73e7054 ĐẠT (vừa 1: cohort cộng dồn qua nhiều lần dừng; thấp 1), 257495c ĐẠT cả 4; brain 385+350, ops 105+27, off-eq 13/13; đã báo la-brain và la-lead; worktree tạm đã gỡ
 2026-10-23 16:28 bắt đầu review T5.83 sửa 03eca06 (la-frontend-t5.83b, nền ed8e4d9)
 2026-10-23 16:30 review T5.83 03eca06: CHƯA ĐẠT, CAO: Firefox 153 không báo displaySurface (libxul 0 chuỗi) nên chặn Xác nhận suốt buổi; còn lại đạt; đã báo la-lead và la-frontend
+2026-10-23 16:30 đề xuất interface hook đo T5.70 (on_cut cho splitter, telemetry cho SpeechStream/VoiceSession) cho la-brain; chờ GO la-lead trước khi sửa voice
