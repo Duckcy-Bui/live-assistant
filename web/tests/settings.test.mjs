@@ -32,14 +32,13 @@ test('T5.57: model chỉ dùng làm nguồn dự phòng không vào ô chọn mo
 });
 
 // ---------- T5.92/T5.93 (L-53): khung Cài đặt mới ----------
-import { chuNgheThu, chuTien, CAU_NGHE_THU, NGHE_THU_CACH_MS, taoCaiDat } from '../settings.js';
+import { chuNgheThu, chuTien, CAU_NGHE_THU, NGHE_THU_CACH_MS, CHU_DANG_PHAT_MAU, taoCaiDat } from '../settings.js';
 
-test('chuNgheThu theo mã máy chủ; mã lạ thì câu chung, không hiện mã', () => {
-  assert.equal(chuNgheThu({ ok: true }), 'Đang phát câu nghe thử.');
-  assert.match(chuNgheThu({ ok: false, code: 'busy' }), /đang nói/);
-  assert.match(chuNgheThu({ ok: false, code: 'rate_limited' }), /vài giây/);
-  assert.match(chuNgheThu({ ok: false, code: 'tts_local_unavailable' }), /chưa sẵn sàng/);
-  assert.equal(chuNgheThu({ ok: false, code: 'xyz' }), 'Chưa nghe thử được. Thử lại sau.');
+test('chuNgheThu theo ui-copy 26: nhận yêu cầu chưa phải đang phát; lỗi nào cũng một câu, không hiện mã', () => {
+  assert.equal(chuNgheThu({ ok: true }), '');
+  for (const code of ['busy', 'rate_limited', 'tts_local_unavailable', 'xyz']) {
+    assert.equal(chuNgheThu({ ok: false, code }), 'Chưa phát được mẫu giọng.');
+  }
 });
 
 test('chuTien: số máy chủ, cảnh báo từ 80%, thiếu số thì "—"', () => {
@@ -68,7 +67,11 @@ test('Nghe thử: gửi tts_preview với giọng ở ô (rỗng = null), khoá 
   assert.equal(el['cd-nghe-thu'].disabled, true);
   assert.equal(cd.nhanNgheThu({ request_id: 'khac', ok: true }), false);
   assert.equal(cd.nhanNgheThu({ request_id: gui[0].request_id, ok: false, code: 'busy' }), true);
-  assert.match(el['cd-nghe-thu-chu'].textContent, /đang nói/);
+  assert.equal(el['cd-nghe-thu-chu'].textContent, 'Chưa phát được mẫu giọng.');
+  cd.dangPhatMau();
+  assert.equal(el['cd-nghe-thu-chu'].textContent, CHU_DANG_PHAT_MAU);
+  cd.xongMau();
+  assert.equal(el['cd-nghe-thu-chu'].textContent, '');
   $('cd-giong').value = '';
   el['cd-nghe-thu'].onclick();
   assert.equal(gui[1].voice, null);

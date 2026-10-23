@@ -226,9 +226,9 @@
 
   <details id="cai-dat" class="khoi l53-cd" hidden>
     <summary>Cài đặt</summary>
-    <!-- T5.92 (L-53 artboard 3, docs/design/ui-l53/Settings.dc.html): giữ nguyên các id cd-* cũ; câu chữ nháp, chốt theo ui-copy (T5.95). -->
+    <!-- T5.92 (L-53 artboard 3, docs/design/ui-l53/Settings.dc.html): giữ nguyên các id cd-* cũ; câu chữ theo ui-copy mục 26 (la-po 2953000). -->
     <div class="cd-dau">
-      <button id="cd-ve-phien" type="button" class="cd-phu">← Về phiên</button>
+      <button id="cd-ve-phien" type="button" class="cd-phu"><span aria-hidden="true">← </span>Về phiên</button>
       <h2 id="cd-tieu-de">Cài đặt</h2>
       <button id="cd-luu" type="button" class="cd-chinh">Lưu cài đặt</button>
     </div>
@@ -244,7 +244,7 @@
         </div>
         <div class="cd-o">
           <span>Khi nói “nghĩ kỹ”</span>
-          <p id="cd-model-ky" class="cd-ghi">Theo cấu hình máy chủ.</p>
+          <p id="cd-model-ky" class="cd-ghi">Dùng model theo cấu hình máy chủ.</p>
         </div>
         <p class="cd-ghi">Model được báo đúng ở mỗi câu trả lời.</p>
       </section>
@@ -258,7 +258,7 @@
           <p id="cd-giong-chu" class="cd-ghi"></p>
           <p id="cd-nghe-thu-chu" class="cd-ghi" role="status"></p>
         </div>
-        <p class="cd-ghi">Khi giọng trong máy lỗi, dùng giọng dự phòng của ShopAIKey (gpt-4o-mini-tts): chữ câu trả lời được gửi tới ShopAIKey.</p>
+        <p class="cd-ghi">Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới ShopAIKey (gpt-4o-mini-tts).</p>
       </section>
 
       <section class="cd-the" aria-labelledby="cd-h-tien">
@@ -274,10 +274,10 @@
       <section class="cd-the" aria-labelledby="cd-h-qs">
         <h3 id="cd-h-qs">Tự quan sát và nhớ</h3>
         <div class="cd-o"><span>Tự quan sát màn hình</span>
-          <p class="cd-ghi">Trợ lý tự lên tiếng khi màn hình đổi đáng kể.</p>
+          <p class="cd-ghi">Có thể nhắc khi thấy việc đáng chú ý trong cửa sổ đang chia sẻ.</p>
           <p id="cd-quan-sat" class="cd-trang-thai">–</p></div>
         <div class="cd-o"><span>Nhớ qua các buổi</span>
-          <p class="cd-ghi">Lưu tóm tắt cuối buổi theo từng hồ sơ; bạn xem và duyệt trước khi lưu.</p>
+          <p class="cd-ghi">Bạn yêu cầu tóm tắt, xem và duyệt trước khi lưu theo từng hồ sơ.</p>
           <p id="cd-ghi-nho" class="cd-trang-thai">–</p></div>
       </section>
 
@@ -304,7 +304,7 @@
           <dt>Tạm dừng / tiếp tục nhìn</dt><dd><kbd>Super+Alt+V</kbd></dd>
           <dt>Hủy câu trả lời</dt><dd><kbd>Esc</kbd></dd>
         </dl>
-        <p class="cd-ghi">Super+Alt+L và Super+Alt+V là phím của GNOME, chỉ dùng được sau khi đã gán (xem Hướng dẫn). Esc dùng ngay trên trang.</p>
+        <p class="cd-ghi">Phím tắt hệ thống cần được gán trong GNOME. Esc dùng khi trang app nhận phím. Super+Alt+L / Super+Alt+V chỉ là ví dụ.</p>
       </section>
     </div>
     <div class="nut"><button id="cd-mac-dinh" type="button" class="cd-phu">Về mặc định</button></div>
