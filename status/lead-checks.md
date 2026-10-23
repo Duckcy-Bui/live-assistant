@@ -592,3 +592,4 @@
 - 23:32 voice A2 lần 3 (23:27–23:31): EXTRA_AUDIO_SOURCE CÓ chạy (27/33 nghe thấy), onResults rỗng; WER tạm trên partial 0,344 (trung vị 0,25), lỗi từ kỹ thuật; trễ chốt p50 1584 ms; nút 4 chạy chồng (2 phiên Activity, có thể do lead am start) → chỉ s1 WER 0,45. voice sửa (a) offline; đọc lại 5 câu sáng mai.
 - 23:32 voice: truc-tiep jsonl đã kéo về 23:31; đang sửa A2 (a) offline.
 - 23:34 voice A2 báo cáo 9115775: A06 WER tạm 0,344 vs Whisper 0,150/0,117 cùng 27 câu; chốt p50 1584 ms. frontend ghép; voice soạn so sánh 3 đường STT cho quyết định sáng.
+- 23:35 cron: cả 6 chạy (qua đêm, offline).

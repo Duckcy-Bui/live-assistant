@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 21:20
+Cập nhật: 2026-10-23 23:34
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,11 @@ Cập nhật: 2026-10-23 21:20
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 23:34 (QUA ĐÊM: không A06/adb, không API, không GPU trừ khi lead giao): Android voice:
+  - la-android-voice: 40471fb, cb4d728, bbbcd7b, 831549a, **9115775** (A2 + báo cáo docs/spike/android-a2-voice.md). la-frontend cherry-pick vào la-android (01ab151 có tới 831549a).
+  - la-android-voice-a3: 0de8ef7 + 05b118e (gói vn.live.assistant.giong: CatCau port khớp Python 1284/1284, MayGoi theo ui-copy f494470, ChonGiong, DocTheoDoan, bản Android; 17 test JVM).
+  - Kết quả A06: gói vi-VN đã tải; bộ câu WER tạm 0,344 (partial, 27 câu) vs Whisper 0,150/0,117; final rỗng chưa rõ lý do; đọc trực tiếp mới 1 câu. Kết quả thô android/a2-ket-qua/ (worktree la-android-voice, không commit).
+  - SÁNG khi chủ dự án cắm máy (xin lead lượt): cài APK có 9115775, đọc lại 5 câu (nút 4, không chạy chồng), nút 2b (phân đoạn), đo pin 30'.
 - 23:12: A2 Android voice đã ghép vào **la-android b146da5** (APK chung). Lượt máy kế: la-frontend rồi la-voice (chờ lead báo). Khi tới lượt: cài APK build từ b146da5, mở 'A2 giọng', chủ dự án bấm 1b (tải gói vi-VN, cần mạng), đọc lại bố cục bằng uiautomator dump /data/local/tmp, bấm 1 → android/tools/a2-day.sh → 2 → 3 → android/tools/a2-keo.sh. Ghi giờ dùng máy vào status (L-59). Review android-ui-copy đã gửi po+lead (4 góp ý).
 - 21:39: T1.1 la-qa ĐẠT (a84d09b). Chuỗi la-voice-echo 4f2587b→13ff262→699459c→4485ebf→697609a→**3093190** (vad_trace_path g2-retake, session_start, trace 0600/0700 O_NOFOLLOW/O_NONBLOCK, lỗi trace không làm hỏng phiên). Review GO-REQUEST T5.70 đã gửi (handoff/la-voice-review-t570-go.txt). la-ui-2 aee36bb+9b55397 ĐẠT. Chờ lead.
 - 21:20 (sau reset quota 21:18): (1) mini C03 nghe='chua_san_sang' → la-ui-mini-mic **149bc26** (từ la-ui-2 7127183; app cần sửa trangThaiNho). (2) C3 brain 046388b NHẬN. (3) la-voice-echo 4f2587b + **13ff262** (vad_trace_path g2-retake + session_start). Không GPU tới khi lead nhắn.
