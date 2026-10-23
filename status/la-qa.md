@@ -235,3 +235,5 @@
 2026-10-23T10:23:37+07:00 — XONG T4.99 I: hash12fc9c6def10ef2fc8694f630f9b4317b7a5fc0b+cầnparent7292451. Đủ32ca+4prelude/97ACK;3guidance>6s(C03,N02,C04think)+1limits(L03). Shop312.234/ledger353.039đ,unknown40.2553đ;withinfalsecả2,tiềntrễ0quan sát. Cleanup10:19:15GPU0/8770/PID/socket sạch. 38/38checkoffline,36SHA/37file;rawownedđãchuyển.scratchđểleadmerge. REPORTghi sốtts_text_sent0do đếmnhầmnotice,đúngphải cost.last.tts_text_sent. BẮTĐẦU T4.102 offline sửa runner+test;không API/GPU.
 
 2026-10-23T10:30:57+07:00 — XONG T4.102: cdb30374e0f21eebdebe107152ddf9153e7155d0, 68 test offline PASS/43.18s. Runner lưu cost_events, last.tts_text_sent theo session/turn, cost muộn và tin lặp đúng; schema6/unknown riêng. I report12fc9c6 đã ghi số0 do đo nhầm notice. Không API/GPU/GET usage; chờ lead review.
+
+2026-10-23T11:15:16+07:00 — BẮT ĐẦU T5.41 offline theo lead11:14: plan+runner GĐ3 nói chen≤500ms trên VAD→tts_stop→trang dừng, và chi phí≤7000đ/h từ H/I + chuẩn bị phiên30phút sau. Chưa chạy API/GPU/Firefox/server thật; đang đọc contract/mốc và tái dùng harness. Code chỉ bench/tests,coord main.

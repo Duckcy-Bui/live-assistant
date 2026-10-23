@@ -163,3 +163,5 @@
 - 2026-10-23 10:38:46 +0700 — BẮT ĐẦU T4.104: cập nhật g2-readiness.md, g2-go-no-go.md và g2-04-options.md theo L-48..L-50, H/I và kết luận cổng G2-04 tự test đạt sát ngưỡng. Chỉ docs/offline, không API/GPU/server.
 
 - 2026-10-23 10:44:01 +0700 — XONG T4.104: d11ba8f4e847c9d347bc46c69b5f4f7f382fdae1, chỉ 3 docs g2-readiness/g2-go-no-go/g2-04-options. Theo L-48..L-50: Haiku 5.5 mặc định, Sonnet shop không dùng được; H 18/20+8/10, I 18/20 hẹp+10/10, cổng G2-04 tự test đạt sát ngưỡng. Giữ D05 nhạy cách chấm/C02-D01 suy giảm; I 4/32 >6 s, tổng tiền +13,07% có unknown, known +0,18% không thay đối soát tổng. Link/điểm/mốc/math/phạm vi/diff/show đạt; không API/GPU/server/key, 0đ.
+
+- 2026-10-23 11:15:13 +0700 — BẮT ĐẦU T5.43: đối chiếu tiêu chí GĐ3/GĐ4 trong PLAN.md với main ec9a826, ghi docs/spec/g3-g4-status.md; tách đã làm/chưa đo/cần chủ dự án, chỉ docs/offline, không API/GPU/server.
