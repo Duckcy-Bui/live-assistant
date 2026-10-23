@@ -386,3 +386,4 @@
 - 17:49 voice giao spike PiP/popup Firefox headless + smoke-mini (file mới).
 - 17:49 gộp po day_basis fe0686b + report mini 45b416d.
 - 17:51 watchdog: frontend M3 WIP 43cc91a (45 phút một lượt); giao qa quét helper trên la-ui, brain review diff server, po rà R01–R05.
+- 17:51 qa: checkStyleCss exit1 do alias .l53-cd chưa vào coverage (20 cặp gốc ≥4,9); cho qa Firefox headless 8778 cho rect/Tab.
