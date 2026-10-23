@@ -425,3 +425,4 @@
 - 18:15 po: invite UI-L53 không lệch theo 33dd7e7 (chỉ dòng nguồn ghi 27345d1); ghi ở ui-l53-ready-note.
 - 18:15 cron: voice/brain/frontend/qa đang chạy; po chờ hash frontend (cố ý). Không quota.
 - 18:17 voice eba5d29 (chuaDong sau r.text/CSS); giao T5.58 đo câu đầu (GPU, 0đ).
+- 18:17 qa: app 31F/29E do rào cổng QA (không phải lỗi UI); đã bảo chạy lại pytest không rào, dải 8780–8789 chỉ cho server tự bật.
