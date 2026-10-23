@@ -615,3 +615,4 @@
 - 23:57 po cập nhật trạng thái T6.2/T6.3 TASKS.md.
 - 23:58 voice khoá chung 99dd68d + sửa P2 #2 48b663d (32 test) → frontend pick + sửa test DieuPhien (APK sáng); qa kiểm; po câu nhan_dang_dang_ban.
 - 23:59 watchdog: voice → DocTheoDoan nhận delta stream cho A3.
+- 23:59 po câu nhan_dang_dang_ban ef25e03 gộp main.
