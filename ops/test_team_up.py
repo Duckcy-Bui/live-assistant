@@ -24,11 +24,15 @@ class FakeHerdr:
                         "agent_session": {"value": a["session_id"]}}
                        for n, a in sessions["agents"].items() if a.get("enabled") and n not in missing]
         self.shells = set()
+        self.shell_info = {}
         self.next = 20
 
     def read(self, pane):
         self.calls.append(("agent", "read", pane))
         return ""
+
+    def visible(self, pane):
+        return self.read(pane)
 
     def call(self, *args, **kwargs):
         self.calls.append(args)
@@ -46,15 +50,26 @@ class FakeHerdr:
                 ps = [{"pid": 2, "argv": [a["agent"]] + ([] if a["name"] in self.bad_flags else record["launch_args"])}]
             return {"process_info": {"shell_pid": 1, "foreground_processes": ps}}
         if args[:2] == ("pane", "get"):
-            return {"pane": next(a for a in self.agents if a["pane_id"] == args[2])}
+            pane = args[2]
+            if pane in self.shells:
+                return {"pane": self.shell_info[pane]}
+            found = next((a for a in self.agents if a["pane_id"] == pane), None)
+            return {"pane": found} if found else {"error": {"code": "pane_not_found"}}
         if args[:2] == ("tab", "create"):
             self.next += 1
             pane = f"w3:p{self.next}"
             self.shells.add(pane)
+            self.shell_info[pane] = {"pane_id": pane, "workspace_id": "w3", "agent": None,
+                                     "cwd": args[args.index("--cwd") + 1]}
             return {"root_pane": {"pane_id": pane}}
         if args[:2] == ("agent", "send-keys"):
             self.shells.add(args[2])
+            old = next(a for a in self.agents if a['pane_id'] == args[2])
+            self.shell_info[args[2]] = {**old, 'agent': None, 'agent_session': None, 'name': None}
             self.agents = [a for a in self.agents if a["pane_id"] != args[2]]
+            return {}
+        if args[:2] == ("agent", "rename"):
+            next(a for a in self.agents if a['pane_id'] == args[2])['name'] = args[3]
             return {}
         if args[:2] == ("agent", "start"):
             name, pane = args[2], args[args.index("--pane") + 1]
@@ -155,6 +170,7 @@ class TeamUpTests(unittest.TestCase):
             keys = []
             def read(self, pane):
                 return f'Trust this folder {a["cwd"]}? Yes, I trust'
+            visible = read
             def call(self, *args):
                 if args[:2] == ("pane", "get"):
                     return {"pane": {"agent": "claude", "agent_status": self.state,
@@ -191,7 +207,8 @@ class ForkHerdr(FakeHerdr):
 
     def read(self, pane):
         self.calls.append(("agent", "read", pane))
-        return "This conversation is open in another app\n[f] Fork" if self.locked else ""
+        return ("This conversation is open in another app\n[f] Fork"
+                if self.locked and pane == self.sessions['agents'][self.name]['pane'] else "")
 
     def rollouts(self, pid, **kw):
         assert pid == 2
@@ -405,7 +422,7 @@ class RecoveryTests(unittest.TestCase):
                 result=super().call(*args,**kwargs)
                 if args[:2]==('agent','send-keys') and args[3:]==('f',):
                     self.locked=True
-                    self.agents[0]['agent_status']='blocked'
+                    next(a for a in self.agents if a['name'] == self.name)['agent_status']='blocked'
                 return result
         h=StillLocked(self.sessions)
         with patch.object(t,'codex_rollouts',side_effect=h.rollouts):
