@@ -139,6 +139,26 @@ Không suy “toàn màn hình” từ tên track, kích thước ảnh hoặc v
 
 **Tắt khung nổi** chỉ ẩn khung, không tự kết thúc phiên. **Hủy câu trả lời** dừng lời hiện tại, giữ phiên. **Dừng chia sẻ** dừng nguồn hình; không ngụ ý micro đã tắt. **Dừng phiên** là thao tác kết thúc nghe/nhìn/phát và chặn lượt trả tiền mới; nếu Android chưa thực hiện đủ thì chưa dùng câu “Phiên đã dừng”. Bản A2 chỉ có chụp hình giữ nút **Dừng chụp**, không đổi thành Dừng phiên để hứa tắt cả phần chưa có.
 
+### 6.1. A3 dùng câu trả lời mẫu — chưa nối model
+
+Chốt theo giao việc lead/frontend **23:44**, đối chiếu mã tại `c7123f7` (nhánh `la-android-a3-ui`). Chỉ áp dụng cho bản dùng `TraLoiMau`, chưa gọi model hoặc gửi hình đi; không thay đoạn riêng tư của bản A3 đã nối ShopAIKey ở mục 4.
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Chú thích thường trực ở ô Bản thử (`BAN_THU`) | Bản thử A3 dùng câu trả lời mẫu, chưa nối model. Hình chỉ giữ trong bộ nhớ, không gửi đi. |
+| Nút chạy mẫu (`NUT_THU`) | Thử một lượt trả lời mẫu |
+| Nhãn câu hỏi do nút thử tạo (`CAU_HOI_MAU`) | Câu hỏi mẫu của bản thử |
+| Chữ hiện và đọc bằng giọng trong máy (`TraLoiMau.CAU`) | Đây là câu trả lời mẫu. Bản thử chưa nối model nên chưa xem nội dung bạn chia sẻ. Bấm Hủy câu trả lời để ngừng đọc. |
+| Bốn tiêu đề ô | Nghe / Nhìn / Khung nổi / Bản thử |
+| Sau khi bấm Dừng phiên, còn chờ nguồn hình hoặc phần khác xác nhận dừng | Đang dừng… |
+| Nghe, nhìn và phát đã dừng; đã chặn lượt mới | Đã dừng |
+
+**Không dùng “Đang chạy” cho khoảng đang dừng.** Nếu nguồn chưa xác nhận dừng thì giữ “Đang dừng…”, không tự đổi thành “Đã dừng” vì hết thời gian chờ. Câu này chỉ tả việc đang thực hiện, không thay xử lý lỗi dừng ở mã.
+
+Các nhãn **Chưa bắt đầu / Đang nghe / Đang nói / Bạn vừa nói chen / Đã tạm dừng nghe** dùng theo trạng thái thật ở mục 6 và bản chính. “Bạn vừa nói chen” chỉ hiện khi đã nhận nói chen và ngừng phát đúng lượt. Với mẫu, “Đang nói” chỉ là đang đọc câu có sẵn; ô Bản thử phải giữ chú thích, không tạo cảm giác model đang trả lời theo hình. “Nhìn” cho biết đang lấy hình được chia sẻ, không khẳng định model đã hiểu hình.
+
+Nút thử không tự cấp quyền hoặc bật phiên/nghe/chia sẻ ngoài hành động người dùng đã chọn. Lượt mẫu phải phân biệt được với câu người dùng nói và câu trả lời model; không dùng độ trễ hoặc tiền 0đ của mẫu làm số nghiệm thu A3/A4 trả tiền. Khi nối model thật, bỏ chú thích/câu mẫu và dùng đoạn riêng tư đúng đường xử lý tại mục 4.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
