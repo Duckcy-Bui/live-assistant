@@ -282,3 +282,4 @@
 - 14:46 gộp T5.80 kịch bản G2 bù (0a84ddd, c6bdd8b); d9df533 đã có ở 0e5d9bc.
 - 14:46 cron: brain T5.85, frontend T5.78, po review T5.67, qa sửa sàn corr click; voice giao thêm ca click_sim + review T5.85.
 - 14:47 gộp T5.80 bản cuối f9281c8 → d8c9b36.
+- 14:47 gộp click_sim adverse 01f6989.
