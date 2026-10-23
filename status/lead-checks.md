@@ -252,3 +252,4 @@
 - 14:11 la-post-g2 2dfe38c sẵn (test CPU pass), chờ smoke; gộp docs con trỏ g2-05 14c41e5.
 - 14:14 gộp po docs nhắc cả màn hình c84a27b (ui-copy 24, g2-owner-session, user-guide); giao frontend T5.78.
 - 14:15 T5.77 7cced1d: yêu cầu luật nhãn chỉ đầu câu/dòng (rủi ro 'lần 2.' gộp).
+- 14:16 QA: 5 unknown = header_timeout ~8 s (hedge_lost×3, cancelled, first_text_timeout); 18 lượt/17 phát, final→playback p50 3323/p90 4793/max 6556 ms (turn26). Giao brain T5.79.
