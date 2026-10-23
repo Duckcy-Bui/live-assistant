@@ -659,3 +659,49 @@ Nhóm `manual_restart` ở nháp gồm `ctrl_c`, `restart_service`, `reboot`; nh
 | Kết luận từng ngày và cả đợt | Chủ dự án/QA/la-lead đối chiếu đủ mẫu và Q1–Q5 đã chốt; không tự gắn Đạt chỉ vì có ba dòng nhật ký |
 
 Nội dung ghi chú tự nhập được lưu cục bộ trong `data/logs/trial-<ngày>.jsonl`, theo nháp quyền 0600/chỉ ghi nối tiếp; không tự gửi sang model. **Không ghi đè/xóa lỗi cũ khi có kết quả mới.** Khung này hỗ trợ điền mẫu, không thay toàn bộ mẫu hay ngưỡng đã duyệt: mỗi ngày ≥60 phút dùng thật/≥30 lượt, ba ngày làm việc liền, 0 lần cần khởi động lại tay theo cách tính chủ dự án chốt. Cách sửa bản ghi nhầm và quyết định Q1–Q5 cần la-lead xử lý theo phân công, không tự hứa nút xóa/sửa chưa có.
+
+
+## 23. Nguồn trả lời dự phòng (T5.57)
+
+Chốt câu chữ cho prototype **6a09501**, tiếp **f421eb1** (T5.63), theo giao la-lead 13:19. Đây là **nguồn model trả lời**, khác nguồn giọng đọc dự phòng ở mục 13. Chức năng hiện **tắt**, nguồn/model/key thật chưa được chọn; chưa có lần chuyển nguồn thật hoặc bằng chứng nghiệm thu. Câu chữ không cấp quyền bật cờ hay gửi dữ liệu sang dịch vụ mới.
+
+### Thông báo và dấu theo lượt
+
+| Điều kiện/vị trí | Câu chốt |
+|---|---|
+| `notice`, `code=llm_provider_fallback`, `level=warn`; yêu cầu dự phòng đã được nhận để bắt đầu thử | Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung. |
+| Dấu cố định bên lượt đã xác nhận có dùng nguồn dự phòng | Lượt này dùng nguồn dự phòng |
+| Lời giải thích cho dấu | Yêu cầu của lượt này đã được chuyển sang nguồn trả lời dự phòng. Điều này chưa xác nhận câu trả lời đã thành công; tiền vẫn nằm trong trần ngày chung. |
+| Chức năng tắt, không có lần chuyển ở lượt này | Không hiện thông báo, dấu hoặc dòng nguồn dự phòng. Giữ mục Model và các lời báo lỗi thông thường như khi chưa có chức năng. |
+
+Notice dùng khi **đã bắt đầu thử**, không chỉ vì có cấu hình dự phòng, dự tính chuyển, gặp một lỗi hoặc vừa giữ chỗ thất bại. Không dùng “đã trả lời”, “đã khôi phục” hay hứa nhanh hơn: nguồn dự phòng vẫn có thể lỗi/chậm. Nếu cả hai nguồn lỗi hoặc hết hạn, giữ thông báo lỗi thật của lượt; không đổi dấu chuyển nguồn thành báo thành công. Không phát lại notice thành lời gây chen câu trả lời nếu contract chưa yêu cầu.
+
+Thay hẳn câu nháp **“chi phí được ghi riêng”** bằng lời trong bảng. Tiền có thể phân theo nguồn để đối chiếu, nhưng **tất cả vẫn cộng vào tổng lượt/phiên và trần ngày chung**, gồm nguồn chính đã lỗi, nguồn dự phòng, phần bỏ và khoản chưa xác định. Không mô tả hai quỹ hoặc hai trần, không cộng các dòng phân nguồn lần nữa vào tổng. Chưa có usage không có nghĩa miễn phí; hết tiền thì không tự mở nguồn dự phòng để vượt trần.
+
+**Dấu theo lượt phải độc lập với số lần hiện notice.** Prototype giới hạn notice một lần mỗi 60 giây/phiên; lượt dự phòng tiếp theo vẫn cần dấu dù không hiện cảnh báo mới. Giữ dấu cùng đúng mã phiên/lượt khi thêm câu mới, cập nhật tiền hoặc nối lại; không mang dấu sang lượt thường kế tiếp. Nếu bản soạn đã bị bỏ có phát sinh tiền dự phòng, giữ chi tiết tiền ở đúng lượt; không lấy nó làm bằng chứng nguồn đó đã tạo câu trả lời người dùng nghe.
+
+### Tên nguồn trong mục Model
+
+Giữ nguyên nhãn **Model** và câu **Theo cài đặt…** ở mục 19/20: đó là model lượt thường đã lưu. Bổ sung trạng thái nguồn dự phòng theo **lượt thực tế**, không đổi cài đặt model để giải thích một lần chuyển nguồn.
+
+| Điều kiện | Câu bổ sung trong mục Model |
+|---|---|
+| Đang thử dự phòng, có tên nguồn được máy chủ xác nhận | Đang thử nguồn dự phòng: {tên nguồn} |
+| Đang thử dự phòng, chưa có tên hiển thị tin cậy | Đang thử nguồn dự phòng |
+| Đã xác nhận nguồn dự phòng tạo câu trả lời của lượt vừa rồi, có tên nguồn | Nguồn của lượt vừa rồi: {tên nguồn} (dự phòng) |
+| Đã xác nhận nguồn trả lời là dự phòng nhưng chưa có tên | Nguồn của lượt vừa rồi: nguồn dự phòng |
+| Lượt thử đã kết thúc nhưng không có câu trả lời thành công, biết tên nguồn đã thử | Lượt vừa rồi đã thử nguồn dự phòng: {tên nguồn} |
+| Trường hợp trên nhưng thiếu tên nguồn | Lượt vừa rồi đã thử nguồn dự phòng |
+| Không có bằng chứng chuyển nguồn hoặc cờ tắt ở lượt mới | Không thêm dòng dự phòng. Không dùng tên giả thay cho tên thiếu. |
+
+`{tên nguồn}` là tên nhà cung cấp/dịch vụ đã được máy chủ xác nhận để hiển thị, **không phải tên model, nhóm giá, đường dẫn key hoặc URL nội bộ**. Chưa chọn nguồn thật thì không viết cứng tên một nhà cung cấp vào giao diện; `fixture_backup` chỉ là mã kiểm thử, không đưa nguyên mã này cho người dùng như nguồn thật. Nếu cùng một model có thể chạy ở hai nguồn, vẫn giữ phân biệt model và nguồn. Khi chưa biết nguồn nào tạo đáp án, không suy từ model đã chọn hoặc nguồn có tiền lớn hơn.
+
+### Dữ liệu cần chốt với brain/frontend
+
+Nhánh hiện có `cost.last.llm_attempts[].provider`, `cost.last.llm_by_provider` và thông tin tương tự trong `rows`. Chúng giúp phân tiền theo nguồn; **không tự chứng minh nguồn nào tạo đáp án**, vì có thể chứa bản soạn bị bỏ hoặc yêu cầu thất bại.
+
+Notice hiện tại trong `session.py` chỉ có `type/level/code/message`, chưa có mã lượt/tên nguồn. Để làm đúng dấu và dòng Model ở trên, la-lead/brain/frontend cần chốt dữ liệu cho: **mã phiên/lượt**, **nguồn đã thực sự bắt đầu thử**, **nguồn tạo đáp án hoặc kết quả thất bại**, **tên nguồn được phép hiển thị**. Đây là yêu cầu dữ liệu, **chưa đặt thêm khóa giao thức trong ui-copy**. Không gắn notice vào “lượt đang mở” theo phỏng đoán hoặc coi tất cả lượt sau một notice là dự phòng. Thiếu dữ liệu thì chưa đánh dấu nguồn cho lượt, ghi phần UI còn thiếu để xử lý; không tuyên bố đã triển khai xong.
+
+Khi `[brain.fallback_provider].enabled=false`, không thêm câu “Dự phòng đang tắt”, không hiện tên dự phòng, không có dấu trên lượt thường và không thay lỗi nguồn chính bằng lời đã chuyển nguồn. Metadata phân giá có trường provider không đủ để tự bật lời báo. Việc tắt/bật không được sửa lại lịch sử tiền; trường hợp xem lại lượt đã dùng dự phòng phải giữ đúng sự kiện của lượt đó, không suy từ cấu hình hiện tại.
+
+**Kiểm lời trước khi gộp UI:** một lượt chuyển thành công, một lượt dự phòng cũng lỗi, hết ngân sách không gửi dự phòng, hai lượt dự phòng trong khoảng hạn chế notice, lượt thường sau đó và cờ tắt. Dùng dữ liệu giả; chưa chạy UI/API từ việc chốt tài liệu này, giữ lệnh máy yên của la-lead.
