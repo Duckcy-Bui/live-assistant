@@ -1,6 +1,6 @@
 # Câu chữ tiếng Việt cho giao diện
 
-Bản nội dung hiển thị, cập nhật T5.31 ngày 23/10/2026. Các mục 8–18 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
+Bản nội dung hiển thị, cập nhật T5.95 ngày 23/10/2026. Các mục 8–18 đối chiếu quyết định và mã giao thức; không thay contract hoặc chứng minh tính năng đã nghiệm thu. Các chỗ trong `{ngoặc}` là giá trị thật do ứng dụng điền; không hiển thị nguyên dấu ngoặc cho người dùng. Thiết kế đã duyệt chưa chứng minh giao diện đã chạy đúng.
 
 ## 1. Màn hình ban đầu
 
@@ -72,7 +72,8 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Lượt đã chọn Sonnet theo L-11, khi chính sách cho phép | Đang nghĩ kỹ… |
 | Lượt nghĩ kỹ trong chính sách tạm L-36 | Đang xử lý bằng model nhanh (Haiku). Sonnet đang tạm ngừng. |
 | Haiku dự phòng đã tạo câu trả lời cho lượt nghĩ kỹ | Lượt này dùng model nhanh dự phòng. |
-| Đang phát giọng | Đang trả lời — bạn có thể nói chen. |
+| Đang phát giọng, nói chen sẵn sàng và đã chọn tai nghe | Đang trả lời — bạn có thể nói chen. |
+| Đang phát giọng, dùng loa hoặc nói chen chưa sẵn sàng | Đang trả lời… |
 | Có nguồn hình và đang lấy hình | Đang nhìn: {tên cửa sổ} |
 | Không có nguồn hình | Chưa chia sẻ cửa sổ |
 | Đã tạm dừng nhìn | Đã tạm dừng nhìn |
@@ -88,7 +89,9 @@ Không dùng “Đang nhìn” nếu chỉ còn ảnh cũ hoặc nguồn đã d�
 
 Chỉ hiển thị “bạn có thể nói chen” khi chức năng nói chen đã hoạt động và được kiểm thử. Ở giai đoạn 2, dùng “Đang trả lời…” nếu chức năng này chưa sẵn sàng. Tương tự, chỉ hiện lựa chọn đổi hồ sơ, ghi nhớ và dịch vụ dự phòng khi chức năng tương ứng đã có.
 
-Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
+Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi trợ lý đang nói chỉ hủy câu trả lời; không tắt micro hoặc kết thúc phiên. **Chỉ dùng lời nói để ngắt khi đã đánh dấu “Tôi đang dùng tai nghe” và chức năng nói chen đang hoạt động. Dùng loa thì bấm Hủy câu trả lời hoặc Esc**: micro không nhận lời trong lúc trợ lý nói. “Dừng phiên”, “kết thúc phiên” mới dừng toàn bộ phiên khi micro đang nghe. Sau khi hủy, không phát thêm câu xác nhận thành tiếng; sau khi dừng phiên, chỉ hiển thị xác nhận, không gọi TTS mới. Không gắn nhãn “Dừng” chung cho hai nút khác tác dụng.
+
+**Gợi ý khi dùng loa:** “Chờ trợ lý nói xong một nhịp rồi hỏi tiếp.” Micro còn nghỉ khoảng **0,3 giây** sau lời trợ lý để tránh tiếng vọng; đừng báo đã nghe câu mới trong khoảng này. Đây là giới hạn nghe, không phải thao tác tạm dừng của người dùng.
 
 **L-43 đã mở API bằng key riêng, chỉ theo GO/trần từng lần của la-lead, mỗi lúc một lần chạy trả tiền; Sonnet vẫn tạm tắt theo L-36.** Khi xác nhận lệnh nghĩ kỹ cho lượt tiếp theo trong chính sách tạm, dùng “Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.” Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead cấp GO cho từng lần chạy thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
@@ -150,12 +153,12 @@ Theo **L-37**, chuỗi mới **VieNeu trong máy → gpt-4o-mini-tts của shop 
 - “Nghĩ kỹ đi.”
 - “Lỗi này nói gì, xong.” / “Chỉ bước tiếp theo, hết.” để gửi câu hỏi ngay.
 - “Nói lại.”
-- “Dừng.” / “Thôi.” khi trợ lý đang nói: chỉ hủy câu trả lời.
+- “Dừng.” / “Thôi.” khi trợ lý đang nói **(chỉ khi dùng tai nghe và nói chen đang hoạt động)**: chỉ hủy câu trả lời. Dùng loa thì bấm **Hủy câu trả lời** hoặc **Esc**.
 - “Dừng phiên.” / “Kết thúc phiên.” Bật lại bằng nút Bắt đầu.
 - “Lần trước mình dừng ở đâu?”
 - “Tóm tắt buổi.”
 
-Biến thể tự nhiên, hành vi và các câu dễ nhận nhầm nằm ở `docs/spec/voice-commands.md`.
+Biến thể tự nhiên, hành vi và các câu dễ nhận nhầm nằm ở `docs/spec/voice-commands.md`. Khi dùng loa, nhắc **“Chờ trợ lý nói xong một nhịp rồi hỏi tiếp.”** Không khuyên nói lệnh khi micro đang tạm dừng hoặc đang nghỉ để tránh tiếng vọng.
 
 L-17/L-18/L-19/L-21 đã được chủ dự án duyệt: không hiển thị Q1/Q3 là đang chờ trả lời, không hứa phản hồi ≤5 giây cho lượt nghĩ kỹ. Ngưỡng GĐ3 là thường ≤3,5 giây/nghĩ kỹ ≤10 giây, tính từ chốt lượt; GĐ2 ≤6 giây. Giới hạn soạn nền theo L-22 vẫn áp dụng khi gửi sớm được bật.
 
@@ -831,6 +834,80 @@ Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm *
 
 Sau `speech_start`, nhãn chờ dùng hết: hiện **Chưa đánh dấu** cho câu tiếp, giữ nhãn trên đúng lượt đã nhận; revision cùng lượt không tiêu thụ lần nữa. Lượt bị bỏ không tự gắn lại; xác nhận mới tạo attempt mới. Không đoán lý do “chưa nghe rõ” nếu chỉ biết lượt bị bỏ. Bỏ nhãn không xóa lịch sử/tiền. **UNMARKED** là thiếu nhãn để chấm theo thẻ, không tự đánh sai nội dung hoặc cộng vào 30 thẻ; năm lượt phụ cũng không cộng vào 30 thẻ.
 
-Chỉ báo đã chép sau clipboard thành công; hiện ô JSON chọn sẵn thì hướng dẫn Ctrl+C, không báo đã chép. Không tự lưu file/chmod hoặc text vào log vận hành. Chủ dự án dán vào file 0600 QA tạo sẵn; chép không chứng minh câu trợ lý đã phát đủ. **Không hướng dẫn tải lại/đóng trang khi lỗi đánh dấu**, vì hội thoại còn trong RAM. [Kịch bản nháp](g2-retake.md), [bản chốt/cần kiểm](t5.83-card-mark-draft.md).
+Chỉ báo đã chép sau clipboard thành công; hiện ô JSON chọn sẵn thì hướng dẫn Ctrl+C, không báo đã chép. Không tự lưu file/chmod hoặc text vào log vận hành. Chủ dự án dán vào file 0600 QA tạo sẵn; chép không chứng minh câu trợ lý đã phát đủ. **Không hướng dẫn tải lại/đóng trang khi lỗi đánh dấu**, vì hội thoại còn trong RAM. [Kịch bản G2 bù](g2-retake.md), [bản chốt/cần kiểm](t5.83-card-mark-draft.md).
 
 **Ca kiểm lời khi triển khai:** đặt/clear thành công, ACK sai/mất, đổi lựa chọn chưa xác nhận, speech_start rồi revision, STT loại rồi hỏi lại, kết nối lại, đủ năm loại phụ, UNMARKED, chép thành công/rỗng/clipboard bị chặn. Lần soạn này chỉ docs, chưa chạy các ca; **0đ**.
+
+## 26. UI mới theo L-53 (T5.95)
+
+Chốt chữ cho bốn [artboard đã duyệt](../design/ui-l53/README.md): Main, States, Settings, Mini, bản main được đọc **`1bbd8f5` ngày 23/10/2026**. Chỉ là nội dung cho nhánh UI; **chưa coi UI mới đã gộp hoặc nghiệm thu**. Giữ ID giao diện, tên nút và các câu đang dùng bởi smoke/a11y/T5.83; không đổi mã giao thức từ tài liệu này. Các mô tả mới bổ sung cho trạng thái thật, không phát thành tiếng để lấy mốc độ trễ.
+
+### Dải trạng thái trên hội thoại
+
+| Khi nào hiện | Tiêu đề | Mô tả / thao tác |
+|---|---|---|
+| Phiên bật, micro sẵn sàng nhận lời | Đang nghe | Nói xong, im khoảng 5 giây để gửi. Muốn gửi sớm, bấm Gửi ngay. |
+| Có lời đang chờ chốt, vẫn còn thời gian nói tiếp | Đang chờ bạn nói tiếp | Bạn có thể nói tiếp; còn {n} giây trước khi gửi. |
+| Đúng trạng thái trên, thực sự đang soạn nền | Đang chờ bạn nói tiếp | Trợ lý đang soạn sẵn. Bạn nói tiếp thì bản soạn được bỏ. |
+| Âm trả lời đang phát, dùng loa | Đang nói | Bấm Hủy câu trả lời hoặc Esc để ngừng lời này. |
+| Âm trả lời đang phát, tai nghe và nói chen sẵn sàng | Đang nói | Bạn có thể nói chen, hoặc bấm Hủy câu trả lời hay Esc. |
+| Đã nhận nói chen và xác nhận lời cũ dừng; tai nghe, micro còn bật | Bạn vừa nói chen | Đã ngừng câu trả lời trước. Bạn cứ nói tiếp. |
+| Người dùng chủ động tạm dừng nghe | Đã tạm dừng nghe | Lời nói lúc này không thành câu hỏi. Phiên vẫn bật. |
+
+Đếm ngược dùng **“Còn {n} giây”** theo đồng hồ thật, nói tiếp đặt lại như mục 3; không gán số 3 cố định từ artboard. Khi đã chốt nhưng chưa phát, dùng **“Đang chuẩn bị câu trả lời…”** đã có, không tiếp tục mời nói vào lượt cũ. Thiếu quyền micro/kết nối/dừng phiên phải hiện trạng thái tương ứng, không giữ “Đang nghe”. Nút ở trạng thái tạm dừng là **Tiếp tục nghe**.
+
+**Tai nghe/loa:** giữ ô **Tôi đang dùng tai nghe**. Chỉ hiện “Bạn vừa nói chen” khi chức năng nói chen được bật và có sự kiện đúng lượt; không suy từ việc tích ô, mức micro hoặc chữ người dùng gõ. Chưa xác nhận lời cũ đã dừng thì không báo “Đã ngừng”. Dùng loa không hiện trạng thái này; **“Dừng.” / “Thôi.” trong lúc trợ lý nói không được micro nghe**. Hướng dẫn dùng **Hủy câu trả lời/Esc**; sau lời trợ lý nhắc **“Chờ trợ lý nói xong một nhịp rồi hỏi tiếp.”** Khoảng nghỉ tránh vọng hiện tại khoảng 0,3 giây, không đổi lựa chọn tạm dừng nghe. Hai điều kiện này cũng đã bổ sung ở mục 3 và 6.
+
+Giữ câu chỉ cách gửi bằng lời: **“Ngừng một nhịp rồi nói rõ ‘Xong.’, sau đó im; nếu chưa thấy gửi thì bấm Gửi ngay.”** Không hứa nói liền từ xong vào cuối mọi câu đều gửi được.
+
+### Các thẻ ở dải trên
+
+| Nhãn | Giá trị / quy tắc chữ |
+|---|---|
+| Phiên | Chưa bắt đầu / Đang chạy / Đã dừng, theo trạng thái đã xác nhận. Hết tiền vẫn Đang chạy nếu phiên chưa dừng. |
+| Nghe | Đang nghe / Đã tạm dừng nghe. Khi dùng loa đang phát và micro nghỉ tránh vọng, mô tả **Tạm nghỉ khi trợ lý nói** nếu biết trạng thái này; không báo người dùng đã bấm tạm dừng. |
+| Nhìn | Chưa chia sẻ cửa sổ / Đã tạm dừng nhìn / Cửa sổ: {tên} / Toàn màn hình: {tên}. Chỉ dùng tên loại khi đã xác định; chưa rõ thì **Đang chia sẻ — chưa rõ kiểu nguồn**, giữ lời nhắc mục 24/25. |
+| Hồ sơ việc | Chung / Code / Nghiên cứu NestWidget / Viết tài liệu, đúng ID hồ sơ đang áp dụng. |
+| Model | Giữ **Theo cài đặt: {tên}** và dấu model/nguồn lượt vừa rồi theo mục 20/23; không lấy ô chưa lưu làm model đang chạy. |
+| Chi phí phiên | {số tiền}đ, đúng tổng phiên; phần ước tính/chưa xác định dùng nhãn mục 4/12. |
+| Hôm nay | {đã dùng}đ / {trần ngày}đ. Giữ cảnh báo 80%/100% mục 16, gồm tiền chưa xác định/giữ chỗ theo nguồn thật. |
+
+Trong hội thoại giữ **“Lời nhận dạng có thể sai; kiểm lại tên và số quan trọng.”** Dấu **Có kèm ảnh** chỉ nói lượt có ảnh, không chứng minh hình mới hoặc con trỏ thấy được. Không dùng viewer.html, tên model, mức micro hay số tiền trong bản vẽ làm giá trị cố định.
+
+### Cài đặt
+
+| Phần / nhãn | Câu chốt và giới hạn |
+|---|---|
+| Điều hướng / nút | Về phiên / Cài đặt / Lưu cài đặt / Về mặc định. Giữ kết quả lưu/chưa áp dụng/lỗi từ mục 15/19. |
+| Model trả lời lượt thường | Giữ danh sách, tiền **chỉ phần model**, nguồn tên và lý do chưa dùng được theo mục 19. Đổi model có hiệu lực từ lượt mới; không hứa model nào cũng sẵn sàng. |
+| Khi nói “nghĩ kỹ” | Dòng thông tin **Dùng {model theo cấu hình máy chủ}**. Chỉ làm ô chọn nếu server thật có hỗ trợ lưu lựa chọn này; không dựng từ hai tên mặc định trên artboard. |
+| Giọng chính (trong máy) | {tên giọng}. Giữ **Theo cấu hình** / **Giọng đang chọn: {tên}** như mục 15; chỉ gọi trong máy khi engine đã xác nhận. |
+| Giọng dự phòng / riêng tư | Dùng nguyên đoạn **Thông tin giọng đọc** ở mục 1, xét cả chuỗi thật. Với shop: **Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng. Khi cần dịch vụ đọc dự phòng của shop, chữ câu trả lời được gửi tới {dịch vụ đọc dự phòng}.** Tên ví dụ: ShopAIKey (gpt-4o-mini-tts). |
+| Nút nghe mẫu, khi đã có chức năng | Nghe thử / Đang phát mẫu… / Chưa phát được mẫu giọng. Không báo đang phát trước khi có âm; nếu mẫu gọi shop phải giữ lời báo gửi chữ/tiền, không coi nhãn Nghe thử là 0đ. |
+| Chi phí | Trần mỗi ngày / Đã dùng hôm nay. **Cảnh báo ở 80%. Chạm trần thì phiên vẫn bật nhưng chưa thể trả lời.** Chỉ cho sửa trần nếu server hỗ trợ; không tự tăng 20.000đ từ UI mới. |
+| Tự quan sát màn hình | Có thể nhắc khi thấy việc đáng chú ý trong cửa sổ đang chia sẻ. Giữ nút tắt và trạng thái tạm ngừng/quỹ theo mục 8. |
+| Nhớ qua các buổi | Bạn yêu cầu tóm tắt, xem và duyệt trước khi lưu theo từng hồ sơ. Không mô tả là tự lưu cuối mọi buổi; giữ xem/sửa/xóa/hết hạn 30 ngày theo mục 9. |
+| Quan sát/nhớ: cờ tổng còn tắt trước G2 đạt | Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2. |
+| Quan sát/nhớ: cờ tổng đã mở sau G2 | Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt. Không tự bật từng phiên/hồ sơ. |
+| Máy và quyền riêng tư | Giữ máy thức / Lệnh bằng giọng nói; lựa chọn và ghi chú dùng mục 15. Với chế độ `suspend`: **Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa.** |
+| Ghi chú riêng tư | Không tự lưu ảnh màn hình hoặc âm thanh. Nên chỉ chia sẻ một cửa sổ và đóng nội dung riêng tư. Giữ mô tả nơi nhận chữ/hình theo mục 1; không gọi toàn ứng dụng là chạy ngoại tuyến vì giọng đọc ở trong máy. |
+| Nhật ký dùng thử | Giữ ô **Hiện khung Nhật ký dùng thử** và hướng dẫn mục 22; không mất lựa chọn này khi đổi bố cục. |
+| Phím tắt | Tạm dừng / tiếp tục nghe; Tạm dừng / tiếp tục nhìn; Hủy câu trả lời. **Phím tắt hệ thống cần được gán trong GNOME. Esc dùng khi trang app nhận phím.** Super+Alt+L / Super+Alt+V chỉ là ví dụ nếu chưa xác nhận đã gán. |
+
+Không mặc định nêu mọi giọng là VieNeu/Ngọc Huyền hoặc mọi lượt là Haiku 5.5: lấy cấu hình/nguồn phát thật. Chuỗi chỉ giọng trong máy dùng câu riêng mục 1; đã gửi shop rồi giọng trong máy thắng vẫn giữ dấu gửi chữ. Cờ tắt không thành đã được bật chỉ vì UI có ô chọn.
+
+### Thu gọn nổi
+
+| Vị trí | Câu chốt |
+|---|---|
+| Nút vào / ra | Thu gọn / Mở rộng |
+| Gợi ý Thu gọn | Giữ điều khiển nhỏ gọn trong trang. Phiên vẫn bật. |
+| Nhãn trạng thái | Dùng cùng trạng thái và điều kiện tai nghe/loa của bảng trên; không hiện vừa nói chen khi dùng loa. |
+| Trích câu gần nhất | Câu vừa trả lời; tối đa hai dòng của chữ thật, cắt bằng dấu …, không viết lại nghĩa. Chưa có thì **Chưa có câu trả lời.** Câu bị ngắt giữ dấu **(bị ngắt)**. |
+| Hồ sơ / model / tiền | {hồ sơ} · {model thật}; **Phiên {số tiền}đ**, giữ nhãn ước tính/chưa xác định. |
+| Ngắt lời | **Hủy câu trả lời**, hoặc nhãn ngắn **Hủy** kèm tên truy cập **Hủy câu trả lời**. Giữ tác dụng khác Dừng phiên. |
+| Dừng phiên / nghe | Giữ điều khiển Dừng phiên và Tạm dừng nghe / Tiếp tục nghe hoặc đường mở lại dễ dùng; thu gọn không ngừng nghe/nhìn và không dừng phiên. |
+
+Không gọi khung này là luôn nằm trên mọi ứng dụng nếu chỉ thu gọn trong trang. Bản vẽ có dạng khung và viên thuốc; cùng trạng thái, tiền và nút phải có cùng nghĩa, không tạo thêm một phiên. Trạng thái mất kết nối/trần tiền/tạm dừng nghe ưu tiên hơn trích câu gần nhất; màu chỉ bổ trợ chữ.
+
+**Kiểm khi triển khai, chưa chạy trong T5.95:** năm trạng thái có chữ đúng, hai chế độ loa/tai nghe, đuôi vọng, cờ quan sát/nhớ trước/sau G2, chuỗi giọng có/không shop, model chưa lưu/khác model thắng, 80%/100%/unknown và thu gọn/mở rộng giữ phiên. Giữ smoke/a11y/đánh dấu thẻ; không coi đọc artboard là nghiệm thu UI thật. **0đ, chỉ docs.**
