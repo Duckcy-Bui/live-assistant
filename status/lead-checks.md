@@ -352,3 +352,4 @@
 - 17:23 gộp qa T5.96 helper → 9697236 (bench node 83 pass).
 - 17:25 cron: po soát chữ la-ui; còn lại đang chạy (frontend nối T5.92/93, voice T5.94 mini, brain review, qa a11y flake).
 - 17:27 voice T5.94 mini 5933a1b (file mới, 131 JS pass) → frontend nối; po chốt 2 câu; GO GPU voice test Nghe thử thật.
+- 17:28 brain review: T5.93 1 vừa (preview không đặt thinking → nói lúc chờ byte đầu không hủy) → voice sửa; T5.92 ĐẠT.
