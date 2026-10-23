@@ -233,13 +233,15 @@ export function chuCauTiep(the) {
   return the.arm ? CHU_DA_DANH_DAU : 'Chưa đánh dấu';
 }
 
-// Chặn Xác nhận thẻ khi nguồn chia sẻ là cả màn hình hoặc không rõ loại (lead 16:13): mã thẻ có thể lọt vào ảnh.
-// 'window'/'browser' cho phép; không chia sẻ thì không có ảnh nên cho phép; nguồn giả của trang (canvas, ?nguon=gia)
-// không chứa màn hình thật nên coi như cửa sổ. Trả câu báo, hoặc null nếu cho phép. Câu theo ui-copy 25 (5686534).
+// Nguồn chia sẻ và Xác nhận thẻ (lead 16:13, sửa 16:30): mã thẻ có thể lọt vào ảnh khi chia sẻ cả màn hình.
+// loai lấy từ loaiNguon() (share-warn.js). Chỉ CHẶN khi loai là 'monitor'. Không rõ loại (Firefox 153 có thể không báo
+// trường nào) thì CHO xác nhận nhưng cảnh báo; mã vẫn ẩn sau ACK. 'window'/'browser', không chia sẻ (không có ảnh) và
+// nguồn giả của trang (canvas, ?nguon=gia) thì không báo gì. Trả {chan, chu} hoặc null.
 export const CHU_CHAN_NGUON = 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.';
-export function chanXacNhan({ dangChiaSe, displaySurface, nguonGia = false }) {
-  if (!dangChiaSe || nguonGia) return null;
-  return displaySurface === 'window' || displaySurface === 'browser' ? null : CHU_CHAN_NGUON;
+export const CHU_NGUON_KHONG_RO = 'Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer.';
+export function chanXacNhan({ dangChiaSe, loai, nguonGia = false }) {
+  if (!dangChiaSe || nguonGia || loai === 'window' || loai === 'browser') return null;
+  return loai === 'monitor' ? { chan: true, chu: CHU_CHAN_NGUON } : { chan: false, chu: CHU_NGUON_KHONG_RO };
 }
 
 const GOI_Y_LOI = {

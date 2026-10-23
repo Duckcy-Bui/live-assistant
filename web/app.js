@@ -14,7 +14,7 @@ import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './devi
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
 import { cauGiongRiengTu } from './privacy-copy.js';
-import { nhacNguon } from './share-warn.js';
+import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
@@ -147,13 +147,14 @@ async function chiaSe() {
   }
   const track = mh.stream.getVideoTracks()[0];
   const st = track.getSettings();
-  const kieu = { window: 'Cửa sổ', monitor: 'Toàn màn hình', browser: 'Tab trình duyệt' }[st.displaySurface] ?? 'Chưa rõ kiểu nguồn';
-  $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${kieu}`;
-  veNhacNguon(st.displaySurface);
+  const ln = loaiNguon(st);   // lead 16:30: displaySurface, thiếu thì mediaSource của Firefox
+  $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${chuLoaiNguon(ln)}`;
+  veNhacNguon(ln.loai);
   $('mh-con-tro').textContent = { always: 'Luôn hiện', motion: 'Hiện khi di chuyển', never: 'Không hiện' }[st.cursor]
     ?? 'Trình duyệt chưa báo; kiểm tra ảnh xem trước';
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
-  mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
+  mh.nguon = { rong: st.width, cao: st.height, displaySurface: st.displaySurface ?? null, mediaSource: st.mediaSource ?? null,
+    loai: ln.loai, loaiTu: ln.tu, cursor: st.cursor ?? null, frameRate: st.frameRate ?? null };
   mh.tenNguon = GIA ? 'nguồn thử' : track.label;
   track.addEventListener('ended', chiaSeBiDong);
 
@@ -231,8 +232,8 @@ async function kiemConTro() {
 }
 
 // T5.78 (ui-copy 24): nhắc khi nguồn hiện tại là cả màn hình; không chặn, không tự đổi nguồn. null = dọn lời nhắc.
-function veNhacNguon(displaySurface) {
-  const chu = nhacNguon(displaySurface);
+function veNhacNguon(loai) {
+  const chu = nhacNguon(loai);
   $('nhac-nguon').textContent = chu ?? '';
   $('nhac-nguon').hidden = !chu;
 }
@@ -1017,11 +1018,13 @@ function veTheG2() {
   if (!theG2) return;
   const coKetNoi = ketNoi.sanSang;
   $('g2-cau-tiep').textContent = chuCauTiep(theG2);
-  // lead 16:13: nguồn là cả màn hình hoặc không rõ thì chặn Xác nhận thẻ (mã thẻ có thể lọt vào ảnh)
-  const chan = chanXacNhan({ dangChiaSe: !!mh.stream, displaySurface: mh.nguon?.displaySurface, nguonGia: GIA && !mh.thuLoaiNguon });
-  $('g2-trang-thai').textContent = chan ?? chuTrangThai(theG2, $('g2-the').value, coKetNoi);
-  $('g2-xac-nhan').disabled = !!chan || !coKetNoi || theG2.dangCho || theG2.runId === null || $('g2-the').selectedIndex < 0;
-  dem.g2Chan = !!chan;
+  // lead 16:13/16:30: cả màn hình thì chặn Xác nhận thẻ; không rõ loại nguồn thì cho bấm nhưng cảnh báo
+  const nguon = chanXacNhan({ dangChiaSe: !!mh.stream, loai: mh.nguon?.loai, nguonGia: GIA && !mh.thuLoaiNguon });
+  $('g2-trang-thai').textContent = chuTrangThai(theG2, $('g2-the').value, coKetNoi);
+  $('g2-nguon').textContent = nguon?.chu ?? '';
+  $('g2-nguon').hidden = !nguon;
+  $('g2-xac-nhan').disabled = !!nguon?.chan || !coKetNoi || theG2.dangCho || theG2.runId === null || $('g2-the').selectedIndex < 0;
+  dem.g2Chan = !!nguon?.chan;
   $('g2-bo-nhan').disabled = !coKetNoi || theG2.dangCho;
 }
 
@@ -1581,8 +1584,14 @@ window.__laDieuKhien = {
   batDau, dungPhien, dungTraLoi, datTamNhin, datTamNghe, noiGia,
   // Chỉ cho test: giả lập hệ thống đóng chia sẻ (track 'ended' như khi bấm "Dừng chia sẻ" của GNOME).
   giaLapDongChiaSe: () => chiaSeBiDong(),
-  // Chỉ cho test (T5.83): giả lập loại nguồn chia sẻ ('monitor', 'window', null…) để thử chặn Xác nhận thẻ.
-  giaLapLoaiNguon: (ds) => { mh.thuLoaiNguon = true; mh.nguon = { ...mh.nguon, displaySurface: ds }; veTheG2(); },
+  // Chỉ cho test (T5.83): giả lập getSettings() ({displaySurface, mediaSource}) để thử chặn Xác nhận thẻ và nhắc nguồn.
+  giaLapLoaiNguon: (st) => {
+    const ln = loaiNguon(st);
+    mh.thuLoaiNguon = true;
+    mh.nguon = { ...mh.nguon, displaySurface: st.displaySurface ?? null, mediaSource: st.mediaSource ?? null, loai: ln.loai, loaiTu: ln.tu };
+    veNhacNguon(ln.loai);
+    veTheG2();
+  },
 };
 window.__laCsvTien = () => bangTien.csv();
 window.__laTien = () => bangTien.anhChup();   // T5.20: ảnh chụp tiền (rows theo session_id + turn, tổng của máy chủ)

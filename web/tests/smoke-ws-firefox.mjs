@@ -424,17 +424,24 @@ try {
     && (await chu('g2-ma-buoi')) === 'Mã buổi: smoke-t583' && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
   ghi('T5.83: phiên chạy và đã kết nối thì nút Xác nhận thẻ bấm được',
     await choDen("window.__laSoDo().mayChuPhien === 'active' && !document.getElementById('g2-xac-nhan').disabled", 10));
-  // lead 16:13: nguồn là cả màn hình hoặc không rõ loại thì chặn Xác nhận thẻ; cửa sổ/tab thì cho bấm
+  // lead 16:30: loại nguồn = displaySurface, thiếu thì mediaSource (Firefox). Chỉ chặn cả màn hình; không rõ thì cho bấm
+  // và cảnh báo; nhắc T5.78 dùng cùng loại nguồn. Ca cuối là cửa sổ để bấm Xác nhận ở dưới.
   const nutXN = "document.getElementById('g2-xac-nhan').disabled";
-  const chanNguon = {};
-  for (const ds of ['monitor', null, 'window', 'browser']) {
-    await chay(`window.__laDieuKhien.giaLapLoaiNguon(${JSON.stringify(ds)}); true`);
-    chanNguon[String(ds)] = [await chay(nutXN), await chu('g2-trang-thai')];
+  const CA_NGUON = [['ds_monitor', { displaySurface: 'monitor' }], ['ms_screen', { mediaSource: 'screen' }], ['khong_ro', {}],
+    ['ms_window', { mediaSource: 'window' }], ['ds_browser', { displaySurface: 'browser', mediaSource: 'screen' }],
+    ['ds_window', { displaySurface: 'window' }]];
+  const kqNguon = {};
+  for (const [ten, st] of CA_NGUON) {
+    await chay(`window.__laDieuKhien.giaLapLoaiNguon(${JSON.stringify(st)}); true`);
+    kqNguon[ten] = { khoa: await chay(nutXN), chu: await chu('g2-nguon'), an: await chay("document.getElementById('g2-nguon').hidden"),
+      nhac: !(await chay("document.getElementById('nhac-nguon').hidden")) };
   }
   const CHU_CHAN = 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.';
-  ghi(`T5.83: nguồn monitor/không rõ → khoá nút + "${chanNguon.monitor[1]}"; window/browser → mở nút`,
-    ['monitor', 'null'].every((k) => chanNguon[k][0] === true && chanNguon[k][1] === CHU_CHAN)
-    && ['window', 'browser'].every((k) => chanNguon[k][0] === false && chanNguon[k][1] !== CHU_CHAN));
+  const CHU_KHONG_RO = 'Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer.';
+  ghi(`T5.83: cả màn hình (displaySurface hoặc mediaSource screen) → khoá nút + "${kqNguon.ds_monitor.chu}" + nhắc T5.78; không rõ → mở nút + "${kqNguon.khong_ro.chu}"; cửa sổ/tab → mở nút, không báo`,
+    ['ds_monitor', 'ms_screen'].every((k) => kqNguon[k].khoa === true && kqNguon[k].chu === CHU_CHAN && !kqNguon[k].an && kqNguon[k].nhac)
+    && kqNguon.khong_ro.khoa === false && kqNguon.khong_ro.chu === CHU_KHONG_RO && !kqNguon.khong_ro.an && !kqNguon.khong_ro.nhac
+    && ['ms_window', 'ds_browser', 'ds_window'].every((k) => kqNguon[k].khoa === false && kqNguon[k].an && !kqNguon[k].nhac));
   await chay("document.getElementById('g2-xac-nhan').click(); true");
   const coAckG2 = await choDen("!!window.__laSoDo().theG2.arm?.marker_id", 5);   // đọc chữ sau khi ACK đã về
   ghi(`T5.83: ACK card_mark_result → "${await chu('g2-cau-tiep')}" / "${await chu('g2-trang-thai')}"; ô chọn về trống, không còn mã`,

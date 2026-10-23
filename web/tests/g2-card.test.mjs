@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   MA_THE, LUOT_PHU, KHOA_NHAN, batTheG2, maLanChay, cacLuaChon, docLuaChon, chuanNhan, taoTheG2, nhanCua,
-  chuCauTiep, chuTrangThai, CHU_CHEP, CHU_MA_BUOI_SAI, chanXacNhan, CHU_CHAN_NGUON, CHU_DA_DANH_DAU,
+  chuCauTiep, chuTrangThai, CHU_CHEP, CHU_MA_BUOI_SAI, chanXacNhan, CHU_CHAN_NGUON, CHU_NGUON_KHONG_RO, CHU_DA_DANH_DAU,
 } from '../g2-card.js';
 
 const CSV = fileURLToPath(new URL('../../tests/fixtures/g2/owner-turns.csv', import.meta.url));
@@ -172,14 +172,16 @@ test('card_turn: nhãn dùng một lần, gắn đúng lượt; lượt mang nh�
   assert.equal(the.arm, null);                                               // không tự khôi phục nhãn
 });
 
-test('chặn Xác nhận thẻ khi chia sẻ cả màn hình hoặc không rõ loại nguồn (lead 16:13)', () => {
+test('nguồn chia sẻ: chỉ chặn cả màn hình; không rõ thì cho bấm và cảnh báo (lead 16:30)', () => {
   assert.equal(CHU_CHAN_NGUON, 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.');
-  for (const ds of ['monitor', null, undefined, '', 'application']) {
-    assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: ds }), CHU_CHAN_NGUON, String(ds));
+  assert.equal(CHU_NGUON_KHONG_RO, 'Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer.');
+  assert.deepEqual(chanXacNhan({ dangChiaSe: true, loai: 'monitor' }), { chan: true, chu: CHU_CHAN_NGUON });
+  for (const loai of [null, undefined]) {
+    assert.deepEqual(chanXacNhan({ dangChiaSe: true, loai }), { chan: false, chu: CHU_NGUON_KHONG_RO }, String(loai));
   }
-  for (const ds of ['window', 'browser']) assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: ds }), null, ds);
-  assert.equal(chanXacNhan({ dangChiaSe: false, displaySurface: 'monitor' }), null);          // không chia sẻ: không có ảnh
-  assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: null, nguonGia: true }), null); // nguồn thử của trang
+  for (const loai of ['window', 'browser']) assert.equal(chanXacNhan({ dangChiaSe: true, loai }), null, loai);
+  assert.equal(chanXacNhan({ dangChiaSe: false, loai: 'monitor' }), null);          // không chia sẻ: không có ảnh
+  assert.equal(chanXacNhan({ dangChiaSe: true, loai: null, nguonGia: true }), null); // nguồn thử của trang
 });
 
 test('sau khi xác nhận thành công, mọi câu trong khung không có mã thẻ hay tên lượt phụ', () => {
