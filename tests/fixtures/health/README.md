@@ -14,3 +14,5 @@ Toàn bộ PID/session/timestamp/commit là dữ liệu tổng hợp; không l�
 - `malformed/`: metadata hỏng (PIDlist, số1e309 thànhinf, v/clockbool). Đầu đọc phải loại/báo hỏng, không crash hoặc in tổng inf. Đây là ca chịu lỗi file, không phải đầu ra bình thường của JsonlLog.
 
 `SHA256SUMS` pin12 fileJSONL. Test ở `tests/test_health_report_review.py`. Bản e2467b5:6control PASS,4ca lỗi expectedFailure; không gọi đây là10testđạt. Khi frontend sửa T5.61, QA sẽ bỏ expectedFailure sau review. Để xem assertion đúng còn lỗi mà không sửa file test, xoá cờ `__unittest_expecting_failure__` ở các method test_H* trong tiến trình test rồi chạy suite.
+
+Cập nhật sau T5.61 main89aed84: QA đã bỏ4expectedFailure, giữ nguyên assertion;10/10PASS. Mô tả kết quả sai phía trên là lịch sử của e2467b5, không phải kết luận về main đã sửa.

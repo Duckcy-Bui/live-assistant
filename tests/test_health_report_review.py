@@ -51,25 +51,21 @@ class HealthReportControls(unittest.TestCase):
         self.assertEqual((r['sessions'],r['session_active_s']),(1,10))
 
 class HealthReportKnownGaps(unittest.TestCase):
-    @unittest.expectedFailure
     def test_H01_daily_time_splits_continuous_session_at_midnight(self):
         a=report_day(FIXTURE/'midnight','2026-10-23')
         b=report_day(FIXTURE/'midnight','2026-10-24')
         self.assertEqual((a['session_active_s'],b['session_active_s']),(60,60))
         self.assertEqual(a['session_active_s']+b['session_active_s'],120)
 
-    @unittest.expectedFailure
     def test_H02_restart_after_midnight_detects_unclosed_prior_process(self):
         r=report_day(FIXTURE/'midnight-restart','2026-10-24')
         self.assertEqual(r['unclean_restarts'],1)
 
-    @unittest.expectedFailure
     def test_H03_distinct_ports_are_not_unclean_restart_and_do_not_duplicate_sessions(self):
         r=summarize(load('parallel-ports.jsonl'))
         self.assertEqual(r['unclean_restarts'],0)
         self.assertEqual((r['sessions'],r['session_active_s']),(2,40))
 
-    @unittest.expectedFailure
     def test_H04_corrupt_metadata_does_not_crash_or_emit_nonfinite_totals(self):
         r=report_day(FIXTURE/'malformed','2026-10-23')
         self.assertEqual(r['bad_lines'],3)
