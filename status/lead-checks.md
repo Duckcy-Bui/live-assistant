@@ -222,3 +222,4 @@
 - 13:32 T5.65 c8c3c28 sửa vừa/thấp (mốc chặn dùng chung). Chờ ui-copy bổ sung; gộp sau G2 + smoke.
 - 13:33 voice kiểm lại T5.65 c8c3c28: ĐẠT (28/28 + 10/10).
 - 13:33 T5.68 d2bbda4 giữ sau G2; giao voice T5.71 wer_compare.
+- 13:34 gộp T5.69 8d68a43 + status/owner-questions-g3.md (đề xuất a, chưa duyệt). T5.57: thêm fallback_tried theo lượt (brain + frontend).

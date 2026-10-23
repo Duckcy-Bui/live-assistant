@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:23:20 +0700.
+Cập nhật: 2026-10-23 13:34:18 +0700.
+
+## T5.69 xong, tiếp câu chữ T5.65 bổ sung (2026-10-23 13:34:18 +0700)
+
+- Commit **7ef9c4860026054f229a9278b9b0ebb1e91452d5**, chỉ **docs/spec/g3-g4-status.md**. Pin main **c9a64dbe4748bb3f9ff4e9b4405de034bc252e9e**. T5.66 source d5cb19f đã pick19c3b5c; T5.41source6d15360→6cf13a3; T5.4218a624c và T5.5874b141d thuộc pin. Không lấy sourcehash chưa ancestor làm không gộp; đã đối chiếu cherry-pick -x.
+- Cập nhật số 24/24 chen p90 364ms, trang/loa UNRUN; VieNeu110–137ms/~0,12s; Enter40 p50 4,02s/p905,19s/9/40≤3,5; headerp502,94s; im20/20≤3,5 tớiTTS_OUT. Giữ mốc máy chủ/giả khácL21, lịch sử160 khácmain240, không gộpEnter/im. Chi phí1420–2354đ/h là ngoại suy nhịp240, chưa60phút nghiệm thu.
+- File điều phối **/home/duckcy/work/live-assistant/status/owner-questions-g3.md**, **không commit**: 4lựa chọn a giữ/tối ưu, b hedge sớm, c lấy im lặng chính, d xin nớiEnter≤6s. Một đềxuấta có lýdo, **chưa duyệt**. Chi phí b giảđịnh mỗi requestthêm tốn bằng trungbình1lượtH/I: thêm50%request≈710–1177đ/h,100%≈1421–2354; chưa phải giárequest hoặc trần bảo đảm. Không tựđổi ngưỡng/chọncáchdễđạt.
+- Kiểm39link/nhãn/sốCSV60hàng/4pin trên main/giới hạn/phạmvi/diff/show đạt. Worktree sạch;0đ, không API/GPU/8770/Firefox/testnặng, giữmáyyên13:13.
+- Tiếp theo giao13:29 **bổ sung ui-copy22** theo frontend **17e1e7e**: mấtkết nối/chưa chắc đãghi/write_failed/duplicate và khoảngquênNghỉ tựchặn. Hashriêng, chỉdocs. **T5.70:** đã duyệt nguyênvăn B 8từ cóngoạilệ ưu tiênđúngnghĩa, chỉthaycâuhiệncó; A/promptmain giữnguyên, cùngđiềukiện, planchưaGO. Chưa sửaprompt/code hoặc chạygì.
+- Gửi lead hashT5.69 và filecâuhỏi để leadtựcommit/trìnhowner; sauđó làm ui-copy. Kiểm nhẹ: `git show --check 7ef9c48`.
 
 ## Câu chữ T5.57 xong (2026-10-23 13:23:20 +0700)
 

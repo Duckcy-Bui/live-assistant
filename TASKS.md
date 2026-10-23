@@ -175,7 +175,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.66 | GĐ3: tách ngân sách câu đầu ≤3,5 s từ H/I (turn_final→request→header→chữ đầu→hết câu đầu→TTS_OUT), p50/p90 + đề xuất giảm | la-brain | Báo cáo + hash | done (d5cb19f, offline 60 lượt) |
 | T5.67 | GĐ4: script QA một dòng/ngày (phút thật, lượt, cứu tay, tự phục hồi, lỗi, tiền, trạng thái) từ health+turns+trial; Q1–Q5 là tham số chưa chốt | la-qa | Fixture test + hash | doing |
 | T5.68 | GĐ3: lượt Enter dùng lại STT tạm khi sau đó chỉ có im lặng (tiết kiệm ~0,5 s), quy tắc an toàn + test giả | la-voice | Thiết kế + test + hash | xong (d2bbda4): Enter đã dùng lại STT tạm, 495 ms là thời gian bản tạm; gộp sau G2 |
-| T5.69 | Cập nhật g3-g4-status theo T5.41/42/58/66; status/owner-questions-g3.md về mục tiêu câu đầu ≤3,5 s | la-po | Docs + hash | doing |
+| T5.69 | Cập nhật g3-g4-status theo T5.41/42/58/66; status/owner-questions-g3.md về mục tiêu câu đầu ≤3,5 s | la-po | Docs + hash | done (7ef9c48 → main 8d68a43; status/owner-questions-g3.md) |
 | T5.70 | Plan A/B 'câu đầu ngắn' (prompt) + gộp probe T5.40 cho lần đo trả tiền sau G2; chữ prompt la-po duyệt | la-brain | Plan + hash | doing |
 | T5.71 | wer_compare.py: so hai lần WER owner (tổng/hồ sơ/đọc lại/capture_volume/từ kỹ thuật/câu đổi), chỉ mã câu và số | la-voice | Test fixture + hash | doing |
 | T4.94 | L-43/L-48/L-49: lần đo H ce59367, Haiku5.5 thường/heavyHaiku4.5, giá Max; 22 guidance cap1000 rồi10 limits cap600, coral/fresh/JPEG90, chốt shop sau shutdown | la-qa + la-po | Báo cáo, trace, đối soát, bài chấm | review 8cf6fee +773c968: đủ32+4prelude/102ACK; guidance1>6s/N02; shop213.122đ ledger229.4143đ; guidance +10.81% chưa đạt,limits−0.01%;cleanup09:36:31;chờ PO/T4.96 |

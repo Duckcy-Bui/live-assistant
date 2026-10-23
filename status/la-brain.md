@@ -210,3 +210,5 @@
 - 2026-10-23T13:24:26+07:00: DONE T5.66 d5cb19fd6b6072fec65e9b20131783003d8eca21: 60 lượt H/I, 12 input SHA/trace checked; report + CSV + JSON, stdlib offline. START T5.57 bổ sung contract theo lead13:19/13:23; giữ máy yên.
 
 - 2026-10-23T13:30:20+07:00: DONE bổ sung T5.57 5cfd897e7c31193230f259bd0c5f09c9995b31ae trên la-brain-t5.57 (parent f421eb1), source thắng/copy/catalog, 47 test+31 subtest và equivalence2 test/13 ca PASS. Cờ tắt, chưa gộp, máy yên.
+
+- 2026-10-23T13:34:25+07:00: START T5.70 plan A/B câu đầu ngắn trên nhánh riêng la-brain-t5.70 từ main; chờ la-po duyệt chữ. Docs only, không API/GPU/app. T5.40 bổ sung docs hedge/cache92bacec, chưa chạy probe.
