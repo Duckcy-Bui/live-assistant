@@ -430,3 +430,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Hash 279e22010884f26a4e5842f71c68e3b1440cbc14 tiếp5cfd897, la-brain-t5.57. fallback_tried bool trong assistant_done/cost.last/rows khi enabled; OR mọi revision của lượt từ attempt_start, kể cả discarded; denied trước start false; không phụ thuộc notice; OBS run turn muộn vẫn giữ. MEM/OBS done dùng cùng helper nguồn thắng/tried. Cờ tắt bỏtrường.
 - 11test+5sub PASS2,07s (metadata+off-equivalence13/13);2test OBS/MEM path PASS0,42s. Không app/API/GPU/8770. T5.57 vẫn HOLD trướcG2.
 - TiếpT5.70 plan; T5.40 docs bổsung92bacec chưagộp/probechưaGO.
+
+### 2026-10-23T13:43:10+07:00 — T5.73 cache trên fallback đã gỡ xung đột
+- Nhánh la-brain-t5.40-on-t5.57, từ279e220. Cherry-pick -x46002cb thành5dbdb6f, gỡ2conflict runtime.py/SCHEMA bằng giữ đủfallback validation/binding/circuit rồi catalog/prefix trướcpartialAsyncProvider; schemas giữ2mục. CP92bacec thànhbe3c8b156fd8f7d2e27d069e43fe455f1a9b8289. Cờcachefalse/fallbackfalse giữ nguyên. Không sửa worktreefrontend/main.
+- Lệnh CUDA_VISIBLE_DEVICES= venvchung -m pytest -q server/brain/test_fallback_off_equivalence.py server/brain/test_prompt_cache.py --tb=short:6test+9sub PASS1,48s;corpus13/13khớp. gitdiffcheck/statussạch. Gửi frontend2hash5dbdb6f+be3c8b1 đểpick sau279e220; không pick46002cb cũ.
+- T5.70 WIP93d0aeb ởnhánhla-brain-t5.70, manifest30cặp (15AB/15BA), chưaMarkdown/chưaPOduyệt. Tiếpdocsplan sauưu tiên này. Máy yên, khôngAPI/GPU/8770/Firefox/app/testnặng.

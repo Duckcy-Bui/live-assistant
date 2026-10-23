@@ -257,3 +257,5 @@
 2026-10-23T13:10:36+07:00 — XONG auditDOMdd75249,33NodePASSoffline;health10/10PASSđãgộpmain. Đãgửilead/handoff;giữmáyyênkhôngGPU/API/Firefox, chờGO/SID/beforemới.
 
 2026-10-23T13:11:22+07:00 — BẮT ĐẦU T5.67 offline theo lead13:10: tổng hợp1dòng/ngàyGĐ4 từhealth/turns/trial, fixturegiả. Đọc specmục4 vàhỏi frontend schemaT5.65. Q1–Q5tham sốchưachốt, thiếu nguồnkhôngsuy0/đạt. KhôngGPU/8770/API/GET/Firefox/testnặng; codebench/tests,coordmain.
+
+2026-10-23T13:46:11+07:00 — XONG T5.67 offline: e4697bc + bddbfb5 (cần cả2commit). bench/g4_daily.py + T5.67-NOTES.md; fixture5nguồn/SHA; 30unitCPU thuầnPASS0,046s dưới OFFLINE_GUARD+auditcấmsocket/Popen. MặcđịnhQ1–Q5chưachốt; thiếu nguồn/đốisoát/coverage=NULL/UNRUN/chưađủbằngchứng. Không API/GPU/8770/GETusage/Firefox/testnặng; giữmáyyên13:13, mọiđothậtcònUNRUN. Gửi lead/POreview, khôngtựnghiệmthu.

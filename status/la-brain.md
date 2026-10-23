@@ -214,3 +214,5 @@
 - 2026-10-23T13:34:25+07:00: START T5.70 plan A/B câu đầu ngắn trên nhánh riêng la-brain-t5.70 từ main; chờ la-po duyệt chữ. Docs only, không API/GPU/app. T5.40 bổ sung docs hedge/cache92bacec, chưa chạy probe.
 
 - 2026-10-23T13:37:14+07:00: DONE T5.57 fallback_tried 279e22010884f26a4e5842f71c68e3b1440cbc14;11test+5sub và2test đườngOBS/MEM PASS, off13/13 giữ. Cờ tắt, khôngAPI/GPU. Tiếp planT5.70.
+
+- 2026-10-23T13:43:10+07:00: DONE T5.73 phần brain: la-brain-t5.40-on-t5.57 be3c8b156fd8f7d2e27d069e43fe455f1a9b8289, nền279e220, CP46002cb→5dbdb6f và92bacec→be3c8b1; giữ fallback+cache. Off-equivalence13/13 +prompt_cache:6test+9sub PASS1,48s. KhôngAPI/GPU/app.

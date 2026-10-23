@@ -233,3 +233,6 @@
 - 13:41 T5.72 xong, đưa vào nhánh gom sau G2 (đổi chữ đọc TTS).
 - 13:41 T5.73 xung đột T5.40×T5.57 (runtime.py/SCHEMA.md) → brain rebase T5.40 lên 279e220.
 - 13:42 T5.72 thêm 7fc7024; báo frontend.
+- 13:43 brain rebase T5.40: 5dbdb6f + be3c8b1 (off-equiv 13/13); báo frontend.
+- 13:46 G2 hỏi đáp: GO trần 3.000đ, usage-before data/acceptance/g2-20261023-134558 13:45:59; WER đo lại 9,5% ĐẠT (data/wer/20261023-134047-owner.json, mức thu 50%). Lead SIGTERM pytest la-post-g2 (263278, 265149, bắt đầu 13:41) vì la-frontend kẹt lệnh, không nhận tin dừng.
+- 13:47 cron: không test nào chạy, 8770 chưa mở (chủ dự án chưa bật app). Team giữ máy yên cho G2 hỏi đáp.

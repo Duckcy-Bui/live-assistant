@@ -180,3 +180,4 @@
 2026-10-23 13:37 bắt đầu T5.72: bộ test cắt câu đầu (số, đơn vị, viết tắt, URL, tên file)
 2026-10-23 13:41 T5.72 xong: 2de7a42 (sửa cắt cứng sau số + đọc nhóm nghìn bằng khoảng trắng), 6a94128 (bộ test hiện trạng 19 ca); 134 pass; đã báo la-lead. Đã báo la-frontend pick T5.68 = 50ff445 + 8bb6a9a
 2026-10-23 13:41 T5.72 review: thêm 7fc7024 (test + chú thích rủi ro '3 100'); bộ gom sau G2: 2de7a42, 6a94128, 7fc7024; đã báo la-lead
+2026-10-23 13:46 nhận lệnh dừng cho G2 hỏi đáp (la-lead 13:46): không có tiến trình nào của la-voice đang chạy; chỉ đọc file và viết docs tới khi la-lead báo xong
