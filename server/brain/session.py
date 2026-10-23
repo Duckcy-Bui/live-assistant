@@ -66,6 +66,7 @@ class Draft:
     finished: bool = False
     frame_checked: bool = False
     frame_unavailable: bool = False
+    vision_state: str | None = None
     frame_key: tuple | None = None
     previous_frame_key: tuple | None = None
     cost_run: object = None
@@ -312,7 +313,8 @@ class BrainSession(CommandRuntime):
                    ev.get('from_partial_revision') == d.event.get('revision') and
                    ev.get('profile_epoch') == d.event.get('profile_epoch') and
                    normalized(ev['text']) == normalized(d.text) and
-                   d.frame_checked and d.image == self._frame(check_age=False) and
+                   d.frame_checked and d.vision_state == self.ctx.controls.get('vision') and
+                   d.image == self._frame(check_age=False) and
                    (not self.policy.frame_change_hint or
                     d.frame_key == self._frame_key(self.ctx.latest_frame(), d.profile)))
         if not matches:
@@ -404,7 +406,17 @@ class BrainSession(CommandRuntime):
             return ''
         return 'Ảnh giống lượt trước' if current == previous else 'Ảnh hiện tại khác ảnh lượt trước'
 
+    @staticmethod
+    def _frame_status(d):
+        if not d.frame_unavailable:
+            return ''
+        state = {'paused': 'Nhìn đang tạm dừng. ', 'off': 'Nhìn đang tắt. '}.get(d.vision_state, '')
+        return state + 'Không có ảnh hiện tại.'
+
     async def _refresh_frame(self, d):
+        # Fail closed cả khi paused/off: ảnh và xác nhận của lượt trước không phải nguồn hiện tại.
+        d.image, d.frame_key = None, None
+        d.frame_unavailable = True
         if self.ctx.active and self.ctx.controls.get('vision') == 'on':
             # L-26: từng draft xin xác nhận riêng. Huỷ _run cũng huỷ wait; không chặn voice events.
             try:
@@ -418,6 +430,7 @@ class BrainSession(CommandRuntime):
             if d.image is not None and d.local_reply is None:
                 self.observer.mark_question_frame(frame, d.profile)
             d.frame_unavailable = d.image is None
+        d.vision_state = self.ctx.controls.get('vision')
         d.frame_checked = True
         if d.promoted and d.local_reply is None:
             self._last_question_frame = d.frame_key
@@ -445,11 +458,18 @@ class BrainSession(CommandRuntime):
                 await text(reply)
             else:
                 await self._refresh_frame(d)
-                prompt = ('Không có ảnh hiện tại.\n' + d.text) if d.frame_unavailable else d.text
+                status = self._frame_status(d)
+                prompt = status + '\n' + d.text if status else d.text
+                system = d.profile.system_prompt
+                if d.frame_unavailable:
+                    system += ('\n\n' + status + ' Mô tả màn hình trong lịch sử chỉ thuộc lượt trước, '
+                               'không xác nhận màn hình hiện tại. Nếu câu hỏi cần nhìn màn hình, '
+                               'hãy nói rõ chưa thể xác nhận và đề nghị người dùng tiếp tục nhìn '
+                               'hoặc mô tả nội dung; không suy đoán từ màn hình cũ.')
                 hint = self._frame_hint(d)
                 if hint:
                     prompt = hint + '\n' + prompt
-                d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
+                d.result = await self.engine.generate(prompt, on_text=text, system=system,
                                                       image=d.image, history=context,
                                                       heavy=d.heavy, budget=d.gate, policy=d.engine_policy)
             d.speech.end()

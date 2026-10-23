@@ -41,6 +41,15 @@ Loader profiles theo L-08: system.md + hai xuống dòng + prompt riêng. initia
 
 L-26: mỗi khi mở draft hoặc bản final mới, brain gọi ctx.request_frame và chờ tối đa2000ms. Trang trả khung mới hoặc unchanged; unchanged cập nhật last_confirmed_mono. Không có ACK thì request LLM không kèm ảnh và có lời “Không có ảnh hiện tại”; vision pause/off không xin và không gửi ảnh. Promote draft đã mở không xin lại và không làm mới deadline.
 
+T4.97/L02: pause/off hoặc không có xác nhận khung của lượt này luôn gửi `image=None`;
+không dùng ảnh cache như màn hình hiện tại. Prompt ghi trạng thái “Nhìn đang tạm dừng”/
+“Nhìn đang tắt” (nếu có) và “Không có ảnh hiện tại”. System prompt nhắc mô tả màn hình
+trong lịch sử chỉ thuộc lượt trước, không xác nhận trạng thái hiện tại; nếu cần nhìn
+thì yêu cầu tiếp tục nhìn hoặc mô tả nội dung, không đoán từ ảnh cũ. Không lưu các
+chỉ dẫn trạng thái này vào history. `unchanged` khớp request vẫn là xác nhận hợp lệ
+(L-26), không bị coi là thiếu ảnh chỉ vì không upload byte mới. Promote chỉ dùng
+lại draft nếu trạng thái nhìn vẫn khớp lúc soạn.
+
 Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ảnh cache mới nhất**. unchanged phải khớp request và phiên chia sẻ mới được xác nhận; không tạo ảnh nếu cache không có. Transport sở hữu last_confirmed_mono và thời điểm nhận ảnh. Brain không lưu ảnh vào history, trace hoặc đĩa. Vision pause/off phải gọi brain.on_client với controls vision=paused/off để huỷ cả request đang giữ snapshot; chỉ xoá cache transport là chưa đủ. Disconnect/stop cũng huỷ. Byte đã gửi upstream không thu hồi được.
 
 T4.41 (ứng viên B chờ đo): config đặt `brain.policy.frame_change_hint=true` theo lead 23/10 01:57; mặc định trong code khi thiếu khoá vẫn false. Khi bật, câu hỏi gửi LLM được thêm đúng một dòng `Ảnh hiện tại khác ảnh lượt trước` hoặc `Ảnh giống lượt trước`, dựa vào `(Frame.epoch, Frame.seq)` của ảnh hiện tại đã được xác nhận và lượt hỏi LLM đã chốt gần nhất trong cùng hồ sơ. ACK unchanged hợp lệ giữ nguyên cặp này; epoch đổi dù seq trùng vẫn là khung khác. Đây là tín hiệu metadata, không phải kết luận phân tích pixel. Lượt đầu, thiếu metadata, không có ảnh được xác nhận, hoặc khác hồ sơ thì không thêm dòng. Bản soạn bị bỏ không đổi mốc; các revision cùng lượt so với cùng mốc trước đó, promote mới cập nhật mốc. Stop/disconnect xóa mốc. Chỉ giữ cặp số và ID hồ sơ trong RAM, không giữ/gửi thêm ảnh cũ, không thêm gợi ý vào transcript/history. Khi bật cờ, promote còn kiểm cặp metadata của ảnh để tránh dùng lại bản soạn từ nguồn khác có byte ảnh giống nhau.

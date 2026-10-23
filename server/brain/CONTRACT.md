@@ -39,6 +39,15 @@ Loader profiles theo L-08: system.md + hai xuống dòng + prompt riêng. initia
 
 L-26: mỗi khi mở draft hoặc bản final mới, brain gọi ctx.request_frame và chờ tối đa2000ms. Trang trả khung mới hoặc unchanged; unchanged cập nhật last_confirmed_mono. Không có ACK thì request LLM không kèm ảnh và có lời “Không có ảnh hiện tại”; vision pause/off không xin và không gửi ảnh. Promote draft đã mở không xin lại và không làm mới deadline.
 
+T4.97/L02: pause/off hoặc không có xác nhận khung của lượt này luôn gửi `image=None`;
+không dùng ảnh cache như màn hình hiện tại. Prompt ghi trạng thái “Nhìn đang tạm dừng”/
+“Nhìn đang tắt” (nếu có) và “Không có ảnh hiện tại”. System prompt nhắc mô tả màn hình
+trong lịch sử chỉ thuộc lượt trước, không xác nhận trạng thái hiện tại; nếu cần nhìn
+thì yêu cầu tiếp tục nhìn hoặc mô tả nội dung, không đoán từ ảnh cũ. Không lưu các
+chỉ dẫn trạng thái này vào history. `unchanged` khớp request vẫn là xác nhận hợp lệ
+(L-26), không bị coi là thiếu ảnh chỉ vì không upload byte mới. Promote chỉ dùng
+lại draft nếu trạng thái nhìn vẫn khớp lúc soạn.
+
 Trang chỉ upload khi ảnh đổi, nhưng **mỗi lượt hỏi vẫn kèm ảnh cache mới nhất**. unchanged phải khớp request và phiên chia sẻ mới được xác nhận; không tạo ảnh nếu cache không có. Transport sở hữu last_confirmed_mono và thời điểm nhận ảnh. Brain không lưu ảnh vào history, trace hoặc đĩa. Vision pause/off phải gọi brain.on_client với controls vision=paused/off để huỷ cả request đang giữ snapshot; chỉ xoá cache transport là chưa đủ. Disconnect/stop cũng huỷ. Byte đã gửi upstream không thu hồi được.
 
 ## 4. Model, hedge và deadline
