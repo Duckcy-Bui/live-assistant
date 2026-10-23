@@ -536,3 +536,4 @@
 - 21:59 app mới pid 122742; settings.json chủ dự án đặt Haiku 4.5 + Thùy Dung (21:41) → đề nghị đổi lại Haiku 5.5 trước G2 bù.
 - 22:03 G2 bù: Nguồn hiện 'Primary Monitor · 1920×1042' nhưng xem trước chỉ có viewer, 1042 = cao cửa sổ phóng to (màn 1080 − thanh GNOME) → chấp nhận là chia sẻ cửa sổ; nhãn track Firefox gây hiểu nhầm → backlog frontend sau buổi.
 - 22:05 cron: G2 bù đang chạy với chủ dự án; team đóng băng, 0 pytest.
+- 22:08 watchdog: qa giao theo dõi thụ động buổi G2 bù; voice/frontend không thấy thông báo quota (đóng băng).
