@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "baseline": "33dd7e7d2cd2517bac85fdfecebac1355ecdc4ab",
+  "candidate": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+  "recorded_at": "2026-10-23T18:32:49+07:00",
+  "mode": "CPU and Firefox headless, fake brain/voice, no paid API/GPU",
+  "status": "TESTS_PASS_WITH_FILTER_P2",
+  "cpu_source_inheritance": {
+    "server/brain": {
+      "tree": "8e651e4125eddd67c7b3ea02d8a8615dd3a9ab76",
+      "same_as_baseline": true,
+      "passed": 387,
+      "subtests_passed": 350
+    },
+    "server/voice": {
+      "tree": "bc98aff04436169c0fbf6f6d1902cddc14d812c4",
+      "same_as_baseline": true,
+      "passed": 393,
+      "skipped": 1,
+      "deselected_gpu": 4
+    }
+  },
+  "raw_dir": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-run",
+  "raw_sha256": {
+    "brain.log": "4f762877cc1a3cf384122fcf6f7c886d2530470f2155bda2db58338e8b2c8f35",
+    "app-corrected.log": "48f9e68d0e67364c40e1d99853ec5e8b1820cd7ac4857de531d5125d35cb571e",
+    "voice-corrected.log": "fc01bcb0f4078bc2b4da1a406d3e20b809995610136bb85a7848483f5fe5f901",
+    "qa-corrected.log": "d6e6fcfc90917a8c089ffd32f99875a65cb46b06dcb81a7af0f545fadafca3fc",
+    "app-final-corrected.log": "83a3efe72a74f0c796ca549c43428737da486977eaf04a49d84ac950aa4bbfb0",
+    "qa-final-corrected.log": "8ec5accad72fa78f3b1dcea8e883384547251f8d885aec63ee473c32191fb0e8",
+    "node-final.log": "f34ba2c97508de6ff9cb0f2fb04f5eef9cb5c6ae0d6ecd37f2808e920ad89de6",
+    "mini-final.log": "5b0ed168cc86faee4f7613dac6be864e0845c41949c4b68800b6442dcb591e52",
+    "filter_probe.mjs": "c46bf9a17c8ffa36f7dbe59ffc42e544b2e4108cfca83b8d0804c513672bebdd",
+    "filter_probe.json": "54f8ec1dfde9081c7f14d4b8e78f493737b7d526d58c82f425188e44c1988aec",
+    "edge-final.mjs": "c9a9cd0f51b309c621eab577908b85193aa0d391cff7817077316d3bb3fece33",
+    "edge-final.json": "759328ddac82573b04cafffaf4052c35f7b609883778af958195ef13ce3d243b",
+    "late-text-final.mjs": "1a6141d01bcfab9f4cc1f370cfa5d6a5bac0523e3f8deaefe49e2d720984d432",
+    "late-text-final.json": "732669297d8d58fffb3c7b54e22d92504f7ce7f80e62c9b6aa3f4c0e3ddb6c16",
+    "privacy-final.mjs": "31336715e1377d9e08e976f9498afa3f9469bc014767d1ac024415042d3632c2",
+    "privacy-final.json": "09a2a362c0c8141305981e8d6bd8bf2afe04c0aac128e32437c70094e1a3868e",
+    "run_cpu.py": "592a60767ec2c5925152799d482537b9e6d72429e3b5b1298ed3903167b21e62",
+    "run_cpu_corrected.py": "328e91406a30dd9fd534410f768305d3d0880892a9f728ce8288474e13a731a7",
+    "run_cpu_final.py": "d7b19bddd0d3ae7f64624a5d7b3ff910036eafd1b4bc52a61296759f47bfc893",
+    "run_smokes_final.py": "71a9a3df742adfe8ea48f975fe733deb0881f269b814dc728097b263151a210f",
+    "guard-v1.py": "6ba4c2ed6eae88980b3f307e118b89a252a64398acc7debe2e96e3bd12bbc228",
+    "guard-v2.py": "7af864f5d3c262edf4a531c57c1afe43a83407ee0c9309340327a4afdacf58c2",
+    "guard/sitecustomize.py": "d894e5197ab35e4dde3d6d276717383b234b42a2a2ee98568b3d58767518d9ae",
+    "guard-keys/sitecustomize.py": "0f835e4154b8da31b1fb57df43f8128da5dd614ae3e4e4c123083b79bcd5a44b",
+    "ws-final.log": "57335b5d481b972789fade4e9ae1b9accc4f1b55bd1dbc85eb8dc6c20428212b"
+  },
+  "filter_review": {
+    "pin": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+    "mode": "CPU actual production regex/filter source only",
+    "preserves_before_window": true,
+    "results": [
+      {
+        "id": "expected_connect",
+        "should_remove": true,
+        "removed": true,
+        "ok": true
+      },
+      {
+        "id": "expected_reload",
+        "should_remove": true,
+        "removed": true,
+        "ok": true
+      },
+      {
+        "id": "other_port",
+        "should_remove": false,
+        "removed": true,
+        "ok": false
+      },
+      {
+        "id": "other_endpoint",
+        "should_remove": false,
+        "removed": true,
+        "ok": false
+      },
+      {
+        "id": "other_error_with_substring",
+        "should_remove": false,
+        "removed": true,
+        "ok": false
+      },
+      {
+        "id": "unrelated",
+        "should_remove": false,
+        "removed": false,
+        "ok": true
+      }
+    ]
+  },
+  "pip_edges": {
+    "pin": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+    "mode": "CPU mocks only",
+    "closed": [
+      {
+        "id": "SYNC_REJECTION",
+        "popup_attempts": 1,
+        "kieu": "popup",
+        "error_recorded": "NotAllowedError"
+      },
+      {
+        "id": "CLOSE_DURING_LOAD",
+        "via": "pagehide",
+        "callback_calls": 1,
+        "promise_settled": true,
+        "handle_daDong": true,
+        "popup_attempts": 0,
+        "late_conMo": false,
+        "timers_remaining": 0
+      },
+      {
+        "id": "CLOSE_DURING_LOAD",
+        "via": "closed_poll",
+        "callback_calls": 1,
+        "promise_settled": true,
+        "handle_daDong": true,
+        "popup_attempts": 0,
+        "late_conMo": false,
+        "timers_remaining": 0
+      },
+      {
+        "id": "LOAD_ERROR_POPUP_AND_POLL_CLEANUP",
+        "pip_closed": 1,
+        "popup_opened": 1,
+        "pip_callback": 0,
+        "popup_callback": 1,
+        "poll_ms": 500,
+        "timers_remaining": 0
+      }
+    ]
+  },
+  "late_text": {
+    "pin": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+    "mode": "CPU mock response.text and DOM only",
+    "fixed_note": {
+      "closed_while_response_text_pending": true,
+      "parse_after_close": 0,
+      "head_and_body_append_after_close": 0,
+      "eventual_gan_guard_error": "đã đóng",
+      "scope": "closed before parse; no template DOM writes"
+    }
+  },
+  "privacy_mock": {
+    "pin": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+    "mode": "CPU fake DOMParser/document/channel with actual mini.html + napVaoPip + gan",
+    "privacy": {
+      "main_document_not_read": true,
+      "fetch": [
+        {
+          "url": "http://127.0.0.1:8778/mini.html",
+          "options": {
+            "credentials": "same-origin"
+          }
+        }
+      ],
+      "css": "http://127.0.0.1:8778/mini.css",
+      "imported_nodes": [
+        "main"
+      ],
+      "scripts_removed": 1,
+      "wire_private_sentinels": false,
+      "first_sentence": "Câu đầu.",
+      "interrupted_label_separate": true,
+      "pagehide_closed_sink": true
+    }
+  },
+  "cpu_final": [
+    {
+      "name": "app-final",
+      "start": "2026-10-23T18:26:32+07:00",
+      "end": "2026-10-23T18:27:41+07:00",
+      "exit": 0,
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "server/app/tests",
+        "-m",
+        "not gpu and not live_api",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "pythonpath=/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-final-2fd0b6e",
+        "--basetemp=/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-final-2fd0b6e/tests/.premerge-app-final-tmp"
+      ]
+    },
+    {
+      "name": "qa-final",
+      "start": "2026-10-23T18:27:41+07:00",
+      "end": "2026-10-23T18:28:23+07:00",
+      "exit": 0,
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "-m",
+        "not gpu and not live_api",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "pythonpath=/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-final-2fd0b6e",
+        "--basetemp=/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-final-2fd0b6e/tests/.premerge-qa-final-tmp"
+      ]
+    }
+  ],
+  "smokes": [
+    {
+      "name": "node-final",
+      "start": "2026-10-23T18:28:39+07:00",
+      "end": "2026-10-23T18:29:07+07:00",
+      "exit": 0,
+      "files": 23
+    },
+    {
+      "name": "mini",
+      "root_revision": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+      "start": "2026-10-23T18:29:07+07:00",
+      "end": "2026-10-23T18:29:16+07:00",
+      "port": 8780,
+      "exit": 0,
+      "timeout": false,
+      "group": 973760,
+      "leftover_before_cleanup": [],
+      "group_cleanup_sigterm": false,
+      "leftover_after_cleanup": [],
+      "port_empty_after": true
+    },
+    {
+      "name": "ws",
+      "root_revision": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+      "start": "2026-10-23T18:29:16+07:00",
+      "end": "2026-10-23T18:31:01+07:00",
+      "port": 8781,
+      "exit": 0,
+      "timeout": false,
+      "group": 974510,
+      "leftover_before_cleanup": [],
+      "group_cleanup_sigterm": false,
+      "leftover_after_cleanup": [],
+      "port_empty_after": true
+    }
+  ],
+  "premerge_disposition": "PiP checks pass; console filter scope P2 remains on pinned candidate",
+  "cleanup_ports_8780_8789_empty": true,
+  "tracked_source_clean_after": true
+}
