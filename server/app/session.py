@@ -278,6 +278,7 @@ class AppSession:
         self._req_obs: dict[int, dict] = {}     # id frame_request → bộ ba brain yêu cầu (có thể rỗng)
         self._req_reason: dict[int, str] = {}   # id frame_request → reason
         self._req_turn: dict[int, int] = {}     # T5.76: id frame_request → lượt (tham số turn, không có thì lượt mới nhất)
+        self._turn_req: OrderedDict[int, int] = OrderedDict()   # lượt → id frame_request user_spoke gần nhất
         # T5.76: các lần trang trả lời frame_request lý do user_spoke: khung mới (FRAME_IN) hay khung cũ được xác nhận
         # (frame_unchanged). Dùng để ghi frame_fresh/frame_age_ms vào log từng lượt.
         self._frame_replies: deque[dict] = deque(maxlen=50)
@@ -336,14 +337,18 @@ class AppSession:
         now_ms, now = P.now_ms(), time.monotonic()
         # Tuổi khung tính từ lúc trang chụp (captured_ms, đã quy giờ máy chủ); thiếu thì từ lúc máy chủ nhận.
         goc = f.captured_ms if isinstance(f.captured_ms, (int, float)) else now_ms - (now - f.received_mono) * 1000
-        self._frame_replies.append({"at_ms": now_ms, "fresh": fresh, "turn": self._req_turn.get(rid), "frame_ms": goc})
+        self._frame_replies.append({"at_ms": now_ms, "fresh": fresh, "turn": self._req_turn.get(rid), "rid": rid,
+                                    "frame_ms": goc})
 
     def _frame_info(self, turn: int) -> dict:
         """T5.76 (review la-voice): khung của lượt = lần trả lời user_spoke CUỐI CÙNG được gắn với đúng lượt đó trước
         assistant_done: bản final, hoặc bản soạn được promote khi lượt chốt bằng im lặng (bản soạn sau cùng). Lần xin
         lúc speech_start của lượt sau gắn với lượt sau, nên nói chen không làm lệch lượt. frame_fresh: trang gửi khung
         mới (true) hay xác nhận khung cũ (false); frame_age_ms: lúc trả lời − lúc trang chụp khung. Không có thì null."""
-        r = next((x for x in reversed(self._frame_replies) if x["turn"] == turn), None)
+        # Chỉ lần trả lời của LẦN XIN CUỐI của lượt: lần xin cuối hết giờ (brain không có ảnh) thì null, không lấy
+        # khung của lần xin trước đó (vd lúc speech_start) — review la-voice.
+        cuoi = self._turn_req.get(turn)
+        r = next((x for x in reversed(self._frame_replies) if x["turn"] == turn and x["rid"] == cuoi), None)
         if r is None:
             return {"frame_fresh": None, "frame_age_ms": None}
         return {"frame_fresh": r["fresh"], "frame_age_ms": round(r["at_ms"] - r["frame_ms"], 1)}
@@ -386,6 +391,11 @@ class AppSession:
         # Lượt được cấp ngay lúc user.speech_start (next_turn), nên bản soạn và bản final của lượt N xin khung khi
         # self._turn đã là N; brain có thể truyền turn rõ ràng.
         self._req_turn[rid] = turn if isinstance(turn, int) and not isinstance(turn, bool) else self._turn
+        if reason == "user_spoke":
+            self._turn_req[self._req_turn[rid]] = rid
+            self._turn_req.move_to_end(self._req_turn[rid])
+            while len(self._turn_req) > self.MAX_TURNS_KEPT:
+                self._turn_req.popitem(last=False)
         await self.send({"type": "frame_request", "id": rid, "reason": reason, **want})
         try:
             return await asyncio.wait_for(fut, timeout)

@@ -109,3 +109,16 @@ def test_chi_tinh_user_spoke_va_turn_ro_rang(tmp_path):
     d = _dong(tmp_path)
     assert (d[1]["frame_fresh"], d[1]["frame_age_ms"]) == (None, None)
     assert d[7]["frame_fresh"] is True
+
+
+def test_lan_xin_cuoi_het_gio_thi_null(tmp_path):
+    """Lần xin lúc speech_start có khung, lần xin của bản final hết giờ (brain không có ảnh): không lấy khung lúc đầu."""
+    s = _phien(tmp_path)
+
+    async def t():
+        s.next_turn()
+        await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)))
+        assert await s.request_frame("user_spoke", timeout=0.05) is None        # trang không trả lời
+        await s.send({"type": "assistant_done", "turn": 1, "with_frame": False})
+    asyncio.run(t())
+    assert (_dong(tmp_path)[1]["frame_fresh"], _dong(tmp_path)[1]["frame_age_ms"]) == (None, None)
