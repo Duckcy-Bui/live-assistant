@@ -213,3 +213,5 @@
 - 2026-10-23 13:17:55 +0700 — BẮT ĐẦU hướng dẫn T5.65 theo giao13:16: bổ sung user-guide, theo ea7499d+cd95e0a/WS4.19/ui-copy22; ghi rõ chưa gộp, bật khung/ghi thời gian/cứu bằng tay/0 đã kiểm/trial local. Chỉ docs, hash riêng,0đ, giữ máy yên13:13.
 
 - 2026-10-23 13:19:14 +0700 — XONG hướng dẫn T5.65: 225371c991222db6ef046cb4883c476c4df5bb16, chỉ user-guide.md. Thêm mục lục/mục Cài đặt/mục Nhật ký dùng thử; code ea7499d+cd95e0a và WS4.19/ui-copy22, ghi rõ chưa gộp. Bật khung không cần Lưu cài đặt; Bắt đầu dùng thật/Nghỉ khác nút phiên, ẩn không dừng đếm, sáu loại cứu, xác nhận 0 đã kiểm, sự cố 300 ký tự và trial cục bộ có note người gõ + metadata, không hội thoại. Kiểm nhãn/link/mục lục/diff/show đạt; worktree sạch; 0đ, giữ máy yên 13:13. Lead gộp sau code + G2 theo giao 13:16.
+
+- 2026-10-23 13:20:13 +0700 — BẮT ĐẦU câu chữ T5.57: ui-copy mục mới cho llm_provider_fallback/warn, dấu theo lượt và tên nguồn ở Model; dự phòng tính chung trần ngày, cờ tắt không hiện. Chỉ docs, hash riêng,0đ, giữ máy yên13:13.

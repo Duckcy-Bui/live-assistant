@@ -170,3 +170,4 @@
 2026-10-23 13:13 nhận MÁY YÊN (la-lead 13:13): không GPU/8770/Firefox/API/test nặng; không có tiến trình nào của la-voice đang chạy; chờ việc offline
 2026-10-23 13:14 T5.58 đạt (la-lead cherry-pick lên main 74b141d); treo: nghe thử first_clause_min_chars 25→10 sau G2
 2026-10-23 13:16 T5.66: đã trả lời la-brain từ code (mốc first_sentence_ready/tts_first_byte, thứ tự dấu kết câu trước dấu phẩy, ranh giới số); không chạy gì
+2026-10-23 13:20 review T5.65 xong: chưa đạt (2 cao: trial.js khoá nút mãi khi mất tin; ws ok=true khi ghi lỗi), 2 vừa, 3 thấp; đã báo la-lead và la-frontend

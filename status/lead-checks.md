@@ -211,3 +211,4 @@
 - 13:18 voice review chéo T5.65, frontend review chéo T5.57 phần app (chỉ đọc, máy yên).
 - 13:19 po user-guide T5.65 225371c: giữ, gộp cùng T5.65 sau G2.
 - 13:19 review T5.57 (frontend): giữ llm_provider_fallback; giao brain (cost.last.provider, tên hiển thị, câu notice), po (ui-copy), frontend (contract).
+- 13:21 voice review T5.65: chưa đạt (2 cao: khoá nút khi mất tin, ok khi ghi lỗi) → frontend sửa 7 điểm. chmod data/logs 775→700.
