@@ -105,22 +105,68 @@ assistant_done giữ các trường ở cấp đầu: sentences_total, sentences
 
 ## 8. Tự quan sát T5.6 (mặc định tắt)
 
-Contract đã đối chiếu frontend `be24519`, WebSocket mục 4.14. `[brain.policy].observe=false` là master gate; mỗi phiên/kết nối bắt đầu `enabled=false`. Người dùng gửi `observe_set {enabled: bool, by: "page"}`; brain trả `observe_config`, không tự bật nghe/nhìn/chia sẻ. Đổi hồ sơ/disconnect/stop tắt lựa chọn; pause nguồn giữ lựa chọn nhưng bỏ baseline/candidate. Q1–Q4 trong observe-mode.md vẫn chờ duyệt; code không phải nghiệm thu hay quyền bật tính năng.
+Contract gốc đối chiếu frontend `be24519`, WebSocket mục 4.14; bổ sung T5.86 đã chốt với frontend ngày 23/10 lúc 15:01. `[brain.policy].observe=false` là master gate; mỗi phiên/kết nối bắt đầu `enabled=false`. Người dùng gửi `observe_set {enabled: bool, by: "page"}`; brain trả `observe_config`, không tự bật nghe/nhìn/chia sẻ. Đổi hồ sơ/disconnect/stop tắt lựa chọn; pause nguồn giữ lựa chọn nhưng bỏ baseline/candidate. Q1–Q4 đã duyệt theo L-38; tính năng vẫn tắt qua G2 theo L-41, code không thay nghiệm thu.
 
 ### Trang đo, brain quyết định xin ảnh
 
 `welcome.observe` và `observe_config` gồm available, enabled, paused_reason (null|budget|rate_limit), retry_at_ms (Unix ms server hoặc null), change_bp_min, small_total_bp_min, tile_bp_min, grid, stable_ms_min, stable_delta_bp, stable_samples, candidate_min_gap_ms; giá trị lấy từ `[brain.observe]` qua ObservePolicy. Trang giữ baseline xám thu nhỏ riêng với diff hội thoại. Lập baseline đầu hoặc sau nguồn/resize/resume/reset không gửi model.
 
 - `observe_candidate`: source_epoch, baseline_id, revision (số nguyên); change_bp so baseline, tile_max_bp trong lưới, stable_ms, visual_idle_ms (null nếu không đo được), visible, frame_seq, t_ms. Đổi đủ và đủ mẫu ổn định mới gửi, mỗi bộ ba tối đa một lần. Brain không dùng thao tác phím/chuột trên trang LA để suy người dùng kẹt ở cửa sổ chia sẻ.
-- `observe_invalidate`: bộ ba **mới**, reason changed|hidden|source; gửi ngay khi ảnh đổi tiếp/ẩn/đổi nguồn, không đợi ổn định. Brain hủy task cũ và bỏ kết quả tới muộn. Candidate mới thay việc cũ, không xếp hàng; quá 120 giây thì bỏ (đúng 120 còn hợp lệ).
-- Chỉ brain gọi `await ctx.request_frame("observe", timeout=…, source_epoch=…, baseline_id=…, revision=…)`. Frame mới dùng JSON frame_meta trước binary (req_id/frame_seq); unchanged mang metadata trực tiếp. Transport gắn Frame.observe chỉ khi req_id/seq/bộ ba khớp, thiếu metadata thì None, không tái dùng metadata cũ. Brain kiểm lại bộ ba, visible, tỷ lệ, ổn định, xác nhận mới ≤2 giây và ảnh cache đúng snapshot.
+- `observe_invalidate`: bộ ba **mới**, reason changed|hidden|source. Hidden/source hủy ngay; changed chỉ hủy khi đổi nội dung vượt cổng T5.86 ở dưới, không đợi ổn định. Brain hủy task cũ và bỏ kết quả tới muộn. Candidate mới thay việc cũ, không xếp hàng; quá 120 giây thì bỏ (đúng 120 còn hợp lệ).
+- Chỉ brain gọi `await ctx.request_frame("observe", timeout=…, source_epoch=…, baseline_id=…, revision=…)`. Frame mới dùng JSON frame_meta trước binary (req_id/frame_seq); unchanged mang metadata trực tiếp. Transport ghép đúng req_id/frame_seq; brain kiểm bộ ba, visible, tỷ lệ, ổn định, xác nhận mới ≤2 giây và ảnh cache đúng snapshot. Thiếu metadata thì None, không tái dùng metadata cũ.
 - Xét xong/bỏ/hủy: `await ctx.observe_reset(baseline_id, reason, source_epoch=…, revision=…)`. Trang chỉ reset nếu **cả ba** còn khớp; không xóa candidate mới hơn. `await ctx.set_observe(**config)` gửi cấu hình/ngưỡng/trạng thái.
+
+### T5.86 — so với đúng ảnh đã gửi model
+
+Giữ luật ổn định L-38: thay đổi giữa mẫu kế tiếp dưới 100 bp trong 2 giây
+(theo `stable_delta_bp`, `stable_ms_min`). Việc gửi khung do con trỏ di chuyển
+không tự đặt lại mốc ổn định hoặc hủy quan sát. Cổng đổi nội dung là
+`change >= change_bp_min OR (change >= small_total_bp_min AND tile >= tile_bp_min)`;
+mặc định **800 bp hoặc 100 bp và ô 2500 bp**, lấy từ config. Đo trực tiếp trên
+lưới `observe_config.grid` so với ảnh neo, không dùng `FRAME_IN.diff_bp` so
+khung liền trước, không cộng dồn các delta.
+
+`Frame.observe` thêm ba trường (JSON trên `frame_meta`/`frame_unchanged`,
+không đổi binary):
+
+```json
+{"candidate_ref":{"seq":7,"source_epoch":1,"baseline_id":2,"revision":3},
+ "candidate_change_bp":1,"candidate_tile_max_bp":100}
+```
+
+- Neo là **khung trả lời yêu cầu observe đầu tiên có bộ ba hiện tại khớp**,
+  tức ảnh thực sự đưa vào LLM; `observe_candidate.frame_seq` chỉ là gợi ý,
+  không phải neo. FRAME_IN mới neo vào seq đó, mẫu xám từ chính canvas vẽ
+  JPEG; lần lập neo mới trả 0/0. Nếu lần đầu trả unchanged, neo vào seq khung
+  cache và mẫu xám đã lưu khi gửi thành công khung đó, không lấy mẫu hiện tại.
+  Request lệch bộ ba không được lập neo.
+- Neo giữ nguyên qua recheck/user_spoke/khung tự gửi cho cùng bộ ba. Hai số
+  so mẫu hiện tại lúc trả với mẫu neo. Chưa có neo thì cả ba trường null.
+  Reset hợp lệ, invalidate, đổi nguồn/bộ ba hoặc tắt observe xóa neo. Trước
+  khi lập neo, invalidate changed so với mẫu lúc gửi candidate; sau đó so neo.
+- Ref đúng bốn khóa trên, giá trị số nguyên không âm, không nhận bool;
+  hai bp là số nguyên 0..10000, không nhận bool. App gặp sai dạng đặt cả ba
+  thành None, giữ các metadata còn lại. Brain kiểm ref khớp seq ảnh LLM và
+  bộ ba candidate, không giao phép so này cho app.
+- FRAME_IN tự gửi (`req_id=0`) có thể được kèm một `frame_meta {req_id:0,
+  frame_seq,...}` ngay trước. App chỉ giữ một chỗ, gắn vào khung req_id=0
+  kế tiếp nếu seq khớp; **bất kỳ FRAME_IN nào cũng xóa chỗ chờ**. Đổi kết nối
+  hoặc dừng phiên cũng xóa. Không có meta đúng thì Frame.observe=None.
+- Trước phát lời: JPEG khác chỉ được chấp nhận khi cùng epoch nguồn, ref
+  đúng, trang còn visible/ổn định và mức đổi so neo dưới cổng trên. Thiếu/sai
+  ref hoặc đổi vượt cổng thì bỏ lời đang chờ; tiền/quota đã dùng vẫn tính.
+  JPEG giống hệt và cùng epoch giữ đường cũ, không bắt buộc ba trường mới;
+  các cổng quyền, bộ ba hiện hành và tuổi xác nhận vẫn áp dụng.
+- Tuổi ảnh tính theo xác nhận gần nhất của khung mới nhất còn hợp lệ. Khung
+  chỉ đổi con trỏ vừa được xác nhận không buộc xin lại chỉ vì ảnh LLM đã hơn
+  2 giây. Nếu cần xin lại, vẫn giữ ref của ảnh LLM ban đầu; không neo lại theo
+  seq mới. Không đủ xác nhận hoặc recheck sai ref thì bỏ, không gọi lại LLM.
 
 ### Điều phối và quyền
 
 Không xin frame/LLM/TTS nếu phiên/nghe/nhìn/nguồn/trang không hợp lệ; không chạy khi voice không idle, người dùng đang nói/chờ chốt, engine bận hoặc draft chưa xong. Đồng thời cần rảnh từ người dùng 5 giây và từ trợ lý 10 giây. Mọi số là config. User speech_start/resume/partial, text_in, interrupt, controls, stop/profile/disconnect hủy quan sát trước khi xử lý lượt hỏi. Dùng chung BrainEngine: quan sát một Haiku, không hedge/retry/Sonnet, không thêm engine riêng để lách giới hạn hai HTTP.
 
-Mỗi nhóm xin tối đa 2 khung: khung trước Haiku; nếu sau JSON xác nhận quá cũ thì xin thêm một khung cùng bộ ba, ảnh khác thì bỏ. Ảnh đã dùng cho câu hỏi hoặc đã xét quan sát được đánh dấu bằng hash; cùng ảnh không gọi lại trong cửa sổ. Dấu hiệu đã thực sự đọc cũng băm chống lặp theo profile (bảo thủ cả khi đổi nguồn), không lưu ảnh/chữ trên đĩa. Nhánh gợi ý kẹt cần visual_idle_ms và thời gian không có lời người dùng ≥90 giây; thiếu thì không dùng nhánh đó.
+Mỗi nhóm xin tối đa 2 khung: khung trước Haiku; nếu sau JSON xác nhận quá cũ thì xin thêm một khung cùng bộ ba, kiểm so với neo theo T5.86. Chỉ gửi một ảnh vào LLM, không mở request LLM thêm khi xin khung xác nhận. Ảnh đã dùng cho câu hỏi hoặc đã xét quan sát được đánh dấu bằng hash; cùng ảnh không gọi lại trong cửa sổ. Dấu hiệu đã thực sự đọc cũng băm chống lặp theo profile (bảo thủ cả khi đổi nguồn), không lưu ảnh/chữ trên đĩa. Nhánh gợi ý kẹt cần visual_idle_ms và thời gian không có lời người dùng ≥90 giây; thiếu thì không dùng nhánh đó.
 
 JSON được tích đủ rồi kiểm đúng ba khóa quyet_dinh/dau_hieu/cau, từ chối khóa trùng, Markdown/list, sai kiểu, nhiều câu hoặc vượt ngưỡng. Im phải rỗng nhãn/câu; JSON sai/lỗi/timeout giữ im, không sửa bằng LLM. Một câu hợp lệ đưa vào `SpeechStream.feed_sentence(text)` rồi end/promote, không stream JSON và không cắt dấu phẩy/chấm phẩy thành nhiều request (voice c46e13b). Ngân sách TTS vẫn áp cho mọi attempt/dự phòng. Lời đã ACK mới vào history với kind/source observe.
 

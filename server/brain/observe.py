@@ -75,7 +75,11 @@ class Observer:
                 self.brain.profile.id==candidate.profile.id and not self.user_busy and
                 (not idle or self._idle()))
 
-    def _metadata(self,meta):
+    def _content_changed(self, change_bp, tile_bp):
+        p=self.policy
+        return change_bp>=p.change_bp or (change_bp>=p.small_change_bp and tile_bp>=p.tile_change_bp)
+
+    def _metadata(self,meta,*,require_change=True):
         if signature(meta) is None or meta.get('visible') is not True: return False
         for name in ('change_bp','tile_max_bp','stable_ms'):
             value=meta.get(name)
@@ -83,8 +87,32 @@ class Observer:
                 return False
         p=self.policy
         return (meta['change_bp']<=10000 and meta['tile_max_bp']<=10000 and meta['stable_ms']>=p.stable_ms and
-                (meta['change_bp']>=p.change_bp or
-                 (meta['change_bp']>=p.small_change_bp and meta['tile_max_bp']>=p.tile_change_bp)))
+                (not require_change or self._content_changed(meta['change_bp'],meta['tile_max_bp'])))
+
+    def _same_candidate_frame(self,c,original,latest):
+        """T5.86: JPEG khác chỉ được dùng khi số đo bám đúng ảnh đã gửi LLM."""
+        if latest is None or getattr(original,'epoch',None)!=getattr(latest,'epoch',None): return False
+        if digest(latest.jpeg)==digest(original.jpeg): return True
+        seq=getattr(original,'seq',None)
+        if type(seq) is not int or seq<0: return False
+        meta=getattr(latest,'observe',None)
+        if signature(meta)!=c.key or not self._metadata(meta,require_change=False): return False
+        expected=dict(zip(('source_epoch','baseline_id','revision'),c.key),seq=seq)
+        ref=meta.get('candidate_ref')
+        if (not isinstance(ref,dict) or set(ref)!=set(expected) or
+            any(type(v) is not int or v<0 for v in ref.values()) or ref!=expected): return False
+        values=[]
+        for name in ('candidate_change_bp','candidate_tile_max_bp'):
+            v=meta.get(name)
+            if type(v) is not int or not 0<=v<=10000:
+                return False
+            values.append(v)
+        return not self._content_changed(*values)
+
+    def _fresh(self,frame):
+        confirmed=getattr(frame,'last_confirmed_mono',None)
+        return (isinstance(confirmed,(int,float)) and not isinstance(confirmed,bool) and math.isfinite(confirmed)
+                and 0<=self.clock.mono()-confirmed<=self.policy.frame_max_age_s)
 
     async def on_client(self,msg):
         kind=msg.get('type')
@@ -190,7 +218,7 @@ class Observer:
         if reset is not None:
             await reset(c.meta['baseline_id'],reason,source_epoch=c.meta['source_epoch'],revision=c.meta['revision'])
 
-    async def _frame(self,c,group_id):
+    async def _frame(self,c,group_id,*,reference=None):
         if not self._valid(c) or not self.ledger.observe_frame(group_id,self.policy): return None
         try:
             frame=await asyncio.wait_for(self.brain.ctx.request_frame('observe',timeout=self.policy.frame_timeout_s,
@@ -200,9 +228,9 @@ class Observer:
             return None
         if frame is None or not self._valid(c): return None
         meta=getattr(frame,'observe',None)
-        confirmed=getattr(frame,'last_confirmed_mono',None)
-        if (signature(meta)!=c.key or not self._metadata(meta) or confirmed is None or
-            not 0<=self.clock.mono()-confirmed<=self.policy.frame_max_age_s): return None
+        if (signature(meta)!=c.key or not self._metadata(meta,require_change=reference is None) or
+            not self._fresh(frame)): return None
+        if reference is not None and not self._same_candidate_frame(c,reference,frame): return None
         return frame
 
     def image_key(self,frame,profile): return digest(profile.id+':'+digest(frame.jpeg))
@@ -272,10 +300,10 @@ class Observer:
             if self.ledger.observe_seen('label',label_hash,p.window_s): outcome='duplicate_label'; return
             if not self._valid(c): return
             latest=b.ctx.latest_frame()
-            if latest is None or digest(latest.jpeg)!=digest(frame.jpeg): outcome='frame_changed'; return
-            if self.clock.mono()-frame.last_confirmed_mono>p.frame_max_age_s:
-                again=await self._frame(c,group_id)
-                if again is None or digest(again.jpeg)!=digest(frame.jpeg): outcome='frame_changed'; return
+            if not self._same_candidate_frame(c,frame,latest): outcome='frame_changed'; return
+            if not self._fresh(latest):
+                again=await self._frame(c,group_id,reference=frame)
+                if again is None: outcome='frame_changed'; return
             if not self._valid(c): return
             turn=b.ctx.next_turn()
             cost_run.turn=turn; b.costs.touch(turn)
