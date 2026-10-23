@@ -935,3 +935,16 @@ Hai câu trên chốt theo lead **17:27**, đối chiếu `5933a1b:web/mini-brid
 Theo kế hoạch T5.94, khung thu gọn dùng cửa sổ phụ cùng trang chính; không gọi là luôn nằm trên mọi ứng dụng khi chưa có hỗ trợ đó trên Firefox. Giữ trang chính mở để điều khiển phiên. Bản vẽ có dạng khung và viên thuốc; cùng trạng thái, tiền và nút phải có cùng nghĩa, không tạo thêm một phiên. Trạng thái mất kết nối/trần tiền/tạm dừng nghe ưu tiên hơn trích câu gần nhất; màu chỉ bổ trợ chữ.
 
 **Kiểm khi triển khai, chưa chạy trong T5.95:** năm trạng thái có chữ đúng, hai chế độ loa/tai nghe, đuôi vọng, cờ quan sát/nhớ trước/sau G2, chuỗi giọng có/không shop, model chưa lưu/khác model thắng, 80%/100%/unknown và thu gọn/mở rộng giữ phiên. Giữ smoke/a11y/đánh dấu thẻ; không coi đọc artboard là nghiệm thu UI thật. **0đ, chỉ docs.**
+
+### Nhật ký sau xác nhận tai nghe/loa (C12)
+
+Chỉ ghi sau ACK `audio_device` của máy chủ. Chọn câu theo cả `headphones` và `barge_in` trong ACK; không suy thiết bị từ riêng `barge_in` hay ô tích chưa được xác nhận. Bảng này chỉ chốt lời hiển thị, không đổi cách bật chức năng hoặc contract.
+
+| `headphones` | `barge_in` | Câu nhật ký |
+|---|---|---|
+| `true` | `true` | Đang dùng tai nghe: cho phép nói chen. |
+| `true` | `false` | Đang dùng tai nghe; nói chen chưa sẵn sàng. |
+| `false` | `false` | Dùng loa: không nghe khi trợ lý đang nói. |
+| `false` | `true` | Đang dùng loa; máy chủ cho phép nói chen. |
+
+Trường hợp cuối chỉ ghi điều máy chủ xác nhận; không tự đổi các điều kiện hiển thị “Bạn vừa nói chen” hay hướng dẫn dùng loa ở mục 3, 6 và 26.
