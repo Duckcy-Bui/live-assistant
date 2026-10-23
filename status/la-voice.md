@@ -135,3 +135,5 @@
 - 2026-10-23 09:07 T4.93 probe xong: coral dùng được với key nhóm Max (200, byte đầu 957 ms), delta 1,937đ ≈ 1,4× ước tính; đã báo la-lead
 - 2026-10-23 09:07 bắt đầu T4.93b: đối chiếu giá coral với /pricing (GET công khai, không key), sửa ước tính TTS shop
 - 2026-10-23 09:13 T4.93b xong (8ae9cf0): hệ số nhóm tạm 2/1,2 cho TTS shop, ước tính 2,389đ ≥ 1,937đ thật; đã báo la-lead
+- 2026-10-23 10:00 bắt đầu review chéo T4.97 L02 (1087fec), offline
+- 2026-10-23 10:01 review T4.97 L02 (1087fec): ĐẠT; đã báo la-lead

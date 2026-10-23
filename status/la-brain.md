@@ -166,3 +166,5 @@
 - 2026-10-23T09:47:08+07:00 — XONG T4.96 offline: QA8cf6fee pin đủ. H4.5 32,6365→16,31825đ; guidance167,0646→150,74635đ/shop150,7675 (−0,014028%); limits62,3497 giữ nguyên/shop62,3545 (−0,007698%). H b23cfe9 (41+35subPASS), patchmain cb376f8 từ87557ce (26+66subPASS). JSON tái lập khớp, không sửa ledger/artifact/API/GPU; gửi lead gộp riêng.
 
 - 2026-10-23T09:49:32+07:00 — BẮT ĐẦU T4.97 từ main mới: L50 light/hedgeH5.5 disabled/max160, heavyH4.5; sửa L02 ảnh cũ khi visionpaused/noACK, test setupA→pause→Bchỉcụcbộ. Offline, khôngAPI/GPU.
+
+- 2026-10-23T09:59:14+07:00 — Xong T4.97 offline: cấu hình d39bd24, sửa L02 1087fec; hash đầy đủ 748d4e638be27cb60c2de1f84994efd64b94ebf1 (đã merge main 08bb439, chỉ điều phối). Brain/app 401 pass + 241 subtests; 5 ca vision H5.5 cuối pass 0,80s. Không API/GPU/8770. Chọn bỏ ảnh khi pause/thiếu ACK và cảnh báo lịch sử không là màn hình hiện tại. Chờ lead review/gộp.

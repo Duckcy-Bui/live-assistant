@@ -223,3 +223,7 @@
 2026-10-23T09:36:46+07:00 — H runtime XONG và TRẢ SLOT: limits10+2prelude,38/38 ACK (cảH102/102),Enter3854.5/5035ms/0>6s. Runner34623exit0;drain13start/13end/pending0;CtrlC33384exit0. Cleanup09:36:31 server266573/worker266731 chết/socketpidfilemất/GPU0/8770trống. Aftershutdown09:36:32 shop62.3545/ledger62.3496đ,unknown0. Đang chốt xácnhậntrễ/audit/commit;WIP773c968 đãgiữ guidance,không gọi model/GPU mới.
 
 2026-10-23T09:42:41+07:00 — XONG T4.94 H: 8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb (parent773c968),38 artifact/37SHA,36/36 kiểm offline. Đủ22guidance+10limits+4prelude,102/102ACK,1>6s(N02=10042ms),unknown0. Shop213.122/ledger229.4143đ; guidance+10.81%fail,limits−0.01%pass. Cleanup09:36:31 trảGPU/8770,không runtime/API mới;chờ PO và T4.96.
+
+2026-10-23T10:02:58+07:00 — BẮT ĐẦU T4.99 I theo GO10:02: candidatef0794e8 sạch/settingsabsent;H5.5 thường/H4.5heavy,giáT4.96 Max/claude_code,capdraft40. Guidance22cap1000 rồi limits10cap600/coral/fresh/JPEG90;controllerH giữ nguyêncanh3lỗi/5đầu. GPU0/8770trống,đangchuẩn bịusagebefore/startup1. Sauchạy:drain/shutdown/cleanup/usagefinal/commitreport,chưađoAPItrướcGO.
+
+2026-10-23T10:04:18+07:00 — I guidance RUNNING: f0794e8 sạch/settingsabsent,usagebefore2142.9265đ10:03:10,startup10:03:10. Launcher37249/server310292/worker310461/controller44570/runner311309;ready3717MiB. H5.5/Max,H4.5think/claude_code,coral/fresh/JPEG90/cap1000. ControllerH canh3noaudio/5đầu,poll50ms. Tiếpđủ22+2prelude,drain/CtrlC37249/cleanup/usagefinal rồi limitscap600;slotI giữ tới xong2đợt.
