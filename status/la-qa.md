@@ -418,3 +418,7 @@
 - 2026-10-24T02:56:09+07:00 START review T5.86 theo lead02:55, pin 7b3c966. Source/contract, unit CPU và smoke Firefox headless cổng8780–8789, fake server/không API hoặc GPU. Checkout riêng QA, không đổi peer/main.
 
 - 2026-10-24T03:00:53+07:00 DONE review T5.86 pin7b3c966: 0c1b06a465ce2dd6956da13d51615ebc57b2a84f. Web193 PASS, app observe11 PASS, brain cursor12 PASS+20sub, Firefox fake/headless8786 smoke142/142. ĐẠT có P3 slot meta chưa xóa nếu FRAME_IN bị bỏ (probe giả FAIL theo contract, đã báo owner/lead), không có phát hiện cao/vừa. 8770/8786 trống sau smoke; không API/key/GPU/adb.
+
+- 2026-10-24T03:06:50+07:00 START kiểm ngắn P3 T5.86 tại b6b85b5 theo frontend/lead03:06: probe QA + app observe liên quan, không lặp smoke/bộ nặng; không API/GPU hoặc dữ liệu memory thật.
+
+- 2026-10-24T03:07:32+07:00 DONE kiểm P3 T5.86 b6b85b5: 9f25957066f25221bef75c930a5cdd270d8207bd. Probe QA cũ PASS/exit0 (trước đỏ), app observe12PASS/1,79s, diff check sạch. Đóng P3, ĐẠT trong scope; không lặp smoke/node/brain, không API/GPU/Firefox hoặc data/memory thật.

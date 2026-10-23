@@ -388,3 +388,7 @@
 - 2026-10-24T02:36:27+07:00 — Xong sửa fixture admission ab1702cfe1dc3fa049ba467b6f709f62873cb682, production không đổi. Baseline20 --rerun/hash: bb43909 và ee7241e đều18đạt/2trượt. Sau sửa mỗi nền27PASS (20 lượt độc lập+7lifecycle), không full197/198. Chờ QA ghép test; khôngAPI/adb/GPU.
 
 - 2026-10-24T02:59:36+07:00 — Bắt đầu review phía brain T5.30 db223b3 theo lead02:59: cờ tổng observe/memory, mặc định phiên/hồ sơ, quỹ trong7000đ/giờ. Detached review riêng, chỉCPU fake, khôngAPI/key/GPU.
+
+- 2026-10-24T03:09:21+07:00 — T5.30 đang kiểm toàn brain trên la-brain-t530-master-tests; cô lập kho nhớ cả2alias. Frontend xác nhận nguồn state MAIN là pytest app02:56, đã sửa1b256f1. Không data nội dung/xóa/API/GPU.
+
+- 2026-10-24T03:11:05+07:00 — DONE T5.30 review/test fbcfd745ea2c80965018fc1c324996e036957f40, cha db223b3, nhánh la-brain-t530-master-tests. Toàn brain519PASS+476sub/72,67s. Chỉtest/docs, default opt-in/quỹ chung7000 đạtCPU; autouse kho nhớ tmp cả2alias; EntryTests explicitfalse/guard âm giữ nguyên. KhôngAPI/GPU/data thật nội dung/xóa/mainmerge.
