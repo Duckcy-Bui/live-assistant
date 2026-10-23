@@ -298,3 +298,5 @@
 - 2026-10-23 16:41:44 +0700 — BẮT ĐẦU sửa tin mời theo lead16:41/la-voice: thời gian đo click và cách nói Xong riêng; giữ dưới20 dòng, không commit riêng.
 
 - 2026-10-23 16:41:44 +0700 — XONG tin mời lead16:41: bước4 khoảng15 giây/chờ kết quả; bước7 ngừng một nhịp nói rõ Xong. rồi im, chưa gửi thì bấm Gửi ngay. Đọc lại đạt, 18 dòng, không commit riêng. Không test/lệnh app/API; tiếp chờ buổi bù.
+
+- 2026-10-23 16:45:32 +0700 — BẮT ĐẦU chốt hai câu mới c7f34d2 theo frontend16:44/lead16:39: mediaSource=screen là chưa rõ trên Wayland, không tự nhận monitor. Chỉ docs, 0đ.

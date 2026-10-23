@@ -316,3 +316,4 @@
 - 16:38 gộp po docs T5.83 222206b → 9817b7e; tin mời cập nhật.
 - 16:39 voice: Wayland portal → mediaSource 'screen' cả khi chọn cửa sổ → frontend coi 'screen' là không rõ.
 - 16:40 watchdog: voice chờ review sửa screen + rà tin mời; po thêm bước đọc Đo đạc→Nguồn vào tin mời.
+- 16:45 gộp T5.83 Wayland c7f34d2 → c87695a (JS pass, smoke-ws 122/122 theo frontend). Code đủ cho G2 bù.
