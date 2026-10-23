@@ -129,3 +129,6 @@
 - 2026-10-23 07:48 review e187a6b + 0f3291c: ĐẠT, 2 góp ý (request_policy.py:23,31 so đúng tên Haiku 5.5; async_provider.py:18 không bọc FileNotFoundError); đã báo la-lead
 - 2026-10-23 07:57 bắt đầu review chéo T4.88 brain (aba0c22), offline
 - 2026-10-23 07:58 review T4.88 brain (aba0c22): ĐẠT, 1 góp ý (credentials.py:42-46 lùi về brain.key_path cho model ngoài bảng); đã báo la-lead
+- 2026-10-23 08:58 bắt đầu T4.93: kiểm chuỗi VieNeu → coral → Piper khi coral bị shop từ chối (sai nhóm/model), offline, không API
+- 2026-10-23 09:05 T4.93 offline xong (f35777e): 2 lỗi đã sửa (401/403 chặn Piper; bị từ chối vẫn tính đủ giá); coral_probe sẵn sàng, chờ GO
+- 2026-10-23 09:07 T4.93: GO la-lead 09:06, chạy coral_probe 1 request --max-run-vnd 2

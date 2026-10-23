@@ -152,3 +152,7 @@
 - 2026-10-23T08:40:07+07:00 — BẮT ĐẦU gói bằng chứng T4.89 theo lead 08:39: nhánh sạch từ main 24d03f6 hoặc mới hơn, chỉ 4 tài liệu + 3 JSON probe; thêm kết luận F, không mang config/code/test.
 
 - 2026-10-23T08:41:12+07:00 — XONG gói bằng chứng T4.89: b4d914ba80c6ca81ef606f3957f07185dfe29d82, nhánh la-brain-t4.89-evidence, parent main24d03f6. Đúng4MD+3JSON; JSON nguyên byte/parse đạt, diff --check đạt, worktree sạch. Đã thêm kết luận Sonnet không dùng được cho lượt thường; F d386ea3 chỉ tham chiếu, không gộp. Không API/test runtime/GPU.
+
+- 2026-10-23T08:58:29+07:00 — BẮT ĐẦU T4.92 từ main: đổi giá/key sang Claude Code Max theo lead08:58, kiểm pricing công khai, test offline và preflight trước GO2POST/cap20đ mỗi request. Không server/GPU.
+
+- 2026-10-23T09:01:43+07:00 — BLOCKED T4.92 probe: H5.5 GET /pricing ReadError, post_count=0, chưa key/usage/ledger; giữ fence không retry. Đã báo lead xin quyết định dùng snapshot pricing08:58:40 + fence mới để thực hiện đúng1POST. H4.5 chưa gửi, giữ thứ tự GO. Code eb61444 test config50+133sub/runner4+2sub đạt.
