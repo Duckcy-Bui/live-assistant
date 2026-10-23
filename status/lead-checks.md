@@ -541,3 +541,4 @@
 - 22:11 G2 bù: chủ dự án dừng phiên sau 11 lượt, 0 lượt có nhãn thẻ → chưa chấm được G2; hỏi qa cách làm lại với SID mới.
 - 22:11 qa: after-tool chỉ 1 SID → tách buổi; chốt buổi 1 (11 UNMARKED, 129,28đ) bằng g2_retake_after ngay.
 - 22:13 chủ dự án dừng thử nghiệm (L-55); after-tool chặn vì 34 dòng TTS 0đ thiếu kind/SID (lỗi công cụ) → Ctrl+C ngay + 1 usage-after tay theo GO, đối soát tay.
+- 22:15 app G2 tắt, GPU trống → hết đóng băng. Giao: voice trace session_start+SID và 34 dòng TTS 0đ thiếu kind; frontend nhãn Nguồn + điều tra con trỏ; brain hash ứng viên T5.70; po cập nhật g2-result/after-g2 theo L-55; qa usage-after + đối soát tay.

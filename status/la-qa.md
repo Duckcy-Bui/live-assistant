@@ -366,3 +366,7 @@
 - 2026-10-23T21:46:24+07:00 START vận hành GO G2-RETAKE-20261023-2145/cap3000 duy nhất;G2_RUN=/home/duckcy/work/live-assistant/data/acceptance/g2-retake-20261023-21450700/hoi-thoai.json0600. Chờ owner Dừng/CtrlC69599;chỉROledger/trace. BeforeGETchưa thử/chưa chụp,chỉ1lầnkhiappmớitrace+drainoldclean.
 
 - 2026-10-23T22:01:51.773526+07:00 — ACTIVE G2 bù: usage-before đúng 1 GET thành công 22:01:00+07, PID122742/config trace đúng; shop3091,8355đ, ledger3728,1288đ/unknown cũ751,7851đ. File0600 SHA80bf3a9bdeacc77f02d6d5c58adf2c9b7adf2790ad5b79a080415906438da08a; đã báo lead ngay. Chờ SID/run_id/trace sau Bắt đầu; không GET lại/không test.
+
+- 2026-10-23T22:09:38.172413+07:00 — ACTIVE theo dõi thụ động G2 theo lead22:08; SID s_86094b68938c7400, model H5.5; báo ngay lượt1–5 UNMARKED (acceptance=null), không gán ngược. Ledger phát sinh81,2955đ/reserved0/unknown0 lúc22:08:58, cap3000/cảnh báo2400. Không GET/test/app/GPU.
+
+- 2026-10-23T22:13:28.562602+07:00 — BLOCKED hậukiểm buổi1: pending0/reserved0, nhưng34TTS0đ thiếu kind/27NULLchưa gán; cohort chờ leadxácminh, hoi-thoai.json trống. Chưa chạy --live/GETafter/Ctrl+C; báo lead ngay.
