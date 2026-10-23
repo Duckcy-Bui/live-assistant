@@ -377,3 +377,4 @@
 - 17:45 qa kiểm lại T5.94 cd03211: ĐẠT trừ 2 vừa (ack không đối cmd; nhãn bị ngắt trong clamp) → voice.
 - 17:45 cron: brain chốt day_basis docs; frontend M3 (17:33, đang chạy); voice sửa 2 vừa mini; qa phụ lục; po rà chữ cd03211.
 - 17:46 voice nhánh gộp T5.70 la-voice-t570-batch f0f2a30 (voice CPU 426 pass), chờ sau G2 bù.
+- 17:46 gộp qa phụ lục T5.94 36ccd23.
