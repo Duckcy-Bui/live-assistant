@@ -1,5 +1,14 @@
 # Handoff la-lead (bàn giao từ Claude sang kiro-cli, 23/10/2026)
 
+## Cập nhật 2026-10-23 15:16 (la-lead kiro-cli, pane w3:p8)
+- Phiên: `kiro-cli chat --model claude-opus-5.5 --effort max -a`, cwd `/home/duckcy/work/live-assistant`, KIRO_SESSION_ID `a0c7ea65-e26f-4d57-8aa2-48e97e0bcaf1` (resume: `kiro-cli chat --resume-id <id>` chạy đúng cwd đó). w1:pH (Claude cũ) đã bỏ tên, không đụng.
+- Nhắc kiểm team: (1) watchdog ping la-lead mỗi ~10 phút (lead-checks không có mốc ISO nên watchdog luôn coi là cũ); (2) `ops/lead-remind.sh` + timer tạm `la-lead-nhac.timer` (`*:04/10`, chỉ nhắc khi lead-checks.md >12 phút; mất khi reboot, lệnh bật trong đầu script).
+- Đã gộp từ 14:55: T5.67 P2 ac7dc148 → 091900a; T5.78 336528e → 556dc56; T5.82 d165fe5 + 5bb3bc8 → 1834c62 + 2c40e9a (DSP 28/28, click_sim bất lợi 8/8 ĐÚNG); po docs 96b7cee → 7134608. Main 6874186.
+- Chờ review: **T5.85** 2fe59d0 (la-voice review chéo; bản ghép lead trên d4bdd92: brain 365 +330 subtest, app 151 PASS). Sau review mới quyết bật `collect_late_headers=true` cho G2 bù (la-brain chuẩn bị commit bật riêng, chưa gộp). **T5.86** brain 493c865 (ca57c2c đã ở main 07d507b) → la-voice review sau T5.85.
+- Đang làm: la-frontend T5.83 theo contract lead chốt 15:14 (kind card/auxiliary, arm một lần chụp ở speech_start, clear có ACK, Chép hội thoại JSON → tệp 0600); la-qa T5.81 reader/runner theo cùng tên; la-po ui-copy mục 25 + cập nhật nháp g2-retake; la-brain T5.87 team_up kind kiro (kiro mở bằng `herdr pane run <pane> "kiro-cli chat …"`, không phải `agent start --kind kiro`).
+- Trước buổi G2 bù còn: gộp T5.83 + T5.85 (và quyết cờ), smoke, rồi mời chủ dự án (micro 50%, đo click cổng 8776, chia sẻ CỬA SỔ viewer.html, ?do_g2=1, GO + usage-before mới).
+- Chủ dự án chưa trả lời: có nội dung riêng tư trên màn hình lúc chia sẻ cả màn hình không (G2-05).
+
 Bạn là **la-lead**: điều phối team Live Assistant (la-po, la-brain, la-qa: Codex; la-voice, la-frontend: kiro-cli; la-verify tắt). Cây chính `/home/duckcy/work/live-assistant`. Đọc `AGENTS.md`, `PROJECT-RULES.md`, `TEAM-PLAN.md`, `TASKS.md`, `docs/decisions.md` (L-01..L-51), `status/lead-checks.md` (nhật ký lead hôm nay, đọc 80 dòng cuối) trước khi làm.
 
 ## Cách lead làm việc (đã quen hôm nay)

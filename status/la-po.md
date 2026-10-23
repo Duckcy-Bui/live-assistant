@@ -252,3 +252,5 @@
 - 2026-10-23 15:03:59 +0700 — BẮT ĐẦU docs theo lead15:03: soát g2-retake với main2c40e9a/T5.82/T5.78; đọc plan QA302de3f chỉ đọc, soạn nháp đánh dấu thẻ T5.83 chưa có và bảng lệch với g2-result/contract.0đ, không chạy test/app/API/GPU/Firefox.
 
 - 2026-10-23 15:08:00 +0700 — XONG docs lead15:03: 96b7cee1430d3485b03e15b7fa75f2dbc426f66e, chỉ g2-retake.md và t5.83-card-mark-draft.md. Soát main2c40e9a/T5.78 556dc56/plan QA302de3f WIP; đúng nút Đo5click, PSR≥8/corr≥0,15/no_noise_floor→null/3trên5; nhắc màn hình có thật, không chặn. Bước5 nháp ai bấm/trước nói/ACK/UNMARKED, bảng8điểm lệch; chưa coiT5.83 có thật. git diff --cached --check đạt, worktree sạch,0đ, không test/API/GPU/Firefox/app.
+
+- 2026-10-23 15:15:07 +0700 — BẮT ĐẦU docs lead15:13: cập nhật nháp T5.83 theo bản chốt kind/auxiliary/clear ACK/arm một lần, kịch bản bước5/6/8/9/10 và bảng lệch; soạn ui-copy25, gửi frontend trực tiếp. Chưa coi T5.83 đã gộp,0đ.

@@ -1,18 +1,22 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 14:51:00 +0700 — CHUYỂN SANG kiro-cli (lead 14:50). Mọi worktree đã commit sạch.
+Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên `la-lead`; gửi tin: `herdr agent prompt la-lead|la-qa|la-brain|la-po "…"`.
 
 ## Đang làm (đọc trước)
-**T5.78 XONG, CHỜ LEAD GỘP:** nhánh `la-frontend-t5.78`, worktree `.worktrees/la-frontend-t5.78`, HEAD `336528e` (đã rebase lên main 298e0c3, giải xung đột import app.js + smoke-ws). Nhắc khi chia sẻ cả màn hình (ui-copy 24): `web/share-warn.js`, `#nhac-nguon`. Đã chạy sau rebase: unit JS 100 pass; smoke-ws 110/110; smoke-a11y 20/20 (headless 8774/8775). CHƯA gửi hash 336528e cho lead → bước đầu tiên: gửi lead hash + số này.
+**T5.78 ĐÃ GỘP** (336528e → main 556dc56, lead 15:03).
 
-**Việc kế tiếp theo thứ tự lead giao:**
-1. **T5.83** — ô đánh dấu thẻ G2, chỉ hiện khi `?do_g2=1`. Contract của la-qa: `/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/T5.81-PLAN.md`. Tên đã thống nhất:
-   - trang→máy chủ `card_mark {request_id, run_id, card_id, card_attempt_id}`; máy chủ→trang `card_mark_result {request_id, ok, marker_id, code}`;
-   - máy chủ chụp marker đang armed vào lượt lúc `user.speech_start` (server/app/session.py, chỗ `next_turn()` trong `_on_voice_event`);
-   - log turns: khoá top-level `acceptance {run_id, card_id, card_attempt_id, marker_id}` hoặc null (UNMARKED) trên dòng assistant_done và cost; cost muộn giữ nhãn lượt gốc;
-   - welcome mới, mất kết nối, hoặc phiên mới → bỏ arm; lặp request_id không tạo marker mới; ID là chuỗi không rỗng, card_id thuộc enum 30 thẻ R1-A..R3-J (`tests/fixtures/g2/owner-turns.csv`);
-   - KHÔNG đưa vào prompt LLM/khung; xuất hội thoại cục bộ JSON `{schema_version:1, messages:[{session_id, turn, role, text, acceptance}]}` để chủ dự án tự lưu file 0600, không đẩy text lên máy chủ/log.
-2. **T5.86** — sau T5.83: trang gửi `candidate_change_bp`/`candidate_tile_max_bp` so với ảnh candidate của observe, kèm ref seq/source_epoch/baseline/revision, theo contract la-brain sẽ gửi (la-brain note ca57c2c nhánh la-brain-observe-cursor). Mục đích: khung chỉ đổi con trỏ không huỷ tự quan sát. Chưa có contract → chờ.
+**T5.83 (ĐANG LÀM):** nhánh `la-frontend-t5.83`, worktree `.worktrees/la-frontend-t5.83` (đã ff lên main d4bdd92, symlink .venv). Chưa commit gì.
+Contract: plan la-qa `302de3f:bench/T5.81-PLAN.md` + nháp la-po `96b7cee:docs/spec/t5.83-card-mark-draft.md` + **đề xuất la-qa 15:12 mà frontend đã đồng ý (đã báo lead 15:1x, chờ lead phản đối nếu có)**:
+- trang→máy chủ `card_mark {request_id, action: "mark"(mặc định)|"clear", kind: "card"(mặc định)|"auxiliary", run_id, card_id, auxiliary_id, card_attempt_id}`. kind card: card_id thuộc 30 mã R1-A..R3-J, auxiliary_id null/thiếu. kind auxiliary: card_id null/thiếu, auxiliary_id thuộc cursor_y|cursor_x_return|think_ky|think_ki|cancel. ID theo `[A-Za-z0-9_-]{1,64}` (như memory_request).
+- máy chủ→trang `card_mark_result {request_id, ok, marker_id, code}`; clear ok thì marker_id null. Mã lỗi: bad_action, bad_kind, unknown_card, unknown_auxiliary, bad_run_id, bad_attempt_id, session_stopped, duplicate_request; thiếu/sai request_id → notice bad_packet.
+- Lặp request_id: cùng nội dung và trạng thái arm như ngay sau request đó → gửi lại kết quả cũ; khác → duplicate_request, không đổi trạng thái.
+- **Arm dùng một lần**: chụp ở `user.speech_start` (session.py `_on_voice_event`) rồi bỏ arm; speech_start sau cùng lượt không ghi đè. Bỏ arm khi attach (welcome), detach, start_session, stop_session. text_in/observe luôn null.
+- Máy chủ gửi trang `card_turn {turn, acceptance}` lúc chụp (chỉ khi khác null); mục `history` lúc nối lại thêm `acceptance` (ws.py vòng resume_messages).
+- Log turns: khoá `acceptance` trên MỌI dòng assistant_done/cost = {run_id, kind, card_id, auxiliary_id, card_attempt_id, marker_id} hoặc null; v giữ 1; cost muộn lấy theo turn đã chụp.
+- Trang (`web/g2-card.js`, chỉ khi `?do_g2=1`): ô chọn 30 thẻ + 5 lượt phụ, nút Xác nhận thẻ, Bỏ nhãn (clear), chờ ACK; run_id từ `?run_id=` hoặc `g2-bu-YYYYMMDD`; card_attempt_id `<mã>-<n>` đếm trong localStorage theo run_id. Bản xuất: nút Lưu hội thoại (JSON) → `{schema_version:1, messages:[{session_id, turn, role, text, acceptance}]}`, user = final cuối, assistant = nguyên `assistant_done.text` (không thay bằng chữ stream). Không gửi chữ lên máy chủ.
+- Việc còn: code server + pytest, code trang + unit JS, smoke-ws (?do_g2=1), websocket.md mục mới + 11.4 (do_g2, run_id), commit, gửi lead hash + số.
+
+**T5.86 (SAU T5.83):** la-brain xong phần brain `493c865` (cha `ca57c2c`) nhánh `la-brain-observe-cursor`, contract `docs/contracts/brain.md` mục 8 trên nhánh đó. Shape đã chốt 15:01 (6 điểm, la-brain đồng ý): neo = khung trả frame_request observe đầu tiên của bộ ba (FRAME_IN mới: seq đó + mẫu xám đã vẽ JPEG; frame_unchanged: seq khung cache + mẫu xám CỦA khung cache lưu theo seq); recheck giữ neo; frame_meta req_id 0 cho FRAME_IN tự phát khi có neo, app một chỗ khớp frame_seq; invalidate changed dùng cổng 800 hoặc 100+tile 2500 so neo (chưa neo thì so mẫu candidate); OBS_META thêm candidate_ref {seq, source_epoch, baseline_id, revision} + candidate_change_bp + candidate_tile_max_bp (int 0..10000), sai dạng → cả ba None. Không đổi binary, observe=false. Sửa websocket.md 4.14 cùng commit.
 
 **Nhánh còn chờ gộp:** `la-frontend-t5.57` HEAD `6b504a0` (T5.57 phần trang/contract: d9b393f 5c8431c 46e957e 6b504a0) — đã vào la-post-g2 và main (db8b86c). Kiểm `git cherry main la-frontend-t5.57`, nếu đã có thì bỏ worktree khi lead cho.
 **Đã gộp main hôm nay:** T5.73 la-post-g2 (db8b86c), T5.76-r (…bbc9687), T5.74 (f7d3866, fe2ce75) → main 67b9cc0. Docs con trỏ g2-05 mục 5: `14c41e5` trên `la-frontend` (chỉ docs) — hỏi lead đã pick chưa.
@@ -28,7 +32,7 @@ Cập nhật: 2026-10-23 14:51:00 +0700 — CHUYỂN SANG kiro-cli (lead 14:50).
 - Không merge nhánh chưa review của agent khác vào nhánh mình (L-23); thử chéo dùng worktree tạm detached.
 - Test/smoke dùng config tạm phải tắt hoặc trỏ log ra thư mục tạm: `turn_log_dir`, `health_log_dir`, `trial_log_dir`.
 - Không PLACEHOLDER, không bịa số; mọi "xong" kèm số pass thật.
-- Gửi tin: `herdr agent prompt w1:pH "…"` (lead), `herdr agent prompt la-brain|la-voice|la-qa|la-po "…"`.
+- Gửi tin: `herdr agent prompt la-lead "…"` (lead ở w3:p8 từ 23/10 14:50, KHÔNG còn w1:pH), `herdr agent prompt la-brain|la-voice|la-qa|la-po "…"`.
 
 ## Lệnh test
 - Unit JS: `node --test web/tests/*.test.mjs`
