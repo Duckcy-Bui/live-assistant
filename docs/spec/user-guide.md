@@ -1,24 +1,42 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-T5.55, cập nhật **23/10/2026**, theo main **9130aae**, L-43/L-50 và câu chữ giao diện mục 16/19/20/21. Đã bổ sung cảnh báo tiền, mục Model, nhắc mức thu micro và nhật ký số liệu lượt; đây là hướng dẫn, không phải kết quả thử giao diện mới. GĐ2–4 **chưa nghiệm thu**. API chỉ mở bằng **key riêng, GO và trần tiền cho từng lần**, mỗi lúc một lần chạy trả tiền. Không mở máy chủ/lần thử khác khi team đang đo; tài liệu không cấp quyền gọi API hoặc chứng minh đã đo đạt.
+**NHÁP hướng dẫn UI mới L-53 — đối chiếu nhánh la-ui `2fd0b6e`, ngày 23/10/2026.** Chờ nhánh `la-ui` gộp và kiểm giao diện rồi mới bàn giao; chưa nghiệm thu GĐ2–4. Nút Thu gọn đã nối picture-in-picture chính/cửa sổ bật lên dự phòng. Điều kiện báo vừa nói chen và câu thời gian chờ còn được rà trong [báo cáo M3](t5.95-la-ui-copy-review.md). API vẫn cần **GO và trần riêng của la-lead**, mỗi lúc một lần chạy trả tiền; tài liệu không cấp quyền chạy thử.
 
-**Phần “Nhật ký dùng thử” dưới đây được soạn trước cho T5.65** (code `ea7499d` + `cd95e0a`, câu chữ giao diện mục 22). Code chưa gộp main tại lúc soạn; la-lead dự kiến gộp sau G2 và kiểm giao diện. Chỉ làm theo phần này khi bản có tính năng đã được bàn giao.
+Nhật ký dùng thử đã có trên main (T5.65). Cài đặt, Nghe thử, ô thẻ G2 và dải trạng thái đã có trong mã M3; đọc mã và số test của team chưa thay cho kiểm giao diện với chủ dự án.
 
 Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.md).
 
 ## Mục lục
 
-1. [Bật và tắt app](#bật-và-tắt-app)
-2. [Chọn việc và trò chuyện](#chọn-việc-và-trò-chuyện)
-3. [Lệnh nói và nút điều khiển](#lệnh-nói-và-nút-điều-khiển)
-4. [Cài đặt trên trang](#cài-đặt-trên-trang)
-5. [Phím tắt ngoài trang](#phím-tắt-ngoài-trang)
-6. [Đọc bảng tiền](#đọc-bảng-tiền)
-7. [Khi gặp lỗi](#khi-gặp-lỗi)
-8. [Đổi model hoặc sửa cấu hình](#đổi-model-hoặc-sửa-cấu-hình)
-9. [Nhật ký dùng thử](#nhật-ký-dùng-thử)
-10. [Nhật ký số liệu trong máy](#nhật-ký-số-liệu-trong-máy)
-11. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
+1. [Nhận biết giao diện mới](#nhận-biết-giao-diện-mới)
+2. [Bật và tắt app](#bật-và-tắt-app)
+3. [Chọn việc và trò chuyện](#chọn-việc-và-trò-chuyện)
+4. [Lệnh nói và nút điều khiển](#lệnh-nói-và-nút-điều-khiển)
+5. [Cài đặt trên trang](#cài-đặt-trên-trang)
+6. [Thu gọn và mở rộng](#thu-gọn-và-mở-rộng)
+7. [Phím tắt ngoài trang](#phím-tắt-ngoài-trang)
+8. [Đọc bảng tiền](#đọc-bảng-tiền)
+9. [Khi gặp lỗi](#khi-gặp-lỗi)
+10. [Đổi model hoặc sửa cấu hình](#đổi-model-hoặc-sửa-cấu-hình)
+11. [Nhật ký dùng thử](#nhật-ký-dùng-thử)
+12. [Nhật ký số liệu trong máy](#nhật-ký-số-liệu-trong-máy)
+13. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
+14. [Ô thẻ G2 — chỉ dùng trong buổi nghiệm thu](#ô-thẻ-g2--chỉ-dùng-trong-buổi-nghiệm-thu)
+
+## Nhận biết giao diện mới
+
+Trang dùng nền tối. Dải trên cho biết **Phiên, Nghe, Nhìn, Xử lý, Model và Chi phí**. Bên trái là **Hội thoại**, có dải trạng thái của lượt đang diễn ra. Bên phải là **Điều khiển**, gồm **Hồ sơ việc** và các nút nghe/nhìn/Hủy/Dừng phiên; dưới đó là ô thẻ G2 khi được mở, **Màn hình đang chia sẻ** và **Kiểm micro và loa**. Cửa sổ hẹp có thể xếp cột phải xuống dưới Hội thoại. Đọc cả chữ trạng thái, đừng dựa vào màu.
+
+| Dòng đang thấy | Bạn cần biết |
+|---|---|
+| Đang nghe | Micro sẵn sàng nhận lời. Mặc định im khoảng 5 giây sau khi nói xong, hoặc dùng Gửi ngay; thời gian có thể khác nếu cấu hình đã đổi. |
+| Đang chờ bạn nói tiếp | Còn trong lượt cũ; nói tiếp sẽ đặt lại đếm ngược. Bản soạn trước có thể bị bỏ và vẫn tính tiền. |
+| Đang chuẩn bị câu trả lời… | Câu hỏi đã gửi, đang chờ câu trả lời; không phải đếm ngược để nói tiếp vào lượt cũ. |
+| Đang nói | Trợ lý đang phát lời. Dùng loa thì bấm Hủy câu trả lời/Esc để ngừng; đừng nói Dừng để ngắt. |
+| Bạn vừa nói chen | Chỉ có khi dùng tai nghe, nói chen hoạt động và lời cũ đã dừng. Bạn tiếp tục câu đang nói. |
+| Đã tạm dừng nghe | Lời lúc này không thành câu hỏi; phiên vẫn bật. Bấm Tiếp tục nghe khi muốn nói. |
+
+**Gửi** cạnh ô **Gõ câu hỏi** gửi chữ bạn gõ; Enter trong ô cũng gửi chữ. **Gửi ngay** là nút khác để chốt câu nói đang chờ. Xem tiền theo lượt để biết model/giọng thực dùng, không suy từ tên trong ô cài đặt chưa lưu.
 
 ## Bật và tắt app
 
@@ -64,19 +82,19 @@ Chọn **Code**, **Nghiên cứu NestWidget**, **Viết tài liệu** hoặc **C
 1. Mở riêng cửa sổ bạn muốn hỏi. Bấm **Chia sẻ cửa sổ** trên trang Live Assistant; hộp thoại Firefox/GNOME sẽ hiện ra.
 2. Chọn mục hoặc thẻ **Cửa sổ / Window** nếu có, rồi chọn **ảnh thu nhỏ hoặc tên đúng cửa sổ đó**. Đừng chọn hình toàn bộ desktop hay mục **Màn hình / Screen / Entire Screen** nếu chỉ muốn chia sẻ một cửa sổ. Tên mục có thể khác theo ngôn ngữ của máy.
 3. Kiểm lại lựa chọn rồi bấm **Chia sẻ / Share** hoặc nút cho phép tương ứng. Không tìm thấy cửa sổ thì bấm **Hủy / Cancel** và nhờ người phụ trách kiểm, không cần chọn cả màn hình để tiếp tục.
-4. Mở **Đo đạc → Màn hình**, kiểm loại nguồn **Cửa sổ** và ảnh **Khung gửi gần nhất** khi đã có hình mới. Nếu thấy **Toàn màn hình** hoặc lộ cửa sổ khác, bấm **Tạm dừng nhìn**, rồi **Chọn lại cửa sổ**. Kiểm loại nguồn vừa chọn trước, bấm **Tiếp tục nhìn** rồi kiểm lại ảnh mới. Ảnh gửi trước lần đổi nguồn chưa chứng minh nguồn mới đúng; chưa có ảnh hoặc chưa rõ loại nguồn cũng không có nghĩa đã chọn đúng.
+4. Mở **Đo đạc → Nguồn**, đọc loại nguồn và kiểm đã chọn đúng **Cửa sổ** và ảnh **Khung gửi gần nhất** khi đã có hình mới. Nếu thấy **Toàn màn hình** hoặc lộ cửa sổ khác, bấm **Tạm dừng nhìn**, rồi **Chọn lại cửa sổ**. Kiểm loại nguồn vừa chọn trước, bấm **Tiếp tục nhìn** rồi kiểm lại ảnh mới. Ảnh gửi trước lần đổi nguồn chưa chứng minh nguồn mới đúng; chưa có ảnh hoặc chưa rõ loại nguồn cũng không có nghĩa đã chọn đúng.
 
-**Chia sẻ cả màn hình khác chia sẻ một cửa sổ:** mọi thứ đang hiện trên màn hình được chọn, kể cả thông báo và cửa sổ vừa mở đè lên, có thể xuất hiện trong hình gửi cho trợ lý. Đóng nội dung riêng trước khi chọn nguồn. Trang sẽ được bổ sung lời nhắc khi nhận ra bạn chọn cả màn hình; **đây chưa phải thông báo đã triển khai, và trang không chặn lựa chọn đó**. Bạn vẫn tự chọn phạm vi. Không thấy lời nhắc không có nghĩa nguồn đã an toàn hoặc chắc chắn là một cửa sổ. Sau Dừng phiên, phải chia sẻ và kiểm lại nguồn nếu cần nhìn tiếp.
+**Chia sẻ cả màn hình khác chia sẻ một cửa sổ:** mọi thứ đang hiện trên màn hình được chọn, kể cả thông báo và cửa sổ vừa mở đè lên, có thể xuất hiện trong hình gửi cho trợ lý. Đóng nội dung riêng trước khi chọn nguồn. Trang đã có lời nhắc khi nhận ra cả màn hình, nhưng không chặn lựa chọn chia sẻ chung. Trên Wayland, dòng **“screen theo mediaSource, chưa rõ”** chưa phân biệt cửa sổ/cả màn hình; tự kiểm lại lựa chọn trong hộp thoại. Cảnh báo chưa rõ không có nghĩa đã chọn sai hoặc đã chọn đúng. Bạn vẫn tự chọn phạm vi. Không thấy lời nhắc không có nghĩa nguồn đã an toàn hoặc chắc chắn là một cửa sổ. Sau Dừng phiên, phải chia sẻ và kiểm lại nguồn nếu cần nhìn tiếp.
 
 ### Nói và gửi câu hỏi
 
-Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Gửi ngay bằng **“xong”/“hết” ở cuối câu**, hoặc bấm **Gửi ngay** khi đang đếm ngược. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi Enter.
+Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Muốn gửi ngay bằng lời: **ngừng một nhịp rồi nói rõ “Xong.”, sau đó im**; nếu chưa thấy gửi thì bấm **Gửi ngay** khi đang đếm ngược. “Hết.” cũng là từ kết thúc nếu được nhận đứng riêng. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi bấm **Gửi** hoặc Enter.
 
-Ví dụ: “Lỗi này nói gì, xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Mặc định hiện tại theo L-50: lượt thường dùng **Haiku 5.5**, lượt nghĩ kỹ dùng **Haiku 4.5**; Sonnet qua shop hiện chưa dùng được. Câu nghĩ kỹ không cấp quyền mở thêm lần chạy trả tiền.
+Ví dụ: hỏi “Lỗi này nói gì?”, ngừng một nhịp rồi nói “Xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Mặc định hiện tại theo L-50: lượt thường dùng **Haiku 5.5**, lượt nghĩ kỹ dùng **Haiku 4.5**; Sonnet qua shop hiện chưa dùng được. Câu nghĩ kỹ không cấp quyền mở thêm lần chạy trả tiền.
 
 Trên thanh trạng thái, mục **Model** hiện **“Theo cài đặt: {tên model}”**. Nếu lượt vừa rồi dùng model khác, có thêm **“(lượt vừa rồi: {tên khác})”**. “Theo cài đặt” là giá trị đã lưu ở máy chủ, chưa tự chứng minh model đó đã áp dụng hoặc vừa trả lời; xem thông báo áp dụng và **Chi phí từng lượt** để biết model thực tế. Chưa xác định được tên theo cài đặt thì trang có thể chỉ hiện **“Lượt vừa rồi: {tên}”** hoặc **“Theo cấu hình máy chủ”**; không tự đoán tên model.
 
-**Tôi đang dùng tai nghe:** chỉ tích khi thực sự đeo tai nghe. Dùng loa thì để trống: trợ lý tạm không nghe lúc đang nói để tránh tiếng vọng. Ô không tự kết nối/chọn tai nghe và không giữ qua lần tải lại trang. Chờ chế độ được xác nhận; nói chen trên thiết bị thật còn cần đo GĐ3. Khi cần dừng lời cũ, dùng **Hủy câu trả lời/Esc**.
+**Tôi đang dùng tai nghe:** chỉ tích khi thực sự đeo tai nghe. Dùng loa thì để trống: trợ lý tạm không nghe lúc đang nói và thêm khoảng **0,3 giây** sau đó để tránh tiếng vọng. **Chờ trợ lý nói xong một nhịp rồi hỏi tiếp.** Ô không tự kết nối/chọn tai nghe và không giữ qua lần tải lại trang. Chờ chế độ được xác nhận; nói chen trên thiết bị thật còn cần đo GĐ3. Khi cần dừng lời cũ, dùng **Hủy câu trả lời/Esc**.
 
 ## Lệnh nói và nút điều khiển
 
@@ -86,7 +104,7 @@ Lệnh nói **tắt mặc định**; giữ tắt trong buổi GĐ2 theo cấu h�
 |---|---|---|
 | Đổi việc | Chọn Hồ sơ việc | “Chuyển sang chế độ code” hoặc tên hồ sơ cần dùng |
 | Nhắc lại | Xem câu trả lời trên trang | “Nói lại” |
-| Hủy lời cũ, giữ phiên | Hủy câu trả lời / Esc | “Thôi”, “dừng”, “dừng lại”, “im đi” khi trợ lý đang nói |
+| Hủy lời cũ, giữ phiên | Hủy câu trả lời / Esc | “Thôi”, “dừng”, “dừng lại”, “im đi” khi trợ lý đang nói, **chỉ khi dùng tai nghe và nói chen đã hoạt động** |
 | Ngắt/tiếp tục nhìn | Tạm dừng nhìn / Tiếp tục nhìn | “Tạm dừng nhìn” / “Tiếp tục nhìn”, khi micro còn nghe |
 | Ngắt micro | Tạm dừng nghe | “Tạm dừng nghe”; bật lại bằng nút/phím vì micro đã ngừng |
 | Dừng cả phiên | Dừng phiên | “Dừng phiên” / “Kết thúc phiên” |
@@ -95,19 +113,38 @@ Tiền tố nghĩ kỹ/kĩ trong câu hỏi và dấu gửi xong/hết hoạt đ
 
 ## Cài đặt trên trang
 
+Bấm **Cài đặt** ở đầu trang: trang cuộn tới panel Cài đặt phía dưới, không mở trang khác. Bấm **Về phiên** ở đầu panel để đóng panel; muốn đọc tiếp thì cuộn về **Hội thoại**. Phiên vẫn bật khi mở/đóng panel. Các phần đúng tên trên trang là **Model trả lời**, **Giọng đọc**, **Chi phí**, **Tự quan sát và nhớ**, **Máy và quyền riêng tư**, **Phím tắt**. Nút **Lưu cài đặt** ở đầu panel.
+
 Với các mục cấu hình, mở **Cài đặt**, chọn rồi **Lưu cài đặt**. Riêng ô hiện Nhật ký dùng thử lưu ngay trên trình duyệt như ghi bên dưới. Các thay đổi được lưu trong máy. **Đã lưu** khác **đã có hiệu lực**; nếu báo phần nào chưa áp dụng, tiếp tục dùng trạng thái cũ và nhờ la-lead kiểm tra.
 
 | Mục | Cách dùng |
 |---|---|
-| Model trả lời lượt thường | Chọn model rồi **Lưu cài đặt**; “Theo cấu hình” dùng mặc định do máy chủ trả. Chờ áp dụng thành công, model mới dùng từ lượt mới, không đổi câu đang soạn/nói. Chỉ đổi lượt thường, không đổi model nghĩ kỹ. Lựa chọn bị khóa có lý do ở cạnh tên; không tự gọi thử một model đang lỗi. Tiền cạnh tên là **ước tính phần model cho một lần gọi**, chưa gồm giọng đọc hoặc lần gọi dự phòng; tiền thực tế xem bảng từng lượt |
+| Model trả lời → Lượt thường | Chọn model rồi **Lưu cài đặt**; “Theo cấu hình” dùng mặc định do máy chủ trả. Chờ áp dụng thành công, model mới dùng từ lượt mới, không đổi câu đang soạn/nói. Chỉ đổi lượt thường, không đổi model nghĩ kỹ. Lựa chọn bị khóa có lý do ở cạnh tên; không tự gọi thử một model đang lỗi. Tiền cạnh tên là **ước tính phần model cho một lần gọi**, chưa gồm giọng đọc hoặc lần gọi dự phòng; tiền thực tế xem bảng từng lượt |
 | Giọng VieNeu trong máy | Khi có danh sách, chọn đúng tên trong [25 giọng](vieneu-voices.md); mặc định **Ngọc Huyền**. Giọng mới dùng cho câu được chuẩn bị sau khi máy chủ đã áp dụng; không đổi đoạn đã chuẩn bị/đang phát hoặc giọng shop/Piper dự phòng. “Theo cấu hình” dùng giọng mặc định của cấu hình |
 | Giữ máy thức | Theo L-40, giữ **Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa** (b). Chỉ khi trang xác nhận đang giữ máy thức mới coi là đã chặn. Dừng phiên bỏ chặn; không chặn khóa/ngủ thủ công |
 | Bật lệnh nói | Tắt mặc định; giữ tắt trong buổi GĐ2. Khi dùng hằng ngày, lưu lựa chọn; có hiệu lực từ lượt mới khi được xác nhận |
 | Tự quan sát / Ghi nhớ qua các buổi | L-38/L-39 đã duyệt, **chỉ mở sẵn sau buổi nghiệm thu GĐ2** theo L-41. Hiện báo “Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2.” Sau khi mở sẵn vẫn tắt mặc định; dùng nút riêng để bật/tắt tự quan sát theo phiên hoặc nhớ theo hồ sơ |
-| Nhật ký dùng thử — sau khi bản T5.65 được bàn giao | Tích **Hiện khung Nhật ký dùng thử**. Chỉ ẩn/hiện trên trình duyệt này, lưu riêng ngay khi tích/bỏ tích, **không cần Lưu cài đặt**. Muốn nghỉ phải bấm **Nghỉ** trước; ẩn khung không dừng ghi thời gian |
+| Nhật ký dùng thử | Tích **Hiện khung Nhật ký dùng thử**. Chỉ ẩn/hiện trên trình duyệt này, lưu riêng ngay khi tích/bỏ tích, **không cần Lưu cài đặt**. Muốn nghỉ phải bấm **Nghỉ** trước; ẩn khung không dừng ghi thời gian |
 | Về mặc định | Bỏ **mọi thay đổi ở mục Cài đặt**, dùng lại cấu hình ban đầu; gửi yêu cầu ngay khi bấm. Chờ kết quả trước khi coi là đã khôi phục |
 
-Khi phần nhớ đã được mở, chỉ lưu bản nháp sau khi xem/xác nhận. Ghi chú tách theo hồ sơ, giữ 30 ngày/tối đa 20 bản mỗi hồ sơ; có xem/sửa/xóa trong mục Ghi nhớ. Tệp nhớ ở máy, nhưng tạo tóm tắt vẫn có thể gửi chữ tới model. Tự quan sát cũng có thể tốn tiền dù quyết định im lặng. Hai chức năng đã được duyệt chính sách, chưa có nghĩa đã nghiệm thu.
+### Nghe thử và chọn giọng
+
+1. Chờ không có câu đang nói/xử lý, mở **Cài đặt → Giọng đọc** và chọn giọng cần nghe mẫu.
+2. Bấm **Nghe thử**, chờ mẫu phát. Mẫu cố định là “Xin chào. Đây là giọng đọc bạn đang nghe thử.” Chỉ dùng VieNeu **trong máy, 0đ**, không chuyển sang giọng của shop nếu mẫu lỗi. Mỗi lần cách nhau ít nhất 3 giây; Hủy câu trả lời/Esc để ngừng mẫu.
+3. Chờ dòng **Đang phát mẫu…** và tự nghe xác nhận; **Đang chuẩn bị mẫu…** chưa có nghĩa đã phát. Khi báo lỗi, không tự chuyển sang dịch vụ đọc trả tiền để thử.
+4. **Nghe thử chưa đổi giọng đã lưu.** Muốn dùng giọng này, bấm **Lưu cài đặt**, chờ xác nhận; đoạn đang phát/đã chuẩn bị vẫn có thể dùng giọng cũ. Báo chưa sẵn sàng thì đợi và nhờ người phụ trách kiểm, đừng bấm liên tục.
+
+Câu riêng tư ở đầu trang và trong Cài đặt lấy cùng thông tin giọng đọc do máy chủ gửi: **chỉ trong máy** thì không có câu gửi shop; **có shop** thì hiện tên dịch vụ thật và chữ câu trả lời có thể gửi ra ngoài để tạo giọng; **chế độ giả** được ghi rõ. Chưa có đủ thông tin thì câu giữ dạng **“Khi dùng giọng trong máy…”**, không tự kết luận là chỉ trong máy. Xem thêm dấu gửi chữ ở bảng tiền. Mẫu Nghe thử 0đ không có nghĩa mọi lời trả lời đều 0đ hoặc toàn app chạy ngoại tuyến.
+
+Khi phần nhớ đã được mở, bạn yêu cầu tóm tắt, xem/sửa rồi xác nhận lưu bản nháp; app không tự lưu cuối mọi buổi. Ghi chú tách theo hồ sơ, giữ 30 ngày/tối đa 20 bản mỗi hồ sơ; có xem/sửa/xóa trong mục Ghi nhớ. Tệp nhớ ở máy, nhưng tạo tóm tắt vẫn có thể gửi chữ tới model. Tự quan sát cũng có thể tốn tiền dù quyết định im lặng. Hai chức năng đã được duyệt chính sách, chưa có nghĩa đã nghiệm thu.
+
+## Thu gọn và mở rộng
+
+Bấm **Thu gọn** ở đầu trang. Bản `2fd0b6e` đã nối cách mở **picture-in-picture** làm chính; nếu trình duyệt không hỗ trợ, từ chối hoặc nạp không được thì thử **cửa sổ bật lên dự phòng**. Bấm lại khi đang mở không tạo thêm khung. Phần này đã nối ở mức mã, chưa kiểm khung luôn nằm trên ứng dụng khác trên màn hình thật.
+
+Giữ **trang chính mở**. Khung nhỏ có trạng thái, hồ sơ/model, tiền phiên và **Câu vừa trả lời**: chỉ câu đầu, tối đa 160 ký tự/hai dòng; dấu **(bị ngắt)** hiện riêng. Có **Tạm dừng nghe**, **Tạm dừng nhìn**, **Hủy** và nút **Mở rộng**. Thu gọn không mở thêm phiên hoặc tự dừng nghe/nhìn.
+
+Bấm **Mở rộng** để trở về trang chính. Để kết thúc phiên, mở rộng rồi bấm **Dừng phiên** trên trang chính; **Hủy** chỉ ngừng câu trả lời. Nếu không mở được khung nhỏ, đọc lời nhắc quyền cửa sổ bật lên và tiếp tục dùng trang chính. Đóng khung nhỏ không thay cho Dừng phiên.
 
 ## Phím tắt ngoài trang
 
@@ -176,7 +213,7 @@ Tệp cấu hình chỉ chứa **đường dẫn** tới key; không chứa key.
 
 ## Nhật ký dùng thử
 
-**Chuẩn bị cho T5.65, chưa có trên main tại lúc soạn.** Khung giúp bạn ghi ba ngày dùng thật theo [mẫu nhật ký GĐ4](g4-trial-log.md); không tự kết luận ngày đạt. [Cách tính ngày, reboot và can thiệp](g4-acceptance-method.md) còn các lựa chọn Q1–Q5 chờ chủ dự án chốt qua la-lead.
+Khung **Nhật ký dùng thử** (T5.65, đã có trên main) giúp bạn ghi ba ngày dùng thật theo [mẫu nhật ký GĐ4](g4-trial-log.md); không tự kết luận ngày đạt. [Cách tính ngày, reboot và can thiệp](g4-acceptance-method.md) còn các lựa chọn Q1–Q5 chờ chủ dự án chốt qua la-lead.
 
 ### Bật khung và ghi thời gian
 
@@ -223,3 +260,14 @@ Tệp nằm trong máy, quyền **0600** cho tài khoản chạy app, không t�
 - VieNeu đọc trong máy; khi chưa mở yêu cầu shop đọc dự phòng thì không gửi thêm chữ để tạo giọng. Khi shop được gọi, trang phải báo việc đã gửi, kể cả VieNeu thắng sau đó. Giọng trong máy không làm toàn ứng dụng thành ngoại tuyến.
 - Mỗi câu hỏi có thể dùng ảnh còn hợp lệ trong RAM. Mặc định không lưu ảnh/âm thanh; tạm dừng ngăn phần tương ứng nhận/gửi mới, không thu hồi dữ liệu đã gửi.
 - Chỉ chia sẻ nội dung cần hỏi; gặp nội dung không nên chia sẻ thì **Dừng phiên**. Phép thử cho team dùng dữ liệu mẫu; không gửi key, mật khẩu hoặc màn hình cá nhân cho người review/agy.
+
+## Ô thẻ G2 — chỉ dùng trong buổi nghiệm thu
+
+Chỉ mở theo hướng dẫn của lead với địa chỉ có **`?do_g2=1`**. Khung **Đánh dấu thẻ G2** nằm ở cột phải, dưới **Điều khiển**, trên **Màn hình đang chia sẻ**; không cần dùng khung này trong công việc hằng ngày.
+
+1. Chọn **Thẻ hoặc lượt phụ**, bấm **Xác nhận thẻ trước khi nói** và chờ **Đã đánh dấu câu tiếp**. Mã được ẩn sau xác nhận; không đọc mã thành tiếng. Một lần xác nhận chỉ gắn cho một câu hỏi.
+2. Nếu chưa hỏi và muốn đổi nhãn, dùng **Bỏ nhãn** rồi chờ xác nhận trước khi chọn lại. Đã hỏi sai thẻ thì báo QA, giữ lượt cũ và xác nhận đúng thẻ trước khi hỏi lại. Tiếng ồn có thể dùng mất nhãn; câu thật không có nhãn thì xác nhận lại đúng thẻ rồi hỏi lại, giữ các lượt cũ.
+3. **30 thẻ** và **Lượt phụ** là hai nhóm riêng. Con trỏ sang Y/về X, hai cách nói nghĩ kỹ và thử Hủy đều dùng lượt phụ, không thay thẻ chính.
+4. Cuối buổi, bấm **Chép hội thoại (JSON)**, dán vào tệp **0600 QA đã tạo sẵn**. Nếu hiện ô chữ chọn sẵn thì bấm Ctrl+C. Bản chép có hội thoại riêng: chỉ giữ trong máy, không commit hoặc dán vào báo cáo chung.
+
+Trang chặn xác nhận thẻ khi biết bạn chọn cả màn hình. Nếu trình duyệt không báo rõ loại nguồn, trang chỉ cảnh báo: tự kiểm đã chọn đúng cửa sổ viewer. Xem **Đo đạc → Màn hình → Nguồn** phía dưới **Cài đặt** và đọc dòng đó cho lead. Quy trình đủ ở [buổi G2 bù](g2-retake.md); mở khung không tự cấp quyền chạy trả tiền.
