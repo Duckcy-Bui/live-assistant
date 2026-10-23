@@ -574,3 +574,4 @@
 - 23:12 voice review android-ui-copy: đúng + 4 góp ý → po sửa; voice sang A3 module NhanDang/GiongDoc Kotlin.
 - 23:13 qa review vectors bce3713 e8f91ab: CHƯA ĐẠT 2 P2 (brain sửa). qa làm pytest.ini .pytest-tmp. A06: lsusb có, adb không thấy (USB debugging/Auto Blocker) → nhờ chủ dự án bật lại.
 - 23:14 A06 nối lại; lead cài APK chung b146da5 (sha a577952d) Success, cấp quyền app, mở MainActivity; giao frontend đọc logcat.
+- 23:15 brain: collect server/brain vướng vòng symlink runtime-data (Errno40) → qa thêm vào norecursedirs; brain chạy lại với --ignore runtime-data.
