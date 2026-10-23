@@ -162,3 +162,4 @@
 - 2026-10-23 12:31 T5.53 xong (a7b5aac): 252 câu, max 5,52, 0 vượt 7; giữ ngưỡng 7; đã báo la-lead
 - 2026-10-23 12:32 T5.53 đạt, đã lên main; T5.49 voice đã gộp. Chờ: T5.42 GPU (chờ la-lead báo G2 xong)
 - 2026-10-23 12:36 T5.42 GO GPU (la-lead 12:36, ≤10 phút, 0đ): thêm chốt dừng khi có wer_session/live-assistant, rồi chạy
+- 2026-10-23 12:40 T5.42 GPU xong (9cd856f): onset→tts_stop p50 284/p90 364/max 376 ms; worker dừng p50 118 ms; GPU đã trả; đã báo la-lead
