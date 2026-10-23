@@ -106,6 +106,10 @@ class VoiceBridge:
     def finish_control(self, turn_id: int) -> bool:
         return self.session.finish_control(turn_id)
 
+    def trace_session_start(self, session_id: str, by: str | None = None) -> None:
+        """App gọi khi phiên thật bật (AppSession.mark_active): ghi mốc session_start {session_id} vào trace đo."""
+        self.session.trace_session_start(session_id, by)
+
     def set_half_duplex(self, on: bool) -> None:
         self.session.set_half_duplex(on)
 

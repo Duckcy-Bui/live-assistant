@@ -506,6 +506,13 @@ class AppSession:
         if self._active_since is None:
             self._active_since = time.monotonic()
             self.health("session_start", by=by)
+            # T1.1 (la-voice, lead 22:15): mốc phiên thật + session_id trong trace đo của voice (nếu voice có hook)
+            fn = getattr(self.voice, "trace_session_start", None)
+            if callable(fn):
+                try:
+                    fn(self.id, by)
+                except Exception as e:  # trace chỉ để đo: lỗi không ảnh hưởng phiên
+                    log.warning("trace_session_start lỗi: %s", type(e).__name__)
 
     async def stop_session(self, by: str = "server") -> None:
         """Dừng phiên (L-10): dừng nghe, nhìn, phát; chặn gọi mới. Chỉ session_start mới bật lại."""

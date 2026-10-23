@@ -58,14 +58,17 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
     last_t = None
     starts: list[dict] = []
     utts: dict = {}                           # (phiên, turn) → rejected
-    phien = 0
+    phien = None                              # khoá phiên hiện tại (None: trước mốc session_start đầu tiên)
+    so_moc = 0
     for m in marks:
         k, t = m['mark'], m['t_ms']
         if playing and last_t is not None:
             run_ms[mode] += t - last_t
         last_t = t
         if k == 'session_start':
-            phien += 1
+            # khoá phiên = session_id của app (lead 22:15); trace cũ không có thì dùng số thứ tự mốc
+            so_moc += 1
+            phien = m['session_id'] if isinstance(m.get('session_id'), str) else f'#{so_moc}'
             mode = 'loa' if m.get('half_duplex') else 'tai_nghe'
             playing.clear()
             run_ms.clear()

@@ -112,8 +112,6 @@ class VoiceSession:
         self.preview_stream: SpeechStream | None = None   # T5.93: stream 'Nghe thử' gần nhất
         self._preview_cut: SpeechStream | None = None     # preview đã bị cắt: chặn PCM ngay, không chờ task cancel
         self.half_duplex = cfg.half_duplex
-        # T1.1: mốc đầu phiên trong trace (nối lại = phiên mới, lượt đếm lại từ 1) kèm chế độ loa/tai nghe lúc đầu
-        self._trace_mark('session_start', half_duplex=self.half_duplex)
         self.echo_until = 0.0   # time.monotonic(): tới lúc này vẫn có thể còn tiếng của trợ lý lọt vào micro
         self.turn: int | None = None
         self.utt_start_ms: float | None = None
@@ -172,6 +170,13 @@ class VoiceSession:
             self.packets.clear()
             if self.state == 'user_speaking':
                 self._set_state('idle')
+
+    def trace_session_start(self, session_id: str, by: str | None = None) -> None:
+        """T1.1 (la-lead 22:15): mốc session_start trong trace chỉ khi phiên THẬT bật (Bắt đầu, hoặc hello của trang
+        đang chạy phiên), kèm session_id của app và chế độ loa/tai nghe lúc đó. Không ghi lúc tạo VoiceSession."""
+        sid = session_id if isinstance(session_id, str) and re.fullmatch(r'[\w-]{1,64}', session_id) else None
+        self._trace_mark('session_start', session_id=sid, by=by if isinstance(by, str) else None,
+                         half_duplex=self.half_duplex)
 
     def set_half_duplex(self, on: bool) -> None:
         """Đổi chế độ khi đang chạy, vd trang báo đã chuyển sang tai nghe (full-duplex) hoặc loa (half-duplex)."""

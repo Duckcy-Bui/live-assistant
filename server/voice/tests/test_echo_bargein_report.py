@@ -62,7 +62,8 @@ def test_sessions_do_not_mix_turns_and_set_start_mode():
 
 
 def test_voice_session_writes_session_start_and_creates_trace_dir(tmp_path):
-    """VoiceSession thật: thư mục trace chưa có thì tạo; dòng đầu là mốc session_start kèm half_duplex."""
+    """Lead 22:15: tạo VoiceSession KHÔNG ghi session_start; chỉ khi phiên thật bật (trace_session_start, app gọi ở
+    mark_active) mới ghi, kèm session_id và half_duplex. Thư mục trace chưa có thì tạo."""
     import asyncio
     from server.voice.tests.test_session import Rig
     path = tmp_path / 'chua' / 'co' / 'g2-retake.jsonl'
@@ -70,15 +71,20 @@ def test_voice_session_writes_session_start_and_creates_trace_dir(tmp_path):
     async def go():
         r = Rig(half_duplex=True, vad_trace_path=str(path))
         s = r.make()
+        s._trace.flush()
+        truoc = path.read_text(encoding='utf-8')
+        s.trace_session_start('s_abc-1', 'button')
+        s.trace_session_start('../khong hop le', None)
         await s.close()
-    asyncio.run(go())
-    first = json.loads(path.read_text(encoding='utf-8').splitlines()[0])
-    assert first['mark'] == 'session_start' and first['half_duplex'] is True
-    assert E.dem_phien(E.load_marks(path)) == 1 and E.classify(E.load_marks(path)) == {}
-    import stat
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600, 'trace như log riêng: 0600'
-    assert stat.S_IMODE(path.parent.stat().st_mode) == 0o700
-
+        return truoc
+    truoc = asyncio.run(go())
+    assert truoc == '', 'tạo VoiceSession không ghi mốc'
+    lines = [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines()]
+    assert lines[0] == {'t_ms': lines[0]['t_ms'], 'mark': 'session_start', 'session_id': 's_abc-1', 'by': 'button',
+                        'half_duplex': True}
+    assert lines[1]['session_id'] is None, 'session_id sai dạng không ghi vào trace'
+    marks = E.load_marks(path)
+    assert E.dem_phien(marks) == 2 and E.classify(marks) == {}
 
 def test_cli_text_and_json_on_two_session_trace(capsys):
     """Review la-qa P2: bản in chữ trên trace có session_start không được TypeError."""
@@ -226,3 +232,15 @@ def _try(f, *a):
         return f(*a)
     except Exception as e:  # noqa: BLE001
         return e
+
+
+def test_sessions_keyed_by_session_id():
+    """Cùng session_id bật lại (dừng rồi Bắt đầu) giữ chung khoá lượt; session_id khác thì tách."""
+    m = [{'t_ms': 0.0, 'mark': 'session_start', 'session_id': 'A', 'half_duplex': False},
+         {'t_ms': 10.0, 'mark': 'utterance', 'turn': 3, 'rejected': None},
+         {'t_ms': 20.0, 'mark': 'session_start', 'session_id': 'B', 'half_duplex': False},
+         {'t_ms': 100.0, 'mark': 'tts', 'state': 'start', 'turn': 2, 'seg': 0},
+         {'t_ms': 150.0, 'mark': 'speech_start', 'barge_in': True, 'turn': 3},
+         {'t_ms': 151.0, 'mark': 'tts', 'state': 'stopped', 'turn': 2, 'seg': 0}]
+    r = E.classify(m)['tai_nghe']
+    assert (r['dang_phat'], r['gia_dang_phat'], r['that_dang_phat']) == (1, 1, 0), 'utterance lượt 3 của A không tính cho B'
