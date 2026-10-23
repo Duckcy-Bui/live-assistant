@@ -504,3 +504,4 @@
 - 21:19 voice vad_trace 13ff262 (trace retake, session_start); qa review cùng 4f2587b → gộp trước retake.
 - 21:20 voice C03 mini 149bc26 (la-ui-mini-mic, smoke-mini 29/29) → frontend nối app.js trangThaiNho; voice sang review C3.
 - 21:21 voice NHẬN C3 046388b; brain thêm mã vieneu_pid_invalid; voice review GO-request 9114ad1 phần voice.
+- 21:22 voice review GO-request: lead quyết harness A/B chỉ VieNeu (hedge tắt, override harness), thêm readiness mỗi cặp, kiểm GPU tiến trình lạ, gap_s + lượt mồi, chứng cứ cleanup nvidia-smi/socket → brain.
