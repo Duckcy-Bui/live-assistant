@@ -172,7 +172,7 @@ Nút thử không tự cấp quyền hoặc bật phiên/nghe/chia sẻ ngoài h
 
 ### 6.2. Lỗi trả lời Android — đã khớp bảng mã `f6054e6`
 
-Theo lead **00:16 ngày 24/10**, đối chiếu `f6054e65a870e9e2a40833679b38446485ca955a:android/app/src/main/java/vn/live/assistant/brain/STREAM.md`. Phần mã và câu dưới đây đã khớp bảng đóng, không còn chờ đặt tên mã. Đây là chốt câu chữ, không đóng các P2 đang sửa hoặc xác nhận Android thật đã chạy đúng.
+Theo lead **00:16 ngày 24/10**, đối chiếu `f6054e65a870e9e2a40833679b38446485ca955a:android/app/src/main/java/vn/live/assistant/brain/STREAM.md`. Phần mã và câu dưới đây đã khớp bảng đóng, không còn chờ đặt tên mã. Đây là chốt câu chữ; kết quả review mới và giới hạn runtime ghi ở cuối mục, không coi là Android thật đã chạy đúng.
 
 Lỗi ngay tại `start` lấy từ **`StartRejected.code.wire`**; kết quả sau khi bắt đầu giữ **`completed`/`reason`**, cùng `httpStatus` và `budgetReason` nếu có. Không dùng chuỗi exception hoặc bắt mọi lỗi lập trình làm lỗi người dùng. Các mã trong bảng là để frontend ánh xạ, không hiện nguyên mã trên trang.
 
@@ -211,7 +211,9 @@ Lỗi ngay tại `start` lấy từ **`StartRejected.code.wire`**; kết quả s
 
 **Điều khiển và hiển thị:** phần chữ đã nhận ở lỗi sau chữ được giữ với dấu chưa hoàn chỉnh, không tự đọc lại hoặc gửi lại câu hỏi. `user_stop`, `huy`, `dung_phien`, `session_stop`, `barge_in`, `superseded`, `hedge_lost` là điều khiển, không biến thành lỗi shop; tiền muộn vẫn ghi. Ngừng phát/chờ không hủy việc đọc nốt số liệu tiền theo L-36/L-52. Mã cấu hình/vòng đời nội bộ khác, `missing_usage`, `missing_price`, `ledger_error` không hiện nguyên chuỗi và không được coi là cohort sạch. Nút **Thử lại** nhận giọng ở mục 3 không tự là nút gửi lại model; không thêm nút Cài đặt Android chưa có. Callback chữ/completion/error luôn post cùng hàng đợi UI và bỏ sự kiện lượt cũ theo contract, không đổi lời vì thứ tự callback ngẫu nhiên.
 
-**Phần còn chờ, không phải câu chữ chưa có mã:** hai P2 thiếu output usage/public future đang được sửa ở commit riêng sau `f6054e6`; chờ hash cuối và QA. 113 test JVM là số brain báo cho bản này, không phải Android TLS/SQLite/Keystore hoặc app ghép đã nghiệm thu. Android **giữ 240 token như PC** theo đính chính lead 00:12; không có/chờ commit 160. Bảng mã đã khớp không cấp GO hoặc đóng các giới hạn runtime.
+**Cập nhật bằng chứng client/JVM lúc 00:44 ngày 24/10:** bản cuối `bb43909a05c26e6a5fd81b8dcc54868971412003` giữ bảng mã/giao diện của `f6054e6`. Theo QA `e5187553f3dab699f8f905a86d3f99d971b176af` (baseline `98f2eb9`, `bench/ANDROID-A3-STREAM-REVIEW.md`), ba P2 thiếu output usage/public future/settlement chờ transport đã đóng ở phạm vi client/JVM; 125 test PASS, không fail/error/skip. Đây là số QA báo, PO chỉ đọc báo cáo, không chạy lại hoặc duyệt ghép.
+
+**Còn chờ thiết bị và bản ghép:** chưa Android HTTP/TLS/SQLite/Keystore, Handler/loa hoặc client + bridge + coordinator thật. Chốt unknown sau hạn drain không chứng minh transport đã thoát; shutdown vẫn chờ transport thật, không dùng timer 90 giây để báo sạch. Android **giữ 240 token như PC** theo đính chính lead 00:12; không có/chờ commit 160. Bảng mã và QA JVM không cấp GO hoặc thay nghiệm thu A3/A4.
 
 ## 7. Rà trước khi đưa lên app
 
