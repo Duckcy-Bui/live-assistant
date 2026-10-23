@@ -6,6 +6,9 @@
 //   1. findClick của dsp.mjs (độ khớp chuẩn hoá, ngưỡng minCorrelation) trên 3 click, gộp bằng summarizeClicks nếu có;
 //   2. PSR = |tương quan thô| đỉnh / RMS tương quan thô ngoài vùng ±(độ dài click) quanh đỉnh, cho click 8 ms cũ và
 //      click của dsp.mjs. PSR hưởng lợi từ click dài; độ khớp chuẩn hoá thì không (nhiễu trong cửa sổ tăng cùng độ dài).
+//   3. Ca bất lợi (review d165fe5): tiếng gõ phím (nhiễu rộng dải 5 ms) ở +600 ms, và cửa sổ thu toàn số 0. KỲ VỌNG:
+//      (a) click 0,02 + gõ 0,3: 120 ms hoặc null, không được ra vị trí tiếng gõ; (b) không click, chỉ gõ: null;
+//      (c) im lặng số + gõ: null.
 //
 //   node server/voice/spike/click_sim.mjs [đường dẫn dsp.mjs]   # mặc định bench/calibration/dsp.mjs của repo
 import { pathToFileURL } from 'node:url';
@@ -48,6 +51,34 @@ export function scene(ref, { gain, noiseDb, rt60 = 0, delayMs = 120, humAmp = 0 
   const sigma = 10 ** (noiseDb / 20);
   for (let i = 0; i < n; i++) s[i] += sigma * r.gauss() + humAmp * Math.sin(2 * Math.PI * 50 * i / RATE);
   return { samples: s, scheduled };
+}
+
+// Tiếng gõ phím: nhiễu Gauss rộng dải `ms` ms, tắt dần, đặt ở `atMs` sau lúc phát (cửa sổ bắt đầu 0,2 s trước đó).
+export function keyBurst(samples, atMs, amp, r, ms = 5) {
+  const a = Math.round(.2 * RATE + atMs / 1000 * RATE), n = Math.round(ms / 1000 * RATE);
+  for (let i = 0; i < n && a + i < samples.length; i++) samples[a + i] += amp * r.gauss() * Math.exp(-i / (n / 3));
+  return samples;
+}
+
+// Ba ca bất lợi; mỗi ca trả {name, samples, scheduled, expect}: expect 'click_120' (120 ms ±0,1 hoặc null) hay 'null'.
+export function adverseCases(ref) {
+  const out = [];
+  for (const amp of [.05, .1, .3, .6, 1]) {
+    const r = rng(5);
+    const { samples, scheduled } = scene(ref, { gain: .02, noiseDb: -50, rt60: .4 }, r);
+    out.push({ name: `(a) click 0,02 vang 0,4 −50 dBFS + gõ ${amp} ở +600 ms`, samples: keyBurst(samples, 600, amp, r),
+               scheduled, expect: 'click_120' });
+  }
+  for (const amp of [.05, .3]) {
+    const r = rng(6);
+    const { samples, scheduled } = scene(ref, { gain: 0, noiseDb: -50 }, r);
+    out.push({ name: `(b) không click, nhiễu −50 dBFS + gõ ${amp}`, samples: keyBurst(samples, 600, amp, r), scheduled,
+               expect: 'null' });
+  }
+  const zeros = new Float32Array(Math.round(1.8 * RATE));
+  out.push({ name: '(c) im lặng số (toàn 0) + gõ 0,05', samples: keyBurst(zeros, 600, .05, rng(8)),
+             scheduled: Math.round(.2 * RATE), expect: 'null' });
+  return out;
 }
 
 export function psr(samples, ref, start, stop) {
@@ -99,5 +130,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const p = psr(samples, r0, scheduled, Math.min(samples.length - r0.length, scheduled + 1.5 * RATE));
       console.log(`    ${JSON.stringify(c)} -> PSR ${p.psr.toFixed(1)}, ${((p.at - scheduled) / RATE * 1000).toFixed(2)} ms`);
     }
+  }
+  console.log('\n3. Ca bất lợi (findClick của dsp.mjs):');
+  for (const c of adverseCases(ref)) {
+    const k = dsp.findClick(c.samples, ref, { sampleRate: RATE, captureStartFrame: 0, scheduledFrame: c.scheduled });
+    const ms = k.device_roundtrip_ms;
+    const ok = c.expect === 'null' ? ms === null : ms === null || Math.abs(ms - 120) <= .1;
+    console.log(`  ${c.name} -> ${k.status} ${ms === null ? 'null' : ms.toFixed(2) + ' ms'} psr ${(k.psr ?? 0).toExponential(2)} `
+                + `corr ${(k.correlation ?? 0).toFixed(2)} | kỳ vọng ${c.expect}: ${ok ? 'ĐÚNG' : 'SAI'}`);
   }
 }
