@@ -680,3 +680,4 @@
 - 10-24 02:32 po giới hạn A3 (micro nghỉ khi chờ model, câu mới bị bỏ) + đo A4 P07/P08: afaf683 gộp main.
 - 10-24 02:35 cron: frontend sửa 2 P2 nối A3, brain sửa test flaky, qa rà; voice/po nghỉ.
 - 10-24 02:36 qa: DieuPhien thiếu watchdog 12 s final_audio_timeout (port doc + STREAM.md) → frontend thêm cùng đợt sửa.
+- 10-24 02:36 frontend sửa R1/R2/runtime_error 68459ee (200 test); brain sửa test flaky ab1702c (2/20 → 27 PASS, chỉ test) → frontend pick cùng watchdog 12 s; qa kết luận hash cuối.
