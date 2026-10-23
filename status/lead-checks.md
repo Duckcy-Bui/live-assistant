@@ -408,3 +408,4 @@
 - 18:05 gộp po rà M3 e3e32ec: R01–R08 tích hợp; mới R09 (dải mời Đang nghe khi Nghe thử bằng loa), R10 (cờ nói chen chưa kiểm đúng lượt) → frontend.
 - 18:05 voice review M3: 1 vừa (nói chen không hiện, trùng R10) + 2 thấp (R09, end_of_turn_ms vào features) → frontend.
 - 18:05 brain review M3 server: M1 ĐẠT; 1 thấp fake idle thiếu preview → frontend.
+- 18:05 cron: po cập nhật user-guide + tin mời UI mới theo M3; frontend sửa review M3; voice sửa T5.97 P2; qa quét M3; brain chốt report.
