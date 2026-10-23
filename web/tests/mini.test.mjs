@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   tenKenh, cauDau, catCau, tieuDe, chuTien, chuHoSo, sacThai, chuanTrangThai, taoNguon, taoDich, moCuaSoNho,
-  CHU, CAU_TOI_DA, MAT_SAU_MS, NHIP_MS, PHIEN_BAN, moThuGon, KICH_THUOC,
+  CHU, CAU_TOI_DA, MAT_SAU_MS, NHIP_MS, PHIEN_BAN, moThuGon, KICH_THUOC, napVaoPip,
 } from '../mini-bridge.js';
 import { moTa } from '../mini.js';
 
@@ -562,4 +562,43 @@ test('moThuGon (la-qa P2): nạp quá hạn thì đóng PiP, mở cửa sổ ph�
   assert.deepEqual(bao, [], 'đóng PiP do moThuGon bỏ thì không báo');
   h.dong();
   assert.deepEqual(bao, [{ kieu: 'popup' }]);
+});
+
+test('napVaoPip (la-qa thấp): đóng PiP lúc đang đọc text hoặc đang nạp CSS thì không parse/append vào document đã đóng', async () => {
+  const taoPip = () => {
+    const ghi = { append: 0, parse: 0, link: null };
+    const el = () => ({ dataset: {}, append: () => { ghi.append++; } });
+    const document = {
+      documentElement: {}, head: { append: (l) => { ghi.append++; ghi.link = l; } }, body: el(),
+      createElement: () => ({}), importNode: (n) => n,
+    };
+    document.body.append = () => { ghi.append++; };
+    return { pip: { closed: false, document }, ghi };
+  };
+  const taoW = (text) => ({
+    fetch: async () => ({ ok: true, text }),
+    DOMParser: class { parseFromString() { ghiChung.parse++; return { title: 't', body: { dataset: {}, querySelectorAll: () => [], childNodes: [] } }; } },
+  });
+  const ghiChung = { parse: 0 };
+  const goc = new URL('http://127.0.0.1/');
+  // 1) đóng trong lúc r.text() chưa xong
+  let tha;
+  const a = taoPip();
+  let mo = true;
+  const p1 = napVaoPip(a.pip, 'S1', { w: taoW(() => new Promise((r) => { tha = r; })), goc, conMo: () => mo });
+  await xa();
+  mo = false;
+  tha('<html><body></body></html>');
+  await assert.rejects(p1, /đã đóng/);
+  assert.equal(ghiChung.parse, 0, 'không parse');
+  assert.equal(a.ghi.append, 0, 'không append');
+  // 2) đóng trong lúc mini.css đang nạp: không import/gắn mini.js
+  const b = taoPip();
+  mo = true;
+  const p2 = napVaoPip(b.pip, 'S1', { w: taoW(async () => '<html></html>'), goc, conMo: () => mo });
+  for (let i = 0; i < 20 && !b.ghi.link; i++) await xa();
+  assert.ok(b.ghi.link, 'đã thêm <link> mini.css');
+  mo = false;
+  b.ghi.link.onload();
+  await assert.rejects(p2, /đã đóng/);
 });

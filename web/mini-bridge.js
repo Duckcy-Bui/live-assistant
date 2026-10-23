@@ -234,7 +234,9 @@ export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL
   const r = await w.fetch(new URL('mini.html', goc), { credentials: 'same-origin' });
   chuaDong();
   if (!r.ok) throw new Error(`mini.html ${r.status}`);
-  const nguon = new w.DOMParser().parseFromString(await r.text(), 'text/html');
+  const html = await r.text();
+  chuaDong();                                  // đóng lúc đang đọc text: không parse/append vào document đã đóng
+  const nguon = new w.DOMParser().parseFromString(html, 'text/html');
   const d = pip.document;
   d.documentElement.lang = 'vi';
   d.title = nguon.title;
@@ -247,6 +249,7 @@ export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL
   d.body.dataset.sacThai = nguon.body.dataset.sacThai ?? 'canh-bao';
   d.body.append(...[...nguon.body.childNodes].map((n) => d.importNode(n, true)));
   await daNap;
+  chuaDong();
   const { gan } = await import('./mini.js');
   chuaDong();
   return gan(d, sid, { win: pip, moRong: () => w.focus?.() });
