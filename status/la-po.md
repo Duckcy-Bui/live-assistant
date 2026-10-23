@@ -370,3 +370,15 @@
 - 2026-10-23 18:07:52 +0700 — BẮT ĐẦU hướng dẫn UI mới theo lead18:05: cập nhật nháp user-guide theo M3 27345d1, phân biệt T5.97 còn chờ ghép, sửa tin mời cây chính; chỉ docs/0đ.
 
 - 2026-10-23 18:08:55 +0700 — XONG hướng dẫn M3 theo lead18:05: 18499bd9981e4966d9214209c524a10f2d41f3e0, chỉ user-guide nháp theo M3 27345d1; CHƯA đưa main tới khi la-ui gộp/kiểm. Cập nhật dải lượt, vị trí Cài đặt/Về phiên, Nghe thử trong máy0đ/chưa lưu giọng, ô G2; PiP ưu tiên/popup dự phòng theo b49b699 còn chờ nối tại M3. Tin mời UI cây chính đã sửa 13 bước/18 dòng, bỏ hai chỗ chưa chốt vị trí. Kiểm26 link nội bộ/diff/show đạt, worktree sạch; đã gửi lead. Chỉ docs, không app/test/API/GPU/877x/Firefox,0đ.
+
+- 2026-10-23 18:11:51 +0700 — BẮT ĐẦU soạn tin UI L-53 theo lead18:11, dưới15 dòng, chỉ file điều phối cây chính; không commit riêng/không runtime.
+
+- 2026-10-23 18:12:09 +0700 — XONG tin UI L-53 theo lead18:11: Soạn status/ui-l53-ready-note.md cây chính,9 dòng, không commit riêng. Tin mở bằng bin/live-assistant, ba việc thử Cài đặt/Nghe thử local0đ, Thu gọn, dải nói chen tai nghe; nêu chưa kiểm luôn nổi trên màn hình thật. Đã đọc lại file và gửi lead qua Herdr; chỉ gửi chủ dự án sau la-ui gộp. Không runtime/test/API/GPU/877x/Firefox,0đ.
+
+- 2026-10-23 18:14:05 +0700 — BẮT ĐẦU đối chiếu user-guide theo33dd7e7; phát hiện helper PiP đã có nhưng nút app vẫn popup, đã báo lead/frontend. Lead18:13 xác nhận giữ nháp theo pin; không runtime/0đ.
+
+- 2026-10-23 18:15:13 +0700 — XONG sửa user-guide theo33dd7e7: a4139dc825021beafe9b21877d3318a0bc317709, giữ nháp/chờ nối PiP; lead18:14 đã nhận. Không runtime/0đ.
+
+- 2026-10-23 18:15:13 +0700 — BẮT ĐẦU rà invite theo lead18:14: chỉ ghi mục lệch invite ở ready-note, giữ nguyên invite.
+
+- 2026-10-23 18:15:41 +0700 — XONG rà invite, TẠM NGHỈ theo lead18:15: Đã rà invite với33dd7e7, thêm mục lệch invite nội bộ cuối ready-note (14 dòng tổng); không lệch tên nút/vị trí, chỉ pin invite còn27345d1. Invite không bị sửa, SHA2563e39e351f5ef8291681240dfd478b248b86af11218c44fa6669b2e5227a053df. Lead18:15 đã nhận và yêu cầu tạm nghỉ, không heartbeat.

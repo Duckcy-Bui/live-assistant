@@ -327,3 +327,5 @@
 2026-10-23T18:01:58+07:00 — T5.96 xong542c6ccef70a6b4e92be0f7bc3e6199f35149dea:42unitPASS/28CSSpairsPASS/6phaseFirefoxheadlessfakePASS/10TabcyclesPASS,min61,25×44. Cleanup8770+8778trống,khôngGPU/API. Nhận reviewT5.97 b49b699 theo lead18:01, chỉ source+unitCPU trước, không tựmởruntimekhác.
 
 2026-10-23T18:11:06+07:00 — M3 T5.96 xong04aa7d1dce9d2bfc4b3c5998cbc2d573b3e9d734:6scan/12TabcyclesPASS,28CSSpairsPASS,min61,25×44,cleanup8770+8778trống. T5.97 kiểm495c41a xong38d05f14fbc6305c117d488fff99116f0118f9eb:25unitPASS77,06ms/2P2đóng;1thấp DOMprep sauawaittext đã báo owner,gan vẫn bị chặn. KhôngGPU/API;PiPreviewCPUonly.
+
+2026-10-23T18:14:01+07:00 — Bắt đầu T5.97 premerge theo lead18:12/18:13: baseline33dd7e7d2cd2517bac85fdfecebac1355ecdc4ab detached, CPU app/brain/voice not-gpu +nodeweb/bench+2smokeheadless8780–8789. Chờ hash frontend mới cho wiring/PiP+kếtluận, không suybaselineđãcó495c41a. KhôngGPU/API, đang rà guard/marker trước chạy.

@@ -1,6 +1,17 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 18:08:55 +0700.
+Cập nhật: 2026-10-23 18:15:41 +0700.
+
+## Tạm nghỉ theo lead18:15 — chờ hash frontend
+
+- Đã rà invite với33dd7e7, thêm mục lệch invite nội bộ cuối ready-note (14 dòng tổng); không lệch tên nút/vị trí, chỉ pin invite còn27345d1. Invite không bị sửa, SHA2563e39e351f5ef8291681240dfd478b248b86af11218c44fa6669b2e5227a053df. Lead18:15 đã nhận và yêu cầu tạm nghỉ, không heartbeat.
+- User-guide mới nhất a4139dc825021beafe9b21877d3318a0bc317709 theo33dd7e7, giữ NHÁP/chưa lên main. PiP helper đã có nhưng nút chưa gọi ở hash này; R08 privacy/câu fallback đúng.
+- Khi frontend gửi hash mới: đọc đúng hash, cập nhật user-guide và dòng nguồn invite theo chỉ đạo18:15. Chưa có hash thì không mở việc mới, không heartbeat. Tin UI chưa gửi chủ dự án. Không runtime/API/GPU/877x/Firefox/test.
+
+## Tin UI gửi chủ dự án đã soạn
+
+- Soạn status/ui-l53-ready-note.md cây chính,9 dòng, không commit riêng. Tin mở bằng bin/live-assistant, ba việc thử Cài đặt/Nghe thử local0đ, Thu gọn, dải nói chen tai nghe; nêu chưa kiểm luôn nổi trên màn hình thật. Đã đọc lại file và gửi lead qua Herdr; chỉ gửi chủ dự án sau la-ui gộp. Không runtime/test/API/GPU/877x/Firefox,0đ.
+- Bản nháp user-guide 18499bd vẫn chờ la-ui gộp/kiểm, chưa đưa main. Review M3 e3e32ec còn R09/R10 chờ hash sửa. Chờ chỉ đạo, không tự mở việc mới.
 
 ## Nháp hướng dẫn M3 xong — 18499bd, chờ la-ui gộp
 

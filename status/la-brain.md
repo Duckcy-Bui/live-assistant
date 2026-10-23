@@ -294,3 +294,5 @@
 - 2026-10-23 18:00:06 +0700 — DONE M1 23556fb ĐẠT 4/4 Event trên scratch b134227+23556fb: stop/detach-resume trước byte và đang phát, không thêm PCM, reason user_stop/synth đóng, ledger0. Bằng chứng f05bf4cd96b79ef30fc1d6fc2700f299d8c46626. Không API/GPU/worker/socket/browser.
 
 - 2026-10-23 18:08:45 +0700 — DONE review M3 27345d1: ĐẠT production; app preview 5 PASS, Event lifecycle 4/4, audio guard chặn 2 ca stop/kết nối cũ và giữ audio lượt thường. Một THẤP: fakes.py:352 idle sau interrupt thiếu turn/preview. Report da4e7fe9717b726d9837c86b68b7f3874824178d. Không API/GPU/cổng/browser.
+
+- 2026-10-23T18:11:51.045609+07:00 — START T5.70 controller/slot/usage HTTP theo lead18:11; nhánh la-brain-t5.70-runner. Chỉ viết + test giả CPU; không API/GPU/server.

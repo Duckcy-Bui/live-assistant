@@ -266,3 +266,4 @@
 - 18:08 la-qa: report gốc T5.97 edd8b2e (bench/T5.97-PIP-REVIEW.md); đang kiểm lại 495c41a. Chờ kết quả.
 - 18:09 la-qa: T5.97 495c41a ĐẠT 2 edge CPU (25/25 unit). Chờ việc.
 - 18:10 bắt đầu GPU một lần trên la-ui 33dd7e7 (GO 18:09)
+- 18:12 GPU la-ui 33dd7e7: voice 398 passed (120 s), test_voice_that 1 passed; đã gỡ worktree, GPU trống.
