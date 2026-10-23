@@ -604,3 +604,4 @@
 - 23:45 voice review A3 UI c7123f7: ĐẠT có điều kiện (V1 thiếu 05b118e/PhienNghe, T1 half_duplex, T2 TTS sẵn sàng) → frontend bản 2. po câu A3 UI 2ba3da2 gộp main.
 - 23:49 watchdog: po rảnh → nháp báo cáo sáng; voice → sự kiện giọng sẵn sàng + làm nóng TTS.
 - 23:51 qa A3 brain Kotlin a56a659 ĐẠT JVM (dd34273, gộp main); qa sang review module giọng voice; brain thêm v2 vào Kotlin.
+- 23:51 brain Kotlin +v2 8104bc4: JVM 84 PASS (36 v1 + 38 v2 + 10 invariant); stream WIP compile, đang test HTTP giả.
