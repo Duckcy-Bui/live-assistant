@@ -585,3 +585,4 @@
 - 23:25 cron: A2 màn hình CHẠY: 43 khung, mã hóa JPEG tb 13 ms p95 21 ms, 80 KB tb/126 KB max @576x1280. brain bắt đầu port Kotlin lõi; po soạn A3/A4; voice sửa A2 nhận dạng; qa ini+vectors v2.
 - 23:25 chủ dự án xác nhận khung nổi Android nằm trên app khác và kéo được (A2 đạt phần khung nổi).
 - 23:26 voice A2 sửa 831549a (1 recognizer, log sự kiện âm, nút đọc trực tiếp 5 câu) → frontend ghép vào la-android, lead cài, giao voice.
+- 23:26 brain A3 port Kotlin la-brain-android-a3 từ a9f30f1: cho sửa build.gradle phần test (frontend review).
