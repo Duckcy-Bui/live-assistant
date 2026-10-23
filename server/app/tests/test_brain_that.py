@@ -13,6 +13,7 @@ from server.brain.config import load_config
 from server.brain.ledger import BudgetLedger
 from server.brain.providers import StreamEvent, Usage
 from server.brain.runtime import OperationalTrace, RuntimeFactory
+from server.brain.memory_store import MemoryStore
 
 from .conftest import IDLE_THAT, page, run_server
 
@@ -48,9 +49,21 @@ def brain_that(tmp: Path) -> RuntimeFactory:
     for n in sorted(names):
         nhom.setdefault(nhom_model.get(n, group), []).append({"name": n, **rate})
     pricing = {"pricing_version": "test", "groups": [{"name": g, "models": ms} for g, ms in nhom.items()]}
+    # L-41 bật memory = true: kho nhớ phải nằm trong tmp. Không inject thì RuntimeFactory tạo MemoryStore ở
+    # <cây chính>/data/memory/v1 (config.main_root), kể cả khi chạy từ worktree (sự cố 24/10 02:56).
     return RuntimeFactory(config, pricing, provider_factory=FakeProvider,
                           ledger=BudgetLedger(tmp / "ledger.sqlite3", cap_vnd=1000),
-                          trace=OperationalTrace(tmp / "trace.jsonl", group=group, pricing_version="test"))
+                          trace=OperationalTrace(tmp / "trace.jsonl", group=group, pricing_version="test"),
+                          memory_store=MemoryStore(tmp / "memory" / "v1", config.memory_policy))
+
+
+def test_brain_that_khong_dung_kho_nho_cay_chinh(tmp_path):
+    """Kho nhớ (nếu bật) của fixture nằm trong tmp, không trỏ vào data/memory của cây chính hay worktree."""
+    f = brain_that(tmp_path)
+    if f.memory_store is not None:
+        goc = Path(f.memory_store.root).resolve()
+        assert tmp_path.resolve() in goc.parents, goc
+    assert not (tmp_path / "data").exists()
 
 
 async def ack_toi_khi_xong(p, turn, timeout=15):
