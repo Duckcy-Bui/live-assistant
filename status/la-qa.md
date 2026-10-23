@@ -410,3 +410,7 @@
 - 2026-10-24T00:45:16+07:00 DONE đính chính mốc A2 theo PO00:44: b6a3a5d926defc6cca722b52999d427339c01354, commit docs riêng/không amend. Report và handoff frontend ghi đã kéo23:31 theo bàn giao23:32, sáng xác nhận bản lưu trước gỡ/cài đè, không suy backup đủ. Giữ SHA tiền tố/shutdown90s/proposal. Không dữ liệu riêng/adb/test/build/API. DỪNG phần làm thay sau gửi hash.
 
 - 2026-10-24T02:26:18+07:00 START review A3 nối theo lead02:25, pin ee7241eae11e2bea0a70a09654b2d5d6368f8df8. Đọc source/ca đua hủy/shutdown/giá/câu0đ, JVM offline và aapt2 trên checkout QA; không sửa code peer/main, không adb/GPU/key thật/API. Việc làm thay docs trước đã dừng, đây là giao việc mới.
+
+- 2026-10-24T02:47:26+07:00 REVIEW A3: WIP 5d9c224e8b878d368b8d5d79aae71be228e2e24a giữ bằng chứng R1–R4. 4874a42 bị chặn R4 lịch sử xuyên phiên (206 chạy,205 pass/1 fail). Owner đã sửa 0c780ce theo lead02:45; đang kiểm full JVM offline + aapt2 tại hash mới. Không API/GPU/adb.
+
+- 2026-10-24T02:49:08+07:00 DONE review A3 nối: 38a9acf6785a289cfc90fbb8bc01ffbb2d990468 (sau WIP 5d9c224e8b878d368b8d5d79aae71be228e2e24a). ĐẠT source/JVM/đóng gói tại 0c780cebab1c622040d6cb6a0d49a2e32d7311c6: 207 PASS, 0 fail/error/skip, assembleDebug OK; R1–R4 đóng. aapt2 không INTERNET. Không adb/API/GPU/key thật; chưa SQLite/âm thanh/runtime Android. Không còn lệnh test QA chạy.

@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 23:34
+Cập nhật: 2026-10-24 02:50
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,7 @@ Cập nhật: 2026-10-23 23:34
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 02:29: review phần giọng nối A3 **ee7241e** (nhánh la-android-a3-noi của frontend) ĐẠT JVM: 197 + 5 probe = 202/0, không INTERNET. Probe ở scratchpad la-voice (VoiceNoiProbeTest.kt, không commit). Thấp 1: NguonShop.kt:101 chỉ bắt StartRejected → lỗi khác thì lượt kẹt, micro nghỉ mãi; đề xuất onError('runtime_error'). Ghi nhận: micro nghỉ từ lúc gửi câu hỏi kể cả chờ model; câu mới khi đang trả lời bị bỏ (khác desktop). 02:50 quota OK, không có commit làm thay, nhánh không đổi; chờ việc.
 - 00:05 (QUA ĐÊM): la-android-voice-a3 HEAD **6adae6b**: a4ae040 (P2 QA vượt khoá tamDung/tiepTuc; QA ĐẠT module CPU pin a4ae040, report 06fb3a1 bench/ANDROID-A3-VOICE-REVIEW.md) + 6adae6b (lead 23:59: GiaoChuTraLoi onText/onEnd/onError, giaoQua, hetGiao nối ShopMessagesClient la-brain 0f0a948; 40/0). Frontend APK sáng: la-android-a3-ui abba1e4 (có a4ae040, KHÔNG có 6adae6b theo lead 00:05; 6adae6b vào vòng A3 nối thật sau GO; pick thử sạch 64/0). QA ĐẠT 6adae6b bridge/JVM (report 37fa87d, 45/0); chưa chứng minh HTTP thật/Handler Android/loa. Lúc nối thật (frontend 00:05): DieuPhien đang coi mọi lyDo "loi:" là lỗi giọng đọc; phải tách "loi:tra_loi_*" (brain) sang sự kiện + câu la-po riêng. Đang nghỉ, chờ việc; sáng: lượt máy A06 theo runbook android/tools/a3-sang.md của frontend khi lead cho.
 - 23:58 (QUA ĐÊM): la-android-voice-a3 HEAD **99dd68d**: sau 63dd86b có **48b663d** (P2 thứ hai QA: henImNeuThieu), 4e24649/63f86c1/dec3580/e7ce4e2 = pick -x A2 831549a/9115775/41de5be/9944b3d, **99dd68d** khoá KhoaNhanDang.CHUNG (A2Activity + PhienNghe, mã bận nhan_dang_dang_ban). 32 tests/0. QA kiểm 48b663d (riêng). Frontend pick 48b663d + 99dd68d lên ae1291a: cần thêm tham số khoa ở DieuPhien và khoa = KhoaNhanDang() trong DieuPhienTest (tôi thử 55/0). Chờ la-po câu cho nhan_dang_dang_ban.
 - 23:53 (QUA ĐÊM): la-android-voice-a3 HEAD **63dd86b**: 0de8ef7, 05b118e, d427cfc (PhienNghe), **7b31167** (CongDoc + MayDocAndroid.taoCong: TrangThaiGiong, làm nóng synthesizeToFile ra cache ≤3 s, hàng đợi lượt đầu ≤5000 ms), **63dd86b** (P2 QA: datDangDoc giữ LOI). 29 tests/0, không INTERNET. Đã báo lead/frontend/qa. la-frontend la-android-a3-ui HEAD 923d61b (đã pick 05b118e, d427cfc + A2 5984a55/99f21fd/5a031a9), sẽ pick 7b31167/63dd86b. Lưu ý frontend: BoNhanDangAndroid (A3) không dùng khoá chống chạy chồng của A2 → đừng bấm nút A2 khi phiên A3 bật. Chờ QA review tiếp (test CPU của QA).

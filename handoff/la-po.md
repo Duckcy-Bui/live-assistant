@@ -1018,3 +1018,6 @@ git status --short --branch
 
 ## 2026-10-24T02:41:02+07:00 — Watchdog báo quota không khớp
 - Watchdog báo lead hết quota không khớp output làm việc mới02:38. Lead đang điều phối bản nối4874a42 (watchdog12s/testfixture đã ghép), giao QA kết luận đúng hash; brain xong fixtureab1702c, PO/voice nghỉ. Không có bằng chứng quota mới, PO không nhận lại dự phòng/giao việc trùng hoặc can thiệp review QA. Đã kiểm TASKS/status/handoff liên quan; PO sạch. Không merge/duyệt/GO/API/GET/A06/adb/GPU; chờ lead giao việc mới, không tạo heartbeat/timer.
+
+## 2026-10-24T02:51:30+07:00 — Watchdog không khớp quota hiện tại
+- Cảnh báo lead hết quota không khớp output mới02:51; lead đang điều phối và cho voice nghỉ đến sáng. QA báo bản nối0c780ce ĐẠT source/JVM/đóng gói,207PASS/R1–R4 đóng, không INTERNET; báo cáo5d9c224+38a9acf đã được lead ghi gộp, code Android vẫn chờ quyết định/GO. Đã đọc TASKS/status/handoff liên quan; main80e0e45, PO sạch. Không có bằng chứng hết quota mới, PO không nhận lại dự phòng hoặc giao việc thay lead. Giữ nghỉ/chờ assignment, không test lặp/API/GET/A06/adb/GPU/merge/duyệt/GO.
