@@ -533,3 +533,4 @@
 - 21:48 calibration lưu (105,625 ms, 5/5); app cũ tắt; chờ app mới + usage-before.
 - 21:55 cron: G2 bù chờ chủ dự án bật app mới; team đóng băng, 0 pytest.
 - 21:58 watchdog báo voice/frontend hết quota: pane không có thông báo quota (rảnh, đóng băng G2 bù) → coi là báo nhầm; không giao việc trong lúc đóng băng.
+- 21:59 app mới pid 122742; settings.json chủ dự án đặt Haiku 4.5 + Thùy Dung (21:41) → đề nghị đổi lại Haiku 5.5 trước G2 bù.
