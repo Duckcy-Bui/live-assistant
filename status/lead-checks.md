@@ -427,3 +427,4 @@
 - 18:17 voice eba5d29 (chuaDong sau r.text/CSS); giao T5.58 đo câu đầu (GPU, 0đ).
 - 18:17 qa: app 31F/29E do rào cổng QA (không phải lỗi UI); đã bảo chạy lại pytest không rào, dải 8780–8789 chỉ cho server tự bật.
 - 18:21 brain T5.70 mốc 7e198f8 (58 PASS CPU, fake) → po review; brain tiếp entrypoint/readiness.
+- 18:21 watchdog: cả 6 đang chạy; frontend đã pick 495c41a (3c1d379) trên la-ui, đang nối app.js; không chặn.
