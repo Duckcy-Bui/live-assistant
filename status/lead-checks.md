@@ -552,3 +552,4 @@
 - 22:22 qa (c) 14 test RED chờ brain (b); qa review phần voice/echo 032135f.
 - 22:24 L-58 Android hướng B, A06, song song. android-plan thêm mục máy A06 (G85, 4/6 GB, Android 14→15/16): whisper small khó theo kịp, ưu tiên nhận dạng trên máy của Android, C là dự phòng. frontend review 032135f ĐẠT (1 thấp).
 - 22:24 giao frontend A1 Android: SDK ~/Android/Sdk, android/ hello Compose nhánh la-android, lệnh adb đọc máy; chờ chủ dự án bật USB debugging.
+- 22:24 gộp po g2-result/after-g2-plan 79dee77; nhắc po cập nhật G2-03 đã đối soát.
