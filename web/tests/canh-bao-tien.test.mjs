@@ -34,13 +34,16 @@ test('câu cảnh báo giữ đúng câu đã duyệt của notice (ui-copy 16)'
   assert.equal(CAU_TRAN.cham, 'Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.');
 });
 
-test('chữ model: theo cài đặt; lượt vừa rồi khác model thì ghi thêm; chưa có danh sách thì theo lượt vừa rồi', () => {
-  const ten = (id) => ({ 'claude-sonnet-5-5': 'Sonnet 5.5' }[id] ?? id);
+test('chữ model (ui-copy 20): theo cài đặt; lượt vừa rồi khác model thì ghi thêm; thiếu thì câu dự phòng', () => {
+  const ds = { 'claude-sonnet-5-5': 'Sonnet 5.5', 'claude-haiku-4-5-20251001': 'Haiku 4.5', fake: 'Giả' };
+  const ten = (id) => ds[id] ?? null;
   const haiku = { id: 'claude-haiku-4-5-20251001', name: 'Haiku 4.5' };
-  assert.equal(chuModel(haiku, null, ten), 'Haiku 4.5');
-  assert.equal(chuModel(haiku, 'claude-haiku-4-5-20251001', ten), 'Haiku 4.5');
-  assert.equal(chuModel(haiku, 'claude-sonnet-5-5', ten), 'Haiku 4.5 (lượt vừa rồi: Sonnet 5.5)');
-  assert.equal(chuModel(haiku, 'fake', ten), 'Haiku 4.5');
+  assert.equal(chuModel(haiku, null, ten), 'Theo cài đặt: Haiku 4.5');
+  assert.equal(chuModel(haiku, 'claude-haiku-4-5-20251001', ten), 'Theo cài đặt: Haiku 4.5');
+  assert.equal(chuModel(haiku, 'claude-sonnet-5-5', ten), 'Theo cài đặt: Haiku 4.5 (lượt vừa rồi: Sonnet 5.5)');
+  assert.equal(chuModel(haiku, 'fake', ten), 'Theo cài đặt: Haiku 4.5');
+  assert.equal(chuModel(haiku, 'model-la', ten), 'Theo cài đặt: Haiku 4.5');      // không có tên xác nhận: không đoán
   assert.equal(chuModel(null, 'claude-sonnet-5-5', ten), 'Lượt vừa rồi: Sonnet 5.5');
+  assert.equal(chuModel(null, 'model-la', ten), 'Theo cấu hình máy chủ');
   assert.equal(chuModel(null, null, ten), 'Theo cấu hình máy chủ');
 });

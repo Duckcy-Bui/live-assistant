@@ -24,11 +24,13 @@ export function mucCaoNhat(...ds) {
   return ds.reduce((a, b) => ((BAC[b] ?? 0) > (BAC[a] ?? 0) ? b : a), null);
 }
 
-// Chữ mục "Model": model lượt thường theo cài đặt máy chủ; lượt vừa rồi dùng model khác (vd nghĩ kỹ) thì ghi thêm.
-// dangDung: {id, name} | null; cuoi: id model của lượt vừa rồi (cost.last.llm_model) | null; ten(id) → tên hiển thị.
-export function chuModel(dangDung, cuoi, ten = (id) => id) {
-  const coCuoi = typeof cuoi === 'string' && cuoi && cuoi !== 'fake';
-  if (!dangDung) return coCuoi ? `Lượt vừa rồi: ${ten(cuoi)}` : 'Theo cấu hình máy chủ';
-  if (coCuoi && cuoi !== dangDung.id) return `${dangDung.name} (lượt vừa rồi: ${ten(cuoi)})`;
-  return dangDung.name;
+// Chữ mục "Model" (ui-copy mục 20): model lượt thường theo giá trị máy chủ đã lưu; lượt vừa rồi dùng model khác
+// (vd nghĩ kỹ) thì ghi thêm. Tên chỉ lấy từ danh sách máy chủ xác nhận, không đoán; bỏ bản giả `fake`.
+// dangDung: {id, name} | null; cuoi: id model của lượt vừa rồi (cost.last.llm_model) | null;
+// ten(id) → tên trong danh sách hoặc null.
+export function chuModel(dangDung, cuoi, ten = () => null) {
+  const tenCuoi = typeof cuoi === 'string' && cuoi !== 'fake' ? ten(cuoi) : null;
+  if (!dangDung) return tenCuoi ? `Lượt vừa rồi: ${tenCuoi}` : 'Theo cấu hình máy chủ';
+  if (tenCuoi && cuoi !== dangDung.id) return `Theo cài đặt: ${dangDung.name} (lượt vừa rồi: ${tenCuoi})`;
+  return `Theo cài đặt: ${dangDung.name}`;
 }

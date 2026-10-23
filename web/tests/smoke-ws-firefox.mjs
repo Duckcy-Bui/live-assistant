@@ -147,7 +147,7 @@ try {
   ghi('T4.88: lưu model Sonnet 5.5 → "Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt"',
     await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('cd-model-chu').textContent === 'Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt'", 5));
   // T5.44: thanh trạng thái hiện model lượt thường đang dùng (theo cài đặt máy chủ vừa lưu)
-  ghi(`T5.44: mục Model "${await chu('den-model')}"`, await choDen("document.getElementById('den-model').textContent === 'Sonnet 5.5'", 3));
+  ghi(`T5.44: mục Model "${await chu('den-model')}"`, await choDen("document.getElementById('den-model').textContent === 'Theo cài đặt: Sonnet 5.5'", 3));
   const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
   ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
     (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'Hải Đăng' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true
