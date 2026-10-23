@@ -3,6 +3,7 @@ import asyncio
 
 from .runtime import RuntimeFactory
 from .t570_plan import require_voice_hooks
+from .t570_plan import canonical, digest
 
 
 class RuntimeBinding:
@@ -11,6 +12,9 @@ class RuntimeBinding:
         self.base_voice_factory = voice_factory
         self.active = None
         self.sessions, self.speeches, self.events = [], {}, []
+        self.payloads = []
+        self.pricing_version = pricing.get('pricing_version')
+        self.pricing_sha256 = digest(canonical(pricing))
         self.starts, self.ends = set(), set()
         self.factories = {}
         for arm in ('A','B'):
@@ -45,20 +49,47 @@ class RuntimeBinding:
         brain = self.factories[arm](ctx, voice)
         selected = {}
         stream_runs = {}
+        request_tasks = {}
         opening_run = None
         old_trace = brain.engine.trace
         def trace(event):
             rid = event.get('attempt_id')
             info = brain.costs.requests.get(rid)
             run = info['run'] if info else None
-            if event['type'] == 'attempt_start': self.starts.add(rid)
-            if event['type'] == 'attempt_end': self.ends.add(rid)
+            if event['type'] == 'attempt_start':
+                self.starts.add(rid)
+                request_tasks[asyncio.current_task()] = rid
+            if event['type'] == 'attempt_end':
+                self.ends.add(rid)
+                request_tasks.pop(asyncio.current_task(), None)
             if event['type'] == 'attempt_selected' and run is not None: selected[id(run)] = rid
             self.events.append({**event, 'arm':arm, 'case_id':pair['case_id'], 'session_id':ctx.id,
                                 'turn':run.turn if run else None, 'revision':run.revision if run else None})
             if event['type'] == 'final_audio_timeout': self.budget.stop('final_audio_timeout')
             old_trace(event)
         brain.engine.trace = trace
+        # Chỉ hash tham số fixture trước khi trả NGUYÊN generator của provider.
+        # Không bọc yield/finally: vòng đời stream/drain vẫn do engine quản lý.
+        def instrument(method):
+            def call(model, prompt, **kwargs):
+                rid = request_tasks.get(asyncio.current_task())
+                if rid is None:
+                    self.budget.stop('payload_request_unbound')
+                    raise ValueError('payload_request_unbound')
+                image = kwargs.get('image')
+                self.payloads.append(dict(attempt_id=rid,arm=arm,case_id=pair['case_id'],session_id=ctx.id,
+                    model=model,max_tokens=kwargs.get('max_tokens'),
+                    system_sha256=digest(kwargs.get('system','').encode()),
+                    prompt_sha256=digest(prompt.encode()),
+                    image_sha256=None if image is None else digest(image),
+                    history_sha256=digest(canonical(kwargs.get('history',()))),
+                    pricing_version=self.pricing_version,pricing_sha256=self.pricing_sha256))
+                return method(model,prompt,**kwargs)
+            return call
+        provider = brain.engine.provider
+        for method_name in ('stream','stream_with_deadlines'):
+            method = getattr(provider,method_name,None)
+            if callable(method): setattr(provider,method_name,instrument(method))
         old_session_trace = brain.trace
         def session_trace(event):
             if event['type'] == 'final_audio_timeout': self.budget.stop('final_audio_timeout')

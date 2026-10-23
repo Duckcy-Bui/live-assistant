@@ -207,6 +207,9 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         report['ledger_requests'] = budget.ledger.cost_snapshot(budget.owners)['requests']
         binding = getattr(driver, 'binding', None)
         report['attempt_trace'] = getattr(binding, 'events', [])
+        report['request_payloads'] = getattr(binding, 'payloads', [])
+        from .t570_analysis import summarize
+        report['paired_latency'] = summarize(report)
         if budget.reason:
             report['state'] = 'stopped'
         report['finished_at'] = now()
@@ -259,9 +262,18 @@ def compare_replay(events):
 def main():
     parser = argparse.ArgumentParser(description='T5.70 chuẩn bị offline, không API/GPU/server')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--analyze', type=Path, help='Đọc artifact và tính bảng ghép cặp offline')
+    parser.add_argument('--pair-review', type=Path, help='JSON xác nhận setup/history/revision theo số pair')
     args = parser.parse_args()
-    plan, _ = build_plan(args.root)
-    print(json.dumps(plan, ensure_ascii=False, indent=2))
+    if args.pair_review and not args.analyze:
+        parser.error('--pair-review cần --analyze')
+    if args.analyze:
+        from .t570_analysis import summarize
+        result = summarize(json.loads(args.analyze.read_text()), pair_review=(
+            json.loads(args.pair_review.read_text()) if args.pair_review else None))
+    else:
+        result, _ = build_plan(args.root)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

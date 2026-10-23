@@ -64,3 +64,24 @@ class PairAnalysisTests(unittest.TestCase):
         result=summarize(report,pair_review=review)
         self.assertEqual(result['pairs'][0]['excluded_reason'],'missing_timing')
         self.assertIsNone(result['latency_gate'])
+
+    def test_analysis_cli_without_review_keeps_gate_null(self):
+        import contextlib
+        import io
+        import json
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from .runner_t570 import main
+        report,_=self.fixture()
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            path=Path(tmp)/'fixture.json'
+            path.write_text(json.dumps(report))
+            output=io.StringIO()
+            with patch('sys.argv',['runner_t570','--analyze',str(path)]), \
+                 patch('socket.socket',side_effect=AssertionError('network forbidden')), \
+                 contextlib.redirect_stdout(output):
+                main()
+            result=json.loads(output.getvalue())
+            self.assertIsNone(result['latency_gate'])
+            self.assertEqual(result['quality_gate'],'UNASSESSED')
