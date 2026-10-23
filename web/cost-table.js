@@ -100,6 +100,8 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
   function ve() {
     const tb = $('bt-bang').tBodies[0];
     tb.textContent = '';
+    // ui-copy 23 (audit la-po C11): có dòng mang dấu dự phòng thì hiện lời giải thích dưới bảng
+    $('bt-du-phong').hidden = !dongs.slice(0, GIOI_HAN.dongTienHienThi).some((d) => laDuPhong(d.last));
     // Vừa sang phiên mới mà chưa có dòng nào của phiên đó: vẫn kẻ vạch ở trên cùng.
     let phienTruoc = dongs.length && dongs[0].phien !== phien ? phien : null;
     for (const d of dongs.slice(0, GIOI_HAN.dongTienHienThi)) {
