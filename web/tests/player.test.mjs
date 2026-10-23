@@ -155,3 +155,16 @@ test('T5.48 không thấy onended trong 500 ms: timeout, mọi mốc im = null',
     mock.timers.reset();
   }
 });
+
+test('T5.48 tts_stop đến khi chưa có AudioContext (chưa phát gì, ctx null): không ném lỗi, ra not_playing', () => {
+  const bao = [], doDung = [];
+  const p = new Player({ baoTrangThai: (x) => bao.push(x), baoDoDung: (x) => doDung.push(x) });
+  assert.equal(p.ctx, null);
+  assert.doesNotThrow(() => p.dung(40, moc(40)));
+  assert.equal(p.ctx, null);                               // đo không tự mở AudioContext
+  assert.deepEqual(bao, []);                               // không có câu nào để báo stopped
+  assert.equal(doDung.length, 1);
+  const d = doDung[0];
+  assert.deepEqual([d.turn, d.seg, d.silent_method, d.playing_nodes_at_stop, d.silent_t_ms, d.ac_stop_s,
+    d.output_latency_ms, d.base_latency_ms, d.audible_silent_t_ms], [40, null, 'not_playing', 0, 1000000, 0, null, null, null]);
+});

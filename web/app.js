@@ -15,9 +15,9 @@ import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from '
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
-const AEC = thamSo.get('aec') !== '0';
+const AEC = thamSo.get('aec') !== '0';   // aec=0: tắt khử vọng/lọc ồn/tự chỉnh mức để đo đối chứng (GĐ3)
 // T5.48 (GĐ3): đo nói chen. Bật thì sau mỗi tts_stop trang gửi thêm tts_stop_timing (mốc nhận, mốc tiếng im).
-const DO_NOI_CHEN = thamSo.get('do_noi_chen') === '1';   // aec=0: tắt khử vọng/lọc ồn/tự chỉnh mức để đo đối chứng (GĐ3)
+const DO_NOI_CHEN = thamSo.get('do_noi_chen') === '1';
 const cfg = {
   ...MAC_DINH,
   chuKyMs: Number(thamSo.get('chu_ky')) || MAC_DINH.chuKyMs,
