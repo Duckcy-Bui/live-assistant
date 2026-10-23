@@ -38,9 +38,18 @@ export const CHU = {
 // giữ "(bị ngắt)". Trang hiện tối đa hai dòng (mini.css).
 export function cauDau(text) {
   const t = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
-  const m = /[.!?…]+[”"’'»)\]]*(?=\s|$)/.exec(t);      // dấu đóng nháy/ngoặc sau dấu kết câu vẫn thuộc câu (la-po R07)
-  return m ? t.slice(0, m.index + m[0].length) : t;
+  const re = /[.!?…]+[”"’'»)\]]*(?=\s|$)/g;      // dấu đóng nháy/ngoặc sau dấu kết câu vẫn thuộc câu (la-po R07)
+  for (let m = re.exec(t); m; m = re.exec(t)) {
+    // audit la-po C10: một dấu chấm sau chữ viết tắt thường gặp ("TP. HCM", "Q. 1") trong danh sách
+    // đã biết không phải hết câu; không đoán mọi chữ hoa đơn (A. B. vẫn là hai câu).
+    if (m[0] === '.' && laVietTat(t.slice(0, m.index).split(' ').pop())) continue;
+    return t.slice(0, m.index + m[0].length);
+  }
+  return t;
 }
+const VIET_TAT = new Set(['TP', 'Tp', 'TX', 'TT', 'Q', 'P', 'TS', 'ThS', 'PGS', 'GS', 'BS', 'KS', 'Th', 'vd', 'Vd', 'VD',
+  'v.v', 'Mr', 'Mrs', 'Ms', 'Dr', 'St']);
+const laVietTat = (tu) => VIET_TAT.has(tu);
 
 export function catCau(cau, toiDa = CAU_TOI_DA) {
   let s = cauDau(cau?.text);
