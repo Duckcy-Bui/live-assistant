@@ -1,0 +1,83 @@
+{
+  "at": "2026-10-23T09:31:25+07:00",
+  "last_case": {
+    "at": "2026-10-23T09:25:01+07:00",
+    "total_usage_cents": 64.0176,
+    "vnd": 2080.572,
+    "vnd_per_usd": 3250.0,
+    "endpoint": "/v1/dashboard/billing/usage",
+    "ledger": {
+      "day": "2026-10-23",
+      "by_status": {
+        "estimated": {
+          "count": 234,
+          "vnd": 1986.7542
+        },
+        "final": {
+          "count": 494,
+          "vnd": 0.0
+        },
+        "unknown": {
+          "count": 14,
+          "vnd": 560.9086
+        }
+      },
+      "total_vnd": 2547.6628,
+      "unknown_vnd": 560.9086
+    }
+  },
+  "immediate_after_shutdown": {
+    "at": "2026-10-23T09:26:14+07:00",
+    "total_usage_cents": 64.0176,
+    "vnd": 2080.572,
+    "vnd_per_usd": 3250.0,
+    "endpoint": "/v1/dashboard/billing/usage",
+    "ledger": {
+      "day": "2026-10-23",
+      "by_status": {
+        "estimated": {
+          "count": 234,
+          "vnd": 1986.7542
+        },
+        "final": {
+          "count": 494,
+          "vnd": 0.0
+        },
+        "unknown": {
+          "count": 14,
+          "vnd": 560.9086
+        }
+      },
+      "total_vnd": 2547.6628,
+      "unknown_vnd": 560.9086
+    }
+  },
+  "settled_after_shutdown": {
+    "at": "2026-10-23T09:30:19+07:00",
+    "total_usage_cents": 64.0176,
+    "vnd": 2080.572,
+    "vnd_per_usd": 3250.0,
+    "endpoint": "/v1/dashboard/billing/usage",
+    "ledger": {
+      "day": "2026-10-23",
+      "by_status": {
+        "estimated": {
+          "count": 234,
+          "vnd": 1986.7542
+        },
+        "final": {
+          "count": 494,
+          "vnd": 0.0
+        },
+        "unknown": {
+          "count": 14,
+          "vnd": 560.9086
+        }
+      },
+      "total_vnd": 2547.6628,
+      "unknown_vnd": 560.9086
+    }
+  },
+  "late_after_shutdown_vnd": 0.0,
+  "note": "Không tăng thêm trong cửa sổ quan sát; không khẳng định tiền không thể về muộn hơn."
+}
