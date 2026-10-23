@@ -45,17 +45,21 @@ Không báo “Đang nghe” khi chưa có micro, “Đang xem” khi chưa có 
 | Dịch vụ chưa báo tiến độ | Đang chờ dịch vụ Google tải gói tiếng Việt… |
 | Dịch vụ báo tải xong, chưa kiểm lại | Đã tải xong. Đang kiểm tra nhận giọng tiếng Việt trên máy… |
 | Đã thấy gói cài trên máy, chưa kiểm câu thử | Đã có gói tiếng Việt. Cần kiểm tra nhận giọng trên máy. |
+| Gói đã cài; người dùng đã bật nghe, có quyền micro, chưa nhận được câu thử | Nói một câu để kiểm tra nhận giọng trên máy. |
 | Đã xác nhận gói/bộ nhận dạng và nhận được một câu thử | Nhận giọng tiếng Việt trên máy đã sẵn sàng. |
 | Có hỗ trợ nhưng chưa cài gói | Chưa có gói tiếng Việt trên máy. Bấm Tải gói nhận giọng tiếng Việt. |
 | Không đọc được trạng thái gói | Chưa xác nhận được gói tiếng Việt trên máy. Chưa bật nghe. |
 | Thiết bị không hỗ trợ đường trên máy | Máy này chưa hỗ trợ nhận giọng tiếng Việt trên máy. Chưa bật nghe; cần chọn cách nhận giọng khác. |
 | Tải lỗi | Chưa tải được gói tiếng Việt. Kiểm tra mạng rồi thử lại. |
+| Nút khi dịch vụ nhận giọng ngắt hoặc lỗi nghe cần người dùng thử lại | Thử lại |
 | Nhãn nhóm giọng | Giọng Google trên máy |
 | Tên hiển thị trong danh sách | Giọng {n}, ví dụ Giọng 1…Giọng 6 trên A06 đã đo; không hiện mã như vi-vn-x-gft-local làm tên chính. |
 | Nút đọc mẫu | Nghe thử |
 | Đang chuẩn bị mẫu / đang phát thật | Đang chuẩn bị mẫu… / Đang phát mẫu… |
 | Chưa xác nhận giọng offline | Giọng này chưa được xác nhận dùng không cần mạng. Chọn một giọng đã tải về máy. |
 | Không đọc được bằng giọng trong máy | Chưa dùng được giọng trong máy. Kiểm tra gói giọng tiếng Việt rồi thử lại. |
+
+Chốt bổ sung theo lead/frontend **23:52**, bản `ee6a8f5`: lời mời nói một câu chỉ hiện khi người dùng đã bật nghe và quyền micro cho phép. Chưa nhận được câu thử thì chưa dùng câu “Nhận giọng tiếng Việt trên máy đã sẵn sàng.” Nút **Thử lại** dùng lại đường nhận dạng trên máy theo quyền và lựa chọn nghe hiện có, không tự chuyển sang nhận dạng mạng hoặc khẳng định lỗi đã hết.
 
 ### Ánh xạ trạng thái cho frontend — không hiển thị tên API như lời lỗi
 
@@ -130,12 +134,16 @@ Không suy “toàn màn hình” từ tên track, kích thước ảnh hoặc v
 | Nghe và nhìn đều bật | Đang nghe và xem phần bạn đã chia sẻ. |
 | Chuẩn bị / phát lời thật | Đang chuẩn bị câu trả lời… / Đang nói… |
 | Micro hoặc nhận dạng chưa sẵn sàng | Chưa sẵn sàng để nghe. |
-| Nút trong thông báo, khi đã nối chức năng | Mở Live Assistant / Dừng phiên |
+| Ô Nghe tạm nghỉ để không nhận tiếng trợ lý qua loa | Tạm nghỉ khi trợ lý nói |
+| Thông báo phiên/nghe | Chạm để Mở Live Assistant; nút Dừng phiên. Nội dung theo trạng thái nghe/nói thật ở trên. |
+| Thông báo chia sẻ hình | Nội dung phạm vi chia sẻ theo mục 5; chạm để Mở Live Assistant; nút Dừng chia sẻ. |
 | Phiên | Bắt đầu / Dừng phiên |
 | Nghe | Tạm dừng nghe / Tiếp tục nghe |
 | Nhìn | Tạm dừng nhìn / Tiếp tục nhìn / Dừng chia sẻ |
 | Đang phát câu trả lời | Hủy câu trả lời |
 | Khung nổi | Bật khung nổi / Tắt khung nổi / Mở Live Assistant |
+
+Thông báo chia sẻ và thông báo phiên giữ đúng phạm vi điều khiển: **Dừng chia sẻ** không tự tắt micro; **Dừng phiên** dừng cả phiên. “Tạm nghỉ khi trợ lý nói” là nghỉ nghe trong lúc phát, không phải người dùng đã bấm Tạm dừng nghe và không hứa nghe được lệnh nói lúc đó. Lỗi `insufficient_permissions` giữ câu micro chưa sẵn sàng ở mục 2, không đổi thành lỗi mạng.
 
 **Tắt khung nổi** chỉ ẩn khung, không tự kết thúc phiên. **Hủy câu trả lời** dừng lời hiện tại, giữ phiên. **Dừng chia sẻ** dừng nguồn hình; không ngụ ý micro đã tắt. **Dừng phiên** là thao tác kết thúc nghe/nhìn/phát và chặn lượt trả tiền mới; nếu Android chưa thực hiện đủ thì chưa dùng câu “Phiên đã dừng”. Bản A2 chỉ có chụp hình giữ nút **Dừng chụp**, không đổi thành Dừng phiên để hứa tắt cả phần chưa có.
 
