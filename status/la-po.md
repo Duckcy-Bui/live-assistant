@@ -312,3 +312,7 @@
 - 2026-10-23 17:05:14 +0700 — XONG after-g2-plan: 6a4a0e6a403e0d6bdfb9502a77b0968433c37f4b, chỉ1docs/24dòng. Đủ4bước theo lead17:00; trầnOBS1.600đ là đềxuất4×400đ chờlead, cache60/A-B1500/30phút3500, tổng6660đ trước tiềnđãdùng. Kiểm link/nguồntrần/phépcộng/diffshow đạt, không API/test/runtime,0đ. Tiếp rà lời nháp G2-retake theo QA0f8ee182, hashriêng.
 
 - 2026-10-23 17:06:39 +0700 — BẮT ĐẦU rà g2-retake theo QA0f8ee182: bỏ trạngthái nháp/chờgộp đãcũ của T5.83/T5.89, JSONchính, preGO sạchmọingày khác scope hậukiểm; không chạytool/dry/live/GET. Hashriêng.
+
+- 2026-10-23 17:09:20 +0700 — XONG rà kịch bản QA: d7483569ec5be0a51a06908d8faf6bb9b5d06975, chỉ g2-retake. T5.83/81/89/hậukiểm đãmain, bỏtxt/nháp; preGO sạchmọingày trướcbaseline khácpostscope, giữmọiSID/khôngGETaftertaylặp. Link/diffshow đạt; khôngtool/test/API,0đ.
+
+- 2026-10-23 17:09:20 +0700 — BẮT ĐẦU T5.95 theo lead17:07: đọc4artboard docs/design/ui-l53 trênmain và L53; chốt mục26 + sửa2lệch loa/tai nghe ở mục3/6. Không mởcanvas/Firefox hoặc chạyapp/API;0đ. Hashriêng gửifrontend+voice+lead.

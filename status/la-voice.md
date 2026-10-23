@@ -239,3 +239,4 @@
 2026-10-23 17:03 doc ba ứng viên câu đầu 6948d3e; đã báo la-lead
 2026-10-23 17:06 rà ui-copy mục trạng thái (nghe/nói/nói chen/tạm dừng) với hành vi voice thật
 2026-10-23 17:06 rà ui-copy mục 3/6: khớp phần lớn; lệch: lệnh nói Dừng/Thôi khi trợ lý nói không chạy ở chế độ loa (half_duplex), đuôi vọng 0,3 s; đã báo la-po và la-lead
+2026-10-23 17:07 nhận T5.93 (tts_preview, VieNeu 0đ) và T5.92 (trang Cài đặt theo artboard 3, nhánh la-ui-settings từ 367ecc3)
