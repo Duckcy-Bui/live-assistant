@@ -256,3 +256,5 @@
 - 2026-10-23T16:27:21+07:00 — START T5.70 runner theo lead16:26, nhánh riêng từmain, offline CPU; chưaAPI/GPU/server. Đọc plan87c90ec và ghim prompt B/adapter fixture trước khi cài.
 
 - 2026-10-23T16:29:43+07:00 — DONE fix cohort T5.85 75bd255: mỗiID chỉ mộtcohort, kểcảdrainchồng;28test+6sub PASS, cohortfield6test PASS. TiếpT5.70 offline, khôngAPI.
+
+- 2026-10-23T16:51:58+07:00 — Bắt đầu sửa hai câu contract T5.86 theo lead 16:50. Máy yên: không chạy test mới; test runner đã kết thúc (16 pass + 12 subtest, 2,00 s). T5.70 tạm dừng ở chuẩn bị offline.

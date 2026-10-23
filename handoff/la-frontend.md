@@ -128,5 +128,6 @@ Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra lo
 ## 16:49 T5.83 Wayland + T5.86 (xong, chờ lead gộp)
 - T5.83 các bản sửa: 03eca06 + b83633c đã gộp main f0411b1. Sửa gấp Wayland c7f34d2 (nhánh la-frontend-t5.83c, từ main da63b99): mediaSource 'screen' coi là chưa rõ, chỉ chặn khi displaySurface monitor. la-po đã chốt câu (docs 8e11da2). Comment "nháp chờ la-po" ở NHAC_CHUA_RO trong share-warn.js giờ đã cũ, sửa ở lần chạm tới.
 - T5.86: 2f9b792, nhánh la-frontend-t5.86b (worktree .worktrees/la-frontend-t5.86b), rebase lên main dd8af9a. Ghép với c7f34d2 sạch.
+- T5.86 review la-voice ĐẠT; 2 thấp sửa docs 2d89e0d. Lead 16:50: gộp 2f9b792 + 2d89e0d SAU buổi bù (cùng T5.70); không sửa code lấy mẫu neo; la-brain sửa câu brain.md mục 8.
 - Chờ: lead gộp c7f34d2 và 2f9b792; chủ dự án kiểm 1 phút trên Firefox thật (ô Đo đạc → Nguồn) ở đầu buổi bù.
 - Worktree cũ còn giữ (hỏi lead trước khi dọn): t5.57, t5.74, t5.76, t5.76-r, t5.78, la-post-g2, g2-batch, t5.83, t5.83b, t5.86 (bdd3ffe cũ).

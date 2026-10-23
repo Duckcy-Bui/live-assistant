@@ -322,3 +322,4 @@
 - 16:49 T5.86 trang 2f9b792 giữ tới sau G2 bù (đổi frame_meta); voice review.
 - 16:50 voice review T5.86 trang 2f9b792 ĐẠT (2 thấp contract → brain docs).
 - 16:50 watchdog: po cập nhật g3-g4-status; voice chờ review runner T5.70. Chờ chủ dự án 'sẵn sàng'.
+- 16:52 gộp qa g2_retake_after → 4b474d5. Mọi công cụ cho G2 bù đã sẵn; chờ chủ dự án.
