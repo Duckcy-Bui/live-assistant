@@ -7,10 +7,13 @@ from .t570_plan import canonical, digest
 
 
 class RuntimeBinding:
-    def __init__(self, config, pricing, budget, catalogs, voice_factory, *, provider_factory=None):
+    def __init__(self, config, pricing, budget, catalogs, voice_factory, *, provider_factory=None,
+                 health_reader=None):
         self.config, self.budget, self.catalogs = config, budget, catalogs
         self.base_voice_factory = voice_factory
         self.active = None
+        self.health_reader = health_reader
+        self.readiness_checks = []
         self.sessions, self.speeches, self.events = [], {}, []
         self.payloads = []
         self.pricing_version = pricing.get('pricing_version')
@@ -30,6 +33,17 @@ class RuntimeBinding:
             raise ValueError('previous_speech_still_active')
         if catalog is not self.catalogs[arm] or ledger.arm != arm:
             raise ValueError('arm_binding_mismatch')
+        self.active = None
+        from .t570_startup import measurement_readiness
+        try:
+            readiness = measurement_readiness(await asyncio.to_thread(self.health_reader))
+        except Exception:
+            readiness = {'ok':False, 'why':['health_read_error']}
+        self.readiness_checks.append({'pair':pair.get('pair'), 'case_id':pair['case_id'],
+                                      'arm':arm, **readiness})
+        if not readiness['ok']:
+            self.budget.stop('voice_not_ready_before_pair')
+            raise ValueError('voice_not_ready_before_pair')
         self.active = (pair, arm, collector)
 
     def voice_factory(self, hooks):

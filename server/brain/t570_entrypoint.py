@@ -152,7 +152,7 @@ class WSExperiment:
                 key_reader=reader,model_requests=self.config.brain.get('model_requests',{}),
                 model_key_paths=self.config.brain['model_key_paths']))
             self.binding=RuntimeBinding(self.config,self.pricing,budget,self.catalogs,
-                self.voice.factory,provider_factory=provider_factory)
+                self.voice.factory,provider_factory=provider_factory,health_reader=self.voice.health)
             from server.app.ws import AppConfig, create_app
             cfg=AppConfig(port=execution['port'],health=self.voice.health,
                 fixtures_dir=None,web_dir=None,session_ttl_s=600,

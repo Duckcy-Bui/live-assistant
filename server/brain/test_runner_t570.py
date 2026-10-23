@@ -224,6 +224,7 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         from dataclasses import fields
         from .config import load_config
         from .t570_binding import RuntimeBinding
+        from .test_t570_guards import healthy_fixture
         from .test_session import FakeContext, FakeVoice
         from .test_runtime import FakeProvider
         cfg=load_config(ROOT/'config/config.toml')
@@ -235,7 +236,8 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
             groups.setdefault(group,[]).append(dict(name=name,quotaType=0,input=1,completion=5,cacheRead=.1,cacheWrite=1.25))
         pricing={'pricing_version':'offline','groups':[dict(name=g,models=m) for g,m in groups.items()]}
         binding=RuntimeBinding(cfg,pricing,self.run,cats,lambda hooks:None,
-                               provider_factory=lambda:FakeProvider([.001]*10))
+                               provider_factory=lambda:FakeProvider([.001]*10),
+                               health_reader=healthy_fixture)
         collector=FixtureTelemetry('B','D02',self.run.stop)
         await binding.select(dict(case_id='D02',mode='key'),'B',cats['B'],self.b,collector)
         class TelemetryVoice(FakeVoice):

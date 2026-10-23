@@ -14,6 +14,7 @@ from .t570_binding import RuntimeBinding
 from .t570_budget import ExperimentBudget
 from .t570_plan import build_plan
 from .test_runtime import FakeProvider
+from .test_t570_guards import healthy_fixture
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -42,7 +43,8 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
             vc=VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1))
             def vf(hooks):
                 return VoiceBridge(hooks,vc,stt=SimpleNamespace(),engine=FakeTts(ms_per_char=1))
-            binding=RuntimeBinding(cfg,pricing,budget,cats,vf,provider_factory=lambda:FakeProvider([0]))
+            binding=RuntimeBinding(cfg,pricing,budget,cats,vf,provider_factory=lambda:FakeProvider([0]),
+                                   health_reader=healthy_fixture)
             # VAD vẫn là lớp thật ở chế độ replay, không nạp ONNX/Whisper/VieNeu.
             with patch('server.voice.session.StreamingVad',
                        side_effect=lambda config,on_prob=None:StreamingVad(config,on_prob=on_prob,model=False)), \

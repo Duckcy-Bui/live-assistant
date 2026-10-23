@@ -209,6 +209,7 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         binding = getattr(driver, 'binding', None)
         report['attempt_trace'] = getattr(binding, 'events', [])
         report['request_payloads'] = getattr(binding, 'payloads', [])
+        report['readiness_checks'] = getattr(binding, 'readiness_checks', [])
         from .t570_analysis import summarize
         report['paired_latency'] = summarize(report)
         if budget.reason:
