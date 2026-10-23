@@ -1552,7 +1552,8 @@ function trangThaiNho() {
   return {
     phien: phien === 'active' ? 'dang_chay' : mc.soGoi ? 'da_dung' : 'chua_bat_dau',
     ket_noi: ketNoi.sanSang,
-    nghe: mc.tamNghe ? 'tam_dung' : 'dang_nghe',
+    // C03 (la-voice 149bc26, la-po 4778f11): phiên bật mà chưa có micro → chua_san_sang, không phải người dùng tạm dừng
+    nghe: phien === 'active' && !mc.stream ? 'chua_san_sang' : mc.tamNghe ? 'tam_dung' : 'dang_nghe',
     // Nghe thử (la-voice 6803d95, ui-copy 26 la-po 4743641): đang phát / đang chờ mẫu, sau chờ nói tiếp và nói chen
     luot: cho.turn !== null ? 'cho_noi_tiep' : nho.noiChen ? 'noi_chen' : dangPhatMau ? 'phat_mau'
       : luotMau !== null ? 'chuan_bi_mau' : trangThaiXuLy === 'thinking' ? 'chuan_bi' : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
