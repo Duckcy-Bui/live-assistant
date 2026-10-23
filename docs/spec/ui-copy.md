@@ -553,3 +553,109 @@ wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
 **Điều kiện giữ lời nhắc:** đây là ảnh chụp trạng thái *lúc bắt đầu phiên*, không phải mức được theo dõi liên tục. Giữ tới lần Bắt đầu sau rồi đánh giá lại theo tin mới; không báo người dùng đã chỉnh thành công chỉ vì họ chép lệnh. Khi tắt tiếng, dùng lời nhắc tắt tiếng và lệnh tương ứng trước; tăng âm lượng không thay thao tác bỏ tắt tiếng. Đúng mức/không tắt tiếng thì không hiện lời nhắc. Thiếu thông tin không được trình bày như đã kiểm đạt.
 
 Mức `wpctl` là nguồn mặc định của hệ thống; không suy đó là mức thu của micro khác Firefox đã chọn hoặc chỉ số Capture phần cứng. Vì lời nhắc cũng có thể xuất hiện khi mức thu thấp, bỏ câu nháp “Mức cao dễ…” áp cho mọi trường hợp. Không hứa đặt 50% là WER đạt hoặc hết rè. Phần vạch mức micro/âm thử ở mục 17 vẫn là phép kiểm riêng; không dùng vạch đó để tự đặt giá trị cho thông báo này. Các lệnh ở trên **chưa được chạy** khi soạn/duyệt tài liệu.
+
+
+## 22. Nhật ký dùng thử hằng ngày (T5.65, GĐ4)
+
+Chốt lời từ nháp frontend **ea7499d** (`web/trial.js`, `web/index.html`, `server/app/trial_log.py`), đối chiếu [nhật ký ba ngày](g4-trial-log.md) và [cách đo GĐ4](g4-acceptance-method.md). Chỉ duyệt câu chữ; chưa xác nhận code đã áp, giao diện đã thử hoặc có ngày dùng thử đạt. Giữ nguyên mã giao thức/loại sự kiện; Q1–Q5 GĐ4 **chưa được chủ dự án chọn**.
+
+### Nút, ô nhập và hướng dẫn
+
+| Vị trí | Câu chốt |
+|---|---|
+| Nhãn trong Cài đặt / tiêu đề khung | Nhật ký dùng thử |
+| Ô tích trong Cài đặt | Hiện khung Nhật ký dùng thử |
+| Ghi chú ô tích | Chỉ ẩn hoặc hiện khung trên trình duyệt này. Ẩn khung không dừng ghi thời gian; muốn nghỉ, bấm “Nghỉ” trước. |
+| Giới thiệu khung | Bấm khi bắt đầu dùng thật hoặc nghỉ, ghi mỗi lần phải cứu app bằng tay và sự cố. Nhật ký lưu thời điểm bạn bấm và ghi chú tự nhập; không tự chép nội dung hội thoại. |
+| Nhắc riêng tư dưới ô nhập | Chỉ ghi ngắn thời điểm, dấu hiệu, việc đã làm và thời gian gián đoạn. Không nhập khóa truy cập hoặc nội dung công việc riêng. |
+| Bắt đầu tính khoảng dùng thật, `use_start` | Bắt đầu dùng thật |
+| Gợi ý nút bắt đầu | Ghi thời điểm bạn bắt đầu dùng trợ lý cho công việc; chỉ mở app chưa tính là dùng thật. |
+| Ngừng tính khoảng dùng thật, `use_stop` | Nghỉ |
+| Gợi ý nút Nghỉ | Ngừng tính thời gian dùng thật. Phiên trợ lý vẫn bật; muốn tắt nghe, nhìn và phát lời, bấm “Dừng phiên”. |
+| Nhắc khoảng chưa kết thúc | Nhớ bấm “Nghỉ” khi không dùng hoặc khi có sự cố. Khoảng chưa bấm “Nghỉ” là tạm tính, cần kiểm lại trước khi tổng kết. |
+| Nhãn loại can thiệp | Cách đã cứu |
+| Dòng đầu ô chọn | Chọn cách đã cứu… |
+| Nhãn ghi chú can thiệp | Ghi chú |
+| Gợi ý ô ghi chú | Ngắn, không bắt buộc; tối đa 300 ký tự |
+| Ghi một lần can thiệp, `rescue` | +1 lần cứu bằng tay |
+| Gợi ý nút ghi can thiệp | Ghi việc đã làm để cứu app. Một lần dừng rồi chạy lại tính một lần, không bấm hai lần cho cùng việc. |
+| Xác nhận đã kiểm, `rescue_none` | Hôm nay chưa phải cứu bằng tay (đã kiểm) |
+| Gợi ý xác nhận không cứu | Chỉ bấm sau khi đã kiểm tra. Xác nhận này không xóa lần cứu đã ghi và không có nghĩa cả ngày sẽ không còn sự cố. |
+| Nhãn ô sự cố | Sự cố |
+| Gợi ý ô sự cố | Lúc nào, ảnh hưởng gì, đã làm gì, gián đoạn bao lâu |
+| Nhắc giới hạn ô sự cố | Tối đa 300 ký tự. |
+| Nút lưu sự cố, `incident` | Ghi sự cố |
+
+Hai ô ghi chú giữ giới hạn **300 ký tự** theo bản nháp, không tự đòi ghi cả hội thoại hoặc thêm trường bắt buộc chưa có. “Bắt đầu dùng thật”/“Nghỉ” là thao tác nhật ký, khác nút **Bắt đầu**/**Dừng phiên** của trợ lý. Không gọi ẩn khung là tắt nhật ký hoặc dừng phiên. Khi máy chủ chưa cung cấp chức năng, giữ cách ẩn lựa chọn theo contract, không hiện khung với số giả.
+
+### Loại cứu bằng tay — giữ sáu mã hiện tại
+
+| Mã giữ nguyên | Chữ hiển thị |
+|---|---|
+| `ctrl_c` | Ctrl+C rồi chạy lại app |
+| `reload_page` | Tải lại trang |
+| `reopen_firefox` | Mở lại Firefox |
+| `restart_service` | Khởi động lại dịch vụ của app |
+| `reboot` | Khởi động lại máy |
+| `other` | Khác |
+
+Chỉ ghi ở đây khi thao tác **để cứu app**; bật/tắt máy hoặc mở app bình thường không tự thành một lần cứu. Với **Khác**, ghi rõ đã mở lại bộ nghe/đọc, đổi cấu hình, đổi thiết bị/mức thu hoặc làm gì khác; không cần thêm mã mới trong lần chốt chữ này. Một sự cố có nhiều lần cứu thật thì ghi từng lần, nhưng không bấm lặp để xác nhận một yêu cầu chưa có phản hồi.
+
+### Trạng thái, phản hồi và lỗi
+
+| Điều kiện | Câu chốt |
+|---|---|
+| `using=true`, có `since_ms` hợp lệ | Đang ghi thời gian dùng thật từ {HH:MM}. |
+| `using=false` được máy chủ xác nhận | Đang nghỉ. |
+| Tổng thời gian hôm nay | Hôm nay đã ghi: {thời lượng} dùng thật |
+| Đã ghi `rescues>0` | cứu bằng tay {N} lần |
+| Chưa có lần cứu, `rescue_none_checked=true` | đã kiểm: chưa phải cứu bằng tay |
+| Chưa có lần cứu, chưa có xác nhận kiểm | chưa ghi lần cứu bằng tay nào |
+| Đã ghi sự cố, `incidents>0` | đã ghi {N} sự cố |
+| Đang gửi/lưu yêu cầu | Đang ghi… |
+| `use_start` thành công | Đã ghi: bắt đầu dùng thật. |
+| `use_stop` thành công | Đã ghi: nghỉ. |
+| `rescue` thành công | Đã ghi thêm 1 lần cứu bằng tay. |
+| `rescue_none` thành công | Đã ghi: hôm nay chưa phải cứu bằng tay. |
+| `incident` thành công | Đã ghi sự cố. |
+| Chưa chọn loại cứu — kiểm ở trang hoặc máy chủ | Chọn cách đã cứu app trước khi ghi. |
+| Sự cố rỗng — kiểm ở trang hoặc máy chủ | Nhập vài chữ mô tả sự cố. |
+| Máy chủ báo loại sự kiện không hợp lệ | Chưa ghi được thao tác này. Tải lại trang rồi thử lại. |
+| Máy chủ chưa bật nhật ký | Máy chủ chưa bật nhật ký dùng thử. |
+| Có lý do người dùng hiểu được từ máy chủ | Chưa ghi được: {lý do} |
+| Chưa có lý do rõ | Chưa ghi được. Thử lại. |
+
+Ghép trạng thái theo thứ tự: **{đang ghi/đang nghỉ} Hôm nay đã ghi: {thời lượng} dùng thật · {cứu bằng tay}{ · đã ghi N sự cố}.** Thời lượng dùng dạng **{Y} phút** hoặc **{X} giờ {Y} phút**, theo giờ máy; số phút bỏ phần giây theo bản hiện tại, không làm tròn lên để đủ mẫu. Có cứu thật thì ưu tiên hiện số lần, dù trước đó đã bấm xác nhận chưa phải cứu. Không có dòng sự cố không được diễn đạt là đã kiểm không sự cố.
+
+Thiếu trạng thái/số tin cậy thì không tự thay bằng 0 hoặc “Đang nghỉ”; dùng **Chưa có số liệu nhật ký dùng thử.** Đây là số **đã ghi theo thao tác**, chưa xác nhận đủ thời gian làm việc hữu ích: quên Nghỉ hoặc app gián đoạn có thể làm dư thời gian. Nối lại/ẩn rồi hiện khung không được cộng thêm khoảng cũ lần nữa.
+
+Chỉ báo **Đã ghi** sau phản hồi xác nhận lưu thành công, không ngay khi bấm hoặc mới gửi tin. Dùng `request_id` đúng lần gửi; không xóa ô ghi chú khi lưu lỗi. “Tải lại trang” trong câu lỗi ghi nhật ký là cách khôi phục trang, không có nghĩa được miễn ghi can thiệp nếu thực tế dùng để cứu app. Không in nguyên exception, mã nội bộ hay đường dẫn key trong `{lý do}`.
+
+### Dòng tổng hợp cho người đọc báo cáo
+
+| Phần | Câu chốt |
+|---|---|
+| Thời gian trong `health_report` | Dùng thật theo thao tác đã ghi: {X} giờ ({N} phút, {K} khoảng). |
+| Còn khoảng mở | Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới lúc báo cáo, cần xác nhận. |
+| Có ghi cứu | Cứu bằng tay: {N} lần (khởi động lại: {a}, can thiệp khác: {b}). |
+| Đã kiểm, không có lần cứu | Cứu bằng tay: 0 lần, đã kiểm. |
+| Chưa ghi cứu, chưa xác nhận kiểm | Cứu bằng tay: chưa ghi; không coi là 0. |
+| Số sự cố | Sự cố đã ghi: {n}. |
+| Không có nhật ký ngày đó | Chưa có nhật ký dùng thử cho ngày này. |
+
+Nhóm `manual_restart` ở nháp gồm `ctrl_c`, `restart_service`, `reboot`; nhóm còn lại gồm `reload_page`, `reopen_firefox`, `other`. Đây là **phân nhóm thao tác để đối chiếu**, chưa quyết định ngày đạt. Không lấy `manual_restarts=0` làm bằng chứng không cần cứu app: vẫn có các can thiệp khác hoặc khoảng chưa ghi; Q2/Q3 về reboot/tải lại còn chờ chọn. Giữ loại gốc và ghi chú để áp cách tính được duyệt sau này, không đổi dữ liệu cũ cho đẹp báo cáo.
+
+### Đối chiếu trường với g4-trial-log.md
+
+| Trường mẫu nhật ký ba ngày | Nguồn T5.65 / phần cần bổ sung |
+|---|---|
+| Ngày, các khoảng bắt đầu/kết thúc; phút dùng thật | `use_start`/`use_stop`, ngày giờ máy và `use_s`/`use_intervals`; người dùng kiểm quên Nghỉ, trừ nghỉ/sự cố. Không thay bằng giờ phiên bật hoặc uptime |
+| Can thiệp cứu app; thao tác, số lần; có khởi động lại tay không | `rescue`, loại, ghi chú, `rescues`/`rescues_by_kind`; `rescue_none` chỉ xác nhận đã kiểm. Phân loại theo quyết định GĐ4 khi đã được chọn |
+| Ngày giờ, dấu hiệu, kết quả, phút gián đoạn của sự cố | `incident.note` và mốc lưu; ô hiện tại là văn bản ngắn, chưa có trường riêng cho giờ xảy ra/phút gián đoạn. Ghi rõ trong chú thích nếu khác giờ lưu; không tự suy downtime từ mốc bấm |
+| Bằng chứng/log, tự phục hồi hay làm tay, lỗi còn mở | Mã lỗi/mã sự cố/đường dẫn log cần thiết trong ghi chú hoặc biên bản QA; nếu không cứu tay vẫn ghi sự cố tự phục hồi, không xóa sau khi sửa |
+| Số lượt | **Không lấy từ T5.65**; ghép đúng `session_id`/`turn` trong log turns, không đếm bản soạn hoặc dòng cost là lượt mới |
+| Tiền app/shop, tạm tính/chưa đối soát | **Không lấy từ ghi chú để giả lập**; ledger/usage đúng khoảng, gồm mọi thành phần, giữ unknown và trạng thái đối soát |
+| Hồ sơ/chức năng, có nhìn; bản/cấu hình/thiết bị; độ trễ/độ đúng | Bổ sung theo mẫu đợt thử và QA; khung T5.65 chưa thu đủ các trường này |
+| Kết luận từng ngày và cả đợt | Chủ dự án/QA/la-lead đối chiếu đủ mẫu và Q1–Q5 đã chốt; không tự gắn Đạt chỉ vì có ba dòng nhật ký |
+
+Nội dung ghi chú tự nhập được lưu cục bộ trong `data/logs/trial-<ngày>.jsonl`, theo nháp quyền 0600/chỉ ghi nối tiếp; không tự gửi sang model. **Không ghi đè/xóa lỗi cũ khi có kết quả mới.** Khung này hỗ trợ điền mẫu, không thay toàn bộ mẫu hay ngưỡng đã duyệt: mỗi ngày ≥60 phút dùng thật/≥30 lượt, ba ngày làm việc liền, 0 lần cần khởi động lại tay theo cách tính chủ dự án chốt. Cách sửa bản ghi nhầm và quyết định Q1–Q5 cần la-lead xử lý theo phân công, không tự hứa nút xóa/sửa chưa có.
