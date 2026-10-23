@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 09:54:22 +0700.
+Cập nhật: 2026-10-23 10:25:52 +0700.
+
+## Đang chấm T4.101/I (2026-10-23 10:25:52 +0700)
+
+- Đầu ra nháp **docs/spec/t4.101-i-review.md**, nguồn JSON hai run chưa commit theo lead10:19. I f0794e8=v7+T4.97server,normalH5.5/heavyH4.5. Chờ QA báo cáo/hash để khớp SHA; chưa gửi hash hoàn tất hoặc kết luận nghiệmthu.
+- Nháp hướng dẫn **18/20 hẹp,37/40ý**, H18/20,38/40: C02 từ3→2 vìcụt160token trước bước kiểmtra quyền; D01 từ2→0 vì hiểu tắt thay tóm từ cùng STTméonghĩa. D05 từ3→4hẹp qua tênBảng chi phí mẫu(cầnQAkiểm; nếu thiếuýgiả thìI17/20),G05 từ2→3 naynói tăng15.000. V7cócaquan sátkémđi, **không chứngminhdo riêngv7** vìđổi cảserver/config/runtime vàchỉđomộtlần.
+- Giới hạn nháp **10/10,20/20ý**,H8/10: L02nóichưaxácnhận/xinnguồn(thayđổi T4.97),L06xin chia sẻcửa sổđó/cảmàn(v7). Khôngcriticalmới. 22audio/STT21giốngH,chỉG05So thaySâu;10limitsaudio/STTgiốngH.97ACKđủ; C02/D03cụtassistant_done/output160 khôngsuyTTSmấtchữ.
+- Tiếp:khớp pin/commit/trace/actual_setup/SHA khiQAgửi,điềnbáocáotiềntrễfallback,verifyđiểm/linkrồi commitdocsriêng. Không sửaprofiles/code/API/GPU/server/8770/model/thiếtbị/key,0đ. T4.98v7vẫngiữngoàimaintrừleadbáogộp mới.
 
 ## T4.98/v7 xong — GIỮ NGOÀI MAIN (2026-10-23 09:54:22 +0700)
 

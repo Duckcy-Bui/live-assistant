@@ -138,3 +138,5 @@
 - 2026-10-23 10:00 bắt đầu review chéo T4.97 L02 (1087fec), offline
 - 2026-10-23 10:01 review T4.97 L02 (1087fec): ĐẠT; đã báo la-lead
 - 2026-10-23 10:15 bắt đầu T4.100: vì sao lần đo I không có tts_text_sent dù 2 câu rơi xuống coral, và vì sao VieNeu rơi xuống; offline
+- 2026-10-23 10:21 T4.100 xong (5a72249): timeout byte đầu tính từ lúc worker bắt đầu câu; tts_text_sent=0 là do runner đếm notice thay vì cost.last; đã báo la-lead
+- 2026-10-23 10:25 la-brain review 5a72249 ĐẠT (báo cáo 5b02322, cost_tracker sửa tts_request_id 25f811f). Còn treo: RealBackend dừng hợp tác giữa chunk khi client đóng, chưa đo trên GPU thật (cần GO)

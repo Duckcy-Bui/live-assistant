@@ -1,8 +1,8 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 09:05
+Cập nhật: 2026-10-23 10:25
 
-## Đang làm: chờ việc (T4.93b xong, hệ số nhóm TTS shop tạm 2/1,2 chờ đối soát lần đo H)
+## Đang làm: chờ việc (T4.100 xong)
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f35777e.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
@@ -14,6 +14,7 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f35777e.
 - T4.86 (làm thay la-brain): nhánh `la-cand-haiku55` hash 8b428d0 (rebase lên a3d956b, chưa gộp). Máy CHƯA có ~/.config/shopaikey/live-assistant-brain.key.
 - Review T4.85/L-47 (a6ec83d): brain ĐẠT; sửa voice 8c533b1 (tầng bị từ chối ngân sách sang tầng sau). App test `test_voice_that.py::test_voice_session_that_qua_ws` chập chờn khi chạy cả bộ, có sẵn trên main.
 - T4.93 (f35777e): coral bị từ chối → 0đ final + rejected; 401/403 chỉ bỏ tầng shop. Chờ GO để chạy: `.venv/bin/python -m server.voice.spike.coral_probe --max-run-vnd 2 --out data/tts-bench/t4.93-coral-<giờ>.json`.
+- T4.100 (5a72249, review ĐẠT bởi la-brain): còn treo việc đo trên GPU thật khi có GO: worker VieNeu thật dừng sinh bao nhanh khi client đóng (RealBackend chỉ dừng giữa các chunk), và dropped_queued khi bản soạn bị huỷ.
 - L-43 (01:58): API chỉ chạy khi la-lead cấp GO, mỗi lúc một lần, bằng key riêng ~/.config/shopaikey/live-assistant.key; không dùng key cũ. GPU/8770 cũng phải có GO.
 - Lệnh test: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest server/voice/tests -q -p no:cacheprovider -m "not gpu"`.
 
@@ -60,7 +61,7 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f35777e.
 - L-24: `VoiceConfig.from_toml` / `load_voice_config` đọc `[voice]` + `[tts]` (`[[tts.chain]]`). File mẫu: `server/voice/config.example.toml`. Đã gửi la-brain.
 - `spike/soak.py`: đang chạy 30 phút (Whisper thật, TTS/brain giả), kết quả ghi `docs/spike/voice-bench/soak-30m.json`. Xong thì ghi số vào voice.md mục 7.
 
-## Đang làm: chờ việc (T4.93b xong, hệ số nhóm TTS shop tạm 2/1,2 chờ đối soát lần đo H)
+## Đang làm: chờ việc (T4.100 xong)
 - Ứng viên: VieNeu-TTS v3 Turbo (Apache-2.0, 0,1B, 23 giọng sẵn, streaming, 48 kHz); F5-TTS ViVoice của hynt (CC-BY-NC-SA-4.0, chỉ nghiên cứu phi thương mại, cần giọng mẫu); viXTTS (Coqui CPML phi thương mại, để sau).
 - Venv riêng ở `~/.cache/la-voice-ttsr/` (`venv-vieneu`, `venv-f5`, `f5-src`, `f5-vivoice`). KHÔNG đụng `.venv` chung khi la-lead chưa duyệt.
 - GPU: phải hỏi la-lead trước mỗi lần đo dài. Không gọi API trả tiền (L-36 đang HOLD).

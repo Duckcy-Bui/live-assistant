@@ -168,3 +168,7 @@
 - 2026-10-23T09:49:32+07:00 — BẮT ĐẦU T4.97 từ main mới: L50 light/hedgeH5.5 disabled/max160, heavyH4.5; sửa L02 ảnh cũ khi visionpaused/noACK, test setupA→pause→Bchỉcụcbộ. Offline, khôngAPI/GPU.
 
 - 2026-10-23T09:59:14+07:00 — Xong T4.97 offline: cấu hình d39bd24, sửa L02 1087fec; hash đầy đủ 748d4e638be27cb60c2de1f84994efd64b94ebf1 (đã merge main 08bb439, chỉ điều phối). Brain/app 401 pass + 241 subtests; 5 ca vision H5.5 cuối pass 0,80s. Không API/GPU/8770. Chọn bỏ ảnh khi pause/thiếu ACK và cảnh báo lịch sử không là màn hình hiện tại. Chờ lead review/gộp.
+
+- 2026-10-23T10:22:12+07:00 — Bắt đầu review chéo T4.100/5a72249: timeout hàng đợi VieNeu, huỷ và L25 12s; sửa riêng cost_tracker nhận tts_request_id. Offline, không API/GPU/8770.
+
+- 2026-10-23T10:25:18+07:00 — Xong review T4.100/5a72249: ĐẠT offline, 8 test voice + 2 ghép brain/SpeechStream pass; L25 final+12s vẫn huỷ dù queue30s. Cost fix 25f811f (10 test pass), báo cáo/test 5b02322. Không API/GPU/8770. Đã gửi lead/voice.

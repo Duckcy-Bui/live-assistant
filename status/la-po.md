@@ -155,3 +155,5 @@
 - 2026-10-23 09:49:21 +0700 — BẮT ĐẦU T4.98: ứng viên v7 thêm cách cho xem nguồn ngoài khung (chia sẻ cửa sổ đó/cả màn hình), viết chung, giữ ngoài main. Chỉ profiles+docs; L02 do brain sửa server. Không API/GPU/server.
 
 - 2026-10-23 09:54:22 +0700 — XONG T4.98 ứng viênv7: 454e774e8329380d66b9da3d1149e6671ae449f3, chỉ profiles/system.md+docs/spec/t4.98-prompt-v7.md, CHƯA GỘP/CHƯA ĐO. Hỏi ngoài khung: nói không thấy/khôngđoán rồi mời chia sẻ cửa sổ đó/cả màn hình. Promptghép2123/2390/2341/2047byte; loader/SHA/scope/link/ràtĩnh30ca đạt. Hồ sơriêng/manifest/initial_prompt nguyên. L02brain phụtráchserver,0đ,khôngAPI/GPU/server/key.
+
+- 2026-10-23 10:20:04 +0700 — BẮT ĐẦU T4.101: chấm I/f0794e8 (v7+L02server) so H,20thường+2think/10giới hạn; chờ QAhash để đối chiếu, chỉ docs/offline. Không API/GPU/server.
