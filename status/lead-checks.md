@@ -348,3 +348,4 @@
 - 17:18 T5.92 voice xong; giao voice T5.94 mini (file mới, BroadcastChannel).
 - 17:20 watchdog: brain review chéo T5.93 voice + T5.92 settings.
 - 17:21 gộp po ui-copy Nghe thử 4070074 → 4b3eb5d; user-guide UI ad955b7 giữ tới khi gộp la-ui; voice áp chữ 0d921f7.
+- 17:22 T5.91 M2 ccdc493 (bố cục phiên chính); a11y 1/4 chập chờn → frontend kiểm main + qa đề xuất chờ theo trạng thái.
