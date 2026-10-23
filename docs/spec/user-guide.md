@@ -1,8 +1,8 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-**NHÁP hướng dẫn UI mới L-53 — đối chiếu nhánh la-ui `2fd0b6e`, ngày 23/10/2026.** Chờ nhánh `la-ui` gộp và kiểm giao diện rồi mới bàn giao; chưa nghiệm thu GĐ2–4. Nút Thu gọn đã nối picture-in-picture chính/cửa sổ bật lên dự phòng. Điều kiện báo vừa nói chen và câu thời gian chờ còn được rà trong [báo cáo M3](t5.95-la-ui-copy-review.md). API vẫn cần **GO và trần riêng của la-lead**, mỗi lúc một lần chạy trả tiền; tài liệu không cấp quyền chạy thử.
+**Giao diện L-53 đã gộp vào main `e4db245`, ngày 23/10/2026.** Cài đặt, Nghe thử và Thu gọn có trong bản này; GĐ2–4 chưa nghiệm thu. Khung thu gọn luôn nằm trên ứng dụng khác vẫn cần kiểm trên màn hình thật. API vẫn cần **GO và trần riêng của la-lead**, mỗi lúc một lần chạy trả tiền; tài liệu không cấp quyền chạy thử.
 
-Nhật ký dùng thử đã có trên main (T5.65). Cài đặt, Nghe thử, ô thẻ G2 và dải trạng thái đã có trong mã M3; đọc mã và số test của team chưa thay cho kiểm giao diện với chủ dự án.
+Nhật ký dùng thử đã có trên main (T5.65). Trước buổi nghiệm thu, kiểm micro, chọn đúng cửa sổ và thực hiện các bước đo trong [kịch bản G2 bù](g2-retake.md).
 
 Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.md).
 
@@ -140,7 +140,7 @@ Khi phần nhớ đã được mở, bạn yêu cầu tóm tắt, xem/sửa rồ
 
 ## Thu gọn và mở rộng
 
-Bấm **Thu gọn** ở đầu trang. Bản `2fd0b6e` đã nối cách mở **picture-in-picture** làm chính; nếu trình duyệt không hỗ trợ, từ chối hoặc nạp không được thì thử **cửa sổ bật lên dự phòng**. Bấm lại khi đang mở không tạo thêm khung. Phần này đã nối ở mức mã, chưa kiểm khung luôn nằm trên ứng dụng khác trên màn hình thật.
+Bấm **Thu gọn** ở đầu trang. App dùng **picture-in-picture** làm cách mở chính; nếu trình duyệt không hỗ trợ, từ chối hoặc nạp không được thì thử **cửa sổ bật lên dự phòng**. Bấm lại khi đang mở không tạo thêm khung. Chưa kiểm khung luôn nằm trên ứng dụng khác trên màn hình thật.
 
 Giữ **trang chính mở**. Khung nhỏ có trạng thái, hồ sơ/model, tiền phiên và **Câu vừa trả lời**: chỉ câu đầu, tối đa 160 ký tự/hai dòng; dấu **(bị ngắt)** hiện riêng. Có **Tạm dừng nghe**, **Tạm dừng nhìn**, **Hủy** và nút **Mở rộng**. Thu gọn không mở thêm phiên hoặc tự dừng nghe/nhìn.
 
