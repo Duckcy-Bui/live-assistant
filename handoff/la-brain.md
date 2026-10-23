@@ -262,3 +262,21 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Cặp cần gộp: voice `8c533b10725ec6de56bf2d5bb49b899aaec338d1` cùng hoặc trước brain `a6ec83df1307a14841fb87d77bafc7c413e5515c`. Đã đọc diff speaker.py; từ chối ngân sách ghi riêng từng attempt, không race.stop; chỉ báo budget khi mọi tầng đã thử đều bị từ chối và không có winner.
 - Theo báo cáo la-voice: 3 ca mới VieNeu chậm không báo lỗi sai, VieNeu chết → Piper phát, mọi tầng trả tiền → budget đúng1lần. Voice263PASS; app96PASS/1fail test_voice_that; ca đó riêngpass và nềnmain638c085 cũngfail. Đây là báo cáo owner, không phải lượt test mới của la-brain; chưa chạy bản ghép hai hash.
 - Không kết luận đã xử lý lỗi app chập chờn. Lead điều phối gộp/test tích hợp, tránh suite voice chạy song song; quyền quyết định gộp vẫn của lead. Main lúc đọc dd82433, chưa có cặp này. Worktree la-brain-t4.85 sạch, không đổi code hoặc chạy API/GPU/8770.
+
+### T4.88/T4.89 — đang làm sau reboot (giờ ghi bên dưới)
+- Nhánh la-brain-t4.88 từ main e8b634b; chưa gộp main, không API/GPU/8770. T4.88 hook catalog stat-only 3 model, model→key riêng đúng L-48; policy primary/hedge chụp theo lượt, không đổi heavy hoặc lượt cũ.
+- Đã thêm góp ý 07:50: Haiku5.5 hậu tố ngày kế thừa thinking disabled; lỗi đọc key thành key_unavailable, 0đ final trước HTTP, không hedge và notice rõ. TTS giữ key hiện tại. Test chỉ mock key/HTTP, ledger tạm.
+- 26 test +72 subtest đầu PASS; thêm race hedge timer giả, catalog suite 11 +10 subtest PASS. Đang chạy CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/brain server/app (venv ở gốc main); chưa có kết quả toàn bộ.
+- Tiếp theo: hoàn tất review/test, gửi hash sạch T4.88 cho lead và frontend (test app owner 87af5f1). Sau đó dựng candidate T4.89 từ la-cand-haiku55 + main mới, Sonnet between_tools/effort≤high, chưa probe khi chưa GO riêng.
+2026-10-23T07:56:25+07:00
+
+### 2026-10-23T07:57:32+07:00 — T4.88 bàn giao
+- Hash sạch aba0c22b5db4c772b7ec757290a36703b305e940 trên la-brain-t4.88; full brain/app384+235subPASS73,98s; bổ sung race/alias suite24+72subPASS0,68s. Lead/frontend đã nhận hash, frontend sẽ test87af5f1. Không sửa main/code app/web.
+- Tiếp T4.89 nhánh ứng viên từ la-cand-haiku55, đưa main mới và T4.88 vào, Sonnet between_tools. Không probe trước GO riêng.
+
+### 2026-10-23T08:04:31+07:00 — T4.88/T4.89 bàn giao sau reboot
+- T4.88 sạch: la-brain-t4.88 HEAD409cc37ddd9ca49f838864795e2433cb7e5bb5b9 trên aba0c22. Voice review đạt, đã sửa fallback cố địnhSHOP cho model ngoài bảng theo lead07:59; test25+72subPASS. Frontend ghép87af5f1 đang kiểm owner. Không gộp main.
+- CWD hiện nhánh la-brain-t4.89, HEAD14feb653f25496c5a4194e7718871b3622e452b7. Từ la-cand-haiku55/8b428d0, merge main mới28878bb và T4.88. Code ứng viên gồm checkpoint6dc19f4 và final8d5ceeb, cần review toàn hash14feb, không cherry riêng cuối. Không có82cdf76/T4.42; không stash/WIP chưa commit.
+- Sonnet light+hedge, key thường; between_tools+effortmedium, giá nhómclaude_code; heavy giữH4.5, Haiku5.5disabled. Bản main không bị đổi. PLAN server/brain/T4.89-PLAN.md có đề xuất1POST/30đ/max60/docs-02JPEG90/khônghedge/fence/usage theo key; CHƯA GO, CHƯA API.
+- Test CUDA_VISIBLE_DEVICES=: request/parser22+59subPASS0,63s; config/key/groups50+133subPASS1,25s; full brain/app390+262subPASS/1FAIL105,32s (launcher thiếu dòng forced-kill, exit0 và hết worker). Ca launcher riêngPASS2,78s, owner frontend đã nhận; không tự sửa app. Main mới sau test chỉ ops/TASKS (T4.90), không đổi code brain/app.
+- Bước tiếp: lead review ứng viên/cấp GO1request riêng; không tự probe hoặc mở32ca. Không dùng GPU/8770, không đọc key thật. Lệnh test request: CUDA_VISIBLE_DEVICES= TMPDIR=$PWD/server/brain/runtime-data/test-t489 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q --basetemp=server/brain/runtime-data/test-t489/pytest-next server/brain/test_sonnet_request.py server/brain/test_model_catalog.py.

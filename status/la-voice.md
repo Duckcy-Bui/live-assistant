@@ -127,3 +127,5 @@
 - 2026-10-23 06:34 nhận tin la-frontend: T4.87 (211266c) sửa test_voice_session_that_qua_ws chập chờn ở server/app, không cần sửa phía voice
 - 2026-10-23 07:47 bắt đầu review chéo e187a6b (T4.69) + 0f3291c (T4.75) cho T4.88, offline
 - 2026-10-23 07:48 review e187a6b + 0f3291c: ĐẠT, 2 góp ý (request_policy.py:23,31 so đúng tên Haiku 5.5; async_provider.py:18 không bọc FileNotFoundError); đã báo la-lead
+- 2026-10-23 07:57 bắt đầu review chéo T4.88 brain (aba0c22), offline
+- 2026-10-23 07:58 review T4.88 brain (aba0c22): ĐẠT, 1 góp ý (credentials.py:42-46 lùi về brain.key_path cho model ngoài bảng); đã báo la-lead

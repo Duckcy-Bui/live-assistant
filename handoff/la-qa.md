@@ -310,3 +310,18 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - GO cũ E đã dùng hết, PID/slot cũ không khôi phục. Task mới chỉ offline ops/team_up.py/test_team_up.py; được lead giao riêng ngoài ownership tests/bench.
 - Đọc quy tắc/TASKS mới, fast-forward main. Tiếp đọc bootstrap hiện tại, thêm test giả BLOCKED/fork/session id theo PID và launch_args Claude. Không vận hành start/fork thật, không kill codex app-server, không cài systemd.
 - Test dự kiến: venv cây chính -m pytest ops/test_team_up.py (tất cả subprocess/Herdr/lsof giả).
+
+## 2026-10-23T07:57:48+07:00 — T4.90 đang chốt
+- Code ops/team_up.py đã tách restore_agent; preflight/lỗi runtime BLOCKED từng agent, tiếp tục agent sau, chỉ tổng hợp exit1 cuối. Lead bị chặn không gửi prompt. Không kill daemon.
+- wait_ready xử lý đúng lock Codex blocked/unknown: xác minh foreground PID+launch_args, lsof chỉ PID đó, chọn rollout mới nhất ngoài baseline, khớp metadata mới rồi save() atomic như cũ; log FORK. Claude resume giữ đủ argv.
+- 41 test offline PASS; đang chốt thêm ca biên/notes và chạy dưới OFFLINE_GUARD + bash -n/dry-run. Chỉ đọc own pane process-info/lsof để đối chiếu schema, không start/fork/apply thật; không API/GPU/systemd.
+- Bước tiếp commit hash và gửi lead review; không chạy --apply trước review.
+
+## 2026-10-23T08:03:06+07:00 — T4.90 hoàn tất, chờ lead review
+- Hash e322fc393791cd35f5fab45d749e35d753735709, nền main b2a93b7 đã review. Chỉ ba file ops/team_up.py, ops/test_team_up.py, ops/TEAM-UP.md; không thay sessions.json/team.toml/unit hay app. T4.90 được lead giao riêng cho QA lúc07:45.
+- restore_agent tách riêng; danh tính sai/protected/working thiếu cờ/dialog/lsof/save/start lỗi được ghi BLOCKED theo agent, tiếp tục agent sau. Sau cả đợt tổng hợp exit1 nếu còn chặn; báo lead kèm danh sách nếu lead hợp lệ/ready, không gửi vào lead bị chặn. Shared schema/roster/workspace sai vẫn chặn chung trước tác động.
+- Sau start hoặc pane blocked/unknown đúng cờ: đúng thông báo khoá Codex mới bấm f một lần. Lấy PID foreground đúng launch_args, loại app-server; lsof -nP -a -p PID -Fpn chỉ file đang mở bởi PID đó. UUID lấy từ rollout dưới ~/.codex/sessions, không đọc nội dung hoặc scan phiên khác. Loại baseline+IDcũ, chọnmtime mới nhất duy nhất, giữPID và khớp metadataHerdr mới rồi save atomic như cũ. LogFORK ghiold→new/PID/pane, không transcript. Lsof/PID/metadata/mtime/lưu ID lỗi không đoán hoặc fork lặp; save lỗi cóIDđã xácminh để lead khôi phục tay.
+- Codex hộp thoại khoá thiếu cờ có thể thoát CLI rồi resume với đủ cờ; genericblocked/working/callerpane không bị Ctrl+C. Claude cảvoice/frontend/lead đều resume nguyên argv gồm model/effort/quyền/add-dir theo sessions. Không kill daemon codex app-server, không chạm w2/w1:pN/privatepane.
+- Proof: 49 PASS trong11.18s dưới OFFLINE_GUARD (no real key/external sockets), bash -n ops/team-up.sh đạt, dry-run xuất6enabled/khôngverify. Test bao gồm khôngapply/worktree, --start-watchdog khi dryrun không gọiHerdr/systemctl, fork lặp/racePID/newestties/symlink/ngoàiroot/metadatachậm/sai/savefail và tiếpagentkhác. Chỉ đối chiếu process-info/lsof read-only ownpane để xácminhschema thật, khôngstart/fork/stopCLI thật.
+- Test lại: /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -c tests/pytest.ini ops/test_team_up.py -q; bash -n ops/team-up.sh; python3 ops/team_up.py (chỉ in kế hoạch). Docs có ranh giới và cách log.
+- Bước tiếp: lead review/gộp, quyết định --apply/rehearsal sau review. Chưa cài/chỉnh/bật lại systemd; chưa chứng minh reboot tiếp theo thành công. Không chạy API/GPU/GET usage, mọi GO E cũ đã hết; không tái dùng PID/slot trước reboot.

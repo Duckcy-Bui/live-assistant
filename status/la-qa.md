@@ -201,3 +201,5 @@
 - 2026-10-23T05:36:37+07:00: XONG T4.83 E, review 6bfc9af + 4dcff018019971024968719ed482d58be2da8f80. 22 ca + 2 prelude, N03 header_timeout/no audio; 52/52 đoạn đã tạo có ACK. Enter p50/p90 3791.5/4982ms, silence 13/439ms (9/10 có số), >6s 0/21. Shop205.2895đ/ledger222.7989đ +8.53% within=true, unknown+21.4094đ. Cleanup05:31:33 GPU0/8770/PID/socket sạch; 19 kiểm offline/SHA đạt, không API/GPU mới.
 
 - 2026-10-23T07:46:15+07:00: BẮT ĐẦU T4.90 theo giao07:45, sửa ops/team_up.py + test offline; tiếp tục sau BLOCKED, fork khi Codex bị khoá thread, Claude launch_args. Không API/GPU/systemd, không kill daemon dùng chung.
+
+- 2026-10-23T08:03:06+07:00: XONG T4.90, chờ review e322fc393791cd35f5fab45d749e35d753735709. BLOCKED từng agent vẫn tiếp tục; fork Codex có kiểm PID/lsof/metadata và lưu ID; Claude giữ đủ launch_args. 49 test PASS dưới OFFLINE_GUARD, bash -n/dry-run6agent đạt. Không API/GPU/--apply/systemd, không kill daemon.
