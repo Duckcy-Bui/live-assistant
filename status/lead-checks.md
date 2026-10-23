@@ -267,3 +267,4 @@
 - 14:28 T5.82 xong (lệnh calibration); qa làm 3 cải thiện click, cổng 8776.
 - 14:29 watchdog: 5/5 chạy (frontend T5.76, brain T5.79, po T5.80, qa T5.81+calibration, voice review). 8770 vẫn mở.
 - 14:29 T5.76 sửa review (274ccde, 5cd4052, 73a1f0c, e329aa6; JS 81, app 130); voice kiểm lại.
+- 14:30 chốt T5.81 đánh dấu thẻ (?do_g2=1) → frontend T5.83.
