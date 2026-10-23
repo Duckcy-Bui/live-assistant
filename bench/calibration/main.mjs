@@ -11,14 +11,14 @@ document.querySelector('#simulate').onclick = () => {
   const scheduled = 12000, delay = 4800;
   samples.set(reference, scheduled + delay);
   const click = findClick(samples, reference, { sampleRate: rate, captureStartFrame: 0, scheduledFrame: scheduled });
-  const result = summarizeClicks([click, { ...click }, { ...click }]);
+  const result = summarizeClicks(Array.from({ length: 5 }, () => ({ ...click })));
   show({ ...result, mode: 'mock', device_id: 'synthetic-only', expected_roundtrip_ms: 100, output_latency_ms: null });
   status.textContent = 'Tín hiệu giả: 100 ms. Không phải số đo thiết bị.';
 };
 
 document.querySelector('#measure').onclick = async () => {
   if (location.hostname !== '127.0.0.1') { status.textContent = 'Mở công cụ qua 127.0.0.1 để đo.'; return; }
-  setBusy(true); output.value = ''; status.textContent = 'Đang xin quyền micro, sau đó đo 3 click ngắn…';
+  setBusy(true); output.value = ''; status.textContent = 'Đang xin quyền micro, sau đó đo 5 click ngắn…';
   let stream, context, mic, worklet, mute, timer;
   const sources = [];
   try {
@@ -33,9 +33,9 @@ document.querySelector('#measure').onclick = async () => {
     mic.connect(worklet).connect(mute).connect(context.destination);
     const buffer = context.createBuffer(1, reference.length, rate); buffer.copyToChannel(reference, 0);
     const clicks = [];
-    for (let i = 0; i < 3; i++) {
-      status.textContent = `Đang đo click ${i + 1}/3. Giữ yên vị trí loa và micro…`;
-      const when = context.currentTime + .3, scheduledFrame = Math.round(when * rate);
+    for (let i = 0; i < 5; i++) {
+      status.textContent = `Đang đo click ${i + 1}/5. Giữ yên vị trí loa và micro…`;
+      const when = context.currentTime + .5, scheduledFrame = Math.round(when * rate);
       const startFrame = scheduledFrame - Math.round(.2 * rate), endFrame = scheduledFrame + Math.round(1.6 * rate);
       const captured = new Promise((resolve, reject) => {
         timer = setTimeout(() => reject(new Error('capture_timeout')), 6000);
@@ -59,7 +59,7 @@ document.querySelector('#measure').onclick = async () => {
       actual_processing: { echoCancellation: settings.echoCancellation ?? null, noiseSuppression: settings.noiseSuppression ?? null, autoGainControl: settings.autoGainControl ?? null },
       conditions_match_session: null, acceptance: 'unassessed',
       click_duration_ms: 40,
-      note: 'Trung vị 3 click khi yêu cầu AEC/NS/AGC tắt; stddev là độ lệch chuẩn tổng thể, spread là max−min. Cần đối chiếu processing phiên. Không suy inputLatency từ baseLatency.' });
+      note: 'Trung vị ít nhất 3 trong 5 click có PSR≥8; tương quan chuẩn hoá chỉ tham khảo. Yêu cầu AEC/NS/AGC tắt; stddev tổng thể, spread max−min. Cần đối chiếu processing phiên. Không suy inputLatency từ baseLatency.' });
     status.textContent = result.device_roundtrip_ms === null
       ? result.reason === 'weak_match' ? 'Click khớp yếu: tăng loa một nấc rồi đo lại (bạn tự chỉnh). Chưa có số đo hợp lệ.'
         : 'Chưa nhận ra đủ 3 click rõ. Không có số đo hợp lệ.'

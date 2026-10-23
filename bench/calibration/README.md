@@ -6,8 +6,8 @@ Chạy từ gốc worktree, chỉ localhost:
 python3 -m http.server 8776 --bind 127.0.0.1 --directory bench/calibration
 ```
 
-Mở `http://127.0.0.1:8776/` (tránh cổng8774 của smoke-ws). Trang chỉ xin micro và phát **3 click dài40ms
-sau khi người dùng tự bấm nút đo thật**. Ba cửa sổ thu nối tiếp, khoảng6giây cộng thời gian phân tích;
+Mở `http://127.0.0.1:8776/` (tránh cổng8774 của smoke-ws). Trang chỉ xin micro và phát **5 click dài40ms
+sau khi người dùng tự bấm nút đo thật**. Năm cửa sổ thu nối tiếp, khoảng11giây cộng thời gian phân tích;
 không dùng lại cửa sổ có click tiếp theo để tránh khớp nhầm click. Nút tín hiệu giả không mở AudioContext,
 micro hoặc loa; kết quả mock 100 ms không phải số đo thiết bị.
 
@@ -30,11 +30,16 @@ khi cho phép dùng kết quả làm kiểm tra độ trễ đo thực. Các ti�
 hoặc tín hiệu không giống template có thể làm lệch peak; xem correlation và
 đối chiếu capture khi cần, không tự ghi đạt. Không nghe thấy/khớp yếu giữ null.
 
-T5.82: click40ms giữ nguyên biên độ tín hiệu0,18, không tự tăng loa/micro hoặc hạ ngưỡng tương quan0,65.
-Tăng độ dài không bảo đảm mọi tín hiệu yếu sẽ đạt ngưỡng. Mỗi lần bấm đo3click trên cùng AudioContext;
-cần ít nhất3click hợp lệ mới báo `device_roundtrip_ms` là trung vị. JSON giữ từng click và số
+T5.82 bản sửa theo review la-voice/lead14:36: click40ms giữ nguyên biên độ tín hiệu0,18, không tự tăng
+loa/micro. Tiêu chí nhận là **PSR≥8**: đỉnh trị tuyệt đối của tương quan thô chia RMS tương quan thô
+ngoài vùng ±độ dài click quanh đỉnh. Tương quan chuẩn hoá `correlation` chỉ tham khảo, không dùng ngưỡng0,65
+để loại tín hiệu nữa. PSR và background_rms/background_count được ghi từng mẫu. Nền số học bằng0 ở mẫu giả
+được chặn mẫu số bằng `peak*Number.EPSILON` để JSON luôn hữu hạn; thiếu vùng nền thì unavailable.
+Click dài hơn không tự cải thiện tỷ số tương quan chuẩn hoá vì nhiễu trong cửa sổ cũng tăng theo.
+Mỗi lần bấm đo5click trên cùng AudioContext; lề phát+.5s, cửa sổ thu bắt đầu trước click.2s nên còn.3s
+để worklet nhận lệnh arm. Cần ít nhất3click hợp lệ mới báo `device_roundtrip_ms` là trung vị. JSON giữ từng click và số
 `n_requested/n_detected`, `spread_ms=max−min`, `stddev_ms` (độ lệch chuẩn tổng thể),
-`median_absolute_deviation_ms` (trung vị độ lệch tuyệt đối). Hàm tổng hợp hỗ trợ3–5click, trang hiện dùng3.
+`median_absolute_deviation_ms` (trung vị độ lệch tuyệt đối). Hàm tổng hợp hỗ trợ3–5click, trang hiện dùng5.
 Không đủ3lần rõ thì số tổng hợpnull; không gán lần lỗi0ms hoặc che độ lệch bằng một mẫu đẹp.
 Khi weak_match, trang nhắc **“tăng loa một nấc rồi đo lại”**; chỉ người dùng tự chỉnh nếu thấy phù hợp.
 Sau khi chỉnh mức loa/thiết bị/processing phải đo lại và ghi điều kiện mới, không trộn các lần bấm thành
@@ -55,7 +60,9 @@ quyền gọi API. Ngưỡng nghiệm thu vẫn do test tích hợp/owner quyế
 node --test bench/calibration/dsp.test.mjs
 ```
 
-Test DSP kiểm mẫu giả ở16/44,1/48kHz, im lặng, timeline sai, đảo pha, mẫu40ms, trung vị/độ lệch3–5click,
-thiếu/NaN và khớp yếu trong nhiễu. Đây
+Test DSP dùng `scene/psr` từ `server/voice/spike/click_sim.mjs` (la-voice,main91a9a9d): click nhỏ0,02,
+nhiễu−50/−45dBFS, vangRT60.4s đều120ms±0,1;5seed chỉ nhiễu không báo click. Có đối chiếu công thứcPSR
+độc lập và5click/2weak/3good; thêm16/44,1/48kHz, im lặng, timeline sai, đảo pha, mẫu40ms, thiếu/NaN.
+Đây
 chưa chứng minh AudioWorklet/micro/loa thật. Lần chuẩn bị T4.4: Browser tích hợp
 không có backend `iab`, nên chưa kiểm chứng trang trong browser hoặc đo thiết bị.

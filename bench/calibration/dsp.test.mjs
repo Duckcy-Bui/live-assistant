@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeClick, findClick, summarizeClicks } from './dsp.mjs';
+import { scene, psr } from '../../server/voice/spike/click_sim.mjs';
+
+// Cùng LCG/Gauss với click_sim.mjs (la-voice, main91a9a9d); không mở thiết bị.
+function noiseRng(seed) {
+  let s = seed;
+  const u = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  return { u, gauss: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
+}
 
 for (const rate of [16000, 44100, 48000]) {
   test(`click ở ${rate} Hz: cùng frame clock, không gán thành output latency`, () => {
@@ -27,7 +35,7 @@ test('đảo pha đường loa/mic vẫn nhận được', () => {
   assert.equal(result.device_roundtrip_ms, 50);
 });
 
-test('click 40 ms, biên độ giữ nguyên và không vượt Nyquist ở sample rate thấp', () => {
+test('click 40 ms, biên độ giữ nguyên và mẫu hữu hạn ở các sample rate', () => {
   for (const rate of [8000, 16000, 48000, 192000]) {
     const click = makeClick(rate);
     assert.equal(click.length, Math.round(rate * .04));
@@ -75,4 +83,53 @@ test('40 ms cũng không biến tín hiệu yếu/nhiễu thành số đo hợp 
   const result = findClick(samples, reference, { sampleRate: rate, captureStartFrame: 0, scheduledFrame: 500 });
   assert.equal(result.reason, 'weak_match');
   assert.equal(result.device_roundtrip_ms, null);
+});
+
+for (const parameters of [
+  { gain: .02, noiseDb: -50 },
+  { gain: .02, noiseDb: -50, rt60: .4 },
+  { gain: .05, noiseDb: -50, rt60: .4 },
+  { gain: .02, noiseDb: -45, rt60: .4 },
+  { gain: .05, noiseDb: -45, rt60: .4 },
+]) {
+  test(`PSR nhận click nhỏ, trễ120ms±0,1: ${JSON.stringify(parameters)}`, () => {
+    const rate = 48000, reference = makeClick(rate);
+    const { samples, scheduled } = scene(reference, parameters, noiseRng(11));
+    const result = findClick(samples, reference, { sampleRate: rate, captureStartFrame: 0, scheduledFrame: scheduled });
+    assert.equal(result.status, 'click_detected');
+    assert.ok(Math.abs(result.device_roundtrip_ms - 120) <= .1);
+    assert.ok(result.psr >= 8);
+    if (parameters.gain === .02) assert.ok(result.correlation < .65); // không còn gate theo correlation.
+  });
+}
+
+test('5 seed chỉ nhiễu−50dBFS không được báo click', () => {
+  const rate = 48000, reference = makeClick(rate);
+  for (let seed = 11; seed <= 15; seed++) {
+    const { samples, scheduled } = scene(reference, { gain: 0, noiseDb: -50 }, noiseRng(seed));
+    const result = findClick(samples, reference, { sampleRate: rate, captureStartFrame: 0, scheduledFrame: scheduled });
+    assert.equal(result.device_roundtrip_ms, null);
+    assert.equal(result.reason, 'weak_match');
+    assert.ok(result.psr < 8);
+  }
+});
+
+test('PSR khớp công thức độc lập của la-voice, không hạ ngưỡng dưới8', () => {
+  const rate = 48000, reference = makeClick(rate);
+  const { samples, scheduled } = scene(reference, { gain: .02, noiseDb: -50, rt60: .4 }, noiseRng(11));
+  const options = { sampleRate: rate, captureStartFrame: 0, scheduledFrame: scheduled };
+  const result = findClick(samples, reference, options);
+  const expected = psr(samples, reference, scheduled, Math.min(samples.length - reference.length, scheduled + 1.5 * rate));
+  assert.ok(Math.abs(result.psr - expected.psr) < 1e-9);
+  assert.equal(result.captured_onset_frame, expected.at);
+  assert.throws(() => findClick(samples, reference, { ...options, minPsr: 7.99 }));
+});
+
+test('5 click trong đó2yếu: vẫn dùng đúng3mẫu rõ, không cộnglần yếu0ms', () => {
+  const good = ms => ({ status: 'click_detected', device_roundtrip_ms: ms, psr: 12 });
+  const result = summarizeClicks([good(120), { status: 'unavailable', reason: 'weak_match' },
+    good(121), { status: 'unavailable', reason: 'weak_match' }, good(122)]);
+  assert.equal(result.device_roundtrip_ms, 121);
+  assert.equal(result.n_detected, 3);
+  assert.equal(result.n_requested, 5);
 });

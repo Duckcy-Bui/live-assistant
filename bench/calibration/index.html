@@ -3,10 +3,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:">
 <title>Đo độ trễ thiết bị — Live Assistant</title><link rel="stylesheet" href="style.css">
 <main><h1>Đo click qua loa và micro</h1>
-<p>Mỗi lần bấm đo 3 click dài 40 ms bằng thiết bị hiện tại, rồi báo trung vị và độ lệch. Công cụ không đổi thiết bị hoặc mức thu. Âm thu chỉ ở RAM, không được lưu hay gửi đi.</p>
+<p>Mỗi lần bấm đo 5 click dài 40 ms bằng thiết bị hiện tại, rồi báo trung vị và độ lệch khi có ít nhất 3 mẫu rõ. Công cụ không đổi thiết bị hoặc mức thu. Âm thu chỉ ở RAM, không được lưu hay gửi đi.</p>
 <p>Phép đo tắt khử vọng, lọc ồn và tự chỉnh âm lượng để micro thu được click. Số đo gồm đường phát, âm truyền và đường thu; chưa phải riêng độ trễ đầu ra.</p>
 <label>Tên gợi nhớ thiết bị <input id="device" value="thiet-bi-hien-tai" maxlength="60"></label>
-<div class="buttons"><button id="measure">Đo 3 click bằng thiết bị thật</button><button id="simulate">Kiểm tra tín hiệu giả — không mở micro</button></div>
+<div class="buttons"><button id="measure">Đo 5 click bằng thiết bị thật</button><button id="simulate">Kiểm tra tín hiệu giả — không mở micro</button></div>
 <p id="status" role="status">Chưa đo. Đưa loa về mức nghe dễ chịu trước khi tự bấm đo.</p>
 <p>Khi dùng Bluetooth có micro riêng, so sánh đúng cặp thiết bị của phiên. Phép đo tắt AEC có thể khác phiên bật AEC; cần ghi rõ điều kiện, không tự tính đạt.</p>
 <label>Kết quả JSON (không chứa âm thanh)<textarea id="result" readonly rows="18"></textarea></label>

@@ -28,7 +28,7 @@ export function summarizeClicks(clicks) {
   };
 }
 
-export function findClick(samples, reference, { sampleRate, captureStartFrame, scheduledFrame, minCorrelation = .65 }) {
+export function findClick(samples, reference, { sampleRate, captureStartFrame, scheduledFrame, minPsr = 8 }) {
   if (![sampleRate, captureStartFrame, scheduledFrame].every(Number.isFinite) || sampleRate <= 0 || captureStartFrame > scheduledFrame)
     throw new Error('clock_or_window');
   if (samples.length < reference.length || !reference.length) throw new Error('short_capture');
@@ -37,10 +37,11 @@ export function findClick(samples, reference, { sampleRate, captureStartFrame, s
   for (const value of samples) { if (!Number.isFinite(value)) throw new Error('invalid_sample'); peak = Math.max(peak, Math.abs(value)); }
   if (templateEnergy === 0 || peak < .002) return { status: 'unavailable', reason: 'no_signal', device_roundtrip_ms: null };
   const start = Math.max(0, Math.ceil(scheduledFrame - captureStartFrame));
-  if (start + reference.length > samples.length || !Number.isFinite(minCorrelation) || minCorrelation <= 0 || minCorrelation > 1)
+  if (start + reference.length > samples.length || !Number.isFinite(minPsr) || minPsr < 8)
     throw new Error('window_or_threshold');
   const stop = Math.min(samples.length - reference.length, start + Math.round(sampleRate * 1.5));
-  let best = -1, bestCorrelation = 0;
+  let best = -1, bestCorrelation = 0, bestRaw = 0;
+  const cross = new Float64Array(stop - start + 1);
   let energy = 0;
   for (let k = 0; k < reference.length; k++) energy += samples[start + k] ** 2;
   for (let at = start; at <= stop; at++) {
@@ -48,12 +49,27 @@ export function findClick(samples, reference, { sampleRate, captureStartFrame, s
     if (energy < 1e-8) continue;
     let dot = 0;
     for (let k = 0; k < reference.length; k++) dot += samples[at + k] * reference[k];
-    const score = Math.abs(dot) / Math.sqrt(templateEnergy * energy);
-    if (score > bestCorrelation) { bestCorrelation = score; best = at; }
+    cross[at - start] = dot;
+    if (Math.abs(dot) > bestRaw) {
+      bestRaw = Math.abs(dot); best = at;
+      bestCorrelation = Math.abs(dot) / Math.sqrt(templateEnergy * energy);
+    }
   }
-  if (best < 0 || bestCorrelation < minCorrelation) return { status: 'unavailable', reason: 'weak_match', device_roundtrip_ms: null, correlation: bestCorrelation };
+  let backgroundEnergy = 0, backgroundCount = 0;
+  for (let i = 0; i < cross.length; i++) {
+    if (Math.abs(start + i - best) > reference.length) {
+      backgroundEnergy += cross[i] ** 2; backgroundCount++;
+    }
+  }
+  if (!backgroundCount) return { status: 'unavailable', reason: 'insufficient_background', device_roundtrip_ms: null };
+  const backgroundRms = Math.sqrt(backgroundEnergy / backgroundCount);
+  // Chặn chia0 ở mẫu giả không nhiễu; không dùng Infinity trong JSON.
+  const psr = bestRaw > 0 ? bestRaw / Math.max(backgroundRms, bestRaw * Number.EPSILON) : 0;
+  const evidence = { psr, psr_threshold: minPsr, correlation: bestCorrelation,
+    background_rms: backgroundRms, background_count: backgroundCount };
+  if (best < 0 || psr < minPsr) return { status: 'unavailable', reason: 'weak_match', device_roundtrip_ms: null, ...evidence };
   return { status: 'click_detected', device_roundtrip_ms: (captureStartFrame + best - scheduledFrame) / sampleRate * 1000,
     captured_onset_frame: captureStartFrame + best, scheduled_frame: scheduledFrame,
-    correlation: bestCorrelation, peak, method: 'absolute_normalized_template_peak',
+    ...evidence, peak, method: 'raw_template_peak_over_background_rms',
     analysis_resolution_ms: 1000 / sampleRate };
 }
