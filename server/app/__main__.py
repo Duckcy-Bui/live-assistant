@@ -109,6 +109,9 @@ def main() -> None:
     # T5.24: cài đặt chạy ghi đè config.toml, lưu ở data/settings.json (0600). Mặc định lấy từ config.
     from .ws import REPO
     cfg.settings_path = Path(app_cfg.get("settings_path", REPO / "data" / "settings.json")).expanduser()
+    # T5.50: log từng lượt (không có chữ hội thoại) cho QA; [app].turn_log_dir = "" để tắt.
+    tl = app_cfg.get("turn_log_dir", str(REPO / "data" / "logs"))
+    cfg.turn_log_dir = Path(tl).expanduser() if isinstance(tl, str) and tl else None
     vc = conf.get("brain", {}).get("policy", {}).get("voice_commands", False)
     lm = conf.get("brain", {}).get("policy", {}).get("light_model")
     cfg.settings_defaults = {"tts_voice": None, "voice_commands": vc is True,

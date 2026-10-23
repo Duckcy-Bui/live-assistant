@@ -189,3 +189,33 @@ node web/tests/smoke-firefox.mjs                   # prototype T1.4 (không /ws)
 - Mọi `t_ms` từ trang (AUDIO_IN, FRAME_IN, `tts_state`) được quy về giờ máy chủ bằng offset đo qua ping trước khi chuyển cho voice/brain.
 - `ctx.turn_timing(turn)` trả về: `speech_end_ms`, `turn_final_ms` (từ `user.utterance`), `tts_first_byte_ms` (lúc ghi gói TTS_OUT đầu xuống socket), `playback_start_ms` (`tts_state start` seg 0), `output_latency_ms`, `client_stopped_ms`.
 - Số đo khi chạy test với voice giả: nói chen thì tầng /ws gửi `tts_stop` sau 2–5 ms (chưa tính thời gian VAD). Qua bridge với VAD thật và TTS giả: `playback_start − turn_final` khoảng 290 ms.
+
+## Log từng lượt cho QA (T5.50)
+Mỗi tin `assistant_done` và `cost` brain gửi trang thì tầng /ws ghi thêm **một dòng JSON** vào `data/logs/turns-<YYYY-MM-DD>.jsonl`:
+- ngày theo giờ máy lúc ghi; file quyền 0600, thư mục 0700; chỉ append;
+- đổi thư mục bằng `[app].turn_log_dir`, đặt `""` để tắt; test mặc định không ghi.
+
+Ghi sau khi đã giao tin cho trang (`AppSession.send`), kể cả lúc trang đang mất kết nối. Ghi lỗi thì chỉ có một dòng cảnh báo trong log máy chủ; tin gửi trang không đổi.
+
+**Không ghi** chữ của người dùng hay trợ lý (`text`, `assistant_text`, `user_text`), không ghi ảnh. `assistant_done` chỉ lấy các khoá liệt kê dưới đây.
+
+Mọi khoá ở mức trên cùng, không lồng trong `event`:
+
+| Khoá | Có ở | Ý nghĩa |
+|---|---|---|
+| `v` | mọi dòng | phiên bản schema, hiện là `1` |
+| `at_ms` | mọi dòng | lúc ghi dòng, epoch ms đồng hồ máy chủ (`time.time()*1000`) |
+| `session_id` | mọi dòng | id phiên máy chủ (`welcome.session_id`) |
+| `type` | mọi dòng | `assistant_done` hoặc `cost` |
+| `turn` | mọi dòng | `assistant_done.turn`; với `cost` là `cost.last.turn`, `null` nếu tin cost không có `last` |
+| `model`, `with_frame`, `interrupted`, `reason`, `answered_by`, `sentences_total`, `sentences_played`, `deferred`, `failed_segs` | `assistant_done` | chép từ tin; khoá tin không có thì `null` |
+| `timing` | `assistant_done` | nguyên `assistant_done.timing` của brain (`speech_end_ms`, `turn_final_ms`, `stt_done_ms`, `llm_first_text_ms`, `playback_start_ms`, …) |
+| `cost` | `cost` | nguyên tin `cost` (websocket.md mục 4.8: `session`, `today`, `day_cap`, `last`, `credit_to_vnd`, …), bỏ `type` và `rows` |
+| `cost_rows_n` | `cost` có `rows` | số dòng `rows` (chỉ tin cost lúc nối lại có `rows`; các dòng này đã ghi ở lượt của chúng) |
+| `turn_timing` | khi `turn` là số | `ctx.turn_timing(turn)` của tầng /ws lúc ghi: `speech_end_ms`, `turn_final_ms`, `tts_first_byte_ms`, `playback_start_ms`, `output_latency_ms`, `client_stopped_ms`, và các `client_*` của T5.48 nếu có. Mốc đến sau lúc ghi thì nằm ở dòng `cost` muộn hơn của cùng lượt |
+
+Một lượt thường có một dòng `assistant_done` và nhiều dòng `cost`:
+- brain gửi cost chưa xong, rồi cập nhật đè khi tiền TTS về muộn;
+- nhiều dòng cost trong lượt là cập nhật của cùng một lượt, không phải lượt mới. Upsert theo (`session_id`, `turn`) và lấy dòng cost cuối.
+
+Số NaN/inf thay bằng `null`.

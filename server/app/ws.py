@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
+from .turn_log import TurnLog
 from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
 
@@ -50,6 +51,7 @@ class AppConfig:
     # T5.24: lệnh chặn theo chế độ khi đổi lúc chạy; test thay bằng lệnh giả để không chặn ngủ máy thật
     inhibit_cmd_for: Callable[[str], list[str] | None] = default_inhibit_cmd
     settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
+    turn_log_dir: Path | None = None         # T5.50: data/logs (turns-<ngày>.jsonl); None = không ghi (test)
     settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
 
     @property
@@ -79,6 +81,7 @@ class Hub:
         self.mac_dinh = {"tts_voice": None, "voice_commands": False, "light_model": None, **cfg.settings_defaults,
                          "inhibit": cfg.inhibit_mode or False}
         self.settings = SettingsStore(cfg.settings_path)
+        self.turn_log = TurnLog(cfg.turn_log_dir) if cfg.turn_log_dir is not None else None
         self.settings.load()
         if "inhibit" in self.settings.values:
             mode = self.settings.values["inhibit"]
@@ -258,6 +261,7 @@ class Hub:
             session = AppSession("s_" + secrets.token_hex(8), self.voice_factory, self.brain_factory,
                                  half_duplex_default=not self.cfg.features.get("barge_in", True))
             session.on_active_change = self.update_inhibit
+            session.turn_log = self.turn_log
             self.sessions[session.id] = session
             await self.apply_to_session(session, self.settings.values.keys())   # T5.24: chỉ khoá đã ghi đè
 

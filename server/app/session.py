@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Protocol
 
 from . import protocol as P
+from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 
 log = logging.getLogger("la.app")
 
@@ -260,6 +261,7 @@ class AppSession:
             emit=self._on_voice_event, send_audio=self._send_audio,
             send_control=self.send, next_turn=self.next_turn))
         self.brain = brain_factory(self, self.voice)
+        self.turn_log: TurnLog | None = None   # T5.50: Hub gán khi có [app].turn_log_dir
         self.settings_applied: dict = {}     # T5.24: khoá cài đặt → "now" | "pending" | "error" (Hub ghi)
 
     # --- dùng chung cho voice/brain ---
@@ -272,6 +274,12 @@ class AppSession:
             self.conn.send_json(msg)
         else:
             self.stats.dropped_while_detached += 1
+        # T5.50: log từng lượt cho QA, sau khi đã giao tin cho trang; ghi lỗi không ném ra ngoài.
+        if self.turn_log is not None and msg.get("type") in TURN_LOG_TYPES:
+            last = msg.get("last")
+            turn = msg.get("turn") if msg.get("type") == "assistant_done" else \
+                last.get("turn") if isinstance(last, dict) else None
+            self.turn_log.write(self.id, msg, self.turn_timing(turn) if isinstance(turn, int) else None)
 
     async def _send_audio(self, a: Any) -> None:
         if self.conn is None:
