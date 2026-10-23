@@ -209,3 +209,5 @@
 - 2026-10-23 13:11:16 +0700 — BẮT ĐẦU câu chữ T5.65 theo giao13:06: ui-copy mục22, đối chiếu nháp frontend ea7499d và g4-trial-log; 6 loại cứu/0 đãkiểm, thời gian người dùng bấm không thay phút dùng thật đãđối chiếu. Chỉdocs,0đ,giữmáyyên.
 
 - 2026-10-23 13:13:49 +0700 — XONG câu chữ T5.65: 9535810d763cd9652e7023910497c3e9d51ef88e, chỉ append ui-copy22, mục1–21 nguyên văn. Khớp ea7499d/6loạicứu/5event, lời nút/trạng thái/lưu/lỗi/report và bảngmap g4-trial-log; thiếuphútgiánđoạn/lượt/tiền/hồsơ phải bổsungQA. Nghỉ/ẩnkhung khôngDừngphiên; 0đãkiểm khácchưaghi; Q1–Q5 vẫnchưachọn, khôngtựPASS. Kiểmnguồn/link/append/scope/diff/show đạt,worktreesạch. Tiếp giữmáyyên13:13, khôngAPI/GPU/8770/Firefox/smoke/testnặng,0đ.
+
+- 2026-10-23 13:17:55 +0700 — BẮT ĐẦU hướng dẫn T5.65 theo giao13:16: bổ sung user-guide, theo ea7499d+cd95e0a/WS4.19/ui-copy22; ghi rõ chưa gộp, bật khung/ghi thời gian/cứu bằng tay/0 đã kiểm/trial local. Chỉ docs, hash riêng,0đ, giữ máy yên13:13.

@@ -1,9 +1,9 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 13:04:17 +0700
+Cập nhật: 2026-10-23 13:16:33 +0700
 
 ## Đang làm
-Không làm dở việc nào. Đã gộp main: T5.54 (0af8e26), T5.56 (e2467b5), cách ly log test (8c63f57), T5.60, T5.61 (89aed84), no_data (7124ae9). Nhánh la-frontend = main. health_report: `.venv/bin/python -m server.app.health_report [--day D] [--json]`; cây chính chưa có health-*.jsonl (máy chủ thật chưa chạy bản mới). Máy yên chờ G2: không GPU/8770/API/Firefox/test nặng trừ khi lead cho.
+T5.65 (nhật ký dùng thử): ea7499d + cd95e0a + e531857 (ui-copy 22) trên la-frontend, từ main b35c589. CHƯA gộp: lead 13:14 chờ sau G2. Bước tiếp khi lead báo G2 xong: trong worktree, kiểm 8770/wer_session bằng ps (loại zsh -c), chạy `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` và `node web/tests/smoke-a11y-firefox.mjs` (headless 8774/8775), gửi hash + số pass. Có thể thêm 1 kiểm tra smoke cho khung #dung-thu. Đã chạy: unit JS 77, test_trial_log 7, test_health_log 13, pytest app trừ voice_that 132 (trước 13:13).
 
 Việc chờ cũ: ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
 
