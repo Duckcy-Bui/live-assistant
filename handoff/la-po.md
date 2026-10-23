@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:40:45 +0700.
+Cập nhật: 2026-10-23 13:56:26 +0700.
+
+## WER đo lại đã điền; tiếp câu riêng tư TTS (13:56)
+
+- Hash riêng **3f2cac87291334003e83fb92a4b83a92fb54c951**, chỉ **g2-result.md** và **g2-go-no-go.md**. Theo số lead13:49: WER9,5% (22+3+11=36/379), mức thu50%, 0đọc lại/0STTloại, điểm4hồ sơ và từ kỹ thuật; WERĐẠT, phần hỏi đáp/độ trễ/tiền/con trỏ giữUNRUN. Nguồn tệp cục bộ data/wer/20261023-134047-owner.json, bản7f83344 do lead ghi nhận; không đọc/chép lời nhận dạng hoặc sửa dữ liệu gốc. Metadata chưa được cung cấp không tự đoán.
+- Ghi sai lệch test CPU frontend chạy chồng13:42–13:46 theo lead-checks13:46/13:48; không tự quy mức ảnh hưởng hoặc điều chỉnh điểm, không suy toànG2 đạt. Đọc soát diff thủ công; **không chạy test, bộ kiểm hoặc script** trong lệnh máy yên13:46 (CPU cũng cấm). Git commit chỉ lưu docs, worktree sạch,0đ.
+- Đang làm câu riêng tư TTS theo frontend13:49: tên shop đầu tiên trong toàn chuỗi = ShopAIKey ({model}); chỉ giọng trong máy thì thay cả câu dự phòng; --fake giữ thông tin chế độ giả. Chỉ ui-copy, hash riêng, không sửa wiring/code hoặc chạy app. Cần báo lead hashWER ngay.
+- T5.67 vẫn chờ hash QA để review chỉ đọc; không review WIP. T5.69/owner-questions-g3 đã gửi, đề xuất chưa chọn; T5.70 đã duyệt chữB, planchưaGO/promptmain giữ nguyên.
 
 ## Rà parser G2 xong; chờ hash review T5.67 (2026-10-23 13:40:45 +0700)
 

@@ -239,3 +239,4 @@
 - 13:48 frontend xác nhận: pytest brain+voice ở la-post-g2 chạy ~13:42–13:46 (CUDA_VISIBLE_DEVICES rỗng, nhưng test_gpu_* không bị skip), chồng 2–3 phút lúc chủ dự án đọc WER → ghi vào báo cáo G2 như sai lệch. Lỗi câu riêng tư wiring.py:83 ('TTS giả' khi engine vieneu_local) → sửa sau G2.
 - 13:49 watchdog: po giao điền WER đo lại vào g2-result (docs, máy yên).
 - 13:56 cron: G2 hỏi đáp đang chạy (phiên s_04cc809483e7a236): 8 lượt, Haiku 5.5, playback−final 0,03–4,79 s, tiền phiên 168đ (trần 3.000đ). Không test nào chạy.
+- 13:57 gộp po WER đo lại vào g2-result/go-no-go (4e85deb).
