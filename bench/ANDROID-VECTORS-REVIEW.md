@@ -1,5 +1,8 @@
 # Review source và vector Android v1
 
+**Kết luận hiện tại: v2 ĐẠT review CPU, hai P2 dưới đây đã khép** trên nguồn
+18580d2 + artifact 8e7fd64; xem phụ lục cuối. Kết quả v1 ban đầu vẫn giữ riêng.
+
 Pin ứng viên `bce37132a73057f6920bb2e0baaf5751fbcc11e6`, toàn chuỗi từ main
 `d7ebb29` + tài liệu port + ledger 4fa46d0 + oracle
 `3b0495e402aef58fb6a06fd6c17f08a45eb67798`. Review trong checkout detached
@@ -78,3 +81,32 @@ Chưa có Kotlin/SSE-drain/session/frame lifecycle/Keystore/runtime. Ảnh chỉ
 bốn byte để serialize, không phải JPEG hợp lệ hoặc phép đo capture/reserve ảnh.
 Không dùng kết quả khớp JSON để nói các phần đó đã đạt. Chờ hash sửa hai P2 để
 chỉ kiểm lại phần thay đổi; không sửa hộ code brain hoặc cấp GO.
+
+## Phụ lục v2 — đóng hai P2, kiểm ngày 23/10 23:40
+
+Nguồn `18580d28ebd61b8e35310c4ff831bb36a2359594`, artifact
+`8e7fd64f909c98ef2ce0dffdda22050f6dda1c9e`, checkout detached của QA.
+**ĐẠT review source/CPU cho v2**, chưa Kotlin hoặc runtime/GO.
+
+- P2-EXCHANGE đóng: helper kiểm tỷ giá có mặt, hữu hạn, dương, bằng nhau trước
+  phép trừ. Probe QA cũ đổi3250→1 hoặc bỏ trường nay đều `scope_changed`;
+  biểu diễn3250.00 vẫn hợp lệ, không biến trailing zero thành đổi tỷ giá.
+- P2-MANIFEST đóng: validate metadata/shape trước sources/replay, so canonical
+  giữ kiểu bool/int khác nhau, từ chối duplicate JSON key. Probe QA cũ cap500000
+  nay `manifest_metadata_invalid`; sources được đặt bẫy và không bị gọi.
+- QA chạy **15 test +24 subtest pass, 1,37s**; không lấy số full-suite owner
+  chạy làm số mình đã kiểm. Checker **OFFLINE_MATCH38**, đúng102 source SHA và
+  blob oracle18580d2. Có thêm hai ca đổi/thiếu tỷ giá, before_go từ4 thành6.
+- 36 input/expected cũ bằng nguyên 36 phần tử đầu v2. Git diff của v1 và
+  inputs-v1 từ bce3713 tới artifact mới rỗng; không viết lại bản cũ.
+
+Pin để Kotlin lấy đúng gói đã kiểm:
+
+| Tệp v2 | SHA256 |
+|---|---|
+| vectors.json | `72b7eca99dc167c13b67adffc166e257feb48b0595b25e6c2dd8429d9b4e2454` |
+| manifest.json | `39a5fe82d239df38a349eabab23af57aa1d756d23b879f38fd19f5e10b86f7d9` |
+
+Giữ mọi giới hạn v1 đã nêu: không chứng minh Kotlin/SSE-drain/frame/Keystore/
+Android concurrency hay ảnh decode, không cấp GO hoặc chạy API/adb/GPU. Nhật ký
+kiểm và pin v2 được bổ sung vào evidence JSON, không xóa bằng chứng hai lỗi cũ.

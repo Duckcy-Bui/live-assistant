@@ -58,5 +58,30 @@
     "browser": false,
     "owner_data": false,
     "owner_source_or_artifact_modified": false
+  },
+  "current_verdict": "V2_CPU_REVIEW_PASS_NOT_RUNTIME_NOT_GO",
+  "v2": {
+    "checked_at": "2026-10-23T23:41:12.366261+07:00",
+    "source_revision": "18580d28ebd61b8e35310c4ff831bb36a2359594",
+    "artifact_revision": "8e7fd64f909c98ef2ce0dffdda22050f6dda1c9e",
+    "unit_passed": 15,
+    "subtests_passed": 24,
+    "unit_seconds": 1.37,
+    "check": "OFFLINE_MATCH38",
+    "source_count": 102,
+    "old_36_input_expected_equal": true,
+    "v1_and_inputs_v1_git_diff_empty": true,
+    "p2_exchange_closed": true,
+    "p2_manifest_closed": true,
+    "independent_probes": {
+      "changed_rate": "scope_changed",
+      "missing_rate": "scope_changed",
+      "equal_decimal_rate": true,
+      "changed_manifest_cap": "manifest_metadata_invalid_before_sources"
+    },
+    "sha256": {
+      "vectors.json": "72b7eca99dc167c13b67adffc166e257feb48b0595b25e6c2dd8429d9b4e2454",
+      "manifest.json": "39a5fe82d239df38a349eabab23af57aa1d756d23b879f38fd19f5e10b86f7d9"
+    }
   }
 }
