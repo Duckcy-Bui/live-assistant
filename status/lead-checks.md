@@ -215,3 +215,4 @@
 - 13:23 gộp ui-copy 23 (T5.57) của po; brain/frontend chốt trường nguồn thắng + turn trong notice.
 - 13:24 frontend contract T5.57 d9b393f: yêu cầu provider = nguồn thắng, áp ui-copy 23.
 - 13:24 gộp T5.66 (câu đầu: header shop p50 2,94 s chi phối; Enter 9/40 ≤3,5 s); giao voice T5.68 STT tạm cho Enter.
+- 13:26 cron: 4 working; po giao T5.69 (g3-g4-status + câu hỏi G3 cho chủ dự án). Chủ dự án chưa chạy WER (micro 0.50).
