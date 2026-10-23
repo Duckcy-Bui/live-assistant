@@ -522,3 +522,34 @@ Duyệt câu chữ từ nháp frontend **9c6ea23**, có sửa phần tên model 
 **Ý nghĩa và nguồn:** “Theo cài đặt” lấy giá trị máy chủ đã lưu, không lấy ô chọn chưa lưu, không tự xác nhận giá trị đã áp dụng thành công. Giữ thông báo pending/error mục 15/19. Chỉ phần “lượt vừa rồi” nói model thực tế từ `cost.last.llm_model`; không dùng tên model theo cài đặt để điền thay khi thiếu số liệu lượt. Nếu hai model cùng ID thì không lặp phần ngoặc. Tên lấy từ danh sách máy chủ xác nhận, không viết cứng Sonnet/Haiku hoặc suy từ tên nhóm giá. Khi chưa có danh sách/tên hợp lệ để xác định model theo cài đặt, dùng các câu dự phòng trong bảng; không lấy một tên đoán làm model đang trả lời. Loại bản giả `fake` khỏi tên model thật.
 
 **Cảnh báo trần:** dùng nguyên văn hai câu mục 16, không thêm câu khác hoặc đổi ý nghĩa ngưỡng. Câu cảnh báo xuất hiện cố định không chứng minh đã chạm trần thật; việc gộp tín hiệu cost/notice/state và dọn trạng thái theo ngày/phiên do frontend kiểm theo contract. Không dùng lần gọi thật để thử cạn ngân sách. Việc này chỉ bổ sung lời hiển thị, không đổi ngưỡng tiền, mã giao thức, quyền gọi API hoặc các câu mục 16/19.
+
+
+## 21. Nhắc mức thu micro lúc Bắt đầu phiên (T5.49, L-20)
+
+Chốt từ nháp frontend **8fe29dd** (`web/mic-level.js`), gồm nhắc mức thu, tắt tiếng và ghi chú nguồn. Đây là duyệt câu chữ, chưa xác nhận giao diện đã áp/đã kiểm. Chỉ đọc thông tin máy chủ gửi; **trang không tự chạy lệnh đổi âm thanh**.
+
+| Vị trí/điều kiện | Câu chốt |
+|---|---|
+| Máy chủ xác nhận mức thu cần nhắc, khác mức 50% đã chốt | Lúc bắt đầu phiên, mức thu micro mặc định của máy là {phần trăm}%, khác mức 50% đã chốt. Bạn có thể chỉnh bằng lệnh dưới đây. |
+| Máy chủ xác nhận micro đang tắt tiếng | Lúc bắt đầu phiên, micro mặc định của máy bị tắt tiếng. Bạn có thể bật lại bằng lệnh dưới đây. |
+| Ghi chú nguồn dưới lời nhắc | Thông tin và các lệnh trên áp dụng cho micro mặc định của máy; nếu Firefox dùng micro khác, hãy kiểm tra đúng thiết bị trước khi chỉnh. |
+| Ghi chú việc tự chỉnh và thời điểm kiểm lại | Trang không tự đổi mức thu hay bật micro. Thông tin được kiểm tra lại ở lần Bắt đầu tiếp theo. |
+| Không đọc được thông tin đáng tin cậy | Không hiện lời nhắc; không tự ghi 50%, không suy micro đang bật hoặc mức thu đúng. |
+
+**Lệnh đặt mức thu 50%** — hiện trong khối code riêng để chép, không tự thực thi:
+
+```sh
+wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.5
+```
+
+**Lệnh bỏ tắt tiếng** — hiện khi có trạng thái tắt tiếng được xác nhận, cũng chỉ để người dùng tự chép/chạy:
+
+```sh
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
+```
+
+**Định dạng số:** hiển thị phần trăm, không hiện hệ số thô: `Volume: 1.00` → **100%**, `0.50` → **50%**, `0.35` → **35%**. Phần lẻ nếu có dùng dấu phẩy tiếng Việt; không làm tròn một mức được báo cần nhắc thành “50%” rồi vẫn báo khác 50%. Số 0 được xác nhận vẫn là 0%, không coi là thiếu số. Không tự thêm ngưỡng cảnh báo phía trang; dùng kết quả xác nhận của máy chủ theo contract.
+
+**Điều kiện giữ lời nhắc:** đây là ảnh chụp trạng thái *lúc bắt đầu phiên*, không phải mức được theo dõi liên tục. Giữ tới lần Bắt đầu sau rồi đánh giá lại theo tin mới; không báo người dùng đã chỉnh thành công chỉ vì họ chép lệnh. Khi tắt tiếng, dùng lời nhắc tắt tiếng và lệnh tương ứng trước; tăng âm lượng không thay thao tác bỏ tắt tiếng. Đúng mức/không tắt tiếng thì không hiện lời nhắc. Thiếu thông tin không được trình bày như đã kiểm đạt.
+
+Mức `wpctl` là nguồn mặc định của hệ thống; không suy đó là mức thu của micro khác Firefox đã chọn hoặc chỉ số Capture phần cứng. Vì lời nhắc cũng có thể xuất hiện khi mức thu thấp, bỏ câu nháp “Mức cao dễ…” áp cho mọi trường hợp. Không hứa đặt 50% là WER đạt hoặc hết rè. Phần vạch mức micro/âm thử ở mục 17 vẫn là phép kiểm riêng; không dùng vạch đó để tự đặt giá trị cho thông báo này. Các lệnh ở trên **chưa được chạy** khi soạn/duyệt tài liệu.
