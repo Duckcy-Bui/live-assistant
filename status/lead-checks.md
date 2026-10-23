@@ -411,3 +411,4 @@
 - 18:05 cron: po cập nhật user-guide + tin mời UI mới theo M3; frontend sửa review M3; voice sửa T5.97 P2; qa quét M3; brain chốt report.
 - 18:06 gộp qa T5.96 M3 report 04aa7d1: 6/6 scan, 12/12 Tab gồm speaking, CSS 28/28, 0 console.
 - 18:08 voice sửa T5.97 P2 495c41a (npm 144, smoke-mini 26/26); qa kiểm lại.
+- 18:08 gộp qa T5.97 review edd8b2e.
