@@ -350,3 +350,4 @@
 - 17:21 gộp po ui-copy Nghe thử 4070074 → 4b3eb5d; user-guide UI ad955b7 giữ tới khi gộp la-ui; voice áp chữ 0d921f7.
 - 17:22 T5.91 M2 ccdc493 (bố cục phiên chính); a11y 1/4 chập chờn → frontend kiểm main + qa đề xuất chờ theo trạng thái.
 - 17:23 gộp qa T5.96 helper → 9697236 (bench node 83 pass).
+- 17:25 cron: po soát chữ la-ui; còn lại đang chạy (frontend nối T5.92/93, voice T5.94 mini, brain review, qa a11y flake).
