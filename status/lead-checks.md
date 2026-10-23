@@ -699,3 +699,4 @@
 - 10-24 03:02 brain: với master=true test factory tạo MemoryStore ở data/memory thật → thêm fixture autouse cô lập tmp_path (chỉ test); kiểm worktree frontend có ghi data/memory không.
 - 10-24 03:02 phát hiện data/memory/v1 (4 hồ sơ .state.json 39 B) ở cây chính tạo 02:56:11 khi main master=false → brain tìm nguyên nhân; không xóa.
 - 10-24 03:03 nguyên nhân data/memory: main_root worktree → cây chính; test app brain_that không inject store; nghi lần chạy app của frontend với master=true ~02:56 → frontend xác nhận + sửa fixture. Giữ dữ liệu (trạng thái rỗng), không xóa.
+- 10-24 03:04 brain full: 14 FAIL test_t570_entrypoint vì config master=true → guard chặn đúng; sửa fixture, không nới guard; lead nêu runner thật cần ép tắt observe/memory trong effective config.
