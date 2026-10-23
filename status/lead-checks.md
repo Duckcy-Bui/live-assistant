@@ -299,3 +299,4 @@
 - 16:13 voice review T5.83: ĐẠT, 1 vừa (mã thẻ lộ khi chia sẻ cả màn hình) → frontend chặn monitor + ẩn mã; po ghi runbook.
 - 16:13 gộp po fa94a9f (PROJECT-RULES/TEAM-PLAN về Claude, kiro dự phòng) → a85d938.
 - 16:14 gộp qa review checklist T5.85-g2 a548622 (đạt, 1 thấp → brain).
+- 16:15 cron: voice GO GPU test đủ bộ trên main; qa kiểm reader với JSON trang T5.83; frontend sửa T5.83 monitor/ẩn mã; brain plan probe T5.85; po g2-retake.
