@@ -1,0 +1,110 @@
+"""Factories cho harness T5.70; không tự mở server, tải model hay lấy key/giá."""
+import asyncio
+
+from .runtime import RuntimeFactory
+from .t570_plan import require_voice_hooks
+
+
+class RuntimeBinding:
+    def __init__(self, config, pricing, budget, catalogs, voice_factory, *, provider_factory=None):
+        self.config, self.budget, self.catalogs = config, budget, catalogs
+        self.base_voice_factory = voice_factory
+        self.active = None
+        self.sessions, self.speeches, self.events = [], {}, []
+        self.starts, self.ends = set(), set()
+        self.factories = {}
+        for arm in ('A','B'):
+            kwargs = {} if provider_factory is None else {'provider_factory':provider_factory}
+            factory = RuntimeFactory(config, pricing, ledger=budget.arm(arm), trace=lambda event: None, **kwargs)
+            factory.catalog = catalogs[arm]  # B chỉ ở RAM, không sửa profiles main.
+            self.factories[arm] = factory
+
+    async def select(self, pair, arm, catalog, ledger, collector):
+        if any(brain.engine.pending for brain, _ in self.sessions):
+            raise ValueError('previous_arm_still_active')
+        if catalog is not self.catalogs[arm] or ledger.arm != arm:
+            raise ValueError('arm_binding_mismatch')
+        self.active = (pair, arm, collector)
+
+    def voice_factory(self, hooks):
+        from server.voice.textnorm import SentenceSplitter
+        from server.voice.speaker import SpeechStream
+        if self.active is None:
+            raise ValueError('no_arm_selected')
+        voice = self.base_voice_factory(hooks)
+        require_voice_hooks(SentenceSplitter, SpeechStream, voice.session)
+        voice.session.speech_telemetry = self.active[2]
+        return voice
+
+    def brain_factory(self, ctx, voice):
+        if self.active is None:
+            raise ValueError('no_arm_selected')
+        pair, arm, collector = self.active
+        brain = self.factories[arm](ctx, voice)
+        selected = {}
+        old_trace = brain.engine.trace
+        def trace(event):
+            rid = event.get('attempt_id')
+            if event['type'] == 'attempt_start': self.starts.add(rid)
+            if event['type'] == 'attempt_end': self.ends.add(rid)
+            if event['type'] == 'attempt_selected': selected['id'] = rid
+            self.events.append({**event, 'arm':arm, 'case_id':pair['case_id'], 'session_id':ctx.id})
+            if event['type'] == 'final_audio_timeout': self.budget.stop('final_audio_timeout')
+            old_trace(event)
+        brain.engine.trace = trace
+        old_session_trace = brain.trace
+        def session_trace(event):
+            if event['type'] == 'final_audio_timeout': self.budget.stop('final_audio_timeout')
+            old_session_trace(event)
+        brain.trace = session_trace
+        def telemetry(event):
+            draft = brain.draft
+            collector({**event, 'session_id':ctx.id, 'winner_attempt_id':selected.get('id'),
+                       'revision':draft.event.get('revision') if draft is not None else None})
+        voice.session.speech_telemetry = telemetry
+        old_send = ctx.send
+        async def send(msg):
+            if msg.get('type') == 'notice' and msg.get('code') in {'provider_error','llm_drain_incomplete'}:
+                self.budget.stop(msg['code'])
+            await old_send(msg)
+        ctx.send = send
+        self.sessions.append((brain, voice))
+        return brain
+
+    async def drain(self, timeout_s=120):
+        """Poll trạng thái, không timeout/cancel task HTTP hoặc TTS đang thu."""
+        deadline = asyncio.get_running_loop().time() + timeout_s
+        while True:
+            for _, voice in self.sessions:
+                stream = voice.session.stream
+                if stream is not None and stream not in self.speeches:
+                    self.speeches[stream] = asyncio.create_task(stream.done())
+            rows = self.budget.ledger.cost_snapshot(self.budget.owners)['requests']
+            pending = self.starts - self.ends
+            reserved = [r for r in rows.values() if r['status'] == 'reserved']
+            active = any(brain.engine.pending for brain, _ in self.sessions)
+            speech_pending = any(not task.done() for task in self.speeches.values())
+            if not pending and not reserved and not active and not speech_pending:
+                break
+            if asyncio.get_running_loop().time() >= deadline:
+                self.budget.stop('drain_deadline')
+                break
+            await asyncio.sleep(.02)
+        for task in self.speeches.values():
+            if task.done() and not task.cancelled() and task.exception():
+                self.budget.stop('speech_completion_error')
+        return {'pending_ids':sorted(pending), 'reserved_count':len(reserved),
+                'reserved_vnd':sum(float(r['vnd']) for r in reserved),
+                'engine_pending':active, 'speech_pending':speech_pending}
+
+    def validate_fixture(self, row):
+        pair, arm, collector = self.active
+        if row.get('id') != pair['case_id'] or row.get('mode') != pair['mode']:
+            return 'case_binding_mismatch'
+        if row.get('model') != self.config.policy.light_model:
+            return 'unexpected_model'
+        sid, turn = row.get('session_id'), row.get('turn')
+        events = [e for e in collector.rows if e.get('session_id') == sid and e.get('turn_id') == turn]
+        if not all(any(e['ev'] == kind for e in events) for kind in ('delta','cut','segment','end')):
+            return 'fixture_telemetry_incomplete'
+        return None

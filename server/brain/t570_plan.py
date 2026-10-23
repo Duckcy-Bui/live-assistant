@@ -1,0 +1,134 @@
+"""Ghim đầu vào và hai catalog bất biến; chỉ đọc tệp, không mạng/model."""
+from dataclasses import replace
+import hashlib
+import inspect
+import json
+from pathlib import Path
+import subprocess
+from types import MappingProxyType
+from io import BytesIO
+
+from PIL import Image
+
+from .config import load_config
+from .profiles import load_profiles, ProfileCatalog
+
+HERE = Path(__file__).parent
+B_SHA = '77030c07f7fc267f1132bae900187ce0411f1d48de73043308ead1e92c6843be'
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
+
+
+def catalogs(root, spec):
+    a = load_profiles(Path(root) / 'profiles')
+    old, new = spec['prompt_A_replace_exact'], spec['prompt_B_replacement']
+    if digest(new.encode()) != B_SHA:
+        raise ValueError('prompt_B_not_PO_pin')
+    shared = (Path(root) / 'profiles/system.md').read_text().strip()
+    if shared.count(old) != 1:
+        raise ValueError('prompt_A_changed')
+    changed = shared.replace(old, new, 1)
+    profiles = {}
+    for key, profile in a.profiles.items():
+        prefix = shared + '\n\n'
+        if not profile.system_prompt.startswith(prefix):
+            raise ValueError('profile_prefix_changed')
+        profiles[key] = replace(profile, system_prompt=changed + '\n\n' + profile.system_prompt[len(prefix):])
+    return {'A': a, 'B': ProfileCatalog(a.default_profile, MappingProxyType(profiles))}
+
+
+def build_plan(root):
+    root = Path(root).resolve()
+    spec = json.loads((HERE / 't5.70-plan.json').read_text())
+    cfg = load_config(root / 'config/config.toml')
+    if (cfg.policy.light_model != spec['model'] or cfg.policy.light_hedge_model != spec['model'] or
+            cfg.policy.max_output_tokens != 240 or cfg.policy.light_hedge_after_s != 3.9 or
+            cfg.session_policy.speculative_cap_vnd != 40 or cfg.brain.get('cache_system_prompt', False) or
+            cfg.brain.get('fallback_provider', {}).get('enabled', False) or
+            cfg.tts.get('first_clause_min_chars', 25) != 25):
+        raise ValueError('measurement_policy_changed')
+    cats = catalogs(root, spec)
+    cases = json.loads((root / 'tests/fixtures/g2/cases.json').read_text())
+    indexed = {c['id']: c for group in ('guidance', 'observation_limits') for c in cases[group]}
+    if digest((root / 'tests/fixtures/g2/cases.json').read_bytes()) != spec['source_pins_sha256']['tests/fixtures/g2/cases.json']:
+        raise ValueError('cases_changed_needs_review')
+    pairs = spec['pairs']
+    if len(pairs) != 30 or len({p['case_id'] for p in pairs}) != 30:
+        raise ValueError('invalid_pairs')
+    files = {'config/config.toml', 'profiles/manifest.toml', 'profiles/system.md',
+             'docs/spec/t4.101-i-review.md', 'tests/fixtures/g2/cases.json',
+             'server/voice/speaker.py', 'server/voice/textnorm.py', 'server/voice/session.py',
+             'bench/live_selftest.py', 'bench/limits_selftest.py',
+             'tests/fixtures/tts/g2-questions/manifest.json'}
+    for path in (root / 'profiles').glob('*.md'):
+        files.add(str(path.relative_to(root)))
+    for pair in pairs:
+        c = indexed[pair['case_id']]
+        if any(pair[k] != c[k] for k in ('profile', 'image', 'question')):
+            raise ValueError('case_payload_changed')
+        for name in (c.get('image'), c.get('previous_image')):
+            if name:
+                files.add('tests/fixtures/g2/' + name)
+    files.add('tests/fixtures/g2/general-01.png')  # L02 prelude A
+    audio = json.loads((root / 'tests/fixtures/tts/g2-questions/manifest.json').read_text())
+    needed = {p['case_id'] for p in pairs} | {'previous-image'}
+    for cid in sorted(needed):
+        rows = [r for r in audio['items'] if r['id'] == cid]
+        if len(rows) != 1:
+            raise ValueError('missing_audio_fixture')
+        r = rows[0]
+        rel = 'tests/fixtures/tts/g2-questions/' + r['file']
+        path = root / rel
+        if path.is_symlink() or path.resolve().parent != (root / 'tests/fixtures/tts/g2-questions').resolve():
+            raise ValueError('audio_path')
+        if digest(path.read_bytes()) != r['sha256']:
+            raise ValueError('audio_hash')
+        files.add(rel)
+    pins = {p: digest((root / p).read_bytes()) for p in sorted(files)}
+    jpeg_pins = {}
+    for relative in sorted(p for p in files if p.startswith('tests/fixtures/g2/') and p.endswith('.png')):
+        with Image.open(root / relative) as image:
+            if image.size != (1280, 720):
+                raise ValueError('fixture_dimensions_changed')
+            out = BytesIO(); image.convert('RGB').save(out, 'JPEG', quality=90)
+            jpeg_pins[relative] = digest(out.getvalue())
+    rubric_blob = subprocess.check_output(['git', '-C', str(root), 'hash-object',
+        'docs/spec/t4.101-i-review.md'], text=True).strip()
+    if rubric_blob != spec['rubric']['git_blob']:
+        raise ValueError('rubric_changed_needs_review')
+    plan = {'schema_version': 1, 'task': 'T5.70', 'status': 'offline_preparation_not_GO',
+            'measurement_revision': subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip(),
+            'pins': pins, 'jpeg_pins': jpeg_pins,
+            'source_plan_sha256': digest((HERE / 't5.70-plan.json').read_bytes()),
+            'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 1500, 'max_arm_vnd': 750,
+            'first_clause_min_chars': 25, 'jpeg_quality': 90, 'audio_source': 'coral',
+            'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
+                         for arm, cat in cats.items()},
+            'runner_pins': {name: digest((HERE / name).read_bytes()) for name in
+                            ('t570_plan.py', 't570_budget.py', 't570_binding.py', 'runner_t570.py')},
+            'live_binding_reviewed': False}
+    plan['sha256'] = digest(canonical(plan))
+    return plan, cats
+
+
+def verify_pins(root, plan):
+    root = Path(root)
+    for relative, expected in plan['pins'].items():
+        if digest((root / relative).read_bytes()) != expected:
+            raise ValueError('source_changed_since_plan')
+    for name, expected in plan['runner_pins'].items():
+        if digest((HERE / name).read_bytes()) != expected:
+            raise ValueError('runner_changed_since_plan')
+
+
+def require_voice_hooks(splitter_type, stream_type, voice):
+    if (not hasattr(splitter_type(), 'on_cut') or
+            'telemetry' not in inspect.signature(stream_type).parameters or
+            not hasattr(voice, 'speech_telemetry')):
+        raise ValueError('voice_fixture_telemetry_missing')
