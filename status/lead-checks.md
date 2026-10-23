@@ -205,3 +205,4 @@
 - 13:09 gộp PROJECT-RULES d4c8912 → 19bf010 (xung đột B7–B9, giữ bản la-po).
 - 13:10 gộp audit DOM qa 9c84e36 (45 node pass); giao qa T5.67.
 - 13:13 gộp T5.58 74b141d; báo MÁY YÊN cho chủ dự án đo WER + G2.
+- 13:14 gộp ui-copy 22 (T5.65) của po.

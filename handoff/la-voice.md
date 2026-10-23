@@ -1,8 +1,9 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 13:11
+Cập nhật: 2026-10-23 13:14
 
-## Đang làm: chờ việc (T5.58 xong bc6f614)
+## Đang làm: chờ việc; MÁY YÊN từ 13:13 (G2 của chủ dự án): không GPU/8770/Firefox/API/test nặng tới khi la-lead báo xong
+- T5.58 đạt, la-lead đã cherry-pick lên main 74b141d. Việc treo: nghe thử first_clause_min_chars 25→10 sau G2 (chưa bật).
 - T5.58: `docs/spike/t5.58-first-audio.md`, bench `server/voice/spike/first_audio_bench.py`, số ở data/tts-bench/t5.58-{1249,1254-b,1303-c,1306-d}.json (cây chính). Chờ la-lead review; đề xuất cắt câu đầu ở dấu phẩy (first_clause_min_chars 25→10) cần nghe thử, CHƯA đổi mặc định.
 - Bộ kiểm nhường GPU (`bargein_bench.other_gpu_users`) bỏ qua `server.app --fake` (097f5d3).
 

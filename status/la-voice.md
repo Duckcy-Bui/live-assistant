@@ -167,3 +167,5 @@
 2026-10-23 12:49 T5.58: chạy first_audio_bench trên GPU (0đ, chỉ VieNeu, nhường GPU mỗi ca, trần 10 phút)
 2026-10-23 12:54 T5.58: lượt 1 (12:49) dừng sau 33 ca vì bộ kiểm nhường GPU bắt nhầm smoke --fake của la-frontend; chạy lượt 2 phần idle 60 s/ping/stream/leadin1
 2026-10-23 13:11 T5.58 xong (bc6f614): VieNeu câu đầu→TTS_OUT 110–137 ms mọi độ dài/lạnh/ấm; leadin1 và mồi GPU không đề xuất; cắt câu đầu ở dấu phẩy ≥10: 865→271 ms @80 ký tự/s (cần nghe thử); GPU đã trả; đã báo la-lead
+2026-10-23 13:13 nhận MÁY YÊN (la-lead 13:13): không GPU/8770/Firefox/API/test nặng; không có tiến trình nào của la-voice đang chạy; chờ việc offline
+2026-10-23 13:14 T5.58 đạt (la-lead cherry-pick lên main 74b141d); treo: nghe thử first_clause_min_chars 25→10 sau G2

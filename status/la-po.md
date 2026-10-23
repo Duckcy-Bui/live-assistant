@@ -207,3 +207,5 @@
 - 2026-10-23 13:08:57 +0700 — XONG rà PROJECT-RULES: d4c8912, một file, L-46..50/240token/Max/key riêng/API GO/logturns-health/G2 chưa đạt xong/reboot chờ thử lại; giữ nguyên mã mục và E/R/Q/S1–S5. Kiểm nguồn/link/diff/scope đạt,0đ. Tiếp câu chữ Nhật ký dùng thử theo giao13:06, hash riêng.
 
 - 2026-10-23 13:11:16 +0700 — BẮT ĐẦU câu chữ T5.65 theo giao13:06: ui-copy mục22, đối chiếu nháp frontend ea7499d và g4-trial-log; 6 loại cứu/0 đãkiểm, thời gian người dùng bấm không thay phút dùng thật đãđối chiếu. Chỉdocs,0đ,giữmáyyên.
+
+- 2026-10-23 13:13:49 +0700 — XONG câu chữ T5.65: 9535810d763cd9652e7023910497c3e9d51ef88e, chỉ append ui-copy22, mục1–21 nguyên văn. Khớp ea7499d/6loạicứu/5event, lời nút/trạng thái/lưu/lỗi/report và bảngmap g4-trial-log; thiếuphútgiánđoạn/lượt/tiền/hồsơ phải bổsungQA. Nghỉ/ẩnkhung khôngDừngphiên; 0đãkiểm khácchưaghi; Q1–Q5 vẫnchưachọn, khôngtựPASS. Kiểmnguồn/link/append/scope/diff/show đạt,worktreesạch. Tiếp giữmáyyên13:13, khôngAPI/GPU/8770/Firefox/smoke/testnặng,0đ.

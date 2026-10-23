@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:08:57 +0700.
+Cập nhật: 2026-10-23 13:13:49 +0700.
+
+## Câu chữ T5.65 xong (2026-10-23 13:13:49 +0700)
+
+- Commit riêng **9535810d763cd9652e7023910497c3e9d51ef88e**, chỉ thêm **ui-copy.md mục22**, 106 dòng; mục1–21 nguyên văn. Theo nháp frontend **ea7499d**, đã đọc web/trial.js, index và server/app/trial_log.py; giữ6mã cứu/5event, không sửacode hoặc giao thức.
+- Chốt chữ Cài đặt/khung/nút/ghi chú/trạng thái/ACK/lỗi máy chủ/dòng health_report. Dùng “cứu bằng tay”, dịch “service” thành “dịch vụ của app”; Nghỉ chỉ dừng tính thời gian, Dừng phiên mới tắt trợ lý; ẩn khung không dừng tính. Chưa ghi khác0đãkiểm, có cứu thì ưu tiên số thật; thiếu trạng thái không điền0. Chỉ Đãghi khi máy chủ xác nhận lưu thành công.
+- Bảng đối chiếu g4-trial-log: use_s/use_intervals theo thao tác, không uptime; loại cứu+note; incident.note không có trường thời điểm xảy ra/phútgiánđoạn riêng nên phảighi rõ. Sốlượt từturns, tiềnledger/usage, hồsơ/nhìn/config/độđúng và kếtluận bổsungQA. Giữ6loại, Khác dùng ghi thành phần/cấuhình/thiếtbị/mức thu; nhóm manual_restart không tự kếtluậnngàyđạt, Q1–Q5 chưa chọn.
+- Mọi khoảng chưa Nghỉ là tạmtính/cần xácnhận; khônglưu hội thoại tựđộng, note300ký tự/cục bộ/trial0600append, nhắc không nhậpkey/nội dungriêng. Đây là duyệt lời, chưa xác nhận frontendđãáp/UIthử hay3ngàyđạt. Khôngsửa g4-trial-log vì bảng đốichiếu nêu đủ phần có/thiếu, không giảđãthuđủ.
+- Kiểm append-only/6loại/5event/trường/link/ngưỡng/scope/diff/show đạt; worktreesạch. **Lệnh máy yên13:13 tiếp tục**: khôngGPU/8770/Firefox/smoke/API/testnặng; chỉdocs0đ, chưachạyphépđo. PROJECT-RULES **d4c8912** đã được leadpick thành **19bf010**, B7mộtkeyMaxgiữbảnmới.
+- Tiếp: gửi frontend áp mục22 và leadcherry-pick hashriêng; chờreview/việcmới. Lệnh kiểm: `git show --check 9535810`. Không tựchạy app/đoG2 hoặc gỡmáyyên.
 
 ## Rà PROJECT-RULES xong, tiếp câu chữ Nhật ký dùng thử (2026-10-23 13:08:57 +0700)
 

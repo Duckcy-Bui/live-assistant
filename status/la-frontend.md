@@ -134,3 +134,4 @@
 2026-10-23 13:03 health_report trên log thật: chưa có health-*.jsonl; thêm no_data f407566 (test 13).
 2026-10-23 13:04 rảnh: mọi việc đã gộp main 7124ae9; nhánh la-frontend = main.
 2026-10-23 13:06 bắt đầu T5.65 (Nhật ký dùng thử: trial-<ngày>.jsonl + khung trên trang + health_report), offline.
+2026-10-23 13:14 T5.65: ea7499d + cd95e0a (pytest app 132 trước 13:13, unit 75); máy yên theo lead 13:13; câu chữ chờ la-po; smoke chưa chạy.
