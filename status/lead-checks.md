@@ -507,3 +507,4 @@
 - 21:22 voice review GO-request: lead quyết harness A/B chỉ VieNeu (hedge tắt, override harness), thêm readiness mỗi cặp, kiểm GPU tiến trình lạ, gap_s + lượt mồi, chứng cứ cleanup nvidia-smi/socket → brain.
 - 21:23 brain chặn bởi câu hỏi cách ký file GO → lead chọn 1: JSON phê duyệt + SHA256 công bố trong lead-checks (không gọi là chữ ký mật mã). Đã gửi lại quyết định TTS harness (A)(B)(C) cho brain.
 - 21:23 qa sơ bộ T1.1 13ff262: 2 P2 (TypeError CLI, đếm barge_in lúc thinking) + quyền trace → lead chốt 0700/0600; voice sửa. Đổi tên lại pane w1:pH = la-lead.
+- 21:25 po nhận invite G2 bù, trả quyền điều phối cho lead; quota.md đánh dấu lead/voice/frontend đã trả lại 21:18.
