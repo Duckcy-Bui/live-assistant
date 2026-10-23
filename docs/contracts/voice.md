@@ -564,7 +564,7 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 
 ## 17. Nghe thử giọng (T5.93, L-53)
 
-`await VoiceBridge.preview_voice(voice, text) -> dict` (app gọi khi nhận WS `tts_preview {voice, text}`; câu `text` cố định trong ui-copy):
+`await VoiceBridge.preview_voice(voice, text) -> dict` (app gọi khi nhận WS `tts_preview {voice, text}`; câu `text` cố định trong ui-copy; `voice` là id trong `voice_catalog()` hoặc `null` = giọng hiện tại của phiên):
 
 - Chỉ VieNeu trong máy, **0đ**: dùng bản `VieneuLocalTts` riêng với giọng `voice`, **không** có tầng shop/Piper dự phòng, không xin ngân sách, không gửi `voice.cost`/`voice.notice` cho brain. Giọng đã chọn của phiên không đổi.
 - Chỉ khi phiên `idle` (không đang nói, không chờ trả lời, người dùng không đang nói); tối đa 1 lần mỗi 3 s (`PREVIEW_MIN_INTERVAL_S`), tính từ lần được nhận.

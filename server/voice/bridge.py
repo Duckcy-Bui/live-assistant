@@ -153,8 +153,8 @@ class VoiceBridge:
         busy | rate_limited | tts_local_unavailable | no_turn."""
         def loi(code: str) -> dict:
             return {'ok': False, 'code': code}
-        if not isinstance(voice, str) or voice not in vieneu_local.VOICES:
-            return loi('bad_voice')
+        if voice is not None and (not isinstance(voice, str) or voice not in vieneu_local.VOICES):
+            return loi('bad_voice')          # None = giọng hiện tại của phiên ("Theo cấu hình" ở trang)
         if not isinstance(text, str) or not text.strip() or len(text) > PREVIEW_MAX_CHARS:
             return loi('bad_text')
         engines = self._local_engines()
@@ -173,6 +173,7 @@ class VoiceBridge:
         if not callable(next_turn):
             return loi('no_turn')
         turn = next_turn()
+        voice = voice if voice is not None else base.current_voice
         engine = vieneu_local.VieneuLocalTts(base.cfg)  # bản riêng: giọng nghe thử không đổi giọng của phiên
         engine.voice = voice
         send = self.hooks.send_control

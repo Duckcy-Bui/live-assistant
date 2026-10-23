@@ -87,7 +87,7 @@ def test_preview_rate_limit_and_validation(worker):
     async def go():
         b, h, *_ = make(cfg)
         out = [await b.preview_voice('Không có giọng này', TEXT), await b.preview_voice('Mai Anh', ''),
-               await b.preview_voice('Mai Anh', 'x' * (B.PREVIEW_MAX_CHARS + 1)), await b.preview_voice(None, TEXT)]
+               await b.preview_voice('Mai Anh', 'x' * (B.PREVIEW_MAX_CHARS + 1)), await b.preview_voice(3, TEXT)]
         first = await b.preview_voice('Mai Anh', TEXT)
         await ack_all(b, h)
         await asyncio.sleep(0.05)
@@ -100,6 +100,21 @@ def test_preview_rate_limit_and_validation(worker):
     first, out = asyncio.run(go())
     assert first['ok'] is True
     assert [o.get('code') for o in out] == ['bad_voice', 'bad_text', 'bad_text', 'bad_voice', 'rate_limited', None]
+
+
+def test_preview_none_uses_session_voice(worker):
+    cfg, _ = worker('n')
+
+    async def go():
+        b, h, *_ = make(cfg)
+        b.apply_settings({'tts_voice': 'Mai Anh'})
+        r = await b.preview_voice(None, TEXT)
+        st = b.session.stream
+        await ack_all(b, h)
+        await b.close()
+        return r, st
+    r, st = asyncio.run(go())
+    assert r['ok'] and r['voice'] == 'Mai Anh' and st.engines[0].current_voice == 'Mai Anh'
 
 
 def test_preview_refused_when_busy_or_worker_not_ready(worker):
