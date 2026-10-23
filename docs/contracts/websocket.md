@@ -698,6 +698,21 @@ Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ du
 
 **`settings_result`** (máy chủ → trang): `{"type": "settings_result", "request_id", "ok", "code", "message", "settings"}`. `code`: `invalid` (khoá lạ, giá trị sai, giọng không có trong danh sách), `unsupported` (đổi giọng khi `voices` là `null`), `conflict` (`expected_revision` cũ), `io_error` (không ghi được file). Đổi `inhibit` thì `keep_awake` mới được gửi **trước** `settings_result`.
 
+### 4.18 Mức thu micro (T5.49, L-20)
+**`mic_level`** (máy chủ → trang), gửi một lần sau mỗi `session_start`:
+```json
+{"type": "mic_level", "volume": 1.0, "muted": false, "expected": 0.5, "ok": false}
+```
+- Máy chủ đọc qua hook tuỳ chọn `voice.capture_level()` (la-voice 37e1da4: `wpctl get-volume @DEFAULT_AUDIO_SOURCE@`, chỉ đọc, timeout 2 s). Hook chạy ở luồng riêng, không chặn lúc bắt đầu phiên.
+- Voice không có hook, hook lỗi, đọc không được, hoặc phiên đã dừng trước khi đọc xong: máy chủ không gửi gì.
+- `volume` là số đã làm tròn 2 chữ số. `muted` là `true`/`false`, hoặc `null` nếu không rõ.
+- `ok` khi `|volume − 0,5| ≤ 0,02` và không bị tắt tiếng; ngưỡng giống voice.
+- Đây là nguồn thu **mặc định** của hệ thống. Firefox chọn micro khác thì số này không phản ánh micro trang đang dùng.
+- Trang: `ok` thì ẩn dòng nhắc. Ngược lại trang hiện dòng nhắc `#muc-thu` kèm lệnh để người dùng tự chạy, giữ tới lần Bắt đầu sau:
+  - mức khác 50%: `wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.5`;
+  - micro bị tắt tiếng: `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0`.
+- **Trang và máy chủ không tự đổi mức thu.**
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.

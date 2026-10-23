@@ -24,10 +24,12 @@ from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 log = logging.getLogger("la.app")
 SILENT_METHODS = ("onended", "not_playing", "timeout")   # T5.48, web/player.js
 MIC_LEVEL_EXPECTED = 0.5        # L-20: mức thu micro 50%
+MIC_LEVEL_TOLERANCE = 0.02      # như voice mic_level (la-voice 37e1da4): |volume − 0,5| ≤ 0,02 là đúng mức
 
 
 def mic_level_msg(r: Any) -> dict | None:
-    """T5.49: tin `mic_level` cho trang từ kết quả hook voice `capture_level()` ({volume, muted, target}).
+    """T5.49: tin `mic_level` cho trang từ kết quả hook voice `capture_level()` ({volume, muted, target, …}).
+    `ok` tự tính lại theo cùng ngưỡng với voice. Số này là của nguồn thu MẶC ĐỊNH (wpctl @DEFAULT_AUDIO_SOURCE@).
     Không đọc được (None, sai kiểu, số lạ) thì None: trang không nhắc gì."""
     if not isinstance(r, dict):
         return None
@@ -37,7 +39,7 @@ def mic_level_msg(r: Any) -> dict | None:
     muted = r.get("muted") if isinstance(r.get("muted"), bool) else None
     vol = round(float(v), 2)
     return {"type": "mic_level", "volume": vol, "muted": muted, "expected": MIC_LEVEL_EXPECTED,
-            "ok": vol == MIC_LEVEL_EXPECTED and muted is not True}
+            "ok": abs(float(v) - MIC_LEVEL_EXPECTED) <= MIC_LEVEL_TOLERANCE + 1e-9 and muted is not True}
 
 
 # ---------- Cổng nối voice và brain ----------
