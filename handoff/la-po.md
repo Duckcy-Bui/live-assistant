@@ -1,6 +1,15 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:34:18 +0700.
+Cập nhật: 2026-10-23 13:37:32 +0700.
+
+## T5.69 và bổ sung ui-copy22 xong (2026-10-23 13:37:32 +0700)
+
+- **T5.69: 7ef9c4860026054f229a9278b9b0ebb1e91452d5**, chỉ g3-g4-status.md; đã gửi lead13:34. File **/home/duckcy/work/live-assistant/status/owner-questions-g3.md** là điều phối, không commit. Đủ bốn lựa chọn, đề xuất a chưa duyệt; ước tiền hedge chỉ kịch bản mỗi request thêm bằng trung bình một lượt cũ. Giữ TTS_OUT/loa UNRUN, Enter/im lặng,160/240 và ngoại suy/60phút riêng.
+- **Bổ sung T5.65: b2920e1d21b7a5224d2e390d5feb03e059963a38**, chỉ ui-copy22, thêm18/xóa2 dòng; mục1–21 và23 nguyên. Nguồn **17e1e7e**, đọc contract4.19/trial.js/trial_log/health_report qua Git, không chạy code.
+- Chốt “Chưa gửi được vì trang đang mất kết nối. Thử lại khi đã kết nối.” / “Chưa nhận được xác nhận nên chưa chắc đã ghi. Xem dòng trạng thái trước khi bấm lại.” Lý do write_failed “máy chủ không ghi được tệp nhật ký trong máy”. Duplicate ok=true báo đã ghi trước/không thêm; ok=false giữ lỗi cũ, không nhận thành công. Timeout5giây/nối lại không chứng minh đã lưu hoặc thất bại; giữ note, kiểm trạng thái/log trước bấm mới. Chống trùng chỉ theo request_id đã nhớ, không hứa mọi lần bấm mới/reboot.
+- Khoảng còn mở hôm nay thêm giờ bắt đầu/tạm tính tới báo cáo; cut tạm tính tới mốc dừng; ngày cũ chưa có mốc dừng tạm tính tới hết ngày đó. Dùng “tạm tính/cần xác nhận”, không nhận mốc heartbeat suy ra là giờ chết chính xác, không lấy cut làm khoảng dùng thật đã xác nhận; ngày khác kèm ngày khi cần.
+- Kiểm chỉ22 đổi/đủ mã và điều kiện/diff/show đạt, worktree sạch. **0đ, máy yên13:13**: không API/GPU/8770/model/Firefox/smoke/test nặng, không đọc key hoặc dữ liệu cá nhân. Không sửa code/contract/ngưỡng. T5.70 đã duyệt nguyên văn câuB8từ ngoại lệ đúng nghĩa trong trao đổi; không sửa prompt main và plan chưa GO.
+- Tiếp: báo frontend áp câu bổ sung và lead hash riêng; chờ review/việc mới. Kiểm nhẹ: `git show --check b2920e1` / `git show --check 7ef9c48`. Không dùng lại GO hoặc mở máy chủ từ tài liệu.
 
 ## T5.69 xong, tiếp câu chữ T5.65 bổ sung (2026-10-23 13:34:18 +0700)
 

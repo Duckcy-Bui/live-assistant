@@ -226,3 +226,4 @@
 - 13:36 cron: voice T5.71, brain T5.70 + fallback_tried, po ui-copy 22 bổ sung, qa T5.67; frontend chờ hash fallback_tried của brain. Chủ dự án chưa chạy WER.
 - 13:36 gộp T5.71 wer_compare 30bd8c0; giao voice T5.72.
 - 13:37 brain fallback_tried 279e220 + T5.40 docs 92bacec; frontend cập nhật trang.
+- 13:37 gộp ui-copy 22 bổ sung b2920e1; po review chéo T5.67 + soát g2-result với parser.
