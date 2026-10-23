@@ -503,3 +503,4 @@
 - 21:18 lead quota reset (21:17). Quyết: enum mini chua_san_sang DUYỆT; T5.70 readiness theo contract 18 (/ready ≤180 s +≤30 s), settle [0,30,120] DUYỆT, CLI sau cờ + file GO. Giao: voice enum mini + review C3 + vad_trace; frontend review la-ui-2 (QA làm thay) + smoke; brain ghép ứng viên; qa review echo; po invite G2 bù.
 - 21:19 voice vad_trace 13ff262 (trace retake, session_start); qa review cùng 4f2587b → gộp trước retake.
 - 21:20 voice C03 mini 149bc26 (la-ui-mini-mic, smoke-mini 29/29) → frontend nối app.js trangThaiNho; voice sang review C3.
+- 21:21 voice NHẬN C3 046388b; brain thêm mã vieneu_pid_invalid; voice review GO-request 9114ad1 phần voice.
