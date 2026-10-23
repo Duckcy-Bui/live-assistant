@@ -278,3 +278,5 @@
 - 2026-10-23 16:10:20 +0700 — BẮT ĐẦU docs lead 16:08: thay mô tả kiro mặc định bằng Claude Code; kiro là dự phòng khi hết quota, handoff đầy đủ/resume đúng phiên Claude cũ; timer nhắc tạm. 3757abb không gộp; hash mới riêng. Bước 11 8ae9866 đã lên main theo lead, soát chữ T5.83 vẫn chờ frontend.
 
 - 2026-10-23 16:13:52 +0700 — XONG bản thay 3757abb: fa94a9f4207331146eba2815b01d62aea7413153, chỉ PROJECT-RULES/TEAM-PLAN; Claude chính/kiro dự phòng/handoff-resume phiên cũ/timer tạm. Đã báo lead, diffcheck đạt,0đ. BẮT ĐẦU soát chữ T5.83 bàn giao93bcd14 và docs g2-retake theo lead16:13, hash tách riêng.
+
+- 2026-10-23 16:19:42 +0700 — XONG g2-retake lead 16:13: e456171b8c8c067eaa1c1302a54a63c2cb3bdbd9, xác nhận trước nói/ồn ăn nhãn/câu thật UNMARKED xác nhận attempt mới rồi hỏi lại/guard monitor nháp. XONG soát chữ T5.83 bản93bcd14: ac4fe6d2ab1c67da28d3209a48a4715c424afa54, review file:dòng và ui-copy25 bổ sung; một P2 cảnh báo ACK bị che, đã gửi frontend + lead. Không sửa code hoặc chạy test/runtime; diffcheck đạt, worktree sạch, 0đ.

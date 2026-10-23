@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:13:52 +0700.
+Cập nhật: 2026-10-23 16:19:42 +0700.
+
+## Ba việc riêng đã xong; review chữ T5.83 có một P2
+
+- **fa94a9f4207331146eba2815b01d62aea7413153**: PROJECT-RULES/TEAM-PLAN Claude chính, lead w1:pH; kiro dự phòng khi Claude hết quota, handoff đầy đủ/resume đúng phiên Claude cũ, timer nhắc tạm. **Không pick 3757abb**. Đã gửi lead.
+- **e456171b8c8c067eaa1c1302a54a63c2cb3bdbd9**: chỉ g2-retake theo lead 16:13: xác nhận TRƯỚC nói; ồn nhận thành chữ dùng nhãn → câu thật UNMARKED → xác nhận mới và hỏi lại, giữ mọi lượt/tiền. Nháp khung G2 chặn xác nhận thẻ khi monitor, khác lời nhắc chia sẻ chung; chờ T5.83 sửa/gộp/kiểm.
+- **ac4fe6d2ab1c67da28d3209a48a4715c424afa54**: docs/spec/t5.83-ui-copy-review.md + ui-copy25 bổ sung. Soát **93bcd14** (frontend bàn giao hoàn chỉnh, cùng mã dac0a3f) chỉ đọc g2-card.js/index/app.js. Một P2: arm A/chọn B/gửi/hết ACK hoặc lỗi, nhánh chọn khác264–267 che chuSuKien269; dòng cố định226 vẫn mời thẻ cũ. Chốt ưu tiên cảnh báo, Đang chờ xác nhận/Chưa rõ nhãn câu tiếp. Đã gửi frontend và lead file:dòng/câu cũ→mới, không tự sửa JS.
+- Chốt thêm câu mã buổi sai định dạng 1–64 ký tự A–Z/a–z/0–9/-/_, guard monitor theo lead16:13, aria label JSON giữ nguyên. Các tên/tooltip/nút/5 phụ/chép JSON khác khớp; không gọi đó là runtime/acceptance. Số test frontend báo không chạy lại.
+- Đọc soát/diffcheck đạt, worktree sạch; 0đ, không test/app/API/GPU/Firefox. **Phần soát chữ được giao đã hoàn tất và gửi danh sách**, tiếp chờ frontend hash sửa P2/guard để kiểm lại đúng điểm đó. Bước11 T5.89 **8ae9866 đã lên main** theo lead16:08; chưa chạy tool nguồn thật hoặc API. Kiểm docs: git show --check fa94a9f; git show --check e456171; git show --check ac4fe6d.
 
 ## Claude chính đã sửa; đang soát T5.83 và cập nhật nhắc nhãn
 
