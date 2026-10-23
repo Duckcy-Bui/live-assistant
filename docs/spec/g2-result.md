@@ -243,6 +243,9 @@ Các tên tệp dưới đây là chỗ dự kiến lưu trong thư mục buổi
 | `owner_turns.py` schema 2: bản parser, JSON đầu ra, SHA/mapping/calibration | UNRUN | Mốc/tiền theo phần 3, ghim nguồn đã lọc đúng SID |
 | `owner_content.py` schema 1: bản reader, JSON nháp/final, SHA | UNRUN | Báo cáo nội dung riêng; ghim hội thoại/log/rubric/câu trả lời |
 | File chấm nghĩa thủ công, reviewer, SHA và bản quyết định | UNRUN | File 0600, xác nhận identity/setup/answer_complete/nghĩa/critical; không chép lời hoặc lý do riêng vào repo |
+| T5.89: hash công cụ/lệnh thực tế, báo cáo cổng sạch và SHA | UNRUN | **Lệnh T5.89 chưa có**; điền khi QA bàn giao, không tự suy lệnh |
+| Cohort ID của mọi request/engine/SID trong buổi, kể cả phiên đã đóng | UNRUN | Trace + ledger chỉ đọc; không chỉ kiểm phiên cuối |
+| Mốc ACK Dừng phiên, lần tách cuối, lần kiểm cổng sạch, shutdown sạch | UNRUN | Chứng cứ thực tế theo thứ tự mục 8.5; không lấy ACK phát xong thay cổng drain |
 | `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA và thời điểm sau drain | UNRUN | Cùng key riêng/khoảng chạy, đủ mọi request; không gọi usage từ việc điền docs |
 | Sai lệch điều kiện/đoạn thiếu/đổi bản hoặc thiết bị trong buổi | UNRUN | Ghi mốc/nguyên nhân/ảnh hưởng; không tự điều chỉnh số cho đẹp |
 
@@ -327,25 +330,44 @@ Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng S
 
 ### 8.5. Tiền buổi bù — giữ đủ unknown theo L-51
 
+**Thứ tự chốt — nháp theo [T5.85-MEASUREMENT-REVIEW](../../bench/T5.85-MEASUREMENT-REVIEW.md), main `523f4e6`:** sau Dừng phiên, dừng sinh lượt mới nhưng **giữ máy chủ sống** để thu nốt phí. QA dùng **T5.89** kiểm toàn bộ cohort request/engine của buổi, gồm phiên đã đóng: **pending rỗng, số khoản/số tiền reserved đều 0**, mọi request đã có trạng thái cuối đối chiếu ledger. Giữ báo cáo ID/trạng thái/mốc kiểm. **Lệnh T5.89 chưa có**; chờ QA bàn giao rồi mới điền. Cổng sạch → shutdown/cleanup sạch → chụp usage-after và ledger cùng snapshot/phạm vi. Công cụ kiểm sạch không tự cấp GO gọi usage.
+
+**Cổng chưa sạch thì chưa chốt:** ACK Dừng/nói xong, máy chủ thoát, đợi đủ thời gian hoặc `within_10pct=true` một mình chưa chứng minh drain xong. Không biết lần tách cuối/còn pending hoặc reserved thì báo lead, giữ nguyên tiền và bằng chứng thiếu; không tự kill/retry để ép sạch. Mốc header/drain có thể chạy chồng, không cộng cứng thời hạn rồi coi là bằng chứng. Sau cổng sạch vẫn có thể còn **unknown cuối** và phí shop về trễ; snapshot ổn định trong cửa sổ hữu hạn không chứng minh request miễn phí. Chỉ chụp thêm khi lead cấp phép, giữ mọi snapshot, không chọn ảnh thuận lợi.
+
 | Số cần báo | Kết quả | Nguồn/phạm vi |
 |---|---|---|
+| ACK Dừng / lần tách cuối / mốc kiểm T5.89 và cohort đầy đủ | UNRUN | Báo cáo cổng sạch + trace, mọi engine/SID của buổi |
+| Pending: danh sách ID, số lượng; reserved: số khoản/số tiền | UNRUN | T5.89 + ledger chỉ đọc, điều kiện chốt là pending rỗng và reserved 0 |
+| Trạng thái cổng sạch, shutdown sạch, thứ tự và SHA nguồn | UNRUN | Không lấy chênh tiền trong biên thay bằng chứng cổng |
 | Khoảng đối soát, key riêng, request ngoài phạm vi và thời điểm sau drain | UNRUN | Snapshot trước/sau và log; không lấy giờ chụp usage làm thời lượng hỏi đáp |
 | `shop_delta_vnd` | UNRUN | `cost-diff.json` từ snapshot buổi này |
 | `ledger_delta_vnd` và phần đã biết/chưa xác định | UNRUN | Đủ LLM/TTS/bản bỏ/hedge/thử lại và khoản giữ chỗ |
 | Tiền/số request unknown tổng, từng ID/trace có nguồn | UNRUN | Ledger và trace đúng khoảng, không chỉ đếm cờ unknown của parser |
 | `diff_pct` có dấu / trị tuyệt đối / `within_10pct` | UNRUN | Tổng ledger **gồm unknown**, shop delta phải >0, cùng phạm vi |
 | Chênh trên trang/CSV với số gốc, làm tròn | UNRUN | UI/CSV/ledger; không cộng các ô đã làm tròn |
-| Unknown đã có usage về muộn / còn giữ chỗ sau drain | UNRUN | Giữ dấu vết đối soát và thời điểm; không tự chốt 0đ |
+| Request có usage về muộn / còn unknown cuối sau drain | UNRUN | Giữ dấu vết đối soát và thời điểm; không tự chốt 0đ hoặc nhầm unknown với reserved đang chờ |
+| Request đã bỏ giao đáp án nhưng cuối cùng settled/known: số lượng và tiền | UNRUN | Đối chiếu trạng thái cuối từng ID, không cộng vào unknown cuối |
+| Unknown có trước baseline và phần thuộc cohort buổi bù | UNRUN | Tách rõ ID/phạm vi; không dùng hiệu số số lượng cả ngày thay số request lỗi mới |
 | T5.85 bật/tắt và ảnh hưởng quan sát được đến unknown/trễ | UNRUN | Cấu hình đã ghi mục 8.1 và trace thực; không suy hiệu quả từ cờ bật |
 | Kết luận G2-03 buổi bù | UNRUN | Giữ luật lệch ≤10% và trần ngày tính khoản giữ chỗ |
 
-**Chi tiết unknown theo lý do:** điền đúng mã/lý do trong ledger/trace của bản chạy, thêm hàng khi có lý do mới. Không tự quy mọi khoản thiếu usage thành header_timeout; không lấy lý do bỏ đáp án như hedge_lost làm bằng chứng request miễn phí. Bảng trống không có nghĩa tổng unknown bằng 0. Các dòng sau là chỗ chờ dữ liệu, chưa khẳng định có loại lỗi nào xảy ra.
+**Chi tiết từng request unknown cuối:** chỉ nhập nhóm unknown khi ledger cuối của đúng ID là unknown; pending/reserved để riêng và chặn chốt. Mỗi request một hàng; warning + attempt_end cùng ID không đếm hai lần. Bảng trống không có nghĩa tổng unknown bằng 0. Điền thêm hàng từ nguồn thực tế, không tự khẳng định có loại lỗi nào đã xảy ra.
 
-| Lý do/nhóm unknown theo nguồn | Số request | Số tiền, đ | UUID/trace, đã đọc nốt/chưa có usage và nguồn đối soát |
-|---|---|---|---|
-| UNRUN | UNRUN | UNRUN | UNRUN |
+| Request ID/UUID; SID/turn; trong cohort hay trước baseline | Trạng thái ledger cuối, tiền giữ chỗ/tiền cuối | Nhóm unknown và bằng chứng outcome/header/warning | Lý do bỏ giao đáp án riêng | Deadline header thực tế/nguồn hoặc deadline_unknown | Mốc kết thúc/đối soát và trace/SHA |
+|---|---|---|---|---|---|
+| UNRUN | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
 
-Lý do request thiếu số tiền khác với lý do ngừng giao câu trả lời; nếu nguồn có cả hai thì giữ riêng. Không bỏ khoản chưa xác định khỏi phép chấm, không thay tổng bằng riêng phần known để đạt; khoản đối soát lại phải có bằng chứng, không sửa raw buổi cũ. Tiền mọi lượt phụ/hỏi lại/bị bỏ vẫn nằm trong tổng buổi và trần ngày.
+Nhóm chỉ dùng khi có chứng cứ đúng theo review:
+
+| Nhóm báo cáo | Bằng chứng để phân loại, không phải kết quả đã đo |
+|---|---|
+| `header_timeout` | `attempt_end.outcome=header_timeout`, `header_ms=null`; không mặc định mọi request là hạn 30 giây chỉ vì bật T5.85 |
+| `pool_full` | Outcome/force_unknown và warning cùng ID; chỉ một request |
+| `idle_30s` | `outcome=stream_idle_timeout`, warning.reason=`idle_30s`; chuẩn hóa cùng nhóm |
+| `drain_90s` | Outcome/warning cùng ID, tiền giữ theo reservation |
+| `other/missing evidence` | Thiếu usage, stream hỏng, lỗi mạng/SSE, process_cancelled hoặc thiếu end không đủ chứng cứ cho bốn nhóm trên |
+
+Pin cấu hình/provider và reservation gốc từng ID; thiếu nguồn xác nhận hạn header thì ghi `deadline_unknown`. Request đã bỏ giao đáp án nhưng có EOF/usage về sau **chưa được gọi known cho tới khi ledger đã settle**; báo recovered-known riêng và giữ tiền/nguồn. Tổng ID/số tiền theo nhóm phải khớp cohort/ledger cuối; tách unknown có trước baseline. Lý do bỏ giao đáp án như `hedge_lost/cancelled/first_text_timeout` không phải lý do ghi phí hoặc bằng chứng miễn phí. Không bỏ unknown để chấm đạt, không sửa raw buổi cũ; tiền lượt phụ/hỏi lại/bị bỏ vẫn trong tổng buổi/trần ngày.
 
 ### 8.6. Kết luận riêng buổi bù
 
@@ -353,11 +375,11 @@ Lý do request thiếu số tiền khác với lý do ngừng giao câu trả l�
 |---|---|---|
 | G2-01 | UNRUN | Đủ thời lượng/lượt liên tục, không rớt/treo/mất câu/restart tay; không cộng phiên ngắn tùy ý |
 | G2-02 | UNRUN | L-21 trên thiết bị thật/điều kiện hợp lệ; lượt thường và nghĩ kỹ riêng, giữ lượt chậm/thiếu |
-| G2-03 | UNRUN | Đối soát ≤10% gồm unknown theo L-51, đúng cửa sổ sau drain |
+| G2-03 | UNRUN | T5.89 chứng minh cổng sạch trước shutdown/usage-after, đối soát ≤10% gồm unknown theo L-51; riêng cờ within_10pct chưa đủ |
 | G2-04 — hỏi đáp buổi bù | UNRUN | Bảng 30 thẻ và quyết định chấm nghĩa có nguồn; không thay bộ 20 hướng dẫn/10 giới hạn bằng 30 thẻ này |
 | G2-05 | UNRUN | Cửa sổ viewer, con trỏ X→Y→X/khung mới, điều khiển/chữ/tiền/riêng tư thật |
 | Kết luận toàn G2 sau đối chiếu buổi cũ và bù | UNRUN | Giữ WER mục 2, đúng phạm vi từng phép thử, không ghép câu đẹp của nhiều buổi |
 | Người chấm / la-lead rà / chủ dự án xác nhận, lúc nào | UNRUN | Chưa xác nhận từ việc chỉ có file, ACK hoặc test fixture |
 | Phần còn thiếu, lỗi cần sửa và lần đo tiếp | UNRUN | Không tự bật GĐ3–4 hoặc cấp GO từ báo cáo |
 
-**Khung buổi bù chỉ là docs, 0đ:** chưa đọc hội thoại thật, chạy parser/reader, chụp usage hoặc mở app/thiết bị/trình duyệt/API từ lần soạn này. T5.85 để UNRUN cho tới khi ghi cấu hình hiệu lực lúc chạy; T5.83 vẫn chờ hash triển khai/kiểm trước khi bỏ nhãn nháp.
+**Khung buổi bù chỉ là docs, 0đ:** chưa đọc hội thoại thật, chạy parser/reader/T5.89, chụp usage hoặc mở app/thiết bị/trình duyệt/API từ lần soạn này. T5.85 để UNRUN cho tới khi ghi cấu hình hiệu lực lúc chạy; **lệnh T5.89 chưa có**, chờ QA. T5.83 vẫn chờ hash triển khai/kiểm trước khi bỏ nhãn nháp.
