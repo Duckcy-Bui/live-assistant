@@ -255,7 +255,11 @@ class VoiceSession:
             return
         self.state = state
         self.vad.set_speaking(state in ('thinking', 'speaking'))
-        self._spawn(self.send_control({'type': 'state', 'state': state, 'turn': self.turn, 't_ms': _now_ms()}))
+        msg = {'type': 'state', 'state': state, 'turn': self.turn, 't_ms': _now_ms()}
+        pv = self.preview_stream
+        if pv is not None and self.stream is pv and self.turn == pv.turn_id:
+            msg['preview'] = True   # T5.93 V1: state của lượt 'Nghe thử' (speaking rồi idle); trang không coi là trả lời
+        self._spawn(self.send_control(msg))
 
     def _t_ms_at(self, sample: int) -> float:
         """Quy vị trí mẫu trong luồng mic về t_ms của gói AUDIO_IN chứa nó."""

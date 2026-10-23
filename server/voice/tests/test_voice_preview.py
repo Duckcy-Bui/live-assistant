@@ -81,6 +81,33 @@ def test_preview_vieneu_only_zero_cost_marked_and_session_voice_unchanged(worker
     assert [e.name for e in st.engines] == ['vieneu_local'] and st.engines[0].current_voice == 'Phạm Tuyên'
     assert b._local_engines()[0].current_voice == 'Mai Anh', 'giọng của phiên giữ nguyên'
     assert state == 'idle'
+    # V1 (review la-voice 17:3x): tin state của lượt preview có preview: true để trang không báo "Đang trả lời"
+    states = [m for m in h.controls if m['type'] == 'state']
+    assert [m['state'] for m in states] == ['speaking', 'idle']
+    assert all(m['turn'] == 101 and m['preview'] is True for m in states)
+
+
+def test_state_after_preview_without_preview_flag(worker):
+    """Sau preview, state của lượt thường (người dùng nói, trợ lý trả lời) không mang cờ preview."""
+    cfg, _ = worker('s')
+
+    async def go():
+        b, h, *_ = make(cfg)
+        await b.preview_voice('Mai Anh', TEXT)
+        await ack_all(b, h)
+        await asyncio.sleep(0.05)
+        n = len(h.controls)
+        st = b.speak(200)
+        st.feed('Câu trả lời thường.')
+        st.end()
+        await ack_all(b, h)
+        await st.done()
+        await asyncio.sleep(0.05)
+        await b.close()
+        return h.controls[n:]
+    after = asyncio.run(go())
+    states = [m for m in after if m['type'] == 'state']
+    assert states and all('preview' not in m for m in states), states
 
 
 def test_preview_rate_limit_and_validation(worker):
