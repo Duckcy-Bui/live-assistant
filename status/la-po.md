@@ -580,3 +580,7 @@
 - 2026-10-24T02:29:29+07:00 — BẮT ĐẦU lead02:29: thêm hai giới hạn khác PC vào android-a3-a4.md (nghỉ micro cả lúc chờ model, đang trả lời bỏ câu mới/cần Hủy trước), A4 phải đo/ghi riêng. Chỉ tài liệu, không code/test/API/A06/adb/GPU; PO không điều phối dự phòng.
 
 - 2026-10-24T02:32:27+07:00 — XONG giới hạn A3 theo lead02:29: afaf683a70f913ee9f619f1f041791780caff556, chỉ android-a3-a4.md (+14/−1). Mục1.1 ghi nghỉ micro cả lúc chờ chữ đầu≤8giây và bỏ câu mới khi chuẩn bị/đọc, phải Hủy/chờ nghe lại/nói lại. A4 mục5 ghi mốc/độ dài nghỉ thực tế; P07/P08 kiểm chờ/phát/câu bị bỏ/Hủy→hỏi lại riêng, không thay15ca nội dung/WER; khoản đã gửi vẫn drain/tính tiền. Mẫu/ngưỡng/quỹ/đối soát giữ nguyên, kiểm NFC/Markdown/diff đạt, worktree sạch. Đã gửi lead qua Herdr, chưa coi là đã review; không code/test runtime/API/GET/A06/adb/GPU,0đ. Watchdog02:30 cảnh báo không khớp output mới của lead đã ghi lead-checks, không nhận lại vai dự phòng.
+
+- 2026-10-24T02:40:46+07:00 — BẮT ĐẦU kiểm cảnh báo watchdog, không tự nhận vai dự phòng.
+
+- 2026-10-24T02:41:02+07:00 — XONG kiểm: lead có output02:38 và đang điều phối; đã ghi lead-checks. Giữ nghỉ/chờ việc mới, không giao trùng hoặc mở test/API/thiết bị.
