@@ -551,3 +551,4 @@
 - 22:22 voice trace session_start+SID 032135f (voice 408, app 173) → frontend review phần app; voice góp ý android-plan.
 - 22:22 qa (c) 14 test RED chờ brain (b); qa review phần voice/echo 032135f.
 - 22:24 L-58 Android hướng B, A06, song song. android-plan thêm mục máy A06 (G85, 4/6 GB, Android 14→15/16): whisper small khó theo kịp, ưu tiên nhận dạng trên máy của Android, C là dự phòng. frontend review 032135f ĐẠT (1 thấp).
+- 22:24 giao frontend A1 Android: SDK ~/Android/Sdk, android/ hello Compose nhánh la-android, lệnh adb đọc máy; chờ chủ dự án bật USB debugging.
