@@ -1,0 +1,33 @@
+{
+  "Q1": {
+    "confirmed": true,
+    "evidence": "SYNTHETIC_ONLY",
+    "working_days": [
+      "2026-10-23"
+    ]
+  },
+  "Q2": {
+    "confirmed": true,
+    "evidence": "SYNTHETIC_ONLY",
+    "rescue_reboot_fails": true,
+    "allow_normal_reboot": false
+  },
+  "Q3": {
+    "confirmed": true,
+    "evidence": "SYNTHETIC_ONLY",
+    "max_other_interventions": 0
+  },
+  "Q4": {
+    "confirmed": true,
+    "evidence": "SYNTHETIC_ONLY",
+    "allow_registered_changes": false
+  },
+  "Q5": {
+    "confirmed": true,
+    "evidence": "SYNTHETIC_ONLY",
+    "max_disruptions": 2,
+    "max_single_downtime_s": 30,
+    "max_total_downtime_s": 60,
+    "allow_severe": false
+  }
+}

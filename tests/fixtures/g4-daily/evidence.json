@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "note": "Dữ liệu tổng hợp; không phải nghiệm thu thật.",
+  "days": {
+    "2026-10-23": {
+      "confirmed": true,
+      "session_ids": [
+        "g4-fixture-real"
+      ],
+      "usage_complete": true,
+      "turns_complete": true,
+      "manual_actions_complete": true,
+      "incidents_complete": true,
+      "vision_work_confirmed": true,
+      "g3": {
+        "latency": true,
+        "correctness": true,
+        "barge_in": true,
+        "cost": true,
+        "privacy": true,
+        "state_restored": true
+      },
+      "financial": {
+        "confirmed": true,
+        "day": "2026-10-23",
+        "after_drain": true,
+        "evidence": "SYNTHETIC_ONLY",
+        "ledger_vnd": 300,
+        "shop_vnd": 300,
+        "unknown_vnd": 0
+      },
+      "disruptions": []
+    }
+  }
+}

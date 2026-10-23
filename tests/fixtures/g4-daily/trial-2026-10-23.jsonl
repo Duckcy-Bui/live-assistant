@@ -1,0 +1,4 @@
+{"v":1,"at_ms":1792720800000.0,"event":"use_start","session_id":"g4-fixture-real","profile":"chung","vision":"on","session_active":true}
+{"v":1,"at_ms":1792720860000.0,"event":"use_start","session_id":"g4-fixture-real","profile":"chung","vision":"on","session_active":true}
+{"v":1,"at_ms":1792725000000.0,"event":"use_stop","session_id":"g4-fixture-real","profile":"chung","vision":"on","session_active":true}
+{"v":1,"at_ms":1792725010000.0,"event":"rescue_none","session_id":"g4-fixture-real","profile":"chung","vision":"off","session_active":false}
