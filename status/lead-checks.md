@@ -605,3 +605,4 @@
 - 23:49 watchdog: po rảnh → nháp báo cáo sáng; voice → sự kiện giọng sẵn sàng + làm nóng TTS.
 - 23:51 qa A3 brain Kotlin a56a659 ĐẠT JVM (dd34273, gộp main); qa sang review module giọng voice; brain thêm v2 vào Kotlin.
 - 23:51 brain Kotlin +v2 8104bc4: JVM 84 PASS (36 v1 + 38 v2 + 10 invariant); stream WIP compile, đang test HTTP giả.
+- 23:52 frontend A3 UI bản 2 ee6a8f5 (PhienNghe nối, half_duplex, giọng chặn lượt, FGS micro; 47 test, không INTERNET) → pick A2 để một APK; po chốt 2 câu.
