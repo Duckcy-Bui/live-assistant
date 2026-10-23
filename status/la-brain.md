@@ -212,3 +212,5 @@
 - 2026-10-23T13:30:20+07:00: DONE bổ sung T5.57 5cfd897e7c31193230f259bd0c5f09c9995b31ae trên la-brain-t5.57 (parent f421eb1), source thắng/copy/catalog, 47 test+31 subtest và equivalence2 test/13 ca PASS. Cờ tắt, chưa gộp, máy yên.
 
 - 2026-10-23T13:34:25+07:00: START T5.70 plan A/B câu đầu ngắn trên nhánh riêng la-brain-t5.70 từ main; chờ la-po duyệt chữ. Docs only, không API/GPU/app. T5.40 bổ sung docs hedge/cache92bacec, chưa chạy probe.
+
+- 2026-10-23T13:37:14+07:00: DONE T5.57 fallback_tried 279e22010884f26a4e5842f71c68e3b1440cbc14;11test+5sub và2test đườngOBS/MEM PASS, off13/13 giữ. Cờ tắt, khôngAPI/GPU. Tiếp planT5.70.

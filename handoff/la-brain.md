@@ -425,3 +425,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Hash 5cfd897e7c31193230f259bd0c5f09c9995b31ae, nhánh la-brain-t5.57, tiếp f421eb1, không amend/gộp. cost.last/rows provider + provider_is_fallback; assistant_done answered_provider + answered_provider_is_fallback chỉ khi cờ bật, nguồn attempt_selected của bản promote. Bản bỏ/late end không đè. Giá mọi nguồn giữ llm_by_provider dạng bucket, không cộng hai lần. Notice turn/provider, đúng ui-copy23fb7737c;1/60s. Catalog fallback model_name đã xác nhận, available=false/fallback_only.
 - Test nhẹ 4file metadata/fallback/cost_tracker/model_catalog:47test+31sub PASS2,78s; equivalenceoff2test/13corpus PASS1,28s. Lệnh trong server/brain/T5.57-PLAN.md mục8. Không app/GPU/API/key thật. Frontend đang chốt websocket cùng tên và sửa bucketshape; chưa UI acceptance.
 - T5.66 d5cb19f lead đã gộp19c3b5c. Tiếp cập nhật T5.40 plan phương án hedge và ước tiền theo lead13:24 (docs only); probe vẫn chưa GO.
+
+### 2026-10-23T13:37:14+07:00 — dấu thử fallback theo lead13:34
+- Hash 279e22010884f26a4e5842f71c68e3b1440cbc14 tiếp5cfd897, la-brain-t5.57. fallback_tried bool trong assistant_done/cost.last/rows khi enabled; OR mọi revision của lượt từ attempt_start, kể cả discarded; denied trước start false; không phụ thuộc notice; OBS run turn muộn vẫn giữ. MEM/OBS done dùng cùng helper nguồn thắng/tried. Cờ tắt bỏtrường.
+- 11test+5sub PASS2,07s (metadata+off-equivalence13/13);2test OBS/MEM path PASS0,42s. Không app/API/GPU/8770. T5.57 vẫn HOLD trướcG2.
+- TiếpT5.70 plan; T5.40 docs bổsung92bacec chưagộp/probechưaGO.
