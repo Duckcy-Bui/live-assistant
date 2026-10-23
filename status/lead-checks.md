@@ -183,3 +183,5 @@
 - 12:42 gộp T5.55 aa24419; giao la-po T5.59.
 - 12:44 gộp T5.56 (116 pass; main e2467b5, lần ff đầu không chạy). data/logs/turns-2026-10-23.jsonl bị test 12:24 ghi 39 dòng fake → đổi tên .test-1224-khong-phai-G2.jsonl (không xoá).
 - 12:46 cron: 5/5 working (voice T5.58, po T5.59, brain T5.57, qa sửa parser, frontend rà test ghi data/logs). GPU trống. Chờ chủ dự án: micro 50% + đọc lại WER + G2 hỏi đáp.
+- 12:46 la-frontend a1e73c2 sửa smoke ghi data/logs; cho chạy smoke headless trong worktree.
+- 12:48 gộp a1e73c2 (smoke không ghi data/logs cây); giao frontend T5.60.

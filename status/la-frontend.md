@@ -123,3 +123,5 @@
 2026-10-23 12:37 T5.54 xong: 60d7ce2 (pytest test_turn_log_qa 2 pass, parser không diagnostics).
 2026-10-23 12:38 bắt đầu T5.56 (log sức khoẻ health-<ngày>.jsonl + script tổng hợp), offline.
 2026-10-23 12:43 T5.56 xong: d557703 (test_health_log 3 pass không cổng; pytest app trừ voice_that 116 pass cổng tạm; test_launcher 2 pass sau khi tắt log trong config tạm).
+2026-10-23 12:46 Rà log test (lead 12:44): a1e73c2; smoke-ws/a11y trỏ log ra thư mục tạm; test_inhibit tắt log; smoke chưa chạy lại (máy yên).
+2026-10-23 12:48 a1e73c2: smoke-ws 108/108, smoke-a11y 20/20 (worktree, headless 8774/8775); data/logs worktree không thêm file.
