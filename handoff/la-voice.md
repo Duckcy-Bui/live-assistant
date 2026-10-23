@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 17:14 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
+Cập nhật: 2026-10-23 17:26 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,8 @@ Cập nhật: 2026-10-23 17:14 (16:06 la-voice về lại phiên Claude cũ; 14:
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 17:25 T5.93 (Nghe thử, phần voice): nhánh `la-voice-t593` (worktree .worktrees/la-voice-t593, có symlink .venv KHÔNG commit) 2f373ae + aa2d4dc: VoiceBridge.preview_voice(voice|None, text), VoiceSession.preview; contract voice.md mục 17; test_voice_preview 4. Phần app (ws tts_preview → tts_preview_result) là của la-frontend. GPU chưa chạy (chờ GO).
+- 17:25 T5.92 (trang Cài đặt L-53 artboard 3): nhánh `la-ui-settings` (worktree .worktrees/la-ui-settings) eaa29b0 + 3845652; giữ id cd-*; unit JS 123/123; chờ la-frontend review/gộp la-ui và nối app.js (nhanNgheThu, dangPhatMau/xongMau, capNhatTien, veVePhien). Smoke Firefox chưa chạy.
 - 17:10: T5.90 xong 5652744: [tts].first_clause_any_comma (mặc định false). Bật hay không chờ nghe thử sau G2 bù cùng đợt T5.70.
 - 17:05: 6b49a59 replay 25→10 (server/voice/spike/first_clause_replay.py, test 7). Phát hiện: luật cắt sớm chỉ xét dấu phẩy ĐẦU TIÊN (ứng viên sửa riêng, chưa làm). G2 hỏi đáp 18/18 lượt chốt im lặng → T5.68 chưa có số Enter thật.
 - 16:50 CHỜ runner T5.70 của la-brain: review CHỈ ĐỌC phần dùng hook 180467a. Kiểm: ghép cut↔segment theo piece (không theo seg; segment skipped_empty có seg=None); mốc ready = t_ms của segment đầu có say (== timing.first_sentence_ready_ms); replay 25→10 phải đưa từng delta (text/offset) vào SentenceSplitter(first_clause_min_chars=10, first_max_chars=60, on_cut) đúng thứ tự, KHÔNG gộp cả câu (dấu chấm cuối bộ đệm chặn luật phẩy); overlong_comma vs first_comma khác nhãn cùng chỗ; giờ ready giả lập = t_ms của delta làm xuất hiện chỗ cắt; for_tts rỗng thì đoạn bị bỏ.
