@@ -1,9 +1,10 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 13:36
+Cập nhật: 2026-10-23 13:37
 
 ## Đang làm: chờ việc; MÁY YÊN từ 13:13 (G2): không GPU/8770/Firefox/API/test nặng tới khi la-lead báo xong
 - T5.68 xong d2bbda4 (nhánh la-voice trên main c48b482): docs/spike/t5.68-commit-reuse.md; cờ [voice] commit_reuse_tail_voice_ms (mặc định 0); trường đo stt_source/stt_wait_ms. Treo: sau G2 lấy g = turn_final_ms − speech_end_ms của lượt key để điền tiết kiệm thật; la-brain chép thêm trường vào timing (server/brain/session.py:515).
+- T5.71 xong 9e44c4a: `.venv/bin/python -m server.voice.spike.wer_compare <cũ.json> <mới.json>` (chỉ số + mã câu); test server/voice/tests/test_wer_compare.py.
 - T5.65 (la-frontend) kiểm lại c8c3c28: đạt.
 - Treo: nghe thử first_clause_min_chars 25→10 sau G2 (T5.58).
 - Test T5.68: `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -m "not gpu" server/voice/tests/test_commit_reuse.py server/voice/tests/test_session.py server/voice/tests/test_vad.py`

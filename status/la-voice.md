@@ -176,3 +176,4 @@
 2026-10-23 13:30 kiểm lại T5.65 17e1e7e: 2 lỗi cao đạt, quên Nghỉ đạt khi có mốc dừng; còn 1 vừa (page_state không chặn ở lần máy chủ chết) + 1 thấp; đã báo la-lead và la-frontend
 2026-10-23 13:33 T5.68 xong (d2bbda4): H/I đã dùng lại bản tạm; luật đuôi ngắn sau cờ (tắt); trường đo stt_source/stt_wait_ms; 7 test; đã báo la-lead. T5.65 c8c3c28 kiểm lại đạt
 2026-10-23 13:34 bắt đầu T5.71: spike wer_compare.py so hai file WER owner (offline, chỉ đọc data/wer)
+2026-10-23 13:36 T5.71 xong (9e44c4a): wer_compare so hai file WER, chỉ số và mã câu; 4 test; đã báo la-lead

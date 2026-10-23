@@ -221,3 +221,5 @@
 - 2026-10-23 13:26:50 +0700 — BẮT ĐẦU T5.69: cập nhật g3-g4-status theo T5.41/42/58/66 và soạn status/owner-questions-g3.md cây chính về ngưỡng3,5s. Chỉ docs/điều phối, số có nguồn, đề xuất chưa duyệt, hash riêng;0đ, giữ máy yên13:13.
 
 - 2026-10-23 13:34:18 +0700 — XONG T5.69: 7ef9c4860026054f229a9278b9b0ebb1e91452d5, chỉ g3-g4-status.md; main pin c9a64db, T5.42 24/24 p90 364ms (trang/loa UNRUN), T5.58 ~0,12s, T5.66 Enter4,02/5,19s9/40 và im20/20 tớiTTS_OUT, T5.41 ngoại suy1420–2354đ/h chưa nghiệm thu. status/owner-questions-g3.md cây chính đủ4phươngán, đềxuấta chưa chọn; tiền hedge là giả định tăng request, không số đo/giárequest. Kiểm pin/39link/CSV/số/scope/diff/show đạt; worktree sạch;0đ,giữ máy yên. Tiếp bổ sung ui-copy22 theo17e1e7e, hash riêng.
+
+- 2026-10-23 13:36:26 +0700 — BẮT ĐẦU bổ sung ui-copy22 T5.65 theo giao13:29/17e1e7e: chưa gửi/chưa chắc lưu/write_failed/duplicate và khoảng Nghỉ cut/open. Sau T5.69 đã xong7ef9c48, chỉdocs/hashriêng,0đ,giữmáyyên.
