@@ -1,15 +1,16 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 15:38 (la-voice chạy trên kiro-cli từ 14:52, pane **w3:p3**, KIRO_SESSION_ID 8e1ce2e7-0e76-48b1-bc47-2d54c8d1c91d)
+Cập nhật: 2026-10-23 16:12 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
 - Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **01f6989** (sạch). Hai commit click_sim 5774943, 01f6989 đã vào main (c4e5f33).
 - Worktree tạm để review: `/home/duckcy/work/live-assistant/.worktrees/la-voice-rv-t585` (detached, hiện ở 493c865, sạch). Của la-voice; giữ lại để kiểm bản sửa nếu la-brain gửi, xong thì `git worktree remove` (dùng `git -C … checkout --detach <hash>` để đổi hash).
 - File điều phối sửa ở CÂY CHÍNH bằng đường dẫn tuyệt đối: `/home/duckcy/work/live-assistant/{status/la-voice.md,handoff/la-voice.md}`. la-lead tự commit chúng.
-- Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w3:p8** (kiro; KHÔNG còn w1:pH), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
+- Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+0. **Xong 16:11: kiểm lại T5.85 9596b5d** (worktree tạm la-voice-rv-t585 đang ở 9596b5d): ĐẠT; (1)(3) đã sửa, (2)(4) đã ghi trong T5.85-G2-CANDIDATE.md; brain 370+330 subtest, plan 42+50, off-eq equal. Đã báo la-lead w1:pH + la-brain. Nhánh ứng viên đặt collect_late_headers=true (config.toml:50), cần GO trước khi gộp. Chờ việc tiếp; worktree tạm có thể `git worktree remove` khi la-lead không cần kiểm thêm.
 1. **Xong, đã gửi la-lead (w3:p8) + la-brain (w3:p2) lúc 15:29: review T5.85** 2fe59d0: ĐẠT, cao 0 vừa 0 thấp 4. Bằng chứng: bộ test của plan 36 + 50 subtest; cả `server/brain` 363 + 330 subtest; `check_t563_offline.compare('6cbadb1')` 13/13 equal. Thấp: (1) config.py:158 kiểm header_collect_timeout_s cả khi cờ tắt; (2) pool đầy thì `_abort` chờ ≤1 s (engine.py:86) trong đường người dùng: hedge_lost :357 trước on_text :360, session.py:566 trước speech.cancel :567; nói chen không bị vì voice tự dừng TTS ở server/voice/session.py:272-274; (3) nhánh header ≥8 s (engine.py:233-237) không test nào chạy tới (spy: 0 lần từ pump); (4) 160đ tính theo phiên, header_ms 8000–30000 ở attempt bị bỏ. Nếu la-brain gửi bản sửa: kiểm lại 4 điểm này.
 2. **Xong, đã gửi lúc 15:36: review T5.86 phần brain** 493c865: ĐẠT, cao 0 vừa 0 thấp 3. Bằng chứng: bộ của note 43 + 35 subtest; cả `server/brain` 356 + 319 subtest; `server/app/tests/test_observe.py` 6 pass. Thấp: (1) app làm rơi 3 trường mới (server/app/session.py:140 OBS_META, :159 _obs_meta, req_id=0 observe=None :589), nên khung con trỏ vẫn bị bỏ tới khi frontend ghép; (2) brain chưa so meta frame_seq với latest.seq; (3) thiếu test ghim: ref có khoá thừa, original.seq không phải int, latest None.
 3. T5.82: la-lead 15:03 bỏ yêu cầu kiểm 5bb3bc8 (lead đã gộp main 2c40e9a, 8/8 ĐÚNG). Trước tin đó tôi đã chạy: click_sim bảng 3 8/8 ĐÚNG, bảng 1 tới 0,01 đều 120,00 ms, 0,005 null; 28/28 test DSP. Không cần gửi.
