@@ -218,3 +218,5 @@
 - 13:26 cron: 4 working; po giao T5.69 (g3-g4-status + câu hỏi G3 cho chủ dự án). Chủ dự án chưa chạy WER (micro 0.50).
 - 13:29 T5.65 17e1e7e sửa 7 điểm; voice kiểm lại, po bổ sung ui-copy 22.
 - 13:30 T5.57 5cfd897 (answered_provider*); frontend đối chiếu; brain giao T5.70 plan A/B câu đầu ngắn.
+- 13:30 voice kiểm lại T5.65: 2 cao đạt; 1 vừa (page_state không chặn ở lần chạy chết) + 1 thấp → frontend sửa.
+- 13:32 T5.65 c8c3c28 sửa vừa/thấp (mốc chặn dùng chung). Chờ ui-copy bổ sung; gộp sau G2 + smoke.
