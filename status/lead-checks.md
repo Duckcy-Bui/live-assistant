@@ -608,3 +608,4 @@
 - 23:52 frontend A3 UI bản 2 ee6a8f5 (PhienNghe nối, half_duplex, giọng chặn lượt, FGS micro; 47 test, không INTERNET) → pick A2 để một APK; po chốt 2 câu.
 - 23:53 la-android-a3-ui 923d61b = A3 bản 2 + A2 picks, 47 test, APK a6ed997e… cho sáng; voice sửa P2 + khoá recognizer chung A2/A3.
 - 23:53 voice 7b31167 CongDoc (sự kiện giọng, làm nóng, chờ ≤5 s) + 63dd86b sửa P2 LOI; qa kiểm lại; frontend pick.
+- 23:54 po câu A3 bản 2 cb6ff13 gộp main.
