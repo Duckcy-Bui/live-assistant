@@ -360,3 +360,4 @@
 - 17:30 la-ui 6686b5e nối Cài đặt + Nghe thử (smoke-ws 127/127); a11y chập chờn chỉ ở la-ui (main 5/5); voice sửa 2 thấp settings; brain review binding.
 - 17:30 watchdog: qa review chéo T5.94 mini.
 - 17:31 voice sửa M1 T5.93 dc3a237 (test 6+124 pass); frontend cherry-pick, brain kiểm lại.
+- 17:33 la-ui: a11y hết chập chờn 7a2e745 (21/21 ×5), M1 ec39c93.
