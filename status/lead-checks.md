@@ -197,3 +197,4 @@
 - 13:00 T5.62 xong (owner-questions-g4.md, đề xuất Q1=a,Q2=b,Q3=a,Q4=a,Q5=b chưa duyệt); giao po T5.64 khung báo cáo G2.
 - 13:01 quyết T5.61: giữ summarize() tương thích (a); qa dừng adapter, bỏ expectedFailure sau gộp.
 - 13:03 gộp T5.61 89aed84 (125 pass); test qa fd01de7 chờ gỡ 4 expectedFailure.
+- 13:04 gộp f407566 → 7124ae9 (health_report no_data). Chờ hash thật test qa (tin có '93_PLACEHOLDER', không dùng).
