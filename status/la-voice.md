@@ -248,3 +248,4 @@
 - 17:36 T5.93 GPU một lần: Nghe thử VieNeu thật, tới gói TTS_OUT đầu 139,8/114,3/121,2 ms, shop 0, Piper 0, giọng phiên giữ Mai Anh, worker đã gỡ. M1 sửa dc3a237 (la-brain ĐẠT). settings 2 điểm thấp 9124e5a. Mini R03 8cc5f9a. Đã gửi la-frontend.
 - 17:36 bắt đầu review chéo la-ui M2 ccdc493 + 6686b5e (chỉ đọc + unit CPU)
 - 17:38 xong review la-ui ccdc493+6686b5e: vừa 1 (preview làm state speaking), thấp 3; đã gửi la-frontend + la-lead. Tiếp: preview:true trên state (voice) + sửa CSP/SID mini theo la-qa
+- 17:41 sửa T5.94 theo la-qa: cd03211 (CSP mini.css, SID, client/ack/dedup, gui kiểm hạn, câu đầu); mini 17, npm 136 passed. Tiếp V1.
