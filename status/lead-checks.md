@@ -327,3 +327,4 @@
 - 16:55 gộp po g3-g4-status ef64b0b → d6a1b4f.
 - 16:55 cron: tất cả chờ buổi G2 bù (máy yên); không cổng 877x.
 - 16:59 nới: team làm việc CPU nhẹ tới khi chủ dự án sẵn sàng; giao brain runner T5.70, qa dry-run, voice replay test, frontend unit export.
+- 17:00 watchdog: po soạn after-g2-plan.
