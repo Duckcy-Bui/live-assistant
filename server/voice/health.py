@@ -203,8 +203,10 @@ def measure_ready(h: dict) -> tuple[bool, list[str]]:
         why.append('whisper_not_warmed')
     v = h.get('vieneu') if isinstance(h.get('vieneu'), dict) else {}
     pid = v.get('pid')
-    if v.get('state') != 'ready' or type(pid) is not int or pid <= 0:
+    if v.get('state') != 'ready':
         why.append(f"vieneu_worker_{v.get('state')}")
+    if type(pid) is not int or pid <= 0:
+        why.append('vieneu_pid_invalid')
     g = h.get('gpu') if isinstance(h.get('gpu'), dict) else None
     if g is None:
         why.append('no_gpu')

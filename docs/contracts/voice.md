@@ -594,7 +594,7 @@ Viết cho runner T5.70 của la-brain (`la-brain-t5.70-runner`, mốc `7e198f8`
 5. Có GPU và VRAM còn ≥ `MIN_FREE_VRAM_MIB` (500 MiB).
 6. `problems` rỗng.
 
-Trả `(False, [mã…])` với mã ổn định: `status_<status>`, `<model>_<giá trị>`, `whisper_not_warmed`, `vieneu_worker_<state>`, `no_gpu`, `low_vram`, `problems`, `health_invalid`. Thiếu trường hoặc sai kiểu đều tính là chưa sẵn sàng (fail-closed).
+Trả `(False, [mã…])` với mã ổn định: `status_<status>`, `<model>_<giá trị>`, `whisper_not_warmed`, `vieneu_worker_<state>`, `vieneu_pid_invalid`, `no_gpu`, `low_vram`, `problems`, `health_invalid`. Thiếu trường hoặc sai kiểu đều tính là chưa sẵn sàng (fail-closed).
 
 **Tín hiệu và thời gian chờ:**
 - Khởi động: `make_voice_factory()` → `preload()` → `warmup()` **chặn** trước khi uvicorn nhận kết nối. Whisper và Silero nạp không có hạn riêng. Worker VieNeu được `wait_ready(180)` (`READY_TIMEOUT_S`). `bin/live-assistant` chờ `/ready` tối đa 180 s (`CHO_S`, đổi bằng `--wait`).

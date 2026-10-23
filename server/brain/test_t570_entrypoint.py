@@ -240,6 +240,14 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(result['startup']['voice_readiness']['ok'])
         self.assertEqual(self.calls,['voice_startup','voice_close'])
 
+    async def test_invalid_pid_has_clear_code_in_startup_journal(self):
+        state=healthy();state['vieneu']['pid']=True
+        result=await self.run_exp(self.ports(health=lambda:state))
+        self.assertEqual(result['state'],'BLOCKED')
+        saved=json.loads((Path(self.tmp.name)/'result.json.startup.json').read_text())
+        self.assertEqual(saved['voice_readiness'],{'ok':False,'why':['vieneu_pid_invalid']})
+        self.assertEqual(self.calls,['voice_startup','voice_close'])
+
     async def test_close_failure_keeps_slot_and_reports_unconfirmed(self):
         result=await self.run_exp(self.ports(ready=False,close_error=True))
         self.assertEqual(result['state'],'BLOCKED')

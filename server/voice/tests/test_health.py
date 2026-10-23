@@ -85,7 +85,8 @@ def test_measure_ready_is_stricter_than_ready(monkeypatch):
     assert not ok and 'status_cold' in why
     # fail-closed với dữ liệu thiếu/sai kiểu (vd JSON lạ từ GET /health)
     assert H.measure_ready({}) == (False, ['status_None', 'whisper_None', 'silero_None', 'vieneu_None',
-                                           'whisper_not_warmed', 'vieneu_worker_None', 'no_gpu', 'problems'])
+                                           'whisper_not_warmed', 'vieneu_worker_None', 'vieneu_pid_invalid',
+                                           'no_gpu', 'problems'])
     assert H.measure_ready(None) == (False, ['health_invalid'])
     assert H.measure_ready({'status': 'ready', 'models': 'x', 'gpu': {'free_mib': '4000'}})[0] is False
 
@@ -126,7 +127,7 @@ def test_measure_ready_c3_original_nine(measurement_fixture, case, expected):
 def test_measure_ready_c3_rejects_other_invalid_pids(measurement_fixture, pid):
     measurement_fixture['vieneu']['pid'] = pid
     ok, why = H.measure_ready(measurement_fixture)
-    assert ok is False and 'vieneu_worker_ready' in why
+    assert ok is False and why == ['vieneu_pid_invalid']
 
 
 @pytest.mark.parametrize('problems', [False, 0, (), {}, ['worker_failed'], 'worker_failed'])
