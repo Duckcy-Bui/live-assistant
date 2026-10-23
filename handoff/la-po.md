@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 15:30:16 +0700.
+Cập nhật: 2026-10-23 15:38:10 +0700.
+
+## Nháp cổng sạch T5.89 và bảng từng request đã xong
+
+- Hash thật **4e45298a30faca545e153744f4dc860c02e62271**, chỉ g2-retake.md bước 11 và g2-result.md mục 8. Nguồn đọc **523f4e6:bench/T5.85-MEASUREMENT-REVIEW.md**; không sửa số buổi cũ hoặc dữ liệu thật.
+- Thứ tự: Dừng phiên/ghi ACK và lần tách cuối → giữ máy chủ sống cho request đọc nốt → QA kiểm T5.89 mọi request/engine/SID buổi kể cả phiên đóng, pending=[]/reserved_count=0 và số tiền reserved=0 → shutdown sạch → usage-after/ledger cùng phạm vi. Không lấy ACK phát xong/đợi đủ giây/within_10pct một mình làm bằng chứng drain. Cổng sạch vẫn có thể unknown cuối, cần đối soát.
+- Bảng từng request unknown giữ ID/SID/turn/cohort, trạng thái ledger/tiền, outcome/header/warning, lý do bỏ giao đáp án riêng, header deadline hoặc deadline_unknown, mốc/trace/SHA. Nhóm theo review: header_timeout/pool_full/idle_30s/drain_90s/other-missing; không đếm warning+end hai lần, recovered-known và unknown trước baseline báo riêng. T5.85 bật/tắt vẫn UNRUN điền lúc chạy.
+- **Lệnh T5.89 chưa có**, đã để nguyên trong docs; chờ QA bàn giao hash/lệnh mới điền, không suy CLI hoặc tự đọc DB/log thật. **Soát chữ T5.83 vẫn chờ frontend gửi hash**; chưa review WIP hoặc xác nhận tính năng đã gộp.
+- Đọc soát và git diff --cached --check đạt; worktree sạch, 0đ, không test/app/API/GPU/Firefox. Tiếp gửi lead hash 4e45298, nhắc QA lệnh khi sẵn sàng; khi có T5.83 soát source với ui-copy 25 và gửi danh sách file:dòng cũ→mới. Kiểm docs: git show --check 4e45298.
 
 ## Khung kết quả G2 bù xong; chờ hash T5.83 để soát chữ
 

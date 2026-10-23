@@ -261,3 +261,8 @@
 
 - 2026-10-23 15:30:16 +0700 — XONG phần 1 việc lead 15:25: ed8dd9b2ea5897438f4d0dca2a53eef8907431b1, chỉ g2-result.md thêm mục 8 (147 dòng thêm, 0 dòng xóa), giữ nguyên mục 1–7/buổi cũ. Mọi kết quả mới UNRUN; đủ 30 thẻ/5 lượt phụ, calibration/hội thoại JSON/schema nội dung 1 chấm tay/mốc tiền 2, unknown theo lý do, trạng thái T5.85 ghi khi chạy. git diff --cached --check đạt; 0đ.
 - 2026-10-23 15:30:16 +0700 — CHỜ đầu vào phần 2: chưa nhận hash T5.83 từ frontend nên chưa thể soát chữ bản bàn giao với ui-copy 25. Đã nhắn frontend gửi hash khi sẵn sàng; không review hoặc tuyên bố đúng từ WIP. Không test/app/API/GPU/Firefox.
+
+- 2026-10-23 15:36:39 +0700 — BẮT ĐẦU docs nháp lead 15:34: g2-retake bước 11/g2-result mục 8 theo review main523f4e6; cổng sạch T5.89 trước shutdown/usage-after, từng request unknown. Chưa có lệnh QA thì ghi nguyên “lệnh T5.89 chưa có”; phần soát chữ T5.83 vẫn chờ hash. 0đ.
+
+- 2026-10-23 15:38:10 +0700 — XONG nháp lead 15:34: 4e45298a30faca545e153744f4dc860c02e62271, chỉ g2-retake bước 11/g2-result mục 8 theo 523f4e6. Dừng phiên → giữ máy chủ sống → T5.89 chứng minh pending rỗng/reserved 0 cả buổi → shutdown sạch → usage-after/ledger; từng request unknown, recovered-known riêng. Ghi “lệnh T5.89 chưa có”, chờ QA. Diffcheck đạt/worktree sạch, mọi số mới UNRUN/buổi cũ nguyên; 0đ.
+- 2026-10-23 15:38:10 +0700 — CHỜ đầu vào: lệnh/hash T5.89 và hash frontend T5.83 để điền lệnh/soát chữ ui-copy 25; chưa chạy hoặc review WIP.

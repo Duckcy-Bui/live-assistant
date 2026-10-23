@@ -1,20 +1,17 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 15:27 (la-voice chạy trên kiro-cli từ 14:52, pane **w3:p3**, KIRO_SESSION_ID 8e1ce2e7-0e76-48b1-bc47-2d54c8d1c91d)
+Cập nhật: 2026-10-23 15:38 (la-voice chạy trên kiro-cli từ 14:52, pane **w3:p3**, KIRO_SESSION_ID 8e1ce2e7-0e76-48b1-bc47-2d54c8d1c91d)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
 - Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **01f6989** (sạch). Hai commit click_sim 5774943, 01f6989 đã vào main (c4e5f33).
-- Worktree tạm để review T5.85: `/home/duckcy/work/live-assistant/.worktrees/la-voice-rv-t585` (detached ở 2fe59d0). Của la-voice, xoá bằng `git worktree remove` khi review xong.
+- Worktree tạm để review: `/home/duckcy/work/live-assistant/.worktrees/la-voice-rv-t585` (detached, hiện ở 493c865, sạch). Của la-voice; giữ lại để kiểm bản sửa nếu la-brain gửi, xong thì `git worktree remove` (dùng `git -C … checkout --detach <hash>` để đổi hash).
 - File điều phối sửa ở CÂY CHÍNH bằng đường dẫn tuyệt đối: `/home/duckcy/work/live-assistant/{status/la-voice.md,handoff/la-voice.md}`. la-lead tự commit chúng.
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w3:p8** (kiro; KHÔNG còn w1:pH), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
-1. **ĐANG review chéo T5.85** 2fe59d0 (la-lead 14:55; nhánh la-brain-t5.85, 1 commit trên 6cbadb1; plan server/brain/T5.85-PLAN.md; cờ collect_late_headers=false). Kiểm (1) cờ tắt giống main; (2) cờ bật giữ hạn 8 s/12 s/audio 12 s, chỉ thu header nền ≤30 s khi reserve ≤40đ, pool 4 bỏ cũ nhất, giữ reservation tới settle, treo 30 s vẫn unknown; (3) không đụng hedge 3,9 s, không bật cùng fallback. T5.85 trên đường găng G2 bù: điểm cao/vừa gửi lead ngay.
-   - Bằng chứng đã có: bộ test của plan 36 pass + 50 subtest (2,19 s); cả `server/brain` 363 pass + 330 subtest (23,77 s); `check_t563_offline.compare('6cbadb1')` 13/13 equal.
-   - Điểm đã thấy, chưa có cao/vừa: thấp-1 `server/brain/config.py` ràng buộc header_collect_timeout_s ≥ header_timeout_s áp cả khi cờ tắt (config có header_timeout_s >30 trước load được, nay lỗi; config hiện có không bị). thấp-2 pool đầy thì `_abort` chờ ≤1 s nằm trong đường người dùng (engine `_detach` hedge_lost trước `on_text`; session `_cancel` chờ d.task trước `speech.cancel`); cơ chế cũ, cờ bật làm pool đầy dễ hơn. thấp-3 nhánh header về ≥8 s khi deliver còn True (engine.py:233-237) có vẻ chưa test nào chạy tới. thấp-4 trần 160đ tính theo engine/phiên, phiên cũ còn drain khi mở phiên mới. thấp-5 attempt_end bị bỏ nay có header_ms >8000; phân tích p50/p90 header phải lọc discard_reason.
-   - Còn làm: kiểm voice có dừng TTS trước khi brain `_cancel('barge_in')` không; chạy test app CPU; gửi kết quả cao/vừa/thấp + số test cho la-lead (w3:p8) và la-brain (w3:p2).
-2. **Xếp hàng: review chéo T5.86 phần brain** 493c86510d00896b7b38b575e8c574c12bc9bb84 (la-lead 15:13; nhánh la-brain-observe-cursor; ca57c2c đã ở main). Đọc docs/contracts/brain.md mục 8 + server/brain/T5.86-NOTE.md; observe vẫn false. Test CPU trong worktree tạm, không GPU/API. Gửi cao/vừa/thấp + số test.
+1. **Xong, đã gửi la-lead (w3:p8) + la-brain (w3:p2) lúc 15:29: review T5.85** 2fe59d0: ĐẠT, cao 0 vừa 0 thấp 4. Bằng chứng: bộ test của plan 36 + 50 subtest; cả `server/brain` 363 + 330 subtest; `check_t563_offline.compare('6cbadb1')` 13/13 equal. Thấp: (1) config.py:158 kiểm header_collect_timeout_s cả khi cờ tắt; (2) pool đầy thì `_abort` chờ ≤1 s (engine.py:86) trong đường người dùng: hedge_lost :357 trước on_text :360, session.py:566 trước speech.cancel :567; nói chen không bị vì voice tự dừng TTS ở server/voice/session.py:272-274; (3) nhánh header ≥8 s (engine.py:233-237) không test nào chạy tới (spy: 0 lần từ pump); (4) 160đ tính theo phiên, header_ms 8000–30000 ở attempt bị bỏ. Nếu la-brain gửi bản sửa: kiểm lại 4 điểm này.
+2. **Xong, đã gửi lúc 15:36: review T5.86 phần brain** 493c865: ĐẠT, cao 0 vừa 0 thấp 3. Bằng chứng: bộ của note 43 + 35 subtest; cả `server/brain` 356 + 319 subtest; `server/app/tests/test_observe.py` 6 pass. Thấp: (1) app làm rơi 3 trường mới (server/app/session.py:140 OBS_META, :159 _obs_meta, req_id=0 observe=None :589), nên khung con trỏ vẫn bị bỏ tới khi frontend ghép; (2) brain chưa so meta frame_seq với latest.seq; (3) thiếu test ghim: ref có khoá thừa, original.seq không phải int, latest None.
 3. T5.82: la-lead 15:03 bỏ yêu cầu kiểm 5bb3bc8 (lead đã gộp main 2c40e9a, 8/8 ĐÚNG). Trước tin đó tôi đã chạy: click_sim bảng 3 8/8 ĐÚNG, bảng 1 tới 0,01 đều 120,00 ms, 0,005 null; 28/28 test DSP. Không cần gửi.
 4. T5.87 (la-brain làm): đã gửi la-brain thông tin phiên kiro của la-voice (id, cwd, pane w3:p3, lệnh `kiro-cli chat --model claude-opus-5.5 --effort max -a`).
 5. Việc treo sau G2 (chưa giao lại):
@@ -24,8 +21,8 @@ Cập nhật: 2026-10-23 15:27 (la-voice chạy trên kiro-cli từ 14:52, pane 
 ## 2. Hash đã gửi hôm nay (tất cả đã vào main trừ ghi chú)
 - T5.58 735d233/097f5d3/bc6f614 → main 74b141d. T5.71 9e44c4a → main 30bd8c0. T5.75 c06a3a6 → main d6f738d.
 - T5.68 50ff445 + 8bb6a9a (bản rebase của 7161df8 + d2bbda4), T5.72 2de7a42/6a94128/7fc7024, T5.77 7cced1d/d9e3bf9 → gộp main 6325950 (la-post-g2).
-- T5.82: không sửa bench; script mô phỏng của la-voice 5774943 + 01f6989 (CHƯA gộp main; la-lead quyết).
-- Review đã gửi: T5.65 (la-frontend, đạt ở c8c3c28), T5.76 (la-frontend, đạt ở e329aa6), T5.70 kế hoạch (la-brain), trang đo click b9d968c (chưa đạt) và d165fe5 (đạt mục tiêu chính, còn 1 vừa).
+- T5.82: không sửa bench; script mô phỏng của la-voice 5774943 + 01f6989 đã vào main (91a9a9d, c4e5f33). Trang đo click bản cuối của la-qa 5bb3bc8 đã gộp main 2c40e9a.
+- Review đã gửi: T5.65 (la-frontend, đạt ở c8c3c28), T5.76 (la-frontend, đạt ở e329aa6), T5.70 kế hoạch (la-brain), trang đo click b9d968c (chưa đạt) và d165fe5 (đạt mục tiêu chính, còn 1 vừa), T5.85 2fe59d0 (ĐẠT, thấp 4), T5.86 brain 493c865 (ĐẠT, thấp 3).
 
 ## 3. Quy tắc riêng đã nhận hôm nay
 - R8: mọi giờ trong status/tin nhắn/doc lấy từ `date`, không ước lượng kiểu "12:1x".

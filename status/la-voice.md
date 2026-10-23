@@ -206,3 +206,5 @@
 2026-10-23 14:57 nhận la-lead 14:55: review T5.85 2fe59d0 (worktree tạm la-voice-rv-t585) và kiểm lại trang đo click la-qa 5bb3bc8 bằng click_sim; CPU, không GPU/8770/API
 2026-10-23 15:30 review T5.85 2fe59d0 xong: ĐẠT, cao 0 vừa 0 thấp 4 (config kiểm cả khi cờ tắt; pool đầy chờ ≤1 s trong đường người dùng; nhánh header ≥8 s chưa có test; 160đ theo phiên + header_ms bị bỏ). brain 363+330 subtest, plan 36+50, off-eq 13/13 với 6cbadb1; đã báo la-lead và la-brain
 2026-10-23 15:30 bắt đầu review chéo T5.86 phần brain 493c865 (nhánh la-brain-observe-cursor), CPU worktree tạm
+2026-10-23 15:38 review T5.86 brain 493c865 xong: ĐẠT, cao 0 vừa 0 thấp 3 (app OBS_META làm rơi 3 trường mới nên khung con trỏ vẫn bị bỏ tới khi frontend ghép; brain chưa so frame_seq; thiếu 3 ca test nhỏ). note 43+35 subtest, brain 356+319, app observe 6; đã báo la-lead và la-brain. Chờ việc tiếp
+2026-10-23 15:40 bắt đầu kiểm lại bản sửa T5.85 9596b5d (la-brain, nhánh la-brain-t5.85-g2, cờ bật cho G2 bù) theo 4 điểm thấp đã báo 15:29; CPU worktree tạm
