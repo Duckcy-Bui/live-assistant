@@ -182,3 +182,4 @@
 2026-10-23 13:41 T5.72 review: thêm 7fc7024 (test + chú thích rủi ro '3 100'); bộ gom sau G2: 2de7a42, 6a94128, 7fc7024; đã báo la-lead
 2026-10-23 13:46 nhận lệnh dừng cho G2 hỏi đáp (la-lead 13:46): không có tiến trình nào của la-voice đang chạy; chỉ đọc file và viết docs tới khi la-lead báo xong
 2026-10-23 14:00 review đoạn đầu kế hoạch T5.70 (chỉ đọc): mốc khớp kèm 3 lưu ý; không đo 25→10 cùng lúc, đề nghị ghi giờ từng delta để tính 25→10 offline 0đ; đã báo la-lead và la-brain
+2026-10-23 14:06 bắt đầu sửa conftest has_gpu (CUDA_VISIBLE_DEVICES rỗng/-1 thì skip test gpu); chỉ test CPU

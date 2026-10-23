@@ -247,3 +247,4 @@
 - 14:05 chủ dự án cho biết đã chia sẻ CẢ MÀN HÌNH (không phải cửa sổ mẫu) → sai lệch riêng tư G2-05, hỏi chủ dự án có nội dung riêng tư không; con trỏ vẫn không thấy.
 - 14:06 usage-after-2 14:06:11: shop Δ 252,04đ ổn định (giống 14:02); ledger Δ 380,47 (known 229,85 + unknown 150,62, 5 request). diff_pct 50,95% → G2-03 KHÔNG đạt theo luật (không trừ unknown); known-only lệch 22,19đ (8,8%). File: data/acceptance/g2-20261023-134558/cost-diff-2.json.
 - 14:06 nới máy yên (CPU được, GPU/8770 chờ chủ dự án tắt máy chủ). Giao voice T5.75, frontend T5.74 sau con trỏ, po nhắc chọn cửa sổ.
+- 14:07 con trỏ: Firefox có vẽ con trỏ (PipeWire metadata + DesktopAndCursorComposer); lỗi ở trang frame-diff 80 px/1% → khung cũ. Giao frontend T5.76 so theo ô + log frame_fresh.
