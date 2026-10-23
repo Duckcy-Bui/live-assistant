@@ -151,3 +151,4 @@
 - 2026-10-23 12:15 sửa doc T5.45 theo la-lead: bỏ chữ nghe được, chỉ giữ cặp từ sai ngắn; amend 13db670
 - 2026-10-23 12:15 doc T5.45 sửa xong (0bb728f, amend); đã báo la-lead. Tiếp T5.42 offline
 - 2026-10-23 12:15 T5.42/T5.48 phần voice offline: nhận tts_stop_timing ghi vào timing của lượt
+- 2026-10-23 12:17 T5.42 offline + T5.48 voice xong (f2564e5); đã báo la-lead, la-frontend. Bắt đầu T5.49

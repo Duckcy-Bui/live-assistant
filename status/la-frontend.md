@@ -111,3 +111,4 @@
 2026-10-23 12:12 bắt đầu T5.48 (mốc im tiếng khi tts_stop, đo nói chen GĐ3), offline, chỉ unit JS.
 2026-10-23 12:16 T5.48 xong phần trang/app: 43d7a10 (unit JS 62 pass, pytest test_do_noi_chen 3 pass không mở cổng); chưa thử Firefox (máy yên).
 2026-10-23 12:16 T5.48 sửa review: 80f28cd (comment AEC, test ctx null; unit 63 pass).
+2026-10-23 12:17 bắt đầu T5.49 (cảnh báo mức thu micro ≠ 0.50 lúc Bắt đầu phiên), offline.

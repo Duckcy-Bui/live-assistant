@@ -161,3 +161,4 @@
 - 12:14 gộp T5.45 code cec7227 (42 pass có GPU, 8770 tắt). Doc chờ bỏ bản ghi giọng. Đóng 2 shell chết w3:p1/w3:p5 (la-po/la-qa chạy ở tab t2/t3).
 - 12:16 cron: 5/5 working (voice T5.42/T5.48 offline, brain T5.47, po T5.46 + bổ sung T5.45, qa T5.41 WIP, frontend T5.48). Chờ chủ dự án: micro 50%, đọc lại WER, G2 hỏi đáp.
 - 12:16 review T5.48 43d7a10 đạt (nit comment AEC); gộp cùng T5.44 sau smoke G2.
+- 12:18 gộp T5.42 voice (cec0168+43bea79, 65 pass CPU). Giao la-frontend T5.50 log lượt JSONL cho QA trước G2.
