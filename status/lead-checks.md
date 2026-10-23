@@ -521,3 +521,4 @@
 - 21:35 cron: po rảnh → rà trạng thái TASKS.md; còn lại đang chạy.
 - 21:36 voice trace edge 3093190 (O_NONBLOCK, bắt OSError, echo 13, voice 407 not gpu); qa kiểm lại chuỗi tới 3093190.
 - 21:36 frontend T5.86 rebase la-frontend-t5.86c HEAD 7b3c966 (web 193, app 176, smoke-ws 142, a11y 27, mini 29); gộp sau buổi bù.
+- 21:37 frontend dọn 13 worktree đã gộp; cho gỡ thêm t5.74/t5.86 (WIP đã bị thay, nhánh giữ); giữ t5.86b/c.

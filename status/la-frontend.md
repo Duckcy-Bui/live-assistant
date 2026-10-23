@@ -194,3 +194,11 @@
 2026-10-23 21:27 câu ô Nhìn la-po trùng code 9b55397, không cần commit; chờ voice review rồi lead gộp
 2026-10-23 21:27 la-ui-2 9b55397: voice ĐẠT 0 điểm, po chốt câu; báo lead sẵn sàng gộp
 2026-10-23 21:31 la-ui-2 đã gộp main fb58361; chờ phản hồi chủ dự án về UI, không có việc mới
+2026-10-23 21:36 T5.86 rebase nhánh la-frontend-t5.86c: HEAD 7b3c9668e8efbd4736a931e021fea22f578eefdd (node 193/0, pytest app 176 passed in 69.40s (0:01:09), ws 142/142 đạt, a11y 27/27 đạt, mini 29/29 đạt); gộp sau buổi bù
+2026-10-23 21:37 dọn worktree theo lead 21:31 (git worktree remove, không --force, không xoá nhánh; gỡ symlink .venv trước):
+  ĐÃ GỠ (status sạch, git cherry main không còn '+'): la-frontend-g2-aux, la-frontend-g2-batch, la-frontend-g2-chep,
+    la-frontend-t5.76, la-frontend-t5.76-r, la-frontend-t5.78, la-frontend-t5.83, la-frontend-t5.83b, la-frontend-t5.83c,
+    la-ui, la-ui-2, la-post-g2; la-frontend-t5.57 (một '+' 5c8431c, đã có bản pick -x trên main là 1e9973d).
+  GIỮ: la-frontend-t5.74 ('+' f7d3866 không có bản pick -x; main có bản gộp kiểu squash 67b9cc0, lead xem);
+    la-frontend-t5.86 ('+' bdd3ffe là WIP cũ, đã thay bằng 2f9b792); la-frontend-t5.86b và la-frontend-t5.86c (T5.86 chờ gộp).
+  Không đụng worktree của la-voice: la-ui-mini, la-ui-mini-mau, la-ui-mini-mic, la-ui-settings.

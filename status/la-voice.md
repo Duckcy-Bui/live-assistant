@@ -300,3 +300,4 @@
 - 21:27 review la-ui-2 aee36bb + 9b55397
 - 21:27 review la-ui-2 aee36bb+9b55397 ĐẠT (190/190). Chờ việc.
 - 21:30 T1.1 R5 697609a (12 + 406 passed). Chờ việc.
+- 21:36 T1.1 I/O trace 3093190 (13 + 407 passed). Chờ việc.
