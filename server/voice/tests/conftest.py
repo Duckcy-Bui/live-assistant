@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -31,7 +32,24 @@ def manifest():
     return json.loads((FIX / 'manifest.json').read_text())
 
 
+def gpu_hidden(env=os.environ) -> bool:
+    """T5.75: CUDA_VISIBLE_DEVICES rỗng hoặc -1 nghĩa là người chạy cố ý giấu GPU (vd lúc máy yên): coi như không có."""
+    v = env.get('CUDA_VISIBLE_DEVICES')
+    return v is not None and v.strip() in ('', '-1')
+
+
 def has_gpu() -> bool:
+    if gpu_hidden():
+        return False
     if not shutil.which('nvidia-smi'):
         return False
     return subprocess.run(['nvidia-smi', '-L'], capture_output=True).returncode == 0
+
+
+def pytest_collection_modifyitems(config, items):
+    """Test @pytest.mark.gpu tự bỏ qua khi không có GPU (kể cả khi GPU bị giấu), trước khi fixture nào nạp model."""
+    gpu_items = [it for it in items if it.get_closest_marker('gpu')]
+    if gpu_items and not has_gpu():
+        why = pytest.mark.skip(reason='không có GPU hoặc CUDA_VISIBLE_DEVICES rỗng/-1')
+        for it in gpu_items:
+            it.add_marker(why)
