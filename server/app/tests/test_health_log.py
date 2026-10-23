@@ -271,3 +271,14 @@ def test_summarize_tong_hop_toan_khoang_khong_chia_ngay():
     # có now_ms: nhịp gần đây thì coi là đang chạy và phiên tính tới now
     r = health_report.summarize(ds, now_ms=_ms("2026-10-25 00:12:00"))
     assert (r["still_running"], r["open_runs"], r["session_list"][1]["end"], r["session_list"][1]["active_s"]) == (1, 0, "running", 120.0)
+
+
+def test_ngay_khong_co_log_bao_ro_khong_ket_luan(tmp_path):
+    r = health_report.report_day(tmp_path, "2026-10-23", now_ms=_ms("2026-10-23 12:00:00"))
+    assert r["no_data"] is True and r["unclean_restarts"] == 0
+    assert "chưa có log sức khoẻ" in health_report.text(r) and "không có nghĩa là không có lỗi" in health_report.text(r)
+    # lần chạy kéo dài qua cả ngày mà ngày đó không có dòng nào (vd chỉ có nhịp ở ngày khác) vẫn không phải no_data
+    _ghi(tmp_path, [_ev("server_start", "2026-10-22 23:00:00", "r1", boot_id="b1", heartbeat_s=60),
+                    _ev("server_stop", "2026-10-24 01:00:00", "r1")])
+    r = health_report.report_day(tmp_path, "2026-10-23", now_ms=_ms("2026-10-24 12:00:00"))
+    assert (r["no_data"], r["server_up_s"], r["heartbeat_gaps"]) == (False, 86400.0, 1)

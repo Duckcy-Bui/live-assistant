@@ -210,7 +210,9 @@ def summarize_day(events: list[dict], tl: dict, day: str, bad_lines: int = 0) ->
     unclean = [u for u in tl["unclean"] if d0 <= u["restart_at"] < d1]
     gaps = [g for g in tl["gaps"] if overlap_s(g["from_at"], g["to_at"], d0, d1) > 0]
     return {
-        "day": day, "events": len(trong), "bad_lines": bad_lines,
+        # no_data: ngày không có sự kiện nào (chưa có máy chủ ghi log, hoặc máy chủ chưa chạy bản có T5.56): các số 0
+        # bên dưới KHÔNG có nghĩa là 0 lỗi/0 khởi động lại.
+        "day": day, "events": len(trong), "no_data": not trong and not runs, "bad_lines": bad_lines,
         "server_starts": ev["server_start"], "server_stops": ev["server_stop"], "heartbeats": ev["heartbeat"],
         "unclean_restarts": len(unclean), "crashes": sum(u["kind"] == "crash" for u in unclean),
         "reboots": sum(u["kind"] == "reboot" for u in unclean), "unclean_list": unclean,
@@ -242,6 +244,10 @@ def gio(s: float) -> str:
 
 
 def text(r: dict) -> str:
+    if r.get("no_data"):
+        return (f"{r['day']}: chưa có log sức khoẻ cho ngày này"
+                + (f" ({r['bad_lines']} dòng hỏng)" if r["bad_lines"] else "")
+                + ". Không kết luận được gì; các số 0 không có nghĩa là không có lỗi.")
     dong = [f"{r['day']}: {r['events']} sự kiện" + (f", {r['bad_lines']} dòng hỏng" if r["bad_lines"] else ""),
             f"  máy chủ: khởi động {r['server_starts']}, dừng sạch {r['server_stops']}, khởi động lại không sạch "
             f"{r['unclean_restarts']} (tiến trình chết {r['crashes']}, máy khởi động lại {r['reboots']}); "
