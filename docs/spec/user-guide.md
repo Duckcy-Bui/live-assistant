@@ -125,6 +125,8 @@ Hai lệnh đầu tạm dừng/tiếp tục nghe hoặc nhìn. Lệnh cuối ch�
 
 Tiền gồm các lần dự phòng và soạn nền đã bỏ, kể cả chưa nghe tiếng. Trần soạn nền **40đ/bốn bản mỗi lượt**; trần phát triển **20.000đ/ngày cả team**, cảnh báo 16.000đ. Chạm trần thì phiên vẫn bật nhưng không gọi trả tiền mới; vẫn dùng được tạm dừng/Dừng phiên. Không tăng trần hoặc gửi liên tục để thử lại. Dừng/hủy không hoàn lại phí đã phát sinh; yêu cầu đã gửi có thể còn được xử lý để ghi đủ tiền, không phát lại kết quả cũ.
 
+**Thu tiền ở nền đã bật (L-52):** khi shop chưa trả phản hồi ban đầu, app có thể chờ ở nền tới mốc **30 giây từ lúc gửi** để lấy số liệu tiền. Tối đa **4 yêu cầu nền cùng lúc**, giữ chỗ **≤40đ mỗi yêu cầu, ≤160đ mỗi phiên**, vẫn nằm trong trần ngày; thiếu số tiền cuối thì giữ là chưa xác định. Hạn chờ trả lời vẫn **8 giây**; chỉ khi nhóm nền đầy mới có thể chậm thêm **tối đa 1 giây**.
+
 **Cảnh báo cố định trên thanh trạng thái:**
 
 | Mức tiền ngày | Câu trên trang và việc cần biết |

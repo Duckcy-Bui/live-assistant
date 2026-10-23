@@ -34,6 +34,8 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 | C3 | Trần API phát triển **20.000đ/ngày** cho cả team; 80% cảnh báo, 100% chặn khoản trả tiền mới. API chỉ chạy khi **la-lead cấp GO riêng, có trần cho lần chạy**, mỗi lúc một lần (L-43). Sang ngày mới không tự có GO. Chạm trần thì phiên vẫn bật; câu báo cục bộ và giọng trong máy 0đ vẫn dùng được, không mở lại khoản trả tiền (L-34/L-47) |
 | C4 | Gemini Live là phương án GĐ5; 18–21 nghìn/giờ là ước tính ban đầu, chưa đo. Chưa triển khai hoặc cam kết chi phí |
 
+**L-52 — thu tiền ở nền:** đã bật T5.85. Yêu cầu chưa có phản hồi ban đầu được chờ ở nền tới mốc **30 giây từ lúc gửi** để lấy số liệu tiền; tối đa **4 yêu cầu cùng lúc**, giữ chỗ **≤40đ/yêu cầu, ≤160đ mỗi phiên**, vẫn tính trong trần ngày. Hạn chờ trả lời phía người dùng vẫn **8 giây**; khi nhóm yêu cầu nền đầy, lượt hỏi có thể chậm thêm **≤1 giây**. Chưa có số tiền cuối vẫn giữ là chưa xác định, không ghi 0đ.
+
 **Tiền trên key dùng chung tối 22/10:** theo L-36 lúc **22:33**, từ 18:40 ghi nhận khoảng **17.450đ**, tương đương **87%** trần 20.000đ. Chưa tách được tiền riêng của Live Assistant hoặc chốt cuối ngày. Không cộng lại các khoản dưới đây vào tổng này.
 
 | Sự cố | Đã biết và còn chưa rõ |
