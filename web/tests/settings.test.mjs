@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { thayDoi, chuApDung, nhanModel } from '../settings.js';
+import { thayDoi, chuApDung, nhanModel, modelChoChon } from '../settings.js';
 
 test('thayDoi chỉ gửi khoá khác giá trị máy chủ; null = về mặc định', () => {
   const dang = { tts_voice: null, inhibit: 'suspend', voice_commands: false };
@@ -22,4 +22,11 @@ test('T4.88: nhãn model lấy tiền ước tính của máy chủ; model chưa
   assert.equal(nhanModel({ name: 'X', available: false, reason: 'khac' }), 'X — chưa dùng được: chưa sẵn sàng');
   assert.equal(nhanModel({ name: 'X', available: true, est_vnd_per_turn: null }), 'X — chưa ước tính được tiền');
   assert.equal(chuApDung({ light_model: 'pending' }, ['light_model']), 'Đã lưu cài đặt. Model trả lời chưa có hiệu lực ở phiên này.');
+});
+
+test('T5.57: model chỉ dùng làm nguồn dự phòng không vào ô chọn model lượt thường', () => {
+  const ds = [{ id: 'a', name: 'Haiku 4.5', available: true }, { id: 'b', name: 'Model B', available: false, reason: 'fallback_only' },
+    { id: 'c', name: 'Haiku 5.5', available: false, reason: 'no_key' }];
+  assert.deepEqual(modelChoChon(ds).map((m) => m.id), ['a', 'c']);
+  assert.deepEqual(modelChoChon(undefined), []);
 });

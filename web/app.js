@@ -1168,10 +1168,11 @@ const ketNoi = new KetNoi({
         dem.xong++;
         bangTien.xongLuot(m.turn);
         // T5.57: nguồn của lượt vừa xong; lượt thường (không có trường nguồn) xoá dấu cũ, không mang sang.
-        if (nguonDangThu?.turn === m.turn) nguonDangThu = null;
-        nguonCuoi = 'fallback_tried' in m || 'answered_provider_is_fallback' in m
-          ? { answeredFallback: m.answered_provider_is_fallback === true, tried: m.fallback_tried === true,
-            answered: typeof m.answered_provider === 'string', name: m.fallback_provider_name ?? null }
+        const daThu = nguonDangThu?.turn === m.turn;
+        if (daThu) nguonDangThu = null;
+        nguonCuoi = 'answered_provider_is_fallback' in m
+          ? { answeredFallback: m.answered_provider_is_fallback === true, tried: daThu,
+            answered: typeof m.answered_provider === 'string', name: null }
           : null;
         veModel();
         if (m.interrupted) dem.biNgat++;
@@ -1252,7 +1253,7 @@ const ketNoi = new KetNoi({
         thongBao(chu);
         dem.notice = [...(dem.notice ?? []), m.code].slice(-20);
         if (m.code === 'llm_provider_fallback' && typeof m.turn === 'number') {
-          nguonDangThu = { turn: m.turn, name: m.provider_name ?? null };
+          nguonDangThu = { turn: m.turn, name: null };   // không hiện id nguồn (provider)
           veModel();
         }
         if (mucTheoThongBao(m.code)) {

@@ -13,6 +13,9 @@ export function nhanModel(m) {
   return typeof m.est_vnd_per_turn === 'number' ? `${m.name} — khoảng ${dongUocTinh(m.est_vnd_per_turn)}/lượt` : `${m.name} — chưa ước tính được tiền`;
 }
 
+// T5.57: model chỉ dùng làm nguồn dự phòng (reason fallback_only) không phải lựa chọn cho lượt thường.
+export const modelChoChon = (ds) => (ds ?? []).filter((m) => m.reason !== 'fallback_only');
+
 // Các khoá đổi so với giá trị máy chủ đang dùng. Chọn "Theo cấu hình" (giọng rỗng) = null: về mặc định của config.toml.
 export function thayDoi(dangDung, chon) {
   const out = {};
@@ -54,7 +57,7 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     selM.textContent = '';
     const macDinh = (st.models ?? []).find((m) => m.id === st.defaults?.light_model);
     selM.append(new Option(macDinh ? `Theo cấu hình (${macDinh.name})` : 'Theo cấu hình', ''));
-    for (const m of st.models ?? []) {
+    for (const m of modelChoChon(st.models)) {
       const o = new Option(nhanModel(m), m.id);
       o.disabled = !m.available;
       selM.append(o);

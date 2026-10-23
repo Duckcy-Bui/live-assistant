@@ -232,9 +232,11 @@ Máy chủ coi như một lượt đã chốt, và trả `user_text` với `fina
 - Nguồn LLM của lượt (T5.57; chỉ gửi khi bật `[brain.fallback_provider]`, cùng nghĩa với `cost.last` ở mục 4.8):
   - `answered_provider`: id nguồn của attempt thắng, tức attempt đã tạo câu trả lời; `null` nếu không có câu trả lời.
   - `answered_provider_is_fallback`: `true` khi câu trả lời do nguồn dự phòng tạo; `false` khi do nguồn chính; `null` khi không có câu trả lời.
-  - `fallback_tried`: lượt đã bắt đầu thử nguồn dự phòng hay chưa.
-  - `fallback_provider_name`: tên được phép hiện, hoặc `null`.
-  - Trang (ui-copy 23): mục Model trên thanh trạng thái ghi "Nguồn của lượt vừa rồi: {tên} (dự phòng)" khi `answered_provider_is_fallback === true`. Ghi "Lượt vừa rồi đã thử nguồn dự phòng[: {tên}]" khi `fallback_tried === true` mà lượt không có câu trả lời (`answered_provider === null`). Nguồn chính trả lời sau khi đã thử dự phòng thì không ghi gì thêm.
+  - Trang (ui-copy 23), mục Model trên thanh trạng thái:
+    - từ notice `llm_provider_fallback` của lượt đang chạy tới khi có `assistant_done`: "Đang thử nguồn dự phòng";
+    - `answered_provider_is_fallback === true`: "Nguồn của lượt vừa rồi: nguồn dự phòng";
+    - đã nhận notice của lượt mà `answered_provider === null`: "Lượt vừa rồi đã thử nguồn dự phòng". Notice bị giới hạn 1 lần mỗi 60 s mỗi phiên, nên lượt thử mà không có notice thì không hiện câu này; dấu chính của lượt vẫn là `answered_provider_is_fallback`;
+    - nguồn chính trả lời (kể cả sau khi đã thử dự phòng), lượt thường hoặc cờ tắt: không ghi gì thêm.
 - `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
 - `timing` dùng tên mốc L-14, đều theo **đồng hồ máy chủ**. Mốc nào chưa có thì để `null`. `tts_first_byte_ms` là lúc tầng /ws ghi gói TTS_OUT đầu tiên của lượt xuống socket. Độ trễ cảm nhận theo L-14b do la-qa tính, không tính ở đây.
 
@@ -354,9 +356,8 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
   - Chỉ gửi khi `[brain.fallback_provider].enabled = true`; cờ tắt thì không có các khoá này:
     - `provider`: id nguồn của attempt THẮNG, tức attempt đã tạo câu trả lời của lượt; `null` khi lượt không có câu trả lời;
     - `provider_is_fallback`: `true` khi attempt thắng thuộc nguồn dự phòng, `false` khi thuộc nguồn chính, `null` khi không có câu trả lời. Lượt thử dự phòng mà thất bại thì không phải `true`;
-    - `fallback_tried`: `true` khi lượt đã bắt đầu ít nhất một attempt ở nguồn dự phòng (đã giữ chỗ và gửi), kể cả khi attempt đó lỗi hoặc bản soạn bị bỏ;
-    - `fallback_provider_name`: tên nguồn dự phòng máy chủ cho phép hiển thị (từ config đã duyệt), hoặc `null`. Không phải tên model, nhóm giá, đường dẫn key hay URL. Mã thử nghiệm như `fixture_backup` thì là `null`.
-  - Trang chỉ dựa vào các cờ trên, không tự suy từ id, từ model hay từ `llm_by_provider`. Thiếu khoá thì không hiện gì thêm.
+    - lấy từ attempt được chọn của đúng bản được promote; sự kiện đến muộn không đổi nguồn thắng; thất bại sau khi đã có một phần chữ vẫn giữ nguồn của phần chữ đó (la-brain 5cfd897, CONTRACT mục 11).
+  - Trang chỉ dựa vào các cờ trên, không tự suy từ id, từ model hay từ `llm_by_provider`. Thiếu khoá thì không hiện gì thêm. Chưa có trường tên nguồn được phép hiện, nên trang dùng câu chung "nguồn dự phòng" và không hiện id nguồn (ví dụ `fixture_backup`).
   - Bảng tiền: `provider_is_fallback === true` thì cột Model thêm "· Lượt này dùng nguồn dự phòng" và dòng có `tr[data-nguon-du-phong]`. CSV có cột `nguon_llm` (`provider`) và `nguon_du_phong` (`provider_is_fallback`).
 - **Credit:** trang luôn tính `total_vnd / credit_to_vnd` (và tổng phiên/ngày/giờ cũng vậy), **không** dùng `credit_usd` trong event làm tỷ giá. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
 - **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
@@ -392,7 +393,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 |---|---|---|
 | `budget_80` | warn | Tiền ngày đạt 80% |
 | `budget_100` | error | Chạm trần. Brain thật không gửi `state budget_paused` (chỉ bản giả gửi). Câu báo 0đ vẫn đọc bằng giọng trong máy (L-47) |
-| `llm_provider_fallback` | warn | T5.57 (brain gửi, chỉ khi bật `[brain.fallback_provider]`): nguồn LLM chính lỗi, lượt đã BẮT ĐẦU thử nguồn dự phòng. Có thêm `turn`, `provider` (id) và `provider_name` (tên được phép hiện, hoặc `null`). Mỗi phiên tối đa một lần mỗi `notice_interval_s` (≥60 s). Dấu theo lượt không dựa vào notice này mà dựa vào `assistant_done`/`cost.last` (mục 4.6, 4.8). Câu chữ ui-copy 23 |
+| `llm_provider_fallback` | warn | T5.57 (brain gửi, chỉ khi bật `[brain.fallback_provider]`): nguồn LLM chính lỗi, lượt đã BẮT ĐẦU thử nguồn dự phòng. Có thêm `turn` (int) và `provider` (id nguồn đang thử; trang không hiện id này). Mỗi phiên tối đa một lần mỗi `notice_interval_s` (≥60 s). Dấu theo lượt không dựa vào notice này mà dựa vào `assistant_done`/`cost.last` (mục 4.6, 4.8). Câu chữ ui-copy 23 |
 | `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
 | `tts_fallback` | warn | TTS chuyển sang Gemini (L-12). Tầng /ws tạo từ `voice.notice provider_fallback`. `provider_fallback` chỉ là tên sự kiện nội bộ của voice, không bao giờ gửi lên trang |
@@ -714,6 +715,8 @@ Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ du
 `null` hoặc giá trị bằng mặc định = bỏ ghi đè. `request_id` 1–64 ký tự, thiếu thì `notice bad_packet`.
 
 **`settings_result`** (máy chủ → trang): `{"type": "settings_result", "request_id", "ok", "code", "message", "settings"}`. `code`: `invalid` (khoá lạ, giá trị sai, giọng không có trong danh sách), `unsupported` (đổi giọng khi `voices` là `null`), `conflict` (`expected_revision` cũ), `io_error` (không ghi được file). Đổi `inhibit` thì `keep_awake` mới được gửi **trước** `settings_result`.
+
+- T5.57: `models` có thể có model chỉ dùng làm nguồn dự phòng (`available: false`, `reason: "fallback_only"`, tên từ cấu hình nguồn dự phòng). Trang không đưa model này vào ô chọn model lượt thường; tên của nó vẫn dùng được để hiện model của lượt vừa rồi.
 
 ### 4.18 Mức thu micro (T5.49, L-20)
 **`mic_level`** (máy chủ → trang), gửi một lần sau mỗi `session_start`:
