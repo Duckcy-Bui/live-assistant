@@ -2,6 +2,8 @@
 import copy
 from pathlib import Path
 import shlex
+import tempfile
+import json
 import unittest
 from unittest.mock import patch
 
@@ -18,6 +20,10 @@ class KiroHerdr(FakeHerdr):
         super().__init__(sessions, **kwargs)
         self.resumed_id = OTHER_ID
         self.race = None
+        self.identity_changed = lambda: None
+        self.resumed_argv = {}
+        for a in self.agents:
+            if a["agent"] == "kiro": a["agent_session"] = None
 
     def call(self, *args, **kwargs):
         if args[:2] == ('pane', 'process-info') and args[-1] not in self.shells:
@@ -28,11 +34,13 @@ class KiroHerdr(FakeHerdr):
             argv = [t.executable(record)]
             if name in self.bad_flags and record['kind']=='kiro': argv += ['chat']
             if name not in self.bad_flags: argv += record['launch_args']
+            argv = self.resumed_argv.get(pane, argv)
             return {'process_info': {'shell_pid': 1, 'foreground_processes': [{'pid': 2, 'argv': argv}]}}
         if args[:2] == ('pane', 'run'):
             self.calls.append(args)
             pane, command = args[2:]
             argv = shlex.split(command)
+            self.resumed_argv[pane] = argv
             assert argv[:2] == ['kiro-cli', 'chat'] and argv.count('chat') == 1
             record = next(r for r in self.sessions['agents'].values() if r.get('pane') == pane)
             cwd = self.shell_info[pane]['cwd']
@@ -40,13 +48,13 @@ class KiroHerdr(FakeHerdr):
             self.bad_flags.clear()
             resumed = argv[argv.index('--resume-id')+1] if '--resume-id' in argv else self.resumed_id
             self.agents.append({'name': None, 'agent': 'kiro', 'pane_id': pane, 'workspace_id': 'w3',
-                                'cwd': cwd, 'agent_status': 'idle', 'agent_session': {'value': resumed}})
+                                'cwd': cwd, 'agent_status': 'idle', 'agent_session': None})
             return {}
         if args[:2] == ('agent', 'send-keys'):
             self.calls.append(args)
             a = next(a for a in self.agents if a['pane_id'] == args[2])
             if self.race == 'working': a['agent_status'] = 'working'
-            if self.race == 'session': a['agent_session']['value'] = OTHER_ID
+            if self.race == 'session': self.identity_changed()
             return {}  # Kiro Ctrl-C chưa về shell; phải kiểm lại rồi /quit.
         if args[:2] == ('agent', 'prompt') and args[-1] == '/quit':
             self.calls.append(args)
@@ -64,6 +72,12 @@ class KiroTests(unittest.TestCase):
                      launch_args=['chat', '--model', 'claude-opus-5.5', '--effort', 'max', '-a'])
         self.sessions['agents']['la-lead'].update(pane='w3:p8', cwd=str(t.ROOT))
         self.clock = Clock(); self.saves = []; self.logs = []
+        self.identities = {a['cwd']: {a['session_id']} for a in self.sessions['agents'].values() if a.get('kind') == 'kiro'}
+        def reader(pids, cwd, *, session_id=None):
+            ids = self.identities.get(cwd, set())
+            return ids if session_id is None else ids & {session_id}
+        reader_patch = patch.object(t, 'kiro_lock_sessions', side_effect=reader)
+        reader_patch.start(); self.addCleanup(reader_patch.stop)
         # Nếu test lỡ đi đường thật thì fail trước subprocess/Herdr.
         guard = patch.object(t.Herdr, 'call', side_effect=AssertionError('Cấm Herdr thật'))
         guard.start(); self.addCleanup(guard.stop)
@@ -121,6 +135,7 @@ class KiroTests(unittest.TestCase):
             with self.subTest(race=race):
                 h = KiroHerdr(self.sessions, bad_flags=('la-voice',), status='working' if race=='already_working' else 'idle')
                 h.race = race
+                h.identity_changed = lambda: self.identities.update({self.sessions['agents']['la-voice']['cwd']:{OTHER_ID}})
                 with self.assertRaises(t.Blocked): self.restore_one(h)
                 self.assertFalse(any(c[:2] in {('agent','prompt'),('pane','run')} for c in h.calls))
 
@@ -134,6 +149,7 @@ class KiroTests(unittest.TestCase):
     def test_null_id_resume_cwd_persists_returned_session(self):
         spec = self.sessions['agents']['la-voice']; spec['session_id'] = None
         h = KiroHerdr(self.sessions, missing=('la-voice',))
+        self.identities[spec['cwd']] = {OTHER_ID}
         self.restore_one(h)
         run = next(c for c in h.calls if c[:2] == ('pane','run'))
         self.assertEqual(shlex.split(run[-1])[-1], '--resume')
@@ -144,17 +160,18 @@ class KiroTests(unittest.TestCase):
         spec = self.sessions['agents']['la-voice']; spec['session_id'] = None
         self.assertIsNone(t.choose_agent('la-voice', spec, [{'name':'owner','pane_id':'w2:p9'}], 'w3'))
         h = KiroHerdr(self.sessions)
-        a = next(a for a in h.agents if a['name']=='la-voice'); a['agent_session']={'value':VOICE}
+        self.assertIsNone(next(a for a in h.agents if a['name']=='la-voice')['agent_session'])
         self.restore_one(h)
         self.assertEqual(spec['session_id'], VOICE)
         self.assertFalse(any(c[:2] == ('pane','run') for c in h.calls))
 
     def test_wrong_session_cwd_or_protected_pane_blocks_before_any_keys(self):
         for key, value in [('cwd','/other'), ('pane_id','w1:pN'), ('pane_id','w2:p3'),
-                           ('agent_session',{'value':OTHER_ID})]:
+                           ('lock_id', OTHER_ID)]:
             with self.subTest(key=key):
                 h = KiroHerdr(self.sessions)
-                next(a for a in h.agents if a['name']=='la-voice')[key] = value
+                if key == 'lock_id': self.identities[self.sessions['agents']['la-voice']['cwd']]={value}
+                else: next(a for a in h.agents if a['name']=='la-voice')[key] = value
                 with self.assertRaises(t.Blocked): self.restore_one(h)
                 self.assertFalse(any(c[:2] in {('agent','send-keys'),('pane','run'),('agent','rename')} for c in h.calls))
 
@@ -168,6 +185,7 @@ class KiroTests(unittest.TestCase):
     def test_null_id_waits_for_metadata_not_idle_alone(self):
         spec = self.sessions['agents']['la-voice']; spec['session_id'] = None
         h = KiroHerdr(self.sessions)
+        self.identities[spec['cwd']] = set()
         with self.assertRaisesRegex(t.Blocked, 'hết hạn'):
             t.wait_ready(h, 'la-voice', spec['pane'], spec, 3, sleep=self.clock.sleep, clock=self.clock,
                          save=self.save, log=self.logs.append)
@@ -177,7 +195,7 @@ class KiroTests(unittest.TestCase):
     def test_null_id_ready_requires_successful_persistence(self):
         spec = self.sessions['agents']['la-voice']; spec['session_id'] = None
         h = KiroHerdr(self.sessions)
-        next(a for a in h.agents if a['name']=='la-voice')['agent_session']={'value':VOICE}
+        self.identities[spec['cwd']] = {VOICE}
         with self.assertRaises(OSError):
             t.wait_ready(h, 'la-voice', spec['pane'], spec, 3, sleep=self.clock.sleep, clock=self.clock,
                          save=lambda: (_ for _ in ()).throw(OSError('disk full')))
@@ -196,3 +214,84 @@ class KiroTests(unittest.TestCase):
         # Không thực thi shell substitution: chỉ kiểm roundtrip của argv đã quote.
         argv=['kiro-cli','chat','--model','model $(touch NO)']
         self.assertEqual(shlex.split(shlex.join(argv)),argv)
+
+    def test_resume_id_ready_uses_exact_foreground_argv_without_herdr_session(self):
+        spec = self.sessions['agents']['la-voice']
+        h = KiroHerdr(self.sessions)
+        h.resumed_argv[spec['pane']] = ['kiro-cli', *t.resume_args(spec)]
+        self.identities[spec['cwd']] = set()  # argv chứng minh lần vừa resume.
+        t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=self.clock.sleep,clock=self.clock)
+        h.resumed_argv[spec['pane']][-1] = OTHER_ID
+        with self.assertRaises(t.Blocked):
+            t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=self.clock.sleep,clock=self.clock)
+
+    def test_existing_session_cannot_use_resume_argv_instead_of_lock(self):
+        spec = self.sessions['agents']['la-voice']
+        h = KiroHerdr(self.sessions)
+        h.resumed_argv[spec['pane']] = ['kiro-cli', *t.resume_args(spec)]
+        self.identities[spec['cwd']] = set()
+        with self.assertRaises(t.Blocked): self.restore_one(h)
+        self.assertFalse(any(c[:2] in {('agent','rename'),('agent','send-keys'),('pane','run')} for c in h.calls))
+
+    def test_null_id_multiple_matching_locks_are_blocked(self):
+        spec = self.sessions['agents']['la-voice']; spec['session_id']=None
+        self.identities[spec['cwd']] = {VOICE,OTHER_ID}
+        with self.assertRaises(t.Blocked): self.restore_one(KiroHerdr(self.sessions))
+        self.assertFalse(self.saves)
+
+
+class KiroLockTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.addCleanup(temp.cleanup)
+        self.root=Path(temp.name); self.store=self.root/'sessions'; self.proc=self.root/'proc'
+        self.store.mkdir(); self.proc.mkdir()
+        self.cwd='/home/duckcy/work/live-assistant/.worktrees/la-voice'
+        self.process(10,1,100); self.process(20,10,200); self.process(30,20,300)
+        self.record(VOICE,30,self.cwd)
+
+    def process(self,pid,parent,start,state='S'):
+        directory=self.proc/str(pid); directory.mkdir(exist_ok=True)
+        fields=[state,str(parent)]+['0']*17+[str(start)]
+        (directory/'stat').write_text(f'{pid} (kiro (fixture)) '+ ' '.join(fields))
+
+    def record(self,sid,pid,cwd):
+        (self.store/(sid+'.lock')).write_text(json.dumps({'pid':pid}))
+        (self.store/(sid+'.json')).write_text(json.dumps({'cwd':cwd}))
+        # Không được mở hội thoại, dù đúng tên phiên.
+        (self.store/(sid+'.jsonl')).mkdir(exist_ok=True)
+
+    def ids(self,expected=None):
+        return t.kiro_lock_sessions([10],self.cwd,session_id=expected,sessions_root=self.store,proc_root=self.proc)
+
+    def test_descendant_pid_and_cwd_known_and_discovery(self):
+        self.assertEqual(self.ids(VOICE),{VOICE})
+        self.assertEqual(self.ids(),{VOICE})
+        self.record(OTHER_ID,30,self.cwd)
+        self.assertEqual(self.ids(),{VOICE,OTHER_ID})
+        self.assertEqual(self.ids(VOICE),{VOICE})
+
+    def test_foreign_dead_zombie_or_bad_pid_and_cwd_rejected(self):
+        for pid,cwd in [(999,self.cwd),(True,self.cwd),(30,'/other')]:
+            with self.subTest(pid=pid,cwd=cwd):
+                self.record(VOICE,pid,cwd)
+                self.assertEqual(self.ids(),set())
+        self.record(VOICE,30,self.cwd)
+        self.process(30,20,300,'Z'); self.assertEqual(self.ids(),set())
+        self.process(30,99,300); self.assertEqual(self.ids(),set())
+
+    def test_symlink_metadata_never_follows_conversation(self):
+        path=self.store/(VOICE+'.json'); path.unlink()
+        path.symlink_to(self.store/(VOICE+'.jsonl'))
+        self.assertEqual(self.ids(),set())
+
+    def test_pid_reuse_during_ancestry_check_rejected(self):
+        original=t._process_stamp; reads=0
+        def stamp(pid,root):
+            nonlocal reads
+            if pid==10:
+                reads+=1
+                if reads>=2: return 1,999
+            return original(pid,root)
+        with patch.object(t,'_process_stamp',side_effect=stamp):
+            self.assertEqual(self.ids(),set())

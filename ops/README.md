@@ -28,9 +28,17 @@ voice/frontend là worktree được giao. Kiro lưu phiên theo cwd, nên sai c
 sẽ bị chặn trước khi chạy.
 
 Có UUID thì thêm `--resume-id <UUID>`; `session_id=null` hoặc thiếu thì thêm
-`--resume`, lấy phiên gần nhất trong đúng cwd. ID mới chỉ được giữ sau khi
-Herdr báo đúng kind/cwd, UUID hợp lệ và CLI đủ cờ; phiên vừa mở còn phải ready.
-Không thấy ID hoặc ID khác cấu hình thì báo BLOCKED, không đoán hoặc mở lại.
+`--resume`, lấy phiên gần nhất trong đúng cwd. Herdr hiện không báo `agent_session` cho Kiro, nên không dùng trường đó.
+Phiên đang sống được xác minh bằng `<id>.lock` trong `~/.kiro/sessions/cli/`:
+chỉ đọc PID, kiểm PID còn sống và là con cháu của foreground CLI trong pane,
+đối chiếu `cwd` trong `<id>.json`. Kiểm lại starttime của PID chống tái sử dụng;
+không đọc `.jsonl`, không theo symlink metadata. Không ID thì tìm lock trong
+cây tiến trình của đúng pane; nhiều kết quả hoặc thiếu bằng chứng đều BLOCKED.
+
+Sau lần vừa resume có ID, foreground argv phải có đúng `--resume-id <id>`,
+đủ launch_args, Herdr báo kind/cwd đúng và idle/done. Sau `--resume` không ID,
+phải học đúng một UUID qua lock/cây tiến trình/cwd như trên và lưu được trước
+khi báo ready. Không dùng tên agent hoặc trạng thái idle làm bằng chứng session.
 
 Đường mở dùng `herdr pane run <pane> <lệnh đã quote từng đối số>` với
 `kiro-cli chat ...`, rồi kiểm ready/ID/cwd/cờ và đặt tên. Không dùng

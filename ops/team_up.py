@@ -137,6 +137,88 @@ def cli_process(argv, spec):
     return Path(argv[0]).name == spec["kind"]
 
 
+def _metadata_json(path):
+    """Chỉ .lock/.json metadata; không mở .jsonl, không theo symlink."""
+    if path.suffix not in {".lock", ".json"}:
+        raise ValueError("Không phải metadata")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, "r") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 1024 * 1024:
+            raise ValueError("Metadata quá lớn hoặc không phải file")
+        return json.load(stream)
+
+
+def _process_stamp(pid, proc_root):
+    if type(pid) is not int or pid <= 0:
+        raise ValueError("PID không hợp lệ")
+    # comm có thể chứa khoảng trắng hoặc dấu ngoặc; trường sau ')' là state.
+    fields = (proc_root / str(pid) / "stat").read_text().rsplit(")", 1)[1].split()
+    if fields[0] == "Z":
+        raise ValueError("Tiến trình đã chết")
+    return int(fields[1]), int(fields[19])  # ppid, starttime; chống PID tái sử dụng.
+
+
+def kiro_lock_sessions(pids, cwd, *, session_id=None, sessions_root=None, proc_root=None):
+    """UUID có lock PID sống thuộc cây foreground, metadata cwd khớp. Chỉ đọc."""
+    root = sessions_root or Path.home() / ".kiro/sessions/cli"
+    proc_root = proc_root or Path("/proc")
+    roots = {}
+    for pid in pids:
+        try: roots[pid] = _process_stamp(pid, proc_root)
+        except (OSError, ValueError, IndexError): pass
+    if not roots:
+        return set()
+    if session_id is not None:
+        uuid.UUID(session_id)
+        paths = [root / (session_id + ".lock")]
+    else:
+        paths = root.glob("*.lock")
+    found = set()
+    for path in paths:
+        try:
+            candidate = str(uuid.UUID(path.stem))
+            lock = _metadata_json(path)
+            metadata = _metadata_json(root / (candidate + ".json"))
+            if not isinstance(lock, dict) or not isinstance(metadata, dict) or metadata.get("cwd") != cwd:
+                continue
+            pid = lock.get("pid")
+            chain = {}
+            for _ in range(128):
+                if pid in chain: break
+                chain[pid] = _process_stamp(pid, proc_root)
+                if pid in roots:
+                    if chain[pid] == roots[pid] and all(_process_stamp(p, proc_root) == value for p, value in chain.items()):
+                        found.add(candidate)
+                    break
+                pid = chain[pid][0]
+        except (OSError, ValueError, TypeError, IndexError, AttributeError):
+            continue
+    return found
+
+
+def verify_kiro_session(h, pane, spec, *, resumed=False):
+    info = h.call("pane", "process-info", "--pane", pane)["process_info"]
+    processes = [p for p in info["foreground_processes"] if cli_process(p.get("argv", []), spec)]
+    if len(processes) != 1:
+        raise Blocked("Kiro: không xác định được foreground CLI duy nhất")
+    process = processes[0]
+    expected = spec.get("session_id")
+    argv = process["argv"]
+    positions = [i for i, arg in enumerate(argv) if arg == "--resume-id"]
+    if positions and (len(positions) != 1 or len(argv) <= positions[0]+1 or
+                      (expected is not None and argv[positions[0]+1] != expected)):
+        raise Blocked("Kiro: argv resume-id khác sessions.json")
+    if resumed and expected and positions and flags_present(argv, spec["launch_args"]):
+        return expected
+    candidates = kiro_lock_sessions([process.get("pid")], spec["cwd"], session_id=expected)
+    if len(candidates) != 1:
+        raise Blocked("Kiro: không xác minh được lock PID/cwd/session duy nhất")
+    if positions and argv[positions[0]+1] not in candidates:
+        raise Blocked("Kiro: lock khác argv resume-id")
+    return next(iter(candidates))
+
+
 class Herdr:
     def server_ready(self, timeout_s=5):
         p = subprocess.run(["herdr", "status", "server"], capture_output=True,
@@ -248,7 +330,7 @@ def choose_agent(name, spec, agents, workspace):
     expected_id = spec.get("session_id")
     matches = [a for a in agents if a.get("name") == name or
                (expected_id is not None and sid(a) == expected_id) or
-               (spec["kind"] == "kiro" and expected_id is None and a.get("pane_id") == spec["pane"])]
+               (spec["kind"] == "kiro" and a.get("pane_id") == spec["pane"])]
     if len(matches) > 1:
         raise Blocked(name + ": có nhiều pane nhận cùng danh tính")
     if not matches:
@@ -259,13 +341,8 @@ def choose_agent(name, spec, agents, workspace):
         raise Blocked(name + ": pane bị bảo vệ")
     if a.get("workspace_id") != workspace and not (name == "la-lead" and spec["kind"] == "claude" and pane == "w1:pH"):
         raise Blocked(name + ": nằm ngoài workspace được phép")
-    if a.get("agent") != spec["kind"] or (expected_id is not None and sid(a) != expected_id):
+    if a.get("agent") != spec["kind"] or (spec["kind"] != "kiro" and sid(a) != expected_id):
         raise Blocked(name + ": sai kind hoặc session")
-    if expected_id is None:
-        try:
-            uuid.UUID(sid(a))
-        except (ValueError, TypeError, AttributeError):
-            raise Blocked(name + ": Kiro chưa báo session ID hợp lệ") from None
     if a.get("name") not in {None, name}:
         raise Blocked(name + ": pane đang có tên agent khác")
     if a.get("foreground_cwd", a.get("cwd")) != spec["cwd"]:
@@ -318,11 +395,15 @@ def register_name(h, name, spec, pane, workspace):
     current = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
     if current is None or current["pane_id"] != pane:
         raise Blocked(name + ": danh tính đổi trước khi đăng ký tên")
+    if spec["kind"] == "kiro":
+        verify_kiro_session(h, pane, spec, resumed=True)
     if current.get("name") != name:
         h.call("agent", "rename", pane, name)
         current = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
         if current is None or current.get("name") != name or current["pane_id"] != pane:
             raise Blocked(name + ": chưa xác minh tên sau đăng ký")
+        if spec["kind"] == "kiro":
+            verify_kiro_session(h, pane, spec, resumed=True)
 
 
 def saved_shell(h, name, spec, workspace, *, verified_lead=False):
@@ -357,6 +438,8 @@ def stop_idle(h, name, pane, spec, workspace, timeout, *, sleep=time.sleep, cloc
         current = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
         if current is None or current["pane_id"] != pane:
             raise Blocked(name + ": danh tính đổi trong lúc thoát")
+        if spec["kind"] == "kiro":
+            verify_kiro_session(h, pane, spec)
         locked = (spec["kind"] == "codex" and current.get("agent_status") in {"blocked", "unknown"}
                   and lock_modal(h.visible(pane)))
         if current.get("agent_status") not in {"idle", "done"} and not locked:
@@ -455,15 +538,18 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
             if spec["kind"] == "kiro":
                 if a.get("foreground_cwd", a.get("cwd")) != spec["cwd"]:
                     raise Blocked(name + ": Kiro khởi động sai cwd")
-                if spec.get("session_id") is None and sid(a) and a.get("agent_status") in {"idle", "done"} and process_flags(h, pane, spec):
+                if a.get("agent_status") in {"idle", "done"} and process_flags(h, pane, spec):
                     try:
-                        uuid.UUID(sid(a))
-                    except (ValueError, TypeError, AttributeError):
-                        raise Blocked(name + ": Kiro trả session ID không hợp lệ") from None
-                    if save is None:
-                        raise Blocked(name + ": thiếu hàm lưu session Kiro")
-                    spec["session_id"] = sid(a)
-                    save()
+                        new_id = verify_kiro_session(h, pane, spec, resumed=True)
+                    except Blocked:
+                        # Lock có thể chưa xuất hiện khi --resume không ID vừa khởi động.
+                        if spec.get("session_id") is not None: raise
+                    else:
+                        if spec.get("session_id") is None:
+                            if save is None: raise Blocked(name + ": thiếu hàm lưu session Kiro")
+                            spec["session_id"] = new_id
+                            save()
+                        return
             if fork_pid is not None:
                 phase = "fork_rollout"
                 if codex_pid(h, pane, spec) != fork_pid:
@@ -495,7 +581,7 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
                         previous_phase = phase
                     sleep(1)
                     continue
-            if sid(a) and sid(a) != spec["session_id"]:
+            if spec["kind"] != "kiro" and sid(a) and sid(a) != spec["session_id"]:
                 raise Blocked(name + ": khởi động nhầm session")
             # Chỉ màn hình hiện tại, không recent scrollback. Herdr có thể nhận modal
             # lock là idle/done; khi đó cần cả tiêu đề và dòng phím fork riêng.
@@ -537,9 +623,11 @@ def restore_agent(h, name, spec, config, workspace, save, log, *, sleep=None, cl
     live = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
     if live is not None:
         pane = live["pane_id"]
+        if spec["kind"] == "kiro":
+            verified_id = verify_kiro_session(h, pane, spec)
+            if spec.get("session_id") is None:
+                spec["session_id"] = verified_id
         spec["pane"] = pane
-        if spec["kind"] == "kiro" and spec.get("session_id") is None:
-            spec["session_id"] = sid(live)
         save()
         # Đặt lại tên cả khi agent đang working/thiếu cờ: không gửi phím hay ngắt lượt.
         register_name(h, name, spec, pane, workspace)
