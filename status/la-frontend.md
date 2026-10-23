@@ -135,3 +135,4 @@
 2026-10-23 13:04 rảnh: mọi việc đã gộp main 7124ae9; nhánh la-frontend = main.
 2026-10-23 13:06 bắt đầu T5.65 (Nhật ký dùng thử: trial-<ngày>.jsonl + khung trên trang + health_report), offline.
 2026-10-23 13:14 T5.65: ea7499d + cd95e0a (pytest app 132 trước 13:13, unit 75); máy yên theo lead 13:13; câu chữ chờ la-po; smoke chưa chạy.
+2026-10-23 13:16 T5.65: áp ui-copy 22 → e531857 (unit 77, trial 7, health 13). Chờ G2 xong để smoke rồi gộp.

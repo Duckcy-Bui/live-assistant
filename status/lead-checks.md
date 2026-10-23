@@ -207,3 +207,4 @@
 - 13:13 gộp T5.58 74b141d; báo MÁY YÊN cho chủ dự án đo WER + G2.
 - 13:14 gộp ui-copy 22 (T5.65) của po.
 - 13:16 cron: chủ dự án đã đặt micro 0.50, chưa chạy WER; GPU trống. 4 agent working (offline nhẹ), po giao user-guide T5.65.
+- 13:16 T5.65 frontend e531857 áp ui-copy 22; chờ sau G2.
