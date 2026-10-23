@@ -186,3 +186,5 @@
 - 12:46 la-frontend a1e73c2 sửa smoke ghi data/logs; cho chạy smoke headless trong worktree.
 - 12:48 gộp a1e73c2 (smoke không ghi data/logs cây); giao frontend T5.60.
 - 12:50 gộp parser QA 3a4d30b; giao la-qa review chéo T5.56 health_report.
+- 12:52 T5.60 72a3dc6 chờ smoke trước khi gộp; báo qa về giới hạn DOM.
+- 12:52 gộp T5.59 fcea2f3 (spec nghiệm thu GĐ4, Q1–Q5 chờ chủ dự án); giao T5.61 frontend, T5.62 po.

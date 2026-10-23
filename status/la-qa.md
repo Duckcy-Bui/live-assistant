@@ -247,3 +247,5 @@
 2026-10-23T12:40:28+07:00 — XONG T5.41 phần chuẩn bị offline, review HEAD1bf38d620ccef8fc684a985cddbf7d02926bdd3a (57eac52+6d15360; merge main5d03f8b, không peerWIP). Plan bench/T5.41-PLAN.md, runner barge_runner.mjs +g3_cost.py, projection10SHA. 13Python+12NodeT5.41 và10parser PASS dưới audit cấm toàn bộ bind/connect/sendto/Popen; không GPU/8770/API/Firefox. Các phép đo thật UNRUN, chờGO mới. Lead12:37 giao bổ sungparser stt_done/llm_first_text/calibration, đang làm hash riêng; không chặn buổi G2, không tái dùng before11:26.
 
 2026-10-23T12:50:24+07:00 — XONG parser bổsung3a4d30b, T5.41 đãgộpmain6cf13a3; 19parser+13g3PASSoffline,12NodeđãPASS. Giữmáyyên:API0/GET0/GPU0/Firefox0, chờSID/before/GO mới; handoffđãcậpnhật.
+
+2026-10-23T12:51:05+07:00 — BẮT ĐẦU review chéo T5.56 theo lead12:50: health_log/health_report/ws/session trên main e2467b5, fixture JSONL giả + test báo cáo. Trọng tâm crash/cut, nửa đêm, thiếu stop/disconnect, nhiều tab/replaced. Chỉ offline nhẹ, không API/GPU/8770/Firefox/test nặng; không sửa code frontend, lỗi gửi file:dòng.

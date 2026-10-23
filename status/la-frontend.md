@@ -126,3 +126,4 @@
 2026-10-23 12:46 Rà log test (lead 12:44): a1e73c2; smoke-ws/a11y trỏ log ra thư mục tạm; test_inhibit tắt log; smoke chưa chạy lại (máy yên).
 2026-10-23 12:48 a1e73c2: smoke-ws 108/108, smoke-a11y 20/20 (worktree, headless 8774/8775); data/logs worktree không thêm file.
 2026-10-23 12:48 bắt đầu T5.60 (rà web/ chạy nhiều giờ: tăng không giới hạn, timer/listener, AudioContext), offline, chỉ unit.
+2026-10-23 12:52 T5.60 xong: 72a3dc6 (unit JS 72; 7 chỗ sửa; smoke chưa chạy, máy yên).
