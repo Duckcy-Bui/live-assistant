@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "messages": [
+    {
+      "session_id": "s_fixture_content",
+      "turn": 4,
+      "role": "user",
+      "text": "Lỗi này nói gì?",
+      "acceptance": {
+        "run_id": "g2-fixture",
+        "card_id": "R1-A",
+        "card_attempt_id": "a-1",
+        "marker_id": "m-1",
+        "kind": "card",
+        "auxiliary_id": null
+      }
+    },
+    {
+      "session_id": "s_fixture_content",
+      "turn": 4,
+      "role": "assistant",
+      "text": "Python hiện tại chưa có fastapi. Bạn kiểm tra môi trường venv và dependency trước.",
+      "acceptance": {
+        "run_id": "g2-fixture",
+        "card_id": "R1-A",
+        "card_attempt_id": "a-1",
+        "marker_id": "m-1",
+        "kind": "card",
+        "auxiliary_id": null
+      }
+    }
+  ]
+}

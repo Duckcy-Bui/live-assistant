@@ -1,0 +1,7 @@
+Bạn: Lỗi này nói gì?
+Trợ lý: Python chưa có fastapi. Bạn kiểm tra môi trường venv và dependency trước.
+
+Bạn
+Dòng Sổ tay ghi số tiền bao nhiêu?
+Trợ lý
+120.000 đồng, dữ liệu dự kiến.

@@ -1,0 +1,2 @@
+{"v": 1, "session_id": "s_fixture_content", "turn": 4, "type": "assistant_done", "acceptance": {"run_id": "g2-fixture", "card_id": "R1-A", "card_attempt_id": "a-1", "marker_id": "m-1", "kind": "card", "auxiliary_id": null}}
+{"v": 1, "session_id": "s_fixture_content", "turn": 4, "type": "cost", "acceptance": {"run_id": "g2-fixture", "card_id": "R1-A", "card_attempt_id": "a-1", "marker_id": "m-1", "kind": "card", "auxiliary_id": null}}
