@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:05:01 +0700.
+Cập nhật: 2026-10-23 13:08:57 +0700.
+
+## Rà PROJECT-RULES xong, tiếp câu chữ Nhật ký dùng thử (2026-10-23 13:08:57 +0700)
+
+- Commit riêng **d4c8912e3a0df262ab5bddb86c3b513a0f6ed0c3**, chỉ PROJECT-RULES.md. Haiku5.5/thinkingdisabled thường, Haiku4.5 nghĩ kỹ/240token; một key Max; L46 hoãn hedge/giọng khi hết quỹ nền; L47 vẫn phát nội dung cục bộ0đ; L43 GO từng lần. Bổ sung logturns/health khôngtext/ảnh và giới hạn phútBẬT; cập nhật ABSlides/reboot/G2 WER16,09% chưa đạt, bỏ việc chờ key đã có. Mọi mã mục/E/R/Q/S1–S5 giữ nguyên theo main.
+- Đã kiểm nguồn decisions/config/README/TASKS/g2go-no-go, link cây chính, scope/diff; worktree sạch. B7 trên nhánh cũ khác main, khi cherry-pick nếu xung đột thì giữ B7 mới một keyMax, không phục hồi key cũ. Không merge nhánh hoặc sửa maincode. Chỉ docs,0đ,giữmáyyên.
+- Việc tiếp theo giao13:06: ui-copy mục mới cho **T5.65 Nhật ký dùng thử**, đối chiếu g4-trial-log.md và trường frontend. Hash riêng, không sửacode; cần xác nhận trường thực tế trước chốt lời. Gửi lead hashroot ngay, rồi làm câu chữ.
 
 ## T5.64 xong (2026-10-23 13:05:01 +0700)
 

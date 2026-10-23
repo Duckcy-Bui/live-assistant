@@ -202,3 +202,4 @@
 - 13:05 gộp T5.64 khung báo cáo G2; po rà PROJECT-RULES theo L-46..L-50.
 - 13:06 cron: voice T5.58 lượt 2 đang chạy, brain T5.63, po PROJECT-RULES, qa audit DOM; frontend giao T5.65 nhật ký dùng thử GĐ4.
 - 13:08 T5.63 f421eb1 xong (giữ cùng T5.57 tới sau G2); giao brain T5.66 ngân sách câu đầu.
+- 13:09 gộp PROJECT-RULES d4c8912 → 19bf010 (xung đột B7–B9, giữ bản la-po).

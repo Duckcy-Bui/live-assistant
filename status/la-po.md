@@ -203,3 +203,5 @@
 - 2026-10-23 13:05:01 +0700 — XONG T5.64: a8e5402ab94a3f393710755f9f52a4b6d5825adf, chỉ docs/spec/g2-result.md (176 dòng). Đủ30mã R1-A..R3-J từ CSV, WER30câu/capture_volume/đọc lại, L-21+roundtrip hoặc estimated, nghĩ kỹ×2, dừng, tiền shop/ledger/diff/unknown, cửa sổ/con trỏ,5cổng và kết luận. Mọi kết quả UNRUN; nguồn owner_turns/cost-diff/data-wer ghi rõ, parser không chấm lời,30thẻ không thay20+10ca. Kiểm mã/link/phạm vi/diff/show đạt, worktree sạch;0đ, khôngAPI/GPU/8770/Firefox/test nặng,giữmáyyên.
 
 - 2026-10-23 13:06:11 +0700 — BẮT ĐẦU rà PROJECT-RULES theo giao13:05: cập nhật L-46..L-50, Haiku5.5/keyMax/logturns-health và thông tin cũ liên quan; giữ S1–S5/mã mục, chỉ docs/hash riêng,0đ,giữmáyyên.
+
+- 2026-10-23 13:08:57 +0700 — XONG rà PROJECT-RULES: d4c8912, một file, L-46..50/240token/Max/key riêng/API GO/logturns-health/G2 chưa đạt xong/reboot chờ thử lại; giữ nguyên mã mục và E/R/Q/S1–S5. Kiểm nguồn/link/diff/scope đạt,0đ. Tiếp câu chữ Nhật ký dùng thử theo giao13:06, hash riêng.

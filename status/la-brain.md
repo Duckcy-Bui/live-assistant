@@ -204,3 +204,5 @@
 - 2026-10-23T12:59:38+07:00 — Bắt đầu T5.63 trên la-brain-t5.57: sửa fail-fast thiếu giá, đối chiếu deterministic main b5fd918 với nhánh cờ fallback tắt; fake HTTP/clock/ledger tạm, không API/key/GPU/app. T5.57 giữ chưa gộp trước G2.
 
 - 2026-10-23T13:08:15+07:00 — T5.63 xong offline: f421eb12b0d2d749206c921e71a9e59bd5aad808 (tiếp6a09501, không amend). Thiếu giá missing_rate trước estimator/reserve/HTTP; 13/13 ca main b5fd918 vs ứng viên cờ tắt khớp byte body/trace/ledger/tiền (chỉ bỏ provider/provider_pricing_version). 21 test +15 subtest PASS. Artifact source hash khớp checkout. Không API/key/GPU/app; T5.57/T5.63 chưa gộp trước G2.
+
+- 2026-10-23T13:09:20+07:00 — Bắt đầu T5.66 offline: tách độ trễ run H/I (ứng viên ce59367/f0794e8), chỉ Haiku5.5 lượt thường. Đọc artifacts/trace có sẵn; không API/key/GPU/app, không đổi mặc định. T5.57+T5.63 giữ riêng chờ sauG2.
