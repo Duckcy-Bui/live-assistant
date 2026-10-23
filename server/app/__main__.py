@@ -92,7 +92,8 @@ def main() -> None:
     # Tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1); chủ dự án ghi đè được ở [app].
     llm = "không gửi ra ngoài (chế độ giả)" if brain_kind == "fake" else "ShopAIKey (Claude)"
     cfg = AppConfig(port=port, health=meta["health"], features={"barge_in": meta["barge_in"]},
-                    privacy={"llm": app_cfg.get("privacy_llm", llm), "tts": app_cfg.get("privacy_tts", meta["tts"])},
+                    privacy={"llm": app_cfg.get("privacy_llm", llm), "tts": app_cfg.get("privacy_tts", meta["tts"]),
+                             "tts_mode": meta.get("tts_mode")},   # T5.74: shop | local | fake | null
                     fixtures_dir=AppConfig.fixtures_dir if voice_kind == "fake" else None)
     # T5.17 (L-34): [app].inhibit = "suspend" (mặc định: chỉ chặn tự ngủ) | "idle+suspend" (chặn cả tự khoá) | false.
     che_do = app_cfg.get("inhibit", "suspend")

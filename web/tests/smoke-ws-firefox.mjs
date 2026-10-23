@@ -52,8 +52,8 @@ try {
   const t0 = Date.now();
   const chu = (id) => chay(`document.getElementById('${id}').textContent`);
   ghi(`ui-copy: Hệ thống "${await chu('den-he-thong')}"`, (await chu('den-he-thong')) === 'Sẵn sàng');
-  ghi(`ui-copy: nơi nhận dữ liệu "${await chu('noi-xu-ly')}" / "${await chu('noi-doc')}"`,
-    (await chu('noi-xu-ly')).includes('chế độ giả') && (await chu('noi-doc')).includes('chế độ giả'));
+  ghi(`ui-copy: nơi nhận dữ liệu "${await chu('noi-xu-ly')}" / "${await chu('rieng-tu-giong')}"`,
+    (await chu('noi-xu-ly')).includes('chế độ giả') && (await chu('rieng-tu-giong')) === 'Không gửi ra ngoài (chế độ giả).');
 
   // 1) Lượt 1: nói 1,5 s rồi im → đếm ngược (L-17) → tự chốt sau 1,5 s
   await chay('window.__laDieuKhien.noiGia(1500)');

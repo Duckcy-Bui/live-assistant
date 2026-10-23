@@ -66,19 +66,35 @@ def brain_factory(kind: str, *, speed: float = 1.0, think_s: float = 0.3, conf: 
         raise WiringError(f"brain: {e}", retryable="bảng giá" in str(e)) from e
 
 
+SHOP_TTS = ("openai", "gemini")          # engine TTS gửi chữ câu trả lời tới ShopAIKey
+LOCAL_TTS = ("vieneu_local", "piper")    # engine TTS chạy trong máy
+
+
+def tts_privacy(chain) -> tuple[str | None, str | None]:
+    """T5.74 (ui-copy mục 1, la-po 4259793): (tts, tts_mode) theo TOÀN BỘ chuỗi [[tts.chain]] đang áp dụng, không chỉ
+    engine đầu. Có dịch vụ shop → ("ShopAIKey ({model của mục shop đầu tiên})", "shop"); chỉ VieNeu/Piper trong máy →
+    ("trong máy", "local"); có engine chưa rõ (vd 'fake' trong bản thật) → (None, None): không tự gán giả hay trong máy."""
+    shop = next((c for c in chain if c.engine in SHOP_TTS), None)
+    if shop is not None:
+        return f"ShopAIKey ({shop.model})", "shop"
+    if chain and all(c.engine in LOCAL_TTS for c in chain):
+        return "trong máy", "local"
+    return None, None
+
+
 def voice_meta(kind: str, *, conf: dict | None = None, tts_engine: str | None = None) -> dict:
     """Thông tin cho welcome và /ready: hàm health, có nói chen không, nơi nhận chữ để đọc (ui-copy mục 1)."""
     if kind == "fake":
         hd = bool((conf or {}).get("voice", {}).get("half_duplex", False))
-        return {"health": None, "barge_in": not hd, "tts": "không gửi ra ngoài (chế độ giả)"}
+        return {"health": None, "barge_in": not hd, "tts": "không gửi ra ngoài (chế độ giả)", "tts_mode": "fake"}
     from server.voice.bridge import voice_health
-    from server.voice.config import VoiceConfig
+    from server.voice.config import VoiceConfig, tts_chain
     cfg = VoiceConfig.from_toml(conf or {})
-    engine = tts_engine or cfg.tts.engine
-    if engine in ("openai", "gemini"):
-        tts = f"ShopAIKey ({cfg.tts.model})" if not tts_engine else f"ShopAIKey ({engine})"
-    elif engine == "piper":
-        tts = "giọng đọc trong máy (không gửi ra ngoài)"
-    else:
-        tts = "không gửi ra ngoài (TTS giả)"
-    return {"health": voice_health, "barge_in": not cfg.half_duplex, "tts": tts}
+    chain = tts_chain(cfg.tts)
+    if tts_engine:
+        # --tts chỉ chạy một engine (voice_factory thay engine đầu, bỏ dự phòng): lấy mục cùng engine trong chuỗi để có
+        # model đúng; không có thì giữ tên engine.
+        chain = [c for c in chain if c.engine == tts_engine][:1] or [dataclasses.replace(cfg.tts, engine=tts_engine,
+                                                                                      fallback=None)]
+    tts, mode = tts_privacy(chain)
+    return {"health": voice_health, "barge_in": not cfg.half_duplex, "tts": tts, "tts_mode": mode}

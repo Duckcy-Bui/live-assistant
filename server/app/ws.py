@@ -48,7 +48,7 @@ class AppConfig:
     health: Callable[[], dict] | None = None   # tình trạng voice (server/voice/health.py); None = luôn sẵn sàng
     health_poll_s: float = 5.0
     features: dict = field(default_factory=lambda: {"barge_in": True})
-    privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None})   # tên nơi nhận dữ liệu đang dùng thật
+    privacy: dict = field(default_factory=lambda: {"llm": None, "tts": None, "tts_mode": None})   # nơi nhận dữ liệu thật
     control_token_path: Path | None = None   # T5.4: file token cho POST /control; None = tắt endpoint
     inhibit_cmd: list[str] | None = None     # T5.17 (L-34): lệnh chặn ngủ/khoá khi có phiên bật; None = không chặn
     inhibit_mode: str | None = None          # "suspend" | "idle+suspend"; chỉ để báo trang (keep_awake.mode)

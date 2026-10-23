@@ -13,6 +13,7 @@ import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
+import { cauGiongRiengTu } from './privacy-copy.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
 
@@ -1067,7 +1068,11 @@ const ketNoi = new KetNoi({
         if (m.health) veHeThong(m.health);
         if (m.privacy) {
           $('noi-xu-ly').textContent = m.privacy.llm ?? 'nhà cung cấp xử lý';
-          $('noi-doc').textContent = m.privacy.tts ?? 'dịch vụ đọc';
+          // T5.74 (ui-copy 1): cả đoạn giọng đọc chọn theo privacy.tts_mode (shop | local | fake | chưa rõ)
+          const g = cauGiongRiengTu(m.privacy);
+          const doan = $('rieng-tu-giong');
+          doan.textContent = g.truoc;
+          if (g.ten !== null) doan.append(Object.assign(document.createElement('b'), { id: 'noi-doc', textContent: g.ten }), g.sau);
         }
         if (m.state) trangThaiXuLy = m.state;
         nhanGiuThuc(m.keep_awake);
