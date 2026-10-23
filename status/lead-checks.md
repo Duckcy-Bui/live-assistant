@@ -431,3 +431,4 @@
 - 18:22 gộp T5.58 a94f2f0 (TTS 110–128 ms); voice rebase t570-batch offline.
 - 18:24 voice t570-batch2 468a34c (rebase sạch, 426 passed not gpu); gộp sau retake, chạy lại test khi có T5.93 preview. Voice chờ review la-ui.
 - 18:25 frontend la-ui 2fd0b6e613bab99bb732aef9619be472b8599c7d (M3 fix + T5.97 nối); giao qa premerge, voice review e761dcb, po docs theo hash; frontend gắn hook T5.96 trước gộp.
+- 18:25 cron: cả 6 đang chạy (review la-ui 2fd0b6e, T5.70 brain).
