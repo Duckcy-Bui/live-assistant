@@ -16,10 +16,10 @@ test('C07: thẻ Hồ sơ việc có ID riêng; thay lựa chọn chỉ gửi y�
  vm.createContext(c);vm.runInContext(part("$('ho-so').onchange =", "$('btn-quan-sat').onclick"),c);
  c.$('ho-so').onchange({target:{value:'code'}});assert.equal(c.$('den-ho-so').textContent,'Chung');assert.equal(sends[0].id,'code');
  c.m={id:'code',name:'Code'};vm.runInContext(`switch('profile'){${part("case 'profile':","case 'history':")}}`,c);assert.equal(c.$('den-ho-so').textContent,'Code');
- const welcome=part("case 'welcome': {","case 'state':");assert.ok(welcome.includes("$('den-ho-so').textContent = m.profile?.name ?? '–'"));
+ const welcome=part("case 'welcome': {","case 'state':");assert.ok(welcome.includes("hoSoDaXacNhan = m.profile?.name ?? null") && welcome.includes("$('den-ho-so').textContent = hoSoDaXacNhan ?? '–'"));
 });
 test('C07: mini chỉ lấy tên hồ sơ đã ACK, không lấy ô chọn còn chờ',()=>{
  const c=page();c.$('den-ho-so').textContent='Chung';c.$('ho-so').selectedOptions=[{text:'Code chưa ACK'}];c.$('tai-nghe').checked=true;
  Object.assign(c,{chiPhiCuoi:null,ketNoi:{sanSang:true},cho:{turn:null},nho:{noiChen:false,cau:null},dangPhatMau:false,luotMau:null,trangThaiXuLy:'idle',trangThaiNhin:()=> 'off',chuModel:()=> 'Model mẫu',caiDat:{modelDangDung:()=>null,tenModel:()=>''},modelCuoi:null,mucTranHienTai:()=>null});
- vm.createContext(c);vm.runInContext(part('function trangThaiNho()','\nnguonNho = taoNguon'),c);assert.equal(c.trangThaiNho().ho_so,'Chung');c.$('den-ho-so').textContent='Code';assert.equal(c.trangThaiNho().ho_so,'Code');
+ vm.createContext(c);vm.runInContext(part('function trangThaiNho()','\nnguonNho = taoNguon'),c);c.hoSoDaXacNhan='Chung';assert.equal(c.trangThaiNho().ho_so,'Chung');c.hoSoDaXacNhan='Code';assert.equal(c.trangThaiNho().ho_so,'Code');c.hoSoDaXacNhan=null;assert.equal(c.trangThaiNho().ho_so,null);
 });

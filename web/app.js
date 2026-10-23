@@ -824,6 +824,7 @@ const thongTinLuot = new Map();         // turn → {think_hard, draft, answered
 // Brain gửi cost trước rồi mới gửi notice, nên mỗi tin cost đặt lại mức theo notice.
 let chiPhiCuoi = null;
 let mucTranThongBao = null;
+let hoSoDaXacNhan = null;                // tên hồ sơ theo welcome/profile của máy chủ (không theo ô chọn đang chờ)
 let nguonNho = null;                    // T5.94: nguồn trạng thái cho cửa sổ thu gọn (mini-bridge.js)
 const nho = { cau: null, noiChen: false };   // T5.94: câu trả lời gần nhất; vừa có tts_stop barge_in
 let modelCuoi = null;                   // cost.last.llm_model của lượt gần nhất
@@ -1225,7 +1226,8 @@ const ketNoi = new KetNoi({
         if (!thamSo.get('canh_dai') && Number.isInteger(canh) && canh >= 320 && canh <= 2048) cfg.canhDaiToiDa = canh;
         const sel = $('ho-so');
         sel.textContent = '';
-        $('den-ho-so').textContent = m.profile?.name ?? '–';   // audit la-po C07
+        hoSoDaXacNhan = m.profile?.name ?? null;   // audit la-po C07: hồ sơ máy chủ đã xác nhận
+        $('den-ho-so').textContent = hoSoDaXacNhan ?? '–';
         for (const p of m.profiles ?? []) {
           sel.append(new Option(p.name, p.id, false, p.id === m.profile?.id));
           tenHoSoMap[p.id] = p.name;
@@ -1485,7 +1487,8 @@ const ketNoi = new KetNoi({
         break;
       case 'profile':
         $('ho-so').value = m.id;
-        $('den-ho-so').textContent = m.name ?? '–';   // audit la-po C07: hồ sơ máy chủ đã xác nhận
+        hoSoDaXacNhan = m.name ?? null;   // audit la-po C07: hồ sơ máy chủ đã xác nhận
+        $('den-ho-so').textContent = hoSoDaXacNhan ?? '–';
         ghiNho.doiHoSoHoiThoai();
         thongBao(`Đã chuyển sang hồ sơ ${m.name}.`);
         break;
@@ -1555,7 +1558,7 @@ function trangThaiNho() {
       : luotMau !== null ? 'chuan_bi_mau' : trangThaiXuLy === 'thinking' ? 'chuan_bi' : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
     tai_nghe: $('tai-nghe').checked,
     nhin: trangThaiNhin(),
-    ho_so: $('den-ho-so').textContent === '–' ? null : $('den-ho-so').textContent,
+    ho_so: hoSoDaXacNhan,
     model: chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel),
     cau: nho.cau,
     tien: typeof c?.session === 'number'
@@ -1591,7 +1594,9 @@ $('btn-thu-gon').onclick = async () => {
   }
   thuGon = h && !h.daDong ? h : null;   // 495c41a: người dùng đóng PiP lúc đang nạp → daDong
   if (!h) thongBao(CHU_MINI.khongMoDuoc);   // ui-copy 26 (la-po b6639f7)
-  else nhatKy(`Thu gọn: ${h.kieu === 'pip' ? 'khung nổi' : 'cửa sổ nhỏ dự phòng'}${h.loiPip ? ` (khung nổi ${lyDoPip(h.loiPip)})` : ''}${h.daDong ? ', đã đóng khi đang nạp' : ''}.`);
+  // mini-bridge trả {loiPip: 'dong_khi_nap', daDong: true} khi đóng lúc nạp: chỉ ghi một lần "đã đóng khi đang nạp"
+  else nhatKy(`Thu gọn: ${h.kieu === 'pip' ? 'khung nổi' : 'cửa sổ nhỏ dự phòng'}${h.loiPip && !(h.daDong && h.loiPip === 'dong_khi_nap')
+    ? ` (khung nổi ${lyDoPip(h.loiPip)})` : ''}${h.daDong ? ', đã đóng khi đang nạp' : ''}.`);
 };
 window.addEventListener('pagehide', () => nguonNho.dong());
 window.__laCuaSoNho = () => thuGon?.cuaSo ?? null;   // chỉ cho smoke: cửa sổ thu gọn đã mở (cùng origin)
