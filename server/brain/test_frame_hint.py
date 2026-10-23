@@ -80,7 +80,7 @@ class FrameHintTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.ask(3), 'Hỏi thử một câu.')
         self.ctx.controls['vision'] = 'paused'
         requests = self.ctx.frame_requests
-        self.assertEqual(await self.ask(4), 'Hỏi thử một câu.')
+        self.assertEqual(await self.ask(4), 'Nhìn đang tạm dừng. Không có ảnh hiện tại.\nHỏi thử một câu.')
         self.assertEqual(self.ctx.frame_requests, requests)
         self.assertIsNone(self.calls[-1][1]['image'])
 
