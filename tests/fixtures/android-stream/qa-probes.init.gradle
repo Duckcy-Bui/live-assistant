@@ -3,4 +3,7 @@ gradle.projectsEvaluated {
     if (!source) throw new GradleException('Thiếu -PqaStreamSources=<thư mục fixture QA>')
     gradle.rootProject.project(':app').extensions.getByName('android')
         .sourceSets.getByName('test').java.srcDir(source)
+    def lifecycleSource = gradle.rootProject.findProperty('qaStreamLifecycleSources')
+    if (lifecycleSource) gradle.rootProject.project(':app').extensions.getByName('android')
+        .sourceSets.getByName('test').java.srcDir(lifecycleSource)
 }

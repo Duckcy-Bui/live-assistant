@@ -1,52 +1,179 @@
 {
   "schema": 1,
-  "reviewed_at": "2026-10-24T00:17:56+07:00",
-  "reviewed_revision": "f6054e65a870e9e2a40833679b38446485ca955a",
-  "verdict": "BLOCKED_F605_PENDING_OWNER_FIXES",
-  "suites": [
+  "reviewed_at": "2026-10-24T00:26:56+07:00",
+  "reviewed_revision": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+  "verdict": "PASS_CLIENT_JVM_ONLY",
+  "closed_findings": [
+    "missing_output_usage",
+    "public_future_changes_internal_lifecycle",
+    "forced_drain_waits_for_cooperative_eof"
+  ],
+  "prior_review": {
+    "schema": 1,
+    "reviewed_at": "2026-10-24T00:17:56+07:00",
+    "reviewed_revision": "f6054e65a870e9e2a40833679b38446485ca955a",
+    "verdict": "BLOCKED_F605_PENDING_OWNER_FIXES",
+    "suites": [
+      {
+        "name": "vn.live.assistant.brain.QaStreamReviewTest",
+        "tests": 4,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "xml_sha256": "ac67c2e6de7688e7ac24e8f423c5adcce7d94881fbce93c75e9b8e24993c3f3d",
+        "cases": [
+          {
+            "name": "failingConsumerDoesNotCloseTransportOrLoseFinalUsage",
+            "failure": null
+          },
+          {
+            "name": "forcedDrainSettlesWithoutWaitingForServerEof",
+            "failure": "java.util.concurrent.TimeoutException"
+          },
+          {
+            "name": "emptyFinalUsageDoesNotTurnSpokenOutputIntoZeroTokens",
+            "failure": "java.lang.AssertionError: Thiếu usage đầu ra phải giữ unknown hoặc ước tính theo chữ đã stream"
+          },
+          {
+            "name": "cancellingPublicSettlementFutureCannotFinishShutdownBeforeEof",
+            "failure": "java.lang.AssertionError: Future ngoài UI không được chốt drain nội bộ trước EOF"
+          }
+        ]
+      }
+    ],
+    "log_sha256": "397752277fd747c3d58e7338bde3ebdc6eb3c1fc362639bfd726246c141ce2f9",
+    "probe_sha256": "66ce7ef81214c1a03da287ccb4238c73d4f83639d2ce2962c1efca1390046744",
+    "source_sha256": {
+      "ShopMessagesClient.kt": "114a0c483bb2ccf10f0563c60015bafb5f4f3b8a5174fbefd2393f5d9df978ba",
+      "MessagesSse.kt": "b4140a6e18daa957a8decacd600e832536aca36e5cc5bcdb449a4f9247bb7648",
+      "StartRejected.kt": "b522a05085fbfac61e7dac1c3452ab723c5c4165cf851b434066d362d872db59",
+      "Pricing.kt": "99ef09668887a9f75b15831daa0774559efa934c2a91e0aefc6e191521d34e0d",
+      "StreamJson.kt": "b3c708b5acd2e182e0e44815653a26b8c8b05f40257187e055f61539992998cc"
+    },
+    "actual_real_api_calls": 0,
+    "keys": "fixture literal only",
+    "http": "127.0.0.1 random ephemeral fixture only",
+    "adb_used": false,
+    "gpu_used": false,
+    "grants_go": false,
+    "android_default_tokens": 240,
+    "default_decision": "lead00:12 correction supersedes proposed16000:11",
+    "forced_close_limit": "2s real wait after synthetic1s drain, held server EOF; failure is JVM transport evidence only"
+  },
+  "final_suites": [
+    {
+      "name": "vn.live.assistant.brain.BrainInvariantsTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "025957802e94f1705c3ec970715ca6cb008da5165e9b905fa792b2527ee06475"
+    },
+    {
+      "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "f3393c23a0f3c9dd79a4c22ac24ad85d976737e240a4824aa4846f45f122d3c9"
+    },
+    {
+      "name": "vn.live.assistant.brain.MessagesSseTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "0a4b3c943cc0a4b729b20024e6e92ebd273f415c8ff7e210a541213607c620e8"
+    },
+    {
+      "name": "vn.live.assistant.brain.PythonVectorsTest",
+      "tests": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "c42d4633427f7624e47347087ce7bdb0561d81215a579a7ccc1469e05ec569df"
+    },
+    {
+      "name": "vn.live.assistant.brain.QaStreamLifecycleTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "286fa1924146cae6defa51dbdc6009c5bb93f58c159021bbcac79b7e0b294df8"
+    },
     {
       "name": "vn.live.assistant.brain.QaStreamReviewTest",
       "tests": 4,
-      "failures": 3,
+      "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "xml_sha256": "ac67c2e6de7688e7ac24e8f423c5adcce7d94881fbce93c75e9b8e24993c3f3d",
-      "cases": [
-        {
-          "name": "failingConsumerDoesNotCloseTransportOrLoseFinalUsage",
-          "failure": null
-        },
-        {
-          "name": "forcedDrainSettlesWithoutWaitingForServerEof",
-          "failure": "java.util.concurrent.TimeoutException"
-        },
-        {
-          "name": "emptyFinalUsageDoesNotTurnSpokenOutputIntoZeroTokens",
-          "failure": "java.lang.AssertionError: Thiếu usage đầu ra phải giữ unknown hoặc ước tính theo chữ đã stream"
-        },
-        {
-          "name": "cancellingPublicSettlementFutureCannotFinishShutdownBeforeEof",
-          "failure": "java.lang.AssertionError: Future ngoài UI không được chốt drain nội bộ trước EOF"
-        }
-      ]
+      "xml_sha256": "96f0cd1593ebe6612ea0153c21bf049e33f0a8f4bc80d7c5c927a91d40b39d02"
+    },
+    {
+      "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "47119c1e3611acb04d07c8655a56488e4ad60c7db2f98dd6aaf7ba0a177d6e7f"
+    },
+    {
+      "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "3f58faf6046946fca6b1f06821e65d7535a00c2989da2073326654269dfd84be"
+    },
+    {
+      "name": "vn.live.assistant.chup.DoKhungTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "bb84bbe34be571fe25d0d76e0490bd65b056deba6123d14fc8c94280f9d8de1f"
     }
   ],
-  "log_sha256": "397752277fd747c3d58e7338bde3ebdc6eb3c1fc362639bfd726246c141ce2f9",
-  "probe_sha256": "66ce7ef81214c1a03da287ccb4238c73d4f83639d2ce2962c1efca1390046744",
+  "total_tests": 125,
+  "owner_tests": 120,
+  "additional_qa_tests": 5,
+  "build_success_seconds": 10,
+  "gradle_log_sha256": "a03b550d1d5e9549559bf7c502cd26a67bc9855c05db2871b58b51357bfa1f16",
+  "git_tracked_clean_after_build": true,
   "source_sha256": {
-    "ShopMessagesClient.kt": "114a0c483bb2ccf10f0563c60015bafb5f4f3b8a5174fbefd2393f5d9df978ba",
-    "MessagesSse.kt": "b4140a6e18daa957a8decacd600e832536aca36e5cc5bcdb449a4f9247bb7648",
-    "StartRejected.kt": "b522a05085fbfac61e7dac1c3452ab723c5c4165cf851b434066d362d872db59",
-    "Pricing.kt": "99ef09668887a9f75b15831daa0774559efa934c2a91e0aefc6e191521d34e0d",
-    "StreamJson.kt": "b3c708b5acd2e182e0e44815653a26b8c8b05f40257187e055f61539992998cc"
+    "android/app/src/main/java/vn/live/assistant/brain/BudgetLedger.kt": "9cbe4bab2df6dbd180f9fada5eef287f59dd0b31e60f9739a98604a53548687c",
+    "android/app/src/main/java/vn/live/assistant/brain/MessagesSse.kt": "cea3fd6dfe0f1915a053989125f5dd4b8151f94d924f980973c799c6f160a94a",
+    "android/app/src/main/java/vn/live/assistant/brain/Money.kt": "c2df8010c07e942cec2273433a718cf640dbe7c3103f33d4fe6d7c379129ac66",
+    "android/app/src/main/java/vn/live/assistant/brain/Pricing.kt": "99ef09668887a9f75b15831daa0774559efa934c2a91e0aefc6e191521d34e0d",
+    "android/app/src/main/java/vn/live/assistant/brain/PromptBuilder.kt": "d6570580b1ab9a1267ab85751e498a1eddb164c0845a680a8f87a8741ce03f55",
+    "android/app/src/main/java/vn/live/assistant/brain/Reconciliation.kt": "25e8f4de25baddf2e692ea5e84eeeaafc1d880635a65cd13e25d25ea0b094ea3",
+    "android/app/src/main/java/vn/live/assistant/brain/ShopMessagesClient.kt": "992cd087252c937fecd3d4d458d97de3f065d9581306a72812eed6fdbb9a74cd",
+    "android/app/src/main/java/vn/live/assistant/brain/SqliteLedgerStore.kt": "89ba6ef1e7b8ecc4bef8c90f9f21c28a6ca756cf9e658a58ee7429dbb5c5333a",
+    "android/app/src/main/java/vn/live/assistant/brain/StartRejected.kt": "b522a05085fbfac61e7dac1c3452ab723c5c4165cf851b434066d362d872db59",
+    "android/app/src/main/java/vn/live/assistant/brain/StreamJson.kt": "b3c708b5acd2e182e0e44815653a26b8c8b05f40257187e055f61539992998cc"
   },
+  "qa_probe_sha256": {
+    "tests/fixtures/android-stream/QaStreamReviewTest.kt": "66ce7ef81214c1a03da287ccb4238c73d4f83639d2ce2962c1efca1390046744",
+    "tests/fixtures/android-stream-lifecycle/QaStreamLifecycleTest.kt": "9a1eba3badfddecab8dcb2883a64084361522f7163b4e1608455d1d7a6df9f1e"
+  },
+  "pinned_python_vector_bytes_equal": {
+    "v1/manifest.json": "cea942732403174eb17b68ad4aca09103935a0c2a456886a3484f62406ef8679",
+    "v1/vectors.json": "6feb7cd45340d39f20d6dc80921acc7915468cbfee42a6aa88945713ab1ffe95",
+    "v2/manifest.json": "39a5fe82d239df38a349eabab23af57aa1d756d23b879f38fd19f5e10b86f7d9",
+    "v2/vectors.json": "72b7eca99dc167c13b67adffc166e257feb48b0595b25e6c2dd8429d9b4e2454"
+  },
+  "android_default_tokens": 240,
   "actual_real_api_calls": 0,
-  "keys": "fixture literal only",
-  "http": "127.0.0.1 random ephemeral fixture only",
+  "real_key_read": false,
   "adb_used": false,
   "gpu_used": false,
+  "real_socket_target": "127.0.0.1 ephemeral fixture only",
   "grants_go": false,
-  "android_default_tokens": 240,
-  "default_decision": "lead00:12 correction supersedes proposed16000:11",
-  "forced_close_limit": "2s real wait after synthetic1s drain, held server EOF; failure is JVM transport evidence only"
+  "limits": [
+    "Only JVM JDK HTTP loopback/fake URLConnection; no Android TLS/HTTP runtime",
+    "SQLite adapter compile only; RAM store used by tests",
+    "Forced unknown can settle while transport still pending; shutdown must wait for both",
+    "4 stuck forced transports can reject new start with transport_stalled before reserve",
+    "Coordinator/hedge/final-audio watchdog/app lifecycle and real cost reconciliation remain untested"
+  ]
 }
