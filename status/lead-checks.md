@@ -177,3 +177,4 @@
 - 12:36 cron: voice GO T5.42 GPU (≤10 phút, dừng nếu chủ dự án bắt đầu), frontend T5.54 test đầu-cuối log+parser, po T5.43+T5.55 user-guide, brain T4.90b chờ lead review 624d4f1, qa T5.41.
 - 12:37 gộp T4.90b team_up (73 test); chờ reboot thật.
 - 12:37 gộp T5.54 0af8e26; giao frontend T5.56 log sức khoẻ GĐ4; nhắc qa sửa parser (stt_done/llm_first_text, roundtrip từ calibration).
+- 12:38 gộp ops/README da02ddf; giao la-brain T5.57 dự phòng nhà cung cấp (offline, cờ tắt).

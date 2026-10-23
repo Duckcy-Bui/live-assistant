@@ -121,3 +121,4 @@
 2026-10-23 12:32 Lead gộp T5.44/T5.48/T5.49 lên main 5d03f8b. Nhánh la-frontend đưa về main (giữ bản cũ ở backup/la-frontend-truoc-g2). Đang chờ G2, máy yên.
 2026-10-23 12:36 bắt đầu T5.54 (test đầu-cuối log T5.50 với parser QA bench/owner_turns.py), offline.
 2026-10-23 12:37 T5.54 xong: 60d7ce2 (pytest test_turn_log_qa 2 pass, parser không diagnostics).
+2026-10-23 12:38 bắt đầu T5.56 (log sức khoẻ health-<ngày>.jsonl + script tổng hợp), offline.
