@@ -1,6 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:59:26 +0700.
+Cập nhật: 2026-10-23 18:03:04 +0700.
+
+## Câu fallback R08 đã sửa — 9bf6559
+
+- 9bf65590cb2d83959171e7ef26e42efc9a0f3c8a xác nhận 6e8f7ae: hai câu fallback đã dùng giọng trong máy, giữ điều kiện shop. R08 còn chờ app truyền privacy; la-ui 5282de2 app1225 chưa có lúc đọc. Đã báo voice/frontend/lead qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ, diff/show đạt.
+- Tiếp: chờ hash ghép privacy từ frontend, không tự sửa code/test. Lệnh kiểm docs: git show --check 9bf6559.
 
 ## Rà R08 19842c2 — còn chờ tích hợp
 

@@ -180,3 +180,4 @@
 2026-10-23 17:22 T5.91 M2 ccdc493; node 121/0, smoke-ws 124/124, a11y 18/20 rồi 20/20 x3 (chập chờn đếm ngược, đã thêm chẩn đoán)
 2026-10-23 17:30 T5.92/T5.93 nối la-ui 6686b5e; node 125/0, pytest app 168, smoke-ws 127/127; a11y main 5/5 → sửa race smoke-a11y
 2026-10-23 17:33 smoke-a11y race sửa 7a2e745 (la-ui 21/21 x5); cherry-pick dc3a237→ec39c93 (voice preview 6 passed)
+2026-10-23 18:03 T5.91 M3 27345d1; node 148/0, pytest app 170, voice preview 10, smoke-ws 137/137, a11y 21/21 x4; đã báo lead/po/brain/voice/qa

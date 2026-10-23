@@ -360,3 +360,5 @@
 - 2026-10-23 17:59:26 +0700 — XONG đối chiếu sửa R08: 7155a49ba344ecacad8201693f958d896ef9fe39: rà 19842c2, panel đã dùng helper; R08 chờ truyền privacy từ app. Câu fallback thiếu tts_mode còn VieNeu, đã đề nghị giọng trong máy. Đã gửi frontend/voice/lead qua Herdr; chỉ đọc mã, diff/show đạt, không test/UI/API/GPU/877x/Firefox, 0đ.
 
 - 2026-10-23 18:02:37 +0700 — BẮT ĐẦU đối chiếu câu fallback R08 6e8f7ae; chỉ đọc mã/docs, không test/UI/API/GPU.
+
+- 2026-10-23 18:03:04 +0700 — XONG rà câu fallback R08: 9bf65590cb2d83959171e7ef26e42efc9a0f3c8a xác nhận 6e8f7ae: hai câu fallback đã dùng giọng trong máy, giữ điều kiện shop. R08 còn chờ app truyền privacy; la-ui 5282de2 app1225 chưa có lúc đọc. Đã báo voice/frontend/lead qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ, diff/show đạt.

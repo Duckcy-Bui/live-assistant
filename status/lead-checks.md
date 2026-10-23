@@ -403,3 +403,4 @@
 - 18:02 gộp qa T5.96 report 542c6cc → 459f8fc: 6 pha headless PASS, rect min 61×44, Tab 10 chu kỳ, CSS 28/28.
 - 18:02 voice fallback R08 6e8f7ae.
 - 18:02 gộp po rà 6e8f7ae 9bf6559; R08 chờ frontend truyền privacy.
+- 18:03 T5.91 M3 27345d1 xong; giao brain/voice/po/qa review.
