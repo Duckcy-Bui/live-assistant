@@ -37,6 +37,10 @@ let may = khoiDongMay();
 await choMay();
 const ff = await moFirefox();
 const { chay, loiTrang } = ff;
+// Lỗi kết nối WS mà smoke CỐ Ý gây ra (tắt máy chủ giữa phiên, tải lại trang khi WS đang nối): Firefox ghi ra console
+// tuỳ thời điểm. Chỉ bỏ qua đúng loại lỗi này, trong đúng khoảng đó; lỗi khác vẫn tính.
+const WS_LOI = /can.t establish a connection to the server at ws:\/\/127\.0\.0\.1:\d+\/ws|connection to ws:\/\/127\.0\.0\.1:\d+\/ws was interrupted while the page was loading/;
+const boQuaLoiWs = (tu) => { for (let i = loiTrang.length - 1; i >= tu; i--) if (WS_LOI.test(loiTrang[i])) loiTrang.splice(i, 1); };
 const soDo = async () => JSON.parse(await chay('JSON.stringify(window.__laSoDo())'));
 const kiem = [];
 const ghi = (ten, dat) => { kiem.push([ten, dat]); console.log(`${dat ? 'ĐẠT ' : 'HỎNG'}  ${ten}`); };
@@ -195,6 +199,9 @@ try {
   const tChen = Date.now();
   await chay('window.__laDieuKhien.noiGia(1000)');
   ghi('nói chen: có tts_stop', await choDen(`window.__laSoDo().dem.ttsStop >= 1 && !window.__laSoDo().loaDangKeu`, 5));
+  // R10 / review la-voice M3: tai nghe + tts_stop barge_in đúng lượt đang nói → dải "Bạn vừa nói chen" (khi người dùng còn nói)
+  ghi(`T5.91: dải sau nói chen: "${await chu('dai-tieu-de')}" — "${await chu('dai-mo-ta')}"`,
+    await choDen("document.getElementById('dai-tieu-de').textContent === 'Bạn vừa nói chen' && document.getElementById('dai-mo-ta').textContent === 'Đã ngừng câu trả lời trước. Bạn cứ nói tiếp.'", 2));
   const msChen = Date.now() - tChen;
   ghi(`nói chen: loa im sau ${msChen} ms kể từ lúc bắt đầu nói (gồm 300 ms VAD giả, đo theo vòng hỏi 100 ms) ≤ 500 ms`, msChen <= 500);
   ghi('nói chen: assistant_done bị ngắt', await choDen('window.__laSoDo().dem.biNgat >= 1', 5));
@@ -397,12 +404,14 @@ try {
   // (d) máy chủ khởi động lại giữa phiên: tự nối lại; phiên cũ mất thì tự mở phiên mới cùng nghe/nhìn
   const truocRestart = await soDo();
   const luotCuMax = Math.max(...JSON.parse(await chay('JSON.stringify(window.__laTien().dongs.map((d) => d.turn))')));
+  const loiTruocRestart = loiTrang.length;
   may.kill('SIGTERM');
   await new Promise((r) => may.once('exit', r));
   ghi('L-34: thấy mất kết nối', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Mất kết nối')", 20));
   may = khoiDongMay();
   await choMay();
   ghi('L-34: tự kết nối lại sau khi máy chủ khởi động lại', await choDen("document.getElementById('den-ket-noi').textContent.startsWith('Phiên mới — phiên trước không còn để nối lại.')", 20));
+  boQuaLoiWs(loiTruocRestart);
   const sauRestart = await soDo();
   ghi(`L-34: phiên mới tự bật với cùng nghe/nhìn (máy chủ: ${sauRestart.mayChuPhien}, micro ${sauRestart.micro.dangMo}, chia sẻ ${sauRestart.manHinh.dangChiaSe})`,
     sauRestart.phien === 'active' && sauRestart.mayChuPhien === 'active' && sauRestart.micro.dangMo && sauRestart.manHinh.dangChiaSe
@@ -433,13 +442,18 @@ try {
   await choDen("!window.__laSoDo().loaDangKeu && document.getElementById('den-xu-ly').textContent !== 'Đang trả lời…'", 10);
   await ngu(3200);   // qua khoảng chặn 3 s của lần bấm trước (nếu có)
   const truocNghe = JSON.parse(await chay("JSON.stringify({ ht: document.querySelectorAll('#hoi-thoai li').length, bt: document.querySelectorAll('#bt-bang tbody tr').length })"));
+  const loaKhiNghe = await datTaiNghe(false);   // R09: nghe thử bằng loa
   await chay("document.getElementById('cai-dat').open = true; document.getElementById('cd-nghe-thu').click(); true");
   const chuanBi = await chu('cd-nghe-thu-chu');
   const dangPhat = await choDen("document.getElementById('cd-nghe-thu-chu').textContent === 'Đang phát mẫu…'", 5);
+  const daiMau = await choDen("document.getElementById('dai-tieu-de').textContent === 'Tạm nghỉ khi trợ lý nói' && document.getElementById('den-nghe').textContent === 'Tạm nghỉ khi trợ lý nói'", 3);
   const xongPhat = await choDen("document.getElementById('cd-nghe-thu-chu').textContent === ''", 8);
   const sauNghe = JSON.parse(await chay("JSON.stringify({ ht: document.querySelectorAll('#hoi-thoai li').length, bt: document.querySelectorAll('#bt-bang tbody tr').length })"));
   ghi(`T5.93: Nghe thử "${chuanBi}" → "Đang phát mẫu…" → xong; hội thoại ${truocNghe.ht}→${sauNghe.ht}, bảng tiền ${truocNghe.bt}→${sauNghe.bt}`,
     chuanBi === 'Đang chuẩn bị mẫu…' && dangPhat && xongPhat && sauNghe.ht === truocNghe.ht && sauNghe.bt === truocNghe.bt);
+  ghi('R09: nghe thử bằng loa → dải và ô Nghe "Tạm nghỉ khi trợ lý nói"; xong mẫu thì dải về "Đang nghe"', loaKhiNghe && daiMau
+    && await choDen("document.getElementById('dai-tieu-de').textContent === 'Đang nghe'", 5));
+  await datTaiNghe(true);
   ghi(`T5.92: tiền ngày trong Cài đặt từ tin cost: trần "${await chu('cd-tran')}", đã dùng "${await chu('cd-da-dung')}"`,
     /^[0-9.]+đ$/.test(await chu('cd-tran')) && /^[0-9.]+đ \(\d+%\)$/.test(await chu('cd-da-dung')));
   await chay("document.getElementById('cd-ve-phien').click(); true");
@@ -451,7 +465,8 @@ try {
     awaitPromise: true, userActivation: true });
   const nhoSan = await choDen("(w => !!w && !w.closed && !!w.document.getElementById('mn-tieu-de') && w.document.getElementById('mn-tieu-de').textContent === 'Đang nghe')(window.__laCuaSoNho())", 6);
   const nhoChu = nhoSan ? JSON.parse(await chay("(d => JSON.stringify({ tieuDe: d.getElementById('mn-tieu-de').textContent, cau: d.getElementById('mn-cau').textContent, tien: d.getElementById('mn-tien').textContent, hoSo: d.getElementById('mn-ho-so').textContent }))(window.__laCuaSoNho().document)")) : null;
-  ghi(`T5.94: cửa sổ thu gọn mở, nhận trạng thái ${JSON.stringify(nhoChu)}`, nhoSan && /^Phiên [0-9.,]+đ/.test(nhoChu.tien) && nhoChu.cau.length > 0);
+  const kieuThuGon = await chay('window.__laKieuThuGon()');
+  ghi(`T5.94/T5.97: khung thu gọn (${kieuThuGon}) mở, nhận trạng thái ${JSON.stringify(nhoChu)}`, nhoSan && ['pip', 'popup'].includes(kieuThuGon) && /^Phiên [0-9.,]+đ/.test(nhoChu.tien) && nhoChu.cau.length > 0);
   const wsTruoc = (await soDo()).ketNoi;
   await chay("window.__laCuaSoNho().document.getElementById('mn-nghe').click(); true");
   const daTamNghe = await choDen("document.getElementById('btn-tam-nghe').textContent === 'Tiếp tục nghe' && window.__laCuaSoNho().document.getElementById('mn-tieu-de').textContent === 'Đã tạm dừng nghe'", 5);
@@ -504,8 +519,10 @@ try {
   ghi(`T5.83: trước khi bật ?do_g2=1, ${truocG2.length} dòng log lượt đều có acceptance null, v=1`,
     truocG2.length > 0 && truocG2.every((d) => 'acceptance' in d && d.acceptance === null && d.v === 1));
   // T5.83: tải lại trang với ?do_g2=1 (nguồn giả tự chạy), đánh dấu thẻ cho câu kế tiếp
+  const loiTruocTai = loiTrang.length;
   await ff.mo(`http://127.0.0.1:${CONG}/?nguon=gia&tu_chay=1&tat_loa=1&mic_chu_ky=0&do_g2=1&run_id=smoke-t583`);
   await chay('window.__laSanSang.then(() => true)');
+  boQuaLoiWs(loiTruocTai);
   ghi(`T5.83 ?do_g2=1: hiện khung, 35 mục (30 thẻ chính + 5 lượt phụ), "${await chu('g2-ma-buoi')}", "${await chu('g2-cau-tiep')}"`,
     await chay(`(() => { const s = document.getElementById('g2-the');
       return !document.getElementById('the-g2').hidden && s.options.length === 35 && s.labels[0].textContent === 'Thẻ hoặc lượt phụ'

@@ -149,3 +149,19 @@ def test_dung_phien_hoac_tach_ket_noi_luc_dang_phat_mau_thi_khong_con_goi_am():
         assert stop and stop[-1]["preview"] is True, cach
     for cach in ("dung", "tach"):
         asyncio.run(t(cach))
+
+
+def test_huy_mau_bang_interrupt_state_idle_co_turn_va_preview():
+    """Review la-brain M3: nhánh Hủy của lượt mẫu giả phát state idle đúng lượt, có cờ preview."""
+    s = _phien()
+
+    async def t():
+        await s.on_tts_preview({"type": "tts_preview", "request_id": "p1", "voice": None})
+        mau = _cua(s, "tts_preview_result")[-1]["turn"]
+        await asyncio.sleep(0.25)
+        await s.voice.on_client({"type": "interrupt"})
+        stop = [m for m in _cua(s, "tts_stop") if m["turn"] == mau]
+        assert stop and stop[-1]["reason"] == "user_stop" and stop[-1]["preview"] is True
+        idle = _cua(s, "state")[-1]
+        assert idle == {**idle, "state": "idle", "turn": mau, "preview": True}
+    asyncio.run(t())

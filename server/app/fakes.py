@@ -349,7 +349,7 @@ class FakeVoice:
         elif t == "turn_commit" and self._talking:
             await self._speech_end(msg.get("t_ms") or now_ms())
         elif t == "interrupt" and await self._huy_mau("user_stop"):
-            await self.set_state("idle")
+            await self.set_state("idle", self._preview_turn, preview=True)   # review la-brain M3: như lượt mẫu
         elif t == "interrupt" and self.current is not None:
             await self.current.cancel("user_stop")
             await self.set_state("idle")

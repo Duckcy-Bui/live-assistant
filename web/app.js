@@ -17,7 +17,7 @@ import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
-import { taoNguon, moCuaSoNho, CHU as CHU_MINI } from './mini-bridge.js';
+import { taoNguon, moThuGon, CHU as CHU_MINI } from './mini-bridge.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
@@ -801,6 +801,7 @@ let trangThaiXuLy = 'idle';
 let tinhNang = { barge_in: false };     // welcome.features; thiếu thì không hứa nói chen (review la-voice T3)
 let luotMau = null;                     // T5.93: số lượt của Nghe thử đang chờ/phát (không phải lượt hội thoại)
 let dangPhatMau = false;
+let luotDangNoi = null;                 // turn của state speaking gần nhất (lượt thường), để kiểm tts_stop barge_in
 let tamThoi = null;                     // "Đã gửi câu hỏi." / "Đã hủy câu trả lời" tới khi state đổi
 let luotHienTai = null;
 const thongTinLuot = new Map();         // turn → {think_hard, draft, answered_by} (turn_info của brain)
@@ -854,6 +855,8 @@ function moTaDai() {
       ? 'Bạn có thể nói chen, hoặc bấm Hủy câu trả lời hay Esc.' : 'Bấm Hủy câu trả lời hoặc Esc để ngừng lời này.' };
   }
   if (trangThaiXuLy === 'thinking') return { sac: 'cho', tieuDe: 'Đang chuẩn bị câu trả lời…', moTa: '', nut: 'Hủy câu trả lời' };
+  // R09: Nghe thử bằng loa: micro đang nghỉ, không mời nói (cùng chữ với ô Nghe)
+  if (dangPhatMau && !tinhNang.barge_in) return { sac: 'tam', tieuDe: 'Tạm nghỉ khi trợ lý nói', moTa: '' };
   const giay = Math.round((Number(tinhNang.end_of_turn_ms) || 5000) / 1000);
   return { sac: 'nghe', tieuDe: 'Đang nghe', moTa: `Nói xong, im khoảng ${giay} giây để gửi. Muốn gửi sớm, bấm Gửi ngay.` };
 }
@@ -1235,11 +1238,13 @@ const ketNoi = new KetNoi({
           dangPhatMau = m.state === 'speaking';
           if (m.state === 'idle') { caiDat.xongMau(); luotMau = null; }   // T2: voice về idle khi trang đã phát xong mẫu
           veNghe();
+          veDai();   // R09
           break;
         }
         // "Đã hủy câu trả lời" / "Đã gửi câu hỏi." giữ tới khi có hoạt động mới, không mất khi về idle.
         if (m.state !== trangThaiXuLy && m.state !== 'idle') tamThoi = null;
         trangThaiXuLy = m.state;
+        if (m.state === 'speaking' && typeof m.turn === 'number') luotDangNoi = m.turn;
         if (m.state !== 'user_speaking') nho.noiChen = false;   // T5.94: "Bạn vừa nói chen" chỉ tới khi lượt mới chốt
         if (typeof m.turn === 'number') luotHienTai = m.turn;
         if (m.state !== 'user_speaking') anDemNguoc();
@@ -1392,9 +1397,17 @@ const ketNoi = new KetNoi({
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
         const t0 = performance.now();
-        if (m.reason === 'barge_in') nho.noiChen = true;   // T5.94: lời cũ đã dừng vì nói chen (ui-copy 26)
+        // R10 (la-po) / review la-voice: voice gửi state user_speaking TRƯỚC tts_stop barge_in. Chỉ báo "Bạn vừa nói chen"
+        // khi đang nói chen được, tts_stop đúng lượt đang nói, và trang đã dừng lời đó (player.dung ở trên); rồi vẽ lại.
+        if (m.reason === 'barge_in' && tinhNang.barge_in && m.preview !== true && typeof m.turn === 'number' && m.turn === luotDangNoi) {
+          nho.noiChen = true;
+          luotDangNoi = null;
+          veDai();
+          nguonNho?.phat();
+        }
         if (m.preview === true || (luotMau !== null && m.turn === luotMau)) {   // review la-brain: dừng mẫu thì bỏ "Đang phát mẫu…"
           caiDat.xongMau(); luotMau = null; dangPhatMau = false;
+          veNghe(); veDai();
         }
         player.dung(m.turn, DO_NOI_CHEN
           ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
@@ -1498,7 +1511,7 @@ $('btn-cai-dat').onclick = () => {
 // ---------- Thu gọn nổi (T5.94, mini-bridge.js; lead 17:10: cửa sổ phụ cùng origin + BroadcastChannel, không WS phụ) ----
 // Kênh theo mã ngẫu nhiên của lần tải trang này (không theo session_id): phiên máy chủ đổi thì cửa sổ nhỏ vẫn nối được.
 const MA_TRANG = crypto.randomUUID().replace(/-/g, '');
-let cuaSoNho = null;
+let thuGon = null;   // {kieu: 'pip' | 'popup', cuaSo, loiPip, dong()} từ moThuGon (T5.97)
 function trangThaiNho() {
   const c = chiPhiCuoi;
   return {
@@ -1524,15 +1537,29 @@ nguonNho = taoNguon({
     listen_toggle: () => { if (phien === 'active') datTamNghe(!mc.tamNghe, true); },
     vision_toggle: () => { if (!mh.stream) throw new Error('chưa chia sẻ'); datTamNhin(!mh.tamNhin, true); },
     interrupt: () => dungTraLoi('button'),
-    expand: () => { cuaSoNho?.close(); cuaSoNho = null; window.focus(); },
+    expand: () => { thuGon?.dong(); window.focus(); },
   },
 });
-$('btn-thu-gon').onclick = () => {   // phải mở trong sự kiện bấm, nếu không trình duyệt chặn cửa sổ bật lên
-  cuaSoNho = moCuaSoNho(MA_TRANG);
-  if (!cuaSoNho) thongBao(CHU_MINI.khongMoDuoc);   // ui-copy 26 (la-po b6639f7)
+// T5.97: Document PiP trước, không được thì cửa sổ phụ. Gọi moThuGon ngay trong cú bấm, không await gì trước nó
+// (requestWindow / window.open cần kích hoạt người dùng).
+let dangMoThuGon = false;   // lead 18:13: bấm lần hai trong lúc đang mở thì không mở thêm khung
+$('btn-thu-gon').onclick = async () => {
+  if (thuGon) { thuGon.cuaSo.focus?.(); return; }
+  if (dangMoThuGon) return;
+  dangMoThuGon = true;
+  let h = null;
+  try {
+    h = await moThuGon(MA_TRANG, { khiDong: () => { thuGon = null; } });
+  } finally {
+    dangMoThuGon = false;
+  }
+  thuGon = h && !h.daDong ? h : null;   // 495c41a: người dùng đóng PiP lúc đang nạp → daDong
+  if (!h) thongBao(CHU_MINI.khongMoDuoc);   // ui-copy 26 (la-po b6639f7)
+  else nhatKy(`Thu gọn: ${h.kieu}${h.loiPip ? ` (PiP: ${h.loiPip})` : ''}${h.daDong ? ', đã đóng lúc đang nạp' : ''}.`);
 };
 window.addEventListener('pagehide', () => nguonNho.dong());
-window.__laCuaSoNho = () => cuaSoNho;   // chỉ cho smoke: đọc cửa sổ thu gọn đã mở (cùng origin)
+window.__laCuaSoNho = () => thuGon?.cuaSo ?? null;   // chỉ cho smoke: cửa sổ thu gọn đã mở (cùng origin)
+window.__laKieuThuGon = () => thuGon?.kieu ?? null;
 
 // ---------- Nhật ký dùng thử (T5.65, websocket.md 4.19) ----------
 const dungThu = taoNhatKyDungThu({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
