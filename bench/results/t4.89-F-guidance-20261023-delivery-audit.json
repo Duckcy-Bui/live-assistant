@@ -1,0 +1,104 @@
+{
+  "seg_ack_pairs": 7,
+  "segments": [
+    {
+      "case_n": 3,
+      "id": "C03",
+      "scope": "scored",
+      "session_id": "s_9c46fa374820f9af",
+      "turn": 1,
+      "seg": 0,
+      "samples": 42240,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718880875.4805,
+        "end": 1792718882636.0325
+      }
+    },
+    {
+      "case_n": 3,
+      "id": "C03",
+      "scope": "scored",
+      "session_id": "s_9c46fa374820f9af",
+      "turn": 1,
+      "seg": 1,
+      "samples": 115200,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718882635.8284,
+        "end": 1792718887436.444
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "C04",
+      "scope": "scored",
+      "session_id": "s_b5ae66a2ec0f89eb",
+      "turn": 1,
+      "seg": 0,
+      "samples": 61440,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718898170.5186,
+        "end": 1792718900730.7979
+      }
+    },
+    {
+      "case_n": 4,
+      "id": "C04",
+      "scope": "scored",
+      "session_id": "s_b5ae66a2ec0f89eb",
+      "turn": 1,
+      "seg": 1,
+      "samples": 101760,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718900730.9866,
+        "end": 1792718904971.6194
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "C04",
+      "scope": "scored",
+      "session_id": "s_5b14cc19987b50c5",
+      "turn": 1,
+      "seg": 0,
+      "samples": 128640,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718938502.3403,
+        "end": 1792718943862.8765
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "C04",
+      "scope": "scored",
+      "session_id": "s_5b14cc19987b50c5",
+      "turn": 1,
+      "seg": 1,
+      "samples": 63360,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718943863.0696,
+        "end": 1792718946502.977
+      }
+    },
+    {
+      "case_n": 6,
+      "id": "C04",
+      "scope": "scored",
+      "session_id": "s_5b14cc19987b50c5",
+      "turn": 1,
+      "seg": 2,
+      "samples": 105600,
+      "rate": 24000,
+      "acks": {
+        "start": 1792718946503.0967,
+        "end": 1792718950902.7336
+      }
+    }
+  ],
+  "invalid": []
+}

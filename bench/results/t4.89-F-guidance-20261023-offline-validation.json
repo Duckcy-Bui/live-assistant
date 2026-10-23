@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-23T08:36:00+07:00",
+  "mode": "offline_artifact_validation_only",
+  "checks": {
+    "source_clean_before_and_after": true,
+    "candidate_detached_revision_fixed": true,
+    "settings_no_override": true,
+    "actual_normal_models_Sonnet46": true,
+    "actual_heavy_model_Haiku45": true,
+    "partial_coverage_preserved": true,
+    "no_limits_startup_or_usage": true,
+    "late_stop_extra_case_disclosed": true,
+    "ACK_all_7_created_segments": true,
+    "no_pending_before_shutdown": true,
+    "cleanup_all_clear": true,
+    "post_shutdown_snapshot": true,
+    "all11_requests_mapped": true,
+    "8_no_header_3_complete": true,
+    "financial_failure_not_hidden": true,
+    "known_usage_sum_matches_ledger": true,
+    "no_tts_fallback_or_Gemini": true,
+    "png_hashes_match_pins": true,
+    "sent_JPEG90_hashes_match": true,
+    "8_usage_GETs_correct_scope": true,
+    "partial_quantiles_counted": true
+  },
+  "passed": 21,
+  "total": 21,
+  "acceptance": "PARTIAL_STOPPED_NOT_QUALIFIED",
+  "operational_issues": [
+    "late_stop_extra_C04_think_after_threshold"
+  ],
+  "financial_within_10pct": false,
+  "api_calls_in_validation": 0,
+  "gpu_work_in_validation": false
+}
