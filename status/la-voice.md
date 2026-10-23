@@ -251,3 +251,4 @@
 - 17:41 sửa T5.94 theo la-qa: cd03211 (CSP mini.css, SID, client/ack/dedup, gui kiểm hạn, câu đầu); mini 17, npm 136 passed. Tiếp V1.
 - 17:43 V1 xong la-voice-t593 544505d (state preview:true); 126 passed. Đã gửi la-frontend + la-lead. Chờ việc.
 - 17:47 T5.94 đợt 3 71a8909 (ack khớp cmd, nhãn bị ngắt riêng, R07); mini 19, npm 138 passed. Nhánh gộp la-voice-t570-batch f0f2a30: voice not gpu 426 passed.
+- 17:49 la-qa: T5.94 71a8909 ĐẠT (19/19 unit + 10 nhóm probe CPU, report 0a388ec). Render/wiring thật chưa kiểm. Chờ việc.
