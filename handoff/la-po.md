@@ -1,6 +1,22 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 10:44:01 +0700.
+Cập nhật: 2026-10-23 11:24:43 +0700.
+
+## Câu chữ T5.44 xong (2026-10-23 11:24:43 +0700)
+
+- Commit **981c78d3643c1187c2e452d5c95de96d483c204c**, chỉ thêm **ui-copy.md mục 20**, không sửa code hoặc mục 16/19. Nháp frontend **9c6ea23**; đã đọc canh-bao-tien.js/settings.js và contract trong commit để hiểu nguồn hiển thị. Giá trị st.values là đã lưu, có thể pending/error nên không gọi chắc là đang dùng.
+- Chốt: nhãn **Model**; **Theo cài đặt: {tên model}**; nếu model lượt trước khác thì **Theo cài đặt: {tên model} (lượt vừa rồi: {tên khác})**. Thiếu tên cài đặt đã xác nhận thì **Lượt vừa rồi: {tên}**, thiếu cả hai thì **Theo cấu hình máy chủ**. Không lấy ô chưa lưu, tên đoán hoặc fake làm model thực tế; model lượt trước lấy cost.last.llm_model, tên theo danh sách xác nhận.
+- Budget_80/budget_100 giữ nguyên câu mục 16. Kiểm append-only, phạm vi một file, câu cũ/diff/show đạt; đây là duyệt lời, không phải UI đã áp hay đã thử. Giữ lệnh lead 11:18: không API/GPU/8770/model/Firefox/smoke/test nặng; chi phí **0đ**.
+- Tiếp: báo frontend áp câu mới và lead cherry-pick riêng commit docs; giữ mọi việc chạy thật dừng tới lead báo xong G2. Lệnh kiểm: `git show --check 981c78d`. Worktree sạch, điều phối cây chính để lead tự commit.
+
+## T5.43 xong (2026-10-23 11:22:22 +0700)
+
+- Commit **2aa0877bb870774984cd9be60a0e3008a4209560**, chỉ **docs/spec/g3-g4-status.md**. Đối chiếu PLAN/acceptance/quyết định/TASKS/config và tài liệu bằng chứng với main **ec9a82689ea5dbaa3e6175e5edea35ffae10e018**, mốc đọc 11:14:47 +07. Đủ **16 hàng** chức năng/ngưỡng GĐ3/GĐ4, kiểm **31 link** và mọi hash đều thuộc mốc main. Không sửa nguồn PLAN/TASKS/code/profile hoặc bật tính năng.
+- Tách rõ đã làm/đã tự test/chưa đo/cần chủ dự án. GĐ3 thiếu bộ nghe thật 30 lượt mỗi nhóm, 20 lần nói chen ≤0,5 s, 60 phút LLM thật ≤7.000đ/giờ, đổi hồ sơ/nhớ/quan sát đủ mẫu. Q1–Q8 đã duyệt L-38/L-39; cờ vẫn tắt tới sau G2 theo L-41. Không dùng soak brain giả 0đ hoặc ACK làm nghiệm thu nghe/tiền/độ đúng.
+- GĐ4: service app đã chuẩn bị nhưng tài liệu ghi chưa cài; phím GNOME chưa gán. Reconnect có bằng chứng Soak 4, không thay 3 ngày dùng thật hoặc toàn G4-06. Hedge cùng shop/TTS Piper không thay failover LLM nhà cung cấp độc lập. Nhật ký còn trống; chủ dự án dùng 3 ngày liền, mỗi ngày ≥60 phút/≥30 lượt, ghi mọi can thiệp. Team reboot lần trước lỗi, T4.90 sửa offline, cần thử lại; tách la-team.service với live-assistant.service.
+- Đã ghi thay đổi mới hơn PLAN: nặng ≤10 s theo L-19; Haiku 5.5 thường/Haiku 4.5 nghĩ kỹ; main T4.103 trần 240 và T4.100 sửa hàng đợi chưa được đo lại toàn bộ qua H/I. acceptance/g3-owner-session còn chữ duyệt/HOLD/model cũ, cần việc đồng bộ riêng; không tự sửa trong T5.43.
+- **Giữ lệnh lead 11:18:** chủ dự án đang đo G2 bằng giọng thật; không API/GPU/8770/model/Firefox/smoke/bộ test nặng đến khi lead báo xong. Chỉ đọc Git/tài liệu, kiểm link/hash/ngưỡng và diff/show, chi phí **0đ**. Chưa ghi kết quả buổi G2 khi chưa có báo cáo.
+- Tiếp: gửi lead hash để cherry-pick riêng, chờ review. Lệnh kiểm: `git show --check 2aa0877`. Worktree sạch; status/handoff ghi tại cây chính, lead tự commit.
 
 ## T4.104 xong (2026-10-23 10:44:01 +0700)
 

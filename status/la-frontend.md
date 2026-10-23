@@ -104,3 +104,6 @@
 - 2026-10-23 09:07:02 +0700 — la-brain sửa test_bench_t478 (build_plan đọc config cây main); chờ hash H để chạy lại app nếu lead cần.
 - 2026-10-23 09:11:11 +0700 — la-brain H final ce59367 (gồm b14b5d9): brain/app 397 pass. L-49: mọi model dùng live-assistant.key. Phía app không còn việc T4.92.
 - 2026-10-23 11:15:00 +0700 — bắt đầu T5.44 (cảnh báo trần tiền, model, tiền hôm nay).
+2026-10-23 11:18 T5.44: đang viết code; theo la-lead 11:18 (G2) hoãn smoke/Firefox/test nặng tới khi lead báo xong.
+2026-10-23 11:22 T5.44: code xong, WIP 9c6ea23 (unit 58, pytest test_tran_tien pass); chờ G2 xong để chạy smoke-ws/a11y + cả bộ pytest.
+2026-10-23 11:25 T5.44: áp ui-copy 20 (la-po 981c78d) → e87957a; unit 58 pass; smoke chờ G2 xong.

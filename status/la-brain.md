@@ -182,3 +182,5 @@
 - 2026-10-23T10:46:18+07:00 — Xong sửa test T4.78: 5a46fa4f05aab6ac1622daa6960b2bad5ef6ba6a, chỉ1file test. Plan fixture pin160/ký lạiSHA; regression config512 vẫnPOST160. 14test+2subPASS4,56s. Không API, không đổi runner/plan/artifact lịch sử.
 
 - 2026-10-23T11:14:59+07:00 — Bắt đầu T5.40 offline: điều tra prompt caching, breakpoint system/profile, test body và tính tiền; chưa GO API, không GPU/8770.
+
+- 2026-10-23T11:24:11+07:00 — T5.40 phần offline xong:46002cb7a5b61265b5bcf92ed148296f973f2eee. Cờ cache_system_prompt=false, prefixsystem/profile5m;39test+75sub pass và3probe test+3sub pass. Plan3POST/60đ giữ chỗ58,784375 theo snapshot; chưa API/key/GPU/8770. Chờ lead review/GO riêng L43 sau buổiG2.

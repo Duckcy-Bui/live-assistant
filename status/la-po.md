@@ -165,3 +165,9 @@
 - 2026-10-23 10:44:01 +0700 — XONG T4.104: d11ba8f4e847c9d347bc46c69b5f4f7f382fdae1, chỉ 3 docs g2-readiness/g2-go-no-go/g2-04-options. Theo L-48..L-50: Haiku 5.5 mặc định, Sonnet shop không dùng được; H 18/20+8/10, I 18/20 hẹp+10/10, cổng G2-04 tự test đạt sát ngưỡng. Giữ D05 nhạy cách chấm/C02-D01 suy giảm; I 4/32 >6 s, tổng tiền +13,07% có unknown, known +0,18% không thay đối soát tổng. Link/điểm/mốc/math/phạm vi/diff/show đạt; không API/GPU/server/key, 0đ.
 
 - 2026-10-23 11:15:13 +0700 — BẮT ĐẦU T5.43: đối chiếu tiêu chí GĐ3/GĐ4 trong PLAN.md với main ec9a826, ghi docs/spec/g3-g4-status.md; tách đã làm/chưa đo/cần chủ dự án, chỉ docs/offline, không API/GPU/server.
+
+- 2026-10-23 11:22:22 +0700 — XONG T5.43: 2aa0877bb870774984cd9be60a0e3008a4209560, chỉ docs/spec/g3-g4-status.md. Đối chiếu PLAN GĐ3/GĐ4 với main ec9a826: 16 hàng chức năng/ngưỡng, 31 link và hash đã kiểm trong main. Tách code/test giả/đo thật; còn GĐ3 nghe đầu cuối/nói chen/60 phút tiền thật/nhớ/quan sát, GĐ4 service chưa cài/phím chưa gán/LLM dự phòng độc lập chưa có bằng chứng/3 ngày dùng thật. Q1–Q8 đã duyệt, ngưỡng nặng ≤10 s; main mới trần 240 và sửa TTS chưa đo lại toàn bộ. Buổi G2 đang diễn ra, chưa chốt kết quả. Không API/GPU/8770/Firefox/smoke/test nặng, 0đ.
+
+- 2026-10-23 11:23:35 +0700 — BẮT ĐẦU duyệt câu chữ T5.44 theo WIP frontend 9c6ea23: mục Model ở thanh trạng thái và câu cảnh báo trần, chỉ đọc source/docs; giữ lệnh lead 11:18, không API/GPU/8770/Firefox/test.
+
+- 2026-10-23 11:24:43 +0700 — XONG duyệt câu chữ T5.44: 981c78d3643c1187c2e452d5c95de96d483c204c, chỉ ui-copy.md mục 20. Giữ nhãn Model, đổi tên cài đặt thành “Theo cài đặt: tên”, thêm ngoặc lượt vừa rồi khi khác; fallback theo nguồn xác nhận. Budget_80/100 nguyên mục 16, mục 19 không đổi. Đọc WIP 9c6ea23: giá trị settings đã lưu không tự chứng minh đã áp. Diff/show/phạm vi/câu cũ đạt, chưa chạy UI; không API/GPU/8770/Firefox/smoke/test nặng, 0đ.

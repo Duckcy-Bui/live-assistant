@@ -1,9 +1,15 @@
 # Bàn giao la-frontend
 
-Cập nhật: 2026-10-23 00:31:21 +0700
+Cập nhật: 2026-10-23 11:22:53 +0700
 
 ## Đang làm
-ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
+T5.44 (lead 11:14): cảnh báo trần tiền ngày + model đang dùng + tiền hôm nay. Code xong, WIP `9c6ea23` + ui-copy 20 `e87957a` (nhánh la-frontend).
+- Trang: `#den-tran-tien` (cảnh báo cố định, câu ui-copy 16), `#den-model` (model lượt thường theo cài đặt máy chủ; lượt vừa rồi khác thì ghi thêm), tiền hôm nay đã có ở `#den-chi-phi`. Logic thuần ở `web/canh-bao-tien.js`.
+- FakeBrain: gõ `giả lập gần trần` / `giả lập hết tiền` / `giả lập đặt lại tiền`; chạm trần thì câu báo 0đ vẫn có tiếng (L-47).
+- Đã chạy: `node --test web/tests/*.test.mjs` 58 pass; `pytest server/app/tests/test_tran_tien.py` 1 pass.
+- CHƯA chạy (la-lead 11:18: G2 đang chạy, cấm Firefox/smoke/test nặng/GPU/8770): `CUDA_VISIBLE_DEVICES= node web/tests/smoke-ws-firefox.mjs` (đã thêm 6 kiểm tra T5.44), smoke-a11y, cả bộ `pytest server/app/tests`. Bước tiếp: khi lead báo G2 xong thì chạy ba bộ đó, sửa nếu trượt, gửi hash cuối cho lead (pane w1:pH). Câu chữ la-po đã chốt ở ui-copy 20 (981c78d), đã áp.
+
+Việc chờ cũ: ĐANG CHỜ (lead 00:31): khi la-voice báo xong T4.43 và GPU trống → nhắn lead TRƯỚC khi bật server → thử Cài đặt với VoiceBridge thật: voice_catalog thật (25 giọng, id có dấu), đổi giọng, áp từ câu sau (applied=now). Tới lúc đó không GPU/8770/model. Đã gộp vào main: d54b912 (bcc8070), T4.45 `0cf50b1` (95e669e).
 
 Mới nhất (nhánh la-frontend, chờ lead gộp sau soak T5.20 ~00:50): `cd4af5d` T5.25 (câu chữ phần mình theo bảng 316fb2a; dòng la-brain/la-voice lead chuyển), `2a33474` T5.26 câu chữ ui-copy 17, `9dd3ba2` khớp hook voice 7a389ee (id giọng có dấu, [] = ẩn ô chọn; chưa thử VoiceBridge thật), `d54b912` epoch ghi nhớ lấy từ memory_result.state (T5.11 4c00717). Việc sau soak: thử Cài đặt với VoiceBridge thật + brain thật.
 

@@ -141,3 +141,8 @@
 - 2026-10-23 10:21 T4.100 xong (5a72249): timeout byte đầu tính từ lúc worker bắt đầu câu; tts_text_sent=0 là do runner đếm notice thay vì cost.last; đã báo la-lead
 - 2026-10-23 10:25 la-brain review 5a72249 ĐẠT (báo cáo 5b02322, cost_tracker sửa tts_request_id 25f811f). Còn treo: RealBackend dừng hợp tác giữa chunk khi client đóng, chưa đo trên GPU thật (cần GO)
 - 2026-10-23 11:15 bắt đầu T5.42: đo độ trễ nói chen trên GPU (VieNeu + Whisper thật, brain giả, 0đ)
+- 2026-10-23 11:18 T5.42 DỪNG theo la-lead 11:16 (chủ dự án đo WER giọng thật). Chưa chạy gì trên GPU; không có tiến trình GPU nào của la-voice. Chờ la-lead báo xong
+- 2026-10-23 11:18 xác nhận PID 415659/415674 đã thoát, nvidia-smi trống; đã báo la-lead. T5.42 chờ
+- 2026-10-23 11:18 nhận lệnh la-lead 11:18: buổi G2 giọng thật; không GPU/8770/API/Firefox/suite nặng tới khi la-lead báo xong. Làm tiếp phần đọc code/tài liệu
+- 2026-10-23 11:20 T5.42 WIP bec7aa9: script + tài liệu phương pháp, chạy thử --fake trên CPU đạt; chờ GPU
+- 2026-10-23 11:24 bắt đầu T5.45: phân tích WER giọng thật 16,1% (ảo giác W12/W17, từ kỹ thuật, lỗi đóng pw-record), offline, không GPU
