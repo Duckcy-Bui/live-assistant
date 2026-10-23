@@ -1,16 +1,20 @@
 # Sau quyết định kết thúc thử nghiệm G2 (L-55)
 
-**Cập nhật 23/10/2026, theo L-55:** chủ dự án kết thúc G2, không tiếp tục bài 30 thẻ. **G2-01/G2-02/G2-05 được miễn đo, không ghi ĐẠT.** Buổi bù có **11 lượt Haiku 5.5, cả 11 UNMARKED**, số tạm **129,28đ**, **chờ QA đối soát tay một lần**; xem [báo cáo G2](g2-result.md#86-kết-luận-riêng-buổi-bù). Không gắn ngược nhãn hoặc tự mời đo lại.
+**Cập nhật 23/10/2026, theo L-55:** chủ dự án kết thúc G2, không tiếp tục bài 30 thẻ. **G2-01/G2-02/G2-05 được miễn đo, không ghi ĐẠT.** Buổi bù có **11 lượt Haiku 5.5, cả 11 UNMARKED**, số làm tròn ban đầu **129,28đ**; **QA đã đối soát tay**: shop **+129,2915đ**, ledger **+129,2785đ**, lệch **−0,01%**, trong ±10%, unknown mới 0đ; xem [báo cáo G2](g2-result.md#86-kết-luận-riêng-buổi-bù). Không gắn ngược nhãn hoặc tự mời đo lại.
 
-**L-55/L-41 mở việc sau G2**, gồm review/gộp mã; không phải GO cho mọi API. Trước từng lần trả tiền: QA chốt tiền buổi trước và request tồn, lead cấp **GO riêng** với bản chạy, SHA kế hoạch, trần, người chạy và slot, kiểm ngân sách ngày. **Mỗi lúc một lần chạy (L-43)**; GO G2 bù 3.000đ đã kết thúc, không dùng lại cho A/B/cache/OBS-A.
+**L-55/L-41 mở việc sau G2**, gồm review/gộp mã; không phải GO cho mọi API. Trước từng lần trả tiền: QA kiểm kết quả tiền buổi trước đã chốt và mọi request tồn, lead cấp **GO riêng** với bản chạy, SHA kế hoạch, trần, người chạy và slot, kiểm ngân sách ngày. **Mỗi lúc một lần chạy (L-43)**; GO G2 bù 3.000đ đã kết thúc, không dùng lại cho A/B/cache/OBS-A.
 
 ## Việc mở sau G2
 
 | Việc / người làm | Cần làm và điều kiện tiếp theo |
 |---|---|
 | **T5.86 — gộp phần trang.** Frontend, lead review/gộp. | Brain `896b021` đã ở main; phần trang rebase `bf1cc02` + `7b3c966` còn chờ gộp. Khép ảnh chỉ đổi con trỏ/neo trước khi mở tự quan sát. Gộp code không tự bật model hoặc gọi API. |
-| **T5.70 — gộp ứng viên rồi xin GO riêng.** Brain, QA review; lead quyết. | Bàn giao hash toàn ứng viên mới, C3/guard/readiness/cleanup và CLI sau file GO; review đúng revision tích hợp trước gộp. QA `f92150e` chỉ review nguồn các fix cũ, không thay kiểm ứng viên cuối. GO A/B và GO cache tách riêng; chưa chạy từ tài liệu này. |
+| **T5.70 — gộp ứng viên rồi xin GO riêng.** Brain, QA review; lead quyết. | Ứng viên `f7f6e37` + sửa `6558e86` (lead-checks 22:25/22:35) đang QA review trước gộp, gồm C3/guard/readiness/cleanup và CLI sau file GO. QA `f92150e` chỉ review nguồn các fix cũ, không thay kiểm ứng viên cuối. GO A/B và GO cache tách riêng; chưa chạy từ tài liệu này. |
 | **T5.30 — tự quan sát/nhớ + OBS-A.** Brain/frontend, QA chạy fixture. | Sau T5.86, lead quyết gộp cờ sẵn sàng theo L-41/L-55; người dùng vẫn chủ động bật theo phiên/hồ sơ. **OBS-A 40 ca phải có GO riêng**, không coi mở cờ là quyền chạy mọi ca hoặc tự gọi tóm tắt nhớ. |
+
+## Mục tiêu GĐ3 đã chốt — L-57 chọn a
+
+Giữ **câu đầu có ích ≤3,5 giây sau chốt lượt**, nghĩ kỹ **≤10 giây**, đo L-21 với thiết bị phù hợp và giữ thời gian từ speech_end_ms để tham khảo. Tối ưu **cache T5.40**, **STT tạm T5.68 khi không có tiếng mới**, **câu đầu ngắn T5.70**. **Không mở hedge sớm hơn**, không chỉ lấy lượt im lặng làm nghiệm thu và không nới riêng Enter; giữ cả hai nhóm/các lượt chậm. Mỗi phép đo trả tiền vẫn cần GO+trần riêng; chưa hứa tối ưu sẽ đủ đạt.
 
 ## Các lần đo trả tiền — kế hoạch, chưa phải GO
 
@@ -45,5 +49,5 @@ Nguồn: L-55 và [OBS-A/T5.13](../../tests/fixtures/observe/README.md), các pl
 |---|---|
 | Không thấy con trỏ khi chia sẻ cửa sổ | Frontend điều tra ảnh/nguồn thật; không tự quy về lỗi frame-diff cũ hoặc báo G2-05 đạt. |
 | Nhãn Primary Monitor gây hiểu nhầm | Frontend sửa theo metadata, không suy loại nguồn từ tên track; lead đã chấp nhận xem trước chỉ viewer lúc 22:03. |
-| Trace session_start thiếu SID/ghi trước Bắt đầu | Voice gắn đúng SID và lúc Bắt đầu; giữ raw cũ, không tự ghép bằng thứ tự. |
-| 34 dòng TTS 0đ thiếu kind | Voice/QA xác minh nguồn/loại/SID; giữ report bị chặn, không bỏ dòng 0đ để ép qua gate. QA đối soát tay buổi này theo L-55. |
+| Trace session_start thiếu SID/ghi trước Bắt đầu | Voice đã sửa 032135f+0f96fdc, QA2a61349, gộp main7bdfca2 theo lead22:29. Giữ lỗi/raw buổi cũ, không tự gán SID ngược. |
+| 34 dòng TTS 0đ thiếu kind | Brain sửa ledger4fa46d0, QA còn review theo lead22:29; giữ report BLOCKED/raw0đ. QA đã đối soát tay xong theo L-55; nguồn G2-RETAKE-1-RESULT.md, main9a96704. |

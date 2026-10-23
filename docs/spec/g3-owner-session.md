@@ -1,25 +1,27 @@
 # Kịch bản nghiệm thu GĐ3 — nói chen và dùng liên tục
 
-Cập nhật T5.28, ngày 23/10/2026. Ghép tiêu chí trong [acceptance.md](acceptance.md), L-17–L-24/L-27/L-36/L-37 và [kế hoạch M1–M3 của la-voice](../spike/full-duplex-plan.md). **Đây là kịch bản, chưa có kết quả đo.** Buổi có chủ dự án dự kiến 25–30 phút cho một điều kiện thiết bị; bộ đo độ trễ/chi phí đầy đủ và các điều kiện khác làm thành phiên riêng, không ép tất cả vào thời lượng này.
+**Cập nhật theo L-55/L-57, 23/10/2026.** G2 đã kết thúc theo quyết định chủ dự án; G2-01/02/05 được miễn đo, không phải bằng chứng GĐ3 đạt. Đây vẫn là **kịch bản chưa có kết quả nghiệm thu GĐ3**. Buổi chủ dự án dự kiến 25–30 phút cho một điều kiện thiết bị; các phép đo đủ mẫu/chi phí làm riêng, không ép vào thời lượng này.
 
-**Phạm vi hiện tại:** L-36 tạm không dùng Sonnet; cả câu hỏi thường lẫn “nghĩ kỹ”/“nghĩ kĩ” đều dùng Haiku, giao diện phải báo đúng. L-37 chọn giọng chính VieNeu trong máy, mặc định Ngọc Huyền; dự phòng lần lượt là `gpt-4o-mini-tts` của shop và Piper trong máy. Tự quan sát và nhớ qua buổi **đang chờ chủ dự án duyệt Q1–Q8**, không bật thử với dữ liệu thật hoặc xem là đã nghiệm thu.
+**L-57 chọn a:** giữ **câu đầu có ích ≤3,5 giây sau chốt lượt**, nghĩ kỹ **≤10 giây**, theo L-21: `playback_start_ms − turn_final_ms + device_roundtrip_ms`. Ghi thêm thời gian từ speech_end_ms. Giữ cả cách gửi **Enter và chờ im lặng**, báo riêng từng cách; không chỉ chọn lượt im lặng, không nới riêng Enter, không dùng câu đệm làm câu đầu.
 
-**Chưa có buổi đo mới trong tài liệu này. L-36 vẫn HOLD mọi API thật**, kể cả thử một request hoặc lấy usage. Chỉ la-lead mở lại quyền đo phần shop sau khi xử lý sự cố tiền. Lịch dưới là chuẩn bị, không phải lệnh chạy ngay. Giữ lượt GPU của la-qa từ 23:43 cho tới khi lead báo kết thúc; không mở server/nạp Whisper hoặc VieNeu để thực hiện kịch bản trong lúc đó.
+Tối ưu theo ba hướng đã chọn: **cache prompt T5.40**, dùng **STT tạm T5.68** khi sau đó chỉ im lặng, và **câu đầu ngắn có ích T5.70**. Không tự mở hedge sớm hơn. Mọi lần thử trả tiền cần **GO + trần riêng của lead**, bản chạy/cấu hình được ghim và slot độc quyền theo L-43; [kế hoạch sau G2](after-g2-plan.md) không tự cấp quyền chạy.
+
+**Cấu hình cần ghi theo bản đo:** mặc định L-50 thường Haiku 5.5, nghĩ kỹ Haiku 4.5; VieNeu trong máy là giọng chính, giọng mặc định dự án Ngọc Huyền. Lựa chọn trong Cài đặt có thể khác, phải giữ model/giọng thực và trần đầu ra; không gán số cũ 160 token cho bản 240. Tự quan sát và nhớ **đã duyệt L-38/L-39**, được mở việc triển khai theo L-41/L-55, nhưng bật cờ/chạy OBS-A hoặc tóm tắt thật vẫn theo bản được gộp và GO, không tự bật từ tài liệu.
 
 ## 1. Ai chuẩn bị trước
 
 | Người | Việc chuẩn bị |
 |---|---|
-| la-lead | Bản gộp/cấu hình Haiku + VieNeu; xác nhận được phép dùng GPU và phần API nào đã mở lại; ngân sách còn lại; thống nhất thiết bị/điều kiện nghiệm thu |
+| la-lead | Ghim bản gộp/cấu hình/model/giọng, GO và trần từng phép thử; lịch GPU/API độc quyền, ngân sách ngày còn lại, thiết bị và cách lấy mẫu Enter/im lặng |
 | la-voice | VoiceBridge, engine `fixture`, `cue_prompter`, trace số và `duplex_sweep`; chốt câu/ngưỡng; chuẩn bị lượt xác nhận riêng với VieNeu đúng giọng dùng thật |
 | la-frontend | Trang thật Firefox, AEC, tên thiết bị, điều khiển/ngừng/gửi ngay, mốc phát/dừng; cách tạo điều kiện AEC tắt chỉ cho đối chứng |
 | la-qa | Bộ đo thực tế, căn chỉnh đồng hồ, click/roundtrip cho từng cặp thu/phát; người chấm ghi nguồn bằng chứng và mọi mẫu lỗi/thiếu |
 
-Sau khi được phép chạy, lệnh bàn giao L-24 là `python -m server.app --config config/config.toml`; `--fake` là bản giả. Trong lúc la-qa giữ GPU, không mở server 8770 hoặc nạp bộ nhận dạng/giọng để chạy kịch bản. Khi GPU được trả, có thể đo phần cục bộ/fixture đã chặn shop; mọi request thật vẫn chờ la-lead mở lại L-36. Không tự suy ra cờ `--fake` của launcher đã ghép được micro/STT thật với Brain giả/TTS fixture: người tích hợp phải chứng minh đúng tổ hợp trước buổi đo. Trong M1–M3 phải có **trang, thiết bị thu/phát, AEC và STT thật**, còn brain có thể giả và giọng đọc lấy fixture. Không dùng voice giả để nghiệm thu nói chen thật. M1–M3 coral là phần đối chứng theo kế hoạch cũ; sau đó đo xác nhận lại M1/M2/M3 với VieNeu đúng giọng, âm lượng, thiết bị và cấu hình dùng hằng ngày. Không chuyển kết luận coral sang VieNeu vì nhịp đọc và tiếng vọng có thể khác.
+Chỉ khi có GO và đúng slot, dùng `python -m server.app --config config/config.toml`; `--fake` là bản giả. Không nạp thêm Whisper/VieNeu hoặc mở máy chủ thứ hai trong lúc người khác đo. Phần fixture cục bộ phải chặn shop và được người tích hợp xác nhận đúng tổ hợp: `--fake` không tự chứng minh STT/micro là thật. M1–M3 nghiệm thu cần **trang, thiết bị thu/phát, AEC và STT thật**; brain có thể giả, âm đọc có thể dùng fixture. Kết quả coral là đối chứng lịch sử, cần xác nhận lại với VieNeu đúng giọng/thiết bị/âm lượng dùng hằng ngày; không tự suy tiếng vọng giống nhau.
 
 Mức Capture 50% là thiết lập đã duyệt L-20; xác nhận mức hiện tại trước buổi, không tự nhận trang đã đọc được mức thu. Không đổi âm lượng, mức thu hoặc thiết bị của chủ dự án giữa các mẫu. Ghi cấu hình và thiết bị đang chọn; hiệu chuẩn lại khi đổi cặp thu/phát. Ảnh và tệp âm thử lấy từ `tests/fixtures/`; không dùng màn hình cá nhân. Giọng người đọc chỉ dùng câu chuẩn trong buổi đo, không lưu âm thanh mặc định.
 
-Các ca lệnh cần bật lệnh nói trong phần Cài đặt của phiên đo và ghi trạng thái trước/sau; lựa chọn này có hiệu lực từ lượt mới. Không dùng việc bật lệnh nói để tự bật tự quan sát hoặc ghi nhớ đang chờ duyệt.
+Các ca lệnh cần bật lệnh nói trong phần Cài đặt của phiên đo và ghi trạng thái trước/sau; lựa chọn này có hiệu lực từ lượt mới. Không dùng bật lệnh nói để tự bật tự quan sát/ghi nhớ; các chính sách đã duyệt không thay GO và cờ tính năng hiệu lực.
 
 ## 2. Ba điều kiện thiết bị
 
@@ -76,11 +78,11 @@ M2/M3 chỉ có tính nghiệm thu giọng thật khi chính chủ dự án đ�
 
 | Nhóm | Mẫu/ngưỡng và bằng chứng |
 |---|---|
-| Câu trả lời đầu | Sau khi API được mở lại: ≥30 lượt thường và ≥30 lượt nghĩ kỹ, cả hai dùng Haiku theo L-36, giọng chính VieNeu. `playback_start_ms − turn_final_ms + device_roundtrip_ms` ≤3,5 giây/≤10 giây; ghi thêm số từ speech_end_ms, model/giọng thực và phần dự phòng; không tính câu đệm. Chưa đủ hiệu chuẩn/mẫu thì chưa đo đủ |
-| Chi phí | Phiên nói liên tục đủ 60 phút, khoảng 240 lượt; API ≤7.000đ/giờ, gồm dự phòng, TTS và mọi bản soạn bị hủy. la-lead mở lại API/cấp ngân sách trước; đối soát shop cùng khoảng thời gian, không suy từ tiền 0đ của M1–M3 hoặc giọng VieNeu. Có request bị bỏ vẫn tính tiền/giữ khoản chưa xác định |
+| Câu trả lời đầu | GO riêng; ≥30 lượt thường và ≥30 lượt nghĩ kỹ, model/giọng theo bản ghim. Câu đầu có ích ≤3,5 giây/≤10 giây theo L-21 (L-57); báo riêng Enter và im lặng, giữ lượt chậm/lỗi. Không đổi hedge sớm hoặc chọn riêng lượt im lặng để báo đạt; chưa đủ hiệu chuẩn/mẫu thì ghi chưa đo đủ. |
+| Chi phí | Phiên nói liên tục đủ 60 phút, khoảng 240 lượt; API ≤7.000đ/giờ, gồm dự phòng, TTS và mọi bản soạn bị hủy. la-lead cấp GO/trần trước; đối soát shop cùng khoảng thời gian, không suy từ tiền 0đ của M1–M3 hoặc giọng VieNeu. Có request bị bỏ vẫn tính tiền/giữ khoản chưa xác định |
 | Hồ sơ | 20 lần đổi bốn hồ sơ, đúng 20/20; prompt/gợi ý/ghi chú đúng hồ sơ, không mang dữ liệu riêng sang |
-| Nhớ buổi trước | Chờ Q1–Q8, chưa đo. Sau duyệt: 10 cặp buổi có ghi chú mẫu, ≥9/10 đúng việc dở/bước tiếp; không bịa việc đã làm. Chính sách lưu/xóa/gửi dữ liệu và trần tiền đề xuất chưa tự có hiệu lực |
-| Tự quan sát | Chờ Q1–Q8, giữ tắt. Bộ ca, ngưỡng và quỹ giờ trong observe-mode.md đang là đề xuất; chỉ đưa vào phiên thật sau duyệt, tính trong cùng trần 7.000đ/giờ |
+| Nhớ buổi trước | Đã duyệt L-39, triển khai/mở theo L-41/L-55. Sau khi bản sẵn sàng và có GO: 10 cặp buổi với ghi chú mẫu, ≥9/10 đúng việc dở/bước tiếp, không bịa việc xong. Người dùng yêu cầu nháp, xem/sửa/xác nhận mới lưu; kiểm xóa/hết hạn/đúng hồ sơ và quỹ theo memory.md. |
+| Tự quan sát | OBS-A 40 ca (20 nên nói/20 nên im), ≥18/20 và 20/20, phản hồi ≤6 giây theo observe-mode.md/L-38. Cần gộp T5.86 + bản mở tính năng T5.30 và GO riêng; quỹ quan sát nằm trong 7.000đ/giờ, không chen/sai quyền. |
 | Nghe/nhìn và lệnh | Thử nút và lệnh trong voice-commands.md: dừng khác dừng phiên, micro đã tắt không bật bằng lời, ảnh quá cũ không mô tả như hiện tại, xong/hết không cắt từ nội dung |
 | Độ đúng đã giữ từ GĐ2 | Bộ 20 hướng dẫn/10 giới hạn quan sát và WER quiet theo acceptance; chưa chấm đủ thì ghi chưa đủ, không dùng vài câu demo thay cỡ mẫu |
 
@@ -88,19 +90,19 @@ Có thể dùng âm/hình fixture để QA chạy pipeline thật tự động, 
 
 ### Phần còn chờ và số đo còn thiếu
 
-Tám câu Q1–Q8 do la-lead gom gồm bốn câu mục 8 [tự quan sát](observe-mode.md) và bốn câu mục 8 [nhớ qua buổi](memory.md); mỗi bản gốc đánh số Q1–Q4. Không tự đánh dấu các đề xuất mới đã duyệt từ việc có giao diện/contract. Ngưỡng nhớ đúng ≥9/10 đã chốt L-18 vẫn giữ, nhưng chưa đo thật trước khi chính sách được duyệt.
+Q1–Q8 của quan sát/nhớ đã được chủ dự án duyệt bằng L-38/L-39; không hỏi lại. Còn chờ bản triển khai sẵn sàng, GO từng lần đo và chứng cứ đủ mẫu. L-57 đã giữ mục tiêu 3,5 giây, không còn chờ chọn b/c/d. Các số thành phần lịch sử không tự thành nghiệm thu cấu hình cuối.
 
 | Phần | Trạng thái để điền trước buổi |
 |---|---|
 | Haiku + VieNeu: 30 lượt thường/30 nghĩ kỹ và độ trễ L-21 | Chưa có bộ đo nghiệm thu GĐ3 đủ mẫu trong kịch bản này; cần giọng thật, âm đầu nghe được và hiệu chuẩn thiết bị |
 | M1/M2/M3 với giọng VieNeu trên loa và từng tai nghe | Chưa có kết quả nghiệm thu thiết bị/giọng thật được xác nhận ở đây; số fixture/cue/VAD không thay bằng chứng âm thật |
 | WER im lặng/chen | Chưa có bộ giọng thật đủ mẫu tương ứng; WER Whisper nghe TTS không đại diện cho chủ dự án |
-| Tiền 60 phút và đối soát shop | Chưa đo đạt theo cấu hình mới; đang HOLD API. Số API 0đ của giọng trong máy/brain giả không đủ để chấm G3-03 |
+| Tiền 60 phút và đối soát shop | Chưa đo đạt theo cấu hình cuối; cần GO/trần/slot riêng. Chi phí 0đ của giọng trong máy/brain giả không thay phép chấm G3-03. |
 | Lệnh và 20 lần đổi hồ sơ | Cần bảng ca đúng phiên bản, model và thiết bị; test offline chỉ chứng minh phần đã kiểm, chưa tự đạt buổi nghiệm thu |
-| Nhớ/quan sát | Chờ duyệt Q1–Q8, chưa đo; không bỏ khỏi bảng rồi kết luận toàn GĐ3 đạt |
+| Nhớ/quan sát | Chính sách đã duyệt L-38/L-39; G2 mở việc theo L-55. Chưa đủ phép đo, cần bản gộp/GO, không tự bỏ khỏi nghiệm thu GĐ3. |
 | Sonnet | Tạm không dùng theo L-36; chưa đo cấu hình mở lại, không gán số Haiku cho Sonnet |
 
-Số đo thành phần T4.40 và soak dùng brain giả là bằng chứng cho đúng phần được kiểm; không tự điền đạt vào các hàng trên. Soak T5.20 đang chạy thì chưa chốt kết quả. Chưa có mẫu ghi `chưa đo`/`null`; có mẫu nhưng chưa đủ ghi tử số/mẫu số thật và `chưa đủ bằng chứng`.
+Số đo thành phần T4.40 và soak dùng brain giả là bằng chứng cho đúng phần được kiểm; không tự điền đạt vào các hàng trên. Soak với brain giả không thay các phép đo nghiệm thu GĐ3. Chưa có mẫu ghi `chưa đo`/`null`; có mẫu nhưng chưa đủ ghi tử số/mẫu số thật và `chưa đủ bằng chứng`.
 
 ## 8. Kết luận sau buổi
 
@@ -108,5 +110,5 @@ Số đo thành phần T4.40 và soak dùng brain giả là bằng chứng cho �
 - la-qa rà kết quả và la-lead chốt cấu hình bằng mã quyết định mới. Ưu tiên ứng viên M1=0, M2 cao hơn rồi độ trễ thấp hơn theo kế hoạch voice; vẫn phải xét M3 và tiêu chí nghiệm thu chung. Không chỉnh ngưỡng từ cùng dữ liệu rồi coi đó là lần xác nhận độc lập.
 - Nếu loa chưa đạt, giữ **half_duplex=true khi dùng loa**. Chỉ bật nói chen cho đúng thiết bị đã được đo đạt, chẳng hạn tai nghe C nếu có đủ chứng cứ; không mở cho mọi thiết bị theo một kết quả. Bỏ chế độ AEC tắt đối chứng khi trở về dùng thường.
 - Lưu nhật ký/bảng chấm cục bộ tối thiểu, không audio/ảnh riêng tư; tắt cờ log_text đo M3, giữ tiền đầy đủ, kiểm tra app không để trạng thái thử nghiệm lọt sang phiên thật.
-- la-lead ghi riêng các mục chờ Q1–Q8, HOLD hoặc thiếu số đo; không gộp thành đạt. Chỉ khi được duyệt mới thêm lượt thử nhớ/quan sát thật.
+- la-lead ghi riêng mục chưa gộp/chưa GO/thiếu số đo; không gộp thành đạt. Chính sách quan sát/nhớ đã duyệt nhưng mỗi lượt đo trả tiền vẫn cần GO riêng, không dùng lại GO G2 bù.
 - la-lead trình chủ dự án kết luận GĐ3: đạt/không đạt/chưa đủ bằng chứng từng mục và giới hạn thiết bị. Không coi việc chuẩn bị công cụ hoặc sweep trace đã là PASS full-duplex.
