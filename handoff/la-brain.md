@@ -466,3 +466,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Lead14:28: input-only dùng cận request từ reserve, đúngoutput160F/I,240G2; F C01 85,293đ vs23,6535; G2 131,12125 vsresidual22,1934; khôngkhớp10%. Chưa đủ token thật/hoá đơn từngrequest, không ép hệsố. Giữ unknown/reservation; dual reported_estimate/budget_exposure chỉplan,chưacài. G203vẫn+50,95%.
 - 10unittest PASS0,034s (ledgertạmtrongproject), JSON táilậpkhớp69SHA. Tái lập: CUDA_VISIBLE_DEVICES= .venvchung/bin/python -m unittest server.brain.test_audit_no_header; python3 -m server.brain.audit_no_header --owner-dir /home/duckcy/work/live-assistant/data/acceptance/g2-20261023-134558. SELECT6IDreadonly F/I đã snapshot, runnerkhôngmởDB. Khôngkey/API/GPU/server/Firefox.
 - Tiếpkiểm observe T5.76: cursor-onlyframe có huỷ/reset ổnđịnh không, chốtđềxuất frontend; nhánhmới từmain6325950. Máy yên đãhết14:30, vẫnkhôngAPIkhichưaGO.
+
+### 2026-10-23T14:41:00+07:00 — T5.86 hiện trạng, chuyển T5.85
+- Hash ca57c2c8b00932ad0bf5b7f92e8f0ff9eae32df1 la-brain-observe-cursor từmain326c0aa (sau6325950). Note/test2ca CPU PASS0,125s, ManualTimers/Event: JPEGcursor đổi dưới ngưỡng vẫn bỏsauLLM/digest, seqmớicùngJPEG vẫn nói. Chưa sửa runtime.
+- Lead14:39 chốt T5.86 sauT5.85: stable100bp/2s giữ, meaningful soCANDIDATE >=800 OR >=100&tile>=2500; metadata candidate_ref seq/source_epoch/baseline/revision +candidate_change_bp/candidate_tile_max_bp trênframe/unchanged; thiếu/sai ref hủy. Frontendlàmtrang; braincontract+code sau.
+- T5.85 L51 ưu tiên: prototypeoff thuheader/usage nền dài hơn8s cho requestdetach, giới hạnpool/reserve, off-equivalence13ca; dữ liệuhiện tại không biết header sau khi timeout, phải giữ counterfactualunknown. KhôngAPI/GPU/8770; máy yênhết nhưng chỉCPUofflineđượcgiao.

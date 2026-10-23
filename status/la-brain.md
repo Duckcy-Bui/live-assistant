@@ -226,3 +226,5 @@
 - 2026-10-23T14:22:59+07:00 — START T5.79 trên la-brain-t5.79 từ main: đối chiếu metadata G2/H/I/lần trước, đề xuất unknown_no_header và test offline; không đổi ledger/mặc định, không API/key/GPU/8770/Firefox. Sau đó kiểm cursor-only với observe T5.76.
 
 - 2026-10-23T14:37:18+07:00 — DONE T5.79 b4b7cc74ede3e1ddce4e9cdfd287da368d9f18b3: plan+audit69SHA+10unittest PASS0,034s, tái lậpJSONkhớp. F no-header có shop tăng; kịch bản input-bound trừ output vẫn không khớp±10%. Không đổi ledger/default/API. START kiểm observe/cursor T5.76 theo lead14:18 trên nhánh mới main6325950.
+
+- 2026-10-23T14:41:00+07:00 — T5.86 note/test hiện trạng ca57c2c8b00932ad0bf5b7f92e8f0ff9eae32df1, 2test CPU PASS0,125s. Chỉ JPEG đổi/cùngrevision/diffbp1 cũng bỏquan sátvẫn tính tiền. Không đổi runtime. START T5.85 theoL51; T5.86contract/code làm sau.
