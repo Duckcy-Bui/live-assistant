@@ -537,3 +537,4 @@
 - 22:03 G2 bù: Nguồn hiện 'Primary Monitor · 1920×1042' nhưng xem trước chỉ có viewer, 1042 = cao cửa sổ phóng to (màn 1080 − thanh GNOME) → chấp nhận là chia sẻ cửa sổ; nhãn track Firefox gây hiểu nhầm → backlog frontend sau buổi.
 - 22:05 cron: G2 bù đang chạy với chủ dự án; team đóng băng, 0 pytest.
 - 22:08 watchdog: qa giao theo dõi thụ động buổi G2 bù; voice/frontend không thấy thông báo quota (đóng băng).
+- 22:09 G2 bù: 5 lượt đầu UNMARKED (chưa xác nhận thẻ) → nhắc chủ dự án làm lại từ R1-A; tiền +81,30đ (unknown 0). Backlog voice: trace session_start ghi lúc tạo VoiceSession (2 mốc, không SID) → thêm SID/ghi lúc Bắt đầu.
