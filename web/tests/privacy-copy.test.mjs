@@ -24,3 +24,11 @@ test('máy chủ cũ hoặc chuỗi chưa rõ (tts_mode null): giữ câu cũ, k
   assert.match(ghep(cauGiongRiengTu({ tts: 'ShopAIKey (gpt-4o-mini-tts)' })), /được gửi tới ShopAIKey \(gpt-4o-mini-tts\)\.$/);
   assert.match(ghep(cauGiongRiengTu(null)), /được gửi tới dịch vụ đọc\.$/);
 });
+
+test('R08 (la-po 7155a49): chưa rõ tts_mode thì nói "giọng trong máy", không nêu VieNeu, không suy local/fake', () => {
+  const g = cauGiongRiengTu({ tts: 'ShopAIKey (gpt-4o-mini-tts)' });
+  assert.ok(g.truoc.startsWith('Khi dùng giọng trong máy, chữ câu trả lời không gửi ra ngoài để tạo giọng.'));
+  assert.doesNotMatch(g.truoc, /VieNeu/);
+  assert.match(g.truoc, /Khi cần dịch vụ đọc dự phòng của shop/, 'giữ lời có điều kiện');
+  assert.equal(cauGiongRiengTu(undefined).ten, 'dịch vụ đọc');
+});
