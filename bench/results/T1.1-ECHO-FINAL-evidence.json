@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "at": "2026-10-23T21:38:08+07:00",
+  "conclusion": "PASS scoped CPU review, all R1-R6 closed; recommendation to lead, no merge or product acceptance",
+  "chain": [
+    "4f2587bd3ecbed3ed51b575f93dd60b49ab9159f",
+    "13ff262e58b39b1c78f577473b973bac7c736db6",
+    "699459cb5e73e86e3d7a3d3391e97b231259e1d9",
+    "4485ebfa2060cce845f8ffa197bcedc7e5a3b1d3",
+    "697609a38465f3eb84c87622539aa3f725765823",
+    "309319037d421e0e51a60c7bfee1a7190df6f25c"
+  ],
+  "latest_unit": {
+    "pass": 13,
+    "seconds": 0.22,
+    "files": [
+      "server/voice/tests/test_echo_bargein_report.py"
+    ]
+  },
+  "probe": {
+    "source": "309319037d421e0e51a60c7bfee1a7190df6f25c",
+    "paths": {
+      "cases": {
+        "symlink": "rejected",
+        "hardlink": "rejected",
+        "directory": "rejected"
+      },
+      "target_unchanged": true,
+      "target_mode": "0o644"
+    },
+    "modes": {
+      "a": "0o700",
+      "b": "0o700",
+      "file": "0o600"
+    },
+    "parent_create_error": {
+      "session_started": true,
+      "trace_disabled": true
+    },
+    "fifo_session": {
+      "session_started": true,
+      "trace_disabled": true
+    },
+    "fifo": {
+      "timeout": false,
+      "returncode": 1,
+      "stdout": "BEFORE_OPEN\n",
+      "stderr": "t):\n  File \"<string>\", line 1, in <module>\n  File \"/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-3093190/server/voice/session.py\", line 50, in _open_trace\n    raise ValueError(f'trace: không mở được ({type(e).__name__})') from None\nValueError: trace: không mở được (OSError)\n"
+    }
+  },
+  "source_sha256": {
+    "server/voice/session.py": "1ed4f709a2c591dc88555103dd48eb69fbc1385e65e60596714f8f2a46912ad8",
+    "server/voice/spike/echo_bargein_report.py": "16375e7050dcf8dde18b9acffd8e2179dfe864cbd99e278be903ced0ff565a0e",
+    "server/voice/tests/test_echo_bargein_report.py": "392536f9e59693008b6284e84cdee19c98bacbd55e1a22512147d5e8160951c3",
+    "config/config.toml": "771bf332125b4faf4173f3d1d8ab4bf6c858e80c79853e93fa8438613e0a4028"
+  },
+  "raw_evidence": [
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe-final.py",
+      "sha256": "58d983cc10194cd1b080a9155ea29354cccc1e5c350c083821d50fc901b63a42"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe-final.json",
+      "sha256": "25f770de8b23245c93a6580d9bc05946f385417bd5d2a26d64bfa5b1e313f036"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/unit-3093190.log",
+      "sha256": "711be229200e10cc5c4b39b7747ac127cc990889f3345fbc7314cb39e6c86d4b"
+    }
+  ],
+  "scope": "CPU fixture/SpeechSession VAD stub/short helper child only; no real conversation/audio/model/API/key/GPU/worker/server/Firefox",
+  "limits": [
+    "no actual acoustic echo measurement",
+    "heuristic STT outcome is not human ground truth",
+    "trace completeness/concurrent sessions not proved",
+    "midstream disk-full write errors not fault-injected"
+  ]
+}
