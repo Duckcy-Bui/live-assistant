@@ -453,3 +453,4 @@
 - 18:42 voice T3 5212983 ĐẠT; voice sang trạng thái phát mẫu cho khung thu gọn.
 - 18:43 po audit chữ 19d57af: 3 P2 (đã/đang xử), 10 P3 → frontend sau gộp; po tiếp review runner 5212983.
 - 18:43 po ui-copy 26 câu mini mẫu 4743641 ('Đang phát mẫu…'/'Đang chuẩn bị mẫu…'); gộp cùng la-ui.
+- 18:45 voice mini mẫu 6803d95 (smoke-mini 28/28) → frontend nối sau gộp; voice sang công cụ đo vọng T1.1 offline.
