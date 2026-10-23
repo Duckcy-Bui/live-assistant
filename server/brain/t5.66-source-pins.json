@@ -1,0 +1,26 @@
+{
+  "revisions": {
+    "H": "ce593675ec9263d7ba0a8b882075c278ab88c9db",
+    "I": "f0794e8bfd88455c83243fcb62b7e8f5c72565bb"
+  },
+  "source_sha256": {
+    "H": {
+      "config/config.toml": "6c3563a87d1019c89f9b159f5a1846740e7870fc3e72c15b6858a73c2c872309",
+      "server/brain/engine.py": "92000176daa175a3ba53d7c53c8aa0b070b26bd5062329e57515e91126cd6aa3",
+      "server/brain/async_provider.py": "75e9f7605f3a4c2248043b4a263d7806c1d175443e8de0934960d58eef1b169c",
+      "server/brain/session.py": "3b5022f953cabb8d35309c0f4d4fa5c2c5ba4bc46f131a7d25bfc75de9e36d3d",
+      "server/voice/speaker.py": "ce6415402717f8175020267e17b258c1f85c561e68e10b978d7c5cae84649557",
+      "server/voice/textnorm.py": "32155ce0aab6c953c7097873257d13b8e8db62a32c2d039585aa9eab4cf57769",
+      "profiles/system.md": "269c818d019cb014ecc5c901e695a87d52ba20c3cdbb9bb451d97f44402a1740"
+    },
+    "I": {
+      "config/config.toml": "b290706ee5c975561e8dcc4b3c43ad62a21b79dc4c58396a4fcc5e00946058ee",
+      "server/brain/engine.py": "92000176daa175a3ba53d7c53c8aa0b070b26bd5062329e57515e91126cd6aa3",
+      "server/brain/async_provider.py": "75e9f7605f3a4c2248043b4a263d7806c1d175443e8de0934960d58eef1b169c",
+      "server/brain/session.py": "e0192a80a115eb509f0129bf89edb3fd7f9bfcbaf15e88d2de79f86489a9c5bb",
+      "server/voice/speaker.py": "ce6415402717f8175020267e17b258c1f85c561e68e10b978d7c5cae84649557",
+      "server/voice/textnorm.py": "32155ce0aab6c953c7097873257d13b8e8db62a32c2d039585aa9eab4cf57769",
+      "profiles/system.md": "26a02c777ecbafb75c431b244f6904e0ba9c9dc3662c5396ec5bb87e46ab76de"
+    }
+  }
+}
