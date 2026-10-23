@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "mode": "OFFLINE_ESTIMATE",
+  "acceptance": "UNASSESSED",
+  "turns_per_hour": 240,
+  "sources_sha256": {
+    "server/brain/t4.96-recost-h-20261023.json": "fe693c26cab4fef89f638debbbf11cfc2ccc942662b8592dd37475e351d1511d",
+    "bench/results/t4.94-H-guidance-20261023.json": "b75da16c714254fd1064eb31dee31696df195505c5d15faf6a7cb2949daaa67a",
+    "bench/results/t4.94-H-guidance-20261023-usage-final-diff.json": "9b6292d3c1129c629c5314bf539947684a88c247f6dc50ad6cb4642dd9e0fd50",
+    "bench/results/t4.94-H-limits-20261023.json": "9df0388933845981bcaf5a977fa2779359c79db69b5b502d5ea276096ecfcf7c",
+    "bench/results/t4.94-H-limits-20261023-usage-final-diff.json": "099bf4a9dffb212af19c7ae801f303b9c53bb37a735a2112250a5f53ca03fe7f",
+    "bench/results/t4.99-I-guidance-20261023.json": "1215bb82f6c60abc45910d513c7d2b25d1ae58c3bb0e83e2a90d62f5debea8c5",
+    "bench/results/t4.99-I-guidance-20261023-usage-final-diff.json": "3b8525a7c9014a2e7581ad40b750f5619913ba6df289e159dc18338b9d6f094d",
+    "bench/results/t4.99-I-limits-20261023.json": "8e9a4343fc41d21bcb8f621ddc4864a3f6f0a367a3c0f5e905ca2dc170a999be",
+    "bench/results/t4.99-I-limits-20261023-usage-final-diff.json": "77446b3b4ae6bd54f496637dda3e0e1ca499868c6c8674f317db4fef005cd200",
+    "config/config.toml": "81937c40f153055801b6f5588af606eab110993b1e941af52c26b1e8505a76a6"
+  },
+  "groups": [
+    {
+      "source": "H",
+      "asked_including_preludes": 36,
+      "source_active_s": 751.5653027490007,
+      "shop_vnd": 213.122,
+      "ledger_all_in_vnd": 213.09605,
+      "unknown_vnd": 0.0,
+      "vnd_per_asked": 5.920055555555556,
+      "projected_shop_vnd_h": 1420.8133333333335,
+      "projected_ledger_all_in_vnd_h": 1420.6403333333333,
+      "observed_wall_shop_vnd_h": 1020.855003808277,
+      "projected_shop_30min_vnd": 710.4066666666668,
+      "with_auxiliary_caps_shop_vnd_h": 2020.8133333333335
+    },
+    {
+      "source": "I",
+      "asked_including_preludes": 36,
+      "source_active_s": 763.4797147610007,
+      "shop_vnd": 312.23400000000004,
+      "ledger_all_in_vnd": 353.039,
+      "unknown_vnd": 40.2553,
+      "vnd_per_asked": 8.673166666666667,
+      "projected_shop_vnd_h": 2081.56,
+      "projected_ledger_all_in_vnd_h": 2353.5933333333332,
+      "observed_wall_shop_vnd_h": 1472.2622988770172,
+      "projected_shop_30min_vnd": 1040.78,
+      "with_auxiliary_caps_shop_vnd_h": 2681.56
+    }
+  ],
+  "historical_max_output_tokens": 160,
+  "current_max_output_tokens": 240,
+  "limitations": [
+    "H/I dùng nhiều phiên và lịch sử ngắn, không phải phiên30phút.",
+    "Giữ tiền hedge, bản bỏ, fallback TTS, reserve/unknown; H đổi giá riêng theo T4.96.",
+    "Không nhân tổng tiền theo tỉ lệ token cap; cần đo lại config đã pin.",
+    "600đ/h là trần observe400+memory200 khi bật, nằm trong7000, không phải số đã đo."
+  ]
+}

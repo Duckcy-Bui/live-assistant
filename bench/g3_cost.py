@@ -58,7 +58,9 @@ def historical_projection(root=ROOT, turns_per_hour=240):
                            observed_wall_shop_vnd_h=shop/elapsed*3600,
                            projected_shop_30min_vnd=shop/asked*turns_per_hour/2,
                            with_auxiliary_caps_shop_vnd_h=shop/asked*turns_per_hour+600))
-    policy = tomllib.loads((root / 'config/config.toml').read_text())['brain']['policy']
+    config_raw = (root / 'config/config.toml').read_bytes()
+    sources['config/config.toml'] = hashlib.sha256(config_raw).hexdigest()
+    policy = tomllib.loads(config_raw.decode())['brain']['policy']
     return dict(schema_version=1, mode='OFFLINE_ESTIMATE', acceptance='UNASSESSED',
                 turns_per_hour=turns_per_hour, sources_sha256=sources, groups=groups,
                 historical_max_output_tokens=160, current_max_output_tokens=policy['max_output_tokens'],
@@ -82,19 +84,28 @@ def assess_session(run, before, after, drain, cleanup):
     if not all(finite(s.get('vnd')) for s in (before, after)) or after['vnd'] < before['vnd']:
         raise ValueError('Counter shop không hợp lệ')
     delta = after['vnd']-before['vnd']
+    if not all(finite(s['ledger'].get(k)) for s in (before,after) for k in ('total_vnd','unknown_vnd')):
+        raise ValueError('Ledger thiếu số hợp lệ')
     ledger = after['ledger']['total_vnd']-before['ledger']['total_vnd']
     unknown = after['ledger']['unknown_vnd']-before['ledger']['unknown_vnd']
+    if not finite(ledger) or not finite(unknown) or ledger < 0:
+        raise ValueError('Delta ledger không hợp lệ')
+    keys = [(r.get('session_id'),r.get('turn')) for r in rows]
     gates = dict(duration_30min=duration >= 1800,
                  one_session=len(run['session_ids']) == 1,
+                 row_sessions_match={s for s,t in keys} == set(run['session_ids']),
                  one_connection=len(run.get('connections', [])) == 1,
+                 unique_asked=len(set(keys)) == len(keys) and all(s and type(t) is int for s,t in keys),
                  density_240ph=asked*3600/duration >= 240,
-                 no_runner_error=not any(run.get(k) for k in ('error','cleanup_error','connection_closed_early','stopped')),
+                 no_runner_error=not any(run.get(k) for k in ('error','cleanup_error','connection_closed_early','stopped',
+                                                             'ack_callback_errors','health_not_ready')),
                  all_answers_acked=bool(rows) and all(not r.get('error') and bool(r.get('answer')) and
                      type(r.get('sentences_total')) is int and r['sentences_total']>0 and
                      r.get('seg_status') == ['played']*r['sentences_total'] for r in rows),
-                 snapshots_cover_active=stamp(before) <= start and stamp(after) >= stamp(cleanup),
+                 snapshots_cover_active=stamp(before) <= start < end <= stamp(cleanup) <= stamp(after),
                  same_day=before['ledger']['day'] == after['ledger']['day'],
-                 drained=not drain.get('pending_attempts') and
+                 drained=drain.get('pending_attempts') == [] and
+                     isinstance(drain.get('ledger_statuses'),list) and bool(drain['ledger_statuses']) and
                      not any(r[0]=='reserved' and r[1] for r in drain.get('ledger_statuses', [])),
                  server_clean=cleanup.get('all_clear') is True,
                  exclusive_key=run.get('exclusive_paid_grant') is True)
@@ -110,12 +121,14 @@ def assess_session(run, before, after, drain, cleanup):
 
 
 async def run_session(out, *, before, revision, max_run_vnd, duration_s=1800,
-                      interval_s=15, clock=time.monotonic, sleeper=asyncio.sleep):
+                      interval_s=15, clock=time.monotonic, sleeper=asyncio.sleep, shop_snapshotter=None, grant=None):
     """Chỉ CLI --execute sau GO; trong test inject clock, socket, shop snapshot."""
-    from bench import live_selftest as live
-    from server.voice.spike.shop_usage import snapshot
-    if duration_s < 1800 or not 0 < interval_s <= 15 or not 0 < max_run_vnd <= 3500:
+    if not all(finite(v) for v in (duration_s,interval_s,max_run_vnd)) or duration_s < 1800 or not 0 < interval_s <= 15 or not 0 < max_run_vnd <= 3500:
         raise ValueError('Cần >=1800s, interval<=15s, cap<=3500đ')
+    from bench import live_selftest as live
+    if shop_snapshotter is None:
+        from server.voice.spike.shop_usage import snapshot
+        shop_snapshotter = snapshot
     out = Path(out).resolve()
     if not out.is_relative_to(ROOT) or out.exists():
         raise ValueError('Output phải mới trong project')
@@ -125,9 +138,9 @@ async def run_session(out, *, before, revision, max_run_vnd, duration_s=1800,
     balance = live.spent()
     if balance['total_vnd'] >= 20000:
         raise ValueError('Đã chạm trần ngày')
-    guard = live.ShopGuard(before, max_run_vnd, snapshot)
+    guard = live.ShopGuard(before, max_run_vnd, shop_snapshotter)
     report = dict(schema_version=1, mode='controlled_live_fixture', acceptance='UNASSESSED',
-        server_revision_declared=revision, exclusive_paid_grant=True, plan=plan,
+        server_revision_declared=revision, exclusive_paid_grant=bool(grant), grant=grant, plan=plan,
         results=[],prelude_results=[],session_ids=[],connections=[],cost_events=[],
         health_not_ready=[],connection_closed_early=False,microphone_packets_sent=0,ack_callback_errors=[],
         ledger_before=balance,shop_usage_before=before,active_started_ms=None,active_stopped_ms=None)
@@ -145,6 +158,9 @@ async def run_session(out, *, before, revision, max_run_vnd, duration_s=1800,
                 now['total_vnd']-balance['total_vnd']<max_run_vnd and guard.delta_vnd<max_run_vnd)
     async def after_case(row):
         ok = await guard.after_case(row)
+        # Cấm ghép hai ngày, kể cả counter shop là cộng dồn và chưa bị lùi.
+        if ok and (guard.current.get('ledger') or {}).get('day') != balance['day']:
+            row['error']='shop_day_changed';ok=False
         save()
         return ok
     try:
@@ -158,9 +174,12 @@ async def run_session(out, *, before, revision, max_run_vnd, duration_s=1800,
                         report['stopped']='budget_or_day_changed';break
                     cid,_=cycle[index%len(cycle)];index+=1
                     case_start=clock()
-                    row=await live.run_guidance_case(connection,live.CASES[cid],'key',report,
-                        audio_source='coral',audio_cache=cache,admitted=admitted,
-                        after_prelude=after_case,jpeg_quality=90)
+                    try:
+                        row=await live.run_guidance_case(connection,live.CASES[cid],'key',report,
+                            audio_source='coral',audio_cache=cache,admitted=admitted,
+                            after_prelude=after_case,jpeg_quality=90)
+                    except (TimeoutError,ConnectionError) as error:
+                        row=dict(id=cid,mode='key',error=type(error).__name__,case_started_ms=live.P.now_ms())
                     report['results'].append(row)
                     ok=await after_case(row) if not row.get('no_target_turn') else False
                     if row.get('error') or not ok:
@@ -193,7 +212,7 @@ def main():
         if not(args.go_api_gpu and args.out and args.server_revision and args.before):
             parser.error('Execute cần GO API+GPU mới, output, revision và usage before')
         asyncio.run(run_session(args.out,before=read(args.before),revision=args.server_revision,
-                                max_run_vnd=args.max_run_vnd));return
+                                max_run_vnd=args.max_run_vnd,grant=args.go_api_gpu));return
     result=(session_plan() if args.mode=='plan' else historical_projection() if args.mode=='project' else
             assess_session(read(args.run),read(args.before),read(args.after),read(args.drain),read(args.cleanup)))
     text=json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n'
