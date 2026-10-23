@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 14:22:26 +0700.
+Cập nhật: 2026-10-23 14:38:57 +0700.
+
+## Đang hoàn tất T5.80; T5.84 đã hủy theo lead 14:38
+
+- docs/spec/g2-retake.md đang là bản nháp chưa commit. Đang rút gọn và cập nhật T5.82: một lần bấm thu ba click khoảng 6 giây; thiếu ba mẫu rõ thì device_roundtrip_ms vẫn null. Không tự xác nhận điều kiện thiết bị khớp phiên.
+- Sau T5.80: cập nhật riêng g2-result/g2-go-no-go theo L-51, giữ luật G2-03 gồm khoản giữ chỗ, đang sửa T5.85. Không tạo câu hỏi T5.84 vì chủ dự án đã chọn a.
+- Chỉ đọc và viết docs, 0đ; không GPU/8770/Firefox/API. Kiểm bằng đọc soát và git diff --check; không chạy test sản phẩm.
 
 ## Báo cáo G2 sơ bộ đã điền (14:22)
 

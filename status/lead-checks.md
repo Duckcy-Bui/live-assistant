@@ -275,3 +275,4 @@
 - 14:37 cron: 5/5 working (voice đưa nhánh về main, brain T5.79, frontend T5.76-r, po T5.80, qa T5.81 + sửa click PSR). GPU trống.
 - 14:37 gộp T5.79 audit; giao po T5.84 câu hỏi luật G2-03.
 - 14:38 chủ dự án: G2-03 = a → L-51; giao brain T5.85.
+- 14:39 brain: cursor-only frame làm observe bỏ lượt (digest JPEG) → T5.86 trước T5.30.

@@ -197,3 +197,4 @@
 2026-10-23 14:34 bắt đầu review trang đo click la-qa (main b9d968c) bằng mô phỏng findClick, không phát tiếng
 2026-10-23 14:35 review trang đo click b9d968c: chưa đạt (40 ms không tăng tương quan chuẩn hoá; đề xuất PSR ≥8; lề arm 0,1 s; cần 3/3); đã báo la-lead và la-qa
 2026-10-23 14:36 nhánh la-voice đưa về main 3950fdf (mọi commit cũ đã gộp: 50ff445…d9e3bf9; đỉnh cũ d9e3bf9)
+2026-10-23 14:39 gửi la-qa script mô phỏng click server/voice/spike/click_sim.mjs (5774943)
