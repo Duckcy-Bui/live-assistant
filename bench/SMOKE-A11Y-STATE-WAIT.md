@@ -66,3 +66,48 @@ Các móc đang có ở bản ghim: `web/app.js:934–960` (pending/guiNgay), `:
 (counter/loaDangKeu/demNguoc). Không cần thay deadline hoặc sản phẩm để làm đẹp smoke.
 Observer/harness phải được frontend review, rồi kiểm nhiều lượt **sau khi có slot**;
 lượt rà này không chạy smoke, không công bố đã sửa flaky.
+
+## Rà bản sửa 7a2e745 theo yêu cầu frontend17:33
+
+Pin: `7a2e745411f28b6a063cc9d3e5d792881a2be71c`, smoke SHA256
+`7ba3b54d86d3b7cbb21ef65d2b9a6c8b778c10823203fe6afd830321696eb067`.
+**Đã cải thiện đúng hướng; còn hai cửa sổ race ở source.** Đây là review tĩnh, không chạy
+Firefox/smoke/cổng. Số5lần21/21 là bằng chứng frontend báo, QA không nhận là số tự chạy.
+
+Các phần đã sửa: phím âm/click/Space nằm cùng evaluation trong trang113–134, ghi conMs/turn
+và counterguiNgay tăng1; booleanwait đã được dùng, thiếu điều kiện thì không submit câu dài
+hoặc dispatchEsc; trước câu dài đợi donecounter tăng và player im146–149. Không còn đường
+timeout rồi vẫn thao tácEsc như snapshot trước. Toàn smoke vẫn FAIL nếu điều kiện tiên quyết
+thất bại; giữ các gate này.
+
+**S1 — vừa, pending waiter còn được đăng ký sau trigger. `smoke-a11y-firefox.mjs:107–113`.**
+noiGia bắt đầu ở107; còn wait live-region109 rồi mới gửi pagePromise113. Nếu khoảng giữa
+những lần BiDi bị chậm hơn cửa sổpending~1050ms, promise chưa được cài lúc điều kiện tồn tại;
+đến lúc cài thì pending đã hết, đợi6s cũng không khôi phục được ca. Bản sửa loại phần lớn
+roundtrip nhưng chưa loại cửa sổ này. Không kết luận5lần đạt của frontend là sai hoặc đã tái
+hiện flaky; đây là lịch thực thi vẫn được source cho phép.
+
+Cài waiter trước trigger, hoặc gọi noiGia **trong cùng evaluation** sau khi đăng ký listener/
+vòng kiểm; lấy lại live-region lúc pending tới ngay trong callback trước phím/click/Space.
+Đừng awaitpagePromise đến xong rồi mới trigger từ một lệnh Node sau đó, vì sẽ tự chờ nhau.
+
+**S2 — vừa, Esc còn tách ready khỏi hành động. `:150–156,158`.**
+choDen150–151 trả true vềNode, rồi evaluation152 mới dispatchEscselect. Nếu câu dài xong
+trong khoảng hai evaluation, Esc đúng trên select vẫn có thể trượt assertion157 vì không
+còn nhãn đang trả lời. Gatefalse đã tránh dispatch khiwaittimeout, nhưng không ngăn trạng
+thái đổi sauwaittrue. BodyEsc158 cũng ở một lầnBiDi sau nữa; đừng dùng dangTraLoi cũ để
+khẳng định tại lúc đó vẫn đang phát.
+
+Đợi lượt mới và speaking ngay trong callback trang, ghi turn trước, dispatchEscselect + đọc
+trước/sau trong callback đó. BodyEsc cần kiểm lại đúngturn/cònđangtrảlời trướcdispatch rồi
+đợi trạng thái hủy cùngturn. Precondition trượt thì ghi rõ và FAILca, không retry câu khác.
+
+**S3 — thấp, chứng cứ final chưa gắn chặt cùng lượt. `:141–143`.**
+li.user[data-turn] tồn tại cả khi chữ tạm: `app.js:1278–1292` tạo cùngli, chỉ bật class `.tam`
+trên span cho finalfalse. Predicate hiện ghép li đúngturn với live-region “Bạn nói:” toàn
+trang; nên kiểm span khôngtam và/hoặc user_text.final của đúngSID/turn, không dùng vùng chữ
+chung làm định danh final. Với kịch bản đơn luồng hiện tại, các gate trước giảm nguy cơ nhầm;
+chưa có bằng chứng runtimefalsePASS, không gọi đây là lỗi người dùng.
+
+Sau sửa source, owner kiểm nhiều lượt trên Firefox khi được cấp slot. Lượt QA này không
+import hoặc chạy smoke (top-level của nó spawnserver/Firefox), không đổi test của frontend.
