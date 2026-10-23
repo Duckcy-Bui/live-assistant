@@ -325,3 +325,5 @@
 2026-10-23T17:51:34+07:00 — Bắt đầu T5.96 scan source/CSS trên detached b1342273c3507695d70c0744a59306ae0449e151 theo lead17:51. Chỉ CPU, không Firefox/cổng/GPU/API. checkStyleCss chạy trực tiếp; scanUiRedesign cần DOM, sẽ tách rõ source/model và rect thật UNRUN.
 
 2026-10-23T18:01:58+07:00 — T5.96 xong542c6ccef70a6b4e92be0f7bc3e6199f35149dea:42unitPASS/28CSSpairsPASS/6phaseFirefoxheadlessfakePASS/10TabcyclesPASS,min61,25×44. Cleanup8770+8778trống,khôngGPU/API. Nhận reviewT5.97 b49b699 theo lead18:01, chỉ source+unitCPU trước, không tựmởruntimekhác.
+
+2026-10-23T18:11:06+07:00 — M3 T5.96 xong04aa7d1dce9d2bfc4b3c5998cbc2d573b3e9d734:6scan/12TabcyclesPASS,28CSSpairsPASS,min61,25×44,cleanup8770+8778trống. T5.97 kiểm495c41a xong38d05f14fbc6305c117d488fff99116f0118f9eb:25unitPASS77,06ms/2P2đóng;1thấp DOMprep sauawaittext đã báo owner,gan vẫn bị chặn. KhôngGPU/API;PiPreviewCPUonly.
