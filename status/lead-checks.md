@@ -274,3 +274,4 @@
 - 14:36 GỘP la-post-g2 → main db8b86c (cherry-pick 23 commit, test CPU app 141/brain 344/JS 86 trên bản ghép; frontend smoke 109/109, a11y 20/20, app đủ GPU 142). T5.67 → 6325950. Calibration chưa đạt → qa sửa PSR.
 - 14:37 cron: 5/5 working (voice đưa nhánh về main, brain T5.79, frontend T5.76-r, po T5.80, qa T5.81 + sửa click PSR). GPU trống.
 - 14:37 gộp T5.79 audit; giao po T5.84 câu hỏi luật G2-03.
+- 14:38 chủ dự án: G2-03 = a → L-51; giao brain T5.85.
