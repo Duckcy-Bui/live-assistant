@@ -1,6 +1,6 @@
 # G2 BÙ — kịch bản ngắn cho chủ dự án
 
-**T5.80 — chưa chạy; dự kiến 10–15 phút**, QA chuẩn bị trước. Không bỏ thẻ/cắt câu để ép đủ giờ. **Không đọc lại WER: đã đạt 9,5%.** Chỉ bắt đầu khi lead xác nhận **T5.74/T5.76/T5.79 và la-post-g2 đã gộp, kiểm xong**, có bản chạy, GO và trần tiền riêng. **Phép đo click phải dùng T5.82 bản mới đã được lead duyệt/gộp; không đo theo bản ba click cũ.** Công cụ còn được sửa khi soạn tài liệu. Kịch bản không cấp quyền chạy thử.
+**T5.80 — chưa chạy; dự kiến 10–15 phút.** Đã soát theo **main `2c40e9a`, ngày 23/10/2026**; QA chuẩn bị trước, không bỏ thẻ/cắt câu để ép đủ giờ. **Không đọc lại WER: đã đạt 9,5%.** Chỉ bắt đầu khi lead xác nhận bản chạy, các bản sửa T5.74/T5.76/T5.79/la-post-g2 đã kiểm, GO và trần tiền riêng. T5.82 đã có trong main được soát, nhưng chưa chứng minh đo loa/micro thật. **Phần đánh dấu thẻ T5.83 dưới bước 5 là nháp, chưa phải tính năng đã có.** Kịch bản không cấp quyền chạy thử.
 
 1. **QA chuẩn bị.** Tạo thư mục mới `data/acceptance/g2-retake-<mốc>/` quyền **0700**, tệp rỗng `hoi-thoai.txt` quyền **0600**; không ghi đè buổi cũ. Đặt [30 thẻ/đáp án](../../tests/fixtures/g2/owner-turns.csv) và bảng đánh dấu ngoài cửa sổ chia sẻ. Ghi hash app/config/bộ mẫu; chụp usage-before mới theo [kịch bản đầy đủ](g2-owner-session.md). Dự trù **30 thẻ + 2 câu phụ con trỏ + 2 nghĩ kỹ + 1 câu thử Hủy**.
 
@@ -12,11 +12,15 @@
    cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8776 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8776/
    ```
 
-   Dùng **127.0.0.1**, không dùng `localhost`. Bấm **Đo một lần bằng thiết bị thật**, cho phép micro: mỗi lần bấm phát **5 click, khoảng 11 giây cộng xử lý**. Chép JSON vào `calibration.json` quyền **0600**. Cần ít nhất **3 mẫu đạt trong 5 mẫu** mới có trung vị `device_roundtrip_ms`; thiếu thì giữ **null**, không chọn một mẫu đẹp hay nhập 0. Nếu **`weak_match`**, tăng **loa** một nấc rồi đo lại, giữ micro **50%**; không trộn các lần đo. QA/voice đối chiếu thiết bị, vị trí và xử lý âm AEC/NS/AGC với phiên; `conditions_match_session` mặc định null, không tự coi AEC-off khớp AEC-on. Khác điều kiện thì chưa đủ bằng chứng L-21; số giả không thay đo thật. Đóng trang đo để trả micro.
+   Dùng **127.0.0.1**, không dùng `localhost`. Bấm **Đo 5 click bằng thiết bị thật**, cho phép micro: mỗi lần bấm phát **5 click, khoảng 11 giây cộng xử lý**. Chép JSON vào `calibration.json` quyền **0600**. Theo README của bản trên, mẫu hợp lệ cần **PSR ≥8 và correlation ≥0,15**; `no_noise_floor` làm PSR của mẫu đó **null**, không coi là mẫu đạt. Cần ít nhất **3/5 mẫu đạt** mới có trung vị `device_roundtrip_ms`; thiếu thì tổng **null**, không chọn một mẫu đẹp hay nhập 0. Nếu **`weak_match`**, tăng **loa** một nấc rồi đo lại, giữ micro **50%**; không trộn các lần đo. QA/voice đối chiếu thiết bị, vị trí và xử lý âm AEC/NS/AGC với phiên; `conditions_match_session` mặc định null, không tự coi AEC-off khớp AEC-on. Khác điều kiện thì chưa đủ bằng chứng L-21; số giả không thay đo thật. Đóng trang đo để trả micro.
 
-4. **Chọn CỬA SỔ viewer.** Mở app bản đã chốt, chọn hồ sơ **Chung**. Mở `tests/fixtures/g2/viewer.html` trong cửa sổ riêng. Bấm **Chia sẻ cửa sổ**; ở GNOME chọn **Cửa sổ / Window**, đúng ảnh/tiêu đề viewer, tránh toàn desktop/Màn hình. Gặp [nhắc cả màn hình](ui-copy.md#24-nhắc-khi-chọn-cả-màn-hình) thì chọn lại; trang không chặn. Kiểm **Đo đạc → Màn hình** báo Cửa sổ, khung mới chỉ chứa mẫu. Bấm **Bắt đầu**, cho phép micro; QA ghi **SID mới**, căn giờ ping, đối chiếu click và kiểm câu riêng tư TTS đúng chuỗi thật.
+4. **Chọn CỬA SỔ viewer.** Mở app bản đã chốt, chọn hồ sơ **Chung**. Mở `tests/fixtures/g2/viewer.html` trong cửa sổ riêng. Bấm **Chia sẻ cửa sổ**; ở GNOME chọn **Cửa sổ / Window**, đúng ảnh/tiêu đề viewer, tránh toàn desktop/Màn hình. [Nhắc cả màn hình](ui-copy.md#24-nhắc-khi-chọn-cả-màn-hình) **đã có từ T5.78 (`556dc56`)**: trang **nhắc, không chặn**, người dùng tự chọn lại. Kiểm **Đo đạc → Màn hình** báo Cửa sổ, khung mới chỉ chứa mẫu. Bấm **Bắt đầu**, cho phép micro; QA ghi **SID mới**, căn giờ ping, đối chiếu click và kiểm câu riêng tư TTS đúng chuỗi thật.
 
 5. **Hỏi đủ 30 thẻ trong một phiên khoảng 10 phút.** Theo đúng ảnh/`previous_image`/`setup` của CSV. Ngay mỗi câu, QA đánh dấu mã **vừa hỏi**, giờ và **SID + turn thật**; kiểm trước khi qua thẻ tiếp. Chưa có turn thì để chờ, **không đoán theo thứ tự**. Câu hỏi thêm ghi riêng; chỉ đặt mapping `confirmed=true` sau đối chiếu. Chờ trợ lý nói xong; ghi cách gửi: im lặng/xong/hết/Enter/Space.
+
+   **Nháp thay bước 5 khi T5.83 được gộp và lead xác nhận sẵn sàng — chưa áp dụng:** mở trang app với `?do_g2=1`. QA chuẩn bị mã buổi; **chủ dự án chọn mã thẻ rồi bấm “Xác nhận thẻ” trước khi nói**, đợi xác nhận thành công khớp yêu cầu đang gửi. Chưa có xác nhận/lỗi thì chưa hỏi; không đọc mã thẻ vào micro. Sau đó hỏi đúng thẻ, chờ nói xong; QA kiểm nhãn đã chụp vào **SID/turn thật**, mới tích bảng. Chọn thẻ sau không đổi nhãn lượt đã mở; trang không tự chuyển thẻ. Hỏi lại phải có mã lần hỏi (`card_attempt_id`) mới. Mất kết nối, welcome mới hoặc phiên mới thì chọn/xác nhận lại trước câu tiếp. Mã/đáp án phải ở ngoài cửa sổ viewer, không vào prompt.
+
+   **UNMARKED = chưa có nhãn:** giữ lượt và số đo/tiền có được, **chưa chấm theo thẻ**, không đoán từ thứ tự hay nội dung. Không cộng vào số thẻ đủ/đúng, không tự đánh sai nội dung; còn thiếu thì chưa đủ 30 thẻ. Nhãn xung đột hoặc nhiều lượt chung một marker/attempt phải để QA xác minh, không chọn lượt đẹp nhất. [Bảng lệch và điểm cần chốt với lead/QA](t5.83-card-mark-draft.md) gồm cả cách ghi các lượt phụ, hiện chưa được contract giải quyết đủ.
 
    | Vòng | QA đánh dấu từng thẻ đã hỏi và đã gắn lượt |
    |---|---|
@@ -36,4 +40,4 @@
 
 11. **QA chốt sau buổi.** Đợi request đã gửi đọc xong ở nền, chụp usage-after, đối soát **±10% gồm cả unknown/khoản giữ chỗ**. Lưu mapping/log/calibration/hội thoại, điền [g2-result.md](g2-result.md), G2-01..05. Thiếu thẻ/thiết bị/tiền thì ghi phần thiếu, hẹn tiếp. WER giữ 9,5%; 30 thẻ Chung không thay bộ 20 hướng dẫn bốn hồ sơ và 10 giới hạn riêng.
 
-**Lần soạn T5.80: chỉ docs, 0đ; chưa chạy đo click, mở app/Firefox, dùng GPU hoặc gọi API.**
+**Lần soát này: chỉ docs, 0đ; chưa chạy đo click, mở app/Firefox, dùng GPU hoặc gọi API.**
