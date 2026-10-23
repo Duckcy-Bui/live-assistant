@@ -134,3 +134,9 @@
 - 2026-10-23T07:57:32+07:00 — XONG T4.88: aba0c22, nền e8b634b. Brain/app384+235subPASS; sau bổ sung race/alias24+72subPASS. Đã gửi lead/frontend review. Offline, không API/GPU/8770. Bắt đầu candidate T4.89.
 
 - 2026-10-23T08:04:31+07:00 — T4.88 sửa review xong409cc37 (25+72subPASS). XONG chuẩn bị offline T4.89: ứng viên14feb653f25496c5a4194e7718871b3622e452b7, chờ GO1probe30đ; chưa API/GPU/8770. Full390PASS+262sub/1FAIL launcher log, ca riêngPASS2,78s; đã báo lead/frontend.
+
+- 2026-10-23T08:06:27+07:00 — BẮT ĐẦU GO T4.89 lead08:04: đúng1POST Sonnet5.5 between_tools/medium, D02/JPEG90, max60, cap30đ, fence, usage key thường trước/sau; không server/GPU/STT/TTS/hedge/retry. Đang chuẩn bị runner/test offline trước lần gửi.
+
+- 2026-10-23T08:08:10+07:00 — T4.89 preflight offline31,8695đ vượtGO30đ; lead08:07 đã đổiGO40đ, giữ1POST/request nguyên. Chưa network/key/POST. Đang test runner fence/cap/400/503, rồi chạy1lần.
+
+- 2026-10-23T08:13:16+07:00 — XONG probe T4.89 e3b0b70: đúng1POST HTTP200, header2,727s, khôngtext; drain90s; shop8,164đ,ledger39,349375unknown. Slot trả08:10:11. GO mới lead08:11 hai probe nối tiếp Sonnet5/4.6 cap50mỗi, đang sửa options/routing +test offline trước chạy.

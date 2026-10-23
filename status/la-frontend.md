@@ -95,3 +95,5 @@
 - 2026-10-23 07:47:48 +0700 — 4b3eb52: câu chữ T4.88 (ui-copy 19). Chờ hook la-brain để ghép test.
 - 2026-10-23 07:49:15 +0700 — efc1a4d: ghi chú model T4.88 (la-po c1c7694).
 - 2026-10-23 07:55:05 +0700 — 87af5f1: test tích hợp chọn model với brain thật; chờ hash hook la-brain.
+- 2026-10-23 08:09:40 +0700 — T4.88 ghép: la-frontend-t488-ghep f368bb4 (409cc37 + UI). brain+app 388 pass ×2, unit 52, smoke-ws 102, smoke-a11y 20, smoke Cài đặt brain thật 5/5.
+- 2026-10-23 08:11:12 +0700 — bắt đầu T4.91 (test_launcher chập chờn).
