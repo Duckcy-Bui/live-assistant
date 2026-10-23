@@ -627,3 +627,4 @@
 - 10-24 00:06 qa P2 sơ bộ stream 0f0a948: message_delta thiếu usage vẫn gán source=message_delta → mất fallback output từ message_start, có thể known output 0 (tính thiếu tiền) → brain.
 - 10-24 00:08 po nháp câu lỗi trả lời Android 884df19 gộp main (NHÁP, chờ bảng mã brain).
 - 10-24 00:09 watchdog: po cập nhật báo cáo sáng; frontend soạn GO-request A3 (INTERNET + key Keystore + trần); voice nghỉ.
+- 10-24 00:11 frontend GO-request A3 76c4671 gộp main; lead chốt max_tokens 160 (theo L-50), giữ trần giờ 7k. 4 câu chủ dự án trong doc → hỏi sáng.
