@@ -341,3 +341,4 @@
 - 17:10 gộp qa UI checklist 0f58466 → 553224a.
 - 17:11 T5.93 voice 2f373ae xong → frontend nối app trong la-ui.
 - 17:13 T5.91 M1 e9e2e95 (token tối, font tự host, 44px; node 121); cho smoke headless.
+- 17:14 gộp T5.95 ui-copy 26 → b417385; po soạn nháp user-guide UI mới.

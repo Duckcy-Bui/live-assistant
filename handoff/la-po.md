@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:05:14 +0700.
+Cập nhật: 2026-10-23 17:14:07 +0700.
+
+## T5.95 xong — 2953000; ba hash riêng đã có
+
+- **29530004be22758f3ee14b0fbf905e50937b8bf9**, chỉ ui-copy.md. Mục26 theo4artboard docs/design/ui-l53 trênmain1bbd8f5: 5trạngthái, thẻstrip, Càiđặt model/giọng/riêngtư/tiền/quan sát/nhớ/máy/phím, thu gọn. GiữID/tênnút đangtest, không tựđổi giao thức hoặc nhận UI đãgộp. Nhớ chỉtóm tắt khi yêucầu và duyệtlưu; tênmodel/giọng/tiền từnguồnthật; phímGNOMEchỉvídụnếuchưagán.
+- Mục3/6 sửa hai lệch voice: Dừng/Thôi khi đangnói chỉtai nghe+barge hoạtđộng; dùngloa Hủy/Esc, chờtrợlýnóixongmộtnhịp vìđuôivọng0,3s. Mục26 vừa nói chen chỉtai nghe/sựkiệnđúnglượt+xácnhậnđãdừng, không suy từtickô hoặc chữgõ. KhôngchạyUI/test/API/GPU/877x/Firefox,0đ; diff/show check đạt và worktreesạch. Tiếp gửi hash frontend+voice+lead theo giao17:07 rồi chờ.
+- **d7483569ec5be0a51a06908d8faf6bb9b5d06975**: g2-retake, bỏ nhãnT583/T589chờgộp vàtxtcũ, JSONchính; preGOrequestcũ/reservedmọingày sạchtrướcusagebefore khácpostgateSID/since. Hậukiểm4b474d5mộtSID, cóSIDmới giữmọicohort/tiền/T589nhiềuSID, khôngbỏphiên. Đãgửilead+QA; khôngruntool/GET/hộithoạithật.
+- **6a4a0e6a403e0d6bdfb9502a77b0968433c37f4b**: after-g2-plan24dòng theo17:00; OBS-A→cache→A/B→30phút. Dựtrù6.660đ; OBS-A1.600đ=4khung×400đ là đềxuất capbatch cầnleadchốt, cache60/A-B1500(750/arm)/30phút3500từplan. CachetrướcA/B thaylịcht570cũ; cảA/Bvẫncachefalse, nguồnupstreamcóthểấm. Đãgửilead, khôngGO từdocs.
+- Lệnh kiểm docs: git show --check 2953000; git show --check d748356; git show --check 6a4a0e6. Không mở việc mới trước khi lead giao; giữ khôngGPU/877x/Firefox/API, khi MÁY YÊN chỉđọc/viếtdocs.
 
 ## Kế hoạch sau G2 xong — 6a4a0e6; tiếp rà nhãn nháp G2 bù
 
