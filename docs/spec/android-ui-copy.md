@@ -2,7 +2,7 @@
 
 **Theo L-53/L-58/L-59, ngày 23/10/2026.** Dùng cho app Kotlin độc lập trên Galaxy A06. Đây là tài liệu câu chữ, **không phải xác nhận tính năng đã chạy hoặc cấp GO gọi API**. Nguồn: [android-plan.md](android-plan.md), [ui-copy.md](ui-copy.md), A2 màn hình `536616c`, A2 giọng `40471fb`/`bbbcd7b` và kết quả lead ghi lúc 22:44.
 
-**Hiện trạng cần giữ rõ:** A2 màn hình không có quyền INTERNET, ảnh chỉ ở RAM; chưa có hội thoại với ShopAIKey. Nhận dạng trên máy có dịch vụ nhưng gói vi-VN chưa sẵn sàng ở lần thử đầu; chất lượng giọng thật chưa nghiệm thu. Google TTS đã tìm được giọng tiếng Việt không cần mạng. Chữ cho bản A3 chỉ hiện sau khi đã nối đúng chức năng, không dùng để hứa A2 đã có.
+**Hiện trạng cần giữ rõ:** A2 màn hình không có quyền INTERNET, ảnh chỉ ở RAM; chưa có hội thoại với ShopAIKey. Nhận dạng trên máy có dịch vụ và hỗ trợ tiếng Việt, nhưng gói vi-VN chưa cài ở lần thử đầu (installed chỉ có en-US); chưa đo được chất lượng STT tiếng Việt. Google TTS có 11 giọng tiếng Việt đã cài: 6 không cần mạng, 5 cần mạng; bản A2 chỉ dùng nhóm không cần mạng. Chữ cho bản A3 chỉ hiện sau khi đã nối đúng chức năng, không dùng để hứa A2 đã có.
 
 ## 1. Cách dùng câu chữ
 
@@ -44,15 +44,39 @@ Không báo “Đang nghe” khi chưa có micro, “Đang xem” khi chưa có 
 | Đang tải, có số thật | Đang tải gói tiếng Việt: {phần trăm}%. |
 | Dịch vụ chưa báo tiến độ | Đang chờ dịch vụ Google tải gói tiếng Việt… |
 | Dịch vụ báo tải xong, chưa kiểm lại | Đã tải xong. Đang kiểm tra nhận giọng tiếng Việt trên máy… |
-| Đã xác nhận gói và bộ nhận dạng trên máy | Nhận giọng tiếng Việt trên máy đã sẵn sàng. |
-| Chưa có gói / chưa kiểm được | Chưa xác nhận được gói tiếng Việt trên máy. Chưa bật nghe; kiểm tra kết nối rồi thử lại. |
+| Đã thấy gói cài trên máy, chưa kiểm câu thử | Đã có gói tiếng Việt. Cần kiểm tra nhận giọng trên máy. |
+| Đã xác nhận gói/bộ nhận dạng và nhận được một câu thử | Nhận giọng tiếng Việt trên máy đã sẵn sàng. |
+| Có hỗ trợ nhưng chưa cài gói | Chưa có gói tiếng Việt trên máy. Bấm Tải gói nhận giọng tiếng Việt. |
+| Không đọc được trạng thái gói | Chưa xác nhận được gói tiếng Việt trên máy. Chưa bật nghe. |
 | Thiết bị không hỗ trợ đường trên máy | Máy này chưa hỗ trợ nhận giọng tiếng Việt trên máy. Chưa bật nghe; cần chọn cách nhận giọng khác. |
 | Tải lỗi | Chưa tải được gói tiếng Việt. Kiểm tra mạng rồi thử lại. |
-| Nhãn giọng | Giọng Google trên máy: {tên giọng} |
+| Nhãn nhóm giọng | Giọng Google trên máy |
+| Tên hiển thị trong danh sách | Giọng {n}, ví dụ Giọng 1…Giọng 6 trên A06 đã đo; không hiện mã như vi-vn-x-gft-local làm tên chính. |
 | Nút đọc mẫu | Nghe thử |
 | Đang chuẩn bị mẫu / đang phát thật | Đang chuẩn bị mẫu… / Đang phát mẫu… |
 | Chưa xác nhận giọng offline | Giọng này chưa được xác nhận dùng không cần mạng. Chọn một giọng đã tải về máy. |
 | Không đọc được bằng giọng trong máy | Chưa dùng được giọng trong máy. Kiểm tra gói giọng tiếng Việt rồi thử lại. |
+
+### Ánh xạ trạng thái cho frontend — không hiển thị tên API như lời lỗi
+
+Theo review la-voice và lead chốt **23:12**. `checkRecognitionSupport` phải trả kết quả hợp lệ; lỗi đọc trạng thái đi vào câu chưa xác nhận, không tự coi là máy không hỗ trợ.
+
+| Sự kiện/điều kiện | Dùng câu ở bảng trên / bước tiếp |
+|---|---|
+| `isOnDeviceRecognitionAvailable=false` | Máy này chưa hỗ trợ nhận giọng tiếng Việt trên máy. Chưa bật nghe; cần chọn cách nhận giọng khác. |
+| Có tiếng Việt trong `installed_on_device` | Đã có gói; kiểm một câu khi người dùng cho bật micro/nghe. Chỉ báo đã sẵn sàng sau khi nhận dạng được câu thử; không bật micro ngầm vì tải xong. |
+| Chưa cài, có tiếng Việt trong `pending_on_device` | Đang chờ dịch vụ Google tải gói tiếng Việt… |
+| Chưa cài/chưa pending, chỉ có tiếng Việt trong `supported_on_device` | Chưa có gói tiếng Việt trên máy. Bấm Tải gói nhận giọng tiếng Việt. |
+| Kết quả hợp lệ nhưng không có tiếng Việt trong các nhóm trên | Máy này chưa hỗ trợ nhận giọng tiếng Việt trên máy. Chưa bật nghe; cần chọn cách nhận giọng khác. |
+| Không kiểm được hỗ trợ / API trả lỗi | Chưa xác nhận được gói tiếng Việt trên máy. Chưa bật nghe. |
+| `triggerModelDownload.onProgress` | Đang tải gói tiếng Việt: {phần trăm}%. |
+| `triggerModelDownload.onScheduled` | Đang chờ dịch vụ Google tải gói tiếng Việt… |
+| `triggerModelDownload.onSuccess` | Đã tải xong. Đang kiểm tra nhận giọng tiếng Việt trên máy…; gọi lại checkRecognitionSupport rồi theo bước kiểm câu thử. Không báo sẵn sàng ngay từ callback tải xong. |
+| `triggerModelDownload.onError` | Chưa tải được gói tiếng Việt. Kiểm tra mạng rồi thử lại. |
+
+**Lỗi nhận dạng khi thiếu gói:** A2 `40471fb` ghi `language_unavailable` ở 17 câu và `server_disconnected` ở 16/33 câu; chưa có gói không phải bằng chứng mất mạng. Nếu trạng thái hiện tại xác nhận thiếu gói, dùng chung **“Chưa có gói tiếng Việt trên máy. Bấm Tải gói nhận giọng tiếng Việt.”** cho cả hai lỗi; không dịch `server_disconnected` thành “mất kết nối mạng”. Khi đã có gói hoặc chưa biết nguyên nhân, dùng **“Dịch vụ nhận giọng trên máy vừa ngắt. Thử lại.”**, không tự khẳng định thiếu gói. Chỉ câu **Tải lỗi** mới hướng dẫn kiểm tra mạng.
+
+**Danh sách giọng:** chỉ liệt kê giọng có `isNetworkConnectionRequired=false` và **không có** `KEY_FEATURE_NOT_INSTALLED`. Trên A06 đã đo có sáu giọng đủ điều kiện: hiển thị **Giọng 1…Giọng 6**, giữ mapping ổn định tới mã giọng thật để áp dụng/ghi log, không in mã kỹ thuật làm tên chính. Không liệt kê giọng `*-network`; A2 không có INTERNET, chọn chúng có thể lỗi, không phải tự rơi sang mạng. Số giọng ở máy khác hoặc sau thay đổi gói phải lấy từ danh sách đã kiểm, không dựng đủ sáu giọng nếu thiếu.
 
 Bước tải gói không phải quyền gửi âm thanh lên dịch vụ nhận dạng trực tuyến. **Không tự rơi sang nhận dạng mạng của Google hoặc STT shop** khi thiếu gói. Phương án nhận dạng khác cần quyết định về dữ liệu/chi phí, không đổi âm thầm câu riêng tư. Không báo chắc nhận giọng đúng hoặc giữ được luật im lặng 5 giây của máy tính: Android có thể tự chốt câu, phần đó còn phải đo.
 
