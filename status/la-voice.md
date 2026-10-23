@@ -237,3 +237,5 @@
 2026-10-23 17:01 bắt đầu T5.90: tuỳ chọn first_clause_any_comma (mặc định false), CPU
 2026-10-23 17:02 T5.90 xong 5652744 (first_clause_any_comma mặc định false); replay 13 passed in 0.11s; 253 passed; đã báo la-lead
 2026-10-23 17:03 doc ba ứng viên câu đầu 6948d3e; đã báo la-lead
+2026-10-23 17:06 rà ui-copy mục trạng thái (nghe/nói/nói chen/tạm dừng) với hành vi voice thật
+2026-10-23 17:06 rà ui-copy mục 3/6: khớp phần lớn; lệch: lệnh nói Dừng/Thôi khi trợ lý nói không chạy ở chế độ loa (half_duplex), đuôi vọng 0,3 s; đã báo la-po và la-lead

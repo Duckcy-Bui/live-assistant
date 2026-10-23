@@ -310,3 +310,5 @@
 - 2026-10-23 17:02:14 +0700 — BẮT ĐẦU docs after-g2-plan theo lead17:00: thứ tự OBS-A/cache3POST/A-B/30phút; ngân sách từ plan, GO/người chạy/đo/dừng, so với trầnngày. OBS batch chưa có trần riêng, sẽ ghi đềxuất suy từ400đ/giờ. Chỉ docs,0đ.
 
 - 2026-10-23 17:05:14 +0700 — XONG after-g2-plan: 6a4a0e6a403e0d6bdfb9502a77b0968433c37f4b, chỉ1docs/24dòng. Đủ4bước theo lead17:00; trầnOBS1.600đ là đềxuất4×400đ chờlead, cache60/A-B1500/30phút3500, tổng6660đ trước tiềnđãdùng. Kiểm link/nguồntrần/phépcộng/diffshow đạt, không API/test/runtime,0đ. Tiếp rà lời nháp G2-retake theo QA0f8ee182, hashriêng.
+
+- 2026-10-23 17:06:39 +0700 — BẮT ĐẦU rà g2-retake theo QA0f8ee182: bỏ trạngthái nháp/chờgộp đãcũ của T5.83/T5.89, JSONchính, preGO sạchmọingày khác scope hậukiểm; không chạytool/dry/live/GET. Hashriêng.

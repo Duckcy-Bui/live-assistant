@@ -307,3 +307,5 @@
 2026-10-23T16:59:32+07:00 — Theo lead16:59 được CPU nhẹ: bắt đầu dry-run g2_retake_after trên fixture vào thư mục mới; rà checklist pre-GO. Không GPU/877x/Firefox/API/GET, không kiểm cổng thật.
 
 2026-10-23T17:03:01+07:00 — Xong dry-run fixture + checklistpreGO 0f8ee18258d93f83bf21baa0937dc720ad7da1cc. CLI7bước/exit0/0GET lúc17:00:13, dir0700/all0600/outputSHAkhớp; nguồnthật/cổng/GPU/usagebeforeUNRUN. Đãbáolead/PO; chờGOmới, vẫnchỉCPU nhẹ tớiMÁYYÊN.
+
+2026-10-23T17:06:12+07:00 — Bắt đầu checklist nghiệm thu UI mới theo lead17:06, chỉ docs/bench, không test/browser/API/GPU/877x.
