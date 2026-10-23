@@ -420,3 +420,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-23T13:24:26+07:00 — T5.66 xong
 - Hash d5cb19fd6b6072fec65e9b20131783003d8eca21, nhánh la-brain-t5.66, report server/brain/T5.66-REPORT.md; 60 lượt, đủ 6 đoạn, 12 nguồn SHA. 40 Enter p50/p90 4021/5186ms; 9/40 ≤3500. 20 silence tách riêng. Cache_read37/67, không có A/B để suy nhân quả. CSV60 đã kiểm; script stdlib kiểm trace/start/end và tổng đoạn. Không API/GPU/app/test nặng.
 - Chuyển la-brain-t5.57 bổ sung nguồn thắng/provider_is_fallback/copyPO/catalog. Không gộp main.
+
+### 2026-10-23T13:30:20+07:00 — bổ sung T5.57 sẵn review
+- Hash 5cfd897e7c31193230f259bd0c5f09c9995b31ae, nhánh la-brain-t5.57, tiếp f421eb1, không amend/gộp. cost.last/rows provider + provider_is_fallback; assistant_done answered_provider + answered_provider_is_fallback chỉ khi cờ bật, nguồn attempt_selected của bản promote. Bản bỏ/late end không đè. Giá mọi nguồn giữ llm_by_provider dạng bucket, không cộng hai lần. Notice turn/provider, đúng ui-copy23fb7737c;1/60s. Catalog fallback model_name đã xác nhận, available=false/fallback_only.
+- Test nhẹ 4file metadata/fallback/cost_tracker/model_catalog:47test+31sub PASS2,78s; equivalenceoff2test/13corpus PASS1,28s. Lệnh trong server/brain/T5.57-PLAN.md mục8. Không app/GPU/API/key thật. Frontend đang chốt websocket cùng tên và sửa bucketshape; chưa UI acceptance.
+- T5.66 d5cb19f lead đã gộp19c3b5c. Tiếp cập nhật T5.40 plan phương án hedge và ước tiền theo lead13:24 (docs only); probe vẫn chưa GO.

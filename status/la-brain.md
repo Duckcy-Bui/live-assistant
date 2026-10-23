@@ -208,3 +208,5 @@
 - 2026-10-23T13:09:20+07:00 — Bắt đầu T5.66 offline: tách độ trễ run H/I (ứng viên ce59367/f0794e8), chỉ Haiku5.5 lượt thường. Đọc artifacts/trace có sẵn; không API/key/GPU/app, không đổi mặc định. T5.57+T5.63 giữ riêng chờ sauG2.
 
 - 2026-10-23T13:24:26+07:00: DONE T5.66 d5cb19fd6b6072fec65e9b20131783003d8eca21: 60 lượt H/I, 12 input SHA/trace checked; report + CSV + JSON, stdlib offline. START T5.57 bổ sung contract theo lead13:19/13:23; giữ máy yên.
+
+- 2026-10-23T13:30:20+07:00: DONE bổ sung T5.57 5cfd897e7c31193230f259bd0c5f09c9995b31ae trên la-brain-t5.57 (parent f421eb1), source thắng/copy/catalog, 47 test+31 subtest và equivalence2 test/13 ca PASS. Cờ tắt, chưa gộp, máy yên.

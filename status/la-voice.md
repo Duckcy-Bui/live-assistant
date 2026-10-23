@@ -173,3 +173,4 @@
 2026-10-23 13:20 review T5.65 xong: chưa đạt (2 cao: trial.js khoá nút mãi khi mất tin; ws ok=true khi ghi lỗi), 2 vừa, 3 thấp; đã báo la-lead và la-frontend
 2026-10-23 13:21 chờ hash mới T5.65 của la-frontend để kiểm lại 2 lỗi cao bằng test
 2026-10-23 13:24 bắt đầu T5.68: thiết kế dùng lại STT tạm (speculative 450 ms) khi chốt bằng Enter/xong/hết nếu đuôi chỉ là im lặng; offline, CPU
+2026-10-23 13:30 kiểm lại T5.65 17e1e7e: 2 lỗi cao đạt, quên Nghỉ đạt khi có mốc dừng; còn 1 vừa (page_state không chặn ở lần máy chủ chết) + 1 thấp; đã báo la-lead và la-frontend

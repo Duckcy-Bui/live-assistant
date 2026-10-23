@@ -217,3 +217,4 @@
 - 13:24 gộp T5.66 (câu đầu: header shop p50 2,94 s chi phối; Enter 9/40 ≤3,5 s); giao voice T5.68 STT tạm cho Enter.
 - 13:26 cron: 4 working; po giao T5.69 (g3-g4-status + câu hỏi G3 cho chủ dự án). Chủ dự án chưa chạy WER (micro 0.50).
 - 13:29 T5.65 17e1e7e sửa 7 điểm; voice kiểm lại, po bổ sung ui-copy 22.
+- 13:30 T5.57 5cfd897 (answered_provider*); frontend đối chiếu; brain giao T5.70 plan A/B câu đầu ngắn.
