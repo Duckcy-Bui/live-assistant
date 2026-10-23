@@ -25,17 +25,22 @@ Vì vậy "đóng gói" nghĩa là làm một app Android mới, dùng lại thi
 | **B — App Android chạy độc lập (đề xuất)** | App Kotlin gốc: xem màn hình điện thoại, khung nổi, nhận dạng/đọc trên máy, gọi ShopAIKey trực tiếp. | Dùng ở mọi nơi, không cần máy tính. Khung nổi Android **luôn nằm trên** app khác thật. | Làm lại phần lớn code. Nhận dạng/giọng đọc trên điện thoại kém hơn Whisper large/VieNeu, cần đo lại. |
 | **C — Lai** | App Android gốc thu micro và màn hình, gửi về máy tính xử lý bằng GPU. | Giữ chất lượng nhận dạng/giọng đọc. | Vẫn cần máy tính bật và mở mạng; phức tạp nhất. |
 
-## 2b. Máy đích: Samsung Galaxy A06
+## 2b. Máy đích: Samsung Galaxy A06 5G (đã đọc bằng adb 23/10 22:3x)
 
-Nguồn: thông số công bố (GSMArena, 91mobiles) và tin cập nhật phần mềm; **chưa kiểm trên máy của chủ dự án**, A1 đọc lại bằng `adb`.
+Chủ dự án cắm máy; la-lead chạy `android/tools/doc-may.sh` (chỉ đọc) và vài lệnh `pm query-services`/`getprop`. **Khác bản tìm hiểu ban đầu:** máy là bản **5G**, không phải bản 4G Helio G85.
 
-- **Chip:** MediaTek Helio G85, 12 nm; CPU 2× Cortex-A75 2,0 GHz + 6× Cortex-A55 1,8 GHz; GPU Mali-G52 MC2. Đây là máy phổ thông, yếu hơn nhiều so với RTX 3050 đang chạy Whisper/VieNeu.
-- **RAM:** bản 4 GB hoặc 6 GB (cần xem máy chủ dự án là bản nào). Pin 5000 mAh.
-- **Hệ điều hành:** ra mắt Android 14 (One UI 6); bản 4G nhận Android 15 (One UI 7) từ khoảng tháng 6–7/2025; Samsung hứa 2 lần nâng cấp lớn, nên có thể đã có Android 16 (One UI 8). A1 kiểm `ro.build.version.release`.
+- **Model:** SM-A066B (`a06x`), Galaxy A06 5G.
+- **Chip:** MediaTek MT6835 (Dimensity 6300, 6 nm theo thông số công bố: 2× Cortex-A76 2,4 GHz + 6× Cortex-A55 2,0 GHz, GPU Mali-G57 MC2). Mạnh hơn G85 nhưng vẫn là máy phổ thông.
+- **RAM:** 3,4 GB thấy được (bản 4 GB). **Bộ nhớ:** 68 GB trống / 106 GB.
+- **Hệ điều hành:** **Android 16 (API 36)**, One UI 8.5, bản vá 2026-06-05. ABI `arm64-v8a`.
+- **Màn hình:** 720×1600, 300 dpi. Pin 54 %, 34 °C lúc đọc (đang sạc qua USB).
+- **Giọng đọc có sẵn:** Google TTS (`com.google.android.tts`) và Samsung TTS (`com.samsung.SMT`); chưa biết giọng tiếng Việt nào đã tải về máy.
+- **Nhận dạng có sẵn:** dịch vụ nhận dạng của Google TTS (mặc định) và Android System Intelligence (`com.google.android.as`, thường là bộ nhận dạng trên máy). Chưa biết có gói tiếng Việt offline hay không; spike A2 của la-voice sẽ hỏi `isOnDeviceRecognitionAvailable`.
+- **Samsung Auto Blocker** chặn USB debugging và cài APK ngoài cửa hàng; chủ dự án đã tắt để thử. Bật lại sau đợt thử.
 
 **Hệ quả cho kế hoạch:**
 
-- **whisper.cpp `small` gần như chắc chắn quá chậm** trên CPU này: số công bố của Arm cho Whisper small INT8 trên một máy **cao cấp** đã khoảng 7,8 s mỗi lần chạy. Trên G85 có thể chỉ `tiny`/`base` theo kịp, mà tiếng Việt của hai model này kém. Vẫn đo RTF ở A2, nhưng không đặt hy vọng vào đường này.
+- **whisper.cpp `small` vẫn nhiều khả năng quá chậm**: số công bố của Arm cho Whisper small INT8 trên một máy **cao cấp** khoảng 7,8 s mỗi lần chạy. Dimensity 6300 khá hơn G85 nhưng vẫn kém xa máy cao cấp. Đo RTF ở A2, không đặt hy vọng vào đường này.
 - **Nhận dạng trên máy của Android/Google** thành lựa chọn chính nếu máy có gói vi-VN offline; nếu không có thì phải chọn giữa bản gửi âm thanh lên Google (miễn phí, âm thanh rời máy) và dịch vụ shop (tốn tiền). Cần chủ dự án quyết sau A2.
 - **Giọng đọc:** chỉ còn `TextToSpeech` của Android (giọng tải về máy) hoặc shop; VieNeu nhiều khả năng không chạy được, A2 chỉ thử nếu có bản CPU nhẹ.
 - **RAM 4 GB** làm Android dễ dừng app nền; foreground service, tắt tối ưu pin cho app và giữ app nhẹ (không model lớn trong máy) là bắt buộc.
