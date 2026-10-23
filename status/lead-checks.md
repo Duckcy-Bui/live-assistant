@@ -404,3 +404,4 @@
 - 18:02 voice fallback R08 6e8f7ae.
 - 18:02 gộp po rà 6e8f7ae 9bf6559; R08 chờ frontend truyền privacy.
 - 18:03 T5.91 M3 27345d1 xong; giao brain/voice/po/qa review.
+- 18:04 qa review T5.97: 2 P2 (requestWindow ngoài try; đóng PiP lúc đang nạp treo) → voice.
