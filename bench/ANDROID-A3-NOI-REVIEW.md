@@ -5,8 +5,10 @@ Giao việc lead 02:25 ngày 24/10/2026. Ghim lần đầu
 `9fa999fb4d865b29cd445de6d181df57c7fea591`; bản tiếp theo được kiểm đầy đủ là
 `4874a42df08b9b7e110600b2b05fa6d704517a82` theo lead 02:38.
 
-**Trạng thái tại 4874a42: CHƯA ĐẠT do P2 phiên/lịch sử R4.** Ba hồi quy R1/R2/R3
-đã pass sau sửa. Checkout detached thuộc QA, không sửa code/test của frontend
+**Kết luận cuối tại `0c780cebab1c622040d6cb6a0d49a2e32d7311c6`: ĐẠT để lead
+xem xét gộp về source/JVM/đóng gói.** 207 test PASS, 0 fail/error/skip; bốn hồi quy
+QA đã đóng. Chưa phải nghiệm thu chạy trên điện thoại. Trạng thái CHƯA ĐẠT của
+4874a42 dưới đây được giữ làm bằng chứng trước sửa. Checkout detached thuộc QA, không sửa code/test của frontend
 hoặc brain; các probe độc lập chỉ thêm vào JVM sourceSets bằng init script.
 
 ## Các ca đã tái hiện
@@ -102,4 +104,35 @@ dùng store giả; chưa instrumentation, foreground-service/Doze/TLS Android,
 micro/loa/chia sẻ thật, Keystore/quỹ GO và đối soát trên điện thoại. CoAm là
 callback engine, chưa phải bằng chứng tiếng loa; không dùng làm nghiệm thu A4.
 
-Chờ hash sửa R4 rồi ghi phụ lục kết luận; không cấp GO từ số JVM hoặc APK.
+## Phụ lục cuối — sửa R4 tại 0c780ce
+
+Lead 02:45 chốt `0c780cebab1c622040d6cb6a0d49a2e32d7311c6`, trực tiếp sau
+4874a42. Chỉ đổi NguonShop và một test owner; QA không thay source peer.
+
+- `NguonShop.kt:52–79`: đời phiên tăng mỗi lần bật/tắt; ID và bucket chụp tại
+  lúc hỏi. `giaoChinh` đối chiếu đời phiên **khi callback chạy trên main**.
+  Áp cho text, kết thúc, lỗi worker và ghi history (`:98–122`), nên callback
+  cũ đã xếp hàng không ghi lịch sử hoặc giao chữ/lỗi vào đời phiên mới.
+- `:109–114` vẫn settle/báo tiền request cũ; `:138–146` vẫn gọi callback dọn
+  sau shutdown. Hai đường này không bị rào đời phiên. soDangDon vẫn đếm các
+  lần dọn độc lập; không dùng deadline làm bằng chứng transport đã sạch.
+- Full QA tại hash cuối: **207 PASS / 0 fail / 0 error / 0 skip**, Gradle14s;
+  gồm203 test candidate +4 test QA. Build assembleDebug thành công.
+  R1/R2/R3/R4 đều PASS; test admission đã sửa bằng ab1702c cũng PASS.
+  Đây là một lần full QA ở pin cuối, không cộng các lần owner chạy vào số QA.
+- APK QA: **23.082.133 byte**, SHA-256
+  `cb70d31a59ae78a71b7079e6839b6bcfa64f21bb4449830bed49d3b0f67f884e`.
+  aapt2 xác nhận không INTERNET; vẫn6 quyền Android và quyền signature nội bộ
+  đã liệt kê. Kiểm ZIP/DEX âm như lần4874a42: không thấy probe/sentinel QA,
+  TestLedgerStore/Gson/vector test; có catalog. Không cài APK.
+- Core Kotlin brain không đổi so với bb43909 (chỉ thêm tài liệu ổn định test
+  dưới thư mục package); core giọng không đổi so với6adae6b. Không nới trần
+  hoặc thay cơ chế drain/settle để đóng hồi quy.
+
+Bằng chứng máy đọc: `bench/results/ANDROID-A3-NOI-REVIEW-evidence.json`, giữ
+SHA XML/log của cả các lần đỏ trước sửa và lần xanh cuối. Raw XML/log/APK nằm
+trong `.scratch/` checkout QA; không commit binary hoặc nội dung thật.
+
+Không còn phát hiện chặn gộp trong phạm vi review được giao. Lead quyết định
+gộp; quyền API/INTERNET/thiết bị và nghiệm thu Android vẫn chưa được cấp từ
+báo cáo này. Các giới hạn SQLite/runtime/âm thanh thật ở trên giữ nguyên.

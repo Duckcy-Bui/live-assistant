@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "at": "2026-10-24T02:45:09.825552+07:00",
-  "verdict": "BLOCKED_R4_SESSION_HISTORY_4874A42",
+  "at": "2026-10-24T02:48:32.399000+07:00",
+  "verdict": "PASS_SOURCE_JVM_PACKAGING_0C780CE_NOT_DEVICE_ACCEPTANCE",
   "runs": [
     {
       "revision": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
@@ -472,6 +472,226 @@
       "total": 206,
       "failures": 1,
       "log_sha256": "bc02febe3cb51bb52546f9489b908934f38a1e4eba5e59a8733395941cc28bab"
+    },
+    {
+      "revision": "0c780cebab1c622040d6cb6a0d49a2e32d7311c6",
+      "suites": [
+        {
+          "name": "vn.live.assistant.brain.BrainInvariantsTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "c3735cf1a10f9777c31908f5a867916ddddaac958d615fa9ca9466e861bb2a39",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "954ffe0b232336b1a6c41b3a061fdd715306eb680fb7f615766e43e33b48fb4c",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.MessagesSseTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e4b06a0e526abb59946ede1cfbf80d784e34c00a004c04476d6cbbcd54b500ac",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.PythonVectorsTest",
+          "tests": 74,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e06713f5bfecd4fe1b02bf4b6105d765bf7f329bd735e1be3c84987213991069",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "289c8848d02fa0a94cb75784985f46bca5b8af852ecfd8adce4dfc1a64d13403",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "820a304c8e0262e9704ac3a94407acdc43ecc0f2ed204e7564dad1e4248a4655",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.chup.DoKhungTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "96934ddf8b95da9145ef1b583f5282a0fb077ed504c9a8f4edf0440884b44cf3",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CatCauTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "48f39d88811d0209a632f05c2c0f30a5f39a8020fdfb599372815b2b4372c988",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.ChonGiongTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e982e547d389c332f9cdf65d4c6d66b21407d57876112dced47b5b0c37c7998f",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CongDocTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "a5c3fdd91281a1094ec889db39183b91c268826701ff30da3fc10cb2fd246468",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDoanTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e8cf716578fc1d656494099c5ef17232d59faf472adefe8112a3d5321f6701e9",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDongTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e2b68f38b1bada570aac81b7c17f89254e1c2d78e59405d2d8bf58076a84efa8",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.LamSachTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "a41151701dbe4219b20466d15f11bbc06cbe2aa930acdf90f3ed9066cac7238c",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.MayGoiTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "615ff2f5c5ad4562c72bab6e64c0a6e4e7fe25ca52ecc06e8a3c206c4924b356",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.PhienNgheTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "d58f32435e0899e229a8defad30608317a22343497ec072794f9a1570a7253f2",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauHinhTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "f2c8ca1ff51657a394a75dc954712b848ca413229e2d53914305fb4051a9abeb",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauLoiTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "0b6fda38e153d33ac58dade540d5602d2b40b3dd6da9ae4b567357fe71d94c1f",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauPhienTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "b3dcd0527e0199c431e466d16f632f01d04d44fecf6d4ebd786d76333a14af99",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.DieuPhienTest",
+          "tests": 23,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "21d5977acabad26aa1fcc46bce3c604b441f531ab63cadacde9e5c7d172c5882",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.NguonShopTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "6cb4f9cb19c0fd178a015a15b2c4f8c65dfca89cb450c8a42c2a10b923c15aaf",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.QaA3NoiReviewTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "a6541270f9808f694178605b7faf64f652f583a102ef472c9eb87088032eafea",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.QaNguonShopEpochTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "49731ebc63951c81df6383277f6d30f339c6be8bfe76f0d003848adb50cb0dc1",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.TrangThaiPhienTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "612dfcaa0e6fcd6fdd1d0f4e954e87b3ec19c76243f9c2a0d8bc96e12d7576d3",
+          "bad": []
+        }
+      ],
+      "total": 207,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log_sha256": "4770bf0bf5a1e5f56a99447dde5cdae841f39f1aeede9f5df647881a9eb95f84",
+      "gradle_seconds": 14,
+      "qa_independent_tests": 4,
+      "candidate_tests": 203
     }
   ],
   "apk_4874a42": {
@@ -485,5 +705,18 @@
   "real_key_read": false,
   "gpu_used": false,
   "adb_used": false,
-  "grants_go": false
+  "grants_go": false,
+  "apk_0c780ce": {
+    "bytes": 23082133,
+    "sha256": "cb70d31a59ae78a71b7079e6839b6bcfa64f21bb4449830bed49d3b0f67f884e",
+    "permissions_receipt_sha256": "bf5ad823df9d882a1d5e63e19965aae0b884722ab249266d5addaa5ea5d56c7c",
+    "internet": false,
+    "installed": false
+  },
+  "closed_regressions": {
+    "R1": "68459eec274d948f63a595b67b3ecefbb472555b",
+    "R2": "68459eec274d948f63a595b67b3ecefbb472555b",
+    "R3": "4874a42df08b9b7e110600b2b05fa6d704517a82",
+    "R4": "0c780cebab1c622040d6cb6a0d49a2e32d7311c6"
+  }
 }
