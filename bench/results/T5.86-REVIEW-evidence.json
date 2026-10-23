@@ -2,7 +2,7 @@
   "v": 1,
   "at": "2026-10-24T03:00:17+07:00",
   "revision": "7b3c9668e8efbd4736a931e021fea22f578eefdd",
-  "verdict": "PASS_WITH_P3_REJECTED_FRAME_META",
+  "verdict": "PASS_P3_CLOSED_B6B85B5",
   "results": {
     "web": {
       "pass": 193,
@@ -63,5 +63,18 @@
   "real_key_read": false,
   "gpu": false,
   "adb": false,
-  "grants_go": false
+  "grants_go": false,
+  "followup": {
+    "at": "2026-10-24T03:07:17+07:00",
+    "revision": "b6b85b523696d4e28aa0e28277d302d5ef7405ac",
+    "probe_exit": 0,
+    "pending_meta_after_rejected_frame": null,
+    "app_pass": 12,
+    "seconds": 1.79,
+    "smoke_rerun": false,
+    "logs": {
+      "t586-b6b85b5-probe.log": "26e5cf4af176941022ca363bc789f7ce7d898ab307316051b01132fd3ce68bfc",
+      "t586-b6b85b5-app.log": "44384880f3c7295d20a3dd07f89388eaf9b2db3c37f2e19dea4fe9b8033965b1"
+    }
+  }
 }
