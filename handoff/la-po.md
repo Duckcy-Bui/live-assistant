@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:49:52 +0700.
+Cập nhật: 2026-10-23 17:54:53 +0700.
+
+## Rà M3 WIP b134227 xong — 7acea6d
+
+- **7acea6d76caf66850fc64ec82fc7823a1d8e3a13**, chỉ bổ sung report UI. Pin **b1342273c3507695d70c0744a59306ae0449e151** (có M3 WIP43cc91a), theo lead17:51. R01 app836–838 đã báo Tạm nghỉ khi trợ lý nói khi loa đang phát/mẫu, có gọi lại lúc state thay; R02 app1368–1377 giữ dấu (bị ngắt) cả failed_segs và trình đọc màn hình; R04 index57 đúng câu tên/số; R05 index32 bỏ hardcode VieNeu và đầu trang vẫn cập nhật privacy thật.
+- Đã đóng bốn điểm gốc ở mức đọc mã, chưa chạy UI/test và chưa chốt toàn bộ M3. Đuôi vọng0,3 giây vẫn cần lời nhắc/đo đúng thiết bị, không nhận nhãn source thành thời điểm thực sự nghe lại. Nhánh mini R03/R06/R07 có pin riêng, không tự suy tất cả đã vào b134227.
+- **R08/P2 mới:** panel Cài đặt index271 cố định ShopAIKey(gpt-4o-mini-tts)/câu gửi shop. App1218–1221 chỉ thay đoạn đầu trang; settings1225 không nhận privacy. Mục1/26 cần panel dùng cùng chuỗi runtime: local-only dùng câu trong máy, có shop dùng đúng model/dịch vụ. Đã báo frontend NGAY trước khi viết report, không chờ M3 xong; tiếp gửi hash lead/frontend, báo voice phần Cài đặt liên quan.
+- Diff/show đạt, worktree sạch,0đ; không sửa code/test/API/GPU/877x/Firefox. Tiếp chờ hash sửa R08 và hash tích hợp cuối để rà đúng chỗ, không mở việc mới. Kiểm docs: git show --check 7acea6d.
 
 ## Day_basis xong — fe0686b; mini R06/R07 đóng ở mức mã
 
