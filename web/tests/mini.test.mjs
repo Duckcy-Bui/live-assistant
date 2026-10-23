@@ -60,6 +60,14 @@ test('tiêu đề theo ưu tiên ui-copy 26: mất kết nối / dừng / trần
   assert.equal(tieuDe(null), 'Mất kết nối với cửa sổ chính');
   assert.equal(tieuDe({ ...ST, ket_noi: false, het_tien: true, nghe: 'tam_dung' }), CHU.matKetNoi);
   assert.equal(tieuDe({ ...ST, phien: 'da_dung' }), CHU.daDung);
+  // R03 (la-po): mất kết nối khi phiên đã dừng / chưa bắt đầu không nói "Phiên vẫn bật"
+  for (const phien of ['da_dung', 'chua_bat_dau']) {
+    const t = tieuDe({ ...ST, phien, ket_noi: false });
+    assert.equal(t, 'Mất kết nối. Đang thử kết nối lại…');
+    assert.doesNotMatch(t, /vẫn bật/);
+    assert.ok(moTa({ st: chuanTrangThai({ ...ST, phien, ket_noi: false }), mat: false }).nghe.tat);
+  }
+  assert.equal(tieuDe({ ...ST, ket_noi: false }), 'Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…');
   assert.equal(tieuDe({ ...ST, phien: 'chua_bat_dau' }), 'Chưa bắt đầu');
   assert.equal(tieuDe({ ...ST, het_tien: true, nghe: 'tam_dung' }), CHU.hetTien);
   assert.equal(tieuDe({ ...ST, nghe: 'tam_dung' }), 'Đã tạm dừng nghe');
@@ -220,6 +228,8 @@ test('moCuaSoNho dùng window.open dạng popup, tên theo kênh; không gọi d
   assert.deepEqual(moCuaSoNho('S 1', { w }), { closed: false });
   assert.deepEqual(goi, [['mini.html?sid=S%201', 'la-mini-S1', 'popup,width=380,height=260']]);
   assert.equal(moCuaSoNho('S', { w: {} }), null, 'không có window.open thì trả null');
+  assert.match(CHU.khongMoDuoc, /^Chưa mở được cửa sổ thu gọn\./);
+  assert.doesNotMatch(CHU.khongMoDuoc, /bị chặn/, 'null chưa chứng minh bị chặn');
 });
 
 test('mini.html: đủ id, chữ ≥ 14px, màu qua biến, Hủy có tên "Hủy câu trả lời", nút ≥ 44px', () => {

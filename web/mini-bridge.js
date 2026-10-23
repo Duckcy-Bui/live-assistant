@@ -13,10 +13,13 @@ export const tenKenh = (sid) => `la-mini-${String(sid ?? '').replace(/[^\w-]/g, 
 // ---------- chữ hiển thị (ui-copy 26 "Thu gọn nổi" + "Dải trạng thái"); chung cho trang chính và cửa sổ nhỏ ----------
 export const CHU = {
   matCuaSoChinh: 'Mất kết nối với cửa sổ chính',
-  matKetNoi: 'Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…',
+  matKetNoi: 'Mất kết nối. Phiên vẫn bật, đang tự kết nối lại…',          // chỉ khi phiên đang chạy
+  matKetNoiKhongPhien: 'Mất kết nối. Đang thử kết nối lại…',              // phiên đã dừng / chưa bắt đầu (la-po R03)
   daDung: 'Đã dừng phiên. Bấm Bắt đầu để mở lại.',
   chuaBatDau: 'Chưa bắt đầu',
-  hetTien: 'Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.',   // nháp, chờ la-po
+  hetTien: 'Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.',   // la-po chốt b6639f7
+  // trang chính hiện khi moCuaSoNho trả null (la-po b6639f7); null chưa chứng minh bị chặn nên không nói nguyên nhân
+  khongMoDuoc: 'Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính.',
   tamDungNghe: 'Đã tạm dừng nghe',
   noiChen: 'Bạn vừa nói chen',
   dangNoi: 'Đang nói',
@@ -43,7 +46,8 @@ export function catCau(cau, toiDa = CAU_TOI_DA) {
 // "Bạn vừa nói chen" chỉ khi có sự kiện đúng lượt và đang dùng tai nghe; dùng loa không bao giờ hiện.
 export function tieuDe(st) {
   if (!st) return CHU.matCuaSoChinh;
-  if (st.ket_noi === false) return CHU.matKetNoi;
+  // Chỉ nói "Phiên vẫn bật" khi phiên đang chạy (la-po R03).
+  if (st.ket_noi === false) return st.phien === 'dang_chay' ? CHU.matKetNoi : CHU.matKetNoiKhongPhien;
   if (st.phien === 'da_dung') return CHU.daDung;
   if (st.phien !== 'dang_chay') return CHU.chuaBatDau;
   if (st.het_tien) return CHU.hetTien;
