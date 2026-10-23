@@ -422,3 +422,4 @@
 - 18:12 giao: qa kiểm trước gộp la-ui 33dd7e7; po đối chiếu user-guide với PiP.
 - 18:13 po: 33dd7e7 app.js chưa nối moThuGon; frontend WIP đã nối nhưng thiếu chặn daDong (495c41a) + chống bấm 2 lần → đã báo. QA chờ hash mới cho phần Thu gọn.
 - 18:14 po user-guide a4139dc (pin 33dd7e7, nút còn popup); gộp cùng la-ui sau hash frontend.
+- 18:15 po: invite UI-L53 không lệch theo 33dd7e7 (chỉ dòng nguồn ghi 27345d1); ghi ở ui-l53-ready-note.
