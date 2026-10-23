@@ -339,3 +339,7 @@
 - 23:34 A2 (a)+báo cáo 9115775. Việc sáng: đọc lại 5 câu, nút 2b, pin 30'.
 - 23:35 viết docs/spike/android-stt-options.md (offline)
 - 23:36 android-stt-options 41de5be. Chờ việc.
+- 23:36 thêm nút thử EXTRA_BIASING_STRINGS ở A2 (offline)
+- 23:38 A2 nút 2c biasing 9944b3d. Chờ việc / sáng mai đo.
+- 23:38 A3 PhienNghe (offline)
+- 23:40 A3 PhienNghe d427cfc (24 tests 0 fail). Chờ việc.

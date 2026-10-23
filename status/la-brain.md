@@ -364,3 +364,7 @@
 - 2026-10-23T23:26:49+07:00 START A3 Kotlin: la-brain-android-a3 từ a9f30f1, gói vn.live.assistant.brain; ledger/caps/reconcile/prompt, JVM vectors v1 trước, v2 khi QA đạt. Không mạng/key/Keystore/INTERNET/ADB.
 
 - 2026-10-23T23:36:32+07:00 DONE A3 lõi Kotlin JVM mốc1 a56a659a251b4bd62c036fd4452805c029c8d225, nhánh la-brain-android-a3 từ a9f30f1. 36vector v1+10invariant=46PASS, Gradleoffline10s. Ledger/caps5000ngày7000giờ/giá/đối soát/prompt; SQLite compile chưa Android runtime. V2 chờ QA. KhôngAPI/GPU/ADB/INTERNET/Keystore.
+
+- 2026-10-23T23:37:55+07:00 REVIEW RECEIVED A3 a56a659: frontend báo build scope ĐẠT; detached offline clean assembleDebug testDebugUnitTest 50/50 (46brain+4DoKhung), APK/runtime classpath không Gson/vector/README, manifest không đổi/khôngINTERNET. Đây là bằng chứng frontend báo, brain không chạy lại. sourceSets mặc định thừa nhưng không chặn; giữ nguyên commit.
+
+- 2026-10-23T23:42:17+07:00 START A3 stream theo lead23:39: Kotlin HttpURLConnection/SSE, inject fixture key, local HTTP server JVM ephemeral127.0.0.1; reserve→usage settle/unknown, detach+drain L36. Không INTERNET/realkey/API/ADB/GPU. QA c7c831f đãđóngv2, đangbổsung38JVM.
