@@ -2,7 +2,7 @@
 
 **T5.80 — chưa chạy; dự kiến 10–15 phút.** Đã soát theo **main `2c40e9a`, ngày 23/10/2026**; QA chuẩn bị trước, không bỏ thẻ/cắt câu để ép đủ giờ. **Không đọc lại WER: đã đạt 9,5%.** Chỉ bắt đầu khi lead xác nhận bản chạy, các bản sửa T5.74/T5.76/T5.79/la-post-g2 đã kiểm, GO và trần tiền riêng. T5.82 đã có trong main được soát, nhưng chưa chứng minh đo loa/micro thật. **Phần đánh dấu thẻ T5.83 dưới bước 5 là nháp, chưa phải tính năng đã có.** Kịch bản không cấp quyền chạy thử.
 
-1. **QA chuẩn bị.** Tạo thư mục mới `data/acceptance/g2-retake-<mốc>/` quyền **0700**, tệp rỗng `hoi-thoai.txt` quyền **0600**; không ghi đè buổi cũ. Đặt [30 thẻ/đáp án](../../tests/fixtures/g2/owner-turns.csv) và bảng đánh dấu ngoài cửa sổ chia sẻ. Ghi hash app/config/bộ mẫu; chụp usage-before mới theo [kịch bản đầy đủ](g2-owner-session.md). Dự trù **30 thẻ + 2 câu phụ con trỏ + 2 nghĩ kỹ + 1 câu thử Hủy**.
+1. **QA chuẩn bị.** Tạo thư mục mới `data/acceptance/g2-retake-<mốc>/` quyền **0700**, tệp hội thoại rỗng quyền **0600** (`hoi-thoai.json` cho nháp T5.83; hiện tại chép chữ vào `hoi-thoai.txt`); không ghi đè buổi cũ. Đặt [30 thẻ/đáp án](../../tests/fixtures/g2/owner-turns.csv) và bảng đánh dấu ngoài cửa sổ chia sẻ. Ghi hash app/config/bộ mẫu; chụp usage-before mới theo [kịch bản đầy đủ](g2-owner-session.md). Dự trù **30 thẻ + 2 câu phụ con trỏ + 2 nghĩ kỹ + 1 câu thử Hủy**.
 
 2. **Kiểm micro 50%.** Xác nhận đúng micro, ghi `capture_volume`; giữ thiết bị/vị trí. **Tắt máy chủ app trước khi đo click.** Không đọc WER lại.
 
@@ -18,9 +18,9 @@
 
 5. **Hỏi đủ 30 thẻ trong một phiên khoảng 10 phút.** Theo đúng ảnh/`previous_image`/`setup` của CSV. Ngay mỗi câu, QA đánh dấu mã **vừa hỏi**, giờ và **SID + turn thật**; kiểm trước khi qua thẻ tiếp. Chưa có turn thì để chờ, **không đoán theo thứ tự**. Câu hỏi thêm ghi riêng; chỉ đặt mapping `confirmed=true` sau đối chiếu. Chờ trợ lý nói xong; ghi cách gửi: im lặng/xong/hết/Enter/Space.
 
-   **Nháp thay bước 5 khi T5.83 được gộp và lead xác nhận sẵn sàng — chưa áp dụng:** mở trang app với `?do_g2=1`. QA chuẩn bị mã buổi; **chủ dự án chọn mã thẻ rồi bấm “Xác nhận thẻ” trước khi nói**, đợi xác nhận thành công khớp yêu cầu đang gửi. Chưa có xác nhận/lỗi thì chưa hỏi; không đọc mã thẻ vào micro. Sau đó hỏi đúng thẻ, chờ nói xong; QA kiểm nhãn đã chụp vào **SID/turn thật**, mới tích bảng. Chọn thẻ sau không đổi nhãn lượt đã mở; trang không tự chuyển thẻ. Hỏi lại phải có mã lần hỏi (`card_attempt_id`) mới. Mất kết nối, welcome mới hoặc phiên mới thì chọn/xác nhận lại trước câu tiếp. Mã/đáp án phải ở ngoài cửa sổ viewer, không vào prompt.
+   **Nháp T5.83, theo lead chốt 15:13 — chỉ áp dụng sau gộp/kiểm:** mở trang app với `?do_g2=1`. QA chuẩn bị mã buổi; **chủ dự án chọn mã trong nhóm “30 thẻ chính”, bấm “Xác nhận thẻ” trước khi nói**, đợi xác nhận thành công khớp yêu cầu; kiểm **“Câu tiếp: <nhãn>”** rồi hỏi. Không đọc mã vào micro. Nhãn **chỉ dùng một lần**: lúc bắt đầu nói (`speech_start`), máy chủ gắn vào SID/turn rồi bỏ nhãn chờ; các bản soạn lại của cùng lượt vẫn giữ nhãn đó. QA kiểm lượt đã nhận nhãn rồi mới tích bảng. Câu tiếp phải xác nhận mới; không tự chuyển thẻ. **Lượt bị bỏ/hỏi lại:** giữ bản cũ, chọn/xác nhận lại với `card_attempt_id` mới. Mất kết nối/welcome mới/phiên mới cũng xác nhận lại. Chọn nhầm trước khi nói thì bấm **Bỏ nhãn**, đợi ACK mới coi đã bỏ; không đổi nhãn lịch sử. Mã/đáp án nằm ngoài viewer, không vào prompt.
 
-   **UNMARKED = chưa có nhãn:** giữ lượt và số đo/tiền có được, **chưa chấm theo thẻ**, không đoán từ thứ tự hay nội dung. Không cộng vào số thẻ đủ/đúng, không tự đánh sai nội dung; còn thiếu thì chưa đủ 30 thẻ. Nhãn xung đột hoặc nhiều lượt chung một marker/attempt phải để QA xác minh, không chọn lượt đẹp nhất. [Bảng lệch và điểm cần chốt với lead/QA](t5.83-card-mark-draft.md) gồm cả cách ghi các lượt phụ, hiện chưa được contract giải quyết đủ.
+   **UNMARKED = chưa có nhãn:** giữ lượt và số đo/tiền có được, **chưa chấm theo thẻ**, không đoán từ thứ tự hay nội dung. Không cộng vào số thẻ đủ/đúng, không tự đánh sai nội dung; còn thiếu thì chưa đủ 30 thẻ. Nhãn xung đột hoặc nhiều lượt chung một marker/attempt phải để QA xác minh, không chọn lượt đẹp nhất. [Bản chốt lượt phụ và các phần cần kiểm khi gộp](t5.83-card-mark-draft.md); [câu chữ mục 25](ui-copy.md#25-đánh-dấu-thẻ-nghiệm-thu-g2-t583).
 
    | Vòng | QA đánh dấu từng thẻ đã hỏi và đã gắn lượt |
    |---|---|
@@ -30,13 +30,21 @@
 
 6. **Ở C, kiểm con trỏ X→Y→X.** Tại **R1-C**, rê tới **X = Tạm dừng nhìn** trong ảnh, hỏi câu C. Chờ xong, rê sang **Y = Bắt đầu**, hỏi vị trí; rồi về **X**, hỏi lại. Hai câu sau là **lượt phụ**, ghi SID/turn/đáp án riêng, không lấp thẻ khác. Giữ nội dung yên, không bấm nút; QA kiểm khung mới và lời đáp cả ba vị trí. Mũi tên vàng vẽ sẵn không phải con trỏ thật; `with_frame=true` không chứng minh ảnh mới. **R2-C/R3-C** vẫn theo CSV.
 
+   **Nháp T5.83:** câu đầu chọn thẻ chính **R1-C**; hai câu sau chọn **Lượt phụ → Con trỏ sang Y (sau R1-C)** (`cursor_y`) rồi **Con trỏ về lại X (sau R1-C)** (`cursor_x_return`). Mỗi câu xác nhận riêng, đợi ACK trước nói; sau bấm trên app phải đưa con trỏ trở đúng đích trong viewer. Không dùng lại nhãn R1-C, không cộng lượt phụ vào 30 thẻ.
+
 7. **QA ghi độ trễ L-21:** **`playback_start_ms − turn_final_ms + device_roundtrip_ms`**, ghép mapping đúng với log và click. Giữ thêm số từ `speech_end_ms`, lượt chậm/mất câu, nhãn đo thật/ước tính/thiếu và độ bất định căn giờ. Không cộng outputLatency lần nữa; thiếu click hợp lệ thì số `final→playback` chưa phải L-21.
 
 8. **Thêm 2 lượt nghĩ kỹ.** Dùng ảnh/đáp án B chọn trước: một câu **“Nghĩ kỹ…”**, một câu **“Nghĩ kĩ…”**, kết thúc bằng xong/hết. QA ghi riêng, kiểm chữ nhận được/model thực và L-21 **≤10 giây**; không trộn vào 30 lượt thường **≤6 giây**.
 
+   **Nháp T5.83:** lần lượt chọn lượt phụ **Nghĩ kỹ** (`think_ky`) và **Nghĩ kĩ** (`think_ki`); xác nhận/đợi ACK trước từng câu. Vẫn phải nói lời yêu cầu nghĩ kỹ/kĩ; nhãn đo không tự chọn model hoặc sửa prompt.
+
 9. **Tạm dừng / Hủy / Dừng.** Tạm dừng nghe, nói câu mẫu: không thành yêu cầu; tiếp tục nghe. Tạm dừng nhìn, đổi ảnh: không gửi khung mới; tiếp tục rồi kiểm khung mới. Hỏi **một câu phụ**, khi trợ lý nói bấm **Hủy câu trả lời/Esc**: ngừng lời, giữ phiên. Cuối cùng **Dừng phiên**: dừng nghe/nhìn/phát/chia sẻ, chặn gọi mới. QA ghi mốc/lỗi; không cắt câu của 30 thẻ để thử Hủy.
 
+   **Nháp T5.83:** chọn **Lượt phụ → Thử Hủy câu trả lời** (`cancel`), xác nhận/đợi ACK rồi mới hỏi câu để thử Esc. Chọn mục này chỉ gắn nhãn, không tự hủy. Trước câu thử lúc tạm dừng nghe, bảo đảm không còn nhãn chờ: nếu cần bấm **Bỏ nhãn** và đợi ACK. **Bỏ nhãn khác Hủy câu trả lời/Dừng phiên**; không xóa nhãn của lượt đã mở.
+
 10. **Giữ hội thoại trước khi đóng trang.** Chủ dự án chép mục **Hội thoại** vào `hoi-thoai.txt` đã chuẩn bị; QA kiểm lại quyền **0600**. Giữ lời hai bên, dấu bị ngắt và lượt lỗi. Bảng mã thẻ/SID/turn lưu riêng. **Chỉ lưu trong máy, không commit hoặc gửi chat công khai.** Log turns không có chữ nên không thay hội thoại; thiếu lời để chấm thì độ đúng **UNRUN**.
+
+   **Nháp T5.83:** thay thao tác chép chữ bằng nút **Chép hội thoại (JSON)**, dán nguyên vào `hoi-thoai.json` **QA đã tạo sẵn, file thường 0600, không symlink**, rồi lưu. Chủ dự án chủ động bấm; QA kiểm quyền và ghim hash, không ghi đè buổi cũ. Giữ SID/turn/role/text và nhãn thẻ/lượt phụ; user lấy bản final, assistant lấy `assistant_done.text`, không thay bằng stream hoặc viết nốt câu bị ngắt. Chữ đã chép không chứng minh loa phát đủ: QA đối chiếu ACK/mốc/lỗi riêng. Nếu clipboard lỗi và trang hiện ô JSON chọn sẵn, bấm **Ctrl+C** rồi dán/lưu; giữ trang mở tới khi kiểm file. Không text vào log vận hành/commit. QA đã báo tạo tệp cho buổi dự kiến `data/acceptance/g2-retake-20261023-151617/hoi-thoai.json`; xác nhận lại đúng buổi trước dùng.
 
 11. **QA chốt sau buổi.** Đợi request đã gửi đọc xong ở nền, chụp usage-after, đối soát **±10% gồm cả unknown/khoản giữ chỗ**. Lưu mapping/log/calibration/hội thoại, điền [g2-result.md](g2-result.md), G2-01..05. Thiếu thẻ/thiết bị/tiền thì ghi phần thiếu, hẹn tiếp. WER giữ 9,5%; 30 thẻ Chung không thay bộ 20 hướng dẫn bốn hồ sơ và 10 giới hạn riêng.
 

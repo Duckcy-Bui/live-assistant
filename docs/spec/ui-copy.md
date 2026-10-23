@@ -753,3 +753,64 @@ Khi `[brain.fallback_provider].enabled=false`, không thêm câu “Dự phòng 
 Lời nhắc chỉ mô tả phạm vi hình **khi được gửi theo trạng thái nhìn/quyền hiện có**; không có nghĩa mọi khung video được gửi liên tục, không tự bật nhìn hoặc gọi model. Nguồn monitor vẫn dùng được nếu người dùng giữ lựa chọn; không tự đóng track, đổi nguồn hoặc mở hộp thoại để ép chọn cửa sổ. Gợi ý thử cả màn hình khi kiểm con trỏ ở mục 14 không bỏ qua lời nhắc riêng tư này.
 
 Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ảnh thu nhỏ/tiêu đề đúng cửa sổ; tránh hình toàn desktop hoặc **Màn hình / Screen / Entire Screen**. Nhãn có thể khác theo ngôn ngữ. Xem [hướng dẫn dùng](user-guide.md#chọn-một-cửa-sổ-trong-hộp-thoại-gnome) và [bước chọn nguồn G2](g2-owner-session.md#chọn-đúng-một-cửa-sổ-mẫu-trong-hộp-thoại-gnome). Không nói kịch bản đã thử cửa sổ riêng khi thực tế dùng monitor. Lần soạn này không mở Firefox/portal, không chụp màn hình cá nhân hoặc thử nguồn thật.
+
+## 25. Đánh dấu thẻ nghiệm thu G2 (T5.83)
+
+**Chốt lời theo lead 15:13 và nháp frontend 15:15 ngày 23/10/2026.** Chỉ hiện khi **`?do_g2=1`**, mặc định ẩn. Cách làm đã chốt; **chưa coi T5.83 đã gộp hoặc chạy thật**. Nhãn đo không vào prompt/ảnh chia sẻ, không tự đổi model, gửi câu hỏi, Hủy hoặc Dừng phiên.
+
+| Vị trí/điều kiện | Câu chốt |
+|---|---|
+| Tiêu đề | Đánh dấu thẻ G2 |
+| Hướng dẫn | Chọn thẻ hoặc lượt phụ, bấm “Xác nhận thẻ”, chờ xác nhận rồi mới hỏi. Không đọc mã thẻ thành tiếng. Mỗi lần xác nhận chỉ gắn cho một câu hỏi. |
+| Nhãn ô chọn | Thẻ hoặc lượt phụ |
+| Hai nhóm | 30 thẻ chính / Lượt phụ |
+| Mã buổi | Mã buổi: {run_id} |
+| Ba nút | Xác nhận thẻ / Bỏ nhãn / Chép hội thoại (JSON) |
+| Tooltip Bỏ nhãn | Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên. |
+| Ghi chú chép | Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ. |
+| Chưa có nhãn chờ / nhãn vừa dùng hết | Chưa đánh dấu |
+| Gợi ý khi chưa có nhãn | Câu hỏi lúc này sẽ không có nhãn. Chọn thẻ hoặc lượt phụ rồi bấm “Xác nhận thẻ” trước khi hỏi. |
+| Đang chờ ACK đặt nhãn | Đang xác nhận {nhãn}… Chưa hỏi câu tiếp. |
+| ACK đặt nhãn thành công — dòng cố định | Câu tiếp: {nhãn} |
+| Báo xác nhận thành công | Đã xác nhận {nhãn} (lần {n}). Bây giờ hãy hỏi. |
+| Ô chọn khác nhãn đã xác nhận | Đang chờ hỏi {nhãn cũ}. Bấm “Xác nhận thẻ” để chuyển sang {nhãn mới}. |
+| Đã nhận `card_turn` đúng phiên/lượt | Đã gắn {nhãn} (lần {n}) cho lượt {turn}. Xác nhận thẻ hoặc lượt phụ trước câu tiếp. |
+| Lượt mang nhãn bị bỏ | Lượt {turn} mang {nhãn} đã bị bỏ. Chọn {nhãn} và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại. |
+| Đang chờ ACK clear | Đang bỏ nhãn… Chưa hỏi câu tiếp. |
+| ACK clear thành công | Đã bỏ nhãn. Câu hỏi tiếp theo sẽ không có nhãn. |
+| Mất kết nối | Đã bỏ xác nhận vì mất kết nối. Kết nối lại rồi chọn thẻ và xác nhận lại trước khi hỏi. |
+| Welcome/kết nối mới | Đã bỏ xác nhận vì kết nối lại. Chọn thẻ và xác nhận lại trước khi hỏi. |
+| Phiên mới | Phiên mới bắt đầu. Chọn thẻ và xác nhận lại trước khi hỏi. |
+| Phiên dừng | Phiên đã dừng. Bấm “Bắt đầu”, rồi chọn thẻ và xác nhận lại trước khi hỏi. |
+| Chưa kết nối, chưa gửi yêu cầu | Chưa kết nối máy chủ nên chưa xác nhận được thẻ. |
+| ACK đặt nhãn trả lỗi | Chưa xác nhận được {nhãn}. |
+| ACK clear trả lỗi | Chưa bỏ được nhãn. Chưa hỏi câu tiếp. |
+| Không nhận ACK đặt nhãn / hết thời gian chờ | Chưa nhận được xác nhận, chưa chắc nhãn đã được đặt. Chưa hỏi câu tiếp. |
+| Không nhận ACK clear / hết thời gian chờ | Chưa nhận được xác nhận đã bỏ nhãn. Chưa hỏi câu tiếp. |
+| Gợi ý cho `session_stopped` | Phiên đã dừng. Bấm “Bắt đầu” rồi xác nhận lại. |
+| Gợi ý khi máy chủ trả `duplicate_request` | Yêu cầu này bị trùng. Xác nhận lại với một lần mới trước khi hỏi. |
+| Mã lỗi khác/không biết | Dữ liệu đánh dấu chưa hợp lệ. Chưa hỏi câu tiếp; nhờ QA kiểm tra. |
+| Clipboard thành công | Đã chép {n} mục hội thoại (JSON). Dán vào tệp QA đã tạo sẵn; chỉ lưu trong máy. |
+| Không có dữ liệu để chép | Chưa có lượt nào để chép. |
+| Clipboard lỗi và đã hiện ô JSON chọn sẵn | Chưa chép tự động được. Bấm Ctrl+C để chép phần đã chọn, rồi dán vào tệp QA đã tạo sẵn. |
+| Không chuẩn bị được JSON | Chưa chuẩn bị được hội thoại để chép. Giữ trang mở và nhờ QA hỗ trợ. |
+
+Tên lượt phụ dùng nguyên văn:
+
+| `auxiliary_id` | Tên trong ô chọn |
+|---|---|
+| `cursor_y` | Con trỏ sang Y (sau R1-C) |
+| `cursor_x_return` | Con trỏ về lại X (sau R1-C) |
+| `think_ky` | Nghĩ kỹ |
+| `think_ki` | Nghĩ kĩ |
+| `cancel` | Thử Hủy câu trả lời |
+
+`{nhãn}` là **“thẻ R1-A”** đến **“thẻ R3-J”**, hoặc **“lượt phụ {tên ở bảng trên}”**; ví dụ **“Câu tiếp: thẻ R1-A”**. Chỉ lấy từ danh sách được phép, không chèn lỗi máy chủ/nội dung người dùng vào nhãn. `{n}` ở câu xác nhận/gắn nhãn là số lần xác nhận của thẻ/lượt phụ, không thay `card_attempt_id` trong dữ liệu QA. `{n}` ở câu chép là số phần tử `messages`, không phải số dòng vật lý JSON hoặc số thẻ đạt.
+
+**Đúng mốc mới báo đúng lời:** đặt nhãn chỉ thành công khi `card_mark_result` khớp request đang chờ, `ok=true` và có `marker_id`; clear cần ACK khớp, `ok=true`, `marker_id=null`. ACK cũ/khác request không chuyển sang sẵn sàng. Đổi ô chọn không tự đặt nhãn. Thiếu ACK không suy yêu cầu chưa tới máy chủ hoặc tiếp tục mời nói theo trạng thái cũ. Chỉ dùng câu lỗi trùng khi máy chủ thực sự trả `duplicate_request`: plan cho phép gửi lại kết quả khi trạng thái còn khớp, và không hồi sinh nhãn đã dùng.
+
+Sau `speech_start`, nhãn chờ dùng hết: hiện **Chưa đánh dấu** cho câu tiếp, giữ nhãn trên đúng lượt đã nhận; revision cùng lượt không tiêu thụ lần nữa. Lượt bị bỏ không tự gắn lại; xác nhận mới tạo attempt mới. Không đoán lý do “chưa nghe rõ” nếu chỉ biết lượt bị bỏ. Bỏ nhãn không xóa lịch sử/tiền. **UNMARKED** là thiếu nhãn để chấm theo thẻ, không tự đánh sai nội dung hoặc cộng vào 30 thẻ; năm lượt phụ cũng không cộng vào 30 thẻ.
+
+Chỉ báo đã chép sau clipboard thành công; hiện ô JSON chọn sẵn thì hướng dẫn Ctrl+C, không báo đã chép. Không tự lưu file/chmod hoặc text vào log vận hành. Chủ dự án dán vào file 0600 QA tạo sẵn; chép không chứng minh câu trợ lý đã phát đủ. **Không hướng dẫn tải lại/đóng trang khi lỗi đánh dấu**, vì hội thoại còn trong RAM. [Kịch bản nháp](g2-retake.md), [bản chốt/cần kiểm](t5.83-card-mark-draft.md).
+
+**Ca kiểm lời khi triển khai:** đặt/clear thành công, ACK sai/mất, đổi lựa chọn chưa xác nhận, speech_start rồi revision, STT loại rồi hỏi lại, kết nối lại, đủ năm loại phụ, UNMARKED, chép thành công/rỗng/clipboard bị chặn. Lần soạn này chỉ docs, chưa chạy các ca; **0đ**.
