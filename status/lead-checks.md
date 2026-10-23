@@ -620,3 +620,4 @@
 - 10-24 00:00 qa: R1/R2 đóng (36 PASS), P2 mới khoá 99dd68d (tiepTuc vào nghe không lấy khoá) → voice sửa, frontend pick lại.
 - 10-24 00:01 qa tái hiện P2 khoá 99dd68d (PhienNghe.kt:89-97) → chờ voice. brain stream Kotlin 0f0a948 (107 JVM) → frontend review phía dùng, qa review sâu sau.
 - 10-24 00:02 voice sửa P2 khoá a4ae040 (33/0) → qa kiểm, frontend pick vào APK sáng.
+- 10-24 00:03 frontend review stream 0f0a948: nối được; V1 sentAt trước connect (lỗi kết nối thành unknown) → lead chốt connect trước, lỗi trước body = 0 final; V2 bảng mã lỗi + StartRejected; T1/T3 docs → brain.
