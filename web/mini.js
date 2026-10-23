@@ -2,8 +2,9 @@
 // mini-bridge.js và gửi lệnh; không mở WebSocket, không tạo phiên. Mất trang chính thì báo và khoá nút.
 import { taoDich, tieuDe, catCau, chuTien, chuHoSo, sacThai, CHU } from './mini-bridge.js';
 
-// Mô tả màn hình (thuần, test bằng node): chữ và trạng thái nút từ {st, mat}.
-export function moTa({ st, mat }) {
+// Mô tả màn hình (thuần, test bằng node): chữ và trạng thái nút từ {st, mat, cho}. cho: lệnh đang chờ ack, nút của
+// lệnh đó khoá tới khi có ack để bấm hai lần không gửi hai lệnh.
+export function moTa({ st, mat, cho = [] }) {
   if (mat || !st) {
     return { tieuDe: CHU.matCuaSoChinh, sacThai: 'canh-bao', cau: '', hoSo: '', tien: '',
       nghe: { chu: 'Tạm dừng nghe', tat: true }, nhin: { chu: 'Tạm dừng nhìn', tat: true },
@@ -11,7 +12,8 @@ export function moTa({ st, mat }) {
   }
   const chay = st.phien === 'dang_chay' && st.ket_noi !== false;
   const tamNghe = st.nghe === 'tam_dung';
-  return {
+  const doi = new Set(cho);
+  const m = {
     tieuDe: tieuDe(st),
     sacThai: sacThai(st),
     cau: catCau(st.cau),
@@ -22,6 +24,11 @@ export function moTa({ st, mat }) {
     huy: { tat: !chay || !['noi', 'noi_chen', 'chuan_bi'].includes(st.luot) },
     moRong: { tat: false },
   };
+  if (doi.has('listen_toggle')) m.nghe.tat = true;
+  if (doi.has('vision_toggle')) m.nhin.tat = true;
+  if (doi.has('interrupt')) m.huy.tat = true;
+  if (doi.has('expand')) m.moRong.tat = true;
+  return m;
 }
 
 function gan(doc, loc) {

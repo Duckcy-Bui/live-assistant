@@ -30,11 +30,18 @@ export const CHU = {
   biNgat: '(bị ngắt)',
 };
 
-// Trích câu: chữ thật, cắt ở ranh giới từ gần CAU_TOI_DA rồi thêm …; câu bị ngắt giữ "(bị ngắt)".
+// Trích câu (la-lead 17:38): chỉ CÂU ĐẦU TIÊN của câu trả lời, cắt ở dấu kết câu đầu tiên (. ! ? … có khoảng trắng
+// hoặc hết chữ phía sau, nên "3.5" không bị cắt); dài hơn CAU_TOI_DA thì cắt ở ranh giới từ rồi thêm …; câu bị ngắt
+// giữ "(bị ngắt)". Trang hiện tối đa hai dòng (mini.css).
+export function cauDau(text) {
+  const t = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
+  const m = /[.!?…]+(?=\s|$)/.exec(t);
+  return m ? t.slice(0, m.index + m[0].length) : t;
+}
+
 export function catCau(cau, toiDa = CAU_TOI_DA) {
-  const t = typeof cau?.text === 'string' ? cau.text.replace(/\s+/g, ' ').trim() : '';
-  if (!t) return CHU.chuaCoCau;
-  let s = t;
+  let s = cauDau(cau?.text);
+  if (!s) return CHU.chuaCoCau;
   if (s.length > toiDa) {
     const k = s.lastIndexOf(' ', toiDa - 1);
     s = `${s.slice(0, k > toiDa * 0.6 ? k : toiDa - 1).replace(/[\s,.;:]+$/, '')}…`;
@@ -101,24 +108,45 @@ export function chuanTrangThai(raw) {
   };
 }
 
+const sidHopLe = (sid) => typeof sid === 'string' && /^[\w-]{1,64}$/.test(sid);
+const chuoi = (x) => typeof x === 'string' && x.length > 0 && x.length <= 64;
+const NHO_LENH = 64;          // số lệnh gần nhất trang chính nhớ để chống lặp
+
 // ---------- trang chính: phát trạng thái, nhận lệnh ----------
 // layTrangThai(): object thô (chuanTrangThai sẽ lọc); lenh: {listen_toggle, vision_toggle, interrupt, expand} → hàm hiện có.
+// Mọi tin nhận phải có đúng sid của phiên (cả hello lẫn cmd). Lệnh có (client, id); cùng (client, id) gửi lại thì chỉ
+// trả lại ack cũ, không gọi hàm lần nữa (toggle không bị đảo hai lần).
 export function taoNguon({ sid, layTrangThai, lenh, Kenh = globalThis.BroadcastChannel, henGio = setInterval,
   huyHen = clearInterval, bayGio = () => Date.now() }) {
+  if (!sidHopLe(sid)) throw new Error('mini-bridge: sid không hợp lệ');
   const kenh = new Kenh(tenKenh(sid));
   let seq = 0;
+  const daXu = new Map();     // `${client}:${id}` → ack (hoặc Promise khi đang chạy)
   const phat = () => kenh.postMessage({ type: 'state', v: PHIEN_BAN, sid, seq: ++seq, at_ms: bayGio(),
     state: chuanTrangThai(layTrangThai()) });
+  const ack = (data, ok, code) => ({ type: 'ack', v: PHIEN_BAN, sid, client: data.client, id: data.id, cmd: data.cmd, ok,
+    ...(code ? { code } : {}) });
   kenh.onmessage = async ({ data }) => {
-    if (data?.v !== PHIEN_BAN) return;
+    if (data?.v !== PHIEN_BAN || data.sid !== sid) return;
     if (data.type === 'hello') { phat(); return; }
-    if (data.type !== 'cmd' || !LENH.includes(data.cmd) || typeof lenh?.[data.cmd] !== 'function') {
-      if (data.type === 'cmd') kenh.postMessage({ type: 'ack', v: PHIEN_BAN, id: data.id, ok: false, code: 'unsupported' });
+    if (data.type !== 'cmd' || !chuoi(data.client) || !chuoi(data.id)) return;
+    const khoa = `${data.client}:${data.id}`;
+    if (daXu.has(khoa)) {
+      const cu = await daXu.get(khoa);
+      kenh.postMessage(cu);
       return;
     }
-    let ok = true;
-    try { await lenh[data.cmd](); } catch { ok = false; }
-    kenh.postMessage({ type: 'ack', v: PHIEN_BAN, id: data.id, ok });
+    let xong;
+    daXu.set(khoa, new Promise((r) => { xong = r; }));
+    if (daXu.size > NHO_LENH) daXu.delete(daXu.keys().next().value);
+    let tra;
+    if (!LENH.includes(data.cmd) || typeof lenh?.[data.cmd] !== 'function') tra = ack(data, false, 'unsupported');
+    else {
+      try { await lenh[data.cmd](); tra = ack(data, true); } catch { tra = ack(data, false, 'error'); }
+    }
+    daXu.set(khoa, tra);
+    xong(tra);
+    kenh.postMessage(tra);
     phat();
   };
   const hen = henGio(phat, NHIP_MS);
@@ -128,35 +156,57 @@ export function taoNguon({ sid, layTrangThai, lenh, Kenh = globalThis.BroadcastC
   };
 }
 
+const taoClient = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`)
+  .replace(/[^\w-]/g, '').slice(0, 64);
+
 // ---------- cửa sổ nhỏ: nhận trạng thái, gửi lệnh; mất trang chính thì báo ----------
+// ve({st, mat, cho}): cho = các lệnh đang chờ ack (nút tương ứng khoá tới khi có ack hoặc quá MAT_SAU_MS).
 export function taoDich({ sid, ve, Kenh = globalThis.BroadcastChannel, henGio = setInterval, huyHen = clearInterval,
-  bayGio = () => Date.now() }) {
-  const kenh = new Kenh(tenKenh(sid));
-  let cuoi = null;            // giờ nhận tin gần nhất
+  bayGio = () => Date.now(), client = taoClient(), khiAck = () => {} }) {
+  const hopLe = sidHopLe(sid);
+  const kenh = hopLe ? new Kenh(tenKenh(sid)) : null;
+  let cuoi = null;            // giờ nhận state gần nhất
   let st = null;
   let mat = true;
   let dem = 0;
-  const veLai = () => ve({ st: mat ? null : st, mat });
-  kenh.onmessage = ({ data }) => {
-    if (data?.v !== PHIEN_BAN || (data.sid !== undefined && data.sid !== sid)) return;
-    if (data.type === 'state') { st = chuanTrangThai(data.state); cuoi = bayGio(); mat = false; veLai(); }
-    else if (data.type === 'bye') { mat = true; veLai(); }
-  };
+  const cho = new Map();      // id → {cmd, at}
+  const veLai = () => ve({ st: mat ? null : st, mat, cho: [...new Set([...cho.values()].map((c) => c.cmd))] });
+  const hetHan = () => cuoi === null || bayGio() - cuoi > MAT_SAU_MS;
+  if (kenh) {
+    kenh.onmessage = ({ data }) => {
+      if (data?.v !== PHIEN_BAN || data.sid !== sid) return;           // bắt buộc đúng sid
+      if (data.type === 'state') { st = chuanTrangThai(data.state); cuoi = bayGio(); mat = false; veLai(); }
+      else if (data.type === 'bye') { mat = true; cuoi = null; veLai(); }
+      else if (data.type === 'ack' && data.client === client && cho.has(data.id)) {
+        const c = cho.get(data.id);
+        cho.delete(data.id);
+        khiAck({ id: data.id, cmd: c.cmd, ok: data.ok === true, code: data.code ?? null });
+        veLai();
+      }
+    };
+  }
   const kiem = () => {
-    if (!mat && (cuoi === null || bayGio() - cuoi > MAT_SAU_MS)) { mat = true; veLai(); }
+    let doi = false;
+    for (const [id, c] of cho) if (bayGio() - c.at > MAT_SAU_MS) { cho.delete(id); doi = true; }
+    if (!mat && hetHan()) { mat = true; doi = true; }
+    if (doi) veLai();
   };
   const hen = henGio(kiem, 500);
-  kenh.postMessage({ type: 'hello', v: PHIEN_BAN, sid });
+  kenh?.postMessage({ type: 'hello', v: PHIEN_BAN, sid, client });
   veLai();
   return {
+    client,
     gui(cmd) {
-      if (!LENH.includes(cmd) || mat) return null;
+      kiem();                                     // không tin cache: state quá MAT_SAU_MS thì không gửi
+      if (!kenh || !LENH.includes(cmd) || mat) return null;
       const id = `m${(++dem).toString(36)}`;
-      kenh.postMessage({ type: 'cmd', v: PHIEN_BAN, sid, id, cmd });
+      cho.set(id, { cmd, at: bayGio() });
+      kenh.postMessage({ type: 'cmd', v: PHIEN_BAN, sid, client, id, cmd });
+      veLai();
       return id;
     },
     kiem,
-    dong() { huyHen(hen); kenh.close(); },
+    dong() { huyHen(hen); kenh?.close(); },
   };
 }
 
@@ -164,6 +214,7 @@ export function taoDich({ sid, ve, Kenh = globalThis.BroadcastChannel, henGio = 
 // Firefox (giả thiết, xem docs/spike/t5.94-mini.md): chưa có document Picture-in-Picture cho trang; dùng cửa sổ phụ
 // window.open. Không gọi là "luôn nằm trên mọi ứng dụng".
 export function moCuaSoNho(sid, { w = globalThis.window } = {}) {
+  if (!sidHopLe(sid)) return null;
   const url = `mini.html?sid=${encodeURIComponent(sid)}`;
   return w?.open?.(url, tenKenh(sid), 'popup,width=380,height=260') ?? null;
 }

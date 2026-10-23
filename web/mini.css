@@ -1,4 +1,4 @@
-/* T5.94 cửa sổ thu gọn (tách từ mini.html: CSP style-src 'self' chặn <style> inline). */
+/* T5.94 cửa sổ "Thu gọn nổi" (L-53 artboard 4). File riêng vì CSP style-src 'self' chặn CSS nội tuyến. */
 :root {
   color-scheme: dark;
   --nen: #0B0D0F;

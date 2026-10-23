@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  tenKenh, catCau, tieuDe, chuTien, chuHoSo, sacThai, chuanTrangThai, taoNguon, taoDich, moCuaSoNho,
+  tenKenh, cauDau, catCau, tieuDe, chuTien, chuHoSo, sacThai, chuanTrangThai, taoNguon, taoDich, moCuaSoNho,
   CHU, CAU_TOI_DA, MAT_SAU_MS, NHIP_MS, PHIEN_BAN,
 } from '../mini-bridge.js';
 import { moTa } from '../mini.js';
@@ -44,7 +44,7 @@ test('trích câu ≤ 160 ký tự, cắt ở ranh giới từ, thêm …; giữ
   assert.equal(catCau(null), 'Chưa có câu trả lời.');
   assert.equal(catCau({ text: '  ' }), CHU.chuaCoCau);
   assert.equal(catCau({ text: 'Bấm Lưu.' }), 'Bấm Lưu.');
-  const dai = 'Bạn mở menu Tệp, chọn Xuất, rồi chọn định dạng PDF và bấm Lưu ở góc phải. '.repeat(5);
+  const dai = `${'Bạn mở menu Tệp, chọn Xuất, rồi chọn định dạng PDF và bấm Lưu ở góc phải, '.repeat(4)}xong.`;
   const c = catCau({ text: dai });
   assert.ok(c.length <= CAU_TOI_DA && c.endsWith('…'), c);
   assert.ok(dai.startsWith(c.slice(0, -1)), 'là đoạn đầu của câu thật');
@@ -54,6 +54,19 @@ test('trích câu ≤ 160 ký tự, cắt ở ranh giới từ, thêm …; giữ
   assert.equal(catCau({ text: 'Bạn bấm', interrupted: true }), 'Bạn bấm (bị ngắt)');
   const khongCach = catCau({ text: 'x'.repeat(400) });
   assert.equal(khongCach.length, CAU_TOI_DA);
+});
+
+test('câu đầu (la-lead 17:38): chỉ câu đầu tiên, cắt ở dấu kết câu đầu tiên; số thập phân không bị cắt', () => {
+  assert.equal(cauDau('Bấm Lưu. Rồi bấm Đóng.'), 'Bấm Lưu.');
+  assert.equal(catCau({ text: 'A. B.' }), 'A.');
+  assert.equal(cauDau('Chờ 3.5 giây nhé! Sau đó bấm tiếp.'), 'Chờ 3.5 giây nhé!');
+  assert.equal(cauDau('Bạn muốn lưu à? Mình chỉ cho.'), 'Bạn muốn lưu à?');
+  assert.equal(cauDau('Ừm… để mình xem.'), 'Ừm…');
+  assert.equal(cauDau('Chưa có dấu kết câu'), 'Chưa có dấu kết câu');
+  assert.equal(cauDau('  Dòng 1.\nDòng 2.  '), 'Dòng 1.');
+  assert.equal(catCau({ text: 'Bấm Lưu. Rồi bấm Đóng.', interrupted: true }), 'Bấm Lưu. (bị ngắt)');
+  // trang chính chỉ gửi câu đầu qua kênh
+  assert.equal(chuanTrangThai({ cau: { text: 'Câu một. Câu hai dài hơn nhiều.' } }).cau.text, 'Câu một.');
 });
 
 test('tiêu đề theo ưu tiên ui-copy 26: mất kết nối / dừng / trần tiền / tạm dừng nghe hơn trạng thái lượt', () => {
@@ -122,7 +135,7 @@ test('khứ hồi: hello → state; lệnh gọi đúng hàm của trang chính 
   const nguon = taoNguon({ sid: 'S1', layTrangThai: () => st, lenh, Kenh, ...c });
   const ve = [];
   const dich = taoDich({ sid: 'S1', ve: (x) => ve.push(x), Kenh, ...c });
-  assert.deepEqual(ve.at(-1), { st: null, mat: true }, 'chưa nghe gì: báo mất trang chính');
+  assert.deepEqual(ve.at(-1), { st: null, mat: true, cho: [] }, 'chưa nghe gì: báo mất trang chính');
   assert.equal(dich.gui('interrupt'), null, 'chưa nối thì không gửi lệnh');
   await xa();
   assert.equal(ve.at(-1).mat, false);
@@ -134,7 +147,7 @@ test('khứ hồi: hello → state; lệnh gọi đúng hàm của trang chính 
   await xa(); await xa();
   assert.deepEqual(goi, ['listen_toggle']);
   const ack = log.find((m) => m.data.type === 'ack' && m.data.id === id);
-  assert.deepEqual(ack.data, { type: 'ack', v: PHIEN_BAN, id, ok: true });
+  assert.deepEqual(ack.data, { type: 'ack', v: PHIEN_BAN, sid: 'S1', client: dich.client, id, cmd: 'listen_toggle', ok: true });
   assert.equal(ve.at(-1).st.nghe, 'tam_dung');
   assert.equal(moTa(ve.at(-1)).tieuDe, 'Đã tạm dừng nghe');
 
@@ -146,9 +159,125 @@ test('khứ hồi: hello → state; lệnh gọi đúng hàm của trang chính 
   assert.deepEqual(goi, ['listen_toggle', 'interrupt']);
   // lệnh lạ đến từ ngoài cũng bị từ chối, không gọi hàm nào
   const ngoai = new Kenh(tenKenh('S1'));
-  ngoai.postMessage({ type: 'cmd', v: PHIEN_BAN, sid: 'S1', id: 'x1', cmd: 'eval' }); await xa();
+  ngoai.postMessage({ type: 'cmd', v: PHIEN_BAN, sid: 'S1', client: 'c9', id: 'x1', cmd: 'eval' }); await xa();
   assert.equal(log.find((m) => m.data.id === 'x1' && m.data.type === 'ack').data.code, 'unsupported');
   nguon.dong(); dich.dong();
+});
+
+test('SID bắt buộc khớp ở cả hai chiều: lệnh/hello sai hoặc thiếu sid bị bỏ; state thiếu sid không mở khoá nút', async () => {
+  const { Kenh, log } = taoBus();
+  const c = dongHo();
+  const goi = [];
+  taoNguon({ sid: 'S1', layTrangThai: () => ST, lenh: { interrupt: () => goi.push('S1') }, Kenh, ...c });
+  const ngoai = new Kenh(tenKenh('S1'));
+  const daGuiState = () => log.filter((m) => m.data.type === 'state').length;
+  for (const sid of ['S2', undefined, '']) {
+    ngoai.postMessage({ type: 'cmd', v: PHIEN_BAN, sid, client: 'c', id: `i${sid}`, cmd: 'interrupt' });
+    ngoai.postMessage({ type: 'hello', v: PHIEN_BAN, sid });
+  }
+  await xa();
+  assert.deepEqual(goi, [], 'lệnh của S2 / thiếu sid trên kênh S1 không gọi interrupt của S1');
+  assert.equal(log.filter((m) => m.data.type === 'ack').length, 0);
+  assert.equal(daGuiState(), 0, 'hello sai sid không làm trang chính phát state');
+  // lệnh thiếu client hoặc id cũng bị bỏ
+  ngoai.postMessage({ type: 'cmd', v: PHIEN_BAN, sid: 'S1', id: 'i', cmd: 'interrupt' });
+  ngoai.postMessage({ type: 'cmd', v: PHIEN_BAN, sid: 'S1', client: 'c', cmd: 'interrupt' });
+  await xa();
+  assert.deepEqual(goi, []);
+
+  // chiều ngược: cửa sổ nhỏ S1 bỏ state thiếu/sai sid
+  const { Kenh: K2 } = taoBus();
+  const ve = [];
+  taoDich({ sid: 'S1', ve: (x) => ve.push(x), Kenh: K2, ...c });
+  const gia = new K2(tenKenh('S1'));
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, state: ST });
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S2', state: ST });
+  await xa();
+  assert.equal(ve.at(-1).mat, true, 'state thiếu/sai sid không mở khoá nút');
+  assert.ok(moTa(ve.at(-1)).huy.tat);
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S1', state: ST });
+  await xa();
+  assert.equal(ve.at(-1).mat, false);
+  // sid không hợp lệ
+  assert.throws(() => taoNguon({ sid: '', layTrangThai: () => ST, lenh: {}, Kenh, ...c }));
+  assert.throws(() => taoNguon({ sid: 'a b', layTrangThai: () => ST, lenh: {}, Kenh, ...c }));
+  const ve3 = [];
+  const d3 = taoDich({ sid: '', ve: (x) => ve3.push(x), Kenh, ...c });
+  assert.equal(ve3.at(-1).mat, true);
+  assert.equal(d3.gui('interrupt'), null);
+});
+
+test('hai cửa sổ nhỏ: client id riêng, cùng id lệnh vẫn chạy đủ; ack chỉ về đúng client; gửi lại cùng (client, id) không toggle hai lần', async () => {
+  const { Kenh, log } = taoBus();
+  const c = dongHo();
+  let nghe = 0;
+  taoNguon({ sid: 'S1', layTrangThai: () => ST, lenh: { listen_toggle: () => { nghe++; } }, Kenh, ...c });
+  const ack1 = [];
+  const ack2 = [];
+  const d1 = taoDich({ sid: 'S1', ve: () => {}, Kenh, ...c, khiAck: (a) => ack1.push(a) });
+  const d2 = taoDich({ sid: 'S1', ve: () => {}, Kenh, ...c, khiAck: (a) => ack2.push(a) });
+  assert.notEqual(d1.client, d2.client);
+  await xa();
+  const i1 = d1.gui('listen_toggle');
+  const i2 = d2.gui('listen_toggle');
+  assert.equal(i1, i2, 'id đếm riêng nên trùng; khoá chống lặp gồm cả client');
+  await xa(); await xa();
+  assert.equal(nghe, 2);
+  assert.deepEqual(ack1, [{ id: i1, cmd: 'listen_toggle', ok: true, code: null }]);
+  assert.deepEqual(ack2, [{ id: i2, cmd: 'listen_toggle', ok: true, code: null }]);
+  // gửi lại đúng (client, id): trả ack cũ, không gọi hàm lần nữa
+  const ngoai = new Kenh(tenKenh('S1'));
+  const lai = { type: 'cmd', v: PHIEN_BAN, sid: 'S1', client: d1.client, id: i1, cmd: 'listen_toggle' };
+  ngoai.postMessage(lai); ngoai.postMessage(lai);
+  await xa(); await xa();
+  assert.equal(nghe, 2, 'không toggle lần nữa');
+  const acks = log.filter((m) => m.data.type === 'ack' && m.data.client === d1.client && m.data.id === i1);
+  assert.equal(acks.length, 3);
+  assert.ok(acks.every((m) => m.data.ok === true && m.data.cmd === 'listen_toggle' && m.data.sid === 'S1'));
+  assert.equal(ack1.length, 1, 'ack lặp không gọi khiAck lần nữa');
+});
+
+test('lệnh đang chờ ack khoá nút của lệnh đó; quá 3,5 s không ack thì mở lại', async () => {
+  const { Kenh } = taoBus();
+  const c = dongHo();
+  let tha;
+  taoNguon({ sid: 'S1', layTrangThai: () => ST, lenh: { interrupt: () => new Promise((r) => { tha = r; }) }, Kenh, ...c });
+  const ve = [];
+  const d = taoDich({ sid: 'S1', ve: (x) => ve.push(x), Kenh, ...c });
+  await xa();
+  d.gui('interrupt');
+  assert.deepEqual(ve.at(-1).cho, ['interrupt']);
+  assert.equal(moTa(ve.at(-1)).huy.tat, true, 'bấm hai lần không gửi hai lệnh');
+  assert.equal(moTa(ve.at(-1)).nghe.tat, false);
+  await xa();
+  tha(); await xa(); await xa();
+  assert.deepEqual(ve.at(-1).cho, []);
+  // không có ack
+  const { Kenh: K2 } = taoBus();
+  const d2 = taoDich({ sid: 'S2', ve: (x) => ve.push(x), Kenh: K2, ...c });
+  const gia = new K2(tenKenh('S2'));
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S2', state: ST }); await xa();
+  d2.gui('vision_toggle');
+  assert.deepEqual(ve.at(-1).cho, ['vision_toggle']);
+  c.t += MAT_SAU_MS + 1;
+  gia.postMessage({ type: 'state', v: PHIEN_BAN, sid: 'S2', state: ST }); await xa();
+  d2.kiem();
+  assert.deepEqual(ve.at(-1).cho, []);
+});
+
+test('gui() kiểm hạn trực tiếp: quá 3,5 s không có state thì không gửi dù nhịp kiểm chưa chạy', async () => {
+  const { Kenh, log } = taoBus();
+  const c = dongHo();
+  const nguon = taoNguon({ sid: 'S1', layTrangThai: () => ST, lenh: { interrupt: () => {} }, Kenh, ...c });
+  const ve = [];
+  const d = taoDich({ sid: 'S1', ve: (x) => ve.push(x), Kenh, ...c });
+  await xa();
+  c.t += MAT_SAU_MS + 1;                     // 3501 ms, chưa gọi kiem()
+  assert.equal(d.gui('interrupt'), null);
+  assert.equal(log.filter((m) => m.data.type === 'cmd').length, 0);
+  assert.equal(ve.at(-1).mat, true);
+  nguon.phat(); await xa();
+  assert.ok(d.gui('interrupt'));
 });
 
 test('kênh khác phiên không lẫn: cửa sổ nhỏ của S2 không nhận trạng thái S1', async () => {
@@ -225,18 +354,21 @@ test('moCuaSoNho dùng window.open dạng popup, tên theo kênh; không gọi d
     open: (...a) => { goi.push(a); return { closed: false }; },
     get documentPictureInPicture() { throw new Error('không được chạm'); },
   };
-  assert.deepEqual(moCuaSoNho('S 1', { w }), { closed: false });
-  assert.deepEqual(goi, [['mini.html?sid=S%201', 'la-mini-S1', 'popup,width=380,height=260']]);
+  assert.deepEqual(moCuaSoNho('S-1', { w }), { closed: false });
+  assert.deepEqual(goi, [['mini.html?sid=S-1', 'la-mini-S-1', 'popup,width=380,height=260']]);
+  assert.equal(moCuaSoNho('S 1', { w }), null, 'sid không hợp lệ thì không mở');
+  assert.equal(goi.length, 1);
   assert.equal(moCuaSoNho('S', { w: {} }), null, 'không có window.open thì trả null');
   assert.match(CHU.khongMoDuoc, /^Chưa mở được cửa sổ thu gọn\./);
   assert.doesNotMatch(CHU.khongMoDuoc, /bị chặn/, 'null chưa chứng minh bị chặn');
 });
 
-test('mini.html: đủ id, chữ ≥ 14px, màu qua biến, Hủy có tên "Hủy câu trả lời", nút ≥ 44px', () => {
+test('mini.html + mini.css: không CSS/JS nội tuyến (CSP style-src/script-src \'self\'), đủ id, chữ ≥ 14px, màu qua biến, Hủy có tên, nút ≥ 44px', () => {
   const trang = readFileSync(new URL('../mini.html', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../mini.css', import.meta.url), 'utf8');
-  // CSP style-src 'self': không có <style> hay style="" inline; kiểu nằm trong mini.css (T5.91 nối la-ui)
-  assert.doesNotMatch(trang, /<style|style="/);
+  assert.doesNotMatch(trang, /<style|\sstyle=/i, 'CSP style-src \'self\' chặn CSS nội tuyến');
+  assert.doesNotMatch(trang, /<script(?![^>]*\ssrc=)/i, 'không script nội tuyến');
+  assert.doesNotMatch(trang, /\son[a-z]+=/i, 'không gắn sự kiện nội tuyến');
   assert.match(trang, /<link rel="stylesheet" href="mini\.css">/);
   const html = `${trang}\n${css}`;
   for (const id of ['mn-tieu-de', 'mn-cau', 'mn-nghe', 'mn-nhin', 'mn-huy', 'mn-mo-rong', 'mn-ho-so', 'mn-tien']) {
