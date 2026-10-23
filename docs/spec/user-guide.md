@@ -26,7 +26,7 @@ cd /home/duckcy/work/live-assistant
 bin/live-assistant
 ```
 
-Lệnh tự chờ hệ thống sẵn sàng rồi mở Firefox tại [http://127.0.0.1:8770/](http://127.0.0.1:8770/). Chọn hồ sơ việc, bấm **Chia sẻ cửa sổ** nếu cần nhìn và tự chọn nguồn trong hộp thoại Firefox/GNOME. Sau đó bấm **Bắt đầu**, cho phép micro khi Firefox hỏi; nếu đã cấp quyền thì có thể không hỏi lại. Giữ trang mở; có thể chuyển sang tab khác.
+Lệnh tự chờ hệ thống sẵn sàng rồi mở Firefox tại [http://127.0.0.1:8770/](http://127.0.0.1:8770/). Chọn hồ sơ việc, bấm **Chia sẻ cửa sổ** nếu cần nhìn và [chọn đúng một cửa sổ trong hộp thoại Firefox/GNOME](#chọn-một-cửa-sổ-trong-hộp-thoại-gnome). Sau đó bấm **Bắt đầu**, cho phép micro khi Firefox hỏi; nếu đã cấp quyền thì có thể không hỏi lại. Giữ trang mở; có thể chuyển sang tab khác.
 
 ### Lời nhắc mức thu micro khi Bắt đầu
 
@@ -55,6 +55,17 @@ Theo L-34, phiên chạy tới khi bạn bấm **Dừng phiên**; nếu đã b�
 ## Chọn việc và trò chuyện
 
 Chọn **Code**, **Nghiên cứu NestWidget**, **Viết tài liệu** hoặc **Chung**. Trợ lý chỉ xem và hướng dẫn; bạn tự bấm/gõ. Chỉ chia sẻ nội dung cần hỏi; đóng thông báo hoặc nội dung riêng trước khi chọn nguồn.
+
+### Chọn một cửa sổ trong hộp thoại GNOME
+
+1. Mở riêng cửa sổ bạn muốn hỏi. Bấm **Chia sẻ cửa sổ** trên trang Live Assistant; hộp thoại Firefox/GNOME sẽ hiện ra.
+2. Chọn mục hoặc thẻ **Cửa sổ / Window** nếu có, rồi chọn **ảnh thu nhỏ hoặc tên đúng cửa sổ đó**. Đừng chọn hình toàn bộ desktop hay mục **Màn hình / Screen / Entire Screen** nếu chỉ muốn chia sẻ một cửa sổ. Tên mục có thể khác theo ngôn ngữ của máy.
+3. Kiểm lại lựa chọn rồi bấm **Chia sẻ / Share** hoặc nút cho phép tương ứng. Không tìm thấy cửa sổ thì bấm **Hủy / Cancel** và nhờ người phụ trách kiểm, không cần chọn cả màn hình để tiếp tục.
+4. Mở **Đo đạc → Màn hình**, kiểm loại nguồn **Cửa sổ** và ảnh **Khung gửi gần nhất** khi đã có hình mới. Nếu thấy **Toàn màn hình** hoặc lộ cửa sổ khác, bấm **Tạm dừng nhìn**, rồi **Chọn lại cửa sổ**. Kiểm loại nguồn vừa chọn trước, bấm **Tiếp tục nhìn** rồi kiểm lại ảnh mới. Ảnh gửi trước lần đổi nguồn chưa chứng minh nguồn mới đúng; chưa có ảnh hoặc chưa rõ loại nguồn cũng không có nghĩa đã chọn đúng.
+
+**Chia sẻ cả màn hình khác chia sẻ một cửa sổ:** mọi thứ đang hiện trên màn hình được chọn, kể cả thông báo và cửa sổ vừa mở đè lên, có thể xuất hiện trong hình gửi cho trợ lý. Đóng nội dung riêng trước khi chọn nguồn. Trang sẽ được bổ sung lời nhắc khi nhận ra bạn chọn cả màn hình; **đây chưa phải thông báo đã triển khai, và trang không chặn lựa chọn đó**. Bạn vẫn tự chọn phạm vi. Không thấy lời nhắc không có nghĩa nguồn đã an toàn hoặc chắc chắn là một cửa sổ. Sau Dừng phiên, phải chia sẻ và kiểm lại nguồn nếu cần nhìn tiếp.
+
+### Nói và gửi câu hỏi
 
 Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Gửi ngay bằng **“xong”/“hết” ở cuối câu**, hoặc bấm **Gửi ngay** khi đang đếm ngược. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi Enter.
 

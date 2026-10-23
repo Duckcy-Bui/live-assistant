@@ -737,3 +737,19 @@ Notice hiện tại trong `session.py` chỉ có `type/level/code/message`, chư
 Khi `[brain.fallback_provider].enabled=false`, không thêm câu “Dự phòng đang tắt”, không hiện tên dự phòng, không có dấu trên lượt thường và không thay lỗi nguồn chính bằng lời đã chuyển nguồn. Metadata phân giá có trường provider không đủ để tự bật lời báo. Việc tắt/bật không được sửa lại lịch sử tiền; trường hợp xem lại lượt đã dùng dự phòng phải giữ đúng sự kiện của lượt đó, không suy từ cấu hình hiện tại.
 
 **Kiểm lời trước khi gộp UI:** một lượt chuyển thành công, một lượt dự phòng cũng lỗi, hết ngân sách không gửi dự phòng, hai lượt dự phòng trong khoảng hạn chế notice, lượt thường sau đó và cờ tắt. Dùng dữ liệu giả; chưa chạy UI/API từ việc chốt tài liệu này, giữ lệnh máy yên của la-lead.
+
+
+## 24. Nhắc khi chọn cả màn hình
+
+**Đề xuất theo la-lead 14:06 ngày 23/10/2026**, sau buổi G2 đã chọn cả màn hình thay vì cửa sổ mẫu. Chỉ chốt lời hiển thị, chưa xác nhận code đã có hoặc đã thử GNOME/Firefox. Trang **không chặn** lựa chọn này và không yêu cầu duyệt thêm từ lời nhắc.
+
+| Vị trí/điều kiện | Câu đề xuất |
+|---|---|
+| `track.getSettings().displaySurface === 'monitor'` trên nguồn chia sẻ hiện tại | Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm “Chọn lại cửa sổ” để chỉ chia sẻ một cửa sổ. |
+| Hành động đổi nguồn | Dùng nút **Chọn lại cửa sổ** đã có; người dùng tự chọn trong hộp thoại Firefox/GNOME |
+
+**Hiển thị:** đọc loại nguồn từ video track hiện tại sau mỗi lần chọn nguồn. Giữ lời nhắc trong lúc nguồn đó được xác nhận là `monitor`; dọn khi đổi sang `window`/`browser` hoặc ngừng nguồn chia sẻ. Không suy loại nguồn từ tiêu đề, tên track, kích thước ảnh hay việc có/không có con trỏ. Thiếu `displaySurface` thì không tự xác nhận Cửa sổ hoặc hiện lời “đang chia sẻ cả màn hình”; giữ nhãn **Chưa rõ kiểu nguồn** ở mục 17 và hướng dẫn người dùng kiểm lại.
+
+Lời nhắc chỉ mô tả phạm vi hình **khi được gửi theo trạng thái nhìn/quyền hiện có**; không có nghĩa mọi khung video được gửi liên tục, không tự bật nhìn hoặc gọi model. Nguồn monitor vẫn dùng được nếu người dùng giữ lựa chọn; không tự đóng track, đổi nguồn hoặc mở hộp thoại để ép chọn cửa sổ. Gợi ý thử cả màn hình khi kiểm con trỏ ở mục 14 không bỏ qua lời nhắc riêng tư này.
+
+Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ảnh thu nhỏ/tiêu đề đúng cửa sổ; tránh hình toàn desktop hoặc **Màn hình / Screen / Entire Screen**. Nhãn có thể khác theo ngôn ngữ. Xem [hướng dẫn dùng](user-guide.md#chọn-một-cửa-sổ-trong-hộp-thoại-gnome) và [bước chọn nguồn G2](g2-owner-session.md#chọn-đúng-một-cửa-sổ-mẫu-trong-hộp-thoại-gnome). Không nói kịch bản đã thử cửa sổ riêng khi thực tế dùng monitor. Lần soạn này không mở Firefox/portal, không chụp màn hình cá nhân hoặc thử nguồn thật.
