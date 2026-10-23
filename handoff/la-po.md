@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 13:13:49 +0700.
+Cập nhật: 2026-10-23 13:19:14 +0700.
+
+## Hướng dẫn Nhật ký dùng thử T5.65 xong (2026-10-23 13:19:14 +0700)
+
+- Hash riêng **225371c991222db6ef046cb4883c476c4df5bb16**, chỉ **docs/spec/user-guide.md**, thêm 44/xóa 3 dòng. Đã đối chiếu code **ea7499d + cd95e0a**, `websocket.md` mục4.19 và ui-copy22. Ghi rõ code chưa lên main tại lúc soạn; lead gộp tài liệu sau T5.65/G2, không tự gộp hoặc chạy tính năng.
+- Bổ sung mục lục, ngoại lệ ô Cài đặt lưu trên trình duyệt ngay không cần Lưu cài đặt, và mục Nhật ký dùng thử. Bắt đầu dùng thật/Nghỉ là ghi thời gian khác nút phiên; ẩn khung không dừng đếm, khoảng mở/quên Nghỉ phải xác nhận/trừ nghỉ hoặc lỗi. Sáu loại cứu khớp ui-copy22; Khác ghi bộ nghe/đọc/cấu hình/thiết bị. Một lần Ctrl+C rồi chạy lại tính một cứu; nút chưa phải cứu đã kiểm không xóa lịch sử hoặc miễn lần cứu sau.
+- Sự cố giữ cả tự phục hồi, note300ký tự, ghi giờ xảy ra/ảnh hưởng/cách làm/kết quả/phút gián đoạn. Trial cục bộ0600/append: phần chữ chỉ note tự nhập, kèm metadata thời điểm/phiên/hồ sơ/nhìn; không chép hội thoại/ảnh/âm thanh, không gửi note sang model; không nhập key/dữ liệu riêng. Khung không thay log lượt/đối soát tiền/QA/ngưỡng hoặc tự kết luận ngày đạt; Q1–Q5 chưa chọn.
+- Đã kiểm nhãn ui-copy22, đủ6loại cứu,9link tệp/mục lục, phạm vi/diff/show; worktree sạch. Kiểm link lần đầu nhầm coi URL localhost là tệp; đã sửa bộ kiểm bỏ URL, không mở URL hoặc sửa tài liệu để né lỗi. **Chỉ docs,0đ, giữ máy yên13:13**: không API/GPU/8770/Firefox/smoke/test nặng, không đọc log riêng hay chạy lệnh micro.
+- Ui-copy22 **9535810** đã được lead pick thành **49592cd**; PROJECT-RULES d4c8912 đã lên **19bf010**. Tiếp: gửi lead hash225371c để giữ chờ gộp sau code/G2, chờ việc mới; không tự dùng GO cũ hoặc bỏ lệnh máy yên. Kiểm nhẹ: `git show --check 225371c`.
 
 ## Câu chữ T5.65 xong (2026-10-23 13:13:49 +0700)
 

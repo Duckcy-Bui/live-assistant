@@ -209,3 +209,4 @@
 - 13:16 cron: chủ dự án đã đặt micro 0.50, chưa chạy WER; GPU trống. 4 agent working (offline nhẹ), po giao user-guide T5.65.
 - 13:16 T5.65 frontend e531857 áp ui-copy 22; chờ sau G2.
 - 13:18 voice review chéo T5.65, frontend review chéo T5.57 phần app (chỉ đọc, máy yên).
+- 13:19 po user-guide T5.65 225371c: giữ, gộp cùng T5.65 sau G2.
