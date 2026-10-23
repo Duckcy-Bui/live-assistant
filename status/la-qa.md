@@ -301,3 +301,5 @@
 2026-10-23T16:32:11+07:00 — T5.81 fixture546b454 đã lên mainf0d747d; đã gửi adapter/cohort H/I cho brain T5.70. Chờ main gộp frontend03eca064 rồi cập nhật pin/SHA bằng commit mới. Không API/GPU/Firefox/server.
 
 2026-10-23T16:36:18+07:00 — Bắt đầu công cụ hậu kiểm G2 bù theo lead16:35: drain→usage→diff→timing→content0600→drain summary→bảng nháp. Mặc định fixture/dry-run; live chỉ theo cờ GO, không chạy GET trong đợt code/test.
+
+2026-10-23T16:53:24+07:00 — Xong hậu kiểmG2 bdd2ef1b6a7443711c45b544020e1cbfacf12547, leadđãgộp4b474d5/40PASS. QAselected140PASS1,088s offline. Theo lead16:52 GIỮ MÁY YÊN: không test/runtime/thiết bị/API; chờ manifestSHA+GOref cụ thể mới chạy --live.

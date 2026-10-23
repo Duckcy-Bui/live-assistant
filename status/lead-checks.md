@@ -323,3 +323,4 @@
 - 16:50 voice review T5.86 trang 2f9b792 ĐẠT (2 thấp contract → brain docs).
 - 16:50 watchdog: po cập nhật g3-g4-status; voice chờ review runner T5.70. Chờ chủ dự án 'sẵn sàng'.
 - 16:52 gộp qa g2_retake_after → 4b474d5. Mọi công cụ cho G2 bù đã sẵn; chờ chủ dự án.
+- 16:53 gộp brain contract T5.86 6d6c7dc → bc6ba7e; T5.70 runner WIP 91deac8 dừng theo máy yên.

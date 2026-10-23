@@ -258,3 +258,5 @@
 - 2026-10-23T16:29:43+07:00 — DONE fix cohort T5.85 75bd255: mỗiID chỉ mộtcohort, kểcảdrainchồng;28test+6sub PASS, cohortfield6test PASS. TiếpT5.70 offline, khôngAPI.
 
 - 2026-10-23T16:51:58+07:00 — Bắt đầu sửa hai câu contract T5.86 theo lead 16:50. Máy yên: không chạy test mới; test runner đã kết thúc (16 pass + 12 subtest, 2,00 s). T5.70 tạm dừng ở chuẩn bị offline.
+
+- 2026-10-23T16:53:29+07:00 — Xong docs T5.86: 6d6c7dc0a7e0515636b46d9def744fa15a7c7d72, chỉ brain.md; diff --check sạch, không test mới. T5.70 lưu WIP 91deac815e70a504121f50dcf7ebba0d6d22f9d9, tạm dừng vì máy yên; chưa sẵn sàng chạy thật.

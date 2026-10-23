@@ -532,3 +532,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Nhánh la-brain-t5.70-runner từ main; dependency voice180467a cherry-pick riêng266b2d7 đểtesthooktrongứngviên, khônggộpmain. PO pinB77030c07…(279byte) đãnhận; sourceplan87c90ec chépđúng2filedocs/manifest.
 - WIP4module t570_plan/t570_budget/t570_binding/runner_t570 +test. GateSQLngày/run/arm, pair60+prelude8, QADriverdùnglạiapiH/I/limits, collectorrawdelta/cut/segment, replay25→10. CLI chỉprepareoffline, khôngcó--run. BindingthậtchưatestWS/STT/GPU, chưađủGO. 15test+12sub vừaPASS1,72s, đangthêmcaseRuntimeBinding/BrainSession/ledgerthật provider/voicegiả.
 - ChưaAPI/GPU/server/Firefox/key. Cần tiếp teststop/guards/provenance và ghi limitations trướccommitreview.
+
+### 2026-10-23T16:53:29+07:00 — T5.86 docs xong; T5.70 WIP và máy yên
+- Commit docs sạch `6d6c7dc0a7e0515636b46d9def744fa15a7c7d72`, nhánh `la-brain-t5.86-contract` từ main `f19d8fe`. Chỉ docs/contracts/brain.md mục 8: mẫu xám lấy từ video, sai khác nhỏ khi con trỏ di; resize mẫu 160–320 mất neo, mức đổi 10000, bỏ lượt an toàn. Kiểm diff sạch, không chạy test mới.
+- WIP `91deac815e70a504121f50dcf7ebba0d6d22f9d9` trên `la-brain-t5.70-runner`, dependency voice hook `266b2d7` (cherry-pick 180467a). KHÔNG gộp WIP này. Test đã kết thúc trước khi kiểm lệnh dừng: 16 pass + 12 subtest, 2,00 s. Không chạy thêm sau yêu cầu lead16:50.
+- CLI chỉ lập plan offline, live_binding_reviewed=false; chưa có bằng chứng WS/STT/TTS thật, usage/shutdown/slot adapter còn phải hoàn thiện. Chi tiết và lệnh test ở server/brain/T5.70-RUNNER.md. File untracked t5.70-preflight.json là bản cũ, không dùng GO; phải sinh lại sau khi hoàn thiện.
+- Đã lưu hết code WIP cần giữ. Hiện tạm dừng kiểm thử/runner vì máy yên cho G2 bù; không API/GPU/8770/Firefox/key. Bước tiếp sau khi lead cho phép: test fail-closed usage/prelude/live binding, hoàn thiện và review runner.
