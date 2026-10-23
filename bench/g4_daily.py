@@ -59,6 +59,8 @@ def read_logs(folder,prefix):
                     and (e.get('session_id') is None or isinstance(e['session_id'],str))
                     and (e['event']!='rescue' or isinstance(e.get('rescue'),str) and e['rescue'] in RESCUES))
             if ok and prefix=='turns':ok=e.get('type') in ('assistant_done','cost') and isinstance(e.get('session_id'),str)
+            if ok and prefix=='turns' and e['type']=='assistant_done':
+                ok=type(e.get('turn')) is int and e['turn']>0
             if not ok:bad.append(dict(file=path.name,line=line_number));continue
             events.append(e)
     events.sort(key=lambda e:e['at_ms'])

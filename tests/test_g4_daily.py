@@ -156,6 +156,33 @@ class G4DailyTests(unittest.TestCase):
             events,bad,_=G.read_logs(p,'trial');self.assertEqual(events,[]);self.assertEqual(len(bad),2)
             e=evidence();r=G.daily(*e,bad=bad);self.assertIn('invalid_source_lines',r['missing'])
 
+    def test_bad_done_turn_cannot_disappear_behind_thirty_valid_turns(self):
+        for field in ({}, {'turn':None}, {'turn':'1'}, {'turn':True}, {'turn':False},
+                      {'turn':0}, {'turn':-1}, {'turn':1.0}):
+            with self.subTest(field=field),tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
+                path=Path(directory)/'turns-2026-10-23.jsonl'
+                invalid=dict(v=1,type='assistant_done',session_id='g4-fixture-real',at_ms=BASE+1000,**field)
+                path.write_text(json.dumps(invalid)+'\n')
+                events,bad,_=G.read_logs(path.parent,'turns')
+                self.assertEqual(events,[]);self.assertEqual(len(bad),1)
+                e=evidence();r=G.daily(*e,bad=bad)
+                self.assertEqual(r['real_turns'],30)
+                self.assertEqual(r['status'],'chưa đủ bằng chứng')
+                self.assertIn('invalid_source_lines',r['missing'])
+
+    def test_cost_summary_without_turn_remains_valid_day_counter(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            path=Path(directory)/'turns-2026-10-23.jsonl'
+            total=dict(v=1,type='cost',session_id='g4-fixture-real',at_ms=BASE+4200000,
+                       turn=None,cost=dict(today=400,unknown_vnd=7))
+            path.write_text(json.dumps(total)+'\n')
+            events,bad,_=G.read_logs(path.parent,'turns')
+            self.assertEqual(bad,[]);self.assertEqual(len(events),1)
+            e=evidence();e[3].extend(events);r=G.daily(*e)
+            self.assertEqual(r['real_turns'],30)
+            self.assertEqual(r['money']['app_today_vnd'],400)
+            self.assertEqual(r['money']['unknown_today_vnd'],7)
+
     def test_malformed_trial_identity_or_event_does_not_crash_or_hide_bad_line(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path=Path(directory)/'trial-2026-10-23.jsonl'
