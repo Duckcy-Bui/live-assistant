@@ -394,3 +394,4 @@
 - 17:55 gộp brain LA-UI-SERVER-REVIEW e98c66c.
 - 17:55 cron: frontend M3 (status 17:33, đang chạy dài); voice T5.97 + chờ cancel_preview (ưu tiên đã gửi 17:52); qa quét helper; po rà; brain chờ M3.
 - 17:57 voice M1 preview 23556fb (cancel_preview qua set_listening(False)); brain kiểm lại.
+- 17:57 qa T5.96 headless trên la-ui b134227: 6 pha scan PASS, Tab/Shift+Tab 4 pha PASS, CSS 28/28 (min 4,905), 42 unit; không lỗi tương phản/tên/44px/màu-only.
