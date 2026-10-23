@@ -16,7 +16,7 @@ from .t570_approval import ApprovalFile
 from .t570_plan import digest
 from .t570_environment import EnvironmentGuard
 from .t570_startup import harness_config, tts_privacy_fields
-from .t570_parent import finish_exited_child
+from .t570_parent import finish_exited_child, restored_budget
 from .ledger import BudgetLedger
 from .config import load_config
 
@@ -145,3 +145,12 @@ class ParentTests(unittest.IsolatedAsyncioTestCase):
                 else:
                     self.assertEqual(gets,[]);self.assertEqual(keys,[]);self.assertEqual(waits,[])
                     self.assertTrue(final['state'].startswith('BLOCKED'))
+
+    async def test_report_cannot_invent_ledger_request(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+            ledger=BudgetLedger(Path(td)/'ledger.sqlite3',cap_vnd=20000)
+            plan={'sha256':'a'*64,'max_run_vnd':100,'max_arm_vnd':50}
+            report={'plan':plan,'ledger_requests':{'missing':{}},'budget_state':{
+                'day':ledger.day(),'owners':{'missing':'A'},'shop_baseline':'0','shop_delta':'0'}}
+            with self.assertRaisesRegex(ValueError,'child_cohort_mismatch'):
+                restored_budget(None,plan,ledger,report)

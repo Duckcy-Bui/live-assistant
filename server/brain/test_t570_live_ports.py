@@ -107,6 +107,14 @@ class UsageTests(unittest.IsolatedAsyncioTestCase):
                          credit_to_vnd=3250,transport=httpx.MockTransport(handle),
                          now=lambda:'2026-10-23T18:30:00+07:00')
 
+    async def test_child_key_matches_inherited_parent_stamp(self):
+        expected=self.key()
+        with patch('server.brain.t570_usage.Path.expanduser',return_value=self.key_path):
+            child=PinnedKey(self.slot,inherited_stamp=self.key._stamp)
+        self.assertEqual(child(),expected)
+        self.key_path.write_text('changed-fixture-credential')
+        with self.assertRaisesRegex(UsageError,'key_changed'):child()
+
     async def test_exact_decimal_and_metadata_not_from_server(self):
         usage=self.usage(lambda req:httpx.Response(200,content=b'{"total_usage": 1.23456789, "day":"bad", "key_path":"bad"}'))
         result=await usage()

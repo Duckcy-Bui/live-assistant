@@ -51,7 +51,9 @@ def restored_budget(config, plan, ledger, report):
     owners=saved.get('owners')
     if not isinstance(owners,dict) or any(not isinstance(k,str) or v not in {'A','B'} for k,v in owners.items()):
         raise ValueError('child_owners_invalid')
-    if set(report.get('ledger_requests',{}))!=set(owners):raise ValueError('child_cohort_mismatch')
+    if (set(report.get('ledger_requests',{}))!=set(owners) or
+            set(ledger.cost_snapshot(owners)['requests'])!=set(owners)):
+        raise ValueError('child_cohort_mismatch')
     budget.owners=dict(owners)
     budget.shop_baseline=money(saved['shop_baseline'])
     budget.shop_delta=money(saved['shop_delta'])
@@ -100,6 +102,7 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
            'go_sha256':approval.sha256,'slot_released':False}
     journal=Journal(Path(str(output)+'.parent.json'),state)
     seed_read=seed_write=None
+    process=None
     try:
         state['environment_checks']=environment.checks
         await environment.check('before_startup')
@@ -130,6 +133,12 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         state['state']=result['financial_finalization']['state'];journal.save()
         return result
     except Exception as exc:
+        if process is not None and process.poll() is not None and not any(
+                c.get('phase') in {'after_child_exit','after_abnormal_exit'} for c in environment.checks):
+            # Report hỏng cũng phải kiểm sau con thoát; không GET/nhả slot.
+            try:await environment.check('after_abnormal_exit',
+                runtime_dir=data/('t570-'+plan['sha256'][:12]),port=plan['execution']['port'])
+            except ValueError:pass
         state.update(state='BLOCKED',error_type=type(exc).__name__)
         journal.save()
         raise

@@ -240,6 +240,11 @@ class WSExperiment:
             if defer_settle:
                 await self.controller.stop_new_turns()
                 report['child_shutdown']=await self.controller.shutdown()
+                # Cost/settle muộn trong shutdown phải theo con sang cha.
+                report['ledger_requests']=self.ledger.cost_snapshot(budget.owners)['requests']
+                report['budget_state']={'day':budget.day,'owners':dict(budget.owners),
+                    'shop_baseline':None if budget.shop_baseline is None else str(budget.shop_baseline),
+                    'shop_delta':str(budget.shop_delta),'reason':budget.reason}
                 report['financial_finalization']='PENDING_PARENT_EXIT_GPU_SOCKET_CHECK'
                 report['environment_checks']=self.environment.checks
                 journal.save()
