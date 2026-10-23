@@ -314,3 +314,4 @@
 - 16:35 cron: qa giao script sau buổi bù (dry-run fixture); voice hook T5.70; brain T5.70 runner; frontend T5.83 displaySurface; po chữ T5.83.
 - 16:37 gộp T5.83 sửa (03eca06 + b83633c) → f0411b1; qa cập nhật SHA fixture. Voice hook T5.70 180467a chờ sau G2.
 - 16:38 gộp po docs T5.83 222206b → 9817b7e; tin mời cập nhật.
+- 16:39 voice: Wayland portal → mediaSource 'screen' cả khi chọn cửa sổ → frontend coi 'screen' là không rõ.

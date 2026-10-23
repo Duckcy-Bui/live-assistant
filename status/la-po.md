@@ -288,3 +288,5 @@
 - 2026-10-23 16:26:44 +0700 — BẮT ĐẦU docs L-52 lead16:25: PROJECT-RULES mục C và user-guide phần tiền; giữ chỗ nền ≤160đ/phiên trong trần ngày, hạn trả lời cũ/pool đầy thêm≤1s. Đọc quyết định từ main50af7f5; không đổi config hoặc chạy API/tool/test. Hash riêng.
 
 - 2026-10-23 16:37:46 +0700 — ĐANG LÀM đối chiếu T5.83 b83633c: chốt 5 câu ẩn mã sau ACK; theo lead16:30 nguồn chưa rõ chỉ cảnh báo, không chặn; đồng bộ ui-copy24/25, g2-retake và review. L-52 đã commit riêng6e3d58b; 0đ, chỉ đọc mã/viết docs, không test/runtime.
+
+- 2026-10-23 16:38:32 +0700 — XONG L-52 6e3d58b50f208f6601def593f37ae1f3abf3fcb1 và đối chiếu T5.83 222206b8499fc7dffc912bf5df6e156ef50f21b4. Đã gửi lead cả hai hash và frontend hash câu chữ; P2 xử lý ở mức đọc mã b83633c, nguồn chưa rõ chỉ cảnh báo, monitor mới chặn. Tin mời cây chính đã đồng bộ, B T5.70 đã pin/gửi brain. git diff/show --check đạt, worktree sạch; không test/runtime/API/GPU/Firefox, 0đ.
