@@ -149,3 +149,30 @@ Kết luận gộp áp dụng chuỗi module được giao, CongDoc, hai sửa R
 99dd68d **kèm a4ae040**. Các pick A2 trước 99dd68d chỉ được rà tại điểm nối
 khoá và thay đổi quyền/manifest nêu trên; báo cáo này không thay review toàn bộ
 các phép đo A2 đó. Không tự gộp main hoặc cấp quyền chạy máy/API.
+
+## Phụ lục bridge chữ→giọng — 6adae6b
+
+**ĐẠT phạm vi bridge/JVM** tại
+`6adae6b729976e1a35d86a1e1550b1ec67143223` (cha a4ae040), kiểm riêng trong lúc
+brain sửa ba P2 stream. Không dùng kết luận này để đóng review client HTTP.
+
+- Đọc cả diff `DocTheoDoan`/`GiongAndroid` và bảy test `DocTheoDongTest`.
+  `GiaoChuTraLoi` giữ thứ tự delta → end hoặc error. `giaoQua` đẩy cả onText,
+  onEnd, onError về cùng hàng đợi main; callback từ client worker không tự gọi
+  máy đọc trên worker. `hetGiao` dùng completed/reason, không lấy message ngoại lệ.
+- Câu đủ được giao trước end; cuối câu chưa đủ chỉ flush ở end. Hủy/lỗi bỏ delta
+  muộn và phần chưa cắt. Listener cũ chỉ được tháo nếu vẫn là listener của nó;
+  caller vẫn phải hủy lượt cũ trước khi tạo lượt mới trên cùng máy đọc.
+- `chuDauMs` thêm với mặc định null; `amDauMs` đã được ghi rõ là callback engine,
+  không phải tiếng loa. completed/reason vẫn tương thích bảng mã client V1/V2;
+  các trường HTTP/budget/send phase mới cần được tầng app xử lý riêng.
+
+QA thực chạy full JVM với năm hồi quy trước: **45 PASS, 0 fail/error/skip, 8 s**
+(40 có sẵn + 5 QA). Chạy thêm một probe độc lập giữ delta/end trong hàng đợi main
+rồi hủy lượt trước khi rút hàng: **1 PASS, 7 s**, không giao đoạn nào cho máy đọc,
+chỉ một kết quả “huy”. Đây là hai lần chạy, không gọi là một suite 46 test.
+
+Probe bổ sung ở `tests/fixtures/android-voice-bridge/QaVoiceBridgeTest.kt`, thêm
+bằng `-PqaVoiceBridgeSources=<thư mục fixture đó>` trong init script đã có.
+Bằng chứng JSON giữ SHA theo từng lần chạy. Chưa chạy client HTTP thật nối với
+bridge, Android Handler/loa/micro hoặc app coordinator; toàn bộ vẫn offline CPU.

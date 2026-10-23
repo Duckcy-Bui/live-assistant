@@ -195,5 +195,118 @@
     "CoAm/amDauMs is callback timing, not measured acoustic playback",
     "L17 adaptation lacks PC speculative STT/draft and adds recognizer silence",
     "Additional A2 pick contents outside assigned lock bridge not reaccepted by this review"
+  ],
+  "additional_reviews": [
+    {
+      "revision": "6adae6b729976e1a35d86a1e1550b1ec67143223",
+      "reviewed_at": "2026-10-24T00:21:04+07:00",
+      "verdict": "PASS_BRIDGE_JVM_ONLY",
+      "full_suites": [
+        {
+          "name": "vn.live.assistant.chup.DoKhungTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "18a82f0a761a94fa4d43874e5622dbbd02466bf1b7e62130981a9e7e52d6589a"
+        },
+        {
+          "name": "vn.live.assistant.giong.CongDocTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "3fa99c6f08cf191a6fd28a91c883f495096eb461f08b0ed701603e8ac63d4c82"
+        },
+        {
+          "name": "vn.live.assistant.giong.QaVoiceLockTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "836c65f88a7238d978452aa32cd3c1ba1a95bd2ca45874ca23a61d0dbf51ae51"
+        },
+        {
+          "name": "vn.live.assistant.giong.LamSachTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e102814a0bdebe69f222386fdfbb2a4151c0efa5ffcc2f84c6d8604a95a8e1f1"
+        },
+        {
+          "name": "vn.live.assistant.giong.CatCauTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "1cd5ff8bca83cd2a01cdd4ee69c4be25d4669d2188e2c6146decd5095bf0b4f1"
+        },
+        {
+          "name": "vn.live.assistant.giong.ChonGiongTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "203e51bb57374ebd9f12c69cecfac8b98d533de8ca766e65edd5b7aed93dc441"
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDongTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "7c12ca00d8237a71c9bb7be5bfbe8871e323f27cfc69fbab0366aed0ce548917"
+        },
+        {
+          "name": "vn.live.assistant.giong.QaVoiceReviewTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "1fc5782df0488269b25ce15b53dd4a45ebd1c101672003182f64b69c448eece2"
+        },
+        {
+          "name": "vn.live.assistant.giong.PhienNgheTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "613433784b4bdd2f69c2965fa3ebc1e398bc2dd87741cf47e80c48557db2d25a"
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDoanTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "7f0b264680c1e949e745d373d7144e7e5c85abb53805acbe1a478ea563c3a55e"
+        },
+        {
+          "name": "vn.live.assistant.giong.MayGoiTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "7fb0cbb47d828d5aec7ae48731c073e1f9d2bc1312a218dfae09f1b95c5f468e"
+        }
+      ],
+      "full_tests": 45,
+      "owner_tests": 40,
+      "previous_qa_regressions": 5,
+      "full_log_sha256": "d813679090cd5d72a23a9e0f7075bdfbc079bce658989b18c1cadad3b7e53d84",
+      "independent_queued_cancel_probe": {
+        "tests": 1,
+        "failures": 0,
+        "xml_sha256": "220afbbc9642de5b4ccd7e25137155552a8543846f71adedd7ae643be93db1ad",
+        "log_sha256": "89e119134fb64bdb2c79256ade6523165eb0e6cddf6e93165481444fbb1ffeb8"
+      },
+      "source_sha256": {
+        "DocTheoDoan.kt": "a90957221bf079f7d01c8e0ebe66b745ecd2efa11c277c63340366684e393fbf",
+        "GiongAndroid.kt": "a3612391e2dc4cf683f35827c774ea605956eaec37caaf8783b6f93419566e83"
+      },
+      "actual_client_http_end_to_end_tested": false,
+      "grants_go": false
+    }
   ]
 }

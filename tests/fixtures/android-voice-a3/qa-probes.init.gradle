@@ -7,4 +7,7 @@ gradle.projectsEvaluated {
     def lockSource = gradle.rootProject.findProperty('qaVoiceLockSources')
     if (lockSource) gradle.rootProject.project(':app').extensions.getByName('android')
         .sourceSets.getByName('test').java.srcDir(lockSource)
+    def bridgeSource = gradle.rootProject.findProperty('qaVoiceBridgeSources')
+    if (bridgeSource) gradle.rootProject.project(':app').extensions.getByName('android')
+        .sourceSets.getByName('test').java.srcDir(bridgeSource)
 }
