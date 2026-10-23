@@ -1,8 +1,11 @@
 // T5.94 smoke "Thu gọn nổi": Firefox headless thật ↔ server/app --fake (CSP thật của máy chủ), trang chính GIẢ.
 // Trang chính giả = mini.html với sid rỗng (cầu nối bất động) rồi import mini-bridge.js và tạo taoNguon với các lệnh ghi
-// lại lời gọi; app.js chưa nối nên không dùng. Kiểm: CSP không chặn mini.css, window.open mở mini.html, BroadcastChannel
-// giữa hai cửa sổ (state, lệnh, ack, chống lặp), mất trang chính (bye và im lặng > 3,5 s). Ghi thêm (không tính đạt/hỏng)
-// window.documentPictureInPicture có hay không.
+// lại lời gọi; app.js chưa nối nên không dùng. T5.97: moThuGon có hai đường, kiểm cả hai:
+//   A) Document Picture-in-Picture (chính): nạp mini.html/mini.css vào cửa sổ PiP, state/lệnh qua BroadcastChannel, đóng
+//      PiP thì trang chính được báo.
+//   B) window.open (dự phòng, PiP bị từ chối): CSP không chặn mini.css, state, lệnh, ack, chống lặp, đóng popup thì
+//      trang chính được báo, mất trang chính (bye và im lặng > 3,5 s).
+// Headless không chứng minh khung "luôn nổi trên" cửa sổ khác: chủ dự án phải xem trên màn hình thật.
 // Không gọi API, không GPU, không micro/loa thật.
 //
 // Chạy:  node web/tests/smoke-mini-firefox.mjs        (cổng SMOKE_CONG, mặc định 8779; ~20 s)
@@ -97,19 +100,52 @@ try {
     (await chayO(chinh, "document.getElementById('mn-tieu-de').textContent")) === 'Mất kết nối với cửa sổ chính');
   await chayO(chinh, TAO_NGUON);
 
-  // window.open mini.html (cần kích hoạt người dùng, như bấm nút "Thu gọn")
-  const truoc = new Set((await lenh('browsingContext.getTree', {})).contexts.map((c) => c.context));
-  const moDuoc = await chayO(chinh, `!!window.__B.moCuaSoNho('${SID}')`, true);
-  ghi('window.open(mini.html, popup) trả cửa sổ (có kích hoạt người dùng)', moDuoc);
-  let nho = null;
-  for (let i = 0; i < 50 && !nho; i++) {
-    const { contexts } = await lenh('browsingContext.getTree', {});
-    nho = contexts.find((c) => !truoc.has(c.context) && c.url.includes('mini.html'))?.context ?? null;
-    if (!nho) await ngu(100);
-  }
-  ghi('cửa sổ mini.html xuất hiện', !!nho);
+  await chayO(chinh, 'window.__dong = []; true');
+
+  // ===== A) Document PiP (đường chính) =====
+  const tgA = JSON.parse(await chayO(chinh, `window.__B.moThuGon('${SID}', { khiDong: (e) => window.__dong.push(e.kieu) })
+    .then((h) => { window.__tg = h; return JSON.stringify(h && { kieu: h.kieu, loiPip: h.loiPip }); })`, true));
+  ghi(`A: moThuGon trong cú bấm mở PiP (kieu=${tgA?.kieu}, loiPip=${tgA?.loiPip})`, tgA?.kieu === 'pip' && tgA.loiPip === null);
+  const P = (bieuThuc) => `(() => { const W = window.__tg.cuaSo; const d = W.document; return ${bieuThuc}; })()`;
+  ghi('A: cửa sổ PiP 380x260, mini.css áp dụng (link, không <style>)', await chayO(chinh, P(
+    "W.innerWidth === 380 && W.innerHeight === 260 && W.getComputedStyle(d.body).backgroundColor === 'rgb(11, 13, 15)' && !d.querySelector('style') && !!d.querySelector('link[href$=\"mini.css\"]')")));
+  ghi('A: state trong PiP: "Đang nói", câu đầu', await choDen(chinh, P(
+    "d.getElementById('mn-tieu-de').textContent === 'Đang nói' && d.getElementById('mn-cau').textContent === 'Bạn bấm nút Lưu ở góc phải.'")));
+  await chayO(chinh, P("(d.getElementById('mn-nghe').click(), true)"));
+  ghi('A: bấm Tạm dừng nghe trong PiP → trang chính gọi listen_toggle → "Đã tạm dừng nghe"',
+    await choDen(chinh, `window.__goi.join() === 'listen_toggle' && ${P("d.getElementById('mn-tieu-de').textContent === 'Đã tạm dừng nghe'")}`));
+  await chayO(chinh, "window.__st = { ...window.__st, nghe: 'dang_nghe', luot: 'noi' }; window.__nguon.phat(); true");
+  await choDen(chinh, P("d.getElementById('mn-tieu-de').textContent === 'Đang nói'"));
+  await chayO(chinh, P("(d.dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Escape' })), true)"));
+  ghi('A: Esc trong PiP gửi interrupt', await choDen(chinh, "window.__goi.at(-1) === 'interrupt'"));
+  await chayO(chinh, 'window.__tg.cuaSo.close(); true');               // như người dùng đóng khung PiP
+  ghi('A: đóng PiP thì trang chính được báo (khiDong pip, một lần)', await choDen(chinh, "window.__dong.join() === 'pip'", 3));
+  await chayO(chinh, "window.__goi = []; window.__st = { ...window.__st, nghe: 'dang_nghe', luot: 'noi' }; window.__nguon.phat(); true");
+
+  // ===== B) window.open (dự phòng): PiP bị từ chối =====
+  const MO_DU_PHONG = `window.__B.moThuGon('${SID}', {
+      w: { documentPictureInPicture: { requestWindow: () => Promise.reject(new DOMException('từ chối', 'NotAllowedError')) },
+           open: (...a) => window.open(...a), fetch: (...a) => window.fetch(...a), DOMParser, focus: () => window.focus() },
+      khiDong: (e) => window.__dong.push(e.kieu) })
+    .then((h) => { window.__tg = h; return JSON.stringify(h && { kieu: h.kieu, loiPip: h.loiPip }); })`;
+  const moPopup = async () => {
+    const truoc = new Set((await lenh('browsingContext.getTree', {})).contexts.map((c) => c.context));
+    const tg = JSON.parse(await chayO(chinh, MO_DU_PHONG, true));
+    let ctx = null;
+    for (let i = 0; i < 50 && !ctx; i++) {
+      const { contexts } = await lenh('browsingContext.getTree', {});
+      ctx = contexts.find((c) => !truoc.has(c.context) && c.url.includes('mini.html'))?.context ?? null;
+      if (!ctx) await ngu(100);
+    }
+    if (ctx) await choDen(ctx, "document.readyState === 'complete'");
+    return { tg, ctx };
+  };
+  const { tg: tgB, ctx: nhoB } = await moPopup();
+  ghi(`B: PiP bị từ chối thì rơi về window.open (kieu=${tgB?.kieu}, loiPip=${tgB?.loiPip}); vẫn còn kích hoạt người dùng sau await`,
+    tgB?.kieu === 'popup' && tgB.loiPip === 'NotAllowedError');
+  let nho = nhoB;
+  ghi('B: cửa sổ mini.html xuất hiện', !!nho);
   if (!nho) throw new Error('không thấy cửa sổ mini');
-  await choDen(nho, "document.readyState === 'complete'");
   ghi('cửa sổ nhỏ: mini.css áp dụng', (await chayO(nho, 'getComputedStyle(document.body).backgroundColor')) === 'rgb(11, 13, 15)');
   ghiChu.kichThuoc = await chayO(nho, '`${innerWidth}x${innerHeight}`');
   ghiChu.opener = await chayO(nho, '!!window.opener');
@@ -159,6 +195,11 @@ try {
   // trang chính quay lại thì hồi phục
   await chayO(chinh, TAO_NGUON);
   ghi('trang chính phát lại: hồi phục', await choDen(nho, "document.getElementById('mn-tieu-de').textContent === 'Đang nói'", 3));
+  // đóng popup (người dùng bấm X) thì trang chính được báo qua nhịp kiểm closed 500 ms
+  await lenh('browsingContext.close', { context: nho });
+  ghi('B: đóng popup thì trang chính được báo (khiDong popup)', await choDen(chinh, "window.__dong.join() === 'pip,popup'", 3));
+  nho = (await moPopup()).ctx;
+  ghi('B: mở lại popup, state về', !!nho && await choDen(nho, "document.getElementById('mn-tieu-de').textContent === 'Đang nói'", 3));
   // im lặng: đóng trang chính không gửi bye → sau > 3,5 s mới báo mất
   const t0 = Date.now();
   await lenh('browsingContext.close', { context: chinh });

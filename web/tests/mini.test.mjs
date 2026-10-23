@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   tenKenh, cauDau, catCau, tieuDe, chuTien, chuHoSo, sacThai, chuanTrangThai, taoNguon, taoDich, moCuaSoNho,
-  CHU, CAU_TOI_DA, MAT_SAU_MS, NHIP_MS, PHIEN_BAN,
+  CHU, CAU_TOI_DA, MAT_SAU_MS, NHIP_MS, PHIEN_BAN, moThuGon, KICH_THUOC,
 } from '../mini-bridge.js';
 import { moTa } from '../mini.js';
 
@@ -420,4 +420,94 @@ test('mini.html + mini.css: không CSS/JS nội tuyến (CSP style-src/script-sr
   assert.doesNotMatch(html.replace(/:root\s*\{[^}]*\}/, ''), /[^-]color:\s*#[0-9a-f]{3,6}/i);
   assert.doesNotMatch(html, /luôn nằm trên|always on top/i, 'không hứa luôn nằm trên mọi ứng dụng');
   assert.match(html, /src="mini\.js"/);
+});
+
+// ---------- T5.97: moThuGon (Document PiP chính, window.open dự phòng) ----------
+function giaCuaSo({ pip = 'ok' } = {}) {
+  const goi = { request: [], open: [], nap: [], dongPip: 0 };
+  const nghe = {};
+  const cuaSoPip = { closed: false, close() { goi.dongPip++; this.closed = true; },
+    addEventListener: (ev, fn) => { nghe[ev] = fn; } };
+  const w = {
+    open: (...a) => { goi.open.push(a); return { closed: false, close() { this.closed = true; } }; },
+  };
+  if (pip !== 'khong') {
+    w.documentPictureInPicture = {
+      requestWindow: (opt) => {
+        goi.request.push(opt);
+        return pip === 'tu_choi' ? Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' }))
+          : Promise.resolve(cuaSoPip);
+      },
+    };
+  }
+  return { w, goi, cuaSoPip, nghe };
+}
+
+test('moThuGon: có PiP thì mở PiP 380x260, nạp mini vào đó, không window.open; requestWindow gọi đồng bộ', async () => {
+  const { w, goi, cuaSoPip } = giaCuaSo();
+  const c = dongHo();
+  const hua = moThuGon('S1', { w, ...c, nap: async (pip, sid) => { goi.nap.push([pip, sid]); } });
+  assert.equal(goi.request.length, 1, 'requestWindow gọi ngay trong cú bấm, trước mọi await');
+  const h = await hua;
+  assert.equal(h.kieu, 'pip');
+  assert.equal(h.cuaSo, cuaSoPip);
+  assert.equal(h.loiPip, null);
+  assert.deepEqual(goi.request[0], KICH_THUOC);
+  assert.deepEqual(goi.nap, [[cuaSoPip, 'S1']]);
+  assert.equal(goi.open.length, 0);
+});
+
+test('moThuGon: PiP bị từ chối / không có / nạp lỗi thì rơi về window.open; cả hai lỗi thì null', async () => {
+  const c = dongHo();
+  const nap = async () => {};
+  let x = giaCuaSo({ pip: 'tu_choi' });
+  let h = await moThuGon('S1', { w: x.w, ...c, nap });
+  assert.equal(h.kieu, 'popup');
+  assert.equal(h.loiPip, 'NotAllowedError');
+  assert.deepEqual(x.goi.open, [['mini.html?sid=S1', 'la-mini-S1', 'popup,width=380,height=260']]);
+  x = giaCuaSo({ pip: 'khong' });
+  h = await moThuGon('S1', { w: x.w, ...c, nap });
+  assert.equal(h.kieu, 'popup');
+  assert.equal(h.loiPip, 'unsupported');
+  x = giaCuaSo();
+  h = await moThuGon('S1', { w: x.w, ...c, nap: async () => { throw new Error('mini.css'); } });
+  assert.equal(h.kieu, 'popup');
+  assert.equal(x.goi.dongPip, 1, 'nạp lỗi thì đóng cửa sổ PiP trống');
+  assert.match(h.loiPip, /^nap: mini\.css/);
+  x = giaCuaSo({ pip: 'tu_choi' });
+  x.w.open = () => null;
+  assert.equal(await moThuGon('S1', { w: x.w, ...c, nap }), null, 'trang chính hiện CHU.khongMoDuoc');
+  x = giaCuaSo();
+  assert.equal(await moThuGon('a b', { w: x.w, ...c, nap }), null);
+  assert.equal(x.goi.request.length, 0, 'sid sai thì không mở gì');
+});
+
+test('moThuGon: đóng cửa sổ thì báo trang chính đúng một lần (pagehide của PiP, closed của popup, dong())', async () => {
+  const nap = async () => {};
+  let c = dongHo();
+  let x = giaCuaSo();
+  const bao = [];
+  let h = await moThuGon('S1', { w: x.w, ...c, nap, khiDong: (e) => bao.push(e) });
+  x.nghe.pagehide();
+  x.nghe.pagehide();
+  h.dong();
+  assert.deepEqual(bao, [{ kieu: 'pip' }]);
+  assert.equal(c.hen.filter(Boolean).length, 0, 'đã huỷ nhịp kiểm');
+  c = dongHo();
+  x = giaCuaSo({ pip: 'khong' });
+  bao.length = 0;
+  h = await moThuGon('S1', { w: x.w, ...c, nap, khiDong: (e) => bao.push(e) });
+  const kiemDong = c.hen.find((t) => t?.ms === 500).fn;
+  kiemDong();
+  assert.deepEqual(bao, []);
+  h.cuaSo.closed = true;
+  kiemDong(); kiemDong();
+  assert.deepEqual(bao, [{ kieu: 'popup' }]);
+  c = dongHo();
+  x = giaCuaSo();
+  bao.length = 0;
+  h = await moThuGon('S1', { w: x.w, ...c, nap, khiDong: (e) => bao.push(e) });
+  h.dong();
+  assert.equal(x.goi.dongPip, 1);
+  assert.deepEqual(bao, [{ kieu: 'pip' }]);
 });

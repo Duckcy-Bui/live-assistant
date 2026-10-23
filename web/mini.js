@@ -33,8 +33,9 @@ export function moTa({ st, mat, cho = [] }) {
   return m;
 }
 
-function gan(doc, loc) {
-  const sid = new URLSearchParams(loc.search).get('sid') ?? '';
+// Gắn giao diện vào `doc`: mini.html tự gọi với document của nó; T5.97 moThuGon gọi với document của cửa sổ
+// Document PiP (win = cửa sổ PiP, chung JS context với trang chính). moRong: đưa cửa sổ chính lên sau khi gửi 'expand'.
+export function gan(doc, sid, { win = globalThis, moRong = () => globalThis.opener?.focus?.() } = {}) {
   const $ = (id) => doc.getElementById(id);
   const ve = (trang) => {
     const m = moTa(trang);
@@ -56,13 +57,17 @@ function gan(doc, loc) {
   $('mn-nghe').onclick = () => dich.gui('listen_toggle');
   $('mn-nhin').onclick = () => dich.gui('vision_toggle');
   $('mn-huy').onclick = () => dich.gui('interrupt');
-  // Mở rộng: trang chính nhận 'expand' rồi tự đóng cửa sổ nhỏ (nó giữ handle từ moCuaSoNho). Đóng ngay ở đây có thể
+  // Mở rộng: trang chính nhận 'expand' rồi tự đóng cửa sổ nhỏ (nó giữ handle từ moThuGon). Đóng ngay ở đây có thể
   // làm mất tin vừa gửi. Đưa cửa sổ chính lên trước nếu trình duyệt cho phép.
-  $('mn-mo-rong').onclick = () => { if (dich.gui('expand')) globalThis.opener?.focus?.(); };
+  $('mn-mo-rong').onclick = () => { if (dich.gui('expand')) moRong(); };
   doc.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('mn-huy').disabled) { e.preventDefault(); dich.gui('interrupt'); }
   });
-  globalThis.addEventListener?.('pagehide', () => dich.dong());
+  win.addEventListener?.('pagehide', () => dich.dong());
+  return dich;
 }
 
-if (typeof document !== 'undefined' && typeof location !== 'undefined') gan(document, location);
+// Tự chạy chỉ khi chính trang này là mini.html (có #mn-tieu-de); import từ trang chính để nạp vào PiP thì không chạy.
+if (typeof document !== 'undefined' && document.getElementById?.('mn-tieu-de') && typeof location !== 'undefined') {
+  gan(document, new URLSearchParams(location.search).get('sid') ?? '');
+}

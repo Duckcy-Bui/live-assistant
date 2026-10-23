@@ -212,10 +212,76 @@ export function taoDich({ sid, ve, Kenh = globalThis.BroadcastChannel, henGio = 
 }
 
 // ---------- mở cửa sổ nhỏ (trang chính gọi trong sự kiện bấm nút "Thu gọn") ----------
-// Dùng cửa sổ phụ window.open. Firefox 153 có Document Picture-in-Picture (đã kiểm headless, docs/spike/t5.94-mini.md)
-// nhưng bản này chưa dùng: chuyển sang PiP là task riêng. Không gọi là "luôn nằm trên mọi ứng dụng".
+// T5.97 (la-lead 17:52): Document Picture-in-Picture là đường CHÍNH (khung được thiết kế để nằm trên cửa sổ khác; Firefox
+// 153 có, docs/spike/t5.94-mini.md), window.open là DỰ PHÒNG khi không có PiP, PiP bị từ chối hoặc nạp lỗi.
+// "Luôn nổi trên" chỉ xác nhận được khi chủ dự án xem trên màn hình thật; chữ trên trang không hứa điều đó.
+export const KICH_THUOC = { width: 380, height: 260 };
+
+// Cửa sổ phụ window.open (dự phòng). Không gọi là "luôn nằm trên mọi ứng dụng".
 export function moCuaSoNho(sid, { w = globalThis.window } = {}) {
   if (!sidHopLe(sid)) return null;
   const url = `mini.html?sid=${encodeURIComponent(sid)}`;
-  return w?.open?.(url, tenKenh(sid), 'popup,width=380,height=260') ?? null;
+  return w?.open?.(url, tenKenh(sid), `popup,width=${KICH_THUOC.width},height=${KICH_THUOC.height}`) ?? null;
+}
+
+// Nạp mini.html + mini.css vào document của cửa sổ PiP rồi gắn giao diện (mini.js) chạy trong context trang chính;
+// trạng thái/lệnh vẫn qua BroadcastChannel như cửa sổ phụ. CSP vẫn áp dụng: chỉ <link> tới mini.css, không <style>.
+export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL('./', import.meta.url) } = {}) {
+  const r = await w.fetch(new URL('mini.html', goc), { credentials: 'same-origin' });
+  if (!r.ok) throw new Error(`mini.html ${r.status}`);
+  const nguon = new w.DOMParser().parseFromString(await r.text(), 'text/html');
+  const d = pip.document;
+  d.documentElement.lang = 'vi';
+  d.title = nguon.title;
+  const link = d.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('mini.css', goc).href;
+  const daNap = new Promise((ok, loi) => { link.onload = ok; link.onerror = () => loi(new Error('mini.css')); });
+  d.head.append(link);
+  for (const n of nguon.body.querySelectorAll('script')) n.remove();
+  d.body.dataset.sacThai = nguon.body.dataset.sacThai ?? 'canh-bao';
+  d.body.append(...[...nguon.body.childNodes].map((n) => d.importNode(n, true)));
+  await daNap;
+  const { gan } = await import('./mini.js');
+  return gan(d, sid, { win: pip, moRong: () => w.focus?.() });
+}
+
+// Mở "Thu gọn": PiP trước, lỗi thì window.open. PHẢI gọi ngay trong cú bấm của người dùng: requestWindow được gọi
+// đồng bộ trước mọi await. Trả {kieu: 'pip' | 'popup', cuaSo, loiPip, dong()} hoặc null (không mở được: trang chính
+// hiện CHU.khongMoDuoc). khiDong({kieu}) được gọi đúng một lần khi cửa sổ đóng (người dùng đóng, dong(), hoặc trang đi).
+export async function moThuGon(sid, { w = globalThis.window, khiDong = () => {}, henGio = setInterval,
+  huyHen = clearInterval, nap = napVaoPip } = {}) {
+  if (!sidHopLe(sid)) return null;
+  const dpip = w?.documentPictureInPicture;
+  let pip = null;
+  let loiPip = null;
+  if (typeof dpip?.requestWindow === 'function') {
+    const hua = dpip.requestWindow({ ...KICH_THUOC });         // gọi đồng bộ trong cú bấm
+    try { pip = await hua; } catch (e) { loiPip = e?.name || 'Error'; }
+    if (pip) {
+      try { await nap(pip, sid, { w }); } catch (e) {
+        loiPip = `nap: ${e?.message ?? e}`;
+        try { pip.close(); } catch { /* đã đóng */ }
+        pip = null;
+      }
+    }
+  } else loiPip = 'unsupported';
+  let kieu = 'pip';
+  let cuaSo = pip;
+  if (!cuaSo) { kieu = 'popup'; cuaSo = moCuaSoNho(sid, { w }); }
+  if (!cuaSo) return null;
+  let daBao = false;
+  let hen = null;
+  const bao = () => {
+    if (daBao) return;
+    daBao = true;
+    huyHen(hen);
+    khiDong({ kieu });
+  };
+  hen = henGio(() => { if (cuaSo.closed) bao(); }, 500);
+  if (kieu === 'pip') cuaSo.addEventListener?.('pagehide', bao);
+  return {
+    kieu, cuaSo, loiPip,
+    dong() { try { cuaSo.close(); } catch { /* đã đóng */ } bao(); },
+  };
 }
