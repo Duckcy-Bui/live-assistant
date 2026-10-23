@@ -1,0 +1,47 @@
+{
+  "guidance": {
+    "known_llm_trace_vnd": "197.63493750",
+    "missing_cost_sent": [
+      {
+        "attempt_id": "4b87259a-e28d-4a25-bd17-a1a5849e7f1f",
+        "model": "claude-haiku-4-5-20251001",
+        "source": "primary",
+        "outcome": "header_timeout",
+        "sent_to_provider": true,
+        "header_ms": null,
+        "usage": null,
+        "cost": null
+      }
+    ],
+    "unknown_delta_vnd": 20.3206,
+    "null_cost_not_sent": [
+      "09474a3c-0001-4dd7-99bc-5da10d2483e7"
+    ],
+    "known_non_llm_remainder_vnd": "16.76806250",
+    "tts_http_200": [
+      "2026-10-23 10:04:37,895 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/audio/speech \"HTTP/1.1 200 OK\"",
+      "2026-10-23 10:05:38,803 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/audio/speech \"HTTP/1.1 200 OK\""
+    ],
+    "note": "Không cộng cost null của request đã gửi thành0. Remainder là hiệu hai tổng đã rounding, không phải hóa đơn từng request; null chưa gửi không tính vào HTTP."
+  },
+  "limits": {
+    "known_llm_trace_vnd": "98.3807500",
+    "missing_cost_sent": [
+      {
+        "attempt_id": "ed53cf56-bc3f-4f80-bbfb-49cc1ab107dd",
+        "model": "claude-haiku-5-5",
+        "source": "hedge",
+        "outcome": "header_timeout",
+        "sent_to_provider": true,
+        "header_ms": null,
+        "usage": null,
+        "cost": null
+      }
+    ],
+    "unknown_delta_vnd": 19.9347,
+    "null_cost_not_sent": [],
+    "known_non_llm_remainder_vnd": "-0.0000500",
+    "tts_http_200": [],
+    "note": "Không cộng cost null của request đã gửi thành0. Remainder là hiệu hai tổng đã rounding, không phải hóa đơn từng request; null chưa gửi không tính vào HTTP."
+  }
+}

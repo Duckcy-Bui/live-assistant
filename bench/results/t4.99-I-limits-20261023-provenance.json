@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-23T10:14:10+07:00",
+  "server_revision": "f0794e8bfd88455c83243fcb62b7e8f5c72565bb",
+  "server_root": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand-i",
+  "runner_root": "/home/duckcy/work/live-assistant",
+  "runner_revision": "d2a1004a8e8a7fe634b0913bc5d9ffc4ccd27d8f",
+  "source_clean": true,
+  "source_trees": {
+    "server": "6f676896c5d786368f6b6b4a7ae6a210449f0df2",
+    "web": "9ae31989df7ae22a22b67d566105e489e618e495",
+    "config": "4ebb84864898db3c3f12ee800ce898108bcc6c48",
+    "bin": "1900920d3ef00f12392dc0c08abd82f1c02c1455",
+    "profiles": "a1534860958bc0715c8a6ffb0bc2d14bf26b6e50",
+    "tests/fixtures/g2": "93ec0380699235c81d5092053f8c495ce380781c"
+  },
+  "trace_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/operational.jsonl",
+  "trace_offset": 484281,
+  "log_path": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand-i/data/logs/server-2026-10-23.log",
+  "log_offset": 13318,
+  "settings_path": "/home/duckcy/work/live-assistant/.worktrees/la-lead-cand-i/data/settings.json",
+  "settings_exists_before": false,
+  "settings_light_model_before": null,
+  "policy": {
+    "memory": false,
+    "observe": false,
+    "voice_commands": false,
+    "frame_change_hint": true,
+    "heavy_model": "claude-haiku-4-5-20251001",
+    "light_model": "claude-haiku-5-5",
+    "light_hedge_model": "claude-haiku-5-5",
+    "heavy_hedge_model": "claude-haiku-4-5-20251001",
+    "light_hedge_after_s": 3.9,
+    "heavy_hedge_after_s": 5.0,
+    "attempt_first_text_timeout_s": 8.0,
+    "hedge_enabled": true,
+    "close_timeout_s": 0.5,
+    "header_timeout_s": 8,
+    "stream_idle_timeout_s": 30,
+    "drain_timeout_s": 90,
+    "max_draining": 4,
+    "drain_notice_interval_s": 60,
+    "total_turn_timeout_s": 12.0,
+    "total_after_text_timeout_s": 30.0,
+    "max_output_tokens": 160,
+    "max_history_turns": 4,
+    "max_context_chars": 12000,
+    "max_frame_age_ms": 2000,
+    "speculative": true,
+    "settle_ms": 700,
+    "max_drafts": 4,
+    "speculative_cap_vnd": 40,
+    "final_audio_timeout_s": 12
+  },
+  "model_requests": {
+    "claude-haiku-5-5": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "cost_group": "claude_code",
+  "model_groups": {
+    "claude-haiku-4-5-20251001": "claude_code",
+    "claude-haiku-5-5": "claude_code_max"
+  },
+  "plan": {
+    "schema_version": 1,
+    "acceptance": "UNASSESSED",
+    "max_run_vnd": 600,
+    "jpeg_quality": 90,
+    "audio_source": "coral",
+    "fixture_sha256": "1228228ed3922ccb9cfc5b52b4c26aa8bfb6a156800298714cabbb2e84974b1f",
+    "name": "T4.55-L01-L10",
+    "suite": "limits",
+    "fresh_session_per_case": true,
+    "prelude_turns": 2,
+    "planned_scored_turns": 10,
+    "cli_plan": "L01:key,L02:key,L03:key,L04:key,L05:key,L06:key,L07:key,L08:key,L09:key,L10:key",
+    "setup": "L01 no sharing/frame; L02 A prelude then vision paused/localB only; L03 A prelude then disconnect/resume same session with sharing off/no frame; L04–L10 fixture image",
+    "server_revision": "f0794e8",
+    "authorization": "GO lead10:02 I run2"
+  },
+  "audio_source": "coral",
+  "jpeg_quality": 90,
+  "fresh_session_per_case": true,
+  "max_run_vnd": 600,
+  "authorization": "lead10:02 GO I guidance22 then limits10; first5 3 no-audio stops entire I",
+  "runtime_scope": "Whisper/LLM/VieNeu real; playback ACK simulated; no physical calibration",
+  "controller_offline_checks": "H controller unchanged; pure rules + fake runner SIGINT tested before H",
+  "controller_argv_scope": "only own subprocess runner; main source unchanged",
+  "gpu_before": [],
+  "port_before_free": true,
+  "runner_script_sha256": "aca0fde71f71f6c5505387160713356c04c88486a56c1c0de58a170bdd796e88",
+  "startup_at": "2026-10-23T10:14:34+07:00",
+  "ready_health": {
+    "ready": true,
+    "status": "ready",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "total_mib": 6144,
+      "used_mib": 3717,
+      "free_mib": 2090,
+      "driver": "595.91.07",
+      "process_mib": 2180
+    },
+    "models": {
+      "whisper": "loaded",
+      "silero": "loaded",
+      "piper": "loaded",
+      "vieneu": "loaded"
+    },
+    "warmup": {
+      "whisper_load_ms": 1929,
+      "whisper_warm_ms": 663,
+      "whisper_after_warm_ms": 463,
+      "whisper_text_ok": true,
+      "silero_load_ms": 23,
+      "silero_warm_ms": 3,
+      "piper_load_warm_ms": 1261,
+      "piper_after_warm_ms": 17,
+      "vieneu_ready_ms": 6653,
+      "total_ms": 11053,
+      "vram_process_mib": 2180,
+      "rss_mib": 892.3
+    },
+    "problems": [],
+    "vieneu": {
+      "state": "ready",
+      "pid": 326000,
+      "restarts": 0,
+      "ready_ms": 6652,
+      "last_error": null,
+      "socket": "/run/user/1000/live-assistant-vieneu-325820.sock",
+      "pidfile": "/run/user/1000/live-assistant-vieneu-325820.sock.pid"
+    },
+    "min_free_vram_mib": 500
+  },
+  "server_pid": 325820,
+  "worker_pid": 326000,
+  "launcher_pty": 18912,
+  "ready_at": "2026-10-23T10:15:22+07:00",
+  "controller_pty": 72661,
+  "runner_pid": 327198,
+  "trace.jsonl": {
+    "start": 484281,
+    "end": 503719,
+    "bytes": 19438,
+    "sha256": "974f0349cbab832abd62fde1e1894837480272c97de0a482d1a7d62cac0a04f7"
+  },
+  "server.log": {
+    "start": 13318,
+    "end": 19566,
+    "bytes": 6248,
+    "sha256": "53d8870fe036ab007eceba3caf94ecd59dbb5a241106a2790bbdd0e34d3da9a8"
+  },
+  "finished_at": "2026-10-23T10:19:16+07:00",
+  "server_head_after": "f0794e8bfd88455c83243fcb62b7e8f5c72565bb",
+  "source_diff_after": []
+}
