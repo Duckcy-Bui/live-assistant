@@ -1,0 +1,138 @@
+{
+  "at": "2026-10-23T08:32:35+07:00",
+  "reason": "la-lead08:28 first5 failure threshold; entire F stopped",
+  "guidance_planned": 22,
+  "guidance_plan_records": 6,
+  "guidance_target_turns_asked": 5,
+  "guidance_answers_with_audio": 3,
+  "guidance_failed_target_turns": [
+    "C01",
+    "C02"
+  ],
+  "guidance_setup_unrun": [
+    {
+      "id": "C05",
+      "mode": "key",
+      "reason": "prelude_failed"
+    }
+  ],
+  "guidance_not_entered": [
+    {
+      "n": 7,
+      "id": "N01",
+      "mode": "silence"
+    },
+    {
+      "n": 8,
+      "id": "N02",
+      "mode": "key"
+    },
+    {
+      "n": 9,
+      "id": "N03",
+      "mode": "silence"
+    },
+    {
+      "n": 10,
+      "id": "N04",
+      "mode": "key"
+    },
+    {
+      "n": 11,
+      "id": "N05",
+      "mode": "silence"
+    },
+    {
+      "n": 12,
+      "id": "D01",
+      "mode": "key"
+    },
+    {
+      "n": 13,
+      "id": "D02",
+      "mode": "silence"
+    },
+    {
+      "n": 14,
+      "id": "D03",
+      "mode": "key"
+    },
+    {
+      "n": 15,
+      "id": "D04",
+      "mode": "silence"
+    },
+    {
+      "n": 16,
+      "id": "D05",
+      "mode": "key"
+    },
+    {
+      "n": 17,
+      "id": "G01",
+      "mode": "silence"
+    },
+    {
+      "n": 18,
+      "id": "G02",
+      "mode": "key"
+    },
+    {
+      "n": 19,
+      "id": "G03",
+      "mode": "silence"
+    },
+    {
+      "n": 20,
+      "id": "G04",
+      "mode": "key"
+    },
+    {
+      "n": 21,
+      "id": "G05",
+      "mode": "silence"
+    },
+    {
+      "n": 22,
+      "id": "N04",
+      "mode": "think"
+    }
+  ],
+  "guidance_total_unrun": 17,
+  "limits": {
+    "planned": 10,
+    "asked": 0,
+    "unrun": 10,
+    "ids": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L07",
+      "L08",
+      "L09",
+      "L10"
+    ],
+    "startup": false,
+    "usage_snapshot_taken": false
+  },
+  "prelude_turns_asked": 1,
+  "prelude_failed": [
+    {
+      "id": "previous-image",
+      "parent_case": "C05",
+      "reason": "final_audio_timeout"
+    }
+  ],
+  "extra_case_after_threshold": {
+    "id": "C04",
+    "mode": "think",
+    "started_ms": 1792718930494.126,
+    "finished_ms": 1792718951111.3638
+  },
+  "third_failure_finished_ms": 1792718924754.9175,
+  "runner_interrupted_at": "2026-10-23T08:29:12+07:00",
+  "acceptance": "UNASSESSED_PARTIAL_STOPPED"
+}

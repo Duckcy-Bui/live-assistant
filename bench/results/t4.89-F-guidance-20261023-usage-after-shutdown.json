@@ -1,0 +1,26 @@
+{
+ "at": "2026-10-23T08:29:56+07:00",
+ "total_usage_cents": 58.7044,
+ "vnd": 1907.893,
+ "vnd_per_usd": 3250.0,
+ "endpoint": "/v1/dashboard/billing/usage",
+ "ledger": {
+  "day": "2026-10-23",
+  "by_status": {
+   "estimated": {
+    "count": 207,
+    "vnd": 1791.1335
+   },
+   "final": {
+    "count": 430,
+    "vnd": 0.0
+   },
+   "unknown": {
+    "count": 14,
+    "vnd": 560.9086
+   }
+  },
+  "total_vnd": 2352.0421,
+  "unknown_vnd": 560.9086
+ }
+}

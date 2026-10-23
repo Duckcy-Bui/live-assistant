@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-23T08:29:12+07:00",
+  "rule": "la-lead08:28: at least3 of first5 cases no audio/header_timeout or no text -> stop entire F",
+  "executed": 6,
+  "first5_seen": 5,
+  "failed": [
+    {
+      "id": "C01",
+      "reason": "final_audio_timeout",
+      "notices": []
+    },
+    {
+      "id": "C02",
+      "reason": "error",
+      "notices": [
+        {
+          "level": "error",
+          "code": "provider_error",
+          "message": "Không hoàn tất được câu trả lời; bạn có thể hỏi lại.",
+          "engine": null,
+          "seg": null
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "reason": null,
+      "notices": null
+    }
+  ],
+  "stop": true,
+  "shop_delta_run_vnd": 148.2,
+  "runner_interrupt_at": "2026-10-23T08:29:12+07:00",
+  "extra_plan_entries_before_interrupt": [
+    "C04:think"
+  ],
+  "scope": "entire F including limits; no second startup authorized after threshold",
+  "stop_detection_late": true
+}
