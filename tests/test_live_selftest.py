@@ -62,13 +62,107 @@ def test_cancelled_sentences_are_counted_but_missing_ack_is_separate():
 
 
 def test_text_sent_to_shop_is_counted_even_if_local_voice_wins():
-    rows = [{'mode':'key','notices':[{'code':'tts_text_sent'},{'code':'tts_text_sent'}]},
-            {'mode':'key','notices':[{'code':'tts_fallback_local'}]},
-            {'mode':'key'}]
+    rows = [{'session_id':'s1','turn':1,'mode':'key','notices':[]},
+            {'session_id':'s1','turn':2,'mode':'key','notices':[{'code':'tts_fallback_local'}]},
+            {'session_id':'s2','turn':1,'mode':'key','notices':[{'code':'tts_text_sent'}]}]
+    def event(sid, turn, flag):
+        return {'session_id':sid,'message':{'type':'cost','last':{'turn':turn,'tts_text_sent':flag}}}
+    report = {'results':rows, 'prelude_results':[], 'cost_events':[
+        event('s1',1,False),event('s1',1,True),event('s1',1,True),event('s1',1,False),
+        event('s1',2,False),event('s2',1,'true'),
+        {'session_id':'s2','message':{'type':'cost','last':None,
+            'rows':[{'turn':1,'tts_text_sent':True}]}}]}
+    live.apply_cost_evidence(report)
     snapshot = {'day':'fake','total_vnd':0,'unknown_vnd':0}
     result = summarize(rows,snapshot,snapshot)['by_mode']['key']
-    assert result['tts_text_sent_notices']==2 and result['tts_text_sent_turns']==1
+    assert [r['tts_text_sent'] for r in rows] == [True, False, None]
+    assert rows[0]['cost_event_indices'] == [0,1,2,3]
+    assert result['tts_text_sent_turns']==1 and result['tts_text_sent_unknown_turns']==1
+    assert result['tts_text_sent_source']=='cost.last.tts_text_sent'
+    assert 'tts_text_sent_notices' not in result
     assert result['fallback_count']==1 # gửi chữ không có nghĩa shop thắng hedge
+
+
+def test_cost_events_keep_prelude_and_other_session_separate_from_scored_turn():
+    scored = {'session_id':'s2','turn':2,'mode':'key'}
+    prelude = {'session_id':'s2','turn':1,'mode':'key'}
+    report = {'results':[scored], 'prelude_results':[prelude], 'cost_events':[
+        {'session_id':'s1','message':{'type':'cost','last':{'turn':2,'tts_text_sent':True}}},
+        {'session_id':'s2','message':{'type':'cost','last':{'turn':1,'tts_text_sent':True}}},
+        {'session_id':'s2','message':{'type':'cost','last':{'turn':2}}},
+        {'session_id':'s2','message':{'type':'cost','last':{'turn':True,'tts_text_sent':True}}}]}
+    live.apply_cost_evidence(report)
+    assert prelude['tts_text_sent'] is True and scored['tts_text_sent'] is None
+    snapshot = {'day':'fake','total_vnd':0,'unknown_vnd':0}
+    summary = summarize([scored],snapshot,snapshot)['by_mode']['key']
+    assert summary['tts_text_sent_turns']==0 and summary['tts_text_sent_unknown_turns']==1
+
+
+def test_ws_reader_records_cost_after_done_and_during_stop_without_real_network(monkeypatch):
+    sockets=[]
+    class Socket:
+        def __init__(self): self.inbox=asyncio.Queue()
+        async def send(self, raw):
+            if isinstance(raw, bytes): return
+            message=json.loads(raw)
+            if message['type']=='hello':
+                for value in (
+                    {'type':'welcome','session_id':'fixture-cost','session':'active',
+                     'resumed':False,'profile':{'id':'chung'}},
+                    {'type':'cost','last':{'turn':1,'tts_text_sent':False}}):
+                    await self.inbox.put(json.dumps(value))
+            elif message['type']=='session_stop':
+                await self.inbox.put(json.dumps({'type':'cost','last':{'turn':1,'tts_text_sent':True},
+                                                'rows':None,'today':20}))
+                await self.inbox.put(json.dumps({'type':'session_stop'}))
+        def __aiter__(self): return self
+        async def __anext__(self): return await self.inbox.get()
+    @asynccontextmanager
+    async def connect(*args,**kwargs):
+        socket=Socket();sockets.append(socket);yield socket
+    monkeypatch.setattr(live,'connect',connect)
+    report={'session_ids':[],'health_not_ready':[],'microphone_packets_sent':0,'ack_callback_errors':[],
+            'results':[],'prelude_results':[]}
+    async def scenario():
+        async with live.page_connection(report) as connection:
+            cost=await asyncio.wait_for(connection.inbox.get(),1)
+            assert cost['type']=='cost'
+            report['results'].append({'session_id':connection.session_id,'turn':1,'mode':'key'})
+            await sockets[0].inbox.put(json.dumps({'type':'assistant_done','turn':1}))
+            assert (await asyncio.wait_for(connection.inbox.get(),1))['type']=='assistant_done'
+        live.apply_cost_evidence(report)
+    asyncio.run(scenario())
+    events=report['cost_events']
+    assert len(events)==2 and all(e['session_id']=='fixture-cost' for e in events)
+    assert all(type(e['received_at_ms']) in (int,float) for e in events)
+    assert [e['message']['last']['tts_text_sent'] for e in events]==[False,True]
+    assert events[1]['message']['today']==20 # giữ tin cost gốc, không chỉ một cờ
+    assert report['results'][0]['tts_text_sent'] is True
+
+
+def test_main_checkpoint_revises_old_turn_for_late_cost_after_case(tmp_path,monkeypatch):
+    ledger,out=tmp_path/'ledger',tmp_path/'report.json';seed_ledger(ledger,10)
+    @asynccontextmanager
+    async def connection(report):
+        report['session_ids'].append('late')
+        report['cost_events'].append({'session_id':'late','message':{'type':'cost',
+            'last':{'turn':1,'tts_text_sent':False}}})
+        yield SimpleNamespace(session_id='late',page=object())
+        report['cost_events'].append({'session_id':'late','message':{'type':'cost',
+            'last':{'turn':1,'tts_text_sent':True}}})
+    async def run(*args,**kwargs):
+        return {'id':'C01','mode':'key','session_id':'late','turn':1,'answer':'Mẫu.'}
+    async def sleep(*args): pass
+    monkeypatch.setattr(live,'page_connection',connection)
+    monkeypatch.setattr(live,'run_guidance_case',run)
+    monkeypatch.setattr(live.asyncio,'sleep',sleep)
+    asyncio.run(live.main(out,[('C01','key')],ledger=ledger,fresh_session_per_case=True,
+        shop_before={'at':'fixture','vnd':10},shop_snapshotter=lambda:{'at':'fixture','vnd':10}))
+    result=json.loads(out.read_text())
+    assert result['schema_version']==6 and len(result['cost_events'])==2
+    assert result['results'][0]['tts_text_sent'] is True
+    assert result['results'][0]['cost_event_indices']==[0,1]
+    assert result['summary']['by_mode']['key']['tts_text_sent_turns']==1
 
 
 def test_think_route_counts_only_observed_sonnet_and_pacing_preserves_time():
