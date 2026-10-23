@@ -343,3 +343,4 @@
 - 17:13 T5.91 M1 e9e2e95 (token tối, font tự host, 44px; node 121); cho smoke headless.
 - 17:14 gộp T5.95 ui-copy 26 → b417385; po soạn nháp user-guide UI mới.
 - 17:15 cron: 6/6 working (frontend M1→smoke/M2, voice T5.92, brain T5.70, po ui-copy Gửi + user-guide, qa T5.96).
+- 17:15 gộp po 1db4a9f + 225371c (user-guide T5.65); la-ui M1 smoke-ws 122/122, a11y 20/20.
