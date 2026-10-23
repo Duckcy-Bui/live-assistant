@@ -542,3 +542,4 @@
 - 22:11 qa: after-tool chỉ 1 SID → tách buổi; chốt buổi 1 (11 UNMARKED, 129,28đ) bằng g2_retake_after ngay.
 - 22:13 chủ dự án dừng thử nghiệm (L-55); after-tool chặn vì 34 dòng TTS 0đ thiếu kind/SID (lỗi công cụ) → Ctrl+C ngay + 1 usage-after tay theo GO, đối soát tay.
 - 22:15 app G2 tắt, GPU trống → hết đóng băng. Giao: voice trace session_start+SID và 34 dòng TTS 0đ thiếu kind; frontend nhãn Nguồn + điều tra con trỏ; brain hash ứng viên T5.70; po cập nhật g2-result/after-g2 theo L-55; qa usage-after + đối soát tay.
+- 22:16 G2 bù đối soát tay: shop +129,2915đ vs ledger +129,2785đ (lệch 0,013đ ≈0,01%, unknown mới 0) → G2-03 buổi này trong ±10%. 1 GET after đúng GO. qa viết bench/G2-RETAKE-1-RESULT.md.

@@ -304,3 +304,4 @@
 - 21:39 la-qa chốt T1.1 ĐẠT (CPU, report a84d09b): chuỗi 4f2587b→13ff262→699459c→4485ebf→697609a→3093190. Chờ lead gộp/việc.
 - 21:44 T1.1 đã vào main a9c59cf (vad_trace_path bật). Chờ việc, không GPU.
 - 21:45 ĐÓNG BĂNG (G2 bù): không có tiến trình test/GPU nào của la-voice đang chạy; chỉ đọc/viết docs nhẹ tới khi lead báo xong.
+- 22:16 hết đóng băng; việc mới: (1) trace session_start khi Bắt đầu + session_id, (2) ledger TTS 0đ thiếu kind/SID
