@@ -613,3 +613,4 @@
 - 23:55 la-android-a3-ui ae1291a (+CongDoc, sửa P2 #1; 52 test, lint 0 lỗi). Chờ voice: khoá recognizer chung + P2 #2 PhienNghe.
 - 23:55 cron: frontend soạn runbook máy sáng + script pin 30 phút; po đã soạn báo cáo sáng?
 - 23:57 po cập nhật trạng thái T6.2/T6.3 TASKS.md.
+- 23:58 voice khoá chung 99dd68d + sửa P2 #2 48b663d (32 test) → frontend pick + sửa test DieuPhien (APK sáng); qa kiểm; po câu nhan_dang_dang_ban.
