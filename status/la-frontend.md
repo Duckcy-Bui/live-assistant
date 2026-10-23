@@ -236,3 +236,7 @@
 2026-10-23 23:52 la-frontend: A3 UI bản 2 ee6a8f5 (pick 05b118e, d427cfc); 47 tests 0 fail; lint 0 lỗi; thêm FOREGROUND_SERVICE_MICROPHONE, không INTERNET; chưa cài. Đã báo lead + voice + po.
 2026-10-23 23:53 la-frontend: la-android-a3-ui 923d61b (pick A2 5984a55/99f21fd/5a031a9), 47 tests 0 fail, APK a6ed997e…, không INTERNET, chưa cài. Chờ la-voice P2.
 2026-10-23 23:55 la-frontend: la-android-a3-ui ae1291a (pick CongDoc + P2, nối CongDoc), 52 tests 0 fail, không INTERNET. Chờ khoá recognizer la-voice.
+2026-10-24 00:00 la-frontend: APK sáng mai = la-android-a3-ui 80106a7e552f3db57cb767ecf69958ab0aa46876 (56 tests 0 fail, lint 0 lỗi, sha256 bb21f3ad…, không INTERNET, chưa cài). Runbook android/tools/a3-sang.md + pin-30p.sh. Đã báo lead + voice.
+2026-10-24 00:01 la-frontend: chờ la-voice sửa P2 khoá 99dd68d, rồi pick + build APK sáng.
+2026-10-24 00:02 la-frontend: review client stream la-brain 0f0a948: nối được; cao 0, vừa 2 (sentAt trước connect → unknown khi chưa kết nối; mã lỗi chưa đóng), thấp 3; 107 tests 0 fail. Đã báo lead + brain.
+2026-10-24 00:03 la-frontend: APK sáng = la-android-a3-ui abba1e4dcfa2881ae953460dc34a9df2c79d0d5a (pick a4ae040; 57 tests 0 fail; sha256 08bb84c2…; không INTERNET; chưa cài). Đã báo lead + voice.

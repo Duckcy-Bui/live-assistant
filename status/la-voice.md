@@ -347,3 +347,7 @@
 - 23:45 review A3 UI c7123f7: đạt có điều kiện, vừa 1 (thiếu 05b118e/d427cfc → kẹt DA_TAI_CHUA_KIEM), thấp 2. Chờ việc.
 - 23:50 CongDoc: trạng thái giọng + làm nóng + hàng đợi lượt đầu
 - 23:53 xong lead 23:49: 7b31167 CongDoc + MayDocAndroid.taoCong (sự kiện giọng, làm nóng, hàng đợi ≤5 s) và 63dd86b sửa P2 QA (datDangDoc giữ LOI), nhánh la-android-voice-a3; 29 tests/0, không INTERNET; đã báo lead, frontend, qa
+- 23:58 la-android-voice-a3 HEAD 99dd68d: 48b663d (P2 thứ hai QA, hẹn lại chốt im) + pick -x A2 4 commit + 99dd68d (KhoaNhanDang.CHUNG cho A2 + PhienNghe, lead 23:53); 32 tests/0, không INTERNET; đã báo qa (kiểm 48b663d), frontend (cách sửa DieuPhienTest), lead
+- 23:59 bắt đầu lead 23:59: DocTheoDoan nhận delta stream, nối onText của client brain
+- 00:02 a4ae040 sửa P2 QA vượt khoá (tamDung/tiepTuc); đã báo qa/frontend/lead; tiếp việc 23:59
+- 00:05 xong lead 23:59: 6adae6b DocTheoDoan nhận delta stream (GiaoChuTraLoi, giaoQua, hetGiao cho client brain 0f0a948); 40/0; pick lên abba1e4 sạch 64/0; QA ĐẠT a4ae040 (06fb3a1); đã báo lead/frontend/brain/qa

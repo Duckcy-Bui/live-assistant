@@ -623,3 +623,4 @@
 - 10-24 00:03 frontend review stream 0f0a948: nối được; V1 sentAt trước connect (lỗi kết nối thành unknown) → lead chốt connect trước, lỗi trước body = 0 final; V2 bảng mã lỗi + StartRejected; T1/T3 docs → brain.
 - 10-24 00:03 APK sáng CHỐT: la-android-a3-ui abba1e4 (= 80106a7 + a4ae040), 57 test, lint 0 lỗi, sha 08bb84c2…, không INTERNET.
 - 10-24 00:04 qa module giọng A3 ĐẠT JVM tới a4ae040 (06fb3a1, 38 PASS, R1–R3 đóng) → gộp báo cáo main. qa chờ hash sửa stream của brain.
+- 10-24 00:05 cron: voice delta stream 6adae6b (40/0) giữ ngoài APK sáng; po soạn câu lỗi trả lời Android; brain sửa stream V1/V2; qa chờ; frontend đang chạy.

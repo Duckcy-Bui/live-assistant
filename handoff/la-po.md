@@ -901,3 +901,11 @@ git status --short --branch
 - 2026-10-23T23:57:11+07:00 — XONG cập nhật TASKS.md cây chính theo lead 23:55: chỉ hai ô Trạng thái T6.2 (dòng 243) và T6.3 (dòng 244). T6.2 ghi màn hình ĐẠT phần đã đo da7da35, giọng 9115775/9944b3d còn thiếu WER thật/chạy lại/pin. T6.3 ghi a56a659/8104bc4, QA dd34273 đúng phạm vi 46 lõi + 4 ảnh bản v1, số 84 test v2 là brain báo; UI ae1291a/CongDoc 7b31167/63dd86b và P2 PhienNghe #2 còn mở. Đã đối chiếu 9 hash tồn tại, kiểm giữ nguyên mô tả/người làm/cột bằng chứng và mọi dòng khác, đọc lại/NFC đạt. Không commit file điều phối; worktree la-po sạch. Chỉ tài liệu, không test/API/GET/A06/adb/GPU.
 - Tiếp: báo lead hai dòng đã sửa, lead tự commit file điều phối. QA cần kiểm lại bản voice sửa P2 #2 và v2 Kotlin; chờ nối máy sáng mới thử thiết bị. Không lấy trạng thái này làm GO hoặc nghiệm thu A3.
 - Kiểm đọc: `sed -n '243,244p' /home/duckcy/work/live-assistant/TASKS.md`. Nháp báo cáo sáng giữ chưa gửi; PO chờ việc offline mới, không dùng A06/adb/API/GPU qua đêm.
+
+- 2026-10-23T23:58:50+07:00 — BẮT ĐẦU chốt câu nhan_dang_dang_ban theo lead 23:58; đối chiếu khóa nhận dạng chung 99dd68d, chỉ Android UI copy; giữ không A06/adb/API/GPU qua đêm.
+
+## 2026-10-23T23:59:47+07:00 — Câu nhận dạng đang bận đã bàn giao
+
+- 2026-10-23T23:59:47+07:00 — XONG câu nhan_dang_dang_ban theo lead 23:58: ef25e035eec849609f5ea7ae46595139b4acc0b8, chỉ android-ui-copy.md mục 3 (+3 dòng). Câu: “Bộ nhận giọng đang được dùng ở màn khác. Kết thúc phiên nghe hoặc lượt thử ở đó rồi bấm Thử lại.” Đối chiếu 99dd68d: khóa giữ cả lúc tạm dừng, không hứa chờ hết câu là dùng được; không đổi thành lỗi mạng/quyền/gói, không tự dừng bên giữ khóa. Câu/NFC/diff sạch, worktree sạch; đã gửi frontend/lead qua Herdr (tin được xếp hàng, chưa coi đã review). Không code/test runtime/A06/adb/API/GET/GPU, 0đ.
+- Bước tiếp: lead review/cherry-pick ef25e03, frontend ánh xạ mã riêng theo mục 3. Chưa kiểm hiển thị hoặc khóa trên máy thật. Giữ lệnh qua đêm, chờ việc offline mới.
+- Kiểm đọc: `git show --check --stat ef25e035eec849609f5ea7ae46595139b4acc0b8`. File điều phối không commit riêng. Nháp báo cáo sáng vẫn chưa gửi; lead cập nhật lúc sáng.

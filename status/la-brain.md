@@ -368,3 +368,5 @@
 - 2026-10-23T23:37:55+07:00 REVIEW RECEIVED A3 a56a659: frontend báo build scope ĐẠT; detached offline clean assembleDebug testDebugUnitTest 50/50 (46brain+4DoKhung), APK/runtime classpath không Gson/vector/README, manifest không đổi/khôngINTERNET. Đây là bằng chứng frontend báo, brain không chạy lại. sourceSets mặc định thừa nhưng không chặn; giữ nguyên commit.
 
 - 2026-10-23T23:42:17+07:00 START A3 stream theo lead23:39: Kotlin HttpURLConnection/SSE, inject fixture key, local HTTP server JVM ephemeral127.0.0.1; reserve→usage settle/unknown, detach+drain L36. Không INTERNET/realkey/API/ADB/GPU. QA c7c831f đãđóngv2, đangbổsung38JVM.
+
+- 2026-10-24T00:01:13+07:00 DONE A3 stream 0f0a94854391a88379337e99b214c9c72d413799 trên la-brain-android-a3 (sau v2 8104bc4). 107JVMpass0fail/error/skip, Gradleoffline8s; parser/HTTPloopbackfake, delivery tách settlement/drainL36. Khôngkeythật/API/INTERNET/ADB/GPU/runtimeAndroid.

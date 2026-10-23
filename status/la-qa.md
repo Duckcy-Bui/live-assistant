@@ -390,3 +390,7 @@
 - 2026-10-23T23:52:11+07:00 START review giọng Android A3: ghim d427cfc44af19d72368bbe6f33f6dff5e85b50ba (0de8ef7→05b118e→d427cfc), checkout QA .scratch/avoi. Đang JVM offline và rà CatCau/MayGoi/ChonGiong/DocTheoDoan/PhienNghe; không adb/API/GPU.
 
 - 2026-10-23T23:56:36+07:00 BLOCKED gộp module giọng A3: P2 LOI tự resume đã đóng bằng63dd86b (probe1PASS); P2 mất hẹn chốt sau CoTieng→no_match/finalrỗng còn mở (probe2FAIL/20s), đã gửi lead+voice. Full JVM63 29PASS/7s, fixture1284 sinhRAMkhớpSHA8200a71f; không nhận fullgreen là đóng ca âm.
+
+- 2026-10-24T00:02:30+07:00 BLOCKED 99dd68d gộp: R1/R2 đã đóng(36JVMpass=32module+4QA), nhưng probe khoá mới R3 FAIL: p2busyLOI→tamDung→tiepTuc bỏqua laykhoa/bo2start1 trongkhip1giữ; đã báo voice+lead. Chờfixriêng. Stream0f0a948 lead00:01 xếp tiếp saugiọng, chưa review/chưa nhận107làQA.
+
+- 2026-10-24T00:04:23+07:00 DONE giọngA3:06fb3a104e7b8e49445da4dcf6077fde575a4bcc, ĐẠT CPU pin a4ae040437bcdf5829761bdd84c20b51f9761d73 (R1 LOI/R2timer/R3khoáđóng),38JVMpass=33owner+5QA/8s. START streamKotlin0f0a948 theo lead00:01, CPUoffline/khôngADB/API/GPU.
