@@ -1,4 +1,4 @@
-# Live Assistant: tổng hợp dự án và quy tắc (cập nhật 23/10/2026 theo L-27–L-50 và các thay đổi trong ngày)
+# Live Assistant: tổng hợp dự án và quy tắc (cập nhật 23/10/2026 theo L-27–L-53 và các thay đổi trong ngày)
 
 Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "sửa R5…" hay "bỏ Q4". Chi tiết nằm trong `PLAN.md` (kế hoạch kỹ thuật), `TEAM-PLAN.md` (team) và [các quyết định](docs/decisions.md). Mục tiêu đã duyệt chưa phải kết quả nghiệm thu; tiến độ ở mục D.
 
@@ -34,8 +34,6 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 | C3 | Trần API phát triển **20.000đ/ngày** cho cả team; 80% cảnh báo, 100% chặn khoản trả tiền mới. API chỉ chạy khi **la-lead cấp GO riêng, có trần cho lần chạy**, mỗi lúc một lần (L-43). Sang ngày mới không tự có GO. Chạm trần thì phiên vẫn bật; câu báo cục bộ và giọng trong máy 0đ vẫn dùng được, không mở lại khoản trả tiền (L-34/L-47) |
 | C4 | Gemini Live là phương án GĐ5; 18–21 nghìn/giờ là ước tính ban đầu, chưa đo. Chưa triển khai hoặc cam kết chi phí |
 
-**L-52 — thu tiền ở nền:** đã bật T5.85. Yêu cầu chưa có phản hồi ban đầu được chờ ở nền tới mốc **30 giây từ lúc gửi** để lấy số liệu tiền; tối đa **4 yêu cầu cùng lúc**, giữ chỗ **≤40đ/yêu cầu, ≤160đ mỗi phiên**, vẫn tính trong trần ngày. Hạn chờ trả lời phía người dùng vẫn **8 giây**; khi nhóm yêu cầu nền đầy, lượt hỏi có thể chậm thêm **≤1 giây**. Chưa có số tiền cuối vẫn giữ là chưa xác định, không ghi 0đ.
-
 **Tiền trên key dùng chung tối 22/10:** theo L-36 lúc **22:33**, từ 18:40 ghi nhận khoảng **17.450đ**, tương đương **87%** trần 20.000đ. Chưa tách được tiền riêng của Live Assistant hoặc chốt cuối ngày. Không cộng lại các khoản dưới đây vào tổng này.
 
 | Sự cố | Đã biết và còn chưa rõ |
@@ -66,6 +64,10 @@ GĐ2 còn phải chốt WER đo lại đủ 30 câu, tiền lệch ≤10%, độ
 - **L-39 — nhớ qua buổi, Q5–Q8:** duyệt như [memory.md mục 8](docs/spec/memory.md). Nhớ riêng từng hồ sơ; chỉ lưu sau xem/xác nhận, giữ 30 ngày/tối đa 20 bản, không lưu ảnh/âm thanh. Quỹ 200đ/giờ. Hai quỹ đều nằm trong trần 7.000đ/giờ, không cộng thêm.
 - **L-40 — đã chọn (b):** khi phiên bật chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa. Dừng phiên thì bỏ chặn. Không chặn thao tác ngủ/khóa thủ công.
 - **L-41 — cách mở:** chỉ mở sẵn tự quan sát/nhớ **sau buổi nghiệm thu GĐ2**. Cả hai vẫn **tắt mặc định**; chủ dự án chủ động bật bằng nút của phiên/hồ sơ hoặc trang Cài đặt theo chức năng đã có. Đã duyệt không có nghĩa đã đo đạt.
+
+- **L-51 — đối soát G2-03:** giữ mức lệch tiền **≤10%**, tính cả khoản chưa rõ; sửa hệ thống để lấy đủ số tiền và đối soát.
+- **L-52 — đã bật thu số liệu tiền muộn ở nền:** giữ chỗ **≤160đ/phiên**, vẫn trong trần ngày; hạn chờ trả lời giữ nguyên.
+- **L-53 — UI mới:** nền tối, font tự lưu trong app: Be Vietnam Pro (OFL 1.1), JetBrains Mono (Apache 2.0 theo gói dùng); đang làm ở nhánh **la-ui**, chưa bàn giao.
 
 ## Việc đang chờ chủ dự án
 
