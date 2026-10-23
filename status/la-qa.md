@@ -203,3 +203,5 @@
 - 2026-10-23T07:46:15+07:00: BẮT ĐẦU T4.90 theo giao07:45, sửa ops/team_up.py + test offline; tiếp tục sau BLOCKED, fork khi Codex bị khoá thread, Claude launch_args. Không API/GPU/systemd, không kill daemon dùng chung.
 
 - 2026-10-23T08:03:06+07:00: XONG T4.90, chờ review e322fc393791cd35f5fab45d749e35d753735709. BLOCKED từng agent vẫn tiếp tục; fork Codex có kiểm PID/lsof/metadata và lưu ID; Claude giữ đủ launch_args. 49 test PASS dưới OFFLINE_GUARD, bash -n/dry-run6agent đạt. Không API/GPU/--apply/systemd, không kill daemon.
+
+2026-10-23T08:24:51+07:00 — BẮT ĐẦU T4.89 F theo GO08:23: server worktree mới la-lead-cand-f detachedd386ea3 sạch,light/hedgeSonnet4.6/heavyHaiku/capdraft60. Runner main, hai run riêng guidance22/cap1500 rồi limits10/cap800, coral/fresh/JPEG90, usagebefore/ca/prelude/aftershutdown. GPU/8770trống08:23:52; chưa startup. Giữ L43/drain, không dùng GO cũ. Đã báo lead cách hiểu2think theoheavyHaiku và đang kiểmsettings khôngoverride.

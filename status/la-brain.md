@@ -140,3 +140,7 @@
 - 2026-10-23T08:08:10+07:00 — T4.89 preflight offline31,8695đ vượtGO30đ; lead08:07 đã đổiGO40đ, giữ1POST/request nguyên. Chưa network/key/POST. Đang test runner fence/cap/400/503, rồi chạy1lần.
 
 - 2026-10-23T08:13:16+07:00 — XONG probe T4.89 e3b0b70: đúng1POST HTTP200, header2,727s, khôngtext; drain90s; shop8,164đ,ledger39,349375unknown. Slot trả08:10:11. GO mới lead08:11 hai probe nối tiếp Sonnet5/4.6 cap50mỗi, đang sửa options/routing +test offline trước chạy.
+
+- 2026-10-23T08:19:57+07:00 — BẮT ĐẦU T4.89b offline: la-brain-cand-f từ main21efd25 (có47043d3); primary/hedgeSonnet4.6, heavyH4.5, key thường, capsoạn60/ngày20000. Báo cáo2probe aff88cd đã commit trước, không API mới.
+
+- 2026-10-23T08:23:24+07:00 — XONG T4.89b F: d386ea33485cec14980f70ff28fdad5db44ed76f trên la-brain-cand-f từ main21efd25. Brain/app391+235subPASS74,50s; Sonnet4.6/light+hedge, heavyH4.5, capsoạn60/ngày20000, no thinking. Đã gửi lead/QA, chờ GO riêng QA32ca; khôngAPI/GPU/8770 trong bướcF.
