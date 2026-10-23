@@ -919,10 +919,14 @@ Dùng **Hủy câu trả lời/Esc** để ngừng mẫu; đợi âm thật mớ
 | Nút vào / ra | Thu gọn / Mở rộng |
 | Gợi ý Thu gọn | Mở khung điều khiển nhỏ gọn. Phiên vẫn bật. |
 | Nhãn trạng thái | Dùng cùng trạng thái và điều kiện tai nghe/loa của bảng trên; không hiện vừa nói chen khi dùng loa. |
+| Chạm trần tiền, `CHU.hetTien` | Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời. |
+| Không mở được cửa sổ thu gọn, gồm bị trình duyệt chặn | Chưa mở được cửa sổ thu gọn. Kiểm tra quyền mở cửa sổ bật lên cho trang Live Assistant rồi bấm Thu gọn lại. Bạn vẫn có thể dùng trang chính. |
 | Trích câu gần nhất | Câu vừa trả lời; tối đa hai dòng của chữ thật, cắt bằng dấu …, không viết lại nghĩa. Chưa có thì **Chưa có câu trả lời.** Câu bị ngắt giữ dấu **(bị ngắt)**. |
 | Hồ sơ / model / tiền | {hồ sơ} · {model thật}; **Phiên {số tiền}đ**, giữ nhãn ước tính/chưa xác định. |
 | Ngắt lời | **Hủy câu trả lời**, hoặc nhãn ngắn **Hủy** kèm tên truy cập **Hủy câu trả lời**. Giữ tác dụng khác Dừng phiên. |
 | Dừng phiên / nghe | Giữ điều khiển Dừng phiên và Tạm dừng nghe / Tiếp tục nghe hoặc đường mở lại dễ dùng; thu gọn không ngừng nghe/nhìn và không dừng phiên. |
+
+Hai câu trên chốt theo lead **17:27**, đối chiếu `5933a1b:web/mini-bridge.js` (`CHU.hetTien` ở dòng19, hàm mở cửa sổ ở162–164). Giữ câu trần tiền giống mục16; chỉ hiện khi phiên thực sự bật và chạm trần. Kết quả mở cửa sổ trả null chưa chứng minh lý do bị chặn, nên dùng “Chưa mở được…” thay lời khẳng định nguyên nhân. Lỗi mở khung không tự dừng phiên hoặc mở phiên khác.
 
 Theo kế hoạch T5.94, khung thu gọn dùng cửa sổ phụ cùng trang chính; không gọi là luôn nằm trên mọi ứng dụng khi chưa có hỗ trợ đó trên Firefox. Giữ trang chính mở để điều khiển phiên. Bản vẽ có dạng khung và viên thuốc; cùng trạng thái, tiền và nút phải có cùng nghĩa, không tạo thêm một phiên. Trạng thái mất kết nối/trần tiền/tạm dừng nghe ưu tiên hơn trích câu gần nhất; màu chỉ bổ trợ chữ.
 
