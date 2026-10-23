@@ -143,3 +143,4 @@
 2026-10-23 13:32 T5.65 sửa kiểm lại la-voice: c8c3c28 (trial 15, health 13, JS 82).
 2026-10-23 13:34 T5.57 trang/contract khớp la-brain 5cfd897: 46e957e (nhánh la-frontend-t5.57, JS 75).
 2026-10-23 13:34 T5.57: chờ la-brain gửi hash fallback_tried (assistant_done + cost.last), rồi cập nhật contract/trang (lead 13:34).
+2026-10-23 13:38 T5.57 fallback_tried: 6b504a0 (nhánh la-frontend-t5.57, JS 75).

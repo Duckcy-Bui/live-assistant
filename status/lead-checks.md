@@ -227,3 +227,4 @@
 - 13:36 gộp T5.71 wer_compare 30bd8c0; giao voice T5.72.
 - 13:37 brain fallback_tried 279e220 + T5.40 docs 92bacec; frontend cập nhật trang.
 - 13:37 gộp ui-copy 22 bổ sung b2920e1; po review chéo T5.67 + soát g2-result với parser.
+- 13:38 T5.57 trang 6b504a0; giao frontend T5.73 nhánh gom sau G2.
