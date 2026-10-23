@@ -51,16 +51,24 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
     mode = default_mode
     playing: dict[tuple, float] = {}          # (turn, seg) → t_ms start, câu đang ra loa
     last_stop = None                          # t_ms câu cuối dừng/hết
-    play_ms = Counter()                       # tổng thời gian loa phát theo chế độ
+    # Thời gian loa phát (review la-qa R4): HỢP các khoảng đang có câu ra loa (câu chồng nhau không cộng hai lần), cắt
+    # đúng tại mốc đổi chế độ. Khoảng chưa có end/stopped (mất kết nối, hết trace) không tính: bỏ cả đoạn đang mở.
+    play_ms = Counter()                       # đã chốt
+    run_ms = Counter()                        # đoạn đang phát liên tục, chốt khi không còn câu nào ra loa
+    last_t = None
     starts: list[dict] = []
     utts: dict = {}                           # (phiên, turn) → rejected
     phien = 0
     for m in marks:
         k, t = m['mark'], m['t_ms']
+        if playing and last_t is not None:
+            run_ms[mode] += t - last_t
+        last_t = t
         if k == 'session_start':
             phien += 1
             mode = 'loa' if m.get('half_duplex') else 'tai_nghe'
             playing.clear()
+            run_ms.clear()
             last_stop = None
         elif k == 'half_duplex':
             mode = 'loa' if m.get('on') else 'tai_nghe'
@@ -69,9 +77,10 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
             if m.get('state') == 'start':
                 playing[key] = t
             elif m.get('state') in ('end', 'stopped'):
-                t0 = playing.pop(key, None)
-                if t0 is not None:
-                    play_ms[mode] += t - t0
+                playing.pop(key, None)
+                if not playing:
+                    play_ms.update(run_ms)
+                    run_ms.clear()
                 last_stop = t
         elif k == 'speech_start':
             # Chỉ tính "lúc phát" khi trang đã báo có câu đang ra loa (tts start chưa end/stopped). barge_in=true cũng

@@ -111,3 +111,25 @@ def test_existing_loose_trace_file_is_tightened(tmp_path):
     f.write('{}\n')
     f.close()
     assert stat.S_IMODE(p.stat().st_mode) == 0o600
+
+
+def test_play_time_is_union_split_at_mode_change():
+    """Review la-qa R4: đổi chế độ giữa câu thì chia đúng phần trước/sau; hai câu chồng nhau tính hợp, không cộng đôi;
+    câu không có end/stopped (mất kết nối) không tính."""
+    m = [{'t_ms': 0.0, 'mark': 'session_start', 'half_duplex': True},
+         {'t_ms': 100.0, 'mark': 'tts', 'state': 'start', 'turn': 1, 'seg': 0},
+         {'t_ms': 600.0, 'mark': 'half_duplex', 'on': False},
+         {'t_ms': 1100.0, 'mark': 'tts', 'state': 'end', 'turn': 1, 'seg': 0}]
+    r = E.classify(m)
+    assert (r['loa']['loa_phat_s'], r['tai_nghe']['loa_phat_s']) == (0.5, 0.5)
+    chong = [{'t_ms': 0.0, 'mark': 'session_start', 'half_duplex': False},
+             {'t_ms': 100.0, 'mark': 'tts', 'state': 'start', 'turn': 1, 'seg': 0},
+             {'t_ms': 600.0, 'mark': 'tts', 'state': 'start', 'turn': 1, 'seg': 1},
+             {'t_ms': 1100.0, 'mark': 'tts', 'state': 'end', 'turn': 1, 'seg': 0},
+             {'t_ms': 1600.0, 'mark': 'tts', 'state': 'end', 'turn': 1, 'seg': 1}]
+    assert E.classify(chong)['tai_nghe']['loa_phat_s'] == 1.5
+    mo = chong[:3] + [{'t_ms': 5000.0, 'mark': 'session_start', 'half_duplex': False},
+                      {'t_ms': 6000.0, 'mark': 'tts', 'state': 'start', 'turn': 1, 'seg': 0},
+                      {'t_ms': 6400.0, 'mark': 'tts', 'state': 'stopped', 'turn': 1, 'seg': 0},
+                      {'t_ms': 9000.0, 'mark': 'tts', 'state': 'start', 'turn': 2, 'seg': 0}]
+    assert E.classify(mo)['tai_nghe']['loa_phat_s'] == 0.4, 'phần mở dở trước khi nối lại và cuối trace không tính'
