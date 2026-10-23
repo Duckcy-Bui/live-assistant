@@ -538,3 +538,4 @@
 - 22:05 cron: G2 bù đang chạy với chủ dự án; team đóng băng, 0 pytest.
 - 22:08 watchdog: qa giao theo dõi thụ động buổi G2 bù; voice/frontend không thấy thông báo quota (đóng băng).
 - 22:09 G2 bù: 5 lượt đầu UNMARKED (chưa xác nhận thẻ) → nhắc chủ dự án làm lại từ R1-A; tiền +81,30đ (unknown 0). Backlog voice: trace session_start ghi lúc tạo VoiceSession (2 mốc, không SID) → thêm SID/ghi lúc Bắt đầu.
+- 22:11 G2 bù: chủ dự án dừng phiên sau 11 lượt, 0 lượt có nhãn thẻ → chưa chấm được G2; hỏi qa cách làm lại với SID mới.
