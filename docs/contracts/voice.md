@@ -541,3 +541,10 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - Khởi động lại nhanh 3 lần (SIGTERM rồi mở ngay): tối đa **1** worker trên GPU.
 - Số liệu ở `data/tts-bench/t4.43-shutdown-0037.json`.
 - Test offline với worker `--fake`: 11 test (SIGTERM/SIGKILL ≤5 s, không bao giờ 2 worker, dọn worker cũ, không giết tiến trình lạ, không xoá file không phải socket, SIGKILL khi worker treo).
+
+**T4.93 — tầng shop bị từ chối** (key đổi nhóm, model không có trong nhóm):
+- Shop trả lỗi HTTP (401/403/400/5xx), hoặc 200 nhưng là JSON lỗi, **trước byte đầu** thì `voice.cost` ghi `vnd=0`, `cost_status='final'`, `rejected=true`, kèm `status`. Ledger không giữ giá đủ như khi huỷ giữa chừng.
+- Treo hoặc huỷ sau khi đã gửi vẫn tính như cũ (`cancel_billing='full'`).
+- Lỗi không thử lại được (401/403) chỉ bỏ các tầng gửi chữ ra ngoài (`sends_text_out`). VieNeu và Piper trong máy vẫn được thử, và được thử ngay khi các tầng đang chạy đều đã lỗi.
+- `tts_text_sent` vẫn phát như trước, vì chữ đã rời máy.
+- Thử 1 request coral thật (cần GO): `server/voice/spike/coral_probe.py --max-run-vnd 2`.

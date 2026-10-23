@@ -453,3 +453,33 @@ def test_piper_lexicon_nestwidget_answer_terms():
     # T4.35: các từ có trong câu trả lời mẫu của ca NestWidget
     assert lex('Kiểm tra Reject trước; Regenerate còn chờ, Import chưa chạy, runtime chưa có model.') == \
         'Kiểm tra ri dếch trước; ri gien nơ rết còn chờ, im pọt chưa chạy, ran tai chưa có mô đồ.'
+
+
+# ---------- T4.93: spike coral_probe (offline: HTTP giả, usage giả) ----------
+
+@pytest.mark.parametrize('status,body,ctype,ok', [
+    (200, b'\x01\x00' * 4800, 'audio/pcm', True),
+    (403, b'{"error":{"message":"model not available for group claude_code_max"}}', 'application/json', False),
+])
+def test_coral_probe_one_request_no_key_leak(tmp_path, monkeypatch, capsys, status, body, ctype, ok):
+    from server.voice.spike import coral_probe as CP
+    from server.voice.tts.openai import OpenAiTts
+    seen = []
+
+    def handler(req):
+        seen.append((req.url.path, json.loads(req.content)['input']))
+        return httpx.Response(status, headers={'content-type': ctype}, content=body)
+    monkeypatch.setattr(CP, 'OpenAiTts', lambda cfg: OpenAiTts(cfg, key_provider=lambda: SECRET,
+                        client=httpx.AsyncClient(transport=httpx.MockTransport(handler))))
+    snaps = iter([{'at': 'a', 'vnd': 100.0}, {'at': 'b', 'vnd': 100.4 if ok else 100.0}])
+    monkeypatch.setattr(CP, 'snapshot', lambda ledger_path=None: next(snaps))
+    out = tmp_path / 'p.json'
+    assert CP.main(['--max-run-vnd', '2', '--settle-s', '0', '--out', str(out)]) == 0
+    rep = json.loads(out.read_text())
+    assert seen == [('/v1/audio/speech', 'Xin chào.')]                       # đúng 1 request, câu cố định
+    assert rep['request']['ok'] is ok and rep['request']['voice'] == 'coral'
+    if not ok:
+        assert rep['request']['status'] == 403 and 'claude_code_max' in rep['request']['error']
+    assert SECRET not in out.read_text() and SECRET not in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        CP.main(['--max-run-vnd', '10', '--out', str(out)])                # trần quá 5đ bị từ chối

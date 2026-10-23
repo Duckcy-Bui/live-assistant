@@ -831,3 +831,107 @@ def test_day_cap_all_paid_tiers_denied_reports_budget_once():
     errs = [e for e in events if e['type'] == 'voice.error']
     assert [e['code'] for e in errs] == ['budget'] and a.calls == [] and b.calls == []
     assert res.failed_segs == [0] and res.sentences_played == 0
+
+
+# ---------- T4.93: coral bị shop từ chối (key đổi sang nhóm Claude Code Max, coral chỉ có ở nhóm cheap) ----------
+
+class _LogBudget:
+    def __init__(self):
+        self.settled, self.unknown = {}, []
+
+    async def reserve(self, rid, upper):
+        return True
+
+    def settle(self, rid, vnd, status):
+        self.settled[rid] = (vnd, status)
+
+    def mark_unknown(self, rid):
+        self.unknown.append(rid)
+
+
+class _DeadVieneu(Rec):
+    async def synth(self, text, meta=None):
+        self.calls.append(0)
+        await asyncio.sleep(1.2)
+        raise TtsError('worker chết', kind='network')
+        yield b''
+
+
+def _coral(status, body, ctype='application/json', hang=False):
+    import httpx
+    from server.voice.tts.openai import OpenAiTts
+    seen = []
+
+    async def hang_body():
+        await asyncio.sleep(3600)
+        yield b''
+
+    def handler(req):
+        seen.append(req.url.path)
+        if hang:
+            return httpx.Response(200, headers={'content-type': 'audio/pcm'}, content=hang_body())
+        return httpx.Response(status, headers={'content-type': ctype}, content=body)
+    eng = OpenAiTts(TtsConfig(engine='openai', model='gpt-4o-mini-tts', voice='coral', timeout_s=5.0),
+                    key_provider=lambda: 'fixture-key', client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    return eng, seen
+
+
+def _run_chain(engines, budget):
+    from server.voice.speaker import SpeechStream
+    from server.voice.tests.test_speaker import chain
+
+    async def go():
+        events, st = [], None
+
+        async def emit(e):
+            events.append(e)
+
+        async def ctl(m):
+            if m['type'] == 'tts_end':
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'start'})
+                st.on_client({'type': 'tts_state', 'turn': 1, 'seg': m['seg'], 'state': 'end', 'played_ms': 100})
+
+        async def aud(a):
+            pass
+        st = SpeechStream(1, chain(*engines), rest_cfg(), send_audio=aud, send_control=ctl, emit=emit, budget=budget)
+        st.feed('Một câu trả lời ngắn.')
+        st.end()
+        t0 = asyncio.get_running_loop().time()
+        res = await asyncio.wait_for(st.done(), 20)
+        return res, events, asyncio.get_running_loop().time() - t0
+    return asyncio.run(go())
+
+
+GROUP_ERR = b'{"error":{"message":"model gpt-4o-mini-tts is not available for group claude_code_max","type":"new_api_error"}}'
+
+
+@pytest.mark.parametrize('status,body,ctype', [
+    (403, GROUP_ERR, 'application/json'),                # sai nhóm/không có quyền model
+    (401, GROUP_ERR, 'application/json'),
+    (503, b'{"error":{"message":"no available channel for model gpt-4o-mini-tts under group claude_code_max"}}',
+     'application/json'),
+    (400, b'{"error":{"message":"invalid model"}}', 'application/json'),
+    (200, GROUP_ERR, 'application/json'),                # 200 nhưng là JSON lỗi
+])
+def test_coral_rejected_falls_to_piper_and_costs_zero(status, body, ctype):
+    """VieNeu chết lúc 1,2 s; coral mở lúc 1,0 s rồi bị shop từ chối -> Piper phát ngay, không treo; ledger 0đ."""
+    coral, seen = _coral(status, body, ctype)
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    budget = _LogBudget()
+    res, events, took = _run_chain([_DeadVieneu('vieneu_local', [(None, 0, 0)]), coral, piper], budget)
+    assert seen == ['/v1/audio/speech']                                   # đúng 1 request, không thử lại
+    assert res.sentences_played == 1 and len(piper.calls) == 1 and took < 2.0, took
+    assert not [e for e in events if e['type'] == 'voice.error'], [e for e in events if e['type'] == 'voice.error']
+    cost = [e for e in events if e['type'] == 'voice.cost' and e['engine'] == 'openai']
+    assert len(cost) == 1 and cost[0]['vnd'] == 0 and cost[0]['cost_status'] == 'final', cost
+    assert cost[0].get('rejected') is True and budget.unknown == []
+    assert [e['code'] for e in events if e['type'] == 'voice.notice'].count('tts_text_sent') == 1   # chữ vẫn đã gửi đi
+
+
+def test_coral_hangs_piper_at_mark_no_hang():
+    coral, seen = _coral(200, b'', hang=True)
+    piper = Rec('piper', [(None, 0.0, 2400)])
+    res, events, took = _run_chain([_DeadVieneu('vieneu_local', [(None, 0, 0)]), coral, piper], _LogBudget())
+    assert res.sentences_played == 1 and len(piper.calls) == 1 and took < 4.0, took   # Piper ở mốc 2,8 s
+    cost = [e for e in events if e['type'] == 'voice.cost' and e['engine'] == 'openai']
+    assert cost and cost[0]['cost_status'] == 'estimated'          # đã gửi, không biết shop có tính: giữ giá đủ

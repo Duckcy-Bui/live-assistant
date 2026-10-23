@@ -83,7 +83,7 @@ class _Race:
     def __init__(self):
         self.tasks: dict[int, asyncio.Task] = {}
         self.winner: int | None = None
-        self.stop = False                 # lỗi không nên thử tầng khác (401/403, hết tiền ngày)
+        self.no_remote = False            # T4.93: shop từ chối key/quyền (401/403): bỏ tầng shop, vẫn thử tầng trong máy
         self.changed = asyncio.Event()
         self.started: dict[int, float] = {}   # T4.40: lúc engine thật sự bắt đầu câu (hết xếp hàng), giờ loop
         self.budget_denied: set[int] = set()  # L-47: tầng bị từ chối ngân sách (chưa gọi engine)
@@ -375,7 +375,9 @@ class SpeechStream:
             for i in range(1, len(self.engines)):
                 while True:
                     race.changed.clear()
-                    if race.winner is not None or race.stop:
+                    if race.winner is not None:
+                        break
+                    if race.no_remote and getattr(self.engines[i], 'sends_text_out', False):
                         break
                     if not self.promoted:   # đang soạn sẵn: chưa hedge; đồng hồ tính lại từ lúc promote
                         waiters = [asyncio.ensure_future(self._promote_ev.wait()),
@@ -409,8 +411,10 @@ class SpeechStream:
                         await asyncio.wait_for(race.changed.wait(), tick)
                     except asyncio.TimeoutError:
                         pass
-                if race.winner is not None or race.stop:
+                if race.winner is not None:
                     break
+                if race.no_remote and getattr(self.engines[i], 'sends_text_out', False):
+                    continue                                    # T4.93: tầng shop cùng key bị từ chối: bỏ qua
                 start(i)
             await asyncio.gather(*race.tasks.values(), return_exceptions=True)
             if race.winner is None:
@@ -508,7 +512,14 @@ class SpeechStream:
             raise
         except TtsError as e:
             await it.aclose()
-            self._unknown(req, base, meta, nbytes, eng, seg.say)
+            if not nbytes and (e.status is not None or e.kind == 'not_audio'):
+                # T4.93: shop trả lỗi HTTP hoặc JSON thay vì audio (vd model không có trong nhóm của key): chưa tạo
+                # audio nên không tính tiền -> 0đ final, không giữ giá đủ như khi huỷ giữa chừng.
+                self.budget.settle(req, 0.0, 'final')
+                await self.emit({**base, 'model': meta.get('model'), 'vnd': 0.0, 'cost_status': 'final',
+                                 'audio_ms': 0, 'rejected': True, 'status': e.status})
+            else:
+                self._unknown(req, base, meta, nbytes, eng, seg.say)
             log.warning('tts lỗi: engine=%s model=%s turn=%s seg=%d attempt=%d kind=%s status=%s after_first_byte=%s',
                         eng.name, meta.get('model') or getattr(getattr(eng, 'cfg', None), 'model', None), self.turn_id,
                         seg.idx, attempt, getattr(e, 'kind', 'other'), getattr(e, 'status', None), bool(nbytes))
@@ -519,7 +530,7 @@ class SpeechStream:
                 return
             seg.error = str(e)[:200]
             if not e.retryable:
-                race.stop = True
+                race.no_remote = True
             return
         audio_ms = nbytes // 2 * 1000 // eng.sample_rate
         vnd = eng.cost_vnd(seg.say, audio_ms, meta.get('usage'))
