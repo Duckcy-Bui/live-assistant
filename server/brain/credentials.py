@@ -8,7 +8,7 @@ BRAIN_KEY_PATHS = (SHOP_KEY_PATH, BRAIN_KEY_PATH)
 MODEL_KEY_PATHS = {
     'claude-haiku-4-5-20251001': SHOP_KEY_PATH,
     'claude-sonnet-5-5': SHOP_KEY_PATH,
-    'claude-haiku-5-5': BRAIN_KEY_PATH,
+    'claude-haiku-5-5': SHOP_KEY_PATH,
 }
 
 
@@ -23,7 +23,7 @@ def brain_key_path(value):
 
 
 def validate_model_key_paths(value):
-    """L-48: một model/một tệp; ba model UI có routing đã chốt, không fallback."""
+    """L-49: mọi entry model dùng key hiện tại; allowlist key thứ hai giữ cho tương lai."""
     if not isinstance(value, dict) or len(value) > 64:
         raise ValueError('brain.model_key_paths phải là bảng tối đa 64 model')
     result = dict(MODEL_KEY_PATHS)
@@ -31,10 +31,8 @@ def validate_model_key_paths(value):
         if not isinstance(model, str) or not re.fullmatch(r'claude-[A-Za-z0-9_.:-]{1,128}', model):
             raise ValueError('brain.model_key_paths có model không hợp lệ')
         selected = brain_key_path(path)
-        required = next((path for family, path in MODEL_KEY_PATHS.items()
-                         if model == family or model.startswith(family + '-')), None)
-        if required is not None and selected != brain_key_path(required):
-            raise ValueError('brain.model_key_paths không khớp key của model đã chốt L-48')
+        if selected != brain_key_path(SHOP_KEY_PATH):
+            raise ValueError('L-49: brain.model_key_paths phải dùng live-assistant.key cho mọi model')
         result[model] = str(path)
     return result
 

@@ -49,7 +49,7 @@ class RequestPolicyTests(unittest.TestCase):
         cfg = tomllib.loads((ROOT/'config/config.toml').read_text())
         table = cfg['brain']['model_requests']
         self.assertEqual(table, OPTIONS)
-        self.assertEqual(cfg['brain']['policy']['light_model'], MODEL)
+        self.assertEqual(cfg['brain']['policy']['light_model'], H55)
         kwargs = dict(system='fixture', image=b'fixture', max_tokens=60)
         body = request_body('anthropic', H55, 'fixture', model_requests=table, **kwargs)
         self.assertEqual(body['thinking'], {'type':'disabled'})
@@ -78,6 +78,7 @@ class RequestPolicyTests(unittest.TestCase):
     def test_missing_55_config_fails_before_key_or_http_and_old_config_45_still_loads(self):
         conf=tomllib.loads((ROOT/'config/config.toml').read_text())
         conf['brain'].pop('model_requests')
+        conf['brain']['policy'].update(light_model=MODEL, light_hedge_model=MODEL)
         parse_config(conf,ROOT/'config/config.toml')
         conf['brain']['policy']['light_model']=H55
         with self.assertRaises(ConfigError):parse_config(conf,ROOT/'config/config.toml')

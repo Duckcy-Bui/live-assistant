@@ -7,7 +7,7 @@
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
 | brain | brain | key_path đúng một trong ~/.config/shopaikey/live-assistant.key hoặc ~/.config/shopaikey/live-assistant-brain.key (T4.69); mặc định giữ key hiện tại; profiles_dir tương đối repo; log_text/save_frames=false |
-| brain.model_key_paths | brain | Một model → một tệp key trong allowlist 2 đường dẫn; H4.5/Sonnet dùng live-assistant.key, H5.5 dùng live-assistant-brain.key. Không tự đổi sang key khác |
+| brain.model_key_paths | brain | Một model → một tệp key trong allowlist 2 đường dẫn; L-49: mọi model dùng live-assistant.key; key thứ hai chỉ giữ trong allowlist cho tương lai. Không tự đổi sang key khác |
 | brain.model_requests | brain | Bảng model Claude → tham số Anthropic Messages; tối đa64 model, chỉ thinking={type="disabled"} và output_config={effort="low"/"medium"/"high"}; cấm temperature/top_p/top_k và khoá lạ. Haiku5.5 bắt buộc thinking disabled; Haiku4.5 mặc định không thêm tham số |
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, chờ chọn chữ đầu≤12s; total_after_text_timeout_s mặc định30, >=total_turn_timeout_s và <=30 (từ request thắng), max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng; frame_change_hint: boolean, mặc định trong code false, main bật true từ e36b5af (T4.41, đo cùng prompt v4 ở lần B); thêm gợi ý ảnh đổi/giống bằng metadata, không thêm ảnh |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
@@ -69,7 +69,7 @@ truyền bảng model_key_paths tới AsyncProvider; model có entry dùng đún
 model ngoài bảng luôn dùng live-assistant.key, không dùng brain.key_path làm dự phòng; provider sync cũng nhận
 key_path với cùng allowlist. Đọc key đã chọn khi gọi, không tự thử key còn lại
 nếu file thiếu/rỗng/lỗi hoặc model không có kênh. Không ghi đường dẫn/nội dung key
-vào trace. Model mặc định trong config vẫn là Haiku4.5.
+vào trace. L-50: model mặc định light/light hedge là Haiku5.5 thinking disabled, max160; heavy/heavy hedge giữ Haiku4.5.
 Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
 
 T4.60: `[cost.model_groups]` tối đa64 mục, tên model bắt đầu `claude-`, giá trị là
@@ -79,11 +79,11 @@ cả model primary/hedge đang cấu hình: mỗi nhóm và model phải xuất 
 lần, giá input/output hữu hạn không âm và tính theo token. Thiếu giá/model trong
 nhóm đã khai thì từ chối trước khi tạo ledger/provider; không tự dò nhóm rẻ hơn.
 Mapping model chưa dùng chỉ kiểm cú pháp, không bắt buộc có giá lúc khởi động.
-Config chuẩn bị Haiku5.5 → claude_code_max, nhưng policy vẫn Haiku4.5. Bảng nhóm
+L-50 bật Haiku5.5 cho lượt thường; T4.96 khai H5.5→claude_code_max và H4.5→claude_code. Bảng nhóm
 giá không buộc upstream định tuyến qua nhóm đó, không chứng minh key có kênh;
 phải probe/đối soát theo GO riêng. Trace ghi group riêng theo model + pricing_version.
 
-T4.75 (chuẩn bị, chưa bật Haiku5.5): `[brain.model_requests."claude-haiku-5-5"]`
+T4.75/L-50: `[brain.model_requests."claude-haiku-5-5"]`
 khai `thinking = { type = "disabled" }`. Thiếu bảng vẫn hợp lệ cho cấu hình cũ
 chỉ dùng Haiku4.5; chọn Haiku5.5 mà không có mục disabled thì loader/request_body
 từ chối trước key/HTTP. `output_config` không có trong mặc định; nếu khai effort
