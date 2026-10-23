@@ -13,6 +13,7 @@ import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
+import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -32,10 +33,12 @@ const t0 = performance.now();
 const giay = () => ((performance.now() - t0) / 1000).toFixed(1);
 const kb = (b) => `${(b / 1024).toFixed(1)} KB`;
 
+const dongNhatKy = [];   // T5.60: giữ GIOI_HAN.nhatKyDong dòng gần nhất (trước đây chuỗi dài mãi, nối O(n) mỗi dòng)
 function nhatKy(dong) {
   const gio = new Date().toLocaleTimeString('vi-VN', { hour12: false });
   const el = $('nhat-ky');
-  el.textContent += `${gio}  ${dong}\n`;
+  themCoGioiHan(dongNhatKy, `${gio}  ${dong}`, GIOI_HAN.nhatKyDong);
+  el.textContent = `${dongNhatKy.join('\n')}\n`;
   el.scrollTop = el.scrollHeight;
   console.info('[la]', dong);
 }
@@ -68,7 +71,7 @@ let phienMayChuId = null;   // session_id của welcome gần nhất (đổi = p
 const mh = {
   stream: null, video: null, tamNhin: false, dangXuLy: false,
   thuDaGui: null, thuTruoc: null, lucGui: -Infinity, lucBatDauDoi: null,
-  soMau: 0, soMauKhiAn: 0, cacKhung: [], thoiDiemGui: [], urlXemTruoc: null, henPhut: null,
+  soMau: 0, soMauKhiAn: 0, cacKhung: [], soKhungGui: 0, thoiDiemGui: [], urlXemTruoc: null, henPhut: null,
   nguon: null, daGuiLanNao: false, seq: 0,
   seqDaGui: null,   // seq của FRAME_IN gần nhất đã gửi trên kết nối này (L-13 frame_unchanged); máy chủ xoá cache thì về null
 };
@@ -112,6 +115,8 @@ async function nguonGia() {
   const hen = setInterval(ve, 100);
   const stream = c.captureStream(10);
   stream.getVideoTracks()[0].addEventListener('ended', () => clearInterval(hen));
+  // T5.60: track.stop() không phát 'ended', nên dừng chia sẻ phải tự dừng vòng vẽ (nếu không mỗi lần chọn lại rò 1 timer)
+  stream.dungVe = () => clearInterval(hen);
   return stream;
 }
 
@@ -227,6 +232,7 @@ function dungChiaSe() {
   mh.seqDaGui = null;
   qsDoiNguon();
   s?.getTracks().forEach((t) => t.stop());
+  s?.dungVe?.();
   mh.video?.remove();
   mh.video = null;
   ketNoi.guiJson({ type: 'controls', vision: 'off', by: 'page' });
@@ -290,10 +296,11 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     mh.thuDaGui = thu;
     mh.lucGui = bayGio;
     mh.lucBatDauDoi = null;
-    mh.thoiDiemGui.push(bayGio);
+    boMocCu(mh.thoiDiemGui, bayGio, GIOI_HAN.cuaSoKhungMs).push(bayGio);   // T5.60: chỉ cần cửa sổ 60 s
     let lyDo = ep ? ma : qd.ma;
     if (lyDo === REASON.first && mh.daGuiLanNao) lyDo = REASON.changedStable;
-    mh.cacKhung.push({ t: Number(giay()), byte: blob.size, rong: gui.rong, cao: gui.cao, doi: Number(doiVoiDaGui.toFixed(4)), lyDo: qd.lyDo, ma: lyDo, msMaHoa: Math.round(msMaHoa) });
+    mh.soKhungGui++;
+    themCoGioiHan(mh.cacKhung, { t: Number(giay()), byte: blob.size, rong: gui.rong, cao: gui.cao, doi: Number(doiVoiDaGui.toFixed(4)), lyDo: qd.lyDo, ma: lyDo, msMaHoa: Math.round(msMaHoa) }, GIOI_HAN.khung);
     if (mh.urlXemTruoc) URL.revokeObjectURL(mh.urlXemTruoc);
     mh.urlXemTruoc = URL.createObjectURL(blob);
     $('xem-truoc').src = mh.urlXemTruoc;
@@ -319,7 +326,7 @@ function thongKeJpeg() {
 
 function capNhatManHinh(bayGio = performance.now()) {
   $('mh-mau').textContent = `${mh.soMau}${mh.soMauKhiAn ? ` (${mh.soMauKhiAn} lúc tab ẩn)` : ''}`;
-  $('mh-gui').textContent = mh.cacKhung.length;
+  $('mh-gui').textContent = mh.soKhungGui;
   $('mh-phut').textContent = demTrongCuaSo(mh.thoiDiemGui, bayGio);
   const cuoi = mh.cacKhung.at(-1);
   if (cuoi) $('mh-jpeg').textContent = `${cuoi.rong}×${cuoi.cao} · ${kb(cuoi.byte)} · mã hoá ${cuoi.msMaHoa} ms`;
@@ -332,7 +339,7 @@ function baoCaoPhut() {
   soPhut++;
   const n = demTrongCuaSo(mh.thoiDiemGui, performance.now());
   const tk = thongKeJpeg();
-  nhatKy(`Phút ${soPhut}: ${n} khung trong 60 s qua; tổng ${mh.cacKhung.length} khung / ${mh.soMau} lần lấy mẫu; JPEG tb ${tk ? kb(tk.tb) : '–'}; ${document.visibilityState === 'hidden' ? 'trang đang chạy nền' : 'trang đang hiển thị'}.`);
+  nhatKy(`Phút ${soPhut}: ${n} khung trong 60 s qua; tổng ${mh.soKhungGui} khung / ${mh.soMau} lần lấy mẫu; JPEG tb ${tk ? kb(tk.tb) : '–'}; ${document.visibilityState === 'hidden' ? 'trang đang chạy nền' : 'trang đang hiển thị'}.`);
 }
 
 document.addEventListener('visibilitychange', () => nhatKy(document.visibilityState === 'hidden' ? 'Trang đang chạy nền.' : 'Trang đang hiển thị.'));
@@ -423,7 +430,7 @@ function qsMau(thu, rong, cao, bayGio) {
   const du = sd.change_bp >= qs.cfg.change_bp_min
     || (sd.change_bp >= qs.cfg.small_total_bp_min && sd.tile_max_bp >= qs.cfg.tile_bp_min);
   if (!du) return;
-  qs.daGuiBo.add(khoaBo());
+  themSetCoGioiHan(qs.daGuiBo, khoaBo(), GIOI_HAN.boDaGui);   // T5.60: trước đây lớn dần cả phiên
   qs.boMo = khoaBo();
   qs.anhUngVien = thu;
   qs.lucGuiUngVien = bayGio;
@@ -940,6 +947,7 @@ function dongHoiThoai(turn, vai) {
       || (Number(x.dataset.turn) === turn && vai === 'user' && x.className === 'assistant')));
     ds.insertBefore(li, sau ?? null);
     dong.set(k, li);
+    catHoiThoai(ds, dong, GIOI_HAN.luotHienThi * 2);   // T5.60: giữ khoảng 200 lượt gần nhất trên trang
   }
   return li.querySelector('span');
 }
@@ -1373,7 +1381,7 @@ function soDo() {
     },
     manHinh: {
       dangChiaSe: !!mh.stream, nguon: mh.nguon, soMau: mh.soMau, soMauKhiAn: mh.soMauKhiAn,
-      soKhungLay: mh.cacKhung.length, khungTrong60sGanNhat: demTrongCuaSo(mh.thoiDiemGui, performance.now()),
+      soKhungLay: mh.soKhungGui, khungTrong60sGanNhat: demTrongCuaSo(mh.thoiDiemGui, performance.now()),
       jpegByte: tk, cacKhung: mh.cacKhung,
     },
     loaDangKeu: player.dangKeu(),

@@ -3,6 +3,8 @@
 // Không tự cộng các dòng ra tổng: tổng phiên/ngày/giờ lấy đúng số của máy chủ.
 // `unknown`: TTS đã giữ chỗ nhưng chưa có sự kiện engine (brain.md mục 9); hiện như khoản chưa xác định.
 // Engine lạ hiện "Chưa rõ giọng" (ui-copy 16), không đoán; VieNeu chỉ khi engine báo đúng vieneu_local.
+import { GIOI_HAN } from './gioi-han.js';
+
 const TEN_ENGINE = { openai: 'OpenAI', gemini: 'Gemini', piper: 'Piper', vieneu_local: 'VieNeu', fixture: 'Nguồn mẫu', fake: 'Nguồn thử', unknown: 'Chưa rõ giọng' };
 
 const so = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -68,6 +70,12 @@ export function taoCsv(dongs, heSo) {
   return [COT, ...hang].map((r) => r.map(oCsv).join(',')).join('\n') + '\n' + CHU_THICH_CSV + '\n';
 }
 
+// T5.60: giữ GIOI_HAN.dongTien dòng mới nhất (CSV, window.__laTien), vẽ GIOI_HAN.dongTienHienThi dòng. Số đầy đủ ở
+// data/logs/turns-*.jsonl của máy chủ (T5.50).
+function catDong(dongs) {
+  if (dongs.length > GIOI_HAN.dongTien) dongs.length = GIOI_HAN.dongTien;   // đã sắp mới nhất ở đầu
+}
+
 export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
   const dongs = [];            // [{turn, last|null, phien, session}] mới nhất ở đầu
   let heSo = null;
@@ -84,7 +92,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
     tb.textContent = '';
     // Vừa sang phiên mới mà chưa có dòng nào của phiên đó: vẫn kẻ vạch ở trên cùng.
     let phienTruoc = dongs.length && dongs[0].phien !== phien ? phien : null;
-    for (const d of dongs) {
+    for (const d of dongs.slice(0, GIOI_HAN.dongTienHienThi)) {
       if (phienTruoc !== null && d.phien !== phienTruoc) {
         const tr = tb.insertRow();
         const td = tr.insertCell();
@@ -127,6 +135,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
     if (d) Object.assign(d, { last, heSo });
     else dongs.unshift({ turn: last.turn, last, phien, session: sessionId, heSo });
     dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
+    catDong(dongs);
     dem.capNhat++;
   }
 
@@ -146,6 +155,7 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
       if (typeof turn !== 'number' || tim(turn)) return;
       dongs.unshift({ turn, last: null, phien, session: sessionId, heSo });
       dongs.sort((a, b) => (b.phien - a.phien) || (b.turn - a.turn));
+      catDong(dongs);
       ve();
     },
     phienMoi() { phien++; ve(); },
