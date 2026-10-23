@@ -443,3 +443,4 @@
 - 18:35 cron: cả 6 đang chạy; la-ui frontend đang pick hook T5.96 (b6957af), chờ hash sửa P2.
 - 18:36 voice hợp đồng sẵn sàng 4faafcc+d47d482 (measure_ready); review a5bf606: V1 VỪA degraded coi là ready → brain sửa, T2 lead chốt close().
 - 18:38 qa review sớm t570-batch2 468a34c: 2 P2 đo (cut piece lệch, telemetry trộn stream) → voice sửa.
+- 18:40 brain T5.70 sửa V1/T1–T3 b461e1206f2aa120317153dcb4bc8d02bc8a957c (79 PASS CPU); voice kiểm lại sau P2, po review runner trên hash này; brain sang T5.40.
