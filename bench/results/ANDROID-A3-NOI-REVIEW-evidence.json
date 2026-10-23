@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "at": "2026-10-24T02:45:09.825552+07:00",
+  "verdict": "BLOCKED_R4_SESSION_HISTORY_4874A42",
+  "runs": [
+    {
+      "revision": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+      "suites": [
+        {
+          "name": "vn.live.assistant.brain.BrainInvariantsTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "8885e6cedc8d48634c0b71dff12e79ddfe624a3c637a966093af0a3ea8081215",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "c5a6029000b791f7160d92728b0325ea04c18f6661be4e679cf7ac7180ce3737",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.MessagesSseTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "dd26d5c1b14cb660d4e49995a3838e007ee047f40babc4fab33d0e298bbeeb41",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.PythonVectorsTest",
+          "tests": 74,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "fc83e425f15ba36c3ac64651214267bae8a8ce7a8ec7534109de359d0b3ffc73",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "1263213c760e84b77e77cc58a75aedf9d8bb52d4ded64d375de183e6210eec25",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+          "tests": 7,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "c8ff87bba5a3c52fd41748e11a49c8b25fa668b8fb187f6b22c90e176af0e269",
+          "bad": [
+            {
+              "name": "forcedButStillReadingTransportsKeepTheirAdmissionBound",
+              "message": "java.lang.AssertionError: Phải giữ trần worker mắc"
+            }
+          ]
+        },
+        {
+          "name": "vn.live.assistant.chup.DoKhungTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2148923b86ff1f96f364317164a2d91556394104b1e4c3c2c216bf4a8af86991",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CatCauTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "43591087f8432813dd5973db714820990bfaad8423bd1eef67a3d065b58495bd",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.ChonGiongTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "60b135f7050f82af070c17566d21ab31e8af000d261d1cf624cb7ae941295422",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CongDocTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "b93d92d54f96cb3fbb16576b6808583bf82440a79ff8285448266d076499a5d5",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDoanTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "d8a5b03125a0b20d5423d7cd42687672798bbcd95d85fc97dfa8c8a647565dce",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDongTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e0f48261f9b517267ba0243c6c0941fc4d4d1dc0f16f239126ce48061721d6a8",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.LamSachTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "31de2cf8c1cb32741dc7765b96d8e186cb61482e5914998d628139159170baed",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.MayGoiTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "9951f997d7938ef552714325225192b302a46b759c9913ed7d18304caf97f57a",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.PhienNgheTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "102c8618b6eb004a3d907474fc6ff5d23bd91012a28ff6ad36f6e5e95756971e",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauHinhTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2ee857e7821a657125233a9624812a751fa5f807f8c0c8f651a80d9ee353b556",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauLoiTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2094d20dc584193cc4ec0a17fb9670bd7478636d5baa5f4498b3c8e1b3636ee2",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauPhienTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "941da8477a99c7d3822de9804251563526e67ca10433b0b4fdeac1a4af43c438",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.DieuPhienTest",
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "769dcfd855826463f7902c082c65157ce798dc9a6036858661a7e0908664533f",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.NguonShopTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "f370f6e68bce8e2f584650cfdcc7be2e3c896f136720ffa82596f58e0474ca71",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.TrangThaiPhienTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "cf2a5d2b23d2defca6746ebe18e58c75f7fdf1bb673d6dfa80101fbadc788ac5",
+          "bad": []
+        }
+      ],
+      "total": 197,
+      "failures": 1,
+      "log_sha256": "f5013fc30e4fbe5909ca61756c3da4b072ed497d34a4875257ceb5295fc71756"
+    },
+    {
+      "revision": "9fa999fb4d865b29cd445de6d181df57c7fea591",
+      "suites": [
+        {
+          "name": "vn.live.assistant.phien.QaA3NoiReviewTest",
+          "tests": 2,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "13c25965b8a7687709b0321eae965d2cb3543720f8c12805ceffa5e6fec7964a",
+          "bad": [
+            {
+              "name": "cancelledBeforeBackgroundTaskDoesNotFetchFrameOrStartRequest",
+              "message": "java.lang.AssertionError: Hủy trước worker không được lấy ảnh hoặc start request expected:<0> but was:<1>"
+            },
+            {
+              "name": "previousShutdownCallbackCannotClearNewSessionDrainGate",
+              "message": "java.lang.AssertionError: Closure phiên cũ không được báo phiên mới đã dọn xong"
+            }
+          ]
+        }
+      ],
+      "total": 2,
+      "failures": 2,
+      "log_sha256": "45dba97041daa7b515c57604ef127a17312c1e7f2a63e56660e8033da4f38140"
+    },
+    {
+      "revision": "9fa999fb4d865b29cd445de6d181df57c7fea591",
+      "suites": [
+        {
+          "name": "vn.live.assistant.phien.QaA3NoiReviewTest",
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "360bb512f91e01cd9293a91f5d66fbfda1f12f00401e06f155fd729995576b84",
+          "bad": [
+            {
+              "name": "noFirstAudioAtTwelveSecondsMustStopDeliveryAndReportTimeout",
+              "message": "java.lang.AssertionError: L-25: 12s từ chốt lượt chưa âm phải kết thúc giao"
+            }
+          ]
+        }
+      ],
+      "total": 1,
+      "failures": 1,
+      "log_sha256": "4268b4b7292c00bb5b886e763dc676a2791675c3610417850cae7710508a3717"
+    },
+    {
+      "revision": "4874a42df08b9b7e110600b2b05fa6d704517a82",
+      "suites": [
+        {
+          "name": "vn.live.assistant.brain.BrainInvariantsTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "ffe58d456854567c392fec1ffef739a6359c0c83b0a4d9db5d45b3f1524418cc",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "cd386dc71013237062656aea19dfd468fc751c79d3902428024fb8ceafc9b35a",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.MessagesSseTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "24d101a7bc0a98a071cd150e3f702c00315de0d7c9dce73a4c2095ed102922c5",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.PythonVectorsTest",
+          "tests": 74,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "8ef24eb42bac35805640bbce6f5c58d845bc818763b88f0d436b27763fbff973",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "448d9c4ac7fde6ce3a3ca40c58b71306e8c5e0cc11befb1b36bb4cc7e117ea9b",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "10e76e1de39ac14c07ae774775f6279205c8613b73466758bb2aaf70b433c971",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.chup.DoKhungTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2ce056ed6e0f9d938a69d772ddfc6ca44ba5e1d36a5c7aae525d8723c64bbd71",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CatCauTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "807c3e7dcb8f7fe37abc8cad53b2f3e0b89c687a393c27bb5802182948e2e9dc",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.ChonGiongTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "1ac47bada203c170e0231c946d701d032786ca99bba7f9005900b0293cb9648f",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.CongDocTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "e6de5f3cbac089833f438f2eeaa1e8e8b7603c576e952d8b6af411e4af5fb857",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDoanTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "9606f469fe712ab8c329bf9e1da81a6209d64f7e9b936d95de644b8647bae23d",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.DocTheoDongTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "b2ec1817a793def2d74f5d53bf5270acf3438d44bfb9a7e2d5f9f637d2dc9015",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.LamSachTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2e6f81bc5c6aee089cfb461371da8711dac3e437b9417781f443183ed85db14c",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.MayGoiTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "efa1fd9398616e159eaea0c3e24df34b62b10fac1414bcc2e8bbf81318240649",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.giong.PhienNgheTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "a60a687f6e5cc72a55590de7ee6efab52079ea46e0e1c276f0a493ce907a025c",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauHinhTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "10ea2541c5306abb92d4e3f61da23ac74f02136b4e2f3a976a6069b4993a9733",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauLoiTraLoiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "0cdc144632558256e612ab2b8e63d3cb7a3058f05a3953c24f6630bbe8fe69ea",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.CauPhienTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "62fda2206d391c87799bc20ebdb90f30dadacea73f65faa061f56fff4745d169",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.DieuPhienTest",
+          "tests": 23,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "cf181d875752324f12a3fa31856efeb0e8d523bfe915e492c7e57b4a3dfd3342",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.NguonShopTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "c27db84a72ed985c9eefb0f5a7a56c25b8e746ee6a913fcaefbf262608fdd8e0",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.QaA3NoiReviewTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "3b815aea4a861dde50fef1568830fd47f75fc15d46bef6a384addd4020216de4",
+          "bad": []
+        },
+        {
+          "name": "vn.live.assistant.phien.QaNguonShopEpochTest",
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "920ed169eb5be58723af6765af01dede67e3a7d4814cca3aa69cf3fd4d71d391",
+          "bad": [
+            {
+              "name": "completedOldTurnQueuedForMainCannotEnterNewSessionHistory",
+              "message": "java.lang.AssertionError: Callback phiên cũ không được thêm lời cũ vào prompt phiên mới"
+            }
+          ]
+        },
+        {
+          "name": "vn.live.assistant.phien.TrangThaiPhienTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "cb386f60edf9769d941bc39a212de0223d1b11dc2e5a43629b281bd79a35dcb4",
+          "bad": []
+        }
+      ],
+      "total": 206,
+      "failures": 1,
+      "log_sha256": "bc02febe3cb51bb52546f9489b908934f38a1e4eba5e59a8733395941cc28bab"
+    }
+  ],
+  "apk_4874a42": {
+    "bytes": 23080673,
+    "sha256": "db61ec49834b1472fb2c1521264a5d85b924b0719f71b8eaca2d23493b938f39",
+    "permissions_receipt_sha256": "bf5ad823df9d882a1d5e63e19965aae0b884722ab249266d5addaa5ea5d56c7c",
+    "internet": false,
+    "installed": false
+  },
+  "api_calls": 0,
+  "real_key_read": false,
+  "gpu_used": false,
+  "adb_used": false,
+  "grants_go": false
+}

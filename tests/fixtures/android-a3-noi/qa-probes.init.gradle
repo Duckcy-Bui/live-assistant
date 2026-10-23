@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    def source = gradle.rootProject.findProperty('qaA3NoiSources')
+    if (!source) throw new GradleException('Thiếu -PqaA3NoiSources=<thư mục fixture QA>')
+    gradle.rootProject.project(':app').extensions.getByName('android')
+        .sourceSets.getByName('test').java.srcDir(source)
+}
