@@ -20,15 +20,15 @@ def validate_model_requests(value):
                     or not isinstance(output['effort'], str)
                     or output['effort'] not in {'low', 'medium', 'high'}):
                 raise ValueError('brain.model_requests effort phải là low/medium/high')
-        if model == 'claude-haiku-5-5' and options.get('thinking') != {'type': 'disabled'}:
+        if model.startswith('claude-haiku-5-5') and options.get('thinking') != {'type': 'disabled'}:
             raise ValueError('Haiku 5.5 cần thinking disabled')
     return deepcopy(value)
 
 
 def options_for_model(model, model_requests=None):
     table = validate_model_requests({} if model_requests is None else model_requests)
-    options = table.get(model, {})
-    if model == 'claude-haiku-5-5' and options.get('thinking') != {'type': 'disabled'}:
+    options = table.get(model, table.get('claude-haiku-5-5', {}) if model.startswith('claude-haiku-5-5') else {})
+    if model.startswith('claude-haiku-5-5') and options.get('thinking') != {'type': 'disabled'}:
         # Không để caller bỏ qua config rồi vô tình dùng thinking mặc định.
         raise ValueError('Haiku 5.5 cần cấu hình thinking disabled trước khi gửi')
     return options

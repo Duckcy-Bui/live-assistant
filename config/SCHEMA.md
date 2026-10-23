@@ -7,6 +7,7 @@
 | version | brain | 1 |
 | app | frontend | host đúng127.0.0.1, port1..65535, mặc định8770; các khoá transport khác do app kiểm tra |
 | brain | brain | key_path đúng một trong ~/.config/shopaikey/live-assistant.key hoặc ~/.config/shopaikey/live-assistant-brain.key (T4.69); mặc định giữ key hiện tại; profiles_dir tương đối repo; log_text/save_frames=false |
+| brain.model_key_paths | brain | Một model → một tệp key trong allowlist 2 đường dẫn; H4.5/Sonnet dùng live-assistant.key, H5.5 dùng live-assistant-brain.key. Không tự đổi sang key khác |
 | brain.model_requests | brain | Bảng model Claude → tham số Anthropic Messages; tối đa64 model, chỉ thinking={type="disabled"} và output_config={effort="low"/"medium"/"high"}; cấm temperature/top_p/top_k và khoá lạ. Haiku5.5 bắt buộc thinking disabled; Haiku4.5 mặc định không thêm tham số |
 | brain.policy | brain | Policy + SessionPolicy; khoá lạ bị từ chối; timeout text≤8s, chờ chọn chữ đầu≤12s; total_after_text_timeout_s mặc định30, >=total_turn_timeout_s và <=30 (từ request thắng), max_drafts≤4, settle_ms≥700, speculative_cap_vnd≤40 (L-27); voice_commands, observe và memory: boolean, mặc định false, chỉ bật sau nghiệm thu/duyệt tương ứng; frame_change_hint: boolean, mặc định trong code false, main bật true từ e36b5af (T4.41, đo cùng prompt v4 ở lần B); thêm gợi ý ảnh đổi/giống bằng metadata, không thêm ảnh |
 | voice / voice.vad / voice.stt | voice | Giữ dict thô, VoiceConfig.from_toml kiểm tra/nạp mặc định; bản đầu chép config.example.toml b2ac9dd |
@@ -59,15 +60,16 @@ Cửa sổ/quỹ dùng SQLite chung nhiều phiên và qua restart; không reset
 
 T4.47/L-42, mở rộng T4.69: `server.brain.credentials.SHOP_KEY_PATH` giữ đường dẫn
 key Live Assistant hiện tại. `BRAIN_KEY_PATH` thêm đúng đường dẫn
-`~/.config/shopaikey/live-assistant-brain.key`, chỉ được khai ở `[brain].key_path`.
+`~/.config/shopaikey/live-assistant-brain.key`, được khai ở `[brain].key_path` và `[brain.model_key_paths]`.
 Chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser; từ chối key cũ
 `~/.config/shopaikey/key` và mọi đường dẫn ngoài danh sách. `[tts].key_path` và
 key_path lồng ở các mục khác vẫn chỉ cho key hiện tại (coral dùng nhóm cheap).
 Loader chỉ kiểm tên đường dẫn, không stat/mở file hoặc kiểm nội dung. Runtime
-truyền đường dẫn brain đã chọn tới AsyncProvider; provider sync cũng nhận
+truyền bảng model_key_paths tới AsyncProvider; model có entry dùng đúng key đó,
+model khác mới dùng brain.key_path; provider sync cũng nhận
 key_path với cùng allowlist. Đọc key đã chọn khi gọi, không tự thử key còn lại
 nếu file thiếu/rỗng/lỗi hoặc model không có kênh. Không ghi đường dẫn/nội dung key
-vào trace. `config/config.toml` không đổi mặc định; đây là chuẩn bị chưa bật.
+vào trace. Model mặc định trong config vẫn là Haiku4.5.
 Không di chuyển, sửa hay xoá key cũ dùng chung với AB Slides.
 
 T4.60: `[cost.model_groups]` tối đa64 mục, tên model bắt đầu `claude-`, giá trị là
@@ -92,3 +94,16 @@ RuntimeFactory truyền bảng tới provider; request_body chọn đúng entry 
 model này chỉ dùng Anthropic Messages, không tự chuyển sang OpenAI-compatible.
 Parser bỏ qua khối thinking/redacted_thinking/signature, không phát/log nội dung;
 TTFT/winner vẫn chỉ theo text_delta và usage upstream vẫn giữ đủ để tính tiền.
+
+T4.88/L-48: catalog dùng giá đúng nhóm đã khai và chỉ stat tệp key (file thường,
+không rỗng), không đọc nội dung hoặc dò kênh bằng API. Thiếu giá: no_price; có giá
+nhưng thiếu key: no_key. Có cả hai chỉ có nghĩa sẵn sàng cấu hình, chưa chứng minh
+shop có kênh. Ước tính mỗi lượt là 2500 token vào + max_output_tokens token ra,
+nhân adjustment và credit_to_vnd; chưa gồm hedge/TTS. UI đổi cả light_model và
+light_hedge_model ở lượt kế, giữ heavy_model; None trả về policy trong config.
+Mỗi phiên giữ policy riêng; các revision, final, hedge cùng lượt dùng một snapshot.
+Haiku5.5 có hậu tố ngày dùng cấu hình thinking disabled của entry chính nếu không
+khai riêng; entry riêng vẫn phải disabled. Mất key trước HTTP: key_unavailable,
+settle 0 final, không thử hedge, notice thiếu khóa truy cập. Không ghi lỗi OS/key.
+Đối soát G2-03 phải chụp usage trước/sau riêng cho từng key được dùng; không cộng
+usage của hai key như thể cùng một tài khoản. TTS luôn dùng live-assistant.key.

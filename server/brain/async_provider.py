@@ -6,7 +6,7 @@ import time
 import httpx
 
 from .providers import ProviderError, StreamEvent, Usage, request_body
-from .credentials import SHOP_KEY_PATH, brain_key_path
+from .credentials import SHOP_KEY_PATH, brain_key_path, validate_model_key_paths, model_key_path
 from .request_policy import validate_model_requests
 
 
@@ -15,7 +15,10 @@ def read_shop_key(key_path=SHOP_KEY_PATH):
         path = brain_key_path(key_path)
     except ValueError:
         raise ProviderError('invalid_key_path') from None
-    key = path.read_text().strip()
+    try:
+        key = path.read_text().strip()
+    except (OSError, UnicodeError):
+        raise ProviderError('key_unavailable') from None
     if not key or "\r" in key or "\n" in key:
         raise ProviderError("invalid_key")
     return key
@@ -23,13 +26,14 @@ def read_shop_key(key_path=SHOP_KEY_PATH):
 
 class AsyncProvider:
     def __init__(self, *, client=None, key_reader=None, timeout_factory=asyncio.timeout,
-                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None):
+                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None, model_key_paths=None):
         self.key_path = brain_key_path(key_path)
+        self.model_key_paths = validate_model_key_paths(model_key_paths) if model_key_paths is not None else {}
         self.model_requests = validate_model_requests({} if model_requests is None else model_requests)
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
-        self.key_reader = key_reader if key_reader is not None else lambda: read_shop_key(self.key_path)
+        self.key_reader = key_reader
         self.timeout_factory = timeout_factory
         self.monotonic = monotonic
 
@@ -45,7 +49,8 @@ class AsyncProvider:
                                   not isinstance(m.get("content"), str) for m in history):
             raise ProviderError("invalid_history")
         body["messages"] = [{"role": m["role"], "content": m["content"]} for m in history] + body["messages"]
-        key = self.key_reader()
+        key = (self.key_reader() if self.key_reader is not None else
+               read_shop_key(model_key_path(model, self.model_key_paths, self.key_path)))
         headers = {"Authorization": "Bearer " + key, "anthropic-version": "2023-06-01",
                    "Accept": "text/event-stream"}
         start = self.monotonic()

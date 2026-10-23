@@ -233,3 +233,24 @@ chọn mục của model đang gửi, không sửa config chung. Haiku5.5 yêu c
 disabled, thiếu thì chặn trước key/HTTP; Haiku4.5 mặc định không đổi. Không gửi
 temperature/top_p/top_k. Thinking/signature/redacted blocks không thành text,
 không chọn winner hay TTFT; usage vẫn tính cả token được upstream báo.
+
+
+### T4.88 — chọn model lượt thường (L-48)
+`model_catalog()` trả list với đúng năm trường `id`, `name`, `available`,
+`reason`, `est_vnd_per_turn` theo websocket.md 4.17/11.2. Ba model: Haiku4.5,
+Sonnet5.5, Haiku5.5. Thiếu giá nhóm khai trong config → no_price; thiếu tệp key
+→ no_key. Catalog chỉ stat file thường không rỗng; không đọc key hoặc gọi API.
+Có giá/key không chứng minh shop có kênh. Giá mẫu LLM = 2500 token vào +
+max_output_tokens token ra (mặc định160), theo credit_to_vnd/adjustment hiện tại;
+chưa gồm hedge hoặc TTS. Giá thiếu là null, không phải0đ.
+
+`apply_settings({'light_model': id | None}) -> set[str]` cũng nhận keyword.
+Trả {'light_model'} nếu chấp nhận, set() nếu không dùng được; None về policy config.
+Chỉ áp ở lượt mới: đổi đồng thời primary/hedge lượt thường; không thay heavy,
+revision/final/hedge đang chạy, policy chung hay phiên khác. Mỗi draft giữ snapshot.
+Runtime giữ model→giá và model→key, không thay một biến key toàn cục:
+H4.5/Sonnet → live-assistant.key; H5.5 → live-assistant-brain.key. Chỉ hai đường
+allowlist, cấm key cũ. TTS giữ key hiện tại. G2-03 chụp usage riêng từng key.
+Lỗi đọc key trước HTTP là key_unavailable (không raw OS/path), chốt0đ final và
+notice provider_error nói rõ thiếu khóa truy cập; không mở hedge vì lỗi này.
+Haiku5.5 có hậu tố ngày cũng bắt buộc thinking disabled, có thể kế thừa entry họ.

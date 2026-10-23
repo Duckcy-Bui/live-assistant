@@ -218,7 +218,12 @@ class BrainEngine:
                         self.poisoned = True
                         row['close_failed'] = True
                 if reserved:
-                    if complete and row['usage'] is not None and not attempt.get('force_unknown'):
+                    if error in {'key_unavailable', 'invalid_key', 'invalid_key_path'} or row['state'] == 'cancelled_before_send':
+                        # Lỗi key cục bộ xảy ra trước HTTP, không có tiền dịch vụ.
+                        gate.settle(rid, 0, 'final')
+                        row['cost'] = {'vnd': '0', 'credit_usd': '0', 'status': 'final'}
+                        row['usage_basis'] = {'input': 'not_sent', 'output': 'not_sent'}
+                    elif complete and row['usage'] is not None and not attempt.get('force_unknown'):
                         # Zero input/cache trên request không rỗng không phải bằng chứng miễn phí.
                         if usage_source == 'message_start' or sum((row['usage'].input_tokens, row['usage'].cache_read_tokens, row['usage'].cache_write_tokens)) == 0:
                             row['usage'], row['usage_basis'] = interrupted_usage(
@@ -291,7 +296,7 @@ class BrainEngine:
                             if kind == 'error': raise ProviderError(payload)
                             reason = 'complete'
                             return result
-                        if winner is None and kind == 'error' and (payload in {'http_401', 'http_403', 'missing_rate'} or
+                        if winner is None and kind == 'error' and (payload in {'http_401', 'http_403', 'missing_rate', 'key_unavailable', 'invalid_key', 'invalid_key_path'} or
                                                                   (payload == 'budget_denied' and label == 'primary')):
                             raise ProviderError(payload)
                         if winner is None and policy.hedge_enabled and not result.hedged:
