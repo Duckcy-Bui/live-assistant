@@ -1,6 +1,11 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:38:32 +0700.
+Cập nhật: 2026-10-23 16:41:05 +0700.
+
+## Tin mời cập nhật theo lead16:40; chờ buổi bù
+
+- status/g2-retake-invite.md bước6 đã thêm: sau chia sẻ viewer, mở Đo đạc → Nguồn và đọc cho lead loại nguồn (“Cửa sổ (theo mediaSource)” hoặc “chưa rõ”). Cảnh báo nguồn chưa rõ vẫn tiếp tục nếu đã chọn đúng cửa sổ viewer. Đọc lại/giữ18 dòng; file điều phối không commit riêng.
+- Không chạy lệnh trong tin mời, không test/API/GPU/8770/Firefox. Đã xong việc được giao; chờ buổi bù theo lead, không mở việc mới.
 
 ## T5.83 và L-52 xong, đã gửi hash
 

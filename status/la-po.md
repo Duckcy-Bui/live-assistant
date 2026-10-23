@@ -290,3 +290,7 @@
 - 2026-10-23 16:37:46 +0700 — ĐANG LÀM đối chiếu T5.83 b83633c: chốt 5 câu ẩn mã sau ACK; theo lead16:30 nguồn chưa rõ chỉ cảnh báo, không chặn; đồng bộ ui-copy24/25, g2-retake và review. L-52 đã commit riêng6e3d58b; 0đ, chỉ đọc mã/viết docs, không test/runtime.
 
 - 2026-10-23 16:38:32 +0700 — XONG L-52 6e3d58b50f208f6601def593f37ae1f3abf3fcb1 và đối chiếu T5.83 222206b8499fc7dffc912bf5df6e156ef50f21b4. Đã gửi lead cả hai hash và frontend hash câu chữ; P2 xử lý ở mức đọc mã b83633c, nguồn chưa rõ chỉ cảnh báo, monitor mới chặn. Tin mời cây chính đã đồng bộ, B T5.70 đã pin/gửi brain. git diff/show --check đạt, worktree sạch; không test/runtime/API/GPU/Firefox, 0đ.
+
+- 2026-10-23 16:41:05 +0700 — BẮT ĐẦU bổ sung tin mời theo lead16:40: đọc Đo đạc → Nguồn sau chia sẻ viewer, chưa rõ vẫn tiếp tục nếu chọn đúng cửa sổ. Chỉ file điều phối, không commit riêng.
+
+- 2026-10-23 16:41:05 +0700 — XONG bổ sung tin mời lead16:40: status/g2-retake-invite.md bước6 có Đo đạc → Nguồn/đọc cho lead hai ví dụ/nguồn chưa rõ vẫn tiếp tục nếu đúng viewer. Đọc lại đạt, giữ18 dòng, không commit riêng; không chạy lệnh/test/API. Chờ buổi bù, không mở việc mới.
