@@ -148,3 +148,4 @@
 - 10:06 cron: gộp T4.97 L02 (7e7cc2f); la-qa lần đo I (ứng viên f0794e8, từ 10:03); còn lại rảnh. Không quota/chặn.
 - 10:16 cron: lần đo I phần hướng dẫn xong (3 lượt >6 s, +11,38% do unknown), đang chạy 10 ca giới hạn; la-voice T4.100. Không quota/chặn.
 - 10:27 cron: gộp báo cáo I (eac0210), T4.100 (a49527f, dfab71e, 41eb2b7; 680 pass); la-po chấm I; la-qa sửa runner T4.102. Không quota/chặn.
+- 10:36 cron: gộp T4.102 (55294b4); la-po chấm I; còn lại rảnh. Không quota/chặn.
