@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 16:48 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
+Cập nhật: 2026-10-23 16:47 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,7 @@ Cập nhật: 2026-10-23 16:48 (16:06 la-voice về lại phiên Claude cũ; 14:
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 16:46 MÁY YÊN cho buổi G2 bù: không GPU, không 8770/8776, không Firefox, không test nặng. Chỉ việc nhẹ: khi la-frontend gửi hash T5.86 phần trang (candidate_ref) thì review CHỈ ĐỌC (git show/diff, không chạy test).
 - 16:47: T5.70 hook đo xong 180467a (on_cut/telemetry/speech_telemetry; test_speech_telemetry 29; voice CPU 413+4 skip). Đã báo la-lead + la-brain. ƯU TIÊN tiếp: nếu la-frontend gửi hash T5.83 sửa displaySurface thì review ngay (worktree tạm .worktrees/la-voice-rv đang ở 03eca06).
 - 16:34: review T5.83 sửa 03eca06 CHƯA ĐẠT (CAO: Firefox 153 không báo displaySurface — libxul.so 0 chuỗi, các trường MediaTrackSettings khác có — nên chanXacNhan chặn Xác nhận suốt buổi; đề xuất chỉ chặn 'monitor', không rõ thì cảnh báo, hoặc dùng mediaSource). Worktree tạm `.worktrees/la-voice-rv` đang ở 03eca06 để kiểm bản sửa tiếp; xong thì `git worktree remove`.
 - 16:33: review la-brain 73e7054 (ĐẠT, vừa: cohort cộng dồn) và 257495c (ĐẠT). la-brain đã sửa cohort ở 75bd255 (chưa review; chỉ làm nếu được nhờ).

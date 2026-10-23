@@ -124,3 +124,9 @@ Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra lo
 - Đang chờ: la-po chốt các câu không mã (ui-copy 25 còn "Câu tiếp: {nhãn}"); la-qa cập nhật SHA g2-card.js trong fixture.
 - Test: `node --test web/tests/*.test.mjs`; `CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/app/tests`; `node web/tests/smoke-ws-firefox.mjs` (8774); `node web/tests/smoke-a11y-firefox.mjs` (8775).
 - Việc kế: T5.86, tạo nhánh mới từ main và chuyển bdd3ffe sang; cập nhật websocket.md 4.14.
+
+## 16:49 T5.83 Wayland + T5.86 (xong, chờ lead gộp)
+- T5.83 các bản sửa: 03eca06 + b83633c đã gộp main f0411b1. Sửa gấp Wayland c7f34d2 (nhánh la-frontend-t5.83c, từ main da63b99): mediaSource 'screen' coi là chưa rõ, chỉ chặn khi displaySurface monitor. la-po đã chốt câu (docs 8e11da2). Comment "nháp chờ la-po" ở NHAC_CHUA_RO trong share-warn.js giờ đã cũ, sửa ở lần chạm tới.
+- T5.86: 2f9b792, nhánh la-frontend-t5.86b (worktree .worktrees/la-frontend-t5.86b), rebase lên main dd8af9a. Ghép với c7f34d2 sạch.
+- Chờ: lead gộp c7f34d2 và 2f9b792; chủ dự án kiểm 1 phút trên Firefox thật (ô Đo đạc → Nguồn) ở đầu buổi bù.
+- Worktree cũ còn giữ (hỏi lead trước khi dọn): t5.57, t5.74, t5.76, t5.76-r, t5.78, la-post-g2, g2-batch, t5.83, t5.83b, t5.86 (bdd3ffe cũ).

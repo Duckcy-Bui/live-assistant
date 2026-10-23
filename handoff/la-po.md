@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 16:41:44 +0700.
+Cập nhật: 2026-10-23 16:46:27 +0700.
+
+## Chốt nguồn chưa rõ trên Wayland — 8e11da2
+
+- Hash riêng **8e11da28c7479aec22e6251b23696e2c80006708**, chỉ ui-copy24/25 + t5.83-ui-copy-review. Đọc c7f34d2:web/share-warn.js; chốt nguyên văn hai câu frontend16:44. NHAC_CHUA_RO không khẳng định cả màn hình; nhãn “{giá trị} theo mediaSource, chưa rõ” giữ giá trị thô để lead đối chiếu.
+- Theo lead16:39, mediaSource=screen không chứng minh monitor trên Wayland; chỉ displaySurface=monitor chặn xác nhận G2. Thay diễn giải cũ ở ui-copy; lời cảnh báo G2/5 câu ẩn mã giữ nguyên. Chưa kiểm nguồn chia sẻ thật.
+- Đã gửi hash frontend + lead qua Herdr. git diff/show --check đạt, worktree sạch,0đ; không test/API/GPU/8770/Firefox. Không chặn buổi bù; chờ lead, không mở việc mới. Tin mời vẫn18 dòng, đã sửa thời gian click/cách nói Xong theo16:41.
 
 ## Tin mời sửa thêm theo lead16:41/la-voice
 

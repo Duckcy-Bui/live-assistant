@@ -300,3 +300,5 @@
 - 2026-10-23 16:41:44 +0700 — XONG tin mời lead16:41: bước4 khoảng15 giây/chờ kết quả; bước7 ngừng một nhịp nói rõ Xong. rồi im, chưa gửi thì bấm Gửi ngay. Đọc lại đạt, 18 dòng, không commit riêng. Không test/lệnh app/API; tiếp chờ buổi bù.
 
 - 2026-10-23 16:45:32 +0700 — BẮT ĐẦU chốt hai câu mới c7f34d2 theo frontend16:44/lead16:39: mediaSource=screen là chưa rõ trên Wayland, không tự nhận monitor. Chỉ docs, 0đ.
+
+- 2026-10-23 16:46:27 +0700 — XONG câu chữ nguồn Wayland: 8e11da28c7479aec22e6251b23696e2c80006708, ui-copy24/25 + review. Chốt nguyên văn NHAC_CHUA_RO và nhãn giá trị thô; screen theo mediaSource chưa rõ, chỉ displaySurface=monitor chặn G2. Đã báo frontend/lead; diff/show check đạt, worktree sạch. Chỉ docs, không test/API/runtime, 0đ; chờ buổi bù.

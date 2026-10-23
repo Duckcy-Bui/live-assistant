@@ -168,3 +168,4 @@
 2026-10-23 16:28 xong T5.83 sửa (monitor, ẩn mã, P2 la-po, test c): 03eca06; node 116/0, pytest app 164, smoke-ws 122/122, a11y 20/20; đã báo lead/po/qa
 2026-10-23 16:36 T5.83 sửa lỗi CAO la-voice (Firefox không báo displaySurface): b83633c, loaiNguon displaySurface→mediaSource, chỉ chặn monitor, không rõ thì cảnh báo; node 117/0, smoke-ws 122/122, a11y 20/20; đã báo lead/po/qa
 2026-10-23 16:44 T5.83 sửa gấp Wayland (mediaSource 'screen' = chưa rõ, chỉ chặn displaySurface monitor): c7f34d2; node 117/0, smoke-ws 122/122, a11y 20/20; đã báo lead/po
+2026-10-23 16:49 xong T5.86 phần trang/app: 2f9b792 (rebase main dd8af9a); node 120/0, pytest app 169, smoke-ws 123/123, a11y 20/20; đã báo lead
