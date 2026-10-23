@@ -25,6 +25,24 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
 
 
+def source_code_pins(root):
+    """Ghim code import động/cổng tiền/app; không khóa status/handoff/data/artifact."""
+    root=Path(root).resolve()
+    roots=('server','bin','config','web','bench','profiles')
+    names=subprocess.check_output(['git','-C',str(root),'ls-files','-z','--cached',
+        '--others','--exclude-standard','--',*roots]).decode().split('\0')
+    suffixes={'.py','.js','.mjs','.cjs','.ts','.tsx','.toml','.sh','.html','.css'}
+    result={}
+    for name in sorted(set(names)-{''}):
+        path=root/name
+        if Path(name).suffix not in suffixes and not name.startswith('bin/'):continue
+        if not path.resolve().is_relative_to(root) or path.is_symlink():
+            raise ValueError('source_code_path_invalid')
+        try:result[name]=digest(path.read_bytes())
+        except OSError:raise ValueError('source_code_missing') from None
+    return result
+
+
 def catalogs(root, spec):
     a = load_profiles(Path(root) / 'profiles')
     old, new = spec['prompt_A_replace_exact'], spec['prompt_B_replacement']
@@ -124,9 +142,9 @@ def build_plan(root):
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
                              't570_readiness.py', 't570_environment.py',
-                             't570_approval.py', 't570_parent.py', 't570_cli.py',
+                             't570_approval.py', 't570_parent.py', 't570_cli.py', 't570_stop.py',
                              'runner_t570.py')},
-            'live_binding_reviewed': False}
+            'source_code_pins': source_code_pins(root), 'live_binding_reviewed': False}
     plan['sha256'] = digest(canonical(plan))
     return plan, cats
 
@@ -142,6 +160,8 @@ def verify_pins(root, plan):
     for name, expected in plan['runner_pins'].items():
         if digest((HERE / name).read_bytes()) != expected:
             raise ValueError('runner_changed_since_plan')
+    if plan.get('source_code_pins')!=source_code_pins(root):
+        raise ValueError('source_code_changed_since_plan')
 
 
 def require_voice_hooks(splitter_type, stream_type, voice):

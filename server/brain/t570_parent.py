@@ -101,7 +101,8 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
     state={'task':'T5.70','state':'PARENT_PREFLIGHT','plan_sha256':plan['sha256'],
            'go_sha256':approval.sha256,'slot_released':False}
     journal=Journal(Path(str(output)+'.parent.json'),state)
-    seed_read=seed_write=None
+    seed_read=seed_write=stop_read=stop_write=None
+    wait_task=None
     process=None
     try:
         state['environment_checks']=environment.checks
@@ -111,16 +112,20 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         seed_read,seed_write=os.pipe()
         os.write(seed_write,json.dumps({'key_stamp':key._stamp}).encode())
         os.close(seed_write);seed_write=None
+        stop_read,stop_write=os.pipe()
         command=[sys.executable,'-m','server.brain.t570_cli','--child',
             '--root',str(config.root),'--plan',str(plan_path),'--pricing',str(pricing_path),
             '--go-file',str(approval.path),'--go-sha256',approval.sha256,
             '--max-run-vnd',str(plan['max_run_vnd']),'--max-arm-vnd',str(plan['max_arm_vnd']),
-            '--output',str(output),'--slot-fd',str(slot.fd),'--seed-fd',str(seed_read)]
-        process=subprocess.Popen(command,cwd=config.root,pass_fds=(slot.fd,seed_read),
+            '--output',str(output),'--slot-fd',str(slot.fd),'--seed-fd',str(seed_read),
+            '--stop-fd',str(stop_read)]
+        process=subprocess.Popen(command,cwd=config.root,pass_fds=(slot.fd,seed_read,stop_read),
             start_new_session=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         os.close(seed_read);seed_read=None
+        os.close(stop_read);stop_read=None
         state.update(state='CHILD_RUNNING',child_pid=process.pid);journal.save()
-        await asyncio.to_thread(process.wait)
+        wait_task=asyncio.create_task(asyncio.to_thread(process.wait))
+        await asyncio.shield(wait_task)
         state['child_exit']=process.returncode
         if process.returncode!=0:
             # Kể cả chết bất thường vẫn kiểm, nhưng tuyệt đối không tự trả slot.
@@ -132,7 +137,19 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         result=await finish_exited_child(config,plan,ledger,process,report,slot,key,output,environment=environment)
         state['state']=result['financial_finalization']['state'];journal.save()
         return result
-    except Exception as exc:
+    except BaseException as exc:
+        # Ctrl-C/CancelledError cũng phải chặn con mở lượt/request mới.
+        # Đóng pipe => EOF kể cả khi cha chết; không gửi signal hủy stream.
+        if stop_write is not None:
+            os.close(stop_write);stop_write=None
+        state.update(state='STOP_REQUESTED',error_type=type(exc).__name__)
+        journal.save()
+        if wait_task is not None and not wait_task.done():
+            try:await asyncio.shield(wait_task)
+            except BaseException:
+                state['cleanup_pending']=True
+                journal.save()
+                raise
         if process is not None and process.poll() is not None and not any(
                 c.get('phase') in {'after_child_exit','after_abnormal_exit'} for c in environment.checks):
             # Report hỏng cũng phải kiểm sau con thoát; không GET/nhả slot.
@@ -143,6 +160,6 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         journal.save()
         raise
     finally:
-        for fd in (seed_read,seed_write):
+        for fd in (seed_read,seed_write,stop_read,stop_write):
             if fd is not None:os.close(fd)
         slot.abandon_handle()  # file vẫn giữ; không quyền release tự động

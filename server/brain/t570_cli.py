@@ -15,6 +15,7 @@ from .t570_approval import ApprovalFile
 from .t570_plan import build_plan, canonical, digest, verify_pins, catalogs
 from .t570_slot import RunSlot
 from .t570_usage import PinnedKey
+from .t570_stop import ParentStop
 
 
 def within_project(path, root):
@@ -55,15 +56,26 @@ async def child_run(args, loaded):
     slot.fd=args.slot_fd
     slot.record=json.loads(os.pread(slot.fd,8192,0))
     if slot.record.get('pid')!=os.getppid():raise ValueError('child_parent_mismatch')
-    slot.guard=lambda:approval.verify(plan,ledger.day())
+    stop=ParentStop(args.stop_fd)
+    def guard():
+        stop.require()
+        approval.verify(plan,ledger.day())
+    slot.guard=guard
     slot.require()
     reader=PinnedKey(slot,inherited_stamp=seed['key_stamp'])
     spec=json.loads((Path(__file__).parent/'t5.70-plan.json').read_text())
     cats=catalogs(config.root,spec)
     experiment=entry.WSExperiment(config,pricing,plan,cats,ledger,ports=entry.EntryPorts(key_reader=reader))
     grant=approval.verify(plan,ledger.day())
-    result=await experiment.run(output=output,go_ref=grant['go_ref'],expected_plan=plan['sha256'],
-        clean_before=True,inherited_slot=slot,defer_settle=True,approval=approval)
+    experiment.admission_guard=stop.require
+    watcher=asyncio.create_task(stop.watch(experiment.request_stop))
+    try:
+        result=await experiment.run(output=output,go_ref=grant['go_ref'],expected_plan=plan['sha256'],
+            clean_before=True,inherited_slot=slot,defer_settle=True,approval=approval)
+    finally:
+        watcher.cancel()
+        await asyncio.gather(watcher,return_exceptions=True)
+        stop.close()
     if result.get('child_shutdown',{}).get('stopped') is True:return 0
     # Không để asyncio.run tự cancel pump/server còn sống sau lỗi startup/run.
     controller=experiment.controller
@@ -91,6 +103,7 @@ def parser():
     p.add_argument('--clean-before',action='store_true')
     p.add_argument('--slot-fd',type=int,help=argparse.SUPPRESS)
     p.add_argument('--seed-fd',type=int,help=argparse.SUPPRESS)
+    p.add_argument('--stop-fd',type=int,help=argparse.SUPPRESS)
     return p
 
 

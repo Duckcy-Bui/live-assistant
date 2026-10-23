@@ -45,7 +45,7 @@ class EnvironmentGuard:
             if type(pid) is not int or pid<=0:
                 raise ValueError('vieneu_pid_invalid')
             self.worker_pids.add(pid)
-        allowed = {self.server_pid, *self.worker_pids} if phase=='before_pair' else set()
+        allowed = set()
         # Chỉ PID worker hiện tại được chạy; PID worker cũ còn GPU là bất thường.
         if phase=='before_pair': allowed = {self.server_pid, health['vieneu']['pid']}
         clean = set(pids) <= allowed and not snapshot['listening']

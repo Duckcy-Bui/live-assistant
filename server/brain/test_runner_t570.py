@@ -30,6 +30,19 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'runner_changed_since_plan'):
                 verify_pins(ROOT,plan)
 
+    def test_core_ledger_change_same_head_is_rejected(self):
+        from .t570_plan import verify_pins
+        plan,_=build_plan(ROOT)
+        original=Path.read_bytes
+        ledger=ROOT/'server/brain/ledger.py'
+        def changed(path):
+            raw=original(path)
+            return raw+b'\n# changed core code' if path==ledger else raw
+        with patch.object(Path,'read_bytes',changed):
+            with self.assertRaisesRegex(ValueError,'source_code_changed_since_plan'):
+                verify_pins(ROOT,plan)
+
+
     def test_any_comma_must_remain_false_in_both_arms(self):
         from dataclasses import replace
         from . import t570_plan

@@ -13,6 +13,7 @@ class ExperimentBudget:
             raise ValueError('invalid_experiment_cap')
         self.day = ledger.day()
         self.reason = None
+        self.admission_guard = None
         self.owners, self.inflight = {}, {}
         self.lock = asyncio.Lock()
         self.shop_baseline = None
@@ -82,12 +83,20 @@ class ArmLedger:
         return await self.reserve_with_reason(rid, upper, **kwargs) == 'reserved'
 
     async def reserve_hedge(self, rid, upper, **kwargs):
-        return await self.reserve_with_reason(rid, upper, unsent_on_cancel=True) == 'reserved'
+        options={k:v for k,v in kwargs.items() if k!='on_deferred'}
+        if 'bucket' in options:options['bucket_cap']=None
+        options['unsent_on_cancel']=True
+        return await self.reserve_with_reason(rid, upper, **options) == 'reserved'
 
     async def reserve_with_reason(self, rid, upper, **kwargs):
         amount = money(upper)
         run = self.run
         async with run.lock:
+            if run.admission_guard is not None:
+                try:run.admission_guard()
+                except ValueError:
+                    run.stop('parent_stop_requested')
+                    return 'budget'
             if run.ledger.day() != run.day:
                 run.stop('day_changed')
             exposure, arms, rows = run.totals()

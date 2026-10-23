@@ -93,6 +93,14 @@ class WSExperiment:
         self.slot=self.voice=self.binding=self.controller=self.startup=None
         self.environment=EnvironmentGuard(self.ports.environment_probe)
         self.started=False
+        self.budget=None
+        self.admission_guard=None
+        self.stop_requested=False
+
+    async def request_stop(self):
+        self.stop_requested=True
+        if self.budget is not None:self.budget.stop('parent_stop_requested')
+        if self.controller and self.controller.gate:await self.controller.stop_new_turns()
 
     async def run(self, *, output, go_ref, expected_plan, clean_before, inherited_slot=None,
                   defer_settle=False, approval=None):
@@ -145,6 +153,9 @@ class WSExperiment:
         phase='slot'
         server_start_attempted=False
         budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
+        self.budget=budget
+        budget.admission_guard=self.admission_guard
+        if self.stop_requested:budget.stop('parent_stop_requested')
         try:
             admission=ledger_admission(self.ledger)
             self.slot=inherited_slot or RunSlot(Path(self.config.main_root)/SHARED_SLOT,day=self.ledger.day)

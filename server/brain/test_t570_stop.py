@@ -1,0 +1,101 @@
+"""Pipe và process giả: không spawn, không GPU/key/API/listener thật."""
+import asyncio
+import json
+import os
+from pathlib import Path
+import tempfile
+import threading
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from .ledger import BudgetLedger
+from .t570_budget import ExperimentBudget
+from .t570_stop import ParentStop
+from .t570_entrypoint import WSExperiment
+from . import t570_parent as parent
+
+
+class StopTests(unittest.IsolatedAsyncioTestCase):
+    async def test_pipe_eof_stops_next_reserve_and_keeps_inflight_settlement(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+            read,write=os.pipe();stop=ParentStop(read)
+            ledger=BudgetLedger(Path(td)/'ledger',cap_vnd=100)
+            budget=ExperimentBudget(ledger,run_cap=100,arm_cap=100)
+            budget.shop_baseline=0;budget.admission_guard=stop.require
+            gate=budget.arm('A')
+            await gate.reserve('already-sent',10)
+            experiment=WSExperiment.__new__(WSExperiment)
+            experiment.budget=budget;experiment.stop_requested=False
+            stopped=asyncio.Event()
+            async def stop_admission():stopped.set()
+            experiment.controller=SimpleNamespace(gate=object(),stop_new_turns=stop_admission)
+            watcher=asyncio.create_task(stop.watch(experiment.request_stop))
+            try:
+                os.close(write)
+                # Admission đọc pipe ngay: không phụ thuộc callback được schedule.
+                self.assertFalse(await gate.reserve('new-paid',1))
+                self.assertFalse(await gate.reserve('new-free',0))
+                with self.assertRaisesRegex(ValueError,'parent_stop_requested'):stop.require()
+                await asyncio.wait_for(watcher,2)
+                self.assertTrue(stopped.is_set())
+                self.assertEqual(budget.reason,'parent_stop_requested')
+                gate.settle('already-sent',7,'estimated')
+                self.assertEqual(ledger.snapshot()['requests'],{'already-sent':{'vnd':7,'status':'estimated'}})
+            finally:
+                watcher.cancel();await asyncio.gather(watcher,return_exceptions=True);stop.close()
+
+    async def test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+            root=Path(td);(root/'data').mkdir()
+            plan={'sha256':'a'*64,'max_run_vnd':100,'max_arm_vnd':100,'execution':{'port':18770}}
+            cfg=SimpleNamespace(root=root,main_root=root,cost={
+                'ledger_path':root/'ledger','daily_vnd':20000,'credit_to_vnd':3250})
+            approval=SimpleNamespace(sha256='b'*64,path=root/'go',verify=lambda *a:{'go_ref':'fixture'})
+            started=asyncio.Event();eof=threading.Event();finish=threading.Event();calls=[]
+            loop=asyncio.get_running_loop()
+            process=SimpleNamespace(pid=1234,returncode=None)
+            process.poll=lambda:process.returncode
+            def spawn(command,**kwargs):
+                self.assertTrue(kwargs['start_new_session'])
+                read=os.dup(int(command[command.index('--stop-fd')+1]))
+                def wait():
+                    try:
+                        self.assertEqual(os.read(read,1),b'')
+                        eof.set()
+                        if not finish.wait(5):raise AssertionError('test did not release child')
+                        process.returncode=2;return 2
+                    finally:os.close(read)
+                process.wait=wait
+                loop.call_soon_threadsafe(started.set)
+                return process
+            class Environment:
+                def __init__(self):self.checks=[]
+                async def check(self,phase,**kw):
+                    calls.append(phase);self.checks.append({'phase':phase,'ok':True})
+                    if phase=='after_abnormal_exit':self.assert_exited=True
+            env=Environment()
+            class Key:
+                def __init__(self,*a):self._stamp=(1,2,3,4,5)
+                def __call__(self):return 'fake-only'
+            with patch.object(parent,'PinnedKey',Key),patch.object(parent,'EnvironmentGuard',return_value=env), \
+                 patch.object(parent.subprocess,'Popen',side_effect=spawn), \
+                 patch.object(parent,'finish_exited_child',side_effect=AssertionError('no settle after cancel')):
+                task=asyncio.create_task(parent.parent_run(cfg,root/'price',root/'plan',plan,approval,
+                    root/'result',clean_before=True))
+                try:
+                    await asyncio.wait_for(started.wait(),2)
+                    task.cancel()
+                    self.assertTrue(await asyncio.to_thread(eof.wait,2))
+                    self.assertFalse(task.done())
+                    self.assertNotIn('after_abnormal_exit',calls)
+                    finish.set()
+                    with self.assertRaises(asyncio.CancelledError):await task
+                    self.assertIn('after_abnormal_exit',calls)
+                    self.assertTrue((root/'data/api-run-slot.json').exists())
+                    state=json.loads((root/'result.parent.json').read_text())
+                    self.assertEqual(state['state'],'BLOCKED')
+                    self.assertFalse(state['slot_released'])
+                finally:
+                    finish.set()
+                    await asyncio.gather(task,return_exceptions=True)
