@@ -55,3 +55,9 @@ def test_bridge_capture_level_hook(monkeypatch):
                                  'expected': 0.5, 'ok': False}
     monkeypatch.setattr(M.subprocess, 'run', _run(exc=FileNotFoundError()))
     assert b.capture_level() is None
+
+
+def test_nonzero_exit_ignores_stdout_even_if_it_looks_valid():
+    """Review la-lead: rc≠0 thì không dùng stdout, kể cả khi trông như mức thu hợp lệ."""
+    lv = M.read_capture_level(run=_run('Volume: 0.50', code=1))
+    assert lv['volume'] is None and lv['raw'] is None and lv['ok'] is None

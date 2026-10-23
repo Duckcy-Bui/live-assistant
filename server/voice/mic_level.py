@@ -36,7 +36,10 @@ def read_capture_level(target: str | None = None, *, run=None, timeout_s: float 
     raw = None
     try:
         r = run(['wpctl', 'get-volume', node], capture_output=True, text=True, timeout=timeout_s)
-        raw = (r.stdout or '').strip() or None if r.returncode == 0 else None
+        if r.returncode == 0:
+            raw = (r.stdout or '').strip() or None
+        else:
+            raw = None                                   # wpctl lỗi: không tin stdout
     except (OSError, subprocess.TimeoutExpired):
         raw = None
     volume, muted = parse_wpctl(raw)
