@@ -114,7 +114,7 @@ def build_plan(root):
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
                          for arm, cat in cats.items()},
             'runner_pins': {name: digest((HERE / name).read_bytes()) for name in
-                            ('t570_plan.py', 't570_budget.py', 't570_binding.py', 't570_analysis.py',
+                            ('t570_plan.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
                              'runner_t570.py')},

@@ -18,6 +18,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class PlanTests(unittest.TestCase):
+    def test_changed_tts_guard_rejected_after_plan_without_changing_head(self):
+        from .t570_plan import verify_pins
+        plan,_=build_plan(ROOT)
+        self.assertIn('t570_tts_guard.py',plan['runner_pins'])
+        original=Path.read_bytes
+        def edited(path):
+            raw=original(path)
+            return raw+b'\n# fixture change' if path.name=='t570_tts_guard.py' else raw
+        with patch.object(Path,'read_bytes',edited):
+            with self.assertRaisesRegex(ValueError,'runner_changed_since_plan'):
+                verify_pins(ROOT,plan)
+
     def test_any_comma_must_remain_false_in_both_arms(self):
         from dataclasses import replace
         from . import t570_plan
