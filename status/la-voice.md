@@ -157,3 +157,6 @@
 - 2026-10-23 12:20 T5.49 đạt (la-lead gộp cùng app). T5.42 phần offline đã xong (bec7aa9→340a468, f2564e5); chờ la-lead báo G2 xong để chạy bargein_bench trên GPU
 - 2026-10-23 12:22 la-frontend: phần app T5.49 26cef6d dùng VoiceBridge.capture_level() (gửi trang mic_level sau session_start, websocket.md 4.18). Phía voice không cần sửa
 - 2026-10-23 12:26 bắt đầu review chéo la-frontend-g2-batch (phần chạm voice), offline
+- 2026-10-23 12:30 review la-frontend-g2-batch (9caaf61) phần voice: ĐẠT; điều kiện gộp kèm 37e1da4+91ea3e2; đã báo la-lead, la-frontend
+- 2026-10-23 12:30 bắt đầu T5.53: phân bố từ/giây để kiểm luật >7 từ/s, offline CPU
+- 2026-10-23 12:31 T5.53 xong (a7b5aac): 252 câu, max 5,52, 0 vượt 7; giữ ngưỡng 7; đã báo la-lead

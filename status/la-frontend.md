@@ -117,3 +117,4 @@
 2026-10-23 12:22 T5.49 phần app/trang xong: 26cef6d (trên c9610be; unit 66, pytest test_mic_level 4 pass); câu chữ chờ la-po.
 2026-10-23 12:22 T5.49 thêm ghi chú nguồn thu mặc định: 8fe29dd (unit 66).
 2026-10-23 12:23 T5.51 xong: nhánh la-frontend-g2-batch HEAD 57ddbe4 (từ main b041a6c, 7 cherry-pick -x, không xung đột); unit JS 66, pytest app không cổng 23 pass, collect 112. Đã xoá worktree la-frontend-t5.50 (giữ nhánh).
+2026-10-23 12:30 T5.51 sẵn gộp: la-frontend-g2-batch 9caaf61 (ui-copy 21 áp ở 9caaf61). unit JS 67; pytest app trừ voice_that 111 pass (cổng tạm); smoke-ws 107/107 (8774 headless); smoke-a11y 20/20 (8775 headless). la-voice review đạt, điều kiện: gộp kèm voice 37e1da4+91ea3e2.

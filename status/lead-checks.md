@@ -172,3 +172,5 @@
 - 12:26 cron: brain T4.90b, po T5.52, qa parser T5.50 (19+10 pass), frontend test/smoke gom, voice giao review chéo batch. Chủ dự án chưa bắt đầu WER/G2.
 - 12:26 la-frontend tự báo: heredoc không nháy chạy smoke-ws/a11y (20/20) và pytest app (104 pass) ở cây chính trên main lúc 12:23–12:25; không GPU/8770/API; cây chính sạch. Đã nhắc <<'EOF'.
 - 12:28 review T5.40 46002cb đạt (2 ghi chú: trần 4 prefix, ngưỡng 512 token); GO probe sau G2.
+- 12:30 la-voice review chéo batch 9caaf61 đạt; điều kiện gộp voice 37e1da4+91ea3e2 trước. Giao la-voice T5.53 kiểm luật 7 từ/giây.
+- 12:31 gộp main: voice T5.49, nhánh gom T5.44/48/49, T5.52, T5.53, parser QA T5.50 (test trên main: 129 app/voice + 67 JS + 10 QA).
