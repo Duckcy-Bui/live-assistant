@@ -190,3 +190,5 @@
 - 12:52 gộp T5.59 fcea2f3 (spec nghiệm thu GĐ4, Q1–Q5 chờ chủ dự án); giao T5.61 frontend, T5.62 po.
 - 12:55 gộp T5.60 (smoke-ws 109/109, a11y 20/20).
 - 12:56 cron: 5/5 có việc (voice T5.58 lượt 2 GPU đang chạy nền; VieNeu byte đầu ~0,11–0,12 s, thời gian chờ chữ câu đầu mới là phần đáng giảm), brain T5.57, frontend T5.61, po T5.62, qa review T5.56.
+- 12:57 qa review T5.56: 3 lỗi health_report (qua nửa đêm, port≠crash, metadata lạ) → gộp vào T5.61 frontend.
+- 12:59 T5.57 6a09501 giữ tới sau G2 (đổi lõi engine); sửa rate .get rỗng; giao T5.63 test tương đương khi tắt.
