@@ -113,3 +113,5 @@
 2026-10-23 12:16 T5.48 sửa review: 80f28cd (comment AEC, test ctx null; unit 63 pass).
 2026-10-23 12:17 bắt đầu T5.49 (cảnh báo mức thu micro ≠ 0.50 lúc Bắt đầu phiên), offline.
 2026-10-23 12:18 T5.49 tạm dừng (WIP c9610be); bắt đầu T5.50 gấp (log từng lượt JSONL) ở nhánh riêng la-frontend-t5.50 từ main.
+2026-10-23 12:21 T5.50 xong: b9320ae trên nhánh la-frontend-t5.50 (từ main 7e3b415, gộp được riêng); pytest test_turn_log 4 pass, collect 104 OK.
+2026-10-23 12:22 T5.49 phần app/trang xong: 26cef6d (trên c9610be; unit 66, pytest test_mic_level 4 pass); câu chữ chờ la-po.

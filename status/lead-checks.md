@@ -164,3 +164,4 @@
 - 12:18 gộp T5.42 voice (cec0168+43bea79, 65 pass CPU). Giao la-frontend T5.50 log lượt JSONL cho QA trước G2.
 - 12:19 T5.47 308fefb giữ ứng viên tới sau G2; giao la-brain T4.90b (4 lỗi reboot thật). Review T5.49 voice 37e1da4: sửa precedence raw. Đặt lại tên la-lead w1:pH.
 - 12:19 T5.49 voice 91ea3e2 đạt (review precedence của lead sai, la-voice đúng).
+- 12:22 gộp T5.50 b041a6c (log lượt cho QA).
