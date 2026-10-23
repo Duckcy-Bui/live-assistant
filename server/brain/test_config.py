@@ -97,14 +97,15 @@ class ConfigTests(unittest.TestCase):
             with self.assertRaises(ConfigError):
                 self.altered(key,'frame_change_hint = '+value)
 
-    def test_observe_disabled_thresholds_configurable_and_validated(self):
+    def test_observe_l41_master_enabled_optout_and_thresholds(self):
         cfg=load_config(self.config)
-        self.assertFalse(cfg.session_policy.observe)
+        self.assertTrue(cfg.session_policy.observe)
+        self.assertFalse(self.altered('observe = true', 'observe = false').session_policy.observe)
         self.assertEqual(cfg.observe_policy.observe_vnd,400)
         self.assertEqual(cfg.observe_policy.max_views,12)
         self.assertEqual(cfg.observe_policy.max_speeches,6)
         self.assertEqual(self.altered('view_cooldown_s = 60','view_cooldown_s = 90').observe_policy.view_cooldown_s,90)
-        for old,new in [('observe = false','observe = 1'),('observe_vnd = 400','observe_vnd = 8000'),
+        for old,new in [('observe = true','observe = 1'),('observe_vnd = 400','observe_vnd = 8000'),
                         ('stable_ms = 2000','stable_ms = true'),('max_views = 12','max_views = 0'),
                         ('tile_change_bp = 2500','tile_change_bp = 10001'),('hour_vnd = 7000','hour_vnd = nan')]:
             with self.subTest(new=new),self.assertRaises(ConfigError): self.altered(old,new)
@@ -135,14 +136,15 @@ class ConfigTests(unittest.TestCase):
                 with self.assertRaises(ProviderError):reader()
                 read.assert_called_once_with(Path(SHOP_KEY_PATH).expanduser())
 
-    def test_memory_disabled_bounds_and_injectable_thresholds(self):
+    def test_memory_l41_master_enabled_optout_and_thresholds(self):
         cfg=load_config(self.config)
-        self.assertFalse(cfg.session_policy.memory)
+        self.assertTrue(cfg.session_policy.memory)
+        self.assertFalse(self.altered('memory = true', 'memory = false').session_policy.memory)
         self.assertEqual(cfg.memory_policy.retention_days,30)
         self.assertEqual(cfg.memory_policy.max_notes,20)
         self.assertEqual(cfg.memory_policy.memory_vnd,200)
         self.assertEqual(self.altered('retention_days = 30','retention_days = 7').memory_policy.retention_days,7)
-        for old,new in [('memory = false','memory = 1'),('max_notes = 20','max_notes = true'),
+        for old,new in [('memory = true','memory = 1'),('max_notes = 20','max_notes = true'),
                         ('max_notes = 20','max_notes = 0'),('memory_vnd = 200','memory_vnd = inf'),
                         ('max_file_bytes = 8192','max_file_bytes = 9000'),
                         ('max_content_chars = 1500','max_content_chars = 1501'),

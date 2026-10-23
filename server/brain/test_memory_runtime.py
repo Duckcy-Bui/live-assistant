@@ -192,6 +192,7 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
         from server.brain.test_app_adapter import PRICING,ROOT
         import tomllib
         conf=tomllib.loads((ROOT/'config/config.toml').read_text())
+        conf['brain']['policy']['memory']=False  # Fixture off, không phụ thuộc cờ vận hành L-41.
         with patch('server.brain.runtime.MemoryStore',side_effect=AssertionError('store forbidden')):
             factory=make_brain_factory(conf,pricing=PRICING,ledger=self.ledger,trace=lambda e:None)
         self.assertIsNone(factory.memory_store)

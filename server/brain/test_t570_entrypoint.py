@@ -155,7 +155,9 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp=tempfile.TemporaryDirectory(dir=ROOT);self.addCleanup(self.tmp.cleanup)
         cfg=load_config(ROOT/'config/config.toml')
-        self.cfg=replace(cfg,main_root=Path(self.tmp.name))
+        self.cfg=replace(cfg,main_root=Path(self.tmp.name),
+            session_policy=replace(cfg.session_policy,observe=False,memory=False,voice_commands=False))
+        # Harness fixture tắt tính năng phụ rõ ràng; config sản phẩm L-41 vẫn bật.
         self.ledger=BudgetLedger(Path(self.tmp.name)/'ledger.sqlite3',cap_vnd=cfg.cost['daily_vnd'])
         plan,self.catalogs=build_plan(ROOT)
         self.pricing={'pricing_version':'fixture','groups':[]}
@@ -218,6 +220,16 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                 go_ref='offline fixture only',expected_plan=self.plan['sha256'],clean_before=True)
         finally:
             if self.exp.slot:self.addCleanup(self.exp.slot.abandon_handle)
+
+    async def test_measurement_still_rejects_master_features_before_io(self):
+        base=self.cfg
+        for feature in ('observe','memory','voice_commands'):
+            with self.subTest(feature=feature):
+                self.cfg=replace(base,session_policy=replace(base.session_policy,**{feature:True}))
+                with self.assertRaisesRegex(ValueError,'measurement_features_or_key_changed'):
+                    await self.run_exp(self.ports())
+                self.assertEqual(self.calls,[])
+        self.cfg=base
 
     async def test_preexisting_reserved_blocks_before_voice_or_get(self):
         await self.ledger.reserve('old',10)
