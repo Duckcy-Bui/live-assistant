@@ -85,9 +85,60 @@ def test_measure_ready_is_stricter_than_ready(monkeypatch):
     assert not ok and 'status_cold' in why
     # fail-closed với dữ liệu thiếu/sai kiểu (vd JSON lạ từ GET /health)
     assert H.measure_ready({}) == (False, ['status_None', 'whisper_None', 'silero_None', 'vieneu_None',
-                                           'whisper_not_warmed', 'vieneu_worker_None', 'no_gpu'])
+                                           'whisper_not_warmed', 'vieneu_worker_None', 'no_gpu', 'problems'])
     assert H.measure_ready(None) == (False, ['health_invalid'])
     assert H.measure_ready({'status': 'ready', 'models': 'x', 'gpu': {'free_mib': '4000'}})[0] is False
+
+
+@pytest.fixture
+def measurement_fixture(monkeypatch):
+    """Chỉ dict sẵn có; cấm mọi đường tự đo/nạp trong nhóm kiểm C3."""
+    def forbidden(*args, **kwargs):
+        raise AssertionError('C3 chỉ được đọc fixture')
+    for name in ('health', 'gpu_info', 'warmup'):
+        monkeypatch.setattr(H, name, forbidden)
+    return {'status': 'ready', 'models': {m: 'loaded' for m in ('whisper', 'silero', 'vieneu')},
+            'warmup': {'whisper_text_ok': True}, 'vieneu': {'state': 'ready', 'pid': 123},
+            'gpu': {'free_mib': 500}, 'problems': []}
+
+
+@pytest.mark.parametrize('case,expected', [
+    ('valid_fixture', True), ('degraded', False), ('missing_pid', False),
+    ('bool_pid', False), ('string_pid', False), ('negative_pid', False),
+    ('null_problems', False), ('string_problems', False), ('missing_problems', False),
+])
+def test_measure_ready_c3_original_nine(measurement_fixture, case, expected):
+    h = measurement_fixture
+    if case == 'degraded': h['status'] = 'degraded'
+    elif case == 'missing_pid': h['vieneu'].pop('pid')
+    elif case == 'bool_pid': h['vieneu']['pid'] = True
+    elif case == 'string_pid': h['vieneu']['pid'] = 'fixture'
+    elif case == 'negative_pid': h['vieneu']['pid'] = -1
+    elif case == 'null_problems': h['problems'] = None
+    elif case == 'string_problems': h['problems'] = ''
+    elif case == 'missing_problems': h.pop('problems')
+    ok, why = H.measure_ready(h)
+    assert ok is expected
+    assert bool(why) is not expected
+
+
+@pytest.mark.parametrize('pid', [None, 0, False, 123.0, '', [], {}, -100])
+def test_measure_ready_c3_rejects_other_invalid_pids(measurement_fixture, pid):
+    measurement_fixture['vieneu']['pid'] = pid
+    ok, why = H.measure_ready(measurement_fixture)
+    assert ok is False and 'vieneu_worker_ready' in why
+
+
+@pytest.mark.parametrize('problems', [False, 0, (), {}, ['worker_failed'], 'worker_failed'])
+def test_measure_ready_c3_requires_empty_list(measurement_fixture, problems):
+    measurement_fixture['problems'] = problems
+    assert H.measure_ready(measurement_fixture) == (False, ['problems'])
+
+
+@pytest.mark.parametrize('pid', [1, 2147483647])
+def test_measure_ready_c3_accepts_positive_integer(measurement_fixture, pid):
+    measurement_fixture['vieneu']['pid'] = pid
+    assert H.measure_ready(measurement_fixture) == (True, [])
 
 
 @pytest.mark.gpu
