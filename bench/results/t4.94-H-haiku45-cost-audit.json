@@ -1,0 +1,80 @@
+{
+  "scope": "T4.96 input only; giá Max nguyên trạng, không tái định giá",
+  "attempts": [
+    {
+      "type": "attempt_end",
+      "attempt_id": "07b1b74e-48a9-4634-adb4-53f5a6ef8b7e",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792721936388.6365,
+      "cost": {
+        "credit_usd": "0.004928",
+        "vnd": "16.016000",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2154,
+        "output_tokens": 62,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 145,
+      "ttft_ms": 3410.964640000202,
+      "header_ms": 3207.176531999721,
+      "elapsed_ms": 4334.9306230002185,
+      "group": "claude_code_max",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T09:00+0700",
+      "started_at_ms": 1792721932053.7234,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "C04",
+      "scope": "scored",
+      "case_n": 6,
+      "session_id": "s_a94eca28f4c69cff",
+      "turn": 1,
+      "selected": true
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "c83c401f-53f5-4230-81c1-da12dd22a6d4",
+      "model": "claude-haiku-4-5-20251001",
+      "source": "primary",
+      "outcome": "complete",
+      "discard_reason": null,
+      "at_ms": 1792722293492.5383,
+      "cost": {
+        "credit_usd": "0.005114",
+        "vnd": "16.620500",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 2262,
+        "output_tokens": 59,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "usage_basis": null,
+      "output_bytes": 164,
+      "ttft_ms": 3278.153256999758,
+      "header_ms": 3091.5334139999686,
+      "elapsed_ms": 4221.468763999837,
+      "group": "claude_code_max",
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "hour": "2026-10-23T09:00+0700",
+      "started_at_ms": 1792722289271.0876,
+      "sent_to_provider": true,
+      "matching_case_windows": 1,
+      "case_id": "N04",
+      "scope": "scored",
+      "case_n": 22,
+      "session_id": "s_9be78e93f484f8b6",
+      "turn": 1,
+      "selected": true
+    }
+  ],
+  "recorded_sum_vnd": 32.6365
+}

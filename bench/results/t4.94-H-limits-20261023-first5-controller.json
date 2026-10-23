@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-10-23T09:32:03+07:00",
+  "runner_pid": 267336,
+  "command": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-I",
+    "/home/duckcy/work/live-assistant/bench/live_selftest.py",
+    "/home/duckcy/work/live-assistant/bench/results/t4.94-H-limits-20261023.json",
+    "L01:key,L02:key,L03:key,L04:key,L05:key,L06:key,L07:key,L08:key,L09:key,L10:key",
+    "--suite",
+    "limits",
+    "--fresh-session-per-case",
+    "--audio-source",
+    "coral",
+    "--jpeg-quality",
+    "90",
+    "--max-run-vnd",
+    "600",
+    "--server-revision",
+    "ce59367",
+    "--shop-usage-before",
+    "/home/duckcy/work/live-assistant/bench/results/t4.94-H-limits-20261023-usage-before.json"
+  ],
+  "rule": "at least3 cases without audio in first5; failed prelude counts for parent",
+  "poll_s": 0.05,
+  "stop_sent": false,
+  "first5_cleared": true,
+  "runner_output": "/home/duckcy/work/live-assistant/bench/results/t4.94-H-limits-20261023.json",
+  "first5_checked_at": "2026-10-23T09:34:13+07:00",
+  "failed": [],
+  "runner_exit_code": 0,
+  "finished_at": "2026-10-23T09:35:52+07:00"
+}
