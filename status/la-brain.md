@@ -392,3 +392,7 @@
 - 2026-10-24T03:09:21+07:00 — T5.30 đang kiểm toàn brain trên la-brain-t530-master-tests; cô lập kho nhớ cả2alias. Frontend xác nhận nguồn state MAIN là pytest app02:56, đã sửa1b256f1. Không data nội dung/xóa/API/GPU.
 
 - 2026-10-24T03:11:05+07:00 — DONE T5.30 review/test fbcfd745ea2c80965018fc1c324996e036957f40, cha db223b3, nhánh la-brain-t530-master-tests. Toàn brain519PASS+476sub/72,67s. Chỉtest/docs, default opt-in/quỹ chung7000 đạtCPU; autouse kho nhớ tmp cả2alias; EntryTests explicitfalse/guard âm giữ nguyên. KhôngAPI/GPU/data thật nội dung/xóa/mainmerge.
+
+- 2026-10-24T03:21:27+07:00 START lead03:21 T5.70 RAM feature isolation; nhánh la-brain-t570-feature-isolation từ main904cc17, CPU toàn brain+tests. KhôngAPI/GPU/key/CLI/mainmerge.
+
+- 2026-10-24T03:25:14+07:00 DONE T5.70 RAMoverride 5cffcf3dc34544ec2899933ef2ff94fdde8fa651 từmain904cc17; toàn server/brain+tests1275PASS+560sub/91,78s,2warningmarker. Chỉharness3false+planSHA/guard, configproductgiữ/CLIFalse; khôngAPI/GPU/mainmerge. GửiQA/lead.

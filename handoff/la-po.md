@@ -1026,3 +1026,9 @@ git status --short --branch
 - Cảnh báo lead hết quota không khớp output làm việc02:59. Lead đang điều phối PC T5.86c/T5.30: QA review7b3c966 và P3 slot metadata; frontend sửa P3 và rebase observe/memory db223b3; brain START02:59 review cờ mặc định/quỹ trong7000đ. Đã kiểm TASKS/status/handoff liên quan và output; không có bằng chứng quota mới/agent treo. PO không nhận lại dự phòng, không giao trùng hoặc can thiệp test/review lead đã giao. Main12af7c3, PO sạch; tiếp tục nghỉ/chờ assignment. Không code/test/merge/duyệt/GO/API/GET/A06/adb/GPU từ PO.
 
 - 2026-10-24T03:16:08+07:00 — BẮT ĐẦU lead03:15: cập nhật dòng T5.30 TASKS cây chính và after-g2-plan theo cờ tổng đã gộp, mặc định tắt từng phiên/hồ sơ; OBS-A vẫn cần GO riêng. Ghi chú nháp báo cáo sáng, không gửi. Chỉ docs/điều phối, không API/A06/adb/GPU/test runtime.
+
+## 2026-10-24T03:18:29+07:00 — T5.30 đã cập nhật tài liệu và trạng thái
+
+- 2026-10-24T03:18:29+07:00 — XONG lead03:15: after-g2-plan.md commit7203d9ad82ab5cf91e6a7d879331d4375b85caa5 (+5/−3), ghi T5.30 cờ tổng đã main db223b3/fbcfd74/1b256f1 (1360343/4035975/55213a6), vẫn mặc định tắt tự quan sát theo phiên/nhớ theo hồ sơ; OBS-A40ca UNRUN/cần GO riêng. Đồng bộ dòng T5.86 phụ thuộc đã gộp03:11; quỹ/ngưỡng/thứ tự/đối soát giữ nguyên. TASKS cây chính chỉ ô Trạng thái T5.30 dòng101; báo cáo sáng thêm ghi chú, giữ39dòng/CHƯA GỬI. Đã gửi lead qua Herdr, chưa coi là đã review; file điều phối không commit riêng. Kiểm hash/ancestor/NFC/diff sạch, PO sạch; không code/test runtime/API/GET/A06/adb/GPU,0đ.
+- Bước tiếp: lead review/cherry-pick7203d9a, commit TASKS/ghi chú báo cáo sáng ở cây chính. Không gọi OBS-A từ assignment này, không tự bật phiên/hồ sơ hoặc tóm tắt nhớ. Không sửa dòng T5.70 ngoài phạm vi, giữ nguyên mẫu/quỹ.
+- Kiểm đọc: `git show --check --stat 7203d9ad82ab5cf91e6a7d879331d4375b85caa5`; TASKS.md dòng101. PO nghỉ/chờ việc mới, không heartbeat hoặc nhận lại điều phối dự phòng khi lead vẫn hoạt động.
