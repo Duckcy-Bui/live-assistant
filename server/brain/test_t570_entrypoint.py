@@ -181,9 +181,11 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                 self.calls.append('voice_close')
                 if close_error: raise RuntimeError('private detail must not enter journal')
                 return {'stopped':True}
+            class FixtureVieNeu(FakeTts):
+                name='vieneu_local'  # không nạp VieNeu; chỉ tên engine trong event fixture
             def factory(hooks):
                 voice=VoiceBridge(hooks,VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1)),
-                    stt=SimpleNamespace(),engine=FakeTts(ms_per_char=1))
+                    stt=SimpleNamespace(),engine=FixtureVieNeu(ms_per_char=1))
                 voice.capture_level=lambda:None  # không gọi wpctl của máy
                 return voice
             return VoiceReady(factory,health or (healthy if ready else lambda:dict(ready=False,status='cold')),

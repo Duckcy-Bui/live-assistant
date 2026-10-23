@@ -134,8 +134,16 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
                            for p in plan['pairs'] for arm in p['order']]}
     journal = Journal(Path(output), report)
 
+    def sync_tts_guard():
+        guard = getattr(getattr(driver, 'binding', None), 'tts_guard', None)
+        if guard is not None:
+            guard.update_report(report)
+
+    sync_tts_guard()
+
     async def checkpoint():
         clean = await driver.drain()
+        sync_tts_guard()
         if not drain_clean(clean):
             budget.stop('drain_not_clean')
             raise ValueError('drain_not_clean')
@@ -210,6 +218,7 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         report['attempt_trace'] = getattr(binding, 'events', [])
         report['request_payloads'] = getattr(binding, 'payloads', [])
         report['readiness_checks'] = getattr(binding, 'readiness_checks', [])
+        sync_tts_guard()
         from .t570_analysis import summarize
         report['paired_latency'] = summarize(report)
         if budget.reason:

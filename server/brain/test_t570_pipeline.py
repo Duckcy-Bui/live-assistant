@@ -41,8 +41,10 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
                 models[name]=dict(name=name,quotaType=0,input=1,completion=5,cacheRead=.1,cacheWrite=1.25)
             pricing=dict(pricing_version='fixture',groups=[dict(name=k,models=list(v.values())) for k,v in groups.items()])
             vc=VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1))
+            class FixtureVieNeu(FakeTts):
+                name='vieneu_local'  # chỉ giả tên đường đo, PCM vẫn hoàn toàn giả
             def vf(hooks):
-                return VoiceBridge(hooks,vc,stt=SimpleNamespace(),engine=FakeTts(ms_per_char=1))
+                return VoiceBridge(hooks,vc,stt=SimpleNamespace(),engine=FixtureVieNeu(ms_per_char=1))
             binding=RuntimeBinding(cfg,pricing,budget,cats,vf,provider_factory=lambda:FakeProvider([0]),
                                    health_reader=healthy_fixture)
             # VAD vẫn là lớp thật ở chế độ replay, không nạp ONNX/Whisper/VieNeu.

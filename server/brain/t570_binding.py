@@ -1,9 +1,11 @@
 """Factories cho harness T5.70; không tự mở server, tải model hay lấy key/giá."""
 import asyncio
+from copy import copy
 
 from .runtime import RuntimeFactory
 from .t570_plan import require_voice_hooks
 from .t570_plan import canonical, digest
+from .t570_tts_guard import TtsMeasurementGuard
 
 
 class RuntimeBinding:
@@ -14,6 +16,8 @@ class RuntimeBinding:
         self.active = None
         self.health_reader = health_reader
         self.readiness_checks = []
+        self.tts_guard = TtsMeasurementGuard(budget)
+        self.voice_origins = {}
         self.sessions, self.speeches, self.events = [], {}, []
         self.payloads = []
         self.pricing_version = pricing.get('pricing_version')
@@ -44,6 +48,8 @@ class RuntimeBinding:
         if not readiness['ok']:
             self.budget.stop('voice_not_ready_before_pair')
             raise ValueError('voice_not_ready_before_pair')
+        if self.budget.reason:
+            raise ValueError('measurement_stopped')
         self.active = (pair, arm, collector)
 
     def voice_factory(self, hooks):
@@ -51,7 +57,17 @@ class RuntimeBinding:
         from server.voice.speaker import SpeechStream
         if self.active is None:
             raise ValueError('no_arm_selected')
-        voice = self.base_voice_factory(hooks)
+        pair, arm, _ = self.active
+        origin = dict(pair=pair.get('pair'), case_id=pair['case_id'], arm=arm, session_id=None)
+        old_emit = hooks.emit
+        async def emit(event):
+            # Trước app lọc event khi phiên đã dừng: tiền/notice muộn vẫn được nhìn thấy.
+            self.tts_guard.observe(event, origin)
+            await old_emit(event)
+        owned_hooks = copy(hooks)
+        owned_hooks.emit = emit
+        voice = self.base_voice_factory(owned_hooks)
+        self.voice_origins[id(voice)] = origin
         require_voice_hooks(SentenceSplitter, SpeechStream, voice.session)
         voice.session.speech_telemetry = self.active[2]
         return voice
@@ -60,6 +76,9 @@ class RuntimeBinding:
         if self.active is None:
             raise ValueError('no_arm_selected')
         pair, arm, collector = self.active
+        origin = self.voice_origins.setdefault(id(voice), dict(
+            pair=pair.get('pair'),case_id=pair['case_id'],arm=arm))
+        origin['session_id'] = ctx.id
         brain = self.factories[arm](ctx, voice)
         selected = {}
         stream_runs = {}
@@ -129,6 +148,7 @@ class RuntimeBinding:
         voice.speak = speak
         old_send = ctx.send
         async def send(msg):
+            self.tts_guard.observe(msg, origin)
             if msg.get('type') == 'notice' and msg.get('code') in {'provider_error','llm_drain_incomplete'}:
                 self.budget.stop(msg['code'])
             await old_send(msg)
@@ -173,6 +193,8 @@ class RuntimeBinding:
 
     def validate_fixture(self, row):
         pair, arm, collector = self.active
+        if self.tts_guard.invalid(row):
+            return 'tts_measurement_invalid'
         if row.get('id') != pair['case_id'] or row.get('mode') != pair['mode']:
             return 'case_binding_mismatch'
         if row.get('model') != self.config.policy.light_model:
