@@ -1,6 +1,12 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 18:05:28 +0700.
+Cập nhật: 2026-10-23 18:08:55 +0700.
+
+## Nháp hướng dẫn M3 xong — 18499bd, chờ la-ui gộp
+
+- 18499bd9981e4966d9214209c524a10f2d41f3e0, chỉ user-guide nháp theo M3 27345d1; CHƯA đưa main tới khi la-ui gộp/kiểm. Cập nhật dải lượt, vị trí Cài đặt/Về phiên, Nghe thử trong máy0đ/chưa lưu giọng, ô G2; PiP ưu tiên/popup dự phòng theo b49b699 còn chờ nối tại M3. Tin mời UI cây chính đã sửa 13 bước/18 dòng, bỏ hai chỗ chưa chốt vị trí. Kiểm26 link nội bộ/diff/show đạt, worktree sạch; đã gửi lead. Chỉ docs, không app/test/API/GPU/877x/Firefox,0đ.
+- Tin mời: /home/duckcy/work/live-assistant/status/g2-retake-invite-ui-l53.md, không stage/commit riêng. Đo đạc sau panel Cài đặt; G2 dưới Điều khiển; Về phiên đóng panel/focus nút đầu trang, có thể cần cuộn về Hội thoại.
+- Giữ phân biệt nội dung T5.97 b49b699 với tích hợp app: 27345d1 còn gọi moCuaSoNho. Chưa đọc hash sửa R09/R10. Chờ chỉ đạo/hash tiếp, không tự chạy UI hoặc mở việc trả tiền. Kiểm docs: git show --check 18499bd.
 
 ## Rà M3 xong — e3e32ec
 

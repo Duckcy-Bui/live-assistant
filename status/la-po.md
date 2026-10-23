@@ -368,3 +368,5 @@
 - 2026-10-23 18:05:28 +0700 — XONG rà M3: e3e32eca0ed36e881b4cd36e7abd84ae0cf2b711: rà đúng M3 27345d1c05707348c1570956c664caac9e0526d9. R01/R02/R04/R05/R08 đã ghép ở mã; privacy app1226 và fallback generic đã có trong nội dung. Dải khớp câu mục26, còn R09/P2 dải mời nghe lúc mẫu loa và R10/P2 chưa bảo vệ đúng lượt/kết quả dừng cho câu Đã ngừng. Đã báo frontend/lead/voice qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ. Diff/show đạt.
 
 - 2026-10-23 18:07:52 +0700 — BẮT ĐẦU hướng dẫn UI mới theo lead18:05: cập nhật nháp user-guide theo M3 27345d1, phân biệt T5.97 còn chờ ghép, sửa tin mời cây chính; chỉ docs/0đ.
+
+- 2026-10-23 18:08:55 +0700 — XONG hướng dẫn M3 theo lead18:05: 18499bd9981e4966d9214209c524a10f2d41f3e0, chỉ user-guide nháp theo M3 27345d1; CHƯA đưa main tới khi la-ui gộp/kiểm. Cập nhật dải lượt, vị trí Cài đặt/Về phiên, Nghe thử trong máy0đ/chưa lưu giọng, ô G2; PiP ưu tiên/popup dự phòng theo b49b699 còn chờ nối tại M3. Tin mời UI cây chính đã sửa 13 bước/18 dòng, bỏ hai chỗ chưa chốt vị trí. Kiểm26 link nội bộ/diff/show đạt, worktree sạch; đã gửi lead. Chỉ docs, không app/test/API/GPU/877x/Firefox,0đ.
