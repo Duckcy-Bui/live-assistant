@@ -1,0 +1,2 @@
+{"type": "attempt_start", "at_ms": 1792742401000.0, "attempt_id": "qa-after-llm", "collect_header": true, "effective_header_timeout_s": 30}
+{"type": "attempt_end", "at_ms": 1792742403000.0, "attempt_id": "qa-after-llm", "outcome": "complete", "discard_reason": "cancelled", "usage": {"input_tokens": 10, "output_tokens": 2}, "cost": {"vnd": "3.25", "status": "estimated"}, "collect_header": true, "effective_header_timeout_s": 30}

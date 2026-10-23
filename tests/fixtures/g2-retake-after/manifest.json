@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "session_id": "s_page_export_fixture",
+  "run_id": "g2-page-export-fixture",
+  "requests_stopped_confirmed": true,
+  "sources": {
+    "trace": {
+      "path": "trace.jsonl",
+      "sha256": "c8e24a2228c6322ed382ad4825a1729e13184667a38cea17fd15df1a573a4901"
+    },
+    "turns": {
+      "path": "turns.jsonl",
+      "sha256": "1d17dcabfc1355d4b1a5006511f58d589fa0a2eac751009fb2c84d3e0e1fe703"
+    },
+    "conversation": {
+      "path": "../owner-content-page/page-export.json",
+      "sha256": "dcf5cd1d6eba26e69a29cbe9702b10574c58329520d44dcec88b55adcee6a54c"
+    },
+    "before": {
+      "path": "before.json",
+      "sha256": "64a45ef3661c98e4ed566f857abd9118aa327c3762ede00d6b2c1b33f12502fe"
+    },
+    "after": {
+      "path": "after.json",
+      "sha256": "2ac9bffb3c81cab9a97e65f83bad5451baf84a8ef2c6afc691fb260dabdc9d4d"
+    },
+    "ledger_rows": {
+      "path": "ledger-rows.json",
+      "sha256": "1338bad6be59abcb5aa699bdda4ea18646fc36a1f5be39645424fdd9289fc8fc"
+    },
+    "cohort": {
+      "path": "cohort.json",
+      "sha256": "109a7d1c2d98893b4489f5f620ac9df4ce325c0bc3fefb1650eec0dd0bdfef66"
+    },
+    "server_log": {
+      "path": "server-log.txt",
+      "sha256": "87ee018bf726eb42e4631d4ba00e74a8a3b7f580cd2d56c8114fbdb0802b4c15"
+    },
+    "mapping": {
+      "path": "mapping.json",
+      "sha256": "68bcd00813eb5786b6a4e12a9de19f2fae852f380ea1936c0d6d9082d0af8482"
+    }
+  }
+}
