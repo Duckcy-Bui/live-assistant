@@ -53,11 +53,13 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
 
     def check_source(self, provider, is_fallback):
         done = self.done(); row = self.brain._cost()['last']
+        self.assertEqual(done['fallback_tried'], row['fallback_tried'])
         self.assertEqual(done['answered_provider'], provider)
         self.assertIs(done['answered_provider_is_fallback'], is_fallback)
         self.assertEqual(row['provider'], provider)
         self.assertIs(row['provider_is_fallback'], is_fallback)
         resumed = next(m for m in self.brain.resume_messages() if m['type'] == 'cost')
+        self.assertEqual(resumed['rows'][-1]['fallback_tried'], row['fallback_tried'])
         self.assertEqual(resumed['rows'][-1]['provider'], provider)
         self.assertIs(resumed['rows'][-1]['provider_is_fallback'], is_fallback)
 
@@ -88,6 +90,7 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
         await self.final(self.partial(2, 'Câu hỏi đã đổi.'))
         self.check_source('shopaikey', False)
         self.assertTrue(old.discarded)
+        self.assertTrue(self.done()['fallback_tried'])
         row = self.brain._cost()['last']
         self.assertIn('fixture_backup', row['llm_by_provider'])
         self.assertGreater(row['discarded_vnd'], 0)
@@ -101,6 +104,7 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
         await self.final(self.partial())
         self.check_source(None, None)
         self.assertTrue(self.done()['interrupted'])
+        self.assertTrue(self.done()['fallback_tried'])
         self.assertEqual(set(self.brain._cost()['last']['llm_by_provider']), {'shopaikey', 'fixture_backup'})
 
     async def test_notice_throttled_but_each_turn_keeps_persistent_source(self):
@@ -136,8 +140,42 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
         self.voice.brain = self.brain
         await self.final(self.partial())
         for row in (self.brain._cost()['last'], *self.brain._cost(include_rows=True)['rows']):
+            self.assertNotIn('fallback_tried', row)
             self.assertNotIn('provider', row); self.assertNotIn('provider_is_fallback', row)
+        self.assertNotIn('fallback_tried', self.done())
         self.assertNotIn('answered_provider', self.done())
         self.assertNotIn('answered_provider_is_fallback', self.done())
         self.assertEqual(self.brain.model_catalog(), self.models.rows())
         self.assertFalse([m for m in self.ctx.messages if m.get('code') == 'llm_provider_fallback'])
+
+    async def test_throttled_failed_attempt_still_reports_tried(self):
+        await self.final(self.partial(turn=1))
+        self.backup.outcome = 'http_503'
+        await self.final(self.partial(turn=2))
+        self.check_source(None, None)
+        self.assertTrue(self.done()['fallback_tried'])
+        self.assertEqual(len([m for m in self.ctx.messages if m.get('code') == 'llm_provider_fallback']), 1)
+
+    async def test_primary_only_and_backup_budget_denied_are_not_tried(self):
+        self.primary.outcome = 'complete'
+        await self.final(self.partial(turn=1))
+        self.check_source('shopaikey', False)
+        self.assertFalse(self.done()['fallback_tried'])
+        self.primary.outcome = 'http_503'
+        # Đủ giữ chỗ primary, không đủ backup sau khi primary lỗi giữ unknown.
+        self.ledger.cap = type(self.ledger.cap)(str(self.ledger.snapshot()['total_vnd'])) + 10
+        await self.final(self.partial(turn=2))
+        self.check_source(None, None)
+        self.assertFalse(self.done()['fallback_tried'])
+        self.assertEqual(self.backup.calls, 0)
+
+    async def test_observe_run_gains_turn_after_attempt_and_keeps_tried(self):
+        run = self.brain.costs.run(None)
+        self.brain.costs.register('observe-fixture', run, 'llm')
+        self.brain.costs.trace({'type': 'attempt_start', 'attempt_id': 'observe-fixture',
+                               'provider': 'fixture_backup', 'model': 'fixture-backup'})
+        run.turn = 12
+        self.brain.costs.finish(run, promoted=True)
+        self.assertEqual(self.brain.costs.assistant_metadata(run), {
+            'answered_provider': None, 'answered_provider_is_fallback': None, 'fallback_tried': True})
+        self.assertTrue(self.brain._cost(12)['last']['fallback_tried'])

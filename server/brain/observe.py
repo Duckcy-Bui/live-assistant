@@ -310,6 +310,7 @@ class Observer:
                 await b.ctx.send({'type':'assistant_done','turn':turn,'text':result.spoken_text,'source':'observe',
                     'observe_id':group_id,'model':llm.model if llm else None,'with_frame':True,
                     'interrupted':not result.completed,'timing':timing,
+                    **b.costs.assistant_metadata(cost_run),
                     **{k:getattr(result,k,None) for k in ('sentences_total','sentences_played','deferred','failed_segs',
                                                         'seg_status','unplayed_segs','reason')}})
                 b.costs.finish(cost_run,promoted=True)

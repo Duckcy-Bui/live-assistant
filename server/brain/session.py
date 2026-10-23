@@ -535,7 +535,7 @@ class BrainSession(CommandRuntime):
             await self.ctx.send({'type': 'assistant_done', 'turn': d.event['turn'], 'text': spoken,
                                  'model': d.result.model if d.result else None, 'with_frame': d.image is not None,
                                  'interrupted': interrupted, 'timing': timing,
-                                 **{'answered_' + k: v for k, v in self.costs.answer_source(d.cost_run).items()},
+                                 **self.costs.assistant_metadata(d.cost_run),
                                  'sentences_total': getattr(result, 'sentences_total', None),
                                  'sentences_played': getattr(result, 'sentences_played', None),
                                  'deferred': getattr(result, 'deferred', None),

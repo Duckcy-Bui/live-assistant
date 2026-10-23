@@ -11,6 +11,7 @@ class CostRun:
     finished: bool = False
     model: str | None = None
     provider: str | None = None
+    fallback_tried: bool = False
 
 
 class TrackedGate:
@@ -60,6 +61,8 @@ class CostTracker:
         if info is None or info['kind'] != 'llm': return
         if event['type'] in {'attempt_start', 'attempt_end'}:
             info.update({k: event[k] for k in ('model', 'source', 'provider', 'usage', 'usage_basis', 'outcome') if k in event})
+        if event['type'] == 'attempt_start' and event.get('provider') not in {None, 'shopaikey'}:
+            info['run'].fallback_tried = True
         if event['type'] == 'attempt_selected':
             info['run'].model = event['model']
             info['run'].provider = event.get('provider')
@@ -96,6 +99,16 @@ class CostTracker:
         provider = run.provider if run is not None else None
         return {'provider': provider,
                 'provider_is_fallback': None if provider is None else provider != 'shopaikey'}
+
+    def turn_metadata(self, turn):
+        if not self.provider_metadata: return {}
+        # Gồm mọi revision; run quan sát có thể được gắn turn sau khi LLM xong.
+        return {'fallback_tried': any(info['run'].turn == turn and info['run'].fallback_tried
+                                      for info in self.requests.values())}
+
+    def assistant_metadata(self, run):
+        return {**{'answered_' + k: v for k, v in self.answer_source(run).items()},
+                **self.turn_metadata(run.turn)}
 
     def finish(self, run, *, promoted):
         run.finished = True
@@ -159,7 +172,7 @@ class CostTracker:
             def tokens(key):
                 return sum(a[key] for a in attempts) if all(a[key] is not None for a in attempts) else None
             result[turn] = {'turn': turn, 'completed': meta['completed'], 'llm_model': meta['model'],
-                **self.answer_source(meta.get('answer_run')),
+                **self.answer_source(meta.get('answer_run')), **self.turn_metadata(turn),
                 'tts_text_sent': meta.get('tts_text_sent', False),
                 'models': list(dict.fromkeys(a['model'] for a in attempts if a['model'] is not None)),
                 'input_tokens': tokens('input_tokens'), 'output_tokens': tokens('output_tokens'),

@@ -343,6 +343,7 @@ class MemoryController:
                     b.history=b.history[-40:]
                 await b.ctx.send({'type':'assistant_done','turn':turn,'text':result.spoken_text,'source':'memory',
                     'interrupted':not result.completed,'timing':dict(speech.timing),
+                    **b.costs.assistant_metadata(run),
                     **{k:getattr(result,k,None) for k in ('sentences_total','sentences_played','deferred','failed_segs',
                         'seg_status','unplayed_segs','reason')}})
             if admitted: b.engine.budget.close_memory(group)

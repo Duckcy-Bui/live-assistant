@@ -227,3 +227,5 @@ Chỉ khi `[brain.fallback_provider].enabled=true` với hai provider/bảng gi�
 - Model dự phòng chưa có tên trong catalog được thêm với tên `FallbackTarget.model_name`, available=false, reason=fallback_only; vẫn đủ5 trường catalog. Giá ước tính theo trần output cấu hình, không chọn làm primary qua settings.
 
 Chốt tên với la-frontend 23/10 13:23; ui-copy mục23 fb7737c. App thật vẫn từ chối bật prototype; chưa chọn nguồn/key thật và chưa có quyền gửi dữ liệu ra nguồn mới.
+
+Bổ sung lead13:34: khi cờ bật, `assistant_done.fallback_tried` và `cost.last/rows[].fallback_tried` là bool, true nếu **bất kỳ bản soạn nào của lượt** đã mở attempt ở nguồn dự phòng (attempt_start sau giữ chỗ). Bao gồm thất bại/bản bỏ; không phụ thuộc notice1/60s. Reserve bị từ chối trước mở attempt không tính tried. Đây là thử nguồn, không phải bằng chứng đã có câu trả lời hay HTTP đã tới nhà cung cấp. Cờ tắt bỏ trường. Nguồn thắng vẫn giữ nghĩa riêng, vì một lượt có thể tried=true nhưng provider=shopaikey hoặc null. Đường memory/observe dùng cùng metadata assistant_done; run observe được gắn turn muộn vẫn giữ tried.
