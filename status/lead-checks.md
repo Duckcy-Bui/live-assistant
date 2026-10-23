@@ -531,3 +531,4 @@
 
 - 2026-10-23T21:48:41+07:00 — Watchdog trong G2 bù: chỉ đọc TASKS/status/handoff, không Herdr/runtime. Lead-checks có chỉ đạo mới21:47; cảnh báo lead hết quota không khớp tình trạng đã ghi, không mở điều phối dự phòng mới. QA đang vận hành GO G2-RETAKE-20261023-2145/trần3000đ theo lead, chờ dừng app cũ/drain sạch trước before; không giao thêm hoặc cản quy trình đã cấp phép. Brain đã ngắt test95931/exit2, không báo PASS bộ dở; voice/frontend giữ đóng băng. PO không có test/tiến trình nền riêng. Lead ghi T1.1 đã gộp a9c59cf/trace bật21:44 và L-54 duyệt UI; buổi nghiệm thu chưa xong. Giữ đóng băng21:45: không GPU/API/GET usage/Firefox/smoke/cổng877x/test nặng, không merge/duyệt. Chỉ ghi docs nhẹ, chờ lead báo xong.
 - 21:48 calibration lưu (105,625 ms, 5/5); app cũ tắt; chờ app mới + usage-before.
+- 21:55 cron: G2 bù chờ chủ dự án bật app mới; team đóng băng, 0 pytest.

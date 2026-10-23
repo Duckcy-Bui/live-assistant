@@ -663,3 +663,7 @@ Brain ởla-brain-t5.70-on-main-e4db245; health trênnhánhbrain vẫntrướcC3
 
 ### 2026-10-23 21:36:34 +0700 — WIP ứng viên T5.70 theo lead21:18/21:22
 Nhánh mới la-brain-t570-live-gated từ main f0994c2, đã ghép chuỗi cũ tới fa76b12, C3 sau voice NHẬN thành90401c4; mã pid rõ hơn2d2a6e3 (30test/1gpu deselected). Đang cài readiness180/30; override chỉVieNeu trongRAM; GPU/8770 trướcstartup vàPID allowlist mỗi cặp; 1mồi D02 key không chấm nhưng tính tiền; gap_s; CLI JSONGO+SHA lead công bố, cờFalse. Lead đã chọn parent/child: con chạy rồi thoát; cha kiểmGPU/socket trướcsettle[0,30,120]. Mã mới chưatest, chưacommit; không chạyAPI/GPU/worker/cổng/realhealth. Tiếp: hoàn tất fixtureports/testCPU rồi full runner+voice notgpu theo giao.
+
+### 2026-10-23 21:46:40 +0700 — G2 đóng băng, pytest đã dừng
+G2 đóng băng: đã gửi SIGINT đúng pytest sở hữu PID95931 và cwd la-brain; exec session57884 kết thúc exit2. KHÔNG chạy test mới tới lead báo xong. Bộ runner+voice chưa hoàn tất, không báo PASS. WIP d2e64e2 trên la-brain-t570-live-gated, cờFalse; khôngAPI/GPU/worker thật/key/Firefox/cổng. Chỉ code/docs nhẹ được phép; docs GO-REQUEST và test tiếp còn chờ.
+C3đãghép90401c4 theo voiceNHẬN; mãpid2d2a6e3 (30test/1deselected). Parent/child,GOJSON+SHApublished,overrideVieNeu-only,readiness180/30,settle[0,30,120],mồiD02 key vàgap đãcàiWIP nhưngchưađủkiểm. Log bộbịngắt:.review-t570-live/candidate-suite.txt. Không tựchạylại.
