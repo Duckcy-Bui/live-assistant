@@ -9,7 +9,7 @@ from .engine import Policy
 from .session import SessionPolicy
 from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
-from .credentials import SHOP_KEY_PATH, brain_key_path
+from .credentials import SHOP_KEY_PATH, brain_key_path, validate_model_key_paths
 from .request_policy import validate_model_requests, options_for_model
 
 
@@ -99,6 +99,7 @@ def parse_config(data, path):
     safe_tree(sections)
     try:
         brain['model_requests'] = validate_model_requests(brain.get('model_requests', {}))
+        brain['model_key_paths'] = validate_model_key_paths(brain.get('model_key_paths', {}))
     except ValueError as exc:
         raise ConfigError(str(exc)) from None
     profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()

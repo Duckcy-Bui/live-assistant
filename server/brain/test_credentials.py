@@ -73,7 +73,7 @@ class KeySchemaTests(unittest.TestCase):
                                       side_effect=FileNotFoundError() if failure == 'missing' else None,
                                       return_value='') as read, \
                          patch('urllib.request.build_opener', side_effect=AssertionError('no HTTP')):
-                        with self.assertRaises(FileNotFoundError if failure == 'missing' else ProviderError):
+                        with self.assertRaises(ProviderError):
                             if sync: next(stream('anthropic', MODEL, 'fixture', key_path=path))
                             else: read_shop_key(path)
                         read.assert_called_once_with(Path(path).expanduser())
@@ -103,7 +103,7 @@ class RuntimeKeyTests(unittest.IsolatedAsyncioTestCase):
                         events = [e async for e in provider.stream(MODEL, 'fixture')]
                     self.assertEqual(seen, ['Bearer fixture-selected'])
                     self.assertEqual(events[-1].kind, 'done')
-                    read.assert_called_once_with(Path(key_path).expanduser())
+                    read.assert_called_once_with(Path(SHOP_KEY_PATH).expanduser())
                     self.assertEqual(factory.config.tts['key_path'], SHOP_KEY_PATH)
 
     async def test_injected_no_argument_factory_remains_supported(self):

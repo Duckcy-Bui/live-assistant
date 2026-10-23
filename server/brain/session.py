@@ -69,14 +69,20 @@ class Draft:
     frame_key: tuple | None = None
     previous_frame_key: tuple | None = None
     cost_run: object = None
+    engine_policy: object = None
 
 
 class BrainSession(CommandRuntime):
-    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None, memory_store=None, memory_policy=None):
+    def __init__(self, ctx, voice, engine, catalog, *, policy=None, trace=None, observe_policy=None, memory_store=None, memory_policy=None, models=None):
         self.ctx, self.voice, self.engine, self.catalog = ctx, voice, engine, catalog
         self.policy = replace(policy) if policy is not None else SessionPolicy()
         self._settings_turn = None
         self._pending_voice_commands = None
+        self.models = models
+        self._default_engine_policy = engine.policy
+        self._turn_engine_policy = engine.policy
+        self._pending_model_policy = None
+        self._selected_model_policy = None
         self.trace = trace or (lambda event: None)
         self.profile = catalog.get()
         epoch = voice.set_stt_prompt(self.profile.initial_prompt)
@@ -138,14 +144,30 @@ class BrainSession(CommandRuntime):
     def apply_settings(self, changes=None, **kwargs):
         """Cổng T5.24: cờ có hiệu lực từ lượt mới, không đổi draft đang xử lý."""
         changes = kwargs if changes is None else changes
-        if not isinstance(changes, dict) or type(changes.get('voice_commands')) is not bool:
-            return set()
-        self._pending_voice_commands = changes['voice_commands']
-        return {'voice_commands'}
+        if not isinstance(changes, dict): return set()
+        applied = set()
+        if type(changes.get('voice_commands')) is bool:
+            self._pending_voice_commands = changes['voice_commands']
+            applied.add('voice_commands')
+        if 'light_model' in changes and self.models is not None:
+            selected = changes['light_model']
+            model = self._default_engine_policy.light_model if selected is None else selected
+            if isinstance(model, str) and self.models.available(model):
+                self._pending_model_policy = (self._default_engine_policy if selected is None else
+                    replace(self._default_engine_policy, light_model=model, light_hedge_model=model))
+                applied.add('light_model')
+        return applied
+
+    def model_catalog(self):
+        return self.models.rows() if self.models is not None else []
 
     def _begin_settings_turn(self, key):
         if key == self._settings_turn: return
         self._settings_turn = key
+        if self._pending_model_policy is not None:
+            self._selected_model_policy = self._pending_model_policy
+            self._pending_model_policy = None
+        self._turn_engine_policy = self._selected_model_policy or self.engine.policy
         if self._pending_voice_commands is not None:
             self.policy.voice_commands = self._pending_voice_commands
             self._pending_voice_commands = None
@@ -357,7 +379,7 @@ class BrainSession(CommandRuntime):
         d = Draft(dict(ev), profile, ev['text'].strip(), None, gate, speech, speculative,
                   heavy=self._heavy(ev['text']) if heavy is None else heavy,
                   local_reply=local_reply, wait_for_frame=wait_for_frame, cost_run=cost_run,
-                  previous_frame_key=self._last_question_frame)
+                  previous_frame_key=self._last_question_frame, engine_policy=self._turn_engine_policy)
         self.draft = d
         # Snapshot trước khi _final thêm user hiện tại vào history: không gửi trùng lời hỏi.
         context = self._context(profile)
@@ -429,7 +451,7 @@ class BrainSession(CommandRuntime):
                     prompt = hint + '\n' + prompt
                 d.result = await self.engine.generate(prompt, on_text=text, system=d.profile.system_prompt,
                                                       image=d.image, history=context,
-                                                      heavy=d.heavy, budget=d.gate)
+                                                      heavy=d.heavy, budget=d.gate, policy=d.engine_policy)
             d.speech.end()
             await d.ready.wait()
             await d.speech.done()
@@ -440,7 +462,9 @@ class BrainSession(CommandRuntime):
             d.error = str(exc) if isinstance(exc, ProviderError) else 'runtime_error'
             if d.promoted:
                 await self.ctx.send({'type': 'notice', 'level': 'error', 'code': 'provider_error',
-                                     'message': 'Không hoàn tất được câu trả lời; bạn có thể hỏi lại.'})
+                                     'message': ('Thiếu khóa truy cập cho model đã chọn. Vui lòng kiểm tra tệp khóa hoặc chọn model khác.'
+                                                 if d.error in {'key_unavailable', 'invalid_key', 'invalid_key_path'} else
+                                                 'Không hoàn tất được câu trả lời; bạn có thể hỏi lại.')})
         finally:
             if d.error:
                 await d.speech.cancel(d.cancel_reason or ('error' if d.error != 'cancelled' else 'superseded'))

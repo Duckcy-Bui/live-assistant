@@ -632,6 +632,7 @@ Mặc định là `config/config.toml`. Trang đổi qua chính `/ws` (đã ki�
 | `tts_voice` | id trong `voices`, hoặc `null` (giọng mặc định của voice; L-37: "Ngọc Huyền") | voice | Ngay, qua hook `voice.apply_settings` (mục 11.1) |
 | `inhibit` | `"suspend"` (b) \| `"idle+suspend"` (a) \| `false` | `[app].inhibit` | Ngay: bỏ chặn cũ, chặn lại theo chế độ mới, gửi `keep_awake` (4.16) |
 | `voice_commands` | `true` \| `false` | `[brain.policy].voice_commands` | Qua hook `brain.apply_settings` (mục 11.2, la-brain `8ce5445`): `applied="now"` nghĩa là brain đã nhận; có hiệu lực **từ lượt mới**, lượt đang nói/soạn giữ nguyên |
+| `light_model` | `id` trong `models`, hoặc `null` (theo config) | `[brain.policy].light_model` (L-48: mặc định Haiku 4.5) | Qua hook `brain.apply_settings` (mục 11.2): có hiệu lực từ lượt mới. Model `available=false` bị từ chối (`invalid`, "Model này chưa dùng được. Chọn model khác.") |
 
 Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ duyệt" khi `welcome.observe.available` / `welcome.memory.available` là `false`.
 
@@ -643,6 +644,10 @@ Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ du
  "inhibit_supported": true, "applied": {"tts_voice": "now"}, "load_error": null}
 ```
 - `values`: giá trị đang dùng (mặc định + ghi đè). `overridden`: các khoá đang ghi đè.
+- `models` (T4.88, L-48): danh sách từ `brain.model_catalog()`, mỗi phần tử `{"id", "name", "available", "reason", "est_vnd_per_turn"}`:
+  - `reason`: `"no_key"` | `"no_price"` | chuỗi khác, khi `available=false`.
+  - `est_vnd_per_turn`: tiền **ước tính** mỗi lượt do brain tính từ bảng giá shop, hoặc `null`. Trang chỉ hiện số này, không tự tính.
+  - `null` nếu brain chưa có hook; khi đó trang ẩn ô chọn model.
 - `voices`: danh sách từ `voice.voice_catalog()` (25 giọng VieNeu, thứ tự theo bảng của gói). `id` = tên giọng có dấu, ví dụ `"Ngọc Huyền"`. `null` nếu voice chưa hỗ trợ hoặc chuỗi giọng không có VieNeu (`[]`); khi đó trang ẩn ô chọn giọng.
 - `applied[khoá]`: `"now"` (đã có tác dụng ở phiên này), `"pending"` (đã lưu nhưng voice/brain chưa có hook), `"error"`.
 - `revision`: tăng mỗi lần lưu, để phát hiện ghi chồng.
@@ -807,6 +812,11 @@ Chưa có hai hàm này thì trang không chọn được giọng. FakeVoice đ�
 | `await stop_session(by="voice")` | Lệnh nói "dừng phiên" (L-10) |
 | `next_turn()` | Số lượt cho `text_in` |
 | `turn_timing(turn)` | `{tts_first_byte_ms, playback_start_ms, output_latency_ms, client_stopped_ms}` của lượt, theo đồng hồ máy chủ |
+
+**Chọn model lượt thường (T4.88, L-48, la-brain):**
+- `model_catalog() -> list[{"id": str, "name": str, "available": bool, "reason": str | None, "est_vnd_per_turn": float | None}]`: các model chọn được cho lượt thường, gồm Haiku 4.5 / Sonnet 5.5 / Haiku 5.5 khi có key; thiếu giá hoặc key thì `available=false` kèm `reason`.
+- `apply_settings({"light_model": id | None}) -> set[str]`: đổi model lượt thường từ lượt mới; `None` = theo config.
+- Lượt "nghĩ kỹ" (`heavy_model`) không đổi ở đây. FakeBrain đã có bản giả (Haiku 5.5 giả lập `no_key`).
 
 **Cài đặt chạy (T5.24, tuỳ chọn, la-brain):** `apply_settings({"voice_commands": bool}) -> set[str]` trên phiên brain: bật/tắt lệnh nói cho các lượt sau, trả các khoá đã áp. App gọi khi trang lưu, và khi tạo phiên mới nếu file cài đặt có ghi đè. Chưa có hàm thì `applied.voice_commands = "pending"`. FakeBrain đã có bản giả.
 

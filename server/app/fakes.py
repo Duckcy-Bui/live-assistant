@@ -647,11 +647,24 @@ class FakeBrain:
         if self.obs_task is not None and not self.obs_task.done():
             self.obs_task.cancel()
 
+    # T4.88 / L-48: danh sách model giả cho trang Cài đặt. Số tiền là số GIẢ của bản giả; brain thật tính từ bảng giá
+    # shop. Haiku 5.5 giả lập "thiếu key" để thử trạng thái mờ.
+    MODEL_GIA = (
+        {"id": "claude-haiku-4-5-20251001", "name": "Haiku 4.5", "available": True, "reason": None, "est_vnd_per_turn": 9.5},
+        {"id": "claude-sonnet-5-5", "name": "Sonnet 5.5", "available": True, "reason": None, "est_vnd_per_turn": 19.0},
+        {"id": "claude-haiku-5-5", "name": "Haiku 5.5", "available": False, "reason": "no_key", "est_vnd_per_turn": None},
+    )
+
+    def model_catalog(self) -> list[dict]:
+        return [dict(m) for m in self.MODEL_GIA]
+
     def apply_settings(self, changes: dict) -> set[str]:
-        """T5.24: bản giả chỉ ghi nhận cờ lệnh nói (brain thật cần hook tương tự, chờ la-brain)."""
+        """T5.24/T4.88: bản giả ghi nhận cờ lệnh nói và model lượt thường."""
         if "voice_commands" in changes:
             self.voice_commands = bool(changes["voice_commands"])
-        return {"voice_commands"} & changes.keys()
+        if "light_model" in changes:
+            self.light_model = changes["light_model"]
+        return {"voice_commands", "light_model"} & changes.keys()
 
     async def close(self) -> None:
         await self._cancel("error")

@@ -3,7 +3,15 @@
 // Câu chữ là nháp, chờ la-po chốt vào ui-copy.
 
 const CHE_DO = { suspend: 'suspend', 'idle+suspend': 'idle+suspend', off: false };
-const TEN_KHOA = { tts_voice: 'giọng đọc', voice_commands: 'lệnh nói', inhibit: 'giữ máy thức' };
+const TEN_KHOA = { tts_voice: 'giọng đọc', voice_commands: 'lệnh nói', inhibit: 'giữ máy thức', light_model: 'model trả lời' };
+
+// T4.88 / L-48, ui-copy mục 19 (la-po 1836c76): nhãn một lựa chọn model. Tiền ước tính là số của máy chủ (brain).
+const LY_DO_MODEL = { no_key: 'chưa có khóa truy cập cho model này', no_price: 'chưa có bảng giá của shop cho model này' };
+const dongUocTinh = (x) => `${x.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}đ`;
+export function nhanModel(m) {
+  if (!m.available) return `${m.name} — chưa dùng được: ${LY_DO_MODEL[m.reason] ?? 'chưa sẵn sàng'}`;
+  return typeof m.est_vnd_per_turn === 'number' ? `${m.name} — khoảng ${dongUocTinh(m.est_vnd_per_turn)}/lượt` : `${m.name} — chưa ước tính được tiền`;
+}
 
 // Các khoá đổi so với giá trị máy chủ đang dùng. Chọn "Theo cấu hình" (giọng rỗng) = null: về mặc định của config.toml.
 export function thayDoi(dangDung, chon) {
@@ -41,6 +49,21 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     $('cd-giong-nhan').hidden = $('cd-giong-o').hidden = !st.voices;
     const ten = (st.voices ?? []).find((g) => g.id === v.tts_voice)?.name;
     $('cd-giong-chu').textContent = ten ? `Giọng đang chọn: ${ten}` : '';
+    // Model lượt thường: danh sách và tiền ước tính từ brain (model_catalog); chưa có thì ẩn ô chọn.
+    const selM = $('cd-model');
+    selM.textContent = '';
+    const macDinh = (st.models ?? []).find((m) => m.id === st.defaults?.light_model);
+    selM.append(new Option(macDinh ? `Theo cấu hình (${macDinh.name})` : 'Theo cấu hình', ''));
+    for (const m of st.models ?? []) {
+      const o = new Option(nhanModel(m), m.id);
+      o.disabled = !m.available;
+      selM.append(o);
+    }
+    selM.value = st.overridden?.includes('light_model') ? v.light_model : '';
+    $('cd-model-nhan').hidden = $('cd-model-o').hidden = !st.models;
+    const dangDung = (st.models ?? []).find((m) => m.id === v.light_model);
+    // Theo giá trị máy chủ đã lưu (st.values), không theo ô chọn chưa lưu.
+    $('cd-model-chu').textContent = dangDung ? `Theo cài đặt: ${nhanModel(dangDung)}` : '';
     for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
     $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực.';
     $('cd-lenh-noi').checked = !!v.voice_commands;
@@ -56,7 +79,8 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
 
   function dangChon() {
     const r = document.querySelector('input[name="cd-giu-thuc"]:checked');
-    return { tts_voice: $('cd-giong').value || null, inhibit: r ? CHE_DO[r.value] : st.values.inhibit, voice_commands: $('cd-lenh-noi').checked };
+    return { tts_voice: $('cd-giong').value || null, inhibit: r ? CHE_DO[r.value] : st.values.inhibit, voice_commands: $('cd-lenh-noi').checked,
+      light_model: $('cd-model').value || null };
   }
 
   function guiDoi(changes) {
@@ -72,7 +96,8 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     if (!st) return;
     // Giọng "Theo cấu hình" khi chưa ghi đè thì không tính là đổi.
     const chon = dangChon();
-    const v = { ...st.values, tts_voice: st.overridden.includes('tts_voice') ? st.values.tts_voice : null };
+    const v = { ...st.values, tts_voice: st.overridden.includes('tts_voice') ? st.values.tts_voice : null,
+      light_model: st.overridden.includes('light_model') ? st.values.light_model : null };
     guiDoi(thayDoi(v, chon));
   };
   $('cd-mac-dinh').onclick = () => guiDoi(Object.fromEntries((st?.overridden ?? []).map((k) => [k, null])));

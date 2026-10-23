@@ -155,7 +155,10 @@ def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45,
     body = request_body(protocol, model, prompt, **kwargs)
     # Shop là endpoint duy nhất đã được duyệt gửi dữ liệu ở spike này.
     path = "/v1/messages" if protocol == "anthropic" else "/v1/chat/completions"
-    key = selected_key.read_text().strip()
+    try:
+        key = selected_key.read_text().strip()
+    except (OSError, UnicodeError):
+        raise ProviderError('key_unavailable') from None
     if not key or "\n" in key or "\r" in key:
         raise ProviderError("Key không hợp lệ")
     headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json",

@@ -18,6 +18,7 @@ from .providers import ProviderError, Usage
 from .session import BrainSession
 from .memory_store import MemoryStore
 from .usage_estimation import jpeg_dimensions, reserve_request
+from .model_catalog import ModelCatalog, MODELS
 
 
 
@@ -42,10 +43,21 @@ class RuntimeFactory:
     def __init__(self, config, pricing, *, provider_factory=AsyncProvider, ledger=None, trace=None, memory_store=None):
         self.config = config
         self.provider_factory = (partial(AsyncProvider, key_path=config.brain['key_path'],
-                                         model_requests=config.brain.get('model_requests', {}))
+                                         model_requests=config.brain.get('model_requests', {}),
+                                         model_key_paths=config.brain['model_key_paths'])
                                  if provider_factory is AsyncProvider else provider_factory)
         # Preflight trước khi tạo ledger/kho nhớ/provider: không dò nhóm khác khi thiếu.
         self.rates, self.model_groups = resolve_model_rates(config, pricing)
+        # Model UI chưa dùng có thể thiếu giá; không làm hỏng model mặc định.
+        for name, _ in MODELS:
+            if name in self.rates: continue
+            try:
+                rates, groups = resolve_model_rates(config, pricing, names={name})
+            except ConfigError:
+                continue
+            self.rates.update(rates); self.model_groups.update(groups)
+        self.models = ModelCatalog(self.rates, config.brain['model_key_paths'],
+            output_tokens=config.policy.max_output_tokens, credit_to_vnd=config.cost['credit_to_vnd'])
         self.ledger = ledger or BudgetLedger(config.cost['ledger_path'], config.cost['daily_vnd'],
             observe_policy=config.observe_policy if config.session_policy.observe else None,
             memory_policy=config.memory_policy if config.session_policy.memory else None)
@@ -65,7 +77,8 @@ class RuntimeFactory:
                              credit_to_vnd=self.config.cost['credit_to_vnd'],
                              reserve_estimator=reserve_request)
         return BrainSession(ctx, voice, engine, self.catalog, policy=self.config.session_policy, trace=self.trace,
-                            observe_policy=self.config.observe_policy, memory_store=self.memory_store, memory_policy=self.config.memory_policy)
+                            observe_policy=self.config.observe_policy, memory_store=self.memory_store,
+                            memory_policy=self.config.memory_policy, models=self.models)
 
     @classmethod
     async def load(cls, path, **kwargs):
@@ -80,11 +93,12 @@ class RuntimeFactory:
         return cls(config, pricing, **kwargs)
 
 
-def resolve_model_rates(config, pricing):
+def resolve_model_rates(config, pricing, *, names=None):
     """Giá nhóm đã khai cho các model primary/hedge đang cấu hình; không I/O/key/API."""
     default = config.cost.get('claude_group', 'claude_code')
     overrides = config.cost.get('model_groups', {})
-    names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith('_model')}
+    if names is None:
+        names = {getattr(config.policy, f.name) for f in fields(config.policy) if f.name.endswith('_model')}
     rates, selected = {}, {}
     try:
         for name in sorted(names):
