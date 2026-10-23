@@ -781,6 +781,7 @@ const thongTinLuot = new Map();         // turn → {think_hard, draft, answered
 let chiPhiCuoi = null;
 let mucTranThongBao = null;
 let modelCuoi = null;                   // cost.last.llm_model của lượt gần nhất
+let duPhongCuoi = false;                // T5.57: cost.last.provider_is_fallback của lượt gần nhất
 
 function mucTranHienTai() {
   return mucCaoNhat(mucTheoChiPhi(chiPhiCuoi), mucTranThongBao, trangThaiXuLy === 'budget_paused' ? 'cham' : null);
@@ -793,7 +794,7 @@ function veTranTien() {
 }
 
 function veModel() {
-  $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel);
+  $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel, duPhongCuoi);
 }
 
 function veXuLy() {
@@ -1218,6 +1219,7 @@ const ketNoi = new KetNoi({
         chiPhiCuoi = m;
         mucTranThongBao = null;
         if (typeof m.last?.llm_model === 'string') modelCuoi = m.last.llm_model;
+        if (m.last) duPhongCuoi = m.last.provider_is_fallback === true;
         veTranTien();
         veModel();
         dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };

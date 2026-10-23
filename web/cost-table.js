@@ -43,6 +43,14 @@ export function chuModel(last) {
   return ds.length ? ds.join(', ') : '–';
 }
 
+// T5.57 (websocket.md 4.8): lượt có câu trả lời từ nguồn LLM dự phòng. Chỉ dựa vào cờ brain gửi; thiếu thì không ghi.
+// Câu chữ nháp, chờ la-po chốt.
+export const CHU_DU_PHONG = 'Nguồn dự phòng';
+export const laDuPhong = (last) => last?.provider_is_fallback === true;
+export function chuModelHien(last) {
+  return chuModel(last) + (laDuPhong(last) ? ` · ${CHU_DU_PHONG}` : '');
+}
+
 export function chuToken(last) {
   const t = (x) => (so(x) ? x.toLocaleString('vi-VN') : 'Chưa rõ');
   return `${t(last?.input_tokens)} / ${t(last?.output_tokens)}`;
@@ -52,7 +60,8 @@ export function chuToken(last) {
 // T4.48: định danh dòng (session_id, turn) để gộp nhiều phiên không trùng lượt; credit_to_vnd là hệ số đã dùng cho
 // chính dòng đó (lúc nhận tin cost của lượt), không áp hệ số mới cho dòng cũ.
 const COT = ['session_id', 'turn', 'model_thuc_te', 'token_vao', 'token_ra', 'llm_vnd', 'tts_vnd', 'tts_theo_giong', 'trong_do_da_huy_vnd',
-  'tong_vnd', 'tong_credit', 'credit_to_vnd', 'uoc_tinh', 'con_khoan_chua_xac_dinh', 'xong', 'trang_thai', 'da_gui_chu_giong_shop'];
+  'tong_vnd', 'tong_credit', 'credit_to_vnd', 'uoc_tinh', 'con_khoan_chua_xac_dinh', 'xong', 'trang_thai', 'da_gui_chu_giong_shop',
+  'nguon_llm', 'nguon_du_phong'];   // T5.57: id nguồn và cờ dự phòng; trống khi brain không gửi
 const oCsv = (v) => {
   const x = v === null || v === undefined ? '' : String(v);
   return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
@@ -66,7 +75,8 @@ export function taoCsv(dongs, heSo) {
     last?.llm_vnd ?? '', last?.tts_vnd ?? '',
     Object.entries(last?.tts_by_engine ?? {}).map(([k, v]) => `${k}:${v?.vnd ?? ''}`).join(';'),
     last?.discarded_vnd ?? '', last?.total_vnd ?? '', creditCuaDong(last, heSoDong ?? heSo) ?? '', heSoDong ?? heSo ?? '',
-    last?.estimated ?? '', last?.unknown ?? '', last?.completed ?? '', nhanTrangThai(last), last?.tts_text_sent ?? '']);
+    last?.estimated ?? '', last?.unknown ?? '', last?.completed ?? '', nhanTrangThai(last), last?.tts_text_sent ?? '',
+    typeof last?.provider === 'string' ? last.provider : '', typeof last?.provider_is_fallback === 'boolean' ? last.provider_is_fallback : '']);
   return [COT, ...hang].map((r) => r.map(oCsv).join(',')).join('\n') + '\n' + CHU_THICH_CSV + '\n';
 }
 
@@ -108,9 +118,10 @@ export function taoBangTien({ $, khiGuiChuShop = () => {} }) {
       tr.dataset.phien = d.phien;
       if (d.session) tr.dataset.session = d.session;
       if (l?.tts_text_sent) tr.dataset.ttsTextSent = '1';
+      if (laDuPhong(l)) tr.dataset.nguonDuPhong = '1';
       tr.dataset.trangThai = l ? (l.completed === false ? 'dang_cap_nhat' : l.unknown ? 'chua_xac_dinh' : l.estimated ? 'uoc_tinh' : 'co_usage') : 'cho_tien';
       const cr = creditCuaDong(l, d.heSo ?? heSo);   // hệ số của chính dòng này
-      [String(d.turn), chuModel(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
+      [String(d.turn), chuModelHien(l), chuToken(l), dong(l?.llm_vnd), chuTts(l), dong(l?.discarded_vnd),
         l ? (cr === null ? 'Chưa quy đổi được credit' : credit(cr)) : '–', dong(l?.total_vnd), nhanTrangThai(l)].forEach((chu, i) => {
         const td = tr.insertCell();
         td.dataset.cot = COT_HIEN[i];

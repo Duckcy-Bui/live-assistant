@@ -47,3 +47,11 @@ test('chữ model (ui-copy 20): theo cài đặt; lượt vừa rồi khác mode
   assert.equal(chuModel(null, 'model-la', ten), 'Theo cấu hình máy chủ');
   assert.equal(chuModel(null, null, ten), 'Theo cấu hình máy chủ');
 });
+
+test('T5.57: lượt vừa rồi dùng nguồn dự phòng thì mục Model ghi rõ, kể cả khi tên model không có trong danh sách', () => {
+  const haiku = { id: 'claude-haiku-4-5-20251001', name: 'Haiku 4.5' };
+  const ten = (id) => ({ 'claude-haiku-4-5-20251001': 'Haiku 4.5' }[id] ?? null);
+  assert.equal(chuModel(haiku, 'model-b', ten, true), 'Theo cài đặt: Haiku 4.5 (lượt vừa rồi: nguồn dự phòng)');
+  assert.equal(chuModel(null, 'model-b', ten, true), 'Lượt vừa rồi: nguồn dự phòng');
+  assert.equal(chuModel(haiku, 'model-b', ten, false), 'Theo cài đặt: Haiku 4.5');
+});

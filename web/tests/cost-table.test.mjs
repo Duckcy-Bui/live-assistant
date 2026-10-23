@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nhanTrangThai, creditCuaDong, chuTts, chuModel, chuToken, taoCsv } from '../cost-table.js';
+import { nhanTrangThai, creditCuaDong, chuTts, chuModel, chuModelHien, chuToken, taoCsv } from '../cost-table.js';
 
 const L = { turn: 3, llm_model: 'claude-haiku-4-5', models: ['claude-haiku-4-5', 'claude-haiku-4-5'], input_tokens: 2150, output_tokens: null,
   llm_vnd: 38.2, tts_vnd: 4.1, tts_by_engine: { openai: { vnd: 4.1, unknown: false }, piper: { vnd: 0 } }, discarded_vnd: 3,
@@ -34,8 +34,8 @@ test('CSV: số gốc, hệ số, trạng thái; trích dẫn đúng; không có
   assert.equal(dong.length, 4);
   assert.ok(dong[0].startsWith('session_id,turn,model_thuc_te,token_vao'));
   assert.ok(dong[1].startsWith('s_ab,3,claude-haiku-4-5,2150,,38.2,4.1,openai:4.1;piper:0,3,42.3,'));
-  assert.ok(dong[1].endsWith(',3250,true,false,true,Ước tính,'));     // cột cuối: da_gui_chu_giong_shop (trống)
-  assert.ok(dong[2].endsWith('Đang cập nhật,'));
+  assert.ok(dong[1].endsWith(',3250,true,false,true,Ước tính,,,'));   // da_gui_chu_giong_shop, nguon_llm, nguon_du_phong trống
+  assert.ok(dong[2].endsWith('Đang cập nhật,,,'));
   // T4.48: dòng chú thích cuối file
   assert.equal(dong[3], '# Mỗi ô trên trang làm tròn riêng; tổng tính từ số chưa làm tròn. Số trong file này là số gốc, chưa làm tròn.');
 });
@@ -56,10 +56,20 @@ test('lượt đã mở request TTS shop: ô TTS và CSV có dấu "đã gửi c
   assert.ok(chuTts(l).endsWith(' · Đã gửi chữ sang dịch vụ đọc của shop'));
   assert.ok(!chuTts(L).includes('shop'));
   const csv = taoCsv([{ turn: 13, last: l }], 3250).split('\n');
-  assert.ok(csv[0].endsWith(',da_gui_chu_giong_shop') && csv[1].endsWith(',true'));
+  assert.ok(csv[0].endsWith(',da_gui_chu_giong_shop,nguon_llm,nguon_du_phong') && csv[1].endsWith(',true,,'));
 });
 
 test('ui-copy 16: engine lạ hiện "Chưa rõ giọng", VieNeu chỉ khi engine vieneu_local', () => {
   assert.equal(chuTts({ tts_by_engine: { la_qua: { vnd: 2 } } }), 'Chưa rõ giọng: 2đ (chưa xác định)');
   assert.equal(chuTts({ tts_by_engine: { vieneu_local: { vnd: 0 }, fake: { vnd: 0 } } }), 'VieNeu: 0đ · Nguồn thử: 0đ');
+});
+
+test('T5.57: lượt dùng nguồn LLM dự phòng chỉ khi brain gửi provider_is_fallback=true; CSV có id nguồn và cờ', () => {
+  const du = { ...L, provider: 'nguon-b', provider_is_fallback: true, models: ['claude-haiku-4-5', 'model-b'], llm_model: 'model-b' };
+  assert.equal(chuModelHien(du), 'model-b, claude-haiku-4-5 · Nguồn dự phòng');
+  assert.equal(chuModelHien({ ...L, provider: 'shopaikey', provider_is_fallback: false }), 'claude-haiku-4-5');
+  assert.equal(chuModelHien({ ...L, provider: 'nguon-b' }), 'claude-haiku-4-5');    // thiếu cờ: không tự suy từ id
+  const csv = taoCsv([{ turn: 3, last: du, session: 's' }, { turn: 4, last: { ...L, provider: 'shopaikey', provider_is_fallback: false }, session: 's' }], 3250)
+    .trim().split('\n');
+  assert.ok(csv[1].endsWith(',nguon-b,true') && csv[2].endsWith(',shopaikey,false'));
 });

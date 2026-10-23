@@ -341,6 +341,13 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - **`total_vnd` = `llm_vnd` + `tts_vnd`.** **`discarded_vnd`:** chỉ tiền (LLM + TTS) của **bản soạn không được promote**. Hedge thua trong bản đã promote **không** tính vào đây; tiền đó đã nằm trong `llm_vnd`. `discarded_vnd` là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
 - **`tts_text_sent`:** `true` khi lượt đã mở ít nhất một request TTS của shop (hedge 1,0 s hoặc tầng sau), tức chữ câu trả lời đã gửi ra ngoài, **kể cả khi VieNeu thắng sau đó** (L-37, ui-copy mục 13). Brain đặt từ `voice.notice code=tts_text_sent` theo `turn_id`/`tts_request_id`; giữ cả trong `rows`. Chỉ là metadata, không phải bằng chứng phí shop. Trang: lần đầu thấy `true` ở `last` thì báo "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." (không báo lại khi dựng bảng từ `rows`), ô TTS thêm "· Đã gửi chữ sang dịch vụ đọc của shop", dòng có `data-tts-text-sent`, CSV cột `da_gui_chu_giong_shop`.
 - **`tts_by_engine`:** tiền TTS theo engine. Khoá `unknown` (nếu có) tạm chứa tiền **giữ chỗ** của TTS chưa có sự kiện engine; trang hiện "(chưa xác định)", không coi là 0.
+- **Nguồn LLM (T5.57, quyết định la-lead 13:19; brain gửi, chỉ khi `[brain.fallback_provider].enabled = true`):**
+  - `provider`: id nguồn đã cho ra câu trả lời của lượt (attempt thắng của bản được promote). `"shopaikey"` là nguồn chính; id khác là nguồn dự phòng. Có thể là `null` khi lượt chưa có câu trả lời.
+  - `provider_is_fallback`: `true` khi câu trả lời của lượt đến từ nguồn dự phòng, `false` khi từ nguồn chính, `null` khi chưa rõ. Trang chỉ dựa vào cờ này, không tự so id với `"shopaikey"`.
+  - `llm_by_provider`: tiền LLM theo nguồn, `{id: vnd}`. Đây là phần phân rã của `llm_vnd`, không cộng thêm vào tổng.
+  - `llm_attempts[].provider`: id nguồn của từng lần gọi.
+  - Cờ tắt (mặc định): brain không gửi `provider_is_fallback`. Thiếu trường thì trang coi như không có thông tin nguồn và không hiện gì thêm.
+  - Trang: `provider_is_fallback === true` thì dòng của lượt trong bảng tiền ghi rõ lượt này dùng nguồn dự phòng (`tr[data-nguon-du-phong]`). Mục Model trên thanh trạng thái cũng ghi điều đó cho lượt vừa rồi. CSV có cột `nguon_llm` (id) và `nguon_du_phong` (`true`/`false`/trống). Câu chữ do la-po chốt.
 - **Credit:** trang luôn tính `total_vnd / credit_to_vnd` (và tổng phiên/ngày/giờ cũng vậy), **không** dùng `credit_usd` trong event làm tỷ giá. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
 - **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
 - **`completed`:** `true` khi lượt đã `assistant_done` hoặc lệnh điều khiển đã xong. **Không** bảo đảm tiền đã đối soát: TTS hoặc drain LLM đến muộn vẫn upsert lượt đó, có thể kèm `unknown`. `false` khi lượt chưa có kết quả cuối (vd bản soạn bị bỏ trước final: vẫn có tiền, vẫn cộng phiên).
@@ -375,10 +382,10 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 |---|---|---|
 | `budget_80` | warn | Tiền ngày đạt 80% |
 | `budget_100` | error | Chạm trần. Brain thật không gửi `state budget_paused` (chỉ bản giả gửi). Câu báo 0đ vẫn đọc bằng giọng trong máy (L-47) |
-| `provider_fallback` | warn | Nhà cung cấp chính lỗi, đã chuyển sang dự phòng |
+| `llm_provider_fallback` | warn | T5.57 (brain gửi, chỉ khi bật `[brain.fallback_provider]`): nguồn LLM chính lỗi, lượt đang thử nguồn dự phòng. Mỗi phiên tối đa một lần mỗi `notice_interval_s` (≥60 s), nên đây chỉ là báo thoáng qua; dấu hiệu theo từng lượt nằm ở `cost.last.provider_is_fallback` (mục 4.8). Câu chữ ui-copy |
 | `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
-| `tts_fallback` | warn | TTS chuyển sang Gemini (L-12). Tầng /ws tạo từ `voice.notice provider_fallback` |
+| `tts_fallback` | warn | TTS chuyển sang Gemini (L-12). Tầng /ws tạo từ `voice.notice provider_fallback`. `provider_fallback` chỉ là tên sự kiện nội bộ của voice, không bao giờ gửi lên trang |
 | `tts_fallback_local` | warn | TTS chuyển sang Piper trong máy (`voice.notice` có `engine: "piper"`) |
 | `tts_failed` | warn | Không phát được giọng đọc (`voice.error stage=tts`) |
 | `budget_insufficient` | error | Ngân sách còn lại không đủ cho lần gọi tiếp theo |
