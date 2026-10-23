@@ -15,7 +15,7 @@ from .config import load_config
 from .ledger import BudgetLedger
 from .t570_entrypoint import EntryPorts, WSExperiment, execution_plan, ledger_admission, SHARED_SLOT, QACaseDriver
 from .t570_plan import build_plan, digest, canonical
-from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_mode
+from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_fields
 from .test_runtime import FakeProvider
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -217,11 +217,16 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         # Test owns fake server; no attempt/stream exists. Production keeps handles.
         await self.exp.controller.shutdown()
 
-    def test_privacy_mode_follows_first_engine(self):
-        for engine,expected in [('vieneu_local','local'),('piper','local'),('openai','shop'),('fake','fake')]:
-            cfg=replace(self.cfg,tts={'chain':[{'engine':engine},{'engine':'openai'}]})
-            self.assertEqual(tts_privacy_mode(cfg),expected)
-        self.assertEqual(tts_privacy_mode(replace(self.cfg,tts={})), 'local')
+    def test_privacy_uses_entire_chain_and_same_app_policy(self):
+        for chain,expected in [
+            ([{'engine':'vieneu_local'},{'engine':'openai','model':'gpt-4o-mini-tts'},{'engine':'piper'}],
+             {'tts':'ShopAIKey (gpt-4o-mini-tts)','tts_mode':'shop'}),
+            ([{'engine':'vieneu_local'},{'engine':'piper'}],{'tts':'trong máy','tts_mode':'local'}),
+            ([{'engine':'fake'}],{'tts':None,'tts_mode':None}),
+        ]:
+            with self.subTest(chain=chain):
+                cfg=replace(self.cfg,tts={'chain':chain})
+                self.assertEqual(tts_privacy_fields(cfg),expected)
 
     async def test_settle_missing_rejected_before_slot(self):
         self.plan['execution']['settle_s']=[]
@@ -286,7 +291,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                     msg=json.loads(await ws.recv())
                     if msg['type']=='welcome':
                         self.assertEqual(msg['features']['end_of_turn_ms'],5000)
-                        self.assertEqual(msg['privacy']['tts_mode'],'local')
+                        self.assertEqual(msg['privacy']['tts_mode'],'shop')
+                        self.assertEqual(msg['privacy']['tts'],'ShopAIKey (gpt-4o-mini-tts)')
                         sid=msg['session_id'];break
                 await ws.send(json.dumps({'type':'text_in','text':pair['question']}))
                 while True:

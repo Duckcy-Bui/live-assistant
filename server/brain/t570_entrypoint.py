@@ -24,7 +24,7 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_mode
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 
 LIVE_ENTRYPOINT_ENABLED = False
@@ -163,7 +163,7 @@ class WSExperiment:
             from server.app.ws import AppConfig, create_app
             cfg=AppConfig(port=execution['port'],health=self.voice.health,
                 fixtures_dir=None,web_dir=None,session_ttl_s=600,
-                privacy={'llm':'ShopAIKey (Claude)','tts':'theo cấu hình đã ghim','tts_mode':tts_privacy_mode(self.config)},
+                privacy={'llm':'ShopAIKey (Claude)',**tts_privacy_fields(self.config)},
                 features={'barge_in':not self.config.voice.get('half_duplex',True),
                           'end_of_turn_ms':self.config.voice.get('end_of_turn_silence_ms',5000)},
                 settings_defaults={'tts_voice':None,'voice_commands':False,

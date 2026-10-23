@@ -19,15 +19,12 @@ def measurement_readiness(state):
     return {'ok': ok, 'why': why}
 
 
-def tts_privacy_mode(config):
-    """Chế độ tầng chính; tầng shop dự phòng vẫn có notice riêng khi gửi."""
-    chain = config.tts.get('chain', [])
-    engine = chain[0].get('engine') if chain else config.tts.get('engine')
-    if engine in ('openai', 'gemini'):
-        return 'shop'
-    if engine in ('fake', 'fixture'):
-        return 'fake'
-    return 'local'
+def tts_privacy_fields(config):
+    """Dùng cùng luật T5.74 của app, xét cả tầng shop dự phòng."""
+    from server.app.wiring import tts_privacy
+    from server.voice.config import VoiceConfig, tts_chain
+    text, mode = tts_privacy(tts_chain(VoiceConfig.from_toml(config.as_dict()).tts))
+    return {'tts': text, 'tts_mode': mode}
 
 
 async def prepare_real_voice(config, key_reader, runtime_dir):
