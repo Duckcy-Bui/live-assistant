@@ -370,3 +370,5 @@
 - 2026-10-23T22:09:38.172413+07:00 — ACTIVE theo dõi thụ động G2 theo lead22:08; SID s_86094b68938c7400, model H5.5; báo ngay lượt1–5 UNMARKED (acceptance=null), không gán ngược. Ledger phát sinh81,2955đ/reserved0/unknown0 lúc22:08:58, cap3000/cảnh báo2400. Không GET/test/app/GPU.
 
 - 2026-10-23T22:13:28.562602+07:00 — BLOCKED hậukiểm buổi1: pending0/reserved0, nhưng34TTS0đ thiếu kind/27NULLchưa gán; cohort chờ leadxácminh, hoi-thoai.json trống. Chưa chạy --live/GETafter/Ctrl+C; báo lead ngay.
+
+- 2026-10-23T22:20:07.645095+07:00 — DONE G2 buổi1 L55: report8a45041231868c886ec965ac2753d1679789f078 bench/G2-RETAKE-1-RESULT.md; before1GET22:01/after1GET22:15:41sauPID/8770sạch; shop129,2915/ledger129,2785/−0,01%withintrue/unknownmới0. 11UNMARKED/ACK32/32 khôngchấm. TiếpSTARTtestgiảreaderTTSrequests theo22:17,chờbrainhash/khôngsửadatathật.

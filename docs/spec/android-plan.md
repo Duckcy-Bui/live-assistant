@@ -1,6 +1,6 @@
 # Kế hoạch đưa Live Assistant lên điện thoại Android
 
-**Bản nháp của la-lead, 23/10/2026. Chưa duyệt.** Chủ dự án trả lời các câu ở mục 7 trước khi team bắt đầu. Chưa ai viết code Android.
+**Bản của la-lead, 23/10/2026.** Chủ dự án đã chọn (L-58): **hướng B**, máy **Samsung Galaxy A06**, **làm song song** với bản máy tính. Câu 2, 3, 6 ở mục 7 còn chờ; câu 3 sẽ chốt theo số đo A2.
 
 ## 1. Vì sao không đóng gói nguyên app hiện tại
 
@@ -24,6 +24,23 @@ Vì vậy "đóng gói" nghĩa là làm một app Android mới, dùng lại thi
 | **A — Điện thoại làm micro/loa cho máy tính** | Trang web hiện tại mở trên điện thoại, nối về máy tính qua mạng riêng (ví dụ Tailscale). | Nhanh nhất; giữ Whisper/VieNeu GPU. | Máy tính phải bật. **Phải mở máy chủ ra mạng**, trái quy tắc chỉ `127.0.0.1` hiện nay. Không xem được màn hình điện thoại. |
 | **B — App Android chạy độc lập (đề xuất)** | App Kotlin gốc: xem màn hình điện thoại, khung nổi, nhận dạng/đọc trên máy, gọi ShopAIKey trực tiếp. | Dùng ở mọi nơi, không cần máy tính. Khung nổi Android **luôn nằm trên** app khác thật. | Làm lại phần lớn code. Nhận dạng/giọng đọc trên điện thoại kém hơn Whisper large/VieNeu, cần đo lại. |
 | **C — Lai** | App Android gốc thu micro và màn hình, gửi về máy tính xử lý bằng GPU. | Giữ chất lượng nhận dạng/giọng đọc. | Vẫn cần máy tính bật và mở mạng; phức tạp nhất. |
+
+## 2b. Máy đích: Samsung Galaxy A06
+
+Nguồn: thông số công bố (GSMArena, 91mobiles) và tin cập nhật phần mềm; **chưa kiểm trên máy của chủ dự án**, A1 đọc lại bằng `adb`.
+
+- **Chip:** MediaTek Helio G85, 12 nm; CPU 2× Cortex-A75 2,0 GHz + 6× Cortex-A55 1,8 GHz; GPU Mali-G52 MC2. Đây là máy phổ thông, yếu hơn nhiều so với RTX 3050 đang chạy Whisper/VieNeu.
+- **RAM:** bản 4 GB hoặc 6 GB (cần xem máy chủ dự án là bản nào). Pin 5000 mAh.
+- **Hệ điều hành:** ra mắt Android 14 (One UI 6); bản 4G nhận Android 15 (One UI 7) từ khoảng tháng 6–7/2025; Samsung hứa 2 lần nâng cấp lớn, nên có thể đã có Android 16 (One UI 8). A1 kiểm `ro.build.version.release`.
+
+**Hệ quả cho kế hoạch:**
+
+- **whisper.cpp `small` gần như chắc chắn quá chậm** trên CPU này: số công bố của Arm cho Whisper small INT8 trên một máy **cao cấp** đã khoảng 7,8 s mỗi lần chạy. Trên G85 có thể chỉ `tiny`/`base` theo kịp, mà tiếng Việt của hai model này kém. Vẫn đo RTF ở A2, nhưng không đặt hy vọng vào đường này.
+- **Nhận dạng trên máy của Android/Google** thành lựa chọn chính nếu máy có gói vi-VN offline; nếu không có thì phải chọn giữa bản gửi âm thanh lên Google (miễn phí, âm thanh rời máy) và dịch vụ shop (tốn tiền). Cần chủ dự án quyết sau A2.
+- **Giọng đọc:** chỉ còn `TextToSpeech` của Android (giọng tải về máy) hoặc shop; VieNeu nhiều khả năng không chạy được, A2 chỉ thử nếu có bản CPU nhẹ.
+- **RAM 4 GB** làm Android dễ dừng app nền; foreground service, tắt tối ưu pin cho app và giữ app nhẹ (không model lớn trong máy) là bắt buộc.
+- **Ảnh màn hình 720p** (màn 6,7" HD+) nhỏ hơn bản máy tính; mã hóa JPEG trên CPU này cần đo thời gian.
+- Phương án **C (gửi âm thanh về máy tính xử lý bằng GPU)** quay lại thành dự phòng nghiêm túc nếu nhận dạng trên máy không đạt.
 
 ## 3. Đề xuất: hướng B, làm theo giai đoạn
 

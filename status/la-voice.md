@@ -306,3 +306,7 @@
 - 21:45 ĐÓNG BĂNG (G2 bù): không có tiến trình test/GPU nào của la-voice đang chạy; chỉ đọc/viết docs nhẹ tới khi lead báo xong.
 - 22:16 hết đóng băng; việc mới: (1) trace session_start khi Bắt đầu + session_id, (2) ledger TTS 0đ thiếu kind/SID
 - 22:17 (2) phân tích ledger TTS: do brain TurnBudgetGate bucket=None sau promote; đề xuất (a)(b)(c) gửi lead+QA. Đang (1).
+- 22:21 (1) trace SID 032135f (16 + 408 + 173 passed). (2) đã gửi phân tích. Chờ việc.
+- 22:22 đọc docs/spec/android-plan.md (STT/TTS Android) để góp ý
+- 22:22 gửi góp ý android-plan (STT/TTS/WER) cho lead. Chờ việc.
+- 22:24 test stop_session thật 0f96fdc (3 passed). Chờ việc.

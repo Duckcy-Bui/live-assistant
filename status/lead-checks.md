@@ -550,3 +550,4 @@
 - 22:21 gộp qa G2-RETAKE-1-RESULT 8a45041→9a96704 (shop/ledger lệch −0,01%). Lead soạn docs/spec/android-plan.md (nháp, chờ chủ dự án).
 - 22:22 voice trace session_start+SID 032135f (voice 408, app 173) → frontend review phần app; voice góp ý android-plan.
 - 22:22 qa (c) 14 test RED chờ brain (b); qa review phần voice/echo 032135f.
+- 22:24 L-58 Android hướng B, A06, song song. android-plan thêm mục máy A06 (G85, 4/6 GB, Android 14→15/16): whisper small khó theo kịp, ưu tiên nhận dạng trên máy của Android, C là dự phòng. frontend review 032135f ĐẠT (1 thấp).
