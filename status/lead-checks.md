@@ -557,3 +557,4 @@
 - 22:25 cron: cả 6 chạy. frontend nhãn Nguồn a0a206d (po soát chữ) + kết luận con trỏ e64a308: Firefox Linux xin portal Metadata, không nhúng con trỏ; đề xuất chủ dự án thử 2 phút 0đ.
 - 22:29 gộp trace SID 032135f+0f96fdc+qa 2a61349 → main 7bdfca2 (voice 408, app 173). voice review T5.70 f7f6e37 ĐẠT (1 thấp); qa P2 Ctrl+C không tới con → brain sửa kênh stop. brain ledger 4fa46d0 → qa review + (c). po copy Nguồn 5785d75.
 - 22:29 A1: máy chỉ JRE 21 → lead chọn Temurin JDK 21 ~/Android/jdk-21 (không sudo, kiểm SHA256). SDK 485 MB xong; ~/.gradle 781 MB.
+- 22:32 qa T5.70: thêm P2-PIN2 (verify_pins bỏ code lõi) → brain cùng P2 Ctrl+C. Chủ dự án cắm A06: lsusb 04e8:6860 MTP, adb chưa thấy → USB debugging chưa bật.
