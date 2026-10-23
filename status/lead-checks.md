@@ -364,3 +364,4 @@
 - 17:33 gộp po report soát chữ la-ui → 80e5110; 3 P2 (chip Nghe khi loa phát, mất dấu bị ngắt, mini phiên đã dừng) → frontend/voice.
 - 17:35 cron: po soạn tin mời G2 bù cho UI mới; còn lại đang chạy.
 - 17:35 gộp brain app review T5.93 → 0eefa3e: ĐẠT, 2 thấp → frontend M3.
+- 17:36 voice sửa settings 9124e5a + mini 8cc5f9a; giao review chéo la-ui M2.

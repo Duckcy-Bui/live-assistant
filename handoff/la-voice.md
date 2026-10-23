@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 17:26 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
+Cập nhật: 2026-10-23 17:36 (16:06 la-voice về lại phiên Claude cũ; 14:52–15:40 làm trên kiro-cli pane w3:p3)
 
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
@@ -10,6 +10,7 @@ Cập nhật: 2026-10-23 17:26 (16:06 la-voice về lại phiên Claude cũ; 14:
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 17:3x đợt sửa sau review (đã gửi la-frontend + la-lead): M1 T5.93 la-voice-t593 **dc3a237** (speech_start hủy preview chờ byte đầu; la-brain ĐẠT); settings.js la-ui-settings **9124e5a** (hẹn 8 s/20 s cho Nghe thử, welcome xoá trạng thái, gui()===false báo ngay); mini R03 la-ui-mini **8cc5f9a** (mất kết nối khi phiên dừng không nói 'vẫn bật', CHU.khongMoDuoc b6639f7). GPU T5.93 đã chạy 1 lần 17:27:52–17:28:07: tới TTS_OUT đầu 139,8/114,3/121,2 ms, shop/Piper 0, worker đã gỡ (script ở scratchpad preview_gpu.py, không commit). Còn: app.js:1334 tts_stop preview → xongMau là việc của la-frontend.
 - 17:26 T5.94 xong (thu gọn nổi phía trang): nhánh `la-ui-mini` (worktree .worktrees/la-ui-mini, từ main 5b3d5ca) **5933a1b**: web/mini-bridge.js, mini.html, mini.js, tests/mini.test.mjs (12), docs/spike/t5.94-mini.md (hướng dẫn nối app.js cho la-frontend + spike documentPictureInPicture là GIẢ THIẾT, chưa kiểm Firefox thật). Không sửa app.js. `cd web && npm test` 131 passed. Còn: la-po chốt câu `CHU.hetTien` (nháp) và câu khi trình duyệt chặn popup; kiểm PiP thật trên Firefox headless sau G2 bù (cách kiểm ở doc).
 - 17:25 T5.93 (Nghe thử, phần voice): nhánh `la-voice-t593` (worktree .worktrees/la-voice-t593, có symlink .venv KHÔNG commit) 2f373ae + aa2d4dc: VoiceBridge.preview_voice(voice|None, text), VoiceSession.preview; contract voice.md mục 17; test_voice_preview 4. Phần app (ws tts_preview → tts_preview_result) là của la-frontend. GPU chưa chạy (chờ GO).
 - 17:25 T5.92 (trang Cài đặt L-53 artboard 3): nhánh `la-ui-settings` (worktree .worktrees/la-ui-settings) eaa29b0 + 3845652; giữ id cd-*; unit JS 123/123; chờ la-frontend review/gộp la-ui và nối app.js (nhanNgheThu, dangPhatMau/xongMau, capNhatTien, veVePhien). Smoke Firefox chưa chạy.
