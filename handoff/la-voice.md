@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-10-23 09:05
 
-## Đang làm: T4.93, chờ GO cho 1 request coral
+## Đang làm: chờ việc (T4.93b xong, hệ số nhóm TTS shop tạm 2/1,2 chờ đối soát lần đo H)
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f35777e.
 - T4.40 đã gộp main c2ff5de. Contract voice.md mục 14.
 - T5.24 (7a389ee): `VoiceBridge.voice_catalog()` / `apply_settings({'tts_voice'})`; `tts.vieneu_local.VOICES` 25 giọng; contract mục 15.
@@ -60,7 +60,7 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối f35777e.
 - L-24: `VoiceConfig.from_toml` / `load_voice_config` đọc `[voice]` + `[tts]` (`[[tts.chain]]`). File mẫu: `server/voice/config.example.toml`. Đã gửi la-brain.
 - `spike/soak.py`: đang chạy 30 phút (Whisper thật, TTS/brain giả), kết quả ghi `docs/spike/voice-bench/soak-30m.json`. Xong thì ghi số vào voice.md mục 7.
 
-## Đang làm: T4.37 (nghiên cứu TTS tiếng Việt chạy trong máy trên GPU)
+## Đang làm: chờ việc (T4.93b xong, hệ số nhóm TTS shop tạm 2/1,2 chờ đối soát lần đo H)
 - Ứng viên: VieNeu-TTS v3 Turbo (Apache-2.0, 0,1B, 23 giọng sẵn, streaming, 48 kHz); F5-TTS ViVoice của hynt (CC-BY-NC-SA-4.0, chỉ nghiên cứu phi thương mại, cần giọng mẫu); viXTTS (Coqui CPML phi thương mại, để sau).
 - Venv riêng ở `~/.cache/la-voice-ttsr/` (`venv-vieneu`, `venv-f5`, `f5-src`, `f5-vivoice`). KHÔNG đụng `.venv` chung khi la-lead chưa duyệt.
 - GPU: phải hỏi la-lead trước mỗi lần đo dài. Không gọi API trả tiền (L-36 đang HOLD).

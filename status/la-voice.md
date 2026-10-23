@@ -132,3 +132,6 @@
 - 2026-10-23 08:58 bắt đầu T4.93: kiểm chuỗi VieNeu → coral → Piper khi coral bị shop từ chối (sai nhóm/model), offline, không API
 - 2026-10-23 09:05 T4.93 offline xong (f35777e): 2 lỗi đã sửa (401/403 chặn Piper; bị từ chối vẫn tính đủ giá); coral_probe sẵn sàng, chờ GO
 - 2026-10-23 09:07 T4.93: GO la-lead 09:06, chạy coral_probe 1 request --max-run-vnd 2
+- 2026-10-23 09:07 T4.93 probe xong: coral dùng được với key nhóm Max (200, byte đầu 957 ms), delta 1,937đ ≈ 1,4× ước tính; đã báo la-lead
+- 2026-10-23 09:07 bắt đầu T4.93b: đối chiếu giá coral với /pricing (GET công khai, không key), sửa ước tính TTS shop
+- 2026-10-23 09:13 T4.93b xong (8ae9cf0): hệ số nhóm tạm 2/1,2 cho TTS shop, ước tính 2,389đ ≥ 1,937đ thật; đã báo la-lead

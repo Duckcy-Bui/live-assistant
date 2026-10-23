@@ -102,3 +102,4 @@
 - 2026-10-23 09:00:12 +0700 — T4.92 (phần app test): fixture bảng giá theo claude_group/model_groups.
 - 2026-10-23 09:06:24 +0700 — T4.92 ghép eb61444+b14b5d9: app 100/100; brain test_bench_t478 9F+4E (ConfigError model_key_paths), đã báo la-brain.
 - 2026-10-23 09:07:02 +0700 — la-brain sửa test_bench_t478 (build_plan đọc config cây main); chờ hash H để chạy lại app nếu lead cần.
+- 2026-10-23 09:11:11 +0700 — la-brain H final ce59367 (gồm b14b5d9): brain/app 397 pass. L-49: mọi model dùng live-assistant.key. Phía app không còn việc T4.92.

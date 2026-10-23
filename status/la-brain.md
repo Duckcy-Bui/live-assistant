@@ -156,3 +156,7 @@
 - 2026-10-23T08:58:29+07:00 — BẮT ĐẦU T4.92 từ main: đổi giá/key sang Claude Code Max theo lead08:58, kiểm pricing công khai, test offline và preflight trước GO2POST/cap20đ mỗi request. Không server/GPU.
 
 - 2026-10-23T09:01:43+07:00 — BLOCKED T4.92 probe: H5.5 GET /pricing ReadError, post_count=0, chưa key/usage/ledger; giữ fence không retry. Đã báo lead xin quyết định dùng snapshot pricing08:58:40 + fence mới để thực hiện đúng1POST. H4.5 chưa gửi, giữ thứ tự GO. Code eb61444 test config50+133sub/runner4+2sub đạt.
+
+- 2026-10-23T09:09:06+07:00 — XONG probe T4.92 aa04691 (đúng2POST; giáMax/key hiện tại); BẮT ĐẦU T4.94 H theo lead09:04/L49, đang test offline brain/app; không API mới/GPU.
+
+- 2026-10-23T09:11:06+07:00 — XONG T4.92/T4.94: báo cáo probe aa04691; ứng viên H ce593675ec9263d7ba0a8b882075c278ab88c9db trên la-brain-cand-h, có main298165f/L49. Full brain/app397+238subPASS74,98s; merge cuối chỉ docs/điều phối, worktree sạch. Light/hedgeH5.5 disabled/max160, heavyH4.5, cả hai giáMax/key hiện tại, cap40/ngày20000. Chờ GO riêng QA22+10, không API/GPU mới.
