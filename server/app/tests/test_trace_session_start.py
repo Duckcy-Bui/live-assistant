@@ -34,3 +34,30 @@ def test_voice_without_hook_or_failing_hook_does_not_break():
     s = AppSession("s_b", VoiceLoi, lambda _ctx, _voice: object())
     s.mark_active("button")
     assert s.active_seconds() is not None
+
+
+def test_real_stop_session_then_start_logs_again():
+    """Review la-frontend (thấp): đi qua stop_session thật rồi start_session thật, không gán tay _active_since."""
+    import asyncio
+
+    class VoiceDu(VoiceGia):
+        def set_listening(self, on):
+            pass
+
+        async def on_client(self, msg):
+            pass
+
+    class BrainGia:
+        async def on_client(self, msg):
+            pass
+
+    async def go():
+        s = AppSession("s_t11b", VoiceDu, lambda _ctx, _voice: BrainGia())
+        await s.start_session({"type": "session_start"}, by="button")
+        await s.start_session({"type": "session_start"}, by="button")   # đang bật: không ghi lại
+        await s.stop_session(by="button")
+        await s.start_session({"type": "session_start"}, by="button")
+        for t in list(s._tasks):
+            t.cancel()
+        return s.voice.goi
+    assert asyncio.run(go()) == [("s_t11b", "button"), ("s_t11b", "button")]
