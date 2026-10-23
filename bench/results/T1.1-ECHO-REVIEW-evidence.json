@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "at": "2026-10-23T21:25:31+07:00",
+  "reviewed_chain": [
+    "4f2587bd3ecbed3ed51b575f93dd60b49ab9159f",
+    "13ff262e58b39b1c78f577473b973bac7c736db6"
+  ],
+  "unit_runs": [
+    {
+      "pin": "4f2587b",
+      "files": [
+        "server/voice/tests/test_echo_bargein_report.py"
+      ],
+      "pass": 4,
+      "seconds": 0.04,
+      "evidence": "exec stdout, not broad voice suite"
+    },
+    {
+      "pin": "13ff262",
+      "files": [
+        "server/voice/tests/test_echo_bargein_report.py"
+      ],
+      "pass": 6,
+      "seconds": 0.39,
+      "log": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/unit-13ff262.log"
+    }
+  ],
+  "probe_results": {
+    "mode": "CPU fixture only",
+    "source": "13ff262e58b39b1c78f577473b973bac7c736db6",
+    "cli_session_start": {
+      "exception_type": "TypeError",
+      "error": "'int' object is not subscriptable",
+      "stdout": "loa: loa phát 1.0 s; speech_start 1 (lúc phát 0, đuôi vọng 1, lúc im 0); giả 1 / thật 0; tỉ lệ giả 1.0; giả mỗi phút loa 60.0; lý do {'khong_co_utterance': 1}\ntai_nghe: loa phát 0.5 s; speech_start 1 (lúc phát 1, đuôi vọng 0, lúc im 0); giả 0 / thật 1; tỉ lệ giả 0.0; giả mỗi phút loa 0.0; lý do {}\n"
+    },
+    "thinking_not_audio": {
+      "tai_nghe": {
+        "speech_start": 1,
+        "dang_phat": 1,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 1,
+        "gia_dang_phat": 1,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {
+          "too_short": 1
+        },
+        "loa_phat_s": 0.0,
+        "ti_le_gia": 1.0,
+        "gia_moi_phut_loa": null
+      },
+      "so_phien": 1
+    },
+    "permissions_umask_022": {
+      "file_mode": "0o644",
+      "parent_mode": "0o755",
+      "marks": "session_start",
+      "contains_text_field": false
+    },
+    "overlapping_play": {
+      "loa": {
+        "speech_start": 0,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 0,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 2.0,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": 0.0
+      },
+      "so_phien": 1
+    },
+    "mode_switch_during_play": {
+      "tai_nghe": {
+        "speech_start": 0,
+        "dang_phat": 0,
+        "duoi_vong": 0,
+        "im": 0,
+        "barge_in_mark": 0,
+        "gia_dang_phat": 0,
+        "that_dang_phat": 0,
+        "gia_duoi_vong": 0,
+        "that_duoi_vong": 0,
+        "ly_do_gia": {},
+        "loa_phat_s": 1.0,
+        "ti_le_gia": null,
+        "gia_moi_phut_loa": 0.0
+      },
+      "so_phien": 1
+    }
+  },
+  "source_sha256": {
+    "config/config.toml": "771bf332125b4faf4173f3d1d8ab4bf6c858e80c79853e93fa8438613e0a4028",
+    "server/voice/session.py": "b17b566a9a5f5a109841337e9a4c67d4beb8ab4962a0cab39c0cfd3874b0f906",
+    "server/voice/spike/echo_bargein_report.py": "57b223064d0dcccf8fedc26fd5d90f0b59278394d8246354cbde38d14c8d2dec",
+    "server/voice/tests/test_echo_bargein_report.py": "e9fe42cd487838dcda85ed3f3d876428699472ca7e0d9ad891ed87d2fa4de8b7",
+    "tests/fixtures/echo-bargein/trace-gia.jsonl": "a12fe8a0e61aece601f682d3e3a09c471ddde1f2f380e08579cca5b7f96337b7",
+    "tests/fixtures/echo-bargein/turns-gia.jsonl": "b6064138e30e54b9b244ce160e66b52237b186fb77d22b80639918b60d197320",
+    "tests/fixtures/echo-bargein/trace-2-phien.jsonl": "2f2257626bade2312cdd8342723cc7c39134141cd2d44e464b766863afc5f67e"
+  },
+  "raw_evidence": [
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe.py",
+      "sha256": "652e66d425016e8ba091a57c48b7cbabb4c85e0609eca101d1ddca7a6a41410d"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/probe-pinned.json",
+      "sha256": "c654bbfec363f865e47b3a6f036b25d281c51c8a2b831a460f50f14a3bd75307"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/review-echo-evidence/unit-13ff262.log",
+      "sha256": "2c74781560d9b77662946a06816fc3615b8619d49214a4ad88a2bab70a7ff2ce"
+    }
+  ],
+  "limits": {
+    "cpu_only": true,
+    "model_or_audio_probes": false,
+    "VoiceSession_permission_probe": "real VoiceSession with STT/engine objects and StreamingVad stub; only temp trace metadata written",
+    "gpu": false,
+    "api": false,
+    "key": false,
+    "worker": false,
+    "server": false,
+    "firefox": false,
+    "owner_logs": false
+  },
+  "harness_note": "Initial probe used QA cwd for fixture path, produced FileNotFoundError in CLI branch; retained as probe-output.json and excluded. Fixed root derived from imported module, pinned run is probe-pinned.json."
+}
