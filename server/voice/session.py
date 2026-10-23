@@ -31,6 +31,18 @@ def _now_ms() -> float:
     return time.time() * 1000
 
 
+def _open_trace(path: str):
+    """T1.1: trace đo (chỉ số) mở như log riêng của app: thư mục 0700 (tạo nếu thiếu), file 0600, chỉ append; file có
+    sẵn quyền lỏng hơn thì chmod về 0600 (review la-qa)."""
+    import os
+    folder = os.path.dirname(path) or '.'
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+    if os.fstat(fd).st_mode & 0o077:
+        os.fchmod(fd, 0o600)
+    return os.fdopen(fd, 'a', encoding='utf-8')
+
+
 class VoiceSession:
     def __init__(self, cfg: VoiceConfig, emit: Emit, send_audio: Callable[[AudioOut], Awaitable[None]],
                  send_control: Emit, *, stt: Stt | None = None, engine: TtsEngine | None = None,
@@ -43,10 +55,7 @@ class VoiceSession:
         self.next_turn = next_turn     # bộ đếm lượt dùng chung với brain (tầng /ws cấp); None thì dùng utt_id
         self.utt_turn: int | None = None
         # L-17: một lượt chỉ chốt khi im lặng end_of_turn_silence_ms; ngừng ngắn hơn vẫn là cùng lượt.
-        if cfg.vad_trace_path:   # T1.1: tạo thư mục nếu thiếu, để buổi đo không hỏng ngay lúc mở phiên
-            import os
-            os.makedirs(os.path.dirname(cfg.vad_trace_path) or '.', exist_ok=True)
-        self._trace = open(cfg.vad_trace_path, 'a', encoding='utf-8') if cfg.vad_trace_path else None
+        self._trace = _open_trace(cfg.vad_trace_path) if cfg.vad_trace_path else None
         self.vad = StreamingVad(replace(cfg.vad, end_silence_ms=cfg.end_of_turn_silence_ms,
                                         max_utterance_s=cfg.max_turn_s),
                                 on_prob=self._trace_prob if self._trace else None)

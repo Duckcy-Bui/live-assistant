@@ -74,7 +74,9 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
                     play_ms[mode] += t - t0
                 last_stop = t
         elif k == 'speech_start':
-            if m.get('barge_in') is True or playing:
+            # Chỉ tính "lúc phát" khi trang đã báo có câu đang ra loa (tts start chưa end/stopped). barge_in=true cũng
+            # có khi voice ở state thinking (chưa có tiếng), lúc đó không thể là tiếng loa vọng (review la-qa).
+            if playing:
                 ctx = 'dang_phat'
             elif last_stop is not None and t - last_stop <= echo_tail_ms:
                 ctx = 'duoi_vong'
@@ -105,7 +107,12 @@ def classify(marks: list[dict], *, default_mode: str = 'chua_ro', echo_tail_ms: 
         r['gia_moi_phut_loa'] = round(gia / (r['loa_phat_s'] / 60), 2) if r['loa_phat_s'] else None
         r['ly_do_gia'] = dict(sorted(r['ly_do_gia'].items()))
     out = {md: r for md, r in res.items() if r['speech_start'] or r['loa_phat_s']}
-    return {**out, 'so_phien': phien} if phien else out
+    return out
+
+
+def dem_phien(marks: list[dict]) -> int:
+    """Số mốc session_start (0 với trace cũ chưa có mốc này)."""
+    return sum(1 for m in marks if m['mark'] == 'session_start')
 
 
 def turn_interrupts(path: Path) -> dict:
@@ -136,7 +143,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     marks = sorted((m for p in a.trace for m in load_marks(p)), key=lambda d: d['t_ms'])
     out = {'theo_che_do': classify(marks, default_mode=a.mode_mac_dinh, echo_tail_ms=a.echo_tail_ms),
-           'echo_tail_ms': a.echo_tail_ms}
+           'so_phien': dem_phien(marks), 'echo_tail_ms': a.echo_tail_ms}
     if a.turns:
         tot = Counter()
         why = Counter()
@@ -154,6 +161,7 @@ def main(argv=None) -> int:
               f"đuôi vọng {r['duoi_vong']}, lúc im {r['im']}); giả {r['gia_dang_phat'] + r['gia_duoi_vong']} "
               f"/ thật {r['that_dang_phat'] + r['that_duoi_vong']}; tỉ lệ giả {r['ti_le_gia']}; "
               f"giả mỗi phút loa {r['gia_moi_phut_loa']}; lý do {r['ly_do_gia']}")
+    print(f"số phiên (mốc session_start): {out['so_phien']}")
     if 'turn_log' in out:
         print(f"turn log: {out['turn_log']}")
     return 0

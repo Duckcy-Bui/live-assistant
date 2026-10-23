@@ -53,8 +53,9 @@ def test_never_outputs_text(capsys):
 def test_sessions_do_not_mix_turns_and_set_start_mode():
     """Nối lại = phiên mới, số lượt đếm lại từ 1: utterance của lượt 2 phiên 1 không được tính cho lượt 2 phiên 2.
     Mốc session_start đặt chế độ lúc đầu phiên."""
-    r = E.classify(E.load_marks(FX / 'trace-2-phien.jsonl'))
-    assert r['so_phien'] == 2
+    marks = E.load_marks(FX / 'trace-2-phien.jsonl')
+    r = E.classify(marks)
+    assert E.dem_phien(marks) == 2 and 'so_phien' not in r
     assert (r['tai_nghe']['dang_phat'], r['tai_nghe']['that_dang_phat'], r['tai_nghe']['gia_dang_phat']) == (1, 1, 0)
     assert (r['loa']['duoi_vong'], r['loa']['gia_duoi_vong']) == (1, 1)
     assert r['loa']['ly_do_gia'] == {'khong_co_utterance': 1}
@@ -73,4 +74,40 @@ def test_voice_session_writes_session_start_and_creates_trace_dir(tmp_path):
     asyncio.run(go())
     first = json.loads(path.read_text(encoding='utf-8').splitlines()[0])
     assert first['mark'] == 'session_start' and first['half_duplex'] is True
-    assert E.classify(E.load_marks(path)) == {'so_phien': 1}
+    assert E.dem_phien(E.load_marks(path)) == 1 and E.classify(E.load_marks(path)) == {}
+    import stat
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600, 'trace như log riêng: 0600'
+    assert stat.S_IMODE(path.parent.stat().st_mode) == 0o700
+
+
+def test_cli_text_and_json_on_two_session_trace(capsys):
+    """Review la-qa P2: bản in chữ trên trace có session_start không được TypeError."""
+    assert E.main([str(FX / 'trace-2-phien.jsonl')]) == 0
+    out = capsys.readouterr().out
+    assert 'số phiên (mốc session_start): 2' in out and 'tai_nghe:' in out and 'loa:' in out
+    assert E.main([str(FX / 'trace-2-phien.jsonl'), '--json']) == 0
+    d = json.loads(capsys.readouterr().out)
+    assert d['so_phien'] == 2 and set(d['theo_che_do']) == {'tai_nghe', 'loa'}
+
+
+def test_barge_in_while_thinking_without_audio_is_not_echo():
+    """Review la-qa P2: voice đặt barge_in=true cả khi state thinking (chưa có tiếng). Không có tts đang phát thì không
+    thể là tiếng loa vọng: tính 'im', không phải 'dang_phat'."""
+    marks = [{'t_ms': 0.0, 'mark': 'session_start', 'half_duplex': False},
+             {'t_ms': 100.0, 'mark': 'speech_start', 'barge_in': True, 'turn': 2}]
+    r = E.classify(marks)['tai_nghe']
+    assert (r['dang_phat'], r['im'], r['gia_dang_phat'], r['barge_in_mark'], r['loa_phat_s']) == (0, 1, 0, 1, 0.0)
+    assert r['ti_le_gia'] is None
+
+
+def test_existing_loose_trace_file_is_tightened(tmp_path):
+    import os
+    import stat
+    from server.voice.session import _open_trace
+    p = tmp_path / 't.jsonl'
+    p.write_text('', encoding='utf-8')
+    os.chmod(p, 0o644)
+    f = _open_trace(str(p))
+    f.write('{}\n')
+    f.close()
+    assert stat.S_IMODE(p.stat().st_mode) == 0o600
