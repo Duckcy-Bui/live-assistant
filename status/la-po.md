@@ -274,3 +274,5 @@
 - 2026-10-23 16:00:31 +0700 — BẮT ĐẦU cập nhật docs theo bàn giao QA T5.89 90d086b71688cb12e9d769db399ff725a13fc306: đọc README, điền lệnh mẫu và exit/scope/7 nhóm lý do; chưa chạy tool trên nguồn thật hoặc coi đã gộp. Soát chữ T5.83 vẫn chờ hash frontend. 0đ.
 
 - 2026-10-23 16:02:51 +0700 — XONG cập nhật lệnh QA T5.89: 8ae9866910fb1076f6edf614ec85bce673616079, chỉ g2-retake bước 11/g2-result mục 8. Theo README90d086b: lệnh snapshot/SHA/SID/since/cohort, exit0 sạch ở snapshot/3BLOCKED/2invalid, 7 nhóm lý do, NULL UNASSIGNED chặn, trước baseline riêng. Thay placeholder cũ, vẫn chờ lead gộp/kiểm trước dùng. Số mới UNRUN/buổi cũ nguyên; diffcheck đạt/worktree sạch, 0đ, không chạy tool/test/API/app/GPU/Firefox.
+
+- 2026-10-23 16:10:20 +0700 — BẮT ĐẦU docs lead 16:08: thay mô tả kiro mặc định bằng Claude Code; kiro là dự phòng khi hết quota, handoff đầy đủ/resume đúng phiên Claude cũ; timer nhắc tạm. 3757abb không gộp; hash mới riêng. Bước 11 8ae9866 đã lên main theo lead, soát chữ T5.83 vẫn chờ frontend.

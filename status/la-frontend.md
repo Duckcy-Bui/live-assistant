@@ -161,3 +161,5 @@
 2026-10-23 14:51 CHUYỂN kiro-cli: mọi worktree sạch; T5.78 HEAD 336528e (JS 100, ws 110/110, a11y 20/20) chờ gửi lead; kế tiếp T5.83, T5.86; handoff đã cập nhật.
 2026-10-23 14:53 chuyển sang kiro-cli, đã đọc handoff, tiếp tục T5.78 (gửi lead 336528e) rồi T5.83.
 2026-10-23 15:01 T5.78 gửi lead 336528e (JS 100, ws 110/110, a11y 20/20). T5.86: đã xác nhận shape candidate_ref với la-brain (neo = khung trả frame_request observe đầu của bộ ba; frame_meta req_id 0); làm sau T5.83.
+2026-10-23 16:08 về lại phiên Claude. T5.83 HEAD 93bcd14 (cùng cây với dac0a3f, chỉ đổi message): chạy lại JS 113, app 161. Báo lead; kế tiếp T5.86 phần app/trang.
+2026-10-23 16:08 bắt đầu T5.86 phần app/trang (neo candidate, OBS_META 3 trường, frame_meta req_id 0) nhánh la-frontend-t5.86.

@@ -295,3 +295,4 @@
 - 16:06 chuyển ngược: la-voice/la-frontend resume phiên Claude cũ (3b9dec83, 867faf37) + đọc handoff kiro; la-lead về w1:pH (kiro lead kẹt 'model claude-opus-5.5 not available', đã /quit, đóng w3:p8); sessions.json về claude; cron 10 phút đặt lại. Timer la-lead-nhac vẫn chạy.
 - 16:08 gộp T5.89 qa 90d086b + po docs 8ae9866; bỏ 3757abb (kiro, lỗi thời). Brain gửi T5.85-g2 9596b5d (bật cờ) + T5.87 4492752 → voice review, qa checklist.
 - 16:08 voice: T5.85-g2 9596b5d ĐẠT (brain 370 +330, off-equiv equal). Rủi ro chấp nhận: pool đầy _abort chờ ≤1 s trên đường người dùng. Bật cờ chỉ sau probe có GO.
+- 16:10 gộp T5.83 → 9513d33, T5.87 → f0c037a. Voice review T5.83 riêng tư/luồng; frontend smoke lại + T5.86 trang.

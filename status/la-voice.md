@@ -210,3 +210,5 @@
 2026-10-23 15:40 bắt đầu kiểm lại bản sửa T5.85 9596b5d (la-brain, nhánh la-brain-t5.85-g2, cờ bật cho G2 bù) theo 4 điểm thấp đã báo 15:29; CPU worktree tạm
 2026-10-23 16:06 về lại phiên Claude (la-lead 16:06); làm tiếp kiểm lại T5.85 9596b5d (dở từ 15:40)
 2026-10-23 16:07 kiểm lại T5.85 9596b5d xong: ĐẠT (1 và 3 đã sửa, 2 và 4 đã ghi trong tài liệu); brain 370+330 subtest, plan 42+50, off-eq equal; lưu ý cờ bật trong config.toml nhánh ứng viên; đã báo la-lead (w1:pH) và la-brain
+2026-10-23 16:08 T5.85-g2 bổ sung theo 5 ý la-lead 16:08: đạt cả 5, off-eq 13/13; bắt đầu review T5.87 (3193e1e, 562b90e, 4492752)
+2026-10-23 16:09 review T5.87 (562b90e→3193e1e→4492752) xong: ĐẠT, cao 0 vừa 0 thấp 4; ops 100+25 subtest; không chạy --check-live; đã báo la-lead và la-brain

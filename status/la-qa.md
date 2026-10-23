@@ -289,3 +289,5 @@
 2026-10-23T15:59:25+07:00 — T5.89 xong phần QA/chờreview: 90d086b71688cb12e9d769db399ff725a13fc306;37testCPU PASS0,078s, ledgerRO/WAL/hash/NULLcohort/scope/unknown1ID/deadlinemetadata. Đãgửi lead/POhash+lệnhmẫu; khôngnguồnthật/API/GPU.
 
 2026-10-23T16:07:33+07:00 — T5.89 xác nhận lại theo lead16:06: git rev-parse HEAD=90d086b71688cb12e9d769db399ff725a13fc306; đãxongoffline37testPASS, khôngchạylại. Đãgửilạihash/lệnhđúngtênla-leadsaukhivềClaude; tracked sạch/.scratchcũ. Chờreview/gộp/GOnguồnthật.
+
+2026-10-23T16:08:59+07:00 — Bắt đầu review checklistQA T5.85-g2 pin9596b5d so với drain_check90d086b. T5.89đãleadgộp/37testpass;T5.83chờfrontend. Chỉsource/fixtureCPU, khôngAPI/GPU/app.
