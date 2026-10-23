@@ -376,3 +376,5 @@
 - 2026-10-23T22:33:47.991326+07:00 — ACTIVE T570 review toànnhánhf7f6e37 từf0994c2,CPU-only:2P2đãbáosớm(CtrlCcha khôngstopcon;coreledgerngoàipinbytecùngHEADlọt). BrainxácnhậnCtrlC,đangfix;CLIFalse/khôngGO. Trace032reviewĐẠT2a613494,14unit+5probe. TestTTSWIPd0c893060 REDchờreview4fa46d0SAUT570theolead22:29.
 
 - 2026-10-23T22:50:23.494626+07:00 — DONE review4fa46d0+reader(c):4691bf5bceae14efdac5923e1aad364e754374a8 (+WIPtests d0c8930 cần lấy cùng);producer54test+7sub/3,88s;reader+drain+wrapper93PASS1,378s;fixtureproducerthật→readerPASSunknown10giữ/costdedup;crossArmLedger655giữbucket/subtotalnền40/tổng90PASS. KhôngAPI/GPU/adb/dữliệuthật;T570review5901cc5 ĐẠTCPUgiữCLIFalse.
+
+- 2026-10-23T23:05:50.993276+07:00 — START reviewAndroid source/vector bce37132a73057f6920bb2e0baaf5751fbcc11e6, oracle3b0495e4/36vector; chỉCPUcheckoutghim,khôngAPI/GPU/key/ADB/dataG2. Kiểmgiá/ledger/prompt/đốisoát/GOquota5000ngày+7000giờ vàSHA/determinism;khôngKotlin/runtimeacceptance.

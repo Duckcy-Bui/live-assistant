@@ -219,3 +219,4 @@
 2026-10-23 22:40 A2 màn hình chờ slot máy: A06 đang giao la-voice (A2 giọng); không adb tới khi lead báo trả máy
 2026-10-23 22:41 A2: xếp lượt máy SAU la-voice (cùng package, cài sau khi voice kéo xong kết quả); sau cả hai lượt ghép 40471fb vào la-android
 2026-10-23 22:45 L-59 cài A06: APK build sạch từ la-android 536616c (22.223.711 byte), adb install -r vn.live.assistant; appops SYSTEM_ALERT_WINDOW allow (chỉ app này)
+2026-10-23 23:07 A2 màn hình: A06 mất kết nối adb khoảng 23:06; chưa có số đo (service chưa bắt đầu); hỏi lead
