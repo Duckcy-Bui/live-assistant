@@ -149,7 +149,7 @@ async function chiaSe() {
   const st = track.getSettings();
   const ln = loaiNguon(st);   // lead 16:30: displaySurface, thiếu thì mediaSource của Firefox
   $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${chuLoaiNguon(ln)}`;
-  veNhacNguon(ln.loai);
+  veNhacNguon(ln);
   $('mh-con-tro').textContent = { always: 'Luôn hiện', motion: 'Hiện khi di chuyển', never: 'Không hiện' }[st.cursor]
     ?? 'Trình duyệt chưa báo; kiểm tra ảnh xem trước';
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
@@ -231,9 +231,10 @@ async function kiemConTro() {
   }
 }
 
-// T5.78 (ui-copy 24): nhắc khi nguồn hiện tại là cả màn hình; không chặn, không tự đổi nguồn. null = dọn lời nhắc.
-function veNhacNguon(loai) {
-  const chu = nhacNguon(loai);
+// T5.78 (ui-copy 24): nhắc khi nguồn hiện tại là cả màn hình; mediaSource 'screen' thì nhắc chung (lead 16:39). Không chặn,
+// không tự đổi nguồn. null = dọn lời nhắc.
+function veNhacNguon(ln) {
+  const chu = nhacNguon(ln);
   $('nhac-nguon').textContent = chu ?? '';
   $('nhac-nguon').hidden = !chu;
 }
@@ -1589,7 +1590,7 @@ window.__laDieuKhien = {
     const ln = loaiNguon(st);
     mh.thuLoaiNguon = true;
     mh.nguon = { ...mh.nguon, displaySurface: st.displaySurface ?? null, mediaSource: st.mediaSource ?? null, loai: ln.loai, loaiTu: ln.tu };
-    veNhacNguon(ln.loai);
+    veNhacNguon(ln);
     veTheG2();
   },
 };
