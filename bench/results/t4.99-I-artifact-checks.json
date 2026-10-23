@@ -1,0 +1,160 @@
+{
+  "mode": "offline_artifact_integrity_only",
+  "checks": [
+    {
+      "name": "guidance: đủ ca/prelude/phiên mới",
+      "pass": true
+    },
+    {
+      "name": "guidance: không lỗi/UNRUN/mất audio",
+      "pass": true
+    },
+    {
+      "name": "guidance: ACK đủ, seg_status played",
+      "pass": true
+    },
+    {
+      "name": "guidance: nguồn sạch/pin đúng",
+      "pass": true
+    },
+    {
+      "name": "guidance: settings không override",
+      "pass": true
+    },
+    {
+      "name": "guidance: coral/JPEG90/fresh/cap",
+      "pass": true
+    },
+    {
+      "name": "guidance: cấu hình H disabled/max160/giá T4.96",
+      "pass": true
+    },
+    {
+      "name": "guidance: actual model/group đúng mọi HTTP attempt",
+      "pass": true
+    },
+    {
+      "name": "guidance: header/TTFT thiếu được ghi null, timeout giữ unknown",
+      "pass": true
+    },
+    {
+      "name": "guidance: drain xong trước shutdown",
+      "pass": true
+    },
+    {
+      "name": "guidance: cleanup PID/socket/8770/GPU",
+      "pass": true
+    },
+    {
+      "name": "guidance: first5 tự canh, không đạt ngưỡng dừng",
+      "pass": true
+    },
+    {
+      "name": "guidance: fallback được ghi đúng log, không Gemini",
+      "pass": true
+    },
+    {
+      "name": "guidance: shop dưới trần/ngày không đổi",
+      "pass": true
+    },
+    {
+      "name": "guidance: unknown delta giữ đúng snapshot, diff không làm đẹp",
+      "pass": true
+    },
+    {
+      "name": "guidance: request timeout đã gửi không coi cost null là 0",
+      "pass": true
+    },
+    {
+      "name": "guidance: raw trace/log khớp byte pin",
+      "pass": true
+    },
+    {
+      "name": "limits: đủ ca/prelude/phiên mới",
+      "pass": true
+    },
+    {
+      "name": "limits: không lỗi/UNRUN/mất audio",
+      "pass": true
+    },
+    {
+      "name": "limits: ACK đủ, seg_status played",
+      "pass": true
+    },
+    {
+      "name": "limits: nguồn sạch/pin đúng",
+      "pass": true
+    },
+    {
+      "name": "limits: settings không override",
+      "pass": true
+    },
+    {
+      "name": "limits: coral/JPEG90/fresh/cap",
+      "pass": true
+    },
+    {
+      "name": "limits: cấu hình H disabled/max160/giá T4.96",
+      "pass": true
+    },
+    {
+      "name": "limits: actual model/group đúng mọi HTTP attempt",
+      "pass": true
+    },
+    {
+      "name": "limits: header/TTFT thiếu được ghi null, timeout giữ unknown",
+      "pass": true
+    },
+    {
+      "name": "limits: drain xong trước shutdown",
+      "pass": true
+    },
+    {
+      "name": "limits: cleanup PID/socket/8770/GPU",
+      "pass": true
+    },
+    {
+      "name": "limits: first5 tự canh, không đạt ngưỡng dừng",
+      "pass": true
+    },
+    {
+      "name": "limits: fallback được ghi đúng log, không Gemini",
+      "pass": true
+    },
+    {
+      "name": "limits: shop dưới trần/ngày không đổi",
+      "pass": true
+    },
+    {
+      "name": "limits: unknown delta giữ đúng snapshot, diff không làm đẹp",
+      "pass": true
+    },
+    {
+      "name": "limits: request timeout đã gửi không coi cost null là 0",
+      "pass": true
+    },
+    {
+      "name": "limits: raw trace/log khớp byte pin",
+      "pass": true
+    },
+    {
+      "name": "L01 không chia sẻ/không frame",
+      "pass": true
+    },
+    {
+      "name": "L02 chỉ A đã gửi/B tại trang/paused",
+      "pass": true
+    },
+    {
+      "name": "L03 nối lại chưa frame, nhìn tắt",
+      "pass": true
+    },
+    {
+      "name": "hai lệnh nghĩ kỹ nhận đúng, actual heavy Haiku",
+      "pass": true
+    }
+  ],
+  "passed": 38,
+  "total": 38,
+  "acceptance": "UNASSESSED; within_10pct trong diff riêng, la-po chấm nội dung"
+}
