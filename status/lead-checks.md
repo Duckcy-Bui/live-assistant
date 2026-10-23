@@ -400,3 +400,4 @@
 - 17:59 gộp po rà R08 7155a49; còn frontend truyền privacy + voice đổi câu fallback.
 - 18:00 gộp brain bằng chứng M1 f05bf4c.
 - 18:01 voice T5.97 b49b699 xong (smoke-mini 26/26); qa review; frontend nối.
+- 18:02 gộp qa T5.96 report 542c6cc → 459f8fc: 6 pha headless PASS, rect min 61×44, Tab 10 chu kỳ, CSS 28/28.

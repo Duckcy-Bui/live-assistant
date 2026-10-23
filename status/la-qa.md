@@ -323,3 +323,5 @@
 2026-10-23T17:49:13+07:00 — T5.94 71a89094571bb91d49c52a01c184c947776cbc94 ĐẠT source+CPU:19unitPASS51,73ms+10nhómprobe/remaining[]. ACKcmd+nhãnngắt đã đóng; reporthash gitrevparse0a388ecbcf150f02895ae9cba60f61e57209d502. Đã gửi lead/voice/frontend/PO; chưa Firefox/runtime,không GPU/cổng/API.
 
 2026-10-23T17:51:34+07:00 — Bắt đầu T5.96 scan source/CSS trên detached b1342273c3507695d70c0744a59306ae0449e151 theo lead17:51. Chỉ CPU, không Firefox/cổng/GPU/API. checkStyleCss chạy trực tiếp; scanUiRedesign cần DOM, sẽ tách rõ source/model và rect thật UNRUN.
+
+2026-10-23T18:01:58+07:00 — T5.96 xong542c6ccef70a6b4e92be0f7bc3e6199f35149dea:42unitPASS/28CSSpairsPASS/6phaseFirefoxheadlessfakePASS/10TabcyclesPASS,min61,25×44. Cleanup8770+8778trống,khôngGPU/API. Nhận reviewT5.97 b49b699 theo lead18:01, chỉ source+unitCPU trước, không tựmởruntimekhác.
