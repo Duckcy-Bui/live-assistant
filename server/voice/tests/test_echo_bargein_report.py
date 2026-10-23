@@ -179,3 +179,50 @@ def test_open_trace_new_parent_dirs_are_0700(tmp_path):
     for d in (tmp_path / 'a', tmp_path / 'a' / 'b', tmp_path / 'a' / 'b' / 'c'):
         assert stat.S_IMODE(d.stat().st_mode) == 0o700, d
     assert stat.S_IMODE(tmp_path.stat().st_mode) == 0o755, 'thư mục có sẵn không bị đổi quyền'
+
+
+def test_trace_io_errors_never_break_voice_session(tmp_path, monkeypatch, caplog):
+    """Review la-qa (697609a): lỗi mkdir (PermissionError) và FIFO không có reader không được làm hỏng/treo phiên voice;
+    log chỉ có loại lỗi, không có đường dẫn."""
+    import asyncio
+    import os
+    import threading
+    from pathlib import Path
+    import pytest
+    from server.voice.session import _open_trace
+    from server.voice.tests.test_session import Rig
+    # 1) mkdir lỗi quyền
+    def cam(self, *a, **k):
+        raise PermissionError('denied')
+    monkeypatch.setattr(Path, 'mkdir', cam)
+    p = tmp_path / 'moi' / 't.jsonl'
+    with pytest.raises(ValueError, match='PermissionError'):
+        _open_trace(str(p))
+
+    async def go(path):
+        r = Rig(vad_trace_path=str(path))
+        s = r.make()
+        tr = s._trace
+        await s.close()
+        return tr
+    assert asyncio.run(go(p)) is None
+    monkeypatch.undo()
+    # 2) FIFO không có reader: báo lỗi ngay, không treo
+    fifo = tmp_path / 'fifo.jsonl'
+    os.mkfifo(fifo)
+    kq = {}
+    th = threading.Thread(target=lambda: kq.update(r=_try(_open_trace, str(fifo))), daemon=True)
+    th.start()
+    th.join(2)
+    assert not th.is_alive(), 'mở FIFO bị treo'
+    assert isinstance(kq['r'], ValueError)
+    assert asyncio.run(go(fifo)) is None
+    assert all(str(tmp_path) not in m for m in caplog.messages), 'log không chứa đường dẫn'
+    assert sum('tắt vad_trace' in m for m in caplog.messages) >= 2
+
+
+def _try(f, *a):
+    try:
+        return f(*a)
+    except Exception as e:  # noqa: BLE001
+        return e
