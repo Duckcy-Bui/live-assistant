@@ -185,6 +185,32 @@ def _numbers(t: str) -> str:
     return t
 
 
+_ABBR_SPOKEN = [
+    (re.compile(r'\b(?:TP|Tp)\.?\s*HCM\b'), 'thành phố Hồ Chí Minh'),
+    (re.compile(r'\bHCM\b'), 'Hồ Chí Minh'),
+    (re.compile(r'\b(?:TP|Tp)\.(?=\s)'), 'thành phố'),
+    (re.compile(r'\bPGS\.(?=\s)'), 'phó giáo sư'),
+    (re.compile(r'\bGS\.(?=\s)'), 'giáo sư'),
+    (re.compile(r'\bThS\.(?=\s)'), 'thạc sĩ'),
+    (re.compile(r'\bTS\.(?=\s)'), 'tiến sĩ'),
+    (re.compile(r'\bBS\.(?=\s)'), 'bác sĩ'),
+    (re.compile(r'\b[Vv][Dd][.:](?=\s)'), 'ví dụ'),
+]
+_VV = re.compile(r'(?<![\w.])(?:v\.v|etc)\.?(?![\w])')
+
+
+def _abbr(t: str) -> str:
+    """T5.77: viết tắt hay gặp đọc thành chữ ("TP. HCM" -> thành phố Hồ Chí Minh, "v.v." -> vân vân). "v.v." giữa câu
+    (chữ sau viết thường) bỏ dấu chấm để không ngắt hơi; cuối câu giữ dấu chấm."""
+    for rx, say in _ABBR_SPOKEN:
+        t = rx.sub(say, t)
+
+    def vv(m):
+        rest = m.string[m.end():].lstrip()
+        return 'vân vân.' if m.group(0).endswith('.') and not rest[:1].islower() else 'vân vân'
+    return _VV.sub(vv, t)
+
+
 def for_tts(text: str) -> str:
     """Chữ để ĐỌC (chữ hiện trên trang giữ nguyên): bỏ ký hiệu markdown, thay khối code, URL chỉ đọc tên máy (IP đọc
     từng cụm, cổng đọc từng chữ số), bỏ ngoặc kép, tên tệp/đường dẫn/cờ lệnh đọc bằng chữ, số/tiền/đơn vị/giờ đọc
@@ -200,6 +226,7 @@ def for_tts(text: str) -> str:
     t = _QUOTES.sub('', t)
     for k, v in _SYMBOLS.items():
         t = t.replace(k, v)
+    t = _abbr(t)
     t = _SHORTCUT.sub(lambda m: ' '.join(_KEYS.get(x.strip().lower(), x.strip())
                                          for x in (m.group(1) + m.group(2)).split('+')), t)   # Ctrl+S -> Control S
     t = re.sub(r'\s*—\s*|(?<=[^\W\d_])–(?=[^\W\d_])|\s+–\s+(?!\d)', ', ', t)          # gạch dài: ngắt hơi
@@ -221,6 +248,30 @@ def for_tts(text: str) -> str:
 CAP_COMMA_MIN = 15   # khi phải cắt câu đầu cho ngắn: dấu phẩy chỉ dùng nếu phần trước đủ dài (không cắt "Ừ,")
 _END = '.!?…;'
 _CLOSERS = '"\')]}”’»'
+# T5.77: dấu chấm sau các chữ này không phải hết câu.
+_ABBR_KEEP = {'tp', 'ts', 'ths', 'pgs', 'gs', 'bs', 'ks', 'mr', 'mrs', 'dr'}   # đứng trước tên: không bao giờ cắt
+_ABBR_SOFT = {'v.v', 'vd', 'etc', 'e.g', 'i.e'}     # cắt chỉ khi chữ sau viết hoa hoặc xuống dòng (hết câu thật)
+_LABELS = {'bước', 'mục', 'phần', 'câu', 'điều', 'ý', 'cách', 'bài', 'chương', 'lần', 'phương', 'step', 'option'}
+LONG_TOKEN = 20      # T5.77: từ dài cỡ này (URL, đường dẫn) vắt qua trần câu đầu thì không để đoạn đầu chỉ còn phần trước
+
+
+def _dot_kind(b: str, i: int) -> str | None:
+    """Dấu chấm ở b[i] (theo sau là khoảng trắng): 'keep' = không cắt (TP., TS., "Bước 1.", "1." đầu dòng), 'soft' =
+    cắt chỉ khi chữ sau viết hoa (v.v., vd.), None = dấu kết câu bình thường."""
+    start = max(b.rfind(' ', 0, i), b.rfind('\n', 0, i)) + 1
+    tok = b[start:i].lstrip('(')
+    low = tok.lower()
+    if low in _ABBR_KEEP:
+        return 'keep'
+    if low in _ABBR_SOFT:
+        return 'soft'
+    if tok.isdigit() and len(tok) <= 3:
+        before = b[:start].rstrip(' ')
+        if not before or before.endswith('\n'):
+            return 'keep'                                  # "1." đầu dòng / đầu đoạn: dấu danh sách
+        if before.split()[-1].lower() in _LABELS:
+            return 'keep'                                  # "Bước 1.", "Mục 2."
+    return None
 
 
 def _space_before(text: str, end: int) -> int:
@@ -247,6 +298,8 @@ class SentenceSplitter:
       ≥ CAP_COMMA_MIN ký tự). T4.59: không có dấu phẩy thì KHÔNG cắt giữa cụm từ ("trạng ‖ thái") mà chờ hết câu,
       trừ khi câu dài quá 2 × first_max_chars: khi đó mới cắt ở ranh giới từ trong giới hạn. VieNeu (L-37) ra byte
       đầu ~0,11 s bất kể độ dài; trần này chỉ còn giúp khi rơi xuống shop.
+    - T5.77: không cắt sau viết tắt đứng trước tên (TP., TS.…), sau "Bước 1."/"Mục 2." hay "1." đầu dòng; "v.v."/"vd."
+      chỉ là hết câu khi chữ sau viết hoa. Cắt cứng không để đoạn đầu chỉ còn vài chữ trước một URL dài.
     """
 
     def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200, first_max_chars: int | None = None):
@@ -281,6 +334,12 @@ class SentenceSplitter:
             k = self.buf.find(', ', lim, hard)            # câu quá dài: dấu phẩy đầu tiên sau trần, trước 2 × trần
             if k >= 0:
                 return k + 1
+            s0 = self.buf.rfind(' ', 0, lim) + 1          # đầu từ chứa ký tự thứ lim
+            e0 = self.buf.find(' ', lim)
+            if len(self.buf[:s0].strip()) < CAP_COMMA_MIN and (e0 < 0 or e0 - s0 >= LONG_TOKEN):
+                # T5.77: URL/đường dẫn dài vắt qua trần mà phần trước quá ngắn ("Tài liệu ở"): cắt SAU từ đó (for_tts
+                # chỉ đọc tên miền), không cắt trong nó; chưa thấy hết từ thì chờ
+                return e0 if e0 > 0 else None
             k = _space_before(head, len(head))
             return k if k > 0 else lim
         return cut
@@ -295,6 +354,17 @@ class SentenceSplitter:
                 while j < len(b) and (b[j] in _END or b[j] in _CLOSERS):
                     j += 1
                 if j < len(b) and b[j].isspace():
+                    kind = _dot_kind(b, i) if ch == '.' and j == i + 1 else None
+                    if kind == 'keep':
+                        continue
+                    if kind == 'soft':
+                        k = j
+                        while k < len(b) and b[k] == ' ':
+                            k += 1
+                        if k >= len(b):
+                            return None  # chưa biết chữ sau viết hoa hay thường: chờ thêm
+                        if b[k] != '\n' and not b[k].isupper():
+                            continue
                     return j
                 if j >= len(b):
                     return None  # chưa biết ký tự sau: chờ thêm

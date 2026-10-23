@@ -22,15 +22,39 @@ def cut(text: str, step: int | None = None) -> list[str]:
 
 # (mã, chữ brain viết, đoạn đầu mong đợi, for_tts của đoạn đầu)
 CASES = [
-    # HIỆN TRẠNG: "1." + khoảng trắng là dấu kết câu -> đoạn đầu rất ngắn, đọc đúng "Bước một."
+    # T5.77: "Bước 1." là nhãn, không phải hết câu (trước: đoạn riêng "Bước 1."). Câu > 60 ký tự, không dấu phẩy,
+    # ≤ 120: chờ hết câu
     ('buoc_1', 'Bước 1. Mở terminal rồi chạy lệnh cài đặt cho dự án này nhé. Bước 2. Kiểm tra lại.',
-     'Bước 1.', 'Bước một.'),
-    # HIỆN TRẠNG: "TP." bị coi là hết câu, "HCM" sang đoạn sau
+     'Bước 1. Mở terminal rồi chạy lệnh cài đặt cho dự án này nhé.',
+     'Bước một. Mở terminal rồi chạy lệnh cài đặt cho dự án này nhé.'),
+    # T5.77: "TP." đứng trước tên, không cắt; đọc "thành phố Hồ Chí Minh" (trước: đoạn "Văn phòng ở TP.")
     ('tp_hcm', 'Văn phòng ở TP. HCM mở cửa từ tám giờ sáng tới năm giờ chiều mỗi ngày. Bạn ghé nhé.',
-     'Văn phòng ở TP.', 'Văn phòng ở TP.'),
-    # HIỆN TRẠNG: cắt sau "v.v." và đọc "v chấm v" (chưa đọc thành "vân vân")
+     'Văn phòng ở TP. HCM mở cửa từ tám giờ sáng tới năm giờ chiều mỗi ngày.',
+     'Văn phòng ở thành phố Hồ Chí Minh mở cửa từ tám giờ sáng tới năm giờ chiều mỗi ngày.'),
+    # T5.77: "v.v." giữa câu (chữ sau viết thường) không cắt; câu thành > 60 ký tự nên cắt ở dấu phẩy trong 60 ký tự
+    # có phần trước ≥ 15 (luật L-29 cũ). Trước: cắt sau "v.v." và đọc "v chấm v".
     ('v_v', 'Bạn cần cài Python, Node, Git v.v. trước khi chạy dự án này trên máy mới. Rồi chạy test.',
-     'Bạn cần cài Python, Node, Git v.v.', 'Bạn cần cài Python, Node, Git v chấm v.'),
+     'Bạn cần cài Python, Node,', 'Bạn cần cài Python, Node,'),
+    # T5.77: "v.v." cuối câu (chữ sau viết hoa) vẫn là hết câu; đọc "vân vân"
+    ('v_v_cuoi', 'Bạn cần cài Python, Node, Git v.v. Sau đó chạy test là xong nhé bạn.',
+     'Bạn cần cài Python, Node, Git v.v.', 'Bạn cần cài Python, Node, Git vân vân.'),
+    ('v_v_giua_doc', 'Cài Git v.v. trước khi chạy.', 'Cài Git v.v. trước khi chạy.', 'Cài Git vân vân trước khi chạy.'),
+    ('tp_lien', 'Văn phòng ở TP.HCM mở cửa từ tám giờ sáng. Bạn ghé nhé.', 'Văn phòng ở TP.HCM mở cửa từ tám giờ sáng.',
+     'Văn phòng ở thành phố Hồ Chí Minh mở cửa từ tám giờ sáng.'),
+    ('hoc_vi', 'Gặp TS. Nguyễn Văn An ở phòng họp lúc chín giờ sáng mai nhé. Nhớ đến sớm.',
+     'Gặp TS. Nguyễn Văn An ở phòng họp lúc chín giờ sáng mai nhé.',
+     'Gặp tiến sĩ Nguyễn Văn An ở phòng họp lúc chín giờ sáng mai nhé.'),
+    ('muc_2', 'Mục 2. Cấu hình cổng mạng cho máy chủ trước khi chạy nhé bạn. Xong rồi.',
+     'Mục 2. Cấu hình cổng mạng cho máy chủ trước khi chạy nhé bạn.',
+     'Mục hai. Cấu hình cổng mạng cho máy chủ trước khi chạy nhé bạn.'),
+    # danh sách đánh số ở đầu dòng: "1." không thành đoạn riêng đọc "một."; for_tts bỏ dấu đầu dòng
+    ('ds_danh_so', '1. Mở terminal rồi chạy lệnh cài đặt.\n2. Kiểm tra lại.',
+     '1. Mở terminal rồi chạy lệnh cài đặt.', 'Mở terminal rồi chạy lệnh cài đặt.'),
+    # số cuối câu thật vẫn là hết câu
+    ('so_cuoi_cau', 'Tổng số lỗi hôm nay là 15. Bạn kiểm tra lại giúp mình nhé.',
+     'Tổng số lỗi hôm nay là 15.', 'Tổng số lỗi hôm nay là mười lăm.'),
+    ('ms_cuoi_cau', 'Độ trễ đo được là 300 ms. Bạn thấy ổn không?', 'Độ trễ đo được là 300 ms.',
+     'Độ trễ đo được là ba trăm mi li giây.'),
     # dấu phẩy thập phân không có khoảng trắng sau: không cắt
     ('thap_phan', 'Tỉ lệ lỗi hiện là 1,5 phần trăm, thấp hơn tuần trước khá nhiều đấy bạn ạ. Tốt rồi.',
      'Tỉ lệ lỗi hiện là 1,5 phần trăm,', 'Tỉ lệ lỗi hiện là một phẩy năm phần trăm,'),
@@ -73,10 +97,15 @@ CASES = [
      'Ở đó có ví dụ.',
      'Bạn mở https://docs.python.org/3/library/asyncio.html để xem phần hướng dẫn về vòng lặp sự kiện nhé.',
      'Bạn mở docs chấm python chấm o gờ để xem phần hướng dẫn về vòng lặp sự kiện nhé.'),
-    # HIỆN TRẠNG: URL dài hơn 60 ký tự trong câu đầu dài: đoạn đầu chỉ còn phần trước URL
+    # T5.77: URL dài vắt qua ký tự 60 mà phần trước quá ngắn (< 15): cắt sau URL, đọc tên miền (trước: đoạn đầu chỉ
+    # còn "Tài liệu ở")
     ('url_dai', 'Tài liệu ở https://example.com/huong-dan/cai-dat/chi-tiet/phan-mot.html có giải thích kỹ cách cấu hình '
      'biến môi trường cho dự án này đấy bạn. Đọc nhé.',
-     'Tài liệu ở', 'Tài liệu ở'),
+     'Tài liệu ở https://example.com/huong-dan/cai-dat/chi-tiet/phan-mot.html', 'Tài liệu ở example chấm com'),
+    # phần trước URL đủ dài: vẫn cắt trước URL như cũ, không cắt trong URL
+    ('url_dai_truoc_du', 'Bạn xem phần hướng dẫn cài đặt chi tiết ở https://example.com/huong-dan/cai-dat/chi-tiet.html '
+     'có giải thích kỹ cách cấu hình biến môi trường cho dự án đấy bạn. Đọc nhé.',
+     'Bạn xem phần hướng dẫn cài đặt chi tiết ở', 'Bạn xem phần hướng dẫn cài đặt chi tiết ở'),
     # dấu phẩy sớm dưới 25 ký tự: câu ≤ 60 ký tự thì chờ hết câu; câu dài hơn 60 thì cắt ở dấu phẩy cuối trong
     # 60 ký tự nếu phần trước ≥ 15 (CAP_COMMA_MIN)
     ('phay_som_ngan', 'Được, lỗi này dễ thôi. Bạn chạy lại lệnh cài đặt là xong.',
