@@ -92,8 +92,11 @@ def test_wer_session_with_files(tmp_path, manifest):
                                      'initial_prompt = "README, npm install, PATH, VS Code, handleSubmit, commit."\n',
                                      encoding='utf-8')
     out = tmp_path / 'r.json'
+    # Test kiểm luồng file, không kiểm cổng VRAM: chạy cả bộ thì các test GPU trước đã nạp Whisper trong cùng tiến
+    # trình (cache _models), GPU còn < 2600 MiB dù không có ai khác (la-lead 16:19).
     rc = main(['--speaker', 'tts', '--files-dir', str(files), '--tsv', str(tmp_path / 'set.tsv'),
-               '--manifest', str(tmp_path / 'm.toml'), '--out', str(out), '--auto-next-s', '0'])
+               '--manifest', str(tmp_path / 'm.toml'), '--out', str(out), '--auto-next-s', '0',
+               '--min-free-mib', '0'])
     assert rc == 0
     res = json.loads(out.read_text())
     assert res['speaker'] == 'tts' and res['audio_saved'] is False
