@@ -990,3 +990,9 @@ git status --short --branch
 ## 2026-10-24T02:00:43+07:00 — Vòng watchdog, chuẩn bị kiểm reset sau02:12
 - Đọc TASKS/status/handoff và kiểm output: không thay đổi mới; main d10ed78 không đổi, PO sạch. Lead output01:55 còn session limit, reset02:10; chưa đến reset+2phút02:12, không đánh thức sớm. Brain/QA đã xong bàn giao và chờ review, không treo; không giao trùng/test lặp. Giữ các bước ghép/quyền/GO chờ lead và thiết bị sáng; không merge/duyệt/GO/API/GET/A06/adb/GPU. Sau02:12 kiểm output mới trước trả vai; không khôi phục lệnh/GO cũ hoặc tạo timer mới.
 - Đọc handoff lead/voice/frontend mới trước khi nhắn nhận lại việc; chỉ trả vai sau output làm việc mới thật. Các hash pending ở bàn giao00:46:19 và commit POddd613e. Nháp báo cáo sáng39dòng vẫn CHƯA GỬI; không có WIP sản phẩm chưa commit.
+
+## 2026-10-24T02:13:31+07:00 — Kết thúc điều phối dự phòng, nghỉ theo lead02:12
+
+- 2026-10-24T02:13:31+07:00 — XONG và TRẢ VAI điều phối dự phòng: lead có output Working mới sau reset, ô nhập trống; lead xác nhận02:12 nhận lại điều phối. Voice có output02:11, frontend02:12, đã cập nhật quota đã trả lại cả ba. Lead báo đã gộp QA98f2eb9+e518755, checklist8529605+b6a3a5d và UIcopyddd613e; PO không tự gộp/duyệt/GO. Theo lead02:12, PO NGHỈ, không heartbeat hoặc mở việc mới; báo cáo sáng vẫn CHƯA GỬI, lead cập nhật khi chủ dự án dậy. Giữ giới hạn qua đêm API/GET/A06/adb/GPU và không khôi phục GO cũ.
+- Không còn phần làm thay đang chạy: brain và QA đã dừng sau bàn giao, PO không có test/tiến trình nền riêng. Quota đã ghi trả lại dựa trên output mới và xác nhận lead; không chỉ dựa vào giờ reset.
+- Chờ lead giao việc mới; không cần heartbeat, không đánh thức agent khác hoặc tạo timer. File điều phối ở cây chính để lead commit; không có WIP sản phẩm chưa commit. Không cần chạy kiểm/test nào khi nghỉ.
