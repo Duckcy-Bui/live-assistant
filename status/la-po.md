@@ -171,3 +171,5 @@
 - 2026-10-23 11:23:35 +0700 — BẮT ĐẦU duyệt câu chữ T5.44 theo WIP frontend 9c6ea23: mục Model ở thanh trạng thái và câu cảnh báo trần, chỉ đọc source/docs; giữ lệnh lead 11:18, không API/GPU/8770/Firefox/test.
 
 - 2026-10-23 11:24:43 +0700 — XONG duyệt câu chữ T5.44: 981c78d3643c1187c2e452d5c95de96d483c204c, chỉ ui-copy.md mục 20. Giữ nhãn Model, đổi tên cài đặt thành “Theo cài đặt: tên”, thêm ngoặc lượt vừa rồi khi khác; fallback theo nguồn xác nhận. Budget_80/100 nguyên mục 16, mục 19 không đổi. Đọc WIP 9c6ea23: giá trị settings đã lưu không tự chứng minh đã áp. Diff/show/phạm vi/câu cũ đạt, chưa chạy UI; không API/GPU/8770/Firefox/smoke/test nặng, 0đ.
+
+- 2026-10-23 12:12:17 +0700 — TIẾP TỤC T5.46 sau reboot 11:55:37, theo lead 12:11. Đã đọc handoff, worktree sạch tại 981c78d, chưa có nháp T5.46 trên đĩa. Soạn g2-wer-remeasure.md + cập nhật g2-go-no-go; chỉ đọc số WER/ca cần thiết, không chép lời nhận dạng giọng thật vào repo. Giữ máy yên: không API/GPU/8770/Firefox/smoke/test nặng.

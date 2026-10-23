@@ -158,3 +158,4 @@
 - 12:11 reboot 11:55:37 (thử T4.90 thật): la-team.service chạy 11:58–12:07 nhưng BLOCKED cả 6: la-po/la-qa lỗi Codex 'workspace routing discovery timed out' ở pane cũ rồi mở pane mới p6/p7 có cờ; la-brain bị khóa thread (lead fork → 01a1672a); la-voice/la-frontend được herdr mở lại không cờ (lead /exit rồi start lại với launch_args). Cả 5 chạy lại đúng cờ lúc 12:11. G2 hỏi đáp chưa chạy.
 - 12:12 giao la-frontend T5.48 (mốc trang cho đo nói chen GĐ3, offline).
 - 12:12 cron: 5/5 working sau khôi phục (voice T5.45, brain T5.47, po T5.46, qa T5.41, frontend T5.48); G2 hỏi đáp chờ chủ dự án; 8770 tắt.
+- 12:14 gộp T5.45 code cec7227 (42 pass có GPU, 8770 tắt). Doc chờ bỏ bản ghi giọng. Đóng 2 shell chết w3:p1/w3:p5 (la-po/la-qa chạy ở tab t2/t3).

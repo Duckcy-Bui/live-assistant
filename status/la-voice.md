@@ -147,3 +147,4 @@
 - 2026-10-23 11:20 T5.42 WIP bec7aa9: script + tài liệu phương pháp, chạy thử --fake trên CPU đạt; chờ GPU
 - 2026-10-23 11:24 bắt đầu T5.45: phân tích WER giọng thật 16,1% (ảo giác W12/W17, từ kỹ thuật, lỗi đóng pw-record), offline, không GPU
 - 2026-10-23 12:11 sau reboot 11:55: tiếp T5.45 (WIP stt/config/wer_session/tests), máy yên (không GPU/8770/API/Firefox/test nặng)
+- 2026-10-23 12:13 T5.45 xong (13db670); đã báo la-lead. Trả lời la-frontend OK T5.48 (+seg, chuyển timing đã quy đổi cho voice.on_client)

@@ -237,3 +237,5 @@
 2026-10-23T10:30:57+07:00 — XONG T4.102: cdb30374e0f21eebdebe107152ddf9153e7155d0, 68 test offline PASS/43.18s. Runner lưu cost_events, last.tts_text_sent theo session/turn, cost muộn và tin lặp đúng; schema6/unknown riêng. I report12fc9c6 đã ghi số0 do đo nhầm notice. Không API/GPU/GET usage; chờ lead review.
 
 2026-10-23T11:15:16+07:00 — BẮT ĐẦU T5.41 offline theo lead11:14: plan+runner GĐ3 nói chen≤500ms trên VAD→tts_stop→trang dừng, và chi phí≤7000đ/h từ H/I + chuẩn bị phiên30phút sau. Chưa chạy API/GPU/Firefox/server thật; đang đọc contract/mốc và tái dùng harness. Code chỉ bench/tests,coord main.
+
+2026-10-23T12:13:39+07:00 — KHÔI PHỤC sau reboot11:55:37 theo lead12:11: đã đọc handoff/gitstatus. T5.41 còn WIP 3file bench/g3_cost.py,barge_core.mjs,soak_server.py; chưatest/runtime. Giữ máy yên:khôngGPU/8770/API/Firefox/testnặng;GO11:26 không tái dùng. G2 hỏiđáp chưachạy, usage-before11:26 giữlịch sử, chờbaseline+GO mới. Chuẩn bị bảng ghi metadata, đang báo thiếu mốc trong OperationalTrace.
