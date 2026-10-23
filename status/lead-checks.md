@@ -562,3 +562,4 @@
 - 22:35 brain T5.70 6558e86 sửa P2 Ctrl+C (pipe) + PIN2 (ghim code) → qa kiểm lại.
 - 22:35 cron: voice/brain/frontend rảnh → giao A2 Android: frontend MediaProjection+khung nổi; voice STT/TTS trên máy; brain thiết kế port brain sang Kotlin. qa T5.70 6558e86, po L-56/57. adb chưa thấy máy.
 - 22:37 A06 đọc bằng adb: SM-A066B (5G), MT6835/Dimensity 6300, Android 16 API 36, RAM 3,4 GB, 720x1600; android-plan 2b sửa (không phải G85). Auto Blocker chủ dự án đã tắt.
+- 22:38 watchdog báo voice/frontend hết quota: pane đang chạy (esc to interrupt), làm A2 → báo nhầm. Chờ chủ dự án đồng ý cài APK.
