@@ -592,3 +592,5 @@
 - 2026-10-24T03:00:47+07:00 — BẮT ĐẦU kiểm cảnh báo watchdog, không tự nhận dự phòng.
 
 - 2026-10-24T03:01:07+07:00 — XONG kiểm: lead hoạt động02:59, cảnh báo không khớp. Đã ghi lead-checks/handoff, giữ nghỉ/chờ việc mới; không giao trùng hoặc mở test/API/thiết bị.
+
+- 2026-10-24T03:16:08+07:00 — BẮT ĐẦU lead03:15: cập nhật dòng T5.30 TASKS cây chính và after-g2-plan theo cờ tổng đã gộp, mặc định tắt từng phiên/hồ sơ; OBS-A vẫn cần GO riêng. Ghi chú nháp báo cáo sáng, không gửi. Chỉ docs/điều phối, không API/A06/adb/GPU/test runtime.

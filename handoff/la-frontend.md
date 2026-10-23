@@ -12,7 +12,7 @@ Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên
 - Review la-brain a56a659 build.gradle.kts: ĐẠT (đã báo).
 - Sau lượt máy, khi nối brain: pick la-voice 6adae6b (GiaoChuTraLoi, không vào APK sáng, lead 00:05); DieuPhien tách `loi:tra_loi_*` khỏi lỗi giọng đọc (sự kiện + câu la-po riêng); NguonTraLoi thêm loi/lyDo huỷ; client theo phiên, whenComplete luôn post main. la-brain client bb43909 review ĐẠT (thấp: always post; chữ toàn khoảng trắng → frontend coi rỗng; gọi start() ở worker). Câu lỗi: la-po dfe24e4 (android-ui-copy 6.2, đã bỏ NHÁP; 0đ chỉ khi settlement NOT_SENT + FINAL + vnd=0).
 - Build: `cd android && export ANDROID_HOME=$HOME/Android/Sdk JAVA_HOME=$HOME/Android/jdk-21; ./gradlew --no-daemon --offline clean assembleDebug testDebugUnitTest`; quyền: `$ANDROID_HOME/build-tools/35.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk`.
-- Desktop còn treo: T5.86 (la-frontend-t5.86c 7b3c966) chờ gộp sau G2; con trỏ chờ lead quyết (e64a308).
+- Desktop (2026-10-24 03:16:03 +0700): lead 03:15 ĐÃ GỘP T5.86 (b6b85b5) và T5.30/L-41 (db223b3 + la-brain fbcfd74 + 1b256f1) vào main. Worktree la-frontend-t5.86c, la-frontend-g2-co2 có thể dọn khi lead cho. con trỏ chờ lead quyết (e64a308).
 
 ## Đang làm (đọc trước)
 **T5.78 ĐÃ GỘP** (336528e → main 556dc56, lead 15:03).
