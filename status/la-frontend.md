@@ -120,3 +120,4 @@
 2026-10-23 12:30 T5.51 sẵn gộp: la-frontend-g2-batch 9caaf61 (ui-copy 21 áp ở 9caaf61). unit JS 67; pytest app trừ voice_that 111 pass (cổng tạm); smoke-ws 107/107 (8774 headless); smoke-a11y 20/20 (8775 headless). la-voice review đạt, điều kiện: gộp kèm voice 37e1da4+91ea3e2.
 2026-10-23 12:32 Lead gộp T5.44/T5.48/T5.49 lên main 5d03f8b. Nhánh la-frontend đưa về main (giữ bản cũ ở backup/la-frontend-truoc-g2). Đang chờ G2, máy yên.
 2026-10-23 12:36 bắt đầu T5.54 (test đầu-cuối log T5.50 với parser QA bench/owner_turns.py), offline.
+2026-10-23 12:37 T5.54 xong: 60d7ce2 (pytest test_turn_log_qa 2 pass, parser không diagnostics).

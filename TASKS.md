@@ -160,6 +160,9 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.51 | Gom T5.44/T5.48/T5.49 lên nền main, test cổng tạm + smoke headless | la-frontend | 111 pytest, smoke-ws 107/107, a11y 20/20 | done (9caaf61 → main) |
 | T5.52 | Soát g2-owner-session theo main (L-50, log T5.50, WER đo lại, mức thu 50%) | la-po | Docs | done (ce50b69 → main) |
 | T5.53 | Kiểm luật >7 từ/giây trên 252 câu thật/TTS: max 5,52, 0 câu vượt; giữ ngưỡng 7 | la-voice | Báo cáo số | done (a7b5aac → main) |
+| T5.54 | Test đầu-cuối TurnLog → bench/owner_turns.py với AppSession + FakeBrain | la-frontend | pytest | done (60d7ce2 → main 0af8e26) |
+| T5.55 | user-guide cho T5.44/T5.49/T5.50 | la-po | Docs | doing |
+| T5.56 | GĐ4: log sức khoẻ data/logs/health-<ngày>.jsonl (khởi động, phiên, nối lại, inhibit, trần, lỗi) + tổng hợp theo ngày | la-frontend | Test FakeBrain + hash | doing |
 | T4.94 | L-43/L-48/L-49: lần đo H ce59367, Haiku5.5 thường/heavyHaiku4.5, giá Max; 22 guidance cap1000 rồi10 limits cap600, coral/fresh/JPEG90, chốt shop sau shutdown | la-qa + la-po | Báo cáo, trace, đối soát, bài chấm | review 8cf6fee +773c968: đủ32+4prelude/102ACK; guidance1>6s/N02; shop213.122đ ledger229.4143đ; guidance +10.81% chưa đạt,limits−0.01%;cleanup09:36:31;chờ PO/T4.96 |
 | T4.99 | Lần đo I f0794e8: T4.97 + prompt v7, H5.5/H4.5 và giá T4.96; guidance22 cap1000 rồi limits10 cap600, coral/fresh/JPEG90 | la-qa + la-po | Report + JSON + bài chấm | review 12fc9c6 +7292451: 32+4prelude/97ACK;guidance3>6s/limits1;shop312.234đ/ledger353.039đ,unknown40.2553đ;cleanup10:19:15;chờ PO |
 | T4.102 | Sửa runner ghi tin cost và đếm last.tts_text_sent theo websocket4.8/11.1, không đếm notice; thêm test offline, ghi chú trong report I | la-qa | Hash + test pass | review cdb3037: schema6 lưu cost_events, đếm last.tts_text_sent theo phiên/lượt, giữ unknown; 68 test offline pass; report I đã ghi lỗi đo cũ |

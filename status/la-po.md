@@ -183,3 +183,5 @@
 - 2026-10-23 12:25:24 +0700 — BẮT ĐẦU T5.52: rà g2-owner-session.md theo main, sửa model L-50/max240, nguồn log lượt T5.50 cho QA, WER đo lại theo T5.46 và kiểm mức thu50% trước đọc. Chỉ docs, hash riêng; T5.49 đã gộp a41220c. Giữ máy yên, không API/GPU/8770/Firefox/test.
 
 - 2026-10-23 12:30:35 +0700 — XONG T5.52: ce50b69185d8435c53e1db3647bbaf88894cea9c, chỉ g2-owner-session.md. Rà theo main12607c7: thường H5.5/hedge H5.5, nghĩ kỹ H4.5/hedge H4.5, max240/T4.103; bỏ mốc B/T4.60 cũ. Thêm nguồn QA T5.50 turns-<ngày>.jsonl, schema/session_id+turn, mốc muộn/tiền cập nhật cuối không cộng trùng. WER16,09% chưa đạt, dẫn T5.46; kiểm50% trước đọc/capture_volume/hotwords riêng/overall chính thức. Link/scope/khối lệnh/diff/show đạt, không đọc log thực hoặc chạy lệnh/app/test; 0đ, giữ máy yên.
+
+- 2026-10-23 12:37:20 +0700 — BẮT ĐẦU rà trạng thái T5.43 và T5.55: T5.43 có commit 2aa0877 đã gộp 738a153, kiểm lại bảng để chốt TASKS ở cây chính. T5.55 chỉ cập nhật user-guide theo main9130aae: trần tiền/Model, nhắc micro và log T5.50; hash riêng. Không API/GPU/8770/Firefox/test, giữ máy yên.

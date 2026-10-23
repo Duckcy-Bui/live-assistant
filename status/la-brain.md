@@ -192,3 +192,7 @@
 - 2026-10-23T12:19:48+07:00 — Bắt đầu T4.90b: đọc journal reboot và sửa phục hồi Codex/Claude, fork, đăng ký tên; chỉ Herdr giả offline. T5.47 giữ ứng viên, không gộp.
 
 - 2026-10-23T12:34:03+07:00 — T4.90b xong code offline, chờ review 624d4f167cb81a7f7eb0c2af9285ef49ea835fe3 (la-brain-t4.90b). 73 test PASS0,070s dưới guard cấm Herdr/process/mạng thật; shell syntax/dry-run6agent/diff-check đạt. Retry cùng pane có hạn, Claude idle /exit an toàn, modal fork/phase log, đặt lại tên. Không apply/pane/service/API/GPU thật; chưa chứng minh reboot đạt.
+
+- 2026-10-23T12:37:42+07:00 — Bắt đầu tài liệu ops/README mục sau reboot cho chủ dự án; chỉ sửa tài liệu offline, T5.40 vẫn chờ GO sau G2.
+
+- 2026-10-23T12:37:57+07:00 — Xong ops/README sau reboot, commit da02ddf55d2323a625598119d831d8b7d2ef4aa9 (la-brain-ops-readme, nền main291b7c2). Chỉ 1 file tài liệu; diff-check/lệnh journal chỉ đọc/liên kết đạt. Không chạy service/pane/API/GPU/test nặng.
