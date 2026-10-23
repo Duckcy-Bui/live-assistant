@@ -709,3 +709,4 @@
 - 10-24 03:21 watchdog: tất cả rảnh; giao brain cài RAM override 3 cờ cho T5.70 (offline); còn lại nghỉ tới sáng.
 - 10-24 03:25 brain T5.70 feature isolation 5cffcf3 (1275 PASS brain+tests) → qa review.
 - 10-24 03:25 cron: qa review T5.70 isolation; còn lại nghỉ.
+- 10-24 03:30 GỘP T5.70 feature isolation 5cffcf3 + qa 3214418 → main 11018bf (brain 520, tests 755). Live vẫn khóa; GO cần plan mới.
