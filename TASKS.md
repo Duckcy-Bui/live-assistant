@@ -164,7 +164,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.55 | user-guide cho T5.44/T5.49/T5.50 | la-po | Docs | done (98a2181 → main) |
 | T5.56 | GĐ4: log sức khoẻ data/logs/health-<ngày>.jsonl (khởi động, phiên, nối lại, inhibit, trần, lỗi) + tổng hợp theo ngày | la-frontend | Test FakeBrain + hash | done (d557703 → main) |
 | T5.57 | GĐ4: chuyển nhà cung cấp dự phòng khi shop lỗi: plan + cài sau cờ tắt với provider giả; nhà cung cấp/key thật chờ chủ dự án | la-brain | `6a09501`; plan + prototype tắt; hồi quy 86 test/66 subtest, fallback mới nhất 19 test/15 subtest PASS (trùng nhau); chưa API | done code cờ tắt (qua la-post-g2 → main); bật cần nhà cung cấp/key thật (chủ dự án) |
-| T5.58 | GĐ3 câu đầu ≤3,5 s: đo/giảm thời gian câu đầu → gói TTS_OUT đầu (VieNeu), lạnh/ấm, theo độ dài câu | la-voice | Số trước/sau + hash | doing |
+| T5.58 | GĐ3 câu đầu ≤3,5 s: đo/giảm thời gian câu đầu → gói TTS_OUT đầu (VieNeu), lạnh/ấm, theo độ dài câu | la-voice | Số trước/sau + hash | review: a94f2f0 (8e16e1f) TTS câu đầu → TTS_OUT 110–128 ms mọi độ dài/ca, không phải nút cổ chai; ngân sách 3,5 s nằm ở LLM (T5.40) |
 | T5.59 | GĐ4: chốt cách đo '3 ngày làm việc liền không khởi động lại tay' dựa trên log sức khoẻ T5.56; câu hỏi cho chủ dự án | la-po | Docs + hash | done (4ba8864 → main fcea2f3); Q1–Q5 chờ chủ dự án |
 | T5.60 | GĐ4: rà web/ rò bộ nhớ/timer/listener khi phiên chạy nhiều giờ, sửa kèm unit | la-frontend | file:dòng + test + hash | done (72a3dc6+ce65bc3 → main; smoke-ws 109/109, a11y 20/20) |
 | T5.61 | Health log: boot_id, heartbeat 60 s, tách phiên qua nửa đêm, still_running theo heartbeat | la-frontend | Test fixture + hash | done (c21019f+dbe43ab+90b99bb → main 89aed84; test qa fd01de7 chờ gỡ expectedFailure) |
