@@ -589,3 +589,4 @@
 - 23:27 frontend A2 màn hình ĐẠT (64 khung/72 s, mã hóa tb 13,3 ms p95 21,1, 80 KB tb; khung nổi trên app khác + kéo được), báo cáo da7da35. Lead cài 01ab151 (2e2f0a87), giao voice đo nhận dạng.
 - 23:29 watchdog: voice dùng máy (không hết quota); frontend giao A3 UI Compose + nối module voice.
 - 23:32 chủ dự án rút A06, đi ngủ: 'cứ thế làm tiếp'. Qua đêm: không adb/A06, không API trả tiền, team làm offline; lead báo cáo sáng.
+- 23:32 voice A2 lần 3 (23:27–23:31): EXTRA_AUDIO_SOURCE CÓ chạy (27/33 nghe thấy), onResults rỗng; WER tạm trên partial 0,344 (trung vị 0,25), lỗi từ kỹ thuật; trễ chốt p50 1584 ms; nút 4 chạy chồng (2 phiên Activity, có thể do lead am start) → chỉ s1 WER 0,45. voice sửa (a) offline; đọc lại 5 câu sáng mai.
