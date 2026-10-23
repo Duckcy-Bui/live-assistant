@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-22T19:01:33+07:00",
+  "updated_at": "2026-10-23T07:45:02+07:00",
   "workspace": "w3",
   "agents": {
     "la-po": {
@@ -7,7 +7,7 @@
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a16372-7005-7502-8997-88364eccb82d",
+      "session_id": "01a16634-2cb1-7f21-ac23-d7e0674c53e1",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po",
       "enabled": true,
       "launch_args": [
@@ -42,7 +42,7 @@
       "kind": "codex",
       "model": "gpt-6-astra",
       "effort": "high",
-      "session_id": "01a16372-7c0e-70b2-8f15-234d7a7b17fd",
+      "session_id": "01a16636-542a-7561-9e25-eb38144530c0",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
       "enabled": true,
       "launch_args": [
@@ -77,7 +77,7 @@
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a16372-8ba0-7720-967c-b8c832774f60",
+      "session_id": "01a16637-b3c1-7352-8e67-52ffe08eb5de",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
       "enabled": true,
       "launch_args": [
