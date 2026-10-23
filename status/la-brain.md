@@ -200,3 +200,5 @@
 - 2026-10-23T12:38:56+07:00 — Bắt đầu T5.57: quyết định/plan dự phòng LLM và prototype provider giả sau cờ tắt. Chọn nhà cung cấp/key thật để chủ dự án quyết; không API/key/GPU.
 
 - 2026-10-23T12:58:10+07:00 — T5.57 xong phần offline: 6a095010d9f11a605c17645be5ae8b1b07738ae0, nhánh la-brain-t5.57. Plan + prototype fallback_provider.enabled=false; 86 test/66 subtest hồi quy PASS, bộ fallback mới nhất 19 test/15 subtest PASS. Chưa có nguồn/key thật; đề nghị lead gom lựa chọn trong T5.57-PLAN mục 6 cho chủ dự án. Không API/key/GPU/8770/app/Firefox; ledger chỉ tmp. Chờ review; T5.40 vẫn chờ GO sau G2.
+
+- 2026-10-23T12:59:38+07:00 — Bắt đầu T5.63 trên la-brain-t5.57: sửa fail-fast thiếu giá, đối chiếu deterministic main b5fd918 với nhánh cờ fallback tắt; fake HTTP/clock/ledger tạm, không API/key/GPU/app. T5.57 giữ chưa gộp trước G2.

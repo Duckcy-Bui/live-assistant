@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 12:51:53 +0700.
+Cập nhật: 2026-10-23 13:00:22 +0700.
+
+## T5.62 xong (2026-10-23 13:00:22 +0700)
+
+- File điều phối **/home/duckcy/work/live-assistant/status/owner-questions-g4.md**, viết ở cây chính; **không commit**, la-lead tự commit. Worktree vẫn sạch tại 4ba8864; T5.59 đã được lead pick thành fcea2f3.
+- Đủ Q1–Q5 theo g4-acceptance-method.md mục 6, mỗi câu hai lựa chọn có tác động khó/dễ và thời gian, một đề xuất có lý do. Đề xuất **Q1=a, Q2=b, Q3=a, Q4=a, Q5=b**: ngày làm việc đăng ký trước; giữ chuỗi khi reboot thường và app tự trở lại; cứu trang cũng tính can thiệp tay; giữ một bản trong đợt; tối đa hai lỗi tự hồi phục/ngày, mỗi lần ≤30 giây, tổng ≤1 phút, không lỗi nghiêm trọng. **Chưa được chủ dự án duyệt**; con số mới là phương án, không hiệu lực mặc định.
+- Giữ ba ngày/≥60 phút thật/≥30 lượt/ngày, 0 restart tay và phục hồi mạng ≤30 giây đã duyệt; không miễn mất/sai dữ liệu hoặc riêng tư. Nêu rõ ba ngày mới là thời gian đo lại, không hứa thời gian sửa. Có mẫu trả lời một dòng; không hỏi trực tiếp chủ dự án.
+- Đã đọc lại trọn file, kiểm đủ 2 lựa chọn/câu, đề xuất/link nguồn/ngưỡng/trạng thái chưa chốt và git status sạch. Chỉ tài liệu/điều phối, **0đ**; không API/GPU/8770/model/Firefox/smoke/test nặng, không chạy lệnh micro hay đọc log thật.
+- Tiếp: báo la-lead file để gom hỏi sau G2, chờ review/quyết định; giữ máy yên đến khi la-lead báo xong. Kiểm nhẹ: đọc file và đối chiếu g4-acceptance-method.md mục 6; không có test runtime.
 
 ## T5.59 xong (2026-10-23 12:51:53 +0700)
 

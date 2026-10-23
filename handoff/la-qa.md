@@ -409,3 +409,5 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Tracked sạch, chỉ .scratch untracked cũ doQA; không sửa app/server/web của người khác. Đã gửi hash cholead. Bước tiếp: lead review/cherry-pick3a4d30b; chờ buổiG2 bắt đầu + usage-before/SID/GO mới, QA chỉ đọc log. Chưa có số đo hỏiđáp G2 mới, không tự bật runtime/probe/calibration.
 
 2026-10-23T12:51:05+07:00 — BẮT ĐẦU review chéo T5.56 theo lead12:50: health_log/health_report/ws/session trên main e2467b5, fixture JSONL giả + test báo cáo. Trọng tâm crash/cut, nửa đêm, thiếu stop/disconnect, nhiều tab/replaced. Chỉ offline nhẹ, không API/GPU/8770/Firefox/test nặng; không sửa code frontend, lỗi gửi file:dòng.
+
+2026-10-23T13:00:05+07:00 — XONG review T5.56 fd01de70003049ed1d96205e8e013f49f6f7732c, 12fixtureJSONL+SHA,6controlPASS/4expectedFailureH01-H04. Đã gửi lead+frontend; T5.61 c21019f peer mới bàn giao, chưa merge. API summarize bịbỏ nên đang chuẩn bị adaptertest; chỉoffline/khôngGPU/API/socket/Firefox. Tiếp auditDOM300 theo12:52 sau gửixongfixture.

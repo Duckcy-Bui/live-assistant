@@ -192,3 +192,6 @@
 - 12:56 cron: 5/5 có việc (voice T5.58 lượt 2 GPU đang chạy nền; VieNeu byte đầu ~0,11–0,12 s, thời gian chờ chữ câu đầu mới là phần đáng giảm), brain T5.57, frontend T5.61, po T5.62, qa review T5.56.
 - 12:57 qa review T5.56: 3 lỗi health_report (qua nửa đêm, port≠crash, metadata lạ) → gộp vào T5.61 frontend.
 - 12:59 T5.57 6a09501 giữ tới sau G2 (đổi lõi engine); sửa rate .get rỗng; giao T5.63 test tương đương khi tắt.
+- 12:59 T5.61 c21019f chờ 4 test của qa.
+- 13:00 qa fd01de7 test T5.56 (dùng API cũ) → qa tự sửa adapter; frontend chờ.
+- 13:00 T5.62 xong (owner-questions-g4.md, đề xuất Q1=a,Q2=b,Q3=a,Q4=a,Q5=b chưa duyệt); giao po T5.64 khung báo cáo G2.

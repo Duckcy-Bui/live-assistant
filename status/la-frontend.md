@@ -128,3 +128,4 @@
 2026-10-23 12:48 bắt đầu T5.60 (rà web/ chạy nhiều giờ: tăng không giới hạn, timer/listener, AudioContext), offline, chỉ unit.
 2026-10-23 12:52 T5.60 xong: 72a3dc6 (unit JS 72; 7 chỗ sửa; smoke chưa chạy, máy yên).
 2026-10-23 12:55 T5.60: ce65bc3 (smoke-ws 109/109, a11y 20/20, unit 72). Bắt đầu T5.61.
+2026-10-23 12:59 T5.61 xong: c21019f (test_health_log 11 gồm H01–H04; chờ test expectedFailure của la-qa).
