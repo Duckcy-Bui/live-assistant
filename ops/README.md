@@ -36,7 +36,9 @@ không đọc `.jsonl`, không theo symlink metadata. Không ID thì tìm lock t
 cây tiến trình của đúng pane; nhiều kết quả hoặc thiếu bằng chứng đều BLOCKED.
 
 Sau lần vừa resume có ID, foreground argv phải có đúng `--resume-id <id>`,
-đủ launch_args, Herdr báo kind/cwd đúng và idle/done. Sau `--resume` không ID,
+đủ launch_args, Herdr báo kind/cwd đúng và idle/done, **và lock PID/cwd khớp**.
+Argv chỉ là lệnh yêu cầu, không chứng minh phiên đã mở. Thiếu lock thì chờ
+trong ready_timeout_s; hết hạn báo kiro_session_lock, không báo ready. Sau `--resume` không ID,
 phải học đúng một UUID qua lock/cây tiến trình/cwd như trên và lưu được trước
 khi báo ready. Không dùng tên agent hoặc trạng thái idle làm bằng chứng session.
 
@@ -44,8 +46,12 @@ khi báo ready. Không dùng tên agent hoặc trạng thái idle làm bằng ch
 `kiro-cli chat ...`, rồi kiểm ready/ID/cwd/cờ và đặt tên. Không dùng
 `herdr agent start --kind kiro` vì chưa xác nhận nó có tự thêm `chat` hay không.
 Pane phải là shell đúng cwd; không chèn `cd`, không đọc/gửi phím vào pane bảo vệ.
-CLI idle thiếu cờ được Ctrl-C, kiểm lại danh tính/trạng thái, `/quit`, chờ shell
-rồi resume; CLI đang working không bị dừng. Codex/Claude vẫn giữ đường cũ.
+CLI idle thiếu cờ được Ctrl-C, kiểm lại danh tính/trạng thái; chỉ gửi `/quit`
+khi màn hình hiện tại có chỉ dẫn `/quit to exit`. Thiếu chỉ dẫn hoặc lệnh
+không đưa CLI về shell thì BLOCKED, không resume chồng. Đây là cổng an toàn,
+chưa thay cho thử thoát/resume Kiro thật. CLI đang working không bị dừng.
+`pane run` lỗi JSON/timeout có thể đã mở CLI: kiểm cùng pane/lock/ready trong
+deadline, không gửi lệnh mở lần hai. Codex/Claude vẫn giữ đường cũ.
 
 Test chỉ Herdr giả, không reboot hoặc chạy Kiro thật:
 

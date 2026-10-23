@@ -23,8 +23,14 @@ class KiroHerdr(FakeHerdr):
         self.race = None
         self.identity_changed = lambda: None
         self.resumed_argv = {}
+        self.quit_footer = "Trust All Tools · /quit to exit"
+        self.ignore_quit = False
         for a in self.agents:
             if a["agent"] == "kiro": a["agent_session"] = None
+
+    def visible(self, pane):
+        self.calls.append(("pane", "read", pane))
+        return self.quit_footer
 
     def call(self, *args, **kwargs):
         if args[:2] == ('pane', 'process-info') and args[-1] not in self.shells:
@@ -64,7 +70,7 @@ class KiroHerdr(FakeHerdr):
             return {}  # Kiro Ctrl-C chưa về shell; phải kiểm lại rồi /quit.
         if args[:2] == ('agent', 'prompt') and args[-1] == '/quit':
             self.calls.append(args)
-            to_shell(self, args[2])
+            if not self.ignore_quit: to_shell(self, args[2])
             return {}
         return super().call(*args, **kwargs)
 
@@ -221,11 +227,14 @@ class KiroTests(unittest.TestCase):
         argv=['kiro-cli','chat','--model','model $(touch NO)']
         self.assertEqual(shlex.split(shlex.join(argv)),argv)
 
-    def test_resume_id_ready_uses_exact_foreground_argv_without_herdr_session(self):
+    def test_resume_id_requires_lock_even_with_exact_foreground_argv(self):
         spec = self.sessions['agents']['la-voice']
         h = KiroHerdr(self.sessions)
         h.resumed_argv[spec['pane']] = ['kiro-cli', *t.resume_args(spec)]
-        self.identities[spec['cwd']] = set()  # argv chứng minh lần vừa resume.
+        self.identities[spec['cwd']] = set()
+        with self.assertRaisesRegex(t.Blocked, "kiro_session_lock"):
+            t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=self.clock.sleep,clock=self.clock)
+        self.identities[spec['cwd']] = {VOICE}
         t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=self.clock.sleep,clock=self.clock)
         h.resumed_argv[spec['pane']][-1] = OTHER_ID
         with self.assertRaises(t.Blocked):
@@ -238,6 +247,59 @@ class KiroTests(unittest.TestCase):
         self.identities[spec['cwd']] = set()
         with self.assertRaises(t.Blocked): self.restore_one(h)
         self.assertFalse(any(c[:2] in {('agent','rename'),('agent','send-keys'),('pane','run')} for c in h.calls))
+
+    def test_known_resume_waits_for_lock_appearing_later(self):
+        spec = self.sessions['agents']['la-voice']; h = KiroHerdr(self.sessions)
+        h.resumed_argv[spec['pane']] = ['kiro-cli', *t.resume_args(spec)]
+        self.identities[spec['cwd']] = set()
+        def sleep(seconds):
+            self.clock.sleep(seconds)
+            self.identities[spec['cwd']] = {VOICE}
+        t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=sleep,clock=self.clock)
+        self.assertGreater(self.clock(), 0)
+
+    def test_herdr_session_cannot_bypass_missing_kiro_lock(self):
+        spec = self.sessions['agents']['la-voice']; h = KiroHerdr(self.sessions)
+        next(a for a in h.agents if a['name']=='la-voice')['agent_session']={'value':VOICE}
+        self.identities[spec['cwd']] = set()
+        with self.assertRaisesRegex(t.Blocked, 'hết hạn'):
+            t.wait_ready(h,'la-voice',spec['pane'],spec,3,sleep=self.clock.sleep,clock=self.clock)
+
+    def test_quit_requires_visible_supported_command_and_actual_shell(self):
+        for footer, ignored in [('Trust All Tools', False), ('/quit to exit', True)]:
+            with self.subTest(footer=footer):
+                h = KiroHerdr(self.sessions, bad_flags=('la-voice',))
+                h.quit_footer, h.ignore_quit = footer, ignored
+                with self.assertRaises(t.Blocked): self.restore_one(h)
+                self.assertFalse(any(c[:2] == ('pane','run') for c in h.calls))
+                quit_calls=[c for c in h.calls if c[:2] == ('agent','prompt')]
+                self.assertEqual(len(quit_calls), int(ignored))
+
+    def test_run_error_after_launch_verifies_without_second_run(self):
+        h = KiroHerdr(self.sessions, missing=('la-voice',)); original=h.call
+        def call(*args, **kwargs):
+            result=original(*args, **kwargs)
+            if args[:2] == ('pane','run'):
+                self.assertIs(kwargs.get('tolerate'), True)
+                return {'error': {'code':'timeout'}}
+            return result
+        h.call=call
+        self.restore_one(h)
+        self.assertEqual(sum(c[:2] == ('pane','run') for c in h.calls), 1)
+        self.assertTrue(any(c[:2] == ('agent','rename') for c in h.calls))
+
+    def test_run_error_without_launch_never_retries_or_renames(self):
+        h = KiroHerdr(self.sessions, missing=('la-voice',)); original=h.call
+        def call(*args, **kwargs):
+            if args[:2] == ('pane','run'):
+                h.calls.append(args)
+                self.assertIs(kwargs.get('tolerate'), True)
+                return {'error': {'code':'unavailable'}}
+            return original(*args, **kwargs)
+        h.call=call
+        with self.assertRaises(t.Blocked): self.restore_one(h)
+        self.assertEqual(sum(c[:2] == ('pane','run') for c in h.calls), 1)
+        self.assertFalse(any(c[:2] == ('agent','rename') for c in h.calls))
 
     def test_null_id_multiple_matching_locks_are_blocked(self):
         spec = self.sessions['agents']['la-voice']; spec['session_id']=None
@@ -367,6 +429,4 @@ class KiroLockTests(unittest.TestCase):
         spec={'kind':'kiro'}
         info={'shell_pid':1,'foreground_processes':[{'pid':20,'argv':['kiro-cli-chat','chat']},
                                                    {'pid':10,'argv':['kiro-cli','chat']}]}
-        original=t._process_stamp
-        with patch.object(t,'_process_stamp',side_effect=lambda pid,root:original(pid,self.proc)):
-            self.assertEqual(t.kiro_foreground_root(info,spec)['pid'],10)
+        self.assertEqual(t.kiro_foreground_root(info,spec,proc_root=self.proc)['pid'],10)

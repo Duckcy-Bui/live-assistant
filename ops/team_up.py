@@ -30,6 +30,10 @@ class BootstrapNetworkError(Blocked):
     """CLI đã về shell sau lỗi mạng bootstrap cụ thể; được retry có giới hạn."""
 
 
+class KiroSessionPending(Blocked):
+    """Chưa có lock sống khớp; startup được chờ trong deadline, không đoán ID."""
+
+
 def stamp():
     return subprocess.check_output(["date", "-Is"], text=True).strip()
 
@@ -197,7 +201,7 @@ def kiro_lock_sessions(pids, cwd, *, session_id=None, sessions_root=None, proc_r
     return found
 
 
-def kiro_foreground_root(info, spec):
+def kiro_foreground_root(info, spec, *, proc_root=None):
     """Kiro có wrapper + chat + bun cùng foreground; lấy CLI trực tiếp dưới shell."""
     shell_pid = info.get("shell_pid")
     if type(shell_pid) is not int or shell_pid <= 0:
@@ -207,7 +211,7 @@ def kiro_foreground_root(info, spec):
     for process in processes:
         parent = process.get("parent_pid", process.get("ppid"))
         if type(parent) is not int:
-            try: parent = _process_stamp(process.get("pid"), Path("/proc"))[0]
+            try: parent = _process_stamp(process.get("pid"), proc_root or Path("/proc"))[0]
             except (OSError, ValueError, IndexError): continue
         if parent == shell_pid:
             roots.append(process)
@@ -216,18 +220,21 @@ def kiro_foreground_root(info, spec):
     return roots[0]
 
 
-def verify_kiro_session(h, pane, spec, *, resumed=False):
+def verify_kiro_session(h, pane, spec, *, proc_root=None, sessions_root=None):
     info = h.call("pane", "process-info", "--pane", pane)["process_info"]
-    process = kiro_foreground_root(info, spec)
+    process = kiro_foreground_root(info, spec, proc_root=proc_root)
     expected = spec.get("session_id")
     argv = process["argv"]
     positions = [i for i, arg in enumerate(argv) if arg == "--resume-id"]
     if positions and (len(positions) != 1 or len(argv) <= positions[0]+1 or
                       (expected is not None and argv[positions[0]+1] != expected)):
         raise Blocked("Kiro: argv resume-id khác sessions.json")
-    if resumed and expected and positions and flags_present(argv, spec["launch_args"]):
-        return expected
-    candidates = kiro_lock_sessions([process.get("pid")], spec["cwd"], session_id=expected)
+    # argv chỉ chứng minh lệnh đã gửi, không chứng minh phiên đã được mở.
+    roots = {key: value for key, value in {"proc_root": proc_root,
+             "sessions_root": sessions_root}.items() if value is not None}
+    candidates = kiro_lock_sessions([process.get("pid")], spec["cwd"], session_id=expected, **roots)
+    if not candidates:
+        raise KiroSessionPending("Kiro: chưa có lock PID/cwd/session khớp")
     if len(candidates) != 1:
         raise Blocked("Kiro: không xác minh được lock PID/cwd/session duy nhất")
     if positions and argv[positions[0]+1] not in candidates:
@@ -414,14 +421,14 @@ def register_name(h, name, spec, pane, workspace):
     if current is None or current["pane_id"] != pane:
         raise Blocked(name + ": danh tính đổi trước khi đăng ký tên")
     if spec["kind"] == "kiro":
-        verify_kiro_session(h, pane, spec, resumed=True)
+        verify_kiro_session(h, pane, spec)
     if current.get("name") != name:
         h.call("agent", "rename", pane, name)
         current = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
         if current is None or current.get("name") != name or current["pane_id"] != pane:
             raise Blocked(name + ": chưa xác minh tên sau đăng ký")
         if spec["kind"] == "kiro":
-            verify_kiro_session(h, pane, spec, resumed=True)
+            verify_kiro_session(h, pane, spec)
 
 
 def saved_shell(h, name, spec, workspace, *, verified_lead=False):
@@ -478,6 +485,11 @@ def stop_idle(h, name, pane, spec, workspace, timeout, *, sleep=time.sleep, cloc
         if not second and clock() >= second_at:
             check()
             if spec["kind"] in {"claude", "kiro"}:
+                if spec["kind"] == "kiro":
+                    # Không gửi một slash command chưa được UI hiện tại hỗ trợ.
+                    if not re.search(r"/quit\s+to\s+exit\b", h.visible(pane), re.IGNORECASE):
+                        raise Blocked(name + ": Kiro không hiện /quit to exit; không đoán lệnh thoát")
+                    check()
                 h.call("agent", "prompt", pane, "/quit" if spec["kind"] == "kiro" else "/exit")
             else:
                 h.call("agent", "send-keys", pane, "ctrl+c")
@@ -558,10 +570,10 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
                     raise Blocked(name + ": Kiro khởi động sai cwd")
                 if a.get("agent_status") in {"idle", "done"} and process_flags(h, pane, spec):
                     try:
-                        new_id = verify_kiro_session(h, pane, spec, resumed=True)
-                    except Blocked:
-                        # Lock có thể chưa xuất hiện khi --resume không ID vừa khởi động.
-                        if spec.get("session_id") is not None: raise
+                        new_id = verify_kiro_session(h, pane, spec)
+                    except KiroSessionPending:
+                        # Cả --resume-id và --resume đều phải chờ lock, không tin argv.
+                        phase = "kiro_session_lock"
                     else:
                         if spec.get("session_id") is None:
                             if save is None: raise Blocked(name + ": thiếu hàm lưu session Kiro")
@@ -617,7 +629,7 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
                 log(f"FORK_WAIT: {name}: pane={pane} pid={fork_pid}; bấm f cho đúng hộp thoại khoá phiên")
                 sleep(1)
                 continue
-            if sid(a) is not None and sid(a) == spec["session_id"] and status in {"idle", "done"}:
+            if spec["kind"] != "kiro" and sid(a) is not None and sid(a) == spec["session_id"] and status in {"idle", "done"}:
                 if process_flags(h, pane, spec):
                     return
             if status == "blocked":
@@ -627,7 +639,8 @@ def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.
                     trusted_once = True
                 else:
                     raise Blocked(name + ": hộp thoại cần kiểm tra, không tự trả lời")
-            phase = "metadata" if sid(a) != spec["session_id"] else "ready_status"
+            if spec["kind"] != "kiro":
+                phase = "metadata" if sid(a) != spec["session_id"] else "ready_status"
         if phase != previous_phase:
             log(f"READY_WAIT: {name}: pane={pane} phase={phase}")
             previous_phase = phase
@@ -702,7 +715,7 @@ def restore_agent(h, name, spec, config, workspace, save, log, *, sleep=None, cl
                 # Đường đã chạy thật: Herdr agent start chưa rõ có tự thêm chat.
                 # saved_shell ở trên đã xác minh pane/cwd; không dùng cd hoặc shell snippet.
                 h.call("pane", "run", pane, shlex.join([executable(spec), *resume_args(spec)]),
-                       timeout_s=min(40, remaining))
+                       tolerate=True, timeout_s=min(40, remaining))
             else:
                 h.call("agent", "start", name, "--kind", spec["kind"], "--pane", pane,
                    "--timeout", str(max(1, int(min(30, remaining) * 1000))), "--", *resume_args(spec),
