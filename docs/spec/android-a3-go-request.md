@@ -57,7 +57,7 @@ Nguồn: [android-a3-a4.md](android-a3-a4.md) (phạm vi A3, trần, đối soá
   - **7.000đ trong một giờ trượt**, độc lập (lead 22:55).
   - Giữ chỗ trước mỗi yêu cầu. Tính mọi lần gửi, kể cả bản bị bỏ. Đọc nốt usage rồi mới chốt (L-36/L-52). Thiếu usage thì giữ "chưa xác định" ở đủ số đã giữ chỗ, không chốt 0đ (L-51).
   - Khoản 0đ vẫn qua sổ (L-47).
-- **Xin chủ dự án xác nhận trần giờ:** 7.000đ lớn hơn trần ngày 5.000đ. Vì vậy trong một ngày, trần ngày luôn chặn trước. Trần giờ chỉ có tác dụng ở quanh nửa đêm, khi ngày mới vừa mở lại. Nếu muốn trần giờ thật sự hạn chế (ví dụ 1.000đ/giờ), cần chốt lại số.
+- **Lead chốt giữ 5.000đ/ngày + 7.000đ/giờ (00:11).** Lưu ý: 7.000đ lớn hơn trần ngày, nên trong một ngày trần ngày luôn chặn trước. Trần giờ chỉ có tác dụng quanh nửa đêm, khi ngày mới vừa mở lại.
 - **Sổ tiền bền:** dùng kho SQLite của brain trong vùng app.
   - **Điều kiện trước GO:** QA chạy kiểm trên máy (instrumentation) phần mở lại sổ sau khi app bị tắt. Khoản đã giữ chỗ hoặc chưa xác định phải còn nguyên.
 - **App phải sống đủ lâu để đọc nốt usage:**
@@ -78,7 +78,7 @@ Theo android-a3-a4 mục 3.
 |---|---|
 | Số lượt | 5 lượt hỏi thường trong một phiên, chủ dự án nói |
 | Trần lần chạy | **300đ** (`--max-run-vnd 300` tương đương trên máy). Đây là đề xuất, lead tính lại cận giữ chỗ theo giá trước GO. |
-| Model | `claude-haiku-5-5`, thinking tắt, hồ sơ Chung. **Cần chốt `max_tokens`:** client brain mặc định 240, máy tính dùng 160 (L-50). Đề nghị 160 cho giống máy tính. |
+| Model | `claude-haiku-5-5`, thinking tắt, hồ sơ Chung. **`max_tokens` 160 trên Android, lead chốt 00:11.** Máy tính hiện dùng 240 (T4.103); brain đổi mặc định Android trong commit riêng, vector Python vẫn truyền 240 tường minh. |
 | Nguồn hình | Một app thử của team (không có dữ liệu riêng), chủ dự án tự chọn trong hộp Android |
 | Dừng ngay khi | Số đã dùng + giữ chỗ không còn đủ cho lượt mới; lỗi quyền, ảnh, nhận dạng hoặc usage. Không tự thử lại, không chạy bù. |
 | Ghi lại | Hash APK, nhãn phiên bản key, GO ref; mọi yêu cầu (ID, lượt, có ảnh hay không, tuổi khung, tiền, trạng thái); usage-before/after; sổ Android trước/sau |
@@ -98,7 +98,7 @@ Lượt máy sáng nay bằng APK `abba1e4` (chưa có mạng) lấy các bằng
 | Ai | Việc |
 |---|---|
 | la-frontend | Manifest INTERNET + `network_security_config` + `dataExtractionRules`; màn key + kho Keystore. Nối client brain vào phiên: mỗi phiên một client, `stopDelivery` theo Hủy/Dừng phiên, lỗi trả lời tách khỏi lỗi giọng đọc, luôn post về luồng chính; giữ dịch vụ phiên tới khi `shutdown()` xong. Pick la-voice `6adae6b` (đọc chữ theo dòng). |
-| la-brain | Bảng mã đóng + `StartRejected`, chốt 0đ khi lỗi trước khi ghi body (đang sửa), kho SQLite chạy thật trên Android, nối đọc key từ Keystore qua `keyProvider`. |
+| la-brain | Bảng mã đóng + `StartRejected` + `SendPhase` (not_sent / body_started kèm trạng thái giữ chỗ) + `empty_response`; chốt 0đ khi lỗi trước khi ghi body (đang sửa). Lý do trần (ngày / giờ / quỹ GO) hiện là UNKNOWN vì cổng ngân sách chưa tách; chưa tách thì UI dùng câu quỹ chung. `max_tokens` 160 mặc định Android. Kho SQLite chạy thật trên Android, nối đọc key từ Keystore qua `keyProvider`. |
 | la-qa | Kiểm instrumentation sổ tiền trên A06; kiểm vector; công cụ đọc sổ Android cho đối soát. |
 | la-po | Bỏ NHÁP mục 6.2 khi có bảng mã; câu màn key; câu riêng tư A3 có model. |
 | la-lead | Review, cấp GO (ref, trần, slot máy), usage-before/after, HOLD máy tính trong cửa sổ chạy. |
@@ -107,7 +107,7 @@ Lượt máy sáng nay bằng APK `abba1e4` (chưa có mạng) lấy các bằng
 
 1. Đồng ý thêm quyền INTERNET, chỉ gọi `api.shopaikey.com`, kèm các giới hạn ở mục 1?
 2. Đồng ý tự nhập key Live Assistant một lần trên điện thoại (gõ hoặc dán), lưu bằng Keystore, không qua adb?
-3. Giữ trần 5.000đ/ngày + 7.000đ/giờ trượt, hay hạ trần giờ (ví dụ 1.000đ)?
+3. Đồng ý trần trên máy 5.000đ/ngày + 7.000đ/giờ trượt (lead đã chốt giữ), cùng việc lead kiểm usage shop trước và sau?
 4. Đồng ý lượt thử A3: 5 lượt, trần 300đ, Haiku 5.5 với `max_tokens` 160, sau khi lượt máy sáng qua cổng?
 
 **Chỉ tài liệu, 0đ:** khi soạn không dùng A06/adb, không build, không gọi API hay xem usage.
