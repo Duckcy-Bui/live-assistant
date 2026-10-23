@@ -252,5 +252,6 @@ def test_h04_metadata_la_khong_lam_hong_bao_cao(tmp_path):
             {"v": 1, "event": "session_stop", "at_ms": at + 2000, "session_id": ["s"], "active_s": -1}]
     f.write_text("".join(json.dumps(d) + "\n" for d in dong) + '{"v": 1, "event": "x", "at_ms": 1e309}\n')
     r = health_report.report_day(tmp_path, "2026-10-24", now_ms=at + 10_000)
-    assert (r["bad_lines"], r["server_starts"], r["sessions"]) == (3, 1, 0)
+    # định danh sai kiểu (pid/run_id/session_id) → bỏ cả dòng; cả 6 dòng đều hỏng
+    assert (r["bad_lines"], r["server_starts"], r["sessions"]) == (6, 0, 0)
     assert health_report.text(r)

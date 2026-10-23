@@ -39,15 +39,19 @@ def _so(x) -> bool:
 
 def _clean(e) -> dict | None:
     """Một dòng hợp lệ đã lọc kiểu (la-qa H04): v là đúng số nguyên 1 (không nhận True), at_ms hữu hạn, event là
-    chuỗi. Trường định danh sai kiểu thành None thay vì làm hỏng báo cáo."""
+    chuỗi; định danh (pid, run_id, session_id) có mà sai kiểu thì bỏ cả dòng (không đoán thuộc lần chạy/phiên nào).
+    Trường phụ sai kiểu thành None thay vì làm hỏng báo cáo."""
     if not isinstance(e, dict) or type(e.get("v")) is not int or e["v"] != 1 or not isinstance(e.get("event"), str) \
             or not _so(e.get("at_ms")):
         return None
+    if ("pid" in e and type(e["pid"]) is not int) or any(k in e and not isinstance(e[k], str)
+                                                         for k in ("run_id", "session_id")):
+        return None
     out = dict(e)
-    for k in ("run_id", "session_id", "boot_id", "commit", "by", "reason", "where", "error"):
+    for k in ("boot_id", "commit", "by", "reason", "where", "error"):
         if k in out and not isinstance(out[k], str):
             out[k] = None
-    for k in ("pid", "port"):
+    for k in ("port",):
         if k in out and type(out[k]) is not int:
             out[k] = None
     for k in ("heartbeat_s", "active_s", "uptime_s"):
@@ -97,12 +101,13 @@ def day_of(at_ms: float) -> str:
     return datetime.fromtimestamp(at_ms / 1000).strftime("%Y-%m-%d")
 
 
-def timeline(events: list[dict], now_ms: float) -> dict:
+def timeline(events: list[dict], now_ms: float | None) -> dict:
     """Lần chạy, khởi động lại không sạch, khoảng phiên bật, khoảng hụt heartbeat trên toàn bộ log.
 
     Hai lượt: (1) gom theo lần chạy để biết sự kiện cuối thật của mỗi lần chạy; (2) lần chạy không có server_stop
     được so với server_start ĐẦU TIÊN xảy ra sau sự kiện cuối của nó: cùng boot_id là `crash`, khác là `reboot`, thiếu
-    là `unclean`. Không suy theo cổng; máy chủ chạy song song (vd bản thử cổng khác) còn heartbeat thì không bị cắt."""
+    là `unclean`. Không suy theo cổng; máy chủ chạy song song (vd bản thử cổng khác) còn heartbeat thì không bị cắt.
+    now_ms=None: không kết luận còn sống; lần chạy chưa dừng là `open`, phiên của nó cắt ở sự kiện cuối."""
     runs: dict[str, dict] = {}
     gaps: list[dict] = []
     for e in events:
@@ -132,9 +137,11 @@ def timeline(events: list[dict], now_ms: float) -> dict:
             r.update(end=kind, end_at=r["last_seen"])
             unclean.append({"run": r["key"], "kind": kind, "last_seen_at": r["last_seen"], "restart_at": sau["at_ms"],
                             "gap_s": round((sau["at_ms"] - r["last_seen"]) / 1000, 1), "uncertainty_s": r["heartbeat_s"]})
+        elif now_ms is None:
+            r.update(end="open", end_at=r["last_seen"])
         else:
             song = now_ms - r["last_seen"] <= 2 * r["heartbeat_s"] * 1000
-            r.update(end="running" if song else "stale", end_at=now_ms if song else r["last_seen"])
+            r.update(end="running" if song else "stale", end_at=max(now_ms, r["last_seen"]) if song else r["last_seen"])
     unclean.sort(key=lambda u: u["restart_at"])
     sessions: list[dict] = []
     open_s: dict[tuple[str, str], float] = {}
