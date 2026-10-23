@@ -184,7 +184,9 @@ def test_fallback_chain_each_attempt_own_request_id():
     assert len(a.calls) == len(b.calls) == len(c.calls) == 1
     costs = h.ev('voice.cost')
     assert [x['attempt'] for x in costs] == [0, 1, 2]
-    assert [x['cost_status'] for x in costs] == ['unknown', 'unknown', 'estimated']
+    # T4.93: lỗi HTTP trước byte đầu = shop từ chối, chưa tạo audio -> 0đ final; treo rồi bị huỷ vẫn unknown
+    assert [x['cost_status'] for x in costs] == ['final', 'unknown', 'estimated']
+    assert costs[0]['rejected'] is True and costs[0]['vnd'] == 0
     assert len({x['tts_request_id'] for x in costs}) == 3
     assert r.completed and r.sentences_played == 1
     n = h.ev('voice.notice')
