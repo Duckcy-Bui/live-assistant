@@ -182,3 +182,55 @@ test('Player thật ở chế độ tắt tiếng vẫn chờ hết audio mới 
     }
   }
 });
+
+function manyMoney(n, sid='long', phien=1) {
+  const done=Array.from({length:n},(_,i)=>({session_id:sid,turn:i+1,at_ms:0}));
+  const rows=done.map(d=>({...d,phien,last:{llm_vnd:0,tts_vnd:0,total_vnd:0,credit_usd:0,completed:true}})).reverse();
+  return {done,rows,snapshot:{money:{dongs:rows},dom_rows:rows.slice(0,300)}};
+}
+
+test('T5.60: 350 lượt, DOM300 nhưng hook350 phải kiểm đủ tiền350 và đạt',()=>{
+  const {done,snapshot}=manyMoney(350);const a=auditMoney(snapshot,done,6000);
+  assert.equal(auditPass(a),true);assert.equal(a.expected,350);assert.equal(a.expected_dom,300);
+  assert.equal(a.money_source,'window.__laTien');assert.deepEqual(a.missing_dom,[]);
+});
+test('T5.60: thiếu tiền dòng ngoài DOM vẫn phải bị bắt qua hook',()=>{
+  const {done,snapshot}=manyMoney(350);snapshot.money.dongs.pop();
+  const a=auditMoney(snapshot,done,6000);assert.deepEqual(a.missing_hook,['long:1']);assert.equal(auditPass(a),false);
+});
+test('T5.60: thiếu một dòng trong cửa sổ DOM mới nhất vẫn trượt',()=>{
+  const {done,snapshot}=manyMoney(350);snapshot.dom_rows.shift();
+  const a=auditMoney(snapshot,done,6000);assert.deepEqual(a.missing_dom,['long:350']);assert.equal(auditPass(a),false);
+});
+test('T5.60: history không che việc hook làm mất dòng vẫn phải giữ',async()=>{
+  const {collectMoneyHistory}=await import('../soak_core.mjs');
+  const {done,snapshot}=manyMoney(350),history=new Map();collectMoneyHistory(history,snapshot.money);
+  snapshot.money.dongs=snapshot.money.dongs.slice(1);
+  const a=auditMoney(snapshot,done,6000,3000,[...history.values()]);
+  assert.deepEqual(a.missing_hook,[]);assert.deepEqual(a.missing_retained_hook,['long:350']);assert.equal(auditPass(a),false);
+});
+test('T5.60: vượt2000, các dòng đã thấy ở snapshot trước vẫn có bằng chứng; chưa thấy thì không đạt',async()=>{
+  const {collectMoneyHistory}=await import('../soak_core.mjs');
+  const previous=manyMoney(2000),history=new Map();collectMoneyHistory(history,previous.snapshot.money);
+  const {done,rows,snapshot}=manyMoney(2005);snapshot.money.dongs=rows.slice(0,2000);
+  collectMoneyHistory(history,snapshot.money);
+  const a=auditMoney(snapshot,done,6000,3000,[...history.values()]);
+  assert.equal(auditPass(a),true);assert.equal(a.historical_rows,2005);assert.equal(a.expected,2005);
+  const without=auditMoney(snapshot,done,6000);assert.equal(auditPass(without),false);assert.equal(without.missing_hook.length,5);
+  snapshot.money.dongs=snapshot.money.dongs.filter(r=>r.turn!==2004);
+  assert.deepEqual(auditMoney(snapshot,done,6000,3000,[...history.values()]).missing_retained_hook,['long:2004']);
+});
+test('T5.60: session mới turn1 không ghi đè archive session cũ turn1, cost mới thắng cost pending',async()=>{
+  const {collectMoneyHistory}=await import('../soak_core.mjs');
+  const old=manyMoney(1,'old',1),fresh=manyMoney(1,'new',2),history=new Map();
+  collectMoneyHistory(history,old.snapshot.money);collectMoneyHistory(history,{dongs:[{...fresh.rows[0],last:null}]});
+  collectMoneyHistory(history,fresh.snapshot.money);
+  assert.equal(history.size,2);assert.equal(history.get('new:1').last.completed,true);
+  const s={money:{dongs:[...fresh.rows,...old.rows]},dom_rows:[...fresh.rows,...old.rows]};
+  assert.equal(auditPass(auditMoney(s,[...old.done,...fresh.done],6000,3000,[...history.values()])),true);
+});
+test('T5.60: cap của audit khớp cap trang đã gộp, không dùng độ dài DOM làm số tổng tiền',async()=>{
+  const {MONEY_DOM_LIMIT,MONEY_HOOK_LIMIT}=await import('../soak_core.mjs');
+  const {GIOI_HAN}=await import('../../web/gioi-han.js');
+  assert.equal(MONEY_DOM_LIMIT,GIOI_HAN.dongTienHienThi);assert.equal(MONEY_HOOK_LIMIT,GIOI_HAN.dongTien);
+});

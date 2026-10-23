@@ -61,28 +61,48 @@ export function audioAuditPass(audit) {
   return !audit.unknown.length && !audit.incomplete.length && !audit.no_sentences.length && audit.after_restart_proven;
 }
 
-export function auditMoney(snapshot, done, nowMs, settleGraceMs = 3000) {
+// T5.60: DOM chỉ vẽ300 dòng; hook giữ2000. History của harness chỉ chứa dòng từng thấy thật qua hook.
+export const MONEY_DOM_LIMIT = 300;
+export const MONEY_HOOK_LIMIT = 2000;
+export function collectMoneyHistory(history, money) {
+  for (const row of money?.dongs ?? []) history.set(turnKey(row), row);
+}
+
+export function auditMoney(snapshot, done, nowMs, settleGraceMs = 3000, history = []) {
   const dom = snapshot.dom_rows ?? [], hook = snapshot.money?.dongs ?? [];
   const eligible = [...new Map(done.filter((d) => nowMs - d.at_ms >= settleGraceMs).map((d) => [turnKey(d), d])).values()];
   const domKeys = dom.map(turnKey), hookKeys = hook.map(turnKey);
+  const domSet = new Set(domKeys), hookSet = new Set(hookKeys), eligibleKeys = new Set(eligible.map(turnKey));
+  const rows = new Map(history.map(r => [turnKey(r), r]));
+  collectMoneyHistory(rows, snapshot.money); // dữ liệu hook hiện tại thắng snapshot trước
+  const all = [...rows.values()], allKeys = new Set(rows.keys());
+  const domLimit = snapshot.money_dom_limit ?? MONEY_DOM_LIMIT;
+  const hookLimit = snapshot.money_hook_limit ?? MONEY_HOOK_LIMIT;
+  const visibleKeys = new Set((hook.length ? hook.slice(0, domLimit) : eligible.slice(-domLimit)).map(turnKey));
+  const retainedKeys = new Set([...all].sort((a,b) => ((b.phien ?? 0)-(a.phien ?? 0)) || b.turn-a.turn)
+    .slice(0, hookLimit).map(turnKey));
   return {
     expected: eligible.length,
-    missing_dom: eligible.filter((d) => !domKeys.includes(turnKey(d))).map(turnKey),
+    money_source: 'window.__laTien', historical_rows: all.length,
+    dom_scope: 'latest_visible_rows', dom_limit: domLimit, hook_limit: hookLimit,
+    expected_dom: eligible.filter(d => visibleKeys.has(turnKey(d))).length,
+    missing_dom: eligible.filter((d) => visibleKeys.has(turnKey(d)) && !domSet.has(turnKey(d))).map(turnKey),
     duplicate_hook: hookKeys.filter((k, i) => hookKeys.indexOf(k) !== i),
-    missing_hook: eligible.filter((d) => !hookKeys.includes(turnKey(d))).map(turnKey),
+    missing_hook: eligible.filter((d) => !allKeys.has(turnKey(d))).map(turnKey),
+    missing_retained_hook: eligible.filter(d => retainedKeys.has(turnKey(d)) && !hookSet.has(turnKey(d))).map(turnKey),
     duplicate_dom: domKeys.filter((k, i) => domKeys.indexOf(k) !== i),
-    still_waiting_money: hook.filter((r) => eligible.some((d) => turnKey(d) === turnKey(r)) && !r.last).map(turnKey),
-    nonzero_fake_cost: hook.filter((r) => r.last && ['llm_vnd', 'tts_vnd', 'total_vnd', 'credit_usd']
+    still_waiting_money: all.filter((r) => eligibleKeys.has(turnKey(r)) && !r.last).map(turnKey),
+    nonzero_fake_cost: all.filter((r) => r.last && ['llm_vnd', 'tts_vnd', 'total_vnd', 'credit_usd']
       .some((k) => typeof r.last[k] === 'number' && r.last[k] !== 0)).map(turnKey),
-    missing_fake_cost: hook.filter((r) => eligible.some((d) => turnKey(d) === turnKey(r)) && r.last &&
+    missing_fake_cost: all.filter((r) => eligibleKeys.has(turnKey(r)) && r.last &&
       ['llm_vnd', 'tts_vnd', 'total_vnd'].some((k) => typeof r.last[k] !== 'number' || !Number.isFinite(r.last[k]))).map(turnKey),
-    unfinished_rows: hook.filter((r) => eligible.some((d) => turnKey(d) === turnKey(r)) && r.last?.completed === false).map(turnKey),
+    unfinished_rows: all.filter((r) => eligibleKeys.has(turnKey(r)) && r.last?.completed === false).map(turnKey),
   };
 }
 
 export function auditPass(audit) {
   return ['missing_dom', 'missing_hook', 'duplicate_dom', 'duplicate_hook', 'still_waiting_money', 'nonzero_fake_cost', 'missing_fake_cost', 'unfinished_rows']
-    .every((key) => audit[key].length === 0);
+    .every((key) => audit[key].length === 0) && !(audit.missing_retained_hook?.length);
 }
 
 export function memoryTrend(samples, key, warmupS = 600) {

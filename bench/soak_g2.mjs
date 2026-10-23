@@ -5,7 +5,8 @@ import { createServer } from 'node:net';
 import { homedir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makePlan, readPcmWav, auditMoney, auditPass, auditAudio, audioAuditPass, memoryTrend, workerSocketPath } from './soak_core.mjs';
+import { makePlan, readPcmWav, auditMoney, auditPass, auditAudio, audioAuditPass, memoryTrend, workerSocketPath,
+  collectMoneyHistory, MONEY_DOM_LIMIT, MONEY_HOOK_LIMIT } from './soak_core.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PROJECT = dirname(ROOT).endsWith('/.worktrees') ? resolve(ROOT, '../..') : ROOT;
@@ -143,7 +144,11 @@ export async function execute(options) {
     paid_api_calls: 0, shop_usage_gets: 0, actual_soak: true, server_generations: [] };
   let server = null, ff = null, browserPid = null, backgroundTab = null, generationAt = 0;
   let started = null;
-  const checkpoint = () => writeFileSync(join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  const moneyHistory = new Map();
+  const checkpoint = () => {
+    report.money_history = [...moneyHistory.values()]; // một bản lịch sử chung, không nhân vào từng sample
+    writeFileSync(join(runDir, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  };
   checkpoint();
   async function waitGpuClear() {
     const deadline = performance.now() + 10000;
@@ -179,11 +184,16 @@ export async function execute(options) {
     throw new Error('Model không ready trong hạn startup');
   }
   const jsonEval = async (expression) => JSON.parse(await bounded(ff.chay(`(async()=>JSON.stringify(await (${expression})))()`), 10000, 'BiDi evaluate timeout'));
-  const pageSnapshot = () => jsonEval(`({now_ms:Date.now(),visibility:document.visibilityState,
+  const pageSnapshot = async () => {
+    const page = await jsonEval(`({now_ms:Date.now(),visibility:document.visibilityState,
     metrics:window.__laSoDo(),money:window.__laTien(),
+    money_dom_limit:${MONEY_DOM_LIMIT},money_hook_limit:${MONEY_HOOK_LIMIT},
     done:window.__qaSoak.done,welcomes:window.__qaSoak.welcomes,
     dom_rows:[...document.querySelectorAll('#bt-bang tr[data-session][data-turn]')].map(r=>({session_id:r.dataset.session,turn:Number(r.dataset.turn),state:r.dataset.trangThai})),
     lights:{connection:document.querySelector('#den-ket-noi').textContent,session:document.querySelector('#den-phien').textContent,inhibit:document.querySelector('#giu-thuc').textContent}})`);
+    collectMoneyHistory(moneyHistory, page.money);
+    return page;
+  };
   async function waitPage(predicate, label, seconds = 45) {
     const deadline = performance.now() + seconds * 1000;
     while (performance.now() < deadline) {
@@ -234,7 +244,7 @@ export async function execute(options) {
         const page = await pageSnapshot(), gpu = gpuProcesses();
         const serverMetrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(5000) })).json();
         const ownedPids = new Set(processTree(server.pid));
-        const moneyAudit = auditMoney(page, page.done, page.now_ms);
+        const moneyAudit = auditMoney(page, page.done, page.now_ms, 3000, [...moneyHistory.values()]);
         const sample = { elapsed_s: elapsed, generation: report.server_generations.length, generation_age_s: (performance.now() - generationAt) / 1000,
           server_rss_mib: rssTree(server.pid), browser_rss_mib: rssTree(browserPid),
           vram_mib: gpu.filter((p) => ownedPids.has(p.pid)).reduce((n, p) => n + p.mib, 0),
@@ -265,7 +275,8 @@ export async function execute(options) {
     }
     await sleep(3500); // cho cost sau assistant_done kịp hiển thị; không gọi API.
     report.final_server_metrics = await (await fetch(`http://127.0.0.1:${options.port}/soak-metrics`, { signal: AbortSignal.timeout(5000) })).json();
-    report.final_page = await pageSnapshot(); report.final_money_audit = auditMoney(report.final_page, report.final_page.done, report.final_page.now_ms);
+    report.final_page = await pageSnapshot(); report.final_money_audit = auditMoney(report.final_page,
+      report.final_page.done, report.final_page.now_ms, 3000, [...moneyHistory.values()]);
     report.completed_turns = report.final_page.done.length;
     report.audio_summary = {
       total_known: report.final_page.done.reduce((n, d) => n + (d.sentences_total ?? 0), 0),
