@@ -118,7 +118,8 @@ class UnsentPromotedHedgeTests(unittest.IsolatedAsyncioTestCase):
         original = self.ledger._reserve
         def blocked(*args):
             ids.append(args[0])
-            self.assertIsNone(args[3])  # Admission thứ hai dùng ngày, không bucket.
+            self.assertIsNotNone(args[3])  # Bucket giữ danh tính sau promote.
+            self.assertIsNone(args[4])  # Admission thứ hai không kiểm trần bucket.
             result = original(*args) if after_commit else None
             loop.call_soon_threadsafe(entered.set)
             if not release.wait(10): raise AssertionError('test chưa giải phóng thread SQLite')

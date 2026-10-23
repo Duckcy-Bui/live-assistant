@@ -48,7 +48,7 @@ class AdmissionTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(await self.gate.reserve_hedge('hedge', 25))
         self.assertEqual(self.ledger.snapshot()['total_vnd'], 50)
         with self.ledger._connect() as conn:
-            self.assertIsNone(conn.execute('SELECT bucket FROM requests WHERE id="hedge"').fetchone()[0])
+            self.assertEqual(conn.execute('SELECT bucket FROM requests WHERE id="hedge"').fetchone()[0], "turn")
 
     async def test_ordinary_reservation_still_fails_at_speculative_cap(self):
         self.assertTrue(await self.gate.reserve('primary', 25))

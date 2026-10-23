@@ -127,7 +127,7 @@ class CostTracker:
         for turn, meta in self.turns.items():
             if only is not None and turn not in only: continue
             llm, tts, discarded = Decimal(0), Decimal(0), Decimal(0)
-            attempts, engines, statuses, providers = [], {}, [], {}
+            attempts, engines, statuses, providers, tts_requests = [], {}, [], {}, []
             for rid, info in grouped.get(turn, ()):
                 run = info['run']
                 row = ledger_rows.get(rid)
@@ -160,6 +160,8 @@ class CostTracker:
                 else:
                     tts += amount
                     name = info.get('engine') or 'unknown'
+                    tts_requests.append({'request_id': rid, 'engine': name,
+                                         'vnd': float(amount), 'cost_status': status})
                     bucket = engines.setdefault(name, {'vnd': Decimal(0), 'requests': 0, 'estimated': False, 'unknown': False})
                     bucket['vnd'] += amount; bucket['requests'] += 1
                     bucket['estimated'] |= status == 'estimated'
@@ -177,7 +179,7 @@ class CostTracker:
                 'models': list(dict.fromkeys(a['model'] for a in attempts if a['model'] is not None)),
                 'input_tokens': tokens('input_tokens'), 'output_tokens': tokens('output_tokens'),
                 'llm_attempts': attempts, 'llm_vnd': float(llm), 'llm_by_provider': providers,
-                'tts_vnd': float(tts), 'tts_by_engine': engines,
+                'tts_vnd': float(tts), 'tts_by_engine': engines, 'tts_requests': tts_requests,
                 'discarded_vnd': float(discarded), 'total_vnd': float(total),
                 'credit_usd': float(total / self.exchange), 'estimated': 'estimated' in statuses,
                 'unknown': any(s in {'reserved', 'unknown'} for s in statuses)}
