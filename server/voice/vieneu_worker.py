@@ -151,7 +151,7 @@ class FakeBackend:
 async def serve(backend, path: str, parent: int | None = None) -> None:
     lock = asyncio.Lock()
     started = time.monotonic()
-    count = {'synth': 0, 'cancelled': 0}
+    count = {'synth': 0, 'cancelled': 0, 'dropped_queued': 0}
 
     async def handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         try:
@@ -172,6 +172,10 @@ async def serve(backend, path: str, parent: int | None = None) -> None:
                 await writer.drain()
                 return
             async with lock:
+                if reader.at_eof():
+                    # T4.100: client đã đóng trong lúc xếp hàng (vd bản soạn bị huỷ): không chiếm GPU cho câu bỏ đi
+                    count['dropped_queued'] += 1
+                    return
                 count['synth'] += 1
                 writer.write(frame(b'M', json.dumps({'sample_rate': OUT_RATE, 'format': 's16le'}).encode()))
                 await writer.drain()
@@ -190,6 +194,14 @@ async def serve(backend, path: str, parent: int | None = None) -> None:
 
                 th = threading.Thread(target=produce, daemon=True)
                 th.start()
+
+                gone = []
+
+                async def watch_eof():
+                    await reader.read()          # trả b'' khi client đóng: dừng sinh ngay, không đợi lần ghi sau
+                    gone.append(True)
+                    stop.set()
+                watcher = asyncio.ensure_future(watch_eof())
                 first = None
                 nbytes = 0
                 try:
@@ -202,6 +214,8 @@ async def serve(backend, path: str, parent: int | None = None) -> None:
                         nbytes += len(item)
                         writer.write(frame(b'A', item))
                         await writer.drain()            # client đã ngắt -> ném lỗi -> dừng sinh tiếng
+                    if gone:
+                        raise ConnectionResetError('client đã đóng')
                     writer.write(frame(b'E', json.dumps({'first_s': first, 'total_s': time.monotonic() - t0,
                                                          'audio_ms': nbytes // 2 * 1000 // OUT_RATE}).encode()))
                     await writer.drain()
@@ -209,6 +223,7 @@ async def serve(backend, path: str, parent: int | None = None) -> None:
                     count['cancelled'] += 1
                 finally:
                     stop.set()
+                    watcher.cancel()
                     await asyncio.to_thread(th.join, 30)
         except (ConnectionError, BrokenPipeError):
             pass

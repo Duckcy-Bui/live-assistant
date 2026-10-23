@@ -26,6 +26,9 @@ from .tts.base import credit_to_vnd
 log = logging.getLogger('server.voice.tts')
 
 UPPER_MS_PER_CHAR = 120 * 1.5   # trần ước tính thời lượng audio để giữ ngân sách (đo: ~66 ms/ký tự)
+# T4.100: engine có `reports_start` (worker VieNeu chạy từng câu một) tính timeout byte đầu từ lúc worker thật sự bắt đầu
+# câu; thời gian xếp hàng sau câu trước có trần riêng này (lần đo I: câu trước 12–15 s audio làm câu sau chờ >6 s).
+QUEUE_MAX_S = 30.0
 STOP_ACK_TIMEOUT_S = 0.3
 ACK_GRACE_S = 2.0
 
@@ -439,6 +442,30 @@ class SpeechStream:
                 await asyncio.gather(*race.tasks.values(), return_exceptions=True)
             seg.queue.put_nowait(None)
 
+    async def _first_chunk(self, it, eng: TtsEngine, attempt: int, race: '_Race') -> bytes:
+        """Chờ chunk đầu. Mốc cfg.timeout_s tính từ lúc gửi, hoặc với engine `reports_start` thì từ lúc engine báo đã
+        bắt đầu câu (không tính xếp hàng, xếp hàng có trần QUEUE_MAX_S). Ném StopAsyncIteration nếu không có audio."""
+        loop = asyncio.get_running_loop()
+        t0 = loop.time()
+        queued = getattr(eng, 'reports_start', False)
+        nxt = asyncio.ensure_future(anext(it))
+        try:
+            while True:
+                started = race.started.get(attempt) if queued else t0
+                limit = (started + self.cfg.timeout_s) if started is not None else (t0 + QUEUE_MAX_S)
+                left = limit - loop.time()
+                if left <= 0:
+                    what = 'chưa có byte đầu' if started is not None else 'vẫn xếp hàng'
+                    raise TtsError(f'quá {self.cfg.timeout_s if started is not None else QUEUE_MAX_S}s {what}',
+                                   kind='timeout_first_byte')
+                done, _ = await asyncio.wait({nxt}, timeout=left if started is not None else min(left, 0.1))
+                if nxt in done:
+                    return nxt.result()
+        finally:
+            if not nxt.done():
+                nxt.cancel()
+                await asyncio.gather(nxt, return_exceptions=True)
+
     async def _attempt(self, seg: _Seg, eng: TtsEngine, attempt: int, race: '_Race') -> None:
         """Một request TTS trong cuộc đua của câu. Chỉ request thắng mới đẩy audio vào hàng đợi của câu."""
         req = uuid.uuid4().hex
@@ -482,11 +509,9 @@ class SpeechStream:
         try:
             try:
                 sent = True
-                first = await asyncio.wait_for(anext(it), self.cfg.timeout_s)
+                first = await self._first_chunk(it, eng, attempt, race)
             except StopAsyncIteration:
                 first = None
-            except asyncio.TimeoutError:
-                raise TtsError(f'quá {self.cfg.timeout_s}s chưa có byte đầu', kind='timeout_first_byte') from None
             if first is None:
                 raise TtsError('không có audio', kind='no_audio')
             if not race.claim(attempt):
