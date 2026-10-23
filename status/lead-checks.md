@@ -671,3 +671,4 @@
 - 10-24 02:25 cron: qa/voice review nối A3, po chốt câu; brain/frontend chờ.
 - 10-24 02:27 po 3 câu nối A3 f57613c gộp main.
 - 10-24 02:28 qa ee7241e: 197 test có 1 FAIL StreamLifecycleRegressionTest.forcedButStillReading… (frontend cùng hash PASS) → brain điều tra flaky; không INTERNET (aapt2).
+- 10-24 02:29 frontend nối A3 9fa999f (áp câu 6.3; 197 test pass, không INTERNET) → qa kết luận trên hash này.
