@@ -206,3 +206,4 @@
 - 13:10 gộp audit DOM qa 9c84e36 (45 node pass); giao qa T5.67.
 - 13:13 gộp T5.58 74b141d; báo MÁY YÊN cho chủ dự án đo WER + G2.
 - 13:14 gộp ui-copy 22 (T5.65) của po.
+- 13:16 cron: chủ dự án đã đặt micro 0.50, chưa chạy WER; GPU trống. 4 agent working (offline nhẹ), po giao user-guide T5.65.
