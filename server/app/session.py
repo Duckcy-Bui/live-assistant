@@ -277,6 +277,7 @@ class AppSession:
         self._pending: dict[int, asyncio.Future] = {}
         self._req_obs: dict[int, dict] = {}     # id frame_request → bộ ba brain yêu cầu (có thể rỗng)
         self._req_reason: dict[int, str] = {}   # id frame_request → reason
+        self._req_turn: dict[int, int] = {}     # T5.76: id frame_request → lượt (tham số turn, không có thì lượt mới nhất)
         # T5.76: các lần trang trả lời frame_request lý do user_spoke: khung mới (FRAME_IN) hay khung cũ được xác nhận
         # (frame_unchanged). Dùng để ghi frame_fresh/frame_age_ms vào log từng lượt.
         self._frame_replies: deque[dict] = deque(maxlen=50)
@@ -317,7 +318,7 @@ class AppSession:
                 last.get("turn") if isinstance(last, dict) else None
             tt = self.turn_timing(turn) if isinstance(turn, int) else None
             if tt is not None and msg.get("type") == "assistant_done":
-                tt = {**tt, **self._frame_info(tt)}
+                tt = {**tt, **self._frame_info(turn)}
             self.turn_log.write(self.id, msg, tt)
 
     async def _send_audio(self, a: Any) -> None:
@@ -333,18 +334,19 @@ class AppSession:
         if self._req_reason.get(rid) != "user_spoke":
             return
         now_ms, now = P.now_ms(), time.monotonic()
-        self._frame_replies.append({"at_ms": now_ms, "fresh": fresh,
-                                    "frame_received_ms": now_ms - (now - f.received_mono) * 1000})
+        # Tuổi khung tính từ lúc trang chụp (captured_ms, đã quy giờ máy chủ); thiếu thì từ lúc máy chủ nhận.
+        goc = f.captured_ms if isinstance(f.captured_ms, (int, float)) else now_ms - (now - f.received_mono) * 1000
+        self._frame_replies.append({"at_ms": now_ms, "fresh": fresh, "turn": self._req_turn.get(rid), "frame_ms": goc})
 
-    def _frame_info(self, tt: dict) -> dict:
-        """T5.76: khung của lượt = lần trả lời user_spoke đầu tiên từ turn_final_ms trở đi (brain xin khung ngay sau
-        khi chốt lượt). frame_fresh: trang gửi khung mới (true) hay xác nhận khung cũ (false); frame_age_ms: tuổi của
-        khung lúc trả lời. Không tìm được (không có turn_final_ms, nhìn tắt, quá hạn) thì null."""
-        tf = tt.get("turn_final_ms")
-        r = next((x for x in self._frame_replies if isinstance(tf, (int, float)) and x["at_ms"] >= tf), None)
+    def _frame_info(self, turn: int) -> dict:
+        """T5.76 (review la-voice): khung của lượt = lần trả lời user_spoke CUỐI CÙNG được gắn với đúng lượt đó trước
+        assistant_done: bản final, hoặc bản soạn được promote khi lượt chốt bằng im lặng (bản soạn sau cùng). Lần xin
+        lúc speech_start của lượt sau gắn với lượt sau, nên nói chen không làm lệch lượt. frame_fresh: trang gửi khung
+        mới (true) hay xác nhận khung cũ (false); frame_age_ms: lúc trả lời − lúc trang chụp khung. Không có thì null."""
+        r = next((x for x in reversed(self._frame_replies) if x["turn"] == turn), None)
         if r is None:
             return {"frame_fresh": None, "frame_age_ms": None}
-        return {"frame_fresh": r["fresh"], "frame_age_ms": round(r["at_ms"] - r["frame_received_ms"], 1)}
+        return {"frame_fresh": r["fresh"], "frame_age_ms": round(r["at_ms"] - r["frame_ms"], 1)}
 
     def turn_timing(self, turn: int) -> dict:
         """Mốc L-14 mà tầng /ws biết về một lượt (đồng hồ máy chủ)."""
@@ -368,7 +370,7 @@ class AppSession:
 
     async def request_frame(self, reason: str = "user_spoke", timeout: float = 1.0, *,
                             source_epoch: int | None = None, baseline_id: int | None = None,
-                            revision: int | None = None) -> Frame | None:
+                            revision: int | None = None, turn: int | None = None) -> Frame | None:
         """Gửi frame_request và chờ: khung mới, hoặc khung cache được frame_unchanged xác nhận; không có thì None.
         Có bộ ba quan sát (T5.6) thì Frame.observe chỉ được gắn khi metadata trang trả khớp bộ ba đó."""
         if not self.active or self.controls["vision"] != "on" or self.conn is None:
@@ -381,6 +383,9 @@ class AppSession:
                                   ("revision", revision)) if v is not None}
         self._req_obs[rid] = want
         self._req_reason[rid] = reason
+        # Lượt được cấp ngay lúc user.speech_start (next_turn), nên bản soạn và bản final của lượt N xin khung khi
+        # self._turn đã là N; brain có thể truyền turn rõ ràng.
+        self._req_turn[rid] = turn if isinstance(turn, int) and not isinstance(turn, bool) else self._turn
         await self.send({"type": "frame_request", "id": rid, "reason": reason, **want})
         try:
             return await asyncio.wait_for(fut, timeout)
@@ -390,6 +395,7 @@ class AppSession:
             self._pending.pop(rid, None)
             self._req_obs.pop(rid, None)
             self._req_reason.pop(rid, None)
+            self._req_turn.pop(rid, None)
             self._meta_for.pop(rid, None)
 
     def _match_obs(self, rid: int, meta: dict | None, frame_seq: int) -> dict | None:

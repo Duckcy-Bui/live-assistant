@@ -25,59 +25,87 @@ def _phien(tmp_path):
     return s
 
 
-async def _xin_khung(s, tra_loi):
-    """Brain xin khung user_spoke; trang trả lời bằng tra_loi(rid)."""
-    t = asyncio.create_task(s.request_frame("user_spoke", timeout=1.0))
+async def _xin_khung(s, tra_loi, reason="user_spoke"):
+    """Xin khung (như brain hoặc lúc speech_start); trang trả lời bằng tra_loi(rid)."""
+    t = asyncio.create_task(s.request_frame(reason, timeout=1.0))
     await asyncio.sleep(0)
     rid = [m for m in s.conn.gui if m.get("type") == "frame_request"][-1]["id"]
     tra_loi(rid)
     return await t
 
 
-def _khung(seq, rid):
-    return P.FrameIn(seq=seq, t_ms=P.now_ms(), width=16, height=9, diff_bp=0, reason=1, req_id=rid, jpeg=b"\xff\xd8x")
+def _khung(seq, rid, chup_truoc_ms=0.0):
+    return P.FrameIn(seq=seq, t_ms=P.now_ms() - chup_truoc_ms, width=16, height=9, diff_bp=0, reason=1, req_id=rid,
+                     jpeg=b"\xff\xd8x")
 
 
 def _dong(tmp_path):
     f = next((tmp_path / "logs").glob("turns-*.jsonl"))
-    return [json.loads(x) for x in f.read_text().splitlines() if json.loads(x)["type"] == "assistant_done"]
+    return {d["turn"]: d["turn_timing"] for d in map(json.loads, f.read_text().splitlines()) if d["type"] == "assistant_done"}
 
 
-def test_khung_moi_va_khung_xac_nhan_khong_doi(tmp_path):
+def test_khung_moi_khung_cu_va_tuoi_tinh_tu_luc_chup(tmp_path):
     s = _phien(tmp_path)
 
     async def t():
-        # lượt 1: trang gửi khung mới
-        s._mark(1, "turn_final_ms", P.now_ms())
-        assert (await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)))) is not None
+        s.next_turn()                                             # lượt 1 (speech_start)
+        await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid, chup_truoc_ms=250)))   # mã hoá + tải lên 250 ms
         await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
         await asyncio.sleep(0.05)
-        # lượt 2: màn hình không đổi → frame_unchanged xác nhận khung cũ (seq 1)
-        s._mark(2, "turn_final_ms", P.now_ms())
-        assert (await _xin_khung(s, lambda rid: s.on_frame_unchanged({"id": rid, "frame_seq": 1}))) is not None
+        s.next_turn()                                             # lượt 2: màn hình không đổi
+        await _xin_khung(s, lambda rid: s.on_frame_unchanged({"id": rid, "frame_seq": 1}))
         await s.send({"type": "assistant_done", "turn": 2, "with_frame": True})
-        # lượt 3: gõ chữ, không có turn_final_ms → không suy
-        await s.send({"type": "assistant_done", "turn": 3, "with_frame": False})
     asyncio.run(t())
-    d1, d2, d3 = _dong(tmp_path)
-    assert d1["turn_timing"]["frame_fresh"] is True and d1["turn_timing"]["frame_age_ms"] < 20
-    assert d2["turn_timing"]["frame_fresh"] is False and d2["turn_timing"]["frame_age_ms"] >= 40
-    assert d3["turn_timing"] is None or d3["turn_timing"].get("frame_fresh") is None
+    d = _dong(tmp_path)
+    assert d[1]["frame_fresh"] is True and 250 <= d[1]["frame_age_ms"] < 300     # tính từ lúc chụp, không phải lúc nhận
+    assert d[2]["frame_fresh"] is False and d[2]["frame_age_ms"] >= 300
 
 
-def test_chi_tinh_tra_loi_user_spoke_sau_turn_final(tmp_path):
+def test_im_lang_chot_bang_ban_soan_promote_van_co_khung(tmp_path):
+    """Lượt chốt bằng im lặng, bản soạn được promote: không có lần xin nào sau turn_final, vẫn lấy lần xin của bản soạn."""
     s = _phien(tmp_path)
 
     async def t():
-        # trả lời lúc bắt đầu nói (trước turn_final) và lần quan sát (reason khác) không được dùng cho lượt
+        s.next_turn()
+        await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)))                 # speech_start
+        await _xin_khung(s, lambda rid: s.on_frame_unchanged({"id": rid, "frame_seq": 1}))   # bản soạn L-26
+        s._mark(1, "turn_final_ms", P.now_ms())                                       # chốt sau, không xin thêm
+        await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
+    asyncio.run(t())
+    assert _dong(tmp_path)[1]["frame_fresh"] is False
+
+
+def test_noi_chen_truoc_assistant_done_khong_lay_khung_luot_sau(tmp_path):
+    s = _phien(tmp_path)
+
+    async def t():
+        s.next_turn()                                                                 # lượt 1
         await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)))
-        s._mark(1, "turn_final_ms", P.now_ms() + 1)
-        tk = asyncio.create_task(s.request_frame("observe", timeout=1.0))
+        await _xin_khung(s, lambda rid: s.on_frame_unchanged({"id": rid, "frame_seq": 1}))   # bản final: không đổi
+        s.next_turn()                                                                 # nói chen: speech_start lượt 2
+        await _xin_khung(s, lambda rid: s.on_frame(_khung(2, rid)))                 # khung mới cho lượt 2
+        await s.send({"type": "assistant_done", "turn": 1, "with_frame": True, "interrupted": True})
+        await s.send({"type": "assistant_done", "turn": 2, "with_frame": True})
+    asyncio.run(t())
+    d = _dong(tmp_path)
+    assert (d[1]["frame_fresh"], d[2]["frame_fresh"]) == (False, True)
+
+
+def test_chi_tinh_user_spoke_va_turn_ro_rang(tmp_path):
+    s = _phien(tmp_path)
+
+    async def t():
+        s.next_turn()
+        await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)), reason="observe")   # quan sát: không tính
+        await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
+        # brain truyền turn rõ ràng
+        tk = asyncio.create_task(s.request_frame("user_spoke", timeout=1.0, turn=7))
         await asyncio.sleep(0)
         rid = [m for m in s.conn.gui if m.get("type") == "frame_request"][-1]["id"]
         s.on_frame(_khung(2, rid))
         await tk
-        await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
+        await s.send({"type": "assistant_done", "turn": 7, "with_frame": True})
     asyncio.run(t())
-    (d,) = _dong(tmp_path)
-    assert (d["turn_timing"]["frame_fresh"], d["turn_timing"]["frame_age_ms"]) == (None, None)
+    d = _dong(tmp_path)
+    assert (d[1]["frame_fresh"], d[1]["frame_age_ms"]) == (None, None)
+    assert d[7]["frame_fresh"] is True
