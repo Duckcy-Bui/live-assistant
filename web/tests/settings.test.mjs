@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { thayDoi, chuApDung, nhanModel, modelChoChon } from '../settings.js';
 
 test('thayDoi chỉ gửi khoá khác giá trị máy chủ; null = về mặc định', () => {
@@ -187,4 +188,23 @@ test('Lưu cài đặt: gui() trả false thì báo chưa lưu được ngay và
   assert.equal(el['cd-thong-bao'].textContent, 'Chưa lưu được cài đặt.');
   assert.equal(el['cd-luu'].disabled, false);
   assert.equal(cd.nhanKetQua({ request_id: 'bat-ky', ok: true }), false);
+});
+
+test('R08: câu riêng tư giọng đọc trong Cài đặt theo welcome.privacy, không ghi cứng ShopAIKey', () => {
+  const { el, $ } = giaDom();
+  const cd = taoCaiDat({ $, gui: () => true });
+  const cong = (privacy) => ({ quanSat: false, ghiNho: false, privacy });
+  cd.batDau(null, cong({ tts_mode: 'local', tts: null }));
+  assert.equal(el['cd-rieng-tu-giong'].textContent, 'Giọng đọc chỉ chạy trong máy; chữ câu trả lời không gửi ra ngoài để tạo giọng.');
+  assert.doesNotMatch(el['cd-rieng-tu-giong'].textContent, /shop/i, 'chuỗi chỉ trong máy: không có câu gửi shop');
+  cd.batDau(null, cong({ tts_mode: 'shop', tts: 'ShopAIKey (gpt-4o-mini-tts)' }));
+  assert.match(el['cd-rieng-tu-giong'].textContent, /gửi tới ShopAIKey \(gpt-4o-mini-tts\)\.$/);
+  cd.batDau(null, cong({ tts_mode: 'shop', tts: 'Dịch vụ khác' }));
+  assert.match(el['cd-rieng-tu-giong'].textContent, /gửi tới Dịch vụ khác\.$/);
+  cd.batDau(null, cong({ tts_mode: 'fake' }));
+  assert.equal(el['cd-rieng-tu-giong'].textContent, 'Không gửi ra ngoài (chế độ giả).');
+  cd.batDau(null, cong(undefined));                       // app chưa truyền privacy: câu chung, không tên dịch vụ
+  assert.doesNotMatch(el['cd-rieng-tu-giong'].textContent, /ShopAIKey|gpt-4o/);
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, /ShopAIKey|gpt-4o-mini-tts/, 'index.html không ghi cứng tên dịch vụ');
 });

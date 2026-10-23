@@ -1,6 +1,7 @@
 // Mục "Cài đặt" (T5.24, GĐ4; websocket.md 4.17). Thay đổi gửi qua /ws (settings_set), máy chủ lưu data/settings.json.
 // Trang chỉ hiện giá trị máy chủ xác nhận (welcome.settings / settings_result); không giữ bản riêng, không hiện key.
 // Câu chữ là nháp, chờ la-po chốt vào ui-copy.
+import { cauGiongRiengTu } from './privacy-copy.js';
 
 const CHE_DO = { suspend: 'suspend', 'idle+suspend': 'idle+suspend', off: false };
 const TEN_KHOA = { tts_voice: 'giọng đọc', voice_commands: 'lệnh nói', inhibit: 'giữ máy thức', light_model: 'model trả lời' };
@@ -189,7 +190,13 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null, henGio 
 
   return {
     // welcome mới (kể cả sau mất kết nối): xoá trạng thái Nghe thử cũ.
-    batDau(s, c) { st = s ?? null; cong = c; $('cai-dat').hidden = !st; datLaiMau(); ve(); },
+    // c.privacy = welcome.privacy: câu riêng tư giọng đọc theo tts_mode/tts thật (R08), cùng hàm với đoạn đầu trang.
+    batDau(s, c) {
+      st = s ?? null; cong = c; $('cai-dat').hidden = !st; datLaiMau();
+      const g = cauGiongRiengTu(c?.privacy);
+      $('cd-rieng-tu-giong').textContent = `${g.truoc}${g.ten ?? ''}${g.sau}`;
+      ve();
+    },
     nhanKetQua(m) {
       const khoa = cho.get(m.request_id);
       if (!khoa) return false;
