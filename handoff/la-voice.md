@@ -1,8 +1,11 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 14:15
+Cập nhật: 2026-10-23 14:31
 
 ## Đang làm: chờ việc. G2 xong 14:01; được test CPU; CHƯA GPU/8770/Firefox/API tới khi chủ dự án tắt máy chủ
+- CHỜ hash (la-lead 14:29): (a) la-qa cải thiện trang đo click → review bằng mô phỏng findClick: `node /tmp/claude-1000/-home-duckcy-work-live-assistant--worktrees-la-voice/3b9dec83-d876-4474-910f-a855cc1809d9/scratchpad/click_probe.mjs <đường dẫn dsp.mjs>` (biên độ 0,02–0,2, vang, nhiễu; sửa script nếu API đổi sang nhiều click). (b) la-frontend sửa T5.76 (frame_fresh gán lượt, age từ captured_ms, ảnh thu nhỏ theo tỉ lệ) → `node /tmp/claude-1000/-home-duckcy-work-live-assistant--worktrees-la-voice/3b9dec83-d876-4474-910f-a855cc1809d9/scratchpad/cursor_probe.mjs <đường dẫn frame-diff.js>` + test_frame_fresh + frame-diff.test.mjs. Mốc cũ: 2560 nền tối 296/676, 3840 nền tối 0/576. Script ở scratchpad có thể mất khi khởi động lại: viết lại theo mô tả ở status 14:22/14:28.
+- T5.82 xong (không sửa): lệnh cho chủ dự án `cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8774 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8774/`.
+- Pane: la-lead w1:pH, la-brain w3:p2, la-frontend w3:p4, la-po w3:p6, la-qa w3:p7.
 - T5.72 xong: 2de7a42 (sửa textnorm) + 6a94128 (test hiện trạng) + 7fc7024 (rủi ro "3 100"); gộp sau G2 theo thứ tự đó.
 - T5.77 xong 7cced1d + d9e3bf9 (sau T5.72): viết tắt TP./TS.…, "Bước 1.", "v.v.", URL dài; for_tts đọc viết tắt.
 - T5.68 = 50ff445 + 8bb6a9a (đã rebase; thay 7161df8 + d2bbda4), gộp sau G2: docs/spike/t5.68-commit-reuse.md; cờ [voice] commit_reuse_tail_voice_ms (mặc định 0); trường đo stt_source/stt_wait_ms. Treo: sau G2 lấy g = turn_final_ms − speech_end_ms của lượt key để điền tiết kiệm thật; la-brain chép thêm trường vào timing (server/brain/session.py:515).

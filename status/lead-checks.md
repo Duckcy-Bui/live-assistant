@@ -265,3 +265,4 @@
 - 14:26 cron: giao po T5.80 kịch bản G2 bù, qa T5.81 đánh dấu thẻ + chấm nội dung, voice T5.82 click calibration; brain T5.79; frontend T5.76 sửa review. 8770 vẫn mở.
 - 14:28 T5.79: F cho thấy request no-header có bị tính (~23đ) → không settle 0; brain đề xuất ước tính input-only.
 - 14:28 T5.82 xong (lệnh calibration); qa làm 3 cải thiện click, cổng 8776.
+- 14:29 watchdog: 5/5 chạy (frontend T5.76, brain T5.79, po T5.80, qa T5.81+calibration, voice review). 8770 vẫn mở.
