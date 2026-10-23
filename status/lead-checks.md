@@ -321,3 +321,4 @@
 - 16:46 gộp po ui-copy 24/25 8e11da2 → 7bc7c26.
 - 16:49 T5.86 trang 2f9b792 giữ tới sau G2 bù (đổi frame_meta); voice review.
 - 16:50 voice review T5.86 trang 2f9b792 ĐẠT (2 thấp contract → brain docs).
+- 16:50 watchdog: po cập nhật g3-g4-status; voice chờ review runner T5.70. Chờ chủ dự án 'sẵn sàng'.
