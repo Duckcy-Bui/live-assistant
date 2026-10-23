@@ -674,3 +674,6 @@
 - 10-24 02:29 frontend nối A3 9fa999f (áp câu 6.3; 197 test pass, không INTERNET) → qa kết luận trên hash này.
 - 10-24 02:29 voice review giọng nối A3 ee7241e ĐẠT (202 test); THẤP NguonShop bắt Exception → frontend; 2 khác PC (micro nghỉ khi chờ model, câu mới bị bỏ) → po ghi A3/A4.
 - 10-24 02:29 qa đang probe 2 ca vòng đời 9fa999f: NguonShop không kiểm Hủy trước tác vụ nền (vẫn start rồi mới stop); BatDau khi đang dọn dẹp + DonDep(false) cũ không generation → phiên mới báo sạch sớm.
+
+- 2026-10-24T02:30:48+07:00 — PO kiểm watchdog khi đang làm assignment02:29: cảnh báo lead hết quota không khớp output làm việc02:29, lead đang điều phối brain/QA/frontend. Không nhận lại vai dự phòng hoặc giao việc thay lead. PO tiếp tục docs A3/A4; không test/API/A06/adb/GPU/merge/duyệt/GO.
+- 10-24 02:32 qa tái hiện 2 P2 nối A3 9fa999f (R1 Hủy trước worker vẫn start; R2 DonDep phiên cũ không generation) → frontend sửa.
