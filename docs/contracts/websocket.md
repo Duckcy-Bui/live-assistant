@@ -453,6 +453,37 @@ Mỗi `code` được gửi tối đa một lần mỗi 5 s cho một kết nố
 
 Smoke Firefox đo khoảng từ lúc nhận `tts_stop` đến lúc gửi xong `tts_state stopped`: **< 1 ms** (dưới độ phân giải `performance.now()`), mục tiêu ≤50 ms. Tiếng thật tắt sau đó thêm một khối render cộng `outputLatency`.
 
+**Đo nói chen GĐ3 (T5.48; tên trường chốt với la-voice T5.42 và la-qa T5.41):**
+- Chỉ bật khi trang mở bằng `?do_noi_chen=1`. Không đo thì trang giữ y như trên, không gửi thêm gì.
+- Khi đo, `tts_state stopped` vẫn gửi ngay như trên. Sau đó trang gửi thêm **`tts_stop_timing`** (trang → máy chủ), một lần cho mỗi `tts_stop`:
+```json
+{"type": "tts_stop_timing", "turn": 13, "seg": 1, "reason": "barge_in", "server_t_ms": 1792670409380,
+ "playing_nodes_at_stop": 1, "rx_t_ms": 1792670409131.2, "rx_perf_ms": 81234.5,
+ "stopped_sent_perf_ms": 81234.6, "stopped_sent_t_ms": 1792670409131.3,
+ "silent_t_ms": 1792670409142.0, "silent_perf_ms": 81245.3, "silent_method": "onended",
+ "ac_stop_s": 61.92, "output_latency_ms": 25.0, "base_latency_ms": 10.0, "audible_silent_t_ms": 1792670409167.0}
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `seg` | Câu đang kêu lúc nhận `tts_stop` (nhỏ nhất nếu nhiều câu); `null` nếu không câu nào đang kêu |
+| `server_t_ms` | `t_ms` của tin `tts_stop`, chép lại nguyên |
+| `playing_nodes_at_stop` | Số `AudioBufferSourceNode` đang kêu lúc dừng; 0 = chỉ xoá hàng đợi |
+| `rx_*` | Lúc trang nhận `tts_stop` |
+| `stopped_sent_*` | Lúc trang gửi xong `tts_state stopped` |
+| `silent_*` | Lúc `onended` của node cuối bị dừng, tức đồ thị audio đã ngừng. Đây là mốc callback, **không** phải âm thanh đo ở loa |
+| `silent_method` | `onended`; `not_playing` (không node nào đang kêu, mốc im = lúc nhận; QA không đưa vào mẫu nói chen đang phát); `timeout` (500 ms chưa thấy `onended`, mọi `silent_*`/`audible_*` = `null`) |
+| `ac_stop_s` | `AudioContext.currentTime` lúc gọi `stop()` |
+| `audible_silent_t_ms` | **Ước tính** lúc loa im = `silent_t_ms + output_latency_ms`. Trình duyệt không có `outputLatency` thì `null`, không coi là 0 |
+
+- Đồng hồ: `*_t_ms` là epoch ms của trang. `*_perf_ms` là `performance.now()` của trang, máy chủ **không** cộng offset cho nhóm này.
+- Máy chủ quy `rx_t_ms`, `stopped_sent_t_ms`, `silent_t_ms`, `audible_silent_t_ms` về đồng hồ máy chủ bằng offset ping/pong, như `tts_state`. Sau đó máy chủ làm ba việc:
+  - ghi mốc lượt `client_stop_rx_ms`, `client_silent_ms`, `client_audible_silent_ms` (lấy cái đầu tiên của lượt);
+  - log một dòng `tts_stop_timing {...}` ở logger `la.app`, kèm `session_id`, các trường `*_perf_ms`, `clock_offset_ms` và `clock_rtt_ms` để QA ghép;
+  - chuyển cho voice qua `voice.on_client` tin `{"type": "tts_stop_timing", "turn", "seg", "reason", "rx_ms", "stopped_sent_ms", "silent_ms", "audible_silent_ms", "silent_method", "output_latency_ms", "playing_nodes_at_stop", "clock_offset_ms", "clock_rtt_ms"}`, trong đó `*_ms` đã là giờ máy chủ.
+- Tin sai định dạng (`turn` không phải số nguyên, `silent_method` lạ) thì máy chủ báo `notice bad_packet`. Số không hữu hạn thì máy chủ thay bằng `null`.
+- QA tính: `page_ms = silent_perf_ms − rx_perf_ms` (giữ cả chặng ACK `stopped_sent_perf_ms − rx_perf_ms`); tổng ước tính = `audible_silent_ms − onset`.
+
 ### 4.13 Phím tắt (T5.4)
 - `controls.by` có thêm giá trị `shortcut`: lệnh đến từ phím tắt GNOME qua `bin/la-ctl`. Trang làm theo như với `voice`/`server`.
 - **`rechoose_request`** (máy chủ → trang): `{"type": "rechoose_request", "by": "shortcut"}`. Trang hiện lời nhắc bấm "Chọn lại cửa sổ" (hoặc "Chia sẻ cửa sổ" nếu chưa chia sẻ) và làm nổi nút đó. Trang không tự mở hộp thoại, vì `getDisplayMedia` cần thao tác của người dùng.

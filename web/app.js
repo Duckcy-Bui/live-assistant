@@ -15,7 +15,9 @@ import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from '
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
-const AEC = thamSo.get('aec') !== '0';   // aec=0: tắt khử vọng/lọc ồn/tự chỉnh mức để đo đối chứng (GĐ3)
+const AEC = thamSo.get('aec') !== '0';
+// T5.48 (GĐ3): đo nói chen. Bật thì sau mỗi tts_stop trang gửi thêm tts_stop_timing (mốc nhận, mốc tiếng im).
+const DO_NOI_CHEN = thamSo.get('do_noi_chen') === '1';   // aec=0: tắt khử vọng/lọc ồn/tự chỉnh mức để đo đối chứng (GĐ3)
 const cfg = {
   ...MAC_DINH,
   chuKyMs: Number(thamSo.get('chu_ky')) || MAC_DINH.chuKyMs,
@@ -964,6 +966,7 @@ function vachPhienMoi() {
 // ---------- Kết nối /ws ----------
 const player = new Player({
   tatTieng: thamSo.get('tat_loa') === '1',
+  baoDoDung: DO_NOI_CHEN ? (m) => { dem.doNoiChen = [...(dem.doNoiChen ?? []), m].slice(-50); ketNoi.guiJson(m); } : null,
   baoTrangThai: (m) => {
     dem.ttsState[m.state] = (dem.ttsState[m.state] ?? 0) + 1;
     ketNoi.guiJson(m);
@@ -1152,7 +1155,8 @@ const ketNoi = new KetNoi({
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
         const t0 = performance.now();
-        player.dung(m.turn);
+        player.dung(m.turn, DO_NOI_CHEN
+          ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
         dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
         if (dem.dungLoaMs.length > 50) dem.dungLoaMs.shift();
         dem.ttsStop++;

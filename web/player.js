@@ -1,10 +1,13 @@
 // Phát TTS_OUT (PCM s16 mono, thường 24 kHz) liền mạch; báo tts_state start/end/stopped (websocket.md mục 3.4, 4.4).
 const DEM_TOI_THIEU_S = 0.1;
+const CHO_IM_TOI_DA_MS = 500;   // T5.48: chờ onended của node bị stop tối đa chừng này
 
 export class Player {
-  // baoTrangThai(msg tts_state); tatTieng: chỉ dùng cho test tự động (không phát ra loa)
-  constructor({ baoTrangThai, tatTieng = false }) {
+  // baoTrangThai(msg tts_state); tatTieng: chỉ dùng cho test tự động (không phát ra loa).
+  // baoDoDung(msg tts_stop_timing): chỉ truyền khi đo nói chen (T5.48, ?do_noi_chen=1); không truyền thì không đo.
+  constructor({ baoTrangThai, tatTieng = false, baoDoDung = null }) {
     this.baoTrangThai = baoTrangThai;
+    this.baoDoDung = baoDoDung;
     this.ctx = null;
     this.tatTieng = tatTieng;
     this.lucTiepTheo = 0;
@@ -79,6 +82,9 @@ export class Player {
       nguon.connect(this.ra);
       const luc = Math.max(ctx.currentTime + 0.02, this.lucTiepTheo);
       nguon.start(luc);
+      nguon.lucBatDau = luc;
+      nguon.lucHet = luc + buf.duration;
+      nguon.seg = c.seg;
       if (c.batDau === null) {
         c.batDau = luc;
         const tMs = Date.now() + (luc - ctx.currentTime) * 1000;
@@ -109,14 +115,19 @@ export class Player {
 
   // Dừng ngay mọi câu của lượt ≤ turn (mặc định: tất cả). Báo `stopped` cho câu đang kêu; lượt chưa kịp kêu
   // câu nào thì báo `stopped` với played_ms 0 cho câu đầu còn chờ, để máy chủ không phải đợi.
-  dung(turn = Infinity) {
+  // moc (T5.48, chỉ khi đo): {turn, reason, server_t_ms, rx_t_ms, rx_perf_ms} của tin tts_stop vừa nhận.
+  dung(turn = Infinity, moc = null) {
     const bayGio = this.ctx?.currentTime ?? 0;
     const daBaoLuot = new Set();
     const choBao = new Map();
+    const dangKeu = [];
     for (const [k, c] of this.cau) {
       if (c.turn > turn) continue;
       c.dung = true;
-      for (const n of c.nguon) { try { n.stop(); } catch { /* chưa start */ } }
+      for (const n of c.nguon) {
+        if (moc && n.lucBatDau <= bayGio && n.lucHet > bayGio) dangKeu.push(n);
+        try { n.stop(); } catch { /* chưa start */ }
+      }
       if (c.batDau !== null && c.batDau <= bayGio && !c.daBao) {
         this.baoTrangThai({ type: 'tts_state', turn: c.turn, seg: c.seg, state: 'stopped',
           played_ms: Math.round((Math.min(bayGio, c.ketThuc) - c.batDau) * 1000), t_ms: Date.now() });
@@ -131,6 +142,39 @@ export class Player {
     }
     this.daDungDen = Math.max(this.daDungDen, Number.isFinite(turn) ? turn : this.turnLonNhat);
     this.lucTiepTheo = 0;
+    if (moc && this.baoDoDung) this.#doIm(moc, dangKeu, bayGio, performance.now());
+  }
+
+  // T5.48: mốc tiếng im sau tts_stop = lúc onended của node cuối bị stop (mốc đồ thị/callback, không phải đo âm loa).
+  // audible_silent_t_ms = mốc đó + outputLatency: chỉ là ƯỚC TÍNH; thiếu outputLatency thì null, không coi là 0.
+  // silent_method: onended | not_playing (lúc nhận không có node đang kêu, chỉ xoá hàng đợi; mốc im = lúc nhận) |
+  // timeout (500 ms chưa thấy onended; mọi mốc im = null). Chỉ chạy khi đo; không đổi cách dừng phát.
+  #doIm(moc, dangKeu, acStopS, stoppedSentPerf) {
+    const { output_latency_ms, base_latency_ms } = this.doTre();
+    let xong = false;
+    const bao = (method) => {
+      if (xong) return;
+      xong = true;
+      clearTimeout(hen);
+      const perf = method === 'timeout' ? null : method === 'not_playing' ? moc.rx_perf_ms : performance.now();
+      const t = perf === null ? null : moc.rx_t_ms + (perf - moc.rx_perf_ms);
+      const r1 = (x) => (x === null ? null : Math.round(x * 10) / 10);
+      const seg = dangKeu.length ? Math.min(...dangKeu.map((n) => n.seg)) : null;   // câu đang kêu lúc nhận
+      this.baoDoDung({ type: 'tts_stop_timing', turn: moc.turn, seg, reason: moc.reason ?? null, server_t_ms: moc.server_t_ms ?? null,
+        playing_nodes_at_stop: dangKeu.length,
+        rx_t_ms: r1(moc.rx_t_ms), rx_perf_ms: r1(moc.rx_perf_ms), stopped_sent_perf_ms: r1(stoppedSentPerf),
+        stopped_sent_t_ms: r1(moc.rx_t_ms + (stoppedSentPerf - moc.rx_perf_ms)),
+        silent_t_ms: r1(t), silent_perf_ms: r1(perf), silent_method: method,
+        ac_stop_s: Math.round(acStopS * 1e6) / 1e6, output_latency_ms, base_latency_ms,
+        audible_silent_t_ms: t !== null && typeof output_latency_ms === 'number' ? r1(t + output_latency_ms) : null });
+    };
+    let con = dangKeu.length;
+    const hen = con ? setTimeout(() => bao('timeout'), CHO_IM_TOI_DA_MS) : null;
+    if (!con) { bao('not_playing'); return; }
+    for (const n of dangKeu) {
+      const cu = n.onended;
+      n.onended = (e) => { cu?.call(n, e); if (--con === 0) bao('onended'); };
+    }
   }
 
   // L-34: phiên máy chủ đổi (resumed=false, session_id mới) thì số lượt đếm lại từ 1. Xoá mọi mốc theo turn của

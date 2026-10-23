@@ -11,11 +11,12 @@ class AudioBuffer {
   getChannelData() { return this.k; }
 }
 const nguonDangChay = new Set();
+const nguonDaStop = [];                 // T5.48: node đã bị stop(); test tự gọi onended như luồng audio thật
 class AudioBufferSourceNode {
   constructor(_ctx, { buffer }) { this.buffer = buffer; this.onended = null; }
   connect(x) { return x; }
   start(luc) { this.het = luc + this.buffer.duration; nguonDangChay.add(this); }
-  stop() { nguonDangChay.delete(this); }
+  stop() { nguonDangChay.delete(this); nguonDaStop.push(this); }
 }
 class AudioContext {
   constructor() { this.state = 'running'; this.destination = {}; this.sampleRate = 48000; }
@@ -63,4 +64,94 @@ test('cùng phiên: dừng lượt cũ vẫn bỏ gói đến muộn của lư�
   assert.equal(p.cau.size, 0);
   phatLuot(p, 7);
   assert.ok(bao.some((m) => m.turn === 7 && m.state === 'end'));
+});
+
+// ---------- T5.48: mốc tiếng im khi đo nói chen (?do_noi_chen=1) ----------
+import { mock } from 'node:test';
+
+function batDauPhat(p, turn, giay = 1) {
+  p.batDauCau(turn, 0, 24000);
+  p.goi({ turn, seg: 0, rate: 24000, pcm: new Int16Array(24000 * giay) });
+  p.ketThucCau(turn, 0);
+}
+const moc = (turn) => ({ turn, reason: 'barge_in', server_t_ms: 5000, rx_t_ms: 1000000, rx_perf_ms: performance.now() });
+
+test('T5.48 không đo: dừng chỉ gửi tts_state stopped như cũ, không có tts_stop_timing', () => {
+  for (const [baoDoDung, m] of [[null, moc(30)], [() => assert.fail('không được đo'), null]]) {
+    const bao = [];
+    const p = new Player({ baoTrangThai: (x) => bao.push(x), baoDoDung });
+    batDauPhat(p, 30);
+    chayToi(dongHo.t + 0.3);
+    p.dung(30, m);
+    assert.deepEqual(bao.map((x) => [x.state, x.turn]), [['stopped', 30]]);
+    for (const n of nguonDaStop.splice(0)) n.onended?.();
+    assert.deepEqual(bao.map((x) => x.state), ['stopped']);   // onended sau stop không sinh thêm tin
+    p.datLai();
+  }
+});
+
+test('T5.48 đang kêu: stopped gửi ngay; tts_stop_timing gửi sau onended của node bị stop, kèm ước tính loa im', () => {
+  const bao = [], doDung = [];
+  const p = new Player({ baoTrangThai: (x) => bao.push(x), baoDoDung: (x) => doDung.push(x) });
+  p.chuanBi();
+  p.ctx.outputLatency = 0.025;
+  batDauPhat(p, 31);
+  chayToi(dongHo.t + 0.3);
+  const m = moc(31);
+  p.dung(31, m);
+  assert.equal(bao.at(-1).state, 'stopped');               // ACK tức thì không đổi
+  assert.equal(doDung.length, 0);                          // chưa im thật cho tới onended
+  const daStop = nguonDaStop.splice(0);
+  assert.equal(daStop.length, 1);
+  daStop[0].onended();
+  assert.equal(doDung.length, 1);
+  const d = doDung[0];
+  assert.equal(d.type, 'tts_stop_timing');
+  assert.deepEqual([d.turn, d.seg, d.reason, d.server_t_ms, d.silent_method, d.playing_nodes_at_stop], [31, 0, 'barge_in', 5000, 'onended', 1]);
+  assert.ok(d.silent_perf_ms >= d.rx_perf_ms && d.stopped_sent_perf_ms >= d.rx_perf_ms && d.silent_t_ms >= d.rx_t_ms);
+  assert.equal(d.audible_silent_t_ms, Math.round((d.silent_t_ms + 25) * 10) / 10);
+  assert.equal(d.output_latency_ms, 25);
+  daStop[0].onended();                                     // gọi lặp không gửi thêm
+  assert.equal(doDung.length, 1);
+  p.datLai();
+});
+
+test('T5.48 lượt chưa kêu (chỉ xoá hàng đợi): not_playing, 0 node, mốc im = lúc nhận', () => {
+  const doDung = [];
+  const p = new Player({ baoTrangThai: () => {}, baoDoDung: (x) => doDung.push(x) });
+  batDauPhat(p, 32);                                       // lịch phát bắt đầu sau currentTime + 0,02 s
+  const m = moc(32);
+  p.dung(32, m);
+  nguonDaStop.splice(0);
+  assert.equal(doDung.length, 1);
+  const d = doDung[0];
+  assert.deepEqual([d.silent_method, d.playing_nodes_at_stop, d.seg, d.silent_t_ms, d.audible_silent_t_ms],
+    ['not_playing', 0, null, 1000000, null]);              // fake không có outputLatency → null, không coi là 0
+  p.datLai();
+});
+
+test('T5.48 không thấy onended trong 500 ms: timeout, mọi mốc im = null', () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    const doDung = [];
+    const p = new Player({ baoTrangThai: () => {}, baoDoDung: (x) => doDung.push(x) });
+    p.chuanBi();
+    p.ctx.outputLatency = 0.025;
+    batDauPhat(p, 33);
+    chayToi(dongHo.t + 0.3);
+    p.dung(33, moc(33));
+    const daStop = nguonDaStop.splice(0);
+    mock.timers.tick(499);
+    assert.equal(doDung.length, 0);
+    mock.timers.tick(1);
+    assert.equal(doDung.length, 1);
+    const d = doDung[0];
+    assert.deepEqual([d.silent_method, d.playing_nodes_at_stop, d.silent_t_ms, d.silent_perf_ms, d.audible_silent_t_ms],
+      ['timeout', 1, null, null, null]);
+    daStop[0].onended();                                   // onended muộn không gửi lần hai
+    assert.equal(doDung.length, 1);
+    p.datLai();
+  } finally {
+    mock.timers.reset();
+  }
 });

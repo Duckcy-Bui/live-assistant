@@ -22,6 +22,7 @@ from . import protocol as P
 from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 
 log = logging.getLogger("la.app")
+SILENT_METHODS = ("onended", "not_playing", "timeout")   # T5.48, web/player.js
 
 
 # ---------- Cổng nối voice và brain ----------
@@ -587,6 +588,37 @@ class AppSession:
         await self.voice.on_client(out)
         # L-25: brain dùng tts_state start (giờ máy chủ) để biết lượt đã thật sự phát tiếng.
         await self.brain.on_client(out)
+
+    async def on_tts_stop_timing(self, msg: dict) -> bool:
+        """T5.48: mốc trang khi đo nói chen (`?do_noi_chen=1`). *_t_ms quy về đồng hồ máy chủ, *_perf_ms giữ đồng hồ
+        trang. Ghi mốc lượt (lấy cái đầu tiên), log kèm offset/rtt để QA ghép, rồi chuyển cho voice (T5.42).
+        silent_* là mốc onended (đồ thị audio), audible_silent_* là ƯỚC TÍNH theo outputLatency. False: sai định dạng."""
+        turn = msg.get("turn")
+        if not isinstance(turn, int) or isinstance(turn, bool) or msg.get("silent_method") not in SILENT_METHODS:
+            return False
+        def so(k: str) -> float | None:
+            v = msg.get(k)
+            return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+        seg = msg.get("seg") if isinstance(msg.get("seg"), int) and not isinstance(msg.get("seg"), bool) else None
+        out = {"type": "tts_stop_timing", "turn": turn, "seg": seg,
+               "reason": msg.get("reason") if isinstance(msg.get("reason"), str) else None,
+               "rx_ms": self.clock.to_server(so("rx_t_ms")),
+               "stopped_sent_ms": self.clock.to_server(so("stopped_sent_t_ms")),
+               "silent_ms": self.clock.to_server(so("silent_t_ms")),
+               "audible_silent_ms": self.clock.to_server(so("audible_silent_t_ms")),
+               "silent_method": msg["silent_method"], "output_latency_ms": so("output_latency_ms"),
+               "playing_nodes_at_stop": so("playing_nodes_at_stop"),
+               "clock_offset_ms": self.clock.offset_ms, "clock_rtt_ms": self.clock.rtt_ms}
+        for k_mark, k in (("client_stop_rx_ms", "rx_ms"), ("client_silent_ms", "silent_ms"),
+                          ("client_audible_silent_ms", "audible_silent_ms")):
+            if out[k] is not None:
+                self._mark(turn, k_mark, out[k])
+        log.info("tts_stop_timing %s", json.dumps({
+            "session_id": self.id, **out, "server_t_ms": so("server_t_ms"), "rx_perf_ms": so("rx_perf_ms"),
+            "stopped_sent_perf_ms": so("stopped_sent_perf_ms"), "silent_perf_ms": so("silent_perf_ms"),
+            "base_latency_ms": so("base_latency_ms"), "ac_stop_s": so("ac_stop_s")}, ensure_ascii=False))
+        await self.voice.on_client(out)
+        return True
 
     # --- nội bộ ---
     def _drop_frames(self) -> None:

@@ -380,6 +380,9 @@ class Hub:
                 self._notice(conn, "warn", "bad_packet", chi_tiet=f"controls sai: {e}")
         elif t == "tts_state":
             await session.on_tts_state(msg)
+        elif t == "tts_stop_timing":
+            if not await session.on_tts_stop_timing(msg):
+                self._notice(conn, "warn", "bad_packet", chi_tiet="tts_stop_timing sai định dạng")
         elif t == "interrupt":
             await session.voice.on_client(msg)
             await session.brain.on_client(msg)
