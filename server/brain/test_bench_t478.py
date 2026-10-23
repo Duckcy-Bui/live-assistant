@@ -3,6 +3,7 @@ import asyncio
 import base64
 from collections import Counter
 from copy import deepcopy
+from dataclasses import replace
 from decimal import Decimal
 from io import BytesIO
 import json
@@ -15,7 +16,7 @@ import httpx
 from PIL import Image
 
 from server.brain.bench_t478 import (CASES, MODEL, SIZES, build_plan, execute, input_bound,
-                                     jpeg, quick_check, sha, upper_cost)
+                                     canonical, jpeg, quick_check, sha, upper_cost)
 from server.brain.costs import estimate
 from server.brain.ledger import BudgetLedger
 from server.brain.profiles import load_profiles
@@ -105,6 +106,11 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         self.temp=tempfile.TemporaryDirectory(dir=ROOT/'server/brain');self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
         self.plan,self.images,self.config=build_plan(ROOT)
+        # Plan thí nghiệm T4.78 ghi160; config sản phẩm đã tăng240 ở T4.103.
+        # Chỉ pin fixture và ký lại plan giả, không sửa runner/plan/kết quả lịch sử.
+        self.plan['max_tokens']=160
+        unsigned={k:v for k,v in self.plan.items() if k!='plan_sha256'}
+        self.plan['plan_sha256']=sha(canonical(unsigned))
         self.ledger=BudgetLedger(self.root/'ledger')
     async def run_fixture(self,shop,**kw):
         return await execute(self.plan,self.images,self.config,go_ref='OFFLINE-TEST-NOT-GO',
@@ -132,6 +138,15 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(result['summary']),8)
         saved=(self.root/'result.json').read_text()
         self.assertNotIn('fixture-key-not-real',saved)
+    async def test_saved_plan_token_limit_wins_over_runtime_config(self):
+        self.config=replace(self.config,policy=replace(self.config.policy,max_output_tokens=512))
+        shop=Shop(fail=503)  # một POST giả đủ kiểm body, không retry
+        result=await self.run_fixture(shop)
+        self.assertEqual(result['post_count'],1)
+        self.assertEqual(shop.posts[0]['max_tokens'],160)
+        self.assertEqual(result['plan']['max_tokens'],160)
+        self.assertEqual(self.config.policy.max_output_tokens,512)
+
     async def test_fence_blocks_second_run_even_with_different_output(self):
         shop=Shop();await self.run_fixture(shop)
         count=len(shop.calls)
