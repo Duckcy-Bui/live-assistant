@@ -1,5 +1,7 @@
 # Báo cáo kết quả nghiệm thu G2
 
+**Cập nhật theo L-55, ngày 23/10/2026 lúc 22:14:** chủ dự án kết thúc thử nghiệm G2, không làm tiếp bài 30 thẻ. Buổi bù có **11 lượt Haiku 5.5, đều trả lời, không lỗi theo lead; cả 11 UNMARKED**. Tiền lead ghi nhận **129,28đ**, **chờ QA đối soát tay**, chưa phải số shop đã xác nhận. **G2-01/G2-02/G2-05: chủ dự án miễn đo, không ghi ĐẠT.** Các việc sau G2 được mở theo L-55/L-41; mỗi lần chạy trả tiền vẫn cần GO riêng. Kết luận hiện hành ở mục 8.6; mục 1–7 giữ lịch sử buổi 13:47, không thay số cũ bằng buổi bù.
+
 **SƠ BỘ — provisional, cập nhật theo QA và la-lead 14:16 ngày 23/10/2026.** WER đo lại đã được lead chốt đạt; số kỹ thuật hỏi đáp/tiền và mapping còn tạm. **Độ đúng nội dung vẫn `UNRUN`**, chờ chủ dự án cung cấp hội thoại hoặc tự chấm. Khung T5.64 đã rà parser schema 2 tại d645b28. Không lấy số tự test thay buổi thật; thiếu dữ liệu ghi **chưa đủ bằng chứng**, không thay bằng 0. Báo cáo này chưa phải nghiệm thu G2 cuối cùng.
 
 Theo [kịch bản G2](g2-owner-session.md), [tiêu chí nghiệm thu](acceptance.md) và [quy tắc đo lại WER](g2-wer-remeasure.md). Đây là báo cáo G2, không tự chốt GĐ3–4.
@@ -193,6 +195,8 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 
 ## 7. Bảng nghiệm thu và kết luận
 
+**Lịch sử buổi 13:47:** bảng và kết luận dưới đây giữ số sơ bộ lúc đó; quyết định hiện hành sau buổi bù là L-55 tại mục 8.6.
+
 **Nguồn chấm nội dung bổ sung:** 30 thẻ trên dùng hồ sơ Chung, không thay bộ **20 ca hướng dẫn chia đều bốn hồ sơ (≥18/20, không bịa quan trọng)** và **10 ca giới hạn (10/10)** theo acceptance. QA phải gắn đúng báo cáo/commit/cấu hình, điểm và phạm vi chủ dự án xác nhận; tự test không tự trở thành nghiệm thu.
 
 | Mục | Ngưỡng cần xét | Kết quả buổi/điểm | Đường dẫn bằng chứng | Đạt/không đạt/chưa đủ bằng chứng |
@@ -215,11 +219,15 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 
 Thiếu bất kỳ cổng bắt buộc thì chưa kết luận đạt G2. Giữ các lần thử không đạt, không ghép câu tốt của nhiều đợt thành một lần đạt và không tự bật GĐ3–4 từ khung báo cáo.
 
-## 8. Buổi G2 bù — khung riêng, chưa chạy
+<a id="8-buổi-g2-bù--khung-riêng-chưa-chạy"></a>
 
-**Kết quả buổi bù: UNRUN.** Thư mục được QA báo đã chuẩn bị: `data/acceptance/g2-retake-20261023-151617/`, quyền 0700, có `hoi-thoai.json` rỗng quyền 0600. Tệp rỗng chưa phải bằng chứng hỏi đáp. Mọi số đo/kết quả mới bên dưới để **UNRUN**, không điền 0 hoặc suy từ tự test. **Các mục 1–7 giữ số buổi cũ, không ghi đè.** WER đã chốt ở mục 2 được giữ, không đọc lại trong buổi bù.
+## 8. Buổi G2 bù — đã kết thúc theo L-55
 
-Theo [kịch bản G2 bù](g2-retake.md), [bản chốt nhãn thẻ/lượt phụ](t5.83-card-mark-draft.md) và L-51. Chỉ điền sau buổi được la-lead cấp GO; lúc soạn khung, T5.83 chưa có xác nhận gộp/kiểm. **T5.85 bật hay tắt phải ghi theo cấu hình hiệu lực lúc chạy**, không suy từ việc code đã gộp hoặc mặc định của nhánh.
+**Buổi bù đã kết thúc theo L-55.** GO `G2-RETAKE-20261023-2145`, trần **3.000đ**; thư mục đúng buổi `data/acceptance/g2-retake-20261023-21450700/` (QA chuẩn bị thư mục 0700/tệp hội thoại 0600). SID **`s_86094b68938c7400`**, **11 lượt, cả 11 UNMARKED**, đều trả lời và không lỗi theo lead. **129,28đ là số tạm lead ghi nhận, chờ đối soát QA**. Thư mục dự kiến `…-151617/` của khung cũ không phải nguồn buổi này.
+
+Chủ dự án không tiếp tục bài 30 thẻ. Không gắn ngược 11 câu tự do vào R1-A..R3-J, không chấm nghĩa khi thiếu hội thoại/nhãn và không dùng 11 câu để báo đủ mẫu. G2-01/G2-02/G2-05 ghi **miễn đo**, không phải kết quả đạt. WER 9,5% ở mục 2 vẫn giữ. G2-03 đối soát **tay một lần** theo lead/L-55 vì công cụ hậu kiểm bị chặn; giữ nguyên luật tính đủ unknown của L-51.
+
+Nguồn số tổng: [L-55](../decisions.md), `status/lead-checks.md` lúc 22:03–22:15 và báo cáo trạng thái QA lúc 22:13. Lần cập nhật này không đọc hội thoại riêng, chạy reader hoặc gọi API. Các ô còn thiếu nguồn giữ **UNRUN/chờ QA**, không điền 0.
 
 ### 8.1. Nguồn và điều kiện đúng buổi
 
@@ -227,27 +235,27 @@ Các tên tệp dưới đây là chỗ dự kiến lưu trong thư mục buổi
 
 | Thông tin | Giá trị/kết quả | Nguồn cần giữ |
 |---|---|---|
-| Ngày, giờ bắt đầu/kết thúc, người tham gia/chấm | UNRUN | Quan sát chủ dự án/QA, log sức khỏe đúng buổi |
-| GO, trần tiền riêng, khoảng độc quyền | UNRUN | La-lead xác nhận; không ghi key |
-| Commit app, hash cấu hình đã áp dụng và bộ mẫu | UNRUN | Bản chạy thực tế, `owner-turns.csv`/`cases.json` và ảnh mẫu |
-| T5.83: hash đã gộp, kết quả kiểm nhãn/JSON | UNRUN | Hash frontend/main và kiểm tích hợp, không lấy test reader thay đường trang thật |
+| Ngày, giờ bắt đầu/kết thúc, người tham gia/chấm | 23/10/2026; GO lúc 21:45, lead ghi dừng phiên sau 11 lượt lúc 22:11; L-55 chốt kết thúc thử nghiệm lúc 22:14. Mốc hỏi đáp chính xác chờ QA. | L-55 và lead-checks 21:45/22:11; không lấy giờ bật máy chủ làm thời lượng hỏi đáp |
+| GO, trần tiền riêng, khoảng độc quyền | `G2-RETAKE-20261023-2145`, trần 3.000đ; QA vận hành, team đóng băng trong buổi. | Lead-checks 21:45; phần đối soát cuối còn chờ QA |
+| Commit app, hash cấu hình đã áp dụng và bộ mẫu | Chờ QA ghim revision/config thực chạy; UI được chốt theo L-54 là `fb58361`, trace gộp `a9c59cf`. | L-54/lead-checks 21:44; không suy full revision từ hash mã web |
+| T5.83: hash đã gộp, kết quả kiểm nhãn/JSON | 11 lượt đều UNMARKED, không có lượt gắn thẻ hợp lệ; không chứng minh lỗi triển khai từ việc chưa xác nhận thẻ. | L-55; QA/lead-checks 22:09/22:11 |
 | **T5.85: bật/tắt thực tế**, tên cờ, giá trị, trần/các tham số đang dùng, nguồn xác nhận | UNRUN | Cấu hình hiệu lực/bản chạy; điền lúc chạy, không tự chọn trạng thái |
-| Hồ sơ, model thường/nghĩ kỹ, output limit, giọng thực tế | UNRUN | Cấu hình + log từng lượt, không chỉ lựa chọn chưa lưu |
+| Hồ sơ, model thường/nghĩ kỹ, output limit, giọng thực tế | 11 lượt Haiku 5.5 theo L-55; hồ sơ/giọng/output limit và các lượt nghĩ kỹ có nhãn chưa được QA xác nhận. | L-55; không lấy thiết lập cũ làm model/giọng thực phát |
 | Thiết bị, mức thu, tai nghe, điều kiện xử lý âm | UNRUN | Chủ dự án/QA kiểm trước buổi, ghi `capture_volume` và AEC/NS/AGC |
-| Cửa sổ viewer, loại nguồn, khung mới/con trỏ thật | UNRUN | Trang thật + nguồn hình đúng quyền; không dùng mũi tên vẽ làm con trỏ |
-| `run_id`, danh sách SID mới và mapping đã xác nhận | UNRUN | Marker/`card_turn`, log và bản chép; không đoán theo thứ tự |
-| `calibration.json`: SHA, điều kiện đo khớp phiên | UNRUN | Chủ dự án chép JSON đo loa–micro, QA kiểm điều kiện; số giả không dùng |
-| `hoi-thoai.json`: SHA, số mục/phiên/lượt và tính đầy đủ | UNRUN | Chủ dự án bấm **Chép hội thoại (JSON)** rồi dán/lưu; QA kiểm file thường 0600/đúng chủ/không symlink |
+| Cửa sổ viewer, loại nguồn, khung mới/con trỏ thật | Lead chấp nhận nguồn cửa sổ: xem trước chỉ viewer, nhãn Primary Monitor · 1920×1042 gây hiểu nhầm. Con trỏ không thấy khi chia sẻ cửa sổ. | Lead-checks 22:03 và việc frontend nhận 22:15; nguyên nhân con trỏ đang điều tra |
+| `run_id`, danh sách SID mới và mapping đã xác nhận | GO `G2-RETAKE-20261023-2145`; SID `s_86094b68938c7400`; cả 11 UNMARKED, không có mapping thẻ được xác nhận. | L-55 và QA theo dõi buổi; không ghép theo thứ tự |
+| `calibration.json`: SHA, điều kiện đo khớp phiên | Lead ghi đã lưu click: 105,625 ms, 5/5 mẫu; SHA và điều kiện khớp phiên chờ QA. | Lead-checks 21:48; không tự suy số L-21 đã đủ điều kiện |
+| `hoi-thoai.json`: SHA, số mục/phiên/lượt và tính đầy đủ | QA báo tệp hội thoại còn trống lúc 22:13; chưa có nguồn để chấm nghĩa. | QA/lead-checks 22:13; không đọc hoặc chép lời riêng vào repo |
 | Log `turns-<ngày>.jsonl`, SHA và phạm vi SID | UNRUN | Log T5.50; có mốc/tiền/acceptance, không có chữ hội thoại |
 | Log sức khỏe đúng ngày, SHA | UNRUN | Start/stop/session/kết nối/lỗi; không lấy thời gian máy chủ bật làm phút dùng thật |
 | `owner_turns.py` schema 2: bản parser, JSON đầu ra, SHA/mapping/calibration | UNRUN | Mốc/tiền theo phần 3, ghim nguồn đã lọc đúng SID |
 | `owner_content.py` schema 1: bản reader, JSON nháp/final, SHA | UNRUN | Báo cáo nội dung riêng; ghim hội thoại/log/rubric/câu trả lời |
 | File chấm nghĩa thủ công, reviewer, SHA và bản quyết định | UNRUN | File 0600, xác nhận identity/setup/answer_complete/nghĩa/critical; không chép lời hoặc lý do riêng vào repo |
-| T5.89: hash công cụ đã gộp/lệnh thực tế, báo cáo cổng sạch và SHA | UNRUN | QA bàn giao `90d086b`; [lệnh bước 11](g2-retake.md) và README. Ghi bản thực chạy sau gộp; chưa chạy từ docs |
+| T5.89: hash công cụ đã gộp/lệnh thực tế, báo cáo cổng sạch và SHA | Hậu kiểm BLOCKED: 34 dòng TTS 0đ thiếu kind; QA còn báo 27 NULL chưa gán. Chưa có cổng sạch được công cụ xác nhận. | QA 22:13; lead cho đối soát tay một lần theo L-55, không tự bỏ dòng 0đ |
 | Cohort ID của mọi request/engine/SID trong buổi, kể cả phiên đã đóng | UNRUN | Trace + ledger chỉ đọc; không chỉ kiểm phiên cuối |
 | Mốc ACK Dừng phiên, lần tách cuối, lần kiểm cổng sạch, shutdown sạch | UNRUN | Chứng cứ thực tế theo thứ tự mục 8.5; không lấy ACK phát xong thay cổng drain |
-| `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA và thời điểm sau drain | UNRUN | Cùng key riêng/khoảng chạy, đủ mọi request; không gọi usage từ việc điền docs |
-| Sai lệch điều kiện/đoạn thiếu/đổi bản hoặc thiết bị trong buổi | UNRUN | Ghi mốc/nguyên nhân/ảnh hưởng; không tự điều chỉnh số cho đẹp |
+| `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA và thời điểm sau drain | Usage-before đã chụp theo QA lúc 22:01; usage-after/đối soát tay và hash cuối chờ QA bàn giao. | Thư mục buổi …-21450700/; PO không gọi GET để bổ sung |
+| Sai lệch điều kiện/đoạn thiếu/đổi bản hoặc thiết bị trong buổi | 11 UNMARKED; chưa chấm nội dung; con trỏ cửa sổ không thấy, nhãn nguồn khó hiểu, trace session_start chưa gắn SID/đúng lúc Bắt đầu, 34 dòng TTS 0đ thiếu kind. | L-55 và lead giao việc 22:15; xem mục 8.7 |
 
 **Hai nguồn báo cáo không thay nhau:** `bench/owner_turns.py` vẫn **schema 2** cho mốc/tiền; `bench/owner_content.py` là **schema 1 riêng** cho nội dung. Ghép bằng **SID + turn + hash nguồn**, không ghép theo thứ tự hoặc lấy cờ `confirmed` thay việc kiểm setup. Reader lập phiếu; **người duyệt chấm nghĩa tại máy**, keyword không tự PASS/FAIL. Báo cáo nội dung không chứa text hội thoại; mọi nguồn riêng tư/quyết định chấm chỉ ở máy, quyền 0600, không commit.
 
@@ -255,16 +263,18 @@ Các tên tệp dưới đây là chỗ dự kiến lưu trong thư mục buổi
 
 | Số/điều kiện cần ghi | Kết quả | Nguồn |
 |---|---|---|
-| `device_roundtrip_ms`, thời điểm đo, điều kiện khớp phiên | UNRUN | `calibration.json`; thiếu/khác điều kiện giữ thiếu, không gán 0 |
-| Số click yêu cầu/nhận hợp lệ, trung vị, spread/stddev/MAD | UNRUN | JSON đo thật theo README bản chạy; không chọn một mẫu đẹp hoặc trộn các lần bấm |
+| `device_roundtrip_ms`, thời điểm đo, điều kiện khớp phiên | 105,625 ms theo lead; điều kiện khớp phiên/SHA chờ QA. | Lead-checks 21:48; G2-02 được miễn đo theo L-55 |
+| Số click yêu cầu/nhận hợp lệ, trung vị, spread/stddev/MAD | 5/5 theo lead; các thống kê và metadata còn lại chờ QA. | Lead-checks 21:48; không tạo số mới từ mô tả |
 | Ping/căn giờ và `clock_sync_uncertainty_ms` | UNRUN | Trang và parser mốc, đúng SID/thiết bị |
 | Số lượt thường có tiếng/có đủ mốc/đo thật/ước tính/thiếu | UNRUN | Báo cáo schema 2 và nhãn thẻ đã xác nhận |
-| Lượt thường: L-21 p50 / p90 / max; số lượt >6 giây | UNRUN | `playback_start_ms − turn_final_ms + device_roundtrip_ms`; không dùng raw final→playback thay phép đo |
+| Lượt thường: L-21 p50 / p90 / max; số lượt >6 giây | Miễn đo theo L-55; không có kết quả nghiệm thu L-21. | Không tính lại để thay quyết định miễn đo hoặc ghi ĐẠT |
 | Lượt thường: số từ `speech_end_ms`, p50 / p90 / max | UNRUN | Mốc tham khảo riêng, không trừ cửa sổ chờ khỏi L-21 |
 | Hai lượt nghĩ kỹ: L-21 từng lượt và số >10 giây | UNRUN | Nhóm phụ `think_ky`/`think_ki`, model thật; không trộn với lượt thường |
-| Lượt mất/cắt câu, không phát, bị bỏ, UNMARKED/xung đột | UNRUN | Giữ mọi lượt và nguyên nhân; thiếu số không coi là không lỗi |
+| Lượt mất/cắt câu, không phát, bị bỏ, UNMARKED/xung đột | 11 lượt đều trả lời, không lỗi theo lead; 11 UNMARKED. Đầy đủ âm phát/cắt câu/xung đột chưa được chấm riêng. | L-55; không suy mọi chi tiết bằng 0 |
 
 ### 8.3. Ba mươi thẻ chính — chưa chấm
+
+**Không thực hiện đủ bài 30 thẻ:** 11 lượt tự do không có nhãn đều giữ UNMARKED; các hàng thẻ dưới đây UNRUN, không tự gán hoặc chấm sai nội dung. Chủ dự án đã dừng thử nghiệm theo L-55, không tự mời đo lại.
 
 Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng SID/turn và nguồn chấm. Nội dung chấm theo **đúng thẻ** của `owner-turns.csv` (ảnh/ảnh trước/setup/con trỏ), tách lỗi **(a) STT, (b) cung cấp/mất câu, (c) model/prompt**. Thiếu nhãn/setup/câu trọn thì giữ chưa chấm, không tự FAIL nội dung hoặc cộng đủ mẫu. Hỏi lại giữ mọi attempt/tiền; người duyệt chọn bản theo nguồn đã xác nhận, không tự lấy câu đẹp nhất.
 
@@ -303,9 +313,9 @@ Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng S
 
 | Tổng hợp 30 thẻ, đúng phạm vi buổi bù | Kết quả |
 |---|---|
-| Đã hỏi / nhãn hợp lệ / đủ nguồn để chấm / chưa chấm | UNRUN |
+| Đã hỏi / nhãn hợp lệ / đủ nguồn để chấm / chưa chấm | 11 lượt tự do / 0 thẻ có nhãn hợp lệ / chưa đủ nguồn chấm nghĩa; bài 30 thẻ UNRUN |
 | Đúng / sai / critical / INVALID_SETUP / AMBIGUOUS | UNRUN |
-| UNMARKED / xung đột / marker hoặc attempt dùng lại | UNRUN |
+| UNMARKED / xung đột / marker hoặc attempt dùng lại | 11 UNMARKED; các lỗi nhãn khác chưa được QA chốt |
 | Lượt bị bỏ / hỏi lại và các attempt đã giữ | UNRUN |
 
 ### 8.4. Năm lượt phụ — tách khỏi 30 thẻ
@@ -330,6 +340,12 @@ Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng S
 
 ### 8.5. Tiền buổi bù — giữ đủ unknown theo L-51
 
+**Thực tế buổi này:** số tiền lead ghi nhận là **129,28đ**, chưa phải shop_delta đã đối soát. Hậu kiểm bị chặn do **34 dòng TTS 0đ thiếu kind**; không được gọi đây là COMPLETE/CLEAN. Lead cấp phép **một usage-after tay và đối soát tay** theo L-55 sau khi tắt app; **QA đang chốt**, PO không thực hiện hoặc gọi lại `--live`/GET. Giữ mọi dòng, kể cả 0đ và unknown; không tự sửa raw hoặc loại chúng để qua cổng. Quy trình chuẩn dưới đây là tài liệu đối chiếu, không phải các bước buổi này đã hoàn tất.
+
+| Số tổng đã bàn giao | Giá trị | Nguồn |
+|---|---|---|
+| Tiền buổi lead ghi nhận | 129,28đ, chờ QA đối soát tay | L-55; không tự gán thành delta shop/ledger cuối |
+
 **Thứ tự chốt — theo [review T5.85](../../bench/T5.85-MEASUREMENT-REVIEW.md), main `523f4e6`, và [README T5.89](../../bench/T5.89-README.md) hash QA `90d086b`:** sau Dừng phiên, dừng sinh lượt mới nhưng **giữ máy chủ sống** để thu nốt phí. QA dùng lệnh đã bàn giao ở [bước 11](g2-retake.md), chỉ chạy từ main sau lead gộp/kiểm công cụ. Ghi đủ SID, trace/turn-log snapshot/SHA, `--since` từ `at` usage-before và cohort confirmed nếu cần; không gán theo thứ tự/giờ gần nhau. Chỉ **exit 0 + `gate.status=CLEAN_AT_SNAPSHOT`** mới là cổng sạch ở snapshot đã ghim: pending rỗng, reserved trong phạm vi bằng 0, không UNASSIGNED/thiếu chứng cứ/xung đột. Giữ report mới 0600 và logical SHA ledger/WAL, ID/trạng thái/mốc kiểm. Khi không sinh request mới, cổng sạch → shutdown/cleanup sạch → usage-after và ledger cùng snapshot/phạm vi theo GO. Công cụ không shutdown, GET usage hoặc tự chấm G2-03.
 
 **Đọc phạm vi/exit:** exit 3/BLOCKED thì giữ report, chờ drain rồi chuẩn bị snapshot/hash/output mới; exit 2 là lỗi nguồn/schema/SHA/output, chưa có kết luận sạch. `request_clock.wall` là mốc ưu tiên; reserved có trước usage-before được liệt kê `before_baseline`, không chặn cổng buổi mới và không được xóa/hoàn tiền. Thiếu mốc thì giữ phạm vi bảo thủ `TIME_UNKNOWN_INCLUDED`; NULL chưa gán giữ UNASSIGNED, vẫn trong tổng và chặn kể cả đã settle. Các SID đã xác định ngoài buổi giữ `other_sessions`. Ghi những phạm vi này riêng, không làm rơi request để báo sạch.
@@ -339,7 +355,7 @@ Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng S
 | Số cần báo | Kết quả | Nguồn/phạm vi |
 |---|---|---|
 | ACK Dừng / lần tách cuối / mốc kiểm T5.89 và cohort đầy đủ | UNRUN | Báo cáo cổng sạch + trace, mọi engine/SID của buổi |
-| Exit/gate.status, pending ID/số lượng, reserved số khoản/số tiền trong phạm vi | UNRUN | `drain-check-<lần>.json`; exit 0/CLEAN_AT_SNAPSHOT, không còn pending/reserved của buổi |
+| Exit/gate.status, pending ID/số lượng, reserved số khoản/số tiền trong phạm vi | BLOCKED theo QA lúc 22:13 dù pending/reserved báo 0; thiếu kind/cohort nên chưa có xác nhận CLEAN. | QA 22:13; không lấy pending/reserved 0 riêng lẻ thay gate đầy đủ |
 | UNASSIGNED/incomplete/source_issues; before_baseline/other_sessions | UNRUN | Report giữ mọi phần chưa gán/thiếu/xung đột; tồn trước baseline liệt kê riêng |
 | Logical SHA ledger, thời điểm read transaction/WAL và trace/turn-log/cohort SHA | UNRUN | Không dùng hash file `.sqlite3` đơn lẻ thay trạng thái logical có WAL |
 | Trạng thái cổng sạch, shutdown sạch, thứ tự và SHA nguồn | UNRUN | Không lấy chênh tiền trong biên thay bằng chứng cổng |
@@ -353,7 +369,7 @@ Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng S
 | Request đã bỏ giao đáp án nhưng cuối cùng settled/known: số lượng và tiền | UNRUN | Đối chiếu trạng thái cuối từng ID, không cộng vào unknown cuối |
 | Unknown có trước baseline và phần thuộc cohort buổi bù | UNRUN | Tách rõ ID/phạm vi; không dùng hiệu số số lượng cả ngày thay số request lỗi mới |
 | T5.85 bật/tắt và ảnh hưởng quan sát được đến unknown/trễ | UNRUN | Cấu hình đã ghi mục 8.1 và trace thực; không suy hiệu quả từ cờ bật |
-| Kết luận G2-03 buổi bù | UNRUN | Giữ luật lệch ≤10% và trần ngày tính khoản giữ chỗ |
+| Kết luận G2-03 buổi bù | Chờ QA đối soát tay một lần; chưa ghi ĐẠT/FAIL từ riêng số 129,28đ. | L-55 cho đối soát tay; L-51 giữ lệch tuyệt đối ≤10% và đủ unknown |
 
 **Chi tiết từng request unknown cuối:** lấy `requests[]`, một ID một hàng; trạng thái tài chính/tiền theo ledger, không lấy usage/discard lẻ ghi đè. `totals.unknown_by_reason` chỉ cộng ledger status unknown; `requests_by_reason` còn giữ known/pending/missing. Pending/reserved trong phạm vi để riêng và chặn chốt; tồn trước baseline liệt kê riêng. Warning + end cùng ID không đếm hai lần, end xung đột không chọn dòng cuối. Bảng trống không có nghĩa unknown bằng 0; điền từ report thực, không tự khẳng định có loại lỗi nào đã xảy ra.
 
@@ -379,13 +395,22 @@ Pin cấu hình/provider và reservation gốc từng ID; T5.89 đọc trực ti
 
 | Cổng | Kết quả buổi bù | Nguồn/điều kiện cần đủ |
 |---|---|---|
-| G2-01 | UNRUN | Đủ thời lượng/lượt liên tục, không rớt/treo/mất câu/restart tay; không cộng phiên ngắn tùy ý |
-| G2-02 | UNRUN | L-21 trên thiết bị thật/điều kiện hợp lệ; lượt thường và nghĩ kỹ riêng, giữ lượt chậm/thiếu |
-| G2-03 | UNRUN | T5.89 chứng minh cổng sạch trước shutdown/usage-after, đối soát ≤10% gồm unknown theo L-51; riêng cờ within_10pct chưa đủ |
-| G2-04 — hỏi đáp buổi bù | UNRUN | Bảng 30 thẻ và quyết định chấm nghĩa có nguồn; không thay bộ 20 hướng dẫn/10 giới hạn bằng 30 thẻ này |
-| G2-05 | UNRUN | Cửa sổ viewer, con trỏ X→Y→X/khung mới, điều khiển/chữ/tiền/riêng tư thật |
-| Kết luận toàn G2 sau đối chiếu buổi cũ và bù | UNRUN | Giữ WER mục 2, đúng phạm vi từng phép thử, không ghép câu đẹp của nhiều buổi |
-| Người chấm / la-lead rà / chủ dự án xác nhận, lúc nào | UNRUN | Chưa xác nhận từ việc chỉ có file, ACK hoặc test fixture |
-| Phần còn thiếu, lỗi cần sửa và lần đo tiếp | UNRUN | Không tự bật GĐ3–4 hoặc cấp GO từ báo cáo |
+| G2-01 | **Chủ dự án miễn đo (L-55)** | 11 lượt UNMARKED không thay bộ mẫu ≥30; không ghi ĐẠT |
+| G2-02 | **Chủ dự án miễn đo (L-55)** | Không có phép nghiệm thu L-21 theo luật; không ghi ĐẠT |
+| G2-03 | **Chờ QA đối soát tay** | 129,28đ tạm theo lead; một usage-after tay được cấp phép, giữ đủ unknown/L-51 |
+| G2-04 — hỏi đáp buổi bù | **UNRUN/chưa chấm** | 11 UNMARKED, không đủ bài 30 thẻ và nguồn chấm nghĩa; WER 9,5% ở mục 2 giữ nguyên |
+| G2-05 | **Chủ dự án miễn đo (L-55)** | Không ghi ĐẠT; lỗi con trỏ/nhãn nguồn và các việc mới giữ ở mục 8.7 |
+| Kết luận toàn G2 sau đối chiếu buổi cũ và bù | Chủ dự án kết thúc thử nghiệm; mở các việc sau G2 theo L-55/L-41. **Không kết luận mọi tiêu chí G2 đã đạt.** | WER giữ mốc cũ; G2-01/02/05 miễn đo, G2-03 chờ QA, nội dung buổi bù chưa chấm |
+| Người chấm / la-lead rà / chủ dự án xác nhận, lúc nào | L-55 do lead ghi lúc 22:14 ngày 23/10/2026, theo quyết định chủ dự án dừng thử nghiệm. | Không thay quyết định đó bằng chấm nghĩa hay phép đo chưa thực hiện |
+| Phần còn thiếu, lỗi cần sửa và lần đo tiếp | Đối soát QA và bốn việc mục 8.7; không tự yêu cầu chủ dự án làm lại G2. | Mỗi lần đo sau G2 cần GO riêng; xem after-g2-plan.md |
 
-**Khung buổi bù chỉ là docs, 0đ:** chưa đọc hội thoại thật, chạy parser/reader/T5.89, chụp usage hoặc mở app/thiết bị/trình duyệt/API từ lần soạn này. QA đã bàn giao lệnh T5.89/hash `90d086b`, chưa xác nhận chạy trên nguồn thật hoặc công cụ đã gộp. T5.85 vẫn UNRUN tới khi ghi cấu hình hiệu lực lúc chạy; T5.83 chờ hash triển khai/kiểm trước khi bỏ nhãn nháp.
+### 8.7. Việc phát hiện sau buổi bù
+
+| Việc | Quan sát / ảnh hưởng | Người nhận và bằng chứng cần bổ sung |
+|---|---|---|
+| Con trỏ khi chia sẻ cửa sổ | Trợ lý không thấy con trỏ; chưa xác định nguyên nhân, không tự quy về frame-diff cũ. | Frontend điều tra nguồn cửa sổ/ảnh thực; ghi rõ phần chưa thể thấy. G2-05 vẫn miễn đo. |
+| Nhãn Primary Monitor | Nhãn nguồn gây hiểu như đang chia sẻ cả màn hình dù xem trước chỉ viewer. | Frontend sửa chữ theo metadata, không suy loại từ tên track; giữ chấp nhận của lead lúc 22:03. |
+| Trace session_start | Đang ghi khi tạo VoiceSession, có hai mốc và thiếu SID; khó gắn đúng lần Bắt đầu. | Voice thêm SID/đúng lúc Bắt đầu theo lead 22:15; không đoán SID hoặc sửa log buổi cũ. |
+| 34 dòng TTS 0đ thiếu kind | Công cụ hậu kiểm bị chặn; khoản 0đ vẫn cần nguồn/loại rõ. | Voice/QA xác minh kind/SID và sửa công cụ/nguồn; giữ report BLOCKED và đối soát tay của đúng buổi. |
+
+Các việc sau G2 được mở bởi **quyết định L-55**, không phải do báo cáo đã ghi đạt. [Kế hoạch sau G2](after-g2-plan.md) tách việc gộp mã khỏi từng GO trả tiền. Lần cập nhật này chỉ sửa docs, **0đ**; không đọc hội thoại riêng, chạy parser/reader, đo thiết bị, mở app hay gọi API.
