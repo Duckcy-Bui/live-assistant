@@ -146,3 +146,4 @@
 - 09:46 cron: gộp báo cáo H (9b75548); la-po chấm H; la-brain T4.96 hiệu chỉnh giá Haiku 4.5 → claude_code; còn lại rảnh. Không quota/chặn.
 - 09:56 cron: L-50 mặc định Haiku 5.5 gộp main (eea3d59 + fixture 5ac60a7, 396 pass); la-brain sửa L02 (T4.97); v7 sẵn 454e774; còn lại rảnh. Không quota/chặn.
 - 10:06 cron: gộp T4.97 L02 (7e7cc2f); la-qa lần đo I (ứng viên f0794e8, từ 10:03); còn lại rảnh. Không quota/chặn.
+- 10:16 cron: lần đo I phần hướng dẫn xong (3 lượt >6 s, +11,38% do unknown), đang chạy 10 ca giới hạn; la-voice T4.100. Không quota/chặn.

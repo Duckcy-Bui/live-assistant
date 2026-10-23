@@ -137,3 +137,4 @@
 - 2026-10-23 09:13 T4.93b xong (8ae9cf0): hệ số nhóm tạm 2/1,2 cho TTS shop, ước tính 2,389đ ≥ 1,937đ thật; đã báo la-lead
 - 2026-10-23 10:00 bắt đầu review chéo T4.97 L02 (1087fec), offline
 - 2026-10-23 10:01 review T4.97 L02 (1087fec): ĐẠT; đã báo la-lead
+- 2026-10-23 10:15 bắt đầu T4.100: vì sao lần đo I không có tts_text_sent dù 2 câu rơi xuống coral, và vì sao VieNeu rơi xuống; offline
