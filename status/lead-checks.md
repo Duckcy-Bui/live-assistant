@@ -328,3 +328,4 @@
 - 16:55 cron: tất cả chờ buổi G2 bù (máy yên); không cổng 877x.
 - 16:59 nới: team làm việc CPU nhẹ tới khi chủ dự án sẵn sàng; giao brain runner T5.70, qa dry-run, voice replay test, frontend unit export.
 - 17:00 watchdog: po soạn after-g2-plan.
+- 17:00 gộp frontend unit chép hội thoại 6aa700c → f39c831.

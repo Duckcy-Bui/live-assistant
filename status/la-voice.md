@@ -233,3 +233,4 @@
 2026-10-23 16:50 review T5.86 trang/app 2f9b792: ĐẠT, thấp 2; JS 20/20, pytest 11; worktree tạm đã gỡ; đã báo la-lead và la-frontend
 2026-10-23 16:50 chờ runner T5.70 của la-brain để review chỉ đọc phần dùng hook (ghép cut/segment, first_sentence_ready_ms, replay 25→10)
 2026-10-23 16:59 làm việc treo T5.68: đo g = turn_final_ms − speech_end_ms từ log lượt G2 (chỉ đọc, CPU)
+2026-10-23 17:00 replay 25→10 6b49a59 (7 passed in 0.09s); phát hiện luật phẩy chỉ xét phẩy đầu; G2 hỏi đáp 18/18 lượt chốt im lặng (không số Enter cho T5.68); đã báo la-lead và la-brain

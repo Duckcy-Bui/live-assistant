@@ -172,3 +172,4 @@
 2026-10-23 16:49 giữ máy yên theo lead 16:49 (buổi G2 bù): không smoke/Firefox/877x/test nặng; T5.86 2f9b792 chờ gộp sau buổi bù cùng T5.70; chỉ đọc và viết docs
 2026-10-23 16:50 T5.86 review la-voice ĐẠT (0 cao/0 vừa/2 thấp); 2 thấp sửa bằng docs 2d89e0d (websocket.md 4.14), không chạy test (máy yên); đã báo lead
 2026-10-23 16:51 lead chọn cách 1 cho thấp-a T5.86 (la-brain sửa brain.md mục 8), không sửa code mẫu neo; T5.86 = 2f9b792 + 2d89e0d gộp sau buổi bù; tiếp tục giữ máy yên
+2026-10-23 17:00 unit bản chép JSON (Hủy + nói chen): 6aa700c nhánh la-frontend-g2-chep; g2-card 17, node 118/0; không smoke; đã báo lead
