@@ -279,3 +279,4 @@
 - 14:39 gộp click_sim 91a9a9d (voice 5774943). Watchdog: 5/5 chạy.
 - 14:41 gộp T5.86 note+test hiện trạng 07d507b.
 - 14:46 gộp T5.76 + T5.74 → main 67b9cc0 (app 151, JS 99 trên bản ghép); po d9df533 → 0e5d9bc; calibration d165fe5 chờ sửa sàn corr.
+- 14:46 gộp T5.80 kịch bản G2 bù (0a84ddd, c6bdd8b); d9df533 đã có ở 0e5d9bc.

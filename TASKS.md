@@ -186,7 +186,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.77 | Cắt câu đầu: viết tắt (TP. HCM, v.v., Bước 1.) và URL dài không bị tách/đọc sai | la-voice | Test + hash | done (qua la-post-g2 → main db8b86c) |
 | T5.78 | Trang nhắc khi chia sẻ cả màn hình (displaySurface=monitor) theo ui-copy 24, khuyên Chọn lại cửa sổ, không chặn | la-frontend | Unit + hash | todo |
 | T5.79 | Ledger: 5 unknown G2 (150,62đ) đều header_timeout không header/usage; kiểm H/I, đề xuất nhãn unknown_no_header + đối soát sau usage-after, ảnh hưởng G2-03 | la-brain | Plan + test + hash | ready plan (b4b7cc7; 10 test CPU PASS; không đổi mặc định) |
-| T5.80 | Kịch bản G2 bù ngắn (cửa sổ viewer, click calibration, đủ 30 thẻ có đánh dấu, X→Y→X, giữ hội thoại để chấm) | la-po | Docs + hash | doing |
+| T5.80 | Kịch bản G2 bù ngắn (cửa sổ viewer, click calibration, đủ 30 thẻ có đánh dấu, X→Y→X, giữ hội thoại để chấm) | la-po | Docs + hash | done (9b054ba + 0f90a77 → main c6bdd8b); chờ T5.82/T5.83/T5.85 trước buổi bù |
 | T5.81 | Đánh dấu thẻ đang hỏi để map chắc + runner chấm nội dung từ file hội thoại 0600 | la-qa (+ la-frontend nếu cần trang) | Đề xuất + test + hash | doing |
 | T5.82 | Chuẩn bị đo click loa–micro (device_roundtrip_ms) cho G2 bù, lệnh một dòng | la-voice | Dry-run + hash | done (không sửa code; lệnh trang bench/calibration cổng 8776); qa cải thiện click |
 | T5.83 | Ô đánh dấu thẻ G2 (?do_g2=1): chọn + Xác nhận, ACK, marker gắn lượt ở speech_start, UNMARKED khi thiếu; chỉ log mã thẻ | la-frontend (contract la-qa) | Unit + pytest + hash | todo (sau T5.74/T5.78) |
