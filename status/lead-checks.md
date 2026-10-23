@@ -547,3 +547,4 @@
 - 22:17 voice: dòng TTS 0đ thiếu SID do brain ledger.py:158 chỉ ghi bucket khi speculative → brain (a) luôn lưu bucket + (b) cost.last.tts_requests; qa (c) drain_check bind tts. Dữ liệu G2 bù giữ nguyên.
 - 22:18 watchdog báo voice/frontend hết quota: pane đang chạy (esc to interrupt) → báo nhầm; po/brain/qa đang chạy.
 - 22:18 chủ dự án chốt L-56 (GĐ4 Q1=a,Q2=b,Q3=a,Q4=a,Q5=b) + L-57 (G3=a).
+- 22:21 gộp qa G2-RETAKE-1-RESULT 8a45041→9a96704 (shop/ledger lệch −0,01%). Lead soạn docs/spec/android-plan.md (nháp, chờ chủ dự án).
