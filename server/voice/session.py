@@ -421,7 +421,8 @@ class VoiceSession:
                 'stt_early_busy_at_commit': early_busy, 'voice_after_pause_ms': ev.voice_after_pause_ms}
         # T5.27 (M3): mốc kết quả STT trong trace; chữ CHỈ có khi bật log_text (buổi đo, câu mẫu)
         self._trace_mark('utterance', utt_id=utt_id, turn=self.utt_turn, speech_start_ms=self.utt_start_ms,
-                         rejected=r.rejected, **({'text': r.text} if self.cfg.log_text and not r.rejected else {}))
+                         rejected=r.rejected, commit_by=by, stt_source=source, stt_wait_ms=base['stt_wait_ms'],
+                         stt_early_busy_at_commit=early_busy, voice_after_pause_ms=ev.voice_after_pause_ms, **({'text': r.text} if self.cfg.log_text and not r.rejected else {}))
         if r.rejected:
             if self.state == 'user_speaking':
                 self._set_state('idle')

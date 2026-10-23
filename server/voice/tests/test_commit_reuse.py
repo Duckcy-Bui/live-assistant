@@ -167,3 +167,9 @@ def test_short_tail_rule_only_for_key_commit():
     u = utt(r)
     assert u['commit_by'] == 'silence' and u['stt_source'] == 'early' and u['voice_after_pause_ms'] == 0
     assert len(r.model.prompts) == 2, 'bản tạm thứ hai (sau tiếng ngắn) được dùng lại'
+
+
+def test_flag_defaults_off_and_reads_from_config():
+    from server.voice.config import VoiceConfig
+    assert VoiceConfig().commit_reuse_tail_voice_ms == 0
+    assert VoiceConfig.from_dict({'commit_reuse_tail_voice_ms': 160}).commit_reuse_tail_voice_ms == 160
