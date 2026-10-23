@@ -226,8 +226,13 @@ export function moCuaSoNho(sid, { w = globalThis.window } = {}) {
 
 // Nạp mini.html + mini.css vào document của cửa sổ PiP rồi gắn giao diện (mini.js) chạy trong context trang chính;
 // trạng thái/lệnh vẫn qua BroadcastChannel như cửa sổ phụ. CSP vẫn áp dụng: chỉ <link> tới mini.css, không <style>.
-export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL('./', import.meta.url) } = {}) {
+// conMo(): false khi cửa sổ đã đóng hoặc moThuGon đã bỏ (hết giờ) — kiểm sau mỗi await, không gắn giao diện vào cửa sổ
+// đã đóng.
+export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL('./', import.meta.url),
+  conMo = () => !pip.closed } = {}) {
+  const chuaDong = () => { if (!conMo()) throw new Error('đã đóng'); };
   const r = await w.fetch(new URL('mini.html', goc), { credentials: 'same-origin' });
+  chuaDong();
   if (!r.ok) throw new Error(`mini.html ${r.status}`);
   const nguon = new w.DOMParser().parseFromString(await r.text(), 'text/html');
   const d = pip.document;
@@ -243,45 +248,68 @@ export async function napVaoPip(pip, sid, { w = globalThis.window, goc = new URL
   d.body.append(...[...nguon.body.childNodes].map((n) => d.importNode(n, true)));
   await daNap;
   const { gan } = await import('./mini.js');
+  chuaDong();
   return gan(d, sid, { win: pip, moRong: () => w.focus?.() });
 }
 
+export const NAP_TOI_DA_MS = 3000;   // nạp mini vào PiP quá chừng này thì bỏ PiP, mở cửa sổ phụ (còn trong kích hoạt ~5 s)
+
+// Theo dõi đóng cửa sổ: kiểm closed mỗi 500 ms, thêm pagehide với PiP (cửa sổ phụ thì không: about:blank ban đầu của
+// nó có thể phát pagehide khi chuyển sang mini.html). f() gọi baoDong đúng một lần; boQua() gỡ theo dõi
+// mà không báo (khi moThuGon tự đóng PiP lỗi để chuyển sang cửa sổ phụ).
+function theoDoiDong(cuaSo, baoDong, henGio, huyHen, pagehide = false) {
+  let xong = false;
+  let hen = null;
+  const f = () => { if (xong) return; xong = true; huyHen(hen); baoDong(); };
+  hen = henGio(() => { if (cuaSo.closed) f(); }, 500);
+  if (pagehide) cuaSo.addEventListener?.('pagehide', f);
+  return { f, boQua() { xong = true; huyHen(hen); } };
+}
+
 // Mở "Thu gọn": PiP trước, lỗi thì window.open. PHẢI gọi ngay trong cú bấm của người dùng: requestWindow được gọi
-// đồng bộ trước mọi await. Trả {kieu: 'pip' | 'popup', cuaSo, loiPip, dong()} hoặc null (không mở được: trang chính
-// hiện CHU.khongMoDuoc). khiDong({kieu}) được gọi đúng một lần khi cửa sổ đóng (người dùng đóng, dong(), hoặc trang đi).
+// đồng bộ trước mọi await (lỗi ném đồng bộ cũng rơi về cửa sổ phụ). Trả {kieu: 'pip' | 'popup', cuaSo, loiPip,
+// daDong, dong()} hoặc null (không mở được: trang chính hiện CHU.khongMoDuoc). khiDong({kieu}) được gọi đúng một lần
+// khi cửa sổ đóng (người dùng đóng, dong(), hoặc trang đi) — kể cả khi người dùng đóng PiP lúc đang nạp: khi đó promise
+// trả handle có daDong: true (khiDong đã gọi trước), giao diện không được gắn vào cửa sổ đã đóng.
 export async function moThuGon(sid, { w = globalThis.window, khiDong = () => {}, henGio = setInterval,
-  huyHen = clearInterval, nap = napVaoPip } = {}) {
+  huyHen = clearInterval, nap = napVaoPip, napToiDaMs = NAP_TOI_DA_MS, henMot = setTimeout, huyMot = clearTimeout } = {}) {
   if (!sidHopLe(sid)) return null;
   const dpip = w?.documentPictureInPicture;
   let pip = null;
   let loiPip = null;
   if (typeof dpip?.requestWindow === 'function') {
-    const hua = dpip.requestWindow({ ...KICH_THUOC });         // gọi đồng bộ trong cú bấm
-    try { pip = await hua; } catch (e) { loiPip = e?.name || 'Error'; }
-    if (pip) {
-      try { await nap(pip, sid, { w }); } catch (e) {
-        loiPip = `nap: ${e?.message ?? e}`;
-        try { pip.close(); } catch { /* đã đóng */ }
-        pip = null;
-      }
-    }
+    try { pip = await dpip.requestWindow({ ...KICH_THUOC }); } catch (e) { loiPip = e?.name || 'Error'; }
   } else loiPip = 'unsupported';
-  let kieu = 'pip';
-  let cuaSo = pip;
-  if (!cuaSo) { kieu = 'popup'; cuaSo = moCuaSoNho(sid, { w }); }
+
+  if (pip) {
+    let daDong = false;      // người dùng đóng PiP
+    let boPip = false;       // moThuGon bỏ PiP (lỗi nạp / hết giờ)
+    let gan = false;         // đã nạp xong, handle đã trả
+    let xongDua = null;
+    const dua = new Promise((r) => { xongDua = r; });
+    const td = theoDoiDong(pip, () => { daDong = true; xongDua('dong'); if (gan) khiDong({ kieu: 'pip' }); }, henGio, huyHen, true);
+    const hen = henMot(() => xongDua('het_gio'), napToiDaMs);
+    nap(pip, sid, { w, conMo: () => !daDong && !boPip && !pip.closed })
+      .then(() => xongDua('ok'), (e) => xongDua(`nap: ${e?.message ?? e}`));
+    const kq = await dua;
+    huyMot(hen);
+    if (kq === 'ok' && !daDong) {
+      gan = true;
+      return { kieu: 'pip', cuaSo: pip, loiPip: null, daDong: false, dong() { try { pip.close(); } catch { /* đã đóng */ } td.f(); } };
+    }
+    if (daDong || kq === 'dong') {
+      // người dùng đóng PiP lúc đang nạp: báo một lần, không mở cửa sổ khác thay
+      khiDong({ kieu: 'pip' });
+      return { kieu: 'pip', cuaSo: pip, loiPip: 'dong_khi_nap', daDong: true, dong() {} };
+    }
+    boPip = true;
+    td.boQua();
+    loiPip = kq;              // 'het_gio' hoặc 'nap: …'
+    try { pip.close(); } catch { /* đã đóng */ }
+  }
+
+  const cuaSo = moCuaSoNho(sid, { w });
   if (!cuaSo) return null;
-  let daBao = false;
-  let hen = null;
-  const bao = () => {
-    if (daBao) return;
-    daBao = true;
-    huyHen(hen);
-    khiDong({ kieu });
-  };
-  hen = henGio(() => { if (cuaSo.closed) bao(); }, 500);
-  if (kieu === 'pip') cuaSo.addEventListener?.('pagehide', bao);
-  return {
-    kieu, cuaSo, loiPip,
-    dong() { try { cuaSo.close(); } catch { /* đã đóng */ } bao(); },
-  };
+  const td = theoDoiDong(cuaSo, () => khiDong({ kieu: 'popup' }), henGio, huyHen);
+  return { kieu: 'popup', cuaSo, loiPip, daDong: false, dong() { try { cuaSo.close(); } catch { /* đã đóng */ } td.f(); } };
 }

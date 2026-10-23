@@ -511,3 +511,55 @@ test('moThuGon: đóng cửa sổ thì báo trang chính đúng một lần (pag
   assert.equal(x.goi.dongPip, 1);
   assert.deepEqual(bao, [{ kieu: 'pip' }]);
 });
+
+test('moThuGon (la-qa P2): requestWindow ném lỗi đồng bộ vẫn rơi về cửa sổ phụ, không reject', async () => {
+  const c = dongHo();
+  const x = giaCuaSo();
+  x.w.documentPictureInPicture.requestWindow = () => { throw Object.assign(new Error('x'), { name: 'NotAllowedError' }); };
+  const h = await moThuGon('S1', { w: x.w, ...c, nap: async () => {} });
+  assert.equal(h.kieu, 'popup');
+  assert.equal(h.loiPip, 'NotAllowedError');
+  assert.equal(x.goi.open.length, 1);
+});
+
+test('moThuGon (la-qa P2): người dùng đóng PiP lúc đang nạp → khiDong một lần, promise xong, không gắn giao diện, không mở popup', async () => {
+  for (const cach of ['pagehide', 'closed']) {
+    const c = dongHo();
+    const x = giaCuaSo();
+    const bao = [];
+    let tha;
+    let gan = null;
+    const nap = (pip, sid, { conMo }) => new Promise((r) => { tha = r; }).then(() => { gan = conMo(); });
+    const hua = moThuGon('S1', { w: x.w, ...c, nap, khiDong: (e) => bao.push(e), napToiDaMs: 60000 });
+    await xa();
+    assert.ok(tha, 'đang nạp');
+    if (cach === 'pagehide') x.nghe.pagehide();
+    else { x.cuaSoPip.closed = true; c.hen.find((t) => t?.ms === 500).fn(); }
+    const h = await hua;
+    assert.equal(h.kieu, 'pip');
+    assert.equal(h.daDong, true);
+    assert.deepEqual(bao, [{ kieu: 'pip' }], cach);
+    assert.equal(x.goi.open.length, 0);
+    tha();
+    await xa();
+    assert.equal(gan, false, 'nạp xong muộn: conMo() false nên không gắn');
+    x.nghe.pagehide?.();
+    h.dong();
+    assert.deepEqual(bao, [{ kieu: 'pip' }], 'không báo lần hai');
+  }
+});
+
+test('moThuGon (la-qa P2): nạp quá hạn thì đóng PiP, mở cửa sổ phụ, không báo đóng PiP', async () => {
+  const c = dongHo();
+  const x = giaCuaSo();
+  const bao = [];
+  const h = await moThuGon('S1', { w: x.w, ...c, nap: () => new Promise(() => {}), khiDong: (e) => bao.push(e), napToiDaMs: 20 });
+  assert.equal(h.kieu, 'popup');
+  assert.equal(h.loiPip, 'het_gio');
+  assert.equal(x.goi.dongPip, 1);
+  assert.equal(x.goi.open.length, 1);
+  x.nghe.pagehide();
+  assert.deepEqual(bao, [], 'đóng PiP do moThuGon bỏ thì không báo');
+  h.dong();
+  assert.deepEqual(bao, [{ kieu: 'popup' }]);
+});
