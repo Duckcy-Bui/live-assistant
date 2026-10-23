@@ -1,6 +1,6 @@
 # Hướng dẫn dùng Live Assistant hằng ngày
 
-T4.64, cập nhật **23/10/2026**, đối chiếu chữ/bước trên trang qua báo cáo frontend `d37eac8` (DOM main `fbd4dad`) và L-43. GĐ2–4 **chưa nghiệm thu**. API chỉ mở bằng **key riêng, GO và trần tiền cho từng lần**, mỗi lúc một lần chạy trả tiền. Không mở máy chủ/lần thử khác khi team đang đo; tài liệu không cấp quyền gọi API hoặc chứng minh đã đo đạt.
+T5.55, cập nhật **23/10/2026**, theo main **9130aae**, L-43/L-50 và câu chữ giao diện mục 16/19/20/21. Đã bổ sung cảnh báo tiền, mục Model, nhắc mức thu micro và nhật ký số liệu lượt; đây là hướng dẫn, không phải kết quả thử giao diện mới. GĐ2–4 **chưa nghiệm thu**. API chỉ mở bằng **key riêng, GO và trần tiền cho từng lần**, mỗi lúc một lần chạy trả tiền. Không mở máy chủ/lần thử khác khi team đang đo; tài liệu không cấp quyền gọi API hoặc chứng minh đã đo đạt.
 
 Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.md).
 
@@ -14,7 +14,8 @@ Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.
 6. [Đọc bảng tiền](#đọc-bảng-tiền)
 7. [Khi gặp lỗi](#khi-gặp-lỗi)
 8. [Đổi model hoặc sửa cấu hình](#đổi-model-hoặc-sửa-cấu-hình)
-9. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
+9. [Nhật ký số liệu trong máy](#nhật-ký-số-liệu-trong-máy)
+10. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
 
 ## Bật và tắt app
 
@@ -26,6 +27,24 @@ bin/live-assistant
 ```
 
 Lệnh tự chờ hệ thống sẵn sàng rồi mở Firefox tại [http://127.0.0.1:8770/](http://127.0.0.1:8770/). Chọn hồ sơ việc, bấm **Chia sẻ cửa sổ** nếu cần nhìn và tự chọn nguồn trong hộp thoại Firefox/GNOME. Sau đó bấm **Bắt đầu**, cho phép micro khi Firefox hỏi; nếu đã cấp quyền thì có thể không hỏi lại. Giữ trang mở; có thể chuyển sang tab khác.
+
+### Lời nhắc mức thu micro khi Bắt đầu
+
+Nếu máy chủ đọc được mức thu khác mức **50%** đã chốt, trang nhắc **“Lúc bắt đầu phiên, mức thu micro mặc định của máy là …%, khác mức 50% đã chốt.”** Số hiện theo phần trăm, chẳng hạn **100%**, không phải hệ số 1,00. Trang **chỉ nhắc, không tự đổi mức thu hoặc bật micro**.
+
+Thông tin và các lệnh dưới đây áp dụng cho **micro mặc định của máy**. Nếu Firefox dùng micro khác, kiểm tra đúng thiết bị trước khi chỉnh. Để đặt mức thu về 50%, có thể chép lệnh trang hiển thị:
+
+```bash
+wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.5
+```
+
+Nếu trang báo micro mặc định bị tắt tiếng, lệnh bỏ tắt tiếng là:
+
+```bash
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0
+```
+
+Lời nhắc giữ tới lần **Bắt đầu** sau, khi thông tin được kiểm lại; không theo dõi mức thu liên tục. Chép lệnh không có nghĩa lệnh đã chạy hoặc micro đã được chỉnh. Nếu không đọc được mức thu, trang không hiện lời nhắc; **không có lời nhắc chưa chứng minh micro đang ở 50%**. Trước buổi đo giọng, người phụ trách vẫn kiểm mức thu và ghi số đo thực tế.
 
 Theo L-34, phiên chạy tới khi bạn bấm **Dừng phiên**; nếu đã bật lệnh nói, “dừng phiên”/“kết thúc phiên” cũng dừng. Im lặng lâu hoặc hết tiền không tự tắt phiên. **Dừng phiên tắt cả nguồn chia sẻ**, không chỉ micro và loa. Muốn mở lại, bấm **Chia sẻ cửa sổ** và chọn nguồn lại nếu cần nhìn, rồi **Bắt đầu trên trang**; phím tắt ngoài trang không mở phiên đã dừng.
 
@@ -39,7 +58,9 @@ Chọn **Code**, **Nghiên cứu NestWidget**, **Viết tài liệu** hoặc **C
 
 Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Gửi ngay bằng **“xong”/“hết” ở cuối câu**, hoặc bấm **Gửi ngay** khi đang đếm ngược. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi Enter.
 
-Ví dụ: “Lỗi này nói gì, xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Theo L-36, hiện vẫn dùng **Haiku, không Sonnet**; câu này không cấp quyền mở thêm lần chạy trả tiền.
+Ví dụ: “Lỗi này nói gì, xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Mặc định hiện tại theo L-50: lượt thường dùng **Haiku 5.5**, lượt nghĩ kỹ dùng **Haiku 4.5**; Sonnet qua shop hiện chưa dùng được. Câu nghĩ kỹ không cấp quyền mở thêm lần chạy trả tiền.
+
+Trên thanh trạng thái, mục **Model** hiện **“Theo cài đặt: {tên model}”**. Nếu lượt vừa rồi dùng model khác, có thêm **“(lượt vừa rồi: {tên khác})”**. “Theo cài đặt” là giá trị đã lưu ở máy chủ, chưa tự chứng minh model đó đã áp dụng hoặc vừa trả lời; xem thông báo áp dụng và **Chi phí từng lượt** để biết model thực tế. Chưa xác định được tên theo cài đặt thì trang có thể chỉ hiện **“Lượt vừa rồi: {tên}”** hoặc **“Theo cấu hình máy chủ”**; không tự đoán tên model.
 
 **Tôi đang dùng tai nghe:** chỉ tích khi thực sự đeo tai nghe. Dùng loa thì để trống: trợ lý tạm không nghe lúc đang nói để tránh tiếng vọng. Ô không tự kết nối/chọn tai nghe và không giữ qua lần tải lại trang. Chờ chế độ được xác nhận; nói chen trên thiết bị thật còn cần đo GĐ3. Khi cần dừng lời cũ, dùng **Hủy câu trả lời/Esc**.
 
@@ -64,6 +85,7 @@ Mở **Cài đặt**, chọn rồi **Lưu cài đặt**. Các thay đổi đư�
 
 | Mục | Cách dùng |
 |---|---|
+| Model trả lời lượt thường | Chọn model rồi **Lưu cài đặt**; “Theo cấu hình” dùng mặc định do máy chủ trả. Chờ áp dụng thành công, model mới dùng từ lượt mới, không đổi câu đang soạn/nói. Chỉ đổi lượt thường, không đổi model nghĩ kỹ. Lựa chọn bị khóa có lý do ở cạnh tên; không tự gọi thử một model đang lỗi. Tiền cạnh tên là **ước tính phần model cho một lần gọi**, chưa gồm giọng đọc hoặc lần gọi dự phòng; tiền thực tế xem bảng từng lượt |
 | Giọng VieNeu trong máy | Khi có danh sách, chọn đúng tên trong [25 giọng](vieneu-voices.md); mặc định **Ngọc Huyền**. Giọng mới dùng cho câu được chuẩn bị sau khi máy chủ đã áp dụng; không đổi đoạn đã chuẩn bị/đang phát hoặc giọng shop/Piper dự phòng. “Theo cấu hình” dùng giọng mặc định của cấu hình |
 | Giữ máy thức | Theo L-40, giữ **Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa** (b). Chỉ khi trang xác nhận đang giữ máy thức mới coi là đã chặn. Dừng phiên bỏ chặn; không chặn khóa/ngủ thủ công |
 | Bật lệnh nói | Tắt mặc định; giữ tắt trong buổi GĐ2. Khi dùng hằng ngày, lưu lựa chọn; có hiệu lực từ lượt mới khi được xác nhận |
@@ -92,7 +114,16 @@ Hai lệnh đầu tạm dừng/tiếp tục nghe hoặc nhìn. Lệnh cuối ch�
 
 Tiền gồm các lần dự phòng và soạn nền đã bỏ, kể cả chưa nghe tiếng. Trần soạn nền **40đ/bốn bản mỗi lượt**; trần phát triển **20.000đ/ngày cả team**, cảnh báo 16.000đ. Chạm trần thì phiên vẫn bật nhưng không gọi trả tiền mới; vẫn dùng được tạm dừng/Dừng phiên. Không tăng trần hoặc gửi liên tục để thử lại. Dừng/hủy không hoàn lại phí đã phát sinh; yêu cầu đã gửi có thể còn được xử lý để ghi đủ tiền, không phát lại kết quả cũ.
 
-**L-43 đã chọn key riêng Live Assistant**, không dùng key chung AB Slides nữa. Ảnh usage AB Slides giải thích phần lớn chênh lệch T4.29 cũ (L-42); số thô cũ không đại diện tiền riêng Live Assistant. Vẫn đọc nốt request đã mở để ghi đủ tiền; Sonnet tạm tắt. Chỉ chụp usage/đo tiền trong GO và khoảng chạy riêng đã được la-lead cấp; [quy trình GĐ2](g2-owner-session.md#đối-soát-tiền-trước-và-sau-buổi) không phải quyền tự gọi API. Mục tiêu GĐ3 ≤7.000đ/giờ và sai lệch shop ≤10% cần bằng chứng riêng.
+**Cảnh báo cố định trên thanh trạng thái:**
+
+| Mức tiền ngày | Câu trên trang và việc cần biết |
+|---|---|
+| **Từ 80% trần** — với trần 20.000đ hiện tại là **16.000đ** | **“Đã tới mức cảnh báo chi phí. Phiên vẫn bật.”** Chưa phải dừng phiên; kiểm ngân sách còn lại, tránh gửi dồn hoặc thử thêm ngoài GO |
+| **Chạm 100% trần** — hiện tại **20.000đ** | **“Đã chạm trần tiền. Phiên vẫn bật nhưng chưa thể trả lời.”** Không mở cuộc gọi trả tiền mới; vẫn có thể dùng tạm dừng/Dừng phiên và nghe câu báo bằng giọng trong máy nếu được phát |
+
+Không tăng trần hoặc coi việc chưa thấy cảnh báo là số tiền đã đối soát xong. Các khoản chưa xác định vẫn được giữ; khi nhận cập nhật mới, tiền một lượt có thể đổi. Tiếp tục theo dõi bảng tiền và để người phụ trách đối chiếu với shop.
+
+**L-43 đã chọn key riêng Live Assistant**, không dùng key chung AB Slides nữa. Ảnh usage AB Slides giải thích phần lớn chênh lệch T4.29 cũ (L-42); số thô cũ không đại diện tiền riêng Live Assistant. Vẫn đọc nốt request đã mở để ghi đủ tiền; không tự thử lại kênh Sonnet đang lỗi. Chỉ chụp usage/đo tiền trong GO và khoảng chạy riêng đã được la-lead cấp; [quy trình GĐ2](g2-owner-session.md#đối-soát-tiền-trước-và-sau-buổi) không phải quyền tự gọi API. Mục tiêu GĐ3 ≤7.000đ/giờ và sai lệch shop ≤10% cần bằng chứng riêng.
 
 ## Khi gặp lỗi
 
@@ -112,7 +143,7 @@ Vạch micro và âm thử được xử lý trong trang, không gọi dịch v�
 
 ## Đổi model hoặc sửa cấu hình
 
-Ưu tiên đổi giọng/lệnh nói trong **Cài đặt**. Khi cần sửa tệp, nhờ la-lead kiểm tra: `config/config.toml` là cấu hình gốc, thay đổi đã lưu trên trang có thể ghi đè nó. **Về mặc định** xóa các ghi đè của trang. Không dùng cấu hình bench cũ thay app.
+Ưu tiên đổi **model lượt thường, giọng và lệnh nói** trong **Cài đặt**. Khi cần sửa tệp, nhờ la-lead kiểm tra: `config/config.toml` là cấu hình gốc, thay đổi đã lưu trên trang có thể ghi đè nó. **Về mặc định** xóa các ghi đè của trang. Không dùng cấu hình bench cũ thay app.
 
 Dừng phiên, đợi phần đang xử lý kết thúc rồi dừng máy chủ. Sao lưu trong dự án, sửa giá trị có trong [schema](../../config/SCHEMA.md), khởi động lại sau khi được phép. Không chạy thử model hoặc gọi shop để kiểm khi chưa có GO riêng.
 
@@ -120,11 +151,17 @@ Dừng phiên, đợi phần đang xử lý kết thúc rồi dừng máy chủ.
 |---|---|
 | `[[tts.chain]]`, `engine="vieneu_local"` | `voice="Ngọc Huyền"` hoặc đúng tên trong bảng 25 giọng. Giữ dấu/hoa thường; Hải Đăng và bí danh Minh Quân là một giọng |
 | `[[tts.chain]]`, `engine="openai"` | Dự phòng `model="gpt-4o-mini-tts"`, `voice="coral"`; giữ Piper, không thêm lại Gemini. Không tự gọi thử ngoài GO |
-| `[brain.policy]` | `light_model` và tạm thời `heavy_model` đều là `claude-haiku-4-5-20251001` theo L-36. Không tự bật Sonnet. `voice_commands` mặc định false; Cài đặt có thể ghi đè. `observe`/`memory` chỉ mở sẵn sau buổi GĐ2 theo L-41 |
+| `[brain.policy]` | Mặc định `light_model="claude-haiku-5-5"`, `heavy_model="claude-haiku-4-5-20251001"`, trần đầu ra chung **240 token**; Haiku 5.5 tắt thinking. Cài đặt có thể ghi đè model lượt thường; không tự bật/thử Sonnet. `voice_commands` mặc định false; `observe`/`memory` chỉ mở sẵn sau buổi GĐ2 theo L-41 |
 | `[voice]` | Chờ `end_of_turn_silence_ms=5000`, `speculative_stt=true`; dùng ô tai nghe cho phiên, không tự bật nói chen cho loa |
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 
 Tệp cấu hình chỉ chứa **đường dẫn** tới key; không chứa key. Theo L-43, dùng đường dẫn key riêng `~/.config/shopaikey/live-assistant.key`; không dùng key cũ chung với AB Slides. Không chép key vào lệnh, cấu hình, chat hoặc ảnh báo lỗi.
+
+## Nhật ký số liệu trong máy
+
+App ghi số liệu lượt vào **`data/logs/turns-<ngày>.jsonl`**, ví dụ tên ngày dạng `YYYY-MM-DD`, theo giờ máy. Tệp chỉ lưu mã phiên/lượt, model, trạng thái, các mốc thời gian và chi phí; **không có chữ hội thoại, ảnh hoặc âm thanh**. Đây là nhật ký lượt T5.50, khác với phần ghi chú nhớ qua các buổi.
+
+Tệp nằm trong máy, quyền **0600** cho tài khoản chạy app, không tự gửi đi. Khi báo lỗi, ghi giờ và mã phiên/lượt để la-lead/la-qa tìm đúng số liệu; không cần chép lại câu nói riêng tư. Một lượt có thể có nhiều dòng cập nhật tiền, nên không đếm số dòng thành số lượt hoặc cộng trùng tiền. QA dùng nhật ký này để đối chiếu buổi thử; nó không thay hóa đơn usage của shop hoặc phép chấm lời trả lời đúng/sai. Nếu lỗi ghi tệp, người phụ trách phải ghi nhận phần thiếu, không tự coi log đã đủ.
 
 ## Nhớ về riêng tư
 
