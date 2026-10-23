@@ -24,7 +24,7 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_mode
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 
 LIVE_ENTRYPOINT_ENABLED = False
@@ -76,7 +76,8 @@ class EntryPorts:
 class WSExperiment:
     """Một instance/một lần chạy; giữ handles khi BLOCKED để caller xử lý.
 
-    Không có finally tự hủy task/stream, close worker hoặc trả slot. Startup và
+    Không có finally tự hủy task/stream hoặc trả slot. Riêng voice chưa sẵn
+    sàng trước server thì đóng supervisor của mình và ghi kết quả vào journal. Startup và
     kết thúc dùng journal riêng; report execute vẫn giữ 60 đích/8 prelude UNRUN
     nếu bị chặn. Các lỗi chỉ ghi type/phase, không ghi nội dung ngoại lệ.
     """
@@ -140,8 +141,18 @@ class WSExperiment:
             reader=self.ports.key_reader or PinnedKey(self.slot)
             phase='voice_startup';state['state']='VOICE_STARTUP';self.startup.save()
             self.voice=await self.ports.prepare_voice(self.config,reader,runtime)
+            self.voice.readiness=measurement_readiness(await asyncio.to_thread(self.voice.health))
             state['voice_readiness']=self.voice.readiness
-            if self.voice.readiness.get('ready') is not True:
+            self.startup.save()
+            if not self.voice.readiness['ok']:
+                state['voice_close']={'stopped':False,'phase':'before_server','requested':True}
+                self.startup.save()
+                try:
+                    closed=await self.voice.close()
+                    state['voice_close']['stopped']=isinstance(closed,dict) and closed.get('stopped') is True
+                except Exception as exc:
+                    state['voice_close']['error_type']=type(exc).__name__
+                self.startup.save()
                 raise ValueError('voice_not_ready')
             self.slot.require()
             provider_factory=self.ports.provider_factory or (lambda: AsyncProvider(
@@ -152,7 +163,7 @@ class WSExperiment:
             from server.app.ws import AppConfig, create_app
             cfg=AppConfig(port=execution['port'],health=self.voice.health,
                 fixtures_dir=None,web_dir=None,session_ttl_s=600,
-                privacy={'llm':'ShopAIKey (Claude)','tts':'theo cấu hình đã ghim','tts_mode':'shop'},
+                privacy={'llm':'ShopAIKey (Claude)','tts':'theo cấu hình đã ghim','tts_mode':tts_privacy_mode(self.config)},
                 features={'barge_in':not self.config.voice.get('half_duplex',True),
                           'end_of_turn_ms':self.config.voice.get('end_of_turn_silence_ms',5000)},
                 settings_defaults={'tts_voice':None,'voice_commands':False,
@@ -176,8 +187,11 @@ class WSExperiment:
             phase='server_startup';state['state']='SERVER_STARTUP';self.startup.save()
             await self.controller.start(plan_sha256=expected_plan)
             # Cùng callback /ready của app, không chỉ cờ uvicorn.started.
-            readiness=await asyncio.to_thread(self.voice.health)
-            if readiness.get('ready') is not True: raise ValueError('voice_readiness_lost')
+            readiness=measurement_readiness(await asyncio.to_thread(self.voice.health))
+            self.voice.readiness=readiness
+            state['voice_readiness_after_server']=readiness
+            self.startup.save()
+            if not readiness['ok']: raise ValueError('voice_readiness_lost')
             phase='ws_binding'
             from websockets.asyncio.client import connect
             api=private_qa_api(self.config.root/'bench/live_selftest.py',controller=self.controller,

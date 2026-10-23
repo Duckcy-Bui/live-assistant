@@ -12,6 +12,24 @@ class VoiceReady:
     readiness: dict
 
 
+def measurement_readiness(state):
+    """Chỉ ghi kết luận/mã lý do, không ghi problems hay thông báo lỗi thô."""
+    from server.voice.health import measure_ready
+    ok, why = measure_ready(state)
+    return {'ok': ok, 'why': why}
+
+
+def tts_privacy_mode(config):
+    """Chế độ tầng chính; tầng shop dự phòng vẫn có notice riêng khi gửi."""
+    chain = config.tts.get('chain', [])
+    engine = chain[0].get('engine') if chain else config.tts.get('engine')
+    if engine in ('openai', 'gemini'):
+        return 'shop'
+    if engine in ('fake', 'fixture'):
+        return 'fake'
+    return 'local'
+
+
 async def prepare_real_voice(config, key_reader, runtime_dir):
     """Chỉ caller đã có GO/slot mới gọi; test patch toàn bộ preload/factory.
 
@@ -49,4 +67,4 @@ async def prepare_real_voice(config, key_reader, runtime_dir):
             await asyncio.to_thread(supervisor.stop)
         return {'stopped':True}
     return VoiceReady(factory, voice_health, close,
-                      {k:state.get(k) for k in ('ready','status','models','warmup')})
+                      measurement_readiness(state))

@@ -15,10 +15,16 @@ from .config import load_config
 from .ledger import BudgetLedger
 from .t570_entrypoint import EntryPorts, WSExperiment, execution_plan, ledger_admission, SHARED_SLOT, QACaseDriver
 from .t570_plan import build_plan, digest, canonical
-from .t570_startup import VoiceReady, prepare_real_voice
+from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_mode
 from .test_runtime import FakeProvider
 
 ROOT=Path(__file__).resolve().parents[2]
+
+
+def healthy():
+    return dict(ready=True, status='ready', models={m:'loaded' for m in ('whisper','silero','vieneu')},
+                warmup={'whisper_text_ok':True}, vieneu={'state':'ready','pid':123},
+                gpu={'free_mib':500}, problems=[])
 
 
 class MemorySocket:
@@ -80,13 +86,13 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory(dir=ROOT) as td, \
              patch('server.voice.health._state',{'status':'cold'}), \
              patch('server.voice.bridge.preload',preload), \
-             patch('server.voice.bridge.voice_health',lambda:dict(ready=True,status='ready',models={})), \
+             patch('server.voice.bridge.voice_health',healthy), \
              patch('server.voice.bridge.make_voice_factory',factory), \
              patch('server.voice.tts.vieneu_local.supervisor_for',return_value=sup), \
              patch('server.voice.tts.make_engine') as make_engine, \
              patch('socket.socket',side_effect=AssertionError('network forbidden')):
             voice=await prepare_real_voice(cfg,reader,Path(td))
-            self.assertTrue(voice.readiness['ready'])
+            self.assertTrue(voice.readiness['ok'])
             kwargs=next(row[1] for row in calls if row[0]=='factory')
             self.assertFalse(kwargs['load_models'])
             kwargs['engine']()
@@ -121,20 +127,23 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         self.plan=execution_plan(plan,port=18770,settle_s=[0],pricing=self.pricing)
         self.calls=[];self.exp=None;self.server=None
 
-    def ports(self, *, ready=True):
+    def ports(self, *, ready=True, health=None, close_error=False):
         async def prepare(config,reader,runtime):
             from server.voice.bridge import VoiceBridge
             from server.voice.config import VoiceConfig,TtsConfig
             from server.voice.tts import FakeTts
             self.calls.append('voice_startup')
-            async def close():self.calls.append('voice_close');return {'stopped':True}
+            async def close():
+                self.calls.append('voice_close')
+                if close_error: raise RuntimeError('private detail must not enter journal')
+                return {'stopped':True}
             def factory(hooks):
                 voice=VoiceBridge(hooks,VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1)),
                     stt=SimpleNamespace(),engine=FakeTts(ms_per_char=1))
                 voice.capture_level=lambda:None  # không gọi wpctl của máy
                 return voice
-            return VoiceReady(factory,lambda:dict(ready=ready,status='ready' if ready else 'cold'),
-                              close,dict(ready=ready,status='ready' if ready else 'cold'))
+            return VoiceReady(factory,health or (healthy if ready else lambda:dict(ready=False,status='cold')),
+                              close,{'ready':True})  # stale/coarse readiness must never grant admission
         def server_factory(gate,port):
             self.calls.append('server_startup');self.server=MemoryServer(gate,port);return self.server
         def connect(*a,**kw):return self.server.connect(*a,**kw)
@@ -166,8 +175,53 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def test_not_ready_keeps_slot_without_usage_or_server(self):
         result=await self.run_exp(self.ports(ready=False))
         self.assertEqual(result['state'],'BLOCKED')
-        self.assertEqual(self.calls,['voice_startup'])
+        self.assertEqual(self.calls,['voice_startup','voice_close'])
         self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+
+    async def test_degraded_or_worker_not_ready_closes_before_server(self):
+        state=healthy();state.update(status='degraded',vieneu={'state':'restarting','pid':123})
+        result=await self.run_exp(self.ports(health=lambda:state))
+        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(result['state'],'BLOCKED')
+        saved=json.loads((Path(self.tmp.name)/'result.json.startup.json').read_text())
+        self.assertEqual(saved['voice_readiness'],{'ok':False,'why':['status_degraded','vieneu_worker_restarting']})
+        self.assertEqual(saved['voice_close'],{'stopped':True,'phase':'before_server','requested':True})
+        self.assertEqual(ledger_admission(self.ledger)['reserved_count'],0)
+
+    async def test_worker_failed_even_if_status_ready(self):
+        state=healthy();state['vieneu']={'state':'failed','pid':None}
+        result=await self.run_exp(self.ports(health=lambda:state))
+        self.assertFalse(result['startup']['voice_readiness']['ok'])
+        self.assertEqual(self.calls,['voice_startup','voice_close'])
+
+    async def test_close_failure_keeps_slot_and_reports_unconfirmed(self):
+        result=await self.run_exp(self.ports(ready=False,close_error=True))
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertFalse(result['startup']['voice_close']['stopped'])
+        self.assertEqual(result['startup']['voice_close']['error_type'],'RuntimeError')
+        self.assertNotIn('private detail',json.dumps(result))
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+
+    async def test_health_lost_after_server_blocks_before_usage(self):
+        state=healthy()
+        def health():
+            if self.server:
+                return {**state,'status':'degraded','vieneu':{'state':'restarting','pid':123}}
+            return state
+        result=await self.run_exp(self.ports(health=health))
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertTrue(result['startup']['voice_readiness']['ok'])
+        self.assertFalse(result['startup']['voice_readiness_after_server']['ok'])
+        self.assertEqual(self.calls,['voice_startup','server_startup'])
+        self.assertFalse(self.exp.controller.gate.accepting)
+        # Test owns fake server; no attempt/stream exists. Production keeps handles.
+        await self.exp.controller.shutdown()
+
+    def test_privacy_mode_follows_first_engine(self):
+        for engine,expected in [('vieneu_local','local'),('piper','local'),('openai','shop'),('fake','fake')]:
+            cfg=replace(self.cfg,tts={'chain':[{'engine':engine},{'engine':'openai'}]})
+            self.assertEqual(tts_privacy_mode(cfg),expected)
+        self.assertEqual(tts_privacy_mode(replace(self.cfg,tts={})), 'local')
 
     async def test_settle_missing_rejected_before_slot(self):
         self.plan['execution']['settle_s']=[]
@@ -232,6 +286,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                     msg=json.loads(await ws.recv())
                     if msg['type']=='welcome':
                         self.assertEqual(msg['features']['end_of_turn_ms'],5000)
+                        self.assertEqual(msg['privacy']['tts_mode'],'local')
                         sid=msg['session_id'];break
                 await ws.send(json.dumps({'type':'text_in','text':pair['question']}))
                 while True:
