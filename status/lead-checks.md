@@ -528,3 +528,6 @@
 - 21:45 G2 BÙ bắt đầu (chủ dự án: làm luôn). GO G2-RETAKE-20261023-2145 trần 3.000đ, qa vận hành; đóng băng team (không GPU/API/Firefox/test nặng). App cũ pid 69599 từ 21:34 (trước trace) → khởi động lại.
 - 21:46 cron: pytest brain pid 95931 chạy lúc đóng băng (đã tự kết thúc); nhắc brain. voice/frontend xác nhận đóng băng; qa đang chuẩn bị.
 - 21:47 phiên cũ drained sạch (21:43:45, pending/unknown 0) → cho chủ dự án Ctrl+C app 69599.
+
+- 2026-10-23T21:48:41+07:00 — Watchdog trong G2 bù: chỉ đọc TASKS/status/handoff, không Herdr/runtime. Lead-checks có chỉ đạo mới21:47; cảnh báo lead hết quota không khớp tình trạng đã ghi, không mở điều phối dự phòng mới. QA đang vận hành GO G2-RETAKE-20261023-2145/trần3000đ theo lead, chờ dừng app cũ/drain sạch trước before; không giao thêm hoặc cản quy trình đã cấp phép. Brain đã ngắt test95931/exit2, không báo PASS bộ dở; voice/frontend giữ đóng băng. PO không có test/tiến trình nền riêng. Lead ghi T1.1 đã gộp a9c59cf/trace bật21:44 và L-54 duyệt UI; buổi nghiệm thu chưa xong. Giữ đóng băng21:45: không GPU/API/GET usage/Firefox/smoke/cổng877x/test nặng, không merge/duyệt. Chỉ ghi docs nhẹ, chờ lead báo xong.
+- 21:48 calibration lưu (105,625 ms, 5/5); app cũ tắt; chờ app mới + usage-before.
