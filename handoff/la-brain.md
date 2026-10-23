@@ -442,3 +442,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Chưa GO/chưa đổi mặc định; không API/key/GPU/8770/Firefox. Từ thông báo lead13:46 không còn pytest/node/bench đang chạy; chỉ đọc file/viết docs. Test T5.73 kết thúc trước13:42: 6test+9subtest PASS, off-equivalence13/13. Chờ lead báo G2 xong mới chạy kiểm hoặc runner tiếp.
 - T5.57 có chuỗi 6a09501 → f421eb1 → 5cfd897 → 279e220; frontend khớp6b504a0. T5.40 trên fallback: 5dbdb6f + be3c8b1 từ279e220; frontend đã nhận hash choT5.73, không pick46002cb cũ nữa.
 - Bước tiếp: lead review plan/cap/phương pháp; ghim chữ PO và runner/hash manifest trước GO. Không coi plan là quyền chạy.
+
+### 2026-10-23T14:05:05+07:00 — T5.70 đang bổ sung review, chờ QA
+- Nhánh la-brain-t5.70 vẫn ở e3a4d49; đang sửa duy nhất T5.70-PLAN.md và t5.70-plan.json, chưa commit mới theo yêu cầu chờ QA của lead14:00.
+- Đã ghi bắt buộc telemetry từng delta (mốc feed wall/mono, độ dài Unicode/UTF8, text fixture hoặc offset vào raw answer đã ghim hash), end/flush/cancel, đoạn đầu trước/sau for_tts, ký tự cuối và lý do cắt. Đoạn rỗng sau for_tts không lấy làm mốc. Mô phỏng25→10 chỉ sau G2, phải phát lại25 khớp trước; không coi là đo TTS/nghe thật.
+- Giữ first_clause_min_chars=25 ở cả A/B. Revision đo phải cùng main SAU gộp la-post-g2, có cùng voice T5.68/T5.72 nếu đã gộp; measurement_revision hiện null, hash92cbd58 chỉ là nguồn lập kế hoạch cũ.
+- QA đã ghi bắt đầu review e3a4d49 lúc13:59:29, chưa có kết quả trong status tại lần đọc14:05:05. Chờ nhận review rồi sửa/chốt commit mới và gửi hash. Không chạy test/parser/bench/node/API/GPU/8770/Firefox; chỉ đọc file/viết docs theo máy yên13:46.

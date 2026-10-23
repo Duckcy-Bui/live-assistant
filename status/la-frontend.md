@@ -147,3 +147,4 @@
 2026-10-23 13:39 T5.65 ui-copy 22 bổ sung: f24e025. Bắt đầu T5.73 nhánh gom la-post-g2.
 2026-10-23 13:48 DỪNG theo lead 13:46 (G2). pytest voice ở la-post-g2 bị lead SIGTERM; đã báo thời gian chồng với lúc đọc WER và việc test_gpu không bị bỏ qua.
 2026-10-23 13:49 privacy TTS: đã xin câu la-po; code làm sau G2 trên nhánh riêng (lead 13:49).
+2026-10-23 14:02 bắt đầu điều tra con trỏ khi chia sẻ cửa sổ (Wayland/portal), chưa chạy Firefox.
