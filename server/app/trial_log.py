@@ -41,12 +41,12 @@ def record_from_msg(msg: dict) -> tuple[dict | None, str | None]:
     """Tin `trial_event` của trang → (bản ghi, None) hoặc (None, câu lỗi)."""
     kind = msg.get("kind")
     if kind not in EVENTS:
-        return None, "Loại ghi chép không hợp lệ."
+        return None, "Chưa ghi được thao tác này. Tải lại trang rồi thử lại."
     rec: dict = {"event": kind}
     note = clean_note(msg.get("note"))
     if kind == "rescue":
         if msg.get("rescue") not in RESCUE_KINDS:
-            return None, "Chọn loại cứu tay."
+            return None, "Chọn cách đã cứu app trước khi ghi."
         rec["rescue"] = msg["rescue"]
     if kind == "incident" and not note:
         return None, "Nhập vài chữ mô tả sự cố."

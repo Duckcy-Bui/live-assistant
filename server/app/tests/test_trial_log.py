@@ -35,7 +35,8 @@ def test_ghi_chu_va_kiem_tin():
     assert clean_note("x" * 1000) == "x" * NOTE_MAX and clean_note("   ") is None and clean_note(5) is None
     assert record_from_msg({"kind": "rescue", "rescue": "reboot", "note": "mất điện"}) == (
         {"event": "rescue", "rescue": "reboot", "note": "mất điện"}, None)
-    assert record_from_msg({"kind": "rescue", "rescue": "doan"})[1] == "Chọn loại cứu tay."
+    assert record_from_msg({"kind": "rescue", "rescue": "doan"})[1] == "Chọn cách đã cứu app trước khi ghi."
+    assert record_from_msg({"kind": "xoa"})[1] == "Chưa ghi được thao tác này. Tải lại trang rồi thử lại."
     assert record_from_msg({"kind": "incident", "note": " "})[1] == "Nhập vài chữ mô tả sự cố."
     assert record_from_msg({"kind": "use_start", "note": "bỏ qua"}) == ({"event": "use_start"}, None)
     assert record_from_msg({"kind": "xoa_log"})[0] is None
@@ -67,13 +68,21 @@ def test_bao_cao_ngay_ghi_ro_0_da_kiem_va_chua_ghi(tmp_path):
     t = r["trial"]
     assert (t["use_s"], t["rescues"], t["rescue_none_checked"], t["logged"], t["bad_lines"]) == (5400.0, 0, True, True, 0)
     chu = health_report.text(r)
-    assert "dùng thật (người dùng ghi): 1.50 giờ (90 phút, 1 khoảng); cứu tay: 0, đã kiểm" in chu
+    assert "Dùng thật theo thao tác đã ghi: 1.50 giờ (90 phút, 1 khoảng). Cứu bằng tay: 0 lần, đã kiểm. Sự cố đã ghi: 0." in chu
     # ngày có dùng nhưng chưa bấm "đã kiểm": không coi là 0
     _ghi(tmp_path, [_e("use_start", "2026-10-25 08:00:00"), _e("use_stop", "2026-10-25 08:10:00")])
     chu = health_report.text(health_report.report_day(tmp_path, "2026-10-25", now_ms=_ms("2026-10-25 18:00:00")))
-    assert "cứu tay: chưa ghi (không coi là 0)" in chu
+    assert "Cứu bằng tay: chưa ghi; không coi là 0." in chu
     chu = health_report.text(health_report.report_day(tmp_path, "2026-10-26", now_ms=_ms("2026-10-26 18:00:00")))
-    assert "chưa có nhật ký dùng thử cho ngày này" in chu
+    assert "Chưa có nhật ký dùng thử cho ngày này." in chu
+
+
+def test_bao_cao_co_cuu_va_khoang_mo(tmp_path):
+    _ghi(tmp_path, [_e("use_start", "2026-10-24 08:00:00"), _e("rescue", "2026-10-24 08:20:30", rescue="reboot"),
+                    _e("rescue", "2026-10-24 08:40:00", rescue="reload_page"), _e("incident", "2026-10-24 08:41:00", note="x")])
+    chu = health_report.text(health_report.report_day(tmp_path, "2026-10-24", now_ms=_ms("2026-10-24 09:00:59")))
+    assert ("Dùng thật theo thao tác đã ghi: 1.02 giờ (60 phút, 1 khoảng). Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới "
+            "lúc báo cáo, cần xác nhận. Cứu bằng tay: 2 lần (khởi động lại: 1, can thiệp khác: 1). Sự cố đã ghi: 1.") in chu
 
 
 def test_trang_thai_cho_trang(tmp_path):
@@ -123,7 +132,7 @@ def test_trang_bam_may_chu_ghi_file_0600_khong_co_chu_hoi_thoai(tmp_path):
         assert kq["state"]["using"] is False and kq["state"]["today"]["rescues"] == 1
         ws.send_json({"type": "trial_event", "request_id": "sai", "kind": "rescue", "rescue": "doan"})
         kq = _cho(ws, "trial_result", request_id="sai")
-        assert (kq["ok"], kq["code"], kq["message"]) == (False, "invalid", "Chọn loại cứu tay.")
+        assert (kq["ok"], kq["code"], kq["message"]) == (False, "invalid", "Chọn cách đã cứu app trước khi ghi.")
     f = next((tmp_path / "logs").glob("trial-*.jsonl"))
     assert stat.S_IMODE(f.stat().st_mode) == 0o600
     noi_dung = f.read_text()

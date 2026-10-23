@@ -260,13 +260,15 @@ def text_trial(t: dict | None) -> str:
     """Dòng nhật ký dùng thử (T5.65). Không có lần cứu tay nào mà chưa bấm "đã kiểm" thì ghi rõ là chưa xác nhận,
     không coi là 0 (spec GĐ4 mục 4.4)."""
     if not t or not (t["logged"] or t["use_s"]):
-        return "  dùng thật (người dùng ghi): chưa có nhật ký dùng thử cho ngày này"
-    cuu = (f"{t['rescues']} (khởi động lại tay {t['manual_restarts']}, can thiệp khác {t['other_interventions']})"
-           if t["rescues"] else "0, đã kiểm" if t["rescue_none_checked"] else "chưa ghi (không coi là 0)")
-    mo = "; còn khoảng chưa bấm Nghỉ, tính tới lúc báo cáo — cần xác nhận" if t["use_open"] else ""
-    return (f"  dùng thật (người dùng ghi): {gio(t['use_s'])} ({round(t['use_s'] / 60)} phút, "
-            f"{len(t['use_intervals'])} khoảng){mo}; cứu tay: {cuu}; sự cố: {len(t['incidents'])}"
-            + (f"; {t['bad_lines']} dòng hỏng" if t.get("bad_lines") else ""))
+        return "  Chưa có nhật ký dùng thử cho ngày này."
+    # Câu chốt ui-copy mục 22. Số phút bỏ phần giây, không làm tròn lên.
+    cuu = (f"Cứu bằng tay: {t['rescues']} lần (khởi động lại: {t['manual_restarts']}, can thiệp khác: "
+           f"{t['other_interventions']})." if t["rescues"] else "Cứu bằng tay: 0 lần, đã kiểm."
+           if t["rescue_none_checked"] else "Cứu bằng tay: chưa ghi; không coi là 0.")
+    mo = " Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới lúc báo cáo, cần xác nhận." if t["use_open"] else ""
+    return (f"  Dùng thật theo thao tác đã ghi: {gio(t['use_s'])} ({int(t['use_s'] // 60)} phút, "
+            f"{len(t['use_intervals'])} khoảng).{mo} {cuu} Sự cố đã ghi: {len(t['incidents'])}."
+            + (f" ({t['bad_lines']} dòng hỏng)" if t.get("bad_lines") else ""))
 
 
 def text(r: dict) -> str:

@@ -1,13 +1,13 @@
 // T5.65 (GĐ4, docs/spec/g4-acceptance-method.md mục 4): khung "Nhật ký dùng thử". Chủ dự án tự bấm khi bắt đầu/nghỉ
 // dùng thật, mỗi lần phải cứu app bằng tay, và ghi sự cố ngắn. Gửi `trial_event` (websocket.md 4.19); máy chủ ghi
 // data/logs/trial-<ngày>.jsonl. Chỉ gửi chữ người dùng gõ trong khung này, không gửi chữ hội thoại.
-// Câu chữ là nháp, chờ la-po chốt vào ui-copy.
+// Câu chữ theo ui-copy mục 22 (la-po 9535810).
 
 export const LOAI_CUU = [
-  ['ctrl_c', 'Ctrl+C rồi chạy lại'],
+  ['ctrl_c', 'Ctrl+C rồi chạy lại app'],
   ['reload_page', 'Tải lại trang'],
   ['reopen_firefox', 'Mở lại Firefox'],
-  ['restart_service', 'Khởi động lại service'],
+  ['restart_service', 'Khởi động lại dịch vụ của app'],
   ['reboot', 'Khởi động lại máy'],
   ['other', 'Khác'],
 ];
@@ -20,20 +20,32 @@ export function chuThoiLuong(giay) {
   return phut >= 60 ? `${Math.floor(phut / 60)} giờ ${phut % 60} phút` : `${phut} phút`;
 }
 
+export const KHONG_CO_SO = 'Chưa có số liệu nhật ký dùng thử.';
+const so = (x) => typeof x === 'number' && Number.isFinite(x);
+
 // Dòng trạng thái từ state của máy chủ ({using, since_ms, today:{use_s, rescues, rescue_none_checked, incidents}}).
+// ui-copy 22: thiếu số tin cậy thì không tự thay bằng 0 hay "Đang nghỉ". Có lần cứu thì ưu tiên số lần.
 export function chuTrangThai(st) {
-  if (!st) return '';
-  const t = st.today ?? {};
-  const dau = st.using && typeof st.since_ms === 'number' ? `Đang dùng thật từ ${gioPhut(st.since_ms)}.` : 'Đang nghỉ.';
-  const cuu = t.rescues ? `cứu tay ${t.rescues} lần` : t.rescue_none_checked ? 'đã kiểm: không phải cứu tay' : 'chưa ghi lần cứu tay nào';
-  return `${dau} Hôm nay: ${chuThoiLuong(t.use_s)} dùng thật · ${cuu}${t.incidents ? ` · ${t.incidents} sự cố` : ''}.`;
+  const t = st?.today;
+  if (!st || typeof st.using !== 'boolean' || !t || !so(t.use_s) || !so(t.rescues)) return KHONG_CO_SO;
+  if (st.using && !so(st.since_ms)) return KHONG_CO_SO;
+  const dau = st.using ? `Đang ghi thời gian dùng thật từ ${gioPhut(st.since_ms)}.` : 'Đang nghỉ.';
+  const cuu = t.rescues > 0 ? `cứu bằng tay ${t.rescues} lần`
+    : t.rescue_none_checked === true ? 'đã kiểm: chưa phải cứu bằng tay' : 'chưa ghi lần cứu bằng tay nào';
+  return `${dau} Hôm nay đã ghi: ${chuThoiLuong(t.use_s)} dùng thật · ${cuu}${so(t.incidents) && t.incidents > 0 ? ` · đã ghi ${t.incidents} sự cố` : ''}.`;
+}
+
+// Câu khi lưu không thành công (ui-copy 22): câu của máy chủ cho invalid/unsupported đã là câu chốt.
+export function chuLoi(m) {
+  if (m?.message && (m.code === 'invalid' || m.code === 'unsupported')) return m.message;
+  return m?.message ? `Chưa ghi được: ${m.message.replace(/\.$/, '')}.` : 'Chưa ghi được. Thử lại.';
 }
 
 const CAU_DA_GHI = {
   use_start: 'Đã ghi: bắt đầu dùng thật.',
   use_stop: 'Đã ghi: nghỉ.',
-  rescue: 'Đã ghi thêm 1 lần cứu tay.',
-  rescue_none: 'Đã ghi: hôm nay chưa phải cứu tay.',
+  rescue: 'Đã ghi thêm 1 lần cứu bằng tay.',
+  rescue_none: 'Đã ghi: hôm nay chưa phải cứu bằng tay.',
   incident: 'Đã ghi sự cố.',
 };
 
@@ -48,8 +60,12 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
     $('cd-dung-thu-o').hidden = $('cd-dung-thu-nhan').hidden = !coMayChu;
     $('dung-thu').hidden = !coMayChu || !$('cd-dung-thu').checked;
     $('dt-trang-thai').textContent = chuTrangThai(st);
-    $('dt-bat-dau').disabled = !st || st.using;
-    $('dt-nghi').disabled = !st || !st.using;
+    // Đang chờ phản hồi thì khoá các nút: không bấm lặp cho một yêu cầu chưa xong (ui-copy 22).
+    const ban = cho.size > 0;
+    $('dt-bat-dau').disabled = ban || st?.using !== false;
+    $('dt-nghi').disabled = ban || st?.using !== true;
+    for (const id of ['dt-cuu', 'dt-khong-cuu', 'dt-ghi-su-co']) $(id).disabled = ban || !st;
+    $('dt-nhac-nghi').hidden = st?.using !== true;
   }
 
   function guiSuKien(kind, them = {}) {
@@ -58,6 +74,7 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
     cho.set(request_id, kind);
     gui({ type: 'trial_event', request_id, kind, ...them });
     bao('Đang ghi…');
+    ve();
   }
 
   const sel = $('dt-loai-cuu');
@@ -98,7 +115,7 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {} }) {
         if (kind === 'incident') $('dt-su-co').value = '';
         nhatKy(`Nhật ký dùng thử: ${CAU_DA_GHI[kind]}`);
       } else {
-        bao(m.message ? `Chưa ghi được: ${m.message}` : 'Chưa ghi được. Thử lại.');
+        bao(chuLoi(m));   // không xoá ô ghi chú khi lưu lỗi
       }
       ve();
       return true;

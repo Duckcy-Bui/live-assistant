@@ -74,23 +74,26 @@
 
   <section id="dung-thu" class="khoi" aria-labelledby="tieu-de-dung-thu" hidden>
     <h2 id="tieu-de-dung-thu">Nhật ký dùng thử</h2>
-    <p class="ghi-chu">Ghi lại lúc bạn dùng thật, mỗi lần phải cứu app bằng tay, và sự cố. Chỉ lưu những gì bạn bấm và gõ ở đây; không lưu nội dung hội thoại.</p>
+    <p class="ghi-chu">Bấm khi bắt đầu dùng thật hoặc nghỉ, ghi mỗi lần phải cứu app bằng tay và sự cố. Nhật ký lưu thời điểm bạn bấm và ghi chú tự nhập; không tự chép nội dung hội thoại.</p>
     <p id="dt-trang-thai" role="status"></p>
     <div class="nut">
-      <button id="dt-bat-dau" type="button" disabled>Bắt đầu dùng thật</button>
-      <button id="dt-nghi" type="button" disabled>Nghỉ</button>
+      <button id="dt-bat-dau" type="button" disabled title="Ghi thời điểm bạn bắt đầu dùng trợ lý cho công việc; chỉ mở app chưa tính là dùng thật.">Bắt đầu dùng thật</button>
+      <button id="dt-nghi" type="button" disabled title="Ngừng tính thời gian dùng thật. Phiên trợ lý vẫn bật; muốn tắt nghe, nhìn và phát lời, bấm “Dừng phiên”.">Nghỉ</button>
     </div>
+    <p id="dt-nhac-nghi" class="ghi-chu" hidden>Nhớ bấm “Nghỉ” khi không dùng hoặc khi có sự cố. Khoảng chưa bấm “Nghỉ” là tạm tính, cần kiểm lại trước khi tổng kết.</p>
     <div class="nut">
       <label>Cách đã cứu <select id="dt-loai-cuu"></select></label>
-      <label>Ghi chú <input id="dt-ghi-chu-cuu" type="text" placeholder="Ngắn, không bắt buộc"></label>
-      <button id="dt-cuu" type="button">+1 lần cứu tay</button>
-      <button id="dt-khong-cuu" type="button">Hôm nay chưa phải cứu tay (đã kiểm)</button>
+      <label>Ghi chú <input id="dt-ghi-chu-cuu" type="text" placeholder="Ngắn, không bắt buộc; tối đa 300 ký tự"></label>
+      <button id="dt-cuu" type="button" disabled title="Ghi việc đã làm để cứu app. Một lần dừng rồi chạy lại tính một lần, không bấm hai lần cho cùng việc.">+1 lần cứu bằng tay</button>
+      <button id="dt-khong-cuu" type="button" disabled title="Chỉ bấm sau khi đã kiểm tra. Xác nhận này không xóa lần cứu đã ghi và không có nghĩa cả ngày sẽ không còn sự cố.">Hôm nay chưa phải cứu bằng tay (đã kiểm)</button>
     </div>
     <div class="nut">
       <label for="dt-su-co">Sự cố</label>
-      <input id="dt-su-co" type="text" placeholder="Lúc nào, ảnh hưởng gì, đã làm gì">
-      <button id="dt-ghi-su-co" type="button">Ghi sự cố</button>
+      <input id="dt-su-co" type="text" placeholder="Lúc nào, ảnh hưởng gì, đã làm gì, gián đoạn bao lâu">
+      <button id="dt-ghi-su-co" type="button" disabled>Ghi sự cố</button>
+      <span class="ghi-chu">Tối đa 300 ký tự.</span>
     </div>
+    <p class="ghi-chu">Chỉ ghi ngắn thời điểm, dấu hiệu, việc đã làm và thời gian gián đoạn. Không nhập khóa truy cập hoặc nội dung công việc riêng.</p>
     <p id="dt-thong-bao" class="thong-bao" role="status"></p>
   </section>
 
@@ -202,7 +205,7 @@
         <span class="ghi-chu">Thay đổi có hiệu lực từ lượt mới; không đổi lượt đang xử lý.</span></dd>
       <dt id="cd-dung-thu-nhan" hidden>Nhật ký dùng thử</dt>
       <dd id="cd-dung-thu-o" hidden><label><input type="checkbox" id="cd-dung-thu"> Hiện khung Nhật ký dùng thử</label>
-        <span class="ghi-chu">Chỉ đổi cách hiện trên trình duyệt này.</span></dd>
+        <span class="ghi-chu">Chỉ ẩn hoặc hiện khung trên trình duyệt này. Ẩn khung không dừng ghi thời gian; muốn nghỉ, bấm “Nghỉ” trước.</span></dd>
       <dt>Tự quan sát</dt><dd id="cd-quan-sat">–</dd>
       <dt>Ghi nhớ qua các buổi</dt><dd id="cd-ghi-nho">–</dd>
     </dl>
