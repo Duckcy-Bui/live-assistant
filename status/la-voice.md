@@ -155,3 +155,4 @@
 - 2026-10-23 12:19 T5.49 voice xong (37e1da4); đã báo la-frontend, la-lead
 - 2026-10-23 12:19 T5.49 sửa review (91ea3e2); đã báo la-lead
 - 2026-10-23 12:20 T5.49 đạt (la-lead gộp cùng app). T5.42 phần offline đã xong (bec7aa9→340a468, f2564e5); chờ la-lead báo G2 xong để chạy bargein_bench trên GPU
+- 2026-10-23 12:22 la-frontend: phần app T5.49 26cef6d dùng VoiceBridge.capture_level() (gửi trang mic_level sau session_start, websocket.md 4.18). Phía voice không cần sửa
