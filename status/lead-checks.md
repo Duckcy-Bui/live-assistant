@@ -577,3 +577,4 @@
 - 23:15 brain: collect server/brain vướng vòng symlink runtime-data (Errno40) → qa thêm vào norecursedirs; brain chạy lại với --ignore runtime-data.
 - 23:15 cron: A06 nối, app chung mở, chưa có log LA-A2 (chủ dự án chưa bấm Bắt đầu chụp); frontend chờ; còn lại đang chạy.
 - 23:18 A2 màn hình: chủ dự án chọn Entire screen, mở app → khung=0; log: ImageReader bị đóng lúc doi_kich_thuoc, 'BufferQueue has been abandoned' → frontend sửa.
+- 23:18 voice A3 chuẩn bị 0de8ef7 (CatCau 1284 ca 0 lệch, MayGoi, ChonGiong, DocTheoDoan; 17 test). Máy A06 giao voice tải gói vi-VN trong lúc frontend sửa chụp.
