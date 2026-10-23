@@ -31,16 +31,25 @@ export function chuApDung(applied, khoaVuaDoi) {
   return `Đã lưu cài đặt. ${phan[0].toUpperCase()}${phan.slice(1)} chưa có hiệu lực ở phiên này.`;
 }
 
-// T5.92/T5.93 (L-53): "Nghe thử" giọng. Trạng thái theo ui-copy mục 26: Nghe thử / Đang phát mẫu… / Chưa phát được mẫu
-// giọng; chỉ báo đang phát khi đã có âm (tts_start preview). Câu đọc mẫu cố định là nháp, chờ la-po. Máy chủ chỉ đọc bằng
-// VieNeu trong máy (0đ, không gọi shop), tối đa 1 lần/3 s, chỉ khi phiên không đang nói (voice.md mục 17).
-export const CAU_NGHE_THU = 'Xin chào, đây là giọng đọc của trợ lý Live Assistant.';
+// T5.92/T5.93 (L-53): "Nghe thử" giọng, câu chữ theo ui-copy mục 26 (la-po 4070074): Nghe thử / Đang chuẩn bị mẫu… /
+// Đang phát mẫu… (chỉ khi đã có âm, tts_start preview) / lỗi theo mã. Máy chủ chỉ đọc bằng VieNeu trong máy (0đ, không
+// shop/Piper), tối đa 1 lần/3 s, chỉ khi phiên rảnh (voice.md mục 17). Nghe thử không đổi giọng đã lưu.
+export const CAU_NGHE_THU = 'Xin chào. Đây là giọng đọc bạn đang nghe thử.';
 export const NGHE_THU_CACH_MS = 3000;
+export const CHU_CHUAN_BI_MAU = 'Đang chuẩn bị mẫu…';
 export const CHU_DANG_PHAT_MAU = 'Đang phát mẫu…';
 export const CHU_CHUA_PHAT_MAU = 'Chưa phát được mẫu giọng.';
-// Máy chủ nhận yêu cầu thì chưa có âm: để trống, chờ tts_start preview mới báo đang phát.
+const LOI_NGHE_THU = {
+  busy: 'Đang có lượt nói hoặc trả lời. Chờ xong rồi nghe thử.',
+  rate_limited: 'Chờ ít nhất 3 giây rồi bấm Nghe thử.',
+  bad_voice: 'Giọng này không có trong danh sách. Chọn lại giọng.',
+  no_local_tts: 'Giọng trong máy chưa sẵn sàng. Chưa phát được mẫu giọng.',
+  tts_local_unavailable: 'Giọng trong máy chưa sẵn sàng. Chưa phát được mẫu giọng.',
+};
+// Máy chủ nhận yêu cầu thì chưa có âm: "Đang chuẩn bị mẫu…", chờ tts_start preview mới báo đang phát.
 export function chuNgheThu(m) {
-  return m?.ok ? '' : CHU_CHUA_PHAT_MAU;
+  if (m?.ok) return CHU_CHUAN_BI_MAU;
+  return LOI_NGHE_THU[m?.code] ?? CHU_CHUA_PHAT_MAU;
 }
 
 // Chi phí trong ngày (L-35/L-43): số của máy chủ (tin cost), trang không tự tính. Cảnh báo từ 80%.
@@ -140,7 +149,7 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
     choNgheThu.add(rid);
     $('cd-nghe-thu').disabled = true;
     setTimeout(() => { $('cd-nghe-thu').disabled = false; }, NGHE_THU_CACH_MS);
-    $('cd-nghe-thu-chu').textContent = '';
+    $('cd-nghe-thu-chu').textContent = CHU_CHUAN_BI_MAU;
     gui({ type: 'tts_preview', request_id: rid, voice: $('cd-giong').value || null, text: CAU_NGHE_THU });
   };
 
@@ -169,7 +178,10 @@ export function taoCaiDat({ $, gui, nhatKy = () => {}, veVePhien = null }) {
     },
     // tts_start có preview: true (đã có âm của mẫu): app gọi để báo đang phát; tts_end preview thì gọi xongMau.
     dangPhatMau() { $('cd-nghe-thu-chu').textContent = CHU_DANG_PHAT_MAU; },
-    xongMau() { if ($('cd-nghe-thu-chu').textContent === CHU_DANG_PHAT_MAU) $('cd-nghe-thu-chu').textContent = ''; },
+    xongMau() {
+      const c = $('cd-nghe-thu-chu').textContent;
+      if (c === CHU_DANG_PHAT_MAU || c === CHU_CHUAN_BI_MAU) $('cd-nghe-thu-chu').textContent = '';
+    },
     // {tran_vnd, da_dung_vnd} từ tin cost của máy chủ; thiếu thì giữ "—".
     capNhatTien(t) {
       const c = chuTien(t);

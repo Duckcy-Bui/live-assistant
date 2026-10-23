@@ -34,11 +34,16 @@ test('T5.57: model chỉ dùng làm nguồn dự phòng không vào ô chọn mo
 // ---------- T5.92/T5.93 (L-53): khung Cài đặt mới ----------
 import { chuNgheThu, chuTien, CAU_NGHE_THU, NGHE_THU_CACH_MS, CHU_DANG_PHAT_MAU, taoCaiDat } from '../settings.js';
 
-test('chuNgheThu theo ui-copy 26: nhận yêu cầu chưa phải đang phát; lỗi nào cũng một câu, không hiện mã', () => {
-  assert.equal(chuNgheThu({ ok: true }), '');
-  for (const code of ['busy', 'rate_limited', 'tts_local_unavailable', 'xyz']) {
-    assert.equal(chuNgheThu({ ok: false, code }), 'Chưa phát được mẫu giọng.');
+test('chuNgheThu theo ui-copy 26 (4070074): nhận yêu cầu = đang chuẩn bị; bảng lỗi theo mã; mã lạ câu chung', () => {
+  assert.equal(chuNgheThu({ ok: true }), 'Đang chuẩn bị mẫu…');
+  assert.equal(chuNgheThu({ ok: false, code: 'busy' }), 'Đang có lượt nói hoặc trả lời. Chờ xong rồi nghe thử.');
+  assert.equal(chuNgheThu({ ok: false, code: 'rate_limited' }), 'Chờ ít nhất 3 giây rồi bấm Nghe thử.');
+  assert.equal(chuNgheThu({ ok: false, code: 'bad_voice' }), 'Giọng này không có trong danh sách. Chọn lại giọng.');
+  for (const code of ['no_local_tts', 'tts_local_unavailable']) {
+    assert.equal(chuNgheThu({ ok: false, code }), 'Giọng trong máy chưa sẵn sàng. Chưa phát được mẫu giọng.');
   }
+  for (const code of ['bad_text', 'no_turn', 'xyz']) assert.equal(chuNgheThu({ ok: false, code }), 'Chưa phát được mẫu giọng.');
+  assert.equal(CAU_NGHE_THU, 'Xin chào. Đây là giọng đọc bạn đang nghe thử.');
 });
 
 test('chuTien: số máy chủ, cảnh báo từ 80%, thiếu số thì "—"', () => {
@@ -67,7 +72,7 @@ test('Nghe thử: gửi tts_preview với giọng ở ô (rỗng = null), khoá 
   assert.equal(el['cd-nghe-thu'].disabled, true);
   assert.equal(cd.nhanNgheThu({ request_id: 'khac', ok: true }), false);
   assert.equal(cd.nhanNgheThu({ request_id: gui[0].request_id, ok: false, code: 'busy' }), true);
-  assert.equal(el['cd-nghe-thu-chu'].textContent, 'Chưa phát được mẫu giọng.');
+  assert.equal(el['cd-nghe-thu-chu'].textContent, 'Đang có lượt nói hoặc trả lời. Chờ xong rồi nghe thử.');
   cd.dangPhatMau();
   assert.equal(el['cd-nghe-thu-chu'].textContent, CHU_DANG_PHAT_MAU);
   cd.xongMau();
