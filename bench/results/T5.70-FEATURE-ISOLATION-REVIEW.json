@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "at": "2026-10-24T03:28:35+07:00",
+  "revision": "5cffcf3dc34544ec2899933ef2ff94fdde8fa651",
+  "base": "904cc171b2cc6e2712e7c2669106f43845a86b80",
+  "verdict": "PASS_FEATURE_ISOLATION_CPU_ONLY",
+  "focused": {
+    "tests_pass": 32,
+    "subtests_pass": 35,
+    "seconds": 6.92
+  },
+  "qa_independent": {
+    "tests_pass": 3,
+    "seconds": 1.409,
+    "effective_negative_variants": 18,
+    "manifest_negative_variants": 6
+  },
+  "logs": {
+    "t570-isolation-focused.log": "7b7a4c377674c7e6dbddae8c2cfe829ee308f355bf3cf12041051082cbc9b592",
+    "t570-isolation-qa.log": "b1d7f9b2c0929e3af5908abef1e4352a3f3a0562e2302d86cb58b76413e19559"
+  },
+  "qa_fixture_sha256": "c8834f1e751c27504508417a7dc6d9747c4fc1115d1e78f31def0f423e7a65ba",
+  "product_config_sha256": "48b1dae187779c0c25dee4f8fb220c779a790b6e8dad0611ab7c9916c3bb2006",
+  "live_entrypoint_enabled": false,
+  "api_calls": 0,
+  "real_key_read": false,
+  "gpu": false,
+  "listener_opened": false,
+  "adb": false,
+  "new_plan_and_GO_required": true
+}
