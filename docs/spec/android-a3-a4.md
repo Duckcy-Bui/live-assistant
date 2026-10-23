@@ -18,6 +18,15 @@ Các cỡ mẫu/ngưỡng Android ghi **đề xuất** bên dưới chưa đư�
 
 A5 giữ các hồ sơ khác, Cài đặt mở rộng, nhớ và tự quan sát. Nói chen chưa là điều kiện tối thiểu A3: dùng loa mặc định tránh trợ lý tự nghe tiếng mình, chỉ mở nói chen khi đúng thiết bị đã đo. Không hứa Android giữ được luật im 5 giây/“xong” của Python: Google có thể tự chốt câu. Gõ chữ có thể giúp chẩn đoán, không thay bằng chứng phiên nói.
 
+### 1.1. Hai giới hạn A3 khác cách dùng trên PC
+
+Theo lead **02:29 ngày 24/10**, từ review giọng bản nối `ee7241e`:
+
+- **Micro nghỉ cả lúc chờ trả lời:** với cấu hình dùng loa/half-duplex hiện tại, app cho micro nghỉ từ lúc bắt đầu xử lý/gửi câu hỏi tới khi đọc xong hoặc lượt kết thúc do Hủy/lỗi. Khoảng này gồm cả chờ model, với hạn chờ chữ đầu hiện ≤8 giây, không chỉ lúc loa đang phát. Hạn chờ chữ không phải cam kết micro tự nghe lại sau đúng 8 giây; phải ghi mốc nghe lại thực tế.
+- **Không xếp hàng câu mới khi đang trả lời:** câu hỏi mới trong trạng thái chuẩn bị hoặc đang đọc bị bỏ, không tự gửi sau đó. Muốn đổi câu, bấm **Hủy câu trả lời**, chờ báo nghe lại rồi nói lại. Không coi đây là nói chen tự động; A3 hiện chưa có bằng chứng nói chen trên A06.
+
+Đây là giới hạn của bản hiện tại, không phải kết quả nghiệm thu và không đổi mục tiêu GĐ3 của PC. A4 phải đo/ghi riêng hai hành vi này theo mục 5 và ca P07–P08 ở mục 6; không suy từ callback giọng hoặc số đo thành phần A2.
+
 Trước bản thử có trả tiền, QA phải có kiểm Kotlin với provider giả/vector đã review: reserve/settle/0đ, trần ngày/giờ/GO, ảnh/prompt, lỗi/đọc nốt luồng và metadata muộn. Vector Python khớp không tự chứng minh Kotlin đúng. Key do người dùng cấp cho Live Assistant; không nhúng trong APK/log. Keystore giữ khóa mã hóa, dữ liệu key đã mã hóa nằm riêng trong vùng app; kiểm đúng phiên bản key, không in key ra báo cáo.
 
 ## 2. Bằng chứng A2 đã có và phần còn chặn
@@ -70,6 +79,8 @@ Nếu dùng tên mốc L-21, cần xác nhận tương đương trên Android: *
 
 Ghi riêng lượt khởi tạo lạnh, cấu hình nguồn phát/âm lượng/giọng và câu đầu; không phát lặp cùng câu để lấy cache đẹp. Không thêm lượt model trả tiền để làm nóng ngoài GO; lượt mồi nếu được cấp phải có ID/tiền và không nhập vào 15 câu chính. Gõ chữ chỉ đối chứng tách STT, không tính như lượt nói đạt.
 
+**A4 ghi thêm khoảng không nghe:** trên đúng APK/config, ghi mốc bắt đầu xử lý/gửi câu hỏi, chữ đầu, bắt đầu/kết thúc đọc, Hủy/lỗi và lúc micro/bộ nhận dạng thực sự nghe lại. Báo độ dài khoảng nghỉ nghe và phần chờ model nằm trong đó; giữ riêng nguồn mốc là log hay quan sát thiết bị. Không dùng `SendPhase.body_started` làm mốc nghỉ nếu micro đã nghỉ sớm hơn, không lấy giới hạn 8 giây thay số đo. Thử cố ý nói trong lúc chờ và lúc phát, rồi thử Hủy → chờ nghe lại → hỏi câu mới; ghi câu nào bị bỏ, câu nào thành lượt mới. Những phép thử hành vi này ghi riêng, không thay 15 câu chấm nội dung hoặc bộ WER; câu hỏi chính mất ngoài phép thử có chủ đích vẫn là sự cố phải ghi. Có thể chuẩn bị bằng nguồn trả lời giả; đo A06 vẫn cần slot, lượt trả tiền vẫn cần GO.
+
 ## 6. Các ca quyền và dừng — dùng dữ liệu thử
 
 | Ca | Hành vi phải xác nhận |
@@ -80,6 +91,8 @@ Ghi riêng lượt khởi tạo lạnh, cấu hình nguồn phát/âm lượng/g
 | P04 — tắt khung/thông báo/quyền khung | Trạng thái phiên và lời báo đúng; ẩn khung không tự là Dừng phiên. Nút Dừng phiên phải còn đường dùng; không báo đã có quyền khi mới mở Cài đặt. |
 | P05 — Hủy, tạm dừng, Dừng phiên | Hủy không mở lại âm cũ; tạm dừng nghe/nhìn không gửi sai quyền; Dừng phiên chặn lượt mới. Giữ app mở cho request đã gửi thu nốt usage, không kill/hủy HTTP để giảm tiền. |
 | P06 — dữ liệu/key/giọng/ảnh | Gói STT và giọng offline được xác nhận; không tự chuyển cloud. Key không ở APK/log; không lưu ảnh thành tệp/album, chỉ giữ ảnh cần xử lý ở RAM. Mọi tầng gửi dữ liệu khác phải đúng thông báo/quyền đã chốt. |
+| P07 — nghỉ micro từ lúc gửi đến đọc xong | Dùng nguồn trả lời giả tạo khoảng chờ trong hạn chữ đầu ≤8 giây, rồi phát giọng trong máy. Ghi mốc/độ dài nghỉ nghe cả khi chưa có âm, lúc đọc và lúc nghe lại; nói thử khi nghỉ không mở thêm lượt. Giữ rõ fake/thiết bị thật; không hứa số đo hoặc miễn GO trả tiền. |
+| P08 — câu mới bị bỏ, Hủy trước khi đổi câu | Khi đang chuẩn bị hoặc đọc, thử câu B: không thành lượt mới và không được xếp hàng phát/gửi muộn. Bấm Hủy, chờ nghe lại, hỏi lại B thì phải thành đúng một lượt mới. Ghi ID/mốc/câu bị bỏ riêng; request A đã gửi vẫn thu nốt usage, không hủy HTTP hoặc bỏ tiền của A. |
 
 Các ca lỗi/quyền có thể làm với provider giả để không phát sinh tiền; ghi rõ fake/real. Test giả không thay phần chia sẻ/hộp quyền, micro, loa và khung nổi thật trên A06.
 
@@ -96,7 +109,7 @@ Các ca lỗi/quyền có thể làm với provider giả để không phát sin
 
 ## 8. Chốt từng phần, giữ đủ giới hạn
 
-Báo cáo A4 ghi hash APK/commit/config/prompt/rubric, nguồn nhận dạng/giọng, quyền/loại nguồn, GO/trần, mọi SID/turn, mốc đo thật/ước tính, WER và tử số/mẫu số chấm nghĩa, usage before/after/Android ledger/diff/unknown. Bản chép câu mẫu và số liệu nếu giữ tại máy tính nằm trong thư mục buổi mới `data/acceptance/android-a4-<mốc>/` (0700, tệp 0600); không lưu ảnh/âm thanh/nội dung cá nhân. Chỉ lấy dữ liệu app team theo L-59, không mở tệp khác trên điện thoại.
+Báo cáo A4 ghi hash APK/commit/config/prompt/rubric, nguồn nhận dạng/giọng, quyền/loại nguồn, GO/trần, mọi SID/turn, mốc đo thật/ước tính, khoảng nghỉ nghe cả khi chờ model, kết quả P07–P08/câu bị bỏ/Hủy rồi hỏi lại, WER và tử số/mẫu số chấm nghĩa, usage before/after/Android ledger/diff/unknown. Bản chép câu mẫu và số liệu nếu giữ tại máy tính nằm trong thư mục buổi mới `data/acceptance/android-a4-<mốc>/` (0700, tệp 0600); không lưu ảnh/âm thanh/nội dung cá nhân. Chỉ lấy dữ liệu app team theo L-59, không mở tệp khác trên điện thoại.
 
 Kết luận mỗi mục là **ĐẠT / KHÔNG ĐẠT / CHƯA ĐỦ BẰNG CHỨNG** theo ngưỡng đã duyệt; chưa chạy ghi **UNRUN**, không điền 0. Chủ dự án dừng/miễn đo thì ghi quyết định mới và **MIỄN ĐO**, không biến thành ĐẠT. Hiện nhận dạng trực tiếp không chạy chồng, chia sẻ riêng một app, cách đo âm thật và công cụ đọc tiền Android còn cần bằng chứng trước A4; không suy từ số thành phần A2 hoặc vector Python.
 
