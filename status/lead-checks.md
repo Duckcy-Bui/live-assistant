@@ -399,3 +399,4 @@
 - 17:59 brain kiểm M1 23556fb ĐẠT 4/4 (stop/detach trước byte và đang phát, resume 0 PCM).
 - 17:59 gộp po rà R08 7155a49; còn frontend truyền privacy + voice đổi câu fallback.
 - 18:00 gộp brain bằng chứng M1 f05bf4c.
+- 18:01 voice T5.97 b49b699 xong (smoke-mini 26/26); qa review; frontend nối.
