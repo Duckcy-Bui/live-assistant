@@ -1,4 +1,6 @@
-"""T5.72: cắt câu đầu và đọc số không làm vỡ số hay đơn vị (first_clause_min_chars 25, first_segment_max_chars 60)."""
+"""T5.72: ghi lại cách SentenceSplitter cắt câu đầu (first_clause_min_chars 25, first_segment_max_chars 60 như config)
+và cách for_tts đọc đoạn đầu, cho các ca dễ vỡ (T5.66 mục 3). Ca ghi "HIỆN TRẠNG" là cách cắt chưa đẹp nhưng không làm
+vỡ số hay đơn vị: chưa sửa, test chỉ để thấy ngay khi hành vi đổi. Ca số/đơn vị đã sửa ở T5.72."""
 import pytest
 
 from server.voice.config import TtsConfig
@@ -16,6 +18,86 @@ def cut(text: str, step: int | None = None) -> list[str]:
     else:
         out += sp.feed(text)
     return out + sp.flush()
+
+
+# (mã, chữ brain viết, đoạn đầu mong đợi, for_tts của đoạn đầu)
+CASES = [
+    # HIỆN TRẠNG: "1." + khoảng trắng là dấu kết câu -> đoạn đầu rất ngắn, đọc đúng "Bước một."
+    ('buoc_1', 'Bước 1. Mở terminal rồi chạy lệnh cài đặt cho dự án này nhé. Bước 2. Kiểm tra lại.',
+     'Bước 1.', 'Bước một.'),
+    # HIỆN TRẠNG: "TP." bị coi là hết câu, "HCM" sang đoạn sau
+    ('tp_hcm', 'Văn phòng ở TP. HCM mở cửa từ tám giờ sáng tới năm giờ chiều mỗi ngày. Bạn ghé nhé.',
+     'Văn phòng ở TP.', 'Văn phòng ở TP.'),
+    # HIỆN TRẠNG: cắt sau "v.v." và đọc "v chấm v" (chưa đọc thành "vân vân")
+    ('v_v', 'Bạn cần cài Python, Node, Git v.v. trước khi chạy dự án này trên máy mới. Rồi chạy test.',
+     'Bạn cần cài Python, Node, Git v.v.', 'Bạn cần cài Python, Node, Git v chấm v.'),
+    # dấu phẩy thập phân không có khoảng trắng sau: không cắt
+    ('thap_phan', 'Tỉ lệ lỗi hiện là 1,5 phần trăm, thấp hơn tuần trước khá nhiều đấy bạn ạ. Tốt rồi.',
+     'Tỉ lệ lỗi hiện là 1,5 phần trăm,', 'Tỉ lệ lỗi hiện là một phẩy năm phần trăm,'),
+    # dấu chấm trong phiên bản / tên file không có khoảng trắng sau: không cắt (for_tts để nguyên "v1.2")
+    ('phien_ban', 'Bản v1.2 đã sửa lỗi kết nối cơ sở dữ liệu mà bạn gặp hôm qua trên máy chủ. Cập nhật nhé.',
+     'Bản v1.2 đã sửa lỗi kết nối cơ sở dữ liệu mà bạn gặp hôm qua trên máy chủ.',
+     'Bản v1.2 đã sửa lỗi kết nối cơ sở dữ liệu mà bạn gặp hôm qua trên máy chủ.'),
+    ('config_toml', 'Bạn mở file config.toml rồi sửa dòng port thành 8080 là chạy được ngay nhé. Thử đi.',
+     'Bạn mở file config.toml rồi sửa dòng port thành 8080 là chạy được ngay nhé.',
+     'Bạn mở file config chấm tôm rồi sửa dòng port thành tám nghìn không trăm tám mươi là chạy được ngay nhé.'),
+    ('ten_file', 'Lỗi nằm ở file server/voice/speaker.py dòng ba trăm hai mươi bảy chỗ gom gói audio đó bạn. Sửa nhé.',
+     'Lỗi nằm ở file server/voice/speaker.py dòng ba trăm hai mươi bảy chỗ gom gói audio đó bạn.',
+     'Lỗi nằm ở file server gạch chéo voice gạch chéo speaker chấm pai dòng ba trăm hai mươi bảy chỗ gom gói '
+     'audio đó bạn.'),
+    # T5.72 SỬA: nhóm nghìn bằng khoảng trắng là một số (trước: "một không không không không không không")
+    ('so_lon_cach', 'Bảng này có 1 000 000 dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy. Chờ chút.',
+     'Bảng này có 1 000 000 dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy.',
+     'Bảng này có một triệu dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy.'),
+    ('so_lon_cham', 'Bảng này có 1.000.000 dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy. Chờ chút.',
+     'Bảng này có 1.000.000 dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy.',
+     'Bảng này có một triệu dòng dữ liệu nên lệnh đếm sẽ chạy khá lâu trên laptop của bạn đấy.'),
+    ('don_vi', 'Ổ đĩa còn trống khoảng 5 GB nên chưa cài thêm được gói mô hình lớn kia đâu bạn ơi nhé. Dọn bớt đi.',
+     'Ổ đĩa còn trống khoảng 5 GB nên chưa cài thêm được gói mô hình lớn kia đâu bạn ơi nhé.',
+     'Ổ đĩa còn trống khoảng năm ghi ga bai nên chưa cài thêm được gói mô hình lớn kia đâu bạn ơi nhé.'),
+    # câu đầu > 2 × 60 ký tự, không dấu phẩy: cắt cứng ở khoảng trắng trong 60 ký tự
+    ('cat_cung_don_vi', 'Ổ đĩa của bạn hiện chỉ còn trống khoảng 5 GB trong tổng số dung lượng 512 GB nên chưa cài thêm '
+     'được gói mô hình lớn kia đâu bạn ơi nhé. Dọn bớt đi.',
+     'Ổ đĩa của bạn hiện chỉ còn trống khoảng 5 GB trong tổng số',
+     'Ổ đĩa của bạn hiện chỉ còn trống khoảng năm ghi ga bai trong tổng số'),
+    ('cat_cung_so', 'Lệnh vừa rồi đã quét qua tổng cộng 1 000 000 dòng log trong thư mục của dịch vụ thanh toán nhưng '
+     'vẫn chưa tìm thấy mã lỗi bạn hỏi đâu nhé. Thử lại.',
+     'Lệnh vừa rồi đã quét qua tổng cộng 1 000 000 dòng log trong',
+     'Lệnh vừa rồi đã quét qua tổng cộng một triệu dòng log trong'),
+    ('cat_cung_phan_tram', 'Mức sử dụng bộ nhớ của tiến trình máy chủ hiện đang ở khoảng 87,5 phần trăm và vẫn tiếp tục '
+     'tăng dần đều sau mỗi lượt hỏi đáp của bạn. Cần xem lại.',
+     'Mức sử dụng bộ nhớ của tiến trình máy chủ hiện đang ở khoảng',
+     'Mức sử dụng bộ nhớ của tiến trình máy chủ hiện đang ở khoảng'),
+    # URL: đọc tên máy, bỏ đường dẫn (T4.59)
+    ('url', 'Bạn mở https://docs.python.org/3/library/asyncio.html để xem phần hướng dẫn về vòng lặp sự kiện nhé. '
+     'Ở đó có ví dụ.',
+     'Bạn mở https://docs.python.org/3/library/asyncio.html để xem phần hướng dẫn về vòng lặp sự kiện nhé.',
+     'Bạn mở docs chấm python chấm o gờ để xem phần hướng dẫn về vòng lặp sự kiện nhé.'),
+    # HIỆN TRẠNG: URL dài hơn 60 ký tự trong câu đầu dài: đoạn đầu chỉ còn phần trước URL
+    ('url_dai', 'Tài liệu ở https://example.com/huong-dan/cai-dat/chi-tiet/phan-mot.html có giải thích kỹ cách cấu hình '
+     'biến môi trường cho dự án này đấy bạn. Đọc nhé.',
+     'Tài liệu ở', 'Tài liệu ở'),
+    # dấu phẩy sớm dưới 25 ký tự: câu ≤ 60 ký tự thì chờ hết câu; câu dài hơn 60 thì cắt ở dấu phẩy cuối trong
+    # 60 ký tự nếu phần trước ≥ 15 (CAP_COMMA_MIN)
+    ('phay_som_ngan', 'Được, lỗi này dễ thôi. Bạn chạy lại lệnh cài đặt là xong.',
+     'Được, lỗi này dễ thôi.', 'Được, lỗi này dễ thôi.'),
+    ('phay_som_dai', 'Ừ, mình xem rồi, lỗi nằm ở dòng cấu hình cổng của máy chủ cơ sở dữ liệu đang chạy. Bạn sửa nhé.',
+     'Ừ, mình xem rồi,', 'Ừ, mình xem rồi,'),
+    ('tien', 'Lần chạy vừa rồi tốn khoảng 12.500 đồng, vẫn dưới trần hai mươi nghìn đồng mỗi ngày của cả nhóm đấy. Ổn.',
+     'Lần chạy vừa rồi tốn khoảng 12.500 đồng,', 'Lần chạy vừa rồi tốn khoảng mười hai nghìn năm trăm đồng,'),
+    ('gio', 'Cuộc họp bắt đầu lúc 9:30 sáng mai tại phòng họp lớn trên tầng ba của toà nhà chính nhé. Nhớ đến sớm.',
+     'Cuộc họp bắt đầu lúc 9:30 sáng mai tại phòng họp lớn trên tầng ba của toà nhà chính nhé.',
+     'Cuộc họp bắt đầu lúc chín giờ ba mươi sáng mai tại phòng họp lớn trên tầng ba của toà nhà chính nhé.'),
+]
+
+
+@pytest.mark.parametrize('name,text,first,spoken', CASES, ids=[c[0] for c in CASES])
+def test_first_segment_now(name, text, first, spoken):
+    segs = cut(text)
+    assert segs[0] == first
+    assert for_tts(segs[0]) == spoken
+    assert cut(text, step=3) == segs, 'chữ đến từng mẩu 3 ký tự (như delta LLM) phải cắt giống nhận cả câu'
+    assert ' '.join(segs) == ' '.join(text.split()), 'không mất, không thêm chữ'
 
 
 @pytest.mark.parametrize('n', range(48, 64))
