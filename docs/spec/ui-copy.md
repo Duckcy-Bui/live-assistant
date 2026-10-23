@@ -428,7 +428,7 @@ Duyệt hậu tố trong ô tiền giọng **“· Đã gửi chữ sang dịch 
 
 Nhãn tiền chốt mục 10: **Tiền trả lời (đ)**, **Tiền đọc theo giọng (đ)**. Giải thích phần hủy: **“‘Trong đó đã hủy’ đã nằm trong tiền trả lời và tiền đọc, không cộng thêm.”** Giữ tên model/giọng thực tế, token và credit vì người dùng cần kiểm tiền; thiếu dữ liệu không tự điền 0. Không hiển thị tên engine lạ: dùng “Chưa rõ giọng”. “Đã có số liệu sử dụng” chưa phải đã đối soát shop.
 
-Trong mục Đo đạc, dùng các nhãn **“Con trỏ do trình duyệt báo”**, **“Ảnh gửi gần nhất”**, **“Dung lượng ảnh trung bình / lớn nhất”**, **“Tần số âm thanh”**, **“Xử lý tiếng micro”**. Giá trị nguồn: “Cửa sổ” / “Toàn màn hình” / “Tab trình duyệt” / “Chưa rõ kiểu nguồn”. Con trỏ: “Luôn hiện” / “Hiện khi di chuyển” / “Không hiện” / “Trình duyệt chưa báo; kiểm tra ảnh xem trước”. Đây là cài đặt trình duyệt báo, không xác nhận con trỏ có trong ảnh.
+Trong mục Đo đạc, dùng các nhãn **“Con trỏ do trình duyệt báo”**, **“Ảnh gửi gần nhất”**, **“Dung lượng ảnh trung bình / lớn nhất”**, **“Tần số âm thanh”**, **“Xử lý tiếng micro”**. Giá trị nguồn: “Cửa sổ” / “Toàn màn hình” / “Tab trình duyệt” / “Chưa rõ kiểu nguồn”; phần ghi rõ trường trình duyệt báo theo bảng mục 25. Con trỏ: “Luôn hiện” / “Hiện khi di chuyển” / “Không hiện” / “Trình duyệt chưa báo; kiểm tra ảnh xem trước”. Đây là cài đặt trình duyệt báo, không xác nhận con trỏ có trong ảnh.
 
 Các bộ lọc: **“Khử vọng: {Bật/Tắt/Chưa rõ} · Giảm ồn: {Bật/Tắt/Chưa rõ} · Tự chỉnh mức micro: {Bật/Tắt/Chưa rõ}”**. Nhật ký dùng “Trang đang hiển thị” / “Trang đang chạy nền”, “Đã dừng phiên”, “Đã hủy câu trả lời”, “Đã gửi câu hỏi”, “Cài đặt: đã lưu” / “Cài đặt: chưa lưu được”. Nếu cần nêu bộ phận, dùng “giọng đọc”, “lệnh nói”, “giữ máy thức”; không lộ `tts_voice`/`voice_commands`/`inhibit` hoặc `page`/`voice`/`reason` cho người dùng. Mã trong bản số đo/CSV dành cho đối soát không đổi. Không biến mọi lỗi micro thành lỗi quyền; không đưa nguyên lỗi thư viện, đường dẫn hoặc gói giao thức lên thông báo chính.
 
@@ -745,10 +745,10 @@ Khi `[brain.fallback_provider].enabled=false`, không thêm câu “Dự phòng 
 
 | Vị trí/điều kiện | Câu đề xuất |
 |---|---|
-| `track.getSettings().displaySurface === 'monitor'` trên nguồn chia sẻ hiện tại | Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm “Chọn lại cửa sổ” để chỉ chia sẻ một cửa sổ. |
+| Nguồn chia sẻ hiện tại được xác định là `monitor` từ `displaySurface` hoặc `mediaSource=screen` | Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm “Chọn lại cửa sổ” để chỉ chia sẻ một cửa sổ. |
 | Hành động đổi nguồn | Dùng nút **Chọn lại cửa sổ** đã có; người dùng tự chọn trong hộp thoại Firefox/GNOME |
 
-**Hiển thị:** đọc loại nguồn từ video track hiện tại sau mỗi lần chọn nguồn. Giữ lời nhắc trong lúc nguồn đó được xác nhận là `monitor`; dọn khi đổi sang `window`/`browser` hoặc ngừng nguồn chia sẻ. Không suy loại nguồn từ tiêu đề, tên track, kích thước ảnh hay việc có/không có con trỏ. Thiếu `displaySurface` thì không tự xác nhận Cửa sổ hoặc hiện lời “đang chia sẻ cả màn hình”; giữ nhãn **Chưa rõ kiểu nguồn** ở mục 17 và hướng dẫn người dùng kiểm lại.
+**Hiển thị:** đọc loại nguồn từ video track hiện tại sau mỗi lần chọn nguồn. Giữ lời nhắc trong lúc nguồn đó được xác nhận là `monitor`; dọn khi đổi sang `window`/`browser` hoặc ngừng nguồn chia sẻ. Không suy loại nguồn từ tiêu đề, tên track, kích thước ảnh hay việc có/không có con trỏ. Theo lead 16:30, ưu tiên `displaySurface`; nếu không xác định được thì dùng `mediaSource` của Firefox (`screen` là cả màn hình). Không xác định được từ cả hai thì không đoán Cửa sổ hay cả màn hình; hiện nhãn **Chưa rõ kiểu nguồn** và cảnh báo khung G2 ở mục 25.
 
 Lời nhắc chỉ mô tả phạm vi hình **khi được gửi theo trạng thái nhìn/quyền hiện có**; không có nghĩa mọi khung video được gửi liên tục, không tự bật nhìn hoặc gọi model. Nguồn monitor vẫn dùng được nếu người dùng giữ lựa chọn; không tự đóng track, đổi nguồn hoặc mở hộp thoại để ép chọn cửa sổ. Gợi ý thử cả màn hình khi kiểm con trỏ ở mục 14 không bỏ qua lời nhắc riêng tư này.
 
@@ -760,6 +760,8 @@ Trong hộp thoại GNOME, hướng dẫn chọn **Cửa sổ / Window** và ả
 
 Bổ sung theo lead **16:13** và review mã **93bcd14**: nhãn chưa chắc vì ACK còn chờ/mất không được hiện như đang sẵn sàng hỏi thẻ cũ; khung G2 chặn xác nhận thẻ khi nguồn chia sẻ là cả màn hình. Các câu bổ sung chưa là bằng chứng code đã sửa/gộp.
 
+**Chốt thêm theo frontend 16:28, đọc bản sửa `03eca064`:** sau ACK thành công dùng năm câu ẩn mã ở bảng dưới; reset ô chọn về chỗ trống theo cách frontend đã bàn giao. Vẫn giữ đầy đủ nhãn trong `acceptance` của log/JSON để QA map, không xóa metadata khi ẩn chữ. Câu chờ ACK trước thành công vẫn dùng nhãn như đã chốt. Theo lead 16:30 và bản `b83633c`, chỉ chặn khi xác định là cả màn hình; chưa rõ loại thì cảnh báo riêng và vẫn cho xác nhận. Câu đề xuất trước đó ngụ ý bị chặn được thay bằng câu đã chốt dưới đây.
+
 | Vị trí/điều kiện | Câu chốt |
 |---|---|
 | Tiêu đề | Đánh dấu thẻ G2 |
@@ -769,6 +771,9 @@ Bổ sung theo lead **16:13** và review mã **93bcd14**: nhãn chưa chắc vì
 | Mã buổi | Mã buổi: {run_id} |
 | Mã buổi trong địa chỉ sai định dạng | Mã buổi trong địa chỉ chưa hợp lệ. Dùng 1–64 ký tự: chữ A–Z hoặc a–z, số 0–9, dấu - hoặc _. |
 | Chặn xác nhận thẻ G2 khi nguồn là cả màn hình (lead 16:13) | Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận. |
+| Đang chia sẻ nhưng chưa xác định được loại nguồn — chỉ cảnh báo, vẫn cho xác nhận | Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer. |
+| Đo đạc → Nguồn, đã xác định loại | {Cửa sổ / Toàn màn hình / Tab trình duyệt} (theo {displaySurface / mediaSource}) |
+| Đo đạc → Nguồn, chưa xác định loại | Chưa rõ kiểu nguồn (trình duyệt không báo displaySurface hay mediaSource) |
 | Ba nút | Xác nhận thẻ / Bỏ nhãn / Chép hội thoại (JSON) |
 | Tooltip Bỏ nhãn | Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên. |
 | Ghi chú chép | Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ. |
@@ -777,11 +782,11 @@ Bổ sung theo lead **16:13** và review mã **93bcd14**: nhãn chưa chắc vì
 | Dòng cố định khi đã mất ACK / hết thời gian chờ, chưa rõ nhãn | Chưa rõ nhãn câu tiếp |
 | Gợi ý khi chưa có nhãn | Câu hỏi lúc này sẽ không có nhãn. Chọn thẻ hoặc lượt phụ rồi bấm “Xác nhận thẻ” trước khi hỏi. |
 | Đang chờ ACK đặt nhãn | Đang xác nhận {nhãn}… Chưa hỏi câu tiếp. |
-| ACK đặt nhãn thành công — dòng cố định | Câu tiếp: {nhãn} |
-| Báo xác nhận thành công | Đã xác nhận {nhãn} (lần {n}). Bây giờ hãy hỏi. |
-| Ô chọn khác nhãn đã xác nhận | Đang chờ hỏi {nhãn cũ}. Bấm “Xác nhận thẻ” để chuyển sang {nhãn mới}. |
-| Đã nhận `card_turn` đúng phiên/lượt | Đã gắn {nhãn} (lần {n}) cho lượt {turn}. Xác nhận thẻ hoặc lượt phụ trước câu tiếp. |
-| Lượt mang nhãn bị bỏ | Lượt {turn} mang {nhãn} đã bị bỏ. Chọn {nhãn} và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại. |
+| ACK đặt nhãn thành công — dòng cố định, ẩn mã | Đã đánh dấu câu tiếp |
+| Báo xác nhận thành công | Đã đánh dấu câu tiếp (lần {n}). Bây giờ hãy hỏi. |
+| Ô chọn khác nhãn đã xác nhận | Đang chờ hỏi câu đã đánh dấu. Bấm “Xác nhận thẻ” để chuyển sang {nhãn mới}. |
+| Đã nhận `card_turn` đúng phiên/lượt | Đã gắn nhãn (lần {n}) cho lượt {turn}. Xác nhận thẻ hoặc lượt phụ trước câu tiếp. |
+| Lượt mang nhãn bị bỏ | Lượt {turn} có nhãn đã bị bỏ. Chọn lại đúng thẻ vừa hỏi và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại. |
 | Đang chờ ACK clear | Đang bỏ nhãn… Chưa hỏi câu tiếp. |
 | ACK clear thành công | Đã bỏ nhãn. Câu hỏi tiếp theo sẽ không có nhãn. |
 | Mất kết nối | Đã bỏ xác nhận vì mất kết nối. Kết nối lại rồi chọn thẻ và xác nhận lại trước khi hỏi. |
@@ -812,13 +817,13 @@ Tên lượt phụ dùng nguyên văn:
 | `think_ki` | Nghĩ kĩ |
 | `cancel` | Thử Hủy câu trả lời |
 
-`{nhãn}` là **“thẻ R1-A”** đến **“thẻ R3-J”**, hoặc **“lượt phụ {tên ở bảng trên}”**; ví dụ **“Câu tiếp: thẻ R1-A”**. Chỉ lấy từ danh sách được phép, không chèn lỗi máy chủ/nội dung người dùng vào nhãn. `{n}` ở câu xác nhận/gắn nhãn là số lần xác nhận của thẻ/lượt phụ, không thay `card_attempt_id` trong dữ liệu QA. `{n}` ở câu chép là số phần tử `messages`, không phải số dòng vật lý JSON hoặc số thẻ đạt.
+`{nhãn}` là **“thẻ R1-A”** đến **“thẻ R3-J”**, hoặc **“lượt phụ {tên ở bảng trên}”**. Sau ACK thành công dùng **“Đã đánh dấu câu tiếp”**, không nhắc lại mã thẻ/tên lượt phụ đã xác nhận trong trạng thái. Chỉ lấy từ danh sách được phép, không chèn lỗi máy chủ/nội dung người dùng vào nhãn. `{n}` ở câu xác nhận/gắn nhãn là số lần xác nhận của thẻ/lượt phụ, không thay `card_attempt_id` trong dữ liệu QA. `{n}` ở câu chép là số phần tử `messages`, không phải số dòng vật lý JSON hoặc số thẻ đạt.
 
-Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm **“(lần {n})”**, giữ câu còn lại; không đoán số từ thứ tự lượt. Chặn monitor chỉ áp dụng thao tác xác nhận thẻ của khung G2; lời nhắc lựa chọn nguồn chia sẻ ở mục 24 giữ nguyên. Chọn lại cửa sổ rồi kiểm khung mới trước xác nhận, không tự đổi nguồn từ câu báo.
+Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm **“(lần {n})”**, giữ câu còn lại; không đoán số từ thứ tự lượt. Khung G2 chỉ chặn xác nhận thẻ khi nguồn được xác định là monitor. Khi chưa rõ loại, hiện cảnh báo ở dòng nguồn riêng, không che trạng thái ACK và không khóa nút vì lý do này. Người dùng vẫn phải tự kiểm đã chọn đúng cửa sổ viewer. Lời nhắc chia sẻ chung ở mục 24 không chặn hoặc tự đổi nguồn.
 
 **Đúng mốc mới báo đúng lời:** đặt nhãn chỉ thành công khi `card_mark_result` khớp request đang chờ, `ok=true` và có `marker_id`; clear cần ACK khớp, `ok=true`, `marker_id=null`. ACK cũ/khác request không chuyển sang sẵn sàng. Đổi ô chọn không tự đặt nhãn. Thiếu ACK không suy yêu cầu chưa tới máy chủ hoặc tiếp tục mời nói theo trạng thái cũ. Chỉ dùng câu lỗi trùng khi máy chủ thực sự trả `duplicate_request`: plan cho phép gửi lại kết quả khi trạng thái còn khớp, và không hồi sinh nhãn đã dùng.
 
-**Ưu tiên lời chưa chắc:** khi chờ ACK dùng dòng cố định **Đang chờ xác nhận**; khi hết thời gian chờ dùng **Chưa rõ nhãn câu tiếp**, đồng thời giữ câu mất ACK tương ứng ở bảng. Các lời này và lỗi ACK phải được ưu tiên trước câu **“Đang chờ hỏi {nhãn cũ}…”** khi ô chọn khác thẻ đã xác nhận. Không xóa snapshot của lượt đã mở hoặc tự coi nhãn cũ đã bị bỏ chỉ để đổi chữ hiển thị.
+**Ưu tiên lời chưa chắc:** khi chờ ACK dùng dòng cố định **Đang chờ xác nhận**; khi hết thời gian chờ dùng **Chưa rõ nhãn câu tiếp**, đồng thời giữ câu mất ACK tương ứng ở bảng. Các lời này và lỗi ACK phải được ưu tiên trước câu **“Đang chờ hỏi câu đã đánh dấu…”** khi ô chọn khác thẻ đã xác nhận. Không xóa snapshot của lượt đã mở hoặc tự coi nhãn cũ đã bị bỏ chỉ để đổi chữ hiển thị.
 
 Sau `speech_start`, nhãn chờ dùng hết: hiện **Chưa đánh dấu** cho câu tiếp, giữ nhãn trên đúng lượt đã nhận; revision cùng lượt không tiêu thụ lần nữa. Lượt bị bỏ không tự gắn lại; xác nhận mới tạo attempt mới. Không đoán lý do “chưa nghe rõ” nếu chỉ biết lượt bị bỏ. Bỏ nhãn không xóa lịch sử/tiền. **UNMARKED** là thiếu nhãn để chấm theo thẻ, không tự đánh sai nội dung hoặc cộng vào 30 thẻ; năm lượt phụ cũng không cộng vào 30 thẻ.
 
