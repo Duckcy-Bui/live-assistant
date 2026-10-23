@@ -1,0 +1,4 @@
+{"v":1,"at_ms":13100.0,"session_id":"s-gia","type":"assistant_done","turn":6,"interrupted":true,"reason":"barge_in"}
+{"v":1,"at_ms":15100.0,"session_id":"s-gia","type":"assistant_done","turn":8,"interrupted":true,"reason":"barge_in"}
+{"v":1,"at_ms":10100.0,"session_id":"s-gia","type":"assistant_done","turn":4,"interrupted":false,"reason":null}
+{"v":1,"at_ms":10200.0,"session_id":"s-gia","type":"cost","turn":4,"cost":{"session":0}}
