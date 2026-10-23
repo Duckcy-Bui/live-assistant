@@ -329,3 +329,4 @@
 - 16:59 nới: team làm việc CPU nhẹ tới khi chủ dự án sẵn sàng; giao brain runner T5.70, qa dry-run, voice replay test, frontend unit export.
 - 17:00 watchdog: po soạn after-g2-plan.
 - 17:00 gộp frontend unit chép hội thoại 6aa700c → f39c831.
+- 17:01 voice replay 6b49a59 (25→10 lợi ~160–175 ms trên luồng giả); phát hiện chỉ xét phẩy đầu → T5.90. G2 log: 18/18 lượt chốt bằng im lặng.
