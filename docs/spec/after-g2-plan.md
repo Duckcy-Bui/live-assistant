@@ -19,6 +19,8 @@
 | Phiên 30 phút | **3.500đ** | [T5.41 mục 3](../../bench/T5.41-PLAN.md#3-phiên-chi-phí-30-phút-sau-này), trần đề xuất. |
 | **Tổng dự trù** | **6.660đ (33,3% trần ngày)** | Còn 13.340đ **chỉ nếu ngày chưa dùng đồng nào**; không phải số dư thực. |
 
+**Ngày và phạm vi đối soát — chốt 17:47 (`502b475`):** mọi lần chạy dùng `day_basis=local_window_cumulative_key`, từ usage-before ngay trước lần chạy tới usage-after sau khi mọi request đã drain xong, **cùng key và cùng ngày ledger theo giờ máy**. Kiểm ngày trước/sau từng GET; từ chối qua nửa đêm. Nếu ngày đổi giữa chừng, ngừng request mới, vẫn drain request cũ; giữ cửa sổ không hợp lệ, không đặt lại baseline để chạy tiếp. **Tiền ngày/trần ngày lấy từ ledger**; shop là tổng cộng dồn của key, chỉ lấy chênh lệch để đối soát lần chạy, không suy ngày hóa đơn (`shop_day=null`).
+
 Lead kiểm **tổng tiền ngày bảo thủ (đã gồm unknown/giữ chỗ) + trần lần sắp chạy ≤20.000đ**, không cộng hai lần shop và ledger, cảnh báo ở 16.000đ; thiếu thì chia ngày, không nâng trần hoặc bỏ unknown. Tiền thu muộn vẫn thuộc lần gốc. Kết thúc mỗi lần: ngừng sinh request → kiểm drain sạch → tắt đúng máy chủ nếu có → usage-after/đối soát → lead mới cấp GO tiếp; lỗi/thiếu bằng chứng thì hoãn. Không hứa cận giữ chỗ bằng hóa đơn cuối.
 
 Nguồn: [OBS-A/T5.13](../../tests/fixtures/observe/README.md), các plan trên và L-41/L-43/L-51/L-52. **Thứ tự cache trước A/B theo giao việc mới 17:00**, thay lịch cũ của T5.70; ghi thời điểm/cache read-write vì cache phía shop có thể đã ấm. Không đổi hedge/splitter hoặc dùng probe làm mẫu A/B. Tất cả kết quả hiện **UNRUN**; tài liệu không cấp quyền chạy API.
