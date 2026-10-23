@@ -594,3 +594,4 @@
 - 23:34 voice A2 báo cáo 9115775: A06 WER tạm 0,344 vs Whisper 0,150/0,117 cùng 27 câu; chốt p50 1584 ms. frontend ghép; voice soạn so sánh 3 đường STT cho quyết định sáng.
 - 23:35 cron: cả 6 chạy (qua đêm, offline).
 - 23:35 la-android 5984a55 (= voice 9115775, singleTask A2Activity), build+unit OK, chưa cài; dùng cho lượt máy sáng.
+- 23:36 brain A3 lõi Kotlin a56a659 (46 JVM PASS) → frontend review gradle, qa kiểm vector. voice so 3 đường STT 41de5be → gom status/owner-questions-android.md; voice thêm nút biasing.

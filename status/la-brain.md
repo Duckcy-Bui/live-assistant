@@ -362,3 +362,5 @@
 - 2026-10-23T23:22:14+07:00 DONE sửa lead23:10: ledger fb04f810b6d84253e07bd0e5703cf6ca983fb0da, Android source 18580d28ebd61b8e35310c4ff831bb36a2359594, v2 artifact 8e7fd64f909c98ef2ce0dffdda22050f6dda1c9e. Toàn brain407+383sub PASS26,17s (bỏ runtime-data fixture symlink, không bỏ test nguồn); vectors38 OFFLINE_MATCH/source102; v1 giữ nguyên. CPU-only, chưa Kotlin/runtime/GO/main merge.
 
 - 2026-10-23T23:26:49+07:00 START A3 Kotlin: la-brain-android-a3 từ a9f30f1, gói vn.live.assistant.brain; ledger/caps/reconcile/prompt, JVM vectors v1 trước, v2 khi QA đạt. Không mạng/key/Keystore/INTERNET/ADB.
+
+- 2026-10-23T23:36:32+07:00 DONE A3 lõi Kotlin JVM mốc1 a56a659a251b4bd62c036fd4452805c029c8d225, nhánh la-brain-android-a3 từ a9f30f1. 36vector v1+10invariant=46PASS, Gradleoffline10s. Ledger/caps5000ngày7000giờ/giá/đối soát/prompt; SQLite compile chưa Android runtime. V2 chờ QA. KhôngAPI/GPU/ADB/INTERNET/Keystore.

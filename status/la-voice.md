@@ -338,3 +338,4 @@
 - 23:32 ĐÊM: không A06/adb, không API, không GPU. truc-tiep-20261023-233019.jsonl ĐÃ kéo về (la-android-voice/android/a2-ket-qua, không commit): chỉ s1 có chữ (WER 0,45), s0/s2/s3/s4 busy do chạy chồng nút 2. Bộ câu: 27/33 nghe thấy tiếng, final rỗng, WER trên partial_last 0,344. Đang làm offline: sửa A2 (nguồn chữ final/partial, chặn chạy chồng).
 - 23:34 A2 (a)+báo cáo 9115775. Việc sáng: đọc lại 5 câu, nút 2b, pin 30'.
 - 23:35 viết docs/spike/android-stt-options.md (offline)
+- 23:36 android-stt-options 41de5be. Chờ việc.
