@@ -1,11 +1,11 @@
-# Live Assistant: tổng hợp dự án và quy tắc (cập nhật 23/10/2026 theo L-27–L-41)
+# Live Assistant: tổng hợp dự án và quy tắc (cập nhật 23/10/2026 theo L-27–L-50 và các thay đổi trong ngày)
 
 Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "sửa R5…" hay "bỏ Q4". Chi tiết nằm trong `PLAN.md` (kế hoạch kỹ thuật), `TEAM-PLAN.md` (team) và [các quyết định](docs/decisions.md). Mục tiêu đã duyệt chưa phải kết quả nghiệm thu; tiến độ ở mục D.
 
 ## A. Dự án
 | Mã | Nội dung |
 |---|---|
-| A1 | Trợ lý **giọng nói tiếng Việt, nói chuyện liên tục**. Phiên chạy tới khi bấm **Dừng phiên** hoặc nói “dừng phiên”/“kết thúc phiên”. Có nút tạm dừng nghe/nhìn; nói chen cần đo theo thiết bị (L-34) |
+| A1 | Trợ lý **giọng nói tiếng Việt, nói chuyện liên tục**. Phiên chạy tới khi bấm **Dừng phiên**; lệnh nói “dừng phiên”/“kết thúc phiên” chỉ dùng khi đã bật nhận lệnh. Hiện nhóm lệnh điều khiển bằng giọng đang tắt qua G2. Tạm dừng nghe/nhìn không kết thúc phiên (L-34/L-41) |
 | A2 | **Nhìn cửa sổ hoặc màn hình đang chia sẻ, thấy cả con trỏ chuột**, vừa hỏi vừa hướng dẫn |
 | A3 | Dùng cho **mọi việc**. Mỗi việc có hồ sơ bối cảnh riêng: Code, Nghiên cứu NestWidget, Viết tài liệu, Chung |
 | A4 | **Chỉ xem và hướng dẫn**, không tự bấm hay tự gõ hộ |
@@ -16,20 +16,22 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 |---|---|
 | B1 | Ghép 3 khâu: nghe → nghĩ → đọc. Gemini Live là chế độ phụ, làm ở GĐ5 |
 | B2 | **Tai:** `faster-whisper large-v3-turbo` chạy trên RTX 3050 của máy. Miễn phí, giọng nói không rời khỏi máy |
-| B3 | **Não:** Haiku 4.5 qua ShopAIKey. **Sonnet tạm tắt theo L-36**, kể cả khi nói “nghĩ kỹ”. Không dùng Gemini làm model trả lời |
-| B4 | **Miệng:** VieNeu chạy trong máy, giọng chính **Ngọc Huyền**. Dự phòng: `gpt-4o-mini-tts` của shop → Piper trong máy; không còn Gemini TTS (L-37). Khi gọi shop dự phòng, chữ câu trả lời vẫn ra ngoài, kể cả giọng trong máy thắng sau đó |
+| B3 | **Não:** mặc định **Haiku 5.5**, tắt suy luận nền của model; lượt “nghĩ kỹ” dùng **Haiku 4.5**. Chủ dự án đổi model lượt thường trong **Cài đặt**. Sonnet qua shop chưa dùng được ở lần thử hiện có; không dùng Gemini làm model trả lời (L-48–L-50) |
+| B4 | **Miệng:** VieNeu chạy trong máy, giọng chính **Ngọc Huyền**. Dự phòng: `gpt-4o-mini-tts` của shop nếu key dùng được → Piper trong máy; không còn Gemini TTS. Key nhóm Max có thể không dùng được giọng shop. Khi đã gửi yêu cầu đọc lên shop, chữ vẫn ra ngoài dù giọng trong máy thắng sau đó (L-37/L-49) |
 | B5 | Giao diện là trang web mở trong Firefox, nói chuyện với máy chủ Python chạy ở `127.0.0.1` |
 | B6 | Trang chỉ gửi hình lên máy chủ khi màn hình đổi. Mỗi lượt hỏi, model nhận tối đa **một hình mới nhất còn hợp lệ trong RAM**; so với màn hình trước dựa vào lời đã mô tả. Giữ prompt ngắn, tóm tắt lịch sử chữ vì shop không giảm giá cache (L-13/L-33) |
-| B7 | Key nằm ở `~/.config/shopaikey/live-assistant.key` (quyền 600), là key riêng của Live Assistant từ L-43. Key cũ `~/.config/shopaikey/key` dùng chung với AB Slides nên không dùng (L-42). Key gọi được 182 model, trong đó có Claude. Cổng kiểu Anthropic: `https://api.shopaikey.com`, đường dẫn `/v1/messages`, xác thực bằng `Authorization: Bearer` |
-| B8 | **Chờ im lặng khoảng 5 giây mới chốt lượt**. Trong lúc chờ có thể soạn sẵn; nói tiếp thì bỏ bản cũ, tiền đã dùng vẫn tính. Gửi ngay bằng “xong”/“hết” ở cuối câu hoặc Enter/Space ở vùng điều khiển. Trần soạn nền **40đ/lượt**, tối đa bốn bản; thiếu tiền đọc thì hoãn tới lúc chốt, không bỏ câu (L-17/L-22/L-27) |
-| B9 | Nhận cả “nghĩ kỹ” và “nghĩ kĩ”. Hiện **vẫn dùng Haiku**, phải báo đúng model. Mục tiêu từ lúc chốt lượt: thường ≤3,5 giây, nghĩ kỹ ≤10 giây ở GĐ3; chưa phải số đo đã đạt (L-19/L-21/L-28/L-36) |
+| B7 | Dùng **một key riêng của Live Assistant**, nhóm **Claude Code Max**, tại `~/.config/shopaikey/live-assistant.key` (quyền 600) cho các model; chưa cần tệp key thứ hai. Không dùng key cũ chung với AB Slides. Cấu hình chỉ ghi đường dẫn, không chứa key (L-42/L-43/L-49) |
+| B8 | **Chờ im lặng khoảng 5 giây mới chốt lượt**; nói tiếp thì bỏ bản cũ, tiền đã dùng vẫn tính. Gửi ngay bằng “xong”/“hết” cuối câu, nút **Gửi ngay**, hoặc Enter/Space khi không ở ô/nút nhận phím riêng. Tối đa bốn bản soạn nền/**40đ mỗi lượt**. Thiếu quỹ nền thì hoãn giọng đọc/yêu cầu dự phòng tới lúc chốt; sau chốt vẫn phải qua trần ngày (L-17/L-22/L-27/L-46) |
+| B9 | Nhận cả “nghĩ kỹ” và “nghĩ kĩ”, báo đúng model thực tế. Bản hiện tại giới hạn câu trả lời **240 token** (T4.103). Mục tiêu GĐ3 từ lúc chốt lượt: thường **≤3,5 giây**, nghĩ kỹ **≤10 giây**; chưa phải số đo đã đạt. GĐ2 lượt thường vẫn **≤6 giây** (L-19/L-21/L-28/L-50) |
+
+**Nhật ký trong máy:** `data/logs/turns-<ngày>.jsonl` ghi mốc, model và tiền từng lượt cho QA; không có chữ hội thoại/ảnh. `health-<ngày>.jsonl` cùng thư mục ghi bật/tắt, nối lại, lỗi và nhịp kiểm sức khỏe; cả hai chỉ ghi nối tiếp, quyền 0600 (T5.50/T5.56/T5.61). Log sức khỏe hỗ trợ đối chiếu gián đoạn, không tự biết ai đã cứu bằng tay; thời gian phiên bật **không phải** phút dùng thật. Xem [cách ghi và tổng hợp](server/app/README.md).
 
 ## C. Chi phí
 | Mã | Nội dung |
 |---|---|
 | C1 | Mục tiêu khi dùng thật: khoảng 3.500đ/giờ nếu nói vừa phải; **≤7.000đ/giờ** khi nói liên tục. Ước tính tháng 150–450 nghìn chưa được nghiệm thu. VieNeu/Piper 0đ tiền API giọng; model và giọng shop vẫn tính tiền |
-| C2 | Giá Claude khoảng **0,5 lần** giá niêm yết; 8–70đ/lượt có ảnh chỉ là ước tính ban đầu. Sau mỗi lượt có tiền theo model/giọng, credit và đồng; **1 credit = 3.250đ** theo cấu hình. Số “ước tính” chưa phải hóa đơn đã khớp shop (L-35) |
-| C3 | Trần API phát triển **20.000đ/ngày** cho cả team; 80% cảnh báo, 100% dừng gọi thật. **L-36 đang dừng mọi API thật**, kể cả một lần thử; chỉ la-lead mở lại. Sang ngày mới không tự gỡ dừng. Chạm trần thì phiên vẫn bật, không trả lời trả tiền mới (L-34) |
+| C2 | Giá tùy **model và nhóm key**; Haiku 5.5 tính nhóm Max, Haiku 4.5 theo giá nhóm Claude Code (L-50/T4.96). 8–70đ/lượt có ảnh chỉ là ước tính ban đầu. Sau mỗi lượt có tiền theo model/giọng, credit và đồng; **1 credit = 3.250đ** theo cấu hình. Ước tính chưa phải hóa đơn đã khớp shop (L-35) |
+| C3 | Trần API phát triển **20.000đ/ngày** cho cả team; 80% cảnh báo, 100% chặn khoản trả tiền mới. API chỉ chạy khi **la-lead cấp GO riêng, có trần cho lần chạy**, mỗi lúc một lần (L-43). Sang ngày mới không tự có GO. Chạm trần thì phiên vẫn bật; câu báo cục bộ và giọng trong máy 0đ vẫn dùng được, không mở lại khoản trả tiền (L-34/L-47) |
 | C4 | Gemini Live là phương án GĐ5; 18–21 nghìn/giờ là ước tính ban đầu, chưa đo. Chưa triển khai hoặc cam kết chi phí |
 
 **Tiền trên key dùng chung tối 22/10:** theo L-36 lúc **22:33**, từ 18:40 ghi nhận khoảng **17.450đ**, tương đương **87%** trần 20.000đ. Chưa tách được tiền riêng của Live Assistant hoặc chốt cuối ngày. Không cộng lại các khoản dưới đây vào tổng này.
@@ -37,24 +39,24 @@ Muốn sửa mục nào, chủ dự án chỉ cần nói mã mục, ví dụ "s�
 | Sự cố | Đã biết và còn chưa rõ |
 |---|---|
 | L-31 — hủy giọng Gemini | Hủy sau byte đầu bị tính **1.911đ và 3.822đ/lần**. Cả thí nghiệm tốn 5.799đ, ngoài đồng hồ ứng dụng. Đã bỏ Gemini TTS |
-| L-36 — chênh tiền T4.29 | Shop tăng **6.840,52đ**, ứng dụng chỉ ghi **456,37đ**; lệch **93,33%**. **Nghi do chương trình khác dùng chung key; nghi phí huỷ Sonnet chưa xác nhận.** Vẫn dừng API thật |
+| L-36 — chênh tiền T4.29 | Shop tăng **6.840,52đ**, ứng dụng chỉ ghi **456,37đ**; lệch **93,33%**. **L-42 xác nhận AB Slides dùng chung key và gọi Gemini lúc 22:25; phần lớn khoản tăng này không phải của Live Assistant. Giả thuyết phí hủy Sonnet gần như chắc sai.** Chưa tách toàn bộ khoản tiền cũ |
 
-Theo ảnh usage chủ dự án do la-lead báo lại lúc 00:32 ngày 23/10, lúc 22:25 có nhiều request `gemini-2.5-flash` dùng cùng key. Live Assistant không gọi model này. Đây là dấu hiệu cần đối soát, chưa xác nhận toàn bộ 6.840đ đến từ chương trình khác.
+Theo L-42, chủ dự án xác nhận các request `gemini-2.5-flash` lúc 22:25 là của **AB Slides**. Không quy toàn bộ số tăng trên key chung thành tiền Live Assistant. Từ L-43 dùng key riêng để đối soát; vẫn đọc nốt yêu cầu đã gửi để ghi tiền, không hủy giữa chừng.
 
-Nguồn: [L-31/L-36](docs/decisions.md) và [đối soát T4.29](bench/results/T4.29-REPORT.md). Bỏ một câu trả lời không có nghĩa hết phát sinh tiền: yêu cầu model đã gửi được đọc nốt ở nền để ghi chi phí, kết quả cũ không phát lại. Thiếu số thì giữ “chưa xác định”, không ghi 0đ.
+Nguồn: [L-31/L-36/L-42/L-43](docs/decisions.md) và [đối soát T4.29](bench/results/T4.29-REPORT.md). Bỏ một câu trả lời không có nghĩa hết phát sinh tiền: yêu cầu model đã gửi được đọc nốt ở nền để ghi chi phí, kết quả cũ không phát lại. Thiếu số thì giữ “chưa xác định”, không ghi 0đ.
 
 ## D. Lộ trình (khởi động 22/10; lịch còn phụ thuộc kết quả đo)
 | Mã | Giai đoạn | Dự kiến | Chủ dự án làm gì |
 |---|---|---|---|
-| D0 | Ngày 0: repo, watchdog, team tự trở lại sau khi bật máy | Đã chuẩn bị; **chưa thử reboot** | Chọn giờ cho phép khởi động lại máy |
+| D0 | Ngày 0: repo, watchdog, team tự trở lại sau khi bật máy | Đã thử reboot, phát hiện lỗi và sửa; **chưa chốt bài thử lại tự trở lại đầy đủ** (T4.90/T4.90b) | Chọn giờ thử lại theo lịch la-lead |
 | D1 | GĐ0: thử từng linh kiện nghe/nghĩ/đọc | Đã có tự test; còn kiểm thiết bị thật | Nghe thử giọng, kiểm loa/micro |
 | D2 | GĐ1: thiết kế chi tiết | **Đã duyệt 22/10** (L-17..L-21) | Xong |
-| D3 | GĐ2: **đã tự test, chưa nghiệm thu**. Mục tiêu nghe câu đầu ≤6 giây từ lúc chốt lượt | 24–25/10 (dự kiến); còn lỗi và thiếu số đo | Chọn giờ G2 sau khi lead xác nhận đủ điều kiện |
-| D4 | GĐ3: thường ≤3,5 giây; nghĩ kỹ ≤10 giây; nói chen dừng ≤0,5 giây; ≤7.000đ/giờ | 26–27/10 (dự kiến); cần đo giọng thật và chạy dài lại | Nghiệm thu sau khi đủ bằng chứng; nhớ/quan sát đã duyệt, chưa đo |
-| D5 | GĐ4: dùng hằng ngày, **3 ngày dùng thử** | 28/10–khoảng 01/11 (dự kiến), sau khi GĐ3 đạt | Ghi nhật ký dùng thử, nghiệm thu và nhận bàn giao |
+| D3 | GĐ2: **đã tự test; buổi giọng thật bắt đầu 23/10, chưa nghiệm thu xong** | WER đầu **16,09%**, chưa đạt ≤10%; chờ đo lại và đủ số hỏi đáp/độ trễ/tiền | Tham gia phần còn lại theo lịch lead; không tự mở thêm lượt đo |
+| D4 | GĐ3: thường ≤3,5 giây; nghĩ kỹ ≤10 giây; nói chen dừng ≤0,5 giây; ≤7.000đ/giờ | Sau khi GĐ2 đạt; **chưa đo đủ trên giọng/thiết bị thật** | Nghiệm thu khi đủ bằng chứng; nhớ/quan sát đã duyệt, vẫn tắt qua G2 |
+| D5 | GĐ4: dùng thật **ba ngày làm việc liền**, mỗi ngày ≥60 phút/≥30 lượt, không phải khởi động lại tay | Sau khi GĐ3 đạt; **chưa có đợt ba ngày đạt** | Ghi nhật ký, chốt cách tính Q1–Q5 GĐ4 rồi dùng thử và nhận bàn giao |
 | D6 | GĐ5 (tuỳ chọn): Gemini Live | sau đó | Quyết định có làm không |
 
-GĐ2 còn phải đối soát tiền lệch ≤10%, kiểm độ đúng, giọng thật, loa/micro, chia sẻ cửa sổ và con trỏ. Byte âm đầu từ thử tự động chưa chứng minh nghe được ở loa theo L-21. Soak dùng model trả lời giả không thay buổi nghiệm thu; lần chạy dài lỗi thì phải sửa và đo lại. [Chi tiết điều kiện mời G2](docs/spec/g2-go-no-go.md).
+GĐ2 còn phải chốt WER đo lại đủ 30 câu, tiền lệch ≤10%, độ đúng, loa/micro, chia sẻ cửa sổ và con trỏ. Độ trễ L-21 = thời điểm phát tiếng − lúc chốt lượt + thời gian đi-về loa/micro; số ước tính phải ghi rõ, thiếu hiệu chỉnh không thay bằng 0. Byte âm đầu từ thử tự động chưa chứng minh nghe được ở loa theo L-21. Soak dùng model trả lời giả không thay buổi nghiệm thu; lần chạy dài lỗi thì phải sửa và đo lại. [Chi tiết điều kiện mời G2](docs/spec/g2-go-no-go.md).
 
 ## Các việc vừa được duyệt
 
@@ -65,14 +67,13 @@ GĐ2 còn phải đối soát tiền lệch ≤10%, kiểm độ đúng, giọng
 
 ## Việc đang chờ chủ dự án
 
-La-lead gom các việc còn lại. **API thật vẫn dừng** tới khi chủ dự án xác nhận nguồn phí hoặc có key riêng và la-lead cho phép mở lại.
+La-lead gom câu hỏi và hẹn phần còn lại của G2. Key riêng/nhóm Max đã có, nguyên nhân request AB Slides đã xác nhận; không hỏi lại các việc này. API chỉ chạy theo GO/trần riêng của la-lead (L-43).
 
 | Việc | Cần chốt |
 |---|---|
-| **Log shop tối 22/10** | Xác nhận chương trình nào dùng cùng key, nhất là log **22:20–22:31** và các request Gemini lúc 22:25. Chưa kết luận nguyên nhân hoặc tự gọi thêm để điều tra |
-| **Key riêng cho Live Assistant** | Tạo key chỉ dùng cho Live Assistant để đối soát G2-03 không lẫn chương trình khác. Không gửi key vào chat/log; lead xác nhận cấu hình trước khi mở API |
-| **Giờ nghiệm thu G2** | Chọn giờ sau khi lead xác nhận đủ điều kiện mời. Cần giọng thật, loa/micro, cửa sổ và con trỏ của chủ dự án |
-| **Giờ thử reboot** | Chọn giờ cho phép khởi động lại máy để kiểm team tự trở lại. Lead chuẩn bị và xác nhận trước; chưa thử thì ghi chưa đo |
+| **Hoàn tất G2** | Đọc lại đủ bộ WER theo quy tắc đã chốt, kiểm mức thu 50% trước đọc; hỏi đáp và xác nhận độ trễ/tiền/chia sẻ/con trỏ. Không thay kết quả giọng thật bằng tự test |
+| **Giờ thử lại reboot** | Hẹn giờ để kiểm team tự trở lại đầy đủ sau các bản sửa; lead chuẩn bị/xác nhận trước |
+| **Cách tính ba ngày GĐ4** | Chọn lịch ngày, reboot, tải lại để cứu, cập nhật và mức lỗi tự hồi phục theo [bản hỏi Q1–Q5](status/owner-questions-g4.md). Đây là đề xuất **chưa duyệt**, không sửa ngưỡng cũ trước khi có câu trả lời |
 
 Q1–Q8 chính sách đã duyệt ở trên khác các mã Q1–Q7 về giám sát team ở phía dưới.
 
