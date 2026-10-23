@@ -2,6 +2,8 @@
 
 T5.55, cập nhật **23/10/2026**, theo main **9130aae**, L-43/L-50 và câu chữ giao diện mục 16/19/20/21. Đã bổ sung cảnh báo tiền, mục Model, nhắc mức thu micro và nhật ký số liệu lượt; đây là hướng dẫn, không phải kết quả thử giao diện mới. GĐ2–4 **chưa nghiệm thu**. API chỉ mở bằng **key riêng, GO và trần tiền cho từng lần**, mỗi lúc một lần chạy trả tiền. Không mở máy chủ/lần thử khác khi team đang đo; tài liệu không cấp quyền gọi API hoặc chứng minh đã đo đạt.
 
+**Phần “Nhật ký dùng thử” dưới đây được soạn trước cho T5.65** (code `ea7499d` + `cd95e0a`, câu chữ giao diện mục 22). Code chưa gộp main tại lúc soạn; la-lead dự kiến gộp sau G2 và kiểm giao diện. Chỉ làm theo phần này khi bản có tính năng đã được bàn giao.
+
 Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.md).
 
 ## Mục lục
@@ -14,8 +16,9 @@ Bản xem nhanh/in: [thẻ một trang “Dùng hằng ngày”](daily-use-card.
 6. [Đọc bảng tiền](#đọc-bảng-tiền)
 7. [Khi gặp lỗi](#khi-gặp-lỗi)
 8. [Đổi model hoặc sửa cấu hình](#đổi-model-hoặc-sửa-cấu-hình)
-9. [Nhật ký số liệu trong máy](#nhật-ký-số-liệu-trong-máy)
-10. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
+9. [Nhật ký dùng thử](#nhật-ký-dùng-thử)
+10. [Nhật ký số liệu trong máy](#nhật-ký-số-liệu-trong-máy)
+11. [Nhớ về riêng tư](#nhớ-về-riêng-tư)
 
 ## Bật và tắt app
 
@@ -92,7 +95,7 @@ Tiền tố nghĩ kỹ/kĩ trong câu hỏi và dấu gửi xong/hết hoạt đ
 
 ## Cài đặt trên trang
 
-Mở **Cài đặt**, chọn rồi **Lưu cài đặt**. Các thay đổi được lưu trong máy. **Đã lưu** khác **đã có hiệu lực**; nếu báo phần nào chưa áp dụng, tiếp tục dùng trạng thái cũ và nhờ la-lead kiểm tra.
+Với các mục cấu hình, mở **Cài đặt**, chọn rồi **Lưu cài đặt**. Riêng ô hiện Nhật ký dùng thử lưu ngay trên trình duyệt như ghi bên dưới. Các thay đổi được lưu trong máy. **Đã lưu** khác **đã có hiệu lực**; nếu báo phần nào chưa áp dụng, tiếp tục dùng trạng thái cũ và nhờ la-lead kiểm tra.
 
 | Mục | Cách dùng |
 |---|---|
@@ -101,6 +104,7 @@ Mở **Cài đặt**, chọn rồi **Lưu cài đặt**. Các thay đổi đư�
 | Giữ máy thức | Theo L-40, giữ **Chỉ chặn tự ngủ; màn hình vẫn có thể tự khóa** (b). Chỉ khi trang xác nhận đang giữ máy thức mới coi là đã chặn. Dừng phiên bỏ chặn; không chặn khóa/ngủ thủ công |
 | Bật lệnh nói | Tắt mặc định; giữ tắt trong buổi GĐ2. Khi dùng hằng ngày, lưu lựa chọn; có hiệu lực từ lượt mới khi được xác nhận |
 | Tự quan sát / Ghi nhớ qua các buổi | L-38/L-39 đã duyệt, **chỉ mở sẵn sau buổi nghiệm thu GĐ2** theo L-41. Hiện báo “Đã duyệt, sẽ bật sau buổi nghiệm thu GĐ2.” Sau khi mở sẵn vẫn tắt mặc định; dùng nút riêng để bật/tắt tự quan sát theo phiên hoặc nhớ theo hồ sơ |
+| Nhật ký dùng thử — sau khi bản T5.65 được bàn giao | Tích **Hiện khung Nhật ký dùng thử**. Chỉ ẩn/hiện trên trình duyệt này, lưu riêng ngay khi tích/bỏ tích, **không cần Lưu cài đặt**. Muốn nghỉ phải bấm **Nghỉ** trước; ẩn khung không dừng ghi thời gian |
 | Về mặc định | Bỏ **mọi thay đổi ở mục Cài đặt**, dùng lại cấu hình ban đầu; gửi yêu cầu ngay khi bấm. Chờ kết quả trước khi coi là đã khôi phục |
 
 Khi phần nhớ đã được mở, chỉ lưu bản nháp sau khi xem/xác nhận. Ghi chú tách theo hồ sơ, giữ 30 ngày/tối đa 20 bản mỗi hồ sơ; có xem/sửa/xóa trong mục Ghi nhớ. Tệp nhớ ở máy, nhưng tạo tóm tắt vẫn có thể gửi chữ tới model. Tự quan sát cũng có thể tốn tiền dù quyết định im lặng. Hai chức năng đã được duyệt chính sách, chưa có nghĩa đã nghiệm thu.
@@ -169,6 +173,43 @@ Dừng phiên, đợi phần đang xử lý kết thúc rồi dừng máy chủ.
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 
 Tệp cấu hình chỉ chứa **đường dẫn** tới key; không chứa key. Theo L-43, dùng đường dẫn key riêng `~/.config/shopaikey/live-assistant.key`; không dùng key cũ chung với AB Slides. Không chép key vào lệnh, cấu hình, chat hoặc ảnh báo lỗi.
+
+## Nhật ký dùng thử
+
+**Chuẩn bị cho T5.65, chưa có trên main tại lúc soạn.** Khung giúp bạn ghi ba ngày dùng thật theo [mẫu nhật ký GĐ4](g4-trial-log.md); không tự kết luận ngày đạt. [Cách tính ngày, reboot và can thiệp](g4-acceptance-method.md) còn các lựa chọn Q1–Q5 chờ chủ dự án chốt qua la-lead.
+
+### Bật khung và ghi thời gian
+
+1. Mở **Cài đặt**, tích **Hiện khung Nhật ký dùng thử**. Không cần bấm **Lưu cài đặt** cho riêng ô này; lựa chọn chỉ nhớ trên trình duyệt đang dùng. Nếu không thấy lựa chọn, nhờ la-lead kiểm tra bản app và việc bật nhật ký, không tự coi nhật ký đã ghi ngầm.
+2. Khi bắt đầu dùng trợ lý cho công việc, bấm **Bắt đầu dùng thật**, chờ báo **Đã ghi: bắt đầu dùng thật.** Chỉ mở app để đó chưa tính là dùng thật. Nút này ghi thời điểm, không thay nút **Bắt đầu** của phiên trợ lý.
+3. Khi nghỉ, làm việc khác không dùng trợ lý hoặc bị sự cố làm gián đoạn, bấm **Nghỉ** khi có thể, chờ xác nhận. **Nghỉ chỉ ngừng tính thời gian dùng thật; phiên vẫn bật.** Muốn tắt nghe/nhìn/phát lời, dùng **Dừng phiên**. Khi quay lại làm việc với trợ lý, bấm **Bắt đầu dùng thật** cho khoảng mới.
+
+**Ẩn khung không ngừng bộ đếm.** Nếu quên bấm Nghỉ, app hỏng không bấm được hoặc đã Dừng phiên mà chưa Nghỉ, ghi rõ khoảng cần trừ trong sự cố và báo người theo dõi. Khoảng chưa Nghỉ chỉ là tạm tính tới lúc tổng hợp; không lấy thời gian mở app hay một khoảng bị quên làm đủ 60 phút. Kết nối lại không có nghĩa được cộng cùng khoảng hai lần.
+
+### Ghi lần phải cứu app và sự cố
+
+Khi phải tự làm gì đó để app dùng lại được, chọn **Cách đã cứu**, thêm ghi chú nếu cần, rồi bấm **+1 lần cứu bằng tay**. Chờ **Đã ghi thêm 1 lần cứu bằng tay.** Một lần Ctrl+C rồi chạy lại tính một lần cứu, không bấm hai lần cho hai bước của cùng thao tác.
+
+| Cách chọn trên trang | Khi dùng |
+|---|---|
+| Ctrl+C rồi chạy lại app | Đã dừng app trong terminal rồi chạy lại để cứu lỗi |
+| Tải lại trang | Đã tải lại trang để app dùng được |
+| Mở lại Firefox | Đã đóng/mở lại trình duyệt để cứu app |
+| Khởi động lại dịch vụ của app | Đã khởi động lại dịch vụ để cứu lỗi |
+| Khởi động lại máy | Đã phải khởi động lại máy để cứu app |
+| Khác | Ghi rõ đã mở lại bộ nghe/đọc, đổi cấu hình, thiết bị/mức thu hoặc làm gì khác để xử lý lỗi |
+
+Thao tác dùng thường như mở app, chọn cửa sổ hoặc bật/tắt máy bình thường không tự gọi là cứu app; ghi đúng lý do thật. Phân nhóm trên trang không tự quyết ngày đạt hay được miễn thao tác nào khi Q1–Q5 chưa chốt.
+
+Sau khi kiểm lại trong ngày và **chưa có lần nào phải cứu app**, bấm **Hôm nay chưa phải cứu bằng tay (đã kiểm)**. “Chưa ghi lần cứu” khác “đã kiểm không phải cứu”; không bấm chỉ vì chưa nhớ ra. Nút xác nhận không xóa lần cứu đã có. Nếu sau đó phải cứu thì vẫn ghi lần mới.
+
+Trong ô **Sự cố**, ghi ngắn lúc xảy ra, ảnh hưởng gì, đã làm gì, kết quả và gián đoạn bao lâu; bấm **Ghi sự cố**, chờ **Đã ghi sự cố.** Ghi cả lỗi tự hết không cần cứu bằng tay. Ô ghi chú và ô sự cố tối đa **300 ký tự**; nếu dài hơn, ghi mã sự cố và báo la-lead bổ sung biên bản. Giờ app lưu ghi chú có thể khác giờ lỗi xảy ra, nên cần nói rõ trong ghi chú. Chưa lưu được thì giữ nội dung để kiểm lại; không bấm lại một lần cứu khi chưa biết lần trước đã lưu chưa.
+
+### Dữ liệu lưu và cách dùng khi tổng kết
+
+Tệp **`data/logs/trial-<ngày>.jsonl`** nằm trong máy, theo ngày giờ máy, quyền **0600**, chỉ ghi nối tiếp. **Phần chữ chỉ là ghi chú bạn tự gõ trong khung**, không tự chép lời bạn nói hoặc câu trợ lý trả lời, không lưu ảnh/âm thanh. Tệp còn có thời điểm bấm, loại thao tác, mã phiên, hồ sơ việc và trạng thái nhìn/phiên để đối chiếu. Ghi chú này không tự gửi sang model. Không nhập key, mật khẩu hoặc nội dung công việc riêng.
+
+Cuối ngày, kiểm thời gian **đã ghi**, số lần cứu và sự cố; đối chiếu [mẫu nhật ký ba ngày](g4-trial-log.md) với người theo dõi. Mỗi ngày cần ít nhất **60 phút dùng thật, 30 lượt**, có việc nhìn màn hình; vẫn xét lỗi và khởi động lại tay theo cách tính được duyệt. Khung chưa thay toàn bộ mẫu: số lượt lấy từ log lượt, tiền phải đối soát shop, độ đúng/độ trễ và phần chưa ghi cần QA bổ sung. Đủ phút hoặc có ba dòng nhật ký chưa có nghĩa đã nghiệm thu GĐ4.
 
 ## Nhật ký số liệu trong máy
 
