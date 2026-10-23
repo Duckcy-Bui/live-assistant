@@ -374,3 +374,4 @@
 - 17:43 gộp po PROJECT-RULES L-51..53 ff003bf → c28b3cd.
 - 17:43 gộp qa review T5.94 8d72161 → 8fa1451.
 - 17:44 voice V1 544505d; giao voice chuẩn bị nhánh gộp T5.70 hook/replay/any_comma.
+- 17:45 qa kiểm lại T5.94 cd03211: ĐẠT trừ 2 vừa (ack không đối cmd; nhãn bị ngắt trong clamp) → voice.

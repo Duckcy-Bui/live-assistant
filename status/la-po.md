@@ -340,3 +340,5 @@
 - 2026-10-23 17:42:20 +0700 — BẮT ĐẦU PROJECT-RULES theo lead17:40: thêm3dòngL51/L52/L53; fontđốichiếuREADME+license trênla-ui (BeVietnamPro OFL1.1,JetBrainsMono Apache2 theo gói). Chỉdocs,0đ,hashriêng.
 
 - 2026-10-23 17:43:25 +0700 — XONG PROJECT-RULES theo lead 17:40: ff003bf35e0a04e2dda59fbeff53745e97bdc628, chỉ một file. Thêm ba dòng L-51/L-52/L-53; rút đoạn L-52 dài về dòng tóm tắt, cập nhật phạm vi tiêu đề đến L-53. Đã đối chiếu quyết định và README/license font trên la-ui: Be Vietnam Pro OFL 1.1, JetBrains Mono Apache 2.0 theo gói dùng. Diff/show check đạt, worktree sạch; không code/test/API/GPU/877x/Firefox, 0đ. Chờ hash sửa frontend/voice để rà chữ.
+
+- 2026-10-23 17:45:06 +0700 — ĐANG RÀ cd03211 theo lead17:43: câu báo mini, câu đầu/160ký tự/hai dòng và giữ dấu ngắt; chỉ đọc source và viết kết quả, không sửa code/test/UI/API.
