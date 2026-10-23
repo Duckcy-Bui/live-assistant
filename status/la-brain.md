@@ -286,3 +286,5 @@
 - 2026-10-23 17:47:00 +0700 — DONE docs day_basis: 502b475d9b0b5f3908a14d691623d41d99f2be99, chỉ T5.70-RUNNER.md. Đối soát cùng key/ngày ledger giờ máy; tiền ngày lấy ledger. Diff check sạch, không test/API.
 
 - 2026-10-23 17:53:54 +0700 — DONE source-review la-ui b134227 so main2372a15 (base2f5ec08): 10 file +564/-4. Một VỪA stop/detach không hủy preview ngoài brain; một THẤP FakeVoice state thiếu preview. Welcome/cost/turn log không thấy hồi quy khác. Chỉ đọc, không test/code. Đã gửi lead/frontend file:dòng.
+
+- 2026-10-23 17:55:19 +0700 — DONE commit docs riêng review server la-ui: e98c66cb34b9acfb5e808034a6ed30b8cba1a48d, chỉ server/brain/LA-UI-SERVER-REVIEW.md. Ghim b134227/main2372a15/base2f5ec08, một VỪA stop/detach preview và một THẤP state fake. Không test/code/API. Chờ M3 + sửa M1.

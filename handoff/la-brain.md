@@ -592,3 +592,8 @@ L1 THẤP (fake/smoke): server/app/fakes.py:305,315 gọi set_state; :209-211 ph
 
 Phần không thấy hồi quy: __main__.py:79,95 gửi end_of_turn_ms từ cùng cấu hình voice, ws.py:365 giữ merge features (barge_in theo session), :367 controls không đổi. app/session.py:321-329 + turn_log LOGGED_TYPES giữ nguyên; preview emit bỏ cost/assistant_done, không thay ledger/cost/history. Request_id/câu mẫu/rate vẫn cùng blob6686b5e đã review. web/protocol.js không có diff; không đổi binary. Kết luận: cần sửa M1 trước gộp toàn bộ phần server. Không lấy kết quả CPU cũ làm PASS cho b134227.
 - Không tạo commit review vì yêu cầu chỉ đọc. Nhánh code vẫn la-brain-t5.70-runner/502b475; không đổi WIP. Chờ owner sửa M1 hoặc hash M3 tiếp.
+
+### 2026-10-23 17:55:19 +0700 — Report source-review đã commit riêng
+- Nhánh la-brain-review-ui-server từ main f6027e1, hash e98c66cb34b9acfb5e808034a6ed30b8cba1a48d. Chỉ file server/brain/LA-UI-SERVER-REVIEW.md, không lẫn WIP runner.
+- Review ghim b134227, main2372a15/base2f5ec08; lỗi M1 stop/detach preview ngoài draft, khác M1 speech_start đã sửa. L1 state FakeVoice thiếu preview. Đã gửi lead/frontend.
+- Chờ la-frontend gửi M3 kèm bản sửa M1; không mở việc mới. Runner T5.70 giữ la-brain-t5.70-runner/502b475 (cha WIP cd961d0 UNRUN); không GO API/GPU/server.
