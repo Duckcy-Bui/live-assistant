@@ -33,11 +33,12 @@ Vì vậy "đóng gói" nghĩa là làm một app Android mới, dùng lại thi
 - **Xem màn hình:** `MediaProjection`, foreground service loại `mediaProjection`, gửi khoảng 1 khung/giây (JPEG), chỉ khi màn hình đổi, giống bản máy tính. Android 14+ cho chọn **chia sẻ một app** thay vì cả màn hình; ưu tiên cách này để tránh lộ thông báo và tin nhắn.
 - **Khung nổi:** quyền `SYSTEM_ALERT_WINDOW`, có trạng thái Nghe/Nói/Nói chen và nút Hủy như khung thu gọn hiện tại.
 - **Micro:** foreground service loại `microphone`, có thông báo thường trực theo luật Android.
-- **Nhận dạng giọng nói** (cần chọn, mục 7):
-  1. `SpeechRecognizer` tiếng Việt của Android. Miễn phí. Có máy nhận dạng ngay trên điện thoại, có máy gửi âm thanh lên Google.
-  2. whisper.cpp chạy trên điện thoại với model nhỏ (base/small). Âm thanh không rời máy, nhưng chậm hơn, tốn pin, tiếng Việt kém hơn bản `large-v3-turbo` đang dùng.
-  3. Dịch vụ nhận dạng qua ShopAIKey (nếu có). Tốn tiền mỗi lượt.
-- **Giọng đọc:** `TextToSpeech` tiếng Việt của Android, giọng tải về máy, 0đ. Giọng dự phòng là `gpt-4o-mini-tts` của shop như hiện nay. Chưa kiểm VieNeu chạy được trên điện thoại hay không; nhiều khả năng quá nặng.
+- **Nhận dạng giọng nói** (cần chọn, mục 7; góp ý la-voice 23/10, mới đọc tài liệu, chưa thử máy thật):
+  1. `SpeechRecognizer` của Android, **chỉ dùng bản trên máy** (`createOnDeviceSpeechRecognizer`, Android 12+), phải có gói vi-VN offline trên đúng máy. Bản thường có thể gửi âm thanh lên Google. Hạn chế: Android tự quyết lúc kết thúc câu, nhiều máy bỏ qua tham số im lặng, nên không giữ được luật L-17 (im 5 s mới gửi, lời chốt "xong/hết", soạn sẵn); nghe liên tục phải khởi động lại sau mỗi câu, có thể có tiếng bíp.
+  2. whisper.cpp trên điện thoại, model `small` lượng tử q5/q8 (`base` chỉ làm mốc so). Silero VAD chạy bằng onnxruntime-android, giữ được toàn bộ đường hiện tại (L-17, STT sớm). Âm thanh không rời máy. Cần đo RTF (thời gian xử lý / độ dài câu) trên CPU điện thoại vì độ trễ câu đầu phụ thuộc trực tiếp vào số này.
+  3. Dịch vụ nhận dạng qua ShopAIKey: chỉ là dự phòng khi 1 và 2 đều không đạt; tốn tiền theo giây âm thanh, âm thanh rời máy.
+- **Giọng đọc:** `TextToSpeech` tiếng Việt của Android, **chỉ dùng giọng đã tải về máy**; giọng mạng có thể gửi chữ lên Google, khi đó phải ghi trong câu riêng tư như tầng shop. Đo thời gian tới âm đầu, đọc theo từng đoạn câu như bản máy tính. Giọng dự phòng là `gpt-4o-mini-tts` của shop. VieNeu trên điện thoại **chưa đo**, A2 thử nếu có bản chạy CPU.
+- **Vọng loa:** loa điện thoại sát micro. Dùng nguồn thu `VOICE_COMMUNICATION` (có khử vọng phần cứng), mặc định half_duplex như L-09 khi không có tai nghe; đo bằng cách giống T1.1.
 - **Trả lời:** giữ ShopAIKey, Haiku 5.5 cho lượt thường, Haiku 4.5 cho "nghĩ kỹ" (L-36, L-50).
 - **Key:** người dùng nhập một lần, lưu mã hóa bằng Android Keystore. Key **không** nằm trong file APK, không ghi log. Đây là key riêng của Live Assistant (L-42).
 - **Luật tiền:** chuyển sang Kotlin + SQLite các luật đã có: trần ngày 20.000đ, trần giờ 7.000đ, giữ chỗ trước khi gửi, đọc nốt luồng trả lời không hủy (L-36), đối soát ±10% (L-51).
@@ -55,6 +56,13 @@ Thời gian dưới đây là ước lượng thô cho một người; team chư
 | **A3** | Bản tối thiểu: một phiên nói chuyện + xem màn hình + hồ sơ "Chung" + trần tiền + khung nổi, gọi Haiku 5.5. Khoảng 3–5 ngày. | Test tự động + một buổi dùng thử ngắn của chủ dự án. | Có GO + trần riêng |
 | **A4** | Nghiệm thu rút gọn kiểu G2 trên điện thoại: độ trễ câu đầu, độ đúng, đối soát tiền, riêng tư. | Báo cáo như G2. | Có GO + trần riêng |
 | **A5** | Phần còn lại: các hồ sơ việc, Cài đặt, nhớ qua buổi, tự quan sát (sau khi bản máy tính bật xong). | Theo từng việc. | Có GO |
+
+### Cách đo nhận dạng ở A2
+
+- **Dữ liệu:** bộ giọng chủ dự án `data/wer` là dữ liệu riêng; chép sang điện thoại cần chủ dự án đồng ý (mục 7, câu 6). Không đồng ý thì dùng bộ câu tổng hợp `tests/fixtures/tts`, rồi một buổi chủ dự án đọc trực tiếp vào điện thoại.
+- **Đưa âm:** (a) đưa file thẳng vào bộ nhận dạng (whisper.cpp đọc wav; `SpeechRecognizer` Android 13+ nhận luồng âm thanh qua `EXTRA_AUDIO_SOURCE`), tái lập được và so thẳng với số máy tính; (b) phát qua loa cho điện thoại thu bằng micro, vài câu để kiểm thực tế.
+- **Chấm:** `adb pull` chữ nhận được về máy tính, dùng đúng `server/voice/wer.py` và `wer_compare` (chỉ in số và mã câu), so với số `large-v3-turbo` hiện có.
+- **Ghi thêm:** độ trễ từ hết lời tới có chữ cuối, RTF, pin % và nhiệt độ sau 30 phút nghe liên tục.
 
 ### Phân công dự kiến
 
@@ -88,6 +96,7 @@ Kế hoạch này không dừng việc đang làm trên bản máy tính: T5.70,
 
 1. **Hướng:** A, B hay C? (đề xuất **B**)
 2. **Trên điện thoại cần xem màn hình không,** hay chỉ cần nói chuyện bằng giọng nói?
-3. **Nhận dạng giọng nói:** (1) Android/Google, miễn phí, có thể gửi âm thanh lên Google; (2) whisper.cpp trong máy, chậm hơn và tốn pin; (3) dịch vụ shop, tốn tiền? (đề xuất: thử cả (1) và (2) ở A2 rồi chọn theo số đo)
+3. **Nhận dạng giọng nói:** (1) Android bản trên máy, không giữ được luật im 5 s/"xong"; (2) whisper.cpp `small` trong máy, giữ đúng cách nghe hiện tại nhưng có thể chậm và tốn pin; (3) dịch vụ shop, tốn tiền? (đề xuất: đo cả (1) và (2) ở A2 rồi chọn theo số đo; (3) chỉ khi cả hai không đạt)
 4. **Điện thoại:** hãng, model, phiên bản Android, RAM.
 5. **Ưu tiên:** làm song song với bản máy tính ngay, hay đợi bản máy tính xong ba ngày dùng thử GĐ4?
+6. **Bộ giọng đọc mẫu của bạn (`data/wer`):** cho chép sang điện thoại để đo nhận dạng không? Không cho thì team dùng câu tổng hợp và một buổi bạn đọc trực tiếp vào điện thoại.
