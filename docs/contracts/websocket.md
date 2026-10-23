@@ -619,9 +619,10 @@ Không khớp thì `Frame.observe = None`. `frame_unchanged` không mang metadat
  "candidate_change_bp": 1, "candidate_tile_max_bp": 100}
 ```
 - **Neo** = khung trả lời `frame_request` `observe` **đầu tiên** có bộ ba khớp bộ ba hiện tại của trang, tức ảnh thực sự đưa vào LLM. `observe_candidate.frame_seq` chỉ là gợi ý, không phải neo. Request lệch bộ ba không lập neo.
-  - Trả bằng FRAME_IN mới: neo vào `seq` đó, mẫu xám lấy cùng lần vẽ với JPEG (cùng khung video). Lần lập neo trả `0`/`0`. Khung không gửi được thì không làm neo.
+  - Trả bằng FRAME_IN mới: neo vào `seq` đó. Mẫu xám của neo là mẫu của chính lần lấy mẫu sinh ra JPEG: vẽ thẳng từ video (T5.76) ngay trước khi vẽ canvas JPEG, cùng một task, không có await xen giữa. Mẫu **không** vẽ lại từ canvas JPEG, nên nếu trình duyệt đổi khung video giữa hai lần vẽ (con trỏ đang chạy) thì có sai số nhỏ về `change_bp` so với ảnh LLM nhận (review la-voice T5.86, thấp a). Lần lập neo trả `0`/`0`. Khung không gửi được thì không làm neo.
   - Trả bằng `frame_unchanged`: neo vào `seq` khung cache với mẫu xám đã lưu khi gửi thành công khung đó, không lấy mẫu hiện tại.
 - Neo giữ qua recheck/`user_spoke`/khung tự gửi của cùng bộ ba. Hai số bp so mẫu hiện tại lúc trả với mẫu neo, trên lưới `grid`, không dùng `FRAME_IN.diff_bp`, không cộng dồn.
+- Đổi độ phân giải mẫu thu nhỏ (rộng = videoWidth/12, kẹp 160–320 px, T5.76; ví dụ cửa sổ chia sẻ đổi cỡ) thì mẫu hiện tại khác kích thước mẫu neo: hai số bp là `10000`/`10000`, vượt cổng, trang gửi `observe_invalidate` `changed` và ca bị huỷ. Tức là đổi độ phân giải thì mất neo (review la-voice T5.86, thấp b).
 - Chưa có neo, hoặc neo thuộc bộ ba khác: cả ba trường `null`.
 - Reset hợp lệ, invalidate, đổi nguồn/bộ ba, tạm dừng nhìn hoặc tắt observe thì xoá neo.
 - Kiểu: `candidate_ref` đúng bốn khoá `seq`, `source_epoch`, `baseline_id`, `revision`, số nguyên không âm, không nhận bool; hai bp là số nguyên 0..10000, không nhận bool. Tầng /ws gặp sai dạng thì đặt **cả ba** thành `None`, giữ các metadata còn lại. Tầng /ws không so ref với seq/bộ ba; brain làm việc đó.
