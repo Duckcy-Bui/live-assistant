@@ -2,7 +2,7 @@
 
 | Agent | Hết lúc | Reset lúc | Dự phòng nhận | Đã trả lại |
 |---|---|---|---|---|
-| la-lead | 2026-10-23T19:01:51+07:00 | 2026-10-23T20:50:00+07:00 | la-po nhận điều phối 2026-10-23T19:07:16+07:00; không merge/duyệt/GO | đã trả lại 21:18 (lead đánh thức, việc mới) |
+| la-lead | 2026-10-23T19:01:51+07:00 | 2026-10-23T20:50:00+07:00 | la-po nhận điều phối 2026-10-23T19:07:16+07:00; không merge/duyệt/GO | có: 2026-10-23T21:25:29+07:00; output lead mới 21:23, tên la-lead/w1:pH xác nhận |
 | la-voice | 2026-10-23T19:01:51+07:00 | 2026-10-23T20:50:00+07:00 | la-brain đã dừng dự phòng19:31:56; C3 riêng046388b/reportfa76b12, chưa ghép; đọc handoff voice mới | đã trả lại 21:18 (lead đánh thức, việc mới) |
 | la-frontend | 2026-10-23T19:01:51+07:00 | 2026-10-23T20:50:00+07:00 | la-qa đã dừng sửa; bàn giao7127183/code246c18b, C03mini chờ lead; frontend đọc handoff19:20:23 | đã trả lại 21:18 (lead đánh thức, việc mới) |
 

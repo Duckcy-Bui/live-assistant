@@ -295,3 +295,8 @@
 - 21:21 bắt đầu review T5.70-GO-REQUEST.md (9114ad1) phần voice
 - 21:22 review GO-REQUEST 9114ad1 phần voice đã gửi: cần sửa dòng dừng TTS shop (hedge 1,0 s mở shop không cần lỗi), nên thêm kiểm sẵn sàng mỗi cặp, GPU tiến trình lạ, lạnh/ấm.
 - 21:22 la-brain w3:p2 bị chặn (cần nhập tay); góp ý lưu handoff/la-voice-review-t570-go.txt, đã báo lead. Chờ việc.
+- 21:25 T1.1 sửa 3 điểm QA: 699459c (9 + 403 passed). Chờ việc.
+- 21:26 T1.1 R4 4485ebf (10 passed). Chờ việc.
+- 21:27 review la-ui-2 aee36bb + 9b55397
+- 21:27 review la-ui-2 aee36bb+9b55397 ĐẠT (190/190). Chờ việc.
+- 21:30 T1.1 R5 697609a (12 + 406 passed). Chờ việc.
