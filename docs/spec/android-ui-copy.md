@@ -52,6 +52,7 @@ Không báo “Đang nghe” khi chưa có micro, “Đang xem” khi chưa có 
 | Thiết bị không hỗ trợ đường trên máy | Máy này chưa hỗ trợ nhận giọng tiếng Việt trên máy. Chưa bật nghe; cần chọn cách nhận giọng khác. |
 | Tải lỗi | Chưa tải được gói tiếng Việt. Kiểm tra mạng rồi thử lại. |
 | Nút khi dịch vụ nhận giọng ngắt hoặc lỗi nghe cần người dùng thử lại | Thử lại |
+| Khóa nhận dạng đang do phiên nghe/lượt thử khác giữ (`nhan_dang_dang_ban`) | Bộ nhận giọng đang được dùng ở màn khác. Kết thúc phiên nghe hoặc lượt thử ở đó rồi bấm Thử lại. |
 | Nhãn nhóm giọng | Giọng Google trên máy |
 | Tên hiển thị trong danh sách | Giọng {n}, ví dụ Giọng 1…Giọng 6 trên A06 đã đo; không hiện mã như vi-vn-x-gft-local làm tên chính. |
 | Nút đọc mẫu | Nghe thử |
@@ -60,6 +61,8 @@ Không báo “Đang nghe” khi chưa có micro, “Đang xem” khi chưa có 
 | Không đọc được bằng giọng trong máy | Chưa dùng được giọng trong máy. Kiểm tra gói giọng tiếng Việt rồi thử lại. |
 
 Chốt bổ sung theo lead/frontend **23:52**, bản `ee6a8f5`: lời mời nói một câu chỉ hiện khi người dùng đã bật nghe và quyền micro cho phép. Chưa nhận được câu thử thì chưa dùng câu “Nhận giọng tiếng Việt trên máy đã sẵn sàng.” Nút **Thử lại** dùng lại đường nhận dạng trên máy theo quyền và lựa chọn nghe hiện có, không tự chuyển sang nhận dạng mạng hoặc khẳng định lỗi đã hết.
+
+Chốt mã `nhan_dang_dang_ban` theo lead **23:58**, nguồn khóa chung `99dd68d`: dùng câu riêng ở bảng trên, không đổi thành lỗi mạng, thiếu gói hoặc thiếu quyền micro. Khóa có thể còn được giữ khi phiên kia tạm dừng nghe; vì vậy không hứa chờ hết một câu là dùng được. Người dùng kết thúc phiên nghe/lượt thử giữ khóa rồi bấm **Thử lại**; app không tự dừng phần đang dùng khóa hoặc mở nhận dạng chạy chồng.
 
 ### Ánh xạ trạng thái cho frontend — không hiển thị tên API như lời lỗi
 
