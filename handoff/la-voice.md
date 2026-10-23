@@ -1,11 +1,10 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-23 12:51
+Cập nhật: 2026-10-23 13:11
 
-## Đang làm: T5.58 (GĐ3, câu đầu ≤3,5 s): câu đầu → TTS_OUT đầu (VieNeu)
-- WIP 735d233: `server/voice/spike/first_audio_bench.py` (cold/warm/idle 3 s, 10 s/ping mồi GPU/stream 80 và 250 ký tự/s, mặc định so với cắt ở dấu phẩy ≥10/leadin1), worker có núm đo `LA_VIENEU_LEADIN_FRAMES`/`DECODE_FRAMES` (mặc định không đổi).
-- Đang chạy GPU từ 12:49: `.venv/bin/python -m server.voice.spike.first_audio_bench --max-minutes 10 --out data/tts-bench/t5.58-1249.json` (cây chính). Thử logic: `CUDA_VISIBLE_DEVICES= ... --fake --n 1 --n-idle 1 --n-stream 1 --idle 1 --out /tmp/x.json`.
-- Bước tiếp: viết `docs/spike/t5.58-first-audio.md` với số trước/sau cho từng đề xuất, commit, gửi hash cho la-lead. Không đổi mặc định khi chưa review.
+## Đang làm: chờ việc (T5.58 xong bc6f614)
+- T5.58: `docs/spike/t5.58-first-audio.md`, bench `server/voice/spike/first_audio_bench.py`, số ở data/tts-bench/t5.58-{1249,1254-b,1303-c,1306-d}.json (cây chính). Chờ la-lead review; đề xuất cắt câu đầu ở dấu phẩy (first_clause_min_chars 25→10) cần nghe thử, CHƯA đổi mặc định.
+- Bộ kiểm nhường GPU (`bargein_bench.other_gpu_users`) bỏ qua `server.app --fake` (097f5d3).
 
 ## Việc cũ
 Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
