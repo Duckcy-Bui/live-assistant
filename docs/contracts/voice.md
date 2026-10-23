@@ -608,3 +608,9 @@ Trả `(False, [mã…])` với mã ổn định: `status_<status>`, `<model>_<g
 - Một lượt đo có `tts_by_engine` khác `vieneu_local` hoặc có `voice.notice tts_fallback`: lượt đó không hợp lệ. Nên dừng cả lần chạy, vì nhiều khả năng worker đã hỏng.
 
 **Không thuộc mục này:** khoá API của brain/shop (L-42/L-43) và cổng drain của runner (`server/brain/T5.70-RUNNER.md`).
+
+**Khớp với runner la-brain `a5bf606` (`server/brain/t570_startup.py`, `t570_entrypoint.py`):**
+- `prepare_real_voice` đúng thứ tự của voice: socket riêng trong `runtime_dir`; kiểm `health._state['status'] == 'cold'` (không dùng lại process đã nạp); `preload(cfg)` chặn; `make_voice_factory(cfg, load_models=False, engine=lambda: make_engine(cfg.tts, key_provider=key_reader))`; `close()` chỉ dừng supervisor của lần khởi động này (không `stop_all()`).
+- Cổng kiểm sẵn sàng phải dùng `measure_ready(voice_health())`, không chỉ `ready is True`. Ở `t570_entrypoint.py:144` (sau startup) và `:180` (sau khi server chạy), `ready is True` vẫn đúng khi `degraded` vì worker VieNeu chưa sẵn sàng. Khi đó câu nói đi shop: tốn tiền và sai số đo.
+- `VoiceReady.readiness` nên lưu kết quả `measure_ready` (ok + mã lý do) cùng `status`/`models`. Không lưu `problems` nguyên văn, vì có thể chứa đường dẫn hoặc thông báo lỗi.
+- Key shop của tầng dự phòng: `OpenAiTts` gọi `key_provider()` ở mỗi request và chỉ đặt vào header `Authorization`. Lỗi `TtsError` chỉ ghi model, mã HTTP và loại lỗi. `PinnedKey` ném mã lỗi (`key_file_invalid`, `key_changed`…), không có nội dung key.
