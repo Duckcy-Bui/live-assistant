@@ -589,7 +589,7 @@ Thứ tự ưu tiên đầy đủ và các câu khác (đang cập nhật, chưa
 - Tầng /ws quy `t_ms` về giờ máy chủ rồi chuyển nguyên cho `brain.on_client`.
 
 **`observe_invalidate`** (trang → máy chủ), gửi **ngay**, không chờ ổn định, khi đang có ca mở (đã gửi candidate cho bộ ba hiện tại mà chưa nhận reset, hoặc đang có `frame_request` `observe` chờ trả lời) và xảy ra một trong:
-- `reason: "changed"`: khung đổi ≥ `stable_delta_bp` so với lúc gửi candidate. Trang tăng `revision` và giữ mốc cũ. Khi ổn định lại và vẫn đủ ngưỡng thì gửi candidate với **cùng** `revision` mới này.
+- `reason: "changed"`: nội dung đổi **vượt cổng** (T5.86: `change_bp ≥ change_bp_min`, hoặc `change_bp ≥ small_total_bp_min` và `tile_max_bp ≥ tile_bp_min`). Đo trên lưới `grid` so với **neo** (xem T5.86 bên dưới); chưa có neo thì so với mẫu lúc gửi candidate. Khung chỉ đổi con trỏ ở dưới cổng nên không huỷ ca. Trang tăng `revision` và giữ mốc cũ. Khi ổn định lại và vẫn đủ ngưỡng thì gửi candidate với **cùng** `revision` mới này.
 - `reason: "hidden"`: trang chuyển sang ẩn. Trang tăng `revision`.
 - `reason: "source"`: đổi nguồn hoặc các lý do làm tăng `source_epoch`. Trang lập mốc mới.
 ```json
@@ -612,6 +612,21 @@ Bộ ba trong message là bộ ba **mới** (sau khi tăng). Brain huỷ ngay m�
 - `source_epoch`/`baseline_id`/`revision` của metadata bằng giá trị trong request, nếu request có ghi.
 
 Không khớp thì `Frame.observe = None`. `frame_unchanged` không mang metadata thì cũng `Frame.observe = None`: **không** dùng lại metadata cũ của khung cache. Brain dùng `Frame.observe` để kiểm đúng ca; lệch thì huỷ.
+
+**T5.86: neo và ba trường candidate** (brain.md mục 8, phần "T5.86 — so với đúng ảnh đã gửi model"). `frame_meta` và `frame_unchanged` mang thêm (không đổi binary):
+```json
+{"candidate_ref": {"seq": 7, "source_epoch": 1, "baseline_id": 2, "revision": 3},
+ "candidate_change_bp": 1, "candidate_tile_max_bp": 100}
+```
+- **Neo** = khung trả lời `frame_request` `observe` **đầu tiên** có bộ ba khớp bộ ba hiện tại của trang, tức ảnh thực sự đưa vào LLM. `observe_candidate.frame_seq` chỉ là gợi ý, không phải neo. Request lệch bộ ba không lập neo.
+  - Trả bằng FRAME_IN mới: neo vào `seq` đó, mẫu xám lấy cùng lần vẽ với JPEG (cùng khung video). Lần lập neo trả `0`/`0`. Khung không gửi được thì không làm neo.
+  - Trả bằng `frame_unchanged`: neo vào `seq` khung cache với mẫu xám đã lưu khi gửi thành công khung đó, không lấy mẫu hiện tại.
+- Neo giữ qua recheck/`user_spoke`/khung tự gửi của cùng bộ ba. Hai số bp so mẫu hiện tại lúc trả với mẫu neo, trên lưới `grid`, không dùng `FRAME_IN.diff_bp`, không cộng dồn.
+- Chưa có neo, hoặc neo thuộc bộ ba khác: cả ba trường `null`.
+- Reset hợp lệ, invalidate, đổi nguồn/bộ ba, tạm dừng nhìn hoặc tắt observe thì xoá neo.
+- Kiểu: `candidate_ref` đúng bốn khoá `seq`, `source_epoch`, `baseline_id`, `revision`, số nguyên không âm, không nhận bool; hai bp là số nguyên 0..10000, không nhận bool. Tầng /ws gặp sai dạng thì đặt **cả ba** thành `None`, giữ các metadata còn lại. Tầng /ws không so ref với seq/bộ ba; brain làm việc đó.
+
+**Khung tự gửi khi có neo:** trang gửi `frame_meta {"req_id": 0, "frame_seq": …, …}` (cùng các trường như trên) ngay trước FRAME_IN `req_id = 0`. Tầng /ws giữ **một** chỗ chờ, gắn vào FRAME_IN `req_id = 0` kế tiếp nếu `seq` khớp. **Bất kỳ** FRAME_IN nào cũng xoá chỗ chờ; đổi kết nối, gắn/tách trang hoặc dừng phiên cũng xoá. Không có meta đúng thì `Frame.observe = None`.
 
 **`observe_reset`** (máy chủ → trang) sau khi brain xét xong một ca (đã nói, chọn im, lỗi hay huỷ):
 ```json

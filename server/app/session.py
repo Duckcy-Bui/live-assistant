@@ -139,6 +139,9 @@ class Frame:
 
 OBS_KEYS = ("source_epoch", "baseline_id", "revision")
 OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms", "visible", "frame_seq")
+# T5.86 (brain.md mục 8): mức đổi so với neo (ảnh đã đưa vào LLM của bộ ba hiện tại). Sai dạng → cả ba None.
+OBS_CANDIDATE = ("candidate_ref", "candidate_change_bp", "candidate_tile_max_bp")
+CANDIDATE_REF_KEYS = ("seq", "source_epoch", "baseline_id", "revision")
 
 
 _ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
@@ -160,11 +163,27 @@ def _memory_envelope_invalid(msg: dict) -> str | None:
     return None
 
 
+def _so_nguyen(x, lo: int = 0, hi: int | None = None) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool) and x >= lo and (hi is None or x <= hi)
+
+
+def _obs_candidate(msg: dict) -> dict:
+    """T5.86: candidate_ref đúng bốn khoá số nguyên không âm (không nhận bool); hai bp số nguyên 0..10000. Thiếu hoặc
+    sai dạng bất kỳ → cả ba None (giữ các metadata còn lại)."""
+    ref, ch, tile = msg.get("candidate_ref"), msg.get("candidate_change_bp"), msg.get("candidate_tile_max_bp")
+    ok = (isinstance(ref, dict) and set(ref) == set(CANDIDATE_REF_KEYS) and all(_so_nguyen(ref[k]) for k in ref)
+          and _so_nguyen(ch, 0, 10000) and _so_nguyen(tile, 0, 10000))
+    if not ok:
+        return dict.fromkeys(OBS_CANDIDATE)
+    return {"candidate_ref": {k: ref[k] for k in CANDIDATE_REF_KEYS}, "candidate_change_bp": ch,
+            "candidate_tile_max_bp": tile}
+
+
 def _obs_meta(msg: dict) -> dict | None:
     """Lấy metadata quan sát hợp lệ (websocket.md 4.14); thiếu bộ ba thì None."""
     if not all(isinstance(msg.get(k), int) and not isinstance(msg.get(k), bool) for k in OBS_KEYS):
         return None
-    return {k: msg.get(k) for k in OBS_META}
+    return {**{k: msg.get(k) for k in OBS_META}, **_obs_candidate(msg)}
 
 
 # ---------- Kết nối ----------
@@ -287,6 +306,8 @@ class AppSession:
         # (frame_unchanged). Dùng để ghi frame_fresh/frame_age_ms vào log từng lượt.
         self._frame_replies: deque[dict] = deque(maxlen=50)
         self._meta_for: dict[int, dict] = {}    # id frame_request → frame_meta vừa nhận, chờ FRAME_IN
+        # T5.86: một chỗ cho frame_meta {req_id: 0} đi trước FRAME_IN tự gửi; bất kỳ FRAME_IN nào cũng xoá chỗ này.
+        self._meta_tu_gui: dict | None = None
         self._tasks: set[asyncio.Task] = set()
         self._utt_turn: OrderedDict[Any, int] = OrderedDict()
         self._timing: OrderedDict[int, dict] = OrderedDict()
@@ -443,6 +464,9 @@ class AppSession:
 
     def on_frame_meta(self, msg: dict) -> None:
         rid = msg.get("req_id")
+        if rid == 0 and not isinstance(rid, bool):
+            self._meta_tu_gui = _obs_meta(msg)        # meta sai dạng cũng thay chỗ cũ: không dùng lại meta cũ
+            return
         if isinstance(rid, int) and rid in self._pending:
             meta = _obs_meta(msg)
             if meta is not None:
@@ -516,6 +540,7 @@ class AppSession:
 
     async def stop_session(self, by: str = "server") -> None:
         """Dừng phiên (L-10): dừng nghe, nhìn, phát; chặn gọi mới. Chỉ session_start mới bật lại."""
+        self._meta_tu_gui = None
         if self._active_since is not None:
             self.health("session_stop", by=by, active_s=self.active_seconds())
             self._active_since = None
@@ -603,6 +628,7 @@ class AppSession:
 
     # --- vòng đời kết nối ---
     async def attach(self, conn: Conn, hello: dict) -> None:
+        self._meta_tu_gui = None                  # T5.86: đổi kết nối xoá meta khung tự gửi đang chờ
         conn.on_tts_sent = self._on_tts_sent
         self.conn = conn
         self.detached_mono = None
@@ -615,6 +641,7 @@ class AppSession:
         if self.conn is not conn:
             return
         self.conn = None
+        self._meta_tu_gui = None
         self.detached_mono = time.monotonic()
         self.cards.disarm()              # T5.83: mất kết nối → bỏ arm
         self._drop_frames()
@@ -651,7 +678,11 @@ class AppSession:
             return
         self.stats.frames += 1
         now = time.monotonic()
-        obs = self._match_obs(f.req_id, self._meta_for.pop(f.req_id, None), f.seq) if f.req_id else None
+        meta0, self._meta_tu_gui = self._meta_tu_gui, None
+        if f.req_id:
+            obs = self._match_obs(f.req_id, self._meta_for.pop(f.req_id, None), f.seq)
+        else:   # T5.86: khung tự gửi chỉ nhận frame_meta req_id 0 đi ngay trước và đúng seq
+            obs = meta0 if meta0 is not None and meta0.get("frame_seq") == f.seq else None
         self._frame = Frame(f.jpeg, f.width, f.height, f.seq, f.reason, f.req_id,
                             self.clock.to_server(f.t_ms), now, now, self._epoch, obs)
         fut = self._pending.get(f.req_id) if f.req_id else None

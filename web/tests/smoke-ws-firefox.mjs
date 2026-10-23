@@ -321,6 +321,12 @@ try {
     await choDen("(d => d.qsUngVien >= 1 && d.qsYeuCau >= 1 && d.qsReset >= 1)(window.__laSoDo().dem)", 25));
   ghi(`tự quan sát: metadata của trang khớp ở máy chủ (observe_reset reason "${(await soDo()).dem.qsResetLyDo}")`,
     (await soDo()).dem.qsResetLyDo === 'handled');
+  // T5.86: lần trả lời observe đầu tiên khớp bộ ba lập neo vào đúng khung trả lời; khung mới thì lần lập neo trả 0/0
+  const tl = (await soDo()).dem.qsTraLoi;
+  ghi(`T5.86: trả lời observe mang candidate_ref ${JSON.stringify(tl?.candidate_ref)}, đổi ${tl?.candidate_change_bp}/${tl?.candidate_tile_max_bp} bp (${tl?.khongDoi ? 'unchanged' : 'khung mới'})`,
+    !!tl && JSON.stringify(tl.candidate_ref) === JSON.stringify({ seq: tl.frame_seq, source_epoch: tl.source_epoch, baseline_id: tl.baseline_id, revision: tl.revision })
+    && [tl.candidate_change_bp, tl.candidate_tile_max_bp].every((v) => Number.isInteger(v) && v >= 0 && v <= 10000)
+    && (tl.khongDoi || (tl.candidate_change_bp === 0 && tl.candidate_tile_max_bp === 0)));
   const qsd = (await soDo()).quanSat;
   ghi(`tự quan sát: sau reset lập mốc mới (baseline_id ${qsd.baseline_id}, revision ${qsd.revision})`, qsd.boMo === null && qsd.revision === 0);
   await chay("document.getElementById('btn-quan-sat').click(); true");

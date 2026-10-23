@@ -20,6 +20,7 @@ import { taoNhatKyDungThu } from './trial.js';
 import { taoNguon, moThuGon, CHU as CHU_MINI } from './mini-bridge.js';
 import { chuSoGiay } from './so-giay.js';
 import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
+import { mucDoiSoVoi, vuotCong, metaNeo, nenLapNeo } from './observe-anchor.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -273,7 +274,8 @@ const maHoaJpeg = () => new Promise((ok) => canvasGui.toBlob(ok, 'image/jpeg', c
 
 // ep: gửi kể cả khi không đổi; ma: reason khi ép; reqId: trả lời frame_request
 // khongLoc (T5.76, lead 14:22): frame_request cho câu hỏi — so với khung đã gửi bằng luật ô, không lọc dấu nháy.
-async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = false }) {
+// yeuCau (T5.86): {reason, source_epoch, baseline_id, revision} của frame_request, để lập neo tự quan sát.
+async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = false, yeuCau = null }) {
   const v = mh.video;
   if (mh.dangXuLy) return 'ban';
   if (!v || v.readyState < 2 || !v.videoWidth || mh.tamNhin) return false;
@@ -307,7 +309,13 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = fa
     // L-13: máy chủ xin khung mà màn hình không đổi so với khung đã gửi thì không gửi lại byte.
     const doiKhiXin = khongLoc ? canKhungMoiKhiXin(thu, mh.thuDaGui, tn.rong, tn.cao, cfg) : laDoi(mDaGui, cfg);
     if (reqId && mh.seqDaGui !== null && !doiKhiXin) {
-      ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now(), ...qsMeta() });
+      // T5.86: lần trả lời observe đầu tiên khớp bộ ba là unchanged → neo vào khung cache với mẫu đã lưu khi gửi nó
+      if (nenLapNeo(qs.neo, yeuCau, boBa()) && thuTheoSeq.has(mh.seqDaGui)) {
+        qs.neo = { seq: mh.seqDaGui, thu: thuTheoSeq.get(mh.seqDaGui), ...boBa() };
+      }
+      const meta = qsMeta();
+      ketNoi.guiJson({ type: 'frame_unchanged', id: reqId, frame_seq: mh.seqDaGui, t_ms: Date.now(), ...meta });
+      if (yeuCau?.reason === 'observe') dem.qsTraLoi = { frame_seq: mh.seqDaGui, khongDoi: true, ...meta };   // cho smoke
       dem.khungKhongDoi++;
       return false;
     }
@@ -335,9 +343,17 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0, khongLoc = fa
     if (phien === 'active') {
       const seq = mh.seq++;
       // T5.6: frame_meta ngay trước FRAME_IN trả lời frame_request (websocket.md 4.14)
-      if (reqId) ketNoi.guiJson({ type: 'frame_meta', req_id: reqId, frame_seq: seq, ...qsMeta() });
+      // T5.86: khung mới trả lời observe đầu tiên khớp bộ ba → neo vào seq này (lần lập neo trả 0/0)
+      if (nenLapNeo(qs.neo, yeuCau, boBa())) qs.neo = { seq, thu, ...boBa() };
+      if (reqId) {
+        const meta = qsMeta();
+        ketNoi.guiJson({ type: 'frame_meta', req_id: reqId, frame_seq: seq, ...meta });
+        if (yeuCau?.reason === 'observe') dem.qsTraLoi = { frame_seq: seq, khongDoi: false, ...meta };   // cho smoke
+      // T5.86: khung tự gửi khi đang có neo: frame_meta req_id 0 ngay trước FRAME_IN để brain biết mức đổi so với neo
+      } else if (qs.neo) ketNoi.guiJson({ type: 'frame_meta', req_id: 0, frame_seq: seq, ...qsMeta() });
       const buf = encodeFrameIn(seq, await blob.arrayBuffer(), { width: gui.rong, height: gui.cao, diffBp: doiVoiDaGui * 10000, reason: lyDo, reqId });
-      if (ketNoi.guiKhung(buf)) { dem.khungGui++; mh.daGuiLanNao = true; mh.seqDaGui = seq; }
+      if (ketNoi.guiKhung(buf)) { dem.khungGui++; mh.daGuiLanNao = true; mh.seqDaGui = seq; luuThuSeq(seq, thu); }
+      else if (qs.neo?.seq === seq) qs.neo = null;   // T5.86: khung không tới máy chủ thì không làm neo
     }
     capNhatManHinh(bayGio);
     return true;
@@ -383,6 +399,7 @@ const qs = {
   moc: null, thuTruoc: null, rong: 0, cao: 0,
   lucDoiLon: 0, lucDoiBatKy: null,      // performance.now() của lần đổi ≥1% / đổi bất kỳ gần nhất
   boMo: null, anhUngVien: null,         // ca mở: bộ ba đã gửi candidate mà chưa reset
+  neo: null,                            // T5.86: {seq, thu, source_epoch, baseline_id, revision} — ảnh đã đưa vào LLM
   daGuiBo: new Set(), lucGuiUngVien: -Infinity, yeuCauCho: 0,
 };
 const boBa = () => ({ source_epoch: qs.source_epoch, baseline_id: qs.baseline_id, revision: qs.revision });
@@ -396,12 +413,14 @@ function qsLapMoc(moc = null) {
   qs.moc = moc;
   qs.boMo = null;
   qs.anhUngVien = null;
+  qs.neo = null;            // T5.86: reset hợp lệ / đổi nguồn / bộ ba mới xoá neo
 }
 
 function qsHuy(reason) {
   qs.revision++;
   qs.boMo = null;
   qs.anhUngVien = null;
+  qs.neo = null;
   dem.qsHuy++;
   ketNoi.guiJson({ type: 'observe_invalidate', ...boBa(), reason, t_ms: Date.now() });
 }
@@ -433,7 +452,16 @@ function qsSoDo(bayGio = performance.now()) {
 // Metadata gửi kèm mọi lần trả lời frame_request (frame_meta / frame_unchanged).
 function qsMeta() {
   const { change_bp, tile_max_bp, stable_ms, visual_idle_ms, visible } = qsSoDo();
-  return { ...boBa(), change_bp, tile_max_bp, stable_ms, visual_idle_ms, visible };
+  // T5.86: candidate_ref + mức đổi so với neo (null khi chưa có neo của bộ ba hiện tại)
+  return { ...boBa(), change_bp, tile_max_bp, stable_ms, visual_idle_ms, visible,
+    ...metaNeo(qs.neo, boBa(), qs.thuTruoc, qs.rong, qs.cao, qs.cfg) };
+}
+
+// T5.86: mẫu xám của các khung đã gửi theo seq (để lập neo khi lần trả lời observe đầu là frame_unchanged).
+const thuTheoSeq = new Map();
+function luuThuSeq(seq, thu) {
+  thuTheoSeq.set(seq, thu);
+  while (thuTheoSeq.size > 8) thuTheoSeq.delete(thuTheoSeq.keys().next().value);
 }
 
 // Gọi ở mỗi lần lấy mẫu với ảnh xám thu nhỏ hiện tại.
@@ -450,7 +478,10 @@ function qsMau(thu, rong, cao, bayGio) {
   const onDinh = bayGio - qs.lucDoiLon >= qs.cfg.stable_ms_min && qs.soMauOnDinh >= qs.cfg.stable_samples;
   if (!qs.moc) { if (onDinh) qs.moc = thu; return; }               // mốc chuẩn: không gửi, không gọi model
   if (qs.boMo !== null) {
-    if (qs.anhUngVien && tiLeDoi(thu, qs.anhUngVien) * 10000 >= qs.cfg.stable_delta_bp) qsHuy('changed');
+    // T5.86: huỷ khi đổi NỘI DUNG vượt cổng (800 bp, hoặc 100 bp kèm ô 2500 bp), so với neo; chưa có neo thì so với
+    // mẫu lúc gửi candidate. Con trỏ di chuyển ở dưới cổng nên không huỷ quan sát.
+    const goc = qs.neo?.thu ?? qs.anhUngVien;
+    if (goc && vuotCong(mucDoiSoVoi(thu, goc, rong, cao, qs.cfg), qs.cfg)) qsHuy('changed');
     return;
   }
   if (!onDinh || bayGio - qs.lucGuiUngVien < qs.cfg.candidate_min_gap_ms || qs.daGuiBo.has(khoaBo())) return;
@@ -475,7 +506,7 @@ function qsCauHinh(c) {
   qs.dangCapNhat = false;
   for (const k of Object.keys(qs.cfg)) if (typeof c[k] === 'number') qs.cfg[k] = c[k];
   if (bat && !qs.enabled) qsLapMoc();
-  if (!bat) { qs.boMo = null; qs.anhUngVien = null; }
+  if (!bat) { qs.boMo = null; qs.anhUngVien = null; qs.neo = null; }
   qs.enabled = bat;
   veQuanSat();
 }
@@ -1349,7 +1380,8 @@ const ketNoi = new KetNoi({
           ketNoi.guiJson({ type: 'frame_unavailable', id: m.id, why });
         } else {
           const thu = async (lan) => {
-            const kq = await layMau({ ep: true, ma: REASON.requested, reqId: m.id, khongLoc: !laQuanSat });
+            const kq = await layMau({ ep: true, ma: REASON.requested, reqId: m.id, khongLoc: !laQuanSat,
+              yeuCau: { reason: m.reason, source_epoch: m.source_epoch, baseline_id: m.baseline_id, revision: m.revision } });
             if (kq === 'ban' && lan < 10) { setTimeout(() => thu(lan + 1), 50); return; }
             if (laQuanSat) qs.yeuCauCho = Math.max(0, qs.yeuCauCho - 1);
           };
