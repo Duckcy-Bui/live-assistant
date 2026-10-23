@@ -19,6 +19,10 @@ Chốt ngày 22/10/2026 theo lời chủ dự án: "chốt team agent này… l�
 
 ## 2. Đội hình: 7 agent
 
+Cập nhật **23/10/2026 lúc 16:06**: la-lead, la-voice và la-frontend đã về **Claude Code**, lead ở **w1:pH**. Tiếp tục gửi theo tên agent `la-lead`.
+
+**Kiro là công cụ dự phòng khi Claude hết quota:** có thể chuyển sang `kiro-cli` (`claude-opus-5.5`, effort max) để tiếp tục phần việc được giao. Trước khi chuyển ghi handoff đầy đủ: đang làm gì, hash/bằng chứng đã có, phần còn thiếu, bước tiếp và lệnh kiểm; giữ status ở cây chính. Khi quay lại, **resume đúng phiên Claude cũ**, đọc handoff/commit mới rồi tiếp tục; kiểm có output mới. Vai trò và cặp dự phòng ở bảng giữ nguyên.
+
 | Agent | Vai trò | Sở hữu | Công cụ / model | Dự phòng khi hết quota |
 |---|---|---|---|---|
 | **la-lead** | Điều phối, kiến trúc, review, gộp code, báo cáo chủ dự án, **kiểm tra team mỗi 10 phút** | `docs/architecture.md`, `docs/contracts/`, `TASKS.md`, gộp vào `main` | Claude Code · Opus 5.5 · high | **la-po** làm lead tạm thời |
@@ -66,6 +70,8 @@ Mỗi vòng, la-lead làm 6 việc:
 Lịch kiểm tra có 2 lớp, để không phụ thuộc vào một phiên duy nhất:
 - **Cron trong phiên la-lead** (CronCreate, mỗi 10 phút).
 - **Watchdog chạy nền**: systemd user timer mỗi 10 phút, chạy `ops/watchdog.sh`. Watchdog đọc pane qua herdr và ghi `ops/watchdog.log`. Khi thấy la-lead không kiểm tra quá 20 phút, nó đánh thức la-lead, hoặc nếu la-lead đang hết quota thì đánh thức la-po làm lead tạm thời.
+
+Khi chuyển công cụ có thể dùng timer **tạm thời** `la-lead-nhac.timer`, gọi `ops/lead-remind.sh`, để thay lớp nhắc trong phiên. Timer không phải lịch cố định hoặc dịch vụ sống qua reboot; watchdog vẫn là lớp chính. Không tự bật/tắt timer từ việc sửa tài liệu; lịch kiểm team mỗi 10 phút giữ nguyên.
 
 ### 4.2 Hết quota thì chuyển việc
 - **Nhận biết:** trong output của pane xuất hiện thông báo giới hạn. Mẫu cụ thể: Claude báo "usage limit reached / resets at …", Codex báo "usage limit … try again at …", agy báo "quota" hoặc "exhausted". Watchdog và la-lead dùng cùng danh sách mẫu đặt trong `ops/quota-patterns.txt`.

@@ -88,6 +88,8 @@ Q1–Q8 chính sách đã duyệt ở trên khác các mã Q1–Q7 về giám s�
 | E6 | la-qa | Test, đo đạc, bảo mật | Codex `gpt-6.1-sol`, high (max khi rà bảo mật) | la-frontend |
 | E7 | la-verify | Kiểm thử trên trình duyệt, review chéo, Gemini Live | agy (pane w1:pN), vào làm từ GĐ2 | la-qa |
 
+**Cập nhật 23/10 16:06:** la-lead, la-voice và la-frontend đã về **Claude Code**, lead ở **w1:pH**. `kiro-cli` (`claude-opus-5.5`, effort max) là phương án khi Claude hết quota. Trước khi chuyển, ghi handoff đầy đủ: việc đang làm, hash, phần chưa xong, bước tiếp và lệnh kiểm. Khi quay lại, **resume đúng phiên Claude cũ**, đọc handoff/commit mới và kiểm có output mới. Vai trò, cặp dự phòng và giới hạn công việc giữ nguyên.
+
 ## R. Quy tắc làm việc
 | Mã | Quy tắc |
 |---|---|
@@ -111,6 +113,8 @@ Q1–Q8 chính sách đã duyệt ở trên khác các mã Q1–Q7 về giám s�
 | Q5 | Khi la-po làm lead tạm thời: chỉ điều phối, **không gộp code, không duyệt thiết kế** |
 | Q6 | 2 phút sau giờ reset quota thì đánh thức agent gốc để nó nhận lại việc. Chỉ tính là đã chạy lại khi thấy output mới thật |
 | Q7 | Bật máy lại: `la-team.service` tự mở lại các pane, resume đúng phiên cũ kèm model và effort, rồi bật lại watchdog |
+
+**Nhắc tạm khi chuyển công cụ:** `la-lead-nhac` gọi `ops/lead-remind.sh` để thay lớp nhắc trong phiên khi cần. Đây là timer tạm, không phải cơ chế cố định hoặc dịch vụ sống qua reboot; watchdog vẫn là lớp chính. Lịch kiểm team mỗi 10 phút và các quy tắc Q1–Q7 giữ nguyên.
 
 ## S. An toàn
 | Mã | Quy tắc |
