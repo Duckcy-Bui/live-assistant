@@ -291,3 +291,26 @@ def test_ban_soan_duoc_promote_giu_nhan_luc_speech_start(tmp_path):
     dong = [json.loads(x) for x in next((tmp_path / "logs").glob("turns-*.jsonl")).read_text().splitlines()]
     assert {(d["type"], d["turn"]): d["acceptance"]["card_id"] for d in dong} == {("assistant_done", 1): "R1-A",
                                                                                      ("cost", 1): "R1-A"}
+
+
+def test_du_5_luot_phu_qua_phien_chup_dung_luot_va_log(tmp_path):
+    """Đủ 5 lượt phụ (ui-copy 25): ACK ok, card_turn mang đúng auxiliary_id, log lượt có acceptance kind auxiliary."""
+    s = _phien(tmp_path)
+
+    async def t():
+        for turn, aux in enumerate(AUXILIARY_IDS, start=1):
+            await s.on_card_mark(_mark(f"r-{aux}", kind="auxiliary", card_id=None, auxiliary_id=aux,
+                                       card_attempt_id=f"{aux}-1"))
+            ack = _cua(s, "card_mark_result")[-1]
+            assert ack["request_id"] == f"r-{aux}" and ack["ok"] is True and ack["marker_id"], aux
+            await _noi(s, turn)
+            ct = _cua(s, "card_turn")[-1]
+            assert ct["turn"] == turn and ct["acceptance"]["marker_id"] == ack["marker_id"]
+            assert (ct["acceptance"]["kind"], ct["acceptance"]["card_id"], ct["acceptance"]["auxiliary_id"]) == \
+                ("auxiliary", None, aux)
+            assert s.cards.armed is None
+            await s.send({"type": "assistant_done", "turn": turn})
+    asyncio.run(t())
+    dong = [json.loads(x) for x in next((tmp_path / "logs").glob("turns-*.jsonl")).read_text().splitlines()]
+    assert [(d["turn"], d["acceptance"]["auxiliary_id"], d["acceptance"]["card_attempt_id"]) for d in dong] == \
+        [(i, aux, f"{aux}-1") for i, aux in enumerate(AUXILIARY_IDS, start=1)]

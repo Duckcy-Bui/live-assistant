@@ -80,6 +80,40 @@ test('Xác nhận thẻ gửi card_mark đủ trường; lần đếm theo mã b
   assert.equal(hong.gui[1].card_attempt_id, 'R1-A-2');
 });
 
+test('đủ 5 lượt phụ: card_mark, câu chờ, ACK không lộ tên, card_turn, bản chép; lần đếm riêng từng lượt phụ', () => {
+  const { the, gui } = taoThu();
+  let so = 0;
+  for (const [id, ten] of LUOT_PHU) {
+    // hai lần cho mỗi lượt phụ: lần đếm tăng riêng theo id, không lẫn với thẻ hay lượt phụ khác
+    for (const lan of [1, 2]) {
+      const turn = ++so;
+      const rid = the.xacNhan(`aux:${id}`);
+      assert.deepEqual(gui.at(-1), { type: 'card_mark', request_id: rid, action: 'mark', kind: 'auxiliary', run_id: 'g2-bu-20261023',
+        card_id: null, auxiliary_id: id, card_attempt_id: `${id}-${lan}` }, `${id} lần ${lan}`);
+      assert.equal(chuTrangThai(the, `aux:${id}`, true), `Đang xác nhận lượt phụ ${ten}… Chưa hỏi câu tiếp.`);
+      the.nhanKetQua({ request_id: rid, ok: true, marker_id: `m_${turn}`, code: null });
+      assert.equal(chuCauTiep(the), CHU_DA_DANH_DAU);
+      assert.equal(chuTrangThai(the, '', true), `${CHU_DA_DANH_DAU} (lần ${lan}). Bây giờ hãy hỏi.`);
+      const acc = nhan({ kind: 'auxiliary', card_id: null, auxiliary_id: id, card_attempt_id: `${id}-${lan}`, marker_id: `m_${turn}` });
+      assert.equal(the.nhanLuot(SID, { turn, acceptance: acc }), true, id);
+      assert.equal(the.arm, null);
+      assert.doesNotMatch(chuTrangThai(the, '', true), new RegExp(ten.replace(/[()]/g, '\\$&')));   // không lộ tên sau ACK
+      the.ghiUser(SID, turn, `hỏi ${id}`);
+      the.ghiTroLy(SID, turn, `đáp ${id}`);
+    }
+  }
+  const msg = the.banChep().messages;
+  assert.equal(msg.length, LUOT_PHU.length * 2 * 2);
+  for (const m of msg) {
+    assert.equal(m.acceptance.kind, 'auxiliary');
+    assert.equal(m.acceptance.card_id, null);
+    assert.equal(m.text.split(' ')[1], m.acceptance.auxiliary_id);       // nhãn đúng lượt của nó
+  }
+  // thẻ chính vẫn đếm từ 1 sau các lượt phụ
+  the.xacNhan('card:R1-C');
+  assert.equal(gui.at(-1).card_attempt_id, 'R1-C-1');
+});
+
 test('chưa kết nối hoặc mã buổi sai: không gửi; câu báo đúng ui-copy 25', () => {
   const { the, gui } = taoThu({ ketNoi: false });
   assert.equal(the.xacNhan('card:R1-A'), null);
