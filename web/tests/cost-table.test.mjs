@@ -66,7 +66,7 @@ test('ui-copy 16: engine lạ hiện "Chưa rõ giọng", VieNeu chỉ khi engin
 
 test('T5.57: lượt dùng nguồn LLM dự phòng chỉ khi brain gửi provider_is_fallback=true; CSV có id nguồn và cờ', () => {
   const du = { ...L, provider: 'nguon-b', provider_is_fallback: true, models: ['claude-haiku-4-5', 'model-b'], llm_model: 'model-b' };
-  assert.equal(chuModelHien(du), 'model-b, claude-haiku-4-5 · Nguồn dự phòng');
+  assert.equal(chuModelHien(du), 'model-b, claude-haiku-4-5 · Lượt này dùng nguồn dự phòng');
   assert.equal(chuModelHien({ ...L, provider: 'shopaikey', provider_is_fallback: false }), 'claude-haiku-4-5');
   assert.equal(chuModelHien({ ...L, provider: 'nguon-b' }), 'claude-haiku-4-5');    // thiếu cờ: không tự suy từ id
   const csv = taoCsv([{ turn: 3, last: du, session: 's' }, { turn: 4, last: { ...L, provider: 'shopaikey', provider_is_fallback: false }, session: 's' }], 3250)

@@ -229,6 +229,12 @@ Máy chủ coi như một lượt đã chốt, và trả `user_text` với `fina
   - `deferred`: các câu TTS bị hoãn (T4.10 của la-voice). Trang không hiển thị gì riêng.
   - `failed_segs`: danh sách `seg` voice xác định là **không có âm thanh**. Khác rỗng thì trang giữ nguyên chữ đã stream (để người dùng còn đọc được) và hiện câu ui-copy mục 5: "Chưa phát được giọng đọc. Bạn vẫn có thể đọc câu trả lời bên dưới."
   - Trang bỏ qua mọi trường không biết của `assistant_done`.
+- Nguồn LLM của lượt (T5.57; chỉ gửi khi bật `[brain.fallback_provider]`, cùng nghĩa với `cost.last` ở mục 4.8):
+  - `answered_provider`: id nguồn của attempt thắng, tức attempt đã tạo câu trả lời; `null` nếu không có câu trả lời.
+  - `answered_provider_is_fallback`: `true` khi câu trả lời do nguồn dự phòng tạo; `false` khi do nguồn chính; `null` khi không có câu trả lời.
+  - `fallback_tried`: lượt đã bắt đầu thử nguồn dự phòng hay chưa.
+  - `fallback_provider_name`: tên được phép hiện, hoặc `null`.
+  - Trang (ui-copy 23): mục Model trên thanh trạng thái ghi "Nguồn của lượt vừa rồi: {tên} (dự phòng)" khi `answered_provider_is_fallback === true`. Ghi "Lượt vừa rồi đã thử nguồn dự phòng[: {tên}]" khi `fallback_tried === true` mà lượt không có câu trả lời (`answered_provider === null`). Nguồn chính trả lời sau khi đã thử dự phòng thì không ghi gì thêm.
 - `interrupted: true` khi bị nói chen, bị huỷ câu trả lời hoặc dừng phiên. Khi đó `text` chỉ gồm phần mà người dùng **đã nghe** (tính theo `tts_state`). Phần này cũng là phần máy chủ lưu vào lịch sử hội thoại.
 - `timing` dùng tên mốc L-14, đều theo **đồng hồ máy chủ**. Mốc nào chưa có thì để `null`. `tts_first_byte_ms` là lúc tầng /ws ghi gói TTS_OUT đầu tiên của lượt xuống socket. Độ trễ cảm nhận theo L-14b do la-qa tính, không tính ở đây.
 
@@ -341,13 +347,17 @@ Nếu trang nhận gói TTS_OUT mà chưa thấy `tts_start` của câu đó, tr
 - **`total_vnd` = `llm_vnd` + `tts_vnd`.** **`discarded_vnd`:** chỉ tiền (LLM + TTS) của **bản soạn không được promote**. Hedge thua trong bản đã promote **không** tính vào đây; tiền đó đã nằm trong `llm_vnd`. `discarded_vnd` là **phần con** đã nằm trong `llm_vnd`/`tts_vnd`/`total_vnd`, **không cộng thêm lần hai**.
 - **`tts_text_sent`:** `true` khi lượt đã mở ít nhất một request TTS của shop (hedge 1,0 s hoặc tầng sau), tức chữ câu trả lời đã gửi ra ngoài, **kể cả khi VieNeu thắng sau đó** (L-37, ui-copy mục 13). Brain đặt từ `voice.notice code=tts_text_sent` theo `turn_id`/`tts_request_id`; giữ cả trong `rows`. Chỉ là metadata, không phải bằng chứng phí shop. Trang: lần đầu thấy `true` ở `last` thì báo "Đã gửi chữ câu trả lời sang dịch vụ đọc dự phòng của shop." (không báo lại khi dựng bảng từ `rows`), ô TTS thêm "· Đã gửi chữ sang dịch vụ đọc của shop", dòng có `data-tts-text-sent`, CSV cột `da_gui_chu_giong_shop`.
 - **`tts_by_engine`:** tiền TTS theo engine. Khoá `unknown` (nếu có) tạm chứa tiền **giữ chỗ** của TTS chưa có sự kiện engine; trang hiện "(chưa xác định)", không coi là 0.
-- **Nguồn LLM (T5.57, quyết định la-lead 13:19; brain gửi, chỉ khi `[brain.fallback_provider].enabled = true`):**
-  - `provider`: id nguồn đã cho ra câu trả lời của lượt (attempt thắng của bản được promote). `"shopaikey"` là nguồn chính; id khác là nguồn dự phòng. Có thể là `null` khi lượt chưa có câu trả lời.
-  - `provider_is_fallback`: `true` khi câu trả lời của lượt đến từ nguồn dự phòng, `false` khi từ nguồn chính, `null` khi chưa rõ. Trang chỉ dựa vào cờ này, không tự so id với `"shopaikey"`.
-  - `llm_by_provider`: tiền LLM theo nguồn, `{id: vnd}`. Đây là phần phân rã của `llm_vnd`, không cộng thêm vào tổng.
-  - `llm_attempts[].provider`: id nguồn của từng lần gọi.
-  - Cờ tắt (mặc định): brain không gửi `provider_is_fallback`. Thiếu trường thì trang coi như không có thông tin nguồn và không hiện gì thêm.
-  - Trang: `provider_is_fallback === true` thì dòng của lượt trong bảng tiền ghi rõ lượt này dùng nguồn dự phòng (`tr[data-nguon-du-phong]`). Mục Model trên thanh trạng thái cũng ghi điều đó cho lượt vừa rồi. CSV có cột `nguon_llm` (id) và `nguon_du_phong` (`true`/`false`/trống). Câu chữ do la-po chốt.
+- **Nguồn LLM (T5.57; quyết định la-lead 13:19/13:23/13:24, câu chữ ui-copy mục 23; chốt tên với la-brain):**
+  - Luôn có, kể cả khi cờ tắt (metadata phân tiền, KHÔNG phải bằng chứng nguồn nào tạo câu trả lời):
+    - `llm_attempts[].provider`: id nguồn của từng lần gọi (`"shopaikey"` là nguồn chính; `"unknown"` nếu thiếu);
+    - `llm_by_provider`: `{id: {"vnd", "requests", "estimated", "unknown"}}`. Đây là phần phân rã của `llm_vnd`, gồm cả bản soạn bị bỏ và lần gọi lỗi. Không cộng thêm vào tổng.
+  - Chỉ gửi khi `[brain.fallback_provider].enabled = true`; cờ tắt thì không có các khoá này:
+    - `provider`: id nguồn của attempt THẮNG, tức attempt đã tạo câu trả lời của lượt; `null` khi lượt không có câu trả lời;
+    - `provider_is_fallback`: `true` khi attempt thắng thuộc nguồn dự phòng, `false` khi thuộc nguồn chính, `null` khi không có câu trả lời. Lượt thử dự phòng mà thất bại thì không phải `true`;
+    - `fallback_tried`: `true` khi lượt đã bắt đầu ít nhất một attempt ở nguồn dự phòng (đã giữ chỗ và gửi), kể cả khi attempt đó lỗi hoặc bản soạn bị bỏ;
+    - `fallback_provider_name`: tên nguồn dự phòng máy chủ cho phép hiển thị (từ config đã duyệt), hoặc `null`. Không phải tên model, nhóm giá, đường dẫn key hay URL. Mã thử nghiệm như `fixture_backup` thì là `null`.
+  - Trang chỉ dựa vào các cờ trên, không tự suy từ id, từ model hay từ `llm_by_provider`. Thiếu khoá thì không hiện gì thêm.
+  - Bảng tiền: `provider_is_fallback === true` thì cột Model thêm "· Lượt này dùng nguồn dự phòng" và dòng có `tr[data-nguon-du-phong]`. CSV có cột `nguon_llm` (`provider`) và `nguon_du_phong` (`provider_is_fallback`).
 - **Credit:** trang luôn tính `total_vnd / credit_to_vnd` (và tổng phiên/ngày/giờ cũng vậy), **không** dùng `credit_usd` trong event làm tỷ giá. Không có `credit_to_vnd` thì hiện "Chưa quy đổi được credit".
 - **`estimated` / `unknown`:** cờ của lượt. `unknown = true` nghĩa là còn khoản chưa xác định; số đó **không** phải 0.
 - **`completed`:** `true` khi lượt đã `assistant_done` hoặc lệnh điều khiển đã xong. **Không** bảo đảm tiền đã đối soát: TTS hoặc drain LLM đến muộn vẫn upsert lượt đó, có thể kèm `unknown`. `false` khi lượt chưa có kết quả cuối (vd bản soạn bị bỏ trước final: vẫn có tiền, vẫn cộng phiên).
@@ -382,7 +392,7 @@ Gồm tối đa 20 lượt gần nhất. Trang vẽ lại khung chữ từ danh 
 |---|---|---|
 | `budget_80` | warn | Tiền ngày đạt 80% |
 | `budget_100` | error | Chạm trần. Brain thật không gửi `state budget_paused` (chỉ bản giả gửi). Câu báo 0đ vẫn đọc bằng giọng trong máy (L-47) |
-| `llm_provider_fallback` | warn | T5.57 (brain gửi, chỉ khi bật `[brain.fallback_provider]`): nguồn LLM chính lỗi, lượt đang thử nguồn dự phòng. Mỗi phiên tối đa một lần mỗi `notice_interval_s` (≥60 s), nên đây chỉ là báo thoáng qua; dấu hiệu theo từng lượt nằm ở `cost.last.provider_is_fallback` (mục 4.8). Câu chữ ui-copy |
+| `llm_provider_fallback` | warn | T5.57 (brain gửi, chỉ khi bật `[brain.fallback_provider]`): nguồn LLM chính lỗi, lượt đã BẮT ĐẦU thử nguồn dự phòng. Có thêm `turn`, `provider` (id) và `provider_name` (tên được phép hiện, hoặc `null`). Mỗi phiên tối đa một lần mỗi `notice_interval_s` (≥60 s). Dấu theo lượt không dựa vào notice này mà dựa vào `assistant_done`/`cost.last` (mục 4.6, 4.8). Câu chữ ui-copy 23 |
 | `provider_error` | error | Gọi model hoặc TTS lỗi hẳn ở lượt này |
 | `stt_dropped` | info | Bỏ một lượt vì Whisper không tin cậy |
 | `tts_fallback` | warn | TTS chuyển sang Gemini (L-12). Tầng /ws tạo từ `voice.notice provider_fallback`. `provider_fallback` chỉ là tên sự kiện nội bộ của voice, không bao giờ gửi lên trang |

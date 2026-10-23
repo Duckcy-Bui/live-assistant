@@ -1,7 +1,7 @@
 // T5.44: cảnh báo trần tiền ngày và chữ mục "Model" ở thanh trạng thái.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from '../canh-bao-tien.js';
+import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from '../canh-bao-tien.js';
 
 test('mức theo tiền hôm nay: dưới 80% không báo; từ 80% là gần trần; bằng trần là chạm (như ledger của brain)', () => {
   assert.equal(mucTheoChiPhi({ today: 15999, day_cap: 20000 }), null);
@@ -48,10 +48,18 @@ test('chữ model (ui-copy 20): theo cài đặt; lượt vừa rồi khác mode
   assert.equal(chuModel(null, null, ten), 'Theo cấu hình máy chủ');
 });
 
-test('T5.57: lượt vừa rồi dùng nguồn dự phòng thì mục Model ghi rõ, kể cả khi tên model không có trong danh sách', () => {
-  const haiku = { id: 'claude-haiku-4-5-20251001', name: 'Haiku 4.5' };
-  const ten = (id) => ({ 'claude-haiku-4-5-20251001': 'Haiku 4.5' }[id] ?? null);
-  assert.equal(chuModel(haiku, 'model-b', ten, true), 'Theo cài đặt: Haiku 4.5 (lượt vừa rồi: nguồn dự phòng)');
-  assert.equal(chuModel(null, 'model-b', ten, true), 'Lượt vừa rồi: nguồn dự phòng');
-  assert.equal(chuModel(haiku, 'model-b', ten, false), 'Theo cài đặt: Haiku 4.5');
+test('T5.57 (ui-copy 23): câu nguồn dự phòng trong mục Model theo lượt thực tế', () => {
+  assert.equal(chuNguonDuPhong({ turn: 5, name: 'Nguồn B' }, null), 'Đang thử nguồn dự phòng: Nguồn B');
+  assert.equal(chuNguonDuPhong({ turn: 5, name: null }, null), 'Đang thử nguồn dự phòng');
+  assert.equal(chuNguonDuPhong(null, { answeredFallback: true, tried: true, answered: true, name: 'Nguồn B' }),
+    'Nguồn của lượt vừa rồi: Nguồn B (dự phòng)');
+  assert.equal(chuNguonDuPhong(null, { answeredFallback: true, tried: true, answered: true, name: null }),
+    'Nguồn của lượt vừa rồi: nguồn dự phòng');
+  assert.equal(chuNguonDuPhong(null, { answeredFallback: false, tried: true, answered: false, name: 'Nguồn B' }),
+    'Lượt vừa rồi đã thử nguồn dự phòng: Nguồn B');
+  assert.equal(chuNguonDuPhong(null, { answeredFallback: false, tried: true, answered: false, name: null }),
+    'Lượt vừa rồi đã thử nguồn dự phòng');
+  // đã thử dự phòng nhưng nguồn chính trả lời (bản soạn dự phòng bị bỏ): không ghi gì
+  assert.equal(chuNguonDuPhong(null, { answeredFallback: false, tried: true, answered: true, name: 'Nguồn B' }), '');
+  assert.equal(chuNguonDuPhong(null, null), '');          // lượt thường / cờ tắt
 });

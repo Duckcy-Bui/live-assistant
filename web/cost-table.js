@@ -43,9 +43,9 @@ export function chuModel(last) {
   return ds.length ? ds.join(', ') : '–';
 }
 
-// T5.57 (websocket.md 4.8): lượt có câu trả lời từ nguồn LLM dự phòng. Chỉ dựa vào cờ brain gửi; thiếu thì không ghi.
-// Câu chữ nháp, chờ la-po chốt.
-export const CHU_DU_PHONG = 'Nguồn dự phòng';
+// T5.57 (websocket.md 4.8, ui-copy 23): câu trả lời của lượt do nguồn LLM dự phòng tạo (attempt thắng). Chỉ dựa vào
+// cờ brain gửi; thiếu thì không ghi. Lượt chỉ thử dự phòng mà không thắng thì không gắn dấu này.
+export const CHU_DU_PHONG = 'Lượt này dùng nguồn dự phòng';
 export const laDuPhong = (last) => last?.provider_is_fallback === true;
 export function chuModelHien(last) {
   return chuModel(last) + (laDuPhong(last) ? ` · ${CHU_DU_PHONG}` : '');

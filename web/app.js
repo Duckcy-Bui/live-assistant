@@ -11,7 +11,7 @@ import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-
 import { taoCaiDat } from './settings.js';
 import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
-import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel } from './canh-bao-tien.js';
+import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
@@ -781,7 +781,10 @@ const thongTinLuot = new Map();         // turn → {think_hard, draft, answered
 let chiPhiCuoi = null;
 let mucTranThongBao = null;
 let modelCuoi = null;                   // cost.last.llm_model của lượt gần nhất
-let duPhongCuoi = false;                // T5.57: cost.last.provider_is_fallback của lượt gần nhất
+// T5.57: nguồn trả lời dự phòng. dangThu: {turn, name} từ notice llm_provider_fallback của lượt chưa xong;
+// nguonCuoi: trường nguồn trong assistant_done của lượt vừa rồi (null với lượt thường hoặc khi cờ tắt).
+let nguonDangThu = null;
+let nguonCuoi = null;
 
 function mucTranHienTai() {
   return mucCaoNhat(mucTheoChiPhi(chiPhiCuoi), mucTranThongBao, trangThaiXuLy === 'budget_paused' ? 'cham' : null);
@@ -794,7 +797,8 @@ function veTranTien() {
 }
 
 function veModel() {
-  $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel, duPhongCuoi);
+  const them = chuNguonDuPhong(nguonDangThu, nguonCuoi);
+  $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel) + (them ? ` · ${them}` : '');
 }
 
 function veXuLy() {
@@ -834,6 +838,8 @@ function veXuLy() {
 // Câu chữ cho notice theo code (ui-copy mục 4–5; budget_80/100 theo mục 16).
 const CAU_THONG_BAO = {
   budget_80: CAU_TRAN.gan,
+  // ui-copy 23 (T5.57)
+  llm_provider_fallback: 'Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung.',
   budget_100: CAU_TRAN.cham,
   budget_insufficient: 'Ngân sách còn lại chưa đủ cho lần gọi tiếp theo. Phiên vẫn bật, chưa thể trả lời.',
   budget_unknown: 'Chưa xác nhận được ngân sách còn lại của cả team. Phiên vẫn bật, tạm ngừng gọi API trả tiền.',
@@ -959,6 +965,8 @@ function dongHoiThoai(turn, vai) {
 function datLaiTheoPhienMoi() {
   player.datLai();
   thongTinLuot.clear();
+  nguonDangThu = null;   // T5.57: số lượt đánh lại từ 1, không giữ dấu nguồn của phiên cũ
+  nguonCuoi = null;
   luotHienTai = null;
   tamThoi = null;
   anDemNguoc();
@@ -1159,6 +1167,13 @@ const ketNoi = new KetNoi({
       case 'assistant_done': {
         dem.xong++;
         bangTien.xongLuot(m.turn);
+        // T5.57: nguồn của lượt vừa xong; lượt thường (không có trường nguồn) xoá dấu cũ, không mang sang.
+        if (nguonDangThu?.turn === m.turn) nguonDangThu = null;
+        nguonCuoi = 'fallback_tried' in m || 'answered_provider_is_fallback' in m
+          ? { answeredFallback: m.answered_provider_is_fallback === true, tried: m.fallback_tried === true,
+            answered: typeof m.answered_provider === 'string', name: m.fallback_provider_name ?? null }
+          : null;
+        veModel();
         if (m.interrupted) dem.biNgat++;
         const el = dongHoiThoai(m.turn, 'assistant');
         // text = phần đã nghe. Có câu không phát được tiếng (failed_segs) thì giữ chữ đã stream để còn đọc.
@@ -1219,7 +1234,6 @@ const ketNoi = new KetNoi({
         chiPhiCuoi = m;
         mucTranThongBao = null;
         if (typeof m.last?.llm_model === 'string') modelCuoi = m.last.llm_model;
-        if (m.last) duPhongCuoi = m.last.provider_is_fallback === true;
         veTranTien();
         veModel();
         dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };
@@ -1237,6 +1251,10 @@ const ketNoi = new KetNoi({
         const chu = cauThongBao(m);
         thongBao(chu);
         dem.notice = [...(dem.notice ?? []), m.code].slice(-20);
+        if (m.code === 'llm_provider_fallback' && typeof m.turn === 'number') {
+          nguonDangThu = { turn: m.turn, name: m.provider_name ?? null };
+          veModel();
+        }
         if (mucTheoThongBao(m.code)) {
           mucTranThongBao = mucCaoNhat(mucTranThongBao, mucTheoThongBao(m.code));
           veXuLy();
