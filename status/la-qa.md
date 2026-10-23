@@ -358,3 +358,5 @@
 - 2026-10-23T21:18:58+07:00 START reviewT1.1echo pin4f2587bd3ecbed3ed51b575f93dd60b49ab9159f theo lead21:18: CPUfixture/unitliênquan,riêngtưtext/dedup/mốc/tỉlệ. KhôngGPU/API/cổng/Firefox/thiếtbị/worker. UIla-ui-2giữbàngiao.
 
 - 2026-10-23T21:30:18+07:00 BLOCKED T1.1echoR5symlink:8e6e895a340006027c335d36ac95dea779f6525c report,superset4485ebfR1–R4đóng/10unitPASS0,21s;tracepathsymlinktargetbịchmod+appendtrongownfixture,đãbáolead/voice,chờhashsửa. KhôngGPU/API/runtime.
+
+- 2026-10-23T21:33:39+07:00 T1.1R5đíchkhépnguồn+12unit697PASS0,21s,còn2edgeI/O:mkdirexceptionlàmstartupthrow/FIFOopenblocktrướcfstat.Đãbáolead+voice,probeownCPUonly/childunder2sđãdọn,chờhashsửa.

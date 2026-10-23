@@ -518,3 +518,4 @@
 - 21:31 GỘP la-ui-2 9b55397 (14 commit) + po 4778f11/edc50ab/429dc0a → main fb58361; CPU lead đạt hết. T1.1 R5 697609a → qa kiểm lại.
 - 21:31 frontend: rebase T5.86 nhánh mới (gộp sau bù); cho dọn worktree đã gộp (sạch + git cherry không '+', không --force, giữ nhánh).
 - 21:33 qa 697609a: R5 khép; 2 edge (mkdir PermissionError làm throw, FIFO chặn open) → voice sửa O_NONBLOCK + bắt OSError.
+- 21:35 cron: po rảnh → rà trạng thái TASKS.md; còn lại đang chạy.
