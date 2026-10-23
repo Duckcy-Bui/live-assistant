@@ -559,3 +559,4 @@
 - 22:29 A1: máy chỉ JRE 21 → lead chọn Temurin JDK 21 ~/Android/jdk-21 (không sudo, kiểm SHA256). SDK 485 MB xong; ~/.gradle 781 MB.
 - 22:32 qa T5.70: thêm P2-PIN2 (verify_pins bỏ code lõi) → brain cùng P2 Ctrl+C. Chủ dự án cắm A06: lsusb 04e8:6860 MTP, adb chưa thấy → USB debugging chưa bật.
 - 22:33 frontend A1 la-android cfb7c07 (APK debug 22 MB, minSdk34/target35, không quyền mạng); công cụ ~2,1 GB. Lead đọc doc-may.sh: chỉ đọc. Chờ chủ dự án bật USB debugging.
+- 22:35 brain T5.70 6558e86 sửa P2 Ctrl+C (pipe) + PIN2 (ghim code) → qa kiểm lại.
