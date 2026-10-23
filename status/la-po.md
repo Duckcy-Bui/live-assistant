@@ -266,3 +266,11 @@
 
 - 2026-10-23 15:38:10 +0700 — XONG nháp lead 15:34: 4e45298a30faca545e153744f4dc860c02e62271, chỉ g2-retake bước 11/g2-result mục 8 theo 523f4e6. Dừng phiên → giữ máy chủ sống → T5.89 chứng minh pending rỗng/reserved 0 cả buổi → shutdown sạch → usage-after/ledger; từng request unknown, recovered-known riêng. Ghi “lệnh T5.89 chưa có”, chờ QA. Diffcheck đạt/worktree sạch, mọi số mới UNRUN/buổi cũ nguyên; 0đ.
 - 2026-10-23 15:38:10 +0700 — CHỜ đầu vào: lệnh/hash T5.89 và hash frontend T5.83 để điền lệnh/soát chữ ui-copy 25; chưa chạy hoặc review WIP.
+
+- 2026-10-23 15:42:49 +0700 — BẮT ĐẦU docs lead 15:41: sửa mô tả công cụ/pane ở PROJECT-RULES bảng E/TEAM-PLAN mục 2, Q2/mục 4.1 nhắc lead bằng watchdog + timer tạm la-lead-nhac. Không đổi quy tắc, không chạy/chỉnh timer/service. Soát chữ T5.83 vẫn chờ hash; 0đ.
+
+- 2026-10-23 15:43:50 +0700 — XONG docs lead 15:41: 3757abbe1b54a6f4151cb75ac5e8042911166744, chỉ PROJECT-RULES.md bảng E/Q2 và TEAM-PLAN.md mục 2/4.1. Ba agent dùng kiro-cli claude-opus-5.5 effort max từ 14:53, lead w3:p8; w1:pH là phiên cũ. Watchdog + timer tạm la-lead-nhac thay cron. Chỉ mô tả, không đổi quy tắc/key/thiết lập hoặc chạy service/timer; diffcheck đạt, worktree sạch,0đ.
+
+- 2026-10-23 16:00:31 +0700 — BẮT ĐẦU cập nhật docs theo bàn giao QA T5.89 90d086b71688cb12e9d769db399ff725a13fc306: đọc README, điền lệnh mẫu và exit/scope/7 nhóm lý do; chưa chạy tool trên nguồn thật hoặc coi đã gộp. Soát chữ T5.83 vẫn chờ hash frontend. 0đ.
+
+- 2026-10-23 16:02:51 +0700 — XONG cập nhật lệnh QA T5.89: 8ae9866910fb1076f6edf614ec85bce673616079, chỉ g2-retake bước 11/g2-result mục 8. Theo README90d086b: lệnh snapshot/SHA/SID/since/cohort, exit0 sạch ở snapshot/3BLOCKED/2invalid, 7 nhóm lý do, NULL UNASSIGNED chặn, trước baseline riêng. Thay placeholder cũ, vẫn chờ lead gộp/kiểm trước dùng. Số mới UNRUN/buổi cũ nguyên; diffcheck đạt/worktree sạch, 0đ, không chạy tool/test/API/app/GPU/Firefox.

@@ -208,3 +208,4 @@
 2026-10-23 15:30 bắt đầu review chéo T5.86 phần brain 493c865 (nhánh la-brain-observe-cursor), CPU worktree tạm
 2026-10-23 15:38 review T5.86 brain 493c865 xong: ĐẠT, cao 0 vừa 0 thấp 3 (app OBS_META làm rơi 3 trường mới nên khung con trỏ vẫn bị bỏ tới khi frontend ghép; brain chưa so frame_seq; thiếu 3 ca test nhỏ). note 43+35 subtest, brain 356+319, app observe 6; đã báo la-lead và la-brain. Chờ việc tiếp
 2026-10-23 15:40 bắt đầu kiểm lại bản sửa T5.85 9596b5d (la-brain, nhánh la-brain-t5.85-g2, cờ bật cho G2 bù) theo 4 điểm thấp đã báo 15:29; CPU worktree tạm
+2026-10-23 16:06 về lại phiên Claude (la-lead 16:06); làm tiếp kiểm lại T5.85 9596b5d (dở từ 15:40)

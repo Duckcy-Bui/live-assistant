@@ -285,3 +285,5 @@
 2026-10-23T15:32:25+07:00 — Xong review T5.85 phần đo db259341082b8511971cc145051976296b11711f:0cao/2vừa/1thấp; detached19PASS+6subtest0,98s, counterexample diff bằngdictgiả; đã báo lead/brain. T5.88 b91db05 đã gộp8d78105. Không API/GPU/DBthật/runtime.
 
 2026-10-23T15:35:00+07:00 — Bắt đầu T5.89: CLI cổng sạch và phân nhóm unknown theo phiên/ID, ledger RO + trace pin, fixture/OFFLINE_GUARD. Không sửa shop_usage.py, không API/GPU/app.
+
+2026-10-23T15:59:25+07:00 — T5.89 xong phần QA/chờreview: 90d086b71688cb12e9d769db399ff725a13fc306;37testCPU PASS0,078s, ledgerRO/WAL/hash/NULLcohort/scope/unknown1ID/deadlinemetadata. Đãgửi lead/POhash+lệnhmẫu; khôngnguồnthật/API/GPU.

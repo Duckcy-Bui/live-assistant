@@ -1,6 +1,26 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 15:38:10 +0700.
+Cập nhật: 2026-10-23 16:02:51 +0700.
+
+## Đã điền lệnh T5.89 theo hash QA
+
+- Hash thật **8ae9866910fb1076f6edf614ec85bce673616079**, chỉ g2-retake.md bước 11/g2-result.md mục 8. Nguồn đọc **90d086b71688cb12e9d769db399ff725a13fc306:bench/T5.89-README.md**. Thay các placeholder chưa có lệnh; không khẳng định công cụ đã gộp hoặc đã chạy nguồn thật.
+- Lệnh mẫu nguyên từ QA: .venv/bin/python -m bench.drain_check, ledger cố định, trace/turn-log/SHA/SID/since từ đúng buổi, output0600 mới. Đứng cây chính sau lead gộp/kiểm; nhiều SID/file lặp đúng cặp; cohort confirmed/SHA thêm cùng lệnh khi cần TTS/NULL. Không tự chạy lệnh hoặc đọc DB/log thật.
+- Exit0+CLEAN_AT_SNAPSHOT là cổng đúng snapshot, không chứng minh shop/G2-03; exit3 giữ report và kiểm lại với snapshot/hash/output mới; exit2 chưa có kết luận. Reserved trước baseline liệt kê không chặn buổi mới; NULL chưa gán vẫn tính tổng/chặn. Logical SHA ledger đọc cả WAL, không hash mỗi file DB.
+- Mục8 đủ 7 reason header_timeout/pool_full/idle_30s/drain_90s/other/missing/pending. Unknown_by_reason chỉ status unknown; request_by_reason có known/pending/missing. Recovered-known cần settle+usage+discard; hạn header metadata trực tiếp hoặc deadline_unknown. Số kết quả vẫn UNRUN, buổi cũ nguyên.
+- Đã đọc soát và git diff --cached --check, worktree sạch; 0đ, không tool/test/API/app/GPU/Firefox. Tiếp báo lead/QA hash8ae9866; **soát chữ T5.83 vẫn chờ hash frontend**, chưa review WIP. T5.85 bật/tắt vẫn đợi bản chạy thực. Lệnh kiểm docs: git show --check 8ae9866.
+
+## Đang điền lệnh T5.89 từ QA
+
+- Đã nhận **90d086b71688cb12e9d769db399ff725a13fc306**, đọc bench/T5.89-README.md. Đang cập nhật g2-retake bước 11/g2-result mục 8: lệnh QA bàn giao, điều kiện main sau gộp, exit0/3/2 và cổng chỉ đúng snapshot, scope/SID/baseline/UNASSIGNED, 7 nhóm reason.
+- Không chạy lệnh, đọc ledger/log/hội thoại thật hoặc chụp usage; 37 test PASS là số QA báo, không chạy lại. Soát chữ T5.83 vẫn chờ frontend gửi hash. Tiếp: hoàn tất hai docs, git diff --check và commit riêng, báo lead/QA.
+
+## Mô tả công cụ/pane và nhắc lead đã cập nhật
+
+- Hash thật **3757abbe1b54a6f4151cb75ac5e8042911166744**, chỉ PROJECT-RULES.md E1/E3/E5/Q2 và TEAM-PLAN.md mục 2/4.1. Đúng kiro-cli/claude-opus-5.5/effort max từ 23/10 14:53; lead w3:p8, w1:pH là phiên Claude cũ không còn lead. Các agent/cặp dự phòng/quy tắc khác nguyên.
+- Q2/mục 4.1 mô tả watchdog systemd + timer tạm la-lead-nhac/ops/lead-remind.sh thay cron trong phiên Claude cũ. Đọc script cây chính để đối chiếu điều kiện nhắc quá 12 phút; không chạy hoặc thay timer/script. Lịch kiểm team 10 phút giữ nguyên.
+- Diff commit chỉ các dòng mô tả yêu cầu; không đổi dòng key, trần/quy tắc hay runtime. Chỉ cherry-pick hash này, không merge toàn nhánh. git diff --cached --check đạt, worktree sạch,0đ; không test/app/API/GPU/Firefox/service.
+- **Còn chờ:** frontend gửi hash T5.83 để soát chữ ui-copy 25; QA gửi lệnh/hash T5.89 để thay placeholder “lệnh T5.89 chưa có”. Hai việc này chưa hoàn tất, không review WIP/tự suy CLI. Các hash nháp4e45298 và khung ed8dd9b đã lên main theo lead. Tiếp gửi lead3757abb rồi chờ đầu vào; lệnh kiểmdocs: git show --check 3757abb.
 
 ## Nháp cổng sạch T5.89 và bảng từng request đã xong
 

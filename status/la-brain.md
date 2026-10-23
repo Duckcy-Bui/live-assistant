@@ -242,3 +242,5 @@
 - 2026-10-23T15:31:04+07:00 — T5.87 FIX review3193e1e (trên562b90e): Kiro agent_session=null, kiểm lock PID/cwd hoặc argv resume lúc vừa mở; 94test+25subtest CPU PASS0,40s. Không kiểm pane/runtime thật.
 
 - 2026-10-23T15:39:49+07:00 — DONE ứng viên T5.85 9596b5d từmain523f4e6: collecttrue riêng ứng viên, telemetry hạn thực, schema/race8s/QA checklist; 42test+50sub PASS, off13/13. Chưa gộp/GO/API. Tiếp sửa T5.87 review3.
+
+- 2026-10-23T15:44:56+07:00 — DONE sửa T5.87 review15:33:4492752 trên3193e1e+562b90e, chọnCLI rootppid=shell_pid với2CLIforeground, --check-live chỉđọc. 100test+25sub PASS0,45s; chưa chạycheck-live thật/reboot, lead lấy bằng chứng. Nhánh sạch; T5.85 ứng viên9596b5d đãgửiriêng.

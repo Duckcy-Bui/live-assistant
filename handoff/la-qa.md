@@ -504,3 +504,17 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Testpin19+6subPASS0,98s (test_late_headers,test_after_text_deadline,test_drain_notice) OFFLINE_GUARD/CUDA_VISIBLE_DEVICES rỗng; ManualTimers/MockTransport,keyfixture. Counterexamples2dict giả,khôngsnapshot/GET/key/DB thật. Chỉdocsreview,khôngsửacodebrain/voice/ledger/runner.
 - T5.88 fixb91db05e24a6a4571c741ade8a2a192085bf2aec đãleadgộp8d78105,leadxácnhận649test+44subtestPASS. Khôngcầnchạylạitoànbộ.
 - Đãgửi hashreviewthật từgitrevparse cholalead/labrain, đọcqueuedpromptkhônggửitrùng. Bướctiếp lead reviewdoc/chốtgatepipelineđotrướcG2bù; T5.83 vẫnownerfrontend. QAkhôngtựbậtflag/mởbuổi/API/GPU; chờviệcmới hoặcnguồnđượcphép.
+
+## 2026-10-23T15:46:01+07:00 — T5.89 đang triển khai
+- Đãmergeapprovedmain523f4e6, cóT5.85 cờtắt. bench/drain_check.py mới chưacommit; khôngsửashop_usage/brain. CLI ledgerROtransaction+traceSHA/turnlogSHA/cohortSHA, scopeusagebeforetheorequest_clock.wall, oldreservedliệtkêkhôngchặn.
+- Lead15:36chốtbucketSIDtrực tiếp; NULLlấycost.last.llm_attempts từturnlog, TTS/NULLcònthiếumanifestcohortconfirmed, UNASSIGNEDkhôngbỏtiền/chặncổngnếuthiếuchứngcứ. Nguồntimekhôngcógiữtrongphạm vi bảo thủ.
+- Lead15:41chốtđọcmetadata trace mới collect_header/effective_header_timeout_s của9596b5d (chưa gộp), khôngđoánthờihạn. Đangthêmfixture/Testbaoquátpending/missing/unknown/recovered-known/dedup/conflicts/WALRO. ChưachạytooltrênDB/logthật, API/GPU/app0.
+- WIPdeadline16:04 (taskbắtđầu15:34);handoffcậpnhậttrước16:00. Bướctiếpviếttest/docs/CLImẫuchola-po, commit/hashgitrevparse.
+
+## 2026-10-23T15:59:25+07:00 — T5.89 bàn giao 90d086b71688cb12e9d769db399ff725a13fc306
+- Code bench/drain_check.py; docs/lệnh mẫu bench/T5.89-README.md; tests/test_drain_check.py; tests/fixtures/drain-check/6filegiả cóSHA. Commitriêngđãgitrevparsexácminh,khôngplaceholder. Tracked sạch, .scratch untracked ownedcũgiữ.
+- Mộtlệnh -m bench.drain_check --ledger DB --trace SNAP --trace-sha256 SHA --turn-log SNAP --turn-log-sha256 SHA --session-id SID --since ISO_USAGE_BEFORE --out NEW.json. Nhiềuphiên/filelặpflags; cohortphụconfirmed+SHA chờnguồnIDTTS/NULLđãxácminh. Khôngsửashop_usage.py/brain/voice.
+- GateCLEAN_AT_SNAPSHOT exit0 khi pending[]/reserved0/khôngUNASSIGNEDhoặcthiếuchứngcứ; BLOCKEDexit3/invalidexit2. LedgerROmode/query_only/transactionkhôngimmutableđểđọcWAL; logicalsnapshotSHA+giờquerycheck+sourcehash. NULLkhôngbỏtiền; mappingbucketSID→turnlogLLMIDs→cohortTTS. request_clock.wallso baseline, oldreservedliệtkêkhôngchặn; thiếuclockincludebảothủ, mốcđúngbaselineincluded. ThiếugáncảknowncũngkhôngtựcoilàđủphạmviSID.
+- M2unknownchuẩn7nhóm,1ID1dòng/dedupwarning+end; ledgernguồnfinancial; discarded+lateEOFusageđãsettleknown=recoveredknownriêng. Trace9596b5dcollect_header/effective_header_timeout_sđọctrựctiếp8/30/custom/unsentnull; tracecũdeadline_unknown, khôngđoánelapsed. KhôngmergecandidateWIP.
+-37testPASS0,078s OFFLINE_GUARD+auditchặnsocket/Popen; fixtureSHA/diffcheckOK. CóCLI0/2/3, mismatchhashkhôngghioutput,0600exclusive,SQLiteWALmớinhấtkhôngđổibyteDB/WAL, thời gian/old/unassigned/conflict/multipleSID/futuretrace. LệnhtesttrongREADME. ChưadùngDB/log/usageownerthật,khôngAPI/GET/GPU/Firefox/app/loa/mic.
+-Đãgửilead/POhash+lệnhmẫuđúngsourcebiếnbuổi; mainTASKSreview/statusdone. Bướctiếpleadreview/gộp90d086b,POđiềnbước11; ứngviên9596b5dcầnvoice review/leadgộp. Buổi thửtrảtiềnnhỏphảichờGOmới; toolkhôngtựshutdown/chụpusage/chốtG203. Cổngchỉtạisnapshot saungừngsinhrequests, khônghứashopngừngcậpnhậtsau120s.
