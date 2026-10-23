@@ -85,6 +85,7 @@ details .luoi { margin-top: 12px; }
 .gioi-thieu { margin: 8px 0 0; padding-left: 20px; }
 .gioi-thieu li { margin: 2px 0; }
 #den-chi-phi-them { flex-basis: 100%; }
+.canh-bao-nguon { border: 1px solid var(--do); border-radius: 6px; padding: 6px 8px; }
 #den-tran-tien { flex-basis: 100%; color: var(--do); font-weight: 600; }
 .nhac-muc-thu { border: 1px solid var(--do); border-radius: 6px; padding: 6px 8px; }
 .nhac-muc-thu p, .nhac-muc-thu pre { margin: 4px 0; }

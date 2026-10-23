@@ -52,6 +52,8 @@ try {
   const t0 = Date.now();
   const chu = (id) => chay(`document.getElementById('${id}').textContent`);
   ghi(`ui-copy: Hệ thống "${await chu('den-he-thong')}"`, (await chu('den-he-thong')) === 'Sẵn sàng');
+  // T5.78 (ui-copy 24): nguồn giả (canvas) không có displaySurface → không đoán, không nhắc "cả màn hình"
+  ghi('T5.78: nguồn không rõ displaySurface thì không hiện nhắc cả màn hình', await chay("document.getElementById('nhac-nguon').hidden && !document.getElementById('nhac-nguon').textContent"));
   ghi(`ui-copy: nơi nhận dữ liệu "${await chu('noi-xu-ly')}" / "${await chu('rieng-tu-giong')}"`,
     (await chu('noi-xu-ly')).includes('chế độ giả') && (await chu('rieng-tu-giong')) === 'Không gửi ra ngoài (chế độ giả).');
 

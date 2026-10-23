@@ -14,6 +14,7 @@ import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './devi
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
 import { nhacMucThu } from './mic-level.js';
 import { cauGiongRiengTu } from './privacy-copy.js';
+import { nhacNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
 
@@ -147,6 +148,7 @@ async function chiaSe() {
   const st = track.getSettings();
   const kieu = { window: 'Cửa sổ', monitor: 'Toàn màn hình', browser: 'Tab trình duyệt' }[st.displaySurface] ?? 'Chưa rõ kiểu nguồn';
   $('mh-nguon').textContent = `${track.label || '(không tên)'} · ${st.width}×${st.height} · ${kieu}`;
+  veNhacNguon(st.displaySurface);
   $('mh-con-tro').textContent = { always: 'Luôn hiện', motion: 'Hiện khi di chuyển', never: 'Không hiện' }[st.cursor]
     ?? 'Trình duyệt chưa báo; kiểm tra ảnh xem trước';
   // Không giữ tên cửa sổ để file số đo và giao thức không lộ tiêu đề.
@@ -226,6 +228,13 @@ async function kiemConTro() {
   }
 }
 
+// T5.78 (ui-copy 24): nhắc khi nguồn hiện tại là cả màn hình; không chặn, không tự đổi nguồn. null = dọn lời nhắc.
+function veNhacNguon(displaySurface) {
+  const chu = nhacNguon(displaySurface);
+  $('nhac-nguon').textContent = chu ?? '';
+  $('nhac-nguon').hidden = !chu;
+}
+
 function dungChiaSe() {
   nhip.postMessage({ chuKyMs: 0 });
   clearInterval(mh.henPhut);
@@ -237,6 +246,7 @@ function dungChiaSe() {
   s?.dungVe?.();
   mh.video?.remove();
   mh.video = null;
+  veNhacNguon(null);
   ketNoi.guiJson({ type: 'controls', vision: 'off', by: 'page' });
   capNhatNut();
 }
