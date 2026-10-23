@@ -170,34 +170,48 @@ Các nhãn **Chưa bắt đầu / Đang nghe / Đang nói / Bạn vừa nói che
 
 Nút thử không tự cấp quyền hoặc bật phiên/nghe/chia sẻ ngoài hành động người dùng đã chọn. Lượt mẫu phải phân biệt được với câu người dùng nói và câu trả lời model; không dùng độ trễ hoặc tiền 0đ của mẫu làm số nghiệm thu A3/A4 trả tiền. Khi nối model thật, bỏ chú thích/câu mẫu và dùng đoạn riêng tư đúng đường xử lý tại mục 4.
 
-### 6.2. NHÁP — lỗi trả lời Android, chờ bảng mã đóng của la-brain
+### 6.2. Lỗi trả lời Android — đã khớp bảng mã `f6054e6`
 
-Theo lead **00:05 ngày 24/10**, sau review frontend V2/T2 cho client `0f0a948`. Đây là **nháp câu hiển thị**, chưa là bảng mã giao thức đã chốt. La-brain cần gửi danh sách mã, lý do trần tiền, giai đoạn gửi và kết quả giữ chỗ; frontend mới ánh xạ chính xác. Tên trong cột đầu chỉ là mã đã thấy ở bản này hoặc tình huống cần mã, không tự đặt mã mới.
+Theo lead **00:16 ngày 24/10**, đối chiếu `f6054e65a870e9e2a40833679b38446485ca955a:android/app/src/main/java/vn/live/assistant/brain/STREAM.md`. Phần mã và câu dưới đây đã khớp bảng đóng, không còn chờ đặt tên mã. Đây là chốt câu chữ, không đóng các P2 đang sửa hoặc xác nhận Android thật đã chạy đúng.
 
-| Mã / tình huống — chờ khớp bảng đóng | Câu người dùng thấy |
+Lỗi ngay tại `start` lấy từ **`StartRejected.code.wire`**; kết quả sau khi bắt đầu giữ **`completed`/`reason`**, cùng `httpStatus` và `budgetReason` nếu có. Không dùng chuỗi exception hoặc bắt mọi lỗi lập trình làm lỗi người dùng. Các mã trong bảng là để frontend ánh xạ, không hiện nguyên mã trên trang.
+
+| Mã / dữ liệu kèm theo | Câu người dùng thấy |
 |---|---|
-| `budget_denied`, chưa có lý do trần cụ thể | Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật. |
-| `budget_denied`, xác nhận vướng trần ngày | Quỹ hôm nay không còn đủ cho câu trả lời mới. Phiên vẫn bật. |
-| `budget_denied`, xác nhận vướng trần giờ | Quỹ trong giờ này không còn đủ cho câu trả lời mới. Phiên vẫn bật. |
-| `key_unavailable` — không lấy được key trước gửi | Chưa lấy được key cho dịch vụ trả lời. Nhờ team kiểm tra cấu hình key. |
-| `invalid_key` — key không hợp lệ ở bước kiểm trong app | Key cho dịch vụ trả lời chưa hợp lệ. Nhờ team kiểm tra lại. |
-| HTTP lỗi từ shop, ví dụ `http_401`, `http_429`, `http_503` | Dịch vụ trả lời báo lỗi. Chưa trả lời được câu này. |
-| `not_sse` — dịch vụ trả về sai dạng dữ liệu cần dùng | Dịch vụ trả lời gửi dữ liệu chưa đọc được. Chưa trả lời được câu này. |
-| `first_text_timeout` — chưa nhận được chữ đầu trong hạn chờ | Dịch vụ trả lời chậm. Chưa có câu trả lời cho lượt này. |
-| Tổng thời gian chờ hết trước khi có chữ; tên hiện có `total_turn_timeout` | Đã hết thời gian chờ mà chưa có câu trả lời. |
-| Tổng thời gian chờ hết sau khi đã có chữ; tên hiện có `total_after_text_timeout` | Câu trả lời chưa xong đã hết thời gian chờ. Phần đã nhận có thể chưa đủ. |
-| Model kết thúc nhưng không có chữ trả lời; **chưa có mã rỗng được chốt** | Dịch vụ chưa trả về nội dung trả lời. Câu hỏi này chưa được trả lời. |
-| Mạng lỗi trước khi gửi nội dung; **chờ mã và bằng chứng chưa gửi** | Chưa kết nối được dịch vụ trả lời. Yêu cầu này chưa được gửi nên không phát sinh tiền. |
+| `invalid_frame` hoặc `request_too_large` qua `StartRejected.code.wire` | Chưa chuẩn bị được câu hỏi hoặc hình hợp lệ để gửi. Nhờ team kiểm tra bản thử. |
+| `invalid_model` hoặc `invalid_price` qua `StartRejected.code.wire` | Cấu hình dịch vụ trả lời chưa sẵn sàng. Nhờ team kiểm tra bản thử. |
+| `transport_stalled` qua `StartRejected.code.wire` | Yêu cầu trước chưa kết thúc. Chưa thể gửi câu hỏi mới. |
+| `budget_denied`, hiện `budgetReason=UNKNOWN` (wire `unknown`) | Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật. |
+| `key_unavailable` | Chưa lấy được key cho dịch vụ trả lời. Nhờ team kiểm tra cấu hình key. |
+| `invalid_key` — kiểm key trong app, không phải HTTP 401 | Key cho dịch vụ trả lời chưa hợp lệ. Nhờ team kiểm tra lại. |
+| `permission_denied` — thiếu quyền kết nối trước gửi nội dung | App chưa được phép kết nối dịch vụ trả lời. Nhờ team kiểm tra bản app. |
+| `dns_error`, `connect_error`, `tls_error`, `connect_timeout` | Chưa kết nối được dịch vụ trả lời. |
+| `http_error` + `httpStatus` (số HTTP hoặc null) | Dịch vụ trả lời báo lỗi. Chưa trả lời được câu này. |
+| `network_error` — đã bắt đầu gửi nội dung | Kết nối tới dịch vụ trả lời bị lỗi. Câu trả lời có thể chưa đầy đủ. |
+| `header_timeout` | Dịch vụ trả lời chưa phản hồi kịp. Chưa có câu trả lời cho lượt này. |
+| `first_text_timeout` | Dịch vụ trả lời chậm. Chưa có câu trả lời cho lượt này. |
+| `total_turn_timeout` | Đã hết thời gian chờ mà chưa có câu trả lời. |
+| `total_after_text_timeout` | Câu trả lời chưa xong đã hết thời gian chờ. Phần đã nhận có thể chưa đủ. |
+| `final_audio_timeout` | Đã hết thời gian chờ phát câu trả lời. |
+| `not_sse`, `invalid_sse` | Dịch vụ trả lời gửi dữ liệu chưa đọc được. Chưa trả lời được câu này. |
+| `upstream_error`, `truncated_stream` | Chưa nhận được câu trả lời đầy đủ từ dịch vụ. |
+| `empty_response` | Dịch vụ chưa trả về nội dung trả lời. Câu hỏi này chưa được trả lời. |
+| `idle_30s`, `drain_90s`, `pool_full` | Đã ngừng chờ dịch vụ trả lời. |
+| Notice `llm_drain_cost_unknown` | Chưa xác định được tiền của một yêu cầu đã gửi. Khoản giữ chỗ vẫn tính vào trần tiền. |
 
-**Trần tiền:** chọn câu ngày/giờ từ lý do có cấu trúc do brain cung cấp, không suy từ chữ lỗi hoặc số đã làm tròn trên màn hình. Nếu vướng quỹ GO hoặc chưa rõ trần nào, dùng câu quỹ chung. “Phiên vẫn bật” chỉ hiện khi phiên thực sự còn bật; nếu đã dừng thì bỏ câu đó, không khẳng định phiên được mở lại. Không tự nâng trần, hứa tự trả lời lại hoặc hứa sang giờ/ngày mới được chạy khi chưa có GO.
+**Trần tiền — hiện chỉ dùng câu quỹ chung:** enum có `DAY/HOUR/GO/UNKNOWN` (wire `day/hour/go/unknown`), nhưng producer `f6054e6` chỉ trả `UNKNOWN` cho `budget_denied`. Không suy trần ngày/giờ từ snapshot, số làm tròn hoặc chữ lỗi. Gate quỹ GO chưa có runtime trong client này, không nói app đã kiểm đủ quỹ GO. “Phiên vẫn bật” chỉ hiện khi phiên thật sự còn bật; đã dừng thì bỏ câu này, không tự mở lại phiên/nâng trần/hứa sang giờ hoặc ngày mới được chạy.
 
-**Tiền theo từng yêu cầu:** lỗi trước gửi chỉ ghi không phát sinh tiền khi brain xác nhận chưa gửi nội dung và khoản giữ chỗ, nếu có, đã được chốt 0đ. Chỉ nối phần “Yêu cầu này chưa được gửi nên không phát sinh tiền.” sau khi có bằng chứng đó; không suy từ lỗi mạng chung, không lấy lỗi một yêu cầu làm 0đ cho cả lượt có nhiều yêu cầu. Khi không rõ đã gửi chưa, dùng **“Kết nối tới dịch vụ trả lời bị lỗi. Chưa trả lời được câu này.”** và giữ tiền chưa xác định.
+**DỰ PHÒNG, chưa dùng ở producer hiện tại:** nếu sau này admission trả lý do có cấu trúc được review, `DAY` dùng “Quỹ hôm nay không còn đủ cho câu trả lời mới. Phiên vẫn bật.”; `HOUR` dùng “Quỹ trong giờ này không còn đủ cho câu trả lời mới. Phiên vẫn bật.” `GO` chưa có câu riêng, dùng câu quỹ chung. Không kích hoạt các câu dự phòng chỉ vì enum đã có.
 
-Với HTTP lỗi, sai dạng dữ liệu, timeout hoặc câu rỗng **sau gửi**, không hứa 0đ/hoàn tiền. Nếu khoản đó chưa xác định, dòng tiền dùng **“Chưa xác định được tiền của yêu cầu đã gửi.”**; có số đã chốt thì hiển thị số thực. Ngừng phát/chờ câu trả lời không tự hủy việc đọc nốt số liệu tiền theo L-36/L-52.
+**Tiền theo từng yêu cầu:** chỉ nối **“Yêu cầu này chưa được gửi nên không phát sinh tiền.”** khi `settlement.sendPhase=NOT_SENT` (wire `not_sent`), `status=FINAL` và `vnd=0` đồng thời đúng. `reserved` cho biết yêu cầu có giữ chỗ hay chưa; nếu chưa reserve thì `status/vnd` có thể null, không tự đổi thành 0 để đạt điều kiện. Lỗi trước `start` bị từ chối chỉ báo theo mã, không dựng hàng tiền hoặc suy cả lượt là 0đ. Không suy 0đ từ `delivery.reason`, tên lỗi mạng hay việc câu trả lời đã ngừng.
 
-**Giữ câu và quyền riêng tư:** phần chữ đã nhận ở lỗi sau chữ được giữ với dấu chưa hoàn chỉnh, không tự đọc lại hoặc gửi lại câu hỏi. Hủy/Dừng phiên do người dùng không biến thành lỗi shop. Không hiện mã nội bộ, exception, nội dung HTTP, key, URL kèm thông tin xác thực hoặc hướng dẫn chép key vào chat. Hai câu lỗi key không tự suy ra vị trí nút Cài đặt chưa có trong bản Android. Nút **Thử lại** nhận giọng ở mục 3 không tự dùng làm nút gửi lại yêu cầu trả tiền.
+`BODY_STARTED` (wire `body_started`) nghĩa là đã bắt đầu gọi ghi nội dung, **không chứng minh shop nhận đủ**. Lỗi sau mốc này giữ tiền chưa xác định theo settlement, không báo chưa gửi/miễn phí. Khi chưa có bằng chứng giai đoạn, dùng **“Kết nối tới dịch vụ trả lời bị lỗi. Chưa trả lời được câu này.”** và giữ khoản chưa rõ. Với HTTP lỗi, dữ liệu lỗi, timeout hoặc rỗng sau gửi, không hứa 0đ/hoàn tiền; khoản chưa xác định dùng **“Chưa xác định được tiền của yêu cầu đã gửi.”**, có số đã chốt thì hiện số thực. Không lấy một yêu cầu 0đ làm tiền cả lượt có nhiều yêu cầu.
 
-**Còn chờ để bỏ nhãn NHÁP:** la-brain chốt mã từ chối ngay lúc bắt đầu (`StartRejected`) và lỗi sau khi đã bắt đầu; phân rõ key kiểm trong app với shop từ chối xác thực, HTTP, mạng trước/sau gửi, hết hạn trước/sau chữ và rỗng. Đặc biệt không suy chỉ từ HTTP 401 rằng key sai, hoặc từ HTTP 429 rằng trần ngày/giờ trong app đã hết. Frontend/QA đối chiếu fixture cùng mã/giai đoạn/số tiền; chưa có bằng chứng Android thật từ lần soạn này.
+**HTTP và câu rỗng:** không còn mã `http_NNN`; HTTP 401 là `http_error` + `httpStatus=401`, khác `invalid_key` kiểm trong app. Không suy HTTP 429 là trần ngày/giờ cục bộ hết. `empty_response` thuộc delivery; outcome có thể `complete` và vẫn tính usage, không đổi thành “đã trả lời” hoặc 0đ. Dữ liệu HTTP/exception chỉ dùng nội bộ đã lọc, không hiện body, key, URL kèm thông tin xác thực hoặc hướng dẫn chép key vào chat.
+
+**Điều khiển và hiển thị:** phần chữ đã nhận ở lỗi sau chữ được giữ với dấu chưa hoàn chỉnh, không tự đọc lại hoặc gửi lại câu hỏi. `user_stop`, `huy`, `dung_phien`, `session_stop`, `barge_in`, `superseded`, `hedge_lost` là điều khiển, không biến thành lỗi shop; tiền muộn vẫn ghi. Ngừng phát/chờ không hủy việc đọc nốt số liệu tiền theo L-36/L-52. Mã cấu hình/vòng đời nội bộ khác, `missing_usage`, `missing_price`, `ledger_error` không hiện nguyên chuỗi và không được coi là cohort sạch. Nút **Thử lại** nhận giọng ở mục 3 không tự là nút gửi lại model; không thêm nút Cài đặt Android chưa có. Callback chữ/completion/error luôn post cùng hàng đợi UI và bỏ sự kiện lượt cũ theo contract, không đổi lời vì thứ tự callback ngẫu nhiên.
+
+**Phần còn chờ, không phải câu chữ chưa có mã:** hai P2 thiếu output usage/public future đang được sửa ở commit riêng sau `f6054e6`; chờ hash cuối và QA. 113 test JVM là số brain báo cho bản này, không phải Android TLS/SQLite/Keystore hoặc app ghép đã nghiệm thu. Android **giữ 240 token như PC** theo đính chính lead 00:12; không có/chờ commit 160. Bảng mã đã khớp không cấp GO hoặc đóng các giới hạn runtime.
 
 ## 7. Rà trước khi đưa lên app
 
