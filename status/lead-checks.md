@@ -698,3 +698,4 @@
 - 10-24 03:01 qa T5.86c 7b3c966 ĐẠT (0c1b06a; web 193, app 11, brain 12, smoke 142/142) có P3 slot meta → gộp khi frontend gửi sửa P3.
 - 10-24 03:02 brain: với master=true test factory tạo MemoryStore ở data/memory thật → thêm fixture autouse cô lập tmp_path (chỉ test); kiểm worktree frontend có ghi data/memory không.
 - 10-24 03:02 phát hiện data/memory/v1 (4 hồ sơ .state.json 39 B) ở cây chính tạo 02:56:11 khi main master=false → brain tìm nguyên nhân; không xóa.
+- 10-24 03:03 nguyên nhân data/memory: main_root worktree → cây chính; test app brain_that không inject store; nghi lần chạy app của frontend với master=true ~02:56 → frontend xác nhận + sửa fixture. Giữ dữ liệu (trạng thái rỗng), không xóa.
