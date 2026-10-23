@@ -352,3 +352,5 @@
 - 00:02 a4ae040 sửa P2 QA vượt khoá (tamDung/tiepTuc); đã báo qa/frontend/lead; tiếp việc 23:59
 - 00:05 xong lead 23:59: 6adae6b DocTheoDoan nhận delta stream (GiaoChuTraLoi, giaoQua, hetGiao cho client brain 0f0a948); 40/0; pick lên abba1e4 sạch 64/0; QA ĐẠT a4ae040 (06fb3a1); đã báo lead/frontend/brain/qa
 - 00:05 lead 00:05: 6adae6b không vào APK sáng (abba1e4), để vòng A3 nối thật sau GO; QA review sau. Nghỉ, chờ việc
+- 00:21 QA ĐẠT 6adae6b (bridge/JVM, report 37fa87d); giới hạn: chưa HTTP thật/Handler Android/loa. Nghỉ, chờ việc
+- 02:11 đối chiếu interface brain bb43909 với 6adae6b: khớp, không cần sửa

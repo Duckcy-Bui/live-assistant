@@ -925,3 +925,68 @@ git status --short --branch
 - 2026-10-24T00:11:39+07:00 — XONG cập nhật nháp status/morning-report-20261024.md theo lead 00:09, 39 dòng (<40), CHƯA GỬI. Đủ APK abba1e4/57 test/chưa cài/không INTERNET, QA giọng 06fb3a1 (main c56859c)/38 JVM, brain v2 8104bc4 + stream 0f0a948 và V1/V2/P2 usage đang sửa, nháp lỗi 884df19 (main 02d80b0), delta 6adae6b giữ ngoài APK. Tách chuẩn bị offline khỏi số đo A06; giữ các câu hỏi/ngưỡng đề xuất/bước bấm và nhắc bảo mật. Mọi hash tồn tại, hash main mới/đường dẫn runbook android/tools/a3-sang.md đã kiểm; NFC/khoảng trắng đạt. Không gửi tin/nội dung cho chủ dự án, không commit file điều phối, không test/A06/adb/API/GET/GPU, 0đ.
 - Bước tiếp: lead rà việc phát sinh sau mốc lead-checks 00:09 và quyết định gửi sáng; PO giữ chưa gửi. Không có commit sản phẩm mới từ việc này, chỉ sửa file điều phối ở cây chính. Không suy QA JVM hoặc build APK là đã thử máy thật; V1/V2/P2 usage vẫn giữ mở theo mốc báo cáo.
 - Kiểm đọc: `wc -l /home/duckcy/work/live-assistant/status/morning-report-20261024.md`. Giữ lệnh qua đêm, chờ việc offline tiếp.
+
+- 2026-10-24T00:16:18+07:00 — BẮT ĐẦU khớp Android UI copy mục 6.2 với bảng mã STREAM.md f6054e6 theo lead 00:16. Giữ nguồn review f6054e65a870e9e2a40833679b38446485ca955a; hai P2 output/public future chờ hash cuối. Android giữ 240, không có/chờ commit 160. Chỉ docs, không A06/adb/API/GPU/test runtime.
+
+## 2026-10-24T00:19:18+07:00 — Câu lỗi Android đã khớp bảng mã f6054e6
+
+- 2026-10-24T00:19:18+07:00 — XONG khớp mã lỗi Android theo lead 00:16: dfe24e4a304b66699cc7d89e55c946280fda4ddd, chỉ android-ui-copy.md mục 6.2. Bảng 20 nhóm mã/tình huống đã khớp STREAM.md f6054e65a870e9e2a40833679b38446485ca955a; bỏ NHÁP phần đã khớp. Dùng http_error/httpStatus, StartRejected.code.wire, empty_response, SendPhase, reserved/status; budgetReason hiện UNKNOWN chỉ câu quỹ chung, ngày/giờ dự phòng. 0đ cần settlement NOT_SENT+FINAL+vnd=0; không suy từ delivery hoặc null. Giữ hai P2 thiếu output/public future chờ hash cuối, Android 240, TLS/SQLite/Keystore thật chưa đo. Rà mã/NFC/Markdown/diff sạch, worktree sạch; đã gửi frontend/lead qua Herdr, chưa coi là đã review. Không code/test runtime/A06/adb/API/GET/GPU, 0đ.
+- Tiếp: lead review/cherry-pick dfe24e4, frontend ánh xạ theo bảng; chờ brain hash cuối sửa hai P2 và QA, không đóng runtime từ việc câu chữ. Không có/chờ giới hạn 160; giữ 240. Callback luôn post, các điều khiển/hủy không thành lỗi shop; tiền muộn vẫn tính.
+- Kiểm đọc: `git show --check --stat dfe24e4a304b66699cc7d89e55c946280fda4ddd`. Không chạy API/thiết bị qua đêm. Báo cáo sáng vẫn chưa gửi, lead cập nhật việc sau 00:09 trước khi gửi.
+
+- 2026-10-24T00:32:09+07:00 — BẮT ĐẦU điều phối dự phòng theo watchdog/TEAM-PLAN 4.2: đã đọc TASKS/status/handoff và xác nhận pane lead/voice/frontend hết quota, reset 02:10; không merge main/duyệt thiết kế/GO. Brain bb43909 đã được QA e518755 đóng ba P2 mức client/JVM (125 PASS theo QA), chưa Android thật. Giao brain bổ sung bàn giao voice, QA checklist ghép A3 và bàn giao frontend; chỉ đọc/ghi docs, chưa coi đã chạy chỉ vì gửi prompt. Giữ không API/GET/A06/adb/GPU qua đêm.
+
+## 2026-10-24T00:34:09+07:00 — Vòng kiểm quota và điều phối dự phòng đã ghi
+
+- 2026-10-24T00:34:09+07:00 — XONG vòng điều phối watchdog: xác nhận quota lead/voice/frontend tới02:10, nhận vai PO chỉ điều phối. Giao hai việc tài liệu đúng cặp dự phòng; brain đã hoàn tất, QA có output đang làm checklist/bàn giao frontend. Đã ghi lead-checks/quota/handoff lead và cập nhật duy nhất trạng thái T6.3 bằng QA mới. Không merge/duyệt/GO; không code/test/API/GET/A06/adb/GPU, worktree PO sạch. Chờ QA hash hoặc vòng watchdog tiếp; reset+2 phút02:12 cần kiểm output mới.
+- Theo dõi tiếp: QA đang làm checklist ghép A3 read-only, chờ hash; brain đã dừng sau bàn giao lúc00:32:32, không giao trùng. Không đổi code/contract/thiết kế hoặc làm thay review/GO của lead. Không cần chạy lặp các suite125/45/38 đã có số.
+- Kiểm đọc: tail status/lead-checks.md và handoff/la-qa.md cây chính; Herdr chỉ tên la-*; không đọc pane riêng/w2. Không có commit sản phẩm mới, không commit file điều phối.
+
+## 2026-10-24T00:40:59+07:00 — Vòng watchdog, QA đang hoàn tất checklist ghép
+
+- 2026-10-24T00:40:59+07:00 — XONG vòng watchdog: QA tiếp tục checklist đã giao, chưa treo/chưa blocker mới; brain đã xong bàn giao, không giao trùng. Đã ghi lead-checks, giữ các mốc chờ lead/quota02:10. Không sửa TASKS hoặc mã nguồn, không commit/merge/test/API/GET/A06/adb/GPU trong vòng này.
+- QA START00:37:04, có file checklist chưa commit và output Working mới; chưa quá20phút, không nhắc/giao trùng. Đợi hash rồi đọc báo cáo/ghi lead-checks/bàn giao lead; không tự duyệt ghép hoặc triển khai code. Brain giữ bb43909, handoff voice mới đã xong.
+- Lead/voice/frontend reset02:10; từ02:12 kiểm output thật rồi mới trả vai. Chưa bật timer mới/không khôi phục GO cũ. Chỉ đọc trạng thái/diffs nhỏ khi cần; không dùng dữ liệu riêng, API/GET/A06/adb/GPU. Không có commit sản phẩm mới; file điều phối lead tự commit khi trở lại.
+
+- 2026-10-24T00:44:02+07:00 — NHẬN bàn giao QA8529605571d8d8e7c423b301e3c1ed13d1a3cee0: đã đọc checklist149dòng và gitshow-check sạch, không coi là duyệt ghép/GO. Hai điểm chờ lead: SHA APK mới có tiền tố và shutdown90s không chứng minh transport sạch. Phát hiện thêm mốc tệp trực tiếp chưa khớp lead-checks23:32 (đã kéo23:31), nhờ QA sửa docs riêng/giữ proposal. BẮT ĐẦU cập nhật ghi chú bằng chứng P2 trong ui-copy trên la-po theo QAe518755; chỉ trạng thái review, không đổi câu/mã/thiết kế. Không test/API/A06/adb/GPU.
+
+## 2026-10-24T00:46:19+07:00 — Hai bàn giao dự phòng xong, chờ lead review
+
+- 2026-10-24T00:46:19+07:00 — XONG nhận bàn giao T6.3 và cập nhật ghi chú UI copy: ddd613ed34be6aed7c015efb5d399fadd26ebe4a, chỉ android-ui-copy.md (+4/−2), mọi hàng câu/mã giữ nguyên. Theo QAe518755, ba P2 client/JVM đóng, còn giới hạn Android thật và shutdown chờ transport. QA checklist8529605 đã sửa mốc tệp A2 bằng b6a3a5d và dừng làm thay; đọc report/diff-check sạch, ghi hai điểm chờ lead (đủSHAAPK, shutdown90s). Đã ghi lead-checks/handoff lead và trạng thái T6.3; không mainmerge/duyệt/GO, không test/API/GET/A06/adb/GPU, worktree PO sạch.
+- Chờ lead review ddd613e và QA8529605+b6a3a5d; không gửi prompt tới agent đang hết quota chỉ để báo lặp. Handoff lead có đủ chuỗi. Các điểm proposal cần lead/frontend rà giữ nguyên, PO chỉ sửa ghi chú bằng chứng thuộc docs/spec. Không tự xác minh APK bằng build/thiết bị hoặc đọc dữ liệu riêng.
+- Kiểm đọc: `git show --check --stat ddd613ed34be6aed7c015efb5d399fadd26ebe4a`; tương tự b6a3a5d/8529605. Không test mới; không commit file điều phối. Tiếp chờ vòng watchdog; sau02:12 kiểm output thật trước trả vai.
+
+## 2026-10-24T00:51:41+07:00 — Vòng watchdog, bàn giao đã sẵn sàng
+
+- 2026-10-24T00:51:41+07:00 — XONG vòng watchdog: kiểm các bàn giao đã chốt, không có việc offline độc lập mới cần giao. Đồng bộ status/morning-report-20261024.md 39dòng/CHƯA GỬI theo QA mới, không còn ghi ba P2 client đang mở; phân biệt main/nhánh/clientJVM/máy thật. Kiểm hash/NFC đạt, ghi lead-checks và handoff. Không code/test/commit sản phẩm/API/GET/A06/adb/GPU/merge/duyệt/GO; chờ lead review và reset02:10, kiểm từ02:12.
+- Brain và QA rảnh sau nhiệm vụ đã xong, không đánh thức hoặc giao lại cùng việc. Pending lead: review/gộp clientbb43909 và QA98f2eb9+e518755; checklist8529605+b6a3a5d; cập nhật ghi chú UIcopyddd613e. Không ghép bridge6ada vào APK sángabba1e4 khi chưa có quyết định/review.
+- Nháp báo cáo sáng đã đồng bộ bằng chứng qua00:45,39dòng; giữ chưa gửi, lead cập nhật tiếp lúc sáng. Không sửa proposal về thời gian shutdown hoặc đoán SHA APK. Không đủ dữ liệu/người duyệt để tự chốt hai điểm này.
+- Theo dõi vòng watchdog tiếp/reset+2phút02:12 bằng output mới; không đặt timer mới hoặc khôi phục grant/lệnh cũ. File điều phối ở cây chính không commit riêng, không có WIP sản phẩm chưa commit.
+
+## 2026-10-24T01:00:34+07:00 — Vòng watchdog, giữ chờ review
+- Không có thay đổi từ vòng00:51:41: main d10ed788619229d95506e890d28bc8b44e57cafa, PO sạch; brain/QA đã xong và chờ review, không phải treo. T6.3 và handoff đã đủ các hash client/bridge/APK/checklist. Không có việc offline độc lập mới cần giao; phần tiếp phụ thuộc lead review/ghép, quyết định quyền/GO hoặc A06 sáng. Không giao trùng/test lặp, không sửa TASKS/proposal/thiết kế. Lead còn session limit (output00:55), chưa tới reset02:10; sau02:12 cần output mới trước trả vai. Giữ không merge/duyệt/GO/API/GET/A06/adb/GPU; không đặt timer mới hoặc đánh thức agent quota.
+- Các hash cần lead rà vẫn ở bàn giao00:46:19; nháp báo cáo sáng39dòng vẫn CHƯA GỬI. Không có WIP sản phẩm chưa commit. Tiếp vòng watchdog sau; chỉ ghi file điều phối cây chính, không commit chúng.
+
+## 2026-10-24T01:10:28+07:00 — Vòng watchdog, giữ trạng thái chờ
+- Đã đọc TASKS/status/handoff và kiểm output: không có thay đổi mới; brain/QA rảnh sau bàn giao đã hoàn tất, không treo. Lead output01:05 vẫn session limit, reset02:10. Main vẫn d10ed788619229d95506e890d28bc8b44e57cafa, PO sạch. Việc tiếp chờ lead review/ghép, quyền/GO hoặc A06 sáng; không giao trùng, không test lặp. Giữ không merge/duyệt/GO/API/GET/A06/adb/GPU; không đánh thức agent quota. Sau02:12 kiểm output mới rồi mới trả vai.
+- Mốc/hash và hai điểm SHA APK/shutdown giữ ở bàn giao00:46:19; nháp báo cáo sáng39dòng vẫn CHƯA GỬI. Không có WIP sản phẩm mới hoặc file điều phối cần PO commit.
+
+## 2026-10-24T01:20:34+07:00 — Vòng watchdog, tiếp tục chờ review
+- Đã đọc TASKS/status/handoff và kiểm output la-lead/la-brain/la-qa; không có thay đổi mới. Lead output01:15 còn session limit, reset02:10; chưa trả vai. Brain/QA đã hoàn tất và đang chờ review, không phải treo; không có việc offline độc lập mới để giao, không mở lại phần đã yêu cầu dừng. Main d10ed78 không đổi, PO sạch. Giữ các hash/chờ SHA APK đầy đủ và rà shutdown ở bàn giao00:46:19; không merge/duyệt/GO/API/GET/A06/adb/GPU/test lặp. Kiểm quota sau02:12, chỉ trả vai khi có output mới.
+- Nháp báo cáo sáng39dòng vẫn CHƯA GỬI. Không có WIP sản phẩm mới hoặc file điều phối cần PO commit. Tiếp vòng watchdog/reset+2phút02:12; không đặt timer mới.
+
+## 2026-10-24T01:30:30+07:00 — Vòng watchdog, chờ review
+- Đọc TASKS/status/handoff và kiểm output: không có thay đổi mới; main d10ed78 không đổi, PO sạch. Lead output01:25 còn session limit, reset02:10. Brain/QA đã hoàn tất, chờ review, không treo; không giao lại phần đã dừng hoặc chạy test lặp. Các bước tiếp phụ thuộc lead review/ghép, quyết định quyền/GO và A06 sáng. Giữ không merge/duyệt/GO/API/GET/A06/adb/GPU. Sau02:12 kiểm output mới trước trả vai; không đặt timer hoặc đánh thức agent quota.
+- Mốc/hash pending ở bàn giao00:46:19; nháp báo cáo sáng vẫn CHƯA GỬI. Không có WIP sản phẩm mới hoặc file điều phối cần PO commit.
+
+## 2026-10-24T01:40:27+07:00 — Vòng watchdog, giữ chờ review
+- Đã đọc TASKS/status/handoff và kiểm output; không có thay đổi mới. Main d10ed78 không đổi, PO sạch; brain/QA đã xong bàn giao, chờ review, không treo. Lead output01:35 vẫn session limit, reset02:10. Không có việc offline độc lập mới cần giao, không mở lại phần đã dừng hoặc chạy test lặp. Các bước tiếp chờ lead review/ghép, quyền/GO hoặc A06 sáng. Giữ không merge/duyệt/GO/API/GET/A06/adb/GPU; sau02:12 kiểm output mới trước trả vai.
+- Mốc/hash pending ở bàn giao00:46:19; nháp báo cáo sáng39dòng vẫn CHƯA GỬI. Không có WIP sản phẩm mới; không commit file điều phối hoặc tạo timer mới.
+
+## 2026-10-24T01:50:27+07:00 — Vòng watchdog, giữ chờ review
+- Đã đọc TASKS/status/handoff và kiểm output; không thay đổi mới. Main d10ed78 không đổi, PO sạch. Lead output01:45 vẫn session limit, reset02:10; brain/QA đã xong bàn giao, chờ review, không treo. Không có việc offline độc lập mới cần giao, không mở lại phần đã dừng hoặc chạy test lặp. Giữ chờ lead review/ghép/quyền/GO và A06 sáng; không merge/duyệt/GO/API/GET/A06/adb/GPU. Sau02:12 kiểm output mới trước trả vai, không đánh thức agent quota hoặc tạo timer.
+- Các hash pending và hai điểm SHA APK/shutdown ở bàn giao00:46:19; nháp báo cáo sáng vẫn CHƯA GỬI. Không có WIP sản phẩm mới hoặc commit điều phối cần PO tạo.
+
+## 2026-10-24T02:00:43+07:00 — Vòng watchdog, chuẩn bị kiểm reset sau02:12
+- Đọc TASKS/status/handoff và kiểm output: không thay đổi mới; main d10ed78 không đổi, PO sạch. Lead output01:55 còn session limit, reset02:10; chưa đến reset+2phút02:12, không đánh thức sớm. Brain/QA đã xong bàn giao và chờ review, không treo; không giao trùng/test lặp. Giữ các bước ghép/quyền/GO chờ lead và thiết bị sáng; không merge/duyệt/GO/API/GET/A06/adb/GPU. Sau02:12 kiểm output mới trước trả vai; không khôi phục lệnh/GO cũ hoặc tạo timer mới.
+- Đọc handoff lead/voice/frontend mới trước khi nhắn nhận lại việc; chỉ trả vai sau output làm việc mới thật. Các hash pending ở bàn giao00:46:19 và commit POddd613e. Nháp báo cáo sáng39dòng vẫn CHƯA GỬI; không có WIP sản phẩm chưa commit.

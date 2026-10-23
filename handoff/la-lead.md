@@ -41,3 +41,19 @@
 
 ## Main lúc bàn giao
 `2f83f26` (+ commit handoff này). Ledger hôm nay ~3.340đ/20.000đ (ước tính: 2.963đ lúc 11:26 + buổi G2 380đ ledger).
+
+## 2026-10-24T00:34:09+07:00 — PO điều phối dự phòng khi quota tới 02:10
+- Đã xác nhận output thật: lead session limit 00:24/00:25/00:29; voice/frontend usage limit, đều reset02:10. PO chỉ điều phối, không merge main/duyệt thiết kế/cấp GO. Không khôi phục lệnh/GO cũ trong các phần bàn giao trước. Từ lệnh23:32 vẫn không API/GET usage/A06/adb/GPU qua đêm.
+- Client cuối `bb43909a05c26e6a5fd81b8dcc54868971412003` sau f6054e6: QA `e5187553f3dab699f8f905a86d3f99d971b176af` + baseline `98f2eb94d58712f621f868762935b73e3e368753`, 125 JVM PASS/0fail-error-skip; ba P2 đóng mức client/JVM. QA dặn lấy baseline98f2eb9 và e518755 theo file, không merge cả nhánh QA. PO chưa gộp/duyệt ứng viên.
+- Module voice a4ae040 có QA06fb3a1/38 JVM; bridge6adae6b có QA37fa87d/45 JVM và một probe riêng. Bridge vẫn ngoài APK sáng `abba1e4dcfa2881ae953460dc34a9df2c79d0d5a` (57 test, không INTERNET, chưa cài lại; UI trả lời mẫu). Giữ240 token, không160. Android TLS/SQLite/Keystore/Handler/loa/client+bridge+coordinator ghép chưa kiểm.
+- Brain đã ghi bàn giao voice lúc00:32:32 và handoff mình theo giao PO; QA đang làm thay frontend checklist ghép chỉ đọc ở bench/ANDROID-A3-INTEGRATION-HANDOFF.md + bàn giao frontend. Không code/test/build mới hoặc đổi nhánh peer. Trạng thái T6.3 cây chính đã cập nhật; cột mô tả/người làm/bằng chứng giữ nguyên. File điều phối chưa commit, lead tự rà/commit khi trở lại.
+- Khi trở lại đọc status/lead-checks, handoff brain/QA/voice/frontend mới; review client/chuỗi ghép, quyết GO riêng nếu cần sau khi chủ dự án cắm máy. Báo cáo sáng status/morning-report-20261024.md vẫn CHƯA GỬI,39dòng/mốc lead-checks00:09, cần cập nhật kết quả mới trước gửi. Kiểm quota từ02:12, chỉ trả vai khi thấy output mới; chưa tự tạo timer hoặc đánh thức các agent hết quota trước giờ.
+
+## 2026-10-24T00:46:19+07:00 — Checklist ghép A3 xong, giữ chờ review của lead
+- QA report `8529605571d8d8e7c423b301e3c1ed13d1a3cee0` + sửa mốc dữ liệu `b6a3a5d926defc6cca722b52999d427339c01354`. Cần cả hai nếu lấy report. Không merge cả nhánh QA; hai commit chỉ docs. Đã đọc/diff-check, chưa duyệt thiết kế/ghép/GO. QA dừng phần làm thay, handoff frontend/status cập nhật; brain đã xong bàn giao voice.
+- Cần người giữ slot xác minh SHA-256 APK đầy đủ trước cài (hiện chỉ có08bb84c2…). Proposal GO7ada414 nói shutdown tối đa90s cần frontend/brain cùng lead rà:90s ép unknown không đồng nghĩa transport sạch; bb43909 shutdown vẫn chờ transport thật, không được dùng timer giả sạch. PO không sửa proposal/design.
+- UI copy mục6.2 cập nhật trạng thái bằng chứng tại `ddd613ed34be6aed7c015efb5d399fadd26ebe4a` trên la-po: ba P2 đóng client/JVM theo QAe518755/125PASS, nhưng runtimeAndroid còn chờ; bảng câu/mã giữ nguyên theo f6054e6. Commit chưa vào main, chờ lead review.
+- Mốc A2 được QA đính chính: lead-checks23:32/voice ghi tệp đọc trực tiếp đã kéo23:31 trước rút máy; sáng voice xác nhận bản lưu/giữ dữ liệu app trước cài, không tự đọc dữ liệu riêng hoặc adb qua đêm, không khẳng định backup đủ. Không lấy chỉ dẫn cũ chờ kéo làm trạng thái mới.
+- Đã cập nhật cột trạng thái T6.3, các cột khác giữ nguyên. Cả hai phần dự phòng tài liệu đã xong; chờ lead reset và review, không tự ghép client/bridge vào APK mẫu, không API/GET/A06/adb/GPU.
+
+- 2026-10-24T00:51:41+07:00 — PO đồng bộ nháp status/morning-report-20261024.md theo kết quả QA mới (39dòng, CHƯA GỬI); không còn ghi P2 client đang mở, câu lỗi khớp mã ghi mainf5dad74. Hai việc dự phòng tài liệu đã xong và dừng, không có code/test/ghép mới. Giữ các hash pending ở đoạn00:46:19; chờ lead review, không tự merge/duyệt/GO.

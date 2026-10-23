@@ -394,3 +394,17 @@
 - 2026-10-24T00:02:30+07:00 BLOCKED 99dd68d gộp: R1/R2 đã đóng(36JVMpass=32module+4QA), nhưng probe khoá mới R3 FAIL: p2busyLOI→tamDung→tiepTuc bỏqua laykhoa/bo2start1 trongkhip1giữ; đã báo voice+lead. Chờfixriêng. Stream0f0a948 lead00:01 xếp tiếp saugiọng, chưa review/chưa nhận107làQA.
 
 - 2026-10-24T00:04:23+07:00 DONE giọngA3:06fb3a104e7b8e49445da4dcf6077fde575a4bcc, ĐẠT CPU pin a4ae040437bcdf5829761bdd84c20b51f9761d73 (R1 LOI/R2timer/R3khoáđóng),38JVMpass=33owner+5QA/8s. START streamKotlin0f0a948 theo lead00:01, CPUoffline/khôngADB/API/GPU.
+
+- 2026-10-24T00:18:42+07:00 BLOCKED streamf6054e6: QA98f2eb94d58712f621f868762935b73e3e368753 ghim3P2CPU(4probe1PASS3FAIL13s):missingoutputusage0/publicfuturecancelshutdownsớm/épdrainchờEOF. Đãbáolead+brain,chờhashcuối theo00:16. AndroidGIỮ240theođínhchính00:12,khôngchờ160.
+
+- 2026-10-24T00:22:49+07:00 DONE phụlụcbridge6adae6b: QA37fa87d8b8be8ca322acb56ce41b06d6f99f0924, full45PASS8s+1probequeuecancelPASS7s, đãgửilead/voice. Stream vẫnBLOCKED3P2 chờhashcuốibrain; lifecycleprobe mớiđểthưmụcRIÊNGchưachạy,khôngđổifile4probesownerđangdùng. KhôngAPI/GPU/adb.
+
+- 2026-10-24T00:29:53+07:00 DONE review stream Kotlin: e5187553f3dab699f8f905a86d3f99d971b176af, ĐẠT client/JVM tại bb43909a05c26e6a5fd81b8dcc54868971412003. Full 125 PASS/0 fail-error-skip/10s (120 có sẵn +5 QA); 3 P2 đã tái hiện f605 và đóng. Shutdown vẫn đợi transport thật; unknown không bị EOF muộn ghi đè. Android giữ240. Không API/key thật/GPU/adb; chưa runtime Android/SQLite.
+
+- 2026-10-24T00:37:04+07:00 START T6.3 làm thay cho la-frontend theo PO00:32: chỉ đọc Git pins abba1e4/bb43909/6adae6b/dfe24e4 và GO-request7ada414; viết checklist ghép + cập nhật handoff frontend cây chính. Không checkout/mutate worktree frontend; không test/build/thiết bị/API/GET/GPU/adb/cổng. Các exec test QA trước đã kết thúc, không có session tool đang chạy cần dừng.
+
+- 2026-10-24T00:42:23+07:00 DONE T6.3 làm thay cho la-frontend: 8529605571d8d8e7c423b301e3c1ed13d1a3cee0, bench/ANDROID-A3-INTEGRATION-HANDOFF.md. Đã đọc bốn pin/GO-request240; checklist đã nối/chưa nối/chuỗi review/cổng GO, cập nhật handoff frontend cây chính. Chỉ docs, không test/build/API/GET/GPU/adb/cổng/thiết bị hoặc worktree frontend. Không merge/duyệt/GO; APK abba1e4 vẫn mẫu, client/bridge ngoài APK.
+
+- 2026-10-24T00:44:29+07:00 START đính chính docs T6.3 theo PO00:44: status voice/lead23:32 xác nhận truc-tiep đã kéo23:31 trước rút máy. Chỉ sửa report và đoạn handoff frontend mới; không đọc dữ liệu riêng/adb, không test/build, không amend, giữ proposal/SHA tiền tố/shutdown90s.
+
+- 2026-10-24T00:45:16+07:00 DONE đính chính mốc A2 theo PO00:44: b6a3a5d926defc6cca722b52999d427339c01354, commit docs riêng/không amend. Report và handoff frontend ghi đã kéo23:31 theo bàn giao23:32, sáng xác nhận bản lưu trước gỡ/cài đè, không suy backup đủ. Giữ SHA tiền tố/shutdown90s/proposal. Không dữ liệu riêng/adb/test/build/API. DỪNG phần làm thay sau gửi hash.

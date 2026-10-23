@@ -9,7 +9,7 @@ Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên
   - Chưa có: test UI Compose, chạy thật trên A06 (sáng mai), brain thật.
 - **GO-request A3** `docs/spec/android-a3-go-request.md`: nhánh `la-frontend-a3-go` (worktree `.worktrees/la-frontend-a3-go`, từ main cb4b668) commit 7ada414. Chờ chủ dự án duyệt 4 câu sáng 24/10.
 - Review la-brain a56a659 build.gradle.kts: ĐẠT (đã báo).
-- Sau lượt máy, khi nối brain: pick la-voice 6adae6b (GiaoChuTraLoi, không vào APK sáng, lead 00:05); DieuPhien tách `loi:tra_loi_*` khỏi lỗi giọng đọc (sự kiện + câu la-po riêng); NguonTraLoi thêm loi/lyDo huỷ; client theo phiên, whenComplete luôn post main. Chờ hash la-brain sửa V1/V2 (StartRejected, http_error+httpStatus, final 0 trước khi ghi body) rồi review lại.
+- Sau lượt máy, khi nối brain: pick la-voice 6adae6b (GiaoChuTraLoi, không vào APK sáng, lead 00:05); DieuPhien tách `loi:tra_loi_*` khỏi lỗi giọng đọc (sự kiện + câu la-po riêng); NguonTraLoi thêm loi/lyDo huỷ; client theo phiên, whenComplete luôn post main. la-brain client bb43909 review ĐẠT (thấp: always post; chữ toàn khoảng trắng → frontend coi rỗng; gọi start() ở worker). Câu lỗi: la-po dfe24e4 (android-ui-copy 6.2, đã bỏ NHÁP; 0đ chỉ khi settlement NOT_SENT + FINAL + vnd=0).
 - Build: `cd android && export ANDROID_HOME=$HOME/Android/Sdk JAVA_HOME=$HOME/Android/jdk-21; ./gradlew --no-daemon --offline clean assembleDebug testDebugUnitTest`; quyền: `$ANDROID_HOME/build-tools/35.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk`.
 - Desktop còn treo: T5.86 (la-frontend-t5.86c 7b3c966) chờ gộp sau G2; con trỏ chờ lead quyết (e64a308).
 
@@ -169,3 +169,42 @@ Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra lo
 - Worktree .worktrees/la-ui-2, HEAD 9b55397 (từ main 4504b7c). Commit: micro eb90733, mini mẫu c8bc0c8+425bec0, la-qa làm thay 9dc88cb..246c18b + báo cáo 7127183, review sửa aee36bb, C03 mini 9b55397 (pick 149bc26).
 - Chờ: la-voice review aee36bb/9b55397; la-po chốt câu ô Nhìn khi nguồn là tab trình duyệt (app.js capNhatNut, hiện "Tab trình duyệt: {tên}") → áp vào commit riêng, chạy node + smoke-ws, gửi hash.
 - Test: node --test web/tests/*.test.mjs; node web/tests/smoke-{ws,a11y,mini}-firefox.mjs (8774/8775/8779), kiểm 8770 trống trước.
+
+## 2026-10-24T00:42:23+07:00 — T6.3: la-qa làm thay cho la-frontend, bàn giao chỉ đọc/docs
+
+Theo PO điều phối dự phòng 00:32: lead/voice/frontend hết quota tới02:10; PO không merge/duyệt/GO. Commit báo cáo **8529605571d8d8e7c423b301e3c1ed13d1a3cee0**, nhánh la-qa, file `bench/ANDROID-A3-INTEGRATION-HANDOFF.md`. Không checkout hoặc sửa worktree/code frontend, không test/build mới hay thiết bị. Các mục lịch sử phía trên giữ nguyên.
+
+### APK sáng giữ nguyên
+
+- Pin UI/APK: `abba1e4dcfa2881ae953460dc34a9df2c79d0d5a`, nhánh la-android-a3-ui. Frontend status00:03 ghi57test/lint0, APK chưa cài/khôngINTERNET; đây là số bàn giao cũ, QA không chạy lại hôm nay. SHA được nguồn điều phối ghi tiền tố `08bb84c2…`; cần đủ SHA256 và đối chiếu tệp trước cài, không suy phần còn thiếu.
+- Đã nối nhận dạng trên máy/PhienNghe, CongDoc giọng offline, capture RAM, khung nổi và thông báo cùng PhienChung. `PhienChung.kt:63` vẫn tạo `TraLoiMau`, chưa ShopMessagesClient. Source giong ở abba1e4 khớp a4ae040. **Bridge6adae6b vẫn ngoài APK sáng** theo lead00:05, không tự đổi APK để thêm model.
+- Runbook trong pin: `android/tools/a3-sang.md` + pin-30p.sh. Theo bàn giao voice/lead23:32 (status/lead-checks.md:593, status/la-voice.md:338), `truc-tiep-20261023-233019.jsonl` đã được kéo về23:31 trước khi rút máy; báo cáo9115775 đã chấm s1. Sáng voice xác nhận bản lưu và giữ dữ liệu app, không gỡ app/cài đè trước khi xác nhận. Đây là mốc tài liệu, chưa khẳng định backup đủ; QA không đọc dữ liệu riêng/adb để kiểm lại. Không chạy adb qua đêm.
+
+### Các bản riêng đã sẵn sàng ở mức JVM
+
+- Brain đủ chuỗi `a56a659`→`8104bc4`→`0f0a948`→`f6054e6`→**`bb43909a05c26e6a5fd81b8dcc54868971412003`**. Bản cuối đã đóng3P2; QA report baseline98f2eb94d58712f621f868762935b73e3e368753 + e5187553f3dab699f8f905a86d3f99d971b176af,125JVM PASS (không chạy lặp ở lần bàn giao này). Không dừng ở bản0f/f605.
+- Voice bridge `6adae6b729976e1a35d86a1e1550b1ec67143223`; QA37fa87d8b8be8ca322acb56ce41b06d6f99f0924, full45JVM +1probe riêng. Chưa HTTP→Android Handler/loa thật. Tất cả source/JVM không phải nghiệm thu Android.
+- Client giữ completed/reason, HTTP lỗi=http_error+httpStatus, StartRejected.code.wire, SendPhase/reserved/status; budgetReason hiệnUNKNOWN, không suy ngày/giờ/GO. Public future là bản sao; forced unknown chốt đủ reserve một lần, EOF muộn không settle lại; shutdown vẫn đợi cả settlement và transport thật.
+
+### GO-request và câu chữ đúng bản240 — chưa được cấp GO
+
+- `7ada414dd7bf6c8267a366d1e6446b1bfbc2ef0a`, nhánh la-frontend-a3-go, `docs/spec/android-a3-go-request.md`. Đây là bản **giữ max_tokens240 như PC** theo đính chính lead00:12; đề nghị160 ở648df21 đã bị thay, không chờ commit160.
+- Chủ dự án còn phải duyệt INTERNET/đường dữ liệu, tự nhập key+Keystore, trần/quy trình usage và lượt thử; **5lượt/300đ chỉ là đề xuất**, chưa GO/cap runtime. Giữ5000đ/ngày và7000đ/giờ độc lập; trần team20000đ cần lead kiểm/cửa sổ PC HOLD.
+- Ui-copy `dfe24e4a304b66699cc7d89e55c946280fda4ddd`, mục6.2. Câu0đ chỉ khi settlement NOT_SENT+FINAL+vnd0; null không phải0. `loi:tra_loi_*` phải tách khỏi lỗi TTS, điều khiển Hủy/Dừng không biến thành lỗi shop, không tự gửi lại.
+
+### Việc còn chờ frontend/lead khi trở lại
+
+1. Lead review/gộp chuỗi đúng bản cuối; không merge cả nhánhQA có lịch sửWIP. Chưa có quyền thay APK sáng/cấp GO từ bàn giao này.
+2. Sau duyệt phù hợp, nối client thật vào NguonTraLoi, bridge main-thread/onEnd/onError/lý do huỷ, loại sự kiện lượt cũ; hiện DieuPhien gom mọi `loi:` vào lỗi giọng.
+3. Nối khung hiện tại/tuổi/xác nhận/thiếu hình/dừng hoặc tạm dừng nhìn vào request, giữ ảnh RAM; đang capture/khung nổi không chứng minh model nhận ảnh.
+4. Nối SQLite bền vững và kiểm instrumentation mở lại sau kill/reboot; gate quỹ mỗi GO, ledger/ID/lượt/usage/unknown/export và đối soát Android. JVM RAMstore chưa thay kiểm SQLite thật.
+5. Dừng chặn request mới nhưng giữ dịch vụ phiên tới khi client thực dọn xong. PhienService hiện dừng theo trạng thái phiên/mic, chưa hook shutdown. GO-request ghi “tối đa90s” cần owner đối chiếu lại:90s épunknown không bảo đảm transport mắc đã thoát; không giả sạch bằng timer.
+6. Màn key/Keystore, INTERNET/network_security_config/dataExtractionRules và câu riêng tư bản có model đều CHƯA NỐI, không tự thêm quyền khi owner/lead chưa duyệt. Refresh proposal còn dẫn0f/NHÁP và ui-copy còn ghi2P2 chờ để khớp bb43909/QA; không sửa câu/design qua handoff này.
+7. APK ghép mới cần pin/đủSHA/quyền, slotA06+GO riêng. amDauMs hiện là callbackengine, không phải tiếng loa/A4; số mẫu0đ hoặc testsource không đóng nghiệm thu.
+
+Các exec test QA trước đã kết thúc; không còn session tool chạy dở. Không dừng tiến trình người khác. Lần làm thay này chỉ đọc Git/ghi docs/điều phối, không API/GET/GPU/adb/cổng/test/build/thiết bị.
+
+## 2026-10-24T00:45:16+07:00 — Đính chính mốc A2, la-qa làm thay cho la-frontend và dừng phần làm thay
+
+- Theo PO00:44, commit docs riêng **b6a3a5d926defc6cca722b52999d427339c01354**, cha8529605571d8d8e7c423b301e3c1ed13d1a3cee0; không amend. Report mục1/cổng slot và đoạn Runbook mới ở mục00:42 đã sửa: theo bàn giao voice/lead23:32, truc-tiep-20261023-233019.jsonl đã kéo về23:31 trước rút máy; sáng voice xác nhận bản lưu/giữ dữ liệu app, không gỡ app/cài đè trước xác nhận. Không khẳng định backup đầy đủ.
+- Chỉ đọc status/lead-checks.md:593 và status/la-voice.md:338, không đọc dữ liệu riêng hoặc dùng adb để xác minh lại. Giữ phát hiện SHA tiền tố, shutdown90s và proposal/design nguyên trạng. Không test/build/API/GET/GPU/thiết bị/cổng. QA đã dừng phần làm thay sau khi gửi hash.
