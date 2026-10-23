@@ -4,7 +4,7 @@
 **Đã gộp vào main từ 22:15 ngày 23/10**
 - G2 bù: shop tăng 129,2915đ, app ghi 129,2785đ, lệch −0,01%, không có khoản chưa rõ mới (`9a96704`). 11 lượt chưa đánh dấu nên chưa chấm nội dung; G2-01/02/05 là **miễn đo**, không phải đạt.
 - Đã sửa mốc bắt đầu phiên kèm mã phiên (`7249c15`), thông tin tiền giọng đọc kể cả 0đ và công cụ đối soát (`35d8954`, `f741709`). Số buổi G2 cũ giữ nguyên.
-- Đã gộp bộ chạy thử T5.70 và bài rà lỗi (`91c9586`); **chưa được chạy trả tiền**. Đã ghi lựa chọn GĐ3/GĐ4 của chủ dự án (`9160f3e`): giữ mục tiêu câu đầu 3,5 giây; dùng thử ba ngày theo luật đã chọn.
+- Đã gộp bộ chạy thử T5.70 và bài rà lỗi (`91c9586`); **chưa được chạy trả tiền**. Đã ghi lựa chọn GĐ3/GĐ4 của chủ dự án (`9160f3e`): giữ mục tiêu câu đầu 3,5 giây; dùng thử ba ngày theo luật đã chọn. **Mới 03:15: T5.30 đã gộp cờ tổng tự quan sát/nhớ** (`1360343` + `4035975` + `55213a6`), vẫn tắt theo phiên/hồ sơ; OBS-A40ca chưa chạy, cần GO riêng.
 - Android: đã gộp bộ đối chiếu luật tiền (`84f29ce`, QA `1c7b437`), phạm vi A3/A4 (`06099a3`), câu chữ bản thử (`d280312`) và câu lỗi đã khớp mã (`f5dad74`, từ `dfe24e4`). Đây chưa phải bằng chứng app hội thoại hoàn chỉnh chạy trên A06.
 
 **Đã đo trên Galaxy A06 5G, Android 16 — các bản Android ở nhánh thử**

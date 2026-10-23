@@ -594,3 +594,5 @@
 - 2026-10-24T03:01:07+07:00 — XONG kiểm: lead hoạt động02:59, cảnh báo không khớp. Đã ghi lead-checks/handoff, giữ nghỉ/chờ việc mới; không giao trùng hoặc mở test/API/thiết bị.
 
 - 2026-10-24T03:16:08+07:00 — BẮT ĐẦU lead03:15: cập nhật dòng T5.30 TASKS cây chính và after-g2-plan theo cờ tổng đã gộp, mặc định tắt từng phiên/hồ sơ; OBS-A vẫn cần GO riêng. Ghi chú nháp báo cáo sáng, không gửi. Chỉ docs/điều phối, không API/A06/adb/GPU/test runtime.
+
+- 2026-10-24T03:18:29+07:00 — XONG lead03:15: after-g2-plan.md commit7203d9ad82ab5cf91e6a7d879331d4375b85caa5 (+5/−3), ghi T5.30 cờ tổng đã main db223b3/fbcfd74/1b256f1 (1360343/4035975/55213a6), vẫn mặc định tắt tự quan sát theo phiên/nhớ theo hồ sơ; OBS-A40ca UNRUN/cần GO riêng. Đồng bộ dòng T5.86 phụ thuộc đã gộp03:11; quỹ/ngưỡng/thứ tự/đối soát giữ nguyên. TASKS cây chính chỉ ô Trạng thái T5.30 dòng101; báo cáo sáng thêm ghi chú, giữ39dòng/CHƯA GỬI. Đã gửi lead qua Herdr, chưa coi là đã review; file điều phối không commit riêng. Kiểm hash/ancestor/NFC/diff sạch, PO sạch; không code/test runtime/API/GET/A06/adb/GPU,0đ.
