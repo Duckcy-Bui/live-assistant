@@ -297,3 +297,5 @@
 2026-10-23T16:16:58+07:00 — Bắt đầu T5.83→T5.81 JSONexportcompat theo lead16:15:mergeapprovedmain, dùng taoTheG2.banChep từweb/g2-card.js/unitNode tạo5lượtgiả (ngắt/UNMARKED/phụ/thiếuassistant), lưufixture rồireader0600. Khôngbrowser/app/API/GPU.
 
 2026-10-23T16:27:10+07:00 — Xong exportT5.83→readerT5.81:546b4545f6b17fbff251c5a9b0afbdbfc0d79460;4Node/44PythonPASS,JSONhàmtrangthật5lượt9message,dữliệugiả. Đãgửilead/frontend/PO;tiếpnhậnreview73e70546và257495c5riêngtheobrain16:26,offline.
+
+2026-10-23T16:32:11+07:00 — T5.81 fixture546b454 đã lên mainf0d747d; đã gửi adapter/cohort H/I cho brain T5.70. Chờ main gộp frontend03eca064 rồi cập nhật pin/SHA bằng commit mới. Không API/GPU/Firefox/server.
