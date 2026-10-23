@@ -111,6 +111,9 @@ class VoiceConfig:
     max_turn_s: float = 0.0              # L-25: 0 = không giới hạn thời gian nói trước khi chốt lượt
     commit_words: tuple[str, ...] = ('xong', 'hết')   # L-17: nói ở cuối câu để gửi ngay
     max_partials_per_turn: int = 4       # L-22: quá thì ngừng phát partial, brain soạn 1 bản lúc chốt
+    # T5.68 (thử nghiệm, 0 = tắt): chốt bằng phím mà sau bản STT tạm chỉ có ≤ chừng này ms tiếng (khối VAD
+    # p ≥ neg_threshold) thì dùng lại bản tạm thay vì chạy lại Whisper cả câu. Có thể mất một tiếng rất ngắn.
+    commit_reuse_tail_voice_ms: int = 0
     vad: VadConfig = field(default_factory=VadConfig)
     stt: SttConfig = field(default_factory=SttConfig)
     # L-37 (T4.40): VieNeu (trong máy) → gpt-4o-mini-tts → Piper. Đã bỏ Gemini (L-31).
@@ -138,6 +141,7 @@ class VoiceConfig:
                   max_turn_s=d.get('max_turn_s', 0.0),
                   commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),
                   max_partials_per_turn=d.get('max_partials_per_turn', 4),
+                  commit_reuse_tail_voice_ms=d.get('commit_reuse_tail_voice_ms', 0),
                   vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])

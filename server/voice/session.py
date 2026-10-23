@@ -395,9 +395,14 @@ class VoiceSession:
             by = 'max_len'
         from_rev = None
         r = result
-        if r is None and self.early is not None and self.early_rev > self.resumed_after and not ev.forced:
+        commit_ms = _now_ms()
+        source = 'given' if r is not None else 'full'
+        early = self.early
+        early_busy = early is not None and not early.done()   # T5.68: Whisper đang chạy bản tạm lúc chốt
+        if r is None and early is not None and not ev.forced and self._may_reuse_early(ev, by):
             try:
-                r = await self.early    # không nói tiếp sau lần ngừng cuối: audio như nhau, dùng lại kết quả
+                r = await early         # audio sau bản tạm chỉ là im lặng (hoặc tiếng rất ngắn): dùng lại kết quả
+                source = 'early' if self.early_rev > self.resumed_after else 'early_short_tail'
             except asyncio.CancelledError:
                 r = None
         self.early = None
@@ -410,7 +415,10 @@ class VoiceSession:
                 'audio_ms': r.audio_ms, 'stt_ms': r.stt_ms,
                 'speech_start_ms': self.utt_start_ms, 'speech_end_ms': speech_end_ms,
                 'speech_end_mono_ns': speech_end_mono, 'turn_final_ms': turn_final_ms,
-                'turn_final_mono_ns': ev.t_mono_ns, 'stt_done_ms': stt_done_ms}
+                'turn_final_mono_ns': ev.t_mono_ns, 'stt_done_ms': stt_done_ms,
+                # T5.68: kết quả STT lấy từ đâu và phải chờ bao lâu sau khi chốt (đo, không đổi hành vi)
+                'stt_source': source, 'stt_wait_ms': round(stt_done_ms - commit_ms, 1),
+                'stt_early_busy_at_commit': early_busy, 'voice_after_pause_ms': ev.voice_after_pause_ms}
         # T5.27 (M3): mốc kết quả STT trong trace; chữ CHỈ có khi bật log_text (buổi đo, câu mẫu)
         self._trace_mark('utterance', utt_id=utt_id, turn=self.utt_turn, speech_start_ms=self.utt_start_ms,
                          rejected=r.rejected, **({'text': r.text} if self.cfg.log_text and not r.rejected else {}))
@@ -423,6 +431,18 @@ class VoiceSession:
             self._set_state('thinking')
         await self.emit({'type': 'user.utterance', 'text': r.text, 'from_partial_revision': from_rev,
                          'avg_logprob': r.avg_logprob, 'utterance_emitted_ms': _now_ms(), **base})
+
+    def _may_reuse_early(self, ev: VadEvent, by: str) -> bool:
+        """T5.68: được dùng bản STT tạm (audio tới speech_pause gần nhất) làm kết quả chốt không?
+        - Không có tiếng mới từ lúc ngừng (không speech_resume sau revision của bản tạm): luôn được, như trước.
+        - Đã có speech_resume: chỉ khi chốt bằng phím, bật cờ commit_reuse_tail_voice_ms (mặc định tắt) và phần có
+          tiếng sau bản tạm ≤ ngưỡng đó. STT riêng phần đuôi không rẻ hơn chạy lại cả câu (Whisper luôn đệm 30 s,
+          ~476 ms + 3,4 ms mỗi giây audio), nên ngoài hai trường hợp này là chạy lại cả câu."""
+        if self.early_rev > self.resumed_after:
+            return True
+        lim = self.cfg.commit_reuse_tail_voice_ms
+        tail = ev.voice_after_pause_ms
+        return by == 'key' and lim > 0 and tail is not None and tail <= lim
 
     async def _after_speech(self, st: SpeechStream) -> None:
         await st.done()

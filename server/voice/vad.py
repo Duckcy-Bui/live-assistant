@@ -35,6 +35,9 @@ class VadEvent:
     forced: bool = False            # speech_end do chạm max_utterance_s
     committed: bool = False         # speech_end do người dùng gửi ngay (force_end)
     last_voice_ms: int | None = None  # cuối khối có giọng cuối cùng (L-01), chỉ có ở speech_end
+    # T5.68: ms có tiếng (khối p ≥ neg_threshold) sau speech_pause gần nhất, tức sau audio của STT tạm; None = chưa có
+    # speech_pause nào trong đoạn này. Chỉ có ở speech_end.
+    voice_after_pause_ms: int | None = None
 
 
 @lru_cache(maxsize=1)
@@ -74,6 +77,7 @@ class StreamingVad:
         self.pre: list[np.ndarray] = []   # vài khối gần nhất trước khi bắt đầu nói
         self.utt: list[np.ndarray] = []   # audio của đoạn đang nói
         self.last_voice = 0               # số mẫu tại cuối khối có giọng gần nhất
+        self.after_pause: int | None = None   # T5.68: số khối có tiếng từ speech_pause gần nhất (None: chưa ngừng)
 
     def set_speaking(self, on: bool) -> None:
         self.speaking = on
@@ -138,10 +142,13 @@ class StreamingVad:
                 self.in_speech, self.run_sil, self.paused, self.settled = True, 0, False, False
                 self.utt, self.pre = self.pre, []
                 self.last_voice = self.samples
+                self.after_pause = None
                 return self._event('speech_start')
             return None
 
         self.utt.append(chunk)
+        if self.after_pause is not None and p >= cfg.neg_threshold:
+            self.after_pause += 1      # đếm rộng: cả khối lưng chừng (giữa hai ngưỡng) cũng coi là có tiếng
         if p < cfg.neg_threshold:
             self.run_sil += 1
         elif p >= cfg.threshold:
@@ -158,6 +165,7 @@ class StreamingVad:
             return self._end(forced=True)
         if not self.paused and sil_ms >= cfg.early_stt_ms:
             self.paused = True
+            self.after_pause = 0
             return self._event('speech_pause', with_audio=True)
         if self.paused and not self.settled and sil_ms >= cfg.settle_ms:
             self.settled = True
@@ -175,6 +183,8 @@ class StreamingVad:
     def _end(self, forced=False) -> VadEvent:
         ev = self._event('speech_end', with_audio=True, forced=forced)
         ev.last_voice_ms = self.last_voice * 1000 // SR
+        ev.voice_after_pause_ms = None if self.after_pause is None else self.after_pause * CHUNK_MS
+        self.after_pause = None
         self.in_speech, self.run_sp, self.run_sil, self.paused, self.settled = False, 0, 0, False, False
         self.utt = []
         return ev
