@@ -151,7 +151,7 @@ Trạng thái: `todo` / `doing` / `blocked` / `review` / `done`. Giờ ghi lấy
 | T5.43 | Bảng tiêu chí GĐ3/GĐ4 so với hiện trạng main | la-po | docs/spec/g3-g4-status.md | doing |
 | T5.44 | GĐ4: cảnh báo gần/chạm trần tiền ngày, hiện model đang dùng và tiền hôm nay | la-frontend | Test + smoke + hash | doing |
 | T5.45 | Phân tích WER giọng thật 16,09% (W12/W17 thu hỏng 1,6 s; từ kỹ thuật), chặn ảo giác STT (outro, >7 từ/giây), hotwords tắt mặc định, wer_session mời đọc lại khi STT loại + đóng pw-record an toàn | la-voice | Test + báo cáo không chép bản ghi giọng | done (code cec7227, doc c82dcde; 42 test pass có GPU) |
-| T5.46 | `docs/spec/g2-wer-remeasure.md`: quy tắc đọc lại, tiêu chí đo lại sau T5.45; g2-go-no-go ghi WER chưa đạt | la-po | Docs + hash | doing |
+| T5.46 | `docs/spec/g2-wer-remeasure.md`: quy tắc đọc lại, tiêu chí đo lại sau T5.45; g2-go-no-go ghi WER chưa đạt | la-po | Docs + hash | done (28835dd → main) |
 | T5.47 | Rebase T5.30 (8dd394d, observe/memory=true) lên main trong worktree ứng viên, chạy phần offline T5.13 với LLM giả | la-brain | Hash + số test; chưa gộp | done offline: 308fefb (gồm 6610d99), 87 test +15 subtest PASS; ứng viên chưa gộp |
 | T5.48 | Mốc phía trang cho đo nói chen GĐ3: lúc nhận tts_stop và lúc tiếng thật sự im, gửi qua WS (tên trường chốt với la-voice/la-qa) | la-frontend | Unit JS + hash | review đạt (43d7a10, 80f28cd); gộp cùng T5.44 sau smoke G2 |
 | T5.49 | Cảnh báo mức thu micro khác 50% (L-20) khi Bắt đầu phiên: voice đọc mức (hàm chung từ wer_session), app/trang hiện nhắc kèm lệnh wpctl, không tự đổi | la-frontend + la-voice + la-po (câu chữ) | Unit + pytest nhẹ + hash | doing |

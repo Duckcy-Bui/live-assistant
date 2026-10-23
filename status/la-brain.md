@@ -188,3 +188,5 @@
 - 2026-10-23T12:12:13+07:00 — Tiếp tục T5.47 sau reboot, session01a1672a-7979-7031-ae07-39b4391d88f5. Đã đọc handoff/gitstatus: worktreeT5.40 sạch, T5.47 chưa tạo. Dựng candidate riêng từ8dd394d lên main5212646; chỉ testbrainCPU giả, khôngAPI/GPU/8770/Firefox/app/heavy suite.
 
 - 2026-10-23T12:18:38+07:00 — T5.47 xong offline: 308fefbebc1ff7cb05cd06e76317a6382fc80db0, nhánh la-brain-cand-t5.47, nền 5212646; config rebased 6610d99 (observe/memory=true). 87 test +15 subtest PASS7,63s, CPU/provider giả, chặn mạng/key/model/app. Chưa gộp main; không API/GPU/8770/Firefox. T5.40 vẫn chờ review/GO sau G2.
+
+- 2026-10-23T12:19:48+07:00 — Bắt đầu T4.90b: đọc journal reboot và sửa phục hồi Codex/Claude, fork, đăng ký tên; chỉ Herdr giả offline. T5.47 giữ ứng viên, không gộp.

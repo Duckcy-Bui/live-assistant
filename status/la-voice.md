@@ -153,3 +153,5 @@
 - 2026-10-23 12:15 T5.42/T5.48 phần voice offline: nhận tts_stop_timing ghi vào timing của lượt
 - 2026-10-23 12:17 T5.42 offline + T5.48 voice xong (f2564e5); đã báo la-lead, la-frontend. Bắt đầu T5.49
 - 2026-10-23 12:19 T5.49 voice xong (37e1da4); đã báo la-frontend, la-lead
+- 2026-10-23 12:19 T5.49 sửa review (91ea3e2); đã báo la-lead
+- 2026-10-23 12:20 T5.49 đạt (la-lead gộp cùng app). T5.42 phần offline đã xong (bec7aa9→340a468, f2564e5); chờ la-lead báo G2 xong để chạy bargein_bench trên GPU
