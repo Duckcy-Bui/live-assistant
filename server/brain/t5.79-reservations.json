@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-23T14:29:57+07:00",
+  "source": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "mode": "ro/query_only; SELECT 6 ids only",
+  "rows": [
+    {
+      "id": "0b92fc43-d0a4-45d7-9798-726230c81265",
+      "day": "2026-10-23",
+      "reserved": "50.44650000000000000",
+      "amount": "50.44650000000000000",
+      "status": "unknown"
+    },
+    {
+      "id": "4507c156-6980-4c63-8065-8f31cf30b2f7",
+      "day": "2026-10-23",
+      "reserved": "50.13450000000000000",
+      "amount": "50.13450000000000000",
+      "status": "unknown"
+    },
+    {
+      "id": "4b87259a-e28d-4a25-bd17-a1a5849e7f1f",
+      "day": "2026-10-23",
+      "reserved": "20.3206250",
+      "amount": "20.3206250",
+      "status": "unknown"
+    },
+    {
+      "id": "ed53cf56-bc3f-4f80-bbfb-49cc1ab107dd",
+      "day": "2026-10-23",
+      "reserved": "19.93468750",
+      "amount": "19.93468750",
+      "status": "unknown"
+    },
+    {
+      "id": "f46feea8-0162-4c6e-8e5a-c4bbe2911b5a",
+      "day": "2026-10-23",
+      "reserved": "50.13450000000000000",
+      "amount": "50.13450000000000000",
+      "status": "unknown"
+    },
+    {
+      "id": "fa32bf49-64de-4317-8788-eabb4973a38a",
+      "day": "2026-10-23",
+      "reserved": "50.44650000000000000",
+      "amount": "50.44650000000000000",
+      "status": "unknown"
+    }
+  ]
+}
