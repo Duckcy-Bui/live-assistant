@@ -366,3 +366,5 @@
 - 2026-10-23 18:04:53 +0700 — ĐANG RÀ M3 27345d1 theo frontend/lead18:03: năm điểm R01/02/04/05/08 đã ghép ở mã; đối chiếu dải trạng thái mục26, không test/UI/API/GPU.
 
 - 2026-10-23 18:05:28 +0700 — XONG rà M3: e3e32eca0ed36e881b4cd36e7abd84ae0cf2b711: rà đúng M3 27345d1c05707348c1570956c664caac9e0526d9. R01/R02/R04/R05/R08 đã ghép ở mã; privacy app1226 và fallback generic đã có trong nội dung. Dải khớp câu mục26, còn R09/P2 dải mời nghe lúc mẫu loa và R10/P2 chưa bảo vệ đúng lượt/kết quả dừng cho câu Đã ngừng. Đã báo frontend/lead/voice qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ. Diff/show đạt.
+
+- 2026-10-23 18:07:52 +0700 — BẮT ĐẦU hướng dẫn UI mới theo lead18:05: cập nhật nháp user-guide theo M3 27345d1, phân biệt T5.97 còn chờ ghép, sửa tin mời cây chính; chỉ docs/0đ.

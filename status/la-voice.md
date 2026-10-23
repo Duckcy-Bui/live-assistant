@@ -262,3 +262,4 @@
 - 18:02 la-po xác nhận R08 6e8f7ae đúng ui-copy (report 9bf6559). Chờ M3.
 - 18:03 bắt đầu review M3 27345d1 (phần voice: nghe/nói/nói chen, preview, mini pick)
 - 18:05 review M3 27345d1 đã gửi: vừa 1 (nói chen không vẽ lại), thấp 2. Tiếp: 2 P2 T5.97 của la-qa.
+- 18:07 T5.97 P2 sửa 495c41a (mini 25, npm 144, smoke 26/26). Chờ việc.
