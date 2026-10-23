@@ -584,3 +584,9 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Lead17:41 yêu cầu kiểm nhanh cd03211187fc560e517af389d4c7c2fc294e1fd0 (mini.css/SID/ACKclient/dedup/freshness/firstsentence), đang chuẩn bị checkout detached mới trong .scratch QA, không merge peer. Tiếp chạy probe chuyển kỳ vọng và ownerunit nhẹ, ghi từng điểm đạt/chưa đạt, commit doc/hash thật gửi lead/voice/frontend.
 - Review frontend smoke7a2e745 còn pending sau mini; chỉ đọc source theo plan d58be0e, không Firefox. T5.96 helper599432d đã lead gộp9697236, frontend tích hợp sau M3.
 - Giới hạn hiện tại CPU nhẹ/offline; không GPU/877x/Firefox/API/GET/audio, không thay đổi peer. Tracked sạch sau commit, chỉ .scratch owned untracked.
+
+## 2026-10-23T17:46:18+07:00 — Đã kiểm sửa mini cd03211
+- Report gốc8d72161a50229b4e2f976dcae5a184f9629b598d + phụ lục36ccd2341e4b9c55f82f1be46c2e0c839eca690f (đều gitrevparse), bench/T5.94-MINI-REVIEW.md. Peerpin cd03211187fc560e517af389d4c7c2fc294e1fd0 checkoutdetached .scratch/review-t594-cd03211, không merge.
+- Owner17unitPASS54,255748ms; CPUprobe7nhánhđóng/2còn. CSPexternal/SIDstrict/clientACKmulti/dedup/gui3501ms/câuđầuwire<=160/allowlist đạt. Còn2vừa: bridge180–184 ACKđúngSID/client/idnhưngcmdsai vẫn xóa pending/notifyok; mini19,41/catCau43–51/css43–45 nối nhãnngắt vào clamp2dòng, chưa node riêng. Đãgửi preliminary3agent; lệnhline185–189 sơ bộ sai, report sửa180–184.
+- Probe .scratch/review-t594-fixed-probe.mjs SHA f0401b1c8d57ea88a47e80c3b89d1ffaa8489b16d17c07997f96558922bcf606; evidence64bb3c91b961ec712e1772e89bd09abf4e6032c2c14cd6ae95b0e5f7797fd094. Run node --permission --allow-fs-read=/home/duckcy/work/live-assistant/.worktrees/la-qa .scratch/review-t594-fixed-probe.mjs (CPUfake,khôngFirefox).
+- Tiếp chờownerfix2điểm rồi kiểmhashmới; reviewfrontendsmoke7a2e745 theo yêu cầu17:33 cònpending, được đọcsource/CPUunitkhôngFirefox. KhôngGPU/877x/API/GET/audio.

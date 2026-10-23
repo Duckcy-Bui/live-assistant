@@ -280,3 +280,5 @@
 - 2026-10-23 17:35:47 +0700 — DONE T5.93 app6686b5e ĐẠT; báo cáo7a337b8cc2cb90a4ad536e01be7a4a282b7aa3fa. Owner3 PASS + reviewer Hub/brain/voice/ledger thật, synth giả:7ID sai,2preview, rate qua reconnect,0ledger/history/turns. M1dc3a237 kiểm lạiĐẠT (1test +2ca Event). Hai thấp: FakeVoice chưa hủy task preview, UI tts_stop chưa xóa nhãn mẫu. Không API/GPU/socket/browser.
 
 - 2026-10-23 17:41:02 +0700 — WIP T5.70 cd961d0dcebdd37ba28c00b423c46d2672ea0462: chỉ viết t570_finalize + test giả (UNRUN), pin và note live binding. Chưa nối CLI/HTTP/controller thật, không API/GPU/server/test. Giữ live_binding_reviewed=false. Mốc viết này xong, chưa tuyên bố implementation đạt. Chờ M3 frontend để review khi có hash.
+
+- 2026-10-23 17:46:13 +0700 — START docs riêng: chốt day_basis/cửa sổ usage cho T5.70, T5.40 và OBS-A theo lead17:45; không đổi code, không test/API.

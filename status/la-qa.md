@@ -315,3 +315,5 @@
 2026-10-23T17:31:20+07:00 — Bắt đầu review T5.94 snapshot5933a1b: chỉ source+unitCPU trong checkout tách biệt, allowlist/SID/160ký tự/liveness/ACK/nhiều mini. Không Firefox/cổng/API/GPU, không sửa peer.
 
 2026-10-23T17:43:53+07:00 — T5.94 review gốc đã commit 8d72161a50229b4e2f976dcae5a184f9629b598d (1cao/4vừa, 12unitPASS+CPUprobe). Bắt đầu kiểm sửa cd03211187fc560e517af389d4c7c2fc294e1fd0 bằng probe CPU; không Firefox/cổng/GPU/API.
+
+2026-10-23T17:46:18+07:00 — Xong kiểm T5.94 cd03211: 17/17 unit PASS54,26ms+CPU probes. CSP/SID/client+dedup/freshness/câu đầu wire đạt; còn2vừa ACK sai cmd vẫn nhận và nhãn ngắt còn trong clamp. Hash gitrevparse36ccd2341e4b9c55f82f1be46c2e0c839eca690f, report bench/T5.94-MINI-REVIEW.md; đã báo owner sửa, không Firefox/cổng/GPU/API.
