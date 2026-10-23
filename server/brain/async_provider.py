@@ -1,29 +1,35 @@
 """Provider Anthropic async cho L-11; đóng HTTP thật khi task bị huỷ."""
 import asyncio
 import json
-from pathlib import Path
 import time
 
 import httpx
 
 from .providers import ProviderError, StreamEvent, Usage, request_body
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
+from .request_policy import validate_model_requests
 
 
-def read_shop_key():
-    key = Path(SHOP_KEY_PATH).expanduser().read_text().strip()
+def read_shop_key(key_path=SHOP_KEY_PATH):
+    try:
+        path = brain_key_path(key_path)
+    except ValueError:
+        raise ProviderError('invalid_key_path') from None
+    key = path.read_text().strip()
     if not key or "\r" in key or "\n" in key:
         raise ProviderError("invalid_key")
     return key
 
 
 class AsyncProvider:
-    def __init__(self, *, client=None, key_reader=read_shop_key, timeout_factory=asyncio.timeout,
-                 monotonic=time.monotonic):
+    def __init__(self, *, client=None, key_reader=None, timeout_factory=asyncio.timeout,
+                 monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None):
+        self.key_path = brain_key_path(key_path)
+        self.model_requests = validate_model_requests({} if model_requests is None else model_requests)
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
         self.owns_client = client is None
-        self.key_reader = key_reader
+        self.key_reader = key_reader if key_reader is not None else lambda: read_shop_key(self.key_path)
         self.timeout_factory = timeout_factory
         self.monotonic = monotonic
 
@@ -33,7 +39,8 @@ class AsyncProvider:
 
     async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160,
                      header_timeout_s=8, read_idle_timeout_s=30):
-        body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens)
+        body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens,
+                            model_requests=self.model_requests)
         if len(history) > 8 or any(m.get("role") not in {"user", "assistant"} or
                                   not isinstance(m.get("content"), str) for m in history):
             raise ProviderError("invalid_history")

@@ -11,6 +11,10 @@ profiles_dir = "profiles"
 log_text = false
 save_frames = false
 
+[brain.model_requests."claude-haiku-5-5"]
+# T4.75: chuẩn bị, chưa bật model. Không gửi temperature/top_p/top_k.
+thinking = { type = "disabled" }
+
 [brain.policy]
 memory = false # Đã duyệt L-39; bật cờ ngay sau nghiệm thu G2 (L-41), prefs riêng mỗi hồ sơ
 observe = false # Đã duyệt L-38; bật cờ ngay sau nghiệm thu G2 (L-41)

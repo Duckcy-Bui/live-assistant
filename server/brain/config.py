@@ -9,7 +9,8 @@ from .engine import Policy
 from .session import SessionPolicy
 from .observe_policy import ObservePolicy
 from .memory_policy import MemoryPolicy
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
+from .request_policy import validate_model_requests, options_for_model
 
 
 class ConfigError(ValueError):
@@ -79,19 +80,27 @@ def parse_config(data, path):
     if type(app.get('port')) is not int or not 1 <= app['port'] <= 65535:
         raise ConfigError('app.port không hợp lệ')
     key_path = Path(SHOP_KEY_PATH).expanduser()
-    for name, section in (('brain', brain), ('tts', tts)):
-        if Path(section.get('key_path', '')).expanduser() != key_path:
-            raise ConfigError(f'{name}.key_path phải trỏ đúng key được chỉ định')
-    def safe_tree(value):
+    try:
+        brain_key_path(brain.get('key_path'))
+    except ValueError:
+        raise ConfigError('brain.key_path phải đúng một trong hai đường dẫn được chỉ định') from None
+    if not isinstance(tts.get('key_path'), str) or Path(tts['key_path']).expanduser() != key_path:
+        raise ConfigError('tts.key_path phải trỏ đúng key hiện tại được chỉ định')
+    def safe_tree(value, location=()):
         if isinstance(value, dict):
             if set(value) & {'api_key', 'key', 'token', 'authorization'}:
                 raise ConfigError('Chỉ ghi key_path, không ghi key trong config')
-            if 'key_path' in value and Path(value['key_path']).expanduser() != key_path:
-                raise ConfigError('key_path phải đúng đường dẫn được chỉ định')
-            for child in value.values(): safe_tree(child)
+            if 'key_path' in value and location != ('brain',):
+                if not isinstance(value['key_path'], str) or Path(value['key_path']).expanduser() != key_path:
+                    raise ConfigError('key_path ngoài brain phải đúng key hiện tại được chỉ định')
+            for name, child in value.items(): safe_tree(child, location + (name,))
         elif isinstance(value, list):
-            for child in value: safe_tree(child)
+            for child in value: safe_tree(child, location + ('[]',))
     safe_tree(sections)
+    try:
+        brain['model_requests'] = validate_model_requests(brain.get('model_requests', {}))
+    except ValueError as exc:
+        raise ConfigError(str(exc)) from None
     profiles = (root / brain.get('profiles_dir', 'profiles')).resolve()
     if not profiles.is_relative_to(root):
         raise ConfigError('brain.profiles_dir phải nằm trong dự án')
@@ -146,6 +155,10 @@ def parse_config(data, path):
     for name in ('light_model', 'heavy_model', 'light_hedge_model', 'heavy_hedge_model'):
         if not isinstance(getattr(policy, name), str) or not getattr(policy, name).startswith('claude-'):
             raise ConfigError('L-11: runtime chỉ dùng Claude')
+        try:
+            options_for_model(getattr(policy, name), brain['model_requests'])
+        except ValueError as exc:
+            raise ConfigError(str(exc)) from None
     positive(session.final_audio_timeout_s, 'final_audio_timeout_s', 12)
     positive(session.max_drafts, 'max_drafts', 4)
     positive(session.speculative_cap_vnd, 'speculative_cap_vnd', 40)

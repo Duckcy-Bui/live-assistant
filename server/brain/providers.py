@@ -8,9 +8,9 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Iterable, Iterator
-from .credentials import SHOP_KEY_PATH
+from .credentials import SHOP_KEY_PATH, brain_key_path
+from .request_policy import options_for_model
 
 
 class ProviderError(Exception):
@@ -112,9 +112,13 @@ def parse_stream(lines: Iterable[bytes], protocol: str, start: float | None = No
 
 
 def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
-                 image: bytes | None = None, media_type: str = "image/jpeg", max_tokens: int = 160):
+                 image: bytes | None = None, media_type: str = "image/jpeg", max_tokens: int = 160,
+                 model_requests=None):
     if protocol not in {"anthropic", "openai"} or not 1 <= max_tokens <= 8192:
         raise ValueError("Cấu hình request không hợp lệ")
+    options = options_for_model(model, model_requests)
+    if options and protocol != 'anthropic':
+        raise ValueError('Tham số model này chỉ được hỗ trợ qua Anthropic Messages')
     content = [{"type": "text", "text": prompt}]
     if image is not None:
         if media_type not in {"image/jpeg", "image/png", "image/webp"} or len(image) > 5_000_000:
@@ -127,6 +131,7 @@ def request_body(protocol: str, model: str, prompt: str, *, system: str = "",
     body = {"model": model, "max_tokens": max_tokens, "stream": True,
             "messages": [{"role": "user", "content": content}]}
     if protocol == "anthropic":
+        body.update(options)
         if system:
             body["system"] = system
     else:
@@ -141,11 +146,16 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ProviderError("Không chuyển tiếp request có key")
 
 
-def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45, **kwargs):
+def stream(protocol: str, model: str, prompt: str, *, timeout_s: float = 45,
+           key_path=SHOP_KEY_PATH, **kwargs):
+    try:
+        selected_key = brain_key_path(key_path)
+    except ValueError:
+        raise ProviderError('invalid_key_path') from None
     body = request_body(protocol, model, prompt, **kwargs)
     # Shop là endpoint duy nhất đã được duyệt gửi dữ liệu ở spike này.
     path = "/v1/messages" if protocol == "anthropic" else "/v1/chat/completions"
-    key = Path(SHOP_KEY_PATH).expanduser().read_text().strip()
+    key = selected_key.read_text().strip()
     if not key or "\n" in key or "\r" in key:
         raise ProviderError("Key không hợp lệ")
     headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json",
