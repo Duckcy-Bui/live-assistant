@@ -461,3 +461,4 @@
 - 18:54 gộp po user-guide bỏ NHÁP d1b8296; invite nguồn e4db245.
 - 18:55 voice GPU main e4db245 đã chạy 18:53:03–18:55:09 (trước tin hoãn): voice 398 passed, test_voice_that 1 passed; GPU sạch. Không GPU tiếp tới khi lead nhắn.
 - 18:55 cron: cả 6 đang chạy.
+- 18:57 brain ghép T5.70 lên main: e5c5cb3 (519 PASS CPU); gộp sau retake + po đóng probe; brain soạn GO-REQUEST T5.70/T5.40.
