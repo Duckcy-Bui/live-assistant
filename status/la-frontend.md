@@ -133,3 +133,4 @@
 2026-10-23 13:02 T5.61 cuối: 90b99bb (test_health_log 12; test la-qa fd01de7 10/10 khi bỏ cờ xfail, 4 XPASS khi giữ nguyên).
 2026-10-23 13:03 health_report trên log thật: chưa có health-*.jsonl; thêm no_data f407566 (test 13).
 2026-10-23 13:04 rảnh: mọi việc đã gộp main 7124ae9; nhánh la-frontend = main.
+2026-10-23 13:06 bắt đầu T5.65 (Nhật ký dùng thử: trial-<ngày>.jsonl + khung trên trang + health_report), offline.
