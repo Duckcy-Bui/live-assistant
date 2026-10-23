@@ -10,6 +10,7 @@ Cập nhật: 2026-10-23 21:20
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 21:39: T1.1 la-qa ĐẠT (a84d09b). Chuỗi la-voice-echo 4f2587b→13ff262→699459c→4485ebf→697609a→**3093190** (vad_trace_path g2-retake, session_start, trace 0600/0700 O_NOFOLLOW/O_NONBLOCK, lỗi trace không làm hỏng phiên). Review GO-REQUEST T5.70 đã gửi (handoff/la-voice-review-t570-go.txt). la-ui-2 aee36bb+9b55397 ĐẠT. Chờ lead.
 - 21:20 (sau reset quota 21:18): (1) mini C03 nghe='chua_san_sang' → la-ui-mini-mic **149bc26** (từ la-ui-2 7127183; app cần sửa trangThaiNho). (2) C3 brain 046388b NHẬN. (3) la-voice-echo 4f2587b + **13ff262** (vad_trace_path g2-retake + session_start). Không GPU tới khi lead nhắn.
 - 18:36: nhánh **la-voice-ready** (worktree .worktrees/la-voice-ready, từ main) 4faafcc + d47d482: voice.md mục 18 'voice sẵn sàng' + health.measure_ready. Review brain a5bf606 đã gửi (vừa: t570_entrypoint.py:144/:180 nhận degraded). Vẫn chờ la-ui gộp main → GPU một lần.
 - 18:26: CHỜ la-lead nhắn la-ui đã gộp main → chạy một lần GPU: kiểm 8770 + nvidia-smi trống; `.venv/bin/python -m pytest -q -p no:cacheprovider server/voice/tests` và `server/app/tests/test_voice_that.py` trên main (worktree tạm detached), gỡ sau. Batch T5.70 mới: la-voice-t570-batch2 **468a34c** (main 6093407, 426 passed not gpu), chưa gộp. T5.58 đo lại 8e16e1f → main a94f2f0.

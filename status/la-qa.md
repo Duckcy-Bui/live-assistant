@@ -360,3 +360,5 @@
 - 2026-10-23T21:30:18+07:00 BLOCKED T1.1echoR5symlink:8e6e895a340006027c335d36ac95dea779f6525c report,superset4485ebfR1–R4đóng/10unitPASS0,21s;tracepathsymlinktargetbịchmod+appendtrongownfixture,đãbáolead/voice,chờhashsửa. KhôngGPU/API/runtime.
 
 - 2026-10-23T21:33:39+07:00 T1.1R5đíchkhépnguồn+12unit697PASS0,21s,còn2edgeI/O:mkdirexceptionlàmstartupthrow/FIFOopenblocktrướcfstat.Đãbáolead+voice,probeownCPUonly/childunder2sđãdọn,chờhashsửa.
+
+- 2026-10-23T21:39:12+07:00 DONE reviewCPU T1.1echochuỗitới3093190 ĐẠT R1–R6;reporta84d09b88ec66acd314f9f96e9e216ae64003ead/13unitPASS0,22s+ownprobes. KhôngGPU/API/runtime/server/Firefox;đãbáolead/voice,chờcandidateT570mới.

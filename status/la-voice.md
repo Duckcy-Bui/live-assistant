@@ -301,3 +301,4 @@
 - 21:27 review la-ui-2 aee36bb+9b55397 ĐẠT (190/190). Chờ việc.
 - 21:30 T1.1 R5 697609a (12 + 406 passed). Chờ việc.
 - 21:36 T1.1 I/O trace 3093190 (13 + 407 passed). Chờ việc.
+- 21:39 la-qa chốt T1.1 ĐẠT (CPU, report a84d09b): chuỗi 4f2587b→13ff262→699459c→4485ebf→697609a→3093190. Chờ lead gộp/việc.
