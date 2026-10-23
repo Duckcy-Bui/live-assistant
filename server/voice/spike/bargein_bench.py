@@ -50,6 +50,14 @@ async def worker_health(path: str) -> dict:
     return json.loads(body)
 
 
+def other_gpu_users() -> list[str]:
+    """Tiến trình của người khác cần GPU/Whisper (buổi đo WER của chủ dự án, máy chủ app). Thấy thì phải nhường."""
+    import subprocess
+    r = subprocess.run(['pgrep', '-af', 'wer_session|bin/live-assistant|server[.]app'], capture_output=True, text=True)
+    me = str(os.getpid())
+    return [ln for ln in r.stdout.splitlines() if ln.split()[0] != me and 'pgrep' not in ln]
+
+
 def now_ms() -> float:
     return time.time() * 1000
 
@@ -89,7 +97,7 @@ def pct(xs, q):
     return xs[min(len(xs) - 1, int(round(q * (len(xs) - 1))))] if xs else None
 
 
-async def run(n: int, out: Path, seed: int, fake: bool = False) -> dict:
+async def run(n: int, out: Path, seed: int, fake: bool = False, max_minutes: float = 9.0) -> dict:
     rnd = random.Random(seed)
     vcfg = load_voice_config(REPO_ROOT / 'config/config.toml')
     vcfg.half_duplex = False
@@ -134,9 +142,20 @@ async def run(n: int, out: Path, seed: int, fake: bool = False) -> dict:
             await asyncio.sleep(max(0.0, t0 + k * CHUNK / RATE - time.monotonic()))
     feed_task = asyncio.create_task(feeder())
     rows = []
+    stopped = None
+    t_start = time.monotonic()
     try:
         await asyncio.sleep(1.0)
         for i in range(n):
+            others = other_gpu_users()
+            if others:                               # T5.42: nhường GPU ngay cho buổi của chủ dự án
+                stopped = f'nhường GPU: {len(others)} tiến trình wer_session/live-assistant'
+                print(stopped, flush=True)
+                break
+            if time.monotonic() - t_start > max_minutes * 60:
+                stopped = f'hết thời gian {max_minutes} phút'
+                print(stopped, flush=True)
+                break
             turn = 1000 + i
             before = (await worker_health(sup.socket))['cancelled']
             st = sess.speak(turn)
@@ -186,7 +205,7 @@ async def run(n: int, out: Path, seed: int, fake: bool = False) -> dict:
         sup.stop()
     keys = ['onset_to_speech_start_ms', 'speech_start_to_tts_stop_ms', 'onset_to_tts_stop_ms',
             'onset_to_audible_silent_ms', 'tts_stop_to_worker_stopped_ms']
-    summary = {'n': len(rows), 'barge_in_detected': sum(r['barge_in'] for r in rows),
+    summary = {'n': len(rows), 'stopped_early': stopped, 'barge_in_detected': sum(r['barge_in'] for r in rows),
                'vad': {'threshold_while_speaking': vcfg.vad.threshold_while_speaking,
                        'min_speech_ms_while_speaking': vcfg.vad.min_speech_ms_while_speaking},
                **{k: {'p50': pct([r[k] for r in rows], .5), 'p90': pct([r[k] for r in rows], .9),
@@ -204,8 +223,12 @@ def main(argv=None) -> int:
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--fake', action='store_true', help='worker giả + Whisper giả, chạy CPU (thử logic)')
+    ap.add_argument('--max-minutes', type=float, default=9.0)
     a = ap.parse_args(argv)
-    asyncio.run(run(a.n, a.out, a.seed, a.fake))
+    others = other_gpu_users()
+    if others:
+        raise SystemExit(f'Không chạy: đang có {len(others)} tiến trình wer_session/live-assistant')
+    asyncio.run(run(a.n, a.out, a.seed, a.fake, a.max_minutes))
     return 0
 
 
