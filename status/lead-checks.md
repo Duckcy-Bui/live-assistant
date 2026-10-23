@@ -458,3 +458,4 @@
 - 18:52 GỘP la-ui 4e08bce → main e4db245 (30 commit + docs po + QA premerge); CPU lead đạt hết. Voice GPU main + trace retake; qa review T5.40 01061db; frontend P2 micro/mini mẫu/P3; po bỏ NHÁP. brain sửa R1/R2 cleanup T5.70.
 - 18:53 hoãn GPU test main của voice để chủ dự án xem UI; mời chủ dự án.
 - 18:53 brain sửa R1/R2 d7affb3 (84 PASS) → po kiểm lại; brain ghép T5.70+batch2 lên main mới.
+- 18:54 gộp po user-guide bỏ NHÁP d1b8296; invite nguồn e4db245.
