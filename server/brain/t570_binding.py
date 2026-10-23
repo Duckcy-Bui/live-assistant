@@ -38,6 +38,9 @@ class RuntimeBinding:
         if catalog is not self.catalogs[arm] or ledger.arm != arm:
             raise ValueError('arm_binding_mismatch')
         self.active = None
+        self.tts_guard.check_complete('before_pair')
+        if self.budget.reason:
+            raise ValueError('measurement_stopped')
         from .t570_startup import measurement_readiness
         try:
             readiness = measurement_readiness(await asyncio.to_thread(self.health_reader))
@@ -178,6 +181,7 @@ class RuntimeBinding:
                 for _, voice in self.sessions)
             speech_pending = any(not task.done() for task in self.speeches.values())
             if not pending and not reserved and not active and not speech_pending and not draft_pending and not voice_pending:
+                self.tts_guard.check_complete('drain_clean')
                 break
             if asyncio.get_running_loop().time() >= deadline:
                 self.budget.stop('drain_deadline')
