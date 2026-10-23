@@ -136,14 +136,21 @@ không đổi binary):
 
 - Neo là **khung trả lời yêu cầu observe đầu tiên có bộ ba hiện tại khớp**,
   tức ảnh thực sự đưa vào LLM; `observe_candidate.frame_seq` chỉ là gợi ý,
-  không phải neo. FRAME_IN mới neo vào seq đó, mẫu xám từ chính canvas vẽ
-  JPEG; lần lập neo mới trả 0/0. Nếu lần đầu trả unchanged, neo vào seq khung
+  không phải neo. FRAME_IN mới neo vào seq đó; mẫu xám được vẽ thẳng từ
+  video, không lấy từ canvas JPEG. Vì hai lần lấy mẫu không hoàn toàn đồng
+  thời, `change_bp` có thể lệch một chút khi con trỏ đang di chuyển; mẫu xám
+  không được coi là bản thu nhỏ chính xác của JPEG. Lần lập neo mới trả 0/0.
+  Nếu lần đầu trả unchanged, neo vào seq khung
   cache và mẫu xám đã lưu khi gửi thành công khung đó, không lấy mẫu hiện tại.
   Request lệch bộ ba không được lập neo.
 - Neo giữ nguyên qua recheck/user_spoke/khung tự gửi cho cùng bộ ba. Hai số
   so mẫu hiện tại lúc trả với mẫu neo. Chưa có neo thì cả ba trường null.
   Reset hợp lệ, invalidate, đổi nguồn/bộ ba hoặc tắt observe xóa neo. Trước
   khi lập neo, invalidate changed so với mẫu lúc gửi candidate; sau đó so neo.
+- Chiều rộng ảnh xám thu nhỏ thay đổi trong khoảng 160–320 theo `videoWidth`.
+  Khi kích thước mẫu đổi, neo cũ không còn so sánh được: mức đổi trả 10000 bp
+  và lượt quan sát đang chờ bị bỏ. Đây là hành vi an toàn đã chấp nhận;
+  không nội suy mẫu cũ để giữ lượt quan sát.
 - Ref đúng bốn khóa trên, giá trị số nguyên không âm, không nhận bool;
   hai bp là số nguyên 0..10000, không nhận bool. App gặp sai dạng đặt cả ba
   thành None, giữ các metadata còn lại. Brain kiểm ref khớp seq ảnh LLM và
