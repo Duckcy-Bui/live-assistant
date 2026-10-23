@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-23T23:38:32.239682+07:00",
+  "main_revision": "28b12aa94caa0d4742f1d124730f459e42e4cbc5",
+  "patch_sha256": {
+    "pytest.ini": "070ed1814eda69ae07ac0c85425899f70b24592192751665e33320302d8d74f2",
+    "tests/pytest.ini": "84b1db3ee4aab46f06cddb5f411ab3bff27d0a986414597f7bfc5336c5e923ea",
+    "tests/test_pytest_collection.py": "2db88f063c17a7ff4a8a022699d99cf2b7c0093b7dde3db2979cf78e1b210f77"
+  },
+  "markers_unchanged": true,
+  "asyncio_mode_unchanged": true,
+  "config_discovery": {
+    "tests": {
+      "before": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/tests/pytest.ini",
+      "after": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/tests/pytest.ini"
+    },
+    "server/app": {
+      "before": "/home/duckcy/work/live-assistant/.worktrees/la-qa/pytest.ini",
+      "after": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini"
+    },
+    "server/voice": {
+      "before": "/home/duckcy/work/live-assistant/.worktrees/la-qa/pytest.ini",
+      "after": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini"
+    },
+    "server/brain": {
+      "before": "/home/duckcy/work/live-assistant/.worktrees/la-qa/pytest.ini",
+      "after": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini"
+    }
+  },
+  "collection_fixture": {
+    "owned_directories_more_than": 2000,
+    "traps": [
+      "tests/.pytest-tmp poison",
+      "server/brain/runtime-data symlink loop and poison",
+      "server/brain/.pytest-tmp symlink loop and poison"
+    ],
+    "automatic_config_paths": [
+      "tests/pytest.ini",
+      "pytest.ini"
+    ],
+    "collected_per_cli": 1,
+    "unit_passed": 1,
+    "elapsed_s": 0.46
+  },
+  "suites": {
+    "app": {
+      "suite": "app",
+      "main_revision": "28b12aa94caa0d4742f1d124730f459e42e4cbc5",
+      "exitstatus": 0,
+      "elapsed_s": 63.606,
+      "configfile": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini",
+      "rootdir": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg",
+      "asyncio_mode": null,
+      "norecursedirs": [
+        "*.egg",
+        ".*",
+        "_darcs",
+        "build",
+        "CVS",
+        "dist",
+        "node_modules",
+        "venv",
+        "{arch}",
+        "runtime-data"
+      ],
+      "selected_tests": 173,
+      "collected_total": 173,
+      "stats": {
+        "passed": 173
+      },
+      "args": [
+        "server/app/tests",
+        "--ignore=server/app/tests/test_voice_that.py"
+      ],
+      "cpu_only": true,
+      "real_key_reads_allowed": false,
+      "network_guard": "loopback_TCP_all_ports_and_local_AF_UNIX",
+      "log_sha256": "f32868793919938d34390732870a57228034a3d9571809846c7f70b3ba562a19"
+    },
+    "voice": {
+      "suite": "voice",
+      "main_revision": "28b12aa94caa0d4742f1d124730f459e42e4cbc5",
+      "exitstatus": 0,
+      "elapsed_s": 103.582,
+      "configfile": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini",
+      "rootdir": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg",
+      "asyncio_mode": null,
+      "norecursedirs": [
+        "*.egg",
+        ".*",
+        "_darcs",
+        "build",
+        "CVS",
+        "dist",
+        "node_modules",
+        "venv",
+        "{arch}",
+        "runtime-data"
+      ],
+      "selected_tests": 478,
+      "collected_total": 482,
+      "stats": {
+        "deselected": 4,
+        "passed": 477,
+        "skipped": 1
+      },
+      "args": [
+        "server/voice/tests",
+        "-m",
+        "not gpu"
+      ],
+      "cpu_only": true,
+      "real_key_reads_allowed": false,
+      "network_guard": "loopback_TCP_all_ports_and_local_AF_UNIX",
+      "log_sha256": "5514387802bd6ae2e1c9f0249edc0d9b8cc992aa46dcc7497c8e39b14f6b8c3c"
+    },
+    "brain": {
+      "suite": "brain",
+      "main_revision": "28b12aa94caa0d4742f1d124730f459e42e4cbc5",
+      "exitstatus": 0,
+      "elapsed_s": 36.804,
+      "configfile": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/pytest.ini",
+      "rootdir": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg",
+      "asyncio_mode": null,
+      "norecursedirs": [
+        "*.egg",
+        ".*",
+        "_darcs",
+        "build",
+        "CVS",
+        "dist",
+        "node_modules",
+        "venv",
+        "{arch}",
+        "runtime-data"
+      ],
+      "selected_tests": 505,
+      "collected_total": 505,
+      "stats": {
+        "passed": 505,
+        "subtests passed": 449
+      },
+      "args": [
+        "server/brain"
+      ],
+      "cpu_only": true,
+      "real_key_reads_allowed": false,
+      "network_guard": "loopback_TCP_all_ports_and_local_AF_UNIX",
+      "log_sha256": "8eb7c8038e797c6f406a6846c339da0b0507d0a4d8df1001d758154450a62a0f"
+    },
+    "tests": {
+      "suite": "tests",
+      "main_revision": "28b12aa94caa0d4742f1d124730f459e42e4cbc5",
+      "exitstatus": 0,
+      "elapsed_s": 37.22,
+      "configfile": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/tests/pytest.ini",
+      "rootdir": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/reg/tests",
+      "asyncio_mode": null,
+      "norecursedirs": [
+        ".*",
+        "runtime-data",
+        "probes",
+        "e2e",
+        "fixtures",
+        "server",
+        "ops",
+        ".venv",
+        ".worktrees",
+        ".scratch",
+        ".git"
+      ],
+      "selected_tests": 755,
+      "collected_total": 755,
+      "stats": {
+        "passed": 755,
+        "subtests passed": 77
+      },
+      "args": [
+        "tests"
+      ],
+      "cpu_only": true,
+      "real_key_reads_allowed": false,
+      "network_guard": "loopback_TCP_all_ports_and_local_AF_UNIX",
+      "log_sha256": "91aa8053e7b1bfbbf12f69f45af8cecd9f3e670b0945d10c12644ada8a8064f9"
+    }
+  },
+  "excluded_initial_runs": [
+    {
+      "pin": "1583243",
+      "reason": "main advanced with ledger; voice13failed because QA guard denied AF_UNIX, not product"
+    },
+    {
+      "pin": "28b12aa",
+      "suite": "tests",
+      "failed": 24,
+      "reason": "23 QA basetemp outside isolated project, 1 integration timeout; full corrected run passed755"
+    }
+  ],
+  "constraints": {
+    "real_keys": false,
+    "external_api": false,
+    "gpu": false,
+    "adb": false,
+    "old_runtime_data_modified_or_removed": false
+  }
+}
