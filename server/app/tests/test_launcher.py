@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import uuid
 from pathlib import Path
 
 from .conftest import _free_port
@@ -19,7 +20,10 @@ def _con_song(nhan: str) -> list[str]:
     return r.stdout.split()
 
 
-def _chuan_bi(tmp: Path, nhan: str) -> tuple[list[str], dict, int]:
+def _chuan_bi(tmp: Path, nhan: str) -> tuple[list[str], dict, int, str]:
+    """Trả thêm nhãn worker DUY NHẤT cho lần chạy này (T4.91): nhiều bộ test chạy cùng lúc trên máy (các agent ở
+    worktree khác nhau) không được thấy hay giết worker của nhau qua pgrep/finally."""
+    nhan = f"{nhan}-{uuid.uuid4().hex[:10]}"
     port = _free_port()
     cfg = tmp / "config.toml"
     cfg.write_text(f'[app]\nhost = "127.0.0.1"\nport = {port}\ninhibit = false\n'
@@ -36,7 +40,15 @@ exec {sys.executable} "$@"
     py.chmod(0o755)
     env = {**os.environ, "LA_PYTHON": str(py), "LA_STOP_WAIT": "2", "CUDA_VISIBLE_DEVICES": ""}
     cmd = [str(REPO / "bin" / "live-assistant"), "--fake", "--no-browser", "--wait", "60", "--config", str(cfg)]
-    return cmd, env, port
+    return cmd, env, port, nhan
+
+
+def _mo_launcher(cmd: list[str], env: dict) -> subprocess.Popen:
+    """Launcher ở nhóm riêng như nhóm tiền cảnh của terminal. SIGINT đặt về mặc định (T4.91): nếu pytest bị chạy ở
+    nền (`&`, nohup) thì SIGINT đang bị bỏ qua và kế thừa xuống; bash không trap được tín hiệu đã bị bỏ qua từ đầu,
+    khi đó 'Ctrl+C' của test không tới launcher."""
+    return subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            start_new_session=True, preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
 
 
 def _cho_san_sang(port: int, proc: subprocess.Popen) -> None:
@@ -61,28 +73,26 @@ def _cho_het(nhan: str, giay: float = 10) -> list[str]:
 
 
 def test_ctrl_c_khong_con_tien_trinh_con(tmp_path):
-    cmd, env, port = _chuan_bi(tmp_path, "ctrlc")
-    # Launcher ở nhóm riêng như nhóm tiền cảnh của terminal; Ctrl+C = SIGINT cho cả nhóm đó.
-    proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                            start_new_session=True)
+    cmd, env, port, nhan = _chuan_bi(tmp_path, "ctrlc")
+    # Ctrl+C = SIGINT cho cả nhóm tiền cảnh của launcher.
+    proc = _mo_launcher(cmd, env)
     try:
         _cho_san_sang(port, proc)
-        assert len(_con_song("ctrlc")) == 2, "phải có hai worker giả đang chạy"
+        assert len(_con_song(nhan)) == 2, "phải có hai worker giả đang chạy"
         os.killpg(proc.pid, signal.SIGINT)
         assert proc.wait(20) == 0
-        assert _cho_het("ctrlc") == [], "còn tiến trình con sau Ctrl+C"
+        assert _cho_het(nhan) == [], "còn tiến trình con sau Ctrl+C"
         assert "buộc dừng cả nhóm" in proc.stdout.read()      # worker bỏ qua TERM bị KILL
     finally:
         if proc.poll() is None:
             os.killpg(proc.pid, signal.SIGKILL)
-        for pid in _con_song("ctrlc"):
+        for pid in _con_song(nhan):
             os.kill(int(pid), signal.SIGKILL)
 
 
 def test_may_chu_tu_thoat_van_don_worker(tmp_path):
-    cmd, env, port = _chuan_bi(tmp_path, "tuthoat")
-    proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                            start_new_session=True)
+    cmd, env, port, nhan = _chuan_bi(tmp_path, "tuthoat")
+    proc = _mo_launcher(cmd, env)
     try:
         _cho_san_sang(port, proc)
         # Chỉ tắt riêng tiến trình máy chủ (như uvicorn thoát mà worker chưa được dọn).
@@ -91,9 +101,9 @@ def test_may_chu_tu_thoat_van_don_worker(tmp_path):
         assert os.getpgid(pid) == pid, "máy chủ phải là trưởng nhóm tiến trình riêng"
         os.kill(pid, signal.SIGTERM)
         proc.wait(20)
-        assert _cho_het("tuthoat") == [], "worker mồ côi còn sau khi máy chủ tự thoát"
+        assert _cho_het(nhan) == [], "worker mồ côi còn sau khi máy chủ tự thoát"
     finally:
         if proc.poll() is None:
             os.killpg(proc.pid, signal.SIGKILL)
-        for pid in _con_song("tuthoat"):
+        for pid in _con_song(nhan):
             os.kill(int(pid), signal.SIGKILL)
