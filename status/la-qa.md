@@ -281,3 +281,5 @@
 2026-10-23T15:23:23+07:00 — Bắt đầu tìm rò trạng thái giữa tests/ gây 4 VirtualSessionTests fail trong cả bộ; sau đó review đo T5.85 2fe59d0. Chỉ CPU offline, không API/GPU/8770/Firefox.
 
 2026-10-23T15:26:19+07:00 — Fix isolation b91db05e24a6a4571c741ade8a2a192085bf2aec: tests/649PASS+44subtest36,22s; cặp continuous+g3 27PASS. Lỗi mock binding package đã import lúc collection, không phải thân test khác sửa trạng thái. Tiếp review T5.85 chỉ đọc/offline.
+
+2026-10-23T15:32:25+07:00 — Xong review T5.85 phần đo db259341082b8511971cc145051976296b11711f:0cao/2vừa/1thấp; detached19PASS+6subtest0,98s, counterexample diff bằngdictgiả; đã báo lead/brain. T5.88 b91db05 đã gộp8d78105. Không API/GPU/DBthật/runtime.

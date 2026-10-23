@@ -489,3 +489,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Schema cwdlead ROOT, workerworktree. Proposal ops/T5.87-sessions-proposal.json cóIDlead a0c7ea65-e26f-4d57-8aa2-48e97e0bcaf1, voice8e1ce2e7-0e76-48b1-bc47-2d54c8d1c91d, frontend8b87f1b9-0db9-4943-b0aa-92c3ed4c8c06; lead tựsửasessionsmain, khôngghiđètoànbộproposal.
 - 87test+22sub PASS0,39s: CUDA_VISIBLE_DEVICES= venvchung/bin/python -m pytest -q ops/test_team_up.py ops/test_team_up_reboot.py ops/test_team_up_kiro.py. Lầnđầu81faildo fixtuređọc sessionsmainđãchuyểnKiro; ghimfixturelegacy326c0aa cho oldtests, khônglỏngschema. Chưa rebootthật/service/API/GPU.
 - Tiếp chuẩn bịnhánhriêng từT5.85 2fe59d0 bậtcollect_late_headers true+QAtelemetry, KHÔNGgộp/chạy. ChờreviewvoiceT5.85.
+
+### 2026-10-23T15:31:04+07:00 — T5.87 sửa review Herdr không có Kiro session
+- Hash mới3193e1e200f532cdc79e99f8f7ab50cc5dfc03b2, parent562b90e. Không gộp bản562b90e riêng: fake cũ sai giả định agent_session Kiro cóUUID; lead15:24 đã kiểm thực lànull. Bản mới không dùng sidHerdr choKiro.
+- Agent đangsống: lockpid trong ~/.kiro/sessions/cli/<id>.lock phải sống thuộc câyforegroundpane, metadata<id>.json cwdkhớp; chỉđọcmetadata, khôngjsonl, khôngsymlink, checkstarttime chốngPIDreuse. SauresumeId: argvđúng--resume-id+cờ/cwd/kindidle; nullID họcquađúng1lock trongcâypane, lưu rồi ready. TestfakeKiroagent_sessionNone.
+- 94test+25sub PASS0,40s: ba fileops testnhưtrước. Lock/proc đều giảfile trongops temp; khôngđọcKiro/procthật, khôngrestart. Gửileadhashmới. T5.85voice15:30reviewĐẠT0cao0vừa4thấp; đangchuẩnbịconfigcandidateON riêng, khônggộp/chạythật.

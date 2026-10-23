@@ -204,3 +204,5 @@
 2026-10-23 14:52 chuyển sang kiro-cli, đã đọc handoff, tiếp tục chờ hash T5.85 (la-brain) để review chéo 4 điểm (a–d) và bản sửa trang đo click (la-qa) để chạy click_sim
 2026-10-23 14:55 bắt đầu review chéo T5.85 (la-brain 2fe59d0, nhánh la-brain-t5.85): 4 điểm a–d của la-lead 14:46; chỉ đọc code + pytest CPU
 2026-10-23 14:57 nhận la-lead 14:55: review T5.85 2fe59d0 (worktree tạm la-voice-rv-t585) và kiểm lại trang đo click la-qa 5bb3bc8 bằng click_sim; CPU, không GPU/8770/API
+2026-10-23 15:30 review T5.85 2fe59d0 xong: ĐẠT, cao 0 vừa 0 thấp 4 (config kiểm cả khi cờ tắt; pool đầy chờ ≤1 s trong đường người dùng; nhánh header ≥8 s chưa có test; 160đ theo phiên + header_ms bị bỏ). brain 363+330 subtest, plan 36+50, off-eq 13/13 với 6cbadb1; đã báo la-lead và la-brain
+2026-10-23 15:30 bắt đầu review chéo T5.86 phần brain 493c865 (nhánh la-brain-observe-cursor), CPU worktree tạm

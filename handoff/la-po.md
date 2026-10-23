@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 15:23:44 +0700.
+Cập nhật: 2026-10-23 15:30:16 +0700.
+
+## Khung kết quả G2 bù xong; chờ hash T5.83 để soát chữ
+
+- **ed8dd9b2ea5897438f4d0dca2a53eef8907431b1**, chỉ docs/spec/g2-result.md: thêm mục 8 riêng, 147 dòng thêm/0 xóa, phần buổi cũ giữ nguyên byte. Mọi ô kết quả mới UNRUN. Thư mục data/acceptance/g2-retake-20261023-151617/ và hội thoại JSON rỗng0600 là thông tin QA báo, chưa coi có lời/số đo.
+- Nguồn calibration.json, hội thoại, owner_content schema 1 chấm nghĩa bằng người và owner_turns schema 2 mốc/tiền, ghép SID/turn/hash. Có bảng 30 thẻ chính, 5 lượt phụ riêng, bảng điều khiển/L-21/tiền và unknown theo lý do. T5.85 bật/tắt/tên cờ/tham số hiệu lực UNRUN chờ ghi khi chạy; không suy đã bật từ code gộp.
+- **Phần 2 lead 15:25 chưa hoàn tất**: chờ frontend gửi hash T5.83 để soát chữ/literals theo ui-copy 25 (3a2506c, main bb8186d). Đã gửi yêu cầu hash khi sẵn sàng; không review WIP trước bàn giao. Khi có, đọc source của hash đó, đối chiếu từng câu/trạng thái và gửi file:dòng cũ→mới cho frontend/lead; không tự sửa web hoặc chạy Firefox/app/test.
+- Đã đọc soát toàn phần thêm, git diff --cached --check đạt/worktree sạch; 0đ, không test/app/API/GPU/Firefox hoặc đọc hội thoại thật. Tiếp gửi lead hash ed8dd9b; điều phối chờ đầu vào, không tự đổi mục nháp T5.83 thành đã có. Kiểm docs: git show --check ed8dd9b.
 
 ## Cập nhật theo bản chốt T5.83 và ui-copy 25 đã xong
 

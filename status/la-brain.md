@@ -238,3 +238,5 @@
 - 2026-10-23T15:13:41+07:00 — START T5.87 ops Kiro bằng Herdr giả; đồng thời chuẩn bị commit config riêng collect_late_headers=true, không gộp/chạy thật.
 
 - 2026-10-23T15:22:31+07:00 — DONE T5.87 562b90e: Kiro pane run/quote, resume-id hoặc resume theo cwd, xác minh rồi rename; 87 test +22 subtest PASS0,39s Herdr giả. sessions-proposal gửi lead, không sửa sessions thật. Tiếp commit config header collection riêng.
+
+- 2026-10-23T15:31:04+07:00 — T5.87 FIX review3193e1e (trên562b90e): Kiro agent_session=null, kiểm lock PID/cwd hoặc argv resume lúc vừa mở; 94test+25subtest CPU PASS0,40s. Không kiểm pane/runtime thật.

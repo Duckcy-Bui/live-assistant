@@ -258,3 +258,6 @@
 - 2026-10-23 15:23:44 +0700 — XONG docs lead 15:13: 3a2506c31618fbfaadf998984463c56b8463c489, chỉ g2-retake.md/t5.83-card-mark-draft.md/ui-copy.md mục 25. Khớp bản chốt và plan QA c35b0bd; vẫn nháp tới T5.83 gộp/kiểm. Đã gửi frontend trực tiếp và lead qua Herdr. Đọc soát/git diff --cached --check đạt, worktree sạch; 0đ, không test/app/API/GPU/Firefox.
 
 - 2026-10-23 15:26:51 +0700 — BẮT ĐẦU docs lead 15:25: mục buổi bù riêng trong g2-result.md, số mới UNRUN, giữ nguyên buổi cũ; sau khi frontend gửi hash T5.83 sẽ rà chữ với ui-copy 25, chưa review WIP. 0đ, không test/app/API/GPU/Firefox.
+
+- 2026-10-23 15:30:16 +0700 — XONG phần 1 việc lead 15:25: ed8dd9b2ea5897438f4d0dca2a53eef8907431b1, chỉ g2-result.md thêm mục 8 (147 dòng thêm, 0 dòng xóa), giữ nguyên mục 1–7/buổi cũ. Mọi kết quả mới UNRUN; đủ 30 thẻ/5 lượt phụ, calibration/hội thoại JSON/schema nội dung 1 chấm tay/mốc tiền 2, unknown theo lý do, trạng thái T5.85 ghi khi chạy. git diff --cached --check đạt; 0đ.
+- 2026-10-23 15:30:16 +0700 — CHỜ đầu vào phần 2: chưa nhận hash T5.83 từ frontend nên chưa thể soát chữ bản bàn giao với ui-copy 25. Đã nhắn frontend gửi hash khi sẵn sàng; không review hoặc tuyên bố đúng từ WIP. Không test/app/API/GPU/Firefox.
