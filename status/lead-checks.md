@@ -512,3 +512,4 @@
 - 21:26 qa T1.1 report e1e00d5: thêm R4 mẫu số giờ phát; lead chốt chia theo mốc đổi mode + union đoạn chồng → voice sửa.
 - 21:26 frontend la-ui-2 9b55397 (review 7 commit QA giữ nguyên, sửa C09/C07, nối C03 mini; web 190, smoke-ws 141, a11y 27, mini 29). Chờ voice review + po câu tab → gộp.
 - 21:27 voice R4 4485ebf (union, cắt theo mốc mode); qa kiểm chuỗi 4f2587b..4485ebf.
+- 21:27 lead quota đã reset từ 21:17, đang điều phối (tin watchdog 'quota có thể reset' cũ). po ui-copy 26 tab trình duyệt 429dc0a → frontend.
