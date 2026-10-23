@@ -253,3 +253,5 @@
 2026-10-23T13:00:05+07:00 — XONG review T5.56 fd01de70003049ed1d96205e8e013f49f6f7732c, 12fixtureJSONL+SHA,6controlPASS/4expectedFailureH01-H04. Đã gửi lead+frontend; T5.61 c21019f peer mới bàn giao, chưa merge. API summarize bịbỏ nên đang chuẩn bị adaptertest; chỉoffline/khôngGPU/API/socket/Firefox. Tiếp auditDOM300 theo12:52 sau gửixongfixture.
 
 2026-10-23T13:04:23+07:00 — T5.61 XONG kiểm lại: main89aed84 đã mergeQA, API summarize giữnguyên. Hash45e574c29682afd87e031e47c37607bb9d8d5e8f bỏ4expectedFailure,10/10PASS0,004s; fixturefd01de7khôngđổi. Đãbáolead+frontendhashchínhxác. BẮTĐẦU auditDOM300 theo12:52: bench/soak_core/g2 hiệnđòiđủDOM cho mọidone, sẽtách đầyđủtiền(__laTien) vàcửasổDOM300. KhôngGPU/API/Firefox/socket/Popen.
+
+2026-10-23T13:10:36+07:00 — XONG auditDOMdd75249,33NodePASSoffline;health10/10PASSđãgộpmain. Đãgửilead/handoff;giữmáyyênkhôngGPU/API/Firefox, chờGO/SID/beforemới.
