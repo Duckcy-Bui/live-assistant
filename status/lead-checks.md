@@ -302,3 +302,4 @@
 - 16:15 cron: voice GO GPU test đủ bộ trên main; qa kiểm reader với JSON trang T5.83; frontend sửa T5.83 monitor/ẩn mã; brain plan probe T5.85; po g2-retake.
 - 16:19 lead quyết bật T5.85 collect_late_headers=true trên main (9596b5d+df09094, brain 380, app 161), bỏ probe 80đ; kiểm thật ở G2 bù. Voice GPU đủ bộ main: 387 pass + 1 fail (test_wer_session_with_files do VRAM test trước giữ Whisper; riêng thì pass) → voice sửa --min-free-mib 0.
 - 16:19 gộp po g2-retake e456171 + soát chữ T5.83 ac4fe6d; P2 ACK bị che → frontend.
+- 16:20 watchdog: po giao tin mời G2 bù; 4 agent khác đang chạy.
