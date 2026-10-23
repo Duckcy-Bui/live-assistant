@@ -405,3 +405,4 @@
 - 18:02 gộp po rà 6e8f7ae 9bf6559; R08 chờ frontend truyền privacy.
 - 18:03 T5.91 M3 27345d1 xong; giao brain/voice/po/qa review.
 - 18:04 qa review T5.97: 2 P2 (requestWindow ngoài try; đóng PiP lúc đang nạp treo) → voice.
+- 18:05 gộp po rà M3 e3e32ec: R01–R08 tích hợp; mới R09 (dải mời Đang nghe khi Nghe thử bằng loa), R10 (cờ nói chen chưa kiểm đúng lượt) → frontend.

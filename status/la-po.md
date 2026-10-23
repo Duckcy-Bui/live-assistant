@@ -362,3 +362,5 @@
 - 2026-10-23 18:02:37 +0700 — BẮT ĐẦU đối chiếu câu fallback R08 6e8f7ae; chỉ đọc mã/docs, không test/UI/API/GPU.
 
 - 2026-10-23 18:03:04 +0700 — XONG rà câu fallback R08: 9bf65590cb2d83959171e7ef26e42efc9a0f3c8a xác nhận 6e8f7ae: hai câu fallback đã dùng giọng trong máy, giữ điều kiện shop. R08 còn chờ app truyền privacy; la-ui 5282de2 app1225 chưa có lúc đọc. Đã báo voice/frontend/lead qua Herdr; không test/UI/API/GPU/877x/Firefox, 0đ, diff/show đạt.
+
+- 2026-10-23 18:04:53 +0700 — ĐANG RÀ M3 27345d1 theo frontend/lead18:03: năm điểm R01/02/04/05/08 đã ghép ở mã; đối chiếu dải trạng thái mục26, không test/UI/API/GPU.
