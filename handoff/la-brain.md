@@ -416,3 +416,7 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Nhánh la-brain-t5.66, 60 lượt nhẹ H/I đã nối trace và tính 6 đoạn, 12 nguồn SHA; chỉ stdlib đọc artifact. 40 lượt Enter: p50 4,021s/p90 5,186s; 20 lượt silence tách riêng. H/I có 37/67 request cache_read>0, không được suy luôn cache miss. Đang viết báo cáo, chưa commit.
 - Sau báo cáo chuyển la-brain-t5.57 làm yêu cầu lead13:19 provider theo lượt + tên model dự phòng + câu notice PO. Cờ tắt, không gộp main. MÁY YÊN: không API/key/GPU/8770/app/Firefox/test nặng. T5.40 vẫn chờ GO.
 - Tái lập nhẹ: CUDA_VISIBLE_DEVICES= python3 -m server.brain.analyze_t566.
+
+### 2026-10-23T13:24:26+07:00 — T5.66 xong
+- Hash d5cb19fd6b6072fec65e9b20131783003d8eca21, nhánh la-brain-t5.66, report server/brain/T5.66-REPORT.md; 60 lượt, đủ 6 đoạn, 12 nguồn SHA. 40 Enter p50/p90 4021/5186ms; 9/40 ≤3500. 20 silence tách riêng. Cache_read37/67, không có A/B để suy nhân quả. CSV60 đã kiểm; script stdlib kiểm trace/start/end và tổng đoạn. Không API/GPU/app/test nặng.
+- Chuyển la-brain-t5.57 bổ sung nguồn thắng/provider_is_fallback/copyPO/catalog. Không gộp main.

@@ -213,3 +213,5 @@
 - 13:19 review T5.57 (frontend): giữ llm_provider_fallback; giao brain (cost.last.provider, tên hiển thị, câu notice), po (ui-copy), frontend (contract).
 - 13:21 voice review T5.65: chưa đạt (2 cao: khoá nút khi mất tin, ok khi ghi lỗi) → frontend sửa 7 điểm. chmod data/logs 775→700.
 - 13:23 gộp ui-copy 23 (T5.57) của po; brain/frontend chốt trường nguồn thắng + turn trong notice.
+- 13:24 frontend contract T5.57 d9b393f: yêu cầu provider = nguồn thắng, áp ui-copy 23.
+- 13:24 gộp T5.66 (câu đầu: header shop p50 2,94 s chi phối; Enter 9/40 ≤3,5 s); giao voice T5.68 STT tạm cho Enter.

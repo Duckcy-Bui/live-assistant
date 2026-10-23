@@ -138,3 +138,4 @@
 2026-10-23 13:16 T5.65: áp ui-copy 22 → e531857 (unit 77, trial 7, health 13). Chờ G2 xong để smoke rồi gộp.
 2026-10-23 13:19 review T5.57 (la-brain-t5.57) phần trang: 4 điểm, gửi lead + la-brain.
 2026-10-23 13:19 bắt đầu contract T5.57 (llm_provider_fallback, cost.last.provider) nhánh la-frontend-t5.57.
+2026-10-23 13:23 T5.57 trang/contract d9b393f (nhánh la-frontend-t5.57). Bắt đầu sửa review T5.65.

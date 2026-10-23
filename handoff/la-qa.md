@@ -422,3 +422,5 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Đãbáoleadreview/cherry-pickdd75249. Tracked sạch,chỉ.scratchuntrackedcũ. GiữmáyyênkhôngGPU/8770/API/GETusage/Firefox/testnặng,khôngcóslot/PIDmớidoQAgiữ. ChờbuổiG2+SID/usage-before/GOmới,QA chỉđọclog;soak/GĐ3vẫncầnGOriêngsauG2.
 
 2026-10-23T13:11:22+07:00 — BẮT ĐẦU T5.67 offline theo lead13:10: tổng hợp1dòng/ngàyGĐ4 từhealth/turns/trial, fixturegiả. Đọc specmục4 vàhỏi frontend schemaT5.65. Q1–Q5tham sốchưachốt, thiếu nguồnkhôngsuy0/đạt. KhôngGPU/8770/API/GET/Firefox/testnặng; codebench/tests,coordmain.
+
+2026-10-23T13:23:47+07:00 — T5.67 WIP: schema trialcd95e0a đãnhận(chưa mergeWIP), codebench/g4_daily.pyđọc schemaeventnguyênbản,lọcnote;fixture70phút/30lượt đãsinh. Q1–Q5chưachốt mặcđịnh; dùnghealthtimeline(main7124)khôngsuyliveness; táchserverrestart/reboot; supplementQAchođốisoát/G3/networkavailable vìtrialkhôngcó. ĐangthêmtestCPUthuần vàránguycơzero/tínhtrùng. Máy yên:khôngGPU/8770/API/GET/Firefox/testnặng.
