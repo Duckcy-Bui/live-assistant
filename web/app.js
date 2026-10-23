@@ -17,7 +17,7 @@ import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
 import { taoNhatKyDungThu } from './trial.js';
-import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
+import { batTheG2, maLanChay, taoTheG2, cacLuaChon, chuCauTiep, chuTrangThai, chanXacNhan, CHU_CHEP, CHO_ACK_MS } from './g2-card.js';
 
 const thamSo = new URLSearchParams(location.search);
 const GIA = thamSo.get('nguon') === 'gia';
@@ -172,6 +172,7 @@ async function chiaSe() {
   nhatKy(`Bắt đầu chia sẻ: ${st.width}×${st.height}. Chu kỳ ${cfg.chuKyMs} ms, ngưỡng ${(cfg.nguongTiLe * 100).toFixed(1)}%.`);
   ketNoi.guiJson({ type: 'controls', vision: 'on', by: 'page' });
   capNhatNut();
+  veTheG2();
 }
 
 // Hệ thống/Firefox đóng chia sẻ (vd bấm "Dừng chia sẻ" của GNOME). getDisplayMedia cần người bấm nên chỉ nhắc;
@@ -250,6 +251,7 @@ function dungChiaSe() {
   veNhacNguon(null);
   ketNoi.guiJson({ type: 'controls', vision: 'off', by: 'page' });
   capNhatNut();
+  veTheG2();
 }
 
 function datTamNhin(tam, guiDi) {
@@ -1015,8 +1017,11 @@ function veTheG2() {
   if (!theG2) return;
   const coKetNoi = ketNoi.sanSang;
   $('g2-cau-tiep').textContent = chuCauTiep(theG2);
-  $('g2-trang-thai').textContent = chuTrangThai(theG2, $('g2-the').value, coKetNoi);
-  $('g2-xac-nhan').disabled = !coKetNoi || theG2.dangCho || theG2.runId === null;
+  // lead 16:13: nguồn là cả màn hình hoặc không rõ thì chặn Xác nhận thẻ (mã thẻ có thể lọt vào ảnh)
+  const chan = chanXacNhan({ dangChiaSe: !!mh.stream, displaySurface: mh.nguon?.displaySurface, nguonGia: GIA && !mh.thuLoaiNguon });
+  $('g2-trang-thai').textContent = chan ?? chuTrangThai(theG2, $('g2-the').value, coKetNoi);
+  $('g2-xac-nhan').disabled = !!chan || !coKetNoi || theG2.dangCho || theG2.runId === null || $('g2-the').selectedIndex < 0;
+  dem.g2Chan = !!chan;
   $('g2-bo-nhan').disabled = !coKetNoi || theG2.dangCho;
 }
 
@@ -1239,7 +1244,11 @@ const ketNoi = new KetNoi({
         veTheG2();
         break;
       case 'card_mark_result':
-        if (theG2?.nhanKetQua(m)) veTheG2();
+        if (theG2?.nhanKetQua(m)) {
+          // Đã xác nhận nhãn: ô chọn về chỗ trống để mã thẻ không còn hiện trên trang (lead 16:13)
+          if (theG2.arm) $('g2-the').selectedIndex = -1;
+          veTheG2();
+        }
         break;
       case 'card_turn':
         if (theG2?.nhanLuot(phienMayChuId, m)) veTheG2();
@@ -1572,6 +1581,8 @@ window.__laDieuKhien = {
   batDau, dungPhien, dungTraLoi, datTamNhin, datTamNghe, noiGia,
   // Chỉ cho test: giả lập hệ thống đóng chia sẻ (track 'ended' như khi bấm "Dừng chia sẻ" của GNOME).
   giaLapDongChiaSe: () => chiaSeBiDong(),
+  // Chỉ cho test (T5.83): giả lập loại nguồn chia sẻ ('monitor', 'window', null…) để thử chặn Xác nhận thẻ.
+  giaLapLoaiNguon: (ds) => { mh.thuLoaiNguon = true; mh.nguon = { ...mh.nguon, displaySurface: ds }; veTheG2(); },
 };
 window.__laCsvTien = () => bangTien.csv();
 window.__laTien = () => bangTien.anhChup();   // T5.20: ảnh chụp tiền (rows theo session_id + turn, tổng của máy chủ)

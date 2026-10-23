@@ -222,8 +222,25 @@ export function taoTheG2({ gui, coKetNoi = () => true, runId, luuTru = null, tao
 }
 
 // ---------- Câu chữ (ui-copy mục 25, la-po 3a2506c) ----------
-// Dòng cố định: nhãn đang chờ cho câu tiếp.
-export const chuCauTiep = (the) => (the.arm ? `Câu tiếp: ${nhanCua(the.arm.chon)}` : 'Chưa đánh dấu');
+// Review la-voice + lead 16:13: khung #the-g2 có thể lọt vào ảnh gửi LLM (chia sẻ tab chứa trang app, hay cả màn
+// hình), nên SAU KHI bấm Xác nhận thẻ, mọi câu trong khung không ghi mã thẻ. Mã chỉ thấy ở ô chọn TRƯỚC khi bấm; xác
+// nhận thành công thì ô chọn về chỗ trống. Các câu không mã là nháp, chờ la-po.
+export const CHU_DA_DANH_DAU = 'Đã đánh dấu câu tiếp';
+// Dòng cố định (ui-copy 25 bổ sung, la-po 5686534): đang chờ ACK hoặc mất ACK thì không hiện như sẵn sàng hỏi.
+export function chuCauTiep(the) {
+  if (the.dangCho) return 'Đang chờ xác nhận';
+  if (the.suKien?.loai === 'mat_ack') return 'Chưa rõ nhãn câu tiếp';
+  return the.arm ? CHU_DA_DANH_DAU : 'Chưa đánh dấu';
+}
+
+// Chặn Xác nhận thẻ khi nguồn chia sẻ là cả màn hình hoặc không rõ loại (lead 16:13): mã thẻ có thể lọt vào ảnh.
+// 'window'/'browser' cho phép; không chia sẻ thì không có ảnh nên cho phép; nguồn giả của trang (canvas, ?nguon=gia)
+// không chứa màn hình thật nên coi như cửa sổ. Trả câu báo, hoặc null nếu cho phép. Câu theo ui-copy 25 (5686534).
+export const CHU_CHAN_NGUON = 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.';
+export function chanXacNhan({ dangChiaSe, displaySurface, nguonGia = false }) {
+  if (!dangChiaSe || nguonGia) return null;
+  return displaySurface === 'window' || displaySurface === 'browser' ? null : CHU_CHAN_NGUON;
+}
 
 const GOI_Y_LOI = {
   session_stopped: 'Phiên đã dừng. Bấm “Bắt đầu” rồi xác nhận lại.',
@@ -236,15 +253,15 @@ const CHU_BO_ARM = {
   phien_moi: 'Phiên mới bắt đầu. Chọn thẻ và xác nhận lại trước khi hỏi.',
   phien_dung: 'Phiên đã dừng. Bấm “Bắt đầu”, rồi chọn thẻ và xác nhận lại trước khi hỏi.',
 };
-// Chưa có trong ui-copy 25 (đã nhờ la-po): ?run_id= sai dạng thì không gửi được.
-export const CHU_MA_BUOI_SAI = 'Mã buổi trong địa chỉ (run_id) chưa hợp lệ: chỉ dùng chữ không dấu, số, dấu - và _, tối đa 64 ký tự.';
+// ui-copy 25 (5686534): ?run_id= sai dạng thì không gửi được.
+export const CHU_MA_BUOI_SAI = 'Mã buổi trong địa chỉ chưa hợp lệ. Dùng 1–64 ký tự: chữ A–Z hoặc a–z, số 0–9, dấu - hoặc _.';
 
 function chuSuKien(sk) {
   const lan = (acc) => { const n = lanCua(acc.card_attempt_id); return n === null ? '' : ` (lần ${n})`; };
   switch (sk?.loai) {
-    case 'xac_nhan': return `Đã xác nhận ${nhanCua(sk.chon)} (lần ${sk.lan}). Bây giờ hãy hỏi.`;
-    case 'gan': return `Đã gắn ${nhanCua(sk.acc)}${lan(sk.acc)} cho lượt ${sk.turn}. Xác nhận thẻ hoặc lượt phụ trước câu tiếp.`;
-    case 'bo_luot': return `Lượt ${sk.turn} mang ${nhanCua(sk.acc)} đã bị bỏ. Chọn ${nhanCua(sk.acc)} và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại.`;
+    case 'xac_nhan': return `${CHU_DA_DANH_DAU} (lần ${sk.lan}). Bây giờ hãy hỏi.`;
+    case 'gan': return `Đã gắn nhãn${lan(sk.acc)} cho lượt ${sk.turn}. Xác nhận thẻ hoặc lượt phụ trước câu tiếp.`;
+    case 'bo_luot': return `Lượt ${sk.turn} có nhãn đã bị bỏ. Chọn lại đúng thẻ vừa hỏi và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại.`;
     case 'bo_arm': return CHU_BO_ARM[sk.lyDo] ?? CHU_BO_ARM.ket_noi_lai;
     case 'da_bo': return 'Đã bỏ nhãn. Câu hỏi tiếp theo sẽ không có nhãn.';
     case 'mat_ack': return sk.action === 'clear' ? 'Chưa nhận được xác nhận đã bỏ nhãn. Chưa hỏi câu tiếp.'
@@ -255,21 +272,23 @@ function chuSuKien(sk) {
   }
 }
 
-// Dòng trạng thái dưới dòng cố định. Thứ tự: mã buổi sai, đang chờ ACK, ô chọn khác nhãn đã xác nhận, việc vừa xảy
-// ra, chưa kết nối, gợi ý khi chưa có nhãn.
+// Dòng trạng thái dưới dòng cố định. Thứ tự: mã buổi sai, đang chờ ACK, mất ACK/ACK lỗi (la-po P2: không để gợi ý
+// chọn khác che lời chưa chắc), ô chọn khác nhãn đã xác nhận, việc vừa xảy ra, chưa kết nối, gợi ý khi chưa có nhãn.
+// Lúc chờ ACK ô chọn vẫn hiện thẻ vừa bấm nên câu chờ được ghi nhãn; sau ACK thành công thì không ghi mã nữa.
 export function chuTrangThai(the, chonHienTai, coKetNoi) {
   if (the.runId === null) return CHU_MA_BUOI_SAI;
   if (the.dangCho) return the.cho.action === 'clear' ? 'Đang bỏ nhãn… Chưa hỏi câu tiếp.' : `Đang xác nhận ${nhanCua(the.cho.chon)}… Chưa hỏi câu tiếp.`;
+  if (the.suKien?.loai === 'mat_ack' || the.suKien?.loai === 'loi') return chuSuKien(the.suKien);
   if (the.arm) {
     const chon = docLuaChon(chonHienTai);
     if (chon && chon.value !== giaTriCua(the.arm.chon)) {
-      return `Đang chờ hỏi ${nhanCua(the.arm.chon)}. Bấm “Xác nhận thẻ” để chuyển sang ${nhanCua(chon)}.`;
+      return `Đang chờ hỏi câu đã đánh dấu. Bấm “Xác nhận thẻ” để chuyển sang ${nhanCua(chon)}.`;
     }
   }
   const sk = chuSuKien(the.suKien);
   if (sk) return sk;
   if (!coKetNoi) return 'Chưa kết nối máy chủ nên chưa xác nhận được thẻ.';
-  return the.arm ? `Đã xác nhận ${nhanCua(the.arm.chon)} (lần ${the.arm.lan}). Bây giờ hãy hỏi.`
+  return the.arm ? `${CHU_DA_DANH_DAU} (lần ${the.arm.lan}). Bây giờ hãy hỏi.`
     : 'Câu hỏi lúc này sẽ không có nhãn. Chọn thẻ hoặc lượt phụ rồi bấm “Xác nhận thẻ” trước khi hỏi.';
 }
 

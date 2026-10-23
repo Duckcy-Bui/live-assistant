@@ -424,10 +424,24 @@ try {
     && (await chu('g2-ma-buoi')) === 'Mã buổi: smoke-t583' && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
   ghi('T5.83: phiên chạy và đã kết nối thì nút Xác nhận thẻ bấm được',
     await choDen("window.__laSoDo().mayChuPhien === 'active' && !document.getElementById('g2-xac-nhan').disabled", 10));
+  // lead 16:13: nguồn là cả màn hình hoặc không rõ loại thì chặn Xác nhận thẻ; cửa sổ/tab thì cho bấm
+  const nutXN = "document.getElementById('g2-xac-nhan').disabled";
+  const chanNguon = {};
+  for (const ds of ['monitor', null, 'window', 'browser']) {
+    await chay(`window.__laDieuKhien.giaLapLoaiNguon(${JSON.stringify(ds)}); true`);
+    chanNguon[String(ds)] = [await chay(nutXN), await chu('g2-trang-thai')];
+  }
+  const CHU_CHAN = 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.';
+  ghi(`T5.83: nguồn monitor/không rõ → khoá nút + "${chanNguon.monitor[1]}"; window/browser → mở nút`,
+    ['monitor', 'null'].every((k) => chanNguon[k][0] === true && chanNguon[k][1] === CHU_CHAN)
+    && ['window', 'browser'].every((k) => chanNguon[k][0] === false && chanNguon[k][1] !== CHU_CHAN));
   await chay("document.getElementById('g2-xac-nhan').click(); true");
-  ghi(`T5.83: ACK card_mark_result → "${await chu('g2-cau-tiep')}" / "${await chu('g2-trang-thai')}"`,
-    await choDen("!!window.__laSoDo().theG2.arm?.marker_id", 5)
-    && (await chu('g2-cau-tiep')) === 'Câu tiếp: thẻ R1-A' && (await chu('g2-trang-thai')) === 'Đã xác nhận thẻ R1-A (lần 1). Bây giờ hãy hỏi.');
+  const coAckG2 = await choDen("!!window.__laSoDo().theG2.arm?.marker_id", 5);   // đọc chữ sau khi ACK đã về
+  ghi(`T5.83: ACK card_mark_result → "${await chu('g2-cau-tiep')}" / "${await chu('g2-trang-thai')}"; ô chọn về trống, không còn mã`,
+    coAckG2
+    && (await chu('g2-cau-tiep')) === 'Đã đánh dấu câu tiếp' && (await chu('g2-trang-thai')) === 'Đã đánh dấu câu tiếp (lần 1). Bây giờ hãy hỏi.'
+    && await chay(`document.getElementById('g2-the').selectedIndex === -1 && ${nutXN}
+      && ![...document.querySelectorAll('#the-g2 *')].some((e) => !e.closest('select') && !e.children.length && /R1-A/.test(e.textContent))`));
   const markerG2 = (await soDo()).theG2.arm.marker_id;
   await chay('window.__laDieuKhien.noiGia(1500)');
   ghi('T5.83: bắt đầu nói → card_turn gắn nhãn vào lượt, nhãn dùng hết ("Chưa đánh dấu")',
@@ -457,7 +471,7 @@ try {
   const cauTiepPhu = await chu('g2-cau-tiep');
   await chay("document.getElementById('g2-bo-nhan').click(); true");
   ghi(`T5.83: lượt phụ "${cauTiepPhu}" rồi Bỏ nhãn → "${await chu('g2-trang-thai')}"`,
-    cauTiepPhu === 'Câu tiếp: lượt phụ Nghĩ kỹ'
+    cauTiepPhu === 'Đã đánh dấu câu tiếp'
     && await choDen("window.__laSoDo().theG2.suKien?.loai === 'da_bo' && !window.__laSoDo().theG2.arm", 5)
     && (await chu('g2-trang-thai')) === 'Đã bỏ nhãn. Câu hỏi tiếp theo sẽ không có nhãn.' && (await chu('g2-cau-tiep')) === 'Chưa đánh dấu');
   // Chép hội thoại (JSON): bấm có user activation (clipboard thật của Firefox headless); trình duyệt chặn thì phải hiện ô chữ

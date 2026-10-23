@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   MA_THE, LUOT_PHU, KHOA_NHAN, batTheG2, maLanChay, cacLuaChon, docLuaChon, chuanNhan, taoTheG2, nhanCua,
-  chuCauTiep, chuTrangThai, CHU_CHEP, CHU_MA_BUOI_SAI,
+  chuCauTiep, chuTrangThai, CHU_CHEP, CHU_MA_BUOI_SAI, chanXacNhan, CHU_CHAN_NGUON, CHU_DA_DANH_DAU,
 } from '../g2-card.js';
 
 const CSV = fileURLToPath(new URL('../../tests/fixtures/g2/owner-turns.csv', import.meta.url));
@@ -94,14 +94,15 @@ test('chưa kết nối hoặc mã buổi sai: không gửi; câu báo đúng ui
 test('chỉ ACK đúng request_id, ok=true và có marker_id mới thành đã xác nhận', () => {
   const { the } = taoThu();
   the.xacNhan('card:R1-A');
-  assert.equal(chuCauTiep(the), 'Chưa đánh dấu');
   assert.equal(chuTrangThai(the, 'card:R1-A', true), 'Đang xác nhận thẻ R1-A… Chưa hỏi câu tiếp.');
+  assert.equal(chuCauTiep(the), 'Đang chờ xác nhận');
   assert.equal(the.nhanKetQua({ request_id: 'cm-cu', ok: true, marker_id: 'm_x', code: null }), false);   // ACK khác request
   assert.equal(the.arm, null);
   assert.equal(the.nhanKetQua({ request_id: 'cm-1', ok: true, marker_id: 'm_1', code: null }), true);
-  assert.equal(chuCauTiep(the), 'Câu tiếp: thẻ R1-A');
-  assert.equal(chuTrangThai(the, 'card:R1-A', true), 'Đã xác nhận thẻ R1-A (lần 1). Bây giờ hãy hỏi.');
-  assert.equal(chuTrangThai(the, 'card:R1-B', true), 'Đang chờ hỏi thẻ R1-A. Bấm “Xác nhận thẻ” để chuyển sang thẻ R1-B.');
+  assert.equal(chuCauTiep(the), 'Đã đánh dấu câu tiếp');
+  assert.equal(chuTrangThai(the, '', true), 'Đã đánh dấu câu tiếp (lần 1). Bây giờ hãy hỏi.');   // ô chọn đã về trống
+  assert.equal(chuTrangThai(the, 'card:R1-A', true), 'Đã đánh dấu câu tiếp (lần 1). Bây giờ hãy hỏi.');
+  assert.equal(chuTrangThai(the, 'card:R1-B', true), 'Đang chờ hỏi câu đã đánh dấu. Bấm “Xác nhận thẻ” để chuyển sang thẻ R1-B.');
   assert.equal(the.arm.marker_id, 'm_1');
   // ok mà thiếu marker_id: lỗi, không coi là đã đặt nhãn
   const { the: t2 } = taoThu();
@@ -145,7 +146,7 @@ test('Bỏ nhãn cần ACK ok với marker_id null; hết giờ chờ ACK thì b
   assert.equal(the.dangCho, false);                                     // mở lại nút
   assert.equal(chuTrangThai(the, 'card:R1-B', true), 'Chưa nhận được xác nhận, chưa chắc nhãn đã được đặt. Chưa hỏi câu tiếp.');
   assert.equal(the.nhanKetQua({ request_id: rid, ok: true, marker_id: 'm_3', code: null }), true);   // ACK muộn
-  assert.equal(chuCauTiep(the), 'Câu tiếp: thẻ R1-B');
+  assert.equal(chuCauTiep(the), 'Đã đánh dấu câu tiếp');
   const ridBo = the.boNhan();
   the.hetHanCho(ridBo);
   assert.equal(chuTrangThai(the, 'card:R1-B', true), 'Chưa nhận được xác nhận đã bỏ nhãn. Chưa hỏi câu tiếp.');
@@ -162,13 +163,79 @@ test('card_turn: nhãn dùng một lần, gắn đúng lượt; lượt mang nh�
   assert.equal(the.nhanLuot(SID, { turn: 4, acceptance: nhan() }), true);
   assert.equal(the.arm, null);
   assert.equal(chuCauTiep(the), 'Chưa đánh dấu');
-  assert.equal(chuTrangThai(the, 'card:R1-A', true), 'Đã gắn thẻ R1-A (lần 1) cho lượt 4. Xác nhận thẻ hoặc lượt phụ trước câu tiếp.');
+  assert.equal(chuTrangThai(the, 'card:R1-A', true), 'Đã gắn nhãn (lần 1) cho lượt 4. Xác nhận thẻ hoặc lượt phụ trước câu tiếp.');
   assert.equal(the.boUser(SID, 4), true);
   assert.equal(chuTrangThai(the, 'card:R1-A', true),
-    'Lượt 4 mang thẻ R1-A đã bị bỏ. Chọn thẻ R1-A và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại.');
+    'Lượt 4 có nhãn đã bị bỏ. Chọn lại đúng thẻ vừa hỏi và bấm “Xác nhận thẻ” để xác nhận lần mới rồi hỏi lại.');
   assert.doesNotMatch(chuTrangThai(the, 'card:R1-A', true), /nghe rõ/);    // không đoán lý do
   assert.equal(the.boUser(SID, 5), false);                                   // lượt không có bản ghi
   assert.equal(the.arm, null);                                               // không tự khôi phục nhãn
+});
+
+test('chặn Xác nhận thẻ khi chia sẻ cả màn hình hoặc không rõ loại nguồn (lead 16:13)', () => {
+  assert.equal(CHU_CHAN_NGUON, 'Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận.');
+  for (const ds of ['monitor', null, undefined, '', 'application']) {
+    assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: ds }), CHU_CHAN_NGUON, String(ds));
+  }
+  for (const ds of ['window', 'browser']) assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: ds }), null, ds);
+  assert.equal(chanXacNhan({ dangChiaSe: false, displaySurface: 'monitor' }), null);          // không chia sẻ: không có ảnh
+  assert.equal(chanXacNhan({ dangChiaSe: true, displaySurface: null, nguonGia: true }), null); // nguồn thử của trang
+});
+
+test('sau khi xác nhận thành công, mọi câu trong khung không có mã thẻ hay tên lượt phụ', () => {
+  const ma = new RegExp([...MA_THE, ...LUOT_PHU.map(([, ten]) => ten)].map((x) => x.replace(/[()]/g, '\\$&')).join('|'));
+  for (const value of ['card:R2-H', 'aux:think_ky']) {
+    const { the } = taoThu();
+    the.xacNhan(value);                                                    // lúc chờ ACK ô chọn vẫn hiện thẻ vừa bấm
+    the.nhanKetQua({ request_id: 'cm-1', ok: true, marker_id: 'm_1', code: null });
+    assert.equal(chuCauTiep(the), CHU_DA_DANH_DAU);
+    for (const chon of ['', value]) assert.doesNotMatch(chuTrangThai(the, chon, true), ma, chon);
+    const acc = { ...nhan({ marker_id: 'm_1' }), ...(value.startsWith('aux:')
+      ? { kind: 'auxiliary', card_id: null, auxiliary_id: 'think_ky', card_attempt_id: 'think_ky-1' } : { card_id: 'R2-H', card_attempt_id: 'R2-H-1' }) };
+    assert.equal(the.nhanLuot(SID, { turn: 2, acceptance: acc }), true);
+    assert.doesNotMatch(chuTrangThai(the, '', true), ma);                                     // đã gắn cho lượt
+    assert.equal(the.boUser(SID, 2), true);
+    assert.doesNotMatch(chuTrangThai(the, '', true), ma);                                     // lượt bị bỏ
+  }
+});
+
+test('la-po P2: đổi A→B rồi mất ACK hoặc ACK lỗi thì lời chưa chắc/lỗi được ưu tiên; nhãn A giữ nguyên', () => {
+  const doiSangB = () => {
+    const t = taoThu();
+    t.the.xacNhan('card:R1-A');
+    t.the.nhanKetQua({ request_id: 'cm-1', ok: true, marker_id: 'm_1', code: null });
+    const rid = t.the.xacNhan('card:R1-B');
+    assert.equal(chuCauTiep(t.the), 'Đang chờ xác nhận');
+    assert.equal(chuTrangThai(t.the, 'card:R1-B', true), 'Đang xác nhận thẻ R1-B… Chưa hỏi câu tiếp.');
+    return { ...t, rid };
+  };
+  // hết giờ chờ ACK
+  const a = doiSangB();
+  a.the.hetHanCho(a.rid);
+  assert.equal(chuCauTiep(a.the), 'Chưa rõ nhãn câu tiếp');
+  for (const chon of ['card:R1-B', 'card:R1-A', '']) {
+    assert.equal(chuTrangThai(a.the, chon, true), 'Chưa nhận được xác nhận, chưa chắc nhãn đã được đặt. Chưa hỏi câu tiếp.', chon);
+  }
+  assert.equal(a.the.arm.marker_id, 'm_1');                              // không tự bỏ/sửa nhãn cũ để đổi chữ
+  a.the.nhanKetQua({ request_id: a.rid, ok: true, marker_id: 'm_2', code: null });   // ACK đúng đến muộn
+  assert.equal(chuCauTiep(a.the), CHU_DA_DANH_DAU);
+  assert.equal(a.the.arm.marker_id, 'm_2');
+  // ACK lỗi
+  const b = doiSangB();
+  b.the.nhanKetQua({ request_id: b.rid, ok: false, marker_id: null, code: 'duplicate_request' });
+  assert.equal(chuTrangThai(b.the, 'card:R1-B', true),
+    'Chưa xác nhận được thẻ R1-B. Yêu cầu này bị trùng. Xác nhận lại với một lần mới trước khi hỏi.');
+  assert.equal(b.the.arm.marker_id, 'm_1');
+  // bỏ nhãn mất ACK khi ô chọn khác
+  const c = doiSangB();
+  c.the.nhanKetQua({ request_id: c.rid, ok: true, marker_id: 'm_2', code: null });
+  c.the.hetHanCho(c.the.boNhan());
+  assert.equal(chuCauTiep(c.the), 'Chưa rõ nhãn câu tiếp');
+  assert.equal(chuTrangThai(c.the, 'card:R1-C', true), 'Chưa nhận được xác nhận đã bỏ nhãn. Chưa hỏi câu tiếp.');
+  // card_turn sau đó vẫn gắn đúng marker
+  assert.equal(c.the.nhanLuot(SID, { turn: 3, acceptance: nhan({ card_id: 'R1-B', card_attempt_id: 'R1-B-1', marker_id: 'm_2' }) }), true);
+  assert.equal(c.the.arm, null);
+  assert.equal(chuCauTiep(c.the), 'Chưa đánh dấu');
 });
 
 test('bỏ arm khi mất kết nối, kết nối lại, phiên mới, phiên dừng; không có nhãn thì không báo', () => {

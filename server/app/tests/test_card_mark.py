@@ -247,3 +247,47 @@ def test_qua_ws_ack_chup_luot_va_ket_noi_lai(server):
             await p2.send(_mark())                                           # lặp request_id sau khi đã bỏ arm
             assert (await p2.until_type("card_mark_result", request_id="r-1"))["code"] == "duplicate_request"
     asyncio.run(t())
+
+
+def test_noi_chen_luc_tro_ly_dang_noi_nhan_vao_luot_moi(tmp_path):
+    """Review la-voice thấp (c): người dùng nói chen khi trợ lý còn đang nói lượt 1. Nhãn arm lúc đó vào lượt chen;
+    log của lượt 1 (kể cả assistant_done/cost đến sau khi bị ngắt) vẫn mang nhãn cũ."""
+    s = _phien(tmp_path)
+
+    async def t():
+        await s.on_card_mark(_mark())
+        await _noi(s, 1)
+        await s.send({"type": "assistant_delta", "turn": 1, "text": "Đang trả lời"})
+        await s.on_card_mark(_mark("r-2", card_id="R1-B", card_attempt_id="R1-B-1"))   # xác nhận khi trợ lý đang nói
+        await _noi(s, 2)                                                                 # nói chen
+        await s.send({"type": "assistant_done", "turn": 1, "interrupted": True})
+        await s.send({"type": "cost", "last": {"turn": 1}, "session": 1.0})
+        await s.send({"type": "assistant_done", "turn": 2})
+    asyncio.run(t())
+    assert [(m["turn"], m["acceptance"]["card_id"]) for m in _cua(s, "card_turn")] == [(1, "R1-A"), (2, "R1-B")]
+    assert s.cards.armed is None
+    dong = [json.loads(x) for x in next((tmp_path / "logs").glob("turns-*.jsonl")).read_text().splitlines()]
+    theo = {(d["type"], d["turn"]): d["acceptance"]["card_id"] for d in dong}
+    assert theo == {("assistant_done", 1): "R1-A", ("cost", 1): "R1-A", ("assistant_done", 2): "R1-B"}
+
+
+def test_ban_soan_duoc_promote_giu_nhan_luc_speech_start(tmp_path):
+    """Review la-voice thấp (c): brain soạn trước từ bản nghe tạm rồi promote sau câu chốt, không có speech_start mới.
+    Lượt giữ nhãn chụp lúc speech_start; nhãn xác nhận giữa chừng (sau khi đã bắt đầu nói) để dành cho câu sau."""
+    s = _phien(tmp_path)
+
+    async def t():
+        await s.on_card_mark(_mark())
+        await _noi(s, 1)
+        await s._on_voice_event({"type": "user.partial", "utt_id": "u1", "turn": 1, "text": "Nút lưu ở"})
+        await s.on_card_mark(_mark("r-2", card_id="R1-B", card_attempt_id="R1-B-1"))   # xác nhận khi đang nói dở
+        await s._on_voice_event({"type": "user.utterance", "utt_id": "u1", "turn": 1, "text": "Nút lưu ở đâu?"})
+        await s.send({"type": "assistant_delta", "turn": 1, "text": "Ở góc phải."})          # bản soạn được promote
+        await s.send({"type": "assistant_done", "turn": 1})
+        await s.send({"type": "cost", "last": {"turn": 1}, "session": 1.0})
+    asyncio.run(t())
+    assert [(m["turn"], m["acceptance"]["card_id"]) for m in _cua(s, "card_turn")] == [(1, "R1-A")]
+    assert s.cards.armed["card_id"] == "R1-B"                                            # chưa bị tiêu
+    dong = [json.loads(x) for x in next((tmp_path / "logs").glob("turns-*.jsonl")).read_text().splitlines()]
+    assert {(d["type"], d["turn"]): d["acceptance"]["card_id"] for d in dong} == {("assistant_done", 1): "R1-A",
+                                                                                     ("cost", 1): "R1-A"}
