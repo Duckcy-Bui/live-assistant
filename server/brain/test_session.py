@@ -95,6 +95,18 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         release = getattr(self.provider, 'release', None) or getattr(self.provider, 'wait', None)
         if release: release.set()
         await self.engine.wait_drained()
+    async def test_stop_logs_llm_summary_once_and_close_does_not_repeat(self):
+        lines = []
+        self.brain.drain_summary.emit = lines.append
+        await self.brain.on_client({'type': 'session_stop'})
+        await asyncio.gather(*self.brain.drain_summary.tasks.values())
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines[0]['session_id'], self.ctx.id)
+        self.assertEqual(lines[0]['reason'], 'session_stop')
+        self.assertEqual(lines[0]['phase'], 'drained')
+        await self.brain.close()
+        await asyncio.gather(*self.brain.drain_summary.tasks.values())
+        self.assertEqual(len(lines), 1)
     def partial(self, revision=1, text='Hỏi thử một câu.', turn=1):
         return {'type': 'user.utterance_partial', 'utt_id': turn, 'turn': turn, 'revision': revision,
                 'text': text, 'profile_epoch': 1, 'speech_end_mono_ns': time.monotonic_ns()-800_000_000,

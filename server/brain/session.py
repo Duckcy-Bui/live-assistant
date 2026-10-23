@@ -14,6 +14,7 @@ from .observe import Observer
 from .memory import MemoryController
 from .providers import ProviderError
 from .model_catalog import fallback_catalog_row
+from .drain_summary import DrainSummary
 
 
 def normalized(text):
@@ -106,10 +107,12 @@ class BrainSession(CommandRuntime):
         self.tts_ids = set()
         self.drain_notice_at = None
         self.fallback_notice_at = None
+        self.drain_summary = DrainSummary(engine, getattr(ctx, 'id', None))
         self.costs = CostTracker(engine.budget, self.request_ids, engine.credit_to_vnd,
                                  provider_metadata=getattr(engine, 'fallback_circuit', None) is not None)
         upstream_trace = engine.trace
         def record(event):
+            self.drain_summary.record(event)
             if event.get('attempt_id'):
                 self.request_ids.add(event['attempt_id'])
             self.costs.trace(event)
@@ -602,6 +605,12 @@ class BrainSession(CommandRuntime):
                       'turn_final_ms': time.time() * 1000, 'profile_epoch': None, 'from_partial_revision': None}
                 await self.ctx.send({'type': 'user_text', 'turn': turn, 'text': ev['text']})
                 await self._final(ev, (turn, ev['utt_id']))
+            if kind == 'session_stop':
+                self._summarize_drain('session_stop')
+
+    def _summarize_drain(self, reason):
+        ids = {rid for rid, row in self.costs.requests.items() if row['kind'] == 'llm'}
+        return self.drain_summary.finish(ids, reason)
 
     async def on_disconnect(self):
         async with self._serial():
@@ -618,3 +627,4 @@ class BrainSession(CommandRuntime):
             await self._cancel('session_close')
         await self.memory.close()
         await self.engine.aclose()
+        self._summarize_drain('session_close')
