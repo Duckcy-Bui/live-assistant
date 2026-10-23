@@ -48,6 +48,23 @@ class CacheBodyTests(unittest.TestCase):
                 data=deepcopy(raw);data['brain']['cache_system_prompt']=value;parse_config(data,path)
 
 class CacheProviderTests(unittest.IsolatedAsyncioTestCase):
+    async def test_longest_exact_profile_boundary_no_accidental_prefix(self):
+        seen=[]
+        def reply(req):
+            seen.append(json.loads(req.content))
+            return httpx.Response(200,headers={'content-type':'text/event-stream'},
+                content=wire({'type':'message_stop'}).getvalue())
+        short='System';long=short+'\n\nHồ sơ'
+        async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
+            provider=AsyncProvider(client=client,key_reader=lambda:'fixture',
+                                   system_cache_prefixes=(short,long),model_requests=OPTIONS)
+            for system in (long+'\n\nThiếu ảnh.',short+'X',long):
+                async for _ in provider.stream(H55,'q',system=system):pass
+        self.assertEqual(seen[0]['system'][0]['text'],long)
+        self.assertEqual(seen[0]['system'][1]['text'],'\n\nThiếu ảnh.')
+        self.assertEqual(seen[1]['system'],short+'X')
+        self.assertEqual(len(seen[2]['system']),1)
+
     async def test_real_http_body_prefix_survives_image_question_history_and_guard_changes(self):
         seen=[]
         def reply(req):

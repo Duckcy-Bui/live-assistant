@@ -44,6 +44,16 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             expected_plan=self.plan['plan_sha256'],max_run_vnd=60,output=self.root/'result.json',
             fence=self.root/'fence',ledger=self.ledger,transport=httpx.MockTransport(shop),
             key_reader=lambda:'fixture',sleep=no_sleep,**kwargs)
+    async def test_plan_labels_prefix_estimate_without_claiming_eligibility(self):
+        import math
+        m=self.plan['prefix_measurement']
+        self.assertEqual(m['utf8_bytes'],len(self.plan['system'].encode('utf-8')))
+        self.assertEqual(m['estimated_tokens'],math.ceil(m['utf8_bytes']/3))
+        self.assertEqual(m['method'],'ceil_utf8_bytes_div3_not_tokenizer')
+        self.assertIsNone(m['actual_tokens'])
+        self.assertIsNone(m['cache_eligible_confirmed'])
+        self.assertEqual(m['documented_min_tokens'],512)
+
     async def test_three_sequential_requests_prefix_reads_and_exact_cost(self):
         shop=Shop();result=await self.run_probe(shop)
         self.assertEqual((result['state'],result['post_count']),('complete',3))

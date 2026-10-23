@@ -5,6 +5,7 @@ from dataclasses import replace
 from decimal import Decimal
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 import subprocess
 
@@ -43,6 +44,12 @@ def build_plan(root=MAIN):
     plan={'task':'T5.40','model':MODEL,'max_tokens':60,'requests':3,'max_run_vnd':'60',
         'system':profile.system_prompt,'system_sha256':sha(profile.system_prompt.encode()),
         'profile':profile.id,'rows':rows,'history':[],
+        'prefix_measurement':{
+            'utf8_bytes':len(profile.system_prompt.encode('utf-8')),
+            'estimated_tokens':math.ceil(len(profile.system_prompt.encode('utf-8'))/3),
+            'method':'ceil_utf8_bytes_div3_not_tokenizer',
+            'actual_tokens':None,'cache_eligible_confirmed':None,
+            'documented_min_tokens':512},
         'cache_control':{'type':'ephemeral','ttl':'5m'},'thinking':{'type':'disabled'},
         'main_commit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),
         'config_sha256':sha((root/'config/config.toml').read_bytes()),
