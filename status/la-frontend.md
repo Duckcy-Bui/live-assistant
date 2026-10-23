@@ -220,3 +220,4 @@
 2026-10-23 22:41 A2: xếp lượt máy SAU la-voice (cùng package, cài sau khi voice kéo xong kết quả); sau cả hai lượt ghép 40471fb vào la-android
 2026-10-23 22:45 L-59 cài A06: APK build sạch từ la-android 536616c (22.223.711 byte), adb install -r vn.live.assistant; appops SYSTEM_ALERT_WINDOW allow (chỉ app này)
 2026-10-23 23:07 A2 màn hình: A06 mất kết nối adb khoảng 23:06; chưa có số đo (service chưa bắt đầu); hỏi lead
+2026-10-23 23:10 TRẢ MÁY A06 theo lead 23:10 (dùng 22:44–23:10; chưa đo được: chủ dự án chưa bấm, máy mất nối 23:06). Lượt sau đi trước voice khi chủ dự án quay lại
