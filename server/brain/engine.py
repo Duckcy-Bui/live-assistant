@@ -2,6 +2,7 @@
 import asyncio
 from collections import OrderedDict
 from dataclasses import dataclass, field, asdict, replace
+from decimal import Decimal
 import time
 from uuid import uuid4
 
@@ -23,6 +24,9 @@ class Policy:
     total_after_text_timeout_s: float = 30
     close_timeout_s: float = .5
     header_timeout_s: float = 8
+    collect_late_headers: bool = False
+    header_collect_timeout_s: float = 30
+    header_collect_max_reserved_vnd: float = 40
     stream_idle_timeout_s: float = 30
     drain_timeout_s: float = 90
     max_draining: int = 4
@@ -159,6 +163,7 @@ class BrainEngine:
                 await self.timers.sleep(policy.attempt_first_text_timeout_s)
                 if attempt['deliver']:
                     if (fallback is not None and row['header_ms'] is None and
+                            not attempt.get('collect_header') and
                             getattr(attempt['provider'], 'stream_with_deadlines', None) is not None):
                         # Provider sở hữu timeout trước header (đã chặn <= deadline chữ đầu).
                         # Hai timer cùng mốc 8 s: đợi nó đóng request và báo header_timeout,
@@ -212,12 +217,20 @@ class BrainEngine:
                                 if fallback is not None else policy.header_timeout_s)
                 options = ({'header_timeout_s': header_limit,
                             'read_idle_timeout_s': policy.stream_idle_timeout_s} if stream is not None else {})
+                # T5.85: chỉ kéo dài thu hồi số tiền, không kéo dài giao chữ.
+                # Provider không có capability thì giữ đường cũ. Mỗi request
+                # eligible giữ <=40đ; tối đa4 drain => <=160đ no-header nền.
+                attempt['collect_header'] = bool(policy.collect_late_headers and fallback is None and stream is not None
+                    and getattr(provider, 'supports_header_collection', False)
+                    and Decimal(str(upper)) <= Decimal(str(policy.header_collect_max_reserved_vnd)))
+                if attempt['collect_header']:
+                    options['header_collect_timeout_s'] = policy.header_collect_timeout_s
                 generator = (stream or provider.stream)(model, prompt, system=system, image=image,
                     history=history, max_tokens=policy.max_output_tokens, **options)
                 async for event in generator:
                     if event.kind == 'headers':
                         if row['header_ms'] is None: row['header_ms'] = event.elapsed_s * 1000
-                        if (fallback is not None and attempt['deliver'] and
+                        if ((fallback is not None or attempt.get('collect_header')) and attempt['deliver'] and
                                 self.timers.monotonic() - attempt['sent_mono'] >= policy.attempt_first_text_timeout_s):
                             # Header thắng đúng cuộc đua timer: vẫn không gia hạn chữ đầu.
                             queue.put_nowait(('error', label, 'first_text_timeout'))

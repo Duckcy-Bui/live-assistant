@@ -146,10 +146,19 @@ def parse_config(data, path):
         raise ConfigError('brain.policy không hợp lệ') from None
     for name in ('light_hedge_after_s', 'heavy_hedge_after_s', 'attempt_first_text_timeout_s',
                  'total_turn_timeout_s', 'total_after_text_timeout_s', 'close_timeout_s', 'header_timeout_s', 'stream_idle_timeout_s',
-                 'drain_timeout_s', 'drain_notice_interval_s', 'max_output_tokens'):
+                 'drain_timeout_s', 'drain_notice_interval_s', 'max_output_tokens',
+                 'header_collect_timeout_s', 'header_collect_max_reserved_vnd'):
         positive(getattr(policy, name), 'brain.policy.' + name)
     if policy.drain_notice_interval_s < 60:
         raise ConfigError('drain_notice_interval_s phải >=60 (L-36)')
+    if type(policy.collect_late_headers) is not bool:
+        raise ConfigError('collect_late_headers phải là boolean')
+    if policy.collect_late_headers and parse_fallback(brain.get('fallback_provider', {})).enabled:
+        raise ConfigError('T5.85 chưa hỗ trợ bật cùng fallback_provider')
+    if not max(policy.header_timeout_s, policy.attempt_first_text_timeout_s) <= policy.header_collect_timeout_s <= 30:
+        raise ConfigError('header_collect_timeout_s phải >= hạn header/chữ đầu và <=30')
+    if policy.header_collect_max_reserved_vnd > 40:
+        raise ConfigError('T5.85 thử offline: header_collect_max_reserved_vnd phải <=40')
     if type(policy.max_draining) is not int or not 1 <= policy.max_draining <= 4:
         raise ConfigError('max_draining cần số nguyên 1..4 (L-36)')
     if policy.attempt_first_text_timeout_s > 8 or policy.total_turn_timeout_s > 12:

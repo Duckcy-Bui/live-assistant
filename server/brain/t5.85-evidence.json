@@ -1,0 +1,173 @@
+{
+  "mode": "offline_censored_data_not_recovery_measurement",
+  "source_sha256": {
+    "bench/results/t4.94-H-guidance-20261023-trace.jsonl": "f8f25cb40a427e36e85e28f5f8548a6072919c78da2f08fe61adb878934a8d48",
+    "bench/results/t4.94-H-limits-20261023-trace.jsonl": "500a4994c84c7a54a1a1807192615d64676c2c2c30d518ff735a60a5fddcc583",
+    "bench/results/t4.99-I-guidance-20261023-trace.jsonl": "35bd182b2a1f54a7a2b03ba50ddcea9a4fc95ae1980a467d108cf42177351e6e",
+    "bench/results/t4.99-I-limits-20261023-trace.jsonl": "974f0349cbab832abd62fde1e1894837480272c97de0a482d1a7d62cac0a04f7",
+    "bench/results/t4.89-F-guidance-20261023-trace.jsonl": "04643d0561a2e158918993499e519d4b373a6b3545138d8c3b952daf118db4c1",
+    "/home/duckcy/work/live-assistant/data/acceptance/g2-20261023-134558/qa-unknown-requests.json": "8e06601dc8ca78b942f3b3a3ffc718303f3c438c2e653124e5cc43b035daa66e"
+  },
+  "runs": {
+    "t4.94-H-guidance-20261023": {
+      "attempts": 27,
+      "header_timeout_count": 0,
+      "primary_count": 24,
+      "primary_observed_ttft_count": 24,
+      "primary_ttft_after_3_9s": 3,
+      "primary_ttft_after_5s": 1,
+      "selected_hedge": 1,
+      "unknown_ids": [],
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool_and_price": [
+        0,
+        0
+      ]
+    },
+    "t4.94-H-limits-20261023": {
+      "attempts": 13,
+      "header_timeout_count": 0,
+      "primary_count": 12,
+      "primary_observed_ttft_count": 12,
+      "primary_ttft_after_3_9s": 1,
+      "primary_ttft_after_5s": 0,
+      "selected_hedge": 0,
+      "unknown_ids": [],
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool_and_price": [
+        0,
+        0
+      ]
+    },
+    "t4.99-I-guidance-20261023": {
+      "attempts": 29,
+      "header_timeout_count": 1,
+      "primary_count": 24,
+      "primary_observed_ttft_count": 23,
+      "primary_ttft_after_3_9s": 4,
+      "primary_ttft_after_5s": 2,
+      "selected_hedge": 2,
+      "unknown_ids": [
+        "4b87259a-e28d-4a25-bd17-a1a5849e7f1f"
+      ],
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool_and_price": [
+        0,
+        1
+      ]
+    },
+    "t4.99-I-limits-20261023": {
+      "attempts": 15,
+      "header_timeout_count": 1,
+      "primary_count": 12,
+      "primary_observed_ttft_count": 12,
+      "primary_ttft_after_3_9s": 3,
+      "primary_ttft_after_5s": 1,
+      "selected_hedge": 0,
+      "unknown_ids": [
+        "ed53cf56-bc3f-4f80-bbfb-49cc1ab107dd"
+      ],
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool_and_price": [
+        0,
+        1
+      ]
+    },
+    "t4.89-F-guidance-20261023": {
+      "attempts": 11,
+      "header_timeout_count": 8,
+      "primary_count": 6,
+      "primary_observed_ttft_count": 2,
+      "primary_ttft_after_3_9s": 1,
+      "primary_ttft_after_5s": 1,
+      "selected_hedge": 1,
+      "unknown_ids": [
+        "fa32bf49-64de-4317-8788-eabb4973a38a",
+        "0b92fc43-d0a4-45d7-9798-726230c81265",
+        "f46feea8-0162-4c6e-8e5a-c4bbe2911b5a",
+        "4507c156-6980-4c63-8065-8f31cf30b2f7",
+        "f01c7afe-3e57-4dff-862f-ddce1ce8d5c8",
+        "c1f0e541-6f17-41df-8f33-fa619b48217f",
+        "6f62a23b-cb50-43e7-bf44-b096618580be",
+        "f56fddf7-dea2-4e96-9c69-c4c4e63c3a47"
+      ],
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool_and_price": [
+        0,
+        8
+      ]
+    },
+    "owner_G2": {
+      "unknown_count": 5,
+      "unknown_vnd": "150.62125000",
+      "within_40vnd_request_cap": 5,
+      "recoverable_observed": null,
+      "possible_recovery_range_ignoring_pool": [
+        0,
+        5
+      ],
+      "discard_reasons": [
+        "hedge_lost",
+        "hedge_lost",
+        "cancelled",
+        "hedge_lost",
+        "first_text_timeout"
+      ]
+    }
+  },
+  "F_reservations_read_only": {
+    "at": "2026-10-23T14:52:21+07:00",
+    "source": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+    "read_only": true,
+    "rows": [
+      {
+        "id": "0b92fc43-d0a4-45d7-9798-726230c81265",
+        "reserved": "50.44650000000000000",
+        "amount": "50.44650000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "4507c156-6980-4c63-8065-8f31cf30b2f7",
+        "reserved": "50.13450000000000000",
+        "amount": "50.13450000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "6f62a23b-cb50-43e7-bf44-b096618580be",
+        "reserved": "50.20275000000000000",
+        "amount": "50.20275000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "c1f0e541-6f17-41df-8f33-fa619b48217f",
+        "reserved": "50.31975000000000000",
+        "amount": "50.31975000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "f01c7afe-3e57-4dff-862f-ddce1ce8d5c8",
+        "reserved": "50.36850000000000000",
+        "amount": "50.36850000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "f46feea8-0162-4c6e-8e5a-c4bbe2911b5a",
+        "reserved": "50.13450000000000000",
+        "amount": "50.13450000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "f56fddf7-dea2-4e96-9c69-c4c4e63c3a47",
+        "reserved": "50.20275000000000000",
+        "amount": "50.20275000000000000",
+        "status": "unknown"
+      },
+      {
+        "id": "fa32bf49-64de-4317-8788-eabb4973a38a",
+        "reserved": "50.44650000000000000",
+        "amount": "50.44650000000000000",
+        "status": "unknown"
+      }
+    ]
+  }
+}

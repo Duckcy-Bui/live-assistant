@@ -45,8 +45,10 @@ class AsyncProvider:
         if self.owns_client:
             await self.client.aclose()
 
+    supports_header_collection = True
+
     async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160,
-                     header_timeout_s=8, read_idle_timeout_s=30):
+                     header_timeout_s=8, read_idle_timeout_s=30, header_collect_timeout_s=None):
         prefix = max((p for p in self.system_cache_prefixes
                       if system == p or system.startswith(p + '\n\n')), key=len, default=None)
         body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens,
@@ -68,7 +70,9 @@ class AsyncProvider:
                 json=body, headers=headers, timeout=httpx.Timeout(connect=header_timeout_s,
                     read=None, write=header_timeout_s, pool=header_timeout_s))
             try:
-                async with self.timeout_factory(header_timeout_s):
+                # Connect/write/pool vẫn dùng header_timeout_s. Engine giữ hạn
+                # giao chữ8s; phần chờ response header có thể tiếp tục trong drain.
+                async with self.timeout_factory(header_collect_timeout_s if header_collect_timeout_s is not None else header_timeout_s):
                     response = await manager.__aenter__()
             except TimeoutError:
                 raise ProviderError("header_timeout") from None
