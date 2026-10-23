@@ -295,3 +295,5 @@
 2026-10-23T16:14:28+07:00 — Xong review checklist T5.85-g2 a548622cda9fcd042184463a160f6ea2d854446e:0cao/0vừa/1thấpcâuchữ;3ca/4snapshotengine→trace→readerfakePASS, khôngAPI/GPU. Đãbáolead/brain. T5.83chờhash/JSONgiảtrang.
 
 2026-10-23T16:16:58+07:00 — Bắt đầu T5.83→T5.81 JSONexportcompat theo lead16:15:mergeapprovedmain, dùng taoTheG2.banChep từweb/g2-card.js/unitNode tạo5lượtgiả (ngắt/UNMARKED/phụ/thiếuassistant), lưufixture rồireader0600. Khôngbrowser/app/API/GPU.
+
+2026-10-23T16:27:10+07:00 — Xong exportT5.83→readerT5.81:546b4545f6b17fbff251c5a9b0afbdbfc0d79460;4Node/44PythonPASS,JSONhàmtrangthật5lượt9message,dữliệugiả. Đãgửilead/frontend/PO;tiếpnhậnreview73e70546và257495c5riêngtheobrain16:26,offline.

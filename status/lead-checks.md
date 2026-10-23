@@ -306,3 +306,4 @@
 - 16:20 gộp voice test_wer fix 950d530 → cceb82a.
 - 16:25 cron: ghi L-52 (bật T5.85); po cập nhật docs chi phí; voice chờ hash T5.83 frontend; brain T5.87 thấp; qa T5.81 JSON compat.
 - 16:26 gộp brain drain summary 85994bc + T5.87 thấp fe65f2e (brain 385, ops 105).
+- 16:27 gộp qa JSON export compat 546b454 → f0d747d; test ghim SHA g2-card.js, sẽ cập nhật sau T5.83 sửa.
