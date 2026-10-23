@@ -8,7 +8,7 @@ import { taoGhiNho } from './memory.js';
 import { chuQuanSat } from './observe-copy.js';
 import { taoBangTien } from './cost-table.js';
 import { KIEM_CON_TRO, doiTheoONho, ketLuanConTro, CHU_CON_TRO } from './cursor-check.js';
-import { taoCaiDat } from './settings.js';
+import { taoCaiDat, MAU_CHO_TOI_DA_MS } from './settings.js';
 import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
@@ -1399,8 +1399,13 @@ const ketNoi = new KetNoi({
         player.ketThucCau(m.turn, m.seg);   // T2: tts_end chỉ là máy chủ gửi xong đoạn; trang còn đang phát, chưa xongMau
         break;
       case 'tts_preview_result':   // T5.93 (websocket.md 4.21)
-        if (m.ok === true && typeof m.turn === 'number') luotMau = m.turn;
+        if (m.ok === true && typeof m.turn === 'number') {
+          luotMau = m.turn;
+          // Không có âm sau 8 s (như MAU_CHO_TOI_DA_MS của Cài đặt) thì thôi coi là đang chờ mẫu
+          setTimeout(() => { if (luotMau === m.turn && !dangPhatMau) { luotMau = null; nguonNho?.phat(); } }, MAU_CHO_TOI_DA_MS);
+        }
         caiDat.nhanNgheThu(m);
+        nguonNho?.phat();
         break;
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
@@ -1527,9 +1532,9 @@ function trangThaiNho() {
     phien: phien === 'active' ? 'dang_chay' : mc.soGoi ? 'da_dung' : 'chua_bat_dau',
     ket_noi: ketNoi.sanSang,
     nghe: mc.tamNghe ? 'tam_dung' : 'dang_nghe',
-    // la-po audit 2fd0b6e: đang phát mẫu Nghe thử thì khung thu gọn không ghi "Đang nghe" (cũng không phải người dùng tạm dừng)
-    luot: cho.turn !== null ? 'cho_noi_tiep' : nho.noiChen ? 'noi_chen' : trangThaiXuLy === 'thinking' ? 'chuan_bi'
-      : trangThaiXuLy === 'speaking' || dangPhatMau ? 'noi' : 'nghe',
+    // Nghe thử (la-voice 6803d95, ui-copy 26 la-po 4743641): đang phát / đang chờ mẫu, sau chờ nói tiếp và nói chen
+    luot: cho.turn !== null ? 'cho_noi_tiep' : nho.noiChen ? 'noi_chen' : dangPhatMau ? 'phat_mau'
+      : luotMau !== null ? 'chuan_bi_mau' : trangThaiXuLy === 'thinking' ? 'chuan_bi' : trangThaiXuLy === 'speaking' ? 'noi' : 'nghe',
     tai_nghe: $('tai-nghe').checked,
     nhin: trangThaiNhin(),
     ho_so: $('ho-so').selectedOptions[0]?.text ?? null,
