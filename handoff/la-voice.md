@@ -2,10 +2,10 @@
 
 Cập nhật: 2026-10-23 14:37
 
-## Đang làm: chờ việc. G2 xong 14:01; được test CPU; CHƯA GPU/8770/Firefox/API tới khi chủ dự án tắt máy chủ
+## Đang làm: chờ việc. Hết máy yên 14:30; GPU mỗi lúc một tiến trình và chỉ khi la-lead báo (14:31 GPU đang cấp cho la-frontend); không API khi chưa GO; Firefox chỉ headless
 - 14:37: main 6325950 (HEAD 3950fdf) đã gộp T5.68, T5.72, T5.77 (và T5.75 trước đó); nhánh la-voice đã đưa về main. Việc mới tách từ main.
-- CHỜ hash (la-lead 14:29): (a) la-qa cải thiện trang đo click → review bằng mô phỏng findClick: `node /tmp/claude-1000/-home-duckcy-work-live-assistant--worktrees-la-voice/3b9dec83-d876-4474-910f-a855cc1809d9/scratchpad/click_probe.mjs <đường dẫn dsp.mjs>` (biên độ 0,02–0,2, vang, nhiễu; sửa script nếu API đổi sang nhiều click). (b) la-frontend sửa T5.76 (frame_fresh gán lượt, age từ captured_ms, ảnh thu nhỏ theo tỉ lệ) → `node /tmp/claude-1000/-home-duckcy-work-live-assistant--worktrees-la-voice/3b9dec83-d876-4474-910f-a855cc1809d9/scratchpad/cursor_probe.mjs <đường dẫn frame-diff.js>` + test_frame_fresh + frame-diff.test.mjs. Mốc cũ: 2560 nền tối 296/676, 3840 nền tối 0/576. Script ở scratchpad có thể mất khi khởi động lại: viết lại theo mô tả ở status 14:22/14:28.
-- T5.82 xong (không sửa): lệnh cho chủ dự án `cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8774 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8774/`.
+- 14:34–14:36 đã review: T5.76 la-frontend (đến e329aa6) ĐẠT; trang đo click la-qa b9d968c CHƯA ĐẠT (đề xuất PSR ≥ 8, lề arm ≥0,5 s, 5 click cần ≥3). Chờ la-qa sửa rồi chạy lại mô phỏng: script click_probe2.mjs / click_psr.mjs ở scratchpad (có thể mất).
+- T5.82 xong (không sửa): lệnh cho chủ dự án `cd ~/work/live-assistant && (timeout 600 python3 -m http.server 8776 --bind 127.0.0.1 --directory bench/calibration >/dev/null 2>&1 &) && firefox http://127.0.0.1:8776/`.
 - Pane: la-lead w1:pH, la-brain w3:p2, la-frontend w3:p4, la-po w3:p6, la-qa w3:p7.
 - T5.72 xong: 2de7a42 (sửa textnorm) + 6a94128 (test hiện trạng) + 7fc7024 (rủi ro "3 100"); gộp sau G2 theo thứ tự đó.
 - T5.77 xong 7cced1d + d9e3bf9 (sau T5.72): viết tắt TP./TS.…, "Bước 1.", "v.v.", URL dài; for_tts đọc viết tắt.

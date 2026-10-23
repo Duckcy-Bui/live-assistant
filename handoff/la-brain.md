@@ -460,3 +460,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-23T14:22:59+07:00 — T5.79 bắt đầu
 - T5.70 đã gửi 87c90ec cho lead/QA; chuyển nhánh la-brain-t5.79 từ main. Chỉ đọc artifact metadata, không đọc transcript/ảnh thật, không sửa ledger. CPU unit nhỏ được phép sau lead14:06; API/GPU/8770/Firefox vẫn cấm.
 - Nguồn G2: data/acceptance/g2-20261023-134558/qa-unknown-requests.json + usage snapshots; H/I và probe lịch sử trong bench/results. Tiếp: phân loại header_timeout, kiểm bằng chứng theo request so với tổng, viết plan + test. Sau đó đọc observe theo yêu cầu lead14:18.
+
+### 2026-10-23T14:37:18+07:00 — T5.79 bàn giao
+- Hash b4b7cc74ede3e1ddce4e9cdfd287da368d9f18b3, la-brain-t5.79 từ71237b3. 5file server/brain: T5.79-PLAN.md,audit_no_header.py,test_audit_no_header.py,t5.79-audit.json,t5.79-reservations.json. 14trace/13header_timeout; thêm5G2. H0; I2/40,2553đ; F8/402,2558đ. C01/C02F shop+23,6535/+23,4455 khi chỉ có no-header, không suy0đ.
+- Lead14:28: input-only dùng cận request từ reserve, đúngoutput160F/I,240G2; F C01 85,293đ vs23,6535; G2 131,12125 vsresidual22,1934; khôngkhớp10%. Chưa đủ token thật/hoá đơn từngrequest, không ép hệsố. Giữ unknown/reservation; dual reported_estimate/budget_exposure chỉplan,chưacài. G203vẫn+50,95%.
+- 10unittest PASS0,034s (ledgertạmtrongproject), JSON táilậpkhớp69SHA. Tái lập: CUDA_VISIBLE_DEVICES= .venvchung/bin/python -m unittest server.brain.test_audit_no_header; python3 -m server.brain.audit_no_header --owner-dir /home/duckcy/work/live-assistant/data/acceptance/g2-20261023-134558. SELECT6IDreadonly F/I đã snapshot, runnerkhôngmởDB. Khôngkey/API/GPU/server/Firefox.
+- Tiếpkiểm observe T5.76: cursor-onlyframe có huỷ/reset ổnđịnh không, chốtđềxuất frontend; nhánhmới từmain6325950. Máy yên đãhết14:30, vẫnkhôngAPIkhichưaGO.
