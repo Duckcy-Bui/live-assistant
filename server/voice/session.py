@@ -142,6 +142,25 @@ class VoiceSession:
             self.prompt, self.pending_prompt, self.utt_epoch = prompt, None, self.epoch
         return self.epoch
 
+    def preview(self, turn_id: int, engine: TtsEngine, text: str, send_control: Emit | None = None) -> SpeechStream:
+        """T5.93 'Nghe thử': đọc một câu cố định bằng `engine` (VieNeu riêng, không tầng dự phòng), 0đ, không xin ngân
+        sách, không gửi sự kiện tiền/notice cho brain. Đi qua state speaking như lượt trả lời để half_duplex vẫn chặn
+        micro (không tự nghe lại tiếng mình). Nơi gọi đã kiểm state idle."""
+        async def bo(_ev):
+            pass
+        self.turn = turn_id
+        st = SpeechStream(turn_id, engine, self.cfg.tts, send_audio=self.send_audio,
+                          send_control=send_control or self.send_control, emit=bo,
+                          on_first_audio=lambda: self._set_state('speaking'))
+        self.stream = st
+        self.streams[turn_id] = st
+        while len(self.streams) > 8:
+            self.streams.pop(next(iter(self.streams)))
+        st.feed_sentence(text)
+        st.end()
+        self._spawn(self._after_speech(st))
+        return st
+
     def speak(self, turn_id: int, prefetch: bool = False, budget: BudgetGate | None = None) -> SpeechStream:
         """prefetch=True: soạn sẵn ở nền (L-17), chưa phát, không đổi state; phát khi brain gọi promote().
         budget: sổ ngân sách riêng cho stream này (vd trần 20đ/lượt soạn sẵn, L-22); mặc định self.budget."""

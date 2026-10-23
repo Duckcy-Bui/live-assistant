@@ -561,3 +561,13 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - `SpeechStream.timing` ghi `client_stop_rx_ms`, `client_stopped_sent_ms`, `client_silent_ms`, `client_audible_silent_ms`, `client_silent_method`. Chỉ lấy giá trị đầu tiên của lượt, chỉ nhận số hữu hạn.
 - Trace VAD có thêm mốc `tts_stop_timing`, chỉ chứa số, không chứa chữ.
 - Tên trường chốt với la-frontend.
+
+## 17. Nghe thử giọng (T5.93, L-53)
+
+`await VoiceBridge.preview_voice(voice, text) -> dict` (app gọi khi nhận WS `tts_preview {voice, text}`; câu `text` cố định trong ui-copy):
+
+- Chỉ VieNeu trong máy, **0đ**: dùng bản `VieneuLocalTts` riêng với giọng `voice`, **không** có tầng shop/Piper dự phòng, không xin ngân sách, không gửi `voice.cost`/`voice.notice` cho brain. Giọng đã chọn của phiên không đổi.
+- Chỉ khi phiên `idle` (không đang nói, không chờ trả lời, người dùng không đang nói); tối đa 1 lần mỗi 3 s (`PREVIEW_MIN_INTERVAL_S`), tính từ lần được nhận.
+- Lượt dùng số từ `hooks.next_turn()`. Audio đi như lượt thường (`TTS_OUT` theo turn); mọi tin điều khiển của lượt (`tts_start`, `tts_end`, …) có thêm `preview: true`. State đi qua `speaking` rồi về `idle` như lượt trả lời, để half_duplex vẫn chặn micro.
+- Trả `{'ok': True, 'turn', 'voice'}` hoặc `{'ok': False, 'code'}`, code: `bad_voice` (không có trong `voice_catalog()`), `bad_text` (rỗng hoặc > 200 ký tự), `no_local_tts`, `busy`, `rate_limited`, `tts_local_unavailable` (worker VieNeu chưa sẵn sàng; không rơi sang dịch vụ ngoài), `no_turn`.
+- Dừng nghe thử: `interrupt` như lượt thường.

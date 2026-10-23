@@ -17,6 +17,7 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 from __future__ import annotations
 
 import asyncio
+import time
 from collections.abc import Callable
 from typing import Any
 
@@ -44,6 +45,10 @@ def _get(ev: Any, key: str, default=None):
     return ev.get(key, default) if isinstance(ev, dict) else getattr(ev, key, default)
 
 
+PREVIEW_MIN_INTERVAL_S = 3.0   # T5.93: tối đa 1 lần 'Nghe thử' mỗi 3 s (mỗi phiên)
+PREVIEW_MAX_CHARS = 200        # câu nghe thử cố định (ui-copy); dài hơn là gói sai
+
+
 class VoiceBridge:
     def __init__(self, hooks: Any, cfg: VoiceConfig | None = None, *, stt: Stt | None = None,
                  engine: TtsEngine | None = None, budget: BudgetGate | None = None):
@@ -53,6 +58,7 @@ class VoiceBridge:
                                     stt=stt, engine=engine, budget=budget,
                                     next_turn=getattr(hooks, 'next_turn', None))
         self._local_listener = None
+        self._preview_at: float | None = None   # time.monotonic() lần 'Nghe thử' được nhận gần nhất
         try:
             loop = asyncio.get_running_loop()
         except RuntimeError:
@@ -137,6 +143,45 @@ class VoiceBridge:
                     e.voice = v
                 applied.add('tts_voice')
         return applied
+
+    async def preview_voice(self, voice: Any, text: Any) -> dict:
+        """T5.93 'Nghe thử' (L-53): đọc `text` (câu cố định trong ui-copy, app gửi) bằng giọng VieNeu `voice`, chỉ VieNeu
+        trong máy, 0đ: KHÔNG có tầng shop/Piper dự phòng, không xin ngân sách, không gửi sự kiện tiền. Chỉ khi phiên
+        đang idle (không nói, không chờ trả lời, người dùng không đang nói), tối đa 1 lần mỗi 3 s. Không đổi giọng đã
+        chọn của phiên. Audio đi như lượt thường (TTS_OUT theo turn), mọi tin điều khiển của lượt này có `preview: true`.
+        Trả {'ok': True, 'turn', 'voice'} hoặc {'ok': False, 'code'}; code: bad_voice | bad_text | no_local_tts |
+        busy | rate_limited | tts_local_unavailable | no_turn."""
+        def loi(code: str) -> dict:
+            return {'ok': False, 'code': code}
+        if not isinstance(voice, str) or voice not in vieneu_local.VOICES:
+            return loi('bad_voice')
+        if not isinstance(text, str) or not text.strip() or len(text) > PREVIEW_MAX_CHARS:
+            return loi('bad_text')
+        engines = self._local_engines()
+        if not engines:
+            return loi('no_local_tts')
+        st = self.session.stream
+        if self.session.state != 'idle' or (st is not None and not st._result.done()):
+            return loi('busy')
+        now = time.monotonic()
+        if self._preview_at is not None and now - self._preview_at < PREVIEW_MIN_INTERVAL_S:
+            return loi('rate_limited')
+        base = engines[0]
+        if base.sup.state != 'ready':
+            return loi('tts_local_unavailable')      # không rơi sang shop/Piper: báo để trang nói rõ
+        next_turn = getattr(self.hooks, 'next_turn', None)
+        if not callable(next_turn):
+            return loi('no_turn')
+        turn = next_turn()
+        engine = vieneu_local.VieneuLocalTts(base.cfg)  # bản riêng: giọng nghe thử không đổi giọng của phiên
+        engine.voice = voice
+        send = self.hooks.send_control
+
+        async def ctl(m: dict) -> None:
+            await send({**m, 'preview': True})
+        self._preview_at = now
+        self.session.preview(turn, engine, text.strip(), send_control=ctl)
+        return {'ok': True, 'turn': turn, 'voice': voice}
 
     def set_budget(self, budget: BudgetGate | None) -> None:
         """Brain gọi sau khi tạo: mọi request TTS từ lượt sau sẽ xin ngân sách qua sổ này."""
