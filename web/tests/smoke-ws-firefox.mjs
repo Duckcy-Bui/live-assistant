@@ -392,6 +392,15 @@ try {
   await chay("document.getElementById('o-chu').value='dừng phiên'; document.getElementById('form-chu').requestSubmit(); true");
   ghi('lệnh "dừng phiên": trang tự tắt micro', await choDen("window.__laSoDo().phien === 'stopped' && !window.__laSoDo().micro.dangMo", 5));
 
+  // T5.60: tổng khung đếm riêng (soKhungGui) phải khớp số khung trong danh sách khi chưa tới trần 300, như trước khi
+  // cắt cacKhung; lấy mẫu ≥ khung đã mã hoá ≥ khung gửi máy chủ; ô #mh-gui hiện đúng tổng; nhật ký có trần.
+  const mhCuoi = (await soDo()).manHinh;
+  const dKhung = (await soDo()).dem.khungGui;
+  const soDongNk = await chay("document.getElementById('nhat-ky').textContent.split('\\n').filter(Boolean).length");
+  ghi(`T5.60: soKhungLay ${mhCuoi.soKhungLay} = cacKhung ${mhCuoi.cacKhung.length} (≤300), soMau ${mhCuoi.soMau}, gửi máy chủ ${dKhung}, #mh-gui "${await chu('mh-gui')}", nhật ký ${soDongNk} dòng`,
+    mhCuoi.soKhungLay >= 1 && mhCuoi.soKhungLay === mhCuoi.cacKhung.length && mhCuoi.cacKhung.length <= 300
+    && mhCuoi.soMau >= mhCuoi.soKhungLay && mhCuoi.soKhungLay >= dKhung && (await chu('mh-gui')) === String(mhCuoi.soKhungLay)
+    && soDongNk >= 1 && soDongNk <= 500);
   ghi(`không có lỗi/cảnh báo trong console trang${loiTrang.length ? ': ' + loiTrang.join(' | ') : ''}`, loiTrang.length === 0);
   // T5.50/T5.56: log lượt và sức khoẻ ghi vào thư mục tạm của smoke; data/logs của cây không thêm file nào.
   const fileLog = existsSync(thuMucLog) ? readdirSync(thuMucLog) : [];
