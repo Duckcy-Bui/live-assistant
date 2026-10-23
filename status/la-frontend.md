@@ -153,3 +153,4 @@
 2026-10-23 14:12 bắt đầu T5.76 (so khung theo ô, frame_fresh/frame_age_ms) nhánh la-frontend-t5.76.
 2026-10-23 14:17 T5.76 xong: 6671527 (nhánh la-frontend-t5.76; JS 76, app 128).
 2026-10-23 14:22 T5.76 dấu nháy: f4e870f (JS 77; commit message ghi nhầm 78, đã báo lead).
+2026-10-23 14:29 T5.76 review la-voice: 274ccde 5cd4052 73a1f0c e329aa6 (JS 81).
