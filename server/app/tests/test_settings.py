@@ -237,3 +237,33 @@ def test_chon_model_luot_thuong(tmp_path):
             assert r["code"] == "unsupported"
     with run_server(brain_factory=bf2, settings_path=tmp_path / "s2.json") as (port, _):
         run(t2(port))
+
+
+def test_brain_that_chon_model(tmp_path):
+    """T4.88 với BrainSession thật (provider giả, ledger tạm): có hook model_catalog thì welcome.settings.models đúng
+    shape, chọn model available được áp từ lượt mới; chưa có hook thì models = None (trang ẩn ô chọn)."""
+    from server.brain.session import BrainSession
+
+    from .test_brain_that import brain_that
+    co_hook = hasattr(BrainSession, "model_catalog")
+
+    async def t(port, app):
+        async with page(port) as p:
+            ms = (await p.hello())["settings"]["models"]
+            if not co_hook:
+                assert ms is None
+                return
+            assert ms and all(set(m) == {"id", "name", "available", "reason", "est_vnd_per_turn"} for m in ms)
+            for m in ms:
+                assert (m["reason"] is None) == m["available"], m          # chưa dùng được thì phải có lý do
+                assert m["est_vnd_per_turn"] is None or m["est_vnd_per_turn"] > 0
+            chon = next((m for m in ms if m["available"] and m["id"] != app.state.hub.mac_dinh.get("light_model")), None)
+            if chon:
+                r = await dat(p, "b1", 0, light_model=chon["id"])
+                assert r["ok"] is True and r["settings"]["applied"]["light_model"] == "now", r
+            khong = next((m for m in ms if not m["available"]), None)
+            if khong:
+                r = await dat(p, "b2", r["settings"]["revision"] if chon else 0, light_model=khong["id"])
+                assert r["code"] == "invalid"
+    with run_server(speed=5.0, brain_factory=brain_that(tmp_path), settings_path=tmp_path / "s.json") as (port, app):
+        run(t(port, app))
