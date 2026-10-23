@@ -22,8 +22,12 @@ Git thay hash APK. QA không đọc/build/cài lại artifact để bổ sung b�
 
 Runbook đã ghim trong abba1e4: `android/tools/a3-sang.md`, `pin-30p.sh`.
 Lượt máy sáng là kiểm nghe/đọc/capture/khung nổi với **câu trả lời mẫu**, chưa
-phải lượt model trả tiền. Kết quả A2 cũ `truc-tiep-20261023-233019.jsonl` còn
-trên A06: voice kéo theo slot trước khi cài đè, không gỡ app làm mất dữ liệu.
+phải lượt model trả tiền. Theo bàn giao voice/lead 23:32, kết quả
+`truc-tiep-20261023-233019.jsonl` **đã được kéo về 23:31, trước khi rút máy**
+(status/lead-checks.md:593; status/la-voice.md:338, báo cáo 9115775 đã chấm s1).
+Sáng voice xác nhận bản lưu và giữ dữ liệu app; không gỡ app hoặc cài đè trước
+khi xác nhận. Đây là mốc bàn giao tài liệu, **chưa khẳng định backup đầy đủ**;
+QA không đọc lại dữ liệu riêng hoặc dùng adb để kiểm chứng.
 
 ## 2. Checklist đã nối trong abba1e4 — chỉ xác nhận bằng source
 
@@ -118,8 +122,9 @@ bố toàn bộ nhánh nguồn đã vào main hoặc APK mẫu đã trở thành
 - [ ] Có gate quỹ GO thực, lead chốt cap/run/headroom/giá/nhãn key, giữ trần team
   20.000đ và HOLD PC cùng key trong cửa sổ Android. **5 lượt/300đ hiện chỉ là đề
   xuất**, không phải quyền chạy hoặc chứng minh mức giữ chỗ đã đủ.
-- [ ] Lead cấp GO ref và slot A06 riêng sau khi chủ dự án cắm lại; voice kéo kết
-  quả cũ trước cài. Chỉ app vn.live.assistant* có hash, không dữ liệu/app cá nhân.
+- [ ] Lead cấp GO ref và slot A06 riêng sau khi chủ dự án cắm lại; voice xác nhận
+  bản lưu kết quả đã kéo trước khi rút máy và giữ dữ liệu app, không gỡ app/cài
+  đè trước khi xác nhận. Chỉ app vn.live.assistant* có hash, không dữ liệu/app cá nhân.
 - [ ] Bằng chứng cổng máy: nhận giọng trực tiếp không rỗng, hình mới từ app thử,
   giọng offline đọc được, từ chối/thu hồi quyền và trạng thái dừng đúng. Không lấy
   lượt mẫu 0đ hoặc số A2 cũ làm bài A3/A4 trả tiền đạt.
