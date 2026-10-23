@@ -246,3 +246,4 @@
 2026-10-23 17:20 T5.92 thêm 0d921f7 (Nghe thử theo ui-copy chốt 4070074); làm tiếp T5.94
 - 17:26 xong T5.94 5933a1b (la-ui-mini): mini-bridge/mini.html/mini.js/mini.test (12 passed, npm test 131 passed) + docs/spike/t5.94-mini.md (hướng dẫn nối app.js, spike PiP giả thiết). Chưa kiểm Firefox thật.
 - 17:36 T5.93 GPU một lần: Nghe thử VieNeu thật, tới gói TTS_OUT đầu 139,8/114,3/121,2 ms, shop 0, Piper 0, giọng phiên giữ Mai Anh, worker đã gỡ. M1 sửa dc3a237 (la-brain ĐẠT). settings 2 điểm thấp 9124e5a. Mini R03 8cc5f9a. Đã gửi la-frontend.
+- 17:36 bắt đầu review chéo la-ui M2 ccdc493 + 6686b5e (chỉ đọc + unit CPU)

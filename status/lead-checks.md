@@ -365,3 +365,4 @@
 - 17:35 cron: po soạn tin mời G2 bù cho UI mới; còn lại đang chạy.
 - 17:35 gộp brain app review T5.93 → 0eefa3e: ĐẠT, 2 thấp → frontend M3.
 - 17:36 voice sửa settings 9124e5a + mini 8cc5f9a; giao review chéo la-ui M2.
+- 17:38 qa review T5.94: CAO CSS inline bị CSP chặn → mini.css; SID/ack/dedup/clock; chốt câu đầu = câu đầu tiên ≤160 ký tự → voice sửa.
