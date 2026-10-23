@@ -389,3 +389,4 @@
 - 17:51 qa: checkStyleCss exit1 do alias .l53-cd chưa vào coverage (20 cặp gốc ≥4,9); cho qa Firefox headless 8778 cho rect/Tab.
 - 17:52 voice spike: Firefox 153 có documentPictureInPicture (smoke-mini 18/18, 889795b); quyết PiP chính + popup dự phòng → T5.97.
 - 17:53 brain: VỪA preview không hủy khi Dừng phiên/detach → voice cancel_preview (ưu tiên) + frontend gọi trong stop/detach.
+- 17:54 brain review server la-ui b134227: M1 vừa (preview stop/detach) + L1 thấp (fake state thiếu preview), không hồi quy khác.

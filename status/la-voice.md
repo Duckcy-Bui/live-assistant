@@ -254,3 +254,4 @@
 - 17:49 la-qa: T5.94 71a8909 ĐẠT (19/19 unit + 10 nhóm probe CPU, report 0a388ec). Render/wiring thật chưa kiểm. Chờ việc.
 - 17:49 bắt đầu spike Firefox headless mini (cổng 8779) + smoke-mini-firefox.mjs
 - 17:52 xong spike + smoke mini 889795b: 18/18 đạt (2 lần); Firefox 153 CÓ documentPictureInPicture (giả thiết cũ sai). Cổng 8779 trống.
+- 17:53 bắt đầu T5.97: moThuGon (documentPictureInPicture chính, window.open dự phòng) + smoke 2 đường

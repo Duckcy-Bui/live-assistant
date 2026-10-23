@@ -284,3 +284,5 @@
 - 2026-10-23 17:46:13 +0700 — START docs riêng: chốt day_basis/cửa sổ usage cho T5.70, T5.40 và OBS-A theo lead17:45; không đổi code, không test/API.
 
 - 2026-10-23 17:47:00 +0700 — DONE docs day_basis: 502b475d9b0b5f3908a14d691623d41d99f2be99, chỉ T5.70-RUNNER.md. Đối soát cùng key/ngày ledger giờ máy; tiền ngày lấy ledger. Diff check sạch, không test/API.
+
+- 2026-10-23 17:53:54 +0700 — DONE source-review la-ui b134227 so main2372a15 (base2f5ec08): 10 file +564/-4. Một VỪA stop/detach không hủy preview ngoài brain; một THẤP FakeVoice state thiếu preview. Welcome/cost/turn log không thấy hồi quy khác. Chỉ đọc, không test/code. Đã gửi lead/frontend file:dòng.

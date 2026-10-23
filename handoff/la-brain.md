@@ -582,3 +582,13 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Commit docs riêng 502b475d9b0b5f3908a14d691623d41d99f2be99, nhánh la-brain-t5.70-runner, cha cd961d0 (WIP code vẫn UNRUN/chưa gộp). Chỉ đổi T5.70-RUNNER.md.
 - T5.70/T5.40/OBS-A: usage-before ngay trước run đến usage-after sau drain, cùng key/ngày ledger giờ máy; qua nửa đêm từ chối. Đang chạy đổi ngày thì ngừng request mới, drain nốt, không reset baseline. Tiền/trần ngày lấy ledger, shop_day=null.
 - Diff check sạch; không test/API/GPU/server. Chờ M3 frontend; live binding vẫn chưa có GO.
+
+### 2026-10-23 17:53:54 +0700 — Review toàn diff server la-ui, chỉ đọc
+Review chỉ đọc hoàn tất: la-ui b1342273c3507695d70c0744a59306ae0449e151; main ghim 2372a15f44706f662840c4543f67f6b7a749ede8; merge-base 2f5ec0826a7c83d90b33c6cf5386cbf50e53ced5. Đúng phạm vi git diff main...b134227 -- server/ web/protocol.js docs/contracts: 10 file, +564/-4. Không test, không sửa code.
+
+M1 VỪA (production): session_stop/detach bỏ sót preview đang chờ/phát. server/app/session.py:513-517 chỉ set_listening(False) + brain.session_stop; :601-609 detach cũng chỉ brain.on_disconnect. server/brain/session.py:563-565 _cancel return nếu không draft, mà preview tạo ngoài brain ở voice/session.py:146-170. Voice.set_listening :122-130 không cancel stream; app._send_audio :331-338 chỉ kiểm conn, không active. Hệ quả source: sau Dừng phiên vẫn tổng hợp/gửi PCM; mất kết nối rồi resume sớm có thể nhận phần mẫu còn lại. Đề nghị hook hủy preview có reason session_stop/disconnect trong stop/detach; không đóng drain LLM. Cần test Event trước byte và khi đang phát, xác nhận không PCM sau stop/detach/resume. Chưa chạy tái hiện theo yêu cầu chỉ đọc.
+
+L1 THẤP (fake/smoke): server/app/fakes.py:305,315 gọi set_state; :209-211 phát state không preview=true, trái voice.md mục17 (voice thật :259-261 đã gắn cờ). Trang có thể coi mẫu giả là lượt trả lời; smoke không đại diện state thật. _huy_mau :354-361 đã khắc phục thiếu hủy task khi interrupt/close trước đây. Đề nghị state preview fake cùng cờ, test state của lượt thường không nhiễm.
+
+Phần không thấy hồi quy: __main__.py:79,95 gửi end_of_turn_ms từ cùng cấu hình voice, ws.py:365 giữ merge features (barge_in theo session), :367 controls không đổi. app/session.py:321-329 + turn_log LOGGED_TYPES giữ nguyên; preview emit bỏ cost/assistant_done, không thay ledger/cost/history. Request_id/câu mẫu/rate vẫn cùng blob6686b5e đã review. web/protocol.js không có diff; không đổi binary. Kết luận: cần sửa M1 trước gộp toàn bộ phần server. Không lấy kết quả CPU cũ làm PASS cho b134227.
+- Không tạo commit review vì yêu cầu chỉ đọc. Nhánh code vẫn la-brain-t5.70-runner/502b475; không đổi WIP. Chờ owner sửa M1 hoặc hash M3 tiếp.
