@@ -713,6 +713,45 @@ Tự quan sát và ghi nhớ **không** đổi ở đây: trang hiện "chờ du
   - micro bị tắt tiếng: `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0`.
 - **Trang và máy chủ không tự đổi mức thu.**
 
+### 4.19 Nhật ký dùng thử (T5.65, GĐ4)
+Khung "Nhật ký dùng thử" trên trang: mặc định ẩn, bật trong Cài đặt (tuỳ chọn riêng của trình duyệt). Chủ dự án tự bấm; máy chủ ghi `data/logs/trial-<YYYY-MM-DD>.jsonl`.
+
+**`welcome.trial`**: trạng thái nhật ký, hoặc `null` khi máy chủ tắt nhật ký (`[app].trial_log_dir = ""`; test mặc định tắt). Trang ẩn cả tuỳ chọn trong Cài đặt khi `null`.
+```json
+{"using": true, "since_ms": 1792800000000, "today": {"use_s": 3600.0, "rescues": 1, "manual_restarts": 1,
+ "other_interventions": 0, "rescue_none_checked": false, "incidents": 0}}
+```
+
+**`trial_event`** (trang → máy chủ):
+```json
+{"type": "trial_event", "request_id": "dt…", "kind": "rescue", "rescue": "ctrl_c", "note": "treo lúc 9h"}
+```
+- `kind`: `use_start` (Bắt đầu dùng thật), `use_stop` (Nghỉ), `rescue` (+1 lần cứu tay), `rescue_none` (hôm nay chưa phải cứu tay, đã kiểm), `incident` (ghi sự cố).
+- `rescue` khi `kind = rescue`. Nhóm `manual_restart`: `ctrl_c`, `restart_service`, `reboot`. Nhóm `other`: `reload_page`, `reopen_firefox`, `other`.
+- `note`: chữ người dùng gõ trong khung, tối đa 300 ký tự (máy chủ bỏ ký tự điều khiển, gộp khoảng trắng). Bắt buộc với `incident`; với `use_start`/`use_stop` thì bỏ qua.
+
+**`trial_result`** (máy chủ → trang): `{"type": "trial_result", "request_id", "ok", "code": null|"invalid"|"unsupported", "message", "state"}`. `state` có dạng như `welcome.trial`.
+
+**Dòng trong `trial-<ngày>.jsonl`** (0600, append, ngày theo giờ máy lúc ghi; mọi khoá ở mức trên cùng):
+
+| Khoá | Ý nghĩa |
+|---|---|
+| `v` | 1 |
+| `at_ms` | lúc máy chủ ghi, epoch ms giờ máy chủ |
+| `event` | như `kind` ở trên |
+| `rescue` | chỉ khi `event = rescue` |
+| `note` | chữ người dùng gõ (nếu có) |
+| `session_id` | phiên máy chủ lúc bấm; dùng để ghép với `turns-*.jsonl` (T5.50) và `health-*.jsonl` (T5.56) |
+| `profile` | hồ sơ việc đang dùng lúc bấm (id), `null` nếu không rõ |
+| `vision` | `on`/`paused`/`off` lúc bấm |
+| `session_active` | phiên đang bật hay đã dừng lúc bấm |
+
+- Không ghi chữ hội thoại, ảnh hay âm thanh.
+- Khoảng dùng thật là `use_start` → `use_stop` do người dùng bấm. Không suy từ giờ phiên bật hay log máy chủ.
+- `health_report --day D` thêm `trial`: `use_s` là hợp các khoảng cắt theo ngày, không trùng; có thêm `use_intervals`, `use_open`, số cứu tay theo loại và nhóm, `rescue_none_checked`, `incidents`, `rescue_notes`.
+- Khoảng chưa bấm Nghỉ được tính tới lúc báo cáo và đánh dấu `use_open` để người đọc xác nhận lại.
+- Không có lần cứu tay nào và chưa bấm "đã kiểm" thì báo cáo ghi "chưa ghi (không coi là 0)".
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.

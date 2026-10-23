@@ -263,3 +263,11 @@ Các số trong báo cáo:
 - lỗi app theo chỗ và loại, giữ máy thức, mức tiền.
 
 Vòng `poll_health` giờ bắt lỗi từng vòng: ghi `app_error` rồi chạy tiếp, không dừng hẳn.
+
+## Nhật ký dùng thử (T5.65, GĐ4)
+Chủ dự án tự bấm trong khung "Nhật ký dùng thử" (bật ở Cài đặt): Bắt đầu dùng thật / Nghỉ, +1 lần cứu tay theo loại, hôm nay chưa phải cứu tay (đã kiểm), ghi sự cố.
+- Máy chủ ghi `data/logs/trial-<YYYY-MM-DD>.jsonl` (0600, append; `[app].trial_log_dir`, `""` để tắt).
+- Mỗi dòng có thêm `profile`, `vision` và `session_active` lúc bấm, kèm `session_id` để ghép với turns/health.
+- Chỉ lưu chữ người dùng gõ trong khung, không lưu chữ hội thoại.
+- `health_report --day D` thêm dòng "dùng thật (người dùng ghi)": phút dùng thật không trùng, số lần cứu tay (khởi động lại tay / can thiệp khác), "0, đã kiểm" hoặc "chưa ghi (không coi là 0)", số sự cố.
+- Schema: websocket.md mục 4.19.

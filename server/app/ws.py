@@ -261,7 +261,12 @@ class Hub:
             return
         rec, loi = trial_record(msg)
         if rec is not None:
-            self.trial_log.event(rec, session.id)
+            # Ngữ cảnh máy chủ biết lúc bấm (không phải chữ người dùng): hồ sơ việc, nhìn bật/tắt, phiên bật/dừng.
+            pf = getattr(session.brain, "profile", None)
+            pf = pf.get("id") if isinstance(pf, dict) else getattr(pf, "id", None)
+            self.trial_log.event({**rec, "profile": pf if isinstance(pf, str) else None,
+                                  "vision": session.controls.get("vision"), "session_active": session.active},
+                                 session.id)
         conn.send_json({"type": "trial_result", "request_id": rid, "ok": rec is not None,
                         "code": None if rec is not None else "invalid", "message": loi,
                         "state": await asyncio.to_thread(trial_page_state, self.cfg.trial_log_dir)})
