@@ -313,7 +313,8 @@ class FakeVoice:
             await h.send_control({"type": "tts_end", "turn": turn, "seg": 0, "samples": len(pcm) // 2, "preview": True})
             if self.state == "speaking":
                 await self.set_state("idle", turn)
-        asyncio.get_running_loop().create_task(phat())
+        self._preview_turn = turn
+        self._preview_task = asyncio.get_running_loop().create_task(phat())   # lưu để interrupt/close hủy được
         return {"ok": True, "turn": turn, "voice": voice}
 
     def speak(self, turn_id: int, prefetch: bool = False, budget=None) -> FakeSpeech:
@@ -339,13 +340,25 @@ class FakeVoice:
             self.current.ack(msg)
         elif t == "turn_commit" and self._talking:
             await self._speech_end(msg.get("t_ms") or now_ms())
+        elif t == "interrupt" and await self._huy_mau("user_stop"):
+            await self.set_state("idle")
         elif t == "interrupt" and self.current is not None:
             await self.current.cancel("user_stop")
             await self.set_state("idle")
 
     async def close(self) -> None:
+        await self._huy_mau("error")
         if self.current is not None:
             await self.current.cancel("error")
+
+    async def _huy_mau(self, reason: str) -> bool:
+        """T5.93 (review la-brain 7a337b8): hủy lượt Nghe thử giả đang phát, gửi tts_stop có preview như voice thật."""
+        task, turn = getattr(self, "_preview_task", None), getattr(self, "_preview_turn", None)
+        if task is None or task.done():
+            return False
+        task.cancel()
+        await self.hooks.send_control({"type": "tts_stop", "turn": turn, "reason": reason, "t_ms": now_ms(), "preview": True})
+        return True
 
     # --- nội bộ ---
     def _text(self) -> str:

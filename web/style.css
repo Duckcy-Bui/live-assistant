@@ -60,6 +60,26 @@ main > .khoi, main > details.khoi, main > section { margin-bottom: 16px; }
 .den > span:not(.ghi-chu):not(.canh-bao-tien) { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; background: var(--o); border: 1px solid var(--vien-nhat); border-radius: 12px; padding: 10px 14px; }
 .den > span > b { font-size: 0.85rem; margin: 0; }
 .den > span > span { font-weight: 600; }
+/* T5.91 M3: dải trạng thái lượt (artboard 2). Màu chỉ bổ trợ: tiêu đề luôn ghi trạng thái bằng chữ. */
+.dai { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; border-radius: 14px; border: 1px solid var(--vien-nhat); background: var(--o); }
+.dai[hidden] { display: none; }
+.dai-cham { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--nghe); }
+.dai-chu { flex: 1; min-width: 0; margin: 0; }
+.dai-chu b { display: block; color: var(--nhan); }
+.dai-chu span { color: var(--phu); }
+.dai[data-sac="noi"] { background: var(--noi-nen); border-color: var(--noi-vien); }
+.dai[data-sac="noi"] .dai-cham { background: var(--noi); }
+.dai[data-sac="noi"] b { color: var(--noi-chu); }
+.dai[data-sac="chen"] { background: var(--chen-nen); border-style: dashed; border-color: var(--chen); }
+.dai[data-sac="chen"] .dai-cham { background: var(--chen); }
+.dai[data-sac="chen"] b { color: var(--chen-chu); }
+.dai[data-sac="cho"] .dai-cham { background: var(--phu); }
+.dai[data-sac="cho"] b, .dai[data-sac="tam"] b { color: var(--chu); }
+.dai[data-sac="tam"] .dai-cham { background: var(--vien); }
+.dai[data-sac="canh-bao"] { border-color: var(--do); }
+.dai[data-sac="canh-bao"] .dai-cham { background: var(--do); }
+.dai[data-sac="canh-bao"] b { color: var(--do); }
+.dai[data-sac="noi"] #dai-nut { background: var(--noi-nen); border-color: var(--noi-vien); color: var(--noi-chu); font-weight: 600; }
 /* Lưới nút điều khiển: 2 cột; nhãn chọn hồ sơ và ô tai nghe chiếm cả hàng */
 #vung-dieu-khien > .nut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #vung-dieu-khien > .nut > .ngan { display: none; }

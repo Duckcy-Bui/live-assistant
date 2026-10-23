@@ -126,7 +126,8 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "privacy": {"llm": "ShopAIKey (Claude)", "tts": "ShopAIKey (gpt-4o-mini-tts)", "tts_mode": "shop"}}
 ```
 - `health`: tình trạng voice lúc này (xem `health` ở mục 4.11).
-- `features.barge_in`: `false` khi phiên đang half-duplex (dùng loa, L-09). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3).
+- `features.barge_in`: `false` khi phiên đang half-duplex (dùng loa, L-09). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3). Thiếu trường này thì trang coi như `false` (T5.91, không hứa nói chen khi chưa biết).
+- `features.end_of_turn_ms` (T5.91, có thể thiếu): `[voice].end_of_turn_silence_ms`, số ms im lặng để chốt câu. Trang dùng cho câu “Nói xong, im khoảng {n} giây để gửi.”; thiếu thì dùng mặc định 5000 (giá trị mặc định của khoá này).
 - `audio_device`: `{headphones, half_duplex}` mà máy chủ đang áp dụng cho phiên (mục 4.12).
 - `privacy`: tên nơi nhận dữ liệu **đang dùng thật**, để hiện ở màn hình đầu (ui-copy mục 1). Chủ dự án ghi đè được bằng `[app].privacy_llm` / `[app].privacy_tts`.
   - `tts_mode` (T5.74, la-po 4259793): máy chủ xét TOÀN BỘ chuỗi `[[tts.chain]]` đang áp dụng (`server/app/wiring.py` `tts_privacy`), không chỉ engine đầu.

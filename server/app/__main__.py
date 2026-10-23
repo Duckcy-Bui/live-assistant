@@ -91,7 +91,8 @@ def main() -> None:
 
     # Tên nơi nhận dữ liệu hiện ở màn hình đầu (ui-copy mục 1); chủ dự án ghi đè được ở [app].
     llm = "không gửi ra ngoài (chế độ giả)" if brain_kind == "fake" else "ShopAIKey (Claude)"
-    cfg = AppConfig(port=port, health=meta["health"], features={"barge_in": meta["barge_in"]},
+    # T5.91: end_of_turn_ms để dải trạng thái nói đúng số giây chờ chốt câu (cùng khoá voice thật/giả đọc).
+    cfg = AppConfig(port=port, health=meta["health"], features={"barge_in": meta["barge_in"], "end_of_turn_ms": end_of_turn_ms},
                     privacy={"llm": app_cfg.get("privacy_llm", llm), "tts": app_cfg.get("privacy_tts", meta["tts"]),
                              "tts_mode": meta.get("tts_mode")},   # T5.74: shop | local | fake | null
                     fixtures_dir=AppConfig.fixtures_dir if voice_kind == "fake" else None)

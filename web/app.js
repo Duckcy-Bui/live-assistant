@@ -798,7 +798,9 @@ function dungTraLoi(reason) {
 
 // ---------- Câu chữ trạng thái (docs/spec/ui-copy.md) ----------
 let trangThaiXuLy = 'idle';
-let tinhNang = { barge_in: true };      // welcome.features
+let tinhNang = { barge_in: false };     // welcome.features; thiếu thì không hứa nói chen (review la-voice T3)
+let luotMau = null;                     // T5.93: số lượt của Nghe thử đang chờ/phát (không phải lượt hội thoại)
+let dangPhatMau = false;
 let tamThoi = null;                     // "Đã gửi câu hỏi." / "Đã hủy câu trả lời" tới khi state đổi
 let luotHienTai = null;
 const thongTinLuot = new Map();         // turn → {think_hard, draft, answered_by} (turn_info của brain)
@@ -828,6 +830,42 @@ function veModel() {
   const them = chuNguonDuPhong(nguonDangThu, nguonCuoi);
   $('den-model').textContent = chuModel(caiDat.modelDangDung(), modelCuoi, caiDat.tenModel) + (them ? ` · ${them}` : '');
   nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
+}
+
+// Ô Nghe (la-po R01, review la-voice T1): dùng loa (không nói chen) thì micro nghỉ khi trợ lý đang nói, kể cả mẫu Nghe thử.
+function veNghe() {
+  $('den-nghe').textContent = !mc.stream ? (mc.soGoi ? 'Đã dừng phiên' : 'Chưa bắt đầu') : mc.tamNghe ? 'Đã tạm dừng nghe'
+    : !tinhNang.barge_in && (trangThaiXuLy === 'speaking' || dangPhatMau) ? 'Tạm nghỉ khi trợ lý nói' : 'Đang nghe';
+}
+
+// T5.91 M3: dải trạng thái lượt trên khung hội thoại (artboard 2, ui-copy 26). Chữ và màu cùng đổi.
+function moTaDai() {
+  if (phien !== 'active' || !ketNoi.sanSang) return null;
+  if (mucTranHienTai() === 'cham') return { sac: 'canh-bao', tieuDe: 'Đã chạm trần tiền.', moTa: 'Phiên vẫn bật nhưng chưa thể trả lời.' };
+  if (mc.tamNghe) return { sac: 'tam', tieuDe: 'Đã tạm dừng nghe', moTa: 'Lời nói lúc này không thành câu hỏi. Phiên vẫn bật.', nut: 'Tiếp tục nghe' };
+  if (cho.turn !== null) {
+    const giay = Math.max(0, Math.ceil((cho.commitAtTrang - Date.now()) / 1000));
+    return { sac: 'cho', tieuDe: 'Đang chờ bạn nói tiếp', moTa: thongTinLuot.get(cho.turn)?.draft === 'drafting'
+      ? 'Trợ lý đang soạn sẵn. Bạn nói tiếp thì bản soạn được bỏ.' : `Bạn có thể nói tiếp; còn ${giay} giây trước khi gửi.` };
+  }
+  if (nho.noiChen && tinhNang.barge_in) return { sac: 'chen', tieuDe: 'Bạn vừa nói chen', moTa: 'Đã ngừng câu trả lời trước. Bạn cứ nói tiếp.' };
+  if (trangThaiXuLy === 'speaking') {
+    return { sac: 'noi', tieuDe: 'Đang nói', nut: 'Hủy câu trả lời', moTa: tinhNang.barge_in
+      ? 'Bạn có thể nói chen, hoặc bấm Hủy câu trả lời hay Esc.' : 'Bấm Hủy câu trả lời hoặc Esc để ngừng lời này.' };
+  }
+  if (trangThaiXuLy === 'thinking') return { sac: 'cho', tieuDe: 'Đang chuẩn bị câu trả lời…', moTa: '', nut: 'Hủy câu trả lời' };
+  const giay = Math.round((Number(tinhNang.end_of_turn_ms) || 5000) / 1000);
+  return { sac: 'nghe', tieuDe: 'Đang nghe', moTa: `Nói xong, im khoảng ${giay} giây để gửi. Muốn gửi sớm, bấm Gửi ngay.` };
+}
+function veDai() {
+  const d = moTaDai();
+  $('dai-trang-thai').hidden = !d;
+  if (!d) return;
+  $('dai-trang-thai').dataset.sac = d.sac;
+  $('dai-tieu-de').textContent = d.tieuDe;
+  $('dai-mo-ta').textContent = d.moTa;
+  $('dai-nut').hidden = !d.nut;
+  $('dai-nut').textContent = d.nut ?? '';
 }
 
 function veXuLy() {
@@ -862,6 +900,7 @@ function veXuLy() {
   $('soan-nen').textContent = soan;
   $('soan-nen').hidden = !soan;
   veTranTien();
+  veDai();
   nguonNho?.phat();   // T5.94: báo cửa sổ thu gọn
 }
 
@@ -1168,7 +1207,7 @@ const ketNoi = new KetNoi({
           tenHoSoMap[p.id] = p.name;
         }
         ghiNho.batDau(m.memory);
-        tinhNang = { barge_in: true, ...m.features };
+        tinhNang = { barge_in: false, ...m.features };
         qs.enabled = false;                       // mỗi kết nối bắt đầu tắt (4.14)
         qsCauHinh(m.observe ?? { available: false, enabled: false });
         if (m.audio_device) $('tai-nghe').checked = !!m.audio_device.headphones;
@@ -1190,6 +1229,13 @@ const ketNoi = new KetNoi({
         break;
       }
       case 'state':
+        // T5.93 (review la-voice V1): state của lượt Nghe thử không đổi trangThaiXuLy/luotHienTai/tamThoi.
+        if (m.preview === true || (luotMau !== null && m.turn === luotMau)) {
+          dangPhatMau = m.state === 'speaking';
+          if (m.state === 'idle') { caiDat.xongMau(); luotMau = null; }   // T2: voice về idle khi trang đã phát xong mẫu
+          veNghe();
+          break;
+        }
         // "Đã hủy câu trả lời" / "Đã gửi câu hỏi." giữ tới khi có hoạt động mới, không mất khi về idle.
         if (m.state !== trangThaiXuLy && m.state !== 'idle') tamThoi = null;
         trangThaiXuLy = m.state;
@@ -1197,6 +1243,7 @@ const ketNoi = new KetNoi({
         if (typeof m.turn === 'number') luotHienTai = m.turn;
         if (m.state !== 'user_speaking') anDemNguoc();
         else veXuLy();
+        veNghe();
         break;
       case 'health':
         veHeThong(m);
@@ -1322,6 +1369,8 @@ const ketNoi = new KetNoi({
         if (loiTieng) {
           dem.loiTieng = (dem.loiTieng ?? 0) + 1;
           thongBao(CAU_THONG_BAO.tts_failed);
+          // la-po R02: lượt vừa lỗi tiếng vừa bị ngắt vẫn giữ dấu "(bị ngắt)" trên chữ đã stream
+          if (m.interrupted && !el.textContent.endsWith(' (bị ngắt)')) el.textContent += ' (bị ngắt)';
         } else {
           el.textContent = (m.text ?? '') + (m.interrupted ? ' (bị ngắt)' : '');
         }
@@ -1330,19 +1379,22 @@ const ketNoi = new KetNoi({
       }
       case 'tts_start':
         player.batDauCau(m.turn, m.seg, m.rate);
-        if (m.preview === true) caiDat.dangPhatMau();   // T5.93: lượt Nghe thử, không vào hội thoại/bảng tiền
+        if (m.preview === true) { luotMau = m.turn; caiDat.dangPhatMau(); }   // T5.93: lượt Nghe thử, không vào hội thoại/bảng tiền
         break;
       case 'tts_end':
-        player.ketThucCau(m.turn, m.seg);
-        if (m.preview === true) caiDat.xongMau();
+        player.ketThucCau(m.turn, m.seg);   // T2: tts_end chỉ là máy chủ gửi xong đoạn; trang còn đang phát, chưa xongMau
         break;
       case 'tts_preview_result':   // T5.93 (websocket.md 4.21)
+        if (m.ok === true && typeof m.turn === 'number') luotMau = m.turn;
         caiDat.nhanNgheThu(m);
         break;
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
         const t0 = performance.now();
         if (m.reason === 'barge_in') nho.noiChen = true;   // T5.94: lời cũ đã dừng vì nói chen (ui-copy 26)
+        if (m.preview === true || (luotMau !== null && m.turn === luotMau)) {   // review la-brain: dừng mẫu thì bỏ "Đang phát mẫu…"
+          caiDat.xongMau(); luotMau = null; dangPhatMau = false;
+        }
         player.dung(m.turn, DO_NOI_CHEN
           ? { turn: m.turn, reason: m.reason, server_t_ms: m.t_ms, rx_t_ms: Date.now(), rx_perf_ms: t0 } : null);
         dem.dungLoaMs.push(Math.round((performance.now() - t0) * 100) / 100);
@@ -1504,7 +1556,7 @@ function capNhatNut() {
   $('btn-ghi-thu').disabled = !mc.stream || !!mc.ghi;
   $('o-chu').disabled = !dangChay;
   $('btn-gui-chu').disabled = !dangChay;
-  $('den-nghe').textContent = !mc.stream ? (mc.soGoi ? 'Đã dừng phiên' : 'Chưa bắt đầu') : mc.tamNghe ? 'Đã tạm dừng nghe' : 'Đang nghe';
+  veNghe();
   // Tên cửa sổ chỉ hiện trên trang, không gửi đi.
   $('den-nhin').textContent = !mh.stream ? 'Chưa chia sẻ cửa sổ' : mh.tamNhin ? 'Đã tạm dừng nhìn' : `Đang nhìn: ${mh.tenNguon || 'cửa sổ đã chọn'}`;
   vePhien();
