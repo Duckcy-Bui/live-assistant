@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-23T22:41:15.850760+07:00",
+  "review_initial_revision": "f7f6e378527cbf8ce7f57ce47a9c79f382bc3d4e",
+  "review_final_revision": "6558e860bf1f854f231b647e42e821bca603cb5c",
+  "base_revision": "f0994c2",
+  "live_entrypoint_enabled": false,
+  "acceptance": "CPU_REVIEW_ONLY_NOT_GO",
+  "production_source_sha256": {
+    "runner_t570.py": "1424e65a1cc8942b38b57362f99b203fef5ccfdd535ca85ed066d9e5953eafee",
+    "t570_analysis.py": "46dc141e737d5ebc71bcbf7fbf191fc950b0647b49c36b676612b4b48c9facf1",
+    "t570_approval.py": "aaadbbdc71ab5b4ddd55e68b162b100bc37f628c6cf47aabdc386010892e95ef",
+    "t570_binding.py": "b140591fc8a3fa9ac63e800803ef405b21cc850964caf44f6d230e4ceec6de93",
+    "t570_budget.py": "51937ea27367fa69b1fb008a2fd1c1c89fcaef0bac4b5c7631fec2824083ff36",
+    "t570_cli.py": "8e2eeb5e53d1cf631c6cb474b5d9aea68048c8a26f75676cbc64868b11a210cc",
+    "t570_controller.py": "e3c8dd97f02b9785af3c1d4b25975f996555b135d9dc1cfd4cf917d1e4571b69",
+    "t570_entrypoint.py": "678ea9e6985118eacd9655a9b22192db47b0eeed6c9def197a012fa340441e83",
+    "t570_environment.py": "70a87be523deb18b3d889c6e398215f52e1d0292dd5fc90a1f51373732778f32",
+    "t570_finalize.py": "a1cf8aa22974931f2730fb7803dee4557296356160a66b58a7c120f1b750327e",
+    "t570_parent.py": "46109af93aedd3ff947fcf40362c689136dd833bfe2b5f76a1ed6299638bd8f5",
+    "t570_plan.py": "b6aee950540b12c2c1fbdd6aa95975fe18a1e814f32a320d2546f9a78ecd2478",
+    "t570_readiness.py": "2ea48c328601497175e8ad392f679ab1e0063d822379fb926531f9257d0ca90e",
+    "t570_slot.py": "214c8e50564f1c37a54d9f5644a4a58b3fb61a18808333089afe1b4f6fd61ac6",
+    "t570_startup.py": "555f98dfc79392f7c75f0416f914ce2561669bd7245d1e5d7b2c6187158c316c",
+    "t570_stop.py": "f532300699f880ae4bcc2b90a1bbfb7f2da131d33bd17b6a9b34211bed58910e",
+    "t570_tts_guard.py": "87201ec8e08dde8bca21083ebecec1f3273c62e39e9452804586325dc744baf3",
+    "t570_usage.py": "95b84119d34808217cdccba2e1d2e6063459411786e07b861bd34d6ac66aca54"
+  },
+  "initial_cpu_run": {
+    "passed": 239,
+    "subtests_passed": 87,
+    "failed": 4,
+    "elapsed_s": 16.79,
+    "failure_cause": "QA checkout path made Unix socket >=104 bytes; not product failure",
+    "receipt_output_truncated": true
+  },
+  "short_path_recheck": {
+    "test_methods_passed": 2,
+    "subtests_passed": 3,
+    "elapsed_s": 0.31
+  },
+  "final_regression": {
+    "passed": 47,
+    "subtests_passed": 50,
+    "elapsed_s": 6.05,
+    "files": [
+      "server/brain/test_t570_stop.py",
+      "server/brain/test_runner_t570.py",
+      "server/brain/test_t570_live_gate.py",
+      "server/brain/test_t570_finalize.py"
+    ]
+  },
+  "independent_probes": {
+    "parent_cancel_before": {
+      "stop_forwarded": false,
+      "child_poll": null,
+      "calls": [
+        "save_CHILD_RUNNING",
+        "abandon_handle"
+      ]
+    },
+    "parent_cancel_after": {
+      "stop_forwarded": true,
+      "child_poll": 0,
+      "calls": [
+        "save_CHILD_RUNNING",
+        "save_STOP_REQUESTED",
+        "cooperative_child_stop",
+        "save_BLOCKED",
+        "abandon_handle"
+      ]
+    },
+    "core_source_pin_before": {
+      "ledger_changed_mock_accepted": true,
+      "source_examined": false
+    },
+    "core_source_pin_after": {
+      "ledger_changed_mock_accepted": false,
+      "source_examined": true
+    },
+    "eof_admission_key_settle": {
+      "paid_denied": true,
+      "free_denied": true,
+      "key_open_calls": 0,
+      "existing_settled_vnd": 7
+    }
+  },
+  "constraints": {
+    "network": false,
+    "real_key_read": false,
+    "gpu": false,
+    "model_worker": false,
+    "real_harness_child": false,
+    "listener": false,
+    "browser": false,
+    "owner_data_modified": false
+  },
+  "probe_scripts_sha256": {
+    "t570-review-probes.py": "f727fbb57725e29e75028f6e79be73392849ea202b9547db79892aac483288b5",
+    "t570-review-probes-fixed.py": "25ef6f179babf46e8f6a147ed141f0cfae5aad4a829a297987a180fa8b9cd86a"
+  }
+}
