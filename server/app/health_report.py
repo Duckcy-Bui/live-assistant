@@ -29,7 +29,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .trial_log import STOP_EVENTS, day_summary as trial_day, read_trial
+from .trial_log import STOP_EVENTS, day_summary as trial_day, page_state, read_trial
 
 REPO = Path(__file__).resolve().parents[2]
 HEARTBEAT_S = 60.0
@@ -231,6 +231,22 @@ def summarize_day(events: list[dict], tl: dict, day: str, bad_lines: int = 0) ->
     }
 
 
+def stop_marks(events: list[dict], tl: dict) -> list[float]:
+    """Mốc chặn khoảng quên bấm Nghỉ (T5.65), dùng chung cho báo cáo và trang: phiên/máy chủ dừng, server_start (lần
+    chạy trước đã hết), và lúc lần chạy chết/mất nhịp (sự kiện cuối của nó)."""
+    return sorted([e["at_ms"] for e in events if e["event"] in STOP_EVENTS]
+                  + [r["end_at"] for r in tl["runs"] if r["end"] not in ("stop", "running")])
+
+
+def trial_page_state(folder: Path | None, now_ms: float | None = None) -> dict | None:
+    """Trạng thái nhật ký dùng thử cho trang với cùng mốc chặn như báo cáo (review la-voice T5.65)."""
+    if folder is None:
+        return None
+    now = time.time() * 1000 if now_ms is None else now_ms
+    events, _bad = read_all(folder)
+    return page_state(folder, now, stop_marks(events, timeline(events, now)))
+
+
 def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[dict]:
     now = time.time() * 1000 if now_ms is None else now_ms
     events, bad = read_all(folder)
@@ -238,9 +254,7 @@ def report(folder: Path, days: list[str], now_ms: float | None = None) -> list[d
     # T5.65: nhật ký dùng thử do người dùng tự bấm (trial-*.jsonl); khoảng chưa bấm Nghỉ tính tới lúc báo cáo, đánh dấu
     # use_open để người đọc xác nhận lại.
     trial, trial_bad = read_trial(folder)
-    # Mốc chặn khoảng quên bấm Nghỉ: phiên/máy chủ dừng, và lúc lần chạy chết/mất nhịp (sự kiện cuối của nó).
-    stops = sorted([e["at_ms"] for e in events if e["event"] in STOP_EVENTS]
-                   + [r["end_at"] for r in tl["runs"] if r["end"] not in ("stop", "running")])
+    stops = stop_marks(events, tl)
     hom_nay = day_of(now)
     out = []
     for d in days:

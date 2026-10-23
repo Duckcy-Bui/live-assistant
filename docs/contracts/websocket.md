@@ -733,7 +733,7 @@ Khung "Nhật ký dùng thử" trên trang: mặc định ẩn, bật trong Cài
 **`trial_result`** (máy chủ → trang): `{"type": "trial_result", "request_id", "ok", "code": null|"invalid"|"unsupported"|"write_failed", "message", "duplicate", "state"}`. `state` có dạng như `welcome.trial`.
 - `ok` chỉ `true` khi dòng đã ghi thật vào file. Ghi lỗi (đầy đĩa, quyền, mất thư mục) thì `ok: false`, `code: "write_failed"`.
 - Máy chủ nhớ 200 `request_id` gần nhất. Gửi lại cùng `request_id` thì nhận lại kết quả cũ với `duplicate: true` và không ghi thêm dòng. Hai lần bấm khác nhau (hai `request_id`) vẫn là hai dòng.
-- Trang: không giao được tin cho socket (`guiJson` trả `false`) thì không chờ và báo mất kết nối. Đã gửi mà quá 5 s chưa có `trial_result`, hoặc có `welcome` mới khi còn yêu cầu chờ, thì mở khoá nút và báo chưa chắc đã ghi.
+- Trang: không giao được tin cho socket (`guiJson` trả `false`) thì không chờ và báo mất kết nối. Đã gửi mà quá 5 s chưa có `trial_result`, hoặc có `welcome` mới khi còn yêu cầu chờ, thì mở khoá nút và báo chưa chắc đã ghi. `trial_result` đến muộn vẫn được dùng để làm mới dòng trạng thái, nhưng không báo "Đã ghi".
 
 **Dòng trong `trial-<ngày>.jsonl`** (0600, append, ngày theo giờ máy lúc ghi; mọi khoá ở mức trên cùng):
 
@@ -752,7 +752,7 @@ Khung "Nhật ký dùng thử" trên trang: mặc định ẩn, bật trong Cài
 - Không ghi chữ hội thoại, ảnh hay âm thanh.
 - Khoảng dùng thật là `use_start` → `use_stop` do người dùng bấm. Không suy từ giờ phiên bật hay log máy chủ.
 - Thứ tự là thứ tự ghi (tên file theo ngày, rồi số dòng), không sắp theo `at_ms`. Đồng hồ máy lùi không làm đảo Bắt đầu/Nghỉ; khoảng có Nghỉ sớm hơn Bắt đầu tính là 0.
-- Quên bấm Nghỉ: khoảng bị chặn ở mốc dừng đầu tiên sau Bắt đầu (`kind: "cut"`). Mốc dừng là `server_stop`, `session_stop`, `session_expired` trong `health-*.jsonl`, và lúc một lần chạy chết hoặc mất nhịp. Bấm Bắt đầu sau mốc đó mở khoảng mới. Không có mốc dừng thì khoảng còn mở (`open`), tính tới lúc báo cáo.
+- Quên bấm Nghỉ: khoảng bị chặn ở mốc dừng đầu tiên sau Bắt đầu (`kind: "cut"`). Mốc dừng là `server_stop`, `session_stop`, `session_expired`, `server_start` (lần chạy trước đã hết) trong `health-*.jsonl`, và lúc một lần chạy chết hoặc mất nhịp. Trang (`welcome.trial`, `trial_result.state`) và `health_report` dùng cùng hàm `health_report.stop_marks`. Bấm Bắt đầu sau mốc đó mở khoảng mới. Khoảng là toàn cục, không gắn với `session_id`: Bắt đầu ở phiên cũ rồi phiên mới dừng vẫn chặn khoảng. Không có mốc dừng thì khoảng còn mở (`open`), tính tới lúc báo cáo.
 - `day_summary.unconfirmed` liệt kê các khoảng chưa bấm Nghỉ có phần trong ngày (`kind`, `start_ms`, `end_ms`). Báo cáo in giờ bắt đầu; "đang tạm tính tới lúc báo cáo" chỉ dùng cho khoảng còn mở của hôm nay.
 - Ghi chú được chuẩn hoá NFC rồi mới cắt 300 ký tự, không cắt giữa một chữ có dấu hay cụm emoji. Bỏ ký tự điều khiển, ngắt dòng U+2028/2029 và ký tự đổi hướng chữ (bidi); giữ ZWJ.
 - File có sẵn với quyền lỏng hơn 0600 được chmod lại về 0600 khi ghi.

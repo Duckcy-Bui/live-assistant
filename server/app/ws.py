@@ -21,7 +21,8 @@ from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
 from .health_log import HealthLog, boot_id, git_commit
-from .trial_log import TrialLog, page_state as trial_page_state, record_from_msg as trial_record
+from .health_report import trial_page_state
+from .trial_log import TrialLog, record_from_msg as trial_record
 from .turn_log import TurnLog
 from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory

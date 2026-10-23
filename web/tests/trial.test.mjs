@@ -99,3 +99,15 @@ test('kết quả đúng lúc: huỷ hẹn giờ, báo đã ghi; write_failed hi
   assert.equal($('dt-thong-bao').textContent, 'Chưa ghi được: máy chủ không ghi được file nhật ký trên máy.');
   assert.equal($('dt-ghi-chu-cuu').value, 'treo');
 });
+
+test('kết quả đến muộn: không báo "Đã ghi" nhưng vẫn làm mới dòng trạng thái từ state', () => {
+  const { $, k, hen, daGui } = dungKhung(() => true);
+  $('dt-bat-dau').onclick();
+  hen[0].f();                                              // hết 5 s
+  assert.equal($('dt-thong-bao').textContent, CAU_CHUA_CHAC);
+  const luc = new Date(2026, 9, 24, 9, 0).getTime();
+  assert.equal(k.nhanKetQua({ type: 'trial_result', request_id: daGui[0].request_id, ok: true,
+    state: { using: true, since_ms: luc, today: { use_s: 60, rescues: 0 } } }), false);
+  assert.equal($('dt-thong-bao').textContent, CAU_CHUA_CHAC);
+  assert.ok($('dt-trang-thai').textContent.startsWith('Đang ghi thời gian dùng thật từ 09:00.'));
+});

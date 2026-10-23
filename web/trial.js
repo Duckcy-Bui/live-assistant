@@ -127,7 +127,11 @@ export function taoNhatKyDungThu({ $, gui, nhatKy = () => {}, henGio = setTimeou
     batDau(trial) { boCho(); coMayChu = trial !== null && trial !== undefined; st = trial ?? null; ve(); },
     nhanKetQua(m) {
       const c = cho.get(m.request_id);
-      if (!c) return false;
+      if (!c) {
+        // Kết quả đến muộn (đã hết giờ chờ hoặc đã nối lại): vẫn làm mới dòng trạng thái, không báo "Đã ghi".
+        if (m.type === 'trial_result' && m.state) { st = m.state; ve(); }
+        return false;
+      }
       huyHen(c.hen);
       cho.delete(m.request_id);
       const { kind } = c;

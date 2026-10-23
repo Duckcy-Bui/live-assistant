@@ -103,11 +103,13 @@ def read_trial(folder: Path) -> tuple[list[dict], dict[str, int]]:
     return events, bad
 
 
-STOP_EVENTS = ("server_stop", "session_stop", "session_expired")
+# Mốc chặn khoảng quên bấm Nghỉ trong health-*.jsonl (T5.56). server_start cũng là mốc: lần chạy trước đó đã hết
+# (dừng sạch hoặc chết). health_report.stop_marks thêm lúc lần chạy chết/mất nhịp (sự kiện cuối của nó).
+STOP_EVENTS = ("server_stop", "session_stop", "session_expired", "server_start")
 
 
 def read_stop_marks(folder: Path) -> list[float]:
-    """Mốc phiên/máy chủ dừng trong health-*.jsonl (T5.56): khoảng quên bấm Nghỉ bị chặn ở mốc đầu tiên sau nó."""
+    """Mốc chặn tối thiểu đọc thẳng từ health-*.jsonl (không cần dựng dòng thời gian)."""
     marks = []
     for f in sorted(Path(folder).glob("health-*.jsonl")):
         for line in f.read_bytes().splitlines(keepends=True):
@@ -188,14 +190,15 @@ def day_summary(events: list[dict], day: str, open_end_ms: float | None, stops: 
     }
 
 
-def page_state(folder: Path | None, now_ms: float | None = None) -> dict | None:
+def page_state(folder: Path | None, now_ms: float | None = None, stops: list[float] | None = None) -> dict | None:
     """Trạng thái cho trang: đang dùng thật từ lúc nào, số hôm nay (giờ máy). None nếu không ghi nhật ký dùng thử.
-    Khoảng quên Nghỉ đã bị chặn ở lần phiên/máy chủ dừng thì không còn là "đang dùng"."""
+    Khoảng quên Nghỉ đã bị chặn ở mốc dừng thì không còn là "đang dùng". Máy chủ dùng
+    health_report.trial_page_state để có cùng mốc chặn với báo cáo; stops=None thì đọc mốc tối thiểu."""
     if folder is None:
         return None
     now_ms = time.time() * 1000 if now_ms is None else now_ms
     events, _bad = read_trial(folder)
-    stops = read_stop_marks(folder)
+    stops = read_stop_marks(folder) if stops is None else stops
     mo = [iv for iv in use_intervals(events, now_ms, stops) if iv[2] == "open"]
     hom_nay = day_summary(events, datetime.fromtimestamp(now_ms / 1000).strftime("%Y-%m-%d"), now_ms, stops)
     return {"using": bool(mo), "since_ms": mo[0][0] if mo else None,

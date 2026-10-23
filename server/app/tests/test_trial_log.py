@@ -245,3 +245,25 @@ def test_trang_bao_write_failed_va_chong_trung_request_id(tmp_path):
         assert (kq["ok"], kq["code"]) == (False, "write_failed") and kq["state"]["today"]["rescues"] == 1
     f = next((tmp_path / "logs").glob("trial-*.jsonl"))
     assert len(f.read_text().splitlines()) == 1
+
+
+def test_may_chu_chet_roi_chay_lai_trang_khong_con_bao_dang_dung(tmp_path):
+    """Kiểm lại của la-voice (17e1e7e): Bắt đầu 20:00 22/10, máy chủ chết, server_start 23/10 09:00. Trang lúc 10:00 không
+    được báo 'đang dùng'; bấm Bắt đầu lại sau khi chạy lại thì phần dùng sau đó được tính."""
+    from server.app.health_report import trial_page_state
+    _ghi(tmp_path, [_e("use_start", "2026-10-22 20:00:00")])
+    _ghi_health(tmp_path, [
+        {"v": 1, "event": "server_start", "at_ms": _ms("2026-10-22 19:00:00"), "pid": 1, "run_id": "r1", "boot_id": "b",
+         "heartbeat_s": 60},
+        {"v": 1, "event": "heartbeat", "at_ms": _ms("2026-10-22 21:00:00"), "pid": 1, "run_id": "r1"},
+        {"v": 1, "event": "server_start", "at_ms": _ms("2026-10-23 09:00:00"), "pid": 2, "run_id": "r2", "boot_id": "b",
+         "heartbeat_s": 60},
+        {"v": 1, "event": "heartbeat", "at_ms": _ms("2026-10-23 09:59:30"), "pid": 2, "run_id": "r2"}])
+    st = trial_page_state(tmp_path, now_ms=_ms("2026-10-23 10:00:00"))
+    assert (st["using"], st["today"]["use_s"]) == (False, 0.0)
+    # bản tối thiểu (không dựng dòng thời gian) cũng chặn ở server_start
+    assert page_state(tmp_path, now_ms=_ms("2026-10-23 10:00:00"))["using"] is False
+    _ghi(tmp_path, [_e("use_start", "2026-10-23 10:00:00"), _e("use_stop", "2026-10-23 11:00:00")])
+    n22, n23 = health_report.report(tmp_path, ["2026-10-22", "2026-10-23"], now_ms=_ms("2026-10-23 12:00:00"))
+    assert (n22["trial"]["use_s"], n23["trial"]["use_s"]) == (3600.0, 3600.0)   # 20:00→21:00 (lần chết), 10:00→11:00
+    assert trial_page_state(tmp_path, now_ms=_ms("2026-10-23 12:00:00"))["today"]["use_s"] == 3600.0
