@@ -310,3 +310,5 @@
 - 22:22 đọc docs/spec/android-plan.md (STT/TTS Android) để góp ý
 - 22:22 gửi góp ý android-plan (STT/TTS/WER) cho lead. Chờ việc.
 - 22:24 test stop_session thật 0f96fdc (3 passed). Chờ việc.
+- 22:24 la-brain báo ứng viên T5.70 f7f6e37 (la-brain-t570-live-gated; VieNeu-only, readiness mỗi nhánh, GPU allowlist, gap/mồi). Chưa được giao review; chờ lead.
+- 22:25 bắt đầu review phần voice ứng viên T5.70 f7f6e37

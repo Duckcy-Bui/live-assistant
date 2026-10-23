@@ -340,3 +340,5 @@
 [2026-10-23 21:46:40 +0700] PAUSED TESTS: G2 đóng băng: đã gửi SIGINT đúng pytest sở hữu PID95931 và cwd la-brain; exec session57884 kết thúc exit2. KHÔNG chạy test mới tới lead báo xong. Bộ runner+voice chưa hoàn tất, không báo PASS. WIP d2e64e2 trên la-brain-t570-live-gated, cờFalse; khôngAPI/GPU/worker thật/key/Firefox/cổng. Chỉ code/docs nhẹ được phép; docs GO-REQUEST và test tiếp còn chờ.
 
 [2026-10-23 22:16:49 +0700] RESUME CPU theo lead22:15/L55: tiếp ứng viên la-brain-t570-live-gated d2e64e2, chưa GO/livefalse. Bộ bị ngắt261test/90subtest không tính toàn bộPASS; hoàn tất source/docs rồi chạy runner+voice notgpu.
+
+- 2026-10-23T22:24:48+07:00 DONE CPU T5.70 f7f6e378527cbf8ce7f57ce47a9c79f382bc3d4e; 568+90sub, focused49+34sub; CLI=false/chưa GO. Bắt đầu ledger/TTS metadata riêng.

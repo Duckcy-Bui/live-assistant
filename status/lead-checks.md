@@ -554,3 +554,4 @@
 - 22:24 giao frontend A1 Android: SDK ~/Android/Sdk, android/ hello Compose nhánh la-android, lệnh adb đọc máy; chờ chủ dự án bật USB debugging.
 - 22:24 gộp po g2-result/after-g2-plan 79dee77; nhắc po cập nhật G2-03 đã đối soát.
 - 22:25 brain ứng viên T5.70 f7f6e37 (568 CPU, live đóng) → qa review toàn nhánh, voice review phần voice; brain sang sửa ledger TTS.
+- 22:25 cron: cả 6 chạy. frontend nhãn Nguồn a0a206d (po soát chữ) + kết luận con trỏ e64a308: Firefox Linux xin portal Metadata, không nhúng con trỏ; đề xuất chủ dự án thử 2 phút 0đ.
