@@ -264,3 +264,4 @@
 - 18:05 review M3 27345d1 đã gửi: vừa 1 (nói chen không vẽ lại), thấp 2. Tiếp: 2 P2 T5.97 của la-qa.
 - 18:07 T5.97 P2 sửa 495c41a (mini 25, npm 144, smoke 26/26). Chờ việc.
 - 18:08 la-qa: report gốc T5.97 edd8b2e (bench/T5.97-PIP-REVIEW.md); đang kiểm lại 495c41a. Chờ kết quả.
+- 18:09 la-qa: T5.97 495c41a ĐẠT 2 edge CPU (25/25 unit). Chờ việc.
