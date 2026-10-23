@@ -170,6 +170,35 @@ Các nhãn **Chưa bắt đầu / Đang nghe / Đang nói / Bạn vừa nói che
 
 Nút thử không tự cấp quyền hoặc bật phiên/nghe/chia sẻ ngoài hành động người dùng đã chọn. Lượt mẫu phải phân biệt được với câu người dùng nói và câu trả lời model; không dùng độ trễ hoặc tiền 0đ của mẫu làm số nghiệm thu A3/A4 trả tiền. Khi nối model thật, bỏ chú thích/câu mẫu và dùng đoạn riêng tư đúng đường xử lý tại mục 4.
 
+### 6.2. NHÁP — lỗi trả lời Android, chờ bảng mã đóng của la-brain
+
+Theo lead **00:05 ngày 24/10**, sau review frontend V2/T2 cho client `0f0a948`. Đây là **nháp câu hiển thị**, chưa là bảng mã giao thức đã chốt. La-brain cần gửi danh sách mã, lý do trần tiền, giai đoạn gửi và kết quả giữ chỗ; frontend mới ánh xạ chính xác. Tên trong cột đầu chỉ là mã đã thấy ở bản này hoặc tình huống cần mã, không tự đặt mã mới.
+
+| Mã / tình huống — chờ khớp bảng đóng | Câu người dùng thấy |
+|---|---|
+| `budget_denied`, chưa có lý do trần cụ thể | Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật. |
+| `budget_denied`, xác nhận vướng trần ngày | Quỹ hôm nay không còn đủ cho câu trả lời mới. Phiên vẫn bật. |
+| `budget_denied`, xác nhận vướng trần giờ | Quỹ trong giờ này không còn đủ cho câu trả lời mới. Phiên vẫn bật. |
+| `key_unavailable` — không lấy được key trước gửi | Chưa lấy được key cho dịch vụ trả lời. Nhờ team kiểm tra cấu hình key. |
+| `invalid_key` — key không hợp lệ ở bước kiểm trong app | Key cho dịch vụ trả lời chưa hợp lệ. Nhờ team kiểm tra lại. |
+| HTTP lỗi từ shop, ví dụ `http_401`, `http_429`, `http_503` | Dịch vụ trả lời báo lỗi. Chưa trả lời được câu này. |
+| `not_sse` — dịch vụ trả về sai dạng dữ liệu cần dùng | Dịch vụ trả lời gửi dữ liệu chưa đọc được. Chưa trả lời được câu này. |
+| `first_text_timeout` — chưa nhận được chữ đầu trong hạn chờ | Dịch vụ trả lời chậm. Chưa có câu trả lời cho lượt này. |
+| Tổng thời gian chờ hết trước khi có chữ; tên hiện có `total_turn_timeout` | Đã hết thời gian chờ mà chưa có câu trả lời. |
+| Tổng thời gian chờ hết sau khi đã có chữ; tên hiện có `total_after_text_timeout` | Câu trả lời chưa xong đã hết thời gian chờ. Phần đã nhận có thể chưa đủ. |
+| Model kết thúc nhưng không có chữ trả lời; **chưa có mã rỗng được chốt** | Dịch vụ chưa trả về nội dung trả lời. Câu hỏi này chưa được trả lời. |
+| Mạng lỗi trước khi gửi nội dung; **chờ mã và bằng chứng chưa gửi** | Chưa kết nối được dịch vụ trả lời. Yêu cầu này chưa được gửi nên không phát sinh tiền. |
+
+**Trần tiền:** chọn câu ngày/giờ từ lý do có cấu trúc do brain cung cấp, không suy từ chữ lỗi hoặc số đã làm tròn trên màn hình. Nếu vướng quỹ GO hoặc chưa rõ trần nào, dùng câu quỹ chung. “Phiên vẫn bật” chỉ hiện khi phiên thực sự còn bật; nếu đã dừng thì bỏ câu đó, không khẳng định phiên được mở lại. Không tự nâng trần, hứa tự trả lời lại hoặc hứa sang giờ/ngày mới được chạy khi chưa có GO.
+
+**Tiền theo từng yêu cầu:** lỗi trước gửi chỉ ghi không phát sinh tiền khi brain xác nhận chưa gửi nội dung và khoản giữ chỗ, nếu có, đã được chốt 0đ. Chỉ nối phần “Yêu cầu này chưa được gửi nên không phát sinh tiền.” sau khi có bằng chứng đó; không suy từ lỗi mạng chung, không lấy lỗi một yêu cầu làm 0đ cho cả lượt có nhiều yêu cầu. Khi không rõ đã gửi chưa, dùng **“Kết nối tới dịch vụ trả lời bị lỗi. Chưa trả lời được câu này.”** và giữ tiền chưa xác định.
+
+Với HTTP lỗi, sai dạng dữ liệu, timeout hoặc câu rỗng **sau gửi**, không hứa 0đ/hoàn tiền. Nếu khoản đó chưa xác định, dòng tiền dùng **“Chưa xác định được tiền của yêu cầu đã gửi.”**; có số đã chốt thì hiển thị số thực. Ngừng phát/chờ câu trả lời không tự hủy việc đọc nốt số liệu tiền theo L-36/L-52.
+
+**Giữ câu và quyền riêng tư:** phần chữ đã nhận ở lỗi sau chữ được giữ với dấu chưa hoàn chỉnh, không tự đọc lại hoặc gửi lại câu hỏi. Hủy/Dừng phiên do người dùng không biến thành lỗi shop. Không hiện mã nội bộ, exception, nội dung HTTP, key, URL kèm thông tin xác thực hoặc hướng dẫn chép key vào chat. Hai câu lỗi key không tự suy ra vị trí nút Cài đặt chưa có trong bản Android. Nút **Thử lại** nhận giọng ở mục 3 không tự dùng làm nút gửi lại yêu cầu trả tiền.
+
+**Còn chờ để bỏ nhãn NHÁP:** la-brain chốt mã từ chối ngay lúc bắt đầu (`StartRejected`) và lỗi sau khi đã bắt đầu; phân rõ key kiểm trong app với shop từ chối xác thực, HTTP, mạng trước/sau gửi, hết hạn trước/sau chữ và rỗng. Đặc biệt không suy chỉ từ HTTP 401 rằng key sai, hoặc từ HTTP 429 rằng trần ngày/giờ trong app đã hết. Frontend/QA đối chiếu fixture cùng mã/giai đoạn/số tiền; chưa có bằng chứng Android thật từ lần soạn này.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
