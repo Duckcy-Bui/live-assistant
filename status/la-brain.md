@@ -162,3 +162,7 @@
 - 2026-10-23T09:11:06+07:00 — XONG T4.92/T4.94: báo cáo probe aa04691; ứng viên H ce593675ec9263d7ba0a8b882075c278ab88c9db trên la-brain-cand-h, có main298165f/L49. Full brain/app397+238subPASS74,98s; merge cuối chỉ docs/điều phối, worktree sạch. Light/hedgeH5.5 disabled/max160, heavyH4.5, cả hai giáMax/key hiện tại, cap40/ngày20000. Chờ GO riêng QA22+10, không API/GPU mới.
 
 - 2026-10-23T09:37:27+07:00 — BẮT ĐẦU T4.96 offline trên ứng viên H ce59367: chờ hash báo cáo QA để pin trace từng attempt, tách H4.5 và so giá1/5; chỉ đổi mapping nếu khớp, không API/GPU.
+
+- 2026-10-23T09:47:08+07:00 — XONG T4.96 offline: QA8cf6fee pin đủ. H4.5 32,6365→16,31825đ; guidance167,0646→150,74635đ/shop150,7675 (−0,014028%); limits62,3497 giữ nguyên/shop62,3545 (−0,007698%). H b23cfe9 (41+35subPASS), patchmain cb376f8 từ87557ce (26+66subPASS). JSON tái lập khớp, không sửa ledger/artifact/API/GPU; gửi lead gộp riêng.
+
+- 2026-10-23T09:49:32+07:00 — BẮT ĐẦU T4.97 từ main mới: L50 light/hedgeH5.5 disabled/max160, heavyH4.5; sửa L02 ảnh cũ khi visionpaused/noACK, test setupA→pause→Bchỉcụcbộ. Offline, khôngAPI/GPU.
