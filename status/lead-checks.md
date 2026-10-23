@@ -634,3 +634,4 @@
 - 10-24 00:17 qa P2 #3 stream: drain không EOF → settlement treo; lead chốt hết hạn drain → unknown giữ reserve ngay, không settle lại → brain.
 - 10-24 00:19 po khớp câu lỗi trả lời với bảng mã f6054e6: dfe24e4 gộp main.
 - 10-24 00:19 watchdog: brain sửa 3 P2 stream, qa chờ; po/voice/frontend xong việc, chờ brain/máy sáng — không giao việc trùng (voice/frontend 'hết quota' là báo nhầm, đã xác nhận nhiều lần).
+- 10-24 00:21 qa phụ lục bridge giọng 6adae6b ĐẠT JVM (45 PASS), 37fa87d → main 94e64dd. brain sửa 3 P2 stream: deadline chốt unknown ở executor riêng, claim 1 lần.
