@@ -293,3 +293,5 @@
 2026-10-23T16:08:59+07:00 — Bắt đầu review checklistQA T5.85-g2 pin9596b5d so với drain_check90d086b. T5.89đãleadgộp/37testpass;T5.83chờfrontend. Chỉsource/fixtureCPU, khôngAPI/GPU/app.
 
 2026-10-23T16:14:28+07:00 — Xong review checklist T5.85-g2 a548622cda9fcd042184463a160f6ea2d854446e:0cao/0vừa/1thấpcâuchữ;3ca/4snapshotengine→trace→readerfakePASS, khôngAPI/GPU. Đãbáolead/brain. T5.83chờhash/JSONgiảtrang.
+
+2026-10-23T16:16:58+07:00 — Bắt đầu T5.83→T5.81 JSONexportcompat theo lead16:15:mergeapprovedmain, dùng taoTheG2.banChep từweb/g2-card.js/unitNode tạo5lượtgiả (ngắt/UNMARKED/phụ/thiếuassistant), lưufixture rồireader0600. Khôngbrowser/app/API/GPU.

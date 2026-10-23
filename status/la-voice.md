@@ -214,3 +214,5 @@
 2026-10-23 16:09 review T5.87 (562b90e→3193e1e→4492752) xong: ĐẠT, cao 0 vừa 0 thấp 4; ops 100+25 subtest; không chạy --check-live; đã báo la-lead và la-brain
 2026-10-23 16:11 bắt đầu review T5.83 (main 9513d33): riêng tư mã thẻ, marker theo lượt, bản chép hội thoại
 2026-10-23 16:12 review T5.83 9513d33 xong: ĐẠT, vừa 1 (mã thẻ hiện trên trang có thể lọt vào khung khi chia sẻ cả màn hình), thấp 3; card_mark+turn_log 14, g2-card 13/13; đã báo la-lead và la-frontend
+2026-10-23 16:15 GO GPU một lần (la-lead 16:15): chạy test GPU voice + test_voice_that trên main 62fbfa0 trong worktree tạm
+2026-10-23 16:18 GO GPU xong: voice 387 pass 1 fail (test_wer GPU thiếu VRAM do Whisper nạp sẵn trong cùng pytest; chạy riêng pass), voice_that 1 pass; GPU đã trả, worktree tạm đã gỡ; đã báo la-lead

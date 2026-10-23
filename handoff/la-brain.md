@@ -512,3 +512,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Đã kiểm git: 9596b5d584b9a69ff0bb96c8871bf2bbb50dd256 (T5.85 tiếp, la-brain-t5.85-g2) và44927527f8b2d81cd8b9062a7db02d0473d0daf4 (T5.87 cuối, la-brain-t5.87) vẫn còn; worktree sạch. Không cần làm lại việc trong handoff lead15:35 vì đã bàn giao15:39/15:44.
 - Số test đã chạy: T5.85 42+50sub/off13; T5.87 100+25sub. Lần này chỉ đọc git/handoff, không chạy lại test hoặc API.
 - Lead16:06: lead ởClaude w1:pH, voice/frontend cũngClaude. Tiếp gửi bằng tênla-lead; KiroID trong proposal là bằng chứng lịch sử, không phải phiên đang sống. Không chạy --check-live để xác nhận Kiro khi cảba đãthoát; chờ lần cóKiro đượclead tổchức. Không sửa sessions/đụngpane.
+
+### 2026-10-23T16:17:13+07:00 — plan probe T5.85 bàn giao
+- df0909477cf8bf8486bfa406eb4543c6810cb31d, la-brain-t5.85-probe trên9596b5d; chỉ2docs, không runner/API. 6lượt tối đa/80đ/hedge tự nhiên; đề xuất60output, giữ40guard/30header. Nếu thiếu tiền hoặc không có lateheader thì dừng/chưa đủ bằng chứng, không tự thêm mẫu.
+- CANDIDATE chấp nhận end cancelled_before_send không start, dedup bản lặp hệt, conflict ID vẫn chặn; cohort không chứng minh cảngày sạch. Kiểm git diff --check đạt. Lead nhận.
+- Tiếp4thấp T5.87 từ main đãgộp f0c037a, chỉfakeHerdr/CPU. Khôngcheck-live/pane thật vì3agent đãvềClaude.

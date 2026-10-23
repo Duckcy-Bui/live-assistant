@@ -246,3 +246,7 @@
 - 2026-10-23T15:44:56+07:00 — DONE sửa T5.87 review15:33:4492752 trên3193e1e+562b90e, chọnCLI rootppid=shell_pid với2CLIforeground, --check-live chỉđọc. 100test+25sub PASS0,45s; chưa chạycheck-live thật/reboot, lead lấy bằng chứng. Nhánh sạch; T5.85 ứng viên9596b5d đãgửiriêng.
 
 - 2026-10-23T16:07:44+07:00 — Xác nhận lại theo lead16:06: T5.85 tiếp đã xong 9596b5d; T5.87 sửa đủ review đã xong 4492752 (trên3193e1e+562b90e). Worktree sạch. Ba agent đã về Claude; không chạy check-live Kiro hoặc dùng lại ID Kiro cũ. Chờ review, không API.
+
+- 2026-10-23T16:16:41+07:00 — START plan probe T5.85 theo lead16:08/16:14: tối đa6 lượt,80đ, chỉ docs; sửa checklist cancelled_before_send/dedup. Sau đó T5.87 bốn điểm thấp, fake Herdr. Không API/GPU/pane thật.
+
+- 2026-10-23T16:17:13+07:00 — DONE plan T5.85 df09094 (trên9596b5d), tối đa6/80đ; sửa checklist QA. Docs-only/diff-check đạt, runner/API UNRUN. START T5.87 4 thấp trên main.
