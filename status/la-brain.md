@@ -128,3 +128,5 @@
 2026-10-23T06:01:24+07:00 — T4.85 a6ec83d: la-voice review phần brain ĐẠT; mục tiêu L-47 toàn chuỗi TTS còn CHỜ bản sửa voice. Reviewer phát hiện shop budget_denied đặt race.stop, báo lỗi thừa khi VieNeu còn chạy và chặn Piper khi VieNeu chết. La-voice đang sửa; đề nghị lead gộp voice cùng/trước brain. Không sửa code voice, không test/API/GPU mới.
 
 2026-10-23T06:08:40+07:00 — T4.85 nhận bản sửa voice 8c533b1, đã đọc diff speaker.py. Cặp bàn giao: voice8c533b1 cùng/trước braina6ec83d; chờ lead review/gộp. Theo la-voice: voice263PASS, app96PASS/1fail test_voice_that (riêng pass, main638c085 cũng fail); chưa kiểm tích hợp cả hai hash trong lượt này. Không test/API/GPU mới.
+
+2026-10-23T07:45:58+07:00 — Bắt đầu T4.88 brain + chuẩn bị T4.89 sau reboot, từ mainb2de106 trên nhánh riêng. Đọc L48/contract beb989a; catalog + đổi model từ lượt mới, candidate Sonnet từla-cand-haiku55. Chỉ offline, không API/GPU/8770; probe cần GO riêng tối đa30đ.

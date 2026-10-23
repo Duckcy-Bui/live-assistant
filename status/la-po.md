@@ -141,3 +141,5 @@
 - 2026-10-23 05:41:29 +0700 — XONG T4.83 chấm E: 868b59efd8626f4cc9ff254fef9c98c0eb681dd5, chỉ docs/spec/t4.83-e-review.md. E17/20 hẹp,35/40 ý giao; N03 mất câu(b), C03/D02 thiếu ý.19cặp thường có trả lời D/E cùng17/19,35/38. G01/G05 đúng số nhưng sai nhãn/trạng thái thêm trên ảnh mới; G2-04 HOÃN. Kiểm14SHAartifact/28SHAfixture/22cặpSTT-audio/trace/52ACK/điểm/link/scope đạt,0đ,không API/GPU/server/key.
 
 - 2026-10-23 07:43:48 +0700 — BẮT ĐẦU chốt câu chữ T4.88 theo nháp frontend beb989a: model lượt thường/ước tính/lý do chưa dùng được/lỗi. Chỉ ui-copy; kiểm trạng thái đã lưu và lúc có hiệu lực, không sửa code/API/GPU/server.
+
+- 2026-10-23 07:46:02 +0700 — XONG duyệt câu chữ T4.88: 1836c76f2d2e308d34856d9b91db1a8dcf0f8b73, chỉ ui-copy mục19. Chốt nhãn/ước tính/lý do lỗi; đổi Đang dùng→Theo cài đặt, key→khóa truy cập, nói rõ sau lưu+áp dụng thành công mới có hiệu lực lượt tiếp. Kiểm14dòng/bảng/trạng thái/diff đạt, không sửa code/API/GPU/server,0đ.

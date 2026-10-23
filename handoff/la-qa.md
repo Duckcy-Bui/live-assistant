@@ -305,3 +305,8 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - G01answer nguyên văn Dòng "Số tay" có120000đ (dấu tên còn sai);G05nêu120000→135000đ nhưng thêm trạng thái chuyển sang dự kiến dù hai ảnh đều Dự kiến. JSON giữ nguyên để la-po chấm, không tự đổi điểm hay gộp D/E khác nguồn ảnh. Độ đúng chờ PO;19/19hậukiểm offline/SHA/ACK/map/header/PNG/JPEG/quantile đạt không thay nghiệm thu loa/micro (roundtripnull).
 - Raw E do QA tạo đã rời cây chính về .worktrees/la-qa/.scratch/t4.83-E-raw, không chặn lead merge. Không sửa log vận hành gốc data/logs hay ledger. Báo cáo/JSON runner gốc financial_finalization còn PENDING, companion usage-after-shutdown/final-diff là bằng chứng cuối.
 - Bước tiếp: lead review/gộp và PO chấm20guidance như D. GO E đã dùng hết; không API/GET usage/GPU mới. Test lại chỉ hậu kiểm SHA JSON/ảnh offline; manifest bench/results/t4.83-E-20261023-SHA256SUMS.
+
+## 2026-10-23T07:46:15+07:00 — T4.90 bắt đầu sau reboot
+- GO cũ E đã dùng hết, PID/slot cũ không khôi phục. Task mới chỉ offline ops/team_up.py/test_team_up.py; được lead giao riêng ngoài ownership tests/bench.
+- Đọc quy tắc/TASKS mới, fast-forward main. Tiếp đọc bootstrap hiện tại, thêm test giả BLOCKED/fork/session id theo PID và launch_args Claude. Không vận hành start/fork thật, không kill codex app-server, không cài systemd.
+- Test dự kiến: venv cây chính -m pytest ops/test_team_up.py (tất cả subprocess/Herdr/lsof giả).

@@ -1,6 +1,14 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 05:41:29 +0700.
+Cập nhật: 2026-10-23 07:46:02 +0700.
+
+## Câu chữ T4.88 xong (2026-10-23 07:46:02 +0700)
+
+- Commit **1836c76f2d2e308d34856d9b91db1a8dcf0f8b73**, chỉ **docs/spec/ui-copy.md mục19**,27dòng thêm; chốt nháp frontend **beb989a**, không sửa web/server/contract. Chỉ cherry-pick commit docs riêng, không merge cả la-po.
+- Giữ nhãn Model trả lời lượt thường, Theo cấu hình (tên), khoảng Xđ/lượt/chưa ước tính và các lỗi. Sửa no_key thành “chưa có khóa truy cập cho model này”, no_price thành “chưa có bảng giá của shop cho model này”. Đổi dòng “Đang dùng” thành **“Theo cài đặt: {nhãn model}”** lấy giá trị server, không theo lựa chọn chưa lưu và không nhận model đó đã trả lời lượt hiện tại.
+- Ghi chú tiền: chỉ ước tính theo bảng giá, ảnh/câu dài/dự phòng có thể tốn hơn; **sau lưu và áp dụng thành công** mới dùng từ lượt tiếp. pending/error: “Đã lưu cài đặt. Model trả lời chưa có hiệu lực ở phiên này.” (hoa đầu câu); tên phần vẫn “model trả lời”. models=null giữ ẩn theo contract, sốnull không thay0, model unavailable không chọn, giữ mã giao thức.
+- Đã đọc diff frontend/contract 4.17/11.2, ui-copy mục15, L48/TASKS; kiểm14dòng chốt/bảng/điều kiện/scope/diff/show, phần cũ nguyên, profiles nguyên, worktree sạch. Không API/GPU/server/8770/model/thiết bị/key,0đ. Đây là duyệt nội dung, không tuyên bố hook/runtime đã đạt.
+- Tiếp: báo frontend áp nguyên câu và lead gộp docs; chờ giao việc mới. Lệnh kiểm: git show --check 1836c76.
 
 ## T4.83 chấm E xong (2026-10-23 05:41:29 +0700)
 
