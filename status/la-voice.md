@@ -345,3 +345,5 @@
 - 23:40 A3 PhienNghe d427cfc (24 tests 0 fail). Chờ việc.
 - 23:44 review A3 UI c7123f7 (nối module giọng)
 - 23:45 review A3 UI c7123f7: đạt có điều kiện, vừa 1 (thiếu 05b118e/d427cfc → kẹt DA_TAI_CHUA_KIEM), thấp 2. Chờ việc.
+- 23:50 CongDoc: trạng thái giọng + làm nóng + hàng đợi lượt đầu
+- 23:53 xong lead 23:49: 7b31167 CongDoc + MayDocAndroid.taoCong (sự kiện giọng, làm nóng, hàng đợi ≤5 s) và 63dd86b sửa P2 QA (datDangDoc giữ LOI), nhánh la-android-voice-a3; 29 tests/0, không INTERNET; đã báo lead, frontend, qa

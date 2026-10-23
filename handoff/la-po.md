@@ -871,3 +871,25 @@ git status --short --branch
 - Tiếp theo: báo lead hash, chờ review và việc offline mới. Qua đêm giữ lệnh 23:32: không A06/adb, không API/GET trả tiền, không GPU nếu chưa được giao; không tự GO hoặc cài APK. File điều phối ở cây chính, không commit riêng.
 
 - 2026-10-23T23:44:40+07:00 — BẮT ĐẦU chốt câu A3 UI theo frontend/lead 23:44, nguồn c7123f7: chú thích, nút/câu mẫu, tiêu đề ô và chip lúc Dừng phiên đang chờ nguồn hình dừng. Chỉ sửa android-ui-copy.md trên la-po; không code/build/A06/adb/API/GPU, giữ lệnh qua đêm.
+
+## 2026-10-23T23:45:47+07:00 — Câu bản thử A3 đã bàn giao
+
+- 2026-10-23T23:45:47+07:00 — XONG câu A3 UI c7123f7: 2ba3da29c296e208268d28a1186d980a5708a81f, chỉ android-ui-copy.md mục 6.1 (+20 dòng). Chốt chú thích bản mẫu/hình RAM, nút và nhãn mẫu, câu đọc ngắn, 4 tiêu đề; chip chờ dừng dùng “Đang dừng…” thay “Đang chạy”, đủ xác nhận mới “Đã dừng”. Rà NFC/câu chốt/diff sạch, worktree sạch. Đã gửi frontend và lead qua Herdr; ô nhập không còn tin chưa gửi, lead đang có tin xếp hàng, chưa coi là đã review. Không sửa code/build/A06/adb/API/GPU, 0đ; giữ lệnh qua đêm.
+- Bước tiếp: frontend áp câu theo mục 6.1 và lead review/cherry-pick commit riêng; PO chờ việc offline mới. Câu riêng tư đầy đủ A3 model thật ở mục 4 giữ nguyên; không mang câu hình không gửi đi sang bản có ShopAIKey. Lượt mẫu không thay nghiệm thu model/tiền/độ trễ thật.
+- Kiểm đọc: `git show --check --stat 2ba3da29c296e208268d28a1186d980a5708a81f`. Không chạy test runtime hoặc thiết bị từ việc câu chữ.
+
+- 2026-10-23T23:49:49+07:00 — BẮT ĐẦU nháp báo cáo sáng theo lead 23:49: status/morning-report-20261024.md cây chính, dưới 40 dòng, đọc lead-checks từ 22:15 và owner-questions-android. Chỉ tài liệu, không gửi chủ dự án/không commit file điều phối; giữ lệnh không A06/adb/API/GPU qua đêm.
+
+## 2026-10-23T23:52:05+07:00 — Nháp báo cáo sáng đã lưu, chưa gửi
+
+- 2026-10-23T23:52:05+07:00 — XONG nháp báo cáo sáng theo lead 23:49: status/morning-report-20261024.md cây chính, 33 dòng (<40), CHƯA GỬI. Đủ hash đã gộp, G2 bù/miễn đo, số A06, việc chờ, 3 câu hỏi Android + ngưỡng/quỹ A3/A4 đề xuất, đọc 5 câu/nút 2–2b–2c/pin 30 phút và nhắc tắt USB debugging/bật Auto Blocker. Đã kiểm mọi hash tồn tại; 10 hash phần main đều là tổ tiên main, NFC/khoảng trắng đạt. Không commit file điều phối, không gửi chủ dự án hay gửi nội dung qua chat. Không A06/adb/API/GET/GPU/build/test runtime, 0đ.
+- Nguồn: lead-checks từ 22:15 đến mốc 23:49, owner-questions-android.md, android-a3-a4.md; báo cáo màn hình da7da35 và giọng 9115775. Có dòng chốt mốc thông tin; lead cập nhật phần qua đêm sau đó trước khi gửi. Nhận dạng 34,4% là partial giọng tổng hợp, không biến thành WER thật; chia sẻ riêng một app và pin/nhiệt vẫn chưa đo.
+- Bước tiếp: lead đọc/biên tập bản nháp rồi quyết định gửi sáng; PO không gửi và không tự hỏi chủ dự án. Chờ việc offline tiếp. Kiểm đọc: `wc -l /home/duckcy/work/live-assistant/status/morning-report-20261024.md`; các hash đã đối chiếu bằng `git merge-base --is-ancestor <hash> main`. Không có commit sản phẩm mới từ việc này.
+
+- 2026-10-23T23:53:05+07:00 — BẮT ĐẦU cập nhật Android UI copy theo frontend/lead 23:52, nguồn ee6a8f5: lời mời kiểm một câu và nút Thử lại khi lỗi nghe; đối chiếu trạng thái tạm nghỉ khi đọc và nút thông báo. Chỉ tài liệu, không A06/adb/API/GPU/build.
+
+## 2026-10-23T23:54:16+07:00 — Câu ô Nghe A3 bản 2 đã bàn giao
+
+- 2026-10-23T23:54:16+07:00 — XONG câu ee6a8f5 theo lead/frontend 23:52: cb6ff13cc068cd0d61ba0932ccb24ecab897219a, chỉ android-ui-copy.md mục 3/6 (+9/−1). Chốt nguyên văn lời mời kiểm một câu và nút Thử lại; điều kiện gói/quyền/bật nghe, chưa câu thử chưa báo sẵn sàng. Đồng bộ nghỉ nghe khi trợ lý nói, lỗi quyền micro và hai thông báo Dừng chia sẻ/Dừng phiên. NFC/câu chốt/diff đạt, worktree sạch; đã gửi frontend + lead qua Herdr, ô nhập không còn tin chưa gửi, chưa coi là đã review. Không code/build/test runtime/A06/adb/API/GET/GPU, 0đ; giữ lệnh qua đêm.
+- Bước tiếp: lead review/cherry-pick cb6ff13, frontend áp mục 3/6; chưa có kiểm runtime A06 từ PO. Nháp báo cáo sáng status/morning-report-20261024.md vẫn 33 dòng, chưa gửi, cần lead cập nhật việc sau mốc 23:51 trước khi gửi.
+- Kiểm đọc: `git show --check --stat cb6ff13cc068cd0d61ba0932ccb24ecab897219a`. Chờ việc offline mới; không tự cấp GO hoặc dùng điện thoại qua đêm.

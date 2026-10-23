@@ -10,6 +10,8 @@ Cập nhật: 2026-10-23 23:34
 - Nhắn tin: `herdr agent prompt <pane> "[la-voice → X] ..."`. Pane hiện tại (herdr agent list 15:2x): la-lead **w1:pH** (16:06 đã về lại phiên Claude cũ), la-brain **w3:p2**, la-frontend **w3:p4** (kiro), la-po **w3:p6**, la-qa **w3:p7**.
 
 ## 1. Đang làm / bước kế tiếp
+- 23:53 (QUA ĐÊM): la-android-voice-a3 HEAD **63dd86b**: 0de8ef7, 05b118e, d427cfc (PhienNghe), **7b31167** (CongDoc + MayDocAndroid.taoCong: TrangThaiGiong, làm nóng synthesizeToFile ra cache ≤3 s, hàng đợi lượt đầu ≤5000 ms), **63dd86b** (P2 QA: datDangDoc giữ LOI). 29 tests/0, không INTERNET. Đã báo lead/frontend/qa. la-frontend la-android-a3-ui HEAD 923d61b (đã pick 05b118e, d427cfc + A2 5984a55/99f21fd/5a031a9), sẽ pick 7b31167/63dd86b. Lưu ý frontend: BoNhanDangAndroid (A3) không dùng khoá chống chạy chồng của A2 → đừng bấm nút A2 khi phiên A3 bật. Chờ QA review tiếp (test CPU của QA).
+  Test: `cd .worktrees/la-android-voice-a3/android && ANDROID_HOME=$HOME/Android/Sdk JAVA_HOME=$HOME/Android/jdk-21 ./gradlew --no-daemon --offline clean assembleDebug testDebugUnitTest`; quyền: `$HOME/Android/Sdk/build-tools/35.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk`.
 - 23:34 (QUA ĐÊM: không A06/adb, không API, không GPU trừ khi lead giao): Android voice:
   - la-android-voice: 40471fb, cb4d728, bbbcd7b, 831549a, **9115775** (A2 + báo cáo docs/spike/android-a2-voice.md). la-frontend cherry-pick vào la-android (01ab151 có tới 831549a).
   - la-android-voice-a3: 0de8ef7 + 05b118e (gói vn.live.assistant.giong: CatCau port khớp Python 1284/1284, MayGoi theo ui-copy f494470, ChonGiong, DocTheoDoan, bản Android; 17 test JVM).

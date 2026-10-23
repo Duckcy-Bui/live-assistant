@@ -382,3 +382,9 @@
 - 2026-10-23T23:20:00.553266+07:00 — ACTIVE ini theo23:17: pinmain15832436d57ef9cdb8d6a8a9ab0a402cbcea5357ởcheckout.scratch/reg,ápconfigpatchriêng/chạy4bộCPU(appbỏvoice_that/voice-notgpu/brain/tests). Vectorreviewe8f91abCHƯAĐẠT2P2,chờfixbrain;khôngAPI/GPU/ADB/key/dataG2.
 
 - 2026-10-23T23:39:14.984914+07:00 — DONE ini d5716de2c63bea7c6dfeaedc8962d020143496b5:main28b12aa4bộCPU app173/voice477+skip1gpu4deselect/brain505+449sub/tests755+77sub,auto đúngini,khôngolddataxóa. STARTvectorsv2 review18580d2+8e7fd64sauđóKotlinA3a56a659(lead23:36),HOLDđêm0API/GPU/ADB.
+
+- 2026-10-23T23:48:08+07:00 START A3: review pin a56a659a251b4bd62c036fd4452805c029c8d225 trong QA detached .scratch/ak; Gradle offline CPU xong 50/50 (36 vector v1 + 10 invariant + 4 ảnh). Đang kiểm fixture/source và viết báo cáo; không adb/API/GPU. Ini d5716de và vectors v2 c7c831f đã gửi lead.
+
+- 2026-10-23T23:50:50+07:00 DONE A3 review a56a659a251b4bd62c036fd4452805c029c8d225: ĐẠT lõi JVM, commit QA dd34273d1b1991c4899bd3379b667e4de2353562. Gradle offline 50PASS=36vectorv1+10invariant+4ảnh, fail/error/skip0,10s. Fixture13kiểmSHA/byte/profiles khớp;SQLite chỉ compile, chưa runtime/A4/v2Kotlin. Không adb/GPU/API/key thật. Báo cáo bench/ANDROID-A3-BRAIN-REVIEW.md + evidence.
+
+- 2026-10-23T23:52:11+07:00 START review giọng Android A3: ghim d427cfc44af19d72368bbe6f33f6dff5e85b50ba (0de8ef7→05b118e→d427cfc), checkout QA .scratch/avoi. Đang JVM offline và rà CatCau/MayGoi/ChonGiong/DocTheoDoan/PhienNghe; không adb/API/GPU.

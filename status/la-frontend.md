@@ -233,3 +233,6 @@
 2026-10-23 23:37 la-frontend: review build.gradle.kts la-brain a56a659 ĐẠT (50 tests 0 fail, APK không gson/vector, không INTERNET). Đã báo lead + brain.
 2026-10-23 23:39 la-frontend: la-android 5a031a9 (pick 41de5be + 9944b3d), build + 4 unit OK, không INTERNET, chưa cài. Đã báo lead + voice.
 2026-10-23 23:44 la-frontend: A3 UI c7123f7 trên la-android-a3-ui; 33 tests 0 fail; lint 0 lỗi; không INTERNET; chưa cài. Đã báo lead, la-po (câu nháp), la-brain (interface).
+2026-10-23 23:52 la-frontend: A3 UI bản 2 ee6a8f5 (pick 05b118e, d427cfc); 47 tests 0 fail; lint 0 lỗi; thêm FOREGROUND_SERVICE_MICROPHONE, không INTERNET; chưa cài. Đã báo lead + voice + po.
+2026-10-23 23:53 la-frontend: la-android-a3-ui 923d61b (pick A2 5984a55/99f21fd/5a031a9), 47 tests 0 fail, APK a6ed997e…, không INTERNET, chưa cài. Chờ la-voice P2.
+2026-10-23 23:55 la-frontend: la-android-a3-ui ae1291a (pick CongDoc + P2, nối CongDoc), 52 tests 0 fail, không INTERNET. Chờ khoá recognizer la-voice.
