@@ -110,7 +110,9 @@ def main() -> None:
     from .ws import REPO
     cfg.settings_path = Path(app_cfg.get("settings_path", REPO / "data" / "settings.json")).expanduser()
     vc = conf.get("brain", {}).get("policy", {}).get("voice_commands", False)
-    cfg.settings_defaults = {"tts_voice": None, "voice_commands": vc is True}
+    lm = conf.get("brain", {}).get("policy", {}).get("light_model")
+    cfg.settings_defaults = {"tts_voice": None, "voice_commands": vc is True,
+                             "light_model": lm if isinstance(lm, str) else None}   # T4.88: mặc định theo config
     lenh_thu = app_cfg.get("inhibit_test_cmd")      # chỉ để test: lệnh giả thay gnome-session-inhibit/systemd-inhibit
     if lenh_thu is not None:
         if not (isinstance(lenh_thu, list) and lenh_thu and all(isinstance(x, str) for x in lenh_thu)):

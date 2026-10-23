@@ -16,7 +16,8 @@ log = logging.getLogger("la.app")
 
 PHIEN_BAN = 1
 INHIBIT = ("suspend", "idle+suspend")
-KHOA = ("tts_voice", "inhibit", "voice_commands")
+KHOA = ("tts_voice", "inhibit", "voice_commands", "light_model")
+MAX_MODEL_ID = 80
 MAX_VOICE_ID = 64
 MAX_FILE = 4096
 
@@ -25,7 +26,7 @@ MAX_FILE = 4096
 CAU_CAI_DAT_SAI = "Lựa chọn cài đặt chưa hợp lệ. Chọn lại rồi lưu."
 
 
-def kiem_gia_tri(khoa: str, v: Any, giong: list[dict] | None) -> str | None:
+def kiem_gia_tri(khoa: str, v: Any, giong: list[dict] | None, models: list[dict] | None = None) -> str | None:
     """Trả lý do sai (chuỗi) hoặc None nếu hợp lệ. `None` luôn hợp lệ: nghĩa là về mặc định của config."""
     if v is None:
         return None
@@ -39,6 +40,16 @@ def kiem_gia_tri(khoa: str, v: Any, giong: list[dict] | None) -> str | None:
         return None if v is False or v in INHIBIT else CAU_CAI_DAT_SAI
     if khoa == "voice_commands":
         return None if isinstance(v, bool) else CAU_CAI_DAT_SAI
+    if khoa == "light_model":                    # T4.88 / L-48: model lượt thường
+        if not isinstance(v, str) or not 0 < len(v) <= MAX_MODEL_ID:
+            return CAU_CAI_DAT_SAI
+        if models is not None:
+            m = next((x for x in models if x["id"] == v), None)
+            if m is None:
+                return "Model này không có trong danh sách. Chọn lại model."
+            if not m["available"]:
+                return "Model này chưa dùng được. Chọn model khác."
+        return None
     return CAU_CAI_DAT_SAI
 
 

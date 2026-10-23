@@ -50,7 +50,7 @@ class AppConfig:
     # T5.24: lệnh chặn theo chế độ khi đổi lúc chạy; test thay bằng lệnh giả để không chặn ngủ máy thật
     inhibit_cmd_for: Callable[[str], list[str] | None] = default_inhibit_cmd
     settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
-    settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False})
+    settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
 
     @property
     def allowed_origins(self) -> set[str]:
@@ -76,7 +76,7 @@ class Hub:
         self.inhibitor = Inhibitor(cfg.inhibit_cmd)
         self._ka_last: dict | None = None
         # T5.24: mặc định = config.toml; data/settings.json ghi đè. Áp chế độ chặn ngủ đã lưu ngay khi khởi động.
-        self.mac_dinh = {"tts_voice": None, "voice_commands": False, **cfg.settings_defaults,
+        self.mac_dinh = {"tts_voice": None, "voice_commands": False, "light_model": None, **cfg.settings_defaults,
                          "inhibit": cfg.inhibit_mode or False}
         self.settings = SettingsStore(cfg.settings_path)
         self.settings.load()
@@ -123,9 +123,30 @@ class Hub:
               if isinstance(g, dict) and isinstance(g.get("id"), str) and isinstance(g.get("name"), str)]
         return ds or None
 
+    @staticmethod
+    def model_catalog(session: AppSession) -> list[dict] | None:
+        """T4.88 / L-48: model lượt thường do brain cung cấp (`model_catalog()`, websocket.md 4.17). Tiền ước tính mỗi
+        lượt là số của brain (theo bảng giá shop), trang không tự tính. Brain chưa có hook thì None: trang ẩn ô chọn."""
+        fn = getattr(session.brain, "model_catalog", None)
+        if not callable(fn):
+            return None
+        try:
+            ds = fn()
+        except Exception as e:  # brain lỗi thì coi như chưa có danh sách
+            log.warning("model_catalog lỗi: %s", type(e).__name__)
+            return None
+        so = lambda x: x if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 else None
+        ds = [{"id": m["id"], "name": m["name"], "available": m.get("available") is True,
+               "reason": m.get("reason") if isinstance(m.get("reason"), str) else None,
+               "est_vnd_per_turn": so(m.get("est_vnd_per_turn"))}
+              for m in list(ds or [])[:10]
+              if isinstance(m, dict) and isinstance(m.get("id"), str) and isinstance(m.get("name"), str)]
+        return ds or None
+
     def settings_info(self, session: AppSession) -> dict:
         return {"revision": self.settings.revision, "values": self.settings_values(), "defaults": dict(self.mac_dinh),
                 "overridden": sorted(self.settings.values), "voices": self.voice_catalog(session),
+                "models": self.model_catalog(session),
                 "inhibit_supported": self.cfg.inhibit_cmd_for("suspend") is not None,
                 "applied": dict(session.settings_applied), "load_error": self.settings.load_error}
 
@@ -133,7 +154,7 @@ class Hub:
         """Đưa giọng đọc / lệnh nói tới voice / brain qua hook tuỳ chọn `apply_settings(dict) -> các khoá đã áp`.
         Chưa có hook thì giữ "pending": đã lưu nhưng chưa có tác dụng (không giả là đã áp)."""
         vals = self.settings_values()
-        for ten, khoa in (("voice", "tts_voice"), ("brain", "voice_commands")):
+        for ten, khoa in (("voice", "tts_voice"), ("brain", "voice_commands"), ("brain", "light_model")):
             if khoa not in keys:
                 continue
             fn = getattr(getattr(session, ten), "apply_settings", None)
@@ -163,12 +184,15 @@ class Hub:
         if not isinstance(changes, dict) or not changes:
             return tra(False, "invalid", CAU_CAI_DAT_SAI)
         giong = self.voice_catalog(session)
+        models = self.model_catalog(session)
         for k, v in changes.items():
             if k not in KHOA:
                 return tra(False, "invalid", CAU_CAI_DAT_SAI)
             if k == "tts_voice" and v is not None and giong is None:
                 return tra(False, "unsupported", "Chưa có danh sách giọng để chọn.")
-            loi = kiem_gia_tri(k, v, giong)
+            if k == "light_model" and v is not None and models is None:
+                return tra(False, "unsupported", "Chưa có danh sách model để chọn.")
+            loi = kiem_gia_tri(k, v, giong, models)
             if loi:
                 return tra(False, "invalid", loi)
         if msg.get("expected_revision") != self.settings.revision:

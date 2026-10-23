@@ -36,7 +36,7 @@ def test_welcome_luu_va_ap_dung_luc_chay(tmp_path):
         async with page(port) as p:
             w = (await p.hello())["settings"]
             assert w["revision"] == 0 and w["overridden"] == [] and w["load_error"] is None
-            assert w["values"] == {"tts_voice": None, "voice_commands": False, "inhibit": "suspend"}
+            assert w["values"] == {"tts_voice": None, "voice_commands": False, "inhibit": "suspend", "light_model": None}
             assert [g["id"] for g in w["voices"]] == ["Ngọc Huyền", "Hải Đăng"] and w["inhibit_supported"] is True
             r = await dat(p, "a1", 0, tts_voice="Hải Đăng", voice_commands=True)
             assert r["ok"] is True and r["settings"]["revision"] == 1
@@ -197,3 +197,43 @@ def test_cau_chu_loi_de_hieu(tmp_path):
             assert (await p.until_type("notice", message="Chưa có câu hỏi để gửi."))["code"] == "bad_packet"
     with run_server(settings_path=tmp_path / "s.json", **CMD) as (port, _):
         run(t(port))
+
+
+
+def test_chon_model_luot_thuong(tmp_path):
+    """T4.88 / L-48: model lượt thường qua settings_set. Danh sách và tiền ước tính lấy từ brain (FakeBrain: số giả);
+    model chưa dùng được (thiếu key/giá) thì từ chối kèm lý do; brain áp từ lượt mới."""
+    f = tmp_path / "s.json"
+
+    async def t(port, app):
+        async with page(port) as p:
+            w = (await p.hello())["settings"]
+            ms = {m["id"]: m for m in w["models"]}
+            assert list(ms) == ["claude-haiku-4-5-20251001", "claude-sonnet-5-5", "claude-haiku-5-5"]
+            assert ms["claude-sonnet-5-5"]["est_vnd_per_turn"] == 19.0 and ms["claude-haiku-5-5"]["available"] is False
+            assert ms["claude-haiku-5-5"]["reason"] == "no_key" and ms["claude-haiku-5-5"]["est_vnd_per_turn"] is None
+            r = await dat(p, "m1", 0, light_model="claude-sonnet-5-5")
+            assert r["ok"] and r["settings"]["applied"]["light_model"] == "now"
+            assert next(iter(app.state.hub.sessions.values())).brain.light_model == "claude-sonnet-5-5"
+            assert json.loads(f.read_text())["values"] == {"light_model": "claude-sonnet-5-5"}
+            r = await dat(p, "m2", 1, light_model="claude-haiku-5-5")
+            assert r["code"] == "invalid" and r["message"] == "Model này chưa dùng được. Chọn model khác."
+            r = await dat(p, "m3", 1, light_model="gpt-4o")
+            assert r["code"] == "invalid" and r["message"] == "Model này không có trong danh sách. Chọn lại model."
+            r = await dat(p, "m4", 1, light_model=None)          # về mặc định của config
+            assert r["ok"] and r["settings"]["overridden"] == []
+    with run_server(settings_path=f, **CMD) as (port, app):
+        run(t(port, app))
+
+    def bf2(ctx, voice):                                      # brain chưa có hook model_catalog
+        b = fake_factories(speed=20.0)[1](ctx, voice)
+        b.model_catalog = None
+        return b
+
+    async def t2(port):
+        async with page(port) as p:
+            assert (await p.hello())["settings"]["models"] is None
+            r = await dat(p, "m5", 0, light_model="claude-sonnet-5-5")
+            assert r["code"] == "unsupported"
+    with run_server(brain_factory=bf2, settings_path=tmp_path / "s2.json") as (port, _):
+        run(t2(port))
