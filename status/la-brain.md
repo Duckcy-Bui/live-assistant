@@ -184,3 +184,5 @@
 - 2026-10-23T11:14:59+07:00 — Bắt đầu T5.40 offline: điều tra prompt caching, breakpoint system/profile, test body và tính tiền; chưa GO API, không GPU/8770.
 
 - 2026-10-23T11:24:11+07:00 — T5.40 phần offline xong:46002cb7a5b61265b5bcf92ed148296f973f2eee. Cờ cache_system_prompt=false, prefixsystem/profile5m;39test+75sub pass và3probe test+3sub pass. Plan3POST/60đ giữ chỗ58,784375 theo snapshot; chưa API/key/GPU/8770. Chờ lead review/GO riêng L43 sau buổiG2.
+
+- 2026-10-23T12:12:13+07:00 — Tiếp tục T5.47 sau reboot, session01a1672a-7979-7031-ae07-39b4391d88f5. Đã đọc handoff/gitstatus: worktreeT5.40 sạch, T5.47 chưa tạo. Dựng candidate riêng từ8dd394d lên main5212646; chỉ testbrainCPU giả, khôngAPI/GPU/8770/Firefox/app/heavy suite.

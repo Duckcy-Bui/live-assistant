@@ -107,3 +107,5 @@
 2026-10-23 11:18 T5.44: đang viết code; theo la-lead 11:18 (G2) hoãn smoke/Firefox/test nặng tới khi lead báo xong.
 2026-10-23 11:22 T5.44: code xong, WIP 9c6ea23 (unit 58, pytest test_tran_tien pass); chờ G2 xong để chạy smoke-ws/a11y + cả bộ pytest.
 2026-10-23 11:25 T5.44: áp ui-copy 20 (la-po 981c78d) → e87957a; unit 58 pass; smoke chờ G2 xong.
+2026-10-23 12:11 Sau reboot 11:55: worktree sạch, HEAD e87957a; unit JS 58 pass. T5.44 chờ smoke sau G2 (máy yên).
+2026-10-23 12:12 bắt đầu T5.48 (mốc im tiếng khi tts_stop, đo nói chen GĐ3), offline, chỉ unit JS.

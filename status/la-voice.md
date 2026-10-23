@@ -146,3 +146,4 @@
 - 2026-10-23 11:18 nhận lệnh la-lead 11:18: buổi G2 giọng thật; không GPU/8770/API/Firefox/suite nặng tới khi la-lead báo xong. Làm tiếp phần đọc code/tài liệu
 - 2026-10-23 11:20 T5.42 WIP bec7aa9: script + tài liệu phương pháp, chạy thử --fake trên CPU đạt; chờ GPU
 - 2026-10-23 11:24 bắt đầu T5.45: phân tích WER giọng thật 16,1% (ảo giác W12/W17, từ kỹ thuật, lỗi đóng pw-record), offline, không GPU
+- 2026-10-23 12:11 sau reboot 11:55: tiếp T5.45 (WIP stt/config/wer_session/tests), máy yên (không GPU/8770/API/Firefox/test nặng)
