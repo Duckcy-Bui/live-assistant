@@ -256,3 +256,4 @@
 - 17:52 xong spike + smoke mini 889795b: 18/18 đạt (2 lần); Firefox 153 CÓ documentPictureInPicture (giả thiết cũ sai). Cổng 8779 trống.
 - 17:53 bắt đầu T5.97: moThuGon (documentPictureInPicture chính, window.open dự phòng) + smoke 2 đường
 - 17:56 cancel_preview 23556fb (129 passed). Tiếp R08 la-ui-settings, rồi T5.97.
+- 17:58 R08 19842c2 (settings 12, npm 127 passed). Tiếp T5.97.

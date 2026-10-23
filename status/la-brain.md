@@ -288,3 +288,5 @@
 - 2026-10-23 17:53:54 +0700 — DONE source-review la-ui b134227 so main2372a15 (base2f5ec08): 10 file +564/-4. Một VỪA stop/detach không hủy preview ngoài brain; một THẤP FakeVoice state thiếu preview. Welcome/cost/turn log không thấy hồi quy khác. Chỉ đọc, không test/code. Đã gửi lead/frontend file:dòng.
 
 - 2026-10-23 17:55:19 +0700 — DONE commit docs riêng review server la-ui: e98c66cb34b9acfb5e808034a6ed30b8cba1a48d, chỉ server/brain/LA-UI-SERVER-REVIEW.md. Ghim b134227/main2372a15/base2f5ec08, một VỪA stop/detach preview và một THẤP state fake. Không test/code/API. Chờ M3 + sửa M1.
+
+- 2026-10-23 17:57:38 +0700 — START kiểm M1 stop/detach: bản ghép scratch b134227 +23556fb, Event/synth/VAD giả; stop trước byte/đang phát/resume sớm. Không API/GPU/cổng.
