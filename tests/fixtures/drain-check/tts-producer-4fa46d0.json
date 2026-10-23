@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "fixture_only": true,
+  "producer_revision": "4fa46d0cd4b50dae5553300929acc0fb92e988e7",
+  "producer_sha256": {
+    "ledger.py": "91ebcb3eed7015e2a5c2271187788201fc3b1941460fb44176ee83559521ba87",
+    "cost_tracker.py": "83d2a025444df332a4578a4c0460184ea4752400172ce20a9fe729fe5ae29673"
+  },
+  "rows": [
+    {
+      "request_id": "fixture-local",
+      "day": "2026-10-23",
+      "reserved_vnd": "0",
+      "amount_vnd": "0",
+      "status": "final",
+      "bucket": "s_producer_fixture:8:u8",
+      "created_wall_s": 120.0
+    },
+    {
+      "request_id": "fixture-shop",
+      "day": "2026-10-23",
+      "reserved_vnd": "10",
+      "amount_vnd": "10",
+      "status": "unknown",
+      "bucket": "s_producer_fixture:8:u8",
+      "created_wall_s": 120.0
+    }
+  ],
+  "turn_events": [
+    {
+      "v": 1,
+      "type": "cost",
+      "session_id": "s_producer_fixture",
+      "turn": 8,
+      "at_ms": 120001,
+      "cost": {
+        "currency": "VND",
+        "session": 10.0,
+        "today": 10.0,
+        "day_cap": 100.0,
+        "hour_rate": 10.0,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 8,
+          "completed": false,
+          "llm_model": null,
+          "tts_text_sent": false,
+          "models": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "llm_attempts": [],
+          "llm_vnd": 0.0,
+          "llm_by_provider": {},
+          "tts_vnd": 10.0,
+          "tts_by_engine": {
+            "unknown": {
+              "vnd": 10.0,
+              "requests": 2,
+              "estimated": false,
+              "unknown": true,
+              "credit_usd": 0.003076923076923077
+            }
+          },
+          "tts_requests": [
+            {
+              "request_id": "fixture-local",
+              "engine": "unknown",
+              "vnd": 0.0,
+              "cost_status": "reserved"
+            },
+            {
+              "request_id": "fixture-shop",
+              "engine": "unknown",
+              "vnd": 10.0,
+              "cost_status": "reserved"
+            }
+          ],
+          "discarded_vnd": 0.0,
+          "total_vnd": 10.0,
+          "credit_usd": 0.003076923076923077,
+          "estimated": false,
+          "unknown": true
+        },
+        "unknown_vnd": 10.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": false,
+        "includes_cancelled_drafts": false
+      }
+    },
+    {
+      "v": 1,
+      "type": "cost",
+      "session_id": "s_producer_fixture",
+      "turn": 8,
+      "at_ms": 121000,
+      "cost": {
+        "currency": "VND",
+        "session": 10.0,
+        "today": 10.0,
+        "day_cap": 100.0,
+        "hour_rate": 10.0,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 8,
+          "completed": true,
+          "llm_model": null,
+          "tts_text_sent": false,
+          "models": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "llm_attempts": [],
+          "llm_vnd": 0.0,
+          "llm_by_provider": {},
+          "tts_vnd": 10.0,
+          "tts_by_engine": {
+            "vieneu_local": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            },
+            "openai": {
+              "vnd": 10.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": true,
+              "credit_usd": 0.003076923076923077
+            }
+          },
+          "tts_requests": [
+            {
+              "request_id": "fixture-local",
+              "engine": "vieneu_local",
+              "vnd": 0.0,
+              "cost_status": "final"
+            },
+            {
+              "request_id": "fixture-shop",
+              "engine": "openai",
+              "vnd": 10.0,
+              "cost_status": "unknown"
+            }
+          ],
+          "discarded_vnd": 0.0,
+          "total_vnd": 10.0,
+          "credit_usd": 0.003076923076923077,
+          "estimated": false,
+          "unknown": true
+        },
+        "unknown_vnd": 10.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": false,
+        "includes_cancelled_drafts": false
+      }
+    },
+    {
+      "v": 1,
+      "type": "cost",
+      "session_id": "s_producer_fixture",
+      "turn": 8,
+      "at_ms": 121001,
+      "cost": {
+        "currency": "VND",
+        "session": 10.0,
+        "today": 10.0,
+        "day_cap": 100.0,
+        "hour_rate": 10.0,
+        "hour_window_s": 3600,
+        "last": {
+          "turn": 8,
+          "completed": true,
+          "llm_model": null,
+          "tts_text_sent": false,
+          "models": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "llm_attempts": [],
+          "llm_vnd": 0.0,
+          "llm_by_provider": {},
+          "tts_vnd": 10.0,
+          "tts_by_engine": {
+            "vieneu_local": {
+              "vnd": 0.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": false,
+              "credit_usd": 0.0
+            },
+            "openai": {
+              "vnd": 10.0,
+              "requests": 1,
+              "estimated": false,
+              "unknown": true,
+              "credit_usd": 0.003076923076923077
+            }
+          },
+          "tts_requests": [
+            {
+              "request_id": "fixture-local",
+              "engine": "vieneu_local",
+              "vnd": 0.0,
+              "cost_status": "final"
+            },
+            {
+              "request_id": "fixture-shop",
+              "engine": "openai",
+              "vnd": 10.0,
+              "cost_status": "unknown"
+            }
+          ],
+          "discarded_vnd": 0.0,
+          "total_vnd": 10.0,
+          "credit_usd": 0.003076923076923077,
+          "estimated": false,
+          "unknown": true
+        },
+        "unknown_vnd": 10.0,
+        "includes_reservations": true,
+        "credit_to_vnd": 3250.0,
+        "includes_hedge": false,
+        "includes_cancelled_drafts": false
+      }
+    }
+  ],
+  "expected": {
+    "session_id": "s_producer_fixture",
+    "requests": 2,
+    "ledger_vnd": "10",
+    "unknown_vnd": "10",
+    "gate_clean": true
+  }
+}

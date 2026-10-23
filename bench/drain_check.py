@@ -157,12 +157,23 @@ def inspect(rows, traces, sessions, since_ms, *, turn_logs=(), cohort=None, chec
             last = (event.get('cost') or {}).get('last')
             if last is None:
                 continue
-            if not isinstance(last, dict) or not isinstance(last.get('llm_attempts', []), list):
+            if (not isinstance(last, dict) or not isinstance(last.get('llm_attempts', []), list)
+                    or not isinstance(last.get('tts_requests', []), list)):
                 raise ValueError('invalid_turn_cost')
             for attempt in last.get('llm_attempts', []):
                 if not isinstance(attempt, dict):
                     raise ValueError('invalid_turn_attempt')
                 bind(attempt.get('request_id'), event.get('session_id'), 'llm')
+            # Chỉ lấy danh tính/kind; ledger vẫn là nguồn tiền và trạng thái.
+            # Trường absent ở log cũ không chứng minh không có TTS: row thiếu
+            # kind/SID vẫn bị gate giữ lại, không đoán từ số tiền 0 hay ID.
+            for request in last.get('tts_requests', []):
+                if (not isinstance(request, dict)
+                        or not isinstance(request.get('engine'), str) or not request['engine']
+                        or not number(request.get('vnd')) or request['vnd'] < 0
+                        or request.get('cost_status') not in ('reserved', 'estimated', 'final', 'unknown')):
+                    raise ValueError('invalid_turn_tts_request')
+                bind(request.get('request_id'), event.get('session_id'), 'tts')
     events = defaultdict(lambda: defaultdict(list))
     for index, raw in enumerate(traces):
         for event in json_lines(raw, 'trace_'+str(index), issues):

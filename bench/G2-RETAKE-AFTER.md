@@ -73,6 +73,11 @@ Tùy chọn: `cohort`, `mapping`, `calibration`, `review`.
 
 - `trace`: snapshot JSONL đầy đủ T5.89, có start/end và metadata effective-header nếu có.
 - `turns`: snapshot T5.50 có cost.last.llm_attempts/acceptance; **0600** khi live.
+- Từ producer `4fa46d0`, reader còn lấy `cost.last.tts_requests` để bind ID với
+  SID/kind TTS, không cộng tiền array lần nữa. Array/ID/engine/vnd/status phải
+  đúng schema không nullable; tiền và trạng thái vẫn đọc từ ledger. Bản cũ thiếu
+  trường hoặc array rỗng không đủ để suy row NULL/không kind là không có TTS;
+  cổng vẫn giữ dòng thiếu bằng chứng. Không sửa ngược log/ledger buổi cũ.
 - `conversation`: bản JSON chép từ trang, **0600**, regular/nlink1/owned/nofollow;
   không tự chmod hoặc copy hội thoại thật. JSON mẫu chỉ được copy vì là fixture tự tạo.
 - `before`: snapshot usage trước của buổi, gồm ledger/day/by_status/total/unknown. `at` có múi giờ
