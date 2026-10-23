@@ -364,3 +364,5 @@
 - 2026-10-23T21:39:12+07:00 DONE reviewCPU T1.1echochuỗitới3093190 ĐẠT R1–R6;reporta84d09b88ec66acd314f9f96e9e216ae64003ead/13unitPASS0,22s+ownprobes. KhôngGPU/API/runtime/server/Firefox;đãbáolead/voice,chờcandidateT570mới.
 
 - 2026-10-23T21:46:24+07:00 START vận hành GO G2-RETAKE-20261023-2145/cap3000 duy nhất;G2_RUN=/home/duckcy/work/live-assistant/data/acceptance/g2-retake-20261023-21450700/hoi-thoai.json0600. Chờ owner Dừng/CtrlC69599;chỉROledger/trace. BeforeGETchưa thử/chưa chụp,chỉ1lầnkhiappmớitrace+drainoldclean.
+
+- 2026-10-23T22:01:51.773526+07:00 — ACTIVE G2 bù: usage-before đúng 1 GET thành công 22:01:00+07, PID122742/config trace đúng; shop3091,8355đ, ledger3728,1288đ/unknown cũ751,7851đ. File0600 SHA80bf3a9bdeacc77f02d6d5c58adf2c9b7adf2790ad5b79a080415906438da08a; đã báo lead ngay. Chờ SID/run_id/trace sau Bắt đầu; không GET lại/không test.
