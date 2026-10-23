@@ -231,3 +231,5 @@
 - 13:39 T5.73: chỉ frontend pick T5.68 = 50ff445+8bb6a9a (bản rebase).
 - 13:41 gộp po g2-result khớp parser schema 2 (0a8ebb6).
 - 13:41 T5.72 xong, đưa vào nhánh gom sau G2 (đổi chữ đọc TTS).
+- 13:41 T5.73 xung đột T5.40×T5.57 (runtime.py/SCHEMA.md) → brain rebase T5.40 lên 279e220.
+- 13:42 T5.72 thêm 7fc7024; báo frontend.
