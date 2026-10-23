@@ -1,0 +1,5 @@
+{"v":1,"at_ms":1000,"session_id":"fixture-old","type":"cost","turn":null,"turn_timing":null,"cost":{"last":null},"cost_rows_n":9}
+{"v":1,"at_ms":1100,"session_id":"fixture-new","type":"cost","turn":1,"turn_timing":{"turn_final_ms":1000},"cost":{"last":{"turn":1,"llm_model":"claude-haiku-5-5","llm_vnd":4,"tts_vnd":2,"discarded_vnd":1,"total_vnd":6,"estimated":true,"unknown":true,"completed":false}}}
+{"v":1,"at_ms":1300,"session_id":"fixture-new","type":"assistant_done","turn":1,"model":"claude-haiku-5-5","timing":{"turn_final_ms":1000,"playback_start_ms":1250},"turn_timing":{"turn_final_ms":1000,"playback_start_ms":1250},"sentences_total":1,"sentences_played":1}
+{"v":1,"at_ms":1400,"session_id":"fixture-new","type":"cost","turn":1,"turn_timing":{"turn_final_ms":1000,"playback_start_ms":1250,"client_stopped_ms":1350},"cost":{"last":{"turn":1,"llm_model":"claude-haiku-5-5","llm_vnd":5,"tts_vnd":2,"discarded_vnd":1,"total_vnd":7,"estimated":true,"unknown":false,"completed":true,"tts_text_sent":true}}}
+{"v":1,"at_ms":1450,"session_id":"fixture-other","type":"assistant_done","turn":1,"model":"claude-haiku-4-5","timing":null,"turn_timing":{"turn_final_ms":1200}}
