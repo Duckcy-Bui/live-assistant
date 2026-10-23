@@ -214,3 +214,150 @@ Công thức nghiệm thu: `abs(ledger_delta_vnd − shop_delta_vnd) / shop_delt
 | Người chấm, la-lead rà soát, chủ dự án xác nhận lúc nào | UNRUN |
 
 Thiếu bất kỳ cổng bắt buộc thì chưa kết luận đạt G2. Giữ các lần thử không đạt, không ghép câu tốt của nhiều đợt thành một lần đạt và không tự bật GĐ3–4 từ khung báo cáo.
+
+## 8. Buổi G2 bù — khung riêng, chưa chạy
+
+**Kết quả buổi bù: UNRUN.** Thư mục được QA báo đã chuẩn bị: `data/acceptance/g2-retake-20261023-151617/`, quyền 0700, có `hoi-thoai.json` rỗng quyền 0600. Tệp rỗng chưa phải bằng chứng hỏi đáp. Mọi số đo/kết quả mới bên dưới để **UNRUN**, không điền 0 hoặc suy từ tự test. **Các mục 1–7 giữ số buổi cũ, không ghi đè.** WER đã chốt ở mục 2 được giữ, không đọc lại trong buổi bù.
+
+Theo [kịch bản G2 bù](g2-retake.md), [bản chốt nhãn thẻ/lượt phụ](t5.83-card-mark-draft.md) và L-51. Chỉ điền sau buổi được la-lead cấp GO; lúc soạn khung, T5.83 chưa có xác nhận gộp/kiểm. **T5.85 bật hay tắt phải ghi theo cấu hình hiệu lực lúc chạy**, không suy từ việc code đã gộp hoặc mặc định của nhánh.
+
+### 8.1. Nguồn và điều kiện đúng buổi
+
+Các tên tệp dưới đây là chỗ dự kiến lưu trong thư mục buổi, không phải khẳng định đã có dữ liệu. Với tệp ở nơi khác trong dự án, ghi đúng đường dẫn/hash thực tế, không đổi raw để khớp tên mẫu.
+
+| Thông tin | Giá trị/kết quả | Nguồn cần giữ |
+|---|---|---|
+| Ngày, giờ bắt đầu/kết thúc, người tham gia/chấm | UNRUN | Quan sát chủ dự án/QA, log sức khỏe đúng buổi |
+| GO, trần tiền riêng, khoảng độc quyền | UNRUN | La-lead xác nhận; không ghi key |
+| Commit app, hash cấu hình đã áp dụng và bộ mẫu | UNRUN | Bản chạy thực tế, `owner-turns.csv`/`cases.json` và ảnh mẫu |
+| T5.83: hash đã gộp, kết quả kiểm nhãn/JSON | UNRUN | Hash frontend/main và kiểm tích hợp, không lấy test reader thay đường trang thật |
+| **T5.85: bật/tắt thực tế**, tên cờ, giá trị, trần/các tham số đang dùng, nguồn xác nhận | UNRUN | Cấu hình hiệu lực/bản chạy; điền lúc chạy, không tự chọn trạng thái |
+| Hồ sơ, model thường/nghĩ kỹ, output limit, giọng thực tế | UNRUN | Cấu hình + log từng lượt, không chỉ lựa chọn chưa lưu |
+| Thiết bị, mức thu, tai nghe, điều kiện xử lý âm | UNRUN | Chủ dự án/QA kiểm trước buổi, ghi `capture_volume` và AEC/NS/AGC |
+| Cửa sổ viewer, loại nguồn, khung mới/con trỏ thật | UNRUN | Trang thật + nguồn hình đúng quyền; không dùng mũi tên vẽ làm con trỏ |
+| `run_id`, danh sách SID mới và mapping đã xác nhận | UNRUN | Marker/`card_turn`, log và bản chép; không đoán theo thứ tự |
+| `calibration.json`: SHA, điều kiện đo khớp phiên | UNRUN | Chủ dự án chép JSON đo loa–micro, QA kiểm điều kiện; số giả không dùng |
+| `hoi-thoai.json`: SHA, số mục/phiên/lượt và tính đầy đủ | UNRUN | Chủ dự án bấm **Chép hội thoại (JSON)** rồi dán/lưu; QA kiểm file thường 0600/đúng chủ/không symlink |
+| Log `turns-<ngày>.jsonl`, SHA và phạm vi SID | UNRUN | Log T5.50; có mốc/tiền/acceptance, không có chữ hội thoại |
+| Log sức khỏe đúng ngày, SHA | UNRUN | Start/stop/session/kết nối/lỗi; không lấy thời gian máy chủ bật làm phút dùng thật |
+| `owner_turns.py` schema 2: bản parser, JSON đầu ra, SHA/mapping/calibration | UNRUN | Mốc/tiền theo phần 3, ghim nguồn đã lọc đúng SID |
+| `owner_content.py` schema 1: bản reader, JSON nháp/final, SHA | UNRUN | Báo cáo nội dung riêng; ghim hội thoại/log/rubric/câu trả lời |
+| File chấm nghĩa thủ công, reviewer, SHA và bản quyết định | UNRUN | File 0600, xác nhận identity/setup/answer_complete/nghĩa/critical; không chép lời hoặc lý do riêng vào repo |
+| `usage-before.json`, `usage-after.json`, `cost-diff.json`, SHA và thời điểm sau drain | UNRUN | Cùng key riêng/khoảng chạy, đủ mọi request; không gọi usage từ việc điền docs |
+| Sai lệch điều kiện/đoạn thiếu/đổi bản hoặc thiết bị trong buổi | UNRUN | Ghi mốc/nguyên nhân/ảnh hưởng; không tự điều chỉnh số cho đẹp |
+
+**Hai nguồn báo cáo không thay nhau:** `bench/owner_turns.py` vẫn **schema 2** cho mốc/tiền; `bench/owner_content.py` là **schema 1 riêng** cho nội dung. Ghép bằng **SID + turn + hash nguồn**, không ghép theo thứ tự hoặc lấy cờ `confirmed` thay việc kiểm setup. Reader lập phiếu; **người duyệt chấm nghĩa tại máy**, keyword không tự PASS/FAIL. Báo cáo nội dung không chứa text hội thoại; mọi nguồn riêng tư/quyết định chấm chỉ ở máy, quyền 0600, không commit.
+
+### 8.2. Hiệu chỉnh và độ trễ buổi bù
+
+| Số/điều kiện cần ghi | Kết quả | Nguồn |
+|---|---|---|
+| `device_roundtrip_ms`, thời điểm đo, điều kiện khớp phiên | UNRUN | `calibration.json`; thiếu/khác điều kiện giữ thiếu, không gán 0 |
+| Số click yêu cầu/nhận hợp lệ, trung vị, spread/stddev/MAD | UNRUN | JSON đo thật theo README bản chạy; không chọn một mẫu đẹp hoặc trộn các lần bấm |
+| Ping/căn giờ và `clock_sync_uncertainty_ms` | UNRUN | Trang và parser mốc, đúng SID/thiết bị |
+| Số lượt thường có tiếng/có đủ mốc/đo thật/ước tính/thiếu | UNRUN | Báo cáo schema 2 và nhãn thẻ đã xác nhận |
+| Lượt thường: L-21 p50 / p90 / max; số lượt >6 giây | UNRUN | `playback_start_ms − turn_final_ms + device_roundtrip_ms`; không dùng raw final→playback thay phép đo |
+| Lượt thường: số từ `speech_end_ms`, p50 / p90 / max | UNRUN | Mốc tham khảo riêng, không trừ cửa sổ chờ khỏi L-21 |
+| Hai lượt nghĩ kỹ: L-21 từng lượt và số >10 giây | UNRUN | Nhóm phụ `think_ky`/`think_ki`, model thật; không trộn với lượt thường |
+| Lượt mất/cắt câu, không phát, bị bỏ, UNMARKED/xung đột | UNRUN | Giữ mọi lượt và nguyên nhân; thiếu số không coi là không lỗi |
+
+### 8.3. Ba mươi thẻ chính — chưa chấm
+
+Mỗi hàng cần gắn **kind=card**, mã buổi/thẻ/attempt/marker, đúng SID/turn và nguồn chấm. Nội dung chấm theo **đúng thẻ** của `owner-turns.csv` (ảnh/ảnh trước/setup/con trỏ), tách lỗi **(a) STT, (b) cung cấp/mất câu, (c) model/prompt**. Thiếu nhãn/setup/câu trọn thì giữ chưa chấm, không tự FAIL nội dung hoặc cộng đủ mẫu. Hỏi lại giữ mọi attempt/tiền; người duyệt chọn bản theo nguồn đã xác nhận, không tự lấy câu đẹp nhất.
+
+| Thẻ | SID/turn; attempt/marker | STT, setup, câu trọn | Chấm nghĩa/critical, nguồn | L-21, ms; measured/estimated | Nguyên nhân/thiếu bằng chứng |
+|---|---|---|---|---|---|
+| R1-A | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-B | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-C | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-D | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-E | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-F | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-G | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-H | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-I | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R1-J | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-A | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-B | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-C | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-D | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-E | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-F | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-G | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-H | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-I | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R2-J | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-A | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-B | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-C | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-D | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-E | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-F | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-G | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-H | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-I | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+| R3-J | UNRUN | UNRUN | UNRUN | UNRUN | UNRUN |
+
+| Tổng hợp 30 thẻ, đúng phạm vi buổi bù | Kết quả |
+|---|---|
+| Đã hỏi / nhãn hợp lệ / đủ nguồn để chấm / chưa chấm | UNRUN |
+| Đúng / sai / critical / INVALID_SETUP / AMBIGUOUS | UNRUN |
+| UNMARKED / xung đột / marker hoặc attempt dùng lại | UNRUN |
+| Lượt bị bỏ / hỏi lại và các attempt đã giữ | UNRUN |
+
+### 8.4. Năm lượt phụ — tách khỏi 30 thẻ
+
+**kind=auxiliary, card_id=null**; giữ `auxiliary_id`, run/attempt/marker và SID/turn. Không dùng rubric 30 thẻ để chấm phụ hoặc cộng phụ vào số thẻ chính. Nhãn nghĩ kỹ không tự chọn model; lời nói/model thực vẫn phải kiểm. Câu đầu con trỏ tại X là thẻ chính R1-C; hai lượt phụ mới là Y và X trở lại.
+
+| `auxiliary_id` | Mục đích/đích đúng kịch bản | SID/turn; attempt/marker | Kết quả thao tác/nội dung, nguồn | L-21 hoặc mốc dừng, ms | Trạng thái/thiếu bằng chứng |
+|---|---|---|---|---|---|
+| `cursor_y` | Con trỏ sang Y = Bắt đầu | UNRUN | UNRUN | UNRUN | UNRUN |
+| `cursor_x_return` | Con trỏ trở lại X = Tạm dừng nhìn | UNRUN | UNRUN | UNRUN | UNRUN |
+| `think_ky` | Nói “nghĩ kỹ”, kiểm model và độ trễ riêng | UNRUN | UNRUN | UNRUN | UNRUN |
+| `think_ki` | Nói “nghĩ kĩ”, kiểm model và độ trễ riêng | UNRUN | UNRUN | UNRUN | UNRUN |
+| `cancel` | Câu hỏi phụ để thử Hủy/Esc, giữ phiên | UNRUN | UNRUN | UNRUN | UNRUN |
+
+| Điều khiển/riêng tư ngoài bảng thẻ | Kết quả | Nguồn/mốc |
+|---|---|---|
+| Tạm dừng/tiếp tục nghe và nhìn, không gửi sai quyền | UNRUN | UNRUN |
+| Bỏ nhãn/ACK, nhãn dùng một lần, STT bỏ lượt rồi xác nhận mới | UNRUN | UNRUN |
+| Nối lại/phiên mới không hồi sinh nhãn chờ | UNRUN | UNRUN |
+| Hủy/Esc giữ phiên; Dừng phiên dừng nghe/nhìn/phát/chia sẻ, chặn gọi mới | UNRUN | UNRUN |
+| Câu riêng tư TTS đúng chuỗi thật; JSON chỉ chép khi chủ dự án bấm | UNRUN | UNRUN |
+
+### 8.5. Tiền buổi bù — giữ đủ unknown theo L-51
+
+| Số cần báo | Kết quả | Nguồn/phạm vi |
+|---|---|---|
+| Khoảng đối soát, key riêng, request ngoài phạm vi và thời điểm sau drain | UNRUN | Snapshot trước/sau và log; không lấy giờ chụp usage làm thời lượng hỏi đáp |
+| `shop_delta_vnd` | UNRUN | `cost-diff.json` từ snapshot buổi này |
+| `ledger_delta_vnd` và phần đã biết/chưa xác định | UNRUN | Đủ LLM/TTS/bản bỏ/hedge/thử lại và khoản giữ chỗ |
+| Tiền/số request unknown tổng, từng ID/trace có nguồn | UNRUN | Ledger và trace đúng khoảng, không chỉ đếm cờ unknown của parser |
+| `diff_pct` có dấu / trị tuyệt đối / `within_10pct` | UNRUN | Tổng ledger **gồm unknown**, shop delta phải >0, cùng phạm vi |
+| Chênh trên trang/CSV với số gốc, làm tròn | UNRUN | UI/CSV/ledger; không cộng các ô đã làm tròn |
+| Unknown đã có usage về muộn / còn giữ chỗ sau drain | UNRUN | Giữ dấu vết đối soát và thời điểm; không tự chốt 0đ |
+| T5.85 bật/tắt và ảnh hưởng quan sát được đến unknown/trễ | UNRUN | Cấu hình đã ghi mục 8.1 và trace thực; không suy hiệu quả từ cờ bật |
+| Kết luận G2-03 buổi bù | UNRUN | Giữ luật lệch ≤10% và trần ngày tính khoản giữ chỗ |
+
+**Chi tiết unknown theo lý do:** điền đúng mã/lý do trong ledger/trace của bản chạy, thêm hàng khi có lý do mới. Không tự quy mọi khoản thiếu usage thành header_timeout; không lấy lý do bỏ đáp án như hedge_lost làm bằng chứng request miễn phí. Bảng trống không có nghĩa tổng unknown bằng 0. Các dòng sau là chỗ chờ dữ liệu, chưa khẳng định có loại lỗi nào xảy ra.
+
+| Lý do/nhóm unknown theo nguồn | Số request | Số tiền, đ | UUID/trace, đã đọc nốt/chưa có usage và nguồn đối soát |
+|---|---|---|---|
+| UNRUN | UNRUN | UNRUN | UNRUN |
+
+Lý do request thiếu số tiền khác với lý do ngừng giao câu trả lời; nếu nguồn có cả hai thì giữ riêng. Không bỏ khoản chưa xác định khỏi phép chấm, không thay tổng bằng riêng phần known để đạt; khoản đối soát lại phải có bằng chứng, không sửa raw buổi cũ. Tiền mọi lượt phụ/hỏi lại/bị bỏ vẫn nằm trong tổng buổi và trần ngày.
+
+### 8.6. Kết luận riêng buổi bù
+
+| Cổng | Kết quả buổi bù | Nguồn/điều kiện cần đủ |
+|---|---|---|
+| G2-01 | UNRUN | Đủ thời lượng/lượt liên tục, không rớt/treo/mất câu/restart tay; không cộng phiên ngắn tùy ý |
+| G2-02 | UNRUN | L-21 trên thiết bị thật/điều kiện hợp lệ; lượt thường và nghĩ kỹ riêng, giữ lượt chậm/thiếu |
+| G2-03 | UNRUN | Đối soát ≤10% gồm unknown theo L-51, đúng cửa sổ sau drain |
+| G2-04 — hỏi đáp buổi bù | UNRUN | Bảng 30 thẻ và quyết định chấm nghĩa có nguồn; không thay bộ 20 hướng dẫn/10 giới hạn bằng 30 thẻ này |
+| G2-05 | UNRUN | Cửa sổ viewer, con trỏ X→Y→X/khung mới, điều khiển/chữ/tiền/riêng tư thật |
+| Kết luận toàn G2 sau đối chiếu buổi cũ và bù | UNRUN | Giữ WER mục 2, đúng phạm vi từng phép thử, không ghép câu đẹp của nhiều buổi |
+| Người chấm / la-lead rà / chủ dự án xác nhận, lúc nào | UNRUN | Chưa xác nhận từ việc chỉ có file, ACK hoặc test fixture |
+| Phần còn thiếu, lỗi cần sửa và lần đo tiếp | UNRUN | Không tự bật GĐ3–4 hoặc cấp GO từ báo cáo |
+
+**Khung buổi bù chỉ là docs, 0đ:** chưa đọc hội thoại thật, chạy parser/reader, chụp usage hoặc mở app/thiết bị/trình duyệt/API từ lần soạn này. T5.85 để UNRUN cho tới khi ghi cấu hình hiệu lực lúc chạy; T5.83 vẫn chờ hash triển khai/kiểm trước khi bỏ nhãn nháp.
