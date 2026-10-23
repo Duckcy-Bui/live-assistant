@@ -337,3 +337,4 @@
 - 17:07 L-53 chủ dự án duyệt UI → giao T5.91 frontend (chính, nhánh la-ui), T5.92 voice (Cài đặt) + T5.93 (Nghe thử), T5.94 brain (thu gọn nổi, WS phụ), T5.95 po (ui-copy), T5.96 qa (test UI).
 - 17:09 gộp po g2-retake d748356 → b771332.
 - 17:09 T5.94 contract duyệt: role=mini + token RAM từ welcome, lệnh listen/vision toggle + interrupt, preview ≤160 ký tự là prefix câu đầu.
+- 17:10 chốt T5.91 M0 (be4c1fb): font tự host, 0.85rem, luôn tối, chữ 'Gửi', Cài đặt panel cùng trang, trần tiền chỉ hiển thị, thu gọn = BroadcastChannel (bỏ WS phụ của brain).
