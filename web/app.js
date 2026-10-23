@@ -1168,10 +1168,10 @@ const ketNoi = new KetNoi({
         dem.xong++;
         bangTien.xongLuot(m.turn);
         // T5.57: nguồn của lượt vừa xong; lượt thường (không có trường nguồn) xoá dấu cũ, không mang sang.
-        const daThu = nguonDangThu?.turn === m.turn;
-        if (daThu) nguonDangThu = null;
-        nguonCuoi = 'answered_provider_is_fallback' in m
-          ? { answeredFallback: m.answered_provider_is_fallback === true, tried: daThu,
+        if (nguonDangThu?.turn === m.turn) nguonDangThu = null;
+        // "Đã thử" theo fallback_tried của lượt (la-brain 279e220), không suy từ notice (bị giới hạn 1 lần/60 s).
+        nguonCuoi = 'answered_provider_is_fallback' in m || 'fallback_tried' in m
+          ? { answeredFallback: m.answered_provider_is_fallback === true, tried: m.fallback_tried === true,
             answered: typeof m.answered_provider === 'string', name: null }
           : null;
         veModel();

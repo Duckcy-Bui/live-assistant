@@ -37,7 +37,7 @@ export function chuModel(dangDung, cuoi, ten = () => null) {
 
 // T5.57, ui-copy 23: câu bổ sung về nguồn trả lời dự phòng trong mục Model, theo lượt thực tế (không đổi câu "Theo cài
 // đặt"). dangThu: {name} khi notice llm_provider_fallback của lượt đang chạy đã tới; cuoi: {answeredFallback,
-// tried (đã nhận notice của lượt), answered, name}. Brain chưa gửi tên nguồn được phép hiện (5cfd897), nên name hiện
+// tried (assistant_done.fallback_tried), answered, name}. Brain chưa gửi tên nguồn được phép hiện (5cfd897), nên name hiện
 // luôn null và dùng câu chung; không bao giờ hiện id nguồn hay tên giả.
 export function chuNguonDuPhong(dangThu, cuoi) {
   const ten = (x) => (typeof x?.name === 'string' && x.name ? x.name : null);
