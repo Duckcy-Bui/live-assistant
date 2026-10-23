@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-23T18:45:40+07:00",
+  "baseline": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+  "candidate": "4e08bce8160f419ab8d8906029805750cda21449",
+  "scope": "delta only; no broad pytest or smoke-mini rerun",
+  "environment": {
+    "headless": true,
+    "server_fake": true,
+    "cuda_visible_devices": "",
+    "api": false,
+    "usage_get": false,
+    "real_audio_devices": false,
+    "python_guard": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-run/guard/sitecustomize.py"
+  },
+  "runs": [
+    {
+      "name": "node-final",
+      "start": "2026-10-23T18:42:55+07:00",
+      "end": "2026-10-23T18:43:23+07:00",
+      "exit": 0,
+      "files": 22
+    },
+    {
+      "name": "ws",
+      "root_revision": "4e08bce8160f419ab8d8906029805750cda21449",
+      "start": "2026-10-23T18:43:23+07:00",
+      "end": "2026-10-23T18:45:07+07:00",
+      "port": 8781,
+      "exit": 0,
+      "timeout": false,
+      "group": 1003538,
+      "leftover_before_cleanup": [],
+      "group_cleanup_sigterm": false,
+      "leftover_after_cleanup": [],
+      "port_empty_after": true
+    },
+    {
+      "name": "a11y",
+      "root_revision": "4e08bce8160f419ab8d8906029805750cda21449",
+      "start": "2026-10-23T18:45:07+07:00",
+      "end": "2026-10-23T18:45:24+07:00",
+      "port": 8782,
+      "exit": 0,
+      "timeout": false,
+      "group": 1007533,
+      "leftover_before_cleanup": [],
+      "group_cleanup_sigterm": false,
+      "leftover_after_cleanup": [],
+      "port_empty_after": true
+    }
+  ],
+  "node_web": {
+    "pass": 160,
+    "fail": 0,
+    "duration_ms": 27610.756157
+  },
+  "smokes": {
+    "ws": {
+      "pass": 139,
+      "total": 139
+    },
+    "a11y": {
+      "pass": 27,
+      "total": 27
+    }
+  },
+  "classifier": {
+    "cases": [
+      {
+        "name": "allowed-connect",
+        "input": "error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws.",
+        "expected": "khong_noi_duoc",
+        "got": "khong_noi_duoc"
+      },
+      {
+        "name": "allowed-reload",
+        "input": "error: The connection to ws://127.0.0.1:8781/ws was interrupted while the page was loading.",
+        "expected": "ngat_khi_tai_trang",
+        "got": "ngat_khi_tai_trang"
+      },
+      {
+        "name": "other-port",
+        "input": "error: Firefox can't establish a connection to the server at ws://127.0.0.1:9999/ws.",
+        "expected": null,
+        "got": null
+      },
+      {
+        "name": "ws-other",
+        "input": "error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws-other.",
+        "expected": null,
+        "got": null
+      },
+      {
+        "name": "TypeError-containing-WS",
+        "input": "error: TypeError QA sentinel; error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws.",
+        "expected": null,
+        "got": null
+      },
+      {
+        "name": "other-host",
+        "input": "error: Firefox can't establish a connection to the server at ws://127x0x0x1:8781/ws.",
+        "expected": null,
+        "got": null
+      },
+      {
+        "name": "trailing-error",
+        "input": "error: The connection to ws://127.0.0.1:8781/ws was interrupted while the page was loading. TypeError QA sentinel",
+        "expected": null,
+        "got": null
+      },
+      {
+        "name": "plain-TypeError",
+        "input": "error: TypeError QA sentinel",
+        "expected": null,
+        "got": null
+      }
+    ],
+    "window": {
+      "remaining": [
+        "error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws.",
+        "error: old sentinel",
+        "error: Firefox can't establish a connection to the server at ws://127.0.0.1:9999/ws.",
+        "error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws-other.",
+        "error: TypeError QA sentinel; error: Firefox can't establish a connection to the server at ws://127.0.0.1:8781/ws."
+      ],
+      "ignored": [
+        {
+          "dong": "error: The connection to ws://127.0.0.1:8781/ws was interrupted while the page was loading.",
+          "lyDo": "ngat_khi_tai_trang",
+          "khoang": "intentional-reload-fixture"
+        }
+      ]
+    },
+    "ok": true
+  },
+  "r10": {
+    "ok": true,
+    "scope": "actual app tts_stop handler with fake Player/DOM; not acoustic proof",
+    "cases": [
+      {
+        "name": "correct-turn",
+        "expected": true,
+        "got": true,
+        "calls": [
+          "stop",
+          "check-playing",
+          "render-status",
+          "broadcast"
+        ]
+      },
+      {
+        "name": "wrong-turn",
+        "expected": false,
+        "got": false,
+        "calls": [
+          "stop"
+        ]
+      },
+      {
+        "name": "preview",
+        "expected": false,
+        "got": false,
+        "calls": [
+          "stop",
+          "render-status",
+          "broadcast"
+        ]
+      },
+      {
+        "name": "barge-disabled",
+        "expected": false,
+        "got": false,
+        "calls": [
+          "stop"
+        ]
+      },
+      {
+        "name": "cancel",
+        "expected": false,
+        "got": false,
+        "calls": [
+          "stop"
+        ]
+      },
+      {
+        "name": "still-playing",
+        "expected": false,
+        "got": false,
+        "calls": [
+          "stop",
+          "check-playing"
+        ]
+      }
+    ]
+  },
+  "a11y_hook_lines": [
+    "ĐẠT   UI L-53 (đầu trang): vùng bấm ≥ 44 px, tên/aria-label, ID, trạng thái có chữ",
+    "ĐẠT   UI L-53 (đầu trang): Tab tới đủ nút chính đang dùng được (4 nút)",
+    "ĐẠT   UI L-53 (đầu trang): Shift+Tab tới đủ nút chính đang dùng được (4 nút)",
+    "ĐẠT   UI L-53 (phiên đang chạy): vùng bấm ≥ 44 px, tên/aria-label, ID, trạng thái có chữ",
+    "ĐẠT   UI L-53 (phiên đang chạy): Tab tới đủ nút chính đang dùng được (10 nút)",
+    "ĐẠT   UI L-53 (phiên đang chạy): Shift+Tab tới đủ nút chính đang dùng được (10 nút)"
+  ],
+  "ws_console_result": [
+    "ĐẠT   không có lỗi/cảnh báo trong console trang"
+  ],
+  "source_sha256": {
+    "web/app.js": "39f7a883481a0aa5c92435c1367d9b1babf9c2a200b516af43c995b9d54691ad",
+    "web/player.js": "b7e87a8b2bd2c4322f92ef6ae0f5cc65d913dc055202c37169ae099b2c8b3d62",
+    "web/so-giay.js": "93f91b6cfbd2f616e14e328aaf0af5f87068e5dea8484dd17d9a316973bae4e1",
+    "web/tests/ws-loi-loc.mjs": "0d9347f1f90b7ec8ad4b76c622eed84bcbcb05f5ac9aef0de95a4c020480034f",
+    "web/tests/ws-loi-loc.test.mjs": "a7d7cb836cd31ce054f0e70420e0d32282afdf8e6b45531f14dbaa4e6d5dc6ec",
+    "web/tests/smoke-ws-firefox.mjs": "3ac7a1c74efded3b975c5b4b3afc42103b734dc08b1e92bcc3294711527fc305",
+    "web/tests/smoke-a11y-firefox.mjs": "fb8ce5c9ea90262abcdcddf8933935e350f59c554d8b89211efec99a8721b2bd",
+    "bench/ui_redesign_a11y.mjs": "7807612a14414a1b62747cc714888ee64ec168a536e7a594d498ca405f027a00"
+  },
+  "raw_evidence": [
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/run_checks.py",
+      "sha256": "d5e71f6bcc68fc4cafcd60efa5784a6123ab3c1e2c76ce34b98fc6babd397f12"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/classifier-probe.mjs",
+      "sha256": "91f11c8384f9df6cf74e512f269030f1c09b1614d52a288ca18899c5f7a06498"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/classifier-probe.json",
+      "sha256": "71f993a36c779fa5f5d9dac9d8ec43725e08bac69f807c16e31126438336d8ee"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/r10-probe.mjs",
+      "sha256": "4b2c28813d3962565ee1bb9c1db3c44ec4764a80e95cf68f4207be2ae7a376ab"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/r10-probe.json",
+      "sha256": "0add7c7899160f3b8acedd470793929a181355d4692348f1459da83a5da43515"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/node-final.log",
+      "sha256": "564af55aa7ee57b7cf653b6776e13c9a858b3f507ee1d3567fbeba96715c2a55"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/ws-final.log",
+      "sha256": "fc82754454bcb79c46160bcab397b0a66f78d471e14ef01d7b43f9181f9a3941"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/a11y-final.log",
+      "sha256": "fb30c126badaa608cac7097e2e9745b84381faad216ea4c904eb6711eaf680ca"
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/premerge-t597-fix-run/smoke-final-results.json",
+      "sha256": "7d57d7e009828b843712699a79b0f83392500daa77f5deaae35140a18341d89c"
+    }
+  ],
+  "candidate_tracked_clean": true
+}
