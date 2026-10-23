@@ -590,3 +590,4 @@
 - 23:29 watchdog: voice dùng máy (không hết quota); frontend giao A3 UI Compose + nối module voice.
 - 23:32 chủ dự án rút A06, đi ngủ: 'cứ thế làm tiếp'. Qua đêm: không adb/A06, không API trả tiền, team làm offline; lead báo cáo sáng.
 - 23:32 voice A2 lần 3 (23:27–23:31): EXTRA_AUDIO_SOURCE CÓ chạy (27/33 nghe thấy), onResults rỗng; WER tạm trên partial 0,344 (trung vị 0,25), lỗi từ kỹ thuật; trễ chốt p50 1584 ms; nút 4 chạy chồng (2 phiên Activity, có thể do lead am start) → chỉ s1 WER 0,45. voice sửa (a) offline; đọc lại 5 câu sáng mai.
+- 23:32 voice: truc-tiep jsonl đã kéo về 23:31; đang sửa A2 (a) offline.

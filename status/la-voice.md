@@ -334,3 +334,5 @@
 - 23:26 A2 sửa 831549a (recognizer dùng lại, log, đọc trực tiếp). Chờ lượt máy.
 - 23:27 la-frontend trả A06 23:26; A2 voice 831549a đã vào la-android 01ab151. Chờ lead cài + GO lượt voice.
 - 23:27 A06: BẮT ĐẦU lượt voice (APK la-android 01ab151 lead cài).
+- 23:32 A06: XONG lượt voice 23:27:55–23:31:34 (adb mất kết nối lúc 23:32). Kết quả ở la-android-voice/android/a2-ket-qua (không commit).
+- 23:32 ĐÊM: không A06/adb, không API, không GPU. truc-tiep-20261023-233019.jsonl ĐÃ kéo về (la-android-voice/android/a2-ket-qua, không commit): chỉ s1 có chữ (WER 0,45), s0/s2/s3/s4 busy do chạy chồng nút 2. Bộ câu: 27/33 nghe thấy tiếng, final rỗng, WER trên partial_last 0,344. Đang làm offline: sửa A2 (nguồn chữ final/partial, chặn chạy chồng).
