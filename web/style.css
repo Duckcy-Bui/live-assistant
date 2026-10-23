@@ -44,6 +44,27 @@ body {
   font: 16px/1.5 var(--chu-font);   /* T5.31: chữ cơ bản 16px; chữ phụ không dưới 0.85rem (13.6px) */
 }
 header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+/* T5.91 M2: bố cục phiên chính theo artboard 1 */
+.dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.dau-ten { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dau .ghi-chu { margin: 0; }
+.logo { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--nghe-nen); color: var(--nhan); display: flex; align-items: center; justify-content: center; }
+main > .khoi, main > details.khoi, main > section { margin-bottom: 16px; }
+.hai-cot { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+.cot-chinh { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cot-phu { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cot-chinh > .khoi { display: flex; flex-direction: column; min-height: 420px; }
+.cot-chinh #form-chu { margin-top: auto; }
+/* Dải trạng thái: mỗi mục một ô; nhãn trên, giá trị dưới */
+.den > span:not(.ghi-chu):not(.canh-bao-tien) { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; background: var(--o); border: 1px solid var(--vien-nhat); border-radius: 12px; padding: 10px 14px; }
+.den > span > b { font-size: 0.85rem; margin: 0; }
+.den > span > span { font-weight: 600; }
+/* Lưới nút điều khiển: 2 cột; nhãn chọn hồ sơ và ô tai nghe chiếm cả hàng */
+#vung-dieu-khien > .nut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#vung-dieu-khien > .nut > .ngan { display: none; }
+#vung-dieu-khien > .nut > label { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+#vung-dieu-khien > .nut > label select { flex: 1; min-width: 0; }
+#vung-dieu-khien > .nut > button { min-height: 48px; }
 header small { color: var(--phu); font-weight: normal; font-size: 0.9rem; }
 .ghi-chu { color: var(--phu); margin: 0 0 16px; }
 .luoi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
@@ -84,18 +105,21 @@ figcaption { color: var(--phu); font-size: 0.85rem; margin-top: 4px; }
   border-radius: 10px;
   white-space: pre-wrap;
 }
-body > .khoi { margin-bottom: 16px; }
 .den { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .den b { color: var(--phu); font-weight: normal; margin-right: 4px; }
 .ngan { flex-basis: 100%; height: 0; }
 .thong-bao { margin: 0; min-height: 1.4em; color: var(--nhan); }
 label select { font: inherit; margin-left: 4px; }
-#hoi-thoai { list-style: none; margin: 0 0 12px; padding: 0; max-height: 360px; overflow: auto; }
-#hoi-thoai li { padding: 6px 0; border-bottom: 1px solid var(--vien); overflow-wrap: anywhere; }
+#hoi-thoai { list-style: none; margin: 0 0 12px; padding: 0; max-height: 60vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+/* Bong bóng: người dùng bên phải, trợ lý bên trái (artboard 1) */
+#hoi-thoai li { padding: 10px 14px; overflow-wrap: anywhere; line-height: 1.55; max-width: 80%; }
+#hoi-thoai li.user { align-self: flex-end; max-width: 72%; background: var(--tin-user); border-radius: 14px 14px 4px 14px; }
+#hoi-thoai li.assistant { align-self: flex-start; background: var(--o); border: 1px solid var(--vien-nhat); border-radius: 14px 14px 14px 4px; }
 #hoi-thoai li b { color: var(--phu); font-weight: normal; }
 #hoi-thoai li.assistant span { color: var(--chu); }
 #hoi-thoai li .tam { color: var(--phu); font-style: italic; }
-#hoi-thoai li.vach { text-align: center; color: var(--phu); font-size: 0.85rem; }
+#hoi-thoai li.vach { align-self: stretch; max-width: none; text-align: center; color: var(--phu); font-size: 0.85rem; padding: 4px 0; }
+#hoi-thoai li b { display: block; font-size: 0.85rem; }
 #form-chu { display: flex; gap: 8px; }
 #o-chu { flex: 1; min-width: 0; font: inherit; min-height: 44px; padding: 0 14px; border: 1px solid var(--vien); border-radius: 10px; background: var(--nen); color: var(--chu); }
 details > summary { cursor: pointer; font-weight: 600; }

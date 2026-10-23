@@ -1416,6 +1416,16 @@ const ghiNho = taoGhiNho({
 
 // ---------- Cài đặt (T5.24, websocket.md 4.17) ----------
 const caiDat = taoCaiDat({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
+// T5.91: nút Cài đặt ở header mở panel #cai-dat trong cùng trang (lead 17:10: không đổi URL). Nút hiện theo panel:
+// settings.js bật/tắt #cai-dat.hidden khi máy chủ có/không có cài đặt.
+new MutationObserver(() => { $('btn-cai-dat').hidden = $('cai-dat').hidden; })
+  .observe($('cai-dat'), { attributes: true, attributeFilter: ['hidden'] });
+$('btn-cai-dat').onclick = () => {
+  const p = $('cai-dat');
+  p.open = true;
+  p.scrollIntoView({ block: 'start' });
+  p.querySelector('summary').focus();
+};
 // ---------- Nhật ký dùng thử (T5.65, websocket.md 4.19) ----------
 const dungThu = taoNhatKyDungThu({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
 

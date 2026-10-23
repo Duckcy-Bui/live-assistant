@@ -7,10 +7,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Live Assistant</h1>
-    <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ.</p>
-    <p id="che-do" class="ghi-chu"></p>
+  <header class="dau">
+    <div class="dau-ten">
+      <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v10"/><path d="M8 7v6"/><path d="M16 7v6"/><path d="M4 10v3"/><path d="M20 10v3"/><path d="M6 17c1.5 2 3.6 3 6 3s4.5-1 6-3"/></svg></span>
+      <div>
+        <h1>Live Assistant</h1>
+        <p class="ghi-chu">Trợ lý giọng nói tiếng Việt, cùng bạn xem cửa sổ đang chia sẻ.</p>
+        <p id="che-do" class="ghi-chu"></p>
+      </div>
+    </div>
+    <button id="btn-cai-dat" type="button" hidden aria-controls="cai-dat">Cài đặt</button>
   </header>
   <main id="noi-dung">
 
@@ -41,58 +47,90 @@
     <span id="den-tran-tien" class="canh-bao-tien" hidden></span>
   </section>
 
-  <section class="khoi" id="vung-dieu-khien" aria-labelledby="tieu-de-dieu-khien">
-    <h2 id="tieu-de-dieu-khien" class="sr-only">Điều khiển</h2>
-    <div class="nut">
-      <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
-      <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bấm Bắt đầu để mở lại.">Dừng phiên</button>
-      <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng.">Hủy câu trả lời</button>
-      <span class="ngan"></span>
-      <button id="btn-chia-se" title="Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.">Chia sẻ cửa sổ</button>
-      <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
-      <button id="btn-kiem-con-tro" type="button" disabled title="Di chuột trong cửa sổ đang chia sẻ để kiểm hình có con trỏ không. Phép kiểm chạy trong trang, không gửi thêm hình để kiểm.">Kiểm con trỏ</button>
-      <button id="btn-tam-nhin" disabled title="Ngừng lấy và gửi hình mới.">Tạm dừng nhìn</button>
-      <button id="btn-tam-nghe" disabled title="Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại.">Tạm dừng nghe</button>
-      <label title="Chọn cách trợ lý hỗ trợ bạn. Đổi hồ sơ để tập trung vào việc đang làm.">Hồ sơ việc <select id="ho-so"></select></label>
-      <button id="btn-quan-sat" type="button" hidden title="Khi cửa sổ đổi, có thể gửi ảnh để gợi ý; vẫn tính tiền dù trợ lý im lặng. Nút này không tự bật nhìn, micro hoặc mở rộng nguồn chia sẻ.">Tự quan sát: Tắt</button>
-      <label title="Bật khi nghe bằng tai nghe: trợ lý nghe cả lúc đang nói để bạn nói chen. Dùng loa thì để tắt, tránh trợ lý tự nghe tiếng mình."><input type="checkbox" id="tai-nghe"> Tôi đang dùng tai nghe</label>
+  <div class="hai-cot">
+    <div class="cot-chinh">
+      <section class="khoi">
+        <h2>Hội thoại</h2>
+        <p class="ghi-chu">Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng.</p>
+        <ol id="hoi-thoai" aria-label="Các lượt hội thoại"></ol>
+        <div id="doc-hoi-thoai" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <form id="form-chu">
+          <label for="o-chu" class="sr-only">Gõ câu hỏi</label>
+          <input id="o-chu" type="text" maxlength="4000" placeholder="Hoặc gõ câu hỏi rồi Enter" disabled>
+          <button id="btn-gui-chu" disabled>Gửi</button>
+        </form>
+      </section>
     </div>
-    <p id="dem-nguoc" class="dem-nguoc" hidden>
-      <span id="dem-nguoc-chu"></span>
-      <button id="btn-gui-ngay-luot" type="button" title="Gửi câu hỏi đang chờ. Có thể bấm vào chỗ trống trên trang rồi nhấn Enter/Space, hoặc nói “xong”/“hết” ở cuối câu.">Gửi ngay</button>
-    </p>
-    <p id="soan-nen" class="ghi-chu" role="status" hidden></p>
-    <p id="quan-sat-chu" class="ghi-chu" role="status" hidden></p>
-    <p id="con-tro-chu" class="ghi-chu" role="status" hidden></p>
-    <p id="nhac-nguon" class="canh-bao-nguon" role="status" hidden></p>
-    <div id="muc-thu" class="nhac-muc-thu" role="status" hidden>
-      <p id="muc-thu-chu"></p>
-      <pre><code id="muc-thu-lenh"></code></pre>
-      <p id="muc-thu-ghi-chu" class="ghi-chu"></p>
+    <div class="cot-phu">
+      <section class="khoi" id="vung-dieu-khien" aria-labelledby="tieu-de-dieu-khien">
+        <h2 id="tieu-de-dieu-khien">Điều khiển</h2>
+        <div class="nut">
+          <button id="btn-bat-dau" title="Bật nghe liên tục; hình chỉ được dùng khi bạn đã chia sẻ và cho phép.">Bắt đầu</button>
+          <button id="btn-dung-phien" disabled title="Dừng nghe, nhìn và lời đang phát; chặn cuộc gọi mới. Tiền đã phát sinh vẫn được tính. Bấm Bắt đầu để mở lại.">Dừng phiên</button>
+          <button id="btn-dung-tra-loi" disabled title="Dừng lời cũ và hủy lượt đang chạy; giữ phiên để bạn hỏi câu mới. Phím Esc có cùng tác dụng.">Hủy câu trả lời</button>
+          <span class="ngan"></span>
+          <button id="btn-chia-se" title="Bạn chọn cửa sổ hoặc màn hình trong hộp thoại của Firefox.">Chia sẻ cửa sổ</button>
+          <button id="btn-dung-chia-se" disabled>Dừng chia sẻ</button>
+          <button id="btn-kiem-con-tro" type="button" disabled title="Di chuột trong cửa sổ đang chia sẻ để kiểm hình có con trỏ không. Phép kiểm chạy trong trang, không gửi thêm hình để kiểm.">Kiểm con trỏ</button>
+          <button id="btn-tam-nhin" disabled title="Ngừng lấy và gửi hình mới.">Tạm dừng nhìn</button>
+          <button id="btn-tam-nghe" disabled title="Không nhận lời nói mới. Bấm “Tiếp tục nghe” để bật lại.">Tạm dừng nghe</button>
+          <label title="Chọn cách trợ lý hỗ trợ bạn. Đổi hồ sơ để tập trung vào việc đang làm.">Hồ sơ việc <select id="ho-so"></select></label>
+          <button id="btn-quan-sat" type="button" hidden title="Khi cửa sổ đổi, có thể gửi ảnh để gợi ý; vẫn tính tiền dù trợ lý im lặng. Nút này không tự bật nhìn, micro hoặc mở rộng nguồn chia sẻ.">Tự quan sát: Tắt</button>
+          <label title="Bật khi nghe bằng tai nghe: trợ lý nghe cả lúc đang nói để bạn nói chen. Dùng loa thì để tắt, tránh trợ lý tự nghe tiếng mình."><input type="checkbox" id="tai-nghe"> Tôi đang dùng tai nghe</label>
+        </div>
+        <p id="dem-nguoc" class="dem-nguoc" hidden>
+          <span id="dem-nguoc-chu"></span>
+          <button id="btn-gui-ngay-luot" type="button" title="Gửi câu hỏi đang chờ. Có thể bấm vào chỗ trống trên trang rồi nhấn Enter/Space, hoặc nói “xong”/“hết” ở cuối câu.">Gửi ngay</button>
+        </p>
+        <p id="soan-nen" class="ghi-chu" role="status" hidden></p>
+        <p id="quan-sat-chu" class="ghi-chu" role="status" hidden></p>
+        <p id="con-tro-chu" class="ghi-chu" role="status" hidden></p>
+        <p id="nhac-nguon" class="canh-bao-nguon" role="status" hidden></p>
+        <div id="muc-thu" class="nhac-muc-thu" role="status" hidden>
+          <p id="muc-thu-chu"></p>
+          <pre><code id="muc-thu-lenh"></code></pre>
+          <p id="muc-thu-ghi-chu" class="ghi-chu"></p>
+        </div>
+        <p id="thong-bao" class="thong-bao" role="status"></p>
+      </section>
+      <section id="the-g2" class="khoi" aria-labelledby="tieu-de-the-g2" hidden>
+        <h2 id="tieu-de-the-g2">Đánh dấu thẻ G2</h2>
+        <p class="ghi-chu">Chọn thẻ hoặc lượt phụ, bấm “Xác nhận thẻ”, chờ xác nhận rồi mới hỏi. Không đọc mã thẻ thành tiếng. Mỗi lần xác nhận chỉ gắn cho một câu hỏi.</p>
+        <p id="g2-ma-buoi" class="ghi-chu"></p>
+        <div class="nut">
+          <label for="g2-the">Thẻ hoặc lượt phụ</label>
+          <select id="g2-the"></select>
+          <button id="g2-xac-nhan" type="button" disabled>Xác nhận thẻ</button>
+          <button id="g2-bo-nhan" type="button" disabled title="Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên.">Bỏ nhãn</button>
+        </div>
+        <p id="g2-cau-tiep" class="g2-cau-tiep" role="status">Chưa đánh dấu</p>
+        <p id="g2-trang-thai" class="ghi-chu" role="status"></p>
+        <p id="g2-nguon" class="thong-bao" role="status" hidden></p>
+        <div class="nut">
+          <button id="g2-chep" type="button">Chép hội thoại (JSON)</button>
+        </div>
+        <p class="ghi-chu">Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ.</p>
+        <p id="g2-chep-chu" class="thong-bao" role="status"></p>
+        <textarea id="g2-ban-chep" readonly hidden rows="8" aria-label="Bản chép hội thoại (JSON)"></textarea>
+      </section>
+      <section id="khung-xem-truoc" class="khoi" aria-labelledby="tieu-de-xem-truoc">
+        <h2 id="tieu-de-xem-truoc">Màn hình đang chia sẻ</h2>
+        <figure>
+          <img id="xem-truoc" alt="Khung gửi gần nhất (chỉ giữ trong bộ nhớ trang)">
+          <figcaption>Khung gửi gần nhất. Chỉ nằm trong bộ nhớ trang, không lưu xuống đĩa.</figcaption>
+        </figure>
+      </section>
+      <details id="kiem-tb" class="khoi" open>
+        <summary>Kiểm micro và loa</summary>
+        <p class="ghi-chu">Vạch mức và âm thử được xử lý trong trang, không gọi dịch vụ đọc. Khi phiên bật và chưa tạm dừng nghe, lời nói vẫn có thể thành câu hỏi gửi tới trợ lý.</p>
+        <p>Micro: <span id="tb-mic">–</span></p>
+        <div class="vach-mic" id="tb-vach-mic" role="meter" aria-label="Mức micro" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="Chưa có số đo"><div id="tb-vach"></div><div id="tb-dinh"></div></div>
+        <p id="tb-mic-chu" class="ghi-chu" role="status"></p>
+        <p>Loa: <span id="tb-loa">–</span> <button id="btn-am-thu" type="button" title="Phát hai tiếng ngắn tạo trong trang, không gọi dịch vụ đọc.">Phát âm thử</button></p>
+        <p id="tb-loa-chu" class="ghi-chu" role="status"></p>
+      </details>
     </div>
-    <p id="thong-bao" class="thong-bao" role="status"></p>
-  </section>
-
-  <section id="the-g2" class="khoi" aria-labelledby="tieu-de-the-g2" hidden>
-    <h2 id="tieu-de-the-g2">Đánh dấu thẻ G2</h2>
-    <p class="ghi-chu">Chọn thẻ hoặc lượt phụ, bấm “Xác nhận thẻ”, chờ xác nhận rồi mới hỏi. Không đọc mã thẻ thành tiếng. Mỗi lần xác nhận chỉ gắn cho một câu hỏi.</p>
-    <p id="g2-ma-buoi" class="ghi-chu"></p>
-    <div class="nut">
-      <label for="g2-the">Thẻ hoặc lượt phụ</label>
-      <select id="g2-the"></select>
-      <button id="g2-xac-nhan" type="button" disabled>Xác nhận thẻ</button>
-      <button id="g2-bo-nhan" type="button" disabled title="Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên.">Bỏ nhãn</button>
-    </div>
-    <p id="g2-cau-tiep" class="g2-cau-tiep" role="status">Chưa đánh dấu</p>
-    <p id="g2-trang-thai" class="ghi-chu" role="status"></p>
-    <p id="g2-nguon" class="thong-bao" role="status" hidden></p>
-    <div class="nut">
-      <button id="g2-chep" type="button">Chép hội thoại (JSON)</button>
-    </div>
-    <p class="ghi-chu">Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ.</p>
-    <p id="g2-chep-chu" class="thong-bao" role="status"></p>
-    <textarea id="g2-ban-chep" readonly hidden rows="8" aria-label="Bản chép hội thoại (JSON)"></textarea>
-  </section>
+  </div>
 
   <section id="dung-thu" class="khoi" aria-labelledby="tieu-de-dung-thu" hidden>
     <h2 id="tieu-de-dung-thu">Nhật ký dùng thử</h2>
@@ -119,27 +157,7 @@
     <p id="dt-thong-bao" class="thong-bao" role="status"></p>
   </section>
 
-  <details id="kiem-tb" class="khoi" open>
-    <summary>Kiểm micro và loa</summary>
-    <p class="ghi-chu">Vạch mức và âm thử được xử lý trong trang, không gọi dịch vụ đọc. Khi phiên bật và chưa tạm dừng nghe, lời nói vẫn có thể thành câu hỏi gửi tới trợ lý.</p>
-    <p>Micro: <span id="tb-mic">–</span></p>
-    <div class="vach-mic" id="tb-vach-mic" role="meter" aria-label="Mức micro" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="Chưa có số đo"><div id="tb-vach"></div><div id="tb-dinh"></div></div>
-    <p id="tb-mic-chu" class="ghi-chu" role="status"></p>
-    <p>Loa: <span id="tb-loa">–</span> <button id="btn-am-thu" type="button" title="Phát hai tiếng ngắn tạo trong trang, không gọi dịch vụ đọc.">Phát âm thử</button></p>
-    <p id="tb-loa-chu" class="ghi-chu" role="status"></p>
-  </details>
 
-  <section class="khoi">
-    <h2>Hội thoại</h2>
-    <p class="ghi-chu">Lời nhận dạng có thể sai; hãy kiểm tra khi có tên hoặc số quan trọng.</p>
-    <ol id="hoi-thoai" aria-label="Các lượt hội thoại"></ol>
-    <div id="doc-hoi-thoai" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <form id="form-chu">
-      <label for="o-chu" class="sr-only">Gõ câu hỏi</label>
-      <input id="o-chu" type="text" maxlength="4000" placeholder="Hoặc gõ câu hỏi rồi Enter" disabled>
-      <button id="btn-gui-chu" disabled>Gửi</button>
-    </form>
-  </section>
 
   <section id="bang-tien" class="khoi">
     <h2>Chi phí từng lượt</h2>
@@ -251,10 +269,6 @@
           <dt>Dung lượng ảnh trung bình / lớn nhất</dt><dd id="mh-jpeg-tb">–</dd>
           <dt>Mức đổi gần nhất</dt><dd id="mh-doi">–</dd>
         </dl>
-        <figure>
-          <img id="xem-truoc" alt="Khung gửi gần nhất (chỉ giữ trong bộ nhớ trang)">
-          <figcaption>Khung gửi gần nhất. Chỉ nằm trong bộ nhớ trang, không lưu xuống đĩa.</figcaption>
-        </figure>
       </section>
       <section>
         <h2>Micro</h2>

@@ -141,6 +141,22 @@ try {
     && (await soDo()).dem.ttsNhan === ttsTruocAm && JSON.stringify((await soDo()).dem.ttsState) === ttsStateTruoc);
   await ngu(1200);
   ghi(`T5.26: micro gửi tiếp sau âm thử (${guiTruocAm} → ${(await soDo()).dem.audioGui})`, (await soDo()).dem.audioGui > guiTruocAm + 20);
+  // T5.91 M2: nút Cài đặt ở header hiện theo panel, bấm thì mở panel trong cùng trang (không đổi URL)
+  const urlTruoc = await chay('location.href');
+  await chay("document.getElementById('cai-dat').open = false; document.getElementById('btn-cai-dat').click(); true");
+  ghi('T5.91: nút Cài đặt ở header mở panel #cai-dat, không đổi URL',
+    await chay("!document.getElementById('btn-cai-dat').hidden && document.getElementById('cai-dat').open && document.activeElement === document.querySelector('#cai-dat > summary')")
+    && (await chay('location.href')) === urlTruoc);
+  // T5.91 M2: bố cục artboard 1: hội thoại bên trái, điều khiển/xem trước/micro bên phải khi màn đủ rộng
+  const boCuc = JSON.parse(await chay(`JSON.stringify((() => {
+    const r = (sel) => document.querySelector(sel).getBoundingClientRect();
+    return { rong: innerWidth, trai: r('.cot-chinh').left, phai: r('.cot-phu').left, trenTrai: r('.cot-chinh').top, trenPhai: r('.cot-phu').top,
+      xemTruoc: !!document.querySelector('.cot-phu #khung-xem-truoc #xem-truoc'), dieuKhien: !!document.querySelector('.cot-phu #vung-dieu-khien'),
+      micro: !!document.querySelector('.cot-phu #kiem-tb'), hoiThoai: !!document.querySelector('.cot-chinh #hoi-thoai') };
+  })())`));
+  ghi(`T5.91: bố cục hai cột (cửa sổ ${boCuc.rong}px: trái ${Math.round(boCuc.trai)}, phải ${Math.round(boCuc.phai)})`,
+    boCuc.xemTruoc && boCuc.dieuKhien && boCuc.micro && boCuc.hoiThoai
+    && (boCuc.rong < 900 ? boCuc.trenPhai > boCuc.trenTrai : boCuc.phai > boCuc.trai && Math.abs(boCuc.trenPhai - boCuc.trenTrai) < 2));
   // T5.24: Cài đặt qua /ws, lưu file tạm (0600), giữ máy thức bằng lệnh giả
   ghi('T5.24: mục Cài đặt hiện, giọng giả từ voice, tự quan sát/nhớ theo cấu hình',
     await chay("!document.getElementById('cai-dat').hidden && document.getElementById('cd-giong').options.length === 3 && document.getElementById('cd-quan-sat').textContent === 'Đã sẵn sàng. Dùng nút riêng để bật hoặc tắt.'"));
