@@ -373,3 +373,4 @@
 - 17:41 voice sửa T5.94 cd03211 (mini.css, SID, ack/dedup, hạn, câu đầu; 136 JS); qa kiểm lại.
 - 17:43 gộp po PROJECT-RULES L-51..53 ff003bf → c28b3cd.
 - 17:43 gộp qa review T5.94 8d72161 → 8fa1451.
+- 17:44 voice V1 544505d; giao voice chuẩn bị nhánh gộp T5.70 hook/replay/any_comma.
