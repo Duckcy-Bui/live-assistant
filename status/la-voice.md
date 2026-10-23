@@ -165,3 +165,4 @@
 - 2026-10-23 12:40 T5.42 GPU xong (9cd856f): onset→tts_stop p50 284/p90 364/max 376 ms; worker dừng p50 118 ms; GPU đã trả; đã báo la-lead
 - 2026-10-23 12:41 bắt đầu T5.58: đo câu đầu → TTS_OUT đầu (VieNeu) theo độ dài, lạnh/ấm; offline trước
 2026-10-23 12:49 T5.58: chạy first_audio_bench trên GPU (0đ, chỉ VieNeu, nhường GPU mỗi ca, trần 10 phút)
+2026-10-23 12:54 T5.58: lượt 1 (12:49) dừng sau 33 ca vì bộ kiểm nhường GPU bắt nhầm smoke --fake của la-frontend; chạy lượt 2 phần idle 60 s/ping/stream/leadin1

@@ -188,3 +188,4 @@
 - 12:50 gộp parser QA 3a4d30b; giao la-qa review chéo T5.56 health_report.
 - 12:52 T5.60 72a3dc6 chờ smoke trước khi gộp; báo qa về giới hạn DOM.
 - 12:52 gộp T5.59 fcea2f3 (spec nghiệm thu GĐ4, Q1–Q5 chờ chủ dự án); giao T5.61 frontend, T5.62 po.
+- 12:55 gộp T5.60 (smoke-ws 109/109, a11y 20/20).
