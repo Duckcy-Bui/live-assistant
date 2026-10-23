@@ -293,6 +293,59 @@ test('bản chép: schema 1, 5 trường, cùng dict acceptance cho user và ass
   assert.deepEqual(the.banChep().messages.filter((m) => m.turn === 2 && m.session_id === SID).map((m) => m.role), ['assistant']);
 });
 
+test('bản chép khi có lượt Hủy và lượt nói chen: đúng lượt, đúng nhãn, chữ assistant là phần đã nghe', () => {
+  // Gọi theo đúng thứ tự app.js nhận tin (websocket.md mục 4: ghép theo turn, không theo thứ tự đến).
+  const { the } = taoThu();
+  const huy = nhan({ kind: 'auxiliary', card_id: null, auxiliary_id: 'cancel', card_attempt_id: 'cancel-1', marker_id: 'm_h' });
+  const accA = nhan({ card_id: 'R1-A', card_attempt_id: 'R1-A-1', marker_id: 'm_a' });
+  const accB = nhan({ card_id: 'R1-B', card_attempt_id: 'R1-B-1', marker_id: 'm_b' });
+  // Lượt 3: lượt phụ "Thử Hủy câu trả lời". Hủy trước khi nghe được gì: assistant_done interrupted, text ''.
+  the.nhanLuot(SID, { turn: 3, acceptance: huy });
+  the.ghiUser(SID, 3, 'Nút lưu');                       // final sớm, rồi bản final sửa sau
+  the.ghiUser(SID, 3, 'Nút lưu ở đâu?');
+  the.ghiTroLy(SID, 3, '');
+  // Lượt 4 (thẻ R1-A) bị nói chen: user_text và card_turn của lượt 5 đến TRƯỚC assistant_done của lượt 4.
+  the.nhanLuot(SID, { turn: 4, acceptance: accA });
+  the.ghiUser(SID, 4, 'Lỗi này nói gì?');
+  the.nhanLuot(SID, { turn: 5, acceptance: accB });     // nói chen: nhãn R1-B vào lượt mới
+  the.ghiUser(SID, 5, 'Khoan, còn dòng thứ hai?');
+  the.ghiTroLy(SID, 4, 'Python chưa có');               // phần đã nghe trước khi bị ngắt
+  the.ghiTroLy(SID, 5, 'Dòng thứ hai là đường dẫn.');
+  // Lượt 6: không xác nhận lại, nói chen vào lượt 5 đã xong → UNMARKED.
+  the.ghiUser(SID, 6, 'Cảm ơn');
+  the.ghiTroLy(SID, 6, 'Không có gì.');
+
+  const b = the.banChep();
+  assert.deepEqual(b.messages.map((m) => [m.turn, m.role, m.text, m.acceptance?.marker_id ?? null]), [
+    [3, 'user', 'Nút lưu ở đâu?', 'm_h'], [3, 'assistant', '', 'm_h'],
+    [4, 'user', 'Lỗi này nói gì?', 'm_a'], [4, 'assistant', 'Python chưa có', 'm_a'],
+    [5, 'user', 'Khoan, còn dòng thứ hai?', 'm_b'], [5, 'assistant', 'Dòng thứ hai là đường dẫn.', 'm_b'],
+    [6, 'user', 'Cảm ơn', null], [6, 'assistant', 'Không có gì.', null],
+  ]);
+  assert.equal(b.messages[1].acceptance.auxiliary_id, 'cancel');
+  assert.equal(JSON.stringify(JSON.parse(JSON.stringify(b))), JSON.stringify(b));   // chép JSON giữ nguyên
+
+  // Nối lại: history mang lại cùng các lượt (có cờ interrupted) → không nhân đôi mục, nhãn giữ theo máy chủ.
+  the.napLichSu(SID, [
+    { turn: 4, role: 'user', text: 'Lỗi này nói gì?', acceptance: accA },
+    { turn: 4, role: 'assistant', text: 'Python chưa có', interrupted: true, acceptance: accA },
+    { turn: 5, role: 'user', text: 'Khoan, còn dòng thứ hai?', acceptance: accB },
+  ]);
+  assert.deepEqual(the.banChep(), b);
+
+  // Lượt nói chen bị bỏ (tiếng ồn, user_text dropped) trước khi có trả lời: không còn mục nào của lượt đó,
+  // các lượt khác không đổi, nhãn không dời sang lượt khác.
+  const { the: t2 } = taoThu();
+  t2.nhanLuot(SID, { turn: 4, acceptance: accA });
+  t2.ghiUser(SID, 4, 'Lỗi này nói gì?');
+  t2.nhanLuot(SID, { turn: 5, acceptance: accB });
+  t2.ghiUser(SID, 5, 'ừm');
+  t2.ghiTroLy(SID, 4, 'Python chưa có');
+  assert.equal(t2.boUser(SID, 5), true);
+  assert.deepEqual(t2.banChep().messages.map((m) => [m.turn, m.role, m.acceptance?.marker_id ?? null]),
+    [[4, 'user', 'm_a'], [4, 'assistant', 'm_a']]);
+});
+
 test('history lúc nối lại nạp chữ và nhãn máy chủ đã chụp', () => {
   const { the } = taoThu();
   the.napLichSu(SID, [
