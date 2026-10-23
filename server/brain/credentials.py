@@ -39,8 +39,8 @@ def validate_model_key_paths(value):
     return result
 
 
-def model_key_path(model, paths, fallback):
+def model_key_path(model, paths):
     if model in paths: return paths[model]
     for family in ('claude-haiku-5-5', 'claude-sonnet-5-5'):
         if model.startswith(family + '-') and family in paths: return paths[family]
-    return fallback
+    return SHOP_KEY_PATH

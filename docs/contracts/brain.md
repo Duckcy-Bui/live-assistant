@@ -249,7 +249,7 @@ Trả {'light_model'} nếu chấp nhận, set() nếu không dùng được; No
 Chỉ áp ở lượt mới: đổi đồng thời primary/hedge lượt thường; không thay heavy,
 revision/final/hedge đang chạy, policy chung hay phiên khác. Mỗi draft giữ snapshot.
 Runtime giữ model→giá và model→key, không thay một biến key toàn cục:
-H4.5/Sonnet → live-assistant.key; H5.5 → live-assistant-brain.key. Chỉ hai đường
+H4.5/Sonnet và model ngoài bảng → live-assistant.key; H5.5 → live-assistant-brain.key. Chỉ hai đường
 allowlist, cấm key cũ. TTS giữ key hiện tại. G2-03 chụp usage riêng từng key.
 Lỗi đọc key trước HTTP là key_unavailable (không raw OS/path), chốt0đ final và
 notice provider_error nói rõ thiếu khóa truy cập; không mở hedge vì lỗi này.

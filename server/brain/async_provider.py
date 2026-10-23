@@ -28,7 +28,7 @@ class AsyncProvider:
     def __init__(self, *, client=None, key_reader=None, timeout_factory=asyncio.timeout,
                  monotonic=time.monotonic, key_path=SHOP_KEY_PATH, model_requests=None, model_key_paths=None):
         self.key_path = brain_key_path(key_path)
-        self.model_key_paths = validate_model_key_paths(model_key_paths) if model_key_paths is not None else {}
+        self.model_key_paths = validate_model_key_paths({} if model_key_paths is None else model_key_paths)
         self.model_requests = validate_model_requests({} if model_requests is None else model_requests)
         self.client = client or httpx.AsyncClient(trust_env=False, follow_redirects=False,
                                                  timeout=httpx.Timeout(12), limits=httpx.Limits(max_connections=6))
@@ -50,7 +50,7 @@ class AsyncProvider:
             raise ProviderError("invalid_history")
         body["messages"] = [{"role": m["role"], "content": m["content"]} for m in history] + body["messages"]
         key = (self.key_reader() if self.key_reader is not None else
-               read_shop_key(model_key_path(model, self.model_key_paths, self.key_path)))
+               read_shop_key(model_key_path(model, self.model_key_paths)))
         headers = {"Authorization": "Bearer " + key, "anthropic-version": "2023-06-01",
                    "Accept": "text/event-stream"}
         start = self.monotonic()

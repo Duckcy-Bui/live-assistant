@@ -66,7 +66,7 @@ Chấp nhận dạng `~` hoặc đường dẫn tuyệt đối sau expanduser; t
 key_path lồng ở các mục khác vẫn chỉ cho key hiện tại (coral dùng nhóm cheap).
 Loader chỉ kiểm tên đường dẫn, không stat/mở file hoặc kiểm nội dung. Runtime
 truyền bảng model_key_paths tới AsyncProvider; model có entry dùng đúng key đó,
-model khác mới dùng brain.key_path; provider sync cũng nhận
+model ngoài bảng luôn dùng live-assistant.key, không dùng brain.key_path làm dự phòng; provider sync cũng nhận
 key_path với cùng allowlist. Đọc key đã chọn khi gọi, không tự thử key còn lại
 nếu file thiếu/rỗng/lỗi hoặc model không có kênh. Không ghi đường dẫn/nội dung key
 vào trace. Model mặc định trong config vẫn là Haiku4.5.

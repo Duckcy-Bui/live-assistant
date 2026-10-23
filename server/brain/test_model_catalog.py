@@ -97,6 +97,17 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(seen,['Bearer fixture-shop','Bearer fixture-brain','Bearer fixture-shop','Bearer fixture-brain'])
             self.assertEqual(p.key_path,Path(SHOP_KEY_PATH).expanduser())
 
+    async def test_unknown_models_use_shop_key_even_when_brain_default_is_max(self):
+        def response(req):
+            return httpx.Response(200,headers={'content-type':'text/event-stream'},content=b'data: {"type":"message_stop"}\n\n')
+        async with httpx.AsyncClient(transport=httpx.MockTransport(response)) as client:
+            for table in (None,MODEL_KEY_PATHS):
+                p=AsyncProvider(client=client,key_path=BRAIN_KEY_PATH,model_key_paths=table)
+                with patch('server.brain.async_provider.read_shop_key',return_value='fixture') as reader:
+                    for model in ('claude-haiku-4-5','claude-sonnet-4-5'):
+                        [e async for e in p.stream(model,'fixture')]
+                    self.assertEqual([c.args[0] for c in reader.call_args_list],[SHOP_KEY_PATH,SHOP_KEY_PATH])
+
     async def test_missing_key_settles_zero_final_no_http_no_hedge(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'server/brain') as folder:
             ledger=BudgetLedger(Path(folder)/'ledger');trace=[]
