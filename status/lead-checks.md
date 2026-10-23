@@ -385,3 +385,4 @@
 - 17:49 qa: T5.94 71a8909 ĐẠT (19 unit + 10 nhóm probe, remaining 0); gộp report 0a388ec.
 - 17:49 voice giao spike PiP/popup Firefox headless + smoke-mini (file mới).
 - 17:49 gộp po day_basis fe0686b + report mini 45b416d.
+- 17:51 watchdog: frontend M3 WIP 43cc91a (45 phút một lượt); giao qa quét helper trên la-ui, brain review diff server, po rà R01–R05.
