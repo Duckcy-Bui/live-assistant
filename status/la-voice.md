@@ -193,3 +193,5 @@
 2026-10-23 14:27 T5.82 xong (không sửa; bench thuộc la-qa): kiểm trang đo click, test DSP 6/6, tín hiệu giả 100 ms; lệnh một dòng cho chủ dự án; rủi ro click 8 ms yếu ở biên độ 0,02; đã báo la-lead và la-qa
 2026-10-23 14:29 chờ hash: la-qa (trang đo click) và la-frontend (sửa T5.76) để review bằng mô phỏng
 2026-10-23 14:29 bắt đầu kiểm lại T5.76 (la-frontend 274ccde 5cd4052 73a1f0c e329aa6)
+2026-10-23 14:34 kiểm lại T5.76 (đến e329aa6): 1 cao + 2 vừa đạt; con trỏ 2560/3840 nền tối 622/625, 574/576; đã báo la-lead và la-frontend
+2026-10-23 14:34 bắt đầu review trang đo click la-qa (main b9d968c) bằng mô phỏng findClick, không phát tiếng

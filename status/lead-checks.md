@@ -269,3 +269,5 @@
 - 14:29 T5.76 sửa review (274ccde, 5cd4052, 73a1f0c, e329aa6; JS 81, app 130); voice kiểm lại.
 - 14:30 chốt T5.81 đánh dấu thẻ (?do_g2=1) → frontend T5.83.
 - 14:30 chủ dự án tắt máy chủ (server_stop sạch, uptime 2526,6 s). Hết máy yên; frontend smoke la-post-g2 1fcb191.
+- 14:31 GO GPU frontend test_voice_that (la-post-g2); voice tránh GPU.
+- 14:34 gộp T5.82 calibration b9d968c (qa f6a3a62; qa gửi PLACEHOLDER lần 2, đã nhắc dùng git rev-parse).

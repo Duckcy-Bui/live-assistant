@@ -154,3 +154,4 @@
 2026-10-23 14:17 T5.76 xong: 6671527 (nhánh la-frontend-t5.76; JS 76, app 128).
 2026-10-23 14:22 T5.76 dấu nháy: f4e870f (JS 77; commit message ghi nhầm 78, đã báo lead).
 2026-10-23 14:29 T5.76 review la-voice: 274ccde 5cd4052 73a1f0c e329aa6 (JS 81).
+2026-10-23 14:34 la-post-g2 1fcb191: smoke-ws 109/109, a11y 20/20, pytest app (gồm voice_that, GPU 14:33:06–14:34:10) 142 pass.
