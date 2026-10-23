@@ -565,3 +565,4 @@
 - 22:38 watchdog báo voice/frontend hết quota: pane đang chạy (esc to interrupt), làm A2 → báo nhầm. Chờ chủ dự án đồng ý cài APK.
 - 22:40 L-59 toàn quyền A06 (giới hạn lead); cài hello cfb7c07 (aapt2: không quyền nguy hiểm) → Success, mở được.
 - 22:40 giao máy A06 cho voice chạy A2 giọng 40471fb (scripts lead đã đọc); frontend chờ.
+- 22:40 frontend A2 màn hình 536616c (MediaProjection 1 app, khung nổi, không INTERNET) → xếp lượt máy sau voice; cần chủ dự án bấm chọn app.
