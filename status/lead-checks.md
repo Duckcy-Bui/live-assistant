@@ -251,3 +251,4 @@
 - 14:10 gộp T5.75 d6f738d; qa hồi phục sau 'model at capacity' (Codex, tạm thời, không phải quota), review T5.70 8ef24ef; voice giao T5.77.
 - 14:11 la-post-g2 2dfe38c sẵn (test CPU pass), chờ smoke; gộp docs con trỏ g2-05 14c41e5.
 - 14:14 gộp po docs nhắc cả màn hình c84a27b (ui-copy 24, g2-owner-session, user-guide); giao frontend T5.78.
+- 14:15 T5.77 7cced1d: yêu cầu luật nhãn chỉ đầu câu/dòng (rủi ro 'lần 2.' gộp).
