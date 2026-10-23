@@ -527,3 +527,8 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 ### 2026-10-23T16:29:43+07:00 — sửa review cohort rồi tiếp T5.70
 - 75bd255240773db734e73783ab7fe40d08b4bc3a, la-brain-t5.85-summary-cohorts,3file: assigned_ids claim tạistop khôngchờsettle; cohort số thứtự; hai teststop/mở/stop đãsettle vàcòndrain,28+6sub PASS,6ca chạy saufieldPASS. Docscloseafteraclose/unknownincomplete. Lead/voice/QA nhận.
 - T5.70 runnernhánh la-brain-t5.70-runner từmain mới, chưa cócode. Plan87c90ec chưaởmain, sẽđưa docs/manifest từhash này vào nhánh. ĐãhỏiPOpinB vàQAadapterH/I; khôngsửa bench/app/voice. OfflineCPU, chưaAPI/GPU/server.
+
+### 2026-10-23T16:45:57+07:00 — WIP T5.70 runner offline
+- Nhánh la-brain-t5.70-runner từ main; dependency voice180467a cherry-pick riêng266b2d7 đểtesthooktrongứngviên, khônggộpmain. PO pinB77030c07…(279byte) đãnhận; sourceplan87c90ec chépđúng2filedocs/manifest.
+- WIP4module t570_plan/t570_budget/t570_binding/runner_t570 +test. GateSQLngày/run/arm, pair60+prelude8, QADriverdùnglạiapiH/I/limits, collectorrawdelta/cut/segment, replay25→10. CLI chỉprepareoffline, khôngcó--run. BindingthậtchưatestWS/STT/GPU, chưađủGO. 15test+12sub vừaPASS1,72s, đangthêmcaseRuntimeBinding/BrainSession/ledgerthật provider/voicegiả.
+- ChưaAPI/GPU/server/Firefox/key. Cần tiếp teststop/guards/provenance và ghi limitations trướccommitreview.

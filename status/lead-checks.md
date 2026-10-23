@@ -317,3 +317,4 @@
 - 16:39 voice: Wayland portal → mediaSource 'screen' cả khi chọn cửa sổ → frontend coi 'screen' là không rõ.
 - 16:40 watchdog: voice chờ review sửa screen + rà tin mời; po thêm bước đọc Đo đạc→Nguồn vào tin mời.
 - 16:45 gộp T5.83 Wayland c7f34d2 → c87695a (JS pass, smoke-ws 122/122 theo frontend). Code đủ cho G2 bù.
+- 16:46 cron: code G2 bù đủ (main c87695a), đã gửi tin mời chủ dự án; voice chờ review T5.86; brain runner T5.70; qa script hậu kiểm; frontend T5.86; po chữ c7f34d2.
