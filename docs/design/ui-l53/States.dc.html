@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trạng thái nghe, nói, nói chen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#101214}
+</style>
+</helmet>
+<div style="width: 880px; height: 900px; box-sizing: border-box; background: #101214; color: #E8EAED; font-family: 'Be Vietnam Pro', system-ui, sans-serif; padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+  <h1 style="margin: 0; font-size: 22px; font-weight: 700;">Chỉ báo trạng thái</h1>
+  <p style="margin: 0; font-size: 14px; color: #A3AAB4;">Một dải nhỏ đặt trên khung hội thoại; màu và chữ cùng đổi để không phải dựa vào màu.</p>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+
+    <div style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; align-items: center; gap: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #13302C; border: 2px solid #2F8F84; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FD8CC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+        <span style="font-size: 17px; font-weight: 600; color: #7FD8CC;">Đang nghe</span>
+        <span style="font-size: 14px; color: #A3AAB4;">Nói xong im khoảng 5 giây, hoặc nói “Xong.” để gửi ngay.</span>
+      </div>
+      <div style="display: flex; gap: 4px; align-items: flex-end; height: 28px;" aria-hidden="true">
+        <span style="width: 5px; height: 10px; border-radius: 3px; background: #2F8F84;"></span><span style="width: 5px; height: 22px; border-radius: 3px; background: #2F8F84;"></span><span style="width: 5px; height: 16px; border-radius: 3px; background: #2F8F84;"></span><span style="width: 5px; height: 26px; border-radius: 3px; background: #2F8F84;"></span><span style="width: 5px; height: 12px; border-radius: 3px; background: #2F8F84;"></span>
+      </div>
+    </div>
+
+    <div style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; align-items: center; gap: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #1E2228; border: 2px solid #5A6370; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+        <span style="font-size: 17px; font-weight: 600;">Đang chờ bạn nói tiếp</span>
+        <span style="font-size: 14px; color: #A3AAB4;">Trợ lý đang soạn sẵn; nói tiếp thì bản soạn được bỏ.</span>
+      </div>
+      <span style="font-size: 14px; color: #A3AAB4; font-variant-numeric: tabular-nums;">3 giây</span>
+    </div>
+
+    <div style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; align-items: center; gap: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #2A2213; border: 2px solid #F0B65A; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0B65A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+        <span style="font-size: 17px; font-weight: 600; color: #F3D9A8;">Đang nói</span>
+        <span style="font-size: 14px; color: #A3AAB4;">Giọng trong máy · bấm Esc để dừng câu trả lời.</span>
+      </div>
+      <button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #4A3A1C; background: #2A2213; color: #F3D9A8; font-size: 14px; font-weight: 600; font-family: inherit;">Hủy câu trả lời</button>
+    </div>
+
+    <div style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; align-items: center; gap: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #2B1B12; border: 2px dashed #E8894A; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8894A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 9 6.7"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+        <span style="font-size: 17px; font-weight: 600; color: #F2B48A;">Bạn vừa nói chen</span>
+        <span style="font-size: 14px; color: #A3AAB4;">Trợ lý đã dừng nói và đang nghe câu mới.</span>
+      </div>
+    </div>
+
+    <div style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; align-items: center; gap: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #1E2228; border: 2px solid #3A4048; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A3AAB4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"></rect><rect x="13.5" y="5" width="3.5" height="14" rx="1"></rect></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+        <span style="font-size: 17px; font-weight: 600; color: #C9CED6;">Đã tạm dừng nghe</span>
+        <span style="font-size: 14px; color: #A3AAB4;">Lời nói lúc này không thành câu hỏi. Phiên vẫn bật.</span>
+      </div>
+      <button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A2F35; background: #1A1D21; color: #E8EAED; font-size: 14px; font-family: inherit;">Tiếp tục nghe</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

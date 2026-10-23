@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#101214}
+a{color:#7FD8CC}a:hover{color:#A8E6DD}
+</style>
+</helmet>
+<div style="min-height: 880px; box-sizing: border-box; background: #101214; color: #E8EAED; font-family: 'Be Vietnam Pro', system-ui, sans-serif; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="Main.dc.html" style="font-size: 14px; text-decoration: none; padding: 10px 12px; border-radius: 8px; background: #1A1D21; border: 1px solid #2A2F35; color: #E8EAED;">← Về phiên</a>
+      <h1 style="margin: 0; font-size: 20px; font-weight: 700;">Cài đặt</h1>
+    </div>
+    <button type="button" style="height: 44px; padding: 0 20px; border-radius: 10px; border: none; background: #2F8F84; color: #08110F; font-size: 15px; font-weight: 700; font-family: inherit;">Lưu cài đặt</button>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Model trả lời</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="m1" style="font-size: 13px; color: #A3AAB4;">Lượt thường</label>
+        <select id="m1" style="height: 44px; background: #101214; color: #E8EAED; border: 1px solid #2A2F35; border-radius: 10px; padding: 0 10px; font-size: 15px; font-family: inherit;"><option>Haiku 5.5 (mặc định)</option><option>Haiku 4.5</option></select>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="m2" style="font-size: 13px; color: #A3AAB4;">Khi nói “nghĩ kỹ”</label>
+        <select id="m2" style="height: 44px; background: #101214; color: #E8EAED; border: 1px solid #2A2F35; border-radius: 10px; padding: 0 10px; font-size: 15px; font-family: inherit;"><option>Haiku 4.5 (mặc định)</option></select>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #A3AAB4;">Model được báo đúng ở mỗi câu trả lời.</p>
+    </section>
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Giọng đọc</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="g1" style="font-size: 13px; color: #A3AAB4;">Giọng chính (trong máy)</label>
+        <select id="g1" style="height: 44px; background: #101214; color: #E8EAED; border: 1px solid #2A2F35; border-radius: 10px; padding: 0 10px; font-size: 15px; font-family: inherit;"><option>VieNeu · Ngọc Huyền</option></select>
+      </div>
+      <button type="button" style="align-self: flex-start; height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A2F35; background: #1A1D21; color: #E8EAED; font-size: 14px; font-family: inherit;">Nghe thử</button>
+      <p style="margin: 0; font-size: 13px; color: #A3AAB4;">Khi giọng trong máy lỗi, dùng giọng dự phòng của ShopAIKey (gpt-4o-mini-tts): chữ câu trả lời được gửi tới ShopAIKey.</p>
+    </section>
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Chi phí</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="c1" style="font-size: 13px; color: #A3AAB4;">Trần mỗi ngày</label>
+        <input id="c1" type="text" value="20.000đ" style="height: 44px; box-sizing: border-box; background: #101214; color: #E8EAED; border: 1px solid #2A2F35; border-radius: 10px; padding: 0 12px; font-size: 15px; font-family: 'JetBrains Mono', monospace;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A3AAB4;"><span>Đã dùng hôm nay</span><span style="font-family: 'JetBrains Mono', monospace;">[đ]</span></div>
+        <div style="height: 8px; border-radius: 999px; background: #23282E; overflow: hidden;"><div style="width: 17%; height: 100%; background: #2F8F84;"></div></div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #A3AAB4;">Cảnh báo ở 80%. Chạm trần thì phiên vẫn bật nhưng chưa thể trả lời.</p>
+    </section>
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Tự quan sát và nhớ</h2>
+      <label style="display: flex; gap: 12px; align-items: flex-start; min-height: 44px;"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px;">Tự quan sát màn hình</span><span style="font-size: 13px; color: #A3AAB4;">Trợ lý tự lên tiếng khi màn hình đổi đáng kể.</span></span></label>
+      <label style="display: flex; gap: 12px; align-items: flex-start; min-height: 44px;"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 2px;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px;">Nhớ qua các buổi</span><span style="font-size: 13px; color: #A3AAB4;">Lưu tóm tắt cuối buổi theo từng hồ sơ; bạn xem và duyệt trước khi lưu.</span></span></label>
+      <span style="font-size: 13px; color: #A3AAB4;">Chỉ bật sau khi nghiệm thu GĐ2.</span>
+    </section>
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Máy và quyền riêng tư</h2>
+      <label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 15px;"><input type="checkbox" checked style="width: 18px; height: 18px;"> Chặn máy tự ngủ khi phiên bật</label>
+      <label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 15px;"><input type="checkbox" style="width: 18px; height: 18px;"> Lệnh bằng giọng nói</label>
+      <p style="margin: 0; font-size: 13px; color: #A3AAB4;">Mặc định không lưu hình màn hình trên máy. Chỉ chia sẻ một cửa sổ, không chia sẻ cả màn hình.</p>
+    </section>
+
+    <section style="background: #15181B; border: 1px solid #23282E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Phím tắt</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 14px;">
+        <span style="color: #A3AAB4;">Tạm dừng / tiếp tục nghe</span><span style="font-family: 'JetBrains Mono', monospace;">Super+Alt+L</span>
+        <span style="color: #A3AAB4;">Tạm dừng / tiếp tục nhìn</span><span style="font-family: 'JetBrains Mono', monospace;">Super+Alt+V</span>
+        <span style="color: #A3AAB4;">Hủy câu trả lời</span><span style="font-family: 'JetBrains Mono', monospace;">Esc</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
