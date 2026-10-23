@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 17:40:14 +0700.
+Cập nhật: 2026-10-23 17:43:25 +0700.
+
+## PROJECT-RULES L-51–L-53 xong — ff003bf; chờ hash sửa UI
+
+- **ff003bf35e0a04e2dda59fbeff53745e97bdc628**, chỉ PROJECT-RULES.md. Ba dòng ngắn trong phần Các việc vừa được duyệt: G2-03 giữ ≤10% và tính khoản chưa rõ, sửa hệ thống để đối soát; đã bật thu số tiền muộn/giữ chỗ ≤160đ mỗi phiên trong trần ngày; UI tối/font tự host theo OFL/Apache đang làm ở la-ui. Đoạn L-52 dài ở C được rút về dòng tóm tắt; chi tiết vẫn ở decisions/user-guide. Tiêu đề cập nhật đến L-53; các mã quy tắc và S1–S5 giữ nguyên.
+- Đã đọc L-51–L-53 ở cây chính và la-ui:web/fonts/README.md cùng hai license: Be Vietnam Pro OFL 1.1, JetBrains Mono Apache 2.0 theo gói Debian đang dùng. Không tải/cài font hoặc sửa CSS/code.
+- Diff/show check đạt, worktree sạch, 0đ; không test/API/GPU/877x/Firefox. Tiếp gửi lead hash rồi **chờ hash sửa từ frontend/voice để rà chữ**, không mở việc mới. Kiểm tài liệu: git show --check ff003bf.
+- Các bàn giao trước: tin mời UI L53 cây chính chưa commit riêng, hai chỗ chờ M3; câu đầu mini ca20965; R03 đã sửa theo 8cc5f9a/report56e33d0. Các điểm khác chờ bản sửa, không nhận UI đã nghiệm thu.
 
 ## Tin mời UI L53 và câu đầu mini đã xong
 

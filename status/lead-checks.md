@@ -371,3 +371,4 @@
 - 17:40 watchdog: po cập nhật PROJECT-RULES L-51..L-53.
 - 17:41 brain T5.70 WIP cd961d0 (finalize, chưa chạy); chờ review M3.
 - 17:41 voice sửa T5.94 cd03211 (mini.css, SID, ack/dedup, hạn, câu đầu; 136 JS); qa kiểm lại.
+- 17:43 gộp po PROJECT-RULES L-51..53 ff003bf → c28b3cd.
