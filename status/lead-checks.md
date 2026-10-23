@@ -456,3 +456,4 @@
 - 18:45 voice mini mẫu 6803d95 (smoke-mini 28/28) → frontend nối sau gộp; voice sang công cụ đo vọng T1.1 offline.
 - 18:45 cron: brain rảnh → nhắc T5.40; voice/frontend/po/qa đang chạy (qa kiểm 4e08bce 33 phút).
 - 18:52 GỘP la-ui 4e08bce → main e4db245 (30 commit + docs po + QA premerge); CPU lead đạt hết. Voice GPU main + trace retake; qa review T5.40 01061db; frontend P2 micro/mini mẫu/P3; po bỏ NHÁP. brain sửa R1/R2 cleanup T5.70.
+- 18:53 hoãn GPU test main của voice để chủ dự án xem UI; mời chủ dự án.
