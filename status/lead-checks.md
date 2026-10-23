@@ -564,3 +564,4 @@
 - 22:37 A06 đọc bằng adb: SM-A066B (5G), MT6835/Dimensity 6300, Android 16 API 36, RAM 3,4 GB, 720x1600; android-plan 2b sửa (không phải G85). Auto Blocker chủ dự án đã tắt.
 - 22:38 watchdog báo voice/frontend hết quota: pane đang chạy (esc to interrupt), làm A2 → báo nhầm. Chờ chủ dự án đồng ý cài APK.
 - 22:40 L-59 toàn quyền A06 (giới hạn lead); cài hello cfb7c07 (aapt2: không quyền nguy hiểm) → Success, mở được.
+- 22:40 giao máy A06 cho voice chạy A2 giọng 40471fb (scripts lead đã đọc); frontend chờ.
