@@ -557,7 +557,7 @@ Mức `wpctl` là nguồn mặc định của hệ thống; không suy đó là 
 
 ## 22. Nhật ký dùng thử hằng ngày (T5.65, GĐ4)
 
-Chốt lời từ nháp frontend **ea7499d** (`web/trial.js`, `web/index.html`, `server/app/trial_log.py`), đối chiếu [nhật ký ba ngày](g4-trial-log.md) và [cách đo GĐ4](g4-acceptance-method.md). Chỉ duyệt câu chữ; chưa xác nhận code đã áp, giao diện đã thử hoặc có ngày dùng thử đạt. Giữ nguyên mã giao thức/loại sự kiện; Q1–Q5 GĐ4 **chưa được chủ dự án chọn**.
+Chốt lời từ nháp frontend **ea7499d** (`web/trial.js`, `web/index.html`, `server/app/trial_log.py`), đối chiếu [nhật ký ba ngày](g4-trial-log.md) và [cách đo GĐ4](g4-acceptance-method.md). Chỉ duyệt câu chữ; chưa xác nhận code đã áp, giao diện đã thử hoặc có ngày dùng thử đạt. Giữ nguyên mã giao thức/loại sự kiện; Q1–Q5 GĐ4 **chưa được chủ dự án chọn**. Bổ sung theo bản sửa **17e1e7e** (mất kết nối, lưu thất bại, kết quả trùng và chặn khoảng quên Nghỉ); đây vẫn là duyệt lời, chưa xác nhận giao diện đã chạy.
 
 ### Nút, ô nhập và hướng dẫn
 
@@ -624,6 +624,13 @@ Chỉ ghi ở đây khi thao tác **để cứu app**; bật/tắt máy hoặc m
 | Máy chủ chưa bật nhật ký | Máy chủ chưa bật nhật ký dùng thử. |
 | Có lý do người dùng hiểu được từ máy chủ | Chưa ghi được: {lý do} |
 | Chưa có lý do rõ | Chưa ghi được. Thử lại. |
+| Chưa giao được tin cho kết nối, chưa đặt yêu cầu chờ | Chưa gửi được vì trang đang mất kết nối. Thử lại khi đã kết nối. |
+| Đã gửi nhưng quá 5 giây chưa có xác nhận, hoặc nối lại khi còn yêu cầu chờ | Chưa nhận được xác nhận nên chưa chắc đã ghi. Xem dòng trạng thái trước khi bấm lại. |
+| Máy chủ trả `write_failed` — phần lý do | máy chủ không ghi được tệp nhật ký trong máy |
+| Câu đầy đủ khi `write_failed` | Chưa ghi được: máy chủ không ghi được tệp nhật ký trong máy. |
+| `duplicate=true`, `ok=true` — đã lưu ở lần gửi trước | Thao tác này đã được ghi trước đó; không ghi thêm lần nữa. |
+| `duplicate=true`, `ok=false` — trả lại kết quả lỗi cũ | Lần gửi trước chưa ghi được: {lý do} |
+| Trường hợp lỗi trùng nhưng thiếu lý do rõ | Lần gửi trước chưa ghi được. Kiểm lại trước khi thử lần mới. |
 
 Ghép trạng thái theo thứ tự: **{đang ghi/đang nghỉ} Hôm nay đã ghi: {thời lượng} dùng thật · {cứu bằng tay}{ · đã ghi N sự cố}.** Thời lượng dùng dạng **{Y} phút** hoặc **{X} giờ {Y} phút**, theo giờ máy; số phút bỏ phần giây theo bản hiện tại, không làm tròn lên để đủ mẫu. Có cứu thật thì ưu tiên hiện số lần, dù trước đó đã bấm xác nhận chưa phải cứu. Không có dòng sự cố không được diễn đạt là đã kiểm không sự cố.
 
@@ -631,17 +638,26 @@ Thiếu trạng thái/số tin cậy thì không tự thay bằng 0 hoặc “Đ
 
 Chỉ báo **Đã ghi** sau phản hồi xác nhận lưu thành công, không ngay khi bấm hoặc mới gửi tin. Dùng `request_id` đúng lần gửi; không xóa ô ghi chú khi lưu lỗi. “Tải lại trang” trong câu lỗi ghi nhật ký là cách khôi phục trang, không có nghĩa được miễn ghi can thiệp nếu thực tế dùng để cứu app. Không in nguyên exception, mã nội bộ hay đường dẫn key trong `{lý do}`.
 
+**Mất kết nối khác thiếu xác nhận:** tin chưa giao được thì dùng “Chưa gửi được”; tin đã gửi có thể đã lưu dù trang chưa nhận kết quả, nên quá 5 giây/nối lại không được báo chắc chắn thất bại hoặc thành công. Giữ ghi chú; xem trạng thái mới, nếu vẫn không rõ thì nhờ người theo dõi kiểm nhật ký trước khi bấm lại một lần cứu/sự cố. Dòng tổng số chỉ hỗ trợ đối chiếu, không tự chứng minh đúng yêu cầu đang chờ đã lưu.
+
+**Trùng yêu cầu:** dùng phản hồi đúng `request_id`. Chỉ nói “đã được ghi trước đó” khi `duplicate=true` **và** `ok=true`; không dùng “Đã ghi thêm 1 lần” cho phản hồi này. `duplicate=true` với `ok=false` là kết quả lỗi trước, chưa có dòng lưu mới; giữ lý do đã duyệt hoặc câu dự phòng. Không lộ mã `duplicate` cho người dùng. Bản 17e1e7e nhớ tối đa 200 yêu cầu gần nhất trong máy chủ; không hứa chống mọi lần đếm trùng qua khởi động lại hoặc khi người dùng bấm lần mới (mã mới). Ghi lỗi thật `write_failed` không xóa ghi chú hoặc biến thành xác nhận thành công.
+
+
 ### Dòng tổng hợp cho người đọc báo cáo
 
 | Phần | Câu chốt |
 |---|---|
 | Thời gian trong `health_report` | Dùng thật theo thao tác đã ghi: {X} giờ ({N} phút, {K} khoảng). |
-| Còn khoảng mở | Còn khoảng chưa bấm “Nghỉ”; đang tạm tính tới lúc báo cáo, cần xác nhận. |
+| Khoảng còn mở của hôm nay, chưa có mốc dừng | Còn khoảng chưa bấm “Nghỉ” từ {HH:MM}; đang tạm tính tới lúc báo cáo, cần xác nhận. |
+| Khoảng quên Nghỉ đã bị chặn ở mốc dừng, `kind=cut` | Khoảng từ {giờ bắt đầu} chưa bấm “Nghỉ”; tạm tính đến mốc phiên hoặc máy chủ dừng ({giờ dừng}), cần xác nhận. |
+| Khoảng quên Nghỉ chưa có mốc dừng, báo cáo ngày đã qua | Khoảng từ {HH:MM} chưa bấm “Nghỉ” và chưa có mốc dừng; tạm tính đến hết ngày này, cần xác nhận. |
 | Có ghi cứu | Cứu bằng tay: {N} lần (khởi động lại: {a}, can thiệp khác: {b}). |
 | Đã kiểm, không có lần cứu | Cứu bằng tay: 0 lần, đã kiểm. |
 | Chưa ghi cứu, chưa xác nhận kiểm | Cứu bằng tay: chưa ghi; không coi là 0. |
 | Số sự cố | Sự cố đã ghi: {n}. |
 | Không có nhật ký ngày đó | Chưa có nhật ký dùng thử cho ngày này. |
+
+{giờ bắt đầu}, {giờ dừng} và {HH:MM} đều hiển thị giờ-phút theo giờ máy. Nếu giờ bắt đầu thuộc ngày khác với ngày đang báo cáo, kèm ngày để không hiểu nhầm cùng ngày. Chỉ dùng “tới lúc báo cáo” cho khoảng **còn mở của hôm nay**, không dùng cho ngày cũ hoặc khoảng đã chặn. Mốc dừng từ log/nhịp sức khỏe có thể là mốc ước tính, không biến thành giờ chết chính xác. Chặn khoảng ở mốc dừng **không thay việc bấm Nghỉ hoặc xác nhận dùng thật**; các khoảng `unconfirmed` vẫn phải kiểm, trừ phần không dùng và giữ thiếu bằng chứng khi chưa rõ. Không vì có `cut` mà tự cho ngày đạt hoặc dùng toàn bộ thời gian đó làm đủ mẫu.
 
 Nhóm `manual_restart` ở nháp gồm `ctrl_c`, `restart_service`, `reboot`; nhóm còn lại gồm `reload_page`, `reopen_firefox`, `other`. Đây là **phân nhóm thao tác để đối chiếu**, chưa quyết định ngày đạt. Không lấy `manual_restarts=0` làm bằng chứng không cần cứu app: vẫn có các can thiệp khác hoặc khoảng chưa ghi; Q2/Q3 về reboot/tải lại còn chờ chọn. Giữ loại gốc và ghi chú để áp cách tính được duyệt sau này, không đổi dữ liệu cũ cho đẹp báo cáo.
 
