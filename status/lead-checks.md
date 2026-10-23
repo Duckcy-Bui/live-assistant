@@ -168,3 +168,5 @@
 - 12:22 nhận T5.49 app c9610be+26cef6d; gộp cùng đợt T5.44/48/49 sau G2.
 - 12:22 cho la-frontend xoá worktree t5.50; giao T5.51 gom đợt sau G2 lên nền main.
 - 12:24 cherry-pick la-po T5.49 docs a41220c; giao la-po T5.52 soát g2-owner-session.
+- 12:26 T5.51 57ddbe4 nhận; cho la-frontend chạy test cổng tạm + smoke headless để gộp trước G2 hỏi đáp.
+- 12:26 cron: brain T4.90b, po T5.52, qa parser T5.50 (19+10 pass), frontend test/smoke gom, voice giao review chéo batch. Chủ dự án chưa bắt đầu WER/G2.

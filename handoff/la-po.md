@@ -1,6 +1,23 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 11:24:43 +0700.
+Cập nhật: 2026-10-23 12:24:32 +0700.
+
+## T5.49 xong (2026-10-23 12:24:32 +0700)
+
+- Commit **e7deb1a846a4a6e3b4ebef9b5a2058446ccf1023**, chỉ thêm **ui-copy.md mục 21**, hash riêng sau **28835dd/T5.46**. T5.46 đã được lead duyệt và cherry-pick theo tin 12:21; không cần gộp cả nhánh la-po.
+- Nháp frontend **8fe29dd**: nhắc mức thu/tắt tiếng lúc Bắt đầu. Chốt “Lúc bắt đầu phiên, mức thu micro mặc định của máy là {phần trăm}%, khác mức 50% đã chốt. Bạn có thể chỉnh bằng lệnh dưới đây.” / “Lúc bắt đầu phiên, micro mặc định của máy bị tắt tiếng. Bạn có thể bật lại bằng lệnh dưới đây.” Hai lệnh wpctl giữ chính xác theo yêu cầu, chỉ hiển thị trong khối code, không tự chạy.
+- Ghi chú nguồn: thông tin/lệnh áp micro mặc định; nếu Firefox dùng micro khác phải kiểm đúng thiết bị trước chỉnh. Trang không tự đổi mức thu/bật micro; kiểm lại ở Bắt đầu sau, không theo dõi liên tục nên không dùng câu “đang là” dễ cũ. Hiện phần trăm (1.00→100%), không thang hệ số thô; không đoán số thiếu hoặc xác nhận WER đạt. Muted dùng lệnh bỏ tắt tiếng trước; mức thấp không hiện lời cảnh báo “mức cao” sai ngữ cảnh.
+- Đã kiểm append-only (mục 1–20 nguyên), lệnh/tên/câu, phạm vi một file, diff/show đạt; worktree sạch. Không chạy lệnh âm thanh, không API/GPU/8770/model/Firefox/smoke/test nặng, chi phí **0đ**. Chưa xác nhận frontend đã áp hoặc UI đã thử.
+- Tiếp: báo frontend áp nguyên văn mục 21 và lead cherry-pick riêng **e7deb1a**, chờ review. Giữ máy yên sau reboot theo lead 12:11 tới lead báo xong G2; không dùng lại GO cũ. Lệnh kiểm: `git show --check e7deb1a`.
+
+## T5.46 xong, tiếp T5.49 (2026-10-23 12:20:41 +0700)
+
+- Commit **28835dd4565a9d6cc253cbf17aa48aed8b8952d4**, chỉ **docs/spec/g2-wer-remeasure.md** và **g2-go-no-go.md**. Đã đọc lại handoff/git status sau reboot theo lead 12:11; trước làm worktree sạch tại 981c78d, không có nháp T5.46 cũ. Không merge main; chỉ commit docs riêng để lead pick.
+- Mốc giọng thật **16,09% chính thức**, 30 câu/379 từ/61 lỗi (39 thay, 12 bỏ, 10 thêm); nguồn data/wer/20261023-111832-owner.json vẫn 0600, không ghi đè/commit, không chép lời nghe được. W12/W17 thu hỏng 1,6 s/STT đã loại theo lead 12:16; 9,6% bỏ chúng chỉ chẩn đoán, không thay điểm gốc. T5.45 **cec7227**, báo cáo **c82dcde** đã thuộc main.
+- T5.45 tự mời đọc lại tối đa 2 lần khi STT loại, giữ attempts/lý do stt_tu_choi; được lead chốt 12:16, không phải người dùng chọn lại do ghét điểm. Điểm chính thức mới là summary.overall đủ 30 câu, không lọc rejected; overall_as_app chỉ chẩn đoán. Đo lại đủ bộ cũ, chốt mức thu 50% trước đọc và ghi capture_volume. Hotwords mặc định tắt; thử true/đổi gợi ý là lượt riêng có nhãn, không trộn, không đưa chuẩn vào initial_prompt.
+- Đã kiểm nguồn số/công thức, TSV/manifest hash ngắn vẫn khớp gốc, giới hạn đọc lại, link/anchor, không có lời nhận dạng trong hai docs, phạm vi/diff/show đạt. Chưa chạy đo lại, 0đ; **giữ máy yên sau reboot**: không GPU/8770/API/Firefox/smoke/test nặng, không dùng GO cũ.
+- **Việc tiếp T5.49** theo lead 12:17, hash riêng: chốt ui-copy nhắc mức thu khác 50% lúc Bắt đầu; có lệnh wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.5, trang không tự đổi. Frontend nháp thêm muted + lệnh set-mute, không đọc được thì không hiện; dùng phần trăm dễ hiểu. Đọc WIP frontend để khớp nguồn và cập nhật ui-copy, không sửa code/chạy lệnh micro.
+- Gửi lead hash T5.46, sau đó frontend/lead hash riêng T5.49. Lệnh kiểm: `git show --check 28835dd`.
 
 ## Câu chữ T5.44 xong (2026-10-23 11:24:43 +0700)
 

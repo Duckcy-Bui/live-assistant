@@ -239,3 +239,5 @@
 2026-10-23T11:15:16+07:00 — BẮT ĐẦU T5.41 offline theo lead11:14: plan+runner GĐ3 nói chen≤500ms trên VAD→tts_stop→trang dừng, và chi phí≤7000đ/h từ H/I + chuẩn bị phiên30phút sau. Chưa chạy API/GPU/Firefox/server thật; đang đọc contract/mốc và tái dùng harness. Code chỉ bench/tests,coord main.
 
 2026-10-23T12:13:39+07:00 — KHÔI PHỤC sau reboot11:55:37 theo lead12:11: đã đọc handoff/gitstatus. T5.41 còn WIP 3file bench/g3_cost.py,barge_core.mjs,soak_server.py; chưatest/runtime. Giữ máy yên:khôngGPU/8770/API/Firefox/testnặng;GO11:26 không tái dùng. G2 hỏiđáp chưachạy, usage-before11:26 giữlịch sử, chờbaseline+GO mới. Chuẩn bị bảng ghi metadata, đang báo thiếu mốc trong OperationalTrace.
+
+2026-10-23T12:25:34+07:00 — T5.41/T5.50 đang làm offline: 19 test Python thuần +10 Node PASS, không GPU/8770/API/Firefox/test nặng. Parser schema v1 b9320ae/b041a6c upsert session_id/turn, mapping R1-A..R3-J xác nhận riêng; missing=null. Runner nói chen dùng T5.48 onended/outputLatency ước tính, ACK riêng. Bước tiếp: thêm giả lập phiên30phút, plan, test nhẹ và commit. WIP57eac52 đã giữ; không tái dùng GO11:26 sau reboot.

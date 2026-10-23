@@ -179,3 +179,5 @@
 - 2026-10-23 12:22:12 +0700 — BẮT ĐẦU T5.49 sau T5.46 đã được lead duyệt/gộp: chốt ui-copy nhắc mức micro khác 50% lúc Bắt đầu, muted và lệnh wpctl chỉ hiển thị; không tự chỉnh máy. Chỉ docs, hash riêng, giữ máy yên.
 
 - 2026-10-23 12:24:32 +0700 — XONG T5.49: e7deb1a846a4a6e3b4ebef9b5a2058446ccf1023, chỉ ui-copy.md mục 21, hash riêng sau T5.46. Chốt nhắc mức thu/tắt tiếng lúc Bắt đầu, micro mặc định của máy, thông tin giữ tới Bắt đầu sau; dùng 100% không 1,00; hai lệnh wpctl chỉ để chép, trang không tự chỉnh. Ghi chú Firefox có thể dùng micro khác, bỏ câu mức cao áp sai khi thấp. Đã rà append-only/câu/lệnh/scope/diff/show; không chạy lệnh micro/UI/test, 0đ, giữ máy yên. T5.46 đã được lead duyệt/cherry-pick theo tin 12:21.
+
+- 2026-10-23 12:25:24 +0700 — BẮT ĐẦU T5.52: rà g2-owner-session.md theo main, sửa model L-50/max240, nguồn log lượt T5.50 cho QA, WER đo lại theo T5.46 và kiểm mức thu50% trước đọc. Chỉ docs, hash riêng; T5.49 đã gộp a41220c. Giữ máy yên, không API/GPU/8770/Firefox/test.
