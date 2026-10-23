@@ -155,3 +155,4 @@
 - 11:16 cron: giao việc GĐ3/GĐ4 T5.40–T5.44 cho cả 5 agent; chờ chủ dự án chọn giờ buổi G2. Không quota/chặn.
 - 11:26 GO L-43 buổi G2 hỏi đáp: trần 3.000đ, main 5212646, Haiku 5.5 thường/Haiku 4.5 nghĩ kỹ, usage-before data/acceptance/g2-20261023-112603/usage-before.json (shop 2455,16đ; ledger ngày 2963,05đ). WER owner 16,09% (data/wer/20261023-111832-owner.json) chưa đạt.
 - 11:26 cron: la-voice T5.45 chạy, la-qa T5.41 + theo dõi G2, la-frontend chờ smoke sau G2 (e87957a), la-po giao T5.46, la-brain giao T5.47; máy chủ G2 chưa bật (chờ chủ dự án).
+- 12:11 reboot 11:55:37 (thử T4.90 thật): la-team.service chạy 11:58–12:07 nhưng BLOCKED cả 6: la-po/la-qa lỗi Codex 'workspace routing discovery timed out' ở pane cũ rồi mở pane mới p6/p7 có cờ; la-brain bị khóa thread (lead fork → 01a1672a); la-voice/la-frontend được herdr mở lại không cờ (lead /exit rồi start lại với launch_args). Cả 5 chạy lại đúng cờ lúc 12:11. G2 hỏi đáp chưa chạy.

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-10-23T07:45:02+07:00",
+  "updated_at": "2026-10-23T12:07:04+07:00",
   "workspace": "w3",
   "agents": {
     "la-po": {
-      "pane": "w3:p1",
+      "pane": "w3:p6",
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
@@ -42,7 +42,7 @@
       "kind": "codex",
       "model": "gpt-6-astra",
       "effort": "high",
-      "session_id": "01a16636-542a-7561-9e25-eb38144530c0",
+      "session_id": "01a1672a-7979-7031-ae07-39b4391d88f5",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
       "enabled": true,
       "launch_args": [
@@ -73,7 +73,7 @@
       ]
     },
     "la-qa": {
-      "pane": "w3:p5",
+      "pane": "w3:p7",
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
