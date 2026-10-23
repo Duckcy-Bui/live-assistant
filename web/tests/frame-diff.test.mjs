@@ -250,3 +250,28 @@ test('T5.76: con trỏ 24 px nền tối viền 1 px vẫn phát hiện ở 1920
   // con trỏ 32 px ở 2560 nền tối
   assert.ok(tiLePhatHien(2560, rongThuNhoTheo(2560), 32) >= 0.95);
 });
+
+test('T5.76 (review la-voice 4): thứ đổi qua lại có chu kỳ (spinner, con trỏ khối terminal) không làm gửi khung liên tục', (t) => {
+  const nen = manHinh();
+  // spinner 4 trạng thái (khối 24×24 ở 4 vị trí quanh tâm), 120 ms mỗi trạng thái
+  const spin = [0, 1, 2, 3].map((i) => {
+    const b = nen.slice();
+    const [ox, oy] = [[0, 0], [24, 0], [24, 24], [0, 24]][i];
+    for (let y = 700 + oy; y < 724 + oy; y++) for (let x = 1500 + ox; x < 1524 + ox; x++) b[y * W + x] = 60;
+    return thuNho(b);
+  });
+  // con trỏ khối terminal 12×22 px, nhấp nháy 600 ms
+  const khoi = [false, true].map((bat) => {
+    const b = nen.slice();
+    if (bat) for (let y = 400; y < 422; y++) for (let x = 1200; x < 1212; x++) b[y * W + x] = 0;
+    return thuNho(b);
+  });
+  for (const [ten, anh] of [['spinner', (ms) => spin[Math.floor(ms / 120) % 4]], ['con trỏ terminal', (ms) => khoi[Math.floor(ms / 600) % 2]]]) {
+    for (const lech of [0, 173, 311]) {
+      let s3 = lech + 3;
+      const n = demKhungGui((ms) => { s3 = (s3 * 1103515245 + 12345) & 0x7fffffff; return anh(ms + lech + (s3 % 200)); });
+      t.diagnostic(`${ten}, pha ${lech} ms: ${n} khung gửi trong 60 s`);
+      assert.ok(n <= 3, `${ten} ${lech}: ${n}`);
+    }
+  }
+});
