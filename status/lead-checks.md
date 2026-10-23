@@ -545,3 +545,4 @@
 - 22:16 G2 bù đối soát tay: shop +129,2915đ vs ledger +129,2785đ (lệch 0,013đ ≈0,01%, unknown mới 0) → G2-03 buổi này trong ±10%. 1 GET after đúng GO. qa viết bench/G2-RETAKE-1-RESULT.md.
 - 22:17 chủ dự án trả lời: lần chia sẻ cả màn hình buổi G2 trước KHÔNG lộ nội dung riêng tư.
 - 22:17 voice: dòng TTS 0đ thiếu SID do brain ledger.py:158 chỉ ghi bucket khi speculative → brain (a) luôn lưu bucket + (b) cost.last.tts_requests; qa (c) drain_check bind tts. Dữ liệu G2 bù giữ nguyên.
+- 22:18 watchdog báo voice/frontend hết quota: pane đang chạy (esc to interrupt) → báo nhầm; po/brain/qa đang chạy.
