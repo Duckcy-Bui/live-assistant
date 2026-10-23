@@ -144,7 +144,7 @@ class TurnCostTests(unittest.IsolatedAsyncioTestCase):
         await self.final(self.partial(turn=1)); await self.final(self.partial(turn=2))
         before = self.brain._cost()['session']
         notice = {'type':'voice.notice','code':'tts_text_sent','turn_id':1,
-                  'engine':'openai','request_id':self.voice.streams[0].request_id}
+                  'engine':'openai','tts_request_id':self.voice.streams[0].request_id}
         await self.brain.on_voice_event(notice)
         await self.brain.on_voice_event(notice)
         rows = self.brain._cost(include_rows=True)['rows']
@@ -152,6 +152,23 @@ class TurnCostTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(rows[1]['tts_text_sent'])
         self.assertEqual(self.brain._cost()['session'],before)
         self.assertTrue(self.brain.resume_messages()[-1]['rows'][0]['tts_text_sent'])
+
+    async def test_shop_text_notice_uses_request_owner_when_turn_is_missing_or_stale(self):
+        await self.final(self.partial(turn=1)); await self.final(self.partial(turn=2))
+        before = self.brain._cost()['session']
+        notice = {'type': 'voice.notice', 'code': 'tts_text_sent', 'engine': 'openai',
+                  'tts_request_id': self.voice.streams[0].request_id}
+        # Notice muộn thuộc request lượt 1; không gán sang lượt hiện tại hoặc turn sai.
+        for extra in ({}, {'turn_id': 2}):
+            self.brain.costs.turns[1]['tts_text_sent'] = False
+            await self.brain.on_voice_event({**notice, **extra})
+            rows = {row['turn']: row for row in self.brain._cost(include_rows=True)['rows']}
+            self.assertTrue(rows[1]['tts_text_sent'])
+            self.assertFalse(rows[2]['tts_text_sent'])
+            self.assertEqual(self.brain._cost()['session'], before)
+        resumed = {row['turn']: row for row in self.brain.resume_messages()[-1]['rows']}
+        self.assertTrue(resumed[1]['tts_text_sent'])
+        self.assertFalse(resumed[2]['tts_text_sent'])
 
 
 class CostBridgeTests(unittest.IsolatedAsyncioTestCase):

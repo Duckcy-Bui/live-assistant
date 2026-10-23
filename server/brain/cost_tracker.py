@@ -75,7 +75,7 @@ class CostTracker:
         return info['run'].turn
 
     def text_sent(self, event):
-        info = self.requests.get(event.get('request_id'))
+        info = self.requests.get(event.get('tts_request_id'))
         turn = info['run'].turn if info is not None else event.get('turn_id')
         if type(turn) is not int: return None
         self.touch(turn)
