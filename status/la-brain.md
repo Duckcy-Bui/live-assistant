@@ -190,3 +190,5 @@
 - 2026-10-23T12:18:38+07:00 — T5.47 xong offline: 308fefbebc1ff7cb05cd06e76317a6382fc80db0, nhánh la-brain-cand-t5.47, nền 5212646; config rebased 6610d99 (observe/memory=true). 87 test +15 subtest PASS7,63s, CPU/provider giả, chặn mạng/key/model/app. Chưa gộp main; không API/GPU/8770/Firefox. T5.40 vẫn chờ review/GO sau G2.
 
 - 2026-10-23T12:19:48+07:00 — Bắt đầu T4.90b: đọc journal reboot và sửa phục hồi Codex/Claude, fork, đăng ký tên; chỉ Herdr giả offline. T5.47 giữ ứng viên, không gộp.
+
+- 2026-10-23T12:34:03+07:00 — T4.90b xong code offline, chờ review 624d4f167cb81a7f7eb0c2af9285ef49ea835fe3 (la-brain-t4.90b). 73 test PASS0,070s dưới guard cấm Herdr/process/mạng thật; shell syntax/dry-run6agent/diff-check đạt. Retry cùng pane có hạn, Claude idle /exit an toàn, modal fork/phase log, đặt lại tên. Không apply/pane/service/API/GPU thật; chưa chứng minh reboot đạt.

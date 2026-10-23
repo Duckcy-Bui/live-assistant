@@ -174,3 +174,5 @@
 - 12:28 review T5.40 46002cb đạt (2 ghi chú: trần 4 prefix, ngưỡng 512 token); GO probe sau G2.
 - 12:30 la-voice review chéo batch 9caaf61 đạt; điều kiện gộp voice 37e1da4+91ea3e2 trước. Giao la-voice T5.53 kiểm luật 7 từ/giây.
 - 12:31 gộp main: voice T5.49, nhánh gom T5.44/48/49, T5.52, T5.53, parser QA T5.50 (test trên main: 129 app/voice + 67 JS + 10 QA).
+- 12:36 cron: voice GO T5.42 GPU (≤10 phút, dừng nếu chủ dự án bắt đầu), frontend T5.54 test đầu-cuối log+parser, po T5.43+T5.55 user-guide, brain T4.90b chờ lead review 624d4f1, qa T5.41.
+- 12:37 gộp T4.90b team_up (73 test); chờ reboot thật.

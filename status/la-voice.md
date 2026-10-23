@@ -160,3 +160,5 @@
 - 2026-10-23 12:30 review la-frontend-g2-batch (9caaf61) phần voice: ĐẠT; điều kiện gộp kèm 37e1da4+91ea3e2; đã báo la-lead, la-frontend
 - 2026-10-23 12:30 bắt đầu T5.53: phân bố từ/giây để kiểm luật >7 từ/s, offline CPU
 - 2026-10-23 12:31 T5.53 xong (a7b5aac): 252 câu, max 5,52, 0 vượt 7; giữ ngưỡng 7; đã báo la-lead
+- 2026-10-23 12:32 T5.53 đạt, đã lên main; T5.49 voice đã gộp. Chờ: T5.42 GPU (chờ la-lead báo G2 xong)
+- 2026-10-23 12:36 T5.42 GO GPU (la-lead 12:36, ≤10 phút, 0đ): thêm chốt dừng khi có wer_session/live-assistant, rồi chạy
