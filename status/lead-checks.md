@@ -435,3 +435,4 @@
 - 18:25 brain đóng finding THẤP fakes.py:352 trên 2fd0b6e (test ghim 1 PASS); brain tiếp T5.70.
 - 18:26 voice review e761dcb ĐẠT 0 điểm mới; rút THẤP 2 M3 (end_of_turn_ms có từ 27345d1). Còn chờ qa premerge, hook T5.96, po docs.
 - 18:27 po review T5.70 7e198f8 ĐẠT offline (b03351a); chưa đủ GO live: PinnedKey provider/TTS, slot chung/readiness/finalizer/settle → brain mốc kế.
+- 18:27 qa P2 lọc WS smoke quá rộng → frontend sửa (ghim CONG, anchor, giữ ignored, test negative).
