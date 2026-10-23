@@ -76,6 +76,26 @@ def test_bat_ky_frame_in_nao_cung_xoa_cho_cho_va_doi_ket_noi_cung_xoa():
     asyncio.run(t())
 
 
+def test_khung_bi_bo_vi_tam_dung_nhin_hoac_phien_dung_van_xoa_cho_cho():
+    """QA P3 trên 7b3c966: meta seq 7 → tạm dừng nhìn → FRAME seq 7 bị bỏ nhưng chỗ chờ phải đã bị tiêu thụ."""
+    s = _phien()
+    s.on_frame_meta({"type": "frame_meta", "req_id": 0, "frame_seq": 7, **BO_BA, **SO_DO, **CAND})
+    s.controls["vision"] = "paused"
+    s.on_frame(_khung(7))
+    assert s._meta_tu_gui is None and s.stats.frames_dropped_vision == 1
+    s.controls["vision"] = "on"
+    s.on_frame(_khung(7))
+    assert s._frame.observe is None                                  # meta cũ không gắn vào khung sau
+    # phiên dừng: tương tự
+    s.on_frame_meta({"type": "frame_meta", "req_id": 0, "frame_seq": 8, **BO_BA, **SO_DO, **CAND})
+    s.active = False
+    s.on_frame(_khung(8))
+    assert s._meta_tu_gui is None
+    s.active = True
+    s.on_frame(_khung(8))
+    assert s._frame.observe is None
+
+
 def test_frame_unchanged_mang_ba_truong():
     s = _phien()
 

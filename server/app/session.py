@@ -670,6 +670,10 @@ class AppSession:
         await self.voice.feed_mic(a.pcm, self.clock.to_server(a.t_ms))
 
     def on_frame(self, f: P.FrameIn) -> None:
+        # T5.86 (brain.md mục 8, WS 4.14): MỌI FRAME_IN tiêu thụ chỗ meta đang chờ, kể cả khung bị bỏ vì phiên dừng
+        # hay tạm dừng nhìn (QA P3 7b3c966): không để meta cũ gắn vào khung sau.
+        meta0, self._meta_tu_gui = self._meta_tu_gui, None
+        meta_req = self._meta_for.pop(f.req_id, None) if f.req_id else None
         if not self.active:
             self.stats.dropped_stopped += 1
             return
@@ -678,9 +682,8 @@ class AppSession:
             return
         self.stats.frames += 1
         now = time.monotonic()
-        meta0, self._meta_tu_gui = self._meta_tu_gui, None
         if f.req_id:
-            obs = self._match_obs(f.req_id, self._meta_for.pop(f.req_id, None), f.seq)
+            obs = self._match_obs(f.req_id, meta_req, f.seq)
         else:   # T5.86: khung tự gửi chỉ nhận frame_meta req_id 0 đi ngay trước và đúng seq
             obs = meta0 if meta0 is not None and meta0.get("frame_seq") == f.seq else None
         self._frame = Frame(f.jpeg, f.width, f.height, f.seq, f.reason, f.req_id,
