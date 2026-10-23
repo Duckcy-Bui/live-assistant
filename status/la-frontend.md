@@ -260,3 +260,4 @@
 2026-10-24 02:38 la-frontend: la-android-a3-noi 4874a42 (pick ab1702c + canh âm đầu 12 s); 202 tests 0 fail; QA test 3/3; không INTERNET. Đã gửi qa + lead.
 2026-10-24 02:45 la-frontend: la-android-a3-noi 0c780ce sửa P2 epoch NguonShop; 203 tests 0 fail (207 với test QA); không INTERNET. Đã gửi qa + lead.
 2026-10-24 02:49 la-frontend: QA kiểm độc lập la-android-a3-noi 0c780ce: 207 JVM pass (203 + 4 QA), không INTERNET; review cuối QA 38a9acf (bench/ANDROID-A3-NOI-REVIEW.md). Chờ lead.
+2026-10-24 02:59 la-frontend: la-frontend-g2-co2 db223b3 (rebase 8dd394d lên main b1c1c50): pytest app 173 pass, smoke-ws 141/141. Đã báo lead.

@@ -700,3 +700,4 @@
 - 10-24 03:02 phát hiện data/memory/v1 (4 hồ sơ .state.json 39 B) ở cây chính tạo 02:56:11 khi main master=false → brain tìm nguyên nhân; không xóa.
 - 10-24 03:03 nguyên nhân data/memory: main_root worktree → cây chính; test app brain_that không inject store; nghi lần chạy app của frontend với master=true ~02:56 → frontend xác nhận + sửa fixture. Giữ dữ liệu (trạng thái rỗng), không xóa.
 - 10-24 03:04 brain full: 14 FAIL test_t570_entrypoint vì config master=true → guard chặn đúng; sửa fixture, không nới guard; lead nêu runner thật cần ép tắt observe/memory trong effective config.
+- 10-24 03:05 cron: brain sửa test T5.30, frontend sửa P3 T5.86 + fixture app; qa/voice/po rảnh (chờ hash).

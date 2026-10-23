@@ -858,3 +858,15 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Lệnh tại `.scratch/an/android`: CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 JAVA_HOME=/home/duckcy/Android/jdk-21 ANDROID_HOME=/home/duckcy/Android/Sdk GRADLE_USER_HOME=/home/duckcy/.gradle ./gradlew --offline --no-daemon --max-workers=2 --init-script /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/android-a3-noi/qa-probes.init.gradle -PqaA3NoiSources=/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/android-a3-noi assembleDebug testDebugUnitTest
 - Raw log/XML/permissions giữ `.scratch/noi-0c780ce-*`; bằng chứng các pin đỏ cũ không xóa. Không còn exec test đang chạy. Không API/GET/key/GPU/adb/Firefox/877x/thiết bị; chưa nghiệm thu SQLite/TLS Android, FGS/Doze, micro/loa/chia sẻ thật. CoAm chỉ callback engine.
 - Bước tiếp: chờ lead review/gộp hoặc giao mới; không tự cấp GO/cài app/thử mạng.
+
+## 2026-10-24T02:56:09+07:00 — T5.86 đang review
+
+Lead02:55 giao pin7b3c966 (la-frontend-t5.86c), CPU + smoke Firefox headless8780–8789, không API/GPU. Chuẩn bị checkout `.scratch/t586`, đọc OBS_META/candidate neo/quyền riêng tư/cổng invalidate, chạy unit/smoke bằng fake; chưa có kết luận. Việc A3 trước đã DONE, không nối quyền thiết bị/API.
+
+## 2026-10-24T03:00:53+07:00 — T5.86 review xong, một P3 mở
+
+- Commit QA 0c1b06a465ce2dd6956da13d51615ebc57b2a84f; report bench/T5.86-REVIEW.md, evidence JSON và tests/fixtures/t586/rejected-frame.py. Pin 7b3c9668e8efbd4736a931e021fea22f578eefdd, baseed049aa, checkout `.scratch/t586` riêng. Không merge/sửa source frontend.
+- QA đã chạy web193PASS/27,41s, app test_observe+test_observe_candidate11PASS/1,84s, brain test_observe_cursor12PASS+20sub/1,78s; smoke-ws142/142 exit0 tại8786 với --fake, Firefox headless/profile /tmp/tắt loa. Neo ở smoke là FRAME_IN mới seq14/source5/baseline13/revision0/0bp; unchanged chỉ unit/app WS, không nhận cả hai nhánh browser đã đo.
+- P3: session.py:665–674 return inactive/vision paused trước clear _meta_tu_gui, trái bất kỳ FRAME_IN tiêu thụ slot. Probe giả vision paused +meta seq7+FRAME seq7 => slot còn, assertion FAIL (không socket); báo lead/frontend trước report. Chưa chứng minh model sai, không tự sửa code peer; chờ owner sửa nếu lead yêu cầu. Không blocker cao/vừa trong scope.
+- Lệnh từ checkout: CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 node --test web/tests/*.test.mjs; .venv/bin/python -m pytest -c tests/pytest.ini server/app/tests/test_observe.py server/app/tests/test_observe_candidate.py -q; tương tự server/brain/test_observe_cursor.py; SMOKE_CONG=8786 node web/tests/smoke-ws-firefox.mjs. Probe với PYTHONPATH=. .venv/bin/python <QA>/tests/fixtures/t586/rejected-frame.py. Các lệnh hoàn tất, cổng8770/8786 không listener. Rawlogs `.scratch/t586-*.log`, SHA trong JSON.
+- Không API/GET/key thật/GPU/adb/877x/thiết bị; chưa soak/model thật/nghiệm thu observe. Tiếp chờ lead/owner hash sửa P3 hoặc giao việc mới, không tự chạy lại smoke/bộ test.

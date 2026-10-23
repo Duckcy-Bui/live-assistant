@@ -386,3 +386,5 @@
 - 2026-10-24T02:29:07+07:00 — Bắt đầu theo lead02:28: tái hiện test admission 20 lần/hash bb43909 và ee7241e, JVM offline; worktree review detached riêng, không sửa nhánh frontend. Sau đó sửa fixture nếu transport đã đóng hợp lệ; khôngAPI/adb/GPU.
 
 - 2026-10-24T02:36:27+07:00 — Xong sửa fixture admission ab1702cfe1dc3fa049ba467b6f709f62873cb682, production không đổi. Baseline20 --rerun/hash: bb43909 và ee7241e đều18đạt/2trượt. Sau sửa mỗi nền27PASS (20 lượt độc lập+7lifecycle), không full197/198. Chờ QA ghép test; khôngAPI/adb/GPU.
+
+- 2026-10-24T02:59:36+07:00 — Bắt đầu review phía brain T5.30 db223b3 theo lead02:59: cờ tổng observe/memory, mặc định phiên/hồ sơ, quỹ trong7000đ/giờ. Detached review riêng, chỉCPU fake, khôngAPI/key/GPU.

@@ -414,3 +414,7 @@
 - 2026-10-24T02:47:26+07:00 REVIEW A3: WIP 5d9c224e8b878d368b8d5d79aae71be228e2e24a giữ bằng chứng R1–R4. 4874a42 bị chặn R4 lịch sử xuyên phiên (206 chạy,205 pass/1 fail). Owner đã sửa 0c780ce theo lead02:45; đang kiểm full JVM offline + aapt2 tại hash mới. Không API/GPU/adb.
 
 - 2026-10-24T02:49:08+07:00 DONE review A3 nối: 38a9acf6785a289cfc90fbb8bc01ffbb2d990468 (sau WIP 5d9c224e8b878d368b8d5d79aae71be228e2e24a). ĐẠT source/JVM/đóng gói tại 0c780cebab1c622040d6cb6a0d49a2e32d7311c6: 207 PASS, 0 fail/error/skip, assembleDebug OK; R1–R4 đóng. aapt2 không INTERNET. Không adb/API/GPU/key thật; chưa SQLite/âm thanh/runtime Android. Không còn lệnh test QA chạy.
+
+- 2026-10-24T02:56:09+07:00 START review T5.86 theo lead02:55, pin 7b3c966. Source/contract, unit CPU và smoke Firefox headless cổng8780–8789, fake server/không API hoặc GPU. Checkout riêng QA, không đổi peer/main.
+
+- 2026-10-24T03:00:53+07:00 DONE review T5.86 pin7b3c966: 0c1b06a465ce2dd6956da13d51615ebc57b2a84f. Web193 PASS, app observe11 PASS, brain cursor12 PASS+20sub, Firefox fake/headless8786 smoke142/142. ĐẠT có P3 slot meta chưa xóa nếu FRAME_IN bị bỏ (probe giả FAIL theo contract, đã báo owner/lead), không có phát hiện cao/vừa. 8770/8786 trống sau smoke; không API/key/GPU/adb.
