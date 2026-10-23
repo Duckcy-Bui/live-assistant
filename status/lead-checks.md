@@ -673,3 +673,4 @@
 - 10-24 02:28 qa ee7241e: 197 test có 1 FAIL StreamLifecycleRegressionTest.forcedButStillReading… (frontend cùng hash PASS) → brain điều tra flaky; không INTERNET (aapt2).
 - 10-24 02:29 frontend nối A3 9fa999f (áp câu 6.3; 197 test pass, không INTERNET) → qa kết luận trên hash này.
 - 10-24 02:29 voice review giọng nối A3 ee7241e ĐẠT (202 test); THẤP NguonShop bắt Exception → frontend; 2 khác PC (micro nghỉ khi chờ model, câu mới bị bỏ) → po ghi A3/A4.
+- 10-24 02:29 qa đang probe 2 ca vòng đời 9fa999f: NguonShop không kiểm Hủy trước tác vụ nền (vẫn start rồi mới stop); BatDau khi đang dọn dẹp + DonDep(false) cũ không generation → phiên mới báo sạch sớm.
