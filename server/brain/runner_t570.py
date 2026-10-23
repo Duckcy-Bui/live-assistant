@@ -8,6 +8,12 @@ from .bench_t478 import exclusive_json, Journal, now
 from .t570_plan import build_plan, canonical, digest, verify_pins
 
 
+def drain_clean(snapshot):
+    return (snapshot.get('pending_ids') == [] and snapshot.get('reserved_count') == 0
+            and snapshot.get('reserved_vnd') == 0 and not snapshot.get('engine_pending')
+            and not snapshot.get('speech_pending'))
+
+
 def delivery_failure(row):
     if row.get('error') or row.get('interrupted') or row.get('dropped') or not row.get('answer'):
         return 'delivery_error'
@@ -49,8 +55,12 @@ class FixtureTelemetry:
             if not isinstance(text, str):
                 self.stop('telemetry_delta_text_missing')
                 return
+            if event.get('offset') != len(stream['text']) or event.get('len') != len(text):
+                self.stop('telemetry_delta_offset_mismatch')
+                return
             start = len(stream['text']); stream['text'] += text; stream['seq'] += 1
-            safe.update(seq=stream['seq'], text=text, unicode_chars=len(text), utf8_bytes=len(text.encode()),
+            safe.update(seq=stream['seq'], text=text, offset=start, len=len(text),
+                        unicode_chars=len(text), utf8_bytes=len(text.encode()),
                         start=start, end=len(stream['text']))
         if kind == 'segment':
             if not isinstance(event.get('raw'), str) or not isinstance(event.get('say'), str):
@@ -116,14 +126,16 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
     exclusive_json(Path(fence), {'task': 'T5.70', 'go_ref': go_ref, 'plan_sha256': expected_plan, 'at': now()})
     report = {'task': 'T5.70', 'plan': plan, 'go_ref': go_ref, 'state': 'preflight',
               'results': [], 'prelude_results': [], 'health_not_ready': [], 'telemetry': [],
+              'session_ids': [], 'microphone_packets_sent': 0, 'ack_callback_errors': [],
+              'cost_events': [], 'connection_closed_early': False,
+              'financial_finalization': 'PENDING_POST_SHUTDOWN_SNAPSHOT_AND_DIFF',
               'schedule': [{'pair': p['pair'], 'case_id': p['case_id'], 'arm': arm, 'status': 'UNRUN'}
                            for p in plan['pairs'] for arm in p['order']]}
     journal = Journal(Path(output), report)
 
     async def checkpoint():
         clean = await driver.drain()
-        if (clean.get('pending_ids') or clean.get('reserved_count') != 0 or clean.get('reserved_vnd') != 0
-                or clean.get('engine_pending') or clean.get('speech_pending')):
+        if not drain_clean(clean):
             budget.stop('drain_not_clean')
             raise ValueError('drain_not_clean')
         sample = await usage()
@@ -135,10 +147,12 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         failure = delivery_failure(row)
         if failure:
             budget.stop('prelude_' + failure)
+            row.setdefault('error', failure)  # Adapter limits dùng error khi callback từ chối.
         try:
             await checkpoint()
         except Exception:
             budget.stop('prelude_checkpoint')
+            row.setdefault('error', 'prelude_checkpoint')
         return budget.reason is None
 
     try:
@@ -159,7 +173,15 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
                     if failure:
                         budget.stop(failure)
                     await checkpoint()
-                    row['status'] = 'FAILED' if budget.reason else 'DONE'
+                    row['status'] = ('UNRUN' if result.get('no_target_turn') else
+                                     'FAILED' if budget.reason else 'DONE')
+                    if result.get('no_target_turn'):
+                        result.update(status='UNRUN', scored=False)
+                        budget.stop('target_not_started')
+                    if (report['health_not_ready'] or report['ack_callback_errors'] or
+                            report['connection_closed_early'] or report.get('cleanup_error')):
+                        budget.stop('transport_or_health_error')
+                        if row['status'] == 'DONE': row['status'] = 'FAILED'
                 except Exception as exc:
                     budget.stop('case_exception')
                     row.update(status='FAILED', error_type=type(exc).__name__)
@@ -176,6 +198,8 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         # Không cancel HTTP/TTS đã gửi. Lỗi snapshot vẫn phải để binding thu nốt.
         try:
             report['final_drain'] = await driver.drain()
+            if not drain_clean(report['final_drain']):
+                budget.stop('final_drain_not_clean')
         except Exception as exc:
             report['final_drain_error'] = type(exc).__name__
             budget.stop('final_drain_error')
@@ -211,6 +235,7 @@ def replay_stream(events, *, first_min=25, first_max=60, max_chars=200):
 
 
 def compare_replay(events):
+    from server.voice.spike.first_clause_replay import deltas_from_telemetry, replay
     ids = {e['stream_id'] for e in events}
     if len(ids) != 1:
         raise ValueError('replay_requires_one_stream')
@@ -218,7 +243,16 @@ def compare_replay(events):
     baseline = replay_stream(events)
     if [r['raw'] for r in baseline] != actual:
         raise ValueError('replay_25_does_not_match')
+    # Không flush giả sau cancel: helper đo câu đầu chỉ dùng stream đã end.
+    first = None
+    if any(e['ev'] == 'end' for e in events) and not any(e['ev'] == 'cancel' for e in events):
+        deltas, end = deltas_from_telemetry(events, next(iter(ids)))
+        first = {str(n): replay(deltas, n, end_t_ms=end) for n in (25, 10)}
+        expected = next((r for r in baseline if r['say']), None)
+        if expected and first['25']['raw'] != expected['raw']:
+            raise ValueError('first_clause_replay_does_not_match')
     return {'baseline_25':baseline, 'simulation_10':replay_stream(events,first_min=10),
+            'first_clause_replay': first,
             'measured_TTS_or_CPU':False}
 
 

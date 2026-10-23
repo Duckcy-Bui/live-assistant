@@ -64,6 +64,7 @@ def build_plan(root):
     files = {'config/config.toml', 'profiles/manifest.toml', 'profiles/system.md',
              'docs/spec/t4.101-i-review.md', 'tests/fixtures/g2/cases.json',
              'server/voice/speaker.py', 'server/voice/textnorm.py', 'server/voice/session.py',
+             'server/voice/spike/first_clause_replay.py',
              'bench/live_selftest.py', 'bench/limits_selftest.py',
              'tests/fixtures/tts/g2-questions/manifest.json'}
     for path in (root / 'profiles').glob('*.md'):
@@ -119,6 +120,9 @@ def build_plan(root):
 
 def verify_pins(root, plan):
     root = Path(root)
+    revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+    if revision != plan['measurement_revision']:
+        raise ValueError('revision_changed_since_plan')
     for relative, expected in plan['pins'].items():
         if digest((root / relative).read_bytes()) != expected:
             raise ValueError('source_changed_since_plan')
@@ -128,7 +132,8 @@ def verify_pins(root, plan):
 
 
 def require_voice_hooks(splitter_type, stream_type, voice):
-    if (not hasattr(splitter_type(), 'on_cut') or
+    if ('on_cut' not in inspect.signature(splitter_type).parameters or
+            not hasattr(splitter_type(), 'on_cut') or
             'telemetry' not in inspect.signature(stream_type).parameters or
             not hasattr(voice, 'speech_telemetry')):
         raise ValueError('voice_fixture_telemetry_missing')

@@ -22,6 +22,8 @@ class RuntimeBinding:
     async def select(self, pair, arm, catalog, ledger, collector):
         if any(brain.engine.pending for brain, _ in self.sessions):
             raise ValueError('previous_arm_still_active')
+        if any(not task.done() for task in self.speeches.values()):
+            raise ValueError('previous_speech_still_active')
         if catalog is not self.catalogs[arm] or ledger.arm != arm:
             raise ValueError('arm_binding_mismatch')
         self.active = (pair, arm, collector)
@@ -42,13 +44,18 @@ class RuntimeBinding:
         pair, arm, collector = self.active
         brain = self.factories[arm](ctx, voice)
         selected = {}
+        stream_runs = {}
+        opening_run = None
         old_trace = brain.engine.trace
         def trace(event):
             rid = event.get('attempt_id')
+            info = brain.costs.requests.get(rid)
+            run = info['run'] if info else None
             if event['type'] == 'attempt_start': self.starts.add(rid)
             if event['type'] == 'attempt_end': self.ends.add(rid)
-            if event['type'] == 'attempt_selected': selected['id'] = rid
-            self.events.append({**event, 'arm':arm, 'case_id':pair['case_id'], 'session_id':ctx.id})
+            if event['type'] == 'attempt_selected' and run is not None: selected[id(run)] = rid
+            self.events.append({**event, 'arm':arm, 'case_id':pair['case_id'], 'session_id':ctx.id,
+                                'turn':run.turn if run else None, 'revision':run.revision if run else None})
             if event['type'] == 'final_audio_timeout': self.budget.stop('final_audio_timeout')
             old_trace(event)
         brain.engine.trace = trace
@@ -58,10 +65,23 @@ class RuntimeBinding:
             old_session_trace(event)
         brain.trace = session_trace
         def telemetry(event):
-            draft = brain.draft
-            collector({**event, 'session_id':ctx.id, 'winner_attempt_id':selected.get('id'),
-                       'revision':draft.event.get('revision') if draft is not None else None})
+            if event['ev'] == 'stream_start':
+                stream_runs[event['stream_id']] = opening_run
+            run = stream_runs.get(event['stream_id'])
+            collector({**event, 'session_id':ctx.id, 'winner_attempt_id':selected.get(id(run)),
+                       'revision':run.revision if run else None})
         voice.session.speech_telemetry = telemetry
+        old_speak = voice.speak
+        def speak(*args, **kwargs):
+            nonlocal opening_run
+            opening_run = getattr(kwargs.get('budget'), 'run', None)
+            try:
+                stream = old_speak(*args, **kwargs)
+                self.speeches[stream] = asyncio.create_task(stream.done())
+                return stream
+            finally:
+                opening_run = None
+        voice.speak = speak
         old_send = ctx.send
         async def send(msg):
             if msg.get('type') == 'notice' and msg.get('code') in {'provider_error','llm_drain_incomplete'}:

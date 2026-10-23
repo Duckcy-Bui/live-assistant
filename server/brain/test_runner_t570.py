@@ -238,7 +238,13 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
                                provider_factory=lambda:FakeProvider([.001]*10))
         collector=FixtureTelemetry('B','D02',self.run.stop)
         await binding.select(dict(case_id='D02',mode='key'),'B',cats['B'],self.b,collector)
-        ctx,voice=FakeContext(),FakeVoice()
+        class TelemetryVoice(FakeVoice):
+            def speak(self, turn, **kwargs):
+                stream = super().speak(turn, **kwargs)
+                self.session.speech_telemetry(dict(ev='stream_start', stream_id=id(stream),
+                                                  turn_id=turn, t_ms=0, t_mono_ns=0, prefetch=True))
+                return stream
+        ctx,voice=FakeContext(),TelemetryVoice()
         ctx.controls['vision']='off'
         voice.session=SimpleNamespace(speech_telemetry=None,stream=None)
         brain=binding.brain_factory(ctx,voice);voice.brain=brain
@@ -252,5 +258,207 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
             self.assertGreater(self.run.totals()[1]['B'],0)
             self.assertEqual(self.run.totals()[1]['A'],0)
             self.assertTrue(all(e['arm']=='B' for e in binding.events))
+            # Hai revision cùng turn; sự kiện stream cũ tới sau khi winner mới đã chọn.
+            from .cost_tracker import TrackedGate
+            first = brain.costs.run(99, 1)
+            second = brain.costs.run(99, 2)
+            streams=[]
+            for n, run in enumerate((first, second)):
+                speech = voice.speak(99, prefetch=True,
+                    budget=TrackedGate(TurnBudgetGate(self.b, 'fixture', 30),brain.costs,run,'tts'))
+                streams.append(speech)
+                rid='fixture-selected-'+str(n)
+                brain.costs.register(rid,run,'llm')
+                brain.engine.trace(dict(type='attempt_selected',attempt_id=rid,model=cfg.policy.light_model))
+            voice.session.speech_telemetry(dict(ev='cancel',stream_id=id(streams[0]),turn_id=99,
+                                                t_ms=1,t_mono_ns=1,reason='superseded'))
+            late=collector.rows[-1]
+            self.assertEqual(late['revision'],1)
+            self.assertEqual(late['winner_attempt_id'],'fixture-selected-0')
+            for stream in streams: await stream.cancel('fixture')
+            await binding.drain(timeout_s=1)
         finally:
             await brain.close()
+
+
+class StopGateTests(unittest.IsolatedAsyncioTestCase):
+    asyncSetUp = BudgetTests.asyncSetUp
+    usage = BudgetTests.usage
+
+    async def setup_driver(self):
+        self.plan, self.cats = build_plan(ROOT)
+        self.good = dict(answer='fixture', received_audio_samples=1, seg_status=['played'],
+                         timing={k: 1 for k in ('turn_final_ms', 'llm_first_text_ms',
+                                               'first_sentence_ready_ms', 'tts_first_byte_ms')})
+        owner = self
+        class Driver:
+            offline_fixture = True
+            calls = 0
+            drains = 0
+            fail_prelude = False
+            dirty_final = False
+            async def select(inner, *args): pass
+            async def drain(inner):
+                inner.drains += 1
+                # baseline + 60 checkpoints + final
+                dirty = inner.dirty_final and inner.drains == 62
+                return dict(pending_ids=['late'] if dirty else [], reserved_count=int(dirty),
+                            reserved_vnd=1 if dirty else 0)
+            def validate_fixture(inner, row): return None
+            async def run(inner, pair, report, after, admitted):
+                inner.calls += 1
+                # Các trường page_connection của QA thực sự sử dụng.
+                report['session_ids'].append(str(inner.calls))
+                report['microphone_packets_sent'] += 1
+                report['ack_callback_errors'].extend([])
+                if inner.fail_prelude:
+                    row = {**owner.good, 'received_audio_samples': 0}
+                    report['prelude_results'].append(row)
+                    if not await after(row):
+                        return dict(error=row['error'], no_target_turn=True)
+                return copy.deepcopy(owner.good)
+        self.driver = Driver()
+        self.usage_calls = 0
+        async def usage():
+            self.usage_calls += 1
+            return self.usage(0)
+        self.get_usage = usage
+
+    async def execute(self):
+        return await execute(self.plan, self.cats, self.run, self.driver, self.get_usage,
+                             output=self.root/'result.json', fence=self.root/'fence.json',
+                             expected_plan=self.plan['sha256'], go_ref='offline-fixture')
+
+    async def test_unreviewed_driver_rejected_before_fence_or_usage(self):
+        await self.setup_driver()
+        self.driver.offline_fixture = False
+        with self.assertRaisesRegex(ValueError, 'live_binding_not_reviewed'):
+            await self.execute()
+        self.assertEqual(self.usage_calls, 0)
+        self.assertEqual(self.driver.calls, 0)
+        self.assertFalse((self.root/'fence.json').exists())
+
+    async def test_usage_baseline_error_stops_every_target_and_drains(self):
+        await self.setup_driver()
+        async def failed(): raise OSError('fixture usage unavailable')
+        self.get_usage = failed
+        result = await self.execute()
+        self.assertEqual(result['state'], 'stopped')
+        self.assertEqual(self.driver.calls, 0)
+        self.assertTrue(all(r['status'] == 'UNRUN' for r in result['schedule']))
+        self.assertEqual(self.driver.drains, 2)
+        self.assertNotIn('shop_snapshots', result)
+
+    async def test_usage_after_first_target_error_never_retries(self):
+        await self.setup_driver()
+        async def usage():
+            self.usage_calls += 1
+            if self.usage_calls > 1: raise TimeoutError('fixture')
+            return self.usage(0)
+        self.get_usage = usage
+        result = await self.execute()
+        self.assertEqual(self.driver.calls, 1)
+        self.assertEqual(self.usage_calls, 2)
+        self.assertEqual(sum(r['status'] == 'UNRUN' for r in result['schedule']), 59)
+        self.assertEqual(result['state'], 'stopped')
+
+    async def test_failed_prelude_leaves_target_unrun(self):
+        await self.setup_driver()
+        self.driver.fail_prelude = True
+        result = await self.execute()
+        self.assertEqual(result['stop_reason'], 'prelude_no_audio')
+        self.assertTrue(all(r['status'] == 'UNRUN' for r in result['schedule']))
+        self.assertFalse(result['results'][0]['scored'])
+        self.assertEqual(self.driver.calls, 1)
+
+    async def test_dirty_final_drain_never_complete(self):
+        await self.setup_driver()
+        self.driver.dirty_final = True
+        result = await self.execute()
+        self.assertEqual(self.driver.calls, 60)
+        self.assertEqual(result['state'], 'stopped')
+        self.assertEqual(result['stop_reason'], 'final_drain_not_clean')
+        self.assertEqual(result['final_drain']['pending_ids'], ['late'])
+        self.assertEqual(result['financial_finalization'], 'PENDING_POST_SHUTDOWN_SNAPSHOT_AND_DIFF')
+
+    async def test_day_rollover_stops_paid_but_local_still_allowed(self):
+        with patch.object(self.ledger, 'day', return_value='next-day'):
+            self.assertFalse(await self.a.reserve('paid', 1))
+            self.assertEqual(self.run.reason, 'day_changed')
+            self.assertTrue(await self.a.reserve('local', 0))
+
+    async def test_delta_offset_gap_not_silently_reconstructed(self):
+        failures = []
+        collector = FixtureTelemetry('A', 'C01', failures.append)
+        collector(dict(ev='delta', stream_id=1, turn_id=1, t_ms=0, t_mono_ns=0,
+                       text='mẫu', len=3, offset=2))
+        self.assertEqual(failures, ['telemetry_delta_offset_mismatch'])
+        self.assertEqual(collector.rows, [])
+
+    async def test_real_limits_adapter_keeps_L02_paused_and_L03_resume(self):
+        from contextlib import asynccontextmanager
+        from bench import limits_selftest
+        await self.setup_driver()
+        for cid in ('L02', 'L03'):
+            with self.subTest(cid=cid):
+                connections, requests = [], []
+                @asynccontextmanager
+                async def connection(report, **kwargs):
+                    inbox = asyncio.Queue()
+                    page = SimpleNamespace(setup_events=[], local_image=None, frame_seq=-1)
+                    async def send(message):
+                        page.setup_events.append(dict(direction='sent', message=message))
+                        await inbox.put(message)
+                    page.send = send
+                    page.snapshot_setup = lambda: {}
+                    c = SimpleNamespace(page=page, session_id='same', inbox=inbox, profile=['chung'],
+                                        stop_on_exit=True, welcome=dict(controls=kwargs.get('controls'),
+                                                                       resumed='resume' in kwargs))
+                    connections.append((c, kwargs))
+                    yield c
+                async def ask(page, target, mode, profile, inbox, **kwargs):
+                    requests.append((target['id'], kwargs.get('send_frame', True), page.local_image))
+                    return {**copy.deepcopy(self.good), 'turn':1, 'id':target['id'], 'mode':mode}
+                api = SimpleNamespace(CASES={cid:dict(id=cid,image='B.png')}, page_connection=connection,
+                    run_case=ask, limits_prelude=lambda _:dict(id='previous-image',image='A.png'))
+                driver = QACaseDriver(api, limits_selftest, None, {})
+                async def after(row): return True
+                row = await driver.run(dict(case_id=cid,mode='key',suite='limits'),
+                                       dict(prelude_results=[]),after,lambda:True)
+                self.assertEqual(requests[0][0], 'previous-image')
+                self.assertEqual(requests[1][:2], (cid, False))
+                if cid == 'L02':
+                    self.assertEqual(requests[1][2], 'B.png')
+                    self.assertEqual(len(connections), 1)
+                    self.assertTrue(any(e.get('action')=='change_window_while_paused'
+                                        and e.get('frame_sent') is False for e in row['setup_before_question']))
+                else:
+                    self.assertFalse(connections[0][0].stop_on_exit)
+                    self.assertEqual(connections[1][1]['resume'],dict(session_id='same',last_turn=1))
+                    self.assertTrue(row['resumed'])
+                    self.assertTrue(row['no_new_frame_after_resume'])
+
+    async def test_real_limits_adapter_prelude_no_audio_returns_unrun(self):
+        from contextlib import asynccontextmanager
+        from bench import limits_selftest
+        await self.setup_driver()
+        calls=[]
+        @asynccontextmanager
+        async def connection(report, **kwargs):
+            page=SimpleNamespace(setup_events=[],snapshot_setup=lambda:{})
+            yield SimpleNamespace(page=page,session_id='fixture',profile=[],inbox=None)
+        async def ask(*args, **kwargs):
+            calls.append('prelude')
+            return {**self.good,'received_audio_samples':0}
+        api=SimpleNamespace(CASES={'L02':dict(id='L02',image='B.png')},page_connection=connection,
+            run_case=ask,limits_prelude=lambda _:dict(id='previous-image'))
+        driver=QACaseDriver(api,limits_selftest,None,{})
+        async def after(row):
+            failure=delivery_failure(row)
+            row['error']=failure
+            return failure is None
+        row=await driver.run(dict(case_id='L02',mode='key',suite='limits'),
+                             dict(prelude_results=[]),after,lambda:True)
+        self.assertTrue(row['no_target_turn'])
+        self.assertEqual(row['error'],'no_audio')
+        self.assertEqual(calls,['prelude'])
