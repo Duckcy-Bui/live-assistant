@@ -342,3 +342,5 @@
 [2026-10-23 22:16:49 +0700] RESUME CPU theo lead22:15/L55: tiếp ứng viên la-brain-t570-live-gated d2e64e2, chưa GO/livefalse. Bộ bị ngắt261test/90subtest không tính toàn bộPASS; hoàn tất source/docs rồi chạy runner+voice notgpu.
 
 - 2026-10-23T22:24:48+07:00 DONE CPU T5.70 f7f6e378527cbf8ce7f57ce47a9c79f382bc3d4e; 568+90sub, focused49+34sub; CLI=false/chưa GO. Bắt đầu ledger/TTS metadata riêng.
+
+- 2026-10-23T22:29:00+07:00 DONE ledger/TTS metadata 4fa46d0cd4b50dae5553300929acc0fb92e988e7; 76+13sub CPU. Tiếp sửa P2 Ctrl+C T5.70, CLI vẫnFalse.

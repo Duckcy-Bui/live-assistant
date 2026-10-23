@@ -555,3 +555,4 @@
 - 22:24 gộp po g2-result/after-g2-plan 79dee77; nhắc po cập nhật G2-03 đã đối soát.
 - 22:25 brain ứng viên T5.70 f7f6e37 (568 CPU, live đóng) → qa review toàn nhánh, voice review phần voice; brain sang sửa ledger TTS.
 - 22:25 cron: cả 6 chạy. frontend nhãn Nguồn a0a206d (po soát chữ) + kết luận con trỏ e64a308: Firefox Linux xin portal Metadata, không nhúng con trỏ; đề xuất chủ dự án thử 2 phút 0đ.
+- 22:29 gộp trace SID 032135f+0f96fdc+qa 2a61349 → main 7bdfca2 (voice 408, app 173). voice review T5.70 f7f6e37 ĐẠT (1 thấp); qa P2 Ctrl+C không tới con → brain sửa kênh stop. brain ledger 4fa46d0 → qa review + (c). po copy Nguồn 5785d75.
