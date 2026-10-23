@@ -602,3 +602,4 @@
 - 23:44 GỘP qa ini d5716de + vectors Android (3b0495e..8e7fd64) + qa e8f91ab/c7c831f + po android-a3-a4 9a22e14 → main (brain 516, tests 755). voice PhienNghe d427cfc; frontend A3 UI c7123f7 (33 test) → voice review, po câu nháp; brain stream client theo interface.
 - 23:45 cron: frontend rảnh → A3 UI bản 2 (nối PhienNghe + FGS micro); còn lại đang chạy.
 - 23:45 voice review A3 UI c7123f7: ĐẠT có điều kiện (V1 thiếu 05b118e/PhienNghe, T1 half_duplex, T2 TTS sẵn sàng) → frontend bản 2. po câu A3 UI 2ba3da2 gộp main.
+- 23:49 watchdog: po rảnh → nháp báo cáo sáng; voice → sự kiện giọng sẵn sàng + làm nóng TTS.
