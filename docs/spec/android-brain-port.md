@@ -1,8 +1,9 @@
 # Android: chuyển phần brain và giữ các luật tiền
 
 Bản thiết kế offline theo L-58 (23/10/2026): app Kotlin độc lập trên Samsung
-Galaxy A06, làm song song với bản máy tính. **Chưa có code Kotlin, test vector
-xuất thật, gọi mạng hay kết quả trên điện thoại.** Các mục ghi “đề xuất” cần
+Galaxy A06, làm song song với bản máy tính. **Chưa có code Kotlin, gọi mạng hay kết quả trên điện thoại.** Bộ đầu tiên
+36 vector CPU ở `server/brain/android_vectors/v1/`; oracle và giới hạn đọc trong
+[README vector](../../server/brain/android_vectors/README.md). Các mục ghi “đề xuất” cần
 review; không thay quyết định về micro/màn hình/đưa dữ liệu ra ngoài máy.
 
 Nguồn nội bộ đã đọc: [kế hoạch Android](android-plan.md),
@@ -141,20 +142,19 @@ không làm tròn mỗi request; chỉ định dạng ở UI. VND/credit tính n
 - Row tổng gồm hedge, bản bỏ và event muộn. `discarded_vnd` là phần con, không
   cộng lần hai. Snapshot last/rows upsert request/turn, không cộng như delta.
 
-**Khoảng trống cần chốt trước A3:** `RuntimeFactory` hiện chỉ cấp hour policy
-cho ledger khi observe/memory bật; `_admit_general` lấy hour cap từ các policy
-đó/hold nhóm. Khi cả hai tắt, số hour_rate vẫn được báo nhưng không phải cổng
-7.000đ độc lập. Kế hoạch Android yêu cầu trần giờ 7.000đ: đề xuất admission
-hour riêng luôn bật trên Android; đây là khác biệt có chủ ý phải được lead
-chốt và có vector riêng, không tuyên bố tương đương Python hiện tại ở ca này.
-Không đổi code máy tính trong nhiệm vụ docs này.
+**Đã chốt bởi lead 23/10 22:55:** Android luôn áp trần **7.000đ/giờ trượt**,
+độc lập với observe/memory. Trần cục bộ trong lúc dev là **5.000đ/ngày**.
+Đây là khác biệt có chủ ý so với RuntimeFactory Python máy tính (hour gate hiện
+phụ thuộc observe/memory/hold); oracle Android dùng lớp mở rộng riêng và vector
+riêng, không đổi mặc định sản phẩm máy tính. Khoản 0đ vẫn theo L-47.
 
-**Hai thiết bị:** ledger trên điện thoại và PC độc lập không thể tự chặn tổng
-20.000đ/ngày của team nếu cùng chạy. Không dùng usage GET làm khóa giao dịch.
-Trước GO Android cần lead phân bổ phần ngân sách/ngày cho thiết bị (tổng không
-vượt trần team), hoặc chọn cơ chế điều phối; trong thời gian dev chỉ một slot
-trả tiền theo L-43. Key riêng từng thiết bị giúp đối soát, không tự tạo trần tổng.
-Không tự chọn/tạo key hoặc mở backend đồng bộ khi chưa duyệt.
+**Trần team:** trước mỗi GO Android, lead kiểm tiền ngày từ shop usage của key
+(gồm cả PC) để team không vượt **20.000đ/ngày**; không đồng bộ ledger hai máy
+ở giai đoạn này. Shop usage cộng dồn cả key nên cần mốc đầu ngày và mốc trước GO
+cùng key, không dùng tổng từ lúc tạo key làm tiền một ngày. Thiếu mốc thì chưa
+đủ đối soát để cấp GO. Mọi run vẫn cần GO + trần riêng và slot độc quyền L-43.
+Cổng cục bộ 5.000đ không tự chứng minh còn quỹ team; thông tin lead xác nhận
+không thay admission từng request. Không tự tạo key hoặc backend đồng bộ.
 
 ## 6. Key: Keystore bảo vệ khóa mã hóa, không nhét API key vào APK
 
@@ -205,9 +205,11 @@ Log vận hành không có prompt/transcript/ảnh/âm/token; chỉ xuất bộ 
 dùng chọn. Không chép data/acceptance hoặc data/wer vào test vector. Ledger lưu
 khi crash; request dở được chỉ rõ reserved/unknown, không báo “đã đối soát”.
 
-## 8. Test vector Python → JSON → Kotlin (đề xuất, chưa xuất)
+## 8. Test vector Python → JSON → Kotlin (đã xuất đợt 1, phần mở rộng còn đề xuất)
 
-Đề xuất thư mục do QA/brain chốt: `tests/vectors/brain/v1/`. Exporter Python
+Đợt 1 nằm trong `server/brain/android_vectors/v1/` (brain sở hữu). 36 ca gồm
+ledger, giá/giữ chỗ, prompt, đối soát và quỹ trước GO; chưa có SSE/drain/session/
+Keystore. Bảng dưới là phạm vi đầy đủ để xuất dần, không phải tất cả đã chạy. Exporter Python
 chỉ dùng provider/clock/key/TTS fixture và SQLite tạm; không đọc key thật, không
 GET giá/usage, không mở app hay model. Kotlin chạy cùng đầu vào bằng clock giả
 và fake transport, so **kết quả đã ghim do Python xuất**, không tự viết oracle
@@ -233,7 +235,7 @@ UTF-8; ảnh chỉ fixture kèm SHA, không ảnh riêng tư.
 | SSE/usage | CRLF, nhiều data line, chia byte tùy ý, thinking/ping, message_start/delta lặp, message_stop chưa EOF, truncated/invalid UTF-8/JSON | `test_providers.py`, `test_header_timing.py`, `test_cancel_cost.py` |
 | Tiền | Tất cả giá token/cache, reserve trước hit, output UTF-8/3 khi cần ước tính, rate missing/null/NaN | `test_providers.py`, `test_prompt_cache_budget.py`, `test_cancel_cost.py`, `test_prompt_cache.py` |
 | Admission/ledger | Đồng thời hai reserve gần cap, 0đ, duplicate, unknown, settle lặp, cancel trước commit, promote/deferred hedge | `test_zero_budget.py`, `test_deferred_hedge.py`, `test_tts_request_metadata.py` ở 4fa46d0 |
-| Clock/quota | Biên ngày/3600 s, clock lùi/reboot, holds nhóm, hour gate Android riêng | `test_observe_budget.py`, `test_memory_budget.py`; ca Android mới cần chốt |
+| Clock/quota | Biên ngày/3600 s, clock lùi/reboot, holds nhóm, hour gate Android riêng | `test_observe_budget.py`, `test_memory_budget.py`; ca Android riêng theo lead 22:55 |
 | Deadline/drain | winner chậm EOF12,5s; draft có chữ +12,8s; final_audio12s; 4drain+1active; no-header8/30; chỉ ba lý do ép đóng | `test_after_text_deadline.py`, `test_runtime.py`, `test_drain_notice.py`, `test_late_headers.py` |
 | Session | partial trùng/NFC, nói tiếp, tối đa4draft, profile đổi, promote không phát sớm, stop/close không hủy HTTP | `test_session.py`, `test_commands.py`, `test_drain_summary.py` |
 | Cost/UI | last/rows, event TTS muộn, engine unknown, tiền0/kind, không cộng discard và llm_by_provider lần hai | `test_cost_tracker.py`, `test_money_pipeline.py` |
@@ -267,8 +269,8 @@ phải do scheduler giả quy định, không dùng sleep thật để mong kế
 
 ## 9. Các cổng trước khi gọi app Android là đạt
 
-1. Lead chốt hour gate, phân bổ ngân sách hai thiết bị, credential/key và các
-   câu A0 còn thiếu; không tự thay lựa chọn STT để ép giữ deadline máy tính.
+1. Áp hour gate 7.000đ và local day 5.000đ đã chốt; lead kiểm quỹ team trước
+   mỗi GO, chốt credential/key và các câu A0 còn thiếu; không tự thay lựa chọn STT để ép giữ deadline máy tính.
 2. QA/brain pin baseline rồi xuất vector, review expected âm/dương; Kotlin
    chạy toàn bộ không mạng. Báo số vector đạt/thất bại, không nói runtime PASS.
 3. Test Android riêng: Keystore/backup/rotation, kill/restart giữa reserve-POST-
