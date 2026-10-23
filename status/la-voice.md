@@ -249,3 +249,4 @@
 - 17:36 bắt đầu review chéo la-ui M2 ccdc493 + 6686b5e (chỉ đọc + unit CPU)
 - 17:38 xong review la-ui ccdc493+6686b5e: vừa 1 (preview làm state speaking), thấp 3; đã gửi la-frontend + la-lead. Tiếp: preview:true trên state (voice) + sửa CSP/SID mini theo la-qa
 - 17:41 sửa T5.94 theo la-qa: cd03211 (CSP mini.css, SID, client/ack/dedup, gui kiểm hạn, câu đầu); mini 17, npm 136 passed. Tiếp V1.
+- 17:43 V1 xong la-voice-t593 544505d (state preview:true); 126 passed. Đã gửi la-frontend + la-lead. Chờ việc.

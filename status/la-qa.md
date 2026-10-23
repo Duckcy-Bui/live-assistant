@@ -313,3 +313,5 @@
 2026-10-23T17:28:16+07:00 — Xong T5.96 helper599432d0ec7cff75fff3b26957c49bdba6795dfe:34CPU/DOM-BiDi giảPASS31,39ms+20CSSpairsla-uiPASS. Checklistdocs0f58466 riêng;reviewflakySpace/Esc d58be0eec9b366c549d628f9b4466e11eb5cc1ed đã gửi lead/frontend. KhôngFirefox/877x/API/GPU;runtimeUNRUN,frontend gắn hook trênla-ui.
 
 2026-10-23T17:31:20+07:00 — Bắt đầu review T5.94 snapshot5933a1b: chỉ source+unitCPU trong checkout tách biệt, allowlist/SID/160ký tự/liveness/ACK/nhiều mini. Không Firefox/cổng/API/GPU, không sửa peer.
+
+2026-10-23T17:43:53+07:00 — T5.94 review gốc đã commit 8d72161a50229b4e2f976dcae5a184f9629b598d (1cao/4vừa, 12unitPASS+CPUprobe). Bắt đầu kiểm sửa cd03211187fc560e517af389d4c7c2fc294e1fd0 bằng probe CPU; không Firefox/cổng/GPU/API.
