@@ -566,3 +566,4 @@
 - 22:40 L-59 toàn quyền A06 (giới hạn lead); cài hello cfb7c07 (aapt2: không quyền nguy hiểm) → Success, mở được.
 - 22:40 giao máy A06 cho voice chạy A2 giọng 40471fb (scripts lead đã đọc); frontend chờ.
 - 22:40 frontend A2 màn hình 536616c (MediaProjection 1 app, khung nổi, không INTERNET) → xếp lượt máy sau voice; cần chủ dự án bấm chọn app.
+- 22:44 voice A2 giọng xong 22:40–22:44: nhận dạng trên máy có, vi-VN supported_on_device chưa cài (0/33 chữ); TTS Google 6 giọng vi-VN offline, âm đầu 10–99 ms (lạnh 1555 ms lần khởi tạo). Giao máy frontend; voice làm (b) + nút tải gói vi-VN.
