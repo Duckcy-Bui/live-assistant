@@ -142,10 +142,10 @@ try {
     await choDen("document.getElementById('giu-thuc').textContent.startsWith('Đang giữ máy thức trong lúc phiên bật. Ngăn máy tự ngủ hoặc tự khóa')", 5));
   // T4.88: chọn model lượt thường; danh sách và tiền ước tính từ máy chủ (FakeBrain), Haiku 5.5 mờ vì thiếu key
   ghi(`T4.88: ô chọn model ${await chay("JSON.stringify([...document.getElementById('cd-model').options].map((o) => o.text + (o.disabled ? ' [mờ]' : '')))")}`,
-    await chay("(o => o.length === 4 && o[2].text === 'Sonnet 5.5 — khoảng 19đ/lượt' && o[3].disabled && o[3].text.includes('chưa có key'))([...document.getElementById('cd-model').options])"));
+    await chay("(o => o.length === 4 && o[2].text === 'Sonnet 5.5 — khoảng 19đ/lượt' && o[3].disabled && o[3].text.includes('chưa có khóa truy cập'))([...document.getElementById('cd-model').options])"));
   await chay("document.getElementById('cd-model').value = 'claude-sonnet-5-5'; document.getElementById('cd-luu').click(); true");
-  ghi('T4.88: lưu model Sonnet 5.5 → "Đang dùng: Sonnet 5.5 — khoảng 19đ/lượt"',
-    await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('cd-model-chu').textContent === 'Đang dùng: Sonnet 5.5 — khoảng 19đ/lượt'", 5));
+  ghi('T4.88: lưu model Sonnet 5.5 → "Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt"',
+    await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('cd-model-chu').textContent === 'Theo cài đặt: Sonnet 5.5 — khoảng 19đ/lượt'", 5));
   const fileCd = JSON.parse(readFileSync(join(thuMucCfg, 'settings.json'), 'utf8'));
   ghi(`T5.24: file ${JSON.stringify(fileCd)} quyền ${(statSync(join(thuMucCfg, 'settings.json')).mode & 0o777).toString(8)}`,
     (statSync(join(thuMucCfg, 'settings.json')).mode & 0o777) === 0o600 && fileCd.values.tts_voice === 'Hải Đăng' && fileCd.values.inhibit === 'idle+suspend' && fileCd.values.voice_commands === true

@@ -5,8 +5,8 @@
 const CHE_DO = { suspend: 'suspend', 'idle+suspend': 'idle+suspend', off: false };
 const TEN_KHOA = { tts_voice: 'giọng đọc', voice_commands: 'lệnh nói', inhibit: 'giữ máy thức', light_model: 'model trả lời' };
 
-// T4.88 / L-48: nhãn một lựa chọn model. Tiền ước tính là số của máy chủ (brain), không tính ở trang.
-const LY_DO_MODEL = { no_key: 'chưa có key cho model này', no_price: 'chưa có giá của shop cho model này' };
+// T4.88 / L-48, ui-copy mục 19 (la-po 1836c76): nhãn một lựa chọn model. Tiền ước tính là số của máy chủ (brain).
+const LY_DO_MODEL = { no_key: 'chưa có khóa truy cập cho model này', no_price: 'chưa có bảng giá của shop cho model này' };
 const dongUocTinh = (x) => `${x.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}đ`;
 export function nhanModel(m) {
   if (!m.available) return `${m.name} — chưa dùng được: ${LY_DO_MODEL[m.reason] ?? 'chưa sẵn sàng'}`;
@@ -62,7 +62,8 @@ export function taoCaiDat({ $, gui, nhatKy = () => {} }) {
     selM.value = st.overridden?.includes('light_model') ? v.light_model : '';
     $('cd-model-nhan').hidden = $('cd-model-o').hidden = !st.models;
     const dangDung = (st.models ?? []).find((m) => m.id === v.light_model);
-    $('cd-model-chu').textContent = dangDung ? `Đang dùng: ${nhanModel(dangDung)}` : '';
+    // Theo giá trị máy chủ đã lưu (st.values), không theo ô chọn chưa lưu.
+    $('cd-model-chu').textContent = dangDung ? `Theo cài đặt: ${nhanModel(dangDung)}` : '';
     for (const r of document.querySelectorAll('input[name="cd-giu-thuc"]')) r.checked = CHE_DO[r.value] === v.inhibit;
     $('cd-giu-thuc-chu').textContent = st.inhibit_supported ? '' : 'Máy chưa hỗ trợ giữ máy thức. Lựa chọn được lưu nhưng chưa có hiệu lực.';
     $('cd-lenh-noi').checked = !!v.voice_commands;
