@@ -338,3 +338,4 @@
 - 17:09 gộp po g2-retake d748356 → b771332.
 - 17:09 T5.94 contract duyệt: role=mini + token RAM từ welcome, lệnh listen/vision toggle + interrupt, preview ≤160 ký tự là prefix câu đầu.
 - 17:10 chốt T5.91 M0 (be4c1fb): font tự host, 0.85rem, luôn tối, chữ 'Gửi', Cài đặt panel cùng trang, trần tiền chỉ hiển thị, thu gọn = BroadcastChannel (bỏ WS phụ của brain).
+- 17:10 gộp qa UI checklist 0f58466 → 553224a.
