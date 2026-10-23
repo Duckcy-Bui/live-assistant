@@ -449,3 +449,4 @@
 - 18:41 watchdog: cả 6 đang chạy; chờ qa kiểm 4e08bce để gộp la-ui.
 - 18:41 voice kiểm b461e12: V1/T1/T2 ĐẠT; T3 chưa (privacy chỉ engine đầu) → brain dùng tts_privacy(chain); lead rút chỉ thị 'mặc định local'.
 - 18:42 qa review batch2 gốc e462db4 (42 unit, 1000 so sánh, 2 P2); 5d39d8e kiểm sau la-ui 4e08bce.
+- 18:42 brain T3 5212983 (privacy toàn chuỗi); voice kiểm T3, po review runner trên HEAD này.
