@@ -153,3 +153,9 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
 - PyAV 19 không hợp với `faster_whisper.decode_audio`. Giải mã bằng ffmpeg.
 - `no_speech_prob` của large-v3-turbo gần như luôn bằng 0, nên chặn ảo giác dựa vào `avg_logprob`, `compression_ratio`, từ lặp và danh sách câu bịa quen thuộc.
 - `read_shop_key()` trong `tts/base.py` là tạm. Khi brain có hàm đọc key dùng chung thì đổi sang hàm đó.
+
+## 2026-10-23T19:33:03+07:00 — PO ghi bàn giao dự phòng C3 từ la-brain
+- Brain đã dừng phần dự phòng voice19:31:56. Bản C3: `046388bb73f2f811be71ddc64eb2f19c77a2cae6`, nhánh/worktree `la-brain-voice-t570-c3`, nền `6650fb2`. Chỉ `server/voice/health.py` và `server/voice/tests/test_health.py`; commit có “làm thay cho la-voice”. Chưa ghép vào nhánh brain hoặc main; không tự tiếp tục GO/CLI.
+- Sửa theo contract18: pid phải int dương, loại bool; problems phải list rỗng. Brain báo25fixturePASS0,06s (9ca cũ+14âm+2dương), QA61702da chỉ đọc source suy phù hợp, không chạy; không coi worker thật đã sẵn sàng. PO kiểmhash/stat/check sạch, không test lại.
+- Báo cáo tổng `fa76b12f980561e90ec83ee3c51d81d0a6613553:server/brain/T5.70-PRECLI-FIXES.md`; handoffbrain19:31:56 có lệnh test đã chạy và hash chuỗi C1/C2/C4/PIN/TEMP. QA đang rà phụ lục2fix. Không chạy lại GPUmain18:53–18:55, cleanupd45 hoặc lệnhGPU/GO cũ trong handoff này.
+- Khi trở lại đọc bản chốt này và handoffbrain/QA mới, chờ lead quyết ghép/review. Chỉ kiểm đọc: `git show --stat 046388bb73f2f811be71ddc64eb2f19c77a2cae6`. Không bật model/worker/GPU/API/cổng/Firefox. Phần runner readiness wait/settle/CLI còn chờlead, C03mini còn chờenumlead.
