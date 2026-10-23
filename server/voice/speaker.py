@@ -11,6 +11,7 @@ Trước khi thiết kế được duyệt, API có thể đổi.
 from __future__ import annotations
 
 import asyncio
+import itertools
 import logging
 import time
 import uuid
@@ -24,6 +25,7 @@ from .tts import FallbackTts, TtsEngine, TtsError
 from .tts.base import credit_to_vnd
 
 log = logging.getLogger('server.voice.tts')
+_STREAM_IDS = itertools.count(1)   # T5.70: stream_id ổn định trong tiến trình (phân biệt bản soạn/revision cùng lượt)
 
 UPPER_MS_PER_CHAR = 120 * 1.5   # trần ước tính thời lượng audio để giữ ngân sách (đo: ~66 ms/ký tự)
 # T4.100: engine có `reports_start` (worker VieNeu chạy từng câu một) tính timeout byte đầu từ lúc worker thật sự bắt đầu
@@ -131,9 +133,12 @@ class SpeechStream:
     def __init__(self, turn_id: int, engine: TtsEngine, cfg: TtsConfig, *,
                  send_audio: Callable[[AudioOut], Awaitable[None]], send_control: Emit, emit: Emit,
                  budget: BudgetGate | None = None, on_first_audio: Callable[[], None] | None = None,
-                 prefetch: bool = False):
+                 prefetch: bool = False, telemetry: Callable[[dict], None] | None = None):
         """prefetch=True (L-17): soạn sẵn tối đa cfg.prefetch_segments câu, đệm PCM trong RAM, không gửi gì xuống
-        trang cho tới khi `await promote()`. Hủy trước khi promote thì không gửi tts_stop."""
+        trang cho tới khi `await promote()`. Hủy trước khi promote thì không gửi tts_stop.
+        telemetry (T5.70, chỉ cho harness đo bằng fixture; production None): gọi telemetry(dict) với các sự kiện
+        stream_start / delta (có CHỮ nguyên văn) / cut / segment (có raw/say) / promote / end / cancel; mỗi dict có
+        ev, turn_id, stream_id, t_ms (cùng đồng hồ với timing), t_mono_ns. Lỗi trong callback bị bỏ qua."""
         self.turn_id = turn_id
         self.cfg = cfg
         self.engines = _flatten(engine)
@@ -142,7 +147,12 @@ class SpeechStream:
         self._emit_raw = emit
         self.budget = budget or NoBudget()
         self.on_first_audio = on_first_audio
-        self.splitter = SentenceSplitter(cfg.first_clause_min_chars, first_max_chars=cfg.first_segment_max_chars)
+        self.telemetry = telemetry
+        self.stream_id = next(_STREAM_IDS)
+        self._fed = 0                    # số ký tự đã nhận qua feed() (offset Unicode của delta kế tiếp)
+        self._pieces = 0                 # số đoạn splitter/feed_sentence đã trả (khớp cut.piece với segment.piece)
+        self.splitter = SentenceSplitter(cfg.first_clause_min_chars, first_max_chars=cfg.first_segment_max_chars,
+                                         on_cut=self._on_cut if telemetry else None)
         self.segs: list[_Seg] = []
         self.cursor = 0
         self.ended = False
@@ -162,6 +172,7 @@ class SpeechStream:
         self._stop_ack = asyncio.Event()
         self._result: asyncio.Future[SpeechResult] = asyncio.get_running_loop().create_future()
         self._pump = asyncio.create_task(self._run())
+        self._tele('stream_start', prefetch=prefetch)
 
     async def emit(self, ev: dict) -> None:
         if ev.get('type') == 'voice.cost' and ev.get('vnd') is not None:
@@ -173,6 +184,9 @@ class SpeechStream:
     def feed(self, text_delta: str) -> None:
         if self.ended or self.cancelled:
             return
+        if self.telemetry:
+            self._tele('delta', text=text_delta, offset=self._fed, len=len(text_delta))
+        self._fed += len(text_delta)
         for s in self.splitter.feed(text_delta):
             self._add(s)
 
@@ -182,6 +196,8 @@ class SpeechStream:
         Không trộn với feed() trong cùng một stream."""
         if self.ended or self.cancelled:
             return
+        if self.telemetry:
+            self._tele('cut', piece=self._pieces, reason='feed_sentence', raw_len=len(text.strip()))
         self._add(text.strip())
 
     def end(self) -> None:
@@ -190,6 +206,7 @@ class SpeechStream:
         for s in self.splitter.flush():
             self._add(s)
         self.ended = True
+        self._tele('end')
         self._new.set()
 
     async def cancel(self, reason: str) -> None:
@@ -198,6 +215,7 @@ class SpeechStream:
             return
         self.cancelled = reason
         self.timing['cancel_ms'] = _now_ms()
+        self._tele('cancel', reason=reason)
         tasks = [self._pump] + [s.task for s in self.segs if s.task]
         for t in tasks:
             t.cancel()
@@ -264,12 +282,31 @@ class SpeechStream:
 
     # ---------- bên trong ----------
 
+    def _tele(self, ev: str, *, t_ms: float | None = None, **kw) -> None:
+        """T5.70: một sự kiện đo cho harness; không có telemetry thì không làm gì."""
+        if not self.telemetry:
+            return
+        try:
+            self.telemetry({'ev': ev, 'turn_id': self.turn_id, 'stream_id': self.stream_id,
+                            't_ms': _now_ms() if t_ms is None else t_ms, 't_mono_ns': time.monotonic_ns(), **kw})
+        except Exception as e:  # noqa: BLE001 - đo không bao giờ làm hỏng stream
+            log.debug('telemetry lỗi: %s', type(e).__name__)
+
+    def _on_cut(self, seg: str, reason: str, info: dict) -> None:
+        self._tele('cut', piece=self._pieces, reason=reason, raw_len=len(seg), **info)
+
     def _add(self, sentence: str) -> None:
+        piece, self._pieces = self._pieces, self._pieces + 1
         say = for_tts(sentence)
+        now = _now_ms()
+        if self.telemetry:
+            # t_ms của đoạn có chữ đầu tiên = đúng first_sentence_ready_ms
+            self._tele('segment', t_ms=now, piece=piece, seg=len(self.segs) if say else None, raw=sentence, say=say,
+                       skipped_empty=not say)
         if not say:
             return
         seg = _Seg(len(self.segs), sentence, say)
-        self.timing.setdefault('first_sentence_ready_ms', _now_ms())
+        self.timing.setdefault('first_sentence_ready_ms', now)
         self.segs.append(seg)
         if seg.idx < self.cursor + self.cfg.max_inflight and self._may_synth(seg.idx):
             self._start(seg)
@@ -284,6 +321,7 @@ class SpeechStream:
             return
         self.promoted = True
         self.timing['promote_ms'] = _now_ms()
+        self._tele('promote', t_ms=self.timing['promote_ms'])
         self._promote_loop_t = asyncio.get_running_loop().time()
         for j in range(self.cursor, min(len(self.segs), self.cursor + self.cfg.max_inflight)):
             self._start(self.segs[j])

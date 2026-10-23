@@ -117,6 +117,8 @@ class VoiceSession:
         self.utt_start_ms: float | None = None
         self._tasks: set[asyncio.Task] = set()
         self._stt_reload: asyncio.Task | None = None   # T5.18: đang nạp lại Whisper sau lỗi
+        # T5.70: hook đo cho harness fixture (SpeechStream.telemetry); production None
+        self.speech_telemetry: Callable[[dict], None] | None = None
 
     # ---------- API ----------
 
@@ -239,7 +241,8 @@ class VoiceSession:
         st = SpeechStream(turn_id, self.engine, self.cfg.tts, send_audio=self.send_audio,
                           send_control=self.send_control, emit=self.emit,
                           budget=budget if budget is not None else self.budget,
-                          on_first_audio=lambda: self._set_state('speaking'), prefetch=prefetch)
+                          on_first_audio=lambda: self._set_state('speaking'), prefetch=prefetch,
+                          telemetry=self.speech_telemetry)
         self.stream = st
         self.streams[turn_id] = st
         while len(self.streams) > 8:

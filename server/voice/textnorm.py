@@ -245,6 +245,10 @@ def for_tts(text: str) -> str:
     return t if re.search(r'\w', t) else ''
 
 
+# T5.70: lý do cắt mà SentenceSplitter báo qua on_cut (đúng nhánh code). hard_limit hiện không tới được (phần trước
+# ≥ 15 ký tự luôn có khoảng trắng); giữ để nhánh phòng thủ vẫn có tên.
+CUT_REASONS = ('newline', 'end_punct', 'first_comma', 'cap_comma', 'overlong_comma', 'hard_after_token', 'hard_space',
+               'hard_limit', 'max_chars_comma', 'max_chars_space', 'max_chars_limit', 'flush')
 CAP_COMMA_MIN = 15   # khi phải cắt câu đầu cho ngắn: dấu phẩy chỉ dùng nếu phần trước đủ dài (không cắt "Ừ,")
 _END = '.!?…;'
 _CLOSERS = '"\')]}”’»'
@@ -302,25 +306,41 @@ class SentenceSplitter:
       đầu ~0,11 s bất kể độ dài; trần này chỉ còn giúp khi rơi xuống shop.
     - T5.77: không cắt sau viết tắt đứng trước tên (TP., TS.…), sau "Bước 1."/"Mục 2." ở đầu câu hay "1." đầu dòng; "v.v."/"vd."
       chỉ là hết câu khi chữ sau viết hoa. Cắt cứng không để đoạn đầu chỉ còn vài chữ trước một URL dài.
+    - T5.70 (đo): on_cut(seg, reason, info) được gọi một lần cho mỗi đoạn trả ra, reason lấy đúng nhánh đã cắt (CUT_REASONS);
+      info = {cut_index, buf_len, emitted_index}. Mặc định None: không đổi gì.
     """
 
-    def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200, first_max_chars: int | None = None):
+    def __init__(self, first_clause_min_chars: int = 25, max_chars: int = 200, first_max_chars: int | None = None,
+                 on_cut=None):
         self.first_min = first_clause_min_chars
         self.max_chars = max_chars
         self.first_max = first_max_chars
+        self.on_cut = on_cut
         self.buf = ''
         self.emitted = 0
+        self._why: str | None = None     # nhánh vừa trả chỗ cắt (T5.70)
 
     def feed(self, delta: str) -> list[str]:
         self.buf += delta
         out = []
         while (cut := self._find_cut()) is not None:
-            out += self._take(cut)
+            buf_len, why = len(self.buf), self._why
+            got = self._take(cut)
+            if got and self.on_cut:
+                self.on_cut(got[0], why, {'cut_index': cut, 'buf_len': buf_len, 'emitted_index': self.emitted - 1})
+            out += got
         return out
 
     def flush(self) -> list[str]:
         rest, self.buf = self.buf, ''
-        return self._clean(rest)
+        got = self._clean(rest)
+        if got and self.on_cut:
+            self.on_cut(got[0], 'flush', {'cut_index': len(rest), 'buf_len': len(rest), 'emitted_index': self.emitted - 1})
+        return got
+
+    def _cut(self, at: int | None, why: str) -> int | None:
+        self._why = why
+        return at
 
     def _find_cut(self) -> int | None:
         cut = self._natural_cut()
@@ -329,28 +349,28 @@ class SentenceSplitter:
             head = self.buf[:lim + 1]
             k = head.rfind(', ')
             if k >= 0 and len(head[:k].strip()) >= CAP_COMMA_MIN:
-                return k + 1
+                return self._cut(k + 1, 'cap_comma')
             hard = 2 * lim
             if cut is not None and cut <= hard or cut is None and len(self.buf) <= hard:
                 return cut                                # chờ hết câu, không cắt giữa cụm từ
             k = self.buf.find(', ', lim, hard)            # câu quá dài: dấu phẩy đầu tiên sau trần, trước 2 × trần
             if k >= 0:
-                return k + 1
+                return self._cut(k + 1, 'overlong_comma')
             s0 = self.buf.rfind(' ', 0, lim) + 1          # đầu từ chứa ký tự thứ lim
             e0 = self.buf.find(' ', lim)
             if len(self.buf[:s0].strip()) < CAP_COMMA_MIN and (e0 < 0 or e0 - s0 >= LONG_TOKEN):
                 # T5.77: URL/đường dẫn dài vắt qua trần mà phần trước quá ngắn ("Tài liệu ở"): cắt SAU từ đó (for_tts
                 # chỉ đọc tên miền), không cắt trong nó; chưa thấy hết từ thì chờ
-                return e0 if e0 > 0 else None
+                return self._cut(e0, 'hard_after_token') if e0 > 0 else None
             k = _space_before(head, len(head))
-            return k if k > 0 else lim
+            return self._cut(k, 'hard_space') if k > 0 else self._cut(lim, 'hard_limit')
         return cut
 
     def _natural_cut(self) -> int | None:
         b = self.buf
         for i, ch in enumerate(b):
             if ch == '\n':
-                return i + 1
+                return self._cut(i + 1, 'newline')
             if ch in _END:
                 j = i + 1
                 while j < len(b) and (b[j] in _END or b[j] in _CLOSERS):
@@ -367,18 +387,20 @@ class SentenceSplitter:
                             return None  # chưa biết chữ sau viết hoa hay thường: chờ thêm
                         if b[k] != '\n' and not b[k].isupper():
                             continue
-                    return j
+                    return self._cut(j, 'end_punct')
                 if j >= len(b):
                     return None  # chưa biết ký tự sau: chờ thêm
         if self.emitted == 0:
             m = re.search(r',\s', b)
             if m and len(b[:m.start()].strip()) >= self.first_min:
-                return m.end()
+                return self._cut(m.end(), 'first_comma')
         if len(b) > self.max_chars:
             head = b[:self.max_chars]
             k = head.rfind(', ')
-            k = k + 1 if k > 0 else _space_before(head, len(head))
-            return k if k > 0 else self.max_chars
+            if k > 0:
+                return self._cut(k + 1, 'max_chars_comma')
+            k = _space_before(head, len(head))
+            return self._cut(k, 'max_chars_space') if k > 0 else self._cut(self.max_chars, 'max_chars_limit')
         return None
 
     def _take(self, cut: int) -> list[str]:
