@@ -50,6 +50,11 @@ CASES = [
     # danh sách đánh số ở đầu dòng: "1." không thành đoạn riêng đọc "một."; for_tts bỏ dấu đầu dòng
     ('ds_danh_so', '1. Mở terminal rồi chạy lệnh cài đặt.\n2. Kiểm tra lại.',
      '1. Mở terminal rồi chạy lệnh cài đặt.', 'Mở terminal rồi chạy lệnh cài đặt.'),
+    # la-lead 14:15: nhãn chỉ tính khi đứng đầu câu/đầu dòng; giữa câu thì "lần 2." / "mục 2." là hết câu
+    ('lan_2_giua_cau', 'Thử lại lần 2. Nếu vẫn lỗi thì báo mình nhé.', 'Thử lại lần 2.', 'Thử lại lần hai.'),
+    ('muc_2_giua_cau', 'Làm theo mục 2. Sau đó chạy lại lệnh cài đặt nhé.', 'Làm theo mục 2.', 'Làm theo mục hai.'),
+    ('muc_2_dau_dong', 'Các bước như sau:\nMục 2. Cấu hình cổng mạng cho máy chủ nhé.', 'Các bước như sau:',
+     'Các bước như sau:'),
     # số cuối câu thật vẫn là hết câu
     ('so_cuoi_cau', 'Tổng số lỗi hôm nay là 15. Bạn kiểm tra lại giúp mình nhé.',
      'Tổng số lỗi hôm nay là 15.', 'Tổng số lỗi hôm nay là mười lăm.'),
@@ -167,3 +172,9 @@ def test_known_risk_two_numbers_separated_by_space_read_as_one():
 def test_ambiguous_space_digits_left_as_before(text):
     """Nhóm sau không đúng 3 chữ số: không đoán là nhóm nghìn."""
     assert 'triệu' not in for_tts(text)
+
+
+def test_label_rule_at_line_start_keeps_label_with_sentence():
+    """Sau một dòng, "Mục 2." ở đầu dòng mới vẫn đi cùng câu của nó (không thành đoạn riêng)."""
+    segs = cut('Các bước như sau:\nMục 2. Cấu hình cổng mạng cho máy chủ nhé. Xong.')
+    assert segs[:2] == ['Các bước như sau:', 'Mục 2. Cấu hình cổng mạng cho máy chủ nhé.']

@@ -251,7 +251,7 @@ _CLOSERS = '"\')]}”’»'
 # T5.77: dấu chấm sau các chữ này không phải hết câu.
 _ABBR_KEEP = {'tp', 'ts', 'ths', 'pgs', 'gs', 'bs', 'ks', 'mr', 'mrs', 'dr'}   # đứng trước tên: không bao giờ cắt
 _ABBR_SOFT = {'v.v', 'vd', 'etc', 'e.g', 'i.e'}     # cắt chỉ khi chữ sau viết hoa hoặc xuống dòng (hết câu thật)
-_LABELS = {'bước', 'mục', 'phần', 'câu', 'điều', 'ý', 'cách', 'bài', 'chương', 'lần', 'phương', 'step', 'option'}
+_LABELS = {'bước', 'mục', 'phần', 'câu', 'điều', 'ý', 'bài', 'chương', 'step', 'option'}   # chỉ khi đứng đầu câu
 LONG_TOKEN = 20      # T5.77: từ dài cỡ này (URL, đường dẫn) vắt qua trần câu đầu thì không để đoạn đầu chỉ còn phần trước
 
 
@@ -269,8 +269,10 @@ def _dot_kind(b: str, i: int) -> str | None:
         before = b[:start].rstrip(' ')
         if not before or before.endswith('\n'):
             return 'keep'                                  # "1." đầu dòng / đầu đoạn: dấu danh sách
-        if before.split()[-1].lower() in _LABELS:
-            return 'keep'                                  # "Bước 1.", "Mục 2."
+        label = before.split()[-1]
+        head = before[:len(before) - len(label)].rstrip(' ')
+        if label.lower() in _LABELS and (not head or head.endswith('\n') or head[-1] in _END):
+            return 'keep'                                  # "Bước 1.", "\nMục 2." đầu câu; "thử lại lần 2." thì không
     return None
 
 
@@ -298,7 +300,7 @@ class SentenceSplitter:
       ≥ CAP_COMMA_MIN ký tự). T4.59: không có dấu phẩy thì KHÔNG cắt giữa cụm từ ("trạng ‖ thái") mà chờ hết câu,
       trừ khi câu dài quá 2 × first_max_chars: khi đó mới cắt ở ranh giới từ trong giới hạn. VieNeu (L-37) ra byte
       đầu ~0,11 s bất kể độ dài; trần này chỉ còn giúp khi rơi xuống shop.
-    - T5.77: không cắt sau viết tắt đứng trước tên (TP., TS.…), sau "Bước 1."/"Mục 2." hay "1." đầu dòng; "v.v."/"vd."
+    - T5.77: không cắt sau viết tắt đứng trước tên (TP., TS.…), sau "Bước 1."/"Mục 2." ở đầu câu hay "1." đầu dòng; "v.v."/"vd."
       chỉ là hết câu khi chữ sau viết hoa. Cắt cứng không để đoạn đầu chỉ còn vài chữ trước một URL dài.
     """
 
