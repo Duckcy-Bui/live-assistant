@@ -10,7 +10,7 @@ export const GHI_CHU_TU_CHINH = 'Trang không tự đổi mức thu hay bật mi
 const GHI_CHU = `${GHI_CHU_NGUON} ${GHI_CHU_TU_CHINH}`;
 
 // Phần trăm: 1.00 → "100", 0.355 → "35,5" (dấu phẩy tiếng Việt); 0 vẫn là "0".
-const phanTram = (v) => (v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+export const phanTram = (v) => (v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 
 // m: tin mic_level {volume, muted, expected, ok}. Trả {chu, lenh, ghiChu} để hiện, hoặc null.
 // Đúng mức hay không theo `ok` của máy chủ (ngưỡng ±0,02 như voice), trang không tự đặt ngưỡng. Thiếu dữ liệu

@@ -12,7 +12,7 @@ import { taoCaiDat, MAU_CHO_TOI_DA_MS } from './settings.js';
 import { canBoFocus, laPhimGuiNgay } from './ban-phim.js';
 import { KIEM_MIC, mucGoi, danhGiaMic, phanTramVach, CHU_THIET_BI } from './device-check.js';
 import { CAU_TRAN, mucTheoChiPhi, mucTheoThongBao, mucCaoNhat, chuModel, chuNguonDuPhong } from './canh-bao-tien.js';
-import { nhacMucThu } from './mic-level.js';
+import { nhacMucThu, phanTram } from './mic-level.js';
 import { cauGiongRiengTu } from './privacy-copy.js';
 import { nhacNguon, loaiNguon, chuLoaiNguon } from './share-warn.js';
 import { GIOI_HAN, themCoGioiHan, themSetCoGioiHan, boMocCu, catHoiThoai } from './gioi-han.js';
@@ -1285,7 +1285,7 @@ const ketNoi = new KetNoi({
         $('muc-thu-ghi-chu').textContent = n?.ghiChu ?? '';
         $('muc-thu').hidden = !n;
         dem.mucThu = { volume: m.volume, muted: m.muted ?? null, nhac: !!n };
-        if (n) nhatKy(`Mức thu micro: ${Math.round(m.volume * 100)}%${m.muted ? ' (tắt tiếng)' : ''}.`);
+        if (n) nhatKy(`Mức thu micro: ${phanTram(m.volume)}%${m.muted ? ' (tắt tiếng)' : ''}.`);   // audit la-po C13
         break;
       }
       case 'trial_result':
