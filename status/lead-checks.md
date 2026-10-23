@@ -632,3 +632,4 @@
 - 10-24 00:15 cron: gộp GO-request A3 bản 240 (e9a887c); brain sửa stream; qa chờ; voice/frontend/po rảnh hoặc xong việc (qua đêm).
 - 10-24 00:16 brain stream V1/V2 f6054e6 (113 JVM); 2 P2 còn sửa; qa chờ hash cuối; po khớp câu lỗi với bảng mã.
 - 10-24 00:17 qa P2 #3 stream: drain không EOF → settlement treo; lead chốt hết hạn drain → unknown giữ reserve ngay, không settle lại → brain.
+- 10-24 00:19 po khớp câu lỗi trả lời với bảng mã f6054e6: dfe24e4 gộp main.
