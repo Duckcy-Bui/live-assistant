@@ -548,3 +548,10 @@ Hai hàm trên `VoiceBridge` (đối tượng voice mà app nhận từ `voice_f
 - Lỗi không thử lại được (401/403) chỉ bỏ các tầng gửi chữ ra ngoài (`sends_text_out`). VieNeu và Piper trong máy vẫn được thử, và được thử ngay khi các tầng đang chạy đều đã lỗi.
 - `tts_text_sent` vẫn phát như trước, vì chữ đã rời máy.
 - Thử 1 request coral thật (cần GO): `server/voice/spike/coral_probe.py --max-run-vnd 2`.
+
+**T4.93b — giá coral với key nhóm Claude Code Max (TẠM):**
+- Trong `/pricing` (a42d372c), gpt-4o-mini-tts chỉ có ở nhóm `cheap` (hệ số 1,2): 0,72 / 14,4 USD mỗi triệu token, đúng hằng số đang dùng.
+- Key `live-assistant.key` đã sang `claude_code_max` (hệ số 2). Shop vẫn phục vụ coral nhưng tính khoảng 1,4 lần ước tính cũ: 1,937đ cho 1,25 s, đo 23/10 09:07.
+- Giả thuyết khớp nhất là shop tính theo hệ số nhóm của key. Với hệ số 2 thì ra khoảng 19 token audio/giây; với 1,2 thì phải tới 32 token/giây, không hợp lý.
+- `cost_vnd` của openai nhân `SHOP_GROUP_FACTOR = 2/1,2` và tính cả chữ `instructions` vào token chữ vào. Ước tính cho lần đo trên là 2,389đ, không thấp hơn thực tế.
+- Áp dụng cho cả giá đủ khi huỷ và mức trần giữ chỗ. Chờ đối soát ở lần đo H rồi chốt.

@@ -189,16 +189,19 @@ def test_openai_network_error():
 
 
 def test_openai_cost():
+    from server.voice.tts.openai import SHOP_GROUP_FACTOR
     mini = OpenAiTts(TtsConfig(), key_provider=lambda: SECRET)
-    # T4.22: hiệu chỉnh theo số shop tính thật (voice.md mục 10): mỗi câu phải lệch ≤10%
+    # T4.22: hiệu chỉnh theo số shop tính thật ở nhóm cheap (voice.md mục 10): phần giá gốc lệch ≤10%.
+    # T4.93b: từ khi key sang nhóm claude_code_max, ước tính nhân thêm hệ số nhóm tạm.
     text = 'Bạn mở file README rồi chạy lệnh npm install nhé.'
     for audio_ms, shop_vnd in ((4700, 4.882), (4600, 4.882), (3300, 3.945)):
-        assert abs(mini.cost_vnd(text, audio_ms) - shop_vnd) <= 0.10 * shop_vnd, (audio_ms, mini.cost_vnd(text, audio_ms))
+        base = mini.cost_vnd(text, audio_ms) / SHOP_GROUP_FACTOR
+        assert abs(base - shop_vnd) <= 0.10 * shop_vnd, (audio_ms, base)
     # giá đủ ước tính khi không có audio (request bị huỷ): 70 ms/ký tự
     assert mini.full_cost_vnd(text) == pytest.approx(mini.cost_vnd(text, len(text) * 70))
     assert mini.cancel_billing == 'full'
     tts1 = OpenAiTts(TtsConfig(model='tts-1'), key_provider=lambda: SECRET)
-    assert tts1.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 3250)
+    assert tts1.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 3250 * SHOP_GROUP_FACTOR)
 
 
 # ---------- gemini (mock HTTP) ----------
@@ -441,7 +444,8 @@ def test_credit_rate_from_shared_config():
     try:
         VoiceConfig.from_toml({'cost': {'credit_to_vnd': 4000}})
         assert B.credit_to_vnd() == 4000
-        assert e.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 4000)
+        from server.voice.tts.openai import SHOP_GROUP_FACTOR
+        assert e.cost_vnd('x' * 1000, 0) == pytest.approx(1000 * 18 / 1e6 * 4000 * SHOP_GROUP_FACTOR)
     finally:
         B.set_credit_to_vnd(3250)
     cfg = load_voice_config(REPO_ROOT / 'config/config.toml')
@@ -483,3 +487,16 @@ def test_coral_probe_one_request_no_key_leak(tmp_path, monkeypatch, capsys, stat
     assert SECRET not in out.read_text() and SECRET not in capsys.readouterr().out
     with pytest.raises(SystemExit):
         CP.main(['--max-run-vnd', '10', '--out', str(out)])                # trần quá 5đ bị từ chối
+
+
+def test_t493b_coral_estimate_never_below_shop_with_max_group_key():
+    """T4.93b: 1 request đo thật 23/10 09:07 (key nhóm claude_code_max): 'Xin chào.', 1,25 s audio, shop tính 1,937đ.
+    Ước tính (gồm cả chữ instructions) không được thấp hơn, và không cao vô lý (≤ 1,5 lần)."""
+    from server.voice.config import REPO_ROOT, load_voice_config, tts_chain
+    from server.voice.tts.openai import SHOP_GROUP_FACTOR
+    cfg = next(c for c in tts_chain(load_voice_config(REPO_ROOT / 'config/config.toml').tts) if c.engine == 'openai')
+    est = OpenAiTts(cfg, key_provider=lambda: SECRET).cost_vnd('Xin chào.', 1250)
+    assert 1.937 <= est <= 1.5 * 1.937, est
+    assert SHOP_GROUP_FACTOR == pytest.approx(2 / 1.2)          # TẠM: hệ số nhóm Max / hệ số nhóm cheap
+    no_instr = OpenAiTts(TtsConfig(instructions=''), key_provider=lambda: SECRET).cost_vnd('Xin chào.', 1250)
+    assert est > no_instr                                        # chữ instructions được tính vào token chữ vào
