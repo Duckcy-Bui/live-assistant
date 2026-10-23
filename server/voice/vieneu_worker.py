@@ -76,11 +76,29 @@ def frame(kind: bytes, payload: bytes) -> bytes:
     return kind + struct.pack('<I', len(payload)) + payload
 
 
+def tune_stream_scheduler(env=os.environ) -> dict:
+    """T5.58 (chỉ để đo, mặc định không đổi gì): LA_VIENEU_LEADIN_FRAMES / LA_VIENEU_DECODE_FRAMES đặt số frame của
+    lần giải mã đầu / mỗi lần giải mã của scheduler GPU (gói: 2 / 4). Phải gọi trước khi scheduler được tạo."""
+    kw = {k: int(env[e]) for k, e in (('leadin_frames', 'LA_VIENEU_LEADIN_FRAMES'),
+                                      ('decode_frames', 'LA_VIENEU_DECODE_FRAMES')) if env.get(e)}
+    if kw:
+        from vieneu.v3_turbo_serve.stream import V3TurboStreamScheduler as S
+        orig = S.__init__
+
+        def init(self, batch_engine, **k):
+            orig(self, batch_engine, **{**k, **kw})
+        S.__init__ = init
+    return kw
+
+
 class RealBackend:
     def __init__(self, device: str, default_voice: str):
         import numpy as np
         import soxr
         from vieneu import Vieneu
+        tuned = tune_stream_scheduler()
+        if tuned:
+            print(f'scheduler: {tuned}', file=sys.stderr, flush=True)
         self.np, self.soxr = np, soxr
         self.tts = Vieneu(mode='v3turbo', device=device)
         self.in_rate = self.tts.sample_rate

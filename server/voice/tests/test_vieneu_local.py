@@ -1065,3 +1065,23 @@ def test_tts_text_sent_reaches_hooks_through_voice_bridge():
     assert len(sent) == 1 and sent[0]['turn_id'] == 1 and sent[0]['engine'] == 'openai' and seen
     cost = [e for e in events if e.get('type') == 'voice.cost' and e.get('engine') == 'openai']
     assert cost and cost[0]['text_sent'] is True and cost[0]['tts_request_id'] == sent[0]['tts_request_id']
+
+
+def test_tune_stream_scheduler_only_with_env(monkeypatch):
+    """T5.58: không có biến môi trường thì không đụng gói; có thì ghi đè leadin/decode_frames khi tạo scheduler."""
+    import types
+    from server.voice import vieneu_worker as w
+
+    class S:
+        def __init__(self, be, *, max_streams=16, decode_frames=4, leadin_frames=2):
+            self.args = (be, max_streams, decode_frames, leadin_frames)
+    mod = types.ModuleType('vieneu.v3_turbo_serve.stream')
+    mod.V3TurboStreamScheduler = S
+    for name in ('vieneu', 'vieneu.v3_turbo_serve'):
+        monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
+    monkeypatch.setitem(sys.modules, 'vieneu.v3_turbo_serve.stream', mod)
+    orig = S.__init__
+    assert w.tune_stream_scheduler({}) == {}
+    assert S.__init__ is orig
+    assert w.tune_stream_scheduler({'LA_VIENEU_LEADIN_FRAMES': '1'}) == {'leadin_frames': 1}
+    assert S('be', max_streams=8).args == ('be', 8, 4, 1)
