@@ -1,4 +1,4 @@
-"""Khôi phục đúng session, mặc định chỉ in kế hoạch, không tác động Herdr."""
+"""Khôi phục session/cờ, fork Codex bị khoá; mặc định chỉ in kế hoạch."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,8 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
+import stat
 import subprocess
 import time
 import tomllib
@@ -15,6 +17,8 @@ ROOT = Path("/home/duckcy/work/live-assistant")
 NAMES = {"la-po", "la-voice", "la-brain", "la-frontend", "la-qa", "la-lead", "la-verify"}
 LEAD_ID = "6c412a57-59ff-4d4a-8ea6-c20e1b429c3b"
 PROTECTED = {"w1:pF", "w1:pG", "w1:pK", "w1:p1G", "w1:pN"}
+CODEX_SESSIONS = Path.home() / ".codex/sessions"
+ROLLOUT_ID = re.compile(r"rollout-.+-([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.jsonl$")
 
 
 class Blocked(Exception):
@@ -103,7 +107,7 @@ class Herdr:
         return p.returncode == 0 and "status: running" in p.stdout and "endpoint_compatible: yes" in p.stdout
 
     def read(self, pane):
-        p = subprocess.run(["herdr", "agent", "read", pane, "--source", "detection", "--lines", "30"],
+        p = subprocess.run(["herdr", "agent", "read", pane, "--source", "recent-unwrapped", "--lines", "80"],
                            capture_output=True, text=True, timeout=10)
         if p.returncode:
             raise Blocked("Không đọc được hộp thoại agent")
@@ -239,104 +243,246 @@ def trusted_dialog(text, cwd):
     return cwd in text and "trust" in lower and "folder" in lower and "yes, i trust" in lower
 
 
-def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep):
-    deadline = time.monotonic() + timeout
+def conversation_locked(text):
+    return "this conversation is open in another app" in " ".join(text.lower().split())
+
+
+def codex_pid(h, pane, spec):
+    """Chỉ PID foreground của CLI trong pane, không tìm daemon dùng chung."""
+    info = h.call("pane", "process-info", "--pane", pane)["process_info"]
+    matches = [p for p in info["foreground_processes"]
+               if p.get("argv") and Path(p["argv"][0]).name == "codex"
+               and p["argv"][1:2] != ["app-server"]
+               and flags_present(p["argv"], spec["launch_args"])]
+    if len(matches) != 1 or type(matches[0].get("pid")) is not int or matches[0]["pid"] <= 0:
+        raise Blocked("Không xác định được đúng PID Codex/cờ trong pane")
+    return matches[0]["pid"]
+
+
+def codex_rollouts(pid, *, sessions_root=None, timeout_s=5):
+    """Chỉ metadata rollout đang mở bởi PID đã xác minh; không đọc hội thoại."""
+    root = (sessions_root or CODEX_SESSIONS).resolve()
+    try:
+        process = subprocess.run(["lsof", "-nP", "-a", "-p", str(pid), "-Fpn"],
+                                 capture_output=True, text=True, timeout=timeout_s)
+    except (OSError, subprocess.TimeoutExpired):
+        raise Blocked("Không chạy được lsof trong thời hạn; không đoán session fork") from None
+    if process.returncode not in {0, 1}:
+        raise Blocked("Không đọc được metadata lsof của Codex")
+    owner = None
+    found = {}
+    for line in process.stdout.splitlines():
+        if line.startswith("p"):
+            owner = line[1:]
+        elif line.startswith("n") and owner == str(pid):
+            path = Path(line[1:])
+            match = ROLLOUT_ID.fullmatch(path.name)
+            if not match or not path.is_absolute() or path.is_symlink():
+                continue
+            resolved = path.resolve()
+            if not resolved.is_relative_to(root):
+                continue
+            try:
+                metadata = resolved.stat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(metadata.st_mode):
+                found[match[1]] = max(found.get(match[1], -1), metadata.st_mtime_ns)
+    return found
+
+
+def wait_ready(h, name, pane, spec, timeout=90, sleep=time.sleep, *, clock=time.monotonic,
+               save=None, log=print, session_reader=None):
+    deadline = clock() + timeout
     trusted_once = False
-    while time.monotonic() < deadline:
+    fork_pid = None
+    previous_rollouts = set()
+    old_id = spec["session_id"]
+    session_reader = session_reader or codex_rollouts
+    if pane in PROTECTED or pane.startswith("w2:"):
+        raise Blocked(name + ": pane bị bảo vệ")
+    while clock() < deadline:
         a = h.call("pane", "get", pane)["pane"]
         if a.get("agent"):
-            if a["agent"] != spec["kind"] or (sid(a) and sid(a) != spec["session_id"]):
+            if a["agent"] != spec["kind"]:
                 raise Blocked(name + ": khởi động nhầm session")
+            if fork_pid is not None:
+                if codex_pid(h, pane, spec) != fork_pid:
+                    raise Blocked(name + ": PID đổi trong lúc fork; không nhận session khác")
+                candidates = session_reader(fork_pid, timeout_s=max(.01, min(5, deadline - clock())))
+                candidates = {key: value for key, value in candidates.items()
+                              if key not in previous_rollouts and key != old_id}
+                if candidates:
+                    newest = max(candidates.values())
+                    ids = [key for key, value in candidates.items() if value == newest]
+                    if len(ids) != 1:
+                        raise Blocked(name + ": rollout mới nhất không duy nhất")
+                    new_id = ids[0]
+                    uuid.UUID(new_id)
+                    if sid(a) not in {None, old_id, new_id}:
+                        raise Blocked(name + ": metadata session không khớp rollout fork")
+                    if sid(a) == new_id:
+                        spec["session_id"] = new_id
+                        try:
+                            save()
+                        except OSError as error:
+                            raise Blocked(f"{name}: fork {old_id} -> {new_id} đã xác minh nhưng chưa lưu sessions.json ({type(error).__name__})") from None
+                        log(f"FORK: {name}: pane={pane} pid={fork_pid} session_id {old_id} -> {new_id}; đã lưu sessions.json")
+                        fork_pid = None
+                if fork_pid is not None:
+                    sleep(1)
+                    continue
+            if sid(a) and sid(a) != spec["session_id"]:
+                raise Blocked(name + ": khởi động nhầm session")
+            # Không tìm hộp thoại trong lịch sử của agent đã ready/working: câu trích
+            # trong transcript không được biến thành phím f gửi vào ô nhập bình thường.
+            inspect_dialog = (a.get("agent_status") == "blocked" or
+                              (spec["kind"] == "codex" and a.get("agent_status") in {None, "unknown"}))
+            text = h.read(pane) if inspect_dialog else ""
+            if spec["kind"] == "codex" and conversation_locked(text):
+                if save is None:
+                    raise Blocked(name + ": thiếu hàm lưu sessions.json; không fork")
+                if spec["session_id"] != old_id or fork_pid is not None:
+                    raise Blocked(name + ": fork vẫn bị khoá; không fork lần hai")
+                fork_pid = codex_pid(h, pane, spec)
+                previous_rollouts = set(session_reader(fork_pid, timeout_s=max(.01, min(5, deadline - clock()))))
+                h.call("agent", "send-keys", pane, "f")
+                log(f"FORK_WAIT: {name}: pane={pane} pid={fork_pid}; bấm f cho đúng hộp thoại khoá phiên")
+                sleep(1)
+                continue
             if sid(a) == spec["session_id"] and a.get("agent_status") in {"idle", "done"}:
                 if process_flags(h, pane, spec):
                     return
             if a.get("agent_status") == "blocked":
                 # Không ghi transcript ra log.
-                text = h.read(pane)
                 if spec["kind"] == "claude" and not trusted_once and trusted_dialog(text, spec["cwd"]):
                     h.call("agent", "send-keys", pane, "down", "enter")
                     trusted_once = True
                 else:
                     raise Blocked(name + ": hộp thoại cần kiểm tra, không tự trả lời")
         sleep(1)
-    raise Blocked(name + ": hết hạn chờ ready/session lock; không xoá lock, không mở session mới")
+    raise Blocked(name + ": hết hạn chờ ready hoặc xác minh rollout fork; không xoá lock, không dừng daemon")
 
 
-def restore(h, config, sessions, save, *, start_watchdog=False):
+def restore_agent(h, name, spec, config, workspace, save, log):
+    # Đọc lại để tránh dùng trạng thái cũ trước khi dừng agent.
+    live = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
+    if live is not None:
+        pane = live["pane_id"]
+        spec["pane"] = pane
+        save()
+        if process_flags(h, pane, spec):
+            if live.get("agent_status") in {None, "unknown", "blocked"}:
+                wait_ready(h, name, pane, spec, config["ready_timeout_s"], save=save, log=log)
+                log(name + ": ready sau xử lý hộp thoại; đúng session và cờ")
+            else:
+                log(name + ": đúng session và cờ; giữ nguyên")
+            return
+        # Hộp thoại khoá Codex chưa có lượt chạy; có thể thoát CLI rồi mở đúng cờ.
+        locked = (spec["kind"] == "codex" and live.get("agent_status") == "blocked"
+                  and conversation_locked(h.read(pane)))
+        if live.get("agent_status") not in {"idle", "done"} and not locked:
+            raise Blocked(name + ": thiếu cờ nhưng đang working/blocked/unknown; không dừng")
+        if pane == os.environ.get("HERDR_PANE_ID"):
+            raise Blocked(name + ": không tự dừng pane gọi script")
+        h.call("agent", "send-keys", pane, "ctrl+c")
+        # Chỉ thoát CLI đã xác minh, tối đa hai Ctrl-C; không kill PID/daemon.
+        for i in range(20):
+            if shell_ready(h, pane):
+                break
+            if i == 5:
+                current = h.call("pane", "get", pane)["pane"]
+                still_locked = (locked and current.get("agent_status") == "blocked"
+                                and conversation_locked(h.read(pane)))
+                if sid(current) != spec["session_id"] or (
+                        current.get("agent_status") not in {"idle", "done"} and not still_locked):
+                    raise Blocked(name + ": thay đổi trạng thái trong lúc thoát")
+                h.call("agent", "send-keys", pane, "ctrl+c")
+            time.sleep(0.5)
+        else:
+            raise Blocked(name + ": không về shell; không gửi lệnh resume")
+    else:
+        # Pane mới; không gửi shell command vào saved pane có thể đã đổi chủ.
+        result = h.call("tab", "create", "--workspace", workspace, "--cwd", spec["cwd"],
+                        "--label", name, "--no-focus")
+        pane = result["root_pane"]["pane_id"]
+        if pane in PROTECTED or pane.startswith("w2:") or not pane.startswith(workspace + ":"):
+            raise Blocked(name + ": Herdr trả pane ngoài workspace được phép")
+        spec["pane"] = pane
+        save()
+    if not shell_ready(h, pane):
+        raise Blocked(name + ": pane không ở shell")
+    if spec["kind"] == "codex":
+        time.sleep(config["lock_wait_s"])
+    try:
+        h.call("agent", "start", name, "--kind", spec["kind"], "--pane", pane,
+               "--timeout", "30000", "--", *resume_args(spec), tolerate=True)
+    except subprocess.TimeoutExpired:
+        # start có thể đã mở CLI rồi; kiểm đúng pane, không start lần hai.
+        log("START_WAIT: " + name + ": Herdr start timeout; kiểm pane đã tạo")
+    wait_ready(h, name, pane, spec, config["ready_timeout_s"], save=save, log=log)
+    log(name + ": resume đúng session và cờ, ready")
+
+
+def restore(h, config, sessions, save, *, start_watchdog=False, log=print):
     workspaces = h.call("workspace", "list")["workspaces"]
     matches = [w for w in workspaces if w.get("label") == config["workspace_label"]]
     if len(matches) > 1:
         raise Blocked("Workspace trùng tên")
     workspace = matches[0]["workspace_id"] if matches else None
-    # Kiểm tra TẤT CẢ danh tính trước khi sửa bất kỳ pane nào.
     agents = h.call("agent", "list")["agents"]
-    selected = {name: choose_agent(name, a, agents, workspace)
-                for name, a in sessions["agents"].items() if a.get("enabled")}
+    selected, blocked, restored = {}, {}, []
+
+    def record_blocked(name, error):
+        reason = str(error) if isinstance(error, Blocked) else type(error).__name__
+        if reason.startswith(name + ": "):
+            reason = reason[len(name) + 2:]
+        blocked[name] = reason
+        log("BLOCKED: " + name + ": " + reason)
+
+    # Kiểm tất cả danh tính trước khi sửa pane, nhưng lỗi chỉ chặn agent tương ứng.
+    failures = (Blocked, OSError, KeyError, ValueError, subprocess.SubprocessError)
     for name, spec in sessions["agents"].items():
-        if spec.get("enabled") and selected[name] is None:
-            if any(a.get("pane_id") == spec["pane"] for a in agents):
-                raise Blocked(name + ": saved pane giữ agent khác/thiếu session ID")
-    # Nếu saved w1:pH có occupant khác thì không tự tạo bản lead trùng.
-    if selected.get("la-lead") is None:
-        occupant = [a for a in agents if a.get("pane_id") == "w1:pH"]
-        if occupant:
-            raise Blocked("w1:pH giữ session khác; không phục hồi la-lead")
+        if not spec.get("enabled"):
+            continue
+        try:
+            selected[name] = choose_agent(name, spec, agents, workspace)
+            if selected[name] is None:
+                if any(a.get("pane_id") == spec["pane"] for a in agents):
+                    raise Blocked("saved pane giữ agent khác/thiếu session ID")
+                if name == "la-lead" and any(a.get("pane_id") == "w1:pH" for a in agents):
+                    raise Blocked("w1:pH giữ session khác; không phục hồi lead trùng")
+        except failures as error:
+            record_blocked(name, error)
     if workspace is None:
         result = h.call("workspace", "create", "--cwd", str(ROOT), "--label", config["workspace_label"], "--no-focus")
         workspace = result["workspace"]["workspace_id"]
     sessions["workspace"] = workspace
     for name, spec in sessions["agents"].items():
-        if not spec.get("enabled"):
+        if not spec.get("enabled") or name in blocked:
             continue
-        # Đọc lại để tránh dùng trạng thái cũ trước khi dừng agent.
-        live = choose_agent(name, spec, h.call("agent", "list")["agents"], workspace)
-        if live is not None:
-            pane = live["pane_id"]
-            spec["pane"] = pane
-            save()
-            if process_flags(h, pane, spec):
-                print(name + ": đúng session và cờ; giữ nguyên", flush=True)
-                continue
-            if live.get("agent_status") not in {"idle", "done"}:
-                raise Blocked(name + ": thiếu cờ nhưng đang working/blocked/unknown; không dừng")
-            if pane == os.environ.get("HERDR_PANE_ID"):
-                raise Blocked(name + ": không tự dừng pane gọi script")
-            h.call("agent", "send-keys", pane, "ctrl+c")
-            # Chỉ gửi tối đa 2 Ctrl-C cho agent đã kiểm tra idle, không kill PID.
-            for i in range(20):
-                if shell_ready(h, pane):
-                    break
-                if i == 5:
-                    current = h.call("pane", "get", pane)["pane"]
-                    if sid(current) != spec["session_id"] or current.get("agent_status") not in {"idle", "done"}:
-                        raise Blocked(name + ": thay đổi trạng thái trong lúc thoát")
-                    h.call("agent", "send-keys", pane, "ctrl+c")
-                time.sleep(0.5)
-            else:
-                raise Blocked(name + ": không về shell; không gửi lệnh resume")
-        else:
-            # Pane mới, không gửi shell command vào saved pane có thể đã đổi chủ.
-            result = h.call("tab", "create", "--workspace", workspace, "--cwd", spec["cwd"],
-                            "--label", name, "--no-focus")
-            pane = result["root_pane"]["pane_id"]
-            spec["pane"] = pane
-            save()
-        if not shell_ready(h, pane):
-            raise Blocked(name + ": pane không ở shell")
-        # Chờ nhả thread lock trước resume Codex; không đọc/xoá lock ngoài dự án.
-        if spec["kind"] == "codex":
-            time.sleep(config["lock_wait_s"])
-        h.call("agent", "start", name, "--kind", spec["kind"], "--pane", pane,
-               "--timeout", "30000", "--", *resume_args(spec), tolerate=True)
-        wait_ready(h, name, pane, spec, config["ready_timeout_s"])
-        print(name + ": resume đúng session và cờ, ready", flush=True)
+        try:
+            restore_agent(h, name, spec, config, workspace, save, log)
+            restored.append(name)
+        except failures as error:
+            record_blocked(name, error)
     if start_watchdog:
         subprocess.run(["systemctl", "--user", "start", config["watchdog_timer"]], check=True, timeout=15)
-    lead = sessions["agents"]["la-lead"]["pane"]
-    h.call("agent", "prompt", lead,
-           "Team đã được khôi phục theo sessions.json. Đọc status/ và handoff/ ở /home/duckcy/work/live-assistant, kiểm tra output mới rồi giao việc tiếp.")
-    # Prompt thành công chỉ là submitted, không tuyên bố team đã làm việc.
-    print("Đã gửi lead; vẫn cần xác minh output mới và nghiệm thu reboot ≤10 phút.")
+    if "la-lead" in restored:
+        lead = sessions["agents"]["la-lead"]["pane"]
+        message = ("Team-up đã kiểm " + str(len(restored)) + " agent đúng cờ. "
+                   + ("BLOCKED: " + ", ".join(blocked) + ". " if blocked else "")
+                   + "Đọc status/, handoff/ và ops/team-up.log ở /home/duckcy/work/live-assistant, "
+                     "kiểm tra output mới rồi giao việc tiếp.")
+        try:
+            h.call("agent", "prompt", lead, message)
+            log("SUBMITTED: đã gửi lead; còn chờ xác minh output mới/reboot")
+        except failures as error:
+            record_blocked("la-lead", error)
+    else:
+        log("NOTIFY: lead chưa ready; không gửi vào pane lead bị chặn")
+    if blocked:
+        raise Blocked("Khôi phục một phần; BLOCKED: " + ", ".join(blocked))
 
 
 def main():
@@ -379,7 +525,7 @@ def main():
             temporary.replace(path)
 
         try:
-            restore(h, config, sessions, save, start_watchdog=args.start_watchdog)
+            restore(h, config, sessions, save, start_watchdog=args.start_watchdog, log=log)
         except Blocked as error:
             log("BLOCKED: " + str(error))
             raise
