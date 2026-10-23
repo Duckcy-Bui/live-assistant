@@ -745,10 +745,11 @@ Khi `[brain.fallback_provider].enabled=false`, không thêm câu “Dự phòng 
 
 | Vị trí/điều kiện | Câu đề xuất |
 |---|---|
-| Nguồn chia sẻ hiện tại được xác định là `monitor` từ `displaySurface` hoặc `mediaSource=screen` | Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm “Chọn lại cửa sổ” để chỉ chia sẻ một cửa sổ. |
+| Nguồn chia sẻ hiện tại có `displaySurface=monitor` | Bạn đang chia sẻ cả màn hình. Hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện trên màn hình này, kể cả thông báo và cửa sổ khác. Nên bấm “Chọn lại cửa sổ” để chỉ chia sẻ một cửa sổ. |
+| Không rõ loại nguồn, `mediaSource=screen` (Wayland, lead 16:39) | Trình duyệt chưa cho biết bạn đang chia sẻ một cửa sổ hay cả màn hình. Nếu đang chia sẻ cả màn hình, hình gửi cho trợ lý sẽ gồm mọi thứ đang hiện. Nên bấm “Chọn lại cửa sổ” và chọn một cửa sổ. |
 | Hành động đổi nguồn | Dùng nút **Chọn lại cửa sổ** đã có; người dùng tự chọn trong hộp thoại Firefox/GNOME |
 
-**Hiển thị:** đọc loại nguồn từ video track hiện tại sau mỗi lần chọn nguồn. Giữ lời nhắc trong lúc nguồn đó được xác nhận là `monitor`; dọn khi đổi sang `window`/`browser` hoặc ngừng nguồn chia sẻ. Không suy loại nguồn từ tiêu đề, tên track, kích thước ảnh hay việc có/không có con trỏ. Theo lead 16:30, ưu tiên `displaySurface`; nếu không xác định được thì dùng `mediaSource` của Firefox (`screen` là cả màn hình). Không xác định được từ cả hai thì không đoán Cửa sổ hay cả màn hình; hiện nhãn **Chưa rõ kiểu nguồn** và cảnh báo khung G2 ở mục 25.
+**Hiển thị:** đọc loại nguồn từ video track hiện tại sau mỗi lần chọn nguồn. Giữ lời nhắc trong lúc nguồn đó được xác nhận là `monitor`; dọn khi đổi sang `window`/`browser` hoặc ngừng nguồn chia sẻ. Không suy loại nguồn từ tiêu đề, tên track, kích thước ảnh hay việc có/không có con trỏ. Theo lead **16:39** và bản `c7f34d2`, ưu tiên `displaySurface`; nếu không xác định được thì chỉ dùng `mediaSource=window` hoặc `browser` để nhận loại. **`mediaSource=screen` là chưa rõ** trên GNOME Wayland, không chứng minh đang chia sẻ cả màn hình. Khi đó dùng lời nhắc chưa rõ ở bảng, không dùng lời khẳng định cả màn hình hoặc chặn xác nhận thẻ G2. Ô Đo đạc giữ giá trị thô theo mục 25; không đoán loại nguồn từ chữ `screen`.
 
 Lời nhắc chỉ mô tả phạm vi hình **khi được gửi theo trạng thái nhìn/quyền hiện có**; không có nghĩa mọi khung video được gửi liên tục, không tự bật nhìn hoặc gọi model. Nguồn monitor vẫn dùng được nếu người dùng giữ lựa chọn; không tự đóng track, đổi nguồn hoặc mở hộp thoại để ép chọn cửa sổ. Gợi ý thử cả màn hình khi kiểm con trỏ ở mục 14 không bỏ qua lời nhắc riêng tư này.
 
@@ -773,7 +774,8 @@ Bổ sung theo lead **16:13** và review mã **93bcd14**: nhãn chưa chắc vì
 | Chặn xác nhận thẻ G2 khi nguồn là cả màn hình (lead 16:13) | Không thể xác nhận thẻ G2 khi đang chia sẻ cả màn hình. Chọn lại cửa sổ viewer rồi xác nhận. |
 | Đang chia sẻ nhưng chưa xác định được loại nguồn — chỉ cảnh báo, vẫn cho xác nhận | Không xác định được kiểu nguồn; chỉ chia sẻ cửa sổ viewer. |
 | Đo đạc → Nguồn, đã xác định loại | {Cửa sổ / Toàn màn hình / Tab trình duyệt} (theo {displaySurface / mediaSource}) |
-| Đo đạc → Nguồn, chưa xác định loại | Chưa rõ kiểu nguồn (trình duyệt không báo displaySurface hay mediaSource) |
+| Đo đạc → Nguồn, có giá trị mediaSource nhưng chưa xác định loại | {giá trị} theo mediaSource, chưa rõ |
+| Đo đạc → Nguồn, không có giá trị để báo | Chưa rõ kiểu nguồn (trình duyệt không báo displaySurface hay mediaSource) |
 | Ba nút | Xác nhận thẻ / Bỏ nhãn / Chép hội thoại (JSON) |
 | Tooltip Bỏ nhãn | Bỏ nhãn đang chờ cho câu tiếp; không hủy câu trả lời hoặc dừng phiên. |
 | Ghi chú chép | Bạn tự chép và dán vào tệp QA đã tạo sẵn. Chỉ lưu trong máy; thao tác chép không gửi bản JSON lên máy chủ. |
@@ -819,7 +821,9 @@ Tên lượt phụ dùng nguyên văn:
 
 `{nhãn}` là **“thẻ R1-A”** đến **“thẻ R3-J”**, hoặc **“lượt phụ {tên ở bảng trên}”**. Sau ACK thành công dùng **“Đã đánh dấu câu tiếp”**, không nhắc lại mã thẻ/tên lượt phụ đã xác nhận trong trạng thái. Chỉ lấy từ danh sách được phép, không chèn lỗi máy chủ/nội dung người dùng vào nhãn. `{n}` ở câu xác nhận/gắn nhãn là số lần xác nhận của thẻ/lượt phụ, không thay `card_attempt_id` trong dữ liệu QA. `{n}` ở câu chép là số phần tử `messages`, không phải số dòng vật lý JSON hoặc số thẻ đạt.
 
-Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm **“(lần {n})”**, giữ câu còn lại; không đoán số từ thứ tự lượt. Khung G2 chỉ chặn xác nhận thẻ khi nguồn được xác định là monitor. Khi chưa rõ loại, hiện cảnh báo ở dòng nguồn riêng, không che trạng thái ACK và không khóa nút vì lý do này. Người dùng vẫn phải tự kiểm đã chọn đúng cửa sổ viewer. Lời nhắc chia sẻ chung ở mục 24 không chặn hoặc tự đổi nguồn.
+Nếu nhãn lịch sử không có số lần đáng tin cậy thì bỏ cụm **“(lần {n})”**, giữ câu còn lại; không đoán số từ thứ tự lượt. Khung G2 chỉ chặn xác nhận thẻ khi `displaySurface=monitor`; `mediaSource=screen` không đủ để chặn (lead 16:39). Khi chưa rõ loại, hiện cảnh báo ở dòng nguồn riêng, không che trạng thái ACK và không khóa nút vì lý do này. Người dùng vẫn phải tự kiểm đã chọn đúng cửa sổ viewer. Lời nhắc chia sẻ chung ở mục 24 không chặn hoặc tự đổi nguồn.
+
+Ở ô Đo đạc, ví dụ **“screen theo mediaSource, chưa rõ”** giữ nguyên giá trị trình duyệt báo để lead kiểm; không dịch `screen` thành “Toàn màn hình”. Đây là thông tin đo đạc, không phải xác nhận đã chọn đúng cửa sổ.
 
 **Đúng mốc mới báo đúng lời:** đặt nhãn chỉ thành công khi `card_mark_result` khớp request đang chờ, `ok=true` và có `marker_id`; clear cần ACK khớp, `ok=true`, `marker_id=null`. ACK cũ/khác request không chuyển sang sẵn sàng. Đổi ô chọn không tự đặt nhãn. Thiếu ACK không suy yêu cầu chưa tới máy chủ hoặc tiếp tục mời nói theo trạng thái cũ. Chỉ dùng câu lỗi trùng khi máy chủ thực sự trả `duplicate_request`: plan cho phép gửi lại kết quả khi trạng thái còn khớp, và không hồi sinh nhãn đã dùng.
 
