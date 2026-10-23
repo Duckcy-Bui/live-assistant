@@ -538,3 +538,7 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - WIP `91deac815e70a504121f50dcf7ebba0d6d22f9d9` trên `la-brain-t5.70-runner`, dependency voice hook `266b2d7` (cherry-pick 180467a). KHÔNG gộp WIP này. Test đã kết thúc trước khi kiểm lệnh dừng: 16 pass + 12 subtest, 2,00 s. Không chạy thêm sau yêu cầu lead16:50.
 - CLI chỉ lập plan offline, live_binding_reviewed=false; chưa có bằng chứng WS/STT/TTS thật, usage/shutdown/slot adapter còn phải hoàn thiện. Chi tiết và lệnh test ở server/brain/T5.70-RUNNER.md. File untracked t5.70-preflight.json là bản cũ, không dùng GO; phải sinh lại sau khi hoàn thiện.
 - Đã lưu hết code WIP cần giữ. Hiện tạm dừng kiểm thử/runner vì máy yên cho G2 bù; không API/GPU/8770/Firefox/key. Bước tiếp sau khi lead cho phép: test fail-closed usage/prelude/live binding, hoàn thiện và review runner.
+
+### 2026-10-23T17:10:29+07:00 — T5.94 dừng trước code; trở lại T5.70
+- Lead17:10 chuyển mini sang window.open/BroadcastChannel do frontend làm. Nhánh la-ui-mini từ 2f5ec08 chưa có commit hay sửa code/contract; không có server WIP cần gộp.
+- Trở lại la-brain-t5.70-runner HEAD c212b67, dependency voice replay 00c9b91 (=6b49a59). Đã có cổng dừng/prelude UNRUN/drain cuối, mapping stream/revision, thống kê theo cặp. 25 test +14 subtest runner và 5 analysis test đạt CPU; tiếp hoàn thiện offline, không API/GPU/877x/Firefox.
