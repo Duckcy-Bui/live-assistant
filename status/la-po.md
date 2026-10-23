@@ -243,3 +243,5 @@
 
 - 2026-10-23 14:45:39 +0700 — XONG cập nhật thay T5.84: d9df5334ea33207f73f7dcd0b6ad58649c4f00a8, chỉ g2-result/g2-go-no-go; L-51 giữ tổng có unknown, lệch50,95% chưa đạt, T5.85 đang sửa, trần ngày giữ khoản giữ chỗ. git diff --check đạt,0đ.
 - 2026-10-23 14:45:39 +0700 — BỔ SUNG T5.80 theo QA mới: 0f90a77637310a0562989231d5e103c7367bf1a6 sửa 9b054ba; yêu cầu T5.82 d165fe5 hoặc kế tiếp đã duyệt/gộp,5click≈11giây,≥3mẫuđạt,PSR≥8, không dùng bản3click cũ. Chỉdocs, không đo thiết bị/API.
+
+- 2026-10-23 14:50:02 +0700 — XONG bổ sung T5.80: hash cuối f9281c8 (sau9b054ba/0f90a77), bỏ ngưỡng theo lead14:46; đã báo lead. L-51 d9df533 đã lênmain0e5d9bc theo lead. XONG review chỉ đọc T5.67: status/la-po-t5.67-review.md,1P2 mã lượt sai bị bỏ im lặng (g4_daily.py:61/136); chưa chạy test,0đ.
