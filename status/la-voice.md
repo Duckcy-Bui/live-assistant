@@ -244,3 +244,4 @@
 2026-10-23 17:18 T5.92 xong la-ui-settings eaa29b0+3845652 (unit JS 123/123); T5.93 thêm aa2d4dc (voice null); đã báo la-lead, la-frontend (cần nối app.js), la-po
 2026-10-23 17:19 bắt đầu T5.94 thu gọn nổi phần trang (chỉ file mới, nhánh la-ui-mini)
 2026-10-23 17:20 T5.92 thêm 0d921f7 (Nghe thử theo ui-copy chốt 4070074); làm tiếp T5.94
+- 17:26 xong T5.94 5933a1b (la-ui-mini): mini-bridge/mini.html/mini.js/mini.test (12 passed, npm test 131 passed) + docs/spike/t5.94-mini.md (hướng dẫn nối app.js, spike PiP giả thiết). Chưa kiểm Firefox thật.
