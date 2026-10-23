@@ -1,6 +1,6 @@
 // Trang Live Assistant: chia sẻ cửa sổ, micro → PCM 16 kHz, nối /ws (docs/contracts/websocket.md), phát TTS.
 // Hai mức dừng (L-10): "Dừng câu trả lời"/Esc → interrupt; "Dừng phiên" → session_stop (tắt micro, chia sẻ, loa).
-import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
+import { MAC_DINH, kichThuocGui, kichThuocThuNho, doSang, tiLeDoi, mucDoi, laDoi, boNhapNhay, quyetDinhGui, demTrongCuaSo, doiTheoO, coDoiBatKy } from './frame-diff.js';
 import { encodeAudioIn, encodeFrameIn, REASON } from './protocol.js';
 import { KetNoi } from './ws-client.js';
 import { Player } from './player.js';
@@ -276,8 +276,12 @@ async function layMau({ ep = false, ma = REASON.button, reqId = 0 }) {
     const bayGio = performance.now();
     qsMau(thu, tn.rong, tn.cao, bayGio);
     // T5.76: so theo ô, nên con trỏ di chuyển trên nội dung đứng yên cũng là "đổi" (trước đây < 1% → không đổi).
-    const mDaGui = mucDoi(thu, mh.thuDaGui, tn.rong, tn.cao, cfg);
-    const mTruoc = mucDoi(thu, mh.thuTruoc, tn.rong, tn.cao, cfg);
+    // Lịch sử ảnh lấy mẫu trong nhapNhayMs để bỏ ô bật/tắt tại chỗ (dấu nháy), lead 14:18.
+    mh.lichSuThu = (mh.lichSuThu ?? []).filter((h) => bayGio - h.t <= cfg.nhapNhayMs);
+    const cu = mh.lichSuThu.map((h) => h.thu);
+    const mDaGui = boNhapNhay(mucDoi(thu, mh.thuDaGui, tn.rong, tn.cao, cfg), thu, cu, tn.rong, tn.cao, cfg);
+    const mTruoc = boNhapNhay(mucDoi(thu, mh.thuTruoc, tn.rong, tn.cao, cfg), thu, cu, tn.rong, tn.cao, cfg);
+    mh.lichSuThu.push({ t: bayGio, thu });
     const doiVoiDaGui = Math.min(1, mDaGui.tiLe);
     mh.thuTruoc = thu;
     if (!laDoi(mDaGui, cfg)) mh.lucBatDauDoi = null;

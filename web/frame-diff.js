@@ -9,6 +9,9 @@ export const MAC_DINH = {
   oPx: 8,              // T5.76: cạnh ô lưới trên ảnh thu nhỏ (8 px ≈ 96 px trên màn 1920)
   nguongDiemO: 12,     // T5.76: điểm tính vào ô khi lệch > 12/255 (con trỏ viền trắng mảnh trên nền tối chỉ lệch ~13–24)
   diemDoiO: 2,         // T5.76: ô "đổi" khi có ≥2 điểm như vậy; một ô đổi là màn hình đổi (con trỏ di chuyển)
+  nhapNhayMs: 20000,   // T5.76 (lead 14:18): nhớ ảnh mẫu 20 s để nhận ô bật/tắt tại chỗ (dấu nháy); lấy mẫu 1 s trên
+                       // nháy 530 ms tạo nhịp phách chậm (~9 s), nên cửa sổ 2–3 s không thấy được kiểu A→B→A
+  nhapNhayLan: 1,      // ô là dấu nháy khi trạng thái hiện tại đã có trước đó (xen giữa là trạng thái khác): A→B→A
   choOnDinhMs: 3000,   // đang cuộn/gõ liên tục thì vẫn gửi sau tối đa 3 s
   canhDaiToiDa: 1280,  // JPEG cạnh dài ≤1280 px
   chatLuongJpeg: 0.9,  // T4.39: token ảnh tính theo số điểm ảnh, không theo độ nén; máy chủ gửi welcome.frame.jpeg_quality
@@ -65,9 +68,42 @@ export function mucDoi(a, b, rong, cao, cfg = MAC_DINH) {
     }
   }
   const can = cfg.diemDoiO ?? MAC_DINH.diemDoiO;
-  let soO = 0;
-  for (const n of dem) if (n >= can) soO++;
-  return { tiLe: doi / a.length, soO };
+  const o2 = [];
+  for (let k = 0; k < dem.length; k++) if (dem[k] >= can) o2.push(k);
+  return { tiLe: doi / a.length, soO: o2.length, o: o2 };
+}
+
+// Ô k của hai ảnh giống nhau (không điểm nào lệch > nguongDiemO).
+function oGiong(a, b, k, rong, cao, o, nguongO) {
+  const cot = Math.ceil(rong / o);
+  const y0 = Math.floor(k / cot) * o, x0 = (k % cot) * o;
+  for (let y = y0; y < Math.min(cao, y0 + o); y++) {
+    for (let x = x0; x < Math.min(rong, x0 + o); x++) if (Math.abs(a[y * rong + x] - b[y * rong + x]) > nguongO) return false;
+  }
+  return true;
+}
+
+// T5.76 (lead 14:18): bỏ các ô "bật/tắt tại chỗ" (dấu nháy) khỏi kết quả mucDoi. Với ô k: gộp chuỗi trạng thái của ô
+// trong lichSu (ảnh lấy mẫu trước, cũ → mới) thành các đoạn liền nhau giống nhau. Ô là dấu nháy khi trạng thái hiện
+// tại trùng với ≥ nhapNhayLan đoạn trước đó trong 20 s (A→B→A). Con trỏ dừng ở chỗ mới (A→B→B) hoặc đi tới chỗ chưa
+// qua là trạng thái mới, nên vẫn là đổi; ô con trỏ vừa rời (nền→con trỏ→nền) bị lọc nhưng không ảnh hưởng, vì ô đích
+// vẫn đổi. Con trỏ quay lại đúng chỗ cũ trong 20 s thì bị coi là bật/tắt. Chỉ lọc khi đổi nằm gọn trong vài ô.
+export function boNhapNhay(m, thu, lichSu, rong, cao, cfg = MAC_DINH) {
+  if (!m.o || m.tiLe >= cfg.nguongTiLe || !lichSu?.length) return m;
+  const o = cfg.oPx ?? MAC_DINH.oPx;
+  const nguongO = cfg.nguongDiemO ?? MAC_DINH.nguongDiemO;
+  const can = cfg.nhapNhayLan ?? MAC_DINH.nhapNhayLan;
+  const ds = lichSu.filter((h) => h && h.length === thu.length);
+  const con = m.o.filter((k) => {
+    // đại diện của từng đoạn (bỏ đoạn cuối nếu nó trùng trạng thái hiện tại: đó là "đang đứng yên", không phải lặp)
+    const doan = [];
+    for (const h of ds) if (!doan.length || !oGiong(doan[doan.length - 1], h, k, rong, cao, o, nguongO)) doan.push(h);
+    if (doan.length && oGiong(doan[doan.length - 1], thu, k, rong, cao, o, nguongO)) doan.pop();
+    let lap = 0;
+    for (const h of doan) if (oGiong(h, thu, k, rong, cao, o, nguongO)) lap++;
+    return lap < can;
+  });
+  return { ...m, soO: con.length, o: con, boNhapNhay: m.o.length - con.length };
 }
 
 // Đã đổi chưa: số (tỉ lệ, cách cũ) hoặc kết quả mucDoi (tỉ lệ ≥ ngưỡng, hoặc có ít nhất một ô đổi).

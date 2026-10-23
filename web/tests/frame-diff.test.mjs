@@ -71,7 +71,7 @@ test('T4.73: cạnh dài 1456 — nguồn 1920×1080 thành 1456×819 (vừa m�
 });
 
 // ---------- T5.76: con trỏ di chuyển là màn hình đổi ----------
-import { mucDoi, laDoi } from '../frame-diff.js';
+import { mucDoi, laDoi, boNhapNhay } from '../frame-diff.js';
 
 const W = 1920, H = 1080;
 // Màn hình giả: nền sáng, các dòng chữ tối (khối 6 px cao, cách 30 px) như cửa sổ viewer.
@@ -136,41 +136,62 @@ test('T5.76: không đổi gì, hoặc nhiễu nén nhỏ thì không đổi', (
   assert.deepEqual([m.soO, laDoi(m)], [0, false]);
   // một điểm lẻ đổi mạnh (nhiễu đơn lẻ) chưa đủ một ô
   const b = nen.slice(); b[45 * 160 + 80] = 255 - b[45 * 160 + 80];
-  assert.deepEqual(mucDoi(nen, b, T.rong, T.cao), { tiLe: 1 / (160 * 90), soO: 0 });
+  assert.deepEqual(mucDoi(nen, b, T.rong, T.cao), { tiLe: 1 / (160 * 90), soO: 0, o: [] });
 });
 
-test('T5.76: chuột di liên tục 60 s trên nội dung đứng yên — đếm khung gửi theo quyetDinhGui (lấy mẫu 1 s)', (t) => {
-  const nen = manHinh();
-  let daGui = null, lucGui = -Infinity, lucBatDau = null, soGui = 0;
-  for (let giay = 0; giay < 60; giay++) {
-    const bayGio = giay * 1000;
-    const thu = thuNho(veConTro(nen, 300 + (giay * 97) % 1300, 200 + (giay * 53) % 700));
-    const truoc = giay ? thuNho(veConTro(nen, 300 + ((giay - 1) * 97) % 1300, 200 + ((giay - 1) * 53) % 700)) : null;
-    const mDaGui = mucDoi(thu, daGui, T.rong, T.cao), mTruoc = mucDoi(thu, truoc, T.rong, T.cao);
+// Mô phỏng vòng lấy mẫu của web/app.js layMau: lịch sử 3 s, bỏ ô bật/tắt tại chỗ, quyetDinhGui.
+function demKhungGui(anhTaiGiay, soGiay = 60, buocMs = 1000) {
+  let daGui = null, truoc = null, lucGui = -Infinity, lucBatDau = null, soGui = 0, lichSu = [];
+  for (let k = 0; k * buocMs < soGiay * 1000; k++) {
+    const bayGio = k * buocMs;
+    const thu = anhTaiGiay(bayGio);
+    lichSu = lichSu.filter((h) => bayGio - h.t <= MAC_DINH.nhapNhayMs);
+    const cu = lichSu.map((h) => h.thu);
+    const mDaGui = boNhapNhay(mucDoi(thu, daGui, T.rong, T.cao), thu, cu, T.rong, T.cao);
+    const mTruoc = boNhapNhay(mucDoi(thu, truoc, T.rong, T.cao), thu, cu, T.rong, T.cao);
+    lichSu.push({ t: bayGio, thu });
+    truoc = thu;
     if (!laDoi(mDaGui)) lucBatDau = null; else lucBatDau ??= bayGio;
     const qd = quyetDinhGui({ doiVoiDaGui: mDaGui, doiVoiMauTruoc: mTruoc, msTuLanGui: bayGio - lucGui,
       msDangDoi: lucBatDau === null ? 0 : bayGio - lucBatDau });
     if (qd.gui) { soGui++; daGui = thu; lucGui = bayGio; lucBatDau = null; }
   }
-  t.diagnostic(`chuột di liên tục 60 s: ${soGui} khung gửi`);
-  assert.equal(soGui, 15);     // khung đầu + 1 khung mỗi 4 s (đổi liên tục, quá hạn chờ 3 s); trước T5.76: 1
+  return soGui;
+}
+
+test('T5.76: chuột di liên tục 60 s trên nội dung đứng yên vẫn gửi khung (con trỏ dời chỗ không phải bật/tắt)', (t) => {
+  const nen = manHinh();
+  const cache = new Map();
+  const n = demKhungGui((ms) => {
+    const g = ms / 1000;
+    if (!cache.has(g)) cache.set(g, thuNho(veConTro(nen, 300 + (g * 97) % 1300, 200 + (g * 53) % 700)));
+    return cache.get(g);
+  });
+  t.diagnostic(`chuột di liên tục 60 s: ${n} khung gửi (trước T5.76: 1)`);
+  assert.ok(n >= 13 && n <= 15, `${n}`);   // ~khung đầu + 1 khung mỗi 4 s (đổi liên tục, quá hạn chờ 3 s)
 });
 
-test('T5.76: dấu nháy nhấp nháy (2×20 px) 60 s — đếm khung gửi để biết chi phí tải lên', (t) => {
+test('T5.76: chuột dừng ở chỗ mới thì gửi một khung có con trỏ ở chỗ đó', () => {
   const nen = manHinh();
-  const nhay = (bat) => { const b = nen.slice(); if (bat) for (let y = 600; y < 620; y++) for (let x = 800; x < 802; x++) b[y * W + x] = 0; return b; };
-  const m = mucDoi(thuNho(nhay(true)), thuNho(nhay(false)), T.rong, T.cao);
-  t.diagnostic(`dấu nháy: ${JSON.stringify(m)}`);
-  let daGui = null, lucGui = -Infinity, lucBatDau = null, soGui = 0, truoc = null;
-  for (let giay = 0; giay < 60; giay++) {
-    const thu = thuNho(nhay(Math.floor(giay * 1000 / 530) % 2 === 0));   // nháy 530 ms, lấy mẫu 1 s
-    const mDaGui = mucDoi(thu, daGui, T.rong, T.cao), mTruoc = mucDoi(thu, truoc, T.rong, T.cao);
-    truoc = thu;
-    if (!laDoi(mDaGui)) lucBatDau = null; else lucBatDau ??= giay * 1000;
-    const qd = quyetDinhGui({ doiVoiDaGui: mDaGui, doiVoiMauTruoc: mTruoc, msTuLanGui: giay * 1000 - lucGui,
-      msDangDoi: lucBatDau === null ? 0 : giay * 1000 - lucBatDau });
-    if (qd.gui) { soGui++; daGui = thu; lucGui = giay * 1000; lucBatDau = null; }
+  const a = thuNho(veConTro(nen, 400, 300)), b = thuNho(veConTro(nen, 900, 600));
+  // 5 s ở A, rồi dời sang B và đứng yên: A→B→B không phải bật/tắt
+  assert.equal(demKhungGui((ms) => (ms < 5000 ? a : b), 10), 2);
+});
+
+test('T5.76: dấu nháy (2×20 px, chu kỳ 530 ms) lấy mẫu lệch nhịp 60 s — tối đa khung đầu + 1', (t) => {
+  const nen = manHinh();
+  const bat = thuNho((() => { const b = nen.slice(); for (let y = 600; y < 620; y++) for (let x = 800; x < 802; x++) b[y * W + x] = 0; return b; })());
+  const tat = thuNho(nen);
+  const m = mucDoi(bat, tat, T.rong, T.cao);
+  t.diagnostic(`dấu nháy: tiLe ${m.tiLe}, soO ${m.soO}`);
+  for (const lech of [0, 137, 263, 401]) {      // nhiều pha lấy mẫu khác nhau; mỗi mẫu cách ~1 s
+    let s2 = lech + 1;
+    const n = demKhungGui((ms) => {
+      s2 = (s2 * 1103515245 + 12345) & 0x7fffffff;
+      const lucThat = ms + lech + (s2 % 200);    // timer trang lệch 0–200 ms
+      return Math.floor(lucThat / 530) % 2 === 0 ? bat : tat;
+    });
+    t.diagnostic(`dấu nháy, pha ${lech} ms: ${n} khung gửi trong 60 s (trước khi bỏ bật/tắt: 8)`);
+    assert.ok(n <= 2, `${lech}: ${n}`);
   }
-  t.diagnostic(`dấu nháy nhấp nháy 60 s: ${soGui} khung gửi`);
-  assert.equal(soGui, 8);      // dấu nháy cũng là "đổi" (1 ô); trước T5.76: 1 (chỉ khung đầu)
 });
