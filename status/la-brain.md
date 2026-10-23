@@ -358,3 +358,5 @@
 - 2026-10-23T23:05:24+07:00 DONE Android vector v1 bce37132a73057f6920bb2e0baaf5751fbcc11e6;36cases OFFLINE_MATCH,13+2sub CPU. Cập nhật caps22:55, khôngKotlin/runtime/API.
 
 - 2026-10-23T23:10:00+07:00 START sửa QA 2P2 Android bce3713: rate scope trướcGO + manifest critical metadata failclosed; giữv1, xuấtrelease mới sautest. KhôngAPI/GPU/Kotlin.
+
+- 2026-10-23T23:22:14+07:00 DONE sửa lead23:10: ledger fb04f810b6d84253e07bd0e5703cf6ca983fb0da, Android source 18580d28ebd61b8e35310c4ff831bb36a2359594, v2 artifact 8e7fd64f909c98ef2ce0dffdda22050f6dda1c9e. Toàn brain407+383sub PASS26,17s (bỏ runtime-data fixture symlink, không bỏ test nguồn); vectors38 OFFLINE_MATCH/source102; v1 giữ nguyên. CPU-only, chưa Kotlin/runtime/GO/main merge.

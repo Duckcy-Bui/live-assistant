@@ -329,3 +329,5 @@
 - 23:18 A3 voice module 0de8ef7 (17 tests 0 fail; CatCau khớp Python 1284/1284). Chờ việc.
 - 23:18 A06: BẮT ĐẦU lượt máy (lead 23:18), APK chung b146da5 đã cài sẵn (lead cài).
 - 23:19 A06: nhờ lead chuyển chủ dự án bấm 1b (tải gói vi-VN).
+- 23:23 A06: XONG lượt máy 23:18:36–23:23:05 (APK b146da5 lead cài; tải gói vi-VN do chủ dự án bấm 1b). Kết quả kéo về la-android-voice/android/a2-ket-qua/.
+- 23:24 sửa A2: dùng lại recognizer, log sự kiện, chế độ đọc trực tiếp
