@@ -51,7 +51,8 @@ def build_plan(root):
             cfg.policy.max_output_tokens != 240 or cfg.policy.light_hedge_after_s != 3.9 or
             cfg.session_policy.speculative_cap_vnd != 40 or cfg.brain.get('cache_system_prompt', False) or
             cfg.brain.get('fallback_provider', {}).get('enabled', False) or
-            cfg.tts.get('first_clause_min_chars', 25) != 25):
+            cfg.tts.get('first_clause_min_chars', 25) != 25 or
+            cfg.tts.get('first_clause_any_comma', False) is not False):
         raise ValueError('measurement_policy_changed')
     cats = catalogs(root, spec)
     cases = json.loads((root / 'tests/fixtures/g2/cases.json').read_text())
@@ -108,7 +109,8 @@ def build_plan(root):
             'pins': pins, 'jpeg_pins': jpeg_pins,
             'source_plan_sha256': digest((HERE / 't5.70-plan.json').read_bytes()),
             'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 1500, 'max_arm_vnd': 750,
-            'first_clause_min_chars': 25, 'jpeg_quality': 90, 'audio_source': 'coral',
+            'first_clause_min_chars': 25, 'first_clause_any_comma': False,
+            'jpeg_quality': 90, 'audio_source': 'coral',
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
                          for arm, cat in cats.items()},
             'runner_pins': {name: digest((HERE / name).read_bytes()) for name in

@@ -18,6 +18,21 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class PlanTests(unittest.TestCase):
+    def test_any_comma_must_remain_false_in_both_arms(self):
+        from dataclasses import replace
+        from . import t570_plan
+        cfg=t570_plan.load_config(ROOT/'config/config.toml')
+        for value in (True,None,0,1,'false'):
+            with self.subTest(value=value), patch.object(t570_plan,'load_config',return_value=
+                    replace(cfg,tts={**cfg.tts,'first_clause_any_comma':value})):
+                with self.assertRaisesRegex(ValueError,'measurement_policy_changed'):
+                    build_plan(ROOT)
+        for tts in ({**cfg.tts,'first_clause_any_comma':False},
+                    {k:v for k,v in cfg.tts.items() if k!='first_clause_any_comma'}):
+            with self.subTest(tts=tts), patch.object(t570_plan,'load_config',return_value=replace(cfg,tts=tts)):
+                plan,_=build_plan(ROOT)
+                self.assertIs(plan['first_clause_any_comma'],False)
+
     def test_prepare_offline_pins_60_targets_and_8_preludes(self):
         with patch('socket.socket', side_effect=AssertionError('network forbidden')):
             plan, cats = build_plan(ROOT)
