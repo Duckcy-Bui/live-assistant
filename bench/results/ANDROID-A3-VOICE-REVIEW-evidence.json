@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-10-24T00:03:18+07:00",
+  "reviewed_revision": "a4ae040437bcdf5829761bdd84c20b51f9761d73",
+  "verdict": "PASS_MODULE_JVM_ONLY",
+  "closed_findings": {
+    "R1": "63dd86b5da1e32c2082d21c8f4219750f62d8a60",
+    "R2": "48b663debbb2c759bf4fafec472970db42e54459",
+    "R3": "a4ae040437bcdf5829761bdd84c20b51f9761d73"
+  },
+  "before_fix_runs": [
+    {
+      "revision": "d427cfc44af19d72368bbe6f33f6dff5e85b50ba",
+      "tests": 3,
+      "failures": 3,
+      "xml_sha256": "a5efeabe4b8ac9017a800b13dc34cc6b9ca453c710f8ef8f35e1624b91aea25a",
+      "log_sha256": "de47bc7527a0f5b89d9539b7493899cb3407e4669e4fde13a901ed8bb9d5f976",
+      "cases": [
+        {
+          "name": "noMatchAfterNoiseDoesNotLoseBufferedUtterance",
+          "failure": "java.lang.AssertionError: expected:<[Luot(text=Câu hỏi đã nhận đủ, by=silence, soDoan=1)]> but was:<[]>"
+        },
+        {
+          "name": "fatalErrorSurvivesPlaybackCallbacks",
+          "failure": "java.lang.AssertionError: Callback đọc không phải lệnh thử lại nghe expected:<1> but was:<2>"
+        },
+        {
+          "name": "emptyFinalAfterNoiseDoesNotLoseBufferedUtterance",
+          "failure": "java.lang.AssertionError: expected:<[Luot(text=Câu hỏi đã nhận đủ, by=silence, soDoan=1)]> but was:<[]>"
+        }
+      ]
+    },
+    {
+      "revision": "63dd86b5da1e32c2082d21c8f4219750f62d8a60",
+      "tests": 3,
+      "failures": 2,
+      "xml_sha256": "851136fcdcf627e90f36dd1791645656046b6b1df94fee21c4847263f90f219d",
+      "log_sha256": "af42ad0983c3ed56252372dc328e682c1a474bc2297931bf0b78c25a6b6ba761",
+      "cases": [
+        {
+          "name": "noMatchAfterNoiseDoesNotLoseBufferedUtterance",
+          "failure": "java.lang.AssertionError: expected:<[Luot(text=Câu hỏi đã nhận đủ, by=silence, soDoan=1)]> but was:<[]>"
+        },
+        {
+          "name": "fatalErrorSurvivesPlaybackCallbacks",
+          "failure": null
+        },
+        {
+          "name": "emptyFinalAfterNoiseDoesNotLoseBufferedUtterance",
+          "failure": "java.lang.AssertionError: expected:<[Luot(text=Câu hỏi đã nhận đủ, by=silence, soDoan=1)]> but was:<[]>"
+        }
+      ]
+    },
+    {
+      "revision": "99dd68df44c5b4c6c3991814633180e60309b8a7",
+      "tests": 2,
+      "failures": 1,
+      "xml_sha256": "b3b8ce17be3de6afd127a55b2b8057781daa72c9046dc9468df5268a5377f21b",
+      "cases": [
+        {
+          "name": "pauseResumeAfterBusyCannotBypassGlobalLock",
+          "failure": "java.lang.AssertionError: Tạm dừng/tiếp tục không phải đường đi vòng khoá expected:<0> but was:<1>"
+        },
+        {
+          "name": "twoSessionsAndA2TokenCannotReleaseEachOthersOwnership",
+          "failure": null
+        }
+      ]
+    }
+  ],
+  "final_suites": [
+    {
+      "name": "vn.live.assistant.chup.DoKhungTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "05cb52afb9414be5b15e86d1ff2f739747e787814d235fd22444f0f91f7845bb"
+    },
+    {
+      "name": "vn.live.assistant.giong.CatCauTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "15120b0ea65bae052fb7cdedb3924fc4ca31ad120bd51b40f586fc6ac6a344fd"
+    },
+    {
+      "name": "vn.live.assistant.giong.ChonGiongTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "c16ceb30f9a5580c9d46fd4de5da0dfe8e0f6f0685f0686bfd0a74f16e715544"
+    },
+    {
+      "name": "vn.live.assistant.giong.CongDocTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "f05c3565a680ae2cb6f42a3e0004ebb26d2d5eaf198e2ced07028318835a237a"
+    },
+    {
+      "name": "vn.live.assistant.giong.DocTheoDoanTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "675881d61b267e23f387d0835163c88081878d3af973d49bdb5887c20ba8e269"
+    },
+    {
+      "name": "vn.live.assistant.giong.LamSachTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "d8fd46c3b5382b856b7492ed68e121f3333a244c2d56e568cee33e96b4b4eb58"
+    },
+    {
+      "name": "vn.live.assistant.giong.MayGoiTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "2980c1c7fac6c1c499e9f2416cf6813d8d913923aa407cc78369ea2908a91336"
+    },
+    {
+      "name": "vn.live.assistant.giong.PhienNgheTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "8ed1911600db7e850da109e646cc3a20c88bf5e7f4e414558dfee47382ab66ec"
+    },
+    {
+      "name": "vn.live.assistant.giong.QaVoiceLockTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "1224fcd9b7d3c1b3b3499be2cde60fb698ccd95e7d2dec2caee01214a4a7bf17"
+    },
+    {
+      "name": "vn.live.assistant.giong.QaVoiceReviewTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "0ac3f2d8b10d8d1073ba5cc18e52e5641f78decdcad9db2b2846e2ace9c4632f"
+    }
+  ],
+  "total_tests": 38,
+  "owner_module_tests_including_capture": 33,
+  "additional_qa_tests": 5,
+  "cat_cau_fixture": {
+    "regenerated_in_memory_exact": true,
+    "data_cases": 1284,
+    "distinct_texts": 321,
+    "sha256": "8200a71f6ae44c296b9ee0291f348be1d4f0fc0ff20a4e19d180ff1faf3a1cd0"
+  },
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/giong/CatCau.kt": "2364eff6221d667f6a555f81a5780276f97787a0a5385ba66dac982d1f4a4e74",
+    "android/app/src/main/java/vn/live/assistant/giong/ChonGiong.kt": "a0e22a3dcddc7e30a1f23d86d3f3580a3674f36920a4a36a88984112633246b1",
+    "android/app/src/main/java/vn/live/assistant/giong/CongDoc.kt": "e95b98d1226fa818af53c009f56f1796ebb451a0b46836f854090f47684a4d24",
+    "android/app/src/main/java/vn/live/assistant/giong/DocTheoDoan.kt": "3d10ff04745c36b99332a0969e2b932f9b2de1139a1cafdf1138164519ad0c1e",
+    "android/app/src/main/java/vn/live/assistant/giong/GiongAndroid.kt": "e3944874d51003492ed638fc4ceda8fe386241da2a1f6ef17070d5a693b6c596",
+    "android/app/src/main/java/vn/live/assistant/giong/KhoaNhanDang.kt": "1e3323b89d34493fe3de250be7a05d4459a2667e28ef04daca53797f8aa01695",
+    "android/app/src/main/java/vn/live/assistant/giong/LamSach.kt": "cc5c49a5b026bec11adc1fdbead7a248057e5896ad02a943d9aa4d78b2a8e732",
+    "android/app/src/main/java/vn/live/assistant/giong/MayGoi.kt": "6be857045caad00adfe51519e3087b652fb42af31ba9d2d2e1c9b3de2fbe42e1",
+    "android/app/src/main/java/vn/live/assistant/giong/PhienNghe.kt": "02548a67593a2d60f77bfd697073899e8d02d17b1a07d44bfacf0952f2e664d4",
+    "android/app/src/test/java/vn/live/assistant/giong/CatCauTest.kt": "53527a9cff9530e75ddb9eae6582b9efe8f8eaed21f365a65ef99261eea8ceef",
+    "android/app/src/test/java/vn/live/assistant/giong/ChonGiongTest.kt": "9732421cd3d1613eaf55297cebacc4f4941f9f6dfb3cab8a32ca6fbdccd5e10b",
+    "android/app/src/test/java/vn/live/assistant/giong/CongDocTest.kt": "87885175982b58c6d897f6d18244d95b59938277b8258148c83122347d11bc84",
+    "android/app/src/test/java/vn/live/assistant/giong/DocTheoDoanTest.kt": "44e9556ae10f49b68006a2c44222af92ef7c51ae38915eec6e24d1a1d3c01ad6",
+    "android/app/src/test/java/vn/live/assistant/giong/LamSachTest.kt": "87db0734a9a97268bf65b4676dbcba79d7a6a7ee9dfac864bac5d191b09cf17e",
+    "android/app/src/test/java/vn/live/assistant/giong/MayGoiTest.kt": "76ea1f0160cc9213f1d23820bb228157d6d7ccf707cf608a7d601ec387a0438a",
+    "android/app/src/test/java/vn/live/assistant/giong/PhienNgheTest.kt": "06b44d77e239a188068829569dc581a5f67f941a83e091bf9bfae093b901d37d",
+    "android/app/src/test/resources/cat-cau-mau.txt": "8200a71f6ae44c296b9ee0291f348be1d4f0fc0ff20a4e19d180ff1faf3a1cd0",
+    "android/tools/sinh_mau_cat_cau.py": "884ea8050c763cbf0aa6845828e5776d1f32d47d4e3f1750c269aedf2308156e"
+  },
+  "a2_lock_bridge_sha256": "ef32f0ebd59f7e3abd1c08038e1a0b22a8c4434bbbc0e3042bbdc2cf90492af8",
+  "manifest_sha256": "fac04bd66ef78f57b9c630651dd2c388d4f35d8757c37088ebcbd137c10bf99e",
+  "final_gradle_log_sha256": "7b90962fad69653b6be7e6905bcfd41744de29d6f88866bf3765f9f666ee47bb",
+  "test_hooks": "tests/fixtures/android-voice-a3/qa-probes.init.gradle with qaVoiceSources and qaVoiceLockSources",
+  "new_permissions": false,
+  "adb_used": false,
+  "gpu_used": false,
+  "api_calls": 0,
+  "real_microphone_or_speaker_used": false,
+  "real_key_read": false,
+  "grants_go": false,
+  "limits": [
+    "JVM fakes and compile only; Android recognizer/TTS/warmup not executed",
+    "CoAm/amDauMs is callback timing, not measured acoustic playback",
+    "L17 adaptation lacks PC speculative STT/draft and adds recognizer silence",
+    "Additional A2 pick contents outside assigned lock bridge not reaccepted by this review"
+  ]
+}

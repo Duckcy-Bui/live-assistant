@@ -1,0 +1,10 @@
+// Chỉ thêm ca QA vào JVM test của checkout đã ghim; không sửa file nhánh voice.
+gradle.projectsEvaluated {
+    def source = gradle.rootProject.findProperty('qaVoiceSources')
+    if (!source) throw new GradleException('Thiếu -PqaVoiceSources=<thư mục fixture QA>')
+    gradle.rootProject.project(':app').extensions.getByName('android')
+        .sourceSets.getByName('test').java.srcDir(source)
+    def lockSource = gradle.rootProject.findProperty('qaVoiceLockSources')
+    if (lockSource) gradle.rootProject.project(':app').extensions.getByName('android')
+        .sourceSets.getByName('test').java.srcDir(lockSource)
+}
