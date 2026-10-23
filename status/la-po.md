@@ -382,3 +382,21 @@
 - 2026-10-23 18:15:13 +0700 — BẮT ĐẦU rà invite theo lead18:14: chỉ ghi mục lệch invite ở ready-note, giữ nguyên invite.
 
 - 2026-10-23 18:15:41 +0700 — XONG rà invite, TẠM NGHỈ theo lead18:15: Đã rà invite với33dd7e7, thêm mục lệch invite nội bộ cuối ready-note (14 dòng tổng); không lệch tên nút/vị trí, chỉ pin invite còn27345d1. Invite không bị sửa, SHA2563e39e351f5ef8291681240dfd478b248b86af11218c44fa6669b2e5227a053df. Lead18:15 đã nhận và yêu cầu tạm nghỉ, không heartbeat.
+
+- 2026-10-23 18:21:45 +0700 — BẮT ĐẦU review runner T5.70 theo lead18:21: pin7e198f8915a570002c754b87cd090a05022472b2/cha502b475; phạm vi slot, usage/day/key, CLI live đóng, gate giữ ACK/frame. Chỉ source và testCPUoffline được giao; không key thật/API/GPU/cổng. Graph MCP không có trong công cụ phiên này, đọc exact path/hash.
+
+- 2026-10-23 18:28:43 +0700 — XONG review runner7e198f8: b03351a570f454dde7b00c65e8df4e17287083f2;58test+37subtest/4nhóm kiểm bổ sung PASSoffline; chưaGOlive, không key thật/mạng/GPU/listener. Đã gửi lead.
+
+- 2026-10-23 18:28:43 +0700 — BẮT ĐẦU đối chiếu2fd0b6e theo frontend/lead18:25: PiP đã nối,R09 sửa; R10 đúngturn nhưng đặt cờ trước player.dung. Đề xuất1,5giây cho1500ms, cập nhật guide/dòng nguồn invite. Chỉ docs/source.
+
+- 2026-10-23 18:29:43 +0700 — XONG đối chiếu UI2fd0b6e: a7ab8982356b55587b26e23607117ea4a02b4d1c: user-guide/review theo2fd0b6e, PiP đã nối/R09 sửa, R10 vẫn đặt cờ trước player.dung. Đề xuất mô tả1,5giây cho1500ms, không đổi ceil đếm ngược. Dòng nguồn invite cây chính cập nhật fullhash; audit ready-note đồng bộ, chưa gửi owner. Đã báo lead/frontend; diff/show đạt, worktree la-po sạch, không test/UI/API/GPU/cổng cho lượt UI.
+
+- 2026-10-23 18:32:39 +0700 — BẮT ĐẦU audit chữ toàn phạm vi UI theo lead18:31, pin2fd0b6e613bab99bb732aef9619be472b8599c7d. Đối chiếu ui-copy21–26/L53, chỉ đọc/gitshow/docs, không test/UI/API/GPU/cổng; lỗi chặn báo frontend ngay.
+
+- 2026-10-23 18:43:42 +0700 — XONG audit chữ2fd0b6e:19d57af3be29e92f1d0cb5b922c6ce682496e473;3P2 đã báo trực tiếp/10P3;chỉ đọc/docs/0đ. BẮT ĐẦU chốt một câu mini mẫu cho voice, sau đó review runner HEAD5212983 (thay b461/a5).
+
+- 2026-10-23 18:46:10 +0700 — ĐANG review runner phần2 đúng5212983 (thayb461/a5); audit UI19d57af và copy mẫu4743641 đã xong. Kiểm thêm nhánh health lỗi trước server; chỉ source/CPUoffline được giao, chưa testmới/chưaAPI/GPU/key thật.
+
+- 2026-10-23 18:52:06 +0700 — XONG chốt copy mini mẫu:47436419f19802e649829eb5691d0a2833b0358e;đã gửi voice/frontend/lead.
+
+- 2026-10-23 18:52:06 +0700 — XONG review runner phần2: f6a42ce4dee0d074f62025d317321cf00fb6c5ca phụ lục runner đúng5212983bf2a7e38e43357c2c16f5e18ad9e7a6f4.79test+40subtest PASS9,25s/1GPUdeselected. HaiP2 đã probe/báo brain+lead:health/preload throw trước server thiếucleanup ownsupervisor; close có thểTrue khi proc giả cònalive. Slot/plan/GET/liveFalse/privacy đạt offline; CHƯA đóng cleanup/CHƯA GO. Không key thật/API/GPU/listener/Firefox,0đ.

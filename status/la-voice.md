@@ -267,3 +267,22 @@
 - 18:09 la-qa: T5.97 495c41a ĐẠT 2 edge CPU (25/25 unit). Chờ việc.
 - 18:10 bắt đầu GPU một lần trên la-ui 33dd7e7 (GO 18:09)
 - 18:12 GPU la-ui 33dd7e7: voice 398 passed (120 s), test_voice_that 1 passed; đã gỡ worktree, GPU trống.
+- 18:17 T5.97 chuaDong eba5d29 (mini 26, npm 145, smoke 26/26). Chờ việc.
+- 18:17 bắt đầu T5.58 đo lại VieNeu lạnh/ấm theo độ dài (GPU một tiến trình)
+- 18:21 T5.58 đo lại 8e16e1f: 110–128 ms không đổi; GPU trống. Chờ việc.
+- 18:22 bắt đầu đưa batch T5.70 lên main hiện tại (nhánh mới)
+- 18:24 batch2 468a34c trên main 6093407: 426 passed not gpu. Chờ hash la-ui để review.
+- 18:25 bắt đầu kiểm lại la-ui 2fd0b6e
+- 18:26 review la-ui e761dcb/2fd0b6e ĐẠT; đính chính THẤP 2 M3 (end_of_turn_ms đã có). Chờ việc.
+- 18:26 chờ la-ui gộp main → GPU một lần server/voice/tests + test_voice_that trên main (kiểm 8770/nvidia-smi trước).
+- 18:31 bắt đầu viết contract 'voice sẵn sàng' (voice.md mục mới) cho runner T5.70 la-brain 7e198f8
+- 18:35 4faafcc contract voice sẵn sàng; đang review diff brain 7e198f8..a5bf606 (readiness, shutdown, PinnedKey TTS)
+- 18:36 gửi contract 4faafcc+d47d482 (la-voice-ready) + review a5bf606: vừa 1 (cổng ready nhận degraded), thấp 3. Chờ việc.
+- 18:36 chờ hash la-brain sửa V1/T1–T3 (kiểm lại V1/T2); chờ la-ui gộp main → GPU.
+- 18:41 batch2 P2 sửa 5d39d8e (428 passed); kiểm b461e12: V1/T1/T2 đạt, T3 chưa (privacy chỉ xét engine đầu).
+- 18:42 brain 5212983 T3 ĐẠT. Chờ việc.
+- 18:43 T3 5212983 ĐẠT: 20 passed + 3 subtests. Chờ việc.
+- 18:43 bắt đầu mini trạng thái phát mẫu (nhánh mới từ la-ui 4e08bce); đã hỏi la-po câu tiêu đề
+- 18:45 mini Nghe thử 6803d95 (npm 161, smoke 28/28 cổng 8790). Chờ việc.
+- 18:45 bắt đầu công cụ đếm barge-in giả do vọng từ log phiên (offline)
+- 18:49 T1.1 echo_bargein_report f0d0d78 (4 + 388 passed). Đề nghị bật vad_trace_path cho retake. Chờ việc.

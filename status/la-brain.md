@@ -296,3 +296,20 @@
 - 2026-10-23 18:08:45 +0700 — DONE review M3 27345d1: ĐẠT production; app preview 5 PASS, Event lifecycle 4/4, audio guard chặn 2 ca stop/kết nối cũ và giữ audio lượt thường. Một THẤP: fakes.py:352 idle sau interrupt thiếu turn/preview. Report da4e7fe9717b726d9837c86b68b7f3874824178d. Không API/GPU/cổng/browser.
 
 - 2026-10-23T18:11:51.045609+07:00 — START T5.70 controller/slot/usage HTTP theo lead18:11; nhánh la-brain-t5.70-runner. Chỉ viết + test giả CPU; không API/GPU/server.
+
+- 2026-10-23 18:21:06 +0700 — DONE mốc offline T5.70 controller/slot/usage HTTP, 7e198f8915a570002c754b87cd090a05022472b2; 58 test +37 subtest PASS (4,54 s). Chưa CLI live/GO; không API/key thật/GPU/server/Firefox.
+
+- 2026-10-23 18:25:42 +0700 — DONE kiểm thấp M3 trên 2fd0b6e: fake idle interrupt có turn/preview, 1 test PASS 0,27 s. Tiếp T5.70, không cổng/API/GPU.
+
+- 2026-10-23 18:34:51 +0700 — DONE mốc T5.70 WS/startup/finalizer a5bf6067c87956c9d54a9eba15be9b37fee81fea; 69 test +37 subtest bộ ghép, 11 entrypoint sau guard symlink. CLI live đóng, không API/GPU/key thật/cổng.
+
+- 2026-10-23 18:38:33 +0700 START T5.70 sửa review voice V1/T1–T3 theo lead 18:36; đã pick 4faafcc+d47d482, kiểm readiness chặt và đóng worker riêng trước server nếu lỗi. Chỉ test CPU giả, CLI live vẫn đóng; T5.40 chờ.
+
+- 2026-10-23 18:40:40 +0700 — DONE sửa review voice T5.70
+[la-brain 2026-10-23 18:40:40 +0700] T5.70 sửa V1/T1–T3: b461e1206f2aa120317153dcb4bc8d02bc8a957c trên la-brain-t5.70-runner, sau pick 4faafcc→286cec2 và d47d482→fd40ab3 (cần đủ chuỗi trên a5bf606). Hai cổng dùng measure_ready(health mới), journal ok/why. Chưa ready trước server thì close supervisor riêng, ghi stopped/error_type; slot vẫn giữ. Cổng sau server fail thì đóng admission, giữ handles. privacy theo engine đầu, mặc định local. 79 test +37 subtest PASS, 1 GPU deselected, 9,12 s; có degraded/worker failed/close lỗi/mất readiness sau server/WS welcome local. Không API/GPU/key thật/cổng. CLI live vẫn đóng. Report T5.70-RUNNER.md. T5.40 tiếp sau mốc này.
+
+[la-brain 2026-10-23 18:42:35 +0700] Sửa T3 theo đính chính: 5212983bf2a7e38e43357c2c16f5e18ad9e7a6f4, commit mới sau b461e12, nhánh la-brain-t5.70-runner. Gọi đúng app.wiring.tts_privacy(tts_chain(VoiceConfig.from_toml(config.as_dict()).tts)) cho cả tts/tts_mode. VieNeu→openai→Piper = ShopAIKey (gpt-4o-mini-tts)/shop; thuần local = trong máy/local; engine lạ = null/null, bỏ mặc định local. 38 test +12 subtest PASS, 1 GPU deselected (4,10 s), có welcome qua WS trong RAM. Không đổi app/voice, không API/GPU/key thật/cổng. V1/T1/T2 giữ nguyên. Đã ghi note runner, batch2 voice 5d39d8e chưa pick; ghép sau cần chạy lại runner như lead dặn.
+
+- 2026-10-23 18:46:02 +0700 START T5.40 theo lead18:45; nhánh la-brain-t5.40-followup, rà implementation cache đã có, bổ sung test giữ chỗ chưa hit và plan/token prefix. Không API/key thật/GPU/cổng.
+
+[la-brain 2026-10-23 18:50:00 +0700] T5.40 mốc offline 01061db609077f3d59427ebb6aa6cd6b7b9e501b, nhánh la-brain-t5.40-followup từ main c158d45. Cache core đã có trên main; giữ false và body cũ khi off. Bổ sung test RuntimeFactory→HTTP giả→Engine→SQLite: off/miss/hit/no-cache đều cùng reserve đầy đủ giá max(input/cacheWrite/cacheRead)+240output, thiếu reserve dù đủ hit-cost vẫn chặn trước POST; settle theo usage đúng một lần. Prefix longest/boundary test; manifest ghi2341byte/781token ước tính UTF8÷3, actual/eligible=null. 45 test +87 subtest PASS0,91s. Probe3 request max60 vẫn preflight58,784375đ theo snapshot, chưa GO/API. PLAN ghi rõ runner probe cũ cần nối slot/ngày/lịch settle trước xin GO; 2s chỉ quan sát, không chứng minh hết tiền trễ. Tiếp sửa P2 cleanup/close confirmation mà PO vừa tìm ở T5.70.

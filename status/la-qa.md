@@ -329,3 +329,13 @@
 2026-10-23T18:11:06+07:00 — M3 T5.96 xong04aa7d1dce9d2bfc4b3c5998cbc2d573b3e9d734:6scan/12TabcyclesPASS,28CSSpairsPASS,min61,25×44,cleanup8770+8778trống. T5.97 kiểm495c41a xong38d05f14fbc6305c117d488fff99116f0118f9eb:25unitPASS77,06ms/2P2đóng;1thấp DOMprep sauawaittext đã báo owner,gan vẫn bị chặn. KhôngGPU/API;PiPreviewCPUonly.
 
 2026-10-23T18:14:01+07:00 — Bắt đầu T5.97 premerge theo lead18:12/18:13: baseline33dd7e7d2cd2517bac85fdfecebac1355ecdc4ab detached, CPU app/brain/voice not-gpu +nodeweb/bench+2smokeheadless8780–8789. Chờ hash frontend mới cho wiring/PiP+kếtluận, không suybaselineđãcó495c41a. KhôngGPU/API, đang rà guard/marker trước chạy.
+
+2026-10-23T18:33:56+07:00 — Xong premerge T5.97 pin2fd0b6e:report gitlog95428b86a74514ead3c8a3b3b07f1e203d756243. App171/tests738+58sub/Node205 PASS;brain387+350sub/voice393 inherited identicaltrees;smoke-mini26/26,WS139/139. PiPchecksđạt,còn1P2lọcWSnuốtlỗingoàiscope đãbáolead/frontend;khôngsuyrawconsole0. Cleanupgroups/8780–8789sạch,khôngAPI/GPU.
+
+2026-10-23T18:34:29+07:00 — Bắt đầu review T5.70 voice batch2 468a34c theo lead18:34, chỉ source+unitCPU, report bench/T5.70-VOICE-BATCH-REVIEW.md. Premerge95428b8 leadnhậnđạttrừfilterP2; khihashfixfrontendtớichỉrerunclassifiernegative/nodeweb/smokeWS theođúngphầnđổi,khôngfullCPU. KhôngGPU/API.
+
+- 2026-10-23T18:42:32+07:00 START kiểm đổi la-ui 4e08bce theo lead18:41: classifier negative + node web + smoke WS/a11y hook + R10; CPU/headless fake, không GPU/API. T570 review gốc e462db4 đã commit; bản sửa voice chờ sau ưu tiên UI.
+
+- 2026-10-23T18:46:19+07:00 DONE T5.97 kiểm bản sửa4e08bce:4750979c5fa28546bd48172f57f89040bdeeda0b;web160/160,WS139/139,a11y27/27,classifier8+window/R10sixPASS,P2WSđóng;khôngGPU/API,cleanup sạch. Tiếp kiểm nhẹ T5705d39d8e.
+
+- 2026-10-23T18:48:25+07:00 DONE T570 bản sửa5d39d8e:0fb24f3244765957cb0c36d6861f5b6a46315139;44unitPASS2,62s/1000corpusPASS;haiP2đóng. ĐãbàngiaoUI4750979/voice0fb24f3;khôngruntimeowned/GPU/API.

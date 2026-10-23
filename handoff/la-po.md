@@ -1,6 +1,31 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 18:15:41 +0700.
+Cập nhật: 2026-10-23 18:52:06 +0700.
+
+## Review runner phần2 xong — f6a42ce; chờ hash sửa
+
+- f6a42ce4dee0d074f62025d317321cf00fb6c5ca phụ lục runner đúng5212983bf2a7e38e43357c2c16f5e18ad9e7a6f4.79test+40subtest PASS9,25s/1GPUdeselected. HaiP2 đã probe/báo brain+lead:health/preload throw trước server thiếucleanup ownsupervisor; close có thểTrue khi proc giả cònalive. Slot/plan/GET/liveFalse/privacy đạt offline; CHƯA đóng cleanup/CHƯA GO. Không key thật/API/GPU/listener/Firefox,0đ.
+- Worktree bằng chứng mới:/home/duckcy/work/live-assistant/.worktrees/la-po-review-t570-5212983 (detached đúngpin), .review-evidence/po_startup_negative_checks.py và po-startup-negative-results.json; hash trong report. Chỉ fixture, không production. Probe startup có trước đã bác giả thuyết ghi đè:Journal O_EXCL từ chối/giữ bytes cũ; không đưa thành lỗi. Giữ cả worktree mốc7e cũ.
+- AuditUI19d57af3be29e92f1d0cb5b922c6ce682496e473,3P2/10P3, đúng2fd0b6e; đã báo frontend. Tin4e08bce sửa R10/mini/1,5s CHƯA được PO đọc, không tự đóng pin cũ; micro mất/lỗi đang được frontend sửa riêng.
+- Copy mini mẫu47436419f19802e649829eb5691d0a2833b0358e:Đang phát mẫu…/Đang chuẩn bị mẫu…, Hủy dừng mẫu/giữ phiên; đã gửi voice/frontend/lead. Guide a7ab898 vẫn nháp, invite pin2fd, ready-note nội bộ/chưa gửi owner.
+- Tiếp chờ hash brain sửa2P2, frontend sửa UI và chỉ đạo mới; không tự mở live/API/GPU/877x/Firefox. TestCPU của runner đã xong, không chạy lại nếu chưa đổi mã hoặc chưa có vấn đề mới.
+- Kiểm docs:git show --check f6a42ce;git show --check 19d57af;git show --check 4743641. Worktree la-po sạch sau commit.
+
+## Audit UI xong, đang review phần còn lại runner5212983
+
+- Audit đúng2fd0b6e:19d57af3be29e92f1d0cb5b922c6ce682496e473, bench/UI-COPY-AUDIT-2fd0b6e.md.3P2/10P3; đã gửi frontend/lead. Frontend18:40 báo4e08bce sửa R10/mini/1,5s, micro lỗi đang làm riêng; PO chưa đọc hash mới, không tự đóng phát hiện pin cũ.
+- Copy mini mẫu:47436419f19802e649829eb5691d0a2833b0358e, ui-copy26 thêm một dòng. Đang phát mẫu…/Đang chuẩn bị mẫu… đúng mốc, Hủy dừng mẫu/giữ phiên; đã gửi voice/frontend/lead.
+- Runner phần2 theo lead18:35/18:40/18:42: CHỈ dùng5212983bf2a7e38e43357c2c16f5e18ad9e7a6f4 thay b461/a5. Đã đọc entrypoint/startup/usage diff/measure_ready và tests. Slot cố định/giá+settle trong SHA/GET khóa sau lỗi/live disabled có mã. Đang rà đường health() ném lỗi trước server: outerexcept có thể chưa gọi voice.close; cần kiểm fixture trước kết luận. Sẽ thêm phụ lục bench/T5.70-RUNNER-REVIEW.md và hash riêng.
+- Chưa chạy CPUtest mới ở pin521. Được phép CPUoffline theo giao runner18:21, không API/GPU/listener/key thật. Mốc cũ7e có worktree bằng chứng riêng, không sửa. Nếu cần dựng worktree mới tại .worktrees/la-po-review-t570-5212983, detached đúngpin, đặt TMPDIR/cache trong dự án/auditguard.
+- Guide a7ab898 vẫn NHÁP/chờ la-ui gộp/kiểm. Invite đã đổi nguồn2fd, ready-note14dòng nội bộ giữ chưa gửi owner.
+
+## UI2fd0b6e và review runner đã xong
+
+- a7ab8982356b55587b26e23607117ea4a02b4d1c: user-guide/review theo2fd0b6e, PiP đã nối/R09 sửa, R10 vẫn đặt cờ trước player.dung. Đề xuất mô tả1,5giây cho1500ms, không đổi ceil đếm ngược. Dòng nguồn invite cây chính cập nhật fullhash; audit ready-note đồng bộ, chưa gửi owner. Đã báo lead/frontend; diff/show đạt, worktree la-po sạch, không test/UI/API/GPU/cổng cho lượt UI.
+- Runner: b03351a570f454dde7b00c65e8df4e17287083f2, bench/T5.70-RUNNER-REVIEW.md. Pin7e198f8915a570002c754b87cd090a05022472b2, cha502b475. 58test+37subtest11,04s và4nhóm kiểm bổ sung PASS dưới guard mạng/key thật; không phát hiện lỗi chặn phạm vi offline, CHƯA đủGOlive (provider/TTS/PinnedKey/readiness/slotchung/finalizer/settle chưa nối/chốt đủ). Đã gửi lead.
+- Worktree review PO tự tạo: /home/duckcy/work/live-assistant/.worktrees/la-po-review-t570-7e198f8, detached đúngpin; không đổi production. .review-evidence chứa probe/result của PO; hash và lệnh/filetest trong báo cáo. Giữ worktree bằng chứng, không xóa của ai. Không mở key thật/API/GPU/listener.
+- Tiếp chờ hash R10/câu1,5giây và chỉ đạo gộp la-ui; không tự mở runtime. Guide vẫn nháp/chưa vào main. Tin mời/ready-note ở cây chính, không commit riêng; phần gửi owner vẫn giữ chưa gửi.
+- Kiểm docs: git show --check b03351a; git show --check a7ab898. CPUtest runner đã đạt, không cần chạy lại nếu chưa đổi code.
 
 ## Tạm nghỉ theo lead18:15 — chờ hash frontend
 

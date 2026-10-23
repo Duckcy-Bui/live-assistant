@@ -181,3 +181,5 @@
 2026-10-23 17:30 T5.92/T5.93 nối la-ui 6686b5e; node 125/0, pytest app 168, smoke-ws 127/127; a11y main 5/5 → sửa race smoke-a11y
 2026-10-23 17:33 smoke-a11y race sửa 7a2e745 (la-ui 21/21 x5); cherry-pick dc3a237→ec39c93 (voice preview 6 passed)
 2026-10-23 18:03 T5.91 M3 27345d1; node 148/0, pytest app 170, voice preview 10, smoke-ws 137/137, a11y 21/21 x4; đã báo lead/po/brain/voice/qa
+2026-10-23 18:25 T5.91 sửa review M3 + T5.97: e761dcb, 2fd0b6e (eba5d29); node 156/0, pytest app 171, smoke-ws 139/139 x4, a11y 21/21, mini 26/26
+2026-10-23 18:40 T5.91 hook T5.96 + lọc WS + R10 + 1,5 giây: 4e08bce; node 160/0, bench 42, smoke-ws 139/139 x2, a11y 27/27, mini 26/26

@@ -1,4 +1,4 @@
-**BẢN 2 — UI L-53, NHÁP:** chỉ dùng nếu lead xác nhận la-ui đã gộp/kiểm và cấp GO. Dự kiến 10–15 phút, không hứa kết quả; không đọc lại WER. Vị trí đã đối chiếu mã M3 `27345d1`; vẫn cần kiểm giao diện trước khi gửi, chưa phải GO.
+**BẢN 2 — UI L-53, NHÁP:** chỉ dùng nếu lead xác nhận la-ui đã gộp/kiểm và cấp GO. Dự kiến 10–15 phút, không hứa kết quả; không đọc lại WER. Vị trí đã đối chiếu mã la-ui `2fd0b6e613bab99bb732aef9619be472b8599c7d`; vẫn cần kiểm giao diện trước khi gửi, chưa phải GO.
 
 1. Nếu app đang chạy: bấm **Dừng phiên**, chờ lead kiểm sạch rồi **Ctrl+C** ở terminal đã bật app. Đo click khi máy chủ app đã tắt.
 2. Đặt/kiểm micro 50%: `wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.5 && wpctl get-volume @DEFAULT_AUDIO_SOURCE@`. Firefox cần dùng đúng micro này.

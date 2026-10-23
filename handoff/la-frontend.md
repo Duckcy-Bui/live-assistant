@@ -131,3 +131,10 @@ Không test nào gọi API thật, dùng màn hình/micro thật hay phát ra lo
 - T5.86 review la-voice ĐẠT; 2 thấp sửa docs 2d89e0d. Lead 16:50: gộp 2f9b792 + 2d89e0d SAU buổi bù (cùng T5.70); không sửa code lấy mẫu neo; la-brain sửa câu brain.md mục 8.
 - Chờ: lead gộp c7f34d2 và 2f9b792; chủ dự án kiểm 1 phút trên Firefox thật (ô Đo đạc → Nguồn) ở đầu buổi bù.
 - Worktree cũ còn giữ (hỏi lead trước khi dọn): t5.57, t5.74, t5.76, t5.76-r, t5.78, la-post-g2, g2-batch, t5.83, t5.83b, t5.86 (bdd3ffe cũ).
+
+## 18:25 T5.91 UI L-53 (nhánh la-ui, chờ review/gộp)
+- Worktree .worktrees/la-ui, HEAD 2fd0b6e. Mốc: M0 be4c1fb (docs), M1 e9e2e95 (token/font), M2 ccdc493 (bố cục), nối T5.92/T5.93 6686b5e, a11y race 7a2e745, T5.94 32804bb, M3 27345d1 (dải trạng thái + review), sửa review M3 + T5.97 e761dcb, eba5d29 → 2fd0b6e.
+- Đã pick của la-voice: T5.93 2f373ae aa2d4dc dc3a237 544505d 23556fb; T5.92 eaa29b0 3845652 0d921f7 3357d52 9124e5a 19842c2 6e8f7ae; T5.94/97 5933a1b 8cc5f9a cd03211 71a8909 889795b b49b699 495c41a eba5d29.
+- Còn: hook T5.96 của la-qa (bench/ui_redesign_a11y.mjs: scanUiRedesign, checkMainTab) vào smoke-a11y, chờ lead nói làm trước hay sau gộp. Spike PiP "luôn nổi trên" cần chủ dự án xem trên màn hình thật.
+- Test: node --test web/tests/*.test.mjs; CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q server/app/tests; pytest server/voice/tests/test_voice_preview.py -m 'not gpu'; node web/tests/smoke-ws-firefox.mjs (8774) / smoke-a11y-firefox.mjs (8775) / smoke-mini-firefox.mjs (8779). Kiểm 8770 trống trước mỗi lần.
+- T5.86 (2f9b792 + 2d89e0d, nhánh la-frontend-t5.86b) vẫn chờ gộp sau buổi bù.
