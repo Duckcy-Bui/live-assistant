@@ -567,3 +567,4 @@
 - 22:40 giao máy A06 cho voice chạy A2 giọng 40471fb (scripts lead đã đọc); frontend chờ.
 - 22:40 frontend A2 màn hình 536616c (MediaProjection 1 app, khung nổi, không INTERNET) → xếp lượt máy sau voice; cần chủ dự án bấm chọn app.
 - 22:44 voice A2 giọng xong 22:40–22:44: nhận dạng trên máy có, vi-VN supported_on_device chưa cài (0/33 chữ); TTS Google 6 giọng vi-VN offline, âm đầu 10–99 ms (lạnh 1555 ms lần khởi tạo). Giao máy frontend; voice làm (b) + nút tải gói vi-VN.
+- 22:55 chủ dự án đang bấm thử A2 màn hình (frontend). Lead chốt port: trần 7k/giờ độc lập; Android trần cục bộ 5k/ngày + lead kiểm shop usage trước GO. brain xuất test vector; po android-ui-copy. qa ledger 4691bf5 (+d0c8930) ĐẠT → gộp sau T5.70.

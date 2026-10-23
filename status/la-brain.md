@@ -346,3 +346,9 @@
 - 2026-10-23T22:29:00+07:00 DONE ledger/TTS metadata 4fa46d0cd4b50dae5553300929acc0fb92e988e7; 76+13sub CPU. Tiếp sửa P2 Ctrl+C T5.70, CLI vẫnFalse.
 
 - 2026-10-23T22:34:59+07:00 DONE sửa review T5.70 6558e860bf1f854f231b647e42e821bca603cb5c; 79+55sub CPU, CLI=false, chờ QA/lead. Ledger riêng4fa46d0 đã gửi.
+
+- 2026-10-23T22:36:15+07:00 START L58 docs/spec/android-brain-port.md, nhánh riêng main, chỉ source/docs offline; chưa Kotlin/API.
+
+- 2026-10-23T22:46:36+07:00 DONE L58 Android docs 5522ef3ffb1b6dfc113a93c909507838ab4e0da5, một file, kiểm tài liệu đạt; chưa Kotlin/vector xuất/API.
+
+- 2026-10-23T22:50:45+07:00 REVIEW RECEIVED: QA4691bf5 đạt CPU ledger4fa46d0 + reader; ca ghép T5706558e86 đạt theo QA. Không chạy test mới; chờ lead gộp/GO.

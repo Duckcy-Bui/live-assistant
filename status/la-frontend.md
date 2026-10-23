@@ -215,3 +215,7 @@
   Dung lượng: ~/Android/Sdk 635M, ~/Android/jdk-21 346M, ~/.gradle 1.1G (tổng ~2.1 GB).
   Chờ chủ dự án cắm máy để chạy android/tools/doc-may.sh; chưa cài APK.
 2026-10-23 22:33 A1: lead tự chạy doc-may.sh khi máy hiện 'device'; chưa cài APK tới khi chủ dự án đồng ý; tôi chờ
+2026-10-23 22:40 A2 màn hình: la-android 536616c (APK 22.240.625 byte, unit 4/4, lint 0 lỗi/8 cảnh báo); chưa cài; xin lead slot máy theo L-59
+2026-10-23 22:40 A2 màn hình chờ slot máy: A06 đang giao la-voice (A2 giọng); không adb tới khi lead báo trả máy
+2026-10-23 22:41 A2: xếp lượt máy SAU la-voice (cùng package, cài sau khi voice kéo xong kết quả); sau cả hai lượt ghép 40471fb vào la-android
+2026-10-23 22:45 L-59 cài A06: APK build sạch từ la-android 536616c (22.223.711 byte), adb install -r vn.live.assistant; appops SYSTEM_ALERT_WINDOW allow (chỉ app này)

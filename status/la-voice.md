@@ -315,3 +315,10 @@
 - 22:26 review voice ứng viên T5.70 f7f6e37 ĐẠT (179 + 90 sub), thấp 1. Chờ việc.
 - 22:26 la-qa: 032135f voice/echo ĐẠT (2a61349); caveat chưa chứng minh concurrent interleave/IO giữa stream. Chờ việc.
 - 22:35 brain 6558e86 (Ctrl+C/PIN2, bỏ dòng allowed thừa). Xin QA kiểm; voice không được giao thêm. Chờ việc.
+- 22:35 bắt đầu A2 Android voice (nhánh la-android-voice từ la-android cfb7c07)
+- 22:39 A2 Android voice 40471fb (build OK, chưa cài). Chờ lead cho cài/chạy.
+- 22:40 xin lead lượt dùng A06 (cài 40471fb, chạy A2). Chờ GO.
+- 22:40 A06: BẮT ĐẦU dùng máy (L-59). Cài vn.live.assistant từ 40471fb (adb install -r), pm grant RECORD_AUDIO.
+- 22:44 A06: XONG dùng máy (22:40–22:44). App vn.live.assistant 40471fb vẫn cài; kết quả kéo về android/a2-ket-qua/ (worktree la-android-voice, không commit).
+- 22:44 đã báo kết quả A2 cho lead (vi-VN on-device chưa cài; TTS 6 giọng offline). Chờ quyết định tải gói/sửa app.
+- 22:46 A2 (b)+tải gói bbbcd7b (build OK, chưa cài). Chờ lượt máy.
