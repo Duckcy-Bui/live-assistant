@@ -27,6 +27,40 @@ def tts_privacy_fields(config):
     return {'tts': text, 'tts_mode': mode}
 
 
+class VoiceStartupError(RuntimeError):
+    def __init__(self, cause, cleanup):
+        super().__init__('voice_startup_failed')
+        self.error_type = type(cause).__name__
+        self.cleanup = cleanup
+
+
+async def close_owned_supervisors(supervisors):
+    def stop_and_verify(supervisor):
+        missing = object()
+        before = getattr(supervisor, 'proc', missing)
+        result = {'stopped':False}
+        try:
+            supervisor.stop()
+            thread = getattr(supervisor, '_thread', None)
+            if thread is not None:
+                thread.join(timeout=.5)
+            after = getattr(supervisor, 'proc', missing)
+            # stop() có thể trả về dù kill/wait hết hạn, hoặc đã xoá self.proc.
+            # Kiểm cả handle cũ và mới, không tin state='stopped'.
+            exited = all(p is None or (p is not missing and p.poll() is not None)
+                         for p in (before, after))
+            thread_stopped = thread is None or not thread.is_alive()
+            result.update(stopped=exited and thread_stopped,
+                          process_exited=exited, thread_stopped=thread_stopped)
+        except Exception as exc:
+            result['error_type'] = type(exc).__name__
+        return result
+    rows = []
+    for supervisor in supervisors:
+        rows.append(await asyncio.to_thread(stop_and_verify, supervisor))
+    return {'stopped':all(row['stopped'] for row in rows), 'supervisors':rows}
+
+
 async def prepare_real_voice(config, key_reader, runtime_dir):
     """Chỉ caller đã có GO/slot mới gọi; test patch toàn bộ preload/factory.
 
@@ -49,19 +83,23 @@ async def prepare_real_voice(config, key_reader, runtime_dir):
                        fallback=isolate(node.fallback) if node.fallback else None)
     cfg.tts = isolate(cfg.tts)
     supervisors = []
-    node = cfg.tts
-    while node:
-        if node.engine == 'vieneu_local': supervisors.append(supervisor_for(node))
-        node = node.fallback
-    # Không wait_for(to_thread): timeout đó không dừng được worker đang nạp.
-    # Lead có thể xem startup journal; không được khởi động lần thứ hai.
-    await asyncio.to_thread(preload, cfg)
-    state = await asyncio.to_thread(voice_health)
-    factory = make_voice_factory(cfg, load_models=False,
-        engine=lambda: make_engine(cfg.tts, key_provider=key_reader))
     async def close():
-        for supervisor in supervisors:
-            await asyncio.to_thread(supervisor.stop)
-        return {'stopped':True}
-    return VoiceReady(factory, voice_health, close,
-                      measurement_readiness(state))
+        return await close_owned_supervisors(supervisors)
+    try:
+        node = cfg.tts
+        while node:
+            if node.engine == 'vieneu_local':
+                supervisor = supervisor_for(node)
+                if not any(s is supervisor for s in supervisors):
+                    supervisors.append(supervisor)
+            node = node.fallback
+        # Không wait_for(to_thread): timeout không dừng thread đang nạp model.
+        await asyncio.to_thread(preload, cfg)
+        state = await asyncio.to_thread(voice_health)
+        factory = make_voice_factory(cfg, load_models=False,
+            engine=lambda: make_engine(cfg.tts, key_provider=key_reader))
+        return VoiceReady(factory, voice_health, close, measurement_readiness(state))
+    except Exception as exc:
+        # Chưa trả VoiceReady, caller chưa có handle để đóng: dọn tại chủ sở hữu.
+        cleanup = await close()
+        raise VoiceStartupError(exc, cleanup) from None

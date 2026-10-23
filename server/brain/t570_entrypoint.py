@@ -24,7 +24,7 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 
 LIVE_ENTRYPOINT_ENABLED = False
@@ -126,6 +126,7 @@ class WSExperiment:
                'go_ref':go_ref,'at':now(),'slot_released':False}
         self.startup=Journal(output.with_name(output.name+'.startup.json'),state)
         phase='slot'
+        server_start_attempted=False
         budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
         try:
             admission=ledger_admission(self.ledger)
@@ -145,14 +146,6 @@ class WSExperiment:
             state['voice_readiness']=self.voice.readiness
             self.startup.save()
             if not self.voice.readiness['ok']:
-                state['voice_close']={'stopped':False,'phase':'before_server','requested':True}
-                self.startup.save()
-                try:
-                    closed=await self.voice.close()
-                    state['voice_close']['stopped']=isinstance(closed,dict) and closed.get('stopped') is True
-                except Exception as exc:
-                    state['voice_close']['error_type']=type(exc).__name__
-                self.startup.save()
                 raise ValueError('voice_not_ready')
             self.slot.require()
             provider_factory=self.ports.provider_factory or (lambda: AsyncProvider(
@@ -185,6 +178,7 @@ class WSExperiment:
                 return result
             self.controller.shutdown=shutdown
             phase='server_startup';state['state']='SERVER_STARTUP';self.startup.save()
+            server_start_attempted=True  # Sau đây có thể có ASGI/task, không tự stop worker khi lỗi.
             await self.controller.start(plan_sha256=expected_plan)
             # Cùng callback /ready của app, không chỉ cờ uvicorn.started.
             readiness=measurement_readiness(await asyncio.to_thread(self.voice.health))
@@ -217,6 +211,18 @@ class WSExperiment:
             self.startup.save()
             return report
         except Exception as exc:
+            if not server_start_attempted:
+                if isinstance(exc, VoiceStartupError):
+                    state['voice_close']={'phase':'before_server','requested':True,**exc.cleanup}
+                    state['voice_startup_error_type']=exc.error_type
+                elif self.voice is not None:
+                    state['voice_close']={'stopped':False,'phase':'before_server','requested':True}
+                    self.startup.save()
+                    try:
+                        closed=await self.voice.close()
+                        state['voice_close']['stopped']=isinstance(closed,dict) and closed.get('stopped') is True
+                    except Exception as close_exc:
+                        state['voice_close']['error_type']=type(close_exc).__name__
             if self.controller and self.controller.gate:
                 await self.controller.stop_new_turns()
             budget.stop('entrypoint_error')

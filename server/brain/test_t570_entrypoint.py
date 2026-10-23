@@ -15,7 +15,7 @@ from .config import load_config
 from .ledger import BudgetLedger
 from .t570_entrypoint import EntryPorts, WSExperiment, execution_plan, ledger_admission, SHARED_SLOT, QACaseDriver
 from .t570_plan import build_plan, digest, canonical
-from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_fields
+from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_fields, VoiceStartupError, close_owned_supervisors
 from .test_runtime import FakeProvider
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -82,7 +82,7 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         calls=[];reader=lambda: (_ for _ in ()).throw(AssertionError('key must remain unread'))
         def preload(config):calls.append(('preload',config))
         def factory(config,**kw):calls.append(('factory',kw));return lambda hooks:None
-        sup=SimpleNamespace(stop=lambda:calls.append(('stop',None)))
+        sup=SimpleNamespace(proc=None,stop=lambda:calls.append(('stop',None)))
         with tempfile.TemporaryDirectory(dir=ROOT) as td, \
              patch('server.voice.health._state',{'status':'cold'}), \
              patch('server.voice.bridge.preload',preload), \
@@ -100,6 +100,50 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(str(calls[0][1].tts.worker_socket).startswith(td))
             await voice.close()
             self.assertEqual([c[0] for c in calls],['preload','factory','stop'])
+
+    async def test_preload_health_or_factory_exception_closes_owned_supervisor(self):
+        cfg=load_config(ROOT/'config/config.toml')
+        for failure in ('preload','health','factory'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory(dir=ROOT) as td:
+                calls=[];proc=SimpleNamespace(poll=lambda:0)
+                sup=SimpleNamespace(proc=proc,stop=lambda:calls.append('stop'))
+                def fail(*args,**kwargs):raise RuntimeError('private detail')
+                with patch('server.voice.health._state',{'status':'cold'}), \
+                     patch('server.voice.bridge.preload',fail if failure=='preload' else lambda cfg:None), \
+                     patch('server.voice.bridge.voice_health',fail if failure=='health' else healthy), \
+                     patch('server.voice.bridge.make_voice_factory',fail if failure=='factory' else lambda *a,**k:None), \
+                     patch('server.voice.tts.vieneu_local.supervisor_for',return_value=sup), \
+                     patch('socket.socket',side_effect=AssertionError('network forbidden')):
+                    with self.assertRaises(VoiceStartupError) as raised:
+                        await prepare_real_voice(cfg,lambda:'unread',Path(td))
+                self.assertEqual(calls,['stop'])
+                self.assertTrue(raised.exception.cleanup['stopped'])
+                self.assertEqual(raised.exception.error_type,'RuntimeError')
+                self.assertNotIn('private detail',str(raised.exception))
+
+    async def test_stop_requires_exit_of_captured_and_current_process(self):
+        for alive,clear_handle in ((True,False),(True,True),(False,False),(False,True)):
+            with self.subTest(alive=alive,clear=clear_handle):
+                proc=SimpleNamespace(poll=lambda:None if alive else 0)
+                sup=SimpleNamespace(proc=proc,state='ready')
+                def stop():
+                    sup.state='stopped'
+                    if clear_handle:sup.proc=None
+                sup.stop=stop
+                result=await close_owned_supervisors([sup])
+                self.assertEqual(result['stopped'],not alive)
+                self.assertEqual(result['supervisors'][0]['process_exited'],not alive)
+
+    async def test_one_stop_error_still_closes_other_owned_supervisors(self):
+        calls=[]
+        def bad():calls.append('bad');raise RuntimeError('private stop error')
+        result=await close_owned_supervisors([
+            SimpleNamespace(proc=None,stop=bad),
+            SimpleNamespace(proc=None,stop=lambda:calls.append('good'))])
+        self.assertEqual(calls,['bad','good'])
+        self.assertFalse(result['stopped'])
+        self.assertEqual(result['supervisors'][0]['error_type'],'RuntimeError')
+        self.assertTrue(result['supervisors'][1]['stopped'])
 
     async def test_default_live_path_is_closed_before_any_io(self):
         with self.assertRaisesRegex(ValueError,'live_entrypoint_closed'):
@@ -227,6 +271,30 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(chain=chain):
                 cfg=replace(self.cfg,tts={'chain':chain})
                 self.assertEqual(tts_privacy_fields(cfg),expected)
+
+    async def test_health_exception_before_server_closes_and_records(self):
+        def health():raise RuntimeError('private health error')
+        result=await self.run_exp(self.ports(health=health))
+        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertTrue(result['startup']['voice_close']['stopped'])
+        self.assertEqual(result['startup']['error_type'],'RuntimeError')
+        self.assertNotIn('private health error',json.dumps(result))
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
+
+    async def test_prepare_exception_records_internal_cleanup_confirmation(self):
+        ports=self.ports()
+        async def prepare(*args):
+            raise VoiceStartupError(RuntimeError('private preload error'),
+                                    {'stopped':False,'supervisors':[{'stopped':False,'process_exited':False}]})
+        ports.prepare_voice=prepare
+        result=await self.run_exp(ports)
+        self.assertEqual(self.calls,[])
+        self.assertEqual(result['state'],'BLOCKED')
+        self.assertFalse(result['startup']['voice_close']['stopped'])
+        self.assertEqual(result['startup']['voice_startup_error_type'],'RuntimeError')
+        self.assertNotIn('private preload error',json.dumps(result))
+        self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
 
     async def test_settle_missing_rejected_before_slot(self):
         self.plan['execution']['settle_s']=[]
