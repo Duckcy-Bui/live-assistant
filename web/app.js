@@ -571,25 +571,35 @@ async function batMicro() {
 
 // L-34: micro bị đóng ngoài ý muốn (rút tai nghe, đổi thiết bị, máy thức dậy) mà phiên còn bật: tự mở lại.
 let lanMoLaiMic = 0;
+let dangMoLaiMic = false;
 async function micBiDong() {
   if (phien !== 'active' || !mc.stream) return;
   const tamNghe = mc.tamNghe;
+  lanMoLaiMic = 0;
+  dangMoLaiMic = true;
   nhatKy('Micro bị đóng; đang mở lại…');
   tatMicro();
-  veNghe(); veDai(); nguonNho?.phat();   // la-po audit 2fd0b6e: không còn mời "Đang nghe" khi chưa có micro
-  for (; phien === 'active' && lanMoLaiMic < 20; lanMoLaiMic++) {
-    try {
-      await batMicro();
-      lanMoLaiMic = 0;
-      if (tamNghe) datTamNghe(true, false);
-      nhatKy('Đã mở lại micro.');
-      capNhatNut();
-      return;
-    } catch (e) {
-      thongBao(cauLoiMicro(e));
-      veNghe(); veDai();
-      await new Promise((r) => setTimeout(r, 3000));
+  veNghe(); veDai(); nguonNho?.phat();
+  try {
+    for (; phien === 'active' && lanMoLaiMic < 20; lanMoLaiMic++) {
+      try {
+        await batMicro();
+        if (phien !== 'active') { tatMicro(); return; }
+        lanMoLaiMic = 0;
+        if (tamNghe) datTamNghe(true, false);
+        nhatKy('Đã mở lại micro.');
+        capNhatNut();
+        return;
+      } catch (e) {
+        tatMicro();   // lần mở mới có thể lỗi sau getUserMedia; không để stream dở dang thành "Đang nghe"
+        thongBao(cauLoiMicro(e));
+        veNghe(); veDai(); nguonNho?.phat();
+        if (lanMoLaiMic + 1 < 20 && phien === 'active') await new Promise((r) => setTimeout(r, 3000));
+      }
     }
+  } finally {
+    dangMoLaiMic = false;
+    veNghe(); veDai(); nguonNho?.phat();   // hết thử: bỏ lời hứa "Đang thử", không tạm dừng thay người dùng
   }
 }
 
@@ -848,7 +858,9 @@ function veNghe() {
 // T5.91 M3: dải trạng thái lượt trên khung hội thoại (artboard 2, ui-copy 26). Chữ và màu cùng đổi.
 function moTaDai() {
   if (phien !== 'active' || !ketNoi.sanSang) return null;
-  if (!mc.stream) return { sac: 'canh-bao', tieuDe: 'Micro chưa sẵn sàng.', moTa: 'Đang thử mở lại; phiên vẫn bật.' };   // la-po audit 2fd0b6e
+  if (!mc.stream) return { sac: 'canh-bao', tieuDe: 'Micro chưa sẵn sàng.', moTa: dangMoLaiMic
+    ? 'Đang thử mở lại; phiên vẫn bật.'
+    : 'Chưa mở lại được micro. Kiểm tra micro rồi bấm Dừng phiên và Bắt đầu để thử lại.' };   // la-po audit 2fd0b6e
   if (mucTranHienTai() === 'cham') return { sac: 'canh-bao', tieuDe: 'Đã chạm trần tiền.', moTa: 'Phiên vẫn bật nhưng chưa thể trả lời.' };
   if (mc.tamNghe) return { sac: 'tam', tieuDe: 'Đã tạm dừng nghe', moTa: 'Lời nói lúc này không thành câu hỏi. Phiên vẫn bật.', nut: 'Tiếp tục nghe' };
   if (cho.turn !== null) {
