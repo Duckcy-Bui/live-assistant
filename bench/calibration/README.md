@@ -31,10 +31,12 @@ hoặc tín hiệu không giống template có thể làm lệch peak; xem corre
 đối chiếu capture khi cần, không tự ghi đạt. Không nghe thấy/khớp yếu giữ null.
 
 T5.82 bản sửa theo review la-voice/lead14:36: click40ms giữ nguyên biên độ tín hiệu0,18, không tự tăng
-loa/micro. Tiêu chí nhận là **PSR≥8**: đỉnh trị tuyệt đối của tương quan thô chia RMS tương quan thô
-ngoài vùng ±độ dài click quanh đỉnh. Tương quan chuẩn hoá `correlation` chỉ tham khảo, không dùng ngưỡng0,65
-để loại tín hiệu nữa. PSR và background_rms/background_count được ghi từng mẫu. Nền số học bằng0 ở mẫu giả
-được chặn mẫu số bằng `peak*Number.EPSILON` để JSON luôn hữu hạn; thiếu vùng nền thì unavailable.
+loa/micro. Tiêu chí nhận là **PSR≥8 và correlation≥0,15**: chọn đỉnh trị tuyệt đối của tương quan thô lớn nhất
+trong các vị trí có tương quan chuẩn hoá≥0,15, chia RMS tương quan thô ngoài vùng ±độ dài click quanh đỉnh.
+Không dùng ngưỡng0,65 cũ; sàn0,15 giúp từ chối tiếng gõ sai dạng dù PSRcao. PSR và
+background_rms/background_count được ghi từng mẫu. Cửa sổ năng lượng<1e-8 không tham gia RMS nền;
+không coi chúng là ô nền0. Thiếu vùng nền hoặc RMS≤đỉnh×1e-6 trả unavailable/no_noise_floor, PSRnull;
+không dùng EPSILON để tạo PSR khổng lồ từ im lặng số.
 Click dài hơn không tự cải thiện tỷ số tương quan chuẩn hoá vì nhiễu trong cửa sổ cũng tăng theo.
 Mỗi lần bấm đo5click trên cùng AudioContext; lề phát+.5s, cửa sổ thu bắt đầu trước click.2s nên còn.3s
 để worklet nhận lệnh arm. Cần ít nhất3click hợp lệ mới báo `device_roundtrip_ms` là trung vị. JSON giữ từng click và số
@@ -63,6 +65,8 @@ node --test bench/calibration/dsp.test.mjs
 Test DSP dùng `scene/psr` từ `server/voice/spike/click_sim.mjs` (la-voice,main91a9a9d): click nhỏ0,02,
 nhiễu−50/−45dBFS, vangRT60.4s đều120ms±0,1;5seed chỉ nhiễu không báo click. Có đối chiếu công thứcPSR
 độc lập và5click/2weak/3good; thêm16/44,1/48kHz, im lặng, timeline sai, đảo pha, mẫu40ms, thiếu/NaN.
+Các ca bất lợi `adverseCases` (mainc4e5f33): click nhỏ+gõ.05/.1/.3/.6 vẫn120ms; gõfull-scale1 có thểnull
+nếu PSR<8 (lead14:52), không hạ ngưỡng hoặc đổi nền để ép ra số; chỉgõ/nềnimlặngsốphảinull.
 Đây
 chưa chứng minh AudioWorklet/micro/loa thật. Lần chuẩn bị T4.4: Browser tích hợp
 không có backend `iab`, nên chưa kiểm chứng trang trong browser hoặc đo thiết bị.

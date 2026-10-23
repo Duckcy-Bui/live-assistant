@@ -9,6 +9,11 @@ const ms = seconds => Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 
 document.querySelector('#simulate').onclick = () => {
   const rate = 48000, reference = makeClick(rate), samples = new Float32Array(rate * 2);
   const scheduled = 12000, delay = 4800;
+  let seed = 19;
+  for (let i = 0; i < samples.length; i++) {
+    seed = (1664525 * seed + 1013904223) >>> 0;
+    samples[i] = (seed / 2 ** 32 - .5) * .0002;
+  }
   samples.set(reference, scheduled + delay);
   const click = findClick(samples, reference, { sampleRate: rate, captureStartFrame: 0, scheduledFrame: scheduled });
   const result = summarizeClicks(Array.from({ length: 5 }, () => ({ ...click })));
@@ -59,7 +64,7 @@ document.querySelector('#measure').onclick = async () => {
       actual_processing: { echoCancellation: settings.echoCancellation ?? null, noiseSuppression: settings.noiseSuppression ?? null, autoGainControl: settings.autoGainControl ?? null },
       conditions_match_session: null, acceptance: 'unassessed',
       click_duration_ms: 40,
-      note: 'Trung vị ít nhất 3 trong 5 click có PSR≥8; tương quan chuẩn hoá chỉ tham khảo. Yêu cầu AEC/NS/AGC tắt; stddev tổng thể, spread max−min. Cần đối chiếu processing phiên. Không suy inputLatency từ baseLatency.' });
+      note: 'Trung vị ít nhất 3 trong 5 click có PSR≥8 và tương quan≥0,15; nền gần0 không hợp lệ. Yêu cầu AEC/NS/AGC tắt; stddev tổng thể, spread max−min. Cần đối chiếu processing phiên. Không suy inputLatency từ baseLatency.' });
     status.textContent = result.device_roundtrip_ms === null
       ? result.reason === 'weak_match' ? 'Click khớp yếu: tăng loa một nấc rồi đo lại (bạn tự chỉnh). Chưa có số đo hợp lệ.'
         : 'Chưa nhận ra đủ 3 click rõ. Không có số đo hợp lệ.'

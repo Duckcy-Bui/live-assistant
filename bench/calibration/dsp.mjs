@@ -28,7 +28,7 @@ export function summarizeClicks(clicks) {
   };
 }
 
-export function findClick(samples, reference, { sampleRate, captureStartFrame, scheduledFrame, minPsr = 8 }) {
+export function findClick(samples, reference, { sampleRate, captureStartFrame, scheduledFrame, minPsr = 8, minCorrelation = .15 }) {
   if (![sampleRate, captureStartFrame, scheduledFrame].every(Number.isFinite) || sampleRate <= 0 || captureStartFrame > scheduledFrame)
     throw new Error('clock_or_window');
   if (samples.length < reference.length || !reference.length) throw new Error('short_capture');
@@ -37,11 +37,13 @@ export function findClick(samples, reference, { sampleRate, captureStartFrame, s
   for (const value of samples) { if (!Number.isFinite(value)) throw new Error('invalid_sample'); peak = Math.max(peak, Math.abs(value)); }
   if (templateEnergy === 0 || peak < .002) return { status: 'unavailable', reason: 'no_signal', device_roundtrip_ms: null };
   const start = Math.max(0, Math.ceil(scheduledFrame - captureStartFrame));
-  if (start + reference.length > samples.length || !Number.isFinite(minPsr) || minPsr < 8)
+  if (start + reference.length > samples.length || !Number.isFinite(minPsr) || minPsr < 8
+      || !Number.isFinite(minCorrelation) || minCorrelation < .15 || minCorrelation > 1)
     throw new Error('window_or_threshold');
   const stop = Math.min(samples.length - reference.length, start + Math.round(sampleRate * 1.5));
-  let best = -1, bestCorrelation = 0, bestRaw = 0;
+  let best = -1, bestCorrelation = 0, bestRaw = 0, rawBestAt = -1, rawBest = 0, rawBestCorrelation = 0;
   const cross = new Float64Array(stop - start + 1);
+  cross.fill(NaN); // Cửa sổ thiếu năng lượng không phải nền có giá trị0.
   let energy = 0;
   for (let k = 0; k < reference.length; k++) energy += samples[start + k] ** 2;
   for (let at = start; at <= stop; at++) {
@@ -50,23 +52,30 @@ export function findClick(samples, reference, { sampleRate, captureStartFrame, s
     let dot = 0;
     for (let k = 0; k < reference.length; k++) dot += samples[at + k] * reference[k];
     cross[at - start] = dot;
-    if (Math.abs(dot) > bestRaw) {
+    const correlation = Math.abs(dot) / Math.sqrt(templateEnergy * energy);
+    if (Math.abs(dot) > rawBest) {
+      rawBest = Math.abs(dot); rawBestAt = at; rawBestCorrelation = correlation;
+    }
+    if (correlation >= minCorrelation && Math.abs(dot) > bestRaw) {
       bestRaw = Math.abs(dot); best = at;
-      bestCorrelation = Math.abs(dot) / Math.sqrt(templateEnergy * energy);
+      bestCorrelation = correlation;
     }
   }
   let backgroundEnergy = 0, backgroundCount = 0;
   for (let i = 0; i < cross.length; i++) {
-    if (Math.abs(start + i - best) > reference.length) {
+    if (Number.isFinite(cross[i]) && Math.abs(start + i - (best >= 0 ? best : rawBestAt)) > reference.length) {
       backgroundEnergy += cross[i] ** 2; backgroundCount++;
     }
   }
-  if (!backgroundCount) return { status: 'unavailable', reason: 'insufficient_background', device_roundtrip_ms: null };
-  const backgroundRms = Math.sqrt(backgroundEnergy / backgroundCount);
-  // Chặn chia0 ở mẫu giả không nhiễu; không dùng Infinity trong JSON.
-  const psr = bestRaw > 0 ? bestRaw / Math.max(backgroundRms, bestRaw * Number.EPSILON) : 0;
-  const evidence = { psr, psr_threshold: minPsr, correlation: bestCorrelation,
+  const backgroundRms = backgroundCount ? Math.sqrt(backgroundEnergy / backgroundCount) : 0;
+  const baseEvidence = { psr_threshold: minPsr, min_correlation: minCorrelation,
+    correlation: best >= 0 ? bestCorrelation : rawBestCorrelation,
     background_rms: backgroundRms, background_count: backgroundCount };
+  // Nền gần0 không đủ chứng cứ: không dùng EPSILON để tạo PSR khổng lồ.
+  if (!backgroundCount || backgroundRms <= (bestRaw || rawBest) * 1e-6)
+    return { status: 'unavailable', reason: 'no_noise_floor', device_roundtrip_ms: null, psr: null, ...baseEvidence };
+  const psr = (best >= 0 ? bestRaw : rawBest) / backgroundRms;
+  const evidence = { ...baseEvidence, psr };
   if (best < 0 || psr < minPsr) return { status: 'unavailable', reason: 'weak_match', device_roundtrip_ms: null, ...evidence };
   return { status: 'click_detected', device_roundtrip_ms: (captureStartFrame + best - scheduledFrame) / sampleRate * 1000,
     captured_onset_frame: captureStartFrame + best, scheduled_frame: scheduledFrame,

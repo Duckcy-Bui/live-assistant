@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeClick, findClick, summarizeClicks } from './dsp.mjs';
-import { scene, psr } from '../../server/voice/spike/click_sim.mjs';
+import { scene, psr, adverseCases } from '../../server/voice/spike/click_sim.mjs';
 
 // Cùng LCG/Gauss với click_sim.mjs (la-voice, main91a9a9d); không mở thiết bị.
 function noiseRng(seed) {
@@ -10,9 +10,15 @@ function noiseRng(seed) {
   return { u, gauss: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
 }
 
+function addBackground(samples) {
+  const r = noiseRng(19);
+  for (let i = 0; i < samples.length; i++) samples[i] = (r.u() - .5) * .0002;
+  return samples;
+}
+
 for (const rate of [16000, 44100, 48000]) {
   test(`click ở ${rate} Hz: cùng frame clock, không gán thành output latency`, () => {
-    const reference = makeClick(rate), samples = new Float32Array(rate);
+    const reference = makeClick(rate), samples = addBackground(new Float32Array(rate));
     const scheduledFrame = Math.round(rate * .1), delay = Math.round(rate * .12), startFrame = 100;
     samples.set(reference, scheduledFrame + delay - startFrame);
     const result = findClick(samples, reference, { sampleRate: rate, captureStartFrame: startFrame, scheduledFrame });
@@ -29,7 +35,7 @@ test('không so hai timeline khi cửa sổ thu bắt đầu quá muộn', () =>
   assert.throws(() => findClick(new Float32Array(5000), makeClick(16000), { sampleRate: 16000, captureStartFrame: 501, scheduledFrame: 500 }));
 });
 test('đảo pha đường loa/mic vẫn nhận được', () => {
-  const reference = makeClick(16000), samples = new Float32Array(5000);
+  const reference = makeClick(16000), samples = addBackground(new Float32Array(5000));
   samples.set(reference.map(x => -x * .5), 1300);
   const result = findClick(samples, reference, { sampleRate: 16000, captureStartFrame: 0, scheduledFrame: 500 });
   assert.equal(result.device_roundtrip_ms, 50);
@@ -123,6 +129,35 @@ test('PSR khớp công thức độc lập của la-voice, không hạ ngưỡng
   assert.ok(Math.abs(result.psr - expected.psr) < 1e-9);
   assert.equal(result.captured_onset_frame, expected.at);
   assert.throws(() => findClick(samples, reference, { ...options, minPsr: 7.99 }));
+  assert.throws(() => findClick(samples, reference, { ...options, minCorrelation: .149 }));
+});
+
+for (const c of adverseCases(makeClick(48000))) {
+  test(`Không nhận nhầm tiếng gõ: ${c.name}`, () => {
+    const result = findClick(c.samples, makeClick(48000), { sampleRate: 48000, captureStartFrame: 0, scheduledFrame: c.scheduled });
+    if (c.expect === 'click_120') {
+      if (c.name.includes('gõ 1 ') && result.device_roundtrip_ms === null) {
+        // Lead14:52 chấp nhận null ở full-scale, không nới PSR≥8.
+        assert.equal(result.reason, 'weak_match');
+        assert.ok(result.psr < 8);
+        return;
+      }
+      assert.equal(result.status, 'click_detected');
+      assert.ok(Math.abs(result.device_roundtrip_ms - 120) <= .1);
+    } else {
+      assert.equal(result.device_roundtrip_ms, null);
+      if (c.name.startsWith('(c)')) assert.equal(result.reason, 'no_noise_floor');
+    }
+  });
+}
+
+test('click trên nền im lặng số không tạo PSR khổng lồ', () => {
+  const reference = makeClick(16000), samples = new Float32Array(5000);
+  samples.set(reference, 1300);
+  const result = findClick(samples, reference, { sampleRate: 16000, captureStartFrame: 0, scheduledFrame: 500 });
+  assert.equal(result.reason, 'no_noise_floor');
+  assert.equal(result.device_roundtrip_ms, null);
+  assert.equal(result.psr, null);
 });
 
 test('5 click trong đó2yếu: vẫn dùng đúng3mẫu rõ, không cộnglần yếu0ms', () => {
