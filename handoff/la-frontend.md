@@ -7,7 +7,9 @@ Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên
 - **A3 UI** (`.worktrees/la-android-a3-ui`, từ 01ab151) HEAD `abba1e4` = **APK sáng 24/10** (80106a7 + pick a4ae040; sha256 08bb84c2…, 57 tests). Gồm A3 bản 1/2, pick A2 (264a6cf/c94519d/923d61b), CongDoc + P2 (fe8172b/b69c9fc), P2 thứ hai + khoá chung (0ce41c4/2543a71, 6e39022), nhật ký LA-A3 (52f7edd), runbook `android/tools/a3-sang.md` + `tools/pin-30p.sh` (b345ea8), câu la-po ef25e03. Lượt máy: theo a3-sang.md, xin lead trước mỗi adb.
   - Chờ: la-po chốt NOI_THU + nút Thử lại; lead quyết có pick 3 commit A2 (5984a55, 99f21fd, 5a031a9) vào nhánh A3 để một APK không. la-brain: ShopMessagesClient sẽ thay TraLoiMau qua interface NguonTraLoi.
   - Chưa có: test UI Compose, chạy thật trên A06 (sáng mai), brain thật.
+- **GO-request A3** `docs/spec/android-a3-go-request.md`: nhánh `la-frontend-a3-go` (worktree `.worktrees/la-frontend-a3-go`, từ main cb4b668) commit 7ada414. Chờ chủ dự án duyệt 4 câu sáng 24/10.
 - Review la-brain a56a659 build.gradle.kts: ĐẠT (đã báo).
+- Sau lượt máy, khi nối brain: pick la-voice 6adae6b (GiaoChuTraLoi, không vào APK sáng, lead 00:05); DieuPhien tách `loi:tra_loi_*` khỏi lỗi giọng đọc (sự kiện + câu la-po riêng); NguonTraLoi thêm loi/lyDo huỷ; client theo phiên, whenComplete luôn post main. Chờ hash la-brain sửa V1/V2 (StartRejected, http_error+httpStatus, final 0 trước khi ghi body) rồi review lại.
 - Build: `cd android && export ANDROID_HOME=$HOME/Android/Sdk JAVA_HOME=$HOME/Android/jdk-21; ./gradlew --no-daemon --offline clean assembleDebug testDebugUnitTest`; quyền: `$ANDROID_HOME/build-tools/35.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk`.
 - Desktop còn treo: T5.86 (la-frontend-t5.86c 7b3c966) chờ gộp sau G2; con trỏ chờ lead quyết (e64a308).
 

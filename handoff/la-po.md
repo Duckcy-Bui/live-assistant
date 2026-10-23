@@ -909,3 +909,19 @@ git status --short --branch
 - 2026-10-23T23:59:47+07:00 — XONG câu nhan_dang_dang_ban theo lead 23:58: ef25e035eec849609f5ea7ae46595139b4acc0b8, chỉ android-ui-copy.md mục 3 (+3 dòng). Câu: “Bộ nhận giọng đang được dùng ở màn khác. Kết thúc phiên nghe hoặc lượt thử ở đó rồi bấm Thử lại.” Đối chiếu 99dd68d: khóa giữ cả lúc tạm dừng, không hứa chờ hết câu là dùng được; không đổi thành lỗi mạng/quyền/gói, không tự dừng bên giữ khóa. Câu/NFC/diff sạch, worktree sạch; đã gửi frontend/lead qua Herdr (tin được xếp hàng, chưa coi đã review). Không code/test runtime/A06/adb/API/GET/GPU, 0đ.
 - Bước tiếp: lead review/cherry-pick ef25e03, frontend ánh xạ mã riêng theo mục 3. Chưa kiểm hiển thị hoặc khóa trên máy thật. Giữ lệnh qua đêm, chờ việc offline mới.
 - Kiểm đọc: `git show --check --stat ef25e035eec849609f5ea7ae46595139b4acc0b8`. File điều phối không commit riêng. Nháp báo cáo sáng vẫn chưa gửi; lead cập nhật lúc sáng.
+
+- 2026-10-24T00:05:53+07:00 — BẮT ĐẦU nháp câu lỗi trả lời Android theo lead 00:05/review frontend 0f0a948 V2/T2; thêm android-ui-copy.md, tên mã chờ bảng đóng brain. Tách trần tiền/key/shop/timeout/rỗng/lỗi trước gửi; chỉ báo 0đ nếu có bằng chứng chưa gửi. Chỉ tài liệu, giữ không A06/adb/API/GPU qua đêm.
+
+## 2026-10-24T00:08:22+07:00 — Nháp câu lỗi trả lời Android đã bàn giao
+
+- 2026-10-24T00:08:22+07:00 — XONG nháp lỗi trả lời Android theo lead 00:05: 884df198e751d341afd7cc1bf145096e5c22f867, chỉ android-ui-copy.md mục 6.2 (+29 dòng). Có 12 tình huống: quỹ chung/ngày/giờ, key, HTTP/not_sse, first_text/total timeout trước-sau chữ, model rỗng và mạng trước gửi. Giữ NHÁP chờ bảng mã đóng/StartRejected brain; 0đ chỉ khi có bằng chứng chưa gửi và reserve đã chốt 0, không suy từ lỗi HTTP/mạng hoặc áp cho cả lượt nhiều request. Đã kiểm NFC/12 hàng/Markdown/diff sạch, worktree sạch; gửi lead và frontend qua Herdr, chưa coi là đã review. Không code/test runtime/A06/adb/API/GET/GPU, 0đ.
+- Bước tiếp: chờ brain chốt bảng mã hữu hạn, lý do budget, trước/sau gửi và trạng thái tiền; frontend/QA đối chiếu fixture rồi mới bỏ nhãn NHÁP. Mã rỗng/mạng chưa tự đặt mới. Không gọi HTTP 401 là chắc key sai hoặc HTTP 429 là trần cục bộ hết. Các tên total_turn_timeout/total_after_text_timeout chỉ theo nguồn 0f0a948 hiện có.
+- Kiểm đọc: `git show --check --stat 884df198e751d341afd7cc1bf145096e5c22f867`. Lệnh qua đêm giữ nguyên; không tự retry hay GO. Báo cáo sáng cây chính vẫn chưa gửi, lead cập nhật lúc sáng.
+
+- 2026-10-24T00:10:17+07:00 — BẮT ĐẦU cập nhật nháp báo cáo sáng theo lead 00:09, nguồn lead-checks sau 23:51; chỉ status/morning-report-20261024.md cây chính, giữ dưới 40 dòng/không gửi. Tách APK sáng, QA giọng, brain v2/stream còn lỗi và delta chưa ghép. Không test/A06/adb/API/GPU.
+
+## 2026-10-24T00:11:39+07:00 — Nháp báo cáo sáng đã cập nhật sau 23:51
+
+- 2026-10-24T00:11:39+07:00 — XONG cập nhật nháp status/morning-report-20261024.md theo lead 00:09, 39 dòng (<40), CHƯA GỬI. Đủ APK abba1e4/57 test/chưa cài/không INTERNET, QA giọng 06fb3a1 (main c56859c)/38 JVM, brain v2 8104bc4 + stream 0f0a948 và V1/V2/P2 usage đang sửa, nháp lỗi 884df19 (main 02d80b0), delta 6adae6b giữ ngoài APK. Tách chuẩn bị offline khỏi số đo A06; giữ các câu hỏi/ngưỡng đề xuất/bước bấm và nhắc bảo mật. Mọi hash tồn tại, hash main mới/đường dẫn runbook android/tools/a3-sang.md đã kiểm; NFC/khoảng trắng đạt. Không gửi tin/nội dung cho chủ dự án, không commit file điều phối, không test/A06/adb/API/GET/GPU, 0đ.
+- Bước tiếp: lead rà việc phát sinh sau mốc lead-checks 00:09 và quyết định gửi sáng; PO giữ chưa gửi. Không có commit sản phẩm mới từ việc này, chỉ sửa file điều phối ở cây chính. Không suy QA JVM hoặc build APK là đã thử máy thật; V1/V2/P2 usage vẫn giữ mở theo mốc báo cáo.
+- Kiểm đọc: `wc -l /home/duckcy/work/live-assistant/status/morning-report-20261024.md`. Giữ lệnh qua đêm, chờ việc offline tiếp.

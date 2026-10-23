@@ -1,11 +1,11 @@
 # Báo cáo sáng 24/10 — bản nháp cho chủ dự án
-**CHƯA GỬI.** Chốt thông tin lúc 2026-10-23 23:51 +0700; lead cập nhật các việc phát sinh sau mốc này trước khi gửi.
+**CHƯA GỬI.** Cập nhật lúc 2026-10-24 00:10 +0700, theo lead-checks đến 00:09; lead rà việc phát sinh tiếp trước khi gửi.
 
 **Đã gộp vào main từ 22:15 ngày 23/10**
 - G2 bù: shop tăng 129,2915đ, app ghi 129,2785đ, lệch −0,01%, không có khoản chưa rõ mới (`9a96704`). 11 lượt chưa đánh dấu nên chưa chấm nội dung; G2-01/02/05 là **miễn đo**, không phải đạt.
 - Đã sửa mốc bắt đầu phiên kèm mã phiên (`7249c15`), thông tin tiền giọng đọc kể cả 0đ và công cụ đối soát (`35d8954`, `f741709`). Số buổi G2 cũ giữ nguyên.
 - Đã gộp bộ chạy thử T5.70 và bài rà lỗi (`91c9586`); **chưa được chạy trả tiền**. Đã ghi lựa chọn GĐ3/GĐ4 của chủ dự án (`9160f3e`): giữ mục tiêu câu đầu 3,5 giây; dùng thử ba ngày theo luật đã chọn.
-- Android: đã gộp bộ số liệu đối chiếu cho luật tiền (`84f29ce`, QA `1c7b437`), phạm vi A3/A4 (`06099a3`) và câu chữ bản thử (`d280312`). Đây là tài liệu/kiểm offline, chưa phải app hội thoại hoàn chỉnh chạy trên A06.
+- Android: đã gộp bộ đối chiếu luật tiền (`84f29ce`, QA `1c7b437`), phạm vi A3/A4 (`06099a3`), câu chữ bản thử (`d280312`) và nháp câu lỗi trả lời (`02d80b0`, từ `884df19`, còn chờ bảng mã của brain). Đây chưa phải bằng chứng app hội thoại hoàn chỉnh chạy trên A06.
 
 **Đã đo trên Galaxy A06 5G, Android 16 — các bản Android ở nhánh thử**
 - App đầu tiên đã cài và mở được (`cfb7c07`). Gói nhận giọng tiếng Việt đã tải; có 6 giọng Google đọc không cần mạng.
@@ -13,6 +13,12 @@
 - Nhận dạng: 27/33 câu tổng hợp có chữ tạm, kết quả cuối rỗng; tỷ lệ sai từ tạm 34,4%, so với Whisper trên máy tính 15,0% hoặc 11,7% có từ gợi ý. Chốt câu trung vị khoảng 1,6 giây (`9115775`); đây chưa phải WER giọng thật.
 - Đọc trực tiếp bị chạy chồng, chỉ một câu dùng được, sai 45%; cần đọc lại riêng. Giọng Google có mốc âm đầu khoảng 90–129 ms khi đã sẵn sàng, lần khởi tạo khoảng 1–1,55 giây; chưa phải độ trễ trả lời model nghe ở loa.
 - Bản sửa chống chạy chồng, lấy chữ tạm khi chữ cuối rỗng, thử phân đoạn và từ gợi ý đã chuẩn bị (`9115775`, `9944b3d`); chưa đo lại trên điện thoại. A3 đang ghép nghe/đọc, giao diện và phần gọi model; bản UI hiện chỉ trả lời mẫu.
+
+**Chuẩn bị offline sau 23:51 — chưa đo lại trên A06**
+- **APK sáng đã chốt `abba1e4`**: 57 test đạt, công cụ rà mã không báo lỗi; chưa có quyền mạng và chưa cài lại lên A06. Đã ghép nghe/đọc, khung nổi và sửa lỗi khóa nhận giọng; câu trả lời vẫn là mẫu, chưa nối model thật. Hướng dẫn thử ở `android/tools/a3-sang.md` nếu lead xác nhận đúng bản.
+- **QA module giọng ĐẠT mức JVM**: `06fb3a1` (đã gộp main `c56859c`), 38 test tại bản `a4ae040`; đã đóng ba lỗi về tự nghe lại, treo lượt và vượt khóa nhận dạng. Chưa kiểm lại trên điện thoại.
+- **Brain Kotlin v2 `8104bc4` và client trả lời `0f0a948`**: brain báo lần lượt 84 và 107 test đạt. Còn sửa lỗi đánh dấu đã gửi quá sớm khi kết nối lỗi (V1), bảng mã lỗi chưa chốt (V2) và lỗi có thể ghi thiếu tiền khi thiếu số liệu output (P2); chưa được coi là đối soát Android đã đạt.
+- **Đọc chữ model theo dòng `6adae6b`**: 40 test đạt theo voice, đang giữ ngoài APK sáng; chưa dùng số này để nói APK đã đọc câu model thật. Nháp câu lỗi trả lời `884df19` cũng chưa là ánh xạ mã hoàn chỉnh.
 
 **Cần chủ dự án quyết định sáng nay — đề xuất, chưa tự áp dụng**
 1. Giữ Google nhận giọng trên máy làm mặc định A3 và thử từ gợi ý trước? Đề xuất **có**: 0đ tiền nhận dạng, âm không rời máy; vẫn có thể sai từ kỹ thuật.
@@ -22,12 +28,12 @@
 - Chi tiết câu hỏi ở `status/owner-questions-android.md`, ngưỡng ở `docs/spec/android-a3-a4.md`. Android giữ trần 5.000đ/ngày và 7.000đ/giờ; lead kiểm trần cả team 20.000đ/ngày rồi mới cấp GO riêng.
 
 **Sáng nay cần bấm gì trên điện thoại — sau khi lead xếp lượt máy**
-1. Cắm lại A06; lead xác nhận bản APK mới cần cài. Chỉ thử app của team, không mở dữ liệu riêng để làm mẫu.
+1. Cắm lại A06; lead kiểm bản APK sáng `abba1e4` hoặc bản mới đã được review trước khi cài. Chỉ thử app của team, không mở dữ liệu riêng để làm mẫu.
 2. Bấm **“4. Đọc trực tiếp 5 câu”**, đọc theo từng câu trên màn hình; chờ hoàn tất, không chạy nút khác hoặc mở thêm bản app.
 3. Lần lượt bấm **2** (bộ câu), chờ xong → **2b** (phân đoạn), chờ xong → **2c** (có từ gợi ý). Không đọc đè; không sửa bộ từ theo đáp án sau khi đo. Team giữ riêng số từng cách, không gộp chọn kết quả đẹp.
 4. Chọn chia sẻ **một ứng dụng thử của team**, kiểm khung nổi/kéo/Dừng chụp theo hướng dẫn lead. Đây chưa phải lượt gọi model trả tiền.
 5. Nếu có thể dành 30 phút, để team đo pin/nhiệt khi nghe và chụp; ghi điều kiện có cắm sạc hay không. Chưa có kết quả thì giữ “chưa đo”.
 6. Sau đợt thử, **tắt USB debugging (gỡ lỗi USB) và bật lại Auto Blocker**. Không cấp thêm quyền ngoài app team.
 
-**Còn chờ:** đo lại nhận dạng không chạy chồng, chia sẻ một app, pin/nhiệt, ghép A3 và kiểm tiền/âm thật A4; PC còn OBS-A và các lần tối ưu cần GO. Con trỏ thật trên Firefox chưa có trong hình chia sẻ; không coi model biết vị trí đang chỉ.
+**Còn chờ:** đo lại nhận dạng không chạy chồng, chia sẻ một app, pin/nhiệt; khép V1/V2/P2 usage, ghép model vào A3 và đo tiền/âm thật A4 với GO riêng; PC còn OBS-A và các lần tối ưu cần GO. Con trỏ thật trên Firefox chưa có trong hình chia sẻ; không coi model biết vị trí đang chỉ.
 **Qua đêm chỉ làm offline:** điện thoại đã rút; không adb/A06, API/GET usage trả tiền hoặc GPU chưa được giao. Không có GO qua đêm từ bản báo cáo này.

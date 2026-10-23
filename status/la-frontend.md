@@ -243,3 +243,6 @@
 2026-10-24 00:05 la-frontend: đã đọc la-voice 6adae6b, chưa pick (APK sáng chốt abba1e4), chờ lead.
 2026-10-24 00:06 la-frontend: nhận hướng sửa V1/V2 của la-brain, chờ hash.
 2026-10-24 00:08 la-frontend: đọc nháp la-po 884df19 mục 6.2; nhắn la-brain 4 trường cần cho bảng mã đóng.
+2026-10-24 00:11 la-frontend: GO-request A3 docs/spec/android-a3-go-request.md trên la-frontend-a3-go 76c4671b07b86a34738c25f6e1b3a886b48b4e90. Đã báo lead + brain.
+2026-10-24 00:12 la-frontend: GO-request A3 sửa 648df21 (max_tokens 160 chốt 00:11, PC 240). Đã báo lead + brain.
+2026-10-24 00:12 la-frontend: GO-request A3 7ada414: max_tokens 240 như PC (lead 00:12). Đã báo lead + brain.
