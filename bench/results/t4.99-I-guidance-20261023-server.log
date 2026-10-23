@@ -1,0 +1,151 @@
+2026-10-23 10:03:12,846 faster_whisper INFO Processing audio with duration 00:04.352
+2026-10-23 10:03:13,515 faster_whisper INFO Processing audio with duration 00:04.352
+2026-10-23 10:03:22,425 server.voice.tts WARNING vieneu worker sẵn sàng sau 6824 ms (pid 310461, lần khởi động 1)
+Live Assistant (voice=real, brain=real): http://127.0.0.1:8770/
+2026-10-23 10:03:51,555 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:03:51,555 la.app INFO kết nối: phiên s_481625310359917a, resumed=False
+2026-10-23 10:03:55,560 faster_whisper INFO Processing audio with duration 00:03.808
+2026-10-23 10:03:59,402 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:04:15,564 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:04:15,565 la.app INFO mất kết nối: phiên s_481625310359917a
+2026-10-23 10:04:17,399 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:04:17,399 la.app INFO kết nối: phiên s_10a9cb213e3961d5, resumed=False
+2026-10-23 10:04:19,803 faster_whisper INFO Processing audio with duration 00:02.176
+2026-10-23 10:04:24,329 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:04:34,109 server.voice.tts WARNING tts lỗi: engine=vieneu_local model=vieneu-v3-turbo turn=1 seg=3 attempt=0 kind=timeout_first_byte status=None after_first_byte=False
+2026-10-23 10:04:34,114 server.voice.tts INFO tts hedge: thêm engine=openai turn=1 seg=3
+2026-10-23 10:04:37,895 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/audio/speech "HTTP/1.1 200 OK"
+2026-10-23 10:04:38,227 server.voice.tts WARNING tts chuyển dự phòng: vieneu_local -> openai turn=1 seg=3
+2026-10-23 10:04:48,726 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:04:48,728 la.app INFO mất kết nối: phiên s_10a9cb213e3961d5
+2026-10-23 10:04:50,561 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:04:50,561 la.app INFO kết nối: phiên s_5d01b947973bc6e2, resumed=False
+2026-10-23 10:04:53,645 faster_whisper INFO Processing audio with duration 00:02.880
+2026-10-23 10:04:59,377 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:05:00,916 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:05:17,259 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:05:17,260 la.app INFO mất kết nối: phiên s_5d01b947973bc6e2
+2026-10-23 10:05:19,094 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:05:19,094 la.app INFO kết nối: phiên s_29e15f351bd8ff7b, resumed=False
+2026-10-23 10:05:21,538 faster_whisper INFO Processing audio with duration 00:02.208
+2026-10-23 10:05:25,511 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:05:35,331 server.voice.tts WARNING tts lỗi: engine=vieneu_local model=vieneu-v3-turbo turn=1 seg=2 attempt=0 kind=timeout_first_byte status=None after_first_byte=False
+2026-10-23 10:05:35,337 server.voice.tts INFO tts hedge: thêm engine=openai turn=1 seg=2
+2026-10-23 10:05:38,803 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/audio/speech "HTTP/1.1 200 OK"
+2026-10-23 10:05:38,875 server.voice.tts WARNING tts chuyển dự phòng: vieneu_local -> openai turn=1 seg=2
+2026-10-23 10:05:46,119 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:05:46,120 la.app INFO mất kết nối: phiên s_29e15f351bd8ff7b
+2026-10-23 10:05:47,958 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:05:47,958 la.app INFO kết nối: phiên s_bb32755fadecee21, resumed=False
+2026-10-23 10:05:50,362 faster_whisper INFO Processing audio with duration 00:02.176
+2026-10-23 10:05:53,344 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:06:16,202 faster_whisper INFO Processing audio with duration 00:03.136
+2026-10-23 10:06:19,862 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:06:38,045 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:06:38,046 la.app INFO mất kết nối: phiên s_bb32755fadecee21
+2026-10-23 10:06:39,880 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:06:39,880 la.app INFO kết nối: phiên s_5e86385055981155, resumed=False
+2026-10-23 10:06:43,385 faster_whisper INFO Processing audio with duration 00:03.296
+2026-10-23 10:06:51,193 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:07:01,487 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:07:01,488 la.app INFO mất kết nối: phiên s_5e86385055981155
+2026-10-23 10:07:03,328 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:07:03,329 la.app INFO kết nối: phiên s_1d2d00e9c75a3e6d, resumed=False
+2026-10-23 10:07:06,733 faster_whisper INFO Processing audio with duration 00:03.168
+2026-10-23 10:07:09,730 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:07:21,705 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:07:21,707 la.app INFO mất kết nối: phiên s_1d2d00e9c75a3e6d
+2026-10-23 10:07:23,674 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:07:23,675 la.app INFO kết nối: phiên s_f44c86ebb01606f3, resumed=False
+2026-10-23 10:07:26,538 faster_whisper INFO Processing audio with duration 00:02.624
+2026-10-23 10:07:33,488 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:07:33,785 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:07:41,377 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:07:41,379 la.app INFO mất kết nối: phiên s_f44c86ebb01606f3
+2026-10-23 10:07:44,022 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:07:44,022 la.app INFO kết nối: phiên s_785d0da2a291e41e, resumed=False
+2026-10-23 10:07:47,046 faster_whisper INFO Processing audio with duration 00:02.816
+2026-10-23 10:07:49,794 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:08:01,590 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:08:01,591 la.app INFO mất kết nối: phiên s_785d0da2a291e41e
+2026-10-23 10:08:04,366 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:08:04,366 la.app INFO kết nối: phiên s_631a69b569e804c5, resumed=False
+2026-10-23 10:08:07,770 faster_whisper INFO Processing audio with duration 00:02.944
+2026-10-23 10:08:10,754 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:08:20,709 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:08:20,710 la.app INFO mất kết nối: phiên s_631a69b569e804c5
+2026-10-23 10:08:24,708 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:08:24,708 la.app INFO kết nối: phiên s_f6110e60db552f8b, resumed=False
+2026-10-23 10:08:28,152 faster_whisper INFO Processing audio with duration 00:03.232
+2026-10-23 10:08:31,758 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:08:47,585 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:08:47,586 la.app INFO mất kết nối: phiên s_f6110e60db552f8b
+2026-10-23 10:08:49,424 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:08:49,424 la.app INFO kết nối: phiên s_236d21f7fe636599, resumed=False
+2026-10-23 10:08:52,149 faster_whisper INFO Processing audio with duration 00:02.528
+2026-10-23 10:08:55,609 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:09:05,778 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:09:05,779 la.app INFO mất kết nối: phiên s_236d21f7fe636599
+2026-10-23 10:09:09,768 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:09:09,768 la.app INFO kết nối: phiên s_86b5e1c903974211, resumed=False
+2026-10-23 10:09:14,135 faster_whisper INFO Processing audio with duration 00:04.128
+2026-10-23 10:09:17,737 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:09:23,152 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:09:23,153 la.app INFO mất kết nối: phiên s_86b5e1c903974211
+2026-10-23 10:09:30,123 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:09:30,123 la.app INFO kết nối: phiên s_bf950f77a0558e79, resumed=False
+2026-10-23 10:09:33,108 faster_whisper INFO Processing audio with duration 00:02.784
+2026-10-23 10:09:36,666 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:09:53,221 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:09:53,223 la.app INFO mất kết nối: phiên s_bf950f77a0558e79
+2026-10-23 10:09:55,061 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:09:55,062 la.app INFO kết nối: phiên s_cf3c00dc4e37be81, resumed=False
+2026-10-23 10:09:58,367 faster_whisper INFO Processing audio with duration 00:03.104
+2026-10-23 10:10:02,072 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:10:10,714 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:10:10,714 la.app INFO mất kết nối: phiên s_cf3c00dc4e37be81
+2026-10-23 10:10:15,407 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:10:15,407 la.app INFO kết nối: phiên s_f773ce486a8561a7, resumed=False
+2026-10-23 10:10:19,251 faster_whisper INFO Processing audio with duration 00:03.616
+2026-10-23 10:10:22,956 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:10:33,858 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:10:33,859 la.app INFO mất kết nối: phiên s_f773ce486a8561a7
+2026-10-23 10:10:35,747 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:10:35,748 la.app INFO kết nối: phiên s_6df0eec358796be8, resumed=False
+2026-10-23 10:10:38,561 faster_whisper INFO Processing audio with duration 00:02.592
+2026-10-23 10:10:43,237 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:10:46,914 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:10:47,670 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:10:47,671 la.app INFO mất kết nối: phiên s_6df0eec358796be8
+2026-10-23 10:10:56,097 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:10:56,097 la.app INFO kết nối: phiên s_84777461a01df74e, resumed=False
+2026-10-23 10:10:59,672 faster_whisper INFO Processing audio with duration 00:03.392
+2026-10-23 10:11:03,381 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:11:13,432 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:11:13,433 la.app INFO mất kết nối: phiên s_84777461a01df74e
+2026-10-23 10:11:16,449 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:11:16,449 la.app INFO kết nối: phiên s_3c67f28125fc1706, resumed=False
+2026-10-23 10:11:19,826 faster_whisper INFO Processing audio with duration 00:03.168
+2026-10-23 10:11:24,096 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:11:32,189 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:11:32,190 la.app INFO mất kết nối: phiên s_3c67f28125fc1706
+2026-10-23 10:11:36,796 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:11:36,796 la.app INFO kết nối: phiên s_b68c53033b5c7c7c, resumed=False
+2026-10-23 10:11:40,250 faster_whisper INFO Processing audio with duration 00:03.264
+2026-10-23 10:11:43,953 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:11:51,777 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:11:51,778 la.app INFO mất kết nối: phiên s_b68c53033b5c7c7c
+2026-10-23 10:11:57,143 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:11:57,144 la.app INFO kết nối: phiên s_16ff26c3a0c11468, resumed=False
+2026-10-23 10:11:59,540 faster_whisper INFO Processing audio with duration 00:02.208
+2026-10-23 10:12:01,975 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:12:21,021 faster_whisper INFO Processing audio with duration 00:04.704
+2026-10-23 10:12:24,381 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:12:37,454 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:12:37,454 la.app INFO mất kết nối: phiên s_16ff26c3a0c11468
+2026-10-23 10:12:39,290 la.app INFO Bật chặn ngủ/khoá (gnome-session-inhibit)
+2026-10-23 10:12:39,291 la.app INFO kết nối: phiên s_ae7fc3402b402064, resumed=False
+2026-10-23 10:12:43,534 faster_whisper INFO Processing audio with duration 00:04.032
+2026-10-23 10:12:46,723 httpx INFO HTTP Request: POST https://api.shopaikey.com/v1/messages "HTTP/1.1 200 OK"
+2026-10-23 10:12:58,194 la.app INFO Bỏ chặn ngủ/khoá
+2026-10-23 10:12:58,195 la.app INFO mất kết nối: phiên s_ae7fc3402b402064
