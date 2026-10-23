@@ -142,3 +142,4 @@
 - 09:07 cron: chủ dự án đổi key sang nhóm Max (L-49); probe Haiku 5.5 đạt (TTFT 3,5 s, đọc đúng dấu); gộp T4.93 (939a87a); la-brain dựng ứng viên H; la-voice probe coral. Không quota/chặn.
 - 09:16 cron: la-qa lần đo H (Haiku 5.5, ce59367); gộp T4.93b (a66637b); còn lại rảnh. Không quota/chặn.
 - 09:26 cron: la-qa lần đo H đang chạy; còn lại rảnh. Không quota/chặn.
+- 09:36 cron: H hướng dẫn xong (Enter p50/p90 3825/4367 ms, N02 10 s, +10,81%); la-qa chạy 10 ca giới hạn; la-po chấm nháp H 18/20.

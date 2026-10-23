@@ -147,3 +147,5 @@
 - 2026-10-23 07:48:18 +0700 — BẮT ĐẦU bổ sung T4.88 sau frontend4b3eb52: làm rõ giá tham khảo chỉ LLM một request, chưa gồm TTS/hedge theo thông tin la-brain. Chỉ ui-copy mục19, không code/API/GPU/server.
 
 - 2026-10-23 07:48:42 +0700 — XONG bổ sung T4.88: c1c76948366b9a26251e6c76f3f36c07d408b854, chỉ ui-copy mục19. Ghi chú giờ nói rõ chỉ tiền model một lần gọi, chưa gồm giọng đọc/dự phòng; cơ sở2500/160token giữ nội bộ. Diff/bảng/scope đạt, không code/API/GPU/server,0đ.
+
+- 2026-10-23 09:28:51 +0700 — BẮT ĐẦU T4.95: chấm nháp hướng dẫn H (ce59367,Haiku5.5) so E, chờ QA commit/SHA và10ca giới hạn. Chỉ docs/offline, không API/GPU/server. Sẽ kiểm lại nhất quán must_include từng ý, không chốt từ JSON chưa commit.

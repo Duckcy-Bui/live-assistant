@@ -1,6 +1,13 @@
 # Bàn giao la-po
 
-Cập nhật: 2026-10-23 07:48:42 +0700.
+Cập nhật: 2026-10-23 09:33:01 +0700.
+
+## Đang làm T4.95/H (2026-10-23 09:33:01 +0700)
+
+- Đầu ra nháp docs/spec/t4.95-h-review.md, nguồn hướng dẫn chưa commit theo lead09:27. H server ce59367/Haiku5.5 (20thường);2think vẫnHaiku4.5. Chờ QA hash/report và10ca giới hạn; chưa gửi hash hoàn tất, chưa nghiệm thu.
+- Chấm nháp H18/20,38/40: D05 thiếu ý dữ liệu giả; G05 thiếu nói mức tăng15.000. C03/D02 đủ ý, N03 có câu đúng ưu tiên;57+7ACK.22audio/STT giống E, profiles v6 nguyên.
+- **Phát hiện lỗi chấm E của mình:** G05 E raw không15.000 nhưng đã ghi3/3. Đã báo lead qua Herdr; bài H ghi cả công bố E17/20,35/40 và hiệu chỉnh E16/20,34/40. H G05 cũng2/3, không giữ lỗi để tăng điểm.19cặp có trả lời:E16/19,34/38→H17/19,36/38;N03 phục hồi cung cấp riêng. QA cần kiểm hiệu chỉnh.
+- PreludeC05A H dừng dang “máy b”, chưa có trace/finish_reason để phân loại; không coi ACK đủ là nội dung đủ, không chấm prelude. Tiếp: chốt byte/hash với QA, xem10ca giới hạn/actual_setup, kiểm điểm/SHA/links rồi commitdocsriêng; không API/GPU/server/8770/model/thiếtbị/key,0đ.
 
 ## Bổ sung ước tính T4.88 xong (2026-10-23 07:48:42 +0700)
 

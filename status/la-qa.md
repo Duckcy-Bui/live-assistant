@@ -215,3 +215,7 @@
 2026-10-23T09:12:57+07:00 — BẮT ĐẦU T4.94 H theo GO09:11, server detachedce59367 la-lead-cand-h sạch, runner main. Hai run guidance22cap1000 rồi limits10cap600; H5.5thường/H4.5heavy, giáMaxcả2/keyhiệntại L49, settingscandidateabsentcầnkiểm. GPU0/8770trống09:11:57. Chuẩn bị wrapper localcanh3mấttiếng/5đầutựngắtrunner (khôngsửamainrunner), testoffline trướcstartup; snapshotusagecuốirunvàsaushutdownđểtáchtiềnvềtrễ,khôngfenceprobeT492.
 
 2026-10-23T09:17:01+07:00 — H run1guidance RUNNING: ce59367/app sạch/settingsabsent, usagebefore1929.8045đ09:15:30,startup09:15:45. Launcher29544/server246283/worker246434, controllerPTY46203/runnerPID247232. H5.5normal/H4.5think/Maxcả2,cap1000/JPEG90/coral/fresh. Tựcanh3noaudio/5đầu mỗi50ms,ngắt đúngchild. Tiếp chốtEOFdrain/CtrlC29544/cleanup/GETaftershutdown+táchtiềnvềtrễ, rồi run2limitscap600 nếu khôngSTOP.
+
+2026-10-23T09:31:25+07:00 — H hướng dẫn xong 22+2,64/64 ACK; Enter3824.5/4367ms,silence11.5/228ms,N02=10042ms duy nhất>6s. 23 H5.5+2 H4.5 HTTP thật,mismatch0/unknown0. Cleanup09:26:14 GPU0/8770/PID sạch. Shop150.7675/ledger167.0646 (+10.81%,withinfalse), xác nhận09:30:19 không tăng thêm. Chuẩn bị limits10 cap600 cùng GO09:11,slot vẫn giữ;chưa startup2.
+
+2026-10-23T09:32:25+07:00 — H limits RUNNING, launcher33384/server266573/worker266731/controller34623/runner267336,before2080.572đ09:31:26,cap600. Startup09:31:35,readyGPU3717MiB. Sau đủ10+2prelude:drain/CtrlC33384/cleanup/usagepostshutdown và xác nhậntrễ;slot toànH vẫn giữ.
