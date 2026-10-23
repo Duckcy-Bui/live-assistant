@@ -170,3 +170,4 @@
 2026-10-23 16:44 T5.83 sửa gấp Wayland (mediaSource 'screen' = chưa rõ, chỉ chặn displaySurface monitor): c7f34d2; node 117/0, smoke-ws 122/122, a11y 20/20; đã báo lead/po
 2026-10-23 16:49 xong T5.86 phần trang/app: 2f9b792 (rebase main dd8af9a); node 120/0, pytest app 169, smoke-ws 123/123, a11y 20/20; đã báo lead
 2026-10-23 16:49 giữ máy yên theo lead 16:49 (buổi G2 bù): không smoke/Firefox/877x/test nặng; T5.86 2f9b792 chờ gộp sau buổi bù cùng T5.70; chỉ đọc và viết docs
+2026-10-23 16:50 T5.86 review la-voice ĐẠT (0 cao/0 vừa/2 thấp); 2 thấp sửa bằng docs 2d89e0d (websocket.md 4.14), không chạy test (máy yên); đã báo lead

@@ -231,3 +231,4 @@
 2026-10-23 16:46 nhận máy yên cho G2 bù (la-lead 16:46): không GPU/8770/8776/Firefox/test nặng; không tiến trình nào của la-voice đang chạy; chờ hash T5.86 phần trang để review chỉ đọc
 2026-10-23 16:49 bắt đầu review chỉ đọc T5.86 phần trang/app 2f9b792 (đối chiếu 896b021 T5.86-NOTE.md)
 2026-10-23 16:50 review T5.86 trang/app 2f9b792: ĐẠT, thấp 2; JS 20/20, pytest 11; worktree tạm đã gỡ; đã báo la-lead và la-frontend
+2026-10-23 16:50 chờ runner T5.70 của la-brain để review chỉ đọc phần dùng hook (ghép cut/segment, first_sentence_ready_ms, replay 25→10)
