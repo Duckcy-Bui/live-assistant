@@ -164,3 +164,4 @@
 - 2026-10-23 12:36 T5.42 GO GPU (la-lead 12:36, ≤10 phút, 0đ): thêm chốt dừng khi có wer_session/live-assistant, rồi chạy
 - 2026-10-23 12:40 T5.42 GPU xong (9cd856f): onset→tts_stop p50 284/p90 364/max 376 ms; worker dừng p50 118 ms; GPU đã trả; đã báo la-lead
 - 2026-10-23 12:41 bắt đầu T5.58: đo câu đầu → TTS_OUT đầu (VieNeu) theo độ dài, lạnh/ấm; offline trước
+2026-10-23 12:49 T5.58: chạy first_audio_bench trên GPU (0đ, chỉ VieNeu, nhường GPU mỗi ca, trần 10 phút)

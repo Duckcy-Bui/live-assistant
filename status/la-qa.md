@@ -245,3 +245,5 @@
 2026-10-23T12:31:37+07:00 — XONG T5.50 QA/parser 905aa3640b7a8b8cfc7f42a79ff4e83b8c1d794b (có thể cherry-pick riêng; parent57eac52 WIP T5.41). 10 unittest fixture giả PASS, audit chặn bind/connect/sendto/Popen; API0/GPU0/Firefox0. Schema mainb041a6c, upsert theo phiên/lượt, late cost/mốc, mapping confirmed; không tự ghép hay bù null. Notes bench/T5.50-QA-NOTES.md. Đã báo lead; tiếp T5.41 offline, chờ buổi G2/usage-before mới.
 
 2026-10-23T12:40:28+07:00 — XONG T5.41 phần chuẩn bị offline, review HEAD1bf38d620ccef8fc684a985cddbf7d02926bdd3a (57eac52+6d15360; merge main5d03f8b, không peerWIP). Plan bench/T5.41-PLAN.md, runner barge_runner.mjs +g3_cost.py, projection10SHA. 13Python+12NodeT5.41 và10parser PASS dưới audit cấm toàn bộ bind/connect/sendto/Popen; không GPU/8770/API/Firefox. Các phép đo thật UNRUN, chờGO mới. Lead12:37 giao bổ sungparser stt_done/llm_first_text/calibration, đang làm hash riêng; không chặn buổi G2, không tái dùng before11:26.
+
+2026-10-23T12:50:24+07:00 — XONG parser bổsung3a4d30b, T5.41 đãgộpmain6cf13a3; 19parser+13g3PASSoffline,12NodeđãPASS. Giữmáyyên:API0/GET0/GPU0/Firefox0, chờSID/before/GO mới; handoffđãcậpnhật.
