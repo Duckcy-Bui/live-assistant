@@ -872,6 +872,8 @@ Giữ câu chỉ cách gửi bằng lời: **“Ngừng một nhịp rồi nói 
 | Chi phí phiên | {số tiền}đ, đúng tổng phiên; phần ước tính/chưa xác định dùng nhãn mục 4/12. |
 | Hôm nay | {đã dùng}đ / {trần ngày}đ. Giữ cảnh báo 80%/100% mục 16, gồm tiền chưa xác định/giữ chỗ theo nguồn thật. |
 
+**Ô gõ chữ:** nhãn **Gõ câu hỏi**, nút **Gửi** (hoặc Enter trong ô) để gửi câu đã gõ. **Gửi ngay** là nút riêng để chốt câu nói đang chờ; không đặt tên Gửi ngay cho nút của ô gõ. Giữ hai thao tác rõ cả ở bản đầy đủ và thu gọn.
+
 Trong hội thoại giữ **“Lời nhận dạng có thể sai; kiểm lại tên và số quan trọng.”** Dấu **Có kèm ảnh** chỉ nói lượt có ảnh, không chứng minh hình mới hoặc con trỏ thấy được. Không dùng viewer.html, tên model, mức micro hay số tiền trong bản vẽ làm giá trị cố định.
 
 ### Cài đặt
