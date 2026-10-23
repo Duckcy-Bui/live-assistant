@@ -6,15 +6,12 @@ Không ghi chữ của người dùng hay trợ lý, không ghi ảnh: `assistan
 Ghi lỗi chỉ log cảnh báo, không bao giờ ném lỗi ra ngoài (tin gửi trang không bị ảnh hưởng)."""
 from __future__ import annotations
 
-import json
 import logging
-import math
-import os
-import time
 from pathlib import Path
 from typing import Any
 
 from . import protocol as P
+from .jsonl_log import JsonlLog, sach
 
 log = logging.getLogger("la.app")
 
@@ -22,17 +19,6 @@ SCHEMA = 1
 ASSISTANT_DONE_KEYS = ("model", "with_frame", "interrupted", "reason", "answered_by", "timing", "sentences_total",
                        "sentences_played", "deferred", "failed_segs")
 LOGGED_TYPES = ("assistant_done", "cost")
-
-
-def _sach(x: Any) -> Any:
-    """Số không hữu hạn (NaN/inf) thành null để mỗi dòng là JSON hợp lệ."""
-    if isinstance(x, float) and not math.isfinite(x):
-        return None
-    if isinstance(x, dict):
-        return {k: _sach(v) for k, v in x.items()}
-    if isinstance(x, (list, tuple)):
-        return [_sach(v) for v in x]
-    return x
 
 
 def turn_record(session_id: str, msg: dict, turn_timing: dict | None, at_ms: float | None = None) -> dict | None:
@@ -52,30 +38,18 @@ def turn_record(session_id: str, msg: dict, turn_timing: dict | None, at_ms: flo
         if isinstance(msg.get("rows"), list):
             rec["cost_rows_n"] = len(msg["rows"])
     rec["turn_timing"] = turn_timing if isinstance(rec["turn"], int) else None
-    return _sach(rec)
+    return sach(rec)
 
 
-class TurnLog:
+class TurnLog(JsonlLog):
     def __init__(self, folder: Path):
-        self.folder = Path(folder)
-        self._warned = False
-
-    def path_for(self, day: str | None = None) -> Path:
-        return self.folder / f"turns-{day or time.strftime('%Y-%m-%d')}.jsonl"
+        super().__init__(folder, "turns")
 
     def write(self, session_id: str, msg: dict, turn_timing: dict | None) -> None:
         try:
             rec = turn_record(session_id, msg, turn_timing)
-            if rec is None:
-                return
-            line = (json.dumps(rec, ensure_ascii=False, allow_nan=False, default=str) + "\n").encode()
-            self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-            fd = os.open(self.path_for(), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
-            try:
-                os.write(fd, line)
-            finally:
-                os.close(fd)
         except Exception as e:  # không bao giờ làm hỏng đường gửi trang
-            if not self._warned:
-                log.warning("không ghi được log lượt: %s", type(e).__name__)
-                self._warned = True
+            log.warning("không dựng được dòng log lượt: %s", type(e).__name__)
+            return
+        if rec is not None:
+            self.append(rec)

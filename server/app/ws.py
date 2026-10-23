@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from . import protocol as P
 from .control import TokenError, check_request, ensure_token, parse_command
 from .inhibit import Inhibitor, default_inhibit_cmd
+from .health_log import HealthLog, git_commit
 from .turn_log import TurnLog
 from .settings import CAU_CAI_DAT_SAI, KHOA, SettingsStore, kiem_gia_tri
 from .session import AppSession, BrainFactory, Conn, VoiceFactory
@@ -52,6 +53,7 @@ class AppConfig:
     inhibit_cmd_for: Callable[[str], list[str] | None] = default_inhibit_cmd
     settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
     turn_log_dir: Path | None = None         # T5.50: data/logs (turns-<ngày>.jsonl); None = không ghi (test)
+    health_log_dir: Path | None = None       # T5.56: data/logs (health-<ngày>.jsonl); None = không ghi (test)
     settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
 
     @property
@@ -82,6 +84,8 @@ class Hub:
                          "inhibit": cfg.inhibit_mode or False}
         self.settings = SettingsStore(cfg.settings_path)
         self.turn_log = TurnLog(cfg.turn_log_dir) if cfg.turn_log_dir is not None else None
+        self.health_log = HealthLog(cfg.health_log_dir) if cfg.health_log_dir is not None else None
+        self.started_mono = time.monotonic()
         self.settings.load()
         if "inhibit" in self.settings.values:
             mode = self.settings.values["inhibit"]
@@ -93,13 +97,21 @@ class Hub:
         ho_tro = self.inhibitor.cmd is not None
         return {"active": self.inhibitor.active, "mode": self.cfg.inhibit_mode if ho_tro else None, "supported": ho_tro}
 
+    def health(self, event: str, **fields) -> None:
+        """T5.56: sự kiện sức khoẻ mức máy chủ (health-<ngày>.jsonl)."""
+        if self.health_log is not None:
+            self.health_log.event(event, **fields)
+
     async def update_inhibit(self, *, push: bool = True, force: bool = False) -> None:
         """L-34: còn phiên nào đang bật (kể cả đang chờ nối lại trong session_ttl_s) thì chặn ngủ/khoá.
         Đổi trạng thái (hoặc force sau session_start/stop) thì đẩy `keep_awake` cho trang đã nhận welcome."""
+        truoc = self.inhibitor.active
         if any(s.active for s in self.sessions.values()):
             await self.inhibitor.acquire()
         else:
             await self.inhibitor.release()
+        if self.inhibitor.active != truoc:
+            self.health("inhibit_on" if self.inhibitor.active else "inhibit_off", mode=self.cfg.inhibit_mode)
         ka = self.keep_awake()
         force = force and ka["supported"]          # không hỗ trợ: trang đã biết từ welcome, khỏi báo lại
         if push and (force or ka != self._ka_last) and self.active is not None and self.active.welcomed:
@@ -230,14 +242,18 @@ class Hub:
     async def poll_health(self) -> None:
         """Đẩy `health` xuống trang khi tình trạng voice đổi (sẵn sàng / hạn chế / lỗi)."""
         while True:
-            h = await asyncio.to_thread(self.health_full)
-            msg = {"type": "health", "ready": bool(h.get("ready")), "status": h.get("status"),
-                   "problems": list(h.get("problems") or [])}
-            if msg != self.last_health:
-                self.last_health = msg
-                if self.active is not None:
-                    self.active.send_json(msg)
-            await self._gc()
+            try:
+                h = await asyncio.to_thread(self.health_full)
+                msg = {"type": "health", "ready": bool(h.get("ready")), "status": h.get("status"),
+                       "problems": list(h.get("problems") or [])}
+                if msg != self.last_health:
+                    self.last_health = msg
+                    if self.active is not None:
+                        self.active.send_json(msg)
+                await self._gc()
+            except Exception as e:  # T5.56: một vòng lỗi không được dừng hẳn vòng theo dõi (dùng nhiều ngày liền)
+                log.exception("lỗi vòng health")
+                self.health("app_error", where="health_poll", error=type(e).__name__)
             await asyncio.sleep(self.cfg.health_poll_s)
 
     # ---------- vào ----------
@@ -262,6 +278,7 @@ class Hub:
                                  half_duplex_default=not self.cfg.features.get("barge_in", True))
             session.on_active_change = self.update_inhibit
             session.turn_log = self.turn_log
+            session.health_log = self.health_log
             self.sessions[session.id] = session
             await self.apply_to_session(session, self.settings.values.keys())   # T5.24: chỉ khoá đã ghi đè
 
@@ -273,6 +290,17 @@ class Hub:
             await session.conn.close(P.CLOSE_REPLACED, "replaced")
 
         await session.attach(conn, hello)
+        # T5.56: kết nối mới / nối lại phiên cũ (resume_expired: trang xin nối lại nhưng phiên đã hết hạn)
+        session.health("ws_reconnect" if resumed else "ws_connect", session_active=session.active,
+                       **({} if resumed or not resume_id else {"reason": "resume_expired"}))
+        if session.active:
+            if resumed and session._active_since is not None:
+                session.health("session_resume")
+            else:
+                session.mark_active("hello")
+        elif session._active_since is not None:   # trang tải lại báo đã dừng: phiên đang bật coi như kết thúc
+            session.health("session_stop", by="page_reload", active_s=session.active_seconds())
+            session._active_since = None
         await self.update_inhibit(push=False)
         conn.send_json({
             "type": "welcome", "proto": P.PROTO, "session_id": session.id, "resumed": resumed,
@@ -292,6 +320,7 @@ class Hub:
                 conn.send_json(m)
         log.info("kết nối: phiên %s, resumed=%s", session.id, resumed)
 
+        t_noi = time.monotonic()
         try:
             await self._loop(ws, conn, session)
         finally:
@@ -299,6 +328,8 @@ class Hub:
             if self.active is conn:
                 self.active = None
             await session.detach(conn)
+            session.health("ws_disconnect", reason=conn.close_reason or "error", code=conn.close_code,
+                           connected_s=round(time.monotonic() - t_noi, 1))
             log.info("mất kết nối: phiên %s", session.id)
 
     async def _read_hello(self, ws: WebSocket) -> dict | None:
@@ -332,15 +363,18 @@ class Hub:
             except RuntimeError:  # đã đóng từ phía mình (vd bị thay bằng kết nối mới)
                 return
             if msg["type"] == "websocket.disconnect":
+                if conn.close_reason is None:
+                    conn.close_reason, conn.close_code = "client", msg.get("code")
                 return
             try:
                 if msg.get("bytes") is not None:
                     await self._on_binary(conn, session, msg["bytes"])
                 elif msg.get("text") is not None:
                     await self._on_text(conn, session, msg["text"])
-            except Exception:
+            except Exception as e:
                 log.exception("lỗi xử lý message")
                 self._notice(conn, "error", "server_error")
+                session.health("app_error", where="message", error=type(e).__name__)
 
     # ---------- binary ----------
     async def _on_binary(self, conn: Conn, session: AppSession, data: bytes) -> None:
@@ -451,6 +485,7 @@ class Hub:
         for sid, s in list(self.sessions.items()):
             if s.conn is None and s.detached_mono is not None and now - s.detached_mono > self.cfg.session_ttl_s:
                 del self.sessions[sid]
+                s.health("session_expired", was_active=s.active, active_s=s.active_seconds())
                 await s.close()
         await self.update_inhibit()
 
@@ -487,10 +522,13 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
     @contextlib.asynccontextmanager
     async def lifespan(_app):
         _app.state.loop = asyncio.get_running_loop()
+        if hub.health_log is not None:
+            hub.health("server_start", commit=await asyncio.to_thread(git_commit, REPO), port=cfg.port)
         poller = asyncio.create_task(hub.poll_health())
         yield
         poller.cancel()
         await hub.shutdown()
+        hub.health("server_stop", uptime_s=round(time.monotonic() - hub.started_mono, 1))
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.hub = hub

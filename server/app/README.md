@@ -219,3 +219,38 @@ Một lượt thường có một dòng `assistant_done` và nhiều dòng `cost
 - nhiều dòng cost trong lượt là cập nhật của cùng một lượt, không phải lượt mới. Upsert theo (`session_id`, `turn`) và lấy dòng cost cuối.
 
 Số NaN/inf thay bằng `null`.
+
+## Log sức khoẻ cho dùng nhiều ngày (T5.56, GĐ4)
+Tầng /ws ghi sự kiện vào `data/logs/health-<YYYY-MM-DD>.jsonl`, cùng cách ghi với `turns` (`server/app/jsonl_log.py`):
+- quyền 0600, chỉ append;
+- đổi thư mục bằng `[app].health_log_dir`, đặt `""` để tắt; test mặc định không ghi.
+
+Mỗi dòng có `{"v": 1, "at_ms", "event", "pid", …}`. Không ghi chữ hội thoại, ảnh hay nội dung lỗi.
+
+| `event` | Trường thêm | Khi nào |
+|---|---|---|
+| `server_start` | `commit`, `port` | lifespan khởi động |
+| `server_stop` | `uptime_s` | lifespan dừng sạch. Thiếu dòng này trước `server_start` kế tiếp là khởi động lại không sạch |
+| `ws_connect` | `session_id`, `session_active`, `reason: "resume_expired"` nếu trang xin nối lại phiên đã hết hạn | kết nối mới |
+| `ws_reconnect` | `session_id`, `session_active` | nối lại đúng phiên cũ (`hello.resume`) |
+| `ws_disconnect` | `session_id`, `reason` (`client`, `idle`, `replaced`, `shutdown`, `error`), `code`, `connected_s` | mất kết nối |
+| `session_start` | `session_id`, `by` (`button`, `hotkey`, `hello`) | phiên chuyển sang bật |
+| `session_stop` | `session_id`, `by` (gồm `voice`, `page_reload`), `active_s` | phiên dừng |
+| `session_resume` | `session_id` | nối lại khi phiên vẫn đang bật |
+| `session_expired` | `session_id`, `was_active`, `active_s` | phiên mất kết nối quá `session_ttl_s` bị dọn |
+| `inhibit_on` / `inhibit_off` | `mode` | tiến trình giữ máy thức bật/tắt thật |
+| `budget_80` / `budget_100` | `session_id` | notice của brain; mỗi mức một lần mỗi ngày cho mỗi phiên |
+| `app_error` | `where` (`message`, `health_poll`), `error` (tên class), `session_id` nếu có | lỗi không bắt được ở tầng app |
+
+Tổng hợp theo ngày (chỉ đọc):
+```bash
+.venv/bin/python -m server.app.health_report                       # hôm nay
+.venv/bin/python -m server.app.health_report --day 2026-10-23 --day 2026-10-24 --json
+```
+Báo cáo gồm:
+- số lần khởi động, dừng sạch, khởi động lại không sạch;
+- số kết nối mới, nối lại, và lý do mất kết nối;
+- số phiên và tổng giờ phiên bật (phiên đang mở khi tiến trình chết hoặc hết log được tính tới sự kiện cuối của tiến trình đó, đánh dấu `cut`);
+- lỗi app theo chỗ và loại, giữ máy thức, mức tiền.
+
+Vòng `poll_health` giờ bắt lỗi từng vòng: ghi `app_error` rồi chạy tiếp, không dừng hẳn.

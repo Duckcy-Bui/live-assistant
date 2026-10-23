@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Protocol
 
 from . import protocol as P
+from .health_log import HealthLog
 from .turn_log import LOGGED_TYPES as TURN_LOG_TYPES, TurnLog
 
 log = logging.getLogger("la.app")
@@ -176,6 +177,8 @@ class Conn:
         self.sent_bytes = 0
         self.on_tts_sent = on_tts_sent
         self.welcomed = False      # Hub chỉ đẩy tin trạng thái (keep_awake) sau welcome
+        self.close_reason: str | None = None   # T5.56: idle, replaced, shutdown, client, …
+        self.close_code: int | None = None
         self.writer = asyncio.create_task(self._write())
 
     def send_json(self, msg: dict) -> None:
@@ -215,6 +218,8 @@ class Conn:
     async def close(self, code: int, reason: str = "") -> None:
         if self.closed:
             return
+        if self.close_reason is None:   # T5.56: lý do đóng cho health log (idle, replaced, shutdown…)
+            self.close_reason, self.close_code = reason or "server", code
         self.closed = True
         self.q.put_nowait(None)
         try:
@@ -280,6 +285,9 @@ class AppSession:
             send_control=self.send, next_turn=self.next_turn))
         self.brain = brain_factory(self, self.voice)
         self.turn_log: TurnLog | None = None   # T5.50: Hub gán khi có [app].turn_log_dir
+        self.health_log: HealthLog | None = None   # T5.56: Hub gán khi có [app].health_log_dir
+        self._active_since: float | None = None    # monotonic lúc phiên bật (T5.56: thời gian phiên)
+        self._budget_logged: set[tuple[str, str]] = set()   # (code, ngày) đã ghi health
         self.settings_applied: dict = {}     # T5.24: khoá cài đặt → "now" | "pending" | "error" (Hub ghi)
 
     # --- dùng chung cho voice/brain ---
@@ -292,6 +300,12 @@ class AppSession:
             self.conn.send_json(msg)
         else:
             self.stats.dropped_while_detached += 1
+        # T5.56: mức tiền ngày (notice của brain), mỗi mức một lần mỗi ngày.
+        if msg.get("type") == "notice" and msg.get("code") in ("budget_80", "budget_100"):
+            key = (msg["code"], time.strftime("%Y-%m-%d"))
+            if key not in self._budget_logged:
+                self._budget_logged.add(key)
+                self.health(msg["code"])
         # T5.50: log từng lượt cho QA, sau khi đã giao tin cho trang; ghi lỗi không ném ra ngoài.
         if self.turn_log is not None and msg.get("type") in TURN_LOG_TYPES:
             last = msg.get("last")
@@ -425,8 +439,25 @@ class AppSession:
 
     on_active_change: Callable[[], Awaitable[None]] | None = None   # Hub đặt: cập nhật chặn ngủ (L-34)
 
+    def health(self, event: str, **fields) -> None:
+        """T5.56: một sự kiện sức khoẻ của phiên này (không có chữ hội thoại)."""
+        if self.health_log is not None:
+            self.health_log.event(event, session_id=self.id, **fields)
+
+    def active_seconds(self) -> float | None:
+        return round(time.monotonic() - self._active_since, 1) if self._active_since is not None else None
+
+    def mark_active(self, by: str) -> None:
+        """Phiên chuyển sang bật (session_start hoặc hello của trang đang chạy phiên): ghi session_start."""
+        if self._active_since is None:
+            self._active_since = time.monotonic()
+            self.health("session_start", by=by)
+
     async def stop_session(self, by: str = "server") -> None:
         """Dừng phiên (L-10): dừng nghe, nhìn, phát; chặn gọi mới. Chỉ session_start mới bật lại."""
+        if self._active_since is not None:
+            self.health("session_stop", by=by, active_s=self.active_seconds())
+            self._active_since = None
         self.active = False
         if self.on_active_change:
             await self.on_active_change()
@@ -438,6 +469,7 @@ class AppSession:
 
     async def start_session(self, msg: dict, by: str = "button") -> None:
         self.active = True
+        self.mark_active(by)
         await self._apply_page_state(msg, by)
         await self.brain.on_client({"type": "session_start", "by": by})
         await self.send({"type": "session_start", "by": by})
