@@ -315,3 +315,4 @@
 - 16:37 gộp T5.83 sửa (03eca06 + b83633c) → f0411b1; qa cập nhật SHA fixture. Voice hook T5.70 180467a chờ sau G2.
 - 16:38 gộp po docs T5.83 222206b → 9817b7e; tin mời cập nhật.
 - 16:39 voice: Wayland portal → mediaSource 'screen' cả khi chọn cửa sổ → frontend coi 'screen' là không rõ.
+- 16:40 watchdog: voice chờ review sửa screen + rà tin mời; po thêm bước đọc Đo đạc→Nguồn vào tin mời.
