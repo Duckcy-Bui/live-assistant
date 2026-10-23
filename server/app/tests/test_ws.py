@@ -590,7 +590,7 @@ def test_ready_health_va_csp():
         async with page(port) as p:
             w = await p.hello()
             assert w["health"]["status"] == "loading" and w["features"] == {"barge_in": True}
-            assert set(w["privacy"]) == {"llm", "tts"}
+            assert set(w["privacy"]) == {"llm", "tts", "tts_mode"}
             trang_thai["v"] = {"ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
             h = await p.until_type("health", timeout=3)
             assert h == {"type": "health", "ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}

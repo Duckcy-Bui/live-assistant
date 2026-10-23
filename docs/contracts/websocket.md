@@ -123,12 +123,19 @@ Mọi message có trường `type`. Trường lạ thì bên nhận bỏ qua; nh
  "state": "idle",
  "health": {"ready": true, "status": "ready", "problems": []},
  "features": {"barge_in": false},
- "privacy": {"llm": "ShopAIKey (Claude)", "tts": "ShopAIKey (gpt-4o-mini-tts)"}}
+ "privacy": {"llm": "ShopAIKey (Claude)", "tts": "ShopAIKey (gpt-4o-mini-tts)", "tts_mode": "shop"}}
 ```
 - `health`: tình trạng voice lúc này (xem `health` ở mục 4.11).
 - `features.barge_in`: `false` khi phiên đang half-duplex (dùng loa, L-09). Khi đó trang **không** hiện "bạn có thể nói chen" (ui-copy mục 3).
 - `audio_device`: `{headphones, half_duplex}` mà máy chủ đang áp dụng cho phiên (mục 4.12).
 - `privacy`: tên nơi nhận dữ liệu **đang dùng thật**, để hiện ở màn hình đầu (ui-copy mục 1). Chủ dự án ghi đè được bằng `[app].privacy_llm` / `[app].privacy_tts`.
+  - `tts_mode` (T5.74, la-po 4259793): máy chủ xét TOÀN BỘ chuỗi `[[tts.chain]]` đang áp dụng (`server/app/wiring.py` `tts_privacy`), không chỉ engine đầu.
+    - `"shop"`: chuỗi có dịch vụ shop (openai/gemini); `tts` = `"ShopAIKey ({model của mục shop đầu tiên})"`.
+    - `"local"`: chỉ VieNeu và/hoặc Piper trong máy.
+    - `"fake"`: chạy `--fake`.
+    - `null`: chuỗi có engine chưa rõ, hoặc máy chủ cũ.
+  - Trang chọn cả đoạn câu giọng đọc (`#rieng-tu-giong`) theo `tts_mode`: shop → câu dự phòng kèm `tts`; local → "Giọng đọc chỉ chạy trong máy; chữ câu trả lời không gửi ra ngoài để tạo giọng."; fake → "Không gửi ra ngoài (chế độ giả)."; `null` → giữ câu cũ, không tự coi là giả hay trong máy.
+  - `--tts <engine>` chỉ chạy một engine: lấy mục cùng engine trong chuỗi để có model.
 - `proto` khác nhau: máy chủ đóng với mã 4000, kèm lý do.
 - `profiles`: 4 ID cố định theo L-08/L-10: `code`, `nestwidget`, `viet-tai-lieu`, `chung`. Hồ sơ mặc định là `chung`. Tên hiển thị lấy từ `profiles/manifest.toml`.
 - `session`: trạng thái phiên mà máy chủ đang áp dụng, theo `hello.session`.
