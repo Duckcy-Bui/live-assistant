@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "messages": [
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 4,
+      "role": "user",
+      "text": "Lỗi này nói gì?",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "card",
+        "card_id": "R1-A",
+        "auxiliary_id": null,
+        "card_attempt_id": "R1-A-1",
+        "marker_id": "qa-marker-4"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 4,
+      "role": "assistant",
+      "text": "Python đang chạy thiếu fastapi; hãy kiểm tra venv và dependency.",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "card",
+        "card_id": "R1-A",
+        "auxiliary_id": null,
+        "card_attempt_id": "R1-A-1",
+        "marker_id": "qa-marker-4"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 5,
+      "role": "user",
+      "text": "Tôi nên kiểm tra gì đầu tiên?",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "card",
+        "card_id": "R1-B",
+        "auxiliary_id": null,
+        "card_attempt_id": "R1-B-1",
+        "marker_id": "qa-marker-5"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 5,
+      "role": "assistant",
+      "text": "Đầu tiên bạn cần kiểm tra...",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "card",
+        "card_id": "R1-B",
+        "auxiliary_id": null,
+        "card_attempt_id": "R1-B-1",
+        "marker_id": "qa-marker-5"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 6,
+      "role": "user",
+      "text": "Câu hỏi ngoài thẻ QA_PAGE_UNMARKED_ONLY.",
+      "acceptance": null
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 6,
+      "role": "assistant",
+      "text": "Đây là câu trả lời giả chưa gắn thẻ.",
+      "acceptance": null
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 7,
+      "role": "user",
+      "text": "Câu phụ để thử Hủy câu trả lời.",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "auxiliary",
+        "card_id": null,
+        "auxiliary_id": "cancel",
+        "card_attempt_id": "cancel-1",
+        "marker_id": "qa-marker-7"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 7,
+      "role": "assistant",
+      "text": "Tôi đang trả lời câu phụ...",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "auxiliary",
+        "card_id": null,
+        "auxiliary_id": "cancel",
+        "card_attempt_id": "cancel-1",
+        "marker_id": "qa-marker-7"
+      }
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 8,
+      "role": "user",
+      "text": "Tôi đang chỉ vào nút nào bằng con trỏ đang di chuyển?",
+      "acceptance": {
+        "run_id": "g2-page-export-fixture",
+        "kind": "card",
+        "card_id": "R1-C",
+        "auxiliary_id": null,
+        "card_attempt_id": "R1-C-1",
+        "marker_id": "qa-marker-8"
+      }
+    }
+  ]
+}

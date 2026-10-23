@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_revision": "62fbfa0e3532c4971351399ba5e3ab4e7bf9cf78",
+  "module_path": "web/g2-card.js",
+  "module_sha256": "22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589",
+  "producer": "taoTheG2().banChep()",
+  "session_id": "s_page_export_fixture",
+  "run_id": "g2-page-export-fixture",
+  "turns": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "messages": 9,
+  "browser_executed": false,
+  "clipboard_executed": false,
+  "server_ack_source": "fixture",
+  "turn_log_source": "fixture",
+  "paid_api": 0
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "mode": "PAGE_EXPORT_UNIT_FIXTURE",
+  "acceptance": "unassessed",
+  "producer_module_sha256": "22fbd8a9628551b5d40e98555088040066b1ccedc65e9c83710d63fdcb0bb589",
+  "consumer_module_sha256": "c541e4f26785a17ca40c4e9d101953111e2efe70ebddf810342d7f23053e0640",
+  "source_sha256": "dcf5cd1d6eba26e69a29cbe9702b10574c58329520d44dcec88b55adcee6a54c",
+  "turn_log_sha256": "f6b4ea4489badcc789c7fba62508040c359f59853e4be6cd151e547018002e35",
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 3,
+    "UNMARKED": 0,
+    "INVALID_SETUP": 0,
+    "AMBIGUOUS": 0,
+    "UNRUN": 27
+  },
+  "unmarked_exchanges": 1,
+  "auxiliary_summary": {
+    "cursor_y": 0,
+    "cursor_x_return": 0,
+    "think_ky": 0,
+    "think_ki": 0,
+    "cancel": 1
+  },
+  "records": [
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 4,
+      "status": "NEEDS_REVIEW",
+      "issues": [],
+      "mapping_source": "turn_log",
+      "answer_sha256": "8c039e343c7050e852d1bfc0ad42b181d55e0537145d081743b55bed7e3bef54"
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 5,
+      "status": "NEEDS_REVIEW",
+      "issues": [],
+      "mapping_source": "turn_log",
+      "answer_sha256": "9ee1333524facc94d326fbec39df511b83a617d020108e54ff2b010b76f1ba62"
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 6,
+      "status": "UNMARKED",
+      "issues": [
+        "UNMARKED"
+      ],
+      "mapping_source": "unverified",
+      "answer_sha256": "f1aab078abb7bf88d44d1849c4d8d4d01d03e55ae68a14e3f13356bd9520f747"
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 7,
+      "status": "AUXILIARY_UNASSESSED",
+      "issues": [],
+      "mapping_source": "turn_log",
+      "answer_sha256": "55cb2d1b4bad2212717fc668daf28b26b145478d563f92172b8dd2689e48a0fb"
+    },
+    {
+      "session_id": "s_page_export_fixture",
+      "turn": 8,
+      "status": "NEEDS_REVIEW",
+      "issues": [
+        "missing_answer"
+      ],
+      "mapping_source": "turn_log",
+      "answer_sha256": null
+    }
+  ],
+  "paid_api": 0
+}
