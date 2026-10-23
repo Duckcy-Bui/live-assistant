@@ -23,6 +23,9 @@ export const CHU = {
   tamDungNghe: 'Đã tạm dừng nghe',
   noiChen: 'Bạn vừa nói chen',
   dangNoi: 'Đang nói',
+  // Nghe thử (ui-copy 26, la-po 4743641; cùng chữ với Cài đặt): đang chờ âm / đã có âm (state preview speaking)
+  chuanBiMau: 'Đang chuẩn bị mẫu…',
+  phatMau: 'Đang phát mẫu…',
   choNoiTiep: 'Đang chờ bạn nói tiếp',
   chuanBi: 'Đang chuẩn bị câu trả lời…',
   dangNghe: 'Đang nghe',
@@ -59,6 +62,8 @@ export function tieuDe(st) {
   if (st.phien !== 'dang_chay') return CHU.chuaBatDau;
   if (st.het_tien) return CHU.hetTien;
   if (st.nghe === 'tam_dung') return CHU.tamDungNghe;
+  if (st.luot === 'phat_mau') return CHU.phatMau;
+  if (st.luot === 'chuan_bi_mau') return CHU.chuanBiMau;
   if (st.luot === 'noi_chen' && st.tai_nghe === true) return CHU.noiChen;
   if (st.luot === 'noi') return CHU.dangNoi;
   if (st.luot === 'cho_noi_tiep') return CHU.choNoiTiep;
@@ -83,7 +88,7 @@ export function sacThai(st) {
   if (!st || st.ket_noi === false || st.het_tien || st.phien !== 'dang_chay') return 'canh-bao';
   if (st.nghe === 'tam_dung') return 'tam-dung';
   if (st.luot === 'noi_chen' && st.tai_nghe === true) return 'noi-chen';
-  if (st.luot === 'noi') return 'noi';
+  if (st.luot === 'noi' || st.luot === 'phat_mau') return 'noi';
   return 'nghe';
 }
 
@@ -95,7 +100,7 @@ export function chuanTrangThai(raw) {
     phien: mot(r.phien, ['chua_bat_dau', 'dang_chay', 'da_dung']) ?? 'chua_bat_dau',
     ket_noi: r.ket_noi !== false,
     nghe: mot(r.nghe, ['dang_nghe', 'tam_dung']) ?? 'dang_nghe',
-    luot: mot(r.luot, ['nghe', 'cho_noi_tiep', 'chuan_bi', 'noi', 'noi_chen']) ?? 'nghe',
+    luot: mot(r.luot, ['nghe', 'cho_noi_tiep', 'chuan_bi', 'noi', 'noi_chen', 'chuan_bi_mau', 'phat_mau']) ?? 'nghe',
     tai_nghe: r.tai_nghe === true,
     nhin: mot(r.nhin, ['off', 'paused', 'on']) ?? 'off',
     ho_so: typeof r.ho_so === 'string' ? r.ho_so.slice(0, 60) : null,

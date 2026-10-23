@@ -170,6 +170,14 @@ try {
   ghi('Esc trong cửa sổ nhỏ gửi interrupt', await choDen(chinh, "window.__goi.at(-1) === 'interrupt'"));
   ghi('sau interrupt: Hủy khoá (đang nghe)', await choDen(nho, "document.getElementById('mn-huy').disabled"));
 
+  // phát mẫu Nghe thử (state preview): tiêu đề riêng, Hủy bật và gửi interrupt
+  await chayO(chinh, "window.__st = { ...window.__st, luot: 'phat_mau' }; window.__nguon.phat(); true");
+  ghi('phát mẫu: tiêu đề "Đang phát mẫu…", Hủy bật', await choDen(nho,
+    "document.getElementById('mn-tieu-de').textContent === 'Đang phát mẫu…' && !document.getElementById('mn-huy').disabled"));
+  await chayO(nho, "document.getElementById('mn-huy').click(); true");
+  ghi('phát mẫu: bấm Hủy gửi interrupt', await choDen(chinh, "window.__goi.at(-1) === 'interrupt'"));
+  await chayO(chinh, "window.__st = { ...window.__st, luot: 'nghe' }; window.__nguon.phat(); true");
+
   // chống lặp: gửi lại cùng (client, id) từ một kênh khác trong trang chính giả → không gọi hàm lần nữa
   const lap = JSON.parse(await chayO(chinh, `(async () => {
     const k = new BroadcastChannel(window.__B.tenKenh('${SID}'));

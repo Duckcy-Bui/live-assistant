@@ -602,3 +602,21 @@ test('napVaoPip (la-qa thấp): đóng PiP lúc đang đọc text hoặc đang n
   b.ghi.link.onload();
   await assert.rejects(p2, /đã đóng/);
 });
+
+test('Nghe thử (ui-copy 26, la-po 4743641): chờ âm "Đang chuẩn bị mẫu…", có âm "Đang phát mẫu…", Hủy bật; ưu tiên dưới mất kết nối/tạm dừng nghe', () => {
+  const cho = chuanTrangThai({ ...ST, luot: 'chuan_bi_mau' });
+  const phat = chuanTrangThai({ ...ST, luot: 'phat_mau' });
+  assert.equal(cho.luot, 'chuan_bi_mau', 'giá trị hợp lệ, không rơi về "nghe"');
+  assert.equal(phat.luot, 'phat_mau');
+  assert.equal(tieuDe(cho), 'Đang chuẩn bị mẫu…');
+  assert.equal(tieuDe(phat), 'Đang phát mẫu…');
+  assert.equal(sacThai(phat), 'noi');
+  for (const st of [cho, phat]) {
+    const m = moTa({ st, mat: false });
+    assert.equal(m.huy.tat, false, 'Hủy dừng mẫu');
+    assert.notEqual(m.tieuDe, 'Đang nghe');
+    assert.equal(tieuDe({ ...st, nghe: 'tam_dung' }), 'Đã tạm dừng nghe');
+    assert.equal(tieuDe({ ...st, ket_noi: false }), CHU.matKetNoi);
+    assert.equal(tieuDe({ ...st, het_tien: true }), CHU.hetTien);
+  }
+});
