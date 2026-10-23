@@ -165,7 +165,8 @@ _SPACE_THOUSANDS = re.compile(r'(?<![\w.,])(\d{1,3})((?:[ \u00a0\u202f]\d{3})+)(
 
 def _numbers(t: str) -> str:
     # T5.72: nhóm nghìn viết bằng khoảng trắng ("1 000 000", kể cả khoảng trắng không ngắt) là MỘT số, không phải
-    # "1" rồi "000" "000" (trước đây đọc "một không không không…").
+    # "1" rồi "000" "000" (trước đây đọc "một không không không…"). Rủi ro đã biết: hai số cạnh nhau mà số sau đúng 3 chữ
+    # số ("trang 3 100 người") cũng bị ghép thành "ba nghìn một trăm" (test_first_cut ghi rõ).
     t = _SPACE_THOUSANDS.sub(lambda m: m.group(1) + re.sub(r'[ \u00a0\u202f]', '.', m.group(2)), t)
     t = re.sub(r'(?<![\w/.,])(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?(?![\w/])', _date, t)   # 22/10, 22/10/2026
     t = re.sub(rf'(?<![\w.,:])(\d{{1,2}}):(\d{{2}})(?![\w:])',

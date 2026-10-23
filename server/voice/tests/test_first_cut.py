@@ -126,6 +126,14 @@ def test_space_grouped_thousands_read_as_one_number(text, spoken):
     assert for_tts(text) == spoken
 
 
+def test_known_risk_two_numbers_separated_by_space_read_as_one():
+    """RỦI RO ĐÃ BIẾT (la-lead 13:41): hai số đứng cạnh nhau mà số sau đúng 3 chữ số bị đọc là một số có nhóm nghìn.
+    "trang 3 100 người" (ý là trang 3, 100 người) thành "ba nghìn một trăm". Hiếm vì phải đúng nhóm 3 chữ số; viết có
+    dấu phẩy ("trang 3, 100 người") thì đọc đúng. Test ghi rõ hành vi này để đổi thì thấy ngay."""
+    assert for_tts('trang 3 100 người') == 'trang ba nghìn một trăm người'
+    assert for_tts('trang 3, 100 người') == 'trang ba, một trăm người'
+
+
 @pytest.mark.parametrize('text', ['Số 1 000 0000', 'trang 12 345 678 9'])
 def test_ambiguous_space_digits_left_as_before(text):
     """Nhóm sau không đúng 3 chữ số: không đoán là nhóm nghìn."""
