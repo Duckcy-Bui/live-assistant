@@ -311,3 +311,5 @@
 2026-10-23T17:06:12+07:00 — Bắt đầu checklist nghiệm thu UI mới theo lead17:06, chỉ docs/bench, không test/browser/API/GPU/877x.
 
 2026-10-23T17:28:16+07:00 — Xong T5.96 helper599432d0ec7cff75fff3b26957c49bdba6795dfe:34CPU/DOM-BiDi giảPASS31,39ms+20CSSpairsla-uiPASS. Checklistdocs0f58466 riêng;reviewflakySpace/Esc d58be0eec9b366c549d628f9b4466e11eb5cc1ed đã gửi lead/frontend. KhôngFirefox/877x/API/GPU;runtimeUNRUN,frontend gắn hook trênla-ui.
+
+2026-10-23T17:31:20+07:00 — Bắt đầu review T5.94 snapshot5933a1b: chỉ source+unitCPU trong checkout tách biệt, allowlist/SID/160ký tự/liveness/ACK/nhiều mini. Không Firefox/cổng/API/GPU, không sửa peer.
