@@ -836,6 +836,25 @@ Chỉ để chấm buổi G2 bù. Trang chỉ hiện khung khi URL có **`?do_g2
 - Sắp theo phiên (thứ tự gặp) rồi theo `turn`. Trang giữ tối đa 500 lượt trong RAM; tải lại trang thì chỉ còn `history` (20 lượt gần nhất), nên chép trước khi tải lại.
 - Reader của QA: `bench/owner_content.py` (`parse_conversation`, `log_markers`).
 
+### 4.21 Nghe thử giọng (T5.93, L-53; voice.md mục 17)
+Trang gửi khi người dùng bấm **Nghe thử** trong Cài đặt:
+```json
+{"type": "tts_preview", "request_id": "nt1a2b3", "voice": "Ngọc Huyền", "text": "…"}
+```
+- `request_id`: 1–64 ký tự `[A-Za-z0-9_-]`. Sai thì máy chủ báo `notice bad_packet`, không trả kết quả.
+- `voice`: id trong `voice_catalog()` (như `tts_voice` của Cài đặt), hoặc `null` = giọng hiện tại của phiên.
+- `text`: **bị bỏ qua**. Máy chủ luôn đọc câu mẫu cố định của ui-copy mục 26 (“Xin chào. Đây là giọng đọc bạn đang nghe thử.”), để kênh này không thành đường đọc chữ tuỳ ý.
+
+Máy chủ trả:
+```json
+{"type": "tts_preview_result", "request_id": "nt1a2b3", "ok": true, "code": null, "turn": 42}
+```
+- `ok: false` kèm `code`: `session_stopped` (phiên đã dừng), `unsupported` (voice chưa có T5.93), `error` (voice lỗi), hoặc mã của voice: `bad_voice`, `bad_text`, `no_local_tts`, `busy`, `rate_limited`, `tts_local_unavailable`, `no_turn`.
+- Chỉ VieNeu trong máy, **0đ**: không tầng shop/Piper, không xin ngân sách, không có tin `cost`. Tối đa 1 lần mỗi 3 s; chỉ khi phiên rảnh. Không qua brain: không có `user_text`, `assistant_done`, dòng log lượt hay mục `history`.
+- `ok: true` mới chỉ là đã nhận. Âm đi như lượt thường: `TTS_OUT` theo `turn`, `state` speaking rồi idle. Mọi `tts_start`/`tts_end` của lượt này có thêm `"preview": true`. Trang báo “Đang phát mẫu…” khi nhận `tts_start` có `preview: true`; không đưa lượt này vào hội thoại hay bảng tiền.
+- `turn` lấy từ bộ đếm lượt chung của phiên: lượt sau của người dùng có số lớn hơn.
+- Dừng: `interrupt`/Esc như lượt thường.
+
 ## 5. Kết nối lại
 **Trang:**
 1. Mất kết nối (`close` hoặc `error`): dừng loa ngay và xoá hàng đợi TTS, vì máy chủ không còn nghe được nói chen. Đèn báo chuyển sang "mất kết nối". Giữ nguyên chia sẻ màn hình và micro.

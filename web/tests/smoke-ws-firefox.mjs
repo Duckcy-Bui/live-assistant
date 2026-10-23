@@ -389,6 +389,24 @@ try {
   ghi('T5.24: về mặc định → không giữ máy thức (cấu hình smoke inhibit=false)',
     await choDen("document.getElementById('cd-thong-bao').textContent === 'Đã lưu cài đặt.' && document.getElementById('giu-thuc').textContent.startsWith('Chưa giữ được máy thức') && window.__laSoDo().caiDat.overridden.length === 0", 5));
 
+  // T5.92/T5.93: Nghe thử (voice giả theo voice.md mục 17): "Đang chuẩn bị mẫu…" → "Đang phát mẫu…" khi tts_start preview
+  // → xoá chữ khi tts_end preview; lượt nghe thử không vào hội thoại hay bảng tiền. Tiền ngày hiện từ tin cost.
+  await choDen("!window.__laSoDo().loaDangKeu && document.getElementById('den-xu-ly').textContent !== 'Đang trả lời…'", 10);
+  await ngu(3200);   // qua khoảng chặn 3 s của lần bấm trước (nếu có)
+  const truocNghe = JSON.parse(await chay("JSON.stringify({ ht: document.querySelectorAll('#hoi-thoai li').length, bt: document.querySelectorAll('#bt-bang tbody tr').length })"));
+  await chay("document.getElementById('cai-dat').open = true; document.getElementById('cd-nghe-thu').click(); true");
+  const chuanBi = await chu('cd-nghe-thu-chu');
+  const dangPhat = await choDen("document.getElementById('cd-nghe-thu-chu').textContent === 'Đang phát mẫu…'", 5);
+  const xongPhat = await choDen("document.getElementById('cd-nghe-thu-chu').textContent === ''", 8);
+  const sauNghe = JSON.parse(await chay("JSON.stringify({ ht: document.querySelectorAll('#hoi-thoai li').length, bt: document.querySelectorAll('#bt-bang tbody tr').length })"));
+  ghi(`T5.93: Nghe thử "${chuanBi}" → "Đang phát mẫu…" → xong; hội thoại ${truocNghe.ht}→${sauNghe.ht}, bảng tiền ${truocNghe.bt}→${sauNghe.bt}`,
+    chuanBi === 'Đang chuẩn bị mẫu…' && dangPhat && xongPhat && sauNghe.ht === truocNghe.ht && sauNghe.bt === truocNghe.bt);
+  ghi(`T5.92: tiền ngày trong Cài đặt từ tin cost: trần "${await chu('cd-tran')}", đã dùng "${await chu('cd-da-dung')}"`,
+    /^[0-9.]+đ$/.test(await chu('cd-tran')) && /^[0-9.]+đ \(\d+%\)$/.test(await chu('cd-da-dung')));
+  await chay("document.getElementById('cd-ve-phien').click(); true");
+  ghi('T5.92: "Về phiên" đóng panel Cài đặt, focus về nút Cài đặt ở header',
+    await chay("!document.getElementById('cai-dat').open && document.activeElement === document.getElementById('btn-cai-dat')"));
+
   // 4) Dừng phiên bằng nút
   await chay("document.getElementById('btn-dung-phien').click(); true");
   ghi('Dừng phiên: máy chủ xác nhận stopped', await choDen("window.__laSoDo().mayChuPhien === 'stopped'", 5));

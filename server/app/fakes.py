@@ -282,6 +282,40 @@ class FakeVoice:
     def set_budget(self, budget) -> None:
         self.budget = budget
 
+    # T5.93: "Nghe thử" giả theo voice.md mục 17 (bản thật: VoiceBridge.preview_voice, chỉ VieNeu trong máy, 0đ).
+    PREVIEW_MIN_INTERVAL_S = 3.0
+
+    async def preview_voice(self, voice, text) -> dict:
+        if voice is not None and voice not in {g["id"] for g in self.GIONG_GIA}:
+            return {"ok": False, "code": "bad_voice"}
+        if not isinstance(text, str) or not text.strip() or len(text) > 200:
+            return {"ok": False, "code": "bad_text"}
+        cur = self.current
+        if self.state != "idle" or (cur is not None and not cur._result.done()):
+            return {"ok": False, "code": "busy"}
+        now = asyncio.get_running_loop().time()
+        if now - getattr(self, "_preview_at", -1e9) < self.PREVIEW_MIN_INTERVAL_S:
+            return {"ok": False, "code": "rate_limited"}
+        self._preview_at = now
+        turn = self.hooks.next_turn()
+        self.previews = getattr(self, "previews", []) + [{"turn": turn, "voice": voice, "text": text}]
+
+        async def phat() -> None:
+            h = self.hooks
+            await self.set_state("speaking", turn)
+            await h.send_control({"type": "tts_start", "turn": turn, "seg": 0, "rate": TTS_RATE, "format": "s16le",
+                                  "text": text, "preview": True})
+            pcm = _sine(600)
+            step = TTS_RATE * 2 // 10
+            for i in range(0, len(pcm), step):
+                await h.send_audio(AudioOut(turn, 0, TTS_RATE, pcm[i:i + step]))
+                await asyncio.sleep(0.1 / self.cfg.speed)
+            await h.send_control({"type": "tts_end", "turn": turn, "seg": 0, "samples": len(pcm) // 2, "preview": True})
+            if self.state == "speaking":
+                await self.set_state("idle", turn)
+        asyncio.get_running_loop().create_task(phat())
+        return {"ok": True, "turn": turn, "voice": voice}
+
     def speak(self, turn_id: int, prefetch: bool = False, budget=None) -> FakeSpeech:
         self._turn = turn_id
         self.current = FakeSpeech(self, turn_id, prefetch)

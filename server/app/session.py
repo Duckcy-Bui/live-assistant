@@ -142,6 +142,9 @@ OBS_META = OBS_KEYS + ("change_bp", "tile_max_bp", "stable_ms", "visual_idle_ms"
 
 
 _ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
+# T5.93 "Nghe thử": câu mẫu cố định (ui-copy mục 26, la-po 4070074). App luôn đọc câu này, bỏ qua `text` trang gửi, để
+# kênh nghe thử không thành đường đọc chữ tuỳ ý.
+TTS_PREVIEW_TEXT = "Xin chào. Đây là giọng đọc bạn đang nghe thử."
 PROFILE_IDS = ("code", "nestwidget", "viet-tai-lieu", "chung")
 # brain.md mục 10 / websocket.md 4.15 v2: một cổng memory_request; tầng /ws chỉ kiểm phong bì.
 MEMORY_OPS = ("list", "get", "set_enabled", "draft_new", "summarize", "save", "discard", "delete_preview",
@@ -670,6 +673,33 @@ class AppSession:
         if kq is None:
             return False
         await self.send({"type": "card_mark_result", "request_id": msg["request_id"], **kq})
+        return True
+
+    async def on_tts_preview(self, msg: dict) -> bool:
+        """T5.93 tts_preview → voice.preview_voice → tts_preview_result (websocket.md 4.21, voice.md mục 17).
+        Chỉ VieNeu trong máy, 0đ; giới hạn tần suất và kiểm phiên rảnh nằm ở voice. Không qua brain, không vào hội thoại,
+        log lượt hay bảng tiền. Trả False nếu request_id sai (tầng /ws báo bad_packet)."""
+        rid = msg.get("request_id")
+        if not (isinstance(rid, str) and _ID_RE.fullmatch(rid)):
+            return False
+        voice = msg.get("voice")
+        fn = getattr(self.voice, "preview_voice", None)
+        if not self.active:
+            kq = {"ok": False, "code": "session_stopped"}
+        elif voice is not None and not isinstance(voice, str):
+            kq = {"ok": False, "code": "bad_voice"}
+        elif not callable(fn):
+            kq = {"ok": False, "code": "unsupported"}
+        else:
+            try:
+                kq = await fn(voice, TTS_PREVIEW_TEXT)
+            except Exception as e:  # noqa: BLE001 — lỗi voice không được làm rơi kết nối
+                log.warning("preview_voice lỗi: %s", type(e).__name__)
+                kq = {"ok": False, "code": "error"}
+        ok = isinstance(kq, dict) and kq.get("ok") is True
+        code = None if ok else (kq.get("code") if isinstance(kq, dict) and isinstance(kq.get("code"), str) else "error")
+        turn = kq.get("turn") if ok and isinstance(kq.get("turn"), int) else None
+        await self.send({"type": "tts_preview_result", "request_id": rid, "ok": ok, "code": code, "turn": turn})
         return True
 
     def history_with_acceptance(self, m: dict) -> dict:

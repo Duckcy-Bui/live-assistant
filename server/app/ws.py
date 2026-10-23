@@ -502,6 +502,9 @@ class Hub:
         elif t == "card_mark":
             if not await session.on_card_mark(msg):
                 self._notice(conn, "warn", "bad_packet", chi_tiet="card_mark thiếu request_id hợp lệ")
+        elif t == "tts_preview":
+            if not await session.on_tts_preview(msg):
+                self._notice(conn, "warn", "bad_packet", chi_tiet="tts_preview thiếu request_id hợp lệ")
         elif t == "frame_meta":
             session.on_frame_meta(msg)
         elif t in ("observe_set", "observe_candidate", "observe_invalidate"):

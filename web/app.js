@@ -1322,9 +1322,14 @@ const ketNoi = new KetNoi({
       }
       case 'tts_start':
         player.batDauCau(m.turn, m.seg, m.rate);
+        if (m.preview === true) caiDat.dangPhatMau();   // T5.93: lượt Nghe thử, không vào hội thoại/bảng tiền
         break;
       case 'tts_end':
         player.ketThucCau(m.turn, m.seg);
+        if (m.preview === true) caiDat.xongMau();
+        break;
+      case 'tts_preview_result':   // T5.93 (websocket.md 4.21)
+        caiDat.nhanNgheThu(m);
         break;
       case 'tts_stop': {
         // T5.2: dừng mọi AudioBufferSourceNode và gửi tts_state stopped; mục tiêu ≤50 ms kể từ lúc nhận.
@@ -1369,6 +1374,7 @@ const ketNoi = new KetNoi({
         if (typeof m.last?.llm_model === 'string') modelCuoi = m.last.llm_model;
         veTranTien();
         veModel();
+        caiDat.capNhatTien({ tran_vnd: m.day_cap, da_dung_vnd: m.today });   // T5.92: chỉ hiển thị, không sửa trần
         dem.chiPhi = { session: m.session ?? null, today: m.today ?? null, day_cap: m.day_cap ?? null, estimated: !!m.estimated };
         break;
       case 'profile':
@@ -1415,7 +1421,8 @@ const ghiNho = taoGhiNho({
 });
 
 // ---------- Cài đặt (T5.24, websocket.md 4.17) ----------
-const caiDat = taoCaiDat({ $, gui: (m) => ketNoi.guiJson(m), nhatKy });
+const caiDat = taoCaiDat({ $, gui: (m) => ketNoi.guiJson(m), nhatKy,
+  veVePhien: () => { $('cai-dat').open = false; $('btn-cai-dat').focus(); } });
 // T5.91: nút Cài đặt ở header mở panel #cai-dat trong cùng trang (lead 17:10: không đổi URL). Nút hiện theo panel:
 // settings.js bật/tắt #cai-dat.hidden khi máy chủ có/không có cài đặt.
 new MutationObserver(() => { $('btn-cai-dat').hidden = $('cai-dat').hidden; })
