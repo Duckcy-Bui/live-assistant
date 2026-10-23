@@ -268,3 +268,5 @@
 - 2026-10-23T17:10:29+07:00 — T5.94 server hủy theo lead17:10 trước khi sửa file; quay lại T5.70 offline.
 
 - 2026-10-23T17:18:14+07:00 — T5.70 bàn giao mốc offline b457025: kết hợp 31 test +14 subtest đạt; thêm CLI analysis 6/6 đạt. AppSession/brain/voice/speaker thật dùng provider/TTS giả, socket bị chặn. Chưa ready GO: CLI chỉ prepare/analyze; slot/usage/shutdown thật còn cần hoàn thiện và review. Không API/GPU/877x/Firefox.
+
+- 2026-10-23T17:18:55+07:00 — Lead17:18 đã nhận T5.70 b457025, giữ nhánh/chưa gộp; live binding chờ sau G2 bù và hook lên main. Nhận review chéo app la-ui M2/M3 và T5.93; đang chờ hash sạch của frontend.

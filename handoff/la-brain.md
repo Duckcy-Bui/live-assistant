@@ -550,3 +550,9 @@ Cập nhật 2026-10-22T22:20:25.763050+07:00: T4.25 68ff299 đã gộp main và
 - Lệnh trong server/brain/T5.70-RUNNER.md. Kết hợp3file brain31pass+14subtest4,79s; sau thêm CLIanalysis6pass0,32s (tổng32test+14subtest hiện có). Không chạy cả bộ. CLI --analyze hỗ trợ pair_review; thiếu review giữ metricsnull/qualityUNASSESSED, tỷ lệ thiếu giữ mẫu số.
 - Chưa hoàn tất adapter slot/usage theo key/ngày/after-shutdown và lifecycle server thật; live_binding_reviewed=false, CLI không --run. Cần hoàn thiện/review trước GO, không dùng chứng cứ fake thay live. File untracked t5.70-preflight.json vẫn là bản cũ, phải lập lại sau khi có revision đo chung.
 - T5.94 server đã hủy theo lead17:10 trước khi sửa file; nhánh la-ui-mini chỉ trỏ main2f5ec08, không có WIP server. Frontend làm BroadcastChannel.
+
+### 2026-10-23T17:18:55+07:00 — chuyển sang review app UI
+- Lead17:18 yêu cầu giữ T5.70 b457025, chưa gộp và chưa làm live binding tới sau G2 bù/hook voice lên main.
+- Việc mới: review app của la-ui M2/M3 và T5.93 tts_preview→preview_voice, kiểm rò chữ, tiền, rate limit. Chờ frontend gửi hash sạch; chỉ CPU, không API/GPU/877x/Firefox. Đã nhắn xin hash + interface, không review WIP như bản bàn giao.
+
+- 2026-10-23T17:19:29+07:00: Đã đọc interface voice T5.93 tại 2f373ae (chỉ source). App M2/M3 chưa được frontend bàn giao; la-ui hiện e9e2e95/M1, chưa đánh giá PASS/FAIL app. Checklist: câu mẫu cố định/không echo arbitrary text, không gọi LLM/shop/fallback khi thiếu hook, rate limit concurrent/reconnect, không lịch sử/log chữ. Đã gửi frontend; chờ hash.

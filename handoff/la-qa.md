@@ -564,3 +564,10 @@ T4.67 sửa runner offline: thời gian kết nối riêng, bù trong WS, all_ok
 - Commitreport1file 0f8ee18258d93f83bf21baa0937dc720ad7da1cc (gitrevparse):bench/G2-RETAKE-PRE-GO-CHECK.md. PreGOphảikiểmalloldpending/drain+reservedmọingày trướcusagebefore,khôngdùnggatesaubuoivới--sinceđểloạioldvàsuyđãsạch. Cổng/GPU/usagebefore/thiếtbị/nguồnthậtmọiôchưaKIỂM. GO/rev/trần/slot mớiđoleadchốt.
 - Giới hạnmộtSIDhậukiểmbảnđầuđãbáolead; nếuđổiSIDgiữphiêncũ/dùngDnhieuSID+parserriêngphạmvitiềnđãxácminh. Docsretakecònnháp/chờgộpT583/T589đãbáoPO,codesource/unitkhôngsuyUIacceptance. KhôngsửadocsPO.
 - BướctiếpchờleadgiaoCPUhoặcMÁYYÊN/GOlive kèmmanifestSHA/GOref/trần. KhôngtựchạyAPI/usage/cổng/GPU. RawoutputfixturegiữignoredtrongdataQA,khôngcommitdataowner.
+
+## 2026-10-23T17:20:20+07:00 — UI checklist xong; T5.96 đang viết helper
+- Lead17:06docs,17:07mởphạmviT5.96testCPU/hooksmokecho la-ui; vẫnkhôngFirefox/877x/API/GPU. Checklistcommitriêng0f5846616525ff001d165742559d31503b72a297,bench/UI-REDESIGN-CHECK.md;đãgửilead.
+- Frontend17:13cungcấproot.worktrees/la-ui nhánhla-ui/M1e9e2e95;singleL53darkpalette. Họđãcóweb/testa11ystylevàsẽimporthelperQA,QAkhôngsửaweb/Testcủahọ.
+- bench/ui_redesign_a11y.mjs +bench/tests/ui-redesign-a11y.test.mjs mớiCHƯACOMMIT. checkStyleCss20pair>=4,5/schemaonepalette/hex6varalias/untrackedtextcolorfail;CLI--styleđọcCSSthậtla-ui SHA7500fc7b79cf2415000169db62e89d21e4ea0290228cfbc46dd574b97bf3d91a,20PASS/min4,905257. ChỉđọcCSS,khôngmergeWIP.
+- scanUiRedesign(ff,options) serializeDOMprobeđorect/name/iconaria/status/ID,checkMainTab(ff,options)Tab/ShiftTabtớimọieligiblemain,cócycle/boundfail. Node30testPASS30,84msvớiDOM/BiDigiả,permissionread-only;vừathêm3caopacity0/ariahidden/statuswrongidchưachạylại.
+- TiếpchạyCPUfocused,viếtdocintegrationfrontend,cộnghashgitrevparsegửilead/frontend;chưaUIruntimePASS. WIPbắtđầu17:09,cầncommittrước17:39. CậpnhậthandofftrướcđóthấtbạiNameErrorf-string,chưaghidòngnào;đãsửavàghilầnnày.

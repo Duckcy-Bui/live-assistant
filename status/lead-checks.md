@@ -346,3 +346,4 @@
 - 17:15 gộp po 1db4a9f + 225371c (user-guide T5.65); la-ui M1 smoke-ws 122/122, a11y 20/20.
 - 17:18 T5.70 runner offline b457025; brain giao review chéo server/app la-ui + T5.93 app.
 - 17:18 T5.92 voice xong; giao voice T5.94 mini (file mới, BroadcastChannel).
+- 17:20 watchdog: brain review chéo T5.93 voice + T5.92 settings.
