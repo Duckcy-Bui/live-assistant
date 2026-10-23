@@ -21,6 +21,11 @@ GPT4O_MINI_TTS_OUT = 14.4     # token audio ra
 AUDIO_TOKENS_PER_MIN = 1410
 # Ước thời lượng câu khi không có audio (request bị huỷ/lỗi): giọng coral, trung vị 30 câu g2 = 70 ms/ký tự.
 MS_PER_CHAR = 70
+# T4.93b (TẠM, chờ đối soát ở lần đo H): giá trên là giá niêm yết của nhóm `cheap` (hệ số 1,2), nhóm duy nhất có
+# gpt-4o-mini-tts trong /pricing (a42d372c). Key live-assistant.key đã sang nhóm `claude_code_max` (hệ số 2); shop vẫn
+# phục vụ coral nhưng 1 request đo 23/10 09:07 bị tính 1,937đ cho 1,25 s, gấp ~1,4 lần ước tính cũ. Giả thuyết khớp
+# nhất: tính theo hệ số nhóm của key (2) thay cho 1,2. Nhân 2/1,2 để ước tính không bao giờ thấp hơn thực tế.
+SHOP_GROUP_FACTOR = 2.0 / 1.2
 
 
 class OpenAiTts:
@@ -90,6 +95,7 @@ class OpenAiTts:
         if m in PRICE_PER_CHAR:
             usd = len(text) * PRICE_PER_CHAR[m] / 1e6
         else:
-            usd = (len(text) / 3 * GPT4O_MINI_TTS_IN
+            chars = len(text) + (len(self.cfg.instructions) if m.startswith('gpt-4o') else 0)   # instructions cũng là chữ vào
+            usd = (chars / 3 * GPT4O_MINI_TTS_IN
                    + audio_ms / 60000 * AUDIO_TOKENS_PER_MIN * GPT4O_MINI_TTS_OUT) / 1e6
-        return usd_to_vnd(usd)
+        return usd_to_vnd(usd * SHOP_GROUP_FACTOR)
