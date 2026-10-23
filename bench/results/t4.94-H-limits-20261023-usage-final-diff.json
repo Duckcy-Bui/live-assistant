@@ -1,0 +1,28 @@
+{
+ "from": "2026-10-23T09:31:26+07:00",
+ "to": "2026-10-23T09:37:03+07:00",
+ "shop_delta_vnd": 62.3545,
+ "note": "delta của cả key riêng Live Assistant (L-43: ~/.config/shopaikey/live-assistant.key), gồm mọi agent và lần chạy dùng key này trong khoảng chụp; chỉ quy cho một lần chạy khi không lần chạy nào khác gọi API",
+ "ledger_delta_vnd": 62.3497,
+ "diff_vnd": -0.0048,
+ "diff_pct": -0.01,
+ "within_10pct": true,
+ "ledger_unknown_delta_vnd": 0.0,
+ "ledger_known_delta_vnd": 62.3497,
+ "shop_minus_known_vnd": 0.0048,
+ "unknown_billed_ratio": null,
+ "ledger_delta_by_status": {
+  "estimated": {
+   "count": 13,
+   "vnd": 62.3497
+  },
+  "final": {
+   "count": 38,
+   "vnd": 0.0
+  },
+  "unknown": {
+   "count": 0,
+   "vnd": 0.0
+  }
+ }
+}
