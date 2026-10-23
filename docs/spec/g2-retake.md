@@ -46,6 +46,21 @@
 
    **Nháp T5.83:** thay thao tác chép chữ bằng nút **Chép hội thoại (JSON)**, dán nguyên vào `hoi-thoai.json` **QA đã tạo sẵn, file thường 0600, không symlink**, rồi lưu. Chủ dự án chủ động bấm; QA kiểm quyền và ghim hash, không ghi đè buổi cũ. Giữ SID/turn/role/text và nhãn thẻ/lượt phụ; user lấy bản final, assistant lấy `assistant_done.text`, không thay bằng stream hoặc viết nốt câu bị ngắt. Chữ đã chép không chứng minh loa phát đủ: QA đối chiếu ACK/mốc/lỗi riêng. Nếu clipboard lỗi và trang hiện ô JSON chọn sẵn, bấm **Ctrl+C** rồi dán/lưu; giữ trang mở tới khi kiểm file. Không text vào log vận hành/commit. QA đã báo tạo tệp cho buổi dự kiến `data/acceptance/g2-retake-20261023-151617/hoi-thoai.json`; xác nhận lại đúng buổi trước dùng.
 
-11. **QA chốt sau buổi — nháp chờ công cụ T5.89.** Sau **Dừng phiên**, ghi mốc xác nhận dừng/lần tách cuối, giữ máy chủ chạy để request đã gửi đọc nốt. QA chạy công cụ **T5.89** kiểm **mọi request/engine thuộc buổi, kể cả phiên đã đóng**: `pending=[]`, số khoản và số tiền **reserved đều bằng 0**; giữ ID/trạng thái/mốc kiểm và nguồn ledger/trace. **Lệnh T5.89 chưa có**; QA gửi lệnh mới điền, không tự suy hoặc thay bằng ngủ đủ giây/ACK nói xong. Khi cổng sạch mới **tắt máy chủ sạch → chụp usage-after/ledger cùng phạm vi → đối soát ±10% gồm unknown**. Còn pending/reserved, thiếu mốc hoặc bị kill/cancel thì báo lead/chưa đủ chứng cứ; không tự xóa khoản giữ chỗ, không gọi thêm API ngoài GO. Lập bảng **từng request unknown theo lý do**, tách request đã thu được usage/chốt known; không đếm warning và end thành hai request. Lưu nguồn/mapping/calibration/hội thoại, điền [mục 8 báo cáo](g2-result.md#8-buổi-g2-bù--khung-riêng-chưa-chạy), G2-01..05, theo [review thời điểm chốt](../../bench/T5.85-MEASUREMENT-REVIEW.md) tại main `523f4e6`. Thiếu phần nào ghi phần đó; WER giữ mốc cũ, 30 thẻ Chung không thay bộ 20 hướng dẫn/10 giới hạn riêng.
+11. **QA chốt sau buổi — lệnh T5.89 đã bàn giao, chờ lead gộp/kiểm.** Sau **Dừng phiên**, ghi mốc xác nhận dừng/lần tách cuối, giữ máy chủ chạy để request đã gửi đọc nốt. QA kiểm mọi request/SID của buổi, kể cả phiên đã đóng, bằng [T5.89](../../bench/T5.89-README.md) hash **`90d086b71688cb12e9d769db399ff725a13fc306`**. Lệnh mẫu dưới đây **chỉ dùng từ cây chính `/home/duckcy/work/live-assistant` sau gộp**, QA thay biến/`BUOI` bằng nguồn **đúng buổi**, không chạy lệnh này từ việc viết docs:
+
+   ```sh
+   CUDA_VISIBLE_DEVICES= .venv/bin/python -m bench.drain_check \
+     --ledger server/brain/runtime-data/ledger.sqlite3 \
+     --trace "$TRACE_SNAPSHOT" --trace-sha256 "$SHA_TRACE" \
+     --turn-log "$TURNS_SNAPSHOT" --turn-log-sha256 "$SHA_TURNS" \
+     --session-id "$SID" --since "$USAGE_BEFORE_AT" \
+     --out data/acceptance/BUOI/drain-check-01.json
+   ```
+
+   `$USAGE_BEFORE_AT` là `at` có múi giờ trong usage-before; trace/turn-log là snapshot đã ghim SHA. Nhiều phiên thì lặp `--session-id`; nhiều file thì lặp cặp `--trace`/`--trace-sha256` hoặc `--turn-log`/`--turn-log-sha256` cùng thứ tự. Nếu cần gán TTS/NULL đã xác minh, thêm **vào cùng lệnh** `--cohort data/acceptance/BUOI/request-cohort.json --cohort-sha256 "$SHA_COHORT"`; không tự gán để cổng qua. JSON đầu ra mới 0600, không ghi đè.
+
+   **Exit 0 + `CLEAN_AT_SNAPSHOT`** mới xác nhận cổng sạch ở snapshot đó: pending rỗng, reserved trong phạm vi bằng 0, không còn UNASSIGNED/thiếu chứng cứ/xung đột. **Exit 3/BLOCKED:** giữ report, đợi drain và chuẩn bị snapshot/hash/output mới; **exit 2:** nguồn/schema/SHA không hợp lệ, chưa có kết luận sạch. Reserved có từ trước baseline được liệt kê riêng, không chặn cổng buổi mới; NULL chưa gán vẫn tính tổng và chặn. Report giữ giờ kiểm, ID/trạng thái/tiền và logical SHA của ledger, không chỉ hash file SQLite khi có WAL.
+
+   Khi cổng sạch và vẫn dừng sinh request mới, QA mới **tắt đúng launcher, đợi dọn worker → chụp usage-after/ledger cùng phạm vi theo GO → đối soát ±10% gồm unknown**. Cổng sạch không tự chứng minh shop hết cập nhật hoặc G2-03 đạt; không thay bằng ACK nói xong/đợi đủ giây. Không tự kill/sửa khoản giữ chỗ/tăng timeout/gọi thêm usage để ép đạt. Lập bảng từng request và 7 nhóm lý do từ report, tách recovered-known và tồn trước baseline; giữ cả report BLOCKED. Điền [mục 8 báo cáo](g2-result.md#8-buổi-g2-bù--khung-riêng-chưa-chạy), không đổi số buổi cũ. WER giữ mốc cũ; 30 thẻ Chung không thay bộ 20 hướng dẫn/10 giới hạn riêng.
 
 **Lần soát này: chỉ docs, 0đ; chưa chạy đo click, mở app/Firefox, dùng GPU hoặc gọi API.**
