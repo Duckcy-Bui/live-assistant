@@ -160,3 +160,5 @@
 - 2026-10-23T09:09:06+07:00 — XONG probe T4.92 aa04691 (đúng2POST; giáMax/key hiện tại); BẮT ĐẦU T4.94 H theo lead09:04/L49, đang test offline brain/app; không API mới/GPU.
 
 - 2026-10-23T09:11:06+07:00 — XONG T4.92/T4.94: báo cáo probe aa04691; ứng viên H ce593675ec9263d7ba0a8b882075c278ab88c9db trên la-brain-cand-h, có main298165f/L49. Full brain/app397+238subPASS74,98s; merge cuối chỉ docs/điều phối, worktree sạch. Light/hedgeH5.5 disabled/max160, heavyH4.5, cả hai giáMax/key hiện tại, cap40/ngày20000. Chờ GO riêng QA22+10, không API/GPU mới.
+
+- 2026-10-23T09:37:27+07:00 — BẮT ĐẦU T4.96 offline trên ứng viên H ce59367: chờ hash báo cáo QA để pin trace từng attempt, tách H4.5 và so giá1/5; chỉ đổi mapping nếu khớp, không API/GPU.

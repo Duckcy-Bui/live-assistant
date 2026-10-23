@@ -219,3 +219,7 @@
 2026-10-23T09:31:25+07:00 — H hướng dẫn xong 22+2,64/64 ACK; Enter3824.5/4367ms,silence11.5/228ms,N02=10042ms duy nhất>6s. 23 H5.5+2 H4.5 HTTP thật,mismatch0/unknown0. Cleanup09:26:14 GPU0/8770/PID sạch. Shop150.7675/ledger167.0646 (+10.81%,withinfalse), xác nhận09:30:19 không tăng thêm. Chuẩn bị limits10 cap600 cùng GO09:11,slot vẫn giữ;chưa startup2.
 
 2026-10-23T09:32:25+07:00 — H limits RUNNING, launcher33384/server266573/worker266731/controller34623/runner267336,before2080.572đ09:31:26,cap600. Startup09:31:35,readyGPU3717MiB. Sau đủ10+2prelude:drain/CtrlC33384/cleanup/usagepostshutdown và xác nhậntrễ;slot toànH vẫn giữ.
+
+2026-10-23T09:36:46+07:00 — H runtime XONG và TRẢ SLOT: limits10+2prelude,38/38 ACK (cảH102/102),Enter3854.5/5035ms/0>6s. Runner34623exit0;drain13start/13end/pending0;CtrlC33384exit0. Cleanup09:36:31 server266573/worker266731 chết/socketpidfilemất/GPU0/8770trống. Aftershutdown09:36:32 shop62.3545/ledger62.3496đ,unknown0. Đang chốt xácnhậntrễ/audit/commit;WIP773c968 đãgiữ guidance,không gọi model/GPU mới.
+
+2026-10-23T09:42:41+07:00 — XONG T4.94 H: 8cf6fee5cde81e3dea1ba6ba1b8f7a70ca0961cb (parent773c968),38 artifact/37SHA,36/36 kiểm offline. Đủ22guidance+10limits+4prelude,102/102ACK,1>6s(N02=10042ms),unknown0. Shop213.122/ledger229.4143đ; guidance+10.81%fail,limits−0.01%pass. Cleanup09:36:31 trảGPU/8770,không runtime/API mới;chờ PO và T4.96.
