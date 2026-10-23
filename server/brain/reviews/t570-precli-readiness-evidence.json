@@ -1,0 +1,74 @@
+{
+  "scope": "source_and_fixture_only_not_runtime_or_GO",
+  "source_health_sha256": "f6e345c39bc2d26e114aadcb8c816b81cf4964cdcbe4a62ae29df123545023e7",
+  "cases": [
+    {
+      "case": "valid_fixture",
+      "expected_ok": true,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": true
+    },
+    {
+      "case": "degraded",
+      "expected_ok": false,
+      "actual_ok": false,
+      "why": [
+        "status_degraded"
+      ],
+      "matches_contract": true
+    },
+    {
+      "case": "missing_pid",
+      "expected_ok": false,
+      "actual_ok": false,
+      "why": [
+        "vieneu_worker_ready"
+      ],
+      "matches_contract": true
+    },
+    {
+      "case": "bool_pid",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    },
+    {
+      "case": "string_pid",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    },
+    {
+      "case": "negative_pid",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    },
+    {
+      "case": "null_problems",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    },
+    {
+      "case": "string_problems",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    },
+    {
+      "case": "missing_problems",
+      "expected_ok": false,
+      "actual_ok": true,
+      "why": [],
+      "matches_contract": false
+    }
+  ],
+  "contract_mismatches": 6
+}
