@@ -212,3 +212,5 @@
 2026-10-23 16:07 kiểm lại T5.85 9596b5d xong: ĐẠT (1 và 3 đã sửa, 2 và 4 đã ghi trong tài liệu); brain 370+330 subtest, plan 42+50, off-eq equal; lưu ý cờ bật trong config.toml nhánh ứng viên; đã báo la-lead (w1:pH) và la-brain
 2026-10-23 16:08 T5.85-g2 bổ sung theo 5 ý la-lead 16:08: đạt cả 5, off-eq 13/13; bắt đầu review T5.87 (3193e1e, 562b90e, 4492752)
 2026-10-23 16:09 review T5.87 (562b90e→3193e1e→4492752) xong: ĐẠT, cao 0 vừa 0 thấp 4; ops 100+25 subtest; không chạy --check-live; đã báo la-lead và la-brain
+2026-10-23 16:11 bắt đầu review T5.83 (main 9513d33): riêng tư mã thẻ, marker theo lượt, bản chép hội thoại
+2026-10-23 16:12 review T5.83 9513d33 xong: ĐẠT, vừa 1 (mã thẻ hiện trên trang có thể lọt vào khung khi chia sẻ cả màn hình), thấp 3; card_mark+turn_log 14, g2-card 13/13; đã báo la-lead và la-frontend
