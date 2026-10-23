@@ -596,3 +596,4 @@
 - 23:35 la-android 5984a55 (= voice 9115775, singleTask A2Activity), build+unit OK, chưa cài; dùng cho lượt máy sáng.
 - 23:36 brain A3 lõi Kotlin a56a659 (46 JVM PASS) → frontend review gradle, qa kiểm vector. voice so 3 đường STT 41de5be → gom status/owner-questions-android.md; voice thêm nút biasing.
 - 23:37 frontend review gradle a56a659 ĐẠT (+2 dòng test, không runtime dep, APK không chứa gson/vectors; 50 JVM test 0 fail). Chờ qa kiểm vector.
+- 23:38 voice nút 2c biasing 9944b3d (24 từ từ hồ sơ, không chỉnh theo bộ đo) → frontend ghép; voice sang A3 PhienNghe.
