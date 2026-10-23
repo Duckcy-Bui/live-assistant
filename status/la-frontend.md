@@ -221,3 +221,5 @@
 2026-10-23 22:45 L-59 cài A06: APK build sạch từ la-android 536616c (22.223.711 byte), adb install -r vn.live.assistant; appops SYSTEM_ALERT_WINDOW allow (chỉ app này)
 2026-10-23 23:07 A2 màn hình: A06 mất kết nối adb khoảng 23:06; chưa có số đo (service chưa bắt đầu); hỏi lead
 2026-10-23 23:10 TRẢ MÁY A06 theo lead 23:10 (dùng 22:44–23:10; chưa đo được: chủ dự án chưa bấm, máy mất nối 23:06). Lượt sau đi trước voice khi chủ dự án quay lại
+2026-10-23 23:11 ghép la-android-voice vào la-android: HEAD b146da501a38e6a527ae05816d06a4f2a9141271; build sạch OK, unit 4/4, APK 22.305.901 byte; không INTERNET
+2026-10-23 23:14 nhận lại máy A06 (lead cài b146da5): đọc logcat LA-A2

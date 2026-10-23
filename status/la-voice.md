@@ -322,3 +322,7 @@
 - 22:44 A06: XONG dùng máy (22:40–22:44). App vn.live.assistant 40471fb vẫn cài; kết quả kéo về android/a2-ket-qua/ (worktree la-android-voice, không commit).
 - 22:44 đã báo kết quả A2 cho lead (vi-VN on-device chưa cài; TTS 6 giọng offline). Chờ quyết định tải gói/sửa app.
 - 22:46 A2 (b)+tải gói bbbcd7b (build OK, chưa cài). Chờ lượt máy.
+- 23:11 review android-ui-copy.md (068c848) phần riêng tư STT/TTS
+- 23:12 gửi review android-ui-copy (đúng + 4 góp ý) cho po + lead. Chờ việc.
+- 23:12 la-frontend ghép A2 voice vào la-android b146da5 (40471fb→60fc15c, cb4d728→2d8df21, bbbcd7b→b146da5); lượt máy sau: frontend rồi voice, APK chung từ b146da5.
+- 23:12 bắt đầu A3 voice module Kotlin (nhánh mới từ la-android b146da5)
