@@ -67,3 +67,41 @@ còn lại ở đây là state, không phải thiếu task cancel.
 cũ của 6686b5e/dc3a237 làm PASS cho toàn bộ b134227. Báo cáo đã gửi trực tiếp
 la-lead và la-frontend lúc 17:53:54. Chờ M3 cùng bản sửa M1 để review tiếp;
 không tự sửa app/voice hoặc gộp ứng viên.
+
+## Kiểm lại M1 stop/detach — bản sửa 23556fb, theo la-lead 17:57
+
+**ĐẠT 4/4 ca Event.** Bản kiểm là checkout riêng tại b134227, áp
+`23556fb36ba29715a81cd7bd68530cb1a403097c` bằng cherry-pick --no-commit để ghép
+voice đã sửa với app đang review. Không sửa cây la-ui hay main. Bản sửa gắn
+`cancel_preview()` vào `set_listening(False)`, chặn PCM đồng bộ trước khi task
+cancel chạy; vì vậy stop/detach hiện tại của app tới được stream preview.
+
+Script `reviews/t593_lifecycle_recheck.py` dùng AppSession, RuntimeFactory,
+BrainSession, VoiceBridge và SpeechStream thật; SQLite trong thư mục tạm của
+dự án, VAD không nạp model, provider và synth giả. Chặn socket.socket. Event
+giữ byte đầu/phần còn lại; không dùng sleep để chọn lúc stop/detach. Khi kiểm
+resume sớm, thả byte và attach kết nối mới ngay sau detach, trước khi đợi
+stream.done().
+
+| Thao tác | PCM trước → sau | PCM tới kết nối mới | Kết quả |
+|---|---:|---:|---|
+| Stop trước byte đầu | 0 → 0 | 0 | user_stop, synth đóng |
+| Stop đang phát | 1 → 1 | 0 | user_stop, synth đóng |
+| Detach/resume trước byte đầu | 0 → 0 | 0 | user_stop, synth đóng |
+| Detach/resume đang phát | 1 → 1 | 0 | user_stop, synth đóng |
+
+Mỗi ca có một tts_stop mang preview:true; không có cost/assistant_done/user_text
+và bảng requests của ledger vẫn rỗng. Có một cảnh báo LLM_DRAIN_SUMMARY unavailable
+trong harness; không có LLM được gửi, và test này không kiểm chức năng tổng kết
+drain. Không chạy bộ test lớn, model, worker, API, GPU, TCP/server hoặc browser.
+Kết quả này chỉ đóng M1 ở bản ghép trên; L1 FakeVoice state và M3 chưa được
+nghiệm thu bằng nó. Tác động đã biết: Tạm dừng nghe cũng hủy preview vì dùng
+cùng set_listening(False); câu trả lời thường không bị đổi trong diff này.
+
+Tái lập trên checkout b134227 +23556fb (chưa mở socket):
+
+```sh
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<checkout-ghép> \
+/home/duckcy/work/live-assistant/.venv/bin/python \
+  server/brain/reviews/t593_lifecycle_recheck.py
+```
