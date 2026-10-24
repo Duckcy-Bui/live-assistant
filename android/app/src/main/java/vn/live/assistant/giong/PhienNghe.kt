@@ -63,13 +63,15 @@ class PhienNghe(
     private val guiLuot: (Luot) -> Unit,
     private val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { _, _ -> },
     private val khoa: KhoaNhanDang = KhoaNhanDang.CHUNG,
-) {
+) : NguonNghe {
     private val words = cfg.tuChot.joinToString("|") { Regex.escape(it) }.ifEmpty { "(?!)" }
     private val commitRe = Regex("(?:^|(?<=[.,!?…;:]))\\s*(?:$words)(?:\\s+rồi)?\\s*[.!?…]*\\s*$", RegexOption.IGNORE_CASE)
     private val chiTuChot = Regex("^\\s*(?:$words)(?:\\s+rồi)?\\s*[.!?…]*\\s*$", RegexOption.IGNORE_CASE)
 
-    var trangThai = TrangThaiNghe.DUNG
+    override var trangThai = TrangThaiNghe.DUNG
         private set
+    /** Còn đoạn đã nhận chưa gửi thành lượt (ChonDuongNghe chưa đổi sang cáp lúc này). */
+    val dangCoDoan: Boolean get() = doan.isNotEmpty()
     private var dangLang = false          // đang có một lần startListening chưa kết thúc
     private var dangDoc = false
     private val doan = mutableListOf<String>()
@@ -80,23 +82,23 @@ class PhienNghe(
 
     init { bo.nghe = { khiCoSuKien(it) } }
 
-    fun batDau() {
+    override fun batDau() {
         if (trangThai != TrangThaiNghe.DUNG && trangThai != TrangThaiNghe.LOI) return
         if (!khoa.lay(this)) { datTrangThai(TrangThaiNghe.LOI, MA_KHOA_BAN); return }
         loiLienTiep = 0
         vaoNghe()
     }
 
-    fun dung() { huyHet(); doan.clear(); datTrangThai(TrangThaiNghe.DUNG) }
+    override fun dung() { huyHet(); doan.clear(); datTrangThai(TrangThaiNghe.DUNG) }
 
     /** Người dùng tạm dừng nghe: bỏ đoạn đang dở (như set_listening(False) của máy tính). Chỉ khi đang nghe/tạm nghỉ khi
      *  đọc; từ DUNG/LOI thì bỏ qua (QA review 99dd68d: LOI → TAM_DUNG → tiepTuc từng vượt khoá). */
-    fun tamDung() {
+    override fun tamDung() {
         if (trangThai != TrangThaiNghe.NGHE && trangThai != TrangThaiNghe.TAM_NGHI_KHI_DOC) return
         huyHet(); doan.clear(); datTrangThai(TrangThaiNghe.TAM_DUNG)
     }
 
-    fun tiepTuc() {
+    override fun tiepTuc() {
         if (trangThai != TrangThaiNghe.TAM_DUNG) return
         if (!khoa.lay(this)) { datTrangThai(TrangThaiNghe.LOI, MA_KHOA_BAN); return }   // phòng thủ: TAM_DUNG vẫn giữ khoá
         vaoNghe()
@@ -110,7 +112,7 @@ class PhienNghe(
     }
 
     /** Gọi khi trợ lý bắt đầu / thôi đọc (DocTheoDoan). half_duplex: dừng nghe khi đọc, nghe lại sau đuôi vọng. */
-    fun datDangDoc(doc: Boolean) {
+    override fun datDangDoc(doc: Boolean) {
         dangDoc = doc
         // LOI cũng bỏ qua (QA review d427cfc): lỗi dừng hẳn chỉ thoát bằng batDau(), không tự nghe lại khi đọc xong
         if (!cfg.halfDuplex || trangThai == TrangThaiNghe.DUNG || trangThai == TrangThaiNghe.TAM_DUNG ||

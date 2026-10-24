@@ -1,0 +1,124 @@
+package vn.live.assistant.giong
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+
+// L-61 (la-voice): phần Android của đường cáp — kênh /stt trên KetNoiWs, micro AudioRecord, thử nối cáp.
+// Không lưu âm, không log chữ. Token /stt do android/tools/cap-noi.sh chép vào files/stt-usb.token (run-as, bản debug).
+
+/** Kênh /stt: một luồng đọc, một luồng ghi (mạng không chạy trên luồng chính, giữ thứ tự khung). */
+class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: (() -> Unit) -> Unit) : KenhCap {
+    override var nghe: ((SuKienCap) -> Unit)? = null
+    private val ghi = Executors.newSingleThreadExecutor { r -> Thread(r, "la-cap-ghi").apply { isDaemon = true } }
+    private val choGhi = AtomicInteger(0)
+    private val sanSang = CountDownLatch(1)
+    @Volatile private var coReady = false
+
+    companion object {
+        const val CONG = 8771
+        const val FILE_TOKEN = "stt-usb.token"
+        const val HEADER_TOKEN = "X-LA-STT-Token"
+        private const val TOI_DA_CHO_GHI = 100              // ~4 s âm: PC nghẽn thì bỏ âm, không phình bộ nhớ
+
+        /** Chạy trên luồng nền: nối 127.0.0.1:[cong], gửi hello, chờ ready. Trả (kênh, null) hoặc (null, lý do). */
+        fun mo(token: String, hoSo: String, chay: (() -> Unit) -> Unit, cong: Int = CONG,
+               hanNoiMs: Int = 500, hanReadyMs: Long = 1000): Pair<KenhCapWs?, String?> {
+            val ws = try {
+                KetNoiWs.noi("127.0.0.1", cong, "/stt", mapOf(HEADER_TOKEN to token), hanNoiMs, hanReadyMs.toInt())
+            } catch (e: LoiKetNoi) { return null to e.ma }
+            val k = KenhCapWs(ws, chay)
+            k.batDauDoc()
+            runCatching { ws.guiChu(JsonPhang.viet(mapOf("type" to "hello", "proto" to 1, "profile" to hoSo, "client" to "a3"))) }
+            if (!k.sanSang.await(hanReadyMs, TimeUnit.MILLISECONDS) || !k.coReady) {
+                ws.dong(); k.ghi.shutdown()
+                return null to "khong_ready"
+            }
+            return k to null
+        }
+    }
+
+    private fun batDauDoc() = Thread({
+        ws.docMai(chu = { s ->
+            if (!coReady) {
+                if (JsonPhang.doc(s)?.get("type") == "ready") { coReady = true; sanSang.countDown() }
+            } else SuKienCap.tuJson(s)?.let { e -> chay { nghe?.invoke(e) } }
+        }, dong = { ma ->
+            sanSang.countDown()
+            if (coReady) chay { nghe?.invoke(SuKienCap.Dong(ma)) }
+        })
+    }, "la-cap-doc").apply { isDaemon = true }.start()
+
+    override fun gui(m: Map<String, Any?>) {
+        val s = JsonPhang.viet(m)
+        runCatching { ghi.execute { runCatching { ws.guiChu(s) } } }
+    }
+
+    override fun guiAm(pcm: ByteArray) {
+        if (choGhi.get() > TOI_DA_CHO_GHI) return
+        choGhi.incrementAndGet()
+        runCatching { ghi.execute { choGhi.decrementAndGet(); runCatching { ws.guiBin(pcm) } } }
+    }
+
+    override fun dong() {
+        runCatching { ghi.execute { ws.dong() } }
+        ghi.shutdown()
+    }
+}
+
+/** Micro 16 kHz mono s16le, khung 40 ms. Bên gọi đã có quyền RECORD_AUDIO (trang kiểm trước khi bật nghe). */
+class MicAndroid : MicCap {
+    @Volatile private var dangChay = false
+    private var rec: AudioRecord? = null
+    private var luong: Thread? = null
+
+    @SuppressLint("MissingPermission")
+    override fun batDau(nhan: (ByteArray) -> Unit): Boolean {
+        if (dangChay) return true
+        val toiThieu = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        val r = try {
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, 16000, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, maxOf(toiThieu, 1280 * 4))
+        } catch (_: Exception) { return false }
+        if (r.state != AudioRecord.STATE_INITIALIZED) { r.release(); return false }
+        try { r.startRecording() } catch (_: Exception) { r.release(); return false }
+        rec = r
+        dangChay = true
+        luong = Thread({
+            val buf = ByteArray(1280)
+            while (dangChay) {
+                val n = r.read(buf, 0, buf.size)
+                if (n < 0) break
+                val chan = n and 1.inv()
+                if (chan > 0) nhan(buf.copyOf(chan))
+            }
+        }, "la-mic-cap").apply { isDaemon = true; start() }
+        return true
+    }
+
+    override fun dung() {
+        dangChay = false
+        luong?.join(500); luong = null
+        rec?.let { runCatching { it.stop() }; it.release() }
+        rec = null
+    }
+}
+
+/** Cho ChonDuongNghe.thuCap: đọc token, nối /stt trên luồng nền, trả kết quả trên luồng chính. */
+fun thuCapAndroid(ctx: Context, hoSo: () -> String = { "chung" }): ((KenhCap?, String?) -> Unit) -> Unit = { ketQua ->
+    val hs = hoSo()
+    val tep = File(ctx.filesDir, KenhCapWs.FILE_TOKEN)
+    Thread({
+        val token = runCatching { tep.readText().trim() }.getOrNull()
+        val (k, lyDo) = if (token.isNullOrEmpty()) null to "khong_co_token"
+            else runCatching { KenhCapWs.mo(token, hs, chayTrenLuongChinh) }.getOrElse { null to "loi" }
+        chayTrenLuongChinh { ketQua(k, lyDo) }
+    }, "la-thu-cap").apply { isDaemon = true }.start()
+}
