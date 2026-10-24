@@ -760,3 +760,4 @@
 - 10-24 10:39 brain review key client d5e5643 ĐẠT (dba8dec, cha 771e567; 19 JVM) → gộp báo cáo main. a3-run-plan.md đã viết.
 - 10-24 10:40 frontend cấu hình GO app files/go/a3-run.json (cand 9793b6b, 215 test): chưa có → chua_co_luot_thu chặn trước giữ chỗ; chờ brain runCap.
 - 10-24 10:40 brain RunBudget (run_id/cap bền vững, thiếu run → budget_denied GO NOT_SENT) → lead: cap ≤5000 (A3 300, A4 1000 qua file GO), thống nhất schema với frontend.
+- 10-24 10:41 watchdog: cả 6 chạy; voice giữ máy đo 2b 6c3b25e; brain RunBudget; frontend nối; qa review INTERNET; po câu chữ.

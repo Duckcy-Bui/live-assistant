@@ -1052,3 +1052,17 @@ git status --short --branch
 
 - 2026-10-24T10:34:32+07:00 — XONG lead 10:31 + bổ sung 10:34: TASKS.md cây chính chỉ cập nhật ô Trạng thái T6.2/T6.3 (dòng 243/244), giữ nguyên mô tả/người/bằng chứng. T6.2: lần 4 WER 0,3555; biasing 0,372 không cải thiện; 2b sai kiểu extra chưa hợp lệ, e75d756 đang đo lại. T6.3: ứng viên bf3ba50 (androidTest + key, bản hiện tại chưa INTERNET); SQLite A06 f81886e 5/5 PASS + hai PID, chỉ restart tiến trình sạch. Bổ sung L-60: chủ dự án GO nối thật, đang thêm INTERNET + NSC/chờ QA, sau đó chủ dự án nhập key và 5 lượt ≤300đ. QA key/Keystore và runtime nối thật chưa chốt từ việc này. Kiểm đúng số ô/cấu trúc/NFC/diff sạch; không code/test/API/GET/adb/GPU; không commit điều phối. Đã gửi tóm tắt 10:31 qua Herdr; lead đã nhận, đang báo lại bổ sung L-60.
 - Bước tiếp: lead commit TASKS; voice hoàn tất đo lại 2b, QA/brain/frontend tiếp tục phần key và bản nối theo phân công. PO chờ việc mới, không tự chạy GO/A06. Không có lệnh test cần chạy; kiểm đọc bằng TASKS.md dòng 243–244 và git diff --check -- TASKS.md ở cây chính. Kênh la-lead đã đăng ký lại, không còn chặn agent_not_found cũ.
+
+- 2026-10-24T10:37:07+07:00 — BẮT ĐẦU frontend 10:36: chốt câu Bản thử khi đã có INTERNET nhưng chưa key và lỗi xoa_loi, nguồn 5f9ec70; đối chiếu điều kiện hiện câu riêng tư. Chỉ docs, không đọc key/test/API/A06.
+
+## 2026-10-24T10:37:35+07:00 — Câu Android có mạng theo L-60
+
+- 2026-10-24T10:37:35+07:00 — XONG frontend 10:36: commit f736365c4eada03f75fbc440207ad1a9b66872f6, chỉ docs/spec/android-ui-copy.md mục 6.4/6.5 (+15/−1), nguồn 5f9ec70. Giữ nguyên câu chưa key/đã có mạng và xoa_loi; chỉ hiện đoạn riêng tư khi cả nhận giọng/giọng đọc trong máy đã xác nhận. Chưa đủ thì chỉ câu nút mẫu và trạng thái đúng phần; không nói STT chưa sẵn sàng khi chỉ TTS chưa xác nhận. Kiểm hai câu/NFC/cấu trúc bảng/diff sạch; không code/test/API/A06/key thật, 0đ. Đã gửi frontend và lead qua Herdr, chưa coi là review/gộp.
+- Tiếp: frontend áp câu/điều kiện hiển thị, lead review/cherry-pick f736365. Không tự gọi dịch vụ hoặc dùng A06 từ việc docs. Kiểm đọc: git show --check --stat f736365; không cần chạy test ứng dụng cho thay đổi tài liệu.
+
+- 2026-10-24T10:40:28+07:00 — BẮT ĐẦU frontend 10:39/theo lead 10:37: chốt câu mã chua_co_luot_thu, nguồn cand 9793b6b. Chỉ docs; không test/API/A06/key thật.
+
+## 2026-10-24T10:40:53+07:00 — Câu chưa có cấu hình lượt thử
+
+- 2026-10-24T10:40:53+07:00 — XONG frontend 10:39/lead 10:37: a5b089583694039d02d823c9ca6722cb28b13005, chỉ android-ui-copy.md mục 6.2/6.5 (+3 dòng). Giữ nguyên câu chua_co_luot_thu khi app chưa có cấu hình lượt thử được duyệt, chặn trước gửi; phân biệt L-60 đã duyệt, không suy 0đ cả lượt/tự gửi lại. Đã gửi frontend + lead qua Herdr; kiểm mã/câu/NFC/bảng/diff sạch, worktree sạch. Không code/test/API/A06/key thật, 0đ.
+- Tiếp: frontend áp câu, lead review/cherry-pick a5b0895; chưa coi gửi tin là đã gộp. Không có test cần chạy; kiểm đọc: git show --check --stat a5b0895. PO chờ việc mới, không chạy GO hoặc thiết bị từ việc docs.
