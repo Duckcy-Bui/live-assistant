@@ -8,13 +8,19 @@ set -euo pipefail
 COMMIT="${1:?commit}"; RA="${2:?thư mục kết quả}"
 GOC="$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}" JAVA_HOME="${JAVA_HOME:-$HOME/Android/jdk-21}"
-TAM="$(mktemp -d)"; WT="$TAM/wt"
+# Thư mục tạm trong android/build/ của repo (đã gitignore), không rải ra ngoài
+mkdir -p "$GOC/android/build"
+TAM="$(mktemp -d "$GOC/android/build/r8-kiem-ke.XXXXXX")"; WT="$TAM/wt"
 # Dọn: trả build.gradle.kts về như commit, bỏ tệp quy tắc tạm, rồi git worktree remove (không --force)
 don() {
   if [ -d "$WT" ]; then
     git -C "$WT" checkout -q -- . 2>/dev/null || true
     rm -f "$WT/android/app/r8-kiem-ke.pro"
-    git -C "$GOC" worktree remove "$WT" 2>/dev/null || echo "Cảnh báo: chưa gỡ được worktree tạm $WT" >&2
+    # Gỡ không được thì GIỮ thư mục (không rm -rf để khỏi để lại worktree mồ côi trong .git/worktrees)
+    if ! git -C "$GOC" worktree remove "$WT" 2>/dev/null; then
+      echo "Cảnh báo: chưa gỡ được worktree tạm $WT; giữ nguyên, gỡ tay bằng git worktree remove" >&2
+      return
+    fi
   fi
   rm -rf "$TAM"
 }

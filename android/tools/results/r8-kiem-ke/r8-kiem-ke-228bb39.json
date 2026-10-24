@@ -4,6 +4,7 @@
   "dex": [
     "classes.dex"
   ],
+  "so_lop": 4822,
   "goi_mang": [
     {
       "lop": "Lvn/live/assistant/brain/ShopMessagesClient;",
@@ -248,6 +249,14 @@
     {
       "lop": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
       "ham": "noiCong$app_release",
+      "dich": "Ljava/net/InetAddress;.isLoopbackAddress",
+      "cho_phep": true,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+      "ham": "noiCong$app_release",
       "dich": "Ljava/net/Socket;.getPort",
       "cho_phep": true,
       "dex": "classes.dex",
@@ -281,6 +290,14 @@
       "lop": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
       "ham": "noiCong$app_release",
       "dich": "Ljava/net/Socket;.close",
+      "cho_phep": true,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lvn/live/assistant/giong/KetNoiWs;",
+      "ham": "<clinit>",
+      "dich": "Ljava/net/InetAddress;.getByAddress",
       "cho_phep": true,
       "dex": "classes.dex",
       "so_lan": 1
@@ -382,6 +399,258 @@
     }
   ],
   "lop_thu_vien_mang": [],
+  "mu_tinh_trong_app": [],
+  "mu_tinh_thu_vien": [
+    {
+      "lop": "Landroidx/compose/ui/platform/AndroidComposeView$Companion;",
+      "ham": "getIsShowingLayoutBounds",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/compose/ui/platform/AndroidComposeView$Companion;",
+      "ham": "getIsShowingLayoutBounds",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/compose/ui/platform/AndroidComposeView;",
+      "ham": "findViewByAccessibilityIdTraversal",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/compose/ui/platform/ViewLayer$Companion;",
+      "ham": "updateDisplayList",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 3
+    },
+    {
+      "lop": "Landroidx/emoji2/text/EmojiExclusions$EmojiExclusions_Reflections;",
+      "ham": "getExclusions",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/emoji2/text/EmojiExclusions$EmojiExclusions_Reflections;",
+      "ham": "getExclusions",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/graphics/path/PathIteratorImpl;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/System;.loadLibrary",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/ClassesInfoCache$MethodReference;",
+      "ham": "invokeCallback",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 3
+    },
+    {
+      "lop": "Landroidx/lifecycle/Lifecycling;",
+      "ham": "createGeneratedAdapter",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/Lifecycling;",
+      "ham": "generatedConstructor",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/SavedStateViewModelFactoryKt;",
+      "ham": "newInstance",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/ViewModelProvider$AndroidViewModelFactory;",
+      "ham": "create",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/compose/LocalLifecycleOwnerKt;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/ClassLoader;.loadClass",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/compose/LocalLifecycleOwnerKt;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/lifecycle/viewmodel/internal/JvmViewModelProviders;",
+      "ham": "createViewModel",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/savedstate/Recreator;",
+      "ham": "reflectiveNew",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/savedstate/Recreator;",
+      "ham": "reflectiveNew",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/startup/AppInitializer;",
+      "ham": "discoverAndInitialize",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/startup/AppInitializer;",
+      "ham": "doInitialize",
+      "dich": "Ljava/lang/reflect/Constructor;.newInstance",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/tracing/Trace;",
+      "ham": "isEnabledFallback",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/versionedparcelable/VersionedParcel;",
+      "ham": "findParcelClass",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/versionedparcelable/VersionedParcel;",
+      "ham": "getReadMethod",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/versionedparcelable/VersionedParcel;",
+      "ham": "readFromParcel",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Landroidx/versionedparcelable/VersionedParcel;",
+      "ham": "writeToParcel",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lkotlin/coroutines/jvm/internal/ModuleNameRetriever;",
+      "ham": "buildCache",
+      "dich": "Ljava/lang/ClassLoader;.loadClass",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 2
+    },
+    {
+      "lop": "Lkotlin/coroutines/jvm/internal/ModuleNameRetriever;",
+      "ham": "getModuleName",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 3
+    },
+    {
+      "lop": "Lkotlin/internal/PlatformImplementations;",
+      "ham": "addSuppressed",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lkotlin/internal/jdk7/JDK7PlatformImplementations$ReflectSdkVersion;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lkotlin/internal/jdk8/JDK8PlatformImplementations$ReflectSdkVersion;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lkotlin/jvm/internal/Reflection;",
+      "ham": "<clinit>",
+      "dich": "Ljava/lang/Class;.forName",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    },
+    {
+      "lop": "Lkotlinx/coroutines/android/HandlerDispatcherKt;",
+      "ham": "asHandler",
+      "dich": "Ljava/lang/reflect/Method;.invoke",
+      "trong_app": false,
+      "dex": "classes.dex",
+      "so_lan": 1
+    }
+  ],
   "ngoai_danh_sach": 0,
-  "ket_luan": "DAT"
+  "ket_luan": "DAT_TINH_CON_MU",
+  "gioi_han": "Kiểm tĩnh theo lớp/hàm gọi; không theo dòng dữ liệu tới endpoint; reflection/native/nạp mã động trong thư viện được liệt kê ở mu_tinh_thu_vien, chưa phân tích."
 }
