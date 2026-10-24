@@ -1,0 +1,18 @@
+{
+  "source": "7a9a23cc591743fe242c7d224ac6a39d6a0d74ae",
+  "checked_at": "2026-10-24T12:11:58+07:00",
+  "verdict": "BLOCKED",
+  "scope": "CPU fake/replay; no GPU/API/socket/key",
+  "existing_tests": {
+    "passed": 40,
+    "seconds": 20.48
+  },
+  "qa_probes": {
+    "failed": 2,
+    "seconds": 0.003
+  },
+  "findings": [
+    "parent cancellation swallowed; new STT starts",
+    "negative stt_hint_ms triggers 34 hints in 40 voiced chunks"
+  ]
+}
