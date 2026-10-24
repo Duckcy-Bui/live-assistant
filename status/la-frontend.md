@@ -301,3 +301,4 @@
 - 21:28 A3 sửa 0 lượt: la-android-a3-sua 37b9f55 (từ 2b40693) UI chữ đang nghe; unit 232/0, lint 0/8. Chờ hash PhienNghe của la-voice để pick.
 - 21:31 ứng viên A3 sửa: la-android-a3-sua bafdefc (2b40693 + 37b9f55 UI + 812a00d←cea185f + bafdefc nhatKy/đồng bộ Loi). Unit 235/0, lint 0/8, APK a2ac5cdf…80df, manifest = 2b40693 (8 quyền).
 - 21:33 la-voice giữ luật 'xong' (không chốt cuối đoạn không dấu); chờ QA review bafdefc + log nhatKy trên A06.
+- 21:36 QA ĐẠT bafdefc (6a13bd6, 235 PASS, APK a2ac5cdf khớp, 5 probe JVM). Chờ lead cài + log nhận dạng A06.

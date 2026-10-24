@@ -422,3 +422,4 @@
 - 21:33 H3 (micro bị cắt khi app ở nền) gửi lead + cách kiểm nhanh; bắt đầu BoNhanDang chế độ pipe
 - 21:33 đính chính lead: cau_thu_co_chu 1 lần/tiến trình → H3 chưa có bằng chứng; đề nghị giữ luật 'xong'; chờ log bafdefc
 - 21:34 ghép sửa PhienNghe vào la-android-voice-a3: 009d58b (67/0); báo frontend
+- 21:36 QA ĐẠT ứng viên bafdefc (6a13bd6, 235+5); chờ lead cài + log nhatKy

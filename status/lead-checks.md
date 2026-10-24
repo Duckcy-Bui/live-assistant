@@ -826,3 +826,4 @@
 - 10-24 21:24 reboot 21:06: khởi động lại 5 agent có cờ (voice/frontend Claude auto; brain/po resume; qa fork 01a16e4c, sessions.json cập nhật); rename la-lead. Giao frontend+voice lỗi STT A3.
 - 10-24 21:26 cron: A06 nối pin 22% 35 °C, chờ owner chạy lại A3 cách 'xong' (usage-before-2 21:25:53 = 99,1116). voice sửa PhienNghe, frontend UI chữ tạm, qa ưu tiên review.
 - 10-24 21:35 cron: A06 nối pin 26% 36 °C, lead giữ máy; QA đang chốt review bafdefc (commit 6a13bd6 đang ghi), brain review song song; voice/frontend/po chờ.
+- 10-24 21:36:18 A3: cài bản sửa bafdefc APK a2ac5cdfe0dd7a00fb2f4d6a62bb1080ff484616f3ef7afc3a88f373503480df (QA 6a13bd6 ĐẠT), install -r giữ key + GO; pull lại sha khớp.
