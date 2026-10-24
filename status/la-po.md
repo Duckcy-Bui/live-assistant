@@ -628,3 +628,5 @@
 - 2026-10-24T10:52:14+07:00 — XONG lead 10:51: status/a3-run-invite.md cây chính đã soạn 14 dòng, đủ 5 câu chung, kết nối A06/Allow, tự nhập key đúng đường dẫn, Chung/Nhìn TẮT, chờ nói xong, trần 300đ, Dừng phiên/giữ app thu tiền rồi lead đối soát. Kiểm số dòng/NFC/đủ nội dung; không đọc key/API/A06/test, không commit điều phối. Đã báo lead qua Herdr; CHƯA gửi chủ dự án.
 
 - 2026-10-24T11:22:06+07:00 — BẮT ĐẦU lead 11:21: ghi số GPU /stt la-voice 11:18 vào android-a3-a4.md, tách 33 câu/32 câu có final, giọng tổng hợp và WER owner A4 qua cáp. Chỉ docs, không chạy GPU/API/A06/test.
+
+- 2026-10-24T11:22:30+07:00 — XONG lead 11:21: 1cb2954eedd013bbc090045ce60ac036c55695ad, chỉ android-a3-a4.md mục 2.1 (+17 dòng). Đủ 6 số WER (33/32 câu), 4 mốc độ trễ theo bàn giao voice 11:18/lead 11:21; tách rejected khỏi bảng chẩn đoán 32 nhưng không bỏ khỏi điểm 33. Ghi rõ giọng tổng hợp, client giả lập/không micro A06; A4 owner cáp 30 câu/379 từ ≤10% còn UNRUN. Kiểm số/NFC/bảng/diff sạch; không test/GPU/API/A06/key thật, 0đ. Đã báo lead hash qua Herdr, chưa coi là gộp.

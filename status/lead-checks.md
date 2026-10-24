@@ -788,3 +788,4 @@
 - 10-24 11:15 cron: A06 rút; voice GPU test /stt; brain kiểm /stt 041e94b; qa/po rảnh.
 - 10-24 11:21 main ff 160d860 (/stt PC + review brain). Giao: brain review hook 5f0c6da; qa QA la-android-a3-cap 228bb39; po ghi số GPU /stt. A3 vẫn cài 2b40693 (đã PASS), cap branch sau QA.
 - 10-24 11:22 QA P2 cap-noi.sh LA_STT_PORT đổi được cổng → giao voice khoá 8771; QA tiếp build/NSC/quyền 228bb39.
+- 10-24 11:23 brain 2 P2 hook /stt: ws.py yield ngoài finally → frontend; SystemExit(3) khi bind lỗi → voice.
