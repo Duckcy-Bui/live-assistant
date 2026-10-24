@@ -841,3 +841,4 @@
 - 10-24 22:35 cron: la-voice giữ A06 (bài cáp, cài fix GUID); qa review ứng viên A4 7a4e352.
 - 10-24 22:42 bài thử cáp A06 (voice giữ máy 22:26–22:41, trả sạch): 29/30 có chữ, WER 0,1214 = 46/379 → CHƯA ĐẠT A4 ≤10%; W19 bị rejected (13 lỗi), bỏ W19 = 9,0%. Hồ sơ: chung 0,034, nestwidget 0,128, code 0,14, viet-tai-lieu 0,18. Sai từ kỹ thuật: branch/heading/pdf/traceback/websocket/word. Trễ: Gửi→chữ p50 222/p90 546 ms; im→chữ p50 4,52 s.
 - 10-24 22:46 cron: A06 nối, không ai giữ máy (voice trả 22:41). brain kiểm 997188a, qa review A4, voice W19/từ kỹ thuật.
+- 10-24 22:46 sửa dòng trên: A06 KHÔNG nối lúc 22:46 (adb devices rỗng; owner đã rút). brain 32048bc: 997188a ĐẠT 19/19 bắt tay.
