@@ -1,0 +1,23 @@
+{
+  "build_plan": "OK",
+  "verify_pins": "OK",
+  "pairs": 30,
+  "groups": {
+    "('guidance', 'silence')": 10,
+    "('limits', 'key')": 10,
+    "('guidance', 'key')": 10
+  },
+  "orders": {
+    "AB": 15,
+    "BA": 15
+  },
+  "source_pins": 371,
+  "warmup": {
+    "case_id": "D02",
+    "arm": "A",
+    "scored": false
+  },
+  "runtime": false,
+  "blocked_io": [],
+  "price_guard": "MISSING_ACKNOWLEDGED_BY_PREP"
+}
