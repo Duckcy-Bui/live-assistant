@@ -310,3 +310,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Đã đọc diff từccf20b923f6937993bd59014061a79b426db2a33 tới72cf3a2393d8e9e42ee87f598735c5cb6c2c9dc3, chỉ1file/4dòngthay, vẫn20dòng. Bước14/15ghimtênlogvàkiểmfilemớinhấttrênmáytrướckeo(tựchấm), đốichiếulocaltrướcdùng; bước17tắtUSBdebugging/bậtAutoBlockerkhôngphụthuộcQ6; bước18chỉQ6offlinecleanup. Hai góp ý frontend đã khép ở mức tài liệu, không suy runtime.
 - Đã báo lead bằngherdragentprompt. Không sửa filevoice, khôngchạylệnhtrongkịchbản/test/build/adb/API/GPU. HOLDAPItheolead00:11vẫncòn; tiếpchờlead, khôngtựmởAPIhoặcbậtQ6.
+
+## 2026-10-25T00:14:05+07:00 — Main mở băng, HOLD key kết thúc theo lead00:13
+
+- T5.40 đã xong; lead báo mở băng main và hết HOLD key/API. Chỉ thị này thay trạng thái HOLD ở các mục trước. QA được giao review c642561 (Q6 compat); frontend không nhận thay hoặc chạy trùng review.
+- Chưa có việc frontend mới: chờ lead. Không đọc key/API/thiết bị/ghiâmthật từ thông báo mở băng; GO/slot/Q6 riêng vẫn áp dụng. Kịch bản sáng72cf3a2 đã khép hai góp ý tài liệu, không có sửa tiếp đang dở.

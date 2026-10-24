@@ -1,6 +1,10 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-25T00:12:46+07:00 — Q6/W19 compat sửa c6425617, docs bdadba64;642CPU PASS. Kịch bản sáng72cf3a23 vẫn20dòng; giữ main/API HOLD theo lead.
+Cập nhật: 2026-10-25T00:14:15+07:00 — lead00:13 xác nhậnT5.40xong,mainMỞBĂNG/hếtHOLDkey; Q6compatc6425617 chờQAreview.
+
+## Điều phối hiện hành 2026-10-25T00:14:15+07:00
+
+Lead00:13 xác nhận T5.40 đã xong, main MỞ BĂNG, hết HOLD key; các mốc HOLD bên dưới chỉ là lịch sử. QA đã được giao review c6425617. Voice chờ verdict QA/route lead, giữ candidate sạch, không tự gộp/push hoặc gọi API; lần trả tiền tiếp theo vẫn cần GO/trần riêng. Q6 vẫn TẮT/chưa có owner đồng ý. Không chạy lại test khi mã chưa đổi.
 
 ## Checkpoint 2026-10-25T00:12:46+07:00: ghép Q6/W19 và docs sáng
 
