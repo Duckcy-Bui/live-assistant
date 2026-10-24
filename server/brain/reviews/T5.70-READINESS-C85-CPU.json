@@ -1,0 +1,71 @@
+{
+  "revision": "c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc",
+  "scope": "CPU metadata and fake tests; runtime readiness UNRUN",
+  "runtime_ready": null,
+  "gpu_compute_pids": null,
+  "live_entrypoint_enabled": false,
+  "tts_override": {
+    "engine": "vieneu_local",
+    "fallback": null,
+    "hedge_first_s": [],
+    "hedge_rest_s": []
+  },
+  "feature_override": {
+    "observe": false,
+    "memory": false,
+    "voice_commands": false
+  },
+  "pairs": 30,
+  "scored_turns": 60,
+  "prelude_turns": 8,
+  "warmup_turns": 1,
+  "local_tts": {
+    "engine": "vieneu_local",
+    "voice": "Ngọc Huyền",
+    "device": "cuda"
+  },
+  "metadata_inventory": [
+    {
+      "path": "/home/duckcy/.cache/la-voice-ttsr/venv-vieneu/bin/python",
+      "exists": true,
+      "file": true,
+      "directory": false
+    },
+    {
+      "path": "/home/duckcy/work/live-assistant/models",
+      "exists": true,
+      "file": false,
+      "directory": true
+    },
+    {
+      "path": "/home/duckcy/.cache/huggingface/hub/models--pnnbao-ump--VieNeu-TTS-v3-Turbo",
+      "exists": true,
+      "file": false,
+      "directory": true
+    }
+  ],
+  "distribution_directory_names": [
+    "torch-2.8.0.dist-info",
+    "transformers-5.20.2.dist-info",
+    "vieneu-3.8.3.dist-info"
+  ],
+  "config_sha256": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+  "config_unchanged": true,
+  "source_sha256": {
+    "server/voice/health.py": "6ab4c0acc426c181b55a03c8c27b99c0eeeb55a67f0bd4aba0cc7bcc336c5a84",
+    "server/voice/tts/vieneu_local.py": "6280673cb92efdbcab331a0cdd607e362a0e171bf8dda6b72249936790eeab66",
+    "server/brain/t570_startup.py": "47b728b56952ef24b18be7a433e0cbbfb8f3c8026ccd171e070e48c6e916005d",
+    "server/brain/t570_readiness.py": "2ea48c328601497175e8ad392f679ab1e0063d822379fb926531f9257d0ca90e",
+    "server/brain/t570_binding.py": "970ce88aba8308cf4c639e154afa9b4656bd7f9222051e6eae701a0b0a1807d7",
+    "server/brain/t570_environment.py": "70a87be523deb18b3d889c6e398215f52e1d0292dd5fc90a1f51373732778f32",
+    "server/brain/t570_entrypoint.py": "f8bc07bebae5119d450999f1d9ddd8d5a63e944adf4cd5a6fb86198d595a4dc4",
+    "server/voice/spike/t570_readiness_cpu.py": "f81d68d9faf50fc2204504c2683ee95da3d6ad020c292302e1064900f48f221f",
+    "server/voice/spike/t570_readiness_gpu.py": "ddd0ba5b6e9e0549ca1241ce7cab4a317da132deaae63e77e6b4c60bbbfd619a",
+    "server/voice/spike/t570_ready_guard.py": "79b1fa4fb58128c3e1f7e33bafb28829c62b83c0670fcb93cc3d08d16176696d",
+    "server/voice/spike/t570_ready_site/sitecustomize.py": "cb2555d135afb7e451e63678ca429a837b716c4b36d93cf2db10513d1b341f80",
+    "server/voice/tests/test_t570_readiness_smoke.py": "c4882df7720357edcff43a71a1a10f20053657d5211fc825dff87b981cbd07ed"
+  },
+  "pytest_exit_code": 0,
+  "elapsed_s": 9.557,
+  "blocked_attempts": []
+}

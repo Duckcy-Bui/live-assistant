@@ -1,0 +1,40 @@
+{
+  "worker": {
+    "exit_code": 0,
+    "denied_events": [
+      "socket.__new__",
+      "sqlite3.connect"
+    ],
+    "actual_network": 0,
+    "actual_ledger": 0
+  },
+  "broken_bootstrap": {
+    "exit_code": 78,
+    "body_ran": false
+  },
+  "cleanup": [
+    {
+      "case": "prepare_error",
+      "state": "BLOCKED",
+      "close_calls": 0
+    },
+    {
+      "case": "health_exception",
+      "state": "BLOCKED",
+      "close_calls": 1
+    },
+    {
+      "case": "socket_left",
+      "state": "BLOCKED_AUDIT_OR_SOCKET",
+      "close_calls": 1
+    }
+  ],
+  "verify_clean": {
+    "GPU_pid_present_exit": 2,
+    "listener_present_exit": 2,
+    "real_probes": 0
+  },
+  "cases": 7,
+  "scope": "CPU_FAKE_NO_GPU",
+  "pin": "c85af5ba"
+}
