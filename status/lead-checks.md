@@ -779,3 +779,4 @@
 - 10-24 11:05 frontend L-61: hook PC 5f0c6da ([app.usb_stt] tắt mặc định, app 186, smoke 142) + NSC 4f237dc; lead chốt usb_stt 8771, smoke-firefox mặc định đổi sang 8777.
 - 10-24 11:05 cron: A06 rút; qa còn review DEX 2b40693; brain → review bảo mật /stt PC d1a1601; po nghỉ.
 - 10-24 11:07 frontend 31a0869 (hook PC + smoke 8777, 16 ĐẠT); nối faf6525 trên la-android-a3-cap. voice GO GPU test /stt cục bộ.
+- 10-24 11:08 brain review /stt a023d7f: 2 P2 (giới hạn text theo ký tự thay vì byte; frame rỗng/flood không chặn) + thấp proto=true → voice sửa.
