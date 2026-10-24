@@ -51,6 +51,15 @@ class CauPhienTest {
         assertEquals("Đã dừng", CauPhien.nhan(het.copy(ngheThat = TrangThaiNghe.LOI)))
     }
 
+    @Test fun banThuTheoCoKeyVaKhongMangKey() {
+        val s0 = TrangThaiPhien()
+        assertEquals(CauPhien.BAN_THU, CauPhien.banThu(s0))
+        val s1 = s0.ap(SuKien.KeyDoi(true, "lak-1"))
+        assertEquals(CauPhien.BAN_THU_CO_KEY, CauPhien.banThu(s1))
+        assertEquals("lak-1", s1.nhanKey)
+        assertNull(s1.ap(SuKien.KeyDoi(false, "lak-1")).nhanKey)
+    }
+
     @Test fun cauBanThuTheoMuc61() {
         assertEquals("Đây là câu trả lời mẫu. Bản thử chưa nối model nên chưa xem nội dung bạn chia sẻ. " +
             "Bấm Hủy câu trả lời để ngừng đọc.", TraLoiMau.CAU)

@@ -100,6 +100,13 @@ object CauPhien {
     fun riengTu(s: TrangThaiPhien): String? = if (s.goi.ngheDuoc) null else "Nhận giọng trên máy chưa sẵn sàng."
 
     // Mục 6.1 (la-po 2ba3da2): bản A3 chưa nối model.
+    /** Chú thích ô Bản thử theo có key hay chưa (app vẫn chưa có INTERNET). */
+    fun banThu(s: TrangThaiPhien): String = if (s.coKey) BAN_THU_CO_KEY else BAN_THU
+
+    // NHÁP (chờ la-po): đã có key nhưng app chưa có quyền mạng.
+    const val BAN_THU_CO_KEY = "Bản nối thử đã có key nhưng chưa có quyền mạng nên câu hỏi bạn nói chưa được gửi tới dịch vụ " +
+        "trả lời. Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời."
+
     // Mục 6.3 (la-po f57613c): bản nối, thay BAN_THU 6.1 của APK mẫu abba1e4.
     const val BAN_THU = "Bản nối thử chưa có key và quyền mạng nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. " +
         "Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời."

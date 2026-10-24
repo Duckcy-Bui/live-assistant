@@ -50,6 +50,9 @@ data class TrangThaiPhien(
     val tienChuaRo: Boolean = false,
     /** Đã Dừng phiên nhưng client còn đọc nốt usage (shutdown chưa xong): chưa được báo "Đã dừng". */
     val donDep: Boolean = false,
+    /** Key dịch vụ trả lời đã lưu (Keystore) và nhãn phiên bản; không bao giờ mang key. */
+    val coKey: Boolean = false,
+    val nhanKey: String? = null,
 ) {
     val nghe: Nghe get() = when {
         phien != Phien.DANG_CHAY -> Nghe.TAT
@@ -93,6 +96,7 @@ sealed class SuKien {
     data class TienLuot(val luot: Int, val tien: TienYeuCau) : SuKien()
     object TienChuaRo : SuKien()
     data class DonDep(val dang: Boolean) : SuKien()
+    data class KeyDoi(val co: Boolean, val nhan: String?) : SuKien()
     object HuyTraLoi : SuKien()
     object NguoiDungNoiChen : SuKien()
     object ChiaSeBatDau : SuKien()           // service chụp đã chạy sau khi người dùng đồng ý trong hộp Android
@@ -126,6 +130,7 @@ fun TrangThaiPhien.ap(e: SuKien): TrangThaiPhien = when (e) {
     is SuKien.TienLuot -> if (e.luot == soLuot) copy(tienYeuCau = e.tien) else this
     SuKien.TienChuaRo -> copy(tienChuaRo = true)
     is SuKien.DonDep -> copy(donDep = e.dang)
+    is SuKien.KeyDoi -> copy(coKey = e.co, nhanKey = if (e.co) e.nhan else null)
     SuKien.HuyTraLoi -> if (dangTraLoi || luot == Luot.NOI_CHEN) copy(luot = Luot.CHO) else this
     SuKien.NguoiDungNoiChen -> if (noiChenDuoc && luot == Luot.NOI) copy(luot = Luot.NOI_CHEN) else this
     SuKien.ChiaSeBatDau -> copy(chiaSe = ChiaSe.CHUA_XAC_NHAN)

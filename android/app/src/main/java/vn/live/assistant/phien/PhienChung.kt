@@ -18,6 +18,8 @@ import kotlinx.coroutines.launch
 import vn.live.assistant.chup.ChupManHinhService
 import vn.live.assistant.chup.KhungNoi
 import vn.live.assistant.chup.TrangThai
+import vn.live.assistant.key.KeystoreAesGcm
+import vn.live.assistant.key.KhoKey
 import vn.live.assistant.brain.AndroidBrainClock
 import vn.live.assistant.brain.BudgetLedger
 import vn.live.assistant.brain.ShopMessagesClient
@@ -105,7 +107,9 @@ object PhienChung {
             val ledger = BudgetLedger(SqliteLedgerStore(app), AndroidBrainClock())
             NguonShop(
                 taoClient = {
-                    ShopMessagesClient(keyProvider = { throw IllegalStateException() },
+                    // Key giải mã ở luồng của client, chỉ sau khi đã giữ chỗ (client brain gọi keyProvider sau reserve).
+                    // Chưa có key / không giải mã được → key_unavailable, 0đ, chưa gửi.
+                    ShopMessagesClient(keyProvider = { khoKey(app).doc() ?: throw IllegalStateException() },
                         notice = { chayChinh { gui(SuKien.TienChuaRo) } })
                 },
                 ledger = ledger, hoSo = hoSo, gia = CauHinhTraLoi.GIA_HAIKU_55,
@@ -124,6 +128,18 @@ object PhienChung {
         }
     }
 
+    private var kho: KhoKey? = null
+
+    /** Kho key trong noBackupFilesDir, mã hoá bằng khoá Android Keystore (android-a3-go-request mục 2). */
+    @Synchronized fun khoKey(ctx: Context): KhoKey =
+        kho ?: KhoKey(ctx.applicationContext.noBackupFilesDir, KeystoreAesGcm()).also { kho = it }
+
+    /** Đọc lại có key + nhãn (không giải mã). Gọi ở onResume và sau màn key. */
+    fun capNhatKey(ctx: Context) {
+        val k = khoKey(ctx)
+        gui(SuKien.KeyDoi(k.coKey(), k.nhan()))
+    }
+
     fun gui(e: SuKien) {
         dieu?.gui(e) ?: run { _tt.value = _tt.value.ap(e) }
     }
@@ -133,6 +149,7 @@ object PhienChung {
         gui(SuKien.QuyenMic(ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED))
         gui(SuKien.QuyenThongBao(ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED))
         gui(SuKien.QuyenKhungNoi(KhungNoi.coQuyen(ctx)))
+        capNhatKey(ctx)
         if (!KhungNoi.coQuyen(ctx)) KhungNoi.an(ctx)
         gui(SuKien.KhungNoi(KhungNoi.dangHien))
     }

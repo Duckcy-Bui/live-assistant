@@ -59,6 +59,8 @@ import vn.live.assistant.chup.KhungNoi
 import vn.live.assistant.chup.TrangThai
 import vn.live.assistant.chup.dongSoDo
 import vn.live.assistant.giong.CauGoi
+import vn.live.assistant.key.CauKey
+import vn.live.assistant.key.KeyActivity
 import vn.live.assistant.giong.MayGoi
 import vn.live.assistant.phien.CauPhien
 import vn.live.assistant.phien.ChiaSe
@@ -217,9 +219,17 @@ fun ManHinhPhien() {
             }
         }
 
+        // Dịch vụ trả lời: key nhập một lần (KeyActivity), chỉ hiện nhãn phiên bản
+        Khoi(tieuDe = CauKey.O_DICH_VU) {
+            Text(if (s.coKey) CauKey.daCo(s.nhanKey) else CauKey.CHUA_CO, color = Chu, fontSize = 15.sp)
+            NutPhu(if (s.coKey) CauKey.NUT_NHAP_LAI else CauKey.NUT_NHAP) {
+                ctx.startActivity(Intent(ctx, KeyActivity::class.java))
+            }
+        }
+
         // Bản thử: lượt trả lời mẫu đọc bằng giọng Google trên máy (DocTheoDoan), không mạng. Lượt từ micro cũng nhận câu mẫu.
         Khoi(tieuDe = "Bản thử") {
-            Text(CauPhien.BAN_THU, color = Phu, fontSize = 13.sp)
+            Text(CauPhien.banThu(s), color = Phu, fontSize = 13.sp)
             OutlinedButton(
                 onClick = { PhienChung.gui(SuKien.CauHoi(CauPhien.CAU_HOI_MAU, mau = true)) },
                 enabled = s.phien == Phien.DANG_CHAY && !s.dangTraLoi && s.giong == true,
