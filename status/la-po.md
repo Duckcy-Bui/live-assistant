@@ -720,3 +720,5 @@
 - 2026-10-25T00:16:09+07:00 — BẮT ĐẦU lead00:16: điền kết quả cache T5.40 vào báo cáo sáng, tách ngày24 bị chặn0đ và ngày25 đã3POST, giữ finalization đang sửa; chỉ docs, không run/GET/đọc key.
 
 - 2026-10-25T00:17:21+07:00 — XONG morning-report25/10 vẫn31dòng (≤40): T5.40 ngày25 bắt đầu00:10:54,3POST16,93đ; ledger16,9284375/shop16,9325đ lệch0,024%; cache read2/3=2556/2531token; TTFT2,99/2,57/2,41s ghi rõ chữđầu không phải tiếngloa. Runner blocked_finalization do shop hiệu chỉnh giảm~0,96đ; lead chốt chính sách mới, brain đang sửa, GOđãthu hồi/mainmở. Lần24/10 chặn0POST/0đ giữ riêng; tổngtiềnđêm tới00:16=16,93đ, unknown/giữchỗ chưa tựđiền. Chưa commit/gửi owner; kiểm31dòng/NFC/diff/sốtheobàngiao, không test/API/GET/key/adb/GPU.
+
+- 2026-10-25T01:09:14+07:00 — BẮT ĐẦU lead01:08: rubric chất lượng T5.70 theo PRE-GO/nhómI, chấm mù từng cặp A/B, mất ý và ngưỡng18/20+10/10. Chỉ docs trên nhánh mới từda852044, không test/bench/API/GPU/adb/key.

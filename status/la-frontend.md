@@ -346,3 +346,5 @@
 - 2026-10-25T00:48:38+07:00 — QA80fa0b99c301472c9c343e22ea674f4b7de2a155 ĐẠT source/CPU giá/run_paths b75796c1: độc lập161PASS+157sub/30,77s +8probe/0,032s, audit[]. Helper audit hạn chế nestedcheckout/dir_fd đã ghi report; không blocker production. Cây sạch/CLI False; chờ brain sau P2, chưa gộp/chưa GO.
 
 - 2026-10-25T00:58:32+07:00 — Lead00:57 báo main da852044515e2cf963274215925a9aeaecd8b256 đã gộp settle đơn điệu + T570 giá/run_paths + reviews. Candidate b75796c1 được cherry-pick thành6719d5f2; đã đối chiếu5file cổng/parent/CLI/entry/plan trùng main, CLI False. Worktree sạch, lane hoàn tất/chờ việc, không test/API/runtime mới.
+
+- 2026-10-25T01:09:10+07:00 — Bắt đầu runbook A4 sáng ≤30dòng theo lead01:08; nhánh la-android-a4-runbook từ main bd07637d. Chỉ docs/spec/android-a4-runbook.md, đối chiếu source/--help offline, không build/adb/API/GPU.

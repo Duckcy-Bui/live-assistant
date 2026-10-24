@@ -469,3 +469,5 @@
 - 2026-10-25T00:50:13+07:00 START review độc lập c40092e/production808bc49 exposuremonotonic theo lead00:40, nhánh la-voice-review-usage-monotonic;9ca peer + kiểm no-poll/denied/duplicate/cap/ledgeractual, CPUonly, khôngAPI/key/GPU/main-code.
 
 - 2026-10-25T00:52:42+07:00 DONE reviewc40092e ĐẠT source/CPU theo lead00:40;2P2voice khép,khôngblockermới. Hashc04cf349a7ed8e0209e24338b51cd1b1c7fd5d8c nhánhla-voice-review-usage-monotonic. 13probePASS7,907s (9cũ+4mới/property16seed×24event);176PASS2769sub54,36s/audit[]. Không API/key/GPU/model/listener/main-code; khôngsuybilling/runtime/GO.
+
+- 2026-10-25T01:10:36+07:00 START chuẩn bị TTS/GPU T5.70 theo lead01:08, nhánh la-voice-t570-readiness nền bd07637d; chỉ source/CPU/metadata cache, lập docs slot/lệnh/readiness từng arm/VieNeu-only/feature isolation. Chưa nvidia-smi, model, GPU, key/API hoặc listener.
