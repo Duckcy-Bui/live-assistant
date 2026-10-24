@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-10-24T23:25:31+07:00",
+  "draft_crosscheck": {
+    "verdict": "PASS_DRAFT_NOT_AUTHORIZATION",
+    "head": "a869f7206d3bd8fe79cf5ab1131fe8cc6894fc13",
+    "plan_sha256": "60fdf141630d11c0e7926ed62c0360ff4b752943cc8a4042fe26dac4296e1182",
+    "go_sha256": "0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd",
+    "pricing_sha256": "7f6e79cb338bc5708b839c5dff16125e87f75a8b297b55fe0579c771429e8426",
+    "source_pins": 375,
+    "reserve_vnd": [
+      "19.64218750",
+      "19.64218750",
+      "19.500"
+    ],
+    "total_vnd": "58.78437500",
+    "slack_vnd": "1.21562500",
+    "day": "2026-10-24",
+    "key_path": "~/.config/shopaikey/live-assistant.key",
+    "ledger_mode": "ro",
+    "ledger_rows": 0,
+    "ledger_reserved_all": 0,
+    "ledger_accounted_vnd": "0",
+    "absent": {
+      "data/api-run-slot.json": true,
+      "server/brain/runtime-data/t5.40-cache.started.json": true,
+      "server/brain/t5.40-cache-probe.json": true
+    },
+    "go_published": false,
+    "go_revoked": false,
+    "blocked_attempts": [],
+    "http_client_constructions": 0,
+    "key_reads": 0,
+    "post_count": 0,
+    "physical_model_hitproof": false
+  },
+  "read_only_check_script_sha256": "c6dc79cc4fcc960b24ca007ce3ffd2cddc5dd8cf89771cea98bc0c57c8515da9",
+  "post_run_readback": {
+    "at": "2026-10-24T23:27:33+07:00",
+    "report_sha256": "b4fdbabd1431517638cc23a6bf14b81b13d5b7d8fe67262f8f7e3d8ba108b092",
+    "state": "blocked_pricing_changed",
+    "post_count": 0,
+    "live_pricing_sha256": "c945b7e2a2f82551797e8c2db89295420be0a38910d40938d7d2a8b1f74ab518",
+    "pinned_pricing_sha256": "7f6e79cb338bc5708b839c5dff16125e87f75a8b297b55fe0579c771429e8426",
+    "shop_before": null,
+    "shop_delta_vnd": null,
+    "ledger_vnd": null,
+    "cleanup": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false,
+      "provider_closed": true
+    },
+    "slot_released": true,
+    "ended_at": "2026-10-24T23:26:38.786572+07:00"
+  },
+  "retry_authorized": false,
+  "cache_hit_proven": false,
+  "reconciliation": "UNASSESSED"
+}
