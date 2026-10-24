@@ -1,0 +1,81 @@
+{
+  "source": "88ad6a3d8cafded320ead4d8bd542b3b1739d092",
+  "algorithm": "320x180 Rec601;1-fraction(absdiff>0.25)",
+  "threshold_proposal": {
+    "min_score": 0.9999,
+    "best_equals_expected": true,
+    "min_margin": 0.0001
+  },
+  "synthetic_only": true,
+  "comparisons": 2940,
+  "correct": 210,
+  "correct_accepted": 210,
+  "wrong": 2730,
+  "wrong_accepted": 0,
+  "correct_min_score": 1.0,
+  "correct_min_margin": 0.00019097222222219656,
+  "wrong_max_score": 0.9998090277777778,
+  "exceptions": [],
+  "closest_wrong": [
+    {
+      "w": 1280,
+      "h": 576,
+      "quality": 60,
+      "actual": "general-05",
+      "intended": "general-01",
+      "score": 0.9998090277777778,
+      "best": "general-05",
+      "best_score": 1.0,
+      "margin": 0.00019097222222219656,
+      "accepted": false
+    },
+    {
+      "w": 1280,
+      "h": 576,
+      "quality": 75,
+      "actual": "general-05",
+      "intended": "general-01",
+      "score": 0.9997916666666666,
+      "best": "general-05",
+      "best_score": 1.0,
+      "margin": 0.0002083333333333659,
+      "accepted": false
+    },
+    {
+      "w": 1280,
+      "h": 576,
+      "quality": 85,
+      "actual": "general-05",
+      "intended": "general-01",
+      "score": 0.9997916666666666,
+      "best": "general-05",
+      "best_score": 1.0,
+      "margin": 0.0002083333333333659,
+      "accepted": false
+    },
+    {
+      "w": 1280,
+      "h": 576,
+      "quality": 90,
+      "actual": "general-05",
+      "intended": "general-01",
+      "score": 0.9997916666666666,
+      "best": "general-05",
+      "best_score": 1.0,
+      "margin": 0.0002083333333333659,
+      "accepted": false
+    },
+    {
+      "w": 1280,
+      "h": 576,
+      "quality": 95,
+      "actual": "general-05",
+      "intended": "general-01",
+      "score": 0.9997916666666666,
+      "best": "general-05",
+      "best_score": 1.0,
+      "margin": 0.0002083333333333659,
+      "accepted": false
+    }
+  ]
+}

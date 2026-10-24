@@ -1,0 +1,19 @@
+{
+  "synthetic_only": true,
+  "cases": 84,
+  "correct_best": 83,
+  "accepted": 54,
+  "wrong_accepted": [],
+  "wrong_best": [
+    {
+      "actual": "general-05",
+      "offset_pixels": -2,
+      "best": "general-01",
+      "score": 0.9851736111111111,
+      "correct_score": 0.985,
+      "gap": 0.00017361111111113825,
+      "gate": false
+    }
+  ],
+  "rejected_correct": 29
+}
