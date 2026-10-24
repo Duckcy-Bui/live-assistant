@@ -293,3 +293,20 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Main đóng băng tại `c8f6bf2` cho T5.40, dự kiến khoảng00:00–00:30; chỉ lead báo mở băng mới thay trạng thái, không tự hết HOLD theo đồng hồ. Có việc thì làm trên nhánh riêng, không gộp/commit cây chính. File điều phối của mình tiếp tục ghi ở cây chính, để lead commit sau.
 - Phiên này chỉ ghi nhận chỉ thị, không sửa code/test/build/API/GPU/A06 hoặc bật cờ ghi âm. App6033e62b đã có reviewvoice9e724f2f ĐẠT source/JVM; không suy thành quyền chạy thiết bị hoặc ownerQ6. Bước tiếp chờ lead giao việc/báo mở băng; không tự chạy lại lệnh test từ các mục cũ.
+
+## 2026-10-25T00:09:37+07:00 — Review kịch bản sáng ccf20b9, đã báo 2 chỗ cần sửa
+
+- Lead00:08 giao chỉ đọc app trong `ccf20b923f6937993bd59014061a79b426db2a33:docs/spike/android-stt-usb-sang-20261025.md`; đối chiếu nguồn main `e45601112f88699bae874306ff0b35f716031f83`, không chạy lệnh build/adb trong tài liệu. Đã gửi đúng hai finding cho voice+lead bằng herdr agent prompt, không sửa filevoice.
+- Finding1 (dòng16–17/bước14–15): ghi tên cap-30-YYYYMMDD-HHMMSS.jsonl từ nhật ký A2 của đúng lượt, đối chiếu tên file kéo về trước chấm/báo. A2Activity184/195–204 chỉ ghi JSONL lúc bài xong và hiện tên; cap-thu.sh24–30 lấy ls-t/head1, không kiểm run; nếu chưa có file mới có thể nhầm kết quả cũ. Đây là kiểm tên file/quy trình, không đọc dữ liệu owner.
+- Finding2 (dòng20/bước18): tắt USB debugging/bật Auto Blocker đang trong câu Nếu đã lưuQ6; tách thành thao tác áp dụng mọi lượt, có thể ghép vào bước17. Không thay quyền ghi âm/Q6 hoặc cấp slot.
+- Tiếp chờ voice sửa/lead giao việc; chưa re-review bản mới, không commit/code/test/build/adb/API/GPU. Trạng thái main do lead quyết; việc đọc main không tự mở HOLD.
+
+## 2026-10-25T00:11:31+07:00 — HOLD API T5.40
+
+- Lead00:11 báo T5.40 đang chạy từ00:10:54 bằng key Live Assistant. Không dùng/đọc key, ShopAIKey hoặc gọi API (kể cả GET) tới khi lead báo xong; không tự suy hết HOLD theo giờ.
+- Phiên này chỉ ghi điều phối, không probe/test/build/runtime. Bước tiếp chờ lead; review kịch bản sáng đã gửi voice+lead hai finding ở mục trước, chưa có bản sửa để kiểm lại.
+
+## 2026-10-25T00:12:32+07:00 — Khép hai góp ý docs sáng trên72cf3a2
+
+- Đã đọc diff từccf20b923f6937993bd59014061a79b426db2a33 tới72cf3a2393d8e9e42ee87f598735c5cb6c2c9dc3, chỉ1file/4dòngthay, vẫn20dòng. Bước14/15ghimtênlogvàkiểmfilemớinhấttrênmáytrướckeo(tựchấm), đốichiếulocaltrướcdùng; bước17tắtUSBdebugging/bậtAutoBlockerkhôngphụthuộcQ6; bước18chỉQ6offlinecleanup. Hai góp ý frontend đã khép ở mức tài liệu, không suy runtime.
+- Đã báo lead bằngherdragentprompt. Không sửa filevoice, khôngchạylệnhtrongkịchbản/test/build/adb/API/GPU. HOLDAPItheolead00:11vẫncòn; tiếpchờlead, khôngtựmởAPIhoặcbậtQ6.

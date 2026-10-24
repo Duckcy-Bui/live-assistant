@@ -863,3 +863,9 @@ T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b
 - 10-24 23:48 main 6a552fe5: cổng giá ngữ nghĩa 9e9ad87/655140c + QA 93be5c0 (brain 599/tests 800). Kế hoạch: ĐÓNG BĂNG main từ 00:00 25/10; brain lập plan/GO T5.40 ngày 25/10 trên HEAD đó.
 - 10-24 23:48 MAIN ĐÓNG BĂNG tại c8f6bf2 cho T5.40 ngày 25/10 (không commit tới khi run + đối soát xong).
 - 10-24 23:49 T5.40: CLI chưa có --output/--fence (mặc định trỏ đường 24 đã tồn tại) → brain commit nhỏ, QA review, lead gộp + freeze HEAD mới (tạm mở băng cho commit này).
+- 10-25 00:07 MAIN ĐÓNG BĂNG tại e456011 (T5.40 ngày 25/10; 243d6b8 + QA 8afc8ba). Q6 chuỗi ĐẠT review nhưng ghép làm đỏ test W19 review (owner None) → voice sửa, gộp sau run.
+- 10-25 00:07 cron (không commit, freeze): A06 rút; brain lập plan T5.40 25/10; voice sửa Q6 test.
+- 10-25 00:10:24 lead ký GO T5.40 ngày 25/10 (QA 00:1x kiểm chéo ĐẠT; HEAD e456011; trần 60đ, 3 POST; team ngày 25 đã dùng 0đ):
+T5.40 GO-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d
+- 10-25 00:13:49 T5.40 25/10 xong: 3 POST HTTP200, cache read lần 2/3 = 2556/2531 token, TTFT 2,99/2,57/2,41 s; runner dừng blocked_finalization (ValueError pha usage +30 s; cổng shop_excess +0 thấy 17,888đ). Lead đối soát độc lập: usage 21:43:33 = 99,9874 cents → 00:13:29 = 100,5084 cents ⇒ 16,9325đ vs ledger 16,9284375đ (lệch 0,024%) — KHỚP. Mở băng main, hết HOLD key.
+T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d

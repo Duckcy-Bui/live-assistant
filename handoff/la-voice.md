@@ -1,6 +1,14 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-24T23:54:39+07:00 — Q6 cf3e793d ĐẠT source/CPU, haiP2 đã khép bởi23868e30; kịch bản sángccf20b92 đủ20dòng; giữfreeze/cờTẮT.
+Cập nhật: 2026-10-25T00:12:46+07:00 — Q6/W19 compat sửa c6425617, docs bdadba64;642CPU PASS. Kịch bản sáng72cf3a23 vẫn20dòng; giữ main/API HOLD theo lead.
+
+## Checkpoint 2026-10-25T00:12:46+07:00: ghép Q6/W19 và docs sáng
+
+- Lead00:07 giao sửa Q6 ghép làm đỏ testW19 _Phien(None,None); nhánh/worktree **la-voice-q6-w19-compat** từcf3e793d9e1d601cb650a0c51580766c896ecbd9, HEAD **bdadba646444f0bd2dede5e0ef6f31282feacab3**. Sourcefix **c64256173b16cbdb2eaa41112202089696785a8e** thay1dòng profile=None (gánlườiởdoi_ho_so sauhello,trướcaudio); khôngsửatestW19/guard/wire. bdadba64 chỉdocsghirõVADONNXCPU, khôngamendhashđãtạo. Report `server/voice/reviews/Q6-W19-OWNER-COMPAT.md`.
+- Tái hiện chính testW19 trước sửa FAIL1/0,26s AttributeError owner.default_profile. Sau sửa chạy `CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/brain/reviews server/voice/tests`: **642passed,4deselected,127,93s**. Cả2suite trên nềncf3e793d, fixtureW19giữ nguyên; khôngGPU/Whisperthật/TTSthật/key/API/âmowner/A06. CóVADONNXCPU/fixture trongsuite. Đãbáolead sourcehash, chờgộpsaurun.
+- Frontend00:09 reviewdocsccf20b9có2điểm: ghimđúngfilelượt, vệsinhA06khôngphụthuộcQ6. Đãsửa **72cf3a2393d8e9e42ee87f598735c5cb6c2c9dc3** trênla-voice-cap-sang sauccf20b92, vẫn20dòng. Ghi tênfiletừlogQuacápđúnglượt; trướckeokiểmfilemớinhấttrênmáykhớp(vìkeotựchấm), saukéocònphảiđốichiếutênlocaltrướcdùngbảnchấm/báo. Owner tắtUSBdebugging/bậtAutoBlockerởbướckếtthúcchung, cảQ6tắt. Đãgửifrontendkiểm+lead; khôngbuild/ADB/testmáy/API/GPU.
+- **HOLD hiện hành:** lead00:07 mainđóngbănge456011 choT5.40; lead00:11 xácnhậnrunbắtđầu00:10:54, cấmmọidùngkey/ShopAIKey/API tới khi leadbáoxong. Không tựnới theo00:30/ngàymới/GOcũ. Voice khônggộp/push/khởiđộngruntime, cờQ6vẫnTẮT/chưaownerđồngý. KhôngcònprocesscủalượtCPU.
+- Bước tiếp: leadpickc6425617 (source+report) rồibdadba64(docsscope) sauHOLD; docs72cf3a23 thayccf20b92 ởnhánhsáng. Nhậnreviewnếu có, khôngtestlạikhimãkhôngđổi. GiữcheckpointQ6cf3reviewĐẠT23868e30 vàP2loadeb524815ĐẠT3b3727e3ởbêndưới làm lịch sử.
 
 ## Checkpoint Codex 2026-10-24T23:12:13+07:00
 
