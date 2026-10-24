@@ -698,3 +698,7 @@
 - 2026-10-24T22:27:58+07:00 — BẮT ĐẦU lead22:27: nháp5 câu owner25/10, tối đa20 dòng, đề xuất+tiền+rủi ro từng câu; không gửi owner, không tự GO.
 
 - 2026-10-24T22:30:51+07:00 — XONG status/owner-questions-20261025.md cây chính,19 dòng, chưa gửi owner/không commit: A4≤1000đ/15ca (ảnh15/15 đã đạt22:26, còn cáp/giọng thật/APK cuối), cache3POST≤60đ, A/B69lượt≤1500đ/≤750mỗi nhánh, đề xuất giữ stt_hint tắt và đo tải0đ trước xét bật shared_lock. Tổng3quỹ≤2560đ trong team20k cần lead kiểm số dư+GO riêng. Nguồn lead-checks22:19/22:26, GO1f4f240, after-g2-plan, QA449d892 và docsce76dcdd. Đã kiểm19dòng/NFC/đủ5rủi ro; không test/build/API/GET/adb/GPU/key. A06 đang do voice giữ theo lead, không đụng.
+
+- 2026-10-24T22:57:32+07:00 — BẮT ĐẦU lead22:57: khung báo cáo sáng25/10,≤40dòng, sourcelead-checks; phần đêm để lead điền, không gửi owner/không chạy live.
+
+- 2026-10-24T22:59:04+07:00 — XONG status/morning-report-20261025.md cây chính,30 dòng, không commit. Đủ tối24/10: A3 L-62/7request28,46đ/compareBLOCKED; ảnhA4 15/15; cáp12,1% chưa đạt≤10%; GUID/bắt tay; maina4a32632/997188a; voice/frontend chuyểnCodex. Bảng đêm W19/từ kỹ thuật/GPU/cache/A-B/tiền để trống. Mục owner A4/A06,đọc30cáp,câu hỏi25/10. KiểmNFC/30dòng/bảng/link; không test/API/GET/key/adb/GPU. Chưa gửi owner; chưa chèn tin Herdr vì ô nhập lead đang có chữ, giữ báo cáo để lead dùng.

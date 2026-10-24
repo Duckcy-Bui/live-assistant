@@ -531,3 +531,8 @@ Worktree .worktrees/la-brain-review-ws-handshake, không test đang chạy; scra
 Worktree la-brain-review-ws-handshake-fixed; không test đang chạy, bản chép fixture tạm đã bỏ, scratchlog/buildcache giữ. Chờ lead ghép/GO thiết bị riêng.
 
 - 2026-10-24T22:54:55+07:00 START T5.40 bước(a) theo lead22:53: la-brain-t540-enable-cli từmain b980f669, chỉmở cờCLI vẫnGOJSON/SHA/giá/quỹ/slot. TestCPUfake/auditkey-socket. Bước(b) GETsnapshot/plan/preflight chờQAĐẠT+leadgộp; bước(c)POST chờđúng GO T5.40 <sha>. ChưaGET/key/ledgerthật/GPU/adb.
+
+- 2026-10-24T22:56:16+07:00 WAIT T5.40 bước(a) xong cd5db7b904283f8a371e3ed3d35a1bb06711cbf5 (la-brain-t540-enable-cli, nhánh đã tạo22:53 từb980f669 trước tinmaina4a32632). Chỉ production t540_guards LIVE_PROBE_ENABLED=True; GOJSON/SHA/giá/quỹ/slot/drain không đổi. 39test+47sub PASS6,10s, audit cấmkeythật/socket blocked_attempts=[]; thêm7negative nonMock GO thiếu/chưa công bố/thu hồi/đổi byte/sai plan/ngày/cap61 đều chặn trước ledger/key/HTTP. Closedtests épFalse, enabledtests dùngcờproduction. Docs server/brain/T5.40-CLI-ENABLE.md. Nhờ QA review trước gộp. Chưa GETsnapshot/plan thật/preflight/key/ledgerthật/POST; bước(b) chờQAĐẠT+leadgộp, bước(c)chờ GO T5.40 <sha>. Nhánh mới tiếp theo sẽ từa4a32632 hoặcmainmới hơn.
+Worktree .worktrees/la-brain-t540-enable-cli, scratch audit/log chưa track; không test đang chạy. Không tựmerge/cherry-pickmain hay mở API.
+
+- 2026-10-24T22:58:34+07:00 START T5.70 việc6 theo lead22:57: nhánh la-brain-t570-pre-go từa4a32632, rà runner/CLI/69lượt35-34/cap1500-750/giáGOslot/đo3,5s/chất lượng. Chỉsource+docs/kiểm planoffline, khôngGET/POST/key/ledgerthật/GPU/worker/listener.

@@ -512,3 +512,5 @@
 - 2026-10-24T22:50:07+07:00 DONE review APK A4 kết luận997188a ĐẠT source/JVM: e2471726237de9861d79cf095c1e48e252864dc8,301cleanPASS44s/lint0+9/APK7d288a6d khớp;3QA JVM7s+3Python0,02s. Không API/adb/A06/GPU. Tool CLI vẫn JSON chuẩn hoá, chưa import logcat thô; callback chưa âm thật. Đã gửi lead/frontend/voice.
 
 - 2026-10-24T22:50:26+07:00 Đính chính gửi tin: lead và voice đã nhận e2471726; Herdr trả agent_not_ready cho la-frontend (không còn active named agent), nên CHƯA gửi được frontend. Không tự retry/đọc pane khác; đã nhờ lead chuyển.
+
+- 2026-10-24T22:56:37+07:00 START review ưu tiên cd5db7b mởCLI T5.40, offline fake/audit. Nhánh QA mới la-qa-a4-next-a4a32632 từ đúng maina4a32632; giữ nhánh review/tool cũ. Không GET/POST/key thật.
