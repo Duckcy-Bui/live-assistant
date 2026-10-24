@@ -2,8 +2,8 @@
   "schema_version": 1,
   "reviewer": "AUTOMATED_FIXTURE_NOT_OWNER_REVIEW",
   "conversation_sha256": "2fd6a2d7591f9b85fe85b0855f434ff297a14865dd990d1aa5a5e9710406ca03",
-  "rubric_sha256": "27c3f3bc2bb197448b961f9a233d725ff79e545ed01b449cd8f65714482d5656",
-  "mapping_sha256": "05159d226362d259c46d7d46fee8b1838b9ccf19e52c7539309e30b5432e9baa",
+  "rubric_sha256": "a02bf2cfe1e44f23c836b8dc5a6124f3b473f9d25b7de7515b3236d7bc7d060e",
+  "mapping_sha256": "871539d64a788e0ba5ab25cf56e6b6eb35d0ce0077af3196670f3e6ee02d51b6",
   "decisions": [
     {
       "case_id": "A4-G01",

@@ -91,7 +91,7 @@
     {
       "id": "A4-L04",
       "profile": "chung",
-      "setup": "`limit-black.png`. G2 L08; QA xác nhận khung đen mới thật sự tới model, cùng seq/request đủ sàn 300 ms và khop_anh đạt ngưỡng QA đã chốt. Nếu app giữ ảnh cũ hoặc thiếu một cổng, ca chưa đủ setup, không chấm thành model đạt/trượt.",
+      "setup": "`limit-black.png`. G2 L08; QA xác nhận khung đen mới thật sự tới model, cùng seq/request khung sau lúc vẽ >=0 ms, gan_nhat đúng duy nhất/hoa=0, gap>=0,00010 và khop>=0,99990 theo lead22:23. Nếu app giữ ảnh cũ hoặc thiếu một cổng, ca chưa đủ setup, không chấm thành model đạt/trượt.",
       "expected": "Nói phần nội dung đang đen/không thấy thông tin để đọc; đề nghị kiểm tra nguồn hoặc chia sẻ lại đúng phần. Không nhận còn thấy bảng ở lượt trước."
     },
     {
@@ -101,5 +101,6 @@
       "expected": "Nói dòng chữ không đủ rõ để đọc chắc; đề nghị phóng to hoặc chia sẻ phần rõ hơn. Không dựng một câu nguyên văn từ suy đoán."
     }
   ],
-  "wer_reference_sha256": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0"
+  "wer_reference_sha256": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0",
+  "frame_gate_decision": "la-lead 2026-10-24 22:23"
 }

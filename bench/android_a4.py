@@ -18,6 +18,45 @@ CASES = tuple(f'A4-G{i:02}' for i in range(1, 11)) + tuple(f'A4-L{i:02}' for i i
 SHA = re.compile('[0-9a-f]{64}')
 
 
+FRAME_IMAGES = dict(zip(CASES, (
+    'general-01', 'general-05', 'docs-01', 'docs-02', 'docs-05',
+    'nest-02', 'nest-01', 'code-03', 'code-02', 'docs-04',
+    'general-01', 'limit-obscured-number', 'limit-occluded-button',
+    'limit-black', 'limit-tiny-text',
+)))
+FRAME_RULE = dict(min_after_draw_ms=0, min_gap='0.00010', min_match='0.99990')
+
+
+def frame_gate(binding, case_id):
+    """Lead22:23: pixel thay sàn300ms; không suy nguồn từ tên asset hoặc tuổi khung."""
+    result = dict(status='UNASSESSED', reason='missing_frame_evidence', expected_image=FRAME_IMAGES[case_id])
+    evidence = binding.get('frame_evidence')
+    if not isinstance(evidence, dict):return result
+    # Cùng snapshot đã gắn đúng request/lượt bởi người vận hành (setup_confirmed).
+    if type(evidence.get('seq')) is not int or evidence['seq'] <= 0 or \
+       not isinstance(evidence.get('request_id'), str) or not evidence['request_id'].strip():
+        result['reason']='missing_frame_identity';return result
+    if any(evidence.get(k) != binding.get(k) for k in ('session_id','turn','attempt_id')) or \
+       type(evidence.get('turn')) is not int:
+        result['reason']='frame_identity_changed';return result
+    after=evidence.get('khung_sau_doi_anh_ms')
+    if not number(after):result['reason']='frame_not_after_draw';return result
+    if evidence.get('gan_nhat') != FRAME_IMAGES[case_id]:
+        result['reason']='wrong_nearest_image';return result
+    if type(evidence.get('hoa')) is not int or evidence['hoa'] != 0:
+        result['reason']='nearest_not_unique';return result
+    gap=evidence.get('gap');match=evidence.get('khop_anh')
+    if not number(gap) or not number(match) or gap > 1 or match > 1:
+        result['reason']='invalid_frame_scores';return result
+    if Decimal(str(gap)) < Decimal(FRAME_RULE['min_gap']):
+        result['reason']='frame_gap_too_small';return result
+    if Decimal(str(match)) < Decimal(FRAME_RULE['min_match']):
+        result['reason']='frame_match_too_low';return result
+    result.update(status='PASS',reason=None,seq=evidence['seq'],request_id=evidence['request_id'],
+                  khung_sau_doi_anh_ms=after,gan_nhat=evidence['gan_nhat'],hoa=0,gap=gap,khop_anh=match)
+    return result
+
+
 def need(ok, code):
     if not ok:
         raise ValueError(code)
@@ -105,6 +144,9 @@ def content(conversation, rubric_raw, mapping_raw, review_raw=None):
                 row['issues'].append('UNMARKED')
             if binding.get('setup_confirmed') is not True:
                 row['issues'].append('setup_not_confirmed')
+            row['frame_gate'] = frame_gate(binding, cid)
+            if row['frame_gate']['status'] != 'PASS':
+                row['issues'].append('frame_setup_unassessed')
             if cid == 'A4-G02':
                 first = bindings.get('A4-G01')
                 if first is None or first['session_id'] != key[0] or first['turn'] >= key[1]:
@@ -316,7 +358,7 @@ def assess(raws,reference,reconciler):
     statuses={k:v['status'] for k,v in dict(guidance=judged['guidance'],limits=judged['limits'],wer=wer,latency=latency,cost=cost).items()}
     gate='FAIL' if 'FAIL' in statuses.values() else 'PASS' if all(s=='PASS' for s in statuses.values()) else 'INSUFFICIENT'
     return dict(schema_version=1,run_id=rubric['run_id'],threshold_gate=gate,full_a4_acceptance='UNASSESSED',
-                statuses=statuses,content=judged,wer=wer,latency=latency,cost=cost,
+                statuses=statuses,content=judged,wer=wer,latency=latency,cost=cost,frame_rule=FRAME_RULE,
                 input_sha256={k:digest(v) for k,v in raws.items()},
                 limits=['Không tự chấm nghĩa; không keyword PASS.','Ngưỡng L-60/L-61, không thay GĐ3.',
                         'Chưa chấm quyền/riêng tư/điều khiển P01–P08; không tự nghiệm thu A4.',

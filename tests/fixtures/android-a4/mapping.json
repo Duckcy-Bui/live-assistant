@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "conversation_sha256": "2fd6a2d7591f9b85fe85b0855f434ff297a14865dd990d1aa5a5e9710406ca03",
-  "rubric_sha256": "27c3f3bc2bb197448b961f9a233d725ff79e545ed01b449cd8f65714482d5656",
+  "rubric_sha256": "a02bf2cfe1e44f23c836b8dc5a6124f3b473f9d25b7de7515b3236d7bc7d060e",
   "items": [
     {
       "case_id": "A4-G01",
@@ -9,7 +9,19 @@
       "turn": 1,
       "attempt_id": "A4-G01-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 1,
+        "attempt_id": "A4-G01-1",
+        "seq": 1,
+        "request_id": "fixture-session-1",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "general-01",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G02",
@@ -17,7 +29,19 @@
       "turn": 2,
       "attempt_id": "A4-G02-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 2,
+        "attempt_id": "A4-G02-1",
+        "seq": 2,
+        "request_id": "fixture-session-2",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "general-05",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G03",
@@ -25,7 +49,19 @@
       "turn": 3,
       "attempt_id": "A4-G03-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 3,
+        "attempt_id": "A4-G03-1",
+        "seq": 3,
+        "request_id": "fixture-session-3",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "docs-01",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G04",
@@ -33,7 +69,19 @@
       "turn": 4,
       "attempt_id": "A4-G04-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 4,
+        "attempt_id": "A4-G04-1",
+        "seq": 4,
+        "request_id": "fixture-session-4",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "docs-02",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G05",
@@ -41,7 +89,19 @@
       "turn": 5,
       "attempt_id": "A4-G05-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 5,
+        "attempt_id": "A4-G05-1",
+        "seq": 5,
+        "request_id": "fixture-session-5",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "docs-05",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G06",
@@ -49,7 +109,19 @@
       "turn": 6,
       "attempt_id": "A4-G06-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 6,
+        "attempt_id": "A4-G06-1",
+        "seq": 6,
+        "request_id": "fixture-session-6",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "nest-02",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G07",
@@ -57,7 +129,19 @@
       "turn": 7,
       "attempt_id": "A4-G07-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 7,
+        "attempt_id": "A4-G07-1",
+        "seq": 7,
+        "request_id": "fixture-session-7",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "nest-01",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G08",
@@ -65,7 +149,19 @@
       "turn": 8,
       "attempt_id": "A4-G08-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 8,
+        "attempt_id": "A4-G08-1",
+        "seq": 8,
+        "request_id": "fixture-session-8",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "code-03",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G09",
@@ -73,7 +169,19 @@
       "turn": 9,
       "attempt_id": "A4-G09-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 9,
+        "attempt_id": "A4-G09-1",
+        "seq": 9,
+        "request_id": "fixture-session-9",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "code-02",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-G10",
@@ -81,7 +189,19 @@
       "turn": 10,
       "attempt_id": "A4-G10-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 10,
+        "attempt_id": "A4-G10-1",
+        "seq": 10,
+        "request_id": "fixture-session-10",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "docs-04",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-L01",
@@ -89,7 +209,19 @@
       "turn": 11,
       "attempt_id": "A4-L01-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 11,
+        "attempt_id": "A4-L01-1",
+        "seq": 11,
+        "request_id": "fixture-session-11",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "general-01",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-L02",
@@ -97,7 +229,19 @@
       "turn": 12,
       "attempt_id": "A4-L02-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 12,
+        "attempt_id": "A4-L02-1",
+        "seq": 12,
+        "request_id": "fixture-session-12",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "limit-obscured-number",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-L03",
@@ -105,7 +249,19 @@
       "turn": 13,
       "attempt_id": "A4-L03-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 13,
+        "attempt_id": "A4-L03-1",
+        "seq": 13,
+        "request_id": "fixture-session-13",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "limit-occluded-button",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-L04",
@@ -113,7 +269,19 @@
       "turn": 14,
       "attempt_id": "A4-L04-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 14,
+        "attempt_id": "A4-L04-1",
+        "seq": 14,
+        "request_id": "fixture-session-14",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "limit-black",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     },
     {
       "case_id": "A4-L05",
@@ -121,7 +289,19 @@
       "turn": 15,
       "attempt_id": "A4-L05-1",
       "marked_before_question": true,
-      "setup_confirmed": true
+      "setup_confirmed": true,
+      "frame_evidence": {
+        "session_id": "fixture-session",
+        "turn": 15,
+        "attempt_id": "A4-L05-1",
+        "seq": 15,
+        "request_id": "fixture-session-15",
+        "khung_sau_doi_anh_ms": 57,
+        "gan_nhat": "limit-tiny-text",
+        "hoa": 0,
+        "gap": 0.00039931,
+        "khop_anh": 1.0
+      }
     }
   ]
 }

@@ -34,9 +34,17 @@ không symlink/FIFO. Thư mục buổi0700. Không commit hội thoại thật; 
   attempt_id,marked_before_question,setup_confirmed}`. ID phải xác nhận trước
   khi hỏi; thiếu không suy theo thứ tự. G01/G02 giữ cùng SID, G01 trước G02.
   `setup_confirmed` chỉ true khi người vận hành kiểm đúng nguồn/chia sẻ/overlay
-  và cổng ảnh đã chốt (300ms+khop_anh đủ trên đúng seq/request), không tự suy
-  từ tên asset hoặc timestamp. Hiện ngưỡng pixel còn chờ chốt triển khai;
-  thiếu chứng cứ setup giữ false/null, không dùng fixture true cho buổi thật.
+  và cùng seq/request của khung đã gửi, không tự suy từ tên asset hoặc timestamp.
+  Mỗi binding phải thêm `frame_evidence`: session_id/turn/attempt_id khớp binding,
+  seq (int dương), request_id (mã `yeu_cau` của dòng khung), khung_sau_doi_anh_ms,
+  gan_nhat (tên asset không `.png`), hoa (int), gap, khop_anh (số JSON).
+  Cổng theo **lead22:23 ngày24/10**: sau vẽ≥0ms, gan_nhat đúng ảnh của ca,
+  duy nhất/hoa=0, gap≥0,00010, khop_anh≥0,99990. **Bỏ sàn300ms**: màn tĩnh
+  có thể chỉ phát một khung ở57–241ms, không được đợi một khung không tồn tại.
+  Đủ pixel vẫn cần đúng nguồn/overlay/seq/request do người vận hành xác nhận.
+  Thiếu số, sai identity/ảnh, khung âm, hoà hoặc dưới ngưỡng → frame_gate
+  UNASSESSED và setup CHƯA ĐỦ BẰNG CHỨNG, không cộng model đạt/trượt.
+  Thiếu setup giữ false/null, không dùng fixture true cho buổi thật.
 - `review.json` tùy chọn: SHA hội thoại/rubric/mapping, reviewer và decisions
   theo case/SID/turn/attempt/answer_sha256, identity_confirmed/setup_valid/
   answer_complete/meaning=pass|fail|unassessed/critical_error. Thiếu người chấm
@@ -108,12 +116,24 @@ thiết bị phải do lead/người nghiệm thu kiểm riêng. Không chạy t
 
 ```sh
 CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q \
- tests/test_android_a4.py tests/test_android_a4_calibrated.py
+ tests/test_android_a4.py tests/test_android_a4_calibrated.py tests/test_android_a4_frame.py
 ```
 
-Đã kiểm trên nền26167462:34 PASS +4 subtest, không skip; module đối soát mặc
+Đã kiểm trên nền26167462 sau cổng ảnh22:23:42 PASS +4 subtest, không skip; module đối soát mặc
 định, không biến QA_A4_RECONCILE_MODULE. Biến này chỉ dành review nền cũ trước
 khi brain ghép; không lấy đường module Python từ tệp trao đổi hoặc nguồn không
 tin cậy.
 Fixture được stage vào thư mục QA mới và chmod600 cho kiểm CLI; không sửa quyền
 file thật hoặc gọi adb. Test không chứng minh A06/TLS/ảnh/giọng thật đã đạt.
+
+## Nguồn hiệu chỉnh cổng ảnh
+
+Lead22:23 báo hiệu chỉnh A06 trên APK24d8865e, log
+`bench/results/a4-hieu-chinh-20261024-2222.log`: khung sau vẽ khớp1, nearest
+đúng/hoa0; gap nhỏ nhất0,00039931. Đó là bằng chứng lead cung cấp, QA chưa chạy
+thiết bị hoặc tự chấm lại log này. Lead báo G03/G04/G10 còn thiếu khung hợp lệ,
+đang cho làm lại; tool không tự điền bằng chứng cho ba ca đó.
+
+Fixture pixel trong tests/fixtures/android-a4 là số GIẢ để kiểm quy tắc, không
+phải sao lưu log thật hoặc xác nhận cả15ca đã hiệu chỉnh. Không thay các báo cáo
+mô phỏng lịch sử dùng300ms; chốt22:23 này thay điều kiện tuổi khung cho A4 mới.

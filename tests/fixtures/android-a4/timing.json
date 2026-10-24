@@ -2,7 +2,7 @@
   "schema_version": 1,
   "device_id": "FAKE-A06",
   "android_apk_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "mapping_sha256": "05159d226362d259c46d7d46fee8b1838b9ccf19e52c7539309e30b5432e9baa",
+  "mapping_sha256": "871539d64a788e0ba5ab25cf56e6b6eb35d0ce0077af3196670f3e6ee02d51b6",
   "records": [
     {
       "case_id": "A4-G01",
