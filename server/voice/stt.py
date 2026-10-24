@@ -65,6 +65,7 @@ class SttResult:
     no_speech_prob: float
     compression_ratio: float
     rejected: Reject | None = None
+    lock_wait_ms: int = 0           # chờ khoá STT chung (SttConfig.shared_lock); 0 khi tắt
 
 
 @dataclass
@@ -163,6 +164,19 @@ def preload_cuda_libs() -> None:
 
 _models: dict[tuple, object] = {}
 _models_lock = threading.Lock()
+# SttConfig.shared_lock: khoá chung cho MỌI lần gọi model trong tiến trình (hai VoiceSession trang PC + điện thoại /stt).
+# Thay bằng khoá mới khi nạp lại model (T5.18), để một lần Whisper treo giữ khoá cũ không làm kẹt cả tiến trình.
+_stt_lock = threading.Lock()
+
+
+def khoa_stt_chung() -> threading.Lock:
+    return _stt_lock
+
+
+def doi_khoa_stt_chung() -> None:
+    """Bỏ khoá cũ (có thể đang bị một lần gọi treo giữ), dùng khoá mới. Gọi khi nạp lại model."""
+    global _stt_lock
+    _stt_lock = threading.Lock()
 
 
 def get_model(cfg: SttConfig):
@@ -217,13 +231,28 @@ class Stt:
         if audio_ms < self.cfg.min_audio_ms:
             return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short')
         kw = {'hotwords': prompt} if self.cfg.hotwords and prompt else {}
-        segs, _ = self.model.transcribe(audio, language=self.cfg.language, beam_size=self.cfg.beam_size,
-                                        initial_prompt=prompt or None, condition_on_previous_text=False,
-                                        temperature=self.cfg.temperatures, **kw)
-        stats = [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
+
+        def chay() -> list[SegStat]:
+            segs, _ = self.model.transcribe(audio, language=self.cfg.language, beam_size=self.cfg.beam_size,
+                                            initial_prompt=prompt or None, condition_on_previous_text=False,
+                                            temperature=self.cfg.temperatures, **kw)
+            # faster-whisper giải mã lười khi duyệt segment: phải duyệt hết bên trong khoá
+            return [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
+        cho_ms = 0
+        if self.cfg.shared_lock:
+            k = khoa_stt_chung()
+            if not k.acquire(timeout=self.cfg.timeout_s):    # có hạn: thread không kẹt mãi sau một lần gọi treo
+                raise SttError(f'chờ khoá STT chung quá {self.cfg.timeout_s}s', 'timeout')
+            cho_ms = int((time.monotonic() - t0) * 1000)
+            try:
+                stats = chay()
+            finally:
+                k.release()
+        else:
+            stats = chay()
         text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg, prompt)
         return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),
-                         round(cr, 3), rej)
+                         round(cr, 3), rej, cho_ms)
 
     async def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
         """Có timeout. Mọi lỗi được gói thành SttError (không chứa audio hay chữ)."""
@@ -243,6 +272,8 @@ class Stt:
     def reload_sync(self) -> str:
         """Nạp lại model (bỏ bản cũ khỏi cache). OOM thì lùi xuống int8_float16 (~1,1 GB). Trả compute_type đã nạp."""
         import gc
+        if self.cfg.shared_lock:
+            doi_khoa_stt_chung()        # lần gọi treo có thể còn giữ khoá cũ
         for ct in dict.fromkeys([self.cfg.compute_type, 'int8_float16']):
             with _models_lock:
                 for k in [k for k in _models if k[0] == self.cfg.model and k[1] == self.cfg.device]:

@@ -561,6 +561,8 @@ class VoiceSession:
                 # T5.68: kết quả STT lấy từ đâu và phải chờ bao lâu sau khi chốt (đo, không đổi hành vi)
                 'stt_source': source, 'stt_wait_ms': round(stt_done_ms - commit_ms, 1),
                 'stt_early_busy_at_commit': early_busy, 'voice_after_pause_ms': ev.voice_after_pause_ms}
+        if getattr(getattr(self.stt, 'cfg', None), 'shared_lock', False):   # chỉ khi bật khoá STT chung
+            base['stt_lock_wait_ms'] = r.lock_wait_ms
         if self.cfg.vad.stt_hint_ms:   # L-57: chỉ có khi bật cờ, tắt cờ thì sự kiện y như cũ
             base['stt_hint_used'] = bool(hint_used and r is not None and source in ('early', 'early_short_tail', 'hint'))
         # T5.27 (M3): mốc kết quả STT trong trace; chữ CHỈ có khi bật log_text (buổi đo, câu mẫu)

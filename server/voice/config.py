@@ -60,6 +60,9 @@ class SttConfig:
     # Chỉ nhiệt độ 0: tắt vòng giải mã lại ở nhiệt độ cao, vốn làm câu rác mất 2,6–3,1 s (đo 22/10).
     temperatures: tuple[float, ...] = (0.0,)
     timeout_s: float = 10.0         # T5.18: Whisper treo quá chừng này thì bỏ lượt, đổi thread, nạp lại model
+    # Tải PC + điện thoại (docs/spike/tai-stt-chung.md, la-lead 13:10): mọi lần gọi WhisperModel của cả tiến trình qua
+    # MỘT khoá (các phiên chờ nhau thay vì gọi chồng); chờ khoá tính vào stt_ms / stt_wait_ms. TẮT tới khi đo GPU.
+    shared_lock: bool = False
     local_files_only: bool = True   # không gọi huggingface.co lúc khởi động; tải riêng bằng: python -m server.voice.stt --download
 
     def models_path(self) -> Path:
