@@ -770,3 +770,4 @@
 - 10-24 10:47 brain androidTest ledger f39738e trên A06 7/7 PASS (migration v1→v2 giữ unknown/cap, race 2 helper run 300 + reopen); gỡ APK test; trả máy 10:47:10. Wrapper parser báo nhầm (thiếu chuỗi failures=0), raw OK.
 - 10-24 10:48 chủ dự án rút A06. Lead duyệt thiết kế STT cáp 16707dc (cổng 8771, token run-as, NSC cleartext 127.0.0.1, hook tắt mặc định).
 - 10-24 10:48 frontend bản cài A3 2b40693 (RunBudget + GO binding, 230 test, INTERNET) → qa review. brain evidence RunBudget A06 87b26db; a3-run-plan cập nhật. qa key 5091f25 ĐẠT 2559c61.
+- 10-24 10:49 chốt (A) kiểm mạng DEX cho lượt A3 (không đường gọi từ mã app); (B) R8 kiểm kê trước phát hành/A4.
