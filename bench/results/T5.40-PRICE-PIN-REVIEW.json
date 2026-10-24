@@ -1,0 +1,20 @@
+{
+  "candidate": "e5d893248ccb32bec0f69a2411cf4921de1948e5",
+  "checked_at": "2026-10-24T21:28:02+07:00",
+  "verdict": "PASS_SOURCE_CPU_ONLY",
+  "pre_reboot_tests": {
+    "passed": 82,
+    "subtests": 96,
+    "seconds": 8.0,
+    "log_sha256": "502eab17e608666a92090febf04d64085e8dee7ce178b285adf681691d648903"
+  },
+  "post_reboot_qa_probes": {
+    "passed": 5,
+    "seconds": 0.836,
+    "log_sha256": "c4f9dd88a7af397dfc119f8169b32b541406baa0875d8d402f2adaba75f12eee"
+  },
+  "cli_enabled": false,
+  "real_api_calls": 0,
+  "real_key_reads": 0,
+  "hold": "PC HOLD/A06 lead"
+}
