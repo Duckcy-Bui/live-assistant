@@ -1,0 +1,7 @@
+{
+  "bench/results/t570-pricepaths-b75796c/probes.txt": "87ce929e51424db8d0523322193ac3d406dd302d424c54656422f801f272a25a",
+  "bench/results/t570-pricepaths-b75796c/initial-owner-audit.txt": "442d13092dc4882a33c9c168b7d8aa2e5247e02b64cdec7fb7bbbbca698e2d9c",
+  "bench/results/t570-pricepaths-b75796c/suite.txt": "02f5a4d087bb1720831acf5edffc46c5d39b033520ba89af3fa2055f49617f03",
+  "bench/results/t570-pricepaths-b75796c/evidence.json": "617ef4f2f26e17e367d6b8ee1f1b0c0d2ba00f13d1cbf00abf00245966f6cb7a",
+  "tests/fixtures/t570-price-paths-review/qa_review.py": "447725e831f6c9c5e7aa931b57b4d13a432b198ea2c9b2da3ee72748c6c0f93b"
+}

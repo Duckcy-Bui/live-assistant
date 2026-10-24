@@ -1,0 +1,87 @@
+{
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "__main__.Review.test_display_reorder_allowed_raw_provenance_changes": {
+      "requests": [
+        [
+          "GET",
+          "https://api.shopaikey.com/pricing"
+        ]
+      ],
+      "evidence": {
+        "state": "MATCH",
+        "pricing_sha256": "812a2120e14ed30e2f55dafc5d9cfd87fd91406b06a3dd534ce7dda6de641f5b",
+        "pricing_binding": {
+          "schema": 1,
+          "pricing_version": "fixture-v1",
+          "group": {
+            "name": "claude_code_max",
+            "ratio": "1"
+          },
+          "model": {
+            "name": "claude-haiku-5-5",
+            "input": "1",
+            "completion": "5",
+            "cacheRead": "0.25",
+            "cacheWrite": "1.25",
+            "price": "0",
+            "quotaType": 0
+          }
+        },
+        "pricing_binding_sha256": "c263bd5322b1f8302a7a55b8660fd7054a612cad25a300c42c0a72184135b19c"
+      }
+    },
+    "__main__.Review.test_extreme_decimal_and_precision_stop_after_single_get": {
+      "requests": [
+        [
+          "GET",
+          "https://api.shopaikey.com/pricing"
+        ]
+      ],
+      "evidence": {
+        "state": "CHANGED",
+        "pricing_sha256": "adc87b3ac9d7d186bded471917d2e6c4290f4b1b5eb09740bdc9cb9b09530979",
+        "pricing_binding": {
+          "schema": 1,
+          "pricing_version": "fixture-v1",
+          "group": {
+            "name": "claude_code_max",
+            "ratio": "1"
+          },
+          "model": {
+            "name": "claude-haiku-5-5",
+            "input": "1.000000000000000000001",
+            "completion": "5",
+            "cacheRead": "0.25",
+            "cacheWrite": "1.25",
+            "price": "0",
+            "quotaType": 0
+          }
+        },
+        "pricing_binding_sha256": "a4481d089b930423e723cfd0ecf49cd488659ddab8c97809fb834df3a6b1967a"
+      }
+    },
+    "__main__.Review.test_redirect_has_one_unauthenticated_get": {
+      "requests": [
+        [
+          "GET",
+          "https://api.shopaikey.com/pricing"
+        ]
+      ],
+      "evidence": {
+        "state": "CHECKING"
+      }
+    },
+    "__main__.Review.test_revoked_guard_prevents_even_mock_get": {
+      "requests": [],
+      "evidence": {
+        "state": "CHECKING"
+      }
+    }
+  },
+  "candidate": "b75796c1d103834257bf611fa85d2f68a6ecf24e",
+  "suite": "161 passed +157 subtests, 30.77s, blocked=[]"
+}

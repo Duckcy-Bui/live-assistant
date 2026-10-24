@@ -1,0 +1,1244 @@
+.........E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.E.......FF......FF..FFF.FFF..F..FFFF...................................................................................................                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[input] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[completion] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cacheRead] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cacheWrite] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[price] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cheaper] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[version] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[ratio] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_group] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_model] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[missing_cache] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[boolean] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[quota] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[invalid_json] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_key] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[http_error] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[redirect] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[timeout] _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ERROR at teardown of test_semantic_match_new_raw_provenance_reaches_key_then_spawn_and_seed _
+
+    @pytest.fixture
+    def fixture_run():
+>       with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+
+server/brain/test_t570_pricing_paths.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+=================================== FAILURES ===================================
+_ EntryPricingTests.test_child_uses_parent_evidence_without_second_pricing_get _
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-89' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.292 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-90' coro=<EntryPricingTests.test_child_uses_parent_evidence_without_second_pricing_get() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_pricing_paths.py:267> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.127 seconds
+_ EntryPricingTests.test_direct_entry_live_drift_stops_before_voice_key_usage __
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-94' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.285 seconds
+_______ EntryTests.test_close_failure_keeps_slot_and_reports_unconfirmed _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-129' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.295 seconds
+_______ EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-134' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.284 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-135' coro=<EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:444> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.187 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-135' coro=<EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:444> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.245 seconds
+______ EntryTests.test_health_exception_before_server_closes_and_records _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-211' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.288 seconds
+_________ EntryTests.test_health_lost_after_server_blocks_before_usage _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-216' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.293 seconds
+________ EntryTests.test_invalid_pid_has_clear_code_in_startup_journal _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-223' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.290 seconds
+_________ EntryTests.test_not_ready_keeps_slot_without_usage_or_server _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-233' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.298 seconds
+_______ EntryTests.test_preexisting_reserved_blocks_before_voice_or_get ________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-238' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.293 seconds
+___ EntryTests.test_prepare_exception_records_internal_cleanup_confirmation ____
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-244' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.291 seconds
+____ EntryTests.test_restarting_gets_bounded_wait_then_owned_startup_closes ____
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-258' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.297 seconds
+______________ EntryTests.test_unknown_day_money_kept_in_headroom ______________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-275' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.306 seconds
+_______ EntryTests.test_usage_failure_has_no_second_http_at_finalization _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-281' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.290 seconds
+______________ EntryTests.test_worker_failed_even_if_status_ready ______________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-288' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-b75796c/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.290 seconds
+_ StopTests.test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot _
+
+self = <brain.test_t570_stop.StopTests testMethod=test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot>
+
+    async def test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot(self):
+>       with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+
+server/brain/test_t570_stop.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ParentTests.test_settle_only_after_exit_gpu_socket_and_all_three_offsets (bad=None) _
+
+self = <brain.test_t570_live_gate.ParentTests testMethod=test_settle_only_after_exit_gpu_socket_and_all_three_offsets>
+
+    async def test_settle_only_after_exit_gpu_socket_and_all_three_offsets(self):
+        for bad in (None,'alive','gpu','socket'):
+>           with self.subTest(bad=bad),tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+
+server/brain/test_t570_live_gate.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ParentTests.test_settle_only_after_exit_gpu_socket_and_all_three_offsets (bad='alive') _
+
+self = <brain.test_t570_live_gate.ParentTests testMethod=test_settle_only_after_exit_gpu_socket_and_all_three_offsets>
+
+    async def test_settle_only_after_exit_gpu_socket_and_all_three_offsets(self):
+        for bad in (None,'alive','gpu','socket'):
+>           with self.subTest(bad=bad),tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+
+server/brain/test_t570_live_gate.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ParentTests.test_settle_only_after_exit_gpu_socket_and_all_three_offsets (bad='gpu') _
+
+self = <brain.test_t570_live_gate.ParentTests testMethod=test_settle_only_after_exit_gpu_socket_and_all_three_offsets>
+
+    async def test_settle_only_after_exit_gpu_socket_and_all_three_offsets(self):
+        for bad in (None,'alive','gpu','socket'):
+>           with self.subTest(bad=bad),tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+
+server/brain/test_t570_live_gate.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+_ ParentTests.test_settle_only_after_exit_gpu_socket_and_all_three_offsets (bad='socket') _
+
+self = <brain.test_t570_live_gate.ParentTests testMethod=test_settle_only_after_exit_gpu_socket_and_all_three_offsets>
+
+    async def test_settle_only_after_exit_gpu_socket_and_all_three_offsets(self):
+        for bad in (None,'alive','gpu','socket'):
+>           with self.subTest(bad=bad),tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
+
+server/brain/test_t570_live_gate.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/tempfile.py:1085: in __exit__
+    self.cleanup()
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event, args):
+        if event == 'open' and isinstance(args[0], (str, bytes, os.PathLike)):
+            path = Path(os.path.abspath(os.fsdecode(args[0])))
+            if any(path == p or path.is_relative_to(p) for p in forbidden):
+>               blocked.append('private_file'); raise RuntimeError('offline_private_forbidden')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: offline_private_forbidden
+
+server/brain/reviews/check_t570_price_paths_offline.py:18: RuntimeError
+=========================== short test summary info ============================
+FAILED server/brain/test_t570_pricing_paths.py::EntryPricingTests::test_child_uses_parent_evidence_without_second_pricing_get
+FAILED server/brain/test_t570_pricing_paths.py::EntryPricingTests::test_direct_entry_live_drift_stops_before_voice_key_usage
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_close_failure_keeps_slot_and_reports_unconfirmed
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_complete_ws_to_brain_voice_ledger_shutdown_usage
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_health_exception_before_server_closes_and_records
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_health_lost_after_server_blocks_before_usage
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_invalid_pid_has_clear_code_in_startup_journal
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_not_ready_keeps_slot_without_usage_or_server
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_preexisting_reserved_blocks_before_voice_or_get
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_prepare_exception_records_internal_cleanup_confirmation
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_restarting_gets_bounded_wait_then_owned_startup_closes
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_unknown_day_money_kept_in_headroom
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_usage_failure_has_no_second_http_at_finalization
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_worker_failed_even_if_status_ready
+FAILED server/brain/test_t570_stop.py::StopTests::test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot
+SUBFAILED(bad=None) server/brain/test_t570_live_gate.py::ParentTests::test_settle_only_after_exit_gpu_socket_and_all_three_offsets
+SUBFAILED(bad='alive') server/brain/test_t570_live_gate.py::ParentTests::test_settle_only_after_exit_gpu_socket_and_all_three_offsets
+SUBFAILED(bad='gpu') server/brain/test_t570_live_gate.py::ParentTests::test_settle_only_after_exit_gpu_socket_and_all_three_offsets
+SUBFAILED(bad='socket') server/brain/test_t570_live_gate.py::ParentTests::test_settle_only_after_exit_gpu_socket_and_all_three_offsets
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[input]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[completion]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cacheRead]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cacheWrite]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[price]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[cheaper]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[version]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[ratio]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_group]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_model]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[missing_cache]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[boolean]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[quota]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[invalid_json]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[duplicate_key]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[http_error]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[redirect]
+ERROR server/brain/test_t570_pricing_paths.py::test_changed_invalid_or_failed_public_price_one_get_zero_key_post_spawn[timeout]
+ERROR server/brain/test_t570_pricing_paths.py::test_semantic_match_new_raw_provenance_reaches_key_then_spawn_and_seed
+19 failed, 146 passed, 19 errors, 153 subtests passed in 25.87s
+{"exit_code": 1, "elapsed_s": 25.987, "blocked_attempts": ["private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file", "private_file"], "HTTP_real": 0, "key_real": 0, "mode": "CPU fake ports; main data and key and socket guarded"}
