@@ -24,14 +24,18 @@ import java.util.concurrent.atomic.AtomicReference
  * - Không đọc key ở đây: [taoClient] đưa keyProvider; app chưa có màn key nên keyProvider báo lỗi → key_unavailable
  *   (0đ, chưa gửi). App cũng chưa có quyền INTERNET (chờ GO-request).
  */
+/** Khung gửi kèm một lượt và mô tả của CHÍNH khung đó (seq, mốc chụp, ảnh mẫu A4…); không chứa nội dung ảnh. */
+class KhungGui(val jpeg: ByteArray?, val moTa: String = "")
+
 class NguonShop(
     private val taoClient: () -> ShopMessagesClient,
     private val ledger: BudgetLedger,
     private val hoSo: BrainProfile,
     private val gia: TokenRate,
     private val maPhien: () -> String,
-    /** Khung JPEG hiện tại của phần đang chia sẻ, hoặc null (không nhìn / chưa có khung mới). Gọi ở luồng nền. */
-    private val layKhung: () -> ByteArray?,
+    /** Khung gửi kèm (JPEG hoặc null khi không nhìn / chưa có khung) cùng mô tả cho nhật ký, lấy từ CÙNG một snapshot:
+     *  ảnh gửi đi và dòng nhật ký luôn nói về một khung (QA P2 d1820e2). Gọi ở luồng nền. */
+    private val layKhung: () -> KhungGui?,
     private val chayNen: (() -> Unit) -> Unit,
     private val chayChinh: (() -> Unit) -> Unit,
     /** Sự kiện tiền về phiên (đã ở luồng chính). */
@@ -40,8 +44,6 @@ class NguonShop(
     /** Lượt thử GO (L-60, RunBudget của la-brain) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu".
      *  Có thì truyền vào TurnBudgetGate: sổ giữ trần theo run_id và hạn dùng trong cùng giao dịch giữ chỗ. */
     private val layLuotThu: () -> RunBudget? = { null },
-    /** Mô tả khung gửi kèm cho nhật ký (A4: ảnh mẫu đang hiện, tuổi khung, khung có sau lúc đổi ảnh không). Không nội dung. */
-    private val moTaKhung: () -> String? = { null },
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
@@ -93,9 +95,9 @@ class NguonShop(
             nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd} het_han=${luotThu.expiresAtMillis}")
             val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
-                val khung = layKhung()
-                nhatKy("khung luot=$luot co_anh=${khung != null} ${runCatching { moTaKhung() }.getOrNull() ?: ""}".trimEnd())
-                val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = khung,
+                val kg = layKhung()
+                nhatKy("khung luot=$luot co_anh=${kg?.jpeg != null} ${kg?.moTa ?: ""}".trimEnd())
+                val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = kg?.jpeg,
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
                 val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->
                     chu.append(delta)

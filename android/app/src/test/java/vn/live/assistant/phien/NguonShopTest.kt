@@ -44,7 +44,7 @@ class NguonShopTest {
     private fun shop(h: (FixtureExchange) -> Unit) = FakeShop(h).also { shops += it }
     private fun nguon(taoClient: () -> ShopMessagesClient) = NguonShop(
         taoClient, BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
-        layKhung = { khung }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
+        layKhung = { KhungGui(khung) }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
         layLuotThu = { LUOT })
 
     /** Ghi lại đúng thứ tự giao, và luồng gọi (phải là luồng chính giả). */
@@ -148,6 +148,35 @@ class NguonShopTest {
         assertEquals(listOf("loi:budget_denied"), g.ds)
         assertEquals(0, s.bodies.size)
         assertEquals("Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật.", CauLoiTraLoi.cau("budget_denied", true))
+    }
+
+    /** QA P2 d1820e2: producer đổi khung xen giữa lúc lấy ảnh và lúc ghi nhật ký. Ảnh gửi đi và dòng nhật ký phải nói về
+     *  CÙNG một khung (lấy từ một snapshot), không phải ảnh A + mô tả khung B. */
+    @Test fun anhGuiVaNhatKyCungMotKhungKhiKhungDoiXenGiua() {
+        // JPEG tối thiểu đủ qua Pricing.jpegDimensions (SOI, COM phân biệt A/B, SOF0 64×36, EOI); test JVM không có AWT
+        fun jpeg(nhan: Char) = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xFE.toByte(), 0, 3, nhan.code.toByte(),
+            0xFF.toByte(), 0xC0.toByte(), 0, 11, 8, 0, 36, 0, 64, 1, 1, 0x11, 0, 0xFF.toByte(), 0xD9.toByte())
+        val a = vn.live.assistant.chup.KhungChup(jpeg('A'), 1000, 1)
+        val b = vn.live.assistant.chup.KhungChup(jpeg('B'), 2000, 2)
+        val hienTai = java.util.concurrent.atomic.AtomicReference(a)
+        val nk = CopyOnWriteArrayList<String>()
+        val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("ok.")); e.emit(END) }
+        val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
+            BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
+            layKhung = {
+                val k = hienTai.get()                 // snapshot
+                hienTai.set(b)                        // producer đổi khung ngay sau khi đã lấy
+                KhungGui(k.jpeg, "seq=${k.seq}")
+            },
+            chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
+            nhatKy = { nk += it }, layLuotThu = { LUOT })
+        n.batDauPhien()
+        val g = Ghi(); n.hoi(1, "hỏi", g); g.xong.cho()
+        val dong = nk.single { it.startsWith("khung luot=1") }
+        assertTrue(dong, dong.contains("co_anh=true") && dong.contains("seq=1"))
+        val b64 = java.util.Base64.getEncoder().encodeToString(a.jpeg)
+        assertTrue("ảnh gửi phải là khung seq=1", s.bodies.single().contains(b64))
+        assertTrue(!s.bodies.single().contains(java.util.Base64.getEncoder().encodeToString(b.jpeg)))
     }
 
     @Test fun khungKhongHopLeBiTuChoiTruocKhiGiuCho() {

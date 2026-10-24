@@ -132,18 +132,20 @@ object PhienChung {
                 },
                 ledger = ledger, hoSo = hoSo, gia = CauHinhTraLoi.GIA_HAIKU_55,
                 maPhien = { "a3-" + UUID.randomUUID().toString().take(8) },
-                layKhung = { if (_tt.value.dangXem) ChupManHinhService.khungHienTai() else null },
+                layKhung = {
+                    // MỘT snapshot khung (jpeg + mốc chụp + seq) cho cả ảnh gửi và nhật ký. A4: so mốc chụp với mốc màn
+                    // xem ảnh đã vẽ ảnh hiện tại; khung_sau_doi_anh_ms < 0 = khung chụp trước khi ảnh mới được vẽ (cũ).
+                    val k = if (_tt.value.dangXem) ChupManHinhService.khungHienTai() else null
+                    val a = vn.live.assistant.xemanh.TrangThaiXemAnh.hien          // đọc MỘT lần: ảnh + mốc đã vẽ
+                    val ca = a?.ca
+                    val daVe = a?.daVeLuc
+                    val bay = SystemClock.elapsedRealtime()
+                    KhungGui(k?.jpeg, "seq=${k?.seq ?: "-"} ca=${ca?.id ?: "-"} anh=${ca?.anh ?: "-"} " +
+                        "khung_tuoi_ms=${k?.let { bay - it.chupLuc } ?: "-"} " +
+                        "khung_sau_doi_anh_ms=${if (k != null && ca != null && daVe != null) k.chupLuc - daVe else "-"}")
+                },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
                 bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },
-                moTaKhung = {
-                    // A4: request mang khung của ảnh nào. khung_sau_doi_anh_ms < 0 nghĩa là khung chụp TRƯỚC lúc đổi ảnh (cũ).
-                    val ca = vn.live.assistant.xemanh.TrangThaiXemAnh.hienTai
-                    val doi = vn.live.assistant.xemanh.TrangThaiXemAnh.doiLuc
-                    val k = ChupManHinhService.khungMoiLuc()
-                    val bay = SystemClock.elapsedRealtime()
-                    "ca=${ca?.id ?: "-"} anh=${ca?.anh ?: "-"} khung_tuoi_ms=${k?.let { bay - it } ?: "-"} " +
-                        "khung_sau_doi_anh_ms=${if (k != null && ca != null) k - doi else "-"}"
-                },
                 layLuotThu = {
                     val f = java.io.File(app.filesDir, CauHinhGo.TEP)
                     if (f.isFile && f.length() <= CauHinhGo.TOI_DA_BYTE) CauHinhGo.doc(f.readText(Charsets.UTF_8), System.currentTimeMillis())

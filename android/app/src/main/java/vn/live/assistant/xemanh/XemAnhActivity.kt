@@ -6,20 +6,25 @@ import android.graphics.Color
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.Log
+import android.view.Choreographer
+import android.view.ViewTreeObserver
 import android.view.MotionEvent
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.ImageView
 
+/** Ảnh A4 đang hiện + mốc đã vẽ (null = đã gắn ảnh nhưng chưa qua khung vẽ), BẤT BIẾN, đổi bằng một tham chiếu. */
+class AnhDangHien(val ca: Ca, val daVeLuc: Long?)
+
 /** Ảnh A4 đang hiện trên màn xem ảnh (cùng process với phiên): để nhật ký request ghi ảnh nào và khung chụp có sau lúc
- *  đổi ảnh không. Không chứa nội dung ảnh hay câu hỏi. */
+ *  ảnh được vẽ không. Một tham chiếu volatile duy nhất (QA P2 d1820e2). Không chứa nội dung ảnh hay câu hỏi. */
 object TrangThaiXemAnh {
-    @Volatile var hienTai: Ca? = null
+    @Volatile var hien: AnhDangHien? = null
         private set
-    @Volatile var doiLuc: Long = 0L          // SystemClock.elapsedRealtime lúc ảnh hiện tại được vẽ
-        private set
-    internal fun dat(ca: Ca?, luc: Long) { hienTai = ca; doiLuc = luc }
+    val hienTai: Ca? get() = hien?.ca
+    val daVeLuc: Long? get() = hien?.daVeLuc
+    internal fun dat(a: AnhDangHien?) { hien = a }
 }
 
 /**
@@ -68,7 +73,7 @@ class XemAnhActivity : Activity() {
     }
 
     override fun onDestroy() {
-        if (isFinishing) TrangThaiXemAnh.dat(null, SystemClock.elapsedRealtime())
+        if (isFinishing) TrangThaiXemAnh.dat(null)
         super.onDestroy()
     }
 
@@ -78,16 +83,29 @@ class XemAnhActivity : Activity() {
         val b = runCatching { assets.open(BoAnhA4.tep(ca.anh)).use { it.readBytes() } }.getOrNull()
         if (b == null || !BoAnhA4.dungSha(ca.anh, b)) {
             anh.setImageDrawable(null)
-            TrangThaiXemAnh.dat(null, SystemClock.elapsedRealtime())
+            TrangThaiXemAnh.dat(null)
             Log.w(TAG, "xem_anh_sai_sha ca=${ca.id} anh=${ca.anh}")
             return
         }
+        val muc = AnhDangHien(ca, null)
+        TrangThaiXemAnh.dat(muc)                 // chưa vẽ: khung_sau_doi_anh_ms của request lúc này là "-"
         anh.setImageBitmap(BitmapFactory.decodeByteArray(b, 0, b.size))
-        // Mốc đổi ảnh lấy sau khi khung kế tiếp đã vẽ, để so với lúc chụp được khung mới
-        anh.post {
-            TrangThaiXemAnh.dat(ca, SystemClock.elapsedRealtime())
-            Log.i(TAG, "xem_anh ca=${ca.id} anh=${ca.anh} sha=${BoAnhA4.SHA256[ca.anh]!!.take(12)}")
+        // Mốc đã vẽ (lead 11:53): OnDrawListener báo cây view sắp vẽ ảnh mới; khung Choreographer KẾ TIẾP chỉ bắt đầu sau
+        // khi khung đó đã vẽ xong và gửi đi, nên lấy mốc ở đó. Đây là mốc app đã vẽ, chưa phải mốc hệ thống ghép lên màn.
+        val vt = anh.viewTreeObserver
+        val nghe = object : ViewTreeObserver.OnDrawListener {
+            override fun onDraw() {
+                anh.post { if (vt.isAlive) vt.removeOnDrawListener(this) }
+                Choreographer.getInstance().postFrameCallback {
+                    if (TrangThaiXemAnh.hien !== muc) return@postFrameCallback   // đã chuyển ảnh khác
+                    val luc = SystemClock.elapsedRealtime()
+                    TrangThaiXemAnh.dat(AnhDangHien(ca, luc))
+                    Log.i(TAG, "xem_anh ca=${ca.id} anh=${ca.anh} sha=${BoAnhA4.SHA256[ca.anh]!!.take(12)} da_ve_ms=$luc")
+                }
+            }
         }
+        vt.addOnDrawListener(nghe)
+        anh.invalidate()
     }
 
     companion object {

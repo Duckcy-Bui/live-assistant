@@ -60,8 +60,8 @@ class ChupManHinhService : Service() {
     private var choKhungDau = 0     // chưa từng có khung nào
     private var khongHien = 0       // chia sẻ một app mà app đó không ở trên màn hình: hệ thống không gửi khung
     @Volatile private var noiDungHien = true
-    @Volatile var khungCuoi: ByteArray? = null   // chỉ trong RAM; bị thay mỗi giây
-    @Volatile private var khungMoiLuc: Long? = null  // elapsedRealtime lúc lấy được khung mới gần nhất (A4: so với lúc đổi ảnh)
+    /** Khung mới nhất (jpeg + mốc chụp + seq trong MỘT đối tượng bất biến); chỉ trong RAM, bị thay mỗi giây. */
+    @Volatile var khung: KhungChup? = null
         private set
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -179,12 +179,12 @@ class ChupManHinhService : Service() {
             nguon.compress(Bitmap.CompressFormat.JPEG, CHAT_LUONG, ra)
             val t2 = SystemClock.elapsedRealtimeNanos()
             if (nguon !== bm) nguon.recycle()
-            khungCuoi = ra.toByteArray()
-            khungMoiLuc = SystemClock.elapsedRealtime()
+            val jpeg = ra.toByteArray()
             soKhung++
+            khung = KhungChup(jpeg, SystemClock.elapsedRealtime(), soKhung.toLong())
             chep.them((t1 - t0) / 1e6)
             maHoa.them((t2 - t1) / 1e6)
-            kb.them(khungCuoi!!.size / 1024.0)
+            kb.them(jpeg.size / 1024.0)
         } finally {
             anh.close()
         }
@@ -205,7 +205,7 @@ class ChupManHinhService : Service() {
         reader?.close(); reader = null
         projection?.stop(); projection = null
         bitmap = null
-        khungCuoi = null
+        khung = null
         luong?.quitSafely(); luong = null; handler = null
         Log.i(TAG, "dung " + dongSoDo(SoDoChup(false, soKhung, khongDoi, kt, maHoa.tomTat(), chep.tomTat(), kb.tomTat(), choKhungDau = choKhungDau, khongHien = khongHien)))
         TrangThai.dat(TrangThai.soDo.value.copy(dangChup = false))
@@ -255,12 +255,10 @@ class ChupManHinhService : Service() {
         /** A3 nối: khung JPEG của phần đang chia sẻ để gửi kèm câu hỏi, hoặc null khi không chụp hoặc nội dung được chia sẻ
          *  đang không hiện (onCapturedContentVisibilityChanged=false: khung cuối là hình cũ, không phải hiện tại). Màn
          *  hình không đổi thì khung cuối vẫn là hiện tại (hệ thống không gửi khung mới khi không có gì đổi). */
-        /** elapsedRealtime lúc service lấy được khung mới gần nhất, hoặc null khi không chụp / chưa có khung. */
-        fun khungMoiLuc(): Long? = dangChay?.khungMoiLuc
-
-        fun khungHienTai(): ByteArray? {
+        fun khungHienTai(): KhungChup? {
             val s = dangChay ?: return null
-            return if (s.noiDungHien) s.khungCuoi else null
+            val k = s.khung                          // đọc MỘT lần: jpeg/mốc/seq cùng khung
+            return if (s.noiDungHien) k else null
         }
 
         /** Dừng từ màn hình chính hoặc khung nổi (kể cả khi app ở nền): không startService, chỉ báo service đang chạy. */
