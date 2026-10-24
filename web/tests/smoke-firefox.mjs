@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { moFirefox, ngu } from './firefox-bidi.mjs';
 
 const WEB = dirname(dirname(fileURLToPath(import.meta.url)));
-const CONG = Number(process.env.SMOKE_CONG || 8771);
+const CONG = Number(process.env.SMOKE_CONG || 8777);   // 8771 dành cho /stt qua cáp (L-61, lead 11:05)
 const GIAY = Number(process.env.SMOKE_GIAY || 35);
 const DOI_MOI = Number(process.env.SMOKE_DOI_MOI || 10000);
 
