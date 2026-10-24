@@ -449,3 +449,5 @@
 2026-10-24T23:13:05+07:00 — W19 review bổ sung2f0926a552a634187eb9f394af35c19f94f9e629 xác nhận khép2thấp trên542323a5; đã đọc diff14dòng docs, không test/model/GPU. Handoff cập nhật, báo lead pick sauadd461f9 nếu cần; giữ prompt/cờ và chưa biết nguyên nhânW19owner.
 2026-10-24T23:20:11+07:00 — START theo lead23:19: candidate ghi âm cáp cục bộ + phân tích offline, cờ TẮT mặc định, chờ ownerQ6 trước dùng thật; nhánhla-voice-cap-audio nềnd442e210, chỉCPU/fixture, khôngGPU/API/owneraudio.
 2026-10-24T23:40:24+07:00 — Q6candidate HEAD906f1139(code de3defa9+dirguard,45targetCPU PASS) chờbrainreview; app6033e62b reviewĐẠT13JVM/report9e724f2f. P2loadfixeb524815 đãQAkhép3b3727e3, raw72khôngđổi,khôngGPUlại. Q6ownerchưađồngý,cờTẮT,khôngowner/GPU/API/A06/mainmerge.
+2026-10-24T23:44:51+07:00 — CHỜ reviewQ6(de3defa9+906f1139), brainđangP2giátheolead23:41. Mã/CPU/appreviewđãxong; mainđãmởnhưngagentkhônggộp. Handoffđủhash/test/next; cờTẮT/chưaQ6/khôngâmowner/GPU/API/A06. Harness eb524815 đãQAkhép3b3727e3.
+2026-10-24T23:45:21+07:00 — START docs offline theo lead23:44: kịch bản sáng đọc30câu≤20dòng, ghimAPKmainmới/gateQ6; khôngbuild/install/GPU/API/A06.

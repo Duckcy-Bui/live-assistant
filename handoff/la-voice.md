@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-24T23:12:13+07:00 — Codex đã hoàn tất mục3–4 của plan đêm, GPU đã trả; các mốc cũ bên dưới chỉ để tra.
+Cập nhật: 2026-10-24T23:44:51+07:00 — Q6 candidate code/CPU và review app xong, CHỜ brain review; cờ TẮT, chưa owner Q6. P2 harness đã QA khép.
 
 ## Checkpoint Codex 2026-10-24T23:12:13+07:00
 
@@ -21,6 +21,7 @@ Cập nhật: 2026-10-24T23:12:13+07:00 — Codex đã hoàn tất mục3–4 c�
 - CPU: full596PASS/4deselected127,90s trênbảntrước8testACK/cancel; targeted71PASS7,91s sauđó; mới nhất45PASS0,37s cho store/session/ACK+dirguard. Khôngcộng số giao nhau; khôngGPU/API/A06/âmowner; chưa bật cờ. Lead23:34 xácnhậnmainđãmởtừ23:27, freezea869cũkhôngcòn; agentkhônggộpmain.
 - Frontend **6033e62b172d58d335ab6353488256f21463f962**, worktreela-android-cap-audio,nềnc53337e1: voice review **ĐẠT source/JVM** trong9e724f2f. Tự13JVM (6GhiAm+7BaiDoc),0fail/error/skip,23s; APKsha54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cadkhớp/câysạch. Cờriêngfiles/a2/in/record-test.jsonchỉbooltrue,snapshotnút5,ACKmới gửi marker, A3defaultfalse, khôngsaved. Report `server/voice/reviews/ANDROID-CAP-AUDIO-6033e62.md`; đãbáofrontend+lead. Q6ownerchưađồngý/chưa máy thật.
 - P2harness tải: QA **5a12711f6c188f7315026f1597465c6709023144** phát hiện feed/commitexceptionbỏclose, peerpendinggather, tiếp tụcscenario. Đãsửa **eb5248154e0da62cb200130be6ad3641b729749a** trênla-voice-tai-lai (sau2f76c687): try/finallyclose, cancel/awaitpeer, stopped_after_error/exit1 dừngrun sauharness/voiceerror; tránhkernelCUDAcũvẫnđangsống. Voice6CPU PASS6,31s +probeQAgốcclose=true/peerpending=false. **QAkhépP2 3b3727e32893ace7e048ac1cb418b3c12ddb356b**,6CPU6,32s. Raw72SHA/byte/phânvịgiữnguyên; chưaGPUcleanupnativethật, khôngđoGPUlại theo lead23:34. Đãbáolead.
+- 2026-10-24T23:44:51+07:00: đọc Herdr visible của brain xác nhận đang làm P2 cổnggiá theo lead23:41, chưareviewQ6. Không giục/đổi ưu tiên, không kích hoạt runtime; chờ verdict mới để tiếp tục.
 - Bước tiếp: chờbrainreviewQ6de3defa9+906f1139, sửa nếucógópý; gửi hash/test mới. Chưa bật ghi âm, chưa xinQ6thaylead. Chỉlead gộpmain; mọi runtimeghiâmowner/GPU/API/A06cầnroute/GOmới. LệnhCPU: `CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider server/voice/tests/test_cap_audio.py server/voice/tests/test_cap_audio_session.py` trongworktreeQ6. Harnessload: `server/voice/tests/test_tai_stt_chung.py` trongla-voice-tai-lai. Không tự lặp test khi khôngđổi mã.
 
 ## 0. Đọc trước khi làm

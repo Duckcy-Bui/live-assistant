@@ -859,3 +859,4 @@ T5.40 GO-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865d
 T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd
 - 10-24 23:35 cron: A06 rút; gộp QA 5a12711 (review tải, P2 harness → voice). brain pricing pin canonical, voice fix harness, frontend Q6 app, qa T5.70 prep.
 - 10-24 23:41 main d7758ba7: T5.70 prep 150d43a + QA a83c4a8; voice tải 26c82ea/2f76c68/eb52481 + QA 3b3727e (voice 566/brain 594/tests 800). brain cổng giá ngữ nghĩa 9e9ad87: QA P2 Decimal exponent → brain sửa. Q6 app 6033e62 (voice ĐẠT 9e724f2) chờ server de3defa review.
+- 10-24 23:45 cron: A06 rút; qa kiểm 655140c; voice sửa 2 P2 Q6; brain review Q6; frontend/po rảnh.
