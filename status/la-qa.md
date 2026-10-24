@@ -454,3 +454,5 @@
 - 2026-10-24T11:12:13+07:00 DONE review tool đối soát554d9ce: ĐẠT source/CPU theo một operator; QA chạy12owner+6probe riêng PASS,bash-nOK. Commit7b21c4435c4cc98530f7a429ef83f4a4d95d4fb5,bench/ANDROID-A3-RECONCILE-REVIEW.md. Khôngadb/GET/API/key. Lưuý check+rename khôngkhóa concurrentwriter; drain/shopsettled/cùngkey/PCHOLD làACKoperator, khôngtựsuy.
 
 - 2026-10-24T11:21:41+07:00 START QA la-android-a3-cap228bb39 so2b40693 theo lead11:21; archiveclean/unit/lint/APK/mạngNSC/quyền/scriptcap-noi; khôngadb/API/cài. Phát hiện cap-noi.sh không có trongpin228bb39, đang tìm hashowner để báo thiếu scope.
+
+- 2026-10-24T11:25:36+07:00 BLOCKED fullQA228bb39 M5scriptP2portoverride; report86397ca6eec841b3bcb4903c563e96db19684a8e. AppM1–4 ĐẠT256PASS/lint0error8warn/archive55s/APKfe9fd30f/7quyềnkhôngđổi. Script31ed61d khôngtrongappPin, adbgiaGo8770lọt; chờvoicehashfix, khôngADB/API/cài.

@@ -442,3 +442,7 @@
 - 2026-10-24T11:15:36+07:00 DONE review /stt 041e94b: ĐẠT CPU, hai P2 + thấp proto đã khép. Hash 2c646675c205038cea511d175af63978dbf39108; 32 PASS/6,94s (25 owner +7 độc lập), UTF8 4096/4097, audio640..8000chẵn, 1000/1001frames và running window/expiry đúng. Không source voice sửa/API/GPU/adb/token thật; loopback fixture cổng tạm. Report server/brain/reviews/USB-STT-FIXED-REVIEW.md.
 
 - 2026-10-24T11:21:46+07:00 START review hook /stt 5f0c6da trên main160d860, nhánh riêng la-brain-review-stt-hook. Chỉ CPU/fake, không GPU/adb/API/key; không merge main.
+
+- 2026-10-24T11:24:43+07:00 DONE Review hook /stt 5f0c6da trên160d860 CHƯA ĐẠT 2P2. Hash dd0aae3ab40508318cec544024cf3e2fd814958b, server/brain/reviews/STT-HOOK-SECURITY-REVIEW.md. P2-1 ws.py:608 cleanup ngoài finally, RuntimeError/CancelledError thoát lifespan bỏ stopper. P2-2 usb_stt.py:316 + uvicorn bind failure gọi SystemExit3 trong task, hook except Exception không giữ main; probe mockbind CPU exit3/không MAIN_LIFESPAN_READY. Owner6+probe5=11PASS/0,33s; probe cuối6PASS/0,67s gồmcounterexample, không productPASS. Đường bình thường/defaultoff/loopback/cache chung/token khônglog đạt. Chỉ CPU fake, không listener/API/GPU/adb/token thật. Báo owner sửa, không sửa production/main.
+
+- 2026-10-24T11:25:03+07:00 WAIT Theo lead11:24, chờ hash frontend sửa P2-1 ws.py và voice sửa P2-2 usb_stt.py sau cap-noi.sh khóa8771. Giữ reportdd0aae3 và các probe CPU; khi đủ2fix kiểm lại trên nềnmain. Không source/test mới/mainmerge/API/GPU/adb trong lúc chờ.

@@ -1,13 +1,13 @@
 # A3 — kế hoạch 5 lượt chỉ giọng trên A06 (L-60)
 
-Trạng thái: **CHƯA CHẠY**. Chủ dự án đã đồng ý L-60; lead chốt 10:36: chỉ giọng, nhìn TẮT, phải có cổng run_id/300đ trước POST. Đây là kế hoạch chuẩn bị, không tự cấp slot thiết bị hay mở lần chạy. Cập nhật: 2026-10-24T10:39:15+07:00.
+Trạng thái: **kế hoạch chưa có kết quả buổi chạy**. Chủ dự án đã đồng ý L-60; lead chốt 10:36: chỉ giọng, nhìn TẮT, phải có cổng run_id/300đ trước POST. Đối chiếu theo giao việc lead 11:22 với main `7447c95`; không tự cấp slot thiết bị hay mở lần chạy.
 
 ## Phạm vi và cổng trước khi chạy
 
 - Một lần chạy, một run_id mới, tối đa 5 câu dưới đây, tổng **≤300đ**, gồm estimated/final + toàn bộ reserve/unknown. Haiku 5.5, thinking disabled, max_tokens 240, hồ sơ Chung thật; không hedge, không retry, không lượt mồi trả tiền, không đổi model.
-- Android giữ trần 5.000đ/ngày, 7.000đ/giờ trượt; trần run kiểm cùng transaction với ngày/giờ. Không có run đã cấu hình → chặn trước POST. Không coi “chỉ 5 câu” là bảo đảm trần tiền. RunBudget đã có f39738e: 123 JVM PASS, A06 ledger7/7PASS (report87b26db). Chờ ghép và review binding GO phía frontend trước POST.
+- Android giữ trần 5.000đ/ngày, 7.000đ/giờ trượt; trần run kiểm cùng transaction với ngày/giờ. Không có run đã cấu hình → chặn trước POST. Không coi “chỉ 5 câu” là bảo đảm trần tiền. RunBudget đã ghép trong bản `2b40693`; QA `62fadaf` đã kiểm cổng run/expiry/cap/binding, 230 JVM + 3 probe riêng. Số JVM không thay kiểm key/Keystore/TLS trên thiết bị và cổng vận hành trước buổi.
 - Ghim hash nguồn ghép, SHA APK, cấu hình model/giá/prompt Chung, run_id và trần đã duyệt. Thiếu giá/thiếu cấu hình GO/SQLite lỗi/key chưa sẵn sàng → không chạy. Key do chủ dự án nhập trong app; không đọc, chép hay log key qua adb/chat. Key Android phải là cùng key Live Assistant mà lead đối soát trên PC, xác nhận bằng chủ dự án/nhãn thao tác, không in/hash nội dung key.
-- Chờ bản INTERNET/HTTPS api.shopaikey.com được review, kiểm Keystore trên máy theo lượt lead cấp. Hai lỗi màn key509 đã được QA đóng (report2559c617); không lấy reviewJVM này thay Keystore thực. SQLite đã có bằng chứng A06: ff99743, report f81886e (5 ca + mở lại sạch khác PID); không thay thế bằng chứng Keystore/TLS thực.
+- Bản được chọn để cài cho lượt này: `2b40693`, SHA APK `6200b07d51dd610f7240251aa87a79d800c808688856423580d9990e6020af49`; QA mạng/DEX/GO `62fadaf` đã ĐẠT. Lead vẫn phải xác nhận cài đúng APK và kiểm key/Keystore trên máy trước khi chủ dự án nhập key. SQLite A06: `ff99743`, report `f81886e` (5 ca + mở lại sạch khác PID), không thay bằng chứng Keystore/TLS thực. Nhánh cáp L-61 đang QA riêng, không tự thay APK hoặc coi lượt này đã dùng Whisper.
 - STT Google **trên máy**, TTS trong máy; không Shop STT/TTS. Không ghi âm thô, màn hình cá nhân hoặc key. Tắt nhìn trước Bắt đầu và giữ tắt cả buổi; không cấp ảnh vào request. Chỉ thử đường giọng → chữ → LLM → đọc, chưa đánh giá đọc ảnh.
 - Lead giao một người giữ A06 và ghi giờ nhận/trả. **PC HOLD trả tiền** và mọi app/team dùng cùng key HOLD từ trước usage-before tới usage-after cuối; không chạy probe, server có thể tự gọi, hay lần đo khác. Không dùng key AB Slides.
 
@@ -46,14 +46,35 @@ Câu chữ cố định này là dữ liệu thử, được lưu transcript/câ
 ## Đối soát ±10% và hồ sơ bàn giao
 
 - Tập ID = mọi request của run, gồm bị huỷ, lỗi và chưa rõ. `ledger_run_vnd = Σ amount`, unknown giữ reserve; không lấy riêng câu đã phát. TTS/STT trong máy 0đ. Đối chiếu tổng theo run với hiệu ledger-after − before (phần ngoài run phải giải thích rõ).
-- `shop_delta_credit = after − before`; `shop_delta_vnd = shop_delta_credit × credit_to_vnd` khi công cụ trả credit (nếu công cụ đã trả đồng thì không nhân lần hai). Tiền gốc dùng decimal; chỉ làm tròn lúc hiển thị.
+- Đúng trường công cụ hiện tại: `shop_delta_vnd = (after.total_usage_cents − before.total_usage_cents) / 100 × vnd_per_usd`. Hai snapshot cùng tỷ giá dương; không nhân lại trường vnd đã quy đổi, không lấy ledger PC kèm snapshot làm tiền Android. Dùng Decimal, chỉ làm tròn lúc hiển thị.
 - `sai_lech_pct = 100 × (ledger_run_vnd − shop_delta_vnd) / shop_delta_vnd`; đạt tiền khi |sai_lech_pct|≤10%, cohort sạch và nguồn đủ. Shop delta=0: báo tuyệt đối, không chia 0; nếu ledger>0 hoặc còn unknown thì không nhận đạt. Unknown không bị loại khỏi mẫu kể cả tổng vô tình nằm trong ±10%.
 - Lưu: SHA nguồn/APK/plan, run_id, giờ nhận/trả, 5 câu đã gửi/UNRUN, ID model/tokens/header/TTFT/usage/status/reserve/settle, snapshot ledger trước/sau, usage trước/sau timestamp, phần tiếng phát/lỗi và bảng tiền. Không lưu raw Authorization/key/âm thanh/ảnh cá nhân. Chưa có thì để null/UNRUN, không tự điền.
 
 ## Các ô cần điền trước lượt thật
 
-Hash ứng viên/APK: CHƯA GHIM. Cổng run300: f39738e + evidence87b26db đạt phầnbrain/SQLite, CHỜ BINDING GHÉP. QA key/Keystore/INTERNET: CHỜ BẢN GHÉP. Người giữ A06/giờ: CHỜ LEAD. Run_id: CHƯA CẤP. Usage-before/after: CHƯA CHỤP. Số POST hiện tại của kế hoạch: **0**.
+Hash bản cài: `2b40693`; SHA APK đầy đủ ở mục cổng trước chạy. Binding GO/INTERNET/DEX: QA `62fadaf` đã ĐẠT; công cụ đối soát `554d9ce`: QA `7b21c44` đã ĐẠT. Cài máy/kiểm key/Keystore thực, người giữ A06/giờ, run_id được cấp, usage-before/after và kết quả POST: **lead điền theo buổi thật**, không suy từ kiểm tài liệu này. Chưa có bằng chứng buổi trả tiền trong kế hoạch.
 
-## Cập nhật 2026-10-24T10:48:18+07:00
+## Lịch sử 2026-10-24T10:48:18+07:00 (không thay cổng chạy hiện tại)
 
 RunBudget schemaGO đã chốt lead10:40: version=1, run_id, cap_vnd chuỗi, go_ref, het_han tuỳ chọn; file files/go/a3-run.json doleadđặt. Schema cho cap>0≤5000 đểA4 dùng1000; **lầnA3này vẫn300**. DòngSQLite có run_id/run_cap_vnd, v1→v2 chỉADDcột. TrảA06 10:47:10, testAPKđãgỡ; cònAPKsourcef39738e (cóINTERNET nhưng chưaphiên/POST). Mốc5lượtpaidvẫn0, khônglấyGOinstrumentationlàmGOrun.
+
+## Lệnh đã đối chiếu — chỉ lead chạy đúng lượt được cấp
+
+Nguồn công cụ: `7447c95:android/tools/A3-DOI-SOAT.md` và `a3-doi-soat.sh`/`a3_doi_soat.py`. Tài liệu schema `android/tools/a3-go-config.md` có tại **ứng viên `2b40693`**, chưa có trong tree main `7447c95`; không ghi là đã gộp. App cho phép `het_han` tùy chọn, nhưng công cụ đối soát yêu cầu đủ năm trường và hạn +2 giờ cùng ngày: dùng chính GO do helper đặt/readback. Không dùng ví dụ ghi thủ công trong `/tmp`, không tự gỡ/ghi đè GO cũ.
+
+Các lệnh dưới là bản chép để đối chiếu, **PO chưa chạy**. Lead đặt `A3_RUN_ID` mới và `A3_DIR` là thư mục buổi riêng trong dự án, ghim đường dẫn trước khi chạy; giữ đúng cùng run và chính `go-applied.json` trong cả buổi. Serial ví dụ là A06 đã ghi trong tài liệu; lead kiểm lại máy trước khi dùng. File đầu ra phải chưa tồn tại, không retry hoặc ghi đè khi lỗi.
+
+```sh
+# Sau cổng cài/key/slot: đặt GO, chưa Bắt đầu hoặc hỏi câu trả tiền.
+android/tools/a3-doi-soat.sh go --run-id "$A3_RUN_ID" --out "$A3_DIR/go-applied.json" --apply --serial R7AY70F3DPT
+# PC và mọi chương trình dùng cùng key đã HOLD; lead kiểm trần ngày rồi chụp trước buổi.
+.venv/bin/python -m server.voice.spike.shop_usage --no-ledger --out "$A3_DIR/usage-before.json"
+# Bắt đầu → đúng 5 câu đã ghim → Dừng phiên → người giữ máy xác nhận transport/settlement xong.
+android/tools/a3-doi-soat.sh collect --run-id "$A3_RUN_ID" --out "$A3_DIR/ledger.json" --apply --serial R7AY70F3DPT --drain-clean
+# Chỉ sau thu sổ/cổng sạch; lead chốt usage-after đã đủ cập nhật.
+.venv/bin/python -m server.voice.spike.shop_usage --no-ledger --out "$A3_DIR/usage-after.json"
+# Đối soát offline, không đọc key hay gọi shop.
+android/tools/a3-doi-soat.sh compare --go "$A3_DIR/go-applied.json" --ledger "$A3_DIR/ledger.json" --usage-before "$A3_DIR/usage-before.json" --usage-after "$A3_DIR/usage-after.json" --out "$A3_DIR/comparison.json"
+```
+
+`collect --drain-clean` là người giữ máy xác nhận transport và settlement đã xong, không phải công cụ tự chứng minh drain bằng reserved=0. `compare` cần `status=MATCH`, không chỉ `within_10pct_arithmetic_only=true`: còn phải hết pending/unknown, không quá 5 request hoặc 300đ, cùng run/ngày/cửa sổ và đủ nguồn. Lead vẫn xác nhận cùng key, PC HOLD và shop đã cập nhật; MATCH tiền không chứng minh đủ 5 câu hoặc nghiệm thu A3.
