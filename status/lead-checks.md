@@ -806,3 +806,4 @@
 - 10-24 11:56 po GO A4 nháp 31a232f (main). QA viewer 90a32a7: F1 P2 snapshot, F2 P3 draw proof → frontend đang sửa. brain thêm --cap-vnd cho go sau test chập chờn.
 - 10-24 12:01 brain df51d2d (cha d89db82): test drain sai giả định, 200/200 + 208 PASS, không race tiền; A3 giữ 2b40693 (APK không đổi). voice GPU slot 0đ tới 12:30 đo stt_hint.
 - 10-24 12:02 watchdog: voice đo GPU nền (pid 515263, 2180 MiB, ~12:12); po → cập nhật hướng dẫn cáp.
+- 10-24 12:10 cron: A06 rút; frontend quota reset 12:10. main có cap-guide 7ea4aed, A4 640db52, QA c6ddb71 ĐẠT (e9cb59a). Chốt A4: ≥300 ms + khop_anh. voice → 2 P2 7a9a23c sau GPU; brain → GO JSON T5.40 offline.
