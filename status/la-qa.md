@@ -484,3 +484,5 @@
 - 2026-10-24T12:42:56+07:00 START lead12:42: review brain1bceb064(cha d1dd1b6), mặcđịnhA3byteEQ/A4params/GOcap; chạyA4QAacfdbcc trêncheckoutghimnhánhđó. CPUfixture,noAPI/adb/GPU/key.
 
 - 2026-10-24T13:14:41+07:00 PC HOLD13:09/13:13đãnhận:khôngadb/A06/key/GET/API. 1bceb06checkoutghimQA:44PASS26sub0,44s (20brain+24QA),đangchốtequivbyte/corpus;tiếpqueuee5d8932pricingpin giả.
+
+- 2026-10-24T21:26:03+07:00 START sau reboot21:06/forkqa:HEADad510f4tracked sạch. Giữ PC HOLD/A06lead. 1breviewđãcommit13:16; e5pricing82PASS96sub8sđãxongtrướcreboot,cònprobes/report. Tiếp e5→dba1bcc→parserhiệuchỉnhâm offline. KhôngreviveGO/PID/slotcũ.
