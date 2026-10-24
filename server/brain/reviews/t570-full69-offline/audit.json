@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "seconds": 59.053,
+  "blocked_attempts": [],
+  "mode": "CPU ASGI, fixture PCM to fake STT, MockTransport SSE/shop, fake TTS; no runtime proof"
+}

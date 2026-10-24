@@ -1,0 +1,16 @@
+{
+  "source_parent": "c05a7ab2eba6282db5dbf74fca8c1faae061e354",
+  "scope": "CPU fixture full schedule; not GO/live/latency/quality proof",
+  "result_json_sha256": "43acaf6dfb0f1cced92fc3e6c1d4582c02e6fdd3a88d01b607ad83f24e81b7f8",
+  "source_files": {
+    "server/brain/test_t570_full_schedule.py": "e68132972e20762a6c492e2382b4fbc5fa2293b435cb2ff63940b31a58bb8f44",
+    "server/brain/reviews/check_t570_full_schedule_offline.py": "437248e8ac88888451f496405d1bc08d95a8d20a92a4119ff42a6316ac87c6e0",
+    "server/brain/t570_entrypoint.py": "7d036ce298f0bb5bb91451f203124a9c85c1f90b5a1b7a11c7b0c4ca4b1846e0"
+  },
+  "artifacts": {
+    "audit.json": "f4c89c42447b5f5e75a5587dbb8361127f44024607262e034de3ecf590505f24",
+    "pytest.txt": "0379eab4a7186e25f382f84a934fff2f8cddf56800d5c78ff59e29bc69fd5ad6",
+    "result.json.gz": "d04a875382ac37f8abedbffca67265f50d9e64ae70fe484ddc5bf070f5bacdb2",
+    "summary.json": "1621d8fa0a1bc6f6ab02bfb24d4aa0f7754f2b00aedaf184b19ba9395d6521a3"
+  }
+}
