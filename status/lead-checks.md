@@ -897,3 +897,10 @@ T5.70 REVOKE-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a
 - 10-25 01:55 cron: A06 rút; qa review warmup fix 17e6bf7/c05a7ab.
 - 10-25 02:02 main 33cd7643: warmup preload 17e6bf7/c05a7ab + QA 75e0386/ae4ca73 (brain 685/tests 800). Chờ brain dry-run toàn 69 lượt offline trước plan/GO mới.
 - 10-25 02:05 cron: A06 rút; brain dry-run T5.70.
+- 10-25 02:10 main a1e4d89: dry-run 69 lượt offline 9888344 (không đổi production). MAIN ĐÓNG BĂNG cho T5.70 lần 2.
+- 10-25 02:12:55 lead ký GO T5.70 lần 2 (QA 02:11:53 ĐẠT; HEAD a1e4d89; cap 1000/arm 2000/run; hedge OFF; ngày 25 đã dùng 16,93đ). GPU slot tới 03:30.
+T5.70 GO-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83
+- 10-25 02:15 cron (freeze, không commit): T5.70 lần 2 đang chạy; A06 rút.
+- 10-25 02:20:16 T5.70 lần 2 xong: dừng 02:17:29 provider_error first_text_timeout (D01 arm A pair 7, chữ đầu 8,38 s > 8 s); 13 scored DONE + 1 FAILED + 46 UNRUN, warmup 1; không retry. Tiền: ledger 120,1549375đ; lead đối soát độc lập 00:13:29 100,5084 → 02:20:08 104,2056 cents = 120,159đ (khớp). Thu hồi GO, nhả slot.
+T5.70 REVOKE-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83
+- 10-25 02:20 slot nhả; MAIN MỞ BĂNG. Tổng chi đêm (ngày 25): T5.40 16,93đ + T5.70 lần 2 120,16đ = 137,09đ. Chốt lead: T5.70 lần 3 chỉ sau khi brain đổi chính sách lỗi provider từng lượt → FAILED + tiếp tục (dừng khi ≥3 lỗi hoặc chạm trần), không retry; QA review; plan/GO mới.

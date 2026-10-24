@@ -375,3 +375,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead01:51 báo T5.70 dừng trước lượt đầu vì KeyError preload warmup, 0đ; GO đã thu hồi, slot đã nhả. Đây là thông tin lead báo, frontend không tự kiểm runtime/tiền. Main MỞ BĂNG và hết HOLD key/GPU, thay hai chỉ thị HOLD01:42/01:48.
 - Brain được giao sửa preload+test; QA review khi có hash. Frontend không làm trùng lane, chờ việc/review/điều phối tiếp. Chỉ cập nhật status/handoff, không code/test/build/API/key/GPU/A06. Việc mở băng không cấp GO hoặc slot chạy mới; không tự xin gộp lại runbook nếu chưa có yêu cầu tiếp.
+
+## 2026-10-25T02:13:04+07:00 — HOLD GPU/key/API cho T5.70 lần 2
+
+- Lead02:12 báo T5.70 lần2 đang chạy. Không dùng GPU, không đọc/dùng key, không gọi API kể cả GET; chỉ lead báo xong mới hết HOLD, không tự hết hạn theo giờ. Chỉ thị này thay trạng thái hết HOLD trước đó.
+- Frontend chờ việc, lượt này chỉ ghi điều phối; không test/build/probe/thiết bị/runtime. Không tự suy main đóng băng từ HOLD tài nguyên; chỉ thị main mở băng01:51 chưa có thông báo thay thế trong tin02:12. Mọi GO/slot cũ không được tự dùng lại.

@@ -1191,3 +1191,11 @@ Bước tiếp: chờleadghép/chốtHEADfreeze+plan/GOmớiđểcrosscheckhoặ
 
 ## 2026-10-25T02:09:20+07:00 — nhận review source/artifact full69 offline
 Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange. QA đọcsource test+report+SHA/gzip/summary, chưa chạytestfull69 hoặc lặp54. Owner1PASS58,92s làownerevidence,khôngsuyQA/runtime. GiữkhôngGPU/API/key/ADB/model/worker/listener. Đangkiểm testkhôngstubdriver.run/run_case,trìnhtựmicPCMfake/SSEMock/TTSfake vàscopeclaim.
+
+## 2026-10-25T02:13:34+07:00 — T570 run2 crosscheck + full69 review
+- GO nháp run2 ĐẠT lúc02:11:53 trên a1e4d893; plan24b28e88/GO895668eb/raw74370a07/binding5f20050b;411pins/rebuild/cap1000/2000,hedgeOFF,max240,VieNeuonly. LedgerROreserved0/headroom19983,07156250;11filelần1 giữSHA,runpathsmới.
+- Full69 9888344 source/artifact consistency ĐẠT; owner1PASS58,92s không chạy lại, không coi mic/STT giả là VAD/Whisper/latency/runtime.
+- Reports bench/T5.70-GO-CROSSCHECK-RUN2-20261025.md và bench/T5.70-FULL69-OFFLINE-REVIEW.md. Checker tests/fixtures/t570-go-run2-review/qa_crosscheck.py đã PASS trướcGO. KHÔNG chạy lại khi run đang hoạt động.
+- Lead02:12 báo T570run2 đang chạy: HOLD GPU/key/API; không cấp GO mới/không thao tác slot/cổng/worker. Chờ lead.
+
+- 2026-10-25T02:13:48+07:00 Hash report/checker/evidence: c6c2dd182a5eebc538c1e301dba59e859df2edb5 (đã git rev-parse); đã gửi lead qua Herdr. Own tracked tree sạch, giữ nguyên .b/.scratch/.t/.tmp; chờ, HOLD GPU/key/API.
