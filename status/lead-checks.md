@@ -886,3 +886,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 01:25 cron: A06 rút; qa kiểm chuỗi T5.70 CLI + FIFO fix 382715e; voice helper readiness.
 - 10-25 01:34 main c77b553f: T5.70 policy hedge OFF 06f8b1b, bảng 69 ad77810, CLI ffb0d53, FIFO fix 382715e + QA 4e3fd50 (brain 685/tests 800/voice 615). Readiness voice c85af5b ĐẠT brain fc0e916. GO slot GPU 0đ readiness: ref 'la-lead T5.70 readiness 2026-10-25 c85af5b', tới 01:50.
 - 10-25 01:35 cron: A06 rút; voice readiness GPU; brain soạn lệnh plan T5.70.
+- 10-25 01:36 readiness T5.70 GPU xong 01:35:58: READY_SMOKE_ONLY A/B ok, exit 0, verify-clean CLEAN, GPU trả (60 MiB/0%), API 0. Chờ hash evidence voice rồi gộp + đóng băng main.

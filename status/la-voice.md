@@ -477,3 +477,5 @@
 - 2026-10-25T01:31:17+07:00 Nhận brain review readiness c85af5ba ĐẠT source/CPU: fc0e9162549e48edbf040a968703b81999afa1ae, reviewer82PASS41sub/9,45s +7 kiểm độc lập/audit[]. Candidate c85af5ba và helperSHA ddd0ba5b… giữ nguyên; chờ GO, chưa GPU/model/nvidia-smi/API.
 
 - 2026-10-25T01:34:32+07:00 START GPU readiness 0đ theo GO lead01:34 tới01:50, revision c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc, ref la-lead T5.70 readiness 2026-10-25 c85af5b, port18770. Chỉ startup/health/close; sau process thoát verify-clean và GPU. Không API/LLM/key.
+
+- 2026-10-25T01:38:24+07:00 DONE GPU readiness0đ GO01:34: READY_SMOKE_ONLY + CLEAN sau process exit0; A/B strict ok, audit0, worker/socket sạch. GPU trả01:35:58: compute rỗng, used60MiB, utilization0%,8770/18770 trống. Evidence e14d5581f9ba6bba4fed7fec37c17577cbcab1bb, source chạy c85af5ba. Không API/LLM/key; không dùng tiếp slot/không69lượt.
