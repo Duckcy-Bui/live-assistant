@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-24T23:33:10+07:00",
+  "candidate": "4c693cdd1a12b814cab8eaf2dd1094ed6e7cfcc8",
+  "scope": "offline_source_and_fixture",
+  "production_changed": false,
+  "qa_tests": {
+    "passed": 100,
+    "subtests_passed": 4,
+    "seconds": 0.32,
+    "files": [
+      "android/tools/tests/test_a4_xuat_log.py",
+      "tests/test_android_a4.py",
+      "tests/test_android_a4_frame.py",
+      "tests/test_android_a4_calibrated.py",
+      "tests/test_android_a4_candidate_log.py"
+    ]
+  },
+  "python_sha256": "35087ae788d8589e7b9cd87b57b106766cfa37d92be4a4fb5f17cdb631a77ae6",
+  "verdict": "PASS_OFFLINE",
+  "adb_real": false,
+  "api": false,
+  "gpu": false,
+  "android_acceptance": "UNASSESSED"
+}
