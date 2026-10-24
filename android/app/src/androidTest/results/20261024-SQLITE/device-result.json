@@ -1,0 +1,250 @@
+{
+  "source": "ff99743bd297ad92ad9dffcc111071022315b9af",
+  "go": "la-lead 2026-10-24 10:26 L-59",
+  "start": "2026-10-24T10:28:04.958355+07:00",
+  "serial": "R7AY70F3DPT",
+  "steps": [
+    {
+      "name": "app_permissions",
+      "args": [
+        "/home/duckcy/Android/Sdk/build-tools/35.0.0/aapt",
+        "dump",
+        "permissions",
+        "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-sqlite-instrumentation/android/app/build/outputs/apk/debug/app-debug.apk"
+      ],
+      "start": "2026-10-24T10:28:04.983242+07:00",
+      "end": "2026-10-24T10:28:04.991474+07:00",
+      "duration_s": 0.008,
+      "exit_code": 0,
+      "log": "app_permissions.log",
+      "sha256": "bf5ad823df9d882a1d5e63e19965aae0b884722ab249266d5addaa5ea5d56c7c"
+    },
+    {
+      "name": "test_permissions",
+      "args": [
+        "/home/duckcy/Android/Sdk/build-tools/35.0.0/aapt",
+        "dump",
+        "permissions",
+        "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-sqlite-instrumentation/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+      ],
+      "start": "2026-10-24T10:28:04.991630+07:00",
+      "end": "2026-10-24T10:28:04.993813+07:00",
+      "duration_s": 0.002,
+      "exit_code": 0,
+      "log": "test_permissions.log",
+      "sha256": "11dfa2a3494ac535dc44d4906cdb74c525bcaa9939b8f42ea933edf2d1302af2"
+    },
+    {
+      "name": "install_app",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "install",
+        "-r",
+        "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-sqlite-instrumentation/android/app/build/outputs/apk/debug/app-debug.apk"
+      ],
+      "start": "2026-10-24T10:28:05.014084+07:00",
+      "end": "2026-10-24T10:28:11.827896+07:00",
+      "duration_s": 6.814,
+      "exit_code": 0,
+      "log": "install_app.log",
+      "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+    },
+    {
+      "name": "install_test",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "install",
+        "-r",
+        "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-sqlite-instrumentation/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+      ],
+      "start": "2026-10-24T10:28:11.828238+07:00",
+      "end": "2026-10-24T10:28:13.491618+07:00",
+      "duration_s": 1.663,
+      "exit_code": 0,
+      "log": "install_test.log",
+      "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+    },
+    {
+      "name": "android_release",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "getprop",
+        "ro.build.version.release"
+      ],
+      "start": "2026-10-24T10:28:13.491929+07:00",
+      "end": "2026-10-24T10:28:13.538994+07:00",
+      "duration_s": 0.047,
+      "exit_code": 0,
+      "log": "android_release.log",
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "name": "android_sdk",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "start": "2026-10-24T10:28:13.539315+07:00",
+      "end": "2026-10-24T10:28:13.567910+07:00",
+      "duration_s": 0.029,
+      "exit_code": 0,
+      "log": "android_sdk.log",
+      "sha256": "a4b2c5db15348c29451e18b8307e5ef81625ea638e807935f39ceaa8d9ac7758"
+    },
+    {
+      "name": "suite",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "am",
+        "instrument",
+        "-w",
+        "-r",
+        "vn.live.assistant.test/vn.live.assistant.brain.LedgerInstrumentationRunner"
+      ],
+      "start": "2026-10-24T10:28:13.568245+07:00",
+      "end": "2026-10-24T10:28:15.963453+07:00",
+      "duration_s": 2.395,
+      "exit_code": 0,
+      "log": "suite.log",
+      "sha256": "060b512e9525d84c554a23fa1e560cf9a8e37096bb63d7ff21b51dfe0536ddda"
+    },
+    {
+      "name": "seed",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "am",
+        "instrument",
+        "-w",
+        "-r",
+        "-e",
+        "ledger_mode",
+        "seed",
+        "-e",
+        "ledger_token",
+        "d9b8181414a749a78f7dcab7d41a61d5",
+        "vn.live.assistant.test/vn.live.assistant.brain.LedgerInstrumentationRunner"
+      ],
+      "start": "2026-10-24T10:28:15.963978+07:00",
+      "end": "2026-10-24T10:28:16.881577+07:00",
+      "duration_s": 0.918,
+      "exit_code": 0,
+      "log": "seed.log",
+      "sha256": "877de3ce07205ca654fa7057eca768621b69daf23350d4dc98a26311f0dc0707"
+    },
+    {
+      "name": "verify",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "am",
+        "instrument",
+        "-w",
+        "-r",
+        "-e",
+        "ledger_mode",
+        "verify",
+        "-e",
+        "ledger_token",
+        "d9b8181414a749a78f7dcab7d41a61d5",
+        "vn.live.assistant.test/vn.live.assistant.brain.LedgerInstrumentationRunner"
+      ],
+      "start": "2026-10-24T10:28:16.882018+07:00",
+      "end": "2026-10-24T10:28:17.741649+07:00",
+      "duration_s": 0.86,
+      "exit_code": 0,
+      "log": "verify.log",
+      "sha256": "fde253ee4ba274a8323eac0f0be64b3ae47e198bd150a31acf9958c5d8bb801d"
+    },
+    {
+      "name": "uninstall_test",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "uninstall",
+        "vn.live.assistant.test"
+      ],
+      "start": "2026-10-24T10:28:17.742063+07:00",
+      "end": "2026-10-24T10:28:18.038840+07:00",
+      "duration_s": 0.297,
+      "exit_code": 0,
+      "log": "uninstall_test.log",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "name": "app_retained",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "pm",
+        "path",
+        "vn.live.assistant"
+      ],
+      "start": "2026-10-24T10:28:18.039318+07:00",
+      "end": "2026-10-24T10:28:18.092296+07:00",
+      "duration_s": 0.053,
+      "exit_code": 0,
+      "log": "app_retained.log",
+      "sha256": "f7c39518379618d01af6287c79766cdfcf471e544a9efbb562e42943264da181"
+    },
+    {
+      "name": "test_absent",
+      "args": [
+        "/home/duckcy/Android/Sdk/platform-tools/adb",
+        "-s",
+        "R7AY70F3DPT",
+        "shell",
+        "pm",
+        "list",
+        "packages",
+        "--user",
+        "0",
+        "vn.live.assistant.test"
+      ],
+      "start": "2026-10-24T10:28:18.092754+07:00",
+      "end": "2026-10-24T10:28:18.158678+07:00",
+      "duration_s": 0.066,
+      "exit_code": 0,
+      "log": "test_absent.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "api_calls": 0,
+  "key_read": false,
+  "apk_sha256": {
+    "app": "6861c94fa8080f6626f838e50eb4b95dd8f93fb0cf68f9f03402a89e1dbd997c",
+    "test": "ccc3973735a61321105e14a7cec17225ca18d7aa321cf277edd6b74d3fd1bdb5"
+  },
+  "android_release": "16",
+  "android_sdk": "36",
+  "suite": "PASS_5",
+  "restart_token": "d9b8181414a749a78f7dcab7d41a61d5",
+  "seed": "PASS",
+  "verify": "PASS",
+  "state": "PASS_DEVICE",
+  "test_removed": true,
+  "app_retained": true,
+  "test_absent": true,
+  "end": "2026-10-24T10:28:18.159297+07:00"
+}

@@ -2,7 +2,9 @@
 
 Giao lead 24/10 10:16, nền `1e7be6b`. Bộ này dùng adapter
 `SqliteLedgerStore` production và SQLite Android thật; không dùng RAM store.
-**Mới build; cả 5 test và seed/verify qua tiến trình đều UNRUN trên A06.**
+Mốc ban đầu chỉ build. Sau GO lead 24/10 10:26, cả 5 test và seed/verify
+đã đạt trên A06: xem [SQLITE-A06-RESULT.md](SQLITE-A06-RESULT.md). Các lệnh
+bên dưới vẫn cần slot mới cho lần chạy tiếp; không tự chạy lại.
 
 Không có AndroidX Test trong cache offline. Runner riêng kế thừa Instrumentation
 và dùng JUnit 4.13.2 đã có trong cache. Gradle chỉ thêm test runner và
@@ -77,4 +79,5 @@ Chỉ đạt khi suite báo `OK (5 tests)` không failure/crash; seed và verify
 `OK (1 test)`, verify báo hai PID khác nhau. Exit code adb riêng không đủ.
 Nếu process_not_restarted thì kiểm đó chưa đạt, không bỏ check PID.
 QA giữ raw log, SHA hai APK, Android/API level, giờ thực và token/PID fixture;
-không gọi API, không xuất DB thật. Chưa có kết quả thiết bị trong commit này.
+không gọi API, không xuất DB thật. Kết quả lượt đã cấp GO nằm trong SQLITE-A06-RESULT.md; không suy ra quyền
+chạy thêm từ hướng dẫn này.
