@@ -73,6 +73,8 @@ Mỗi lúc chỉ một lần chạy trả tiền trên key; PC/Android khác ph�
 
 ## 4. A4 — mẫu, ngưỡng và cách chấm rút gọn
 
+Bộ câu chốt cho T6.4: [10 câu hướng dẫn + 5 câu giới hạn, điều kiện đạt/trượt và ví dụ](android-a4-cases.md); [nháp lời mời chủ dự án](android-a4-owner-invite.md), chưa gửi. Dùng cùng bộ và đúng setup trước buổi, không tự đổi câu/đáp án sau khi đo.
+
 QA chuẩn bị/gắn hash **trước buổi**: 10 câu có đáp án/nhãn/số rõ trên app thử, 5 câu giới hạn ngoài khung/bị che/đã dừng nhìn. Có thể dùng nội dung tổng hợp từ [fixtures G2](../../tests/fixtures/g2/cases.json), nhưng phải có danh sách Android và đúng ảnh/setup; không lấy điểm PC hoặc chia bốn hồ sơ vào bản chỉ có Chung. Không cần con trỏ giả trên Android; câu hỏi vị trí nêu bằng lời.
 
 Mỗi câu có ID A4-G01..G10 hoặc A4-L01..L05, SID/turn/attempt và mã gửi. Người vận hành xác nhận ID **trước khi hỏi**, không đọc mã vào micro; nếu chưa có ô nhãn, QA ghi mapping ngay và xác nhận với log, không đoán theo thứ tự cuối buổi. Không có nhãn/setup thì giữ UNMARKED/chưa chấm, không chọn câu đẹp bù.
