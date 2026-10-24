@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "at": "2026-10-24T11:11:46.435779+07:00",
+  "reviewed_commit": "554d9ce035ad92b61df1d2af75f0a3c9854627c3",
+  "verdict": "PASS_OFFLINE_REVIEW_SINGLE_OPERATOR",
+  "source": {
+    "android/tools/a3_doi_soat.py": "1c8df44030602e60e72767315f69f9aee2079114ebfa0524193bdf9590ea700a",
+    "android/tools/a3-doi-soat.sh": "02bfc1834f73cf8da299a103ecc6b6f8a4c64b87299e688a288ccaf380c06b75",
+    "android/tools/A3-DOI-SOAT.md": "b3930f63ce4d72e86d7ab0f47138c80f27c224d190b6e620a59328bc658cd466",
+    "android/tools/test_a3_doi_soat.py": "151bd025f383c684d168e2d6d5e9c68ac134de43710dc0a39145b237c7c272d3"
+  },
+  "qa_runs": {
+    "owner_tests_rerun_by_qa": {
+      "passed": 12,
+      "failed": 0,
+      "seconds": "0.169",
+      "raw": "tool output from QA execution, not owner-provided count"
+    },
+    "independent_probes": {
+      "passed": 6,
+      "failed": 0,
+      "seconds": "0.083",
+      "log_sha256": "a196b6b1d4eec1a6a42a017512be1b160711a1b906a946f5ab66056ce267beb4",
+      "log": "test_collect_default_dry_run_does_not_invoke_adb (__main__.QaA3ToolReview.test_collect_default_dry_run_does_not_invoke_adb) ... ok\ntest_fractional_cent_decimal_and_unknown_money_preserved (__main__.QaA3ToolReview.test_fractional_cent_decimal_and_unknown_money_preserved) ... ok\ntest_local_output_exclusive_and_private (__main__.QaA3ToolReview.test_local_output_exclusive_and_private) ... ok\ntest_other_run_pending_blocks_without_exporting_other_rows (__main__.QaA3ToolReview.test_other_run_pending_blocks_without_exporting_other_rows) ... ok\ntest_remote_go_existing_or_pending_or_symlink_never_overwritten (__main__.QaA3ToolReview.test_remote_go_existing_or_pending_or_symlink_never_overwritten) ... ok\ntest_wal_change_blocks_after_exactly_two_copies (__main__.QaA3ToolReview.test_wal_change_blocks_after_exactly_two_copies) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.083s\n\nOK\n"
+    },
+    "bash_n_exit": 0
+  },
+  "probe_sha256": "462c685cb011df5af3d3f0137a9b412ee3952b5d935cde9313604d59c8a5be8b",
+  "excluded_run": "Initial QA assertion compared Decimal text trailing zeros (32.500 vs32.50000); corrected to Decimal numeric equality. Five other probes already passed; not a production failure.",
+  "limits": [
+    "No actual adb, key, GET, HTTP, phone or device file read.",
+    "No overwrite verified without concurrent writers; check+rename does not implement cross-operator atomic locking.",
+    "Operator must confirm drain, same key, PC HOLD, settled shop snapshots.",
+    "MATCH is cost reconciliation, not five-question completion or A3 acceptance."
+  ]
+}
