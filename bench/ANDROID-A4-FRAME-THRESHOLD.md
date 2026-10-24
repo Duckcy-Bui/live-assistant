@@ -50,3 +50,33 @@ dụng, tắt overlay và cùng snapshot hiện tại. Chưa lưu ảnh cá nhâ
 Probe tái tạo cơ sở: `QA_A4_FRAME_ROOT=<archive88ad6a3> .venv/bin/python
 tests/fixtures/a4-frame-review/qa_frame_score_probe.py`. Không ghi ảnh; stress tái tạo bằng cùng biến môi trường với
 `tests/fixtures/a4-frame-review/qa_frame_stress_probe.py`. Chưa làm runtime test Android.
+
+## Phụ lục triển khai 6707291
+
+Pin **6707291e508e8f84847d72d7365bd5f86c97239e**, sau88ad6a3.
+**ĐẠT source/JVM/build cho việc ghi bằng chứng và hiệu chỉnh0đ; chưa phải
+ngưỡng đã hiệu chỉnh trên A06.**
+
+- `SoAnh.xepHang` đếm số pixel lệch nguyên, sort tăng rồi tên; hoa=1 nếu hai
+  count bằng nhau, gap=(count2−count1)/57.600. Không còn maxBy chọn first tùy
+  thứ tự map. `SoKhungAndroid` log score/runner-up/gap8chữ số/hoa từ cùng JPEG.
+  Khi best đúng asset thì runner-up chính là max của13asset khác.
+- `BangChungKhung` dùng cùng snapshot khung và một lần đọc ảnh đang hiện;
+  dùng chung cho log request và hiệu chỉnh, không đọc timestamp mới để gắn
+  JPEG cũ. Lỗi so ảnh để khop_anh=-, không làm đầy số1 hay0.
+- Hiệu chỉnh mặc định tắt; giữ giữa≥0,8s hoặc extra bật rõ. Chỉ đọc snapshot/
+  assets, đồng hồ và so pixel; không tạo Brain/Shop/request, không ghi JPEG.
+  Loop nền dừng ở onStop qua quitSafely, không giữ ảnh trong report. Đường
+  nhập extra chỉ bool, không path/URI/URL. Manifest/quyền/đích mạng không đổi.
+- QA archive sạch, `clean assembleDebug testDebugUnitTest lintDebug` offline
+  JDK21/max-workers2: **272 PASS,0fail/error/skip /55s**, lint0 lỗi/9cảnh báo.
+  SoAnh4 +HieuChinh3 trong272đềuPASS. APK23.487.889byte, SHA256
+  `24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570`,
+  đúng owner. Quyền giống nguyên byte baseline7Android+permissionnội bộ.
+
+Raw `.scratch/android-a4-frame-6707291/qa-build.log`;
+[JSON kiểm triển khai](results/A4-FRAME-IMPLEMENTATION-REVIEW.json).
+Không adb/cài/API/key/GPU hoặc hiệu chỉnh thiết bị. Android/Skia/overlay/
+chia sẻ một app thật vẫn UNRUN; chưa được dùng272JVM làm xác nhận ảnh đúng
+đã gửi. Sau lần hiệu chỉnh0đ được cấp slot, cần kiểm toàn14ảnh, đặc biệt
+G01/G02 và L04, rồi lead ghim cổng trước lượt trả tiền.

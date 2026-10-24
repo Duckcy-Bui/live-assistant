@@ -1,0 +1,21 @@
+{
+  "candidate": "6707291e508e8f84847d72d7365bd5f86c97239e",
+  "checked_at": "2026-10-24T12:31:15+07:00",
+  "verdict": "PASS_SOURCE_JVM_NOT_DEVICE",
+  "clean_archive": true,
+  "tests": {
+    "passed": 272,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 55
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 9
+  },
+  "apk_sha256": "24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570",
+  "apk_bytes": 23487889,
+  "permissions_equal_baseline": true,
+  "calibration_on_device": "UNRUN"
+}
