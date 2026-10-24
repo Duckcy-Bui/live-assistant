@@ -1,0 +1,38 @@
+test_cli_still_closed_at_new_caps_before_inputs (__main__.Pure.test_cli_still_closed_at_new_caps_before_inputs) ... ok
+test_new_plan_preflight_caps_and_counterfactual_hedge (__main__.Pure.test_new_plan_preflight_caps_and_counterfactual_hedge) ... ok
+test_ram_policy_off_both_representations_and_unchanged_history (__main__.Pure.test_ram_policy_off_both_representations_and_unchanged_history) ... ok
+test_t540_separate_cap60_still_blocks61 (__main__.Pure.test_t540_separate_cap60_still_blocks61) ... ok
+test_atomic_two_arm_caps_and_overrun_no_row (__main__.Admission.test_atomic_two_arm_caps_and_overrun_no_row) ... ok
+test_raw_or_parsed_hedge_true_and_history_override_block_before_io (__main__.Guards.test_raw_or_parsed_hedge_true_and_history_override_block_before_io) ... Executing <Task finished name='Task-13' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-policy-06f8b1b7/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.296 seconds
+Executing <Task finished name='Task-14' coro=<Guards.test_raw_or_parsed_hedge_true_and_history_override_block_before_io() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-policy-review/qa_review.py:83> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.209 seconds
+ok
+test_resealed_policy_tamper_before_any_mock_io (__main__.Guards.test_resealed_policy_tamper_before_any_mock_io) ... Executing <Task finished name='Task-18' coro=<EntryTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-policy-06f8b1b7/server/brain/test_t570_entrypoint.py:156> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.297 seconds
+Executing <Task finished name='Task-19' coro=<Guards.test_resealed_policy_tamper_before_any_mock_io() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-policy-review/qa_review.py:76> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.269 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.902s
+
+OK
+{
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "totals": {
+      "A": {
+        "primary_reserve_min_vnd": "742.97031250",
+        "primary_reserve_max_vnd": "1525.97656250",
+        "primary_plus_hedge_min_vnd": "1485.94062500",
+        "primary_plus_hedge_max_vnd": "3051.95312500"
+      },
+      "B": {
+        "primary_reserve_min_vnd": "747.19937500",
+        "primary_reserve_max_vnd": "1530.20562500",
+        "primary_plus_hedge_min_vnd": "1494.39875000",
+        "primary_plus_hedge_max_vnd": "3060.41125000"
+      }
+    }
+  }
+}

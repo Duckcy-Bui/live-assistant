@@ -1,0 +1,33 @@
+{
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "totals": {
+      "A": {
+        "primary_reserve_min_vnd": "742.97031250",
+        "primary_reserve_max_vnd": "1525.97656250",
+        "primary_plus_hedge_min_vnd": "1485.94062500",
+        "primary_plus_hedge_max_vnd": "3051.95312500"
+      },
+      "B": {
+        "primary_reserve_min_vnd": "747.19937500",
+        "primary_reserve_max_vnd": "1530.20562500",
+        "primary_plus_hedge_min_vnd": "1494.39875000",
+        "primary_plus_hedge_max_vnd": "3060.41125000"
+      }
+    }
+  },
+  "candidate": "382715e7cdba3f7cfea654035a5776b768b3f88c",
+  "policy_candidate": "06f8b1b70dd6b2f7b453bfacf250c85252a69e1a",
+  "table_candidate": "ad77810fda242e479ff6fa04f1a7619fe225359e",
+  "cli_candidate": "ffb0d5363e11e840b1020e133ec4231ae3e99dc6",
+  "final_suite": {
+    "passed": 241,
+    "subtests": 2773,
+    "seconds": 46.66,
+    "blocked": []
+  },
+  "policy_probe_seconds": "1.784"
+}

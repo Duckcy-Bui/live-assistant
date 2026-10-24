@@ -1,0 +1,20 @@
+{
+  "bench/results/t570-ready-chain/cli-before-fix-suite.txt": "67dec78bf6b053ee93623abce53998abfe52ef25d1419db10883723acdd723b9",
+  "bench/results/t570-ready-chain/policy-probes.txt": "b3d3889d8f8c7fe9e6c4d1c36c6fc35758f2ee064db7b07203ca5f13776d59a1",
+  "bench/results/t570-ready-chain/final-suite.txt": "173ccb059469865044cc6c4b0052e2978b75a606925995e3f8867233b5b3e96c",
+  "bench/results/t570-ready-chain/policy-suite.txt": "0088da47b65a45cf3b7d0619ec72b2615a4c5cf3d926e4a4b1af3c232f4802a0",
+  "bench/results/t570-ready-chain/cli-policy-probes.txt": "d9f19ca52afc8898069d17d7072142319c7a77eb6ed828ba0f398a09e3fafe60",
+  "bench/results/t570-ready-chain/go-io-before.json": "d2616a0bbf0e04efbe86d50aa7cee960b658d598c764970db217bb43e9ade47a",
+  "bench/results/t570-ready-chain/go-io-after.json": "3ed34d1aaf18e8d18fcac66b78c7bb7f06ab02f2b0dd809476301ca631500eb2",
+  "bench/results/t570-ready-chain/evidence.json": "61ec6f10be816a822a22271f79f30f6dea77fe216e3263dc05fdddc3c1ba4d15",
+  "tests/fixtures/t570-policy-review/qa_review.py": "b146e807de2d271056455dbd85aa9a34573d3cc27b13bc7cb6ac810be7dc4f13",
+  "tests/fixtures/t570-cli-review/qa_approval_io.py": "3433871532541e7e201a9093d39cc61251acc02201a084c7a1c398967db6f1d1",
+  "candidate:server/brain/t570_approval.py": "69b48a889fad45c00e47debc90a5a3ab789db04c2eaf66236b5a546be5a58184",
+  "candidate:server/brain/t570_budget.py": "e82b70574fa2a73975f0c20b1732795d859ca94954ec26f69951068b1f576db0",
+  "candidate:server/brain/t570_startup.py": "34e556da5517e7a83c454201d1d34344457cd49dc6db683edccfd7fe703bd39c",
+  "candidate:server/brain/t570_entrypoint.py": "5e3ce1b990be77a0cf9975982b19bec5d6d6ccd805a009faac60ded8e80be6a1",
+  "candidate:server/brain/t570_cli.py": "425ff8b3942eebf232b3cf4692fb03996ed6c3e661ef0002be55754247e968d4",
+  "candidate:server/brain/t570_preflight.py": "8a29783895cc4f75129896ef865e6c3d185b5734e9d8623e5ae4e3317b72c9a1",
+  "candidate:server/brain/t570_slot.py": "6b03a332947387a9749a0d200a9e0e03fe1890af846a1464a8cb58589e4b92ea",
+  "candidate:config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda"
+}

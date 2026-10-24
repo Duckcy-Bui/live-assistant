@@ -1,0 +1,39 @@
+{
+  "revision": "382715e7cdba3f7cfea654035a5776b768b3f88c",
+  "rows": [
+    {
+      "case": "regular600",
+      "entered": true,
+      "timed_out": false,
+      "pass": true,
+      "result": {
+        "read": true,
+        "fixture": true
+      },
+      "elapsed_s": 0.139
+    },
+    {
+      "case": "regular644",
+      "entered": true,
+      "timed_out": false,
+      "pass": true,
+      "result": {
+        "rejected": true
+      },
+      "elapsed_s": 0.132
+    },
+    {
+      "case": "fifo600",
+      "entered": true,
+      "timed_out": false,
+      "pass": true,
+      "result": {
+        "rejected": true
+      },
+      "elapsed_s": 0.134
+    }
+  ],
+  "passed": 3,
+  "failures": 0,
+  "scope": "owned fixtures; child audit blocks private files and socket; timeout kills and waits only own child"
+}
