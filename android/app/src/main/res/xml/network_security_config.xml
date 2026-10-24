@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L-60 (chủ dự án GO nối thật A3, lead 10:33): chỉ HTTPS, chỉ CA hệ thống, KHÔNG tin CA người dùng cài thêm, không
+     ngoại lệ cleartext/debug. Android không giới hạn được INTERNET theo tên miền: app chỉ gọi đúng một địa chỉ
+     https://api.shopaikey.com/v1/messages, do ShopMessagesClient chặn sẵn (không proxy, không chuyển hướng, URL cố định). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.shopaikey.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

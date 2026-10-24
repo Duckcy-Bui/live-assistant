@@ -2,6 +2,7 @@ package vn.live.assistant.phien
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.live.assistant.giong.CauGoi
 import vn.live.assistant.giong.Goi
@@ -53,9 +54,11 @@ class CauPhienTest {
 
     @Test fun banThuTheoCoKeyVaKhongMangKey() {
         val s0 = TrangThaiPhien()
-        assertEquals(CauPhien.BAN_THU, CauPhien.banThu(s0))
+        assertEquals(CauPhien.BAN_THU_CHUA_KEY, CauPhien.banThu(s0))
         val s1 = s0.ap(SuKien.KeyDoi(true, "lak-1"))
-        assertEquals(CauPhien.BAN_THU_CO_KEY, CauPhien.banThu(s1))
+        assertEquals(CauPhien.NUT_MAU_KHONG_GUI, CauPhien.banThu(s1))      // chưa xác nhận nhận giọng/giọng đọc
+        val s2 = s1.copy(goi = Goi(TrangThaiGoi.SAN_SANG), giong = true)
+        assertTrue(CauPhien.banThu(s2).startsWith("Khi gói tiếng Việt đã sẵn sàng, Google nhận giọng ngay trên điện thoại"))
         assertEquals("lak-1", s1.nhanKey)
         assertNull(s1.ap(SuKien.KeyDoi(false, "lak-1")).nhanKey)
     }

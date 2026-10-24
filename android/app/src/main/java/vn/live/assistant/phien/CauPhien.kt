@@ -100,8 +100,22 @@ object CauPhien {
     fun riengTu(s: TrangThaiPhien): String? = if (s.goi.ngheDuoc) null else "Nhận giọng trên máy chưa sẵn sàng."
 
     // Mục 6.1 (la-po 2ba3da2): bản A3 chưa nối model.
-    /** Chú thích ô Bản thử theo có key hay chưa (app vẫn chưa có INTERNET). */
-    fun banThu(s: TrangThaiPhien): String = if (s.coKey) BAN_THU_CO_KEY else BAN_THU
+    /** Chú thích ô Bản thử, bản đã có INTERNET (L-60). Có key: câu riêng tư mục 4 khi nhận giọng và giọng đọc trong máy
+     *  đều đã xác nhận, kèm câu nút mẫu; chưa xác nhận thì riengTu đã hiện "Nhận giọng trên máy chưa sẵn sàng.". */
+    fun banThu(s: TrangThaiPhien): String = when {
+        !s.coKey -> BAN_THU_CHUA_KEY
+        s.goi.ngheDuoc && s.giong == true -> RIENG_TU_A3 + " " + NUT_MAU_KHONG_GUI
+        else -> NUT_MAU_KHONG_GUI
+    }
+
+    // Mục 4 (bản hội thoại A3: nhận dạng và giọng Google đều trên máy, đã nối model), nguyên văn.
+    const val RIENG_TU_A3 = "Khi gói tiếng Việt đã sẵn sàng, Google nhận giọng ngay trên điện thoại; âm thanh không được gửi đi " +
+        "để nhận dạng. Giọng Google đã tải cũng đọc câu trả lời trong máy. Chữ câu hỏi và hình cần thiết từ phần bạn đã chọn " +
+        "chia sẻ được gửi tới ShopAIKey để tạo câu trả lời. Live Assistant không lưu ảnh màn hình thành tệp hay vào album."
+    // Câu nút mẫu tách từ 6.3/6.4.
+    const val NUT_MAU_KHONG_GUI = "Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời."
+    // NHÁP (chờ la-po): đã có quyền mạng (L-60) nhưng chưa có key.
+    const val BAN_THU_CHUA_KEY = "Chưa có key nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. " + NUT_MAU_KHONG_GUI
 
     // NHÁP (chờ la-po): đã có key nhưng app chưa có quyền mạng.
     const val BAN_THU_CO_KEY = "Bản nối thử đã có key nhưng chưa có quyền mạng nên câu hỏi bạn nói chưa được gửi tới dịch vụ " +
