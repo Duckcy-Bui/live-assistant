@@ -1,0 +1,22 @@
+{
+  "candidate": "dba1bcc80363229ad98e3a6d460286dd784e6ede",
+  "checked_at": "2026-10-24T21:45:01+07:00",
+  "verdict": "PASS_SOURCE_JVM_BUILD",
+  "tests": {
+    "passed": 274,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 43
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 9
+  },
+  "apk_sha256": "723a1c8f8eeb369d3411b7b91bdf3f230646a46382bc1484ddddb898aa89420d",
+  "apk_bytes": 23487889,
+  "physical_audio": "UNRUN",
+  "real_api_calls": 0,
+  "real_adb": 0,
+  "build_log_sha256": "5d213ca0560d1fc29312347cb6f81f8ebe57d65835f9d2c24173948a2896a8f4"
+}
