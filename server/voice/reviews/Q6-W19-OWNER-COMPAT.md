@@ -12,4 +12,4 @@ Lệnh trên candidate:
 CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/brain/reviews server/voice/tests
 ```
 
-**642 passed, 4 deselected in 127.93s**. Bao gồm test W19 từng lỗi, toàn bộ brain/reviews và voice trên nền cf3e793d. Không GPU/model thật/API/key/âmowner/A06. Main đang đóng băng theo lead, không gộp/push; lead pick bản sửa sau run.
+**642 passed, 4 deselected in 127.93s**. Bao gồm test W19 từng lỗi, toàn bộ brain/reviews và voice trên nền cf3e793d. Không GPU/Whisper thật/TTS thật/API/key/âmowner/A06; suite có VAD ONNX CPU và âm fixture. Main đang đóng băng theo lead, không gộp/push; lead pick bản sửa sau run.
