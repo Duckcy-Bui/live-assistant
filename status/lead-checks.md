@@ -876,3 +876,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 00:25 cron: A06 rút; brain sửa settle, frontend cổng giá T5.70, qa rảnh, voice chờ review.
 - 10-25 00:35 cron: A06 rút; brain sửa P2 headroom (voice); frontend T570 giá/paths b75796c chờ review; qa kiểm tích hợp main.
 - 10-25 00:43 QA tích hợp main 3543d95 ĐẠT (06e2966/335c26d/d9da60e): APK 54a74b09…, Android 310/0, R8 0 ngoài allowlist, CPU suites xanh (voice 1 FAIL chỉ do audit chặn hostname; ca gốc PASS).
+- 10-25 00:46 cron: A06 rút; brain high-water exposure; qa review b75796c; voice/frontend/po rảnh.

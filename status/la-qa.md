@@ -575,3 +575,6 @@ Lead00:28 giao kiểmmain3543d959672c98add1c35e41b2d4db732ca52609 trướcA4: ar
 ## 2026-10-25T00:43:02+07:00 — tích hợp3543d959 đã kiểm xong
 ArchiveAndroidsạch39s:310JVM/0,lint0lỗi9cảnhbáo;APK54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad,23.504.273byte. Manifest+NSCbinary bằng997188a,8uses-permission cũ(7Android+1signaturegenerated). R8DAT_TINH_CON_MU/4877lớp/39networkcalls/0ngoàiallowlist/31blindthưviện,khôngsuyruntime. CPUbrain605+582sub/app191/tests800+81sub/ops105+27sub/tools93+22sub/web193/bench119qua. Voice613PASS1skip4GPUdeselect+1FAILdoauditQAgetaddrinfohostlocal; đúngca nguyênbản bỏwrapperPASS0,38s,khôngsửaproduction/khôngchạytoànbộlại. KhôngADB/API/GPU;mọitiếntrìnhbuild/CPUđãexit.
 Tiếp reviewc1427d8:voicereport1620720c phátP2estimated→final làmcp50→30/c30lọt;chưaQAđạt,khôngmerge. Sauđób75796cT570pricepaths. .b/.scratch/.t/.tmpgiữ.
+
+## 2026-10-25T00:44:49+07:00 — c1427d8 còn P2 estimated→final
+QA6probeSQLite tạm4PASS2FAIL0,235s/audit[]; cả2thứtựfinaltrướcsaurequestmới cp110 làmexposure50→30/c30lọt. Đãbáolead+brain;khôngĐẠTc142. Chờhashhigh-water exposuremới theo lead00:40;khôngsửaproduction. Reportbench/T5.40-USAGE-HEADROOM-REVIEW.md,sẽcommitriêng. KhôngAPI/GPU/ADB/ledgerthật. Tíchhợp3543d959 đãgửi chuỗi06e29660+335c26dd+d9da60e5.
