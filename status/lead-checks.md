@@ -917,3 +917,4 @@ T5.70 GO-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b
 T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1
 - 10-25 03:13 slot nhả, MAIN MỞ BĂNG. Tổng chi ngày 25: 16,93 + 120,16 + 425,39 = 562,48đ (A/B cả 3 lần 545,55đ ≤ 2.000).
 - 10-25 03:15 cron: A06 rút; brain latency + gói mù P/Q; po chờ.
+- 10-25 03:19 T5.70 run3 phân tích sơ bộ (2532f11, chưa gộp để giữ mù): 19 cặp phím, final→TTS p50 A 4017,65/B 3586,00 ms, p90 A 5699,87/B 4026,69; ≤3,5 s A 4/19, B 9/19; quality UNASSESSED. Giao po chấm mù P/Q (packet 9964a94c…, mapping dbfd14e1… khóa).
