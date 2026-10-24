@@ -375,3 +375,4 @@
 - 10:26 bắt đầu lead 10:26: cập nhật android-a2-voice.md số lần 4 + sửa phân đoạn (stopListening trước đóng pipe), nhánh la-android-voice
 - 10:30 xong lead 10:26: la-android-voice e75d756 (2b: EXTRA_SEGMENTED_SESSION String=EXTRA_AUDIO_SOURCE + stopListening trước đóng pipe + không ghi đè kết quả) + 85e3287 docs lần 4; đính chính giả thuyết đóng pipe; đã báo lead. Chờ lượt máy 2b
 - 10:31:08 NHẬN MÁY A06 (lead 10:31): APK la-android-voice e75d756, chỉ nút 2b + a2-keo
+- 10:31:49 adb install -r APK e75d756 (sha256 9225bb48…)
