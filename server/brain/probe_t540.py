@@ -34,11 +34,10 @@ from .t540_pricing import PIN_KIND, parse_pricing, selected_binding, binding_sha
 
 MAIN=Path('/home/duckcy/work/live-assistant')
 MODEL='claude-haiku-5-5'
-FENCE=MAIN/'server/brain/runtime-data/t5.40-cache.started.json'
-OUT=Path(__file__).with_name('t5.40-cache-probe.json')
 
 
-def build_plan(root=MAIN, *, pricing_file):
+def build_plan(root=MAIN, *, pricing_file, output=None, fence=None):
+    paths=guards.run_paths(root,output,fence)
     pricing_raw=Path(pricing_file).read_bytes()
     pricing=parse_pricing(pricing_raw)
     root=Path(root);cfg=load_config(root/'config/config.toml')
@@ -54,7 +53,7 @@ def build_plan(root=MAIN, *, pricing_file):
         images[ordinal]=buf.getvalue()
         rows.append({'ordinal':ordinal,'case':cid,'prompt':case['question'],
             'image_sha256':sha(images[ordinal]),'image':case['image']})
-    plan={'task':'T5.40','model':MODEL,'max_tokens':60,'requests':3,'max_run_vnd':'60',
+    plan={'run_paths':paths,'task':'T5.40','model':MODEL,'max_tokens':60,'requests':3,'max_run_vnd':'60',
         'pricing_sha256':sha(pricing_raw),  # raw provenance, không phải cổng so response
         'pricing_pin_kind':PIN_KIND,'pricing_binding':binding,
         'pricing_binding_sha256':binding_sha256(binding),
@@ -78,7 +77,7 @@ def build_plan(root=MAIN, *, pricing_file):
 
 
 async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
-                  output=OUT,fence=FENCE,transport=None,key_reader=None,ledger=None,
+                  output=None,fence=None,transport=None,key_reader=None,ledger=None,
                   sleep=asyncio.sleep,slot_path=None,clean_before=False,monotonic=None,approval=None):
     # Không có đường live vô tình mở từ --run hoặc import. MockTransport không I/O thật.
     if not isinstance(transport,httpx.MockTransport) and not guards.LIVE_PROBE_ENABLED:
@@ -103,6 +102,10 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
             or [r['case'] for r in plan['rows']]!=['D02','D02','D03']
             or model_key_path(MODEL,cfg.brain['model_key_paths'])!=KEY_PATH):
         raise ValueError('invalid_plan')
+    output,fence=guards.verify_run_paths(plan,cfg,output,fence)
+    # Chặn cả artifact cũ trước mở ledger/slot/key/HTTP; O_EXCL vẫn là chốt cuối.
+    if output.exists() or fence.exists():
+        raise FileExistsError('run_artifact_exists')
     ledger=ledger or BudgetLedger(cfg.cost['ledger_path'],cfg.cost['daily_vnd'])
     pending,remaining=guards.ledger_admission(ledger)
     slot=RunSlot(slot_path or Path(cfg.main_root)/guards.SHARED_SLOT,day=ledger.day)
@@ -269,6 +272,8 @@ def main(argv=None):
     p.add_argument('--expected-plan',default='');p.add_argument('--max-run-vnd',default='60')
     p.add_argument('--go-file',type=Path);p.add_argument('--go-sha256')
     p.add_argument('--clean-before',action='store_true')
+    p.add_argument('--output',type=Path,help='Report mới; được ghim vào plan')
+    p.add_argument('--fence',type=Path,help='Fence mới dùng một lần; được ghim vào plan')
     p.add_argument('--pricing-file',type=Path,help='JSON /pricing đã duyệt; ghim SHA256 nguyên byte')
     args=p.parse_args(argv)
     if args.run and not guards.LIVE_PROBE_ENABLED:
@@ -277,11 +282,13 @@ def main(argv=None):
         raise SystemExit('GO_file_hash_and_clean_before_required')
     if args.pricing_file is None:
         raise SystemExit('pricing_file_required')
-    plan,images,cfg=build_plan(pricing_file=args.pricing_file)
+    if args.output is None or args.fence is None:
+        raise SystemExit('output_and_fence_required')
+    plan,images,cfg=build_plan(pricing_file=args.pricing_file,output=args.output,fence=args.fence)
     if not args.run:
         print(json.dumps(plan,ensure_ascii=False,indent=2));return
     result=asyncio.run(execute(plan,images,cfg,go_ref=args.go_ref,expected_plan=args.expected_plan,
-                              max_run_vnd=args.max_run_vnd,clean_before=args.clean_before,
+                              max_run_vnd=args.max_run_vnd,clean_before=args.clean_before,output=args.output,fence=args.fence,
                               approval=ProbeApprovalFile(args.go_file,args.go_sha256,Path(cfg.main_root))))
     print(json.dumps({k:result.get(k) for k in ('state','post_count','shop_delta_vnd','ledger_vnd','error_type','slot_released','cleanup_error_type')}))
 

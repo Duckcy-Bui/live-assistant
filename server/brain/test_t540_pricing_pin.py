@@ -18,7 +18,7 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
     async def test_plan_pins_exact_snapshot_bytes_and_changes_plan_digest(self):
         self.assertEqual(self.plan['pricing_sha256'],probe.sha(fixtures.PRICING_BYTES))
         self.pricing_file.write_bytes(fixtures.PRICING_BYTES+b'\n')
-        other,_,_=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file)
+        other,_,_=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file,output=self.root/'result.json',fence=self.root/'fence')
         self.assertEqual(other['pricing_sha256'],probe.sha(fixtures.PRICING_BYTES+b'\n'))
         self.assertNotEqual(other['plan_sha256'],self.plan['plan_sha256'])
         self.assertEqual(other['pricing_binding_sha256'],self.plan['pricing_binding_sha256'])
@@ -28,6 +28,8 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
         changed['groups'][0]['models'][0]['input']=0.5 # rẻ hơn cũng không tự chấp nhận
         bodies=[(json.dumps(changed).encode(),'blocked_pricing_changed'),(b'not JSON','blocked_pricing_invalid')]
         for n,(body,state) in enumerate(bodies):
+            self.plan['run_paths']=probe.guards.run_paths(self.cfg.root,self.root/f'result-{n}.json',self.root/f'fence-{n}')
+            self.plan['plan_sha256']=probe.sha(probe.canonical({k:v for k,v in self.plan.items() if k!='plan_sha256'}))
             seen=[]
             async def wire(req):
                 seen.append((req.method,req.url.path))
@@ -72,7 +74,7 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
     async def test_new_pricing_plan_does_not_reuse_previous_go(self):
         approval=self.grant()
         self.pricing_file.write_bytes(fixtures.PRICING_BYTES+b'\n')
-        self.plan,self.images,self.cfg=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file)
+        self.plan,self.images,self.cfg=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file,output=self.root/'result.json',fence=self.root/'fence')
         with self.assertRaises(ValueError):
             await self.run_probe(lambda r:self.fail('HTTP'),approval=approval)
         self.assertFalse((self.root/'api-slot').exists())
@@ -100,8 +102,8 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(probe,'execute',side_effect=AssertionError('execute')), \
              patch.object(probe,'build_plan',return_value=({'fixture':True},{},None)) as build, \
              patch('builtins.print'):
-            probe.main(['--pricing-file',str(self.pricing_file)])
-        build.assert_called_once_with(pricing_file=self.pricing_file)
+            probe.main(['--pricing-file',str(self.pricing_file),'--output',str(self.root/'result.json'),'--fence',str(self.root/'fence')])
+        build.assert_called_once_with(pricing_file=self.pricing_file,output=self.root/'result.json',fence=self.root/'fence')
 
     async def test_order_presentation_and_numeric_spelling_change_are_accepted(self):
         original=copy.deepcopy(fixtures.PRICING)
@@ -109,7 +111,7 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
         original['groups'][0]['models'].append({'name':'unrelated','input':9})
         original['groups'].append({'name':'other','models':[]})
         self.pricing_file.write_text(json.dumps(original))
-        self.plan,self.images,self.cfg=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file)
+        self.plan,self.images,self.cfg=probe.build_plan(fixtures.ROOT,pricing_file=self.pricing_file,output=self.root/'result.json',fence=self.root/'fence')
         changed=copy.deepcopy(original)
         changed['vendors'].reverse();changed['groups'][0]['models'].reverse();changed['groups'].reverse()
         target=changed['groups'][1]
@@ -161,6 +163,8 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
             bodies.append((exponent, fixtures.PRICING_BYTES.replace(b'\"input\":1',
                 b'\"input\":' + exponent.encode()), 'blocked_pricing_invalid'))
         for n,(name,body,state) in enumerate(bodies):
+            self.plan['run_paths']=probe.guards.run_paths(self.cfg.root,self.root/f'negative-{n}.json',self.root/f'negative-fence-{n}')
+            self.plan['plan_sha256']=probe.sha(probe.canonical({k:v for k,v in self.plan.items() if k!='plan_sha256'}))
             seen=[]
             async def wire(req):
                 seen.append((req.method,req.url.path));return httpx.Response(200,content=body)

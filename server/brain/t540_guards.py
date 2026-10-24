@@ -27,6 +27,41 @@ def ledger_admission(ledger):
     return pending, ledger.cap - sum((Decimal(row[0]) for row in amounts), Decimal(0))
 
 
+def run_paths(root, output, fence):
+    """Đường artifact tường minh, chuẩn hoá và nằm trong checkout sẽ chạy."""
+    root = Path(root).resolve()
+    result = {}
+    for name, value in (('output', output), ('fence', fence)):
+        if not isinstance(value, (str, Path)) or not str(value):
+            raise ValueError('run_paths_required')
+        path = Path(value)
+        if not path.is_absolute():
+            path = root / path
+        # Không theo symlink có sẵn khi xác định đường được lead duyệt.
+        if any(part.is_symlink() for part in (path, *path.parents)):
+            raise ValueError('run_path_symlink')
+        path = path.resolve()
+        if not path.is_relative_to(root) or path == root:
+            raise ValueError('run_path_outside_root')
+        result[name] = str(path)
+    if result['output'] == result['fence']:
+        raise ValueError('run_paths_collide')
+    return result
+
+
+def verify_run_paths(plan, cfg, output=None, fence=None):
+    pinned = plan.get('run_paths')
+    if not isinstance(pinned, dict) or set(pinned) != {'output', 'fence'}:
+        raise ValueError('run_paths_required')
+    if run_paths(cfg.root, pinned['output'], pinned['fence']) != pinned:
+        raise ValueError('run_paths_not_canonical')
+    actual = run_paths(cfg.root, output if output is not None else pinned['output'],
+                       fence if fence is not None else pinned['fence'])
+    if actual != pinned:
+        raise ValueError('run_paths_mismatch')
+    return Path(actual['output']), Path(actual['fence'])
+
+
 def verify_plan(plan, images, cfg):
     unsigned = {k:v for k,v in plan.items() if k != 'plan_sha256'}
     if sha(canonical(unsigned)) != plan.get('plan_sha256'):
@@ -47,6 +82,7 @@ def verify_plan(plan, images, cfg):
         raise ValueError('runner_changed_since_plan')
     if sha((Path(cfg.root)/'config/config.toml').read_bytes()) != plan['config_sha256']:
         raise ValueError('config_changed')
+    verify_run_paths(plan, cfg)
     if plan['settle_s'] != SETTLE_S or plan['shared_slot'] != SHARED_SLOT:
         raise ValueError('execution_plan_changed')
     for row in plan['rows']:

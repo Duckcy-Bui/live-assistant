@@ -36,8 +36,9 @@ class GoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['approval_sha256'],approval.sha256)
         self.assertTrue(result['slot_released']);self.assertFalse((self.root/'api-slot').exists())
         self.assertIsNone(result['financial_finalization']['billing_window_complete'])
-        again=await self.run_probe(shop,approval=approval)
-        self.assertTrue(again['slot_released']);self.assertEqual(len(shop.posts),3)
+        with self.assertRaisesRegex(FileExistsError,'run_artifact_exists'):
+            await self.run_probe(shop,approval=approval)
+        self.assertEqual(len(shop.posts),3)
 
     async def test_wrong_scope_or_cap_never_key_http_fence_or_slot(self):
         cases=[dict(task='T5.70'),dict(version=True),dict(day='2000-01-01'),
@@ -204,10 +205,13 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(kw['expected_plan'],'a'*64)
                 self.assertEqual(kw['max_run_vnd'],'60')
                 self.assertTrue(kw['clean_before'])
+                self.assertEqual(kw['output'],root/'result.json')
+                self.assertEqual(kw['fence'],root/'fence')
                 return dict(state='fixture-not-run',post_count=0,slot_released=False)
             with patch.object(probe,'build_plan',return_value=({}, {}, SimpleNamespace(main_root=root))), \
                  patch.object(probe,'execute',side_effect=fake_execute):
                 probe.main(['--run','--go-file',str(path),'--go-sha256','b'*64,'--expected-plan','a'*64,
                             '--max-run-vnd','60','--go-ref','fixture','--clean-before',
-                            '--pricing-file',str(root/'pricing.json')])
+                            '--pricing-file',str(root/'pricing.json'),'--output',str(root/'result.json'),
+                            '--fence',str(root/'fence')])
             self.assertEqual(len(calls),1)

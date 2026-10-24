@@ -40,7 +40,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.root=Path(self.tmp.name)
         self.pricing_file=self.root/'pricing.json';self.pricing_file.write_bytes(PRICING_BYTES)
         with patch('server.brain.async_provider.read_shop_key',side_effect=AssertionError('key')):
-            self.plan,self.images,self.cfg=build_plan(ROOT,pricing_file=self.pricing_file)
+            self.plan,self.images,self.cfg=build_plan(ROOT,pricing_file=self.pricing_file,output=self.root/'result.json',fence=self.root/'fence')
         self.ledger=BudgetLedger(self.root/'ledger')
     async def run_probe(self,shop,**kwargs):
         options=dict(key_reader=lambda:'fixture',sleep=no_sleep,slot_path=self.root/'api-slot',clean_before=True)
@@ -71,9 +71,8 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(Decimal(result['ledger_vnd']),Decimal(result['shop_delta_vnd']))
         self.assertLess(sum(map(Decimal,result['reserve_each_vnd'])),60)
         before=(self.root/'result.json').read_bytes()
-        repeated=await self.run_probe(shop)
-        self.assertEqual(repeated['state'],'runner_error')
-        self.assertTrue(repeated['slot_released'])
+        with self.assertRaisesRegex(FileExistsError,'run_artifact_exists'):
+            await self.run_probe(shop)
         self.assertEqual((self.root/'result.json').read_bytes(),before)
         self.assertEqual(len(shop.posts),3)
     async def test_http503_stops_after_one_and_does_not_retry(self):

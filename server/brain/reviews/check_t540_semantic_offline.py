@@ -15,7 +15,7 @@ def audit(event,args):
 sys.addaudithook(audit)
 import pytest
 start=time.monotonic()
-code=pytest.main(['-q','-p','no:cacheprovider','server/brain/test_t540_pricing_pin.py','server/brain/test_probe_t540.py','server/brain/test_t540_approval.py'])
+code=pytest.main(['-q','-p','no:cacheprovider','server/brain/test_t540_pricing_pin.py','server/brain/test_probe_t540.py','server/brain/test_t540_approval.py','server/brain/test_t540_run_paths.py'])
 data={'exit_code':code,'elapsed_s':round(time.monotonic()-start,3),'blocked_attempts':blocked,'mode':'CPU MockTransport + temporary SQLite/GO/slot; real keys/main ledger/data/socket blocked','POST_real':0,'usage_GET_real':0}
 Path('.review-t540-semantic-audit-result.json').write_text(json.dumps(data,indent=2)+'\n')
 print(json.dumps(data));raise SystemExit(code)
