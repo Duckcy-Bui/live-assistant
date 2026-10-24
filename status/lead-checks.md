@@ -798,3 +798,4 @@
 - 10-24 11:42 main db9077e: hook /stt + 2 P2 fix + docs A4; review brain chưa gộp (2 test repro đỏ trên code sửa) → brain sửa. qa → bbfc8dd; frontend → màn ảnh A4; voice → STT tạm L-57; po → số tiền T5.70. Owner cắm ~11:36 rồi rút lại.
 - 10-24 11:42 cron: 6/6 chạy, A06 rút.
 - 10-24 11:44 main dddad9f: 3 review STT gộp (a193fd5). R8 2648b82 brain ĐẠT (dc4317c), gộp cùng nhánh cap. QA 4 P2 bbfc8dd → voice.
+- 10-24 11:45 cron: 6/6 chạy, A06 rút.
