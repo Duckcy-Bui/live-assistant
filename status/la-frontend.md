@@ -268,3 +268,4 @@
 2026-10-24 10:05 la-frontend: chạy lại sau khởi động máy 09:53 (lead 10:05). Đã đọc handoff; các worktree Android sạch (la-android-a3-ui abba1e4, la-android-a3-noi 0c780ce, la-frontend-a3-go 7ada414). Chờ chủ dự án trả lời + cắm A06; chưa có việc mới.
 2026-10-24 10:22 la-frontend: màn key A3 la-android-a3-key 55b2af0; 210 tests 0 fail; lint 0 lỗi; không INTERNET; chưa cài. Đã báo lead + po.
 2026-10-24 10:24 la-frontend: ĐÍNH CHÍNH màn key: 55b2af0 thiếu gói key (gitignore *key*); hash đúng d5e5643 (gói bimat), checkout sạch 210/0. Đã báo lead + po + qa.
+2026-10-24 10:25 la-frontend: review build scope la-brain ff99743 ĐẠT (2 dòng gradle, app không đổi quyền, test APK sha khớp ccc39737). Đã báo lead + brain.

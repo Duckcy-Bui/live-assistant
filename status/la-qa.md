@@ -438,3 +438,5 @@
 - 2026-10-24T10:23:20+07:00 DONE source-review test SQLiteff99743, không blocker source;5ca+seed/verifydeviceUNRUN. Chuyển ưu tiên review bảo mậtkey55b2af0 theo lead10:22, JVM/aapt2/apkanalyzer, không adb/API/GPU.
 
 - 2026-10-24T10:24:10+07:00 BLOCKED review security55b2af0: package key/test key không có trong Git nhưng MainActivity/PhienChung import; chưa thể rà AES/FLAG_SECURE/APK. Đã báo frontend qua herdr; la-lead chưa đăng ký tên (agent list chỉvoice/brain/frontend/po/qa), báo qua hội thoại/status. Đang build archive sạch xác nhận; không adb/API/key thật.
+
+- 2026-10-24T10:24:57+07:00 RESUME security review pin mới d5e5643 theo lead/frontend10:24, gói bimat đã commit. 55b2af0 chỉ ghi thiếu source, không build/test hoặc dùng APK WIP. Checkout riêng sạch; JVM+APK static, kiểm ignored source, không adb/API/key thật.
