@@ -1,0 +1,23 @@
+{
+  "exception": "KeyError",
+  "missing_key": [
+    "D02",
+    "key"
+  ],
+  "stack": [
+    {
+      "file": "<stdin>",
+      "line": 15,
+      "function": "probe"
+    },
+    {
+      "file": "/home/duckcy/work/live-assistant/bench/live_selftest.py",
+      "line": 398,
+      "function": "run_case"
+    }
+  ],
+  "warmup_key_cached": false,
+  "target_key_cached": true,
+  "blocked": [],
+  "mode": "CPU_fixture_no_network_no_model"
+}
