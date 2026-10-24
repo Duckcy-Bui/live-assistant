@@ -763,3 +763,4 @@
 - 10-24 10:41 watchdog: cả 6 chạy; voice giữ máy đo 2b 6c3b25e; brain RunBudget; frontend nối; qa review INTERNET; po câu chữ.
 - 10-24 10:42 chốt 3 điều kiện mạng Android (nguồn 1 URL + 1 openConnection; DEX không đường mạng khác; NSC HTTPS + CA hệ thống).
 - 10-24 10:44 L-61 STT lai (cáp→Whisper PC, không cáp→Google). Giao voice thiết kế/làm chế độ cáp; frontend NSC cleartext chỉ 127.0.0.1 + nhãn chế độ; po câu + cập nhật A4.
+- 10-24 10:44 voice lần 6: phân đoạn 32/33, WER 0,3555 bằng thường, chốt p50 514 ms (nhanh ~1,07 s) → dùng cho PhienNghe sau thử micro. Máy rảnh; brain sắp chạy androidTest migration v2.

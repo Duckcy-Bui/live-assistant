@@ -382,3 +382,4 @@
 - 10:38 docs lần 5 commit; handoff cập nhật. Chờ việc
 - 10:38:56 NHẬN MÁY A06 (lead 10:38): APK 6c3b25e, chỉ 2b
 - 10:44:06 TRẢ MÁY A06: dùng 10:39:31–10:44:06 (install -r 6c3b25e/5f44c46 sha256 3f21caf0…; 2b 10:39:41–10:43:44; a2-keo); force-stop, Home. Trên máy là APK A2 5f44c46 — lead cài lại ứng viên
+- 10:44 docs lần 6 commit; handoff cập nhật. Chờ việc

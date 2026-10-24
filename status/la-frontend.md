@@ -273,3 +273,4 @@
 2026-10-24 10:36 la-frontend: L-60 cand 5f9ec70 INTERNET + network_security_config; unit 212/0; app sha 00f194b5…; chưa cài, chưa API. Đã gửi qa + lead + po.
 2026-10-24 10:37 la-frontend: báo lead thiếu cổng trần lượt chạy 300đ theo run_id trên cand 5f9ec70; đề nghị brain thêm vào BudgetLedger.reserve; chờ lệnh.
 2026-10-24 10:39 la-frontend: cand 9793b6b chuẩn bị cấu hình GO + chặn chua_co_luot_thu; unit 215/0; chờ hash brain runCap. Đã báo lead + po.
+2026-10-24 10:44 la-frontend: cand edabb78 (pick 771e567, GO version=1, câu po); unit 222/0; chờ hash brain RunBudget.
