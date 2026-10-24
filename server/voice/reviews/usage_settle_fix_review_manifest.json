@@ -1,0 +1,36 @@
+{
+  "candidate": "c1427d8224807239e5b48362d0acae960dca49d9",
+  "peer_review": "3df3683189a731d95b88e79e68afb77ed5e6d1dd",
+  "sha256": {
+    "server/brain/t570_budget.py": "baf23387339b030a64d24ee839cfa7e4d4f3ed797ab6a49d7d3cafb7710ae044",
+    "server/brain/ledger.py": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+    "server/brain/probe_t540.py": "326203855b10740409784655461eafe27913a3e6306fecc3fa114c38a3e8f1d8",
+    "server/brain/t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+    "server/voice/reviews/usage_settle_fix_review_probe.py": "6506c957ce3191ef6945d80d87946402e1b09149a002af443667bcf7b52aeab5",
+    "server/voice/reviews/usage_settle_fix_review_evidence.json": "799d5750f7f671dc176f97c80b270511f0d4475fd080c8759097297f13366b43",
+    "server/voice/reviews/usage_settle_review_probe.py": "6410ec1f50ba056a34b8f307dd68cd54c0a1ce9a6c2d92499263e324ce197551"
+  },
+  "related_suite": {
+    "passed": 174,
+    "subtests_passed": 209,
+    "seconds": 26.65,
+    "exit_code": 0,
+    "blocked_attempts": []
+  },
+  "original_six_unmodified": {
+    "passed": 5,
+    "failures": 1,
+    "seconds": 0.21,
+    "note": "old bug assertion now false: observed 50/50/false"
+  },
+  "independent_probes": {
+    "tests": 9,
+    "passed": 7,
+    "failures": 2,
+    "seconds": 0.37,
+    "exit_code": 1,
+    "blocked_attempts": []
+  },
+  "verdict": "CHUA_DAT_P2_estimated_to_final_exposure_drop",
+  "live_billing": "not_measured"
+}
