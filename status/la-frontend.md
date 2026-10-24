@@ -356,3 +356,5 @@
 - 2026-10-25T01:42:41+07:00 — HOLD gộp: lead01:42 đóng băng main tại be769e5 cho T5.70; không yêu cầu gộp tới khi lead báo mở. Chỉ ghi điều phối, worktree runbook sạch; không code/test/API/GPU/thiết bị mới.
 
 - 2026-10-25T01:48:27+07:00 — HOLD GPU/key/API: lead01:48 báo T5.70 A/B đang chạy bằng key Live Assistant + GPU; không dùng GPU/đọc key/gọi API tới khi lead báo xong. HOLD gộp main be769e5 vẫn giữ; chỉ ghi điều phối.
+
+- 2026-10-25T01:52:11+07:00 — Lead01:51: T5.70 dừng trước lượt đầu do KeyError preload warmup, 0đ theo lead; GO thu hồi/slot nhả, main MỞ BĂNG/hết HOLD key-GPU. Brain sửa preload+test, QA review hash; frontend chờ việc, không runtime/API/GPU mới.

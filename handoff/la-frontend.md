@@ -370,3 +370,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead01:48 báo T5.70 A/B đang chạy bằng key Live Assistant và GPU. Không dùng GPU, không đọc/dùng key hoặc gọi API (kể cả GET) tới khi lead báo xong; không tự hết HOLD theo thời gian.
 - HOLD gộp main tại be769e5 từ01:42 vẫn giữ đến chỉ thị mở riêng. Phiên này chỉ ghi status/handoff, không test/build/probe/runtime/thiết bị. Bước tiếp chờ lead; runbook8cb6eb1a đã QA docs/source, không thực thi từ thông báo này.
+
+## 2026-10-25T01:52:11+07:00 — Lead mở băng, hết HOLD sau T5.70 dừng sớm
+
+- Lead01:51 báo T5.70 dừng trước lượt đầu vì KeyError preload warmup, 0đ; GO đã thu hồi, slot đã nhả. Đây là thông tin lead báo, frontend không tự kiểm runtime/tiền. Main MỞ BĂNG và hết HOLD key/GPU, thay hai chỉ thị HOLD01:42/01:48.
+- Brain được giao sửa preload+test; QA review khi có hash. Frontend không làm trùng lane, chờ việc/review/điều phối tiếp. Chỉ cập nhật status/handoff, không code/test/build/API/key/GPU/A06. Việc mở băng không cấp GO hoặc slot chạy mới; không tự xin gộp lại runbook nếu chưa có yêu cầu tiếp.

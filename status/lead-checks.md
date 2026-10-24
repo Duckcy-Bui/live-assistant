@@ -894,3 +894,4 @@ T5.70 GO-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ff
 - 10-25 01:51:51 T5.70 dừng 01:48:46 trước lượt đầu (KeyError audio_cache (D02,key): preload thiếu warmup), 0 POST/0đ, settle 0/30/120 delta 0; child exit 0, GPU/cổng sạch. Lead thu hồi GO, nhả slot.
 T5.70 REVOKE-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb
 - 10-25 01:51 slot T5.70 đã nhả (script brain, kiểm GPU/socket/listener). Main MỞ BĂNG. Brain sửa preload warmup → QA → plan/GO mới.
+- 10-25 01:55 cron: A06 rút; qa review warmup fix 17e6bf7/c05a7ab.
