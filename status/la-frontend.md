@@ -298,3 +298,6 @@
 - 12:32 QA ĐẠT 6707291 source/JVM (report 1c4a5cf). Chờ lead ghim ngưỡng + slot A06 hiệu chỉnh 0đ.
 - 12:43 la-android-main-a4 956f933 = main 53d1e9a + pick -x 3058e11(d1820e2) da13931(97bf73a) 88ad6a3 6707291; unit 272/0, lint 0/9, APK 24d8865e… khớp.
 - 13:15 la-android-a4-moc dba1bcc (từ main c9bf286): log moc/nghe_lai/yeu_cau/gui_ms cho ≤6 s. Unit 274/0, lint 0/9, app sha256 723a1c8f…420d. Offline, không đụng A06 (lead giữ máy từ 13:09).
+- 21:28 A3 sửa 0 lượt: la-android-a3-sua 37b9f55 (từ 2b40693) UI chữ đang nghe; unit 232/0, lint 0/8. Chờ hash PhienNghe của la-voice để pick.
+- 21:31 ứng viên A3 sửa: la-android-a3-sua bafdefc (2b40693 + 37b9f55 UI + 812a00d←cea185f + bafdefc nhatKy/đồng bộ Loi). Unit 235/0, lint 0/8, APK a2ac5cdf…80df, manifest = 2b40693 (8 quyền).
+- 21:33 la-voice giữ luật 'xong' (không chốt cuối đoạn không dấu); chờ QA review bafdefc + log nhatKy trên A06.

@@ -504,3 +504,5 @@
 - 2026-10-24T21:15:29+07:00 START kiểm lại 4b0cd083b5c7768f4c0dd80581252c295b79469b khóa STT: chỉ CPU/model giả, hai P2 b14edca và ca hạn chờ/nhả lock; không toàn suite/GPU/API/adb.
 
 - 2026-10-24T21:16:46+07:00 DONE Kiểm lại 4b0cd083b5c7768f4c0dd80581252c295b79469b ĐẠT CPU, khép hai P2 b14edca. Report hash 3b27261f706aa909b95d0161329c102f090af98a, server/brain/reviews/STT-SHARED-LOCK-FIXED-REVIEW.md + test/evidence. 41 PASS +2 skipped/5,07s (8 brain độc lập +33 owner): Event chứng minh waiter đã vào acquire, cancel trả về rồi thả khóa/join → model0; reload thật với get_model giả, waiter cũ chuyển sang acquire mới → maximum1. Exception call/generator/segment nhả lock; hủy/hết hạn không decode; cờ tắt kwargs/kết quả so nguồn cha trước b566 khớp. Không thấy blocker mới trong diff; không chạy lại540ca/model/GPU/API/adb. Waiter hủy có thể còn ở acquire tới release/hết hạn nhưng không decode; không suy dừng được CUDA đã bắt đầu. Cờ vẫn tắt/chưa GO/mainmerge.
+
+- 2026-10-24T21:34:46+07:00 START review khẩn A3 bafdefc2b72f634f6bbbaebda6c71606a8e23c54 theo lead21:34; nhánh la-brain-review-a3-sua, JVM offline +5 câu nghỉ5–6s giả, khôngadb/API/GPU/đổi production.

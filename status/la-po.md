@@ -682,3 +682,7 @@
 - 2026-10-24T13:16:20+07:00 — BẮT ĐẦU lead 13:16: tạo khung báo cáo A3 trống, tối đa30 dòng, chỉ docs, giữ PC HOLD/A06 lead giữ.
 
 - 2026-10-24T13:17:03+07:00 — XONG status/a3-result-template.md cây chính,27 dòng, không commit riêng: bản/SHA, Keystore đối chiếu6/6 lúc13:10, run/GO readback, usage/ledger từng5lượt/unknown/compare, rubric5câu, sự cố/kết luận. Kết quả để trống/UNRUN; đã đọc rubric a3-run-plan, kiểm dòng/khoảng trắng. Không chạy phép đo/test/build/adb/API/GET/key/GPU.
+
+- 2026-10-24T21:34:12+07:00 — BẮT ĐẦU sau fork: đã đọc handoff/git status; ghi sự cố A3 theo lead 21:34, chỉ docs, giữ nguyên worktree/code.
+
+- 2026-10-24T21:35:04+07:00 — XONG status/a3-incident-20261024.md cây chính, 16 dòng, không commit: run a3-20261024-2114, hai lần 21:16–21:18 và21:27–21:31, 0 lượt/0đ, usage99,1116 cents không đổi. Ghi H1 chốt sau onResults/CoTieng/dung()/điều kiện xong, UI thiếu chữ tạm; H3 chưa có bằng chứng; bafdefc chờ QA/brain, chưa khẳng định sửa thật. Chỉ đọc Git/docs và ghi tài liệu, không test/API/key/adb/GPU/thiết bị.

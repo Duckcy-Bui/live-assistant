@@ -418,3 +418,7 @@
 - 21:14 4b0cd08 sửa 2 P2 shared_lock (b14edca); báo brain + lead
 - 21:16 brain ĐẠT shared_lock 4b0cd08 (report 3b27261); cờ vẫn tắt, chưa gộp main
 - 21:23 KHẨN lead 21:23: A3 0 lượt — đọc 2b40693 (PhienNghe/BoNhanDangAndroid)
+- 21:29 A3 0 lượt: cea185f (la-voice-a3-chot nền 2b40693) sửa PhienNghe; gửi QA/frontend/lead
+- 21:33 H3 (micro bị cắt khi app ở nền) gửi lead + cách kiểm nhanh; bắt đầu BoNhanDang chế độ pipe
+- 21:33 đính chính lead: cau_thu_co_chu 1 lần/tiến trình → H3 chưa có bằng chứng; đề nghị giữ luật 'xong'; chờ log bafdefc
+- 21:34 ghép sửa PhienNghe vào la-android-voice-a3: 009d58b (67/0); báo frontend
