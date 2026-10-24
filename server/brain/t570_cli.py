@@ -17,6 +17,7 @@ from .t570_slot import RunSlot
 from .t570_usage import PinnedKey
 from .t570_stop import ParentStop
 from .t570_pricing import verify_price_plan, artifact_paths
+from .t570_preflight import build_preflight
 
 
 def within_project(path, root):
@@ -120,8 +121,9 @@ def main(argv=None):
         config=load_config(args.root/'config/config.toml')
         pricing_raw=within_project(args.pricing,config.main_root).read_bytes()
         pricing=json.loads(pricing_raw)
-        plan,_=build_plan(config.root)
+        plan,cats=build_plan(config.root)
         plan.update(max_run_vnd=args.max_run_vnd,max_arm_vnd=args.max_arm_vnd)
+        plan['preflight']=asyncio.run(build_preflight(config,plan,cats,pricing_raw))
         plan=entry.execution_plan(plan,port=args.port,settle_s=entry.APPROVED_SETTLE_S,pricing=pricing,
                                   pricing_raw=pricing_raw,config=config,output=args.output,fence=args.fence)
         artifact_paths(config,plan,args.output,args.fence)
