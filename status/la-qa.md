@@ -520,3 +520,5 @@
 - 2026-10-24T23:08:29+07:00 START lead23:08 review voice74de9c6/c46da05/4e41213: diagnostics rejected /stt, harness và report. CPU/source only, không GPU/API/A06. Nhánh mới la-qa-stt-rejected-review từ maincc4d9239; xong chờ GOJSON T5.40 để kiểm chéo, chưa cấp GO.
 
 - 2026-10-24T23:09:09+07:00 CANCEL review voice74de9c6/c46da05/4e41213 theo lead23:08 vì brain đã ĐẠT add461f. Chỉ đọc Git/diff, chưa test/probe/GPU, không có process cần dừng hoặc commit mã. STANDBY chờ GO JSON T5.40 kiểm chéo; chưa GO chạy thật.
+
+- 2026-10-24T23:19:38+07:00 START lead23:19: review spike/report GPU voice2f76c68 (harness1fd711a1), rồi prep/build_plan T5.70 brain150d43a; CPU/source only. GO JSON T5.40 ưu tiên khi tới. Không GPU/GET/POST/key thật.
