@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-24T13:17:50+07:00",
+  "pin": "b566ee20d282fd078408e4c2262abc7f3c4be7f7",
+  "verdict": "CHUA_DAT_flag_on",
+  "findings": [
+    "P2 cancelled waiter starts decode",
+    "P2 stale-lock waiter overlaps after reload"
+  ],
+  "tests_passed": 36,
+  "tests_skipped": 2,
+  "elapsed_s": 2.7,
+  "scope": "CPU fake model only; no GPU/API/adb",
+  "log": "...........................ss.........                                   [100%]\n36 passed, 2 skipped in 2.70s\n",
+  "log_sha256": "dbcf106c8d4ed6027ec17d5d620c2ac77ed1ce1fa8b63c2bb295a270db00f518",
+  "probe_sha256": "9f8410450eb42e60995f71d1ba3b4d794dd1778e2ea1489b063c2edae30161d9",
+  "source_sha256": {
+    "server/voice/stt.py": "fe79d778eece1882f96033963ab18241c7f36face7926b16ff9091bb29ecfe9d",
+    "server/voice/config.py": "79ffad6f92bd480d847fa501730e073ee270f6e88fd44f55a63f3fea3fccd598",
+    "server/voice/session.py": "35cf1c97e258ae101a2b22fbc3245428d67e2a2cdafd63bc7191cdfc7edd247c"
+  }
+}
