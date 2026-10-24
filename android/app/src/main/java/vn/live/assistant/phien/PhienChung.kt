@@ -142,7 +142,9 @@ object PhienChung {
                     val bay = SystemClock.elapsedRealtime()
                     KhungGui(k?.jpeg, "seq=${k?.seq ?: "-"} ca=${ca?.id ?: "-"} anh=${ca?.anh ?: "-"} " +
                         "khung_tuoi_ms=${k?.let { bay - it.chupLuc } ?: "-"} " +
-                        "khung_sau_doi_anh_ms=${if (k != null && ca != null && daVe != null) k.chupLuc - daVe else "-"}")
+                        "khung_sau_doi_anh_ms=${if (k != null && ca != null && daVe != null) k.chupLuc - daVe else "-"}" +
+                        // lead 12:10: bằng chứng pixel, chỉ số (SoAnh 320×180)
+                        (if (k != null && ca != null) " " + (vn.live.assistant.xemanh.SoKhungAndroid.moTa(app, k.jpeg, ca.anh) ?: "khop_anh=-") else ""))
                 },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
                 bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },

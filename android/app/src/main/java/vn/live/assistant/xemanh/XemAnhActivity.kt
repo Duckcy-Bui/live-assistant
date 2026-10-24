@@ -39,6 +39,8 @@ class XemAnhActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val ung = applicationContext
+        Thread({ SoKhungAndroid.namTruoc(ung) }, "la-a4-mau").apply { isDaemon = true }.start()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         anh = ImageView(this).apply {
             setBackgroundColor(Color.BLACK)
