@@ -41,6 +41,9 @@ data class TrangThaiPhien(
     /** Nói chen chỉ khi đã xác nhận trên đúng thiết bị (android-ui-copy mục 6); A06 chưa đo nên mặc định false. */
     val noiChenDuoc: Boolean = false,
     val cauHoiCuoi: String? = null,
+    /** Chữ bộ nhận dạng đang nghe được cho lượt chưa chốt (đoạn đã xong + kết quả tạm), CHỈ để hiện trên màn (lead 21:25):
+     *  không ghi nhật ký, không gửi đi. Xoá khi lượt chốt, khi nghe dừng/tạm dừng/lỗi, khi Dừng phiên. */
+    val chuDangNghe: String? = null,
     val traLoiCuoi: String? = null,
     /** Lỗi của giọng đọc trong máy (mã MayDoc). Khác loiTraLoi. */
     val loiDoc: String? = null,
@@ -94,6 +97,7 @@ sealed class SuKien {
     /** Câu hỏi đã chốt: lượt của PhienNghe hoặc câu mẫu của nút thử. Chặn khi chưa có giọng đọc trong máy. */
     /** [mau]: câu của nút thử, trả lời bằng TraLoiMau thay vì dịch vụ trả lời. */
     data class CauHoi(val chu: String, val mau: Boolean = false) : SuKien()
+    data class ChuDangNghe(val chu: String?) : SuKien()
     object CoAmTraLoi : SuKien()             // âm đầu tiên của câu trả lời đã phát (MayDoc báo CoAm)
     data class TraLoiXong(val chu: String) : SuKien()
     data class TraLoiLoi(val ma: String) : SuKien()
@@ -120,15 +124,18 @@ fun TrangThaiPhien.ap(e: SuKien): TrangThaiPhien = when (e) {
         else copy(phien = Phien.DANG_CHAY, nguoiDungTamNghe = false, luot = Luot.CHO, loiDoc = null, loiTraLoi = null,
             tienChuaRo = false)
     SuKien.DungPhien -> if (phien != Phien.DANG_CHAY) this
-        else copy(phien = Phien.DA_DUNG, luot = Luot.CHO, nguoiDungTamNghe = false, duongNghe = null, lyDoDuong = null)
+        else copy(phien = Phien.DA_DUNG, luot = Luot.CHO, nguoiDungTamNghe = false, duongNghe = null, lyDoDuong = null,
+            chuDangNghe = null)
     SuKien.TamNghe -> if (nghe == Nghe.DANG_NGHE || nghe == Nghe.NGHI_KHI_NOI) copy(nguoiDungTamNghe = true) else this
     SuKien.TiepNghe -> copy(nguoiDungTamNghe = false)
     is SuKien.QuyenMic -> copy(coMic = e.co)
     is SuKien.GoiDoi -> copy(goi = e.goi)
-    is SuKien.NgheDoi -> copy(ngheThat = e.t, loiNghe = if (e.t == TrangThaiNghe.LOI) e.ma else null)
+    is SuKien.NgheDoi -> copy(ngheThat = e.t, loiNghe = if (e.t == TrangThaiNghe.LOI) e.ma else null,
+        chuDangNghe = if (e.t == TrangThaiNghe.NGHE || e.t == TrangThaiNghe.TAM_NGHI_KHI_DOC) chuDangNghe else null)
+    is SuKien.ChuDangNghe -> copy(chuDangNghe = e.chu?.trim()?.takeIf { it.isNotEmpty() && phien == Phien.DANG_CHAY })
     is SuKien.GiongDoc -> copy(giong = e.co)
     is SuKien.CauHoi -> if (phien != Phien.DANG_CHAY || dangTraLoi || giong != true || e.chu.isBlank()) this
-        else copy(luot = Luot.CHUAN_BI, soLuot = soLuot + 1, cauHoiCuoi = e.chu.trim(), traLoiCuoi = null, loiDoc = null,
+        else copy(luot = Luot.CHUAN_BI, soLuot = soLuot + 1, cauHoiCuoi = e.chu.trim(), chuDangNghe = null, traLoiCuoi = null, loiDoc = null,
             loiTraLoi = null, tienYeuCau = null)
     SuKien.CoAmTraLoi -> if (luot == Luot.CHUAN_BI) copy(luot = Luot.NOI) else this
     is SuKien.TraLoiXong -> if (dangTraLoi) copy(luot = Luot.CHO, traLoiCuoi = e.chu) else this

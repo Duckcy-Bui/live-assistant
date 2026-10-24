@@ -102,6 +102,8 @@ class DieuPhien(
     private var hoTroCuoi: HoTro? = null
     private var daThu = false
     private var tamThu = ""
+    private val doanDangNghe = mutableListOf<String>()
+    private var tamDangNghe = ""
 
     /** Bọc MayDoc để biết âm đầu của lượt hiện tại; DocTheoDoan vẫn nhận đủ sự kiện qua nghe của bản bọc. */
     private val bocMay = object : MayDoc {
@@ -129,6 +131,7 @@ class DieuPhien(
             bocMay.nghe?.invoke(e)
         }
         bo.nghe = { e ->
+            hienChuDangNghe(e)                // trước PhienNghe: lời chốt "xong" gửi lượt ngay trong lời gọi và xoá chữ
             bocBo.nghe?.invoke(e)
             when (e) {
                 is SuKienNhan.Tam -> if (e.text.isNotBlank()) tamThu = e.text
@@ -136,8 +139,11 @@ class DieuPhien(
                 else -> {}
             }
         }
-        val guiLuot: (LuotNghe) -> Unit =
-            { nhatKy("luot_nghe by=${it.by} doan=${it.soDoan} ky_tu=${it.text.length}"); gui(SuKien.CauHoi(it.text)) }
+        val guiLuot: (LuotNghe) -> Unit = {
+            nhatKy("luot_nghe by=${it.by} doan=${it.soDoan} ky_tu=${it.text.length}")
+            doanDangNghe.clear(); gui(SuKien.ChuDangNghe(null))
+            gui(SuKien.CauHoi(it.text))
+        }
         val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { t, ma -> khiNghe(t, ma) }
         val may = PhienNghe(bocBo, henGio, cauHinhNghe, guiLuot = guiLuot, baoTrangThai = baoTrangThai, khoa = khoa)
         phienNghe = taoNguonNghe?.invoke(may, guiLuot, baoTrangThai) ?: may
@@ -182,9 +188,34 @@ class DieuPhien(
         hoTroCuoi?.let { gui(SuKien.GoiDoi(MayGoi.tuHoTro(it, daThu = true))) }
     }
 
+    /** Chữ đang nghe cho màn hình (lead 21:25): các đoạn đã có kết quả của lượt chưa chốt + kết quả tạm hiện tại, như
+     *  PhienNghe gộp. Chỉ vào TrangThaiPhien.chuDangNghe, không nhatKy. */
+    private fun hienChuDangNghe(e: SuKienNhan) {
+        when (e) {
+            is SuKienNhan.Tam -> if (e.text.isNotBlank()) { tamDangNghe = e.text.trim(); gui(SuKien.ChuDangNghe(chuHien())) }
+            // phiên phân đoạn (main): một đoạn đã chốt, phiên nghe vẫn chạy; chữ tạm sau đó thuộc câu kế tiếp
+            is SuKienNhan.Doan -> {
+                e.text.trim().takeIf { it.isNotEmpty() }?.let { doanDangNghe += it }
+                tamDangNghe = ""
+                gui(SuKien.ChuDangNghe(chuHien()))
+            }
+            is SuKienNhan.Xong -> {
+                e.text.ifBlank { tamDangNghe }.trim().takeIf { it.isNotEmpty() }?.let { doanDangNghe += it }
+                tamDangNghe = ""
+                gui(SuKien.ChuDangNghe(chuHien()))
+            }
+            is SuKienNhan.Loi -> { tamDangNghe = ""; gui(SuKien.ChuDangNghe(chuHien())) }
+            else -> {}
+        }
+    }
+
+    private fun chuHien(): String = (doanDangNghe + listOfNotNull(tamDangNghe.ifEmpty { null })).joinToString(" ")
+
     /** Ghi trạng thái nghe trước, rồi mới đổi gói theo lỗi: đổi gói có thể dừng PhienNghe (về DUNG) ngay trong lời gọi. */
     private fun khiNghe(t: TrangThaiNghe, ma: String?) {
         nhatKy("nghe ${t.name}" + (ma?.let { " ma=$it" } ?: ""))
+        // PhienNghe bỏ các đoạn chưa chốt khi dừng / tạm dừng / lỗi: chữ đang nghe trên màn cũng bỏ
+        if (t == TrangThaiNghe.DUNG || t == TrangThaiNghe.TAM_DUNG || t == TrangThaiNghe.LOI) { doanDangNghe.clear(); tamDangNghe = "" }
         gui(SuKien.NgheDoi(t, ma))
         if (t == TrangThaiNghe.LOI && ma != null) gui(SuKien.GoiDoi(MayGoi.khiLoiNhanDang(trangThai.value.goi, ma)))
     }

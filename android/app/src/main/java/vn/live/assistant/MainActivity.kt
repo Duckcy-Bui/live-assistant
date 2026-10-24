@@ -51,6 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -194,6 +195,8 @@ fun ManHinhPhien() {
                 CauPhien.canhBaoCap(s)?.let { Text(it, color = ChenChu, fontSize = 13.sp) }
             }
             Text(CauPhien.oNghe(s), color = Chu, fontSize = 15.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            // Chữ đang nghe được, chưa chốt thành câu hỏi (lead 21:25): chỉ trên màn
+            s.chuDangNghe?.let { Text("“$it…”", color = Phu, fontSize = 15.sp, fontStyle = FontStyle.Italic) }
             if (!s.coMic) NutPhu(CauPhien.CHO_PHEP_MIC) { hoi = CauPhien.MIC }
             if (CauPhien.canThuLai(s)) NutPhu(CauPhien.THU_LAI) { PhienChung.thuLaiNghe() }
             if (MayGoi.choTai(s.goi)) {

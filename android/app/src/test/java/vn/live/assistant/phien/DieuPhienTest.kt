@@ -175,6 +175,39 @@ class DieuPhienTest {
         assertTrue(nhatKy.none { "xin chào" in it })
     }
 
+    /** Lead 21:25 (A3 0 lượt): màn hình hiện chữ đang nghe của lượt chưa chốt (gộp đoạn + kết quả tạm), không ghi nhật ký. */
+    @Test fun chuDangNgheHienTrenManKhongVaoNhatKy() {
+        batDau(nghe = true)
+        assertEquals(null, tt.chuDangNghe)
+        bo.ban(SuKienNhan.CoTieng); assertEquals(null, tt.chuDangNghe)
+        bo.ban(SuKienNhan.Tam("câu")); assertEquals("câu", tt.chuDangNghe)
+        bo.ban(SuKienNhan.Tam("câu một")); bo.ban(SuKienNhan.Xong(""))       // A06: kết quả cuối rỗng → kết quả tạm
+        assertEquals("câu một", tt.chuDangNghe)
+        gio.chay(300); bo.ban(SuKienNhan.Tam("câu hai"))
+        assertEquals("câu một câu hai", tt.chuDangNghe)
+        bo.ban(SuKienNhan.Loi("no_match"))                                   // lần nghe lỗi: bỏ kết quả tạm của lần đó
+        assertEquals("câu một", tt.chuDangNghe)
+        gio.chay(300); bo.ban(SuKienNhan.Tam("câu hai")); bo.ban(SuKienNhan.Xong("câu hai"))
+        gio.chay(10_000)                                                     // chốt do im: thành câu hỏi, chữ đang nghe xoá
+        assertEquals("câu một câu hai", tt.cauHoiCuoi)
+        assertEquals(null, tt.chuDangNghe)
+        assertTrue(nhatKy.none { "câu" in it })
+    }
+
+    @Test fun chuDangNgheXoaKhiChotBangLoiChotVaKhiDung() {
+        batDau(nghe = true)
+        bo.ban(SuKienNhan.Tam("mở cài đặt")); bo.ban(SuKienNhan.Xong("mở cài đặt"))
+        gio.chay(300); bo.ban(SuKienNhan.Xong("xong"))                       // lời chốt gửi ngay: không còn chữ cũ trên màn
+        assertEquals("mở cài đặt", tt.cauHoiCuoi)
+        assertEquals(null, tt.chuDangNghe)
+        may.docHet(); gio.chay(1_000)
+        bo.ban(SuKienNhan.Tam("câu khác")); assertEquals("câu khác", tt.chuDangNghe)
+        dp.gui(SuKien.TamNghe); assertEquals(null, tt.chuDangNghe)           // tạm dừng nghe: PhienNghe bỏ đoạn dở
+        dp.gui(SuKien.TiepNghe); gio.chay(1_000)
+        bo.ban(SuKienNhan.Tam("nữa")); assertEquals("nữa", tt.chuDangNghe)
+        dp.gui(SuKien.DungPhien); assertEquals(null, tt.chuDangNghe)
+    }
+
     @Test fun halfDuplexNghiKhiTraLoiRoiNgheLai() {
         batDau(nghe = true)
         dp.gui(SuKien.CauHoi("hỏi"))
