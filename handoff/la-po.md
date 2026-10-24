@@ -1212,3 +1212,9 @@ status/morning-report-20261025.md đã cập nhật30dòng; T5.40 lúc23:26 0POS
 ## 2026-10-25T00:17:21+07:00 — báo cáo sáng có kết quả T5.40 25/10
 
 status/morning-report-20261025.md đã31dòng. T5.40: lần24/10 chặn0đ; ngày25/10 00:10:54 đã3POST,ledger16,9284375/shop16,9325đ,within±10%theolead. Cache2556/2531tokenlần2/3,TTFT2,99/2,57/2,41s chỉ chữ đầu. Runnerdừngblocked_finalization khiusage giảm~0,96đ; chính sáchleadđãchốt/brainđangsửa, chưa kếtthúcsạch. Tổngđêm16,93đ đến00:16, không tựgán unknown/reserved0. Đãbáolead,leadcommit,chưagửiowner. GOcũđãthu hồi/mainmở theo00:13; API lầnmới cầnGOriêng, khôngtựchạy lại. Kiểmchỉ tài liệu/đốichiếusốbàngiao, khôngthực thi công cụ/cache/GET.
+
+## 2026-10-25T01:15:39+07:00 — rubric chất lượng T5.70
+
+2026-10-25T01:15:39+07:00 — XONG lead 01:08: f880b0ca30be0ce853263865996fa0ffa99d0f25, docs/spec/t5.70-quality-rubric.md (169 dòng), nhánh la-po-t570-quality-20261025 từ da852044. PO chấm mù P/Q đảo độc lập, khóa điểm/SHA trước mở A/B; đủ30 cặp,20 hướng dẫn/40 ý+10 giới hạn/20 ý, mẫu bảng30 ca UNRUN. Cổng B≥18/20 +10/10 và không mất ý A đã có, không bù ca suy giảm; D05 hẹp/chặt áp cả hai, đoạn đầu/câu cụt/mất nhãn-số-đơn vị và lỗi STT/cung cấp/model tách riêng; không dùng ACK giả làm nghe thật/không tự đổi prompt. Ví dụ chỉ minh họa. Pin I/cases khớp blob PRE-GO. Đã kiểm đủ ID/điểm/link/bảng/NFC/diff sạch; không test/bench/API/GET/key/adb/GPU. Chưa gộp main.
+
+Bước tiếp: lead review và ghim rubric trước GO/nhận kết quả; QA/người giữ kết quả tạo bộ mù và giữ riêng ánh xạ, PO chấm trước khi biết nhánh/thời gian/tiền. Chưa có câu trả lời thật để chấm. Cổng latency/tiền/readiness vẫn theo plan riêng, rubric không tự cấp GO hay nhận GĐ3 đạt. Lệnh kiểm docs: `git show --check --stat f880b0ca`; không cần test ứng dụng hoặc chạy runner. Nhánh cap-guide cũ giữ nguyên, chỉ1file mới trên nhánh hiện tại.

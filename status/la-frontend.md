@@ -348,3 +348,5 @@
 - 2026-10-25T00:58:32+07:00 — Lead00:57 báo main da852044515e2cf963274215925a9aeaecd8b256 đã gộp settle đơn điệu + T570 giá/run_paths + reviews. Candidate b75796c1 được cherry-pick thành6719d5f2; đã đối chiếu5file cổng/parent/CLI/entry/plan trùng main, CLI False. Worktree sạch, lane hoàn tất/chờ việc, không test/API/runtime mới.
 
 - 2026-10-25T01:09:10+07:00 — Bắt đầu runbook A4 sáng ≤30dòng theo lead01:08; nhánh la-android-a4-runbook từ main bd07637d. Chỉ docs/spec/android-a4-runbook.md, đối chiếu source/--help offline, không build/adb/API/GPU.
+
+- 2026-10-25T01:12:20+07:00 — RunbookA4 review-ready8cb6eb1a046495ac7d14906d15ba52211e3f4218, 1file docs/spec/android-a4-runbook.md/29dòng;16shell bash-n+4links+diffcheckPASS. Đã gửi QA/lead, cây sạch; SHA56fbf70f3e8b62257d696f3f04bf245729314161c8bfa9746b61fa103263bf5a. Chỉ docs, không build/cài/adb/API/GPU; chờ review.

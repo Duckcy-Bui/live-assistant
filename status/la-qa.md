@@ -590,3 +590,7 @@ Bước tiếptheochờleadghép/giao,khôngtựGO/GET/paid/build/runtime. Track
 
 ## 2026-10-25T01:10:17+07:00 — bắt đầu review preflight69
 Pin32f6cdd31dd71765f408b487d39ab1eb822e7be6/code c8acf4f8 từda852044. Chỉsource/CPU offline:69=35/34,prompt/hint/frameL01–03,historyUTF8bound,Decimal/SHA --prepare. KhôngGET/key/API/GPU/ADB/worker/listener. Snapshot đãlưu chỉđọc trongsource tracked;codepeerởdetachedQA. Bước tiếpsource/probe/test/report+hash,khôngmởCLI/GO.
+
+## 2026-10-25T01:14:34+07:00 — preflight69 có P3 lowerhistory
+HEAD178e01f0761f95cd904546db3732c71a02fbcf13,la-qa-t570-preflight-32f6cdd. Pin32f6cdd(code c8acf4f8)reviewbench/T5.70-PREFLIGHT-69-REVIEW.md+fixture/SHA. QA5probe4PASS1FAILlowerhistory:Context bỏcảhistorykhiassistant12001chars,actualbound2304<declaredmin2593/dư289input1,1740625đ/hàng.4target/armBfloorcóthể747,199375<750,nênnhãnBminimum751,895625cầnfix;upper/an toànadmissionkhôngđổi. Đãbáolead+brain,P3chờhashfix. CPU3file70PASS21sub(42+28)khôngsuyowner50+15;JSONCSV69mọiô/SHA/JPEG/Decimalđúng. KhôngGET/key/API/GPU/ADB/worker/listener. Exec36714/70036đãexit/poll;khôngprocessQAđangchạy.
+Tiếpdocs-onlyrunbookA4frontend8cb6eb1tronglúcchờfix;khôngchạylệnhthiếtbị/API/build. .b/.scratch/.t/.tmpgiữ,mainkhôngQAghi/merge.
