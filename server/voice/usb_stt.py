@@ -168,7 +168,7 @@ class _Phien:
         self.mau = 0
         self.record_test = False
         self.case_id = None
-        self.profile = owner.default_profile
+        self.profile: str | None = None  # doi_ho_so() gán sau hello, trước khi nhận audio
         self.recorded_cases = set()
         self.record_context = {}
 
