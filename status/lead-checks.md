@@ -919,3 +919,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 03:15 cron: A06 rút; brain latency + gói mù P/Q; po chờ.
 - 10-25 03:19 T5.70 run3 phân tích sơ bộ (2532f11, chưa gộp để giữ mù): 19 cặp phím, final→TTS p50 A 4017,65/B 3586,00 ms, p90 A 5699,87/B 4026,69; ≤3,5 s A 4/19, B 9/19; quality UNASSESSED. Giao po chấm mù P/Q (packet 9964a94c…, mapping dbfd14e1… khóa).
 - 10-25 03:21 brain đề xuất L-57 tiếp (e90b687, sau 2532f11): B + hint ước p50 3,29–3,39/p90 3,73–3,83 s; + cache lạc quan p90 3,31–3,41 s; đo 3 điều kiện B/B+cache/B+cache+hint ~72 payload, chi thật ước 450–650đ, trần đề xuất 3.000đ — ĐỂ OWNER DUYỆT sáng, không chạy đêm nay. Chờ PO chấm chất lượng.
+- 10-25 03:25 cron: A06 rút; po chấm mù; qa review 2532f11.
