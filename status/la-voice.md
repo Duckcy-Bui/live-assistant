@@ -373,3 +373,4 @@
 - 10:12:33 adb install -r APK abba1e4 (sha256 08bb84c2…) lên A06
 - 10:25:53 TRẢ MÁY A06: dùng 10:12:24–10:25:53 (install -r abba1e4 sha256 08bb84c2…, A2 nút 1 10:12:58, a2-day 10:13:11, nút 2 10:13:19–10:17:21, 2b 10:17:28–10:20:38, 2c 10:20:43–10:24:44, a2-keo 10:24:49); app force-stop, về Home, xoá /data/local/tmp/a2.xml; không nút 4, không A3
 - 10:26 bắt đầu lead 10:26: cập nhật android-a2-voice.md số lần 4 + sửa phân đoạn (stopListening trước đóng pipe), nhánh la-android-voice
+- 10:30 xong lead 10:26: la-android-voice e75d756 (2b: EXTRA_SEGMENTED_SESSION String=EXTRA_AUDIO_SOURCE + stopListening trước đóng pipe + không ghi đè kết quả) + 85e3287 docs lần 4; đính chính giả thuyết đóng pipe; đã báo lead. Chờ lượt máy 2b

@@ -747,3 +747,4 @@
 - 10-24 10:27 frontend ứng viên la-android-a3-cand bf3ba50 (androidTest + key, 210 test, không INTERNET); po câu màn key 0d51000 gộp main; đăng ký lại tên la-lead w1:pH (sau reboot).
 - 10-24 10:28 brain androidTest SQLite trên A06 (10:28) 5/5 PASS + 2 PID; gỡ APK test, app chính còn. Máy rảnh; frontend thêm androidTest Keystore; voice sửa phân đoạn → lượt máy sau.
 - 10-24 10:30 brain báo cáo SQLite A06 f81886e (sau cc6dc5b): 5/5 + seed/verify 2 PID, evidence 14 file; frontend pick vào cand.
+- 10-24 10:31 voice sửa 2b e75d756 (nguyên nhân thật: EXTRA_SEGMENTED_SESSION kiểu String) + docs 85e3287; giao máy voice đo lại 2b bằng APK e75d756.
