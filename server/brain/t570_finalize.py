@@ -5,9 +5,31 @@ cấp phải ngừng nhận lượt MỚI nhưng cho LLM/TTS đã nhận đọc/
 """
 from decimal import Decimal
 import math
+import re
 
 from .ledger import money
+from .t570_budget import observe_usage
 from .runner_t570 import drain_clean
+
+
+# Chỉ các mã đóng được xuất; không serialize nội dung lỗi HTTP/key không tin cậy.
+_USAGE_ERROR_CODES = frozenset({
+    'day_changed', 'usage_invalid', 'usage_scope', 'usage_scope_mismatch',
+    'usage_window_day_mismatch', 'usage_exchange_changed', 'usage_conversion_mismatch',
+    'usage_timestamp_missing', 'usage_baseline_missing', 'usage_below_baseline',
+    'usage_failed', 'usage_too_large', 'usage_already_failed_no_retry',
+    'checkpoint_pending', 'unknown', 'baseline_after_requests', 'shop_cap',
+    'shutdown_not_confirmed', 'key_changed', 'key_unavailable', 'key_invalid',
+    'key_file_invalid',
+})
+
+
+def safe_error_code(exc):
+    code = exc.args[0] if len(exc.args) == 1 else None
+    if isinstance(code, str) and (code in _USAGE_ERROR_CODES or
+            re.fullmatch(r'usage_http_[1-5][0-9]{2}', code)):
+        return code
+    return 'unexpected_error'
 
 
 def settle_offsets(value):
@@ -85,7 +107,7 @@ class RunFinalizer:
             raise ValueError('finalization_already_started')
         self.started = True
         state = report['financial_finalization'] = {
-            'state': 'STOPPING_ADMISSION', 'snapshots': [],
+            'state': 'STOPPING_ADMISSION', 'snapshots': [], 'warnings': [],
             'may_release_slot': False, 'reconciled': False,
             'billing_window_complete': None,
         }
@@ -109,7 +131,6 @@ class RunFinalizer:
             self.save()
             if self.budget.shop_baseline is None:
                 raise ValueError('usage_baseline_missing')
-            previous = self.budget.shop_baseline + self.budget.shop_delta
             for offset in self.offsets:
                 phase = 'settle_wait'
                 await self.wait_until(offset)
@@ -122,19 +143,29 @@ class RunFinalizer:
                 if self.budget.ledger.day() != self.budget.day:
                     raise ValueError('day_changed')
                 value = money(sample['total_vnd'])
-                if value < previous:
-                    raise ValueError('usage_decreased')
-                previous = value
-                state['snapshots'].append({'offset_s': offset, **sample})
+                observed = observe_usage(self.budget, value)
+                state['snapshots'].append({'offset_s': offset, **sample, **observed})
+                state.update({k: observed[k] for k in ('baseline_vnd', 'final_total_vnd',
+                    'final_delta_vnd', 'max_seen_total_vnd', 'max_seen_delta_vnd')})
+                state['warnings'].extend(dict(code=code, offset_s=offset,
+                    previous_total_vnd=observed['previous_total_vnd'], total_vnd=str(value),
+                    comparison_basis=observed['comparison_basis'])
+                    for code in observed['warnings'])
+                # Mẫu giảm (kể cả dưới baseline) phải được lưu trước khi báo lỗi.
                 self.save()
+                if observed['error_code']:
+                    raise ValueError(observed['error_code'])
+                if self.budget.shop_delta >= self.budget.run_cap:
+                    self.budget.stop('shop_cap')
+                # Không dừng lịch settle vì usage giảm hoặc cap đã chạm.
+                # Cap giữ đóng admission; mẫu cuối vẫn cần để đối soát.
+
             rows = self.budget.ledger.cost_snapshot(self.budget.owners)['requests']
             ledger = sum((money(row['vnd']) for row in rows.values()), Decimal(0))
             unknown = sum((money(row['vnd']) for row in rows.values()
                            if row['status'] in {'unknown', 'reserved'}), Decimal(0))
             unknown_count = sum(row['status'] in {'unknown', 'reserved'} for row in rows.values())
-            delta = previous - self.budget.shop_baseline
-            if delta >= self.budget.run_cap:
-                self.budget.stop('shop_cap')
+            delta = value - self.budget.shop_baseline
             error = ledger - delta
             arithmetic = abs(error) <= delta * Decimal('.10') if delta else ledger == 0
             # Hai snapshot bằng nhau chỉ là quan sát, KHÔNG chứng minh shop hết ghi trễ.
@@ -145,7 +176,7 @@ class RunFinalizer:
                          within_10pct_arithmetic=arithmetic,
                          run_error=self.budget.reason,
                          snapshots_equal=(len(state['snapshots']) >= 2 and
-                             money(state['snapshots'][-2]['total_vnd']) == previous),
+                             money(state['snapshots'][-2]['total_vnd']) == value),
                          eligible_for_reconciliation_review=(unknown_count == 0 and
                              arithmetic and self.budget.reason is None))
             # Không tự cấp slot/đánh dấu nghiệm thu: lead kiểm cửa sổ shop và cohort.
@@ -153,7 +184,8 @@ class RunFinalizer:
             return state
         except Exception as exc:
             self.budget.stop('finalization_error')
-            state.update(state='BLOCKED_ERROR', error_phase=phase, error_type=type(exc).__name__)
+            state.update(state='BLOCKED_ERROR', error_phase=phase, error_type=type(exc).__name__,
+                         error_code=safe_error_code(exc))
             # Không ghi str(exc): lỗi transport có thể chứa header/URL hoặc nội dung.
             self.save()
             return state

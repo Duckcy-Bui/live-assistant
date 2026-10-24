@@ -1,0 +1,50 @@
+{
+  "task": "T5.40 usage corrections",
+  "recorded_at": "2026-10-25T00:28:53+07:00",
+  "base": "fe47be7f957ec256ea3f5cea601e09aae7e078eb",
+  "source_sha256": {
+    "probe_t540.py": "d981fda39c9a65fd4c9d62394a9d21dd4a02ffe51673843465878eea1ebae06c",
+    "t570_budget.py": "8f3d00ea79ca45b2c2b8aad6ffb9f545aa2c3c3925308ba15510c4866cf2afc2",
+    "t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+    "test_probe_t540.py": "b1dc13bcc7acd5d491266179f94d36bf704700e09bb8c54c4e39f4f7cc9766fa",
+    "test_t570_finalize.py": "aa877c794e130953245ba047ae22a256a81e5a59f1e4d6360be7281f588ab5c6",
+    "test_runner_t570.py": "a76824ec6806425683f8c23ff2a346f6f8096295a71b61ebceca49e24b9cfabc",
+    "test_usage_corrections.py": "34ca5a1c1aedcabe02cf44a5ebfd85c948e87d8d411f669bc48879511e6a4156"
+  },
+  "validation": "owner CPU fixtures only; not QA/live acceptance",
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py",
+  "pytest_result": {
+    "passed": 172,
+    "subtests_passed": 199,
+    "seconds": 25.81,
+    "exit_code": 0
+  },
+  "audit": {
+    "blocked_attempts": [],
+    "protected": [
+      "real ShopAIKey key paths",
+      "main/data open and sqlite connect",
+      "socket connect/bind/DNS/sendto"
+    ]
+  },
+  "fake_25_window": {
+    "max_seen_delta_vnd": "17.888",
+    "final_delta_vnd": "16.9325",
+    "ledger_vnd": "16.9284375",
+    "post_count": 3,
+    "usage_get_count": 7,
+    "offsets_s": [
+      0,
+      30,
+      120
+    ],
+    "sleep_delays_s": [
+      0,
+      30,
+      90
+    ],
+    "note": "final two fixture samples are assumed; not recovered historical +30/+120"
+  },
+  "live_io": false,
+  "historical_artifacts_changed": false
+}

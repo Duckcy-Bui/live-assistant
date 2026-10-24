@@ -5,6 +5,32 @@ from decimal import Decimal
 from .ledger import money
 
 
+def observe_usage(budget, value):
+    """Lưu high-water riêng với mẫu cuối; caller lưu mẫu trước khi xử lý error_code.
+
+    Không ghi/đối soát lại ledger, không bỏ unknown và không xoá lý do đã dừng.
+    shop_delta giữ nghĩa bảo thủ khi chuyển trạng thái child → parent T5.70.
+    """
+    value = money(value)
+    baseline = budget.shop_baseline
+    if baseline is None:
+        raise ValueError('usage_baseline_missing')
+    previous = getattr(budget, 'shop_last_value', None)
+    basis = 'last_sample' if previous is not None else 'restored_high_water'
+    if previous is None:
+        previous = baseline + budget.shop_delta
+    delta = value - baseline
+    budget.shop_delta = max(budget.shop_delta, delta)
+    budget.shop_last_value = value
+    return dict(baseline_vnd=str(baseline), previous_total_vnd=str(previous),
+                comparison_basis=basis,
+                final_total_vnd=str(value), final_delta_vnd=str(delta),
+                max_seen_total_vnd=str(baseline + budget.shop_delta),
+                max_seen_delta_vnd=str(budget.shop_delta),
+                warnings=['usage_decreased'] if value < previous else [],
+                error_code='usage_below_baseline' if delta < 0 else None)
+
+
 class ExperimentBudget:
     def __init__(self, ledger, *, run_cap=1500, arm_cap=750):
         self.ledger = ledger
@@ -17,7 +43,10 @@ class ExperimentBudget:
         self.owners, self.inflight = {}, {}
         self.lock = asyncio.Lock()
         self.shop_baseline = None
+        # High-water mark của cửa sổ; giảm usage không trả lại headroom.
         self.shop_delta = Decimal(0)
+        self.shop_last_value = None
+        self.usage_checkpoints = []
         self.checkpoint_ids = set()
 
     def stop(self, reason):
@@ -44,23 +73,27 @@ class ExperimentBudget:
                 raise ValueError('usage_scope')
             value = money(snapshot['total_vnd'])
             _, _, rows = self.totals()
+            if self.shop_baseline is None:
+                if self.owners or self.inflight:
+                    raise ValueError('baseline_after_requests')
+                self.shop_baseline = value
+            observed = observe_usage(self, value)
+            self.usage_checkpoints.append(observed)
+            if observed['error_code']:
+                raise ValueError(observed['error_code'])
+            # Dù pending/unknown chặn tiếp, mẫu vừa thấy vẫn thuộc max_seen.
             if self.inflight or any(r['status'] == 'reserved' for r in rows.values()):
                 raise ValueError('checkpoint_pending')
             if any(r['status'] == 'unknown' for r in rows.values()):
                 raise ValueError('unknown')
-            if self.shop_baseline is None:
-                if self.owners:
-                    raise ValueError('baseline_after_requests')
-                self.shop_baseline = value
-            delta = value - self.shop_baseline
-            if delta < self.shop_delta or delta < 0:
-                raise ValueError('usage_decreased')
             total = sum((money(r['vnd']) for r in rows.values()), Decimal(0))
-            if delta > total:
-                raise ValueError('shop_excess_unattributed')
-            self.shop_delta = delta
+            if value - self.shop_baseline > total:
+                # Shop có thể ghi tạm rồi hiệu chỉnh; chốt sai lệch ở mẫu cuối.
+                # Admission vẫn tính max_seen, không lấy ledger thấp hơn để nới quỹ.
+                observed['warnings'].append('shop_excess_unattributed')
             self.checkpoint_ids = set(self.owners)
-            if delta >= self.run_cap:
+            if self.shop_delta >= self.run_cap:
+                self.stop('shop_cap')
                 raise ValueError('shop_cap')
         except (KeyError, TypeError, ValueError):
             self.stop('usage_checkpoint_failed')

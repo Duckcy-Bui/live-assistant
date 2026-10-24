@@ -161,7 +161,7 @@ class BudgetTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_bad_usage_stops_without_zero_fallback(self):
         for sample in [{},self.usage('NaN'),self.usage(-1),{**self.usage(0),'day':'old'},
-                       {**self.usage(0),'scope':'other'}, self.usage(1)]:
+                       {**self.usage(0),'scope':'other'}, self.usage(50)]:
             with self.subTest(sample=sample):
                 self.run.reason=None
                 with self.assertRaises((ValueError,KeyError)): self.run.checkpoint(sample)

@@ -35,7 +35,7 @@ class UsageTests(unittest.TestCase):
 
 
 class FinalizerTests(unittest.IsolatedAsyncioTestCase):
-    def setup_run(self, *, statuses=('estimated',), clean=True, samples=None):
+    def setup_run(self, *, statuses=('estimated',), clean=True, samples=None, offsets=(0,30)):
         calls = []
         rows = {str(i):dict(vnd='10',status=status) for i,status in enumerate(statuses)}
         budget = SimpleNamespace(day='2026-10-23', shop_baseline=Decimal(0), shop_delta=Decimal(0),
@@ -63,7 +63,7 @@ class FinalizerTests(unittest.IsolatedAsyncioTestCase):
         finalizer=RunFinalizer(budget=budget,driver=SimpleNamespace(drain=drain),
             controller=SimpleNamespace(stop_new_turns=stop_turns,shutdown=shutdown),
             usage=usage,wait_until=wait_until,save=lambda:calls.append('save'),
-            key_path=KEY_PATH,credit_to_vnd=1000,offsets=[0,30])
+            key_path=KEY_PATH,credit_to_vnd=1000,offsets=offsets)
         return finalizer,budget,calls
 
     async def test_order_and_no_automatic_acceptance_or_slot_release(self):
@@ -104,12 +104,63 @@ class FinalizerTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result['within_10pct_arithmetic'])
         self.assertFalse(result['eligible_for_reconciliation_review'])
 
-    async def test_decrease_against_last_run_checkpoint_rejected(self):
+    async def test_decrease_against_last_run_checkpoint_is_warning_and_keeps_max(self):
         finalizer,budget,calls=self.setup_run()
         budget.shop_delta=Decimal(11)
         result=await finalizer.finish({})
+        self.assertEqual(result['state'],'SNAPSHOTS_COMPLETE')
+        self.assertEqual(calls.count('usage'),2)
+        self.assertEqual(result['warnings'][0]['code'],'usage_decreased')
+        self.assertEqual(result['max_seen_delta_vnd'],'11')
+        self.assertEqual(result['final_delta_vnd'],'10')
+        self.assertEqual(budget.shop_delta,Decimal(11))
+        self.assertTrue(result['eligible_for_reconciliation_review'])
+
+    async def test_all_three_samples_increasing_and_decreasing_final_drives_math(self):
+        for values in (('8','9','10'), ('11','10.5','10')):
+            with self.subTest(values=values):
+                f,b,calls=self.setup_run(samples=[sample(v) for v in values],offsets=(0,30,120))
+                result=await f.finish({})
+                self.assertEqual(calls.count('usage'),3)
+                self.assertEqual([s['total_vnd'] for s in result['snapshots']],list(values))
+                self.assertEqual([s['offset_s'] for s in result['snapshots']],[0,30,120])
+                self.assertEqual(result['shop_delta_vnd'],'10')
+                self.assertEqual(result['diff_vnd'],'0')
+                self.assertEqual(Decimal(result['max_seen_delta_vnd']),max(map(Decimal,values)))
+                self.assertEqual(len(result['warnings']),2 if values[0]=='11' else 0)
+                self.assertTrue(result['eligible_for_reconciliation_review'])
+
+    async def test_below_baseline_is_retained_then_blocks_no_next_get(self):
+        f,b,calls=self.setup_run(samples=[sample('110'),sample('99'),sample('111')],offsets=(0,30,120))
+        b.shop_baseline=Decimal(100)
+        result=await f.finish({})
         self.assertEqual(result['state'],'BLOCKED_ERROR')
-        self.assertEqual(calls.count('usage'),1)
+        self.assertEqual(result['error_code'],'usage_below_baseline')
+        self.assertEqual(calls.count('usage'),2)
+        self.assertEqual([s['total_vnd'] for s in result['snapshots']],['110','99'])
+        self.assertEqual(result['final_delta_vnd'],'-1')
+        self.assertEqual(result['max_seen_delta_vnd'],'10')
+        self.assertFalse(result['reconciled'])
+
+    async def test_max_crosses_cap_then_correction_cannot_clear_stop(self):
+        f,b,calls=self.setup_run(samples=[sample('12'),sample('11'),sample('10')],offsets=(0,30,120))
+        b.run_cap=Decimal(12)
+        result=await f.finish({})
+        self.assertEqual(calls.count('usage'),3)
+        self.assertEqual(result['max_seen_delta_vnd'],'12')
+        self.assertEqual(result['shop_delta_vnd'],'10')
+        self.assertTrue(result['within_10pct_arithmetic'])
+        self.assertEqual(result['run_error'],'shop_cap')
+        self.assertFalse(result['eligible_for_reconciliation_review'])
+
+    async def test_http_code_is_safe_but_arbitrary_error_contents_are_not(self):
+        for code,expected in (('usage_http_502','usage_http_502'),
+                              ('usage_http_502 secret','unexpected_error')):
+            with self.subTest(code=code):
+                f,b,calls=self.setup_run(samples=[ValueError(code)])
+                result=await f.finish({})
+                self.assertEqual(result['error_code'],expected)
+                self.assertNotIn('secret',repr(result))
 
     async def test_wrong_day_or_cap_does_not_qualify(self):
         finalizer,budget,_=self.setup_run()

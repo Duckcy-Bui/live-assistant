@@ -157,6 +157,59 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotEqual(result['state'],'complete')
         self.assertFalse(result['financial_finalization']['eligible_for_reconciliation_review'])
 
+    async def test_corrected_usage_replays_25_oct_window_without_real_io(self):
+        # Snapshot giả giữ đúng các số đã quan sát, không điền +30 bị mất của run thật.
+        values=iter(['99.9874','100.1128','100.1128','100.5378',
+                     '100.5378','100.5084','100.5084'])
+        shop=Shop();gets=[];sleeps=[];clock=[0.]
+        async def sleep(delay):sleeps.append(delay);clock[0]+=delay
+        async def transport(req):
+            if req.method=='GET' and req.url.path!='/pricing':
+                cents=next(values);gets.append(cents)
+                return httpx.Response(200,json={'total_usage':cents})
+            if req.method=='POST':
+                idx=len(shop.posts);shop.posts.append(json.loads(req.content))
+                write,read,output=[(2556,0,38),(0,2556,45),(12,2531,60)][idx]
+                return httpx.Response(200,headers={'content-type':'text/event-stream'},content=wire(
+                    {'type':'message_start','message':{'usage':{'input_tokens':4,'output_tokens':0,
+                     'cache_creation_input_tokens':write,'cache_read_input_tokens':read}}},
+                    {'type':'content_block_delta','delta':{'type':'text_delta','text':'Fixture.'}},
+                    {'type':'message_delta','usage':{'output_tokens':output}},
+                    {'type':'message_stop'}).getvalue())
+            return await shop(req)
+        result=await self.run_probe(transport,sleep=sleep,monotonic=lambda:clock[0])
+        self.assertEqual((result['state'],len(shop.posts)),('complete',3))
+        self.assertEqual(len(gets),7)
+        self.assertEqual(sleeps,[0,30,90])
+        final=result['financial_finalization']
+        self.assertEqual(Decimal(final['max_seen_delta_vnd']),Decimal('17.888'))
+        self.assertEqual(Decimal(final['shop_delta_vnd']),Decimal('16.9325'))
+        self.assertEqual(Decimal(final['ledger_vnd']),Decimal('16.9284375'))
+        self.assertTrue(final['eligible_for_reconciliation_review'])
+        self.assertEqual([s['total_usage_cents'] for s in final['snapshots']],
+                         ['100.5378','100.5084','100.5084'])
+        self.assertIn('usage_decreased',[w['code'] for w in final['warnings']])
+        self.assertIn('shop_excess_unattributed',result['usage_checkpoints'][-1]['warnings'])
+        self.assertTrue(result['slot_released'])
+        self.assertEqual(result['cleanup']['reserved_count'],0)
+
+    async def test_checkpoint_below_baseline_records_sample_and_stops_new_posts(self):
+        shop=Shop();gets=[]
+        async def transport(req):
+            if req.method=='GET' and req.url.path!='/pricing':
+                value='100' if not gets else '99';gets.append(value)
+                return httpx.Response(200,json={'total_usage':value})
+            return await shop(req)
+        result=await self.run_probe(transport)
+        self.assertEqual(len(shop.posts),1)
+        self.assertEqual(result['error_code'],'usage_below_baseline')
+        self.assertEqual(result['rows'][0]['shop_after']['total_usage_cents'],'99')
+        final=result['financial_finalization']
+        self.assertEqual(final['error_code'],'usage_below_baseline')
+        self.assertEqual(len(final['snapshots']),1)
+        self.assertEqual(final['snapshots'][0]['total_usage_cents'],'99')
+        self.assertTrue(result['slot_released'])
+
     async def test_pinned_key_change_after_first_post_stops_and_never_serializes_key(self):
         import os
         shop=Shop();home=self.root/'home';key=home/'.config/shopaikey/live-assistant.key'

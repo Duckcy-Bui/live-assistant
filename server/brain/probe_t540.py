@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 from .t570_slot import RunSlot
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 from .t570_budget import ExperimentBudget
-from .t570_finalize import RunFinalizer
+from .t570_finalize import RunFinalizer, safe_error_code
 from types import SimpleNamespace
 from .profiles import load_profiles
 from .runtime import resolve_model_rates
@@ -201,15 +201,24 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
             current['attempt']=ends[-1] if ends else None
             if ends:current['ledger']=ledger.cost_snapshot([ends[-1]['attempt_id']])['requests'].get(ends[-1]['attempt_id'])
             current['shop_after']=await usage();previous=current['shop_after'];journal.save()
-            if (current['state']!='complete' or not ends or ends[-1].get('usage') is None
-                    or not current.get('ledger') or current['ledger']['status'] not in ('final','estimated')):
+            bad_result=(current['state']!='complete' or not ends or ends[-1].get('usage') is None
+                    or not current.get('ledger') or current['ledger']['status'] not in ('final','estimated'))
+            try:
+                budget.checkpoint(previous)  # Mẫu lỗi/unknown vẫn cập nhật max_seen.
+            except ValueError as exc:
+                code=safe_error_code(exc)
+                if bad_result and code in {'unknown','checkpoint_pending'}:
+                    report['state']='stopped_after_error_or_unknown';report['error_code']=code
+                    break
+                raise
+            if bad_result:
                 report['state']='stopped_after_error_or_unknown';break
-            budget.checkpoint(previous)  # usage lỗi/giảm/vượt cap/unknown: không mở POST sau.
         else:report['state']='complete'
     except asyncio.CancelledError:
         budget.stop('cancelled');report['state']='cancelled'
     except Exception as exc:
         budget.stop('runner_error');report['state']='runner_error';report['error_type']=type(exc).__name__
+        report['error_code']=safe_error_code(exc)
     finally:
         async def cleanup():
             # L-36: pump phải xong trước đóng HTTP. Hủy caller không hủy cleanup.
@@ -238,7 +247,9 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                     await finalizer.finish(report)
                     final=report['financial_finalization']
                     for k in ('shop_delta_vnd','ledger_vnd'):report[k]=final.get(k)
-                    if final['state']!='SNAPSHOTS_COMPLETE':report['state']='blocked_finalization'
+                    if final['state']!='SNAPSHOTS_COMPLETE':
+                        report['state']='blocked_finalization'
+                        report['finalization_error_code']=final.get('error_code',final.get('reason'))
                     elif report['state']=='complete' and not final['eligible_for_reconciliation_review']:
                         report['state']='stopped_finalization_gate'
                 # Cleanup != đối soát: unknown/usage lỗi giữ trạng thái, nhưng không còn I/O
@@ -249,9 +260,12 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                 report['slot_released']=True
             except BaseException as exc:
                 report['cleanup_error_type']=type(exc).__name__
+                report['cleanup_error_code']=safe_error_code(exc)
                 report['state']='blocked_cleanup'
             finally:
                 slot.abandon_handle()
+                report['usage_checkpoints']=budget.usage_checkpoints
+                report['max_seen_delta_vnd']=str(budget.shop_delta)
                 report['ended_at']=now()
                 if journal is not None:journal.save()
         finishing=asyncio.create_task(cleanup())
@@ -290,6 +304,6 @@ def main(argv=None):
     result=asyncio.run(execute(plan,images,cfg,go_ref=args.go_ref,expected_plan=args.expected_plan,
                               max_run_vnd=args.max_run_vnd,clean_before=args.clean_before,output=args.output,fence=args.fence,
                               approval=ProbeApprovalFile(args.go_file,args.go_sha256,Path(cfg.main_root))))
-    print(json.dumps({k:result.get(k) for k in ('state','post_count','shop_delta_vnd','ledger_vnd','error_type','slot_released','cleanup_error_type')}))
+    print(json.dumps({k:result.get(k) for k in ('state','post_count','shop_delta_vnd','ledger_vnd','error_type','error_code','finalization_error_code','slot_released','cleanup_error_type')}))
 
 if __name__=='__main__':main()
