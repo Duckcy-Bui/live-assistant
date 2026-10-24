@@ -759,3 +759,4 @@
 - 10-24 10:38 ĐỌC TRỰC TIẾP chủ dự án (A06, Google trên máy): 5/5 có chữ từ kết quả cuối, WER 0,4615 (36/78; s3 0,857) — xa ngưỡng A4 WER ≤10% (PC Whisper giọng chủ dự án 9,5%). Giao lại máy voice đo 2b 6c3b25e.
 - 10-24 10:39 brain review key client d5e5643 ĐẠT (dba8dec, cha 771e567; 19 JVM) → gộp báo cáo main. a3-run-plan.md đã viết.
 - 10-24 10:40 frontend cấu hình GO app files/go/a3-run.json (cand 9793b6b, 215 test): chưa có → chua_co_luot_thu chặn trước giữ chỗ; chờ brain runCap.
+- 10-24 10:40 brain RunBudget (run_id/cap bền vững, thiếu run → budget_denied GO NOT_SENT) → lead: cap ≤5000 (A3 300, A4 1000 qua file GO), thống nhất schema với frontend.

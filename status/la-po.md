@@ -612,3 +612,5 @@
 - 2026-10-24T10:37:07+07:00 — BẮT ĐẦU frontend 10:36: chốt câu Bản thử khi đã có INTERNET nhưng chưa key và lỗi xoa_loi, nguồn 5f9ec70; đối chiếu điều kiện hiện câu riêng tư. Chỉ docs, không đọc key/test/API/A06.
 
 - 2026-10-24T10:37:35+07:00 — XONG frontend 10:36: commit f736365c4eada03f75fbc440207ad1a9b66872f6, chỉ docs/spec/android-ui-copy.md mục 6.4/6.5 (+15/−1), nguồn 5f9ec70. Giữ nguyên câu chưa key/đã có mạng và xoa_loi; chỉ hiện đoạn riêng tư khi cả nhận giọng/giọng đọc trong máy đã xác nhận. Chưa đủ thì chỉ câu nút mẫu và trạng thái đúng phần; không nói STT chưa sẵn sàng khi chỉ TTS chưa xác nhận. Kiểm hai câu/NFC/cấu trúc bảng/diff sạch; không code/test/API/A06/key thật, 0đ. Đã gửi frontend và lead qua Herdr, chưa coi là review/gộp.
+
+- 2026-10-24T10:40:28+07:00 — BẮT ĐẦU frontend 10:39/theo lead 10:37: chốt câu mã chua_co_luot_thu, nguồn cand 9793b6b. Chỉ docs; không test/API/A06/key thật.
