@@ -39,3 +39,13 @@ QA_STT_HINT_ROOT="$PWD/.scratch/voice-hint-7a9a23c" CUDA_VISIBLE_DEVICES= \
 ```
 
 Đã báo lead/la-voice ngay khi có hai FAIL. Chờ hash owner sửa để kiểm delta.
+
+## Phụ lục sửa 9185da6
+
+Pin **9185da6**, nối sau7a9a23c (la-voice-l57). QA đọc delta và chạy
+**2/2 probe PASS /0,005 s**, cùng3file scoped **50 PASS /20,70 s** dưới
+audit chặn key/socket, CUDA rỗng. R1/R2 khép ở mức CPU. `_dang_bi_huy`
+giữ cancellation của task cha ở cả early và final; hint tự hủy vẫn được
+fallback. VadConfig từ chối hint âm/bool/float/chuỗi/≥early trước dùng VAD;
+0 giữ tắt. Không lấy số531 owner làm số QA. Chưa chạy Whisper/GPU/đo thật,
+chưa ghép nguồn stt_source=hint vào whitelist metadata T5.68.
