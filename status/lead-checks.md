@@ -830,3 +830,5 @@
 - 10-24 21:43 A3 chạy được trên bafdefc: 7 lượt 28,46đ, shop khớp ±0,003%, compare BLOCKED vì 7>5 request (owner hỏi lại). Kết quả: bench/results/a3-run/a3-20261024-2114.
 - 10-24 21:44 A3 xong, owner rút A06; lead nhả máy, hết PC HOLD.
 - 10-24 22:12 terminal tắt ~21:5x (không reboot): khởi động lại 5 agent có cờ; brain/po/qa fork 01a16e78-10fb/-1101/-3c94 (sessions.json); rename la-lead. Còn: gộp ứng viên cand-d (T5.40, A4 params, shared_lock, QA reports) sau khi chạy lại test.
+- 10-24 22:16 A06 cắm lại; lead giữ máy. Cài main c9bf286 APK 24d8865e… (A4 viewer+khop_anh+hiệu chỉnh, cáp; chưa có fix PhienNghe A3) cho hiệu chỉnh A4 0đ. Mở XemAnhActivity hieu_chinh=true.
+- 10-24 22:16 cron: A06 pin 24% 35 °C, lead giữ máy (hiệu chỉnh A4, chưa chia sẻ: seq=-). QA review 4eade52, frontend chữ tạm cáp. po a3-result-20261024.md.

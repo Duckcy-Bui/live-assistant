@@ -424,3 +424,6 @@
 - 21:34 ghép sửa PhienNghe vào la-android-voice-a3: 009d58b (67/0); báo frontend
 - 21:36 QA ĐẠT ứng viên bafdefc (6a13bd6, 235+5); chờ lead cài + log nhatKy
 - 21:44 A3 chạy được với bafdefc (7 lượt, 28,46đ, ledger khớp); A06 rút, hết PC HOLD; chờ việc sau khi lead gộp
+- 22:12 sau khởi động lại: đọc handoff, worktree sạch; chờ lead gộp shared_lock rồi GO GPU đo tải lệch 1 s
+- 22:13 harness --shared-lock 1fd711a (la-voice-tai-gpu); chờ main có shared_lock + GO GPU
+- 22:14 kiểm 4eade52 (frontend A3 lên main): PhienNghe = 009d58b, nhatKy nối — đạt phía voice

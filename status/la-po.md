@@ -686,3 +686,7 @@
 - 2026-10-24T21:34:12+07:00 — BẮT ĐẦU sau fork: đã đọc handoff/git status; ghi sự cố A3 theo lead 21:34, chỉ docs, giữ nguyên worktree/code.
 
 - 2026-10-24T21:35:04+07:00 — XONG status/a3-incident-20261024.md cây chính, 16 dòng, không commit: run a3-20261024-2114, hai lần 21:16–21:18 và21:27–21:31, 0 lượt/0đ, usage99,1116 cents không đổi. Ghi H1 chốt sau onResults/CoTieng/dung()/điều kiện xong, UI thiếu chữ tạm; H3 chưa có bằng chứng; bafdefc chờ QA/brain, chưa khẳng định sửa thật. Chỉ đọc Git/docs và ghi tài liệu, không test/API/key/adb/GPU/thiết bị.
+
+- 2026-10-24T22:13:03+07:00 — BẮT ĐẦU sau fork: đã đọc handoff/git status; điền báo cáo A3 từ notes/ledger/compare/usage đã lưu và lead-checks theo lead22:12, không chạy công cụ đối soát hay thao tác máy.
+
+- 2026-10-24T22:16:33+07:00 — XONG status/a3-result-20261024.md cây chính, không commit. Đã áp chỉ đạo22:13/L-62: cả5 câu ĐẠT theo owner nghe A06, không chữ hội thoại. Đủ7 dòng estimated theo giờ sổ, tổng28,4643125đ/shop28,4635đ, lệch+0,00285453%, pending/unknown0; compare BLOCKED duy nhất7>5 do hỏi lại, không đổi MATCH/nâng cap. Bản bafdefc/SHA APK và GO readback/Keystore6/6/các mốc nguồn đã ghi. Đối chiếu JSON đã lưu/tổng số/NFC; không test/build/API/GET/key/adb/GPU/server. A06 đã rút và PC HOLD hết theo lead21:44; GO trả tiền mới vẫn cần lead.

@@ -490,3 +490,9 @@
 - 2026-10-24T21:28:02+07:00 E5CPUđãthuxong5QA0,836sPASS(82+96sub8slogtrướcreboot),reportĐẠTofflineCLIoff. Chờhashưu tiênPhienNghe/UI21:26,khôngmởdba/A06/API.
 
 - 2026-10-24T21:37:24+07:00 DONEưu tiênA3bafdefc:QA6a13bd6e35d8db00cfdf5c8b48eab7c6a8f356f6,235cleanPASS51s/lint0+8/APKa2ac5cdf+5probe14s;ĐẠTsource/JVMcontract21:30,deviceUNRUN/leadgiữA06. E5report97b66d7đãxong;tiếpdba1bcc/calibratedcallbackparseroffline.
+
+- 2026-10-24T22:13:13+07:00 START sau fork 22:12: HEAD831efb6b, parser calibrated_callback còn WIP; chờ hash main A4 params để tạo nhánh sạch, không merge trùng. A3/PC HOLD đã đóng theo lead21:44; không GO API/adb.
+
+- 2026-10-24T22:14:23+07:00 DONE parser hiệu chỉnh fe80cf8a2be06fc9e422a6791a4654c68bafd720:34PASS4sub0,26s CPU audit/noAPI. Dba review831efb6b:274JVM/43s lint0+9. Chờ hash main params theo lead22:12 để nhánh tool sạch; chưa rebase/merge.
+
+- 2026-10-24T22:14:57+07:00 START ưu tiên lead22:14 review giải xung đột A3 main4eade52 so bafdefc; Doan/cáp, JVM offline; chưa rebase A4, không adb/API.

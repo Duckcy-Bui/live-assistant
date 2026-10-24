@@ -304,3 +304,4 @@
 - 21:36 QA ĐẠT bafdefc (6a13bd6, 235 PASS, APK a2ac5cdf khớp, 5 probe JVM). Chờ lead cài + log nhận dạng A06.
 - 21:38 la-brain review bafdefc ĐẠT (c489de4, 239/0 gồm A3SilenceReviewTest 4). Chờ lead cài A06.
 - 21:44 A3 bafdefc chạy được trên A06 (7 lượt 28,46đ, ledger khớp shop, lead af06d63). Chờ lead gộp main + giao việc.
+- 22:14 A3 sửa lên main: la-android-a3-sua-main 4eade52 (main ffc0a1b2 + 66632d7←37b9f55, fedf80e←812a00d(PhienNghe=009d58b), d1f5eeb←bafdefc, 4eade52←c489de4). Unit 281/0, lint 0/9, APK 1c94612a…bede7.
