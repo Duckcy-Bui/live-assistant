@@ -430,9 +430,21 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def test_complete_ws_to_brain_voice_ledger_shutdown_usage(self):
         from server.voice.vad import StreamingVad
         from . import runtime
+        # Đúng ca lỗi live: D02 chấm bằng silence, nhưng lượt mồi dùng key.
+        full_plan,_=build_plan(ROOT)
+        self.plan['pairs']=[next(p for p in full_plan['pairs'] if p['case_id']=='D02')]
+        self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
+        audio_used=[]
         self.assertTrue(self.cfg.session_policy.observe)
         self.assertTrue(self.cfg.session_policy.memory)
         async def run(driver,pair,report,after_prelude,admitted):
+            # Đọc cache thật như QA run_case trước khi gửi chữ fixture qua ASGI.
+            # Không stub preload: test cũ bỏ qua bước này nên che lỗi warmup.
+            key=(pair['case_id'],pair['mode'])
+            pcm,pin=driver.audio_cache[key]
+            self.assertGreater(len(pcm),0)
+            self.assertTrue(pin)
+            audio_used.append(key)
             uri=f'ws://127.0.0.1:{driver.api.PORT}/ws';samples=0
             async with driver.api.connect(uri,origin=f'http://127.0.0.1:{driver.api.PORT}') as ws:
                 await ws.send(json.dumps(dict(type='hello',proto=1,client='fixture',
@@ -464,6 +476,9 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
              patch('socket.socket',side_effect=AssertionError('network forbidden')):
             result=await self.run_exp(self.ports())
         self.assertEqual(result.get('state'),'complete',result)
+        self.assertEqual(audio_used,[('D02','key'),('D02','silence'),('D02','silence')])
+        self.assertEqual(len(result['warmup_results']),1)
+        self.assertIs(result['warmup_results'][0]['scored'],False)
         self.assertEqual(len(result['results']),2)
         self.assertEqual(result['plan']['harness_feature_override'],
                          {'observe':False,'memory':False,'voice_commands':False})

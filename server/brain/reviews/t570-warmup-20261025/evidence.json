@@ -1,0 +1,63 @@
+{
+  "at": "2026-10-25T01:53:24.025818+07:00",
+  "source_head": "be769e585f6c2f16d7d38f556eb85e3a7da66406",
+  "run_state": "stopped",
+  "stop_reason": "preflight_or_usage_error",
+  "post_count": 0,
+  "ledger_vnd": "0",
+  "shop_final_delta_vnd": "0E-16",
+  "unknown_count": 0,
+  "reserved_count": 0,
+  "finalization_state": "SNAPSHOTS_COMPLETE",
+  "shutdown": {
+    "stopped": true,
+    "child_pid": 815079,
+    "child_exit": 0,
+    "environment": {
+      "phase": "after_child_exit",
+      "compute_pids": [],
+      "port": 18770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": true,
+      "worker_pids": [],
+      "ok": true
+    }
+  },
+  "results": 0,
+  "warmup_results": 0,
+  "scored_unrun": 60,
+  "baseline_and_final_cents": [
+    "100.50840000000001",
+    "100.50840000000001"
+  ],
+  "slot_release": "Lead confirmed 01:51:51 after REVOKE and fresh environment check; slot absent observed",
+  "red_test": {
+    "count": 1,
+    "failed": 1,
+    "seconds": 1.1,
+    "production": "be769e58 before preload change"
+  },
+  "green_test": {
+    "passed": 54,
+    "subtests_passed": 45,
+    "pytest_seconds": 16.44,
+    "exit_code": 0,
+    "seconds": 16.555,
+    "blocked_attempts": [],
+    "mode": "CPU fixture; main data/key/network forbidden"
+  },
+  "artifact_sha256": {
+    "go-draft.json": "e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb",
+    "keyerror-offline-diagnosis.json": "f95bfc146b6a4e3393b3bb914241e6b81f5e267c603ea983d7f32ec2c4a12a27",
+    "ledger-before-preflight.json": "e9d7267cb184a3319b0ca18cf268df2cc07ebd231acdec6484e38fa3c8e47ea3",
+    "plan-final.json": "88ef3cccf1c4e544b3d01d1fbd671ade41d7204850c4d33551ab57dcee4a19c0",
+    "preflight-summary.json": "60c5d6e516d82e29a609be8bda6ad945281796d2c2dddb049cc80a72bece26c0",
+    "pricing.raw.json": "53db90b6f2b67cab2bb41e59714976c0fe3b95c9c1a2e6590a3b436ad1e1feed",
+    "result-20261025.json": "1dbbb8fea77e78e1f39d7ca0de580e992833db0c5668a68d2dbe47c5c9851a76",
+    "result-20261025.json.parent.json": "9becad15a538e58220677c80ae4687a7bdc6f1797b5d2f65a8181604a44f08e7",
+    "result-20261025.json.startup.json": "a82722eaa1715b2de3e12d4915116795131ffe36417fcf6079ee35c5623ee600",
+    "snapshot-result.json": "ee3e03a6fa35edfd8197cd923218828cb83ee2cc5279ca6ae331e5acf16a210b",
+    "started-20261025.json": "d6638923e2bdf9fec14210109b2f20343271e3dd0dc1494566adee08456292e0"
+  }
+}

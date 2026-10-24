@@ -265,7 +265,10 @@ class WSExperiment:
             spec=importlib.util.spec_from_file_location('_t570_limits_'+secrets.token_hex(8),
                                                        self.config.root/'bench/limits_selftest.py')
             limits=importlib.util.module_from_spec(spec);spec.loader.exec_module(limits)
-            audio=api.preload_audio([(p['case_id'],p['mode']) for p in plan['pairs']],'coral')
+            audio_turns=list(plan['pairs'])
+            if plan.get('warmup') is not None:
+                audio_turns.insert(0,plan['warmup'])
+            audio=api.preload_audio([(p['case_id'],p['mode']) for p in audio_turns],'coral')
             driver=QACaseDriver(api,limits,self.binding,audio)
             driver.offline_fixture=self.ports.fixture_mode
             driver.approval_verified=not self.ports.fixture_mode
