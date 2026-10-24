@@ -460,3 +460,5 @@
 - 2026-10-24T11:31:51+07:00 START kiểmfixscript8b9f4d0 choP2review86397ca; chỉadb/curlgiả khôngbindcổng/điệnthoại.
 
 - 2026-10-24T11:33:41+07:00 DONE cap228bb39+script8b9f4d0: M5khép8CPU PASS+probeoverride0adb, commit0d0a3a0ff473f06b1e137513c8b2de0c5fd64a79 phụlục86397ca. START toolA4theolead11:31, táidùngWER/compare/reader cósẵn, chỉCPUfake/khôngadbAPI.
+
+- 2026-10-24T11:43:48+07:00 START ưu tiênreviewbbfc8dd trongdd55e06 theolead11:42; A4WIP5715b881 đãcommit, chưa test. SourceP2cap-thuchưarun-as, cap_werduplicateoverwrite/output644đangprobe; đãbáolead+voice, chỉCPUfake.
