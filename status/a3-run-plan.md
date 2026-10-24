@@ -5,9 +5,9 @@ Trạng thái: **CHƯA CHẠY**. Chủ dự án đã đồng ý L-60; lead chố
 ## Phạm vi và cổng trước khi chạy
 
 - Một lần chạy, một run_id mới, tối đa 5 câu dưới đây, tổng **≤300đ**, gồm estimated/final + toàn bộ reserve/unknown. Haiku 5.5, thinking disabled, max_tokens 240, hồ sơ Chung thật; không hedge, không retry, không lượt mồi trả tiền, không đổi model.
-- Android giữ trần 5.000đ/ngày, 7.000đ/giờ trượt; trần run kiểm cùng transaction với ngày/giờ. Không có run đã cấu hình → chặn trước POST. Không coi “chỉ 5 câu” là bảo đảm trần tiền. RunBudget đang được làm theo lead10:36; CHƯA đánh dấu cổng này đạt.
+- Android giữ trần 5.000đ/ngày, 7.000đ/giờ trượt; trần run kiểm cùng transaction với ngày/giờ. Không có run đã cấu hình → chặn trước POST. Không coi “chỉ 5 câu” là bảo đảm trần tiền. RunBudget đã có f39738e: 123 JVM PASS, A06 ledger7/7PASS (report87b26db). Chờ ghép và review binding GO phía frontend trước POST.
 - Ghim hash nguồn ghép, SHA APK, cấu hình model/giá/prompt Chung, run_id và trần đã duyệt. Thiếu giá/thiếu cấu hình GO/SQLite lỗi/key chưa sẵn sàng → không chạy. Key do chủ dự án nhập trong app; không đọc, chép hay log key qua adb/chat. Key Android phải là cùng key Live Assistant mà lead đối soát trên PC, xác nhận bằng chủ dự án/nhãn thao tác, không in/hash nội dung key.
-- Chờ bản INTERNET/HTTPS api.shopaikey.com được review, hai lỗi màn key được QA đóng và kiểm Keystore trên máy theo lượt lead cấp. SQLite đã có bằng chứng A06: ff99743, report f81886e (5 ca + mở lại sạch khác PID); không thay thế bằng chứng Keystore/TLS thực.
+- Chờ bản INTERNET/HTTPS api.shopaikey.com được review, kiểm Keystore trên máy theo lượt lead cấp. Hai lỗi màn key509 đã được QA đóng (report2559c617); không lấy reviewJVM này thay Keystore thực. SQLite đã có bằng chứng A06: ff99743, report f81886e (5 ca + mở lại sạch khác PID); không thay thế bằng chứng Keystore/TLS thực.
 - STT Google **trên máy**, TTS trong máy; không Shop STT/TTS. Không ghi âm thô, màn hình cá nhân hoặc key. Tắt nhìn trước Bắt đầu và giữ tắt cả buổi; không cấp ảnh vào request. Chỉ thử đường giọng → chữ → LLM → đọc, chưa đánh giá đọc ảnh.
 - Lead giao một người giữ A06 và ghi giờ nhận/trả. **PC HOLD trả tiền** và mọi app/team dùng cùng key HOLD từ trước usage-before tới usage-after cuối; không chạy probe, server có thể tự gọi, hay lần đo khác. Không dùng key AB Slides.
 
@@ -52,4 +52,8 @@ Câu chữ cố định này là dữ liệu thử, được lưu transcript/câ
 
 ## Các ô cần điền trước lượt thật
 
-Hash ứng viên/APK: CHƯA GHIM. Cổng run300: ĐANG CÀI. QA key/Keystore/INTERNET: CHỜ BẢN GHÉP. Người giữ A06/giờ: CHỜ LEAD. Run_id: CHƯA CẤP. Usage-before/after: CHƯA CHỤP. Số POST hiện tại của kế hoạch: **0**.
+Hash ứng viên/APK: CHƯA GHIM. Cổng run300: f39738e + evidence87b26db đạt phầnbrain/SQLite, CHỜ BINDING GHÉP. QA key/Keystore/INTERNET: CHỜ BẢN GHÉP. Người giữ A06/giờ: CHỜ LEAD. Run_id: CHƯA CẤP. Usage-before/after: CHƯA CHỤP. Số POST hiện tại của kế hoạch: **0**.
+
+## Cập nhật 2026-10-24T10:48:18+07:00
+
+RunBudget schemaGO đã chốt lead10:40: version=1, run_id, cap_vnd chuỗi, go_ref, het_han tuỳ chọn; file files/go/a3-run.json doleadđặt. Schema cho cap>0≤5000 đểA4 dùng1000; **lầnA3này vẫn300**. DòngSQLite có run_id/run_cap_vnd, v1→v2 chỉADDcột. TrảA06 10:47:10, testAPKđãgỡ; cònAPKsourcef39738e (cóINTERNET nhưng chưaphiên/POST). Mốc5lượtpaidvẫn0, khônglấyGOinstrumentationlàmGOrun.

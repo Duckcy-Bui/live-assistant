@@ -275,3 +275,4 @@
 2026-10-24 10:39 la-frontend: cand 9793b6b chuẩn bị cấu hình GO + chặn chua_co_luot_thu; unit 215/0; chờ hash brain runCap. Đã báo lead + po.
 2026-10-24 10:44 la-frontend: cand edabb78 (pick 771e567, GO version=1, câu po); unit 222/0; chờ hash brain RunBudget.
 2026-10-24 10:44 la-frontend: chờ hash brain RunBudget (API RunBudget(runId,capVnd,goRef,expiresAtMillis), fromGoJson, TurnBudgetGate runBudget). Sau đó L-61 (cleartext chỉ 127.0.0.1, ô Nghe hiện chế độ) theo thiết kế la-voice.
+2026-10-24 10:48 la-frontend: cand 2b40693 nối RunBudget (pick f39738e); unit 230/0; app sha 6200b07d…; chưa cài/API. Đã gửi qa + lead (kèm hash L-61 của po).

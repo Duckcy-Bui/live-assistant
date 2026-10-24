@@ -444,3 +444,5 @@
 - 2026-10-24T10:29:29+07:00 BLOCKED security d5e5643:2P2 tái hiện3probe JVM FAIL (nhãn<4 trùng toàn key; lỗi cipher/I/O thoát callback luu). Baseline210PASS/50s, APK457f7f50… không INTERNET/exportedfalse/backupfalse. Báo frontend qua herdr và lead qua chat/status; không adb/key thật.
 
 - 2026-10-24T10:46:36+07:00 DONE key5091f25: 2559c617cd7f4384870904bc2569cb6d732f886c,2P2đóng;8owner+3QA PASS ởhai lượt riêng, chưadevice. Đang review mạng5f9ec70 theo lead10:42; cleanbuild212PASS/49s, app/testAPKkhớpfrontend, đang staticDEXcalls. RunBudget f39738e +binding là hàng kế theo lead10:46, chưa nhận là reviewđạt. Khôngadb/API/GPU.
+
+- 2026-10-24T10:48:12+07:00 REVIEW DEX5f9:8DEX/82network-reference invokes; có URL.openStream ngoài client ở Kotlin helper/FastServiceLoader, AndroidX wrapperSocket/WebView.findAddress. Chưa thấy app gửi dữ liệu theo đó, đang trace resource-only/dead-helper; chưa chốt đạt điều kiệnDEX/cài theo lead10:42. Báo frontend, không API/adb. Key509 3QAđãPASS.
