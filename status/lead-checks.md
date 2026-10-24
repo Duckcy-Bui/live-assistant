@@ -811,3 +811,4 @@
 - 10-24 12:12 watchdog: voice chờ harness GPU (pid 515263) xong, fix 2 P2 7a9a23c đã có test (cũ 8F/2P). Không ai treo.
 - 10-24 12:14 QA 3fde383: viewer 97bf73a ĐẠT F1/F2 (APK c94b9d13…); khop_anh/overlay/L04 thật UNRUN. Metadata e9b1d15 P3 isfinite overflow → brain.
 - 10-24 12:20 main d716348: T5.68 metadata gộp. voice GPU stt_hint: lợi p50 256 ms bản tạm / 218 ms Enter, phí ~27% Whisper (tổng hợp) → giữ TẮT. 9185da6 fix → QA. khop_anh 88ad6a3 → QA ngưỡng. GPU sạch.
+- 10-24 12:21 cron: A06 rút. frontend → nhánh gộp Android vào main (cherry-pick, giữ cap-noi.sh main); po → soát hash docs A3/A4.
