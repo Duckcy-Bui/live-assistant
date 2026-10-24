@@ -308,3 +308,4 @@
 - 22:17 chữ tạm cáp: la-android-a3-cap-chutam 4110ed7 (trên 4eade52). Unit 282/0, lint 0/9, APK 75e66451…c3f6.
 - 22:18 la-voice review 4110ed7 ĐẠT (không chặn). Chờ QA + lead gộp.
 - 22:18 QA ĐẠT 4eade52 giải xung đột (43ed067, 281 PASS, APK 1c94612a khớp, 7 probe). QA đang review 4110ed7.
+- 22:20 QA ĐẠT 4110ed7 (ec89081, 282 PASS, APK 75e66451 khớp). Chờ lead gộp 4eade52+4110ed7.

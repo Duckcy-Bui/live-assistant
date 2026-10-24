@@ -833,3 +833,4 @@
 - 10-24 22:16 A06 cắm lại; lead giữ máy. Cài main c9bf286 APK 24d8865e… (A4 viewer+khop_anh+hiệu chỉnh, cáp; chưa có fix PhienNghe A3) cho hiệu chỉnh A4 0đ. Mở XemAnhActivity hieu_chinh=true.
 - 10-24 22:16 cron: A06 pin 24% 35 °C, lead giữ máy (hiệu chỉnh A4, chưa chia sẻ: seq=-). QA review 4eade52, frontend chữ tạm cáp. po a3-result-20261024.md.
 - 10-24 22:19 main 26167462: T5.40 guard+GO-slot+price-pin (c6ddb71..e5d8932, docs cf52f15/1f4f240), A4 params d1dd1b6/1bceb06, shared_lock b566ee2/4b0cd08 (cờ tắt) + review brain, QA ad510f4/97b66d7/6a13bd6/43ed067, A3 sửa chuỗi 4eade52 (android/app = 4eade52, APK 1c94612a…). CPU brain 585/tests 755/voice 540/app 190/node 284/android-tools 28.
+- 10-24 22:21 gỡ GO A3 files/go/a3-run.json (A3 xong) để phiên hiệu chỉnh A4 không thể POST (RunBudget chặn khi không có run).
