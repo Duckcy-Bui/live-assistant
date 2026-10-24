@@ -1,0 +1,36 @@
+{
+  "revision": "a4a32632",
+  "mode": "offline_source_read_not_execution_plan_not_GO",
+  "pairs": 30,
+  "groups": {
+    "guidance/silence": 10,
+    "limits/key": 10,
+    "guidance/key": 10
+  },
+  "orders": {
+    "AB": 15,
+    "BA": 15
+  },
+  "prelude_cases": [
+    "L03",
+    "L02",
+    "G05",
+    "C05"
+  ],
+  "build_plan": "OK",
+  "warmup": {
+    "case_id": "D02",
+    "arm": "A",
+    "mode": "key",
+    "scored": false
+  },
+  "arm_turns": {
+    "A": 35,
+    "B": 34
+  },
+  "max_run_vnd": 1500,
+  "max_arm_vnd": 750,
+  "source_pin_count": 371,
+  "runtime_proof": false,
+  "blocked_IO_attempts": []
+}
