@@ -1,7 +1,12 @@
 {
-  "bench/T5.70-PROVIDER-POLICY-REVIEW.md": "4edc04b556919f5f9bac97cc913ae824bd9e01aebe981010c0f4dce8117a9f1d",
+  "bench/T5.70-PROVIDER-POLICY-REVIEW.md": "acca2ebb56c668587bbeccd667e651d11d5ea0f03d0545eee5432bb63a5ec62c",
   "tests/fixtures/t570-provider-review/qa_policy.py": "cb7bc611859e33e1d687f61083dadd0a1c4953f1adcaed7f023b6a6a82b8e433",
   "tests/fixtures/t570-provider-review/run_cpu.py": "d8395351854d12ddf3294b3a912b0fc6baf7ee95efcbccf3cca191dd9d00f5bc",
+  "bench/results/t570-provider-review/fix-focused-audit.json": "66d1148422260750bfca331c972e77d548341a0db94235bb56a1d45e0764800c",
+  "bench/results/t570-provider-review/fix-focused.txt": "c41779c28c889afa1a53a1f0c8e13359bc603ab62e7363ef6bccaa5b18667af6",
+  "bench/results/t570-provider-review/fix-qa8-audit.json": "8b284ac1f0f6d564e41b235e7f6fc0400dad5540d0baae6ff58f96d81a0925d1",
+  "bench/results/t570-provider-review/fix-qa8.txt": "5b80f7a6a2eabd32fa0a3ba7b9e9ec14aeebfe488b2d14007fb888dfd4958e92",
+  "bench/results/t570-provider-review/fix-review.json": "d95b9b85679edf534b5e2ff798275318adafd3782709d94ac00a01f30dc02ff3",
   "bench/results/t570-provider-review/focused-audit.json": "73da40b5a93c7bfb5f19540e143d13865a4bceaf141d0252f6f44f5e1ca87358",
   "bench/results/t570-provider-review/focused-final-audit.json": "626da0803c2824b8181975c0cb7a9c45e0aee05df8d12fc4e54d8d4a7ba7369c",
   "bench/results/t570-provider-review/focused-final.txt": "291caa171200932595729818eaf25e058f7723cbaf95ddc1462a9247bdd7637c",

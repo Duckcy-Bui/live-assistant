@@ -1,0 +1,3 @@
+........                                                                 [100%]
+8 passed in 2.82s
+{"exit_code": 0, "elapsed_s": 2.924, "blocked_attempts": [], "tests": ["/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py"], "scope": "CPU fake; no real key/data/socket"}

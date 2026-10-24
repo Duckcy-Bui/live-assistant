@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-25T02:39:07+07:00",
+  "source": "ad63263531a7ab6f0ecb94f35ab589dd1b9cd5a4",
+  "required_parent": "e8564258830563b5f917053e4fa25f943f236a02",
+  "verdict": "PASS_SOURCE_CPU_NOT_GO",
+  "qa_probe_sha256": "cb7bc611859e33e1d687f61083dadd0a1c4953f1adcaed7f023b6a6a82b8e433",
+  "qa_probe_git_diff_vs_e58b836": "empty",
+  "qa_probes": {
+    "passed": 8,
+    "pytest_seconds": 2.82,
+    "audit_blocked": []
+  },
+  "focused": {
+    "passed": 72,
+    "subtests": 48,
+    "pytest_seconds": 23.92,
+    "audit_blocked": []
+  },
+  "p2_warmup_transport": "CLOSED_CPU",
+  "api_key_gpu": false,
+  "voice_review": "cd629c66 peer counts not aggregated"
+}
