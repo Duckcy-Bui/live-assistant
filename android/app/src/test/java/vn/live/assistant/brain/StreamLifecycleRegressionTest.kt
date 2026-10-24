@@ -40,37 +40,68 @@ class StreamLifecycleRegressionTest {
     }
 
     @Test fun forcedDrainSettlesWithoutWaitingForServerEof() {
-        val release = CountDownLatch(1)
         val first = CountDownLatch(1)
         val timer = ManualStreamTimer()
         val traces = TraceRows()
-        val shop = FakeShop { e ->
-            e.headers(); e.emit(START + textDelta("Đầu."))
-            release.awaitFixture(); e.emit(END)
-        }
+        val url = URL("http://127.0.0.1:17171/v1/messages") // Không socket thật.
+        val connection = HeldReadConnection(url)
         val ledger = BudgetLedger(TestLedgerStore(), TestClock())
         val client = ShopMessagesClient({ "fixture-only-not-a-key" },
-            policy = StreamPolicy(drainMs = 1000), timer = timer, endpoint = shop.url, trace = traces::add)
+            policy = StreamPolicy(drainMs = 1000), timer = timer, endpoint = url, trace = traces::add)
+        client.openConnection = { connection }
         try {
             val h = client.start(call("qa-forced-drain"), gate(ledger)) { first.countDown() }
             first.awaitFixture()
+            connection.readBlocked.awaitFixture() // Callback chữ không chứng minh đang mắc read.
             val reserved = ledger.snapshot().dayVnd
             h.stopDelivery()
             timer.advance(1000)
-            // Server chưa nhả EOF: ép đóng phải tự chốt unknown ở phía client.
             val result = h.settlement.toCompletableFuture().get(2, TimeUnit.SECONDS)
             assertEquals(CostStatus.UNKNOWN, result.status)
             assertEquals(Money.text(reserved), result.vnd)
+            connection.disconnectCalled.awaitFixture()
+            assertEquals(1L, connection.release.count) // disconnect/close fixture không giả EOF.
+            assertTrue(traces.all().none { it["type"] == "transport_end" })
             val shutdown = client.shutdown().toCompletableFuture()
-            assertFalse("Chốt tiền không phải bằng chứng transport đã thoát", shutdown.isDone)
-            release.countDown()
+            assertFalse("Transport còn mắc thật thì shutdown phải chờ", shutdown.isDone)
+            connection.release.countDown()
             shutdown.get(5, TimeUnit.SECONDS)
             assertEquals(CostStatus.UNKNOWN, ledger.snapshot().requests.single().status)
             assertEquals(reserved, ledger.snapshot().dayVnd)
             assertEquals(1, traces.all().count { it["type"] == "attempt_end" })
             assertEquals(1, traces.all().count { it["type"] == "transport_end" })
         } finally {
-            release.countDown(); shop.close()
+            connection.release.countDown()
+            client.shutdown().toCompletableFuture().get(5, TimeUnit.SECONDS)
+        }
+    }
+
+    /** Counterexample của assert cũ: disconnect có thể nhả read mà server chưa gửi EOF. */
+    @Test fun disconnectedTransportMayFinishBeforeServerEofWithoutChangingUnknown() {
+        val timer = ManualStreamTimer()
+        val traces = TraceRows()
+        val url = URL("http://127.0.0.1:17171/v1/messages")
+        val connection = HeldReadConnection(url, disconnectEndsRead = true)
+        val ledger = BudgetLedger(TestLedgerStore(), TestClock())
+        val client = ShopMessagesClient({ "fixture" }, policy = StreamPolicy(drainMs = 1000),
+            timer = timer, endpoint = url, trace = traces::add)
+        client.openConnection = { connection }
+        try {
+            val h = client.start(call("closed-on-disconnect"), gate(ledger)) {}
+            connection.readBlocked.awaitFixture()
+            val reserved = ledger.snapshot().dayVnd
+            h.stopDelivery(); timer.advance(1000)
+            val settlement = h.settlement.toCompletableFuture().get(2, TimeUnit.SECONDS)
+            assertEquals(CostStatus.UNKNOWN, settlement.status)
+            client.shutdown().toCompletableFuture().get(5, TimeUnit.SECONDS)
+            assertEquals(1L, connection.release.count) // Nguồn/server chưa nhả usage/EOF.
+            assertEquals(1, traces.all().count { it["type"] == "transport_end" })
+            assertEquals(1, traces.all().count { it["type"] == "attempt_end" })
+            assertEquals(CostStatus.UNKNOWN, ledger.snapshot().requests.single().status)
+            assertEquals(reserved, ledger.snapshot().dayVnd)
+            assertTrue(client.shutdown().toCompletableFuture().isDone) // Assert cũ sẽ FAIL tất định.
+        } finally {
+            connection.release.countDown()
             client.shutdown().toCompletableFuture().get(5, TimeUnit.SECONDS)
         }
     }
@@ -177,13 +208,17 @@ class StreamLifecycleRegressionTest {
     }
 
     /** Có chữ chưa chứng minh worker đang read: chờ riêng readBlocked trước khi ép drain. */
-    private class HeldReadConnection(url: URL) : HttpURLConnection(url) {
+    private class HeldReadConnection(url: URL, private val disconnectEndsRead: Boolean = false) : HttpURLConnection(url) {
         val readBlocked = CountDownLatch(1)
         val disconnectCalled = CountDownLatch(1)
         val release = CountDownLatch(1)
         val body = ByteArrayOutputStream()
+        private val disconnectedRead = CountDownLatch(1)
         override fun connect() {}
-        override fun disconnect() { disconnectCalled.countDown() } // Cố ý KHÔNG giải phóng read.
+        override fun disconnect() {
+            disconnectCalled.countDown()
+            if (disconnectEndsRead) disconnectedRead.countDown()
+        } // Mặc định KHÔNG giải phóng read; ca riêng mô phỏng socket chịu đóng.
         override fun usingProxy() = false
         override fun getOutputStream() = body
         override fun getResponseCode() = 200
@@ -196,6 +231,10 @@ class StreamLifecycleRegressionTest {
                     0 -> (START + textDelta("Đầu.")).toByteArray(Charsets.UTF_8)
                     1 -> {
                         readBlocked.countDown()
+                        if (disconnectEndsRead) {
+                            disconnectedRead.awaitFixture()
+                            throw java.io.IOException("fixture_transport_closed")
+                        }
                         release.awaitFixture()
                         END.toByteArray(Charsets.UTF_8)
                     }

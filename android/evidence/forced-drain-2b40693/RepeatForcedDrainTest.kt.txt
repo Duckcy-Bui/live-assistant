@@ -1,0 +1,14 @@
+package vn.live.assistant.brain
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
+@RunWith(Parameterized::class)
+class RepeatForcedDrainTest(private val ordinal: Int) {
+    companion object {
+        @JvmStatic @Parameterized.Parameters(name="baseline-{0}")
+        fun cases(): List<Array<Int>> = (1..200).map { arrayOf(it) }
+    }
+    @Test fun originalUnchanged() {
+        StreamLifecycleRegressionTest().forcedDrainSettlesWithoutWaitingForServerEof()
+    }
+}

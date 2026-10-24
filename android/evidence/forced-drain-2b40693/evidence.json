@@ -1,0 +1,37 @@
+{
+  "base": "2b40693533e6c082ae37b0ab51e865bfaedd4286",
+  "time": "2026-10-24T12:00:46+07:00",
+  "production_unchanged": true,
+  "source_sha256": "c6fb578a5e526b9f939bd5b1594fb99732c079925c182aec2eb9bc51928a8908",
+  "runs": {
+    "baseline-200.xml": {
+      "tests": "200",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.761"
+    },
+    "fixed-200.xml": {
+      "tests": "200",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.502"
+    },
+    "fixed-lifecycle-8.xml": {
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.118"
+    }
+  },
+  "sha256": {
+    "RepeatForcedDrainTest.kt.txt": "a277828b1036dd95771022025a71dcd912a9da9f34413c89946992575c942f05",
+    "baseline-200.log": "5f51fadcb2b3b67bda07d3ac6f64917b83b260b30eba184a8a932f643a10cb54",
+    "baseline-200.xml": "3fe84be3ff91150929a0f7ec764e35a7f66de9a2ec1814f8df881f3bb59a526b",
+    "fixed-200.xml": "21bcd8c4e315f47074bc9d85b649e8cc09b6f1ebc7d6a818910692c1c0cfbbbf",
+    "fixed-208.log": "bc2521d9040a5b6e3b1313b01698521458307f990f79c21ed5e6c0573f1c739c",
+    "fixed-lifecycle-8.xml": "146982468571fa6c46d03091b7e2a46f7dda3055d2bef47e95b5a2fc2ebeacaa"
+  }
+}
