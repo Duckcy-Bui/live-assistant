@@ -51,6 +51,7 @@ class ExperimentBudget:
         self.shop_excess_vnd = Decimal(0)
         self.usage_checkpoints = []
         self.checkpoint_ids = set()
+        self.exposure_vnd = Decimal(0)  # High-water admission; không phải chi phí thực.
 
     def stop(self, reason):
         if self.reason is None:
@@ -65,7 +66,9 @@ class ExperimentBudget:
         extra = sum((amount for rid, amount in amounts.items() if rid not in self.checkpoint_ids), Decimal(0))
         arms = {arm: sum((v for rid, v in amounts.items() if self.owners[rid] == arm), Decimal(0))
                 for arm in ('A', 'B')}
-        return max(total + self.shop_excess_vnd, self.shop_delta + extra), arms, rows
+        self.exposure_vnd = max(self.exposure_vnd, total + self.shop_excess_vnd,
+                                self.shop_delta + extra)
+        return self.exposure_vnd, arms, rows
 
     def checkpoint(self, snapshot):
         """Adapter usage phải xác nhận ngày/phạm vi; số gốc credit quy đổi trước khi gọi."""
@@ -157,7 +160,10 @@ class ArmLedger:
                 raise
             else:
                 run.inflight.pop(rid, None)
-                if result != 'reserved':
+                if result == 'reserved':
+                    # Ghim cả reservation trước khi caller có thể settle thấp hơn.
+                    run.totals()
+                else:
                     run.owners.pop(rid, None)
                 if result == 'budget':
                     run.stop('daily_cap')

@@ -115,7 +115,7 @@ class BudgetTests(unittest.IsolatedAsyncioTestCase):
         rid = 'a' if results[0] else 'b'
         self.a.settle(rid,10,'estimated')
         self.a.settle(rid,10,'estimated')
-        self.assertEqual(self.run.totals()[0],10)
+        self.assertEqual(self.run.totals()[0],20)  # high-water giữ reservation20
         self.assertFalse(await self.a.reserve(rid,1))
         self.assertTrue(await self.b.reserve('local',0))
         self.b.settle('local',0,'final')
@@ -157,7 +157,7 @@ class BudgetTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.run.totals()[0],30)
         self.b.settle('b',5,'estimated')
         self.run.checkpoint(self.usage(15))
-        self.assertEqual(self.run.totals()[0],15)
+        self.assertEqual(self.run.totals()[0],30)  # settle/checkpoint không trả headroom
 
     async def test_bad_usage_stops_without_zero_fallback(self):
         for sample in [{},self.usage('NaN'),self.usage(-1),{**self.usage(0),'day':'old'},

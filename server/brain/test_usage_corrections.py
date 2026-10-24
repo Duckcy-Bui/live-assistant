@@ -63,13 +63,13 @@ class UsageCorrectionsTests(unittest.IsolatedAsyncioTestCase):
         self.gate.settle('a',10,'final')
         self.checkpoint(130);self.checkpoint(110)
         self.assertTrue(await self.gate.reserve('b',20))
-        # Settlement có bằng chứng thật cho b cho phép 20 → 5, usage giảm thì không.
+        # Lead00:40: settlement20→5 cũng không được hạ exposure trong cửa sổ.
         self.gate.settle('b',5,'final')
-        self.assertEqual(self.budget.totals()[0],Decimal(35))
+        self.assertEqual(self.budget.totals()[0],Decimal(50))
         for value in (115,110,100,115):
             with self.subTest(checkpoint=value):
                 self.checkpoint(value)
-                self.assertEqual(self.budget.totals()[0],Decimal(35))
+                self.assertEqual(self.budget.totals()[0],Decimal(50))
         self.assertFalse(await self.gate.reserve('c',26))
 
     async def test_observed_cap_cannot_be_cleared_by_correction(self):
@@ -104,3 +104,66 @@ class UsageCorrectionsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(row['status'],'unknown')
         self.assertEqual(Decimal(row['vnd']),25)
         self.assertFalse(await self.gate.reserve('new',1))
+
+    async def test_random_event_orders_never_reduce_exposure_or_admit_over_cap(self):
+        import random
+        counts=dict(reserve=0, admitted=0, denied=0, final_lower=0, checkpoint=0)
+        for seed in range(64):
+            rng=random.Random(254000+seed)
+            ledger=BudgetLedger(Path(self.tmp.name)/f'property-{seed}.sqlite',cap_vnd=1000)
+            budget=ExperimentBudget(ledger,run_cap=100,arm_cap=100)
+            gate=budget.arm('A')
+            def cp(value):
+                budget.checkpoint(dict(day=ledger.day(),scope='live-assistant-key',total_vnd=value))
+            cp(100)
+            previous=Decimal(0);estimated={}
+            def monotonic():
+                nonlocal previous
+                current=budget.totals()[0]
+                self.assertGreaterEqual(current,previous,(seed,counts))
+                previous=current
+            for step in range(40):
+                event=rng.choice(('reserve','reserve','final','checkpoint','checkpoint'))
+                with self.subTest(seed=seed,step=step,event=event):
+                    if event=='reserve':
+                        amount=Decimal(rng.randint(1,30));rid=f'{seed}-{step}'
+                        before=budget.totals()[0]
+                        admitted=await gate.reserve(rid,amount)
+                        counts['reserve']+=1
+                        if before+amount>budget.run_cap:
+                            self.assertFalse(admitted)
+                        if admitted:
+                            counts['admitted']+=1
+                            self.assertLessEqual(before+amount,budget.run_cap)
+                            # Không cần lần đọc totals bên ngoài để ghim reservation.
+                            self.assertGreaterEqual(budget.exposure_vnd,previous)
+                            monotonic()
+                            gate.settle(rid,amount,'estimated');estimated[rid]=amount
+                        else:
+                            counts['denied']+=1
+                            self.assertNotIn(rid,ledger.cost_snapshot([rid])['requests'])
+                    elif event=='final' and estimated:
+                        rid=rng.choice(sorted(estimated))
+                        old=estimated.pop(rid);actual=Decimal(rng.randint(0,int(old)))
+                        gate.settle(rid,actual,'final')
+                        counts['final_lower']+=actual<old
+                    elif event=='checkpoint':
+                        counts['checkpoint']+=1
+                        # Có tăng, giảm, đứng; không dựa vào timing/thread thật.
+                        try:cp(100+rng.randint(0,90))
+                        except ValueError as exc:
+                            self.assertEqual(str(exc),'shop_cap')
+                    monotonic()
+        self.assertGreater(counts['admitted'],100)
+        self.assertGreater(counts['denied'],100)
+        self.assertGreater(counts['final_lower'],100)
+        self.assertGreater(counts['checkpoint'],500)
+
+    async def test_reserve_then_lower_final_without_poll_keeps_admission_peak(self):
+        self.assertTrue(await self.gate.reserve('a',30))
+        self.gate.settle('a',5,'final')
+        self.assertEqual(self.budget.totals()[0],Decimal(30))
+        row=self.ledger.cost_snapshot(['a'])['requests']['a']
+        self.assertEqual(Decimal(row['vnd']),5)
+        self.assertEqual(row['status'],'final')
+        self.assertFalse(await self.gate.reserve('over-peak',31))

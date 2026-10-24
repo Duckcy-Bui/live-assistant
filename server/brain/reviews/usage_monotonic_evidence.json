@@ -1,0 +1,40 @@
+{
+  "task": "run exposure monotonic lead 2026-10-25 00:40",
+  "parent": "c1427d8224807239e5b48362d0acae960dca49d9",
+  "peer_review": "1620720c",
+  "at": "2026-10-25T00:45:13+07:00",
+  "source_sha256": {
+    "t570_budget.py": "edaff7c4cce62f75a48770107dc5330c941bea81d9e92650fe8388da6f5c1579",
+    "probe_t540.py": "6034819f0ddf3b426fde43163d1f2aa6bf1c9a875df83b908443c503642718bf",
+    "test_runner_t570.py": "b81bbe85f0fbc63f7761f619c6cd26e173805140b423ea8bab5d6dfd76a8bb30",
+    "test_usage_corrections.py": "911012facbfb08bebd5f20844f70780804c57f3ba5ecc9d4dec72c2b3aa98b4b"
+  },
+  "owner_cpu": {
+    "passed": 176,
+    "subtests_passed": 2769,
+    "seconds": 37.89,
+    "exit_code": 0,
+    "blocked_attempts": []
+  },
+  "random_property": {
+    "seed_base": 254000,
+    "seeds": 64,
+    "events_per_seed": 40,
+    "invariants": [
+      "exposure never decreases",
+      "successful reservation exposure_before+upper<=cap",
+      "over-cap reserve rejected without SQL row",
+      "reserve peak captured without caller poll"
+    ]
+  },
+  "voice_cases": {
+    "count": 9,
+    "failures": 0,
+    "errors": 0,
+    "blocked_attempts": [],
+    "adapted_expectation": "new_request_settle_only_releases_its_own_reservation: release0 not15, exposure50 not35, per lead00:40"
+  },
+  "actual_ledger_changed": false,
+  "api_key_gpu_io": false,
+  "qa_result": "pending new hash review"
+}
