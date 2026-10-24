@@ -748,3 +748,4 @@
 - 10-24 10:28 brain androidTest SQLite trên A06 (10:28) 5/5 PASS + 2 PID; gỡ APK test, app chính còn. Máy rảnh; frontend thêm androidTest Keystore; voice sửa phân đoạn → lượt máy sau.
 - 10-24 10:30 brain báo cáo SQLite A06 f81886e (sau cc6dc5b): 5/5 + seed/verify 2 PID, evidence 14 file; frontend pick vào cand.
 - 10-24 10:31 voice sửa 2b e75d756 (nguyên nhân thật: EXTRA_SEGMENTED_SESSION kiểu String) + docs 85e3287; giao máy voice đo lại 2b bằng APK e75d756.
+- 10-24 10:31 watchdog: po cập nhật T6.2/T6.3; brain review màn key phía brain; voice giữ máy đo 2b; qa review key; frontend androidTest Keystore.
