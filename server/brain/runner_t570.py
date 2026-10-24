@@ -4,6 +4,7 @@ import asyncio
 import json
 from pathlib import Path
 
+from .t570_provider_policy import POLICY as PROVIDER_ERROR_POLICY
 from .bench_t478 import exclusive_json, Journal, now
 from .t570_plan import build_plan, canonical, digest, verify_pins
 
@@ -118,6 +119,8 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
     unsigned = {k: v for k, v in plan.items() if k != 'sha256'}
     if not go_ref.strip() or digest(canonical(unsigned)) != expected_plan or plan.get('sha256') != expected_plan:
         raise ValueError('GO_or_plan_mismatch')
+    if canonical(plan.get('provider_error_policy')) != canonical(PROVIDER_ERROR_POLICY):
+        raise ValueError('provider_error_policy_not_pinned')
     if budget.run_cap > plan['max_run_vnd'] or budget.arm_cap > plan['max_arm_vnd']:
         raise ValueError('cap_mismatch')
     if not getattr(driver, 'offline_fixture', False):
@@ -134,10 +137,18 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
                            for p in plan['pairs'] for arm in p['order']]}
     journal = Journal(Path(output), report)
 
+    provider_failures = getattr(getattr(driver, 'binding', None), 'provider_failures', None)
+    prelude_provider_failed = False
+
+    def provider_failure(row):
+        return provider_failures.annotate(row) if provider_failures is not None else None
+
     def sync_tts_guard():
         guard = getattr(getattr(driver, 'binding', None), 'tts_guard', None)
         if guard is not None:
             guard.update_report(report)
+        if provider_failures is not None:
+            provider_failures.update_report(report)
 
     sync_tts_guard()
 
@@ -153,8 +164,10 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         journal.save()
 
     async def after_prelude(row):
+        nonlocal prelude_provider_failed
+        prelude_provider_failed = provider_failure(row) is not None
         failure = delivery_failure(row)
-        if failure:
+        if failure and not prelude_provider_failed:
             budget.stop('prelude_' + failure)
             row.setdefault('error', failure)  # Adapter limits dùng error khi callback từ chối.
         try:
@@ -162,7 +175,7 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         except Exception:
             budget.stop('prelude_checkpoint')
             row.setdefault('error', 'prelude_checkpoint')
-        return budget.reason is None
+        return not prelude_provider_failed and budget.reason is None
 
     try:
         await checkpoint()  # Chưa có baseline/ngày/cổng sạch thì không gửi request.
@@ -174,8 +187,10 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
             result.update(arm=arm,pair=-1,case_id=warmup['case_id'],scored=False)
             report['warmup_results'].append(result)
             report['warmup_telemetry']=telemetry.artifact()
+            failed_provider=provider_failure(result) is not None
             failure=delivery_failure(result) or driver.validate_fixture(result)
-            if failure:budget.stop('warmup_'+failure)
+            result['status']='FAILED' if failure or failed_provider or budget.reason else 'DONE'
+            if failure and not failed_provider:budget.stop('warmup_'+failure)
             await checkpoint()
         for pair in plan['pairs']:
             for arm in pair['order']:
@@ -184,27 +199,39 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
                 row = next(r for r in report['schedule'] if r['pair'] == pair['pair'] and r['arm'] == arm)
                 telemetry = FixtureTelemetry(arm, pair['case_id'], budget.stop)
                 await driver.select(pair, arm, catalogs[arm], budget.arm(arm), telemetry)
+                prelude_provider_failed = False
                 row['status'] = 'RUNNING'; journal.save()
+                result = None
                 try:
                     result = await driver.run(pair, report, after_prelude, lambda: budget.reason is None)
                     result.update(arm=arm, pair=pair['pair'], case_id=pair['case_id'])
                     report['results'].append(result)
+                    failed_provider = provider_failure(result) is not None
+                    skipped_for_provider = bool(result.get('no_target_turn') and prelude_provider_failed)
                     failure = delivery_failure(result) or driver.validate_fixture(result)
-                    if failure:
+                    if failure and not failed_provider and not skipped_for_provider:
                         budget.stop(failure)
                     await checkpoint()
                     row['status'] = ('UNRUN' if result.get('no_target_turn') else
-                                     'FAILED' if budget.reason else 'DONE')
+                                     'FAILED' if budget.reason or failed_provider else 'DONE')
+                    result['status'] = row['status']
                     if result.get('no_target_turn'):
                         result.update(status='UNRUN', scored=False)
-                        budget.stop('target_not_started')
+                        if skipped_for_provider:
+                            row['reason']='prelude_provider_error'
+                            result['unrun_reason']='prelude_provider_error'
+                        else:
+                            budget.stop('target_not_started')
                     if (report['health_not_ready'] or report['ack_callback_errors'] or
                             report['connection_closed_early'] or report.get('cleanup_error')):
                         budget.stop('transport_or_health_error')
                         if row['status'] == 'DONE': row['status'] = 'FAILED'
+                        result['status'] = row['status']
                 except Exception as exc:
                     budget.stop('case_exception')
                     row.update(status='FAILED', error_type=type(exc).__name__)
+                    if result is not None:
+                        result.update(status='FAILED', error_type=type(exc).__name__)
                 finally:
                     report['telemetry'].append(telemetry.artifact())
                     journal.save()

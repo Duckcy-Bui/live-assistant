@@ -1,0 +1,33 @@
+{
+  "scope": "CPU fixture only, not live runtime/GO",
+  "broad": {
+    "passed": 179,
+    "subtests": 168,
+    "failed": 1,
+    "seconds": 97.4,
+    "failure": "new fake Provider lacked aclose in test cleanup, assertions before cleanup passed"
+  },
+  "final": {
+    "passed": 66,
+    "subtests": 48,
+    "failed": 0,
+    "seconds": 19.96,
+    "includes": "new policy, existing runner and entrypoint after fixture cleanup/status consistency fixes"
+  },
+  "full69": "passed in broad run, real entrypoint/QA adapters over ASGI/MockTransport/fake TTS; no GPU/API",
+  "source_sha256": {
+    "runner_t570.py": "71fc60195d4a35a320cf4d9c20d5f8637560a8a3bd59123147c4b03f7654301f",
+    "t570_binding.py": "ce38be1606e4fa74e79850d53dd811d0d9c09382954affda593567689b3465c1",
+    "t570_provider_policy.py": "31c3bc4ca2dbd91e1b236d477037078e80d12baaab3cd07a708a15cefd251024",
+    "t570_plan.py": "f6aff4656e78aeda403a401615c587ae0198957959cee288b67babaa803a9ad5",
+    "t570_entrypoint.py": "b99d23783de84ab635d554d7b037fb71945f68eb176e29cd0fc992d9476645c1",
+    "test_t570_provider_policy.py": "86ff256a002f5902dfb503cc62ba0507ec17057a5f0b3e420443e5b06d106c69",
+    "test_t570_entrypoint.py": "632601ce532044d30a60fae739968bf396ce179f6bba2aaef565c482091f8745"
+  },
+  "artifact_sha256": {
+    "focused-audit.json": "17effa53f7b30a4541009dca702d17e0411b933b81d2b46f84f72123169caed0",
+    "broad-audit.json": "2a06d0df6a1ad7ba5429029d3b933681cf55099e4652089c44ce634c5b729c93",
+    "broad-first.txt": "030ebb3eded5f464c3f72619cf5c47658c871a0974f6c4d88d5366681d61e85f",
+    "focused-final.txt": "442d9988d89f129ae293eb83cbdde42b42ffa3892b1c9288e512b74c482326e7"
+  }
+}

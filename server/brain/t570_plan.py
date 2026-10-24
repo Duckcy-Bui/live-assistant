@@ -12,6 +12,7 @@ from PIL import Image
 
 from .config import load_config
 from .profiles import load_profiles, ProfileCatalog
+from .t570_provider_policy import POLICY as PROVIDER_ERROR_POLICY
 
 HERE = Path(__file__).parent
 B_SHA = '77030c07f7fc267f1132bae900187ce0411f1d48de73043308ead1e92c6843be'
@@ -140,12 +141,13 @@ def build_plan(root):
             'harness_llm_override':dict(HARNESS_LLM_OVERRIDE),
             'history_policy':{'mode':'product_unchanged','max_history_turns':cfg.session_policy.max_history_turns,
                               'max_context_chars':cfg.session_policy.max_context_chars},
+            'provider_error_policy':dict(PROVIDER_ERROR_POLICY),
             'warmup':warmup, 'readiness_policy':{'ready_timeout_s':180,'restart_timeout_s':30,'poll_s':1},
             'jpeg_quality': 90, 'audio_source': 'coral',
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
                          for arm, cat in cats.items()},
             'runner_pins': {name: digest((HERE / name).read_bytes()) for name in
-                            ('t570_plan.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
+                            ('t570_plan.py', 't570_provider_policy.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
                              't570_readiness.py', 't570_environment.py',

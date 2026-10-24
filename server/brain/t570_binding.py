@@ -7,6 +7,7 @@ from .t570_plan import require_voice_hooks
 from .t570_plan import canonical, digest
 from .t570_tts_guard import TtsMeasurementGuard
 from .stt_metadata import SttMeasurements
+from .t570_provider_policy import ProviderFailures
 
 
 class RuntimeBinding:
@@ -21,6 +22,7 @@ class RuntimeBinding:
         self.gaps = []
         self.readiness_checks = []
         self.tts_guard = TtsMeasurementGuard(budget)
+        self.provider_failures = ProviderFailures(budget)
         self.stt_measurements = SttMeasurements()
         self.voice_origins = {}
         self.sessions, self.speeches, self.events = [], {}, []
@@ -170,8 +172,14 @@ class RuntimeBinding:
         old_send = ctx.send
         async def send(msg):
             self.tts_guard.observe(msg, origin)
-            if msg.get('type') == 'notice' and msg.get('code') in {'provider_error','llm_drain_incomplete'}:
-                self.budget.stop(msg['code'])
+            if msg.get('type') == 'notice':
+                if msg.get('code') == 'provider_error':
+                    draft = brain.draft
+                    self.provider_failures.observe(origin,
+                        draft.event.get('turn') if draft is not None else None,
+                        draft.error if draft is not None else None)
+                elif msg.get('code') == 'llm_drain_incomplete':
+                    self.budget.stop(msg['code'])
             await old_send(msg)
         ctx.send = send
         self.sessions.append((brain, voice))

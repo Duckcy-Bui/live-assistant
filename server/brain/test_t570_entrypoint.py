@@ -264,6 +264,16 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                 await self.run_exp(self.ports())
             self.assertEqual(self.calls,[])
 
+    async def test_provider_error_policy_cannot_be_relaxed_before_startup(self):
+        original=self.plan
+        for value in (None, {}, {'max_failed_turns':4,'retry':True}):
+            self.plan={**original,'provider_error_policy':value}
+            self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
+            with self.subTest(value=value),self.assertRaisesRegex(ValueError,'provider_error_policy_not_pinned'):
+                await self.run_exp(self.ports())
+            self.assertEqual(self.calls,[])
+        self.plan=original
+
     async def test_feature_override_missing_or_changed_cannot_be_resealed(self):
         original=self.plan
         for value in (None,{}, {'observe':False,'memory':False,'voice_commands':True},

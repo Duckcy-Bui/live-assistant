@@ -22,6 +22,7 @@ from .t570_binding import RuntimeBinding
 from .t570_budget import ExperimentBudget
 from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
+from .t570_provider_policy import POLICY as PROVIDER_ERROR_POLICY
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
 from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE, HARNESS_LLM_OVERRIDE
@@ -136,6 +137,8 @@ class WSExperiment:
                  'max_context_chars':self.config.session_policy.max_context_chars}
         if canonical(plan.get('history_policy')) != canonical(history):
             raise ValueError('history_policy_not_pinned')
+        if canonical(plan.get('provider_error_policy')) != canonical(PROVIDER_ERROR_POLICY):
+            raise ValueError('provider_error_policy_not_pinned')
         effective_config=harness_config(self.config)
         if (effective_config.policy.hedge_enabled is not False or
                 effective_config.brain.get('policy',{}).get('hedge_enabled') is not False or
