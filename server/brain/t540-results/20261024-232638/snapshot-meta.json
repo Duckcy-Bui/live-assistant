@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-10-24T23:08:53.464859+07:00",
+  "url": "https://api.shopaikey.com/pricing",
+  "authenticated": false,
+  "http_status": 200,
+  "bytes": 175663,
+  "pricing_sha256": "7f6e79cb338bc5708b839c5dff16125e87f75a8b297b55fe0579c771429e8426",
+  "main_commit": "6058e91cef4b3d3e59962adcdc0810257d9a7221"
+}

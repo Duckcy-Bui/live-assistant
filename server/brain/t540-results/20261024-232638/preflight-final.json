@@ -1,0 +1,98 @@
+{
+  "state": "OFFLINE_PREFLIGHT_NOT_GO",
+  "at": "2026-10-24T23:21:11.454556+07:00",
+  "main_commit": "a869f7206d3bd8fe79cf5ab1131fe8cc6894fc13",
+  "pricing_sha256": "7f6e79cb338bc5708b839c5dff16125e87f75a8b297b55fe0579c771429e8426",
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+  "plan_sha256": "60fdf141630d11c0e7926ed62c0360ff4b752943cc8a4042fe26dac4296e1182",
+  "plan_file_sha256": "24948e42d501a9ba0a586a476fdb405ddfffa4ec00e6520bb3027cef058ac5f6",
+  "go_draft_sha256": "0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd",
+  "go_ref": "la-lead T5.40 cache 2026-10-24 a869f720",
+  "group": "claude_code_max",
+  "rate": {
+    "name": "claude-haiku-5-5",
+    "input": 1,
+    "completion": 5,
+    "price": 0,
+    "quotaType": 0,
+    "cacheRead": 0.25,
+    "cacheWrite": 1.25,
+    "channels": 3,
+    "description": null,
+    "icon": null,
+    "tags": null,
+    "vendor_id": 50,
+    "owner_by": "",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "adjustment": 1
+  },
+  "credit_to_vnd": "3250",
+  "rows": [
+    {
+      "ordinal": 1,
+      "case": "D02",
+      "input_bound": 4595,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.64218750",
+      "image_sha256": "a3bb73eef2257f58a10485b1f5d0378859fc8ddcf67bbffa70d7c1ef3e77a5e0"
+    },
+    {
+      "ordinal": 2,
+      "case": "D02",
+      "input_bound": 4595,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.64218750",
+      "image_sha256": "a3bb73eef2257f58a10485b1f5d0378859fc8ddcf67bbffa70d7c1ef3e77a5e0"
+    },
+    {
+      "ordinal": 3,
+      "case": "D03",
+      "input_bound": 4560,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.500",
+      "image_sha256": "90e275096499da6136e5d848c1c1f16b206bf12a45663608ca15fef7b3010b25"
+    }
+  ],
+  "total_reserve_vnd": "58.78437500",
+  "cap_vnd": "60",
+  "reserve_slack_vnd": "1.21562500",
+  "prefix_measurement": {
+    "utf8_bytes": 2341,
+    "estimated_tokens": 781,
+    "method": "ceil_utf8_bytes_div3_not_tokenizer",
+    "actual_tokens": null,
+    "cache_eligible_confirmed": null,
+    "documented_min_tokens": 512
+  },
+  "ledger": {
+    "mode": "ro",
+    "path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+    "day": "2026-10-24",
+    "rows": 0,
+    "accounted_vnd": "0",
+    "pending_all_days": 0
+  },
+  "team_budget": {
+    "source": "la-lead 23:19: Android A3 finished GO removed; PC0; no other open GO",
+    "android_a3_vnd": "28.46",
+    "pc_vnd": "0",
+    "total_used_vnd": "28.46",
+    "day_cap_vnd": "20000",
+    "remaining_before_probe_vnd": "19971.54",
+    "remaining_after_allocating_60_vnd": "19911.54"
+  },
+  "absent_before": {
+    "data/api-run-slot.json": true,
+    "server/brain/runtime-data/t5.40-cache.started.json": true,
+    "server/brain/t5.40-cache-probe.json": true
+  },
+  "source_pin_count": 375,
+  "blocked_IO_attempts": [],
+  "POST_count": 0,
+  "key_reads": 0,
+  "usage_GET_count": 0,
+  "GO_authorized": false
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-24T23:09:12.220225+07:00",
+  "mode": "ro",
+  "day": "2026-10-24",
+  "ledger_path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "rows": 0,
+  "by_status": {},
+  "accounted_vnd": "0",
+  "cap_vnd": "20000",
+  "remaining_vnd": "20000",
+  "pending_all_days": 0,
+  "can_hold_60_local_only": true,
+  "team_headroom_confirmed": null,
+  "not_included": "Android/other ledgers and outstanding team grants require lead reconciliation",
+  "preexisting": {
+    "data/api-run-slot.json": false,
+    "server/brain/runtime-data/t5.40-cache.started.json": false,
+    "server/brain/t5.40-cache-probe.json": false
+  }
+}
