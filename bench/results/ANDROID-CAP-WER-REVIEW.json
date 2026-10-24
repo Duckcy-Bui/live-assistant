@@ -4,7 +4,7 @@
   "candidate": "dd55e0645dd533dc1bccf5acf629f4fc8ee82f32",
   "feature_pin": "bbfc8dda7d3f58a9ce91938ef7267a7dad98a09c",
   "baseline": "228bb3914fa4dae00649da91c7bc5418bcaed969",
-  "verdict": "BLOCKED_TOOL_FINDINGS",
+  "verdict": "PASS_FIXED_SOURCE_TOOL_CPU",
   "unit_counts": {
     "tests": 259,
     "failures": 0,
@@ -52,5 +52,14 @@
     "R4 unvalidated by value is printed verbatim",
     "R5 PC fake does not itself prevent Android paid POST; docs precondition needed"
   ],
-  "runtime": "UNRUN; no real adb, phone, token, key, API, listener, GPU"
+  "runtime": "UNRUN; no real adb, phone, token, key, API, listener, GPU",
+  "fix": {
+    "pin": "79c5230bd2046099dfc500541667d1c30123e298",
+    "qa_probes": "test_duplicate_id_is_not_silently_last_wins (__main__.QaCapWerReview.test_duplicate_id_is_not_silently_last_wins) ... ok\ntest_existing_0644_output_is_not_rewritten_with_owner_text (__main__.QaCapWerReview.test_existing_0644_output_is_not_rewritten_with_owner_text) ... Không chấm: đã có cap-30-fixture.cham.json; xoá hoặc chuyển đi rồi chấm lại.\nok\ntest_hardlink_output_does_not_clobber_other_owned_fixture (__main__.QaCapWerReview.test_hardlink_output_does_not_clobber_other_owned_fixture) ... Không chấm: đã có cap-30-fixture.cham.json; xoá hoặc chuyển đi rồi chấm lại.\nok\ntest_missing_sentence_stays_in_379_denominator (__main__.QaCapWerReview.test_missing_sentence_stays_in_379_denominator) ... ok\ntest_non_cap_input_is_rejected (__main__.QaCapWerReview.test_non_cap_input_is_rejected) ... ok\ntest_raw_unvalidated_by_value_never_reaches_stdout (__main__.QaCapWerReview.test_raw_unvalidated_by_value_never_reaches_stdout) ... Không chấm: dòng 1: trường không hợp lệ ['by']\nok\ntest_unknown_id_is_rejected (__main__.QaCapWerReview.test_unknown_id_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.014s\n\nOK\n",
+    "owner_tests_executed_by_qa": "....                                                                     [100%]\n4 passed in 0.29s\n",
+    "probe_sha256": "72bb214b66cdf5dd6a63b09c7863bb637fd1e52241f3ac96602035a64d0b51b2",
+    "bash_n_exit": 0,
+    "apk_with_fix_tested_by_qa": false,
+    "note": "Existing-output probe accepts refusal rc2 with bytes unchanged. Mode missing defaults cap; actual run provenance still required."
+  }
 }

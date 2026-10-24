@@ -34,8 +34,8 @@ class QaCapWerReview(unittest.TestCase):
     def run_main(self):
         out=io.StringIO()
         with contextlib.redirect_stdout(out):
-            a.main([str(self.source),'--tsv',str(TSV),'--manifest',str(MANIFEST)])
-        return out.getvalue()
+            rc=a.main([str(self.source),'--tsv',str(TSV),'--manifest',str(MANIFEST)])
+        return rc
     def test_missing_sentence_stays_in_379_denominator(self):
         self.rows.pop();self.write();r=self.score()
         self.assertEqual(r['tong']['sentences'],30);self.assertEqual(r['tong']['words'],379)
@@ -52,10 +52,12 @@ class QaCapWerReview(unittest.TestCase):
         with self.assertRaises((ValueError,RuntimeError)):self.score()
     def test_existing_0644_output_is_not_rewritten_with_owner_text(self):
         dest=self.source.with_suffix('.cham.json');dest.write_text('owned-fixture-sentinel');dest.chmod(0o644)
-        try:self.run_main()
+        try:rc=self.run_main()
         except (ValueError,OSError,RuntimeError):
             self.assertEqual(dest.read_text(),'owned-fixture-sentinel');return
-        self.assertEqual(dest.stat().st_mode & 0o777,0o600)
+        if rc != 0:
+            self.assertEqual(rc,2);self.assertEqual(dest.read_text(),'owned-fixture-sentinel')
+        else:self.assertEqual(dest.stat().st_mode & 0o777,0o600)
     def test_hardlink_output_does_not_clobber_other_owned_fixture(self):
         target=self.root/'other-owned-file';target.write_text('owned-fixture-sentinel');target.chmod(0o600)
         self.source.with_suffix('.cham.json').hardlink_to(target)

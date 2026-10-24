@@ -1,6 +1,8 @@
 # Review bài đọc WER qua cáp bbfc8dd / dd55e06
 
-Lead giao 24/10 11:42. **CHƯA ĐẠT công cụ**, chờ owner sửa các điểm bên dưới.
+Lead giao 24/10 11:42. **ĐẠT review nguồn và tool CPU trên chuỗi bbfc8dd +
+79c5230bd2046099dfc500541667d1c30123e298**; các điểm gốc bên dưới đã khép ở phụ lục.
+APK dd55e06 chưa chứa thay đổi filesDir của79c5230, cần bản ghép đúng hash trước cài.
 App/source không thêm đích mạng/quyền; test Android thuần/JVM đạt, chưa kiểm thiết bị.
 
 - Pin feature: `bbfc8dda7d3f58a9ce91938ef7267a7dad98a09c`.
@@ -59,3 +61,30 @@ CUDA_VISIBLE_DEVICES= .venv/bin/python tests/fixtures/android-cap-wer-review/qa_
 
 Không adb/API/GET/key/token/GPU/listener/thiết bị từ QA. Chờ hash owner sửa để
 kiểm lại phần tool. Build/JVM không thay buổi 30 câu giọng thật hay kiểm cáp thực tế.
+
+## Phụ lục 11:50 — kiểm sửa 79c5230
+
+Đã đọc diff và chạy lại **7 probe QA PASS (0,014s)**; chạy **4 test tool owner
+PASS (0,29s)** trong snapshot riêng, chỉ adb giả; bash-n exit0. Không listener/adb
+/API thật. Nội dung log chỉ fixture. Probe output0644 được sửa để nhận main trả
+rc2 là từ chối, kiểm sentinel không đổi; không ép đổi quyền file đã bị từ chối.
+Đây là sửa hợp đồng probe, không bỏ kiểm an toàn hay sửa production.
+
+- R1 khép: id unique/known; mode kháccap bị chặn, loai/by allowlist; sai loại số
+  bị chặn. Missing row vẫn tính đủ30/379. Mode thiếu hiện mặc địnhcap để tương
+  thích file cũ: khi dùng nghiệm thu phải giữ nguồn app/cấu hình/chế độ ghim,
+  không lấy tên file thay bằng chứng chế độ. A4 wrapper sẽ yêu cầu metadata rõ.
+- R2 khép: O_EXCL/O_NOFOLLOW0600; existing0644/hardlink/symlink bị từ chối, không
+  truncate/chmod đích có sẵn.
+- R3 khép nguồn + fixture: A2 nút5 dùng filesDir/a2; day dùng run-as cat stdin;
+  keo exec-out run-as cat đúngpackage/path, basename chỉ mẫu thời gian, no-pull/
+  no-sdcard, local noclobber/private. Chưa chạy thao tác này trên thiết bị.
+- R4 khép: metadata by/loai chỉ enum; fixture chuỗi riêng không lọt stdout/stderr.
+- R5 khép docs: bỏ smoke A3; bài thử chỉ A2 nút5/STT-only không cần key/GO/model.
+  Đã đọc đoạn nguồn đường đi; source test owner có quét cấm brain/Shop, QA không
+  nhận64JVM của owner thành số QA cho bản fix.
+
+**ĐẠT ở mức source/tool CPU; chưa kết luận APK ghép/thiết bị.** Bản archive
+dd55e06/259test ở trên chỉ là baseline trước79c5230. Frontend cần ghép sửa A2
+filesDir cùng tool trước dùng; không áp script mới với APK cũ rồi coi lỗi tìm
+file là mất dữ liệu. Dữ liệu cũ không tự xóa/di chuyển.
