@@ -38,7 +38,7 @@ xác nhận shop đã cập nhật đủ tiền.
 | Sáu probe QA độc lập | 6 PASS, 0 fail, 0,083 s |
 | `bash -n android/tools/a3-doi-soat.sh` | exit 0 |
 
-Probe ở `tests/fixtures/android-reconcile-review/test_qa_a3_tool.py`: file local
+Probe ở `tests/fixtures/android-reconcile-review/qa_a3_tool_probe.py`: file local
 exclusive/private; remote GO/pending/symlink; dry-run không subprocess; đổi WAL;
 cent lẻ/unknown; pending ngoài run. Lượt probe đầu có một lỗi **assert của QA** so
 chuỗi `32.500` với `32.50000`; đã sửa so Decimal theo giá trị. Không coi là lỗi
@@ -50,7 +50,7 @@ không dùng WIP của peer. Tái lập probe:
 
 ```sh
 QA_A3_TOOL_SOURCE=/duong-dan-checkout-ghim/android/tools/a3_doi_soat.py \
-CUDA_VISIBLE_DEVICES= python3 tests/fixtures/android-reconcile-review/test_qa_a3_tool.py -v
+CUDA_VISIBLE_DEVICES= python3 tests/fixtures/android-reconcile-review/qa_a3_tool_probe.py -v
 ```
 
 ## Lưu ý vận hành, không phải bằng chứng tự động
@@ -69,3 +69,6 @@ CUDA_VISIBLE_DEVICES= python3 tests/fixtures/android-reconcile-review/test_qa_a3
    A3. Cap300 được kiểm ở tool/run; trần team 20.000đ và đối chiếu key vẫn do lead.
 
 Không adb thật/GET/API/key/GPU/cổng/worker/đọc dữ liệu máy từ QA trong review này.
+
+Tên fixture Python thủ công dùng `qa_*_probe.py` để pytest root không tự collect
+khi chưa cung cấp đường nguồn ghim; nội dung/test đã chạy không đổi.
