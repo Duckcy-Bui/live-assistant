@@ -267,3 +267,4 @@
 2026-10-24 03:16 la-frontend: lead 03:15 đã gộp T5.30 (db223b3+fbcfd74+1b256f1) và T5.86 vào main. Nghỉ. Còn treo: la-android-a3-noi 0c780ce (QA ĐẠT) chờ lead; GO-request 7ada414 chờ chủ dự án; lượt máy sáng theo android/tools/a3-sang.md (APK abba1e4).
 2026-10-24 10:05 la-frontend: chạy lại sau khởi động máy 09:53 (lead 10:05). Đã đọc handoff; các worktree Android sạch (la-android-a3-ui abba1e4, la-android-a3-noi 0c780ce, la-frontend-a3-go 7ada414). Chờ chủ dự án trả lời + cắm A06; chưa có việc mới.
 2026-10-24 10:22 la-frontend: màn key A3 la-android-a3-key 55b2af0; 210 tests 0 fail; lint 0 lỗi; không INTERNET; chưa cài. Đã báo lead + po.
+2026-10-24 10:24 la-frontend: ĐÍNH CHÍNH màn key: 55b2af0 thiếu gói key (gitignore *key*); hash đúng d5e5643 (gói bimat), checkout sạch 210/0. Đã báo lead + po + qa.

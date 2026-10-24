@@ -434,3 +434,7 @@
 - 2026-10-24T10:18:36+07:00 DONE build Android archive sạch từmain519642c (sau1e7be6b): d5e21112bd610a2ad23fad04cdb039339dff8962. android tree==0c780ce/diff rỗng, assembleDebug+JVM203PASS/0fail-error-skip/31s/41tasks executed; không inject4probeQA. aapt2 không INTERNET; APK6861c94fa8080f6626f838e50eb4b95dd8f93fb0cf68f9f03402a89e1dbd997c. Không adb/API/GPU.
 
 - 2026-10-24T10:21:58+07:00 START review test SQLite instrumentation pinff99743 theo bàn giao brain10:21: bất biến/quyền fixture/process2PID, chỉ source/CPU cần thiết; deviceUNRUN, không adb/API/GPU.
+
+- 2026-10-24T10:23:20+07:00 DONE source-review test SQLiteff99743, không blocker source;5ca+seed/verifydeviceUNRUN. Chuyển ưu tiên review bảo mậtkey55b2af0 theo lead10:22, JVM/aapt2/apkanalyzer, không adb/API/GPU.
+
+- 2026-10-24T10:24:10+07:00 BLOCKED review security55b2af0: package key/test key không có trong Git nhưng MainActivity/PhienChung import; chưa thể rà AES/FLAG_SECURE/APK. Đã báo frontend qua herdr; la-lead chưa đăng ký tên (agent list chỉvoice/brain/frontend/po/qa), báo qua hội thoại/status. Đang build archive sạch xác nhận; không adb/API/key thật.

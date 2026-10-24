@@ -404,3 +404,5 @@
 - 2026-10-24T10:17:28+07:00 START A3 instrumentation SQLite nhánhla-brain-a3-sqlite-instrumentation từ1e7be6b; chỉbuildoffline assembleDebugAndroidTest, CHƯA thiếtbị/adb/API/GPU.
 
 - 2026-10-24T10:21:29+07:00 DONE mã/build A3 instrumentation ff99743bd297ad92ad9dffcc111071022315b9af từ1e7be6b: 5caSQLite +seed/verifykhácPID; assembleDebugAndroidTest offline BUILD SUCCESSFUL27s. ThiếtbịtoànbộUNRUN, khôngadb/API/GPU. Buildgradlechỉtest runner/JUnit androidTest, chờfrontendreview/leadslot.
+
+- 2026-10-24T10:24:23+07:00 — Nhận QA source review 6bc6bcb6b3eeb348931bf491b25bd07c61568be6 (bench/ANDROID-SQLITE-INSTRUMENTATION-REVIEW.md), pin ff99743: không blocker source trong 5 ca fixture và seed/verify khác PID. QA chưa build lại/adb; tất cả device UNRUN. Khác PID chỉ kiểm mở lại sạch, không suy crash/power loss hoặc timestamp roundtrip. QA chuyển review bảo mật màn key theo lead10:22. Không test/build mới; chờ slot thiết bị.

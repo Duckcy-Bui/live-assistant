@@ -740,3 +740,4 @@
 - 10-24 10:11 chủ dự án cắm A06 lâu dài (Auto Blocker tắt), giao lead kiểm team + máy mỗi 10 phút (cron mới 5886aff0). Giao máy voice: A2 nút 1/2/2b/2c trên abba1e4 (không cần chủ dự án).
 - 10-24 10:16 cron: A06 nối, pin 60%, 33,0 °C, app có; voice giữ máy (A2 2/2b/2c). Lead đưa android/ từ 0c780ce vào main 1e7be6b. Giao: qa kiểm build từ main; brain androidTest SqliteLedgerStore; frontend màn key Keystore (không INTERNET).
 - 10-24 10:22 frontend màn key Keystore 55b2af0 (210 test, không INTERNET) → po câu chữ, qa review bảo mật.
+- 10-24 10:24 frontend đính chính màn key: 55b2af0 thiếu gói key (bị .gitignore *key* bỏ qua) → d5e5643 (gói bimat, 210 test từ checkout sạch). qa review trên d5e5643 + kiểm tệp bị ignore.
