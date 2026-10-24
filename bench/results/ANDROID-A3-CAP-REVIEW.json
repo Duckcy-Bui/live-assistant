@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "at": "2026-10-24T11:25:06.257798+07:00",
+  "candidate": "228bb3914fa4dae00649da91c7bc5418bcaed969",
+  "baseline": "2b40693533e6c082ae37b0ab51e865bfaedd4286",
+  "verdict_app": "PASS_SOURCE_APK_JVM",
+  "verdict_script": "BLOCKED_P2_PORT_OVERRIDE",
+  "script_pin": "31ed61d1f6a4ad62914b9e8a7901820d1bfadecd",
+  "script_absent_from_app_pin": true,
+  "archive": {
+    "path": ".scratch/android-cap-228bb39/source.tar",
+    "bytes": 1648640,
+    "sha256": "d6878e9d43c5120afd9ca4ca114c53977a51a028e5e4c41d144378be1a34ec6c"
+  },
+  "build_log": {
+    "path": ".scratch/android-cap-228bb39/qa-build.log",
+    "bytes": 4633,
+    "sha256": "58bee25982f2f52586935da9ec4fa69584bd346826117b2cea16ec871dbdd4f1"
+  },
+  "unit_counts": {
+    "tests": 256,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unit_xml": [
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.bimat.KhoKeyTest.xml",
+      "bytes": 1159,
+      "sha256": "0186ef1be8c9e41f3801c3585125a08632817c38392bd23c1e1fb25fcf0c110a"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.BrainInvariantsTest.xml",
+      "bytes": 1714,
+      "sha256": "ceb5669c53065f390b48fd2aecdc63778e10ff321ecde407e465f1efb2944252"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.ConnectionBoundaryTest.xml",
+      "bytes": 1226,
+      "sha256": "92bc49fa171d28307812cb49dd1e050a1a2bb3320a5ad25aad9ffbd404e282d4"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.KhoKeyClientReviewTest.xml",
+      "bytes": 1306,
+      "sha256": "43a9442778a6eff84049e5b1a7535e646095cb5f4ea0858aae82b68dfc857db4"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.MessagesSseTest.xml",
+      "bytes": 1151,
+      "sha256": "edca8ef462740636588d05fe03cd3dffdce0da4529660b556c076b963cbc2bdf"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.PythonVectorsTest.xml",
+      "bytes": 9974,
+      "sha256": "f9e56e8ee1cd60fb5d0a9e68f5666ef193b5212bda0fd5ca99e5a97457a20c8c"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.RunBudgetTest.xml",
+      "bytes": 1310,
+      "sha256": "299202c7eccc624414b5e964da08758c39734e650f8876a752bc4f5bff606eae"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.ShopMessagesClientTest.xml",
+      "bytes": 2229,
+      "sha256": "c8cb2de372f841845737614e3c482d6d9dc8564cd68cd73662a015919d952444"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.StreamLifecycleRegressionTest.xml",
+      "bytes": 1406,
+      "sha256": "eeabcb0c790122c7536f00a8ae6b49fa25db8fae0e8b6e6bd8114d5151c986ce"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.chup.DoKhungTest.xml",
+      "bytes": 730,
+      "sha256": "65df5f70f881f7a7b403cd9a9fb43d9a8aeabaa43f3ed0552d73c673b8731be2"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.CatCauTest.xml",
+      "bytes": 520,
+      "sha256": "ff8118ae521291a19d720040fca36c16bba617aea0e59074cc1e7ae2fd2a111f"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.ChonDuongNgheTest.xml",
+      "bytes": 789,
+      "sha256": "c332d6e5a43d8717910db8116e1d679970debfd7573e44e8814f154834ba7a93"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.ChonGiongTest.xml",
+      "bytes": 541,
+      "sha256": "a406925b7aef9bd59d805329a182ad14c31365e40b87e4ba80a6185a29073bab"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.CongDocTest.xml",
+      "bytes": 768,
+      "sha256": "783927edbdc5eb2ca043a373fd4e8ba71d03518869321f0f362a67895825569e"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.DocTheoDoanTest.xml",
+      "bytes": 780,
+      "sha256": "91418afc8b599ce5d561361354ba287b9b4acc76daddfc070acffb0b95a10417"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.DocTheoDongTest.xml",
+      "bytes": 1182,
+      "sha256": "8e207907e5f5a357b34639279adabcb15af12c787d473b4d7e78492e581047a1"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.JsonPhangTest.xml",
+      "bytes": 519,
+      "sha256": "83e5d9668bbe69ef634466060c5e070403d0e007aa7a9d91c2fe0c879e59780a"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.KetNoiWsTest.xml",
+      "bytes": 744,
+      "sha256": "840795d7621e0a556c83c26153b5da16a45a59a9455cd214d0f4bdacfb985ba0"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.LamSachTest.xml",
+      "bytes": 423,
+      "sha256": "71477335a2207424029f5e99018c8a200af466452c82f2f86090ec79a2fccb99"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.MayGoiTest.xml",
+      "bytes": 741,
+      "sha256": "d4eb5e63e7d53e1ede95daeae67d027a1a1b4abd55b43ecb412077f5c2df8b1d"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.PhienNgheCapTest.xml",
+      "bytes": 1099,
+      "sha256": "ed89282115a2e7e0d55557302adf091a4c49366d4759f93289f91440e43ff627"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.giong.PhienNgheTest.xml",
+      "bytes": 2054,
+      "sha256": "dde937314303fa125196ac50f093d6f8a2790b9d12430e0ca43abadbd782b4a2"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.CauHinhGoTest.xml",
+      "bytes": 552,
+      "sha256": "5ccb66c106fdbdaba831e9c771aa6490802c2e0fc3fccdf9f558d17a54d5a1ae"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.CauHinhTraLoiTest.xml",
+      "bytes": 560,
+      "sha256": "01b8e7054f31e3440ecba545e2bca8f912bc7dc60431f4dab349910d7bfc2a18"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.CauLoiTraLoiTest.xml",
+      "bytes": 541,
+      "sha256": "287cbd67bb594e454546062a811fe0eac74db30d6aa3f82c651d8101092dcb62"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.CauPhienTest.xml",
+      "bytes": 976,
+      "sha256": "3b3614324b88ada4e4409479489e70f5b4ae1548b3a3d974521cb0102bad32a3"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.DieuPhienCapTest.xml",
+      "bytes": 1068,
+      "sha256": "1c4637d4a59930e21409e0914eae9d8ea016376ae231fe92eea87fc6bc42969d"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.DieuPhienTest.xml",
+      "bytes": 2917,
+      "sha256": "0c0acfc535bb5d287f175e7413784eb3a02d3de846888fd0138431bd281461c5"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.NguonShopTest.xml",
+      "bytes": 1677,
+      "sha256": "c5de124518cb518259cf3a9eda4519b9cd7694180dc43a752ed0556275874209"
+    },
+    {
+      "path": ".scratch/android-cap-228bb39/android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.phien.TrangThaiPhienTest.xml",
+      "bytes": 978,
+      "sha256": "d4a743f5b87f5c8c2705bf557c0ef14e584ea25fc7464ad278606b2b012ac230"
+    }
+  ],
+  "lint_counts": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 8
+  },
+  "lint_xml": {
+    "path": ".scratch/android-cap-228bb39/android/app/build/reports/lint-results-debug.xml",
+    "bytes": 9033,
+    "sha256": "69b218b5e4f2b47967df4002c5d87654b06b8a0449b4c67473381e718f040491"
+  },
+  "apk": {
+    "path": ".scratch/android-cap-228bb39/android/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 22982215,
+    "sha256": "fe9fd30fcf7a37f88d6be5421dafd2cefcc443256f35f71838a78feb8f70d42b"
+  },
+  "test_apk": {
+    "path": ".scratch/android-cap-228bb39/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 397035,
+    "sha256": "d6028f34f70795b9d06b46e162873d09578a2b51e0914422a1bb5b34301f5c83"
+  },
+  "network": {
+    "dex": [
+      {
+        "dex": "classes.dex",
+        "sha256": "086ea13d1a1672ba471e385e884a5a707250070e011d04c85a40864d5de21af3",
+        "lines_scanned": 2688730,
+        "invoke_instructions": 202071,
+        "network_reference_calls": 12
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "81198711a764748b070a153dd810d2b85fc1a7c3af2ee864f5cea18f29df22a3",
+        "lines_scanned": 4794,
+        "invoke_instructions": 79,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "91890be365669661f17271578285613cdc3e0891fbf1c4c7fcf6d8b47b29396d",
+        "lines_scanned": 6504,
+        "invoke_instructions": 582,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes4.dex",
+        "sha256": "dac628369960144fee912c4df48b7515d9becfc584d7c811004d58b47b6561ac",
+        "lines_scanned": 53263,
+        "invoke_instructions": 4127,
+        "network_reference_calls": 21
+      },
+      {
+        "dex": "classes5.dex",
+        "sha256": "55834913cfafc588708551de7339cafb22b11291a362549fc556f2dccb3d2e50",
+        "lines_scanned": 15297,
+        "invoke_instructions": 1523,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes6.dex",
+        "sha256": "3ee81845c347dde1a631ca5cca414075d13c1e905d33ffb798f3cf95bb7b55bc",
+        "lines_scanned": 15954,
+        "invoke_instructions": 1774,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes7.dex",
+        "sha256": "9d7ec7150334b005aefd713e2673835bde2c374f0edb5ad356bf7ab8865b8413",
+        "lines_scanned": 37638,
+        "invoke_instructions": 3363,
+        "network_reference_calls": 62
+      },
+      {
+        "dex": "classes8.dex",
+        "sha256": "80346e24fb5c8d4724bc464738032ca90e269373cea6abcbc20bb4776778b7ff",
+        "lines_scanned": 712668,
+        "invoke_instructions": 64779,
+        "network_reference_calls": 7
+      }
+    ],
+    "calls": [
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;",
+        "instruction": "621f5c: 7010 6cfb 0100                         |0000: invoke-direct {v1}, Ljava/net/SocketImpl;.<init>:()V // method@fb6c"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;",
+        "instruction": "621f62: 6e10 6afb 0200                         |0003: invoke-virtual {v2}, Ljava/net/DatagramSocket;.getLocalPort:()I // method@fb6a"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper;",
+        "instruction": "6220a0: 7030 50f6 2003                         |0002: invoke-direct {v0, v2, v3}, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;.<init>:(Ljava/net/DatagramSocket;Ljava/io/FileDescriptor;)V // method@f650"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper;",
+        "instruction": "6220a6: 7020 6bfb 0100                         |0005: invoke-direct {v1, v0}, Ljava/net/Socket;.<init>:(Ljava/net/SocketImpl;)V // method@fb6b"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat$Api24Impl;",
+        "instruction": "6224a0: 7110 9d05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.tagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@059d"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat$Api24Impl;",
+        "instruction": "6224b8: 7110 9f05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.untagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@059f"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "622566: 7110 6ef6 0000                         |0001: invoke-static {v0}, Landroidx/core/net/TrafficStatsCompat$Api24Impl;.tagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@f66e"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "622580: 7110 9e05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.tagSocket:(Ljava/net/Socket;)V // method@059e"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "62259a: 7110 6ff6 0000                         |0001: invoke-static {v0}, Landroidx/core/net/TrafficStatsCompat$Api24Impl;.untagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@f66f"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "6225b4: 7110 a005 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.untagSocket:(Ljava/net/Socket;)V // method@05a0"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/text/util/LinkifyCompat;",
+        "instruction": "62aa06: 7110 f909 0100                         |0001: invoke-static {v1}, Landroid/webkit/WebView;.findAddress:(Ljava/lang/String;)Ljava/lang/String; // method@09f9"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/text/util/LinkifyCompat;",
+        "instruction": "62ad44: 7120 6dfb 7300                         |002e: invoke-static {v3, v7}, Ljava/net/URLEncoder;.encode:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@fb6d"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c36: 7010 9f00 0900                         |0023: invoke-direct {v9}, Ljava/net/Socket;.<init>:()V // method@009f"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c3e: 6e20 a700 7900                         |0027: invoke-virtual {v9, v7}, Ljava/net/Socket;.setTcpNoDelay:(Z)V // method@00a7"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c48: 7100 0103 0000                         |002c: invoke-static {}, Lvn/live/assistant/giong/KetNoiWs;.access$getLOOPBACK$cp:()Ljava/net/InetAddress; // method@0301"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c50: 7030 9e00 ba01                         |0030: invoke-direct {v10, v11, v1}, Ljava/net/InetSocketAddress;.<init>:(Ljava/net/InetAddress;I)V // method@009e"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c5e: 6e30 a100 a90b                         |0037: invoke-virtual {v9, v10, v11}, Ljava/net/Socket;.connect:(Ljava/net/SocketAddress;I)V // method@00a1"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c64: 6e10 a200 0900                         |003a: invoke-virtual {v9}, Ljava/net/Socket;.getInetAddress:()Ljava/net/InetAddress; // method@00a2"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c6c: 6e10 9d00 0a00                         |003e: invoke-virtual {v10}, Ljava/net/InetAddress;.isLoopbackAddress:()Z // method@009d"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c78: 6e10 a500 0900                         |0044: invoke-virtual {v9}, Ljava/net/Socket;.getPort:()I // method@00a5"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012c88: 6e20 a600 a900                         |004c: invoke-virtual {v9, v10}, Ljava/net/Socket;.setSoTimeout:(I)V // method@00a6"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012e20: 6e10 a400 0900                         |0118: invoke-virtual {v9}, Ljava/net/Socket;.getOutputStream:()Ljava/io/OutputStream; // method@00a4"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "012e46: 6e10 a300 0900                         |012b: invoke-virtual {v9}, Ljava/net/Socket;.getInputStream:()Ljava/io/InputStream; // method@00a3"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "01305a: 6e20 a600 2900                         |0235: invoke-virtual {v9, v2}, Ljava/net/Socket;.setSoTimeout:(I)V // method@00a6"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "013072: 705d 0003 9246                         |0241: invoke-direct {v2, v9, v6, v4, v13}, Lvn/live/assistant/giong/KetNoiWs;.<init>:(Ljava/net/Socket;Ljava/io/InputStream;Ljava/io/OutputStream;Lkotlin/jvm/internal/DefaultConstructorMarker;)V // method@0300"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs$Companion;",
+        "instruction": "013146: 6e10 a000 0900                         |02ab: invoke-virtual {v9}, Ljava/net/Socket;.close:()V // method@00a0"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "0132f8: 7120 9c00 0100                         |0014: invoke-static {v1, v0}, Ljava/net/InetAddress;.getByAddress:(Ljava/lang/String;[B)Ljava/net/InetAddress; // method@009c"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "013360: 7040 ff02 1032                         |0000: invoke-direct {v0, v1, v2, v3}, Lvn/live/assistant/giong/KetNoiWs;.<init>:(Ljava/net/Socket;Ljava/io/InputStream;Ljava/io/OutputStream;)V // method@02ff"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "013550: 6e10 a000 0600                         |00cc: invoke-virtual {v6}, Ljava/net/Socket;.close:()V // method@00a0"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "01362a: 6e10 a000 0800                         |0139: invoke-virtual {v8}, Ljava/net/Socket;.close:()V // method@00a0"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "01366e: 6e10 a000 0700                         |015b: invoke-virtual {v7}, Ljava/net/Socket;.close:()V // method@00a0"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/giong/KetNoiWs;",
+        "instruction": "0137ca: 6e10 a000 0200                         |0037: invoke-virtual {v2}, Ljava/net/Socket;.close:()V // method@00a0"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/phien/PhienChung;",
+        "instruction": "01fb00: 7609 6b01 0000                         |0014: invoke-direct/range {v0, v1, v2, v3, v4, v5, v6, v7, v8}, Lvn/live/assistant/brain/ShopMessagesClient;.<init>:(Lkotlin/jvm/functions/Function0;Lvn/live/assistant/brain/StreamPolicy;Lvn/live/assistant/brain/StreamTimer;Ljava/net/URL;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V // method@016b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda15;",
+        "instruction": "00d0bc: 7120 b102 1000                         |0004: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$yFL81-wFcNNhSCEOn5v5C_EG_Zw:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02b1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda16;",
+        "instruction": "00d0fc: 7120 a102 1000                         |0004: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$P31Dme7Gp__2e14jRhy7xykpl3g:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02a1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda8;",
+        "instruction": "00d4b8: 7110 b002 0100                         |0002: invoke-static {v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$vhwS8lsMu6us75Do8l_PGKic8UM:(Ljava/net/URL;)Ljava/net/HttpURLConnection; // method@02b0"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e628: 7120 c102 1000                         |0000: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.detach$lambda$24$lambda$23:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02c1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00db68: 7110 c502 0000                         |0000: invoke-static {v0}, Lvn/live/assistant/brain/ShopMessagesClient;.openConnection$lambda$2:(Ljava/net/URL;)Ljava/net/HttpURLConnection; // method@02c5"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e688: 7120 bb02 1000                         |0000: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.abort$lambda$29$lambda$28:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02bb"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7b0: 6e10 6f00 0000                         |006e: invoke-virtual {v0}, Ljava/net/URL;.getUserInfo:()Ljava/lang/String; // method@006f"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7c4: 6e10 6e00 0000                         |0078: invoke-virtual {v0}, Ljava/net/URL;.getRef:()Ljava/lang/String; // method@006e"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7d4: 6e10 6d00 0000                         |0080: invoke-virtual {v0}, Ljava/net/URL;.getQuery:()Ljava/lang/String; // method@006d"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7e4: 6e10 6a00 0000                         |0088: invoke-virtual {v0}, Ljava/net/URL;.getPath:()Ljava/lang/String; // method@006a"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e80a: 6e10 6c00 0000                         |009b: invoke-virtual {v0}, Ljava/net/URL;.getProtocol:()Ljava/lang/String; // method@006c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e826: 6e10 6900 0000                         |00a9: invoke-virtual {v0}, Ljava/net/URL;.getHost:()Ljava/lang/String; // method@0069"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e842: 6e10 6b00 0000                         |00b7: invoke-virtual {v0}, Ljava/net/URL;.getPort:()I // method@006b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e854: 6e10 6c00 0000                         |00c0: invoke-virtual {v0}, Ljava/net/URL;.getProtocol:()Ljava/lang/String; // method@006c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e870: 6e10 6900 0000                         |00ce: invoke-virtual {v0}, Ljava/net/URL;.getHost:()Ljava/lang/String; // method@0069"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e88c: 6e10 6b00 0000                         |00dc: invoke-virtual {v0}, Ljava/net/URL;.getPort:()I // method@006b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e98e: 7020 6800 3200                         |003b: invoke-direct {v2, v3}, Ljava/net/URL;.<init>:(Ljava/lang/String;)V // method@0068"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e9e6: 7607 b402 1900                         |0067: invoke-direct/range {v25, v26, v27, v28, v29, v30, v31}, Lvn/live/assistant/brain/ShopMessagesClient;.<init>:(Lkotlin/jvm/functions/Function0;Lvn/live/assistant/brain/StreamPolicy;Lvn/live/assistant/brain/StreamTimer;Ljava/net/URL;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V // method@02b4"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ec52: 6e10 7402 0b00                         |00f7: invoke-virtual {v11}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ec68: 7030 4902 a300                         |0102: invoke-direct {v3, v10, v0}, Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda15;.<init>:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@0249"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ea20: 6e10 5b00 0300                         |0004: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f428: 6e10 7402 0a00                         |0092: invoke-virtual {v10}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f43e: 7030 4b02 9300                         |009d: invoke-direct {v3, v9, v0}, Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda16;.<init>:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@024b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f2c0: 6e10 5b00 0300                         |0004: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00db92: 6e20 7000 0200                         |0007: invoke-virtual {v2, v0}, Ljava/net/URL;.openConnection:(Ljava/net/Proxy;)Ljava/net/URLConnection; // method@0070"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa4c: 6e20 6400 4300                         |02c0: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setInstanceFollowRedirects:(Z)V // method@0064"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa56: 6e20 6600 4300                         |02c5: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setRequestMethod:(Ljava/lang/String;)V // method@0066"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa5e: 6e20 6200 4300                         |02c9: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setDoOutput:(Z)V // method@0062"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa72: 6e20 6100 4300                         |02d3: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setConnectTimeout:(I)V // method@0061"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa82: 6e20 6500 4300                         |02db: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setReadTimeout:(I)V // method@0065"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa92: 6e20 6300 4300                         |02e3: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setFixedLengthStreamingMode:(I)V // method@0063"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fac2: 6e30 6700 4305                         |02fb: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fad0: 6e30 6700 4305                         |0302: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fade: 6e30 6700 4305                         |0309: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00faec: 6e30 6700 4305                         |0310: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fb10: 6e20 8b02 3200                         |0322: invoke-virtual {v2, v3}, Lvn/live/assistant/brain/ShopMessagesClient$State;.setConnection:(Ljava/net/HttpURLConnection;)V // method@028b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fb62: 6e10 5b00 0300                         |034b: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fca8: 6e10 5a00 0300                         |03ee: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.connect:()V // method@005a"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fd0a: 6e10 5f00 0300                         |041f: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getOutputStream:()Ljava/io/OutputStream; // method@005f"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ff04: 6e10 6000 0300                         |051c: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getResponseCode:()I // method@0060"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010070: 6e20 6500 5300                         |05d2: invoke-virtual {v3, v5}, Ljava/net/HttpURLConnection;.setReadTimeout:(I)V // method@0065"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010138: 6e10 5c00 0300                         |0636: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getContentType:()Ljava/lang/String; // method@005c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010178: 6e10 5d00 0300                         |0656: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getErrorStream:()Ljava/io/InputStream; // method@005d"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010226: 6e10 5e00 0300                         |06ad: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getInputStream:()Ljava/io/InputStream; // method@005e"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010584: 7401 7402 2f00                         |085c: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010590: 6e10 5b00 0800                         |0862: invoke-virtual {v8}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0117a6: 7401 7402 2f00                         |116d: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0117b2: 6e10 5b00 0700                         |1173: invoke-virtual {v7}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "01216a: 7401 7402 2f00                         |164f: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012176: 6e10 5b00 0600                         |1655: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012a80: 7401 7402 2f00                         |1ada: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012a8c: 6e10 5b00 0600                         |1ae0: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013398: 7401 7402 2f00                         |1f66: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0133a4: 6e10 5b00 0600                         |1f6c: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013cb8: 7401 7402 2f00                         |23f6: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013cc4: 6e10 5b00 0600                         |23fc: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "01461c: 7401 7402 2f00                         |28a8: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014628: 6e10 5b00 0600                         |28ae: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014f46: 7401 7402 2f00                         |2d3d: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014f52: 6e10 5b00 0600                         |2d43: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "015828: 7401 7402 2f00                         |31ae: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "015834: 6e10 5b00 0700                         |31b4: invoke-virtual {v7}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "130d1e: 6e10 531c 0400                         |0005: invoke-virtual {v4}, Ljava/net/URL;.openStream:()Ljava/io/InputStream; // method@1c53"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "131024: 7110 fd38 0200                         |000a: invoke-static {v2}, Lkotlin/io/TextStreamsKt;.readBytes:(Ljava/net/URL;)[B // method@38fd"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "130fa0: 7110 fd38 0000                         |0010: invoke-static {v0}, Lkotlin/io/TextStreamsKt;.readBytes:(Ljava/net/URL;)[B // method@38fd"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/path/PathsKt__PathUtilsKt;",
+        "instruction": "138026: 7110 ef1c 0200                         |0005: invoke-static {v2}, Ljava/nio/file/Paths;.get:(Ljava/net/URI;)Ljava/nio/file/Path; // method@1cef"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad2e8: 6e10 541c 0f00                         |0000: invoke-virtual {v15}, Ljava/net/URL;.toString:()Ljava/lang/String; // method@1c54"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad3d0: 6e10 531c 0f00                         |0074: invoke-virtual {v15}, Ljava/net/URL;.openStream:()Ljava/io/InputStream; // method@1c53"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad218: 7020 f159 9b00                         |0046: invoke-direct {v11, v9}, Lkotlinx/coroutines/internal/FastServiceLoader;.parse:(Ljava/net/URL;)Ljava/util/List; // method@59f1"
+      }
+    ]
+  },
+  "permissions": "package: vn.live.assistant\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'\nuses-permission: name='android.permission.POST_NOTIFICATIONS'\nuses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MICROPHONE'\nuses-permission: name='android.permission.INTERNET'\nuses-permission: name='android.permission.RECORD_AUDIO'\npermission: vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\nuses-permission: name='vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\n",
+  "permission_bytes_equal_to_2b40693": true,
+  "test_permissions": "package: vn.live.assistant.test\n",
+  "nsc": "E: network-security-config (line=6)\n    E: base-config (line=7)\n      A: cleartextTrafficPermitted=false\n        E: trust-anchors (line=8)\n            E: certificates (line=9)\n              A: src=\"system\" (Raw: \"system\")\n    E: domain-config (line=12)\n      A: cleartextTrafficPermitted=false\n        E: domain (line=13)\n          A: includeSubdomains=false\n            T: 'api.shopaikey.com'\n        E: trust-anchors (line=14)\n            E: certificates (line=15)\n              A: src=\"system\" (Raw: \"system\")\n    E: domain-config (line=19)\n      A: cleartextTrafficPermitted=true\n        E: domain (line=20)\n          A: includeSubdomains=false\n            T: '127.0.0.1'\n",
+  "script_cpu_probe": [
+    {
+      "port_override": null,
+      "exit": 0,
+      "adb_calls": [
+        [
+          "devices"
+        ],
+        [
+          "reverse",
+          "--remove",
+          "tcp:8771"
+        ],
+        [
+          "shell",
+          "run-as vn.live.assistant rm -f files/stt-usb.token"
+        ]
+      ],
+      "outside_8771": false,
+      "stdout": "Đã gỡ nối cáp (tcp:8771).\n",
+      "stderr": ""
+    },
+    {
+      "port_override": "8770",
+      "exit": 0,
+      "adb_calls": [
+        [
+          "devices"
+        ],
+        [
+          "reverse",
+          "--remove",
+          "tcp:8770"
+        ],
+        [
+          "shell",
+          "run-as vn.live.assistant rm -f files/stt-usb.token"
+        ]
+      ],
+      "outside_8771": true,
+      "stdout": "Đã gỡ nối cáp (tcp:8770).\n",
+      "stderr": ""
+    },
+    {
+      "port_override": "8772",
+      "exit": 0,
+      "adb_calls": [
+        [
+          "devices"
+        ],
+        [
+          "reverse",
+          "--remove",
+          "tcp:8772"
+        ],
+        [
+          "shell",
+          "run-as vn.live.assistant rm -f files/stt-usb.token"
+        ]
+      ],
+      "outside_8771": true,
+      "stdout": "Đã gỡ nối cáp (tcp:8772).\n",
+      "stderr": ""
+    },
+    {
+      "port_override": "not-a-port",
+      "exit": 0,
+      "adb_calls": [
+        [
+          "devices"
+        ],
+        [
+          "reverse",
+          "--remove",
+          "tcp:not-a-port"
+        ],
+        [
+          "shell",
+          "run-as vn.live.assistant rm -f files/stt-usb.token"
+        ]
+      ],
+      "outside_8771": true,
+      "stdout": "Đã gỡ nối cáp (tcp:not-a-port).\n",
+      "stderr": ""
+    }
+  ],
+  "script_probe_sha": "7a9fbfe908786da29a986658ae16aac799d71bca7714bafec3a87d5455cbb69f",
+  "limitations": [
+    "No actual adb, phone install, API, GET, key or GPU.",
+    "Script absent from application pin; reviewed separately at stated commit.",
+    "App network caller review follows lead option A; debug library helpers remain.",
+    "NSC does not enforce raw Socket destinations; source hardcoded IP/port and post-connect checks are necessary.",
+    "Android capture/audio and cable-PC integration are not runtime validated by this review."
+  ]
+}
