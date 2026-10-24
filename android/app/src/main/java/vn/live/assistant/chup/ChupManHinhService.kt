@@ -61,6 +61,7 @@ class ChupManHinhService : Service() {
     private var khongHien = 0       // chia sẻ một app mà app đó không ở trên màn hình: hệ thống không gửi khung
     @Volatile private var noiDungHien = true
     @Volatile var khungCuoi: ByteArray? = null   // chỉ trong RAM; bị thay mỗi giây
+    @Volatile private var khungMoiLuc: Long? = null  // elapsedRealtime lúc lấy được khung mới gần nhất (A4: so với lúc đổi ảnh)
         private set
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -179,6 +180,7 @@ class ChupManHinhService : Service() {
             val t2 = SystemClock.elapsedRealtimeNanos()
             if (nguon !== bm) nguon.recycle()
             khungCuoi = ra.toByteArray()
+            khungMoiLuc = SystemClock.elapsedRealtime()
             soKhung++
             chep.them((t1 - t0) / 1e6)
             maHoa.them((t2 - t1) / 1e6)
@@ -253,6 +255,9 @@ class ChupManHinhService : Service() {
         /** A3 nối: khung JPEG của phần đang chia sẻ để gửi kèm câu hỏi, hoặc null khi không chụp hoặc nội dung được chia sẻ
          *  đang không hiện (onCapturedContentVisibilityChanged=false: khung cuối là hình cũ, không phải hiện tại). Màn
          *  hình không đổi thì khung cuối vẫn là hiện tại (hệ thống không gửi khung mới khi không có gì đổi). */
+        /** elapsedRealtime lúc service lấy được khung mới gần nhất, hoặc null khi không chụp / chưa có khung. */
+        fun khungMoiLuc(): Long? = dangChay?.khungMoiLuc
+
         fun khungHienTai(): ByteArray? {
             val s = dangChay ?: return null
             return if (s.noiDungHien) s.khungCuoi else null

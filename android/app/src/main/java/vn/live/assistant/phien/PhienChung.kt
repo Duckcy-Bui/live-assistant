@@ -135,6 +135,15 @@ object PhienChung {
                 layKhung = { if (_tt.value.dangXem) ChupManHinhService.khungHienTai() else null },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
                 bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },
+                moTaKhung = {
+                    // A4: request mang khung của ảnh nào. khung_sau_doi_anh_ms < 0 nghĩa là khung chụp TRƯỚC lúc đổi ảnh (cũ).
+                    val ca = vn.live.assistant.xemanh.TrangThaiXemAnh.hienTai
+                    val doi = vn.live.assistant.xemanh.TrangThaiXemAnh.doiLuc
+                    val k = ChupManHinhService.khungMoiLuc()
+                    val bay = SystemClock.elapsedRealtime()
+                    "ca=${ca?.id ?: "-"} anh=${ca?.anh ?: "-"} khung_tuoi_ms=${k?.let { bay - it } ?: "-"} " +
+                        "khung_sau_doi_anh_ms=${if (k != null && ca != null) k - doi else "-"}"
+                },
                 layLuotThu = {
                     val f = java.io.File(app.filesDir, CauHinhGo.TEP)
                     if (f.isFile && f.length() <= CauHinhGo.TOI_DA_BYTE) CauHinhGo.doc(f.readText(Charsets.UTF_8), System.currentTimeMillis())

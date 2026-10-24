@@ -40,6 +40,8 @@ class NguonShop(
     /** Lượt thử GO (L-60, RunBudget của la-brain) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu".
      *  Có thì truyền vào TurnBudgetGate: sổ giữ trần theo run_id và hạn dùng trong cùng giao dịch giữ chỗ. */
     private val layLuotThu: () -> RunBudget? = { null },
+    /** Mô tả khung gửi kèm cho nhật ký (A4: ảnh mẫu đang hiện, tuổi khung, khung có sau lúc đổi ảnh không). Không nội dung. */
+    private val moTaKhung: () -> String? = { null },
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
@@ -91,7 +93,9 @@ class NguonShop(
             nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd} het_han=${luotThu.expiresAtMillis}")
             val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
-                val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = layKhung(),
+                val khung = layKhung()
+                nhatKy("khung luot=$luot co_anh=${khung != null} ${runCatching { moTaKhung() }.getOrNull() ?: ""}".trimEnd())
+                val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = khung,
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
                 val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->
                     chu.append(delta)
