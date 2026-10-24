@@ -839,3 +839,4 @@
 - 10-24 22:26 hiệu chỉnh A4 A06 xong 15/15 ca đạt cổng (≥0 ms, gan_nhat đúng, hoa=0, gap ≥0,0001, khop=1,0); gap min 0,00039931 (G01/L01). Giao A06 + GO GPU 0đ cho la-voice (bài thử cáp) tới 23:15.
 - 10-24 22:35 bài cáp: bat_tay do GUID WebSocket sai trong KetNoiWs (voice); fix e724a924 (chỉ GUID + test RFC), lead build lại SHA 948c76f0… khớp; GO voice install -r.
 - 10-24 22:35 cron: la-voice giữ A06 (bài cáp, cài fix GUID); qa review ứng viên A4 7a4e352.
+- 10-24 22:42 bài thử cáp A06 (voice giữ máy 22:26–22:41, trả sạch): 29/30 có chữ, WER 0,1214 = 46/379 → CHƯA ĐẠT A4 ≤10%; W19 bị rejected (13 lỗi), bỏ W19 = 9,0%. Hồ sơ: chung 0,034, nestwidget 0,128, code 0,14, viet-tai-lieu 0,18. Sai từ kỹ thuật: branch/heading/pdf/traceback/websocket/word. Trễ: Gửi→chữ p50 222/p90 546 ms; im→chữ p50 4,52 s.

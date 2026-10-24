@@ -436,3 +436,7 @@
 - 22:33 bat_tay = GUID WebSocket sai trong KetNoiWs (lỗi la-voice); đang sửa + build APK
 - 22:34 e724a924 sửa GUID, APK 948c76f0…; xin GO install
 - 22:35:45 adb install -r APK e724a92 (sha256 948c76f0…) theo GO lead 22:35; mở A2
+- 22:38 QA góp ý e724a924: kiểm Upgrade/Connection/extension — sửa sau bài thử
+- 22:41:29 TRẢ A06: bài thử cáp xong; gỡ reverse 8771 + token trên máy, force-stop app, máy chủ tắt, GPU sạch
+- 22:41 báo lead kết quả cáp: 29/30, WER 0,1214 (46/379), Gửi p50 222 ms; trả máy
+- 22:42 bắt đầu sửa bắt tay WS theo brain d476d38
