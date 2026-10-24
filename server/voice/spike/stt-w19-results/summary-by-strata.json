@@ -1,0 +1,978 @@
+{
+  "source_sha256": "753435fba067fdc2b3dde7014399f1dd3f8ce6706ff6297ebf5b348dd9d30506",
+  "scored_decodes": 240,
+  "warmup_decodes": 1,
+  "total_decodes": 241,
+  "summary": {
+    "current": {
+      "samples": 60,
+      "n": 758,
+      "errors": 35,
+      "wer": 0.04617414248021108,
+      "raw_wer": 0.04617414248021108,
+      "rejected": {},
+      "terms": {
+        "branch": {
+          "n": 2,
+          "missed": 0
+        },
+        "heading": {
+          "n": 2,
+          "missed": 0
+        },
+        "pdf": {
+          "n": 2,
+          "missed": 0
+        },
+        "traceback": {
+          "n": 2,
+          "missed": 0
+        },
+        "websocket": {
+          "n": 2,
+          "missed": 0
+        },
+        "word": {
+          "n": 2,
+          "missed": 0
+        }
+      }
+    },
+    "current_hotwords": {
+      "samples": 60,
+      "n": 758,
+      "errors": 34,
+      "wer": 0.044854881266490766,
+      "raw_wer": 0.044854881266490766,
+      "rejected": {},
+      "terms": {
+        "branch": {
+          "n": 2,
+          "missed": 0
+        },
+        "heading": {
+          "n": 2,
+          "missed": 0
+        },
+        "pdf": {
+          "n": 2,
+          "missed": 0
+        },
+        "traceback": {
+          "n": 2,
+          "missed": 0
+        },
+        "websocket": {
+          "n": 2,
+          "missed": 0
+        },
+        "word": {
+          "n": 2,
+          "missed": 0
+        }
+      }
+    },
+    "short": {
+      "samples": 60,
+      "n": 758,
+      "errors": 40,
+      "wer": 0.052770448548812667,
+      "raw_wer": 0.052770448548812667,
+      "rejected": {},
+      "terms": {
+        "branch": {
+          "n": 2,
+          "missed": 0
+        },
+        "heading": {
+          "n": 2,
+          "missed": 0
+        },
+        "pdf": {
+          "n": 2,
+          "missed": 0
+        },
+        "traceback": {
+          "n": 2,
+          "missed": 0
+        },
+        "websocket": {
+          "n": 2,
+          "missed": 0
+        },
+        "word": {
+          "n": 2,
+          "missed": 0
+        }
+      }
+    },
+    "short_hotwords": {
+      "samples": 60,
+      "n": 758,
+      "errors": 38,
+      "wer": 0.05013192612137203,
+      "raw_wer": 0.05013192612137203,
+      "rejected": {},
+      "terms": {
+        "branch": {
+          "n": 2,
+          "missed": 0
+        },
+        "heading": {
+          "n": 2,
+          "missed": 0
+        },
+        "pdf": {
+          "n": 2,
+          "missed": 0
+        },
+        "traceback": {
+          "n": 2,
+          "missed": 0
+        },
+        "websocket": {
+          "n": 2,
+          "missed": 0
+        },
+        "word": {
+          "n": 2,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "stratified_summary": {
+    "source": {
+      "g2": {
+        "current": {
+          "samples": 30,
+          "n": 379,
+          "errors": 27,
+          "wer": 0.0712401055408971,
+          "raw_wer": 0.0712401055408971,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 30,
+          "n": 379,
+          "errors": 27,
+          "wer": 0.0712401055408971,
+          "raw_wer": 0.0712401055408971,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 30,
+          "n": 379,
+          "errors": 31,
+          "wer": 0.08179419525065963,
+          "raw_wer": 0.08179419525065963,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 30,
+          "n": 379,
+          "errors": 29,
+          "wer": 0.07651715039577836,
+          "raw_wer": 0.07651715039577836,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        }
+      },
+      "g2-vieneu": {
+        "current": {
+          "samples": 30,
+          "n": 379,
+          "errors": 8,
+          "wer": 0.021108179419525065,
+          "raw_wer": 0.021108179419525065,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 30,
+          "n": 379,
+          "errors": 7,
+          "wer": 0.018469656992084433,
+          "raw_wer": 0.018469656992084433,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 30,
+          "n": 379,
+          "errors": 9,
+          "wer": 0.023746701846965697,
+          "raw_wer": 0.023746701846965697,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 30,
+          "n": 379,
+          "errors": 9,
+          "wer": 0.023746701846965697,
+          "raw_wer": 0.023746701846965697,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 1,
+              "missed": 0
+            },
+            "heading": {
+              "n": 1,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 1,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 1,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 1,
+              "missed": 0
+            },
+            "word": {
+              "n": 1,
+              "missed": 0
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "chung": {
+        "current": {
+          "samples": 14,
+          "n": 176,
+          "errors": 1,
+          "wer": 0.005681818181818182,
+          "raw_wer": 0.005681818181818182,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 14,
+          "n": 176,
+          "errors": 1,
+          "wer": 0.005681818181818182,
+          "raw_wer": 0.005681818181818182,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 14,
+          "n": 176,
+          "errors": 1,
+          "wer": 0.005681818181818182,
+          "raw_wer": 0.005681818181818182,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 14,
+          "n": 176,
+          "errors": 1,
+          "wer": 0.005681818181818182,
+          "raw_wer": 0.005681818181818182,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        }
+      },
+      "code": {
+        "current": {
+          "samples": 16,
+          "n": 200,
+          "errors": 5,
+          "wer": 0.025,
+          "raw_wer": 0.025,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 2,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 2,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 2,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 16,
+          "n": 200,
+          "errors": 6,
+          "wer": 0.03,
+          "raw_wer": 0.03,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 2,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 2,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 2,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 16,
+          "n": 200,
+          "errors": 10,
+          "wer": 0.05,
+          "raw_wer": 0.05,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 2,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 2,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 2,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 16,
+          "n": 200,
+          "errors": 9,
+          "wer": 0.045,
+          "raw_wer": 0.045,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 2,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 2,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 2,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        }
+      },
+      "nestwidget": {
+        "current": {
+          "samples": 16,
+          "n": 204,
+          "errors": 24,
+          "wer": 0.11764705882352941,
+          "raw_wer": 0.11764705882352941,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 16,
+          "n": 204,
+          "errors": 22,
+          "wer": 0.10784313725490197,
+          "raw_wer": 0.10784313725490197,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 16,
+          "n": 204,
+          "errors": 24,
+          "wer": 0.11764705882352941,
+          "raw_wer": 0.11764705882352941,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 16,
+          "n": 204,
+          "errors": 22,
+          "wer": 0.10784313725490197,
+          "raw_wer": 0.10784313725490197,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 0,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 0,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 0,
+              "missed": 0
+            }
+          }
+        }
+      },
+      "viet-tai-lieu": {
+        "current": {
+          "samples": 14,
+          "n": 178,
+          "errors": 5,
+          "wer": 0.028089887640449437,
+          "raw_wer": 0.028089887640449437,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 2,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 2,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 2,
+              "missed": 0
+            }
+          }
+        },
+        "current_hotwords": {
+          "samples": 14,
+          "n": 178,
+          "errors": 5,
+          "wer": 0.028089887640449437,
+          "raw_wer": 0.028089887640449437,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 2,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 2,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 2,
+              "missed": 0
+            }
+          }
+        },
+        "short": {
+          "samples": 14,
+          "n": 178,
+          "errors": 5,
+          "wer": 0.028089887640449437,
+          "raw_wer": 0.028089887640449437,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 2,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 2,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 2,
+              "missed": 0
+            }
+          }
+        },
+        "short_hotwords": {
+          "samples": 14,
+          "n": 178,
+          "errors": 6,
+          "wer": 0.033707865168539325,
+          "raw_wer": 0.033707865168539325,
+          "rejected": {},
+          "terms": {
+            "branch": {
+              "n": 0,
+              "missed": 0
+            },
+            "heading": {
+              "n": 2,
+              "missed": 0
+            },
+            "pdf": {
+              "n": 2,
+              "missed": 0
+            },
+            "traceback": {
+              "n": 0,
+              "missed": 0
+            },
+            "websocket": {
+              "n": 0,
+              "missed": 0
+            },
+            "word": {
+              "n": 2,
+              "missed": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

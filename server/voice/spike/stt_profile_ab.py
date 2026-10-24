@@ -70,6 +70,13 @@ def summarize(rows: list[dict]) -> dict:
     return out
 
 
+def stratified_summaries(rows: list[dict]) -> dict:
+    """Phân tầng cùng phép cộng lỗi/từ, không trộn khác biệt TTS/hồ sơ vào tác dụng prompt."""
+    return {field: {value: summarize([r for r in rows if r[field] == value])
+                    for value in sorted({r[field] for r in rows})}
+            for field in ('source', 'profile')}
+
+
 def plan(root: Path = REPO_ROOT) -> tuple[dict, list]:
     prompts, _ = load_prompts(root / 'profiles/manifest.toml')
     items = load_tsv(root / 'docs/spec/g2-wer-script.tsv')
@@ -105,12 +112,14 @@ def write(out: Path, data: dict) -> None:
 async def run(manifest: dict, files: list, out: Path, repeats: int) -> int:
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
-    data = {**manifest, 'repeats': repeats, 'complete': False, 'rows': []}
+    data = {**manifest, 'repeats': repeats, 'complete': False, 'rows': [], 'warmup_decodes': 0,
+            'expected_scored_decodes': len(files) * len(ARMS) * repeats}
     write(out, data)
     stt = None
     try:
         stt = Stt(SttConfig())   # local_files_only=True, một model dùng tuần tự cho tất cả arm
         await stt.transcribe(decode(files[0][2]), manifest['current_prompts'][files[0][1].profile])  # warmup
+        data['warmup_decodes'] = 1
         for repeat in range(repeats):
             for index, (source, item, path) in enumerate(files):
                 audio = decode(path)
@@ -126,12 +135,15 @@ async def run(manifest: dict, files: list, out: Path, repeats: int) -> int:
                     data['summary'] = summarize(data['rows'])
                     write(out, data)
                 print(f'{repeat + 1} {source}/{item.id} {len(data["rows"])}', flush=True)
+        data['stratified_summary'] = stratified_summaries(data['rows'])
         data['complete'] = True
     except SttError as exc:
         data['error'] = exc.kind if exc.kind in ('oom', 'cuda', 'timeout', 'cancelled', 'other') else 'other'
     finally:
         if stt is not None:
             stt.close()
+        data['scored_decodes'] = len(data['rows'])
+        data['total_decodes'] = data['scored_decodes'] + data['warmup_decodes']
         data['finished'] = datetime.now().astimezone().isoformat(timespec='seconds')
         write(out, data)
     return 0 if data['complete'] else 1
@@ -147,7 +159,8 @@ def main(argv=None) -> int:
         ap.error('repeats >= 1; --gpu cần --out')
     manifest, files = plan()
     if not args.gpu:
-        print(json.dumps({**manifest, 'decodes': len(files) * len(ARMS) * args.repeats}, ensure_ascii=False, indent=2))
+        print(json.dumps({**manifest, 'decodes': len(files) * len(ARMS) * args.repeats,
+                          'warmup_decodes': 1, 'total_decodes': len(files) * len(ARMS) * args.repeats + 1}, ensure_ascii=False, indent=2))
         return 0
     return asyncio.run(run(manifest, files, args.out, args.repeats))
 

@@ -64,6 +64,10 @@ def test_runner_fake_model_rotates_arms_keeps_score_and_completes(tmp_path, monk
     assert asyncio.run(B.run(manifest, [('g2', item, None)], out, 2)) == 0
     d = json.loads(out.read_text())
     assert d['complete'] and len(d['rows']) == 8 and calls[-1] == 'close'
+    assert d['expected_scored_decodes'] == d['scored_decodes'] == 8
+    assert d['warmup_decodes'] == 1 and d['total_decodes'] == 9
+    assert d['stratified_summary']['source']['g2']['current']['samples'] == 2
+    assert d['stratified_summary']['profile']['code']['short']['wer'] == 0
     assert [r['arm'] for r in d['rows'][:4]] == list(B.ARMS)
     assert d['rows'][4]['arm'] == 'current_hotwords'
     assert all(s['wer'] == 0 and s['samples'] == 2 for s in d['summary'].values())

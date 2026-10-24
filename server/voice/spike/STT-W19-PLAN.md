@@ -26,7 +26,7 @@ Harness: `server.voice.spike.stt_profile_ab`. Không `--gpu` chỉ pin và in k�
 - 30 câu tổng hợp có sẵn, hai nguồn `tests/fixtures/tts/g2` (coral) và `g2-vieneu` (Ngọc Huyền); không sinh âm mới. Kiểm texts.tsv khớp bộ chuẩn, ghi SHA256 audio/reference/manifest.
 - Bốn arm: current, current_hotwords, short, short_hotwords. Cùng một model large-v3-turbo, float16, beam5, temperature0, ngưỡng hiện tại, hotwords là cờ SttConfig thật. Xoay thứ tự arm theo câu; warmup bỏ khỏi điểm.
 - Prompt rút gọn chỉ danh sách thuật ngữ, không có câu chuẩn: Code `Python, traceback, Git, commit, branch, WebSocket, API.`; Tài liệu `Markdown, Word, PDF, DOCX, heading.`. Hai hồ sơ khác giữ prompt. Chưa sửa profiles/manifest.toml (PO sở hữu).
-- Một vòng = 240 lượt giải mã. Đo WER cộng tổng lỗi/tổng từ; rejected tính hypothesis rỗng. Báo thêm raw WER để phân biệt nhận dạng sai và guard loại cả câu, rejected theo rule, lỗi branch/heading/pdf/traceback/websocket/word. JSON chỉ mã/chỉ số/hash, không lưu chữ nghe được.
+- Một vòng = 240 lượt chấm điểm + 1 warmup không tính điểm (241 lần gọi model). Đo WER cộng tổng lỗi/tổng từ; rejected tính hypothesis rỗng. Báo thêm raw WER để phân biệt nhận dạng sai và guard loại cả câu, rejected theo rule, lỗi branch/heading/pdf/traceback/websocket/word. JSON chỉ mã/chỉ số/hash, không lưu chữ nghe được.
 - Chạy thẳng STT trên âm tổng hợp đầy đủ; không đo VAD/cáp/micro, không chứng minh A4 ≤10% trên owner. Báo riêng theo nguồn/hồ sơ trước khi đề xuất đổi mặc định. Không hạ guard để làm đẹp WER.
 
 Lệnh sau slot lead:
