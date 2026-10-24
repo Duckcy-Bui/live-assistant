@@ -821,3 +821,4 @@
 - 10-24 13:14 watchdog: A3 chờ owner nhập key; A06 nối; po rảnh (chờ A3).
 - 10-24 13:16 cron: A06 nối, pin 67%, 31 °C, lead giữ máy, chờ owner nhập key. voice/frontend rảnh chờ (GPU sau A3, QA dba1bcc). po → mẫu báo cáo A3.
 - 10-24 21:09 owner bận, A3 chưa chạy. App 2b40693 vẫn cài trên A06 (chưa nhập key, chưa GO). Brain b14edca: shared_lock 2 P2 → voice. Chờ owner chốt danh sách việc.
+- 10-24 21:15 A3 run a3-20261024-2114: GO 300đ readback OK (hết hạn 23:14:58), usage-before 99,1116 cents 21:15:12, PC không tiến trình; owner đang đọc 5 câu. Team chạy không cờ sau reboot 21:06 — khởi động lại sau A3.

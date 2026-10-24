@@ -414,3 +414,5 @@
 - 13:10 8c6e3e8 harness tải sửa + doc sự cố/giả thuyết; chờ lead báo xong A3 để chạy lại GPU
 - 13:10 bắt đầu lead 13:10: khoá STT chung cả tiến trình (cờ tắt), nhánh từ main
 - 13:14 b566ee2 khoá STT chung (cờ tắt) gửi lead
+- 21:10 bắt đầu lead 21:09: sửa 2 P2 brain b14edca cho shared_lock (b566ee2)
+- 21:14 4b0cd08 sửa 2 P2 shared_lock (b14edca); báo brain + lead
