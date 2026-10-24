@@ -1,0 +1,24 @@
+{
+  "exit_code": 1,
+  "elapsed_s": 25.218,
+  "blocked_attempts": [
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+  ],
+  "tests": [
+    "server/brain/test_t570_provider_policy.py",
+    "server/brain/test_runner_t570.py",
+    "server/brain/test_t570_entrypoint.py"
+  ],
+  "scope": "CPU fake; no real key/data/socket"
+}

@@ -1,0 +1,63 @@
+F.....FF                                                                 [100%]
+=================================== FAILURES ===================================
+_________ QaPolicy.test_provider_error_does_not_bypass_arm_reservation _________
+
+self = <home.duckcy.work.live-assistant._worktrees.la-qa.tests.fixtures.t570-provider-review.qa_policy.QaPolicy testMethod=test_provider_error_does_not_bypass_arm_reservation>
+
+    async def test_provider_error_does_not_bypass_arm_reservation(self):
+     r,c,_=await self.run_case(providers={1},next_amount=31)
+>    self.assertEqual(c,[1,2]);self.assertEqual(r['stop_reason'],'arm_cap')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: 'experiment_cap' != 'arm_cap'
+E    - experiment_cap
+E    + arm_cap
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:70: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-2' coro=<QaPolicy.test_provider_error_does_not_bypass_arm_reservation() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:69> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.330 seconds
+____________ QaPolicy.test_warmup_provider_with_ack_error_must_stop ____________
+
+self = <home.duckcy.work.live-assistant._worktrees.la-qa.tests.fixtures.t570-provider-review.qa_policy.QaPolicy testMethod=test_warmup_provider_with_ack_error_must_stop>
+
+    async def test_warmup_provider_with_ack_error_must_stop(self):
+     r,c,_=await self.run_case(warmup=True,providers={1},report_guard='ack_callback_errors')
+>    self.assertEqual(c,[1],r['stop_reason']);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: Lists differ: [1, 2] != [1]
+E    
+E    First list contains 1 additional elements.
+E    First extra element 1:
+E    2
+E    
+E    - [1, 2]
+E    + [1] : transport_or_health_error
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:64: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-42' coro=<QaPolicy.test_warmup_provider_with_ack_error_must_stop() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:63> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.309 seconds
+________ QaPolicy.test_warmup_provider_with_connection_error_must_stop _________
+
+self = <home.duckcy.work.live-assistant._worktrees.la-qa.tests.fixtures.t570-provider-review.qa_policy.QaPolicy testMethod=test_warmup_provider_with_connection_error_must_stop>
+
+    async def test_warmup_provider_with_connection_error_must_stop(self):
+     r,c,_=await self.run_case(warmup=True,providers={1},report_guard='connection_closed_early')
+>    self.assertEqual(c,[1],r['stop_reason']);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: Lists differ: [1, 2] != [1]
+E    
+E    First list contains 1 additional elements.
+E    First extra element 1:
+E    2
+E    
+E    - [1, 2]
+E    + [1] : transport_or_health_error
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:67: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-49' coro=<QaPolicy.test_warmup_provider_with_connection_error_must_stop() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:66> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.317 seconds
+=========================== short test summary info ============================
+FAILED ::QaPolicy::test_provider_error_does_not_bypass_arm_reservation - Asse...
+FAILED ::QaPolicy::test_warmup_provider_with_ack_error_must_stop - AssertionE...
+FAILED ::QaPolicy::test_warmup_provider_with_connection_error_must_stop - Ass...
+3 failed, 5 passed in 2.98s
+{"exit_code": 1, "elapsed_s": 3.095, "blocked_attempts": [], "tests": ["/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py"], "scope": "CPU fake; no real key/data/socket"}

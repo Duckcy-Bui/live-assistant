@@ -1,0 +1,14 @@
+
+==================================== ERRORS ====================================
+_________ ERROR collecting fixtures/t570-provider-review/qa_policy.py __________
+ImportError while importing test module '/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py:5: in <module>
+    from server.brain.t570_provider_policy import ProviderFailures
+E   ModuleNotFoundError: No module named 'server.brain.t570_provider_policy'
+=========================== short test summary info ============================
+ERROR ../../home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.18s
+{"exit_code": 2, "elapsed_s": 0.279, "blocked_attempts": [], "tests": ["/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/qa_policy.py"], "scope": "CPU fake; no real key/data/socket"}

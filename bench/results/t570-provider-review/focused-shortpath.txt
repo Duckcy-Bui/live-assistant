@@ -1,0 +1,393 @@
+.............................................FF..FF.F.FFF...F..FFF                               [100%]
+=================================== FAILURES ===================================
+_______ EntryTests.test_close_failure_keeps_slot_and_reports_unconfirmed _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-275' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.267 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-276' coro=<EntryTests.test_close_failure_keeps_slot_and_reports_unconfirmed() running at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:331> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.100 seconds
+_______ EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-280' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.257 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-281' coro=<EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage() running at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:487> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.326 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-281' coro=<EntryTests.test_complete_ws_to_brain_voice_ledger_shutdown_usage() running at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:487> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.218 seconds
+______ EntryTests.test_health_exception_before_server_closes_and_records _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-357' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.299 seconds
+_________ EntryTests.test_health_lost_after_server_blocks_before_usage _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-362' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.301 seconds
+________ EntryTests.test_invalid_pid_has_clear_code_in_startup_journal _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-374' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.304 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-375' coro=<EntryTests.test_invalid_pid_has_clear_code_in_startup_journal() running at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:324> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.105 seconds
+_________ EntryTests.test_not_ready_keeps_slot_without_usage_or_server _________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-384' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.307 seconds
+_______ EntryTests.test_preexisting_reserved_blocks_before_voice_or_get ________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-389' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.305 seconds
+___ EntryTests.test_prepare_exception_records_internal_cleanup_confirmation ____
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-395' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.303 seconds
+____ EntryTests.test_restarting_gets_bounded_wait_then_owned_startup_closes ____
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-414' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.302 seconds
+______________ EntryTests.test_unknown_day_money_kept_in_headroom ______________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-431' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.311 seconds
+_______ EntryTests.test_usage_failure_has_no_second_http_at_finalization _______
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-437' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.300 seconds
+______________ EntryTests.test_worker_failed_even_if_status_ready ______________
+/usr/lib/python3.12/unittest/async_case.py:99: in _callCleanup
+    self._callMaybeAsync(function, *args, **kwargs)
+/usr/lib/python3.12/unittest/async_case.py:117: in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/tempfile.py:1089: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/usr/lib/python3.12/tempfile.py:1069: in _rmtree
+    _rmtree(name, onexc=onexc)
+/usr/lib/python3.12/shutil.py:785: in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+/usr/lib/python3.12/shutil.py:679: in _rmtree_safe_fd
+    dirfd = os.open(entry.name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=topfd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('data', None, 526336)
+
+    def audit(event,args):
+     bad=event in {'socket.connect','socket.bind','socket.getaddrinfo','socket.sendto','socket.sendmsg'}
+     if event=='open' and args and isinstance(args[0],(str,bytes,os.PathLike)):
+      p=Path(os.path.abspath(os.fsdecode(args[0])))
+      bad=bad or any(p==q or p.is_relative_to(q) for q in (Path.home()/'.config/shopaikey',MAIN/'data',MAIN/'server/brain/runtime-data',ROOT/'data',ROOT/'server/brain/runtime-data'))
+>    if bad:blocked.append(event);raise RuntimeError('QA_forbidden_IO')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    RuntimeError: QA_forbidden_IO
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-provider-review/run_cpu.py:11: RuntimeError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-444' coro=<EntryTests.asyncSetUp() done, defined at /tmp/laqa-t570-e856425/server/brain/test_t570_entrypoint.py:157> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.311 seconds
+=========================== short test summary info ============================
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_close_failure_keeps_slot_and_reports_unconfirmed
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_complete_ws_to_brain_voice_ledger_shutdown_usage
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_health_exception_before_server_closes_and_records
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_health_lost_after_server_blocks_before_usage
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_invalid_pid_has_clear_code_in_startup_journal
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_not_ready_keeps_slot_without_usage_or_server
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_preexisting_reserved_blocks_before_voice_or_get
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_prepare_exception_records_internal_cleanup_confirmation
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_restarting_gets_bounded_wait_then_owned_startup_closes
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_unknown_day_money_kept_in_headroom
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_usage_failure_has_no_second_http_at_finalization
+FAILED server/brain/test_t570_entrypoint.py::EntryTests::test_worker_failed_even_if_status_ready
+12 failed, 54 passed, 48 subtests passed in 22.05s
+{"exit_code": 1, "elapsed_s": 22.175, "blocked_attempts": ["open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open", "open"], "tests": ["server/brain/test_t570_provider_policy.py", "server/brain/test_runner_t570.py", "server/brain/test_t570_entrypoint.py"], "scope": "CPU fake; no real key/data/socket"}

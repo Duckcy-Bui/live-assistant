@@ -1,0 +1,23 @@
+{
+  "bench/T5.70-PROVIDER-POLICY-REVIEW.md": "4edc04b556919f5f9bac97cc913ae824bd9e01aebe981010c0f4dce8117a9f1d",
+  "tests/fixtures/t570-provider-review/qa_policy.py": "cb7bc611859e33e1d687f61083dadd0a1c4953f1adcaed7f023b6a6a82b8e433",
+  "tests/fixtures/t570-provider-review/run_cpu.py": "d8395351854d12ddf3294b3a912b0fc6baf7ee95efcbccf3cca191dd9d00f5bc",
+  "bench/results/t570-provider-review/focused-audit.json": "73da40b5a93c7bfb5f19540e143d13865a4bceaf141d0252f6f44f5e1ca87358",
+  "bench/results/t570-provider-review/focused-final-audit.json": "626da0803c2824b8181975c0cb7a9c45e0aee05df8d12fc4e54d8d4a7ba7369c",
+  "bench/results/t570-provider-review/focused-final.txt": "291caa171200932595729818eaf25e058f7723cbaf95ddc1462a9247bdd7637c",
+  "bench/results/t570-provider-review/focused-shortpath-audit.json": "d8561949b611160299fbf1fdf9efbfebd26d4e3bfaa755e185510d902256752e",
+  "bench/results/t570-provider-review/focused-shortpath.txt": "6a8011b452f504158083cff44af10f4a61bd763627fa2714bce612475e3fd31e",
+  "bench/results/t570-provider-review/focused.txt": "f5bc9f9362c0c53725f2ffd45684a6828844c0a5156842a109a1475bc1b00a15",
+  "bench/results/t570-provider-review/qa-8-audit.json": "fdb98ea91b272c354530600ce4ced212bfca82a853624a8c21712d44194538f3",
+  "bench/results/t570-provider-review/qa-8.txt": "60b37bedb59f724ff1337c3937855faaf1f3cedf82fa5ce60657032732876f6f",
+  "bench/results/t570-provider-review/qa-audit.json": "4be52fdbffa97e783014487387cbc9456061eca284a0fd3a4d8f3e6947ebc7a3",
+  "bench/results/t570-provider-review/qa-final-audit.json": "0b0193f3512df426589ebc355a7c68ddeef764da186000b770b6e28bc96a3a6b",
+  "bench/results/t570-provider-review/qa-final-audit8.json": "a3f942e160c2db4a935c3396a109c8e61dd833cb91e8618871926469471f0468",
+  "bench/results/t570-provider-review/qa-final.txt": "39ebcba9800e9c4671882d2139553ad0f00e684209907a63a6091bf276cc399f",
+  "bench/results/t570-provider-review/qa-final8-audit.json": "f4100ec460c886f11588782477775aca05f947df2230afa7be3d21c680df71a7",
+  "bench/results/t570-provider-review/qa-final8-confirmed.txt": "08be1df94633037273580b0504bf558d89951c2647914bfa9315bec5e3b0cb55",
+  "bench/results/t570-provider-review/qa-final8.txt": "016424e162c52342ad6ee3dd9216239f54570e72d8f297337fe0475fd5482a9d",
+  "bench/results/t570-provider-review/qa-shortpath-audit.json": "8f8f2fcf669789b44f6793514e56f6ac00a6327e1cfd88bfa86a01e07b396c68",
+  "bench/results/t570-provider-review/qa-shortpath.txt": "d1f1f6887ddb4c9661b05718d936113ad98a00a43604e5173b970ccc56931231",
+  "bench/results/t570-provider-review/qa.txt": "aa5975501ba8cb83f213eb38cab94cbca6245853c1dc4558d7ba9571766531e6"
+}
