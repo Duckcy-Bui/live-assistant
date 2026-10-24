@@ -1,0 +1,27 @@
+{
+  "candidate": "f9f831756e5155d5fa828013508c854bf0ca0ae7",
+  "base": "fe47be7f957ec256ea3f5cea601e09aae7e078eb",
+  "sha256": {
+    "server/brain/t570_budget.py": "8f3d00ea79ca45b2c2b8aad6ffb9f545aa2c3c3925308ba15510c4866cf2afc2",
+    "server/brain/t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+    "server/brain/probe_t540.py": "d981fda39c9a65fd4c9d62394a9d21dd4a02ffe51673843465878eea1ebae06c",
+    "server/brain/runner_t570.py": "1d9f77f87273cb67fdebe1968c26f1488f40975098660dd5bade2d0b1bce2a52",
+    "server/brain/t570_parent.py": "46109af93aedd3ff947fcf40362c689136dd833bfe2b5f76a1ed6299638bd8f5",
+    "server/voice/reviews/usage_settle_review_probe.py": "6410ec1f50ba056a34b8f307dd68cd54c0a1ce9a6c2d92499263e324ce197551",
+    "server/voice/reviews/usage_settle_review_evidence.json": "d2a13881edd330adbe4c212f0c6739b9162eb83b6bee0e3c4114805ce909432c"
+  },
+  "candidate_suite": {
+    "passed": 172,
+    "subtests_passed": 199,
+    "seconds": 41.79,
+    "blocked_attempts": [],
+    "exit_code": 0
+  },
+  "independent_probes": {
+    "passed": 6,
+    "seconds": 0.24,
+    "blocked_attempts": [],
+    "note": "reproduction assertions include the P2; not candidate acceptance"
+  },
+  "verdict": "CHUA_DAT_P2_headroom_reopened"
+}
