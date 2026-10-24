@@ -426,3 +426,5 @@
 - 2026-10-24T03:25:38+07:00 START review T5.70 feature isolation theo lead03:25, pin5cffcf3 từmain904cc17: parsed/raw RAM override, manifest+SHA, guard trước I/O, config sản phẩm/CLI giữ nguyên. Chỉ CPU không API/GPU/listener/key; checkout QA riêng.
 
 - 2026-10-24T03:28:57+07:00 DONE review T5.70 feature isolation 5cffcf3: 321441880610cea7b1fa91c37b7a9b0ba3e1265d. ĐẠT scope CPU, không blocker. Focused32PASS+35sub/6,92s và3probe QA/1,409s (18effective+6manifest variants); live vẫn false, config sản phẩm không đổi. Chưa GO; sau ghép cần plan/GO mới. Không API/GET/key/GPU/worker/listener/ADB.
+
+- 2026-10-24T10:05:37+07:00 STANDBY sau reboot09:53, theo lead10:05: đã đọc handoff và git status. QA HEAD321441880610cea7b1fa91c37b7a9b0ba3e1265d; tracked không đổi, giữ các thư mục tạm owned. Chưa có việc mới; chờ chủ dự án trả lời5câu và cắm A06. Không khôi phục quyền/lệnh cũ, không test/dịch vụ/API/GPU/adb.

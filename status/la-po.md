@@ -596,3 +596,7 @@
 - 2026-10-24T03:16:08+07:00 — BẮT ĐẦU lead03:15: cập nhật dòng T5.30 TASKS cây chính và after-g2-plan theo cờ tổng đã gộp, mặc định tắt từng phiên/hồ sơ; OBS-A vẫn cần GO riêng. Ghi chú nháp báo cáo sáng, không gửi. Chỉ docs/điều phối, không API/A06/adb/GPU/test runtime.
 
 - 2026-10-24T03:18:29+07:00 — XONG lead03:15: after-g2-plan.md commit7203d9ad82ab5cf91e6a7d879331d4375b85caa5 (+5/−3), ghi T5.30 cờ tổng đã main db223b3/fbcfd74/1b256f1 (1360343/4035975/55213a6), vẫn mặc định tắt tự quan sát theo phiên/nhớ theo hồ sơ; OBS-A40ca UNRUN/cần GO riêng. Đồng bộ dòng T5.86 phụ thuộc đã gộp03:11; quỹ/ngưỡng/thứ tự/đối soát giữ nguyên. TASKS cây chính chỉ ô Trạng thái T5.30 dòng101; báo cáo sáng thêm ghi chú, giữ39dòng/CHƯA GỬI. Đã gửi lead qua Herdr, chưa coi là đã review; file điều phối không commit riêng. Kiểm hash/ancestor/NFC/diff sạch, PO sạch; không code/test runtime/API/GET/A06/adb/GPU,0đ.
+
+- 2026-10-24T10:05:15+07:00 — BẮT ĐẦU đọc lại handoff và kiểm worktree sau reboot theo lead10:05; chưa có việc mới.
+
+- 2026-10-24T10:05:34+07:00 — XONG kiểm sau reboot: đã đọc handoff/status và lead-checks mới; nhánh la-po, worktree sạch. Việc docs03:15 đã hoàn tất tại7203d9a; không khôi phục task/test/GO cũ. Lead đã gửi báo cáo sáng+5câu lúc07:25; chờ chủ dự án trả lời và cắm A06. Giữ chờ assignment mới, không API/GET/A06/adb/GPU/test/server/timer từ lần khôi phục này.
