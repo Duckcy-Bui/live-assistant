@@ -92,6 +92,26 @@ class RunSlot:
         os.close(self.fd)
         self.fd = None
 
+    def release_probe(self, *, cleanup):
+        """Lead12:10: T5.40 tự trả sau khi không còn I/O/pending, kể cả run lỗi.
+
+        Không chứng minh đối soát/shop đã hết tiền trễ. T5.70 giữ luật release cũ.
+        """
+        self.require(same_day=False)
+        if self.record['task']!='T5.40':
+            raise ValueError('slot_probe_task_required')
+        if (cleanup.get('provider_closed') is not True or
+                cleanup.get('engine_pending') is not False or
+                cleanup.get('pending_ids')!=[] or
+                type(cleanup.get('reserved_count')) is not int or cleanup['reserved_count']!=0):
+            raise ValueError('slot_probe_cleanup_unverified')
+        os.unlink(self.path)
+        parent=os.open(self.path.parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(parent)
+        finally:os.close(parent)
+        os.close(self.fd)
+        self.fd=None
+
     def abandon_handle(self):
         """Đóng FD nhưng GIỮ file: lỗi/crash không giải phóng slot cho run khác."""
         if self.fd is not None:

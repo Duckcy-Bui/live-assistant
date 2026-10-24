@@ -67,7 +67,11 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([r['attempt']['usage']['cache_read_tokens'] for r in result['rows']],[0,512,512])
         self.assertEqual(Decimal(result['ledger_vnd']),Decimal(result['shop_delta_vnd']))
         self.assertLess(sum(map(Decimal,result['reserve_each_vnd'])),60)
-        with self.assertRaises(FileExistsError):await self.run_probe(shop)
+        before=(self.root/'result.json').read_bytes()
+        repeated=await self.run_probe(shop)
+        self.assertEqual(repeated['state'],'runner_error')
+        self.assertTrue(repeated['slot_released'])
+        self.assertEqual((self.root/'result.json').read_bytes(),before)
         self.assertEqual(len(shop.posts),3)
     async def test_http503_stops_after_one_and_does_not_retry(self):
         shop=Shop(fail=True);result=await self.run_probe(shop)
@@ -112,9 +116,9 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(shop.posts),1)
         self.assertEqual(result['state'],'blocked_finalization')
         self.assertEqual(len(self.ledger.snapshot(day='2026-10-24')['requests']),1)
-        self.assertTrue((self.root/'api-slot').exists())
+        self.assertFalse((self.root/'api-slot').exists())
 
-    async def test_schedule_absolute_after_clean_shutdown_keeps_slot(self):
+    async def test_schedule_absolute_after_clean_shutdown_releases_slot(self):
         clock=[100.0];sleeps=[]
         async def sleep(delay):sleeps.append(delay);clock[0]+=delay
         result=await self.run_probe(Shop(),sleep=sleep,monotonic=lambda:clock[0])
@@ -124,8 +128,8 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(final['shutdown']['provider_closed'])
         self.assertTrue(final['eligible_for_reconciliation_review'])
         self.assertIsNone(final['billing_window_complete'])
-        self.assertFalse(result['slot_released'])
-        self.assertTrue((self.root/'api-slot').exists())
+        self.assertTrue(result['slot_released'])
+        self.assertFalse((self.root/'api-slot').exists())
 
     async def test_usage_error_no_retry_or_second_post(self):
         shop=Shop();gets=[]
@@ -137,7 +141,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         result=await self.run_probe(wire)
         self.assertEqual(len(shop.posts),1);self.assertEqual(len(gets),2)
         self.assertEqual(result['state'],'blocked_finalization')
-        self.assertTrue((self.root/'api-slot').exists())
+        self.assertFalse((self.root/'api-slot').exists())
 
     async def test_shop_excess_stops_even_when_ledger_under_cap(self):
         shop=Shop()
@@ -159,7 +163,10 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             if req.method=='POST':key.write_text('fixture-two')
             return response
         with patch.dict(os.environ,{'HOME':str(home)}):
-            result=await self.run_probe(wire,key_reader=None)
+            from server.brain.t570_usage import PinnedKey
+            from types import SimpleNamespace
+            reader=PinnedKey(SimpleNamespace(require=lambda:None))
+            result=await self.run_probe(wire,key_reader=reader)
         self.assertEqual(len(shop.posts),1)
         self.assertEqual(result['state'],'blocked_finalization')
         raw=(self.root/'result.json').read_text()
@@ -196,10 +203,12 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         task=asyncio.create_task(self.run_probe(wire))
         await asyncio.wait_for(reading.wait(),3)
         task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
+        task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
+        self.assertTrue((self.root/'api-slot').exists())
         self.assertFalse(task.done());self.assertFalse(closed);self.assertEqual(len(gets),1)
         eof.set();result=await asyncio.wait_for(task,3)
         self.assertEqual(len(shop.posts),1);self.assertTrue(closed)
-        self.assertTrue((self.root/'api-slot').exists())
+        self.assertFalse((self.root/'api-slot').exists())
         self.assertNotEqual(result['state'],'complete')
 
     async def test_usage_baseline_failure_has_no_post_and_no_key_in_error(self):
@@ -213,7 +222,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(shop.posts),0);self.assertEqual(len(gets),1)
         self.assertEqual(result['state'],'runner_error')
         self.assertNotIn('fixture-secret-in-error',(self.root/'result.json').read_text())
-        self.assertTrue((self.root/'api-slot').exists())
+        self.assertFalse((self.root/'api-slot').exists())
 
     async def test_probe_slot_cannot_use_t570_release_and_does_not_reserve_port(self):
         from server.brain.t570_slot import RunSlot

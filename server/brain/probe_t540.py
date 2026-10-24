@@ -19,6 +19,9 @@ from .credentials import model_key_path
 from .engine import BrainEngine
 from .ledger import BudgetLedger
 from . import t540_guards as guards
+from .t540_approval import ProbeApprovalFile
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from .t570_slot import RunSlot
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 from .t570_budget import ExperimentBudget
@@ -69,14 +72,25 @@ def build_plan(root=MAIN):
 
 async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                   output=OUT,fence=FENCE,transport=None,key_reader=None,ledger=None,
-                  sleep=asyncio.sleep,slot_path=None,clean_before=False,monotonic=None):
+                  sleep=asyncio.sleep,slot_path=None,clean_before=False,monotonic=None,approval=None):
     # Không có đường live vô tình mở từ --run hoặc import. MockTransport không I/O thật.
     if not isinstance(transport,httpx.MockTransport) and not guards.LIVE_PROBE_ENABLED:
         raise ValueError('live_probe_closed_pending_review_GO')
+    fixture=isinstance(transport,httpx.MockTransport)
+    if fixture and not callable(key_reader):
+        raise ValueError('fixture_key_reader_required')
+    if not fixture and (not isinstance(approval,ProbeApprovalFile) or key_reader is not None):
+        raise ValueError('live_probe_GO_file_required')
+    if not fixture and approval.main_root.resolve()!=Path(cfg.main_root).resolve():
+        raise ValueError('GO_authority_root_mismatch')
     cap=Decimal(str(max_run_vnd))
     if (not isinstance(go_ref,str) or not go_ref.strip() or not cap.is_finite() or not 0<cap<=60
             or expected_plan!=plan.get('plan_sha256')):
         raise ValueError('GO_or_plan_or_cap_mismatch')
+    day=ledger.day if ledger is not None else lambda:datetime.now(ZoneInfo('Asia/Bangkok')).date().isoformat()
+    if approval is not None:
+        if not isinstance(approval,ProbeApprovalFile):raise ValueError('GO_file_required')
+        approval.verify(plan,day(),max_run_vnd=cap,go_ref=go_ref)
     guards.verify_plan(plan,images,cfg)
     if (plan['model']!=MODEL or plan['max_tokens']!=60 or plan['requests']!=3
             or [r['case'] for r in plan['rows']]!=['D02','D02','D03']
@@ -88,13 +102,17 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
     slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,port=None,task='T5.40',
         ledger_day=ledger.day(),clean_before=clean_before is True and pending==0,
         daily_remaining_vnd=remaining,max_run_vnd=cap)
+    if approval is not None:
+        slot.guard=lambda:approval.verify(plan,ledger.day(),max_run_vnd=cap,go_ref=go_ref)
     # Không ghi key/stamp; cùng reader cho POST và GET. Đổi ngày/file/slot chặn trước I/O mới.
-    reader=key_reader or PinnedKey(slot)
+    reader=key_reader if key_reader is not None else PinnedKey(slot)
     budget=ExperimentBudget(ledger,run_cap=cap,arm_cap=cap)
     budget.admission_guard=slot.require
     gate=budget.arm('A')
     report={'task':'T5.40','plan':plan,'go_ref':go_ref,'state':'preflight','started_at':now(),
-            'post_count':0,'rows':[],'max_run_vnd':str(cap),'slot_released':False}
+            'post_count':0,'rows':[],'max_run_vnd':str(cap),'slot_released':False,
+            'approval_sha256':approval.sha256 if approval is not None else None,
+            'offline_fixture':fixture}
     engine=None;current=None;client=None;journal=None
     clock=monotonic or asyncio.get_running_loop().time
     async def on_request(req):
@@ -169,50 +187,78 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
     except Exception as exc:
         budget.stop('runner_error');report['state']='runner_error';report['error_type']=type(exc).__name__
     finally:
-        # L-36: kể cả lỗi usage/đổi ngày/huỷ caller, drain pump trước đóng client.
-        if engine is not None:
-            await engine.wait_drained()
-            await engine.aclose()
-        if client is not None:await client.aclose()
-        shutdown_at=clock()
-        async def stop_new():pass  # Không còn vòng mở request sau khối trên.
-        async def shutdown():return {'stopped':True,'provider_closed':True}
-        async def drain():
-            rows=ledger.cost_snapshot(budget.owners)['requests']
-            return dict(pending_ids=[k for k,v in rows.items() if v['status']=='reserved'],
-                reserved_count=guards.ledger_admission(ledger)[0],
-                reserved_vnd=sum(float(v['vnd']) for v in rows.values() if v['status']=='reserved'),
-                engine_pending=bool(engine and engine.pending))
-        async def wait_until(offset):await sleep(max(0,shutdown_at+offset-clock()))
-        if journal is not None:
-            if budget.shop_baseline is not None:
-                finalizer=RunFinalizer(budget=budget,driver=SimpleNamespace(drain=drain),
-                    controller=SimpleNamespace(stop_new_turns=stop_new,shutdown=shutdown),usage=usage,
-                    wait_until=wait_until,save=journal.save,key_path=KEY_PATH,
-                    credit_to_vnd=cfg.cost['credit_to_vnd'],offsets=plan['settle_s'])
-                await finalizer.finish(report)
-                final=report['financial_finalization']
-                for k in ('shop_delta_vnd','ledger_vnd'):report[k]=final.get(k)
-                if final['state']!='SNAPSHOTS_COMPLETE':report['state']='blocked_finalization'
-                elif report['state']=='complete' and not final['eligible_for_reconciliation_review']:
-                    report['state']='stopped_finalization_gate'
-            report['ended_at']=now();journal.save()
-        slot.abandon_handle()  # File GIỮ, kể cả thành công; lead mới được trả slot.
+        async def cleanup():
+            # L-36: pump phải xong trước đóng HTTP. Hủy caller không hủy cleanup.
+            provider_closed=False
+            try:
+                if engine is not None:
+                    await engine.wait_drained()
+                    await engine.aclose()
+                if client is not None:await client.aclose()
+                provider_closed=client is None or client.is_closed
+                shutdown_at=clock()
+                async def stop_new():pass  # Vòng POST đã kết thúc.
+                async def shutdown():return {'stopped':provider_closed,'provider_closed':provider_closed}
+                async def drain():
+                    rows=ledger.cost_snapshot(budget.owners)['requests']
+                    return dict(pending_ids=[k for k,v in rows.items() if v['status']=='reserved'],
+                        reserved_count=guards.ledger_admission(ledger)[0],
+                        reserved_vnd=sum(float(v['vnd']) for v in rows.values() if v['status']=='reserved'),
+                        engine_pending=bool(engine and engine.pending))
+                async def wait_until(offset):await sleep(max(0,shutdown_at+offset-clock()))
+                if journal is not None and budget.shop_baseline is not None:
+                    finalizer=RunFinalizer(budget=budget,driver=SimpleNamespace(drain=drain),
+                        controller=SimpleNamespace(stop_new_turns=stop_new,shutdown=shutdown),usage=usage,
+                        wait_until=wait_until,save=journal.save,key_path=KEY_PATH,
+                        credit_to_vnd=cfg.cost['credit_to_vnd'],offsets=plan['settle_s'])
+                    await finalizer.finish(report)
+                    final=report['financial_finalization']
+                    for k in ('shop_delta_vnd','ledger_vnd'):report[k]=final.get(k)
+                    if final['state']!='SNAPSHOTS_COMPLETE':report['state']='blocked_finalization'
+                    elif report['state']=='complete' and not final['eligible_for_reconciliation_review']:
+                        report['state']='stopped_finalization_gate'
+                # Cleanup != đối soát: unknown/usage lỗi giữ trạng thái, nhưng không còn I/O
+                # thì có thể trả slot. Reserved/pump còn sống hoặc slot đổi thì giữ file.
+                report['cleanup']={**await drain(),'provider_closed':provider_closed}
+                if journal is not None:journal.save()  # Bằng chứng bền trước unlink slot.
+                slot.release_probe(cleanup=report['cleanup'])
+                report['slot_released']=True
+            except BaseException as exc:
+                report['cleanup_error_type']=type(exc).__name__
+                report['state']='blocked_cleanup'
+            finally:
+                slot.abandon_handle()
+                report['ended_at']=now()
+                if journal is not None:journal.save()
+        finishing=asyncio.create_task(cleanup())
+        while True:
+            try:
+                await asyncio.shield(finishing)
+                break
+            except asyncio.CancelledError:
+                budget.stop('cancelled')
+                report['cancelled_during_cleanup']=True
+                # Không mở POST mới; giữ slot tới khi chính cleanup hoàn tất.
     return report
 
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run',action='store_true');p.add_argument('--go-ref',default='')
     p.add_argument('--expected-plan',default='');p.add_argument('--max-run-vnd',default='60')
-    args=p.parse_args()
+    p.add_argument('--go-file',type=Path);p.add_argument('--go-sha256')
+    p.add_argument('--clean-before',action='store_true')
+    args=p.parse_args(argv)
     if args.run and not guards.LIVE_PROBE_ENABLED:
         raise SystemExit('live_probe_closed_pending_review_GO')
+    if args.run and (not args.go_file or not args.go_sha256 or not args.clean_before):
+        raise SystemExit('GO_file_hash_and_clean_before_required')
     plan,images,cfg=build_plan()
     if not args.run:
         print(json.dumps(plan,ensure_ascii=False,indent=2));return
     result=asyncio.run(execute(plan,images,cfg,go_ref=args.go_ref,expected_plan=args.expected_plan,
-                              max_run_vnd=args.max_run_vnd))
-    print(json.dumps({k:result.get(k) for k in ('state','post_count','shop_delta_vnd','ledger_vnd','error_type')}))
+                              max_run_vnd=args.max_run_vnd,clean_before=args.clean_before,
+                              approval=ProbeApprovalFile(args.go_file,args.go_sha256,Path(cfg.main_root))))
+    print(json.dumps({k:result.get(k) for k in ('state','post_count','shop_delta_vnd','ledger_vnd','error_type','slot_released','cleanup_error_type')}))
 
 if __name__=='__main__':main()

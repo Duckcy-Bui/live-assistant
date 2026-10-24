@@ -40,6 +40,10 @@ class ApprovalFile:
     main_root: Path
 
     def verify(self, plan, day):
+        return validate_approval(self.read_document('T5.70'), plan, day)
+
+    def read_document(self, task):
+        if task not in {'T5.70','T5.40'}:raise ValueError('GO_task_invalid')
         root=self.main_root.resolve()
         path=self.path.absolute()
         if not path.resolve().is_relative_to(root) or not re.fullmatch('[0-9a-f]{64}',self.sha256):
@@ -58,10 +62,10 @@ class ApprovalFile:
             finally:os.close(fd)
             publication=(root/'status/lead-checks.md').read_text()
             lines={line.strip() for line in publication.splitlines()}
-            if ('T5.70 GO-SHA256: '+self.sha256 not in lines or
-                    'T5.70 REVOKE-SHA256: '+self.sha256 in lines):
+            if (task+' GO-SHA256: '+self.sha256 not in lines or
+                    task+' REVOKE-SHA256: '+self.sha256 in lines):
                 raise ValueError('GO_not_published_or_revoked')
             document=json.loads(raw,object_pairs_hook=unique_object)
-            return validate_approval(document,plan,day)
+            return document
         except (OSError,UnicodeError,json.JSONDecodeError):
             raise ValueError('GO_unavailable_or_invalid') from None

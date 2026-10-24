@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-24T12:20:27+07:00",
+  "base": "c6ddb711b27555321cb6865815803603cb0d334a",
+  "scope": "CPU fixture only; no API/GPU/adb/listener/key access",
+  "tests": 74,
+  "subtests": 87,
+  "elapsed_s": 6.22,
+  "output": "..........................................................................                                                        [100%]\n74 passed, 87 subtests passed in 6.22s\n",
+  "log_sha256": "c8e95a4b09622d6e4283148bc0b656e5498d0159909340aa135227724605c872",
+  "audit_source": "import sys,os\nfrom pathlib import Path\nforbidden={str(Path.home()/'.config/shopaikey'/name) for name in ('key','live-assistant.key','live-assistant-brain.key')}\ndef audit(event,args):\n    if event=='open' and isinstance(args[0],(str,bytes,os.PathLike)) and os.path.abspath(os.fsdecode(args[0])) in forbidden:\n        raise AssertionError('Real key access forbidden')\n    if event in ('socket.connect','socket.bind','socket.sendto','socket.getaddrinfo'):\n        raise AssertionError('Real socket I/O forbidden')\nsys.addaudithook(audit)\nimport pytest\nraise SystemExit(pytest.main(['-q','-p','no:cacheprovider',*sys.argv[1:]]))\n",
+  "audit_sha256": "cd1576e6742786de6bcbae23eaaf19fa435aeba5ac6a9ecc76840abaec25b51d",
+  "files_sha256": {
+    "probe_t540.py": "c7b6bd08c98d7b1f0edffc57487319fb84caeb42f18426c573b86fb321bb679b",
+    "t540_approval.py": "b96d1057640bd7ef1d5e3bc597d00aeaffbea654e54927ab7fe04b45ca3a6657",
+    "t570_approval.py": "3b7103eb05e7f7299e35beddf57e5c2774fabde5aee20f78f728f85d1871a8fe",
+    "t570_slot.py": "04865c97bf354911efe306fda4d48d526f8c63d41a2187c7e68df12d61875703",
+    "test_probe_t540.py": "6b219a9e3babac6958c787498f8f3dda529098c6610c731f3430145622a52e16",
+    "test_t540_approval.py": "bfd4b51061c36f10e7aedbd7e0cd979ef02c81dcb64f41738658cf7fa5522459"
+  },
+  "LIVE_PROBE_ENABLED": false
+}
