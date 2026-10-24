@@ -76,3 +76,17 @@ Brain test emit gọi trực tiếp `_Phien` với gui giả/caplog, không mở
 Không chạy owner test_usb_stt loopback/full556, không chạy harness `--gpu`.
 Không nghiệm thu WER≤10%, tiếng owner/cáp/VAD, GPU lock hoặc lỗi W19 lịch sử.
 Các đề xuất prompt chưa được chọn làm mặc định; lần đoGPU vẫn theo slot lead.
+
+## Bổ sung: hai điểm thấp đã khép ở 542323a
+
+Pin `542323a55fcf3a55ce08f1cdce9f22891affa4db`: đọc diff, không chạy model/GPU.
+Harness thêm stratified_summary theo source/profile, cùng phép cộng lỗi/từ;
+scored/warmup/total ghi riêng. Test fake có assertion mới, số4PASS là voice
+báo, reviewer không chạy lại. Tự đọc artifact gốc và JSON dẫn xuất: SHA gốc
+`753435fba067fdc2b3dde7014399f1dd3f8ce6706ff6297ebf5b348dd9d30506` khớp;
+24 ô source/profile ×arm khớp số mẫu, tổng từ, lỗi và WER khi cộng lại từ rows.
+240 scored,1 warmup,241 tổng được ghi rõ. Khép hai lưu ý thấp mức source và
+đối chiếu artifact; không nhận GPU của voice thành runtime của reviewer, không
+suy nguyên nhân W19 owner hoặc thay prompt/cờ. Bộ đếm dựa trên decode hoàn tất;
+run lỗi phải đọc complete/error, không dùng tổng đó chứng minh mọi call thử đều
+đã được đếm.
