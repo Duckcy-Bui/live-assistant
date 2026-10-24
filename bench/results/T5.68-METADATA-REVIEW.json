@@ -1,0 +1,24 @@
+{
+  "candidate": "e9b1d15c2a0e1b719b8a794d7be0a43efbbf13c4",
+  "parent": "ef651f8",
+  "checked_at": "2026-10-24T12:14:43+07:00",
+  "tests": {
+    "passed": 90,
+    "subtests": 70,
+    "seconds": 18.09
+  },
+  "qa_probes": {
+    "passed": 3,
+    "errors": 1,
+    "seconds": 0.001
+  },
+  "verdict": "PASS_NORMAL_CPU_WITH_P3_OPEN",
+  "finding": {
+    "severity": "P3",
+    "file": "server/brain/stt_metadata.py",
+    "line": 14,
+    "input": "stt_wait_ms=10**400",
+    "result": "OverflowError"
+  },
+  "live": false
+}
