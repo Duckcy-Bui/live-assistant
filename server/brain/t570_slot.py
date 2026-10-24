@@ -34,7 +34,9 @@ class RunSlot:
             raise ValueError('slot_dedicated_port_required')
         if ledger_day != self.day() or clean_before is not True:
             raise ValueError('slot_day_or_previous_drain')
-        if not 0 < money(max_run_vnd) <= 1500 or money(daily_remaining_vnd) < money(max_run_vnd):
+        # T5.40's separate 60đ GO guard remains unchanged.
+        limit = 2000 if task == 'T5.70' else 1500
+        if not 0 < money(max_run_vnd) <= limit or money(daily_remaining_vnd) < money(max_run_vnd):
             raise ValueError('slot_daily_headroom')
         record = dict(task=task, go_ref=go_ref, plan_sha256=plan_sha256,
                       port=port, day=ledger_day, max_run_vnd=str(money(max_run_vnd)),

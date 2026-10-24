@@ -73,6 +73,7 @@ class ApprovalTests(unittest.TestCase):
     def test_harness_override_never_changes_product_config(self):
         cfg=load_config(ROOT/'config/config.toml');before=deepcopy(cfg.as_dict())
         original_bytes=cfg.path.read_bytes()
+        original_policy=cfg.policy
         effective=harness_config(cfg)
         from server.voice.config import VoiceConfig
         voice=VoiceConfig.from_toml(effective.as_dict())
@@ -80,6 +81,11 @@ class ApprovalTests(unittest.TestCase):
         self.assertIsNone(voice.tts.fallback)
         self.assertFalse(voice.tts.hedge_first_s);self.assertFalse(voice.tts.hedge_rest_s)
         self.assertEqual(cfg.as_dict(),before)
+        self.assertEqual(cfg.policy,original_policy)
+        self.assertFalse(effective.policy.hedge_enabled)
+        self.assertIs(effective.brain['policy']['hedge_enabled'],False)
+        self.assertEqual(effective.session_policy.max_context_chars,cfg.session_policy.max_context_chars)
+        self.assertEqual(effective.session_policy.max_history_turns,cfg.session_policy.max_history_turns)
         self.assertEqual(cfg.path.read_bytes(),original_bytes)
         self.assertTrue(cfg.session_policy.observe);self.assertTrue(cfg.session_policy.memory)
         for name in ('observe','memory','voice_commands'):

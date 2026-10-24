@@ -24,7 +24,7 @@ from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_plan import canonical, digest, verify_pins
 from .t570_slot import RunSlot
-from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE
+from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy_fields, VoiceStartupError, harness_config, HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE, HARNESS_LLM_OVERRIDE
 from .t570_readiness import wait_readiness, ReadinessBlocked
 from .t570_environment import EnvironmentGuard, probe_environment
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
@@ -130,7 +130,18 @@ class WSExperiment:
             raise ValueError('harness_tts_override_not_pinned')
         if canonical(plan.get('harness_feature_override')) != canonical(HARNESS_FEATURE_OVERRIDE):
             raise ValueError('harness_feature_override_not_pinned')
+        if canonical(plan.get('harness_llm_override')) != canonical(HARNESS_LLM_OVERRIDE):
+            raise ValueError('harness_llm_override_not_pinned')
+        history={'mode':'product_unchanged','max_history_turns':self.config.session_policy.max_history_turns,
+                 'max_context_chars':self.config.session_policy.max_context_chars}
+        if canonical(plan.get('history_policy')) != canonical(history):
+            raise ValueError('history_policy_not_pinned')
         effective_config=harness_config(self.config)
+        if (effective_config.policy.hedge_enabled is not False or
+                effective_config.brain.get('policy',{}).get('hedge_enabled') is not False or
+                any(getattr(effective_config.session_policy,n)!=history[n]
+                    for n in ('max_context_chars','max_history_turns'))):
+            raise ValueError('harness_llm_or_history_policy_changed')
         if not self.ports.fixture_mode:
             if list(offsets)!=APPROVED_SETTLE_S or not defer_settle:
                 raise ValueError('live_requires_parent_finalization')

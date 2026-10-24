@@ -20,7 +20,7 @@ def validate_approval(document, plan, day):
     for name in ('max_run_vnd','max_arm_vnd'):
         if isinstance(document.get(name),bool) or money(document.get(name))!=money(plan[name]):
             raise ValueError('GO_cap_mismatch')
-    if not 0 < money(document['max_run_vnd']) <= 1500 or not 0 < money(document['max_arm_vnd']) <= 750:
+    if not 0 < money(document['max_run_vnd']) <= 2000 or not 0 < money(document['max_arm_vnd']) <= 1000:
         raise ValueError('GO_cap_invalid')
     return document
 

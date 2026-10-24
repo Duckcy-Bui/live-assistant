@@ -243,6 +243,26 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                             await self.run_exp(self.ports())
                     self.assertEqual(self.calls,[])
 
+    async def test_hedge_override_and_history_manifest_fail_closed(self):
+        from . import t570_entrypoint as entry
+        original=self.plan
+        for name,value in [('harness_llm_override',None),('harness_llm_override',{'hedge_enabled':True}),
+                           ('harness_llm_override',{'hedge_enabled':0}),('history_policy',{})]:
+            self.plan=deepcopy(original);self.plan[name]=value
+            self.plan['sha256']=digest(canonical({k:v for k,v in self.plan.items() if k!='sha256'}))
+            with self.subTest(name=name,value=value),self.assertRaisesRegex(ValueError,'not_pinned'):
+                await self.run_exp(self.ports())
+            self.assertEqual(self.calls,[])
+        self.plan=original
+        effective=entry.harness_config(self.cfg)
+        brain=deepcopy(effective.brain);brain['policy']['hedge_enabled']=True
+        for bad in (replace(effective,policy=replace(effective.policy,hedge_enabled=True)),
+                    replace(effective,brain=brain),
+                    replace(effective,session_policy=replace(effective.session_policy,max_context_chars=1))):
+            with patch.object(entry,'harness_config',return_value=bad),self.assertRaisesRegex(ValueError,'harness_llm_or_history'):
+                await self.run_exp(self.ports())
+            self.assertEqual(self.calls,[])
+
     async def test_feature_override_missing_or_changed_cannot_be_resealed(self):
         original=self.plan
         for value in (None,{}, {'observe':False,'memory':False,'voice_commands':True},
@@ -448,6 +468,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                          {'observe':False,'memory':False,'voice_commands':False})
         for factory in self.exp.binding.factories.values():
             self.assertIsNone(factory.memory_store)
+            self.assertIs(factory.config.policy.hedge_enabled,False)
+            self.assertEqual(factory.config.session_policy.max_context_chars,self.cfg.session_policy.max_context_chars)
             for name in ('observe','memory','voice_commands'):
                 self.assertIs(getattr(factory.config.session_policy,name),False)
         self.assertEqual(result['financial_finalization']['state'],'SNAPSHOTS_COMPLETE')

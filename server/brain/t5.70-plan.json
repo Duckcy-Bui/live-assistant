@@ -65,6 +65,8 @@
   "record_usage_read_write_per_attempt": true,
   "record_arm_readiness_warmup_and_timestamps": true,
   "hedge_after_s": 3.9,
+  "harness_hedge_enabled": false,
+  "history_policy": "product_unchanged",
   "speculative_cap_vnd": 40,
   "scored_turns_per_arm": 30,
   "preludes_per_arm": 4,
@@ -72,11 +74,11 @@
     "A",
     "B"
   ],
-  "requests_not_fixed": "LLM hedge/drafts/TTS count at reserve, no retries",
-  "proposed_run_cap_vnd": 1500,
-  "proposed_arm_cap_vnd": 750,
+  "requests_not_fixed": "LLM drafts count at reserve; hedge OFF both arms, VieNeu only, no retries",
+  "proposed_run_cap_vnd": 2000,
+  "proposed_arm_cap_vnd": 1000,
   "optional_cache_probe_cap_vnd": 60,
-  "proposed_combined_cap_vnd": 1560,
+  "proposed_combined_cap_vnd": 2060,
   "I_baseline_rough_vnd_per_arm": 316.003675,
   "pairs": [
     {

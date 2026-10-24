@@ -46,7 +46,8 @@ def test_schedule_counts_money_scope_and_no_fake_history(result):
     assert {k:sum(r['kind']==k for r in rows) for k in ('warmup','prelude','scored')}==dict(warmup=1,prelude=8,scored=60)
     assert [r['ordinal'] for r in rows]==list(range(1,70))
     assert result['fixed_post_count'] is False
-    assert result['max_run_vnd']==1500 and result['max_arm_vnd']==750
+    assert result['max_run_vnd']==2000 and result['max_arm_vnd']==1000
+    assert result['hedge_enabled'] is False and result['attempts_per_draft_max']==1
     assert result['sha256']==digest(canonical({k:v for k,v in result.items() if k!='sha256'}))
     assert sum(r['history_actual_sha256'] is None for r in rows)==8
     assert all(r['max_tokens']==240 for r in rows)
@@ -110,7 +111,7 @@ def test_cli_prepare_pins_preflight_without_go_or_live_io(inputs):
         folder=Path(td);dest=folder/'plan.json'
         args=['--prepare','--root',str(ROOT),'--pricing',str(ROOT/'server/brain/t540-results/20261025-001115/pricing.raw.json'),
               '--plan',str(dest),'--output',str(folder/'result'),'--fence',str(folder/'fence'),
-              '--max-run-vnd','1500','--max-arm-vnd','750']
+              '--max-run-vnd','2000','--max-arm-vnd','1000']
         with patch('httpx.AsyncClient',side_effect=AssertionError('HTTP')), \
              patch('server.brain.t570_usage.PinnedKey',side_effect=AssertionError('key')):
             assert cli.main(args)==0

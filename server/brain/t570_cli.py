@@ -114,7 +114,7 @@ def main(argv=None):
     args=parser().parse_args(argv)
     if not args.prepare and not entry.LIVE_ENTRYPOINT_ENABLED:
         raise ValueError('live_entrypoint_closed_pending_review_GO')
-    if not 0<args.max_run_vnd<=1500 or not 0<args.max_arm_vnd<=750:
+    if not 0<args.max_run_vnd<=2000 or not 0<args.max_arm_vnd<=1000:
         raise ValueError('experiment_cap_invalid')
     if args.prepare:
         if not args.output or not args.fence:raise ValueError('output_fence_required')

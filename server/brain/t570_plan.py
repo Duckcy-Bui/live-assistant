@@ -65,6 +65,9 @@ def build_plan(root):
     root = Path(root).resolve()
     spec = json.loads((HERE / 't5.70-plan.json').read_text())
     cfg = load_config(root / 'config/config.toml')
+    if (spec.get('harness_hedge_enabled') is not False or spec.get('history_policy')!='product_unchanged' or
+            spec.get('proposed_run_cap_vnd')!=2000 or spec.get('proposed_arm_cap_vnd')!=1000):
+        raise ValueError('harness_policy_changed')
     if (cfg.policy.light_model != spec['model'] or cfg.policy.light_hedge_model != spec['model'] or
             cfg.policy.max_output_tokens != 240 or cfg.policy.light_hedge_after_s != 3.9 or
             cfg.session_policy.speculative_cap_vnd != 40 or cfg.brain.get('cache_system_prompt', False) or
@@ -123,17 +126,20 @@ def build_plan(root):
         'docs/spec/t4.101-i-review.md'], text=True).strip()
     if rubric_blob != spec['rubric']['git_blob']:
         raise ValueError('rubric_changed_needs_review')
-    from .t570_startup import HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE
+    from .t570_startup import HARNESS_TTS_OVERRIDE, HARNESS_FEATURE_OVERRIDE, HARNESS_LLM_OVERRIDE
     warmup = {**next(p for p in pairs if p['case_id']=='D02'),
               'pair':-1,'mode':'key','prelude':False,'arm':'A','scored':False}
     plan = {'schema_version': 1, 'task': 'T5.70', 'status': 'offline_preparation_not_GO',
             'measurement_revision': subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip(),
             'pins': pins, 'jpeg_pins': jpeg_pins,
             'source_plan_sha256': digest((HERE / 't5.70-plan.json').read_bytes()),
-            'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 1500, 'max_arm_vnd': 750,
+            'prompt_B_sha256': B_SHA, 'pairs': pairs, 'max_run_vnd': 2000, 'max_arm_vnd': 1000,
             'first_clause_min_chars': 25, 'first_clause_any_comma': False,
             'harness_tts_override':dict(HARNESS_TTS_OVERRIDE),
             'harness_feature_override':dict(HARNESS_FEATURE_OVERRIDE),
+            'harness_llm_override':dict(HARNESS_LLM_OVERRIDE),
+            'history_policy':{'mode':'product_unchanged','max_history_turns':cfg.session_policy.max_history_turns,
+                              'max_context_chars':cfg.session_policy.max_context_chars},
             'warmup':warmup, 'readiness_policy':{'ready_timeout_s':180,'restart_timeout_s':30,'poll_s':1},
             'jpeg_quality': 90, 'audio_source': 'coral',
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}

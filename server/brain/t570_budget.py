@@ -32,10 +32,10 @@ def observe_usage(budget, value):
 
 
 class ExperimentBudget:
-    def __init__(self, ledger, *, run_cap=1500, arm_cap=750):
+    def __init__(self, ledger, *, run_cap=2000, arm_cap=1000):
         self.ledger = ledger
         self.run_cap, self.arm_cap = money(run_cap), money(arm_cap)
-        if not 0 < self.run_cap <= 1500 or not 0 < self.arm_cap <= 750:
+        if not 0 < self.run_cap <= 2000 or not 0 < self.arm_cap <= 1000:
             raise ValueError('invalid_experiment_cap')
         self.day = ledger.day()
         self.reason = None

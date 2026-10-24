@@ -3,6 +3,8 @@ import asyncio
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+HARNESS_LLM_OVERRIDE = {'hedge_enabled':False}
+
 HARNESS_FEATURE_OVERRIDE = {'observe':False,'memory':False,'voice_commands':False}
 
 HARNESS_TTS_OVERRIDE = {'engine':'vieneu_local','fallback':None,
@@ -20,8 +22,8 @@ def harness_config(config):
     tts.update(hedge_first_s=[],hedge_rest_s=[],chain=[copy.deepcopy(local[0])])
     tts['chain'][0].update(fallback=None,hedge_first_s=[],hedge_rest_s=[])
     brain = copy.deepcopy(config.brain)
-    brain['policy'] = {**brain.get('policy', {}), **HARNESS_FEATURE_OVERRIDE}
-    return replace(config,tts=tts,brain=brain,
+    brain['policy'] = {**brain.get('policy', {}), **HARNESS_FEATURE_OVERRIDE, **HARNESS_LLM_OVERRIDE}
+    return replace(config,tts=tts,brain=brain,policy=replace(config.policy,**HARNESS_LLM_OVERRIDE),
                    session_policy=replace(config.session_policy,**HARNESS_FEATURE_OVERRIDE))
 
 

@@ -91,6 +91,10 @@ def history_interval(config, profile, has_prelude):
 
 
 async def build_preflight(config, plan, catalogs, pricing_raw):
+    from .t570_startup import HARNESS_LLM_OVERRIDE, harness_config
+    if canonical(plan.get('harness_llm_override')) != canonical(HARNESS_LLM_OVERRIDE):
+        raise ValueError('harness_llm_override_not_pinned')
+    config=harness_config(config)
     pricing=json.loads(pricing_raw)
     prices=price_fields(config,pricing_raw,pricing)
     models={config.policy.light_model,config.policy.light_hedge_model}
@@ -133,11 +137,12 @@ async def build_preflight(config, plan, catalogs, pricing_raw):
                        for name in ('t570_preflight.py','session.py','usage_estimation.py','costs.py')},
         **prices,rows=rows,totals_by_arm=totals,
         max_run_vnd=plan['max_run_vnd'],max_arm_vnd=plan['max_arm_vnd'],
-        fixed_post_count=False,attempts_per_draft_max=2,max_drafts=config.session_policy.max_drafts,
+        fixed_post_count=False,hedge_enabled=False,attempts_per_draft_max=1,
+        hedge_columns_basis='counterfactual_only_not_executed',max_drafts=config.session_policy.max_drafts,
         assumptions=['STT equals pinned fixture question; runtime transcripts can differ',
             '69 turns including 8 preludes and 1 warmup, not 69 guaranteed POSTs',
             'History bounds are not measured usage or actual answer',
-            'Speculation/revisions and hedge can exhaust budget; no promise all turns fit',
+            'Speculation/revisions can exhaust budget; hedge OFF both arms; no promise all turns fit',
             'Reserve uses max(input,cacheRead,cacheWrite), no assumed cache hit',
             'Monotonic exposure, arm and daily admission remain authoritative'])
     report['sha256']=digest(canonical(report))
