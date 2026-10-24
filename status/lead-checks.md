@@ -818,3 +818,4 @@
 - 10-24 13:08 cron: A06 thấy 'device' 13:08 rồi mất ngay (no devices); không thao tác. 5/6 chạy, po rảnh.
 - 10-24 13:09:26 A3: lead giữ A06. Cài app 2b40693 SHA 6200b07d51dd610f7240251aa87a79d800c808688856423580d9990e6020af49 + test APK d6028f34f70795b9d06b46e162873d09578a2b51e0914422a1bb5b34301f5c83 (install -r, build sạch git archive). Pin 63%, 28–29 °C. PC HOLD.
 - 10-24 13:09:43 A3: androidTest suite key trên A06 OK 6/6 (KhoKeyKeystoreInstrumentationTest); gỡ test APK; APK trên máy pull lại sha khớp.
+- 10-24 13:14 watchdog: A3 chờ owner nhập key; A06 nối; po rảnh (chờ A3).

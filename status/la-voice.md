@@ -411,3 +411,6 @@
 - 12:28 e13f50a harness tải GPU PC+ĐT (mock), doc kịch bản; báo lead; chờ GO GPU
 - 12:42:47 GO GPU lead 12:42 (tới 13:15): đo tải e13f50a
 - 13:08 đo tải GPU 12:42:47–13:07:58 DỪNG GIỮA CHỪNG: 2 STT timeout ở kịch bản lệch 1 s + nvidia-smi treo; tắt sạch (12 MiB, không tiến trình)
+- 13:10 8c6e3e8 harness tải sửa + doc sự cố/giả thuyết; chờ lead báo xong A3 để chạy lại GPU
+- 13:10 bắt đầu lead 13:10: khoá STT chung cả tiến trình (cờ tắt), nhánh từ main
+- 13:14 b566ee2 khoá STT chung (cờ tắt) gửi lead
