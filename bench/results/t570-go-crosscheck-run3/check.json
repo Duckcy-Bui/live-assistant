@@ -1,0 +1,103 @@
+{
+  "state": "DRAFT_CROSSCHECK_PASS_NOT_GO",
+  "checked_at": "2026-10-25T02:49:26+07:00",
+  "head": "b8dcf0817d9affd54b2e15625682b22b451527ec",
+  "plan_sha256": "3202356cf746d51c3d76f1980feeba72caef2a4de6d5db2e843402a1834317ea",
+  "go_raw_sha256": "8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1",
+  "pricing_raw_sha256": "f6857e6198c32c1816d66bc17b68cd637c61fe029e23c040c69317aebde555e3",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "artifact_sha256": {
+    "snapshot-requested.json": "e7f5438161f38d5b79ee381697f4529232ba4956bc698a51d16462797183e2fb",
+    "pricing.raw.json": "f6857e6198c32c1816d66bc17b68cd637c61fe029e23c040c69317aebde555e3",
+    "snapshot-result.json": "ae67a9ae82159ccfe6dfb8e45f87fab672dd8cb7e06ef1f396e3643c538e29cc",
+    "ledger-before-preflight.json": "f996681aa04af6e9c80c9358a1563c582c3153fadbfd81c125ea482ab2742d7c",
+    "go-draft.json": "8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1",
+    "historical-sha-before.json": "47c06a8349f13889aba0ba2d52d83de2948c5253f5d2372edf935851a5e04d5e",
+    "preflight-summary.json": "d20495baf354af6905be7a41a47228dc0b4a563510e0f765425fcdf72228ca9e",
+    "plan-final.json": "024722c530627de94571c64da5a3fa914d886212e25d5720d7a74a5e09a0b808"
+  },
+  "source_pins": 417,
+  "canonical_rebuild_equal": true,
+  "provider_error_policy": {
+    "max_failed_turns": 3,
+    "retry": false,
+    "scope": "all_turns_including_warmup_and_prelude",
+    "continue_only_after_clean_drain_and_usage": true
+  },
+  "run_paths_disjoint_from_runs_1_2": true,
+  "historical_files_unchanged": {
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/snapshot-requested.json": "a8c7a6f23a04893089cb84e75469b7602156abe29926196581be7b7e09cfe700",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/release-after-lead-revoke.py": "bf9038c55701aa5cfe322eb3c5ca220e6a7780ee7809da6ede5ce4d7f47095cb",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/pricing.raw.json": "53db90b6f2b67cab2bb41e59714976c0fe3b95c9c1a2e6590a3b436ad1e1feed",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/result-20261025.json.startup.json": "a82722eaa1715b2de3e12d4915116795131ffe36417fcf6079ee35c5623ee600",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/snapshot-result.json": "ee3e03a6fa35edfd8197cd923218828cb83ee2cc5279ca6ae331e5acf16a210b",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/result-20261025.json.parent.json": "9becad15a538e58220677c80ae4687a7bdc6f1797b5d2f65a8181604a44f08e7",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/ledger-before-preflight.json": "e9d7267cb184a3319b0ca18cf268df2cc07ebd231acdec6484e38fa3c8e47ea3",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/go-draft.json": "e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/keyerror-offline-diagnosis.json": "f95bfc146b6a4e3393b3bb914241e6b81f5e267c603ea983d7f32ec2c4a12a27",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/started-20261025.json": "d6638923e2bdf9fec14210109b2f20343271e3dd0dc1494566adee08456292e0",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/preflight-summary.json": "60c5d6e516d82e29a609be8bda6ad945281796d2c2dddb049cc80a72bece26c0",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/plan-final.json": "88ef3cccf1c4e544b3d01d1fbd671ade41d7204850c4d33551ab57dcee4a19c0",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-014253-preflight/result-20261025.json": "1dbbb8fea77e78e1f39d7ca0de580e992833db0c5668a68d2dbe47c5c9851a76",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/result-20261025-run2.json": "82d02dfeb0eeaac47e91dfb8f40c3ec7d5dd751226a11ce05ef012f26e16b819",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/result-20261025-run2.json.parent.json": "b14e9106bbffb4f29c91805da63cc0aa24ce1845b55bcd0e3d707f7b0731392e",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/snapshot-requested.json": "7878123de9bae673794a01440cd82e78575a726496f31afa184c4f4eb39194b4",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/started-20261025-run2.json": "aaaf991152207cce225c4b99b608b3d7cceef5631b18fe0478a1fe5f871866a1",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/release-after-lead-revoke.py": "6fe0e40de0833224dbd64d3356b877d959f48ca39214ce22863666826aa82e3a",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/pricing.raw.json": "74370a07339d443f0956672cf3e03dd6519b0e0061ea7dd78026785187058a47",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/snapshot-result.json": "cb02bc8714e592817f1ce6c6a2957e5df2bf85825c13ab3dbdf0cab9dc9dcd1b",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/result-20261025-run2.json.startup.json": "bc0a6e03be30db5707498c61708895b3fcf0759c54c18b9b163e13fcfca36433",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/ledger-before-preflight.json": "32fb15636bf207e15ce97199639a1f2e450ddaf319af0024393e60b8d00e3489",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/go-draft.json": "895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/lead-usage-after-022007.json": "b066acfce0b076713efa66401defa5a3d4f443f0b65c4c2ebd42cdb29266cd7f",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/preflight-summary.json": "23f4e9c2c2ae8b47ccdda280310dc75697eafecf5ac6e209b3094ef312034fff",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/plan-final.json": "e7a1248b4e2bd86a8f6b530b07c82419272857cbba567b60bd7601b6bf038d22"
+  },
+  "counts_by_arm": {
+    "A": 35,
+    "B": 34
+  },
+  "counts_by_kind": {
+    "scored": 60,
+    "prelude": 8,
+    "warmup": 1
+  },
+  "reserve_interval": {
+    "A": {
+      "min": "742.97031250",
+      "max": "1525.97656250"
+    },
+    "B": {
+      "min": "747.19937500",
+      "max": "1530.20562500"
+    }
+  },
+  "ledger": {
+    "mode": "ro",
+    "day": "2026-10-25",
+    "rows_all": 1549,
+    "reserved_all": 0,
+    "day_vnd": "137.08337500",
+    "cap_vnd": "20000",
+    "headroom_vnd": "19862.91662500",
+    "lead_team_used_reported": "137.09",
+    "team_usage_independently_queried": false
+  },
+  "absent_paths": [
+    "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/result-20261025-run3.json",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/started-20261025-run3.json",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/result-20261025-run3.json.startup.json",
+    "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/result-20261025-run3.json.parent.json",
+    "/home/duckcy/work/live-assistant/data/api-run-slot.json",
+    "/home/duckcy/work/live-assistant/data/t570-3202356cf746"
+  ],
+  "go_published": false,
+  "go_revoked": false,
+  "qa_GET_POST_key_gpu": false,
+  "blocked_attempts": [],
+  "limits": [
+    "Không xác minh GPU/listener thật; chỉ paths/slot theo yêu cầu.",
+    "Số GET1 là provenance của brain, QA không gọi GET.",
+    "Không bảo đảm đủ69 lượt; runtime giữ cap/stop/UNRUN/no retry."
+  ]
+}
