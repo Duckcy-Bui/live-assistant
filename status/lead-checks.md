@@ -805,3 +805,4 @@
 - 10-24 11:55 cron: 6/6 chạy, A06 rút.
 - 10-24 11:56 po GO A4 nháp 31a232f (main). QA viewer 90a32a7: F1 P2 snapshot, F2 P3 draw proof → frontend đang sửa. brain thêm --cap-vnd cho go sau test chập chờn.
 - 10-24 12:01 brain df51d2d (cha d89db82): test drain sai giả định, 200/200 + 208 PASS, không race tiền; A3 giữ 2b40693 (APK không đổi). voice GPU slot 0đ tới 12:30 đo stt_hint.
+- 10-24 12:02 watchdog: voice đo GPU nền (pid 515263, 2180 MiB, ~12:12); po → cập nhật hướng dẫn cáp.
