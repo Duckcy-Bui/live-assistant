@@ -15,13 +15,16 @@ object CauHinhGo {
     const val TEP = "go/a3-run.json"
     const val TOI_DA_BYTE = 4096
     private val MA = Regex("[A-Za-z0-9_.:-]{1,64}")
-    private val KHOA = setOf("run_id", "cap_vnd", "go_ref", "het_han")
+    private val KHOA = setOf("version", "run_id", "cap_vnd", "go_ref", "het_han")
 
-    /** null nếu sai dạng, có trường lạ (không nhận nhầm tệp chứa key), trần ≤0 hoặc > trần ngày 5.000đ, hoặc đã hết hạn. */
+    /** Schema thống nhất với la-brain RunBudget.fromGoJson (lead 10:41): version = 1 bắt buộc; run_id, cap_vnd, go_ref bắt
+     *  buộc; het_han tuỳ chọn. null nếu sai dạng, có trường lạ (không nhận nhầm tệp chứa key), trần ≤0 hoặc > 5.000đ, hoặc
+     *  đã hết hạn. */
     fun doc(json: String, bayGioMs: Long): LuotThu? = runCatching {
         require(json.toByteArray(Charsets.UTF_8).size <= TOI_DA_BYTE)
         @Suppress("UNCHECKED_CAST") val d = StreamJson.parse(json) as Map<String, Any?>
         require(d.keys.all { it in KHOA })
+        require((d["version"] as StreamJson.Number).raw == "1")
         val runId = d["run_id"] as String
         val goRef = d["go_ref"] as String
         val cap = d["cap_vnd"] as String
