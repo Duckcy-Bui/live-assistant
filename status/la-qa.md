@@ -448,3 +448,5 @@
 - 2026-10-24T10:48:12+07:00 REVIEW DEX5f9:8DEX/82network-reference invokes; có URL.openStream ngoài client ở Kotlin helper/FastServiceLoader, AndroidX wrapperSocket/WebView.findAddress. Chưa thấy app gửi dữ liệu theo đó, đang trace resource-only/dead-helper; chưa chốt đạt điều kiệnDEX/cài theo lead10:42. Báo frontend, không API/adb. Key509 3QAđãPASS.
 
 - 2026-10-24T11:08:29+07:00 DONE review bảo mật A3 2b40693 theo lead10:48/10:49(A): source+APK/JVM ĐẠT; 230 baseline +3 probe riêng PASS, 8DEX/82networkrefs phân loại caller, NSC/systemCA/noCleartext; run300/expiry/key sau RESERVED chặn đúng. Report commit 62fadafe2153a6f3b4de8e4b54f7986547816903; không adb/API/GET/key/GPU/cài. Tool đối soát554d9ce đã nhận, chưa chạy/review.
+
+- 2026-10-24T11:09:02+07:00 START review tool A3 đối soát554d9ce theo lead11:08; chỉCPUfixture, khôngadb/GET/API/key. RàDB/WALrun-as/whitelist/GOno-overwrite/Decimal±10%; báo trước11:30.
