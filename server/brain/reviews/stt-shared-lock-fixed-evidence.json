@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-24T21:16:32+07:00",
+  "pin": "4b0cd083b5c7768f4c0dd80581252c295b79469b",
+  "verdict": "DAT_CPU_two_P2_closed",
+  "passed": 41,
+  "skipped": 2,
+  "elapsed_s": 5.07,
+  "log": "................................ss.........                              [100%]\n41 passed, 2 skipped in 5.07s\n",
+  "log_sha256": "df21430e26ea814436e8b445ef0d9e726f1557a2d7510a312f0a21667faf5cb5",
+  "test_sha256": "505b53b3e2ef19e6b0bbf47d5edcf5deeb895bddeb12e73bcf78065ca448ef06",
+  "stt_source_sha256": "e7449cd4a959e967c10bd385c098293e922c1835b556ec5ec826c516a67eb6b8",
+  "scope": "CPU model fixtures, no GPU/API/adb/listener"
+}
