@@ -36,6 +36,8 @@ class NguonShop(
     /** Sự kiện tiền về phiên (đã ở luồng chính). */
     private val bao: (SuKien) -> Unit,
     private val nhatKy: (String) -> Unit = {},
+    /** Cấu hình lượt thử GO (L-60) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu". */
+    private val layLuotThu: () -> LuotThu? = { null },
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
@@ -81,6 +83,10 @@ class NguonShop(
             // R1 (QA 02:32): hủy/thay lượt trước khi tác vụ nền kịp chạy thì không đọc ảnh, không start client
             synchronized(khoa) { if (luotDang != luot) huy.compareAndSet(null, "superseded") }
             huy.get()?.let { lyDo -> giaoChinh { onError(lyDo) }; return@chayNen }
+            // L-60: chưa có lượt thử được duyệt → không đọc ảnh, không giữ chỗ, không start
+            val luotThu = runCatching { layLuotThu() }.getOrNull()
+                ?: run { nhatKy("chua_co_luot_thu luot=$luot"); giaoChinh { onError("chua_co_luot_thu") }; return@chayNen }
+            nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd}")
             val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
                 val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = layKhung(),

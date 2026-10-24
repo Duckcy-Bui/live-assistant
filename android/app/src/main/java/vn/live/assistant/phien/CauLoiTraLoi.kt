@@ -13,6 +13,8 @@ object CauLoiTraLoi {
         in DIEU_KHIEN, "complete" -> null
         "invalid_frame", "request_too_large" -> "Chưa chuẩn bị được câu hỏi hoặc hình hợp lệ để gửi. Nhờ team kiểm tra bản thử."
         "invalid_model", "invalid_price" -> "Cấu hình dịch vụ trả lời chưa sẵn sàng. Nhờ team kiểm tra bản thử."
+        // NHÁP (chờ la-po), lead 10:37: chưa có cấu hình GO cho lượt thử trả tiền
+        "chua_co_luot_thu" -> "Chưa có lượt thử được duyệt nên câu hỏi chưa được gửi tới dịch vụ trả lời."
         "transport_stalled" -> "Yêu cầu trước chưa kết thúc. Chưa thể gửi câu hỏi mới."
         // budgetReason hiện chỉ UNKNOWN: luôn dùng câu quỹ chung (câu ngày/giờ là dự phòng, chưa dùng)
         "budget_denied" -> "Quỹ còn lại không đủ cho câu trả lời mới." + if (phienBat) " Phiên vẫn bật." else ""

@@ -114,7 +114,7 @@ object CauPhien {
         "chia sẻ được gửi tới ShopAIKey để tạo câu trả lời. Live Assistant không lưu ảnh màn hình thành tệp hay vào album."
     // Câu nút mẫu tách từ 6.3/6.4.
     const val NUT_MAU_KHONG_GUI = "Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời."
-    // NHÁP (chờ la-po): đã có quyền mạng (L-60) nhưng chưa có key.
+    // Mục 6.5 (la-po f736365): đã có quyền mạng (L-60) nhưng chưa có key.
     const val BAN_THU_CHUA_KEY = "Chưa có key nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. " + NUT_MAU_KHONG_GUI
 
     // NHÁP (chờ la-po): đã có key nhưng app chưa có quyền mạng.

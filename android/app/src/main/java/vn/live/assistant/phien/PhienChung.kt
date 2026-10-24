@@ -117,6 +117,11 @@ object PhienChung {
                 layKhung = { if (_tt.value.dangXem) ChupManHinhService.khungHienTai() else null },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
                 bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },
+                layLuotThu = {
+                    val f = java.io.File(app.filesDir, CauHinhGo.TEP)
+                    if (f.isFile && f.length() <= CauHinhGo.TOI_DA_BYTE) CauHinhGo.doc(f.readText(Charsets.UTF_8), System.currentTimeMillis())
+                    else null
+                },
             )
         } catch (e: Exception) {
             Log.w(TAG, "không tạo được nguồn trả lời: ${e.javaClass.simpleName}")

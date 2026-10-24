@@ -27,6 +27,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /** NguonShop với ShopMessagesClient thật trên shop giả loopback (FakeShop của la-brain): không mạng, không key thật. */
+private val LUOT = LuotThu("run-test", "300", "go-test", null)
+
 class NguonShopTest {
     private val chinh = Executors.newSingleThreadExecutor { r -> Thread(r, "gia-luong-chinh") }
     private val nen = Executors.newSingleThreadExecutor()
@@ -41,7 +43,8 @@ class NguonShopTest {
     private fun shop(h: (FixtureExchange) -> Unit) = FakeShop(h).also { shops += it }
     private fun nguon(taoClient: () -> ShopMessagesClient) = NguonShop(
         taoClient, BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
-        layKhung = { khung }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it })
+        layKhung = { khung }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
+        layLuotThu = { LUOT })
 
     /** Ghi lại đúng thứ tự giao, và luồng gọi (phải là luồng chính giả). */
     private inner class Ghi : GiaoChuTraLoi {
@@ -104,7 +107,7 @@ class NguonShopTest {
         val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
             BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { sidHienTai },
             layKhung = { null }, chayNen = { nen.execute(it) }, chayChinh = { hangChinh.add(it); daXep.countDown() },
-            bao = { suKien += it })
+            bao = { suKien += it }, layLuotThu = { LUOT })
         n.batDauPhien()
         n.hoi(1, "HỎI_CŨ", Ghi())
         daXep.cho()
@@ -117,6 +120,20 @@ class NguonShopTest {
         while (s.bodies.size < 2) { check(System.nanoTime() < han); Thread.sleep(5) }
         assertTrue(!s.bodies[1].contains("HỎI_CŨ") && !s.bodies[1].contains("ĐÁP_CŨ"))
         assertTrue(s.bodies[1].contains("HỎI_MỚI"))
+    }
+
+    @Test fun chuaCoLuotThuThiKhongGuiKhongLayKhung() {
+        var docKhung = 0
+        val s = shop { e -> e.headers(); e.emit(END) }
+        val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
+            BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
+            layKhung = { docKhung++; null }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) },
+            bao = { suKien += it }, layLuotThu = { null })
+        n.batDauPhien()
+        val g = Ghi(); n.hoi(1, "hỏi", g); g.xong.cho()
+        assertEquals(listOf("loi:chua_co_luot_thu"), g.ds)
+        assertEquals(0, docKhung); assertEquals(0, s.bodies.size)
+        Thread.sleep(50); assertEquals(0, suKien.size)               // không giữ chỗ, không dòng tiền
     }
 
     @Test fun khungKhongHopLeBiTuChoiTruocKhiGiuCho() {
@@ -136,7 +153,8 @@ class NguonShopTest {
         val s = shop { e -> e.headers(); e.emit(END) }
         val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
             BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
-            layKhung = { docKhung++; null }, chayNen = { hang += it }, chayChinh = { chinh.execute(it) }, bao = { suKien += it })
+            layKhung = { docKhung++; null }, chayNen = { hang += it }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
+            layLuotThu = { LUOT })
         n.batDauPhien()
         val g = Ghi(); n.hoi(1, "hỏi", g)
         n.huy("huy")
@@ -152,7 +170,7 @@ class NguonShopTest {
         val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
             BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
             layKhung = { throw IllegalStateException("hỏng") }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) },
-            bao = { suKien += it })
+            bao = { suKien += it }, layLuotThu = { LUOT })
         n.batDauPhien()
         val g = Ghi(); n.hoi(1, "hỏi", g); g.xong.cho()
         assertEquals(listOf("loi:runtime_error"), g.ds)

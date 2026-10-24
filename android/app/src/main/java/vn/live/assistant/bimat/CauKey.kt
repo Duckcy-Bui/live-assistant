@@ -24,7 +24,7 @@ object CauKey {
         "qua_dai", "ky_tu_khong_hop_le" -> "Key chưa đúng dạng. Kiểm tra lại rồi nhập lại."
         "nhan_khong_hop_le" -> "Nhãn gồm 1–32 ký tự: chữ A–Z hoặc a–z, số, dấu chấm, gạch ngang hoặc gạch dưới."
         "nhan_trung_key" -> "Nhãn không được lấy từ key. Đặt nhãn khác, ví dụ lak-1."
-        "xoa_loi" -> "Chưa xóa được key. Thử lại."     // NHÁP (chờ la-po): 6.4 chưa có câu xóa không xong
+        "xoa_loi" -> "Chưa xóa được key. Thử lại."     // mục 6.4 (la-po f736365)
         else -> "Chưa lưu được key. Thử lại."
     }
 }
