@@ -873,3 +873,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 00:15 cron: A06 rút; gộp QA dc4001f + kịch bản sáng voice ccf20b9/72cf3a2. brain sửa settle, qa review c642561.
 - 10-25 00:18 watchdog: frontend làm thay brain cổng giá + run_paths cho T5.70; voice chờ review settle; po rảnh.
 - 10-25 00:24 main 5aa4b7d6: Q6 ghi âm cáp (cờ TẮT) server de3defa/906f113/cf3e793/c642561/bdadba6 + app 6033e62 (APK 54a74b09…) + review brain ca93981/23868e3, voice 9e724f2, QA 0a4b5cf. CPU voice 615/brain 605/app 190/tests 800/android-tools 93.
+- 10-25 00:25 cron: A06 rút; brain sửa settle, frontend cổng giá T5.70, qa rảnh, voice chờ review.

@@ -2,6 +2,10 @@
 
 Cập nhật: 2026-10-25T00:16:26+07:00 — lead00:16 đãgộpdocsccf20b9+72cf3a2; CHỜhashbrain sửa settleT5.40 đểreviewchéocùngQA.
 
+## QA Q6/W19 compat — 2026-10-25T00:19:35+07:00
+
+QA báo **ĐẠT source/CPU** c64256173b16cbdb2eaa41112202089696785a8e, review **0a4b5cf56a28a4ab45470bb80612fc92a8324e6c**, `bench/Q6-W19-COMPAT-REVIEW.md`:39PASS0,71s/audit[] gồm13QA vi sai với_Phien cha cf3e793 (defaultcode khácchung, hello missing/invalid, audio/controltrướchello, switch/fallback/contextspeech) và26scoped cóW19ownerNone. QA khôngSTTthật/listener/GPU/API, đãgửilead, khôngblockermới. KhôngsuyownerQ6/GO; cờvẫnTẮT. Voice không chạy lại; việc tiếp vẫn CHỜ hashbrain sửa settleT5.40 theo lead00:16.
+
 ## Việc tiếp theo — 2026-10-25T00:16:26+07:00
 
 Lead00:16 xác nhận đã gộp kịch bản sáng ccf20b9+72cf3a2. Giao voice review chéo bản sửa settle T5.40 khi brain gửi hash, song song QA: (1) logic quỹ theo max_seen khi usage giảm; (2) đối soát final; (3) giảm dưới baseline phải chặn. **CHỜ HASH**, chưa review/test/probe hoặc gọi API cho việc này. Khi có hash đọc đúng source/diff và test CPU phù hợp, báo lead bằng chứng; không tự thay production brain/merge hoặc mở GO trả tiền.
