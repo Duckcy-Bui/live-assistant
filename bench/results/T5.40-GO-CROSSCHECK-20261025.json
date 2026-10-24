@@ -1,0 +1,48 @@
+{
+  "verdict": "PASS_DRAFT_NOT_AUTHORIZATION",
+  "head": "e45601112f88699bae874306ff0b35f716031f83",
+  "plan_sha256": "bd904b3d8ea54afa255b3c0c2b4bf33a6ae08f9ae10cb7efdd1121c43554f22f",
+  "go_sha256": "a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d",
+  "pricing_sha256": "8f2d5aafdd94defc1ad02c5fc1c6e91fb8c816257a2dae828dff1cb975f1857c",
+  "source_pins": 380,
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "run_paths": {
+    "output": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/report-20261025.json",
+    "fence": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/started-20261025.json"
+  },
+  "old_artifacts_unchanged": true,
+  "team_budget_basis": "la-lead00:07 confirmed0/nootherGO, not shopGET",
+  "team_after_allocation_vnd": "19940",
+  "reserve_vnd": [
+    "19.64218750",
+    "19.64218750",
+    "19.500"
+  ],
+  "total_vnd": "58.78437500",
+  "slack_vnd": "1.21562500",
+  "day": "2026-10-25",
+  "key_path": "~/.config/shopaikey/live-assistant.key",
+  "ledger_mode": "ro",
+  "ledger_rows": 0,
+  "ledger_reserved_all": 0,
+  "ledger_accounted_vnd": "0",
+  "absent": {
+    "data/api-run-slot.json": true,
+    "data/t540/20261025-000724-preflight/started-20261025.json": true,
+    "data/t540/20261025-000724-preflight/report-20261025.json": true
+  },
+  "go_published": false,
+  "go_revoked": false,
+  "blocked_attempts": [],
+  "http_client_constructions": 0,
+  "key_reads": 0,
+  "post_count": 0,
+  "physical_model_hitproof": false,
+  "checked_at": "2026-10-25T00:09:43+07:00",
+  "recorded_at": "2026-10-25T00:12:17+07:00",
+  "evidence_scope": "before_execution_draft_crosscheck_read_only",
+  "not_a_run_grant": true,
+  "post_run_state_not_rechecked": true,
+  "live_run_reported_by_lead_at": "2026-10-25T00:10:54+07:00",
+  "plan_file_sha256": "8d73b37e8a8f0eaae89e1ee35f2155f5e2d17a8a1f54041a2a32070a80468d95"
+}
