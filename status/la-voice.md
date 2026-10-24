@@ -369,3 +369,5 @@
 - 07:23 quota OK; không có commit làm thay mới; nhánh không đổi. Chờ việc
 - 10:05 sau khởi động lại 09:53: đã đọc handoff; 5 worktree nguyên vẹn, không có thay đổi chưa commit (la-android-voice-a3 6adae6b, la-android-voice 9944b3d, la-voice 6948d3e, la-voice-echo 3093190, la-voice-trace-sid 0f96fdc). Chờ chủ dự án trả lời 5 câu + cắm A06; lượt máy chỉ khi lead cho
 - 10:10 quota OK; không có commit làm thay mới; nhánh không đổi. Chờ việc
+- 10:11:41 NHẬN MÁY A06 (lead 10:11, L-59): build abba1e4, install -r, A2 nút 1 → a2-day → 2 → 2b → 2c, a2-keo; không nút 4, không A3
+- 10:12:33 adb install -r APK abba1e4 (sha256 08bb84c2…) lên A06

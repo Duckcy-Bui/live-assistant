@@ -738,3 +738,4 @@
 - 10-24 10:05 sau reboot 09:53: agent la-* resume không cờ → lead /exit + start lại đủ cờ: voice/frontend Claude auto; qa/po/brain Codex fork (01a16bdc-c0ff…, 01a16bdd-63fe…, 01a16bdd-e4f1…), bỏ qua update Codex 0.164; sessions.json cập nhật. Cron 7bc6006d còn.
 - 10-24 10:05 cron: team chạy lại đủ cờ, rảnh chờ chủ dự án; A06 chưa cắm.
 - 10-24 10:11 chủ dự án cắm A06 lâu dài (Auto Blocker tắt), giao lead kiểm team + máy mỗi 10 phút (cron mới 5886aff0). Giao máy voice: A2 nút 1/2/2b/2c trên abba1e4 (không cần chủ dự án).
+- 10-24 10:16 cron: A06 nối, pin 60%, 33,0 °C, app có; voice giữ máy (A2 2/2b/2c). Lead đưa android/ từ 0c780ce vào main 1e7be6b. Giao: qa kiểm build từ main; brain androidTest SqliteLedgerStore; frontend màn key Keystore (không INTERNET).
