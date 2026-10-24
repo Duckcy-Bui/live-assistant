@@ -14,7 +14,7 @@ Rủi ro: câu ngắn có thể thiếu ý, shop chậm có thể che mất lợ
 
 **Q5 — Chỉ xét bật dùng chung GPU có khóa (`shared_lock`) sau khi đo tải?** Đề xuất đo PC và điện thoại cùng nghe trước (**0đ API**), QA/lead xem kết quả rồi mới xét bật; chưa đạt thì giữ tắt. Rủi ro: tránh xử lý đồng thời nhưng hai bên phải chờ nhau, có thể tăng độ trễ; hiện mới có kiểm offline.
 
-**Q6 — Đồng ý ghi âm 30 câu cáp lần tới để tìm lỗi giọng thật?** Giọng tổng hợp thử 4 cách prompt chỉ sai 4,5–5,3%, cả 6 từ kỹ thuật đều 0 lỗi, nên chưa tái hiện lỗi owner. Đề xuất đồng ý, **0đ API**: chỉ lưu trên laptop, quyền **600**, không gửi đi; xóa ngay sau phân tích, **chậm nhất trong 7 ngày**. Rủi ro: có lưu giọng thật trên máy trong thời gian phân tích.
+**Q6 — Đồng ý ghi âm 30 câu cáp lần tới để tìm lỗi giọng thật?** Giọng tổng hợp thử 4 cách prompt chỉ sai 4,5–5,3%, cả 6 từ kỹ thuật đều 0 lỗi, nên chưa tái hiện lỗi owner. Đề xuất đồng ý, **0đ API**: chỉ lưu trên laptop, quyền **600**, không gửi đi; **xóa ngay khi phân tích xong**; nếu chưa phân tích, tự xóa tệp quá 7 ngày **khi máy chủ chạy**. Nếu PC tắt lâu hơn 7 ngày, tệp được xóa ở lần mở máy chủ kế tiếp, **trước mọi việc khác**. Rủi ro: giọng thật có thể nằm trên laptop quá 7 ngày khi PC tắt.
 
 Tổng quỹ ba lượt trả tiền đề nghị: **≤2.560đ**, vẫn nằm trong trần team **20.000đ/ngày**; lead phải kiểm tiền đã dùng/giữ chỗ và chốt trần chính xác trước từng GO. Mỗi lúc chỉ một lượt chạy; đồng ý nháp này không tự mở API hay giao điện thoại.
 Nguồn để lead đối chiếu: lead-checks 22:19/22:26; L-57/L-60/L-61/L-62; nháp GO T5.40 `1f4f240` (sau `cf52f15`); cổng ảnh QA `449d892` và tài liệu PO `ce76dcdd`. Lead duyệt/cập nhật trước khi gửi.

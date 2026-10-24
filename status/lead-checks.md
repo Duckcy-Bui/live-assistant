@@ -851,3 +851,9 @@
 - 10-24 23:08 main cc4d9239: T5.40 mở CLI cd5db7b + QA b62f1ff (brain 586/tests 800). Giao brain bước (b) snapshot/plan/GO nháp.
 - 10-24 23:19 main 82c1cdd0: voice W19 diagnostics 74de9c6/c46da05/4e41213/542323a + brain add461f/2f0926a/cafcee9 (brain 594/voice 560/tests 800/app 190).
 - 10-24 23:19 cron: A06 rút, GPU trống; brain plan T5.40, qa review, frontend a4-xuat-log, voice ghi âm cờ tắt, po TASKS.
+- 10-24 23:20 MAIN ĐÓNG BĂNG tại a869f72 cho T5.40 (plan ghim HEAD) — lead không commit tới khi brain báo run + đối soát xong.
+- 10-24 23:25 cron (không commit — main đóng băng): A06 rút; chờ QA kiểm chéo GO T5.40.
+- 10-24 23:26:07 lead ký GO T5.40 (QA 23:25 kiểm chéo ĐẠT; HEAD a869f72; trần 60đ, 3 POST; hôm nay team đã dùng 28,46đ):
+T5.40 GO-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd
+- 10-24 23:27:19 T5.40 dừng 23:26:38 blocked_pricing_changed, 0 POST, 0đ (giá live c945b7e2… ≠ snapshot 7f6e79cb…). Lead thu hồi GO; mở băng main.
+T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd

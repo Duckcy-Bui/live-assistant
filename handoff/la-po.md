@@ -1082,3 +1082,125 @@ git status --short --branch
 
 - 2026-10-24T10:52:14+07:00 — XONG lead 10:51: status/a3-run-invite.md cây chính đã soạn 14 dòng, đủ 5 câu chung, kết nối A06/Allow, tự nhập key đúng đường dẫn, Chung/Nhìn TẮT, chờ nói xong, trần 300đ, Dừng phiên/giữ app thu tiền rồi lead đối soát. Kiểm số dòng/NFC/đủ nội dung; không đọc key/API/A06/test, không commit điều phối. Đã báo lead qua Herdr; CHƯA gửi chủ dự án.
 - Tiếp: lead xem và chỉ gửi khi bản/lượt chạy đã sẵn sàng; PO giữ chưa gửi. File điều phối do lead commit, không có hash riêng hoặc lệnh test cần chạy; chỉ đọc status/a3-run-invite.md để kiểm 14 dòng.
+
+- 2026-10-24T11:22:06+07:00 — BẮT ĐẦU lead 11:21: ghi số GPU /stt la-voice 11:18 vào android-a3-a4.md, tách 33 câu/32 câu có final, giọng tổng hợp và WER owner A4 qua cáp. Chỉ docs, không chạy GPU/API/A06/test.
+
+## 2026-10-24T11:22:30+07:00 — Số đo GPU /stt tổng hợp, không thay WER A4
+
+- 2026-10-24T11:22:30+07:00 — XONG lead 11:21: 1cb2954eedd013bbc090045ce60ac036c55695ad, chỉ android-a3-a4.md mục 2.1 (+17 dòng). Đủ 6 số WER (33/32 câu), 4 mốc độ trễ theo bàn giao voice 11:18/lead 11:21; tách rejected khỏi bảng chẩn đoán 32 nhưng không bỏ khỏi điểm 33. Ghi rõ giọng tổng hợp, client giả lập/không micro A06; A4 owner cáp 30 câu/379 từ ≤10% còn UNRUN. Kiểm số/NFC/bảng/diff sạch; không test/GPU/API/A06/key thật, 0đ. Đã báo lead hash qua Herdr, chưa coi là gộp.
+- Tiếp: lead review/cherry-pick 1cb2954; giữ WER owner qua cáp chưa đo cho tới khi có số thiết bị thật. Không có test cần chạy từ docs; kiểm đọc: git show --check --stat 1cb2954. PO chờ việc mới.
+
+- 2026-10-24T11:23:49+07:00 — BẮT ĐẦU lead 11:22: đối chiếu lời mời/kế hoạch A3 với L-60 và main7447c95, bản2b40693/SHA đầy đủ, công cụ GO/collect/compare. Chỉ đọc/viết docs; không adb/API/key thật. Đã xác định a3-go-config.md có ở ứng viên2b40693, không có trong tree7447c95; dùng đúng nguồn, không tự coi đã gộp.
+
+## 2026-10-24T11:25:46+07:00 — Đối chiếu kế hoạch/lời mời A3 theo bản chạy
+
+- 2026-10-24T11:25:46+07:00 — XONG lead 11:22: c008bc26de4ef5503853b652a4c7e66be77333af chỉ docs/spec/a3-run-plan-review.md (8 chỗ lệch, dòng trước sửa và nguồn). Đã sửa hai file điều phối cây chính để lead commit: invite đồng bộ bộ 5 câu/rubric plan, 14 dòng; plan ghim2b40693/SHA đầy đủ, QA62fadaf, mẫu GO/usage/collect --drain-clean/compare, công thức cents và cổng MATCH. Giữ Chung/nhìn tắt/5 câu/300đ/Haiku5.5/240/PC HOLD, không tự đổi sang nhánh cáp đang QA. a3-go-config.md chỉ có ở ứng viên2b40693, không có tree7447c95; ghi đúng nguồn, không gộp mã. Kiểm đồng bộ câu/SHA/cờ lệnh/NFC/bảng/diff sạch. Không thực thi adb/API/script/test, không đọc key/dữ liệu riêng, 0đ. Đã báo lead qua Herdr; không gửi chủ dự án.
+- Tiếp: lead review/cherry-pick c008bc2 và commit riêng status/a3-run-invite.md + status/a3-run-plan.md; lead chốt run/thư mục/slot/cài/usage trước khi gửi lời mời. Các lệnh chỉ được chép vào docs, PO chưa chạy. Kiểm đọc: git show --check --stat c008bc2; file điều phối luôn đọc ở cây chính, không cần test mới cho docs.
+
+- 2026-10-24T11:27:09+07:00 — BẮT ĐẦU lead 11:26: nháp android-cap-guide.md ≤15 dòng theo docs/spike/android-stt-usb.md và mã đang review; nêu chờ sửa cap-noi.sh/cổng8771 và hook cleanup/bind. Chỉ đọc/viết, không chạy adb/API/máy chủ/GPU/test.
+
+## 2026-10-24T11:27:43+07:00 — Nháp hướng dẫn hằng ngày chế độ cáp
+
+- 2026-10-24T11:27:43+07:00 — XONG lead 11:26: 43a90130e1ea6aafea1f79fca963e863031b81b0, chỉ docs/spec/android-cap-guide.md (15 dòng), nháp theo L-61/nguồnPC041e94b/hook5f0c6da/app228bb39. Đủ config/máy chủ/cáp/USB debugging/cap-noi.sh/nhãn thực/Google khi rút/riêng tư/Dừng phiên/tắt debugging/bật Auto Blocker. Giữ nhãn chờ khóa cổng script và hook cleanup/bind; không coi nguồn đang review đã dùng được hoặc2b40693 có cáp. Kiểm15dòng/nội dung/NFC/diff sạch; không chạy adb/API/máy chủ/GPU/test hoặc đọc key,0đ. Đã báo lead hash qua Herdr, chưa coi là review/gộp.
+- Tiếp: lead review/cherry-pick43a9013; sau khi có hash sửa script/hook/app và review mới cập nhật nguồn/chữ chờ trong hướng dẫn. Chưa gửi chủ dự án hoặc chạy thử từ docs. Kiểm đọc: `git show --check --stat 43a9013`; không cần test cho tài liệu.
+
+- 2026-10-24T11:34:13+07:00 — BẮT ĐẦU T6.4 theo lead 11:31: chốt 10 câu hướng dẫn + 5 giới hạn, rubric nhị phân/ví dụ từng câu và nháp lời mời A4 ≤15 dòng. Nguồn android-a3-a4/L-60/L-61, ảnh mẫu G2 trên main3c35b5a; tránh 5 câu A3. Chỉ docs, không app/test/API/A06/GPU.
+
+## 2026-10-24T11:38:11+07:00 — T6.4: bộ câu/rubric/lời mời A4 đã soạn, runtime UNRUN
+
+- 2026-10-24T11:38:11+07:00 — XONG phần docs T6.4 theo lead 11:31: d5fb9c00403c2ca91d1c65c638ba29901166a7b0, 3 file (+196 dòng): android-a4-cases.md 10G+5L/rubric nhị phân/ví dụ từng ca/SHA 14 ảnh+cases.json từ3c35b5a; android-a4-owner-invite.md 14 dòng; android-a3-a4.md thêm liên kết. Ghim profile Chung/cáp/15 câu không trùng 5 A3, 9/10 không bịa+5/5, WER owner30/379 riêng không POST, ≤1000đ, giữ mọi số UNRUN. Kiểm 15ID/đủ mục/câu không trùng/SHA/NFC/link/diff sạch; không test/API/A06/GPU/adb/key thật,0đ. Đã gửi lead hash qua Herdr, chưa gửi owner hoặc coi T6.4 nghiệm thu xong. Trước GO cần viewer appteam/frame thật, đường WER cáp không POST, và tool đối soát A4: helper A3 main7447c95 đang ghim300đ/5request không dùng nguyên trạng cho A4.
+- Các ca: G01/02 đọc+so hai bảng; G03 tóm tắt đủ nguồn trước chia sẻ; G04 giữ30lượt/2lỗi; G05 tiền mẫu320+80=400; G06 thiếu dữ liệu không suy0; G07 Import chưa thử; G08 3đạt/1trượt; G09 200/403 và quyền; G10 vị trí Lưu/chưa lưu. L01 ngoài app; L02 số che; L03 nút che; L04 khung đen; L05 chữ nhỏ. Không lấy con trỏ thật Android làm điều kiện.
+- Tiếp: lead review/cherry-pick d5fb9c0, giao QA/frontend/brain khép các điều kiện trước GO; lời mời giữ nháp, không gửi chủ dự án. Không có test app cần chạy từ docs; kiểm đọc `git show --check --stat d5fb9c0`. Bộ câu không cấp lượt máy hoặc API, không đổi cap 1000đ/threshold đã duyệt; T6.4 dùng thật vẫn UNRUN.
+
+- 2026-10-24T11:44:53+07:00 — BẮT ĐẦU lead 11:42: rà tiền đề nghị T5.70-L57-STATUS tại933506d, giá Haiku5.5 Max trong nguồn repo và cap team20000. Chỉ đọc nguồn và tính Decimal offline, không gọi API/GET/key/GPU hoặc chạy probe/CLI. Không có MCP graph trong tool hiện tại; đọc đúng tệp và literal đã giao.
+
+- 2026-10-24T11:47:48+07:00 — XONG rà tiền lead 11:42: 130991d605185aedbe48e888cdbaac5667ecc3ea, t5.70-cost-review.md và một dòng after-g2-plan (69 lượt gồm mồi A). Cache tính lại vẫn 58,784375đ/dư1,215625đ; đúng giá H5.5Max1/5/write1,25/read0,25/tỷgiá3250/adjustment1. Nêu sai khác dễ hiểu: max60 cache khác240 sản phẩm; A35/B34 và69lượt không phải POST; tổng1560/7,8% ngày, cần kiểmtiềnthật/ngày không tự có18440đ sốdư. Kiểm Decimal/NFC/bảng/diff sạch; không probe/CLI/test/API/GET/key/ledger/GPU/A06,0đ. Đã gửi lead hash.
+
+- 2026-10-24T11:47:48+07:00 — BẮT ĐẦU frontend/theo lead 11:47: cập nhật Chuẩn bị android-a4-cases.md về tắt khung nổi, log khung L04 mới ≥0 và màn Ảnh mẫu A4 bản d1820e2. Chỉ docs, không thiết bị hoặc kiểm runtime.
+
+## 2026-10-24T11:49:01+07:00 — Tiền T5.70 và chuẩn bị A4: hai commit riêng
+
+- 2026-10-24T11:49:01+07:00 — XONG bổ sung A4 theo frontend/lead 11:47: 3b578db223965d5842d74fadefc59b88f342ecee, chỉ android-a4-cases.md mục Chuẩn bị (+3/−1). Ghim màn Ảnh mẫu A4 d1820e2; hướng dẫn chuyển ảnh/khóa ngang/chia sẻ Một ứng dụng. TẮT khung nổi và kiểm trên A06; L04 cần log đúng lượt ca/ảnh với khung_sau_doi_anh_ms ≥0, âm là khung cũ; vẫn xác nhận request nhận đúng ảnh đen, không suy log là đã nghiệm thu. Kiểm câu/NFC/diff sạch, không test/API/A06/adb/GPU, 0đ. Đã báo frontend và lead qua Herdr; bản xem ảnh chưa cài từ bằng chứng PO.
+- Tiền: 130991d605185aedbe48e888cdbaac5667ecc3ea; cache 58,784375đ không đổi theo giá repo, không GET giá mới; A 35/B 34, trần không bảo đảm đủ mẫu, kiểm quỹ team trước từng GO. Chưa đọc ledger ngày nên không báo số dư thực.
+- Tiếp: lead review/cherry-pick 130991d và 3b578db riêng; QA/frontend kiểm màn xem A4/khung nổi/L04 trên A06 theo slot, cập nhật tool đối soát A4 trước GO. Không tự nhận lượt máy hoặc chạy từ docs. Kiểm đọc: `git show --check --stat 130991d` và `git show --check --stat 3b578db`; không cần test app cho tài liệu.
+
+- 2026-10-24T11:51:05+07:00 — BẮT ĐẦU lead 11:49: cập nhật trạng thái TASKS T6.x/L-61 theo main b37177e và bằng chứng peer; chỉ sửa ô Trạng thái các dòng cần đổi, lead commit. Giữ A3 Google sẵn chờ owner khác app cáp còn QA; A4 docs xong/runtime UNRUN; R8 tool đạt brain CPU. Không code/test/API/A06.
+
+## 2026-10-24T11:51:39+07:00 — Đồng bộ T6.x/L-61 theo main b37177e
+
+- 2026-10-24T11:51:39+07:00 — XONG lead 11:49: TASKS.md cây chính chỉ sửa 3 ô Trạng thái T6.2/T6.3/T6.4 (243–245); giữ nguyên mô tả/cột khác/mọi dòng còn lại, T6.1/T6.5 không đổi. A3 Google sẵn chờ owner; PC /stt+hook và script khóa cổng đã main; app/bài thử cáp còn QA/sửa; R8 tool đạt brain CPU/chưa hết điểm mù; A4 docs xong, viewer d1820e2/tool chờ QA, runtime UNRUN. Kiểm cấu trúc/NFC/diff sạch; không code/test/API/adb/A06/GPU/key; không commit điều phối. Đã báo lead qua Herdr để lead commit.
+- Tiếp: lead commit TASKS; giữ runtime A3/A4 chờ owner/slot/GO đúng bản, không tự dùng nhánh cáp hoặc viewer chưa khép QA. Nguồn main b37177e + lead-checks/status peer tới 11:49; bằng chứng R8 dc4317c chỉ review CPU, chưa có tệp report đó trong main b37177e. Kiểm đọc `sed -n "242,246p" /home/duckcy/work/live-assistant/TASKS.md`; không cần test mới cho điều phối. PO chờ việc mới.
+
+- 2026-10-24T11:54:51+07:00 — BẮT ĐẦU lead 11:52: nháp android-a4-go-request.md theo mẫu A3, tách15caLLM/30câuWERcápSTT-only, cap1000 và comparetham sốA4 d1dd1b6 chưa gộp. Chỉ docs, không gửi owner hoặc chạy API/adb/app/test.
+
+## 2026-10-24T11:56:16+07:00 — Đề nghị GO A4, chưa cấp/chưa gửi owner
+
+- 2026-10-24T11:56:16+07:00 — XONG lead 11:52: 65e4e156d24133a98057e83720d230429bd8fe35, chỉ android-a4-go-request.md (+92 dòng), nháp CHƯA GỬI owner/chưa GO chạy. Đủ 15ca/30WER cáp STT-only0đ API tách riêng, cap1000/H5.5/240, máy5000-ngày/7000-giờ/team20000, PC HOLD, usage trước/sau/drain/collect/compare ±10%. Max_requests15 theo plan không mồi/prelude/hedge/retry, không tăng sau kết quả. Tool d1dd1b6 chưa gộp/review là điều kiện; helper go vẫn A3300, phải QA cách đặt/readback GO1000. APK ghép chưa suy QA từng nhánh thành đủ; khung nổi tắt/L04 đúng ca ảnh và thời gian khung≥0, kiểm request chính không thêm POST. Kiểm nội dung/schema/6ô UNRUN/NFC/bảng/link/diff sạch; không chạy lệnh mẫu/test/API/GET/adb/GPU/A06/key. Đã báo lead hash qua Herdr,0đ.
+- Tiếp: lead review/cherry-pick 65e4e15; QA/front/brain khép APK ghép, tool A4, đường WER không POST và bằng chứng ảnh trước slot/GO. Tham số số request đã chốt trong bản đề nghị là15 vì chỉ15ca/mỗi ca1request, không lấy fixture17 của tool làm cỡ mẫu thật. Khi muốn thay, cần plan review trước buổi. Không tự tạo GO thật, dùng helper go300 hoặc gọi lệnh trong tài liệu. Kiểm đọc: `git show --check --stat 65e4e15`; không cần test app cho docs.
+
+- 2026-10-24T12:03:41+07:00 — BẮT ĐẦU lead 12:02: cập nhật cap-guide theo main099fdbf, script khóa8771/hook2P2 đã gộp; appbf5a047/bài thử8f58b09 chưa main/chưa cài, giữ CHƯA DÙNG. Bài thử chỉ A2 nút5 STT-only0đ, tách khỏi phiênA3. Đã nhận frontend97bf73a về mốc da_ve_ms/seq; hỏi lead chốt đề xuất sàn300ms, chưa tự duyệt. Chỉ docs, không runtime/API/adb/GPU.
+
+- 2026-10-24T12:04:30+07:00 — XONG cap-guide lead 12:02: 7ea4aed6397e00f3d53053a9028a123f06b5c53e, 15 dòng; ghi script/hook đã main099fdbf, appbf5a047/QAbàithử8f58b09 chưa main/chưa cài, CHƯA DÙNG tới lead cài. Bài cáp chỉ A2 nút5/STT-only0đ, không A3; fake PC không chặn model Android. Đã báo lead, kiểm nội dung/NFC/diff sạch; không adb/API/test/GPU/A06. Tiếp facts A4 ảnh đã vẽ/seq, đề xuất300ms chờ lead chốt.
+
+- 2026-10-24T12:05:06+07:00 — BẮT ĐẦU bổ sung frontend 12:01: ghi facts khung_sau_doi_anh_ms tính từ app đã vẽ, cùng snapshot seq đã gửi, dấu - chưa đủ; ghi300ms là đề xuất chờ lead, chưa đổi ngưỡng thành đã duyệt. Đồng bộ rubric/GO để không mô tả nhầm mốc cũ. Chỉ docs.
+
+## 2026-10-24T12:05:54+07:00 — Hướng dẫn cáp đã cập nhật, ảnh A4 có mốc vẽ mới
+
+- 2026-10-24T12:05:54+07:00 — XONG facts frontend 12:01: 640db526c08791bb45eee91596173d15dac40f90, android-a4-cases + GO-request (+4/−3). Theo97bf73a, cùng snapshot seq ảnh/log; khung_sau_doi_anh_ms tính từ app đã vẽ da_ve_ms, dấu - khi chưa vẽ, âm/thiếu chưa đủ. Giữ300ms là đề xuất chờ lead chốt, không tự suy app đã vẽ thành compositor/pixel đúng hoặc đạt setup. Kiểm15ca/têntrường/NFC/diff sạch; chỉ docs, không API/adb/test/GPU/A06. Đã báo lead cả640db52 và cap-guide7ea4aed; chưa gửi frontend đangquota tới12:10, nhờ lead chuyển khi phù hợp; chưa gửi owner.
+- Hướng dẫn cáp: 7ea4aed6397e00f3d53053a9028a123f06b5c53e, 15 dòng, script/hook đã main099fdbf; appbf5a047/QAbàithử8f58b09 vẫn chưa main/chưa cài, giữ CHƯA DÙNG tới lead cài. Chỉ A2 nút5 STT-only0đ trong bài cáp, không A3; fake PC không chặn client shop Android.
+- Tiếp: lead review/cherry-pick hai commit riêng và chốt đề xuất L04≥300ms; khi có quyết định mới cập nhật rubric/GO, chưa tự đổi. Chưa có bằng chứng cài/render/USB owner từ docs. Frontend quota là quan sát màn trong lần kiểm này, không tự làm thay/giao việc khi lead vẫn hoạt động. Kiểm đọc `git show --check --stat 7ea4aed` và `git show --check --stat 640db52`; không có test app cần chạy. PO chờ việc mới.
+
+- 2026-10-24T12:11:46+07:00 — BẮT ĐẦU lead 12:10: chốt setup A4 cần cả khung_sau_doi_anh_ms≥300 và khop_anh đạt ngưỡng QA; sửa cases/GO, giữ ngưỡng khop_anh chờ QA, không tự chọn giá trị/thang đo. Chỉ docs, không API/A06/GPU/test.
+
+## 2026-10-24T12:12:29+07:00 — Setup A4: sàn300 đã chốt, khop_anh chờ QA
+
+- 2026-10-24T12:12:29+07:00 — XONG lead 12:10: edade2e180563d8c66a82bd1dbed482f2436b045, android-a4-cases + GO-request (+5/−4). Setup mỗi ca có ảnh cần đồng thời khung_sau_doi_anh_ms ≥300 và khop_anh đạt ngưỡng QA, cùng snapshot/seq/lượt/request. Sàn300 đã duyệt là cần chưa đủ; ngưỡng/cách tính/thang đo/quy tắc khop_anh CHỜ QA, không tự đặt giá trị/hướng so sánh. L04 ảnh đen giữ đủ hai cổng; chưa đủ setup không tự cộng đạt/trượt model. Giữ15ca/quỹ1000/kếtquảUNRUN. Kiểm nội dung/NFC/diff sạch, không test/API/adb/GPU/A06/key,0đ. Đã báo lead/frontend qua Herdr; frontend màn chờ nhập đã trở lại sau reset, không tự nhận/giao dự phòng.
+- Tiếp: lead review/cherry-pick edade2e; frontend bổ sung chỉ số, QA chốt ngưỡng và cách chứng minh đúng ảnh trước GO. Không dùng ≥0 cũ hoặc chỉ300ms để cộng đạt; ghi ngưỡng mới sau khi QA/lead chốt, không đổi mẫu/tiêu chí giữa buổi. Không gửi owner hoặc mở run. Kiểm đọc `git show --check --stat edade2e`; không cần test cho docs. PO chờ việc mới.
+
+## 2026-10-24T12:27:30+07:00 — bàn giao soát hash và cổng ảnh A4
+
+2026-10-24T12:27:30+07:00 — XONG lead12:21/12:23: 9d5bf0a1b22350eb8822aa607c8596805b3fb887, bốn docs android-a3-a4/a4-cases/a4-go-request/cap-guide (+29/−13). Ghim a3-cap8cb7794/debug12ab4f2a… và a4-xemanh88ad6a3/debug6e315ac6…, SHA đầy đủ đã đối chiếu APK có sẵn. R8 báo cáo49b7c02 SHA2c667f3b… đã xác minh, DAT_TINH_CON_MU trên8cb7794, release unsigned175205c3… phân biệt debug. Giữ stt_hint TẮT. Lead12:23: ≥300ms, gan_nhat đúng ca duy nhất/không hòa, khop−khop_thu_hai≥0,00010, khop≥0,99990 cùng snapshot/seq; thêm hiệu chỉnh0đ A06 đủ15ảnh KHÔNG POST trước GO, không đạt báo lead/không hạ ngưỡng. Ngưỡng đã chốt;88ad6a3 còn thiếu bằng chứng runner-up/hòa, QA bản bổ sung/hiệu chỉnh/máy thật UNRUN. Kiểm NFC/bảng/link(local hoặc main)/15ca+rubric+SHAasset không đổi/guide15dòng/diff sạch. Không API/key/adb/GPU/build/test ứng dụng. Chưa gộp main.
+
+Bước tiếp: lead review/cherry-pick 9d5bf0a1b22350eb8822aa607c8596805b3fb887; frontend/QA bổ sung runner-up/không hòa rồi ghim APK cuối. Chờ slot A06 và hiệu chỉnh15ảnh0đ trước GO; không tự chạy. Nguồn ngưỡng6fdf33b + lead12:23, nguồn R8 tại49b7c02:android/tools/results/r8-kiem-ke/r8-kiem-ke-8cb7794.json.
+Lệnh kiểm nhẹ: `git show --stat 9d5bf0a1b22350eb8822aa607c8596805b3fb887`; `git diff 9d5bf0a1b22350eb8822aa607c8596805b3fb887^ 9d5bf0a1b22350eb8822aa607c8596805b3fb887 --check`; `wc -l docs/spec/android-cap-guide.md` (15). Không chạy pytest/adb/GO từ bàn giao. Các link android-plan/brain-port/a3-go-request/usb-stt có trên main, không thêm bản sao vào nhánh PO.
+
+## 2026-10-24T12:29:41+07:00 — bổ sung A4 6707291
+
+2026-10-24T12:29:41+07:00 — XONG cập nhật frontend 12:28: commit 1c1fed2b0e1f15bcec9c1c5496ef484018e9b48c (sau 9d5bf0a), ba docs A3/A4, A4 cases và GO-request. Bản tham chiếu A4 6707291e508e8f84847d72d7365bd5f86c97239e; APK debug 24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570 đã SHA256 đọc file có sẵn, không build. Đã đọc source BangChungKhung/HieuChinhA4/SoKhungAndroid/XemAnhActivity: log gan_thu_hai, khop_thu_hai, gap, hoa và cách bật giữ ≥0,8 giây ở 1/3 giữa/extra hieu_chinh=true, dòng hieu_chinh lan=N. Giữ chờ QA/hiệu chỉnh A06 UNRUN, ngưỡng lead 12:23 và stt_hint TẮT, không tự hạ ngưỡng/không POST. Kiểm NFC/bảng/SHA/15 ca+rubric+SHA ảnh không đổi/diff sạch; không test ứng dụng/API/adb/GPU/key. Bàn giao QA tool aa9a463 đã nhận, không coi GO; ngưỡng lead đã chốt, hiệu chỉnh thật chưa chạy.
+
+Bước tiếp: lead review/cherry-pick 1c1fed2 sau 9d5bf0a nếu chưa có; QA review đúng bản 6707291/SHA trước hiệu chỉnh A06. Không dùng bàn giao tool aa9a463 làm GO hoặc suy đã kiểm Android thật. Lệnh kiểm docs: `git show --stat 1c1fed2`; `git diff 1c1fed2^ 1c1fed2 --check`. Không chạy tool/adb/API từ bàn giao.
+
+## 2026-10-24T13:17:03+07:00 — khung báo cáo A3
+
+Đã tạo /home/duckcy/work/live-assistant/status/a3-result-template.md,27 dòng, khung trống để lead điền; không commit. Rubric theo a3-run-plan.md,Keystore để lead đối chiếu6/6 lúc13:10, không tự điền kết quả buổi. Đã báo lead; bước tiếp chờ lead nhập số/nguồn. Chỉ docs/kiểm dòng, không lệnh vận hành hoặc test. PC HOLD và A06 do lead giữ từ13:09 vẫn hiệu lực, không tiếp quản máy/key/API.
+
+## 2026-10-24T21:35:04+07:00 — sau fork, sự cố A3
+
+Đã ghi /home/duckcy/work/live-assistant/status/a3-incident-20261024.md,16 dòng theo lead21:34; lead tự commit. Nguồn giờ/run/usage do lead cung cấp, đã đối chiếu lead-checks và hash bafdefc đầy đủ qua Git, không tự chạy chẩn đoán hay đọc dữ liệu owner. H1 và UI ghi riêng; H3 chưa chứng minh. Bước tiếp chờ QA/brain review bafdefc và lead chỉ đạo; không tự kiểm A06 hay cấp/rút GO. Kiểm nhẹ đã làm: đếm16 dòng/khoảng trắng; không cần test sản phẩm.
+
+## 2026-10-24T22:16:33+07:00 — báo cáo A3 đã điền, owner chấm đạt
+
+Đã tạo /home/duckcy/work/live-assistant/status/a3-result-20261024.md từ bench/results/a3-run/a3-20261024-2114 tại af06d63 + lead-checks/L-62; giữ template cũ và incident cũ. Báo cáo đã có đủ7 dòng tiền (estimated),5 câu ĐẠT theo owner chứ không UNRUN theo chỉ đạo cũ22:12; không có nội dung hội thoại. Ledger28,4643125đ/shop28,4635đ, within10pct arithmetic=true, compare BLOCKED vìmore_than_five_requests. Bản sửa bafdefc chạy được, không ghi lại chờ QA như lúc trước. Không ghép tự động7request thành5câu. Đã báo lead; lead tự commit file điều phối. Bước tiếp chờ việc mới; không tự chạy đối soát/A4/GO hoặc đọc key/thiết bị. Kiểm chỉ tài liệu/số từ JSON đã lưu, không test sản phẩm.
+
+## 2026-10-24T22:25:54+07:00 — cổng ảnh A4 thay chốt cũ
+
+2026-10-24T22:25:54+07:00 — XONG lead22:23: ce76dcdd90f6652cc26ac0cc9a82d809b39a5ef9, chỉ android-a4-cases + GO-request (+12/−9). Cổng mới thay chốt12:10/12:23: khung_sau_doi_anh_ms≥0, gan_nhat đúng duy nhất hoa=0, gap≥0,00010, khop≥0,99990 cùng snapshot/seq; bỏ sàn300ms vì MediaProjection màn tĩnh không có khung mới. Nguồn hiệu chỉnh A06 lead22:23/69425062: mọi khung sau vẽ đã thu khop1,0; còn thiếu G03/G04/G10 theo lead-checks, không tự ghi đủ15ca/GO. Đã bỏ mô tả chưa có hiệu chỉnh, ghi QA nguồn/JVM1c4a5cf. Kiểm nội dung/NFC/diff và xác nhận bộ15ca/rubric/quỹ/lệnh/điều kiện dừng không đổi. Không test sản phẩm/API/GET/key/adb/GPU/thiết bị; chưa gộp main.
+
+Bước tiếp: lead review/cherry-pick ce76dcdd. Hiệu chỉnh đủ ca còn thiếu và GO do lead giữ; không tự dùng sàn300ms cũ hoặc chạy thêm. Lệnh kiểm docs: `git show --stat ce76dcdd`; `git diff ce76dcdd^ ce76dcdd --check`. Các kết quả hỏi đáp/WER A4 vẫn UNRUN, không suy từ khop1 thành đáp án đúng.
+
+## 2026-10-24T22:30:51+07:00 — nháp câu hỏi owner25/10
+
+Đã tạo /home/duckcy/work/live-assistant/status/owner-questions-20261025.md,19 dòng; mỗi Q có đề xuất/quỹ/rủi ro, có mẫu trả lời1dòng, chưa gửi owner và không commit. Ghi thông tin mới nhất hiệu chỉnhA4 đã15/15 tại22:26 (thay phạm vi còn thiếu3ca ở bản chụp22:23 trongce76dcdd); bản này không tự cấp GO. Bước tiếp lead review/cập nhật trước gửi. Đã nhận QA449d892: gate≥0 và identity/binding, canonical docs đã sửace76dcdd trên nhánhPO, không đưa số giảQA thành đoA06. Chỉ kiểm docs/NFC/19dòng, không cần test ứng dụng. Giữ ngoài A06/GPU đang do voice sử dụng và không tự chạy trả tiền.
+
+## 2026-10-24T22:59:04+07:00 — nháp báo cáo sáng25/10
+
+Đã tạo /home/duckcy/work/live-assistant/status/morning-report-20261025.md,30 dòng; phần tối24/10 theo lead-checks tới22:56, đêm để trống5hàng cho lead điền, owner3việc rõ. Không commit/gửi owner. Lead cần cập nhật số đêm và quỹ/GO trước dùng. Herdr read thấy ô nhập lead có chữ nên không prompt chèn; báo lại qua phản hồi hiện tại, không nhận việc/duyệt thay lead. Không dùng API/GPU/A06/test; kiểm tài liệu nhẹ. Lệnh xem nếu cần: `cat status/morning-report-20261025.md`, không chạy phép đo từ handoff.
+
+## 2026-10-24T23:05:53+07:00 — Q6 xin phép ghi âm và cập nhật cap-guide
+
+Q6 đã thêm vào owner-questions25/10,20dòng, chưa owner đồng ý/không được tự ghi âm. Đề xuất chỉ laptop0600/không gửi đi/xóa sau phân tích chậm nhất7ngày. Morning-report đồng bộ6Q và nhắc xin phép, vẫn30dòng; các số đêm để trống. Files điều phối để lead commit.
+Cap-guide: commit c122aaf6 trên nhánh mới la-po-cap-guide-20261024 từmain61aab39e, nhánhla-po cũ giữ nguyên. Đã áp3điểm frontend,15dòng, sửa đúng dòng3/4/10. Chờ lead cherry-pick; không coi QA ac15ca76 là đã đo APK3444605a trên A06. Không test live/adb/GPU/API. Kiểm đọc `git show --check --stat c122aaf6`.
+
+## 2026-10-24T23:23:33+07:00 — TASKS/Q6 trong lúc main đóng băng
+
+Đã sửa file điều phối cây chính: TASKS6ô trạng thái (T5.40/T5.68/T5.70/T6.2–T6.4), owner-questions Q6 (20dòng) và morning-report câu xóa âm. Không sửa code/worktree/commit/mainHEAD. Giữ đóng băng a869f72 theo lead23:20, không yêu cầu gộp. T5.40 CLI mở không là GO; chưa có kết quả3POST. T5.70 CLI false/A-B LLM chưa chạy, không lấy A/B Whisper làm thay. Nguồn tảiGPU2f76c687/72câu là phép mẫu tổng hợp, không cam kết chữa treo hay bật shared_lock. Lịch âm: xóa sau phân tích; quá7ngày dọn khi máy chủ chạy, PC tắt lâu có thể giữ hơn7ngày tới trước việc khác ở lần mở server kế tiếp. Chưa owner đồng ý ghi âm. Đã báo lead; bước tiếp chờ giao việc, không chạm nguồn buổi T5.40 đang ghim.

@@ -939,3 +939,162 @@ Lead11:08giao trướcA3~11:30; commit7b21c4435c4cc98530f7a429ef83f4a4d95d4fb5: 
 ĐẠT source/CPU dướiquytắcmộtoperatorA06. Cảnhbáo khôngkhóaatomicgiữahaingườicùngputGO(checkrồicat/mv); khôngchạydouble --apply. --drain-clean/samekey/PCHOLD/shopsettled cầnleadACK,2copybyteidenticalkhôngthayEOF/usageafter. MATCHchỉtiềnphầnđãchạy,khôngđủ5câu/Androidacceptance. Khôngadb/GET/API/key/GPU/cổng/worker/càitừQA. Khôngsửatoolpeer. MọiQAprocessđãxong.
 
 Lệnhtest: QA_A3_TOOL_SOURCE=<checkout-ghim>/android/tools/a3_doi_soat.py CUDA_VISIBLE_DEVICES= python3 tests/fixtures/android-reconcile-review/test_qa_a3_tool.py -v; ownerunittestdiscovernhưREADME. Cònlạileadgộpreport/quyếtoperator,QAkhôngtựdùngthiếtbị.
+
+## 2026-10-24T11:25:36+07:00 — QA cap228bb39: appĐẠT/scriptP2chờfix
+
+Lead11:21giao pin228bb3914fa4dae00649da91c7bc5418bcaed969 so2b40693. Reportcommit86397ca6eec841b3bcb4903c563e96db19684a8e: bench/ANDROID-A3-CAP-REVIEW.md+JSON+probe_cap_script.py. ArchiveQA `.scratch/android-cap-228bb39`, cleanassembleDebug/testDebugUnitTest/lintDebug/assembleDebugAndroidTest55sSUCCESS/256PASS0fail-error-skip;lint0error8warning. APK22982215/SHAfe9fd30fcf7a37f88d6be5421dafd2cefcc443256f35f71838a78feb8f70d42b, testd6028f34giữnguyên. aaptpermissionsnguyênbyte2b7quyền/test0;NSCchỉ127cleartext/base+apiHTTPSsystemCA/noUser/noDebug. 8DEX102networkrefs,appchỉthêmKetNoiWs/Companion với IPbyte127/port8771/publicnohost+postconnectcheck; hookinternalnoiCongchỉtest. Brain/bimat/build/manifestdiffempty. Buildsession34201 vàscan66677đãexit0.
+
+M5scriptKHÔNGtrong228tree; đãghim31ed61d1f6a4ad62914b9e8a7901820d1bfadecd. :11PORTenv/:18/:26reverse ngoài8771, probeadbgia branchgo xácnhận8770/8772/not-a-portđềulọt. Báolead+voice ngay; chờvoicefixhash. Tokenstdin/noargv/noprint đãđọcsource, chưachạyđườngcopythật. Khôngsửapeer. Lệnhprobe: python3 tests/fixtures/android-cap-review/probe_cap_script.py <script-ghim> <scratch-own>. LệnhQAkhôngđụngadbthật/key/token/networksocket/điệnthoại.
+
+Tiếp: khivoicebàngaohashfix, gitshowdiff+rerunprobechỉscript (khôngrebuildappnếu228khôngđổi), phụlục/commitreviewkhépkếtluận; báoexacthashlead. Khôngcài/API/GET/GPU/worker.
+
+## 2026-10-24T11:33:41+07:00 — M5khép, bắtđầuA4
+
+Pinapp228bb39khôngđổi; scriptfix8b9f4d0d2b05c8a04a302c379d69258ad15aca59 đọcsource/rerunprobe +8ownerCPU chạyQA PASS0,24s; bash-nexit0. Override8770/8772/not-a-portexit3trước0adb,defaultremove8771; source+fixturetestnối tokenstdin/noprint. Nocurl/adb/listenerthật. Commitphụlục0d0a3a0ff473f06b1e137513c8b2de0c5fd64a79 parent86397ca,reviewtoànbộ5mụcĐẠTchođúngcặphash. Raw `.scratch/cap-script-8b9f4d0` chứa8testlog/probejson. R8e0349e4chỉpeerbáo,chưaQAkiểm.
+
+Lead11:31 tiếpA4(T6.4): offlineledgerwhitelist+chépcâu+chuẩn, guidance9/10/limits5/5,WER30câu379từ≤10%chếđộcáp,câuđầu≤6s,tiền±10%dùngcompare. Đangđọccôngcụmaintrướcviếtphầnthiếu; khôngadb/API.
+
+## 2026-10-24T11:43:48+07:00 — ưu tiênbbfc8dd, A4tạmWIP
+
+A4bench/android_a4.py WIPcommit5715b881b993f66b943d0400b01359f71a9203c5,283dòngchưa test/chưađạt; nguồninputJSON0600/contenthumanreview+379WER+physicaltiming+comparecap1000. Brainparamsd1dd1b6f433d1e5f5189cf6b66e9cb99798f0672 đãbàn giao17fixture,QAđọcdiffnhưngchưachạy, copya3module `.scratch/a4-reconcile-d1dd1b6`; khôngmergeWIP. MainchưaghépparamsđếnA3xong.
+
+Lead11:42ưu tiênbbfc8dd trongappdd55e0645dd533dc1bccf5acf629f4fc8ee82f32 mới. ĐangràcápWERtool; sourcecap-thu.sh16–24lspulltrực tiếp externalteamappchưarun-as; cap_wer.py duplicateIDlastwins, outputO_TRUNC cósẵn644khôngfchmod. Đãbáolead+voice,sắpprobeCPUkhôngADB/network. DocsPCfakekhônglàmAndroidfake, nêntrướcsmoke0đcầnxácnhậnkhôngGO/khônggửimodel. Khôngsửapeer/thiếtbị.
+
+## 2026-10-24T11:51:49+07:00 — 79c5230đạt, queueviewer/cache/A4
+
+PhụlụccapWERcommit8f58b09cd1bfd50ef511af480807fe0fa06c0710(parent8d42a05)khépR1–R5sourcescriptCPU:7QA0,014s+4toolownerchạyQA0,29sPASS,bash-nOK. Probe644sửađúnghợpđồngmainrc2 giữsentinel, khôngđòi600khitừchối; raw `.scratch/cap-wer-79c5230`. Snapshottoolcopy79+goldenTSV/profile+serverlinkQA chỉpureWER. Khôngadb/socket/GET/API/key/GPU. Appdd55archive259PASS53s/lint0+8/APKd8a4aaa3d5369effbba8a9edded2022518a002ad1a1df69df5943287d0c3a3a1/7quyềngiữ; chưaAPKchứaA2filesDir79fix, đãbáofrontendphảighép. Sourcecapmodevắngmặcđịnhcaplegacy,ghiđúnggiớihạnkhôngclaimallabsenceblocked.
+
+Queuelead11:47/11:50: (1)xemảnhd1820e209fc9586fe0e78a67d90028bf9930b90b từdd55: đangđọcsource, logchỉcase/ảnh/sha/số, nghiP2bằngchứngkhung timestampkhôngcùngsnapshotbyte (layKhung rồimoTađọctimestampmới), chưaprobe/chưabáofinding. (2)c6ddb711b27555321cb6865815803603cb0d334a T540offlineguard60/slot/CLI=false; chưareview. (3)quayA4toolWIP5715b881 code283dòngchưa test; brainparamsd1dd1b6 đãcopy `.scratch/a4-reconcile-d1dd1b6`, chưamerge. Mớifrontend/POcó docsandroid-a4-cases(main db9077e)rubric15ảnh; tool cầnđọclạirubricmaintrướctest/gắnfixture. Khôngcài/ADB/API/GPU.
+
+## 2026-10-24T12:04:02+07:00 — cacheguardxong, queueL57/viewer/A4
+
+Cachec6ddb711b27555321cb6865815803603cb0d334a checkoutdetached `.scratch/t540-c6ddb71`. Report e9cb59a94349012a017f6545c525188d5a3da9c8/bench/T5.40-PROBE-REVIEW.md+JSON+5manualprobe,60ownerCPU chạyQA PASS59sub5,34s,5QA0,496sPASS. Audit2keyactual/allbind-connect-sendto; tấtcảMockTransport/fakekey, khônglistener/key/API. CLIoff/defaultcustomtransportrejecttrướcI/O; cap60trướcPOST;slotFDđónggiữfileheldcầníeadreviewkhôngautotrả. Mock+readerNonevẫnPinnedKeychofixtureHOME,đãghigiớihạnkhôngclaimngănmọikeyreadprogrammatic. MainGOJSONreader/releasechưasẵn,khônglive. Testsession5772đãxonglogđọc60PASS; bootstrapthiếuscratchredirectchưachạytest.
+
+Queuelead12:02:7a9a23c(la-voice-l57,stt_hintoffEQ)chưareview; sauđófixviewer97bf73adc23d5bc271708d86fd89c388f11181f1(từ6e4c5ce cófilesDir79), sauđóA4bench WIP5715b881 (chưa test). Viewerbaseline90a32a7đãbáoF1/F2source-only; owner97 đãsnapshotkhung+drawablemarkers/cầnQAdelta. DữliệuA4docs/cases15mainđãcó; brainparamd1dd1b6+gocap1bceb064610c7d01d92ff798a808806b0ae32984chưaghéptrướcA3; QAkhôngmergeWIP. KhôngADB/API/GPU/thiếtbị.
+
+## 2026-10-24T12:11:58+07:00 — L57 hai P2; viewer delta đang build
+
+L57 pin7a9a23c:40PASS20,48s/2QAFAIL0,003s, probe `tests/fixtures/stt-hint-review/qa_stt_hint_probe.py`; raw `.scratch/voice-hint-7a9a23c/.scratch`. Catch CancelledError nuốt task cha và negativehint34/40voiced; đãbáolead+voice, chờfix. Viewer97bf73a đang archive `.scratch/android-a4-view-97bf73a`, gradleCPUofflinecleanassemble/unit/lint logqa-build.log. Queue mới lead12:10 sauviewer: metadatae9b1d15+ef651f8; saukhop_anh thì đềxuấtngưỡng14asset. A4WIP5715b88 chưa test; khôngadb/API/GPU.
+
+## 2026-10-24T12:19:00+07:00 — review metadata/viewer xong, A4 + khop_anh
+
+Viewer97bf73a review3fde383:264JVM56s/lint0+9/APKc94b9d13,14assets/quyềnkhớp,F1F2sourceCPUđóng;pixel/A06UNRUN. Metadatae9b1d15+b6a437f90PASS70sub18,09s/3QApass1P3erroroverflow; owner0073fa1đãsửa,QA phụlụcb80aada4probePASS+6focused7sub0,43s,khépP3. Hint7a9 report4303a55haiP2chờvoicefix. A4benchWIP5715b88 naythêmfixtures/test_android_a4.py;38PASS8sub0,13s banđầu nhưngvừađổi bỏlặp17testkếthừa,chưarerun. Dependencycompare1bceb064sourceowned `.scratch/a4-reconcile-1bceb064`, khôngghéppeer,defaultA3khôngđủ. Bổsungdocs/privateCLI cònchưaxong. Frontendkhop_anh88ad6a3đãđến; cầnQAđềxuấtngưỡng14assetgiả,khôngxemfixturelàA06đạt. KhôngAPI/GPU/adb/key.
+
+## 2026-10-24T12:25:09+07:00 — L57/cache/khop done offline; A4 còn WIP
+
+Hint9185da6QAtựkiểmtrướctinleadđổigiaoBrain:2probePASS0,005s+50scoped20,70s auditkey/socket,phụlục2ca39c7,parent4303a55,2P2đóngCPU. Khop88ad6a3proposal6fdf33b:210/210đúng+0/2730sai3size5JPEG;stress84dịchcrop1casai nearestG05→G01,chặnbởisàn .99990;đềxuất bestđúngduynhất+gap .00010+sànscore .99990+300ms,logrunnerupchưacó. Gửilead/frontend,chờhashkhopmới/leadchốt;A06UNRUN. Cachee37374PASS87sub6,08s+5QA1,13s,kếtluậnGO/slotĐẠToffline,CLIoff,reportđangcommit;raw `.scratch/t540-e373cde/.scratch`.
+
+A4bench/android_a4.py WIP5715b88 có21tests4subPASS0,09s với compareowner1bceb064 ở `.scratch/a4-reconcile-1bceb064`;chưachốtdocs/probe/fullreport. Fixturetests/fixtures/android-a4 làtoàngiả15lượt/30câu379từ,khôngnghiệmthu. Cầnfixnoaudioeligiblekhôngđòiusefulsentence,true;pinreference rubric;giữG01→G02cùngSID/thứtự. Tiếptests/README/CLIguardrồicommit. KhôngGET/API/GPU/adb/key/cổng.
+
+## 2026-10-24T12:32:16+07:00 — bàn giao queue mới, tất cả CPU/offline
+
+HEADQA acfdbcc9438f0e1fd7c8827fb6ddc47ef17067ea;code tracked sạch,untrackedown `.b/.scratch/.t/.tmp` giữ. Không tiếntrình QA test/build cònchạy (đãpoll mọi session),khôngkeythật/GET/API/GPU/adb/cài. Khôngmergepeer/main.
+
+- T568chuỗief651f8/e9b1d15/0073fa1:QA b6a437f+b80aada,90PASS70sub18,09s trênpinđầu;fix4QA+6focused7sub0,43s. P3overflowkhép,sourcehintchưacówhitelistđãbáobrain. Mainleadđãgộp.
+- L57hint7a9→9185da6:report4303a55+2ca39c7df4251e23fd848afaf6d5998f52cf4d92. 2P2cancel/negativefix,50CPU20,70s+2QA0,005sPASS,noGPU. Lead12:20đãgiaoBrainreviewnhưngQAđãxongtrước,nênđãbáođểkhônglấysố531ownerthànhQA. Cờ0/mặcđịnhtắt,khôngclaimWhisperthật.
+- Viewer97report3fde383264JVM56s/lint0+9/APKc94b9d13,F1F2đóngsourceCPU;pixel/calibrationUNRUN.
+- Khop88proposal6fdf33b72a8227f82626efa08edf1c8e62909b2a+bd1887dportable:210đúng/2730sai3size5JPEG,mingap0,00019097. Stress84dịchcrop có1nearestsaiG05→G01;đềxuấtbestđúngduynhất+gap≥.00010+sànscore≥.99990+300mschặncađó(54nhậnđúng/30từchối/0sai). Source670runnerup/tie8dec vàhiệuchỉnh0đĐẠT;review1c4a5cf84a3a3c9d55cdc03651824c41af9c9985:272JVM55s/lint0+9/APK24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570,quyềngiữ. Chờleadchốt+slot hiệu chỉnhA06 trướcGO,khônglấyPillowmôphỏnglàmSkia/compositorproof. Đãbáolead/frontend.
+- Cachee373cha c6:reportc3ed5f547665304cfc409383bd13008cbd58e09a.74PASS87sub6,08s+5QA1,13s;CLIoff/GOJSON/cap60/slotcleanupĐẠTCPU. Unknownkhôngrefund;hủy2lầnđợiEOFmớitrảslot. NhảT540khisạchkhácluậtT570;chưaGO/live.
+- A4toolbaseWIP5715b88 +aa9a463bc41f4994db08c3993e058e5148bb1708 +acfdbcc9438f0e1fd7c8827fb6ddc47ef17067ea:bench/android_a4.py,ANDROID-A4-TOOL.md,fixtures/android-a4,test_android_a4.py.24PASS4sub0,09s;22caguardkey/socket/subprocess+2caseCPUthêm(mấtđápgiữmẫusố/Decimal10%epsilon). DryCLI `.scratch/a4-tool-dry-122737/result.json`0600,fivefixturePASSnhưngfullacceptanceUNASSESSED. Nguồnfixturepublic/fakedevice/timing/ledger,khôngownertext. Reuseowner_contentprivate_read/voice.wer/braincompareparams1000,max_requestspinplan(gồmTTS0đ). Dependencybrain1bceb064610c7d01d92ff798a808806b0ae32984 ở `.scratch/a4-reconcile-1bceb064/a3_doi_soat.py`,chưamergeQA/main;defaultA3cũBLOCKED/4costtestskiprõkhithiếuparams. Lệnhtest: `QA_A4_RECONCILE_MODULE=$PWD/.scratch/a4-reconcile-1bceb064/a3_doi_soat.py CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -c tests/pytest.ini tests/test_android_a4.py`. Dữliệuthật0600,mappingtrướcquestion,semanticreviewer,âmthậtnotcallback;P01–P08chưaautochấm.
+
+Bướctiếp:leadreviewcáccommitchưaghép/ghépdependencyA4sauA3,chốtthreshold+hiệuchỉnh0đkhiA06cóslot;QAkhôngtựadb/API/worker. Chờviệcmớihayhashfix,theotaskđãxongkhôngtựmởlive.
+
+## 2026-10-24T13:14:41+07:00 — 1bceb06 review + queue pricing
+
+Lead12:42giao1bceb064610c7d01d92ff798a808806b0ae32984chad1dd1b6,nền12c9a258f5125595e763ee6e82c5184783a10d4f. Ownedcheckout `.scratch/a4-params-1bceb06`, overlay13fileQAtool/test/fixtuređúngacfdbcc,khôngmergepeer. Chạy44PASS26sub0,44s dưới audit2key/socket/subprocess:20owner+24QA,khôngskip. Đangbổsungprobeequivbaseline/corpus/CLIdefaultA4,reportchưacommit. Bootstrapđầucopyrelativefiletrongcwdpinthiếusource,dừngtrướccollection,đãsửaabssourceQA,khôngproductionfailure. BaselineartifactreportSHA4e7c79e914faec05f19cb30b74b563087dd3381c6c1de7f1c2274e9c0731e7d2giữbyte. Baselinesource `.scratch/a4-params-1bceb06/.scratch/a3_baseline.py`.
+
+PC HOLDlead13:09A3giữA06:khôngadb/cài/key/API/Shop;CPUfakeđược. Lead13:13thêmqueuee5d893248ccb32bec0f69a2411cf4921de1948e5pricingpinT540,chưađọcdiff/chưaGET. Khôngtựreviewe5trướcchốt1b.
+
+## 2026-10-24T21:26:03+07:00 — phục hồi sau reboot
+
+Đãđọcgitstatus/handoff/rules,HEADad510f43698c709fb93c7efc6608b1291f62e7c9,tracked sạch. 1bceb06formalreviewad510 đãcommit13:16,44PASS26sub+6QA,đãgửilead/brain. e5d8932 `.scratch/t540-price-e5d8932`logqa-pricing-tests82PASS96sub8,00s(trướcreboot),chưareport/probeđộc lập. Dba1bccmetadataA4đọcdiffsơbộchưarunJVM; lead13:15đềxuấtcallback+hiệuchỉnh0đđộlệch→loa/uncertainty,toolhiệnchỉphysical_audio. Tiếp e5reportrồidbareview+thêmkiểuước tínhrõràng,khônggáncallbackthànhâmthật. PC HOLD key/APIvàA06leadgiữlúcrestore21:24;khôngadb/GPU/listener. KhôngkhôiphụcGO/PID/slotruntimecũ.
+
+## 2026-10-24T21:37:24+07:00 — ưu tiênA3ĐẠTCPU,tiếpqueuecũ
+
+E5d8932review97b66d7908bc8880e5caf65b01006f2a0f0166e5:82PASS96sub8slogtrướcreboot+5QA0,836s sauresume21:24,ĐẠTsource/offlineCLIoff,đãbáolead. Phầnưu tiênlead21:26→21:30đãchốtCoTiengKHÔNGhuỷ,hẹn3500,partialmớihuỷ. Voicecea185f+UI37b9+ghépbafdefcđúngnền2b. FrontendbafđồngbộpartialLoi+truyềnnhatKy theoQA.
+
+QA6a13bd6e35d8db00cfdf5c8b48eab7c6a8f356f6:bench/ANDROID-A3-SUA-REVIEW.md+JSON+tests/fixtures/android-a3-sua/QaA3CommitReviewTest.kt. Archive `.scratch/qa-a3-sua-bafdefc`;cleanassemble/unit/lint235PASS0fail/errorskip51s,lint0+8,APK22.900.263SHAa2ac5cdfe0dd7a00fb2f4d6a62bb1080ff484616f3ef7afc3a88f373503480df. Gitdiffngoàigiong/DieuPhien/UI/test6filerỗng,brain/tiền/manifest/NSC/toolskhôngđổi,8usespermEQ. Thêm5QAfocusedJVM14sPASS:noise3500/newTam3499→6sno-cut/xongriêng1lần/errorpartialkeep/UIlogno-text/stopfatal. APK235đọctrướcchépprobe,khôngclaimall240rerun. Đãbáolead/frontend/voiceĐẠTchocàikiểmlog;Googlekhôngcócallbackvẫnchưachứngminhfixthiếtbị. Khôngadb/A06/API/key/GPU.
+
+Tiếplead13:15:reviewdba1bcc(mốcmono/yeu_cau)rồithêmtoolcalibrated_callbacknhãnESTIMATED+uncertainty,filehiệuchỉnhsố0đ;hiệntoolchỉphysical_audio. Chưađọccalibrationthật/ghiâm. LeadgiữA06/PC HOLD21:24chưađóng.
+
+## 2026-10-24T22:13:13+07:00 — phục hồi / chờ nền A4 sạch
+
+HEAD831efb6b226660bb16e7d52ec1107cd903a1bafe: dba1bcc review đã commit, archive build274PASS/43s, lint0+9, APK723a1c8f8eeb369d3411b7b91bdf3f230646a46382bc1484ddddb898aa89420d. Report bench/ANDROID-A4-MOC-REVIEW.md + JSON; chưa gửi lead trước terminal tắt. Parser calibrated_callback WIP bench/android_a4.py + tests/test_android_a4.py + tests/test_android_a4_calibrated.py:33PASS4sub0,16s trước terminal tắt, chưa docs/commit. Luật lead21:37: upper<=6000 PASS ESTIMATED; lower>6000 FAIL; còn lại UNASSESSED, cùng device/APK/voice/route, physical ưu tiên. Không runtime.
+
+Lead22:12 yêu cầu nhánh tool sạch sau hash main có params (chưa nhận hash); giữ lịch sử QA, không tự rebase trước nền. Sẽ chốt WIP riêng trước, rồi chọn đúng file tool/fixture/test lên nhánh sạch, loại review/code trùng main. Tracked WIP giữ nguyên; .b/.scratch/.t/.tmp là dữ liệu QA, không clean/xoá. Không tiến trình test cũ được khôi phục. A3 lead21:44 báo 7lượt28,46đ/±0,003%, compare7>5 giữ nguyên không sửa mẫu. A06 đã rút, PC HOLD hết nhưng mọi paid/adb cần GO mới.
+
+## 2026-10-24T22:14:23+07:00 — chốt parser, chờ nền để nhánh A4 sạch
+
+HEADfe80cf8a2be06fc9e422a6791a4654c68bafd720. Parser/docs/test/example hiệu chỉnh đã commit riêng;34PASS4sub0,26s actual compare `.scratch/a4-reconcile-1bceb064/a3_doi_soat.py`, audit2key/socket/Popen. Test command: QA_A4_RECONCILE_MODULE=$PWD/.scratch/a4-reconcile-1bceb064/a3_doi_soat.py CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -c tests/pytest.ini tests/test_android_a4.py tests/test_android_a4_calibrated.py. Giới hạn: hiệu chỉnh chỉ số fake, không A06/loa/route thực; physical ưu tiên; upper<=6000 PASS ESTIMATED/lower>6000 FAIL/còn lại UNASSESSED. Cùng device/APK/voice/route và SHA tệp0600 bắt buộc, không infer từ log callback.
+
+Dba1bcc report831efb6b226660bb16e7d52ec1107cd903a1bafe đã gửi lead:274cleanJVM/43s lint0+9, APK723a1c8f8eeb369d3411b7b91bdf3f230646a46382bc1484ddddb898aa89420d; mốc log numeric không âm vật lý. Chưa tự ghép Android.
+
+Lead22:12 đang gộp params/review/cache; chờ họ báo hash rồi tạo nhánh tool sạch từ main đó, đưa đúng tool/docs/test/fixture (base5715b88/aa9a463/acfdbcc+fe80cf8a) và loại phần trùng main. Không mang cả lịch sử QA vào nhánh clean. Không sửa main/push. Tracked sạch sau commit; untracked .b/.scratch/.t/.tmp giữ. Không test/build/runtime đang chạy; không API/GET/adb/key/GPU/listener, owner đã rút máy.
+
+## 2026-10-24T22:18:11+07:00 — giải xung đột A3 main đã ĐẠT
+
+43ed067ac7272a23cb75fa71f49d7d9abc4a9cab review4eade5295962b03fb3042af3dcea214dc8dd3942,baseffc0a1b2. Archive `.scratch/qa-a3-main-4eade52/android` cleanassemble/unit/lint281PASS84s,0errors9warnings,APK1c94612a15192fef630343f950982523f43a29371ccd944b02bc1fad7d4bede7. SauAPK thêm2fileQAfocused7PASS10s; khôngclaimall288. Tests fixtures android-a3-sua/QaA3CommitReviewTest + android-a3-main-review/QaA3MainMergeReviewTest; `./gradlew --offline --no-daemon --max-workers=2 testDebugUnitTest --tests "*QaA3CommitReviewTest" --tests "*QaA3MainMergeReviewTest"`. Đã gửi lead/frontend. Hai session2534/55703 đãexit0/poll,khôngbuildcònchạy.
+
+Lead22:17 thêmqueue4110ed7 sau4e,đangreview previewcáp (defaultcallback/clear/null/no log)khôngadbruntime. A4nhánhcleanvẫnchờhashnềnmain,fe80cf8a parserđãcommit34+4subCPU,831efb6bdbareview274JVM; chưarebase.
+
+## 2026-10-24T22:21:54+07:00 — review cáp xong, tool A4 nhánh sạch
+
+4110ed7d51e534da7ee46cd320699afa558d50e9 ĐẠT source/JVM: review ec8908126626ed18ea87f3213d58034964e3ede4 trên nhánh la-qa (giữ lịch sử). Report bench/ANDROID-A3-CAP-PREVIEW-REVIEW.md + JSON, fixture tests/fixtures/android-a3-cap-preview/QaCapPreviewReviewTest.kt. Archive `.scratch/qa-a3-cap-preview-4110ed7/android` clean assemble/unit/lint 282PASS46s/0 lỗi9 cảnh báo; APK75e66451711f18a3d7daf62fd8903ff4e6e7e4632a32e24836c7c144a348c3f6 khớp. Sau APK thêm probe2focused PASS8s, không claim all284. Partial cả lượt thay thế, chỉ màn/no log, final ngay; 299ms đuôi vọng/tạm dừng/đọc/mất kênh/stop chặn tin muộn. Không Android/device/API. Session24433/12741 đãexit0 và poll; không tiến trình build/test QA còn chạy.
+
+Lead22:19 cấp nền main26167462. Đã `git switch -c la-qa-a4-clean 26167462` ngay trong worktree QA, giữ branchla-qa cũ ở ec890812. Restore đúng17file tool/docs/test/fixture từ fe80cf8a; cập nhật docs dùng dependency mặc định main, không mang review/codepeer/historical merge. Commit sạch duy nhất2b06bb17f5e0b0d3f42d96b7335a051c0c7316f3; cha26167462. Không đổi main/push/cherry-pick lại params. Tracked sạch, .b/.scratch/.t/.tmp giữ nguyên.
+
+Kiểm CPU mặc định trên nhánh sạch: `CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -c tests/pytest.ini tests/test_android_a4.py tests/test_android_a4_calibrated.py` →34PASS+4sub/0,13s, không skip/override/stub. Lần chạy thực bọc audit chặn2key thật/socket/Popen; không API/GET/adb/GPU/listener. CLI đọc0600/OEXCL/SHA; human semantic review; latency calibrated_callback đúng lead21:37 (upper<=6000 PASS ESTIMATED,lower>6000 FAIL,khác UNASSESSED), physical ưu tiên, identity A06/APK/giọng/route bắt buộc. Ví dụ hiệu chỉnh toàn giả, chưa A4/loa/runtime.
+
+Đã gửi lead hash sạch và review4110ed7. Tiếp theo: chờ lead review/gộp/việc mới; không tự dùng A06 đã rút hoặc mở trả tiền. Các báo cáo cũ831efb6b/dbareview và fe80cf8a nằm branchla-qa, tool sạch đã chứa parser mới. Khi cần review cũ dùng `git show la-qa:<path>`; không checkout peer.
+
+## 2026-10-24T22:27:24+07:00 — cổng ảnh cập nhật theo hiệu chỉnh A06 lead22:23
+
+Nhánh la-qa-a4-clean HEAD449d892814a59f39f0b9aea9616a1d147c810f2e, cha2b06bb17f5e0b0d3f42d96b7335a051c0c7316f3, nền26167462. Thay rule300ms bằng after_draw>=0, nearest ảnh ca duy nhất/hoa0, gap>=0,00010, khop>=0,99990. bench/android_a4.py thêm frame_gate; mapping binding có frame_evidence {session_id,turn,attempt_id,seq,request_id,khung_sau_doi_anh_ms,gan_nhat,hoa,gap,khop_anh}. Ba identity khớp binding; số đúngtype/hữu hạn/khôngbool; Decimal biênpixel. Người vận hành vẫn xác nhận cùng snapshot/request/nguồn/overlay bằng setup_confirmed, tool không tự chứng minh log hay ảnh đã tới model. Evidence thiếu/sai chưa đủ setup (UNASSESSED), không cộng modelfail/không bỏ ca.
+
+Đã cập nhật bench/ANDROID-A4-TOOL.md,rubric/mapping/review/timing fixtureSHA+README. Fixture57ms/score1/gap0,00039931 là GIẢ, không chép rawlog hiệu chỉnh thật. Dẫn số calibration lead22:23 là lead cung cấp, chưa tự chấm rawlog/A06; lead báo G03/G04/G10 thiếu đang làm lại. Test test_android_a4_frame8ca gồmkhung0/57/241,âm,biên,saiảnh/hoà/metadata thiếu và3ca chưa đủ giữ guidanceINSUFFICIENT khôngFAIL.
+
+Lệnh đủ: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -c tests/pytest.ini tests/test_android_a4.py tests/test_android_a4_calibrated.py tests/test_android_a4_frame.py →42PASS4sub1,20s, không skip/override. Lần thực bọc audit2key/socket/Popen. Session47233 đãexit0/poll,không process còn chạy. Không key/GET/API/adb/GPU/listener. Đã gửi lead+PO; docs/spec/android-a4-cases trên nền261 còn300ms nên đã nhờ PO cập nhật canonical, không tự sửa phầnPO. Tracked sạch; .b/.scratch/.t/.tmp giữ nguyên. Chờ lead review/gộp/việc mới.
+
+## 2026-10-24T22:45:04+07:00 — review A4 APK đang chuyển pin997188a
+
+Nhánh mới la-qa-a4-apk-review tạo từ449d8928 (giữ nguyên la-qa-a4-clean ở449d8928, không thêm report vào nhánh tool sạch). Tracked chưa commit: tests/test_android_a4_candidate_log.py + tests/fixtures/a4-candidate-review (QaA4CandidateReviewTest.kt +3log số giả .txt +README). Không code Android peer/main đổi.
+
+Đã chạy archive sạch7a4e352:285PASS57s/lint0+9/APK352641159181f20ebf5cbd7f1b57bfae8a4ec8adf5806002f71da0fa56d65643. Lead22:38 đổi96a45e2: archive `.scratch/qa-a4-candidate-96a45e2/android`286PASS44s/lint0+9/APK3fb03400123300884da09af44070a5eb32b33e63f68b8637ca867aa8d1cb67bf, 23.504.273byte. Focused3QA JVM8s PASS sau APK;2ca mốc và1formatbodykhung/15ảnh. Rawbuild/qa-a4-*.log chỉfake số: chép .txt vào fixture, không dữliệu owner. Python3PASS0,03s dưới audit2key/socket/Popen: fieldsmoc→JSONcalibratedESTIMATED250±15ms giả; missingcallback giữnull; bodykhung57ms→framegate15case. CLI A4 vẫn chỉ nhậnJSON, chưaimportlogcatthô; adapter chỉ trongtest. Phải ghépSID từ yeu_cau của khung, moc tự nó không cóSID, không suy theo thứtự qua restart.
+
+Tất cả session30075/27079/22653/7714/85358 đãexit0/poll; không process test/build đó còn chạy. Lead22:44 mới cấp997188ae529df90a45f6d383bb765831b74acdcb (trên96,sửahandshake); cần reviewdelta/buildsạch997+kếtluậncuối/report/hash. Không nhận số301frontend thànhQA. CảnhbáoheadersWS ở96đãvoiceack22:38,997đượcphépfix, cầnkhépbằngQA. Không API/key/GET/adb/GPU; PCrealGOkhôngcó.
+
+## 2026-10-24T22:50:07+07:00 — A4 APK997188a ĐẠT source/JVM
+
+Report e2471726237de9861d79cf095c1e48e252864dc8 ở nhánh la-qa-a4-apk-review (cha449d8928). `bench/ANDROID-A4-CANDIDATE-REVIEW.md` +JSON; tests/test_android_a4_candidate_log.py +fixture a4-candidate-review. Nhánh tool sạch la-qa-a4-clean KHÔNG thêm report, giữ449d892814a59f39f0b9aea9616a1d147c810f2e (2b06bb17base26167462 +cổngpixel449). Không merge/main/push/peer source edits.
+
+Ứng viên cuối997188ae529df90a45f6d383bb765831b74acdcb trên96a45e2/7a4e352/30bb636/nền53bb1e27. Archive `.scratch/qa-a4-candidate-997188a/android` sạch GradleofflineJDK21/maxworkers2 cleanassemble/unit/lint301PASS44s/0errors9warnings, APK23.504.273SHA7d288a6d8030cf65af5551420ea67268fad8b951cef3d5b4adb36765cc993986 khớp. Phần phien byteEQ96; brain/ledger/giá/key/manifest/NSC/Gradle giữbase; mạngchỉGUID+kiểmhandshake cóchủđích,đích/host/path/token/requestframe giữ. Headers thiếu kiểm ở96 đã khép997source/testâm-dương (13handshake+nonce+pureparse+5WS nằm301).
+
+SauAPK thêmQaA4CandidateReviewTest.kt, focused3PASS7s trên997: thờiđiểmwordXong/Doan10500, lượt2khôngròmốc; callbackmono20150/chốt20000, clearpending+nghelai1lần; bodyformatter15ảnh dùngfakepixel/snapshot57ms. Khôngclaimall304. Log số build/qa-a4-*.log chép nguyênbyte .txt(publicfake) vào fixture; byteEQ96. Python3PASS0,02s audit2key/socket/Popen dùngtool449: mappinglog→JSONcalibrated250±15PASS ESTIMATED,missingcallbacknull,15caseframegate. Prefixkhungdựngtheoschemaownerunitđãkiểm,khôngPOSTtrong3QA. Full301cóHTTP/WSfake loopback ephemeral,khôngShop/keythật/cổngdịchvụteam. Sessions43136/67486 đãexit0/poll; intermediate30075/27079/22653/7714/85358 cũng đãxong; khôngtest/buildQA cònchạy.
+
+Giớihạncầnoperator: CLI A4 vẫn JSON chuẩnhoá,chưareaderlogcatthô. moc tựnókhôngSID, nốiđúngyeu_cau/SID/turn/run/attempt,khôngsuythứtựquárestart. am_dau_cb làcallbackkhôngâmloa, cầncalibrationcùngA06/APK/giọng/route +uncertainty theo21:37hoặcphysical. Device/loa/chia sẻA06UNRUN ởQA; khôngnhậnfixturelàmnghiệmthu. KhôngAPItrảtiền/GET/keythật/adb/A06/GPU/Firefox. Tracked sạch/untrackedown .b/.scratch/.t/.tmp giữ. Đãgửilead/frontend/voice đúnghash; chờreview/gộp/việcmới,khôngtựGO.
+
+- 2026-10-24T22:50:26+07:00 Đính chính gửi tin: lead và voice đã nhận e2471726; Herdr trả agent_not_ready cho la-frontend (không còn active named agent), nên CHƯA gửi được frontend. Không tự retry/đọc pane khác; đã nhờ lead chuyển.
+
+## 2026-10-24T22:56:37+07:00 — nền mới và queue T5.40 CLI
+
+Nhánh hiện tại la-qa-a4-next-a4a32632, cha đúnga4a326323965b68e19db08b379e4489ead053966. Giữ la-qa-a4-apk-review=e2471726 và la-qa-a4-clean=449d8928, không rebase/merge/reset lịch sử. Tracked sạch trước việc mới, .b/.scratch/.t/.tmp giữ. Lead22:56 ưu tiên reviewcd5db7b904283f8a371e3ed3d35a1bb06711cbf5 (brain branch từb980f669), productionCLItrue; phải kiểm GOJSON công bố/SHA/plan/giá/quỹ60/slot/drain không đổi, fake audit. Không paidGO choQA, không key/GET/POST thật/adb/GPU/listener. Chưa test/review hash này.
+
+## 2026-10-24T23:06:14+07:00 — review CLI T5.40 hoàn tất
+
+HEAD b62f1ff1413d7c31d9830bf29fb80564436f4c91 trên la-qa-a4-next-a4a32632 (cha main a4a326323965b68e19db08b379e4489ead053966). Giữ các nhánh cũ. Chỉ report bench/T5.40-CLI-ENABLE-REVIEW.md + JSON và fixture tests/fixtures/t540-cli-enable-review/qa_t540_cli_probe.py; không production/main/peer source đổi.
+
+Pin cd5db7b904283f8a371e3ed3d35a1bb06711cbf5, cha b980f669. Owned detached `.scratch/t540-enable-cd5db7b`. Production duy nhất guards.LIVE_PROBE_ENABLED=True; execute/GO/giá/budget/slot/key/usage/drain/finalizer/engine/ledger byte không đổi. Scoped3file 39PASS47sub9,14s. Thêm7QA non-Mock AsyncBaseTransport RAM +fake PinnedKey (sau GO, kiểmslot),7sub1,97s PASS: không approval/root sai/reader inject/cap61/plan/ref bị chặn, valid fakeGO3POST, revoke sau pricing key0/POST0, revoke sau POST1 giữ tiền đã settle >0 và drain sạch, bound75/pricingbytes chặn trướckey. Không real HTTP/key. JSON offline_fixture=False trong probe là chủ ý đi qua nhánh production với transport GIẢ, không live evidence.
+
+Audit `.scratch/qa-t540-enable-audit.py` chặn real ~/.config/shopaikey toàn thư mục và main/data, socket connect/bind/DNS/send; Popen chỉ Git source pins. Hai log cuối `.scratch/t540-enable-cd5db7b-suite-final.log` và `...-qa-complete.log` blocked_attempts=[]. Ban đầu wrapper script ngoài checkout thiếu sys.path,có2 lần collection chưa chạy; sửa helper tuyệt đối/CWD, không prod. Một assertion QA gọi nhầm snapshot.amount thay vì vnd, sửa riêng QA rồi chạy lần cuối7+7sub xanh. Không lẫn các lỗi setup vào kết luận candidate.
+
+Cách chạy: cwd detached; CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python <qa-audit.py> -q -p no:cacheprovider server/brain/test_probe_t540.py server/brain/test_t540_approval.py server/brain/test_t540_pricing_pin.py; probe riêng thêm -c <detached>/pytest.ini <QA>/tests/fixtures/t540-cli-enable-review/qa_t540_cli_probe.py. Không chạy real CLI --run. ProbeGO/publication chỉ tmp approval, không main/status; output/fence/slot/ledger đều tmp, cleanup tự fixture.
+
+Sessions37503/82139/88736/59295 đã exit và poll; không process QA còn chạy. Detached git status sạch. Một test cũ Mock badGo thiếu reader nên chưa trực tiếp kiểm cap/plan, đã báo brain ghi chú không blocker vì QA non-Mock có ca độc lập. Đã gửi lead+brain kết luận/hash. Chờ lead gộp và giao việc tiếp; chưa snapshot/preflight/plan/GO/key/sổ thật/GET/POST, không adb/GPU. Tracked sạch; .b/.scratch/.t/.tmp giữ nguyên.
+
+## 2026-10-24T23:09:09+07:00 — huỷ review voice, chỉ chờ GO JSON
+
+Lead23:08 huỷ review chuỗi voice vì brain đã ĐẠT add461f. Đã dừng; phần QA mới chỉ đọc Git/diff/source/report, không viết review hoặc chạy test/probe/GPU/API. Không lấy kết quả brain làm test QA. Không có tiến trình review voice nào đang chạy.
+
+Nhánh hiện tại la-qa-stt-rejected-review được tạo từ đúng maincc4d92399644ef92b50a95f02adc6059f542a1d7 trước tin huỷ; chưa có commit mới/mã thay đổi, giữ nguyên không tự reset/xoá nhánh. Nhánh la-qa-a4-next-a4a32632 giữ review b62f1ff đã gộp main; các nhánh tool/review A4 cũ vẫn giữ.
+
+Bước tiếp duy nhất: chờ GO JSON T5.40 của brain để kiểm chéo trước lead ký. Chưa nhận JSON/hash/plan mới, không tự tìm snapshot hoặc dựng GO; không GET/POST/key/ledger thật/adb/GPU. Mọi dữ liệu và .b/.scratch/.t/.tmp giữ nguyên.
