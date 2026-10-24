@@ -28,3 +28,11 @@ Lệnh dùng sauQ6, trên thư mục lead chỉ định (hiện không chạy): 
 - Khi hello.record_test=true, ready thêm boolean record_test: true khi hai cờserver đúng và AudioStore mở an toàn; false khi chưađượcphép/khohỏng. True chỉ là armed, chưa có WAV nào, vẫn đợi profile.case_id hợp lệ. App phải coi ACK thiếu/false là chưaghiâm; không tự đoán từ opt-in đãgửi.
 - Khi khôngopt-in: ready không thêm trường mới. Final/rejected giữ nguyên wire; không ACK riêng từngfile, kết quả ghi có thể thất bại cục bộ với mãlog cap_recording_write_failed.
 - case_id gửi cùng profile trước listen=true cho mỗi câu, không gắn vào message A3. Sai/thiếucase thì khôngghi, khônglàmlỗi STT. Case/profile/hash đượcghim speech_start để tin muộn khônglàmđổi mãW19 thànhW20.
+
+## P2 review và sửa cancellation (2026-10-24T23:49:19+07:00)
+
+Brain ca93981ffec018dfa0495d9bc17886e18effb596 chưaĐẠT de3defa9+906f1139 vì haiP2CPU: cancel lần2 làm mấtshield/drainthread; cancel startup/starthook bỏdọnrecorder/server. Sửa trongcommit mới (khôngamendpin cũ): helperawait_task_settled lặpshield qua mọi lần huỷ caller, chỉ trảcancel sau tasksettled; start đóng kếtquảstoremởmuộn; save/cleanup khôngthảlock/đóngFDsớm; close đượcbọcdrainresilient. Startup/stop dùngcleanupchung, huỷ/chờservertask rồifinallyđóngrecorder,kểcảcancel/constructorlỗi.
+
+Thêm4regressionCPUEvent/fakeStore/fakeuvicorn: cancel3lầnkhiopen/save vàcancel2lầnkhiclose/startup; assertthreadresumedFDcònmở,close_before_thread_finished=false,opened=closed=1,khôngpendingservertask; constructorlỗivẫndọn. Probe startup gốc của brain chạylại nguyênhàm: recorderstart/close,server_task_pending=false. Hai probe thread gốc giữ release ở finally SAU awaittask; drainđúng sẽchờrelease, nên testregression chủđộngrelease khiđãxácnhận taskvẫnchờ để tránhdeadlockfixture; khôngchạymodel/GPU/socket/khoowner.
+
+Giữ lưýđộtrễ: fsync trước final/rejected khi bật Q6 cộngI/Ovàowire; cờtắtcallbackNonegiữđườngcũ, chưađoI/Othiếtbị/độtrễgiọngthật. Mainfreeze c8f6bf2 theo lead23:48, khônggộp/chạyGPU/API.

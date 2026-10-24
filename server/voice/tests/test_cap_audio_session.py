@@ -113,3 +113,51 @@ def test_ready_ack_only_for_boolean_opt_in(tmp_path,requested,enabled,approved,e
             if p.voice:await p.voice.close()
             await usb.recorder.close()
     asyncio.run(go())
+
+
+def test_cancelled_usb_start_drains_server_and_closes_recorder_under_repeated_cancel(monkeypatch):
+    import uvicorn
+    from server.voice import usb_stt as U
+    async def go():
+        entered=asyncio.Event();cleanup_started=asyncio.Event();release=asyncio.Event();calls=[];running=[]
+        class Recorder:
+            async def start(self):calls.append('start')
+            async def close(self):calls.append('close')
+        class Server:
+            def __init__(self,c):self.started=False;self.should_exit=False
+            async def serve(self):
+                running.append(asyncio.current_task());entered.set()
+                try:await asyncio.Future()
+                finally:cleanup_started.set();await release.wait()
+        monkeypatch.setattr(U,'ensure_token',lambda p:'fixture')
+        monkeypatch.setattr(U,'load_prompts',lambda p:({},'chung'))
+        monkeypatch.setattr(U,'CableRecorder',lambda cfg:Recorder())
+        monkeypatch.setattr(uvicorn,'Server',Server)
+        task=asyncio.create_task(U.start_usb_stt(VoiceConfig()))
+        await entered.wait();task.cancel();await cleanup_started.wait()
+        for _ in range(2):task.cancel();await asyncio.sleep(0)
+        assert not task.done() and calls==['start']
+        release.set()
+        with pytest.raises(asyncio.CancelledError):await task
+        assert calls==['start','close'] and running[0].done()
+        assert not [t for t in asyncio.all_tasks() if t is not asyncio.current_task() and not t.done()]
+    asyncio.run(go())
+
+
+def test_usb_constructor_failure_after_recorder_start_always_closes(monkeypatch):
+    import uvicorn
+    from server.voice import usb_stt as U
+    async def go():
+        calls=[]
+        class Recorder:
+            async def start(self):calls.append('start')
+            async def close(self):calls.append('close')
+        class Server:
+            def __init__(self,c):raise RuntimeError('fixture')
+        monkeypatch.setattr(U,'ensure_token',lambda p:'fixture')
+        monkeypatch.setattr(U,'load_prompts',lambda p:({},'chung'))
+        monkeypatch.setattr(U,'CableRecorder',lambda cfg:Recorder())
+        monkeypatch.setattr(uvicorn,'Server',Server)
+        with pytest.raises(RuntimeError):await U.start_usb_stt(VoiceConfig())
+        assert calls==['start','close']
+    asyncio.run(go())

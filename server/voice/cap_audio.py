@@ -232,11 +232,29 @@ class AudioStore:
             raise RecordingError('invalid_record') from None
 
 
+async def await_task_settled(task):
+    """Giữ inner task sống qua MỌI lần cancel caller; trả cờ để caller huỷ sau khi đã dọn tài nguyên."""
+    import asyncio
+    cancelled = False
+    while True:
+        try:
+            return await asyncio.shield(task), cancelled
+        except asyncio.CancelledError:
+            if task.cancelled():
+                raise
+            cancelled = True
+        except BaseException:
+            if cancelled:
+                raise asyncio.CancelledError from None
+            raise
+
+
 class CableRecorder:
     """Wrapper cho /stt; task cleanup sống cùng server, không bật service/timer của hệ thống."""
     def __init__(self, cfg: CableRecordingConfig):
         self.cfg, self.store, self.task = cfg, None, None
         self.lock = None
+        self._closing = None
 
     async def start(self):
         import asyncio
@@ -246,14 +264,12 @@ class CableRecorder:
         self.lock = asyncio.Lock()
         opening = asyncio.create_task(asyncio.to_thread(AudioStore, self.cfg, create=self.cfg.active))
         try:
-            self.store = await asyncio.shield(opening)
-        except asyncio.CancelledError:
-            try:
-                opened = await opening
+            opened, cancelled = await await_task_settled(opening)
+            if cancelled:
                 opened.close()
-            except (OSError, RecordingError):
-                pass
-            raise
+                raise asyncio.CancelledError
+            self.store = opened
+            self._closing = None
         except FileNotFoundError:
             return   # tắt và chưa có kho: không tạo, không có task
         except (RecordingError, OSError):
@@ -265,14 +281,10 @@ class CableRecorder:
         # Không đóng fd khi to_thread còn chạy sau cancellation.
         import asyncio
         task = asyncio.create_task(asyncio.to_thread(fn, *args))
-        try:
-            return await asyncio.shield(task)
-        except asyncio.CancelledError:
-            try:
-                await task
-            except Exception:
-                pass
-            raise
+        result, cancelled = await await_task_settled(task)
+        if cancelled:
+            raise asyncio.CancelledError
+        return result
 
     async def _cleanup_loop(self):
         import asyncio
@@ -296,15 +308,24 @@ class CableRecorder:
             await self._io(self.store.save, audio, meta)
         return True
 
-    async def close(self):
-        if self.task:
-            import asyncio
-            import contextlib
-            self.task.cancel()
+    async def _close(self):
+        import asyncio
+        import contextlib
+        task, self.task = self.task, None
+        if task:
+            task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
-                await self.task
-            self.task = None
+                await task
         if self.store:
             async with self.lock:
-                self.store.close()
-                self.store = None
+                if self.store:
+                    self.store.close()
+                    self.store = None
+
+    async def close(self):
+        import asyncio
+        if self._closing is None:
+            self._closing = asyncio.create_task(self._close())
+        _, cancelled = await await_task_settled(self._closing)
+        if cancelled:
+            raise asyncio.CancelledError

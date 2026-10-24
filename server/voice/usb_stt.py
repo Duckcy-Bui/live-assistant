@@ -30,7 +30,7 @@ from starlette.applications import Starlette
 from starlette.routing import WebSocketRoute
 from starlette.websockets import WebSocket, WebSocketDisconnect, WebSocketState
 
-from .cap_audio import CableRecorder, CASE, digest, settings
+from .cap_audio import CableRecorder, CASE, digest, settings, await_task_settled
 from .config import VoiceConfig
 from .session import VoiceSession
 from .stt import Stt
@@ -342,38 +342,63 @@ async def start_usb_stt(cfg: VoiceConfig, port: int = DEFAULT_PORT, token_path: 
     token = ensure_token(token_path)
     prompts, default = load_prompts(manifest)
     usb = UsbStt(cfg, token=token, port=port, prompts=prompts, default_profile=default, **kw)
-    await usb.recorder.start()
-    class _Server(uvicorn.Server):
-        # Server thứ hai trong cùng tiến trình: không giành SIGINT/SIGTERM của máy chủ chính; dừng bằng stop().
-        @contextlib.contextmanager
-        def capture_signals(self):
-            yield
+    server = None
+    task = None
+    cleanup_task = None
 
-    server = _Server(uvicorn.Config(usb.app(), host=HOST, port=port, log_level='warning',
-                                    lifespan='off', ws_max_size=MAX_BINARY + 1024))
-    async def phuc_vu() -> None:
-        # uvicorn gọi sys.exit(...) khi khởi động lỗi (vd bind 8771 bận): SystemExit lọt khỏi task sẽ dừng cả event
-        # loop của máy chủ chính (review la-brain dd0aae3 P2-2). Đổi thành lỗi thường NGAY trong task.
+    async def cleanup(force=False):
         try:
-            await server.serve()
-        except SystemExit as e:
-            raise RuntimeError(f'/stt dừng (uvicorn thoát {e.code})') from None
-
-    task = asyncio.create_task(phuc_vu())
-    while not server.started and not task.done():
-        await asyncio.sleep(0.01)
-    if task.done():
-        loi = None if task.cancelled() else task.exception()
-        await usb.recorder.close()
-        log.warning('/stt không mở được cổng %d (%s)', port, type(loi).__name__ if loi else 'thoát')
-        raise RuntimeError('/stt không mở được cổng') from None
-    log.info('/stt sẵn sàng ở %s:%d', HOST, port)
-
-    async def stop() -> None:
-        server.should_exit = True
-        try:
-            with contextlib.suppress(Exception):
-                await asyncio.wait_for(task, timeout=5)
+            if server is not None:
+                server.should_exit = True
+            if task is not None:
+                if force and not task.done():
+                    task.cancel()
+                if not force and not task.done():
+                    try:
+                        await asyncio.wait_for(asyncio.shield(task), timeout=5)
+                    except (Exception, asyncio.CancelledError):
+                        task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
         finally:
             await usb.recorder.close()
+
+    async def finish_cleanup(force=False):
+        nonlocal cleanup_task
+        if cleanup_task is None:
+            cleanup_task = asyncio.create_task(cleanup(force))
+        _, cancelled = await await_task_settled(cleanup_task)
+        return cancelled
+
+    try:
+        await usb.recorder.start()
+        class _Server(uvicorn.Server):
+            # Server thứ hai không giành signal của server chính.
+            @contextlib.contextmanager
+            def capture_signals(self):
+                yield
+
+        server = _Server(uvicorn.Config(usb.app(), host=HOST, port=port, log_level='warning',
+                                        lifespan='off', ws_max_size=MAX_BINARY + 1024))
+        async def phuc_vu() -> None:
+            try:
+                await server.serve()
+            except SystemExit as e:
+                raise RuntimeError(f'/stt dừng (uvicorn thoát {e.code})') from None
+
+        task = asyncio.create_task(phuc_vu())
+        while not server.started and not task.done():
+            await asyncio.sleep(0.01)
+        if task.done():
+            loi = None if task.cancelled() else task.exception()
+            log.warning('/stt không mở được cổng %d (%s)', port, type(loi).__name__ if loi else 'thoát')
+            raise RuntimeError('/stt không mở được cổng') from None
+        log.info('/stt sẵn sàng ở %s:%d', HOST, port)
+    except BaseException:
+        # Kể cả cancel lặp khi chờ startup: drain server rồi đóng recorder trước khi trả lỗi.
+        await finish_cleanup(force=True)
+        raise
+
+    async def stop() -> None:
+        if await finish_cleanup():
+            raise asyncio.CancelledError
     return stop
