@@ -4,12 +4,12 @@
 
 **Cập nhật L-60/L-61 ngày 24/10:** chủ dự án đã duyệt cỡ mẫu/ngưỡng A3/A4 và nhận giọng hai chế độ. WER A4 chấm ở **chế độ cáp → Whisper trên máy tính**; chế độ Google trên điện thoại ghi số riêng, không chặn nghiệm thu. Đây chưa phải kết quả đo; lead vẫn chốt bản/cấu hình/lượt chạy trước khi dùng máy hoặc trả tiền. Không lấy quyết định miễn đo G2 trên máy tính (L-55) làm miễn đo A4; không dùng ngưỡng A4 để nới mục tiêu GĐ3 3,5 giây đã duyệt L-57.
 
-## Bản tham chiếu đã soát ngày 24/10, lead 12:21–12:23
+## Bản tham chiếu đã soát ngày 24/10, lead 12:21–12:23; cập nhật frontend 12:28
 
 | Bản | Commit và SHA256 APK | Giới hạn bằng chứng |
 |---|---|---|
 | A3 cáp, `la-android-a3-cap` | `8cb77945a1f95fbdf266c88d22b135460eb006bd`; APK debug `12ab4f2a8d977449dc25b1d1fcadecdc4675f269e9f34f105b30f1523597d4e8` | APK không đổi theo lead 12:21; chưa dùng số kiểm mã thay kết quả mic/loa trên A06. |
-| A4 xem ảnh, `la-android-a4-xemanh` | `88ad6a3d8cafded320ead4d8bd542b3b1739d092`; APK debug `6e315ac624ecdcf0009a8bbc850f3016ad00894671d4dd62da025b6e4ef4e2b2` | Đã thêm `khop_anh`; QA đã đề xuất và lead 12:23 đã chốt ngưỡng. Còn chờ đủ bằng chứng runner-up/không hòa và hiệu chỉnh A06 trước GO, chưa phải đạt kiểm máy thật. |
+| A4 xem ảnh, `la-android-a4-xemanh` | `6707291e508e8f84847d72d7365bd5f86c97239e`; APK debug `24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570` | Đã thêm `khop_anh`; Kế thừa `88ad6a3`, thêm điểm thứ hai/gap/hòa và chế độ hiệu chỉnh 0đ. Lead 12:23 đã chốt ngưỡng; bản bổ sung **chờ QA**, hiệu chỉnh A06 **UNRUN**, chưa phải đạt kiểm máy thật. |
 | R8 trên A3 cáp `8cb7794` | APK release chưa ký `175205c3c2964908c6de4991ffdebe6c71e5fc77fedbd094ed60236c71ce50da` | `DAT_TINH_CON_MU`: 4.841 lớp, 0 ngoài danh sách; còn điểm mù, không chứng minh mọi đường mạng khi app chạy. Đây là APK release, không phải APK debug ở hai dòng trên. |
 
 Nguồn R8: `49b7c02d08d617903c9c0a912ce9cb7b897b19a9:android/tools/results/r8-kiem-ke/r8-kiem-ke-8cb7794.json`, SHA256 báo cáo `2c667f3b9a9ebb43bf6b38c03ca9553c20d7e2c3c8c1f2e9f4b022367e493105`. Hash xác định bản tham chiếu, không tự cấp quyền cài/chạy hoặc thay QA bản ghép cuối.
