@@ -732,3 +732,9 @@
 - 2026-10-25T03:36:45+07:00 — BẮT ĐẦU lead03:35: kiểm độc lập áp mapping1f56a12 sau phép mởnhãn03:31, chỉ thư mục unblinded và điểmPOkhóa/góiblind. Đã xác minh điểm6f6ab38b… nguyênbyte, mapdbfd14e1… khớp commitment. Không sửa điểm/không đọc latency/raw/ANALYSIS hay run dữ liệu khác/API/GPU.
 
 - 2026-10-25T03:39:45+07:00 — XONG lead 03:35: kiểm độc lập mapping brain 1f56a12 trên điểm khóa c05ea54: ĐÚNG, 237/237 đối chiếu khớp, không có chỗ lệch. Commit 7f3e46b6a17bff1df33e399bab3834ddb5814891; docs/spec/t5.70-run3-unblinding-check.md + JSON SHA 3a70b4737a0231ff132d971e2ec26c03a38e80a5d101c3b52639ad4d1fa82b75. Điểm khóa SHA 6f6ab38b… giữ nguyên, 0600. Chính hướng dẫn A18/20 B19/20, giới hạn A9/10 B9/10 + L02 UNRUN; D01 phụ/D05 chặt khớp. Không mất ý quan sát, 2 ý L02 chưa xác minh, 28 cặp DONE/25 history khớp; giữ CHƯA ĐỦ CHỌN B. Chỉ JSON/docs, không chạy tool brain/raw/latency/API/GPU.
+
+- 2026-10-25T03:42:40+07:00 — BẮT ĐẦU lead 03:42: hoàn thiện báo cáo sáng/câu hỏi owner theo main 79115f5e, chỉ hai file điều phối; giữ đề xuất chưa duyệt, không gửi owner/commit/API/GPU.
+
+- 2026-10-25T03:44:31+07:00 — XONG lead 03:42: hoàn thiện status/morning-report-20261025.md (31 dòng, SHA96495c6e…) + status/owner-questions-20261025.md (18 dòng, SHA4280614d…) theo main79115f5e. Cache16,93đ; A/B0+120,16+425,39; tổng562,48đ. Tốc độ A/B đúng19cặp/phím và chỉ mốc âm máy chủ; B19/20 guidance,9/10 limits+L02UNRUN/chưa đủ chọn. Q2/Q3 cũ chuyển đã thực hiện; giữ Q1/Q4/Q5/Q6 cập nhật, thêm Q7bùL02/Q8bađiềukiện cap3000/Q9đọc30câu. Quỹ mới≤4000+trầnQ7 chưa chốt; mọi GO vẫn riêng. Kiểm số Decimal/giới hạn dòng/NFC/link/diff sạch, không test ứng dụng/API/GPU/key/ownerdata. Lead commit; chưa gửi owner.
+
+- 2026-10-25T03:44:46+07:00 — Báo hoàn tất qua phản hồi hiện tại: kiểm đáy Herdr lead thấy ô nhập không trống nên không prompt/chèn tin. Hai file điều phối đã sẵn để lead commit, chưa gửi owner.
