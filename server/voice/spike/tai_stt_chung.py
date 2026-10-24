@@ -132,37 +132,40 @@ async def mot_phien(nhan: str, model, so: list, hint: int, cau: list[np.ndarray]
         return None
     c = cau_hinh(hint)
     s = VoiceSession(c, emit, khong, khong, stt=Stt(c.stt, model=DoGoi(model, nhan, so)), engine=FakeTts(ms_per_char=30))
-    s.set_stt_prompt(prompt)
-    ket = []
-    vi_tri = 0
+    try:
+        s.set_stt_prompt(prompt)
+        ket = []
+        vi_tri = 0
 
-    async def dua(b: bytes, moc: dict | None = None, mau_moc: int | None = None):
-        nonlocal vi_tri
-        for i in range(0, len(b), GOI):
-            await s.feed_mic(b[i:i + GOI])
-            vi_tri += GOI // 2
-            if moc is not None and 't' not in moc and vi_tri >= mau_moc:
-                moc['t'] = time.monotonic()
-            await asyncio.sleep(max(0.0, t_bat_dau + vi_tri / SR / tang_toc - time.monotonic()))
+        async def dua(b: bytes, moc: dict | None = None, mau_moc: int | None = None):
+            nonlocal vi_tri
+            for i in range(0, len(b), GOI):
+                await s.feed_mic(b[i:i + GOI])
+                vi_tri += GOI // 2
+                if moc is not None and 't' not in moc and vi_tri >= mau_moc:
+                    moc['t'] = time.monotonic()
+                await asyncio.sleep(max(0.0, t_bat_dau + vi_tri / SR / tang_toc - time.monotonic()))
 
-    await asyncio.sleep(max(0.0, t_bat_dau - time.monotonic()))
-    await dua(pcm(np.zeros(int(0.3 * SR), np.float32)))
-    for x in cau:
-        n0 = len(ev)
-        het = {}
-        await dua(pcm(x), het, vi_tri + het_tieng(x))
-        await dua(pcm(np.zeros(int(enter_s * SR), np.float32)))
-        t_enter = time.monotonic()
-        await s.commit('key')
-        await dua(pcm(np.zeros(int(nghi_s * SR), np.float32)))
-        moi = ev[n0:]
-        pv = next((e for e in moi if e['type'] == 'user.transcript_preview'), None)
-        u = next((e for e in moi if e['type'] == 'user.utterance'), None)
-        ket.append({'phien': nhan, 'preview_ms': round((pv['_t'] - het['t']) * 1000) if pv and 't' in het else None,
-                    'enter_ms': round((u['_t'] - t_enter) * 1000) if u else None,
-                    'stt_source': u.get('stt_source') if u else None, 'co_utt': u is not None})
-    await s.close()
-    return ket
+        await asyncio.sleep(max(0.0, t_bat_dau - time.monotonic()))
+        await dua(pcm(np.zeros(int(0.3 * SR), np.float32)))
+        for x in cau:
+            n0 = len(ev)
+            het = {}
+            await dua(pcm(x), het, vi_tri + het_tieng(x))
+            await dua(pcm(np.zeros(int(enter_s * SR), np.float32)))
+            t_enter = time.monotonic()
+            await s.commit('key')
+            await dua(pcm(np.zeros(int(nghi_s * SR), np.float32)))
+            moi = ev[n0:]
+            pv = next((e for e in moi if e['type'] == 'user.transcript_preview'), None)
+            u = next((e for e in moi if e['type'] == 'user.utterance'), None)
+            ket.append({'phien': nhan, 'preview_ms': round((pv['_t'] - het['t']) * 1000) if pv and 't' in het else None,
+                        'enter_ms': round((u['_t'] - t_enter) * 1000) if u else None,
+                        'stt_source': u.get('stt_source') if u else None, 'co_utt': u is not None})
+        return ket
+    finally:
+        await s.close()
+
 
 
 class LayMauGpu:
@@ -207,8 +210,16 @@ async def kich_ban(model, hint: int, lech_s: float | None, cau_pc, cau_dt, enter
     viec = [mot_phien('pc', model, so, hint, cau_pc, t0, enter_s, nghi_s, tang_toc, prompt, loi)]
     if lech_s is not None:
         viec.append(mot_phien('dt', model, so, hint, cau_dt, t0 + lech_s / tang_toc, enter_s, nghi_s, tang_toc, prompt, loi))
-    kq = [k for ds in await asyncio.gather(*viec) for k in ds]
-    return kq, so, loi
+    tasks = [asyncio.create_task(coro) for coro in viec]
+    try:
+        kq = [k for ds in await asyncio.gather(*tasks) for k in ds]
+        return kq, so, loi
+    finally:
+        # gather không tự huỷ peer khi một task lỗi. Drain tất cả trước khi thoát kịch bản.
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
 
 
 def tom_tat(kq, so, loi=()) -> dict:
@@ -262,7 +273,13 @@ async def chay(a) -> dict:
                         tt.update(gpu_util_p50=p([u for u, _ in gpu], .5), gpu_util_p90=p([u for u, _ in gpu], .9),
                                   gpu_mib_max=max(m for _, m in gpu))
                 print(gio(), ten, json.dumps(ra['kich_ban'][ten]['tom_tat'], ensure_ascii=False), flush=True)
+                tt = ra['kich_ban'][ten]['tom_tat']
+                if 'loi_harness' in tt or tt.get('voice_error', 0):
+                    # CUDA/thread native có thể không dừng cùng task Python: không mở kịch bản mới sau lỗi.
+                    ra['stopped_after_error'] = True
                 a.ra.write_text(json.dumps(ra, ensure_ascii=False, indent=1))     # ghi sau mỗi kịch bản
+                if ra.get('stopped_after_error'):
+                    return ra
     return ra
 
 
@@ -292,7 +309,7 @@ def main(argv=None) -> int:
         return 2
     ra = asyncio.run(chay(a))
     a.ra.write_text(json.dumps(ra, ensure_ascii=False, indent=1))
-    return 0
+    return 1 if ra.get('stopped_after_error') else 0
 
 
 if __name__ == '__main__':

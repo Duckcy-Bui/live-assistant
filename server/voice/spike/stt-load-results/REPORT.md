@@ -33,3 +33,11 @@ Các SHA256 (JSON đã giữ nguyên byte; log còn tại/tmp/la-voice-w19, ch�
 - `tai-unlocked.log`: `dcd4b49d9ecc3533b82d57b1bba2154484c4c122165dc8d1eb9ce8002adcb0b8`
 - `tai-shared-lock.json`: `76ff1b5652fc6ba8252f1ad3abff38730c68f4078504b267364c74034d7d042c`
 - `tai-shared-lock.log`: `90e6ab4ff0980947b677b29b110ffeba7420fabd3d7a0a813b25159d9b038306`
+
+## Review cleanup và sửa nguồn sau phép đo
+
+QA `5a12711f6c188f7315026f1597465c6709023144` đối chiếu SHA/phân vị của72hàng đúng,3mockPASS; phát hiện P2 ở source2f76c687: feed/commit lỗi có thể bỏs.close, gather không huỷ/chờpeer, harness còn chạy kịch bản sau. Dữ liệu raw đợt này khôngloi_harness; giữ nguyênbyte/hash, không suy lỗi đã phát sinh trong72câu sạch.
+
+Sửa riêng sau review, không GPU lại: mot_phien try/finally close; kich_ban tạo task rồi cancel/gather(return_exceptions=True) tất cả peer trước khi thoát; gặp lỗi harness/voice thì ghi stopped_after_error và dừng toàn bộrun/exit1. Dừng thêm kịch bản vì task Python đã đóng không bảo đảm kernel CUDA/thread native đã dừng. Đây là source/CPU; chưa là bằng chứng cleanup native khiGPU thật treo.
+
+TestCPU mới: feedexception luônclose, peerexception chờcleanup cóawait, lỗi đầu không chạy scenario sau. Chạy lại probeQA nguyênnguồn5a12711f cho kết quả session_close_called=true, peer_still_pending_after_error=false; khôngGPU/model/API.

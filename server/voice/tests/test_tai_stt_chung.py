@@ -36,3 +36,59 @@ def test_mock_khoa_chung_lap_va_ghi_tung_kich_ban(tmp_path):
         t = k['tom_tat']
         assert t['co_utt'] == 2 and t['stt_timeout'] == 0 and t['voice_error'] == 0
         assert all({'bat_dau', 'ket_thuc', 'ms'} <= set(g) for g in k['goi'])
+
+
+def test_feed_error_always_closes_session(monkeypatch):
+    import asyncio
+    import numpy as np
+    import pytest
+    closed=[]
+    class Voice:
+        def __init__(self,*a,**kw):pass
+        def set_stt_prompt(self,p):pass
+        async def feed_mic(self,b):raise RuntimeError('fixture')
+        async def close(self):closed.append(True)
+    monkeypatch.setattr(T,'VoiceSession',Voice)
+    monkeypatch.setattr(T,'Stt',lambda *a,**kw:object())
+    with pytest.raises(RuntimeError):
+        asyncio.run(T.mot_phien('pc',None,[],0,[np.zeros(1600)],0,.8,0,1,None,[]))
+    assert closed==[True]
+
+
+def test_one_peer_error_cancels_and_awaits_other_peer(monkeypatch):
+    import asyncio
+    import pytest
+    peer_started=None;closed=[]
+    async def fake(name,*a):
+        try:
+            if name=='pc':
+                await peer_started.wait()
+                raise RuntimeError('fixture')
+            peer_started.set()
+            await asyncio.Future()
+        finally:
+            await asyncio.sleep(0)  # cleanup có await, phải drain chứ không chỉ cancel
+            closed.append(name)
+    monkeypatch.setattr(T,'mot_phien',fake)
+    async def go():
+        nonlocal peer_started
+        peer_started=asyncio.Event()
+        with pytest.raises(RuntimeError):await T.kich_ban(None,0,1,[],[],.8,3,1,None)
+        assert set(closed)=={'pc','dt'}
+        assert not [t for t in asyncio.all_tasks() if t is not asyncio.current_task() and not t.done()]
+    asyncio.run(go())
+
+
+def test_harness_error_stops_before_next_scenario(tmp_path,monkeypatch):
+    import numpy as np
+    calls=[]
+    async def fail(*a,**kw):
+        calls.append(1)
+        raise RuntimeError('fixture')
+    monkeypatch.setattr(T,'kich_ban',fail)
+    monkeypatch.setattr(T,'tai',lambda f:np.zeros(16000,np.float32))
+    ra=tmp_path/'failed.json'
+    assert T.main(['--mock','--hint','0','--lech','none','1','--lap','3','--ra',str(ra)])==1
+    d=json.loads(ra.read_text())
+    assert calls==[1] and d['stopped_after_error'] is True and len(d['kich_ban'])==1
+    assert next(iter(d['kich_ban'].values()))['tom_tat']['loi_harness']=='RuntimeError'
