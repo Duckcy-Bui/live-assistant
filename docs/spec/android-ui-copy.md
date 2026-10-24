@@ -231,6 +231,36 @@ Chốt theo lead/frontend **02:25 ngày 24/10**, đối chiếu `CauPhien.kt`, `
 
 Câu chung tả lỗi xử lý trong app, **không quy thành lỗi kết nối** khi chưa có bằng chứng. Giữ nguyên chữ đã nhận và trạng thái tiền tương ứng; thiếu usage/lỗi ledger không xóa khoản chưa rõ hoặc báo đã trả lời/đã đối soát. Câu lỗi mạng thật vẫn theo mục 6.2. Chỉ dùng câu chung trong nhánh lỗi; `complete`/reason null và các mã Hủy/Dừng/điều khiển không thành thông báo lỗi này. Không hiện raw code/exception/key, không tự gửi lại yêu cầu hoặc thêm nút chưa có.
 
+### 6.4. Màn key dịch vụ trả lời — `d5e5643`
+
+Theo lead/frontend **10:22, đính chính hash 10:24 ngày 24/10**. Ghim `d5e5643c1d742d741c5ff70bb0dd7598aa89264d`, gói `vn.live.assistant.bimat`, tệp `CauKey.kt`; **không dùng `55b2af0`** vì bản đó thiếu gói nguồn. Các câu sau chốt phần hiển thị, chưa thay review bảo mật hoặc kiểm trên A06. Bản ghim chưa có INTERNET; không gọi dịch vụ để kiểm key từ lần soạn này.
+
+| Vị trí / mã | Câu chốt |
+|---|---|
+| Tiêu đề (`TIEU_DE`) | Key dịch vụ trả lời |
+| Giải thích (`GIAI_THICH`) | Nhập key Live Assistant để dùng dịch vụ trả lời. Key được lưu mã hóa trên điện thoại này, không sao lưu hoặc chuyển sang máy khác. Key chỉ được gửi tới ShopAIKey khi gọi dịch vụ trả lời. Key đã lưu không hiện lại trên màn hình. Không gửi key qua tin nhắn hay chat. |
+| Ô nhập (`O_KEY`) | Key |
+| Ô nhãn (`O_NHAN`) | Nhãn phiên bản (ví dụ lak-1) |
+| Các nút | Lưu key / Xóa key / Để sau / Nhập key / Nhập lại key |
+| Ô màn chính (`O_DICH_VU`) | Dịch vụ trả lời |
+| Chưa lưu (`CHUA_CO`) | Chưa có key. |
+| Đã lưu, có nhãn (`daCo`) | Đã có key, nhãn {nhãn}. |
+| Đã lưu nhưng chưa có nhãn để hiện (`daCo`) | Đã có key. |
+| Lưu thành công (`daLuu`) | Đã lưu key, nhãn {nhãn}. |
+| Xóa thành công (`DA_XOA`) | Đã xóa key đã lưu trong Live Assistant. |
+| `rong` | Chưa nhập key. |
+| `qua_dai`, `ky_tu_khong_hop_le` | Key chưa đúng dạng. Kiểm tra lại rồi nhập lại. |
+| `nhan_khong_hop_le` | Nhãn gồm 1–32 ký tự: chữ A–Z hoặc a–z, số, dấu chấm, gạch ngang hoặc gạch dưới. |
+| `nhan_trung_key` | Nhãn không được lấy từ key. Đặt nhãn khác, ví dụ lak-1. |
+| Không lưu được, lỗi nội bộ chưa có câu riêng | Chưa lưu được key. Thử lại. |
+| Đã có key nhưng chưa có quyền mạng (`BAN_THU_CO_KEY`) | Bản nối thử đã có key nhưng chưa có quyền mạng nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
+
+**Giải thích phạm vi:** lưu key chỉ lưu bản mã trong vùng riêng của app với khóa mã hóa do Android Keystore giữ; không phải key đã được ShopAIKey xác nhận hoặc đã có GO. Việc lưu/xóa key không tự gửi câu hỏi, kiểm key trên shop hoặc thêm quyền mạng. Chỉ khi dùng dịch vụ trả lời mới gửi key tới ShopAIKey để xác thực; không gửi key tới bên khác. Người dùng tự nhập trên điện thoại, không đưa key thật qua chat, file bàn giao, ảnh chụp hoặc log. Nhãn là tên người dùng đặt, không lấy từ key, một phần key hoặc hash key; không dựng nhãn thay thế từ bí mật khi thiếu nhãn.
+
+**Thông báo đúng kết quả:** chỉ báo đã lưu sau khi lưu thành công; chỉ báo đã xóa khi bản key lưu trong app đã được xóa thành công. Câu xóa chỉ nói về bản lưu của Live Assistant, không tuyên bố key trên dịch vụ đã bị thu hồi. Giữ nguyên thông báo lỗi nếu lưu/xóa không xong; không biến lỗi thành thành công. Bỏ câu “Bộ nhớ tạm đã được xóa”: không hứa mọi bản sao key trong RAM đều được xóa. Nội dung ô nhập được dọn theo xử lý của màn key; không hiện lại key đã lưu để người dùng kiểm.
+
+**Chọn chú thích theo bản thật:** bản nối chưa có key/mạng dùng mục 6.3; có key nhưng chưa mạng dùng `BAN_THU_CO_KEY`; bản đã có mạng và được phép gọi trả lời dùng câu riêng tư đúng đường xử lý ở mục 4. Có key chưa chứng minh đã có INTERNET hoặc đã gọi model thành công. Nút mẫu vẫn chỉ đọc câu có sẵn; lời chốt này không cấp GO/API hoặc thay nghiệm thu A3/A4.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
