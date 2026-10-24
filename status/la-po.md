@@ -712,3 +712,7 @@
 - 2026-10-24T23:19:37+07:00 — BẮT ĐẦU lead23:19: TASKS sáu ô trạng thái T6.2–T6.4/T5.40/T5.68(L-57)/T5.70 theo main d442e210 và nguồn mới. Nhận thêm lead23:20 sửa Q6 lịch xóa thực tế; main đóng băng a869f72, chỉ file điều phối, không commit/yêu cầu gộp.
 
 - 2026-10-24T23:23:33+07:00 — XONG điều phối: TASKS chỉ sáu ô trạng thái đã sửa, giữ mô tả/người làm/bằng chứng; A3 L-62, ảnh A4 15/15, cáp12,14% chưa đạt, W19 diagnostics/4arm tổng hợp không lợi, tải72/72 không timeout/lỗi chỉ mẫu tổng hợp, T5.40 CLI mở/chờ GO, T5.70 CLI tắt/A-B LLM chưa chạy. Q6 vẫn20dòng: xóa ngay sau phân tích; chưa phân tích thì dọn quá7ngày khi server chạy, PC tắt lâu xóa đầu lần mở server kế tiếp trước việc khác. Morning-report đồng bộ lịch xóa. Chưa commit/yêu cầu gộp vì main đóng băng. Kiểm đúng6ô/NFC/diff sạch; không test/API/GET/key/adb/GPU/ảnh hưởng T5.40.
+
+- 2026-10-24T23:27:39+07:00 — BẮT ĐẦU lead23:27: bổ sung morning-report T5.40 bị chặn giá, main đã mở băng d25fc2d; chỉ docs, không dùng lại GO đã thu hồi.
+
+- 2026-10-24T23:28:24+07:00 — XONG morning-report25/10 vẫn30dòng: dòng T5.40 ghi23:26 blocked_pricing_changed/0POST/0đ, SHA giá live khác snapshot18phút trước, chưa đo cache; lead thu hồi GO; brain đang chẩn đoán pricing động/đề xuất ghim tập con giá, chưa chốt. GO mới nếu có dated25/10. Footer nguồn lead-checks23:27/main mở băngd25fc2d. Tổng tiền đêm giữ trống, không suy0đ cả team. Chưa commit/gửi owner; không API/GET/key/adb/GPU/test.

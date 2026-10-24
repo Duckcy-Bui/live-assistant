@@ -1204,3 +1204,7 @@ Cap-guide: commit c122aaf6 trên nhánh mới la-po-cap-guide-20261024 từmain6
 ## 2026-10-24T23:23:33+07:00 — TASKS/Q6 trong lúc main đóng băng
 
 Đã sửa file điều phối cây chính: TASKS6ô trạng thái (T5.40/T5.68/T5.70/T6.2–T6.4), owner-questions Q6 (20dòng) và morning-report câu xóa âm. Không sửa code/worktree/commit/mainHEAD. Giữ đóng băng a869f72 theo lead23:20, không yêu cầu gộp. T5.40 CLI mở không là GO; chưa có kết quả3POST. T5.70 CLI false/A-B LLM chưa chạy, không lấy A/B Whisper làm thay. Nguồn tảiGPU2f76c687/72câu là phép mẫu tổng hợp, không cam kết chữa treo hay bật shared_lock. Lịch âm: xóa sau phân tích; quá7ngày dọn khi máy chủ chạy, PC tắt lâu có thể giữ hơn7ngày tới trước việc khác ở lần mở server kế tiếp. Chưa owner đồng ý ghi âm. Đã báo lead; bước tiếp chờ giao việc, không chạm nguồn buổi T5.40 đang ghim.
+
+## 2026-10-24T23:28:24+07:00 — bổ sung T5.40 bị chặn giá
+
+status/morning-report-20261025.md đã cập nhật30dòng; T5.40 lúc23:26 0POST/0đ vìblocked_pricing_changed, không có kết quả cache. Lead đã thu hồi GO và mở băng main d25fc2d; quyền run cũ không còn. Brain đang chẩn đoán/proposal ghim tập con giá, chưa quyết định thiết kế; GO mới nếu có ngày25/10. Tiền đêm còntrống cho lead điền. Lead commit file điều phối, chưa gửi owner. Không cần chạy test/probe/GET hay đụng dữ liệu run để sửa docs này.
