@@ -40,7 +40,8 @@ MAX_SAME_WORD_RUN = 4  # "Từ, Từ, Từ, Từ" hoặc "sản phẩm" ×4: Whi
 
 
 class SttError(RuntimeError):
-    """STT không chạy được (CUDA OOM, lỗi CUDA, treo quá timeout). kind: 'oom' | 'timeout' | 'cuda' | 'other'."""
+    """STT không chạy được (CUDA OOM, lỗi CUDA, treo quá timeout). kind: 'oom' | 'timeout' | 'cuda' | 'other' |
+    'cancelled' (shared_lock: lời gọi đã bỏ khi đang chờ khoá chung, thread không giải mã)."""
 
     def __init__(self, message: str, kind: str = 'other'):
         super().__init__(message)
@@ -165,18 +166,27 @@ def preload_cuda_libs() -> None:
 _models: dict[tuple, object] = {}
 _models_lock = threading.Lock()
 # SttConfig.shared_lock: khoá chung cho MỌI lần gọi model trong tiến trình (hai VoiceSession trang PC + điện thoại /stt).
-# Thay bằng khoá mới khi nạp lại model (T5.18), để một lần Whisper treo giữ khoá cũ không làm kẹt cả tiến trình.
-_stt_lock = threading.Lock()
+# Thay bằng khoá mới (thế hệ mới) khi nạp lại model (T5.18), để một lần Whisper treo giữ khoá cũ không làm kẹt cả tiến
+# trình. Ai chờ được khoá CŨ thì không giải mã trên đó (review la-brain b14edca P2-2): thả ra, chờ khoá hiện tại.
+
+
+class _KhoaChung:
+    def __init__(self, the_he: int):
+        self.lock = threading.Lock()
+        self.the_he = the_he
+
+
+_stt_khoa = _KhoaChung(0)
 
 
 def khoa_stt_chung() -> threading.Lock:
-    return _stt_lock
+    return _stt_khoa.lock
 
 
 def doi_khoa_stt_chung() -> None:
-    """Bỏ khoá cũ (có thể đang bị một lần gọi treo giữ), dùng khoá mới. Gọi khi nạp lại model."""
-    global _stt_lock
-    _stt_lock = threading.Lock()
+    """Bỏ khoá cũ (có thể đang bị một lần gọi treo giữ), dùng khoá thế hệ mới. Gọi khi nạp lại model."""
+    global _stt_khoa
+    _stt_khoa = _KhoaChung(_stt_khoa.the_he + 1)
 
 
 def get_model(cfg: SttConfig):
@@ -224,7 +234,9 @@ class Stt:
         self.model = model if model is not None else get_model(self.cfg)
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='stt')
 
-    def transcribe_sync(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
+    def transcribe_sync(self, audio: np.ndarray, prompt: str | None = None, huy: threading.Event | None = None,
+                        han: float | None = None) -> SttResult:
+        """huy/han (chỉ dùng khi shared_lock): lời gọi async đã bỏ (huỷ/quá hạn) thì thread không bắt đầu giải mã."""
         audio = np.asarray(audio, np.float32)
         audio_ms = len(audio) * 1000 // SR
         t0 = time.monotonic()
@@ -240,14 +252,28 @@ class Stt:
             return [SegStat(s.text, s.start, s.end, s.avg_logprob, s.no_speech_prob, s.compression_ratio) for s in segs]
         cho_ms = 0
         if self.cfg.shared_lock:
-            k = khoa_stt_chung()
-            if not k.acquire(timeout=self.cfg.timeout_s):    # có hạn: thread không kẹt mãi sau một lần gọi treo
-                raise SttError(f'chờ khoá STT chung quá {self.cfg.timeout_s}s', 'timeout')
+            han = han if han is not None else t0 + self.cfg.timeout_s
+            while True:
+                k = _stt_khoa                                   # khoá + thế hệ lúc bắt đầu chờ
+                if not k.lock.acquire(timeout=max(0.0, han - time.monotonic())):   # có hạn: không kẹt mãi
+                    raise SttError(f'chờ khoá STT chung quá {self.cfg.timeout_s}s', 'timeout')
+                # Có khoá rồi, TRƯỚC khi giải mã (review la-brain b14edca): lời gọi đã bị bỏ, quá hạn, hoặc khoá đã bị
+                # thay vì nạp lại model thì không gọi model trên khoá này.
+                if huy is not None and huy.is_set():
+                    k.lock.release()
+                    raise SttError('lời gọi STT đã huỷ khi chờ khoá chung', 'cancelled')
+                if time.monotonic() >= han:
+                    k.lock.release()
+                    raise SttError(f'chờ khoá STT chung quá {self.cfg.timeout_s}s', 'timeout')
+                if k is not _stt_khoa:
+                    k.lock.release()                            # khoá cũ: chờ khoá hiện tại trong hạn còn lại
+                    continue
+                break
             cho_ms = int((time.monotonic() - t0) * 1000)
             try:
                 stats = chay()
             finally:
-                k.release()
+                k.lock.release()
         else:
             stats = chay()
         text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg, prompt)
@@ -256,15 +282,21 @@ class Stt:
 
     async def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
         """Có timeout. Mọi lỗi được gói thành SttError (không chứa audio hay chữ)."""
-        fut = asyncio.get_running_loop().run_in_executor(self.pool, self.transcribe_sync, audio, prompt)
+        huy = threading.Event()        # báo thread: lời gọi đã bỏ, đừng bắt đầu giải mã (shared_lock)
+        han = time.monotonic() + self.cfg.timeout_s
+        fut = asyncio.get_running_loop().run_in_executor(self.pool, self.transcribe_sync, audio, prompt, huy, han)
         try:
             return await asyncio.wait_for(fut, self.cfg.timeout_s)
         except asyncio.TimeoutError:
+            huy.set()
             # Thread cũ có thể vẫn kẹt trong CUDA: bỏ nó, lần sau chạy trên thread mới.
             self.pool.shutdown(wait=False, cancel_futures=True)
             self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='stt')
             raise SttError(f'Whisper treo quá {self.cfg.timeout_s}s', 'timeout') from None
         except asyncio.CancelledError:
+            huy.set()
+            raise
+        except SttError:
             raise
         except Exception as e:  # noqa: BLE001
             raise SttError(f'Whisper lỗi: {type(e).__name__}', _kind(e)) from e
