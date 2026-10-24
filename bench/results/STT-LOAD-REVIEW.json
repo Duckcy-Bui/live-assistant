@@ -1,0 +1,101 @@
+{
+  "raw_sha_and_summary_match": true,
+  "total_utterances": 72,
+  "arms": {
+    "unlocked": {
+      "baseline": {
+        "co_utt": 12,
+        "sentences": 12,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 32,
+          "enter_p90": 104,
+          "preview_p50": 1044,
+          "preview_p90": 1056
+        },
+        "model_call_ms_p50": 491.9,
+        "model_call_ms_p90": 503.7
+      },
+      "offset_1s": {
+        "co_utt": 24,
+        "sentences": 24,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 20,
+          "enter_p90": 84,
+          "preview_p50": 1036,
+          "preview_p90": 1063
+        },
+        "dt": {
+          "n": 12,
+          "enter_p50": 0,
+          "enter_p90": 14,
+          "preview_p50": 1029,
+          "preview_p90": 1052
+        },
+        "model_call_ms_p50": 487.6,
+        "model_call_ms_p90": 503.7
+      }
+    },
+    "shared-lock": {
+      "baseline": {
+        "co_utt": 12,
+        "sentences": 12,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 14,
+          "enter_p90": 107,
+          "preview_p50": 1053,
+          "preview_p90": 1057
+        },
+        "model_call_ms_p50": 492.8,
+        "model_call_ms_p90": 505.2
+      },
+      "offset_1s": {
+        "co_utt": 24,
+        "sentences": 24,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 28,
+          "enter_p90": 90,
+          "preview_p50": 1037,
+          "preview_p90": 1064
+        },
+        "dt": {
+          "n": 12,
+          "enter_p50": 0,
+          "enter_p90": 12,
+          "preview_p50": 1031,
+          "preview_p90": 1044
+        },
+        "model_call_ms_p50": 489.7,
+        "model_call_ms_p90": 497.3
+      }
+    }
+  },
+  "at": "2026-10-24T23:35:12+07:00",
+  "candidate": "2f76c687b9cc73143f952fb338d50c4a6691802e",
+  "cpu_tests": {
+    "passed": 3,
+    "seconds": 6.34
+  },
+  "qa_gpu_rerun": false,
+  "qa_api": false,
+  "findings": [
+    {
+      "id": "P2-CLEANUP",
+      "closed_on_feed_exception": false,
+      "peer_pending_after_gather_error": true,
+      "qa_fixture_tasks_cleaned": true
+    }
+  ],
+  "verdict": "REPORT_NUMBERS_MATCH_HARNESS_FIX_REQUIRED"
+}
