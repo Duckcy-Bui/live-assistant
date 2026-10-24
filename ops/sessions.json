@@ -7,7 +7,7 @@
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a16634-2cb1-7f21-ac23-d7e0674c53e1",
+      "session_id": "01a16bdd-63fe-70d3-b317-774382ce2e50",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po",
       "enabled": true,
       "launch_args": [
@@ -42,7 +42,7 @@
       "kind": "codex",
       "model": "gpt-6-astra",
       "effort": "high",
-      "session_id": "01a1672a-7979-7031-ae07-39b4391d88f5",
+      "session_id": "01a16bdd-e4f1-7e10-a938-5de0be00d6c5",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
       "enabled": true,
       "launch_args": [
@@ -77,7 +77,7 @@
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a16637-b3c1-7352-8e67-52ffe08eb5de",
+      "session_id": "01a16bdc-c0ff-7f93-8342-c65c17fb8683",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
       "enabled": true,
       "launch_args": [
