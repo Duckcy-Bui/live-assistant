@@ -1,0 +1,30 @@
+{
+  "revision": "3543d959672c98add1c35e41b2d4db732ca52609",
+  "apk_sha256": "54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad",
+  "apk_bytes": 23504273,
+  "unit": {
+    "tests": 310,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Fatal": 0,
+    "Error": 0,
+    "Warning": 9,
+    "Information": 0
+  },
+  "archive_git_sha256": "c02acf7b787dad543db2f38df5830913f5be08eb1bb4ec7b0618feed2dab9a43",
+  "android_tree": "72f0feed0a2582db8320f7a4c2936d1478c3cbf9",
+  "baseline": {
+    "revision": "997188ae529df90a45f6d383bb765831b74acdcb",
+    "apk_sha256": "7d288a6d8030cf65af5551420ea67268fad8b951cef3d5b4adb36765cc993986",
+    "manifest_binary_identical": true,
+    "nsc_compiled_identical": true
+  },
+  "apk_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-archive/android/app/build/outputs/apk/debug/app-debug.apk",
+  "source": "git archive 3543d959 android, fresh directory, only local.properties added",
+  "adb": false,
+  "api": false,
+  "gpu": false
+}

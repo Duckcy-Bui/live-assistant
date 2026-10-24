@@ -1,0 +1,19 @@
+E: network-security-config (line=6)
+    E: base-config (line=7)
+      A: cleartextTrafficPermitted=false
+        E: trust-anchors (line=8)
+            E: certificates (line=9)
+              A: src="system" (Raw: "system")
+    E: domain-config (line=12)
+      A: cleartextTrafficPermitted=false
+        E: domain (line=13)
+          A: includeSubdomains=false
+            T: 'api.shopaikey.com'
+        E: trust-anchors (line=14)
+            E: certificates (line=15)
+              A: src="system" (Raw: "system")
+    E: domain-config (line=19)
+      A: cleartextTrafficPermitted=true
+        E: domain (line=20)
+          A: includeSubdomains=false
+            T: '127.0.0.1'

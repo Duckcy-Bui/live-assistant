@@ -1,0 +1,101 @@
+[
+  {
+    "id": "DiscouragedApi",
+    "severity": "Warning",
+    "message": "Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.",
+    "locations": [
+      {
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": "49"
+      }
+    ]
+  },
+  {
+    "id": "DiscouragedApi",
+    "severity": "Warning",
+    "message": "Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `scheduleWithFixedDelay`",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/brain/ShopMessagesClient.kt",
+        "line": "27"
+      }
+    ]
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "message": "Do not place Android context classes in static fields (static reference to `KhungNoi` which has field `view` pointing to `View`); this is a memory leak",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+        "line": "27"
+      }
+    ]
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "message": "Do not place Android context classes in static fields; this is a memory leak",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+        "line": "33"
+      }
+    ]
+  },
+  {
+    "id": "StaticFieldLeak",
+    "severity": "Warning",
+    "message": "Do not place Android context classes in static fields (static reference to `NhanDangAndroid` which has field `ctx` pointing to `Context`); this is a memory leak",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/phien/PhienChung.kt",
+        "line": "54"
+      }
+    ]
+  },
+  {
+    "id": "MissingApplicationIcon",
+    "severity": "Warning",
+    "message": "Should explicitly set `android:icon`, there is no default",
+    "locations": [
+      {
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "line": "22"
+      }
+    ]
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "message": "`onTouch` lambda should call `View#performClick` when a click is detected",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+        "line": "69"
+      }
+    ]
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "message": "Custom view ``TextView`` has `setOnTouchListener` called on it but does not override `performClick`",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+        "line": "76"
+      }
+    ]
+  },
+  {
+    "id": "ClickableViewAccessibility",
+    "severity": "Warning",
+    "message": "Custom view ``TextView`` has `setOnTouchListener` called on it but does not override `performClick`",
+    "locations": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt",
+        "line": "76"
+      }
+    ]
+  }
+]
