@@ -435,3 +435,4 @@
 - 22:27:46 mở A2Activity, báo lead cho owner bấm nút 5
 - 22:33 bat_tay = GUID WebSocket sai trong KetNoiWs (lỗi la-voice); đang sửa + build APK
 - 22:34 e724a924 sửa GUID, APK 948c76f0…; xin GO install
+- 22:35:45 adb install -r APK e724a92 (sha256 948c76f0…) theo GO lead 22:35; mở A2
