@@ -1,6 +1,7 @@
 package vn.live.assistant.phien
 
 import vn.live.assistant.giong.CauGoi
+import vn.live.assistant.giong.DuongNghe
 import vn.live.assistant.giong.PhienNghe
 import vn.live.assistant.giong.TrangThaiGoi
 import vn.live.assistant.giong.TrangThaiNghe
@@ -50,17 +51,49 @@ object CauPhien {
         }
     }
 
-    /** Dòng ở ô Nghe: thiếu micro, lỗi nghe, nghỉ khi trợ lý nói, câu thử, rồi trạng thái gói (CauGoi của la-voice). */
+    /** Dòng ở ô Nghe: thiếu micro, lỗi nghe, nghỉ khi trợ lý nói, câu thử, rồi trạng thái gói (CauGoi của la-voice).
+     *  Đường cáp (L-61): không dùng câu gói Google; xác nhận bằng "Nhận giọng qua máy tính" khi đang nghe thật. */
     fun oNghe(s: TrangThaiPhien): String = when {
         s.phien == Phien.DANG_CHAY && !s.coMic -> "Chưa có quyền micro. Bấm Cho phép micro để bật nghe."
-        s.ngheThat == TrangThaiNghe.LOI && s.loiNghe == "insufficient_permissions" ->
+        s.ngheThat == TrangThaiNghe.LOI && (s.loiNghe == "insufficient_permissions" || s.loiNghe == "mic_loi") ->
             "Micro chưa sẵn sàng. Kiểm tra quyền micro của Live Assistant rồi thử lại."
         s.ngheThat == TrangThaiNghe.LOI && s.loiNghe == PhienNghe.MA_KHOA_BAN -> KHOA_BAN
         s.ngheThat == TrangThaiNghe.LOI && s.goiChoNghe -> "Dịch vụ nhận giọng trên máy vừa ngắt. Thử lại."
         s.nghe == Nghe.NGHI_KHI_NOI -> "Tạm nghỉ khi trợ lý nói"
+        s.duongNghe == DuongNghe.CAP -> if (s.nghe == Nghe.DANG_NGHE) "Nhận giọng qua máy tính" else "Đang kiểm tra nhận giọng qua cáp…"
         s.nghe == Nghe.DANG_NGHE && s.goi.trangThai == TrangThaiGoi.DA_CO_GOI_CHUA_THU -> NOI_THU
         else -> CauGoi.cau(s.goi)
     }
+
+    // --- L-61: hai chế độ nhận giọng (android-ui-copy mục 3.1, la-po ac13f66) ---
+    const val NHOM_NHAN_GIONG = "Nhận giọng"
+    const val DUONG_CAP = "Qua máy tính (cần cắm cáp)"
+    const val GIAI_THICH_CAP = "Dùng Whisper trên máy tính của bạn để nhận giọng. Giữ điện thoại cắm cáp vào máy tính khi dùng."
+    const val DUONG_MAY = "Trên điện thoại"
+    const val GIAI_THICH_MAY = "Không cần cáp. Có thể nhận sai nhiều hơn, nhất là từ kỹ thuật."
+    const val DANG_KIEM_CAP = "Đang kiểm tra nhận giọng qua cáp…"
+    const val CHUA_NOI_CAP = "Chưa kết nối nhận giọng qua cáp. Kiểm tra cáp và máy tính."
+    /** Lý do về đường điện thoại cho thấy đã có thiết lập cáp (có token) mà nối không được, kể cả mất cáp giữa chừng. */
+    private val LOI_CAP = setOf("tu_choi", "het_han", "http_403", "khong_ready", "mat_cap")
+
+    /** Nhãn chế độ theo đường THẬT đang dùng; chưa biết mà phiên đang nghe thì đang kiểm cáp. null nếu app không có chế độ cáp. */
+    fun duong(s: TrangThaiPhien): String? = when {
+        !s.coCheDoCap -> null
+        s.duongNghe == DuongNghe.CAP -> DUONG_CAP
+        s.duongNghe == DuongNghe.MAY -> DUONG_MAY
+        s.phien == Phien.DANG_CHAY && s.coMic -> DANG_KIEM_CAP
+        else -> null
+    }
+
+    fun giaiThichDuong(s: TrangThaiPhien): String? = when (s.duongNghe) {
+        DuongNghe.CAP -> GIAI_THICH_CAP
+        DuongNghe.MAY -> if (s.coCheDoCap) GIAI_THICH_MAY else null
+        null -> null
+    }
+
+    /** Có thiết lập cáp mà không nối được (không báo khi chưa từng giao token: khong_co_token). */
+    fun canhBaoCap(s: TrangThaiPhien): String? =
+        if (s.coCheDoCap && s.duongNghe == DuongNghe.MAY && s.lyDoDuong in LOI_CAP) CHUA_NOI_CAP else null
 
     /** Nút Thử lại ở ô Nghe: PhienNghe dừng vì lỗi, hoặc gói ở trạng thái cần kiểm lại. */
     fun canThuLai(s: TrangThaiPhien): Boolean = s.phien == Phien.DANG_CHAY && s.coMic &&
@@ -97,16 +130,26 @@ object CauPhien {
 
     /** Mục 4: chưa xác nhận đường nhận dạng thì dùng câu chưa sẵn sàng. Đoạn riêng tư A3 đầy đủ chỉ dùng khi đã nối
      *  model trả lời, nên bản này khi gói đã sẵn sàng không thêm câu (BAN_THU đã nói phần hình và model). */
-    fun riengTu(s: TrangThaiPhien): String? = if (s.goi.ngheDuoc) null else "Nhận giọng trên máy chưa sẵn sàng."
+    fun riengTu(s: TrangThaiPhien): String? =
+        if (s.goi.ngheDuoc || s.duongNghe == DuongNghe.CAP) null else "Nhận giọng trên máy chưa sẵn sàng."
 
     // Mục 6.1 (la-po 2ba3da2): bản A3 chưa nối model.
     /** Chú thích ô Bản thử, bản đã có INTERNET (L-60). Có key: câu riêng tư mục 4 khi nhận giọng và giọng đọc trong máy
      *  đều đã xác nhận, kèm câu nút mẫu; chưa xác nhận thì riengTu đã hiện "Nhận giọng trên máy chưa sẵn sàng.". */
     fun banThu(s: TrangThaiPhien): String = when {
         !s.coKey -> BAN_THU_CHUA_KEY
-        s.goi.ngheDuoc && s.giong == true -> RIENG_TU_A3 + " " + NUT_MAU_KHONG_GUI
+        s.giong != true -> NUT_MAU_KHONG_GUI
+        // L-61: đường cáp đã xác nhận (đang nghe thật qua máy tính) → đoạn riêng tư bản cáp
+        s.duongNghe == DuongNghe.CAP && s.ngheThat in setOf(TrangThaiNghe.NGHE, TrangThaiNghe.TAM_NGHI_KHI_DOC) ->
+            RIENG_TU_A3_CAP + " " + NUT_MAU_KHONG_GUI
+        s.duongNghe != DuongNghe.CAP && s.goi.ngheDuoc -> RIENG_TU_A3 + " " + NUT_MAU_KHONG_GUI
         else -> NUT_MAU_KHONG_GUI
     }
+
+    // Mục 4 (ac13f66): bản hội thoại A3 qua cáp, nguyên văn.
+    const val RIENG_TU_A3_CAP = "Âm thanh được chuyển qua cáp tới máy tính của bạn để Whisper nhận giọng, không gửi lên mạng " +
+        "ngoài để nhận giọng. Giọng Google đã tải đọc câu trả lời ngay trên điện thoại. Chữ câu hỏi và hình cần thiết từ phần " +
+        "bạn đã chọn chia sẻ được gửi tới ShopAIKey để tạo câu trả lời. Live Assistant không lưu ảnh màn hình thành tệp hay vào album."
 
     // Mục 4 (bản hội thoại A3: nhận dạng và giọng Google đều trên máy, đã nối model), nguyên văn.
     const val RIENG_TU_A3 = "Khi gói tiếng Việt đã sẵn sàng, Google nhận giọng ngay trên điện thoại; âm thanh không được gửi đi " +

@@ -2,6 +2,7 @@ package vn.live.assistant.phien
 
 import vn.live.assistant.brain.CostStatus
 import vn.live.assistant.brain.SendPhase
+import vn.live.assistant.giong.DuongNghe
 import vn.live.assistant.giong.Goi
 import vn.live.assistant.giong.TrangThaiGoi
 import vn.live.assistant.giong.TrangThaiNghe
@@ -53,6 +54,11 @@ data class TrangThaiPhien(
     /** Key dịch vụ trả lời đã lưu (Keystore) và nhãn phiên bản; không bao giờ mang key. */
     val coKey: Boolean = false,
     val nhanKey: String? = null,
+    /** L-61: app có chế độ nhận giọng qua cáp (ChonDuongNghe). Đường thật đang dùng do ChonDuongNghe báo (baoDuong);
+     *  null khi chưa nghe hoặc đang kiểm cáp. lyDoDuong: lý do về MAY (khong_co_token, tu_choi, het_han, …). */
+    val coCheDoCap: Boolean = false,
+    val duongNghe: DuongNghe? = null,
+    val lyDoDuong: String? = null,
 ) {
     val nghe: Nghe get() = when {
         phien != Phien.DANG_CHAY -> Nghe.TAT
@@ -97,6 +103,8 @@ sealed class SuKien {
     object TienChuaRo : SuKien()
     data class DonDep(val dang: Boolean) : SuKien()
     data class KeyDoi(val co: Boolean, val nhan: String?) : SuKien()
+    object CheDoCap : SuKien()
+    data class DuongDoi(val duong: DuongNghe, val lyDo: String?) : SuKien()
     object HuyTraLoi : SuKien()
     object NguoiDungNoiChen : SuKien()
     object ChiaSeBatDau : SuKien()           // service chụp đã chạy sau khi người dùng đồng ý trong hộp Android
@@ -112,7 +120,7 @@ fun TrangThaiPhien.ap(e: SuKien): TrangThaiPhien = when (e) {
         else copy(phien = Phien.DANG_CHAY, nguoiDungTamNghe = false, luot = Luot.CHO, loiDoc = null, loiTraLoi = null,
             tienChuaRo = false)
     SuKien.DungPhien -> if (phien != Phien.DANG_CHAY) this
-        else copy(phien = Phien.DA_DUNG, luot = Luot.CHO, nguoiDungTamNghe = false)
+        else copy(phien = Phien.DA_DUNG, luot = Luot.CHO, nguoiDungTamNghe = false, duongNghe = null, lyDoDuong = null)
     SuKien.TamNghe -> if (nghe == Nghe.DANG_NGHE || nghe == Nghe.NGHI_KHI_NOI) copy(nguoiDungTamNghe = true) else this
     SuKien.TiepNghe -> copy(nguoiDungTamNghe = false)
     is SuKien.QuyenMic -> copy(coMic = e.co)
@@ -131,6 +139,8 @@ fun TrangThaiPhien.ap(e: SuKien): TrangThaiPhien = when (e) {
     SuKien.TienChuaRo -> copy(tienChuaRo = true)
     is SuKien.DonDep -> copy(donDep = e.dang)
     is SuKien.KeyDoi -> copy(coKey = e.co, nhanKey = if (e.co) e.nhan else null)
+    SuKien.CheDoCap -> copy(coCheDoCap = true)
+    is SuKien.DuongDoi -> if (phien == Phien.DANG_CHAY) copy(duongNghe = e.duong, lyDoDuong = e.lyDo) else this
     SuKien.HuyTraLoi -> if (dangTraLoi || luot == Luot.NOI_CHEN) copy(luot = Luot.CHO) else this
     SuKien.NguoiDungNoiChen -> if (noiChenDuoc && luot == Luot.NOI) copy(luot = Luot.NOI_CHEN) else this
     SuKien.ChiaSeBatDau -> copy(chiaSe = ChiaSe.CHUA_XAC_NHAN)

@@ -12,6 +12,8 @@ import vn.live.assistant.giong.KetQuaDoc
 import vn.live.assistant.giong.KhoaNhanDang
 import vn.live.assistant.giong.MayDoc
 import vn.live.assistant.giong.MayGoi
+import vn.live.assistant.giong.NguonNghe
+import vn.live.assistant.giong.Luot as LuotNghe
 import vn.live.assistant.giong.PhienNghe
 import vn.live.assistant.giong.SuKienDoc
 import vn.live.assistant.giong.SuKienNhan
@@ -83,6 +85,9 @@ class DieuPhien(
     private val nguonMau: NguonTraLoi = nguon,
     /** Canh âm đầu (L-25, brain STREAM.md): từ lúc chốt lượt quá hạn này mà chưa có âm thì dừng giao final_audio_timeout. */
     private val canhAmDauMs: Long = 12_000,
+    /** L-61: bọc PhienNghe (Google trên máy) thành nguồn nghe chọn đường (ChonDuongNghe của la-voice: cáp → Whisper PC,
+     *  không thì Google). Nhận PhienNghe và hai callback dùng chung (gửi lượt, báo trạng thái). null = chỉ Google. */
+    taoNguonNghe: ((may: PhienNghe, guiLuot: (LuotNghe) -> Unit, baoTrangThai: (TrangThaiNghe, String?) -> Unit) -> NguonNghe)? = null,
 ) {
     val tt: StateFlow<TrangThaiPhien> get() = trangThai
     var ketQuaCuoi: KetQuaDoc? = null
@@ -112,7 +117,11 @@ class DieuPhien(
         override fun dung() = bo.dung()
     }
 
-    private val phienNghe: PhienNghe
+    /** Nguồn nghe đang điều khiển: PhienNghe, hoặc ChonDuongNghe bọc nó (L-61). */
+    private val phienNghe: NguonNghe
+    // Lệnh DieuPhien đã gửi cho nguồn nghe (không suy từ trangThai: ChonDuongNghe báo DUNG trong lúc thử cáp)
+    private var ngheDaBat = false
+    private var ngheDaTam = false
 
     init {
         may.nghe = { e ->
@@ -127,9 +136,12 @@ class DieuPhien(
                 else -> {}
             }
         }
-        phienNghe = PhienNghe(bocBo, henGio, cauHinhNghe,
-            guiLuot = { nhatKy("luot_nghe by=${it.by} doan=${it.soDoan} ky_tu=${it.text.length}"); gui(SuKien.CauHoi(it.text)) },
-            baoTrangThai = { t, ma -> khiNghe(t, ma) }, khoa = khoa)
+        val guiLuot: (LuotNghe) -> Unit =
+            { nhatKy("luot_nghe by=${it.by} doan=${it.soDoan} ky_tu=${it.text.length}"); gui(SuKien.CauHoi(it.text)) }
+        val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { t, ma -> khiNghe(t, ma) }
+        val may = PhienNghe(bocBo, henGio, cauHinhNghe, guiLuot = guiLuot, baoTrangThai = baoTrangThai, khoa = khoa)
+        phienNghe = taoNguonNghe?.invoke(may, guiLuot, baoTrangThai) ?: may
+        if (taoNguonNghe != null) gui(SuKien.CheDoCap)
     }
 
     fun gui(e: SuKien) {
@@ -177,17 +189,21 @@ class DieuPhien(
         if (t == TrangThaiNghe.LOI && ma != null) gui(SuKien.GoiDoi(MayGoi.khiLoiNhanDang(trangThai.value.goi, ma)))
     }
 
-    /** Bật/tắt PhienNghe theo trạng thái phiên: phiên chạy + micro + gói đủ để nghe; tôn trọng tạm dừng của người dùng. */
+    /** Bật/tắt nguồn nghe theo trạng thái phiên: phiên chạy + micro + (gói đủ để nghe, hoặc có chế độ cáp); tôn trọng
+     *  tạm dừng của người dùng. Mỗi lệnh gửi đúng một lần theo cờ ngheDaBat/ngheDaTam (gọi lại trong callback không lặp). */
     private fun dongBoNghe() {
         val s = trangThai.value
-        val muon = s.phien == Phien.DANG_CHAY && s.coMic && s.goiChoNghe
-        val t = phienNghe.trangThai
+        val muon = s.phien == Phien.DANG_CHAY && s.coMic && (s.goiChoNghe || s.coCheDoCap)
         when {
-            !muon -> if (t != TrangThaiNghe.DUNG) phienNghe.dung()
+            !muon -> if (ngheDaBat) { ngheDaBat = false; ngheDaTam = false; phienNghe.dung() }
+            !ngheDaBat -> {
+                ngheDaBat = true; ngheDaTam = s.nguoiDungTamNghe
+                phienNghe.batDau()
+                if (ngheDaTam) phienNghe.tamDung()
+            }
             // LOI khi vẫn muốn nghe: chờ người dùng bấm Thử lại (thuLaiNghe), không tự lặp lỗi
-            s.nguoiDungTamNghe -> if (t == TrangThaiNghe.NGHE || t == TrangThaiNghe.TAM_NGHI_KHI_DOC) phienNghe.tamDung()
-            t == TrangThaiNghe.TAM_DUNG -> phienNghe.tiepTuc()
-            t == TrangThaiNghe.DUNG -> phienNghe.batDau()
+            s.nguoiDungTamNghe -> if (!ngheDaTam) { ngheDaTam = true; phienNghe.tamDung() }
+            ngheDaTam -> { ngheDaTam = false; phienNghe.tiepTuc() }
         }
     }
 

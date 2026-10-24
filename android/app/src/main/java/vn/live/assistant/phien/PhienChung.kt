@@ -28,6 +28,12 @@ import java.util.UUID
 import java.util.concurrent.Executors
 import vn.live.assistant.giong.BoNhanDang
 import vn.live.assistant.giong.BoNhanDangAndroid
+import vn.live.assistant.giong.CauHinhNghe
+import vn.live.assistant.giong.ChonDuongNghe
+import vn.live.assistant.giong.KhoaNhanDang
+import vn.live.assistant.giong.MicAndroid
+import vn.live.assistant.giong.PhienNgheCap
+import vn.live.assistant.giong.thuCapAndroid
 import vn.live.assistant.giong.HenGioAndroid
 import vn.live.assistant.giong.MayDocAndroid
 import vn.live.assistant.giong.MayGoi
@@ -72,7 +78,19 @@ object PhienChung {
         }
         dieu = DieuPhien(may, taoNguonShop(app), SystemClock::elapsedRealtime, bo, HenGioAndroid,
             dungChiaSe = { ChupManHinhService.dung() }, trangThai = _tt, nhatKy = { Log.i(TAG, it) },
-            nguonMau = TraLoiMau(HenGioAndroid))
+            nguonMau = TraLoiMau(HenGioAndroid),
+            // L-61 (la-voice faf6525): thử cáp tới /stt 127.0.0.1:8771 (adb reverse sang PC, token trong files/), được thì
+            // Whisper trên PC, không thì Google trên máy; mất cáp tự về Google. Đường thật báo về phiên để hiện nhãn.
+            taoNguonNghe = { may, guiLuot, bao ->
+                ChonDuongNghe(HenGioAndroid,
+                    thuCap = thuCapAndroid(app) { "chung" },
+                    taoCap = { kenh, mat ->
+                        PhienNgheCap(kenh, MicAndroid(), HenGioAndroid, CauHinhNghe(), guiLuot, bao, KhoaNhanDang.CHUNG, mat)
+                    },
+                    may = may,
+                    baoDuong = { d, lyDo -> Log.i(TAG, "duong_nghe ${d.name} ly_do=$lyDo"); gui(SuKien.DuongDoi(d, lyDo)) },
+                    dangCoDoan = { may.dangCoDoan })
+            })
         nhanDang = NhanDangAndroid(app)
         // Nguồn hình theo service thật: bắt đầu khi service đã chụp, dừng khi service dừng (người dùng, Android, Dừng phiên).
         scope.launch {

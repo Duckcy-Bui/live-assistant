@@ -186,6 +186,13 @@ fun ManHinhPhien() {
 
         // Nghe: micro, PhienNghe và gói nhận giọng vi-VN (MayGoi/CauGoi của la-voice)
         Khoi(tieuDe = "Nghe") {
+            // L-61: chế độ nhận giọng theo đường thật đang dùng
+            CauPhien.duong(s)?.let { d ->
+                Text(CauPhien.NHOM_NHAN_GIONG, color = Phu, fontSize = 12.sp)
+                Text(d, color = Chu, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                CauPhien.giaiThichDuong(s)?.let { Text(it, color = Phu, fontSize = 13.sp) }
+                CauPhien.canhBaoCap(s)?.let { Text(it, color = ChenChu, fontSize = 13.sp) }
+            }
             Text(CauPhien.oNghe(s), color = Chu, fontSize = 15.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             if (!s.coMic) NutPhu(CauPhien.CHO_PHEP_MIC) { hoi = CauPhien.MIC }
             if (CauPhien.canThuLai(s)) NutPhu(CauPhien.THU_LAI) { PhienChung.thuLaiNghe() }
