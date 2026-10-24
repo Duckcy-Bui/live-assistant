@@ -771,3 +771,4 @@
 - 10-24 10:48 chủ dự án rút A06. Lead duyệt thiết kế STT cáp 16707dc (cổng 8771, token run-as, NSC cleartext 127.0.0.1, hook tắt mặc định).
 - 10-24 10:48 frontend bản cài A3 2b40693 (RunBudget + GO binding, 230 test, INTERNET) → qa review. brain evidence RunBudget A06 87b26db; a3-run-plan cập nhật. qa key 5091f25 ĐẠT 2559c61.
 - 10-24 10:49 chốt (A) kiểm mạng DEX cho lượt A3 (không đường gọi từ mã app); (B) R8 kiểm kê trước phát hành/A4.
+- 10-24 10:51 watchdog: brain script đặt GO + đối soát A3 (dry-run); po soạn lời mời lượt A3; qa review 2b40693; voice/frontend L-61.
