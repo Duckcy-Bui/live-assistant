@@ -456,3 +456,4 @@
 2026-10-25T00:07:46+07:00 — START theo lead00:07: Q6 tươngthích fixture owner=None; nhánhla-voice-q6-w19-compat từcf3e793d, testbrain/reviews+voiceCPU, giữnguyênmainfreeze.
 2026-10-25T00:12:46+07:00 — XONG Q6/W19 ownerNone: sourcec6425617+docsbdadba64,642PASS/4deselected127,93s cảbrain/reviews+voiceCPU. Docs sángfix72cf3a23vẫn20dòng, gửi frontendreview. Đãbáolead, giữmainfreeze+HOLDkey/API00:11;khôngGPU/A06/runtime/merge.
 2026-10-25T00:14:15+07:00 — Nhận lead00:13: T5.40xong,mainMỞBĂNG/hếtHOLDkey; QA reviewc6425617. Voice chờverdict/route, Q6TẮT/chưaowner; khôngtest/run/API/merge mới, APIvẫncầnGOriêng.
+2026-10-25T00:16:26+07:00 — CHỜ HASH theo lead00:16: reviewchéo settleT5.40usagegiảm cùngQA, trọngtâmmax_seen/finalreconcile/below-baselineblock. Docs sángccf20b9+72cf3a2 đãgộp. Chưa review/test/API/run mới.

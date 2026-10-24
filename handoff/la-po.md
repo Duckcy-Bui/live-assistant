@@ -1208,3 +1208,7 @@ Cap-guide: commit c122aaf6 trên nhánh mới la-po-cap-guide-20261024 từmain6
 ## 2026-10-24T23:28:24+07:00 — bổ sung T5.40 bị chặn giá
 
 status/morning-report-20261025.md đã cập nhật30dòng; T5.40 lúc23:26 0POST/0đ vìblocked_pricing_changed, không có kết quả cache. Lead đã thu hồi GO và mở băng main d25fc2d; quyền run cũ không còn. Brain đang chẩn đoán/proposal ghim tập con giá, chưa quyết định thiết kế; GO mới nếu có ngày25/10. Tiền đêm còntrống cho lead điền. Lead commit file điều phối, chưa gửi owner. Không cần chạy test/probe/GET hay đụng dữ liệu run để sửa docs này.
+
+## 2026-10-25T00:17:21+07:00 — báo cáo sáng có kết quả T5.40 25/10
+
+status/morning-report-20261025.md đã31dòng. T5.40: lần24/10 chặn0đ; ngày25/10 00:10:54 đã3POST,ledger16,9284375/shop16,9325đ,within±10%theolead. Cache2556/2531tokenlần2/3,TTFT2,99/2,57/2,41s chỉ chữ đầu. Runnerdừngblocked_finalization khiusage giảm~0,96đ; chính sáchleadđãchốt/brainđangsửa, chưa kếtthúcsạch. Tổngđêm16,93đ đến00:16, không tựgán unknown/reserved0. Đãbáolead,leadcommit,chưagửiowner. GOcũđãthu hồi/mainmở theo00:13; API lầnmới cầnGOriêng, khôngtựchạy lại. Kiểmchỉ tài liệu/đốichiếusốbàngiao, khôngthực thi công cụ/cache/GET.

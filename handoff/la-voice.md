@@ -1,6 +1,10 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-25T00:14:15+07:00 — lead00:13 xác nhậnT5.40xong,mainMỞBĂNG/hếtHOLDkey; Q6compatc6425617 chờQAreview.
+Cập nhật: 2026-10-25T00:16:26+07:00 — lead00:16 đãgộpdocsccf20b9+72cf3a2; CHỜhashbrain sửa settleT5.40 đểreviewchéocùngQA.
+
+## Việc tiếp theo — 2026-10-25T00:16:26+07:00
+
+Lead00:16 xác nhận đã gộp kịch bản sáng ccf20b9+72cf3a2. Giao voice review chéo bản sửa settle T5.40 khi brain gửi hash, song song QA: (1) logic quỹ theo max_seen khi usage giảm; (2) đối soát final; (3) giảm dưới baseline phải chặn. **CHỜ HASH**, chưa review/test/probe hoặc gọi API cho việc này. Khi có hash đọc đúng source/diff và test CPU phù hợp, báo lead bằng chứng; không tự thay production brain/merge hoặc mở GO trả tiền.
 
 ## Điều phối hiện hành 2026-10-25T00:14:15+07:00
 

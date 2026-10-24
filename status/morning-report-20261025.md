@@ -15,9 +15,10 @@
 |---|---|---|
 | W19 và từ kỹ thuật (branch, heading, PDF, traceback, WebSocket, Word) | ___ | ___ |
 | Đo tải GPU khi PC và điện thoại cùng nghe; có bật shared_lock không | ___ | ___ |
-| T5.40 — 3 yêu cầu kiểm cache, quỹ 60đ | **23:26 bị chặn `blocked_pricing_changed`: 0 POST/0đ**; giá lúc chạy có SHA khác bảng đã ghim 18 phút trước. Chưa đo được cache. | Lead đã thu hồi GO; brain đang chẩn đoán `/pricing` động và đề xuất ghim đúng tập con giá dùng thật. Chưa chốt cách mới; GO mới nếu có sẽ mang ngày **25/10**. |
+| T5.40 — lần ngày 24/10, quỹ 60đ | **23:26 bị chặn `blocked_pricing_changed`: 0 POST/0đ**; SHA giá lúc chạy khác bảng ghim 18 phút trước. | GO ngày 24/10 đã thu hồi; giữ riêng với lần chạy ngày 25/10. |
+| T5.40 — chạy 25/10 lúc 00:10:54, quỹ 60đ | **3 POST, chi 16,93đ**: ledger **16,9284375đ**, shop **16,9325đ**, lệch khoảng **0,024%** theo lead đối soát độc lập. Cache đọc lại lần 2/3: **2.556/2.531 token**. Chờ chữ đầu từ model (TTFT) ba lần: **2,99/2,57/2,41 giây**; đây không phải thời gian nghe tiếng trả lời. | Runner dừng **`blocked_finalization`** vì shop hiệu chỉnh giảm khoảng **0,96đ** trong lúc chốt tiền. Lead đã chốt chính sách xử lý mới, brain đang sửa; chưa coi runner kết thúc sạch. GO đã thu hồi, main mở băng. |
 | T5.70 — so sánh câu đầu ngắn hơn, quỹ đề nghị 1.500đ | ___ | ___ |
-| Tiền đã tiêu trong đêm; ngày tính tiền; unknown/giữ chỗ | ___đ; ngày ___ | ___ |
+| Tiền đã tiêu trong đêm; ngày tính tiền; unknown/giữ chỗ | **16,93đ đến mốc báo cáo 00:16 ngày 25/10**. Lần T5.40 bị chặn ngày 24/10: **0đ**. | Unknown/giữ chỗ: lead điền theo sổ; không tự gán 0 khi thiếu số. |
 
 Mục chưa chạy giữ UNRUN; không điền 0đ hoặc ĐẠT khi thiếu số. Mỗi lần trả tiền vẫn cần GO riêng có trần của lead, trong 20.000đ/ngày cho cả team.
 
@@ -27,4 +28,4 @@ Mục chưa chạy giữ UNRUN; không điền 0đ hoặc ĐẠT khi thiếu s�
 2. Đọc lại đủ **30 câu qua cáp** theo kịch bản đã chốt để đo giọng thật, giữ W19 và các từ kỹ thuật; không bỏ câu khó hoặc đọc lại chỉ vì nhận sai. Số 12,1% hiện có chưa thay lần đo giọng thật này.
 3. Trả lời 6 câu trong [nháp câu hỏi](owner-questions-20261025.md): GO A4, đo cache, A/B câu đầu; giữ stt_hint tắt; chỉ xét bật shared_lock sau đo tải; xin phép ghi âm 30 câu, xóa ngay sau phân tích; nếu chưa phân tích thì dọn tệp quá 7 ngày khi máy chủ chạy, hoặc trước mọi việc khác ở lần mở máy chủ kế tiếp nếu PC tắt lâu. Lead cập nhật theo kết quả đêm trước khi hỏi.
 
-Nguồn: L-62; [kết quả A3](a3-result-20261024.md); lead-checks 22:26/22:42/22:55/22:56 và 23:27 (T5.40 đã thu hồi GO, main mở băng `d25fc2d`). Nháp này chưa gửi chủ dự án.
+Nguồn: L-62; [kết quả A3](a3-result-20261024.md); lead-checks 24/10 lúc 22:26/22:42/22:55/22:56/23:27 và 25/10 lúc 00:13–00:14; bàn giao lead 00:16. Nháp này chưa gửi chủ dự án.

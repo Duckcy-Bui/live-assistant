@@ -716,3 +716,7 @@
 - 2026-10-24T23:27:39+07:00 — BẮT ĐẦU lead23:27: bổ sung morning-report T5.40 bị chặn giá, main đã mở băng d25fc2d; chỉ docs, không dùng lại GO đã thu hồi.
 
 - 2026-10-24T23:28:24+07:00 — XONG morning-report25/10 vẫn30dòng: dòng T5.40 ghi23:26 blocked_pricing_changed/0POST/0đ, SHA giá live khác snapshot18phút trước, chưa đo cache; lead thu hồi GO; brain đang chẩn đoán pricing động/đề xuất ghim tập con giá, chưa chốt. GO mới nếu có dated25/10. Footer nguồn lead-checks23:27/main mở băngd25fc2d. Tổng tiền đêm giữ trống, không suy0đ cả team. Chưa commit/gửi owner; không API/GET/key/adb/GPU/test.
+
+- 2026-10-25T00:16:09+07:00 — BẮT ĐẦU lead00:16: điền kết quả cache T5.40 vào báo cáo sáng, tách ngày24 bị chặn0đ và ngày25 đã3POST, giữ finalization đang sửa; chỉ docs, không run/GET/đọc key.
+
+- 2026-10-25T00:17:21+07:00 — XONG morning-report25/10 vẫn31dòng (≤40): T5.40 ngày25 bắt đầu00:10:54,3POST16,93đ; ledger16,9284375/shop16,9325đ lệch0,024%; cache read2/3=2556/2531token; TTFT2,99/2,57/2,41s ghi rõ chữđầu không phải tiếngloa. Runner blocked_finalization do shop hiệu chỉnh giảm~0,96đ; lead chốt chính sách mới, brain đang sửa, GOđãthu hồi/mainmở. Lần24/10 chặn0POST/0đ giữ riêng; tổngtiềnđêm tới00:16=16,93đ, unknown/giữchỗ chưa tựđiền. Chưa commit/gửi owner; kiểm31dòng/NFC/diff/sốtheobàngiao, không test/API/GET/key/adb/GPU.
