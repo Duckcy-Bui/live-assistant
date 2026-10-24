@@ -157,6 +157,9 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
         bodies=[(name,json.dumps(data).encode(),state) for name,data,state in cases]
         bodies.append(('duplicate_json_key',fixtures.PRICING_BYTES.replace(b'{',b'{"pricing_version":"duplicate",',1),'blocked_pricing_invalid'))
         bodies.append(('precision_change',fixtures.PRICING_BYTES.replace(b'"input":1',b'"input":1.000000000000000000001'),'blocked_pricing_changed'))
+        for exponent in ('1e1000000000', '1e-1000000000'):
+            bodies.append((exponent, fixtures.PRICING_BYTES.replace(b'\"input\":1',
+                b'\"input\":' + exponent.encode()), 'blocked_pricing_invalid'))
         for n,(name,body,state) in enumerate(bodies):
             seen=[]
             async def wire(req):
@@ -186,3 +189,23 @@ class PricingPinTests(unittest.IsolatedAsyncioTestCase):
                     max_run_vnd=60,transport=httpx.MockTransport(lambda r:self.fail('HTTP')),
                     key_reader=lambda:self.fail('key'),ledger=self.ledger,slot_path=self.root/'api-slot')
         self.assertFalse((self.root/'api-slot').exists())
+
+
+class NumberBoundsTests(unittest.TestCase):
+    def test_extreme_exponents_and_width_fail_before_format(self):
+        from decimal import Decimal
+        from . import t540_pricing as pin
+        for value in ('1e1000000000', '1e-1000000000', '0e1000000000',
+                      '0e-1000000000', '1e256', '1e-255', '9' * 257, 'NaN', 'Infinity'):
+            with self.subTest(value=value[:40]), \
+                 patch.object(pin, 'format', create=True, side_effect=AssertionError('format called')), \
+                 self.assertRaisesRegex(ValueError, '^pricing_number_invalid$'):
+                pin._number(Decimal(value))
+
+    def test_precise_small_values_and_equivalent_spelling_are_preserved(self):
+        from decimal import Decimal
+        from .t540_pricing import _number
+        self.assertEqual(_number(Decimal('1e-21')), '0.' + '0' * 20 + '1')
+        self.assertEqual(_number(Decimal('1.0')), _number(1))
+        self.assertEqual(_number(Decimal('1e255')), '1' + '0' * 255)
+        self.assertEqual(_number(Decimal('1e-254')), '0.' + '0' * 253 + '1')

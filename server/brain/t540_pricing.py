@@ -10,6 +10,8 @@ from .bench_t478 import canonical, sha
 
 PIN_KIND = 'selected_rates_v1'
 PRICE_FIELDS = ('input', 'completion', 'cacheRead', 'cacheWrite', 'price')
+# Giới hạn biểu diễn, không làm tròn giá; kiểm trước format(..., 'f').
+MAX_NUMBER_CHARS = 256
 
 
 def _unique(pairs):
@@ -31,8 +33,16 @@ def parse_pricing(raw):
 def _number(value, *, positive=False):
     if type(value) not in (int, float, Decimal):
         raise ValueError('pricing_number_invalid')
-    number = Decimal(str(value))
+    if type(value) is int and value.bit_length() > MAX_NUMBER_CHARS * 4:
+        raise ValueError('pricing_number_invalid')
+    number = value if type(value) is Decimal else Decimal(str(value))
     if not number.is_finite() or number < 0 or (positive and number <= 0):
+        raise ValueError('pricing_number_invalid')
+    parts = number.as_tuple()
+    digits, exponent = len(parts.digits), parts.exponent
+    width = digits + exponent if exponent >= 0 else max(digits + 1, 2 - exponent)
+    if (abs(exponent) > MAX_NUMBER_CHARS or digits > MAX_NUMBER_CHARS or
+            width > MAX_NUMBER_CHARS):
         raise ValueError('pricing_number_invalid')
     if number == 0:
         return '0'
