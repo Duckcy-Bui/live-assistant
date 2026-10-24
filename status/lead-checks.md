@@ -792,3 +792,4 @@
 - 10-24 11:25 QA 86397ca: app 228bb39 M1–M4 ĐẠT (APK fe9fd30f…), M5 cap-noi.sh P2 port còn mở chờ voice.
 - 10-24 11:26 cron: A06 rút; voice fix cap-noi.sh, frontend fix ws.py, qa chờ voice, brain chờ 2 fix, po → hướng dẫn chế độ cáp.
 - 10-24 11:29 frontend P2-1 a3f807e → brain kiểm lại. Có LISTEN 8771 lạ ~11:28, đã đóng lúc 11:30, đang hỏi voice/brain/qa.
+- 10-24 11:31 brain 01daab0: P2-1 a3f807e ĐẠT. Gộp hook khi P2-2 (voice usb_stt.py) cũng đạt.
