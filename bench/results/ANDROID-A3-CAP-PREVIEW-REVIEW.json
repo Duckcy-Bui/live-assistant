@@ -1,0 +1,30 @@
+{
+  "candidate": "4110ed7d51e534da7ee46cd320699afa558d50e9",
+  "baseline": "4eade5295962b03fb3042af3dcea214dc8dd3942",
+  "verdict": "PASS_SOURCE_JVM",
+  "clean_archive": {
+    "tests": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 46,
+    "lint_errors": 0,
+    "lint_warnings": 9
+  },
+  "qa_focused": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 8
+  },
+  "apk_sha256": "75e66451711f18a3d7daf62fd8903ff4e6e7e4632a32e24836c7c144a348c3f6",
+  "apk_bytes": 23487889,
+  "logs_sha256": {
+    "qa-a3-cap-preview-4110ed7-build.log": "b35e10a216bde19c0f26a6f813d9d096350a729b962cff4596394c553be994ab",
+    "qa-a3-cap-preview-4110ed7-probes.log": "8dcf6a9774aa1e75ec0faa89e993e220dc6d59a3718bceeda79c32bc01af5e6a"
+  },
+  "runtime_android": "UNRUN",
+  "api_calls": 0,
+  "adb_calls": 0
+}
