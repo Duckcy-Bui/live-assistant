@@ -288,3 +288,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Đã đọc report `9e724f2fa0a46c07c4dbff5d0883c8de689fdadb:server/voice/reviews/ANDROID-CAP-AUDIO-6033e62.md`: ĐẠT tương thíchsource/JVM với contractde3defa9, khônggópýcầnsửa. Appnhánhla-android-cap-audio HEAD6033e62b172d58d335ab6353488256f21463f962/câysạch.
 - Reviewer tựchạy13JVM(6GhiAmBaiCap+7BaiDocCap),0fail/error/skip,Gradle23s; APKsha54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad khớp. 310JVM/lint0lỗi9cảnhbáo/build45s làlượtfrontendtrước, khôngnhậnlàreviewertựchạy. FocusedreviewcóthểthayXMLJUnit; bằngchứngfrontendtómtắt /tmp/la-frontend-cap-audio-validation-20261024.json.
 - Đãbáolead code+reviewhash; khôngsửa/testrunmới. Tiếpchờleadreview/gộp/giaoviệc; Q6chưaduyệt, chưadevice/JavaNIOprovider/USB/mic/ghiâmowner, servercandidatevẫnbrainreviewtheoreport. Lệnhkiểmtheomụctrước; khôngbậtcờthật/A06/API/GPUtừreviewnày.
+
+## 2026-10-24T23:49:16+07:00 — HOLD gộp main theo lead23:48
+
+- Main đóng băng tại `c8f6bf2` cho T5.40, dự kiến khoảng00:00–00:30; chỉ lead báo mở băng mới thay trạng thái, không tự hết HOLD theo đồng hồ. Có việc thì làm trên nhánh riêng, không gộp/commit cây chính. File điều phối của mình tiếp tục ghi ở cây chính, để lead commit sau.
+- Phiên này chỉ ghi nhận chỉ thị, không sửa code/test/build/API/GPU/A06 hoặc bật cờ ghi âm. App6033e62b đã có reviewvoice9e724f2f ĐẠT source/JVM; không suy thành quyền chạy thiết bị hoặc ownerQ6. Bước tiếp chờ lead giao việc/báo mở băng; không tự chạy lại lệnh test từ các mục cũ.

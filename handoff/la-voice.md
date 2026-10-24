@@ -1,6 +1,6 @@
 # Bàn giao la-voice
 
-Cập nhật: 2026-10-24T23:44:51+07:00 — Q6 candidate code/CPU và review app xong, CHỜ brain review; cờ TẮT, chưa owner Q6. P2 harness đã QA khép.
+Cập nhật: 2026-10-24T23:54:39+07:00 — Q6 cf3e793d ĐẠT source/CPU, haiP2 đã khép bởi23868e30; kịch bản sángccf20b92 đủ20dòng; giữfreeze/cờTẮT.
 
 ## Checkpoint Codex 2026-10-24T23:12:13+07:00
 
@@ -13,6 +13,14 @@ Cập nhật: 2026-10-24T23:44:51+07:00 — Q6 candidate code/CPU và review app
 - GPU postcheck23:10:12:60MiB/0%, không compute/harness; cả2arm thoát0. Không giữ slot cũ tới deadline, không tự chạy thêm. Không API trả tiền/A06/service/timer/ownerdata.
 - **Bước tiếp theo:** chờ la-lead review/gộp; có thể pick review bổ sung2f0926a5 sauadd461f9. Sáng owner thử lại30câu cáp mới theo slotlead với frontend6f08bc8c và diagnostics74de9c65; không tự tái chạy từ handoff. Mọi runGPU/API mới cần GO mới.
 - Lệnh test CPU candidate W19: `cd /home/duckcy/work/live-assistant/.worktrees/la-voice-cap-lydo && CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/voice/tests`. Candidate tải: cùng python, `server/voice/tests/test_tai_stt_chung.py server/voice/tests/test_stt_khoa_chung.py`. Các run đã PASS, không cần tự lặp khi chưa đổi mã.
+
+## Bàn giao mới 2026-10-24T23:52:42+07:00: P2Q6 và kịch bản sáng
+
+- Lead23:45 ưu tiênP2Q6trướcdocs; đã sửa **cf3e793d9e1d601cb650a0c51580766c896ecbd9** trênla-voice-cap-audio sau906f1139. Reviewbrain **ca93981ffec018dfa0495d9bc17886e18effb596** CHƯAĐẠTbase906 vìcancel lặpdrainthread vàcancelstartupbỏcleanup; khôngpickchae7c48f52nếuđãcó906. Fixcf3 dùngawait_task_settledlặpshieldqua mọi caller-cancel, giữlockđếnthreadsettled, closeresultstartmuộn, closeshielded; start_usb_stt cleanupchunghuỷ/đợi servertask rồi finally recorder.close kểcảconstructor/cancellặp.
+- **76targetCPU PASS7,52s**, gồm4regressionEvent/fakeStore/fakeuvicorn(cancel3lầnopen/save,2lầnclose/startup,constructorlỗi); originalbrainstartup probe nguyênhàm callsstart+close/serverpendingfalse. Hai probe threadgốc releaseởfinallySAUawaittask sẽchờdeadlinekhi drainđúng; testsreleasechủđộngsauasserttaskvẫnchờ, opened=closed1,FDkhôngđóngtrướcthread. Khôngsocket/model/GPU/âmowner. Brain đãchốt **ĐẠT source/CPU** bằng **23868e308afb9ac4471eba123bb4d09fd6242db4** (phụlụcsauca93981f): reviewer76targetPASS7,59s +3probe/auditsạch; save/closecancel lặpgiữpendingđếnthreadxong, close_before_thread_finished=false, startopened=closed1, startuprecorderclose/serverpendingfalse. **HaiP2khép**; khôngsuyownerQ6/GO/runtime. Chỉpickreportca93981f+23868e30, khôngcha review đãpickvoice. LưuýfsynckhiQ6bật cộnglatencyvàowire, chưađoI/Othật. Q6cờvẫnTẮT/chưaownerđồngý.
+- Mainđóngbănglại**c8f6bf2c28fcb31c7233b4c976053309235e9dc1** theolead23:48 chờT5.40~00:00–00:30; khônggộp. Giữmọicandidate riêng, khôngGPU/API/ADB/A06/runtime.
+- Kịchbảnsángtheolead23:44: worktree/nhánh`la-voice-cap-sang`, HEAD **ccf20b923f6937993bd59014061a79b426db2a33**, file`docs/spike/android-stt-usb-sang-20261025.md`, đúng20dòng/18bước. Ghim APKdebugmainmớileadchọnsángđó; snapshotc8f6bf2/app3d886009=6f08bc8cóly_do, appQ6chưamain. NếuownerQ6đồngývẫncầnserver/appreview+gộp,buildupdaterồicờ/ACKarmed; chưađủthì chạyWERkhôngghiâm. Cólệnhbuild/pathAPK+SHA/install, lead/voice/ownersteps, 0đAPI/A2only, xửlýrejected/cleanuptrảslot. ChỉQAtext20dòng/scripts/activity/ly_do, khôngbuild/install/testmáy. Đãgửi hashlead.
+- Bước tiếp: Q6reviewđãĐẠT, chờleadquyếtgộpsaufreezevàownerQ6trước bật; docssángđãsẵn, leadghimpinAPK/sốđo khiđếnlượt. Không tựresumerun từcácdeadline/GOcũ. KhôngxinownerQ6thaylead.
 
 ## Q6 candidate + sửa harness — 2026-10-24T23:40:24+07:00
 

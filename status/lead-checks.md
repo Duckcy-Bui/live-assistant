@@ -861,3 +861,5 @@ T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b
 - 10-24 23:41 main d7758ba7: T5.70 prep 150d43a + QA a83c4a8; voice tải 26c82ea/2f76c68/eb52481 + QA 3b3727e (voice 566/brain 594/tests 800). brain cổng giá ngữ nghĩa 9e9ad87: QA P2 Decimal exponent → brain sửa. Q6 app 6033e62 (voice ĐẠT 9e724f2) chờ server de3defa review.
 - 10-24 23:45 cron: A06 rút; qa kiểm 655140c; voice sửa 2 P2 Q6; brain review Q6; frontend/po rảnh.
 - 10-24 23:48 main 6a552fe5: cổng giá ngữ nghĩa 9e9ad87/655140c + QA 93be5c0 (brain 599/tests 800). Kế hoạch: ĐÓNG BĂNG main từ 00:00 25/10; brain lập plan/GO T5.40 ngày 25/10 trên HEAD đó.
+- 10-24 23:48 MAIN ĐÓNG BĂNG tại c8f6bf2 cho T5.40 ngày 25/10 (không commit tới khi run + đối soát xong).
+- 10-24 23:49 T5.40: CLI chưa có --output/--fence (mặc định trỏ đường 24 đã tồn tại) → brain commit nhỏ, QA review, lead gộp + freeze HEAD mới (tạm mở băng cho commit này).
