@@ -13,8 +13,8 @@ from server.brain.providers import Usage
 from server.brain.test_providers import wire
 from server.brain.test_app_adapter import ROOT
 
-RATE={'name':MODEL,'quotaType':0,'input':1,'completion':5,'cacheRead':.25,'cacheWrite':1.25}
-PRICING={'groups':[{'name':'claude_code_max','models':[RATE]}]}
+RATE={'name':MODEL,'price':0,'quotaType':0,'input':1,'completion':5,'cacheRead':.25,'cacheWrite':1.25}
+PRICING={'pricing_version':'fixture-v1','groups':[{'name':'claude_code_max','ratio':1,'models':[RATE]}]}
 PRICING_BYTES=httpx.Response(200,json=PRICING).content
 class Shop:
     def __init__(self,fail=False):self.posts=[];self.total=Decimal(0);self.fail=fail
@@ -87,7 +87,8 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(go=go,cap=cap),self.assertRaises(ValueError):
                 await execute(self.plan,self.images,self.cfg,go_ref=go,expected_plan=digest,max_run_vnd=cap,
                     fence=self.root/'fence',output=self.root/'result.json',ledger=self.ledger,
-                    transport=httpx.MockTransport(lambda req:self.fail('network forbidden')))
+                    transport=httpx.MockTransport(lambda req:self.fail('network forbidden')),
+                    key_reader=lambda:self.fail('key forbidden'))
         self.assertFalse((self.root/'fence').exists())
 
     async def test_shared_slot_collision_blocks_pricing_usage_key_and_post(self):

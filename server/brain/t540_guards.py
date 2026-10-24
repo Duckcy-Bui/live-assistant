@@ -7,6 +7,7 @@ import subprocess
 
 from .bench_t478 import canonical, sha
 from .t570_plan import source_code_pins
+from .t540_pricing import PIN_KIND, validate_binding, binding_sha256, configured_group
 
 SHARED_SLOT = 'data/api-run-slot.json'
 SETTLE_S = [0, 30, 120]
@@ -32,6 +33,14 @@ def verify_plan(plan, images, cfg):
         raise ValueError('plan_changed')
     if not isinstance(plan.get('pricing_sha256'),str) or not re.fullmatch(r'[0-9a-f]{64}',plan['pricing_sha256']):
         raise ValueError('pricing_sha256_required')
+    if plan.get('pricing_pin_kind') != PIN_KIND:
+        raise ValueError('pricing_binding_required')
+    binding=plan.get('pricing_binding')
+    validate_binding(binding,model=plan['model'],group=configured_group(cfg,plan['model']))
+    if (not isinstance(plan.get('pricing_binding_sha256'),str) or
+            not re.fullmatch(r'[0-9a-f]{64}',plan['pricing_binding_sha256']) or
+            binding_sha256(binding)!=plan['pricing_binding_sha256']):
+        raise ValueError('pricing_binding_hash_mismatch')
     if subprocess.check_output(['git','-C',str(cfg.root),'rev-parse','HEAD'],text=True).strip()!=plan['main_commit']:
         raise ValueError('source_revision_changed')
     if plan['source_code_pins'] != code_pins():

@@ -30,6 +30,7 @@ from types import SimpleNamespace
 from .profiles import load_profiles
 from .runtime import resolve_model_rates
 from .usage_estimation import reserve_request
+from .t540_pricing import PIN_KIND, parse_pricing, selected_binding, binding_sha256, configured_group
 
 MAIN=Path('/home/duckcy/work/live-assistant')
 MODEL='claude-haiku-5-5'
@@ -39,9 +40,9 @@ OUT=Path(__file__).with_name('t5.40-cache-probe.json')
 
 def build_plan(root=MAIN, *, pricing_file):
     pricing_raw=Path(pricing_file).read_bytes()
-    if not isinstance(json.loads(pricing_raw),dict):
-        raise ValueError('pricing_snapshot_not_object')
+    pricing=parse_pricing(pricing_raw)
     root=Path(root);cfg=load_config(root/'config/config.toml')
+    binding=selected_binding(pricing,model=MODEL,group=configured_group(cfg,MODEL))
     profile=load_profiles(root/'profiles').get('viet-tai-lieu')
     cases=json.loads((root/'tests/fixtures/g2/cases.json').read_text())['guidance']
     rows=[];images={}
@@ -54,7 +55,9 @@ def build_plan(root=MAIN, *, pricing_file):
         rows.append({'ordinal':ordinal,'case':cid,'prompt':case['question'],
             'image_sha256':sha(images[ordinal]),'image':case['image']})
     plan={'task':'T5.40','model':MODEL,'max_tokens':60,'requests':3,'max_run_vnd':'60',
-        'pricing_sha256':sha(pricing_raw),
+        'pricing_sha256':sha(pricing_raw),  # raw provenance, không phải cổng so response
+        'pricing_pin_kind':PIN_KIND,'pricing_binding':binding,
+        'pricing_binding_sha256':binding_sha256(binding),
         'system':profile.system_prompt,'system_sha256':sha(profile.system_prompt.encode()),
         'profile':profile.id,'rows':rows,'history':[],
         'prefix_measurement':{
@@ -137,9 +140,19 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                        credit_to_vnd=cfg.cost['credit_to_vnd'],transport=transport)
         res=await client.get(cfg.cost['pricing_url']);res.raise_for_status()
         report['pricing_sha256']=sha(res.content)
-        if report['pricing_sha256']!=plan['pricing_sha256']:
+        try:
+            actual_binding=selected_binding(parse_pricing(res.content),model=MODEL,
+                                            group=configured_group(cfg,MODEL))
+            report['pricing_binding']=actual_binding
+            report['pricing_binding_sha256']=binding_sha256(actual_binding)
+        except ValueError:
+            report['state']='blocked_pricing_invalid';return report
+        if report['pricing_binding_sha256']!=plan['pricing_binding_sha256']:
             report['state']='blocked_pricing_changed';return report
         pricing=res.json()
+        # Giữ đường estimator cũ; không để parser float làm mất thay đổi giá rất nhỏ.
+        if selected_binding(pricing,model=MODEL,group=configured_group(cfg,MODEL))!=actual_binding:
+            report['state']='blocked_pricing_invalid';return report
         policy=replace(cfg.policy,light_model=MODEL,light_hedge_model=MODEL,
             heavy_model=MODEL,heavy_hedge_model=MODEL,hedge_enabled=False,max_output_tokens=60)
         rates,groups=resolve_model_rates(replace(cfg,policy=policy),pricing)

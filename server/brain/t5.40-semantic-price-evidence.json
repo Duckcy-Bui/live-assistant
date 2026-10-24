@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 18.61,
+  "blocked_attempts": [],
+  "mode": "CPU MockTransport + temporary SQLite/GO/slot; real keys/main ledger/data/socket blocked",
+  "POST_real": 0,
+  "usage_GET_real": 0,
+  "at": "2026-10-24T23:38:47.004523+07:00",
+  "tests": 42,
+  "subtests": 73,
+  "pytest_elapsed_s": 18.49,
+  "initial_run": {
+    "tests": 42,
+    "subtests": 73,
+    "elapsed_s": 11.36
+  },
+  "base": "c53337e1cfa038fa5302e118030b5217334f0f7d",
+  "design": "la-lead 2026-10-24 23:30",
+  "real_network_diagnostic": {
+    "authorized_by": "la-lead 23:27",
+    "GET_count": 2,
+    "key_reads": 0,
+    "storage": "data/t540/20261024-pricing-diagnostic (0600)",
+    "changes": "vendors order and models order in 19 groups only",
+    "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+    "binding_sha256_all_three": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671"
+  },
+  "source_sha256": {
+    "t540_pricing.py": "10b9b595e01f1f93bc6d2eba9062ded43a11057d71e3f1800665549c630a26a2",
+    "t540_guards.py": "987ac3fa2725d8fe9154fcdfd9c0aa220c021fb988a868f5ff068323660cf889",
+    "probe_t540.py": "4666dc03c622009df9c743641746ca9fcdb9a07250a6fcf78031272d227efac3",
+    "test_probe_t540.py": "20749067059dc152a7b0b2dde826d9159d5e58bd0023749e8d141ce2f82fd1cc",
+    "test_t540_pricing_pin.py": "e942c85e5e76bc8a30446681c6cf9e835cfeb7cc4d784f3871ec592b145ce123"
+  },
+  "runtime_proof": false,
+  "GO": false
+}
