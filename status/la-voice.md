@@ -461,3 +461,7 @@
 2026-10-25T00:29:55+07:00 — START reviewchéo f9f8317(basefe47be7) theo lead00:29: max_seen/headroom/cap/finalsettle/belowbaseline/unknown, CPUonly trongla-voice-review-usage; khôngkey/API/GPU/listener/mainmutation.
 
 - 2026-10-25T00:35:46+07:00 DONE review f9f8317 source/CPU: CHƯA ĐẠT 1 P2 checkpoint hấp thụ extra chưa xác nhận, exposure50→30/cap60 cấp thêm30; report/probe 3df3683189a731d95b88e79e68afb77ed5e6d1dd nhánh la-voice-review-usage. 172PASS+199sub/41,79s; 6probePASS/0,240s tái hiện và đối chứng, audit[]. Không key/API/GPU/model/listener/main-code.
+
+- 2026-10-25T00:38:48+07:00 START kiểm lại c1427d8 theo lead00:38; nhánh riêng la-voice-review-usage-fix, 6probe gốc + kiểm exposure/settlement/cap, CPUonly, không key/API/GPU/main-code.
+
+- 2026-10-25T00:41:45+07:00 DONE reviewc1427d8: caseP2cũ khép nhưng CHƯA ĐẠT P2 estimated→final làm checkpoint50→30, reserve30 lọtcap60; report/probe 1620720ce739c87707187e76708cedfb8df5f87d nhánhla-voice-review-usage-fix. 174PASS+209sub26,65s;9probe7PASS2FAIL0,370s/audit[]. Chỉ interfaceCPU, chưa chứng minh runnerlive tự đi route; không API/key/GPU/main-code.

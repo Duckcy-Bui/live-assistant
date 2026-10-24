@@ -277,3 +277,11 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
 - Report `server/voice/reviews/T540-USAGE-SETTLE-REVIEW.md`; probe/evidence/manifest cùng thư mục. 172PASS+199sub/41,79s qua helper audit brain; 6probe tái hiện/đối chứng PASS0,240s, audit[]. Số PASS không phải verdict ĐẠT. Settle dùng mẫu cuối, dưới baseline save trước block, cap sticky/unknown giữ đúng.
 - Test đã chạy: `/home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py`; probe `/home/duckcy/work/live-assistant/.venv/bin/python server/voice/reviews/usage_settle_review_probe.py` từ own review worktree.
 - Tiếp: chờ brain sửa P2/hash mới để kiểm lại theo lead. Không tự sửa production, gộp/push, khôi phục GO/key/API/GPU/ownerQ6/A06. Q6 compat c642561 QA0a4b5cf ĐẠT source/CPU đã báo lead; kịch bản sáng ccf20b9+72cf3a2 lead đã ghép.
+
+## 2026-10-25T00:41:45+07:00 — Kiểm lại c1427d8 xong, còn P2 trên transition estimated→final
+- Lead00:38 yêu cầu kiểm6probe cũ+tìm lỗ mới. Review/hash `1620720ce739c87707187e76708cedfb8df5f87d`, worktree/nhánh `la-voice-review-usage-fix`, nền c1427d8224807239e5b48362d0acae960dca49d9; chỉ report/probe/evidence/manifest. Cha280b88ac là bản pick report3df3683, không cần pick lại nếu lead đã có.
+- Case cũ khép: cp lặp/tăng/giảm giữ50, c30chặn; breserve20→final5 hạ đúng15 còn35, cpgiữ35/c26chặn.
+- P2 còn: a30estimated, cp130/excess0, a→final5, b20final =>exposure50; cp110=>30/excess0; c30lọtcap60. Đổi thứ tự afinal sau b cũng tái hiện. BudgetLedger hỗ trợestimated→final; không khẳng định engine/runnerlive có callback này, không actualbilling.
+- Report `server/voice/reviews/T540-USAGE-SETTLE-FIX-REVIEW.md`; helper `usage_settle_fix_review_probe.py` cùng thư mục. Bộứngviên174PASS+209sub26,65s/audit[];9probe7PASS2FAIL0,370s,2đỏ là assert giữexposure qua cp. 6probe gốc chạy nguyên có1FAIL dựkiến vì assert hànhvilỗi cũ không còn đúng, thay riêng assert thànhyêucầuđúng thì cả6xanh.
+- Test: `/home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py`; `/home/duckcy/work/live-assistant/.venv/bin/python server/voice/reviews/usage_settle_fix_review_probe.py` từ ownworktree.
+- Đã báo lead/brain, gửiQA hash để đối chiếu. Tiếp chờ hash sửa hoặc lead xác định contract transition; không tự sửaproduction/gộp/push, không GPU/API/key/listener/ownerQ6/A06.

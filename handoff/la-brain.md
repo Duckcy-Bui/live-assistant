@@ -960,3 +960,7 @@ Output/fence GHIM mới trong cùngfolder: report-20261025.json / started-202610
 - 2026-10-25 00:29:29 +0700 — XONG OFFLINE T5.40 usage correction f9f831756e5155d5fa828013508c854bf0ca0ae7, nhánh la-brain-usage-settle-correction, base fe47be7f. 172 pass +199 subtests/25,81s audit[]; không API/GPU/key/data thật. max_seen giữ quỹ, final +120 đối soát, giảm cảnh báo/lưu, dưới baseline chặn; không sửa unknown/artifact run25. Đã gửi lead/QA/ frontend. Chờ QA/lead, không merge; GO cũ đã thu hồi.
 
 Worktree: /home/duckcy/work/live-assistant/.worktrees/la-brain-usage-settle-correction (sạch). Test: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py. Report run thật 92bf947 đã lên main 6dfac3f3; không có +30/+120 runner để phục dựng. Shared budget/finalizer ảnh hưởng T570: frontend đang lane giá/runpaths riêng và đã được báo phạm vi. Không test/process còn chạy. Bước tiếp: QA review f9f83175; không dùng lại GO a8411809 hoặc artifact paths cũ.
+
+- 2026-10-25 00:36:35 +0700 — SỬA P2 voice 3df36831 trên f9f8317: checkpoint lặp làm exposure50→30 dù b20 chưa phản ánh. 2 regression +10 subtest đã đỏ trên bản cũ; đang giữ floor ledger+phần shop vượt chưa gán, CPU only. Chưa ĐẠT/QA, không API/GPU/main.
+
+- 2026-10-25 00:38:12 +0700 — XONG SỬA P2 c1427d8224807239e5b48362d0acae960dca49d9 (con f9f8317), floor ledger+shop_excess không bị checkpoint lặp xoá. 174 pass+209 sub/26,08s audit[], 2 regression đỏ→xanh. Đã gửi lead/voice/QA kiểm lại; chưa main/QA ĐẠT. Không API/GPU/key.
