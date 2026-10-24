@@ -1,0 +1,32 @@
+{
+  "candidate": "bafdefc2b72f634f6bbbaebda6c71606a8e23c54",
+  "baseline": "2b40693533e6c082ae37b0ab51e865bfaedd4286",
+  "checked_at": "2026-10-24T21:35:37+07:00",
+  "verdict": "PASS_SOURCE_JVM_BUILD_DEVICE_UNRUN",
+  "clean_tests": {
+    "passed": 235,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 51
+  },
+  "qa_focused_probes": {
+    "passed": 5,
+    "gradle_seconds": 14
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 8
+  },
+  "apk_sha256": "a2ac5cdfe0dd7a00fb2f4d6a62bb1080ff484616f3ef7afc3a88f373503480df",
+  "apk_bytes": 22900263,
+  "manifest_brain_network_tools_diff": "empty",
+  "permissions_equal_baseline": true,
+  "device_result": "UNRUN",
+  "real_adb": 0,
+  "real_api": 0,
+  "logs": {
+    "qa-build.log": "b25abc5609f795c6c1e94cbd1aec68b9729cd674876460d53bdf693e317afe50",
+    "qa-probes.log": "bc2521d9040a5b6e3b1313b01698521458307f990f79c21ed5e6c0573f1c739c"
+  }
+}
