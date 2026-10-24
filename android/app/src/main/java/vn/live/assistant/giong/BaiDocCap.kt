@@ -36,10 +36,13 @@ class BaiDocCap(
     private val choTruocMs: Long = 1500,      // hiện câu rồi mới mở nghe, để chủ dự án kịp đọc câu
     private val nghiSauMs: Long = 1000,
     private val hanMoiCauMs: Long = 30_000,
+    /** Chỉ A2 cờ riêng bật và ready.record_test=true. Không tự bật theo case hoặc hồ sơ. */
+    private val recordTest: Boolean = false,
     /** Câu đang đọc (null khi xong) và dòng tiến độ. */
     private val hien: (CauThu?, String) -> Unit,
     private val xong: (List<KetQuaCauThu>) -> Unit,
 ) {
+    init { require(!recordTest || GhiAmBaiCap.boCauHopLe(cau)) { "invalid_record_test_cases" } }
     private val kq = mutableListOf<KetQuaCauThu>()
     @Volatile private var dangGui = false
     private var i = -1
@@ -71,7 +74,9 @@ class BaiDocCap(
         if (++i >= cau.size) { ketThuc(null); return }
         val c = cau[i]
         t0 = dongHo(); coTieng = null; hetTieng = null; guiNgay = null
-        kenh.gui(mapOf("type" to "profile", "profile" to c.hoSo))
+        kenh.gui(linkedMapOf<String, Any?>("type" to "profile", "profile" to c.hoSo).apply {
+            if (recordTest) put("case_id", c.id)
+        })
         hien(c, "Câu ${i + 1}/${cau.size} (${c.id})")
         huyHen = henGio.hen(choTruocMs) {
             huyHen = null

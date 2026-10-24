@@ -15,12 +15,16 @@ import java.util.concurrent.atomic.AtomicInteger
 // Không lưu âm, không log chữ. Token /stt do android/tools/cap-noi.sh chép vào files/stt-usb.token (run-as, bản debug).
 
 /** Kênh /stt: một luồng đọc, một luồng ghi (mạng không chạy trên luồng chính, giữ thứ tự khung). */
-class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: (() -> Unit) -> Unit) : KenhCap {
+class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: (() -> Unit) -> Unit,
+                                   private val recordTest: Boolean) : KenhCap {
     override var nghe: ((SuKienCap) -> Unit)? = null
     private val ghi = Executors.newSingleThreadExecutor { r -> Thread(r, "la-cap-ghi").apply { isDaemon = true } }
     private val choGhi = AtomicInteger(0)
     private val sanSang = CountDownLatch(1)
     @Volatile private var coReady = false
+    /** ACK armed từ PC, không có nghĩa từng tệp âm đã lưu. */
+    @Volatile var recordTestArmed = false
+        private set
 
     companion object {
         const val CONG = KetNoiWs.CONG_STT
@@ -30,13 +34,13 @@ class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: 
 
         /** Chạy trên luồng nền: nối 127.0.0.1:[cong], gửi hello, chờ ready. Trả (kênh, null) hoặc (null, lý do). */
         fun mo(token: String, hoSo: String, chay: (() -> Unit) -> Unit,
-               hanNoiMs: Int = 500, hanReadyMs: Long = 1000): Pair<KenhCapWs?, String?> {
+               hanNoiMs: Int = 500, hanReadyMs: Long = 1000, recordTest: Boolean = false): Pair<KenhCapWs?, String?> {
             val ws = try {
                 KetNoiWs.noi(mapOf(HEADER_TOKEN to token), hanNoiMs, hanReadyMs.toInt())   // luôn 127.0.0.1:8771/stt
             } catch (e: LoiKetNoi) { return null to e.ma }
-            val k = KenhCapWs(ws, chay)
+            val k = KenhCapWs(ws, chay, recordTest)
             k.batDauDoc()
-            runCatching { ws.guiChu(JsonPhang.viet(mapOf("type" to "hello", "proto" to 1, "profile" to hoSo, "client" to "a3"))) }
+            runCatching { ws.guiChu(JsonPhang.viet(GhiAmBaiCap.hello(hoSo, recordTest))) }
             if (!k.sanSang.await(hanReadyMs, TimeUnit.MILLISECONDS) || !k.coReady) {
                 ws.dong(); k.ghi.shutdown()
                 return null to "khong_ready"
@@ -48,7 +52,11 @@ class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: 
     private fun batDauDoc() = Thread({
         ws.docMai(chu = { s ->
             if (!coReady) {
-                if (JsonPhang.doc(s)?.get("type") == "ready") { coReady = true; sanSang.countDown() }
+                val ready = JsonPhang.doc(s)
+                if (ready?.get("type") == "ready") {
+                    recordTestArmed = GhiAmBaiCap.armed(recordTest, ready)
+                    coReady = true; sanSang.countDown()
+                }
             } else SuKienCap.tuJson(s)?.let { e -> chay { nghe?.invoke(e) } }
         }, dong = { ma ->
             sanSang.countDown()

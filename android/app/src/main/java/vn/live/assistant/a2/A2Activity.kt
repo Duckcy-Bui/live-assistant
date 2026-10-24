@@ -40,6 +40,7 @@ import java.util.Date
 import java.util.Locale
 import vn.live.assistant.giong.BaiDocCap
 import vn.live.assistant.giong.CauThu
+import vn.live.assistant.giong.GhiAmBaiCap
 import vn.live.assistant.giong.HenGioAndroid
 import vn.live.assistant.giong.KenhCapWs
 import vn.live.assistant.giong.KetQuaCauThu
@@ -175,15 +176,24 @@ class A2Activity : ComponentActivity() {
                 val tsv = File(thuMucRieng("in"), "wer-30.tsv")
                 if (!tsv.exists()) { nhatKy.add("Chưa có files/a2/in/wer-30.tsv: chạy android/tools/cap-thu.sh day"); return@chay }
                 val cau = CauThu.docTsv(tsv.readText())
+                // Q6 chưa duyệt: không tạo cờ ở đây. Chụp một lần cho hello và marker của cả bài.
+                val recordTest = GhiAmBaiCap.docCoTep(File(filesDir, GhiAmBaiCap.TEP_CO))
+                if (recordTest && !GhiAmBaiCap.boCauHopLe(cau)) {
+                    nhatKy.add("Bộ câu ghi âm không hợp lệ; cần mã W01 đến W30 không trùng."); return@chay
+                }
                 val token = runCatching { File(filesDir, KenhCapWs.FILE_TOKEN).readText().trim() }.getOrNull()
                 if (token.isNullOrEmpty()) { nhatKy.add("Chưa có token cáp: chạy android/tools/cap-noi.sh"); return@chay }
                 val (kenh, lyDo) = withContext(Dispatchers.IO) {
-                    KenhCapWs.mo(token, cau.firstOrNull()?.hoSo ?: "chung", chayTrenLuongChinh)
+                    KenhCapWs.mo(token, cau.firstOrNull()?.hoSo ?: "chung", chayTrenLuongChinh, recordTest = recordTest)
                 }
                 if (kenh == null) { nhatKy.add("Không nối được cáp: $lyDo"); return@chay }
+                if (recordTest) nhatKy.add(if (kenh.recordTestArmed)
+                    "Máy tính sẵn sàng ghi âm bài cáp; chưa xác nhận tệp đã lưu."
+                    else "Máy tính chưa cho phép ghi âm; bài thử chỉ nhận giọng.")
                 val ra = File(thuMucRieng("out"), "cap-30-${gio()}.jsonl")
                 val kq = suspendCancellableCoroutine<List<KetQuaCauThu>> { cont ->
                     val bai = BaiDocCap(kenh, MicAndroid(), HenGioAndroid, SystemClock::elapsedRealtime, cau,
+                        recordTest = recordTest && kenh.recordTestArmed,
                         hien = { c, dong -> cauDangDoc.value = c?.let { "$dong. Đọc to:\n\n${it.chu}" }; nhatKy.add(dong) }) {
                         if (cont.isActive) cont.resume(it)
                     }
@@ -197,6 +207,7 @@ class A2Activity : ComponentActivity() {
                         w.write(JSONObject().put("id", k.id).put("profile", k.hoSo).put("text", k.text).put("by", k.by)
                             .put("loai", k.loai).put("co_tieng_ms", k.coTiengMs).put("het_tieng_ms", k.hetTiengMs)
                             .put("chot_ms", k.chotMs).put("gui_ngay_ms", k.guiNgayMs).put("mode", "cap")
+                            .put("record_test_requested", recordTest).put("record_test_armed", recordTest && kenh.recordTestArmed)
                             .put("ly_do", k.lyDo ?: JSONObject.NULL).toString())
                         w.newLine()
                     }
