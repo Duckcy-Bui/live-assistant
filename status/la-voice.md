@@ -475,3 +475,5 @@
 - 2026-10-25T01:26:22+07:00 DONE chuẩn bị T5.70 TTS/GPU theo lead01:08/01:15: c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc, nhánh la-voice-t570-readiness. Docs slot10phút readiness0đ/75phút A/B, helper startup-close + verify-clean, CPU82PASS41sub/9,42s,1GPUdeselected,audit[]. Chờ review/GO slot; chưa nvidia-smi/model/GPU/key/API/listener/mainmerge.
 
 - 2026-10-25T01:31:17+07:00 Nhận brain review readiness c85af5ba ĐẠT source/CPU: fc0e9162549e48edbf040a968703b81999afa1ae, reviewer82PASS41sub/9,45s +7 kiểm độc lập/audit[]. Candidate c85af5ba và helperSHA ddd0ba5b… giữ nguyên; chờ GO, chưa GPU/model/nvidia-smi/API.
+
+- 2026-10-25T01:34:32+07:00 START GPU readiness 0đ theo GO lead01:34 tới01:50, revision c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc, ref la-lead T5.70 readiness 2026-10-25 c85af5b, port18770. Chỉ startup/health/close; sau process thoát verify-clean và GPU. Không API/LLM/key.
