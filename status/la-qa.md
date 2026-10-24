@@ -428,3 +428,9 @@
 - 2026-10-24T03:28:57+07:00 DONE review T5.70 feature isolation 5cffcf3: 321441880610cea7b1fa91c37b7a9b0ba3e1265d. ĐẠT scope CPU, không blocker. Focused32PASS+35sub/6,92s và3probe QA/1,409s (18effective+6manifest variants); live vẫn false, config sản phẩm không đổi. Chưa GO; sau ghép cần plan/GO mới. Không API/GET/key/GPU/worker/listener/ADB.
 
 - 2026-10-24T10:05:37+07:00 STANDBY sau reboot09:53, theo lead10:05: đã đọc handoff và git status. QA HEAD321441880610cea7b1fa91c37b7a9b0ba3e1265d; tracked không đổi, giữ các thư mục tạm owned. Chưa có việc mới; chờ chủ dự án trả lời5câu và cắm A06. Không khôi phục quyền/lệnh cũ, không test/dịch vụ/API/GPU/adb.
+
+- 2026-10-24T10:17:10+07:00 START kiểm build Android từ main theo lead10:16: pin519642c58cb4eeec57d6e871c6fe49010a8f8ad1, archive riêngandroid-main-xzxrn9f0; android tree khớp0c780ce, build offline/JVM/aapt2, không adb/API/GPU.
+
+- 2026-10-24T10:18:36+07:00 DONE build Android archive sạch từmain519642c (sau1e7be6b): d5e21112bd610a2ad23fad04cdb039339dff8962. android tree==0c780ce/diff rỗng, assembleDebug+JVM203PASS/0fail-error-skip/31s/41tasks executed; không inject4probeQA. aapt2 không INTERNET; APK6861c94fa8080f6626f838e50eb4b95dd8f93fb0cf68f9f03402a89e1dbd997c. Không adb/API/GPU.
+
+- 2026-10-24T10:21:58+07:00 START review test SQLite instrumentation pinff99743 theo bàn giao brain10:21: bất biến/quyền fixture/process2PID, chỉ source/CPU cần thiết; deviceUNRUN, không adb/API/GPU.

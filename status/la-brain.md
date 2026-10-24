@@ -400,3 +400,7 @@
 - 2026-10-24T03:29:10+07:00 — Nhận QA321441880610cea7b1fa91c37b7a9b0ba3e1265d, bench/T5.70-FEATURE-ISOLATION-REVIEW.md: review5cffcf3 ĐẠT scope feature isolation CPU; QA báo32PASS+35sub và3probe độc lập (24 biến thể âm +copy/policy), không blocker. Không chạy lại1275test; chưa coi là runtime/GO. CLI=false, cầnplan/GO mới theo hash ghép; chờlead, khôngAPI/GPU/listener/mainmerge.
 
 - 2026-10-24T10:05:27+07:00 — Sau reboot: đã đọc handoff và kiểm worktree la-brain. Nhánh la-brain-android-a3 tại ab1702c; chỉ còn scratch/preflight untracked đã có, giữ nguyên. Theo lead10:05 chưa có việc mới: chờ 5 câu trả lời của chủ dự án và cắm A06; không test/API/GET/key/GPU/adb/listener.
+
+- 2026-10-24T10:17:28+07:00 START A3 instrumentation SQLite nhánhla-brain-a3-sqlite-instrumentation từ1e7be6b; chỉbuildoffline assembleDebugAndroidTest, CHƯA thiếtbị/adb/API/GPU.
+
+- 2026-10-24T10:21:29+07:00 DONE mã/build A3 instrumentation ff99743bd297ad92ad9dffcc111071022315b9af từ1e7be6b: 5caSQLite +seed/verifykhácPID; assembleDebugAndroidTest offline BUILD SUCCESSFUL27s. ThiếtbịtoànbộUNRUN, khôngadb/API/GPU. Buildgradlechỉtest runner/JUnit androidTest, chờfrontendreview/leadslot.
