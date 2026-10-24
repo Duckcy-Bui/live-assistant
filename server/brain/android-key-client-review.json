@@ -1,0 +1,32 @@
+{
+  "source": "d5e5643c1d742d741c5ff70bb0dd7598aa89264d",
+  "scope": "JVM fixture, no socket/API/key/Android Keystore",
+  "suites": [
+    {
+      "name": "vn.live.assistant.bimat.KhoKeyTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.103"
+    },
+    {
+      "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.1"
+    },
+    {
+      "name": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.099"
+    }
+  ],
+  "log_sha256": "8d91802b3cb47fa942e0f774ff8ff89b19e19341e3db08e7fa9fb03b4060fafb",
+  "test_sha256": "67160b436bf4af8d957dd822577b62e72579bd6441c5dddfb364eeb7a685760f"
+}
