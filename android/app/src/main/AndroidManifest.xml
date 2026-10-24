@@ -38,7 +38,7 @@
             android:foregroundServiceType="mediaProjection" />
         <!-- A3 màn nhập key một lần (FLAG_SECURE, không xuất ra ngoài app) -->
         <activity
-            android:name=".key.KeyActivity"
+            android:name=".bimat.KeyActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:label="Key dịch vụ trả lời" />

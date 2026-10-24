@@ -59,8 +59,8 @@ import vn.live.assistant.chup.KhungNoi
 import vn.live.assistant.chup.TrangThai
 import vn.live.assistant.chup.dongSoDo
 import vn.live.assistant.giong.CauGoi
-import vn.live.assistant.key.CauKey
-import vn.live.assistant.key.KeyActivity
+import vn.live.assistant.bimat.CauKey
+import vn.live.assistant.bimat.KeyActivity
 import vn.live.assistant.giong.MayGoi
 import vn.live.assistant.phien.CauPhien
 import vn.live.assistant.phien.ChiaSe
