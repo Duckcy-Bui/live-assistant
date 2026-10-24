@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 GOC = Path(__file__).resolve().parents[3]
 TSV = GOC / 'docs/spec/g2-wer-script.tsv'
 sys.path.insert(0, str(GOC / 'android/tools'))
@@ -79,6 +81,49 @@ def test_file_cham_co_san_hardlink_symlink_thi_loi_khong_ghi_de(tmp_path):
     ra.unlink()
     ra.symlink_to(goc)
     assert cap_wer.main([str(f)]) == 2 and goc.read_text() == 'giữ nguyên'
+
+
+def test_rejected_giu_ma_cau_ly_do_dem_va_van_tinh_wer(tmp_path, capsys):
+    dong = [dung(r) for r in CAU]
+    ma = ['empty', 'too_short', 'no_speech', 'low_confidence', 'hallucination', 'stt_error', 'unknown', 'hallucination']
+    for i, ly_do in enumerate(ma):
+        dong[i] = dict(dong[i], loai='rejected', text=BI_MAT, ly_do=ly_do)
+    f = ghi(tmp_path / 'ly-do.jsonl', dong)
+    assert cap_wer.main([str(f)]) == 0
+    out = capsys.readouterr().out
+    kq = json.loads(f.with_suffix('.cham.json').read_text())
+    assert kq['rejected_theo_ly_do'] == {**dict.fromkeys(ma, 1), 'hallucination': 2}
+    assert [(r['id'], r['ly_do']) for r in kq['khong_chu']] == [(CAU[i]['id'], m) for i, m in enumerate(ma)]
+    assert [r['ly_do'] for r in kq['cau'][:len(ma)]] == ma
+    assert kq['tong']['sentences'] == 30 and kq['tong']['words'] == 379
+    assert kq['tong']['wer'] > 0 and kq['tong']['del'] > 0
+    assert BI_MAT not in out + f.with_suffix('.cham.json').read_text()
+    assert "('W05', 'hallucination')" in out and "'hallucination': 2" in out
+
+
+def test_file_cu_thieu_ly_do_giu_null_khong_suy_ly_do(tmp_path, capsys):
+    dong = [dung(r) for r in CAU]
+    dong[18] = dict(dong[18], loai='rejected', text='')
+    f = ghi(tmp_path / 'cu.jsonl', dong)
+    kq = cap_wer.cham(f, TSV, GOC / 'profiles/manifest.toml')
+    assert kq['khong_chu'] == [{'id': 'W19', 'loai': 'rejected', 'ly_do': None}]
+    assert kq['cau'][18]['ly_do'] is None
+    assert kq['rejected_theo_ly_do'] == {'khong_ghi_nhan': 1}
+    # Thêm ly_do=null tường minh vẫn giữ nguyên điểm và trạng thái chưa biết.
+    ghi(f, [dict(r, ly_do=None) for r in dong])
+    assert cap_wer.cham(f, TSV, GOC / 'profiles/manifest.toml') == kq
+
+
+@pytest.mark.parametrize('ly_do', [BI_MAT, 'hallucination\n' + BI_MAT, '', 123, True, [], {}])
+def test_ly_do_khong_phai_ma_allowlist_khong_cham_khong_in(tmp_path, capsys, ly_do):
+    d = dict(dung(CAU[0]), loai='rejected', ly_do=ly_do)
+    assert "['ly_do']" in khong_cham(tmp_path, capsys, [d], 'ly-do-la.jsonl')
+
+
+def test_ly_do_chi_duoc_co_tren_rejected(tmp_path, capsys):
+    for loai in ('final', 'het_han', 'mat_cap', 'dung', 'mic_loi'):
+        assert "['ly_do']" in khong_cham(tmp_path, capsys,
+            [dict(dung(CAU[0]), loai=loai, ly_do='no_speech')], f'{loai}.jsonl')
 
 
 ADB_GIA = r'''#!/bin/bash

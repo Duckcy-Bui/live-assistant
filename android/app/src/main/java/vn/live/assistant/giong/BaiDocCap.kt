@@ -20,7 +20,12 @@ data class CauThu(val id: String, val hoSo: String, val chu: String) {
 data class KetQuaCauThu(
     val id: String, val hoSo: String, val text: String, val by: String?, val loai: String,
     val coTiengMs: Long?, val hetTiengMs: Long?, val chotMs: Long?, val guiNgayMs: Long?,
+    /** Chỉ mã STT; null nếu không phải rejected. Không giữ lý do tự do từ kênh. */
+    val lyDo: String? = null,
 )
+
+// server/voice/stt.py Reject + session.py stt_error. Mã mới/lạ không được chép vào kết quả.
+private val MA_TU_CHOI_CAP = setOf("empty", "too_short", "no_speech", "low_confidence", "hallucination", "stt_error")
 
 class BaiDocCap(
     private val kenh: KenhCap,
@@ -82,19 +87,20 @@ class BaiDocCap(
             is SuKienCap.CoTieng -> if (coTieng == null) coTieng = dongHo() - t0
             is SuKienCap.Cho -> if (e.conLaiMs != null && hetTieng == null) hetTieng = dongHo() - t0
             is SuKienCap.Chot -> if (dangGui) ghi(e.text, e.by, "final")
-            is SuKienCap.BoQua -> if (dangGui) ghi("", null, "rejected")
+            is SuKienCap.BoQua -> if (dangGui) ghi("", null, "rejected", e.lyDo)
             is SuKienCap.Dong -> ketThuc("mat_cap")
             else -> {}
         }
     }
 
-    private fun ghi(text: String, by: String?, loai: String) {
+    private fun ghi(text: String, by: String?, loai: String, lyDo: String? = null) {
         dangGui = false
         huyHen?.invoke(); huyHen = null
         kenh.gui(mapOf("type" to "listen", "on" to false))
         val c = cau[i]
         kq += KetQuaCauThu(c.id, c.hoSo, text.trim(), by, loai, coTieng, hetTieng,
-            if (loai == "final" || loai == "rejected") dongHo() - t0 else null, guiNgay)
+            if (loai == "final" || loai == "rejected") dongHo() - t0 else null, guiNgay,
+            if (loai == "rejected") lyDo?.takeIf { it in MA_TU_CHOI_CAP } ?: "unknown" else null)
         huyHen = henGio.hen(nghiSauMs) { huyHen = null; cauKe() }
     }
 

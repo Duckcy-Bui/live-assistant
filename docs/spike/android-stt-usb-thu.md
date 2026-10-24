@@ -56,6 +56,7 @@ Ghi giờ từng bước vào `status/` theo `date`.
 
 - `cap_wer.py` dùng đúng `server.voice.wer` như `wer_session` trên PC: `load_tsv`, `score_row` theo hồ sơ của câu, rồi `summarize`. `summary.overall` là điểm chính.
 - Câu không có chữ (`rejected`, `het_han`, `mat_cap`, thiếu) vẫn tính với chữ rỗng, tức mọi từ đều là lỗi bỏ. Danh sách các câu này in riêng để lead xét theo luật thu hỏng / đọc lại đã chốt cho G2. Không tự loại câu nào.
+- Từng dòng kết quả có `ly_do`: với `rejected`, chỉ giữ mã `empty`, `too_short`, `no_speech`, `low_confidence`, `hallucination`, `stt_error`; lý do thiếu/lạ từ kênh thành `unknown`, không chép nội dung tự do. Câu khác có `ly_do=null`. `cap_wer.py` ghi mã câu/lý do trong `khong_chu` và `cau`, đếm ở `rejected_theo_ly_do`, in mã câu và lý do. File cũ thiếu trường giữ `null`, được đếm riêng là `khong_ghi_nhan`; không suy ngược lý do cho W19 hoặc dùng mã `hallucination` để kết luận luật con nào đã chặn.
 - Mỗi câu, app gửi `profile` theo hồ sơ của câu, nên Whisper dùng `initial_prompt` của hồ sơ đó (như G2). Câu chuẩn không được đưa vào prompt.
 
 ## 5. Cách đo độ trễ

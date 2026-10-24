@@ -73,4 +73,42 @@ class BaiDocCapTest {
         BaiDocCap(KenhGia(), m2, gio, { gio.bayGio }, cau, hien = { _, _ -> }) { k2 = it }.batDau()
         assertEquals(emptyList<KetQuaCauThu>(), k2)
     }
+
+    @Test fun tuChoiGiuDungMaSttVaMocKhongGiuChu() {
+        for (ma in listOf("empty", "too_short", "no_speech", "low_confidence", "hallucination", "stt_error")) {
+            val k = KenhGia(); val m = MicGia(); val g = HenGioGia()
+            var ket: List<KetQuaCauThu>? = null
+            BaiDocCap(k, m, g, { g.bayGio }, cau.take(1), hien = { _, _ -> }) { ket = it }.batDau()
+            g.chay(1500)
+            k.ban(SuKienCap.Tam("OWNER_TEXT_FIXTURE_DO_NOT_PRINT"))
+            g.chay(250)
+            k.ban(SuKienCap.tuJson("""{"type":"rejected","reason":"$ma"}""")!!)
+            g.chay(1000)
+            assertEquals(KetQuaCauThu("W01", "code", "", null, "rejected", null, null, 1750, null, ma), ket!!.single())
+            assertFalse(ket.toString().contains("OWNER_TEXT_FIXTURE_DO_NOT_PRINT"))
+        }
+    }
+
+    @Test fun tuChoiLyDoLaHoacThieuChiGhiUnknown() {
+        for (ma in listOf(null, "", "OWNER_TEXT_FIXTURE_DO_NOT_PRINT", "hallucination\nOWNER_TEXT_FIXTURE_DO_NOT_PRINT", "123")) {
+            val k = KenhGia(); val m = MicGia(); val g = HenGioGia()
+            var ket: List<KetQuaCauThu>? = null
+            BaiDocCap(k, m, g, { g.bayGio }, cau.take(1), hien = { _, _ -> }) { ket = it }.batDau()
+            g.chay(1500); k.ban(SuKienCap.BoQua(ma)); g.chay(1000)
+            assertEquals("unknown", ket!!.single().lyDo)
+            assertEquals("", ket!!.single().text)
+            assertFalse(ket.toString().contains("OWNER_TEXT_FIXTURE_DO_NOT_PRINT"))
+        }
+    }
+
+    @Test fun lyDoKhongLanSangCauSauVaKhongNhanLaiKhiDaChot() {
+        val b = bai(); b.batDau(); gio.chay(1500)
+        kenh.ban(SuKienCap.BoQua("no_speech"))
+        kenh.ban(SuKienCap.BoQua("hallucination"))        // cùng câu đã chốt: không ghi thêm/đè lý do
+        gio.chay(1000); gio.chay(1500)
+        kenh.ban(SuKienCap.Chot("Câu hai.", "silence"))
+        gio.chay(1000); gio.chay(1500); gio.chay(30_000); gio.chay(1000)
+        assertEquals(listOf("rejected", "final", "het_han"), kq!!.map { it.loai })
+        assertEquals(listOf("no_speech", null, null), kq!!.map { it.lyDo })
+    }
 }

@@ -3,12 +3,14 @@ WER dự án (docs/spec/g2-wer-script.tsv, 30 câu / 379 từ) bằng ĐÚNG ser
 wer_session). Câu không có chữ (rejected / het_han / mat_cap / thiếu) vẫn tính với chữ rỗng, không bỏ câu.
 Chỉ in số và mã câu, không in chữ nhận được. Kết quả chấm đầy đủ ghi cạnh file vào (*.cham.json, tạo mới quyền 600,
 có sẵn thì lỗi). Trùng id hoặc id lạ thì không chấm (thoát 2).
+ly_do chỉ nhận mã STT trong danh sách; rejected thiếu trường/null ở file cũ giữ null, đếm khong_ghi_nhan.
 Cách dùng: python3 android/tools/cap_wer.py <cap-30-….jsonl> [--tsv docs/spec/g2-wer-script.tsv]
 """
 import argparse
 import json
 import os
 import sys
+from collections import Counter
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[2]
@@ -24,6 +26,7 @@ def p(a, q):
 BY = {'silence', 'word', 'key', None}                       # giá trị hợp lệ của 'by' (giao thức /stt)
 LOAI = {'final', 'rejected', 'het_han', 'mat_cap', 'dung', 'mic_loi'}
 SO = ('co_tieng_ms', 'het_tieng_ms', 'chot_ms', 'gui_ngay_ms')
+LY_DO = {'empty', 'too_short', 'no_speech', 'low_confidence', 'hallucination', 'stt_error', 'unknown'}
 
 
 def doc_ket_qua(ket_qua: Path, id_hop_le: set[str]) -> dict:
@@ -42,6 +45,8 @@ def doc_ket_qua(ket_qua: Path, id_hop_le: set[str]) -> dict:
         sai = [k for k, ok in (('id', r.get('id') in id_hop_le), ('by', r.get('by') in BY),
                                ('loai', r.get('loai') in LOAI), ('mode', r.get('mode', 'cap') == 'cap'),
                                ('text', isinstance(r.get('text', ''), str)),
+                               ('ly_do', r.get('ly_do') is None or
+                                (r.get('loai') == 'rejected' and isinstance(r['ly_do'], str) and r['ly_do'] in LY_DO)),
                                *((k, r.get(k) is None or (type(r.get(k)) is int)) for k in SO)) if not ok]
         if sai:
             loi.append(f"dòng {so}: trường không hợp lệ {sai}"); continue
@@ -62,9 +67,10 @@ def cham(ket_qua: Path, tsv: Path, manifest: Path) -> dict:
         r = theo_id.get(it.id)
         hyp = (r or {}).get('text') or ''
         if not r or r.get('loai') != 'final' or not hyp.strip():
-            khong_chu.append({'id': it.id, 'loai': (r or {}).get('loai', 'thieu')})
+            khong_chu.append({'id': it.id, 'loai': (r or {}).get('loai', 'thieu'), 'ly_do': (r or {}).get('ly_do')})
         row = score_row(it, hyp if r and r.get('loai') == 'final' else '', profiles.get(it.profile))
         row['by'] = (r or {}).get('by')
+        row['ly_do'] = (r or {}).get('ly_do')
         rows.append(row)
     tom = summarize(rows)
     # độ trễ trên đồng hồ ĐIỆN THOẠI: chốt bằng im (L-17) tính từ lúc PC báo hết tiếng; bấm Gửi tính từ lúc bấm
@@ -74,6 +80,8 @@ def cham(ket_qua: Path, tsv: Path, manifest: Path) -> dict:
            if r.get('loai') == 'final' and r.get('gui_ngay_ms') is not None and r.get('chot_ms') is not None]
     return {'file': ket_qua.name, 'tsv': str(tsv.relative_to(GOC)) if tsv.is_relative_to(GOC) else str(tsv),
             'tong': tom['overall'], 'theo_ho_so': tom['by_profile'], 'khong_chu': khong_chu,
+            'rejected_theo_ly_do': dict(Counter(r.get('ly_do') or 'khong_ghi_nhan'
+                                              for r in theo_id.values() if r['loai'] == 'rejected')),
             'by': {b: sum(1 for r in rows if r['by'] == b) for b in {r['by'] for r in rows}},
             'tre_im_ms': {'n': len(im), 'p50': p(im, .5), 'p90': p(im, .9)},
             'tre_gui_ngay_ms': {'n': len(gui), 'p50': p(gui, .5), 'p90': p(gui, .9)},
@@ -106,6 +114,8 @@ def main(argv=None) -> int:
     for hs, v in kq['theo_ho_so'].items():
         print(f"  {hs}: {v['sentences']} câu, WER {v['wer']}")
     print(f"  không có chữ: {[(k['id'], k['loai']) for k in kq['khong_chu']]}; chốt: {kq['by']}")
+    print(f"  rejected (mã câu, lý do): {[(k['id'], k['ly_do']) for k in kq['khong_chu'] if k['loai'] == 'rejected']}; "
+          f"theo lý do: {kq['rejected_theo_ly_do']}")
     print(f"  trễ chốt bằng im (từ lúc PC báo hết tiếng) p50 {kq['tre_im_ms']['p50']} / p90 {kq['tre_im_ms']['p90']} ms "
           f"(n={kq['tre_im_ms']['n']}); bấm Gửi p50 {kq['tre_gui_ngay_ms']['p50']} / p90 {kq['tre_gui_ngay_ms']['p90']} ms "
           f"(n={kq['tre_gui_ngay_ms']['n']})")

@@ -196,7 +196,8 @@ class A2Activity : ComponentActivity() {
                     for (k in kq) {
                         w.write(JSONObject().put("id", k.id).put("profile", k.hoSo).put("text", k.text).put("by", k.by)
                             .put("loai", k.loai).put("co_tieng_ms", k.coTiengMs).put("het_tieng_ms", k.hetTiengMs)
-                            .put("chot_ms", k.chotMs).put("gui_ngay_ms", k.guiNgayMs).put("mode", "cap").toString())
+                            .put("chot_ms", k.chotMs).put("gui_ngay_ms", k.guiNgayMs).put("mode", "cap")
+                            .put("ly_do", k.lyDo ?: JSONObject.NULL).toString())
                         w.newLine()
                     }
                 }
