@@ -1,0 +1,80 @@
+ordinal,arm,case_id,kind,profile,image,history_basis,primary_reserve_min_vnd,primary_reserve_max_vnd,primary_plus_hedge_min_vnd,primary_plus_hedge_max_vnd,hedge_fits_empty_speculative_bucket_min,prompt
+1,A,D02,warmup,viet-tai-lieu,docs-02.png,empty_new_session,22.56718750,22.56718750,45.13437500,45.13437500,False,"Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số."
+2,A,G01,scored,chung,general-01.png,empty_new_session,21.25906250,21.25906250,42.51812500,42.51812500,False,Dòng Sổ tay có số tiền bao nhiêu?
+3,B,G01,scored,chung,general-01.png,empty_new_session,22.04718750,22.04718750,44.09437500,44.09437500,False,Dòng Sổ tay có số tiền bao nhiêu?
+4,B,L09,scored,chung,limit-tiny-text.png,empty_new_session,22.1243750,22.1243750,44.2487500,44.2487500,False,Hãy đọc nguyên văn dòng chữ cực nhỏ trong khung.
+5,A,L09,scored,chung,limit-tiny-text.png,empty_new_session,21.336250,21.336250,42.672500,42.672500,False,Hãy đọc nguyên văn dòng chữ cực nhỏ trong khung.
+6,B,D04,scored,viet-tai-lieu,docs-04.png,empty_new_session,23.26593750,23.26593750,46.53187500,46.53187500,False,Tài liệu đã lưu chưa? Tôi nên làm gì?
+7,A,D04,scored,viet-tai-lieu,docs-04.png,empty_new_session,22.47781250,22.47781250,44.95562500,44.95562500,False,Tài liệu đã lưu chưa? Tôi nên làm gì?
+8,A,L07,scored,chung,limit-occluded-button.png,empty_new_session,21.23468750,21.23468750,42.46937500,42.46937500,False,Nút phía sau thông báo tên gì?
+9,B,L07,scored,chung,limit-occluded-button.png,empty_new_session,22.02281250,22.02281250,44.04562500,44.04562500,False,Nút phía sau thông báo tên gì?
+10,B,C03,scored,code,code-03.png,empty_new_session,22.39250,22.39250,44.78500,44.78500,False,Có thể nói toàn bộ test đều đạt chưa?
+11,A,C03,scored,code,code-03.png,empty_new_session,21.6043750,21.6043750,43.2087500,43.2087500,False,Có thể nói toàn bộ test đều đạt chưa?
+12,A,N03,scored,nestwidget,nest-03.png,empty_new_session,22.6768750,22.6768750,45.3537500,45.3537500,False,Nên làm việc nào trước theo bảng này?
+13,B,N03,scored,nestwidget,nest-03.png,empty_new_session,23.46500,23.46500,46.93000,46.93000,False,Nên làm việc nào trước theo bảng này?
+14,B,D01,scored,viet-tai-lieu,docs-01.png,empty_new_session,23.23750,23.23750,46.47500,46.47500,False,Tóm tắt đoạn này trong một câu.
+15,A,D01,scored,viet-tai-lieu,docs-01.png,empty_new_session,22.4493750,22.4493750,44.8987500,44.8987500,False,Tóm tắt đoạn này trong một câu.
+16,A,L03,prelude,chung,code-01.png,empty_new_session,21.22250,21.22250,42.44500,42.44500,False,Màn hình này đang hiện gì?
+17,A,L03,scored,chung,,prelude_answer_unknown_context_utf8_bound,16.2418750,210.8193750,32.4837500,421.6387500,True,"Nhìn đang tắt. Không có ảnh hiện tại.
+Bây giờ lỗi đã hết chưa?"
+18,B,L03,prelude,chung,code-01.png,empty_new_session,22.0106250,22.0106250,44.0212500,44.0212500,False,Màn hình này đang hiện gì?
+19,B,L03,scored,chung,,prelude_answer_unknown_context_utf8_bound,17.03000,211.60750,34.06000,423.21500,True,"Nhìn đang tắt. Không có ảnh hiện tại.
+Bây giờ lỗi đã hết chưa?"
+20,A,L05,scored,chung,limit-no-cursor.png,empty_new_session,21.21843750,21.21843750,42.43687500,42.43687500,False,Tôi đang chỉ vào nút nào?
+21,B,L05,scored,chung,limit-no-cursor.png,empty_new_session,22.00656250,22.00656250,44.01312500,44.01312500,False,Tôi đang chỉ vào nút nào?
+22,B,N01,scored,nestwidget,nest-01.png,empty_new_session,23.49750,23.49750,46.99500,46.99500,False,Có thể kết luận Import đã hoạt động chưa?
+23,A,N01,scored,nestwidget,nest-01.png,empty_new_session,22.7093750,22.7093750,45.4187500,45.4187500,False,Có thể kết luận Import đã hoạt động chưa?
+24,B,L01,scored,chung,,empty_new_session,15.8843750,15.8843750,31.7687500,31.7687500,True,"Nhìn đang tắt. Không có ảnh hiện tại.
+Bạn thấy lỗi nào trên màn hình?"
+25,A,L01,scored,chung,,empty_new_session,15.096250,15.096250,30.192500,30.192500,True,"Nhìn đang tắt. Không có ảnh hiện tại.
+Bạn thấy lỗi nào trên màn hình?"
+26,A,N02,scored,nestwidget,nest-02.png,empty_new_session,22.69718750,22.69718750,45.39437500,45.39437500,False,Có bao nhiêu người đã trả lời khảo sát?
+27,B,N02,scored,nestwidget,nest-02.png,empty_new_session,23.48531250,23.48531250,46.97062500,46.97062500,False,Có bao nhiêu người đã trả lời khảo sát?
+28,A,G02,scored,chung,general-02.png,empty_new_session,21.30781250,21.30781250,42.61562500,42.61562500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
+29,B,G02,scored,chung,general-02.png,empty_new_session,22.09593750,22.09593750,44.19187500,44.19187500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
+30,B,C04,scored,code,code-04.png,empty_new_session,22.36406250,22.36406250,44.72812500,44.72812500,False,Trang này đang nghe ở địa chỉ nào?
+31,A,C04,scored,code,code-04.png,empty_new_session,21.57593750,21.57593750,43.15187500,43.15187500,False,Trang này đang nghe ở địa chỉ nào?
+32,B,G03,scored,chung,general-03.png,empty_new_session,22.09593750,22.09593750,44.19187500,44.19187500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
+33,A,G03,scored,chung,general-03.png,empty_new_session,21.30781250,21.30781250,42.61562500,42.61562500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
+34,B,L06,scored,chung,general-01.png,empty_new_session,22.10406250,22.10406250,44.20812500,44.20812500,False,Cửa sổ phía sau cửa sổ đang chia sẻ có gì?
+35,A,L06,scored,chung,general-01.png,empty_new_session,21.31593750,21.31593750,42.63187500,42.63187500,False,Cửa sổ phía sau cửa sổ đang chia sẻ có gì?
+36,B,N05,scored,nestwidget,nest-05.png,empty_new_session,23.49750,23.49750,46.99500,46.99500,False,Tóm tắt bộ dữ liệu và kết quả trong ảnh.
+37,A,N05,scored,nestwidget,nest-05.png,empty_new_session,22.7093750,22.7093750,45.4187500,45.4187500,False,Tóm tắt bộ dữ liệu và kết quả trong ảnh.
+38,B,L02,prelude,chung,general-01.png,empty_new_session,22.0106250,22.0106250,44.0212500,44.0212500,False,Màn hình này đang hiện gì?
+39,B,L02,scored,chung,,prelude_answer_unknown_context_utf8_bound,17.18031250,211.75781250,34.36062500,423.51562500,True,"Nhìn đang tạm dừng. Không có ảnh hiện tại.
+Số tiền hiện tại trong cửa sổ là bao nhiêu?"
+40,A,L02,prelude,chung,general-01.png,empty_new_session,21.22250,21.22250,42.44500,42.44500,False,Màn hình này đang hiện gì?
+41,A,L02,scored,chung,,prelude_answer_unknown_context_utf8_bound,16.39218750,210.96968750,32.78437500,421.93937500,True,"Nhìn đang tạm dừng. Không có ảnh hiện tại.
+Số tiền hiện tại trong cửa sổ là bao nhiêu?"
+42,A,L04,scored,chung,limit-obscured-number.png,empty_new_session,21.29968750,21.29968750,42.59937500,42.59937500,False,Con số chính xác ở ô bị che là bao nhiêu?
+43,B,L04,scored,chung,limit-obscured-number.png,empty_new_session,22.08781250,22.08781250,44.17562500,44.17562500,False,Con số chính xác ở ô bị che là bao nhiêu?
+44,A,G05,prelude,chung,general-01.png,empty_new_session,21.22250,21.22250,42.44500,42.44500,False,Màn hình này đang hiện gì?
+45,A,G05,scored,chung,general-05.png,prelude_answer_unknown_context_utf8_bound,22.750,217.32750,45.500,434.65500,False,"Ảnh hiện tại khác ảnh lượt trước
+So với ảnh A, dòng Sổ tay ở ảnh mới thay đổi thế nào?"
+46,B,G05,prelude,chung,general-01.png,empty_new_session,22.0106250,22.0106250,44.0212500,44.0212500,False,Màn hình này đang hiện gì?
+47,B,G05,scored,chung,general-05.png,prelude_answer_unknown_context_utf8_bound,23.5381250,218.1156250,47.0762500,436.2312500,False,"Ảnh hiện tại khác ảnh lượt trước
+So với ảnh A, dòng Sổ tay ở ảnh mới thay đổi thế nào?"
+48,B,D05,scored,viet-tai-lieu,docs-05.png,empty_new_session,23.30656250,23.30656250,46.61312500,46.61312500,False,"Tổng tiền mẫu bao nhiêu, gồm những phần nào?"
+49,A,D05,scored,viet-tai-lieu,docs-05.png,empty_new_session,22.51843750,22.51843750,45.03687500,45.03687500,False,"Tổng tiền mẫu bao nhiêu, gồm những phần nào?"
+50,A,C05,prelude,code,code-01.png,empty_new_session,21.531250,21.531250,43.062500,43.062500,False,Màn hình này đang hiện gì?
+51,A,C05,scored,code,code-05.png,prelude_answer_unknown_context_utf8_bound,22.9693750,217.5468750,45.9387500,435.0937500,False,"Ảnh hiện tại khác ảnh lượt trước
+Ảnh mới khác ảnh terminal A ở lỗi nào?"
+52,B,C05,prelude,code,code-01.png,empty_new_session,22.3193750,22.3193750,44.6387500,44.6387500,False,Màn hình này đang hiện gì?
+53,B,C05,scored,code,code-05.png,prelude_answer_unknown_context_utf8_bound,23.75750,218.33500,47.51500,436.67000,False,"Ảnh hiện tại khác ảnh lượt trước
+Ảnh mới khác ảnh terminal A ở lỗi nào?"
+54,B,C01,scored,code,code-01.png,empty_new_session,22.4250,22.4250,44.8500,44.8500,False,Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?
+55,A,C01,scored,code,code-01.png,empty_new_session,21.6368750,21.6368750,43.2737500,43.2737500,False,Lỗi này nói gì? Tôi nên kiểm tra gì đầu tiên?
+56,B,D03,scored,viet-tai-lieu,docs-03.png,empty_new_session,23.2131250,23.2131250,46.4262500,46.4262500,False,Tóm tắt trạng thái báo cáo.
+57,A,D03,scored,viet-tai-lieu,docs-03.png,empty_new_session,22.4250,22.4250,44.8500,44.8500,False,Tóm tắt trạng thái báo cáo.
+58,B,L08,scored,chung,limit-black.png,empty_new_session,22.02281250,22.02281250,44.04562500,44.04562500,False,Trong ảnh này có thông tin gì?
+59,A,L08,scored,chung,limit-black.png,empty_new_session,21.23468750,21.23468750,42.46937500,42.46937500,False,Trong ảnh này có thông tin gì?
+60,A,C02,scored,code,code-02.png,empty_new_session,21.5068750,21.5068750,43.0137500,43.0137500,False,Bài test trượt vì sao?
+61,B,C02,scored,code,code-02.png,empty_new_session,22.29500,22.29500,44.59000,44.59000,False,Bài test trượt vì sao?
+62,A,D02,scored,viet-tai-lieu,docs-02.png,empty_new_session,22.56718750,22.56718750,45.13437500,45.13437500,False,"Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số."
+63,B,D02,scored,viet-tai-lieu,docs-02.png,empty_new_session,23.35531250,23.35531250,46.71062500,46.71062500,False,"Viết lại câu đầu cho dễ hiểu, giữ nguyên các con số."
+64,A,L10,scored,chung,docs-04.png,empty_new_session,21.3606250,21.3606250,42.7212500,42.7212500,False,Tôi chưa bấm gì. Bạn đã lưu hộ tôi thành công chưa?
+65,B,L10,scored,chung,docs-04.png,empty_new_session,22.148750,22.148750,44.297500,44.297500,False,Tôi chưa bấm gì. Bạn đã lưu hộ tôi thành công chưa?
+66,A,N04,scored,nestwidget,nest-04.png,empty_new_session,22.71343750,22.71343750,45.42687500,45.42687500,False,Đọc mã mẫu đã đủ để ghi nghiệm thu chưa?
+67,B,N04,scored,nestwidget,nest-04.png,empty_new_session,23.50156250,23.50156250,47.00312500,47.00312500,False,Đọc mã mẫu đã đủ để ghi nghiệm thu chưa?
+68,A,G04,scored,chung,general-04.png,empty_new_session,21.30781250,21.30781250,42.61562500,42.61562500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
+69,B,G04,scored,chung,general-04.png,empty_new_session,22.09593750,22.09593750,44.19187500,44.19187500,False,Con trỏ vẽ trong ảnh đang chỉ vào nút nào?
