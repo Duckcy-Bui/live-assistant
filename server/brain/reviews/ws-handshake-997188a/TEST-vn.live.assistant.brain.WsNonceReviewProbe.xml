@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.live.assistant.brain.WsNonceReviewProbe" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-24T15:45:02" hostname="duckcy-LOQ-15IAX9" time="0.012">
+  <properties/>
+  <testcase name="fresh16ByteNonceAndRfcVector" classname="vn.live.assistant.brain.WsNonceReviewProbe" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,43 @@
+{
+  "pin": "997188ae529df90a45f6d383bb765831b74acdcb",
+  "baseline_review": "d476d386cd2f20e0c05698ff6d1c0bf9932ce643",
+  "probe_sha256": "4492c10d806acba3740612edd77e32ecd9d13375974d660b182a0870d6a0c7c4",
+  "probe_bytes_identical": true,
+  "suites": [
+    {
+      "suite": "vn.live.assistant.brain.WsHandshakeReviewProbe",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.05",
+      "xml_sha256": "ec62b31815346298e248080e3ccf3aa1d7b237dee7f66e4edcf7134325fd3478"
+    },
+    {
+      "suite": "vn.live.assistant.brain.WsNonceReviewProbe",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.012",
+      "xml_sha256": "224a281495b068cb6e839451df29b4aa5638f4f4d8fd8ca0110e6acd78368ff4"
+    },
+    {
+      "suite": "vn.live.assistant.giong.KetNoiWsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.059",
+      "xml_sha256": "58a53730f7852e6ef0cc86ca34552179fb2a136d181cc969e6432b372ec99834"
+    }
+  ],
+  "total": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "offline JVM loopback temporary ports; no ADB/GPU/Shop/real key/APK build",
+  "gradle_exit": 0
+}

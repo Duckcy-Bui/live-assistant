@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.live.assistant.brain.WsHandshakeReviewProbe" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-24T15:45:02" hostname="duckcy-LOQ-15IAX9" time="0.05">
+  <properties/>
+  <testcase name="handshakeContract[valid]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.035"/>
+  <testcase name="handshakeContract[mixed_case_token_list]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[status200]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[missing_accept]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[wrong_accept]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[missing_upgrade]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[wrong_upgrade]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.0"/>
+  <testcase name="handshakeContract[missing_connection]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.0"/>
+  <testcase name="handshakeContract[wrong_connection]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[unsolicited_extension]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[unsolicited_protocol]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.0"/>
+  <testcase name="handshakeContract[malformed_status]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.001"/>
+  <testcase name="handshakeContract[duplicate_accept]" classname="vn.live.assistant.brain.WsHandshakeReviewProbe" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

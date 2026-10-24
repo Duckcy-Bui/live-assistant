@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.live.assistant.giong.KetNoiWsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-24T15:45:02" hostname="duckcy-LOQ-15IAX9" time="0.059">
+  <properties/>
+  <testcase name="matKetNoiLa1006VaDongChuDong" classname="vn.live.assistant.giong.KetNoiWsTest" time="0.009"/>
+  <testcase name="batTayCoTokenVaHaiChieuKhung" classname="vn.live.assistant.giong.KetNoiWsTest" time="0.045"/>
+  <testcase name="chiNoi127VaDuongStt" classname="vn.live.assistant.giong.KetNoiWsTest" time="0.002"/>
+  <testcase name="loiBatTay" classname="vn.live.assistant.giong.KetNoiWsTest" time="0.002"/>
+  <testcase name="acceptChuanRfc6455" classname="vn.live.assistant.giong.KetNoiWsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
