@@ -401,3 +401,5 @@
 - 11:41 frontend pick bbfc8dd → la-android-a3-cap dd55e06 (APK d8a4aaa3…, 259/0); bbfc8dd chưa ai review
 - 11:42 bắt đầu lead 11:42: phần voice L-57 'STT tạm' (đọc T5.70-L57-STATUS.md 933506d)
 - 11:44 tạm gác L-57; sửa review QA bbfc8dd (run-as, trùng id, quyền 600, bước 6)
+- 11:48 sửa review bbfc8dd: 79c5230; báo qa/frontend/lead; quay lại L-57
+- 11:49 probe QA trên 79c5230: 6/7, ca 0644 do probe coi rc 2 là thành công (file không đổi); đã báo QA
