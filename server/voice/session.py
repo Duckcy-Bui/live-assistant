@@ -100,6 +100,9 @@ class VoiceSession:
         self.resumed_after = -1          # revision cuối cùng bị speech_resume
         self.early: asyncio.Task | None = None
         self.early_rev = 0
+        # L-57 (cờ vad.stt_hint_ms): STT tạm sớm (utt_id, voice_sample, task); dùng lại khi chưa có tiếng mới
+        self.hint: tuple[int, int, asyncio.Task] | None = None
+        self.early_from_hint = False
         self.partials = 0                # số partial đã phát trong lượt (L-22: tối đa max_partials_per_turn)
         self.last_partial: tuple[int, list[str]] | None = None   # (revision, chữ đã chuẩn hoá)
         self.packets: deque[tuple[int, float]] = deque(maxlen=2000)   # (mẫu đầu gói, t_ms) ~40 s
@@ -355,6 +358,7 @@ class VoiceSession:
             self.resumed_after = -1
             self.partials = 0
             self.last_partial = None
+            self.hint = None
             self._cancel_early()
             if self.pending_prompt is not None:
                 self.prompt, self.pending_prompt = self.pending_prompt[0], None
@@ -378,11 +382,16 @@ class VoiceSession:
                              't_mono_ns': ev.t_mono_ns,
                              'profile_epoch': self.utt_epoch, 'speech_start_ms': self.utt_start_ms,
                              'barge_in': barge, 'prev_state': prev_state, 'was_speaking': was_speaking})
+        elif ev.kind == 'speech_hint':
+            if self.cfg.vad.stt_hint_ms:
+                self.hint = (self.utt_id, ev.voice_sample, self._spawn(self._stt(ev.audio, self.prompt)))
         elif ev.kind == 'speech_pause':
             self.revision += 1
             self._cancel_early()
             self.early_rev = self.revision
-            self.early = self._spawn(self._early_stt(self.utt_id, self.revision, ev.audio, ev.t_mono_ns))
+            san = self._take_hint(ev.voice_sample)
+            self.early_from_hint = san is not None
+            self.early = self._spawn(self._early_stt(self.utt_id, self.revision, ev.audio, ev.t_mono_ns, san))
             remaining = self.cfg.end_of_turn_silence_ms - self.cfg.vad.early_stt_ms
             await self.emit({'type': 'user.turn_pending', 'utt_id': self.utt_id, 'turn': self.utt_turn,
                              'revision': self.revision, 'remaining_ms': remaining,
@@ -401,6 +410,13 @@ class VoiceSession:
                              't_mono_ns': ev.t_mono_ns})
         elif ev.kind == 'speech_end':
             await self._final(ev, end_sample)
+
+    def _take_hint(self, voice_sample: int | None) -> asyncio.Task | None:
+        """L-57: lấy STT tạm sớm nếu cùng đoạn nói và từ lúc đó chưa có tiếng mới (cùng voice_sample); luôn xoá hint."""
+        h, self.hint = self.hint, None
+        if h is None or h[0] != self.utt_id or voice_sample is None or h[1] != voice_sample:
+            return None
+        return h[2]
 
     def _drop_prefetch(self) -> None:
         """Người dùng nói tiếp: bỏ câu trả lời soạn sẵn chưa phát (brain cũng sẽ hủy; gọi lặp không sao)."""
@@ -443,8 +459,16 @@ class VoiceSession:
             await self.emit({'type': 'voice.notice', 'code': 'stt_recovered', 'compute_type': ct})
             return
 
-    async def _early_stt(self, utt_id: int, rev: int, audio, t_mono_ns: int) -> SttResult:
-        r = await self._stt(audio, self.prompt)
+    async def _early_stt(self, utt_id: int, rev: int, audio, t_mono_ns: int,
+                         san: asyncio.Task | None = None) -> SttResult:
+        r = None
+        if san is not None:          # L-57: STT tạm sớm của cùng audio có giọng (chỉ khác đuôi im lặng)
+            try:
+                r = await san
+            except asyncio.CancelledError:
+                r = None
+        if r is None:
+            r = await self._stt(audio, self.prompt)
         if r.rejected is None and utt_id == self.utt_id and rev > self.resumed_after:
             stripped = self._strip_commit_word(r.text)
             if stripped is not None and self.vad.in_speech:
@@ -496,12 +520,23 @@ class VoiceSession:
         source = 'given' if r is not None else 'full'
         early = self.early
         early_busy = early is not None and not early.done()   # T5.68: Whisper đang chạy bản tạm lúc chốt
+        hint_used = early is not None and self.early_from_hint
         if r is None and early is not None and not ev.forced and self._may_reuse_early(ev, by):
             try:
                 r = await early         # audio sau bản tạm chỉ là im lặng (hoặc tiếng rất ngắn): dùng lại kết quả
                 source = 'early' if self.early_rev > self.resumed_after else 'early_short_tail'
             except asyncio.CancelledError:
                 r = None
+        elif r is None and early is None and not ev.forced:
+            # L-57: chốt (Enter / "xong") sau STT tạm sớm nhưng trước speech_pause, chưa có tiếng mới: dùng lại nó
+            san = self._take_hint(ev.voice_sample)
+            if san is not None:
+                try:
+                    r = await san
+                    source, hint_used = 'hint', True
+                except asyncio.CancelledError:
+                    r = None
+        self.hint = None
         self.early = None
         if r is None:
             r = await self._stt(ev.audio, self.prompt)
@@ -516,6 +551,8 @@ class VoiceSession:
                 # T5.68: kết quả STT lấy từ đâu và phải chờ bao lâu sau khi chốt (đo, không đổi hành vi)
                 'stt_source': source, 'stt_wait_ms': round(stt_done_ms - commit_ms, 1),
                 'stt_early_busy_at_commit': early_busy, 'voice_after_pause_ms': ev.voice_after_pause_ms}
+        if self.cfg.vad.stt_hint_ms:   # L-57: chỉ có khi bật cờ, tắt cờ thì sự kiện y như cũ
+            base['stt_hint_used'] = bool(hint_used and r is not None and source in ('early', 'early_short_tail', 'hint'))
         # T5.27 (M3): mốc kết quả STT trong trace; chữ CHỈ có khi bật log_text (buổi đo, câu mẫu)
         self._trace_mark('utterance', utt_id=utt_id, turn=self.utt_turn, speech_start_ms=self.utt_start_ms,
                          rejected=r.rejected, commit_by=by, stt_source=source, stt_wait_ms=base['stt_wait_ms'],

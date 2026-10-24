@@ -25,6 +25,9 @@ class VadConfig:
     min_speech_ms_while_speaking: int = 300
     threshold_while_speaking: float | None = None   # GĐ3 full-duplex: ngưỡng bắt đầu khi trợ lý đang nói (None = threshold)
     early_stt_ms: int = 450
+    # L-57 (T5.68 STT tạm, la-lead 11:42): > 0 và < early_stt_ms thì ngừng chừng này đã chạy STT tạm sớm (speech_hint);
+    # tới speech_pause / chốt mà không có tiếng mới thì dùng lại, không chạy Whisper lần hai. 0 = tắt (mặc định).
+    stt_hint_ms: int = 0
     settle_ms: int = 700            # L-22: ngừng ≥ chừng này mới mở bản soạn sẵn mới (speech_settle)
     end_silence_ms: int = 700
     max_utterance_s: float = 30.0

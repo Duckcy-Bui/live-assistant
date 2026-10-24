@@ -3,6 +3,8 @@
 Nhận PCM s16le 16 kHz độ dài bất kỳ; xử lý theo khối 512 mẫu (32 ms) + 64 mẫu ngữ cảnh, giữ state h/c.
 Sự kiện: speech_start, speech_pause (im lặng early_stt_ms), speech_resume, speech_end (im lặng end_silence_ms
 hoặc đoạn nói chạm max_utterance_s). speech_pause và speech_end kèm audio của đoạn nói (float32 16 kHz).
+L-57 (cờ stt_hint_ms, mặc định 0 = tắt): speech_hint (im lặng stt_hint_ms < early_stt_ms, kèm audio) — mỗi lần im
+lặng tối đa một lần, có tiếng lại thì được phát lại ở lần im sau. Tắt cờ thì không phát, các sự kiện khác không đổi.
 
 Trước khi thiết kế được duyệt, API có thể đổi.
 """
@@ -23,7 +25,7 @@ CHUNK = 512
 CTX = 64
 CHUNK_MS = CHUNK * 1000 // SR  # 32
 
-EventKind = Literal['speech_start', 'speech_pause', 'speech_settle', 'speech_resume', 'speech_end']
+EventKind = Literal['speech_start', 'speech_hint', 'speech_pause', 'speech_settle', 'speech_resume', 'speech_end']
 
 
 @dataclass
@@ -38,6 +40,8 @@ class VadEvent:
     # T5.68: ms có tiếng (khối p ≥ neg_threshold) sau speech_pause gần nhất, tức sau audio của STT tạm; None = chưa có
     # speech_pause nào trong đoạn này. Chỉ có ở speech_end.
     voice_after_pause_ms: int | None = None
+    # L-57: số mẫu ở cuối khối có giọng gần nhất lúc phát (speech_hint / speech_pause): cùng số = không có tiếng mới
+    voice_sample: int | None = None
 
 
 @lru_cache(maxsize=1)
@@ -72,6 +76,7 @@ class StreamingVad:
         self.in_speech = False
         self.paused = False         # đã phát speech_pause trong đoạn im lặng hiện tại
         self.settled = False        # đã phát speech_settle trong đoạn im lặng hiện tại
+        self.hinted = False         # L-57: đã phát speech_hint trong đoạn im lặng hiện tại
         self.run_sp = 0
         self.run_sil = 0
         self.pre: list[np.ndarray] = []   # vài khối gần nhất trước khi bắt đầu nói
@@ -139,7 +144,7 @@ class StreamingVad:
             elif p < cfg.neg_threshold:
                 self.run_sp = 0
             if self.run_sp >= max(1, round(min_sp / CHUNK_MS)):
-                self.in_speech, self.run_sil, self.paused, self.settled = True, 0, False, False
+                self.in_speech, self.run_sil, self.paused, self.settled, self.hinted = True, 0, False, False, False
                 self.utt, self.pre = self.pre, []
                 self.last_voice = self.samples
                 self.after_pause = None
@@ -154,6 +159,7 @@ class StreamingVad:
         elif p >= cfg.threshold:
             self.run_sil = 0
             self.last_voice = self.samples
+            self.hinted = False
         # Giữa neg_threshold và threshold: vẫn tính là đang nói nhưng không đặt lại đếm im lặng.
         if self.paused and p >= cfg.threshold:
             self.paused = self.settled = False
@@ -163,10 +169,17 @@ class StreamingVad:
             return self._end()
         if cfg.max_utterance_s and len(self.utt) * CHUNK >= cfg.max_utterance_s * SR:
             return self._end(forced=True)
+        if cfg.stt_hint_ms and not self.paused and not self.hinted and cfg.stt_hint_ms <= sil_ms < cfg.early_stt_ms:
+            self.hinted = True
+            ev = self._event('speech_hint', with_audio=True)
+            ev.voice_sample = self.last_voice
+            return ev
         if not self.paused and sil_ms >= cfg.early_stt_ms:
             self.paused = True
             self.after_pause = 0
-            return self._event('speech_pause', with_audio=True)
+            ev = self._event('speech_pause', with_audio=True)
+            ev.voice_sample = self.last_voice
+            return ev
         if self.paused and not self.settled and sil_ms >= cfg.settle_ms:
             self.settled = True
             return self._event('speech_settle')
@@ -183,8 +196,9 @@ class StreamingVad:
     def _end(self, forced=False) -> VadEvent:
         ev = self._event('speech_end', with_audio=True, forced=forced)
         ev.last_voice_ms = self.last_voice * 1000 // SR
+        ev.voice_sample = self.last_voice
         ev.voice_after_pause_ms = None if self.after_pause is None else self.after_pause * CHUNK_MS
         self.after_pause = None
-        self.in_speech, self.run_sp, self.run_sil, self.paused, self.settled = False, 0, 0, False, False
+        self.in_speech, self.run_sp, self.run_sil, self.paused, self.settled, self.hinted = False, 0, 0, False, False, False
         self.utt = []
         return ev
