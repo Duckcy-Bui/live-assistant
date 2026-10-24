@@ -266,6 +266,7 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                 slot.abandon_handle()
                 report['usage_checkpoints']=budget.usage_checkpoints
                 report['max_seen_delta_vnd']=str(budget.shop_delta)
+                report['shop_excess_vnd']=str(budget.shop_excess_vnd)
                 report['ended_at']=now()
                 if journal is not None:journal.save()
         finishing=asyncio.create_task(cleanup())

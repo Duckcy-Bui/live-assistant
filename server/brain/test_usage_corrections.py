@@ -42,6 +42,36 @@ class UsageCorrectionsTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(await self.gate.reserve('day_denied',1))
         self.assertEqual(self.budget.reason,'daily_cap')
 
+    async def test_repeated_checkpoint_cannot_confirm_unreflected_new_spend(self):
+        # Hồi quy từ probe của la-voice: cp110 thứ hai từng làm 50 → 30.
+        self.assertTrue(await self.gate.reserve('a',10))
+        self.gate.settle('a',10,'final')
+        self.checkpoint(130);self.checkpoint(110)
+        self.assertTrue(await self.gate.reserve('b',20))
+        self.gate.settle('b',20,'final')
+        self.assertEqual(self.budget.totals()[0],Decimal(50))
+        for value in (110,110,115,120,130,110):
+            with self.subTest(checkpoint=value):
+                self.checkpoint(value)
+                self.assertEqual(self.budget.totals()[0],Decimal(50))
+        self.assertFalse(await self.gate.reserve('c',30))
+        self.assertEqual(self.budget.reason,'experiment_cap')
+        self.assertNotIn('c',self.ledger.snapshot()['requests'])
+
+    async def test_excess_buffer_survives_new_reserve_settle_and_second_correction(self):
+        self.assertTrue(await self.gate.reserve('a',10))
+        self.gate.settle('a',10,'final')
+        self.checkpoint(130);self.checkpoint(110)
+        self.assertTrue(await self.gate.reserve('b',20))
+        # Settlement có bằng chứng thật cho b cho phép 20 → 5, usage giảm thì không.
+        self.gate.settle('b',5,'final')
+        self.assertEqual(self.budget.totals()[0],Decimal(35))
+        for value in (115,110,100,115):
+            with self.subTest(checkpoint=value):
+                self.checkpoint(value)
+                self.assertEqual(self.budget.totals()[0],Decimal(35))
+        self.assertFalse(await self.gate.reserve('c',26))
+
     async def test_observed_cap_cannot_be_cleared_by_correction(self):
         with self.assertRaisesRegex(ValueError,'shop_cap'):
             self.checkpoint(160)

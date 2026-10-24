@@ -46,6 +46,9 @@ class ExperimentBudget:
         # High-water mark của cửa sổ; giảm usage không trả lại headroom.
         self.shop_delta = Decimal(0)
         self.shop_last_value = None
+        # Usage tổng không xác nhận được request nào hấp thụ phần vượt ledger.
+        # Giữ phần này suốt cửa sổ, không tự giải phóng bằng checkpoint mới.
+        self.shop_excess_vnd = Decimal(0)
         self.usage_checkpoints = []
         self.checkpoint_ids = set()
 
@@ -62,7 +65,7 @@ class ExperimentBudget:
         extra = sum((amount for rid, amount in amounts.items() if rid not in self.checkpoint_ids), Decimal(0))
         arms = {arm: sum((v for rid, v in amounts.items() if self.owners[rid] == arm), Decimal(0))
                 for arm in ('A', 'B')}
-        return max(total, self.shop_delta + extra), arms, rows
+        return max(total + self.shop_excess_vnd, self.shop_delta + extra), arms, rows
 
     def checkpoint(self, snapshot):
         """Adapter usage phải xác nhận ngày/phạm vi; số gốc credit quy đổi trước khi gọi."""
@@ -91,7 +94,12 @@ class ExperimentBudget:
                 # Shop có thể ghi tạm rồi hiệu chỉnh; chốt sai lệch ở mẫu cuối.
                 # Admission vẫn tính max_seen, không lấy ledger thấp hơn để nới quỹ.
                 observed['warnings'].append('shop_excess_unattributed')
+            self.shop_excess_vnd = max(self.shop_excess_vnd, value - self.shop_baseline - total)
+            # Floor = ledger hiện tại + phần vượt chưa có bằng chứng gán request.
+            # Đánh dấu cohort đã đọc KHÔNG được xoá floor này khi shop đứng/giảm.
             self.checkpoint_ids = set(self.owners)
+            observed['shop_excess_vnd'] = str(self.shop_excess_vnd)
+            observed['exposure_vnd'] = str(self.totals()[0])
             if self.shop_delta >= self.run_cap:
                 self.stop('shop_cap')
                 raise ValueError('shop_cap')

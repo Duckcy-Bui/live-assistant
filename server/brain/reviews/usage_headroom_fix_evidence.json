@@ -1,0 +1,77 @@
+{
+  "task": "P2 checkpoint headroom correction",
+  "recorded_at": "2026-10-25T00:37:54+07:00",
+  "parent": "f9f831756e5155d5fa828013508c854bf0ca0ae7",
+  "peer_review": "3df36831",
+  "source_sha256": {
+    "t570_budget.py": "baf23387339b030a64d24ee839cfa7e4d4f3ed797ab6a49d7d3cafb7710ae044",
+    "probe_t540.py": "326203855b10740409784655461eafe27913a3e6306fecc3fa114c38a3e8f1d8",
+    "test_usage_corrections.py": "c1894cdb7294893eaac80a5c310bf10e9bc4896a326611acbd7c6048fd44db55"
+  },
+  "red_on_parent": {
+    "regression_methods": 2,
+    "failed_subtests": 10,
+    "reserve_assertions_failed": 2,
+    "seconds": 0.37
+  },
+  "green_focused": {
+    "passed": 35,
+    "subtests_passed": 31,
+    "seconds": 6.19
+  },
+  "green_related": {
+    "passed": 174,
+    "subtests_passed": 209,
+    "seconds": 26.08,
+    "exit_code": 0
+  },
+  "audit": {
+    "blocked_attempts": [],
+    "script": "server/brain/reviews/usage_correction_offline.py"
+  },
+  "fixed_scenarios": [
+    {
+      "baseline": "100",
+      "a_settled": "10",
+      "shop_before_b": [
+        "130",
+        "110"
+      ],
+      "b_settled": "20",
+      "shop_after_b": [
+        "110",
+        "110",
+        "115",
+        "120",
+        "130",
+        "110"
+      ],
+      "exposure_each": "50",
+      "next_reserve": "30",
+      "admitted": false,
+      "cap": "60"
+    },
+    {
+      "baseline": "100",
+      "a_settled": "10",
+      "shop_before_b": [
+        "130",
+        "110"
+      ],
+      "b_reserved": "20",
+      "b_settled": "5",
+      "shop_after_b": [
+        "115",
+        "110",
+        "100",
+        "115"
+      ],
+      "exposure_each": "35",
+      "next_reserve": "26",
+      "admitted": false,
+      "cap": "60"
+    }
+  ],
+  "limitation": "Usage aggregate cannot identify confirmed request attribution; excess buffer is retained throughout window. CPU only; QA re-review pending.",
+  "live_io": false
+}
