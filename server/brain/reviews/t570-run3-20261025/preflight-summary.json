@@ -1,0 +1,68 @@
+{
+  "state": "PREPARED_NOT_GO",
+  "run": 3,
+  "head": "b8dcf0817d9affd54b2e15625682b22b451527ec",
+  "directory": "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight",
+  "at": "2026-10-25T02:46:36.803299+07:00",
+  "public_get_count": 1,
+  "post_count": 0,
+  "key_read_count": 0,
+  "plan_sha256": "3202356cf746d51c3d76f1980feeba72caef2a4de6d5db2e843402a1834317ea",
+  "go_sha256": "8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1",
+  "pricing_raw_sha256": "f6857e6198c32c1816d66bc17b68cd637c61fe029e23c040c69317aebde555e3",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "source_pin_count": 417,
+  "counts_by_arm": {
+    "A": 35,
+    "B": 34
+  },
+  "counts_by_kind": {
+    "warmup": 1,
+    "scored": 60,
+    "prelude": 8
+  },
+  "provider_error_policy": {
+    "max_failed_turns": 3,
+    "retry": false,
+    "scope": "all_turns_including_warmup_and_prelude",
+    "continue_only_after_clean_drain_and_usage": true
+  },
+  "preflight": {
+    "A": {
+      "primary_reserve_min_vnd": "742.97031250",
+      "primary_reserve_max_vnd": "1525.97656250",
+      "primary_plus_hedge_min_vnd": "1485.94062500",
+      "primary_plus_hedge_max_vnd": "3051.95312500"
+    },
+    "B": {
+      "primary_reserve_min_vnd": "747.19937500",
+      "primary_reserve_max_vnd": "1530.20562500",
+      "primary_plus_hedge_min_vnd": "1494.39875000",
+      "primary_plus_hedge_max_vnd": "3060.41125000"
+    }
+  },
+  "ledger": {
+    "at": "2026-10-25T02:46:36.793355+07:00",
+    "mode": "ro",
+    "day": "2026-10-25",
+    "row_count_all": 1549,
+    "reserved_count_all": 0,
+    "day_amount_vnd": "137.08337500",
+    "day_by_status": {
+      "estimated": "137.08337500",
+      "final": "0.0"
+    },
+    "cap_vnd": "20000",
+    "headroom_vnd": "19862.91662500",
+    "lead_team_used_vnd": "137.09",
+    "lead_team_headroom_vnd": "19862.91"
+  },
+  "run_paths": {
+    "output": "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/result-20261025-run3.json",
+    "fence": "/home/duckcy/work/live-assistant/data/t570/20261025-024559-run3-preflight/started-20261025-run3.json"
+  },
+  "slot_absent": true,
+  "go_published": false,
+  "go_revoked": false,
+  "historical_files_unchanged": 26
+}

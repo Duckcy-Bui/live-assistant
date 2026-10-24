@@ -1,0 +1,74 @@
+{
+  "at": "2026-10-25T03:13:14+07:00",
+  "head": "b8dcf0817d9affd54b2e15625682b22b451527ec",
+  "report_sha256": "59b864b1a5c56e70dbcbf426747021ec2ef8c97e3308ef12a853513979d24361",
+  "finished_at": "2026-10-25T03:10:41.165705+07:00",
+  "settle_finished_at": "2026-10-25T03:12:42.838686+07:00",
+  "scored": {
+    "DONE": 58,
+    "FAILED": 1,
+    "UNRUN": 1
+  },
+  "warmup_count": 1,
+  "prelude_count": 8,
+  "provider_errors": [
+    {
+      "pair": 17,
+      "case_id": "N05",
+      "arm": "A",
+      "session_id": "s_1c6170a5e173136e",
+      "turn": 1,
+      "reason": "first_text_timeout"
+    },
+    {
+      "pair": 18,
+      "case_id": "L02",
+      "arm": "B",
+      "session_id": "s_6499276f0ca9952c",
+      "turn": 1,
+      "reason": "first_text_timeout"
+    }
+  ],
+  "attempt_counts": {
+    "attempt_start": 68,
+    "attempt_selected": 66,
+    "attempt_end": 68
+  },
+  "ledger_vnd": "425.39006250",
+  "ledger_by_arm": {
+    "A": "211.09075000",
+    "B": "214.29931250"
+  },
+  "shop_final_delta_vnd": "425.3990000000003250",
+  "shop_max_seen_delta_vnd": "427.082500",
+  "diff_pct": "-0.002100968737661581990519865491",
+  "unknown_count": 0,
+  "drain": {
+    "pending_ids": [],
+    "reserved_count": 0,
+    "reserved_vnd": 0,
+    "engine_pending": false,
+    "speech_pending": false,
+    "draft_pending": false,
+    "voice_pending": false
+  },
+  "shutdown": {
+    "stopped": true,
+    "child_pid": 895179,
+    "child_exit": 0,
+    "environment": {
+      "phase": "after_child_exit",
+      "compute_pids": [],
+      "port": 18770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": true,
+      "worker_pids": [],
+      "ok": true
+    }
+  },
+  "parent_exit": 0,
+  "slot_released": false,
+  "quality": "UNASSESSED",
+  "acceptance": "NOT_EVALUATED"
+}

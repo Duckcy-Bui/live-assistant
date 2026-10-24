@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-25T02:46:36.793355+07:00",
+  "mode": "ro",
+  "day": "2026-10-25",
+  "row_count_all": 1549,
+  "reserved_count_all": 0,
+  "day_amount_vnd": "137.08337500",
+  "day_by_status": {
+    "estimated": "137.08337500",
+    "final": "0.0"
+  },
+  "cap_vnd": "20000",
+  "headroom_vnd": "19862.91662500",
+  "lead_team_used_vnd": "137.09",
+  "lead_team_headroom_vnd": "19862.91"
+}

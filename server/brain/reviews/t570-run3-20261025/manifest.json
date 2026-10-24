@@ -1,0 +1,63 @@
+{
+  "source_head": null,
+  "original_report_sha256": "59b864b1a5c56e70dbcbf426747021ec2ef8c97e3308ef12a853513979d24361",
+  "original_report_bytes": 3770954,
+  "files": {
+    "answers.json": {
+      "sha256": "7c068af8b0d6d72ced1d2e4bfdbd18e9de31c7176014521a152748df1f41c6cd",
+      "bytes": 361421
+    },
+    "go-draft.json": {
+      "sha256": "8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1",
+      "bytes": 312
+    },
+    "ledger-before-preflight.json": {
+      "sha256": "f996681aa04af6e9c80c9358a1563c582c3153fadbfd81c125ea482ab2742d7c",
+      "bytes": 384
+    },
+    "plan-final.json": {
+      "sha256": "024722c530627de94571c64da5a3fa914d886212e25d5720d7a74a5e09a0b808",
+      "bytes": 155922
+    },
+    "preflight-summary.json": {
+      "sha256": "d20495baf354af6905be7a41a47228dc0b4a563510e0f765425fcdf72228ca9e",
+      "bytes": 2259
+    },
+    "pricing.raw.json": {
+      "sha256": "f6857e6198c32c1816d66bc17b68cd637c61fe029e23c040c69317aebde555e3",
+      "bytes": 175663
+    },
+    "result-20261025-run3.json.parent.json": {
+      "sha256": "4e2e326680f219afb691b2c53b2c227bcaa198923ce9931963c5ab2b730f84dd",
+      "bytes": 1391
+    },
+    "result-20261025-run3.json.startup.json": {
+      "sha256": "76c5ca1d0dd5017f7b381b27724f8765a919c656dd248a2bc7f28a9c8aceff12",
+      "bytes": 20640
+    },
+    "result.json.gz": {
+      "sha256": "a73e4b596f6fca3164bc88177f926418b954dd5f72eb22acff8f32a34679e9d7",
+      "bytes": 283655
+    },
+    "run-summary.json": {
+      "sha256": "fc1bd5d87c3cbc44d7fa3dc85c428a5a09aadd420673d5b85c1365d58fe341fa",
+      "bytes": 1770
+    },
+    "schedule.json": {
+      "sha256": "430694bdfab9d7be316e25b3f6736c4cb4f38693bb74b352af9d632b351b50e6",
+      "bytes": 5151
+    },
+    "snapshot-requested.json": {
+      "sha256": "e7f5438161f38d5b79ee381697f4529232ba4956bc698a51d16462797183e2fb",
+      "bytes": 201
+    },
+    "snapshot-result.json": {
+      "sha256": "ae67a9ae82159ccfe6dfb8e45f87fab672dd8cb7e06ef1f396e3643c538e29cc",
+      "bytes": 193
+    },
+    "started-20261025-run3.json": {
+      "sha256": "22259003488bf09b56e86a38aea45971e43ef1e7802aead28c3882b2cad594aa",
+      "bytes": 256
+    }
+  }
+}
