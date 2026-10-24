@@ -48,5 +48,5 @@ dụng, tắt overlay và cùng snapshot hiện tại. Chưa lưu ảnh cá nhâ
 điện thoại, không adb/API/GPU/listener. Source đề xuất ngưỡng này không cấp GO.
 
 Probe tái tạo cơ sở: `QA_A4_FRAME_ROOT=<archive88ad6a3> .venv/bin/python
-tests/fixtures/a4-frame-review/qa_frame_score_probe.py`. Không ghi ảnh; stress
-hiện nằm trong scratchQA, chưa làm runtime test Android.
+tests/fixtures/a4-frame-review/qa_frame_score_probe.py`. Không ghi ảnh; stress tái tạo bằng cùng biến môi trường với
+`tests/fixtures/a4-frame-review/qa_frame_stress_probe.py`. Chưa làm runtime test Android.
