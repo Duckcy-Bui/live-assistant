@@ -284,3 +284,6 @@
 2026-10-24 11:20 la-frontend: a3-cap 228bb39 (pick fef3d6a khoá đích KetNoiWs); unit 256/0. Đã báo lead + voice + qa.
 2026-10-24 11:29 la-frontend: sửa P2-1 hook /stt la-frontend-usb-stt2 a3f807e (try/finally); app 190 pass, smoke 142/142. Đã báo lead + brain + voice (P2-2 phần voice). R8 kiểm kê đang dở (WIP 7d74d1e).
 2026-10-24 11:32 la-frontend: (B) R8 kiểm kê la-android-r8-kiemke e0349e4: 228bb39 ĐẠT (37 gọi, 0 ngoài danh sách). Đã báo lead + qa. Hook P2-1 a3f807e brain ĐẠT (01daab0); P2-2 chờ voice.
+2026-10-24 11:38 la-frontend: tool R8 sửa 3 P2 2648b82; 228bb39 DAT_TINH_CON_MU (0 ngoài danh sách, 31 mù thư viện). Đã báo lead + brain.
+2026-10-24 11:38 la-frontend: brain ĐẠT hook /stt cả 2 P2 (d9cb143): ghép a3f807e (la-frontend-usb-stt2) + voice 7c1c381 trên 7447c95. Chờ lead gộp.
+2026-10-24 11:41 la-frontend: a3-cap dd55e06 (pick bbfc8dd bài thử cáp); unit 259/0. Đã báo lead + voice + qa.

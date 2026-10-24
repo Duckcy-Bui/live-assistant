@@ -395,3 +395,7 @@
 - 11:21 bắt đầu lead 11:21: kịch bản thử chế độ cáp trên A06 (offline)
 - 11:22 ưu tiên lead 11:22: sửa P2 cap-noi.sh (khoá 8771) trên nền main, nhánh la-voice-cap-noi
 - 11:31 8b9f4d0 cap-noi.sh khoá 8771 (nền main), gửi qa + lead; tiếp P2-2 SystemExit
+- 11:34 P2-2 7c1c381 (la-voice-stt-bind) gửi brain + lead; QA ĐẠT cap-noi 8b9f4d0; tiếp kịch bản thử cáp
+- 11:39 bài thử cáp bbfc8dd (a3): doc + BaiDocCap + A2 nút 5 + cap_wer.py + cap-thu.sh; báo lead + frontend
+- 11:39 brain ĐẠT P2-2 bind 7c1c381 (+hook a3f807e), report d9cb143
+- 11:41 frontend pick bbfc8dd → la-android-a3-cap dd55e06 (APK d8a4aaa3…, 259/0); bbfc8dd chưa ai review
