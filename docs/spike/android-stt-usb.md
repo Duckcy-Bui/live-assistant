@@ -69,6 +69,7 @@ PC:                                      ▼
 | `{"type":"listen","on":true}` | nghe lại |
 | `{"type":"commit"}` | chốt lượt ngay (nút Gửi), như `commit(by='key')` |
 | `{"type":"profile","profile":"code"}` | đổi prompt theo hồ sơ |
+| `{"type":"ping"}` | giữ kết nối khi không gửi âm (trợ lý đang đọc); gửi mỗi 10 s |
 | `{"type":"bye"}` | đóng |
 
 ### 4.3 PC gửi

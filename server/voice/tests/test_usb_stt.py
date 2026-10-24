@@ -226,8 +226,13 @@ def test_mot_ket_noi_mot_luc_va_het_han_im(tmp_path):
                 idle = await _close_code(ws1)
             async with r.connect() as ws3:                      # đã nhả: nối lại được
                 ready = await hello(ws3)
-            return busy, idle, ready['type']
-    assert asyncio.run(go()) == (U.CLOSE_BUSY, U.CLOSE_IDLE, 'ready')
+                for _ in range(4):                              # ping giữ kết nối quá hạn im 0,5 s
+                    await asyncio.sleep(0.3)
+                    await ws3.send(json.dumps({'type': 'ping'}))
+                await ws3.send(json.dumps({'type': 'bye'}))
+                bye = await _close_code(ws3)
+            return busy, idle, ready['type'], bye
+    assert asyncio.run(go()) == (U.CLOSE_BUSY, U.CLOSE_IDLE, 'ready', 1000)
 
 
 def test_khong_co_stt_dong_4503(tmp_path):

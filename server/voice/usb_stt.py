@@ -266,6 +266,8 @@ class _Phien:
                 await self.voice.commit('key')
             elif t == 'profile':
                 self.doi_ho_so(m.get('profile'))
+            elif t == 'ping':
+                pass                                      # giữ kết nối khi điện thoại không gửi âm (trợ lý đang đọc)
             elif t == 'bye':
                 await self.dong(1000, 'bye')
                 return
