@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-10-24T00:23:49+07:00",
+  "parent": "f6054e65a870e9e2a40833679b38446485ca955a",
+  "qa_repro": "98f2eb94d58712f621f868762935b73e3e368753",
+  "scope": "JVM offline + HTTP loopback fixtures; NOT Android runtime acceptance",
+  "tests": 120,
+  "suites": [
+    {
+      "suite": "vn.live.assistant.brain.BrainInvariantsTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "3f8e68d54ddee0741889aa315b33213dd5235ec5c438b07d708a8f044e02d797"
+    },
+    {
+      "suite": "vn.live.assistant.brain.ConnectionBoundaryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "5f7e0dd2dc8085e7acd536842e93e286a701568412836fe40bcba1e33d1ad16e"
+    },
+    {
+      "suite": "vn.live.assistant.brain.MessagesSseTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "6627e19a96cd41e8d423d9c8beb79477d90f0a900528c9fd47c5ed9398efa37b"
+    },
+    {
+      "suite": "vn.live.assistant.brain.PythonVectorsTest",
+      "tests": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "f1ddf50cd5cde24c3c8fc754ac7eed2592e12c5a89fe41b4061e50fb080c64b8"
+    },
+    {
+      "suite": "vn.live.assistant.brain.ShopMessagesClientTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "c422412a19705b634cfc1c80df34fd13e59a64aca1aa9c8623b8d2f0657c0093"
+    },
+    {
+      "suite": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "3d17588c50ec1dfb071f29150bc0dd88e45494185468a6832280b806b72fe4e0"
+    },
+    {
+      "suite": "vn.live.assistant.chup.DoKhungTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "534bfcead0f8d6744a8945e96f1686e3fa0432440d3af70b6bab769c5b73c305"
+    }
+  ],
+  "gradle": "BUILD SUCCESSFUL in 8s",
+  "log_sha256": "8dcf6a9774aa1e75ec0faa89e993e220dc6d59a3718bceeda79c32bc01af5e6a",
+  "max_tokens": 240,
+  "real_api": false,
+  "gpu": false,
+  "adb": false,
+  "internet_permission_added": false
+}

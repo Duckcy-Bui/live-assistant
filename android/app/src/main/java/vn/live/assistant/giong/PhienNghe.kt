@@ -1,0 +1,208 @@
+package vn.live.assistant.giong
+
+// A3 (L-58, la-voice, lead 23:38): nghe liên tục bằng bộ nhận dạng trên máy và gộp thành lượt theo L-17 BẢN THÍCH NGHI.
+// Thuần Kotlin (bộ nhận dạng, hẹn giờ, đồng hồ truyền vào) để test JVM; bản Android thật: BoNhanDangAndroid.
+//
+// Khác bản máy tính (server/voice/session.py):
+// - Máy tính có VAD Silero riêng, Whisper chạy trên cả lượt; ở đây bộ nhận dạng của Google tự chốt từng đoạn khi im
+//   ~1,5 s (A06 23:28, p50 1584 ms) và chỉ nghe một đoạn mỗi lần startListening. PhienNghe khởi động lại sau MỖI đoạn
+//   (không chạy chồng, nghỉ nghiGiuaLanMs vì tạo lại ngay làm server_disconnected xen kẽ, A06 23:20) và GỘP các đoạn.
+// - Im imGuiMs (mặc định 5000, như end_of_turn_silence_ms) tính từ lúc đoạn cuối có kết quả, không từ lúc hết tiếng
+//   thật (bộ nhận dạng đã chờ ~1,5 s trước khi trả) → tổng im thực tế ≈ 1,5 + 5 s. Có tiếng / kết quả tạm mới thì huỷ hẹn.
+// - Lời chốt "xong"/"hết": giữ đúng regex commit_re của máy tính (đứng riêng ở đầu hoặc sau dấu câu). Google thường
+//   trả chữ KHÔNG dấu câu, nên thêm: cả một đoạn kết quả chỉ là lời chốt (người dùng ngừng rồi nói riêng "xong") cũng
+//   tính. "làm xong rồi" ở giữa câu không dấu thì không chốt.
+// - Không có STT sớm, soạn sẵn (L-17/L-22) hay speech_resume: lượt chỉ gửi khi chốt.
+// - Khoá KhoaNhanDang.CHUNG (lead 23:53): giữ từ batDau tới DUNG/LOI (kể cả lúc tạm nghỉ khi đọc, tạm dừng), để phép
+//   thử A2 không chạy chồng. Khoá đang bị chủ khác giữ thì batDau vào LOI "nhan_dang_dang_ban", không gọi bộ nhận dạng.
+// - half_duplex (mặc định khi không dùng tai nghe, L-09): đang đọc thì dừng hẳn bộ nhận dạng, đọc xong chờ duoiVongMs
+//   (echo_tail_ms 300) mới nghe lại. Tai nghe: vẫn nghe khi đang đọc (chưa có nói chen trên Android, chưa đo).
+
+/** Sự kiện từ bộ nhận dạng (một lần startListening). Xong.text có thể rỗng: dùng kết quả tạm cuối (A06 23:28). */
+sealed class SuKienNhan {
+    object CoTieng : SuKienNhan()
+    data class Tam(val text: String) : SuKienNhan()
+    data class Xong(val text: String) : SuKienNhan()
+    data class Loi(val ma: String) : SuKienNhan()
+}
+
+interface BoNhanDang {
+    var nghe: ((SuKienNhan) -> Unit)?
+    fun batDau()
+    fun dung()
+}
+
+/** Hẹn giờ trên luồng chính; trả hàm huỷ. Test dùng bản giả chạy tay. */
+fun interface HenGio {
+    fun hen(ms: Long, viec: () -> Unit): () -> Unit
+}
+
+data class CauHinhNghe(
+    val imGuiMs: Long = 5000,
+    val nghiGiuaLanMs: Long = 300,
+    val duoiVongMs: Long = 300,
+    val halfDuplex: Boolean = true,
+    val tuChot: List<String> = listOf("xong", "hết"),
+    val loiLienTiepToiDa: Int = 5,
+)
+
+enum class TrangThaiNghe { DUNG, NGHE, TAM_NGHI_KHI_DOC, TAM_DUNG, LOI }
+
+data class Luot(val text: String, val by: String, val soDoan: Int)   // by: "silence" | "word"
+
+private val LOI_DUNG_HAN = setOf("language_unavailable", "language_not_supported", "insufficient_permissions")
+
+class PhienNghe(
+    private val bo: BoNhanDang,
+    private val henGio: HenGio,
+    private val cfg: CauHinhNghe = CauHinhNghe(),
+    private val guiLuot: (Luot) -> Unit,
+    private val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { _, _ -> },
+    private val khoa: KhoaNhanDang = KhoaNhanDang.CHUNG,
+) {
+    private val words = cfg.tuChot.joinToString("|") { Regex.escape(it) }.ifEmpty { "(?!)" }
+    private val commitRe = Regex("(?:^|(?<=[.,!?…;:]))\\s*(?:$words)(?:\\s+rồi)?\\s*[.!?…]*\\s*$", RegexOption.IGNORE_CASE)
+    private val chiTuChot = Regex("^\\s*(?:$words)(?:\\s+rồi)?\\s*[.!?…]*\\s*$", RegexOption.IGNORE_CASE)
+
+    var trangThai = TrangThaiNghe.DUNG
+        private set
+    private var dangLang = false          // đang có một lần startListening chưa kết thúc
+    private var dangDoc = false
+    private val doan = mutableListOf<String>()
+    private var tamCuoi = ""
+    private var huyIm: (() -> Unit)? = null
+    private var huyKhoiDong: (() -> Unit)? = null
+    private var loiLienTiep = 0
+
+    init { bo.nghe = { khiCoSuKien(it) } }
+
+    fun batDau() {
+        if (trangThai != TrangThaiNghe.DUNG && trangThai != TrangThaiNghe.LOI) return
+        if (!khoa.lay(this)) { datTrangThai(TrangThaiNghe.LOI, MA_KHOA_BAN); return }
+        loiLienTiep = 0
+        vaoNghe()
+    }
+
+    fun dung() { huyHet(); doan.clear(); datTrangThai(TrangThaiNghe.DUNG) }
+
+    /** Người dùng tạm dừng nghe: bỏ đoạn đang dở (như set_listening(False) của máy tính). Chỉ khi đang nghe/tạm nghỉ khi
+     *  đọc; từ DUNG/LOI thì bỏ qua (QA review 99dd68d: LOI → TAM_DUNG → tiepTuc từng vượt khoá). */
+    fun tamDung() {
+        if (trangThai != TrangThaiNghe.NGHE && trangThai != TrangThaiNghe.TAM_NGHI_KHI_DOC) return
+        huyHet(); doan.clear(); datTrangThai(TrangThaiNghe.TAM_DUNG)
+    }
+
+    fun tiepTuc() {
+        if (trangThai != TrangThaiNghe.TAM_DUNG) return
+        if (!khoa.lay(this)) { datTrangThai(TrangThaiNghe.LOI, MA_KHOA_BAN); return }   // phòng thủ: TAM_DUNG vẫn giữ khoá
+        vaoNghe()
+    }
+
+    /** NGHE ngay, hoặc TAM_NGHI_KHI_DOC nếu trợ lý đang đọc và half_duplex. */
+    private fun vaoNghe() {
+        if (dangDoc && cfg.halfDuplex) { datTrangThai(TrangThaiNghe.TAM_NGHI_KHI_DOC); return }
+        datTrangThai(TrangThaiNghe.NGHE)
+        nghe()
+    }
+
+    /** Gọi khi trợ lý bắt đầu / thôi đọc (DocTheoDoan). half_duplex: dừng nghe khi đọc, nghe lại sau đuôi vọng. */
+    fun datDangDoc(doc: Boolean) {
+        dangDoc = doc
+        // LOI cũng bỏ qua (QA review d427cfc): lỗi dừng hẳn chỉ thoát bằng batDau(), không tự nghe lại khi đọc xong
+        if (!cfg.halfDuplex || trangThai == TrangThaiNghe.DUNG || trangThai == TrangThaiNghe.TAM_DUNG ||
+            trangThai == TrangThaiNghe.LOI) return
+        if (doc) {
+            huyKhoiDong?.invoke(); huyKhoiDong = null
+            if (dangLang) { bo.dung(); dangLang = false }
+            datTrangThai(TrangThaiNghe.TAM_NGHI_KHI_DOC)
+        } else if (trangThai == TrangThaiNghe.TAM_NGHI_KHI_DOC) {
+            datTrangThai(TrangThaiNghe.NGHE)
+            henKhoiDong(cfg.duoiVongMs)
+        }
+    }
+
+    private fun nghe() {
+        if (dangLang || trangThai != TrangThaiNghe.NGHE || (dangDoc && cfg.halfDuplex)) return
+        dangLang = true
+        tamCuoi = ""
+        bo.batDau()
+    }
+
+    private fun henKhoiDong(ms: Long) {
+        huyKhoiDong?.invoke()
+        huyKhoiDong = henGio.hen(ms) { huyKhoiDong = null; nghe() }
+    }
+
+    private fun khiCoSuKien(e: SuKienNhan) {
+        if (!dangLang) return                                 // sự kiện muộn sau khi đã dừng
+        when (e) {
+            SuKienNhan.CoTieng -> huyHenIm()                  // nói tiếp trong cửa sổ im: cùng lượt
+            is SuKienNhan.Tam -> { if (e.text.isNotBlank()) { tamCuoi = e.text; huyHenIm() } }
+            is SuKienNhan.Xong -> {
+                dangLang = false
+                loiLienTiep = 0
+                val chu = e.text.ifBlank { tamCuoi }.trim()
+                if (chu.isNotEmpty()) themDoan(chu) else henImNeuThieu()
+                henKhoiDong(cfg.nghiGiuaLanMs)
+            }
+            is SuKienNhan.Loi -> {
+                dangLang = false
+                when {
+                    e.ma in LOI_DUNG_HAN -> { huyHet(); datTrangThai(TrangThaiNghe.LOI, e.ma) }
+                    e.ma == "no_match" || e.ma == "speech_timeout" -> { henImNeuThieu(); henKhoiDong(cfg.nghiGiuaLanMs) }   // im: nghe lại
+                    ++loiLienTiep >= cfg.loiLienTiepToiDa -> { huyHet(); datTrangThai(TrangThaiNghe.LOI, e.ma) }
+                    else -> { henImNeuThieu(); henKhoiDong(1000L * loiLienTiep) }               // busy/ngắt: lùi dần
+                }
+            }
+        }
+    }
+
+    private fun themDoan(chu: String) {
+        // lời chốt đứng riêng thành cả đoạn (Google không dấu câu) hoặc đúng regex máy tính ở cuối đoạn
+        if (chiTuChot.matches(chu)) { gui("word"); return }
+        val m = commitRe.find(chu)
+        if (m != null) {
+            val truoc = chu.substring(0, m.range.first).trimEnd(' ', ',', ';', ':')
+            if (truoc.isNotEmpty()) doan += truoc
+            gui("word")
+            return
+        }
+        doan += chu
+        huyHenIm()
+        huyIm = henGio.hen(cfg.imGuiMs) { huyIm = null; gui("silence") }
+    }
+
+    private fun gui(by: String) {
+        huyHenIm()
+        if (doan.isEmpty()) return                            // chỉ nói "xong" khi chưa có gì: bỏ (như máy tính)
+        val luot = Luot(doan.joinToString(" "), by, doan.size)
+        doan.clear()
+        guiLuot(luot)
+    }
+
+    private fun huyHenIm() { huyIm?.invoke(); huyIm = null }
+
+    /** QA review d427cfc: CoTieng/Tam đã huỷ hẹn im nhưng lần nghe đó kết thúc không ra chữ → hẹn lại đủ imGuiMs cho
+     *  các đoạn đã có, không thì lượt treo tới khi người dùng nói tiếp. */
+    private fun henImNeuThieu() {
+        if (doan.isEmpty() || huyIm != null) return
+        huyIm = henGio.hen(cfg.imGuiMs) { huyIm = null; gui("silence") }
+    }
+
+    private fun huyHet() {
+        huyHenIm()
+        huyKhoiDong?.invoke(); huyKhoiDong = null
+        if (dangLang) { bo.dung(); dangLang = false }
+    }
+
+    private fun datTrangThai(t: TrangThaiNghe, ma: String? = null) {
+        trangThai = t
+        if (t == TrangThaiNghe.DUNG || t == TrangThaiNghe.LOI) khoa.tra(this)
+        baoTrangThai(t, ma)
+    }
+
+    companion object {
+        /** Mã lỗi khi khoá nhận dạng đang bị chủ khác (phép thử A2, bản PhienNghe khác) giữ. */
+        const val MA_KHOA_BAN = "nhan_dang_dang_ban"
+    }
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A1/A2 (L-58): KHÔNG có INTERNET. A2 màn hình (la-frontend): chụp màn hình trong foreground service, khung nổi. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- A2 màn hình (gói vn.live.assistant.chup) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- A3 phiên (la-frontend): foreground service loại microphone để nghe khi app ở nền -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- A2 la-voice (L-58) BẮT ĐẦU: thử nhận dạng/giọng đọc. RECORD_AUDIO vì SpeechRecognizer đòi kể cả khi đưa âm từ
+         file (EXTRA_AUDIO_SOURCE); app không mở micro. Không INTERNET. queries: thấy dịch vụ nhận dạng và TTS (Android 11+). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+    <!-- A2 la-voice KẾT THÚC (phần trong <application> ở cuối) -->
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- A2 màn hình: chụp màn hình 1 khung/giây, ảnh chỉ trong RAM -->
+        <service
+            android:name=".chup.ChupManHinhService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <!-- A3 phiên: giữ quyền micro khi app ở nền trong lúc phiên bật; thông báo có Dừng phiên -->
+        <service
+            android:name=".phien.PhienService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <!-- A2 la-voice: màn hình thử, có biểu tượng riêng "A2 giọng" để mở bằng tay hoặc adb am start -->
+        <activity
+            android:name=".a2.A2Activity"
+            android:launchMode="singleTask"
+            android:exported="true"
+            android:label="A2 giọng">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

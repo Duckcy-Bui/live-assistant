@@ -1,0 +1,561 @@
+{
+  "recorded_at": "2026-10-24T02:35:24+07:00",
+  "scope": "CPU JVM only, test fixture correction; no production change",
+  "baseline": {
+    "bb43909": {
+      "runs": [
+        {
+          "iteration": 1,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "17afb6a229727d5afd9ad2794a4f0fe0d55d07659c50f017c245f223367b58d9",
+          "log_sha256": "5ae092a809416486063e77b9a395f22976689d5d9fffc2c5186db2a20ec5c886"
+        },
+        {
+          "iteration": 2,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "5285ea7271a587a178c89d823db6451e2f01377cec4c13f5481d619f6b420781",
+          "log_sha256": "fb6a59e5e49e4ef361dcdd4638f1cf7ebd4e85bc9a082e3a1b67c84e6fa2afb5"
+        },
+        {
+          "iteration": 3,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 1,
+          "tests": "1",
+          "failures": "1",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [
+            "java.lang.AssertionError: Phải giữ trần worker mắc"
+          ],
+          "xml_sha256": "e8e1fa342536f7beb3abc428780f49a842f1971b333ca36752140ec6df944a7e",
+          "log_sha256": "e7e7958f89a77d2cbbbbe5db10f956c2d55f8aab4b317fa03799ab7b6b52e080"
+        },
+        {
+          "iteration": 4,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "934da0dcf9799f345006885c14e57cd7505a1447c0fa7370a82781f07eaf4bc5",
+          "log_sha256": "a7693167ceb09c6c23f5d710082d069de697bc70925ffe287f1958c46f281ce4"
+        },
+        {
+          "iteration": 5,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "8cac601c03977b73afbde7544e161a0aafee660d888d934b1df8bed5afe6912b",
+          "log_sha256": "6d623c6ed3ae0bca6e702fe828e47d4420953c4c54705abb8def1a02cb0095cb"
+        },
+        {
+          "iteration": 6,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "84d8124921106eafd625bc0515e92e1cd05e223fa1761aee23aca84935b6a83f",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 7,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "f9b52faebe3c89ca1c3edf5abb74491d4c3d585a32ff21e562f4e4f8f8bcec24",
+          "log_sha256": "6d623c6ed3ae0bca6e702fe828e47d4420953c4c54705abb8def1a02cb0095cb"
+        },
+        {
+          "iteration": 8,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "5ea0f0521bb440c86717980d7e731fb1f477805a8c32799ef4d40dc1eab0f5e3",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 9,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "b3ffea22d05d98389addd56ab5fbd394d73191786055268e04168c37cfc6a287",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 10,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "e94701ac7d425cb2b8a0707d49f8db12314d79fe59d4667f428f268f11a6b2fa",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 11,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "7de9dc23c8284d389a6d382912853c14babdb829f8f362282d6e88fa024b9bdf",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 12,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 1,
+          "tests": "1",
+          "failures": "1",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [
+            "java.lang.AssertionError: Phải giữ trần worker mắc"
+          ],
+          "xml_sha256": "c96fa6dc3f480536f328082c0564800c505ad6a898956818c87e79048016439f",
+          "log_sha256": "09a88ba33e681ea63ddc86c377b8f70f8620cc5ab771d90f4599d9327c500830"
+        },
+        {
+          "iteration": 13,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "de04772778f11740799bcd97f771f191a8cdb180c8ee9e399bfd9cdd39d42428",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 14,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "e76f124dfd53766110fa32b27d537ca658d4633992feee56d0e7df0f46b6055a",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 15,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "01d932b6c297a92cf3b3febac22f7dec623a0f7633ae35428366e9b842bfab8c",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 16,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "48300eb888610bf9d685b723e761b1e4aba23283cabc20b4ceb68299544380d7",
+          "log_sha256": "a7c6729e9f763117d35b8544efd875ce7544bcec75f811090e85703bcbe5e639"
+        },
+        {
+          "iteration": 17,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "4cc2a2155f3d7d89ed504511be065f7117a8217eb7a888a6a30ca342a0737ef8",
+          "log_sha256": "77cfcd09633ed4bf72cfb232282e11616a140e46ce573f5db07dab63ad909fc3"
+        },
+        {
+          "iteration": 18,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "aa1ec2c77a648dfc20df68eb377251a1ed40797e93e8def38c14fc7f4d4b4115",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 19,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "f38f6e5d6db51fae93995d0fd9f22b264a3d5f152fe08f9084b51cff3b7f25f7",
+          "log_sha256": "c5dc3c03dbba5f04e68463a7e1c5d12b80f37ee789568b6a623a31c64b0e36c6"
+        },
+        {
+          "iteration": 20,
+          "head": "bb43909a05c26e6a5fd81b8dcc54868971412003",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "a033952ca7c02203bbd071d9565a117bdec9517f8558818ebc75b1125154e619",
+          "log_sha256": "aacbb9c25a47def19a880a8fd64c94fca49bc300770ea5912cbd78ee1d099670"
+        }
+      ],
+      "passed": 18,
+      "failed": 2
+    },
+    "ee7241e": {
+      "runs": [
+        {
+          "iteration": 1,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "5509f7146ddc00e575caab9c108955319c52f4847cfb76dd157399c927099d6b",
+          "log_sha256": "f2bde6a1598f66e50bd60c75520129bd8934a91468923b446bfcf65a4b071344"
+        },
+        {
+          "iteration": 2,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "0ef18f9f29b51f828c55c2cc26ffaa78b94eb7bd7716809f9b1c2e4f376cb28b",
+          "log_sha256": "5f17ca6fe3cc38965ee078768f99088316e55e7377492b935df39ba415bb163a"
+        },
+        {
+          "iteration": 3,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "fa5eeb063bfc1a08ec1eb770f1c60e0044e461260cfedc881388b96bf65c692d",
+          "log_sha256": "6d623c6ed3ae0bca6e702fe828e47d4420953c4c54705abb8def1a02cb0095cb"
+        },
+        {
+          "iteration": 4,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "a30fb31bc94906f23320c012a0f51c309c2195fdaeb77190285284eaeacf7c02",
+          "log_sha256": "a7c6729e9f763117d35b8544efd875ce7544bcec75f811090e85703bcbe5e639"
+        },
+        {
+          "iteration": 5,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "ec22cf6c49b028e00dbd04231fb11f556f225b4397767d23125335f3fef34ca9",
+          "log_sha256": "72cbbda10d36da80f63dbd155d83f59cb7623737c8ff1d2b246edcc4a7f67a05"
+        },
+        {
+          "iteration": 6,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "a0f74644ae6a3ed5970f51c74b94c1979d3100fd4729574cd81cc54506c8318a",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 7,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "478b379b56fddde4b1ff9ad2da8058d1db9af8aed151f31616d19a5efae72479",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 8,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "53c3c06dd93f60303460d887935ef09e71b5b6b8dfd513b95dbce3cfee3d4653",
+          "log_sha256": "240e5dba7d0f0a9d9f410bc35f0d51368ec6b16e21a515ac2add2fb5c0605658"
+        },
+        {
+          "iteration": 9,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "c84ebd73ebf5db98b932cd165aa3099e06e897c3456746eff082b129b274a88a",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 10,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "d3bd754611ce6d9c5330ebdd6d5dc033645e6a80d99cc055dea92bd54866495d",
+          "log_sha256": "8867322c534c5a262c726e39670ccae0ce60d08f81aea2e624e746d9d08dd4e2"
+        },
+        {
+          "iteration": 11,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "cf377372489e3bb6320f2d3107de7b6413896c578072c2479c86b137bc097018",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 12,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "102a81a62e33f82b0f65ab552d7b6cb413974cc4036cbb142a295a96c41513a8",
+          "log_sha256": "0ac504c61df68db5c39d063a1de7d9e29ea6fcf83f1e84c27f00c17705f94bd7"
+        },
+        {
+          "iteration": 13,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 1,
+          "tests": "1",
+          "failures": "1",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [
+            "java.lang.AssertionError: Phải giữ trần worker mắc"
+          ],
+          "xml_sha256": "e649af3baeca3cb69e5cbea9fa27895b814828a0377aec0ff5fd824aa53ee007",
+          "log_sha256": "913862e8c49b9d79c405d4b6949563285dc884aaf8054826698067457adf02e4"
+        },
+        {
+          "iteration": 14,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 1,
+          "tests": "1",
+          "failures": "1",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [
+            "java.lang.AssertionError: Phải giữ trần worker mắc"
+          ],
+          "xml_sha256": "2b50dbd7195fc835590eb8fff04959fa12719a92df19359c50baff8249c8b82d",
+          "log_sha256": "8b42c29eacfdd5937d4362938226a14fbdc63b2c91eb4547ebda291218b721e1"
+        },
+        {
+          "iteration": 15,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "31a3c9c6281aa53aae48650b185013a404cfdfb4bf6e50195653bc2c79445cbe",
+          "log_sha256": "77cfcd09633ed4bf72cfb232282e11616a140e46ce573f5db07dab63ad909fc3"
+        },
+        {
+          "iteration": 16,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "c7bbd0ac8b3602ad7aec78f4f34cfa293ace6eadcfca24211f3d4581f49183ee",
+          "log_sha256": "c5dc3c03dbba5f04e68463a7e1c5d12b80f37ee789568b6a623a31c64b0e36c6"
+        },
+        {
+          "iteration": 17,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "3e5d352534c88bd759bf46e64a2edf57d52c55e8952e02ca710b3b94e5270a9c",
+          "log_sha256": "c5dc3c03dbba5f04e68463a7e1c5d12b80f37ee789568b6a623a31c64b0e36c6"
+        },
+        {
+          "iteration": 18,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "23b5b6f5b033121d19e34ba7dcf4a77008fd27028e5c7a2f158cadb5798a8d06",
+          "log_sha256": "c5dc3c03dbba5f04e68463a7e1c5d12b80f37ee789568b6a623a31c64b0e36c6"
+        },
+        {
+          "iteration": 19,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "9fb353086671cfcbdb6693611b5eab24105bb2ba89e5d6352e607870d6d992dc",
+          "log_sha256": "aacbb9c25a47def19a880a8fd64c94fca49bc300770ea5912cbd78ee1d099670"
+        },
+        {
+          "iteration": 20,
+          "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+          "exit": 0,
+          "tests": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0",
+          "failure_messages": [],
+          "xml_sha256": "da99861901e36a9fcec499dad3a75f4fbb5727bc492a9bf0b50baf2154117669",
+          "log_sha256": "9361953088e09016931790c7596487bc717511e7d83cc1bd59deddbfa3286e8e"
+        }
+      ],
+      "passed": 18,
+      "failed": 2
+    }
+  },
+  "fixed": {
+    "bb43909": {
+      "test_source_sha256": "8e140b4d684a0e1cd729782bad67fc323850fa855cc76481622081eb1189668e",
+      "suites": [
+        {
+          "name": "vn.live.assistant.brain.AdmissionRepeatTest",
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "0991a19c588bc54611b127c83946311786156fc0a56f00ed8ea0be5046e719be"
+        },
+        {
+          "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "2d3ccf2aa8a28822c6737f0909434c10c73b48039acba3e6abbe0dc4b32d3dd8"
+        }
+      ],
+      "gradle": "BUILD SUCCESSFUL in 19s",
+      "log_sha256": "1e0936925012e78e14c0ce13ad3ee2b5f30844d163270ed0adcd7099ef333886"
+    },
+    "ee7241e": {
+      "test_source_sha256": "8e140b4d684a0e1cd729782bad67fc323850fa855cc76481622081eb1189668e",
+      "suites": [
+        {
+          "name": "vn.live.assistant.brain.AdmissionRepeatTest",
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "6f70ffa928be8c3aeae33699a6ed395c3f21126bdf6901e554e7e547dc8d62a8"
+        },
+        {
+          "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "3355d7f11ac5ccc79ba1aed47c95b6f2826f5681ccec69ec645872564f597f9f"
+        }
+      ],
+      "gradle": "BUILD SUCCESSFUL in 19s",
+      "log_sha256": "1e0936925012e78e14c0ce13ad3ee2b5f30844d163270ed0adcd7099ef333886"
+    }
+  },
+  "repeat_source": "package vn.live.assistant.brain\n\nimport org.junit.Test\nimport org.junit.runner.RunWith\nimport org.junit.runners.Parameterized\n\n@RunWith(Parameterized::class)\nclass AdmissionRepeatTest(private val iteration: Int) {\n    companion object {\n        @JvmStatic @Parameterized.Parameters(name = \"admission-{0}\")\n        fun cases(): List<Array<Any>> = (1..20).map { arrayOf<Any>(it) }\n    }\n    @Test fun heldReadAdmission() {\n        StreamLifecycleRegressionTest().forcedButStillReadingTransportsKeepTheirAdmissionBound()\n    }\n}\n",
+  "init_script": "gradle.beforeProject { p ->\n    p.afterEvaluate {\n        if (p.path == ':app') {\n            p.android.sourceSets.test.java.srcDir('/home/duckcy/work/live-assistant/.worktrees/la-brain/.review-t570-live/admission-repeat-source')\n        }\n    }\n}\n",
+  "baseline_runner": "import os,sys,subprocess,json,shutil,xml.etree.ElementTree as E\nfrom pathlib import Path\nroot=Path(sys.argv[1]); out=Path(sys.argv[2]); out.mkdir(parents=True,exist_ok=True)\nenv=dict(os.environ,ANDROID_HOME='/home/duckcy/Android/Sdk',JAVA_HOME='/home/duckcy/Android/jdk-21',GRADLE_USER_HOME='/home/duckcy/.gradle')\nhead=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()\nfor i in range(1,21):\n with (out/f'run-{i:02}.log').open('w') as log:\n  r=subprocess.run([str(root/'android/gradlew'),'-p',str(root/'android'),'--offline','--no-daemon','--max-workers=2',':app:testDebugUnitTest','--rerun','--tests','vn.live.assistant.brain.StreamLifecycleRegressionTest.forcedButStillReadingTransportsKeepTheirAdmissionBound'],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT)\n row={'iteration':i,'head':head,'exit':r.returncode}\n xml=root/'android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.StreamLifecycleRegressionTest.xml'\n if xml.exists():\n  shutil.copyfile(xml,out/f'run-{i:02}.xml');t=E.parse(xml).getroot();row.update({k:t.attrib[k] for k in ('tests','failures','errors','skipped')});row['failure_messages']=[x.attrib.get('message') for x in t.iter('failure')]\n with (out/'results.jsonl').open('a') as f:f.write(json.dumps(row,ensure_ascii=False)+'\\n')\n print(json.dumps(row,ensure_ascii=False),flush=True)\n",
+  "limitations": [
+    "No full merged 197 test suite rerun by brain",
+    "No Android/device/TLS/API/adb/GPU"
+  ]
+}

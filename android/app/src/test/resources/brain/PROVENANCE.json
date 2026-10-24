@@ -1,0 +1,21 @@
+{
+  "artifact_revision": "bce37132a73057f6920bb2e0baaf5751fbcc11e6",
+  "oracle_revision": "3b0495e402aef58fb6a06fd6c17f08a45eb67798",
+  "profiles_source_sha256": {
+    "profiles/chung.md": "c30a6432ae1ddebf000f1a867972e1cdbab9faece9aeac409f811f4e6748086f",
+    "profiles/code.md": "33b07720147029f7d2dde1b74b2b1c21439ccbc6beeebe7af4d274f0abf3dbbb",
+    "profiles/manifest.toml": "fe3f9eb613f476a805372f0a5d83c20fa49dd6b1355028e0180c39ebeb4e3af9",
+    "profiles/nghien-cuu-nestwidget.md": "9be2b8b18d2f75dc36046642823d46069bb097993a2dbae3148bce298fa77756",
+    "profiles/system.md": "26a02c777ecbafb75c431b244f6904e0ba9c9dc3662c5396ec5bb87e46ab76de",
+    "profiles/viet-tai-lieu.md": "22c397fb339775ddb973d3e8cb8e780c2d074be6fd61cd2bb950616e61e36907"
+  },
+  "profiles_json_sha256": "dbadee51d85de744edd41915245c4d2f2a07b29f3f5d0aca21e59f5066c6c148",
+  "transformation": "manifest.toml via Python tomllib; shared and private Markdown read as UTF-8 unchanged; no expected output derived",
+  "vectors": "v1 bytes copied unchanged from pinned Git artifact; Kotlin reads input and compares complete expected tree",
+  "v2": {
+    "artifact_revision": "8e7fd64f909c98ef2ce0dffdda22050f6dda1c9e",
+    "oracle_revision": "18580d28ebd61b8e35310c4ff831bb36a2359594",
+    "qa_review": "c7c831f9fd58710513f02c4ae80d3c795cf2b10d",
+    "state": "CPU accepted; no runtime/GO"
+  }
+}

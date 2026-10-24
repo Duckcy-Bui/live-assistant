@@ -1,0 +1,52 @@
+{
+  "measured_at": "2026-10-24T00:00:19+07:00",
+  "base": "8104bc4",
+  "kind": "JVM CPU and loopback fixture only",
+  "gradle_offline": true,
+  "build_seconds": 8,
+  "suites": [
+    {
+      "name": "vn.live.assistant.chup.DoKhungTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "vn.live.assistant.brain.PythonVectorsTest",
+      "tests": "74",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.043"
+    },
+    {
+      "name": "vn.live.assistant.brain.BrainInvariantsTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.059"
+    },
+    {
+      "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.164"
+    },
+    {
+      "name": "vn.live.assistant.brain.MessagesSseTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.017"
+    }
+  ],
+  "real_shop": false,
+  "android_runtime": false,
+  "new_permission": false
+}

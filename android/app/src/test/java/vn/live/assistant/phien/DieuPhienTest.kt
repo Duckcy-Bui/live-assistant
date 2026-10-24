@@ -1,0 +1,373 @@
+package vn.live.assistant.phien
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import vn.live.assistant.giong.BoNhanDangGia
+import vn.live.assistant.giong.GiaoChuTraLoi
+import vn.live.assistant.giong.HenGioGia
+import vn.live.assistant.giong.HoTro
+import vn.live.assistant.giong.KhoaNhanDang
+import vn.live.assistant.giong.MayDoc
+import vn.live.assistant.giong.SuKienDoc
+import vn.live.assistant.giong.SuKienNhan
+import vn.live.assistant.giong.TrangThaiGoi
+import vn.live.assistant.giong.TrangThaiNghe
+
+/** Máy đọc giả: ghi đoạn được giao; test tự phát CoAm/Xong/Loi. */
+private class MayGia : MayDoc {
+    override var nghe: ((SuKienDoc) -> Unit)? = null
+    val daGiao = mutableListOf<Pair<String, String>>()
+    var soLanDung = 0
+    override fun doc(id: String, doan: String) { daGiao += id to doan }
+    override fun dung() { soLanDung++ }
+    fun phat(e: SuKienDoc) = nghe?.invoke(e)
+    fun docHet() = daGiao.toList().forEach { (id, _) -> phat(SuKienDoc.CoAm(id)); phat(SuKienDoc.Xong(id)) }
+}
+
+/** Nguồn giả: ghi lời gọi; test tự giao chữ/kết thúc/lỗi qua [giao] (như đã post về luồng chính). */
+private class NguonGia : NguonTraLoi {
+    var giao: GiaoChuTraLoi? = null
+    val hoi = mutableListOf<Pair<Int, String>>()
+    val huy = mutableListOf<String>()
+    var batDau = 0
+    var ketThuc: (() -> Unit)? = null
+    override fun hoi(luot: Int, cau: String, giao: GiaoChuTraLoi) { hoi += luot to cau; this.giao = giao }
+    override fun huy(lyDo: String) { huy += lyDo }
+    override fun batDauPhien() { batDau++ }
+    override fun ketThucPhien(xong: () -> Unit) { ketThuc = xong }
+}
+
+class DieuPhienTest {
+    private val may = MayGia()
+    private val bo = BoNhanDangGia()
+    private val gio = HenGioGia()
+    private var dungChiaSe = 0
+    private val nhatKy = mutableListOf<String>()
+    private val daCai = HoTro(coTrenMay = true, daCai = listOf("vi-VN"))
+    private val dp = DieuPhien(may, TraLoiMau(gio, "Câu một. Câu hai dài hơn một chút.", manh = 5), { gio.bayGio },
+        bo, gio, { dungChiaSe++ }, nhatKy = { nhatKy += it }, khoa = KhoaNhanDang())
+    private val tt get() = dp.tt.value
+
+    /** Phiên chạy, có giọng đọc; tuỳ chọn có micro + gói đã cài. */
+    private fun batDau(nghe: Boolean = false) {
+        dp.gui(SuKien.GiongDoc(true))
+        if (nghe) { dp.gui(SuKien.QuyenMic(true)); dp.hoTro(daCai) }
+        dp.gui(SuKien.BatDau)
+    }
+
+    @Test fun motLuotMauDocHetRoiVeCho() {
+        batDau(); dp.gui(SuKien.CauHoi("hỏi"))
+        assertEquals(Luot.CHUAN_BI, tt.luot)
+        gio.chay(10_000)
+        assertTrue(may.daGiao.isNotEmpty())
+        assertTrue(may.daGiao.all { it.first.startsWith("1-") })
+        may.phat(SuKienDoc.CoAm(may.daGiao[0].first))
+        assertEquals(Luot.NOI, tt.luot)
+        may.docHet()
+        assertEquals(Luot.CHO, tt.luot)
+        assertEquals("Câu một. Câu hai dài hơn một chút.", tt.traLoiCuoi)
+        assertTrue(dp.ketQuaCuoi!!.hoanThanh)
+    }
+
+    @Test fun huyDungMayVaBoSuKienMuon() {
+        batDau(); dp.gui(SuKien.CauHoi("hỏi"))
+        gio.chay(10_000)
+        val id = may.daGiao[0].first
+        may.phat(SuKienDoc.CoAm(id))
+        dp.gui(SuKien.HuyTraLoi)
+        assertEquals(Luot.CHO, tt.luot)
+        assertTrue(may.soLanDung >= 1)
+        // sự kiện muộn của lượt đã hủy không đổi trạng thái, không làm lượt sau lệch
+        may.phat(SuKienDoc.Xong(id))
+        assertEquals(Luot.CHO, tt.luot)
+        dp.gui(SuKien.CauHoi("lần hai"))
+        may.phat(SuKienDoc.CoAm(id))        // id của lượt 1
+        assertEquals(Luot.CHUAN_BI, tt.luot)
+    }
+
+    @Test fun huyTruocKhiCoChuThiNguonNgung() {
+        batDau(); dp.gui(SuKien.CauHoi("hỏi"))
+        dp.gui(SuKien.HuyTraLoi)
+        gio.chay(10_000)
+        assertTrue(may.daGiao.isEmpty())
+    }
+
+    @Test fun loiDocBaoLoiGiuPhien() {
+        batDau(); dp.gui(SuKien.CauHoi("hỏi"))
+        gio.chay(10_000)
+        may.phat(SuKienDoc.Loi(may.daGiao[0].first, "tts_-1"))
+        assertEquals(Luot.CHO, tt.luot)
+        assertEquals("tts_-1", tt.loiDoc)
+        assertEquals(Phien.DANG_CHAY, tt.phien)
+    }
+
+    @Test fun khongCoGiongThiChanLuot() {
+        dp.gui(SuKien.GiongDoc(false)); dp.gui(SuKien.BatDau); dp.gui(SuKien.CauHoi("hỏi"))
+        assertEquals(0, tt.soLuot)
+        assertEquals("Chưa dùng được giọng trong máy. Kiểm tra gói giọng tiếng Việt rồi thử lại.", CauPhien.loiDoc(tt))
+        // giọng đang khởi tạo (null) cũng chặn: speak trước khi TTS sẵn sàng sẽ lỗi
+        val dp2 = DieuPhien(MayGia(), TraLoiMau(gio), { 0 }, BoNhanDangGia(), gio, khoa = KhoaNhanDang())
+        dp2.gui(SuKien.BatDau); dp2.gui(SuKien.CauHoi("hỏi"))
+        assertEquals(0, dp2.tt.value.soLuot)
+    }
+
+    @Test fun dungPhienHuyLuotVaDungChiaSe() {
+        batDau(); dp.gui(SuKien.ChiaSeBatDau); dp.gui(SuKien.CauHoi("hỏi"))
+        gio.chay(10_000)
+        dp.gui(SuKien.DungPhien)
+        assertEquals(Phien.DA_DUNG, tt.phien)
+        assertEquals(1, dungChiaSe)
+        assertTrue(may.soLanDung >= 1)
+        assertEquals("Đang dừng…", CauPhien.nhan(tt))
+        dp.gui(SuKien.ChiaSeDung)
+        assertEquals("Đã dừng", CauPhien.nhan(tt))
+        // không chia sẻ thì không gọi dừng chia sẻ
+        dp.gui(SuKien.BatDau); dp.gui(SuKien.DungPhien)
+        assertEquals(1, dungChiaSe)
+    }
+
+    @Test fun noiChenDungLoiCu() {
+        dp.trangThai.value = tt.copy(noiChenDuoc = true)
+        batDau(); dp.gui(SuKien.CauHoi("hỏi"))
+        gio.chay(10_000)
+        may.phat(SuKienDoc.CoAm(may.daGiao[0].first))
+        val truoc = may.soLanDung
+        dp.gui(SuKien.NguoiDungNoiChen)
+        assertEquals(Luot.NOI_CHEN, tt.luot)
+        assertTrue(may.soLanDung > truoc)
+    }
+
+    @Test fun ngheChiKhiPhienChayCoMicVaGoiDaCai() {
+        dp.gui(SuKien.GiongDoc(true)); dp.gui(SuKien.BatDau)
+        assertEquals(0, bo.batDau)                                   // chưa có micro
+        dp.gui(SuKien.QuyenMic(true))
+        assertEquals(0, bo.batDau)                                   // chưa biết gói
+        dp.hoTro(HoTro(coTrenMay = true, hoTro = listOf("vi-VN")))   // chỉ hỗ trợ, chưa cài
+        assertEquals(0, bo.batDau)
+        dp.hoTro(daCai)
+        assertEquals(TrangThaiGoi.DA_CO_GOI_CHUA_THU, tt.goi.trangThai)
+        assertEquals(1, bo.batDau)
+        assertEquals(Nghe.DANG_NGHE, tt.nghe)
+        assertEquals(CauPhien.NOI_THU, CauPhien.oNghe(tt))
+        dp.gui(SuKien.DungPhien)
+        assertFalse(bo.dangNghe)
+        assertEquals(TrangThaiNghe.DUNG, tt.ngheThat)
+        assertEquals("Đã dừng", CauPhien.nhan(tt))
+    }
+
+    @Test fun cauThuCoChuThiGoiSanSangVaGiuQuaLanKiemSau() {
+        batDau(nghe = true)
+        bo.ban(SuKienNhan.Xong(""))                                  // rỗng, không có kết quả tạm: chưa tính
+        assertEquals(TrangThaiGoi.DA_CO_GOI_CHUA_THU, tt.goi.trangThai)
+        gio.chay(300)
+        bo.ban(SuKienNhan.Tam("xin chào")); bo.ban(SuKienNhan.Xong(""))   // A06: kết quả cuối rỗng, dùng kết quả tạm
+        assertEquals(TrangThaiGoi.SAN_SANG, tt.goi.trangThai)
+        dp.hoTro(daCai)                                              // kiểm lại sau đó vẫn giữ đã thử
+        assertEquals(TrangThaiGoi.SAN_SANG, tt.goi.trangThai)
+        // lượt gộp sau 5 s im thành câu hỏi
+        gio.chay(5_000)
+        assertEquals("xin chào", tt.cauHoiCuoi)
+        assertEquals(Luot.CHUAN_BI, tt.luot)
+        // nhật ký chỉ có số, không có chữ người dùng nói
+        assertTrue(nhatKy.contains("luot_nghe by=silence doan=1 ky_tu=8"))
+        assertTrue(nhatKy.none { "xin chào" in it })
+    }
+
+    @Test fun halfDuplexNghiKhiTraLoiRoiNgheLai() {
+        batDau(nghe = true)
+        dp.gui(SuKien.CauHoi("hỏi"))
+        assertFalse("micro nghỉ từ lúc chuẩn bị", bo.dangNghe)
+        assertEquals(Nghe.NGHI_KHI_NOI, tt.nghe)
+        assertEquals("Tạm nghỉ khi trợ lý nói", CauPhien.oNghe(tt))
+        gio.chay(10_000)
+        assertFalse(bo.dangNghe)
+        may.docHet()
+        assertEquals(Luot.CHO, tt.luot)
+        assertEquals(Nghe.DANG_NGHE, tt.nghe)
+        gio.chay(300)                                                // đuôi vọng 300 ms
+        assertTrue(bo.dangNghe)
+        // hủy giữa chừng cũng mở lại micro
+        bo.ban(SuKienNhan.Xong("")); dp.gui(SuKien.CauHoi("lần hai"))
+        assertFalse(bo.dangNghe)
+        dp.gui(SuKien.HuyTraLoi)
+        gio.chay(10_000)
+        assertTrue(bo.dangNghe)
+    }
+
+    @Test fun tamDungNgheVaTiepTuc() {
+        batDau(nghe = true)
+        dp.gui(SuKien.TamNghe)
+        assertEquals(TrangThaiNghe.TAM_DUNG, tt.ngheThat); assertFalse(bo.dangNghe)
+        assertEquals(Nghe.TAM_DUNG, tt.nghe)
+        dp.gui(SuKien.TiepNghe)
+        assertEquals(TrangThaiNghe.NGHE, tt.ngheThat); assertTrue(bo.dangNghe)
+    }
+
+    @Test fun khoaBanThiLoiCoCauVaThuLaiSauKhiTraKhoa() {
+        val khoa = KhoaNhanDang()
+        val bo2 = BoNhanDangGia()
+        val d = DieuPhien(MayGia(), TraLoiMau(gio), { 0 }, bo2, gio, khoa = khoa)
+        val nguoiKhac = Any()
+        assertTrue(khoa.lay(nguoiKhac))
+        d.gui(SuKien.GiongDoc(true)); d.gui(SuKien.QuyenMic(true)); d.hoTro(daCai); d.gui(SuKien.BatDau)
+        assertEquals(0, bo2.batDau)                                  // bận: không gọi bộ nhận dạng
+        assertEquals(TrangThaiNghe.LOI, d.tt.value.ngheThat)
+        assertEquals(CauPhien.KHOA_BAN, CauPhien.oNghe(d.tt.value))
+        khoa.tra(nguoiKhac)
+        d.thuLaiNghe()
+        assertEquals(1, bo2.batDau)
+        d.gui(SuKien.DungPhien)                                      // dừng phiên trả khoá
+        assertTrue(khoa.lay(nguoiKhac))
+    }
+
+    @Test fun loiNgheDichVuNgatThuLai() {
+        batDau(nghe = true)
+        bo.ban(SuKienNhan.Loi("language_unavailable"))               // đã có gói: không khẳng định thiếu gói
+        assertEquals(TrangThaiGoi.DICH_VU_NGAT, tt.goi.trangThai)
+        assertEquals(TrangThaiNghe.DUNG, tt.ngheThat)
+        assertTrue(CauPhien.canThuLai(tt))
+        assertEquals("Dịch vụ nhận giọng trên máy vừa ngắt. Thử lại.", CauPhien.oNghe(tt))
+        dp.hoTro(daCai)                                              // Thử lại = kiểm lại gói
+        assertTrue(bo.dangNghe)
+        // lỗi quyền: dừng hẳn, giữ câu micro, Thử lại mở lại
+        bo.ban(SuKienNhan.Loi("insufficient_permissions"))
+        assertEquals(TrangThaiNghe.LOI, tt.ngheThat)
+        assertEquals("Micro chưa sẵn sàng. Kiểm tra quyền micro của Live Assistant rồi thử lại.", CauPhien.oNghe(tt))
+        dp.thuLaiNghe()
+        assertTrue(bo.dangNghe)
+    }
+
+    // ---- A3 nối: nguồn trả lời thật (giả trong test) ----
+    private val may2 = MayGia()
+    private val bo2 = BoNhanDangGia()
+    private val nguon = NguonGia()
+    private val mau = NguonGia()
+    private val dpn = DieuPhien(may2, nguon, { gio.bayGio }, bo2, gio, { dungChiaSe++ }, khoa = KhoaNhanDang(), nguonMau = mau)
+    private val tn get() = dpn.tt.value
+    private fun batDauNoi() { dpn.gui(SuKien.GiongDoc(true)); dpn.gui(SuKien.BatDau) }
+
+    @Test fun cauNoiDiNguonThatNutThuDiNguonMau() {
+        batDauNoi()
+        assertEquals(1, nguon.batDau)
+        dpn.gui(SuKien.CauHoi("hỏi thật"))
+        assertEquals(listOf(1 to "hỏi thật"), nguon.hoi)
+        nguon.giao!!.onText("Xin chào bạn. "); nguon.giao!!.onEnd()
+        may2.docHet()
+        assertEquals(Luot.CHO, tn.luot)
+        dpn.gui(SuKien.CauHoi(CauPhien.CAU_HOI_MAU, mau = true))
+        assertEquals(listOf(2 to CauPhien.CAU_HOI_MAU), mau.hoi)
+        assertEquals(1, nguon.hoi.size)
+    }
+
+    @Test fun loiDichVuTachKhoiLoiGiongVaGiuPhanDaNhan() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("hỏi"))
+        nguon.giao!!.onText("Phần đầu đã")
+        nguon.giao!!.onError("http_error")
+        assertEquals(Luot.CHO, tn.luot)
+        assertEquals("http_error", tn.loiTraLoi)
+        assertEquals(null, tn.loiDoc)
+        assertEquals("Phần đầu đã…", tn.traLoiCuoi)
+        assertEquals("Dịch vụ trả lời báo lỗi. Chưa trả lời được câu này.", CauPhien.loiTraLoi(tn))
+        assertEquals(null, CauPhien.loiDoc(tn))
+    }
+
+    @Test fun xongMaKhongCoChuLaEmptyResponse() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("hỏi"))
+        nguon.giao!!.onText("   "); nguon.giao!!.onEnd()
+        assertEquals("empty_response", tn.loiTraLoi)
+    }
+
+    @Test fun loiMayDocDungGiaoChuCuaNguon() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("hỏi"))
+        nguon.giao!!.onText("Một câu đủ dài để đọc. ")
+        may2.phat(SuKienDoc.Loi(may2.daGiao[0].first, "tts_-1"))
+        assertEquals(listOf("huy"), nguon.huy)
+        assertEquals("tts_-1", tn.loiDoc)
+        assertEquals(null, tn.loiTraLoi)
+    }
+
+    @Test fun lyDoHuyTheoThaoTac() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("a"))
+        dpn.gui(SuKien.HuyTraLoi)
+        dpn.gui(SuKien.CauHoi("b")); nguon.giao!!.onText("Câu trả lời. ")
+        may2.phat(SuKienDoc.CoAm(may2.daGiao.last().first))
+        dpn.trangThai.value = tn.copy(noiChenDuoc = true)
+        dpn.gui(SuKien.NguoiDungNoiChen)
+        dpn.gui(SuKien.CauHoi("c"))
+        dpn.gui(SuKien.DungPhien)
+        assertEquals(listOf("huy", "barge_in", "dung_phien"), nguon.huy.filter { it != "superseded" })
+        // sự kiện muộn của lượt cũ bị bỏ
+        val cu = nguon.giao!!
+        cu.onError("session_stop")
+        assertEquals(null, tn.loiTraLoi)
+    }
+
+    @Test fun dungPhienChoDonDepMoiBaoDaDung() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("a"))
+        dpn.gui(SuKien.DungPhien)
+        assertTrue(tn.donDep)
+        assertEquals("Đang dừng…", CauPhien.nhan(tn))
+        nguon.ketThuc!!.invoke()
+        assertFalse(tn.donDep)
+        assertEquals("Đã dừng", CauPhien.nhan(tn))
+    }
+
+    @Test fun canhAmDau12sTuChotLuotChuaCoAm() {
+        dpn.gui(SuKien.QuyenMic(true)); dpn.hoTro(daCai)
+        batDauNoi()
+        dpn.gui(SuKien.CauHoi("hỏi"))
+        nguon.giao!!.onText("Câu trả lời đủ để xếp vào hàng đọc. ")
+        assertTrue(may2.daGiao.isNotEmpty())          // đã xếp đọc nhưng máy đọc không báo CoAm
+        assertFalse(bo2.dangNghe)
+        gio.chay(11_999)
+        assertEquals(Luot.CHUAN_BI, tn.luot)          // chưa tới hạn
+        gio.chay(2)
+        assertFalse(tn.dangTraLoi)
+        assertEquals("final_audio_timeout", tn.loiTraLoi)
+        assertEquals("Đã hết thời gian chờ phát câu trả lời.", CauPhien.loiTraLoi(tn))
+        assertTrue(nguon.huy.contains("final_audio_timeout"))
+        assertTrue(may2.soLanDung >= 1)
+        gio.chay(300)                                  // micro nghe lại sau đuôi vọng
+        assertTrue(bo2.dangNghe)
+    }
+
+    @Test fun coAmTruoc12sThiKhongCanh() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("hỏi"))
+        nguon.giao!!.onText("Câu trả lời đủ để xếp vào hàng đọc. ")
+        gio.chay(5_000)
+        may2.phat(SuKienDoc.CoAm(may2.daGiao[0].first))
+        gio.chay(20_000)
+        assertEquals(Luot.NOI, tn.luot)
+        assertFalse(nguon.huy.contains("final_audio_timeout"))
+    }
+
+    @Test fun batDauLaiKhiDangDonKhongDeDonCuHaCongMoi() {
+        batDauNoi()
+        dpn.gui(SuKien.DungPhien)
+        val donCu = nguon.ketThuc!!
+        dpn.gui(SuKien.BatDau)
+        assertEquals(2, nguon.batDau)                 // cho bắt đầu lại, client mới
+        dpn.gui(SuKien.DungPhien)
+        val donMoi = nguon.ketThuc!!
+        donCu()                                       // dọn phiên một xong muộn
+        assertTrue(tn.donDep)
+        assertEquals("Đang dừng…", CauPhien.nhan(tn))
+        donMoi()
+        assertFalse(tn.donDep)
+        assertEquals("Đã dừng", CauPhien.nhan(tn))
+    }
+
+    @Test fun tienTheoSettlementCuaDungLuot() {
+        batDauNoi(); dpn.gui(SuKien.CauHoi("a"))
+        nguon.giao!!.onError("key_unavailable")
+        dpn.gui(SuKien.TienLuot(1, TienYeuCau(vn.live.assistant.brain.SendPhase.NOT_SENT, vn.live.assistant.brain.CostStatus.FINAL, "0")))
+        assertEquals("Yêu cầu này chưa được gửi nên không phát sinh tiền.", CauPhien.tien(tn))
+        assertEquals("Chưa lấy được key cho dịch vụ trả lời. Nhờ team kiểm tra cấu hình key.", CauPhien.loiTraLoi(tn))
+        // tiền của lượt cũ không ghi đè lượt mới
+        dpn.gui(SuKien.CauHoi("b"))
+        dpn.gui(SuKien.TienLuot(1, TienYeuCau(vn.live.assistant.brain.SendPhase.BODY_STARTED, vn.live.assistant.brain.CostStatus.UNKNOWN, "40")))
+        assertEquals(null, CauPhien.tien(tn))
+    }
+}

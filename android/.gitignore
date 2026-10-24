@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+a2-ket-qua/
+a3-ket-qua/

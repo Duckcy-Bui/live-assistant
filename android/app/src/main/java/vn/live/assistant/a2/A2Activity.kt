@@ -1,0 +1,163 @@
+package vn.live.assistant.a2
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import vn.live.assistant.giong.KhoaNhanDang
+import vn.live.assistant.giong.PhienNghe
+
+/** Khoá chung cả process (KhoaNhanDang.CHUNG, lead 23:53): một lúc chỉ một phép thử dùng bộ nhận dạng/giọng đọc, kể
+ *  cả khi có hai bản A2Activity (A06 23:30: nút 4 chạy chồng nút 2 → busy), và không chạy khi phiên A3 (PhienNghe)
+ *  đang giữ bộ nhận dạng. Manifest còn đặt launchMode singleTask. */
+private val khoaGiong = KhoaNhanDang.CHUNG
+
+// A2 (L-58, la-voice): màn hình thử nhận dạng/giọng đọc. Kết quả ghi vào thư mục riêng của app
+// (Android/data/vn.live.assistant/files/a2/out) để tools/a2-keo.sh kéo về bằng adb. Không mạng, không ghi âm micro.
+private val Nen = Color(0xFF101214)
+private val Chu = Color(0xFFE8EAED)
+private val Phu = Color(0xFFA3AAB4)
+private val Nhan = Color(0xFF7FD8CC)
+
+class A2Activity : ComponentActivity() {
+    private val nhatKy = mutableStateListOf<String>()
+    private val dangChay = mutableStateOf(false)
+    private val cauDangDoc = mutableStateOf<String?>(null)   // chế độ đọc trực tiếp: câu chủ dự án cần đọc to
+
+    private fun thuMuc(ten: String) = File(getExternalFilesDir(null), "a2/$ten").apply { mkdirs() }
+    private fun gio() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+
+    private fun luu(ten: String, kq: JSONObject): File {
+        kq.put("device", "${Build.MANUFACTURER} ${Build.MODEL}").put("android", Build.VERSION.RELEASE)
+            .put("api", Build.VERSION.SDK_INT)
+        return File(thuMuc("out"), "$ten-${gio()}.json").apply { writeText(kq.toString(1)) }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Thư mục do app tạo trước: thư mục adb shell tạo thì app không ghi được (lần chạy 22:41, FileNotFoundException)
+        thuMuc("in"); thuMuc("out")
+        // SpeechRecognizer yêu cầu RECORD_AUDIO kể cả khi đưa âm qua EXTRA_AUDIO_SOURCE; app không mở micro.
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 1)
+        }
+        setContent { ManHinh() }
+    }
+
+    @Composable
+    private fun ManHinh() {
+        val scope = rememberCoroutineScope()
+        fun chay(viec: suspend () -> Unit) {
+            if (dangChay.value) return
+            val toi = Any()
+            if (!khoaGiong.lay(toi)) {
+                nhatKy.add(if (khoaGiong.dangGiu is PhienNghe) "Phiên trợ lý đang nghe, dừng phiên rồi bấm lại."
+                           else "Đang có phép thử khác chạy, chờ xong rồi bấm lại.")
+                return
+            }
+            dangChay.value = true
+            scope.launch {
+                try { viec() } catch (e: Exception) { nhatKy.add("Lỗi: ${e.javaClass.simpleName}") }
+                dangChay.value = false
+                khoaGiong.tra(toi)
+            }
+        }
+        Column(
+            modifier = Modifier.fillMaxSize().background(Nen).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("A2 · thử giọng nói", color = Chu, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text("Máy: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+                color = Phu, fontSize = 14.sp)
+            Button(onClick = { chay {
+                val kq = kiemNhanDang(this@A2Activity)
+                val f = luu("nhan-dang", kq)
+                nhatKy.add("Nhận dạng trên máy: ${kq.optBoolean("is_on_device_recognition_available")}; " +
+                    "vi-VN đã cài: ${kq.optBoolean("vi_installed_on_device")} → ${f.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("1. Kiểm nhận dạng trên máy (vi-VN)")
+            }
+            Button(onClick = { chay {
+                val kq = taiGoiViet(this@A2Activity) { nhatKy.add(it) }
+                val f = luu("tai-goi", kq)
+                nhatKy.add("Tải gói vi-VN: ${kq.optString("result")} ${kq.optString("error")} → ${f.name}. Bấm lại nút 1 để kiểm.")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("1b. Tải gói nhận dạng vi-VN (cần xác nhận trên máy)")
+            }
+            Button(onClick = { chay {
+                val vao = thuMuc("in")
+                val ra = File(thuMuc("out"), "bo-cau-${gio()}.jsonl")
+                val (ok, tong) = chayBoCau(this@A2Activity, vao, ra, phanDoan = false) { nhatKy.add(it) }
+                nhatKy.add(if (tong == 0) "Chưa có file .pcm trong ${vao.path}: chạy tools/a2-day.sh"
+                    else "Bộ câu: $ok/$tong có chữ → ${ra.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("2. Chạy bộ câu mẫu (đưa file, không dùng micro)")
+            }
+            Button(onClick = { chay {
+                val vao = thuMuc("in")
+                val ra = File(thuMuc("out"), "bo-cau-phan-doan-${gio()}.jsonl")
+                val (ok, tong) = chayBoCau(this@A2Activity, vao, ra, phanDoan = true) { nhatKy.add(it) }
+                nhatKy.add("Bộ câu (phân đoạn): $ok/$tong có chữ → ${ra.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("2b. Bộ câu, chế độ phân đoạn (EXTRA_SEGMENTED_SESSION)")
+            }
+            Button(onClick = { chay {
+                val vao = thuMuc("in")
+                val ra = File(thuMuc("out"), "bo-cau-bias-${gio()}.jsonl")
+                val (ok, tong) = chayBoCau(this@A2Activity, vao, ra, bias = TU_BIAS) { nhatKy.add(it) }
+                nhatKy.add("Bộ câu (biasing ${TU_BIAS.size} từ): $ok/$tong có chữ → ${ra.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("2c. Bộ câu có biasing (từ hồ sơ Code + Chung)")
+            }
+            Button(onClick = { chay {
+                val kq = kiemGiongDoc(this@A2Activity) { nhatKy.add(it) }
+                val f = luu("giong-doc", kq)
+                nhatKy.add("Giọng vi-VN: ${kq.optJSONArray("voices_vi")?.length() ?: 0}; đã đo: " +
+                    "${kq.optJSONArray("timing")?.length() ?: 0} → ${f.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("3. Kiểm giọng đọc vi-VN (sẽ phát tiếng)")
+            }
+            Button(onClick = { chay {
+                val ra = File(thuMuc("out"), "truc-tiep-${gio()}.jsonl")
+                val n = docTrucTiep(this@A2Activity, ra, { cauDangDoc.value = it }) { nhatKy.add(it) }
+                nhatKy.add("Đọc trực tiếp: $n/${CAU_DOC.size} câu có chữ → ${ra.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("4. Đọc trực tiếp 5 câu (dùng micro, không lưu âm)")
+            }
+            cauDangDoc.value?.let { Text(it, color = Nhan, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
+            if (dangChay.value) Text("Đang chạy…", color = Nhan, fontSize = 14.sp)
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                for (dong in nhatKy) Text(dong, color = Chu, fontSize = 14.sp)
+            }
+        }
+    }
+}
