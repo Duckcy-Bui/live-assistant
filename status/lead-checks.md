@@ -829,3 +829,4 @@
 - 10-24 21:36:18 A3: cài bản sửa bafdefc APK a2ac5cdfe0dd7a00fb2f4d6a62bb1080ff484616f3ef7afc3a88f373503480df (QA 6a13bd6 ĐẠT), install -r giữ key + GO; pull lại sha khớp.
 - 10-24 21:43 A3 chạy được trên bafdefc: 7 lượt 28,46đ, shop khớp ±0,003%, compare BLOCKED vì 7>5 request (owner hỏi lại). Kết quả: bench/results/a3-run/a3-20261024-2114.
 - 10-24 21:44 A3 xong, owner rút A06; lead nhả máy, hết PC HOLD.
+- 10-24 22:12 terminal tắt ~21:5x (không reboot): khởi động lại 5 agent có cờ; brain/po/qa fork 01a16e78-10fb/-1101/-3c94 (sessions.json); rename la-lead. Còn: gộp ứng viên cand-d (T5.40, A4 params, shared_lock, QA reports) sau khi chạy lại test.
