@@ -313,12 +313,21 @@ async def start_usb_stt(cfg: VoiceConfig, port: int = DEFAULT_PORT, token_path: 
 
     server = _Server(uvicorn.Config(usb.app(), host=HOST, port=port, log_level='warning',
                                     lifespan='off', ws_max_size=MAX_BINARY + 1024))
-    task = asyncio.create_task(server.serve())
+    async def phuc_vu() -> None:
+        # uvicorn gọi sys.exit(...) khi khởi động lỗi (vd bind 8771 bận): SystemExit lọt khỏi task sẽ dừng cả event
+        # loop của máy chủ chính (review la-brain dd0aae3 P2-2). Đổi thành lỗi thường NGAY trong task.
+        try:
+            await server.serve()
+        except SystemExit as e:
+            raise RuntimeError(f'/stt dừng (uvicorn thoát {e.code})') from None
+
+    task = asyncio.create_task(phuc_vu())
     while not server.started and not task.done():
         await asyncio.sleep(0.01)
     if task.done():
-        task.result()                      # lỗi mở cổng (vd đang bị chiếm): ném ra
-        raise RuntimeError('/stt không mở được cổng')
+        loi = None if task.cancelled() else task.exception()
+        log.warning('/stt không mở được cổng %d (%s)', port, type(loi).__name__ if loi else 'thoát')
+        raise RuntimeError('/stt không mở được cổng') from None
     log.info('/stt sẵn sàng ở %s:%d', HOST, port)
 
     async def stop() -> None:

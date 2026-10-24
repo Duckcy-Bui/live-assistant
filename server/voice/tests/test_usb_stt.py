@@ -6,6 +6,7 @@ import logging
 import os
 import socket
 import stat
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -288,3 +289,47 @@ def test_chi_nghe_127_0_0_1(tmp_path):
             except (OSError, asyncio.TimeoutError):
                 return 'đóng'
     assert asyncio.run(go()) in (None, 'đóng')
+
+
+# ---------- review la-brain dd0aae3 P2-2: bind 8771 lỗi không được giết máy chủ chính ----------
+
+BIND_LOI = r'''
+import asyncio, sys
+from unittest.mock import AsyncMock, patch
+sys.path.insert(0, sys.argv[1])
+from server.voice import usb_stt as U
+from server.voice.config import VoiceConfig
+
+async def main_khac():                      # việc của máy chủ chính đang chạy song song
+    await asyncio.sleep(0.2)
+    print('MAIN_CON_SONG', flush=True)
+
+async def run():
+    loop = asyncio.get_running_loop()
+    viec = asyncio.create_task(main_khac())
+    with patch.object(U, 'ensure_token', return_value='fixture-khong-bi-mat-0123456789012345'), \
+         patch.object(U, 'load_prompts', return_value=({'chung': 'x'}, 'chung')), \
+         patch.object(loop, 'create_server', AsyncMock(side_effect=OSError(98, 'fixture cổng bận'))):
+        try:
+            await U.start_usb_stt(VoiceConfig(), port=8771)
+            print('KHONG_LOI', flush=True)
+        except Exception as e:              # lỗi thường: hook của máy chủ bắt được
+            print('LOI', type(e).__name__, flush=True)
+    await viec
+    print('MAIN_XONG', flush=True)
+
+asyncio.run(run())
+'''
+
+
+def test_bind_loi_la_loi_thuong_may_chu_chinh_song(tmp_path):
+    """Không mở cổng thật: loop.create_server bị patch ném OSError 98 (như probe stt_hook_bind_failure_probe.py)."""
+    import subprocess
+    import sys
+    p = tmp_path / 'bind_loi.py'
+    p.write_text(BIND_LOI, encoding='utf-8')
+    r = subprocess.run([sys.executable, str(p), str(Path(__file__).resolve().parents[3])], capture_output=True,
+                       text=True, timeout=20)
+    assert r.returncode == 0, f'tiến trình thoát {r.returncode} (SystemExit lọt ra ngoài task)'
+    assert r.stdout.split('\n')[:3] == ['LOI RuntimeError', 'MAIN_CON_SONG', 'MAIN_XONG']
+    assert 'fixture-khong-bi-mat' not in r.stdout + r.stderr
