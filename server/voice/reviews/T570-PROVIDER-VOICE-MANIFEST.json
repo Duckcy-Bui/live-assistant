@@ -1,0 +1,31 @@
+{
+  "candidate": "e8564258830563b5f917053e4fa25f943f236a02",
+  "base": "a1e4d893a17edffef05f9a3980fdaffa681c8f58",
+  "verdict": "DAT_SOURCE_CPU_VOICE_TTS_SCOPE",
+  "sha256": {
+    "server/brain/t570_binding.py": "ce38be1606e4fa74e79850d53dd811d0d9c09382954affda593567689b3465c1",
+    "server/brain/t570_provider_policy.py": "31c3bc4ca2dbd91e1b236d477037078e80d12baaab3cd07a708a15cefd251024",
+    "server/brain/runner_t570.py": "71fc60195d4a35a320cf4d9c20d5f8637560a8a3bd59123147c4b03f7654301f",
+    "server/brain/t570_entrypoint.py": "b99d23783de84ab635d554d7b037fb71945f68eb176e29cd0fc992d9476645c1",
+    "server/brain/t570_plan.py": "f6aff4656e78aeda403a401615c587ae0198957959cee288b67babaa803a9ad5",
+    "server/voice/spike/t570_readiness_cpu.py": "f81d68d9faf50fc2204504c2683ee95da3d6ad020c292302e1064900f48f221f",
+    "server/voice/reviews/test_t570_provider_voice_review.py": "6b0f9216031914e08a24058f383f6f2be25afb460c94369f4701ac8e047f6aa3",
+    "server/voice/reviews/check_t570_provider_voice.py": "b3454911226e738bebb1af4c880c66e6a81f9846789cf0a9c6454c774e6c3940",
+    "server/voice/reviews/T570-PROVIDER-VOICE-EVIDENCE.json": "21928f590318ae07bf654faa7069c3513963f373577bcc3f62b6ad7b13cc2685",
+    "server/voice/reviews/T570-PROVIDER-VOICE-FOCUSED-AUDIT.json": "6c0c8a7a5d49e61578881e20b160d0cae97de03f2a60207359dadf20118d57c1"
+  },
+  "focused": {
+    "passed": 66,
+    "subtests_passed": 48,
+    "seconds": 20.21,
+    "blocked_attempts": []
+  },
+  "independent": {
+    "passed": 20,
+    "subtests_passed": 21,
+    "new_probes": 5,
+    "seconds": 5.19,
+    "blocked_attempts": []
+  },
+  "runtime": "not_run"
+}

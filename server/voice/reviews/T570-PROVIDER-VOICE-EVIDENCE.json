@@ -1,0 +1,105 @@
+{
+  "candidate": "e8564258830563b5f917053e4fa25f943f236a02",
+  "exit_code": 0,
+  "elapsed_s": 5.306,
+  "blocked_attempts": [],
+  "probes": {
+    "ack_pending": {
+      "first_drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": true,
+        "draft_pending": true,
+        "voice_pending": true
+      },
+      "sticky_reason": "drain_deadline"
+    },
+    "final_audio": {
+      "reason": "final_audio_timeout",
+      "clean": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "events": [],
+      "voice_state": "idle"
+    },
+    "late_usage": {
+      "clean": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "provider_calls": 1,
+      "pcm_chunks": 0,
+      "voice_state": "idle",
+      "ledger": {
+        "c2e4c762-229d-49e6-a2bc-5e405d885b55": {
+          "vnd": "0.48750",
+          "status": "estimated",
+          "provider": null,
+          "model": null
+        }
+      },
+      "failure_events": [
+        {
+          "pair": 1,
+          "case_id": "D02",
+          "arm": "A",
+          "session_id": "voice-late",
+          "turn": 1,
+          "reason": "first_text_timeout"
+        }
+      ]
+    },
+    "late_fallback": {
+      "reason": "tts_measurement_invalid",
+      "tts_events": [
+        {
+          "pair": 1,
+          "case_id": "D02",
+          "arm": "A",
+          "session_id": "voice-late-fallback",
+          "turn": 1,
+          "engine": "piper",
+          "reason": "provider_fallback",
+          "request_id": "fixture-late"
+        },
+        {
+          "pair": 1,
+          "case_id": "D02",
+          "arm": "A",
+          "session_id": "voice-late-fallback",
+          "turn": null,
+          "engine": "piper",
+          "reason": "tts_fallback_local",
+          "request_id": null
+        }
+      ],
+      "calls": 1
+    },
+    "third_failure": {
+      "reason": "provider_error_limit",
+      "provider_calls": 3,
+      "fourth_selected": false
+    }
+  },
+  "source_sha256": {
+    "server/brain/t570_binding.py": "ce38be1606e4fa74e79850d53dd811d0d9c09382954affda593567689b3465c1",
+    "server/brain/t570_provider_policy.py": "31c3bc4ca2dbd91e1b236d477037078e80d12baaab3cd07a708a15cefd251024",
+    "server/brain/runner_t570.py": "71fc60195d4a35a320cf4d9c20d5f8637560a8a3bd59123147c4b03f7654301f",
+    "server/voice/session.py": "182c5bd575d212026ecf1fe9a2ad9b41eef4b9b2af1be47af87f818b8628d988",
+    "server/voice/speaker.py": "b0365b5ab764d89b2f84ad936aec77c18ad4077770f15bdef408211c44e065bf",
+    "server/voice/reviews/test_t570_provider_voice_review.py": "6b0f9216031914e08a24058f383f6f2be25afb460c94369f4701ac8e047f6aa3"
+  }
+}

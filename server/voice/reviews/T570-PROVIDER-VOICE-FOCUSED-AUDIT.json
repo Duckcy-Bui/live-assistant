@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 20.322,
+  "blocked_attempts": [],
+  "HTTP_real": 0,
+  "key_real": 0,
+  "mode": "CPU fake ports; main data and key and socket guarded"
+}
