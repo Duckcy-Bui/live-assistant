@@ -113,6 +113,29 @@ class TtsConfig:
 
 
 @dataclass
+class CableRecordingConfig:
+    """Q6: chỉ bài thử /stt có marker/case_id, không tự bật khi có code."""
+    enabled: bool = False
+    owner_q6_approved: bool = False
+    directory: str = ''             # để trống: không truy cập ổ đĩa; lead đặt đường dẫn tuyệt đối sau Q6
+    retention_days: int = 7
+
+    def __post_init__(self):
+        if type(self.enabled) is not bool or type(self.owner_q6_approved) is not bool:
+            raise VoiceConfigError('cable_recording: enabled/owner_q6_approved phải là bool')
+        if type(self.retention_days) is not int or not 1 <= self.retention_days <= 7:
+            raise VoiceConfigError('cable_recording: retention_days phải là số nguyên 1..7')
+        if not isinstance(self.directory, str) or self.directory and not Path(self.directory).is_absolute():
+            raise VoiceConfigError('cable_recording: directory phải trống hoặc đường dẫn tuyệt đối')
+        if self.enabled and self.owner_q6_approved and not self.directory:
+            raise VoiceConfigError('cable_recording: phải đặt directory khi bật sau Q6')
+
+    @property
+    def active(self) -> bool:
+        return self.enabled and self.owner_q6_approved
+
+
+@dataclass
 class VoiceConfig:
     half_duplex: bool = True   # mặc định GĐ2 khi dùng loa (docs/spike/voice.md mục 4); tai nghe thì đặt False
     # GĐ3 (docs/spike/full-duplex-plan.md): full-duplex = half_duplex False. Cờ đo: ghi xác suất VAD từng khối
@@ -137,6 +160,8 @@ class VoiceConfig:
         fallback=TtsConfig(fallback=TtsConfig(engine='piper', model='vi_VN-vais1000-medium', voice='',
                                               instructions=''))))
 
+    cable_recording: CableRecordingConfig = field(default_factory=CableRecordingConfig)
+
     def _apply_fixture_dir(self) -> None:
         if self.tts_fixture_dir:
             for c in tts_chain(self.tts):
@@ -157,7 +182,8 @@ class VoiceConfig:
                   commit_words=tuple(d.get('commit_words', ('xong', 'hết'))),
                   max_partials_per_turn=d.get('max_partials_per_turn', 4),
                   commit_reuse_tail_voice_ms=d.get('commit_reuse_tail_voice_ms', 0),
-                  vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')))
+                  vad=pick(VadConfig, d.get('vad')), stt=pick(SttConfig, d.get('stt')),
+                  cable_recording=pick(CableRecordingConfig, d.get('cable_recording')))
         if 'tts' in d:
             cfg.tts = TtsConfig.from_dict(d['tts'])
         cfg._apply_fixture_dir()

@@ -11,6 +11,13 @@ max_turn_s = 0                   # L-25: 0 = không giới hạn thời gian nó
 log_text = false                 # không ghi chữ người dùng vào trace
 # vad_trace_path = "data/traces/vad.jsonl"   # chỉ bật khi đo GĐ3 (chỉ có số, không audio, không chữ)
 
+# Candidate Q6: chỉ lead bật sau owner đồng ý; Android còn cần record_test/case_id.
+[voice.cable_recording]
+enabled = false
+owner_q6_approved = false
+directory = ""                   # đường dẫn tuyệt đối, ví dụ /home/duckcy/.local/share/live-assistant/cap-audio
+retention_days = 7                # 1..7, xoá ngay khi phân tích thành công
+
 [voice.vad]
 threshold = 0.5
 neg_threshold = 0.35

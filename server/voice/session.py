@@ -73,8 +73,10 @@ def _open_trace(path: str):
 class VoiceSession:
     def __init__(self, cfg: VoiceConfig, emit: Emit, send_audio: Callable[[AudioOut], Awaitable[None]],
                  send_control: Emit, *, stt: Stt | None = None, engine: TtsEngine | None = None,
-                 budget: BudgetGate | None = None, next_turn: Callable[[], int] | None = None):
+                 budget: BudgetGate | None = None, next_turn: Callable[[], int] | None = None,
+                 record_utterance: Callable | None = None):
         self.cfg = cfg
+        self.record_utterance = record_utterance  # Q6: /stt test-only, mặc định None
         self.emit, self.send_audio, self.send_control = emit, send_audio, send_control
         self.stt = stt or Stt(cfg.stt)
         self.engine = engine or make_engine(cfg.tts)
@@ -514,6 +516,7 @@ class VoiceSession:
                      result: SttResult | None = None) -> None:
         """Chốt lượt. by: 'silence' (hết end_of_turn_silence_ms) | 'key' (phím trên trang) | 'voice_word' | 'max_len'."""
         utt_id = self.utt_id
+        record_turn = self.utt_turn
         last_voice = ev.last_voice_ms if ev.last_voice_ms is not None else ev.t_audio_ms
         speech_end_ms = self._t_ms_at(self.vad_offset + last_voice * SR // 1000)   # L-01: khung có giọng cuối
         turn_final_ms = self._t_ms_at(end_sample)                                   # L-21: mốc tính độ trễ
@@ -569,6 +572,14 @@ class VoiceSession:
         self._trace_mark('utterance', utt_id=utt_id, turn=self.utt_turn, speech_start_ms=self.utt_start_ms,
                          rejected=r.rejected, commit_by=by, stt_source=source, stt_wait_ms=base['stt_wait_ms'],
                          stt_early_busy_at_commit=early_busy, voice_after_pause_ms=ev.voice_after_pause_ms, **({'text': r.text} if self.cfg.log_text and not r.rejected else {}))
+        if self.record_utterance is not None:
+            try:
+                await self.record_utterance(ev.audio, {
+                    'turn': record_turn, 'commit_by': by, 'stt_source': source, 'reason': r.rejected,
+                    'stt_audio_ms': r.audio_ms, 'avg_logprob': r.avg_logprob,
+                    'no_speech_prob': r.no_speech_prob, 'compression_ratio': r.compression_ratio})
+            except Exception:  # ghi âm đo hỏng không được chặn STT/wire; không log text/lỗi gốc
+                log.warning('cap_recording_write_failed')
         if r.rejected:
             if self.state == 'user_speaking':
                 self._set_state('idle')

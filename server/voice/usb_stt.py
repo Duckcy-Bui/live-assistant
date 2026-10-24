@@ -30,6 +30,7 @@ from starlette.applications import Starlette
 from starlette.routing import WebSocketRoute
 from starlette.websockets import WebSocket, WebSocketDisconnect, WebSocketState
 
+from .cap_audio import CableRecorder, CASE, digest, settings
 from .config import VoiceConfig
 from .session import VoiceSession
 from .stt import Stt
@@ -131,6 +132,7 @@ class UsbStt:
         self.stt_factory = stt_factory or (lambda c: Stt(c.stt))
         self.clock, self.idle_s = clock, idle_s
         self.busy = False
+        self.recorder = CableRecorder(cfg.cable_recording)
 
     def app(self) -> Starlette:
         return Starlette(routes=[WebSocketRoute('/stt', self.handle)])
@@ -164,6 +166,11 @@ class _Phien:
         self.mau_cua_so = 0                           # tổng mẫu trong cửa sổ (cộng dồn, không cộng lại cả deque)
         self.so_luot = 0
         self.mau = 0
+        self.record_test = False
+        self.case_id = None
+        self.profile = owner.default_profile
+        self.recorded_cases = set()
+        self.record_context = {}
 
     async def gui(self, m: dict) -> None:
         async with self.lock:
@@ -177,6 +184,12 @@ class _Phien:
     async def emit(self, ev: dict) -> None:
         t, turn = ev.get('type'), ev.get('turn')
         if t == 'user.speech_start':
+            if (self.record_test and self.o.cfg.cable_recording.active and isinstance(self.case_id, str)
+                    and CASE.fullmatch(self.case_id)):
+                self.record_context[turn] = (self.case_id, self.profile, digest(self.voice.prompt),
+                                             digest(settings(self.voice.stt.cfg)))
+                while len(self.record_context) > 32:
+                    self.record_context.pop(next(iter(self.record_context)))
             await self.gui({'type': 'speech', 'turn': turn})
         elif t == 'user.transcript_preview':
             await self.gui({'type': 'partial', 'turn': turn, 'text': ev.get('text', '')})
@@ -200,6 +213,18 @@ class _Phien:
             await self.gui({'type': 'notice', 'code': ev['code']})
         elif t == 'voice.error' and ev.get('code') in ('stt_unavailable', 'vad_reset'):
             await self.gui({'type': 'notice', 'code': ev['code']})
+
+    async def record_utterance(self, audio, meta):
+        context = self.record_context.pop(meta.get('turn'), None)
+        if (not context or not self.record_test or not self.o.cfg.cable_recording.active
+                or not self.voice.listening):
+            return
+        case, profile, prompt_hash, settings_hash = context
+        if case in self.recorded_cases or len(self.recorded_cases) >= 30:
+            return
+        self.recorded_cases.add(case)
+        await self.o.recorder.save(audio, {**meta, 'case_id': case, 'profile': profile,
+            'prompt_sha256': prompt_hash, 'settings_sha256': settings_hash})
 
     async def _noop(self, *_a) -> None:
         return None
@@ -248,11 +273,15 @@ class _Phien:
             log.warning('/stt: không có STT (%s)', type(e).__name__)
             await self.dong(CLOSE_STT, 'stt_unavailable')
             return
-        self.voice = VoiceSession(self.o.cfg, self.emit, self._noop, self._noop, stt=stt, engine=_NoTts())
+        self.record_test = hello.get('record_test') is True
+        self.voice = VoiceSession(self.o.cfg, self.emit, self._noop, self._noop, stt=stt, engine=_NoTts(),
+                                  record_utterance=self.record_utterance if self.record_test and self.o.cfg.cable_recording.active else None)
         self.doi_ho_so(hello.get('profile'))
         await self.gui({'type': 'ready', 'proto': PROTO, 'model': self.o.cfg.stt.model,
                         'silence_ms': self.o.cfg.end_of_turn_silence_ms,
-                        'commit_words': list(self.o.cfg.commit_words)})
+                        'commit_words': list(self.o.cfg.commit_words),
+                        **({'record_test': self.o.cfg.cable_recording.active and self.o.recorder.store is not None}
+                           if self.record_test else {})})
         while True:
             msg = await self.nhan()
             if msg is None or msg.get('type') == 'websocket.disconnect':
@@ -276,6 +305,8 @@ class _Phien:
                 await self.voice.commit('key')
             elif t == 'profile':
                 self.doi_ho_so(m.get('profile'))
+                case = m.get('case_id')
+                self.case_id = case if isinstance(case, str) and CASE.fullmatch(case) else None
             elif t == 'ping':
                 pass                                      # giữ kết nối khi điện thoại không gửi âm (trợ lý đang đọc)
             elif t == 'bye':
@@ -287,6 +318,7 @@ class _Phien:
 
     def doi_ho_so(self, ho_so: Any) -> None:
         ten = ho_so if isinstance(ho_so, str) and ho_so in self.o.prompts else self.o.default_profile
+        self.profile = ten
         self.voice.set_stt_prompt(self.o.prompts.get(ten))
 
 
@@ -310,6 +342,7 @@ async def start_usb_stt(cfg: VoiceConfig, port: int = DEFAULT_PORT, token_path: 
     token = ensure_token(token_path)
     prompts, default = load_prompts(manifest)
     usb = UsbStt(cfg, token=token, port=port, prompts=prompts, default_profile=default, **kw)
+    await usb.recorder.start()
     class _Server(uvicorn.Server):
         # Server thứ hai trong cùng tiến trình: không giành SIGINT/SIGTERM của máy chủ chính; dừng bằng stop().
         @contextlib.contextmanager
@@ -331,12 +364,16 @@ async def start_usb_stt(cfg: VoiceConfig, port: int = DEFAULT_PORT, token_path: 
         await asyncio.sleep(0.01)
     if task.done():
         loi = None if task.cancelled() else task.exception()
+        await usb.recorder.close()
         log.warning('/stt không mở được cổng %d (%s)', port, type(loi).__name__ if loi else 'thoát')
         raise RuntimeError('/stt không mở được cổng') from None
     log.info('/stt sẵn sàng ở %s:%d', HOST, port)
 
     async def stop() -> None:
         server.should_exit = True
-        with contextlib.suppress(Exception):
-            await asyncio.wait_for(task, timeout=5)
+        try:
+            with contextlib.suppress(Exception):
+                await asyncio.wait_for(task, timeout=5)
+        finally:
+            await usb.recorder.close()
     return stop
