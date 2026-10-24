@@ -396,3 +396,19 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         speech.cancel=recording_cancel
         await self.brain._cancel('final_audio_timeout')
         self.assertEqual(reasons[0],'final_audio_timeout')
+
+    async def test_final_stt_metadata_survives_draft_promotion(self):
+        p=self.partial();await self.brain.on_voice_event(p);await self.draft_ready()
+        metadata=dict(stt_source='early',stt_wait_ms=17.25,
+            stt_early_busy_at_commit=True,voice_after_pause_ms=0)
+        await self.final({**p,**metadata})
+        done=next(m for m in self.ctx.messages if m['type']=='assistant_done')
+        self.assertEqual({k:done['timing'][k] for k in metadata},metadata)
+        self.assertEqual(self.provider.calls,1)
+
+    async def test_text_input_has_null_stt_not_fabricated_zero(self):
+        from server.brain.stt_metadata import FIELDS
+        await self.brain.on_client({'type':'text_in','text':'Câu mẫu.'})
+        await self.brain.draft.task
+        done=next(m for m in self.ctx.messages if m['type']=='assistant_done')
+        self.assertEqual({k:done['timing'][k] for k in FIELDS},{k:None for k in FIELDS})

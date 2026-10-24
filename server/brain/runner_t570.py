@@ -226,6 +226,9 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         report['stop_reason'] = budget.reason
         report['ledger_requests'] = budget.ledger.cost_snapshot(budget.owners)['requests']
         binding = getattr(driver, 'binding', None)
+        measurements = getattr(binding, 'stt_measurements', None)
+        if measurements is not None: measurements.update_report(report)
+        else: report['stt_measurements'] = []
         report['attempt_trace'] = getattr(binding, 'events', [])
         report['request_payloads'] = getattr(binding, 'payloads', [])
         report['readiness_checks'] = getattr(binding, 'readiness_checks', [])

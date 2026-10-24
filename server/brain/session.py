@@ -15,6 +15,7 @@ from .memory import MemoryController
 from .providers import ProviderError
 from .model_catalog import fallback_catalog_row
 from .drain_summary import DrainSummary
+from .stt_metadata import stt_metadata
 
 
 def normalized(text):
@@ -535,6 +536,7 @@ class BrainSession(CommandRuntime):
             timing = dict(getattr(d.speech, 'timing', {}))
             timing.update({k: d.event.get(k) for k in ('speech_end_ms', 'turn_final_ms', 'stt_done_ms')})
             timing['llm_first_text_ms'] = d.first_text_ms
+            timing.update(stt_metadata(d.event))
             await self.ctx.send({'type': 'assistant_done', 'turn': d.event['turn'], 'text': spoken,
                                  'model': d.result.model if d.result else None, 'with_frame': d.image is not None,
                                  'interrupted': interrupted, 'timing': timing,

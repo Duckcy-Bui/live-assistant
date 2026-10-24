@@ -1,5 +1,6 @@
 """T5.70: AppSession/brain/voice/speaker thật, provider + TTS giả; không socket/model."""
 import asyncio
+import time
 from dataclasses import fields
 from pathlib import Path
 from types import SimpleNamespace
@@ -69,12 +70,22 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
                             pcm.append(data)
                     session.conn=Conn()
                     try:
-                        await session.brain.on_client(dict(type='text_in',text='fixture'))
+                        metadata=dict(stt_source='early' if arm=='A' else 'full',
+                            stt_wait_ms=12.5 if arm=='A' else 500.0,
+                            stt_early_busy_at_commit=arm=='A',voice_after_pause_ms=0 if arm=='A' else None)
+                        await session.voice._emit(dict(type='user.utterance',utt_id='u-'+arm,turn=1,
+                            text='fixture',turn_final_ms=time.time()*1000,stt_done_ms=time.time()*1000,
+                            profile_epoch=session.voice.session.epoch,**metadata))
                         await asyncio.wait_for(session.brain.draft.task,2)
                         if tasks: await asyncio.gather(*tasks)
                         self.assertTrue(drain_clean(await binding.drain(timeout_s=1)))
                         done=next(m for m in messages if m['type']=='assistant_done')
                         self.assertEqual(done['seg_status'],['played'])
+                        self.assertEqual({k:done['timing'][k] for k in metadata},metadata)
+                        report=dict(results=[dict(session_id=session.id,turn=done['turn'])])
+                        binding.stt_measurements.update_report(report)
+                        self.assertEqual(report['results'][0]['stt_metadata'],metadata)
+                        self.assertEqual(report['results'][0]['stt_metadata_status'],'matched')
                         self.assertTrue(pcm)
                         self.assertTrue(any(e['ev']=='delta' for e in collector.rows))
                         sid=next(e['stream_id'] for e in collector.rows if e['ev']=='delta')
@@ -95,3 +106,8 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual({p['attempt_id'] for p in binding.payloads},binding.starts)
             self.assertNotIn('prompt',a)
             self.assertNotIn('system',a)
+            old=binding.sessions[0][1]
+            await old.hooks.emit(dict(type='user.utterance_rejected',turn=99,stt_source='full',text='secret'))
+            late=binding.stt_measurements.rows[-1]
+            self.assertEqual((late['arm'],late['session_id'],late['turn']),('A','fixture-A',99))
+            self.assertNotIn('secret',str(binding.stt_measurements.rows))

@@ -6,6 +6,7 @@ from .runtime import RuntimeFactory
 from .t570_plan import require_voice_hooks
 from .t570_plan import canonical, digest
 from .t570_tts_guard import TtsMeasurementGuard
+from .stt_metadata import SttMeasurements
 
 
 class RuntimeBinding:
@@ -20,6 +21,7 @@ class RuntimeBinding:
         self.gaps = []
         self.readiness_checks = []
         self.tts_guard = TtsMeasurementGuard(budget)
+        self.stt_measurements = SttMeasurements()
         self.voice_origins = {}
         self.sessions, self.speeches, self.events = [], {}, []
         self.payloads = []
@@ -80,6 +82,7 @@ class RuntimeBinding:
             self.last_activity_mono = asyncio.get_running_loop().time()
             # Trước app lọc event khi phiên đã dừng: tiền/notice muộn vẫn được nhìn thấy.
             self.tts_guard.observe(event, origin)
+            self.stt_measurements.observe(event, origin)
             await old_emit(event)
         owned_hooks = copy(hooks)
         owned_hooks.emit = emit
