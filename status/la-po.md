@@ -702,3 +702,5 @@
 - 2026-10-24T22:57:32+07:00 — BẮT ĐẦU lead22:57: khung báo cáo sáng25/10,≤40dòng, sourcelead-checks; phần đêm để lead điền, không gửi owner/không chạy live.
 
 - 2026-10-24T22:59:04+07:00 — XONG status/morning-report-20261025.md cây chính,30 dòng, không commit. Đủ tối24/10: A3 L-62/7request28,46đ/compareBLOCKED; ảnhA4 15/15; cáp12,1% chưa đạt≤10%; GUID/bắt tay; maina4a32632/997188a; voice/frontend chuyểnCodex. Bảng đêm W19/từ kỹ thuật/GPU/cache/A-B/tiền để trống. Mục owner A4/A06,đọc30cáp,câu hỏi25/10. KiểmNFC/30dòng/bảng/link; không test/API/GET/key/adb/GPU. Chưa gửi owner; chưa chèn tin Herdr vì ô nhập lead đang có chữ, giữ báo cáo để lead dùng.
+
+- 2026-10-24T23:04:32+07:00 — BẮT ĐẦU lead23:03 + đề xuất frontend23:01: thêm Q6 xin phép ghi âm30câu cáp chỉ laptop/quyền600/xóa≤7ngày (chưa duyệt), cập nhật cap-guide từ main61aab39e theo kết quả cáp và mã rejected. Chỉ docs, không API/GPU/adb/ghi âm. Q6 đã thêm, file20dòng.

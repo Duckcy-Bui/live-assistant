@@ -444,3 +444,4 @@
 22:47 CHECKPOINT chuyển Codex: worktree sạch, không WIP; la-voice HEAD 6948d3eb; W19 + review 997188ae dở, xem status/continuity-la-voice-20261024.md
 2026-10-24T22:54:11+07:00 — SẴN SÀNG Codex thay phiên 22:47; bắt đầu W19: log rejected không chữ + A/B câu tổng hợp, sau đó tải lệch 1 s shared_lock. Lead 22:54 đồng ý; GPU chờ báo code/test sẵn; BaiDocCap do frontend.
 2026-10-24T23:02:01+07:00 — Xong code chẩn đoán74de9c65+harnessc46da053, CPU556+4PASS; reviewfrontend6f08bc8c ĐẠT14Python+7JVM, reportac15ca76. GPU mục3 đang chạy theo GO22:59 tới23:45, chưa chạy mục4.
+2026-10-24T23:04:06+07:00 — Mục3 XONG 240/240 GPU, JSON sha 753435fba067fdc2b3dde7014399f1dd3f8ce6706ff6297ebf5b348dd9d30506, current WER35/758, hotwords34/758, short40/758, short_hotwords38/758, rejected0, 6 từ kỹ thuật 0/2 sai. GPU thoát0/không compute/60MiB. Lead23:03 giữ prompt/cờ; GO mục4 đến23:50 trên26c82ea0, bắt đầu arm tắt.
