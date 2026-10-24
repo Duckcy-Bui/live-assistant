@@ -82,7 +82,9 @@ def history_interval(config, profile, has_prelude):
         session.history=[dict(profile=profile.id,role='user',text=PREVIOUS_QUESTION),
                          dict(profile=profile.id,role='assistant',text=answer)]
         return session._context(profile)
-    minimum=select('')
+    # _context drops the entire pair if the assistant answer exceeds its cap.
+    # Empty retained history is therefore the global lower bound.
+    minimum=[]
     n=config.session_policy.max_context_chars-len(PREVIOUS_QUESTION)
     maximum=select('\U0001f600'*max(0,n))
     return minimum,maximum

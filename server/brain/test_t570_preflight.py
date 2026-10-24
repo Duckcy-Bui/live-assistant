@@ -74,12 +74,18 @@ def test_history_utf8_bound_covers_actual_context_not_tokenizer_guess(inputs):
     cfg,_,cats=inputs;profile=cats['A'].get('chung')
     low,high=history_interval(cfg,profile,True)
     s=BrainSession.__new__(BrainSession);s.policy=cfg.session_policy
+    assert low == []
+    lower=request_input_bound('question',profile.system_prompt,None,low)
     upper=request_input_bound('question',profile.system_prompt,None,high)
     rng=random.Random(570)
     for n in [0,1,239,240,11976,12000,12001]+[rng.randrange(12002) for _ in range(50)]:
         s.history=[dict(profile=profile.id,role='user',text=PREVIOUS_QUESTION),
                    dict(profile=profile.id,role='assistant',text='\U0001f600'*n)]
-        assert request_input_bound('question',profile.system_prompt,None,s._context(profile))<=upper
+        actual=s._context(profile)
+        assert lower<=request_input_bound('question',profile.system_prompt,None,actual)<=upper
+        if n>cfg.session_policy.max_context_chars:
+            assert actual==[]
+            assert request_input_bound('question',profile.system_prompt,None,actual)==lower
 
 
 def test_price_change_changes_reserve_and_pin_and_invalid_price_fails(inputs):
