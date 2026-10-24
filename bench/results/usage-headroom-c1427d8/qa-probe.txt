@@ -1,0 +1,87 @@
+test_below_baseline_saved_before_error (__main__.Headroom.test_below_baseline_saved_before_error) ... ok
+test_observed_cap_cannot_reopen (__main__.Headroom.test_observed_cap_cannot_reopen) ... ok
+test_old_estimated_final_after_new_request (__main__.Headroom.test_old_estimated_final_after_new_request) ... FAIL
+test_old_estimated_final_before_new_request (__main__.Headroom.test_old_estimated_final_before_new_request) ... FAIL
+test_repeated_lower_usage_does_not_absorb_new_request (__main__.Headroom.test_repeated_lower_usage_does_not_absorb_new_request) ... ok
+test_unknown_remains_full_reserve_and_blocks (__main__.Headroom.test_unknown_remains_full_reserve_and_blocks) ... ok
+
+======================================================================
+FAIL: test_old_estimated_final_after_new_request (__main__.Headroom.test_old_estimated_final_after_new_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py", line 59, in test_old_estimated_final_after_new_request
+    async def test_old_estimated_final_after_new_request(self):await self.estimated_transition(True)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py", line 56, in estimated_transition
+    self.assertEqual(after,before,'Checkpoint không được làm mất headroom đã tính')
+AssertionError: Decimal('30') != Decimal('50') : Checkpoint không được làm mất headroom đã tính
+
+======================================================================
+FAIL: test_old_estimated_final_before_new_request (__main__.Headroom.test_old_estimated_final_before_new_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py", line 58, in test_old_estimated_final_before_new_request
+    async def test_old_estimated_final_before_new_request(self):await self.estimated_transition(False)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py", line 56, in estimated_transition
+    self.assertEqual(after,before,'Checkpoint không được làm mất headroom đã tính')
+AssertionError: Decimal('30') != Decimal('50') : Checkpoint không được làm mất headroom đã tính
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.235s
+
+FAILED (failures=2)
+{
+  "revision": "c1427d8224807239e5b48362d0acae960dca49d9",
+  "tests": 6,
+  "failures": 2,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "estimated_final_True": {
+      "before": "50",
+      "after": "30",
+      "admitted30": true,
+      "ledger": 55.0,
+      "billing": "not_measured"
+    },
+    "estimated_final_False": {
+      "before": "50",
+      "after": "30",
+      "admitted30": true,
+      "ledger": 55.0,
+      "billing": "not_measured"
+    },
+    "repeated": [
+      "50",
+      "50",
+      "50",
+      "50",
+      "50"
+    ]
+  }
+}

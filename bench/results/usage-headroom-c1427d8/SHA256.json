@@ -1,0 +1,5 @@
+{
+  "bench/results/usage-headroom-c1427d8/evidence.json": "26e6507910f913eb8886be2773716f2f7596e615a09c10c40d7c928bcd721d54",
+  "bench/results/usage-headroom-c1427d8/qa-probe.txt": "2a66d2ee0f17cfd1e26bf04f43f71157782aac9315b078b845f4f09d1603fb57",
+  "tests/fixtures/usage-headroom-review/qa_headroom.py": "c4827da882d05e6f57eeadb302801fcd066971a4843434c7042d0cf60ee1c254"
+}

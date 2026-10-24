@@ -1,0 +1,30 @@
+{
+  "revision": "c1427d8224807239e5b48362d0acae960dca49d9",
+  "tests": 6,
+  "failures": 2,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "estimated_final_True": {
+      "before": "50",
+      "after": "30",
+      "admitted30": true,
+      "ledger": 55.0,
+      "billing": "not_measured"
+    },
+    "estimated_final_False": {
+      "before": "50",
+      "after": "30",
+      "admitted30": true,
+      "ledger": 55.0,
+      "billing": "not_measured"
+    },
+    "repeated": [
+      "50",
+      "50",
+      "50",
+      "50",
+      "50"
+    ]
+  }
+}
