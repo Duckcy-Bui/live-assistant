@@ -628,3 +628,13 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 - 2026-10-25T02:13:48+07:00 Hash report/checker/evidence: c6c2dd182a5eebc538c1e301dba59e859df2edb5 (đã git rev-parse); đã gửi lead qua Herdr. Own tracked tree sạch, giữ nguyên .b/.scratch/.t/.tmp; chờ, HOLD GPU/key/API.
 
 - 2026-10-25T02:31:46+07:00 START review e856425 provider policy theo lead02:31; source+CPUfake, không API/GPU/key. Soi dedup sid/turn,3lỗi,warmup/prelude,drain/usage,guard không nới. Own branch la-qa-t570-provider-e856425, detached .scratch/t570-provider-e856425; không sửa peerproduction/main.
+
+- 2026-10-25T02:36:38+07:00 BLOCKED review e856425: P2 warmup provider+ACK/connection_closed mở thêm1paidfixturecall; QA8probe6PASS2FAIL2,88s/audit[]; focused66PASS48sub22,04s/audit[]. Đã báo lead/brain, brain đangfix chưahash. Report bench/T5.70-PROVIDER-POLICY-REVIEW.md. Ca cap QA expectation cũ sai đãsửa2reserve/settle1→next31 chặnexperiment_cap,2drivercall/1row;khôngproductiontiền. Lần đầuQAfixturepathquádài/auditdirfd/pytestconfig sai khôngtínhcandidatefail;logs giữminhbạch. Chờhashfix,khôngAPI/GPU/key.
+
+- 2026-10-25T02:36:52+07:00 Review initial commit e58b836bb6b212e99f8c05b64d27a190d2f45f57 (git rev-parse), đã gửi lead/brain. Chờ ownerhashfix; chưaĐẠTtoànnhánh/khôngGO. MọitestQAđãexit,khôngmodel/network/key/GPU.
+
+- 2026-10-25T02:38:07+07:00 START recheck ad632635 sau e856425; theo lead02:37 chạy8probe nguyên e58b836+focused. Own checkout /tmp/laqa-t570-ad63263,khôngpeer/main code/API/GPU/key.
+
+- 2026-10-25T02:39:07+07:00 DONE recheck ad632635+e856425 ĐẠT source/CPU:8probe nguyên e58b836 SHA cb7bc611 PASS2,82s; finalfocused72PASS48sub23,92s; audit[] cả2. P2mồi ACK/mấtkết nối đãkhép (chỉ1call),cổngchung trước/sauselect/checkpoint/callback giữdrain/usage/settle. Report phụlục bench/T5.70-PROVIDER-POLICY-REVIEW.md+fix-review evidence. ChưaGO/API/GPU/key;khônggộpmain/peer;chờleadghépHEAD/planGOmới. Voice cd629c66 peer riêng khôngcộngsố.
+
+- 2026-10-25T02:39:23+07:00 Hash cuối đãgitrevparse 38e4d86436860951c0e09f8ce3bf4ef841f78539 (cha e58b836), đãgửi lead/brain quaHerdr. Owntracked sạch; .b/.scratch/.t/.tmpgiữ;checkoutspeer khôngđổi. KhôngtaskQAđangchạy. Chờheadfreeze/planGOmới hoặcviệcđượcgiao,khôngtựretry/API/GPU.

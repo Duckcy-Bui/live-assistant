@@ -481,3 +481,5 @@
 - 2026-10-25T01:38:24+07:00 DONE GPU readiness0đ GO01:34: READY_SMOKE_ONLY + CLEAN sau process exit0; A/B strict ok, audit0, worker/socket sạch. GPU trả01:35:58: compute rỗng, used60MiB, utilization0%,8770/18770 trống. Evidence e14d5581f9ba6bba4fed7fec37c17577cbcab1bb, source chạy c85af5ba. Không API/LLM/key; không dùng tiếp slot/không69lượt.
 
 - 2026-10-25T02:32:12+07:00 START review chéo e856425 provider_error policy theo lead02:31, nhánh la-voice-review-provider-policy; chỉ voice/TTS/final_audio_timeout/drain trước lượt sau, source+CPU fake. Không GPU/key/API/model/listener/mainmerge.
+
+- 2026-10-25T02:38:25+07:00 DONE review e856425 theo lead02:31: ĐẠT phần voice/TTS source/CPU, hash cd629c66c6b9d60f6001d99106da4252cf5b099c. 5 probe AppSession/VoiceBridge/SpeechStream thật + provider/TTS fake: late usage không audio muộn, lỗi3 chặn4, final_audio_timeout/TTS fallback/ACK pending giữ stop/drain. Nhóm20PASS21sub5,19s/audit[]; focused66PASS48sub20,21s/audit[]. Không GPU/model/key/API/listener/mainmerge; chưa kết luận QA toàn policy hoặc runtime.
