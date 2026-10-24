@@ -87,7 +87,33 @@ Theo review la-voice và lead chốt **23:12**. `checkRecognitionSupport` phải
 
 Bước tải gói không phải quyền gửi âm thanh lên dịch vụ nhận dạng trực tuyến. **Không tự rơi sang nhận dạng mạng của Google hoặc STT shop** khi thiếu gói. Phương án nhận dạng khác cần quyết định về dữ liệu/chi phí, không đổi âm thầm câu riêng tư. Không báo chắc nhận giọng đúng hoặc giữ được luật im lặng 5 giây của máy tính: Android có thể tự chốt câu, phần đó còn phải đo.
 
+### 3.1. Hai chế độ nhận giọng theo L-61
+
+Chốt theo lead **10:44 ngày 24/10**. Khi cắm cáp tới máy tính của chủ dự án, dùng Whisper trên máy tính; khi dùng riêng điện thoại, dùng Google trên điện thoại. Đây là câu cho chức năng đang được nối, chưa phải kết quả đo hoặc xác nhận đã sẵn sàng.
+
+| Vị trí / trạng thái | Câu chốt |
+|---|---|
+| Nhãn nhóm | Nhận giọng |
+| Chế độ cáp | Qua máy tính (cần cắm cáp) |
+| Giải thích chế độ cáp | Dùng Whisper trên máy tính của bạn để nhận giọng. Giữ điện thoại cắm cáp vào máy tính khi dùng. |
+| Chế độ không cáp | Trên điện thoại |
+| Giải thích chế độ điện thoại | Không cần cáp. Có thể nhận sai nhiều hơn, nhất là từ kỹ thuật. |
+| Đã xác nhận đường nhận giọng qua cáp | Nhận giọng qua máy tính |
+| Đã xác nhận đường nhận giọng Google trên điện thoại | Nhận giọng trên điện thoại |
+| Đang kiểm đường cáp, chưa sẵn sàng | Đang kiểm tra nhận giọng qua cáp… |
+| Chưa kết nối được đường cáp | Chưa kết nối nhận giọng qua cáp. Kiểm tra cáp và máy tính. |
+
+Nhãn chế độ phải theo đường nhận giọng đang dùng thật, không chỉ theo việc phát hiện có cáp. Khi mất cáp hoặc chuyển chế độ, cập nhật nhãn và câu riêng tư theo đường đã xác nhận; chưa sẵn sàng thì không báo “Đang nghe”. Không âm thầm dùng nhận dạng qua mạng ngoài hoặc shop. Mốc 46% WER ở 5 câu kỹ thuật là chẩn đoán của lần đọc ngắn, không phải mức sai cố định hoặc kết quả WER A4.
+
 ## 4. Câu riêng tư theo đường xử lý thật
+
+### Bản hội thoại A3 qua cáp: Whisper trên máy tính, giọng Google trên điện thoại
+
+Chỉ dùng sau khi xác nhận đường cáp tới máy tính của chủ dự án, Whisper xử lý trong máy tính và giọng Google đọc trong điện thoại:
+
+> Âm thanh được chuyển qua cáp tới máy tính của bạn để Whisper nhận giọng, không gửi lên mạng ngoài để nhận giọng. Giọng Google đã tải đọc câu trả lời ngay trên điện thoại. Chữ câu hỏi và hình cần thiết từ phần bạn đã chọn chia sẻ được gửi tới ShopAIKey để tạo câu trả lời. Live Assistant không lưu ảnh màn hình thành tệp hay vào album.
+
+Phần “không gửi lên mạng ngoài” chỉ nói về âm thanh để nhận giọng; model trả lời vẫn nhận chữ/hình qua ShopAIKey. Nhận giọng qua cáp không phải nhận giọng ngay trên điện thoại. Đường cáp dùng kết nối chuyển tiếp USB; máy chủ máy tính chỉ nghe `127.0.0.1`. Không dùng câu này cho Tailscale, Wi-Fi hoặc STT shop; các đường đó chưa được làm theo L-61.
 
 ### Bản hội thoại A3: nhận dạng và giọng Google đều trên máy
 
@@ -111,7 +137,7 @@ Thông báo đúng lúc bắt đầu thử tầng dự phòng: **“Đang thử 
 
 Chỉ dùng phần nhận dạng/đọc khi bản A2 đã ghép phần giọng; bản chỉ có chụp màn hình dùng câu đầu. Không bê “không gửi hình đi” sang A3 có model thật.
 
-**Chữ ngắn trong Cài đặt:** Nhận giọng: Google trên máy, sau khi tải gói tiếng Việt · Giọng đọc: Google offline · Trả lời: ShopAIKey · Ảnh màn hình: không lưu. Mỗi nhãn lấy từ trạng thái thực; phần chưa sẵn sàng ghi rõ chưa sẵn sàng, không dùng giá trị mẫu làm thật. Tên dịch vụ không kèm key, header hoặc thông tin tài khoản trong thông báo/log.
+**Chữ ngắn trong Cài đặt:** Nhận giọng: Qua máy tính (cần cắm cáp) **hoặc** Trên điện thoại · Giọng đọc: Google offline · Trả lời: ShopAIKey · Ảnh màn hình: không lưu. Chỉ hiện chế độ nhận giọng thực tế đang dùng, không ghép hai lựa chọn thành một trạng thái. Mỗi nhãn lấy từ trạng thái thực; phần chưa sẵn sàng ghi rõ chưa sẵn sàng, không dùng giá trị mẫu làm thật. Tên dịch vụ không kèm key, header hoặc thông tin tài khoản trong thông báo/log.
 
 ## 5. Cảnh báo chọn cả màn hình
 
@@ -272,7 +298,7 @@ Chốt theo frontend **10:36 ngày 24/10**, nguồn `la-android-a3-cand` tại `
 | Có quyền mạng, chưa có key (`BAN_THU_CHUA_KEY`) | Chưa có key nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
 | Câu riêng cho nút mẫu (`NUT_MAU_KHONG_GUI`) | Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
 
-**Có key:** chỉ dùng nguyên văn đoạn riêng tư ở mục 4 kèm câu nút mẫu khi cả nhận giọng và giọng đọc trong máy đã được xác nhận. Khi chưa đủ hai điều kiện, ô Bản thử chỉ giữ câu nút mẫu; trạng thái chưa sẵn sàng hiện ở ô tương ứng. Nếu nhận giọng chưa sẵn sàng, dùng **“Nhận giọng trên máy chưa sẵn sàng.”**; nếu chỉ giọng đọc chưa được xác nhận, dùng câu giọng ở mục 3, không báo nhầm thành lỗi nhận giọng. Không suy từ việc có key rằng câu hỏi đã gửi hoặc dịch vụ đã trả lời thành công.
+**Có key:** chỉ dùng nguyên văn đoạn riêng tư đúng chế độ ở mục 4 kèm câu nút mẫu khi cả đường nhận giọng và giọng đọc đã được xác nhận. Khi chưa đủ hai điều kiện, ô Bản thử chỉ giữ câu nút mẫu; trạng thái chưa sẵn sàng hiện ở ô tương ứng. Nếu nhận giọng trên điện thoại chưa sẵn sàng, dùng **“Nhận giọng trên máy chưa sẵn sàng.”**; chế độ cáp dùng trạng thái mục 3.1. Nếu chỉ giọng đọc chưa được xác nhận, dùng câu giọng ở mục 3, không báo nhầm thành lỗi nhận giọng. Không suy từ việc có key rằng câu hỏi đã gửi hoặc dịch vụ đã trả lời thành công.
 
 **Lỗi xóa key:** `xoa_loi` dùng câu tại mục 6.4, không hiện thông báo xóa thành công hoặc tự chuyển sang “Chưa có key.” khi chưa xác nhận kết quả. Đây là chốt câu chữ; review bảo mật, kiểm trên máy và GO L-60 do các phần việc riêng quyết định.
 
