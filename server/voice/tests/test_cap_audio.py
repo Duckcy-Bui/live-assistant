@@ -257,3 +257,14 @@ def test_cancel_save_drains_thread_before_close_fd(tmp_path,monkeypatch):
         await closing
         assert store.fd is None and len(list((tmp_path/'private').iterdir()))==2
     asyncio.run(go())
+
+
+def test_directory_permissions_changed_after_open_block_all_io(tmp_path):
+    store=AudioStore(config(tmp_path),create=True);stem=store.save(AUDIO,meta())
+    root=tmp_path/'private';original={p.name:p.read_bytes() for p in root.iterdir()}
+    root.chmod(0o755)
+    try:
+        for op in (lambda:store.save(AUDIO,meta(case_id='W20')),lambda:store.load(stem),store.cleanup):
+            with pytest.raises(RecordingError,match='directory_permissions'):op()
+        assert {p.name:p.read_bytes() for p in root.iterdir()}==original
+    finally:store.close()

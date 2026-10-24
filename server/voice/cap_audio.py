@@ -94,7 +94,13 @@ class AudioStore:
             os.close(self.fd)
             self.fd = None
 
+    def _check_directory(self):
+        st = os.fstat(self.fd)
+        if st.st_uid != os.getuid() or stat.S_IMODE(st.st_mode) != 0o700:
+            raise RecordingError('directory_permissions')
+
     def _valid_file(self, name: str):
+        self._check_directory()
         if not NAME.fullmatch(name):
             raise RecordingError('filename')
         st = os.stat(name, dir_fd=self.fd, follow_symlinks=False)
@@ -104,6 +110,7 @@ class AudioStore:
         return st
 
     def _write_new(self, name: str, data: bytes):
+        self._check_directory()
         fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=self.fd)
         try:
             # umask có thể siết quyền, bảo đảm chính xác600 trên file mới của mình.
@@ -125,6 +132,7 @@ class AudioStore:
 
     def cleanup(self) -> int:
         """Chỉ xoá file của recorder đã quá hạn. Symlink/hardlink/quyền lạ giữ nguyên, không theo."""
+        self._check_directory()
         removed = 0
         for name in os.listdir(self.fd):
             match = NAME.fullmatch(name)
