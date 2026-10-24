@@ -786,3 +786,4 @@
 - 10-24 11:12 qa tool đối soát 554d9ce ĐẠT (7b21c44 → main). Mọi thứ cho lượt A3 sẵn sàng; chờ chủ dự án cắm máy.
 - 10-24 11:13 frontend L-61 app 4aa1dfc (la-android-a3-cap, 255 test): ChonDuongNghe cáp/Google, nhãn theo đường thật. Điều kiện mạng bản cáp: thêm KetNoiWs chỉ 127.0.0.1:8771 → voice khóa host trong KetNoiWs.
 - 10-24 11:15 cron: A06 rút; voice GPU test /stt; brain kiểm /stt 041e94b; qa/po rảnh.
+- 10-24 11:21 main ff 160d860 (/stt PC + review brain). Giao: brain review hook 5f0c6da; qa QA la-android-a3-cap 228bb39; po ghi số GPU /stt. A3 vẫn cài 2b40693 (đã PASS), cap branch sau QA.

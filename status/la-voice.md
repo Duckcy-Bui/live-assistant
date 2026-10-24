@@ -390,3 +390,5 @@
 - 11:06 L-61 xong offline: PC d1a1601+a023d7f (+doc khoá [app.usb_stt]); Android faf6525 (59 JVM); đã gửi API frontend + báo lead. Chưa chạy máy/GPU
 - 11:06 bắt đầu GO GPU lead 11:06: máy chủ tạm la-voice-stt-usb + hook 5f0c6da, [app.usb_stt] cấu hình tạm, đo /stt bằng bộ câu fixture
 - 11:10 GPU: lần khởi động đầu dừng (thiếu models/ trong worktree tạm, GPU chưa dùng, đã tắt sạch); sửa 3 lỗi review brain trước
+- 11:18 GPU /stt xong 11:11:49–11:17:20 (một tiến trình 2180 MiB, tắt sạch, GPU 12 MiB, cổng đóng): chung 0,162 (70/432) 33 câu; cùng 32 câu chung 0,1298 / code 0,1514 vs Whisper cũ beam5 plain 0,1274; commit→final p50 1 ms, stt_ms p50 500
+- 11:19 lead 11:13: fef3d6a khoá 127.0.0.1:8771/stt trong KetNoiWs + MicAndroid khung đủ; brain ĐẠT /stt 041e94b (2c64667); đã báo frontend + lead
