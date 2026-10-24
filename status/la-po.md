@@ -616,3 +616,5 @@
 - 2026-10-24T10:40:28+07:00 — BẮT ĐẦU frontend 10:39/theo lead 10:37: chốt câu mã chua_co_luot_thu, nguồn cand 9793b6b. Chỉ docs; không test/API/A06/key thật.
 
 - 2026-10-24T10:40:53+07:00 — XONG frontend 10:39/lead 10:37: a5b089583694039d02d823c9ca6722cb28b13005, chỉ android-ui-copy.md mục 6.2/6.5 (+3 dòng). Giữ nguyên câu chua_co_luot_thu khi app chưa có cấu hình lượt thử được duyệt, chặn trước gửi; phân biệt L-60 đã duyệt, không suy 0đ cả lượt/tự gửi lại. Đã gửi frontend + lead qua Herdr; kiểm mã/câu/NFC/bảng/diff sạch, worktree sạch. Không code/test/API/A06/key thật, 0đ.
+
+- 2026-10-24T10:45:06+07:00 — BẮT ĐẦU lead 10:44/L-61: câu hai chế độ nhận giọng và riêng tư qua cáp; cập nhật android-a3-a4.md để WER A4 chấm chế độ cáp, số điện thoại báo riêng. Đối chiếu L-60/L-61 cây chính; chỉ docs, không API/adb/GPU/test thiết bị.

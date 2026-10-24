@@ -274,3 +274,4 @@
 2026-10-24 10:37 la-frontend: báo lead thiếu cổng trần lượt chạy 300đ theo run_id trên cand 5f9ec70; đề nghị brain thêm vào BudgetLedger.reserve; chờ lệnh.
 2026-10-24 10:39 la-frontend: cand 9793b6b chuẩn bị cấu hình GO + chặn chua_co_luot_thu; unit 215/0; chờ hash brain runCap. Đã báo lead + po.
 2026-10-24 10:44 la-frontend: cand edabb78 (pick 771e567, GO version=1, câu po); unit 222/0; chờ hash brain RunBudget.
+2026-10-24 10:44 la-frontend: chờ hash brain RunBudget (API RunBudget(runId,capVnd,goRef,expiresAtMillis), fromGoJson, TurnBudgetGate runBudget). Sau đó L-61 (cleartext chỉ 127.0.0.1, ô Nghe hiện chế độ) theo thiết kế la-voice.
