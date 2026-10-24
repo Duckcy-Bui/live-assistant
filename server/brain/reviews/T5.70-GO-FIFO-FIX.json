@@ -1,0 +1,27 @@
+{
+  "base": "ffb0d5363e11e840b1020e133ec4231ae3e99dc6",
+  "scope": "CPU_FIXTURE_NOT_GO",
+  "before": {
+    "tests_passed": 2,
+    "tests_failed": 2,
+    "elapsed_s": 6.25,
+    "reason": "FIFO open blocked before fstat; owned subprocess killed and waited by subprocess.run timeout"
+  },
+  "after": {
+    "tests_passed": 43,
+    "subtests_passed": 50,
+    "elapsed_s": 6.46
+  },
+  "sources": {
+    "t570_approval.py": "69b48a889fad45c00e47debc90a5a3ab789db04c2eaf66236b5a546be5a58184",
+    "test_approval_nonblocking.py": "6a9e1b1c040dffcccdbe9f86dfd694ee8658be6246f7a09aa7e1ff8188347e7f"
+  },
+  "logs": {
+    "approval-fifo-before.log": "3ed0cae01d7090c636f9bc04b80a5a6b9b530cc73e422b470b5904dad6ddebda",
+    "approval-fifo-after.log": "4fa3a7fcbeef2006f170be2304c582ca837bf5695dd1d160486516ce0a7d9a16"
+  },
+  "real_http": 0,
+  "real_key": 0,
+  "gpu": 0,
+  "real_slot": 0
+}

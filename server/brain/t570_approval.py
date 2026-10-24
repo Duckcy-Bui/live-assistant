@@ -49,7 +49,9 @@ class ApprovalFile:
         if not path.resolve().is_relative_to(root) or not re.fullmatch('[0-9a-f]{64}',self.sha256):
             raise ValueError('GO_path_or_hash_invalid')
         try:
-            fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+            # Kiểm loại tệp sau open không được chờ writer của FIFO.
+            # O_NONBLOCK không đổi cách đọc file thường đã qua fstat.
+            fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
             try:
                 before=os.fstat(fd)
                 if (not stat.S_ISREG(before.st_mode) or before.st_nlink!=1 or before.st_uid!=os.getuid() or
