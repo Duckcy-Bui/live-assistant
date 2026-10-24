@@ -1,0 +1,28 @@
+{
+  "time": "2026-10-24T11:24:30+07:00",
+  "base": "160d860",
+  "reviewed_commit": "5f0c6da4252c6d6f6b802bf286950cd80fd934cb",
+  "assembled_commit": "3e70545df2db2bd4a99dc6924b2b8f0beda661c9",
+  "verdict": "CHUA_DAT_2_P2",
+  "initial_test_run": "11 passed in 0.33s (6 owner + 5 independent)",
+  "final_independent": "6 passed in 0.67s (includes RuntimeError and CancelledError counterexamples)",
+  "bind_failure_probe": {
+    "process_exit": 3,
+    "main_lifespan_ready": false,
+    "create_server": "AsyncMock raises OSError(98)",
+    "socket_opened": false
+  },
+  "sha256": {
+    "stt-hook-owner-probes.txt": "0e1de04352f85af36870da5b64b23fb6d9e7029629214e74b90ab484c498e825",
+    "stt-hook-final-probes.txt": "f7c1fdc3644d020ba74994d5153230018b4748cb350b707ddcfd3ab9dacc8093",
+    "stt-hook-bind-failure.txt": "ba5f1e2346efcc970154b9312a99adbde923af16d564fb4f075a814939cf6462"
+  },
+  "not_run": [
+    "GPU",
+    "Whisper",
+    "ADB",
+    "API",
+    "real token",
+    "real server listener"
+  ]
+}

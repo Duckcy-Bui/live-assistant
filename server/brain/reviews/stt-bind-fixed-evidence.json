@@ -1,0 +1,15 @@
+{
+  "time": "2026-10-24T11:38:23+07:00",
+  "app": "a3f807e808f8721e2df729e0978c2ffd4396591c",
+  "voice": "7c1c381598a0ad605e42ca4fe28501bcda1bb817",
+  "assembled": "cc242c4",
+  "base": "7447c95",
+  "test_result": "15 passed in 0.89s",
+  "bind_probe_exit": 0,
+  "main_ready_and_stopped": true,
+  "listener": false,
+  "sha256": {
+    "stt-bind-fixed-probe.txt": "b62ace8f61a396ef15e712c8a70f5ddf27e64fc55859c635423537a9f8a20f21",
+    "stt-bind-fixed-tests.txt": "8c45f5cb34ff7917eeb465c495766e92fdd88903bce73776eaed3c773fc6e69d"
+  }
+}

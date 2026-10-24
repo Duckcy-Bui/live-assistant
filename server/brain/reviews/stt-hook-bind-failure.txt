@@ -1,0 +1,40 @@
+ERROR:    [Errno 98] fixture port busy
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<Server.serve() done, defined at /home/duckcy/work/live-assistant/.venv/lib/python3.12/site-packages/uvicorn/server.py:88> exception=SystemExit(3)>
+Traceback (most recent call last):
+  File "/home/duckcy/work/live-assistant/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 2262, in _execute_mock_call
+    raise effect
+OSError: [Errno 98] fixture port busy
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-hook/server/brain/reviews/stt_hook_bind_failure_probe.py", line 18, in <module>
+    if __name__=='__main__':asyncio.run(run())
+                            ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1987, in _run_once
+    handle._run()
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/duckcy/work/live-assistant/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/home/duckcy/work/live-assistant/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "/home/duckcy/work/live-assistant/.venv/lib/python3.12/site-packages/uvicorn/server.py", line 192, in startup
+    sys.exit(STARTUP_FAILURE)
+SystemExit: 3

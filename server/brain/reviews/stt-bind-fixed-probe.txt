@@ -1,0 +1,5 @@
+ERROR:    [Errno 98] fixture port busy
+/stt không mở được cổng 8771 (RuntimeError)
+không mở được /stt qua cáp: RuntimeError
+MAIN_LIFESPAN_READY
+MAIN_LIFESPAN_STOPPED
