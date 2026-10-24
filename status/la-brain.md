@@ -536,3 +536,5 @@ Worktree la-brain-review-ws-handshake-fixed; không test đang chạy, bản ch�
 Worktree .worktrees/la-brain-t540-enable-cli, scratch audit/log chưa track; không test đang chạy. Không tựmerge/cherry-pickmain hay mở API.
 
 - 2026-10-24T22:58:34+07:00 START T5.70 việc6 theo lead22:57: nhánh la-brain-t570-pre-go từa4a32632, rà runner/CLI/69lượt35-34/cap1500-750/giáGOslot/đo3,5s/chất lượng. Chỉsource+docs/kiểm planoffline, khôngGET/POST/key/ledgerthật/GPU/worker/listener.
+
+- 2026-10-24T23:03:09+07:00 START ưu tiên reviewW19 74de9c6+c46da05 theo lead23:01; la-brain-review-w19. T5.70prep giữ evidence planOK30cặp69lượt ởla-brain-t570-pre-go chưacommit, quaylạisau. ReviewCPUmodelgiả/logkhôngchữ/offequivalencejudge, khôngGPU/API/key/worker.
