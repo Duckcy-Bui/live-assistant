@@ -25,6 +25,6 @@ Mục chưa chạy giữ UNRUN; không điền 0đ hoặc ĐẠT khi thiếu s�
 
 1. Cắm lại A06, mở khóa và cho phép kết nối để lead chuẩn bị đúng APK/cấu hình; làm buổi **A4: 10 câu hướng dẫn + 5 câu giới hạn**, quỹ tối đa 1.000đ sau khi đủ điều kiện và có GO.
 2. Đọc lại đủ **30 câu qua cáp** theo kịch bản đã chốt để đo giọng thật, giữ W19 và các từ kỹ thuật; không bỏ câu khó hoặc đọc lại chỉ vì nhận sai. Số 12,1% hiện có chưa thay lần đo giọng thật này.
-3. Trả lời 5 câu trong [nháp câu hỏi](owner-questions-20261025.md): GO A4, đo cache, A/B câu đầu; giữ stt_hint tắt; chỉ xét bật shared_lock sau đo tải. Lead cập nhật theo kết quả đêm trước khi hỏi.
+3. Trả lời 6 câu trong [nháp câu hỏi](owner-questions-20261025.md): GO A4, đo cache, A/B câu đầu; giữ stt_hint tắt; chỉ xét bật shared_lock sau đo tải; xin phép ghi âm 30 câu để phân tích trong máy rồi xóa trong 7 ngày. Lead cập nhật theo kết quả đêm trước khi hỏi.
 
 Nguồn: L-62; [kết quả A3](a3-result-20261024.md); lead-checks 22:26/22:42/22:55/22:56. Nháp này chưa gửi chủ dự án.
