@@ -777,3 +777,4 @@
 - 10-24 10:56 cron: A06 rút (chủ dự án đi ~40 phút); team đang chạy.
 - 10-24 11:03 brain a3-doi-soat 554d9ce: lead đọc hết script (chỉ ledger DB/WAL qua run-as, cột tiền, GO dry-run mặc định, không key/HTTP) → gộp main; unit chạy lại.
 - 10-24 11:05 frontend L-61: hook PC 5f0c6da ([app.usb_stt] tắt mặc định, app 186, smoke 142) + NSC 4f237dc; lead chốt usb_stt 8771, smoke-firefox mặc định đổi sang 8777.
+- 10-24 11:05 cron: A06 rút; qa còn review DEX 2b40693; brain → review bảo mật /stt PC d1a1601; po nghỉ.
