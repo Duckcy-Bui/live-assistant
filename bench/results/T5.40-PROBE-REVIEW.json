@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "at": "2026-10-24T12:03:30.562937+07:00",
+  "candidate": "c6ddb711b27555321cb6865815803603cb0d334a",
+  "verdict": "PASS_OFFLINE_GUARDS_NOT_LIVE_READY",
+  "owner_tests_executed_by_qa": ".......................................... [ 70%]\n..................                          [100%]\n60 passed, 59 subtests passed in 5.34s\n",
+  "independent_qa": "test_bad_cap_with_mock_is_rejected_before_requests (__main__.QaT540GuardReview.test_bad_cap_with_mock_is_rejected_before_requests) ... ok\ntest_complete_mock_closes_handle_but_does_not_release_shared_slot (__main__.QaT540GuardReview.test_complete_mock_closes_handle_but_does_not_release_shared_slot) ... Executing <Task pending name='Task-7' coro=<QaT540GuardReview.test_complete_mock_closes_handle_but_does_not_release_shared_slot() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t540-guard-review/qa_t540_guard_probe.py:71> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.174 seconds\nok\ntest_disabled_cli_go_string_does_not_unlock_or_build_plan (__main__.QaT540GuardReview.test_disabled_cli_go_string_does_not_unlock_or_build_plan) ... ok\ntest_disabled_direct_real_or_custom_transport_stops_before_any_io (__main__.QaT540GuardReview.test_disabled_direct_real_or_custom_transport_stops_before_any_io) ... ok\ntest_reserve_above_selected_small_cap_has_zero_post_and_keeps_slot (__main__.QaT540GuardReview.test_reserve_above_selected_small_cap_has_zero_post_and_keeps_slot) ... Executing <Task finished name='Task-32' coro=<QaT540GuardReview.test_reserve_above_selected_small_cap_has_zero_post_and_keeps_slot() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t540-guard-review/qa_t540_guard_probe.py:66> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.123 seconds\nok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.496s\n\nOK\n",
+  "audit_guard": "deny both actual key paths and ALL socket bind/connect/connect_ex/sendto",
+  "source_sha256": {
+    "server/brain/probe_t540.py": "22974cc938ce225a257f4c0b553d22d3d86bca1ca8a8448e27997c7d43babc47",
+    "server/brain/t540_guards.py": "9879c4a42e485f6bacec622f28243b379a8a0449e58dc6d84b82f8ae7d54ff95",
+    "server/brain/t570_slot.py": "acef1a2b504331dead8a6ac5cbfc2f13e3e948ed1638eadfb3519aaa0d64f463",
+    "server/brain/t570_budget.py": "51937ea27367fa69b1fb008a2fd1c1c89fcaef0bac4b5c7631fec2824083ff36",
+    "server/brain/t570_usage.py": "95b84119d34808217cdccba2e1d2e6063459411786e07b861bd34d6ac66aca54",
+    "server/brain/t570_finalize.py": "a1cf8aa22974931f2730fb7803dee4557296356160a66b58a7c120f1b750327e"
+  },
+  "probe_sha256": "fe1624d86f18a4166e404b0a5b97866431cc5ea292a72c2510ed8c8eb0b0153f",
+  "limits": [
+    "LIVE_PROBE_ENABLED stays False.",
+    "MockTransport bypass is explicitly fixture-only; inject fake key reader or fixture HOME; audit guard prevents actual keys.",
+    "FD is closed but shared slot file retained; T540 automatic release intentionally absent.",
+    "CLI GO JSON/SHA reader and probe release procedure still UNRUN/unimplemented.",
+    "No API/GET/key/GPU/adb/listener; no payment or cache performance proof."
+  ]
+}
