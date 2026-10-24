@@ -109,8 +109,10 @@ Trần phải dương và ≤5000đ, số request phải là int dương (không
 reserved, drain/cùng ngày/tỷ giá và biên ±10% giữ nguyên. Vượt số riêng dùng mã
 `more_than_max_requests`; mặc định 5 vẫn giữ mã `more_than_five_requests`.
 
-Lệnh `go` vẫn tạo A3 300đ như trước; GO A4 do lead đặt, không tự sinh từ tùy chọn
-đối soát. `collect`/whitelist/ADB không đổi. Không thay hoặc ghi lại artifact A3.
+Lệnh `go --cap-vnd 1000` tạo GO theo trần lead đã duyệt; mặc định vẫn 300đ.
+Giá trị phải dương và ≤5000đ. Readback so toàn bộ byte JSON đã gửi, nên sai cap
+(ví dụ đọc lại 300 khi gửi 1000) bị `go_readback_mismatch`. Tùy chọn không tự cấp
+quyền chạy: mặc định dry-run, chỉ `--apply` khi lead giao máy và lượt. `collect`/whitelist/ADB không đổi. Không thay hoặc ghi lại artifact A3.
 Test chứng minh bytes JSON/stdout `compare` mặc định khớp nguyên file
 `fixtures/a3-doi-soat/report.json`; test A4 gồm 17 request giả, vượt số/trần,
 unknown và sai scope. Con số 17 là fixture, không chốt quy mô A4 thật.
@@ -119,3 +121,9 @@ Kiểm CPU: 17 unittest PASS/0,215s (12 A3 cũ +5 nhóm mới). Lượt đầu f
 CLI ghi lại Decimal bằng JSON encoder mặc định bị lỗi; chỉ sửa serializer của
 fixture, production không nới đọc tiền. Không ADB/API. Giữ trên nhánh riêng;
 lead yêu cầu không gộp trước lần chạy A3 (bản A3 đã được QA 7b21c44).
+
+Bổ sung lead 11:56: `go --cap-vnd` (mặc định 300), readback so chính JSON chứa
+trần đã chọn. Kiểm 20 unittest CPU (12 cũ +8 nhóm tham số), bash -n: PASS.
+Ca âm trần 0/âm/>5000/NaN/exponent bị chặn trước save/ADB; gửi 1000 nhưng
+readback 300 bị chặn. JSON và stdout mặc định GO/compare so nguyên byte với
+artifact A3 cũ, không cập nhật artifact. Chỉ adb giả; chưa dùng máy thật.

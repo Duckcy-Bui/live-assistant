@@ -94,11 +94,13 @@ def save(path, value):
         f.write(dump(value))
 
 
-def go_payload(run_id, at):
+def go_payload(run_id, at, *, cap_vnd=300):
+    cap = money(cap_vnd)
+    need(0 < cap <= 5000, 'expected_cap_invalid')
     need(isinstance(run_id, str) and ID.fullmatch(run_id), 'run_id_invalid')
     expiry = at + timedelta(hours=2)
     need(at.astimezone(ZONE).date() == expiry.astimezone(ZONE).date(), 'go_crosses_midnight')
-    return {'version': 1, 'run_id': run_id, 'cap_vnd': '300', 'go_ref': 'L-60',
+    return {'version': 1, 'run_id': run_id, 'cap_vnd': decimal_text(cap), 'go_ref': 'L-60',
             'het_han': expiry.isoformat(timespec='seconds')}
 
 
@@ -259,6 +261,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
     g=sub.add_parser('go'); g.add_argument('--run-id',required=True); g.add_argument('--out',type=Path,required=True)
+    g.add_argument('--cap-vnd',default='300',help='Trần đã được lead duyệt, dương và không quá 5000đ')
     c=sub.add_parser('collect'); c.add_argument('--run-id',required=True); c.add_argument('--out',type=Path,required=True)
     c.add_argument('--sqlite',type=Path,help='DB fixture local, readonly; không adb')
     c.add_argument('--drain-clean',action='store_true',help='Người chạy xác nhận mọi transport/settlement đã xong, không tự suy từ ledger')
@@ -273,7 +276,7 @@ def main(argv=None):
     args=p.parse_args(argv)
     try:
         if args.command=='go':
-            result=go_payload(args.run_id,now()); save(args.out,result)
+            result=go_payload(args.run_id,now(),cap_vnd=args.cap_vnd); save(args.out,result)
             print(dump(result),end='')
             if args.apply: Adb(args.adb,args.serial).put_go(result)
             else: print('DRY_RUN: không adb; dùng --apply khi lead giao lượt.')
