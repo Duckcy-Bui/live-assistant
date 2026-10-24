@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-24T23:57:03+07:00",
+  "candidate": "243d6b8df1a7a5ac1a9eeed9dca00f3c25c7ddf3",
+  "base": "c8f6bf2c28fcb31c7233b4c976053309235e9dc1",
+  "verdict": "PASS_SOURCE_OFFLINE",
+  "tests": {
+    "focused": {
+      "passed": 50,
+      "subtests_passed": 95,
+      "seconds": 8.77,
+      "audit_blocked_attempts": []
+    },
+    "qa_nonmock_ram": {
+      "passed": 7,
+      "subtests_passed": 2,
+      "seconds": 1.68,
+      "audit_blocked_attempts": []
+    }
+  },
+  "checks": {
+    "plan_pins_canonical_paths": true,
+    "old_go_rejects_changed_paths": true,
+    "omitted_overrides_use_plan": true,
+    "existing_artifacts_rejected_before_sensitive_constructors": true,
+    "hardlink_history_unchanged": true,
+    "dangling_symlink_rejected": true,
+    "output_creation_race_no_key_or_http": true,
+    "old_fixture_history_unchanged": true
+  },
+  "real_http": 0,
+  "real_key_reads": 0,
+  "gpu": false,
+  "adb": false,
+  "main_merge": false,
+  "go_authorized": false,
+  "freeze_preserved": true
+}
