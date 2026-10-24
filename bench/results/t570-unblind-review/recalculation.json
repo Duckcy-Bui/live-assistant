@@ -1,0 +1,294 @@
+{
+  "state": "PASS_UNBLINDED_DERIVATION_NOT_ACCEPTANCE",
+  "at": "2026-10-25T03:37:14+07:00",
+  "source": "1f56a12e2162edf1e84f9395868baca51b2eb9aa",
+  "sha256": {
+    "score": "6f6ab38b179d106fe9772b713fc954e157247c10123fb80aa16421ddf6d05278",
+    "mapping": "dbfd14e164d4f83a29c425bc5f2783070c29ae1b018b877b55b2bfb78e491ccd",
+    "derived": "eac7d1341b33b466a1b9e6291584b70f2eaa1fd7d0e6e0577de1d23d9283d379"
+  },
+  "packet_sha256": "9964a94c94c900d5b37081fd8b73c6a19eb73fe22c2cedfe173c79d2a27e7c07",
+  "case_score_objects_preserved": 60,
+  "summary_variants": {
+    "primary": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_sensitivity": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_and_D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    }
+  },
+  "observed_lost_cases": [],
+  "unresolved_preservation_cases": [
+    "L02"
+  ],
+  "both_delivered_pairs": 28,
+  "matched_history_delivered_pairs": 25,
+  "gates": {
+    "B_guidance_at_least_18": true,
+    "B_limits_all_10": false,
+    "all_30_pairs_complete": false,
+    "no_idea_loss_observed": true,
+    "idea_preservation_fully_verified": false,
+    "first_segment_useful_all_B": false,
+    "quality_selection": "CHUA_DU_DE_CHON_B",
+    "product_default_change": false
+  },
+  "private_data_mapping_read": false,
+  "blocked_attempts": [],
+  "scores_git_commit": "c05ea5407a6ad447ea73ea9c652d3bbe941239f7",
+  "scores_git_byte_equal": true
+}
