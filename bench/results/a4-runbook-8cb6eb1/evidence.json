@@ -1,0 +1,29 @@
+{
+  "revision": "8cb6eb1a046495ac7d14906d15ba52211e3f4218",
+  "doc_sha256": "56fbf70f3e8b62257d696f3f04bf245729314161c8bfa9746b61fa103263bf5a",
+  "lines": 29,
+  "links": [
+    "android-cap-guide.md",
+    "../../bench/ANDROID-A4-TOOL.md",
+    "android-a4-cases.md",
+    "../../android/tools/a4-xuat-log.md"
+  ],
+  "links_exist": true,
+  "shell_syntax_checked": 13,
+  "commands_parsed_only": [
+    "cd /home/duckcy/work/live-assistant",
+    "export ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21",
+    "./android/gradlew -p android --offline --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:lintDebug",
+    "sha256sum android/app/build/outputs/apk/debug/app-debug.apk",
+    "\"$ADB\" -s \"$A4_SERIAL\" install -r android/app/build/outputs/apk/debug/app-debug.apk",
+    ".venv/bin/python -m server.voice.spike.shop_usage --no-ledger --out \"$A4_DIR/usage-before.json\"",
+    "android/tools/a3-doi-soat.sh go --run-id \"$A4_RUN_ID\" --cap-vnd 1000 --out \"$A4_DIR/go-applied.json\" --apply --serial \"$A4_SERIAL\"",
+    "android/tools/a3-doi-soat.sh collect --run-id \"$A4_RUN_ID\" --out \"$A4_DIR/ledger.json\" --apply --serial \"$A4_SERIAL\" --drain-clean",
+    ".venv/bin/python -m server.voice.spike.shop_usage --no-ledger --out \"$A4_DIR/usage-after.json\"",
+    "android/tools/a4-xuat-log.sh --collect --serial \"$A4_SERIAL\" --plan \"$A4_DIR/export-plan.json\" --ledger \"$A4_DIR/ledger.json\" --out-dir \"$A4_DIR/normalized\"",
+    "android/tools/a3-doi-soat.sh compare --go \"$A4_DIR/go-applied.json\" --ledger \"$A4_DIR/ledger.json\" --usage-before \"$A4_DIR/usage-before.json\" --usage-after \"$A4_DIR/usage-after.json\" --expected-cap-vnd 1000 --max-requests 15 --out \"$A4_DIR/comparison.json\"",
+    ".venv/bin/python -m bench.android_a4 --rubric \"$A4_DIR/rubric.json\" --conversation \"$A4_DIR/conversation.json\" --mapping \"$A4_DIR/normalized/mapping.json\" --review \"$A4_DIR/review.json\" --wer \"$A4_DIR/wer.json\" --timing \"$A4_DIR/normalized/timing.json\" --ledger \"$A4_DIR/ledger.json\" --before \"$A4_DIR/usage-before.json\" --after \"$A4_DIR/usage-after.json\" --go \"$A4_DIR/go-applied.json\" --out \"$A4_DIR/a4-result.json\"",
+    "\"$ADB\" -s \"$A4_SERIAL\" shell run-as vn.live.assistant rm -f files/go/a3-run.json"
+  ],
+  "executed_device_or_build_or_usage_commands": false
+}
