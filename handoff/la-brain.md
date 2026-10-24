@@ -759,3 +759,7 @@ Tiếp: chờQA/leadreview, khôngtựmainmerge/chạytrảtiền. CácnhánhAnd
 ### 2026-10-24T03:29:10+07:00 — QA nhận T5.70 feature isolation
 Nhận QA321441880610cea7b1fa91c37b7a9b0ba3e1265d, bench/T5.70-FEATURE-ISOLATION-REVIEW.md: review5cffcf3 ĐẠT scope feature isolation CPU; QA báo32PASS+35sub và3probe độc lập (24 biến thể âm +copy/policy), không blocker. Không chạy lại1275test; chưa coi là runtime/GO.
 Source giữ5cffcf3dc34544ec2899933ef2ff94fdde8fa651 trênla-brain-t570-feature-isolation. QA đãbáolead. Khôngcode/testmới/đổiCLI; chờleadquyếtgộp, plan+GO mới theo hashghép. KhôngAPI/GPU/listener/mainmerge. Lệnhtest vàlogởmốcbàngiaotrước, khôngcầnlặplại.
+
+### 2026-10-24T10:05:27+07:00 — nhận lại phiên sau reboot, chờ điều phối
+Theo lead10:05 máy reboot09:53, phiên được fork lại và sessions.json do lead cập nhật. Đã đọc handoff/status và git status: worktree gốc la-brain vẫn la-brain-android-a3/ab1702cfe1dc3fa049ba467b6f709f62873cb682; untracked .review-t570-live/ và server/brain/t5.70-preflight.json giữ nguyên, không coi là GO. Mốc T5.70 gần nhất theo bàn giao:5cffcf3, QA3214418 đạt CPU; không chạy lại kiểm.
+Chưa có việc mới. Chờ lead sau khi chủ dự án trả lời5câu và cắmA06. Không tự khôi phục grant/lượt chạy cũ; không test/build/API/GETusage/key/GPU/adb/listener/Firefox hoặc merge. Chỉ cập nhật điều phối; không sửa code/nhánh. Bước tiếp theo và lệnh kiểm sẽ theo giao việc mới, các lệnh cũ chỉ để tham khảo.
