@@ -1199,3 +1199,5 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 - Lead02:12 báo T570run2 đang chạy: HOLD GPU/key/API; không cấp GO mới/không thao tác slot/cổng/worker. Chờ lead.
 
 - 2026-10-25T02:13:48+07:00 Hash report/checker/evidence: c6c2dd182a5eebc538c1e301dba59e859df2edb5 (đã git rev-parse); đã gửi lead qua Herdr. Own tracked tree sạch, giữ nguyên .b/.scratch/.t/.tmp; chờ, HOLD GPU/key/API.
+
+- 2026-10-25T02:31:46+07:00 START review e856425 provider policy theo lead02:31; source+CPUfake, không API/GPU/key. Soi dedup sid/turn,3lỗi,warmup/prelude,drain/usage,guard không nới. Own branch la-qa-t570-provider-e856425, detached .scratch/t570-provider-e856425; không sửa peerproduction/main.

@@ -479,3 +479,5 @@
 - 2026-10-25T01:34:32+07:00 START GPU readiness 0đ theo GO lead01:34 tới01:50, revision c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc, ref la-lead T5.70 readiness 2026-10-25 c85af5b, port18770. Chỉ startup/health/close; sau process thoát verify-clean và GPU. Không API/LLM/key.
 
 - 2026-10-25T01:38:24+07:00 DONE GPU readiness0đ GO01:34: READY_SMOKE_ONLY + CLEAN sau process exit0; A/B strict ok, audit0, worker/socket sạch. GPU trả01:35:58: compute rỗng, used60MiB, utilization0%,8770/18770 trống. Evidence e14d5581f9ba6bba4fed7fec37c17577cbcab1bb, source chạy c85af5ba. Không API/LLM/key; không dùng tiếp slot/không69lượt.
+
+- 2026-10-25T02:32:12+07:00 START review chéo e856425 provider_error policy theo lead02:31, nhánh la-voice-review-provider-policy; chỉ voice/TTS/final_audio_timeout/drain trước lượt sau, source+CPU fake. Không GPU/key/API/model/listener/mainmerge.
