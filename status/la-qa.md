@@ -526,3 +526,15 @@
 - 2026-10-24T23:23:06+07:00 PRIORITY lead23:22: tạm dừng review voice2f76/T570prep150d; kiểm GO NHÁP T5.40 data/t540/20261024-230852-preflight trên freezeHEADa869f72. Chỉ read/pureverify, không key/GET/POST/GPU. Deadline23:45; chưa cấp GO.
 
 - 2026-10-24T23:31:49+07:00 — T5.40 crosscheck 17ff6b55e54de73464ee387202e5fe1a09b354eb: draft23:25 khớp plan/SHA/58,784375≤60; run23:26 blocked_pricing_changed,0POST, không retry/GET. Queue lead23:30 pricing pin mới → exporter4c693cd → voice2f76c68/T570150d43a; đang review exporter CPU, không main merge.
+
+## 2026-10-24T23:37:22+07:00 — queue review tiến triển
+Exporter4c693cd review650e73b9f6ed0670c95902e704b15db02cbcb415 ĐẠT100PASS+4sub0,32s; lead đã gộp. Main mở băng23:27 theo tin23:34, không còn giả định freeze. T5.40crosscheck17ff6b55 đã gửi; blocked0POST, không retry/GET/GO cũ.
+Voice2f76c68 review5a12711f6c188f7315026f1597465c6709023144: rawSHA+mọi summary khớp72utterance,3mockPASS6,34s. P2 cleanup fake2ca đã tái hiện (bỏ close/peerpending), voice sửaeb5248154e0da62cb200130be6ad3641b729749a; probeQA trênfix close=true/peerpending=false, đang chạy6testCPU (session98062), chưa kết luận sốtest cuối.
+T570prep150d43a reviewa83c4a81e0ab18ee32cbceec6379b2cc570c390d: checker build+verify371pins/30cặp/69lượt/CLIfalse OK, auditblockedIO=[]; ĐẠTdocs/offline, CHƯA GO vì giá trướckey thiếu đãack, chưapreflight/GO/readiness và cacheblocked. Chờpricingpin mới ưu tiên1 khi cóhash. Không API/key/GPU/adb/listener/worker. Detached .scratch doQA sởhữu, khôngmutatepeer/maincode; cácfileđiềuphối này khôngQAcommit.
+
+## 2026-10-24T23:38:12+07:00 — xong queue sẵn có, chờ pin giá mới
+HEAD3b3727e32893ace7e048ac1cb418b3c12ddb356b, la-qa-stt-rejected-review. Exporter650e73b9 đãleadgộp. Voice rawreview5a12711f + phụlục3b3727e3: ĐẠTspike/report2f76c68+eb524815;6PASS6,32s+2probeQAclose/peerđúng,rawbytegiữ; khôngGPUrerun. T570prep a83c4a81: build/verify371pin/30cặp69lượtOK, source/CPUonly/chưaGO. T540crosscheck17ff6b55 giữblockedpricing0POST, khôngretry/GET.
+Đãgửilead/voice/frontend đúnghash quaHerdr; khôngmerge/push/maincode. Mainmởbăngtheolead23:34, QAkhôngtựgộp. Phiênexec11235/98062 exitvàpollxong;taskfake đãcancel+await;không tiếntrìnhQA nền. Gittrackedsạch,untracked .b/.scratch/.t/.tmp giữ.
+Tiếp: pricingpinmớibrainkhi hashđến làưu tiên1 (chưanhận); chỉoffline/source/fakeCPU, khôngGET/POST/key/GPU/adb/worker/listener. KhôngsuyGOcũqua ngày25. Lệnhreview: fixture qa_load_cleanup_probe.py vớiPYTHONPATHđúngdetached, pytest server/voice/tests/test_tai_stt_chung.py; T570fixture qa_plan_check.py nhậnrootpin. Tấtcảworktree .scratch/* QA sởhữu,khôngsửapeer.
+
+- 2026-10-24T23:39:52+07:00 BẮT ĐẦU review ưu tiên1 pricingpin9e9ad8742b335da6183d2495af22e654ddd5a21e, detached riêng/source+fakeCPU; không GET/POST thật/key/GPU. Plan/GO mới chưa có, giữ fence/output24/10.
