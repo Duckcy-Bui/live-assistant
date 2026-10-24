@@ -1,0 +1,7 @@
+{
+  "bench/results/t570-warmup-c05a7ab/probes.txt": "7633edce864a6a3f9ea807df5ae705d14cf34e28fa292d92e521f9867e2fffba",
+  "bench/results/t570-warmup-c05a7ab/red.txt": "5b282e685a5cb21e65f3cb667bd6d1140f9ce65109c0ea3b99a212b790944f41",
+  "bench/results/t570-warmup-c05a7ab/suite.txt": "180eb8cecaea81615690c5452c1cc189692272814af7d22c9710022f25547834",
+  "bench/results/t570-warmup-c05a7ab/evidence.json": "d795dd98a71c4060a637aad7a097a3d07a18c9ee896e6c06dfad1928e3301ab0",
+  "tests/fixtures/t570-warmup-review/qa_review.py": "e77a4f27d456ce4f1811f2e139682029eec3988fe93cc917f909919b4fa09525"
+}

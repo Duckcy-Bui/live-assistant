@@ -1,0 +1,43 @@
+test_all_69_real_run_case_lookups_covered (__main__.Review.test_all_69_real_run_case_lookups_covered) ... ERROR
+
+======================================================================
+ERROR: test_all_69_real_run_case_lookups_covered (__main__.Review.test_all_69_real_run_case_lookups_covered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-warmup-review/qa_review.py", line 62, in test_all_69_real_run_case_lookups_covered
+    for row in rows:lookups.append(await self.lookup(row['case'],row['mode']))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-warmup-review/qa_review.py", line 57, in lookup
+    await self.api.run_case(page,case,mode,[case['profile']],asyncio.Queue(),audio_source='coral',audio_cache=Lookup(self.cache if cache is None else cache),send_frame=False)
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/t570-warmup-c05a7ab/bench/live_selftest.py", line 398, in run_case
+    pcm, audio_pin = audio_cache[(case['id'], mode)]
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-warmup-review/qa_review.py", line 52, in __getitem__
+    def __getitem__(self,key):calls.append(key);return super().__getitem__(key)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: ('D02', 'key')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.318s
+
+FAILED (errors=1)
+{
+  "subject": "be769e585f6c2f16d7d38f556eb85e3a7da66406",
+  "tests": 1,
+  "failures": 0,
+  "errors": 1,
+  "blocked": [],
+  "evidence": {}
+}
