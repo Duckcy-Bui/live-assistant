@@ -44,16 +44,55 @@ class PhienNgheTest {
 
     @Test
     fun gopNhieuDoanThanhMotLuotKhiIm5s() {
+        // imGuiMs 3500 tính từ lúc có kết quả (~1,5 s sau hết tiếng) ≈ im 5 s. Nói tiếp = có CHỮ tạm mới (A3 21:16).
         val p = phien(); p.batDau()
         assertEquals(1, bo.batDau)
         bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Xong("bạn mở file readme"))
         gio.chay(300); assertEquals("nghe lại sau 300 ms, không chạy chồng", 2, bo.batDau)
         gio.chay(2000)
-        bo.ban(SuKienNhan.CoTieng)                          // nói tiếp trong cửa sổ im: huỷ hẹn
+        bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Tam("rồi chạy"))   // nói tiếp trong cửa sổ im: huỷ hẹn
         gio.chay(4000); assertEquals(0, luot.size)
         bo.ban(SuKienNhan.Xong("rồi chạy lệnh npm install"))
-        gio.chay(4999); assertEquals(0, luot.size)
+        gio.chay(3499); assertEquals(0, luot.size)
         gio.chay(1); assertEquals(listOf(Luot("bạn mở file readme rồi chạy lệnh npm install", "silence", 2)), luot)
+    }
+
+    // ---- A3 21:23 (2b40693, 0 lượt): tái hiện trên A06 — chủ dự án nói 5 câu, ngừng 5–6 s, không lượt nào gửi ----
+
+    @Test
+    fun tiengOnSauCauKhongDayLuiChotMaiMai() {
+        // Sau câu đầu, mỗi lần nghe lại đều có onBeginningOfSpeech (tiếng nền) rồi speech_timeout, không ra chữ.
+        val p = phien(); p.batDau()
+        bo.ban(SuKienNhan.Xong("bạn mở file readme"))
+        repeat(10) {
+            gio.chay(300); bo.ban(SuKienNhan.CoTieng)
+            gio.chay(4000); bo.ban(SuKienNhan.Loi("speech_timeout"))
+        }
+        assertEquals("tiếng nền không được giữ lượt mãi", listOf(Luot("bạn mở file readme", "silence", 1)), luot)
+    }
+
+    @Test
+    fun ngungNamGiayRuoiGiuaHaiCauLaHaiLuot() {
+        // Google trả kết quả ~1,5 s sau khi hết tiếng; chủ dự án ngừng 5,5 s rồi nói câu sau (đúng như buổi A06 21:16).
+        val p = phien(); p.batDau()
+        bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Tam("câu một")); bo.ban(SuKienNhan.Xong("câu một"))
+        gio.chay(300)                                       // nghe lại
+        gio.chay(3700)                                      // 5,5 s sau khi hết tiếng = 4,0 s sau kết quả: nói câu hai
+        bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Tam("câu hai")); bo.ban(SuKienNhan.Xong("câu hai"))
+        gio.chay(6000)
+        assertEquals(listOf(Luot("câu một", "silence", 1), Luot("câu hai", "silence", 1)), luot)
+    }
+
+    @Test
+    fun nhatKyChiCoSoKhongCoChu() {
+        val log = mutableListOf<String>()
+        val p = PhienNghe(bo, gio, CauHinhNghe(), { luot += it }, khoa = KhoaNhanDang(), nhatKy = { log += it })
+        p.batDau()
+        bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Tam("mở file bí mật")); bo.ban(SuKienNhan.Xong("mở file bí mật"))
+        gio.chay(300); bo.ban(SuKienNhan.Loi("speech_timeout")); gio.chay(3500)
+        assertEquals(1, luot.size)
+        assertTrue(log.any { it.startsWith("hen_chot") } && log.any { it.startsWith("chot by=silence") })
+        assertTrue("không ghi chữ", log.none { "bí mật" in it || "mở file" in it })
     }
 
     @Test
@@ -125,8 +164,8 @@ class PhienNgheTest {
 
     @Test
     fun coTiengRoiKhongRaChuVanChotDoanDaCo() {
-        // QA review d427cfc: CoTieng huỷ hẹn im; lần nghe đó kết thúc không ra chữ (Xong rỗng, no_match, speech_timeout,
-        // lỗi tạm) thì phải hẹn lại, không thì đoạn đã nhận treo mãi
+        // CoTieng (có thể là tiếng nền) không huỷ hẹn; lần nghe kết thúc không ra chữ không đẩy lùi hẹn đang chạy:
+        // lượt gửi đúng imGuiMs sau kết quả của đoạn đã có (A3 21:16; trước đó: huỷ rồi hẹn lại đủ thời gian).
         val ketThuc = listOf(SuKienNhan.Xong(""), SuKienNhan.Loi("no_match"), SuKienNhan.Loi("speech_timeout"),
                              SuKienNhan.Loi("busy"))
         for (e in ketThuc) {
@@ -134,7 +173,7 @@ class PhienNgheTest {
             PhienNghe(b, g, CauHinhNghe(), { ds += it }, khoa = KhoaNhanDang()).batDau()
             b.ban(SuKienNhan.Xong("Câu hỏi đã nhận đủ"))
             g.chay(300); b.ban(SuKienNhan.CoTieng); b.ban(e)
-            g.chay(4999); assertEquals("$e", 0, ds.size)
+            g.chay(3199); assertEquals("$e", 0, ds.size)
             g.chay(1); assertEquals("$e", listOf(Luot("Câu hỏi đã nhận đủ", "silence", 1)), ds)
         }
     }
@@ -200,7 +239,7 @@ class PhienNgheTest {
         gio.chay(2000)
         bo.ban(SuKienNhan.Tam("rồi chạy"))                 // nói tiếp trong cửa sổ im: huỷ hẹn
         bo.ban(SuKienNhan.Doan("rồi chạy npm install"))
-        gio.chay(4999); assertEquals(0, luot.size)
+        gio.chay(3499); assertEquals(0, luot.size)                    // imGuiMs 3500 (A3 21:16)
         gio.chay(1)
         assertEquals(listOf(Luot("bạn mở file readme rồi chạy npm install", "silence", 2)), luot)
         // hết phiên sau đoạn: chữ tạm đã thuộc đoạn trước, không thêm lần nữa; nghe lại sau 300 ms

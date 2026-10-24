@@ -7,8 +7,11 @@ package vn.live.assistant.giong
 // - Máy tính có VAD Silero riêng, Whisper chạy trên cả lượt; ở đây bộ nhận dạng của Google tự chốt từng đoạn khi im
 //   ~1,5 s (A06 23:28, p50 1584 ms) và chỉ nghe một đoạn mỗi lần startListening. PhienNghe khởi động lại sau MỖI đoạn
 //   (không chạy chồng, nghỉ nghiGiuaLanMs vì tạo lại ngay làm server_disconnected xen kẽ, A06 23:20) và GỘP các đoạn.
-// - Im imGuiMs (mặc định 5000, như end_of_turn_silence_ms) tính từ lúc đoạn cuối có kết quả, không từ lúc hết tiếng
-//   thật (bộ nhận dạng đã chờ ~1,5 s trước khi trả) → tổng im thực tế ≈ 1,5 + 5 s. Có tiếng / kết quả tạm mới thì huỷ hẹn.
+// - Im imGuiMs tính từ lúc đoạn cuối có kết quả, mà bộ nhận dạng đã chờ ~1,5 s sau khi hết tiếng mới trả. Sửa sau A3
+//   21:16 (2b40693: 0 lượt, chủ dự án ngừng 5–6 s): mặc định 3500 (lead 21:25) để tổng im ≈ 5 s như
+//   end_of_turn_silence_ms. Chỉ CHỮ MỚI (kết quả tạm có chữ khác trước) mới huỷ hẹn: onBeginningOfSpeech (CoTieng) bắn
+//   cả với tiếng nền nên không huỷ; lần nghe kết thúc không ra chữ thì không đẩy lùi hẹn đang chạy. Nếu không, tiếng nền
+//   ở mỗi lần nghe lại huỷ rồi hẹn lại từ đầu → lượt không bao giờ được gửi.
 // - Lời chốt "xong"/"hết": giữ đúng regex commit_re của máy tính (đứng riêng ở đầu hoặc sau dấu câu). Google thường
 //   trả chữ KHÔNG dấu câu, nên thêm: cả một đoạn kết quả chỉ là lời chốt (người dùng ngừng rồi nói riêng "xong") cũng
 //   tính. "làm xong rồi" ở giữa câu không dấu thì không chốt.
@@ -42,7 +45,7 @@ fun interface HenGio {
 }
 
 data class CauHinhNghe(
-    val imGuiMs: Long = 5000,
+    val imGuiMs: Long = 3500,
     val nghiGiuaLanMs: Long = 300,
     val duoiVongMs: Long = 300,
     val halfDuplex: Boolean = true,
@@ -63,6 +66,8 @@ class PhienNghe(
     private val guiLuot: (Luot) -> Unit,
     private val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { _, _ -> },
     private val khoa: KhoaNhanDang = KhoaNhanDang.CHUNG,
+    /** Nhật ký số (logcat LA-A3): sự kiện nhận dạng, hẹn/huỷ chốt, mã lỗi. KHÔNG ghi chữ, chỉ số ký tự. */
+    private val nhatKy: (String) -> Unit = {},
 ) : NguonNghe {
     private val words = cfg.tuChot.joinToString("|") { Regex.escape(it) }.ifEmpty { "(?!)" }
     private val commitRe = Regex("(?:^|(?<=[.,!?…;:]))\\s*(?:$words)(?:\\s+rồi)?\\s*[.!?…]*\\s*$", RegexOption.IGNORE_CASE)
@@ -142,23 +147,37 @@ class PhienNghe(
     private fun khiCoSuKien(e: SuKienNhan) {
         if (!dangLang) return                                 // sự kiện muộn sau khi đã dừng
         when (e) {
-            SuKienNhan.CoTieng -> huyHenIm()                  // nói tiếp trong cửa sổ im: cùng lượt
-            is SuKienNhan.Tam -> { if (e.text.isNotBlank()) { tamCuoi = e.text; huyHenIm() } }
+            // onBeginningOfSpeech bắn cả với tiếng nền: chỉ ghi, không huỷ hẹn chốt (A3 21:16)
+            SuKienNhan.CoTieng -> nhatKy("nhan co_tieng doan=${doan.size} hen=${huyIm != null}")
+            is SuKienNhan.Tam -> {
+                // chỉ chữ MỚI mới là "nói tiếp": huỷ hẹn chốt, lượt chờ đoạn này
+                if (e.text.isNotBlank() && e.text != tamCuoi) {
+                    if (tamCuoi.isEmpty()) nhatKy("nhan tam_dau ky_tu=${e.text.length} huy_hen=${huyIm != null}")
+                    tamCuoi = e.text
+                    huyHenIm()
+                }
+            }
             is SuKienNhan.Doan -> {
                 loiLienTiep = 0
                 tamCuoi = ""                                  // chữ tạm sau đoạn này thuộc câu kế tiếp
                 val chu = e.text.trim()
+                nhatKy("nhan doan ky_tu=${chu.length}")
                 if (chu.isNotEmpty()) themDoan(chu)
             }
             is SuKienNhan.Xong -> {
                 dangLang = false
                 loiLienTiep = 0
                 val chu = e.text.ifBlank { tamCuoi }.trim()
+                nhatKy("nhan xong ky_tu=${chu.length} cuoi_rong=${e.text.isBlank()}")
                 if (chu.isNotEmpty()) themDoan(chu) else henImNeuThieu()
                 henKhoiDong(cfg.nghiGiuaLanMs)
             }
             is SuKienNhan.Loi -> {
                 dangLang = false
+                nhatKy("nhan loi ma=${e.ma} lien_tiep=$loiLienTiep")
+                // đã có chữ tạm của lần nghe này (rồi lỗi / hết giờ): giữ chữ, không bỏ phí
+                val tam = tamCuoi.trim()
+                if (tam.isNotEmpty() && e.ma !in LOI_DUNG_HAN) { tamCuoi = ""; themDoan(tam) }
                 when {
                     e.ma in LOI_DUNG_HAN -> { huyHet(); datTrangThai(TrangThaiNghe.LOI, e.ma) }
                     e.ma == "no_match" || e.ma == "speech_timeout" -> { henImNeuThieu(); henKhoiDong(cfg.nghiGiuaLanMs) }   // im: nghe lại
@@ -182,6 +201,7 @@ class PhienNghe(
         doan += chu
         huyHenIm()
         huyIm = henGio.hen(cfg.imGuiMs) { huyIm = null; gui("silence") }
+        nhatKy("hen_chot ms=${cfg.imGuiMs} doan=${doan.size}")
     }
 
     private fun gui(by: String) {
@@ -189,6 +209,7 @@ class PhienNghe(
         if (doan.isEmpty()) return                            // chỉ nói "xong" khi chưa có gì: bỏ (như máy tính)
         val luot = Luot(doan.joinToString(" "), by, doan.size)
         doan.clear()
+        nhatKy("chot by=$by doan=${luot.soDoan} ky_tu=${luot.text.length}")
         guiLuot(luot)
     }
 
