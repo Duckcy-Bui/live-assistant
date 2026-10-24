@@ -596,28 +596,32 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
                        boot_id=boot_id(), heartbeat_s=cfg.health_heartbeat_s)
         poller = asyncio.create_task(hub.poll_health())
         dung_usb = None
-        if cfg.usb_stt_start is not None:
-            # Lỗi /stt (cổng bận, Whisper chưa sẵn) không làm hỏng máy chủ chính; chỉ ghi tên lỗi, không ghi chi tiết.
-            try:
-                dung_usb = await cfg.usb_stt_start()
-                hub.usb_stt_on = True
-                hub.health("usb_stt_start", port=cfg.usb_stt_port)
-            except Exception as e:
-                log.warning("không mở được /stt qua cáp: %s", type(e).__name__)
-                hub.health("usb_stt_error", stage="start", error=type(e).__name__)
-        yield
-        if dung_usb is not None:
+        # Dọn trong finally: lifespan thoát bằng ngoại lệ (huỷ task, lỗi) vẫn dừng /stt, đặt lại cờ và tắt hub
+        # (P2 la-brain dd0aae3 trên 5f0c6da).
+        try:
+            if cfg.usb_stt_start is not None:
+                # Lỗi /stt (cổng bận, Whisper chưa sẵn) không làm hỏng máy chủ chính; chỉ ghi tên lỗi, không ghi chi tiết.
+                try:
+                    dung_usb = await cfg.usb_stt_start()
+                    hub.usb_stt_on = True
+                    hub.health("usb_stt_start", port=cfg.usb_stt_port)
+                except Exception as e:
+                    log.warning("không mở được /stt qua cáp: %s", type(e).__name__)
+                    hub.health("usb_stt_error", stage="start", error=type(e).__name__)
+            yield
+        finally:
             hub.usb_stt_on = False
-            try:
-                r = dung_usb()
-                if inspect.isawaitable(r):
-                    await r
-                hub.health("usb_stt_stop")
-            except Exception as e:
-                hub.health("usb_stt_error", stage="stop", error=type(e).__name__)
-        poller.cancel()
-        await hub.shutdown()
-        hub.health("server_stop", uptime_s=round(time.monotonic() - hub.started_mono, 1))
+            if dung_usb is not None:
+                try:
+                    r = dung_usb()
+                    if inspect.isawaitable(r):
+                        await r
+                    hub.health("usb_stt_stop")
+                except Exception as e:
+                    hub.health("usb_stt_error", stage="stop", error=type(e).__name__)
+            poller.cancel()
+            await hub.shutdown()
+            hub.health("server_stop", uptime_s=round(time.monotonic() - hub.started_mono, 1))
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.hub = hub
