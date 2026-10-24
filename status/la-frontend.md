@@ -313,3 +313,7 @@
 - 22:38 ứng viên A4 mới: la-android-a4-ungvien 96a45e2 (7a4e352 + pick -x e724a924 GUID WS). Unit 286/0, lint 0/9, APK 3fb03400…67bf.
 - 22:44 bắt tay WS: la-android-a4-ws 997188a (trên 96a45e2). Unit 301/0, lint 0/9, APK 7d288a6d…3986. Chờ la-voice review.
 - 22:45 la-brain kiểm lại 997188a ĐẠT (32048bc, 19/19 fixture nguyên bản). Chờ la-voice review + lead.
+- 22:47 CHECKPOINT chuyển Codex: không việc dở; HEAD đang làm la-android-a4-ws 997188a; continuity viết xong.
+
+- 2026-10-24T22:53:08+07:00 — BẮT ĐẦU nhận phiên Codex thay Claude do quota (owner 22:47); đã đọc quy tắc, PLAN/TEAM-PLAN/TASKS, handoff, continuity và kế hoạch đêm. Worktree la-frontend và la-android-a4-ws sạch.
+- 2026-10-24T22:53:08+07:00 — SẴN SÀNG; đã gửi la-lead qua herdr agent prompt: chờ gộp A4 997188a, QA e2471726 ĐẠT source/JVM, brain 32048bc ĐẠT bắt tay. Bước tiếp: nhận review la-voice, sửa nếu có rồi báo hash + SHA APK, sau đó chờ giao việc. Không test/build mới, không A06/API trả tiền.

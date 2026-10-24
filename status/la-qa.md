@@ -508,3 +508,7 @@
 - 2026-10-24T22:34:25+07:00 START lead22:34 review ứng viên A4 7a4e352: giải xung đột khiNghe/mốc chu_nhan_cuoi/format moc+khung, archive JVM offline. Không API/adb/GPU.
 
 - 2026-10-24T22:45:04+07:00 UPDATE review A4:7a4e352 clean285PASS57s/APK35264115;96a45e2 clean286PASS44s/APK3fb03400 +3QA JVM8s +3Python0,03s. Lead22:44 đổi kết luận sang997188a (bắt tay WS); đang kiểm delta/build hash cuối, chưa báo ĐẠT997. Không API/adb/GPU.
+
+- 2026-10-24T22:50:07+07:00 DONE review APK A4 kết luận997188a ĐẠT source/JVM: e2471726237de9861d79cf095c1e48e252864dc8,301cleanPASS44s/lint0+9/APK7d288a6d khớp;3QA JVM7s+3Python0,02s. Không API/adb/A06/GPU. Tool CLI vẫn JSON chuẩn hoá, chưa import logcat thô; callback chưa âm thật. Đã gửi lead/frontend/voice.
+
+- 2026-10-24T22:50:26+07:00 Đính chính gửi tin: lead và voice đã nhận e2471726; Herdr trả agent_not_ready cho la-frontend (không còn active named agent), nên CHƯA gửi được frontend. Không tự retry/đọc pane khác; đã nhờ lead chuyển.
