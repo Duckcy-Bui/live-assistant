@@ -1,0 +1,245 @@
+{
+  "below_baseline": {
+    "state": "BLOCKED_ERROR",
+    "snapshots": [
+      {
+        "offset_s": 0.0,
+        "at": "2026-10-25T00:30:00+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "1000",
+        "total_usage_cents": "11",
+        "total_vnd": "110",
+        "baseline_vnd": "100",
+        "previous_total_vnd": "100",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "110",
+        "final_delta_vnd": "10",
+        "max_seen_total_vnd": "110",
+        "max_seen_delta_vnd": "10",
+        "warnings": [],
+        "error_code": null
+      },
+      {
+        "offset_s": 30.0,
+        "at": "2026-10-25T00:30:00+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "1000",
+        "total_usage_cents": "9.9",
+        "total_vnd": "99",
+        "baseline_vnd": "100",
+        "previous_total_vnd": "110",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "99",
+        "final_delta_vnd": "-1",
+        "max_seen_total_vnd": "110",
+        "max_seen_delta_vnd": "10",
+        "warnings": [
+          "usage_decreased"
+        ],
+        "error_code": "usage_below_baseline"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "usage_decreased",
+        "offset_s": 30.0,
+        "previous_total_vnd": "110",
+        "total_vnd": "99",
+        "comparison_basis": "last_sample"
+      }
+    ],
+    "may_release_slot": false,
+    "reconciled": false,
+    "billing_window_complete": null,
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false
+    },
+    "shutdown": {
+      "stopped": true
+    },
+    "baseline_vnd": "100",
+    "final_total_vnd": "99",
+    "final_delta_vnd": "-1",
+    "max_seen_total_vnd": "110",
+    "max_seen_delta_vnd": "10",
+    "error_phase": "usage",
+    "error_type": "ValueError",
+    "error_code": "usage_below_baseline"
+  },
+  "final_sample": {
+    "state": "SNAPSHOTS_COMPLETE",
+    "snapshots": [
+      {
+        "offset_s": 0.0,
+        "at": "2026-10-25T00:30:00+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "1000",
+        "total_usage_cents": "13",
+        "total_vnd": "130",
+        "baseline_vnd": "100",
+        "previous_total_vnd": "130",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "130",
+        "final_delta_vnd": "30",
+        "max_seen_total_vnd": "130",
+        "max_seen_delta_vnd": "30",
+        "warnings": [],
+        "error_code": null
+      },
+      {
+        "offset_s": 30.0,
+        "at": "2026-10-25T00:30:00+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "1000",
+        "total_usage_cents": "12",
+        "total_vnd": "120",
+        "baseline_vnd": "100",
+        "previous_total_vnd": "130",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "120",
+        "final_delta_vnd": "20",
+        "max_seen_total_vnd": "130",
+        "max_seen_delta_vnd": "30",
+        "warnings": [
+          "usage_decreased"
+        ],
+        "error_code": null
+      },
+      {
+        "offset_s": 120.0,
+        "at": "2026-10-25T00:30:00+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "1000",
+        "total_usage_cents": "11",
+        "total_vnd": "110",
+        "baseline_vnd": "100",
+        "previous_total_vnd": "120",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "110",
+        "final_delta_vnd": "10",
+        "max_seen_total_vnd": "130",
+        "max_seen_delta_vnd": "30",
+        "warnings": [
+          "usage_decreased"
+        ],
+        "error_code": null
+      }
+    ],
+    "warnings": [
+      {
+        "code": "usage_decreased",
+        "offset_s": 30.0,
+        "previous_total_vnd": "130",
+        "total_vnd": "120",
+        "comparison_basis": "last_sample"
+      },
+      {
+        "code": "usage_decreased",
+        "offset_s": 120.0,
+        "previous_total_vnd": "120",
+        "total_vnd": "110",
+        "comparison_basis": "last_sample"
+      }
+    ],
+    "may_release_slot": false,
+    "reconciled": false,
+    "billing_window_complete": null,
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false
+    },
+    "shutdown": {
+      "stopped": true
+    },
+    "baseline_vnd": "100",
+    "final_total_vnd": "110",
+    "final_delta_vnd": "10",
+    "max_seen_total_vnd": "130",
+    "max_seen_delta_vnd": "30",
+    "ledger_vnd": "10",
+    "shop_delta_vnd": "10",
+    "diff_vnd": "0",
+    "diff_pct": "0",
+    "unknown_count": 0,
+    "unknown_vnd": "0",
+    "within_10pct_arithmetic": true,
+    "run_error": null,
+    "snapshots_equal": false,
+    "eligible_for_reconciliation_review": true
+  },
+  "independent_orders": {
+    "seeds": 16,
+    "events_per_seed": 24,
+    "seed_base": 251048,
+    "counts": {
+      "reserved": 100,
+      "denied": 8,
+      "finalized": 62,
+      "checkpoint": 214,
+      "below_baseline": 5
+    }
+  },
+  "new_request_settlement": {
+    "before": "50",
+    "after": "50",
+    "ledger_final": "5",
+    "released": "0",
+    "policy": "lead00:40"
+  },
+  "estimated_to_final_after_new_request": {
+    "exposure_before": "50",
+    "exposure_after": "50"
+  },
+  "estimated_to_final_then_new_request": {
+    "a_estimated": "30",
+    "a_final": "5",
+    "b_final": "20",
+    "high_water_delta": "30",
+    "shop_excess": "0",
+    "exposure_before": "50",
+    "exposure_after": "50",
+    "requested": "30",
+    "admitted": false,
+    "cap": "60",
+    "actual_billing": "not_measured"
+  },
+  "original_P2_retest": {
+    "before": "50",
+    "after": "50",
+    "admitted": false,
+    "excess": "20",
+    "reason": "experiment_cap"
+  },
+  "no_poll_peak": {
+    "pinned": "40",
+    "actual": "1",
+    "denied": "21"
+  },
+  "candidate": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "offline_audit": {
+    "blocked_attempts": []
+  }
+}

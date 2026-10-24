@@ -1,0 +1,35 @@
+{
+  "candidate": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+  "production_commit": "808bc49b",
+  "policy": "lead 2026-10-25 00:40 exposure nondecreasing within run",
+  "sha256": {
+    "server/brain/t570_budget.py": "edaff7c4cce62f75a48770107dc5330c941bea81d9e92650fe8388da6f5c1579",
+    "server/brain/ledger.py": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+    "server/brain/t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+    "server/brain/probe_t540.py": "6034819f0ddf3b426fde43163d1f2aa6bf1c9a875df83b908443c503642718bf",
+    "server/voice/reviews/usage_settle_review_probe.py": "6410ec1f50ba056a34b8f307dd68cd54c0a1ce9a6c2d92499263e324ce197551",
+    "server/voice/reviews/usage_settle_fix_review_probe.py": "6506c957ce3191ef6945d80d87946402e1b09149a002af443667bcf7b52aeab5",
+    "server/voice/reviews/usage_monotonic_voice_probe.py": "e4ddf19d376aad780def8df3923d895fa5dd4209e5b47d58aff3a287317043a6",
+    "server/voice/reviews/usage_monotonic_voice_evidence.json": "e33af64dfb05295f9fb6acdd5d2d7720408871b8de9bc2707f101d2f890b265a"
+  },
+  "related_suite": {
+    "passed": 176,
+    "subtests_passed": 2769,
+    "seconds": 54.36,
+    "exit_code": 0,
+    "blocked_attempts": []
+  },
+  "independent_probes": {
+    "passed": 13,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 7.907,
+    "exit_code": 0,
+    "blocked_attempts": [],
+    "property_seeds": 16,
+    "events_per_seed": 24
+  },
+  "verdict": "DAT_SOURCE_CPU",
+  "actual_billing": "not_measured",
+  "qa_separate": "30e0e3960bd28f09d3b939f16d0f7a13f2482df6"
+}
