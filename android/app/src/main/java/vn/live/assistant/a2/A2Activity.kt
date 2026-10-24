@@ -67,6 +67,8 @@ class A2Activity : ComponentActivity() {
     private val baiCap = mutableStateOf<BaiDocCap?>(null)     // nút 5 đang chạy: để nút "Gửi câu này" chốt lượt
 
     private fun thuMuc(ten: String) = File(getExternalFilesDir(null), "a2/$ten").apply { mkdirs() }
+    /** Thư mục riêng trong bộ nhớ trong của app (chỉ app và run-as đọc được): dùng cho dữ liệu có chữ chủ dự án đọc. */
+    private fun thuMucRieng(ten: String) = File(filesDir, "a2/$ten").apply { mkdirs() }
     private fun gio() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
 
     private fun luu(ten: String, kq: JSONObject): File {
@@ -167,10 +169,11 @@ class A2Activity : ComponentActivity() {
                 Text("4. Đọc trực tiếp 5 câu (dùng micro, không lưu âm)")
             }
             // 5 (L-61, lead 11:21): bộ WER 30 câu / 379 từ qua CÁP tới Whisper trên PC (/stt). Cần cap-noi.sh (token +
-            // adb reverse 8771) và android/tools/cap-thu.sh day (đẩy câu vào a2/in/wer-30.tsv). Kết quả a2/out/cap-30-*.jsonl.
+            // adb reverse 8771) và android/tools/cap-thu.sh day. Câu mẫu và kết quả (chữ chủ dự án đọc) nằm trong thư mục
+            // RIÊNG của app files/a2/{in,out} (không phải bộ nhớ ngoài), kéo bằng run-as (QA review bbfc8dd).
             Button(onClick = { chay {
-                val tsv = File(thuMuc("in"), "wer-30.tsv")
-                if (!tsv.exists()) { nhatKy.add("Chưa có a2/in/wer-30.tsv: chạy android/tools/cap-thu.sh day"); return@chay }
+                val tsv = File(thuMucRieng("in"), "wer-30.tsv")
+                if (!tsv.exists()) { nhatKy.add("Chưa có files/a2/in/wer-30.tsv: chạy android/tools/cap-thu.sh day"); return@chay }
                 val cau = CauThu.docTsv(tsv.readText())
                 val token = runCatching { File(filesDir, KenhCapWs.FILE_TOKEN).readText().trim() }.getOrNull()
                 if (token.isNullOrEmpty()) { nhatKy.add("Chưa có token cáp: chạy android/tools/cap-noi.sh"); return@chay }
@@ -178,7 +181,7 @@ class A2Activity : ComponentActivity() {
                     KenhCapWs.mo(token, cau.firstOrNull()?.hoSo ?: "chung", chayTrenLuongChinh)
                 }
                 if (kenh == null) { nhatKy.add("Không nối được cáp: $lyDo"); return@chay }
-                val ra = File(thuMuc("out"), "cap-30-${gio()}.jsonl")
+                val ra = File(thuMucRieng("out"), "cap-30-${gio()}.jsonl")
                 val kq = suspendCancellableCoroutine<List<KetQuaCauThu>> { cont ->
                     val bai = BaiDocCap(kenh, MicAndroid(), HenGioAndroid, SystemClock::elapsedRealtime, cau,
                         hien = { c, dong -> cauDangDoc.value = c?.let { "$dong. Đọc to:\n\n${it.chu}" }; nhatKy.add(dong) }) {

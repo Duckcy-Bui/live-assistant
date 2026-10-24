@@ -1,7 +1,8 @@
 """L-61 bài thử đường cáp (docs/spike/android-stt-usb-thu.md): chấm a2/out/cap-30-*.jsonl của màn A2 nút 5 với bộ
 WER dự án (docs/spec/g2-wer-script.tsv, 30 câu / 379 từ) bằng ĐÚNG server.voice.wer (score_row + summarize như
 wer_session). Câu không có chữ (rejected / het_han / mat_cap / thiếu) vẫn tính với chữ rỗng, không bỏ câu.
-Chỉ in số và mã câu, không in chữ nhận được. Kết quả chấm đầy đủ ghi cạnh file vào (*.cham.json, quyền 600).
+Chỉ in số và mã câu, không in chữ nhận được. Kết quả chấm đầy đủ ghi cạnh file vào (*.cham.json, tạo mới quyền 600,
+có sẵn thì lỗi). Trùng id hoặc id lạ thì không chấm (thoát 2).
 Cách dùng: python3 android/tools/cap_wer.py <cap-30-….jsonl> [--tsv docs/spec/g2-wer-script.tsv]
 """
 import argparse
@@ -20,14 +21,42 @@ def p(a, q):
     return a[min(len(a) - 1, int(q * len(a)))] if a else None
 
 
+BY = {'silence', 'word', 'key', None}                       # giá trị hợp lệ của 'by' (giao thức /stt)
+LOAI = {'final', 'rejected', 'het_han', 'mat_cap', 'dung', 'mic_loi'}
+SO = ('co_tieng_ms', 'het_tieng_ms', 'chot_ms', 'gui_ngay_ms')
+
+
+def doc_ket_qua(ket_qua: Path, id_hop_le: set[str]) -> dict:
+    """Kiểm từng dòng (QA review bbfc8dd): id trùng / id lạ / by, loai, mode ngoài danh sách / kiểu sai → ValueError.
+    Thông báo lỗi chỉ có số dòng và tên trường, không chép giá trị (có thể là chữ chủ dự án)."""
+    theo_id, loi = {}, []
+    for so, line in enumerate(ket_qua.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            loi.append(f'dòng {so}: không phải JSON'); continue
+        if not isinstance(r, dict):
+            loi.append(f'dòng {so}: không phải object'); continue
+        sai = [k for k, ok in (('id', r.get('id') in id_hop_le), ('by', r.get('by') in BY),
+                               ('loai', r.get('loai') in LOAI), ('mode', r.get('mode', 'cap') == 'cap'),
+                               ('text', isinstance(r.get('text', ''), str)),
+                               *((k, r.get(k) is None or (type(r.get(k)) is int)) for k in SO)) if not ok]
+        if sai:
+            loi.append(f"dòng {so}: trường không hợp lệ {sai}"); continue
+        if r['id'] in theo_id:
+            loi.append(f"dòng {so}: trùng id {r['id']}"); continue     # id đã kiểm thuộc bộ câu (W01…): in được
+        theo_id[r['id']] = r
+    if loi:
+        raise ValueError('; '.join(loi[:10]) + (f' (+{len(loi) - 10} lỗi)' if len(loi) > 10 else ''))
+    return theo_id
+
+
 def cham(ket_qua: Path, tsv: Path, manifest: Path) -> dict:
     items = load_tsv(tsv)
     profiles = load_profiles(manifest)
-    theo_id = {}
-    for line in ket_qua.read_text(encoding='utf-8').splitlines():
-        if line.strip():
-            r = json.loads(line)
-            theo_id[r['id']] = r
+    theo_id = doc_ket_qua(ket_qua, {it.id for it in items})
     rows, khong_chu = [], []
     for it in items:
         r = theo_id.get(it.id)
@@ -58,9 +87,17 @@ def main(argv=None) -> int:
     ap.add_argument('--tsv', type=Path, default=GOC / 'docs/spec/g2-wer-script.tsv')
     ap.add_argument('--manifest', type=Path, default=GOC / 'profiles/manifest.toml')
     a = ap.parse_args(argv)
-    kq = cham(a.ket_qua, a.tsv, a.manifest)
+    try:
+        kq = cham(a.ket_qua, a.tsv, a.manifest)
+    except ValueError as e:
+        print(f'Không chấm: {e}', file=sys.stderr)
+        return 2
     ra = a.ket_qua.with_suffix('.cham.json')
-    fd = os.open(ra, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+    try:                            # tạo mới 600; có sẵn thì lỗi, không ghi đè giữ quyền cũ (QA review bbfc8dd, lead 11:44)
+        fd = os.open(ra, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    except FileExistsError:
+        print(f'Không chấm: đã có {ra.name}; xoá hoặc chuyển đi rồi chấm lại.', file=sys.stderr)
+        return 2
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
         json.dump(kq, f, ensure_ascii=False, indent=1)
     t = kq['tong']

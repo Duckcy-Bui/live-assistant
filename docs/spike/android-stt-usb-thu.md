@@ -6,7 +6,7 @@ la-voice, 24/10/2026, việc của la-lead lúc 11:21. Đây là kịch bản đ
 
 - Đo WER nghiệm thu ở đường cáp: chủ dự án đọc bộ WER của dự án vào micro A06, âm thanh qua cáp tới Whisper trên PC. Ngưỡng A4 là **WER ≤ 10%** trên **30 câu / 379 từ** ([android-a3-a4.md](../spec/android-a3-a4.md)). Không dùng số WER PC cũ thay cho lần đo này.
 - Đo độ trễ chốt lượt bằng **đồng hồ điện thoại**.
-- Kiểm app A3 hiện đúng nhãn đường đang dùng, và rơi về "Trên điện thoại" khi gỡ cáp.
+- **Chỉ đi qua màn A2 nút 5: chỉ nhận dạng.** Đường này chỉ gửi âm tới `/stt` (127.0.0.1:8771 qua cáp) và nhận chữ về. Không gọi brain, không POST model, **0đ, không cần GO trả tiền**. Test `BaiDocCapTest.duongNut5KhongChamBrainHayShop` kiểm điều này trong mã. Việc kiểm nhãn của app A3 không thuộc bài này.
 
 ## 2. Cần có trước
 
@@ -28,17 +28,10 @@ Ghi giờ từng bước vào `status/` theo `date`.
    .venv/bin/python -m server.app --config <config-tam>.toml --brain fake --tts fake
    ```
    Chờ `curl -s http://127.0.0.1:8770/ready` trả `"ready":true` và `/health` có `"usb_stt":"on"`.
-3. **Cài APK** (xin lead trước): `adb install -r <apk>`, ghi sha256. Mở màn A2 một lần cho app tạo thư mục:
-   `adb shell am start -n vn.live.assistant/.a2.A2Activity`.
+3. **Cài APK** (xin lead trước): `adb install -r <apk>`, ghi sha256.
 4. **Nối cáp:** `android/tools/cap-noi.sh`. Lệnh này `adb reverse` **chỉ** tcp:8771 và chép token qua stdin. Kết quả phải in "Đã nối cáp".
-5. **Đẩy bộ câu:** `android/tools/cap-thu.sh day`. Kết quả phải in "Đã đẩy 30 câu".
-6. **Kiểm app A3 ở chế độ cáp** (khoảng 1 phút, không tốn tiền):
-   1. Mở app (MainActivity), bấm Bắt đầu, cho quyền micro.
-   2. Ô nghe phải hiện **"Qua máy tính (cần cắm cáp)"**.
-   3. Chủ dự án nói một câu ngắn. Lượt phải hiện ra. Câu trả lời báo thiếu khóa (0đ, chưa gửi) là đúng.
-   4. Thử rơi về: chạy `android/tools/cap-noi.sh go`. Nhãn phải đổi sang **"Trên điện thoại"**, phiên không treo.
-   5. Chạy lại `android/tools/cap-noi.sh` để nối lại.
-   6. **Bấm Dừng phiên** trước khi sang bước 7: khoá nhận dạng không cho màn A2 chạy song song.
+5. **Đẩy bộ câu:** `android/tools/cap-thu.sh day`. Kết quả phải in "Đã đẩy 30 câu". Câu được ghi vào thư mục riêng của app (`files/a2/in/wer-30.tsv`) bằng `run-as` qua stdin, không qua bộ nhớ ngoài.
+6. **Không mở app A3 trong bài này** (QA review bbfc8dd, lead 11:44). Câu hỏi nói vào A3 đi tới client shop trên **điện thoại**; brain giả trên PC không chặn được, và từ A3 máy có thể có khóa. Kiểm nhãn "Qua máy tính (cần cắm cáp)" / rơi về của A3 là việc riêng, cần lead quyết về khóa và GO.
 7. **Đọc 30 câu (chủ dự án):** vào màn A2, bấm **"5. Đọc 30 câu qua cáp (Whisper trên máy tính)"**.
    - Màn hiện "Câu n/30 (Wxx). Đọc to:" kèm câu. Chờ khoảng 1,5 s rồi đọc to, rõ, bình thường, cầm máy cách miệng 20–30 cm.
    - Đọc xong thì **im cho tới khi câu sau hiện**. Máy tính chốt sau 5 s im, theo đúng cách app chạy thật. Muốn nhanh hơn thì bấm "Gửi câu này".
@@ -46,12 +39,13 @@ Ghi giờ từng bước vào `status/` theo `date`.
    - Đọc vấp thì cứ đọc tiếp, không đọc lại. Câu máy nhận sai vẫn tính; không bỏ câu.
    - Mỗi câu tối đa 30 s. Không nghe thấy gì thì ghi `het_han` và sang câu sau.
    - Cả lượt khoảng 6–7 phút. Xong thì nhật ký hiện "Qua cáp: n/30 câu có chữ".
-8. **Kéo và chấm:** `android/tools/cap-thu.sh keo`. Lệnh in:
+   - Bài này chỉ gửi âm tới `/stt` trên PC, không gọi brain hay shop.
+8. **Kéo và chấm:** `android/tools/cap-thu.sh keo`. Lệnh kéo file kết quả mới nhất trong thư mục riêng của app (`files/a2/out/cap-30-*.jsonl`) bằng `adb exec-out run-as … cat`. File trùng `id` hoặc có `id` lạ thì không chấm. Lệnh in:
    - WER tổng (thay + bỏ + thêm / 379), WER theo hồ sơ;
    - các câu không có chữ;
    - độ trễ chốt.
 
-   Bản chấm chi tiết có chữ nhận được nằm ở `android/a2-ket-qua/*.cham.json` (quyền 600, thư mục 700). **Không commit, không chép chữ vào báo cáo.**
+   Bản chấm chi tiết có chữ nhận được nằm ở `android/a2-ket-qua/*.cham.json` (tạo mới quyền 600, thư mục 700; file có sẵn thì lệnh báo lỗi, không ghi đè). **Không commit, không chép chữ vào báo cáo.**
 9. **Gỡ:**
    1. `android/tools/cap-noi.sh go`. Lệnh này gỡ `adb reverse tcp:8771` và xoá token trên điện thoại.
    2. Kiểm `adb reverse --list` không còn `tcp:8771`.
@@ -81,6 +75,6 @@ Mọi mốc đều tính từ lúc câu hiện, theo đồng hồ điện thoạ
 ## 6. Riêng tư và an toàn
 
 - Âm thanh không lưu ở đâu cả: app gửi từng khung qua cáp, PC nhận dạng xong thì bỏ. Log PC chỉ có số.
-- Chữ nhận được là câu mẫu chủ dự án đọc. Chữ này chỉ nằm trong thư mục riêng của app và `android/a2-ket-qua` (600/700), không commit.
+- Chữ nhận được là câu mẫu chủ dự án đọc. Chữ này chỉ nằm trong thư mục riêng của app ở bộ nhớ trong (`files/a2`, đọc bằng `run-as`, không nằm trên `/sdcard`) và `android/a2-ket-qua` (600/700, tạo mới; có sẵn thì lỗi). Không commit.
 - Chỉ `adb reverse tcp:8771`, không bao giờ 8770. `cap-noi.sh` từ chối `LA_STT_PORT` khác 8771. Token đi qua stdin, không in ra.
-- Không gọi API trả tiền: brain giả trên PC; A3 chưa có khóa nên câu trả lời báo thiếu khóa, 0đ.
+- Không gọi API trả tiền: bài chỉ dùng A2 nút 5. `BaiDocCap` và nút 5 chỉ dùng `KenhCap` (/stt loopback) và micro, không có client brain/shop (có test kiểm). Brain giả trên PC chỉ để máy chủ khởi động không tốn tiền.
