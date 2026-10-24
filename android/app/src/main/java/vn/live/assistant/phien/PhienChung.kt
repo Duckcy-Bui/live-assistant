@@ -85,7 +85,8 @@ object PhienChung {
                 ChonDuongNghe(HenGioAndroid,
                     thuCap = thuCapAndroid(app) { "chung" },
                     taoCap = { kenh, mat ->
-                        PhienNgheCap(kenh, MicAndroid(), HenGioAndroid, CauHinhNghe(), guiLuot, bao, KhoaNhanDang.CHUNG, mat)
+                        PhienNgheCap(kenh, MicAndroid(), HenGioAndroid, CauHinhNghe(), guiLuot, bao, KhoaNhanDang.CHUNG, mat,
+                            chuDangNghe = { gui(SuKien.ChuDangNghe(it)) })   // chữ đang nghe qua cáp: chỉ trên màn
                     },
                     may = may,
                     baoDuong = { d, lyDo -> Log.i(TAG, "duong_nghe ${d.name} ly_do=$lyDo"); gui(SuKien.DuongDoi(d, lyDo)) },

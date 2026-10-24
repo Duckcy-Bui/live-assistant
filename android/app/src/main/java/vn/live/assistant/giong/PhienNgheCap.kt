@@ -67,6 +67,10 @@ interface MicCap {
  * half_duplex: khi trợ lý đọc thì gửi listen:false và ngừng gửi âm; đọc xong chờ duoiVongMs rồi listen:true.
  * Khi không gửi âm thì ping mỗi pingMs để PC không đóng vì im (30 s). Mất kênh → LOI "cap_mat" và gọi [mat].
  * Dùng một lần: dừng rồi thì ChonDuongNghe tạo phiên mới với kênh mới.
+ * Không có hẹn chốt ở điện thoại (luật 3500 ms / CoTieng của PhienNghe không áp dụng): PC đo im từ hết tiếng thật.
+ * [chuDangNghe] (lead 22:14): chữ đang nghe để HIỆN trên màn, không log. 'partial' của /stt là transcript_preview của CẢ
+ * lượt (thay thế, không gộp), chỉ đến sau mỗi lần ngừng ≥ ~450 ms + thời gian Whisper; null khi lượt chốt/bị bỏ, khi
+ * ngừng gửi âm (tạm dừng, trợ lý đọc), dừng hoặc mất kênh.
  */
 class PhienNgheCap(
     private val kenh: KenhCap,
@@ -78,6 +82,7 @@ class PhienNgheCap(
     private val khoa: KhoaNhanDang = KhoaNhanDang.CHUNG,
     private val mat: () -> Unit = {},
     private val pingMs: Long = 10_000,
+    private val chuDangNghe: (String?) -> Unit = {},
 ) : NguonNghe {
     override var trangThai = TrangThaiNghe.DUNG
         private set
@@ -86,6 +91,7 @@ class PhienNgheCap(
     private var daDong = false
     private var huyNgheLai: (() -> Unit)? = null
     private var huyPing: (() -> Unit)? = null
+    private var coChu = false
 
     init { kenh.nghe = { khiCoTin(it) } }
 
@@ -101,6 +107,7 @@ class PhienNgheCap(
         if (daDong) return
         daDong = true
         dongHet()
+        xoaChu()
         kenh.gui(mapOf("type" to "bye"))
         kenh.dong()
         datTrangThai(TrangThaiNghe.DUNG)
@@ -141,6 +148,7 @@ class PhienNgheCap(
     private fun moGui() { kenh.gui(mapOf("type" to "listen", "on" to true)); dangGui = true }
 
     private fun ngungGui() {
+        xoaChu()
         huyNgheLai?.invoke(); huyNgheLai = null
         if (dangGui || trangThai == TrangThaiNghe.NGHE) kenh.gui(mapOf("type" to "listen", "on" to false))
         dangGui = false
@@ -158,19 +166,28 @@ class PhienNgheCap(
     private fun khiCoTin(e: SuKienCap) {
         if (daDong) return
         when (e) {
+            is SuKienCap.Tam -> {
+                val chu = e.text.trim()
+                if (chu.isNotEmpty() && trangThai == TrangThaiNghe.NGHE && dangGui) { coChu = true; chuDangNghe(chu) }
+            }
+            is SuKienCap.BoQua -> xoaChu()
             is SuKienCap.Chot -> {
+                xoaChu()
                 val chu = e.text.trim()
                 if (chu.isNotEmpty() && trangThai != TrangThaiNghe.DUNG) guiLuot(Luot(chu, e.by, 1))
             }
             is SuKienCap.Dong -> {
                 daDong = true
                 dongHet()
+                xoaChu()
                 datTrangThai(TrangThaiNghe.LOI, "cap_mat")
                 mat()
             }
             else -> {}
         }
     }
+
+    private fun xoaChu() { if (coChu) { coChu = false; chuDangNghe(null) } }
 
     private fun dongHet() {
         dangGui = false

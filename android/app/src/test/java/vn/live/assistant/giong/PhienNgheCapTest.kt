@@ -46,6 +46,32 @@ class PhienNgheCapTest {
         assertEquals(Luot("Gửi ngay.", "word", 1), luot.last())
     }
 
+    /** Lead 22:14: chữ đang nghe qua cáp = preview CẢ lượt (thay thế); xoá khi chốt / bỏ / ngừng gửi / dừng / mất kênh. */
+    @Test fun chuDangNgheTuPreviewCuaPc() {
+        val chu = mutableListOf<String?>()
+        val p = PhienNgheCap(kenh, mic, gio, CauHinhNghe(), { luot += it }, { t, m -> tt += t to m }, khoa, { mat++ },
+            chuDangNghe = { chu += it })
+        kenh.ban(SuKienCap.Tam("chưa nghe")); assertEquals("chưa bắt đầu: không hiện", 0, chu.size)
+        p.batDau()
+        kenh.ban(SuKienCap.CoTieng(1)); kenh.ban(SuKienCap.Tam("  ")); assertEquals(0, chu.size)
+        kenh.ban(SuKienCap.Tam("mở file")); kenh.ban(SuKienCap.Cho(4550)); kenh.ban(SuKienCap.Tam("mở file README"))
+        assertEquals(listOf<String?>("mở file", "mở file README"), chu)
+        kenh.ban(SuKienCap.Chot("Mở file README.", "silence"))
+        assertEquals(listOf<String?>("mở file", "mở file README", null), chu)
+        assertEquals(1, luot.size)
+        kenh.ban(SuKienCap.BoQua("ngan")); assertEquals("không có chữ thì không báo null lặp", 3, chu.size)
+        kenh.ban(SuKienCap.Tam("a")); kenh.ban(SuKienCap.BoQua("ngan")); assertEquals(listOf("a", null), chu.takeLast(2))
+        kenh.ban(SuKienCap.Tam("b")); p.datDangDoc(true); assertEquals(listOf("b", null), chu.takeLast(2))
+        kenh.ban(SuKienCap.Tam("khi đọc")); assertEquals("ngừng gửi âm: không hiện", null, chu.last())
+        p.datDangDoc(false); gio.chay(300)
+        kenh.ban(SuKienCap.Tam("c")); p.tamDung(); assertEquals(listOf("c", null), chu.takeLast(2))
+        p.tiepTuc(); kenh.ban(SuKienCap.Tam("d")); kenh.ban(SuKienCap.Dong(1006)); assertEquals(listOf("d", null), chu.takeLast(2))
+        val n = chu.size; p.dung(); assertEquals(n, chu.size)
+        val k2 = KenhGia()
+        val p2 = PhienNgheCap(k2, MicGia(), gio, CauHinhNghe(), { }, { _, _ -> }, KhoaNhanDang(), { }, chuDangNghe = { chu += it })
+        p2.batDau(); k2.ban(SuKienCap.Tam("e")); p2.dung(); assertEquals(listOf("e", null), chu.takeLast(2))
+    }
+
     @Test fun halfDuplexNgungGuiKhiDocVaPingGiuKetNoi() {
         val p = phien(); p.batDau()
         p.datDangDoc(true)
