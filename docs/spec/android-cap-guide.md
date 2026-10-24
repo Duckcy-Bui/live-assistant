@@ -1,9 +1,9 @@
 # Dùng nhận giọng qua cáp trên A06 — bản nháp L-61
 
-**CHƯA DÙNG — CHỜ LEAD CÀI BẢN ĐÃ QA:** main `099fdbf` đã có `cap-noi.sh` khóa 8771 (`8b9f4d0`) và hook `/stt` sửa hai P2. App cáp `la-android-a3-cap` `bf5a047` chưa gộp main/chưa cài; QA bài thử `8f58b09` không thay QA APK ghép và kiểm A06.
-Nguồn: [thiết kế cáp](../spike/android-stt-usb.md) trên main; `bf5a047:docs/spike/android-stt-usb-thu.md` tại nhánh app, chỉ nhận giọng.
+**CHƯA DÙNG — CHỜ LEAD CÀI BẢN ĐÃ QA:** main `099fdbf` đã có `cap-noi.sh` khóa 8771 (`8b9f4d0`) và hook `/stt` sửa hai P2. App cáp `la-android-a3-cap` `8cb7794` (APK debug `12ab4f2a…`, SHA đầy đủ ở [bảng bản tham chiếu](android-a3-a4.md)) chưa gộp main/chưa cài; QA bài thử `8f58b09` không thay QA APK ghép và kiểm A06.
+Nguồn: [thiết kế cáp](../spike/android-stt-usb.md) trên main; `8cb7794:docs/spike/android-stt-usb-thu.md` tại nhánh app, chỉ nhận giọng.
 
-1. Khi lead giao lượt máy, nhờ team chuẩn bị `.scratch/usb-stt.toml` trong dự án với `[app.usb_stt] enabled = true`, cổng `8771`, chỉ nghe `127.0.0.1`; không đổi cổng.
+1. Khi lead giao lượt máy, nhờ team chuẩn bị `.scratch/usb-stt.toml` trong dự án với `[app.usb_stt] enabled = true`, cổng `8771`, chỉ nghe `127.0.0.1`; không đổi cổng, giữ **`stt_hint` TẮT** theo lead 12:20.
 2. Tại `~/work/live-assistant`, bật PC theo bài thử: `.venv/bin/python -m server.app --config .scratch/usb-stt.toml --brain fake --tts fake`; chờ sẵn sàng, không mở máy chủ thứ hai.
 3. Cắm A06, mở khóa, bật **USB debugging (Gỡ lỗi USB)** và bấm **Allow/Cho phép** cho máy tính của bạn.
 4. Từ thư mục dự án trên PC, chạy `android/tools/cap-noi.sh`; chờ **Đã nối cáp**. Không chép hoặc gửi mã kết nối qua chat.
