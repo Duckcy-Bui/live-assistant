@@ -1,0 +1,2 @@
+moc luot=1 mau=0 ly_do=xong chot_ms=20000 tuong_chot_ms=1792850000000 chu_nhan_cuoi_ms=20000 chu_dau_ms=20050 doan_dau_ms=20050 am_dau_cb_ms=20150 ket_ms=20160
+nghe_lai luot=1 mono_ms=20160

@@ -1,0 +1,4 @@
+moc luot=1 mau=0 ly_do=huy chot_ms=10500 tuong_chot_ms=1792850000000 chu_nhan_cuoi_ms=10500 chu_dau_ms=- doan_dau_ms=- am_dau_cb_ms=- ket_ms=10500
+moc luot=2 mau=0 ly_do=huy chot_ms=11500 tuong_chot_ms=1792850000000 chu_nhan_cuoi_ms=- chu_dau_ms=- doan_dau_ms=- am_dau_cb_ms=- ket_ms=11500
+moc luot=1 mau=0 ly_do=huy chot_ms=10500 tuong_chot_ms=1792850000000 chu_nhan_cuoi_ms=10500 chu_dau_ms=- doan_dau_ms=- am_dau_cb_ms=- ket_ms=10500
+moc luot=2 mau=0 ly_do=huy chot_ms=11500 tuong_chot_ms=1792850000000 chu_nhan_cuoi_ms=- chu_dau_ms=- doan_dau_ms=- am_dau_cb_ms=- ket_ms=11500

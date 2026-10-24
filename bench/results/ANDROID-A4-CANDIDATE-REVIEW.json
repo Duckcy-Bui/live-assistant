@@ -1,0 +1,64 @@
+{
+  "candidate": "997188ae529df90a45f6d383bb765831b74acdcb",
+  "baseline": "53bb1e27223dd90ce775eab95ff19cdd94e188f2",
+  "qa_tool_pin": "449d892814a59f39f0b9aea9616a1d147c810f2e",
+  "verdict": "PASS_SOURCE_JVM",
+  "clean_build": {
+    "tests": 301,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 44,
+    "lint_errors": 0,
+    "lint_warnings": 9
+  },
+  "apk": {
+    "bytes": 23504273,
+    "sha256": "7d288a6d8030cf65af5551420ea67268fad8b951cef3d5b4adb36765cc993986"
+  },
+  "qa_focused_jvm": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 7
+  },
+  "qa_log_json": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.02
+  },
+  "intermediate": [
+    {
+      "pin": "7a4e3526cae71032b2796524a27b0403788f8941",
+      "tests": 285,
+      "gradle_seconds": 57,
+      "apk_sha256": "352641159181f20ebf5cbd7f1b57bfae8a4ec8adf5806002f71da0fa56d65643"
+    },
+    {
+      "pin": "96a45e26bac4a35fa7b5851311b696d71362809e",
+      "tests": 286,
+      "gradle_seconds": 44,
+      "apk_sha256": "3fb03400123300884da09af44070a5eb32b33e63f68b8637ca867aa8d1cb67bf"
+    }
+  ],
+  "logs_sha256": {
+    "qa-a4-candidate-7a4e352-build.log": "d20e1edee378c3c95790ad82808f56765e16ed07181ec75231c8f2660ec0bc52",
+    "qa-a4-candidate-96a45e2-build.log": "732e8ae8585ba7c83a742e46ccef1ff55b6c75c0adce23bd4f829f7b873e5988",
+    "qa-a4-candidate-997188a-build.log": "44d4302f22034cfefcd850b985b4f3627036cdea003aa8f85399c14baabcda3b",
+    "qa-a4-candidate-997188a-probes.log": "89e119134fb64bdb2c79256ade6523165eb0e6cddf6e93165481444fbb1ffeb8"
+  },
+  "fixture_sha256": {
+    "qa-a4-frames.txt": "29041ec37351824f4f2c6e6dbdee8e61760d49495cbc51df6247e0790d7e9e9e",
+    "qa-a4-timing.txt": "9cadb4deb5302033cde372978aa76bd49fcc27ba5024caa87d08f26cd7eaa456",
+    "qa-a4-word.txt": "06e0e123dc79d801bbf8402cbda4043232174284f425c4a7e04e75ddd9f25cb1"
+  },
+  "brain_money_manifest_nsc_unchanged": true,
+  "raw_logcat_cli": false,
+  "device_runtime": "UNRUN",
+  "physical_audio": "UNRUN",
+  "paid_api_calls": 0,
+  "adb_calls": 0
+}
