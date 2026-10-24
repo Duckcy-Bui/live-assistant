@@ -7,12 +7,14 @@ import tempfile
 import threading
 from types import SimpleNamespace
 import unittest
+import httpx
 from unittest.mock import patch
 
 from .ledger import BudgetLedger
 from .t570_budget import ExperimentBudget
 from .t570_stop import ParentStop
 from .t570_entrypoint import WSExperiment
+from .t570_entrypoint import execution_plan
 from . import t570_parent as parent
 
 
@@ -48,9 +50,16 @@ class StopTests(unittest.IsolatedAsyncioTestCase):
     async def test_cancel_parent_sends_eof_waits_exit_checks_cleanup_and_keeps_slot(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as td:
             root=Path(td);(root/'data').mkdir()
-            plan={'sha256':'a'*64,'max_run_vnd':100,'max_arm_vnd':100,'execution':{'port':18770}}
+            pricing={'pricing_version':'fixture','groups':[dict(name='fixture',ratio=1,models=[dict(
+                name='fixture-model',quotaType=0,input=1,completion=1,cacheRead=1,cacheWrite=1,price=1)])]}
+            raw=json.dumps(pricing).encode();(root/'price').write_bytes(raw)
+            plan={'max_run_vnd':100,'max_arm_vnd':100}
             cfg=SimpleNamespace(root=root,main_root=root,cost={
-                'ledger_path':root/'ledger','daily_vnd':20000,'credit_to_vnd':3250})
+                'ledger_path':root/'ledger','daily_vnd':20000,'credit_to_vnd':3250,
+                'claude_group':'fixture','pricing_url':'https://fixture.invalid/pricing'},
+                policy=SimpleNamespace(light_model='fixture-model'))
+            plan=execution_plan(plan,port=18770,settle_s=[0],pricing=pricing,pricing_raw=raw,
+                config=cfg,output=root/'result',fence=root/'started')
             approval=SimpleNamespace(sha256='b'*64,path=root/'go',verify=lambda *a:{'go_ref':'fixture'})
             started=asyncio.Event();eof=threading.Event();finish=threading.Event();calls=[]
             loop=asyncio.get_running_loop()
@@ -82,7 +91,10 @@ class StopTests(unittest.IsolatedAsyncioTestCase):
                  patch.object(parent.subprocess,'Popen',side_effect=spawn), \
                  patch.object(parent,'finish_exited_child',side_effect=AssertionError('no settle after cancel')):
                 task=asyncio.create_task(parent.parent_run(cfg,root/'price',root/'plan',plan,approval,
-                    root/'result',clean_before=True))
+                    root/'result',clean_before=True,pricing_transport=httpx.MockTransport(
+                        lambda request:httpx.Response(200,content=raw)),key_factory=Key,
+                    process_factory=spawn,environment_factory=lambda:env,usage_transport=httpx.MockTransport(
+                        lambda request: self.fail('usage after cancel'))))
                 try:
                     await asyncio.wait_for(started.wait(),2)
                     task.cancel()

@@ -7,6 +7,7 @@ import subprocess
 import sys
 from decimal import Decimal
 from types import SimpleNamespace
+import httpx
 
 from .bench_t478 import Journal
 from .ledger import BudgetLedger, money
@@ -16,6 +17,9 @@ from .t570_entrypoint import SHARED_SLOT, ledger_admission
 from .t570_finalize import RunFinalizer
 from .t570_slot import RunSlot
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
+from .t570_pricing import artifact_paths, verify_price_plan, check_live_price, create_fence
+from .t570_plan import canonical, digest
+from . import t570_entrypoint as entry
 
 
 class ExitedController:
@@ -84,8 +88,23 @@ async def finish_exited_child(config, plan, ledger, process, report, slot, key_r
     return report
 
 
-async def parent_run(config, pricing_path, plan_path, plan, approval, output, *, clean_before):
+async def parent_run(config, pricing_path, plan_path, plan, approval, output, *, clean_before,
+                     fence=None, pricing_transport=None, usage_transport=None, key_factory=None, process_factory=None,
+                     environment_factory=None):
     """Chỉ CLI đã qua cờ+GO gọi. Không kill con; Ctrl-C giữ slot và con tự drain."""
+    fixture=isinstance(pricing_transport,httpx.MockTransport)
+    if fixture:
+        if (not isinstance(usage_transport,httpx.MockTransport) or
+                not all(callable(x) for x in (key_factory,process_factory,environment_factory))):
+            raise ValueError('fixture_parent_requires_fake_ports')
+    elif (not entry.LIVE_ENTRYPOINT_ENABLED or any(x is not None for x in
+            (key_factory,process_factory,environment_factory,pricing_transport,usage_transport))):
+        raise ValueError('live_entrypoint_closed_pending_review_GO')
+    if plan.get('sha256') != digest(canonical({k:v for k,v in plan.items() if k!='sha256'})):
+        raise ValueError('GO_or_plan_mismatch')
+    output,fence=artifact_paths(config,plan,output,fence)
+    pricing_raw=Path(pricing_path).read_bytes()
+    verify_price_plan(config,plan,pricing_raw,json.loads(pricing_raw))
     grant=approval.verify(plan,__import__('datetime').datetime.now().astimezone().date().isoformat())
     ledger=BudgetLedger(Path(config.cost['ledger_path']),cap_vnd=config.cost['daily_vnd'])
     admission=ledger_admission(ledger)
@@ -97,7 +116,7 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         ledger_day=ledger.day(),clean_before=clean_before is True and admission['reserved_count']==0,
         daily_remaining_vnd=admission['remaining'],max_run_vnd=plan['max_run_vnd'])
     slot.guard=lambda:approval.verify(plan,ledger.day())
-    environment=EnvironmentGuard()
+    environment=environment_factory() if fixture else EnvironmentGuard()
     state={'task':'T5.70','state':'PARENT_PREFLIGHT','plan_sha256':plan['sha256'],
            'go_sha256':approval.sha256,'slot_released':False}
     journal=Journal(Path(str(output)+'.parent.json'),state)
@@ -107,19 +126,26 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
     try:
         state['environment_checks']=environment.checks
         await environment.check('before_startup')
-        key=PinnedKey(slot)
+        create_fence(fence,plan,grant['go_ref'])
+        state['pricing_gate']={};journal.save()
+        await check_live_price(config,plan,slot,state['pricing_gate'],transport=pricing_transport)
+        journal.save()
+        key=(key_factory if fixture else PinnedKey)(slot)
         key()  # ghim trong RAM trước spawn; không gửi nội dung key sang con
         seed_read,seed_write=os.pipe()
-        os.write(seed_write,json.dumps({'key_stamp':key._stamp}).encode())
+        # Pipe 4096 byte chỉ mang hash, không mang chuỗi version/bảng giá dài từ upstream.
+        evidence={k:state['pricing_gate'][k] for k in ('state','pricing_sha256','pricing_binding_sha256')}
+        os.write(seed_write,json.dumps({'key_stamp':key._stamp,'pricing_gate':evidence}).encode())
         os.close(seed_write);seed_write=None
         stop_read,stop_write=os.pipe()
         command=[sys.executable,'-m','server.brain.t570_cli','--child',
             '--root',str(config.root),'--plan',str(plan_path),'--pricing',str(pricing_path),
             '--go-file',str(approval.path),'--go-sha256',approval.sha256,
             '--max-run-vnd',str(plan['max_run_vnd']),'--max-arm-vnd',str(plan['max_arm_vnd']),
-            '--output',str(output),'--slot-fd',str(slot.fd),'--seed-fd',str(seed_read),
+            '--output',str(output),'--fence',str(fence),'--slot-fd',str(slot.fd),'--seed-fd',str(seed_read),
             '--stop-fd',str(stop_read)]
-        process=subprocess.Popen(command,cwd=config.root,pass_fds=(slot.fd,seed_read,stop_read),
+        spawn=process_factory if fixture else subprocess.Popen
+        process=spawn(command,cwd=config.root,pass_fds=(slot.fd,seed_read,stop_read),
             start_new_session=True,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         os.close(seed_read);seed_read=None
         os.close(stop_read);stop_read=None
@@ -134,7 +160,8 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
             except ValueError:pass
             raise ValueError('child_exit_failed')
         report=json.loads(Path(output).read_text())
-        result=await finish_exited_child(config,plan,ledger,process,report,slot,key,output,environment=environment)
+        result=await finish_exited_child(config,plan,ledger,process,report,slot,key,output,environment=environment,
+                                         transport=usage_transport)
         state['state']=result['financial_finalization']['state'];journal.save()
         return result
     except BaseException as exc:

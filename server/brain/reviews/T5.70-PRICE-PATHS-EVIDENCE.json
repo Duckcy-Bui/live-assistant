@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 25.127,
+  "blocked_attempts": [],
+  "HTTP_real": 0,
+  "key_real": 0,
+  "mode": "CPU fake ports; main data and key and socket guarded",
+  "task": "T5.70 price/run_paths candidate",
+  "base": "fe47be7f",
+  "tested_at": "2026-10-25T00:34:27.682191+07:00",
+  "tests_passed": 161,
+  "subtests_passed": 157,
+  "pytest_elapsed_s": 24.94,
+  "live_entrypoint_enabled": false,
+  "shared_settle_modified": false,
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.brain.reviews.check_t570_price_paths_offline",
+  "scope": "source/offline only; no runtime GO, no real pricing snapshot or API",
+  "source_sha256": {
+    "server/brain/t570_pricing.py": "c97eedb4acd68f54e34564ee40f71415e22ea825b1289b67b5aca50cc3b02d6c",
+    "server/brain/t570_parent.py": "4c622434e1cc936614d3e445149d17e2d02e290a11d5bf9aed05607dceebc9f9",
+    "server/brain/t570_cli.py": "b253f6c36b07f4e76be6830d892dabd04b145a7cf9d963ed3624207ce12e4142",
+    "server/brain/t570_entrypoint.py": "f8bc07bebae5119d450999f1d9ddd8d5a63e944adf4cd5a6fb86198d595a4dc4",
+    "server/brain/t570_plan.py": "f02484ee03821bda7c532206e4cd4db5d03a07f2b261531d386cea3c708fd0d1",
+    "server/brain/test_t570_pricing_paths.py": "13a1e1b611fe1f6367dbf59e5c504f02f30349cb5024834eb675203ef2b5bedc",
+    "server/brain/test_t570_entrypoint.py": "619380bcc5bc447a1038960846a7ad4fb76c5dc328fd0dd32ff321916f55d925",
+    "server/brain/test_t570_stop.py": "4cc38cbda6c091ea7e6dcb05a20f55c84b0e501d5c9372a684c029c8610618b8",
+    "server/brain/reviews/check_t570_price_paths_offline.py": "70c04f520ad1b325ca63edb4386f66b4061908e3e09d0984598ce6c4b0b48a70"
+  }
+}

@@ -144,6 +144,7 @@ def build_plan(root):
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
                              't570_readiness.py', 't570_environment.py',
                              't570_approval.py', 't570_parent.py', 't570_cli.py', 't570_stop.py',
+                             't570_pricing.py', 't540_guards.py', 't540_pricing.py',
                              'runner_t570.py')},
             'source_code_pins': source_code_pins(root), 'live_binding_reviewed': False}
     plan['sha256'] = digest(canonical(plan))

@@ -166,11 +166,14 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
             if not f.name.endswith('_model'):continue
             model=getattr(cfg.policy,f.name)
             group=cfg.cost['model_groups'].get(model,cfg.cost['claude_group'])
-            groups.setdefault(group,{})[model]=dict(name=model,quotaType=0,input=1,completion=5,cacheRead=.1,cacheWrite=1.25)
-        self.pricing['groups']=[dict(name=k,models=list(v.values())) for k,v in groups.items()]
+            groups.setdefault(group,{})[model]=dict(name=model,quotaType=0,input=1,completion=5,cacheRead=.1,cacheWrite=1.25,price=1)
+        self.pricing['groups']=[dict(name=k,ratio=1,models=list(v.values())) for k,v in groups.items()]
         # Hai lượt fixture A/B qua WS, không tự gọi 60 ca/âm coral trong test CPU.
         plan={**plan,'pairs':[{**plan['pairs'][0],'prelude':False}]}
-        self.plan=execution_plan(plan,port=18770,settle_s=[0],pricing=self.pricing)
+        self.pricing_raw=json.dumps(self.pricing).encode()
+        self.plan=execution_plan(plan,port=18770,settle_s=[0],pricing=self.pricing,
+            pricing_raw=self.pricing_raw,config=self.cfg,output=Path(self.tmp.name)/'result.json',
+            fence=Path(self.tmp.name)/'started.json')
         self.calls=[];self.exp=None;self.server=None
 
     def ports(self, *, ready=True, health=None, close_error=False):
@@ -201,8 +204,11 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                 amount=sum((Decimal(r[0]) for r in conn.execute('SELECT amount FROM requests')),Decimal(0))
             cents=100 + amount/Decimal(str(self.cfg.cost['credit_to_vnd']))*100
             return httpx.Response(200,json={'total_usage':str(cents)})
+        def pricing(req):
+            self.calls.append('pricing')
+            return httpx.Response(200,content=self.pricing_raw)
         return EntryPorts(prepare_voice=prepare,server_factory=server_factory,connect=connect,
-            usage_transport=httpx.MockTransport(usage),key_reader=lambda:'fixture-key',
+            usage_transport=httpx.MockTransport(usage),pricing_transport=httpx.MockTransport(pricing),key_reader=lambda:'fixture-key',
             provider_factory=lambda:FakeProvider([0]),fixture_mode=True,
             environment_probe=lambda port:{'compute_pids':[],'port':port,'listening':False},
             readiness_waiter=self.fake_readiness_wait)
@@ -214,7 +220,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         return await wait_readiness(fetch,clock=clock.now,sleep=clock.sleep)
 
     async def run_exp(self,ports):
-        self.exp=WSExperiment(self.cfg,self.pricing,self.plan,self.catalogs,self.ledger,ports=ports)
+        self.exp=WSExperiment(self.cfg,self.pricing,self.plan,self.catalogs,self.ledger,ports=ports,
+                               pricing_raw=self.pricing_raw)
         try:
             return await self.exp.run(output=Path(self.tmp.name)/'result.json',
                 go_ref='offline fixture only',expected_plan=self.plan['sha256'],clean_before=True)
@@ -261,13 +268,13 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def test_not_ready_keeps_slot_without_usage_or_server(self):
         result=await self.run_exp(self.ports(ready=False))
         self.assertEqual(result['state'],'BLOCKED')
-        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','voice_close'])
         self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())
 
     async def test_restarting_gets_bounded_wait_then_owned_startup_closes(self):
         state=healthy();state.update(status='degraded',vieneu={'state':'restarting','pid':123})
         result=await self.run_exp(self.ports(health=lambda:state))
-        self.assertEqual(self.calls,['voice_startup','server_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','server_startup','voice_close'])
         self.assertEqual(result['state'],'BLOCKED')
         saved=json.loads((Path(self.tmp.name)/'result.json.startup.json').read_text())
         self.assertEqual(saved['voice_readiness'],{'ok':False,'why':['status_degraded','vieneu_worker_restarting']})
@@ -279,7 +286,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         state=healthy();state['vieneu']={'state':'failed','pid':None}
         result=await self.run_exp(self.ports(health=lambda:state))
         self.assertFalse(result['startup']['voice_readiness']['ok'])
-        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','voice_close'])
 
     async def test_invalid_pid_has_clear_code_in_startup_journal(self):
         state=healthy();state['vieneu']['pid']=True
@@ -287,7 +294,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['state'],'BLOCKED')
         saved=json.loads((Path(self.tmp.name)/'result.json.startup.json').read_text())
         self.assertEqual(saved['voice_readiness'],{'ok':False,'why':['vieneu_pid_invalid']})
-        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','voice_close'])
 
     async def test_close_failure_keeps_slot_and_reports_unconfirmed(self):
         result=await self.run_exp(self.ports(ready=False,close_error=True))
@@ -307,7 +314,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['state'],'BLOCKED')
         self.assertTrue(result['startup']['voice_readiness']['ok'])
         self.assertFalse(result['startup']['readiness_wait']['ok'])
-        self.assertEqual(self.calls,['voice_startup','server_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','server_startup','voice_close'])
         self.assertFalse(self.exp.controller.gate.accepting)
         # Test owns fake server; no attempt/stream exists. Production keeps handles.
         self.assertTrue(self.exp.controller.task.done())
@@ -326,7 +333,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
     async def test_health_exception_before_server_closes_and_records(self):
         def health():raise RuntimeError('private health error')
         result=await self.run_exp(self.ports(health=health))
-        self.assertEqual(self.calls,['voice_startup','voice_close'])
+        self.assertEqual(self.calls,['pricing','voice_startup','voice_close'])
         self.assertEqual(result['state'],'BLOCKED')
         self.assertTrue(result['startup']['voice_close']['stopped'])
         self.assertEqual(result['startup']['error_type'],'RuntimeError')
@@ -340,7 +347,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                                     {'stopped':False,'supervisors':[{'stopped':False,'process_exited':False}]})
         ports.prepare_voice=prepare
         result=await self.run_exp(ports)
-        self.assertEqual(self.calls,[])
+        self.assertEqual(self.calls,['pricing'])
         self.assertEqual(result['state'],'BLOCKED')
         self.assertFalse(result['startup']['voice_close']['stopped'])
         self.assertEqual(result['startup']['voice_startup_error_type'],'RuntimeError')
@@ -356,13 +363,13 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_pricing_changed_rejected_before_slot(self):
         self.pricing['pricing_version']='changed'
-        with self.assertRaisesRegex(ValueError,'execution_plan_missing_or_changed'):
+        with self.assertRaisesRegex(ValueError,'pricing_float_representation_changed'):
             await self.run_exp(self.ports())
         self.assertEqual(self.calls,[])
 
     async def test_existing_artifact_rejected_before_startup(self):
         (Path(self.tmp.name)/'result.json').write_text('{"historical":true}')
-        with self.assertRaisesRegex(ValueError,'artifact_exists_no_rerun'):
+        with self.assertRaisesRegex(FileExistsError,'run_artifact_exists'):
             await self.run_exp(self.ports())
         self.assertEqual(self.calls,[])
         self.assertEqual((Path(self.tmp.name)/'result.json').read_text(),'{"historical":true}')
@@ -444,7 +451,7 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
             for name in ('observe','memory','voice_commands'):
                 self.assertIs(getattr(factory.config.session_policy,name),False)
         self.assertEqual(result['financial_finalization']['state'],'SNAPSHOTS_COMPLETE')
-        self.assertEqual(self.calls[:3],['voice_startup','server_startup','usage'])
+        self.assertEqual(self.calls[:4],['pricing','voice_startup','server_startup','usage'])
         self.assertEqual(self.calls[-2:],['voice_close','usage'])
         self.assertTrue(self.exp.controller.task.done())
         self.assertTrue((Path(self.tmp.name)/SHARED_SLOT).exists())

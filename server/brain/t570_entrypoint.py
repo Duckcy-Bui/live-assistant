@@ -1,7 +1,7 @@
 """Entrypoint thư viện WS T5.70. CLI/live vẫn ĐÓNG; test inject mọi I/O ngoài.
 
     EntryPorts.fixture(...) chỉ dành test. Không có --run/--allow-live ở đây.
-    Giá dùng snapshot ghim trong plan; không tự GET giá hay đổi nhóm khi thiếu.
+    Giá ghim raw/binding; một GET public trước key/voice, không tự đổi snapshot.
 """
 import asyncio
 from dataclasses import dataclass
@@ -28,19 +28,22 @@ from .t570_startup import prepare_real_voice, measurement_readiness, tts_privacy
 from .t570_readiness import wait_readiness, ReadinessBlocked
 from .t570_environment import EnvironmentGuard, probe_environment
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
+from .t570_pricing import (price_fields, verify_price_plan, artifact_paths, create_fence,
+                           verify_parent_fence, verify_inherited_price, check_live_price, run_paths)
 
 LIVE_ENTRYPOINT_ENABLED = False
 SHARED_SLOT = 'data/api-run-slot.json'
 APPROVED_SETTLE_S = [0,30,120]
 
 
-def execution_plan(plan, *, port, settle_s, pricing):
+def execution_plan(plan, *, port, settle_s, pricing, pricing_raw, config, output, fence):
     """Tham số phải được lead GO theo SHA mới; không tự điền lịch settle."""
     if type(port) is not int or not 1024 <= port <= 65535 or port == 8770:
         raise ValueError('dedicated_port_required')
     result = {k:v for k,v in plan.items() if k != 'sha256'}
+    result['run_paths'] = run_paths(config.root, output, fence)
     result['execution'] = dict(port=port, settle_s=list(settle_offsets(settle_s)),
-        pricing_sha256=digest(canonical(pricing)), day_basis='local_window_cumulative_key',
+        **price_fields(config, pricing_raw, pricing), day_basis='local_window_cumulative_key',
         shared_slot=SHARED_SLOT)
     result['sha256'] = digest(canonical(result))
     return result
@@ -65,6 +68,7 @@ class EntryPorts:
     provider_factory: object = None
     environment_probe: object = probe_environment
     readiness_waiter: object = wait_readiness
+    pricing_transport: object = None
     fixture_mode: bool = False
 
     def validate(self):
@@ -75,7 +79,8 @@ class EntryPorts:
         if (self.prepare_voice is prepare_real_voice or self.server_factory is uvicorn_server or
                 self.environment_probe is probe_environment or
                 not all(callable(x) for x in (self.connect,self.key_reader,self.provider_factory)) or
-                not isinstance(self.usage_transport,httpx.MockTransport)):
+                not isinstance(self.usage_transport,httpx.MockTransport) or
+                not isinstance(self.pricing_transport,httpx.MockTransport)):
             raise ValueError('fixture_requires_all_external_ports_fake')
 
 
@@ -87,9 +92,10 @@ class WSExperiment:
     kết thúc dùng journal riêng; report execute vẫn giữ 60 đích/8 prelude UNRUN
     nếu bị chặn. Các lỗi chỉ ghi type/phase, không ghi nội dung ngoại lệ.
     """
-    def __init__(self, config, pricing, plan, catalogs, ledger, *, ports=None):
+    def __init__(self, config, pricing, plan, catalogs, ledger, *, ports=None, pricing_raw=None):
         self.config,self.pricing,self.plan,self.catalogs,self.ledger=config,pricing,plan,catalogs,ledger
         self.ports=ports or EntryPorts()
+        self.pricing_raw=pricing_raw
         self.slot=self.voice=self.binding=self.controller=self.startup=None
         self.environment=EnvironmentGuard(self.ports.environment_probe)
         self.started=False
@@ -103,7 +109,7 @@ class WSExperiment:
         if self.controller and self.controller.gate:await self.controller.stop_new_turns()
 
     async def run(self, *, output, go_ref, expected_plan, clean_before, inherited_slot=None,
-                  defer_settle=False, approval=None):
+                  defer_settle=False, approval=None, fence=None, inherited_pricing=None):
         self.ports.validate()  # trước mkdir, DB/key/network/model
         if self.started: raise ValueError('experiment_already_started')
         self.started=True
@@ -115,10 +121,10 @@ class WSExperiment:
         if not self.ports.fixture_mode and load_config(self.config.path) != self.config:
             raise ValueError('config_object_differs_from_pinned_file')
         execution=plan.get('execution',{})
-        if (execution.get('pricing_sha256') != digest(canonical(self.pricing)) or
-                execution.get('day_basis') != 'local_window_cumulative_key' or
+        if (execution.get('day_basis') != 'local_window_cumulative_key' or
                 execution.get('shared_slot') != SHARED_SLOT):
             raise ValueError('execution_plan_missing_or_changed')
+        verify_price_plan(self.config, plan, self.pricing_raw, self.pricing)
         offsets=settle_offsets(execution.get('settle_s'))
         if plan.get('harness_tts_override') != HARNESS_TTS_OVERRIDE:
             raise ValueError('harness_tts_override_not_pinned')
@@ -142,15 +148,14 @@ class WSExperiment:
             raise ValueError('shared_ledger_required')
         if self.ledger.cap != money(self.config.cost['daily_vnd']) or self.ledger.cap > 20000:
             raise ValueError('daily_cap_changed')
+        output,fence=artifact_paths(self.config, plan, output, fence, child=inherited_slot is not None)
+        if inherited_slot is not None:
+            verify_parent_fence(fence, plan, inherited_slot, go_ref)
+            verify_inherited_price(plan, inherited_pricing)
         data=Path(self.config.main_root)/'data'
         if data.is_symlink():
             raise ValueError('shared_data_symlink')
         data.mkdir(mode=0o700,parents=True,exist_ok=True)
-        output=Path(output).resolve()
-        if not output.is_relative_to(Path(self.config.main_root).resolve()):
-            raise ValueError('artifact_outside_project')
-        if output.exists():
-            raise ValueError('artifact_exists_no_rerun')
         state={'task':'T5.70','state':'PREFLIGHT','plan_sha256':expected_plan,
                'go_ref':go_ref,'at':now(),'slot_released':False}
         self.startup=Journal(output.with_name(output.name+'.startup.json'),state)
@@ -180,6 +185,14 @@ class WSExperiment:
             runtime.mkdir(mode=0o700,exist_ok=False)
             state['environment_checks']=self.environment.checks
             await self.environment.check('before_startup')
+            phase='pricing';state['pricing_gate']={};self.startup.save()
+            if inherited_slot is None:
+                create_fence(fence, plan, go_ref)
+                self.pricing=await check_live_price(self.config, plan, self.slot, state['pricing_gate'],
+                                                   transport=self.ports.pricing_transport)
+            else:
+                state['pricing_gate']={**inherited_pricing,'pricing_binding':execution['pricing_binding']}
+            self.startup.save()
             reader=self.ports.key_reader or PinnedKey(self.slot)
             phase='voice_startup';state['state']='VOICE_STARTUP';self.startup.save()
             self.voice=await self.ports.prepare_voice(effective_config,reader,runtime)
@@ -250,6 +263,7 @@ class WSExperiment:
             phase='execute';state['state']='EXECUTING';self.startup.save()
             report=await execute(plan,self.catalogs,budget,driver,usage,output=output,
                 fence=runtime/'execute.started.json',expected_plan=expected_plan,go_ref=go_ref)
+            report['pricing_gate']=dict(state['pricing_gate'])
             journal=Journal.__new__(Journal);journal.path=output;journal.data=report
             if defer_settle:
                 await self.controller.stop_new_turns()
