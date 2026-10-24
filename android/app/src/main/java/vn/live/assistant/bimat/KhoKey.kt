@@ -76,11 +76,12 @@ class KhoKey(private val thuMuc: File, private val maHoa: MaHoaKey) {
         }.getOrNull()
     }
 
-    /** Xoá tệp key và khoá Keystore. */
-    fun xoa() {
+    /** Xoá tệp key và khoá Keystore. Trả true chỉ khi bản key lưu trong app đã không còn (6.4: chỉ báo đã xóa khi xóa xong). */
+    fun xoa(): Boolean {
         tep.delete()
         File(thuMuc, "$TEN_TEP.tam").delete()
         runCatching { maHoa.xoaKhoa() }
+        return !tep.exists()
     }
 
     private fun docTep(): Triple<String, ByteArray, ByteArray>? {

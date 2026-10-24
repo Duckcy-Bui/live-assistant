@@ -38,7 +38,7 @@ import vn.live.assistant.phien.PhienChung
 /**
  * Màn nhập key một lần (android-a3-go-request mục 2). FLAG_SECURE: không chụp màn hình, không hiện trong danh sách app
  * gần đây. Tắt tự điền cho cả màn. Ô key dạng mật khẩu, tắt gợi ý bàn phím, giữ bằng remember (KHÔNG rememberSaveable:
- * key không vào saved-instance state). Lưu xong xoá ô, xoá bộ nhớ tạm. Không log gì.
+ * key không vào saved-instance state). Lưu xong xoá ô và xoá bộ nhớ tạm (không hứa trên màn hình, 6.4). Không log gì.
  */
 class KeyActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,7 +89,11 @@ private fun ManKey(kho: KhoKey, nhanDau: String?, xongXoaBoNhoTam: () -> Unit, x
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2F8F84), contentColor = chu),
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) { Text(CauKey.NUT_LUU) }
-        if (kho.coKey()) OutlinedButton(onClick = { kho.xoa(); key = ""; bao = CauKey.DA_XOA; xong() },
+        if (kho.coKey()) OutlinedButton(onClick = {
+            key = ""
+            // Chỉ báo/thoát khi bản key trong app đã xóa thật; không xong thì ở lại, không biến lỗi thành thành công
+            if (kho.xoa()) { bao = CauKey.DA_XOA; xong() } else bao = CauKey.loi("xoa_loi")
+        },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauKey.NUT_XOA, color = chu) }
         OutlinedButton(onClick = { key = ""; xong() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(CauKey.NUT_DE_SAU, color = chu)

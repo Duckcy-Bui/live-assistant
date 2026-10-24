@@ -88,7 +88,7 @@ class KhoKeyTest {
     @Test fun xoaXoaTepVaKhoa() {
         val k = kho()
         k.luu(KEY_GIA.toCharArray(), "lak-1")
-        k.xoa()
+        assertTrue(k.xoa())
         assertFalse(k.coKey()); assertNull(k.doc()); assertTrue(ma.daXoa)
     }
 
