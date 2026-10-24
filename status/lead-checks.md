@@ -734,3 +734,4 @@
 - 10-24 06:55 cron: không đổi, team nghỉ.
 - 10-24 07:05 cron: không đổi, team nghỉ.
 - 10-24 07:15 cron: không đổi, team nghỉ.
+- 10-24 07:25 cron: chủ dự án đã dậy, lead gửi báo cáo sáng + 5 câu hỏi; chờ trả lời/cắm máy.
