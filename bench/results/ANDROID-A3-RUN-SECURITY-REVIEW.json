@@ -1,0 +1,1668 @@
+{
+  "v": 1,
+  "at": "2026-10-24T11:06:54.834758+07:00",
+  "reviewer": "la-qa",
+  "candidate": "2b40693533e6c082ae37b0ab51e865bfaedd4286",
+  "authority": "la-lead 2026-10-24 10:48 + 10:49 (A)",
+  "verdict": "PASS_SOURCE_JVM_INSTALL_REVIEW",
+  "paid_runtime": "UNRUN",
+  "device_keystore": "UNRUN_BY_QA",
+  "baseline": {
+    "counts": {
+      "tests": 230,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml": [
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.bimat.KhoKeyTest.xml",
+        "bytes": 1159,
+        "sha256": "19fa0df5e3dea5b26b9aa6a3ac55676762f812341a3736ce4247d44f69021994"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.BrainInvariantsTest.xml",
+        "bytes": 1712,
+        "sha256": "88021a957f216d465329ff2e44c6ac558acb6e956d1ec08d933c3eb2f8e8d994"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.ConnectionBoundaryTest.xml",
+        "bytes": 1226,
+        "sha256": "98ed1c5c92fc2ad5a56128ab354d2b9d269b027c6145645029a5838c177515c6"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.KhoKeyClientReviewTest.xml",
+        "bytes": 1305,
+        "sha256": "1f83383e83b7befd13a35600f41dcc53c5c29152235164b0c1ac8b435bab1e3a"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.MessagesSseTest.xml",
+        "bytes": 1153,
+        "sha256": "2b02c318961e729dbbb80a8d9e9f2e3be4b02838c6a4686163309235c6913efa"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.PythonVectorsTest.xml",
+        "bytes": 9988,
+        "sha256": "2d5a30479bcad7ff2d5138fea819b8d52dd77271fe3fe33262586eaf7cab0c9a"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.RunBudgetTest.xml",
+        "bytes": 1311,
+        "sha256": "d27fd16e41cbf6fc2b102781744ab8100625e3cfc54315f56a34f807eff1aaf5"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.ShopMessagesClientTest.xml",
+        "bytes": 2229,
+        "sha256": "640d6c7d27a0465d1fddfd3b38be036b8db307680600e6ab59166340a20e49e4"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.brain.StreamLifecycleRegressionTest.xml",
+        "bytes": 1406,
+        "sha256": "8e7a1635ffd973e9d27d55368d7d5862a4364810377267ef391c61f484214f1b"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.chup.DoKhungTest.xml",
+        "bytes": 728,
+        "sha256": "373953264dba8bc20885fbba3260c63c61415e041fec7cd7f8fda570b54fcb52"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.CatCauTest.xml",
+        "bytes": 520,
+        "sha256": "a07bb6f9396cf13ada97d4c3544ba07a3a87789d44293ef19445329b0d5dabf7"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.ChonGiongTest.xml",
+        "bytes": 539,
+        "sha256": "e801da4966b47e4a32ee9695b8918fc5a9e224160fcf11283ae40d883440a09f"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.CongDocTest.xml",
+        "bytes": 766,
+        "sha256": "91db558e6579b8fc6e3631faa8b1ff51f8d70a54f19996225621947f6021589b"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.DocTheoDoanTest.xml",
+        "bytes": 776,
+        "sha256": "ec5dd86162d45f098d9240dde33c652bc523112632c1ca76b584781da18acf32"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.DocTheoDongTest.xml",
+        "bytes": 1180,
+        "sha256": "c7039088b5c47158ff279d2775319f6fc44accb5c2a20f57a8642fe04f1d429b"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.LamSachTest.xml",
+        "bytes": 427,
+        "sha256": "fa7ff20f8e6f292ccf83e537e18e35f7984657e0536835b60e44c548b7f3d680"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.MayGoiTest.xml",
+        "bytes": 739,
+        "sha256": "0f0b56e05ffb1465a72b1e384d03c82a45bef37e33fc8770899bb81d9920cbf7"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.giong.PhienNgheTest.xml",
+        "bytes": 1721,
+        "sha256": "2bb0c4f7cc501785c9df0f70d06fc9b6fd97e2d8443b216323a5597fb3d97343"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.CauHinhGoTest.xml",
+        "bytes": 550,
+        "sha256": "998074ee868b18b75b7ccdb973f91d19bedc0fdaf992535853aac4d7f3e538cb"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.CauHinhTraLoiTest.xml",
+        "bytes": 558,
+        "sha256": "27f5bcd28e33fc9bd7b889df89cf487f85183aab998c17c08262bf75b5d36e17"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.CauLoiTraLoiTest.xml",
+        "bytes": 541,
+        "sha256": "179ffaa872fa95889761e74eccb68d4cbbc942d7f25cdb833d8fd1f79423e8e6"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.CauPhienTest.xml",
+        "bytes": 976,
+        "sha256": "6a37db366703126e4024bfe7214b3d79eb15ce291a187ebfffae10dc829e417e"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.DieuPhienTest.xml",
+        "bytes": 2921,
+        "sha256": "cf3b934210e03ccc969de05c79428d2f6da6e15cd77ecbee51ccbaa64bfd194e"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.NguonShopTest.xml",
+        "bytes": 1678,
+        "sha256": "caf6dac7d11358d81c02a1fc8e6db05438c311d46933e413f2d8afcb3779d565"
+      },
+      {
+        "path": ".scratch/a3-2b40693-baseline-results/TEST-vn.live.assistant.phien.TrangThaiPhienTest.xml",
+        "bytes": 978,
+        "sha256": "369710ef28d590eaa014f90ab422b5ced7243f5844e505733cd3801c5e2ae40f"
+      }
+    ],
+    "cases": [
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "xoaXoaTepVaKhoa"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "kiemKeyVaNhan"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "loiMaHoaHoacGhiTraMaLoiVaGiuKeyCu"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "luuLaiThayKeyCu"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "suaNhanTrongTepHoacMatKhoaThiKhongDocDuoc"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "luuDocNhanVaXoaMangKey"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "nhanChuaCaKeyNganBiTuChoi"
+      },
+      {
+        "class": "vn.live.assistant.bimat.KhoKeyTest",
+        "name": "tepKhongChuaKeyRo"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "admissionAtomicAcrossTwoLedgersAndZeroStillAllowed"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "cleanAndWithinTenAreIndependentAndUnknownIncluded"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "missingPriceFailsClosedAndReserveUsesHighestCachePrice"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "failedStoreTransactionDoesNotPartiallyAdmit"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "unknownIsNotRefundedAndFinalNeverDowngraded"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "admissionRetainsFullReserveWhenUsageExceedsBound"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "headroomRejectsMissingOrChangedRateButNeverGrantsGo"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "cacheBreakpointNeverCoversHistoryOrDynamicSuffix"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "imageBoundRejectsInvalidJpegAndDimensions"
+      },
+      {
+        "class": "vn.live.assistant.brain.BrainInvariantsTest",
+        "name": "promotedMetadataDoesNotSpendSpeculativeBucket"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "startValidationHasClosedTypedCodesAndNeverReadsKey"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "deferredTlsBeforeOutputWriteIsZeroButWriteErrorKeepsFullReserve"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "completedEmptyReplyHasClosedDeliveryCodeButUsageStillSettles"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "successfulConnectionStartsBeforeBodyAndUsesUsage"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "dnsRefusedPermissionTlsAndConnectTimeoutAreZeroBeforeBody"
+      },
+      {
+        "class": "vn.live.assistant.brain.ConnectionBoundaryTest",
+        "name": "stopWhileConnectingNeverWritesBodyAndTimerIsBounded"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "missingFileMapsToKeyUnavailableZeroWithoutOpeningHttp"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "invalidDecryptedValueStopsBeforeHttp"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "corruptFileIsUnavailableWithoutDecrypt"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "budgetDenialNeverCallsProviderOrDecrypt"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "providerExceptionWithSensitiveMessageIsNotExposed"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "providerSeesCommittedReservationBeforeReadingKey"
+      },
+      {
+        "class": "vn.live.assistant.brain.KhoKeyClientReviewTest",
+        "name": "keystoreMissingLockedBadTagAndIoAreSanitizedAndZero"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "codecEscapesAndRejectsTrailingDuplicateAndWrongNumbers"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "multiLineCommentAndStopNeedsPhysicalEofFromCaller"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "missingMessageStopAndOversizedAndBadUtf8FailClosed"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "invalidDataDoesNotEscapeOrTreatBooleanAsUsage"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "invalidEscapedSurrogatesCannotBecomeReplacementText"
+      },
+      {
+        "class": "vn.live.assistant.brain.MessagesSseTest",
+        "name": "utf8SplitEveryByteAndThinkingIgnoredAndUsageNotAddedTwice"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:day_cap_zero_and_duplicate]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:fractional_boundary]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:settle_unknown_duplicate]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:spec_cap_promote]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:hour_across_midnight]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:hour_boundary_3599_3600]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reboot_keeps_pending]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:wall_rewind_keeps_hour]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:invalid_amounts]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:price_normal]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:price_all_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:price_zero]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:price_bool_token]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:price_missing_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reserve_utf8_history_no_cache_discount]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_chung]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_code]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_nestwidget]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_viet-tai-lieu]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_dated_model]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_image_history]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:prompt_bad_profile]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_exact]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_ten_percent]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_over_ten]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_unknown_included]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_reserved_arithmetic_pass]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_zero]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_changed_day]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_changed_key]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:reconcile_changed_decrease]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:go_fits]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:go_team_denied]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:go_local_denied]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v1:go_missing_scope]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:day_cap_zero_and_duplicate]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:fractional_boundary]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:settle_unknown_duplicate]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:spec_cap_promote]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:hour_across_midnight]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:hour_boundary_3599_3600]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reboot_keeps_pending]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:wall_rewind_keeps_hour]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:invalid_amounts]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:price_normal]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:price_all_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:price_zero]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:price_bool_token]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:price_missing_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reserve_utf8_history_no_cache_discount]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_chung]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_code]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_nestwidget]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_viet-tai-lieu]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_cache]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_dated_model]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_image_history]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:prompt_bad_profile]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_exact]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_ten_percent]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_over_ten]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_unknown_included]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_reserved_arithmetic_pass]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_zero]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_changed_day]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_changed_key]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:reconcile_changed_decrease]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_fits]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_team_denied]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_local_denied]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_missing_scope]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_rate_changed]"
+      },
+      {
+        "class": "vn.live.assistant.brain.PythonVectorsTest",
+        "name": "matchesPinnedPython[v2:go_rate_missing]"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "concurrentAdmissionUsesOneTransactionForRunAndDailyHourCaps"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "schemaRejectsMissingExtraDuplicateTypesAndInvalidMoney"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "clientMissingRunAndCapDenialNeverReadKeyOrOpenHttp"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "actualSettlementFreesOnlyUnusedReserveAndCannotRepriceExistingRun"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "expiredRunRejectsInTransactionWithoutRow"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "unknownAndReservationSurviveReopenAndNewSessionDoesNotResetRun"
+      },
+      {
+        "class": "vn.live.assistant.brain.RunBudgetTest",
+        "name": "dailyAndHourStillBindAcrossDifferentRunsAndMidnightDoesNotResetRun"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "stopDeliveryAndSessionStopStillReadAllUsage"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "noHeaderAtEffectiveDeadlineUnknownAndLargeReserveUsesEightSeconds"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "zeroInputUsageUsesRequestBoundNotFreePrice"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "timerDoesNotExpireEofWhileLedgerSettlementIsPending"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "deniedBudgetReadsNoKeyAndCancelledBeforeSendSettlesZero"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "keyFailureIsZeroBeforeNetworkAndActiveLimitIsTwo"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "postStreamingBodyAndWaitForEofAfterMessageStop"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "fourDrainsDoNotBlockNewActiveAndFifthDetachEvictsOldestOnly"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "idleTimeoutAndDrainTimeoutKeepFullReserveAndWarn"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "lateHeaderAfterFirstTextDeadlineRecoversUsageWithoutText"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "defaultNinetySecondDrainIsFromDetachAndHeartbeatsResetIdle"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "totalAfterTextStopsOutputButDoesNotCancelHttp"
+      },
+      {
+        "class": "vn.live.assistant.brain.ShopMessagesClientTest",
+        "name": "badHttpSseOrMissingUsageAlwaysDrainThenUnknownNeverRetry"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "failingConsumerDoesNotCloseTransportOrLoseFinalUsage"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "usageWatermarkOnlyMovesWithExplicitOutputCount"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "forcedDrainSettlesWithoutWaitingForServerEof"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "publicFutureTimeoutDoesNotAffectPrivateSettlement"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "emptyFinalUsageDoesNotTurnSpokenOutputIntoZeroTokens"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "forcedButStillReadingTransportsKeepTheirAdmissionBound"
+      },
+      {
+        "class": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+        "name": "cancellingPublicSettlementFutureCannotFinishShutdownBeforeEof"
+      },
+      {
+        "class": "vn.live.assistant.chup.DoKhungTest",
+        "name": "rongBoDemTheoRowStride"
+      },
+      {
+        "class": "vn.live.assistant.chup.DoKhungTest",
+        "name": "dongSoDoChiCoSo"
+      },
+      {
+        "class": "vn.live.assistant.chup.DoKhungTest",
+        "name": "thongKeVaGioiHanMau"
+      },
+      {
+        "class": "vn.live.assistant.chup.DoKhungTest",
+        "name": "khungGiuTiLeVaCanhDaiToiDa"
+      },
+      {
+        "class": "vn.live.assistant.giong.CatCauTest",
+        "name": "khopPythonTrenMoiMau"
+      },
+      {
+        "class": "vn.live.assistant.giong.CatCauTest",
+        "name": "lyDoCatDungNhanh"
+      },
+      {
+        "class": "vn.live.assistant.giong.ChonGiongTest",
+        "name": "chiGiongViTrenMayDaCai"
+      },
+      {
+        "class": "vn.live.assistant.giong.ChonGiongTest",
+        "name": "giuGiongDaLuuNeuConHopLe"
+      },
+      {
+        "class": "vn.live.assistant.giong.CongDocTest",
+        "name": "quaHanChoThiBaoLoiKhongTreo"
+      },
+      {
+        "class": "vn.live.assistant.giong.CongDocTest",
+        "name": "luotDauChoGiongSanSangRoiMoiDoc"
+      },
+      {
+        "class": "vn.live.assistant.giong.CongDocTest",
+        "name": "huyKhiDangChoBoHangDoi"
+      },
+      {
+        "class": "vn.live.assistant.giong.CongDocTest",
+        "name": "khongCoGiongOfflineHoacLoiBaoNgay"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDoanTest",
+        "name": "doanRongBiBoVaSuKienLaBiBo"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDoanTest",
+        "name": "huyDungNgayBoSuKienMuon"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDoanTest",
+        "name": "catTheoDoanLamSachVaHoanThanh"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDoanTest",
+        "name": "loiMotDoanThiDungPhanConLai"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "huyGiuaChungBoChuConLaiVaDeltaMuon"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "brainLoiGiuaChungDungDocNhuSpeechCancelError"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "hetGiaoTheoDeliveryResult"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "luotCuKetThucMuonKhongGoNgheCuaLuotMoi"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "loiSauEndBiBoQuaVaTraLoiRong"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "deltaDocNgayKhiCoCauVaDongKhiEnd"
+      },
+      {
+        "class": "vn.live.assistant.giong.DocTheoDongTest",
+        "name": "giaoQuaTuLuongKhacChayTrenLuongChinhTheoThuTu"
+      },
+      {
+        "class": "vn.live.assistant.giong.LamSachTest",
+        "name": "boMarkdownLinkUrlCode"
+      },
+      {
+        "class": "vn.live.assistant.giong.MayGoiTest",
+        "name": "bangTrangThaiTuHoTro"
+      },
+      {
+        "class": "vn.live.assistant.giong.MayGoiTest",
+        "name": "cauChuKhongLamTuongMatMang"
+      },
+      {
+        "class": "vn.live.assistant.giong.MayGoiTest",
+        "name": "loiNhanDangKhiThieuGoiKhongPhaiMatMang"
+      },
+      {
+        "class": "vn.live.assistant.giong.MayGoiTest",
+        "name": "suKienTai"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "loiDungHanKhongTuNgheLaiKhiDocXong"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "khongCoDoanThiKhongHenChot"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "batDauHoacTiepTucKhiDangDocThiTamNghi"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "halfDuplexDungNgheKhiDocNgheLaiSauDuoiVong"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "coTiengRoiKhongRaChuVanChotDoanDaCo"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "xongRongDungKetQuaTamCuoi"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "loiNghiemTrongDungHanLoiTamThoiLuiDan"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "khoaChungChanChayChongVaTraKhiDungHoacLoi"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "loiChotXongHet"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "tamDungTiepTucSauKhoaBanKhongVuotKhoa"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "gopNhieuDoanThanhMotLuotKhiIm5s"
+      },
+      {
+        "class": "vn.live.assistant.giong.PhienNgheTest",
+        "name": "tamDungBoDoanDangDoVaDungHan"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauHinhGoTest",
+        "name": "docDungDangVaGiuHanDung"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauHinhGoTest",
+        "name": "thieuSaiHetHanHoacTruongLaThiKhong"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauHinhTraLoiTest",
+        "name": "hoSoChungTuAssetGiongMayTinh"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauHinhTraLoiTest",
+        "name": "giaGhimKhopTestGiaMayTinh"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauLoiTraLoiTest",
+        "name": "tien0dChiKhiChuaGuiVaDaChot0"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauLoiTraLoiTest",
+        "name": "maTheoMuc62"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "banThuTheoCoKeyVaKhongMangKey"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "khongBaoDangNgheKhiThieuMicHoacGoi"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "cauBanThuTheoMuc61"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "nhanVaDongTheoMuc6"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "daDungChiKhiNgheNhinPhatDeuDung"
+      },
+      {
+        "class": "vn.live.assistant.phien.CauPhienTest",
+        "name": "chiaSeChuaXacNhanKhongDoan"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "khoaBanThiLoiCoCauVaThuLaiSauKhiTraKhoa"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "xongMaKhongCoChuLaEmptyResponse"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "cauNoiDiNguonThatNutThuDiNguonMau"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "tienTheoSettlementCuaDungLuot"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "loiDocBaoLoiGiuPhien"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "dungPhienHuyLuotVaDungChiaSe"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "batDauLaiKhiDangDonKhongDeDonCuHaCongMoi"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "coAmTruoc12sThiKhongCanh"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "lyDoHuyTheoThaoTac"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "huyTruocKhiCoChuThiNguonNgung"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "motLuotMauDocHetRoiVeCho"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "halfDuplexNghiKhiTraLoiRoiNgheLai"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "canhAmDau12sTuChotLuotChuaCoAm"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "khongCoGiongThiChanLuot"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "loiDichVuTachKhoiLoiGiongVaGiuPhanDaNhan"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "ngheChiKhiPhienChayCoMicVaGoiDaCai"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "noiChenDungLoiCu"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "huyDungMayVaBoSuKienMuon"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "cauThuCoChuThiGoiSanSangVaGiuQuaLanKiemSau"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "loiNgheDichVuNgatThuLai"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "loiMayDocDungGiaoChuCuaNguon"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "tamDungNgheVaTiepTuc"
+      },
+      {
+        "class": "vn.live.assistant.phien.DieuPhienTest",
+        "name": "dungPhienChoDonDepMoiBaoDaDung"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "chuaCoLuotThuThiKhongGuiKhongLayKhung"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "ketThucPhienChoShutdownXongMoiBao"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "huySauKhiDaGuiThiBoChuMuonVaVanDocNotUsage"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "lichSuLuotTruocDiKemLuotSau"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "khungKhongHopLeBiTuChoiTruocKhiGiuCho"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "tranLuotChayKhongDuThiBudgetDeniedLyDoGoChuaGui"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "callbackPhienCuXepHangKhongVaoLichSuPhienMoi"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "chuTheoThuTuTrenLuongChinhRoiEndVaTien"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "huyTruocKhiTacVuNenChayThiKhongLayKhungKhongGui"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "chuaCoKeyLaKeyUnavailableChuaGui0d"
+      },
+      {
+        "class": "vn.live.assistant.phien.NguonShopTest",
+        "name": "loiBatNgoOLuongNenVanKetThucLuot"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "khungNoiCanQuyen"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "huyVaLoiGiuPhien"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "luotChuanBiNoiXong"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "ngheTheoMicVaPhienNgheThat"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "chiaSeTheoSuKienThat"
+      },
+      {
+        "class": "vn.live.assistant.phien.TrangThaiPhienTest",
+        "name": "noiChenChiKhiDaXacNhan"
+      }
+    ]
+  },
+  "qa_separate": {
+    "counts": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "xml": [
+      {
+        "path": ".scratch/a3-2b40693-qa-results/TEST-vn.live.assistant.phien.QaRunGateReviewTest.xml",
+        "bytes": 753,
+        "sha256": "605514c39b2db8d938a552498b394815489ff7ef766d5ad0f2f07a95a6fee087"
+      }
+    ],
+    "cases": [
+      {
+        "class": "vn.live.assistant.phien.QaRunGateReviewTest",
+        "name": "expiryAfterFrameSnapshotStillStopsBeforeKeyAndHttp"
+      },
+      {
+        "class": "vn.live.assistant.phien.QaRunGateReviewTest",
+        "name": "noGoStopsBeforeFrameReservationKeyAndHttp"
+      },
+      {
+        "class": "vn.live.assistant.phien.QaRunGateReviewTest",
+        "name": "keyProviderSeesCommittedRunReservationAndFailureSettlesZero"
+      }
+    ]
+  },
+  "apk": {
+    "path": ".scratch/a3-run-review/android/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 22900263,
+    "sha256": "6200b07d51dd610f7240251aa87a79d800c808688856423580d9990e6020af49"
+  },
+  "test_apk": {
+    "path": ".scratch/a3-run-review/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 397035,
+    "sha256": "d6028f34f70795b9d06b46e162873d09578a2b51e0914422a1bb5b34301f5c83"
+  },
+  "raw_receipts": [
+    {
+      "path": ".scratch/a3-2b40693-full.log",
+      "bytes": 4155,
+      "sha256": "f913fb9c3ac9e177198372aa3fb6c9a48089e191fe272c4cfac1ed4ff076ee14"
+    },
+    {
+      "path": ".scratch/a3-2b40693-qa-run.log",
+      "bytes": 1907,
+      "sha256": "ee4627f1e414735ed8d3258ba59c107cebf6de16ff21181e777dd54a4ea7f5d6"
+    },
+    {
+      "path": ".scratch/a3-2b40693-manifest.xml",
+      "bytes": 5098,
+      "sha256": "e18632b7668e949529aabe284199b17b01e510f201594ec8827f9d5dbddb72a4"
+    },
+    {
+      "path": ".scratch/a3-2b40693-network-calls.json",
+      "bytes": 26852,
+      "sha256": "17661de587348b66c8b4b46b6b83dac847bb38899c8fc00122c9709e19c52b3d"
+    },
+    {
+      "path": ".scratch/a3-2b40693-network-security.txt",
+      "bytes": 513,
+      "sha256": "2607457e4e06dc532514c37f699a5250fa86a8f04545dc7a807efeeb9a98c88f"
+    },
+    {
+      "path": ".scratch/a3-2b40693-permissions.txt",
+      "bytes": 628,
+      "sha256": "390588a2643760d59f488a3e2253f28a0f0a85a33f8e7d03b37744cfca2302f4"
+    },
+    {
+      "path": ".scratch/a3-2b40693-test-permissions.txt",
+      "bytes": 32,
+      "sha256": "11dfa2a3494ac535dc44d4906cdb74c525bcaa9939b8f42ea933edf2d1302af2"
+    },
+    {
+      "path": ".scratch/a3-2b40693-source-network.json",
+      "bytes": 351,
+      "sha256": "77e3478c49729e726a6bba92d1114a6b8e87cd07f0c74b3af0e2495c9a33147a"
+    },
+    {
+      "path": ".scratch/a3-2b40693-url-hosts.json",
+      "bytes": 775,
+      "sha256": "a081bdfb25c03d9b0efb67fb2fcfbe337dfbda2051a8e2c3faea5f9c3111d90c"
+    }
+  ],
+  "source_network": {
+    "url_literals": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/brain/ShopMessagesClient.kt",
+        "url": "https://api.shopaikey.com/v1/messages"
+      }
+    ],
+    "open_connection": [
+      {
+        "file": "android/app/src/main/java/vn/live/assistant/brain/ShopMessagesClient.kt",
+        "line": 83
+      }
+    ],
+    "other_network": []
+  },
+  "dex_network_references": {
+    "dex": [
+      {
+        "dex": "classes.dex",
+        "sha256": "086ea13d1a1672ba471e385e884a5a707250070e011d04c85a40864d5de21af3",
+        "lines_scanned": 2688730,
+        "invoke_instructions": 202071,
+        "network_reference_calls": 12
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "81198711a764748b070a153dd810d2b85fc1a7c3af2ee864f5cea18f29df22a3",
+        "lines_scanned": 4794,
+        "invoke_instructions": 79,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "91890be365669661f17271578285613cdc3e0891fbf1c4c7fcf6d8b47b29396d",
+        "lines_scanned": 6504,
+        "invoke_instructions": 582,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes4.dex",
+        "sha256": "c9effcafe396ac1eceaf6d9dae37e6b381e20e71889d190779acb078494e722c",
+        "lines_scanned": 41045,
+        "invoke_instructions": 3127,
+        "network_reference_calls": 1
+      },
+      {
+        "dex": "classes5.dex",
+        "sha256": "55834913cfafc588708551de7339cafb22b11291a362549fc556f2dccb3d2e50",
+        "lines_scanned": 15297,
+        "invoke_instructions": 1523,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes6.dex",
+        "sha256": "8d110c35b7d8622a4233a2f9d1044f012b032b3c90de3f5fa720ee73a3de661c",
+        "lines_scanned": 15792,
+        "invoke_instructions": 1746,
+        "network_reference_calls": 0
+      },
+      {
+        "dex": "classes7.dex",
+        "sha256": "9d7ec7150334b005aefd713e2673835bde2c374f0edb5ad356bf7ab8865b8413",
+        "lines_scanned": 37638,
+        "invoke_instructions": 3363,
+        "network_reference_calls": 62
+      },
+      {
+        "dex": "classes8.dex",
+        "sha256": "80346e24fb5c8d4724bc464738032ca90e269373cea6abcbc20bb4776778b7ff",
+        "lines_scanned": 712668,
+        "invoke_instructions": 64779,
+        "network_reference_calls": 7
+      }
+    ],
+    "calls": [
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;",
+        "instruction": "621f5c: 7010 6cfb 0100                         |0000: invoke-direct {v1}, Ljava/net/SocketImpl;.<init>:()V // method@fb6c"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;",
+        "instruction": "621f62: 6e10 6afb 0200                         |0003: invoke-virtual {v2}, Ljava/net/DatagramSocket;.getLocalPort:()I // method@fb6a"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper;",
+        "instruction": "6220a0: 7030 50f6 2003                         |0002: invoke-direct {v0, v2, v3}, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;.<init>:(Ljava/net/DatagramSocket;Ljava/io/FileDescriptor;)V // method@f650"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/DatagramSocketWrapper;",
+        "instruction": "6220a6: 7020 6bfb 0100                         |0005: invoke-direct {v1, v0}, Ljava/net/Socket;.<init>:(Ljava/net/SocketImpl;)V // method@fb6b"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat$Api24Impl;",
+        "instruction": "6224a0: 7110 9d05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.tagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@059d"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat$Api24Impl;",
+        "instruction": "6224b8: 7110 9f05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.untagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@059f"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "622566: 7110 6ef6 0000                         |0001: invoke-static {v0}, Landroidx/core/net/TrafficStatsCompat$Api24Impl;.tagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@f66e"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "622580: 7110 9e05 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.tagSocket:(Ljava/net/Socket;)V // method@059e"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "62259a: 7110 6ff6 0000                         |0001: invoke-static {v0}, Landroidx/core/net/TrafficStatsCompat$Api24Impl;.untagDatagramSocket:(Ljava/net/DatagramSocket;)V // method@f66f"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/net/TrafficStatsCompat;",
+        "instruction": "6225b4: 7110 a005 0000                         |0000: invoke-static {v0}, Landroid/net/TrafficStats;.untagSocket:(Ljava/net/Socket;)V // method@05a0"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/text/util/LinkifyCompat;",
+        "instruction": "62aa06: 7110 f909 0100                         |0001: invoke-static {v1}, Landroid/webkit/WebView;.findAddress:(Ljava/lang/String;)Ljava/lang/String; // method@09f9"
+      },
+      {
+        "dex": "classes.dex",
+        "caller_class": "Landroidx/core/text/util/LinkifyCompat;",
+        "instruction": "62ad44: 7120 6dfb 7300                         |002e: invoke-static {v3, v7}, Ljava/net/URLEncoder;.encode:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@fb6d"
+      },
+      {
+        "dex": "classes4.dex",
+        "caller_class": "Lvn/live/assistant/phien/PhienChung;",
+        "instruction": "017e9c: 7609 1701 0000                         |0014: invoke-direct/range {v0, v1, v2, v3, v4, v5, v6, v7, v8}, Lvn/live/assistant/brain/ShopMessagesClient;.<init>:(Lkotlin/jvm/functions/Function0;Lvn/live/assistant/brain/StreamPolicy;Lvn/live/assistant/brain/StreamTimer;Ljava/net/URL;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V // method@0117"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda15;",
+        "instruction": "00d0bc: 7120 b102 1000                         |0004: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$yFL81-wFcNNhSCEOn5v5C_EG_Zw:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02b1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda16;",
+        "instruction": "00d0fc: 7120 a102 1000                         |0004: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$P31Dme7Gp__2e14jRhy7xykpl3g:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02a1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda8;",
+        "instruction": "00d4b8: 7110 b002 0100                         |0002: invoke-static {v1}, Lvn/live/assistant/brain/ShopMessagesClient;.$r8$lambda$vhwS8lsMu6us75Do8l_PGKic8UM:(Ljava/net/URL;)Ljava/net/HttpURLConnection; // method@02b0"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e628: 7120 c102 1000                         |0000: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.detach$lambda$24$lambda$23:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02c1"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00db68: 7110 c502 0000                         |0000: invoke-static {v0}, Lvn/live/assistant/brain/ShopMessagesClient;.openConnection$lambda$2:(Ljava/net/URL;)Ljava/net/HttpURLConnection; // method@02c5"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e688: 7120 bb02 1000                         |0000: invoke-static {v0, v1}, Lvn/live/assistant/brain/ShopMessagesClient;.abort$lambda$29$lambda$28:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@02bb"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7b0: 6e10 6f00 0000                         |006e: invoke-virtual {v0}, Ljava/net/URL;.getUserInfo:()Ljava/lang/String; // method@006f"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7c4: 6e10 6e00 0000                         |0078: invoke-virtual {v0}, Ljava/net/URL;.getRef:()Ljava/lang/String; // method@006e"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7d4: 6e10 6d00 0000                         |0080: invoke-virtual {v0}, Ljava/net/URL;.getQuery:()Ljava/lang/String; // method@006d"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e7e4: 6e10 6a00 0000                         |0088: invoke-virtual {v0}, Ljava/net/URL;.getPath:()Ljava/lang/String; // method@006a"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e80a: 6e10 6c00 0000                         |009b: invoke-virtual {v0}, Ljava/net/URL;.getProtocol:()Ljava/lang/String; // method@006c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e826: 6e10 6900 0000                         |00a9: invoke-virtual {v0}, Ljava/net/URL;.getHost:()Ljava/lang/String; // method@0069"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e842: 6e10 6b00 0000                         |00b7: invoke-virtual {v0}, Ljava/net/URL;.getPort:()I // method@006b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e854: 6e10 6c00 0000                         |00c0: invoke-virtual {v0}, Ljava/net/URL;.getProtocol:()Ljava/lang/String; // method@006c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e870: 6e10 6900 0000                         |00ce: invoke-virtual {v0}, Ljava/net/URL;.getHost:()Ljava/lang/String; // method@0069"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e88c: 6e10 6b00 0000                         |00dc: invoke-virtual {v0}, Ljava/net/URL;.getPort:()I // method@006b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e98e: 7020 6800 3200                         |003b: invoke-direct {v2, v3}, Ljava/net/URL;.<init>:(Ljava/lang/String;)V // method@0068"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00e9e6: 7607 b402 1900                         |0067: invoke-direct/range {v25, v26, v27, v28, v29, v30, v31}, Lvn/live/assistant/brain/ShopMessagesClient;.<init>:(Lkotlin/jvm/functions/Function0;Lvn/live/assistant/brain/StreamPolicy;Lvn/live/assistant/brain/StreamTimer;Ljava/net/URL;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V // method@02b4"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ec52: 6e10 7402 0b00                         |00f7: invoke-virtual {v11}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ec68: 7030 4902 a300                         |0102: invoke-direct {v3, v10, v0}, Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda15;.<init>:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@0249"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ea20: 6e10 5b00 0300                         |0004: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f428: 6e10 7402 0a00                         |0092: invoke-virtual {v10}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f43e: 7030 4b02 9300                         |009d: invoke-direct {v3, v9, v0}, Lvn/live/assistant/brain/ShopMessagesClient$$ExternalSyntheticLambda16;.<init>:(Lvn/live/assistant/brain/ShopMessagesClient;Ljava/net/HttpURLConnection;)V // method@024b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00f2c0: 6e10 5b00 0300                         |0004: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00db92: 6e20 7000 0200                         |0007: invoke-virtual {v2, v0}, Ljava/net/URL;.openConnection:(Ljava/net/Proxy;)Ljava/net/URLConnection; // method@0070"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa4c: 6e20 6400 4300                         |02c0: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setInstanceFollowRedirects:(Z)V // method@0064"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa56: 6e20 6600 4300                         |02c5: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setRequestMethod:(Ljava/lang/String;)V // method@0066"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa5e: 6e20 6200 4300                         |02c9: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setDoOutput:(Z)V // method@0062"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa72: 6e20 6100 4300                         |02d3: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setConnectTimeout:(I)V // method@0061"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa82: 6e20 6500 4300                         |02db: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setReadTimeout:(I)V // method@0065"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fa92: 6e20 6300 4300                         |02e3: invoke-virtual {v3, v4}, Ljava/net/HttpURLConnection;.setFixedLengthStreamingMode:(I)V // method@0063"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fac2: 6e30 6700 4305                         |02fb: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fad0: 6e30 6700 4305                         |0302: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fade: 6e30 6700 4305                         |0309: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00faec: 6e30 6700 4305                         |0310: invoke-virtual {v3, v4, v5}, Ljava/net/HttpURLConnection;.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V // method@0067"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fb10: 6e20 8b02 3200                         |0322: invoke-virtual {v2, v3}, Lvn/live/assistant/brain/ShopMessagesClient$State;.setConnection:(Ljava/net/HttpURLConnection;)V // method@028b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fb62: 6e10 5b00 0300                         |034b: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fca8: 6e10 5a00 0300                         |03ee: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.connect:()V // method@005a"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00fd0a: 6e10 5f00 0300                         |041f: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getOutputStream:()Ljava/io/OutputStream; // method@005f"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "00ff04: 6e10 6000 0300                         |051c: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getResponseCode:()I // method@0060"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010070: 6e20 6500 5300                         |05d2: invoke-virtual {v3, v5}, Ljava/net/HttpURLConnection;.setReadTimeout:(I)V // method@0065"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010138: 6e10 5c00 0300                         |0636: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getContentType:()Ljava/lang/String; // method@005c"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010178: 6e10 5d00 0300                         |0656: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getErrorStream:()Ljava/io/InputStream; // method@005d"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010226: 6e10 5e00 0300                         |06ad: invoke-virtual {v3}, Ljava/net/HttpURLConnection;.getInputStream:()Ljava/io/InputStream; // method@005e"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010584: 7401 7402 2f00                         |085c: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "010590: 6e10 5b00 0800                         |0862: invoke-virtual {v8}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0117a6: 7401 7402 2f00                         |116d: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0117b2: 6e10 5b00 0700                         |1173: invoke-virtual {v7}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "01216a: 7401 7402 2f00                         |164f: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012176: 6e10 5b00 0600                         |1655: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012a80: 7401 7402 2f00                         |1ada: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "012a8c: 6e10 5b00 0600                         |1ae0: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013398: 7401 7402 2f00                         |1f66: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "0133a4: 6e10 5b00 0600                         |1f6c: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013cb8: 7401 7402 2f00                         |23f6: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "013cc4: 6e10 5b00 0600                         |23fc: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "01461c: 7401 7402 2f00                         |28a8: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014628: 6e10 5b00 0600                         |28ae: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014f46: 7401 7402 2f00                         |2d3d: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "014f52: 6e10 5b00 0600                         |2d43: invoke-virtual {v6}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "015828: 7401 7402 2f00                         |31ae: invoke-virtual/range {v47}, Lvn/live/assistant/brain/ShopMessagesClient$State;.getConnection:()Ljava/net/HttpURLConnection; // method@0274"
+      },
+      {
+        "dex": "classes7.dex",
+        "caller_class": "Lvn/live/assistant/brain/ShopMessagesClient;",
+        "instruction": "015834: 6e10 5b00 0700                         |31b4: invoke-virtual {v7}, Ljava/net/HttpURLConnection;.disconnect:()V // method@005b"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "130d1e: 6e10 531c 0400                         |0005: invoke-virtual {v4}, Ljava/net/URL;.openStream:()Ljava/io/InputStream; // method@1c53"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "131024: 7110 fd38 0200                         |000a: invoke-static {v2}, Lkotlin/io/TextStreamsKt;.readBytes:(Ljava/net/URL;)[B // method@38fd"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/TextStreamsKt;",
+        "instruction": "130fa0: 7110 fd38 0000                         |0010: invoke-static {v0}, Lkotlin/io/TextStreamsKt;.readBytes:(Ljava/net/URL;)[B // method@38fd"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlin/io/path/PathsKt__PathUtilsKt;",
+        "instruction": "138026: 7110 ef1c 0200                         |0005: invoke-static {v2}, Ljava/nio/file/Paths;.get:(Ljava/net/URI;)Ljava/nio/file/Path; // method@1cef"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad2e8: 6e10 541c 0f00                         |0000: invoke-virtual {v15}, Ljava/net/URL;.toString:()Ljava/lang/String; // method@1c54"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad3d0: 6e10 531c 0f00                         |0074: invoke-virtual {v15}, Ljava/net/URL;.openStream:()Ljava/io/InputStream; // method@1c53"
+      },
+      {
+        "dex": "classes8.dex",
+        "caller_class": "Lkotlinx/coroutines/internal/FastServiceLoader;",
+        "instruction": "1ad218: 7020 f159 9b00                         |0046: invoke-direct {v11, v9}, Lkotlinx/coroutines/internal/FastServiceLoader;.parse:(Ljava/net/URL;)Ljava/util/List; // method@59f1"
+      }
+    ]
+  },
+  "network_policy": "E: network-security-config (line=5)\n    E: base-config (line=6)\n      A: cleartextTrafficPermitted=false\n        E: trust-anchors (line=7)\n            E: certificates (line=8)\n              A: src=\"system\" (Raw: \"system\")\n    E: domain-config (line=11)\n      A: cleartextTrafficPermitted=false\n        E: domain (line=12)\n          A: includeSubdomains=false\n            T: 'api.shopaikey.com'\n        E: trust-anchors (line=13)\n            E: certificates (line=14)\n              A: src=\"system\" (Raw: \"system\")\n",
+  "permissions": "package: vn.live.assistant\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'\nuses-permission: name='android.permission.POST_NOTIFICATIONS'\nuses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MICROPHONE'\nuses-permission: name='android.permission.INTERNET'\nuses-permission: name='android.permission.RECORD_AUDIO'\npermission: vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\nuses-permission: name='vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\n",
+  "test_permissions": "package: vn.live.assistant.test\n",
+  "fixture_receipts": [
+    {
+      "path": "tests/fixtures/android-run-review/QaRunGateReviewTest.kt",
+      "bytes": 3765,
+      "sha256": "df95aee5d309e0ed583a2200354a09682f1c998457e14d25331778b778eb9fd0"
+    },
+    {
+      "path": "tests/fixtures/android-run-review/qa-temp.init.gradle",
+      "bytes": 464,
+      "sha256": "0530b5cdf26107e4ccf487909bff7c490b9db631360a53b05677d30b31762638"
+    },
+    {
+      "path": "tests/fixtures/android-run-review/scan-network-dex.py",
+      "bytes": 1388,
+      "sha256": "c629c153f33716063f716c5197ea54e00914a888406d37f5c4e520d311a60cb8"
+    }
+  ],
+  "limits": [
+    "Static app caller review under lead choice A; not a whole-program dynamic proof.",
+    "Debug library URL helpers are present; no app call to them found.",
+    "R8 inventory deferred to A4/release.",
+    "No API, GET, real key, adb, GPU, worker, listener or install by QA.",
+    "RunBudget accepts up to 5000; actual approved trial must use 300.",
+    "Two device ledgers do not synchronize team daily cap; lead owns team admission."
+  ]
+}

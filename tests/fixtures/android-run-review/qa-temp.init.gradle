@@ -1,0 +1,9 @@
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.project(':app')
+    def temp = gradle.rootProject.findProperty('qaRunTmpDir')
+    if (!temp || !app.file('src/test/java/vn/live/assistant/phien/QaRunGateReviewTest.kt').isFile())
+        throw new GradleException('Cần fixture trong test root checkout QA và -PqaRunTmpDir')
+    app.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        systemProperty 'java.io.tmpdir', temp
+    }
+}
