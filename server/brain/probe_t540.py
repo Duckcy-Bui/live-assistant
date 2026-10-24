@@ -37,7 +37,10 @@ FENCE=MAIN/'server/brain/runtime-data/t5.40-cache.started.json'
 OUT=Path(__file__).with_name('t5.40-cache-probe.json')
 
 
-def build_plan(root=MAIN):
+def build_plan(root=MAIN, *, pricing_file):
+    pricing_raw=Path(pricing_file).read_bytes()
+    if not isinstance(json.loads(pricing_raw),dict):
+        raise ValueError('pricing_snapshot_not_object')
     root=Path(root);cfg=load_config(root/'config/config.toml')
     profile=load_profiles(root/'profiles').get('viet-tai-lieu')
     cases=json.loads((root/'tests/fixtures/g2/cases.json').read_text())['guidance']
@@ -51,6 +54,7 @@ def build_plan(root=MAIN):
         rows.append({'ordinal':ordinal,'case':cid,'prompt':case['question'],
             'image_sha256':sha(images[ordinal]),'image':case['image']})
     plan={'task':'T5.40','model':MODEL,'max_tokens':60,'requests':3,'max_run_vnd':'60',
+        'pricing_sha256':sha(pricing_raw),
         'system':profile.system_prompt,'system_sha256':sha(profile.system_prompt.encode()),
         'profile':profile.id,'rows':rows,'history':[],
         'prefix_measurement':{
@@ -131,7 +135,11 @@ async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
             event_hooks={'request':[on_request],'response':[on_response]})
         usage=ShopUsage(slot=slot,key_reader=reader,day=ledger.day,
                        credit_to_vnd=cfg.cost['credit_to_vnd'],transport=transport)
-        res=await client.get(cfg.cost['pricing_url']);res.raise_for_status();pricing=res.json()
+        res=await client.get(cfg.cost['pricing_url']);res.raise_for_status()
+        report['pricing_sha256']=sha(res.content)
+        if report['pricing_sha256']!=plan['pricing_sha256']:
+            report['state']='blocked_pricing_changed';return report
+        pricing=res.json()
         policy=replace(cfg.policy,light_model=MODEL,light_hedge_model=MODEL,
             heavy_model=MODEL,heavy_hedge_model=MODEL,hedge_enabled=False,max_output_tokens=60)
         rates,groups=resolve_model_rates(replace(cfg,policy=policy),pricing)
@@ -248,12 +256,15 @@ def main(argv=None):
     p.add_argument('--expected-plan',default='');p.add_argument('--max-run-vnd',default='60')
     p.add_argument('--go-file',type=Path);p.add_argument('--go-sha256')
     p.add_argument('--clean-before',action='store_true')
+    p.add_argument('--pricing-file',type=Path,help='JSON /pricing đã duyệt; ghim SHA256 nguyên byte')
     args=p.parse_args(argv)
     if args.run and not guards.LIVE_PROBE_ENABLED:
         raise SystemExit('live_probe_closed_pending_review_GO')
     if args.run and (not args.go_file or not args.go_sha256 or not args.clean_before):
         raise SystemExit('GO_file_hash_and_clean_before_required')
-    plan,images,cfg=build_plan()
+    if args.pricing_file is None:
+        raise SystemExit('pricing_file_required')
+    plan,images,cfg=build_plan(pricing_file=args.pricing_file)
     if not args.run:
         print(json.dumps(plan,ensure_ascii=False,indent=2));return
     result=asyncio.run(execute(plan,images,cfg,go_ref=args.go_ref,expected_plan=args.expected_plan,

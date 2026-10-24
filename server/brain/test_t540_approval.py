@@ -183,5 +183,6 @@ class CliTests(unittest.TestCase):
                  patch.object(probe,'build_plan',return_value=({}, {}, SimpleNamespace(main_root=root))), \
                  patch.object(probe,'execute',side_effect=fake_execute):
                 probe.main(['--run','--go-file',str(path),'--go-sha256','b'*64,'--expected-plan','a'*64,
-                            '--max-run-vnd','60','--go-ref','fixture','--clean-before'])
+                            '--max-run-vnd','60','--go-ref','fixture','--clean-before',
+                            '--pricing-file',str(root/'pricing.json')])
             self.assertEqual(len(calls),1)

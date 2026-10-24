@@ -14,11 +14,13 @@ from server.brain.test_providers import wire
 from server.brain.test_app_adapter import ROOT
 
 RATE={'name':MODEL,'quotaType':0,'input':1,'completion':5,'cacheRead':.25,'cacheWrite':1.25}
+PRICING={'groups':[{'name':'claude_code_max','models':[RATE]}]}
+PRICING_BYTES=httpx.Response(200,json=PRICING).content
 class Shop:
     def __init__(self,fail=False):self.posts=[];self.total=Decimal(0);self.fail=fail
     async def __call__(self,req):
         if req.url.path=='/pricing':
-            return httpx.Response(200,json={'groups':[{'name':'claude_code_max','models':[RATE]}]})
+            return httpx.Response(200,content=PRICING_BYTES)
         if req.method=='GET':return httpx.Response(200,json={'total_usage':str(self.total)})
         self.posts.append(json.loads(req.content))
         if self.fail:return httpx.Response(503,content=b'fixture error')
@@ -36,8 +38,9 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp=tempfile.TemporaryDirectory(dir=ROOT/'server/brain');self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
+        self.pricing_file=self.root/'pricing.json';self.pricing_file.write_bytes(PRICING_BYTES)
         with patch('server.brain.async_provider.read_shop_key',side_effect=AssertionError('key')):
-            self.plan,self.images,self.cfg=build_plan(ROOT)
+            self.plan,self.images,self.cfg=build_plan(ROOT,pricing_file=self.pricing_file)
         self.ledger=BudgetLedger(self.root/'ledger')
     async def run_probe(self,shop,**kwargs):
         options=dict(key_reader=lambda:'fixture',sleep=no_sleep,slot_path=self.root/'api-slot',clean_before=True)

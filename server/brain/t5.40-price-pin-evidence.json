@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-24T13:13:31+07:00",
+  "base": "e373cde87f01f9582f0080dd115d7a7c12525b4c",
+  "scope": "CPU MockTransport/SQLite/GO fixture; no key/network/GPU/adb",
+  "tests": 38,
+  "subtests": 40,
+  "elapsed_s": 5.89,
+  "output": "................................... [ 92%]\n...                                                                   [100%]\n38 passed, 40 subtests passed in 5.89s\n",
+  "log_sha256": "b3bc59504f45bcb14dd274bed64bfc11c64ce33e28a8036ed90935537538c19d",
+  "audit_source": "import sys,os\nfrom pathlib import Path\nforbidden={str(Path.home()/'.config/shopaikey'/name) for name in ('key','live-assistant.key','live-assistant-brain.key')}\ndef audit(event,args):\n    if event=='open' and isinstance(args[0],(str,bytes,os.PathLike)) and os.path.abspath(os.fsdecode(args[0])) in forbidden:\n        raise AssertionError('Real key access forbidden')\n    if event in ('socket.connect','socket.bind','socket.sendto','socket.getaddrinfo'):\n        raise AssertionError('Real socket I/O forbidden')\nsys.addaudithook(audit)\nimport pytest\nraise SystemExit(pytest.main(['-q','-p','no:cacheprovider',*sys.argv[1:]]))\n",
+  "audit_sha256": "cd1576e6742786de6bcbae23eaaf19fa435aeba5ac6a9ecc76840abaec25b51d",
+  "files_sha256": {
+    "probe_t540.py": "0a55abc1455e27b7a08172e5a2d1abe777df35fa21019fdee2d02e57ae525b67",
+    "t540_guards.py": "2e4e869778c6f0ac4314020da4088edd11da076322a289a302138434891c2efb",
+    "test_probe_t540.py": "2b234d18dc97aca06a36476cb2b55cc5e62e1b0598ab62755df6e48874919d85",
+    "test_t540_approval.py": "c5c38013a056679caf266da8f79e8ef0c5748f1cc11e162fd03bcdf89f9c315f",
+    "test_t540_pricing_pin.py": "a4874107a27869a534705b0dc4fb8b768c5f1b6c837fd711f20c63f18a8482cd"
+  },
+  "LIVE_PROBE_ENABLED": false,
+  "previous_suite": {
+    "tests_passed": 81,
+    "subtests_passed": 96,
+    "failed": 1,
+    "elapsed_s": 46.3,
+    "explanation": "New test expected raw rate without existing adjustment=1; fixed assertion only, all 38 pricing/probe/GO tests rerun green. Earlier fixture spy imported brain instead of server.brain, corrected test import.",
+    "output": "..F................................ [ 42%]\n...............................................                                       [100%]\n=================================== FAILURES ===================================\n__ PricingPinTests.test_matching_pin_uses_same_body_for_rates_and_three_posts __\n\nself = <brain.test_t540_pricing_pin.PricingPinTests testMethod=test_matching_pin_uses_same_body_for_rates_and_three_posts>\n\n    async def test_matching_pin_uses_same_body_for_rates_and_three_posts(self):\n        shop=fixtures.Shop();approval=self.grant()\n        with patch.object(probe,'resolve_model_rates',wraps=probe.resolve_model_rates) as resolve:\n            result=await self.run_probe(shop,approval=approval)\n        self.assertEqual(result['state'],'complete');self.assertEqual(len(shop.posts),3)\n        self.assertEqual(result['pricing_sha256'],self.plan['pricing_sha256'])\n        self.assertEqual(resolve.call_args.args[1],fixtures.PRICING)\n>       self.assertEqual(result['rate'],fixtures.RATE)\nE       AssertionError: {'nam[61 chars]on': 5, 'cacheRead': 0.25, 'cacheWrite': 1.25, 'adjustment': 1} != {'nam[61 chars]on': 5, 'cacheRead': 0.25, 'cacheWrite': 1.25}\nE       - {'adjustment': 1,\nE       -  'cacheRead': 0.25,\nE       ? ^\nE       \nE       + {'cacheRead': 0.25,\nE       ? ^\nE       \nE          'cacheWrite': 1.25,\nE          'completion': 5,\nE          'input': 1,\nE          'name': 'claude-haiku-5-5',\nE          'quotaType': 0}\n\nserver/brain/test_t540_pricing_pin.py:86: AssertionError\n------------------------------ Captured log call -------------------------------\nWARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-14' coro=<ProbeTests.asyncSetUp() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-brain-t540-price-pin/server/brain/test_probe_t540.py:38> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.194 seconds\nWARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-15' coro=<PricingPinTests.test_matching_pin_uses_same_body_for_rates_and_three_posts() running at /home/duckcy/work/live-assistant/.worktrees/la-brain-t540-price-pin/server/brain/test_t540_pricing_pin.py:82> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.196 seconds\nWARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-22' coro=<BrainEngine.generate.<locals>.pump() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-brain-t540-price-pin/server/brain/engine.py:153> result=None created at /usr/lib/python3.12/asyncio/tasks.py:420> took 0.121 seconds\nWARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-25' coro=<execute.<locals>.cleanup() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-brain-t540-price-pin/server/brain/probe_t540.py:198> result=None created at /usr/lib/python3.12/asyncio/tasks.py:420> took 0.215 seconds\n=========================== short test summary info ============================\nFAILED server/brain/test_t540_pricing_pin.py::PricingPinTests::test_matching_pin_uses_same_body_for_rates_and_three_posts\n1 failed, 81 passed, 96 subtests passed in 46.30s\n"
+  }
+}

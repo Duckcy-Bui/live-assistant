@@ -1,6 +1,7 @@
 """Cổng probe cache; chỉ CPU khi chưa mở cờ/GO. Không đọc key lúc import."""
 from decimal import Decimal
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 
@@ -27,6 +28,8 @@ def verify_plan(plan, images, cfg):
     unsigned = {k:v for k,v in plan.items() if k != 'plan_sha256'}
     if sha(canonical(unsigned)) != plan.get('plan_sha256'):
         raise ValueError('plan_changed')
+    if not isinstance(plan.get('pricing_sha256'),str) or not re.fullmatch(r'[0-9a-f]{64}',plan['pricing_sha256']):
+        raise ValueError('pricing_sha256_required')
     if subprocess.check_output(['git','-C',str(cfg.root),'rev-parse','HEAD'],text=True).strip()!=plan['main_commit']:
         raise ValueError('source_revision_changed')
     if plan['source_code_pins'] != code_pins():
