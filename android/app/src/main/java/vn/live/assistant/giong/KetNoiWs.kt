@@ -66,18 +66,38 @@ class KetNoiWs private constructor(private val sock: Socket, private val vao: In
                 ra.write(yeuCau.toByteArray(Charsets.ISO_8859_1)); ra.flush()
                 val vao = s.getInputStream().buffered()
                 val dong = try { docHeaderHttp(vao) } catch (e: java.net.SocketTimeoutException) { throw LoiKetNoi("het_han") }
-                val trangThai = dong.firstOrNull()?.split(' ')?.getOrNull(1)
-                if (trangThai != "101") throw LoiKetNoi("http_${trangThai ?: "?"}")
-                val mong = accept(key)
-                val accept = dong.drop(1).firstOrNull { it.startsWith("sec-websocket-accept:", ignoreCase = true) }
-                    ?.substringAfter(':')?.trim()
-                if (accept != mong) throw LoiKetNoi("bat_tay")
+                kiemPhanHoi(dong, key)
                 s.soTimeout = 0
                 return KetNoiWs(s, vao, ra)
             } catch (e: Exception) {
                 runCatching { s.close() }
                 throw if (e is LoiKetNoi) e else LoiKetNoi("bat_tay")
             }
+        }
+
+        private val DONG_TRANG_THAI = Regex("^HTTP/1\\.1 (\\d{3})(?: .*)?$")
+
+        /** Kiểm phản hồi bắt tay (RFC 6455 mục 4.1, review la-brain d476d38): Status-Line "HTTP/1.1 101"; đúng một
+         *  Upgrade = websocket; Connection có token Upgrade (tách theo dấu phẩy, không so chuỗi con); đúng một
+         *  Sec-WebSocket-Accept khớp [key]; không có Sec-WebSocket-Extensions/Protocol (request không đề nghị). Tên và giá
+         *  trị không phân biệt hoa thường (trừ Accept). Sai → LoiKetNoi("http_<mã>") nếu mã khác 101, còn lại "bat_tay". */
+        internal fun kiemPhanHoi(dong: List<String>, key: String) {
+            val m = DONG_TRANG_THAI.matchEntire(dong.firstOrNull() ?: "") ?: throw LoiKetNoi("bat_tay")
+            if (m.groupValues[1] != "101") throw LoiKetNoi("http_${m.groupValues[1]}")
+            val h = dong.drop(1).map {
+                val i = it.indexOf(':')
+                if (i <= 0) throw LoiKetNoi("bat_tay")
+                it.substring(0, i).trim().lowercase() to it.substring(i + 1).trim()
+            }
+            fun cua(ten: String) = h.filter { it.first == ten }.map { it.second }
+            val upgrade = cua("upgrade")
+            if (upgrade.size != 1 || !upgrade[0].equals("websocket", ignoreCase = true)) throw LoiKetNoi("bat_tay")
+            if (cua("connection").flatMap { it.split(',') }.none { it.trim().equals("upgrade", ignoreCase = true) })
+                throw LoiKetNoi("bat_tay")
+            if (cua("sec-websocket-extensions").isNotEmpty() || cua("sec-websocket-protocol").isNotEmpty())
+                throw LoiKetNoi("bat_tay")
+            val acc = cua("sec-websocket-accept")
+            if (acc.size != 1 || acc[0] != accept(key)) throw LoiKetNoi("bat_tay")
         }
 
         private fun docHeaderHttp(vao: InputStream): List<String> {
