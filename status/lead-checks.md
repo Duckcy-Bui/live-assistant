@@ -746,3 +746,4 @@
 - 10-24 10:26 voice A2 lần 4 (10:12–10:25): nút 2 WER 0,3555 (32/33, final rỗng, chốt p50 1589 ms) vs Whisper 0,161/0,135; biasing 0,372 vô tác dụng; phân đoạn 6/33 final, chốt 175 ms, lỗi 'client' khi đóng pipe → voice sửa. Giao máy brain androidTest ff99743.
 - 10-24 10:27 frontend ứng viên la-android-a3-cand bf3ba50 (androidTest + key, 210 test, không INTERNET); po câu màn key 0d51000 gộp main; đăng ký lại tên la-lead w1:pH (sau reboot).
 - 10-24 10:28 brain androidTest SQLite trên A06 (10:28) 5/5 PASS + 2 PID; gỡ APK test, app chính còn. Máy rảnh; frontend thêm androidTest Keystore; voice sửa phân đoạn → lượt máy sau.
+- 10-24 10:30 brain báo cáo SQLite A06 f81886e (sau cc6dc5b): 5/5 + seed/verify 2 PID, evidence 14 file; frontend pick vào cand.

@@ -440,3 +440,5 @@
 - 2026-10-24T10:24:10+07:00 BLOCKED review security55b2af0: package key/test key không có trong Git nhưng MainActivity/PhienChung import; chưa thể rà AES/FLAG_SECURE/APK. Đã báo frontend qua herdr; la-lead chưa đăng ký tên (agent list chỉvoice/brain/frontend/po/qa), báo qua hội thoại/status. Đang build archive sạch xác nhận; không adb/API/key thật.
 
 - 2026-10-24T10:24:57+07:00 RESUME security review pin mới d5e5643 theo lead/frontend10:24, gói bimat đã commit. 55b2af0 chỉ ghi thiếu source, không build/test hoặc dùng APK WIP. Checkout riêng sạch; JVM+APK static, kiểm ignored source, không adb/API/key thật.
+
+- 2026-10-24T10:29:29+07:00 BLOCKED security d5e5643:2P2 tái hiện3probe JVM FAIL (nhãn<4 trùng toàn key; lỗi cipher/I/O thoát callback luu). Baseline210PASS/50s, APK457f7f50… không INTERNET/exportedfalse/backupfalse. Báo frontend qua herdr và lead qua chat/status; không adb/key thật.
