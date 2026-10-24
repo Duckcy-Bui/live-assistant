@@ -104,6 +104,19 @@ class DieuPhienTest {
             m3[0].contains(" chu_dau_ms=10870 ") && m3[0].endsWith(" ket_ms=10880"))
     }
 
+    /** Lượt chốt bằng lời chốt "xong" trong chính sự kiện Xong: chu_nhan_cuoi_ms là mốc sự kiện đó, không rò sang lượt sau. */
+    @Test fun mocChuNhanCuoiKhiChotBangLoiChot() {
+        batDau(nghe = true)
+        gio.chay(100); bo.ban(SuKienNhan.Tam("mở cài đặt")); bo.ban(SuKienNhan.Xong("mở cài đặt"))
+        gio.chay(400); bo.ban(SuKienNhan.Xong("xong"))                      // 500: chốt by=word ngay
+        dp.gui(SuKien.HuyTraLoi)
+        assertTrue(nhatKy.single { it.startsWith("moc luot=1") }.contains(" chot_ms=500 tuong_chot_ms="))
+        assertTrue(nhatKy.single { it.startsWith("moc luot=1") }.contains(" chu_nhan_cuoi_ms=500 "))
+        gio.chay(1_000); dp.gui(SuKien.CauHoi("mẫu"))                       // lượt 2 không có chữ nhận dạng mới
+        dp.gui(SuKien.HuyTraLoi)
+        assertTrue(nhatKy.single { it.startsWith("moc luot=2") }.contains(" chu_nhan_cuoi_ms=- "))
+    }
+
     /** A4 mục 5 "khoảng không nghe": mốc lần đầu nguồn nghe báo NGHE lại sau khi lượt kết thúc, đúng một lần. */
     @Test fun ngheLaiSauLuotGhiMotLan() {
         batDau(nghe = true)

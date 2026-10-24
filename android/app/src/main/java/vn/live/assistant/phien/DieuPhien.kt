@@ -152,9 +152,10 @@ class DieuPhien(
         }
         bo.nghe = { e ->
             hienChuDangNghe(e)                // trước PhienNghe: lời chốt "xong" gửi lượt ngay trong lời gọi và xoá chữ
-            bocBo.nghe?.invoke(e)
+            // cũng trước PhienNghe: lượt chốt bằng lời chốt trong chính lời gọi này phải thấy mốc chữ của sự kiện này
             if ((e is SuKienNhan.Tam && e.text.isNotBlank()) || (e is SuKienNhan.Doan && e.text.isNotBlank()) ||
                 (e is SuKienNhan.Xong && e.text.isNotBlank())) chuNhanCuoi = dongHo()
+            bocBo.nghe?.invoke(e)
             when (e) {
                 is SuKienNhan.Tam -> if (e.text.isNotBlank()) tamThu = e.text
                 is SuKienNhan.Xong -> { if (e.text.isNotBlank() || tamThu.isNotBlank()) daThuDuoc(); tamThu = "" }
