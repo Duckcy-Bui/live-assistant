@@ -293,3 +293,6 @@
 2026-10-24 12:01 la-frontend: a4-xemanh 97bf73a sửa P2 bằng chứng khung (snapshot + da_ve); unit 264/0; sha c94b9d13…. Đã báo qa + lead + po.
 2026-10-24 12:11 la-frontend: a3-cap 8cb7794 + a4-xemanh da13931 (pick brain d89db82/df51d2d); R8 8cb7794 DAT_TINH_CON_MU. Đã báo lead + qa. Đang làm khop_anh.
 - 12:18 khop_anh xong: la-android-a4-xemanh 88ad6a3 (trên da13931). Unit 269/0, lint 0 lỗi/9 cảnh báo, app sha256 6e315ac624ecdcf0009a8bbc850f3016ad00894671d4dd62da025b6e4ef4e2b2, test APK d6028f34…5c83. Chờ QA đề xuất ngưỡng. Không adb/API/GPU.
+- 12:23 la-android-main-int 199b48a (main 5d918d9 + 25 pick -x: cand 14 tới 2b40693, a3-cap 228bb39 chain + dd55e06/bf5a047/5b3eebe/8cb7794, R8 e0349e4/2648b82), không xung đột. Unit 261/0, lint 0/8, app sha256 12ab4f2a… = a3-cap. Python 28 passed.
+- 12:27 a4-xemanh 6707291 (trên 88ad6a3): khop_thu_hai/gan_thu_hai/gap/hoa (8 chữ số) + hiệu chỉnh 0đ HieuChinhA4. Unit 272/0, lint 0/9, app sha256 24d8865e…4570. Main-int 199b48a; R8 8cb7794 commit 49b7c02 (r8-kiemke).
+- 12:32 QA ĐẠT 6707291 source/JVM (report 1c4a5cf). Chờ lead ghim ngưỡng + slot A06 hiệu chỉnh 0đ.

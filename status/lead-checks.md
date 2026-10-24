@@ -813,3 +813,4 @@
 - 10-24 12:20 main d716348: T5.68 metadata gộp. voice GPU stt_hint: lợi p50 256 ms bản tạm / 218 ms Enter, phí ~27% Whisper (tổng hợp) → giữ TẮT. 9185da6 fix → QA. khop_anh 88ad6a3 → QA ngưỡng. GPU sạch.
 - 10-24 12:21 cron: A06 rút. frontend → nhánh gộp Android vào main (cherry-pick, giữ cap-noi.sh main); po → soát hash docs A3/A4.
 - 10-24 12:23 chốt cổng ảnh A4 theo QA 6fdf33b: ≥300 ms + gan_nhat duy nhất + gap ≥0,0001 + khop ≥0,9999; hiệu chỉnh 0đ trên A06 trước GO.
+- 10-24 12:42 main 53d1e9a: L-57 stt_hint (cờ tắt) + Android main-int 199b48a (APK 12ab4f2a… lead build khớp) + R8 + QA/po docs; CPU tests 755/brain 543/voice 531/app 190/node 284. Giao: frontend a4 lên main; voice GPU tải tới 13:15; brain cổng giá; qa review 1bceb06; po TASKS.

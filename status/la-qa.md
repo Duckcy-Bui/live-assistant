@@ -476,3 +476,7 @@
 - 2026-10-24T12:14:10+07:00 DONE viewer97bf73a source/JVM:264PASS56s/lint0+9/APKc94b9d13/14asset+quyềnkhớp; F1/F2đóng mứcnguồn, pixel/compositor/khop_anh UNRUN. Metadatae9b1d15:90PASS70sub+3QApass1P3erroroverflow,đãbáobrain.
 
 - 2026-10-24T12:19:00+07:00 DONE T568delta0073fa1P3:4QA+6focused7subPASS,reviewb80aada; STARTkhop_anh88ad6a3thresholdfixture tronglúcA4toolCPU,khôngthiếtbị.
+
+- 2026-10-24T12:25:09+07:00 DONEcachee373cde:74PASS87sub6,08s+5QA1,13s,GO/slotĐẠToffline CLIoff;khopthresholdreport6fdf33b sourcefixture,918hintphụlục2ca39c7CPU50+2PASS. QuayA4toolCPU.
+
+- 2026-10-24T12:32:16+07:00 DONEqueueoffline: L57fix2ca39c7(50+2PASS);T568b6a437f/b80aada(90+70sub,fix6+7sub/4QA);cachec3ed5f5(74+87sub/5QA). Khop670review1c4a5cf272JVM55s/lint0+9/APK24d8865e,threshold6fdf33b/bd1887dchờA06calibration. A4toolaa9a463+acfdbcc24PASS4sub/dryCLI0600;realA4UNRUN/dependencybrain1bceb064chưaghéptrướcA3. KhôngAPI/GPU/adb/key.
