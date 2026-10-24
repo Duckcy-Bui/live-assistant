@@ -13,7 +13,7 @@ class MetadataTests(unittest.TestCase):
             self.assertEqual(stt_metadata({'stt_source':source})['stt_source'],source)
 
     def test_invalid_fields_are_null_never_guessed_or_logged(self):
-        for value in (True,-1,float('nan'),float('inf'),'12',{}):
+        for value in (True,-1,float('nan'),float('inf'),'12',{},10**400):
             with self.subTest(value=value):
                 self.assertIsNone(stt_metadata({'stt_wait_ms':value})['stt_wait_ms'])
         for value in (True,-1,1.5,'12'):

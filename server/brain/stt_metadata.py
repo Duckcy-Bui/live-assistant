@@ -10,8 +10,12 @@ def stt_metadata(event):
     wait = event.get('stt_wait_ms')
     busy = event.get('stt_early_busy_at_commit')
     tail = event.get('voice_after_pause_ms')
+    try:
+        valid_wait = type(wait) in (int,float) and wait >= 0 and math.isfinite(wait)
+    except OverflowError:
+        valid_wait = False  # Metadata lỗi không được phá hoàn tất lượt.
     return dict(stt_source=source if isinstance(source,str) and source in SOURCES else None,
-        stt_wait_ms=wait if type(wait) in (int,float) and math.isfinite(wait) and wait >= 0 else None,
+        stt_wait_ms=wait if valid_wait else None,
         stt_early_busy_at_commit=busy if type(busy) is bool else None,
         voice_after_pause_ms=tail if type(tail) is int and tail >= 0 else None)
 
