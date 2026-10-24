@@ -97,5 +97,17 @@
       "qa_fixture_tasks_cleaned": true
     }
   ],
-  "verdict": "REPORT_NUMBERS_MATCH_HARNESS_FIX_REQUIRED"
+  "verdict": "REPORT_NUMBERS_MATCH_HARNESS_FIX_REQUIRED",
+  "appendix": {
+    "at": "2026-10-24T23:37:41+07:00",
+    "fixed_candidate": "eb5248154e0da62cb200130be6ad3641b729749a",
+    "closed_on_feed_exception": true,
+    "peer_pending_after_error": false,
+    "cpu_tests": 6,
+    "cpu_seconds": 6.32,
+    "p2_cleanup": "CLOSED_SOURCE_CPU",
+    "verdict": "PASS_SPIKE_REPORT_MERGE_SCOPE",
+    "gpu_rerun": false,
+    "raw_artifacts_unchanged": true
+  }
 }

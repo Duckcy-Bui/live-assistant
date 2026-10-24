@@ -21,3 +21,9 @@ QA chạy `CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 .../.venv/bin/python 
 ## Giới hạn đo
 
 `het_tieng` là cuối frame10ms vượt ngưỡng −40dB của fixture, không âm loa thật. Enter→utterance và preview không phải độ trễ trả lời hay nói chen. Wrapper transcribe nằm trong shared lock nên thời gian wrapper không gồm chờ khoá; báo cáo đã ghi rõ, dùng end-to-end Enter/preview để so. Không nvidia-smi liên tục nên không có VRAM peak hay GPU p50/p90; không VieNeu đồng thời/giọng owner/đường cáp WS thật. Không tái hiện timeout không chứng minh shared_lock chữa lỗi. Cờ mặc định không được tự đổi.
+
+## Phụ lục 2026-10-24T23:37:41+07:00: khép P2 trên eb5248154e0da62cb200130be6ad3641b729749a
+
+Đọc diff2f76c68→eb524815: mot_phien đóng trong finally; kich_ban giữ Task, finally huỷ/chờ các peer; chay dừng sau harness/voiceerror, trả exit1, không mở scenario tiếp. Không đổi model/config/đồng hồ hay raw72. Probe QA NGUYÊN BẢN trên pin mới: **close_called=true; peer_still_pending=false**, cleanup probe hoàn tất. Scoped unit tại detachedfix: **6 PASS/6,32s** (gồm3cũ+3hồi quy), khôngGPU/modelthật/API. Hai JSON raw giữ nguyên SHA so với2f76c68 (kiểm Git byte).
+
+**Kết luận cập nhật: ĐẠT gộp phạm vi spike/report2f76c68 + fixeb524815; P2-CLEANUP khép source/CPU**. Không suy finally Python bảo đảm dừng mọi nativeCUDA: harness đã fail-stop để không mở đo tiếp khi lỗi. Không cấp quyền chạy lại GPU; báo cáo lịch sử72câu và các giới hạn vẫn giữ.
