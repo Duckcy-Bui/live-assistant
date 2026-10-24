@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-25T00:18:33+07:00",
+  "candidate": "c64256173b16cbdb2eaa41112202089696785a8e",
+  "baseline": "cf3e793d9e1d601cb650a0c51580766c896ecbd9",
+  "verdict": "PASS_SOURCE_CPU",
+  "tests": {
+    "passed": 39,
+    "seconds": 0.71,
+    "qa_profile_differential_cases": 13,
+    "existing_scoped_tests": 26,
+    "blocked_attempts": []
+  },
+  "scenarios": [
+    "audio_before_hello_rejected_before_stt",
+    "controls_before_hello_rejected",
+    "hello_profile_missing_or_invalid_uses_owner_default",
+    "valid_hello_profiles_match_baseline",
+    "profile_switch_and_default_fallback",
+    "default_set_before_ready_and_feed",
+    "first_speech_record_context_has_default",
+    "ownerless_w19_diagnostics_fixture"
+  ],
+  "default_profile_fixture": "code",
+  "real_stt": false,
+  "socket": false,
+  "api": false,
+  "key": false,
+  "gpu": false,
+  "adb": false,
+  "main_merge": false,
+  "runtime_acceptance": "UNASSESSED"
+}
