@@ -102,11 +102,14 @@ def go_payload(run_id, at):
             'het_han': expiry.isoformat(timespec='seconds')}
 
 
-def validate_go(go):
+def validate_go(go, *, expected_cap_vnd=300, max_requests=5):
+    cap = money(expected_cap_vnd)
+    need(0 < cap <= 5000, 'expected_cap_invalid')
+    need(type(max_requests) is int and max_requests > 0, 'max_requests_invalid')
     need(isinstance(go, dict) and set(go) == {'version', 'run_id', 'cap_vnd', 'go_ref', 'het_han'}, 'go_shape')
     need(type(go['version']) is int and go['version'] == 1, 'go_version')
     need(isinstance(go['run_id'], str) and ID.fullmatch(go['run_id']), 'run_id_invalid')
-    need(go['cap_vnd'] == '300' and go['go_ref'] == 'L-60', 'go_scope')
+    need(go['cap_vnd'] == decimal_text(cap) and go['go_ref'] == 'L-60', 'go_scope')
     timestamp(go['het_han'])
     return go
 
@@ -200,8 +203,9 @@ def collect_remote(adb, scratch, run_id, drained):
         return result  # TemporaryDirectory xoá CHỈ bản sao do script vừa tạo, giữ JSON whitelist.
 
 
-def compare(ledger, before, after, go):
-    go = validate_go(go)
+def compare(ledger, before, after, go, *, expected_cap_vnd=300, max_requests=5):
+    go = validate_go(go, expected_cap_vnd=expected_cap_vnd, max_requests=max_requests)
+    cap = money(expected_cap_vnd)
     need(ledger.get('version') == 1 and ledger.get('run_id') == go['run_id'], 'ledger_run_mismatch')
     start, end = timestamp(before.get('at')), timestamp(after.get('at'))
     need(start < end, 'usage_order_invalid')
@@ -222,7 +226,7 @@ def compare(ledger, before, after, go):
     for row in rows:
         need(isinstance(row, dict) and set(row) == set(COLUMNS), 'row_shape_invalid')
         need(row['id'] not in seen, 'duplicate_request_id'); seen.add(row['id'])
-        need(row['run_id'] == go['run_id'] and money(row['run_cap_vnd']) == 300, 'row_run_mismatch')
+        need(row['run_id'] == go['run_id'] and money(row['run_cap_vnd']) == cap, 'row_run_mismatch')
         need(row['day'] == start.astimezone(ZONE).date().isoformat(), 'ledger_day_mismatch')
         need(type(row['wall_ms']) is int and int(start.timestamp()*1000) <= row['wall_ms'] <= int(end.timestamp()*1000), 'request_outside_usage_window')
         status = row['status']; need(status in {'reserved','unknown','estimated','final'}, 'status_invalid')
@@ -236,8 +240,9 @@ def compare(ledger, before, after, go):
     if ledger.get('drain_confirmed_by_operator') is not True: reasons.append('drain_not_confirmed')
     if pending or ledger['other_pending_count']: reasons.append('pending_reserved')
     if unknown: reasons.append('unknown_retained')
-    if len(rows) > 5: reasons.append('more_than_five_requests')
-    if total > 300 or shop > 300: reasons.append('run_cap_exceeded')
+    if len(rows) > max_requests:
+        reasons.append('more_than_five_requests' if max_requests == 5 else 'more_than_max_requests')
+    if total > cap or shop > cap: reasons.append('run_cap_exceeded')
     diff = total-shop
     within = abs(diff) <= shop*Decimal('0.10') if shop else total == 0
     if not within: reasons.append('outside_10pct')
@@ -262,6 +267,8 @@ def main(argv=None):
         parser.add_argument('--apply',action='store_true'); parser.add_argument('--serial')
         parser.add_argument('--adb',default=str(Path.home()/'Android/Sdk/platform-tools/adb'))
     d=sub.add_parser('compare')
+    d.add_argument('--expected-cap-vnd',default='300',help='Trần trong GO đã duyệt; chỉ đối soát, không cấp GO')
+    d.add_argument('--max-requests',type=int,default=5,help='Số request tối đa theo plan đã ghim')
     for name in ('ledger','usage-before','usage-after','go','out'): d.add_argument('--'+name,type=Path,required=True)
     args=p.parse_args(argv)
     try:
@@ -280,7 +287,8 @@ def main(argv=None):
                 print('DRY_RUN: chỉ sẽ đọc '+DB_PATH+' và -wal qua run-as; chưa tạo snapshot.'); return 0
             save(args.out,result); print(dump(result),end='')
         else:
-            result=compare(read_json(args.ledger),read_json(args.usage_before),read_json(args.usage_after),read_json(args.go))
+            result=compare(read_json(args.ledger),read_json(args.usage_before),read_json(args.usage_after),read_json(args.go),
+                           expected_cap_vnd=args.expected_cap_vnd,max_requests=args.max_requests)
             save(args.out,result); print(dump(result),end='')
             return 0 if result['status']=='MATCH' else 2
         return 0

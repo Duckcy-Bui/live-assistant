@@ -93,3 +93,29 @@ Bản DB fixture không commit, không trộn vào sổ thật. Chưa thử đư
 .venv/bin/python -m unittest discover -s android/tools -p test_a3_doi_soat.py -v
 bash -n android/tools/a3-doi-soat.sh
 ```
+
+## Tham số đối soát A4 (nhánh riêng, chưa thay bản A3 đang chạy)
+
+`validate_go(go, *, expected_cap_vnd=300, max_requests=5)` và
+`compare(ledger, before, after, go, *, expected_cap_vnd=300, max_requests=5)`
+dùng cùng công thức/luật đối soát cũ. A4 truyền `expected_cap_vnd=1000` và
+`max_requests` đúng số request được plan cho phép (gồm prelude nếu có); không
+đồng nhất số câu hỏi với số HTTP nếu plan có nhiều attempt.
+
+CLI `compare` có `--expected-cap-vnd 1000 --max-requests <số-theo-plan>`.
+Hai tùy chọn không cấp GO, không sửa ledger, không nới admission của Android.
+Trần phải dương và ≤5000đ, số request phải là int dương (không bool). GO vẫn
+đúng schema L-60 và cap khớp giá trị đã khai; row khác run/cap bị chặn. Unknown,
+reserved, drain/cùng ngày/tỷ giá và biên ±10% giữ nguyên. Vượt số riêng dùng mã
+`more_than_max_requests`; mặc định 5 vẫn giữ mã `more_than_five_requests`.
+
+Lệnh `go` vẫn tạo A3 300đ như trước; GO A4 do lead đặt, không tự sinh từ tùy chọn
+đối soát. `collect`/whitelist/ADB không đổi. Không thay hoặc ghi lại artifact A3.
+Test chứng minh bytes JSON/stdout `compare` mặc định khớp nguyên file
+`fixtures/a3-doi-soat/report.json`; test A4 gồm 17 request giả, vượt số/trần,
+unknown và sai scope. Con số 17 là fixture, không chốt quy mô A4 thật.
+
+Kiểm CPU: 17 unittest PASS/0,215s (12 A3 cũ +5 nhóm mới). Lượt đầu fixture test
+CLI ghi lại Decimal bằng JSON encoder mặc định bị lỗi; chỉ sửa serializer của
+fixture, production không nới đọc tiền. Không ADB/API. Giữ trên nhánh riêng;
+lead yêu cầu không gộp trước lần chạy A3 (bản A3 đã được QA 7b21c44).
