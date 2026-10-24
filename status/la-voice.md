@@ -409,3 +409,4 @@
 - 12:19 9185da6 sửa 2 P2 QA stt_hint + cbc1603 doc số GPU; báo QA + lead
 - 12:21 bắt đầu lead 12:20: chuẩn bị đo tải GPU khi PC + điện thoại cùng nghe (kịch bản + harness CPU-mock)
 - 12:28 e13f50a harness tải GPU PC+ĐT (mock), doc kịch bản; báo lead; chờ GO GPU
+- 12:42:47 GO GPU lead 12:42 (tới 13:15): đo tải e13f50a
