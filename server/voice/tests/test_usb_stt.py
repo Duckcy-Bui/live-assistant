@@ -333,3 +333,28 @@ def test_bind_loi_la_loi_thuong_may_chu_chinh_song(tmp_path):
     assert r.returncode == 0, f'tiến trình thoát {r.returncode} (SystemExit lọt ra ngoài task)'
     assert r.stdout.split('\n')[:3] == ['LOI RuntimeError', 'MAIN_CON_SONG', 'MAIN_XONG']
     assert 'fixture-khong-bi-mat' not in r.stdout + r.stderr
+
+
+def test_rejected_log_rule_metrics_without_text_or_prompt(tmp_path, caplog):
+    caplog.set_level(logging.INFO, logger=U.__name__)
+    text = 'từ từ từ từ'
+
+    async def go():
+        async with Rig(tmp_path, texts=[text]) as r, r.connect() as ws:
+            await hello(ws, profile='code')
+            await send_audio(ws, silence(0.3))
+            await send_audio(ws, load16k(SENT))
+            await send_audio(ws, silence(5.5))
+            return (await recv_until(ws, 'rejected'))[-1]
+    rejected = asyncio.run(go())
+    # Không đổi giao thức gửi điện thoại; chi tiết chỉ nằm trong log PC.
+    assert set(rejected) == {'type', 'turn', 'reason'}
+    assert rejected['reason'] == 'hallucination'
+    records = [r for r in caplog.records if r.name == U.__name__ and r.message.startswith('/stt rejected ')]
+    assert len(records) == 1
+    d = json.loads(records[0].message.removeprefix('/stt rejected '))
+    assert d['reason'] == 'hallucination' and d['rule'] == 'run'
+    assert d['word_count'] == 4 and d['avg_logprob'] == -0.2
+    assert d['audio_ms'] > 300 and d['stt_source'] in ('full', 'early')
+    assert d['compression_ratio_max'] == 2.4 and d['prompt_echo_words'] == 5
+    assert text not in caplog.text and PROMPTS['code'] not in caplog.text

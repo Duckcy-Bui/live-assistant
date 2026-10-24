@@ -17,7 +17,7 @@ from collections.abc import Awaitable, Callable
 
 from .config import VoiceConfig
 from .speaker import AudioOut, BudgetGate, SpeechStream
-from .stt import Stt, SttError, SttResult
+from .stt import rejection_diagnostics, Stt, SttError, SttResult
 from .tts import TtsEngine, make_engine
 from .vad import SR, StreamingVad, VadEvent
 from .wer import normalize
@@ -572,7 +572,8 @@ class VoiceSession:
         if r.rejected:
             if self.state == 'user_speaking':
                 self._set_state('idle')
-            await self.emit({'type': 'user.utterance_rejected', 'reason': r.rejected, **base})
+            await self.emit({'type': 'user.utterance_rejected', 'reason': r.rejected,
+                             'stt_diagnostics': rejection_diagnostics(r, self.cfg.stt), **base})
             return
         if self.state == 'user_speaking':
             self._set_state('thinking')

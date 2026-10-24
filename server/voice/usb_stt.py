@@ -190,6 +190,11 @@ class _Phien:
             await self.gui({'type': 'final', 'turn': turn, 'text': ev.get('text', ''), 'by': by,
                             'stt_ms': ev.get('stt_ms')})
         elif t == 'user.utterance_rejected':
+            # Chỉ event nội bộ từ VoiceSession; diagnostics được dựng riêng, không chứa text/prompt.
+            log.info('/stt rejected %s', json.dumps({
+                'turn': turn, 'reason': ev.get('reason'), 'audio_ms': ev.get('audio_ms'),
+                'stt_ms': ev.get('stt_ms'), 'stt_source': ev.get('stt_source'),
+                'commit_by': ev.get('commit_by'), **ev.get('stt_diagnostics', {})}, ensure_ascii=True))
             await self.gui({'type': 'rejected', 'turn': turn, 'reason': ev.get('reason')})
         elif t == 'voice.notice' and ev.get('code') in ('stt_recovering', 'stt_recovered'):
             await self.gui({'type': 'notice', 'code': ev['code']})

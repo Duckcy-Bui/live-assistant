@@ -67,6 +67,7 @@ class SttResult:
     compression_ratio: float
     rejected: Reject | None = None
     lock_wait_ms: int = 0           # chờ khoá STT chung (SttConfig.shared_lock); 0 khi tắt
+    reject_rule: str | None = None  # luật đầu tiên kích hoạt, chỉ mã cố định; không chứa chữ/prompt
 
 
 @dataclass
@@ -87,31 +88,56 @@ def _norm(s: str) -> str:
 
 def judge(segs: list[SegStat], audio_ms: int, cfg: SttConfig,
           prompt: str | None = None) -> tuple[str, float, float, float, Reject | None]:
-    """Gộp segment, tính chỉ số và quyết định có loại kết quả không. Trả (text, avg_logprob, no_speech, cr, lý do)."""
+    """API cũ: (text, avg_logprob, no_speech, cr, lý do). Luật/ngưỡng giữ nguyên."""
+    return judge_with_rule(segs, audio_ms, cfg, prompt)[:5]
+
+
+def judge_with_rule(segs: list[SegStat], audio_ms: int, cfg: SttConfig,
+                    prompt: str | None = None) -> tuple[str, float, float, float, Reject | None, str | None]:
+    """Như judge, thêm mã luật ĐẦU TIÊN kích hoạt (đúng thứ tự chặn hiện có). Không log chữ."""
     text = ' '.join(s.text.strip() for s in segs).strip()
     if not segs:
-        return '', 0.0, 1.0, 0.0, 'empty' if audio_ms >= cfg.min_audio_ms else 'too_short'
+        short = audio_ms < cfg.min_audio_ms
+        return '', 0.0, 1.0, 0.0, 'too_short' if short else 'empty', 'min_audio' if short else 'empty_segments'
     dur = [max(s.end - s.start, 1e-3) for s in segs]
     w = sum(dur)
     avg_lp = sum(s.avg_logprob * d for s, d in zip(segs, dur)) / w
     no_sp = max(s.no_speech_prob for s in segs)
     cr = max(s.compression_ratio for s in segs)
-    if audio_ms < cfg.min_audio_ms:
-        return text, avg_lp, no_sp, cr, 'too_short'
-    if not _norm(text):
-        return text, avg_lp, no_sp, cr, 'empty'
-    if no_sp > cfg.no_speech_prob_max and avg_lp < cfg.avg_logprob_min:
-        return text, avg_lp, no_sp, cr, 'no_speech'
+    reason, rule = None, None
     norm = _norm(text)
-    if len(norm.split()) > cfg.max_words_per_s * max(audio_ms, 1) / 1000:
-        return text, avg_lp, no_sp, cr, 'hallucination'   # nói nhanh tới mức không thể: Whisper bịa câu dài từ đoạn ngắn
-    if (cr > cfg.compression_ratio_max or any(p in norm for p in map(_norm, HALLUCINATION_PHRASES))
-            or _max_run(norm.split()) >= MAX_SAME_WORD_RUN or _echoes_prompt(norm.split(), prompt)):
-        return text, avg_lp, no_sp, cr, 'hallucination'
-    # large-v3-turbo gần như luôn cho no_speech_prob = 0, nên cần thêm luật chỉ dựa vào avg_logprob.
-    if avg_lp < cfg.avg_logprob_min:
-        return text, avg_lp, no_sp, cr, 'low_confidence'
-    return text, avg_lp, no_sp, cr, None
+    if audio_ms < cfg.min_audio_ms:
+        reason, rule = 'too_short', 'min_audio'
+    elif not norm:
+        reason, rule = 'empty', 'empty_text'
+    elif no_sp > cfg.no_speech_prob_max and avg_lp < cfg.avg_logprob_min:
+        reason, rule = 'no_speech', 'no_speech_logprob'
+    elif len(norm.split()) > cfg.max_words_per_s * max(audio_ms, 1) / 1000:
+        reason, rule = 'hallucination', 'wps'
+    elif cr > cfg.compression_ratio_max:
+        reason, rule = 'hallucination', 'cr'
+    elif any(p in norm for p in map(_norm, HALLUCINATION_PHRASES)):
+        reason, rule = 'hallucination', 'phrase'
+    elif _max_run(norm.split()) >= MAX_SAME_WORD_RUN:
+        reason, rule = 'hallucination', 'run'
+    elif _echoes_prompt(norm.split(), prompt):
+        reason, rule = 'hallucination', 'echo'
+    elif avg_lp < cfg.avg_logprob_min:
+        # large-v3-turbo gần như luôn cho no_speech_prob = 0.
+        reason, rule = 'low_confidence', 'avg_logprob'
+    return text, avg_lp, no_sp, cr, reason, rule
+
+
+def rejection_diagnostics(r: SttResult, cfg: SttConfig) -> dict:
+    """Chỉ mã cố định, số và ngưỡng. Không trả text/prompt hay trích đoạn khớp luật."""
+    words = len(_norm(r.text).split())
+    return {'rule': r.reject_rule, 'avg_logprob': r.avg_logprob, 'no_speech_prob': r.no_speech_prob,
+            'compression_ratio': r.compression_ratio, 'word_count': words,
+            'words_per_s': round(words * 1000 / max(r.audio_ms, 1), 3),
+            'min_audio_ms': cfg.min_audio_ms, 'avg_logprob_min': cfg.avg_logprob_min,
+            'no_speech_prob_max': cfg.no_speech_prob_max, 'compression_ratio_max': cfg.compression_ratio_max,
+            'max_words_per_s': cfg.max_words_per_s, 'max_same_word_run': MAX_SAME_WORD_RUN,
+            'prompt_echo_words': PROMPT_ECHO_WORDS}
 
 
 def _max_run(words: list[str]) -> int:
@@ -241,7 +267,7 @@ class Stt:
         audio_ms = len(audio) * 1000 // SR
         t0 = time.monotonic()
         if audio_ms < self.cfg.min_audio_ms:
-            return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short')
+            return SttResult('', audio_ms, 0, 0.0, 1.0, 0.0, 'too_short', reject_rule='min_audio')
         kw = {'hotwords': prompt} if self.cfg.hotwords and prompt else {}
 
         def chay() -> list[SegStat]:
@@ -276,9 +302,9 @@ class Stt:
                 k.lock.release()
         else:
             stats = chay()
-        text, lp, ns, cr, rej = judge(stats, audio_ms, self.cfg, prompt)
+        text, lp, ns, cr, rej, rule = judge_with_rule(stats, audio_ms, self.cfg, prompt)
         return SttResult(text, audio_ms, int((time.monotonic() - t0) * 1000), round(lp, 3), round(ns, 3),
-                         round(cr, 3), rej, cho_ms)
+                         round(cr, 3), rej, cho_ms, rule)
 
     async def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> SttResult:
         """Có timeout. Mọi lỗi được gói thành SttError (không chứa audio hay chữ)."""
