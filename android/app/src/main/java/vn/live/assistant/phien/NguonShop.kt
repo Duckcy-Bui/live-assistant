@@ -5,6 +5,7 @@ import vn.live.assistant.brain.BudgetLedger
 import vn.live.assistant.brain.HistoryMessage
 import vn.live.assistant.brain.MessagesCall
 import vn.live.assistant.brain.MessagesHandle
+import vn.live.assistant.brain.RunBudget
 import vn.live.assistant.brain.ShopMessagesClient
 import vn.live.assistant.brain.StartRejected
 import vn.live.assistant.brain.TokenRate
@@ -36,8 +37,9 @@ class NguonShop(
     /** Sự kiện tiền về phiên (đã ở luồng chính). */
     private val bao: (SuKien) -> Unit,
     private val nhatKy: (String) -> Unit = {},
-    /** Cấu hình lượt thử GO (L-60) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu". */
-    private val layLuotThu: () -> LuotThu? = { null },
+    /** Lượt thử GO (L-60, RunBudget của la-brain) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu".
+     *  Có thì truyền vào TurnBudgetGate: sổ giữ trần theo run_id và hạn dùng trong cùng giao dịch giữ chỗ. */
+    private val layLuotThu: () -> RunBudget? = { null },
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
@@ -86,12 +88,12 @@ class NguonShop(
             // L-60: chưa có lượt thử được duyệt → không đọc ảnh, không giữ chỗ, không start
             val luotThu = runCatching { layLuotThu() }.getOrNull()
                 ?: run { nhatKy("chua_co_luot_thu luot=$luot"); giaoChinh { onError("chua_co_luot_thu") }; return@chayNen }
-            nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd}")
+            nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd} het_han=${luotThu.expiresAtMillis}")
             val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
                 val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = layKhung(),
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
-                val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false)) { delta ->
+                val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->
                     chu.append(delta)
                     if (huy.get() == null) giaoChinh { onText(delta) }
                 }

@@ -10,6 +10,7 @@ import vn.live.assistant.brain.CostStatus
 import vn.live.assistant.brain.END
 import vn.live.assistant.brain.FakeShop
 import vn.live.assistant.brain.FixtureExchange
+import vn.live.assistant.brain.RunBudget
 import vn.live.assistant.brain.START
 import vn.live.assistant.brain.SendPhase
 import vn.live.assistant.brain.ShopMessagesClient
@@ -27,7 +28,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /** NguonShop với ShopMessagesClient thật trên shop giả loopback (FakeShop của la-brain): không mạng, không key thật. */
-private val LUOT = LuotThu("run-test", "300", "go-test", null)
+private val LUOT = RunBudget("run-test", "300", "go-test")
 
 class NguonShopTest {
     private val chinh = Executors.newSingleThreadExecutor { r -> Thread(r, "gia-luong-chinh") }
@@ -134,6 +135,19 @@ class NguonShopTest {
         assertEquals(listOf("loi:chua_co_luot_thu"), g.ds)
         assertEquals(0, docKhung); assertEquals(0, s.bodies.size)
         Thread.sleep(50); assertEquals(0, suKien.size)               // không giữ chỗ, không dòng tiền
+    }
+
+    @Test fun tranLuotChayKhongDuThiBudgetDeniedLyDoGoChuaGui() {
+        val s = shop { e -> e.headers(); e.emit(END) }
+        val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
+            BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
+            layKhung = { null }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) },
+            bao = { suKien += it }, layLuotThu = { RunBudget("run-nho", "0.0001", "go-test") })
+        n.batDauPhien()
+        val g = Ghi(); n.hoi(1, "hỏi", g); g.xong.cho()
+        assertEquals(listOf("loi:budget_denied"), g.ds)
+        assertEquals(0, s.bodies.size)
+        assertEquals("Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật.", CauLoiTraLoi.cau("budget_denied", true))
     }
 
     @Test fun khungKhongHopLeBiTuChoiTruocKhiGiuCho() {
