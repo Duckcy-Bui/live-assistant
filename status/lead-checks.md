@@ -835,3 +835,4 @@
 - 10-24 22:19 main 26167462: T5.40 guard+GO-slot+price-pin (c6ddb71..e5d8932, docs cf52f15/1f4f240), A4 params d1dd1b6/1bceb06, shared_lock b566ee2/4b0cd08 (cờ tắt) + review brain, QA ad510f4/97b66d7/6a13bd6/43ed067, A3 sửa chuỗi 4eade52 (android/app = 4eade52, APK 1c94612a…). CPU brain 585/tests 755/voice 540/app 190/node 284/android-tools 28.
 - 10-24 22:21 gỡ GO A3 files/go/a3-run.json (A3 xong) để phiên hiệu chỉnh A4 không thể POST (RunBudget chặn khi không có run).
 - 10-24 22:23 hiệu chỉnh A4 A06 (bench/results/a4-hieu-chinh-20261024-2222.log): khung sau vẽ đều khop 1,0; gap min 0,0004; sàn 300 ms bỏ (màn tĩnh không có khung mới). Thiếu G03/G04/G10.
+- 10-24 22:25 cron: A06 nối, lead giữ máy (hiệu chỉnh A4 bù G03/G04/G10). voice chờ bài cáp; qa/po sửa cổng ảnh.
