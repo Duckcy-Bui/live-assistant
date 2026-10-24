@@ -1,0 +1,6 @@
+{
+  "mapping_sha256": "dbfd14e164d4f83a29c425bc5f2783070c29ae1b018b877b55b2bfb78e491ccd",
+  "packet_sha256": "9964a94c94c900d5b37081fd8b73c6a19eb73fe22c2cedfe173c79d2a27e7c07",
+  "release_only_after_PO_score_SHA": true,
+  "report_sha256": "59b864b1a5c56e70dbcbf426747021ec2ef8c97e3308ef12a853513979d24361"
+}
