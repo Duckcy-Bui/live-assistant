@@ -5,6 +5,7 @@ import java.io.EOFException
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.security.MessageDigest
@@ -12,7 +13,9 @@ import java.security.SecureRandom
 import java.util.Base64
 
 // L-61 (la-voice, docs/spike/android-stt-usb.md): client WebSocket tối giản (RFC 6455) trên java.net.Socket, không
-// thêm thư viện. Chỉ dùng cho 127.0.0.1 qua adb reverse, không TLS. Khung gửi có mask; khung nhận không mask.
+// thêm thư viện. Điều kiện mạng (lead 11:13): CHỈ nối 127.0.0.1:8771/stt qua adb reverse — địa chỉ, cổng, đường cố định
+// bên trong lớp này, bên gọi không truyền host; nối bằng địa chỉ IP (không phân giải tên), kiểm lại địa chỉ loopback sau
+// khi nối. Không TLS. Khung gửi có mask; khung nhận không mask.
 // Gửi đồng bộ (synchronized); đọc trên một luồng riêng, callback chạy trên luồng đọc (bên dùng tự chuyển luồng).
 
 class LoiKetNoi(val ma: String) : IOException(ma)
@@ -24,15 +27,27 @@ class KetNoiWs private constructor(private val sock: Socket, private val vao: In
     companion object {
         private const val GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC11B65"
         const val TOI_DA_KHUNG = 64 * 1024
+        const val CONG_STT = 8771
+        private const val DUONG_STT = "/stt"
+        private val LOOPBACK: InetAddress = InetAddress.getByAddress("127.0.0.1", byteArrayOf(127, 0, 0, 1))
 
-        /** Nối và bắt tay. Ném LoiKetNoi("tu_choi" | "het_han" | "http_<mã>" | "bat_tay") — không chứa header/token. */
-        fun noi(host: String, port: Int, duong: String, header: Map<String, String>, hanNoiMs: Int, hanBatTayMs: Int): KetNoiWs {
+        /** Nối 127.0.0.1:8771/stt và bắt tay. Ném LoiKetNoi("tu_choi" | "het_han" | "http_<mã>" | "bat_tay") — không chứa
+         *  header/token. Không có tham số host/cổng/đường. */
+        fun noi(header: Map<String, String>, hanNoiMs: Int, hanBatTayMs: Int): KetNoiWs =
+            noiCong(CONG_STT, header, hanNoiMs, hanBatTayMs)
+
+        /** Chỉ cho test JVM (server giả ở cổng tạm). Vẫn 127.0.0.1 và /stt cố định. */
+        internal fun noiCong(port: Int, header: Map<String, String>, hanNoiMs: Int, hanBatTayMs: Int): KetNoiWs {
+            require(port in 1024..65535)
+            val host = "127.0.0.1"
+            val duong = DUONG_STT
             val s = Socket()
             try {
                 s.tcpNoDelay = true
-                try { s.connect(InetSocketAddress(host, port), hanNoiMs) } catch (e: java.net.SocketTimeoutException) {
+                try { s.connect(InetSocketAddress(LOOPBACK, port), hanNoiMs) } catch (e: java.net.SocketTimeoutException) {
                     throw LoiKetNoi("het_han")
                 } catch (e: IOException) { throw LoiKetNoi("tu_choi") }
+                if (!s.inetAddress.isLoopbackAddress || s.port != port) throw LoiKetNoi("bat_tay")
                 s.soTimeout = hanBatTayMs
                 val key = Base64.getEncoder().encodeToString(ByteArray(16).also { SecureRandom().nextBytes(it) })
                 val yeuCau = buildString {

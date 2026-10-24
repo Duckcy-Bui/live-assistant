@@ -24,6 +24,7 @@ class MayChuWsGia(private val tuChoi: Int? = null, private val acceptSai: Boolea
     private val ss = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))
     val cong get() = ss.localPort
     val header = LinkedBlockingQueue<Map<String, String>>()
+    val dongDau = LinkedBlockingQueue<String>()
     val chu = LinkedBlockingQueue<String>()
     val bin = LinkedBlockingQueue<ByteArray>()
     val pong = LinkedBlockingQueue<ByteArray>()
@@ -38,6 +39,7 @@ class MayChuWsGia(private val tuChoi: Int? = null, private val acceptSai: Boolea
         val k = ss.accept(); s = k
         val vao = k.getInputStream(); ra = k.getOutputStream()
         val dong = docDong(vao)
+        dongDau.put(dong.firstOrNull() ?: "")
         header.put(dong.drop(1).associate { it.substringBefore(':').lowercase() to it.substringAfter(':').trim() })
         if (tuChoi != null) { ra.write("HTTP/1.1 $tuChoi Forbidden\r\nContent-Length: 0\r\n\r\n".toByteArray()); k.close(); return@runCatching }
         val key = header.peek()!!["sec-websocket-key"]!!
@@ -88,7 +90,7 @@ class KetNoiWsTest {
     private val mayChu = mutableListOf<MayChuWsGia>()
     @After fun don() { mayChu.forEach { it.close() } }
     private fun may(tuChoi: Int? = null, acceptSai: Boolean = false) = MayChuWsGia(tuChoi, acceptSai).also { mayChu += it }
-    private fun noi(m: MayChuWsGia) = KetNoiWs.noi("127.0.0.1", m.cong, "/stt", mapOf("X-LA-STT-Token" to "tk-123"), 500, 1000)
+    private fun noi(m: MayChuWsGia) = KetNoiWs.noiCong(m.cong, mapOf("X-LA-STT-Token" to "tk-123"), 500, 1000)
 
     /** Chạy docMai trên luồng riêng, gom kết quả. */
     private class Doc(ws: KetNoiWs) {
@@ -129,12 +131,24 @@ class KetNoiWsTest {
         try { ws2.guiChu("x"); fail() } catch (e: LoiKetNoi) { assertEquals("da_dong", e.ma) }
     }
 
+    @Test fun chiNoi127VaDuongStt() {
+        // lead 11:13: không có tham số host/đường; đường bắt tay luôn /stt, Host 127.0.0.1:<cổng>; noi() chỉ cổng 8771
+        val m = may(); noiThu(m)
+        val dong = m.dongDau.poll(2, TimeUnit.SECONDS)!!
+        assertEquals("GET /stt HTTP/1.1", dong)
+        assertEquals(8771, KetNoiWs.CONG_STT)
+        val tham = KetNoiWs.Companion::class.java.declaredMethods.filter { it.name == "noi" }.flatMap { it.parameterTypes.toList() }
+        assertTrue("noi() không nhận String host/đường ngoài header", tham.none { it == String::class.java })
+        try { KetNoiWs.noiCong(80, emptyMap(), 100, 100); fail() } catch (_: IllegalArgumentException) {}
+    }
+    private fun noiThu(m: MayChuWsGia) = runCatching { noi(m) }
+
     @Test fun loiBatTay() {
         fun ma(f: () -> Unit) = try { f(); null } catch (e: LoiKetNoi) { e.ma }
         assertEquals("http_403", ma { noi(may(tuChoi = 403)) })
         assertEquals("bat_tay", ma { noi(may(acceptSai = true)) })
         val dong = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")); val cong = dong.localPort; dong.close()
-        assertEquals("tu_choi", ma { KetNoiWs.noi("127.0.0.1", cong, "/stt", emptyMap(), 500, 1000) })
+        assertEquals("tu_choi", ma { KetNoiWs.noiCong(cong, emptyMap(), 500, 1000) })
     }
 }
 

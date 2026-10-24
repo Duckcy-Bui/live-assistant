@@ -23,16 +23,16 @@ class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: 
     @Volatile private var coReady = false
 
     companion object {
-        const val CONG = 8771
+        const val CONG = KetNoiWs.CONG_STT
         const val FILE_TOKEN = "stt-usb.token"
         const val HEADER_TOKEN = "X-LA-STT-Token"
         private const val TOI_DA_CHO_GHI = 100              // ~4 s âm: PC nghẽn thì bỏ âm, không phình bộ nhớ
 
         /** Chạy trên luồng nền: nối 127.0.0.1:[cong], gửi hello, chờ ready. Trả (kênh, null) hoặc (null, lý do). */
-        fun mo(token: String, hoSo: String, chay: (() -> Unit) -> Unit, cong: Int = CONG,
+        fun mo(token: String, hoSo: String, chay: (() -> Unit) -> Unit,
                hanNoiMs: Int = 500, hanReadyMs: Long = 1000): Pair<KenhCapWs?, String?> {
             val ws = try {
-                KetNoiWs.noi("127.0.0.1", cong, "/stt", mapOf(HEADER_TOKEN to token), hanNoiMs, hanReadyMs.toInt())
+                KetNoiWs.noi(mapOf(HEADER_TOKEN to token), hanNoiMs, hanReadyMs.toInt())   // luôn 127.0.0.1:8771/stt
             } catch (e: LoiKetNoi) { return null to e.ma }
             val k = KenhCapWs(ws, chay)
             k.batDauDoc()
@@ -73,7 +73,8 @@ class KenhCapWs private constructor(private val ws: KetNoiWs, private val chay: 
     }
 }
 
-/** Micro 16 kHz mono s16le, khung 40 ms. Bên gọi đã có quyền RECORD_AUDIO (trang kiểm trước khi bật nghe). */
+/** Micro 16 kHz mono s16le, khung ĐỦ 40 ms (1280 byte; /stt từ chối khung < 640 byte). Bên gọi đã có quyền RECORD_AUDIO
+ *  (trang kiểm trước khi bật nghe). */
 class MicAndroid : MicCap {
     @Volatile private var dangChay = false
     private var rec: AudioRecord? = null
@@ -93,11 +94,12 @@ class MicAndroid : MicCap {
         dangChay = true
         luong = Thread({
             val buf = ByteArray(1280)
+            var co = 0
             while (dangChay) {
-                val n = r.read(buf, 0, buf.size)
+                val n = r.read(buf, co, buf.size - co)
                 if (n < 0) break
-                val chan = n and 1.inv()
-                if (chan > 0) nhan(buf.copyOf(chan))
+                co += n
+                if (co == buf.size) { nhan(buf.copyOf()); co = 0 }     // chỉ gửi khung đủ 1280 byte
             }
         }, "la-mic-cap").apply { isDaemon = true; start() }
         return true
