@@ -1,0 +1,244 @@
+[
+  {
+    "suite": "brain",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/brain",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/brain.xml"
+    ],
+    "started": "2026-10-25T00:35:30+07:00",
+    "seconds": 62.258,
+    "exit_code": 0,
+    "summary": [
+      "605 passed, 582 subtests passed in 61.87s (0:01:01)",
+      "QA_BLOCKED_ATTEMPTS=[]"
+    ],
+    "junit": {
+      "tests": 1187,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "app",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/app/tests",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/app.xml"
+    ],
+    "started": "2026-10-25T00:36:32+07:00",
+    "seconds": 70.293,
+    "exit_code": 0,
+    "summary": [
+      "191 passed in 69.70s (0:01:09)",
+      "QA_BLOCKED_ATTEMPTS=[]"
+    ],
+    "junit": {
+      "tests": 191,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "voice",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/voice",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/voice.xml"
+    ],
+    "started": "2026-10-25T00:37:42+07:00",
+    "seconds": 135.143,
+    "exit_code": 1,
+    "summary": [
+      "1 failed, 613 passed, 1 skipped, 4 deselected in 134.65s (0:02:14)",
+      "QA_BLOCKED_ATTEMPTS=[\"socket.getaddrinfo\"]"
+    ],
+    "junit": {
+      "tests": 615,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 1
+    }
+  },
+  {
+    "suite": "tests",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "tests/pytest.ini",
+      "tests",
+      "-m",
+      "not gpu and not live_api",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/tests.xml"
+    ],
+    "started": "2026-10-25T00:39:58+07:00",
+    "seconds": 36.733,
+    "exit_code": 0,
+    "summary": [
+      "800 passed, 81 subtests passed in 36.36s",
+      "QA_BLOCKED_ATTEMPTS=[]"
+    ],
+    "junit": {
+      "tests": 881,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "ops",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "ops",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/ops.xml"
+    ],
+    "started": "2026-10-25T00:40:34+07:00",
+    "seconds": 0.492,
+    "exit_code": 0,
+    "summary": [
+      "105 passed, 27 subtests passed in 0.28s",
+      "QA_BLOCKED_ATTEMPTS=[]"
+    ],
+    "junit": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "android-tools",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-integration-3543d959/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "android/tools",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-cpu/android-tools.xml"
+    ],
+    "started": "2026-10-25T00:40:35+07:00",
+    "seconds": 0.944,
+    "exit_code": 0,
+    "summary": [
+      "93 passed, 22 subtests passed in 0.73s",
+      "QA_BLOCKED_ATTEMPTS=[]"
+    ],
+    "junit": {
+      "tests": 115,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "web",
+    "command": [
+      "node",
+      "--test",
+      "web/tests/a11y-style.test.mjs",
+      "web/tests/audio-device-copy.test.mjs",
+      "web/tests/ban-phim.test.mjs",
+      "web/tests/canh-bao-tien.test.mjs",
+      "web/tests/cost-fallback-copy.test.mjs",
+      "web/tests/cost-table.test.mjs",
+      "web/tests/cursor-check.test.mjs",
+      "web/tests/device-check.test.mjs",
+      "web/tests/frame-diff.test.mjs",
+      "web/tests/g2-card.test.mjs",
+      "web/tests/gioi-han.test.mjs",
+      "web/tests/memory.test.mjs",
+      "web/tests/mic-level.test.mjs",
+      "web/tests/mic-recovery.test.mjs",
+      "web/tests/mini-abbreviations.test.mjs",
+      "web/tests/mini-log-copy.test.mjs",
+      "web/tests/mini-mic-state.test.mjs",
+      "web/tests/mini.test.mjs",
+      "web/tests/observe-anchor.test.mjs",
+      "web/tests/observe-copy.test.mjs",
+      "web/tests/player.test.mjs",
+      "web/tests/privacy-copy.test.mjs",
+      "web/tests/protocol.test.mjs",
+      "web/tests/resampler.test.mjs",
+      "web/tests/settings.test.mjs",
+      "web/tests/share-warn.test.mjs",
+      "web/tests/so-giay.test.mjs",
+      "web/tests/trial.test.mjs",
+      "web/tests/ui-copy-basics.test.mjs",
+      "web/tests/ui-source-profile.test.mjs",
+      "web/tests/ws-loi-loc.test.mjs"
+    ],
+    "started": "2026-10-25T00:40:36+07:00",
+    "seconds": 27.411,
+    "exit_code": 0,
+    "summary": [
+      "ℹ skipped 0"
+    ],
+    "node": {
+      "tests": 193,
+      "pass": 193,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "bench",
+    "command": [
+      "node",
+      "--test",
+      "bench/tests/barge.test.mjs",
+      "bench/tests/owner-content-export.test.mjs",
+      "bench/tests/soak.test.mjs",
+      "bench/tests/ui-redesign-a11y.test.mjs",
+      "bench/calibration/dsp.test.mjs"
+    ],
+    "started": "2026-10-25T00:41:03+07:00",
+    "seconds": 3.494,
+    "exit_code": 0,
+    "summary": [
+      "ℹ skipped 0"
+    ],
+    "node": {
+      "tests": 119,
+      "pass": 119,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  }
+]

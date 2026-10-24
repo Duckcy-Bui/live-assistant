@@ -1,0 +1,7 @@
+{
+  "original": "1 failed, 613 passed, 1 skipped, 4 deselected",
+  "failure": "QA audit blocked getaddrinfo of local hostname before assertion",
+  "targeted_result": "1 passed in 0.38s",
+  "production_changed": false,
+  "full_voice_suite_rerun": false
+}
