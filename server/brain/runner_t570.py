@@ -152,6 +152,13 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
 
     sync_tts_guard()
 
+    def admitted():
+        # Cổng chung cho mồi, prelude và đích; report có thể đổi trong await.
+        if (report['health_not_ready'] or report['ack_callback_errors'] or
+                report['connection_closed_early'] or report.get('cleanup_error')):
+            budget.stop('transport_or_health_error')
+        return budget.reason is None
+
     async def checkpoint():
         clean = await driver.drain()
         sync_tts_guard()
@@ -161,6 +168,7 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         sample = await usage()
         report.setdefault('shop_snapshots', []).append(sample)
         budget.checkpoint(sample)
+        admitted()
         journal.save()
 
     async def after_prelude(row):
@@ -175,15 +183,20 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
         except Exception:
             budget.stop('prelude_checkpoint')
             row.setdefault('error', 'prelude_checkpoint')
-        return not prelude_provider_failed and budget.reason is None
+        if not admitted():
+            row.setdefault('error',budget.reason)
+            row['status']='FAILED'
+        return not prelude_provider_failed and admitted()
 
     try:
         await checkpoint()  # Chưa có baseline/ngày/cổng sạch thì không gửi request.
-        if plan.get('warmup') is not None:
+        if plan.get('warmup') is not None and admitted():
             warmup=plan['warmup'];arm=warmup['arm']
             telemetry=FixtureTelemetry(arm,warmup['case_id'],budget.stop)
             await driver.select(warmup,arm,catalogs[arm],budget.arm(arm),telemetry)
-            result=await driver.run(warmup,report,after_prelude,lambda:budget.reason is None)
+            if not admitted():
+                raise ValueError('admission_stopped')
+            result=await driver.run(warmup,report,after_prelude,admitted)
             result.update(arm=arm,pair=-1,case_id=warmup['case_id'],scored=False)
             report['warmup_results'].append(result)
             report['warmup_telemetry']=telemetry.artifact()
@@ -192,18 +205,21 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
             result['status']='FAILED' if failure or failed_provider or budget.reason else 'DONE'
             if failure and not failed_provider:budget.stop('warmup_'+failure)
             await checkpoint()
+            if budget.reason:result['status']='FAILED'
         for pair in plan['pairs']:
             for arm in pair['order']:
-                if budget.reason:
+                if not admitted():
                     break
                 row = next(r for r in report['schedule'] if r['pair'] == pair['pair'] and r['arm'] == arm)
                 telemetry = FixtureTelemetry(arm, pair['case_id'], budget.stop)
                 await driver.select(pair, arm, catalogs[arm], budget.arm(arm), telemetry)
+                if not admitted():
+                    break
                 prelude_provider_failed = False
                 row['status'] = 'RUNNING'; journal.save()
                 result = None
                 try:
-                    result = await driver.run(pair, report, after_prelude, lambda: budget.reason is None)
+                    result = await driver.run(pair, report, after_prelude, admitted)
                     result.update(arm=arm, pair=pair['pair'], case_id=pair['case_id'])
                     report['results'].append(result)
                     failed_provider = provider_failure(result) is not None
@@ -222,9 +238,7 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
                             result['unrun_reason']='prelude_provider_error'
                         else:
                             budget.stop('target_not_started')
-                    if (report['health_not_ready'] or report['ack_callback_errors'] or
-                            report['connection_closed_early'] or report.get('cleanup_error')):
-                        budget.stop('transport_or_health_error')
+                    if not admitted():
                         if row['status'] == 'DONE': row['status'] = 'FAILED'
                         result['status'] = row['status']
                 except Exception as exc:

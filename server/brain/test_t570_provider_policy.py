@@ -21,18 +21,23 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
     usage = fixtures.BudgetTests.usage
 
     async def exercise(self, *, failures=(), preludes=(), warmup=False, guard=None, unknown=False,
-                       dirty=False, usage_error=False, duplicates=False):
+                       dirty=False, usage_error=False, duplicates=False,
+                       report_guard=None, guard_phase='run'):
         plan,cats=build_plan(ROOT)
         plan.update(max_run_vnd=50,max_arm_vnd=30,pairs=[{**p,'prelude':False} for p in plan['pairs'][:3]])
         if not warmup:plan['warmup']=None
         plan['sha256']=digest(canonical({k:v for k,v in plan.items() if k!='sha256'}))
         policy=ProviderFailures(self.run);calls=[];settled=[];checkpoints=[]
-        pending={};outer=self
+        pending={};outer=self;reports=[]
+        def flag():
+            reports[-1][report_guard]=(['fixture'] if report_guard in
+                ('health_not_ready','ack_callback_errors') else True)
         class Driver:
             offline_fixture=True
             binding=SimpleNamespace(provider_failures=policy)
             async def select(self,pair,arm,*args):
                 assert not pending, 'must drain before opening next arm'
+                if report_guard and guard_phase=='select' and calls:flag()
                 self.origin=dict(pair=pair['pair'],case_id=pair['case_id'],arm=arm,session_id=f's{len(calls)+1}')
             async def drain(self):
                 for rid in list(pending):
@@ -42,6 +47,7 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
                 return dict(pending_ids=['stuck'] if dirty and calls else [],reserved_count=0,reserved_vnd=0)
             def validate_fixture(self,row):return None
             async def run(self,pair,report,after,admitted):
+                reports.append(report)
                 self.origin['turn']=1; n=len(calls)+1;calls.append((pair['pair'],self.origin['arm']))
                 rid=f'call{n}';assert admitted()
                 if not await outer.run.arm(self.origin['arm']).reserve(rid,2):return dict(GOOD,error='budget')
@@ -53,6 +59,7 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
                     if duplicates:policy.observe(self.origin,1,reason)
                     row.update(answer='',interrupted=True)
                 if guard and n==1:outer.run.stop(guard)
+                if report_guard and guard_phase=='run' and n==1:flag()
                 if n in preludes:
                     row.update(id='previous-image',scored=False)
                     report['prelude_results'].append(row)
@@ -61,6 +68,7 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
                 return row
         async def usage():
             checkpoints.append(len(calls))
+            if report_guard and guard_phase=='usage' and calls:flag()
             if usage_error and calls:raise ValueError('usage_failed')
             total=sum(float(r['vnd']) for r in self.ledger.cost_snapshot(self.run.owners)['requests'].values())
             return self.usage(total)
@@ -97,6 +105,34 @@ class PolicyTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(c),7);self.assertEqual(r['warmup_results'][0]['status'],'FAILED')
         self.assertEqual(r['provider_error_count'],1)
         self.assertTrue(all(x['status']=='DONE' for x in r['schedule']))
+
+    async def test_warmup_provider_ack_error_blocks_next_call(self):
+        r,c,s,checks=await self.exercise(warmup=True,failures={1},report_guard='ack_callback_errors')
+        self.assertEqual(len(c),1);self.assertEqual(len(s),1)
+        self.assertEqual(checks,[0,1]);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+        self.assertTrue(all(x['status']=='UNRUN' for x in r['schedule']))
+
+    async def test_warmup_provider_connection_error_blocks_next_call(self):
+        r,c,_,_=await self.exercise(warmup=True,failures={1},report_guard='connection_closed_early')
+        self.assertEqual(len(c),1);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+
+    async def test_successful_warmup_health_error_blocks_next_call(self):
+        r,c,_,_=await self.exercise(warmup=True,report_guard='health_not_ready')
+        self.assertEqual(len(c),1);self.assertEqual(r['warmup_results'][0]['status'],'FAILED')
+
+    async def test_cleanup_flag_arrives_during_warmup_usage_blocks_next_call(self):
+        r,c,_,_=await self.exercise(warmup=True,report_guard='cleanup_error',guard_phase='usage')
+        self.assertEqual(len(c),1);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+
+    async def test_report_flag_during_select_blocks_driver_before_admission(self):
+        r,c,_,_=await self.exercise(failures={1},report_guard='ack_callback_errors',guard_phase='select')
+        self.assertEqual(len(c),1);self.assertEqual(r['stop_reason'],'transport_or_health_error')
+        self.assertEqual(r['schedule'][1]['status'],'UNRUN')
+
+    async def test_prelude_provider_with_transport_error_never_opens_next_arm(self):
+        r,c,_,_=await self.exercise(preludes={1},report_guard='ack_callback_errors')
+        self.assertEqual(len(c),1);self.assertEqual(r['prelude_results'][0]['status'],'FAILED')
+        self.assertEqual(r['stop_reason'],'transport_or_health_error')
 
     async def test_unknown_still_stops_after_one_failed_turn(self):
         r,c,_,_=await self.exercise(failures={1},unknown=True)

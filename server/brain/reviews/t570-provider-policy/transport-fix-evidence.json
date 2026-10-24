@@ -1,0 +1,26 @@
+{
+  "base": "e8564258830563b5f917053e4fa25f943f236a02",
+  "finding": "warmup transport report flags did not stop next request",
+  "final_focused": {
+    "passed": 80,
+    "subtests": 48,
+    "seconds": 24.6
+  },
+  "exact_QA_e58b836": {
+    "passed": 8,
+    "seconds": 2.61,
+    "source_sha256": "cb7bc611859e33e1d687f61083dadd0a1c4953f1adcaed7f023b6a6a82b8e433"
+  },
+  "qualification": "80-case run used owner copy with first-reserve31 negative; exact final QA changed this control to second-reserve31 and its 8 cases were rerun separately. No production budget changes.",
+  "source_sha256": {
+    "server/brain/runner_t570.py": "fb21df17e400a2ead2036563f0fc908ccb4497d5db38a2fde702f4f35700e503",
+    "server/brain/test_t570_provider_policy.py": "3361105689dcd3b90f072b691c3a1f94ce913e6db425a02ad74742da86656158"
+  },
+  "artifact_sha256": {
+    "transport-final.txt": "1817295d479855d0c1627705c69f4b32e3992f5c574624aab515056867250a50",
+    "qa-final.txt": "4c5314539ecd62b055dbc74e60b2d6f2aa99c3f5768d74054b392f8b1128d966",
+    "transport-audit.json": "f26757217e34eac152562f36ec14746ecff7f3259fe4ff586f9c454413a62e2d",
+    "qa-audit.json": "f8661168a281f3e506cb68b6d048df2d327e9f0559af875b1d57085470440131",
+    "qa_policy_fixture.py": "cb7bc611859e33e1d687f61083dadd0a1c4953f1adcaed7f023b6a6a82b8e433"
+  }
+}

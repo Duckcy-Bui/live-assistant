@@ -1,0 +1,3 @@
+........                                                                 [100%]
+8 passed in 2.61s
+{"exit_code": 0, "elapsed_s": 2.698, "blocked_attempts": [], "HTTP_real": 0, "key_real": 0, "mode": "CPU fake ports; main data and key and socket guarded"}
