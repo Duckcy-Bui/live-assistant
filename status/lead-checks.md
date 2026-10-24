@@ -754,3 +754,4 @@
 - 10-24 10:34 frontend sửa 2 P2 key 5091f25; cand ed22f40 (+androidTest Keystore, brain report). voice giữ máy: 2b rồi nút 4 cùng chủ dự án.
 - 10-24 10:35 cron: A06 nối, pin 70%, 35,0 °C; voice giữ máy (2b, rồi nút 4 cùng chủ dự án); frontend INTERNET+NSC; qa key; brain kế hoạch lượt A3; po xong.
 - 10-24 10:36 frontend ứng viên có INTERNET 5f9ec70 (NSC chỉ api.shopaikey.com, 7 quyền, 212 test) → qa review. Chủ dự án đang đọc nút 4.
+- 10-24 10:36 brain: thiếu cổng run 300đ trong source → BLOCKED trước POST; giao brain thêm RunBudget (mặc định chặn). Lượt A3: 5 câu Chung chỉ giọng, nhìn tắt. voice 2b thật: đoạn p50 509 ms nhưng ERROR_CLIENT khi stopListening, chưa WER.
