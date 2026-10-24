@@ -85,6 +85,32 @@ class KhoKeyTest {
         assertNull(kho().doc()); assertNull(kho().nhan())
     }
 
+    @Test fun nhanChuaCaKeyNganBiTuChoi() {
+        assertEquals("nhan_trung_key", kho().luu("qA7".toCharArray(), "qA7"))
+        assertEquals("nhan_trung_key", kho().luu("qA7".toCharArray(), "x-qA7-y"))
+        assertFalse(kho().coKey())
+        assertNull(kho().luu("qA7".toCharArray(), "lak-1"))      // nhãn khác: được
+    }
+
+    @Test fun loiMaHoaHoacGhiTraMaLoiVaGiuKeyCu() {
+        val hong = object : MaHoaKey {
+            override fun maHoa(ro: ByteArray, aad: ByteArray): Pair<ByteArray, ByteArray> = throw IllegalStateException("gia")
+            override fun giaiMa(iv: ByteArray, ma: ByteArray, aad: ByteArray) = byteArrayOf()
+            override fun xoaKhoa() {}
+        }
+        val mang = KEY_GIA.toCharArray()
+        assertEquals("ghi_loi", KhoKey(tmp.root, hong).luu(mang, "lak-1"))
+        assertTrue(mang.all { it == '\u0000' })
+        // tệp tạm là thư mục: ghi lỗi → mã lỗi, key cũ còn nguyên
+        val k = kho()
+        k.luu(KEY_GIA.toCharArray(), "lak-1")
+        val truoc = java.io.File(tmp.root, KhoKey.TEN_TEP).readBytes()
+        assertTrue(java.io.File(tmp.root, KhoKey.TEN_TEP + ".tam").mkdir())
+        assertEquals("ghi_loi", k.luu("fixture-only-next-key".toCharArray(), "lak-2"))
+        assertArrayEquals(truoc, java.io.File(tmp.root, KhoKey.TEN_TEP).readBytes())
+        assertEquals(KEY_GIA, k.doc())
+    }
+
     @Test fun xoaXoaTepVaKhoa() {
         val k = kho()
         k.luu(KEY_GIA.toCharArray(), "lak-1")

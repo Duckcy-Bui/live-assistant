@@ -26,11 +26,12 @@ object KiemKey {
         else -> null
     }
 
-    /** Nhãn phiên bản: 1–32 ký tự [A-Za-z0-9._-]; không được là một mẩu của key (không lộ key qua nhãn). */
-    fun loiNhan(nhan: String, key: CharArray): String? = when {
-        !Regex("[A-Za-z0-9._-]{1,32}").matches(nhan) -> "nhan_khong_hop_le"
-        nhan.length >= 4 && String(key).contains(nhan) -> "nhan_trung_key"
-        else -> null
+    /** Nhãn phiên bản: 1–32 ký tự [A-Za-z0-9._-]; không được lộ key: không chứa cả key (kể cả key 1–3 ký tự, QA R1),
+     *  và không là mẩu ≥4 ký tự của key. Nhãn được ghi rõ trong tệp và hiện trên màn hình. */
+    fun loiNhan(nhan: String, key: CharArray): String? {
+        if (!Regex("[A-Za-z0-9._-]{1,32}").matches(nhan)) return "nhan_khong_hop_le"
+        val k = String(key)
+        return if (nhan.contains(k) || (nhan.length >= 4 && k.contains(nhan))) "nhan_trung_key" else null
     }
 }
 
@@ -47,20 +48,26 @@ class KhoKey(val thuMuc: File, private val maHoa: MaHoaKey) {
         try {
             KiemKey.loiKey(key)?.let { return it }
             KiemKey.loiNhan(nhan, key)?.let { return it }
-            val ro = String(key).toByteArray(Charsets.US_ASCII)
-            val (iv, ma) = try { maHoa.maHoa(ro, aad(nhan)) } finally { ro.fill(0) }
-            val buf = ByteArrayOutputStream()
-            DataOutputStream(buf).use { o ->
-                o.writeInt(MAGIC); o.writeUTF(nhan)
-                o.writeShort(iv.size); o.write(iv)
-                o.writeInt(ma.size); o.write(ma)
-            }
-            thuMuc.mkdirs()
-            // Ghi nguyên tử: tệp tạm cùng thư mục rồi đổi tên
             val tam = File(thuMuc, "$TEN_TEP.tam")
-            tam.writeBytes(buf.toByteArray())
-            if (!tam.renameTo(tep)) { tam.delete(); return "ghi_loi" }
-            return null
+            // Lỗi Keystore/mã hóa/ghi tệp → mã lỗi, không ném ra callback của màn (QA R2); key cũ (nếu có) giữ nguyên
+            // vì chỉ thay bằng đổi tên tệp tạm khi mọi bước đã xong.
+            return try {
+                val ro = String(key).toByteArray(Charsets.US_ASCII)
+                val (iv, ma) = try { maHoa.maHoa(ro, aad(nhan)) } finally { ro.fill(0) }
+                val buf = ByteArrayOutputStream()
+                DataOutputStream(buf).use { o ->
+                    o.writeInt(MAGIC); o.writeUTF(nhan)
+                    o.writeShort(iv.size); o.write(iv)
+                    o.writeInt(ma.size); o.write(ma)
+                }
+                thuMuc.mkdirs()
+                // Ghi nguyên tử: tệp tạm cùng thư mục rồi đổi tên
+                tam.writeBytes(buf.toByteArray())
+                if (tam.renameTo(tep)) null else { tam.delete(); "ghi_loi" }
+            } catch (e: Exception) {
+                runCatching { if (tam.isFile) tam.delete() }
+                "ghi_loi"
+            }
         } finally {
             key.fill('\u0000')
         }
@@ -78,10 +85,10 @@ class KhoKey(val thuMuc: File, private val maHoa: MaHoaKey) {
 
     /** Xoá tệp key và khoá Keystore. Trả true chỉ khi bản key lưu trong app đã không còn (6.4: chỉ báo đã xóa khi xóa xong). */
     fun xoa(): Boolean {
-        tep.delete()
-        File(thuMuc, "$TEN_TEP.tam").delete()
+        runCatching { tep.delete() }
+        runCatching { File(thuMuc, "$TEN_TEP.tam").delete() }
         runCatching { maHoa.xoaKhoa() }
-        return !tep.exists()
+        return runCatching { !tep.exists() }.getOrDefault(false)
     }
 
     private fun docTep(): Triple<String, ByteArray, ByteArray>? {
