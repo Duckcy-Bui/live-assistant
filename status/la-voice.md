@@ -403,3 +403,5 @@
 - 11:44 tạm gác L-57; sửa review QA bbfc8dd (run-as, trùng id, quyền 600, bước 6)
 - 11:48 sửa review bbfc8dd: 79c5230; báo qa/frontend/lead; quay lại L-57
 - 11:49 probe QA trên 79c5230: 6/7, ca 0644 do probe coi rc 2 là thành công (file không đổi); đã báo QA
+- 11:58 xong lead 11:42: 7a9a23c (la-voice-l57) cờ vad.stt_hint_ms + doc; 521 passed; báo lead + brain
+- 11:59:47 GO GPU lead 11:58 (tới 12:30): đo stt_hint bằng harness một tiến trình (không cổng), Whisper thật, brain/tts giả
