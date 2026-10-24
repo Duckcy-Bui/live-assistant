@@ -884,3 +884,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 01:16 cron: A06 rút; brain T5.70 hedge-off/CLI; voice helper readiness; qa review P3 + runbook A4; po rubric gộp d69eefc.
 - 10-25 01:18 main fb906339: T5.70 preflight 69 c8acf4f/32f6cdd/d327d27 + QA 178e01f/2428518/99465ac; runbook A4 8cb6eb1 + QA 23e1fc5 (brain 662/tests 800). brain 06f8b1b hedge OFF/cap 1000/2000 chờ QA.
 - 10-25 01:25 cron: A06 rút; qa kiểm chuỗi T5.70 CLI + FIFO fix 382715e; voice helper readiness.
+- 10-25 01:34 main c77b553f: T5.70 policy hedge OFF 06f8b1b, bảng 69 ad77810, CLI ffb0d53, FIFO fix 382715e + QA 4e3fd50 (brain 685/tests 800/voice 615). Readiness voice c85af5b ĐẠT brain fc0e916. GO slot GPU 0đ readiness: ref 'la-lead T5.70 readiness 2026-10-25 c85af5b', tới 01:50.

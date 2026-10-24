@@ -471,3 +471,7 @@
 - 2026-10-25T00:52:42+07:00 DONE reviewc40092e ĐẠT source/CPU theo lead00:40;2P2voice khép,khôngblockermới. Hashc04cf349a7ed8e0209e24338b51cd1b1c7fd5d8c nhánhla-voice-review-usage-monotonic. 13probePASS7,907s (9cũ+4mới/property16seed×24event);176PASS2769sub54,36s/audit[]. Không API/key/GPU/model/listener/main-code; khôngsuybilling/runtime/GO.
 
 - 2026-10-25T01:10:36+07:00 START chuẩn bị TTS/GPU T5.70 theo lead01:08, nhánh la-voice-t570-readiness nền bd07637d; chỉ source/CPU/metadata cache, lập docs slot/lệnh/readiness từng arm/VieNeu-only/feature isolation. Chưa nvidia-smi, model, GPU, key/API hoặc listener.
+
+- 2026-10-25T01:26:22+07:00 DONE chuẩn bị T5.70 TTS/GPU theo lead01:08/01:15: c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc, nhánh la-voice-t570-readiness. Docs slot10phút readiness0đ/75phút A/B, helper startup-close + verify-clean, CPU82PASS41sub/9,42s,1GPUdeselected,audit[]. Chờ review/GO slot; chưa nvidia-smi/model/GPU/key/API/listener/mainmerge.
+
+- 2026-10-25T01:31:17+07:00 Nhận brain review readiness c85af5ba ĐẠT source/CPU: fc0e9162549e48edbf040a968703b81999afa1ae, reviewer82PASS41sub/9,45s +7 kiểm độc lập/audit[]. Candidate c85af5ba và helperSHA ddd0ba5b… giữ nguyên; chờ GO, chưa GPU/model/nvidia-smi/API.
