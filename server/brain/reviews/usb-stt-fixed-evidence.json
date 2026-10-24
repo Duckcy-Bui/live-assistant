@@ -1,0 +1,27 @@
+{
+  "reviewed_commit": "041e94b569229f8d9bdff47282b21fe9d048fcc9",
+  "previous_review": "10f92bb9395cb211e0127198e1d7673b8314d150",
+  "time": "2026-10-24T11:15:21+07:00",
+  "result": "PASS_CPU",
+  "tests": {
+    "owner": 25,
+    "independent": 7,
+    "total": 32,
+    "seconds": 6.94
+  },
+  "log_sha256": "14cb2788e659e09baae57d43743fa9266f17d1ec5b33a9e324390a49fa16d16b",
+  "scope": "ASGI fake + localhost ephemeral WS; fake STT; CPU VAD",
+  "not_run": [
+    "GPU",
+    "real STT",
+    "Android USB",
+    "ADB",
+    "external API",
+    "real key/token"
+  ],
+  "closed": [
+    "P2 UTF8 byte limit",
+    "P2 empty/tiny audio and unbounded frame count",
+    "low proto bool/float"
+  ]
+}
