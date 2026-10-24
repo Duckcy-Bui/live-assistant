@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "at": "2026-10-24T11:56:02.913793+07:00",
+  "candidate": "d1820e209fc9586fe0e78a67d90028bf9930b90b",
+  "baseline": "dd55e0645dd533dc1bccf5acf629f4fc8ee82f32",
+  "verdict": "BLOCKED_FRAME_EVIDENCE_SOURCE_P2",
+  "apk": {
+    "path": ".scratch/android-a4-view-d1820e2/android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "11b7201af58985af07bb77ef7a6852d3100cd8ad66ad198d0a50910045653ad3",
+    "bytes": 23455121
+  },
+  "archive": {
+    "path": ".scratch/android-a4-view-d1820e2/source.tar",
+    "sha256": "b9bc61ce0af52d00ac65a08a9f8f5ac88db6ab6448984010acfe9d1a8398bab8",
+    "bytes": 2129920
+  },
+  "build_log": {
+    "path": ".scratch/android-a4-view-d1820e2/qa-build.log",
+    "sha256": "4c2351a295f5cd796872125b387a3e667a459bd3f5ed069c4bcff58ab5d97d65",
+    "bytes": 3205
+  },
+  "unit_counts": {
+    "tests": 262,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 9
+  },
+  "assets": [
+    {
+      "image": "code-02",
+      "sha256": "1f638117724d6fec1d6b22768e341d1327a5c332074f2b06cf68ce75d943d854",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "code-03",
+      "sha256": "86790d1ec42cf1f5d35da44dba5d3ada9d0318f8a339a5bfbd743e8c7001d680",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "docs-01",
+      "sha256": "b89d9b47d6e31873a744afdb77b036da93f349ea8a3ada1d04e1e9d86450f084",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "docs-02",
+      "sha256": "c43fcd682d0299d9c59893002750e1bc4c9355a1a1a3f3a16108dc1d1ea7466a",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "docs-04",
+      "sha256": "d22704c522ac2fbf95e4302007db985c83ed7223b0d7d6d57db9a9c6e02ae831",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "docs-05",
+      "sha256": "b5eb620b26c5dc047b02917dc242badd68e091d8cb834a511bef82779268c29e",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "general-01",
+      "sha256": "6ea1927cb6447a31b488f5ca6a6f87833a70b3f8fd1b6602e5e57c4b835cad64",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "general-05",
+      "sha256": "3d5297886333e101e80dd7e402219687b0ed86ae7aee69950c96132b00ebc68b",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "limit-black",
+      "sha256": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "limit-obscured-number",
+      "sha256": "043f655a4f1570ce3f91f8db354e1d1cd43b33e519778edd8f98b0edf7320c92",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "limit-occluded-button",
+      "sha256": "61efbd4bd0ffc74c6dab91ec68969a8f714212aa0884411bcd853bcb960d4b5f",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "limit-tiny-text",
+      "sha256": "8aafd8245b4f71356113090f5d493dddfbbf9af4e8a77b0a9907bf8aade8798b",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "nest-01",
+      "sha256": "8935c895702e1c55b1efa0f2e3c88872c0b2bb0946c4c79a7afc7552a095ecf6",
+      "constant_matches": true,
+      "source_bytes_match": true
+    },
+    {
+      "image": "nest-02",
+      "sha256": "86d6684c0698104cb18ba9fb263b6cc8f603fec78e53270e8ad0474a3a26d3ca",
+      "constant_matches": true,
+      "source_bytes_match": true
+    }
+  ],
+  "packaged_assets_bytes_verified": true,
+  "permission_bytes_equal_baseline": true,
+  "permissions": "package: vn.live.assistant\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'\nuses-permission: name='android.permission.POST_NOTIFICATIONS'\nuses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MICROPHONE'\nuses-permission: name='android.permission.INTERNET'\nuses-permission: name='android.permission.RECORD_AUDIO'\npermission: vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\nuses-permission: name='vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\n",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "evidence": "source_only",
+      "description": "JPEG selection and metadata timestamp read separately; producer update can mislabel selected bytes."
+    },
+    {
+      "id": "F2",
+      "severity": "P3",
+      "evidence": "source_only",
+      "description": "View.post is not proof of completed drawing; acquisition timestamp does not prove actual pixels sent."
+    }
+  ],
+  "limits": [
+    "No A06/adb/API/GET/GPU/listener.",
+    "No runtime reproduction of capture race; static interleaving finding, owner notified.",
+    "New frontend base6e4c5ce/bf5a047 owner reports are not QA build results for this pin.",
+    "On-device rotation, overlays, single-app source and actual black frame remain UNRUN."
+  ]
+}
