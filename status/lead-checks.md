@@ -790,3 +790,4 @@
 - 10-24 11:22 QA P2 cap-noi.sh LA_STT_PORT đổi được cổng → giao voice khoá 8771; QA tiếp build/NSC/quyền 228bb39.
 - 10-24 11:23 brain 2 P2 hook /stt: ws.py yield ngoài finally → frontend; SystemExit(3) khi bind lỗi → voice.
 - 10-24 11:25 QA 86397ca: app 228bb39 M1–M4 ĐẠT (APK fe9fd30f…), M5 cap-noi.sh P2 port còn mở chờ voice.
+- 10-24 11:26 cron: A06 rút; voice fix cap-noi.sh, frontend fix ws.py, qa chờ voice, brain chờ 2 fix, po → hướng dẫn chế độ cáp.
