@@ -905,3 +905,4 @@ T5.70 GO-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b8
 T5.70 REVOKE-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83
 - 10-25 02:20 slot nhả; MAIN MỞ BĂNG. Tổng chi đêm (ngày 25): T5.40 16,93đ + T5.70 lần 2 120,16đ = 137,09đ. Chốt lead: T5.70 lần 3 chỉ sau khi brain đổi chính sách lỗi provider từng lượt → FAILED + tiếp tục (dừng khi ≥3 lỗi hoặc chạm trần), không retry; QA review; plan/GO mới.
 - 10-25 02:24 gộp report T5.70 run2 06afdbd. Chốt run3: đủ 69 lượt lại từ đầu, trần 939/arm 1878/run, provider_error từng lượt (dừng ở lỗi thứ 3).
+- 10-25 02:25 cron: A06 rút; brain sửa chính sách provider_error.
