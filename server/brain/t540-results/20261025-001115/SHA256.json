@@ -1,0 +1,19 @@
+{
+  "README.md": "e995259f726d3c4af51c35fe2df0cf3e3b4d3043b60b54d9e77efceb298c878d",
+  "go-draft.json": "a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d",
+  "go-publication-history.txt": "ae6212a49f9b77f3aa135deb09f20d678b7f16cd4d78e9cd84131dcdcc63cbfe",
+  "lead-usage-after-001328.json": "a14cd3b48daf70ddc14463a72fa3e757fd56fdd018189c909c4144eb68325766",
+  "ledger-after-run.json": "1c98e8dc8b5160bd413eb9b695d04eaf82015da9b8f18dbe4fc927bf23767f62",
+  "ledger-before-preflight.json": "8f34ccea205c5aded77ed5dfd7d73a3d49d511b4245088c0a6c36b53416904eb",
+  "offline-analysis.json": "258b0736dd31de38232621485d55ece348c539446b25689231737b878cc2979f",
+  "plan-final.json": "8d73b37e8a8f0eaae89e1ee35f2155f5e2d17a8a1f54041a2a32070a80468d95",
+  "pre-run-guards.json": "05ae24b0129107c256e206987dca35bd9758333c7250c0490455817a0a2e7328",
+  "preflight-final.json": "598b1a5c88bf82315530624ab29eabf8ab242f8b866a2cecba85fac067a43c13",
+  "preflight-script.py": "3092c8a7820d6bce5710388b2595f09867812b0b5962e481303047f66508ab57",
+  "pricing.raw.json": "8f2d5aafdd94defc1ad02c5fc1c6e91fb8c816257a2dae828dff1cb975f1857c",
+  "report-20261025.json": "bcae289b1812ef588e013364408809ee195c8765e1ac50b87ae97584f23d9432",
+  "run-console.log": "0e3c6b10e92a33bb07d688aa5659644c1e15797c3cd0b4a931cd32dfa7fbe1a6",
+  "snapshot-meta.json": "0e9e98212a0c3694185db272964caa09cc0a6605fbee3444f90c80b6c2be9817",
+  "started-20261025.json": "d1d081d6207780fc52225269e6a2922824a4449e4f8916044c786023e9a15c85",
+  "summary.json": "ea3611e74783fa876c0ffb4ce070d4cce14499342dba3f2018a64a5dcf7fad45"
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "ro",
+  "path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+  "day": "2026-10-25",
+  "rows": 0,
+  "accounted_vnd": "0",
+  "pending_all_days": 0,
+  "local_remaining_vnd": "20000",
+  "team_headroom": "lead00:07 confirmed team0 on2026-10-25; no open GO"
+}

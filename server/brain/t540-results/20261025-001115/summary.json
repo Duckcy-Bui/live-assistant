@@ -1,0 +1,24 @@
+{
+  "folder": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight",
+  "head": "e45601112f88699bae874306ff0b35f716031f83",
+  "plan_sha256": "bd904b3d8ea54afa255b3c0c2b4bf33a6ae08f9ae10cb7efdd1121c43554f22f",
+  "go_draft_sha256": "a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d",
+  "pricing_sha256": "8f2d5aafdd94defc1ad02c5fc1c6e91fb8c816257a2dae828dff1cb975f1857c",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "total_reserve_vnd": "58.78437500",
+  "ledger": {
+    "mode": "ro",
+    "path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+    "day": "2026-10-25",
+    "rows": 0,
+    "accounted_vnd": "0",
+    "pending_all_days": 0,
+    "local_remaining_vnd": "20000",
+    "team_headroom": "lead00:07 confirmed team0 on2026-10-25; no open GO"
+  },
+  "run_paths": {
+    "output": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/report-20261025.json",
+    "fence": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/started-20261025.json"
+  },
+  "GO_authorized": false
+}

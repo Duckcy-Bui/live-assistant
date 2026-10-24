@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "task": "T5.40",
+  "decision": "GO",
+  "approved_by": "la-lead",
+  "day": "2026-10-25",
+  "plan_sha256": "bd904b3d8ea54afa255b3c0c2b4bf33a6ae08f9ae10cb7efdd1121c43554f22f",
+  "max_run_vnd": "60",
+  "requests": 3,
+  "key_path": "~/.config/shopaikey/live-assistant.key",
+  "go_ref": "la-lead T5.40 cache 2026-10-25 e4560111"
+}

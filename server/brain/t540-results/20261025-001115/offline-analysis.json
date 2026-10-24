@@ -1,0 +1,63 @@
+{
+  "state": "OFFLINE_ANALYSIS_NOT_RUNNER_RECONCILIATION",
+  "ledger_vnd": "16.92843750",
+  "runner_shop_baseline": {
+    "at": "2026-10-25T00:11:16.120073+07:00",
+    "scope": "live-assistant-key",
+    "key_path": "~/.config/shopaikey/live-assistant.key",
+    "day": "2026-10-25",
+    "day_basis": "local_window_cumulative_key",
+    "credit_to_vnd": "3250",
+    "total_usage_cents": "99.98740000000001",
+    "total_vnd": "3249.5905000000003250"
+  },
+  "runner_shop_delta_offset0_vnd": "17.8879999999996750",
+  "runner_offset0_diff_pct": "-5.364280523254094554515320750",
+  "runner_finalization": {
+    "state": "BLOCKED_ERROR",
+    "snapshots": [
+      {
+        "offset_s": 0.0,
+        "at": "2026-10-25T00:11:27.006278+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "100.5378",
+        "total_vnd": "3267.478500"
+      }
+    ],
+    "may_release_slot": false,
+    "reconciled": false,
+    "billing_window_complete": null,
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false
+    },
+    "shutdown": {
+      "stopped": true,
+      "provider_closed": true
+    },
+    "error_phase": "usage",
+    "error_type": "ValueError"
+  },
+  "lead_independent": {
+    "source": "la-lead message 2026-10-25 00:13; reviewer did not GET",
+    "before_at": "2026-10-24T21:43:33+07:00",
+    "before_cents": "99.9874",
+    "after_at": "2026-10-25T00:13:29+07:00",
+    "after_cents": "100.5084",
+    "delta_vnd": "16.93250",
+    "diff_vnd": "-0.00406250",
+    "diff_pct": "-0.02399232245681381957773512476"
+  },
+  "savings_repeat_request": {
+    "first_vnd": "11.014250",
+    "second_vnd": "2.821000",
+    "observed_reduction_pct": "74.38772499262319268220714075"
+  },
+  "limitation": "runner +30 sample not retained; reason inferred from code, not measured value; three samples no causal TTFT claim"
+}

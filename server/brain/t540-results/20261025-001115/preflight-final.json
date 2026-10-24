@@ -1,0 +1,126 @@
+{
+  "team_budget": {
+    "source": "la-lead 2026-10-25 00:07",
+    "day": "2026-10-25",
+    "team_used_vnd": "0",
+    "other_open_GO": false,
+    "day_cap_vnd": "20000",
+    "remaining_before_probe_vnd": "20000",
+    "remaining_after_allocating_60_vnd": "19940"
+  },
+  "state": "OFFLINE_PREFLIGHT_NOT_GO",
+  "at": "2026-10-25T00:07:25.719026+07:00",
+  "main_commit": "e45601112f88699bae874306ff0b35f716031f83",
+  "pricing_sha256": "8f2d5aafdd94defc1ad02c5fc1c6e91fb8c816257a2dae828dff1cb975f1857c",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "pricing_binding": {
+    "schema": 1,
+    "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+    "group": {
+      "name": "claude_code_max",
+      "ratio": "2"
+    },
+    "model": {
+      "name": "claude-haiku-5-5",
+      "input": "1",
+      "completion": "5",
+      "cacheRead": "0.25",
+      "cacheWrite": "1.25",
+      "price": "0",
+      "quotaType": 0
+    }
+  },
+  "plan_sha256": "bd904b3d8ea54afa255b3c0c2b4bf33a6ae08f9ae10cb7efdd1121c43554f22f",
+  "plan_file_sha256": "8d73b37e8a8f0eaae89e1ee35f2155f5e2d17a8a1f54041a2a32070a80468d95",
+  "go_draft_sha256": "a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d",
+  "go_ref": "la-lead T5.40 cache 2026-10-25 e4560111",
+  "group": "claude_code_max",
+  "rate": {
+    "name": "claude-haiku-5-5",
+    "input": 1,
+    "completion": 5,
+    "price": 0,
+    "quotaType": 0,
+    "cacheRead": 0.25,
+    "cacheWrite": 1.25,
+    "channels": 3,
+    "description": null,
+    "icon": null,
+    "tags": null,
+    "vendor_id": 50,
+    "owner_by": "",
+    "supported_endpoint_types": [
+      "anthropic",
+      "openai"
+    ],
+    "adjustment": 1
+  },
+  "credit_to_vnd": "3250",
+  "rows": [
+    {
+      "ordinal": 1,
+      "case": "D02",
+      "input_bound": 4595,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.64218750",
+      "image_sha256": "a3bb73eef2257f58a10485b1f5d0378859fc8ddcf67bbffa70d7c1ef3e77a5e0"
+    },
+    {
+      "ordinal": 2,
+      "case": "D02",
+      "input_bound": 4595,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.64218750",
+      "image_sha256": "a3bb73eef2257f58a10485b1f5d0378859fc8ddcf67bbffa70d7c1ef3e77a5e0"
+    },
+    {
+      "ordinal": 3,
+      "case": "D03",
+      "input_bound": 4560,
+      "max_output_tokens": 60,
+      "reserve_vnd": "19.500",
+      "image_sha256": "90e275096499da6136e5d848c1c1f16b206bf12a45663608ca15fef7b3010b25"
+    }
+  ],
+  "total_reserve_vnd": "58.78437500",
+  "cap_vnd": "60",
+  "reserve_slack_vnd": "1.21562500",
+  "prefix_measurement": {
+    "utf8_bytes": 2341,
+    "estimated_tokens": 781,
+    "method": "ceil_utf8_bytes_div3_not_tokenizer",
+    "actual_tokens": null,
+    "cache_eligible_confirmed": null,
+    "documented_min_tokens": 512
+  },
+  "run_paths": {
+    "output": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/report-20261025.json",
+    "fence": "/home/duckcy/work/live-assistant/data/t540/20261025-000724-preflight/started-20261025.json"
+  },
+  "ledger": {
+    "mode": "ro",
+    "path": "/home/duckcy/work/live-assistant/server/brain/runtime-data/ledger.sqlite3",
+    "day": "2026-10-25",
+    "rows": 0,
+    "accounted_vnd": "0",
+    "pending_all_days": 0,
+    "local_remaining_vnd": "20000",
+    "team_headroom": "lead00:07 confirmed team0 on2026-10-25; no open GO"
+  },
+  "absent_before": {
+    "data/api-run-slot.json": true,
+    "data/t540/20261025-000724-preflight/report-20261025.json": true,
+    "data/t540/20261025-000724-preflight/started-20261025.json": true
+  },
+  "old_artifacts_read_only_sha256": {
+    "server/brain/runtime-data/t5.40-cache.started.json": "9053b70a3cebc06e6d9d14e66983df1a187921f18f3ef0c53267e607aef74261",
+    "server/brain/t5.40-cache-probe.json": "b4fdbabd1431517638cc23a6bf14b81b13d5b7d8fe67262f8f7e3d8ba108b092"
+  },
+  "source_pin_count": 380,
+  "blocked_IO_attempts": [],
+  "POST_count": 0,
+  "key_reads": 0,
+  "usage_GET_count": 0,
+  "public_pricing_GET_count": 1,
+  "GO_authorized": false
+}

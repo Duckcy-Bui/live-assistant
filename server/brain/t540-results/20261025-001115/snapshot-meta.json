@@ -1,0 +1,10 @@
+{
+  "url": "https://api.shopaikey.com/pricing",
+  "requested_at": "2026-10-25T00:07:25.013271+07:00",
+  "received_at": "2026-10-25T00:07:25.562085+07:00",
+  "http_status": 200,
+  "bytes": 175663,
+  "pricing_sha256": "8f2d5aafdd94defc1ad02c5fc1c6e91fb8c816257a2dae828dff1cb975f1857c",
+  "auth": false,
+  "retries": 0
+}
