@@ -458,3 +458,6 @@
 2026-10-25T00:14:15+07:00 — Nhận lead00:13: T5.40xong,mainMỞBĂNG/hếtHOLDkey; QA reviewc6425617. Voice chờverdict/route, Q6TẮT/chưaowner; khôngtest/run/API/merge mới, APIvẫncầnGOriêng.
 2026-10-25T00:16:26+07:00 — CHỜ HASH theo lead00:16: reviewchéo settleT5.40usagegiảm cùngQA, trọngtâmmax_seen/finalreconcile/below-baselineblock. Docs sángccf20b9+72cf3a2 đãgộp. Chưa review/test/API/run mới.
 2026-10-25T00:19:35+07:00 — NhậnQAc6425617 ĐẠTsource/CPU:0a4b5cf56a28a4ab45470bb80612fc92a8324e6c,39PASS0,71s/audit[],khôngblocker. Đãghihandoff; vẫnCHỜhashsettleT5.40,khôngtest/API/runmới.
+2026-10-25T00:29:55+07:00 — START reviewchéo f9f8317(basefe47be7) theo lead00:29: max_seen/headroom/cap/finalsettle/belowbaseline/unknown, CPUonly trongla-voice-review-usage; khôngkey/API/GPU/listener/mainmutation.
+
+- 2026-10-25T00:35:46+07:00 DONE review f9f8317 source/CPU: CHƯA ĐẠT 1 P2 checkpoint hấp thụ extra chưa xác nhận, exposure50→30/cap60 cấp thêm30; report/probe 3df3683189a731d95b88e79e68afb77ed5e6d1dd nhánh la-voice-review-usage. 172PASS+199sub/41,79s; 6probePASS/0,240s tái hiện và đối chứng, audit[]. Không key/API/GPU/model/listener/main-code.
