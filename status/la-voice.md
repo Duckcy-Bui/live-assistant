@@ -386,3 +386,4 @@
 - 10:44 bắt đầu lead 10:44 (L-61): chế độ cáp STT — docs/spike/android-stt-usb.md trước, rồi code
 - 10:47 L-61 thiết kế 16707dc (la-voice-stt-usb) gửi lead + frontend; chờ duyệt; tiếp (2) PhienNghe phân đoạn
 - 10:52 (2) xong: la-android-voice 6d1cad8 (nút 4b), la-android-voice-a3 d566f7e (PhienNghe phân đoạn, 43/0); bắt đầu (3) /stt PC
+- 10:59 L-61 PC /stt d1a1601 (17 test, voice CPU 495 passed); đã gửi API hook cho frontend; làm client Kotlin

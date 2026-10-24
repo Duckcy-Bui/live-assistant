@@ -775,3 +775,4 @@
 - 10-24 10:52 voice: nút 4b đọc trực tiếp chế độ phân đoạn (la-android-voice 6d1cad8) + PhienNghe nhận đoạn (la-android-voice-a3 d566f7e, phân đoạn mặc định tắt, 43 JVM). Khi chủ dự án quay lại: đo nút 4 rồi 4b (~2 phút). voice sang /stt PC + client.
 - 10-24 10:52 brain a3-doi-soat: kéo ledger DB+WAL qua run-as vào scratch 0700, export whitelist tiền, kiểm drain sạch, so usage cents×vnd_per_usd; dry-run mặc định — lead đồng ý.
 - 10-24 10:56 cron: A06 rút (chủ dự án đi ~40 phút); team đang chạy.
+- 10-24 11:03 brain a3-doi-soat 554d9ce: lead đọc hết script (chỉ ledger DB/WAL qua run-as, cột tiền, GO dry-run mặc định, không key/HTTP) → gộp main; unit chạy lại.
