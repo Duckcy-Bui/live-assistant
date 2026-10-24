@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-10-24T11:48:05.434787+07:00",
+  "candidate": "dd55e0645dd533dc1bccf5acf629f4fc8ee82f32",
+  "feature_pin": "bbfc8dda7d3f58a9ce91938ef7267a7dad98a09c",
+  "baseline": "228bb3914fa4dae00649da91c7bc5418bcaed969",
+  "verdict": "BLOCKED_TOOL_FINDINGS",
+  "unit_counts": {
+    "tests": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 8
+  },
+  "apk": {
+    "path": ".scratch/android-cap-dd55e06/android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "d8a4aaa3d5369effbba8a9edded2022518a002ad1a1df69df5943287d0c3a3a1",
+    "bytes": 22998599
+  },
+  "archive": {
+    "path": ".scratch/android-cap-dd55e06/source.tar",
+    "sha256": "92d6b9e718e4516529db43b025bdc65ff579325243863e41c1983aef04edb530",
+    "bytes": 1669120
+  },
+  "build_log": {
+    "path": ".scratch/android-cap-dd55e06/qa-build.log",
+    "sha256": "794b6c9cb468d5fe1ac5fe3b93afb13642c73043d9df6d842dea6257b271fd01",
+    "bytes": 3199
+  },
+  "permissions": "package: vn.live.assistant\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'\nuses-permission: name='android.permission.POST_NOTIFICATIONS'\nuses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'\nuses-permission: name='android.permission.FOREGROUND_SERVICE_MICROPHONE'\nuses-permission: name='android.permission.INTERNET'\nuses-permission: name='android.permission.RECORD_AUDIO'\npermission: vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\nuses-permission: name='vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\n",
+  "permission_bytes_equal_baseline": true,
+  "qa_probes": {
+    "ran": 7,
+    "passed": 1,
+    "failed": 6,
+    "seconds": "0.028",
+    "log_sha256": "bafe56d6c560b1e7c5d0c6663d49473ca57f4d15c530b37407816cb94ddea811",
+    "source_sha256": "84ac68b115baf522e444e59ce59012ac9b2d01a246d4ec736a9b30ccc785dd68"
+  },
+  "source_sha256": {
+    "android/tools/cap_wer.py": "7518f2dceef5e718f70d361befdcc6fbaec63729cea8c5e1725257e47bb3f432",
+    "android/tools/cap-thu.sh": "680791f8d77193c128ea55013410800251d032234a102393892dd42d2ddbbe39"
+  },
+  "findings": [
+    "R1 duplicate/unknown IDs and non-cap input not rejected",
+    "R2 output preexisting0644 retains mode; hardlink target overwritten",
+    "R3 cap-thu direct adb shell/pull, no run-as",
+    "R4 unvalidated by value is printed verbatim",
+    "R5 PC fake does not itself prevent Android paid POST; docs precondition needed"
+  ],
+  "runtime": "UNRUN; no real adb, phone, token, key, API, listener, GPU"
+}
