@@ -1,0 +1,70 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 46%]
+.................................................s...................... [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 81%]
+....................F................................................... [ 93%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_chi_nghe_127_0_0_1 ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-duckcy/pytest-96/test_chi_nghe_127_0_0_10')
+
+    def test_chi_nghe_127_0_0_1(tmp_path):
+        async def go():
+            async with Rig(tmp_path) as r:
+                lan = [a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)
+                       if not a[4][0].startswith('127.')]
+                if not lan:
+                    return None
+                try:
+                    _, w = await asyncio.wait_for(asyncio.open_connection(lan[0], r.port), 1)
+                    w.close()
+                    return 'mở'
+                except (OSError, asyncio.TimeoutError):
+                    return 'đóng'
+>       assert asyncio.run(go()) in (None, 'đóng')
+               ^^^^^^^^^^^^^^^^^
+
+server/voice/tests/test_usb_stt.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+server/voice/tests/test_usb_stt.py:281: in go
+    lan = [a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/socket.py:963: in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'socket.getaddrinfo', args = ('duckcy-LOQ-15IAX9', None, 2, 0, 0)
+
+    def audit(event,args):
+        deny=False
+        if event=='open' and isinstance(args[0],(str,bytes,os.PathLike)):
+            p=Path(os.fsdecode(args[0])).absolute();deny=any(p.is_relative_to(x) for x in private)
+        elif event in ('socket.connect','socket.bind','socket.sendto'):
+            deny=not loopback(args[-1])
+        elif event=='socket.getaddrinfo':deny=not loopback((args[0],args[1]))
+        elif event=='subprocess.Popen':
+            cmd=args[1];execname=Path(os.fsdecode(cmd[0])) if isinstance(cmd,(list,tuple)) and cmd else Path('')
+            deny=str(execname)=='/home/duckcy/Android/Sdk/platform-tools/adb'
+>       if deny:blocked.append(event);raise RuntimeError('QA integration forbidden real I/O')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: QA integration forbidden real I/O
+
+../../tests/fixtures/main-integration-3543d959/cpu_audit.py:27: RuntimeError
+=========================== short test summary info ============================
+FAILED server/voice/tests/test_usb_stt.py::test_chi_nghe_127_0_0_1 - RuntimeE...
+1 failed, 613 passed, 1 skipped, 4 deselected in 134.65s (0:02:14)
+QA_BLOCKED_ATTEMPTS=["socket.getaddrinfo"]

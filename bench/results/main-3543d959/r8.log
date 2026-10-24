@@ -1,0 +1,81 @@
+DAT_TINH_CON_MU: 4877 lớp, 39 chỗ gọi API mạng, 0 chỗ reflection/native trong app, 31 trong thư viện (chưa phân tích), 9 chuỗi URL/IP (5 chỉ là chuỗi trong lớp không gọi mạng), 0 ngoài danh sách
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getUserInfo ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getRef ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getQuery ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getPath ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getProtocol ×2
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getHost ×2
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.getPort ×2
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: Ljava/net/URL;.<init> ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->abort$lambda$29$lambda$28: Ljava/net/HttpURLConnection;.disconnect ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->detach$lambda$24$lambda$23: Ljava/net/HttpURLConnection;.disconnect ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->openConnection$lambda$2: Ljava/net/URL;.openConnection ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.setInstanceFollowRedirects ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.setRequestMethod ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.setDoOutput ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.setConnectTimeout ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.setReadTimeout ×2
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.setFixedLengthStreamingMode ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.setRequestProperty ×4
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.disconnect ×10
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.connect ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.getOutputStream ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.getResponseCode ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.getContentType ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/HttpURLConnection;.getErrorStream ×1
+  GỌI: Lvn/live/assistant/brain/ShopMessagesClient;->pump: Ljava/net/URLConnection;.getInputStream ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.<init> ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.setTcpNoDelay ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/InetSocketAddress;.<init> ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.connect ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.getInetAddress ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/InetAddress;.isLoopbackAddress ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.getPort ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.setSoTimeout ×2
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.getOutputStream ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.getInputStream ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: Ljava/net/Socket;.close ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs;-><clinit>: Ljava/net/InetAddress;.getByAddress ×1
+  GỌI: Lvn/live/assistant/giong/KetNoiWs;->docMai: Ljava/net/Socket;.close ×3
+  GỌI: Lvn/live/assistant/giong/KetNoiWs;->dong: Ljava/net/Socket;.close ×1
+  CHUỖI (chỉ chuỗi): Landroidx/compose/foundation/layout/RowColumnMeasurePolicyKt;->measure: https://issuetracker.google.com/issues/297974033
+  CHUỖI (chỉ chuỗi): Landroidx/compose/foundation/layout/RowColumnMeasurePolicyKt;->measure: https://issuetracker.google.com/issues/300280216
+  CHUỖI (chỉ chuỗi): Lkotlin/jvm/internal/PropertyReference;->getReflected: https://youtrack.jetbrains.com/issue/KT-55980
+  CHUỖI (chỉ chuỗi): Landroidx/compose/runtime/ComposerKt;->composeImmediateRuntimeError: https://goo.gle/compose-feedback
+  CHUỖI (chỉ chuỗi): Landroidx/compose/runtime/ComposerKt;->composeRuntimeError: https://goo.gle/compose-feedback
+  CHUỖI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: 127.0.0.1
+  CHUỖI: Lvn/live/assistant/brain/ShopMessagesClient;-><init>: https://api.shopaikey.com/v1/messages
+  CHUỖI: Lvn/live/assistant/giong/KetNoiWs$Companion;->noiCong$app_release: 127.0.0.1
+  CHUỖI: Lvn/live/assistant/giong/KetNoiWs;-><clinit>: 127.0.0.1
+  MÙ (thư viện): Landroidx/compose/ui/platform/AndroidComposeView$Companion;->getIsShowingLayoutBounds: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/compose/ui/platform/AndroidComposeView$Companion;->getIsShowingLayoutBounds: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/compose/ui/platform/AndroidComposeView;->findViewByAccessibilityIdTraversal: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/compose/ui/platform/ViewLayer$Companion;->updateDisplayList: Ljava/lang/reflect/Method;.invoke ×3
+  MÙ (thư viện): Landroidx/emoji2/text/EmojiExclusions$EmojiExclusions_Reflections;->getExclusions: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/emoji2/text/EmojiExclusions$EmojiExclusions_Reflections;->getExclusions: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/graphics/path/PathIteratorImpl;-><clinit>: Ljava/lang/System;.loadLibrary ×1
+  MÙ (thư viện): Landroidx/lifecycle/ClassesInfoCache$MethodReference;->invokeCallback: Ljava/lang/reflect/Method;.invoke ×3
+  MÙ (thư viện): Landroidx/lifecycle/Lifecycling;->createGeneratedAdapter: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/lifecycle/Lifecycling;->generatedConstructor: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/lifecycle/SavedStateViewModelFactoryKt;->newInstance: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/lifecycle/ViewModelProvider$AndroidViewModelFactory;->create: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/lifecycle/compose/LocalLifecycleOwnerKt;-><clinit>: Ljava/lang/ClassLoader;.loadClass ×1
+  MÙ (thư viện): Landroidx/lifecycle/compose/LocalLifecycleOwnerKt;-><clinit>: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/lifecycle/viewmodel/internal/JvmViewModelProviders;->createViewModel: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/savedstate/Recreator;->reflectiveNew: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/savedstate/Recreator;->reflectiveNew: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/startup/AppInitializer;->discoverAndInitialize: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/startup/AppInitializer;->doInitialize: Ljava/lang/reflect/Constructor;.newInstance ×1
+  MÙ (thư viện): Landroidx/tracing/Trace;->isEnabledFallback: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/versionedparcelable/VersionedParcel;->findParcelClass: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/versionedparcelable/VersionedParcel;->getReadMethod: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Landroidx/versionedparcelable/VersionedParcel;->readFromParcel: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Landroidx/versionedparcelable/VersionedParcel;->writeToParcel: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Lkotlin/coroutines/jvm/internal/ModuleNameRetriever;->buildCache: Ljava/lang/ClassLoader;.loadClass ×2
+  MÙ (thư viện): Lkotlin/coroutines/jvm/internal/ModuleNameRetriever;->getModuleName: Ljava/lang/reflect/Method;.invoke ×3
+  MÙ (thư viện): Lkotlin/internal/PlatformImplementations;->addSuppressed: Ljava/lang/reflect/Method;.invoke ×1
+  MÙ (thư viện): Lkotlin/internal/jdk7/JDK7PlatformImplementations$ReflectSdkVersion;-><clinit>: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Lkotlin/internal/jdk8/JDK8PlatformImplementations$ReflectSdkVersion;-><clinit>: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Lkotlin/jvm/internal/Reflection;-><clinit>: Ljava/lang/Class;.forName ×1
+  MÙ (thư viện): Lkotlinx/coroutines/android/HandlerDispatcherKt;->asHandler: Ljava/lang/reflect/Method;.invoke ×1
+commit 3543d959672c98add1c35e41b2d4db732ca52609; apk 4798035 byte, sha256 16156996abd5332a479def8d0c91b92b0a8c4aab76d5b3e926c16187da5d92c0
