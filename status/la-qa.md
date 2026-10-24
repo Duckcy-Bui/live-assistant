@@ -516,3 +516,7 @@
 - 2026-10-24T22:56:37+07:00 START review ưu tiên cd5db7b mởCLI T5.40, offline fake/audit. Nhánh QA mới la-qa-a4-next-a4a32632 từ đúng maina4a32632; giữ nhánh review/tool cũ. Không GET/POST/key thật.
 
 - 2026-10-24T23:06:14+07:00 DONE cd5db7b ĐẠT source/offline: review b62f1ff1413d7c31d9830bf29fb80564436f4c91, 39PASS+47sub/9,14s và7QA+7sub/1,97s. Audit chặn key/data thật/socket, blocked_attempts=[]; không GET/POST thật/GO. Đã gửi lead+brain.
+
+- 2026-10-24T23:08:29+07:00 START lead23:08 review voice74de9c6/c46da05/4e41213: diagnostics rejected /stt, harness và report. CPU/source only, không GPU/API/A06. Nhánh mới la-qa-stt-rejected-review từ maincc4d9239; xong chờ GOJSON T5.40 để kiểm chéo, chưa cấp GO.
+
+- 2026-10-24T23:09:09+07:00 CANCEL review voice74de9c6/c46da05/4e41213 theo lead23:08 vì brain đã ĐẠT add461f. Chỉ đọc Git/diff, chưa test/probe/GPU, không có process cần dừng hoặc commit mã. STANDBY chờ GO JSON T5.40 kiểm chéo; chưa GO chạy thật.
