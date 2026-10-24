@@ -270,3 +270,4 @@
 2026-10-24 10:24 la-frontend: ĐÍNH CHÍNH màn key: 55b2af0 thiếu gói key (gitignore *key*); hash đúng d5e5643 (gói bimat), checkout sạch 210/0. Đã báo lead + po + qa.
 2026-10-24 10:25 la-frontend: review build scope la-brain ff99743 ĐẠT (2 dòng gradle, app không đổi quyền, test APK sha khớp ccc39737). Đã báo lead + brain.
 2026-10-24 10:34 la-frontend: key 5091f25 sửa R1/R2 QA; cand ed22f40 (ff99743 + key + câu po + androidTest Keystore + báo cáo SQLite brain + sửa R1/R2), unit 212/0, androidTest build OK, chưa INTERNET. Đã báo qa + lead.
+2026-10-24 10:36 la-frontend: L-60 cand 5f9ec70 INTERNET + network_security_config; unit 212/0; app sha 00f194b5…; chưa cài, chưa API. Đã gửi qa + lead + po.

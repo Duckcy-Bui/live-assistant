@@ -376,3 +376,5 @@
 - 10:30 xong lead 10:26: la-android-voice e75d756 (2b: EXTRA_SEGMENTED_SESSION String=EXTRA_AUDIO_SOURCE + stopListening trước đóng pipe + không ghi đè kết quả) + 85e3287 docs lần 4; đính chính giả thuyết đóng pipe; đã báo lead. Chờ lượt máy 2b
 - 10:31:08 NHẬN MÁY A06 (lead 10:31): APK la-android-voice e75d756, chỉ nút 2b + a2-keo
 - 10:31:49 adb install -r APK e75d756 (sha256 9225bb48…)
+- 10:36:28 2b xong (10:31:49–10:35:52); GIỮ MÁY theo lead 10:34, chuẩn bị nút 4 cho chủ dự án
+- 10:36:39 đã gửi lead hướng dẫn nút 4; không chạm máy tới khi lead báo xong
