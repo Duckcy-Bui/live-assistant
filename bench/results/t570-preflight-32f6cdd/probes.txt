@@ -1,0 +1,37 @@
+test_all_money_cells_and_arm_sums_independent_decimal (__main__.Review.test_all_money_cells_and_arm_sums_independent_decimal) ... ok
+test_declared_minimum_covers_runtime_dropped_history (__main__.Review.test_declared_minimum_covers_runtime_dropped_history) ... FAIL
+test_retained_table_content_and_sha_match_generated_rows (__main__.Review.test_retained_table_content_and_sha_match_generated_rows) ... ok
+test_runtime_context_upper_covers_unicode_and_dropped_history (__main__.Review.test_runtime_context_upper_covers_unicode_and_dropped_history) ... ok
+test_schedule_and_actual_jpeg_hashes (__main__.Review.test_schedule_and_actual_jpeg_hashes) ... ok
+
+======================================================================
+FAIL: test_declared_minimum_covers_runtime_dropped_history (__main__.Review.test_declared_minimum_covers_runtime_dropped_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t570-preflight-review/qa_review.py", line 70, in test_declared_minimum_covers_runtime_dropped_history
+    self.assertLessEqual(lower,a,'Minimum không được lớn hơn trường hợp context hợp lệ bị bỏ')
+AssertionError: 2593 not less than or equal to 2304 : Minimum không được lớn hơn trường hợp context hợp lệ bị bỏ
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.767s
+
+FAILED (failures=1)
+{
+  "tests": 5,
+  "failures": 1,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "totals": {
+      "A": "747.66656250",
+      "B": "751.89562500"
+    },
+    "lower_history": {
+      "actual_context": [],
+      "actual_input_bound": 2304,
+      "declared_min": 2593,
+      "excess_input_bound": 289,
+      "hypothetical_answer": "not_a_real_model_output"
+    }
+  }
+}
