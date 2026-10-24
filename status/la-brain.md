@@ -424,3 +424,5 @@
 - 2026-10-24T10:45:46+07:00 RunBudget code f39738ee1a5613d941844eeded2291f0da4c87e7,123brainJVMpass+androidTestbuild. Bắt đầu slotA06 theo lead10:44 sau cóhash, chỉmigration/runcap suiteledger7, khôngAPI/key/Keystore/Activity. Planstatus/a3-run-plan.md giữCHƯACHẠYpaid.
 
 - 2026-10-24T10:46:34.452662+07:00 A06 install-r f39738e theo GO10:46, app/testSHA {"android/app/build/outputs/apk/debug/app-debug.apk": "39532861c676c061ceb959f27c213ea118d7a5b0835c3a92be72669a702c4a0d", "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "d6028f34f70795b9d06b46e162873d09578a2b51e0914422a1bb5b34301f5c83"}; chỉledger7, khôngActivity/key/API. App nền đã có INTERNET theoL60, khôngkíchhoạtPOST.
+
+- 2026-10-24T10:47:10.347472+07:00 TRẢ A06 2026-10-24T10:47:10.347472+07:00: suite ledger f39738e 7/7 PASS (raw7status0+OK7), gồm migrationv1→v2 giữunknown/cap và race2helperrun300/reopen. Đã uninstall riêng vn.live.assistant.test Success, pm list chỉappchính; app giữ f39738e. KhôngActivity/key/Keystore/API, không chạy lại test. Capturewrapper đầu đòi failures=0 bịthiếu trong output nên báo lỗi parser; đãkiểmraw, khônglỗi suite. Đangcommit evidenceoffline.
