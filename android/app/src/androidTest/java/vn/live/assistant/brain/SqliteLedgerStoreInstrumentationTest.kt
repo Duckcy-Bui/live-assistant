@@ -84,6 +84,56 @@ class SqliteLedgerStoreInstrumentationTest {
         } finally { go.countDown(); pool.shutdownNow(); check(pool.awaitTermination(15, TimeUnit.SECONDS)) }
     }
 
+    @Test fun runBudgetIsAtomicAcrossHelpersAndDurableAcrossReopen() {
+        val a=store(); val b=store(); val l1=BudgetLedger(a,clock); val l2=BudgetLedger(b,clock)
+        l1.snapshot(); l2.snapshot()
+        val run=RunBudget("fixture-run","300","L-60")
+        val ready=CountDownLatch(2); val go=CountDownLatch(1); val pool=Executors.newFixedThreadPool(2)
+        try {
+            val futures=listOf(l1,l2).mapIndexed { i,l -> pool.submit(Callable {
+                ready.countDown(); check(go.await(10,TimeUnit.SECONDS))
+                l.reserve("run-$i","200","sid-$i:1:0",runBudget=run)
+            }) }
+            check(ready.await(10,TimeUnit.SECONDS)); go.countDown()
+            val answers=futures.map { it.get(15,TimeUnit.SECONDS) }
+            assertEquals(1,answers.count { it==Admission.RESERVED })
+            assertEquals(1,answers.count { it==Admission.RUN_BUDGET })
+        } finally { go.countDown(); pool.shutdownNow(); check(pool.awaitTermination(15,TimeUnit.SECONDS)) }
+        val id=l1.snapshot().requests.single().id
+        l1.markUnknown(id); a.close(); b.close()
+        val reopened=BudgetLedger(store(),clock)
+        val row=reopened.snapshot().requests.single()
+        assertEquals("fixture-run",row.runId); assertEquals("300",Money.text(row.runCapVnd!!))
+        assertEquals(CostStatus.UNKNOWN,row.status); assertEquals("200",Money.text(row.amount))
+        assertEquals(Admission.RUN_BUDGET,reopened.reserve("overflow","100.01",runBudget=run))
+        assertEquals(Admission.RUN_BUDGET,reopened.reserve("reprice","1",runBudget=run.copy(capVnd="400")))
+        assertEquals(Admission.RESERVED,reopened.reserve("fits","100",runBudget=run))
+        assertEquals("300",Money.text(reopened.snapshot().dayVnd))
+    }
+
+    @Test fun migrateV1PreservesMoneyAndDoesNotInventRunMetadata() {
+        val path=context.getDatabasePath("brain-ledger-v1.db")
+        SQLiteDatabase.openOrCreateDatabase(path,null).use { db ->
+            db.execSQL("""CREATE TABLE requests (id TEXT PRIMARY KEY, day TEXT NOT NULL,
+                reserved TEXT NOT NULL, amount TEXT NOT NULL, status TEXT NOT NULL, bucket TEXT,
+                speculative INTEGER NOT NULL, wall_ms INTEGER NOT NULL, mono_ms INTEGER NOT NULL)""")
+            db.execSQL("INSERT INTO requests VALUES(?,?,?,?,?,?,?,?,?)",
+                arrayOf<Any>("v1","2026-10-24","40","40","unknown","sid:1:0",0,clock.wall,clock.mono))
+            db.version=1
+        }
+        val original=store(); val ledger=BudgetLedger(original,clock)
+        val old=ledger.snapshot().requests.single()
+        assertEquals("40",Money.text(old.amount)); assertEquals(CostStatus.UNKNOWN,old.status)
+        assertNull(old.runId); assertNull(old.runCapVnd)
+        val run=RunBudget("new-run","300","L-60")
+        assertEquals(Admission.RESERVED,ledger.reserve("new","300",runBudget=run))
+        original.close()
+        val reopened=BudgetLedger(store(),clock)
+        assertEquals("340",Money.text(reopened.snapshot().dayVnd))
+        assertEquals(old,reopened.snapshot().requests.first { it.id=="v1" })
+        assertEquals(Admission.RUN_BUDGET,reopened.reserve("too-much","0.01",runBudget=run))
+    }
+
     @Test fun transactionFailureRollsBackInsertedRow() {
         val sql = store()
         try {

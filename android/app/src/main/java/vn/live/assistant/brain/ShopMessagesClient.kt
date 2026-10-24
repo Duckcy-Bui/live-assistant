@@ -240,14 +240,17 @@ class ShopMessagesClient(
         }
     }
     private fun pump(s: State) {
+        var deniedReason: BudgetReason? = null
         var error: String? = null; var eof = false; var status: CostStatus? = null; var amount: String? = null
         var inputBasis: String? = null; var outputBasis: String? = null
         val parser = MessagesSse(onText = { text -> receiveText(s, text) })
         var actualUsage: TokenUsage? = null
         var stopTraced = false
         try {
-            val admission = s.gate.reserve(s.call.requestId, s.upper)
+            val admission = s.gate.reserveForPost(s.call.requestId, s.upper)
             if (admission != Admission.RESERVED) {
+                deniedReason = if (admission in setOf(Admission.RUN_REQUIRED, Admission.RUN_BUDGET)) BudgetReason.GO
+                    else BudgetReason.UNKNOWN
                 error = if (admission == Admission.SPECULATIVE_CAP) "speculative_cap" else
                     if (admission == Admission.DUPLICATE) "duplicate" else "budget_denied"
             } else {
@@ -372,7 +375,7 @@ class ShopMessagesClient(
                 val result: SettlementResult
                 synchronized(lock) {
                     val reason = error ?: if (parser.outputBytes == 0L) "empty_response" else null
-                    val budgetReason = BudgetReason.UNKNOWN.takeIf { error == "budget_denied" }
+                    val budgetReason = deniedReason.takeIf { error == "budget_denied" }
                     if (s.deliver) s.delivery.complete(DeliveryResult(reason == null, reason,
                         s.httpStatus.takeIf { reason == "http_error" }, budgetReason))
                     result = SettlementResult(s.call.requestId, s.call.model, error ?: "complete", status, amount,

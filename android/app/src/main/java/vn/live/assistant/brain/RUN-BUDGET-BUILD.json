@@ -1,0 +1,61 @@
+{
+  "base": "5f9ec70",
+  "scope": "brain JVM offline + build androidTest; device UNRUN",
+  "suites": [
+    {
+      "name": "vn.live.assistant.brain.BrainInvariantsTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.ConnectionBoundaryTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.MessagesSseTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.PythonVectorsTest",
+      "tests": "74",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.RunBudgetTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.ShopMessagesClientTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "vn.live.assistant.brain.StreamLifecycleRegressionTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "tests": 123,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "build": "BUILD SUCCESSFUL in 22s",
+  "log_sha256": "1176c05f9f877c9267ca4cda2707b9d9292cd847c0acfd34211992bdcd269a7d"
+}

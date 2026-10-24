@@ -248,3 +248,8 @@ attempt_end đúng một lần; shutdown vẫn pending trước EOF. Chưa phả
 hoặc runtime Android. Không chạy API, key thật, GPU, adb, không thêm INTERNET.
 Lệnh như phần JVM phía trên; chứng cứ máy đọc ở test/resources/brain/
 STREAM-P2-JVM-RESULT.json. QA kiểm độc lập hash mới trước khi đóng review.
+
+
+## L-60: cổng run bắt buộc trước HTTP
+
+Xem RUN-BUDGET.md. Client gọi reserveForPost: không có run hoặc quỹ GO bị từ chối → budget_denied, budgetReason=go, NOT_SENT, reserved=false, không đọc key/không HTTP. Ngày/giờ vẫn unknown reason như trước. Settlement/drain không đổi; mọi row mới được gửi có runId/runCapVnd để đối soát.

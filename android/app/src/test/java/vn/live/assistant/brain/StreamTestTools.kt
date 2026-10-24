@@ -85,4 +85,4 @@ fun textDelta(s: String) = "data: " + StreamJson.encode(mapOf("type" to "content
 val END = "data: {\"type\":\"message_delta\",\"usage\":{\"output_tokens\":6}}\n\ndata: {\"type\":\"message_stop\"}\n\n"
 val fixtureRate = TokenRate("1", "5", ".1", "1.25")
 fun call(id: String = "r") = MessagesCall(id, BrainProfile("chung", "Chung", "Chỉ xem.", "STT_ONLY"), "Mẫu 3 lượt", fixtureRate)
-fun gate(ledger: BudgetLedger, id: String = "r") = TurnBudgetGate(ledger, "fixture:1:$id", false)
+fun gate(ledger: BudgetLedger, id: String = "r") = TurnBudgetGate(ledger, "fixture:1:$id", false, runBudget = RunBudget("fixture-run", "5000", "offline-test"))
