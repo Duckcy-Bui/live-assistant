@@ -350,3 +350,5 @@
 - 2026-10-25T01:09:10+07:00 — Bắt đầu runbook A4 sáng ≤30dòng theo lead01:08; nhánh la-android-a4-runbook từ main bd07637d. Chỉ docs/spec/android-a4-runbook.md, đối chiếu source/--help offline, không build/adb/API/GPU.
 
 - 2026-10-25T01:12:20+07:00 — RunbookA4 review-ready8cb6eb1a046495ac7d14906d15ba52211e3f4218, 1file docs/spec/android-a4-runbook.md/29dòng;16shell bash-n+4links+diffcheckPASS. Đã gửi QA/lead, cây sạch; SHA56fbf70f3e8b62257d696f3f04bf245729314161c8bfa9746b61fa103263bf5a. Chỉ docs, không build/cài/adb/API/GPU; chờ review.
+
+- 2026-10-25T01:18:34+07:00 — RunbookA4 8cb6eb1a ĐẠT docs/source QA23e1fc55ddc1ffbb54f84fae37e17da853d630c5, đã đọc bench/ANDROID-A4-RUNBOOK-REVIEW.md; QA4link/13đoạn bash-n PASS,29dòng/SHAkhớp, không blocker. QA đã báo lead; giữ cây sạch/chờ gộp, không code/test/build/adb/API/GPU mới.

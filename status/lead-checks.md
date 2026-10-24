@@ -883,3 +883,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 01:11 chốt T5.70: hedge tắt cả hai arm (ghim plan), history giữ, trần 1.000đ/arm (2.000đ), chấp nhận dừng sớm/UNRUN; exposure đơn điệu không cộng dồn reserve đã settle (brain 01:11).
 - 10-25 01:16 cron: A06 rút; brain T5.70 hedge-off/CLI; voice helper readiness; qa review P3 + runbook A4; po rubric gộp d69eefc.
 - 10-25 01:18 main fb906339: T5.70 preflight 69 c8acf4f/32f6cdd/d327d27 + QA 178e01f/2428518/99465ac; runbook A4 8cb6eb1 + QA 23e1fc5 (brain 662/tests 800). brain 06f8b1b hedge OFF/cap 1000/2000 chờ QA.
+- 10-25 01:25 cron: A06 rút; qa kiểm chuỗi T5.70 CLI + FIFO fix 382715e; voice helper readiness.

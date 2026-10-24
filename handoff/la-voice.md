@@ -293,3 +293,9 @@ Nhánh `la-voice` (đã ff tới main 0b1ca6f). Hash cuối a7b5aac.
 - Độc lập13/13PASS7,907s/audit[];property16seed×24event=384,100reserve8denied62final214cp/5belowbaseline. Suite176PASS2769sub54,36s/audit[]. QA30e0e396 kếtquả riêng,khôngcộngsốQA vào voice.
 - Lệnh đãchạy từownworktree: `/home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py`; `/home/duckcy/work/live-assistant/.venv/bin/python server/voice/reviews/usage_monotonic_voice_probe.py`. SHA source/evidence ởmanifest cùngthưmục.
 - Đãbáolead/brain/QA hash. Chờleadquyếtghép/việckế;khôngtựgộp/push/API/key/GPU/listener/ownerQ6/A06. SourceCPUĐẠTkhôngphải billing/runtime hayGOmới.
+
+## 2026-10-25T01:23:27+07:00 — Đang chuẩn bị helper readiness 0đ T5.70
+- Theo lead01:08/01:15, nhánh riêng `la-voice-t570-readiness`, nền `bd07637d049d9434c4d9a3c2ba3944a5f662cb83`. Docs `docs/spike/t5.70-tts-gpu-readiness.md` đã có slot dự trù10phút readiness và75phút full A/B, readiness mỗi arm, feature isolation và cổng CLI còn False.
+- Lead đồng ý ý định slot0đ, **chưa cấp GO chạy**: cần gửi hash/lệnh startup-close trước. Đang hoàn tất helper `server/voice/spike/t570_readiness_gpu.py`, chỉ prepare_real_voice với effective config/VieNeu-only, key reader ném lỗi, audit socketIP/key/data và worker sitecustomize; --verify-clean kiểm sau process thoát. Không tạo HTTP/TCP listener/ledger, không dùng --run T5.70.
+- Test CPU lần gần nhất81PASS+41sub/9,11s,audit[],1GPUtestdeselected; vừa bổ sung bootstrap fail-closed (Python không được bỏ qua lỗi sitecustomize), đang kiểm lại. Test hủy lặp phải chờ startup/close inner xong; health/GPU/close lỗi giữ BLOCKED. Venv không có pytest-asyncio, dùng asyncio.run, không cài gói.
+- Chưa nvidia-smi/model/GPU/key/API/listener/owner audio/A06. Bước kế chốt docs/hash + lệnh ghim rồi gửi lead/brain review; không tự bắt đầu GPU.
