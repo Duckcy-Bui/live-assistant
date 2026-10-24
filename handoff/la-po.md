@@ -1068,3 +1068,17 @@ git status --short --branch
 - Tiếp: frontend áp câu, lead review/cherry-pick a5b0895; chưa coi gửi tin là đã gộp. Không có test cần chạy; kiểm đọc: git show --check --stat a5b0895. PO chờ việc mới, không chạy GO hoặc thiết bị từ việc docs.
 
 - 2026-10-24T10:45:06+07:00 — BẮT ĐẦU lead 10:44/L-61: câu hai chế độ nhận giọng và riêng tư qua cáp; cập nhật android-a3-a4.md để WER A4 chấm chế độ cáp, số điện thoại báo riêng. Đối chiếu L-60/L-61 cây chính; chỉ docs, không API/adb/GPU/test thiết bị.
+
+## 2026-10-24T10:46:41+07:00 — Hai chế độ nhận giọng L-61 và WER A4
+
+- 2026-10-24T10:46:41+07:00 — XONG lead 10:44/L-61: ac13f661bf7ed9d3582ed7ffa2e20a1dcc94c87a, android-ui-copy.md + android-a3-a4.md (+47/−20). Chốt nhãn hai chế độ, giải thích điện thoại sai nhiều hơn với từ kỹ thuật, trạng thái kiểm/kết nối cáp và riêng tư: âm thanh chỉ qua cáp tới PC chủ dự án cho Whisper, chữ/hình vẫn gửi ShopAIKey. A4 WER ≤10% chấm cáp đủ 30 câu/379 từ; Google báo số riêng không chặn, không dùng số PC cũ thay đo. Đồng bộ ngưỡng/quỹ L-60 đã duyệt để bỏ nhãn đề xuất cũ mâu thuẫn. Kiểm nguồn quyết định/NFC/bảng/diff sạch, không test/API/A06/adb/GPU/key thật, 0đ. Đã gửi frontend/voice qua Herdr, nhờ frontend chuyển lead; tạm chưa gửi trực tiếp vì ô nhập lead có chữ chủ dự án đang soạn, không ghi đè.
+- Tiếp: lead review/cherry-pick ac13f66, frontend/voice ghép đúng đường nhận giọng và câu riêng tư; WER cáp còn UNRUN, không nghiệm thu từ tài liệu. Báo hash trực tiếp khi ô nhập lead trống, hoặc nhận relay frontend. Kiểm đọc: git show --check --stat ac13f66; không có test/runtime cần chạy từ việc docs.
+
+- 2026-10-24T10:46:50+07:00 — Bổ sung bàn giao ac13f66: ô nhập lead đã trống ở lần đọc sau; đã gửi hash/tóm tắt trực tiếp qua Herdr la-lead, không còn chặn kênh gửi. Chờ review/gộp, không tự chạy đo cáp.
+
+- 2026-10-24T10:51:56+07:00 — BẮT ĐẦU lead 10:51: soạn status/a3-run-invite.md dưới 15 dòng, 5 câu chung, nhìn tắt, key tự nhập, trần 300đ; chỉ bản nháp cho lead, không gửi chủ dự án.
+
+## 2026-10-24T10:52:14+07:00 — Nháp mời thử A3
+
+- 2026-10-24T10:52:14+07:00 — XONG lead 10:51: status/a3-run-invite.md cây chính đã soạn 14 dòng, đủ 5 câu chung, kết nối A06/Allow, tự nhập key đúng đường dẫn, Chung/Nhìn TẮT, chờ nói xong, trần 300đ, Dừng phiên/giữ app thu tiền rồi lead đối soát. Kiểm số dòng/NFC/đủ nội dung; không đọc key/API/A06/test, không commit điều phối. Đã báo lead qua Herdr; CHƯA gửi chủ dự án.
+- Tiếp: lead xem và chỉ gửi khi bản/lượt chạy đã sẵn sàng; PO giữ chưa gửi. File điều phối do lead commit, không có hash riêng hoặc lệnh test cần chạy; chỉ đọc status/a3-run-invite.md để kiểm 14 dòng.
