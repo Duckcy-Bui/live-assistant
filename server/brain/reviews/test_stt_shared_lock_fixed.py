@@ -110,26 +110,58 @@ def test_model_exception_always_releases_lock(phase):
     finally:stt.close()
 
 
-def test_flag_off_matches_parent_request_and_results():
+def assert_same_stt_payload(row, previous, *, expected_rule):
+    # W19 74de9c6 chỉ bổ sung trường này vào SttResult. Không lọc theo giao
+    # hai tập khóa: mọi trường lạ hoặc thay đổi kết quả cũ vẫn phải thất bại.
+    row = dict(row)
+    if 'reject_rule' in row:
+        assert row.pop('reject_rule') == expected_rule
+    assert row == previous
+
+
+@pytest.mark.parametrize('candidate_ref', [None, '74de9c6'])
+def test_flag_off_matches_parent_request_and_results(candidate_ref):
     raw=subprocess.check_output(['git','show','b566ee2^:server/voice/stt.py'],text=True)
     old=types.ModuleType('server.voice._review_old_stt');old.__package__='server.voice'
     sys.modules[old.__name__]=old
+    candidate = S
     try:
+        if candidate_ref is not None:
+            candidate = types.ModuleType('server.voice._review_w19_stt')
+            candidate.__package__ = 'server.voice'
+            sys.modules[candidate.__name__] = candidate
+            code = subprocess.check_output(['git', 'show', candidate_ref + ':server/voice/stt.py'], text=True)
+            exec(compile(code, '<pinned W19 stt.py>', 'exec'), candidate.__dict__)
         exec(compile(raw,'<pinned parent stt.py>','exec'),old.__dict__)
         for prompt,length in [(None,16000),('fixture',16000),(None,100)]:
             records=[]
-            for cls in (old.Stt,S.Stt):
+            for cls in (old.Stt,candidate.Stt):
                 class Capture:
                     def transcribe(self,*a,**kw):records.append(kw);return iter([SEG]),None
                 stt=cls(SttConfig(shared_lock=False),model=Capture())
                 try:
                     row=dataclasses.asdict(stt.transcribe_sync(AUDIO[:length],prompt))
-                    row.pop('stt_ms');row.pop('lock_wait_ms',None)
+                    row.pop('stt_ms')
+                    assert row.pop('lock_wait_ms', 0) == 0
                 finally:stt.close()
                 if cls is old.Stt:previous=row
-                else:assert row==previous
+                else:assert_same_stt_payload(row,previous,expected_rule='min_audio' if length==100 else None)
             if records:assert records[0]==records[1]
-    finally:sys.modules.pop(old.__name__,None)
+    finally:
+        sys.modules.pop(old.__name__,None)
+        if candidate is not S:sys.modules.pop(candidate.__name__,None)
+
+
+@pytest.mark.parametrize('mutation', ['old_value', 'extra_key', 'wrong_rule', 'missing_old_key'])
+def test_equivalence_diagnostic_allowlist_still_rejects_changes(mutation):
+    previous = {'text': 'Câu.', 'rejected': None, 'audio_ms': 1000}
+    row = {**previous, 'reject_rule': None}
+    if mutation == 'old_value':row['text'] = 'Khác.'
+    elif mutation == 'extra_key':row['other_diagnostics'] = None
+    elif mutation == 'wrong_rule':row['reject_rule'] = 'min_audio'
+    else:row.pop('audio_ms')
+    with pytest.raises(AssertionError):
+        assert_same_stt_payload(row, previous, expected_rule=None)
 
 
 @pytest.mark.parametrize('mode',['cancelled','timeout'])
