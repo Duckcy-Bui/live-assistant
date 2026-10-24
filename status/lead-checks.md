@@ -762,3 +762,4 @@
 - 10-24 10:40 brain RunBudget (run_id/cap bền vững, thiếu run → budget_denied GO NOT_SENT) → lead: cap ≤5000 (A3 300, A4 1000 qua file GO), thống nhất schema với frontend.
 - 10-24 10:41 watchdog: cả 6 chạy; voice giữ máy đo 2b 6c3b25e; brain RunBudget; frontend nối; qa review INTERNET; po câu chữ.
 - 10-24 10:42 chốt 3 điều kiện mạng Android (nguồn 1 URL + 1 openConnection; DEX không đường mạng khác; NSC HTTPS + CA hệ thống).
+- 10-24 10:44 L-61 STT lai (cáp→Whisper PC, không cáp→Google). Giao voice thiết kế/làm chế độ cáp; frontend NSC cleartext chỉ 127.0.0.1 + nhãn chế độ; po câu + cập nhật A4.

@@ -381,3 +381,4 @@
 - 10:38:28 TRẢ MÁY A06: dùng 10:31:32–10:38:28 (install -r e75d756 sha256 9225bb48…; 2b 10:31:49–10:35:52; nút 4 do chủ dự án đọc ~10:36–10:37; a2-keo 10:38:06); force-stop, Home, xoá dump. Trên máy đang là APK A2 e75d756 — lead cài lại ứng viên
 - 10:38 docs lần 5 commit; handoff cập nhật. Chờ việc
 - 10:38:56 NHẬN MÁY A06 (lead 10:38): APK 6c3b25e, chỉ 2b
+- 10:44:06 TRẢ MÁY A06: dùng 10:39:31–10:44:06 (install -r 6c3b25e/5f44c46 sha256 3f21caf0…; 2b 10:39:41–10:43:44; a2-keo); force-stop, Home. Trên máy là APK A2 5f44c46 — lead cài lại ứng viên
