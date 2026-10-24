@@ -379,3 +379,5 @@
 - 10:36:28 2b xong (10:31:49–10:35:52); GIỮ MÁY theo lead 10:34, chuẩn bị nút 4 cho chủ dự án
 - 10:36:39 đã gửi lead hướng dẫn nút 4; không chạm máy tới khi lead báo xong
 - 10:38:28 TRẢ MÁY A06: dùng 10:31:32–10:38:28 (install -r e75d756 sha256 9225bb48…; 2b 10:31:49–10:35:52; nút 4 do chủ dự án đọc ~10:36–10:37; a2-keo 10:38:06); force-stop, Home, xoá dump. Trên máy đang là APK A2 e75d756 — lead cài lại ứng viên
+- 10:38 docs lần 5 commit; handoff cập nhật. Chờ việc
+- 10:38:56 NHẬN MÁY A06 (lead 10:38): APK 6c3b25e, chỉ 2b

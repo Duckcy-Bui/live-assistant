@@ -757,3 +757,4 @@
 - 10-24 10:36 brain: thiếu cổng run 300đ trong source → BLOCKED trước POST; giao brain thêm RunBudget (mặc định chặn). Lượt A3: 5 câu Chung chỉ giọng, nhìn tắt. voice 2b thật: đoạn p50 509 ms nhưng ERROR_CLIENT khi stopListening, chưa WER.
 - 10-24 10:37 lead chọn (a) cổng run trong BudgetLedger (brain); frontend chuẩn bị đọc run_id/trần từ file GO app-private.
 - 10-24 10:38 ĐỌC TRỰC TIẾP chủ dự án (A06, Google trên máy): 5/5 có chữ từ kết quả cuối, WER 0,4615 (36/78; s3 0,857) — xa ngưỡng A4 WER ≤10% (PC Whisper giọng chủ dự án 9,5%). Giao lại máy voice đo 2b 6c3b25e.
+- 10-24 10:39 brain review key client d5e5643 ĐẠT (dba8dec, cha 771e567; 19 JVM) → gộp báo cáo main. a3-run-plan.md đã viết.
