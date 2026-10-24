@@ -848,3 +848,4 @@
 - 10-24 23:01 main 78f72c40: frontend 6f08bc8 (mã rejected trong bài cáp, APK 3444605a…) + voice review ac15ca7. brain review voice 74de9c6/c46da05.
 - 10-24 23:03 mục 3 xong: WER tổng hợp current 4,617% / +hotwords 4,485% / short 5,277% / short+hotwords 5,013%; 6 từ kỹ thuật 0 lỗi mọi arm → giữ prompt hiện tại; giọng tổng hợp không tái hiện lỗi owner. GO GPU mục 4 tới 23:50.
 - 10-24 23:05 cron: A06 rút; voice GPU mục 4; qa review cd5db7b; brain review 74de9c6.
+- 10-24 23:08 main cc4d9239: T5.40 mở CLI cd5db7b + QA b62f1ff (brain 586/tests 800). Giao brain bước (b) snapshot/plan/GO nháp.

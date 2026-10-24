@@ -514,3 +514,5 @@
 - 2026-10-24T22:50:26+07:00 Đính chính gửi tin: lead và voice đã nhận e2471726; Herdr trả agent_not_ready cho la-frontend (không còn active named agent), nên CHƯA gửi được frontend. Không tự retry/đọc pane khác; đã nhờ lead chuyển.
 
 - 2026-10-24T22:56:37+07:00 START review ưu tiên cd5db7b mởCLI T5.40, offline fake/audit. Nhánh QA mới la-qa-a4-next-a4a32632 từ đúng maina4a32632; giữ nhánh review/tool cũ. Không GET/POST/key thật.
+
+- 2026-10-24T23:06:14+07:00 DONE cd5db7b ĐẠT source/offline: review b62f1ff1413d7c31d9830bf29fb80564436f4c91, 39PASS+47sub/9,14s và7QA+7sub/1,97s. Audit chặn key/data thật/socket, blocked_attempts=[]; không GET/POST thật/GO. Đã gửi lead+brain.
