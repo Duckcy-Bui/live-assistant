@@ -13,6 +13,7 @@ from .t570_budget import ExperimentBudget
 from .t570_plan import build_plan, catalogs, canonical, digest, require_voice_hooks, B_SHA
 from .runner_t570 import execute, delivery_failure, FixtureTelemetry, QACaseDriver, compare_replay
 from .providers import request_body
+from .stt_metadata import SttMeasurements
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -177,13 +178,19 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
         plan['sha256']=digest(canonical({k:v for k,v in plan.items() if k!='sha256'}))
         class Driver:
             offline_fixture=True
-            def __init__(inner): inner.calls=[];inner.fail=None
+            def __init__(inner):
+                inner.calls=[];inner.fail=None
+                inner.binding=SimpleNamespace(stt_measurements=SttMeasurements())
             async def select(inner,pair,arm,catalog,ledger,collector): inner.arm=arm
             async def drain(inner): return dict(pending_ids=[],reserved_count=0,reserved_vnd=0)
             def validate_fixture(inner,row): return None
             async def run(inner,pair,report,after,admitted):
                 inner.calls.append((pair['pair'],inner.arm))
+                inner.binding.stt_measurements.observe(
+                    dict(type='user.utterance',turn=len(inner.calls),stt_source='given',stt_wait_ms=0),
+                    dict(session_id='fixture',arm=inner.arm))
                 row=dict(answer='fixture',received_audio_samples=1,seg_status=['played'],
+                    session_id='fixture',turn=len(inner.calls),stt='fixture transcript',
                     timing={k:1 for k in ('turn_final_ms','llm_first_text_ms','first_sentence_ready_ms','tts_first_byte_ms')})
                 if pair['prelude']:
                     report['prelude_results'].append(dict(row))
@@ -196,6 +203,15 @@ class RunTests(unittest.IsolatedAsyncioTestCase):
                              fence=self.root/'fence.json',expected_plan=plan['sha256'],go_ref='offline-fixture')
         self.assertEqual(result['state'],'complete')
         self.assertEqual(len(driver.calls),61)
+        self.assertEqual(len(result['stt_measurements']),61)
+        for section in ('results','prelude_results','warmup_results'):
+            for row in result[section]:
+                self.assertEqual(row['stt_metadata_status'],'matched')
+                self.assertEqual(row['stt_metadata']['stt_source'],'given')
+                self.assertEqual(row['stt_metadata']['stt_wait_ms'],0)
+                self.assertIsNone(row['stt_metadata']['voice_after_pause_ms'])
+                self.assertEqual(row['stt'],'fixture transcript')
+        self.assertEqual(json.loads((self.root/'out.json').read_text())['stt_measurements'],result['stt_measurements'])
         self.assertEqual(len(result['warmup_results']),1)
         self.assertIs(result['warmup_results'][0]['scored'],False)
         self.assertEqual(len(result['prelude_results']),8)

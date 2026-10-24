@@ -35,6 +35,14 @@ L-46: hedge đến hạn mà bị từ chối **chỉ bởi trần soạn sẵn*
 
 Chỉ thêm user vào history khi final; assistant history chỉ gồm SpeechResult.spoken_text được trang ACK, có interrupted khi chưa hoàn tất. Không thêm câu bị bỏ hoặc chữ model chưa nghe. History RAM, tối đa40 message hiển thị; context tối đa4 lượt/12000 ký tự theo profile. Chưa có summary/ghi nhớ dài hạn. `assistant_done` chuyển nguyên metadata `sentences_total`, `sentences_played`, `deferred`, `failed_segs` từ SpeechResult; field thiếu ở cổng fake/cũ thì `null`. `failed_segs` do voice xác định đoạn không có audio; không suy ra mất câu từ `sentences_total - sentences_played` vì số đã phát phụ thuộc ACK.
 
+T5.68: với câu trả lời đi qua `_finish`, `assistant_done.timing` chép bốn
+trường từ **event final** (kể cả khi promote bản soạn): `stt_source`
+(`given|full|early|early_short_tail`), `stt_wait_ms` (số hữu hạn ≥0),
+`stt_early_busy_at_commit` (bool), `voice_after_pause_ms` (int ≥0). Trường thiếu
+hoặc sai kiểu là `null`; giữ đúng `0` và `false`, không suy STT từ độ trễ LLM.
+Lượt gõ chữ không có metadata STT thì cả bốn là `null`. Đây chỉ là metadata đo,
+không đổi lịch STT/VAD, mở bản soạn, tiền hoặc deadline.
+
 ## 3. Hồ sơ, ảnh và quyền nhìn
 
 Loader profiles theo L-08: system.md + hai xuống dòng + prompt riêng. initial_prompt chỉ truyền STT. Map profile_epoch giữ đúng system tương ứng cả khi đổi hồ sơ giữa một utterance; profile mới có hiệu lực STT từ speech_start kế tiếp. Lịch sử tách theo profile.

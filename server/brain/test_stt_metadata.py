@@ -31,10 +31,11 @@ class MetadataTests(unittest.TestCase):
             stt_early_busy_at_commit=True,voice_after_pause_ms=0,text='secret'),origin)
         rows.observe(dict(type='user.utterance_rejected',turn=2,stt_source='full'),origin)
         origin.update(arm='B',session_id='b')
-        report=dict(results=[dict(session_id='a',turn=1),dict(session_id='b',turn=1)],
+        report=dict(results=[dict(session_id='a',turn=1,stt='fixture transcript'),dict(session_id='b',turn=1)],
                     prelude_results=[dict(session_id='a',turn=2)],warmup_results=[dict(session_id='a',turn=3)])
         rows.update_report(report)
         self.assertEqual(report['results'][0]['stt_metadata']['stt_wait_ms'],25)
+        self.assertEqual(report['results'][0]['stt'],'fixture transcript')
         self.assertEqual(report['results'][1]['stt_metadata'],dict.fromkeys(FIELDS))
         self.assertEqual(report['warmup_results'][0]['stt_metadata_status'],'missing')
         self.assertEqual(report['prelude_results'][0]['stt_metadata']['stt_source'],'full')

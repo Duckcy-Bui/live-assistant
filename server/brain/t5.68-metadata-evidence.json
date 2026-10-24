@@ -1,0 +1,9 @@
+{
+  "base": "b37177e",
+  "wip": "ef651f8",
+  "at": "2026-10-24T12:04:38+07:00",
+  "result": "..........................................................................................                                                         [100%]\n90 passed, 70 subtests passed in 19.09s",
+  "log_sha256": "a1c9e1115815a939dfd40241eb76ad60a5ec38c354f16e3ec90e408af6a560fd",
+  "scope": "CPU fixtures only; no API/GPU/socket/adb",
+  "cli_enabled": false
+}
