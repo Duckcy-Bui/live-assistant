@@ -886,3 +886,15 @@ Lead03:25 chốt pin5cffcf3dc34544ec2899933ef2ff94fdde8fa651 từmain904cc17; de
 - QA32PASS+35sub/6,92s ở hai file test_t570_entrypoint/test_t570_live_gate, 3 test QA độc lập/1,409s (18 biến thể effective sai +6manifest sai +kiểm copy/policy). Không nhận owner60+56 hoặc1275+560 thànhQA. Không lặp broadtest. Raw .scratch/t570-isolation-focused.log/-qa.log có SHA trong JSON.
 - Lệnh từ checkout: CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 TMPDIR=<QA>/.scratch/t570-review-tmp <venvchung>/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/brain/test_t570_entrypoint.py server/brain/test_t570_live_gate.py; probe cùng env thêmPYTHONPATH=. chạy <QA>/tests/fixtures/t570-feature-isolation/qa_review.py. Các exec đều xong; không API/GET/key thật/GPU/worker/listener/ADB/Firefox hoặc kho nhớ thật.
 - Bước tiếp: lead review/gộp; sinh plan mới đúng hash ghép +GO mới, không dùng GO cũ/report làm quyền live. Chờ giao mới.
+
+## 2026-10-24T10:05:37+07:00 — STANDBY sau reboot09:53
+
+Theo lead10:05, phiên Codex fork mới đã được khôi phục. Đã đọc handoff mới nhất và git status: HEAD321441880610cea7b1fa91c37b7a9b0ba3e1265d; không có tracked diff, giữ .b/.scratch/.t/.tmp untracked của QA. Review T5.70 feature isolation trước reboot đã DONE; chưa có việc mới. Chờ5câu của chủ dự án và cắm A06; không tự khôi phục GO/grant/PID/lệnh cũ, không test/build/dịch vụ/API/GET/GPU/adb/Firefox. Bước tiếp chỉ theo điều phối mới của lead; chưa có lệnh test cần chạy lúc chờ.
+
+- 2026-10-24T10:05:47+07:00: gửi ACK bằng herdr agent prompt la-lead bị agent_not_found sau reboot; không đoán pane/không thử điều khiển đích khác. Status/handoff standby đã ghi, báo ACK qua hội thoại hiện tại.
+
+## 2026-10-24T10:18:36+07:00 — Android main build sạch ĐẠT
+
+Lead10:16 giao sau standby, chỉ build/test offline+aapt2, không adb. Ghim main519642c58cb4eeec57d6e871c6fe49010a8f8ad1 (sau1e7be6b). android tree c29e2c863464cfd3ae27d223bd3dbed3c30e91bc khớp0c780ce/diff rỗng. Xuất git archive đúngpin vào `.scratch/android-main-xzxrn9f0`, thêm local.properties SDK có sẵn, không lấy build output của worktree cũ. JDK21/Gradle offline assembleDebug testDebugUnitTest: 203PASS/0fail-error-skip,31s,41tasks executed. Đây là203candidate; không inject4probeQA để gọi207. aapt2 không INTERNET, APK22.849.651byte/SHA6861c94fa8080f6626f838e50eb4b95dd8f93fb0cf68f9f03402a89e1dbd997c, trùng SHA đầy đủ frontend đã báo ở0c780ce; chưa cài.
+
+Evidence `bench/results/ANDROID-MAIN-BUILD-CHECK.json`, commit d5e21112bd610a2ad23fad04cdb039339dff8962, gồmSHAarchive/XML/log/APK. Raw log/permissions ở run-dir; không xóa dữ liệu. Lệnh ./gradlew --offline --no-daemon --max-workers=2 assembleDebug testDebugUnitTest với JAVA_HOME=/home/duckcy/Android/jdk-21, ANDROID_HOME=/home/duckcy/Android/Sdk, GRADLE_USER_HOME=/home/duckcy/.gradle, CUDA_VISIBLE_DEVICES=, HF_HUB_OFFLINE=1. Lệnh đã xong; không API/GET/key/GPU/adb/Firefox/dịch vụ. Chờ điều phối và5câu+A06, không tự nối quyền live/thiết bị.

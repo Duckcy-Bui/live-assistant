@@ -1032,3 +1032,10 @@ git status --short --branch
 - 2026-10-24T03:18:29+07:00 — XONG lead03:15: after-g2-plan.md commit7203d9ad82ab5cf91e6a7d879331d4375b85caa5 (+5/−3), ghi T5.30 cờ tổng đã main db223b3/fbcfd74/1b256f1 (1360343/4035975/55213a6), vẫn mặc định tắt tự quan sát theo phiên/nhớ theo hồ sơ; OBS-A40ca UNRUN/cần GO riêng. Đồng bộ dòng T5.86 phụ thuộc đã gộp03:11; quỹ/ngưỡng/thứ tự/đối soát giữ nguyên. TASKS cây chính chỉ ô Trạng thái T5.30 dòng101; báo cáo sáng thêm ghi chú, giữ39dòng/CHƯA GỬI. Đã gửi lead qua Herdr, chưa coi là đã review; file điều phối không commit riêng. Kiểm hash/ancestor/NFC/diff sạch, PO sạch; không code/test runtime/API/GET/A06/adb/GPU,0đ.
 - Bước tiếp: lead review/cherry-pick7203d9a, commit TASKS/ghi chú báo cáo sáng ở cây chính. Không gọi OBS-A từ assignment này, không tự bật phiên/hồ sơ hoặc tóm tắt nhớ. Không sửa dòng T5.70 ngoài phạm vi, giữ nguyên mẫu/quỹ.
 - Kiểm đọc: `git show --check --stat 7203d9ad82ab5cf91e6a7d879331d4375b85caa5`; TASKS.md dòng101. PO nghỉ/chờ việc mới, không heartbeat hoặc nhận lại điều phối dự phòng khi lead vẫn hoạt động.
+
+## 2026-10-24T10:05:34+07:00 — Khôi phục sau reboot09:53, chờ việc mới
+- Theo lead10:05, phiên Codex đã fork đủ cờ và sessions.json đã cập nhật. PO đã đọc bàn giao trước, kiểm nhánh la-po/worktree sạch; không có WIP sản phẩm cần tiếp tục. Việc cuối là after-g2-plan7203d9a + trạng tháiT5.30; OBS-A chưa có GO từ việc docs.
+- Trạng thái mới thay ghi chú báo cáo cũ: theo lead-checks, lead đã gửi báo cáo sáng và5câu hỏi lúc07:25; hiện chờ chủ dự án trả lời và cắm A06. PO không gửi lại hoặc tự hỏi chủ dự án.
+- Bước tiếp: chờ lead giao việc; không tự khôi phục GO/lượt máy/lệnh test/worker/server/timer trước reboot. Không có lệnh test cần chạy ở trạng thái chờ. Chỉ kiểm đọc và ghi điều phối trong lần này; không API/GET/A06/adb/GPU.
+
+- 2026-10-24T10:22:48+07:00 — BẮT ĐẦU lead/frontend10:22: chốt câu màn key A3 và chú thích đã có key/chưa mạng trong android-ui-copy.md. Nguồn55b2af0 hiện không có CauKey.kt tại đường dẫn được báo, đang đối chiếu worktree/source; vẫn soạn theo câu được giao, không duyệt bảo mật. Chỉ tài liệu, không đọc key thật/API/A06/adb/GPU/test runtime.
