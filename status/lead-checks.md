@@ -881,3 +881,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 00:58 cron: A06 rút; brain test chập chờn + T5.70 sẵn GO; còn lại rảnh.
 - 10-25 01:05 cron: A06 rút; brain T5.70 preflight/CLI; flake chưa tái hiện (ddc2af8).
 - 10-25 01:11 chốt T5.70: hedge tắt cả hai arm (ghim plan), history giữ, trần 1.000đ/arm (2.000đ), chấp nhận dừng sớm/UNRUN; exposure đơn điệu không cộng dồn reserve đã settle (brain 01:11).
+- 10-25 01:16 cron: A06 rút; brain T5.70 hedge-off/CLI; voice helper readiness; qa review P3 + runbook A4; po rubric gộp d69eefc.
