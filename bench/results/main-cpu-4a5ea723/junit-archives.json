@@ -1,0 +1,50 @@
+{
+  "brain": {
+    "xml_sha256": "186c996ebf4818969b67dfd694ee8ad0c18a01c54512f9e4c7593e3f61cc2898",
+    "xml_bytes": 102827,
+    "gzip_sha256": "f806d23a1a510411ec21d36f6caea4dda84498881ce0871dde18b7430879c92a",
+    "gzip_bytes": 18065,
+    "gzip_path": "brain.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/brain.xml"
+  },
+  "app": {
+    "xml_sha256": "19ae10c5bfdfae0f988413635e62016b6249925f42300a28edb2faf68eda286d",
+    "xml_bytes": 8453025,
+    "gzip_sha256": "b278e3346fa5970f2a9d6a289541356eafb8ee5813c688eade2900dd8a51f231",
+    "gzip_bytes": 13177,
+    "gzip_path": "app.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/app.xml"
+  },
+  "voice": {
+    "xml_sha256": "e91511a6aa634286941d989832a254fa09b83d316cf8340f9f60518155ed38dc",
+    "xml_bytes": 168134,
+    "gzip_sha256": "ce04196f24be780e7b1e6379d6359396c2d0eedf640626c93445808051ad11a0",
+    "gzip_bytes": 13439,
+    "gzip_path": "voice.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/voice.xml"
+  },
+  "tests": {
+    "xml_sha256": "d7caac75a41a1f1e987bb1fc5fe24388d8d62045b8fb6312c6f50ca2dea38d23",
+    "xml_bytes": 178691,
+    "gzip_sha256": "6ceaf7501c3f9203bc3a215fd0c39bfb7dea15d276a65e18cea094c340fe5355",
+    "gzip_bytes": 15900,
+    "gzip_path": "tests.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/tests.xml"
+  },
+  "ops": {
+    "xml_sha256": "ffc7993bdcfeabfefbd4069ef8145a71fc210443ce3fab49c52ebcde9a6cfce4",
+    "xml_bytes": 13847,
+    "gzip_sha256": "9cb15174069d4342e803a51d9899bb05b35acb0b6c2ff69a4631ed247ef0ebe7",
+    "gzip_bytes": 2654,
+    "gzip_path": "ops.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/ops.xml"
+  },
+  "android-tools": {
+    "xml_sha256": "ad65b1ac6db11ce5863a40e53b06719dcc10b918d02532ccb61d1565e6a22f46",
+    "xml_bytes": 13420,
+    "gzip_sha256": "aa0cb45b7a9b0474523a99ea5c891bb7c30840f44bdca1ffa8b23726cc3eac48",
+    "gzip_bytes": 2020,
+    "gzip_path": "android-tools.xml.gz",
+    "retained_raw_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/main-cpu-4a5ea723-xml/android-tools.xml"
+  }
+}

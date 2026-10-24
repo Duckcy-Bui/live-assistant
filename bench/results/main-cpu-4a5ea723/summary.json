@@ -1,0 +1,258 @@
+[
+  {
+    "suite": "brain",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/brain",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/brain.xml"
+    ],
+    "started": "2026-10-25T03:53:14+07:00",
+    "seconds": 157.885,
+    "exit_code": 0,
+    "summary": [
+      "716 passed, 3163 subtests passed in 157.37s (0:02:37)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 157.54, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parent_testcases": 716,
+      "reported_total_including_subtests": 3879
+    }
+  },
+  {
+    "suite": "app",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/app/tests",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/app.xml"
+    ],
+    "started": "2026-10-25T03:55:52+07:00",
+    "seconds": 69.946,
+    "exit_code": 0,
+    "summary": [
+      "191 passed in 69.37s (0:01:09)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 69.713, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parent_testcases": 191,
+      "reported_total_including_subtests": 191
+    }
+  },
+  {
+    "suite": "voice",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/voice",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/voice.xml"
+    ],
+    "started": "2026-10-25T03:57:02+07:00",
+    "seconds": 136.839,
+    "exit_code": 0,
+    "summary": [
+      "634 passed, 1 skipped, 4 deselected in 136.36s (0:02:16)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 136.554, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "parent_testcases": 635,
+      "reported_total_including_subtests": 635
+    }
+  },
+  {
+    "suite": "tests",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "tests/pytest.ini",
+      "tests",
+      "-m",
+      "not gpu and not live_api",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/tests.xml"
+    ],
+    "started": "2026-10-25T03:59:18+07:00",
+    "seconds": 36.171,
+    "exit_code": 0,
+    "summary": [
+      "800 passed, 81 subtests passed in 35.83s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 35.95, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parent_testcases": 800,
+      "reported_total_including_subtests": 881
+    }
+  },
+  {
+    "suite": "ops",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "ops",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/ops.xml"
+    ],
+    "started": "2026-10-25T03:59:55+07:00",
+    "seconds": 0.463,
+    "exit_code": 0,
+    "summary": [
+      "105 passed, 27 subtests passed in 0.25s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.333, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parent_testcases": 105,
+      "reported_total_including_subtests": 132
+    }
+  },
+  {
+    "suite": "android-tools",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/main-cpu-4a5ea723/cpu_audit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "android/tools",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/main-cpu-4a5ea723/android-tools.xml"
+    ],
+    "started": "2026-10-25T03:59:55+07:00",
+    "seconds": 0.945,
+    "exit_code": 0,
+    "summary": [
+      "93 passed, 22 subtests passed in 0.74s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.82, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ],
+    "junit": {
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "parent_testcases": 93,
+      "reported_total_including_subtests": 115
+    }
+  },
+  {
+    "suite": "web",
+    "command": [
+      "node",
+      "--test",
+      "web/tests/a11y-style.test.mjs",
+      "web/tests/audio-device-copy.test.mjs",
+      "web/tests/ban-phim.test.mjs",
+      "web/tests/canh-bao-tien.test.mjs",
+      "web/tests/cost-fallback-copy.test.mjs",
+      "web/tests/cost-table.test.mjs",
+      "web/tests/cursor-check.test.mjs",
+      "web/tests/device-check.test.mjs",
+      "web/tests/frame-diff.test.mjs",
+      "web/tests/g2-card.test.mjs",
+      "web/tests/gioi-han.test.mjs",
+      "web/tests/memory.test.mjs",
+      "web/tests/mic-level.test.mjs",
+      "web/tests/mic-recovery.test.mjs",
+      "web/tests/mini-abbreviations.test.mjs",
+      "web/tests/mini-log-copy.test.mjs",
+      "web/tests/mini-mic-state.test.mjs",
+      "web/tests/mini.test.mjs",
+      "web/tests/observe-anchor.test.mjs",
+      "web/tests/observe-copy.test.mjs",
+      "web/tests/player.test.mjs",
+      "web/tests/privacy-copy.test.mjs",
+      "web/tests/protocol.test.mjs",
+      "web/tests/resampler.test.mjs",
+      "web/tests/settings.test.mjs",
+      "web/tests/share-warn.test.mjs",
+      "web/tests/so-giay.test.mjs",
+      "web/tests/trial.test.mjs",
+      "web/tests/ui-copy-basics.test.mjs",
+      "web/tests/ui-source-profile.test.mjs",
+      "web/tests/ws-loi-loc.test.mjs"
+    ],
+    "started": "2026-10-25T03:59:56+07:00",
+    "seconds": 27.295,
+    "exit_code": 0,
+    "summary": [
+      "ℹ tests 193",
+      "ℹ pass 193",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0"
+    ],
+    "node": {
+      "tests": 193,
+      "pass": 193,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  {
+    "suite": "bench",
+    "command": [
+      "node",
+      "--test",
+      "bench/tests/barge.test.mjs",
+      "bench/tests/owner-content-export.test.mjs",
+      "bench/tests/soak.test.mjs",
+      "bench/tests/ui-redesign-a11y.test.mjs",
+      "bench/calibration/dsp.test.mjs"
+    ],
+    "started": "2026-10-25T04:00:23+07:00",
+    "seconds": 3.522,
+    "exit_code": 0,
+    "summary": [
+      "ℹ tests 119",
+      "ℹ pass 119",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0"
+    ],
+    "node": {
+      "tests": 119,
+      "pass": 119,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  }
+]

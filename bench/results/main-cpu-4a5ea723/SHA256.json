@@ -1,0 +1,22 @@
+{
+  "bench/MAIN-4a5ea723-CPU-REPORT.md": "73eb149470b600679bfac641b93671dbf4367b8b82496a5db2e2c36beedb4a75",
+  "tests/fixtures/main-cpu-4a5ea723/cpu_audit.py": "adae8b22985bbf8bc6e55b203b6cf2d0b169d1985f009750e925746b8176b734",
+  "tests/fixtures/main-cpu-4a5ea723/run_all.py": "8ed2bc3e77bb79c110ea4b674b820487ed4b6fbfe68bb028ef0a6e5dac345215",
+  "bench/results/main-cpu-4a5ea723/android-tools.txt": "1e44a86740d9f2178e547993cb227a5cbce8c81f4a6ade17d06c0a5c514ac899",
+  "bench/results/main-cpu-4a5ea723/android-tools.xml.gz": "aa0cb45b7a9b0474523a99ea5c891bb7c30840f44bdca1ffa8b23726cc3eac48",
+  "bench/results/main-cpu-4a5ea723/android-tree-and-apk.json": "4b17c3e39c27d88452837e6e5e2b8f4ded0f55998a6d1f46005fddaa9a04796f",
+  "bench/results/main-cpu-4a5ea723/app.txt": "c1b5c2a53c594acd5d54605a688d25dbca5d80c384715caec5ba3fd73dd94f4d",
+  "bench/results/main-cpu-4a5ea723/app.xml.gz": "b278e3346fa5970f2a9d6a289541356eafb8ee5813c688eade2900dd8a51f231",
+  "bench/results/main-cpu-4a5ea723/bench.txt": "fe79b0687880bf4d6e6718e60dd16e0c31289040395009e8c38ca7eb01deda4c",
+  "bench/results/main-cpu-4a5ea723/brain.txt": "79c151a19113c55e155cde97441ec14105bba5fcccdc14c8bda82c8e81d8ff3e",
+  "bench/results/main-cpu-4a5ea723/brain.xml.gz": "f806d23a1a510411ec21d36f6caea4dda84498881ce0871dde18b7430879c92a",
+  "bench/results/main-cpu-4a5ea723/junit-archives.json": "a07f91a760db77a4fb50ad5c1ef984b4c769d32dd8b2280bbd66421ac7a2863a",
+  "bench/results/main-cpu-4a5ea723/ops.txt": "1c68af760c32d6a0e7fb89a1f5daa3a43d47c7de0962b7222a0a9878f9599e88",
+  "bench/results/main-cpu-4a5ea723/ops.xml.gz": "9cb15174069d4342e803a51d9899bb05b35acb0b6c2ff69a4631ed247ef0ebe7",
+  "bench/results/main-cpu-4a5ea723/summary.json": "f642af396fdc3d65104366d248e29f2c9fb14c548e2dad7b16a9f03eb5540bf2",
+  "bench/results/main-cpu-4a5ea723/tests.txt": "7fbdec1e013f3aded963156634a5e6aac663744394c0c2915a54ed44116fe73f",
+  "bench/results/main-cpu-4a5ea723/tests.xml.gz": "6ceaf7501c3f9203bc3a215fd0c39bfb7dea15d276a65e18cea094c340fe5355",
+  "bench/results/main-cpu-4a5ea723/voice.txt": "89b7840dc1dec24874ab04d1ce742a46e7f1b26bcd44f6ae038ddc9e7183aafa",
+  "bench/results/main-cpu-4a5ea723/voice.xml.gz": "ce04196f24be780e7b1e6379d6359396c2d0eedf640626c93445808051ad11a0",
+  "bench/results/main-cpu-4a5ea723/web.txt": "0d6a8d6169d436641997e4d3532f18d7344213b35ffa9ee7ff66d4d8cde6c28e"
+}

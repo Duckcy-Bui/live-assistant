@@ -1,0 +1,4 @@
+.................................................. [ 53%]
+...........................................                              [100%]
+93 passed, 22 subtests passed in 0.74s
+QA_AUDIT={"blocked_attempts": [], "seconds": 0.82, "local_hostname_resolution_allowed": true, "local_self_interface_connect_allowed": true, "inherited_by_subprocess": false}

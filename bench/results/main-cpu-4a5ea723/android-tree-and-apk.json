@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-25T03:53:31+07:00",
+  "revision": "4a5ea723e4ad201fc3aebfadcb5fb5a4489681a8",
+  "reference_revision": "3543d959672c98add1c35e41b2d4db732ca52609",
+  "android_tree_new": "72f0feed0a2582db8320f7a4c2936d1478c3cbf9",
+  "android_tree_reference": "72f0feed0a2582db8320f7a4c2936d1478c3cbf9",
+  "android_diff_empty": true,
+  "apk_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/integration-3543d959-archive/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_sha256": "54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad",
+  "apk_bytes": 23504273,
+  "apk_rebuilt_this_run": false,
+  "previous_build_evidence": "bench/MAIN-3543d959-INTEGRATION.md",
+  "root_tools_directory_tracked": false,
+  "limits": [
+    "Source tree equality plus retained APK checksum; no new build/install/device acceptance.",
+    "No adb/API/GPU used for this check."
+  ]
+}
