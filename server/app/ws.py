@@ -11,7 +11,7 @@ import time
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Any, Awaitable, Callable
 
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import JSONResponse
@@ -57,6 +57,10 @@ class AppConfig:
     settings_path: Path | None = None        # data/settings.json; None = không lưu (test)
     turn_log_dir: Path | None = None         # T5.50: data/logs (turns-<ngày>.jsonl); None = không ghi (test)
     health_log_dir: Path | None = None       # T5.56: data/logs (health-<ngày>.jsonl); None = không ghi (test)
+    # L-61 (thiết kế la-voice docs/spike/android-stt-usb.md): khởi động /stt cổng riêng (8771) trong CÙNG tiến trình,
+    # dùng chung Whisper. Hàm async trả hàm dừng (sync hoặc async). None = tắt (mặc định, [app.usb_stt].enabled = false).
+    usb_stt_start: Callable[[], Awaitable[Any]] | None = None
+    usb_stt_port: int | None = None
     health_heartbeat_s: float = 60.0         # T5.61: nhịp heartbeat trong health log
     trial_log_dir: Path | None = None        # T5.65: data/logs (trial-<ngày>.jsonl); None = tắt nhật ký dùng thử
     settings_defaults: dict = field(default_factory=lambda: {"tts_voice": None, "voice_commands": False, "light_model": None})
@@ -582,6 +586,7 @@ class Hub:
 
 def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: BrainFactory) -> FastAPI:
     hub = Hub(cfg, voice_factory, brain_factory)
+    hub.usb_stt_on = False                   # L-61: /stt qua cáp đang mở; /health báo on/off (không kèm token)
 
     @contextlib.asynccontextmanager
     async def lifespan(_app):
@@ -590,7 +595,26 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
             hub.health("server_start", commit=await asyncio.to_thread(git_commit, REPO), port=cfg.port,
                        boot_id=boot_id(), heartbeat_s=cfg.health_heartbeat_s)
         poller = asyncio.create_task(hub.poll_health())
+        dung_usb = None
+        if cfg.usb_stt_start is not None:
+            # Lỗi /stt (cổng bận, Whisper chưa sẵn) không làm hỏng máy chủ chính; chỉ ghi tên lỗi, không ghi chi tiết.
+            try:
+                dung_usb = await cfg.usb_stt_start()
+                hub.usb_stt_on = True
+                hub.health("usb_stt_start", port=cfg.usb_stt_port)
+            except Exception as e:
+                log.warning("không mở được /stt qua cáp: %s", type(e).__name__)
+                hub.health("usb_stt_error", stage="start", error=type(e).__name__)
         yield
+        if dung_usb is not None:
+            hub.usb_stt_on = False
+            try:
+                r = dung_usb()
+                if inspect.isawaitable(r):
+                    await r
+                hub.health("usb_stt_stop")
+            except Exception as e:
+                hub.health("usb_stt_error", stage="stop", error=type(e).__name__)
         poller.cancel()
         await hub.shutdown()
         hub.health("server_stop", uptime_s=round(time.monotonic() - hub.started_mono, 1))
@@ -604,7 +628,7 @@ def create_app(cfg: AppConfig, voice_factory: VoiceFactory, brain_factory: Brain
 
     @app.get("/health")
     async def health_ep():
-        return JSONResponse(await asyncio.to_thread(hub.health_full))
+        return JSONResponse({**await asyncio.to_thread(hub.health_full), "usb_stt": "on" if hub.usb_stt_on else "off"})
 
     @app.get("/ready")
     async def ready_ep():

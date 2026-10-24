@@ -53,6 +53,26 @@ def apply_voice_set(conf: dict, items: list[str]) -> None:
         node[last] = value
 
 
+def usb_stt_khoi_dong(conf: dict, app_port: int):
+    """L-61: đọc [app.usb_stt] (enabled mặc định false, port mặc định 8771). Trả (hàm khởi động async, cổng) hoặc None.
+    Import server.voice.usb_stt (la-voice) chỉ khi bật. Cấu hình sai → ValueError (main báo lỗi cấu hình)."""
+    u = (conf.get("app", {}) or {}).get("usb_stt", {}) or {}
+    bat = u.get("enabled", False)
+    if not isinstance(bat, bool):
+        raise ValueError(f"[app.usb_stt].enabled phải là true/false, nhận {bat!r}")
+    if not bat:
+        return None
+    cong = u.get("port", 8771)
+    if isinstance(cong, bool) or not isinstance(cong, int) or not 1024 <= cong <= 65535 or cong == app_port:
+        raise ValueError(f"[app.usb_stt].port phải là số nguyên 1024–65535 và khác cổng [app].port, nhận {cong!r}")
+
+    async def bat_dau():
+        from server.voice.config import VoiceConfig
+        from server.voice.usb_stt import start_usb_stt
+        return await start_usb_stt(VoiceConfig.from_toml(conf), port=cong)
+    return bat_dau, cong
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Live Assistant: máy chủ /ws và trang web, chỉ ở 127.0.0.1")
     ap.add_argument("--config", default=None, help="config/config.toml (L-24)")
@@ -150,6 +170,14 @@ def main() -> None:
     for k in ("idle_timeout_s", "session_ttl_s", "hello_timeout_s"):
         if k in app_cfg:
             setattr(cfg, k, float(app_cfg[k]))
+    # L-61: /stt qua cáp, mặc định tắt
+    try:
+        usb = usb_stt_khoi_dong(conf, port)
+    except ValueError as e:
+        print(f"Lỗi cấu hình: {e}", file=sys.stderr)
+        sys.exit(EXIT_CAU_HINH)
+    if usb is not None:
+        cfg.usb_stt_start, cfg.usb_stt_port = usb
     app = create_app(cfg, vf, bf)
     print(f"Live Assistant (voice={voice_kind}{'/tts=' + args.tts if args.tts else ''}, brain={brain_kind}): "
           f"http://{HOST}:{port}/", flush=True)

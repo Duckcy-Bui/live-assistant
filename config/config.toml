@@ -150,6 +150,13 @@ group_evidence = "la-lead đối soát 22/10: usage Claude & Claude Code API, So
 # Mục [voice] và [tts] cho config/config.toml (L-24). la-voice sở hữu hai mục này; la-brain viết loader chung.
 # Bỏ khoá nào thì dùng mặc định trong server/voice/config.py. File chỉ chứa ĐƯỜNG DẪN tới key, không chứa key.
 
+[app.usb_stt]
+# L-61 (thiết kế la-voice docs/spike/android-stt-usb.md): nhận giọng qua cáp cho app Android. /stt chỉ ở 127.0.0.1,
+# cổng riêng (adb reverse tcp:8771 tcp:8771), có token. Mặc định TẮT; chỉ bật khi chủ dự án dùng chế độ cáp.
+# Nằm dưới [app] vì loader config của brain chỉ nhận các mục cấp cao version/app/voice/brain/tts/cost.
+enabled = false
+port = 8771
+
 [voice]
 half_duplex = true               # true khi dùng loa (L-09); tai nghe có thể đặt false (xem docs/spike/full-duplex-plan.md)
 speculative_stt = true           # L-17
