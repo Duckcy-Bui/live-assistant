@@ -180,6 +180,7 @@ Lỗi ngay tại `start` lấy từ **`StartRejected.code.wire`**; kết quả s
 |---|---|
 | `invalid_frame` hoặc `request_too_large` qua `StartRejected.code.wire` | Chưa chuẩn bị được câu hỏi hoặc hình hợp lệ để gửi. Nhờ team kiểm tra bản thử. |
 | `invalid_model` hoặc `invalid_price` qua `StartRejected.code.wire` | Cấu hình dịch vụ trả lời chưa sẵn sàng. Nhờ team kiểm tra bản thử. |
+| `chua_co_luot_thu` — app chưa có cấu hình lượt thử được duyệt | Chưa có lượt thử được duyệt nên câu hỏi chưa được gửi tới dịch vụ trả lời. |
 | `transport_stalled` qua `StartRejected.code.wire` | Yêu cầu trước chưa kết thúc. Chưa thể gửi câu hỏi mới. |
 | `budget_denied`, hiện `budgetReason=UNKNOWN` (wire `unknown`) | Quỹ còn lại không đủ cho câu trả lời mới. Phiên vẫn bật. |
 | `key_unavailable` | Chưa lấy được key cho dịch vụ trả lời. Nhờ team kiểm tra cấu hình key. |
@@ -274,6 +275,8 @@ Chốt theo frontend **10:36 ngày 24/10**, nguồn `la-android-a3-cand` tại `
 **Có key:** chỉ dùng nguyên văn đoạn riêng tư ở mục 4 kèm câu nút mẫu khi cả nhận giọng và giọng đọc trong máy đã được xác nhận. Khi chưa đủ hai điều kiện, ô Bản thử chỉ giữ câu nút mẫu; trạng thái chưa sẵn sàng hiện ở ô tương ứng. Nếu nhận giọng chưa sẵn sàng, dùng **“Nhận giọng trên máy chưa sẵn sàng.”**; nếu chỉ giọng đọc chưa được xác nhận, dùng câu giọng ở mục 3, không báo nhầm thành lỗi nhận giọng. Không suy từ việc có key rằng câu hỏi đã gửi hoặc dịch vụ đã trả lời thành công.
 
 **Lỗi xóa key:** `xoa_loi` dùng câu tại mục 6.4, không hiện thông báo xóa thành công hoặc tự chuyển sang “Chưa có key.” khi chưa xác nhận kết quả. Đây là chốt câu chữ; review bảo mật, kiểm trên máy và GO L-60 do các phần việc riêng quyết định.
+
+**Chưa có cấu hình lượt thử:** chốt theo frontend **10:39**, giao việc lead **10:37**, nguồn `9793b6b` (`phien/CauLoiTraLoi.kt`). Mã `chua_co_luot_thu` dùng nguyên văn câu ở mục 6.2 khi app chặn trước gửi vì chưa có cấu hình lượt thử được duyệt. Câu này không có nghĩa chủ dự án chưa duyệt L-60; bản app vẫn cần cấu hình đúng lượt/quỹ được phép. Không tự thử lại, thêm cấu hình GO hoặc suy tiền cả lượt là 0đ từ thông báo này; dòng tiền giữ theo settlement ở mục 6.2.
 
 ## 7. Rà trước khi đưa lên app
 
