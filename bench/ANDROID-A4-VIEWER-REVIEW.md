@@ -56,3 +56,33 @@ khung nổi có bị chụp, một-app đúng task và âm thật đều **UNRUN
 Frontend đã có nền mới bf5a047/6e4c5ce ghép sửa filesDir79c5230; chưa lấy APK/SHA
 hoặc test của nền đó thành bằng chứng QA cho d1820e2. Chờ hash sửa snapshot rồi
 kiểm delta trên đúng nền ghép. Không merge peer/main, không sửa code owner.
+
+## Phụ lục: kiểm bản sửa 97bf73a
+
+Pin **97bf73adc23d5bc271708d86fd89c388f11181f1**, nền6e4c5ce đã
+ghép cap filesDir79c5230. **ĐẠT phần sửa F1/F2 ở mức source + JVM/build.**
+
+- KhungChup giữ JPEG/mốc/seq chung một đối tượng, producer đổi một tham chiếu
+  volatile; PhienChung đọc snapshot một lần. KhungGui chuyển chính JPEG và
+  mô tả snapshot đó cho NguonShop, không còn callback đọc mốc mới lần hai.
+- QA chạy lại hồi quy `anhGuiVaNhatKyCungMotKhungKhiKhungDoiXenGiua`: producer
+  đổi A→B sau snapshot nhưng body vẫn A, log seq1; **PASS**. Đây là JVM HTTP
+  fixture loopback, chưa phải MediaProjection thật.
+- Mốc ảnh mới để null trước vẽ; OnDrawListener rồi Choreographer frame sau
+  mới ghi daVeLuc. Kiểm identity muc ngăn callback của ảnh cũ ghi đè ảnh mới.
+  Owner đã mô tả đúng đây là mốc app vẽ, chưa phải compositor. F2 đóng về
+  mô tả/mốc nguồn; **không** đóng yêu cầu chứng minh pixel thật tới model.
+- Archive sạch + `clean assembleDebug testDebugUnitTest lintDebug` offline,
+  JDK21/max-workers2: **264 PASS, 0 fail/error/skip;56 s**; lint0 lỗi/9 cảnh báo.
+  APK23.471.505byte, SHA256
+  `c94b9d1392331096a325ae3aedc947a2326762bd3272b72d61a4930a2fb53c3e`.
+- Quyền giống nguyên byte bản trước:7 quyền Android cùng permission nội bộ
+  DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; không thêm mạng. 14 assets giữ
+  nguyên nguồn3c35b5a và byte đóng trong APK; không thêm nội dung vào log.
+
+[JSON bản sửa](results/ANDROID-A4-VIEWER-FIX-REVIEW.json), raw
+`.scratch/android-a4-view-97bf73a/qa-build.log`. Không dùng số265 của nhánh
+da13931 làm số QA trên pin97. Không adb/cài/API/GPU. ByteArray chỉ bất biến
+theo cách dùng producer, chưa là kiểu sao chép chống caller sửa byte. Mốc
+chupLuc là lúc nhận/mã hóa xong khung, không đủ phân biệt khung buffer cũ với
+ảnh vừa hiển thị; vẫn cần kiểm khop_anh/ảnh đen/overlay trên máy theo kế hoạch.

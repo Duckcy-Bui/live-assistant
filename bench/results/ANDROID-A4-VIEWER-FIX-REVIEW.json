@@ -1,0 +1,23 @@
+{
+  "candidate": "97bf73adc23d5bc271708d86fd89c388f11181f1",
+  "baseline": "6e4c5ce",
+  "checked_at": "2026-10-24T12:14:10+07:00",
+  "scope": "clean archive offline JVM/lint/static",
+  "tests": 264,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds_gradle": 56,
+  "lint_errors": 0,
+  "lint_warnings": 9,
+  "apk_sha256": "c94b9d1392331096a325ae3aedc947a2326762bd3272b72d61a4930a2fb53c3e",
+  "apk_bytes": 23471505,
+  "permissions_equal_baseline": true,
+  "assets_source_and_apk_matches": 14,
+  "regression_snapshot_test": "PASS",
+  "limits": [
+    "No A06/adb/API/GPU",
+    "Draw marker is not compositor/image-content proof",
+    "khop_anh remains separate task"
+  ]
+}
