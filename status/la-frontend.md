@@ -289,3 +289,4 @@
 2026-10-24 11:41 la-frontend: a3-cap dd55e06 (pick bbfc8dd bài thử cáp); unit 259/0. Đã báo lead + voice + qa.
 2026-10-24 11:46 la-frontend: A4 xem ảnh la-android-a4-xemanh d1820e2 (14 ảnh ghim SHA, màn xem ngang task riêng, log ảnh/khung); unit 262/0. Đã báo lead + po + qa.
 2026-10-24 11:47 la-frontend: nhờ po ghi 2 việc kiểm máy vào android-a4-cases.md (tắt khung nổi, L04 khung đen). Chờ hash voice sửa bbfc8dd để dựng lại a3-cap + a4-xemanh.
+2026-10-24 11:53 la-frontend: dựng lại a3-cap bf5a047 (+79c5230), a4-xemanh 6e4c5ce; sha app 12ab4f2a… / e6610e0e…. Đã báo lead + qa (+ brain test chập chờn).
