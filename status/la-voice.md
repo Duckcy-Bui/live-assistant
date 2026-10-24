@@ -399,3 +399,4 @@
 - 11:39 bài thử cáp bbfc8dd (a3): doc + BaiDocCap + A2 nút 5 + cap_wer.py + cap-thu.sh; báo lead + frontend
 - 11:39 brain ĐẠT P2-2 bind 7c1c381 (+hook a3f807e), report d9cb143
 - 11:41 frontend pick bbfc8dd → la-android-a3-cap dd55e06 (APK d8a4aaa3…, 259/0); bbfc8dd chưa ai review
+- 11:42 bắt đầu lead 11:42: phần voice L-57 'STT tạm' (đọc T5.70-L57-STATUS.md 933506d)
