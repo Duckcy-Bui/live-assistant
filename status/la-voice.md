@@ -387,3 +387,5 @@
 - 10:47 L-61 thiết kế 16707dc (la-voice-stt-usb) gửi lead + frontend; chờ duyệt; tiếp (2) PhienNghe phân đoạn
 - 10:52 (2) xong: la-android-voice 6d1cad8 (nút 4b), la-android-voice-a3 d566f7e (PhienNghe phân đoạn, 43/0); bắt đầu (3) /stt PC
 - 10:59 L-61 PC /stt d1a1601 (17 test, voice CPU 495 passed); đã gửi API hook cho frontend; làm client Kotlin
+- 11:06 L-61 xong offline: PC d1a1601+a023d7f (+doc khoá [app.usb_stt]); Android faf6525 (59 JVM); đã gửi API frontend + báo lead. Chưa chạy máy/GPU
+- 11:06 bắt đầu GO GPU lead 11:06: máy chủ tạm la-voice-stt-usb + hook 5f0c6da, [app.usb_stt] cấu hình tạm, đo /stt bằng bộ câu fixture

@@ -278,3 +278,4 @@
 2026-10-24 10:48 la-frontend: cand 2b40693 nối RunBudget (pick f39738e); unit 230/0; app sha 6200b07d…; chưa cài/API. Đã gửi qa + lead (kèm hash L-61 của po).
 2026-10-24 10:48 la-frontend: trả lời DEX thư viện (mã app không gọi openStream/Socket/WebView); đề xuất A chấp nhận hoặc B build R8 kiểm kê; chờ lead. Tiếp: L-61 (hook usb_stt server/app + trang, NSC 127.0.0.1).
 2026-10-24 11:04 la-frontend: L-61 hook PC la-frontend-usb-stt 5f0c6da ([app.usb_stt], /health usb_stt), NSC la-android-a3-cap 4f237dc; app 186 pass, smoke 142/142. Đã báo lead + voice. Chờ API Kotlin la-voice cho nhãn đường.
+2026-10-24 11:06 la-frontend: usb-stt 31a0869 smoke-firefox 8777 (16 ĐẠT). Tiếp nối faf6525 la-voice.

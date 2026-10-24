@@ -432,3 +432,5 @@
 - 2026-10-24T10:52:24+07:00 START lead10:51 a3-doi-soat.sh trên nhánhla-brain-a3-reconcile từmain7b6a114, chỉfakeDB/adb giả, khôngadbthật/GET/API/key.
 
 - 2026-10-24T11:03:02+07:00 DONE tool offline A3: 554d9ce035ad92b61df1d2af75f0a3c9854627c3 nhánh la-brain-a3-reconcile (nền5c26296). android/tools/a3-doi-soat.sh + A3-DOI-SOAT.md: go cap300/refL60/+2h/inJSON, mặcđịnhdryrun/--apply mớiadb; collect chỉDB+WAL2lầngiốngbyte, scratch0700/JSONwhitelist; compare cents/100×rate decimal, cùngngày/run, ±10%, unknown/pending khôngMATCH. 12unitPASS0,142s+bash-n; dryrunqua shellwrapper vớiSQLitegiả/--adb /DO_NOT_CALL_ADB: ledger32,5/shop32,50 lệch0. Artifact+SHA android/tools/fixtures/a3-doi-soat. Khôngadbthật/GET/API/key. ĐườngadbthậtUNRUN, yêu cầuoperator--drain-clean/PC-HOLD vàleadxácnhậncùngkey/shopsettled; scriptkhôngtựkill/POST. FileGOđãtồntại thìchặn, khôngtựghiđèrun.
+
+- 2026-10-24T11:06:14+07:00 START reviewPC/stt d1a1601 theo lead11:05, source+CPUfake, khôngGPU/model/API/adb/cổngdịchvụthật.
