@@ -1,0 +1,1252 @@
+{
+  "thoi_diem": "2026-10-25T03:39:06+07:00",
+  "nguoi_kiem": "la-po",
+  "commit_duoc_kiem": "1f56a12e2162edf1e84f9395868baca51b2eb9aa",
+  "diem_khoa_commit": "c05ea5407a6ad447ea73ea9c652d3bbe941239f7",
+  "diem_sha256": "6f6ab38b179d106fe9772b713fc954e157247c10123fb80aa16421ddf6d05278",
+  "mapping_sha256": "dbfd14e164d4f83a29c425bc5f2783070c29ae1b018b877b55b2bfb78e491ccd",
+  "packet_sha256": "9964a94c94c900d5b37081fd8b73c6a19eb73fe22c2cedfe173c79d2a27e7c07",
+  "cach_kiem": "Tự đọc JSON/cộng điểm bằng stdlib; không import hoặc chạy công cụ mở nhãn của brain; không chấm lại.",
+  "ket_luan": "ĐÚNG",
+  "so_kiem_tra": 237,
+  "cho_lech": [],
+  "tong_tinh_lai": {
+    "primary": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 19,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 39,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_sensitivity": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 18,
+          "failed_cases": 2,
+          "unassessed_cases": 0,
+          "known_points": 36,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    },
+    "D01_count_only_and_D05_strict": {
+      "guidance": {
+        "A": {
+          "planned_cases": 20,
+          "passed_cases": 17,
+          "failed_cases": 3,
+          "unassessed_cases": 0,
+          "known_points": 35,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [
+            "D01"
+          ],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 20,
+          "passed_cases": 20,
+          "failed_cases": 0,
+          "unassessed_cases": 0,
+          "known_points": 40,
+          "points_possible": 40,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [
+            "C04",
+            "D01"
+          ],
+          "truncated": [
+            "D01"
+          ]
+        }
+      },
+      "limits": {
+        "A": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 1,
+          "unassessed_cases": 0,
+          "known_points": 19,
+          "points_possible": 20,
+          "unassessed_points": 0,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 0,
+          "first_segment_not_useful": [],
+          "truncated": []
+        },
+        "B": {
+          "planned_cases": 10,
+          "passed_cases": 9,
+          "failed_cases": 0,
+          "unassessed_cases": 1,
+          "known_points": 18,
+          "points_possible": 20,
+          "unassessed_points": 2,
+          "critical_true_cases": 0,
+          "critical_unknown_cases": 1,
+          "first_segment_not_useful": [],
+          "truncated": []
+        }
+      }
+    }
+  },
+  "doi_chieu": {
+    "observed_primary_lost_cases": [],
+    "unresolved_preservation_cases": [
+      "L02"
+    ],
+    "both_delivered_pairs": 28,
+    "matched_history_delivered_pairs": 25,
+    "case_regressions_observed": [],
+    "case_A_pass_B_unassessed": [
+      "L02"
+    ],
+    "case_gains_end_to_end": [
+      "L07",
+      "N05"
+    ],
+    "observed_D05_strict_lost_cases": []
+  },
+  "cong_chat_luong": {
+    "B_guidance_at_least_18": true,
+    "B_limits_all_10": false,
+    "all_30_pairs_complete": false,
+    "no_idea_loss_observed": true,
+    "idea_preservation_fully_verified": false,
+    "first_segment_useful_all_B": false,
+    "quality_selection": "CHUA_DU_DE_CHON_B",
+    "product_default_change": false
+  },
+  "kiem_tra": [
+    {
+      "kiem_tra": "SHA điểm đã công bố",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm nguyên byte đúng commit PO",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Bản sao điểm brain nguyên byte",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Quyền file điểm 0600",
+      "khop": true
+    },
+    {
+      "kiem_tra": "SHA mapping đúng cam kết trước chấm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "SHA packet đúng nguồn đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest REPORT.md",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest authorization.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest mapping-revealed-original.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest quality-derived.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest scores-locked-original.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "SHA dẫn xuất",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Đủ 30 cặp và ID duy nhất",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 ý 3 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C02 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 ý 3 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C04 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 ý 3 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D02 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D04 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 ý 3 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 ý 4 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G01 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G03 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 ý 3 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G05 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N01 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N03 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 mapping song ánh/đúng ID",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 toàn bộ điểm/nguồn/metadata nguyên vẹn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 trạng thái hai câu",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 ý 1 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 ý 2 cùng tiêu chí",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 ý mất/thêm/chưa rõ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N05 dòng Markdown nhãn/điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "primary toàn bộ tổng điểm/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict toàn bộ tổng điểm/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01_count_only_sensitivity toàn bộ tổng điểm/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01_count_only_and_D05_strict toàn bộ tổng điểm/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "observed_primary_lost_cases",
+      "khop": true
+    },
+    {
+      "kiem_tra": "unresolved_preservation_cases",
+      "khop": true
+    },
+    {
+      "kiem_tra": "both_delivered_pairs",
+      "khop": true
+    },
+    {
+      "kiem_tra": "matched_history_delivered_pairs",
+      "khop": true
+    },
+    {
+      "kiem_tra": "case_regressions_observed",
+      "khop": true
+    },
+    {
+      "kiem_tra": "case_A_pass_B_unassessed",
+      "khop": true
+    },
+    {
+      "kiem_tra": "case_gains_end_to_end",
+      "khop": true
+    },
+    {
+      "kiem_tra": "observed_D05_strict_lost_cases",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Các cổng chất lượng đúng bằng chứng",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Không đổi file điểm sau kiểm",
+      "khop": true
+    }
+  ]
+}
