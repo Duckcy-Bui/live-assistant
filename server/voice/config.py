@@ -34,6 +34,12 @@ class VadConfig:
     pre_roll_ms: int = 300          # giữ thêm tiếng trước điểm báo bắt đầu, để không mất âm đầu
 
 
+    def __post_init__(self) -> None:
+        # QA review 7a9a23c: stt_hint_ms âm từng làm hint phát ở mọi khối có tiếng. Chỉ nhận 0 (tắt) hoặc 0 < x < early_stt_ms.
+        h = self.stt_hint_ms
+        if type(h) is not int or not (h == 0 or 0 < h < self.early_stt_ms):
+            raise VoiceConfigError(f'vad.stt_hint_ms phải là 0 (tắt) hoặc số nguyên trong (0, early_stt_ms={self.early_stt_ms})')
+
 @dataclass
 class SttConfig:
     model: str = 'large-v3-turbo'

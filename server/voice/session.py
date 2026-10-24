@@ -27,6 +27,12 @@ log = logging.getLogger('server.voice.session')
 STT_RELOAD_BACKOFF_S = (0.0, 5.0, 30.0)   # T5.18: nạp lại Whisper sau lỗi; lần sau cách lần trước lâu hơn, rồi giữ 30 s
 
 
+def _dang_bi_huy() -> bool:
+    """Task hiện tại đang bị huỷ từ ngoài (khác với việc task nó chờ bị huỷ). Python ≥ 3.11."""
+    t = asyncio.current_task()
+    return t is not None and t.cancelling() > 0
+
+
 def _now_ms() -> float:
     return time.time() * 1000
 
@@ -466,7 +472,9 @@ class VoiceSession:
             try:
                 r = await san
             except asyncio.CancelledError:
-                r = None
+                if _dang_bi_huy():   # chính task này bị huỷ (_cancel_early): không chạy STT mới, không phát preview
+                    raise
+                r = None             # chỉ hint bị huỷ: chạy STT như thường
         if r is None:
             r = await self._stt(audio, self.prompt)
         if r.rejected is None and utt_id == self.utt_id and rev > self.resumed_after:
@@ -535,6 +543,8 @@ class VoiceSession:
                     r = await san
                     source, hint_used = 'hint', True
                 except asyncio.CancelledError:
+                    if _dang_bi_huy():
+                        raise
                     r = None
         self.hint = None
         self.early = None

@@ -166,3 +166,58 @@ def test_bat_co_ban_tam_toi_brain_som_hon():
         return (t['p'] - t0) * 1000
     tat, bat = asyncio.run(do(0)), asyncio.run(do(HINT))
     assert 120 <= tat - bat <= 320, (tat, bat)
+
+
+# ---------- review la-qa 7a9a23c ----------
+
+@pytest.mark.parametrize('h', [-1, -250, 450, 451, True, 250.0, '250'])
+def test_stt_hint_ms_ngoai_khoang_bi_tu_choi(h):
+    from server.voice.config import VoiceConfigError
+    with pytest.raises(VoiceConfigError):
+        VadConfig(stt_hint_ms=h)
+    VadConfig(stt_hint_ms=0)
+    VadConfig(stt_hint_ms=449)
+
+
+def test_khong_co_im_thi_khong_co_hint():
+    v = StreamingVad(VadConfig(stt_hint_ms=HINT), model=False)
+    ev = [v.replay(0.9) for _ in range(40)]
+    assert not any(e is not None and e.kind == 'speech_hint' for e in ev)
+
+
+def _phien(hint=HINT):
+    r = _rig(['Câu.'], hint=hint)
+    return r, r.make()
+
+
+def test_huy_early_khi_dang_cho_hint_khong_chay_stt_moi_khong_preview():
+    async def go():
+        r, s = _phien()
+        cho = asyncio.get_running_loop().create_future()          # hint chưa xong
+        s.utt_id = 1
+        t = asyncio.create_task(s._early_stt(1, 1, np.zeros(16000, np.float32), 0, cho))
+        await asyncio.sleep(0.01)
+        t.cancel()
+        try:
+            await t
+            huy = False
+        except asyncio.CancelledError:
+            huy = True
+        await asyncio.sleep(0.05)
+        return huy, len(r.model.prompts), r.ev('user.transcript_preview')
+    huy, n, pv = asyncio.run(go())
+    assert huy and n == 0 and pv == [], 'task cha bị huỷ phải dừng, không chạy Whisper mới, không phát preview'
+
+
+def test_chi_hint_bi_huy_thi_chay_stt_nhu_thuong():
+    async def go():
+        r, s = _phien()
+        cho = asyncio.get_running_loop().create_future()
+        s.utt_id = 1
+        t = asyncio.create_task(s._early_stt(1, 1, np.zeros(16000, np.float32), 0, cho))
+        await asyncio.sleep(0.01)
+        cho.cancel()
+        res = await t
+        return res, len(r.model.prompts)
+    res, n = asyncio.run(go())
+    assert n == 1 and res.text == 'Câu.'

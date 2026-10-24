@@ -169,7 +169,7 @@ class StreamingVad:
             return self._end()
         if cfg.max_utterance_s and len(self.utt) * CHUNK >= cfg.max_utterance_s * SR:
             return self._end(forced=True)
-        if cfg.stt_hint_ms and not self.paused and not self.hinted and cfg.stt_hint_ms <= sil_ms < cfg.early_stt_ms:
+        if cfg.stt_hint_ms > 0 and not self.paused and not self.hinted and cfg.stt_hint_ms <= sil_ms < cfg.early_stt_ms:
             self.hinted = True
             ev = self._event('speech_hint', with_audio=True)
             ev.voice_sample = self.last_voice
