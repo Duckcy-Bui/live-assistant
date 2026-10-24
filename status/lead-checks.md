@@ -772,3 +772,4 @@
 - 10-24 10:48 frontend bản cài A3 2b40693 (RunBudget + GO binding, 230 test, INTERNET) → qa review. brain evidence RunBudget A06 87b26db; a3-run-plan cập nhật. qa key 5091f25 ĐẠT 2559c61.
 - 10-24 10:49 chốt (A) kiểm mạng DEX cho lượt A3 (không đường gọi từ mã app); (B) R8 kiểm kê trước phát hành/A4.
 - 10-24 10:51 watchdog: brain script đặt GO + đối soát A3 (dry-run); po soạn lời mời lượt A3; qa review 2b40693; voice/frontend L-61.
+- 10-24 10:52 voice: nút 4b đọc trực tiếp chế độ phân đoạn (la-android-voice 6d1cad8) + PhienNghe nhận đoạn (la-android-voice-a3 d566f7e, phân đoạn mặc định tắt, 43 JVM). Khi chủ dự án quay lại: đo nút 4 rồi 4b (~2 phút). voice sang /stt PC + client.
