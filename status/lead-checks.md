@@ -904,3 +904,4 @@ T5.70 GO-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b8
 - 10-25 02:20:16 T5.70 lần 2 xong: dừng 02:17:29 provider_error first_text_timeout (D01 arm A pair 7, chữ đầu 8,38 s > 8 s); 13 scored DONE + 1 FAILED + 46 UNRUN, warmup 1; không retry. Tiền: ledger 120,1549375đ; lead đối soát độc lập 00:13:29 100,5084 → 02:20:08 104,2056 cents = 120,159đ (khớp). Thu hồi GO, nhả slot.
 T5.70 REVOKE-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83
 - 10-25 02:20 slot nhả; MAIN MỞ BĂNG. Tổng chi đêm (ngày 25): T5.40 16,93đ + T5.70 lần 2 120,16đ = 137,09đ. Chốt lead: T5.70 lần 3 chỉ sau khi brain đổi chính sách lỗi provider từng lượt → FAILED + tiếp tục (dừng khi ≥3 lỗi hoặc chạm trần), không retry; QA review; plan/GO mới.
+- 10-25 02:24 gộp report T5.70 run2 06afdbd. Chốt run3: đủ 69 lượt lại từ đầu, trần 939/arm 1878/run, provider_error từng lượt (dừng ở lỗi thứ 3).

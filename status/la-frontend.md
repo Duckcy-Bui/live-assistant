@@ -360,3 +360,5 @@
 - 2026-10-25T01:52:11+07:00 — Lead01:51: T5.70 dừng trước lượt đầu do KeyError preload warmup, 0đ theo lead; GO thu hồi/slot nhả, main MỞ BĂNG/hết HOLD key-GPU. Brain sửa preload+test, QA review hash; frontend chờ việc, không runtime/API/GPU mới.
 
 - 2026-10-25T02:13:04+07:00 — HOLD mới theo lead02:12: T5.70 lần2 đang chạy; không dùng GPU/key/API tới khi lead báo xong. Chỉ ghi điều phối, không test/build/probe/runtime.
+
+- 2026-10-25T02:21:05+07:00 — Lead02:20 báo T5.70 lần2 xong/dừng sớm do provider chậm,120,16đ khớp shop; main MỞ BĂNG/hết HOLD. Frontend chỉ ghi nhận, chờ việc; không test/API/key/GPU/runtime mới.
