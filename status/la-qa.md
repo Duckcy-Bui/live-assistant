@@ -524,3 +524,5 @@
 - 2026-10-24T23:19:38+07:00 START lead23:19: review spike/report GPU voice2f76c68 (harness1fd711a1), rồi prep/build_plan T5.70 brain150d43a; CPU/source only. GO JSON T5.40 ưu tiên khi tới. Không GPU/GET/POST/key thật.
 
 - 2026-10-24T23:23:06+07:00 PRIORITY lead23:22: tạm dừng review voice2f76/T570prep150d; kiểm GO NHÁP T5.40 data/t540/20261024-230852-preflight trên freezeHEADa869f72. Chỉ read/pureverify, không key/GET/POST/GPU. Deadline23:45; chưa cấp GO.
+
+- 2026-10-24T23:31:49+07:00 — T5.40 crosscheck 17ff6b55e54de73464ee387202e5fe1a09b354eb: draft23:25 khớp plan/SHA/58,784375≤60; run23:26 blocked_pricing_changed,0POST, không retry/GET. Queue lead23:30 pricing pin mới → exporter4c693cd → voice2f76c68/T570150d43a; đang review exporter CPU, không main merge.

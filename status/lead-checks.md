@@ -857,3 +857,4 @@
 T5.40 GO-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd
 - 10-24 23:27:19 T5.40 dừng 23:26:38 blocked_pricing_changed, 0 POST, 0đ (giá live c945b7e2… ≠ snapshot 7f6e79cb…). Lead thu hồi GO; mở băng main.
 T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b865dd
+- 10-24 23:35 cron: A06 rút; gộp QA 5a12711 (review tải, P2 harness → voice). brain pricing pin canonical, voice fix harness, frontend Q6 app, qa T5.70 prep.

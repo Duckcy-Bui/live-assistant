@@ -14,6 +14,14 @@ Cập nhật: 2026-10-24T23:12:13+07:00 — Codex đã hoàn tất mục3–4 c�
 - **Bước tiếp theo:** chờ la-lead review/gộp; có thể pick review bổ sung2f0926a5 sauadd461f9. Sáng owner thử lại30câu cáp mới theo slotlead với frontend6f08bc8c và diagnostics74de9c65; không tự tái chạy từ handoff. Mọi runGPU/API mới cần GO mới.
 - Lệnh test CPU candidate W19: `cd /home/duckcy/work/live-assistant/.worktrees/la-voice-cap-lydo && CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider -m 'not gpu' server/voice/tests`. Candidate tải: cùng python, `server/voice/tests/test_tai_stt_chung.py server/voice/tests/test_stt_khoa_chung.py`. Các run đã PASS, không cần tự lặp khi chưa đổi mã.
 
+## Đang làm Q6 candidate — 2026-10-24T23:33:41+07:00
+
+Lead23:19 giao tuỳ chọn ghi âm bài thử cáp cục bộ, chờ ownerQ6 mới dùng. Nhánh/worktree `la-voice-cap-audio` từmain `d442e210`, chưa commit ở mốc này. Main đang đóng băng trêna869f72 theo lead23:20, không yêu cầu gộp. Lead23:22 đồng ý hello.record_test + profile.case_id, frontend được giao điểm nối23:30; contract ACKready optional đã gửi.
+
+Code trongserver/voice: configenabled/owner_q6_approvedfalse mặcđịnh, directorytrốngkhôngIO; storeWAVPCM16mono16k+metadatachỉmã/hash, folder700/file600/O_EXCL/nofollowsymlink/hardlink; hạnN1..7ngày gắntrongtên, cleanupstartup/60slúcserverbật, khôngservice/timerhệthống. Chỉhello true+caseW01..W30+2cờ+storeready ghi, contextghimspeech_start; tốiđa30câu/connection120s/câu. Replayinventorymặcđịnhkhôngmodel; analyzecầnQ6+slotGPU, pinprompt/settings, khôngtranscript, xoámỗicâuthànhcông. ĐangkiểmcancelIO/ACK. Chưa âmowner/GPU/API/A06/bậtcờ.
+
+CảsuitevoiceCPUđã596PASS/4deselected127,90s trênbảntrước6caACK; ACK6ca+nhómnew42PASS0,32s. Sauđósiếtcancelopen vàthêm2testdrainFD, đangchạytargeted. Bước kế: chốtCPU,commit, gửibrainreview+hashcontract chofrontend; khôngđềnghịgộptrongfreeze. Test: `CUDA_VISIBLE_DEVICES= /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider server/voice/tests/test_cap_audio.py server/voice/tests/test_cap_audio_session.py server/voice/tests/test_usb_stt.py` trongworktreecandidate.
+
 ## 0. Đọc trước khi làm
 - Vai trò: la-voice (server/voice/: STT faster-whisper, VAD Silero, TTS VieNeu/shop/Piper, textnorm, spike, test voice). Đọc AGENTS.md, PROJECT-RULES.md, PLAN.md, TEAM-PLAN.md, TASKS.md ở cây chính.
 - Worktree code: `/home/duckcy/work/live-assistant/.worktrees/la-voice`, nhánh `la-voice`, HEAD **6948d3e** (= main 1643f80 + 180467a hook đo + 6b49a59 replay + 5652744 T5.90 + 6948d3e doc ứng viên; GỘP SAU buổi G2 bù, theo thứ tự).
