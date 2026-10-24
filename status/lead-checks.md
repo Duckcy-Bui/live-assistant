@@ -768,3 +768,4 @@
 - 10-24 10:46 brain RunBudget f39738e (123 JVM) → brain dùng máy chạy androidTest ledger 7 ca; frontend ghép vào cand; qa review.
 - 10-24 10:46 po docs L-61 ac13f66 gộp main (nhãn 2 chế độ, riêng tư cáp, A4 WER chấm chế độ cáp 30 câu).
 - 10-24 10:47 brain androidTest ledger f39738e trên A06 7/7 PASS (migration v1→v2 giữ unknown/cap, race 2 helper run 300 + reopen); gỡ APK test; trả máy 10:47:10. Wrapper parser báo nhầm (thiếu chuỗi failures=0), raw OK.
+- 10-24 10:48 chủ dự án rút A06. Lead duyệt thiết kế STT cáp 16707dc (cổng 8771, token run-as, NSC cleartext 127.0.0.1, hook tắt mặc định).
