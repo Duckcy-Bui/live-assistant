@@ -907,3 +907,12 @@ T5.70 REVOKE-SHA256: 895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7f
 - 10-25 02:24 gộp report T5.70 run2 06afdbd. Chốt run3: đủ 69 lượt lại từ đầu, trần 939/arm 1878/run, provider_error từng lượt (dừng ở lỗi thứ 3).
 - 10-25 02:25 cron: A06 rút; brain sửa chính sách provider_error.
 - 10-25 02:35 cron: A06 rút; QA P2 warmup provider_error mở thêm 1 call → brain sửa.
+- 10-25 02:45 main b8dcf08: provider policy e856425/ad63263 + QA e58b836/38e4d86 + voice cd629c6 (brain 705/tests 800/voice 630). MAIN ĐÓNG BĂNG cho T5.70 run3.
+- 10-25 02:45 cron (freeze, không commit): A06 rút; brain lập plan run3.
+- 10-25 02:49:42 lead ký GO T5.70 run3 (QA ĐẠT; HEAD b8dcf08; cap 939/arm 1878/run; hedge OFF; provider_error dừng ở 3; ngày 25 đã dùng 137,09đ). GPU slot tới 04:15.
+T5.70 GO-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1
+- 10-25 02:55 cron (freeze): T5.70 run3 đang chạy; A06 rút.
+- 10-25 03:05 cron (freeze): T5.70 run3 03:05 = 41 DONE/1 FAILED/1 UNRUN, provider_error 2, shop ~336,70đ chưa settle.
+- 10-25 03:13:38 T5.70 run3 XONG: 58 scored DONE/1 FAILED (N05A)/1 UNRUN (L02B, prelude FAILED), warmup 1 + prelude 8, provider_error 2 (first_text_timeout), không retry. Ledger 425,39đ (A 211,09/B 214,30); lead đối soát độc lập 02:20:08 104,2056 → 03:13:24 117,2948 cents = 425,40đ (khớp). Thu hồi GO, nhả slot.
+T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1
+- 10-25 03:13 slot nhả, MAIN MỞ BĂNG. Tổng chi ngày 25: 16,93 + 120,16 + 425,39 = 562,48đ (A/B cả 3 lần 545,55đ ≤ 2.000).

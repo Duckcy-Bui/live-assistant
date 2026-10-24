@@ -385,3 +385,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead02:20 báo T5.70 lần2 đã xong, dừng sớm do provider chậm; tiền120,16đ khớp shop. Đây là số lead cung cấp, frontend không tự đo/đối soát trong lượt này và không suy thành nghiệmthu A/B đầy đủ.
 - Main MỞ BĂNG, hết HOLD GPU/key/API, thay chỉ thị02:12. Frontend chờ việc; chỉ ghi điều phối, không code/test/build/thiết bị/API/key/GPU/runtime mới. Mở băng không cấp GO hoặc slot mới, không tự dùng lại GO cũ.
+
+## 2026-10-25T02:49:48+07:00 — HOLD GPU/key/API cho T5.70 run3
+
+- Lead02:49 báo T5.70 run3 đang chạy. Không dùng GPU, không đọc/dùng key, không gọi API kể cả GET tới khi lead báo xong; không tự hết HOLD theo giờ. Chỉ thị mới thay trạng thái hết HOLD02:20.
+- Frontend chờ việc, chỉ ghi status/handoff; không code/test/build/probe/thiết bị/runtime. Tin02:49 không nêu thay đổi trạng thái gộp main; không tự suy main đóng băng. Không dùng lại GO/slot cũ.

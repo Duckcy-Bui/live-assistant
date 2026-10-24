@@ -638,3 +638,9 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 - 2026-10-25T02:39:07+07:00 DONE recheck ad632635+e856425 ĐẠT source/CPU:8probe nguyên e58b836 SHA cb7bc611 PASS2,82s; finalfocused72PASS48sub23,92s; audit[] cả2. P2mồi ACK/mấtkết nối đãkhép (chỉ1call),cổngchung trước/sauselect/checkpoint/callback giữdrain/usage/settle. Report phụlục bench/T5.70-PROVIDER-POLICY-REVIEW.md+fix-review evidence. ChưaGO/API/GPU/key;khônggộpmain/peer;chờleadghépHEAD/planGOmới. Voice cd629c66 peer riêng khôngcộngsố.
 
 - 2026-10-25T02:39:23+07:00 Hash cuối đãgitrevparse 38e4d86436860951c0e09f8ce3bf4ef841f78539 (cha e58b836), đãgửi lead/brain quaHerdr. Owntracked sạch; .b/.scratch/.t/.tmpgiữ;checkoutspeer khôngđổi. KhôngtaskQAđangchạy. Chờheadfreeze/planGOmới hoặcviệcđượcgiao,khôngtựretry/API/GPU.
+
+- 2026-10-25T02:48:42+07:00 START GO nháp run3 crosscheck trên b8dcf081 freeze,plan3202356c/GO8191b8b8;source/artifact/ledgerRO,khôngGET/key/API/GPU. Cap939/1878,policyprovider3turnghim,26historySHA/paths mới.
+
+- 2026-10-25T02:50:25+07:00 DONE GO run3 crosscheck ĐẠT lúc02:49:26 b8dcf081;plan3202356c/GO8191b8b8/rawf6857e61/binding5f20050b/417pins/rebuild69;cap939arm1878run/provider3turnpolicyghim. LedgerRO137,083375/headroom19862,916625/reservedall0;26historySHAkhớp,paths mới absent. Đãbáolead quaHerdr;lead02:49 run đangchạy HOLD GPU/key/API. Report bench/T5.70-GO-CROSSCHECK-RUN3-20261025.md+checker/evidence. Chỉghi docs sauHOLD,khôngrerunchecker/khôngGET/key/API/GPU/slot.
+
+- 2026-10-25T02:50:36+07:00 Hash cuối GOcrosscheck run3 12f7ff77a96511a824215eaf694322feb1001e6f (git rev-parse), đãgửi lead/brain. Owntracked sạch,khôngtácvụQAđangchạy;giữ .b/.scratch/.t/.tmp. HOLD GPU/key/API đếnleadbáoxong;khôngtựGET/retry/cleanupslot.
