@@ -1,0 +1,55 @@
+{
+  "pin": "e724a9241bb4f731d27f3532d098c49b126fe948",
+  "scope": "JVM offline, fake loopback HTTP server, ephemeral ports; no ADB/GPU/Shop/key",
+  "suites": [
+    {
+      "suite": "vn.live.assistant.brain.WsHandshakeReviewProbe",
+      "tests": 13,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.054",
+      "xml_sha256": "29a176925843a18a8966a5c15553ca4c6ec090233d90f9bf2cf5d52f8fc99439",
+      "failed_cases": [
+        "handshakeContract[missing_upgrade]",
+        "handshakeContract[wrong_upgrade]",
+        "handshakeContract[missing_connection]",
+        "handshakeContract[wrong_connection]",
+        "handshakeContract[unsolicited_extension]",
+        "handshakeContract[unsolicited_protocol]",
+        "handshakeContract[malformed_status]",
+        "handshakeContract[duplicate_accept]"
+      ]
+    },
+    {
+      "suite": "vn.live.assistant.brain.WsNonceReviewProbe",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.008",
+      "xml_sha256": "e44bb457eace57f9b2349a054c29b293668642d9af9c651dfdea684f3749f788",
+      "failed_cases": []
+    },
+    {
+      "suite": "vn.live.assistant.giong.KetNoiWsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": "0.068",
+      "xml_sha256": "265b607f80f11ece10146ba42e72bd65d7bf4cf2ea02538c8381102e746575b2",
+      "failed_cases": []
+    }
+  ],
+  "total": {
+    "tests": 19,
+    "failures": 8,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gradle_exit": 1,
+  "elapsed_build": "15s",
+  "expected_failure_note": "Negative contract probes fail because invalid handshakes accepted; not product PASS",
+  "probe_sha256": "4492c10d806acba3740612edd77e32ecd9d13375974d660b182a0870d6a0c7c4"
+}
