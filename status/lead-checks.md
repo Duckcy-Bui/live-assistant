@@ -869,3 +869,4 @@ T5.40 REVOKE-SHA256: 0051ab50a6600fc8f5e013b5c618133d6465ebcb097dc23543adfb65e4b
 T5.40 GO-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d
 - 10-25 00:13:49 T5.40 25/10 xong: 3 POST HTTP200, cache read lần 2/3 = 2556/2531 token, TTFT 2,99/2,57/2,41 s; runner dừng blocked_finalization (ValueError pha usage +30 s; cổng shop_excess +0 thấy 17,888đ). Lead đối soát độc lập: usage 21:43:33 = 99,9874 cents → 00:13:29 = 100,5084 cents ⇒ 16,9325đ vs ledger 16,9284375đ (lệch 0,024%) — KHỚP. Mở băng main, hết HOLD key.
 T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbede8e8d
+- 10-25 00:14 T5.40: shop usage +0 = 100,5378 cents rồi 00:13 = 100,5084 (giảm 0,9555đ) → ValueError usage_decreased ở +30. Lead chốt: giảm là hiệu chỉnh shop, tiếp settle; headroom dùng max_seen; đối soát dùng final; giảm dưới baseline mới chặn.
