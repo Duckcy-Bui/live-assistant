@@ -297,3 +297,4 @@
 - 12:27 a4-xemanh 6707291 (trên 88ad6a3): khop_thu_hai/gan_thu_hai/gap/hoa (8 chữ số) + hiệu chỉnh 0đ HieuChinhA4. Unit 272/0, lint 0/9, app sha256 24d8865e…4570. Main-int 199b48a; R8 8cb7794 commit 49b7c02 (r8-kiemke).
 - 12:32 QA ĐẠT 6707291 source/JVM (report 1c4a5cf). Chờ lead ghim ngưỡng + slot A06 hiệu chỉnh 0đ.
 - 12:43 la-android-main-a4 956f933 = main 53d1e9a + pick -x 3058e11(d1820e2) da13931(97bf73a) 88ad6a3 6707291; unit 272/0, lint 0/9, APK 24d8865e… khớp.
+- 13:15 la-android-a4-moc dba1bcc (từ main c9bf286): log moc/nghe_lai/yeu_cau/gui_ms cho ≤6 s. Unit 274/0, lint 0/9, app sha256 723a1c8f…420d. Offline, không đụng A06 (lead giữ máy từ 13:09).
