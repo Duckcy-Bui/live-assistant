@@ -133,18 +133,10 @@ object PhienChung {
                 ledger = ledger, hoSo = hoSo, gia = CauHinhTraLoi.GIA_HAIKU_55,
                 maPhien = { "a3-" + UUID.randomUUID().toString().take(8) },
                 layKhung = {
-                    // MỘT snapshot khung (jpeg + mốc chụp + seq) cho cả ảnh gửi và nhật ký. A4: so mốc chụp với mốc màn
-                    // xem ảnh đã vẽ ảnh hiện tại; khung_sau_doi_anh_ms < 0 = khung chụp trước khi ảnh mới được vẽ (cũ).
+                    // MỘT snapshot khung (jpeg + mốc chụp + seq) cho cả ảnh gửi và nhật ký; A4: BangChungKhung.
                     val k = if (_tt.value.dangXem) ChupManHinhService.khungHienTai() else null
-                    val a = vn.live.assistant.xemanh.TrangThaiXemAnh.hien          // đọc MỘT lần: ảnh + mốc đã vẽ
-                    val ca = a?.ca
-                    val daVe = a?.daVeLuc
-                    val bay = SystemClock.elapsedRealtime()
-                    KhungGui(k?.jpeg, "seq=${k?.seq ?: "-"} ca=${ca?.id ?: "-"} anh=${ca?.anh ?: "-"} " +
-                        "khung_tuoi_ms=${k?.let { bay - it.chupLuc } ?: "-"} " +
-                        "khung_sau_doi_anh_ms=${if (k != null && ca != null && daVe != null) k.chupLuc - daVe else "-"}" +
-                        // lead 12:10: bằng chứng pixel, chỉ số (SoAnh 320×180)
-                        (if (k != null && ca != null) " " + (vn.live.assistant.xemanh.SoKhungAndroid.moTa(app, k.jpeg, ca.anh) ?: "khop_anh=-") else ""))
+                    KhungGui(k?.jpeg, vn.live.assistant.xemanh.BangChungKhung.moTa(k, vn.live.assistant.xemanh.TrangThaiXemAnh.hien,
+                        SystemClock.elapsedRealtime()) { jpeg, anh -> vn.live.assistant.xemanh.SoKhungAndroid.moTa(app, jpeg, anh) })
                 },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
                 bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },

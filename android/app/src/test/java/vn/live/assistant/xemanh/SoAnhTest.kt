@@ -22,9 +22,16 @@ class SoAnhTest {
         assertArrayEquals(intArrayOf(0, 478, 576, 802), SoAnh.vungAnh(576, 1280, 1280, 720))    // khung dọc
     }
 
-    @Test fun ganNhatChonAnhKhopCaoNhat() {
+    @Test fun xepHangGanNhatThuHaiGapVaHoa() {
         val k = FloatArray(10) { 0.1f }
-        val mau = mapOf("a" to FloatArray(10) { 0.1f }, "b" to FloatArray(10) { 0.9f })
-        assertEquals("a" to 1.0, SoAnh.ganNhat(k, mau))
+        val mau = mapOf("c" to FloatArray(10) { if (it < 3) 0.9f else 0.1f }, "a" to FloatArray(10) { 0.1f },
+                        "b" to FloatArray(10) { if (it < 1) 0.9f else 0.1f })
+        val x = SoAnh.xepHang(k, mau)
+        assertEquals(listOf("a", "b"), listOf(x.gan, x.thuHai))
+        assertEquals(1.0, x.khopGan, 0.0); assertEquals(0.9, x.khopThuHai, 1e-12); assertEquals(0.1, x.gap, 1e-12)
+        assertEquals(false, x.hoa)
+        // hoà (QA 6fdf33b): cùng số điểm lệch → hoa, gap 0, chọn theo tên để cố định, không phụ thuộc thứ tự map
+        val h = SoAnh.xepHang(k, mapOf("y" to FloatArray(10) { 0.1f }, "x" to FloatArray(10) { 0.1f }))
+        assertEquals(listOf("x", "y", true), listOf(h.gan, h.thuHai, h.hoa)); assertEquals(0.0, h.gap, 0.0)
     }
 }

@@ -18,13 +18,17 @@ object SoAnh {
         (0.299f * ((p shr 16) and 255) + 0.587f * ((p shr 8) and 255) + 0.114f * (p and 255)) / 255f
     }
 
-    /** 1 − tỉ lệ điểm có |a − b| > [nguong]. 1 = không điểm nào lệch rõ. */
-    fun khop(a: FloatArray, b: FloatArray, nguong: Float = NGUONG_LECH): Double {
+    /** Số điểm có |a − b| > [nguong]. */
+    fun soLech(a: FloatArray, b: FloatArray, nguong: Float = NGUONG_LECH): Int {
         require(a.size == b.size && a.isNotEmpty())
         var lech = 0
         for (i in a.indices) if (abs(a[i] - b[i]) > nguong) lech++
-        return 1.0 - lech.toDouble() / a.size
+        return lech
     }
+
+    /** 1 − tỉ lệ điểm có |a − b| > [nguong]. 1 = không điểm nào lệch rõ. */
+    fun khop(a: FloatArray, b: FloatArray, nguong: Float = NGUONG_LECH): Double =
+        1.0 - soLech(a, b, nguong).toDouble() / a.size
 
     /** Vùng ảnh [rongAnh]×[caoAnh] khi vẽ FIT_CENTER trong khung [rongKhung]×[caoKhung]: (trái, trên, phải, dưới). */
     fun vungAnh(rongKhung: Int, caoKhung: Int, rongAnh: Int, caoAnh: Int): IntArray {
@@ -34,7 +38,18 @@ object SoAnh {
         return intArrayOf(l, t, l + w, t + h)
     }
 
-    /** Ảnh có độ khớp cao nhất trong [mau] (tên → vector) với [khung], kèm độ khớp đó. */
-    fun ganNhat(khung: FloatArray, mau: Map<String, FloatArray>): Pair<String, Double> =
-        mau.map { (ten, v) -> ten to khop(khung, v) }.maxByOrNull { it.second }!!
+    /** Ảnh gần nhất và thứ hai trong bộ mẫu (QA 6fdf33b, lead 12:23). Đếm điểm lệch nên hoà là so số nguyên, không so số thực. */
+    class XepHang(val gan: String, val lechGan: Int, val thuHai: String, val lechThuHai: Int, val tong: Int) {
+        val khopGan: Double get() = 1.0 - lechGan.toDouble() / tong
+        val khopThuHai: Double get() = 1.0 - lechThuHai.toDouble() / tong
+        val gap: Double get() = (lechThuHai - lechGan).toDouble() / tong
+        val hoa: Boolean get() = lechGan == lechThuHai
+    }
+
+    /** Xếp [mau] (tên → vector, ≥ 2 ảnh) theo số điểm lệch với [khung] tăng dần, cùng số lệch thì theo tên để kết quả cố định. */
+    fun xepHang(khung: FloatArray, mau: Map<String, FloatArray>): XepHang {
+        require(mau.size >= 2)
+        val x = mau.map { (ten, v) -> ten to soLech(khung, v) }.sortedWith(compareBy({ it.second }, { it.first }))
+        return XepHang(x[0].first, x[0].second, x[1].first, x[1].second, khung.size)
+    }
 }

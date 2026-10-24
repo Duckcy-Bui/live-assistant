@@ -4,6 +4,8 @@ import android.app.Activity
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
+import android.os.Handler
+import android.os.HandlerThread
 import android.os.SystemClock
 import android.util.Log
 import android.view.Choreographer
@@ -13,6 +15,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.ImageView
+import vn.live.assistant.chup.ChupManHinhService
 
 /** Ảnh A4 đang hiện + mốc đã vẽ (null = đã gắn ảnh nhưng chưa qua khung vẽ), BẤT BIẾN, đổi bằng một tham chiếu. */
 class AnhDangHien(val ca: Ca, val daVeLuc: Long?)
@@ -32,10 +35,14 @@ object TrangThaiXemAnh {
  * án/mã câu. Task riêng (taskAffinity) với biểu tượng "Ảnh mẫu A4", nên trong hộp chia sẻ Android chọn "Một ứng dụng"
  * là chọn đúng màn này, không lẫn màn chính Live Assistant. Ngang + toàn màn hình (ảnh 1280×720 vào khung chụp
  * 1280×576 thay vì ~576×324 ở màn dọc). Chạm 1/3 phải: câu sau; 1/3 trái: câu trước. Ảnh lệch SHA ghim thì không hiện.
+ * Hiệu chỉnh 0đ (HieuChinhA4, lead 12:23): giữ ≥ 0,8 s ở 1/3 giữa để bật/tắt, hoặc mở bằng extra `hieu_chinh=true`; không
+ * hiện gì thêm trên màn (mọi chữ/biểu tượng sẽ lọt vào khung chụp), trạng thái chỉ ở nhật ký "hieu_chinh bat|tat".
  */
 class XemAnhActivity : Activity() {
     private lateinit var anh: ImageView
     private var chiSo = 0
+    private var hieuChinh = false
+    private var luongHc: HandlerThread? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +57,7 @@ class XemAnhActivity : Activity() {
                     when {
                         e.x > v.width * 2 / 3f -> hien(chiSo + 1)
                         e.x < v.width / 3f -> hien(chiSo - 1)
+                        e.eventTime - e.downTime >= GIU_MS -> datHieuChinh(!hieuChinh)
                     }
                     v.performClick()
                 }
@@ -58,7 +66,43 @@ class XemAnhActivity : Activity() {
         }
         setContentView(anh)
         chiSo = savedInstanceState?.getInt(K_CHI_SO) ?: 0
+        hieuChinh = savedInstanceState?.getBoolean(K_HIEU_CHINH) ?: intent.getBooleanExtra(K_HIEU_CHINH, false)
         hien(chiSo)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (hieuChinh) chayHieuChinh()
+    }
+
+    override fun onStop() {
+        dungHieuChinh()
+        super.onStop()
+    }
+
+    private fun datHieuChinh(bat: Boolean) {
+        hieuChinh = bat
+        Log.i(TAG, "hieu_chinh ${if (bat) "bat" else "tat"}")
+        if (bat) chayHieuChinh() else dungHieuChinh()
+    }
+
+    /** Luồng nền ~1 s/nhịp: đọc khung + ảnh đang hiện, so pixel, ghi nhật ký. Không gọi brain/ShopAIKey. */
+    private fun chayHieuChinh() {
+        if (luongHc != null) return
+        val ung = applicationContext
+        val hc = HieuChinhA4(ChupManHinhService::khungHienTai, { TrangThaiXemAnh.hien }, SystemClock::elapsedRealtime,
+            { jpeg, anh -> SoKhungAndroid.moTa(ung, jpeg, anh) }) { Log.i(TAG, it) }
+        val t = HandlerThread("la-a4-hieu-chinh").apply { start() }
+        luongHc = t
+        val h = Handler(t.looper)
+        h.post(object : Runnable {
+            override fun run() { hc.lan(); h.postDelayed(this, NHIP_MS) }
+        })
+    }
+
+    private fun dungHieuChinh() {
+        luongHc?.quitSafely()
+        luongHc = null
     }
 
     override fun onResume() {
@@ -72,6 +116,7 @@ class XemAnhActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(K_CHI_SO, chiSo)
+        outState.putBoolean(K_HIEU_CHINH, hieuChinh)
     }
 
     override fun onDestroy() {
@@ -113,5 +158,8 @@ class XemAnhActivity : Activity() {
     companion object {
         private const val TAG = "LA-A3"
         private const val K_CHI_SO = "chi_so"
+        private const val K_HIEU_CHINH = "hieu_chinh"
+        private const val GIU_MS = 800L
+        private const val NHIP_MS = 1000L
     }
 }

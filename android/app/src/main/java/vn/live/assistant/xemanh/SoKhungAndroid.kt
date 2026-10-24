@@ -26,7 +26,8 @@ object SoKhungAndroid {
     /** Giải mã sẵn 14 ảnh mẫu (gọi ở luồng nền khi mở màn xem ảnh) để lượt hỏi đầu không chịu thêm thời gian giải mã. */
     fun namTruoc(ctx: Context) { runCatching { mau(ctx) } }
 
-    /** "khop_anh=… gan_nhat=… khop_gan_nhat=…" cho khung [jpeg] so với ảnh [anh] đang hiện, hoặc null nếu không so được. */
+    /** "khop_anh=… gan_nhat=… khop_gan_nhat=… gan_thu_hai=… khop_thu_hai=… gap=… hoa=0|1" (8 chữ số) cho khung [jpeg] so với
+     *  ảnh [anh] đang hiện, hoặc null nếu không so được. Ngưỡng/cổng do QA + lead chốt, app chỉ ghi số. */
     fun moTa(ctx: Context, jpeg: ByteArray, anh: String): String? = runCatching {
         val m = mau(ctx)
         val dich = m[anh] ?: return null
@@ -36,7 +37,8 @@ object SoKhungAndroid {
         val cat = Bitmap.createBitmap(k, l, t, r - l, b - t)
         val v = xam320(cat)
         if (cat !== k) cat.recycle(); k.recycle()
-        val (gan, kg) = SoAnh.ganNhat(v, m)
-        "khop_anh=%.5f gan_nhat=%s khop_gan_nhat=%.5f".format(java.util.Locale.ROOT, SoAnh.khop(v, dich), gan, kg)
+        val x = SoAnh.xepHang(v, m)
+        "khop_anh=%.8f gan_nhat=%s khop_gan_nhat=%.8f gan_thu_hai=%s khop_thu_hai=%.8f gap=%.8f hoa=%d".format(
+            java.util.Locale.ROOT, SoAnh.khop(v, dich), x.gan, x.khopGan, x.thuHai, x.khopThuHai, x.gap, if (x.hoa) 1 else 0)
     }.getOrNull()
 }
