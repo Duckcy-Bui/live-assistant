@@ -185,7 +185,8 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_live_cli_closed_before_plan_key_or_network(self):
         from server.brain import probe_t540
-        with patch.object(probe_t540,'build_plan',side_effect=AssertionError('plan')), \
+        with patch.object(probe_t540.guards,'LIVE_PROBE_ENABLED',False), \
+             patch.object(probe_t540,'build_plan',side_effect=AssertionError('plan')), \
              patch('sys.argv',['probe','--run']),self.assertRaisesRegex(SystemExit,'live_probe_closed'):
             probe_t540.main()
 

@@ -10,7 +10,9 @@ from .t570_plan import source_code_pins
 
 SHARED_SLOT = 'data/api-run-slot.json'
 SETTLE_S = [0, 30, 120]
-LIVE_PROBE_ENABLED = False
+# Lead 24/10 22:53: cho phép đường CLI; mỗi run vẫn cần GO JSON + SHA đã công bố.
+# Cờ này KHÔNG cấp GO, không bỏ guard giá/quỹ/slot hoặc quyền chạy của lead.
+LIVE_PROBE_ENABLED = True
 
 
 def code_pins():

@@ -103,6 +103,30 @@ class GoTests(unittest.IsolatedAsyncioTestCase):
                 await probe.execute(self.plan,self.images,self.cfg,go_ref='just text',
                     expected_plan=self.plan['plan_sha256'],max_run_vnd=60)
 
+    async def test_enabled_nonmock_rejects_invalid_go_before_ledger_key_or_http(self):
+        self.assertIs(guards.LIVE_PROBE_ENABLED, True)
+        for case in ('missing', 'unpublished', 'revoked', 'changed', 'wrong_plan', 'wrong_day', 'cap61'):
+            approval = self.grant(**({'plan_sha256': '0'*64} if case == 'wrong_plan' else
+                {'day': '2000-01-01'} if case == 'wrong_day' else
+                {'max_run_vnd': '61'} if case == 'cap61' else {}))
+            publication = approval.main_root/'status/lead-checks.md'
+            if case == 'missing': approval.path.unlink()
+            if case == 'unpublished': publication.write_text('')
+            if case == 'revoked': publication.write_text(publication.read_text()+'T5.40 REVOKE-SHA256: '+approval.sha256+'\n')
+            if case == 'changed': approval.path.write_bytes(approval.path.read_bytes()+b' ')
+            cfg = replace(self.cfg, main_root=approval.main_root)
+            with self.subTest(case=case), \
+                 patch.object(probe, 'BudgetLedger', side_effect=AssertionError('ledger before GO')), \
+                 patch.object(probe, 'PinnedKey', side_effect=AssertionError('key before GO')), \
+                 patch.object(probe.httpx, 'AsyncClient', side_effect=AssertionError('HTTP before GO')):
+                with self.assertRaises(ValueError):
+                    await probe.execute(self.plan, self.images, cfg,
+                        go_ref='OFFLINE-NOT-GO', expected_plan=self.plan['plan_sha256'],
+                        max_run_vnd=60, approval=approval, clean_before=True,
+                        fence=self.root/'fence', output=self.root/'result.json', slot_path=self.root/'api-slot')
+            self.assertFalse((self.root/'fence').exists())
+            self.assertFalse((self.root/'api-slot').exists())
+
     async def test_cleanup_close_failure_holds_slot_and_records_no_success(self):
         with patch.object(probe.BrainEngine,'aclose',side_effect=RuntimeError('fixture private')):
             result=await self.run_probe(Shop())
@@ -153,17 +177,19 @@ class GoTests(unittest.IsolatedAsyncioTestCase):
 
 class CliTests(unittest.TestCase):
     def test_cli_closed_even_with_go_file(self):
-        with patch.object(probe,'build_plan',side_effect=AssertionError('plan/key/network')):
+        with patch.object(guards,'LIVE_PROBE_ENABLED',False), \
+             patch.object(probe,'build_plan',side_effect=AssertionError('plan/key/network')):
             with self.assertRaisesRegex(SystemExit,'live_probe_closed'):
                 probe.main(['--run','--go-file','fixture.json','--go-sha256','a'*64,'--clean-before'])
 
-    def test_future_enabled_cli_needs_file_hash_and_cleanup_ack(self):
-        with patch.object(guards,'LIVE_PROBE_ENABLED',True),patch.object(probe,'build_plan',side_effect=AssertionError('plan/key/network')):
+    def test_enabled_cli_needs_file_hash_and_cleanup_ack(self):
+        self.assertIs(guards.LIVE_PROBE_ENABLED,True)
+        with patch.object(probe,'build_plan',side_effect=AssertionError('plan/key/network')):
             for extra in ([],['--go-ref','not authorization'],['--go-file','f','--go-sha256','a'*64]):
                 with self.subTest(extra=extra),self.assertRaisesRegex(SystemExit,'GO_file_hash_and_clean_before_required'):
                     probe.main(['--run',*extra])
 
-    def test_future_enabled_cli_binds_file_hash_plan_cap_and_cleanup_flag(self):
+    def test_enabled_cli_binds_file_hash_plan_cap_and_cleanup_flag(self):
         import tempfile
         from types import SimpleNamespace
         from unittest.mock import AsyncMock
@@ -179,8 +205,7 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(kw['max_run_vnd'],'60')
                 self.assertTrue(kw['clean_before'])
                 return dict(state='fixture-not-run',post_count=0,slot_released=False)
-            with patch.object(guards,'LIVE_PROBE_ENABLED',True), \
-                 patch.object(probe,'build_plan',return_value=({}, {}, SimpleNamespace(main_root=root))), \
+            with patch.object(probe,'build_plan',return_value=({}, {}, SimpleNamespace(main_root=root))), \
                  patch.object(probe,'execute',side_effect=fake_execute):
                 probe.main(['--run','--go-file',str(path),'--go-sha256','b'*64,'--expected-plan','a'*64,
                             '--max-run-vnd','60','--go-ref','fixture','--clean-before',
