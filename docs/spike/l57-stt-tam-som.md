@@ -55,6 +55,7 @@ Mẫu này nhỏ (11 lượt, 2,7 phút, buổi đọc câu). Hội thoại tự
 ## 4. Off-equivalence (tắt cờ)
 
 - Toàn bộ `server/voice/tests -m 'not gpu'` trên nhánh này: **512 passed**, gồm các test T5.68 / L-17 / L-22 cũ, không sửa test nào.
+- Bản sửa review QA (P2: huỷ task cha, giá trị cờ sai) có thêm 10 test; toàn bộ voice 531 passed.
 - `test_stt_hint.py`:
   - **VAD:** trên 3 dạng luồng, sự kiện khi bật cờ, sau khi bỏ `speech_hint`, **bằng đúng** sự kiện khi tắt cờ (cả loại lẫn mốc thời gian). Tắt cờ thì không có `speech_hint` nào.
   - **Phiên:** tắt cờ thì không có trường `stt_hint_used`, `stt_source` và số lần Whisper như cũ.
@@ -72,8 +73,22 @@ Tất cả trong `test_stt_hint.py`, dùng VAD Silero thật và Whisper giả:
 | `test_bat_co_chot_bang_phim_giua_hint_va_pause_dung_hint` | Enter giữa hint và pause: `stt_source = hint`, Whisper 1 lần |
 | `test_bat_co_ban_tam_toi_brain_som_hon` | thời gian thực: `transcript_preview` sớm hơn 120–320 ms |
 
-## 6. Đề nghị
+## 6. Đo GPU (la-lead GO 11:58, 0đ)
 
-1. **Giữ mặc định tắt.** Khi lead có slot GPU (0đ, không API): đo trên fixture hoặc trace hội thoại với `stt_hint_ms = 250`, so số lần chạy phí và thời gian chờ STT kế tiếp.
+Harness một tiến trình, không mở cổng. Whisper large-v3-turbo thật (beam 5, prompt hồ sơ Chung). VAD Silero và `VoiceSession` thật (7a9a23c). Brain và TTS giả. Âm `tests/fixtures/tts` đưa theo thời gian thực. Config đọc từ `config/config.toml`, chỉ đổi `stt_hint_ms` trong RAM. GPU 2180 MiB. Dùng máy 11:59:48–12:16:06; sau khi tắt, GPU về 12 MiB.
+
+| Bài | Tắt (0) | Bật (250) | Lợi |
+|---|---|---|---|
+| A. 33 câu: hết tiếng → `transcript_preview` | p50 1073 / p90 1150 ms | p50 817 / p90 866 ms | theo cặp **p50 256 / p90 315 ms** (147–337, n 32) |
+| A. số lần Whisper | 34 | 43 | **+9 lần phí** (≈0,27 lần/câu, ngừng ngắn ở dấu phẩy) |
+| B. 12 câu: Enter sau 0,35 s im → `user.utterance` | p50 341 / p90 489 ms | p50 123 / p90 288 ms | p50 khoảng 218 ms; Whisper 12 → 13 |
+| C. hai câu, ngừng 0,15 / 0,3 / 0,6 s (6 cặp mỗi loại): số lần Whisper | 6 / 7 / 12 | 9 / 13 / 14 | phí +3 / +6 / +2 |
+
+- Cột "dùng hint" của bài A và C không đọc được: cửa sổ 1,5 s im ngắn hơn ngưỡng chốt 5 s, nên chưa có `user.utterance`. Số lần dùng lại được suy từ số lần Whisper; ở bài A, cả 32 cặp đo được đều có preview sớm hơn.
+- Giọng tổng hợp có nhiều chỗ ngừng ngắn ở dấu phẩy, nên tốn hơn trace G2 thật (1 lần phí trên 14).
+
+## 7. Đề nghị
+
+1. **Giữ mặc định tắt.** Lợi đo được là khoảng 200–300 ms cho bản tạm tới brain và cho Enter. Giá là khoảng 0,3 lần Whisper phí mỗi câu trên giọng tổng hợp (mục 6). Bật hay không do lead/PO quyết, sau khi xét tải GPU khi trang PC và điện thoại (đường cáp) cùng nghe.
 2. Brain tự quyết có dùng `user.transcript_preview` (sớm hơn `utterance_partial`) để soạn sẵn hay không, sau cờ của brain. Soạn sẵn sớm hơn đồng nghĩa nhiều bản soạn hơn và tốn tiền hơn (L-22 trần 20đ/lượt).
 3. Không gộp chung với A/B prompt T5.70. Nếu đo thì làm một nhánh riêng, để không lẫn hiệu ứng (theo mục 3 của STATUS).
