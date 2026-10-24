@@ -879,3 +879,4 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 00:46 cron: A06 rút; brain high-water exposure; qa review b75796c; voice/frontend/po rảnh.
 - 10-25 00:57 main f9dd9521: settle/exposure đơn điệu f9f8317/c1427d8/808bc49/c40092e + review voice 9c1c0b3/74ccf2e/c04cf34, QA 332d719/30e0e39; T5.70 giá/run_paths b75796c + QA 80fa0b9 (brain 657/tests 800/voice 615). Ghi chú: 1 lần brain suite có 1 FAIL không lặp lại (2 lần sau 642/642) — nghi test chập chờn, giao brain.
 - 10-25 00:58 cron: A06 rút; brain test chập chờn + T5.70 sẵn GO; còn lại rảnh.
+- 10-25 01:05 cron: A06 rút; brain T5.70 preflight/CLI; flake chưa tái hiện (ddc2af8).
