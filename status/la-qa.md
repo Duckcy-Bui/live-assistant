@@ -458,3 +458,5 @@
 - 2026-10-24T11:25:36+07:00 BLOCKED fullQA228bb39 M5scriptP2portoverride; report86397ca6eec841b3bcb4903c563e96db19684a8e. AppM1–4 ĐẠT256PASS/lint0error8warn/archive55s/APKfe9fd30f/7quyềnkhôngđổi. Script31ed61d khôngtrongappPin, adbgiaGo8770lọt; chờvoicehashfix, khôngADB/API/cài.
 
 - 2026-10-24T11:31:51+07:00 START kiểmfixscript8b9f4d0 choP2review86397ca; chỉadb/curlgiả khôngbindcổng/điệnthoại.
+
+- 2026-10-24T11:33:41+07:00 DONE cap228bb39+script8b9f4d0: M5khép8CPU PASS+probeoverride0adb, commit0d0a3a0ff473f06b1e137513c8b2de0c5fd64a79 phụlục86397ca. START toolA4theolead11:31, táidùngWER/compare/reader cósẵn, chỉCPUfake/khôngadbAPI.

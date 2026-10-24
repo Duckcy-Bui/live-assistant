@@ -452,3 +452,5 @@
 - 2026-10-24T11:30:17+07:00 START theo lead11:29 kiểm riêng P2-1 a3f807e trên nền7447c95; CPU/no listener, P2-2 chờ voice.
 
 - 2026-10-24T11:30:59+07:00 DONE P2-1 a3f807e ĐẠT CPU/khép. Hash review 01daab0686a67b3b4976577f28cb17d90768802b; server/brain/reviews/STT-HOOK-P1-REVIEW.md. 14PASS/0,27s (10owner+4độc lập): ValueError và task.cancel thật × stopper thường/lỗi; stop một lần, cờoff, poller kết thúc, hub_shutdown/server_stop, lỗi gốc truyền ra và khônglogchuỗibímậtgiả. P2-2 vẫn mở/chờvoice. Khônglistener/API/GPU/adb/token thật/mainmerge. Nhánh la-brain-review-stt-hook-p1, worktree cùng tên, nền a3f807e; khôngtestđangchạy.
+
+- 2026-10-24T11:32:32+07:00 START Ưu tiên lead11:32: review tool R8 e0349e4 offline, khôngadb/API. T5.70 đang đọc nguồn ở la-brain-t570-l57-status nền3c35b5a, chưa sửa/test; main đã có CLI gatedFalse +featureRAM isolation; cacheprobe còn thiếu slot/ngày/settle, sẽ báo sau R8. ChưaGO.

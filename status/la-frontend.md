@@ -283,3 +283,4 @@
 2026-10-24 11:13 la-frontend: L-61 app la-android-a3-cap 4aa1dfc (pick faf6525, ChonDuongNghe vào DieuPhien, nhãn đường); unit 255/0; đã báo lead + voice + qa.
 2026-10-24 11:20 la-frontend: a3-cap 228bb39 (pick fef3d6a khoá đích KetNoiWs); unit 256/0. Đã báo lead + voice + qa.
 2026-10-24 11:29 la-frontend: sửa P2-1 hook /stt la-frontend-usb-stt2 a3f807e (try/finally); app 190 pass, smoke 142/142. Đã báo lead + brain + voice (P2-2 phần voice). R8 kiểm kê đang dở (WIP 7d74d1e).
+2026-10-24 11:32 la-frontend: (B) R8 kiểm kê la-android-r8-kiemke e0349e4: 228bb39 ĐẠT (37 gọi, 0 ngoài danh sách). Đã báo lead + qa. Hook P2-1 a3f807e brain ĐẠT (01daab0); P2-2 chờ voice.
