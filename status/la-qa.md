@@ -470,3 +470,5 @@
 - 2026-10-24T11:56:20+07:00 Reviewviewerd18290a32a761ec386be4a781e3771aaeeb3086ebfe2:262PASS62s/lint0+9/14assetsmatch/7quyền/logsạch; BLOCKEDF1P2snapshotbyte-time(nonA06repro),F2P3postmốc. Frontendnhậnsửa. STARTc6ddb71cacheguardoffline; A4WIPxếpsau.
 
 - 2026-10-24T12:04:02+07:00 DONE c6ddb71 reviewe9cb59a94349012a017f6545c525188d5a3da9c8:60PASS59sub+5probe,cờoff/cap60/slotgiữĐẠToffline,chưaGOJSON/release/live. START7a9a23c→97bf73a→A4WIP.
+
+- 2026-10-24T12:11:58+07:00 BLOCKED L57 hint7a9a23c:40 scopedPASS,2QAFAIL (cancel cha chạy lạiSTT; hint âm34/40voiced); đãbáolead/voice. STARTdelta viewer97bf73a CPU archive/build, khôngADB/API/GPU.

@@ -666,3 +666,5 @@
 - 2026-10-24T12:05:06+07:00 — BẮT ĐẦU bổ sung frontend 12:01: ghi facts khung_sau_doi_anh_ms tính từ app đã vẽ, cùng snapshot seq đã gửi, dấu - chưa đủ; ghi300ms là đề xuất chờ lead, chưa đổi ngưỡng thành đã duyệt. Đồng bộ rubric/GO để không mô tả nhầm mốc cũ. Chỉ docs.
 
 - 2026-10-24T12:05:54+07:00 — XONG facts frontend 12:01: 640db526c08791bb45eee91596173d15dac40f90, android-a4-cases + GO-request (+4/−3). Theo97bf73a, cùng snapshot seq ảnh/log; khung_sau_doi_anh_ms tính từ app đã vẽ da_ve_ms, dấu - khi chưa vẽ, âm/thiếu chưa đủ. Giữ300ms là đề xuất chờ lead chốt, không tự suy app đã vẽ thành compositor/pixel đúng hoặc đạt setup. Kiểm15ca/têntrường/NFC/diff sạch; chỉ docs, không API/adb/test/GPU/A06. Đã báo lead cả640db52 và cap-guide7ea4aed; chưa gửi frontend đangquota tới12:10, nhờ lead chuyển khi phù hợp; chưa gửi owner.
+
+- 2026-10-24T12:11:46+07:00 — BẮT ĐẦU lead 12:10: chốt setup A4 cần cả khung_sau_doi_anh_ms≥300 và khop_anh đạt ngưỡng QA; sửa cases/GO, giữ ngưỡng khop_anh chờ QA, không tự chọn giá trị/thang đo. Chỉ docs, không API/A06/GPU/test.

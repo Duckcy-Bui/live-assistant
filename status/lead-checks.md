@@ -808,3 +808,4 @@
 - 10-24 12:02 watchdog: voice đo GPU nền (pid 515263, 2180 MiB, ~12:12); po → cập nhật hướng dẫn cáp.
 - 10-24 12:10 cron: A06 rút; frontend quota reset 12:10. main có cap-guide 7ea4aed, A4 640db52, QA c6ddb71 ĐẠT (e9cb59a). Chốt A4: ≥300 ms + khop_anh. voice → 2 P2 7a9a23c sau GPU; brain → GO JSON T5.40 offline.
 - 10-24 12:11 frontend: a3-cap 8cb7794 (APK 12ab4f2a… không đổi, +test brain), a4-xemanh da13931 (APK c94b9d13…). R8 trên 8cb7794 DAT_TINH_CON_MU, 0 ngoài danh sách, release 175205c3…. Chưa gộp android cap vào main (main có cap-noi.sh 8b9f4d0 mới hơn — gộp theo diff, không checkout cả thư mục).
+- 10-24 12:12 watchdog: voice chờ harness GPU (pid 515263) xong, fix 2 P2 7a9a23c đã có test (cũ 8F/2P). Không ai treo.
