@@ -1,0 +1,52 @@
+{
+  "state": "READY_SMOKE_ONLY",
+  "revision": "c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc",
+  "go_ref": "la-lead T5.70 readiness 2026-10-25 c85af5b",
+  "runtime": "/tmp/la-t570-ready-rjeuqqlr",
+  "pid": 795320,
+  "API_calls": 0,
+  "slot_released": false,
+  "GPU_after_exit": "UNVERIFIED",
+  "config_sha256": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+  "cancelled": false,
+  "checks": [
+    {
+      "arm": "A",
+      "ok": true,
+      "why": [],
+      "compute_pids": [
+        795320,
+        796340
+      ],
+      "allowed_pids": [
+        795320,
+        796340
+      ]
+    },
+    {
+      "arm": "B",
+      "ok": true,
+      "why": [],
+      "compute_pids": [
+        795320,
+        796340
+      ],
+      "allowed_pids": [
+        795320,
+        796340
+      ]
+    }
+  ],
+  "close": {
+    "stopped": true,
+    "supervisors": [
+      {
+        "stopped": true,
+        "process_exited": true,
+        "thread_stopped": true
+      }
+    ]
+  },
+  "socket_gone": true,
+  "denied_events": 0
+}

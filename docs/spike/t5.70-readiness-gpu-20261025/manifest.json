@@ -1,0 +1,29 @@
+{
+  "revision": "c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc",
+  "review": "fc0e9162549e48edbf040a968703b81999afa1ae",
+  "go_ref": "la-lead T5.70 readiness 2026-10-25 c85af5b",
+  "go_expires_at": "2026-10-25T01:50:00+07:00",
+  "shell_started_at": "2026-10-25T01:34:32+07:00",
+  "verified_clean_at": "2026-10-25T01:35:58+07:00",
+  "report_file_mtime": "2026-10-25T01:35:39.197591+07:00",
+  "startup_exit_code": 0,
+  "verify_exit_code": 0,
+  "worker_stdout": "vieneu worker sẵn sàng sau 12362 ms (pid 796340, lần khởi động 1)",
+  "worker_ready_ms": 12362,
+  "total_startup_ms": null,
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.voice.spike.t570_readiness_gpu --run-readiness --expected-revision c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc --go-ref 'la-lead T5.70 readiness 2026-10-25 c85af5b' --port 18770",
+    "PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.voice.spike.t570_readiness_gpu --verify-clean --expected-revision c85af5ba9fe5af1ed8e15de4fe1d253c14db97dc --go-ref 'la-lead T5.70 readiness 2026-10-25 c85af5b' --port 18770"
+  ],
+  "helper_sha256": "ddd0ba5b6e9e0549ca1241ce7cab4a317da132deaae63e77e6b4c60bbbfd619a",
+  "sha256": {
+    "gpu-after.txt": "fe64c320de6eeff01193a02cac76e31375a526a72a8c63dd10494498d6fd3672",
+    "report.json": "09c71a21b96540d38b4dbac29a35b57d3b0c49e23ed328cd9b58a56a993fde2f",
+    "verify-clean.json": "bbb6abe0296d7e3ef858788ef56c8a491dd23a3b02c3257d2844c7ec60a2bf2e"
+  },
+  "runtime_directory_mode": "0o700",
+  "runtime_report_mode": "0o600",
+  "socket_exists": false,
+  "worker_pidfile_exists": false,
+  "interpretation": "READY_SMOKE_ONLY plus post-process CLEAN; not 69-turn AB, latency, billing reconciliation, or API GO"
+}
