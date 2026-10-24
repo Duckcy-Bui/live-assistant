@@ -3,8 +3,9 @@
 Theo lead 11:21, pin app **`228bb3914fa4dae00649da91c7bc5418bcaed969`**,
 so bản A3 `2b40693533e6c082ae37b0ab51e865bfaedd4286` đã được QA kiểm.
 
-**App ĐẠT phần nguồn/APK/JVM; script cáp CHƯA ĐẠT do P2 đổi cổng qua env.**
-Không kết luận đạt toàn bộ năm mục trước khi có hash script sửa. Không cài máy,
+**ĐẠT cả năm mục trong phạm vi nguồn/APK/JVM và script giả**, khi dùng app
+`228bb39` cùng script sửa `8b9f4d0d2b05c8a04a302c379d69258ad15aca59`.
+P2 script ở bản gốc đã khép bằng kiểm CPU trong phụ lục cuối báo cáo. Không cài máy,
 không API/GET/key/GPU. Điện thoại đang rút; không lấy test giả làm thử cáp thật.
 
 ## 1–4. Đích mạng, NSC, quyền và build sạch
@@ -43,7 +44,7 @@ Các test KetNoiWs kiểm Host127/pathstt/token giả, public API không nhận 
 mask/unmask/close, handshake sai; unit đường nghe kiểm Dừng khi đang thử cáp và
 các chuyển trạng thái. Không chứng minh AudioRecord/Whisper-PC/cáp thật hoạt động.
 
-## 5. Script cap-noi.sh — P2 cần sửa
+## 5. Script cap-noi.sh — lịch sử P2 bản gốc (đã sửa ở phụ lục)
 
 **Script không có trong tree `228bb39`.** Rà bản ở
 `31ed61d1f6a4ad62914b9e8a7901820d1bfadecd` (main lúc rà đã có bản này).
@@ -71,6 +72,25 @@ ca âm. Không có token thật/giả nào được đọc trong lượt probe g
 
 [JSON review](results/ANDROID-A3-CAP-REVIEW.json) ghim archive/APK/XML/log,
 DEX caller, permissions/NSC và kết quả P2. Các tiến trình build/scan đã kết thúc.
-Chờ hash script sửa để kiểm riêng diff/probe và bổ sung kết luận; không cần build
-lại app nếu app pin không đổi. APK/runtime hoặc script đổi khác cần ghi đúng hash.
+Phụ lục bên dưới kiểm riêng hash script sửa; không build lại app vì app pin
+không đổi. APK/runtime hoặc script đổi khác cần ghi đúng hash.
 Slot cài và GO trả tiền vẫn do lead cấp.
+
+## Phụ lục 11:33 — khép M5 trên 8b9f4d0
+
+Pin script **`8b9f4d0d2b05c8a04a302c379d69258ad15aca59`**. Đã đọc toàn diff
+so bản gốc; không đổi APK/app pin. PORT cố định8771; override khác8771 thoát3
+trước adb, cả nối/gỡ; lệnh reverse dùng literal8771. Probe QA cũ chạy lại:
+mặc định chỉ remove8771; override8770/8772/not-a-port đều exit3, **0 lệnh adb**.
+
+Đã thực chạy **8 test CPU PASS** của owner trên snapshot riêng, adb/curl giả;
+kiểm nối/gỡ, override cả hai nhánh, token qua stdin không trong argv/stdout/stderr,
+token644/chưa có thiết bị/HTTP000/tham số lạ không reverse. `bash -n` exit0.
+Không mở listener8771; không curl/adb thật, không token thật. Kiểm cổng sống mới
+bằng HTTP chỉ chứng minh có bên trả lời, chưa xác nhận đúng dịch vụ hay token;
+WebSocket handshake/ready của app và buổi cáp thật vẫn phải kiểm khi lead cấp slot.
+
+**Kết luận: khép P2, ĐẠT review năm mục cho cặp app228bb39 + script8b9f4d0.**
+Không phát sinh GO/cài/API từ QA. R8 mới e0349e4 của frontend đã được thông báo
+nhưng chưa QA review; kết luận này vẫn theo cách(A), không nhận số R8 peer thành
+kết quả QA. Bước tiếp là lead gộp/chọn đúng cặp hash và điều phối thiết bị.

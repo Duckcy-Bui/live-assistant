@@ -4,7 +4,7 @@
   "candidate": "228bb3914fa4dae00649da91c7bc5418bcaed969",
   "baseline": "2b40693533e6c082ae37b0ab51e865bfaedd4286",
   "verdict_app": "PASS_SOURCE_APK_JVM",
-  "verdict_script": "BLOCKED_P2_PORT_OVERRIDE",
+  "verdict_script": "PASS_OFFLINE_FIXED",
   "script_pin": "31ed61d1f6a4ad62914b9e8a7901820d1bfadecd",
   "script_absent_from_app_pin": true,
   "archive": {
@@ -864,5 +864,61 @@
     "App network caller review follows lead option A; debug library helpers remain.",
     "NSC does not enforce raw Socket destinations; source hardcoded IP/port and post-connect checks are necessary.",
     "Android capture/audio and cable-PC integration are not runtime validated by this review."
-  ]
+  ],
+  "verdict_combined": "PASS_SOURCE_APK_JVM_SCRIPT_FAKE",
+  "script_fix": {
+    "pin": "8b9f4d0d2b05c8a04a302c379d69258ad15aca59",
+    "sha256": "d83fe862b4a61e17c115db663fed213a59b799f9ab58d7e210063e11a1ac663e",
+    "qa_probe": [
+      {
+        "port_override": null,
+        "exit": 0,
+        "adb_calls": [
+          [
+            "devices"
+          ],
+          [
+            "reverse",
+            "--remove",
+            "tcp:8771"
+          ],
+          [
+            "shell",
+            "run-as vn.live.assistant rm -f files/stt-usb.token"
+          ]
+        ],
+        "outside_8771": false,
+        "stdout": "Đã gỡ nối cáp (tcp:8771).\n",
+        "stderr": ""
+      },
+      {
+        "port_override": "8770",
+        "exit": 3,
+        "adb_calls": [],
+        "outside_8771": false,
+        "stdout": "",
+        "stderr": "Từ chối: chế độ cáp chỉ dùng cổng 8771 (LA_STT_PORT=8770).\n"
+      },
+      {
+        "port_override": "8772",
+        "exit": 3,
+        "adb_calls": [],
+        "outside_8771": false,
+        "stdout": "",
+        "stderr": "Từ chối: chế độ cáp chỉ dùng cổng 8771 (LA_STT_PORT=8772).\n"
+      },
+      {
+        "port_override": "not-a-port",
+        "exit": 3,
+        "adb_calls": [],
+        "outside_8771": false,
+        "stdout": "",
+        "stderr": "Từ chối: chế độ cáp chỉ dùng cổng 8771 (LA_STT_PORT=not-a-port).\n"
+      }
+    ],
+    "qa_pytest": "........                                                                 [100%]\n8 passed in 0.24s\n",
+    "bash_n_exit": 0,
+    "real_adb_or_curl": false,
+    "listener_opened": false
+  }
 }
