@@ -13,8 +13,8 @@
 11. Owner mở biểu tượng **A2 giọng**, bấm **5. Đọc 30 câu qua cáp**; nếu xin Q6 mà app báo chưa được phép ghi thì lead kiểm ACK, không tự coi đã lưu âm.
 12. Owner chờ1,5s sau khi câu Wxx hiện, đọc đúng câu, giọng bình thường, máy cách miệng20–30cm; không mở app A3 hoặc bật nhìn/model.
 13. Chọn một cách chốt cả bài: đọc xong im đến câu kế tiếp (5s), hoặc luôn bấm **Gửi câu này**; lead ghi cách đã chọn.
-14. Đọc vấp vẫn tiếp tục; rejected/het_han vẫn giữ trong30câu, không tự đọc lại/bỏ câu; kết thúc chờ nhật ký n/30có chữ.
-15. Lead chạy `android/tools/cap-thu.sh keo`; giữ JSONL/CHAM trong thư mục700/file600, không commit/chuyển chữ hoặc âm owner vào báo cáo.
+14. Owner đọc vấp vẫn tiếp tục, không bỏ/đọc lại câu; cuối bài lead ghi đúng tên `cap-30-YYYYMMDD-HHMMSS.jsonl` từ dòng nhật ký “Qua cáp: n/30… → tên file” của lượt này.
+15. Trước `cap-thu.sh keo` (tự lấy mới nhất và tự chấm), lead kiểm file mới nhất `files/a2/out` đúng tên bước14; chưa khớp thì chờ/dừng. Sau kéo phải đối chiếu tên file local khớp mới dùng bản chấm/báo; giữ JSONL/CHAM700/600, không commit chữ/âm.
 16. Voice báo WER tổng/toàn379từ (mục tiêu≤10%), theo hồ sơ, mã câu rejected+ly_do, luật/chỉ số log PC và trễ theo cách chốt; thiếu số giữ chưa đo.
-17. Lead `android/tools/cap-noi.sh go`; voice Ctrl-C đúng server của lượt, kiểm hết reverse8771/compute/cổng8770–8771, ghi giờ `date`, trả A06/GPU; bỏ cờ Q6 nếu có.
-18. Nếu đã lưu Q6: sau khi dừng server, lead cấp slot phân tích offline; replay xoá âm từng câu thành công, dọn phần còn lại theo hạn≤7ngày; owner tắt USB debugging/bật Auto Blocker khi xong lượt.
+17. Lead `android/tools/cap-noi.sh go`, bỏ cờ Q6 nếu có; voice Ctrl-C server của lượt, kiểm hết reverse8771/compute/cổng8770–8771, ghi giờ `date`, trả A06/GPU; owner tắt USB debugging/bật Auto Blocker dù Q6 bật hay tắt.
+18. Riêng khi đã lưu Q6: sau khi dừng server, lead cấp slot phân tích offline; replay xoá âm từng câu thành công, dọn phần còn lại theo hạn≤7ngày; không dùng kết quả cũ hoặc coi ACKarmed là file đã lưu.
