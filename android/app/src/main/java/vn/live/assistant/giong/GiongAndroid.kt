@@ -44,6 +44,7 @@ internal fun tenLoiNhanDang(code: Int): String = when (code) {
     SpeechRecognizer.ERROR_NO_MATCH -> "no_match"
     SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "speech_timeout"
     SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "busy"
+    SpeechRecognizer.ERROR_CLIENT -> "client"
     else -> "error_$code"
 }
 
@@ -94,9 +95,27 @@ object HenGioAndroid : HenGio {
 
 /** Bộ nhận dạng TRÊN MÁY dùng lại một đối tượng cho cả phiên (tạo lại ngay sau destroy làm server_disconnected xen kẽ,
  *  A06 23:20). Nghe micro (RECORD_AUDIO), có kết quả tạm. Gọi trên luồng chính; dong() khi kết thúc phiên. */
-class BoNhanDangAndroid(ctx: Context, private val ngonNgu: String = "vi-VN") : BoNhanDang {
+/** Đổi callback của SpeechRecognizer ở chế độ phân đoạn thành SuKienNhan (thuần Kotlin, test JVM). A06 lần 6:
+ *  stopListening kết thúc phiên phân đoạn bằng ERROR_CLIENT thay vì onEndOfSegmentedSession → đã có đoạn thì coi
+ *  "client" là hết phiên, không phải lỗi. */
+class DoiSuKienPhanDoan(private val phat: (SuKienNhan) -> Unit) {
+    private var coDoan = false
+    fun batDauPhien() { coDoan = false }
+    fun doan(text: String?) {
+        val t = text?.trim().orEmpty()
+        if (t.isNotEmpty()) { coDoan = true; phat(SuKienNhan.Doan(t)) }
+    }
+    fun hetPhien() = phat(SuKienNhan.Xong(""))
+    fun loi(ma: String) = phat(if (coDoan && ma == "client") SuKienNhan.Xong("") else SuKienNhan.Loi(ma))
+}
+
+/** phanDoan (lead 10:44): phiên micro ở chế độ phân đoạn EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, phiên giữ ít nhất
+ *  [phienToiThieuMs]; đoạn trả ở mỗi lần ngừng. Mặc định tắt tới khi đo micro (nút 4b ở A2). */
+class BoNhanDangAndroid(ctx: Context, private val ngonNgu: String = "vi-VN", private val phanDoan: Boolean = false,
+                        private val phienToiThieuMs: Long = 60_000) : BoNhanDang {
     override var nghe: ((SuKienNhan) -> Unit)? = null
     private val rec = SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
+    private val doi = DoiSuKienPhanDoan { e -> nghe?.invoke(e) }
 
     init {
         rec.setRecognitionListener(object : android.speech.RecognitionListener {
@@ -112,12 +131,23 @@ class BoNhanDangAndroid(ctx: Context, private val ngonNgu: String = "vi-VN") : B
             override fun onResults(r: Bundle?) {
                 nghe?.invoke(SuKienNhan.Xong(r?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: ""))
             }
-            override fun onError(error: Int) { nghe?.invoke(SuKienNhan.Loi(tenLoiNhanDang(error))) }
+            override fun onSegmentResults(b: Bundle) {
+                doi.doan(b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull())
+            }
+            override fun onEndOfSegmentedSession() = doi.hetPhien()
+            override fun onError(error: Int) = doi.loi(tenLoiNhanDang(error))
         })
     }
 
     override fun batDau() {
-        rec.startListening(yDinhNhanDang(ngonNgu).apply { putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true) })
+        doi.batDauPhien()
+        rec.startListening(yDinhNhanDang(ngonNgu).apply {
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            if (phanDoan) {
+                putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, phienToiThieuMs)
+            }
+        })
     }
 
     override fun dung() { rec.cancel() }

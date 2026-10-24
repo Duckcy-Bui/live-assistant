@@ -192,6 +192,48 @@ class PhienNgheTest {
     }
 
     @Test
+    fun phanDoanGopDoanTheoL17VaKhongLapChu() {
+        val p = phien(); p.batDau()
+        bo.ban(SuKienNhan.CoTieng); bo.ban(SuKienNhan.Tam("bạn mở file"))
+        bo.ban(SuKienNhan.Doan("bạn mở file readme"))
+        assertEquals("phiên vẫn chạy, không khởi động lại", 1, bo.batDau)
+        gio.chay(2000)
+        bo.ban(SuKienNhan.Tam("rồi chạy"))                 // nói tiếp trong cửa sổ im: huỷ hẹn
+        bo.ban(SuKienNhan.Doan("rồi chạy npm install"))
+        gio.chay(4999); assertEquals(0, luot.size)
+        gio.chay(1)
+        assertEquals(listOf(Luot("bạn mở file readme rồi chạy npm install", "silence", 2)), luot)
+        // hết phiên sau đoạn: chữ tạm đã thuộc đoạn trước, không thêm lần nữa; nghe lại sau 300 ms
+        bo.ban(SuKienNhan.Doan("câu mới"))
+        bo.ban(SuKienNhan.Xong(""))
+        gio.chay(300); assertEquals(2, bo.batDau)
+        gio.chay(5000)
+        assertEquals(Luot("câu mới", "silence", 1), luot.last())
+    }
+
+    @Test
+    fun phanDoanLoiChotGuiNgay() {
+        val p = phien(); p.batDau()
+        bo.ban(SuKienNhan.Doan("kiểm tra file config"))
+        bo.ban(SuKienNhan.Doan("xong"))
+        assertEquals(listOf(Luot("kiểm tra file config", "word", 1)), luot)
+        bo.ban(SuKienNhan.Doan("tiếp nhé. Hết."))
+        assertEquals(Luot("tiếp nhé.", "word", 1), luot.last())
+    }
+
+    @Test
+    fun doiSuKienPhanDoan() {
+        val ds = mutableListOf<SuKienNhan>()
+        val d = DoiSuKienPhanDoan { ds += it }
+        d.batDauPhien(); d.loi("client")                      // chưa có đoạn: lỗi thật
+        d.batDauPhien(); d.doan("  "); d.doan(null); d.doan(" một câu "); d.loi("client")   // có đoạn: hết phiên
+        d.batDauPhien(); d.doan("hai"); d.loi("busy")         // lỗi khác vẫn là lỗi
+        d.batDauPhien(); d.hetPhien()
+        assertEquals(listOf(SuKienNhan.Loi("client"), SuKienNhan.Doan("một câu"), SuKienNhan.Xong(""),
+                            SuKienNhan.Doan("hai"), SuKienNhan.Loi("busy"), SuKienNhan.Xong("")), ds)
+    }
+
+    @Test
     fun loiDungHanKhongTuNgheLaiKhiDocXong() {
         // QA review d427cfc: sau LOI, trợ lý đọc rồi thôi đọc không được bật lại micro khi chưa có thao tác thử lại
         for (ma in listOf("language_unavailable", "insufficient_permissions")) {

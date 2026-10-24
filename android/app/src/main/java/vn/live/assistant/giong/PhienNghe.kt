@@ -13,6 +13,8 @@ package vn.live.assistant.giong
 //   trả chữ KHÔNG dấu câu, nên thêm: cả một đoạn kết quả chỉ là lời chốt (người dùng ngừng rồi nói riêng "xong") cũng
 //   tính. "làm xong rồi" ở giữa câu không dấu thì không chốt.
 // - Không có STT sớm, soạn sẵn (L-17/L-22) hay speech_resume: lượt chỉ gửi khi chốt.
+// - Chế độ phân đoạn (lead 10:44, A06 lần 6: chốt nhanh hơn ~1 s, cùng WER): một phiên trả nhiều Doan; mỗi Doan vào
+//   gộp lượt như một đoạn, phiên vẫn chạy; hết phiên (Xong) thì nghe lại như thường. Bộ nhận dạng Android: DoiSuKienPhanDoan.
 // - Khoá KhoaNhanDang.CHUNG (lead 23:53): giữ từ batDau tới DUNG/LOI (kể cả lúc tạm nghỉ khi đọc, tạm dừng), để phép
 //   thử A2 không chạy chồng. Khoá đang bị chủ khác giữ thì batDau vào LOI "nhan_dang_dang_ban", không gọi bộ nhận dạng.
 // - half_duplex (mặc định khi không dùng tai nghe, L-09): đang đọc thì dừng hẳn bộ nhận dạng, đọc xong chờ duoiVongMs
@@ -22,6 +24,8 @@ package vn.live.assistant.giong
 sealed class SuKienNhan {
     object CoTieng : SuKienNhan()
     data class Tam(val text: String) : SuKienNhan()
+    /** Một đoạn của phiên phân đoạn (onSegmentResults); phiên chưa kết thúc. */
+    data class Doan(val text: String) : SuKienNhan()
     data class Xong(val text: String) : SuKienNhan()
     data class Loi(val ma: String) : SuKienNhan()
 }
@@ -138,6 +142,12 @@ class PhienNghe(
         when (e) {
             SuKienNhan.CoTieng -> huyHenIm()                  // nói tiếp trong cửa sổ im: cùng lượt
             is SuKienNhan.Tam -> { if (e.text.isNotBlank()) { tamCuoi = e.text; huyHenIm() } }
+            is SuKienNhan.Doan -> {
+                loiLienTiep = 0
+                tamCuoi = ""                                  // chữ tạm sau đoạn này thuộc câu kế tiếp
+                val chu = e.text.trim()
+                if (chu.isNotEmpty()) themDoan(chu)
+            }
             is SuKienNhan.Xong -> {
                 dangLang = false
                 loiLienTiep = 0
