@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "run_id": "fixture-offline-do-not-run",
+  "captured_at": "2026-10-24T11:00:21.342103+07:00",
+  "drain_confirmed_by_operator": true,
+  "rows": [
+    {
+      "id": "fixture-request-1",
+      "day": "2026-10-24",
+      "reserved": "40",
+      "amount": "32.5",
+      "status": "estimated",
+      "run_id": "fixture-offline-do-not-run",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792814361247
+    }
+  ],
+  "other_pending_count": 0,
+  "total_vnd": "32.5",
+  "by_status": {
+    "reserved": {
+      "count": 0,
+      "vnd": "0"
+    },
+    "unknown": {
+      "count": 0,
+      "vnd": "0"
+    },
+    "estimated": {
+      "count": 1,
+      "vnd": "32.5"
+    },
+    "final": {
+      "count": 0,
+      "vnd": "0"
+    }
+  },
+  "capture_method": "local_readonly_fixture"
+}

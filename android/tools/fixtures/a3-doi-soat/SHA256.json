@@ -1,0 +1,16 @@
+{
+  "scope": "FIXTURE ONLY, no adb/HTTP/key; not approval or actual shop evidence",
+  "tests": "12 unittest PASS, 0.142s",
+  "test_log_sha256": "6d52ddab74d07b571c3a0a980772489d5e21bafcce04610ded39792d9712ba3e",
+  "files": {
+    "collect-fake.txt": "f625ac35c1ed6eea663cba8d743e2cc85a3bb074bf95ed018d7cdb82fb7feb78",
+    "compare-fake.txt": "4e7c79e914faec05f19cb30b74b563087dd3381c6c1de7f1c2274e9c0731e7d2",
+    "go-dry-run.txt": "9cbc1200fc0961f9cc514b280e4f3a3ce3aa00f2befb270eed3fa18aea5ab466",
+    "go.json": "3d4531d62550c5d7bb5a635835a20a9d3c7aca43af5aa3d08c1cc783ac93f438",
+    "ledger.json": "f625ac35c1ed6eea663cba8d743e2cc85a3bb074bf95ed018d7cdb82fb7feb78",
+    "report.json": "4e7c79e914faec05f19cb30b74b563087dd3381c6c1de7f1c2274e9c0731e7d2",
+    "unit-tests.txt": "6d52ddab74d07b571c3a0a980772489d5e21bafcce04610ded39792d9712ba3e",
+    "usage-after.json": "9b3ebc05ef2e87a9d7cfbf8c883d4803fefe4dc49c836d869a589b999d2185af",
+    "usage-before.json": "ef921240af140f2e517ceb9b524c3b289128cca82d2ee5284aea13d25bc46562"
+  }
+}
