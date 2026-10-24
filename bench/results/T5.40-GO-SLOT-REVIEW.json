@@ -1,0 +1,18 @@
+{
+  "candidate": "e373cde87f01f9582f0080dd115d7a7c12525b4c",
+  "parent": "c6ddb711b27555321cb6865815803603cb0d334a",
+  "checked_at": "2026-10-24T12:25:09+07:00",
+  "verdict": "PASS_OFFLINE_ONLY",
+  "tests": {
+    "passed": 74,
+    "subtests": 87,
+    "seconds": 6.08
+  },
+  "qa_probes": {
+    "passed": 5,
+    "seconds": 1.13
+  },
+  "live_entrypoint_enabled": false,
+  "real_api_calls": 0,
+  "real_key_reads": 0
+}
