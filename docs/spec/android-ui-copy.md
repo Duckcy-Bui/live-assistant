@@ -248,6 +248,7 @@ Theo lead/frontend **10:22, đính chính hash 10:24 ngày 24/10**. Ghim `d5e564
 | Đã lưu nhưng chưa có nhãn để hiện (`daCo`) | Đã có key. |
 | Lưu thành công (`daLuu`) | Đã lưu key, nhãn {nhãn}. |
 | Xóa thành công (`DA_XOA`) | Đã xóa key đã lưu trong Live Assistant. |
+| Xóa không thành công (`xoa_loi`) | Chưa xóa được key. Thử lại. |
 | `rong` | Chưa nhập key. |
 | `qua_dai`, `ky_tu_khong_hop_le` | Key chưa đúng dạng. Kiểm tra lại rồi nhập lại. |
 | `nhan_khong_hop_le` | Nhãn gồm 1–32 ký tự: chữ A–Z hoặc a–z, số, dấu chấm, gạch ngang hoặc gạch dưới. |
@@ -259,7 +260,20 @@ Theo lead/frontend **10:22, đính chính hash 10:24 ngày 24/10**. Ghim `d5e564
 
 **Thông báo đúng kết quả:** chỉ báo đã lưu sau khi lưu thành công; chỉ báo đã xóa khi bản key lưu trong app đã được xóa thành công. Câu xóa chỉ nói về bản lưu của Live Assistant, không tuyên bố key trên dịch vụ đã bị thu hồi. Giữ nguyên thông báo lỗi nếu lưu/xóa không xong; không biến lỗi thành thành công. Bỏ câu “Bộ nhớ tạm đã được xóa”: không hứa mọi bản sao key trong RAM đều được xóa. Nội dung ô nhập được dọn theo xử lý của màn key; không hiện lại key đã lưu để người dùng kiểm.
 
-**Chọn chú thích theo bản thật:** bản nối chưa có key/mạng dùng mục 6.3; có key nhưng chưa mạng dùng `BAN_THU_CO_KEY`; bản đã có mạng và được phép gọi trả lời dùng câu riêng tư đúng đường xử lý ở mục 4. Có key chưa chứng minh đã có INTERNET hoặc đã gọi model thành công. Nút mẫu vẫn chỉ đọc câu có sẵn; lời chốt này không cấp GO/API hoặc thay nghiệm thu A3/A4.
+**Chọn chú thích theo bản thật:** bản nối chưa có key/mạng dùng mục 6.3; có key nhưng chưa mạng dùng `BAN_THU_CO_KEY`; bản có quyền mạng theo L-60 dùng mục 6.5. Có key chưa chứng minh đã có INTERNET hoặc đã gọi model thành công. Nút mẫu vẫn chỉ đọc câu có sẵn; lời chốt này không cấp GO/API hoặc thay nghiệm thu A3/A4.
+
+### 6.5. Bản nối có quyền mạng theo L-60 — `5f9ec70`
+
+Chốt theo frontend **10:36 ngày 24/10**, nguồn `la-android-a3-cand` tại `5f9ec70`, tệp `phien/CauPhien.kt` và `bimat/CauKey.kt`. Mục này thay chú thích thiếu quyền mạng của mục 6.3/6.4 khi bản app thực sự đã có quyền đó; không tự xác nhận key hoặc đường nhận giọng/giọng đọc.
+
+| Điều kiện / vị trí | Câu chốt |
+|---|---|
+| Có quyền mạng, chưa có key (`BAN_THU_CHUA_KEY`) | Chưa có key nên câu hỏi bạn nói chưa được gửi tới dịch vụ trả lời. Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
+| Câu riêng cho nút mẫu (`NUT_MAU_KHONG_GUI`) | Nút “Thử một lượt trả lời mẫu” vẫn đọc câu có sẵn, không gửi yêu cầu trả lời. |
+
+**Có key:** chỉ dùng nguyên văn đoạn riêng tư ở mục 4 kèm câu nút mẫu khi cả nhận giọng và giọng đọc trong máy đã được xác nhận. Khi chưa đủ hai điều kiện, ô Bản thử chỉ giữ câu nút mẫu; trạng thái chưa sẵn sàng hiện ở ô tương ứng. Nếu nhận giọng chưa sẵn sàng, dùng **“Nhận giọng trên máy chưa sẵn sàng.”**; nếu chỉ giọng đọc chưa được xác nhận, dùng câu giọng ở mục 3, không báo nhầm thành lỗi nhận giọng. Không suy từ việc có key rằng câu hỏi đã gửi hoặc dịch vụ đã trả lời thành công.
+
+**Lỗi xóa key:** `xoa_loi` dùng câu tại mục 6.4, không hiện thông báo xóa thành công hoặc tự chuyển sang “Chưa có key.” khi chưa xác nhận kết quả. Đây là chốt câu chữ; review bảo mật, kiểm trên máy và GO L-60 do các phần việc riêng quyết định.
 
 ## 7. Rà trước khi đưa lên app
 
