@@ -784,3 +784,4 @@
 - 10-24 11:10 brain báo cáo review /stt 10f92bb: CHƯA ĐẠT (2 P2 + thấp như đã giao voice); chờ hash sửa.
 - 10-24 11:11 voice sửa /stt 041e94b → brain kiểm lại; GPU test /stt lần 1 hỏng vì thiếu models/ ở worktree tạm (đã tắt sạch), chạy lại cổng app 8792 + models cây chính.
 - 10-24 11:12 qa tool đối soát 554d9ce ĐẠT (7b21c44 → main). Mọi thứ cho lượt A3 sẵn sàng; chờ chủ dự án cắm máy.
+- 10-24 11:13 frontend L-61 app 4aa1dfc (la-android-a3-cap, 255 test): ChonDuongNghe cáp/Google, nhãn theo đường thật. Điều kiện mạng bản cáp: thêm KetNoiWs chỉ 127.0.0.1:8771 → voice khóa host trong KetNoiWs.

@@ -280,3 +280,4 @@
 2026-10-24 11:04 la-frontend: L-61 hook PC la-frontend-usb-stt 5f0c6da ([app.usb_stt], /health usb_stt), NSC la-android-a3-cap 4f237dc; app 186 pass, smoke 142/142. Đã báo lead + voice. Chờ API Kotlin la-voice cho nhãn đường.
 2026-10-24 11:06 la-frontend: usb-stt 31a0869 smoke-firefox 8777 (16 ĐẠT). Tiếp nối faf6525 la-voice.
 2026-10-24 11:08 la-frontend: QA ĐẠT bản cài lượt A3 cand 2b40693 (62fadaf). Đang nối L-61 ChonDuongNghe trên la-android-a3-cap.
+2026-10-24 11:13 la-frontend: L-61 app la-android-a3-cap 4aa1dfc (pick faf6525, ChonDuongNghe vào DieuPhien, nhãn đường); unit 255/0; đã báo lead + voice + qa.
