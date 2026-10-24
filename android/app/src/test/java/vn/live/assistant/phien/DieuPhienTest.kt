@@ -166,7 +166,7 @@ class DieuPhienTest {
         assertEquals(TrangThaiGoi.SAN_SANG, tt.goi.trangThai)
         dp.hoTro(daCai)                                              // kiểm lại sau đó vẫn giữ đã thử
         assertEquals(TrangThaiGoi.SAN_SANG, tt.goi.trangThai)
-        // lượt gộp sau 5 s im thành câu hỏi
+        // lượt gộp sau im (hẹn imGuiMs 3500 từ kết quả) thành câu hỏi
         gio.chay(5_000)
         assertEquals("xin chào", tt.cauHoiCuoi)
         assertEquals(Luot.CHUAN_BI, tt.luot)
@@ -185,9 +185,8 @@ class DieuPhienTest {
         assertEquals("câu một", tt.chuDangNghe)
         gio.chay(300); bo.ban(SuKienNhan.Tam("câu hai"))
         assertEquals("câu một câu hai", tt.chuDangNghe)
-        bo.ban(SuKienNhan.Loi("no_match"))                                   // lần nghe lỗi: bỏ kết quả tạm của lần đó
-        assertEquals("câu một", tt.chuDangNghe)
-        gio.chay(300); bo.ban(SuKienNhan.Tam("câu hai")); bo.ban(SuKienNhan.Xong("câu hai"))
+        bo.ban(SuKienNhan.Loi("no_match"))                                   // lần nghe hết giờ: giữ chữ tạm (như PhienNghe)
+        assertEquals("câu một câu hai", tt.chuDangNghe)
         gio.chay(10_000)                                                     // chốt do im: thành câu hỏi, chữ đang nghe xoá
         assertEquals("câu một câu hai", tt.cauHoiCuoi)
         assertEquals(null, tt.chuDangNghe)

@@ -145,7 +145,9 @@ class DieuPhien(
             gui(SuKien.CauHoi(it.text))
         }
         val baoTrangThai: (TrangThaiNghe, String?) -> Unit = { t, ma -> khiNghe(t, ma) }
-        val may = PhienNghe(bocBo, henGio, cauHinhNghe, guiLuot = guiLuot, baoTrangThai = baoTrangThai, khoa = khoa)
+        // sự kiện nhận dạng, chỉ số (la-voice cea185f); bọc ChonDuongNghe vẫn dùng PhienNghe này cho đường Google
+        val may = PhienNghe(bocBo, henGio, cauHinhNghe, guiLuot = guiLuot, baoTrangThai = baoTrangThai, khoa = khoa,
+            nhatKy = nhatKy)
         phienNghe = taoNguonNghe?.invoke(may, guiLuot, baoTrangThai) ?: may
         if (taoNguonNghe != null) gui(SuKien.CheDoCap)
     }
@@ -204,7 +206,13 @@ class DieuPhien(
                 tamDangNghe = ""
                 gui(SuKien.ChuDangNghe(chuHien()))
             }
-            is SuKienNhan.Loi -> { tamDangNghe = ""; gui(SuKien.ChuDangNghe(chuHien())) }
+            // như PhienNghe (la-voice cea185f): lần nghe lỗi/hết giờ mà đã có chữ tạm thì giữ chữ đó thành đoạn; lỗi dừng hẳn
+            // đưa nghe về LOI và khiNghe xoá hết
+            is SuKienNhan.Loi -> {
+                tamDangNghe.takeIf { it.isNotEmpty() }?.let { doanDangNghe += it }
+                tamDangNghe = ""
+                gui(SuKien.ChuDangNghe(chuHien()))
+            }
             else -> {}
         }
     }
