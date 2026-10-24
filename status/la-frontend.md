@@ -291,3 +291,4 @@
 2026-10-24 11:47 la-frontend: nhờ po ghi 2 việc kiểm máy vào android-a4-cases.md (tắt khung nổi, L04 khung đen). Chờ hash voice sửa bbfc8dd để dựng lại a3-cap + a4-xemanh.
 2026-10-24 11:53 la-frontend: dựng lại a3-cap bf5a047 (+79c5230), a4-xemanh 6e4c5ce; sha app 12ab4f2a… / e6610e0e…. Đã báo lead + qa (+ brain test chập chờn).
 2026-10-24 12:01 la-frontend: a4-xemanh 97bf73a sửa P2 bằng chứng khung (snapshot + da_ve); unit 264/0; sha c94b9d13…. Đã báo qa + lead + po.
+2026-10-24 12:11 la-frontend: a3-cap 8cb7794 + a4-xemanh da13931 (pick brain d89db82/df51d2d); R8 8cb7794 DAT_TINH_CON_MU. Đã báo lead + qa. Đang làm khop_anh.

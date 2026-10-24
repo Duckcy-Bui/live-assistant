@@ -807,3 +807,4 @@
 - 10-24 12:01 brain df51d2d (cha d89db82): test drain sai giả định, 200/200 + 208 PASS, không race tiền; A3 giữ 2b40693 (APK không đổi). voice GPU slot 0đ tới 12:30 đo stt_hint.
 - 10-24 12:02 watchdog: voice đo GPU nền (pid 515263, 2180 MiB, ~12:12); po → cập nhật hướng dẫn cáp.
 - 10-24 12:10 cron: A06 rút; frontend quota reset 12:10. main có cap-guide 7ea4aed, A4 640db52, QA c6ddb71 ĐẠT (e9cb59a). Chốt A4: ≥300 ms + khop_anh. voice → 2 P2 7a9a23c sau GPU; brain → GO JSON T5.40 offline.
+- 10-24 12:11 frontend: a3-cap 8cb7794 (APK 12ab4f2a… không đổi, +test brain), a4-xemanh da13931 (APK c94b9d13…). R8 trên 8cb7794 DAT_TINH_CON_MU, 0 ngoài danh sách, release 175205c3…. Chưa gộp android cap vào main (main có cap-noi.sh 8b9f4d0 mới hơn — gộp theo diff, không checkout cả thư mục).
