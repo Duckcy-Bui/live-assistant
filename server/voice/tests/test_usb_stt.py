@@ -1,0 +1,254 @@
+"""Test /stt (L-61, docs/spike/android-stt-usb.md): uvicorn thật ở 127.0.0.1 cổng tạm, VAD thật, STT giả (không GPU).
+Không gọi API, không dùng âm thật của người: chỉ fixture tổng hợp tests/fixtures/tts."""
+import asyncio
+import json
+import logging
+import os
+import socket
+import stat
+
+import numpy as np
+import pytest
+from conftest import load16k, to_pcm16
+from test_session import SENT, ScriptedModel
+from websockets.asyncio.client import connect
+from websockets.exceptions import ConnectionClosed, InvalidStatus
+
+from server.voice import usb_stt as U
+from server.voice.config import SttConfig, VoiceConfig
+from server.voice.stt import Stt
+
+PROMPTS = {'chung': 'Live Assistant, micro.', 'code': 'Python, commit, branch.'}
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
+
+
+class Rig:
+    def __init__(self, tmp_path, texts=('Câu thứ nhất.',), fail_stt=False, **kw):
+        self.port = free_port()
+        self.token_path = tmp_path / 'cfg' / 'stt-usb.token'
+        self.manifest = tmp_path / 'manifest.toml'
+        self.manifest.write_text('version = 1\ndefault_profile = "chung"\n' + ''.join(
+            f'[profiles.{k}]\nname = "{k}"\nsystem_prompt = "{k}.md"\ninitial_prompt = "{v}"\n' for k, v in PROMPTS.items()),
+            encoding='utf-8')
+        self.model = ScriptedModel(texts)
+        self.fail_stt = fail_stt
+        self.kw = kw
+
+    def stt(self, _cfg):
+        if self.fail_stt:
+            raise RuntimeError('không có GPU')
+        return Stt(SttConfig(), model=self.model)
+
+    async def __aenter__(self):
+        self.stop = await U.start_usb_stt(VoiceConfig(), port=self.port, token_path=self.token_path,
+                                          manifest=self.manifest, stt_factory=self.stt, **self.kw)
+        self.token = U.ensure_token(self.token_path)
+        return self
+
+    async def __aexit__(self, *a):
+        await self.stop()
+
+    def connect(self, token=None, headers=None):
+        h = {U.TOKEN_HEADER: self.token if token is None else token, **(headers or {})}
+        return connect(f'ws://127.0.0.1:{self.port}/stt', additional_headers=h, max_size=None)
+
+
+async def hello(ws, profile='chung'):
+    await ws.send(json.dumps({'type': 'hello', 'proto': 1, 'profile': profile, 'client': 'test'}))
+    return json.loads(await ws.recv())
+
+
+async def send_audio(ws, x: np.ndarray):
+    pcm = to_pcm16(x)
+    for i in range(0, len(pcm), 1280):          # khung 40 ms như điện thoại
+        await ws.send(pcm[i:i + 1280])
+
+
+async def recv_until(ws, kind, timeout=5.0):
+    got = []
+    while True:
+        m = json.loads(await asyncio.wait_for(ws.recv(), timeout))
+        got.append(m)
+        if m['type'] == kind:
+            return got
+
+
+def silence(sec):
+    return np.zeros(int(sec * 16000), np.float32)
+
+
+# ---------- token, bắt tay ----------
+
+def test_ensure_token_tao_600_dung_lai_va_tu_choi_quyen_long(tmp_path):
+    p = tmp_path / 'd' / 'tok'
+    t = U.ensure_token(p)
+    assert len(t) >= 32 and U.ensure_token(p) == t
+    assert stat.S_IMODE(os.stat(p).st_mode) == 0o600 and stat.S_IMODE(os.stat(p.parent).st_mode) == 0o700
+    os.chmod(p, 0o644)
+    with pytest.raises(U.TokenError) as e:
+        U.ensure_token(p)
+    assert t not in str(e.value)
+    os.chmod(p, 0o600)
+    link = tmp_path / 'd' / 'link'
+    link.symlink_to(p)
+    with pytest.raises(U.TokenError):
+        U.ensure_token(link)
+
+
+def test_check_handshake():
+    ok = {'host': '127.0.0.1:8771', U.TOKEN_HEADER: 'x' * 40}
+    assert U.check_handshake(ok, 'x' * 40, 8771) is None
+    assert U.check_handshake({**ok, 'origin': 'http://127.0.0.1:8770'}, 'x' * 40, 8771) == 'browser'
+    assert U.check_handshake({**ok, 'sec-fetch-site': 'same-origin'}, 'x' * 40, 8771) == 'browser'
+    assert U.check_handshake({**ok, 'host': 'localhost:8771'}, 'x' * 40, 8771) == 'host'
+    assert U.check_handshake({'host': '127.0.0.1:8771'}, 'x' * 40, 8771) == 'no_token'
+    assert U.check_handshake({**ok, U.TOKEN_HEADER: 'y' * 40}, 'x' * 40, 8771) == 'bad_token'
+
+
+@pytest.mark.parametrize('token,headers', [('sai' * 12, None), (None, {'Origin': 'http://127.0.0.1:8770'})])
+def test_tu_choi_bat_tay_403(tmp_path, token, headers):
+    async def go():
+        async with Rig(tmp_path) as r:
+            with pytest.raises(InvalidStatus) as e:
+                async with r.connect(token=token, headers=headers):
+                    pass
+            return e.value.response.status_code
+    assert asyncio.run(go()) == 403
+
+
+# ---------- nhận dạng ----------
+
+def test_cau_chot_sau_im_l17_va_prompt_ho_so(tmp_path, caplog):
+    caplog.set_level(logging.INFO)
+
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            ready = await hello(ws, profile='code')
+            await send_audio(ws, silence(0.3))
+            await send_audio(ws, load16k(SENT))
+            await send_audio(ws, silence(5.5))
+            got = await recv_until(ws, 'final')
+            await ws.send(json.dumps({'type': 'bye'}))
+            return ready, got, r.model.prompts
+    ready, got, prompts = asyncio.run(go())
+    assert ready == {'type': 'ready', 'proto': 1, 'model': SttConfig().model, 'silence_ms': 5000,
+                     'commit_words': ['xong', 'hết']}
+    kinds = [m['type'] for m in got]
+    assert kinds[0] == 'speech' and 'pending' in kinds
+    final = got[-1]
+    assert final['text'] == 'Câu thứ nhất.' and final['by'] == 'silence' and final['turn'] == got[0]['turn']
+    assert prompts and all(p == PROMPTS['code'] for p in prompts)
+    assert 'Câu thứ nhất' not in caplog.text, 'không log chữ'
+
+
+def test_commit_bang_nut_va_listen_false_bo_am(tmp_path):
+    async def go():
+        async with Rig(tmp_path, texts=['Câu gửi bằng nút.']) as r, r.connect() as ws:
+            await hello(ws)
+            await ws.send(json.dumps({'type': 'listen', 'on': False}))
+            await send_audio(ws, load16k(SENT))                 # không nghe: bỏ
+            await send_audio(ws, silence(1.0))
+            await ws.send(json.dumps({'type': 'listen', 'on': True}))
+            await send_audio(ws, silence(0.3))
+            await send_audio(ws, load16k(SENT))
+            await send_audio(ws, silence(1.0))
+            await ws.send(json.dumps({'type': 'commit'}))
+            got = await recv_until(ws, 'final')
+            return got, len(r.model.prompts)
+    got, n_stt = asyncio.run(go())
+    assert [m['type'] for m in got].count('speech') == 1
+    assert got[-1]['by'] == 'key' and got[-1]['text'] == 'Câu gửi bằng nút.'
+
+
+def test_loi_chot_gui_ngay(tmp_path):
+    async def go():
+        async with Rig(tmp_path, texts=['Mở file README. Xong.']) as r, r.connect() as ws:
+            await hello(ws)
+            await send_audio(ws, silence(0.3))
+            await send_audio(ws, load16k(SENT))
+            await send_audio(ws, silence(1.0))
+            return await recv_until(ws, 'final')
+    got = asyncio.run(go())
+    assert got[-1]['by'] == 'word' and got[-1]['text'] == 'Mở file README.'
+
+
+# ---------- giới hạn ----------
+
+async def _close_code(ws):
+    with pytest.raises(ConnectionClosed) as e:
+        for _ in range(50):
+            await asyncio.wait_for(ws.recv(), 3)
+    return e.value.rcvd.code
+
+
+@pytest.mark.parametrize('first', [b'\x00\x00', json.dumps({'type': 'listen', 'on': True}),
+                                   json.dumps({'type': 'hello', 'proto': 2})])
+def test_khung_dau_phai_la_hello(tmp_path, first):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await ws.send(first)
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_BAD_FRAME
+
+
+@pytest.mark.parametrize('frame', [b'\x00' * (U.MAX_BINARY + 2), b'\x00' * 641, json.dumps({'type': 'la'})])
+def test_khung_sai_sau_hello(tmp_path, frame):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await hello(ws)
+            await ws.send(frame)
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_BAD_FRAME
+
+
+def test_am_nhanh_hon_hai_lan_thoi_gian_thuc(tmp_path):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await hello(ws)
+            for _ in range(int(21 / 0.25)):                      # 21 s âm gửi ngay: > 2 × 10 s
+                await ws.send(b'\x00' * U.MAX_BINARY)
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_TOO_FAST
+
+
+def test_mot_ket_noi_mot_luc_va_het_han_im(tmp_path):
+    async def go():
+        async with Rig(tmp_path, idle_s=0.5) as r:
+            async with r.connect() as ws1:
+                await hello(ws1)
+                async with r.connect() as ws2:
+                    busy = await _close_code(ws2)
+                idle = await _close_code(ws1)
+            async with r.connect() as ws3:                      # đã nhả: nối lại được
+                ready = await hello(ws3)
+            return busy, idle, ready['type']
+    assert asyncio.run(go()) == (U.CLOSE_BUSY, U.CLOSE_IDLE, 'ready')
+
+
+def test_khong_co_stt_dong_4503(tmp_path):
+    async def go():
+        async with Rig(tmp_path, fail_stt=True) as r, r.connect() as ws:
+            await ws.send(json.dumps({'type': 'hello', 'proto': 1}))
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_STT
+
+
+def test_chi_nghe_127_0_0_1(tmp_path):
+    async def go():
+        async with Rig(tmp_path) as r:
+            lan = [a[4][0] for a in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)
+                   if not a[4][0].startswith('127.')]
+            if not lan:
+                return None
+            try:
+                _, w = await asyncio.wait_for(asyncio.open_connection(lan[0], r.port), 1)
+                w.close()
+                return 'mở'
+            except (OSError, asyncio.TimeoutError):
+                return 'đóng'
+    assert asyncio.run(go()) in (None, 'đóng')
