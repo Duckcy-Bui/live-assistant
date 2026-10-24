@@ -887,3 +887,10 @@ T5.40 REVOKE-SHA256: a8411809faf4ac34c6a01b1f966f046891a379c1eda66c9ba97bec4dbed
 - 10-25 01:34 main c77b553f: T5.70 policy hedge OFF 06f8b1b, bảng 69 ad77810, CLI ffb0d53, FIFO fix 382715e + QA 4e3fd50 (brain 685/tests 800/voice 615). Readiness voice c85af5b ĐẠT brain fc0e916. GO slot GPU 0đ readiness: ref 'la-lead T5.70 readiness 2026-10-25 c85af5b', tới 01:50.
 - 10-25 01:35 cron: A06 rút; voice readiness GPU; brain soạn lệnh plan T5.70.
 - 10-25 01:36 readiness T5.70 GPU xong 01:35:58: READY_SMOKE_ONLY A/B ok, exit 0, verify-clean CLEAN, GPU trả (60 MiB/0%), API 0. Chờ hash evidence voice rồi gộp + đóng băng main.
+- 10-25 01:42 MAIN ĐÓNG BĂNG tại be769e5 cho T5.70 (readiness c85af5b/e14d558 + brain fc0e916 đã gộp; voice 630/brain 685/tests 800). Không commit tới khi T5.70 xong.
+- 10-25 01:45 cron (freeze, không commit): A06 rút; qa kiểm chéo GO T5.70 e81a0697…
+- 10-25 01:48:17 lead ký GO T5.70 A/B (QA 01:46:36 kiểm chéo ĐẠT 75e0386; HEAD be769e5; cap 1000đ/arm, 2000đ/run, hedge OFF; ngày 25 đã dùng 16,93đ). GPU cho TTS VieNeu: GO slot tới 03:15.
+T5.70 GO-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb
+- 10-25 01:51:51 T5.70 dừng 01:48:46 trước lượt đầu (KeyError audio_cache (D02,key): preload thiếu warmup), 0 POST/0đ, settle 0/30/120 delta 0; child exit 0, GPU/cổng sạch. Lead thu hồi GO, nhả slot.
+T5.70 REVOKE-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb
+- 10-25 01:51 slot T5.70 đã nhả (script brain, kiểm GPU/socket/listener). Main MỞ BĂNG. Brain sửa preload warmup → QA → plan/GO mới.

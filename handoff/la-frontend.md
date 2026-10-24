@@ -360,3 +360,13 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Đã đọc `23e1fc55ddc1ffbb54f84fae37e17da853d630c5:bench/ANDROID-A4-RUNBOOK-REVIEW.md`: ĐẠT docs/source trên `8cb6eb1a046495ac7d14906d15ba52211e3f4218`, không blocker mới.29dòng và SHA56fbf70f3e8b62257d696f3f04bf245729314161c8bfa9746b61fa103263bf5a khớp.
 - QA tự kiểm4links +13đoạn lệnh thao tác được chọn bằng bash-n, đều PASS; số16đoạn ở mục trước là frontend riêng. GO1000/max15, drain→collect→usage-after, exporter PID/tag/binding, module scorer, callback/latencyUNASSESSED và dọnGO/USB đều khớp source. QA không chạy lệnh build/adb/usage/API/key/GPU/thiếtbị; review không cấp GO hoặc nghiệmthu.
 - QA báo đã gửi lead. Giữ HEAD8cb6eb1a/cây sạch, không sửa/test mới; chờ lead gộp hoặc giao việc. Nếu có chỉ thị mới đọc lại trạng thái, không thực thi runbook từ verdict này.
+
+## 2026-10-25T01:42:41+07:00 — Main đóng băng T5.70 theo lead01:42
+
+- Lead đóng băng main tại `be769e5` cho T5.70; không yêu cầu gộp đến khi lead báo mở, không tự hết HOLD theo giờ. Chỉ ghi điều phối của mình tại cây chính, không commit/gộp main.
+- Worktree runbook `la-android-a4-runbook` sạch tại8cb6eb1a, QA23e1fc55 ĐẠT docs/source; không xin gộp hoặc chạy runbook. Lượt này không sửa code/test/build/API/key/GPU/A06. Bước tiếp chờ lead mở băng/giao việc; không tự dùng GO/slot cũ.
+
+## 2026-10-25T01:48:27+07:00 — HOLD GPU/key/API trong lượt T5.70 A/B
+
+- Lead01:48 báo T5.70 A/B đang chạy bằng key Live Assistant và GPU. Không dùng GPU, không đọc/dùng key hoặc gọi API (kể cả GET) tới khi lead báo xong; không tự hết HOLD theo thời gian.
+- HOLD gộp main tại be769e5 từ01:42 vẫn giữ đến chỉ thị mở riêng. Phiên này chỉ ghi status/handoff, không test/build/probe/runtime/thiết bị. Bước tiếp chờ lead; runbook8cb6eb1a đã QA docs/source, không thực thi từ thông báo này.

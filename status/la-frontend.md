@@ -352,3 +352,7 @@
 - 2026-10-25T01:12:20+07:00 — RunbookA4 review-ready8cb6eb1a046495ac7d14906d15ba52211e3f4218, 1file docs/spec/android-a4-runbook.md/29dòng;16shell bash-n+4links+diffcheckPASS. Đã gửi QA/lead, cây sạch; SHA56fbf70f3e8b62257d696f3f04bf245729314161c8bfa9746b61fa103263bf5a. Chỉ docs, không build/cài/adb/API/GPU; chờ review.
 
 - 2026-10-25T01:18:34+07:00 — RunbookA4 8cb6eb1a ĐẠT docs/source QA23e1fc55ddc1ffbb54f84fae37e17da853d630c5, đã đọc bench/ANDROID-A4-RUNBOOK-REVIEW.md; QA4link/13đoạn bash-n PASS,29dòng/SHAkhớp, không blocker. QA đã báo lead; giữ cây sạch/chờ gộp, không code/test/build/adb/API/GPU mới.
+
+- 2026-10-25T01:42:41+07:00 — HOLD gộp: lead01:42 đóng băng main tại be769e5 cho T5.70; không yêu cầu gộp tới khi lead báo mở. Chỉ ghi điều phối, worktree runbook sạch; không code/test/API/GPU/thiết bị mới.
+
+- 2026-10-25T01:48:27+07:00 — HOLD GPU/key/API: lead01:48 báo T5.70 A/B đang chạy bằng key Live Assistant + GPU; không dùng GPU/đọc key/gọi API tới khi lead báo xong. HOLD gộp main be769e5 vẫn giữ; chỉ ghi điều phối.
