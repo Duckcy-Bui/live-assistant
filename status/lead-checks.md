@@ -780,3 +780,4 @@
 - 10-24 11:05 cron: A06 rút; qa còn review DEX 2b40693; brain → review bảo mật /stt PC d1a1601; po nghỉ.
 - 10-24 11:07 frontend 31a0869 (hook PC + smoke 8777, 16 ĐẠT); nối faf6525 trên la-android-a3-cap. voice GO GPU test /stt cục bộ.
 - 10-24 11:08 brain review /stt a023d7f: 2 P2 (giới hạn text theo ký tự thay vì byte; frame rỗng/flood không chặn) + thấp proto=true → voice sửa.
+- 10-24 11:08 qa ĐẠT bản cài A3 2b40693 (62fadaf → main; 230 JVM, DEX chỉ ShopMessagesClient, NSC đúng, fail-closed GO/expiry/cap; APK SHA 6200b07d…). Sẵn sàng lượt A3 khi chủ dự án cắm máy: lead cài + androidTest key → chủ dự án nhập key → GO file → usage-before → 5 câu → đối soát.
