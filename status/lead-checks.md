@@ -895,3 +895,4 @@ T5.70 GO-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ff
 T5.70 REVOKE-SHA256: e81a06970fbe75efbf8abe1dc5b24cc66fc2851af829e79cf10a88b786a16ffb
 - 10-25 01:51 slot T5.70 đã nhả (script brain, kiểm GPU/socket/listener). Main MỞ BĂNG. Brain sửa preload warmup → QA → plan/GO mới.
 - 10-25 01:55 cron: A06 rút; qa review warmup fix 17e6bf7/c05a7ab.
+- 10-25 02:02 main 33cd7643: warmup preload 17e6bf7/c05a7ab + QA 75e0386/ae4ca73 (brain 685/tests 800). Chờ brain dry-run toàn 69 lượt offline trước plan/GO mới.
