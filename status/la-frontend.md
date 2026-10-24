@@ -296,3 +296,4 @@
 - 12:23 la-android-main-int 199b48a (main 5d918d9 + 25 pick -x: cand 14 tới 2b40693, a3-cap 228bb39 chain + dd55e06/bf5a047/5b3eebe/8cb7794, R8 e0349e4/2648b82), không xung đột. Unit 261/0, lint 0/8, app sha256 12ab4f2a… = a3-cap. Python 28 passed.
 - 12:27 a4-xemanh 6707291 (trên 88ad6a3): khop_thu_hai/gan_thu_hai/gap/hoa (8 chữ số) + hiệu chỉnh 0đ HieuChinhA4. Unit 272/0, lint 0/9, app sha256 24d8865e…4570. Main-int 199b48a; R8 8cb7794 commit 49b7c02 (r8-kiemke).
 - 12:32 QA ĐẠT 6707291 source/JVM (report 1c4a5cf). Chờ lead ghim ngưỡng + slot A06 hiệu chỉnh 0đ.
+- 12:43 la-android-main-a4 956f933 = main 53d1e9a + pick -x 3058e11(d1820e2) da13931(97bf73a) 88ad6a3 6707291; unit 272/0, lint 0/9, APK 24d8865e… khớp.
