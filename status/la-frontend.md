@@ -292,3 +292,4 @@
 2026-10-24 11:53 la-frontend: dựng lại a3-cap bf5a047 (+79c5230), a4-xemanh 6e4c5ce; sha app 12ab4f2a… / e6610e0e…. Đã báo lead + qa (+ brain test chập chờn).
 2026-10-24 12:01 la-frontend: a4-xemanh 97bf73a sửa P2 bằng chứng khung (snapshot + da_ve); unit 264/0; sha c94b9d13…. Đã báo qa + lead + po.
 2026-10-24 12:11 la-frontend: a3-cap 8cb7794 + a4-xemanh da13931 (pick brain d89db82/df51d2d); R8 8cb7794 DAT_TINH_CON_MU. Đã báo lead + qa. Đang làm khop_anh.
+- 12:18 khop_anh xong: la-android-a4-xemanh 88ad6a3 (trên da13931). Unit 269/0, lint 0 lỗi/9 cảnh báo, app sha256 6e315ac624ecdcf0009a8bbc850f3016ad00894671d4dd62da025b6e4ef4e2b2, test APK d6028f34…5c83. Chờ QA đề xuất ngưỡng. Không adb/API/GPU.

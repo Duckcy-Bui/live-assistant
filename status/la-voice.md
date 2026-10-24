@@ -405,3 +405,5 @@
 - 11:49 probe QA trên 79c5230: 6/7, ca 0644 do probe coi rc 2 là thành công (file không đổi); đã báo QA
 - 11:58 xong lead 11:42: 7a9a23c (la-voice-l57) cờ vad.stt_hint_ms + doc; 521 passed; báo lead + brain
 - 11:59:47 GO GPU lead 11:58 (tới 12:30): đo stt_hint bằng harness một tiến trình (không cổng), Whisper thật, brain/tts giả
+- 12:16 GPU stt_hint xong 11:59:48–12:16:06 (một tiến trình 2180 MiB, không cổng, tắt sạch: GPU 12 MiB, không tiến trình, 8770/8771 trống)
+- 12:19 9185da6 sửa 2 P2 QA stt_hint + cbc1603 doc số GPU; báo QA + lead

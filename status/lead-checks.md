@@ -810,3 +810,4 @@
 - 10-24 12:11 frontend: a3-cap 8cb7794 (APK 12ab4f2a… không đổi, +test brain), a4-xemanh da13931 (APK c94b9d13…). R8 trên 8cb7794 DAT_TINH_CON_MU, 0 ngoài danh sách, release 175205c3…. Chưa gộp android cap vào main (main có cap-noi.sh 8b9f4d0 mới hơn — gộp theo diff, không checkout cả thư mục).
 - 10-24 12:12 watchdog: voice chờ harness GPU (pid 515263) xong, fix 2 P2 7a9a23c đã có test (cũ 8F/2P). Không ai treo.
 - 10-24 12:14 QA 3fde383: viewer 97bf73a ĐẠT F1/F2 (APK c94b9d13…); khop_anh/overlay/L04 thật UNRUN. Metadata e9b1d15 P3 isfinite overflow → brain.
+- 10-24 12:20 main d716348: T5.68 metadata gộp. voice GPU stt_hint: lợi p50 256 ms bản tạm / 218 ms Enter, phí ~27% Whisper (tổng hợp) → giữ TẮT. 9185da6 fix → QA. khop_anh 88ad6a3 → QA ngưỡng. GPU sạch.
