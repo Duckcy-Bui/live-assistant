@@ -678,3 +678,7 @@
 - 2026-10-24T12:28:17+07:00 — BẮT ĐẦU cập nhật frontend12:28: ghim A4 6707291/SHA24d8865e…, log runner-up/gap/hòa và cách bật hiệu chỉnh0đ; giữ chờ QA/máy thật. Chỉ docs/đọc source, không test/build/adb/API.
 
 - 2026-10-24T12:29:41+07:00 — XONG cập nhật frontend 12:28: commit 1c1fed2b0e1f15bcec9c1c5496ef484018e9b48c (sau 9d5bf0a), ba docs A3/A4, A4 cases và GO-request. Bản tham chiếu A4 6707291e508e8f84847d72d7365bd5f86c97239e; APK debug 24d8865e8ed1662dca3d71e0b0e204561c9392d42e628c86c042580843154570 đã SHA256 đọc file có sẵn, không build. Đã đọc source BangChungKhung/HieuChinhA4/SoKhungAndroid/XemAnhActivity: log gan_thu_hai, khop_thu_hai, gap, hoa và cách bật giữ ≥0,8 giây ở 1/3 giữa/extra hieu_chinh=true, dòng hieu_chinh lan=N. Giữ chờ QA/hiệu chỉnh A06 UNRUN, ngưỡng lead 12:23 và stt_hint TẮT, không tự hạ ngưỡng/không POST. Kiểm NFC/bảng/SHA/15 ca+rubric+SHA ảnh không đổi/diff sạch; không test ứng dụng/API/adb/GPU/key. Bàn giao QA tool aa9a463 đã nhận, không coi GO; ngưỡng lead đã chốt, hiệu chỉnh thật chưa chạy.
+
+- 2026-10-24T13:16:20+07:00 — BẮT ĐẦU lead 13:16: tạo khung báo cáo A3 trống, tối đa30 dòng, chỉ docs, giữ PC HOLD/A06 lead giữ.
+
+- 2026-10-24T13:17:03+07:00 — XONG status/a3-result-template.md cây chính,27 dòng, không commit riêng: bản/SHA, Keystore đối chiếu6/6 lúc13:10, run/GO readback, usage/ledger từng5lượt/unknown/compare, rubric5câu, sự cố/kết luận. Kết quả để trống/UNRUN; đã đọc rubric a3-run-plan, kiểm dòng/khoảng trắng. Không chạy phép đo/test/build/adb/API/GET/key/GPU.
