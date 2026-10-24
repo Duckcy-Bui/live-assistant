@@ -776,3 +776,4 @@
 - 10-24 10:52 brain a3-doi-soat: kéo ledger DB+WAL qua run-as vào scratch 0700, export whitelist tiền, kiểm drain sạch, so usage cents×vnd_per_usd; dry-run mặc định — lead đồng ý.
 - 10-24 10:56 cron: A06 rút (chủ dự án đi ~40 phút); team đang chạy.
 - 10-24 11:03 brain a3-doi-soat 554d9ce: lead đọc hết script (chỉ ledger DB/WAL qua run-as, cột tiền, GO dry-run mặc định, không key/HTTP) → gộp main; unit chạy lại.
+- 10-24 11:05 frontend L-61: hook PC 5f0c6da ([app.usb_stt] tắt mặc định, app 186, smoke 142) + NSC 4f237dc; lead chốt usb_stt 8771, smoke-firefox mặc định đổi sang 8777.
