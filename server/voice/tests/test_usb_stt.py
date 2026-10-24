@@ -206,6 +206,37 @@ def test_khung_sai_sau_hello(tmp_path, frame):
     assert asyncio.run(go()) == U.CLOSE_BAD_FRAME
 
 
+# review la-brain a023d7f: khung text đo theo byte UTF-8; khung âm phải 640..8000 byte; proto phải là int
+@pytest.mark.parametrize('frame', [json.dumps({'type': 'ping', 'x': 'ặ' * 1400}, ensure_ascii=False),   # 1400 ký tự, > 4 KB UTF-8
+                                   b'', b'\x00\x00', b'\x00' * 638])
+def test_review_khung_text_theo_byte_va_khung_am_toi_thieu(tmp_path, frame):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await hello(ws)
+            await ws.send(frame)
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_BAD_FRAME
+
+
+@pytest.mark.parametrize('proto', [True, '1', 1.0])
+def test_review_proto_phai_la_so_nguyen(tmp_path, proto):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await ws.send(json.dumps({'type': 'hello', 'proto': proto}))
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_BAD_FRAME
+
+
+def test_review_gioi_han_so_khung(tmp_path):
+    async def go():
+        async with Rig(tmp_path) as r, r.connect() as ws:
+            await hello(ws)
+            for _ in range(U.MAX_FRAMES_WINDOW + 1):             # khung tối thiểu gửi dồn: chặn theo số khung
+                await ws.send(b'\x00' * U.MIN_BINARY)
+            return await _close_code(ws)
+    assert asyncio.run(go()) == U.CLOSE_TOO_FAST
+
+
 def test_am_nhanh_hon_hai_lan_thoi_gian_thuc(tmp_path):
     async def go():
         async with Rig(tmp_path) as r, r.connect() as ws:

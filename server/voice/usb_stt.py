@@ -45,8 +45,10 @@ REPO = Path(__file__).resolve().parents[2]
 DEFAULT_MANIFEST = REPO / 'profiles/manifest.toml'
 SR = 16000
 
-MAX_BINARY = 8000            # byte mỗi khung âm (250 ms)
-MAX_TEXT = 4096
+MIN_BINARY = 640             # byte mỗi khung âm: ≥ 20 ms (review la-brain 10f92bb: khung rỗng/2 byte không bị chặn)
+MAX_BINARY = 8000            # ≤ 250 ms
+MAX_TEXT = 4096              # byte UTF-8 (không phải số ký tự)
+MAX_FRAMES_WINDOW = 1000     # số khung âm tối đa trong RATE_WINDOW_S (20 ms × 2 lần thời gian thực)
 IDLE_S = 30.0
 RATE_WINDOW_S = 10.0         # âm vào nhanh hơn RATE_MAX lần thời gian thực trong cửa sổ này thì đóng
 RATE_MAX = 2.0
@@ -159,6 +161,7 @@ class _Phien:
         self.lock = asyncio.Lock()
         self.voice: VoiceSession | None = None
         self.am: deque[tuple[float, int]] = deque()   # (giờ nhận, số mẫu) trong cửa sổ RATE_WINDOW_S
+        self.mau_cua_so = 0                           # tổng mẫu trong cửa sổ (cộng dồn, không cộng lại cả deque)
         self.so_luot = 0
         self.mau = 0
 
@@ -204,12 +207,13 @@ class _Phien:
             return None
 
     def qua_nhanh(self, mau: int) -> bool:
+        """Quá nhịp mẫu (> RATE_MAX lần thời gian thực) hoặc quá số khung trong cửa sổ RATE_WINDOW_S."""
         now = self.o.clock()
         self.am.append((now, mau))
+        self.mau_cua_so += mau
         while self.am and now - self.am[0][0] > RATE_WINDOW_S:
-            self.am.popleft()
-        tong_s = sum(n for _, n in self.am) / SR
-        return tong_s > RATE_MAX * RATE_WINDOW_S
+            self.mau_cua_so -= self.am.popleft()[1]
+        return len(self.am) > MAX_FRAMES_WINDOW or self.mau_cua_so / SR > RATE_MAX * RATE_WINDOW_S
 
     async def run(self) -> None:
         bat_dau = self.o.clock()
@@ -229,7 +233,8 @@ class _Phien:
         if msg is None or msg.get('type') == 'websocket.disconnect':
             return
         hello = _json(msg)
-        if not hello or hello.get('type') != 'hello' or hello.get('proto') != PROTO:
+        # type(...) is int: True == 1 trong Python nên proto=true từng lọt (review la-brain 10f92bb)
+        if not hello or hello.get('type') != 'hello' or type(hello.get('proto')) is not int or hello['proto'] != PROTO:
             await self.dong(CLOSE_BAD_FRAME, 'hello')
             return
         try:
@@ -249,7 +254,7 @@ class _Phien:
                 return
             b = msg.get('bytes')
             if b is not None:
-                if len(b) > MAX_BINARY or len(b) % 2:
+                if not MIN_BINARY <= len(b) <= MAX_BINARY or len(b) % 2:
                     await self.dong(CLOSE_BAD_FRAME, 'audio')
                     return
                 if self.qua_nhanh(len(b) // 2):
@@ -282,7 +287,7 @@ class _Phien:
 
 def _json(msg: dict) -> dict | None:
     s = msg.get('text')
-    if s is None or len(s) > MAX_TEXT:
+    if s is None or len(s) > MAX_TEXT or len(s.encode('utf-8')) > MAX_TEXT:   # đo byte UTF-8 (review la-brain 10f92bb)
         return None
     try:
         v = json.loads(s)

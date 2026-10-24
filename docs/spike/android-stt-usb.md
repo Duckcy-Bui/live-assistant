@@ -63,7 +63,7 @@ PC:                                      ▼
 
 | Khung | Nội dung |
 |---|---|
-| binary | PCM s16le, 16 kHz, mono; 20–100 ms mỗi khung (640–3200 byte), tối đa 8000 byte |
+| binary | PCM s16le, 16 kHz, mono; 20–250 ms mỗi khung: 640–8000 byte, số byte chẵn (khung ngắn hơn bị từ chối) |
 | `{"type":"hello","proto":1,"profile":"chung","client":"a3/<ver>"}` | khung đầu tiên, bắt buộc. `profile` chọn prompt Whisper theo hồ sơ (`profiles/manifest.toml`) |
 | `{"type":"listen","on":false}` | ngừng nghe (tạm dừng, hoặc trợ lý bắt đầu đọc); bỏ đoạn đang dở như `set_listening(False)` |
 | `{"type":"listen","on":true}` | nghe lại |
@@ -88,8 +88,8 @@ Mốc thời gian trong khung là đồng hồ PC, chỉ để log. Độ trễ 
 
 ### 4.4 Giới hạn và mã đóng
 
-- Khung binary lớn hơn 8000 byte, khung text lớn hơn 4 KB, hoặc khung đầu không phải `hello`: đóng `4400 bad_frame`.
-- Âm vào nhanh hơn 2 lần thời gian thực trong 10 s: đóng `4429 too_fast` (điện thoại gửi theo nhịp micro, không phải file).
+- Khung binary ngoài 640–8000 byte hoặc số byte lẻ, khung text lớn hơn 4096 byte UTF-8, hoặc khung đầu không phải `hello` với `proto` là số nguyên 1: đóng `4400 bad_frame`.
+- Âm vào nhanh hơn 2 lần thời gian thực, hoặc quá 1000 khung, trong 10 s: đóng `4429 too_fast` (điện thoại gửi theo nhịp micro, không phải file).
 - Không có khung nào trong 30 s: đóng `4408 idle`.
 - `4409 busy` (đã có kết nối khác), `4503 stt_unavailable` (Whisper chưa nạp hoặc lỗi), `1001` khi máy chủ tắt.
 
