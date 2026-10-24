@@ -75,3 +75,27 @@ Probe được chạy với audit chặn socket/key/data thật/kho audio owner:
 owner, không GPU/API/A06/listener. Không chạy lại toàn bộ voice. Đây là lỗi
 mã được tái hiện bằng fixture, chưa có thử trên máy chủ thật. Chờ hash sửa hai
 P2 rồi kiểm lại; chưa đủ để bật Q6 hoặc xin thay owner đồng ý.
+
+## Phụ lục 23:54 — cf3e793d: khép hai P2 ở mức mã/CPU
+
+Pin `cf3e793d9e1d601cb650a0c51580766c896ecbd9` trên chuỗi de3defa +906f1139.
+Đọc diff: helper `await_task_settled` lặp shield, trả cờ hủy sau task thực xong;
+start đóng store trả muộn, `_io` giữ lock, close có task dọn riêng. Starter /stt
+bọc cả mở recorder/dựng server/chờ started trong try; cleanup chung dừng/chờ
+server trước đóng recorder, không dừng máy chủ chính.
+
+**76 target PASS /7,59s**, cùng ba file owner như trên, có bốn hồi quy mới
+của voice. Ba probe reviewer điều chỉnh đúng lịch release: yêu cầu task còn
+pending qua cancel lặp, sau đó người điều khiển nhả Event trước await hoàn tất
+(không giữ Event tới finally, vì đó sẽ tạo deadlock giả khi mã drain đúng).
+`cap_audio_fixed_probe.py` cùng JSON SHA chứng minh:
+
+- Save cancel3 lần, close cancel2 lần: thread quan sát `closed=false`, close
+  xảy ra sau thread xong (`close_before_thread_finished=false`).
+- Start cancel3 lần: `opened=closed=1`, recorder không giữ store sau hủy.
+- Hủy startup: `[recorder_start, recorder_close]`, server task không pending.
+
+Audit socket/key/data thật/kho âm: blocked_attempts=[]. Không runtime,
+không GPU/model/API/A06. Ghi chú I/O latency đã được voice thêm vào CAP-AUDIO.
+**ĐẠT phạm vi source/CPU**, không còn blocker từ hai P2 đã nêu. Không thay
+owner Q6 đồng ý/GO GPU; mặc định và toàn bộ cổng opt-in giữ nguyên.

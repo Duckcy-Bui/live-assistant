@@ -1,0 +1,32 @@
+{
+  "save_double_cancel": [
+    [
+      "thread_resumed_closed",
+      false
+    ],
+    [
+      "close_before_thread_finished",
+      false
+    ]
+  ],
+  "start_double_cancel": {
+    "opened": 1,
+    "closed": 1,
+    "recorder_store": false
+  },
+  "usb_start_cancel": {
+    "calls": [
+      "recorder_start",
+      "recorder_close"
+    ],
+    "server_task_pending": false
+  },
+  "pins": {
+    "server/voice/cap_audio.py": "a78803a726ca9295595d96e601e29b66509842aba818825180a53891dc8f1fcf",
+    "server/voice/usb_stt.py": "d19a02dc9336b39ba93f0f2093ef98c9754a91a9498e0bcedbeb19b5902edb84",
+    "server/brain/reviews/cap_audio_fixed_probe.py": "2e7b42d533e1223c1821663aeef8611438809bcd0b3a745041e2fbdc2795080f"
+  },
+  "candidate": "cf3e793d9e1d601cb650a0c51580766c896ecbd9",
+  "blocked_attempts": [],
+  "scope": "CPU fake Store/thread/uvicorn; no socket/model/owner audio/key"
+}
