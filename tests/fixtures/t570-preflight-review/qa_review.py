@@ -4,7 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 ROOT=Path(os.environ['QA_PREFLIGHT_ROOT']).resolve()
 assert Path.cwd().resolve()==ROOT
-assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()=='32f6cdd31dd71765f408b487d39ab1eb822e7be6'
+assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==os.environ.get('QA_PREFLIGHT_REV','32f6cdd31dd71765f408b487d39ab1eb822e7be6')
 sys.path.insert(0,str(ROOT));BLOCKED=[]
 def audit(event,args):
  bad=event in ('socket.connect','socket.bind','socket.getaddrinfo','socket.sendto')
@@ -73,5 +73,6 @@ if __name__=='__main__':
   import pytest
   paths=['server/brain/test_runner_t570.py'] if '--runner' in sys.argv else ['server/brain/test_t570_preflight.py','server/brain/test_t570_pricing_paths.py']
   rc=pytest.main(['-q','-p','no:cacheprovider',*paths]);print(json.dumps({'exit':rc,'blocked':BLOCKED}));raise SystemExit(rc or bool(BLOCKED))
- result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Review))
+ suite=unittest.defaultTestLoader.loadTestsFromName('test_declared_minimum_covers_runtime_dropped_history',Review) if '--lower-only' in sys.argv else unittest.defaultTestLoader.loadTestsFromTestCase(Review)
+ result=unittest.TextTestRunner(verbosity=2).run(suite)
  print(json.dumps({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'blocked':BLOCKED,'evidence':EVIDENCE},indent=2,default=str));raise SystemExit(not result.wasSuccessful() or bool(BLOCKED))

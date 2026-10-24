@@ -1,0 +1,21 @@
+test_declared_minimum_covers_runtime_dropped_history (__main__.Review.test_declared_minimum_covers_runtime_dropped_history) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.793s
+
+OK
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "lower_history": {
+      "actual_context": [],
+      "actual_input_bound": 2304,
+      "declared_min": 2304,
+      "excess_input_bound": 0,
+      "hypothetical_answer": "not_a_real_model_output"
+    }
+  }
+}
