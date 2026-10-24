@@ -923,3 +923,19 @@ Sau đócopy3probeQA mới vào testrootphienowncheckout; `tests/fixtures/androi
 8DEXscanđủbằngdexdumpstreaming:82network-reference invokes(kểcảgetter/signature), trongnamespaceappchỉShopMessagesClient/ownlambda +PhienChung ctor, khôngappgọiKotlin/AndroidXhelpernetwork. Appsource1URLapi/v1/messages+1URL.openConnection; noothernetworksource; appNSCbase/domainchỉsystem/noCleartext/noDebug,7quyềnAndroid+1signatureinternal,test0. Rawscanner `.scratch/a3-2b40693-network-calls.json`, source-network, resource/manifest/permission files. CácGradle/scannerđãxong; cònbáocáo/evidence/commit+gửihash. Khôngadb/API/GPU/key thật/cài. Cầnrà6caseKeystorefixturealiastrướckếtluậncài,teststhiếtbịchưaQArun.
 
 Keyreport2559c617 đãĐẠT2P2source/JVM; instrumentationSQLowner7/7+evidence87b26db6 làownerA06,khôngQAdevice. KhôngnhậntestsupToDatehayrawclippedthànhPASS; logcácfalsewiringrun giữvàreportđãghi.
+
+## 2026-10-24T11:08:29+07:00 — DONE mạng/RunBudget A3 2b40693
+
+Commit 62fadafe2153a6f3b4de8e4b54f7986547816903: bench/ANDROID-A3-RUN-SECURITY-REVIEW.md +JSONevidence+tests/fixtures/android-run-review (3probe+init+DEXscanner). ĐẠT cổng review cài thử theo lead10:49(A), không thay GO/trảtiền/thiếtbị. 230JVMclean35s +3QAriêng12s,0fail/error/skip; XMLđãđọc. APK6200b07d51dd610f7240251aa87a79d800c808688856423580d9990e6020af49/testd6028f34f70795b9d06b46e162873d09578a2b51e0914422a1bb5b34301f5c83. 8DEX82network-reference (không82request); appchỉclient, libraryhelperskhôngappgọi theoA. NSCsystemCA/noCleartext/noDebug;7quyềnAndroid+signatureinternal/test0. R8trướcrelease/A4cònchưađo. RunBudgetthiếu/expiredfile=>chua_co_luot_thu trướcảnh; expirysauframe=>budget_deniedGO/NOT_SENT/noKeyHTTP; keyProviderprobeassertcommittedRESERVED rồiFINAL0. Capprimitive5000,buổithật300+hạnlead; khôngđồngbộPCledger. 6Keystoreinstrumentcaseđọcmãfixture,QAdeviceUNRUN; ledger7/7A06làownerbrainkhôngQArun.
+
+LệnhCPU: JDK21/SDKcósẵn/CUDA_VISIBLE_DEVICES=/HF_HUB_OFFLINE=1 ./gradlew --offline --no-daemon --max-workers=2 clean assembleDebug testDebugUnitTest assembleDebugAndroidTest. ProbeđãcopyvàotestrootcheckoutQAchỉriêng,init -PqaRunTmpDir rồi --tests '*.QaRunGateReviewTest'. CácGradle/scannerđãkếtthúc; khôngcònexecdàiQA. Khôngadb/API/GET/key/GPU/worker/cổng/cài. KhôngsửaAndroidpeer/main. Maincoordchỉappend.
+
+Mới nhận tooloffline554d9ce từbrain, chưađọcmã/chưachạy/khôngadb; chờleadgiaoreviewnếucần. Bước tiếp: lead review/cherry-pickcommitreport, quyếtslotcài/GO; QAkhôngtựcài. Khôngtựchạythêmtestkhôngcầnthiết.
+
+## 2026-10-24T11:12:13+07:00 — DONE tool đối soát554d9ce
+
+Lead11:08giao trướcA3~11:30; commit7b21c4435c4cc98530f7a429ef83f4a4d95d4fb5: bench/ANDROID-A3-RECONCILE-REVIEW.md+JSON và6probe tests/fixtures/android-reconcile-review/test_qa_a3_tool.py. Pin554d9ce035ad92b61df1d2af75f0a3c9854627c3 xuấttooltừGitvào `.scratch/a3-tool-review`, khôngpeerWIP. 12ownerCPU chạyQA0,169sPASS;6QAriêng0,083sPASS;bash-nexit0. Probes GOlocalexclusive/0600, remoteGO+pending+symlinksentinel khôngđổi bằngshellgiả, dryrun0process, WALthayđổichặn2capture, Decimalcentlẻ/unknownkhônghạtiền, pendingngoàirunchặn. Lượtđầu1QAassertsaiđuôi0củaDecimal(32.500vs32.50000)đãsửathànhsogiátrị, khônglỗiproduction. RawQA `.scratch/a3-tool-qa.log`,JSONghimSHA/source/log.
+
+ĐẠT source/CPU dướiquytắcmộtoperatorA06. Cảnhbáo khôngkhóaatomicgiữahaingườicùngputGO(checkrồicat/mv); khôngchạydouble --apply. --drain-clean/samekey/PCHOLD/shopsettled cầnleadACK,2copybyteidenticalkhôngthayEOF/usageafter. MATCHchỉtiềnphầnđãchạy,khôngđủ5câu/Androidacceptance. Khôngadb/GET/API/key/GPU/cổng/worker/càitừQA. Khôngsửatoolpeer. MọiQAprocessđãxong.
+
+Lệnhtest: QA_A3_TOOL_SOURCE=<checkout-ghim>/android/tools/a3_doi_soat.py CUDA_VISIBLE_DEVICES= python3 tests/fixtures/android-reconcile-review/test_qa_a3_tool.py -v; ownerunittestdiscovernhưREADME. Cònlạileadgộpreport/quyếtoperator,QAkhôngtựdùngthiếtbị.

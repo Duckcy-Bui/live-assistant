@@ -436,3 +436,7 @@
 - 2026-10-24T11:06:14+07:00 START reviewPC/stt d1a1601 theo lead11:05, source+CPUfake, khôngGPU/model/API/adb/cổngdịchvụthật.
 
 - 2026-10-24T11:10:20+07:00 Review /stt d1a1601+a023d7f CHƯA ĐẠT: hash report 10f92bb9395cb211e0127198e1d7673b8314d150, server/brain/reviews/USB-STT-SECURITY-REVIEW.md. P2 text4KB đếm len ký tự (:283) nên ping~6KB nhận; P2 audio0/2byte (:252, :206–212) không cận sốframe, queue/sum tăng dù nhịp mẫu chưa chạm. Thấp proto=True nhận (:232). Đã tái hiện CPU: 17 owner tests PASS5,18s, 5 probe độc lập PASS0,26s (3counterexample, không phải sản phẩmPASS). Header/token/Origin/Sec-Fetch-Site/Host, route chỉstt, busy/idle/ping và tắtlogchữ đã kiểm. Không sửa production, không GPU/adb/API/token thật. Chờ voice sửa hash để kiểm lại.
+
+- 2026-10-24T11:14:40+07:00 START kiểm lại /stt 041e94b tại la-brain-review-usb-stt-fixed; CPU fake/loopback, không GPU/API/adb/token thật.
+
+- 2026-10-24T11:15:36+07:00 DONE review /stt 041e94b: ĐẠT CPU, hai P2 + thấp proto đã khép. Hash 2c646675c205038cea511d175af63978dbf39108; 32 PASS/6,94s (25 owner +7 độc lập), UTF8 4096/4097, audio640..8000chẵn, 1000/1001frames và running window/expiry đúng. Không source voice sửa/API/GPU/adb/token thật; loopback fixture cổng tạm. Report server/brain/reviews/USB-STT-FIXED-REVIEW.md.
