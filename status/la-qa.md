@@ -506,3 +506,5 @@
 - 2026-10-24T22:27:24+07:00 DONE cổng ảnh A4 lead22:23:449d892814a59f39f0b9aea9616a1d147c810f2e trên la-qa-a4-clean,42PASS4sub1,20s CPU audit. after_draw>=0 + nearest đúng/hoa0/gap>=0,00010/khop>=0,99990; không sàn300ms. Thiếu khung giữ setup UNASSESSED, không tự chấm model. Đã báo lead/PO cập nhật canonical; không API/adb/GPU.
 
 - 2026-10-24T22:34:25+07:00 START lead22:34 review ứng viên A4 7a4e352: giải xung đột khiNghe/mốc chu_nhan_cuoi/format moc+khung, archive JVM offline. Không API/adb/GPU.
+
+- 2026-10-24T22:45:04+07:00 UPDATE review A4:7a4e352 clean285PASS57s/APK35264115;96a45e2 clean286PASS44s/APK3fb03400 +3QA JVM8s +3Python0,03s. Lead22:44 đổi kết luận sang997188a (bắt tay WS); đang kiểm delta/build hash cuối, chưa báo ĐẠT997. Không API/adb/GPU.
