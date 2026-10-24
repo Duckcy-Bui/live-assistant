@@ -25,7 +25,13 @@ class KetNoiWs private constructor(private val sock: Socket, private val vao: In
     @Volatile private var daDong = false
 
     companion object {
-        private const val GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC11B65"
+        // RFC 6455 mục 1.3. Bản trước chép sai 4 ký tự cuối (…C11B65) và server giả trong test cũng sai theo, nên test
+        // vẫn pass; A06 22:31 mọi lần nối /stt đều 'bat_tay'. Test acceptChuanRfc6455 ghim vector mẫu của RFC.
+        private const val GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+
+        /** Giá trị Sec-WebSocket-Accept đúng cho [key] (RFC 6455). */
+        internal fun accept(key: String): String = Base64.getEncoder().encodeToString(
+            MessageDigest.getInstance("SHA-1").digest((key + GUID).toByteArray(Charsets.ISO_8859_1)))
         const val TOI_DA_KHUNG = 64 * 1024
         const val CONG_STT = 8771
         private const val DUONG_STT = "/stt"
@@ -62,8 +68,7 @@ class KetNoiWs private constructor(private val sock: Socket, private val vao: In
                 val dong = try { docHeaderHttp(vao) } catch (e: java.net.SocketTimeoutException) { throw LoiKetNoi("het_han") }
                 val trangThai = dong.firstOrNull()?.split(' ')?.getOrNull(1)
                 if (trangThai != "101") throw LoiKetNoi("http_${trangThai ?: "?"}")
-                val mong = Base64.getEncoder().encodeToString(
-                    MessageDigest.getInstance("SHA-1").digest((key + GUID).toByteArray(Charsets.ISO_8859_1)))
+                val mong = accept(key)
                 val accept = dong.drop(1).firstOrNull { it.startsWith("sec-websocket-accept:", ignoreCase = true) }
                     ?.substringAfter(':')?.trim()
                 if (accept != mong) throw LoiKetNoi("bat_tay")

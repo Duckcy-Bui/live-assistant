@@ -44,7 +44,7 @@ class MayChuWsGia(private val tuChoi: Int? = null, private val acceptSai: Boolea
         if (tuChoi != null) { ra.write("HTTP/1.1 $tuChoi Forbidden\r\nContent-Length: 0\r\n\r\n".toByteArray()); k.close(); return@runCatching }
         val key = header.peek()!!["sec-websocket-key"]!!
         val acc = if (acceptSai) "sai" else Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-1")
-            .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC11B65").toByteArray()))
+            .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").toByteArray()))
         ra.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: $acc\r\n\r\n".toByteArray())
         daBatTay.countDown()
         while (true) {
@@ -142,6 +142,11 @@ class KetNoiWsTest {
         try { KetNoiWs.noiCong(80, emptyMap(), 100, 100); fail() } catch (_: IllegalArgumentException) {}
     }
     private fun noiThu(m: MayChuWsGia) = runCatching { noi(m) }
+
+    @Test fun acceptChuanRfc6455() {
+        // vector mẫu RFC 6455 mục 1.3: độc lập với GUID trong mã (A06 22:31: GUID chép sai, server giả sai theo)
+        assertEquals("s3pPLMBiTxaQ9kYGzzhZRbK+xOo=", KetNoiWs.accept("dGhlIHNhbXBsZSBub25jZQ=="))
+    }
 
     @Test fun loiBatTay() {
         fun ma(f: () -> Unit) = try { f(); null } catch (e: LoiKetNoi) { e.ma }
