@@ -41,6 +41,23 @@ Trước bản thử có trả tiền, QA phải có kiểm Kotlin với provide
 
 **Cổng trước thử model:** đường micro trực tiếp phải trả một câu không rỗng, đúng lời mẫu cơ bản; một app thử phải có hình mới; giọng offline đọc được; quyền/trạng thái và ngân sách có test giả. Nếu chưa có, tiếp tục A2/fixture, chưa chạy vòng model để “thử xem”. Pin/nhiệt 30 phút còn thiếu được giữ trong báo cáo, không biến buổi rút gọn thành nghiệm thu dùng hằng ngày.
 
+### 2.1. Chế độ cáp L-61: số đo GPU `/stt` bằng giọng tổng hợp
+
+Theo bàn giao **la-voice 11:18 ngày 24/10** trong `status/la-voice.md` và số bổ sung lead **11:21**. Bộ vào gồm **33 câu tổng hợp từ `tests/fixtures/tts`**, gửi bằng client giả lập điện thoại tới `/stt` trên PC; **chưa phải giọng chủ dự án qua micro A06**, cũng chưa chứng minh toàn đường USB/Android chạy được.
+
+| Phạm vi chấm | Cấu hình / đường nhận giọng | WER |
+|---|---|---|
+| Cả 33 câu, giữ cả câu bị từ chối | `/stt`, hồ sơ Chung: 32 kết quả cuối (`final`) + 1 câu bị từ chối (`rejected`) | **0,162 (16,2%)** |
+| Cả 33 câu | `/stt`, hồ sơ Code | **0,1829 (18,29%)** |
+| Cùng 32 câu có kết quả cuối | `/stt`, hồ sơ Chung | **0,1298 (12,98%)** |
+| Cùng 32 câu có kết quả cuối | `/stt`, hồ sơ Code | **0,1514 (15,14%)** |
+| Cùng 32 câu để đối chiếu | Whisper gốc, `beam5 plain` theo bàn giao voice | **0,1274 (12,74%)** |
+| Số đối chiếu A2 trên A06 | Google trên điện thoại, lần 4 nút 2 | **0,3555 (35,55%)** |
+
+**Độ trễ riêng của nhận giọng:** từ lệnh chốt (`commit`) tới kết quả cuối: p50 **1 ms**, p90 **khoảng 40 ms**; thời gian STT (`stt_ms`): p50 **500 ms**, p90 **571 ms**. Đây là hai khoảng đo khác nhau; không lấy 1 ms làm thời gian nhận giọng toàn câu hoặc độ trễ nghe câu trả lời model theo L-21.
+
+**Cách dùng số:** bảng 32 câu chỉ giúp so cùng mẫu, không thay điểm cả 33 câu và không bỏ câu bị từ chối để báo đạt. Số Google là đối chiếu từ lần A2 riêng, không gộp vào mẫu `/stt`. **A4 vẫn chấm WER ≤10% bằng giọng chủ dự án, đủ 30 câu/379 từ, nói vào micro A06 ở chế độ cáp** theo L-60/L-61; phần đó **UNRUN** từ bằng chứng này. Không lấy giọng tổng hợp hoặc WER PC cũ thay lần đo owner.
+
 ## 3. GO và ngân sách — cấp riêng từng lần
 
 Lead ghi GO ref, ngày/múi giờ, hash APK/commit/config/prompt/bộ mẫu, model/giá, phiên bản key, người chạy, slot A06, số lượt và trần. Chỉ app team theo L-59; chủ dự án tự chọn nguồn/quyền. Không đọc tin nhắn, ảnh, tài khoản hoặc dữ liệu app khác; dùng app thử/hình tổng hợp của team.
