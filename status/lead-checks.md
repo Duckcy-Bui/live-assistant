@@ -793,3 +793,4 @@
 - 10-24 11:26 cron: A06 rút; voice fix cap-noi.sh, frontend fix ws.py, qa chờ voice, brain chờ 2 fix, po → hướng dẫn chế độ cáp.
 - 10-24 11:29 frontend P2-1 a3f807e → brain kiểm lại. Có LISTEN 8771 lạ ~11:28, đã đóng lúc 11:30, đang hỏi voice/brain/qa.
 - 10-24 11:31 brain 01daab0: P2-1 a3f807e ĐẠT. Gộp hook khi P2-2 (voice usb_stt.py) cũng đạt.
+- 10-24 11:31 watchdog: qa → công cụ chấm A4; po → bộ câu + rubric + lời mời A4; brain → T5.70/G3 offline. voice fix cap-noi/usb_stt, frontend R8.

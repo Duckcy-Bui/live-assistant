@@ -394,3 +394,4 @@
 - 11:19 lead 11:13: fef3d6a khoá 127.0.0.1:8771/stt trong KetNoiWs + MicAndroid khung đủ; brain ĐẠT /stt 041e94b (2c64667); đã báo frontend + lead
 - 11:21 bắt đầu lead 11:21: kịch bản thử chế độ cáp trên A06 (offline)
 - 11:22 ưu tiên lead 11:22: sửa P2 cap-noi.sh (khoá 8771) trên nền main, nhánh la-voice-cap-noi
+- 11:31 8b9f4d0 cap-noi.sh khoá 8771 (nền main), gửi qa + lead; tiếp P2-2 SystemExit

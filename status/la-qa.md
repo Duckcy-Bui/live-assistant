@@ -456,3 +456,5 @@
 - 2026-10-24T11:21:41+07:00 START QA la-android-a3-cap228bb39 so2b40693 theo lead11:21; archiveclean/unit/lint/APK/mạngNSC/quyền/scriptcap-noi; khôngadb/API/cài. Phát hiện cap-noi.sh không có trongpin228bb39, đang tìm hashowner để báo thiếu scope.
 
 - 2026-10-24T11:25:36+07:00 BLOCKED fullQA228bb39 M5scriptP2portoverride; report86397ca6eec841b3bcb4903c563e96db19684a8e. AppM1–4 ĐẠT256PASS/lint0error8warn/archive55s/APKfe9fd30f/7quyềnkhôngđổi. Script31ed61d khôngtrongappPin, adbgiaGo8770lọt; chờvoicehashfix, khôngADB/API/cài.
+
+- 2026-10-24T11:31:51+07:00 START kiểmfixscript8b9f4d0 choP2review86397ca; chỉadb/curlgiả khôngbindcổng/điệnthoại.
