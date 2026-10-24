@@ -803,3 +803,4 @@
 - 10-24 11:52 QA 8f58b09: 79c5230 khép R1–R5; frontend đang ghép APK. po → đề nghị GO A4.
 - 10-24 11:53 frontend ghép bf5a047 (cap) / 6e4c5ce (a4). Test chập chờn forcedDrainSettles… (có trong 2b40693) → brain tìm gốc trước A3.
 - 10-24 11:55 cron: 6/6 chạy, A06 rút.
+- 10-24 11:56 po GO A4 nháp 31a232f (main). QA viewer 90a32a7: F1 P2 snapshot, F2 P3 draw proof → frontend đang sửa. brain thêm --cap-vnd cho go sau test chập chờn.

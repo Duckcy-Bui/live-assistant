@@ -466,3 +466,5 @@
 - 2026-10-24T11:48:25+07:00 BLOCKED bbfc8dd toolreview8d42a05a4ff5c5bc651160751247bd4649ab204e:7probe1PASS6FAIL(R1/R2/R4),R3runas/R5docsource; appdd55archive259PASS/lint0error8warn/7quyền. Chờvoicefix; STARTqueuexemảnhd1820e2 trướcA4tooltheolead11:47. KhôngADB/API/cài.
 
 - 2026-10-24T11:51:49+07:00 DONE fix79c5230 source/toolCPU:7QA+4toolPASS/bash-n,report8f58b09cd1bfd50ef511af480807fe0fa06c0710; appghépfilesDirfixchưaQAbuild. Tiếpqueue d182xemảnh → c6ddb71probe → A4WIP5715b88.
+
+- 2026-10-24T11:56:20+07:00 Reviewviewerd18290a32a761ec386be4a781e3771aaeeb3086ebfe2:262PASS62s/lint0+9/14assetsmatch/7quyền/logsạch; BLOCKEDF1P2snapshotbyte-time(nonA06repro),F2P3postmốc. Frontendnhậnsửa. STARTc6ddb71cacheguardoffline; A4WIPxếpsau.
