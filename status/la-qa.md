@@ -504,3 +504,5 @@
 - 2026-10-24T22:24:41+07:00 START lead22:23: cổng ảnh A4 bỏ sàn300ms, nhận after_draw>=0 + nearest đúng/hoa0/gap>=0,00010/khop>=0,99990; cập nhật tool/docs và test CPU giả, không adb/API.
 
 - 2026-10-24T22:27:24+07:00 DONE cổng ảnh A4 lead22:23:449d892814a59f39f0b9aea9616a1d147c810f2e trên la-qa-a4-clean,42PASS4sub1,20s CPU audit. after_draw>=0 + nearest đúng/hoa0/gap>=0,00010/khop>=0,99990; không sàn300ms. Thiếu khung giữ setup UNASSESSED, không tự chấm model. Đã báo lead/PO cập nhật canonical; không API/adb/GPU.
+
+- 2026-10-24T22:34:25+07:00 START lead22:34 review ứng viên A4 7a4e352: giải xung đột khiNghe/mốc chu_nhan_cuoi/format moc+khung, archive JVM offline. Không API/adb/GPU.

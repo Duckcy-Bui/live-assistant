@@ -433,3 +433,5 @@
 - 22:26:33 NHẬN A06 + GO GPU (lead 22:26, tới 23:15): bài thử cáp, APK c9bf286
 - 22:27:33 máy chủ /stt sẵn sàng 22:27:25 (2180 MiB); cap-noi.sh + cap-thu.sh day xong
 - 22:27:46 mở A2Activity, báo lead cho owner bấm nút 5
+- 22:33 bat_tay = GUID WebSocket sai trong KetNoiWs (lỗi la-voice); đang sửa + build APK
+- 22:34 e724a924 sửa GUID, APK 948c76f0…; xin GO install

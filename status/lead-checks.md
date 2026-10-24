@@ -837,3 +837,4 @@
 - 10-24 22:23 hiệu chỉnh A4 A06 (bench/results/a4-hieu-chinh-20261024-2222.log): khung sau vẽ đều khop 1,0; gap min 0,0004; sàn 300 ms bỏ (màn tĩnh không có khung mới). Thiếu G03/G04/G10.
 - 10-24 22:25 cron: A06 nối, lead giữ máy (hiệu chỉnh A4 bù G03/G04/G10). voice chờ bài cáp; qa/po sửa cổng ảnh.
 - 10-24 22:26 hiệu chỉnh A4 A06 xong 15/15 ca đạt cổng (≥0 ms, gan_nhat đúng, hoa=0, gap ≥0,0001, khop=1,0); gap min 0,00039931 (G01/L01). Giao A06 + GO GPU 0đ cho la-voice (bài thử cáp) tới 23:15.
+- 10-24 22:35 bài cáp: bat_tay do GUID WebSocket sai trong KetNoiWs (voice); fix e724a924 (chỉ GUID + test RFC), lead build lại SHA 948c76f0… khớp; GO voice install -r.
