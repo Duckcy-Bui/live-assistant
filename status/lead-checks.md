@@ -921,3 +921,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 03:21 brain đề xuất L-57 tiếp (e90b687, sau 2532f11): B + hint ước p50 3,29–3,39/p90 3,73–3,83 s; + cache lạc quan p90 3,31–3,41 s; đo 3 điều kiện B/B+cache/B+cache+hint ~72 payload, chi thật ước 450–650đ, trần đề xuất 3.000đ — ĐỂ OWNER DUYỆT sáng, không chạy đêm nay. Chờ PO chấm chất lượng.
 - 10-25 03:25 cron: A06 rút; po chấm mù; qa review 2532f11.
 - 10-25 03:31 po khóa điểm mù run3: c05ea54, scores SHA 6f6ab38b… (file đĩa = commit). Lead cho mở nhãn: brain áp mapping dbfd14e1… lên điểm đã khóa, tính theo rubric.
+- 10-25 03:35 mở nhãn run3 (1f56a12): guidance A 18/20 (36/40 ý), B 19/20 (39/40); limits A 9/10, B 9/10 + L02 UNRUN; mất ý A→B 0 quan sát; B câu cụt D01, đoạn đầu không ích C04/D01. Kết luận: CHƯA ĐỦ chọn B (L02 chưa chạy, cần 10/10). Chờ QA + PO kiểm dẫn xuất.
