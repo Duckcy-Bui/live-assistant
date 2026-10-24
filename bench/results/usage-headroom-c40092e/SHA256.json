@@ -1,0 +1,12 @@
+{
+  "bench/results/usage-headroom-c40092e/monotonic.txt": "6be75ecec62d3470225c30f9d4cef04751e68a88bb1c1c6a4dd90cc581f22717",
+  "bench/results/usage-headroom-c40092e/suite.txt": "4dfc90cd938b15fcd074f733b0ec07365735b9ca323e0ac88325b83911818974",
+  "bench/results/usage-headroom-c40092e/original-six.txt": "bed938f906e2812f767d98f4faad2140ebe9be055f6f371917223f7b970440c7",
+  "bench/results/usage-headroom-c40092e/evidence.json": "e540b4f370c5f994374ba3e85dfbb43129db5bdd6e8264cb34bb5a2aa048c4b4",
+  "tests/fixtures/usage-headroom-review/qa_headroom.py": "c4827da882d05e6f57eeadb302801fcd066971a4843434c7042d0cf60ee1c254",
+  "tests/fixtures/usage-headroom-review/qa_monotonic.py": "52a99055858f72570b373a5d6487e79d988eee46c0c76eedbc0caf7082a27341",
+  ".scratch/usage-c40092e/server/brain/t570_budget.py": "edaff7c4cce62f75a48770107dc5330c941bea81d9e92650fe8388da6f5c1579",
+  ".scratch/usage-c40092e/server/brain/t570_finalize.py": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45",
+  ".scratch/usage-c40092e/server/brain/probe_t540.py": "6034819f0ddf3b426fde43163d1f2aa6bf1c9a875df83b908443c503642718bf",
+  ".scratch/usage-c40092e/server/brain/ledger.py": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651"
+}

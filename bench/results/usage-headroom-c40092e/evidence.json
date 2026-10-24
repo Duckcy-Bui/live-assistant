@@ -1,0 +1,49 @@
+{
+  "revision": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "counts": {
+    "admitted": 121,
+    "denied": 159,
+    "finalized": 98,
+    "checkpoints": 135
+  },
+  "evidence": {
+    "estimated_final_True": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "estimated_final_False": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "repeated": [
+      "50",
+      "50",
+      "50",
+      "50",
+      "50"
+    ]
+  },
+  "suite": {
+    "passed": 176,
+    "subtests": 2769,
+    "seconds": 61.11,
+    "blocked": []
+  },
+  "qa_monotonic": {
+    "tests": 10,
+    "seconds": 2.924,
+    "seeds": 24,
+    "events_per_seed": 24,
+    "includes_original_six": true
+  }
+}

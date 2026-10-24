@@ -1,0 +1,51 @@
+test_below_baseline_saved_before_error (__main__.Monotonic.test_below_baseline_saved_before_error) ... ok
+test_both_arms_share_high_water_after_zero_final (__main__.Monotonic.test_both_arms_share_high_water_after_zero_final) ... ok
+test_new_final_lower_cost_does_not_lower_admission_or_change_ledger_truth (__main__.Monotonic.test_new_final_lower_cost_does_not_lower_admission_or_change_ledger_truth) ... ok
+test_observed_cap_cannot_reopen (__main__.Monotonic.test_observed_cap_cannot_reopen) ... ok
+test_old_estimated_final_after_new_request (__main__.Monotonic.test_old_estimated_final_after_new_request) ... ok
+test_old_estimated_final_before_new_request (__main__.Monotonic.test_old_estimated_final_before_new_request) ... ok
+test_repeated_lower_usage_does_not_absorb_new_request (__main__.Monotonic.test_repeated_lower_usage_does_not_absorb_new_request) ... ok
+test_reserve_snapshot_before_caller_observes_totals (__main__.Monotonic.test_reserve_snapshot_before_caller_observes_totals) ... ok
+test_seeded_interleavings_without_poll_between_reserve_and_settle (__main__.Monotonic.test_seeded_interleavings_without_poll_between_reserve_and_settle) ... ok
+test_unknown_remains_full_reserve_and_blocks (__main__.Monotonic.test_unknown_remains_full_reserve_and_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.924s
+
+OK
+{
+  "revision": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "counts": {
+    "admitted": 121,
+    "denied": 159,
+    "finalized": 98,
+    "checkpoints": 135
+  },
+  "evidence": {
+    "estimated_final_True": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "estimated_final_False": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "repeated": [
+      "50",
+      "50",
+      "50",
+      "50",
+      "50"
+    ]
+  }
+}

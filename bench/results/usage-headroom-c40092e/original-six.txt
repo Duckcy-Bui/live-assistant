@@ -1,0 +1,47 @@
+test_below_baseline_saved_before_error (__main__.Headroom.test_below_baseline_saved_before_error) ... ok
+test_observed_cap_cannot_reopen (__main__.Headroom.test_observed_cap_cannot_reopen) ... ok
+test_old_estimated_final_after_new_request (__main__.Headroom.test_old_estimated_final_after_new_request) ... Executing <Task pending name='Task-12' coro=<Headroom.test_old_estimated_final_after_new_request() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:59> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.114 seconds
+Executing <Task finished name='Task-12' coro=<Headroom.test_old_estimated_final_after_new_request() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:59> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.222 seconds
+ok
+test_old_estimated_final_before_new_request (__main__.Headroom.test_old_estimated_final_before_new_request) ... Executing <Task pending name='Task-19' coro=<Headroom.test_old_estimated_final_before_new_request() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:58> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.219 seconds
+ok
+test_repeated_lower_usage_does_not_absorb_new_request (__main__.Headroom.test_repeated_lower_usage_does_not_absorb_new_request) ... Executing <Task pending name='Task-26' coro=<Headroom.test_repeated_lower_usage_does_not_absorb_new_request() running at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:63> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:922, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.212 seconds
+Executing <Task finished name='Task-26' coro=<Headroom.test_repeated_lower_usage_does_not_absorb_new_request() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:60> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.205 seconds
+ok
+test_unknown_remains_full_reserve_and_blocks (__main__.Headroom.test_unknown_remains_full_reserve_and_blocks) ... Executing <Task finished name='Task-33' coro=<Headroom.test_unknown_remains_full_reserve_and_blocks() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/usage-headroom-review/qa_headroom.py:70> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.109 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.168s
+
+OK
+{
+  "revision": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "blocked": [],
+  "evidence": {
+    "estimated_final_True": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "estimated_final_False": {
+      "before": "50",
+      "after": "50",
+      "admitted30": false,
+      "ledger": 25.0,
+      "billing": "not_measured"
+    },
+    "repeated": [
+      "50",
+      "50",
+      "50",
+      "50",
+      "50"
+    ]
+  }
+}
