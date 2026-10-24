@@ -27,13 +27,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.os.SystemClock
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
 import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import vn.live.assistant.giong.BaiDocCap
+import vn.live.assistant.giong.CauThu
+import vn.live.assistant.giong.HenGioAndroid
+import vn.live.assistant.giong.KenhCapWs
+import vn.live.assistant.giong.KetQuaCauThu
 import vn.live.assistant.giong.KhoaNhanDang
+import vn.live.assistant.giong.MicAndroid
+import vn.live.assistant.giong.chayTrenLuongChinh
 import vn.live.assistant.giong.PhienNghe
 
 /** Khoá chung cả process (KhoaNhanDang.CHUNG, lead 23:53): một lúc chỉ một phép thử dùng bộ nhận dạng/giọng đọc, kể
@@ -52,6 +64,7 @@ class A2Activity : ComponentActivity() {
     private val nhatKy = mutableStateListOf<String>()
     private val dangChay = mutableStateOf(false)
     private val cauDangDoc = mutableStateOf<String?>(null)   // chế độ đọc trực tiếp: câu chủ dự án cần đọc to
+    private val baiCap = mutableStateOf<BaiDocCap?>(null)     // nút 5 đang chạy: để nút "Gửi câu này" chốt lượt
 
     private fun thuMuc(ten: String) = File(getExternalFilesDir(null), "a2/$ten").apply { mkdirs() }
     private fun gio() = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
@@ -152,6 +165,46 @@ class A2Activity : ComponentActivity() {
                 nhatKy.add("Đọc trực tiếp: $n/${CAU_DOC.size} câu có chữ → ${ra.name}")
             } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("4. Đọc trực tiếp 5 câu (dùng micro, không lưu âm)")
+            }
+            // 5 (L-61, lead 11:21): bộ WER 30 câu / 379 từ qua CÁP tới Whisper trên PC (/stt). Cần cap-noi.sh (token +
+            // adb reverse 8771) và android/tools/cap-thu.sh day (đẩy câu vào a2/in/wer-30.tsv). Kết quả a2/out/cap-30-*.jsonl.
+            Button(onClick = { chay {
+                val tsv = File(thuMuc("in"), "wer-30.tsv")
+                if (!tsv.exists()) { nhatKy.add("Chưa có a2/in/wer-30.tsv: chạy android/tools/cap-thu.sh day"); return@chay }
+                val cau = CauThu.docTsv(tsv.readText())
+                val token = runCatching { File(filesDir, KenhCapWs.FILE_TOKEN).readText().trim() }.getOrNull()
+                if (token.isNullOrEmpty()) { nhatKy.add("Chưa có token cáp: chạy android/tools/cap-noi.sh"); return@chay }
+                val (kenh, lyDo) = withContext(Dispatchers.IO) {
+                    KenhCapWs.mo(token, cau.firstOrNull()?.hoSo ?: "chung", chayTrenLuongChinh)
+                }
+                if (kenh == null) { nhatKy.add("Không nối được cáp: $lyDo"); return@chay }
+                val ra = File(thuMuc("out"), "cap-30-${gio()}.jsonl")
+                val kq = suspendCancellableCoroutine<List<KetQuaCauThu>> { cont ->
+                    val bai = BaiDocCap(kenh, MicAndroid(), HenGioAndroid, SystemClock::elapsedRealtime, cau,
+                        hien = { c, dong -> cauDangDoc.value = c?.let { "$dong. Đọc to:\n\n${it.chu}" }; nhatKy.add(dong) }) {
+                        if (cont.isActive) cont.resume(it)
+                    }
+                    baiCap.value = bai
+                    cont.invokeOnCancellation { bai.dung() }
+                    bai.batDau()
+                }
+                baiCap.value = null
+                ra.bufferedWriter().use { w ->
+                    for (k in kq) {
+                        w.write(JSONObject().put("id", k.id).put("profile", k.hoSo).put("text", k.text).put("by", k.by)
+                            .put("loai", k.loai).put("co_tieng_ms", k.coTiengMs).put("het_tieng_ms", k.hetTiengMs)
+                            .put("chot_ms", k.chotMs).put("gui_ngay_ms", k.guiNgayMs).put("mode", "cap").toString())
+                        w.newLine()
+                    }
+                }
+                nhatKy.add("Qua cáp: ${kq.count { it.loai == "final" }}/${cau.size} câu có chữ → ${ra.name}")
+            } }, enabled = !dangChay.value, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("5. Đọc 30 câu qua cáp (Whisper trên máy tính)")
+            }
+            baiCap.value?.let { b ->
+                Button(onClick = { b.guiNgay() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text("Gửi câu này (không chờ 5 giây im)")
+                }
             }
             cauDangDoc.value?.let { Text(it, color = Nhan, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
             if (dangChay.value) Text("Đang chạy…", color = Nhan, fontSize = 14.sp)
