@@ -7,6 +7,7 @@ import org.junit.runner.JUnitCore
 import org.junit.runner.notification.Failure
 import org.junit.runner.notification.RunListener
 import org.junit.runner.Description
+import vn.live.assistant.bimat.KhoKeyKeystoreInstrumentationTest
 
 /** Chỉ nằm trong test APK; không mạng/model/key, không cần AndroidX tải thêm. */
 class LedgerInstrumentationRunner : Instrumentation() {
@@ -47,7 +48,14 @@ class LedgerInstrumentationRunner : Instrumentation() {
                 }
                 override fun testFinished(d: Description) { if (d !in failed) report(0, d) }
             })
-            val result = core.run(SqliteLedgerStoreInstrumentationTest::class.java)
+            // la-frontend (lead 10:28): -e suite key chạy test Keystore/KhoKey; all chạy cả hai; mặc định giữ như cũ (SQLite)
+            val lop = when (arguments.getString("suite") ?: "ledger") {
+                "ledger" -> arrayOf<Class<*>>(SqliteLedgerStoreInstrumentationTest::class.java)
+                "key" -> arrayOf<Class<*>>(KhoKeyKeystoreInstrumentationTest::class.java)
+                "all" -> arrayOf(SqliteLedgerStoreInstrumentationTest::class.java, KhoKeyKeystoreInstrumentationTest::class.java)
+                else -> error("invalid_suite")
+            }
+            val result = core.run(*lop)
             finish(Activity.RESULT_OK, Bundle().apply {
                 putString("stream", if (result.wasSuccessful()) "\nOK (${result.runCount} tests)\n"
                     else "\nFAILURES!!! Tests run: ${result.runCount}, Failures: ${result.failureCount}\n")

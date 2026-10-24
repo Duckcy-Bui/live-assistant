@@ -34,7 +34,7 @@ object KiemKey {
     }
 }
 
-class KhoKey(private val thuMuc: File, private val maHoa: MaHoaKey) {
+class KhoKey(val thuMuc: File, private val maHoa: MaHoaKey) {
     private val tep get() = File(thuMuc, TEN_TEP)
 
     fun coKey(): Boolean = tep.isFile
