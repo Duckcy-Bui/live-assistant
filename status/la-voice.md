@@ -430,3 +430,6 @@
 - 22:17 chuẩn bị bài thử cáp A06 (lead 22:17), chưa chạy
 - 22:17 đã gửi lead lệnh + bước owner bài thử cáp; chờ GIAO MÁY + GO GPU
 - 22:17 review PhienNgheCap 4110ed7 (frontend): ĐẠT
+- 22:26:33 NHẬN A06 + GO GPU (lead 22:26, tới 23:15): bài thử cáp, APK c9bf286
+- 22:27:33 máy chủ /stt sẵn sàng 22:27:25 (2180 MiB); cap-noi.sh + cap-thu.sh day xong
+- 22:27:46 mở A2Activity, báo lead cho owner bấm nút 5

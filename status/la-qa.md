@@ -502,3 +502,5 @@
 - 2026-10-24T22:21:54+07:00 DONE 4110ed7: review ec8908126626ed18ea87f3213d58034964e3ede4, 282 clean JVM PASS/46s, lint 0+9, APK75e66451 khớp; 2 QA focused PASS/8s. Tool A4 sạch: la-qa-a4-clean HEAD2b06bb17f5e0b0d3f42d96b7335a051c0c7316f3 trên main26167462, chỉ1commit/17file;34PASS4sub0,13s module mặc định không skip. Chờ lead review; không API/adb/GPU.
 
 - 2026-10-24T22:24:41+07:00 START lead22:23: cổng ảnh A4 bỏ sàn300ms, nhận after_draw>=0 + nearest đúng/hoa0/gap>=0,00010/khop>=0,99990; cập nhật tool/docs và test CPU giả, không adb/API.
+
+- 2026-10-24T22:27:24+07:00 DONE cổng ảnh A4 lead22:23:449d892814a59f39f0b9aea9616a1d147c810f2e trên la-qa-a4-clean,42PASS4sub1,20s CPU audit. after_draw>=0 + nearest đúng/hoa0/gap>=0,00010/khop>=0,99990; không sàn300ms. Thiếu khung giữ setup UNASSESSED, không tự chấm model. Đã báo lead/PO cập nhật canonical; không API/adb/GPU.
