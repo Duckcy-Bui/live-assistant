@@ -342,3 +342,5 @@
 - 2026-10-25T00:35:12+07:00 — T570 giá/run_paths review-ready b75796c1d103834257bf611fa85d2f68a6ecf24e (làm thay cho la-brain), nền fe47be7f; 161PASS+157sub/24,94s, audit blocked=[], SHA evidence d097369e7b85625ac8bc12a302de90e12bb3f4c732986593ab269e2a1e5167d9; cây sạch, đã gửi lead/brain/QA. CLI False; không shared settle/API thật/GPU/main. Chờ review, chưa ghép f9f83175.
 
 - 2026-10-25T00:38:34+07:00 — Nhận brain: review b75796c1 sau P2; shared settle c1427d8224807239e5b48362d0acae960dca49d9 nối f9, 174PASS+209sub do brain báo, chờ QA/voice. Lane giá/run_paths giữ nguyên/cây sạch, CLI False; chưa ghép, không test/API mới.
+
+- 2026-10-25T00:48:38+07:00 — QA80fa0b99c301472c9c343e22ea674f4b7de2a155 ĐẠT source/CPU giá/run_paths b75796c1: độc lập161PASS+157sub/30,77s +8probe/0,032s, audit[]. Helper audit hạn chế nestedcheckout/dir_fd đã ghi report; không blocker production. Cây sạch/CLI False; chờ brain sau P2, chưa gộp/chưa GO.

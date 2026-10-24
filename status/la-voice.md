@@ -465,3 +465,7 @@
 - 2026-10-25T00:38:48+07:00 START kiểm lại c1427d8 theo lead00:38; nhánh riêng la-voice-review-usage-fix, 6probe gốc + kiểm exposure/settlement/cap, CPUonly, không key/API/GPU/main-code.
 
 - 2026-10-25T00:41:45+07:00 DONE reviewc1427d8: caseP2cũ khép nhưng CHƯA ĐẠT P2 estimated→final làm checkpoint50→30, reserve30 lọtcap60; report/probe 1620720ce739c87707187e76708cedfb8df5f87d nhánhla-voice-review-usage-fix. 174PASS+209sub26,65s;9probe7PASS2FAIL0,370s/audit[]. Chỉ interfaceCPU, chưa chứng minh runnerlive tự đi route; không API/key/GPU/main-code.
+
+- 2026-10-25T00:50:13+07:00 START review độc lập c40092e/production808bc49 exposuremonotonic theo lead00:40, nhánh la-voice-review-usage-monotonic;9ca peer + kiểm no-poll/denied/duplicate/cap/ledgeractual, CPUonly, khôngAPI/key/GPU/main-code.
+
+- 2026-10-25T00:52:42+07:00 DONE reviewc40092e ĐẠT source/CPU theo lead00:40;2P2voice khép,khôngblockermới. Hashc04cf349a7ed8e0209e24338b51cd1b1c7fd5d8c nhánhla-voice-review-usage-monotonic. 13probePASS7,907s (9cũ+4mới/property16seed×24event);176PASS2769sub54,36s/audit[]. Không API/key/GPU/model/listener/main-code; khôngsuybilling/runtime/GO.

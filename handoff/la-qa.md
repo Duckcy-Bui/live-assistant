@@ -1147,3 +1147,12 @@ Tiếp reviewc1427d8:voicereport1620720c phátP2estimated→final làmcp50→30/
 
 ## 2026-10-25T00:44:49+07:00 — c1427d8 còn P2 estimated→final
 QA6probeSQLite tạm4PASS2FAIL0,235s/audit[]; cả2thứtựfinaltrướcsaurequestmới cp110 làmexposure50→30/c30lọt. Đãbáolead+brain;khôngĐẠTc142. Chờhashhigh-water exposuremới theo lead00:40;khôngsửaproduction. Reportbench/T5.40-USAGE-HEADROOM-REVIEW.md,sẽcommitriêng. KhôngAPI/GPU/ADB/ledgerthật. Tíchhợp3543d959 đãgửi chuỗi06e29660+335c26dd+d9da60e5.
+
+## 2026-10-25T00:48:13+07:00 — b75796c review xong, chờ headroomfix
+HEADQA80fa0b99c301472c9c343e22ea674f4b7de2a155,la-qa-t570-pricepaths-b757. Giá/runpathsT570ĐẠTsourceCPU161PASS157sub30,77s+8probe0,032s/audit[];reportbench/T5.70-PRICE-PATHS-REVIEW.md/evidenceSHA. Notehelperauditnestedpathfalsepositive19FAIL19ERRORgiữlog,khôngprod;chạycùngsuiteQAguardđúngmainpathxanh. Đãbáolead/frontend. CLIvẫnFalse,khôngGO/API/GPU/key/ADB/worker/listener.
+P2c1427d8estimated-final:332d719d6probe4PASS2FAIL50→30,c30lọt,đãbáo;chờhashmới high-water riêng của brain theo lead00:40. Khôngsửaproduction. Mọitest/buildQAđãexit/poll;khôngprocessQAđangchạy. Integration3543d959 chuỗi06e29660/335c26dd/d9da60e5đãbáo,310JVMvàCPU/R8giữgiớihạn. .b/.scratch/.t/.tmpgiữ,mainkhôngQAmerge/push.
+
+## 2026-10-25T00:51:30+07:00 — c40092e đã review ĐẠT source/CPU
+HEAD30e0e3960bd28f09d3b939f16d0f7a13f2482df6,nhánhla-qa-usage-c40092e. Phụlụcbench/T5.40-USAGE-HEADROOM-REVIEW.md/evidenceSHA/qa_monotonic.py. Pinproduction808bc49b→c40092ed959bae5ddc309c838d9f6d26e7acd6b2 khép2P2headroomtheolead00:40,6QAprobe gốc6/6 khôngđổiassertion;10QA(6gốc+4mới)PASS2,924s/audit[],property24seed×24event576/121admit159deny98final135cp.176PASS2769sub61,11sQAđãchạy/audit[]. Exposuremonotonic,reserveghimtrướctrảkhôngpoll;actualledger/finalsnapshotriêng,unknown/lịch0/30/120giữ. KhôngAPI/GPU/key/ADB/server/worker/mainmerge. Đãbáolead+brain+voiceđúnghash.
+Cácchareview:332d719d lịch sửc142red,80fa0b99b757giá/runpathsđạt161+157sub+8QA;integration3543d95906e29660+335c26dd+d9da60e5build310/lint0+9/APK54a74b09/R8DAT_TINH_CON_MU0ngoàiallowlist31blind/CPUđãbáo. Mọiphiênexec21247/44323/57131/88690/89499/30432đãexit/poll,khôngtiếntrìnhQAđangchạy.
+Bước tiếptheochờleadghép/giao,khôngtựGO/GET/paid/build/runtime. Trackedsạch,.b/.scratch/.t/.tmpgiữ,khôngmutatepeer. Lệnhreviewtrongreport;mọicheckoutQAowned .scratch/, khôngdùngworker/keythật.
