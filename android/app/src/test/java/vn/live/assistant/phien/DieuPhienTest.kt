@@ -71,6 +71,53 @@ class DieuPhienTest {
         assertTrue(dp.ketQuaCuoi!!.hoanThanh)
     }
 
+    /** A4 (lead 12:44): mỗi lượt đúng một dòng "moc" với mốc đơn điệu tuyệt đối; callback âm tách khỏi tiếng loa. */
+    @Test fun mocLuotDuMocVaMotDongMoiLuot() {
+        val nk = mutableListOf<String>()
+        val d = DieuPhien(may, TraLoiMau(gio, "Câu một. Câu hai dài hơn một chút.", manh = 5), { gio.bayGio },
+            bo, gio, nhatKy = { nk += it }, khoa = KhoaNhanDang(), dongHoTuong = { 1_792_000_000_000L })
+        d.gui(SuKien.GiongDoc(true)); d.gui(SuKien.BatDau)
+        gio.chay(100); bo.ban(SuKienNhan.Tam("xin chào"))           // chữ nhận dạng cuối trước khi chốt
+        gio.chay(400); d.gui(SuKien.CauHoi("hỏi"))                    // chốt lượt ở 500
+        gio.chay(10_000)                                              // TraLoiMau: chữ đầu ở 560
+        val doanDau = may.daGiao.first().first
+        may.phat(SuKienDoc.CoAm(doanDau))                             // callback âm ở 10500
+        gio.chay(200); may.docHet()                                   // xong ở 10700
+        val m = nk.filter { it.startsWith("moc ") }
+        assertEquals(1, m.size)
+        assertTrue(m[0], m[0].startsWith("moc luot=1 mau=0 ly_do=xong chot_ms=500 tuong_chot_ms=1792000000000 " +
+            "chu_nhan_cuoi_ms=100 chu_dau_ms=560 doan_dau_ms="))
+        assertTrue(m[0], m[0].endsWith(" am_dau_cb_ms=10500 ket_ms=10700"))
+        val dd = Regex("doan_dau_ms=(\\d+)").find(m[0])!!.groupValues[1].toLong()
+        assertTrue(dd in 560..10_500)
+
+        // Lượt 2 bị Hủy trước khi có chữ: lý do của điều khiển, mốc chưa có là "-"; chữ nhận dạng cũ không mang sang
+        gio.chay(100); d.gui(SuKien.CauHoi("hỏi lại")); gio.chay(10); d.gui(SuKien.HuyTraLoi)
+        val m2 = nk.filter { it.startsWith("moc luot=2") }
+        assertEquals(listOf("moc luot=2 mau=0 ly_do=huy chot_ms=10800 tuong_chot_ms=1792000000000 chu_nhan_cuoi_ms=- " +
+            "chu_dau_ms=- doan_dau_ms=- am_dau_cb_ms=- ket_ms=10810"), m2)
+        // Lượt 3: câu mới trong lúc chuẩn bị bị bỏ (P08, không thành lượt, không thêm dòng moc); Dừng phiên kết thúc lượt 3
+        d.gui(SuKien.CauHoi("ba")); gio.chay(70); d.gui(SuKien.CauHoi("bốn")); d.gui(SuKien.DungPhien)
+        val m3 = nk.filter { it.startsWith("moc ") }.drop(2)
+        assertEquals(1, m3.size)
+        assertTrue(m3[0], m3[0].startsWith("moc luot=3 mau=0 ly_do=dung_phien chot_ms=10810 ") &&
+            m3[0].contains(" chu_dau_ms=10870 ") && m3[0].endsWith(" ket_ms=10880"))
+    }
+
+    /** A4 mục 5 "khoảng không nghe": mốc lần đầu nguồn nghe báo NGHE lại sau khi lượt kết thúc, đúng một lần. */
+    @Test fun ngheLaiSauLuotGhiMotLan() {
+        batDau(nghe = true)
+        gio.chay(100); dp.gui(SuKien.CauHoi("hỏi"))
+        gio.chay(10_000); may.docHet()
+        val ket = gio.bayGio
+        gio.chay(5_000)
+        val nl = nhatKy.filter { it.startsWith("nghe_lai ") }
+        assertEquals(nhatKy.joinToString("\n"), 1, nl.size)
+        val mono = nl[0].removePrefix("nghe_lai luot=1 mono_ms=").toLong()
+        assertTrue(nl[0], mono >= ket)
+        assertTrue(nhatKy.indexOfFirst { it.startsWith("moc luot=1") } < nhatKy.indexOf(nl[0]))
+    }
+
     @Test fun huyDungMayVaBoSuKienMuon() {
         batDau(); dp.gui(SuKien.CauHoi("hỏi"))
         gio.chay(10_000)

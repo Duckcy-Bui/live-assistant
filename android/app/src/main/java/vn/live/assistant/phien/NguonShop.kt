@@ -44,6 +44,8 @@ class NguonShop(
     /** Lượt thử GO (L-60, RunBudget của la-brain) đọc mới ở mỗi lượt, ở luồng nền. Null → không gửi gì: "chua_co_luot_thu".
      *  Có thì truyền vào TurnBudgetGate: sổ giữ trần theo run_id và hạn dùng trong cùng giao dịch giữ chỗ. */
     private val layLuotThu: () -> RunBudget? = { null },
+    /** Đồng hồ đơn điệu cùng DieuPhien (elapsedRealtime) cho mốc gui_ms; null = không ghi mốc. */
+    private val dongHo: (() -> Long)? = null,
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
@@ -96,7 +98,8 @@ class NguonShop(
             val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
                 val kg = layKhung()
-                nhatKy("khung luot=$luot co_anh=${kg?.jpeg != null} ${kg?.moTa ?: ""}".trimEnd())
+                // yeu_cau = mã request (phiên-lượt) để ghép với sổ tiền; gui_ms = ngay trước start (sau lấy/so khung)
+                nhatKy("khung luot=$luot yeu_cau=$id gui_ms=${dongHo?.invoke() ?: "-"} co_anh=${kg?.jpeg != null} ${kg?.moTa ?: ""}".trimEnd())
                 val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = kg?.jpeg,
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
                 val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->

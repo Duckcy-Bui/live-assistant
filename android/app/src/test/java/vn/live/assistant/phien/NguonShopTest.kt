@@ -169,11 +169,12 @@ class NguonShopTest {
                 KhungGui(k.jpeg, "seq=${k.seq}")
             },
             chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
-            nhatKy = { nk += it }, layLuotThu = { LUOT })
+            nhatKy = { nk += it }, layLuotThu = { LUOT }, dongHo = { 4242L })
         n.batDauPhien()
         val g = Ghi(); n.hoi(1, "hỏi", g); g.xong.cho()
         val dong = nk.single { it.startsWith("khung luot=1") }
         assertTrue(dong, dong.contains("co_anh=true") && dong.contains("seq=1"))
+        assertTrue(dong, dong.startsWith("khung luot=1 yeu_cau=sid1-1 gui_ms=4242 "))     // A4: ghép request + mốc gửi
         val b64 = java.util.Base64.getEncoder().encodeToString(a.jpeg)
         assertTrue("ảnh gửi phải là khung seq=1", s.bodies.single().contains(b64))
         assertTrue(!s.bodies.single().contains(java.util.Base64.getEncoder().encodeToString(b.jpeg)))

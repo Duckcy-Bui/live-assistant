@@ -88,6 +88,8 @@ class DieuPhien(
     /** L-61: bọc PhienNghe (Google trên máy) thành nguồn nghe chọn đường (ChonDuongNghe của la-voice: cáp → Whisper PC,
      *  không thì Google). Nhận PhienNghe và hai callback dùng chung (gửi lượt, báo trạng thái). null = chỉ Google. */
     taoNguonNghe: ((may: PhienNghe, guiLuot: (LuotNghe) -> Unit, baoTrangThai: (TrangThaiNghe, String?) -> Unit) -> NguonNghe)? = null,
+    /** Giờ tường (epoch ms) ghi kèm mốc chốt lượt để căn với bản ghi âm ngoài / đối soát; mọi mốc khác là [dongHo]. */
+    private val dongHoTuong: () -> Long = System::currentTimeMillis,
 ) {
     val tt: StateFlow<TrangThaiPhien> get() = trangThai
     var ketQuaCuoi: KetQuaDoc? = null
@@ -105,10 +107,25 @@ class DieuPhien(
     private val doanDangNghe = mutableListOf<String>()
     private var tamDangNghe = ""
 
+    /** Mốc một lượt (A4 lead 12:44, android-a3-a4 mục 5), cùng [dongHo] (elapsedRealtime trên máy). Chỉ số. */
+    private class MocLuot(val luot: Int, val mau: Boolean, val chot: Long, val tuong: Long, val chuNhanCuoi: Long?) {
+        var chuDau: Long? = null
+        var doanDau: Long? = null
+        var amDau: Long? = null
+    }
+    private var moc: MocLuot? = null
+    /** Lúc bộ nhận dạng trên máy (Google) báo chữ gần nhất kể từ lượt trước; không phải mốc hết tiếng (không có sự kiện đó). */
+    private var chuNhanCuoi: Long? = null
+    /** Lượt vừa kết thúc, chờ lần đầu nguồn nghe báo NGHE trở lại. */
+    private var choNgheLai: Int? = null
+
     /** Bọc MayDoc để biết âm đầu của lượt hiện tại; DocTheoDoan vẫn nhận đủ sự kiện qua nghe của bản bọc. */
     private val bocMay = object : MayDoc {
         override var nghe: ((SuKienDoc) -> Unit)? = null
-        override fun doc(id: String, doan: String) = may.doc(id, doan)
+        override fun doc(id: String, doan: String) {
+            moc?.let { if (it.doanDau == null && id.substringBefore('-') == it.luot.toString()) it.doanDau = dongHo() }
+            may.doc(id, doan)
+        }
         override fun dung() = may.dung()
     }
 
@@ -127,12 +144,17 @@ class DieuPhien(
 
     init {
         may.nghe = { e ->
-            if (e is SuKienDoc.CoAm && e.id.substringBefore('-') == trangThai.value.soLuot.toString()) gui(SuKien.CoAmTraLoi)
+            if (e is SuKienDoc.CoAm && e.id.substringBefore('-') == trangThai.value.soLuot.toString()) {
+                moc?.let { if (it.amDau == null && it.luot.toString() == e.id.substringBefore('-')) it.amDau = dongHo() }
+                gui(SuKien.CoAmTraLoi)
+            }
             bocMay.nghe?.invoke(e)
         }
         bo.nghe = { e ->
             hienChuDangNghe(e)                // trước PhienNghe: lời chốt "xong" gửi lượt ngay trong lời gọi và xoá chữ
             bocBo.nghe?.invoke(e)
+            if ((e is SuKienNhan.Tam && e.text.isNotBlank()) || (e is SuKienNhan.Doan && e.text.isNotBlank()) ||
+                (e is SuKienNhan.Xong && e.text.isNotBlank())) chuNhanCuoi = dongHo()
             when (e) {
                 is SuKienNhan.Tam -> if (e.text.isNotBlank()) tamThu = e.text
                 is SuKienNhan.Xong -> { if (e.text.isNotBlank() || tamThu.isNotBlank()) daThuDuoc(); tamThu = "" }
@@ -224,6 +246,7 @@ class DieuPhien(
         nhatKy("nghe ${t.name}" + (ma?.let { " ma=$it" } ?: ""))
         // PhienNghe bỏ các đoạn chưa chốt khi dừng / tạm dừng / lỗi: chữ đang nghe trên màn cũng bỏ
         if (t == TrangThaiNghe.DUNG || t == TrangThaiNghe.TAM_DUNG || t == TrangThaiNghe.LOI) { doanDangNghe.clear(); tamDangNghe = "" }
+        if (t == TrangThaiNghe.NGHE) choNgheLai?.let { nhatKy("nghe_lai luot=$it mono_ms=${dongHo()}"); choNgheLai = null }
         gui(SuKien.NgheDoi(t, ma))
         if (t == TrangThaiNghe.LOI && ma != null) gui(SuKien.GoiDoi(MayGoi.khiLoiNhanDang(trangThai.value.goi, ma)))
     }
@@ -255,6 +278,9 @@ class DieuPhien(
     private fun batDauLuot(luot: Int, cau: String, mau: Boolean) {
         dungLuot("superseded")
         nhatKy("luot_bat_dau luot=$luot")
+        moc = MocLuot(luot, mau, dongHo(), dongHoTuong(), chuNhanCuoi)
+        chuNhanCuoi = null
+        choNgheLai = null
         chuDaNhan.clear()
         phienNghe.datDangDoc(true)       // half_duplex: micro nghỉ từ lúc chuẩn bị tới hết lời đọc
         // Có chữ hay đã xếp đọc không phải bằng chứng đã phát âm: chỉ CoAm (luot → NOI) mới tắt canh
@@ -270,6 +296,7 @@ class DieuPhien(
         val d = DocTheoDoan(luot, bocMay, dongHo) { kq ->
             if (trangThai.value.soLuot != luot) return@DocTheoDoan
             ketQuaCuoi = kq
+            ghiMoc(kq.lyDo ?: "xong")
             nhatKy("doc luot=$luot hoan_thanh=${kq.hoanThanh} doan=${kq.soDoan} da_doc=${kq.daDoc} ly_do=${kq.lyDo} " +
                 "doan_dau_ms=${kq.doanDauSanSangMs} am_dau_ms=${kq.amDauMs}")
             doc = null
@@ -293,7 +320,12 @@ class DieuPhien(
         nguonLuot = n
         // Chỉ chuyển cho DocTheoDoan của đúng lượt này; sự kiện của lượt đã thay bị bỏ
         n.hoi(luot, cau, object : GiaoChuTraLoi {
-            override fun onText(delta: String) { if (doc === d) { chuDaNhan.append(delta); d.onText(delta) } }
+            override fun onText(delta: String) {
+                if (doc === d) {
+                    moc?.let { if (it.chuDau == null && it.luot == luot && delta.isNotBlank()) it.chuDau = dongHo() }
+                    chuDaNhan.append(delta); d.onText(delta)
+                }
+            }
             override fun onEnd() { if (doc === d) d.onEnd() }
             override fun onError(ma: String) {
                 if (doc === d) { nhatKy("loi_tra_loi luot=$luot ma=$ma"); d.onError(ma) }
@@ -301,7 +333,20 @@ class DieuPhien(
         })
     }
 
+    /** Một dòng "moc luot=…" khi lượt kết thúc (đọc xong, lỗi, Hủy, bị thay, Dừng phiên); mỗi lượt đúng một lần. Mốc là
+     *  [dongHo] tuyệt đối (ms), "-" = chưa có. am_dau_cb_ms là callback engine, KHÔNG phải tiếng ra loa (android-a3-a4 mục 5). */
+    private fun ghiMoc(lyDo: String) {
+        val m = moc ?: return
+        moc = null
+        choNgheLai = m.luot
+        fun s(v: Long?) = v?.toString() ?: "-"
+        nhatKy("moc luot=${m.luot} mau=${if (m.mau) 1 else 0} ly_do=$lyDo chot_ms=${m.chot} tuong_chot_ms=${m.tuong} " +
+            "chu_nhan_cuoi_ms=${s(m.chuNhanCuoi)} chu_dau_ms=${s(m.chuDau)} doan_dau_ms=${s(m.doanDau)} " +
+            "am_dau_cb_ms=${s(m.amDau)} ket_ms=${dongHo()}")
+    }
+
     private fun dungLuot(lyDo: String) {
+        if (doc != null) ghiMoc(lyDo)    // trước doc.huy(): lý do là của điều khiển (huy/superseded/…), không phải "huy" chung
         huyCanhAmDau?.invoke(); huyCanhAmDau = null
         nguonLuot?.huy(lyDo)
         nguonLuot = null

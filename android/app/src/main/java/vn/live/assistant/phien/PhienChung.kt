@@ -140,7 +140,7 @@ object PhienChung {
                         SystemClock.elapsedRealtime()) { jpeg, anh -> vn.live.assistant.xemanh.SoKhungAndroid.moTa(app, jpeg, anh) })
                 },
                 chayNen = { nen.execute(it) }, chayChinh = chayChinh,
-                bao = { gui(it) }, nhatKy = { Log.i(TAG, it) },
+                bao = { gui(it) }, nhatKy = { Log.i(TAG, it) }, dongHo = SystemClock::elapsedRealtime,
                 layLuotThu = {
                     val f = java.io.File(app.filesDir, CauHinhGo.TEP)
                     if (f.isFile && f.length() <= CauHinhGo.TOI_DA_BYTE) CauHinhGo.doc(f.readText(Charsets.UTF_8), System.currentTimeMillis())
