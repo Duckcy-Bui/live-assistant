@@ -1,0 +1,1 @@
+Tất cả định danh, đồng ý và số đo trong calibration-example.json đều TỰ TẠO. Không phải hiệu chỉnh A06, không có âm thanh, không có GO. Test tạo timing/calibration SHA cùng nguồn giả; không dùng ví dụ này để chấm buổi thật.

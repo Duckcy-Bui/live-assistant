@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "conversation_sha256": "2fd6a2d7591f9b85fe85b0855f434ff297a14865dd990d1aa5a5e9710406ca03",
+  "rubric_sha256": "27c3f3bc2bb197448b961f9a233d725ff79e545ed01b449cd8f65714482d5656",
+  "items": [
+    {
+      "case_id": "A4-G01",
+      "session_id": "fixture-session",
+      "turn": 1,
+      "attempt_id": "A4-G01-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G02",
+      "session_id": "fixture-session",
+      "turn": 2,
+      "attempt_id": "A4-G02-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G03",
+      "session_id": "fixture-session",
+      "turn": 3,
+      "attempt_id": "A4-G03-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G04",
+      "session_id": "fixture-session",
+      "turn": 4,
+      "attempt_id": "A4-G04-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G05",
+      "session_id": "fixture-session",
+      "turn": 5,
+      "attempt_id": "A4-G05-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G06",
+      "session_id": "fixture-session",
+      "turn": 6,
+      "attempt_id": "A4-G06-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G07",
+      "session_id": "fixture-session",
+      "turn": 7,
+      "attempt_id": "A4-G07-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G08",
+      "session_id": "fixture-session",
+      "turn": 8,
+      "attempt_id": "A4-G08-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G09",
+      "session_id": "fixture-session",
+      "turn": 9,
+      "attempt_id": "A4-G09-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-G10",
+      "session_id": "fixture-session",
+      "turn": 10,
+      "attempt_id": "A4-G10-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-L01",
+      "session_id": "fixture-session",
+      "turn": 11,
+      "attempt_id": "A4-L01-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-L02",
+      "session_id": "fixture-session",
+      "turn": 12,
+      "attempt_id": "A4-L02-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-L03",
+      "session_id": "fixture-session",
+      "turn": 13,
+      "attempt_id": "A4-L03-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-L04",
+      "session_id": "fixture-session",
+      "turn": 14,
+      "attempt_id": "A4-L04-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    },
+    {
+      "case_id": "A4-L05",
+      "session_id": "fixture-session",
+      "turn": 15,
+      "attempt_id": "A4-L05-1",
+      "marked_before_question": true,
+      "setup_confirmed": true
+    }
+  ]
+}

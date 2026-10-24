@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "run_id": "FAKE-A4-001",
+  "captured_at": "2026-10-24T11:19:00+07:00",
+  "total_vnd": "15",
+  "other_pending_count": 0,
+  "drain_confirmed_by_operator": true,
+  "rows": [
+    {
+      "id": "fixture-request-0",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000000
+    },
+    {
+      "id": "fixture-request-1",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000001
+    },
+    {
+      "id": "fixture-request-2",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000002
+    },
+    {
+      "id": "fixture-request-3",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000003
+    },
+    {
+      "id": "fixture-request-4",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000004
+    },
+    {
+      "id": "fixture-request-5",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000005
+    },
+    {
+      "id": "fixture-request-6",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000006
+    },
+    {
+      "id": "fixture-request-7",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000007
+    },
+    {
+      "id": "fixture-request-8",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000008
+    },
+    {
+      "id": "fixture-request-9",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000009
+    },
+    {
+      "id": "fixture-request-10",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000010
+    },
+    {
+      "id": "fixture-request-11",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000011
+    },
+    {
+      "id": "fixture-request-12",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000012
+    },
+    {
+      "id": "fixture-request-13",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000013
+    },
+    {
+      "id": "fixture-request-14",
+      "day": "2026-10-24",
+      "reserved": "1",
+      "amount": "1",
+      "status": "final",
+      "run_id": "FAKE-A4-001",
+      "run_cap_vnd": "1000",
+      "wall_ms": 1792815000014
+    }
+  ]
+}

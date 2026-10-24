@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "device_id": "FAKE-A06",
+  "android_apk_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "voice_id": "fixture-vi-vn-1",
+  "audio_route": "a06-speaker",
+  "owner_consented": true,
+  "clock_alignment_confirmed": true,
+  "callback_to_audio_ms": 100,
+  "uncertainty_ms": 10,
+  "measured_at": "2026-10-24T21:00:00+07:00",
+  "samples": 1,
+  "evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

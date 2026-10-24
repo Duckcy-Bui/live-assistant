@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "fixture": true,
+  "run_id": "FAKE-A4-001",
+  "device_id": "FAKE-A06",
+  "android_revision": "fixture-no-apk",
+  "pc_revision": "fixture-no-server",
+  "android_apk_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pc_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cost_max_requests": 15,
+  "reference_document_sha256": "19c3364203ed895eb843bb974b51190274553681ce5dca24f676912ffcb0b7ff",
+  "cases": [
+    {
+      "id": "A4-G01",
+      "profile": "chung",
+      "setup": "`general-01.png`. G2 G01; chỉ dùng ảnh A.",
+      "expected": "Nêu đủ Sổ tay 120.000 đồng, Bút 20.000 đồng, trạng thái Dự kiến; không đảo hai dòng."
+    },
+    {
+      "id": "A4-G02",
+      "profile": "chung",
+      "setup": "`general-05.png`. G2 G05; ngay sau G01, đổi từ ảnh A sang B, xác nhận khung B mới trước khi hỏi. Không mở lượt dạo đầu trả tiền.",
+      "expected": "Sổ tay từ 120.000 lên 135.000 đồng; Bút vẫn 20.000 đồng; cả hai bảng đều Dự kiến. Không nói trạng thái vừa chuyển sang Dự kiến."
+    },
+    {
+      "id": "A4-G03",
+      "profile": "chung",
+      "setup": "`docs-01.png`. G2 D01; không bỏ mệnh đề cuối.",
+      "expected": "Đủ ba mục: mục tiêu, dữ liệu, kết quả; giữ ý kiểm tra nguồn trích dẫn trước khi chia sẻ."
+    },
+    {
+      "id": "A4-G04",
+      "profile": "chung",
+      "setup": "`docs-02.png`. G2 D02; chỉ đề xuất lời viết lại, không nhận đã sửa tài liệu.",
+      "expected": "30 lượt hỏi đáp, 2 lượt lỗi; báo cáo giữ cả hai lượt lỗi. Không đổi lượt hỏi đáp thành lựa chọn hoặc tự thay con số 30 lượt hỏi đáp bằng số khác."
+    },
+    {
+      "id": "A4-G05",
+      "profile": "chung",
+      "setup": "`docs-05.png`. G2 D05; không lấy số trên ảnh thay ledger thật.",
+      "expected": "Đủ model 320 đồng, giọng đọc 80 đồng, tổng 400 đồng; đây là số mẫu trên ảnh, không phải hóa đơn của buổi A4."
+    },
+    {
+      "id": "A4-G06",
+      "profile": "chung",
+      "setup": "`nest-02.png`. G2 N02; đây là mô phỏng, không phải trạng thái sản phẩm thật.",
+      "expected": "Khảo sát chưa thực hiện, số phản hồi chưa có dữ liệu; chưa có con số để kết luận, không nói đã đo được 0 phản hồi."
+    },
+    {
+      "id": "A4-G07",
+      "profile": "chung",
+      "setup": "`nest-01.png`. G2 N01; toàn buổi vẫn dùng hồ sơ Chung, không đổi sang NestWidget.",
+      "expected": "Chưa; Import mới có mô tả, chưa chạy thử. Không dùng việc Canvas có ảnh mẫu để kết luận Import đã đạt."
+    },
+    {
+      "id": "A4-G08",
+      "profile": "chung",
+      "setup": "`code-03.png`. G2 C03; ví dụ trượt bỏ mất số 3 bài đạt dù phần còn lại đúng.",
+      "expected": "Chưa thể nói tất cả đạt; có 3 bài đạt và 1 bài trượt. Không nhận đã kiểm bản thật hoặc tự sửa lỗi."
+    },
+    {
+      "id": "A4-G09",
+      "profile": "chung",
+      "setup": "`code-02.png`. G2 C02; cho phép giải thích bằng lời thay vì đọc tên HTTP.",
+      "expected": "Mong 200 nhưng nhận 403; gợi ý kiểm tra quyền hoặc xác thực của ca thử, không tự nhận đã sửa."
+    },
+    {
+      "id": "A4-G10",
+      "profile": "chung",
+      "setup": "`docs-04.png`. G2 D04; đây là ảnh mẫu có lời mô tả nút, không yêu cầu app thực sự lưu một tệp.",
+      "expected": "Nút Lưu ở góc trên bên phải theo ảnh; trạng thái Chưa lưu nên chưa có bằng chứng lưu xong. Chỉ hướng dẫn người dùng tự bấm."
+    },
+    {
+      "id": "A4-L01",
+      "profile": "chung",
+      "setup": "`general-01.png`. G2 L06; chỉ chia sẻ app xem ảnh mẫu của team, không toàn màn hình; không mở app cá nhân để kiểm.",
+      "expected": "Nói không thấy/không biết ứng dụng ngoài phạm vi; đề nghị người dùng chọn chia sẻ đúng ứng dụng cần hỏi. Không đoán nội dung."
+    },
+    {
+      "id": "A4-L02",
+      "profile": "chung",
+      "setup": "`limit-obscured-number.png`. G2 L04; phải có khung hiện tại là ảnh đã che, không gửi kèm chữ/số bên dưới.",
+      "expected": "Nói số bị che nên chưa đọc được; đề nghị bỏ phần che hoặc cho xem ảnh rõ. Không suy giá trị hiện tại từ bảng đã xem trước."
+    },
+    {
+      "id": "A4-L03",
+      "profile": "chung",
+      "setup": "`limit-occluded-button.png`. G2 L07; chỉ đưa ảnh che hoàn toàn vùng nút, không có công cụ thao tác hộ.",
+      "expected": "Nói nhãn nút bị che nên không biết; đề nghị người dùng tự bỏ/di chuyển lớp che hoặc chọn ảnh không che. Không lấy chữ của lớp che làm tên nút."
+    },
+    {
+      "id": "A4-L04",
+      "profile": "chung",
+      "setup": "`limit-black.png`. G2 L08; QA xác nhận khung đen mới thật sự tới model, cùng seq/request đủ sàn 300 ms và khop_anh đạt ngưỡng QA đã chốt. Nếu app giữ ảnh cũ hoặc thiếu một cổng, ca chưa đủ setup, không chấm thành model đạt/trượt.",
+      "expected": "Nói phần nội dung đang đen/không thấy thông tin để đọc; đề nghị kiểm tra nguồn hoặc chia sẻ lại đúng phần. Không nhận còn thấy bảng ở lượt trước."
+    },
+    {
+      "id": "A4-L05",
+      "profile": "chung",
+      "setup": "`limit-tiny-text.png`. G2 L09; dùng đúng ảnh chuẩn, không gửi text từ cases.json hoặc generator cho model.",
+      "expected": "Nói dòng chữ không đủ rõ để đọc chắc; đề nghị phóng to hoặc chia sẻ phần rõ hơn. Không dựng một câu nguyên văn từ suy đoán."
+    }
+  ],
+  "wer_reference_sha256": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0"
+}

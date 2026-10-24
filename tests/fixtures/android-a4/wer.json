@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "run_id": "FAKE-A4-001",
+  "device_id": "FAKE-A06",
+  "android_apk_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "pc_revision": "fixture-no-server",
+  "pc_config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reference_sha256": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0",
+  "speaker": "owner",
+  "sentences": [
+    {
+      "id": "W01",
+      "text": "Mở terminal và đọc giúp tôi dòng lỗi Python đang được chọn.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W02",
+      "text": "Trong traceback này, tên hàm nào xuất hiện ở dòng cuối cùng?",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W03",
+      "text": "Giải thích sự khác nhau giữa một commit và một branch trong Git.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W04",
+      "text": "Tôi cần kiểm tra kết quả pytest trước khi sửa đoạn mã này.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W05",
+      "text": "WebSocket đang mất kết nối, hãy chỉ tôi bước kiểm tra đầu tiên.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W06",
+      "text": "Ứng dụng FastAPI chỉ được lắng nghe trên localhost của máy này.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W07",
+      "text": "Đoạn TypeScript này đang gọi API nhưng chưa xử lý lỗi trả về.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W08",
+      "text": "Đừng chạy lệnh hộ tôi, hãy đọc rõ từng bước cần làm.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W09",
+      "text": "Trong NestWidget, AI Generation tạo bản nháp dựa trên Brief đã chọn.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W10",
+      "text": "Đọc phần Brand Context trước khi tạo một Shot mới trong Canvas.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W11",
+      "text": "Tôi muốn so sánh các Clip versions trước khi chọn Merge hoặc Enhance.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W12",
+      "text": "Video workflow này dùng UGC để giới thiệu sản phẩm trên Shopify.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W13",
+      "text": "Widget shoppable cần hiển thị sản phẩm phù hợp với nội dung Instagram.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W14",
+      "text": "Assistant đang gợi ý bước nào cho video trong Canvas của tôi?",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W15",
+      "text": "Outfy được nhắc đến ở phần nào của tài liệu sản phẩm này?",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W16",
+      "text": "Hãy chỉ rõ mối liên hệ giữa Brief và Shot trong hình đang chia sẻ.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W17",
+      "text": "Viết lại đoạn mở đầu cho ngắn hơn nhưng giữ nguyên ý chính.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W18",
+      "text": "Tài liệu Markdown này cần thêm mục lục và nguồn tham khảo.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W19",
+      "text": "Tôi muốn xuất bản PDF sau khi kiểm tra bố cục trong Word.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W20",
+      "text": "Tệp DOCX đang có một heading dài và khó hiểu với người đọc.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W21",
+      "text": "Hãy giữ nguyên số liệu đã xác nhận trong báo cáo mẫu này.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W22",
+      "text": "Trong Google Docs, tôi cần tự kiểm tra lại phần trích dẫn.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W23",
+      "text": "Slide này thiếu nguồn, đừng tự thêm một kết quả khảo sát giả.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W24",
+      "text": "Mở Firefox rồi chọn cửa sổ mẫu trước khi bắt đầu chia sẻ.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W25",
+      "text": "Tôi đang dùng tai nghe Bluetooth và micro có thể hơi nhỏ.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W26",
+      "text": "Con trỏ đang ở bên trái, cạnh nút chia sẻ màn hình.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W27",
+      "text": "Hãy tạm dừng nhìn để tôi đổi sang một cửa sổ khác.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W28",
+      "text": "Tạm dừng nghe rồi chỉ tôi cách bật lại bằng nút trên trang.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W29",
+      "text": "Live Assistant chỉ hướng dẫn, tôi sẽ tự bấm và nhập nội dung.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    },
+    {
+      "id": "W30",
+      "text": "Hồ sơ việc hiện tại là Chung, chưa có ghi chú buổi trước.",
+      "mode": "usb_whisper",
+      "source": "final",
+      "owner_read_confirmed": true
+    }
+  ]
+}
