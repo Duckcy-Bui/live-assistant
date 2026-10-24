@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-24T23:46:38+07:00",
+  "candidate": "655140ce66e4b684170f44ebf5d669288799558d",
+  "parent": "9e9ad8742b335da6183d2495af22e654ddd5a21e",
+  "verdict": "PASS_SOURCE_OFFLINE",
+  "tests": {
+    "scoped_pricing_go_probe": {
+      "passed": 44,
+      "subtests_passed": 84,
+      "seconds": 20.39,
+      "blocked_attempts": []
+    },
+    "qa_nonmock_ram_transport": {
+      "passed": 9,
+      "subtests_passed": 13,
+      "seconds": 5.53,
+      "blocked_attempts": []
+    }
+  },
+  "numeric_probes": {
+    "rlimit_as_mib": 192,
+    "before": {
+      "positive_billion_exponent": "MemoryError",
+      "negative_billion_exponent": "MemoryError"
+    },
+    "after": {
+      "positive_billion_exponent": "ValueError",
+      "negative_billion_exponent": "ValueError"
+    },
+    "finding": "P2_NUMERIC_WIDTH_CLOSED_SOURCE_CPU"
+  },
+  "existing_public_snapshots": {
+    "raw_sha256": [
+      "7f6e79cb338bc5708b839c5dff16125e87f75a8b297b55fe0579c771429e8426",
+      "c945b7e2a2f82551797e8c2db89295420be0a38910d40938d7d2a8b1f74ab518",
+      "7c50225146ff3865fea0f3e653def1cf22a1b869877821614dd8a9ccdd943200"
+    ],
+    "binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+    "read_only": true,
+    "new_http": 0
+  },
+  "runtime_approval": false,
+  "real_key_reads": 0,
+  "real_http_requests": 0,
+  "gpu": false,
+  "main_merge": false,
+  "needs_new_plan_go": true,
+  "old_fence_output_preserved": true
+}
