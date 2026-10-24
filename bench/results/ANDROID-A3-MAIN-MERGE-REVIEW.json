@@ -1,0 +1,35 @@
+{
+  "candidate": "4eade5295962b03fb3042af3dcea214dc8dd3942",
+  "baseline": "ffc0a1b2d4dda1890d5c8645d827e8982790c5cf",
+  "device_tested_previous": "bafdefc2b72f634f6bbbaebda6c71606a8e23c54",
+  "qa_scope": "source_and_offline_jvm_only",
+  "clean_archive": {
+    "tests": 281,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 84,
+    "lint_errors": 0,
+    "lint_warnings": 9
+  },
+  "apk": {
+    "bytes": 23487889,
+    "sha256": "1c94612a15192fef630343f950982523f43a29371ccd944b02bc1fad7d4bede7"
+  },
+  "qa_focused": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 10
+  },
+  "voice_resolution_matches_009d58b": true,
+  "logs_sha256": {
+    "qa-a3-main-4eade52-build.log": "29afa6215bc178d947e059453478107035f2f335e7e0a36a7e6415d68339b704",
+    "qa-a3-main-4eade52-probes.log": "6aad42cc5d265a25b9d222e27d12290843ce1a0b4f32f91a8823fc2141eabc9d"
+  },
+  "verdict": "PASS_SOURCE_JVM",
+  "device_runtime": "UNRUN",
+  "api_calls": 0,
+  "adb_calls": 0
+}
