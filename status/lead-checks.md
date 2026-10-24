@@ -732,3 +732,4 @@
 - 10-24 06:35 cron: không đổi, team nghỉ.
 - 10-24 06:45 cron: không đổi, team nghỉ.
 - 10-24 06:55 cron: không đổi, team nghỉ.
+- 10-24 07:05 cron: không đổi, team nghỉ.
