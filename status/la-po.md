@@ -654,3 +654,5 @@
 - 2026-10-24T11:51:05+07:00 — BẮT ĐẦU lead 11:49: cập nhật trạng thái TASKS T6.x/L-61 theo main b37177e và bằng chứng peer; chỉ sửa ô Trạng thái các dòng cần đổi, lead commit. Giữ A3 Google sẵn chờ owner khác app cáp còn QA; A4 docs xong/runtime UNRUN; R8 tool đạt brain CPU. Không code/test/API/A06.
 
 - 2026-10-24T11:51:39+07:00 — XONG lead 11:49: TASKS.md cây chính chỉ sửa 3 ô Trạng thái T6.2/T6.3/T6.4 (243–245); giữ nguyên mô tả/cột khác/mọi dòng còn lại, T6.1/T6.5 không đổi. A3 Google sẵn chờ owner; PC /stt+hook và script khóa cổng đã main; app/bài thử cáp còn QA/sửa; R8 tool đạt brain CPU/chưa hết điểm mù; A4 docs xong, viewer d1820e2/tool chờ QA, runtime UNRUN. Kiểm cấu trúc/NFC/diff sạch; không code/test/API/adb/A06/GPU/key; không commit điều phối. Đã báo lead qua Herdr để lead commit.
+
+- 2026-10-24T11:54:51+07:00 — BẮT ĐẦU lead 11:52: nháp android-a4-go-request.md theo mẫu A3, tách15caLLM/30câuWERcápSTT-only, cap1000 và comparetham sốA4 d1dd1b6 chưa gộp. Chỉ docs, không gửi owner hoặc chạy API/adb/app/test.

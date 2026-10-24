@@ -802,3 +802,4 @@
 - 10-24 11:47 frontend A4 xem ảnh d1820e2 (XemAnhActivity, SHA ghim, khoá ngang) → QA sau bbfc8dd.
 - 10-24 11:52 QA 8f58b09: 79c5230 khép R1–R5; frontend đang ghép APK. po → đề nghị GO A4.
 - 10-24 11:53 frontend ghép bf5a047 (cap) / 6e4c5ce (a4). Test chập chờn forcedDrainSettles… (có trong 2b40693) → brain tìm gốc trước A3.
+- 10-24 11:55 cron: 6/6 chạy, A06 rút.
