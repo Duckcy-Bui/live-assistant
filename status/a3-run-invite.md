@@ -3,7 +3,7 @@
 1. Cắm A06 vào máy tính, mở khóa điện thoại và bấm **Allow/Cho phép** nếu máy hỏi cho phép kết nối.
 2. Mở Live Assistant → **Nhập key**. Tự gõ/dán key từ `~/.config/shopaikey/live-assistant.key`, đặt nhãn `lak-1` rồi bấm **Lưu key**; không gửi key qua chat hay ảnh chụp.
 3. Dùng hồ sơ **Chung**, giữ **Nhìn TẮT**; không bật chia sẻ màn hình.
-4. Chỉ bấm **Bắt đầu** sau khi lead báo đã chuẩn bị xong; chờ **Đang nghe**. Đọc đúng 5 câu dưới đây, chờ trợ lý nói xong một nhịp và lead báo đã ghi tiền rồi mới hỏi câu sau; không bấm nút trả lời mẫu.
+4. Chỉ bấm **Bắt đầu** sau khi lead báo đã chuẩn bị xong; chờ **Đang nghe**. Đọc đúng 5 câu dưới đây, chờ trợ lý nói xong một nhịp rồi mới hỏi câu sau; không bấm nút trả lời mẫu.
 5. “Nhắc tôi ba việc trước khi bắt đầu học: chuẩn bị vở, mở tài liệu và tắt thông báo.”
 6. “Tôi học hai mươi phút rồi nghỉ năm phút. Hai vòng như vậy hết bao nhiêu phút?”
 7. “Giải thích trong hai câu: bản sao lưu khác với bản gốc thế nào?”
