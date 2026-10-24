@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "run_id": "a3-20261024-2114",
+  "captured_at": "2026-10-24T21:43:27.737926+07:00",
+  "drain_confirmed_by_operator": true,
+  "rows": [
+    {
+      "id": "a3-392a9ea0-3",
+      "day": "2026-10-24",
+      "reserved": "13.5728125",
+      "amount": "3.523",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852860898
+    },
+    {
+      "id": "a3-392a9ea0-4",
+      "day": "2026-10-24",
+      "reserved": "16.29875",
+      "amount": "4.1299375",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852893215
+    },
+    {
+      "id": "a3-392a9ea0-5",
+      "day": "2026-10-24",
+      "reserved": "18.8540625",
+      "amount": "3.2313125",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852925308
+    },
+    {
+      "id": "a3-392a9ea0-6",
+      "day": "2026-10-24",
+      "reserved": "19.0084375",
+      "amount": "3.852875",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852940022
+    },
+    {
+      "id": "a3-392a9ea0-7",
+      "day": "2026-10-24",
+      "reserved": "21.5434375",
+      "amount": "3.5335625",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852967793
+    },
+    {
+      "id": "a3-7bf025cc-1",
+      "day": "2026-10-24",
+      "reserved": "13.6296875",
+      "amount": "6.4764375",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852728097
+    },
+    {
+      "id": "a3-7bf025cc-2",
+      "day": "2026-10-24",
+      "reserved": "15.786875",
+      "amount": "3.7171875",
+      "status": "estimated",
+      "run_id": "a3-20261024-2114",
+      "run_cap_vnd": "300",
+      "wall_ms": 1792852756402
+    }
+  ],
+  "other_pending_count": 0,
+  "total_vnd": "28.4643125",
+  "by_status": {
+    "reserved": {
+      "count": 0,
+      "vnd": "0"
+    },
+    "unknown": {
+      "count": 0,
+      "vnd": "0"
+    },
+    "estimated": {
+      "count": 7,
+      "vnd": "28.4643125"
+    },
+    "final": {
+      "count": 0,
+      "vnd": "0"
+    }
+  },
+  "capture_method": "two_identical_db_wal_copies_after_operator_drain",
+  "db_sha256": "94772575633b6f43be37fdc3bc98e81d25f0b53e7098b5f21d547a0f415a894c",
+  "wal_sha256": "69d00850b3c3ea9e2b3385885be497908ff3aa310ed5714fe33acbb2a7958422"
+}

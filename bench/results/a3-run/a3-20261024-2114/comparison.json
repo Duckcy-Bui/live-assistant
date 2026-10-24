@@ -1,0 +1,16 @@
+{
+  "run_id": "a3-20261024-2114",
+  "requests": 7,
+  "ledger_vnd": "28.4643125",
+  "shop_delta_vnd": "28.46350000000032500",
+  "diff_vnd": "0.00081249999967500",
+  "diff_pct": "0.002854532997259615728100054126",
+  "within_10pct_arithmetic_only": true,
+  "pending": 0,
+  "unknown": 0,
+  "status": "BLOCKED",
+  "reasons": [
+    "more_than_five_requests"
+  ],
+  "note": "Cần lead xác nhận cùng key + PC HOLD + shop đã cập nhật; JSON không chứng minh danh tính key/EOF."
+}
