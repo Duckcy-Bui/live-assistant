@@ -440,3 +440,5 @@
 - 2026-10-24T11:14:40+07:00 START kiểm lại /stt 041e94b tại la-brain-review-usb-stt-fixed; CPU fake/loopback, không GPU/API/adb/token thật.
 
 - 2026-10-24T11:15:36+07:00 DONE review /stt 041e94b: ĐẠT CPU, hai P2 + thấp proto đã khép. Hash 2c646675c205038cea511d175af63978dbf39108; 32 PASS/6,94s (25 owner +7 độc lập), UTF8 4096/4097, audio640..8000chẵn, 1000/1001frames và running window/expiry đúng. Không source voice sửa/API/GPU/adb/token thật; loopback fixture cổng tạm. Report server/brain/reviews/USB-STT-FIXED-REVIEW.md.
+
+- 2026-10-24T11:21:46+07:00 START review hook /stt 5f0c6da trên main160d860, nhánh riêng la-brain-review-stt-hook. Chỉ CPU/fake, không GPU/adb/API/key; không merge main.
