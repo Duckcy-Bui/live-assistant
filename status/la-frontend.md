@@ -271,3 +271,4 @@
 2026-10-24 10:25 la-frontend: review build scope la-brain ff99743 ĐẠT (2 dòng gradle, app không đổi quyền, test APK sha khớp ccc39737). Đã báo lead + brain.
 2026-10-24 10:34 la-frontend: key 5091f25 sửa R1/R2 QA; cand ed22f40 (ff99743 + key + câu po + androidTest Keystore + báo cáo SQLite brain + sửa R1/R2), unit 212/0, androidTest build OK, chưa INTERNET. Đã báo qa + lead.
 2026-10-24 10:36 la-frontend: L-60 cand 5f9ec70 INTERNET + network_security_config; unit 212/0; app sha 00f194b5…; chưa cài, chưa API. Đã gửi qa + lead + po.
+2026-10-24 10:37 la-frontend: báo lead thiếu cổng trần lượt chạy 300đ theo run_id trên cand 5f9ec70; đề nghị brain thêm vào BudgetLedger.reserve; chờ lệnh.
