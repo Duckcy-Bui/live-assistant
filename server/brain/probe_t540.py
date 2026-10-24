@@ -12,12 +12,18 @@ import subprocess
 import httpx
 from PIL import Image
 
-from .async_provider import AsyncProvider, read_shop_key
+from .async_provider import AsyncProvider
 from .bench_t478 import canonical, sha, now, exclusive_json, Journal
 from .config import load_config
 from .credentials import model_key_path
 from .engine import BrainEngine
-from .ledger import BudgetLedger, TurnBudgetGate
+from .ledger import BudgetLedger
+from . import t540_guards as guards
+from .t570_slot import RunSlot
+from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
+from .t570_budget import ExperimentBudget
+from .t570_finalize import RunFinalizer
+from types import SimpleNamespace
 from .profiles import load_profiles
 from .runtime import resolve_model_rates
 from .usage_estimation import reserve_request
@@ -55,105 +61,143 @@ def build_plan(root=MAIN):
         'config_sha256':sha((root/'config/config.toml').read_bytes()),
         'code_sha256':{p:sha(Path(__file__).with_name(p).read_bytes()) for p in
             ('probe_t540.py','providers.py','async_provider.py','runtime.py','usage_estimation.py')},
-        'settle_delay_s':2}
+        'settle_s':guards.SETTLE_S, 'shared_slot':guards.SHARED_SLOT,
+        'day_basis':'local_window_cumulative_key', 'source_code_pins':guards.code_pins()}
     plan['plan_sha256']=sha(canonical(plan))
     return plan,images,cfg
 
 
 async def execute(plan,images,cfg,*,go_ref,expected_plan,max_run_vnd,
                   output=OUT,fence=FENCE,transport=None,key_reader=None,ledger=None,
-                  sleep=asyncio.sleep):
+                  sleep=asyncio.sleep,slot_path=None,clean_before=False,monotonic=None):
+    # Không có đường live vô tình mở từ --run hoặc import. MockTransport không I/O thật.
+    if not isinstance(transport,httpx.MockTransport) and not guards.LIVE_PROBE_ENABLED:
+        raise ValueError('live_probe_closed_pending_review_GO')
     cap=Decimal(str(max_run_vnd))
-    unsigned={k:v for k,v in plan.items() if k!='plan_sha256'}
-    if (not go_ref.strip() or not cap.is_finite() or not 0<cap<=60
-            or expected_plan!=plan.get('plan_sha256') or sha(canonical(unsigned))!=expected_plan):
+    if (not isinstance(go_ref,str) or not go_ref.strip() or not cap.is_finite() or not 0<cap<=60
+            or expected_plan!=plan.get('plan_sha256')):
         raise ValueError('GO_or_plan_or_cap_mismatch')
+    guards.verify_plan(plan,images,cfg)
     if (plan['model']!=MODEL or plan['max_tokens']!=60 or plan['requests']!=3
-            or [r['case'] for r in plan['rows']]!=['D02','D02','D03']):
+            or [r['case'] for r in plan['rows']]!=['D02','D02','D03']
+            or model_key_path(MODEL,cfg.brain['model_key_paths'])!=KEY_PATH):
         raise ValueError('invalid_plan')
-    for r in plan['rows']:
-        if sha(images[r['ordinal']])!=r['image_sha256']:raise ValueError('image_changed')
-    exclusive_json(fence,{'task':'T5.40','go_ref':go_ref,'plan_sha256':expected_plan,'at':now()})
-    report={'task':'T5.40','plan':plan,'go_ref':go_ref,'state':'preflight','started_at':now(),
-            'post_count':0,'rows':[],'max_run_vnd':str(cap)}
-    journal=Journal(output,report)
-    reader=key_reader or (lambda:read_shop_key(model_key_path(MODEL,cfg.brain['model_key_paths'])))
     ledger=ledger or BudgetLedger(cfg.cost['ledger_path'],cfg.cost['daily_vnd'])
-    gate=TurnBudgetGate(ledger,'T5.40:'+expected_plan,cap_vnd=cap)
-    current=None
+    pending,remaining=guards.ledger_admission(ledger)
+    slot=RunSlot(slot_path or Path(cfg.main_root)/guards.SHARED_SLOT,day=ledger.day)
+    slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,port=None,task='T5.40',
+        ledger_day=ledger.day(),clean_before=clean_before is True and pending==0,
+        daily_remaining_vnd=remaining,max_run_vnd=cap)
+    # Không ghi key/stamp; cùng reader cho POST và GET. Đổi ngày/file/slot chặn trước I/O mới.
+    reader=key_reader or PinnedKey(slot)
+    budget=ExperimentBudget(ledger,run_cap=cap,arm_cap=cap)
+    budget.admission_guard=slot.require
+    gate=budget.arm('A')
+    report={'task':'T5.40','plan':plan,'go_ref':go_ref,'state':'preflight','started_at':now(),
+            'post_count':0,'rows':[],'max_run_vnd':str(cap),'slot_released':False}
+    engine=None;current=None;client=None;journal=None
+    clock=monotonic or asyncio.get_running_loop().time
     async def on_request(req):
+        slot.require()
         if req.method=='POST':
-            if current is None or current['sent'] or report['post_count']>=3 or req.url.path!='/v1/messages':
-                raise RuntimeError('duplicate_POST')
+            if (budget.reason or current is None or current['sent'] or report['post_count']>=3
+                    or req.url.path!='/v1/messages'):
+                raise RuntimeError('POST_admission_stopped')
             current['sent']=True;current['sent_at']=now();report['post_count']+=1;journal.save()
     async def on_response(res):
         if res.request.method=='POST':current['http_status']=res.status_code
-    async with httpx.AsyncClient(transport=transport,trust_env=False,follow_redirects=False,timeout=15,
-            event_hooks={'request':[on_request],'response':[on_response]}) as client:
-        async def usage():
-            res=await client.get('https://api.shopaikey.com/v1/dashboard/billing/usage',
-                                 headers={'Authorization':'Bearer '+reader()})
-            res.raise_for_status();cents=Decimal(str(res.json()['total_usage']))
-            if not cents.is_finite() or cents<0:raise ValueError('usage_invalid')
-            return {'at':now(),'total_usage_cents':str(cents)}
-        try:
-            res=await client.get(cfg.cost['pricing_url']);res.raise_for_status();pricing=res.json()
-            policy=replace(cfg.policy,light_model=MODEL,light_hedge_model=MODEL,
-                heavy_model=MODEL,heavy_hedge_model=MODEL,hedge_enabled=False,max_output_tokens=60)
-            rates,groups=resolve_model_rates(replace(cfg,policy=policy),pricing)
-            report.update(rate=rates[MODEL],group=groups[MODEL],pricing_version=pricing.get('pricing_version'))
-            upper=[Decimal(reserve_request(rates[MODEL],r['prompt'],plan['system'],images[r['ordinal']],(),60,
-                    cfg.cost['credit_to_vnd'])) for r in plan['rows']]
-            report['reserve_each_vnd']=[str(x) for x in upper]
-            if sum(upper)>cap:
-                report['state']='blocked_reserve_over_cap';return report
-            report['shop_before']=await usage();previous=report['shop_before'];journal.save()
-            class Capture(AsyncProvider):
-                async def stream_with_deadlines(self,*args,**kwargs):
-                    async for event in super().stream(*args,**kwargs):
-                        if event.kind=='headers':current['header_ms']=event.elapsed_s*1000
-                        elif event.kind=='text':
-                            if current['ttft_ms'] is None:current['ttft_ms']=event.elapsed_s*1000
-                            current['answer']+=event.text
-                        yield event
-            provider=Capture(client=client,key_reader=reader,model_requests=cfg.brain['model_requests'],
-                             system_cache_prefixes=(plan['system'],))
-            engine=BrainEngine(provider,ledger,rates,policy,credit_to_vnd=cfg.cost['credit_to_vnd'],
-                               reserve_estimator=reserve_request)
-            async def discard(_):pass
+    try:
+        exclusive_json(fence,{'task':'T5.40','go_ref':go_ref,'plan_sha256':expected_plan,'at':now()})
+        journal=Journal(output,report)
+        client=httpx.AsyncClient(transport=transport,trust_env=False,follow_redirects=False,timeout=15,
+            event_hooks={'request':[on_request],'response':[on_response]})
+        usage=ShopUsage(slot=slot,key_reader=reader,day=ledger.day,
+                       credit_to_vnd=cfg.cost['credit_to_vnd'],transport=transport)
+        res=await client.get(cfg.cost['pricing_url']);res.raise_for_status();pricing=res.json()
+        policy=replace(cfg.policy,light_model=MODEL,light_hedge_model=MODEL,
+            heavy_model=MODEL,heavy_hedge_model=MODEL,hedge_enabled=False,max_output_tokens=60)
+        rates,groups=resolve_model_rates(replace(cfg,policy=policy),pricing)
+        report.update(rate=rates[MODEL],group=groups[MODEL],pricing_version=pricing.get('pricing_version'))
+        upper=[Decimal(reserve_request(rates[MODEL],r['prompt'],plan['system'],images[r['ordinal']],(),60,
+                cfg.cost['credit_to_vnd'])) for r in plan['rows']]
+        report['reserve_each_vnd']=[str(x) for x in upper]
+        if sum(upper)>cap:
+            report['state']='blocked_reserve_over_cap';return report
+        report['shop_before']=await usage();budget.checkpoint(report['shop_before'])
+        previous=report['shop_before'];journal.save()
+        class Capture(AsyncProvider):
+            async def stream_with_deadlines(self,*args,**kwargs):
+                async for event in super().stream(*args,**kwargs):
+                    if event.kind=='headers':current['header_ms']=event.elapsed_s*1000
+                    elif event.kind=='text':
+                        if current['ttft_ms'] is None:current['ttft_ms']=event.elapsed_s*1000
+                        current['answer']+=event.text
+                    yield event
+        provider=Capture(client=client,key_reader=reader,model_requests=cfg.brain['model_requests'],
+                         system_cache_prefixes=(plan['system'],))
+        engine=BrainEngine(provider,ledger,rates,policy,credit_to_vnd=cfg.cost['credit_to_vnd'],
+                           reserve_estimator=reserve_request)
+        async def discard(_):pass
+        for spec in plan['rows']:
+            guards.verify_plan(plan,images,cfg)  # Ngoài timer TTFT, không thêm đọc code vào HTTP hook.
+            slot.require()
+            current={'ordinal':spec['ordinal'],'case':spec['case'],'sent':False,'http_status':None,
+                     'header_ms':None,'ttft_ms':None,'answer':'','shop_before':previous,'events':[]}
+            report['rows'].append(current)
+            engine.trace=lambda ev:current['events'].append(ev)
             try:
-                for spec in plan['rows']:
-                    current={'ordinal':spec['ordinal'],'case':spec['case'],'sent':False,'http_status':None,
-                             'header_ms':None,'ttft_ms':None,'answer':'','shop_before':previous,'events':[]}
-                    report['rows'].append(current)
-                    engine.trace=lambda ev:current['events'].append(ev)
-                    try:
-                        await engine.generate(spec['prompt'],system=plan['system'],image=images[spec['ordinal']],
-                                              on_text=discard,budget=gate)
-                        current['state']='complete'
-                    except Exception as exc:
-                        current['state']='error';current['error_type']=type(exc).__name__
-                    finally:
-                        await engine.wait_drained()  # L36: không huỷ stream sau deadline output
-                    ends=[e for e in current['events'] if e['type']=='attempt_end']
-                    current['attempt']=ends[-1] if ends else None
-                    if ends:
-                        current['ledger']=ledger.snapshot()['requests'].get(ends[-1]['attempt_id'])
-                    current['shop_after']=await usage();previous=current['shop_after'];journal.save()
-                    if (current['state']!='complete' or not ends or ends[-1].get('usage') is None
-                            or not current.get('ledger') or current['ledger']['status'] not in ('final','estimated')):
-                        report['state']='stopped_after_error_or_unknown';break
-                else:report['state']='complete'
-            finally:await engine.aclose()
-            await sleep(plan['settle_delay_s'])
-            report['shop_after_settle']=await usage()
-            report['shop_delta_vnd']=str((Decimal(report['shop_after_settle']['total_usage_cents'])-
-                Decimal(report['shop_before']['total_usage_cents']))/100*Decimal(str(cfg.cost['credit_to_vnd'])))
-            report['ledger_vnd']=str(sum((Decimal(str(r['ledger']['vnd'])) for r in report['rows'] if r.get('ledger')),Decimal(0)))
-        except Exception as exc:
-            report['state']='runner_error';report['error_type']=type(exc).__name__
-        finally:
+                await engine.generate(spec['prompt'],system=plan['system'],image=images[spec['ordinal']],
+                                      on_text=discard,budget=gate)
+                current['state']='complete'
+            except asyncio.CancelledError:
+                current['state']='cancelled';budget.stop('cancelled')
+            except Exception as exc:
+                current['state']='error';current['error_type']=type(exc).__name__
+            finally:
+                await engine.wait_drained()  # EOF/usage trước GET; không đóng stream để kết thúc sớm.
+            ends=[e for e in current['events'] if e['type']=='attempt_end']
+            current['attempt']=ends[-1] if ends else None
+            if ends:current['ledger']=ledger.cost_snapshot([ends[-1]['attempt_id']])['requests'].get(ends[-1]['attempt_id'])
+            current['shop_after']=await usage();previous=current['shop_after'];journal.save()
+            if (current['state']!='complete' or not ends or ends[-1].get('usage') is None
+                    or not current.get('ledger') or current['ledger']['status'] not in ('final','estimated')):
+                report['state']='stopped_after_error_or_unknown';break
+            budget.checkpoint(previous)  # usage lỗi/giảm/vượt cap/unknown: không mở POST sau.
+        else:report['state']='complete'
+    except asyncio.CancelledError:
+        budget.stop('cancelled');report['state']='cancelled'
+    except Exception as exc:
+        budget.stop('runner_error');report['state']='runner_error';report['error_type']=type(exc).__name__
+    finally:
+        # L-36: kể cả lỗi usage/đổi ngày/huỷ caller, drain pump trước đóng client.
+        if engine is not None:
+            await engine.wait_drained()
+            await engine.aclose()
+        if client is not None:await client.aclose()
+        shutdown_at=clock()
+        async def stop_new():pass  # Không còn vòng mở request sau khối trên.
+        async def shutdown():return {'stopped':True,'provider_closed':True}
+        async def drain():
+            rows=ledger.cost_snapshot(budget.owners)['requests']
+            return dict(pending_ids=[k for k,v in rows.items() if v['status']=='reserved'],
+                reserved_count=guards.ledger_admission(ledger)[0],
+                reserved_vnd=sum(float(v['vnd']) for v in rows.values() if v['status']=='reserved'),
+                engine_pending=bool(engine and engine.pending))
+        async def wait_until(offset):await sleep(max(0,shutdown_at+offset-clock()))
+        if journal is not None:
+            if budget.shop_baseline is not None:
+                finalizer=RunFinalizer(budget=budget,driver=SimpleNamespace(drain=drain),
+                    controller=SimpleNamespace(stop_new_turns=stop_new,shutdown=shutdown),usage=usage,
+                    wait_until=wait_until,save=journal.save,key_path=KEY_PATH,
+                    credit_to_vnd=cfg.cost['credit_to_vnd'],offsets=plan['settle_s'])
+                await finalizer.finish(report)
+                final=report['financial_finalization']
+                for k in ('shop_delta_vnd','ledger_vnd'):report[k]=final.get(k)
+                if final['state']!='SNAPSHOTS_COMPLETE':report['state']='blocked_finalization'
+                elif report['state']=='complete' and not final['eligible_for_reconciliation_review']:
+                    report['state']='stopped_finalization_gate'
             report['ended_at']=now();journal.save()
+        slot.abandon_handle()  # File GIỮ, kể cả thành công; lead mới được trả slot.
     return report
 
 
@@ -161,7 +205,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run',action='store_true');p.add_argument('--go-ref',default='')
     p.add_argument('--expected-plan',default='');p.add_argument('--max-run-vnd',default='60')
-    args=p.parse_args();plan,images,cfg=build_plan()
+    args=p.parse_args()
+    if args.run and not guards.LIVE_PROBE_ENABLED:
+        raise SystemExit('live_probe_closed_pending_review_GO')
+    plan,images,cfg=build_plan()
     if not args.run:
         print(json.dumps(plan,ensure_ascii=False,indent=2));return
     result=asyncio.run(execute(plan,images,cfg,go_ref=args.go_ref,expected_plan=args.expected_plan,

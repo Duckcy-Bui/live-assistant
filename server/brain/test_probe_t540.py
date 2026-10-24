@@ -40,10 +40,12 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             self.plan,self.images,self.cfg=build_plan(ROOT)
         self.ledger=BudgetLedger(self.root/'ledger')
     async def run_probe(self,shop,**kwargs):
+        options=dict(key_reader=lambda:'fixture',sleep=no_sleep,slot_path=self.root/'api-slot',clean_before=True)
+        options.update(kwargs)
         return await execute(self.plan,self.images,self.cfg,go_ref='OFFLINE-NOT-GO',
             expected_plan=self.plan['plan_sha256'],max_run_vnd=60,output=self.root/'result.json',
             fence=self.root/'fence',ledger=self.ledger,transport=httpx.MockTransport(shop),
-            key_reader=lambda:'fixture',sleep=no_sleep,**kwargs)
+            **options)
     async def test_plan_labels_prefix_estimate_without_claiming_eligibility(self):
         import math
         m=self.plan['prefix_measurement']
@@ -80,3 +82,148 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
                     fence=self.root/'fence',output=self.root/'result.json',ledger=self.ledger,
                     transport=httpx.MockTransport(lambda req:self.fail('network forbidden')))
         self.assertFalse((self.root/'fence').exists())
+
+    async def test_shared_slot_collision_blocks_pricing_usage_key_and_post(self):
+        from server.brain.t570_slot import RunSlot
+        slot=RunSlot(self.root/'api-slot',day=self.ledger.day)
+        slot.acquire(go_ref='fixture other run',plan_sha256='a'*64,port=8783,
+            ledger_day=self.ledger.day(),clean_before=True,daily_remaining_vnd=100,max_run_vnd=60)
+        try:
+            with self.assertRaises(FileExistsError):
+                await self.run_probe(lambda r:self.fail('network'),key_reader=lambda:self.fail('key'))
+        finally:slot.abandon_handle()
+
+    async def test_pending_or_insufficient_day_budget_blocks_before_key(self):
+        await self.ledger.reserve('old-pending',1)
+        with self.assertRaisesRegex(ValueError,'previous_drain'):
+            await self.run_probe(lambda r:self.fail('network'),key_reader=lambda:self.fail('key'))
+        self.ledger.settle('old-pending',1,'final')
+        self.ledger.cap=Decimal(60)
+        with self.assertRaisesRegex(ValueError,'headroom'):
+            await self.run_probe(lambda r:self.fail('network'),key_reader=lambda:self.fail('key'))
+
+    async def test_day_change_after_first_response_keeps_cost_and_stops_posts(self):
+        day=['2026-10-24'];self.ledger.day=lambda:day[0];shop=Shop()
+        async def wire(req):
+            response=await shop(req)
+            if req.method=='POST':day[0]='2026-10-25'
+            return response
+        result=await self.run_probe(wire)
+        self.assertEqual(len(shop.posts),1)
+        self.assertEqual(result['state'],'blocked_finalization')
+        self.assertEqual(len(self.ledger.snapshot(day='2026-10-24')['requests']),1)
+        self.assertTrue((self.root/'api-slot').exists())
+
+    async def test_schedule_absolute_after_clean_shutdown_keeps_slot(self):
+        clock=[100.0];sleeps=[]
+        async def sleep(delay):sleeps.append(delay);clock[0]+=delay
+        result=await self.run_probe(Shop(),sleep=sleep,monotonic=lambda:clock[0])
+        self.assertEqual(sleeps,[0,30,90])
+        final=result['financial_finalization']
+        self.assertEqual([r['offset_s'] for r in final['snapshots']],[0,30,120])
+        self.assertTrue(final['shutdown']['provider_closed'])
+        self.assertTrue(final['eligible_for_reconciliation_review'])
+        self.assertIsNone(final['billing_window_complete'])
+        self.assertFalse(result['slot_released'])
+        self.assertTrue((self.root/'api-slot').exists())
+
+    async def test_usage_error_no_retry_or_second_post(self):
+        shop=Shop();gets=[]
+        async def wire(req):
+            if req.method=='GET' and req.url.path!='/pricing':
+                gets.append(req)
+                if len(gets)==2:return httpx.Response(502)
+            return await shop(req)
+        result=await self.run_probe(wire)
+        self.assertEqual(len(shop.posts),1);self.assertEqual(len(gets),2)
+        self.assertEqual(result['state'],'blocked_finalization')
+        self.assertTrue((self.root/'api-slot').exists())
+
+    async def test_shop_excess_stops_even_when_ledger_under_cap(self):
+        shop=Shop()
+        async def wire(req):
+            if req.method=='GET' and req.url.path!='/pricing' and shop.posts:
+                return httpx.Response(200,json={'total_usage':'100'})
+            return await shop(req)
+        result=await self.run_probe(wire)
+        self.assertEqual(len(shop.posts),1)
+        self.assertNotEqual(result['state'],'complete')
+        self.assertFalse(result['financial_finalization']['eligible_for_reconciliation_review'])
+
+    async def test_pinned_key_change_after_first_post_stops_and_never_serializes_key(self):
+        import os
+        shop=Shop();home=self.root/'home';key=home/'.config/shopaikey/live-assistant.key'
+        key.parent.mkdir(parents=True);key.write_text('fixture-one');key.chmod(0o600)
+        async def wire(req):
+            response=await shop(req)
+            if req.method=='POST':key.write_text('fixture-two')
+            return response
+        with patch.dict(os.environ,{'HOME':str(home)}):
+            result=await self.run_probe(wire,key_reader=None)
+        self.assertEqual(len(shop.posts),1)
+        self.assertEqual(result['state'],'blocked_finalization')
+        raw=(self.root/'result.json').read_text()
+        self.assertNotIn('fixture-one',raw);self.assertNotIn('fixture-two',raw)
+
+    async def test_code_change_same_head_blocked_before_network(self):
+        from server.brain import t540_guards
+        pins=dict(self.plan['source_code_pins']);pins['server/brain/ledger.py']='f'*64
+        with patch.object(t540_guards,'code_pins',return_value=pins):
+            with self.assertRaisesRegex(ValueError,'runner_changed_since_plan'):
+                await self.run_probe(lambda r:self.fail('network'))
+        self.assertFalse((self.root/'fence').exists())
+
+    async def test_live_cli_closed_before_plan_key_or_network(self):
+        from server.brain import probe_t540
+        with patch.object(probe_t540,'build_plan',side_effect=AssertionError('plan')), \
+             patch('sys.argv',['probe','--run']),self.assertRaisesRegex(SystemExit,'live_probe_closed'):
+            probe_t540.main()
+
+    async def test_cancelled_delivery_waits_for_physical_eof_before_usage_or_cleanup(self):
+        import asyncio
+        shop=Shop();reading=asyncio.Event();eof=asyncio.Event();closed=[];gets=[]
+        class Body(httpx.AsyncByteStream):
+            async def __aiter__(self):
+                reading.set();await eof.wait()
+                yield b'data: {"type":"message_stop"}\n\n'
+            async def aclose(self):closed.append(True)
+        async def wire(req):
+            if req.method=='POST':
+                shop.posts.append({})
+                return httpx.Response(200,headers={'content-type':'text/event-stream'},stream=Body())
+            if req.url.path!='/pricing':gets.append(req)
+            return await shop(req)
+        task=asyncio.create_task(self.run_probe(wire))
+        await asyncio.wait_for(reading.wait(),3)
+        task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
+        self.assertFalse(task.done());self.assertFalse(closed);self.assertEqual(len(gets),1)
+        eof.set();result=await asyncio.wait_for(task,3)
+        self.assertEqual(len(shop.posts),1);self.assertTrue(closed)
+        self.assertTrue((self.root/'api-slot').exists())
+        self.assertNotEqual(result['state'],'complete')
+
+    async def test_usage_baseline_failure_has_no_post_and_no_key_in_error(self):
+        shop=Shop();gets=[]
+        async def wire(req):
+            if req.url.path!='/pricing':
+                gets.append(req)
+                return httpx.Response(500,text='fixture-secret-in-error')
+            return await shop(req)
+        result=await self.run_probe(wire)
+        self.assertEqual(len(shop.posts),0);self.assertEqual(len(gets),1)
+        self.assertEqual(result['state'],'runner_error')
+        self.assertNotIn('fixture-secret-in-error',(self.root/'result.json').read_text())
+        self.assertTrue((self.root/'api-slot').exists())
+
+    async def test_probe_slot_cannot_use_t570_release_and_does_not_reserve_port(self):
+        from server.brain.t570_slot import RunSlot
+        slot=RunSlot(self.root/'api-slot',day=self.ledger.day)
+        slot.acquire(task='T5.40',go_ref='fixture',plan_sha256='a'*64,port=None,
+            ledger_day=self.ledger.day(),clean_before=True,daily_remaining_vnd=100,max_run_vnd=60)
+        try:
+            self.assertIsNone(slot.record['port'])
+            with self.assertRaisesRegex(ValueError,'probe_release'):
+                slot.release(lead_ref='fixture release',finalization={'state':'SNAPSHOTS_COMPLETE',
+                    'shutdown':{'stopped':True}})
+            self.assertTrue(slot.path.exists())
+        finally:slot.abandon_handle()

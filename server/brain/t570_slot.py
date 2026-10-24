@@ -21,20 +21,22 @@ class RunSlot:
         self.guard = None
 
     def acquire(self, *, go_ref, plan_sha256, port, ledger_day, clean_before,
-                daily_remaining_vnd, max_run_vnd):
+                daily_remaining_vnd, max_run_vnd, task="T5.70"):
         from .ledger import money
         if self.fd is not None:
             raise ValueError('slot_already_owned')
         if (not isinstance(go_ref, str) or not go_ref.strip() or
                 not re.fullmatch('[a-f0-9]{64}', plan_sha256)):
             raise ValueError('slot_GO_required')
-        if type(port) is not int or not 1024 <= port <= 65535 or port == 8770:
+        if task not in {'T5.70', 'T5.40'}:
+            raise ValueError('slot_task_invalid')
+        if not (task == 'T5.40' and port is None) and (type(port) is not int or not 1024 <= port <= 65535 or port == 8770):
             raise ValueError('slot_dedicated_port_required')
         if ledger_day != self.day() or clean_before is not True:
             raise ValueError('slot_day_or_previous_drain')
         if not 0 < money(max_run_vnd) <= 1500 or money(daily_remaining_vnd) < money(max_run_vnd):
             raise ValueError('slot_daily_headroom')
-        record = dict(task='T5.70', go_ref=go_ref, plan_sha256=plan_sha256,
+        record = dict(task=task, go_ref=go_ref, plan_sha256=plan_sha256,
                       port=port, day=ledger_day, max_run_vnd=str(money(max_run_vnd)),
                       owner=secrets.token_hex(16), pid=os.getpid(), state='held')
         fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
@@ -66,6 +68,8 @@ class RunSlot:
     def release(self, *, lead_ref, finalization):
         """Chỉ sau lệnh lead mới; không được gọi tự động bởi finalizer/finally."""
         self.require(same_day=False)
+        if self.record['task'] != 'T5.70':
+            raise ValueError('slot_probe_release_requires_lead_review')
         if (not isinstance(lead_ref, str) or not lead_ref.strip() or
                 lead_ref == self.record['go_ref'] or
                 finalization.get('state') != 'SNAPSHOTS_COMPLETE' or
