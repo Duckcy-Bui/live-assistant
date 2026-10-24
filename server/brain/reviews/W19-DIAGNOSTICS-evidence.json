@@ -1,0 +1,12 @@
+{
+  "server_pin": "74de9c659a6f246a788cbc4fff04e2351cf5743f",
+  "harness_pin": "c46da053ad7c1a154b4c884825752c6e9e20cdcc",
+  "tests_passed": 22,
+  "seconds": 0.32,
+  "oracle": "judge AST from git show 74de9c6^:server/voice/stt.py",
+  "comparisons": 4000,
+  "seed": 1974,
+  "probe_sha256": "20653efb62d4fdcaa40e82ec8fad4e116cfd50b0f18d77281db24ede8271d8bb",
+  "raw_test_result": "......................                                                   [100%]\n22 passed in 0.32s\n",
+  "real_model_gpu_api_key_adb_listener": false
+}
