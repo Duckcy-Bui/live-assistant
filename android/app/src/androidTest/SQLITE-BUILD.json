@@ -1,0 +1,16 @@
+{
+  "base_revision": "1e7be6bad6d2d6dd73081077dbd71ff9acb66707",
+  "recorded_at": "2026-10-24T10:20:37+07:00",
+  "build": "assembleDebugAndroidTest --offline --no-daemon --max-workers=2",
+  "build_result": "BUILD SUCCESSFUL in 27s",
+  "instrumentation_suite_cases": 5,
+  "device_suite": "UNRUN",
+  "process_restart_seed_verify": "UNRUN",
+  "apk": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+  "apk_sha256": "ccc3973735a61321105e14a7cec17225ca18d7aa321cf277edd6b74d3fd1bdb5",
+  "log_sha256": "88424aa9c9265ed44f930c0aec2eb29922cca5a77004b4e7371c2a01a92252a5",
+  "test_manifest_sha256": "590d6baba75f515b3d12f11c892be40d73f83de4eb5b8bbe1621392a5ed1330a",
+  "new_runtime_permissions": [],
+  "real_api_calls": 0,
+  "adb_invoked": false
+}

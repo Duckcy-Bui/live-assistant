@@ -14,6 +14,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0-a1"
+        testInstrumentationRunner = "vn.live.assistant.brain.LedgerInstrumentationRunner"
     }
 
     buildTypes {
@@ -42,5 +43,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("junit:junit:4.13.2") // SQLite thật, runner offline riêng
     testImplementation("com.google.code.gson:gson:2.10.1") // A3 vector JSON, chỉ test
 }
