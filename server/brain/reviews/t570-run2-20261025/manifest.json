@@ -1,0 +1,21 @@
+{
+  "source_root": "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight",
+  "result_uncompressed_sha256": "82d02dfeb0eeaac47e91dfb8f40c3ec7d5dd751226a11ce05ef012f26e16b819",
+  "files": {
+    "answers.json": "f3b951fc1ec4532ee4f0e34de6b9482c206e66b676fc67c7086db6ff931a2efe",
+    "go-draft.json": "895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83",
+    "lead-usage-after-022007.json": "b066acfce0b076713efa66401defa5a3d4f443f0b65c4c2ebd42cdb29266cd7f",
+    "ledger-before-preflight.json": "32fb15636bf207e15ce97199639a1f2e450ddaf319af0024393e60b8d00e3489",
+    "plan-final.json": "e7a1248b4e2bd86a8f6b530b07c82419272857cbba567b60bd7601b6bf038d22",
+    "preflight-summary.json": "23f4e9c2c2ae8b47ccdda280310dc75697eafecf5ac6e209b3094ef312034fff",
+    "pricing.raw.json": "74370a07339d443f0956672cf3e03dd6519b0e0061ea7dd78026785187058a47",
+    "result-20261025-run2.json.parent.json": "b14e9106bbffb4f29c91805da63cc0aa24ce1845b55bcd0e3d707f7b0731392e",
+    "result-20261025-run2.json.startup.json": "bc0a6e03be30db5707498c61708895b3fcf0759c54c18b9b163e13fcfca36433",
+    "result.json.gz": "e4e2c9c54248c8f21cef28835763c26e48b0d5e506a8ab72160c5164cbf2695b",
+    "schedule.json": "aeac7757a484d76569de4ef66db9a07edbf56585bb86bbcb7e9e1433e3ee3e14",
+    "snapshot-requested.json": "7878123de9bae673794a01440cd82e78575a726496f31afa184c4f4eb39194b4",
+    "snapshot-result.json": "cb02bc8714e592817f1ce6c6a2957e5df2bf85825c13ab3dbdf0cab9dc9dcd1b",
+    "started-20261025-run2.json": "aaaf991152207cce225c4b99b608b3d7cceef5631b18fe0478a1fe5f871866a1",
+    "summary.json": "aee302ccab87ee52f2038d75a448bbecc248abaf9a5079acb8539c6468b5b57d"
+  }
+}

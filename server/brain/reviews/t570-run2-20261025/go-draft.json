@@ -1,0 +1,10 @@
+{
+  "task": "T5.70",
+  "decision": "GO",
+  "approved_by": "la-lead",
+  "day": "2026-10-25",
+  "plan_sha256": "24b28e889187b2c7fb28defed8428669845155ebe41775a9a60ad74636b1b26f",
+  "max_run_vnd": 2000,
+  "max_arm_vnd": 1000,
+  "go_ref": "la-lead T5.70 AB run2 2026-10-25 a1e4d893a17edffef05f9a3980fdaffa681c8f58"
+}

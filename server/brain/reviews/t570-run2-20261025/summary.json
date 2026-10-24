@@ -1,0 +1,208 @@
+{
+  "source_head": "a1e4d893a17edffef05f9a3980fdaffa681c8f58",
+  "plan_sha256": "24b28e889187b2c7fb28defed8428669845155ebe41775a9a60ad74636b1b26f",
+  "go_sha256": "895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83",
+  "state": "stopped",
+  "schedule_counts": {
+    "DONE": 13,
+    "FAILED": 1,
+    "UNRUN": 46
+  },
+  "warmup_count": 1,
+  "prelude_count": 0,
+  "ledger_by_arm": {
+    "A": "60.82781250",
+    "B": "59.32712500"
+  },
+  "remaining_of_1000_by_arm": {
+    "A": "939.17218750",
+    "B": "940.67287500"
+  },
+  "financial_finalization": {
+    "state": "SNAPSHOTS_COMPLETE",
+    "snapshots": [
+      {
+        "offset_s": 0.0,
+        "at": "2026-10-25T02:17:30.858354+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "104.2472",
+        "total_vnd": "3388.034000",
+        "baseline_vnd": "3266.5230000000003250",
+        "previous_total_vnd": "3388.0340000000000000",
+        "comparison_basis": "restored_high_water",
+        "final_total_vnd": "3388.034000",
+        "final_delta_vnd": "121.5109999999996750",
+        "max_seen_total_vnd": "3388.0340000000000000",
+        "max_seen_delta_vnd": "121.5109999999996750",
+        "warnings": [],
+        "error_code": null
+      },
+      {
+        "offset_s": 30.0,
+        "at": "2026-10-25T02:18:00.649318+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "104.2056",
+        "total_vnd": "3386.682000",
+        "baseline_vnd": "3266.5230000000003250",
+        "previous_total_vnd": "3388.034000",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "3386.682000",
+        "final_delta_vnd": "120.1589999999996750",
+        "max_seen_total_vnd": "3388.0340000000000000",
+        "max_seen_delta_vnd": "121.5109999999996750",
+        "warnings": [
+          "usage_decreased"
+        ],
+        "error_code": null
+      },
+      {
+        "offset_s": 120.0,
+        "at": "2026-10-25T02:19:30.920407+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "104.2056",
+        "total_vnd": "3386.682000",
+        "baseline_vnd": "3266.5230000000003250",
+        "previous_total_vnd": "3386.682000",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "3386.682000",
+        "final_delta_vnd": "120.1589999999996750",
+        "max_seen_total_vnd": "3388.0340000000000000",
+        "max_seen_delta_vnd": "121.5109999999996750",
+        "warnings": [],
+        "error_code": null
+      }
+    ],
+    "warnings": [
+      {
+        "code": "usage_decreased",
+        "offset_s": 30.0,
+        "previous_total_vnd": "3388.034000",
+        "total_vnd": "3386.682000",
+        "comparison_basis": "last_sample"
+      }
+    ],
+    "may_release_slot": false,
+    "reconciled": false,
+    "billing_window_complete": null,
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false,
+      "speech_pending": false,
+      "draft_pending": false,
+      "voice_pending": false
+    },
+    "shutdown": {
+      "stopped": true,
+      "child_pid": 846542,
+      "child_exit": 0,
+      "environment": {
+        "phase": "after_child_exit",
+        "compute_pids": [],
+        "port": 18770,
+        "listening": false,
+        "allowed_pids": [],
+        "socket_gone": true,
+        "worker_pids": [],
+        "ok": true
+      }
+    },
+    "baseline_vnd": "3266.5230000000003250",
+    "final_total_vnd": "3386.682000",
+    "final_delta_vnd": "120.1589999999996750",
+    "max_seen_total_vnd": "3388.0340000000000000",
+    "max_seen_delta_vnd": "121.5109999999996750",
+    "ledger_vnd": "120.15493750",
+    "shop_delta_vnd": "120.1589999999996750",
+    "diff_vnd": "-0.0040624999996750",
+    "diff_pct": "-0.003380936924970256899645474874",
+    "unknown_count": 0,
+    "unknown_vnd": "0",
+    "within_10pct_arithmetic": true,
+    "run_error": "provider_error",
+    "snapshots_equal": true,
+    "eligible_for_reconciliation_review": false
+  },
+  "stop_reason": "provider_error",
+  "attempt_counts": {
+    "attempt_start": 15,
+    "attempt_selected": 14,
+    "attempt_end": 15
+  },
+  "failed_attempt": [
+    {
+      "type": "attempt_start",
+      "model": "claude-haiku-5-5",
+      "attempt_id": "75318025-00b7-40dd-b7b1-e035da3b0432",
+      "source": "primary",
+      "provider": "shopaikey",
+      "provider_pricing_version": null,
+      "at_ms": 1792869439954.2007,
+      "collect_header": true,
+      "effective_header_timeout_s": 30,
+      "arm": "A",
+      "case_id": "D01",
+      "session_id": "s_4808e8a7726d0a0f",
+      "turn": 1,
+      "revision": null
+    },
+    {
+      "type": "attempt_end",
+      "attempt_id": "75318025-00b7-40dd-b7b1-e035da3b0432",
+      "model": "claude-haiku-5-5",
+      "source": "primary",
+      "provider": "shopaikey",
+      "provider_pricing_version": null,
+      "outcome": "complete",
+      "discard_reason": "first_text_timeout",
+      "at_ms": 1792869449206.499,
+      "cost": {
+        "credit_usd": "0.00101075",
+        "vnd": "3.28493750",
+        "status": "estimated"
+      },
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 72,
+        "cache_read_tokens": 2532,
+        "cache_write_tokens": 11
+      },
+      "usage_basis": null,
+      "output_bytes": 154,
+      "ttft_ms": 8379.278038999473,
+      "header_ms": 8186.177845000202,
+      "collect_header": true,
+      "effective_header_timeout_s": 30,
+      "elapsed_ms": 9252.30931599799,
+      "arm": "A",
+      "case_id": "D01",
+      "session_id": "s_4808e8a7726d0a0f",
+      "turn": 1,
+      "revision": null
+    }
+  ],
+  "final_drain": {
+    "pending_ids": [],
+    "reserved_count": 0,
+    "reserved_vnd": 0,
+    "engine_pending": false,
+    "speech_pending": false,
+    "draft_pending": false,
+    "voice_pending": false
+  },
+  "paired_acceptance": "NOT_EVALUATED",
+  "lead_release": "Lead 02:20 confirmed REVOKE + SLOT_RELEASED; main unfrozen."
+}

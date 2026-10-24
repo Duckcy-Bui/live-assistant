@@ -1,0 +1,12 @@
+{
+  "head": "a1e4d893a17edffef05f9a3980fdaffa681c8f58",
+  "requested_at": "2026-10-25T02:10:29.777391+07:00",
+  "method": "GET",
+  "authorization": false,
+  "retry": false,
+  "run": 2,
+  "received_at": "2026-10-25T02:10:30.425987+07:00",
+  "status": 200,
+  "bytes": 175663,
+  "pricing_sha256": "74370a07339d443f0956672cf3e03dd6519b0e0061ea7dd78026785187058a47"
+}

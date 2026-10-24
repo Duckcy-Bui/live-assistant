@@ -1,0 +1,362 @@
+[
+  {
+    "pair": 1,
+    "case_id": "G01",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 1,
+    "case_id": "G01",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 2,
+    "case_id": "L09",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 2,
+    "case_id": "L09",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 3,
+    "case_id": "D04",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 3,
+    "case_id": "D04",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 4,
+    "case_id": "L07",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 4,
+    "case_id": "L07",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 5,
+    "case_id": "C03",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 5,
+    "case_id": "C03",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 6,
+    "case_id": "N03",
+    "arm": "A",
+    "status": "DONE"
+  },
+  {
+    "pair": 6,
+    "case_id": "N03",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 7,
+    "case_id": "D01",
+    "arm": "B",
+    "status": "DONE"
+  },
+  {
+    "pair": 7,
+    "case_id": "D01",
+    "arm": "A",
+    "status": "FAILED"
+  },
+  {
+    "pair": 8,
+    "case_id": "L03",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 8,
+    "case_id": "L03",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 9,
+    "case_id": "L05",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 9,
+    "case_id": "L05",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 10,
+    "case_id": "N01",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 10,
+    "case_id": "N01",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 11,
+    "case_id": "L01",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 11,
+    "case_id": "L01",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 12,
+    "case_id": "N02",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 12,
+    "case_id": "N02",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 13,
+    "case_id": "G02",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 13,
+    "case_id": "G02",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 14,
+    "case_id": "C04",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 14,
+    "case_id": "C04",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 15,
+    "case_id": "G03",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 15,
+    "case_id": "G03",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 16,
+    "case_id": "L06",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 16,
+    "case_id": "L06",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 17,
+    "case_id": "N05",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 17,
+    "case_id": "N05",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 18,
+    "case_id": "L02",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 18,
+    "case_id": "L02",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 19,
+    "case_id": "L04",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 19,
+    "case_id": "L04",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 20,
+    "case_id": "G05",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 20,
+    "case_id": "G05",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 21,
+    "case_id": "D05",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 21,
+    "case_id": "D05",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 22,
+    "case_id": "C05",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 22,
+    "case_id": "C05",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 23,
+    "case_id": "C01",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 23,
+    "case_id": "C01",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 24,
+    "case_id": "D03",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 24,
+    "case_id": "D03",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 25,
+    "case_id": "L08",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 25,
+    "case_id": "L08",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 26,
+    "case_id": "C02",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 26,
+    "case_id": "C02",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 27,
+    "case_id": "D02",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 27,
+    "case_id": "D02",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 28,
+    "case_id": "L10",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 28,
+    "case_id": "L10",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 29,
+    "case_id": "N04",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 29,
+    "case_id": "N04",
+    "arm": "B",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 30,
+    "case_id": "G04",
+    "arm": "A",
+    "status": "UNRUN"
+  },
+  {
+    "pair": 30,
+    "case_id": "G04",
+    "arm": "B",
+    "status": "UNRUN"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "state": "PREPARED_NOT_GO",
+  "run": 2,
+  "head": "a1e4d893a17edffef05f9a3980fdaffa681c8f58",
+  "directory": "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight",
+  "at": "2026-10-25T02:10:50.821299+07:00",
+  "public_get_count": 1,
+  "post_count": 0,
+  "key_read_count": 0,
+  "plan_sha256": "24b28e889187b2c7fb28defed8428669845155ebe41775a9a60ad74636b1b26f",
+  "go_sha256": "895668eb57193c4730103351187e93e76667d768097d752b51d7ff41e7fc4b83",
+  "pricing_raw_sha256": "74370a07339d443f0956672cf3e03dd6519b0e0061ea7dd78026785187058a47",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "source_pin_count": 411,
+  "counts_by_arm": {
+    "A": 35,
+    "B": 34
+  },
+  "counts_by_kind": {
+    "warmup": 1,
+    "scored": 60,
+    "prelude": 8
+  },
+  "preflight": {
+    "A": {
+      "primary_reserve_min_vnd": "742.97031250",
+      "primary_reserve_max_vnd": "1525.97656250",
+      "primary_plus_hedge_min_vnd": "1485.94062500",
+      "primary_plus_hedge_max_vnd": "3051.95312500"
+    },
+    "B": {
+      "primary_reserve_min_vnd": "747.19937500",
+      "primary_reserve_max_vnd": "1530.20562500",
+      "primary_plus_hedge_min_vnd": "1494.39875000",
+      "primary_plus_hedge_max_vnd": "3060.41125000"
+    }
+  },
+  "ledger": {
+    "at": "2026-10-25T02:10:50.814022+07:00",
+    "mode": "ro",
+    "day": "2026-10-25",
+    "row_count_all": 1498,
+    "reserved_count_all": 0,
+    "day_amount_vnd": "16.92843750",
+    "day_by_status": {
+      "estimated": "16.92843750"
+    },
+    "cap_vnd": "20000",
+    "headroom_vnd": "19983.07156250",
+    "lead_team_used_vnd": "16.93",
+    "lead_team_headroom_vnd": "19983.07"
+  },
+  "run_paths": {
+    "output": "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/result-20261025-run2.json",
+    "fence": "/home/duckcy/work/live-assistant/data/t570/20261025-021029-run2-preflight/started-20261025-run2.json"
+  },
+  "slot_absent": true,
+  "go_published": false,
+  "go_revoked": false
+}
