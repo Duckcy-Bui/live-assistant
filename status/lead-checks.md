@@ -765,3 +765,4 @@
 - 10-24 10:44 L-61 STT lai (cáp→Whisper PC, không cáp→Google). Giao voice thiết kế/làm chế độ cáp; frontend NSC cleartext chỉ 127.0.0.1 + nhãn chế độ; po câu + cập nhật A4.
 - 10-24 10:44 voice lần 6: phân đoạn 32/33, WER 0,3555 bằng thường, chốt p50 514 ms (nhanh ~1,07 s) → dùng cho PhienNghe sau thử micro. Máy rảnh; brain sắp chạy androidTest migration v2.
 - 10-24 10:45 cron: A06 nối, app có; máy rảnh (chờ brain androidTest migration v2); team đang chạy.
+- 10-24 10:46 brain RunBudget f39738e (123 JVM) → brain dùng máy chạy androidTest ledger 7 ca; frontend ghép vào cand; qa review.
