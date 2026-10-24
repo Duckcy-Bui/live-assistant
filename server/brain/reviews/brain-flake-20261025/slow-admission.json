@@ -1,0 +1,38 @@
+[
+  {
+    "manual_timer": false,
+    "iteration": 0,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.120s\n\nOK\n"
+  },
+  {
+    "manual_timer": false,
+    "iteration": 1,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.108s\n\nOK\n"
+  },
+  {
+    "manual_timer": false,
+    "iteration": 2,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.110s\n\nOK\n"
+  },
+  {
+    "manual_timer": true,
+    "iteration": 0,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.140s\n\nOK\n"
+  },
+  {
+    "manual_timer": true,
+    "iteration": 1,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.132s\n\nOK\n"
+  },
+  {
+    "manual_timer": true,
+    "iteration": 2,
+    "pass_": true,
+    "log": "test_fast_primary_no_hedge (server.brain.test_runtime.RuntimeTests.test_fast_primary_no_hedge) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.121s\n\nOK\n"
+  }
+]
