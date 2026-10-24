@@ -69,9 +69,9 @@ class ReviewProbes(unittest.IsolatedAsyncioTestCase):
             requested='30', admitted=admitted, cap='60',
             conservative_exposure_with_new=str(before + 30),
             actual_billed_cost='not_measured', budget_reason=self.budget.reason)
-        # Đây là assert tái hiện lỗ hổng, KHÔNG phải assertion yêu cầu đúng.
-        self.assertEqual((before, after, admitted), (Decimal(50), Decimal(30), True))
-        self.assertIsNone(self.budget.reason)
+        # Bản sao owned đổi assertion tái hiện lỗi thành bất biến đã sửa.
+        self.assertEqual((before, after, admitted), (Decimal(50), Decimal(50), False))
+        self.assertEqual(self.budget.reason, 'experiment_cap')
 
     async def test_without_intervening_checkpoint_same_request_is_denied(self):
         await self.spend('a', 10)
@@ -150,13 +150,3 @@ class ReviewProbes(unittest.IsolatedAsyncioTestCase):
                             s['financial_finalization']['state'] == 'POST_SHUTDOWN_USAGE' for s in saves))
         EVIDENCE['below_baseline'] = state
 
-
-if __name__ == '__main__':
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ReviewProbes))
-    EVIDENCE['offline_audit'] = {'blocked_attempts': BLOCKED}
-    EVIDENCE['candidate'] = 'f9f831756e5155d5fa828013508c854bf0ca0ae7'
-    EVIDENCE['tests_run'] = result.testsRun
-    EVIDENCE['failures'] = len(result.failures)
-    EVIDENCE['errors'] = len(result.errors)
-    print(json.dumps(EVIDENCE, ensure_ascii=False, indent=2))
-    sys.exit(not result.wasSuccessful() or bool(BLOCKED))
