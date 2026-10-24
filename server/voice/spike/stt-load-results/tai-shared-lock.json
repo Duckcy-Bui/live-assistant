@@ -1,0 +1,736 @@
+{
+ "che_do": "gpu",
+ "he_so": null,
+ "so_cau_moi_phien": 4,
+ "enter_s": 0.8,
+ "nghi_s": 3.0,
+ "tang_toc": 1.0,
+ "khoa_chung": false,
+ "lay_mau_gpu": false,
+ "shared_lock": true,
+ "kich_ban": {
+  "hint0_mot_phien_lan1": {
+   "tom_tat": {
+    "cau": 4,
+    "co_utt": 4,
+    "whisper": 4,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 494.4,
+    "whisper_ms_p90": 542.8,
+    "whisper_ms_max": 542.8,
+    "pc": {
+     "preview_p50": 1055,
+     "preview_p90": 1084,
+     "enter_p50": 14,
+     "enter_p90": 145,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1084,
+     "enter_ms": 145,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1055,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1055,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1014,
+     "enter_ms": 14,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7269.394082923,
+     "bat_dau": "23:07:15",
+     "ket_thuc": "23:07:15",
+     "ms": 542.8,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "pc",
+     "t0": 7276.292541286,
+     "bat_dau": "23:07:22",
+     "ket_thuc": "23:07:22",
+     "ms": 494.4,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "pc",
+     "t0": 7283.032507781,
+     "bat_dau": "23:07:28",
+     "ket_thuc": "23:07:29",
+     "ms": 473.8,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "pc",
+     "t0": 7289.973037109,
+     "bat_dau": "23:07:35",
+     "ket_thuc": "23:07:36",
+     "ms": 473.0,
+     "audio_s": 3.68
+    }
+   ],
+   "loi": []
+  },
+  "hint0_hai_phien_lech1.0_lan1": {
+   "tom_tat": {
+    "cau": 8,
+    "co_utt": 8,
+    "whisper": 8,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 492.0,
+    "whisper_ms_p90": 497.6,
+    "whisper_ms_max": 497.6,
+    "pc": {
+     "preview_p50": 1054,
+     "preview_p90": 1055,
+     "enter_p50": 28,
+     "enter_p90": 94,
+     "nguon": [
+      "early"
+     ]
+    },
+    "dt": {
+     "preview_p50": 1033,
+     "preview_p90": 1043,
+     "enter_p50": 0,
+     "enter_p90": 12,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1034,
+     "enter_ms": 94,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1054,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1055,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1027,
+     "enter_ms": 28,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 990,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1019,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1043,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1033,
+     "enter_ms": 12,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7297.65485501,
+     "bat_dau": "23:07:43",
+     "ket_thuc": "23:07:44",
+     "ms": 492.7,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "dt",
+     "t0": 7298.534129205,
+     "bat_dau": "23:07:44",
+     "ket_thuc": "23:07:44",
+     "ms": 469.5,
+     "audio_s": 3.84
+    },
+    {
+     "phien": "pc",
+     "t0": 7304.553763437,
+     "bat_dau": "23:07:50",
+     "ket_thuc": "23:07:51",
+     "ms": 494.1,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "dt",
+     "t0": 7306.854898343,
+     "bat_dau": "23:07:52",
+     "ket_thuc": "23:07:53",
+     "ms": 497.6,
+     "audio_s": 4.61
+    },
+    {
+     "phien": "pc",
+     "t0": 7311.294124787,
+     "bat_dau": "23:07:57",
+     "ket_thuc": "23:07:57",
+     "ms": 474.4,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "dt",
+     "t0": 7313.914162187,
+     "bat_dau": "23:07:59",
+     "ket_thuc": "23:08:00",
+     "ms": 482.0,
+     "audio_s": 3.49
+    },
+    {
+     "phien": "pc",
+     "t0": 7318.234163635,
+     "bat_dau": "23:08:04",
+     "ket_thuc": "23:08:04",
+     "ms": 487.1,
+     "audio_s": 3.68
+    },
+    {
+     "phien": "dt",
+     "t0": 7320.89427779,
+     "bat_dau": "23:08:06",
+     "ket_thuc": "23:08:07",
+     "ms": 492.0,
+     "audio_s": 3.65
+    }
+   ],
+   "loi": []
+  },
+  "hint0_mot_phien_lan2": {
+   "tom_tat": {
+    "cau": 4,
+    "co_utt": 4,
+    "whisper": 4,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 496.1,
+    "whisper_ms_p90": 505.2,
+    "whisper_ms_max": 505.2,
+    "pc": {
+     "preview_p50": 1055,
+     "preview_p90": 1057,
+     "enter_p50": 33,
+     "enter_p90": 107,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1046,
+     "enter_ms": 107,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1057,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1055,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1034,
+     "enter_ms": 33,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7328.595604805,
+     "bat_dau": "23:08:14",
+     "ket_thuc": "23:08:15",
+     "ms": 505.2,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "pc",
+     "t0": 7335.495532714,
+     "bat_dau": "23:08:21",
+     "ket_thuc": "23:08:21",
+     "ms": 496.1,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "pc",
+     "t0": 7342.235538709,
+     "bat_dau": "23:08:28",
+     "ket_thuc": "23:08:28",
+     "ms": 473.2,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "pc",
+     "t0": 7349.175362657,
+     "bat_dau": "23:08:35",
+     "ket_thuc": "23:08:35",
+     "ms": 492.8,
+     "audio_s": 3.68
+    }
+   ],
+   "loi": []
+  },
+  "hint0_hai_phien_lech1.0_lan2": {
+   "tom_tat": {
+    "cau": 8,
+    "co_utt": 8,
+    "whisper": 8,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 489.8,
+    "whisper_ms_p90": 495.6,
+    "whisper_ms_max": 495.6,
+    "pc": {
+     "preview_p50": 1037,
+     "preview_p90": 1044,
+     "enter_p50": 36,
+     "enter_p90": 90,
+     "nguon": [
+      "early"
+     ]
+    },
+    "dt": {
+     "preview_p50": 1035,
+     "preview_p90": 1044,
+     "enter_p50": 0,
+     "enter_p90": 15,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1031,
+     "enter_ms": 90,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1037,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1044,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1036,
+     "enter_ms": 36,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 988,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1016,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1044,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1035,
+     "enter_ms": 15,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7356.857390548,
+     "bat_dau": "23:08:42",
+     "ket_thuc": "23:08:43",
+     "ms": 489.8,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "dt",
+     "t0": 7357.737786289,
+     "bat_dau": "23:08:43",
+     "ket_thuc": "23:08:44",
+     "ms": 466.8,
+     "audio_s": 3.84
+    },
+    {
+     "phien": "pc",
+     "t0": 7363.757081581,
+     "bat_dau": "23:08:49",
+     "ket_thuc": "23:08:50",
+     "ms": 476.9,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "dt",
+     "t0": 7366.0567774,
+     "bat_dau": "23:08:52",
+     "ket_thuc": "23:08:52",
+     "ms": 495.6,
+     "audio_s": 4.61
+    },
+    {
+     "phien": "pc",
+     "t0": 7370.496882678,
+     "bat_dau": "23:08:56",
+     "ket_thuc": "23:08:56",
+     "ms": 463.3,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "dt",
+     "t0": 7373.117278834,
+     "bat_dau": "23:08:59",
+     "ket_thuc": "23:08:59",
+     "ms": 482.8,
+     "audio_s": 3.49
+    },
+    {
+     "phien": "pc",
+     "t0": 7377.437810302,
+     "bat_dau": "23:09:03",
+     "ket_thuc": "23:09:03",
+     "ms": 494.0,
+     "audio_s": 3.68
+    },
+    {
+     "phien": "dt",
+     "t0": 7380.097323764,
+     "bat_dau": "23:09:06",
+     "ket_thuc": "23:09:06",
+     "ms": 493.8,
+     "audio_s": 3.65
+    }
+   ],
+   "loi": []
+  },
+  "hint0_mot_phien_lan3": {
+   "tom_tat": {
+    "cau": 4,
+    "co_utt": 4,
+    "whisper": 4,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 492.1,
+    "whisper_ms_p90": 504.7,
+    "whisper_ms_max": 504.7,
+    "pc": {
+     "preview_p50": 1046,
+     "preview_p90": 1053,
+     "enter_p50": 33,
+     "enter_p90": 106,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1045,
+     "enter_ms": 106,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1053,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1046,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1033,
+     "enter_ms": 33,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7387.798750538,
+     "bat_dau": "23:09:13",
+     "ket_thuc": "23:09:14",
+     "ms": 504.7,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "pc",
+     "t0": 7394.698642338,
+     "bat_dau": "23:09:20",
+     "ket_thuc": "23:09:21",
+     "ms": 491.9,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "pc",
+     "t0": 7401.439303275,
+     "bat_dau": "23:09:27",
+     "ket_thuc": "23:09:27",
+     "ms": 464.4,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "pc",
+     "t0": 7408.37888609,
+     "bat_dau": "23:09:34",
+     "ket_thuc": "23:09:34",
+     "ms": 492.1,
+     "audio_s": 3.68
+    }
+   ],
+   "loi": []
+  },
+  "hint0_hai_phien_lech1.0_lan3": {
+   "tom_tat": {
+    "cau": 8,
+    "co_utt": 8,
+    "whisper": 8,
+    "stt_timeout": 0,
+    "voice_error": 0,
+    "whisper_ms_p50": 489.7,
+    "whisper_ms_p90": 504.1,
+    "whisper_ms_max": 504.1,
+    "pc": {
+     "preview_p50": 1064,
+     "preview_p90": 1064,
+     "enter_p50": 33,
+     "enter_p90": 87,
+     "nguon": [
+      "early"
+     ]
+    },
+    "dt": {
+     "preview_p50": 1031,
+     "preview_p90": 1046,
+     "enter_p50": 0,
+     "enter_p90": 11,
+     "nguon": [
+      "early"
+     ]
+    }
+   },
+   "cau": [
+    {
+     "phien": "pc",
+     "preview_ms": 1028,
+     "enter_ms": 87,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1064,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1064,
+     "enter_ms": 4,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "pc",
+     "preview_ms": 1032,
+     "enter_ms": 33,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 999,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1019,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1046,
+     "enter_ms": 0,
+     "stt_source": "early",
+     "co_utt": true
+    },
+    {
+     "phien": "dt",
+     "preview_ms": 1031,
+     "enter_ms": 11,
+     "stt_source": "early",
+     "co_utt": true
+    }
+   ],
+   "goi": [
+    {
+     "phien": "pc",
+     "t0": 7416.060827269,
+     "bat_dau": "23:09:42",
+     "ket_thuc": "23:09:42",
+     "ms": 486.5,
+     "audio_s": 4.0
+    },
+    {
+     "phien": "dt",
+     "t0": 7416.941334815,
+     "bat_dau": "23:09:42",
+     "ket_thuc": "23:09:43",
+     "ms": 477.8,
+     "audio_s": 3.84
+    },
+    {
+     "phien": "pc",
+     "t0": 7422.959902622,
+     "bat_dau": "23:09:48",
+     "ket_thuc": "23:09:49",
+     "ms": 504.1,
+     "audio_s": 3.71
+    },
+    {
+     "phien": "dt",
+     "t0": 7425.260861742,
+     "bat_dau": "23:09:51",
+     "ket_thuc": "23:09:51",
+     "ms": 497.3,
+     "audio_s": 4.61
+    },
+    {
+     "phien": "pc",
+     "t0": 7429.705035055,
+     "bat_dau": "23:09:55",
+     "ket_thuc": "23:09:56",
+     "ms": 478.7,
+     "audio_s": 3.23
+    },
+    {
+     "phien": "dt",
+     "t0": 7432.320360291,
+     "bat_dau": "23:09:58",
+     "ket_thuc": "23:09:58",
+     "ms": 485.2,
+     "audio_s": 3.49
+    },
+    {
+     "phien": "pc",
+     "t0": 7436.641328396,
+     "bat_dau": "23:10:02",
+     "ket_thuc": "23:10:03",
+     "ms": 490.5,
+     "audio_s": 3.68
+    },
+    {
+     "phien": "dt",
+     "t0": 7439.301272493,
+     "bat_dau": "23:10:05",
+     "ket_thuc": "23:10:05",
+     "ms": 489.7,
+     "audio_s": 3.65
+    }
+   ],
+   "loi": []
+  }
+ }
+}

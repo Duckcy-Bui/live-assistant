@@ -1,0 +1,90 @@
+{
+  "created": "2026-10-24T23:11:14+07:00",
+  "code_commit": "26c82ea0aae32c7bef8b7f7270b3f71900dc487e",
+  "arms": {
+    "unlocked": {
+      "baseline": {
+        "co_utt": 12,
+        "sentences": 12,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 32,
+          "enter_p90": 104,
+          "preview_p50": 1044,
+          "preview_p90": 1056
+        },
+        "model_call_ms_p50": 491.9,
+        "model_call_ms_p90": 503.7
+      },
+      "offset_1s": {
+        "co_utt": 24,
+        "sentences": 24,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 20,
+          "enter_p90": 84,
+          "preview_p50": 1036,
+          "preview_p90": 1063
+        },
+        "dt": {
+          "n": 12,
+          "enter_p50": 0,
+          "enter_p90": 14,
+          "preview_p50": 1029,
+          "preview_p90": 1052
+        },
+        "model_call_ms_p50": 487.6,
+        "model_call_ms_p90": 503.7
+      }
+    },
+    "shared-lock": {
+      "baseline": {
+        "co_utt": 12,
+        "sentences": 12,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 14,
+          "enter_p90": 107,
+          "preview_p50": 1053,
+          "preview_p90": 1057
+        },
+        "model_call_ms_p50": 492.8,
+        "model_call_ms_p90": 505.2
+      },
+      "offset_1s": {
+        "co_utt": 24,
+        "sentences": 24,
+        "stt_timeout": 0,
+        "voice_error": 0,
+        "pc": {
+          "n": 12,
+          "enter_p50": 28,
+          "enter_p90": 90,
+          "preview_p50": 1037,
+          "preview_p90": 1064
+        },
+        "dt": {
+          "n": 12,
+          "enter_p50": 0,
+          "enter_p90": 12,
+          "preview_p50": 1031,
+          "preview_p90": 1044
+        },
+        "model_call_ms_p50": 489.7,
+        "model_call_ms_p90": 497.3
+      }
+    }
+  },
+  "sha256": {
+    "tai-unlocked.json": "9e6f80bcf1d828ea2c891ad9474fa98664631f4567d51a9c3733cd18ac97ad40",
+    "tai-unlocked.log": "dcd4b49d9ecc3533b82d57b1bba2154484c4c122165dc8d1eb9ce8002adcb0b8",
+    "tai-shared-lock.json": "76ff1b5652fc6ba8252f1ad3abff38730c68f4078504b267364c74034d7d042c",
+    "tai-shared-lock.log": "90e6ab4ff0980947b677b29b110ffeba7420fabd3d7a0a813b25159d9b038306"
+  }
+}
