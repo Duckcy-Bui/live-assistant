@@ -1,0 +1,23 @@
+{
+  "candidate": "1bceb064610c7d01d92ff798a808806b0ae32984",
+  "parent": "d1dd1b6f433d1e5f5189cf6b66e9cb99798f0672",
+  "checked_at": "2026-10-24T13:16:40+07:00",
+  "verdict": "PASS_OFFLINE_ONLY",
+  "tests": {
+    "passed": 44,
+    "subtests": 26,
+    "seconds": 0.44,
+    "skipped": 0
+  },
+  "qa_probes": {
+    "passed": 6,
+    "seconds": 0.028
+  },
+  "a3_default_report_sha256": "4e7c79e914faec05f19cb30b74b563087dd3381c6c1de7f1c2274e9c0731e7d2",
+  "a4_tool_revision": "acfdbcc9438f0e1fd7c8827fb6ddc47ef17067ea",
+  "reconciler_sha256": "9fe6d65db3032e50b0f4f999b20ba7cac1f983537202c476ac57707abd89d086",
+  "real_adb": 0,
+  "real_api": 0,
+  "real_key_reads": 0,
+  "hold": "PC HOLD A3 13:09"
+}
