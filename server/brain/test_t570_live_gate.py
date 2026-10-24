@@ -63,7 +63,8 @@ class ApprovalTests(unittest.TestCase):
                 with self.assertRaises(ValueError):grant.verify(self.plan,'2026-10-23')
 
     def test_cli_closed_before_any_file_environment_or_process_io(self):
-        with patch.object(Path,'read_text',side_effect=AssertionError('no file read')), \
+        with patch.object(t570_cli.entry,'LIVE_ENTRYPOINT_ENABLED',False), \
+             patch.object(Path,'read_text',side_effect=AssertionError('no file read')), \
              patch('subprocess.Popen',side_effect=AssertionError('no process')), \
              patch('socket.socket',side_effect=AssertionError('no socket')):
             with self.assertRaisesRegex(ValueError,'live_entrypoint_closed'):

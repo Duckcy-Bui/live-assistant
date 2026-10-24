@@ -146,8 +146,9 @@ class StartupTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['supervisors'][0]['error_type'],'RuntimeError')
         self.assertTrue(result['supervisors'][1]['stopped'])
 
-    async def test_default_live_path_is_closed_before_any_io(self):
-        with self.assertRaisesRegex(ValueError,'live_entrypoint_closed'):
+    async def test_disabled_live_path_is_closed_before_any_io(self):
+        from . import t570_entrypoint as entry
+        with patch.object(entry,'LIVE_ENTRYPOINT_ENABLED',False), self.assertRaisesRegex(ValueError,'live_entrypoint_closed'):
             await WSExperiment(None,None,None,None,None).run(
                 output='/must-not-exist',go_ref='not GO',expected_plan='',clean_before=False)
 

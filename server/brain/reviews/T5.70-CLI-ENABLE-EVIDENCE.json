@@ -1,0 +1,27 @@
+{
+  "scope": "CPU_OFFLINE_NOT_GO",
+  "policy_commit": "06f8b1b7",
+  "preflight_artifact_commit": "ad77810f",
+  "tests": 237,
+  "subtests": 2773,
+  "elapsed_s": 56.14,
+  "blocked_attempts": [],
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python server/brain/reviews/usage_correction_offline.py",
+  "focused_cli_tests": 16,
+  "focused_cli_elapsed_s": 3.75,
+  "real_http": 0,
+  "real_key": 0,
+  "gpu": 0,
+  "source_sha256": {
+    "t570_entrypoint.py": "5e3ce1b990be77a0cf9975982b19bec5d6d6ccd805a009faac60ded8e80be6a1",
+    "t570_cli.py": "425ff8b3942eebf232b3cf4692fb03996ed6c3e661ef0002be55754247e968d4",
+    "t570_startup.py": "34e556da5517e7a83c454201d1d34344457cd49dc6db683edccfd7fe703bd39c",
+    "t570_plan.py": "09a95a9870ab2285b8adcad0ab0d728dce7372d28305db5dc16e490a40019897",
+    "t570_approval.py": "7fa83ced4a6ef59a483bce8c249fb3ca9346f0b78346bc8f0e28f19b5f5639b6",
+    "t570_budget.py": "e82b70574fa2a73975f0c20b1732795d859ca94954ec26f69951068b1f576db0",
+    "t570_slot.py": "6b03a332947387a9749a0d200a9e0e03fe1890af846a1464a8cb58589e4b92ea",
+    "t570_preflight.py": "8a29783895cc4f75129896ef865e6c3d185b5734e9d8623e5ae4e3317b72c9a1",
+    "test_t570_cli_enabled.py": "82eb0d59e8e570326ad20e569142b193de9e1160239fd231967f74219e82599e"
+  },
+  "log_sha256": "2ea92a045bab4ee3675322e1d5b9131538cb138932caf8ffa242c73cb4941802"
+}

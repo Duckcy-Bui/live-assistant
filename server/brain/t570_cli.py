@@ -1,4 +1,4 @@
-"""CLI T5.70: chuẩn bị offline; --run còn bị cờ False chặn trước mọi I/O thật."""
+"""CLI T5.70: chuẩn bị offline; --run chỉ qua GO JSON/SHA + plan/giá/đường đã ghim."""
 import argparse
 import asyncio
 from datetime import datetime
@@ -88,7 +88,7 @@ async def child_run(args, loaded):
 
 
 def parser():
-    p=argparse.ArgumentParser(description='T5.70 CLI khóa live, cần GO JSON + SHA lead công bố')
+    p=argparse.ArgumentParser(description='T5.70 CLI cần GO JSON + SHA lead công bố')
     mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare',action='store_true')
     mode.add_argument('--run',action='store_true')

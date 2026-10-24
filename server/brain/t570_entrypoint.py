@@ -1,4 +1,4 @@
-"""Entrypoint thư viện WS T5.70. CLI/live vẫn ĐÓNG; test inject mọi I/O ngoài.
+"""Entrypoint thư viện WS T5.70. CLI qua GO JSON/SHA; test inject mọi I/O ngoài.
 
     EntryPorts.fixture(...) chỉ dành test. Không có --run/--allow-live ở đây.
     Giá ghim raw/binding; một GET public trước key/voice, không tự đổi snapshot.
@@ -31,7 +31,7 @@ from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 from .t570_pricing import (price_fields, verify_price_plan, artifact_paths, create_fence,
                            verify_parent_fence, verify_inherited_price, check_live_price, run_paths)
 
-LIVE_ENTRYPOINT_ENABLED = False
+LIVE_ENTRYPOINT_ENABLED = True
 SHARED_SLOT = 'data/api-run-slot.json'
 APPROVED_SETTLE_S = [0,30,120]
 

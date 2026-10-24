@@ -205,12 +205,13 @@ def test_prepare_requires_both_paths_before_config_or_io():
              pytest.raises(ValueError, match='output_fence_required'):
             cli.main(['--prepare', '--pricing', 'missing', '--plan', 'missing',
                       '--max-run-vnd', '100', '--max-arm-vnd', '50', *args])
-    assert entry.LIVE_ENTRYPOINT_ENABLED is False
+    assert entry.LIVE_ENTRYPOINT_ENABLED is True
 
 
 def test_parent_live_closed_and_fixture_requires_all_fake_ports_before_file_io(fixture_run):
     f = fixture_run
-    with patch.object(Path, 'read_bytes', side_effect=AssertionError('file read')):
+    with patch.object(entry, 'LIVE_ENTRYPOINT_ENABLED', False), \
+         patch.object(Path, 'read_bytes', side_effect=AssertionError('file read')):
         with pytest.raises(ValueError, match='live_entrypoint_closed'):
             asyncio.run(parent.parent_run(None, None, None, None, None, None, clean_before=True))
         with pytest.raises(ValueError, match='fixture_parent_requires_fake_ports'):
