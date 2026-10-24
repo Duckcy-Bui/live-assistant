@@ -799,3 +799,4 @@
 - 10-24 11:42 cron: 6/6 chạy, A06 rút.
 - 10-24 11:44 main dddad9f: 3 review STT gộp (a193fd5). R8 2648b82 brain ĐẠT (dc4317c), gộp cùng nhánh cap. QA 4 P2 bbfc8dd → voice.
 - 10-24 11:45 cron: 6/6 chạy, A06 rút.
+- 10-24 11:47 frontend A4 xem ảnh d1820e2 (XemAnhActivity, SHA ghim, khoá ngang) → QA sau bbfc8dd.
