@@ -364,3 +364,5 @@
 - 2026-10-25T02:21:05+07:00 — Lead02:20 báo T5.70 lần2 xong/dừng sớm do provider chậm,120,16đ khớp shop; main MỞ BĂNG/hết HOLD. Frontend chỉ ghi nhận, chờ việc; không test/API/key/GPU/runtime mới.
 
 - 2026-10-25T02:49:48+07:00 — HOLD theo lead02:49: T5.70 run3 đang chạy, không dùng GPU/key/API kể cả GET tới khi lead báo xong. Chỉ ghi điều phối, không test/build/probe/runtime.
+
+- 2026-10-25T03:14:00+07:00 — Lead03:13 báo T5.70 run3 xong:58/60 scored,425,39đ khớp shop; main MỞ BĂNG/hết HOLD. PO chờ bảng mùP/Q từ brain để chấm; frontend chỉ ghi nhận/chờ việc, không test/API/GPU mới.

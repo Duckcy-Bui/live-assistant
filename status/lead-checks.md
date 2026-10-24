@@ -916,3 +916,4 @@ T5.70 GO-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b
 - 10-25 03:13:38 T5.70 run3 XONG: 58 scored DONE/1 FAILED (N05A)/1 UNRUN (L02B, prelude FAILED), warmup 1 + prelude 8, provider_error 2 (first_text_timeout), không retry. Ledger 425,39đ (A 211,09/B 214,30); lead đối soát độc lập 02:20:08 104,2056 → 03:13:24 117,2948 cents = 425,40đ (khớp). Thu hồi GO, nhả slot.
 T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04ee4b1
 - 10-25 03:13 slot nhả, MAIN MỞ BĂNG. Tổng chi ngày 25: 16,93 + 120,16 + 425,39 = 562,48đ (A/B cả 3 lần 545,55đ ≤ 2.000).
+- 10-25 03:15 cron: A06 rút; brain latency + gói mù P/Q; po chờ.

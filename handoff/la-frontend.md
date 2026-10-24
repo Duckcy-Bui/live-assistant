@@ -390,3 +390,9 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead02:49 báo T5.70 run3 đang chạy. Không dùng GPU, không đọc/dùng key, không gọi API kể cả GET tới khi lead báo xong; không tự hết HOLD theo giờ. Chỉ thị mới thay trạng thái hết HOLD02:20.
 - Frontend chờ việc, chỉ ghi status/handoff; không code/test/build/probe/thiết bị/runtime. Tin02:49 không nêu thay đổi trạng thái gộp main; không tự suy main đóng băng. Không dùng lại GO/slot cũ.
+
+## 2026-10-25T03:14:00+07:00 — Run3 kết thúc, hết HOLD; chờ chấm mù theo lane PO
+
+- Lead03:13 báo T5.70 run3 xong:58/60 scored,425,39đ khớp shop. Đây là số lead cung cấp, frontend không tự chạy/đo/đối soát; không suy58/60 thành nghiệmthu đủ60 hoặc kết luận A/B.
+- Main MỞ BĂNG, hết HOLD GPU/key/API, thay chỉ thị02:49. PO chờ bảng mùP/Q từ brain để chấm theo rubric; frontend không làm trùng lane hoặc tự mở dữ liệu chấm.
+- Chỉ cập nhật điều phối, không code/test/build/API/key/GPU/thiết bị/runtime mới. Chờ lead giao việc; không dùng lại GO/slot cũ hoặc suy quyền chạy mới từ mở băng.
