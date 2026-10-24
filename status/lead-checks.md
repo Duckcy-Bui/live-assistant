@@ -751,3 +751,4 @@
 - 10-24 10:31 watchdog: po cập nhật T6.2/T6.3; brain review màn key phía brain; voice giữ máy đo 2b; qa review key; frontend androidTest Keystore.
 - 10-24 10:33 L-60: chủ dự án đồng ý 5 câu (GO nối thật A3, ngưỡng A4; câu 2 Whisper USB chưa làm). Giao frontend thêm INTERNET + NSC trên cand; qa review; brain kế hoạch lượt 5 lượt ≤300đ.
 - 10-24 10:34 po cập nhật T6.2/T6.3 TASKS (lần 4, SQLite, cand).
+- 10-24 10:34 frontend sửa 2 P2 key 5091f25; cand ed22f40 (+androidTest Keystore, brain report). voice giữ máy: 2b rồi nút 4 cùng chủ dự án.
