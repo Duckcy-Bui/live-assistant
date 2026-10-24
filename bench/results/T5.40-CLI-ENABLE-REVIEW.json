@@ -1,0 +1,47 @@
+{
+  "candidate": "cd5db7b904283f8a371e3ed3d35a1bb06711cbf5",
+  "parent": "b980f6693e374117e9f149b957ef308b95ec2cdb",
+  "qa_branch_base": "a4a326323965b68e19db08b379e4489ead053966",
+  "verdict": "PASS_SOURCE_OFFLINE",
+  "production_change": "t540_guards.LIVE_PROBE_ENABLED=False->True",
+  "existing_suite": {
+    "tests": 39,
+    "subtests": 47,
+    "seconds": 9.14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "independent_qa": {
+    "tests": 7,
+    "subtests": 7,
+    "seconds": 1.97,
+    "failed": 0,
+    "skipped": 0,
+    "nonmock_transport": "in_memory_AsyncBaseTransport_no_socket",
+    "key_reader": "synthetic_patched_PinnedKey_after_GO"
+  },
+  "blocked_attempts": [],
+  "source_unchanged": [
+    "probe_t540.py",
+    "t540_approval.py",
+    "t570_slot.py",
+    "t570_usage.py",
+    "t570_finalize.py",
+    "t570_budget.py",
+    "engine.py",
+    "ledger.py"
+  ],
+  "logs_sha256": {
+    "t540-enable-cd5db7b-suite-final.log": "d8169f924370b9b94714fc93d957f29f904e37d6a9f74d7e5f2463e8495c87ec",
+    "t540-enable-cd5db7b-qa-complete.log": "33844604c102327b07c33d6475208fc2870e21bfae0fe29ab89572cd34073eb1"
+  },
+  "audit_sha256": "af4f2787838c6e9263390c2f7ade26bf3b994eb07ffdd323906ac7abcf7328af",
+  "production_api_calls": 0,
+  "real_key_reads": 0,
+  "real_ledger_access": 0,
+  "live_plan_snapshot_go": "UNRUN",
+  "notes": [
+    "GO JSON giả chỉ ghi dưới tmp approval trong worktree detached; không công bố GO ở cây chính.",
+    "Lỗi setup wrapper sys.path/cwd và assertion QA amount->vnd đã sửa riêng fixture; production không đổi."
+  ]
+}
