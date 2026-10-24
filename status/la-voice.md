@@ -389,3 +389,4 @@
 - 10:59 L-61 PC /stt d1a1601 (17 test, voice CPU 495 passed); đã gửi API hook cho frontend; làm client Kotlin
 - 11:06 L-61 xong offline: PC d1a1601+a023d7f (+doc khoá [app.usb_stt]); Android faf6525 (59 JVM); đã gửi API frontend + báo lead. Chưa chạy máy/GPU
 - 11:06 bắt đầu GO GPU lead 11:06: máy chủ tạm la-voice-stt-usb + hook 5f0c6da, [app.usb_stt] cấu hình tạm, đo /stt bằng bộ câu fixture
+- 11:10 GPU: lần khởi động đầu dừng (thiếu models/ trong worktree tạm, GPU chưa dùng, đã tắt sạch); sửa 3 lỗi review brain trước

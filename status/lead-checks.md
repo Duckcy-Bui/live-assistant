@@ -782,3 +782,4 @@
 - 10-24 11:08 brain review /stt a023d7f: 2 P2 (giới hạn text theo ký tự thay vì byte; frame rỗng/flood không chặn) + thấp proto=true → voice sửa.
 - 10-24 11:08 qa ĐẠT bản cài A3 2b40693 (62fadaf → main; 230 JVM, DEX chỉ ShopMessagesClient, NSC đúng, fail-closed GO/expiry/cap; APK SHA 6200b07d…). Sẵn sàng lượt A3 khi chủ dự án cắm máy: lead cài + androidTest key → chủ dự án nhập key → GO file → usage-before → 5 câu → đối soát.
 - 10-24 11:10 brain báo cáo review /stt 10f92bb: CHƯA ĐẠT (2 P2 + thấp như đã giao voice); chờ hash sửa.
+- 10-24 11:11 voice sửa /stt 041e94b → brain kiểm lại; GPU test /stt lần 1 hỏng vì thiếu models/ ở worktree tạm (đã tắt sạch), chạy lại cổng app 8792 + models cây chính.
