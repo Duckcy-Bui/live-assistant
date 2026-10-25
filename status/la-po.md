@@ -814,3 +814,7 @@
 - 2026-10-25T13:06:13+07:00 — BẮT ĐẦU lead: gom owner-pending-20261025.md ≤30dòng, Q10/Q11/Q12 vàAM1–4, trảlờimẫuđầu; Q12 đối chiếu03b0144a. Chỉ docs điềuphối, chưa gửi/commit; không chạyAPI/test/thiếtbị/GPU.
 
 - 2026-10-25T13:07:16+07:00 — XONG lead: status/owner-pending-20261025.md 22dòng, SHA256 56131a56b351e3f91c3b67be01fa79ba23ce0ec0575c8cd497826e76da4256df; dòng trảlời mẫu đầu chưaphảiquyếtđịnh. Đủ Q10 giữ/B/BC/BCH đềxuấtgiữ; Q11 300–450đ/trần2500 đềxuấtđồngý; Q12 thửPC5→3s, Android3,5s sau kếtquảcuối+endpoint≈5s lịch sử chưađomới, cáp theoPC; AM1–4 đúngnháp73482fc1/56849444. Giữ40đhold,quota200đ+3lần/60phút và riêngtư/hạnxóa; chưa gửichủdựán/commit điềuphối. NFC/diffcheck sạch, khôngAPI/key/GPU/A06/adb/test.
+
+- 2026-10-25T13:16:20+07:00 — BẮT ĐẦU lead: TASKS T5.84hotfix/T5.84b/c/T5.85Q12/Androidhistory/T6.5cM1 và2dòngNHÁPL65–66 ở decisions cây chính, chờleadduyệt; khôngcommit/test/API/thiếtbị/GPU.
+
+- 2026-10-25T13:17:27+07:00 — XONG lead: TASKS cậpnhật T5.84done3a783ec7 nhưng mainđỏdoimportwait_helpers/hotfixf7947a3e đanggộp; T5.84bQAa02e5075/P2eae3b397+e73f9ba7chờgộp; T5.84cdone0d94c994; T5.85done03b0144a/Q12prepf160ec87chờowner; Androidhistorye7f8ecfeQA4f3fc510chờgộp; T6.5cM1đanglàm/cờtắt/noUI-POST. docs/decisions.md thêmđúng2dòngNHÁPL65–66: Q11B2320/BCH240,1250đarm/2500đrun,21ca/C04riêng/chờowner; effective_now=max(now,last_seen_at),giờlùikhôngchặnđọclưu/khônggiahandogiờlùi. Chờleadduyệt/commit, khôngtựchốtthiếtkếhayGO. NFC/cộtdòng/diffcheck sạch; khôngtest/API/A06/GPU/key, khôngcommit điềuphối.

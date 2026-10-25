@@ -1086,3 +1086,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:13 qa T5.84b ĐẠT chuỗi a02e5075 (P2 TTL khép eae3b397+e73f9ba7). Hàng gộp: hotfix f7947a3e (đang chạy 6 bộ) → T5.84b → Android history.
 - 10-25 13:15 watchdog: po rảnh → TASKS + nháp L-65/L-66.
 - 10-25 13:16 cron: la-* chạy, không chặn; A06 không nối; main còn đỏ 1 test chờ hotfix gộp.
+- 10-25 13:16 qa Q12 prep ĐẠT 30cfe33a. Giao qa review hotfix + sau đó build APK từ main cho buổi A06.
+- 10-25 13:16 frontend T5.84b xong 43fbda16 (report). Giao frontend sửa test_observe 2 ca wait_for 2s (làm thay brain).
+- 10-25 13:18 GỘP hotfix import → main 930f16a9 (voice f7947a3e + report 7b74429d). 6 bộ trên cand: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (đã grep trước khi gộp). MAIN XANH LẠI. Duyệt L-65/L-66 vào decisions.md.

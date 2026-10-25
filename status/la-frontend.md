@@ -422,3 +422,7 @@
 - 2026-10-25T13:06:02+07:00 XONG review T5.84c: ĐẠT 9ab12ccd; 218assert +787PASS/3194sub/4skip cả thường và tải,4probe/audit[]. Bắt đầu sửa P2 TTL T5.84b trên la-test-app-waits.
 
 - 2026-10-25T13:08:33+07:00 T5.84b P2 TTL sửa eae3b397+e73f9ba7;8focusedPASS,probe QA8f83b77 bắt mutation0,500020s<TTL1s/probe1PASS/audit[]. Đang full2thường+1tải, chưa chốt.
+
+- 2026-10-25T13:16:48+07:00 XONG T5.84b P2 TTL: source eae3b397+e73f9ba7, report/evidence HEAD43fbda16;2thường+1tải mỗi991PASS+81sub/0fail-error-skip (103,31/155,26/145,98s),8focusedPASS,QAprobe bắt mutation0,500020<TTL1/probe1PASS/audit[]. QAa02e5075 khépP2/ĐẠTchuỗi. Không product/API/GPU/adb/mainmerge. Chờ lead.
+
+- 2026-10-25T13:17:32+07:00 BẮT ĐẦU làm thay cho la-brain: helper finish/test_observe.py timeout2s dưới tải; nhánh/worktree la-test-observe-waits từmain e0402c98. Test-only, giữassertion, suite thường+tải; không API/key/GPU/adb.
