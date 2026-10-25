@@ -29,7 +29,7 @@ Trang dùng nền tối. Dải trên cho biết **Phiên, Nghe, Nhìn, Xử lý,
 
 | Dòng đang thấy | Bạn cần biết |
 |---|---|
-| Đang nghe | Micro sẵn sàng nhận lời. Mặc định im khoảng 5 giây sau khi nói xong, hoặc dùng Gửi ngay; thời gian có thể khác nếu cấu hình đã đổi. |
+| Đang nghe | Micro sẵn sàng nhận lời. Trong lượt thử Q12 trên PC/web, im khoảng 3 giây sau khi nói xong, hoặc dùng Gửi ngay. Ngoài lượt thử, xem thời gian chờ trên trang. |
 | Đang chờ bạn nói tiếp | Còn trong lượt cũ; nói tiếp sẽ đặt lại đếm ngược. Bản soạn trước có thể bị bỏ và vẫn tính tiền. |
 | Đang chuẩn bị câu trả lời… | Câu hỏi đã gửi, đang chờ câu trả lời; không phải đếm ngược để nói tiếp vào lượt cũ. |
 | Đang nói | Trợ lý đang phát lời. Dùng loa thì bấm Hủy câu trả lời/Esc để ngừng; đừng nói Dừng để ngắt. |
@@ -88,7 +88,9 @@ Chọn **Code**, **Nghiên cứu NestWidget**, **Viết tài liệu** hoặc **C
 
 ### Nói và gửi câu hỏi
 
-Nói tự nhiên. Ngừng dưới **5 giây** rồi nói tiếp vẫn cùng lượt; đếm ngược được đặt lại. Muốn gửi ngay bằng lời: **ngừng một nhịp rồi nói rõ “Xong.”, sau đó im**; nếu chưa thấy gửi thì bấm **Gửi ngay** khi đang đếm ngược. “Hết.” cũng là từ kết thúc nếu được nhận đứng riêng. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi bấm **Gửi** hoặc Enter.
+Nói tự nhiên. Trong lượt thử Q12 trên PC/web, bạn có thể nói tiếp trước khi hết đếm ngược **3 giây**; máy sẽ đặt lại thời gian chờ khi nhận lời nói tiếp. Ngập ngừng lâu hơn có thể làm câu hỏi bị gửi sớm. Muốn gửi ngay bằng lời: **ngừng một nhịp rồi nói rõ “Xong.”, sau đó im**; nếu chưa thấy gửi thì bấm **Gửi ngay** khi đang đếm ngược. “Hết.” cũng là từ kết thúc nếu được nhận đứng riêng. Dùng phím: bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Nếu dùng Tab để chọn một nút, Enter/Space sẽ thao tác nút đó; ô chọn hoặc tiêu đề mục cũng giữ cách dùng phím riêng. Trong ô nhập, Space vẫn là dấu cách, Enter gửi câu gõ. Câu “công việc chưa xong” không phải lệnh gửi. Có thể gõ câu hỏi trong ô rồi bấm **Gửi** hoặc Enter.
+
+**Phạm vi Q12:** chủ dự án đồng ý thử PC/web theo L-67; Android giữ nguyên, không đổi thời gian nhận giọng trên điện thoại hoặc chữ trong APK. Đây là thử thời gian chờ gửi, không hứa câu trả lời phát ra trong 3 giây hoặc nhanh hơn đúng 2 giây. Lượt đo gọi dịch vụ vẫn cần GO/trần riêng của la-lead.
 
 Ví dụ: hỏi “Lỗi này nói gì?”, ngừng một nhịp rồi nói “Xong.” Muốn phân tích kỹ hơn, mở đầu chính câu hỏi bằng **“Nghĩ kỹ…”/“Nghĩ kĩ…”**. Mặc định hiện tại theo L-50: lượt thường dùng **Haiku 5.5**, lượt nghĩ kỹ dùng **Haiku 4.5**; Sonnet qua shop hiện chưa dùng được. Câu nghĩ kỹ không cấp quyền mở thêm lần chạy trả tiền.
 
@@ -183,7 +185,7 @@ Không tăng trần hoặc coi việc chưa thấy cảnh báo là số tiền �
 
 | Dấu hiệu | Cách xử lý |
 |---|---|
-| Chờ lâu | Phân biệt đếm ngược 5 giây với đã gửi. Sau khi gửi mà chậm, hủy lời cũ và chờ; tránh gửi liên tục vì có thể mất thêm tiền |
+| Chờ lâu | Phân biệt đếm ngược 3 giây của lượt thử Q12 với đã gửi. Thời gian chờ khác thì xem số trên trang. Sau khi gửi mà chậm, hủy lời cũ và chờ; tránh gửi liên tục vì có thể mất thêm tiền |
 | Mất mạng/máy vừa thức dậy | Để trang tự nối lại; kiểm tra nghe/nhìn. Nguồn mất quyền thì chọn lại cửa sổ. Phiên đã chủ động dừng không tự mở lại |
 | Không nghe bạn | Kiểm tra quyền Firefox, micro chọn đúng và nút nghe. Ở mục **Kiểm micro và loa**, sau khi đã **Bắt đầu** và đang nghe, nói thử một câu rồi xem vạch mức. Đang tạm dừng nghe thì bấm **Tiếp tục nghe** trước. Vạch mức chỉ đo âm, chưa chứng minh nghe đúng; không khẳng định mức thu hiện tại là 50% hoặc tự tăng tối đa |
 | Báo đang khôi phục nhận giọng nói | Chờ thông báo sẵn sàng rồi nói lại câu bị bỏ; phiên vẫn bật. Nếu lỗi kéo dài, báo la-lead |
@@ -206,7 +208,7 @@ Dừng phiên, đợi phần đang xử lý kết thúc rồi dừng máy chủ.
 | `[[tts.chain]]`, `engine="vieneu_local"` | `voice="Ngọc Huyền"` hoặc đúng tên trong bảng 25 giọng. Giữ dấu/hoa thường; Hải Đăng và bí danh Minh Quân là một giọng |
 | `[[tts.chain]]`, `engine="openai"` | Dự phòng `model="gpt-4o-mini-tts"`, `voice="coral"`; giữ Piper, không thêm lại Gemini. Không tự gọi thử ngoài GO |
 | `[brain.policy]` | Mặc định `light_model="claude-haiku-5-5"`, `heavy_model="claude-haiku-4-5-20251001"`, trần đầu ra chung **240 token**; Haiku 5.5 tắt thinking. Cài đặt có thể ghi đè model lượt thường; không tự bật/thử Sonnet. `voice_commands` mặc định false; `observe`/`memory` chỉ mở sẵn sau buổi GĐ2 theo L-41 |
-| `[voice]` | Chờ `end_of_turn_silence_ms=5000`, `speculative_stt=true`; dùng ô tai nghe cho phiên, không tự bật nói chen cho loa |
+| `[voice]` | Lượt thử Q12 trên PC/web theo L-67: `end_of_turn_silence_ms=3000`; cấu hình trước lượt thử là `5000`. Giữ `speculative_stt=true`; dùng ô tai nghe cho phiên, không tự bật nói chen cho loa |
 | `[cost]` | Giới hạn đã chốt; không tự tăng khi bị chặn |
 
 Tệp cấu hình chỉ chứa **đường dẫn** tới key; không chứa key. Theo L-43, dùng đường dẫn key riêng `~/.config/shopaikey/live-assistant.key`; không dùng key cũ chung với AB Slides. Không chép key vào lệnh, cấu hình, chat hoặc ảnh báo lỗi.

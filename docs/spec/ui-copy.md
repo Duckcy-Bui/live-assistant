@@ -64,7 +64,7 @@ Hiển thị riêng nghe, nhìn, xử lý và kết nối: tạm dừng nhìn kh
 | Micro đang nhận | Đang nghe |
 | Micro dừng | Đã tạm dừng nghe |
 | Đang nhận dạng | Đang nhận lời nói… |
-| Đang trong cửa sổ chờ 5 giây | Đang chờ bạn nói tiếp — còn {số giây} giây. |
+| Đang trong cửa sổ chờ theo cấu hình (3 giây trong lượt Q12 trên PC) | Đang chờ bạn nói tiếp — còn {số giây} giây. |
 | Có bản soạn nền, chưa chốt lượt | Đang chuẩn bị câu trả lời, chưa phát. Bạn vẫn có thể nói tiếp. |
 | Đã gửi ngay/chốt hết thời gian chờ | Đã gửi câu hỏi. |
 | Đã đạt giới hạn soạn nền L-22 | Vẫn đang nghe. Câu trả lời sẽ được chuẩn bị khi bạn gửi. |
@@ -95,7 +95,7 @@ Theo **L-10**, “dừng”, “thôi”, “dừng lại”, “im đi” khi t
 
 **L-43 đã mở API bằng key riêng, chỉ theo GO/trần từng lần của la-lead, mỗi lúc một lần chạy trả tiền; Sonnet vẫn tạm tắt theo L-36.** Khi xác nhận lệnh nghĩ kỹ cho lượt tiếp theo trong chính sách tạm, dùng “Câu hỏi tiếp theo vẫn dùng Haiku. Sonnet đang tạm ngừng.” Hiển thị model nhanh cho lượt nghĩ kỹ theo cấu hình tạm; không nhận đây là Sonnet hay lời đáp Sonnet dự phòng đã đạt. Chỉ la-lead cấp GO cho từng lần chạy thật. “Đang nghĩ kỹ…” chỉ dùng khi chính sách cho phép và thực sự đã chọn Sonnet theo L-11, không phải xác nhận đã có kết quả. Nếu Haiku dự phòng tạo lời đáp, phải cập nhật đúng; không giữ cách diễn đạt khiến người dùng tưởng Sonnet đã trả lời. Không đọc trạng thái chờ để lấy mốc độ trễ nghe được tiếng. Theo L-13, trả lời tiếp về cùng cửa sổ vẫn có thể dùng khung còn hợp lệ trong RAM dù trang không gửi lại byte ảnh; chỉ báo thiếu hình mới khi thực sự không còn ảnh hiện tại hợp lệ.
 
-Theo **L-17/L-22**, mặc định chờ im lặng 5 giây, hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ 5 giây hoặc gửi ngay.
+Theo **L-17/L-22**, cửa sổ chờ ban đầu là 5 giây. **L-67/Q12 cho thử PC/web chờ im lặng 3 giây** khi máy chủ được cấu hình `end_of_turn_silence_ms=3000`; ngoài lượt thử dùng cấu hình đang được duyệt. Android giữ nguyên trong lần thay đổi này. Hiển thị số còn lại theo đồng hồ thực; người dùng nói tiếp thì đặt lại đếm ngược và bỏ bản soạn cũ. STT tạm ở 450 ms; chỉ mở soạn LLM/TTS khi ngừng ≥700 ms và chữ đổi. Chỉ hiện trạng thái chuẩn bị, không đọc hoặc hiện nội dung câu trả lời đang đệm trước `turn_final_ms`. Mỗi lượt tối đa bốn bản soạn nền/40đ (L-27), mỗi bản hai attempt, mỗi phiên hai request LLM đồng thời. Đạt giới hạn soạn nền không có nghĩa micro đã dừng; vẫn nghe và chốt theo cửa sổ của lượt thử/cấu hình hoặc gửi ngay.
 
 Khi đang đếm ngược, bấm **Gửi ngay**; hoặc bấm vào chỗ trống trên trang rồi nhấn **Enter/Space**. Phím gửi ngay chỉ bắt ở nền trang có lượt chờ: chọn nút bằng Tab thì phím thao tác nút đó, ô chọn/tiêu đề mục/hộp thoại vẫn giữ phím riêng. Trong ô nhập, Space là dấu cách, Enter gửi câu gõ; không chặn nhập tiếng Việt. Tooltip Gửi ngay dùng nguyên văn ở mục 2; không gọi “vùng điều khiển” khiến người dùng nhầm đứng trên nút cũng gửi. “Xong”/“hết” phải là dấu kết thúc có chủ ý, không phải từ trong “chưa xong”, “đọc từ hết”. Bỏ dấu gửi ngay khỏi nội dung câu hỏi; không dùng chúng làm lệnh dừng phiên. Các trạng thái chờ chỉ hiển thị, không gọi TTS để đọc đếm ngược.
 
@@ -846,13 +846,15 @@ Chốt chữ cho bốn [artboard đã duyệt](../design/ui-l53/README.md): Main
 
 | Khi nào hiện | Tiêu đề | Mô tả / thao tác |
 |---|---|---|
-| Phiên bật, micro sẵn sàng nhận lời | Đang nghe | Nói xong, im khoảng 5 giây để gửi. Muốn gửi sớm, bấm Gửi ngay. |
+| Phiên bật, micro sẵn sàng nhận lời (ví dụ Q12 trên PC: 3000 ms) | Đang nghe | Nói xong, im khoảng 3 giây để gửi. Muốn gửi sớm, bấm Gửi ngay. |
 | Có lời đang chờ chốt, vẫn còn thời gian nói tiếp | Đang chờ bạn nói tiếp | Bạn có thể nói tiếp; còn {n} giây trước khi gửi. |
 | Đúng trạng thái trên, thực sự đang soạn nền | Đang chờ bạn nói tiếp | Trợ lý đang soạn sẵn. Bạn nói tiếp thì bản soạn được bỏ. |
 | Âm trả lời đang phát, dùng loa | Đang nói | Bấm Hủy câu trả lời hoặc Esc để ngừng lời này. |
 | Âm trả lời đang phát, tai nghe và nói chen sẵn sàng | Đang nói | Bạn có thể nói chen, hoặc bấm Hủy câu trả lời hay Esc. |
 | Đã nhận nói chen và xác nhận lời cũ dừng; tai nghe, micro còn bật | Bạn vừa nói chen | Đã ngừng câu trả lời trước. Bạn cứ nói tiếp. |
 | Người dùng chủ động tạm dừng nghe | Đã tạm dừng nghe | Lời nói lúc này không thành câu hỏi. Phiên vẫn bật. |
+
+Mô tả Đang nghe ở bảng là ví dụ cho lượt Q12 trên PC 3000 ms; sản phẩm lấy số thật từ máy chủ, không ghi cứng 3 giây. Cấu hình 5000/1500 ms vẫn phải hiện 5/1,5 giây. Không đổi cấu hình hoặc chữ Android từ ví dụ này.
 
 Đếm ngược dùng **“Còn {n} giây”** theo đồng hồ thật, nói tiếp đặt lại như mục 3; không gán số 3 cố định từ artboard. Khi đã chốt nhưng chưa phát, dùng **“Đang chuẩn bị câu trả lời…”** đã có, không tiếp tục mời nói vào lượt cũ. Thiếu quyền micro/kết nối/dừng phiên phải hiện trạng thái tương ứng, không giữ “Đang nghe”. Nút ở trạng thái tạm dừng là **Tiếp tục nghe**.
 
