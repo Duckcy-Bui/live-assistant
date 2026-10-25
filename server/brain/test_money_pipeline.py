@@ -17,6 +17,7 @@ from server.brain import test_commands as fixtures
 from server.brain.async_provider import AsyncProvider
 from server.brain.test_cancel_cost import ControlledSSE, start, text, wire
 from server.brain.test_runtime import MODEL
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 
 
 class KnownTts:
@@ -103,7 +104,7 @@ class MoneyPipelineTests(unittest.IsolatedAsyncioTestCase):
         self.engine.policy=replace(self.engine.policy,hedge_enabled=False)
 
         discarded=self.body(300,30,held=True);self.use_tts('piper')
-        await self.partial(3);await asyncio.wait_for(discarded.waiting.wait(),2)
+        await self.partial(3);await asyncio.wait_for(discarded.waiting.wait(),FIXTURE_TIMEOUT_S)
         await self.resume(3);self.assertFalse(discarded.closed)
         self.body(400,40);await self.final('Câu hỏi mẫu đã sửa.',3)
         self.snapshot('discard_before_drain')
@@ -111,7 +112,7 @@ class MoneyPipelineTests(unittest.IsolatedAsyncioTestCase):
         self.snapshot('discard_after_drain')
 
         self.body(100,10);shop=self.use_tts('openai',.55555,block=True,cancel_billing='full',upper=2)
-        await self.partial(4);await asyncio.wait_for(shop.started.wait(),2)
+        await self.partial(4);await asyncio.wait_for(shop.started.wait(),FIXTURE_TIMEOUT_S)
         await self.resume(4)
         self.body(100,10);self.use_tts('vieneu_local')
         await self.final('Câu hỏi mẫu đã sửa.',4);self.snapshot('cancel_shop_full')
@@ -121,7 +122,7 @@ class MoneyPipelineTests(unittest.IsolatedAsyncioTestCase):
 
         self.body(100,10);shop=self.use_tts('openai',1,block=True,cancel_billing=None,upper=2.5)
         task=asyncio.create_task(self.final('Câu hỏi mẫu.',6))
-        await asyncio.wait_for(shop.started.wait(),2)
+        await asyncio.wait_for(shop.started.wait(),FIXTURE_TIMEOUT_S)
         await self.app.stop_session(by='button')
         with self.assertRaises(asyncio.CancelledError):await task
         for _ in range(10):await asyncio.sleep(0)

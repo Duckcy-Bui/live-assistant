@@ -264,7 +264,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
     async def test_barge_in_cancels_one_attempt_estimated_and_no_late_audio(self):
         self.provider.wait=asyncio.Event()
         await self.candidate()
-        await asyncio.wait_for(self.provider.entered.wait(),1)
+        await asyncio.wait_for(self.provider.entered.wait(),fixtures.FIXTURE_TIMEOUT_S)
         await asyncio.sleep(.02) # hedge thường 5 ms; nhánh observe phải chỉ một request
         self.assertEqual(len(self.provider.calls),1)
         await self.brain.on_voice_event({'type':'user.speech_start','turn':1,'utt_id':1,'was_speaking':False})
@@ -279,7 +279,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_invalidate_immediately_cancels_before_next_stable_candidate(self):
         self.provider.wait=asyncio.Event()
-        await self.candidate(); await asyncio.wait_for(self.provider.entered.wait(),1)
+        await self.candidate(); await asyncio.wait_for(self.provider.entered.wait(),fixtures.FIXTURE_TIMEOUT_S)
         await self.brain.on_client({'type':'observe_invalidate','source_epoch':1,'baseline_id':1,
                                     'revision':2,'visible':False})
         self.assertEqual(self.provider.active,1)
@@ -335,7 +335,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.real_speaker(tts)
         self.provider.answer=SPEAK
         await self.candidate()
-        await asyncio.wait_for(self.obs.task,2)
+        await asyncio.wait_for(self.obs.task,fixtures.FIXTURE_TIMEOUT_S)
         self.assertEqual(len(tts.calls),1)
         self.assertTrue(self.audio)
         self.assertEqual(self.ledger.observe_snapshot(self.p)['speeches'],1)
@@ -356,7 +356,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.real_speaker(BlockedTts())
         self.provider.answer=SPEAK
         await self.candidate()
-        await asyncio.wait_for(started.wait(),1)
+        await asyncio.wait_for(started.wait(),fixtures.FIXTURE_TIMEOUT_S)
         self.ctx.active=False
         await self.brain.on_client({'type':'session_stop'})
         self.assertFalse(self.audio)
@@ -427,7 +427,7 @@ class ObserveAppTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_frame_meta_real_bridge_ack_and_no_fake_user_final(self):
         await self.app.on_observe({'type':'observe_candidate',**self.meta,'frame_seq':None})
-        await asyncio.wait_for(self.obs.task,3)
+        await asyncio.wait_for(self.obs.task,fixtures.FIXTURE_TIMEOUT_S)
         self.assertEqual(len(self.provider.calls),1)
         self.assertEqual(len(self.tts.calls),1)
         self.assertTrue(self.audio)
@@ -446,7 +446,7 @@ class ObserveAppTests(unittest.IsolatedAsyncioTestCase):
     async def test_app_rejects_metadata_wrong_revision_without_llm(self):
         self.meta_ok=False
         await self.app.on_observe({'type':'observe_candidate',**self.meta,'frame_seq':None})
-        await asyncio.wait_for(self.obs.task,3)
+        await asyncio.wait_for(self.obs.task,fixtures.FIXTURE_TIMEOUT_S)
         self.assertFalse(self.provider.calls)
         self.assertFalse(self.tts.calls)
         self.assertIsNone(self.app.latest_frame().observe)

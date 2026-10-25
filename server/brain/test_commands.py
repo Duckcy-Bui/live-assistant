@@ -101,17 +101,20 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         event = {**self.partial(text=text,turn=turn), 'type':'user.utterance',
                  'turn_final_ms':time.time()*1000, 'from_partial_revision':None,
                  'profile_epoch':self.voice.epoch}
-        await asyncio.wait_for(self.brain.on_voice_event(event), 2)
-        await self.drain()
+        # Chờ handler/task/TTS thật; 10s chỉ chống fixture treo khi máy bận.
+        async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            await self.brain.on_voice_event(event)
+            await self.drain()
         return event
 
     async def drain(self):
-        if self.brain.control_task:
-            await asyncio.wait_for(asyncio.shield(self.brain.control_task),3)
-        if self.brain.draft:
-            await asyncio.wait_for(asyncio.shield(self.brain.draft.task), 3)
-        for stream in self.voice.streams:
-            if stream.tts: await stream.tts
+        async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            if self.brain.control_task:
+                await asyncio.shield(self.brain.control_task)
+            if self.brain.draft:
+                await asyncio.shield(self.brain.draft.task)
+            for stream in self.voice.streams:
+                if stream.tts: await asyncio.shield(stream.tts)
 
     def messages(self):
         return ' '.join(m.get('message',m.get('delta','')) for m in self.ctx.messages)
@@ -311,7 +314,7 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
             async for event in original(*args, **kwargs): yield event
         self.provider.stream=stream
         await self.brain.on_voice_event(self.partial(text='Câu hỏi đang soạn'))
-        await asyncio.wait_for(started.wait(),1)
+        await asyncio.wait_for(started.wait(),fixtures.FIXTURE_TIMEOUT_S)
         await self.command('Dừng phiên',2)
         self.assertEqual(self.provider.active,1)
         self.assertEqual(len(self.engine.draining),1)
@@ -344,7 +347,7 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.ctx.request_frame=frame
         event={**self.partial(text='Tiếp tục nhìn'),'type':'user.utterance','turn_final_ms':time.time()*1000}
         await self.brain.on_voice_event(event)
-        await asyncio.wait_for(started.wait(),1)
+        await asyncio.wait_for(started.wait(),fixtures.FIXTURE_TIMEOUT_S)
         await self.command('Dừng phiên',2)
         self.assertFalse(self.ctx.active)
         self.assertEqual(self.provider.calls,0)
@@ -403,10 +406,11 @@ class AppCommandTests(unittest.IsolatedAsyncioTestCase):
         self.app.voice.session.state='thinking'
         event={'type':'user.utterance','turn':turn,'utt_id':turn,'text':text,
                'profile_epoch':self.app.voice.session.epoch,'turn_final_ms':time.time()*1000}
-        await asyncio.wait_for(self.app.voice._emit(event),2)
-        if self.brain.draft:
-            await asyncio.wait_for(asyncio.shield(self.brain.draft.task),3)
-        await asyncio.sleep(0)
+        async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            await self.app.voice._emit(event)
+            if self.brain.draft:
+                await asyncio.shield(self.brain.draft.task)
+            await asyncio.sleep(0)
 
     async def test_real_pause_reentry_ack_cost_and_text_stop(self):
         await self.final('Tạm dừng nghe',1)

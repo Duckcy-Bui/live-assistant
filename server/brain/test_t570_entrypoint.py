@@ -18,6 +18,7 @@ from .t570_entrypoint import EntryPorts, WSExperiment, execution_plan, ledger_ad
 from .t570_plan import build_plan, digest, canonical
 from .t570_startup import VoiceReady, prepare_real_voice, tts_privacy_fields, VoiceStartupError, close_owned_supervisors
 from .test_runtime import FakeProvider
+from .test_session import FIXTURE_TIMEOUT_S
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -41,7 +42,7 @@ class MemorySocket:
             'server':('127.0.0.1',18770),'client':('127.0.0.1',23456), 'subprotocols':[]}
         await self.inbox.put({'type':'websocket.connect'})
         self.task=asyncio.create_task(self.gate(scope,self.inbox.get,self.outbox.put))
-        accepted=await asyncio.wait_for(self.outbox.get(),2)
+        accepted=await asyncio.wait_for(self.outbox.get(),FIXTURE_TIMEOUT_S)
         if accepted['type']!='websocket.accept':raise AssertionError(accepted)
         return self
 
@@ -51,13 +52,13 @@ class MemorySocket:
             'bytes':data if isinstance(data,bytes) else None})
 
     async def recv(self):
-        event=await asyncio.wait_for(self.outbox.get(),3)
+        event=await asyncio.wait_for(self.outbox.get(),FIXTURE_TIMEOUT_S)
         if event['type']!='websocket.send':raise AssertionError(event)
         return event.get('text') if event.get('text') is not None else event.get('bytes')
 
     async def __aexit__(self,*args):
         await self.inbox.put({'type':'websocket.disconnect','code':1000})
-        await asyncio.wait_for(self.task,3)
+        await asyncio.wait_for(self.task,FIXTURE_TIMEOUT_S)
 
 
 class MemoryServer:

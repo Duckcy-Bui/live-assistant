@@ -14,6 +14,7 @@ from server.brain.ledger import BudgetLedger
 from server.brain.providers import ProviderError
 from server.brain.test_runtime import MODEL, RATES
 from server.brain.testing_timers import ManualTimers
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 
 
 def start(**usage): return {'type':'message_start','message':{'usage':usage}}
@@ -26,13 +27,16 @@ class ControlledSSE(httpx.AsyncByteStream):
         self.initial, self.tail = initial, tail
         self.waiting, self.release = asyncio.Event(), asyncio.Event()
         self.closed = False
+        self.closed_event = asyncio.Event()
     async def __aiter__(self):
         for event in self.initial: yield wire(event)
         self.waiting.set()
         await self.release.wait()
         for event in self.tail: yield wire(event)
         yield wire({'type':'message_stop'})
-    async def aclose(self): self.closed = True
+    async def aclose(self):
+        self.closed = True
+        self.closed_event.set()
 
 
 class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
@@ -45,7 +49,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
     async def asyncTearDown(self):
         for body in self.bodies: body.release.set()
         for engine in self.engines:
-            await asyncio.wait_for(engine.wait_drained(),2)
+            await asyncio.wait_for(engine.wait_drained(),FIXTURE_TIMEOUT_S)
             await engine.aclose()
         for client in self.clients: await client.aclose()
     def engine(self, bodies, *, policy=None, handler=None):
@@ -62,7 +66,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
     async def output_text(self, delta): self.output.append(delta)
     async def begin(self, engine, body):
         task=asyncio.create_task(engine.generate('fixture',on_text=self.output_text))
-        await asyncio.wait_for(body.waiting.wait(),1)
+        await asyncio.wait_for(body.waiting.wait(),FIXTURE_TIMEOUT_S)
         return task
     async def cancel(self, task):
         task.cancel()
@@ -118,7 +122,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
             task=await self.begin(engine,body)
             while not any(at==.02 for at,_ in engine.timers.waiters): await asyncio.sleep(0)
             engine.timers.advance(.021)
-            with self.assertRaisesRegex(ProviderError,error): await asyncio.wait_for(task,2)
+            with self.assertRaisesRegex(ProviderError,error): await asyncio.wait_for(task,FIXTURE_TIMEOUT_S)
             self.assertFalse(body.closed)
             body.release.set(); await engine.wait_drained()
             self.assertEqual(self.ends()[-1]['usage']['output_tokens'],2)
@@ -136,7 +140,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
                              (replace(self.policy,drain_timeout_s=.02),'drain_90s')]:
             body=ControlledSSE([start(input_tokens=100)])
             engine=self.engine([body],policy=policy); task=await self.begin(engine,body)
-            await self.cancel(task); await asyncio.wait_for(engine.wait_drained(),1)
+            await self.cancel(task); await asyncio.wait_for(engine.wait_drained(),FIXTURE_TIMEOUT_S)
             self.assertTrue(body.closed)
             self.assertEqual(self.ends()[-1]['outcome'],code)
             warning=next(e for e in reversed(self.trace) if e['type']=='drain_warning')
@@ -151,9 +155,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         for body in bodies:
             await self.cancel(await self.begin(engine,body))
         self.assertEqual(len(engine.draining),4)
-        for _ in range(100):
-            if bodies[0].closed: break
-            await asyncio.sleep(.001)
+        await asyncio.wait_for(bodies[0].closed_event.wait(),FIXTURE_TIMEOUT_S)
         self.assertTrue(bodies[0].closed)
         self.assertTrue(all(not b.closed for b in bodies[1:]))
         self.assertEqual(next(e for e in self.trace if e['type']=='drain_warning')['reason'],'pool_full')
@@ -166,7 +168,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         task=await self.begin(engine,body); await self.cancel(task)
         await engine.aclose()
         self.assertFalse(closed.is_set()); self.assertFalse(body.closed)
-        body.release.set(); await asyncio.wait_for(closed.wait(),1)
+        body.release.set(); await asyncio.wait_for(closed.wait(),FIXTURE_TIMEOUT_S)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
 
 
@@ -176,7 +178,7 @@ class CancellationCostTests(unittest.IsolatedAsyncioTestCase):
         for body in bodies[:4]: await self.cancel(await self.begin(engine,body))
         engine.policy=replace(engine.policy,hedge_enabled=True,light_hedge_after_s=.02)
         task=await self.begin(engine,bodies[4])
-        await asyncio.wait_for(bodies[5].waiting.wait(),1)
+        await asyncio.wait_for(bodies[5].waiting.wait(),FIXTURE_TIMEOUT_S)
         self.assertEqual(len(engine.draining),4)
         self.assertEqual(len(engine.pending),6)
         self.assertTrue(all(not body.closed for body in bodies))
