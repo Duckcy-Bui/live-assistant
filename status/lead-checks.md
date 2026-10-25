@@ -997,3 +997,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:25 po khoá điểm mù Q8 3e75233 (SHA 5d865a90… commit = đĩa); lead cho brain mở nhãn.
 - 10-25 11:25 cron: A06 mất nối; brain mở nhãn Q8.
 - 10-25 11:27 mở nhãn Q8 (8a8a80c): guidance B 9/10, BC 9/10, BCH 10/10; limits B 8/10, BC 10/10, BCH 9/10 (mất ý L09 BC→BCH); D01 BCH cụt, đoạn đầu chưa ích B D01/BC C05,D01/BCH D01, B cụt C03. Chưa đủ chọn mặc định; L-57 3,5 s chưa đạt (BCH 3553/5833 ms, 9/20). Chờ PO/QA kiểm.
+- 10-25 11:36 Q8 mở nhãn: PO b6fd0886 ĐÚNG 453/453, QA 9a34a31f PASS. Ghép cand-d 7 commit, chạy CPU. Giao: po điền Q10; brain T5.80 phân tích L-57 + sửa prompt D01/C01/L09 (chưa bật); frontend T6.5a A5 Cài đặt/hồ sơ; voice T6.2b runbook cáp 30 câu + pin/nhiệt; qa review + rà test chậm. Tất cả offline 0đ.
+- 10-25 11:36 cron: A06 không nối (adb trống). brain/voice/frontend/qa đang chạy việc 11:36; po xong Q10 8c1ad791 (lead duyệt, gửi owner). Cand Q8: brain 749/3skip, tests 800 PASS; voice/app/android/node đang chạy.
+- 10-25 11:39 GỘP Q8 → main 8993ec13: brain 2d6e1dfd/461fe399/8a8a80c5, po 3e75233/b6fd0886, qa 1ccb88d/9a34a31f (cherry-pick -x). CPU: brain 749/3skip, tests 800, voice 643, app 190, android-tools 93, node 284.

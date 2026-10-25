@@ -392,3 +392,5 @@
 - 2026-10-25T10:42:06+07:00 — HOLD theo lead10:41: Q8 sắp chạy bằngkey+GPU; không dùngGPU/đọc-dùngkey/gọiAPI kểcảGET tới khi leadbáoxong. Chỉ ghiđiềuphối, khôngtest/build/probe/runtime.
 
 - 2026-10-25T11:09:34+07:00 — Lead11:09 báo Q8 xong; main mởbăng/hếtHOLD, thay chỉthị10:41. Frontendchờviệcmới; chỉghiđiềuphối, khôngtest/API/key/GPU/runtime mới.
+
+- 2026-10-25T11:37:12+07:00 — START T6.5a A5lát1 offline: nhánh la-android-a5-settings từ main54a9dda3, Càiđặt/chọnprofile từmanifest chỉmetadata/defaultcục bộ, capchỉđọc/giọnggiữnguyên/xóakey2bước. Đãgửi POcopythiếu+manifestkhôngdescription. KhôngAPI/adb/cài, build/test từgitarchive; khôngprompt/luậttiền/GO.
