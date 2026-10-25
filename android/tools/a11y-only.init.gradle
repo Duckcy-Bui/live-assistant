@@ -1,0 +1,16 @@
+// Chỉ dùng lượt lint offline riêng; không sửa android DSL sản phẩm khi build thường.
+allprojects { p ->
+    p.afterEvaluate {
+        if (p.plugins.hasPlugin('com.android.application')) {
+            p.android.lint.checkOnly.addAll([
+                'ContentDescription', 'LabelFor', 'ClickableViewAccessibility',
+                'KeyboardInaccessibleWidget'
+            ])
+            p.android.lint.xmlReport = true
+            p.android.lint.xmlOutput = p.file('build/reports/lint-a11y.xml')
+            p.android.lint.htmlReport = false
+            p.android.lint.textReport = true
+            p.android.lint.textOutput = p.file('build/reports/lint-a11y.txt')
+        }
+    }
+}
