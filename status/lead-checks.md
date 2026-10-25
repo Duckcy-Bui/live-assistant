@@ -957,3 +957,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 08:25 cron: A06 rút; team rảnh.
 - 10-25 08:35 cron: A06 rút; team rảnh.
 - 10-25 08:44 A06 cắm (pin 20%, 34 °C); lead cài APK 54a74b09… (main app = 6033e62), pull lại khớp. Thứ tự: (1) voice bài 30 câu cáp + ghi âm Q6, (2) A4 theo runbook.
+- 10-25 08:45 cron: A06 nối, voice giữ máy (bài cáp Q6).
