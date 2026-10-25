@@ -1,0 +1,28 @@
+{
+  "source_commit": "11820f8779ca90df41483d09e8f26b93bb597007",
+  "base": "3f8590065a403d158f6b8d17a3c1d3a7a6793d8e",
+  "archive": "/tmp/la-frontend-pin-time-11820f87",
+  "archive_tar_sha256": "74c4d90a795d5ac2ad644a34b28b71b16c90c9168bd43e628c54652441d2c6be",
+  "jvm": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm_seconds": 14,
+  "source_matches_archive": {
+    "android/app/src/main/java/vn/live/assistant/pin/GhiPinNhiet.kt": true,
+    "android/app/src/main/java/vn/live/assistant/pin/KhoPinNhiet.kt": true,
+    "android/app/src/test/java/vn/live/assistant/pin/GhiPinNhietTest.kt": true,
+    "android/app/src/test/java/vn/live/assistant/pin/KhoPinNhietTest.kt": true,
+    "android/app/src/test/java/vn/live/assistant/pin/MauPinTest.kt": true,
+    "android/tools/PIN-NHIET.md": true
+  },
+  "schema_version": 2,
+  "legacy_version": 1,
+  "legacy_elapsed_ms": null,
+  "legacy_wall_ms": null,
+  "file_byte_limit": 30720,
+  "sample_cap": 120,
+  "device_api_adb_gpu_hog": 0
+}
