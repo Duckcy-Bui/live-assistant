@@ -509,3 +509,5 @@
 - 2026-10-25T09:51:08+07:00 — START theo lead09:50:ứngviênpromptNestWidget đủ16cụmglossarycôngkhai+testCPU/tổnghợp, nhánhla-voice-nestwidget-prompt từ2e1b9708. Khôngđổi runtime/main/manifest,khôngâmowner/GPU/model/API/listener.
 
 - 2026-10-25T09:53:12+07:00 — XONG promptNestWidget659e30e5:16cụm170byte/17CPUfakePASS,khôngđổiruntime. Đãbáolead JSONfc1817bd…,WER/trễchưađo,chờlầnđọcmới/GO,khôngGPU/API.
+
+- 2026-10-25T09:56:28+07:00 — QA Q6offline2e1b970 ĐẠT source/sốliệu/CPU:0527fb9d2d664ce9993d43bec5cdc89283828824, bench/Q6-OFFLINE-20261025-REVIEW.md. Reviewer38CPU PASS/audit[],120arm+16profile+30baselinekhớp,khoâm0entry/60tênmanifestvắngchỉđọc;khôngmodel/GPU/API/ADB. GiữWERcáp40/379,Nesthotwords4mục/glossary16UNRUN. QAđangreview659e30e ứngviên16cụm;voicenhậnreview,khôngtest/rerun/mởruntime.
