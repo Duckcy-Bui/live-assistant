@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-25T17:57:56+07:00",
+  "updated_at": "2026-10-25T19:12:52+07:00",
   "workspace": "w3",
   "agents": {
     "la-po": {
@@ -9,7 +9,7 @@
       "effort": "high",
       "session_id": "01a172b5-5515-7c70-a1cc-b1fa51b1d344",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po",
-      "enabled": true,
+      "enabled": false,
       "launch_args": [
         "-m",
         "gpt-6.1-sol",
@@ -18,7 +18,8 @@
         "--dangerously-bypass-approvals-and-sandbox"
       ],
       "session_id_prev": "01a17284-ecf7-71f1-80c6-42ec82ff6c06",
-      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57"
+      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57",
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-voice": {
       "pane": "w3:p3",
@@ -27,7 +28,7 @@
       "effort": "high",
       "session_id": "01a17284-892a-79e0-97fe-bce465016d8a",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice",
-      "enabled": true,
+      "enabled": false,
       "launch_args": [
         "-m",
         "gpt-6.1-sol",
@@ -36,7 +37,8 @@
         "--dangerously-bypass-approvals-and-sandbox"
       ],
       "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57",
-      "session_id_prev": "01a1724a-6303-7e01-af0c-6e27da268c64"
+      "session_id_prev": "01a1724a-6303-7e01-af0c-6e27da268c64",
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-brain": {
       "pane": "w3:p2",
@@ -45,7 +47,7 @@
       "effort": "high",
       "session_id": "01a172b4-d224-7b93-95e4-4658bc155cdb",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
-      "enabled": true,
+      "enabled": false,
       "launch_args": [
         "-m",
         "gpt-6-astra",
@@ -54,7 +56,8 @@
         "--dangerously-bypass-approvals-and-sandbox"
       ],
       "session_id_prev": "01a17284-569f-7ef1-b572-cae6d45f0a0d",
-      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57"
+      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57",
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-frontend": {
       "pane": "w3:p4",
@@ -63,7 +66,7 @@
       "effort": "high",
       "session_id": "01a172b5-2383-7e22-b34b-3f378a5d374c",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend",
-      "enabled": true,
+      "enabled": false,
       "launch_args": [
         "-m",
         "gpt-6.1-sol",
@@ -72,7 +75,8 @@
         "--dangerously-bypass-approvals-and-sandbox"
       ],
       "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57",
-      "session_id_prev": "01a17284-bbc5-7eb0-82aa-5ce08980a1c9"
+      "session_id_prev": "01a17284-bbc5-7eb0-82aa-5ce08980a1c9",
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-qa": {
       "pane": "w3:p7",
@@ -81,7 +85,7 @@
       "effort": "high",
       "session_id": "01a172b5-868a-7482-8768-731180c7246c",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
-      "enabled": true,
+      "enabled": false,
       "launch_args": [
         "-m",
         "gpt-6.1-sol",
@@ -90,7 +94,8 @@
         "--dangerously-bypass-approvals-and-sandbox"
       ],
       "session_id_prev": "01a17285-1f4c-79f3-9b3b-df5dee9214af",
-      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57"
+      "note": "herdr restart 25/10 17:55 (terminal tắt); w3:p3 bị resume nhầm 01a10c2c → sửa; id từ lsof rollout 17:57",
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-lead": {
       "pane": "w1:pH",
@@ -102,7 +107,8 @@
       "launch_args": [
         "--dangerously-skip-permissions"
       ],
-      "enabled": true
+      "enabled": false,
+      "stopped_at": "2026-10-25T19:1x+07:00 giải tán team theo owner (1:1 với lead)"
     },
     "la-verify": {
       "pane": "w1:pN",
