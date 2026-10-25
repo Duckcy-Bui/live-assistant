@@ -1,0 +1,13 @@
+{
+  "cpu.txt": {
+    "raw_sha256": "d17e2748d0008a1f90f1a41d12d749559ae54143269f3403e0d613e2843e34ff",
+    "gzip_sha256": "198961cfd59ae36c4a8abb610fc07778306961b30b3340b13397cfe5f83351c9"
+  },
+  "junit.xml": {
+    "raw_sha256": "813cc2db8dfb25d392b4e706b5f026e1bb5c4d00d98acf04980f7c7408c37a3b",
+    "gzip_sha256": "21770b96495b1a2f38ce842485e2fa878eacc9d761088519972abd123a171285"
+  },
+  "tests/fixtures/t583-review/cpu_check.py": {
+    "sha256": "d84741e935c9ce35acc41ffc5d2b4bf6fe098a789f6ca02f120cd19e60909998"
+  }
+}
