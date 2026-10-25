@@ -1,0 +1,41 @@
+{
+  "base": "2ba116c993235b0201458caf37318e11ad914e0e",
+  "pin": "91a55f086922b0bb973c3486159582d710ab2166",
+  "rows": [
+    {
+      "path": "server/brain/test_after_text_deadline.py",
+      "assertions": 49,
+      "policy_calls": 4,
+      "comment_only": true
+    },
+    {
+      "path": "server/brain/test_fallback.py",
+      "assertions": 83,
+      "policy_calls": 5,
+      "comment_only": true
+    },
+    {
+      "path": "server/brain/test_runtime.py",
+      "assertions": 44,
+      "policy_calls": 3,
+      "comment_only": false
+    },
+    {
+      "path": "server/brain/test_session.py",
+      "assertions": 99,
+      "policy_calls": 5,
+      "comment_only": false
+    },
+    {
+      "path": "server/brain/test_t570_full_schedule.py",
+      "assertions": 52,
+      "policy_calls": 0,
+      "comment_only": true
+    }
+  ],
+  "assertion_count": 327,
+  "production_changed": false,
+  "fixture_only": true,
+  "assertion_method_call_count": 326,
+  "python_assert_count": 1
+}

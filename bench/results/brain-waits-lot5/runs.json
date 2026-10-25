@@ -1,0 +1,126 @@
+[
+  {
+    "name": "normal",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/tmp/ql5/server/brain/reviews/check_t584c_offline.py",
+      "/tmp/qa-lot5-runs/normal",
+      "server/brain"
+    ],
+    "returncode": 1,
+    "wall_seconds": 166.61992833000113,
+    "worker_ready": [],
+    "load_affinity": null,
+    "audit": {
+      "exit_code": 1,
+      "blocked_attempts": [],
+      "seconds": 166.22541588899912,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scope": "CPU fixtures; audit c\u1ee7a ti\u1ebfn tr\u00ecnh pytest, kh\u00f4ng ph\u1ea3i \u0111o runtime"
+    },
+    "worker_finished": []
+  },
+  {
+    "name": "load",
+    "command": [
+      "taskset",
+      "-c",
+      "0,1,2,3",
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/tmp/ql5/server/brain/reviews/check_t584c_offline.py",
+      "/tmp/qa-lot5-runs/load",
+      "server/brain"
+    ],
+    "returncode": 0,
+    "wall_seconds": 142.5890607340043,
+    "worker_ready": [
+      {
+        "ready": true,
+        "pid": 2427657,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "ready": true,
+        "pid": 2427664,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "load_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "audit": {
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 142.18563010999787,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scope": "CPU fixtures; audit c\u1ee7a ti\u1ebfn tr\u00ecnh pytest, kh\u00f4ng ph\u1ea3i \u0111o runtime"
+    },
+    "worker_finished": [
+      {
+        "pid": 2427657,
+        "alive_until_suite_finished": true,
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "output": [
+          {
+            "pid": 2427657,
+            "wall_seconds": 142.57430613299948,
+            "cpu_seconds": 142.368699,
+            "loops": 171759,
+            "checksum": 1070642823
+          }
+        ],
+        "stderr": ""
+      },
+      {
+        "pid": 2427664,
+        "alive_until_suite_finished": true,
+        "returncode": 0,
+        "reaped": true,
+        "forced_kill": false,
+        "output": [
+          {
+            "pid": 2427664,
+            "wall_seconds": 142.5647012030022,
+            "cpu_seconds": 142.302833,
+            "loops": 168276,
+            "checksum": 2227000967
+          }
+        ],
+        "stderr": ""
+      }
+    ]
+  }
+]

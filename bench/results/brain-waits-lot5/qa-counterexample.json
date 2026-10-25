@@ -1,0 +1,27 @@
+{
+  "pin": "91a55f086922b0bb973c3486159582d710ab2166",
+  "original_probe_watchdog_s": 1,
+  "qa_probe_watchdog_s": 10,
+  "candidate_file_unchanged": true,
+  "seconds": 10.421415422999416,
+  "original_function_sha256": "14069fdc83ceeb7e064eb0c53b4cbd6e8b67386c105c02ded085a1ca16e6704f",
+  "qa_function_sha256": "56867f1bb60cfb79a6c636d899506c1d240e910a9cac7c8bf9f002134da5b032",
+  "results": [
+    {
+      "reset_fixture": false,
+      "reached_advances": [
+        0.1,
+        0.301
+      ],
+      "watchdog_rejected": false
+    },
+    {
+      "reset_fixture": true,
+      "reached_advances": [
+        0.1,
+        0.301
+      ],
+      "watchdog_rejected": true
+    }
+  ]
+}

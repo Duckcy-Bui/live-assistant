@@ -1,0 +1,12 @@
+{
+  "pin": "91a55f086922b0bb973c3486159582d710ab2166",
+  "command": "check_waits_lot5.py /tmp/qa-lot5-source.json",
+  "source_ast_check": "passed before deadline counterexample",
+  "exit_code": 1,
+  "exception": "AssertionError",
+  "location": "check_waits_lot5.py:59",
+  "observed_steps": [],
+  "fixture_watchdog_s": 1,
+  "evidence_kind": "QA tool output observation; no original stderr file captured",
+  "not_a_production_verdict": true
+}

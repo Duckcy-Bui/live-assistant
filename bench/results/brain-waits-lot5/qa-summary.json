@@ -1,0 +1,73 @@
+{
+  "review_pin": "3326411f86fb489ebd93ae5353705c616696de87",
+  "suite_pin": "91a55f086922b0bb973c3486159582d710ab2166",
+  "test_files_identical_between_pins": true,
+  "helper_body_equals_executed_qa_watchdog_copy": true,
+  "suite_results": [
+    {
+      "name": "normal",
+      "summary": {
+        "name": "pytest tests"
+      },
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "4",
+          "tests": "3985",
+          "time": "166.016",
+          "timestamp": "2026-10-25T14:31:17.445396+07:00",
+          "hostname": "duckcy-LOQ-15IAX9"
+        }
+      ],
+      "failures": [
+        {
+          "class": "server.brain.test_runtime.RuntimeTests",
+          "test": "test_hedge_winner_loser_closed_and_estimated",
+          "type": null,
+          "message": "server.brain.providers.ProviderError: total_turn_timeout"
+        }
+      ]
+    },
+    {
+      "name": "load",
+      "summary": {
+        "name": "pytest tests"
+      },
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "4",
+          "tests": "3985",
+          "time": "141.959",
+          "timestamp": "2026-10-25T14:34:04.051583+07:00",
+          "hostname": "duckcy-LOQ-15IAX9"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "load_first_observed": {
+    "at": "2026-10-25T14:34:16+07:00",
+    "phase": "load",
+    "loadavg": "7.59 7.13 5.65 4/3291 2428423"
+  },
+  "load_last_observed": {
+    "at": "2026-10-25T14:36:28+07:00",
+    "phase": "load",
+    "loadavg": "5.17 6.53 5.63 2/3288 2437058"
+  },
+  "pre_suite_uptime_not_recorded": true,
+  "load_run_started_before_new_load_rule": true,
+  "load_not_qualifying_under_new_rule": true,
+  "source_conclusion": "PASS",
+  "both_suites_green": false,
+  "worker_pids_reaped": [
+    2427657,
+    2427664
+  ],
+  "no_additional_hog_or_retry": true
+}
