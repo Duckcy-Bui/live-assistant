@@ -502,3 +502,5 @@
 - 2026-10-25T17:46:34+07:00 START O2 adapter research: nhánh la-android-o2-research từmain557743874fdfd7fc03a6c1fe753c4b43a7c44e1d; chỉ docs/spec/android-o2-adapter-research.md. Nguồn tài liệu Android chính thức, đối chiếu API14/15/callback/package-window/overlay-FLAG_SECURE và16hazardO1df53. Không product code/build/test/adb/A06/API trả tiền/GPU.
 
 - 2026-10-25T18:10:50+07:00 DONE O2 research: 851b4febc38037501eed19fa2511b7bdb54a2947, nhánh la-android-o2-research nềnmain55774387; docs/spec/android-o2-adapter-research.md 136dòng/17nguồnAndroidchínhthức. Đủ16hazardO1df53 (12U/4tínhiệutừngphần); publicSDK34/35khôngpackage/window/inventory, runtimeoriginUNVERIFIED. Kiểmenum/link/diffcheckđạt,SDK35javapđốichiếu;chưaA06/runtime,khôngsửaproduct/build/test/adb/API/GPU/mainmerge.
+
+- 2026-10-25T18:11:42+07:00 FREEZE_Q11_LUOT5: lead ghim main127bddffa26b24c0fb54b1de94dc1e4238d9567f; không commit/gộp main. Chưa nhận GO trong tin này; giữ yên không khởi động test/Gradle/CPU nặng/GPU. O2doc851b4feb sạch/đã báo lead; không tác vụ nặng đang chạy do lượt O2.

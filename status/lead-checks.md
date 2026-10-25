@@ -1280,3 +1280,15 @@ T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779
 - 10-25 18:06 lead chốt: không runner probe riêng; Q11 lượt 5 = T5.70 có telemetry làm probe (lỗi thì dừng ~4đ); treo nữa thì dừng tới sáng.
 - 10-25 18:11 frontend O2 research 851b4feb: API công khai không cho package/window nguồn; 12/16 hazard không CLEAR → O1 chặn hết trên A06. qa kiểm nguồn; brain đề xuất phương án để hỏi owner.
 - 10-25 18:11 GỘP telemetry pha HTTP + audit Q11 → main b6592b4e: brain a517c92c/65854e51, voice review febf2f68, qa b85d423b. 6 bộ 0 FAILED (brain 835). FREEZE main cho Q11 lượt 5 tại commit điều phối này.
+- 10-25 18:14 watchdog: qa kiểm chéo Q11 lượt 5, brain đề xuất phương án O2; khác giữ yên (freeze).
+- 10-25 18:15 cron: qa kiểm chéo lượt 5, brain phương án O2; khác chờ; A06 không nối. FREEZE: không commit.
+- 10-25 18:16 brain O2 owner options 7f1d0c7e: (1) spike Accessibility, (2) xác nhận từng ảnh, (3) hoãn — đề xuất 3. Lead hỏi owner Q14.
+- 10-25 18:17 Q11 lượt 5 GO: QA ĐẠT 2bf23d0a; HEAD 127bddff; GPU/cổng trống, slot vắng; telemetry pha bật. Trần 1.250đ/arm 2.500đ/run.
+T5.70 GO-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a
+- 10-25 18:17 Q11 lượt 5 START 18:17:28, PID 192238 (setsid).
+- 10-25 18:24 watchdog: Q11 lượt 5 đang chạy; khác giữ yên.
+- 10-25 18:25 cron: Q11 lượt 5 (brain theo dõi); khác chờ; A06 không nối. FREEZE: không commit.
+- 10-25 18:32 Q11 lượt 5 XONG 18:32:15: 42/42 chấm DONE + 6 prelude + 2 mồi, provider_error 0; ledger tạm 346,03đ. Chờ finalizer 0/30/120 → REVOKE/release, rồi phân tích + chấm mù (PO).
+- 10-25 18:35 watchdog: brain finalizer Q11 lượt 5; khác chờ (sau release sẽ giao phân tích/chấm mù).
+T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a
+- 10-25 18:35 Q11 lượt 5 REVOKE + release (6737094c đọc đủ, dry → apply SLOT_RELEASED). Đối soát lead: shop 18:35:37 = 145,8438 cents; Δ 10,6482 = 346,07đ = ledger 346,03đ (−0,01%). Q11 tổng shop 61,30 + 346,07 = 407,37đ. Ngày ≈1.490đ thật. MỞ BĂNG main.
