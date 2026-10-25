@@ -501,3 +501,5 @@
 - 2026-10-25T09:05:48+07:00 — XONG bài30câu:30/30,WER40/379=10,55%,rejected0;30WAV600+manifestSHAc07a4761…; raw/score600bàngiaoQA. A4đangchạytheolead09:05:GIỮPID1278933/cáp,HOLDGPU/APIkhác;chưareplayQ6.
 
 - 2026-10-25T09:06:17+07:00 — Lead09:06 GIA HẠN slot máy chủcáp/GPU choA4 tới11:05. GIỮPID1278933/session7840+reverse8771, chỉgỡkhi leadbáo A4XONG+DRAIN. HOLDmọirunGPU/trảtiềnkhác;khôngreplayQ6. Mốc09:45bịthaythế bởi11:05, khôngtựgia hạn thêm.
+
+- 2026-10-25T09:38:05+07:00 — GPUQ6 RUNNING theoGO09:34tới10:00:3710188f/38CPUPASS;30WAV×4arms,câuxongxoá,kho600,khôngAPI/listener/TTS/key. Servercápđãtắt/postchecksạch,trảslotcũ.

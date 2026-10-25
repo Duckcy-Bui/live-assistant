@@ -968,3 +968,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 09:25 cron: A06 nối; A4 GO đặt, chưa có phiên (owner chưa bắt đầu); qa review e9d6bc5.
 - 10-25 09:30 A4 run a4-20261025-0904: owner dừng sau 3 lượt, ghi nhận 'ổn'. 3 lượt (G02, G02, G01 — lượt 1 lệch ảnh), âm đầu 4,41/3,08/3,61 s; ledger log 29,5758đ; shop 117,2948→118,2048 cents = 29,575đ (khớp). A06 MẤT NỐI lúc collect 09:30 → chưa thu ledger.json, GO a3-run.json còn trên máy (hết hạn 11:04).
 - 10-25 09:36 cron: A06 mất nối (GO A4 còn tới 11:04, chờ owner cắm lại); voice phân tích Q6 GPU; qa review Q7/Q8.
+- 10-25 09:38 Q6 phân tích giọng thật xong 09:38: 120 decode, 30 WAV + metadata đã xoá; WER current 10,03% / +hotwords 10,03% / short 12,93% / no_prompt 20,32%; nestwidget 18,6–34,3% là phần sai chính; hotwords không giúp. Không đổi prompt/cờ.
