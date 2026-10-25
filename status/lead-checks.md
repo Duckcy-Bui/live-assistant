@@ -1154,3 +1154,7 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:54 po copy M4 a112039e §6.8 → frontend.
 - 10-25 14:55 qa E-01 ĐẠT 3b5f55ba (410 JVM). M3 sẵn gộp sau test_runtime.
 - 10-25 14:55 cron: frontend M4, voice kiểm E05, brain chờ Q11 recheck, qa/po chờ; A06 không nối; cand test_runtime chạy.
+- 10-25 14:56 watchdog: po → nháp báo cáo chiều; qa/brain chờ gộp.
+- 10-25 14:58 voice E05 ĐẠT 39bc0aca (403 JVM, Python/Kotlin cùng chặn). M2 sẵn gộp cùng M3 sau test_runtime.
+- 10-25 14:58 po nháp báo cáo chiều 4773c417 (20 dòng); lead cập nhật sau gộp test_runtime/M2/M3 rồi gửi.
+- 10-25 15:00 GỘP test_runtime → main fc6c7c9f: brain dd724e3f (lead review). 6 bộ (load 1,59→2,35): brain 799/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED.
