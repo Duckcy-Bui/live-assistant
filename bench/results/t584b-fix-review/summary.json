@@ -1,0 +1,15 @@
+{
+  "setup": {
+    "tests": 9,
+    "passed": 7,
+    "errors": 2,
+    "failures": 0
+  },
+  "followup": {
+    "tests": 2,
+    "passed": 2,
+    "errors": 0,
+    "failures": 0
+  },
+  "verdict": "P2 TTL CLOSED at e73f9ba7: same mutation rejected at GC pre-TTL, 9 unique tests passed across two batches; first two setup errors belong to QA wrapper"
+}

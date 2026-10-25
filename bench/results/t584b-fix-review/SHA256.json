@@ -1,0 +1,41 @@
+{
+  "setup.xml": {
+    "raw_sha256": "af54f3faa202e2d667de882708519e4bc052478bc090af7857db5dd6aaa3b917",
+    "gzip_sha256": "50bab69e620f2b98f0e04eba0403b9cdc5393989af58a3360aaac60427c01ce7"
+  },
+  "followup.jsonl": {
+    "raw_sha256": "7a10c5e8dad9bae2ddd824db71a5901492dd5447e58fce9be4a147dbbb78c1a9",
+    "gzip_sha256": "2bbe124849d0b7e2210371f294de8a5ccd466a61fa1c5f970ae8a5aa3a9b92cb"
+  },
+  "setup.jsonl": {
+    "raw_sha256": "3fc6fd0360a98ca24e558c92f390e74dd3c5b9b738398326972ba2b13bfbf6fa",
+    "gzip_sha256": "953feb36791d49df04441a51c460f5042541d92e1e766fb52664799349480547"
+  },
+  "followup.txt": {
+    "raw_sha256": "26eb065e8eba447933cc9fc58e8d8a934ba02f01ea311410f6f85ffb56336c15",
+    "gzip_sha256": "46ad5affedbb822b8fa6b2161c08098381ff8dfb17b72751523072f65f420c2a"
+  },
+  "followup.xml": {
+    "raw_sha256": "118d5d6c735e4e6b666081bf2a01e99c5720501917ac4f59429b9c6549b5fc75",
+    "gzip_sha256": "47bd1fe90397e447f86ab370ee08795cff39d034b246e42d4a1690b44323788d"
+  },
+  "setup.txt": {
+    "raw_sha256": "c204ed8e500ab7c0c0b6f947650fe64157088f7119ac78c9a4cdf24e6a66eb72",
+    "gzip_sha256": "9d7e09d26c6acefc774cd75668c7aac672bc62054d2a1036a4c8f3cca198d8b3"
+  },
+  "bench/results/t584b-fix-review/probe-asserts.json": {
+    "sha256": "7e0e00ad86f2430fb039cbb726074153ab8a9cbc5e455341ced0a0aa6c1f6a96"
+  },
+  "bench/results/t584b-fix-review/summary.json": {
+    "sha256": "bec10720c5db1e505e487325766b44341f8a04a56bca4e7b12ec52dd7f55e1ad"
+  },
+  "bench/results/t584b-fix-review/ttl-mutation.json": {
+    "sha256": "dc6a31da75f36e981a85024c4eaeb4694b2cc5a2af2b537822dc8a7fe2df144f"
+  },
+  "tests/fixtures/t584b-fix-review/qa_ttl_probe.py": {
+    "sha256": "eed33b9cf94165db95882cfebc5d125c81804dbdfcbede824d2d94d8dde8af38"
+  },
+  "tests/fixtures/t584b-fix-review/cpu_audit.py": {
+    "sha256": "7ac8cdc954a6ce3f2f51f44788caf22e66757bc214321afbb11d9087be1b67da"
+  }
+}
