@@ -551,3 +551,33 @@
 - 2026-10-25T13:17:39.207199+07:00 XONG hotfix import T5.84 f7947a3e76076edae803d270ece020af166768f7 + report7b74429dcac687c062c87f8b0324c9f761e9baca. 14file/14import sang server.voice.tests.wait_helpers, AST không đổi logic/assertion. Voice665PASS/4GPUdeselected138,02s; brain785PASS+3194sub/4skip/2ObserveTimeoutFAIL158,23s; riêng2timeout+T5703PASS0,60s. Lỗi import khép; KHÔNG gọi brain full xanh. Báo lead hai timeout, không sửa brain; cây sạch/không mainmerge. Q12 QA30cfe33a ĐẠT prep/chưa bật; M1 chờ hash.
 
 - 2026-10-25T13:26:52.937932+07:00 BẮT ĐẦU census read-only waits<=5s test brain, pin1a9356cd; không sửa code/test-run, sẽ gửi frontend trước rồi review M1 8b47ee86 theo lead.
+
+## Census brain waits — 2026-10-25T13:28:56.913334+07:00
+Census source-only chờ wall ≤5s — pin main 1a9356cdc1b2cbbb6927caca0e2b69c2361dd84d (25/10/2026). Phạm vi 74 file server/brain/test_*.py; KHÔNG có server/brain/tests. Không tính reviews/ hay sửa code/chạy test. Có 57 vị trí hằng số dương ≤5s trong 21 file (kể cả child/thread guard); vị trí timeout keyword nhiều dòng ghi dòng keyword.
+Quy ước: WF=asyncio.wait_for; SL=asyncio.sleep; MT=ManualTimers cho deadline nghiệp vụ; có MT vẫn còn guard wall ở các dòng liệt kê. Tất cả giá trị dưới đây tính bằng GIÂY.
+
+- test_after_text_deadline.py:26 SL .001 polling trong until; MT CÓ ở setUp79/DraftDeadlineTests181; guard bao ngoài30s.
+- test_app_adapter.py:37 WF2; MT CHƯA.
+- test_approval_nonblocking.py:52 subprocess timeout3 (call51), chống FIFO child treo/kill+wait; MT CHƯA/không thích hợp thay clock child.
+- test_cancel_cost.py:48 WF2 (teardown),65 WF1 (begin),121 WF2,139 WF1,156 SL.001 (poll≤100vòng),169 WF1,179 WF1,194 SL.01 (fake byte stream). MT chỉ CÓ ca test_first_text_and_total_deadline_only_detach:117→121; các ca còn lại CHƯA, helper48/65 dùng chung cả hai loại. Dòng194 là nhịp byte giả cho test idle refresh, KHÔNG nới cơ học.
+- test_commands.py:104 WF2,110 WF3,112 WF3,314 WF1,347 WF1,406 WF2,408 WF3; MT CHƯA (fixture SessionTests không mặc định MT).
+- test_fallback.py:26 SL.001 polling until/guard10s; MT CÓ trong EngineFallbackTests.asyncSetUp103, engine126.
+- test_finish_reason.py:63/68/69/82 WF5; MT CÓ trong check_stream37 (engine + provider timeout_factory), WF vẫn wall.
+- test_money_pipeline.py:106/114/124 WF2; MT CHƯA.
+- test_observe.py:114 WF2 (frontend đang sửa);262 WF1;263 SL.02 để vượt hedge5ms;277 WF1;332 WF2;353 WF1;424/443 WF3. MT chỉ CÓ hai ca tại177 và247 (idle/expiry + expired-frame); helper114 dùng chung. Các ca262/263/277/332/353/424/443 CHƯA MT; FakeClock observe không thay deadline engine. Dòng263 cần giữ ý nghĩa âm tính hedge, không chỉ tăng sleep.
+- test_observe_cursor.py:36 WF1; MT CÓ đặt engine32; inherit finish114 ở test_observe.
+- test_probe_t540.py:261/266 WF3 (frontend đang sửa261; còn266); MT CHƯA.
+- test_runtime.py:84 WF3 CHƯA MT;113 SL.001 polling có MT106 + guard30s;183 SL.01 chờ HTTP trước cancel, CHƯA MT.
+- test_session.py:259 SL.005;271 SL.001 poll≤200vòng;272 SL.1 tạo tuổi draft trước promote; MT CHƯA trong các ca này (chỉ ca L22 khác có MT172). Giữ phép kiểm deadline không reset ở272, không nới sleep cơ học.
+- test_t4100_review.py:43/51/64 WF5; MT CÓ qua fixture.DraftDeadlineTests.asyncSetUp ở test_after_text_deadline.py:181 (cả engine và brain clock).
+- test_t570_entrypoint.py:44 WF2,54/60 WF3; MT CHƯA.
+- test_t570_full_schedule.py:162 SL.001 polling FixturePage.mic; MT CHƯA (chỉ chạy lịch opt-in, guard180s).
+- test_t570_pipeline.py:79 WF2; MT CHƯA.
+- test_t570_provider_policy.py:227 WF2; MT CHƯA.
+- test_t570_stop.py:42 WF2;75 threading finish.wait5;99 WF2; MT CHƯA. Dòng75 là guard thread thật, không deadline nghiệp vụ.
+- test_tts_request_metadata.py:52 WF5; MT CHƯA (SQLite reserve/deferred event).
+- test_vision_context.py:129 WF3; MT CHƯA (inherit SessionTests).
+
+Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout động của FakeProvider, các fixture có .001/.3s và10/inf; test_session dùng chung còn .08s. MT theo từng caller, không coi là hằng số guard cần nới. test_session.py:199/286/320/361/411 và test_memory_runtime.py:157/190/212/239/287 dùng FIXTURE_TIMEOUT_S=10, ngoài ngưỡng5s. asyncio.sleep(0) chỉ nhường scheduler nên tách khỏi chờ thời gian dương. Policy deadline_s/hedge_after_s là điều kiện nghiệp vụ, không tự động sửa theo census này.
+Đây là danh sách nguồn, không phải kết luận flake/runtime; không chạy test/GPU/API/adb. Mời frontend gom cùng lượt đang sửa observe114/probe261, ưu tiên barrier/event hoặc clock giả, giữ assertion.
+

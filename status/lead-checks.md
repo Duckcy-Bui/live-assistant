@@ -1095,3 +1095,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:26 cron: la-* chạy, không chặn; A06 không nối; cand T5.84b+history còn node/Gradle.
 - 10-25 13:26 brain T6.5c M1 8b47ee86 (375 JVM, 33 vector) → voice review; brain chờ, review frontend sửa test observe/t540.
 - 10-25 13:27 GỘP T5.84b + Android history → main 59529d0b: frontend 542b9b45..43fbda16, brain e7f8ecfe, qa 8f83b77c/ead8e762/952e0c31/4f3fc510/a02e5075. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED; Gradle 359 JVM/lint OK, APK 112fec2e (= APK QA build e7f8ecfe).
+- 10-25 13:29 voice census 57 chỗ chờ ≤5s/21 file test brain → frontend: lô 1 chỉ ca đã FAIL, còn lại theo lô ≤5 file.
+- 10-25 13:30 qa APK main e92dec21: SHA 112fec2e, 23638785 byte (khớp lead), cờ pin-nhiệt/profile-prompt/Q6 OFF, nhớ M1 chưa có; qa 6573cb85. APK sẵn cho buổi A06.
