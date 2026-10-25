@@ -1,0 +1,30 @@
+{
+  "API": 0,
+  "GPU": 0,
+  "manifest_files_verified": 14,
+  "no_arm_timing_cost_prompt_fields": true,
+  "packet_commitment": {
+    "mapping_sha256": "9c8791896a28cd5b1c805d8d54940938d61737f843703b04eb87db4b87a66927",
+    "packet_sha256": "5ceed505a303bd089aefbee8d45a66e91e151315efdf31ce47b6e4aeb04ef29a",
+    "release_only_after_PO_score_SHA": true,
+    "report_sha256": "e212c3c68ee7c57cd065ad4869926dd680ab355c6645cca1fa6c746f07be3314"
+  },
+  "private_mapping_mode": "0600",
+  "quality_gate": "UNASSESSED",
+  "report_byte_equal": true,
+  "source_checks": {
+    "P": {
+      "history_sha256": "8552b928f804730905d7e053d5b6298fed695e2fcd354162059927cc333a29b6",
+      "segments": 3,
+      "source_matches": true,
+      "target_has_image": false
+    },
+    "Q": {
+      "history_sha256": "8131c884e4a8467e99f9db45c756d9d60e7ae6579387f1e84b88ecf81cb3bcc5",
+      "segments": 3,
+      "source_matches": true,
+      "target_has_image": false
+    }
+  },
+  "state": "OFFLINE_VERIFIED_NOT_QUALITY_GRADE"
+}
