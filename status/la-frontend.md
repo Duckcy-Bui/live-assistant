@@ -378,3 +378,5 @@
 - 2026-10-25T08:45:01+07:00 — Xong docsQ6 a3986ef5823dfa2105453d04a7e926c2e22c6b82 trên la-android-cap-ghi-am-l63 từb0741b63; chỉ android/tools/cap-ghi-am.md,2links+1bash-n+diffcheckPASS. OwnerQ6ĐÃđồngý/L-63, laptop/0600/khônggửi/xóasauphântích/quá7ngày, giữcờdefaultoff/ACKarmed. Cây sạch, báo lead; khôngcode/build/adb/API/key/GPU.
 
 - 2026-10-25T08:52:21+07:00 — KHẨN sửa crash ICU GhiAmBaiCap.kt15 theo lead08:51; nhánh la-android-cap-icu-fix từ mainb3274bf3, escape literal đóngbrace, ràRegex toànapp, JVM+androidTest nhỏ và cleanbuild. Báo Main/A4cáp cũng nạp helper quaKenhCapWs; không adb/server/cờ mới.
+
+- 2026-10-25T08:54:51+07:00 — KHẨN ICUfix review-ready b600837102278eb246f1e5d410f8400440573602, APK846da84a67e06730062aa12d27eb1c27ddb4059c00683e2b16bbea2fd5278794,23504273byte; cleanbuild56s/311JVM0fail/lint0error9warning/testAPKđãbuild. ICUhost74 oldfail66305offset44/newPASS/23regexcompile. Gửilead+QA08:54 trước15phút, chờruntimelead; chưaadb/A06. Cây sạch;54a cũkhôngdùnglại đườngcáp.
