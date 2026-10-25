@@ -974,3 +974,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 10:04 watchdog: brain tìm test chậm/treo late_headers; A06 mất nối (GO A4 tự hết 11:04).
 - 10-25 10:05 cron: A06 mất nối; brain sửa fixture late_headers.
 - 10-25 10:15 cron: A06 mất nối; ứng viên Q7/Q8 (687c655) đang chạy CPU; QA: frame_hint chập chờn có sẵn trên main (39/40 dưới tải).
+- 10-25 10:18 main 0d0f7a53: L-63 runner Q7/Q8 (3343b45/e9d6bc5/5889e1d) + QA e0a34bb/540ed8d + tách lịch f603d76 (QA b31ecc7) + late_headers fixture 762d531 (brain 731/3 skip, tests 800, voice 643). frame_hint chập chờn có sẵn (QA đang sửa fixture).
