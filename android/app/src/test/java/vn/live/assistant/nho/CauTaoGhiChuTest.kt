@@ -10,6 +10,7 @@ class CauTaoGhiChuTest {
         assertEquals(CauTaoGhiChu.LOI_LUU,CauTaoGhiChu.loi("verify_failed","Chung",true))
         assertEquals(CauTaoGhiChu.DA_DOI,CauTaoGhiChu.loi("stale_epoch","Chung"))
         assertEquals(CauNho.CHAN,CauTaoGhiChu.loi("unsafe_content","Chung",true))
+        assertEquals(CauTaoGhiChu.LOI_LUU,CauTaoGhiChu.loi("confirmation_required","Chung",true))
     }
     @Test fun khoaTaoVaKhongDoiNguonHoiThoai() {
         assertEquals(CauTaoGhiChu.MASTER_TAT,CauTaoGhiChu.loi("master_disabled","Chung"))

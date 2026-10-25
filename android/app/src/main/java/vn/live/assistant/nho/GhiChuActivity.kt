@@ -92,7 +92,7 @@ private fun ManNho(activity: GhiChuActivity) {
             try { action() }
             catch (e: CancellationException) { throw e }
             catch (e: NoteError) {
-                if (!tao && baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
+                if (baoDangLam == CauNho.DANG_DOC && (!tao || banMoi == null)) docDanhSach = docDanhSach.loi()
                 if (e.code == "master_disabled") {
                     masterNow = false; edit = false
                     if (banMoi == null) draft = null
@@ -103,7 +103,7 @@ private fun ManNho(activity: GhiChuActivity) {
                     baoDangLam == CauNho.DANG_LUU)
             }
             catch (_: Exception) {
-                if (!tao && baoDangLam == CauNho.DANG_DOC) docDanhSach = docDanhSach.loi()
+                if (baoDangLam == CauNho.DANG_DOC && (!tao || banMoi == null)) docDanhSach = docDanhSach.loi()
                 if (tao) taoHopLe = false
                 message = if (tao) {
                     if (baoDangLam == CauTaoGhiChu.DANG_LUU) CauTaoGhiChu.LOI_LUU else CauTaoGhiChu.CHUA_KIEM
@@ -172,9 +172,11 @@ private fun ManNho(activity: GhiChuActivity) {
                     Text("${CauNho.NGUON}: ${CauTaoGhiChu.TU_GHI}")
                     SuaGhiChu(draft!!, !busy, tuGhi = true) { draft = it }
                     Button(enabled = !busy && taoHopLe && masterNow && rows.state.enabled, onClick = {
+                        val ban = banMoi ?: return@Button
+                        val content = draft ?: return@Button
                         dangKiemTao = true
                         chay {
-                            xacNhanLuu = withContext(Dispatchers.IO) { m.tao.xacNhan(banMoi!!, BanSuaGhiChu.noiDung(draft!!)) }
+                            xacNhanLuu = withContext(Dispatchers.IO) { m.tao.xacNhan(ban, BanSuaGhiChu.noiDung(content)) }
                         }
                     }) { Text(CauTaoGhiChu.LUU) }
                     OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(CauCaiDat.HUY) }
@@ -237,7 +239,9 @@ private fun ManNho(activity: GhiChuActivity) {
         title = { Text(CauTaoGhiChu.TIEU_DE_XAC_NHAN) },
         text = { Text(CauTaoGhiChu.noiDung(ten)) },
         confirmButton = { TextButton(enabled = !busy, onClick = {
-            val confirmed = xacNhanLuu!!; xacNhanLuu = null
+            if (busy) return@TextButton
+            val confirmed = xacNhanLuu ?: return@TextButton
+            xacNhanLuu = null
             chay(CauTaoGhiChu.DANG_LUU) {
                 try {
                     withContext(Dispatchers.IO) { m!!.tao.luu(confirmed) }

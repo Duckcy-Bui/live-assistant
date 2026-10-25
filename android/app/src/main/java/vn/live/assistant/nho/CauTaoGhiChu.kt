@@ -24,7 +24,8 @@ object CauTaoGhiChu {
         "stale_epoch", "stale_revision", "file_changed" -> DA_DOI
         "master_disabled" -> MASTER_TAT
         "profile_disabled" -> hoSoTat(ten)
-        "unsafe_content", "invalid_content", "invalid_title", "invalid_next_step", "content_too_large", "confirmation_required" -> CauNho.loi(code, ten, true)
+        "unsafe_content", "invalid_content", "invalid_title", "invalid_next_step", "content_too_large" -> CauNho.loi(code, ten, true)
+        "confirmation_required" -> LOI_LUU
         else -> if (dangGhi) LOI_LUU else CHUA_KIEM
     }
 }
