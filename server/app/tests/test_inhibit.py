@@ -1,7 +1,11 @@
 """T5.17 (L-34): chặn ngủ/khoá khi có phiên bật, bỏ chặn khi dừng/hết hạn. Lệnh giả, không đụng phiên GNOME thật."""
 import asyncio
 import sys
+import time
+from types import SimpleNamespace
+from unittest.mock import patch
 
+from server.app import ws
 from server.app.inhibit import Inhibitor, default_inhibit_cmd
 
 from .conftest import page, run_server
@@ -43,6 +47,9 @@ def test_inhibitor_bat_tat_nhieu_lan():
 
 
 def test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo():
+    # Chỉ clock của Hub giả; asyncio/Inhibitor vẫn dùng clock thật để chờ I/O.
+    now = [time.monotonic()]
+
     async def t(port, app):
         hub = app.state.hub
         async with page(port) as p:
@@ -60,13 +67,29 @@ def test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo():
         # mất kết nối: phiên vẫn bật (đang chờ nối lại) → vẫn chặn; hết session_ttl_s → bỏ chặn
         await wait_until(lambda: all(s.conn is None for s in hub.sessions.values()), why="chưa detach kết nối")
         assert hub.inhibitor.active
-        await wait_until(lambda: not hub.inhibitor.active, why="phiên hết TTL chưa nhả inhibitor")
+
+        async def gc_checkpoints():
+            # Chạy trên loop của server, không đổi session từ thread client.
+            session, = hub.sessions.values()
+            assert session.active and session.conn is None and session.detached_mono is not None
+            ttl = hub.cfg.session_ttl_s
+            session.detached_mono = now[0] - ttl / 2
+            await hub._gc()                         # tuổi 0,5 TTL: chưa được nhả
+            assert hub.sessions.get(session.id) is session and session.active
+            assert hub.inhibitor.active, "GC trước TTL phải giữ inhibitor"
+            now[0] += ttl
+            await hub._gc()                         # tuổi 1,5 TTL: phải hết hạn
+            assert session.id not in hub.sessions
+            assert not hub.inhibitor.active, "GC sau TTL phải nhả inhibitor"
+
+        await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(gc_checkpoints(), app.state.loop))
         assert not hub.inhibitor.active, "phiên hết hạn phải bỏ chặn"
         async with page(port) as p:
             await p.hello(session="stopped")           # trang mở lại nhưng chưa bấm Bắt đầu: không chặn
             assert not hub.inhibitor.active
-    with run_server(inhibit_cmd=GIA, session_ttl_s=1.0, health_poll_s=0.1) as (port, app):
-        run(t(port, app))
+    with patch.object(ws, "time", SimpleNamespace(monotonic=lambda: now[0])):
+        with run_server(inhibit_cmd=GIA, session_ttl_s=1.0, health_poll_s=0.1) as (port, app):
+            run(t(port, app))
 
 
 def test_keep_awake_bao_trang_chi_khi_da_xac_nhan():
