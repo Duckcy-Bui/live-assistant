@@ -1,5 +1,7 @@
 """Danh tính TTS/bucket chỉ dùng SQLite tạm, không gọi voice/HTTP."""
 import asyncio
+# Watchdog fixture cho Event/task/SQLite dưới tải; không phải hạn nghiệp vụ.
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -49,7 +51,7 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
         deferred=asyncio.Event()
         task=asyncio.create_task(gate.reserve_hedge('hedge',10,on_deferred=deferred.set))
         try:
-            await asyncio.wait_for(deferred.wait(),5)
+            await asyncio.wait_for(deferred.wait(),FIXTURE_TIMEOUT_S)
             self.assertNotIn('hedge',self.ledger.snapshot()['requests'])
             gate.promote()
             self.assertTrue(await task)

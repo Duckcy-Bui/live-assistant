@@ -1,0 +1,36 @@
+{
+  "base": "e0d76c9942ad1e8c1f25e2fe49ff82fb2fc604bd",
+  "time": "2026-10-25T13:57:12+07:00",
+  "changed_test_files": [
+    "server/brain/test_finish_reason.py",
+    "server/brain/test_observe_cursor.py",
+    "server/brain/test_t4100_review.py",
+    "server/brain/test_t570_stop.py",
+    "server/brain/test_tts_request_metadata.py"
+  ],
+  "assertions_preserved": 108,
+  "changed_watchdog_sites": 13,
+  "production_changed": false,
+  "source_sha256": {
+    "server/brain/test_finish_reason.py": "931f2653d345aa0aeabbe89aa5038b7e6bd9b616201ddb595f29cce28594f3e8",
+    "server/brain/test_observe_cursor.py": "f93b3d2266ce7dafd49b49d12347e35ca6b5bcb3391bfd9d4ec90eccab99bc7e",
+    "server/brain/test_t4100_review.py": "f0e505325340913937e496b1f8a40c8231a589383fe24bf4128c4dc9a215a8f1",
+    "server/brain/test_t570_stop.py": "5e4da15184ba8aeeff7ebc24efbe83a2613cf1897586e07807c1f9f2cd25e8ed",
+    "server/brain/test_tts_request_metadata.py": "3bbea50236c53d08485b15c18089ce9165b3e4bbd9df962074a17fb3feeb3d65",
+    "server/brain/reviews/check_waits_lot3.py": "43eefc754ce0062d1fd60a400d7a99f1d60c1393d02e0685098e4f6ea5195ee4"
+  },
+  "artifacts": {
+    "focused-audit.json": "c0ef692cbac90c44ce184158c7c891eeca670b2c80572e1e8cfddab48b08473f",
+    "focused-junit.xml.gz": "df7f2ff645b6f66fdb8a2929ee9e145dc82be211b8589e5e2f12681fa19376cb",
+    "focused.log.gz": "621f777cc6f395ef1782e26d00cff52f93854f126dec2d7771d5d4cefe158f7f",
+    "load-audit.json": "0bd9ecaaf8e1b57fbbb2633e66eabd03efc16878d532a2d1c1b0bb89a1f395a9",
+    "load-controller.json": "e9f32122bcb712e9e5742d98bb21f96d9c771fb272a53fe792e3ab9f2d2dacc4",
+    "load-junit.xml.gz": "2612b6c9b2f92bf422d04e4c1782140bacd79ebb5730217d3c2d4b5baf988822",
+    "load.log.gz": "9e502a4893b1a0ae37cdc830f0922da439f7d36052ccc98e661245eb55fbc88f",
+    "normal-audit.json": "e22e0288367eb78530bca0195473def0c5b8c7118422485719fe4f9d2bb04102",
+    "normal-junit.xml.gz": "4caba3c1f8f25fa4b54c3d8157316737db352f3cb2c9c9263fecfd52a525e4ac",
+    "normal.log.gz": "22de1633e15b030116e6db0dccfa4776ac27a4a56d1842ddaf30690e4523fb11",
+    "run_load.py": "dff068b728396ec4e5cfa50b8ad930227e39cc0ea0aea2bd0d9a8ac358d7b190",
+    "source-probe.json": "4e3c84febad5edcfab24663a921147a8b777b8337a78b19e4c9f01cb4368fac7"
+  }
+}

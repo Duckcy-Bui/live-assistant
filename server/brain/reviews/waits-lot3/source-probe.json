@@ -1,0 +1,105 @@
+{
+  "source": [
+    {
+      "file": "server/brain/test_finish_reason.py",
+      "assertions_unchanged": 18,
+      "watchdogs": [
+        {
+          "line": 65,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        },
+        {
+          "line": 71,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        },
+        {
+          "line": 84,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        },
+        {
+          "line": 70,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        }
+      ]
+    },
+    {
+      "file": "server/brain/test_t4100_review.py",
+      "assertions_unchanged": 11,
+      "watchdogs": [
+        {
+          "line": 45,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        },
+        {
+          "line": 53,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        },
+        {
+          "line": 66,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        }
+      ]
+    },
+    {
+      "file": "server/brain/test_observe_cursor.py",
+      "assertions_unchanged": 34,
+      "watchdogs": [
+        {
+          "line": 38,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 1
+        }
+      ]
+    },
+    {
+      "file": "server/brain/test_tts_request_metadata.py",
+      "assertions_unchanged": 29,
+      "watchdogs": [
+        {
+          "line": 54,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 5
+        }
+      ]
+    },
+    {
+      "file": "server/brain/test_t570_stop.py",
+      "assertions_unchanged": 16,
+      "watchdogs": [
+        {
+          "line": 44,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 2
+        },
+        {
+          "line": 101,
+          "call": "asyncio.wait_for",
+          "old_guard_s": 2
+        },
+        {
+          "line": 77,
+          "call": "finish.wait",
+          "old_guard_s": 5
+        },
+        {
+          "line": 103,
+          "call": "asyncio.to_thread",
+          "old_guard_s": 2
+        }
+      ]
+    }
+  ],
+  "dynamic": [
+    "provider_entered_barrier_precedes_frame_mutation",
+    "missing_event_still_fails_fixture_watchdog"
+  ],
+  "blocked_attempts": [],
+  "scope": "in-process audit; git child only source read"
+}

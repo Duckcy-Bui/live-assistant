@@ -1,5 +1,7 @@
 """T5.86: controller thật, provider/ảnh giả; metadata phải bám đúng ảnh LLM."""
 import asyncio
+# Watchdog fixture cho Event/task/SQLite dưới tải; không phải hạn nghiệp vụ.
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 from types import SimpleNamespace
 import unittest
 
@@ -33,7 +35,7 @@ class CursorFrameTests(unittest.IsolatedAsyncioTestCase):
         self.provider.answer = fixtures.SPEAK
         self.provider.wait = asyncio.Event()
         await self.candidate()
-        await asyncio.wait_for(self.provider.entered.wait(), 1)
+        await asyncio.wait_for(self.provider.entered.wait(), FIXTURE_TIMEOUT_S)
         self.clock.advance(advance)
         self.ctx.frame = SimpleNamespace(jpeg=jpeg, observe=dict(self.meta) if meta is None else meta,
             last_confirmed_mono=self.clock.mono()-(3 if stale else 0), diff_bp=1, seq=8, epoch=epoch)

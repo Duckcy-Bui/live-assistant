@@ -1,5 +1,7 @@
 """Review offline T4.100: brain + SpeechStream thật, engine đang xếp hàng giả."""
 import asyncio
+# Watchdog fixture cho Event/task/SQLite dưới tải; không phải hạn nghiệp vụ.
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 import unittest
 from server.brain import test_after_text_deadline as fixture
 from server.voice.speaker import SpeechStream
@@ -40,7 +42,7 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
     async def queued_draft(self):
         p=await self.start_draft()
         self.brain.draft.speech.feed('Câu đủ dài để bắt đầu tổng hợp giọng nói đang xếp hàng.')
-        await asyncio.wait_for(self.queued.entered.wait(),5)
+        await asyncio.wait_for(self.queued.entered.wait(),FIXTURE_TIMEOUT_S)
         return p
     async def test_queue_30_does_not_extend_brain_final_12(self):
         p=await self.queued_draft();await self.promote(p,4)
@@ -48,7 +50,7 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
         await self.step(15.9)
         self.assertFalse(self.queued.closed.is_set())
         await self.step(16.01)
-        await asyncio.wait_for(watch,5)
+        await asyncio.wait_for(watch,FIXTURE_TIMEOUT_S)
         self.assertTrue(self.queued.closed.is_set())
         result=await d.speech.done()
         self.assertEqual(result.reason,'final_audio_timeout')
@@ -61,7 +63,7 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
     async def test_stop_closes_queued_tts_without_waiting_queue_cap(self):
         p=await self.queued_draft();await self.promote(p,4)
         d=self.brain.draft
-        await asyncio.wait_for(self.brain.on_client({'type':'session_stop'}),5)
+        await asyncio.wait_for(self.brain.on_client({'type':'session_stop'}),FIXTURE_TIMEOUT_S)
         self.assertTrue(self.queued.closed.is_set())
         self.assertEqual((await d.speech.done()).reason,'user_stop')
         self.assertFalse(self.audio)

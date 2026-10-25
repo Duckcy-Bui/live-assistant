@@ -1,5 +1,7 @@
 """Pipe và process giả: không spawn, không GPU/key/API/listener thật."""
 import asyncio
+# Watchdog fixture cho Event/task/SQLite dưới tải; không phải hạn nghiệp vụ.
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 import json
 import os
 from pathlib import Path
@@ -39,7 +41,7 @@ class StopTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(await gate.reserve('new-paid',1))
                 self.assertFalse(await gate.reserve('new-free',0))
                 with self.assertRaisesRegex(ValueError,'parent_stop_requested'):stop.require()
-                await asyncio.wait_for(watcher,2)
+                await asyncio.wait_for(watcher,FIXTURE_TIMEOUT_S)
                 self.assertTrue(stopped.is_set())
                 self.assertEqual(budget.reason,'parent_stop_requested')
                 gate.settle('already-sent',7,'estimated')
@@ -72,7 +74,7 @@ class StopTests(unittest.IsolatedAsyncioTestCase):
                     try:
                         self.assertEqual(os.read(read,1),b'')
                         eof.set()
-                        if not finish.wait(5):raise AssertionError('test did not release child')
+                        if not finish.wait(FIXTURE_TIMEOUT_S):raise AssertionError('test did not release child')
                         process.returncode=2;return 2
                     finally:os.close(read)
                 process.wait=wait
@@ -96,9 +98,9 @@ class StopTests(unittest.IsolatedAsyncioTestCase):
                     process_factory=spawn,environment_factory=lambda:env,usage_transport=httpx.MockTransport(
                         lambda request: self.fail('usage after cancel'))))
                 try:
-                    await asyncio.wait_for(started.wait(),2)
+                    await asyncio.wait_for(started.wait(),FIXTURE_TIMEOUT_S)
                     task.cancel()
-                    self.assertTrue(await asyncio.to_thread(eof.wait,2))
+                    self.assertTrue(await asyncio.to_thread(eof.wait,FIXTURE_TIMEOUT_S))
                     self.assertFalse(task.done())
                     self.assertNotIn('after_abnormal_exit',calls)
                     finish.set()

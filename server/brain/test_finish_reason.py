@@ -1,5 +1,7 @@
 """T5.81 metadata; EOF/settlement and output remain independent of finish reason."""
 import asyncio,json,tempfile,unittest
+# Watchdog fixture cho Event/task/SQLite dưới tải; không phải hạn nghiệp vụ.
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 from pathlib import Path
 import httpx
 from server.brain.providers import parse_stream,termination_reason
@@ -60,13 +62,13 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
      task.cancel();await asyncio.gather(task,return_exceptions=True)
     body.send({'type':'message_delta','delta':{'stop_reason':reason},'usage':{'output_tokens':240}})
     # Barrier: provider reason+usage consumed but physical EOF is still withheld.
-    await asyncio.wait_for(consumed.wait(),5)
+    await asyncio.wait_for(consumed.wait(),FIXTURE_TIMEOUT_S)
     self.assertFalse(any(e['type']=='attempt_end' for e in events))
     self.assertGreater(sum(v['vnd'] for v in ledger.snapshot()['requests'].values() if v['status']=='reserved'),0)
     body.send({'type':'message_delta','usage':{'output_tokens':241}})
     body.send({'type':'message_stop'});body.queue.put_nowait(None)
-    if not cancel:await asyncio.wait_for(task,5)
-    await asyncio.wait_for(engine.wait_drained(),5)
+    if not cancel:await asyncio.wait_for(task,FIXTURE_TIMEOUT_S)
+    await asyncio.wait_for(engine.wait_drained(),FIXTURE_TIMEOUT_S)
     ends=[e for e in events if e['type']=='attempt_end'];self.assertEqual(len(ends),1)
     self.assertEqual(ends[0]['stop_reason'],reason);self.assertIsNone(ends[0]['finish_reason'])
     self.assertEqual(ends[0]['usage']['output_tokens'],241)
@@ -79,7 +81,7 @@ class EngineTests(unittest.IsolatedAsyncioTestCase):
     body.queue.put_nowait(None)
     if not task.done():task.cancel()
     await asyncio.gather(task,return_exceptions=True)
-    await asyncio.wait_for(engine.wait_drained(),5)
+    await asyncio.wait_for(engine.wait_drained(),FIXTURE_TIMEOUT_S)
     await engine.aclose();await client.aclose()
  async def test_max_tokens_is_metadata_not_eof_or_text_repair(self):await self.check_stream('max_tokens')
  async def test_cancelled_delivery_records_late_reason_and_usage(self):await self.check_stream('end_turn',True)
