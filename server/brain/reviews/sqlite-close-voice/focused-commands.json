@@ -1,0 +1,40 @@
+{
+  "base": "62d1e604bf96fe3eb63feacbde53e560402e03a2",
+  "source_revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+  "regression_before_fix": {
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/brain/test_sqlite_connection_lifetime.py",
+      "--junitxml=server/brain/reviews/sqlite-close-voice/baseline.xml"
+    ],
+    "failed": 10,
+    "passed": 2,
+    "seconds": 14.41,
+    "note": "Chỉ thêm test mới, hai file sản phẩm còn nguyên nền; giữ log và JUnit đỏ. Shell in tail sau pytest, không dùng exit shell làm verdict pytest."
+  },
+  "focused_after_fix": {
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "server/brain/test_sqlite_connection_lifetime.py",
+      "server/brain/test_observe_budget.py",
+      "--junitxml=server/brain/reviews/sqlite-close-voice/focused.xml"
+    ],
+    "passed": 23,
+    "failed": 0,
+    "seconds": 7.47
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

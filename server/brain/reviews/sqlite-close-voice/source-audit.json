@@ -1,0 +1,324 @@
+{
+  "base": "62d1e604bf96fe3eb63feacbde53e560402e03a2",
+  "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+  "normalization": {
+    "server/brain/t540_guards.py": {
+      "closing_imports": 1,
+      "closing_wrappers": 1,
+      "entire_remaining_ast_unchanged": true
+    },
+    "server/brain/t570_entrypoint.py": {
+      "closing_imports": 1,
+      "closing_wrappers": 1,
+      "entire_remaining_ast_unchanged": true
+    }
+  },
+  "sqlite_inventory": [
+    {
+      "file": "server/brain/ledger.py",
+      "line": 47,
+      "call": "sqlite3.connect(self.path, timeout=5)"
+    },
+    {
+      "file": "server/brain/recost_cancelled.py",
+      "line": 72,
+      "call": "sqlite3.connect(args.ledger.resolve().as_uri() + '?mode=ro', uri=True)"
+    },
+    {
+      "file": "server/brain/t540_guards.py",
+      "line": 25,
+      "call": "sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True)"
+    },
+    {
+      "file": "server/brain/t570_entrypoint.py",
+      "line": 57,
+      "call": "sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True)"
+    }
+  ],
+  "unchanged_non_test_files": [
+    {
+      "file": "server/brain/__init__.py",
+      "sha256": "d0f7d8e7eead3b9ff97d0d8337caa9f07a8c09a0568211b39461149e68dc0877"
+    },
+    {
+      "file": "server/brain/analyze_t566.py",
+      "sha256": "86e9378181586899e539abb1a7051b896050fef406339ef416760ad2bb0a734e"
+    },
+    {
+      "file": "server/brain/android_vector_oracle.py",
+      "sha256": "c39e8612f81600e234b9f74ba35537dd9d6d20ba55c7e3b2e1b338ec66e759fa"
+    },
+    {
+      "file": "server/brain/app_adapter.py",
+      "sha256": "a02ce284f543fc679c9750dc2a3d6d2e014590ed52dbd347d22f96555211d8f8"
+    },
+    {
+      "file": "server/brain/async_provider.py",
+      "sha256": "abdbaf52ff6bcbe426e800f409b2c82ef1456d7448d172aaea8294e2519c3c9b"
+    },
+    {
+      "file": "server/brain/audit_no_header.py",
+      "sha256": "af6698ab84a5463404e4f29d867f28d6d362b32f7e74402932469ce15538c166"
+    },
+    {
+      "file": "server/brain/bench.py",
+      "sha256": "267b0551896792bf30b4f0fa29dba8a68f830a1462ac03fc417848e7b8bc62cf"
+    },
+    {
+      "file": "server/brain/bench_distribution.py",
+      "sha256": "56aa02775096f2a58e8abc0d1e106d71e91bdad960c407c269155ad8d8df96c1"
+    },
+    {
+      "file": "server/brain/bench_t478.py",
+      "sha256": "d0f81a23a2e12a7232867abd5fb94d71000d24fa9098d12180cd532229f1cf75"
+    },
+    {
+      "file": "server/brain/check_t563_offline.py",
+      "sha256": "76bc33220530891f37b15a3f6ec54a8c18e0812cf84bac8020d206102ac24333"
+    },
+    {
+      "file": "server/brain/command_runtime.py",
+      "sha256": "66fb719d3b3c965887f8fd286857ce678bb377307a93fd55e5393a6b6c2d18c0"
+    },
+    {
+      "file": "server/brain/commands.py",
+      "sha256": "c4ac3d27fb5d3104b7172f1d85336000377fe71142f7913387c578f9d7427314"
+    },
+    {
+      "file": "server/brain/config.py",
+      "sha256": "ca000454150f3340fd4ff87624e540282d987d1266a9b0428bff1e029389ad06"
+    },
+    {
+      "file": "server/brain/conftest.py",
+      "sha256": "a06e50a5fb1f48da8ef426952f16233a8d7446187b14c22f42bb78caf7db6560"
+    },
+    {
+      "file": "server/brain/cost_tracker.py",
+      "sha256": "83d2a025444df332a4578a4c0460184ea4752400172ce20a9fe729fe5ae29673"
+    },
+    {
+      "file": "server/brain/costs.py",
+      "sha256": "7a5ce3ba8e6f09561be4c55014e696dfb5d4bfa04a561a0f9e49cbbdcea8725c"
+    },
+    {
+      "file": "server/brain/credentials.py",
+      "sha256": "cebb9762f17a3c095e354c11a85407f2fca9a20c32def481523e821102889f55"
+    },
+    {
+      "file": "server/brain/drain_summary.py",
+      "sha256": "ef69f25adc80a67e67fe6d5bc04af66cb92b5fee377bc75b3523951663994780"
+    },
+    {
+      "file": "server/brain/engine.py",
+      "sha256": "cf61a9913924e5f2813b0a88218125968c4ece6ade56b898055463a55f3ec31d"
+    },
+    {
+      "file": "server/brain/export_android_vectors.py",
+      "sha256": "80974f652f4d4a0e244e4305b3b936f81468a22425db3565955055fd2d847e62"
+    },
+    {
+      "file": "server/brain/fallback.py",
+      "sha256": "4b119a668549c1e4fd450692f26f1f0a32a04e0af9c316a04acea0caec462186"
+    },
+    {
+      "file": "server/brain/ledger.py",
+      "sha256": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651"
+    },
+    {
+      "file": "server/brain/memory.py",
+      "sha256": "788d76baf2e8d584c2ac61695f8c07ded889b370f5aea71206ebec184ddb42b0"
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "sha256": "0fe0f0593edecd7af4e2e9d7af493ff0c80e7c1b3d8a6811f2dc1548ee974f37"
+    },
+    {
+      "file": "server/brain/memory_policy.py",
+      "sha256": "dde31cfcde218ec56917b6c14dcd7824750551c844766048dc4fa846dfd81a21"
+    },
+    {
+      "file": "server/brain/memory_schema.py",
+      "sha256": "95637192113fdb6ad7820c71d3fa2026057326ee7ea41e6acf6d161013042b26"
+    },
+    {
+      "file": "server/brain/memory_store.py",
+      "sha256": "a485ee474f7f15a790ee497e429ea8ac1cb90b88e40df15ec9472036d1aae77e"
+    },
+    {
+      "file": "server/brain/metrics.py",
+      "sha256": "48091d31607aebfad72e444c47e43bd3412247def1c1df4402a0b15d9eed6cf5"
+    },
+    {
+      "file": "server/brain/model_catalog.py",
+      "sha256": "0540b70cb21157e52572ea0d7ae988e07cea3a1b2d2928856cd634e12fab5cf8"
+    },
+    {
+      "file": "server/brain/observe.py",
+      "sha256": "4c8eb82f1c971cf75474f8bf4d6a8a68af4db95d0dad05c53350cef8c55c7683"
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "sha256": "d398002c01f6945efcbc9d6d907f8d4a2da9c56147c3c79d8e7aef651a56e201"
+    },
+    {
+      "file": "server/brain/observe_policy.py",
+      "sha256": "bd5ecc5630a2712ea62cd19001c55111b302d18bb0c9b889c15500452bcf3d92"
+    },
+    {
+      "file": "server/brain/observe_prompt.py",
+      "sha256": "7650d650abaa6dc63d693b3440a19e1cfdfadac101573158996dd49f569ffd67"
+    },
+    {
+      "file": "server/brain/probe_t460.py",
+      "sha256": "5d09c8fc95ce057d75d8b8af7d78e24ac677184b9254ef5c342a694105e3fc04"
+    },
+    {
+      "file": "server/brain/probe_t540.py",
+      "sha256": "6034819f0ddf3b426fde43163d1f2aa6bf1c9a875df83b908443c503642718bf"
+    },
+    {
+      "file": "server/brain/profiles.py",
+      "sha256": "dc52dd0d371b9eb0569c8da94bc77a55adcdb2c583a11e50dd4bbfb31ea90060"
+    },
+    {
+      "file": "server/brain/providers.py",
+      "sha256": "ab68ead8fe335566e86a689abf59645a473b87f7cea5596227070766e09972fc"
+    },
+    {
+      "file": "server/brain/recost_cancelled.py",
+      "sha256": "67206f28e5a2b11d98f9557d66f83c7f9a54b6a98173b1bea0187f090dc1e39d"
+    },
+    {
+      "file": "server/brain/recost_h.py",
+      "sha256": "326217c84ddf23f870414f264e6e4ba89d1922957cb66afe0ffa34be1a4af71f"
+    },
+    {
+      "file": "server/brain/request_policy.py",
+      "sha256": "8ab6af966cbfc5f9e6203a85d9df2ced51e53f49142c8f3199e1b026fa24642d"
+    },
+    {
+      "file": "server/brain/runner_t570.py",
+      "sha256": "0e762fcae350b8894d20d4c4d3b9aa2eafedc1952970e859e2a05db7ba2e7dd4"
+    },
+    {
+      "file": "server/brain/runtime.py",
+      "sha256": "b80f828f7c2662c080917459b780d7dfbd35c540c1e57ebe49471df1bb8fc3eb"
+    },
+    {
+      "file": "server/brain/session.py",
+      "sha256": "1cae5b302f83f608be00d24bd10b7e2a05c2dd68ea9c8961c0ff5ac494434e53"
+    },
+    {
+      "file": "server/brain/smoke_runtime.py",
+      "sha256": "abd17363f7220d9b9cc96a49199163aa4e3f85f045dec7e0e2551eaf54a54aba"
+    },
+    {
+      "file": "server/brain/stt_metadata.py",
+      "sha256": "6afa884ecd0610ac342615cfd9c484f44a22de0e0da043378bc7efe454c64565"
+    },
+    {
+      "file": "server/brain/t540_approval.py",
+      "sha256": "b96d1057640bd7ef1d5e3bc597d00aeaffbea654e54927ab7fe04b45ca3a6657"
+    },
+    {
+      "file": "server/brain/t540_pricing.py",
+      "sha256": "356e46c0d5ad8ff66c5df1a414da17820d044e0972967ab41cf3aac6301808a7"
+    },
+    {
+      "file": "server/brain/t570_analysis.py",
+      "sha256": "03b3d2a2e5b691afe4de186c104f9391dbeec976d17e90435bb30a07e5d9ae0f"
+    },
+    {
+      "file": "server/brain/t570_approval.py",
+      "sha256": "398b2a7675fcc2103e2c5d66c3f18af916e490bc55505b00567d08a772dfd630"
+    },
+    {
+      "file": "server/brain/t570_binding.py",
+      "sha256": "78dc934443a3fb78bc4af2f67840acc0ced3e166b0c6dec3a92e7cbf551995d9"
+    },
+    {
+      "file": "server/brain/t570_budget.py",
+      "sha256": "ed11ce391906a24addd9bcdcb5b6410ef2e3598bfb63944e8a655367f1887bb8"
+    },
+    {
+      "file": "server/brain/t570_cli.py",
+      "sha256": "eb4329c523a317bea1e1078f3a3eb723a67475dfb92fd27c4ac11a08ad0577a8"
+    },
+    {
+      "file": "server/brain/t570_controller.py",
+      "sha256": "e3c8dd97f02b9785af3c1d4b25975f996555b135d9dc1cfd4cf917d1e4571b69"
+    },
+    {
+      "file": "server/brain/t570_environment.py",
+      "sha256": "70a87be523deb18b3d889c6e398215f52e1d0292dd5fc90a1f51373732778f32"
+    },
+    {
+      "file": "server/brain/t570_finalize.py",
+      "sha256": "8a9ab6330efd16deff0aec8beaae58906099ba0e707317edccce686c894f2b45"
+    },
+    {
+      "file": "server/brain/t570_parent.py",
+      "sha256": "091a2fde63e99e0450c2d807eb1d1293b61c34a465879ff83286881fcd53e655"
+    },
+    {
+      "file": "server/brain/t570_plan.py",
+      "sha256": "d80e900cb77810df5ae2edbbdc44ee71440151057280771859923478498bb75b"
+    },
+    {
+      "file": "server/brain/t570_preflight.py",
+      "sha256": "51e78295efb5610560a6543c4a92d1f6cc0bb93fa05927315b46724e39c7f463"
+    },
+    {
+      "file": "server/brain/t570_pricing.py",
+      "sha256": "c97eedb4acd68f54e34564ee40f71415e22ea825b1289b67b5aca50cc3b02d6c"
+    },
+    {
+      "file": "server/brain/t570_provider_policy.py",
+      "sha256": "31c3bc4ca2dbd91e1b236d477037078e80d12baaab3cd07a708a15cefd251024"
+    },
+    {
+      "file": "server/brain/t570_readiness.py",
+      "sha256": "2ea48c328601497175e8ad392f679ab1e0063d822379fb926531f9257d0ca90e"
+    },
+    {
+      "file": "server/brain/t570_slot.py",
+      "sha256": "833f20c705139dacca58af52be5b0c2820a91c57e6cb6a228ec891b8501a14ba"
+    },
+    {
+      "file": "server/brain/t570_startup.py",
+      "sha256": "f78c11974161d535955af268cd44834b950ddea3f61fc7bf041702ce2eeb5907"
+    },
+    {
+      "file": "server/brain/t570_stop.py",
+      "sha256": "f532300699f880ae4bcc2b90a1bbfb7f2da131d33bd17b6a9b34211bed58910e"
+    },
+    {
+      "file": "server/brain/t570_study.py",
+      "sha256": "1469a546b519bddf10358b19db611e63788e1a3f1dfe5f3f401351bf72bedb39"
+    },
+    {
+      "file": "server/brain/t570_tts_guard.py",
+      "sha256": "87201ec8e08dde8bca21083ebecec1f3273c62e39e9452804586325dc744baf3"
+    },
+    {
+      "file": "server/brain/t570_usage.py",
+      "sha256": "95b84119d34808217cdccba2e1d2e6063459411786e07b861bd34d6ac66aca54"
+    },
+    {
+      "file": "server/brain/t581_analysis.py",
+      "sha256": "92ea31aaf0ff10686b88838fcacd69b2dd6454fc82afa1480abec35301b1fcae"
+    },
+    {
+      "file": "server/brain/t581_candidate.py",
+      "sha256": "80e96d5f8e2c262c079241c6f0ee03691d06374d34e5b063bf70547db1c053e8"
+    },
+    {
+      "file": "server/brain/testing_timers.py",
+      "sha256": "277315717622c078cb7ce36d56e48c62143ce24b79c582be58cb03acc17bdf2d"
+    },
+    {
+      "file": "server/brain/usage_estimation.py",
+      "sha256": "3a8f785920153e0728d6c766c91f3003044f10a01ffe1b7b493a4c24de5bf316"
+    }
+  ]
+}

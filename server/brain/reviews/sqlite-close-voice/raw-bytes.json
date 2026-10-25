@@ -1,0 +1,66 @@
+{
+  "baseline.txt": {
+    "sha256": "7cf5fd2125a533611afaebd4c476de750940318e76ce663db3eda54873ebd518",
+    "size": 17178
+  },
+  "baseline.xml": {
+    "sha256": "5567068e64e2560af0ffdf9d1d49f78189f650d01046b3529c141fdf9ada0a6e",
+    "size": 19552
+  },
+  "focused.txt": {
+    "sha256": "4037ed43263a06e68db58bd6fde82ef842897592ea90260aed7b34a727e73300",
+    "size": 99
+  },
+  "focused.xml": {
+    "sha256": "3df867be71e5718f97d04b79b0a604192f52259b77fd1a5418c8838498c9e67f",
+    "size": 3645
+  },
+  "full/android-tools.txt": {
+    "sha256": "bf0356ca747488ca80188036b7fa52b2b2bf6be332e712bb73fa50d0e42d2cd1",
+    "size": 433
+  },
+  "full/android-tools.xml": {
+    "sha256": "66bb68551a960081d62bd810fd8a6f605d5f45990a5da12bf2dadf380bb58cde",
+    "size": 37028
+  },
+  "full/app.txt": {
+    "sha256": "0ecee5cd792b6b1f8b1538bd9b2009d6e7c838f61edf2841f6f54d3813fdcb97",
+    "size": 447
+  },
+  "full/app.xml": {
+    "sha256": "368b7d79068c514916894034f51929c85a01e992ce365ae9a1e95e42e27a9fe2",
+    "size": 8453064
+  },
+  "full/brain.txt": {
+    "sha256": "acdefaaf14cdae711a39ff590171950295a04a5e9f788cc057d6b060547d4bba",
+    "size": 1184
+  },
+  "full/brain.xml": {
+    "sha256": "e0b0cd1d01440c8a175fb67973a7944ff612d5f5ee19736e48f4e7131c9622c0",
+    "size": 116030
+  },
+  "full/ops.txt": {
+    "sha256": "fce6ac31ef6114612a1cbeaa295b2d7c24369f935e5de474f5a2e833e80be27f",
+    "size": 348
+  },
+  "full/ops.xml": {
+    "sha256": "ab022922b24da2d628379149423b655b58245d20145b96b86b468a307a2dad6b",
+    "size": 13847
+  },
+  "full/tests.txt": {
+    "sha256": "e64ff0e1595fcc77ecd29f1590350d71c576b20c077b271cfb7fe2d4d7a1e65f",
+    "size": 1176
+  },
+  "full/tests.xml": {
+    "sha256": "b64c43763f223a2d151d4d8fe4bfc34950c5fadeccb70e8f130fdf181a51f581",
+    "size": 178691
+  },
+  "full/voice.txt": {
+    "sha256": "d27c442109e9d7a4a4f419c724abeda9c4ba9807200e2fe3f4287f0bdb8dedd0",
+    "size": 1023
+  },
+  "full/voice.xml": {
+    "sha256": "38dc7776f8ad026358a84a0c4fbf84b72cc31cc0e46c512dfb839b6cafb3ee79",
+    "size": 173012
+  }
+}

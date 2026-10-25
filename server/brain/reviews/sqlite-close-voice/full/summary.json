@@ -1,0 +1,150 @@
+[
+  {
+    "suite": "brain",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/brain",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/brain.xml"
+    ],
+    "started": "2026-10-25T14:32:21+07:00",
+    "exit_code": 0,
+    "seconds": 155.14,
+    "summary": [
+      "799 passed, 4 skipped, 3194 subtests passed in 154.57s (0:02:34)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 154.761, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "app",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/app/tests",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/app.xml"
+    ],
+    "started": "2026-10-25T14:34:56+07:00",
+    "exit_code": 0,
+    "seconds": 68.785,
+    "summary": [
+      "191 passed in 68.11s (0:01:08)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 68.481, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "voice",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "server/voice",
+      "-m",
+      "not gpu",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/voice.xml"
+    ],
+    "started": "2026-10-25T14:36:05+07:00",
+    "exit_code": 0,
+    "seconds": 139.338,
+    "summary": [
+      "670 passed, 4 deselected in 138.72s (0:02:18)",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 138.962, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "tests",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "-c",
+      "tests/pytest.ini",
+      "tests",
+      "-m",
+      "not gpu and not live_api",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/tests.xml"
+    ],
+    "started": "2026-10-25T14:38:24+07:00",
+    "exit_code": 0,
+    "seconds": 38.038,
+    "summary": [
+      "800 passed, 81 subtests passed in 37.58s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 37.731, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "ops",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "ops",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/ops.xml"
+    ],
+    "started": "2026-10-25T14:39:02+07:00",
+    "exit_code": 0,
+    "seconds": 0.565,
+    "summary": [
+      "105 passed, 27 subtests passed in 0.30s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.388, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  },
+  {
+    "suite": "android-tools",
+    "revision": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite_close_voice_cpu.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "faulthandler_timeout=120",
+      "android/tools",
+      "--junitxml",
+      "/home/duckcy/work/live-assistant/.worktrees/la-voice-sqlite-close/server/brain/reviews/sqlite-close-voice/full/android-tools.xml"
+    ],
+    "started": "2026-10-25T14:39:03+07:00",
+    "exit_code": 0,
+    "seconds": 5.577,
+    "summary": [
+      "150 passed, 22 subtests passed in 5.30s",
+      "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 5.388, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+    ]
+  }
+]
