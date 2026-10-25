@@ -1143,3 +1143,4 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:41 po M3 chữ ĐÚNG nhưng SAI E-01 hiển thị (f27bc896) → frontend sửa; báo qa. voice closing() xong 4745fda9+6aec0a76 (6 bộ thường xanh), chờ frontend review.
 - 10-25 14:42 frontend review closing() ĐẠT 7392add9+052f9f36. Hàng gộp: lô 5 (chạy) → closing() → M2+VN (chờ voice) → M3 (chờ E-01 + qa).
 - 10-25 14:45 cron: voice review M2 VN, frontend E-01, qa M3, brain chờ lô 5, po chờ; A06 không nối; cand lô 5 chạy.
+- 10-25 14:46 GỘP lô 5 test brain → main 17a7ea40: brain 91a55f08+3326411f, qa ddc80751. 6 bộ (load 4,43→4,27): brain 787/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED. Census test brain 21 file xong lô 1–5. qa M3 ĐẠT 04780f73 (E-01 mở).
