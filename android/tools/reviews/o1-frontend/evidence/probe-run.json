@@ -1,0 +1,27 @@
+{
+  "phase": "probe",
+  "load_start": [
+    1.955078125,
+    3.306640625,
+    2.81591796875
+  ],
+  "start": "2026-10-25T17:21:08.548586+07:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.brain.observe.FrontendO1Probe"
+  ],
+  "state": "COMPLETED",
+  "returncode": 0,
+  "load_end": [
+    2.3564453125,
+    3.34619140625,
+    2.8349609375
+  ],
+  "end": "2026-10-25T17:21:16.548417+07:00",
+  "elapsed_seconds": 8.0
+}

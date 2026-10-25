@@ -1,0 +1,23 @@
+{
+  "candidate": "df53f60fb00d0eb1fbb329d93ba458a0630f7532",
+  "base": "f9ecff9a11df78a2a5da491f0c5b8f6ca3e454a1",
+  "files": {
+    "android/app/src/main/java/vn/live/assistant/brain/observe/ObserveSourceGate.kt": "76d5fa6cc3652700355a300b11d4efbd2705adb29ac303a801064ec4ba198c0f",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveSourceGateTest.kt": "317648a7bc51755ed8de4a583e3a1b0ad29d77bc9e4c97def4f83d8d4f361e82",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveSourceVectorTest.kt": "5d57811caf52badba16748223f30741e3a002f150c6d58a7428827466c8e55d1",
+    "android/app/src/test/resources/brain/observe-source-v1.json": "4de5fbb5650a9cefb58cc9c1d3bcb352c2fb51b7d3ede628629763c8a3c91b8d",
+    "android/tools/observe_source_vectors.py": "3e74aa5ed557fccd3eaaa6b46f10ca28c472a62dd85e538ec0eedee07e663dcd",
+    "android/tools/reviews/ANDROID-OBSERVE-O1-SOURCE-EVIDENCE.json": "0c6a97da0657f35cb7b513a280e19395b8a87821051414f85d24445a37f26f28",
+    "android/tools/reviews/ANDROID-OBSERVE-O1-SOURCE.md": "787ab9d2ad17a9ee789e4353940e8918ee7a6e2f9d76e86ac580b777600f3e09"
+  },
+  "archive_files_equal": true,
+  "manifest_build_unchanged": true,
+  "apk": {
+    "path": "/home/duckcy/work/live-assistant/.worktrees/la-review-android-observe-o1/android/build/validation-o1-df53f60f-20261025/archive/android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "58349457f04aeaa91c6409e2eb169e75df43c0676d8b994631faff7c1954f17e",
+    "size_bytes": 23966651,
+    "has_gate_dex": true,
+    "test_vector_not_in_zip": true
+  },
+  "tar_sha256": "5f2e5d1a8da471788b84ad32350b31bf3de9acd3096db3fa793154f59beef1dd"
+}

@@ -1,0 +1,27 @@
+{
+  "phase": "full",
+  "load_start": [
+    3.05419921875,
+    3.87451171875,
+    2.890625
+  ],
+  "start": "2026-10-25T17:19:03.864763+07:00",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "clean",
+    ":app:testDebugUnitTest",
+    ":app:assembleDebug"
+  ],
+  "state": "COMPLETED",
+  "returncode": 0,
+  "load_end": [
+    4.1259765625,
+    4.03564453125,
+    2.97021484375
+  ],
+  "end": "2026-10-25T17:19:29.112060+07:00",
+  "elapsed_seconds": 25.247
+}

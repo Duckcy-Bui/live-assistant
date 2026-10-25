@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS_SOURCE_OFFLINE",
+  "candidate": "df53f60fb00d0eb1fbb329d93ba458a0630f7532",
+  "base": "f9ecff9a11df78a2a5da491f0c5b8f6ca3e454a1",
+  "full_tests": 546,
+  "full_failures": 0,
+  "full_gradle_seconds": 24,
+  "reviewer_probe_tests": 8,
+  "reviewer_probe_failures": 0,
+  "probe_gradle_seconds": 7,
+  "probe_junit_seconds": "0.037",
+  "vector_cases": 90,
+  "vector_sha256": "4de5fbb5650a9cefb58cc9c1d3bcb352c2fb51b7d3ede628629763c8a3c91b8d",
+  "vector_check_observed_stdout": "SOURCE_CONTRACT_MATCH 90 4de5fbb5650a9cefb58cc9c1d3bcb352c2fb51b7d3ede628629763c8a3c91b8d",
+  "reviewer_probe_sha256": "35b251cc00913f2d301d11b2a2395acdcbb185aa53626edfc55c423f800a9076",
+  "runtime_capture_post": "UNRUN",
+  "api_key_adb_gpu_hog_used": false,
+  "product_edited": false,
+  "main_merged": false
+}
