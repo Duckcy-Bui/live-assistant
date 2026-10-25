@@ -976,3 +976,9 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 10:15 cron: A06 mất nối; ứng viên Q7/Q8 (687c655) đang chạy CPU; QA: frame_hint chập chờn có sẵn trên main (39/40 dưới tải).
 - 10-25 10:18 main 0d0f7a53: L-63 runner Q7/Q8 (3343b45/e9d6bc5/5889e1d) + QA e0a34bb/540ed8d + tách lịch f603d76 (QA b31ecc7) + late_headers fixture 762d531 (brain 731/3 skip, tests 800, voice 643). frame_hint chập chờn có sẵn (QA đang sửa fixture).
 - 10-25 10:24 gộp FrameHint fixture 97313c9 + QA 3529672 (brain 731/3 skip, 76 s). MAIN ĐÓNG BĂNG cho Q7 (L02 bù), chạy sau 11:05.
+- 10-25 10:25 cron (freeze, không commit): A06 mất nối; brain lập plan Q7.
+- 10-25 10:29 A4 a4-20261025-0904 thu sổ: 3 request, ledger 29,5758125đ vs shop 29,575đ (lệch 0,0027%) — compare MATCH (usage-after-2 10:29:15). GO A4 đã gỡ khỏi A06 (files/go rỗng). Q7 không cần chờ 11:05.
+- 10-25 10:29:34 lead ký GO Q7 L02 bù (QA 53b7b13 ĐẠT; HEAD 733f24a; cap 932/run 468/arm; A4 GO đã gỡ 10:29 nên chạy trước 11:05; ngày 25 đã dùng 592,06đ). GPU slot tới 11:30.
+T5.70 GO-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894
+- 10-25 10:34:38 Q7 xong: 2 prelude + L02 B/A DONE, provider_error 0; ledger 40,555125đ (A 19,19/B 21,37); lead đối soát 118,2048→119,4528 cents = 40,56đ (khớp). Thu hồi GO, nhả slot, mở băng main. Ngày 25 đã dùng 632,62đ.
+T5.70 REVOKE-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894

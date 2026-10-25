@@ -436,3 +436,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead09:05 côngbố run `a4-20261025-0904`, A4_DIR=`/home/duckcy/work/live-assistant/bench/results/a4-run/a4-20261025-0904`; GOcap1000 đãđặtA06,hếthạn11:04;APK846da84a,servercápvoicePID1278933giữnguyên. Đây là thôngtinlead, frontendkhôngđọcartifact/khoâm hoặc tựkiểmruntime.
 - HOLDmọiruntrảtiềnkhác/GPU tới chỉthịleadkếtthúc; khôngtựhếtHOLDtheohạnGO. QAghica/thờiđiểmtheotinlead;voicetheodõi/stt,khôngtắt. Frontendkhônglàmtrùnglane,khôngtắt/khởiđộngserver/cờ,càiAPK/adb/A06/API/key/GPU. Chỉghistatus/handoff,chờleadgiaoviệc/kếtthúcrun.
+
+## 2026-10-25T10:29:42+07:00 — HOLD GPU/key/API cho Q7
+
+- Lead10:29 báo Q7 đang chạy: không dùng GPU, không đọc/dùng key, không gọi API kể cả GET đến khi lead báo kết thúc; không tự hết HOLD theo giờ.
+- Frontend chỉ cập nhật status/handoff, chờ lead; không code/test/build/probe/A06/server/cờ/runtime. Tin này không tự đóng kết quả A4 ở mục trước hoặc cấp GO/slot khác; không suy trạng thái main khi lead chưa nêu.
