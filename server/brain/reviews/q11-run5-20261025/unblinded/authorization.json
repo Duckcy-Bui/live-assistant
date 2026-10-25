@@ -1,0 +1,8 @@
+{
+  "authority": "la-lead",
+  "instruction": "PO đã khóa điểm 37c1f237; được mở mapping bf1b7804, không sửa điểm",
+  "score_commit": "37c1f23749fbd9d0bed3dafbd61d7b6a43533569",
+  "score_sha256": "4a95332cca717f212f37665d3afdcf46d993f33a76e8731ec7feddf7387d60a2",
+  "mapping_sha256": "bf1b78040a582b7effcb2636bc597dcd97ee1a831fac641d9d754634593c56b1",
+  "source": "Tin la-lead trong cùng phiên, sau yêu cầu chốt handoff 18:55"
+}
