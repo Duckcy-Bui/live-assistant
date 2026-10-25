@@ -1,0 +1,13 @@
+{
+  "candidate": "8b47ee86e1e1c17496fd6b70469e3d288471aae7",
+  "review_base": "e92dec2199233cba93c6efa5b1508be2906de80b",
+  "archive": "/tmp/la-voice-m1-8b47ee-16qx8d37",
+  "pristine_jvm": {
+    "tests": 375,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "apk_sha256": "7ad3dc7ca0535d1acfba7da08d1220f07c5acff945ccacf7b909f1070e4e03e9",
+  "installed": false
+}

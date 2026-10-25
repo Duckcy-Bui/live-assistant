@@ -1,0 +1,56 @@
+{
+  "candidate": "8b47ee86e1e1c17496fd6b70469e3d288471aae7",
+  "candidate_changed_files_unchanged_in_archive": true,
+  "hashes": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/AndroidNoteFiles.kt": "b80c1f8bf56059c0821e4848e0b9731d272db97bab3b6f4e3a9475ce9f472680",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "bbf0e519bc132825cd8dd2acff0bb4b68fe6670e26dfe3a009c8afdf584910d3",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "0b5e120a587ead3582c883070d1b395905ada292e76ca8f7f3b7f913c9aae4e5",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/NoteFiles.kt": "ba4c04c8e60a4b2f9d463331bd6b622ed04d469cda51f7bc77fdd7055abbcbfd",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/README.md": "f63ce1ae5cac30c7e14a6a99f3bb5a0b4f13ec6afafd3415df0505f1f0e6d4a6",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/JvmNoteFiles.kt": "d8acd8dc66b036d07a02a8acc2f6312080233d5d184d5174d1afd9ef25723f4a",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemoryNoteStoreTest.kt": "e6dceb1f96e36f4af8f8e049e9b523589a64e96f378a8c2b3fbae31095cc61f0",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemorySchemaTest.kt": "7f084aa7615ba4a0e16edd389c5d266f94f03a1326260d8d6949ea794f976920",
+    "android/app/src/test/resources/brain/memory-note-v1.json": "1273e3b536aa8fbfb13776bd27059aead9214dc03ec4ef2d7c70a6e6fbca6914",
+    "android/tools/sinh_mau_memory_note.py": "30aaaafede2dadc8279bf4bc0d8afbe705db436c875f00e1e3a30bec151d8a29",
+    "server/brain/reviews/ANDROID-MEMORY-M1.md": "715ab5a3f02d56eafdf67f0e3628807837344704e7ff811fb6874fd6c0814e3b",
+    "server/brain/reviews/android-memory-m1/evidence.json": "d183f7006d5b5bf6b23ca373aae129ca471a9d8451d481ad5d12f944de298a6b",
+    "server/brain/reviews/android-memory-m1/junit.json.gz": "9fc385c2a7a96ba76f558ea5ecfa70d80bb97fe6edaf404448a2f2112f85ae07",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-final.log.gz": "63c90305d7fa27f3d6a2dd148f9d7c05474f3973df87e390c65fbc0823583c8e",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-final2.log.gz": "75938dd20ac819070d20b92bebbf601bee9c2e99a41661b312476a136554583a",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused.log.gz": "0b1df3e46d855da223ad2bf9d60d0d2d61b7c714cb33063bae9ef146d40b49d1",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused2.log.gz": "65393fe75df1618de0362fcfa6cb7a40a5d9a862cd22c6675385a430ccffdc7b",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-focused3.log.gz": "9f8800186b61c29cd2b24c0a66b9368c0aaf31fbfc8934aa798b05bf7621d81a",
+    "server/brain/reviews/android-memory-m1/la-brain-memory-full.log.gz": "e7b9e3d8c5f0de66e075a80e6a1a252baf62067dd1d8ae5eb8c5d8c215c0081f"
+  },
+  "core_probe": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 8.905,
+    "gradle_build_seconds": 10,
+    "note": "Counts read from JUnit immediately after first core-probe run; raw XML subsequently replaced by the separate FD probe run. Original build log retained."
+  },
+  "oracle": {
+    "cases": 33,
+    "status": "ORACLE_MATCH",
+    "vector_sha256": "1273e3b536aa8fbfb13776bd27059aead9214dc03ec4ef2d7c70a6e6fbca6914"
+  },
+  "fd_probe": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "locked_body_sha256": "d6801c60043bf40901bc54637abb36df7f05c1172037b4cdf3004b8e95bb0e2c",
+    "android_os_executed": false,
+    "fake_contract": "Android FileOutputStream(FileDescriptor) borrows the caller descriptor",
+    "all_real_fixture_handles_closed_in_After": true
+  },
+  "verdict": "CHUA_DAT_P2_FD_OWNERSHIP",
+  "external_reference": {
+    "url": "https://developer.android.com/reference/java/io/FileOutputStream#FileOutputStream(java.io.FileDescriptor)",
+    "checked_date": "2026-10-25",
+    "aosp_source": "https://android.googlesource.com/platform/prebuilts/fullsdk/sources/+/refs/heads/androidx-transition-release/android-34/java/io/FileOutputStream.java",
+    "aosp_blob": "8616699b620cd066c265c78306776fbf6d1a4499"
+  }
+}
