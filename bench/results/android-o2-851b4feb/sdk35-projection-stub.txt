@@ -1,0 +1,35 @@
+Compiled from "MediaProjection.java"
+public final class android.media.projection.MediaProjection {
+  android.media.projection.MediaProjection();
+  public void registerCallback(android.media.projection.MediaProjection$Callback, android.os.Handler);
+  public void unregisterCallback(android.media.projection.MediaProjection$Callback);
+  public android.hardware.display.VirtualDisplay createVirtualDisplay(java.lang.String, int, int, int, int, android.view.Surface, android.hardware.display.VirtualDisplay$Callback, android.os.Handler);
+  public void stop();
+}
+Compiled from "MediaProjectionManager.java"
+public final class android.media.projection.MediaProjectionManager {
+  android.media.projection.MediaProjectionManager();
+  public android.content.Intent createScreenCaptureIntent();
+  public android.content.Intent createScreenCaptureIntent(android.media.projection.MediaProjectionConfig);
+  public android.media.projection.MediaProjection getMediaProjection(int, android.content.Intent);
+}
+Compiled from "MediaProjectionConfig.java"
+public final class android.media.projection.MediaProjectionConfig implements android.os.Parcelable {
+  public static final android.os.Parcelable$Creator<android.media.projection.MediaProjectionConfig> CREATOR;
+  android.media.projection.MediaProjectionConfig();
+  public static android.media.projection.MediaProjectionConfig createConfigForDefaultDisplay();
+  public static android.media.projection.MediaProjectionConfig createConfigForUserChoice();
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeToParcel(android.os.Parcel, int);
+  public int describeContents();
+  static {};
+}
+Compiled from "MediaProjection.java"
+public abstract class android.media.projection.MediaProjection$Callback {
+  public android.media.projection.MediaProjection$Callback();
+  public void onStop();
+  public void onCapturedContentResize(int, int);
+  public void onCapturedContentVisibilityChanged(boolean);
+}

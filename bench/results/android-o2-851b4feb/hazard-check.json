@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-10-25T18:12:49.041515+07:00",
+  "pin": "851b4febc38037501eed19fa2511b7bdb54a2947",
+  "doc_sha256": "16d13fad693bb4656af65e9095e82710fa537207c8bc0e3d15e6136c81581d14",
+  "contract_pin": "df53f60fb00d0eb1fbb329d93ba458a0630f7532",
+  "contract_hazard_count": 16,
+  "table_hazards": [
+    "PASSWORD_INPUT",
+    "KEYBOARD",
+    "FLAG_SECURE",
+    "OVERLAY",
+    "NOTIFICATION",
+    "DEVICE_LOCKED",
+    "SOURCE_HIDDEN",
+    "PROJECTION_REVOKED",
+    "INVALID_CAPTURE",
+    "LOGIN",
+    "OTP",
+    "PAYMENT",
+    "BANKING",
+    "PRIVATE_NOTE",
+    "API_KEY",
+    "USER_PRIVATE"
+  ],
+  "unknown_general_clear_not_available": [
+    "PASSWORD_INPUT",
+    "KEYBOARD",
+    "FLAG_SECURE",
+    "OVERLAY",
+    "NOTIFICATION",
+    "LOGIN",
+    "OTP",
+    "PAYMENT",
+    "BANKING",
+    "PRIVATE_NOTE",
+    "API_KEY",
+    "USER_PRIVATE"
+  ],
+  "partial_signal_only": [
+    "DEVICE_LOCKED",
+    "SOURCE_HIDDEN",
+    "PROJECTION_REVOKED",
+    "INVALID_CAPTURE"
+  ],
+  "counts": {
+    "U": 12,
+    "P": 4
+  },
+  "sdk35_jar_sha256": "4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b",
+  "sdk34_jar_available": false,
+  "freeze_main_observed": "127bddffa26b24c0fb54b1de94dc1e4238d9567f",
+  "method": "documents and javap SDK35 only; no test/build/device",
+  "resumed_checked_at": "2026-10-25T18:37:28.697882+07:00",
+  "resume_main_observed": "831d1d0f250f222dd0c76f28fd6482594a2accfe",
+  "verdict": "DUNG_DOCS_SDK_ONLY_RUNTIME_UNRUN",
+  "javap_output_reproduced": true
+}
