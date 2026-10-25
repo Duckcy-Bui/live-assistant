@@ -1,0 +1,57 @@
+{
+  "base_main": "5be994b048d1605b7f4166f1a14c4e66942a0fc1",
+  "source_commit": "113a2dd49943e3fdf59cc1fed34afb6f33e484fc",
+  "branch": "la-android-memory-unsafe-tests",
+  "production_main_tree_unchanged": "43efb21b03feafe58f2862d6ad0465a0f3072749",
+  "archive": "/tmp/la-frontend-unsafe-113a2dd4",
+  "archive_tar_sha256": "5719bef2bfce233f49fb28698f3ebcc658d02071cbc2052cf8fb2674e50c4848",
+  "test_source_files": {
+    "android/app/src/test/java/vn/live/assistant/nho/QuanLyGhiChuUnsafeDeleteTest.kt": {
+      "sha256": "f4d7ace82cc87c68ae5f9a2d10136fcc070146e776b91ef8615730bbb193d052",
+      "archive_matches": true
+    },
+    "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteFixture.kt": {
+      "sha256": "81a790f6f69fd55dc2a83114a5bc47627b45edf0417636748d305a0b083d222b",
+      "archive_matches": true
+    },
+    "android/tools/reviews/unsafe-delete/UnsafeDeleteRegressionTest.kt": {
+      "sha256": "37c0dea77a4c89824240043947693dbdeea6cf9d4d3c318cdbfa4df6d35f3c61",
+      "archive_matches": true
+    }
+  },
+  "green": {
+    "tests": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 9,
+    "gradle_seconds": 37
+  },
+  "red": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 12,
+    "cases": [
+      {
+        "name": "moMoiChiCoNoteUnsafeVanLayDuocXacNhanXoaHoSo",
+        "message": "vn.live.assistant.brain.memory.NoteError: unsafe_content"
+      },
+      {
+        "name": "moMoiVanLayDuocXacNhanXoaHoSoCoNoteUnsafe",
+        "message": "vn.live.assistant.brain.memory.NoteError: unsafe_content"
+      },
+      {
+        "name": "noteUnsafeKhongLamVoHieuHan30NgayCuaCaKho",
+        "message": "java.lang.AssertionError: unsafe file retained; cleanup=unsafe_content; safe file retained=true"
+      }
+    ]
+  },
+  "new_normal_tests": 4,
+  "probe_overlay_only_in_archive": "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteRegressionTest.kt",
+  "probe_overlay_sha256": "37c0dea77a4c89824240043947693dbdeea6cf9d4d3c318cdbfa4df6d35f3c61",
+  "compose_runtime": "UNRUN",
+  "api_adb_gpu_hog": false,
+  "product_fix_applied": false
+}
