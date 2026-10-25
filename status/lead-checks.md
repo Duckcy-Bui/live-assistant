@@ -960,3 +960,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 08:45 cron: A06 nối, voice giữ máy (bài cáp Q6).
 - 10-25 08:53 sự cố: APK 54a74b09 crash A2 nút 5 (PatternSyntaxException GhiAmBaiCap.kt:15, regex '}' không escape trên ICU Android); A4 qua cáp cũng nạp GhiAmBaiCap → chặn. frontend sửa + androidTest; voice giữ server/cờ; 0 âm, 0đ.
 - 10-25 08:55 cron: A06 nối; chờ QA b600837 (sửa regex ICU), lead build lại SHA 846da84a… khớp.
+- 10-25 08:56 cài APK sửa ICU b600837 (846da84a…, QA d7a0a8b), instrument suite cap OK 1/1, gỡ test APK; giao lại máy cho voice.
