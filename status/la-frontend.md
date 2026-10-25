@@ -442,3 +442,7 @@
 - 2026-10-25T14:07:30+07:00 XONG lô2: sourcee296+8d/probe13c/report4062300e. Fullchuẩn787PASS+3194sub/4skip thường213,91s/tải558,64s,audit[],workerreaped;445assertgiữ/6probe. BẮT ĐẦU reviewchéolô3 e5a38810 theo lead.
 
 - 2026-10-25T14:14:13+07:00 Review lô3 candidatee5a38810 ghép lênmain2d360e31→8e7106cf: AST108assert/13guardnguyên,26focusedPASS+31sub1,82s+2cursorprobe/audit[]. Đang fullchuẩn thường+tải cùngcore0, sessiontoolmới; không sửapeer.
+
+- 2026-10-25T14:21:14+07:00 XONG review lô3: ĐẠT e5a38810, report a8415fd9. AST108assert/13guard chỉfixture; full thường/tải787PASS+3194sub/4skip105,77s/188,29s,audit[].18artifactSHAkhớp,cây sạch,đã báolead. Chờviệc.
+
+- 2026-10-25T14:24:33+07:00 START T6.5c M3: nhánh la-android-memory-ui nền 584bb676; UI kho M1, cờ mặc định tắt; unit + archive build, 0đ/không API/adb/GPU.

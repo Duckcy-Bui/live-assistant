@@ -1163,3 +1163,9 @@ Nhánh/worktree la-brain-android-memory-filter từ 483b7920. Hàm thuần Summa
 
 2026-10-25T14:15:31+07:00 — DONE T6.5c M2 8d02a0ff1ab64a70752f4b48484a40df66249c43, nhánh la-brain-android-memory-filter từ 483b7920; thuần Kotlin, giữ PC reject + che/block credential/email/OTP/thẻ; 393 JVM/7 Python/65 vector PASS, assemble offline. Không POST/UI/model/API/GPU/adb/default change; Android runtime UNRUN; chờ review lead. Report server/brain/reviews/ANDROID-MEMORY-M2.md.
 Cây ứng viên sạch sau commit. Không còn tiến trình test của M2; không merge main. Bước tiếp: lead giao review, chưa mở lát mới.
+
+2026-10-25T14:16:09+07:00 — WAIT lô5 census brain theo lead: đã đọc status/handoff voice; mới có START lô4 lúc14:13:18 trên la-voice-brain-waits-lot4, chưa có danh sách5file. Chờ voice báo để tránh trùng lô1–4; chưa tạo nhánh/sửa/chạy test lô5. M2 8d02a0ff đã bàn giao, cây sạch; không tiến trình test đang chạy.
+
+2026-10-25T14:20:31+07:00 — START lô5 nhánh la-brain-waits-lot5 từ 2ba116c9: census còn after_text_deadline/fallback/runtime/session/t570_full_schedule, không trùng16file lô1–4. Rà 3 polling có guard dài, sửa event/cancel/promote fixture cần thiết; giữ deadline/nhịp fake/assertion. Sau đó xử lý SQLite closing riêng theo lead (t540_guards/t570_entrypoint + rà production + test_observe_budget), chưa làm đồng thời.
+
+2026-10-25T14:25:06+07:00 — Lô5 lượt normal đầu 786PASS/1FAIL (EntryTests.health_lost_after_server: source_code_changed_since_plan), audit[]. Owner tạo check_waits_lot5.py lúc14:23:09 trong lúc suite đang ghim nguồn: lỗi quy trình owner, không gọi flake/product lỗi. Giữ log normal đầu; không sửa nguồn nữa trong suite. Lượt load đang chạy, xong sẽ normal ổn định một lần. Sourceprobe giữ326assert và negative reset hạn đãPASS.

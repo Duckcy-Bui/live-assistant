@@ -1118,3 +1118,10 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:12 GỘP lô 2 test brain → main fc46c0d5: frontend e2960a95/8d5c9f5c/13c9349f/4062300e (làm thay brain) + voice review d91921d8. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (4062300e chỉ report).
 - 10-25 14:15 brain M2 lọc bí mật 8d02a0ff (393 JVM, 65 vector) → qa review sau SQLite; brain lô 5 sau voice lô 4.
 - 10-25 14:15 cron: voice lô 4, frontend review lô 3, qa SQLite→M2, brain chờ lô 5, po chờ; A06 không nối.
+- 10-25 14:16 watchdog: po rảnh → rà M2 theo bí mật kiểu VN (CCCD, STK, SĐT, mã xác thực).
+- 10-25 14:17 voice lô 4 source 82c9b30e (5 file, 5 watchdog → 10s), đang chạy full; brain nhận lô 5 phần còn lại.
+- 10-25 14:18 qa khép SQLite 173b98ea: KHÔNG tái hiện, chưa xác định holder (18957 conn, 0 lỗi). Phát hiện 'with sqlite3.connect() as conn' không close (t540_guards:24, t570_entrypoint:56, test_observe_budget:151) → brain sửa closing() sau lô 5.
+- 10-25 14:21 frontend review lô 3 ĐẠT a8415fd9; cand lô 3 + qa reports (hotfix/APK/SQLite) chạy 6 bộ. po M2 VN 923e0ecf (16 ca thiếu) → brain sau lô 5/closing; báo qa.
+- 10-25 14:25 voice lô 4 82c9b30e+081b0be0: lead tự review diff (7 dòng: 5 watchdog 2/3s→FIXTURE_TIMEOUT_S chờ task/Event hoàn tất + import; không đổi assertion/deadline) → đủ, gộp sau lô 3.
+- 10-25 14:25 frontend M3 UI nhớ đang làm (nền 584bb676); po soạn copy 6.7 còn thiếu.
+- 10-25 14:25 cron: brain lô 5, frontend M3, qa review M2, po copy 6.7, voice chờ; A06 không nối; cand lô 3 chạy.
