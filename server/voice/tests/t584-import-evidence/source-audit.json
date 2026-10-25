@@ -1,0 +1,92 @@
+{
+  "base": "0d94c994d07128ad7b8c13f74eb981a8a5d9e733",
+  "fix": "f7947a3e76076edae803d270ece020af166768f7",
+  "ast_only_import_module_changed": true,
+  "bare_helper_imports": 0,
+  "changes": [
+    {
+      "path": "server/voice/tests/test_bridge.py",
+      "line": 25,
+      "before_sha256": "4998975d56998c331b0843acf32823c7d823b5487c2e24b1ed9376c8653ce394",
+      "after_sha256": "ee54a87dfe3b152c5cbbf8543da141d56bbbd544a37ed32fa00ca7a668cf8bc2"
+    },
+    {
+      "path": "server/voice/tests/test_cap_audio.py",
+      "line": 12,
+      "before_sha256": "ae923edb4775176305158ae64b80e1cc162cbe82b735be7ee03e55bf5f8a5dee",
+      "after_sha256": "c9d0dd6bdf07b50371eb13f26fd6469e8c1a6440815b366c93bc0635dd58b29a"
+    },
+    {
+      "path": "server/voice/tests/test_commit_reuse.py",
+      "line": 10,
+      "before_sha256": "3dc4b820f0d10e26e742ed0a75faa75b7b3a920cb10605d04b5aa3f3af568123",
+      "after_sha256": "eeb0ff27d58530a28cebdfc53edae81cb96d8b1917fe3150866ec9f9721efe39"
+    },
+    {
+      "path": "server/voice/tests/test_recovery.py",
+      "line": 5,
+      "before_sha256": "7257cbec40802b63a861eb4734919a4a46bde6a062a41b3560053c2b228e081e",
+      "after_sha256": "b03f3ee467cb96a2cc25dc8d452e843433724782fbe8992c17a1d93d4c212ace"
+    },
+    {
+      "path": "server/voice/tests/test_session.py",
+      "line": 8,
+      "before_sha256": "527af8af553f75a3901a2e996da65b1422671775c3db39dec4977ba91fef4053",
+      "after_sha256": "3df049795e54e616c1d22dc845516f94c17de37d691e7b34017f226e49ef92ad"
+    },
+    {
+      "path": "server/voice/tests/test_speaker.py",
+      "line": 5,
+      "before_sha256": "7c39cd7d812a945b1f770b486985128e87b0f0b83b5f634e8d5f7fcde7b465d8",
+      "after_sha256": "cad5a70850e3f3226ba9bb68b70a1b2c2a03438f825286e3889e1c3c3db03c85"
+    },
+    {
+      "path": "server/voice/tests/test_stt_hint.py",
+      "line": 11,
+      "before_sha256": "e886660abc22cce27730975365ae6688e46d109ccb775d4a45d1ea1854d7084a",
+      "after_sha256": "9c6933d7a3518368c3a483847f6ec1359abcf4e7afaa88e69c2b91f7eda271fc"
+    },
+    {
+      "path": "server/voice/tests/test_textnorm.py",
+      "line": 2,
+      "before_sha256": "8cbcc099a1aa542a4d489f44172764384d2856c09b1242c2a4c91b2aaeb7dc0f",
+      "after_sha256": "45bee99489c058396fc67e4b5892003afae1c1420c3a7ff7aee19e81e1fad83b"
+    },
+    {
+      "path": "server/voice/tests/test_tts.py",
+      "line": 9,
+      "before_sha256": "ca9e2bf2ad61bd9eea4ee58814f1ea4aeffba8c855dd8e00856b25e1d3710bd7",
+      "after_sha256": "348f47999cf0ffcde5c37a8c76877f2ddb92a64465b51b38a38a24533d6058cc"
+    },
+    {
+      "path": "server/voice/tests/test_usb_stt.py",
+      "line": 14,
+      "before_sha256": "79b699b84527d4390d3a4e9291a975b337704a7a231e1f7fc8dea6df1012e26b",
+      "after_sha256": "8b5b971ae60232b6db34e77abca0bebbdd9d7fd524ef330a3a9a91239c9e3724"
+    },
+    {
+      "path": "server/voice/tests/test_vieneu_local.py",
+      "line": 14,
+      "before_sha256": "57b8eb4891a470142ac1cd43400b389a0664c079e78403b48dd5870a9fe3884d",
+      "after_sha256": "c92c453447dac84831797c5a40da1cc906d9f5667276d2ad46b80b7bf89ea124"
+    },
+    {
+      "path": "server/voice/tests/test_voice_preview.py",
+      "line": 4,
+      "before_sha256": "46d540e0f18bce81b06f38809f52ea3605362c10eacdbf13bfe951587dc2b958",
+      "after_sha256": "54bf9caa4adc19971a97faf4ef8b8b197311104ff3813b46afc02d171c567dd3"
+    },
+    {
+      "path": "server/voice/tests/test_wait_helpers.py",
+      "line": 8,
+      "before_sha256": "f67dec697bb5307eac875a7485e7407d231dfc1b3fd7fa7f74d957663f1249d2",
+      "after_sha256": "eeaac9f17056ae4209b981a7ab74f40a47e423a28765c871e5859976c28e7d49"
+    },
+    {
+      "path": "server/voice/tests/test_wer.py",
+      "line": 245,
+      "before_sha256": "4c9d70af0cb0bbfea8aab5a4d6b31962f8fb3f9ce98aba88d83ca602b71ea4e0",
+      "after_sha256": "c4d0c2ef65f0b1002f88151594e50589dec580a67e6eb08c4d15a421c459a35b"
+    }
+  ]
+}

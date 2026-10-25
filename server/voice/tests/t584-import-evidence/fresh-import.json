@@ -1,0 +1,8 @@
+{
+  "fresh_python_import": "PASS",
+  "module_names": [
+    "server.voice.tests.wait_helpers"
+  ],
+  "same_Signals_identity": true,
+  "voice_tests_added_to_sys_path": false
+}

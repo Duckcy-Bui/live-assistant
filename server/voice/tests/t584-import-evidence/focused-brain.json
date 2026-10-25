@@ -1,0 +1,17 @@
+{
+  "name": "focused_brain_after_full_runs",
+  "command": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "server/brain/test_observe.py::ObserveTests::test_no_observe_while_turn_pending_or_engine_busy_or_draft",
+    "server/brain/test_observe.py::ObserveTests::test_no_stuck_inference_from_live_assistant_page_interaction",
+    "server/brain/test_runner_t570.py::RunTests::test_real_speech_hook_exact_delta_and_cut",
+    "--junitxml=server/voice/tests/t584-import-evidence/focused-brain.xml"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.828
+}

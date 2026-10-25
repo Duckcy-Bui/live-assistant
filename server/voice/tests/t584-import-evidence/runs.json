@@ -1,0 +1,36 @@
+[
+  {
+    "name": "brain",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "not gpu",
+      "server/brain",
+      "--junitxml=server/voice/tests/t584-import-evidence/brain.xml"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 158.839
+  },
+  {
+    "name": "voice",
+    "command": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-m",
+      "not gpu",
+      "server/voice/tests",
+      "--junitxml=server/voice/tests/t584-import-evidence/voice.xml"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 138.509
+  }
+]
