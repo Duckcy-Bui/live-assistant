@@ -96,6 +96,8 @@ object SummarySourceFilter {
             val m=pattern.matcher(s)
             while(m.find()) { reasons+=reason; spans+=Span(m.start(),m.end()); if(full) hideAll=true }
         }
+        val evasionReasons = SecretLabelEvasions.reasons(s)
+        if(evasionReasons.isNotEmpty()) { reasons += evasionReasons; hideAll = true }
         val view = detectionView(s)
         for((reason, pattern) in vn) if(pattern.matcher(view).find()) {
             reasons += reason

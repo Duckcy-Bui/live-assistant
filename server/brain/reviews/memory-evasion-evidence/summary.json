@@ -1,0 +1,29 @@
+{
+  "base": "d383dd721dd9dfba158f000fb74e34d1fae40049",
+  "jvm": {
+    "tests": 431,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python_tools": 16,
+  "brain_memory_tests": 56,
+  "brain_subtests": 168,
+  "additional_store_regression": {
+    "tests": 5,
+    "subtests": 168
+  },
+  "historical_vectors": {
+    "memory-source-v1.json": "dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137",
+    "memory-source-v2.json": "bd5606792c72aa79e0a8feb3d49a349a397b68e522c7ffb1c447dc2eff82081c",
+    "memory-source-codepoints.json": "30438ba8a75cd3a4b7b1b26265c1254dc6c4747f1faeafbbdca30849a0d6c7cb"
+  },
+  "current_vectors": {
+    "sources": 139,
+    "messages": 23
+  },
+  "newly_blocked_pc": 23,
+  "safe_unchanged": 13,
+  "android_runtime": "UNRUN",
+  "api_gpu_adb_hog": false
+}

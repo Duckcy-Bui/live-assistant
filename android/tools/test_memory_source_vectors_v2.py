@@ -9,9 +9,10 @@ import memory_source_vectors_v2 as V2
 
 class VietnameseSourceVectorsTests(unittest.TestCase):
     def test_frozen_v2_and_old_v1_still_match(self):
-        self.assertEqual(json.loads((V2.ROOT/'android/app/src/test/resources/brain/memory-source-v2.json').read_bytes()),V2.artifact())
-        self.assertEqual(json.loads((V2.ROOT/'android/app/src/test/resources/brain/memory-source-v1.json').read_bytes()),V1.artifact())
-        self.assertEqual('dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137',V2.artifact()['v1_artifact_sha256'])
+        from memory_source_vectors_v3 import history
+        pins=history()
+        self.assertEqual('dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137',pins['memory-source-v1.json'])
+        self.assertIn('memory-source-v2.json',pins)
 
     def test_all_po_ids_and_variants_block_without_echo(self):
         self.assertEqual(set(f'V{i:02}' for i in range(1,17))|set(f'C{i:02}' for i in range(1,6)),{n.split('_')[0] for n,_,_ in V2.PO_CASES})

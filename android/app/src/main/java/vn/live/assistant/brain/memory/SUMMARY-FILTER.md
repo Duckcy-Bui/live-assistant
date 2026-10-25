@@ -60,3 +60,9 @@ View bỏ dấu duyệt NFD theo Unicode code point, không theo từng Char UTF
 Giới hạn đã đo bởi voice bb4a0879, chưa sửa: E01 zero-width chen trong nhãn; E02 sở hữu “của em”; E03 số CCCD fullwidth; E04 LF chen trong một từ. Oracle Python v2 lẫn Kotlin hiện cho qua; không gọi đây là bảo đảm không có bí mật. Bộ lọc chưa nối POST. Đề xuất mở rộng phải có quy tắc chung Python/Kotlin và review riêng; E05 không tự mở rộng các quy tắc đó.
 
 Kiểm bổ sung: `python3 android/tools/memory_source_codepoint_vectors.py --check`.
+
+## Ứng viên v3 E01–E04 (chờ review)
+
+PC `safe_text` và Kotlin bổ sung chung nhãn mật khẩu/khóa API + CCCD/CMND/căn cước: zero-width tập hữu hạn, “của em”, số fullwidth, LF/literal escape trong nhãn. View chỉ để phát hiện, không biến đổi nguồn an toàn. Các nhóm M2 khác không tự mở rộng theo thay đổi này. PC có thể chặn thêm nguồn tóm tắt và note cũ; xem `server/brain/reviews/MEMORY-EVASIONS-E01-E04.md` trước gộp.
+
+V1/v2/codepoint giữ làm lịch sử; trường pc và SHA nguồn của chúng thuộc phiên bản cũ. Checker hiện hành: `python3 android/tools/memory_source_vectors_v3.py --check` (139 nguồn + 23 messages, kiểm SHA artifact cũ). Các lệnh v1/v2 ở trên chỉ tái lập được trên commit nguồn đã ghim; không dùng để ghi đè vector lịch sử trên PC policy mới.

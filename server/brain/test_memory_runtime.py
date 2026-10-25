@@ -176,6 +176,17 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(result['ok']);self.assertFalse(self.brain.memory.drafts)
         self.assertFalse(self.store.list('chung')['notes'])
 
+    async def test_evasion_sources_never_open_summary_provider(self):
+        for source in ['mật kh\u200bẩu là VN_FIXTURE_ONLY',r'mật kh\u200bẩu là VN_FIXTURE_ONLY',
+                       'mật khẩu của em là VN_FIXTURE_ONLY','CCCD: ０００００００００００１',
+                       'mật kh\nẩu là VN_FIXTURE_ONLY',r'mật kh\nẩu là VN_FIXTURE_ONLY']:
+            self.brain.memory.sources['chung'].clear()
+            self.source(source)
+            result=await self.request('summarize')
+            self.assertEqual(result['code'],'unsafe_content')
+            self.assertFalse(self.provider.calls)
+            self.assertFalse(self.brain.memory.drafts)
+
     async def test_source_bounds_and_missing_ack_are_explicit(self):
         self.brain.memory.policy=replace(MemoryPolicy(),max_source_messages=2)
         for i in range(4): self.source('Đoạn '+str(i))

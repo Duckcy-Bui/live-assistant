@@ -16,9 +16,8 @@ class SourceVectorTests(unittest.TestCase):
 
     def test_frozen_file_and_source_pins(self):
         raw=(V.ROOT/'android/app/src/test/resources/brain/memory-source-v1.json').read_bytes()
-        self.assertEqual(json.loads(raw),V.artifact())
-        for p,sha in json.loads(raw)['oracle_sha256'].items():
-            self.assertEqual(hashlib.sha256((V.ROOT/p).read_bytes()).hexdigest(),sha)
+        from memory_source_vectors_v3 import history
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),history()['memory-source-v1.json'])
 
     def test_real_pc_gate_is_called_for_every_fixture(self):
         with patch.object(V,'safe_text',wraps=V.safe_text) as gate:

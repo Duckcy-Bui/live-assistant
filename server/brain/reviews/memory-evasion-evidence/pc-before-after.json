@@ -1,0 +1,218 @@
+[
+  {
+    "id": "zwb0",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "zwb1",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "zwnj2",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "zwnj3",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "zwj4",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "zwj5",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "bom6",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "bom7",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "escape8",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "escape9",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "escape_upper10",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "escape_upper11",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "lf12",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "lf13",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "lf_literal14",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "lf_literal15",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label16",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label17",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label18",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label19",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label20",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label21",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "label22",
+    "before_allowed": true,
+    "after_allowed": false,
+    "expected_allowed": false
+  },
+  {
+    "id": "negative0",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative1",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative2",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative3",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative4",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative5",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative6",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative7",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative8",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative9",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative10",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative11",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  },
+  {
+    "id": "negative12",
+    "before_allowed": true,
+    "after_allowed": true,
+    "expected_allowed": true
+  }
+]

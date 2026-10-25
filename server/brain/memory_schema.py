@@ -2,6 +2,7 @@
 import json
 import re
 import unicodedata
+from .memory_secret_labels import secret_labels
 
 PROFILES={'code','nestwidget','viet-tai-lieu','chung'}
 SOURCES={'user_reported','assistant_said','user_confirmed'}
@@ -22,7 +23,7 @@ def safe_text(text):
         r'(?i)data:(?:image|audio)/',r'[A-Za-z0-9+/=_-]{48,}',
         r'(?im)^\s*(?:user|assistant|system|người dùng|trợ lý)\s*:',
         r'<[^>]+>',r'```')
-    if any(re.search(p,text) for p in patterns): raise MemoryError('unsafe_content')
+    if any(re.search(p,text) for p in patterns) or secret_labels(text): raise MemoryError('unsafe_content')
     return text.strip()
 
 

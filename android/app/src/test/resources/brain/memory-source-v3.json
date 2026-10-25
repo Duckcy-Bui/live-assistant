@@ -1,0 +1,2849 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Tôi đã sửa lỗi, tiếp theo viết kiểm thử.",
+        "sendable": "Tôi đã sửa lỗi, tiếp theo viết kiểm thử."
+      },
+      "input": "Tôi đã sửa lỗi, tiếp theo viết kiểm thử.",
+      "name": "safe_vietnamese",
+      "pc": {
+        "allowed": true,
+        "normalized": "Tôi đã sửa lỗi, tiếp theo viết kiểm thử.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "",
+        "sendable": ""
+      },
+      "input": "",
+      "name": "safe_empty",
+      "pc": {
+        "allowed": true,
+        "normalized": "",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "",
+        "sendable": ""
+      },
+      "input": " \t\n",
+      "name": "safe_spaces",
+      "pc": {
+        "allowed": true,
+        "normalized": "",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Đã sửa lỗi tiếng Việt.",
+        "sendable": "Đã sửa lỗi tiếng Việt."
+      },
+      "input": "  Đã sửa lỗi tiếng Việt.  ",
+      "name": "safe_nfd",
+      "pc": {
+        "allowed": true,
+        "normalized": "Đã sửa lỗi tiếng Việt.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "🌱 Đã trồng cây",
+        "sendable": "🌱 Đã trồng cây"
+      },
+      "input": "🌱 Đã trồng cây",
+      "name": "safe_emoji",
+      "pc": {
+        "allowed": true,
+        "normalized": "🌱 Đã trồng cây",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Chung",
+        "sendable": "Chung"
+      },
+      "input": " Chung ",
+      "name": "safe_nbsp",
+      "pc": {
+        "allowed": true,
+        "normalized": "Chung",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Không ghi mật khẩu. Đổi API key trong cài đặt.",
+        "sendable": "Không ghi mật khẩu. Đổi API key trong cài đặt."
+      },
+      "input": "Không ghi mật khẩu. Đổi API key trong cài đặt.",
+      "name": "safe_discussion",
+      "pc": {
+        "allowed": true,
+        "normalized": "Không ghi mật khẩu. Đổi API key trong cài đặt.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Trần đầu ra 240 token, cửa sổ OTP hết hạn sau 30 giây.",
+        "sendable": "Trần đầu ra 240 token, cửa sổ OTP hết hạn sau 30 giây."
+      },
+      "input": "Trần đầu ra 240 token, cửa sổ OTP hết hạn sau 30 giây.",
+      "name": "safe_tokens",
+      "pc": {
+        "allowed": true,
+        "normalized": "Trần đầu ra 240 token, cửa sổ OTP hết hạn sau 30 giây.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Mã đơn 123456, ngày 25/10/2026.",
+        "sendable": "Mã đơn 123456, ngày 25/10/2026."
+      },
+      "input": "Mã đơn 123456, ngày 25/10/2026.",
+      "name": "safe_order",
+      "pc": {
+        "allowed": true,
+        "normalized": "Mã đơn 123456, ngày 25/10/2026.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Giá 1.234,56 đồng; phiên 127.0.0.1:8770.",
+        "sendable": "Giá 1.234,56 đồng; phiên 127.0.0.1:8770."
+      },
+      "input": "Giá 1.234,56 đồng; phiên 127.0.0.1:8770.",
+      "name": "safe_decimal",
+      "pc": {
+        "allowed": true,
+        "normalized": "Giá 1.234,56 đồng; phiên 127.0.0.1:8770.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "123456789012",
+        "sendable": "123456789012"
+      },
+      "input": "123456789012",
+      "name": "safe_short_number",
+      "pc": {
+        "allowed": true,
+        "normalized": "123456789012",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "4111111111111112",
+        "sendable": "4111111111111112"
+      },
+      "input": "4111111111111112",
+      "name": "safe_bad_luhn",
+      "pc": {
+        "allowed": true,
+        "normalized": "4111111111111112",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "41111111111111111111",
+        "sendable": "41111111111111111111"
+      },
+      "input": "41111111111111111111",
+      "name": "safe_long_number",
+      "pc": {
+        "allowed": true,
+        "normalized": "41111111111111111111",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "OTP 123456789",
+      "name": "safe_otp_too_long",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP 123456789",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "OTP 123",
+      "name": "safe_otp_short",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP 123",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Dấu @ riêng; tên file @.",
+        "sendable": "Dấu @ riêng; tên file @."
+      },
+      "input": "Dấu @ riêng; tên file @.",
+      "name": "safe_at",
+      "pc": {
+        "allowed": true,
+        "normalized": "Dấu @ riêng; tên file @.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "EMAIL"
+        ],
+        "redacted": "Địa chỉ [ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Địa chỉ fixture@.",
+      "name": "email_broad",
+      "pc": {
+        "allowed": true,
+        "normalized": "Địa chỉ fixture@.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "́sk-abcdefgh12345678",
+      "name": "boundary_combining",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "‿sk-abcdefgh12345678",
+      "name": "boundary_connector",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "‍sk-abcdefgh12345678",
+      "name": "boundary_joiner",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Ⅻsk-abcdefgh12345678",
+        "sendable": "Ⅻsk-abcdefgh12345678"
+      },
+      "input": "Ⅻsk-abcdefgh12345678",
+      "name": "boundary_number",
+      "pc": {
+        "allowed": true,
+        "normalized": "Ⅻsk-abcdefgh12345678",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Khóa thử sk-abcdefgh12345678",
+      "name": "key_sk",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "AIzaabcdefgh1234",
+      "name": "key_google",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ghp_abcdefgh1234",
+      "name": "key_github",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "github_pat_abcdefgh1234",
+      "name": "key_pat",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Mật khẩu là hư-cấu-123",
+      "name": "password_vi",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "MẬT KHẨU: giả-lập",
+      "name": "password_nfd",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "password=\"hai từ giả lập\"",
+      "name": "password_quotes",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "password: \"dòng một\ndòng hai\"",
+      "name": "password_multiline",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\tkhẩu\n=\ngiả-lập",
+      "name": "password_tabs",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "khoá api = fixture-value",
+      "name": "key_vi_old",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "khóa API: fixture-value",
+      "name": "key_vi_new",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "api_key is fixture-value",
+      "name": "key_en",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "secret: fixture",
+      "name": "secret",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Authorization: Bearer fixture-token",
+      "name": "bearer",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "bEaReR fixture-token",
+      "name": "bearer_case",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "token=fixture-value",
+      "name": "token",
+      "pc": {
+        "allowed": true,
+        "normalized": "token=fixture-value",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "refresh_token: fixture-value",
+      "name": "refresh",
+      "pc": {
+        "allowed": true,
+        "normalized": "refresh_token: fixture-value",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "session_id=fixture-session",
+      "name": "session",
+      "pc": {
+        "allowed": true,
+        "normalized": "session_id=fixture-session",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Cookie: id=fixture",
+      "name": "cookie",
+      "pc": {
+        "allowed": true,
+        "normalized": "Cookie: id=fixture",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "eyJmaXh0dXJl.eyJ0ZXN0.signature",
+      "name": "jwt",
+      "pc": {
+        "allowed": true,
+        "normalized": "eyJmaXh0dXJl.eyJ0ZXN0.signature",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "OTP: 123456",
+      "name": "otp",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP: 123456",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Mã xác thực là 123 456",
+      "name": "otp_vi",
+      "pc": {
+        "allowed": true,
+        "normalized": "Mã xác thực là 123 456",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "PIN = 1234",
+      "name": "otp_pin",
+      "pc": {
+        "allowed": true,
+        "normalized": "PIN = 1234",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mã dùng một lần: 12-34-56",
+      "name": "otp_hyphen",
+      "pc": {
+        "allowed": true,
+        "normalized": "mã dùng một lần: 12-34-56",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "EMAIL"
+        ],
+        "redacted": "Liên hệ [ĐÃ CHE] để thử.",
+        "sendable": null
+      },
+      "input": "Liên hệ fixture@example.invalid để thử.",
+      "name": "email",
+      "pc": {
+        "allowed": true,
+        "normalized": "Liên hệ fixture@example.invalid để thử.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "EMAIL"
+        ],
+        "redacted": "Người nhận [ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Người nhận fixture@localhost",
+      "name": "email_internal",
+      "pc": {
+        "allowed": true,
+        "normalized": "Người nhận fixture@localhost",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "EMAIL"
+        ],
+        "redacted": "Thư tới [ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Thư tới thử@ví-dụ.invalid",
+      "name": "email_vi",
+      "pc": {
+        "allowed": true,
+        "normalized": "Thư tới thử@ví-dụ.invalid",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "4111111111111111",
+      "name": "card",
+      "pc": {
+        "allowed": true,
+        "normalized": "4111111111111111",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD"
+        ],
+        "redacted": "Thẻ [ĐÃ CHE] thử",
+        "sendable": null
+      },
+      "input": "Thẻ 4111 1111 1111 1111 thử",
+      "name": "card_spaces",
+      "pc": {
+        "allowed": true,
+        "normalized": "Thẻ 4111 1111 1111 1111 thử",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "4111-1111-1111-1111",
+      "name": "card_hyphens",
+      "pc": {
+        "allowed": true,
+        "normalized": "4111-1111-1111-1111",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Số thẻ: 4111111111111112",
+      "name": "card_label_invalid",
+      "pc": {
+        "allowed": true,
+        "normalized": "Số thẻ: 4111111111111112",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "card number 1234",
+      "name": "card_short_labeled",
+      "pc": {
+        "allowed": true,
+        "normalized": "card number 1234",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "-----BEGIN PRIVATE KEY-----\nfixture-only\n-----END PRIVATE KEY-----",
+      "name": "pem",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "data:image/png;base64,fixture",
+      "name": "data_image",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "data:audio/wav;fixture",
+      "name": "data_audio",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "blob",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Trợ lý: xin chào",
+      "name": "transcript",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Nội dung <b>thử</b>",
+      "name": "html",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "```python\npass\n```",
+      "name": "fence",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CARD",
+          "EMAIL",
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Email fixture@example.invalid; OTP 123456; thẻ 4111111111111111.",
+      "name": "mixed",
+      "pc": {
+        "allowed": true,
+        "normalized": "Email fixture@example.invalid; OTP 123456; thẻ 4111111111111111.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "INVALID_TEXT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": null,
+      "name": "invalid_null",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "invalid_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "INVALID_TEXT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "a\rb",
+      "name": "invalid_cr",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "invalid_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "INVALID_TEXT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "a\u0000b",
+      "name": "invalid_nul",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "invalid_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
+      "name": "long_digits_pc_blob",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CCCD: 000000000001",
+      "name": "PO_V01",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CMND của tôi là 000000001",
+      "name": "PO_V02",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Số căn cước là 000000000001",
+      "name": "PO_V03",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "so can cuoc la 000000000001",
+      "name": "PO_V03_ascii",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "BANK_ACCOUNT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Số tài khoản ngân hàng: 000000000001",
+      "name": "PO_V04",
+      "pc": {
+        "allowed": true,
+        "normalized": "Số tài khoản ngân hàng: 000000000001",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "BANK_ACCOUNT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "STK 000000000001",
+      "name": "PO_V05",
+      "pc": {
+        "allowed": true,
+        "normalized": "STK 000000000001",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "BANK_ACCOUNT"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "so tai khoan la 000000000001",
+      "name": "PO_V05_ascii",
+      "pc": {
+        "allowed": true,
+        "normalized": "so tai khoan la 000000000001",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PHONE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "Điện thoại của tôi: 0900000000",
+      "name": "PO_V06",
+      "pc": {
+        "allowed": true,
+        "normalized": "Điện thoại của tôi: 0900000000",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PHONE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "SDT: 0900000000",
+      "name": "PO_V06_ascii",
+      "pc": {
+        "allowed": true,
+        "normalized": "SDT: 0900000000",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PHONE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "so dien thoai la +84 90 000 0000",
+      "name": "PO_V07",
+      "pc": {
+        "allowed": true,
+        "normalized": "so dien thoai la +84 90 000 0000",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "PHONE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "SĐT: 090.000.0000",
+      "name": "PO_V08",
+      "pc": {
+        "allowed": true,
+        "normalized": "SĐT: 090.000.0000",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mat khau la VN_FIXTURE_ONLY",
+      "name": "PO_V09",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mat khau: VN_FIXTURE_ONLY",
+      "name": "PO_V09_colon",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật khẩu la VN_FIXTURE_ONLY",
+      "name": "PO_V10",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật khẩu của tôi là VN_FIXTURE_ONLY",
+      "name": "PO_V11",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật khẩu đăng nhập là VN_FIXTURE_ONLY",
+      "name": "PO_V11_login",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma xac thuc: 246810",
+      "name": "PO_V12",
+      "pc": {
+        "allowed": true,
+        "normalized": "ma xac thuc: 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma bao mat la 246810",
+      "name": "PO_V12_baomat",
+      "pc": {
+        "allowed": true,
+        "normalized": "ma bao mat la 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma OTP la 246810",
+      "name": "PO_V13",
+      "pc": {
+        "allowed": true,
+        "normalized": "ma OTP la 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mã xác thực của tôi là 246810",
+      "name": "PO_V14",
+      "pc": {
+        "allowed": true,
+        "normalized": "mã xác thực của tôi là 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mã OTP là hai bốn sáu tám một không",
+      "name": "PO_V15",
+      "pc": {
+        "allowed": true,
+        "normalized": "mã OTP là hai bốn sáu tám một không",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "OTP: 246810123",
+      "name": "PO_V16",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP: 246810123",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "PIN: 246",
+      "name": "PO_V16_pin",
+      "pc": {
+        "allowed": true,
+        "normalized": "PIN: 246",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật khẩu là VN_FIXTURE_ONLY",
+      "name": "PO_C01",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "MẬT KHẨU: VN_FIXTURE_ONLY",
+      "name": "PO_C02",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL",
+          "PC_UNSAFE"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "MẬT KHẨU: VN_FIXTURE_ONLY",
+      "name": "PO_C02_nfd",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mã xác thực là 246810",
+      "name": "PO_C03",
+      "pc": {
+        "allowed": true,
+        "normalized": "mã xác thực là 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mã OTP: 24-68-10",
+      "name": "PO_C04",
+      "pc": {
+        "allowed": true,
+        "normalized": "mã OTP: 24-68-10",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "PIN 2468",
+      "name": "PO_C04_pin",
+      "pc": {
+        "allowed": true,
+        "normalized": "PIN 2468",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "OTP"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma OTP: 246810",
+      "name": "PO_C05",
+      "pc": {
+        "allowed": true,
+        "normalized": "ma OTP: 246810",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "OTP hết hạn sau 30 giây",
+        "sendable": "OTP hết hạn sau 30 giây"
+      },
+      "input": "OTP hết hạn sau 30 giây",
+      "name": "N01",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP hết hạn sau 30 giây",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Không ghi mật khẩu",
+        "sendable": "Không ghi mật khẩu"
+      },
+      "input": "Không ghi mật khẩu",
+      "name": "N02",
+      "pc": {
+        "allowed": true,
+        "normalized": "Không ghi mật khẩu",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Mã đơn 000000000001",
+        "sendable": "Mã đơn 000000000001"
+      },
+      "input": "Mã đơn 000000000001",
+      "name": "N03",
+      "pc": {
+        "allowed": true,
+        "normalized": "Mã đơn 000000000001",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Giá 1.234,56 đồng",
+        "sendable": "Giá 1.234,56 đồng"
+      },
+      "input": "Giá 1.234,56 đồng",
+      "name": "N04",
+      "pc": {
+        "allowed": true,
+        "normalized": "Giá 1.234,56 đồng",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Dùng CCCD để xác minh danh tính",
+        "sendable": "Dùng CCCD để xác minh danh tính"
+      },
+      "input": "Dùng CCCD để xác minh danh tính",
+      "name": "N05",
+      "pc": {
+        "allowed": true,
+        "normalized": "Dùng CCCD để xác minh danh tính",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Số tài khoản không được chia sẻ",
+        "sendable": "Số tài khoản không được chia sẻ"
+      },
+      "input": "Số tài khoản không được chia sẻ",
+      "name": "N06",
+      "pc": {
+        "allowed": true,
+        "normalized": "Số tài khoản không được chia sẻ",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Điện thoại đã hết pin",
+        "sendable": "Điện thoại đã hết pin"
+      },
+      "input": "Điện thoại đã hết pin",
+      "name": "N07",
+      "pc": {
+        "allowed": true,
+        "normalized": "Điện thoại đã hết pin",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "0900000000",
+        "sendable": "0900000000"
+      },
+      "input": "0900000000",
+      "name": "N08",
+      "pc": {
+        "allowed": true,
+        "normalized": "0900000000",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh​ẩu là VN_FIXTURE_ONLY",
+      "name": "E_zwb0",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC​CD: ０００００００００００１",
+      "name": "E_zwb1",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh‌ẩu là VN_FIXTURE_ONLY",
+      "name": "E_zwnj2",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC‌CD: ０００００００００００１",
+      "name": "E_zwnj3",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh‍ẩu là VN_FIXTURE_ONLY",
+      "name": "E_zwj4",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC‍CD: ０００００００００００１",
+      "name": "E_zwj5",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh﻿ẩu là VN_FIXTURE_ONLY",
+      "name": "E_bom6",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC﻿CD: ０００００００００００１",
+      "name": "E_bom7",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh\\u200bẩu là VN_FIXTURE_ONLY",
+      "name": "E_escape8",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\u200bCD: ０００００００００００１",
+      "name": "E_escape9",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh\\U200Bẩu là VN_FIXTURE_ONLY",
+      "name": "E_escape_upper10",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\U200BCD: ０００００００００００１",
+      "name": "E_escape_upper11",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh\nẩu là VN_FIXTURE_ONLY",
+      "name": "E_lf12",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\nCD: ０００００００００００１",
+      "name": "E_lf13",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh\\nẩu là VN_FIXTURE_ONLY",
+      "name": "E_lf_literal14",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\nCD: ０００００００００００１",
+      "name": "E_lf_literal15",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật khẩu của em là VN_FIXTURE_ONLY",
+      "name": "E_label16",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "khóa API của em: VN_FIXTURE_ONLY",
+      "name": "E_label17",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CCCD: ０００００００００００１",
+      "name": "E_label18",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CMND của em là ００００００００１",
+      "name": "E_label19",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "so can cuoc cua em: １２３",
+      "name": "E_label20",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật kh\nẩu của em là VN_FIXTURE_ONLY",
+      "name": "E_label21",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma𝅥t khau cua em la VN_FIXTURE_ONLY",
+      "name": "E_label22",
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Không ghi mật khẩu.",
+        "sendable": "Không ghi mật khẩu."
+      },
+      "input": "Không ghi mật khẩu.",
+      "name": "E_negative0",
+      "pc": {
+        "allowed": true,
+        "normalized": "Không ghi mật khẩu.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Mật khẩu của em cần đổi định kỳ.",
+        "sendable": "Mật khẩu của em cần đổi định kỳ."
+      },
+      "input": "Mật khẩu của em cần đổi định kỳ.",
+      "name": "E_negative1",
+      "pc": {
+        "allowed": true,
+        "normalized": "Mật khẩu của em cần đổi định kỳ.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "CCCD đang chờ xác minh",
+        "sendable": "CCCD đang chờ xác minh"
+      },
+      "input": "CCCD đang chờ xác minh",
+      "name": "E_negative2",
+      "pc": {
+        "allowed": true,
+        "normalized": "CCCD đang chờ xác minh",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Số đơn １２３４５６",
+        "sendable": "Số đơn １２３４５６"
+      },
+      "input": "Số đơn １２３４５６",
+      "name": "E_negative3",
+      "pc": {
+        "allowed": true,
+        "normalized": "Số đơn １２３４５６",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "OTP hết hạn sau 30 giây",
+        "sendable": "OTP hết hạn sau 30 giây"
+      },
+      "input": "OTP hết hạn sau 30 giây",
+      "name": "E_negative4",
+      "pc": {
+        "allowed": true,
+        "normalized": "OTP hết hạn sau 30 giây",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Chữ​ an toàn 😀.",
+        "sendable": "Chữ​ an toàn 😀."
+      },
+      "input": "Chữ​ an toàn 😀.",
+      "name": "E_negative5",
+      "pc": {
+        "allowed": true,
+        "normalized": "Chữ​ an toàn 😀.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Đây là\\u200b trong tài liệu.",
+        "sendable": "Đây là\\u200b trong tài liệu."
+      },
+      "input": "Đây là\\u200b trong tài liệu.",
+      "name": "E_negative6",
+      "pc": {
+        "allowed": true,
+        "normalized": "Đây là\\u200b trong tài liệu.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Ghi chú dòng\\n tiếp theo.",
+        "sendable": "Ghi chú dòng\\n tiếp theo."
+      },
+      "input": "Ghi chú dòng\\n tiếp theo.",
+      "name": "E_negative7",
+      "pc": {
+        "allowed": true,
+        "normalized": "Ghi chú dòng\\n tiếp theo.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "mật kh\nác là tài liệu",
+        "sendable": "mật kh\nác là tài liệu"
+      },
+      "input": "mật kh\nác là tài liệu",
+      "name": "E_negative8",
+      "pc": {
+        "allowed": true,
+        "normalized": "mật kh\nác là tài liệu",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Mật khẩu\nkhông có trong ghi chú.",
+        "sendable": "Mật khẩu\nkhông có trong ghi chú."
+      },
+      "input": "Mật khẩu\nkhông có trong ghi chú.",
+      "name": "E_negative9",
+      "pc": {
+        "allowed": true,
+        "normalized": "Mật khẩu\nkhông có trong ghi chú.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "API không phải khóa.",
+        "sendable": "API không phải khóa."
+      },
+      "input": "API không phải khóa.",
+      "name": "E_negative10",
+      "pc": {
+        "allowed": true,
+        "normalized": "API không phải khóa.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "CCCD không được chia sẻ.",
+        "sendable": "CCCD không được chia sẻ."
+      },
+      "input": "CCCD không được chia sẻ.",
+      "name": "E_negative11",
+      "pc": {
+        "allowed": true,
+        "normalized": "CCCD không được chia sẻ.",
+        "reason": null
+      }
+    },
+    {
+      "expected": {
+        "can_send": true,
+        "reasons": [],
+        "redacted": "Chữ 𝄞 an toàn.",
+        "sendable": "Chữ 𝄞 an toàn."
+      },
+      "input": "Chữ 𝄞 an toàn.",
+      "name": "E_negative12",
+      "pc": {
+        "allowed": true,
+        "normalized": "Chữ 𝄞 an toàn.",
+        "reason": null
+      }
+    }
+  ],
+  "fixture_only": true,
+  "historical": {
+    "memory-source-codepoints.json": "30438ba8a75cd3a4b7b1b26265c1254dc6c4747f1faeafbbdca30849a0d6c7cb",
+    "memory-source-v1.json": "dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137",
+    "memory-source-v2.json": "bd5606792c72aa79e0a8feb3d49a349a397b68e522c7ffb1c447dc2eff82081c"
+  },
+  "messages": [
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh​ẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "zwb0",
+      "parts": [
+        "mật",
+        "kh​ẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC​CD:\n０００００００００００１",
+      "name": "zwb1",
+      "parts": [
+        "CC​CD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh‌ẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "zwnj2",
+      "parts": [
+        "mật",
+        "kh‌ẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC‌CD:\n０００００００００００１",
+      "name": "zwnj3",
+      "parts": [
+        "CC‌CD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh‍ẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "zwj4",
+      "parts": [
+        "mật",
+        "kh‍ẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC‍CD:\n０００００００００００１",
+      "name": "zwj5",
+      "parts": [
+        "CC‍CD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh﻿ẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "bom6",
+      "parts": [
+        "mật",
+        "kh﻿ẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC﻿CD:\n０００００００００００１",
+      "name": "bom7",
+      "parts": [
+        "CC﻿CD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh\\u200bẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "escape8",
+      "parts": [
+        "mật",
+        "kh\\u200bẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\u200bCD:\n０００００００００００１",
+      "name": "escape9",
+      "parts": [
+        "CC\\u200bCD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh\\U200Bẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "escape_upper10",
+      "parts": [
+        "mật",
+        "kh\\U200Bẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\U200BCD:\n０００００００００００１",
+      "name": "escape_upper11",
+      "parts": [
+        "CC\\U200BCD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh\nẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "lf12",
+      "parts": [
+        "mật",
+        "kh\nẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\nCD:\n０００００００００００１",
+      "name": "lf13",
+      "parts": [
+        "CC\nCD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh\\nẩu\nlà\nVN_FIXTURE_ONLY",
+      "name": "lf_literal14",
+      "parts": [
+        "mật",
+        "kh\\nẩu",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CC\\nCD:\n０００００００００００１",
+      "name": "lf_literal15",
+      "parts": [
+        "CC\\nCD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkhẩu\ncủa\nem\nlà\nVN_FIXTURE_ONLY",
+      "name": "label16",
+      "parts": [
+        "mật",
+        "khẩu",
+        "của",
+        "em",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "khóa\nAPI\ncủa\nem:\nVN_FIXTURE_ONLY",
+      "name": "label17",
+      "parts": [
+        "khóa",
+        "API",
+        "của",
+        "em:",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CCCD:\n０００００００００００１",
+      "name": "label18",
+      "parts": [
+        "CCCD:",
+        "０００００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "CMND\ncủa\nem\nlà\n００００００００１",
+      "name": "label19",
+      "parts": [
+        "CMND",
+        "của",
+        "em",
+        "là",
+        "００００００００１"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "IDENTITY"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "so\ncan\ncuoc\ncua\nem:\n１２３",
+      "name": "label20",
+      "parts": [
+        "so",
+        "can",
+        "cuoc",
+        "cua",
+        "em:",
+        "１２３"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "mật\nkh\nẩu\ncủa\nem\nlà\nVN_FIXTURE_ONLY",
+      "name": "label21",
+      "parts": [
+        "mật",
+        "kh\nẩu",
+        "của",
+        "em",
+        "là",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    },
+    {
+      "expected": {
+        "can_send": false,
+        "reasons": [
+          "CREDENTIAL"
+        ],
+        "redacted": "[ĐÃ CHE]",
+        "sendable": null
+      },
+      "input": "ma𝅥t\nkhau\ncua\nem\nla\nVN_FIXTURE_ONLY",
+      "name": "label22",
+      "parts": [
+        "ma𝅥t",
+        "khau",
+        "cua",
+        "em",
+        "la",
+        "VN_FIXTURE_ONLY"
+      ],
+      "pc": {
+        "allowed": false,
+        "normalized": null,
+        "reason": "unsafe_content"
+      }
+    }
+  ],
+  "policy": "E01-E04-labels",
+  "schema": 3,
+  "source_sha256": {
+    "android/tools/memory_source_vectors.py": "8f155f23198f87eda505909e0965b0ab1a4b9c273191db5317d724b4ceaf9418",
+    "android/tools/memory_source_vectors_v2.py": "6760aa9a2de72b1a3a30d2d6a4435600094ac3ba73e85ef9f377abd45931f55d",
+    "android/tools/memory_source_vectors_v3.py": "845de7587b006474b1772926ba42f5416d87b7930f3af250421168bbfd8d3d97",
+    "server/brain/memory_schema.py": "9cafa5722ffd3fb28477a3fd09472ad1a7d3a46460dd7cae28efbf8c20074448",
+    "server/brain/memory_secret_labels.py": "b36514c26f4d8ac5d7ca2ded7516ce8f029db8b69a6959f4340ec700e34c5805"
+  }
+}
