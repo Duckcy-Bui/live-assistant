@@ -400,3 +400,5 @@
 - 2026-10-25T11:51:52+07:00 — DONE T6.5a adffde737d7adebc530cd86846a783ba05b39845: archivecleanbuild63s/322JVM0fail(12mới)/5PythonPASS/lint0error9warning; APKe982d4d7fb7e4ad5c36f4eccc24a9a42e41e626488ba121d213424febc2a9d2e. Leadđãnhận/POkiểmchữ+QAreview. ChuyểnT6.2ctheolead từ8993ec13, khôngadb/cài/API.
 
 - 2026-10-25T11:55:06+07:00 — START T6.2c pin/nhiệt offline: la-android-battery-log từ8993ec13, mỗi60s 4chỉsố khi phiên chạy/unplugged, defaultoff/GOriêng/private600/max2h/retention7ngày. Khôngadb/cài/API/GPU/key; unit+buildgitarchive.
+
+- 2026-10-25T12:05:07+07:00 — T6.5a nhận QA61d0ad2 ĐẠT source/archive322JVM+5Python/lint0error, APK e982d4d7 khớp; T6.2c đang chốt21unit và build archive, không adb/API/GPU.

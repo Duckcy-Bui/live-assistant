@@ -1026,3 +1026,9 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:00 po c3a2abb3: B2-ngắn ≤2400 (max 2324, dự phòng) + nháp Q11 owner; lead gửi Q11 cùng Q10.
 - 10-25 12:01 qa plan Q11 ĐẠT 58163b0f (B2-320 upper 2343,25đ < trần 2500); qa kiểm B2-ngắn c3a2abb3 trong lúc chờ.
 - 10-25 12:02 GỘP T5.81(1) → main 72823f09: brain 5edd4100 + qa ed369cb0. CPU: brain 759/3skip, tests 800, app 190, android-tools 93, node 284; voice lượt1 1 fail/642 (chạy cùng lúc voice dùng GPU, không lấy được tên), chạy lại 643/643 PASS. Ghi nhận flake voice chưa định danh; lần sau chạy -rf.
+- 10-25 12:03 qa B2-ngắn ĐẠT 07e12f82 (4/4 ≤2400, max 2324); giao qa săn flake voice dưới tải CPU.
+- 10-25 12:03 voice T5.82 xong (source 25b82fbb): ngưỡng phẩy 20/15 nhanh hơn ở 18/118 lượt (21–592ms), median cặp 0ms; giọng ngắn không tệ hơn (7,55%). Chưa đổi mặc định 25; chờ hash report → qa.
+- 10-25 12:04 voice T5.82 report 6398bb03 → qa review (sau săn flake).
+- 10-25 12:05 watchdog: po rảnh → giao cập nhật TASKS + hướng dẫn Android Cài đặt; voice FIFO fix, brain binding Q11, frontend T6.2c, qa săn flake.
+- 10-25 12:05 cand T6.5a: brain 1 fail test_fallback_metadata::...no_direct_selection dưới tải (QA chạy song song), chạy riêng 3/3 PASS; T6.5a không đụng server. Giao qa săn chung flake.
+- 10-25 12:06 cron: 5 agent chạy, không chặn; A06 không nối; cand T6.5a đang chạy tests/voice/app/android/node.
