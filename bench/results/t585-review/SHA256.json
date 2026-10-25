@@ -1,0 +1,19 @@
+{
+  "cpu.txt": {
+    "raw_sha256": "488ba0a49b968830bfccb2e0e137829833e330a7eed74475f17a247404b9253c",
+    "gzip_sha256": "685cef6107bf9cd0aac3a4bb9f74b8e76d8b987bfecaed6c45f4457522ac9a11"
+  },
+  "junit.xml": {
+    "raw_sha256": "6f79e220def8aaaf962aa2d1034d6d846670a16b19588ec850a7d78fb001d837",
+    "gzip_sha256": "d1daf339aa4f815174166a61a70ece7ac13bf7f46b0ffe39e669a678832c00e0"
+  },
+  "bench/results/t585-review/check.json": {
+    "sha256": "8a447bd5fa5342adc113d30c9ccffdb92a3d89d964d1db985e15276903be92f7"
+  },
+  "tests/fixtures/t585-review/cpu_check.py": {
+    "sha256": "904adef57dc582750f3e29d1a6142a50028516c179fcf8e1fd6b0383d425ebd0"
+  },
+  "tests/fixtures/t585-review/check.py": {
+    "sha256": "8babddb07bf3c8141de62432c493b0370a2d24f7e348ffe34904b39d7eab9bdc"
+  }
+}
