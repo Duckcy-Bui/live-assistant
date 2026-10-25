@@ -1,0 +1,13 @@
+{
+  "bench/results/memory-retention-b96289a7/fixed-audit.json": "6d3f17d6ddf2f56e2c087642331ff1d143bda1d33c1d0a26e97c1efd5b637b9b",
+  "bench/results/memory-retention-b96289a7/fixed-junit.xml.gz": "f481c12871719874fd7b4136feeab4ba9bce87b2cf87e25e4e450c401cc48cb4",
+  "bench/results/memory-retention-b96289a7/fixed.log.gz": "1e0ede09b4af50e79f18f7a2ef44112d19f926374c412f4805b2fe923f7d6149",
+  "bench/results/memory-retention-b96289a7/old-audit.json": "8de749ae2836657bbcd05afcecff9d31e78f6d90e1c08f94f4f5cbafe2696314",
+  "bench/results/memory-retention-b96289a7/old-junit.xml.gz": "906052a6d7890231754aa27d90cf9dcb5b95dc68d4689f348fa4f2a524a2bf27",
+  "bench/results/memory-retention-b96289a7/old-regression.log.gz": "27e1cfbe83252d899633ccca148c8e2d810481b2f3f6b11022029066b37e903c",
+  "bench/results/memory-retention-b96289a7/qa-legacy-results.json": "28c51e20c41ba2f7066c575ae9c35bb2e8f43f9d207644cacc45fb0274ec5433",
+  "bench/results/memory-retention-b96289a7/summary.json": "a2d0ff3127fe9cc57e47c67243d9ce3530727f0c9275a322f8791c77d5a13941",
+  "bench/results/memory-retention-b96289a7/unchanged-pc-filter-android-trees.json": "59da8c7525beef6cecf8614ab6d257f32ab2f66ecb3b40604e46100c339f584d",
+  "bench/MEMORY-EVASIONS-RETENTION-b96289a7-REVIEW.md": "71c7d3f2b689cd8320b9b4664ba0f3de71f5d28afcf7cb80bd05d37ae0847bdb",
+  "tests/fixtures/memory-retention-fix/qa_retention.py": "dee94f50bd620fab941741bdf1650650e227e172b98848c4904fb55ec822b145"
+}

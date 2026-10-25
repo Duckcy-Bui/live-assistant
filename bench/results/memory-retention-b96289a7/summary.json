@@ -1,0 +1,29 @@
+{
+  "pin": "b96289a74a2085ce0b809dadb98aee882b8163f1",
+  "parent": "684f0b2fa6294f6821eaf06eeb7037178971e703",
+  "verdict": "PASS_SOURCE_CPU_P2_RETENTION_CLOSED",
+  "old_qa_regression": {
+    "failed": 12,
+    "passed": 0
+  },
+  "fixed_scope": {
+    "passed": 96,
+    "subtests": 168,
+    "pytest_seconds": 6.77
+  },
+  "qa_new_cases": 12,
+  "qa_old_read_cases": 12,
+  "owner_scope_cases": 72,
+  "blocked_attempts": [],
+  "android_unchanged": true,
+  "inherited_jvm": {
+    "passed": 431,
+    "qa_parity_tests": 2,
+    "parity_cases": 120,
+    "evidence_commit": "7826553bd4420baba62c1da8144dcc7d5eeb6895",
+    "rerun": false
+  },
+  "api_gpu_adb_hog": false,
+  "real_notes_accessed": false,
+  "device_runtime": "UNRUN"
+}

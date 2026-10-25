@@ -1,0 +1,24 @@
+{
+  "paths": {
+    "android": {
+      "684f0b2f": "7b25d19c2219061eae666fbbc1d23af8ec101900",
+      "b96289a7": "7b25d19c2219061eae666fbbc1d23af8ec101900"
+    },
+    "server/brain/memory_schema.py": {
+      "684f0b2f": "9863703648f5a8236720c93650fd12a22556787b",
+      "b96289a7": "9863703648f5a8236720c93650fd12a22556787b"
+    },
+    "server/brain/memory_secret_labels.py": {
+      "684f0b2f": "5bd42030cfee7e51cee1ba6d8f9dea5fec237e50",
+      "b96289a7": "5bd42030cfee7e51cee1ba6d8f9dea5fec237e50"
+    }
+  },
+  "changed_files": [
+    "server/brain/memory_store.py",
+    "server/brain/reviews/MEMORY-EVASIONS-RETENTION-EVIDENCE.json",
+    "server/brain/reviews/MEMORY-EVASIONS-RETENTION-FIX.md",
+    "server/brain/test_memory_unsafe_retention.py"
+  ],
+  "source_only": true,
+  "gradle_repeated": false
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "case": "E01_literal",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E01_literal",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E04_real",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E04_real",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E01_real",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E01_real",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E02",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E02",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E03",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E03",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E04_literal",
+    "operation": "delete",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  },
+  {
+    "case": "E04_literal",
+    "operation": "cleanup",
+    "old_content_valid": true,
+    "unsafe_get_blocked": true,
+    "unsafe_list_hidden": true,
+    "unsafe_deleted": true,
+    "safe_sibling_bytes_unchanged": true,
+    "disabled": true,
+    "epoch_delta": 1
+  }
+]
