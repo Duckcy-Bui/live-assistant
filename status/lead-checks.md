@@ -1040,3 +1040,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:11 GỘP T6.5a + sửa ICU → main 65217555: frontend adffde73, po 026031f4/78649238, qa 61d0ad2f, ICU b6008371 (trước đây chỉ trong APK cài, chưa main). CPU: brain 758+1 flake, tests 799+1 flake (cả hai chạy riêng PASS, máy bận do QA săn flake), voice 643, app 190, android-tools 98, node 284. Gradle archive: assembleDebug+testDebugUnitTest 323/0 fail, APK b39385eb 23586624 byte.
 - 10-25 12:12 GỘP T6.2b → main 2c0ef568: voice 833e84c5+25669381, qa ce8b5d3a+f2e1feda. Diff chỉ android/tools, docs/spike, bench, tests/fixtures → chạy android-tools 140 PASS, tests 800 PASS (không đụng server/web).
 - 10-25 12:12 voice T5.83 931dd067 (sản phẩm đã warmup, 5 test fake) → qa; voice review chéo T6.2c; qa hàng: Q11 binding ưu tiên → T5.82 → T5.83; flake 73b3c2dd chưa tái hiện (giả thuyết chờ wall 3s), dừng sau 5 lượt voice; po copy Cài đặt khi cờ T6.5b bật.
+- 10-25 12:14 qa flake mới: brain test_memory_runtime:178 wait_for 3s Timeout dưới tải (6,075s). Kết luận tạm: test chờ wall 3s nhạy tải; giao qa kiểm kê chỗ wait ≤5s để sửa test-only sau Q11.
+- 10-25 12:15 watchdog: 5 agent chạy (brain Q11 binding, voice review T6.2c, frontend T6.5b, po copy cờ, qa săn flake); không chặn.
+- 10-25 12:15 cron: la-* chạy, không chặn; A06 không nối.

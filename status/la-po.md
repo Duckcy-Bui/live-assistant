@@ -786,3 +786,5 @@
 - 2026-10-25T12:07:49+07:00 — BẮT ĐẦU lead: TASKS cây chính thêm/cập nhật T5.80–82 đợt25/10, T6.2b/c,T6.5a theohash đượcgiao; giữ lịch sử G2 cũtrùngmã. HướngdẫnAndroid Càiđặt chỉchốtsauhashgộpthật; main0641adc2 chưaCaiDatActivity, đangchờleadgộp. Khôngtest/build/API/GPU/A06.
 
 - 2026-10-25T12:09:40+07:00 — CHỜ GỘP T6.5a để chốt hướng dẫn: TASKS đã thêm6dòng nhóm25/10, giữ G2cũ; FIFO fix25669381 chờQA. docs/spec/android-user-guide.md đãsoạnNHÁP,chưacommit. Main0641adc2 chưaCaiDatActivity, nên chưa ghi tínhnăngđãgộp theo yêu cầu lead. Không build/chạy/API/GPU.
+
+- 2026-10-25T12:14:38+07:00 — BẮT ĐẦU chốt hướng dẫn Cài đặt theo main65217555 và TASKS theo lead; soạn biến thể copy mục6.6 khi cờ T6.5b bật: áp dụng hồ sơ từ phiên sau, Chung giữ như cũ; cờ tắt giữ nguyên copy. Chỉ docs/kiểm văn bản, không API/key/build/A06/GPU.
