@@ -1,0 +1,10 @@
+{
+  "peer": "2e1b97087d92538072301ce875a9fc8763a18099",
+  "tests": ["server/voice/tests/test_q6_multi_replay.py", "server/voice/tests/test_cap_audio.py"],
+  "passed": 38,
+  "pytest_seconds": 0.37,
+  "exit_code": 0,
+  "blocked_attempts": [],
+  "real_asr": false,
+  "real_audio_read": false
+}

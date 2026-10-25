@@ -1,0 +1,158 @@
+{
+  "actual_directory_entries": 0,
+  "arm_errors": {
+    "current": 38,
+    "hotwords": 38,
+    "no_prompt": 77,
+    "short": 49
+  },
+  "audio_read": false,
+  "baseline": {
+    "d": 10,
+    "errors": 40,
+    "i": 5,
+    "n": 379,
+    "s": 25
+  },
+  "baseline_rows_checked": 30,
+  "blocked_attempts": [],
+  "glossary_runtime_test": "UNRUN",
+  "glossary_terms": 16,
+  "input_pins": {
+    "audio_manifest": "c07a4761a66151d4d3cb2eae26b4f7fada512b99dd8056ca80b733e63c3788b2",
+    "config": "948e38de48630fb6ddb498d55e2766853ea00e533f372907492d69ee49f80ad6",
+    "manifest": "fe3f9eb613f476a805372f0a5d83c20fa49dd6b1355028e0180c39ebeb4e3af9",
+    "raw": "f8aa256d04f93a464cad52de6b241ea4c17db616c5bd57143aab55b5375ac6ac",
+    "reference": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0"
+  },
+  "manifest_files_absent": 60,
+  "no_asr_replay": true,
+  "peer_report": "2e1b97087d92538072301ce875a9fc8763a18099",
+  "profile_cells": {
+    "current": {
+      "chung": {
+        "d": 2,
+        "errors": 3,
+        "i": 0,
+        "n": 88,
+        "s": 1
+      },
+      "code": {
+        "d": 5,
+        "errors": 10,
+        "i": 0,
+        "n": 100,
+        "s": 5
+      },
+      "nestwidget": {
+        "d": 2,
+        "errors": 19,
+        "i": 4,
+        "n": 102,
+        "s": 13
+      },
+      "viet-tai-lieu": {
+        "d": 1,
+        "errors": 6,
+        "i": 0,
+        "n": 89,
+        "s": 5
+      }
+    },
+    "hotwords": {
+      "chung": {
+        "d": 1,
+        "errors": 2,
+        "i": 0,
+        "n": 88,
+        "s": 1
+      },
+      "code": {
+        "d": 5,
+        "errors": 10,
+        "i": 0,
+        "n": 100,
+        "s": 5
+      },
+      "nestwidget": {
+        "d": 3,
+        "errors": 20,
+        "i": 5,
+        "n": 102,
+        "s": 12
+      },
+      "viet-tai-lieu": {
+        "d": 1,
+        "errors": 6,
+        "i": 0,
+        "n": 89,
+        "s": 5
+      }
+    },
+    "no_prompt": {
+      "chung": {
+        "d": 16,
+        "errors": 18,
+        "i": 0,
+        "n": 88,
+        "s": 2
+      },
+      "code": {
+        "d": 1,
+        "errors": 11,
+        "i": 2,
+        "n": 100,
+        "s": 8
+      },
+      "nestwidget": {
+        "d": 16,
+        "errors": 35,
+        "i": 4,
+        "n": 102,
+        "s": 15
+      },
+      "viet-tai-lieu": {
+        "d": 5,
+        "errors": 13,
+        "i": 2,
+        "n": 89,
+        "s": 6
+      }
+    },
+    "short": {
+      "chung": {
+        "d": 3,
+        "errors": 6,
+        "i": 0,
+        "n": 88,
+        "s": 3
+      },
+      "code": {
+        "d": 5,
+        "errors": 12,
+        "i": 1,
+        "n": 100,
+        "s": 6
+      },
+      "nestwidget": {
+        "d": 3,
+        "errors": 23,
+        "i": 4,
+        "n": 102,
+        "s": 16
+      },
+      "viet-tai-lieu": {
+        "d": 1,
+        "errors": 8,
+        "i": 0,
+        "n": 89,
+        "s": 7
+      }
+    }
+  },
+  "report_sha256": "df1d736b774ddeed3938157af2910abc08383bf933f5cc9e00fbe0b7c2334c4b",
+  "rows_checked": 120,
+  "source": "3710188fd602ec641918b2bd88cd9af3e464e500",
+  "status": "PASS",
+  "tech_errors": 11
+}
