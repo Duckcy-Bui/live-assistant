@@ -1178,3 +1178,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:31 GỘP docs kế hoạch A5 tự quan sát v2 → main f47439b4: brain 979f1a9a+7053acfa, po rà 641737c5 (chỉ docs, không chạy suite). Chưa owner duyệt (AO1–5).
 - 10-25 15:34 OWNER trả lời: Q10 giữ, Q11 đồng ý, Q12 thử 3s, AM1–4 + AO1–5 theo đề xuất → L-67. Kế hoạch: gộp pin-time (đang test) → freeze main → Q11 preflight/GO → sau Q11 áp Q12.
 - 10-25 15:35 cron: brain chờ FREEZE Q11, frontend a11y, qa E01–E04, voice/po chờ; A06 không nối; cand pin-time chạy.
+- 10-25 15:37 watchdog: brain/voice/po chờ freeze Q11 (đúng kế hoạch); frontend a11y, qa E01–E04.
+- 10-25 15:40 GỘP pin-time schema2 + tool PC → main bbf9e2c1: frontend 11820f87/8b503a16, voice 502eeae3/725f9d0a (gồm review pin-time), frontend review ee616d31. 6 bộ 0 FAILED (android-tools 207); Gradle 451 JVM/lint OK, APK b778ae38.
+- 10-25 15:40 FREEZE main cho Q11 tại commit điều phối kế tiếp (không commit gì lên main tới REVOKE + release).
