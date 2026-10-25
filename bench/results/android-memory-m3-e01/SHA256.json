@@ -1,0 +1,10 @@
+{
+  "archive-jvm.xml.gz": "e8f9be7c0967ba5b4cedc19ac8e1e59584d44b5e2c7a4aacbbd88847dc6cbb98",
+  "archive-source-sha256.json": "a347e4a17ec0f0fbcd70d263941f26ec24f4d693ed7daa2d24257fde64172142",
+  "clean-build-summary.json": "e0adf1af6d9bbdae73b56f2f0050a3f9cbdbf9a05f938ab8b5b023d85956cbc9",
+  "clean-build.log.gz": "0d0f0a174e505395667659e7f664560e7b47cd7605b99373c9b672d817014ca4",
+  "qa-jvm.xml.gz": "90840d9f5f8d3ded89378d765ef5e424143a07d08605a8411e3aee9a3a3ea097",
+  "qa-probes.log.gz": "65ef217dc7774cd5c6c3fac2db81a84624b6a0da279616882a8532333f8e7f81",
+  "qa-summary.json": "1c94dbb5ec3a7b9568e2399cefd18ba6fe676e887cebab1dd0a4007fe8ba5f63",
+  "unchanged-boundaries.json": "09a8b3820e9c7143f77956a50f0439c560508261d7a58ad8694c474d1842299c"
+}

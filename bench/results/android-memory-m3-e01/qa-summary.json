@@ -1,0 +1,15 @@
+{
+  "pin": "0f3d205932965e59e3d0ad66a5dac12014b460e5",
+  "qa_additional_jvm": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_seconds": 0.017,
+  "all_original_archive_files_unchanged_after_probe": true,
+  "known_issue_E01": "CLOSED_SOURCE_JVM",
+  "android_render_device_runtime": "UNRUN",
+  "adb_api_gpu_hog": false,
+  "lint_not_repeated": "prior QA404b8a71 0 errors/9 warnings and owner0f3d2059 0 errors/9 warnings remain separately attributed"
+}

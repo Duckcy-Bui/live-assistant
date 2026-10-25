@@ -1,0 +1,11 @@
+{
+  "unchanged_files_sha256": {
+    "android/app/src/main/AndroidManifest.xml": "df8430fa9b624f72bf67fbd4708e353b5a0c62304894ba297f37ef2cfc66035a",
+    "android/app/build.gradle.kts": "712b7d4e23274473501f30c485e7185d094c9a088c0debedb9ae39476b91a589",
+    "android/app/src/main/java/vn/live/assistant/nho/CauNho.kt": "453b276cd971d6e36fa1ace2af2c71339c8be63cb7514d1f4fe666b042e3d4da",
+    "android/app/src/main/java/vn/live/assistant/nho/CoNho.kt": "00910b5a993c2a060509778a5361e3d12346a361c69a5725aee1baf220812ab1",
+    "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": "1209ab036a4b63252de437175bf2f8beda1ea94dda9a47b1f24ddf58544507cf"
+  },
+  "activity_lifecycle_secure_prefix_equal": true,
+  "dialog_secure_and_form_tail_equal": true
+}

@@ -1,6 +1,6 @@
 # M3 — UI quản lý ghi chú Android
 
-Review `7d8ebf40` → **`404b8a71f107a6ecbf40300a58d39d49e269df5e`**, nền `584bb676f9e559eec858d6c93a309e86d6c3de36`; evidence owner `912a823e` chỉ bổ sung báo cáo. **ĐẠT source/JVM trong phạm vi cổng an toàn đã kiểm; E-01 của PO vẫn MỞ, chờ frontend sửa rồi kiểm lại.** Không có blocker mới trong phạm vi này. Chưa kết luận UI/recents/riêng tư trên A06.
+Review `7d8ebf40` → **`404b8a71f107a6ecbf40300a58d39d49e269df5e`**, nền `584bb676f9e559eec858d6c93a309e86d6c3de36`; evidence owner `912a823e` chỉ bổ sung báo cáo. **ĐẠT source/JVM trong phạm vi cổng an toàn đã kiểm. E-01 từng mở ở bản này; đã khép source/JVM trên `0f3d2059` theo phụ lục dưới.** Không có blocker mới trong phạm vi này. Chưa kết luận UI/recents/riêng tư trên A06.
 
 ## Cổng nguồn
 
@@ -30,8 +30,22 @@ Lần compile **probe QA** đầu dùng `Files.writeString`, không có trong st
 
 ## Điểm mở và giới hạn
 
-**E-01 đã biết từ PO/lead:** `GhiChuActivity.kt:143/:179/:82–94` có thể hiện “Chưa có ghi chú” cùng lỗi/đang đọc. Không đóng E-01 từ lượt JVM này, không báo lại như phát hiện mới; chờ hash fix và kiểm phần đổi. Số JVM/controller không chứng minh render Compose đúng khi lỗi/đang tải.
+**Tình trạng E-01 ở bản `404b8a71`:** `GhiChuActivity.kt:143/:179/:82–94` có thể hiện “Chưa có ghi chú” cùng lỗi/đang đọc. Lượt 402 JVM/controller phía trên chưa đóng E-01 và không chứng minh render Compose đúng khi lỗi/đang tải. Kết quả kiểm commit sửa được ghi riêng ở phụ lục, không thay kết quả lịch sử.
 
 Recents, ảnh chụp/chia sẻ, dialog/IME/clipboard, Android Os/FD/SELinux, kill/reopen và hiệu quả xóa nháp khi lifecycle thật: **UNRUN**. Cờ mặc định vẫn tắt; kho M1 cục bộ không được nhận là mã hóa. Chưa nối M2 hoặc tóm tắt, chưa duyệt mở cờ/AM1–AM4/GO. Không adb, API/GET/key thật, GPU, cài máy hay merge main.
 
 Evidence `bench/results/android-memory-m3-404b8a71/` có log nén, XML 402 + 4, lint, aapt2, SHA archive và manifest evidence. Probe nguồn tại `tests/fixtures/android-memory-m3/`, chỉ inject vào archive QA, không sửa nhánh frontend.
+
+## Phụ lục E-01 — 25/10/2026, `923d68b7` + `0f3d2059`
+
+**ĐẠT, khép E-01 ở mức source/JVM** trên `0f3d205932965e59e3d0ad66a5dac12014b460e5`. HEAD evidence `1a3ee9763ddae759f34082647b589be7e4fc9782` chỉ thêm báo cáo. Rà đúng điều kiện PO `f27bc896`, không đổi copy và không mở cờ.
+
+- Diff code chỉ `DocDanhSachGhiChu.kt`, `GhiChuActivity.kt`, test trạng thái mới. Trạng thái phân biệt chưa đọc/đang đọc/thành công/lỗi; bắt đầu đọc bỏ kết quả cũ trước I/O. Chỉ thành công rỗng có `hienRong=true`; Activity còn yêu cầu `!busy`. Retry đồng thời bỏ thông báo cũ ngay khi bắt đầu thao tác.
+- Thành công/lỗi của yêu cầu đọc chỉ được nhận khi đang chờ **đúng số lần và hồ sơ**. Callback trùng/muộn không thay kết quả đã chốt. Đổi hồ sơ bỏ kết quả cũ; exception đi theo nhánh lỗi, không chuyển thành danh sách rỗng. Đường `chay` lỗi đọc cũng xóa kết quả trước khi hiển thị thông báo.
+- Copy PO, cờ/controller, manifest/Gradle không đổi byte. Phần lifecycle/FLAG_SECURE của Activity và phần dialog SecureOn/form giữ nguyên byte; không đổi tiền/GO/network/model hoặc tạo note.
+
+QA trích archive mới `/tmp/qa-m3-e01-0f3d2059`: **275 file SHA giữ nguyên**, chỉ thêm SDK local.properties ngoài manifest nguồn. `clean assembleDebug testDebugUnitTest` offline: **410 PASS, 0 fail/error/skip**, build **26 s**, gồm đủ 8 regression mới. Sau đó inject riêng hai test QA: **2 PASS**, kiểm callback A→B→A không nhận A cũ, callback trùng, lỗi→retry→thành công và lỗi muộn không ghi đè. Không cộng chúng thành một lượt full 412.
+
+APK **23.868.347 byte**, SHA256 **`0892cab6ea76477568703031c31d0f0678a61297a516aefcfd3547ecc3121abc`**, trùng owner. Lint không chạy lại trong recheck hẹp này: QA 0 lỗi/9 cảnh báo ở `404b8a71` và owner 0 lỗi/9 cảnh báo ở `0f3d2059` được giữ đúng nguồn, không nhận là số QA mới.
+
+Evidence mới `bench/results/android-memory-m3-e01/` giữ XML full410 trước inject, XML QA2, log build/probe nén, SHA archive và các ranh giới không đổi. Probe tại `tests/fixtures/android-memory-m3-e01/`. Không sửa worktree frontend, không CPU hog/API/key/GPU/adb/cài; render Compose/A06/recents/Android FS vẫn **UNRUN**, review không thay GO hoặc nghiệm thu thiết bị.
