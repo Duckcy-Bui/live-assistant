@@ -1,0 +1,8 @@
+{
+  "time": "2026-10-25T13:52:07+07:00",
+  "signal": "SIGINT",
+  "owned_child_pids": [
+    2309406
+  ],
+  "reason": "QA guard misresolved relative open(data) with dir_fd; not peer SQLite failure"
+}

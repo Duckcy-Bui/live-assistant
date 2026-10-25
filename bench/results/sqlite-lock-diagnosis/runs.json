@@ -1,0 +1,102 @@
+[
+  {
+    "name": "old-normal",
+    "root": "/tmp/laqa-sql-old",
+    "repeats": 10,
+    "load_cpu": null,
+    "workers": [],
+    "exit_code": 0,
+    "seconds": 31.89395150999917,
+    "pid": 2291849,
+    "argv": [
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/sqlite-lock-diagnosis/repeat_vision.py",
+      "/tmp/laqa-sql-old",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/sqlite-lock-diagnosis/old-normal",
+      "10"
+    ],
+    "reaped": []
+  },
+  {
+    "name": "old-loaded",
+    "root": "/tmp/laqa-sql-old",
+    "repeats": 20,
+    "load_cpu": "11",
+    "workers": [
+      {
+        "pid": 2292985,
+        "alive_at_test_end": true,
+        "cpu_s": 16.43
+      },
+      {
+        "pid": 2292986,
+        "alive_at_test_end": true,
+        "cpu_s": 16.42
+      }
+    ],
+    "exit_code": 0,
+    "seconds": 46.76708579900151,
+    "pid": 2292987,
+    "argv": [
+      "taskset",
+      "-c",
+      "11",
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/sqlite-lock-diagnosis/repeat_vision.py",
+      "/tmp/laqa-sql-old",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/sqlite-lock-diagnosis/old-loaded",
+      "20"
+    ],
+    "reaped": [
+      {
+        "pid": 2292985,
+        "exit_code": -15
+      },
+      {
+        "pid": 2292986,
+        "exit_code": -15
+      }
+    ]
+  },
+  {
+    "name": "main-loaded",
+    "root": "/tmp/laqa-sql-main",
+    "repeats": 20,
+    "load_cpu": "11",
+    "workers": [
+      {
+        "pid": 2295883,
+        "alive_at_test_end": true,
+        "cpu_s": 16.37
+      },
+      {
+        "pid": 2295884,
+        "alive_at_test_end": true,
+        "cpu_s": 16.34
+      }
+    ],
+    "exit_code": 0,
+    "seconds": 47.36272327500046,
+    "pid": 2295886,
+    "argv": [
+      "taskset",
+      "-c",
+      "11",
+      "/home/duckcy/work/live-assistant/.venv/bin/python",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/sqlite-lock-diagnosis/repeat_vision.py",
+      "/tmp/laqa-sql-main",
+      "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/sqlite-lock-diagnosis/main-loaded",
+      "20"
+    ],
+    "reaped": [
+      {
+        "pid": 2295883,
+        "exit_code": -15
+      },
+      {
+        "pid": 2295884,
+        "exit_code": -15
+      }
+    ]
+  }
+]

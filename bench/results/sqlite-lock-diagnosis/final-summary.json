@@ -1,0 +1,489 @@
+{
+  "time": "2026-10-25T14:14:41+07:00",
+  "conclusion": "NOT_REPRODUCED_HOLDER_UNIDENTIFIED",
+  "stop_after_one_historical_full": true,
+  "repeats": {
+    "old-normal": {
+      "passed": 50,
+      "failed": 0,
+      "seconds": 31.07775145499909,
+      "connections": 1200,
+      "databases": 50,
+      "unclosed": [],
+      "sqlite_errors": 0,
+      "select_overlaps_other_write_transaction": 0,
+      "blocked_attempts": []
+    },
+    "old-loaded": {
+      "passed": 100,
+      "failed": 0,
+      "seconds": 43.70205626999814,
+      "connections": 2400,
+      "databases": 100,
+      "unclosed": [],
+      "sqlite_errors": 0,
+      "select_overlaps_other_write_transaction": 0,
+      "blocked_attempts": []
+    },
+    "main-loaded": {
+      "passed": 100,
+      "failed": 0,
+      "seconds": 44.26268516800337,
+      "connections": 2400,
+      "databases": 100,
+      "unclosed": [],
+      "sqlite_errors": 0,
+      "select_overlaps_other_write_transaction": 0,
+      "blocked_attempts": []
+    }
+  },
+  "historical_full": {
+    "revision": "e9d6bc5e103b7e6ec70deeac17169bb8c76aa614",
+    "passed": 727,
+    "failed": 3,
+    "subtests_passed": 3141,
+    "pytest_seconds": 358.85,
+    "suite_not_green": true,
+    "logger_mock_collisions": [
+      {
+        "nodeid": "server/brain/test_config.py::ConfigTests::test_dedicated_key_only_for_brain_tts_and_nested_paths_without_reading",
+        "seconds": 0.004328690003603697,
+        "classification": "QA logger Path.open while peer mocked Path.open; not SQLite"
+      },
+      {
+        "nodeid": "server/brain/test_credentials.py::KeySchemaTests::test_exact_two_paths_only_for_brain_and_defaults_unchanged",
+        "seconds": 0.004690811001637485,
+        "classification": "QA logger Path.open while peer mocked Path.open; not SQLite"
+      },
+      {
+        "nodeid": "server/brain/test_model_catalog.py::CatalogTests::test_stat_only_and_missing_empty_directory",
+        "seconds": 0.0010088440030813217,
+        "classification": "QA logger Path.open while peer mocked Path.open; not SQLite"
+      }
+    ],
+    "connections": 18957,
+    "operations": 90455,
+    "database_count": 542,
+    "sqlite_errors": 0,
+    "cross_test_shared_database_paths": {},
+    "closure_counts": {
+      "explicit": 18802,
+      "gc": 155
+    },
+    "gc_sources": {
+      "server/brain/test_observe_budget.py:151:test_legacy_requests_unknown_timestamp_are_not_free_hour": 1,
+      "server/brain/t540_guards.py:24:ledger_admission": 111,
+      "server/brain/t570_entrypoint.py:56:ledger_admission": 43
+    },
+    "gc_last_transaction_true": 0,
+    "open_at_summary": [],
+    "target_nodes": [
+      {
+        "nodeid": "server/brain/test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+        "event": "start",
+        "mono": 61475.943206449
+      },
+      {
+        "nodeid": "server/brain/test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+        "event": "setup",
+        "outcome": "passed",
+        "seconds": 0.001839493001170922,
+        "report_type": "TestReport"
+      },
+      {
+        "nodeid": "server/brain/test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+        "event": "call",
+        "outcome": "passed",
+        "seconds": 0.1960676759990747,
+        "report_type": "TestReport"
+      },
+      {
+        "nodeid": "server/brain/test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+        "event": "teardown",
+        "outcome": "passed",
+        "seconds": 0.00022310200438369066,
+        "report_type": "TestReport"
+      }
+    ],
+    "target_connection_count": 32,
+    "target_closure_counts": {
+      "explicit": 32
+    },
+    "blocked_attempts": []
+  },
+  "cancelled_admission": {
+    "settings": {
+      "journal_mode": "wal",
+      "busy_timeout_ms": 5000,
+      "locking_mode": "normal"
+    },
+    "events": [
+      {
+        "hedge": false,
+        "iteration": 0,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0002739020055742003,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 1,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00013621700054500252,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 2,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0001424449947080575,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 3,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00014165400352794677,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 4,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00017424199904780835,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 5,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00017598900012671947,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 6,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0001621999981580302,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 7,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00019300999701954424,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 8,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0001668069962761365,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": false,
+        "iteration": 9,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00016149300063261762,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 1.0,
+          "status": "unknown"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 0,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00014848400314804167,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 1,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00018979000014951453,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 2,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00019925100059481338,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 3,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00017899999511428177,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 4,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0002036340010818094,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 5,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0001624080032343045,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 6,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00019015299767488614,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 7,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.0001679640045040287,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 8,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00019962099759140983,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      },
+      {
+        "hedge": true,
+        "iteration": 9,
+        "holder": {
+          "thread": 126882011133632,
+          "transaction": true,
+          "operation": "reserve._stamp_request; before commit/close"
+        },
+        "read_s": 0.00018500300211599097,
+        "not_visible_before_commit": true,
+        "after_callback": {
+          "vnd": 0.0,
+          "status": "final"
+        }
+      }
+    ],
+    "callback_errors": [],
+    "blocked_attempts": []
+  },
+  "wal_real_write_close": {
+    "sqlite_version": "3.45.1",
+    "results": [
+      {
+        "keeper": false,
+        "journal_mode": "wal",
+        "busy_timeout_ms": 5000,
+        "locking_mode": "normal",
+        "iterations": 3000,
+        "counts": {
+          "writer": 3000,
+          "reader": 3000
+        },
+        "seconds": 37.225498357001925,
+        "errors": [],
+        "max_snapshot_s": 0.3293805150024127,
+        "unique_db_per_scenario": true
+      },
+      {
+        "keeper": true,
+        "journal_mode": "wal",
+        "busy_timeout_ms": 5000,
+        "locking_mode": "normal",
+        "iterations": 3000,
+        "counts": {
+          "writer": 3000,
+          "reader": 3000
+        },
+        "seconds": 22.04691294999793,
+        "errors": [],
+        "max_snapshot_s": 0.001011901993479114,
+        "unique_db_per_scenario": true
+      }
+    ],
+    "blocked_attempts": []
+  },
+  "exclusive_control": {
+    "scope": "artificial exclusive-lock control; NOT reproduction of historical VisionContext failure",
+    "journal_mode": "wal",
+    "locking_mode": "exclusive",
+    "holder_pid": 2312794,
+    "holder_still_open": true,
+    "error": {
+      "type": "OperationalError",
+      "message": "database is locked",
+      "code": 5,
+      "name": "SQLITE_BUSY",
+      "seconds": 5.004358613994555
+    },
+    "after_holder_close_snapshot_passed": true,
+    "blocked_attempts": []
+  },
+  "git_status": {
+    "/tmp/laqa-sql-old": [],
+    "/tmp/laqa-sql-main": [
+      "?? server/brain/t563-mlthryy2/",
+      "?? tmp8vhfgtpo/"
+    ]
+  },
+  "tracked_peer_diff": {
+    "/tmp/laqa-sql-old": "",
+    "/tmp/laqa-sql-main": ""
+  },
+  "test_processes_finished": true
+}

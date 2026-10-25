@@ -1,0 +1,311 @@
+{
+  "settings": {
+    "journal_mode": "wal",
+    "busy_timeout_ms": 5000,
+    "locking_mode": "normal"
+  },
+  "events": [
+    {
+      "hedge": false,
+      "iteration": 0,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0002739020055742003,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 1,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00013621700054500252,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 2,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0001424449947080575,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 3,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00014165400352794677,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 4,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00017424199904780835,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 5,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00017598900012671947,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 6,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0001621999981580302,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 7,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00019300999701954424,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 8,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0001668069962761365,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": false,
+      "iteration": 9,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00016149300063261762,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 1.0,
+        "status": "unknown"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 0,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00014848400314804167,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 1,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00018979000014951453,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 2,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00019925100059481338,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 3,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00017899999511428177,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 4,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0002036340010818094,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 5,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0001624080032343045,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 6,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00019015299767488614,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 7,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.0001679640045040287,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 8,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00019962099759140983,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    },
+    {
+      "hedge": true,
+      "iteration": 9,
+      "holder": {
+        "thread": 126882011133632,
+        "transaction": true,
+        "operation": "reserve._stamp_request; before commit/close"
+      },
+      "read_s": 0.00018500300211599097,
+      "not_visible_before_commit": true,
+      "after_callback": {
+        "vnd": 0.0,
+        "status": "final"
+      }
+    }
+  ],
+  "callback_errors": [],
+  "blocked_attempts": []
+}

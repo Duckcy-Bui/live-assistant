@@ -1,0 +1,28 @@
+{
+  "pid": 2349058,
+  "argv": [
+    "taskset",
+    "-c",
+    "10,11",
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/sqlite-lock-diagnosis/full_sqlite.py",
+    "/tmp/laqa-sql-old",
+    "/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/sqlite-lock-diagnosis/full-old-final"
+  ],
+  "exit_code": 1,
+  "seconds": 361.53144293499645,
+  "cpu": "10,11",
+  "workers": [
+    {
+      "pid": 2349057,
+      "alive_at_suite_end": true,
+      "cpu_s": 348.69
+    }
+  ],
+  "reaped": [
+    {
+      "pid": 2349057,
+      "exit_code": -15
+    }
+  ]
+}

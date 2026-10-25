@@ -2,6 +2,8 @@
 
 Ghi báo cáo: 2026-10-25T09:38:44.100174+07:00
 
+Cập nhật đợt điều tra bổ sung ngày25/10 lúc14:11: đã khép theo chốt lead với kết luận **“không tái hiện, chưa xác định holder”**, không sửa ledger/timeout và không tuyên bố fix gốc. Xem [báo cáo và toàn bộ giới hạn](SQLITE-LOCK-DIAGNOSIS.md); các nhận định “MỞ” phía dưới là trạng thái tại lần review09:38.
+
 Pin chính `e9d6bc5e103b7e6ec70deeac17169bb8c76aa614`, cha plan `3343b45ed549db1dcbf38613334a7127f5d63813`; sửa iterator `5889e1dfead8de0e71d71643eb4af4b2c70998b8`. Checkout QA ghim riêng `/tmp/laqa-l63-runner-e9d6bc5` và `/tmp/laqa-l63-runner-5889e1d`. Theo lead09:20/09:29, ngày25/10/2026.
 
 **ĐẠT phần mã L63/source và CPU tập trung của chuỗi e9d6bc5+5889e1d**; chưa thấy blocker mới trong phần lịch, prefix/hint, tiền/GO. Lỗi legacy69 do timeout riêng của iterator đã khép bằng lịch69 thật của fixture trên5889. **Điều tra SQLite vẫn MỞ**: chưa tái hiện hoặc xác định writer gây `database is locked` trong full suite owner. Không gọi toàn bộ brain xanh, không kết luận GO/runtime/GPU/thiết bị hoặc nghiệm thu.

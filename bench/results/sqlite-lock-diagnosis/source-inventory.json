@@ -1,0 +1,1158 @@
+{
+  "old_revision": "e9d6bc5e103b7e6ec70deeac17169bb8c76aa614",
+  "main_revision": "2b5ace4bd850e7c01c76a87005b830038c9d7d5c",
+  "sources": {
+    "server/brain/ledger.py": {
+      "old_sha256": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+      "main_sha256": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "money",
+          "line": 15,
+          "end": 19
+        },
+        {
+          "name": "__init__",
+          "line": 23,
+          "end": 43
+        },
+        {
+          "name": "_connect",
+          "line": 46,
+          "end": 52
+        },
+        {
+          "name": "reserve",
+          "line": 54,
+          "end": 55
+        },
+        {
+          "name": "reserve_hedge",
+          "line": 57,
+          "end": 61
+        },
+        {
+          "name": "reserve_with_reason",
+          "line": 63,
+          "end": 79
+        },
+        {
+          "name": "_reserve",
+          "line": 81,
+          "end": 99
+        },
+        {
+          "name": "settle",
+          "line": 101,
+          "end": 114
+        },
+        {
+          "name": "mark_unknown",
+          "line": 116,
+          "end": 118
+        },
+        {
+          "name": "tag_provider",
+          "line": 120,
+          "end": 131
+        },
+        {
+          "name": "snapshot",
+          "line": 133,
+          "end": 141
+        },
+        {
+          "name": "cost_snapshot",
+          "line": 143,
+          "end": 156
+        },
+        {
+          "name": "__init__",
+          "line": 161,
+          "end": 165
+        },
+        {
+          "name": "reserve",
+          "line": 167,
+          "end": 169
+        },
+        {
+          "name": "reserve_hedge",
+          "line": 171,
+          "end": 182
+        },
+        {
+          "name": "settle",
+          "line": 184,
+          "end": 185
+        },
+        {
+          "name": "mark_unknown",
+          "line": 187,
+          "end": 188
+        },
+        {
+          "name": "promote",
+          "line": 190,
+          "end": 192
+        },
+        {
+          "name": "completed",
+          "line": 74,
+          "end": 77
+        }
+      ]
+    },
+    "server/brain/observe_budget.py": {
+      "old_sha256": "d398002c01f6945efcbc9d6d907f8d4a2da9c56147c3c79d8e7aef651a56e201",
+      "main_sha256": "d398002c01f6945efcbc9d6d907f8d4a2da9c56147c3c79d8e7aef651a56e201",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "wall",
+          "line": 8,
+          "end": 8
+        },
+        {
+          "name": "mono",
+          "line": 9,
+          "end": 9
+        },
+        {
+          "name": "_init_observe",
+          "line": 13,
+          "end": 27
+        },
+        {
+          "name": "_age",
+          "line": 29,
+          "end": 32
+        },
+        {
+          "name": "_groups",
+          "line": 34,
+          "end": 37
+        },
+        {
+          "name": "_holds",
+          "line": 39,
+          "end": 40
+        },
+        {
+          "name": "_rolling_amount",
+          "line": 42,
+          "end": 45
+        },
+        {
+          "name": "_admit_general",
+          "line": 47,
+          "end": 58
+        },
+        {
+          "name": "_stamp_request",
+          "line": 60,
+          "end": 62
+        },
+        {
+          "name": "observe_snapshot",
+          "line": 64,
+          "end": 66
+        },
+        {
+          "name": "_observe_snapshot",
+          "line": 68,
+          "end": 96
+        },
+        {
+          "name": "begin_observe",
+          "line": 98,
+          "end": 113
+        },
+        {
+          "name": "observe_frame",
+          "line": 115,
+          "end": 123
+        },
+        {
+          "name": "reserve_observe",
+          "line": 125,
+          "end": 135
+        },
+        {
+          "name": "_reserve_observe",
+          "line": 137,
+          "end": 160
+        },
+        {
+          "name": "finish_observe_llm",
+          "line": 162,
+          "end": 164
+        },
+        {
+          "name": "close_observe",
+          "line": 166,
+          "end": 169
+        },
+        {
+          "name": "observe_seen",
+          "line": 171,
+          "end": 174
+        },
+        {
+          "name": "mark_observe_seen",
+          "line": 176,
+          "end": 179
+        },
+        {
+          "name": "__init__",
+          "line": 183,
+          "end": 185
+        },
+        {
+          "name": "reserve",
+          "line": 186,
+          "end": 189
+        },
+        {
+          "name": "settle",
+          "line": 190,
+          "end": 190
+        },
+        {
+          "name": "mark_unknown",
+          "line": 191,
+          "end": 191
+        },
+        {
+          "name": "frees_slot",
+          "line": 78,
+          "end": 80
+        },
+        {
+          "name": "completed",
+          "line": 132,
+          "end": 133
+        }
+      ]
+    },
+    "server/brain/memory_budget.py": {
+      "old_sha256": "0fe0f0593edecd7af4e2e9d7af493ff0c80e7c1b3d8a6811f2dc1548ee974f37",
+      "main_sha256": "0fe0f0593edecd7af4e2e9d7af493ff0c80e7c1b3d8a6811f2dc1548ee974f37",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "_init_memory",
+          "line": 7,
+          "end": 10
+        },
+        {
+          "name": "_memory_groups",
+          "line": 12,
+          "end": 14
+        },
+        {
+          "name": "_memory_holds",
+          "line": 16,
+          "end": 17
+        },
+        {
+          "name": "_memory_snapshot",
+          "line": 19,
+          "end": 25
+        },
+        {
+          "name": "memory_snapshot",
+          "line": 27,
+          "end": 28
+        },
+        {
+          "name": "begin_memory",
+          "line": 30,
+          "end": 46
+        },
+        {
+          "name": "reserve_memory",
+          "line": 48,
+          "end": 57
+        },
+        {
+          "name": "_reserve_memory",
+          "line": 59,
+          "end": 77
+        },
+        {
+          "name": "finish_memory_llm",
+          "line": 79,
+          "end": 80
+        },
+        {
+          "name": "close_memory",
+          "line": 82,
+          "end": 84
+        },
+        {
+          "name": "__init__",
+          "line": 88,
+          "end": 90
+        },
+        {
+          "name": "reserve",
+          "line": 91,
+          "end": 94
+        },
+        {
+          "name": "settle",
+          "line": 95,
+          "end": 95
+        },
+        {
+          "name": "mark_unknown",
+          "line": 96,
+          "end": 96
+        },
+        {
+          "name": "completed",
+          "line": 54,
+          "end": 55
+        }
+      ]
+    },
+    "server/brain/test_session.py": {
+      "old_sha256": "ee7597cb949a91c0032e59addfb5e407447b6292f73b32a07291e4ba45c7d7a5",
+      "main_sha256": "8eec857d0959f5971aed64f5900ca4fd3aeea32fd239f8b75b9e8544e8477228",
+      "unchanged": false,
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 25,
+          "end": 28
+        },
+        {
+          "name": "request_frame",
+          "line": 29,
+          "end": 34
+        },
+        {
+          "name": "latest_frame",
+          "line": 35,
+          "end": 35
+        },
+        {
+          "name": "next_turn",
+          "line": 36,
+          "end": 36
+        },
+        {
+          "name": "send",
+          "line": 37,
+          "end": 37
+        },
+        {
+          "name": "__init__",
+          "line": 41,
+          "end": 46
+        },
+        {
+          "name": "feed",
+          "line": 47,
+          "end": 49
+        },
+        {
+          "name": "synthesize",
+          "line": 50,
+          "end": 53
+        },
+        {
+          "name": "end",
+          "line": 54,
+          "end": 57
+        },
+        {
+          "name": "complete",
+          "line": 58,
+          "end": 60
+        },
+        {
+          "name": "promote",
+          "line": 61,
+          "end": 64
+        },
+        {
+          "name": "cancel",
+          "line": 65,
+          "end": 69
+        },
+        {
+          "name": "done",
+          "line": 70,
+          "end": 70
+        },
+        {
+          "name": "__init__",
+          "line": 74,
+          "end": 74
+        },
+        {
+          "name": "set_stt_prompt",
+          "line": 75,
+          "end": 75
+        },
+        {
+          "name": "speak",
+          "line": 76,
+          "end": 78
+        },
+        {
+          "name": "setUp",
+          "line": 82,
+          "end": 88
+        },
+        {
+          "name": "emit",
+          "line": 89,
+          "end": 89
+        },
+        {
+          "name": "asyncSetUp",
+          "line": 91,
+          "end": 99
+        },
+        {
+          "name": "asyncTearDown",
+          "line": 100,
+          "end": 105
+        },
+        {
+          "name": "test_stop_logs_llm_summary_once_and_close_does_not_repeat",
+          "line": 106,
+          "end": 117
+        },
+        {
+          "name": "partial",
+          "line": 118,
+          "end": 121
+        },
+        {
+          "name": "draft_ready",
+          "line": 122,
+          "end": 137
+        },
+        {
+          "name": "final",
+          "line": 139,
+          "end": 148
+        },
+        {
+          "name": "test_prefetch_silent_until_final_then_promote_without_second_llm",
+          "line": 150,
+          "end": 160
+        },
+        {
+          "name": "test_discard_keeps_llm_and_tts_cost_no_output_no_history",
+          "line": 162,
+          "end": 167
+        },
+        {
+          "name": "test_l22_normalization_settle_and_four_drafts_then_final",
+          "line": 169,
+          "end": 193
+        },
+        {
+          "name": "test_cancel_live_draft_estimates_cost_and_two_active_ceiling",
+          "line": 195,
+          "end": 209
+        },
+        {
+          "name": "test_image_included_on_two_questions_even_unchanged",
+          "line": 211,
+          "end": 219
+        },
+        {
+          "name": "test_vision_pause_cancels_prefetch_and_next_turn_has_no_image",
+          "line": 221,
+          "end": 228
+        },
+        {
+          "name": "test_profile_epoch_keeps_prompt_of_ongoing_utterance",
+          "line": 230,
+          "end": 235
+        },
+        {
+          "name": "test_bucket_cap_shared_across_revisions_and_tts",
+          "line": 237,
+          "end": 243
+        },
+        {
+          "name": "test_denied_hedge_does_not_cancel_valid_primary",
+          "line": 245,
+          "end": 250
+        },
+        {
+          "name": "test_l25_no_audio_after_final_cancels_tts",
+          "line": 252,
+          "end": 263
+        },
+        {
+          "name": "test_l25_promote_does_not_reset_first_text_deadline",
+          "line": 265,
+          "end": 280
+        },
+        {
+          "name": "test_l25_expired_draft_allows_one_fresh_final",
+          "line": 282,
+          "end": 294
+        },
+        {
+          "name": "test_l26_static_old_capture_confirmed_per_draft_and_promoted",
+          "line": 296,
+          "end": 305
+        },
+        {
+          "name": "test_l26_missing_ack_omits_cached_image_and_tells_user",
+          "line": 307,
+          "end": 312
+        },
+        {
+          "name": "test_l26_speech_resume_cancels_frame_wait_without_llm",
+          "line": 314,
+          "end": 323
+        },
+        {
+          "name": "test_l27_llm_and_first_tts_fit_shared_40_then_block_more",
+          "line": 325,
+          "end": 339
+        },
+        {
+          "name": "test_l28_variants_route_model_and_notice_without_rewriting_stt",
+          "line": 341,
+          "end": 364
+        },
+        {
+          "name": "test_assistant_done_sentence_counts_null_when_port_lacks_them",
+          "line": 366,
+          "end": 371
+        },
+        {
+          "name": "test_assistant_done_passes_speaker_sentence_counts",
+          "line": 373,
+          "end": 390
+        },
+        {
+          "name": "test_l28_partial_ki_variant_selects_sonnet_but_notice_waits_for_final",
+          "line": 392,
+          "end": 400
+        },
+        {
+          "name": "test_cancel_reason_reaches_first_speaker_cancel",
+          "line": 402,
+          "end": 420
+        },
+        {
+          "name": "test_final_stt_metadata_survives_draft_promotion",
+          "line": 422,
+          "end": 429
+        },
+        {
+          "name": "test_text_input_has_null_stt_not_fabricated_zero",
+          "line": 431,
+          "end": 436
+        },
+        {
+          "name": "stream",
+          "line": 214,
+          "end": 216
+        },
+        {
+          "name": "request",
+          "line": 316,
+          "end": 317
+        },
+        {
+          "name": "stream",
+          "line": 344,
+          "end": 346
+        },
+        {
+          "name": "done_with_counts",
+          "line": 377,
+          "end": 383
+        },
+        {
+          "name": "stream",
+          "line": 406,
+          "end": 408
+        },
+        {
+          "name": "recording_cancel",
+          "line": 415,
+          "end": 417
+        }
+      ]
+    },
+    "server/brain/test_vision_context.py": {
+      "old_sha256": "e3c76b62d0a0b17ceac78dedea1035b479beac5210ea1b58d921ce762283594f",
+      "main_sha256": "e3c76b62d0a0b17ceac78dedea1035b479beac5210ea1b58d921ce762283594f",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "jpeg",
+          "line": 23,
+          "end": 25
+        },
+        {
+          "name": "asyncSetUp",
+          "line": 35,
+          "end": 50
+        },
+        {
+          "name": "ask",
+          "line": 52,
+          "end": 55
+        },
+        {
+          "name": "assert_no_current_image",
+          "line": 57,
+          "end": 82
+        },
+        {
+          "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+          "line": 84,
+          "end": 101
+        },
+        {
+          "name": "test_pause_drops_even_retained_fresh_cache",
+          "line": 103,
+          "end": 109
+        },
+        {
+          "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+          "line": 111,
+          "end": 119
+        },
+        {
+          "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+          "line": 121,
+          "end": 133
+        },
+        {
+          "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+          "line": 135,
+          "end": 147
+        },
+        {
+          "name": "stream",
+          "line": 44,
+          "end": 49
+        },
+        {
+          "name": "response",
+          "line": 67,
+          "end": 70
+        },
+        {
+          "name": "request",
+          "line": 124,
+          "end": 125
+        }
+      ]
+    },
+    "server/brain/t540_guards.py": {
+      "old_sha256": "3d9cfaab6cf3e5d0a85a09628d9b4a74c9eb3a5ad1c06827c81ca9c38d8dfba7",
+      "main_sha256": "3d9cfaab6cf3e5d0a85a09628d9b4a74c9eb3a5ad1c06827c81ca9c38d8dfba7",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "code_pins",
+          "line": 19,
+          "end": 20
+        },
+        {
+          "name": "ledger_admission",
+          "line": 23,
+          "end": 27
+        },
+        {
+          "name": "run_paths",
+          "line": 30,
+          "end": 49
+        },
+        {
+          "name": "verify_run_paths",
+          "line": 52,
+          "end": 62
+        },
+        {
+          "name": "verify_plan",
+          "line": 65,
+          "end": 90
+        }
+      ]
+    },
+    "server/brain/t570_entrypoint.py": {
+      "old_sha256": "cdc231096afe63fac754c4138f54480e5e3eced826e1cfe09356b1a8d371b290",
+      "main_sha256": "cdc231096afe63fac754c4138f54480e5e3eced826e1cfe09356b1a8d371b290",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "execution_plan",
+          "line": 41,
+          "end": 51
+        },
+        {
+          "name": "ledger_admission",
+          "line": 54,
+          "end": 60
+        },
+        {
+          "name": "validate",
+          "line": 76,
+          "end": 86
+        },
+        {
+          "name": "__init__",
+          "line": 97,
+          "end": 106
+        },
+        {
+          "name": "request_stop",
+          "line": 108,
+          "end": 111
+        },
+        {
+          "name": "run",
+          "line": 113,
+          "end": 348
+        },
+        {
+          "name": "app_factory",
+          "line": 254,
+          "end": 255
+        },
+        {
+          "name": "shutdown",
+          "line": 260,
+          "end": 267
+        },
+        {
+          "name": "fetch",
+          "line": 275,
+          "end": 275
+        }
+      ]
+    },
+    "server/brain/test_observe_budget.py": {
+      "old_sha256": "31fc4e6b3fb3d64273d2c3b5a5be8ac8fa9167d111ef057a433f5e35affae8b3",
+      "main_sha256": "31fc4e6b3fb3d64273d2c3b5a5be8ac8fa9167d111ef057a433f5e35affae8b3",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 14,
+          "end": 14
+        },
+        {
+          "name": "mono",
+          "line": 15,
+          "end": 15
+        },
+        {
+          "name": "wall",
+          "line": 16,
+          "end": 16
+        },
+        {
+          "name": "advance",
+          "line": 17,
+          "end": 17
+        },
+        {
+          "name": "setUp",
+          "line": 21,
+          "end": 26
+        },
+        {
+          "name": "group",
+          "line": 27,
+          "end": 38
+        },
+        {
+          "name": "test_view_boundary_12_and_sliding_hour",
+          "line": 40,
+          "end": 49
+        },
+        {
+          "name": "test_60_and_180_second_cooldowns",
+          "line": 51,
+          "end": 60
+        },
+        {
+          "name": "test_six_tts_and_count_from_actual_reservation_not_group_start",
+          "line": 62,
+          "end": 73
+        },
+        {
+          "name": "test_frames_24_and_two_per_group_including_timeouts",
+          "line": 75,
+          "end": 82
+        },
+        {
+          "name": "test_400_includes_actual_holds_unknown_and_cancel",
+          "line": 84,
+          "end": 92
+        },
+        {
+          "name": "test_daily_hourly_admission_atomic_with_earmarked_tts",
+          "line": 94,
+          "end": 106
+        },
+        {
+          "name": "test_restart_multiple_instances_and_race_share_counts_money",
+          "line": 108,
+          "end": 116
+        },
+        {
+          "name": "test_one_llm_and_tts_chain_cap_no_release_unknown",
+          "line": 118,
+          "end": 130
+        },
+        {
+          "name": "test_settlement_over_reserve_records_full_cost_and_blocks_next",
+          "line": 132,
+          "end": 137
+        },
+        {
+          "name": "test_midnight_does_not_reset_hour_and_clock_rollback_fails_closed",
+          "line": 139,
+          "end": 147
+        },
+        {
+          "name": "test_legacy_requests_unknown_timestamp_are_not_free_hour",
+          "line": 149,
+          "end": 157
+        }
+      ]
+    },
+    "server/brain/test_runtime.py": {
+      "old_sha256": "978e67392f936ec1e865f532f55ef267ec7c6c1a77044cd69aef9e360d00f26c",
+      "main_sha256": "978e67392f936ec1e865f532f55ef267ec7c6c1a77044cd69aef9e360d00f26c",
+      "unchanged": true,
+      "functions": [
+        {
+          "name": "__init__",
+          "line": 20,
+          "end": 25
+        },
+        {
+          "name": "stream",
+          "line": 26,
+          "end": 39
+        },
+        {
+          "name": "aclose",
+          "line": 40,
+          "end": 40
+        },
+        {
+          "name": "setUp",
+          "line": 44,
+          "end": 51
+        },
+        {
+          "name": "engine",
+          "line": 52,
+          "end": 55
+        },
+        {
+          "name": "asyncTearDown",
+          "line": 56,
+          "end": 59
+        },
+        {
+          "name": "emit",
+          "line": 60,
+          "end": 60
+        },
+        {
+          "name": "test_fast_primary_no_hedge",
+          "line": 62,
+          "end": 67
+        },
+        {
+          "name": "test_hedge_winner_loser_closed_and_estimated",
+          "line": 69,
+          "end": 79
+        },
+        {
+          "name": "test_cancel_drains_requests_and_uses_final_usage",
+          "line": 81,
+          "end": 92
+        },
+        {
+          "name": "test_first_text_timeout_without_hedge",
+          "line": 94,
+          "end": 100
+        },
+        {
+          "name": "test_total_deadline_detaches_both",
+          "line": 102,
+          "end": 125
+        },
+        {
+          "name": "test_after_text_error_never_hedges_or_splices",
+          "line": 127,
+          "end": 136
+        },
+        {
+          "name": "test_shared_budget_concurrent_reservations",
+          "line": 138,
+          "end": 142
+        },
+        {
+          "name": "test_idempotent_settle_and_original_day",
+          "line": 144,
+          "end": 154
+        },
+        {
+          "name": "test_budget_denial_sends_no_request",
+          "line": 156,
+          "end": 161
+        },
+        {
+          "name": "__aiter__",
+          "line": 166,
+          "end": 168
+        },
+        {
+          "name": "aclose",
+          "line": 169,
+          "end": 169
+        },
+        {
+          "name": "test_cancel_really_closes_http_stream",
+          "line": 173,
+          "end": 186
+        },
+        {
+          "name": "test_http_errors_never_echo_body",
+          "line": 188,
+          "end": 193
+        },
+        {
+          "name": "handler",
+          "line": 175,
+          "end": 177
+        },
+        {
+          "name": "handler",
+          "line": 189,
+          "end": 189
+        }
+      ]
+    }
+  },
+  "db_writers": [
+    {
+      "file": "server/brain/ledger.py",
+      "function": "__init__",
+      "line": 23,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "CREATE TABLE IF NOT",
+        "CREATE TABLE IF NOT",
+        "CREATE TABLE IF NOT",
+        "ALTER TABLE requests ADD"
+      ]
+    },
+    {
+      "file": "server/brain/ledger.py",
+      "function": "_reserve",
+      "line": 81,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO requests VALUES",
+        "INSERT INTO unlimited_bucket_requests VALUES"
+      ]
+    },
+    {
+      "file": "server/brain/ledger.py",
+      "function": "settle",
+      "line": 101,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "UPDATE requests SET amount=?,status=?"
+      ]
+    },
+    {
+      "file": "server/brain/ledger.py",
+      "function": "mark_unknown",
+      "line": 116,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "UPDATE requests SET status='unknown'"
+      ]
+    },
+    {
+      "file": "server/brain/ledger.py",
+      "function": "tag_provider",
+      "line": 120,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT OR IGNORE INTO"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "_init_observe",
+      "line": 13,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "CREATE TABLE IF NOT",
+        "CREATE TABLE IF NOT",
+        "CREATE TABLE IF NOT",
+        "CREATE TABLE IF NOT",
+        "INSERT OR IGNORE INTO"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "_stamp_request",
+      "line": 60,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "INSERT INTO request_clock VALUES"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "begin_observe",
+      "line": 98,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO observe_groups (id,wall,mono,window_s,hour_cap,llm_hold,tts_hold,closed)"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "observe_frame",
+      "line": 115,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO observe_frames VALUES"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "_reserve_observe",
+      "line": 137,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO requests (id,day,reserved,amount,status,bucket)",
+        "UPDATE observe_groups SET speech=1,speech_wall=?,speech_mono=?",
+        "UPDATE observe_groups SET llm_wall=?,llm_mono=?"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "finish_observe_llm",
+      "line": 162,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "UPDATE observe_groups SET llm_hold='0'"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "close_observe",
+      "line": 166,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "UPDATE observe_groups SET closed=1,llm_hold='0',tts_hold='0',end_wall=?,end_mono=?"
+      ]
+    },
+    {
+      "file": "server/brain/observe_budget.py",
+      "function": "mark_observe_seen",
+      "line": 176,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "INSERT OR REPLACE INTO"
+      ]
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "function": "_init_memory",
+      "line": 7,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "CREATE TABLE IF NOT"
+      ]
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "function": "begin_memory",
+      "line": 30,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO memory_groups (id,wall,mono,window_s,hour_cap,llm_hold,tts_hold,closed,kind)"
+      ]
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "function": "_reserve_memory",
+      "line": 59,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "BEGIN IMMEDIATE",
+        "INSERT INTO requests (id,day,reserved,amount,status,bucket)",
+        "UPDATE memory_groups SET speech=1,speech_wall=?,speech_mono=?",
+        "UPDATE memory_groups SET attempts=attempts+1"
+      ]
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "function": "finish_memory_llm",
+      "line": 79,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "UPDATE memory_groups SET llm_hold='0'"
+      ]
+    },
+    {
+      "file": "server/brain/memory_budget.py",
+      "function": "close_memory",
+      "line": 82,
+      "async": false,
+      "await_inside_function": false,
+      "sql_structure": [
+        "UPDATE memory_groups SET closed=1,llm_hold='0',tts_hold='0'"
+      ]
+    }
+  ],
+  "same_fake_speech_ast": false,
+  "owner_failure_sha256": "fc2f4720de1d0098d7e6a01f96b6109acd786aba2a1ab8e050d46a12531e07b0"
+}

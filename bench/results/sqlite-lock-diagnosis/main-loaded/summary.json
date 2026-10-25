@@ -1,0 +1,923 @@
+{
+  "root": "/tmp/laqa-sql-main",
+  "seconds": 44.26268516800337,
+  "pid": 2295886,
+  "repeats": 20,
+  "selected_methods": [
+    "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+    "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+    "test_pause_drops_even_retained_fresh_cache",
+    "test_pause_while_frame_request_pending_never_uses_late_a",
+    "test_resume_before_final_replaces_paused_draft_with_confirmed_b"
+  ],
+  "results": [
+    {
+      "iteration": 0,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.49088032599684084,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 0,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5393809520028299,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 0,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4136898150027264,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 0,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.42503988099633716,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 0,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.41897366299963323,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 1,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.4168921300006332,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 1,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5295239970000694,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 1,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4069350880017737,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 1,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4156885499978671,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 1,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.4207383910033968,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 2,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.39193220899323933,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 2,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5166663919953862,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 2,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.3951764950033976,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 2,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4006850730002043,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 2,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.4011345809994964,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 3,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3917537489978713,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 3,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5089003390021389,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 3,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.3850496770028258,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 3,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39881496599991806,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 3,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.39581614999769954,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 4,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3906187760003377,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 4,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5212590239971178,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 4,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.40899604999867734,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 4,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4429574589958065,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 4,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.42739183400408365,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 5,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.40793303799728164,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 5,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5275860229958198,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 5,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4090945700008888,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 5,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.42074997900635935,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 5,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.4192574139960925,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 6,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.42060396500164643,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 6,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5515348290064139,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 6,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4178150580046349,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 6,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.41184506900026463,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 6,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.41560007900261553,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 7,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.41502048700203886,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 7,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5158236240022234,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 7,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.401416786997288,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 7,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39475563000451075,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 7,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.39989280000008876,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 8,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.40965106899966486,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 8,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5346218819977366,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 8,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.3865802629952668,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 8,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39208410900027957,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 8,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.3964526399940951,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 9,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3917307250012527,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 9,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5147713800033671,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 9,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.39777216099901125,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 9,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39245107600436313,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 9,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.42094974799692864,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 10,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.4057700379999005,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 10,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5285259349984699,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 10,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.39284984200639883,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 10,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39565749400208006,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 10,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.4026268439993146,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 11,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3901722009977675,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 11,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5135456970019732,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 11,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.39395733900164487,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 11,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.40789355900051305,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 11,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.40244216399878496,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 12,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.39366554700245615,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 12,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.531559525996272,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 12,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.39744315999996616,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 12,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.3999948429991491,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 12,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.39352983699791366,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 13,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.39625812199665233,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 13,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5748352109949337,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 13,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.526496111000597,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 13,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.5534687399995164,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 13,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.5278295030002482,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 14,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.5333048169995891,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 14,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.6863501409970922,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 14,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4988110179983778,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 14,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4059435340022901,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 14,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.40743343500071205,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 15,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.4120881839990034,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 15,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.533628052995482,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 15,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.40258750000066357,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 15,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.39851287299825344,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 15,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.41642424699966796,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 16,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.39856551100092474,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 16,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5104577890015207,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 16,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.39328977699915413,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 16,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.3936595569975907,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 16,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.4193610959991929,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 17,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.723474881000584,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 17,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5194658149994211,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 17,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4034974850001163,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 17,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4030847270041704,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 17,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.39293986200209474,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 18,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3935563530030777,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 18,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5330125430045882,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 18,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4033892379957251,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 18,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.40238005600258475,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 18,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.404303613002412,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 19,
+      "name": "test_l02_a_sent_pause_ack_then_local_b_never_sent_with_history_a",
+      "success": true,
+      "seconds": 0.3936814770058845,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 19,
+      "name": "test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+      "success": true,
+      "seconds": 0.5074477529997239,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 19,
+      "name": "test_pause_drops_even_retained_fresh_cache",
+      "success": true,
+      "seconds": 0.4121174489991972,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 19,
+      "name": "test_pause_while_frame_request_pending_never_uses_late_a",
+      "success": true,
+      "seconds": 0.4813557140005287,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    },
+    {
+      "iteration": 19,
+      "name": "test_resume_before_final_replaces_paused_draft_with_confirmed_b",
+      "success": true,
+      "seconds": 0.49638482299633324,
+      "errors": [],
+      "failures": [],
+      "open_connections_after_case": []
+    }
+  ],
+  "events": 15640,
+  "connections": 2400,
+  "dbs": 100,
+  "threads": 3,
+  "sqlite_errors": [],
+  "unclosed": [],
+  "max_operation_s": 0.32404963499720907,
+  "blocked_attempts": []
+}

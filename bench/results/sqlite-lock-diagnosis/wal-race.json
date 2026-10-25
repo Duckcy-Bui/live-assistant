@@ -1,0 +1,36 @@
+{
+  "sqlite_version": "3.45.1",
+  "results": [
+    {
+      "keeper": false,
+      "journal_mode": "wal",
+      "busy_timeout_ms": 5000,
+      "locking_mode": "normal",
+      "iterations": 3000,
+      "counts": {
+        "writer": 3000,
+        "reader": 3000
+      },
+      "seconds": 1.2090749589988263,
+      "errors": [],
+      "max_snapshot_s": 0.002178649003326427,
+      "unique_db_per_scenario": true
+    },
+    {
+      "keeper": true,
+      "journal_mode": "wal",
+      "busy_timeout_ms": 5000,
+      "locking_mode": "normal",
+      "iterations": 3000,
+      "counts": {
+        "writer": 3000,
+        "reader": 3000
+      },
+      "seconds": 0.5516140749969054,
+      "errors": [],
+      "max_snapshot_s": 0.0002818510038196109,
+      "unique_db_per_scenario": true
+    }
+  ],
+  "blocked_attempts": []
+}

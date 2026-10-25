@@ -1,0 +1,16 @@
+{
+  "scope": "artificial exclusive-lock control; NOT reproduction of historical VisionContext failure",
+  "journal_mode": "wal",
+  "locking_mode": "exclusive",
+  "holder_pid": 2312794,
+  "holder_still_open": true,
+  "error": {
+    "type": "OperationalError",
+    "message": "database is locked",
+    "code": 5,
+    "name": "SQLITE_BUSY",
+    "seconds": 5.004358613994555
+  },
+  "after_holder_close_snapshot_passed": true,
+  "blocked_attempts": []
+}

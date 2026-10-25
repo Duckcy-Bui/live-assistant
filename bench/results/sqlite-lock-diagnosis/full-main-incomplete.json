@@ -1,0 +1,14 @@
+{
+  "time": "2026-10-25T14:04:43+07:00",
+  "root": "/tmp/laqa-sql-main",
+  "child_pid_observed": 2320409,
+  "parent_timeout_s": 600,
+  "result": "INCOMPLETE_TIMEOUT",
+  "not_used_as_full_suite_or_sqlite_zero_verdict": true,
+  "attempted_sigint_after_process_already_gone": true,
+  "live_failures": [
+    "test_money_pipeline.py::MoneyPipelineTests::test_known_money_through_real_runtime",
+    "test_observe.py::ObserveTests::test_invalidate_immediately_cancels_before_next_stable_candidate"
+  ],
+  "trace_finally_not_written_after_sigterm": true
+}
