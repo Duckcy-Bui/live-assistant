@@ -1,0 +1,298 @@
+{
+  "iterations": [
+    {
+      "iteration": 0,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.12451845299801789
+    },
+    {
+      "iteration": 1,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11600326799816685
+    },
+    {
+      "iteration": 2,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11248048099514563
+    },
+    {
+      "iteration": 3,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.4460835399950156
+    },
+    {
+      "iteration": 4,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11306393899576506
+    },
+    {
+      "iteration": 5,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10660296200512676
+    },
+    {
+      "iteration": 6,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11597709500347264
+    },
+    {
+      "iteration": 7,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.12797021699952893
+    },
+    {
+      "iteration": 8,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11703537200082792
+    },
+    {
+      "iteration": 9,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.1071310289989924
+    },
+    {
+      "iteration": 10,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11261779999767896
+    },
+    {
+      "iteration": 11,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10749491900060093
+    },
+    {
+      "iteration": 12,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10921623600006569
+    },
+    {
+      "iteration": 13,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11075905399775365
+    },
+    {
+      "iteration": 14,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11859139899752336
+    },
+    {
+      "iteration": 15,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10812750899640378
+    },
+    {
+      "iteration": 16,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10989179800526472
+    },
+    {
+      "iteration": 17,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.1071106579984189
+    },
+    {
+      "iteration": 18,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.1008892649988411
+    },
+    {
+      "iteration": 19,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11048053400008939
+    },
+    {
+      "iteration": 20,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.12310065700148698
+    },
+    {
+      "iteration": 21,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10999579000053927
+    },
+    {
+      "iteration": 22,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.09746336700482061
+    },
+    {
+      "iteration": 23,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11223207299917703
+    },
+    {
+      "iteration": 24,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10187394000240602
+    },
+    {
+      "iteration": 25,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11004924000008032
+    },
+    {
+      "iteration": 26,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.1063521639953251
+    },
+    {
+      "iteration": 27,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10583810300158802
+    },
+    {
+      "iteration": 28,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.12024466799630318
+    },
+    {
+      "iteration": 29,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11429927800054429
+    },
+    {
+      "iteration": 30,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10380335800437024
+    },
+    {
+      "iteration": 31,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.09955342399916844
+    },
+    {
+      "iteration": 32,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11214749600185314
+    },
+    {
+      "iteration": 33,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10506628300208831
+    },
+    {
+      "iteration": 34,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.09982980199856684
+    },
+    {
+      "iteration": 35,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.11442724699736573
+    },
+    {
+      "iteration": 36,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10651879199576797
+    },
+    {
+      "iteration": 37,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.1048988980037393
+    },
+    {
+      "iteration": 38,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10178833999816561
+    },
+    {
+      "iteration": 39,
+      "passed": true,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 0.10560125699703349
+    }
+  ],
+  "connections": 1280,
+  "statements": 5680,
+  "errors": [],
+  "slow": [
+    {
+      "conn": 97,
+      "thread": 136162808166080,
+      "op": "close",
+      "start": 44691.274840147,
+      "end": 44691.363632195
+    }
+  ],
+  "max_sql_s": 0.08879204800177831,
+  "threads": 3
+}

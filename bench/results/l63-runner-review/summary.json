@@ -1,0 +1,218 @@
+{
+  "candidate": "e9d6bc5e103b7e6ec70deeac17169bb8c76aa614",
+  "iterator_fix": "5889e1dfead8de0e71d71643eb4af4b2c70998b8",
+  "verdict": "L63_SOURCE_CPU_PASS_SQLITE_ROOT_CAUSE_OPEN",
+  "real_API": false,
+  "real_key": false,
+  "real_GPU": false,
+  "adb": false,
+  "listeners": false,
+  "audits": [
+    {
+      "log": ".scratch/l63-study-vision.log",
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 3.9548071719982545
+    },
+    {
+      "log": ".scratch/l63-e2e.log",
+      "exit_code": 1,
+      "blocked_attempts": [],
+      "seconds": 80.96092910000152
+    },
+    {
+      "log": ".scratch/l63-legacy-after.log",
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 60.07521143499616
+    },
+    {
+      "log": ".scratch/l63-final-focused.log",
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 14.129236938999384
+    },
+    {
+      "log": ".scratch/l63-qa-pinned-final.log",
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 1.72278799200285
+    },
+    {
+      "log": ".scratch/l63-sqlite-pinned.log",
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 9.636378504001186
+    }
+  ],
+  "schedules": [
+    {
+      "label": "before_legacy69",
+      "state": "stopped",
+      "reason": "admission_interrupted",
+      "targets": 3,
+      "warmups": 1,
+      "preludes": 0,
+      "fake_POSTs": 4,
+      "unknown_count": 1,
+      "ledger": "23.286250",
+      "shop": "23.286250",
+      "drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "settle": [
+        0.0,
+        30.0,
+        120.0
+      ]
+    },
+    {
+      "label": "q7",
+      "state": "complete",
+      "reason": null,
+      "targets": 2,
+      "warmups": 0,
+      "preludes": 2,
+      "fake_POSTs": 4,
+      "unknown_count": 0,
+      "ledger": "1.95000",
+      "shop": "1.95000",
+      "drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "settle": [
+        0.0,
+        30.0,
+        120.0
+      ]
+    },
+    {
+      "label": "q8",
+      "state": "complete",
+      "reason": null,
+      "targets": 60,
+      "warmups": 3,
+      "preludes": 9,
+      "fake_POSTs": 72,
+      "unknown_count": 0,
+      "ledger": "35.10000",
+      "shop": "35.10000",
+      "drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "settle": [
+        0.0,
+        30.0,
+        120.0
+      ]
+    },
+    {
+      "label": "after_legacy69",
+      "state": "complete",
+      "reason": null,
+      "targets": 60,
+      "warmups": 1,
+      "preludes": 8,
+      "fake_POSTs": 69,
+      "unknown_count": 0,
+      "ledger": "33.63750",
+      "shop": "33.63750",
+      "drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "settle": [
+        0.0,
+        30.0,
+        120.0
+      ]
+    }
+  ],
+  "tests": {
+    "initial_study_vision": {
+      "tests": "17",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "3.830"
+    },
+    "after_69": {
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "59.928"
+    },
+    "final_focused": {
+      "tests": "59",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "14.020",
+      "pytest_passed": 52,
+      "subtests_passed": 7
+    },
+    "qa_probes": {
+      "tests": "5",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1.623"
+    },
+    "sqlite": {
+      "tests": "7",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "9.531",
+      "no_ack_repeats": 40,
+      "fixture_original_cases": 5,
+      "stress_reservations": 300,
+      "stress_snapshots": 6325
+    }
+  },
+  "limitations": [
+    "Full brain owner run had 1 SQLite failure; not called green",
+    "No_ack 40 iterations + 300 reserve/snapshot overlap did not reproduce BUSY",
+    "Earlier own probe imports resolved QA branch via tests/pytest.ini; those results discarded",
+    "Fake STT hint events do not prove actual Whisper hint reuse, cache hit or device latency"
+  ],
+  "recorded_at": "2026-10-25T09:38:44.100174+07:00",
+  "pins": {
+    "e9d6bc5": {
+      "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+      "server/brain/ledger.py": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+      "server/brain/test_vision_context.py": "e3c76b62d0a0b17ceac78dedea1035b479beac5210ea1b58d921ce762283594f",
+      "server/brain/test_t570_full_schedule.py": "f67fbaec4b132302b7dadf855bf75b935f87f4535883cc26cb8977011c3dfa63"
+    },
+    "5889e1d": {
+      "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+      "server/brain/ledger.py": "77b3699b6d874a653a4aae04afaa5330f0c5ef01f7cd175e6dd66e5b60722651",
+      "server/brain/test_vision_context.py": "e3c76b62d0a0b17ceac78dedea1035b479beac5210ea1b58d921ce762283594f",
+      "server/brain/test_t570_full_schedule.py": "ca6a5074a0e72f11ab9efc0da21617ddc21168ad2b7519c23bd8cdc210f218d6"
+    }
+  }
+}
