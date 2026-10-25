@@ -1,0 +1,33 @@
+{
+  "candidate": "141c9212bb5cb8f417b89adcf30f2f8757c2dc20",
+  "base": "7e4c3cc0e5ebc07ae2a1dc44078c8d64416e0d71",
+  "assertion_total": 218,
+  "files": [
+    {
+      "file": "server/brain/test_session.py",
+      "assertions": 94,
+      "policy_calls_unchanged": true,
+      "ast_sha256": "c4ae7b3b13c3367cbc180a2410642189ca6de60b31277c319aad775dbab0d85f"
+    },
+    {
+      "file": "server/brain/test_memory_runtime.py",
+      "assertions": 86,
+      "policy_calls_unchanged": true,
+      "ast_sha256": "de601d36c7bedba5257d51bf0ec94ce180df3c2bf645ca7a9051810b6d65d5e8"
+    },
+    {
+      "file": "server/brain/test_fallback_metadata.py",
+      "assertions": 38,
+      "policy_calls_unchanged": true,
+      "ast_sha256": "9e97967f238a869c2ea4b500e8a3f632721ebe32d60f383ad0c41c6b908bc0ed"
+    }
+  ],
+  "probes": [
+    "helper_waits_tts_without_waiting_for_promote",
+    "generation_error_before_end_is_not_success",
+    "final_outer_fixture_timeout_covers_on_voice_event",
+    "manual_timer_expires_at_original_deadline"
+  ],
+  "audit_blocked_attempts": [],
+  "scope": "AST + Future/Event/timer fixture; audit in this process, not child git"
+}

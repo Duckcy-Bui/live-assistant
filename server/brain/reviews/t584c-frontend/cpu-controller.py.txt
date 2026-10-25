@@ -1,0 +1,43 @@
+"""Owned CPU load: một hog cùng lõi với pytest, luôn terminate+wait hog."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+root=Path('/home/duckcy/work/live-assistant/.worktrees/la-review-brain-t584c')
+out=Path('/tmp/la-frontend-t584c-retry-full')
+out.mkdir(mode=0o700)
+cpus=sorted(os.sched_getaffinity(0));cpu=cpus[-1]
+os.sched_setaffinity(0,{cpu})
+python='/home/duckcy/work/live-assistant/.venv/bin/python'
+worker="""import time
+print('READY', flush=True)
+end=time.monotonic()+1200
+n=1
+while time.monotonic()<end:
+    for _ in range(10000):n=(n*1664525+1013904223)%4294967296
+"""
+started=time.monotonic();hog=None;rc=None;stats={}
+try:
+    hog=subprocess.Popen([python,'-c',worker],stdout=subprocess.PIPE,text=True)
+    assert hog.stdout.readline().strip()=='READY'
+    env={**os.environ,'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1'}
+    with (out/'run3-load.log').open('w') as log:
+        result=subprocess.run([python,'-m','server.brain.reviews.check_t584c_offline',str(out/'run3-load')],
+            cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=900)
+        rc=result.returncode
+    assert hog.poll() is None,'CPU hog đã thoát trước suite'
+    parts=Path(f'/proc/{hog.pid}/stat').read_text().split(') ',1)[1].split()
+    stats={'utime_s':int(parts[11])/os.sysconf('SC_CLK_TCK'),'stime_s':int(parts[12])/os.sysconf('SC_CLK_TCK')}
+finally:
+    if hog is not None:
+        if hog.poll() is None:hog.terminate()
+        hog.wait(timeout=5)
+    record=dict(cpu=cpu,hog_pid=hog.pid if hog else None,hog_exit=hog.returncode if hog else None,
+        pytest_exit=rc,elapsed_s=time.monotonic()-started,load_cpu=stats,
+        scope='Một hog CPU và pytest cùng affinity; không pytest peer, không GPU/API')
+    (out/'load.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(record,ensure_ascii=False))
+sys.exit(rc if rc is not None else 2)

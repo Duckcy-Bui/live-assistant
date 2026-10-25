@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "blocked_attempts": [],
+  "seconds": 321.9374051010018,
+  "cpu_affinity": [
+    11
+  ],
+  "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+}
