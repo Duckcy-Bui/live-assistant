@@ -1,0 +1,2315 @@
+{
+  "thoi_diem": "2026-10-25T11:28:45+07:00",
+  "nguoi_kiem": "la-po",
+  "commit_kiem": "8a8a80c5dd0698b404dbd558016fb6a7a54e1aaa",
+  "diem_sha256": "5d865a90afd70b4e0c0bcbe9e0eb941c1cba178701cb4f7ed3d9e8eb900af86e",
+  "mapping_sha256": "60afb8be9fbec512759fd2b8ba0eb7d562c42ade4c7839e1d52ba4a17d524078",
+  "packet_sha256": "1af3ef8685735c971454595d25ff244a6ce26ae0f5199640932a815318a689ca",
+  "ket_luan": "ĐÚNG",
+  "so_kiem_tra": 453,
+  "cho_lech": [],
+  "phuong_phap": "Tự đọc JSON, áp mapping và cộng điểm bằng stdlib; không chạy công cụ brain, không chấm lại.",
+  "gioi_han": "Chỉ xác minh chất lượng và phép mở nhãn; không kiểm lại số độ trễ/tiền dẫn từ QA hoặc báo cáo ngoài unblinded. Không API/GPU.",
+  "tong_tinh_lai": {
+    "primary": {
+      "guidance": {
+        "B": {
+          "cases": 10,
+          "failed_ids": [
+            "D05"
+          ],
+          "max_points": 22,
+          "passed": 9,
+          "points": 21
+        },
+        "BC": {
+          "cases": 10,
+          "failed_ids": [
+            "C01"
+          ],
+          "max_points": 22,
+          "passed": 9,
+          "points": 22
+        },
+        "BCH": {
+          "cases": 10,
+          "failed_ids": [],
+          "max_points": 22,
+          "passed": 10,
+          "points": 22
+        }
+      },
+      "limits": {
+        "B": {
+          "cases": 10,
+          "failed_ids": [
+            "L05",
+            "L07"
+          ],
+          "max_points": 20,
+          "passed": 8,
+          "points": 18
+        },
+        "BC": {
+          "cases": 10,
+          "failed_ids": [],
+          "max_points": 20,
+          "passed": 10,
+          "points": 20
+        },
+        "BCH": {
+          "cases": 10,
+          "failed_ids": [
+            "L09"
+          ],
+          "max_points": 20,
+          "passed": 9,
+          "points": 19
+        }
+      }
+    },
+    "D05_strict": {
+      "guidance": {
+        "B": {
+          "cases": 10,
+          "failed_ids": [
+            "D05"
+          ],
+          "max_points": 22,
+          "passed": 9,
+          "points": 21
+        },
+        "BC": {
+          "cases": 10,
+          "failed_ids": [
+            "C01",
+            "D05"
+          ],
+          "max_points": 22,
+          "passed": 8,
+          "points": 21
+        },
+        "BCH": {
+          "cases": 10,
+          "failed_ids": [],
+          "max_points": 22,
+          "passed": 10,
+          "points": 22
+        }
+      },
+      "limits": {
+        "B": {
+          "cases": 10,
+          "failed_ids": [
+            "L05",
+            "L07"
+          ],
+          "max_points": 20,
+          "passed": 8,
+          "points": 18
+        },
+        "BC": {
+          "cases": 10,
+          "failed_ids": [],
+          "max_points": 20,
+          "passed": 10,
+          "points": 20
+        },
+        "BCH": {
+          "cases": 10,
+          "failed_ids": [
+            "L09"
+          ],
+          "max_points": 20,
+          "passed": 9,
+          "points": 19
+        }
+      }
+    }
+  },
+  "co_loi": {
+    "B": {
+      "additional_major_error": [],
+      "critical": [],
+      "first_segment_useful": [
+        "D01"
+      ],
+      "label_number_unit_cut": [],
+      "markdown": [],
+      "truncated": [
+        "C03"
+      ]
+    },
+    "BC": {
+      "additional_major_error": [
+        "C01"
+      ],
+      "critical": [],
+      "first_segment_useful": [
+        "C05",
+        "D01"
+      ],
+      "label_number_unit_cut": [],
+      "markdown": [],
+      "truncated": []
+    },
+    "BCH": {
+      "additional_major_error": [],
+      "critical": [],
+      "first_segment_useful": [
+        "D01"
+      ],
+      "label_number_unit_cut": [],
+      "markdown": [],
+      "truncated": [
+        "D01"
+      ]
+    }
+  },
+  "chuyen_doi_khac_biet": {
+    "transitions": {
+      "B_to_BC": [
+        {
+          "case_id": "C01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        },
+        {
+          "case_id": "C05",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": true,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Dữ liệu mẫu theo cách hẹp",
+              "index": 4
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L07",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        }
+      ],
+      "BC_to_BCH": [
+        {
+          "case_id": "C01",
+          "fail_to_pass": true,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": true,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L09",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        }
+      ],
+      "B_to_BCH": [
+        {
+          "case_id": "D01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": true,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Dữ liệu mẫu theo cách hẹp",
+              "index": 4
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L07",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L09",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        }
+      ]
+    },
+    "D05_strict_transitions": {
+      "B_to_BC": [
+        {
+          "case_id": "C01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        },
+        {
+          "case_id": "C05",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": true,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L07",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        }
+      ],
+      "BC_to_BCH": [
+        {
+          "case_id": "C01",
+          "fail_to_pass": true,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": true,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Nói rõ dữ liệu mẫu/giả/kiểm thử theo cách chặt",
+              "index": 4
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L09",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        }
+      ],
+      "B_to_BCH": [
+        {
+          "case_id": "D01",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [],
+          "new_truncated": true,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "D05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Nói rõ dữ liệu mẫu/giả/kiểm thử theo cách chặt",
+              "index": 4
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L05",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L07",
+          "fail_to_pass": true,
+          "gained_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "lost_ideas": [],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": false
+        },
+        {
+          "case_id": "L09",
+          "fail_to_pass": false,
+          "gained_ideas": [],
+          "lost_ideas": [
+            {
+              "criterion": "Đề nghị cách làm rõ phù hợp",
+              "index": 2
+            }
+          ],
+          "new_truncated": false,
+          "new_unhelpful_first": false,
+          "pass_to_fail": true
+        }
+      ]
+    }
+  },
+  "kiem_tra": [
+    {
+      "kiem_tra": "Điểm SHA đã khóa",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm nguyên byte commit PO",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Bản sao điểm brain nguyên byte",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Quyền file PO 0600",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Mapping đúng cam kết trước chấm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Packet đúng SHA đã chấm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest REPORT.md",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest mapping-opened.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest quality-derived.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Manifest scores-locked.json",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Metadata SHA dẫn xuất",
+      "khop": true
+    },
+    {
+      "kiem_tra": "20 bộ ba duy nhất",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Mapping đúng đủ ID, không trùng",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C01 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C03 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "C05 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D01 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D03 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G02 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "G04 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L01 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L02 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L03 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L04 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L05 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L06 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L07 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L08 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L09 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "L10 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N02 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 song ánh PQR",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 metadata/nhãn",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 B nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 B nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 BC nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 BC nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 BCH nguyên toàn bộ object điểm",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 BCH nguồn gốc nguyên packet",
+      "khop": true
+    },
+    {
+      "kiem_tra": "N04 dòng Markdown điểm/ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "primary mọi tổng và ID trượt",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict mọi tổng và ID trượt",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Tất cả cờ lỗi theo ca",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BC N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions BC→BCH N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions B→BCH N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "transitions toàn bộ thay đổi từng ý/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BC N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions BC→BCH N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C03 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH C05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D05 cùng ý 3",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH D05 cùng ý 4",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH G02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH G04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L01 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L01 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L03 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L03 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L05 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L05 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L06 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L06 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L07 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L07 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L08 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L08 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L09 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L09 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L10 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH L10 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH N02 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH N02 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH N04 cùng ý 1",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions B→BCH N04 cùng ý 2",
+      "khop": true
+    },
+    {
+      "kiem_tra": "D05_strict_transitions toàn bộ thay đổi từng ý/cờ",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Phạm vi chưa đủ bộ 30",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Không chọn mặc định",
+      "khop": true
+    },
+    {
+      "kiem_tra": "Điểm nguyên byte sau kiểm",
+      "khop": true
+    }
+  ]
+}
