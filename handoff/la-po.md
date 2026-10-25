@@ -1478,3 +1478,9 @@ Nguồn lead-checks tới17:38/decisions/hashgộp, không đọc ledger/raw/h�
 2026-10-25T17:49:35+07:00 — XONG cập nhật báo cáo tối: 29 dòng, SHA256 fd36219e386d369b110220ccb15d86de2a06b32727a478b0215b5f0398cf8066. Android retention/UI/count20 và O0/O1 đã gộp main 15a3724a (770 JVM theo lead), cờ nhớ/observe vẫn tắt, chưa chứng minh A06. Q11 cùng D02 qua Q8/lượt2 nhưng treo lượt3/4 chỉ nghiêng shop, chưa chứng minh; ghi mốc pha offline trước, probe ≤2 request/trần25đ chỉ khi lead GO. Chưa gửi owner/commit điều phối, không test/API/thiết bị.
 
 Bước tiếp: lead kiểm/gửi báo cáo theo thời điểm phù hợp; test pin Q11 16322522/e1fe1ef8 còn ghi chờ ghép theo lead-checks. Không mở GO probe từ bản nháp; chỉ cập nhật văn bản. Kiểm nhẹ wc -l/sha256sum ở cây chính, không commit sản phẩm mới.
+
+## 2026-10-25T17:58:30+07:00 — Khôi phục và chờ việc
+
+2026-10-25T17:58:30+07:00 — KHÔI PHỤC sau herdr khởi động lại 17:55: đã đọc status/handoff, worktree sạch. Báo cáo tối 29 dòng giữ đúng SHA fd36219e386d369b110220ccb15d86de2a06b32727a478b0215b5f0398cf8066. Không có việc dở hoặc test/build của PO bị ngắt; chờ lead giao việc. Theo lead đây không phải reboot, /tmp vẫn còn; không tự dựng lại/chạy lại hoặc khôi phục GO.
+
+Bước tiếp: chờ giao việc mới; báo cáo tối đã bàn giao, chưa gửi owner. Không có lệnh test cần chạy từ lần phục hồi này. Giữ nhánh và các commit review đã xong, không tự gộp main/API/GPU/thiết bị.

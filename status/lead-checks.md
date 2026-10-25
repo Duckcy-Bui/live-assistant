@@ -1271,3 +1271,7 @@ T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779
 - 10-25 17:48 GỘP Android retention + UI unavailable/count20 (rebase 5d61ac87..917c9e4f) + po 0e830b88/52d37055 + qa c64fd6bb/48d4e622/ba1ec43a/640a37ee + O0 f8cc0934/8c91807a/c186481c + O1 df53f60f/c79870f8 → main 15a3724a. 6 bộ 0 FAILED (brain 820, tests 800, voice 670, app 190, tools 213, node 284); Gradle 770 JVM/lint OK, APK ff179776 (clean). Nhớ + tự quan sát vẫn TẮT.
 - 10-25 17:48 watchdog: po cập nhật báo cáo tối; voice chờ review telemetry.
 - 10-25 17:49 po báo cáo tối fd36219e (29 dòng) — lead gửi owner.
+- 10-25 17:53 brain telemetry pha a517c92c (830 PASS) → voice review; qa audit Q11 ĐẠT b85d423b.
+- 10-25 17:57 SỰ CỐ 3: herdr khởi động lại 17:55 (terminal tắt, không reboot); 5 Codex resume không cờ, w3:p3 resume NHẦM phiên 01a10c2c (herdr metadata sai) → ctrl+c cả 5, start đúng phiên có cờ (4 fork, voice giữ id); ops/sessions.json cập nhật.
+- 10-25 18:04 voice review telemetry ĐẠT febf2f68. Gộp telemetry + audit Q11 (65854e51 + qa b85d423b) sau pin.
+- 10-25 18:04 GỘP pin test Q11 → main 2b8cc468: voice fe128f8f/16322522/e1fe1ef8 (de5f8110 trên main). 6 bộ 0 FAILED.
