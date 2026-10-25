@@ -430,3 +430,5 @@
 - 2026-10-25T13:25:44+07:00 Làm thay la-brain observe+EOF: f547cfbb+a16142f8,40focusedPASS+18sub/198assertgiữ/4probe/audit[]. Full đầu786PASS/1importFAILwait_helpers; lệnhmới thêm PYTHONPATH=server/voice/tests, không sửa voice. Đang full thường+tải trênnguồn a161.
 
 - 2026-10-25T13:27:05+07:00 Theo lead bỏ PYTHONPATH: SIGINT pytest owned2252755→exit2/audit[]/cleanupxong,khôngCPUstart. Chuyển la-test-brain-waits-main từmain1a9356cd,pickf547+a161→9ae97679+a877aaa0; cập nhậtprobeBASEmới. Chờ danh sáchvoice, đangfocusedlệnhchuẩn khôngPYTHONPATH.
+
+- 2026-10-25T13:31:08+07:00 Lô3FAILriêng32ce3690(nềnmain1a9356cd),probe b056a162;focusedchuẩn41PASS+18sub,198assert/4probe/audit[]. FullchuẩnkhôngPYTHONPATHđang chạy; censuscòn lạiđểlô≤5filesau.

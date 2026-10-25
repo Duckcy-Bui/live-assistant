@@ -1352,3 +1352,15 @@ Bước tiếp: lead duyệt, commit và quyết gửi owner. Q12 chỉ là đ�
 2026-10-25T13:17:27+07:00 — XONG lead: TASKS cậpnhật T5.84done3a783ec7 nhưng mainđỏdoimportwait_helpers/hotfixf7947a3e đanggộp; T5.84bQAa02e5075/P2eae3b397+e73f9ba7chờgộp; T5.84cdone0d94c994; T5.85done03b0144a/Q12prepf160ec87chờowner; Androidhistorye7f8ecfeQA4f3fc510chờgộp; T6.5cM1đanglàm/cờtắt/noUI-POST. docs/decisions.md thêmđúng2dòngNHÁPL65–66: Q11B2320/BCH240,1250đarm/2500đrun,21ca/C04riêng/chờowner; effective_now=max(now,last_seen_at),giờlùikhôngchặnđọclưu/khônggiahandogiờlùi. Chờleadduyệt/commit, khôngtựchốtthiếtkếhayGO. NFC/cộtdòng/diffcheck sạch; khôngtest/API/A06/GPU/key, khôngcommit điềuphối.
 
 Bước tiếp: lead duyệt 2dòng NHÁP rồi commit TASKS/decisions/status/handoff ở cây chính. Không sửa file quyếtđịnh trong worktree hoặc commit riêng. Trạngthái mainđỏ là lúc lead giao; khi hotfixgộp/xanh cần lead cậpnhật, PO khôngtựchạybộtest. M1đồnghồ mới thay đềxuấtchặngiờlùi, khôngthêmfield vào notePCv1. Kiểm nhẹ tại cây chính: `git diff --check -- TASKS.md docs/decisions.md`. Không có commit sảnphẩm mới.
+
+## 2026-10-25T13:30:29+07:00 — Nháp câu chữ Q12 xong
+
+2026-10-25T13:30:29+07:00 — XONG Q12 copy: commit 0b9ff3a736531fd6ba051b22e6cec859d1c00e22 trên nhánh la-po-q12-copy-draft-20261025, đúng nền 1a9356cd; chỉ docs/spec/q12-copy-draft.md (80 dòng, SHA256 6bdfc9b1677c531dec77df21a5429252846b8adbe575dc5c0e37c3db03c54ed0). Kê đủ 12 dòng literal trong 4 docs và 4 chuỗi UI trực tiếp, 37 dẫn file:dòng hợp lệ; có chuỗi động từ cấu hình/thời hạn, giữ con trỏ/WAV/ACK và Android Google 3500 ms. Đề nghị nhãn nút cáp trung tính hoặc 3 giây chỉ khi biết PC đang 3000 ms; chỉ thử PC thì không sửa APK. NFC/diff sạch, chưa áp hoặc sửa code/config/UI; không test/API/GPU/A06/key.
+
+Bước tiếp: lead review/pick riêng 0b9ff3a7; owner Q12/GO vẫn là cổng riêng. Khi có patch thực, frontend/voice giữ 5000/3000/1500 ms hiển thị đúng theo máy chủ, không tìm-thay mọi số 5. Nếu chỉ PC/web, Android giữ nguyên; nếu thêm cáp, quyết nhãn nút theo metadata thật hoặc câu trung tính. Không sửa tài liệu khác hoặc runtime từ nháp. Kiểm nhẹ `git show --check --stat 0b9ff3a7`; không cần build/test app cho việc viết tài liệu. Nhánh PO sạch.
+
+## 2026-10-25T13:31:01+07:00 — Nghỉ chờ theo lead
+
+2026-10-25T13:31:01+07:00 — NGHỈ CHỜ theo lead: Q12 copy 0b9ff3a7 đã được nhận, giữ nháp tới khi owner trả lời Q12. Không còn việc docs gấp; chờ lead giao theo Q10/Q11/Q12/AM1–AM4 hoặc buổi A06. Chỉ cập nhật TASKS khi lead báo gộp mới; không tự mở việc, áp copy/config, chạy test/API/GPU/thiết bị hoặc gửi owner.
+
+Điểm dừng: nhánh la-po-q12-copy-draft-20261025, commit 0b9ff3a736531fd6ba051b22e6cec859d1c00e22; chỉ tài liệu nháp, chưa áp. Khi có giao việc mới, đọc lại handoff và git status trước; không hồi sinh GO/slot cũ. Không có lệnh test cần chạy trong lúc chờ, không cần heartbeat.

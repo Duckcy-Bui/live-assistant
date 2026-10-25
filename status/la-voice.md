@@ -581,3 +581,5 @@ Quy ước: WF=asyncio.wait_for; SL=asyncio.sleep; MT=ManualTimers cho deadline 
 Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout động của FakeProvider, các fixture có .001/.3s và10/inf; test_session dùng chung còn .08s. MT theo từng caller, không coi là hằng số guard cần nới. test_session.py:199/286/320/361/411 và test_memory_runtime.py:157/190/212/239/287 dùng FIXTURE_TIMEOUT_S=10, ngoài ngưỡng5s. asyncio.sleep(0) chỉ nhường scheduler nên tách khỏi chờ thời gian dương. Policy deadline_s/hedge_after_s là điều kiện nghiệp vụ, không tự động sửa theo census này.
 Đây là danh sách nguồn, không phải kết luận flake/runtime; không chạy test/GPU/API/adb. Mời frontend gom cùng lượt đang sửa observe114/probe261, ưu tiên barrier/event hoặc clock giả, giữ assertion.
 
+
+- 2026-10-25T13:33:31.330885+07:00 BẮT ĐẦU review M1 8b47ee86 trên la-voice-review-memory-m1/basee92dec21; archive riêng /tmp/la-voice-m1-8b47ee-16qx8d37. Build/JVM pristine375PASS/0fail-error-skip13s; không cài/adb. Đang kiểm độc lập watermark/quota/off/FD; census đã gửi frontend.
