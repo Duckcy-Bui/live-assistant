@@ -1,0 +1,12 @@
+{
+  "bench/results/android-retention-15d710d1/apk-owner-comparison.json": "e60cb3ed0b902314c202b4302f33077c1847d90bccd5c963d6f9cc552b60eea1",
+  "bench/results/android-retention-15d710d1/archive-jvm.xml.gz": "7596adda8dbe4ab2f4ab5ff206602f484abeafe8d9e47ab32fe71f86a16f9df5",
+  "bench/results/android-retention-15d710d1/archive-source-sha256.json": "eb7de67020f51c433abb70d057ff18dc429e8ca07d7a019b1ef73e1a0c660259",
+  "bench/results/android-retention-15d710d1/clean-build-summary.json": "23622d19de44c58324dc056dc9ef47890b071cf634401d2023a142759df8704e",
+  "bench/results/android-retention-15d710d1/clean-build.log.gz": "92935e67f2f96e2df76b7364b9ef9cf5b06f9c2bf8c65c1c4ceb5329d052bf5c",
+  "bench/results/android-retention-15d710d1/qa-probes.log.gz": "1116f2d819c987c302f010e3f81dab740ed9265847469a0c8a639f7cd919519b",
+  "bench/results/android-retention-15d710d1/qa-probes.xml.gz": "4a76684c32cf57360386e7aea8218f443a9b54dffcb6d578ec0102827a3b68b8",
+  "bench/results/android-retention-15d710d1/qa-summary.json": "0b756a5001dab825b059f390e9007b579ac5793c87b7a9097ceb2c35b7b0e5e4",
+  "bench/ANDROID-MEMORY-RETENTION-15d710d1-REVIEW.md": "0aea2fe7cd6c23b846b861ba303dfc8f50e11e029d325663986823423df7e7ed",
+  "tests/fixtures/android-retention-review/QaAndroidRetentionTest.kt": "8cd944ba59ec199443daacb755a9eeb4e55345fb4f644d58e6a759302ad03bd1"
+}

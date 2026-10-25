@@ -1,0 +1,19 @@
+{
+  "pin": "15d710d1377319beddafb5ee263585be626c54d4",
+  "retention_store_controller_verdict": "PASS_SOURCE_JVM",
+  "application_integration_verdict": "BLOCKED_PENDING_FRONTEND_UNAVAILABLE_COUNT",
+  "clean_archive_tests": 464,
+  "qa_probes": {
+    "tests": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_failure": "manualFullGuardMustCountUnavailableBeforeAnyWrite",
+  "source_issue": "TaoGhiChu.kt:18 only counts notes, not unavailable; GhiChuActivity.kt:186-187 likewise",
+  "qa_failed_expectation": "profile_full for19safe+1unavailable",
+  "source_sha_unchanged": true,
+  "fixture113a2dd4_byteequal": true,
+  "device_runtime": "UNRUN",
+  "api_gpu_adb_hog": false
+}

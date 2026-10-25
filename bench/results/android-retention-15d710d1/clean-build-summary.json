@@ -1,0 +1,19 @@
+{
+  "pin": "15d710d1377319beddafb5ee263585be626c54d4",
+  "archive_files": 353,
+  "source_sha_unchanged": true,
+  "jvm": {
+    "tests": 464,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gradle_seconds": 47,
+  "apk_sha256": "aa6d11e2397650f158f280c1aa26cb4b3efbca205d655ad7d12d66fed56b4241",
+  "apk_size": 23950267,
+  "frontend_3_regressions_source_equal": true,
+  "frontend_test_class": "vn.live.assistant.nho.UnsafeDeleteRegressionTest",
+  "frontend_tests": 3,
+  "device_runtime": "UNRUN",
+  "adb_api_gpu_hog": false
+}
