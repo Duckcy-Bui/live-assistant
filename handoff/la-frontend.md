@@ -708,3 +708,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Không có code a11y dở: sourcebfc712cb + report01ea9538 đã chốt trước sự cố. Đọc lại validation/README và kiểm12 checksum artifact nhỏ đạt; không chạy suite/Gradle hay hash lại APK lớn. Số448JVM/lint0error3warning là bằng chứng trước15:40, không phải lượt test mới sau restart.
 - Bước tiếp vẫn chờ QA/PO review qua lead; TalkBack/render font200/A06 UNRUN cần slot riêng. Không tự gộp pin11820f87 vào APK a11y, không bật flag/GO và không phục hồi grant/PID/runtime cũ.
 - Tuân thủ main FREEZE0c1082a9; không commit/gộp main, không test suite/Gradle/CPU nặng/GPU/API/adb. Chỉ đọc/soạn nhẹ. Báo lead SẴN SÀNG để nhận review/việc nhẹ, không tự tạo nhiệm vụ mới.
+
+## 2026-10-25T16:28:03+07:00 — Test-only Android UI xoá note unsafe
+- Lead mở băng main5be994b0, giao test JVM đường xoá khi unsafe; nếu có lỗi cùng PC7826553b thì báo, chưa sửa. Nhánh/worktree riêng la-android-memory-unsafe-tests từ5be994b048d1605b7f4166f1a14c4e66942a0fc1. A11y vẫn chờ review, không chạm nhánh đó.
+- Đã đọc PCreport7826553b. Kotlin MemoryNoteStore.erase không decode nội dung và cho xoá file hỏng qua epoch cũ; khác PCdelete. Nhưng list→cleanup→prune→rows→NoteSchema.decode ném unsafe_content, UI cần listing để tạo confirmation; mở mới có thể không còn nút xoá. NoteSchema Kotlin hiện chưa dùng tập secret_labels E01–E04 mới như PC; fixture sẽ dùng nhãn cấm hiện hành/dữ liệu giả, không gán mọi lỗi PC cho Android.
+- Tiếp: test xác nhận cũ/direct-delete vẫn giữ guard; probe mong đợi mở mới xoá được (nếu đỏ ghi bằng chứng), kiểm TTL với clock giả. Chỉ test JVM focused từ archive, không API/key/adb/GPU/hog, không sửa store/UI/copy. Giữ main không merge; theo dõi tin freeze Q11 mới.

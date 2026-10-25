@@ -623,3 +623,7 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T15:41:55+07:00 — START a11y source-only theo lead: candidate bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae, evidence01ea9538, basefe76486e. Review toàn diff9file (không chỉ tip2file), nhánh riêng la-voice-review-a11y từfreeze0c1082a9. Chỉ đọc/soạn nhẹ; build archive/JVM/lint CHỜ REVOKE Q11, không chạy test/Gradle/CPU nặng/GPU.
 
 - 2026-10-25T16:05:59+07:00 — Khôi phục sau terminal/herdr sập15:54; đã đọc status/handoff và git status. A11y bfc712cb ĐẠT review NGUỒN có phạm vi: report586c81dcc699f3bda3a4fa2fda0c56e1929070e2 trên la-voice-review-a11y, cây sạch. 37literal/31callback5UI khớp,9file candidate SHA đọc lại khớp; contrastliteral3,236679→4,812062. Main vẫnfreeze0c1082a9. Reviewer archive/build/JVM/lint CHƯA CHẠY, chờ REVOKE; không suite/Gradle/GPU/CPU nặng/API/adb.
+
+- 2026-10-25T16:29:32+07:00 — START theo lead MỞ BĂNG main5be994b0: (1) nhánh la-voice-q12-3s-enable từ đúng5be994b0, áp patchf160ec87 chỉconfig5000→3000 +CPU test, báo hash ghép copyPO7811c9ec; (2) sau đó archive/JVM/lint khép a11ybfc712cb. Không CPUhog/GPU/API/adb hoặc merge main.
+
+- 2026-10-25T16:32:41+07:00 — DONE Q12 commit d03d2805b419327d41260ed2aecc0e976ed4e3fb từ5be994b0,15CPU PASS1,30s; chỉconfig5000→3000,defaultfallback5000 vàcờkhácgiữ;đãgửileadghépcopy7811c9ec. START tiếp a11ybfc712cb archive/JVM/lint, không CPUhog.

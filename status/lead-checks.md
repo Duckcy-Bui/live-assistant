@@ -1215,3 +1215,8 @@ T5.70 GO-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d77cc7
 T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d77cc74
 - 10-25 16:26 Q11 lượt 3 REVOKE + release (script 9048243e = lượt 2 chỉ đổi run/id/pid/số). Đối soát lead: shop 16:26:10 = 135,071 cents; Δ 0,1246 cents = 4,05đ (= brain 4,0495). Header-timeout có vẻ bị shop tính ~4đ/lần. Q11 tổng: 53,20 + 4,05 = 57,25đ; 2/42 chấm. Ngày: ~1.140đ thật.
 - 10-25 16:26 MỞ BĂNG main (Q11 lượt 1–3 xong: 0đ + 53,20đ + 4,05đ; lượt 4 sau khi shop ổn, sẽ freeze lại). Ghi L-68.
+- 10-25 16:27 watchdog: 5 agent chạy (voice Q12+a11y build, po copy Q12, brain sửa E01–E04, frontend kiểm Android xoá, qa tóm tắt Q11).
+- 10-25 16:28 qa tóm tắt Q11 lượt 1–3 cho owner 16dbede5 (tổng shop 57,252đ; ledger 97,54đ = known 49,01 + unknown 48,53 giữ).
+- 10-25 16:28 po copy Q12 7811c9ec; chờ voice config 3000 rồi ghép chung.
+- 10-25 16:33 frontend: Android có P2 tương tự (prune/list decode unsafe chặn TTL + UI) trên main (cờ nhớ TẮT, chưa ảnh hưởng người dùng). Brain sửa kho trước O0, frontend sửa UI sau.
+- 10-25 16:35 cron: brain Android retention, voice a11y build, frontend report test, qa E01–E04 recheck, po chờ; A06 không nối; cand Q12 chạy.

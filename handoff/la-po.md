@@ -1442,3 +1442,9 @@ Bước tiếp khi lead báo: tạo nhánh từ main lúc đó, rà lại vị t
 2026-10-25T16:02:24+07:00 — KHÔI PHỤC sau terminal sập15:54: đã đọc status/handoff và git status; nhánh la-po-a5-observe-plan-review-20261025 sạch, main đúng0c1082a96da92ad37866a5383986ba7e70e4d055 đang FREEZE. Việc trước đã xong; Q12 nháp0b9ff3a7 sẵn, chỉ áp docs PC/web sau Q11/khi lead báo, Android giữ. Không commit/gộp main, không test/build/CPU nặng/GPU/API/thiết bị; không khôi phục GO cũ.
 
 Bước tiếp: chờ lead báo sau Q11 để áp copy Q12 theo L-67, không tự coi việc khởi động lại là REVOKE hoặc GO mới. Hai bản điều phối v2 và review observe đã hoàn tất, không tạo việc/runtime mới. Chỉ đọc/soạn nhẹ nếu được giao; hiện không có lệnh test cần chạy.
+
+## 2026-10-25T16:28:45+07:00 — Q12 copy đã áp trên nhánh PO
+
+2026-10-25T16:28:45+07:00 — XONG áp docs Q12: commit7811c9ec52939b540dc179224341fa0d5888d439, nhánh la-po-q12-copy-apply-20261025 từ5be994b0; chỉ ui-copy.md/user-guide.md (+11/-7), PC/web lượt thử3000ms/L-67, số động máy chủ, nhắc chốt sớm. Android/config/web code nguyên byte; các5giây WAV/con trỏ/ACK và câu cũ1,5giây giữ nguyên. Kiểm phạm vi/NFC/git show--check PASS; phép so văn bản lần đầu bắt nhầm dòng mới1,5giây, đã kiểm lại đúng, không đổi sản phẩm. Không suite/build/API/GPU. Đã báo lead qua Herdr, nhờ chuyển voice vì ô nhập voice có chữ; chờ hash config3000, không tự claim đã áp cấu hình.
+
+Bước tiếp: lead review/pick docs, ghép hash voice cấu hình3000 và kiểm welcome/countdown đúng lượt; không tự chạy probe/trả tiền. Nếu Q11 freeze lại thì giữ chỉ đọc/soạn nhẹ. Lệnh kiểm tài liệu: git show --check --stat 7811c9ec; không có test ứng dụng cần chạy cho thay đổi này. Nhánh sạch, không gộp main.
