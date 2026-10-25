@@ -27,7 +27,7 @@ for rec in summary:
     for line in (RAW/(stem+'.jsonl')).read_text().splitlines():
         event = json.loads(line)
         row = cases[identity(event['nodeid'])]
-        if event['report_type'] == 'SubTestReport':
+        if event['subtest'] is not None:
             row['subtests'].append([event['subtest'], event['outcome']])
         else:
             row['phases'].append({k: event[k] for k in ('when', 'outcome', 'seconds')})

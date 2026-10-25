@@ -1,13 +1,18 @@
 {
   "comparison-console-final.txt.gz": {
-    "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
-    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "raw_bytes": 0
+    "sha256": "1b35d25c40cdf424213bd1fd2da6c595ceabb7cdd0ba4ebc919f8a4eb6064d92",
+    "raw_sha256": "ae9b888b78b4d7c4f8dcfa5ea71a9a75ec011785fd389a774acc0f57fd11a287",
+    "raw_bytes": 2424
   },
   "comparison-console.txt.gz": {
     "sha256": "ee91786339f6909d8304ee31d1867c1e48532af07ede79bce1b3f7de83f3b43f",
     "raw_sha256": "af7106edd360f40f332ba6e1edfc480e5043952e70be7ae4354e68aac0f8fa4f",
     "raw_bytes": 21075384
+  },
+  "comparison-correct-subtype.txt.gz": {
+    "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw_bytes": 0
   },
   "r1-android-tools.jsonl.gz": {
     "sha256": "4cfac28ea6ef118dc8728d5e2a593d1fd5c3c1546bc307321c580d17aa5c96d0",

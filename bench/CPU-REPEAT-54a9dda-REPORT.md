@@ -46,3 +46,5 @@ Không sửa test/production của peer. Nếu cần rút smoke nhanh, đề xu�
 ## Tái lập và bằng chứng
 
 `tests/fixtures/cpu-repeat-54a9dda/run_twice.py` ghi lệnh đủ, JSONL từng phase/subtest, JUnit và console vào `.scratch/cpu-repeat-54a9dda`; `compare.py` tính lại/đóng gói. Không tự chạy lại khi đã có thư mục kết quả (mkdir fail-closed). `bench/results/cpu-repeat-54a9dda/` giữ bản gzip nguyên byte + SHA256 compressed/raw, `comparison.json`, và summary. Kết quả lỗi từ comparator raw-ID đầu không phải lỗi pytest; đã hiệu chỉnh danh tính như mô tả, không chạy lại suite để làm xanh.
+
+Đính chính checker sau khi đọc report subtest ở đợt săn: tên class thực là `SubtestReport`, khác chữ hoa so chuỗi cũ `SubTestReport`. Đã chuyển sang nhận diện `subtest is not None`, tính lại từ **raw cũ**, không chạy test mới. Kết luận, timing và comparison JSON không đổi:5node chậm/0outcome đổi/0subtest-count đổi (subtest duration trong raw bằng0). Bản console dẫn xuất và manifest gzip được cập nhật; raw JSONL/JUnit/stdout của12suite giữ nguyên SHA.
