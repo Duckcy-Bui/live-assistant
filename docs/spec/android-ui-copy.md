@@ -304,6 +304,82 @@ Chốt theo frontend **10:36 ngày 24/10**, nguồn `la-android-a3-cand` tại `
 
 **Chưa có cấu hình lượt thử:** chốt theo frontend **10:39**, giao việc lead **10:37**, nguồn `9793b6b` (`phien/CauLoiTraLoi.kt`). Mã `chua_co_luot_thu` dùng nguyên văn câu ở mục 6.2 khi app chặn trước gửi vì chưa có cấu hình lượt thử được duyệt. Câu này không có nghĩa chủ dự án chưa duyệt L-60; bản app vẫn cần cấu hình đúng lượt/quỹ được phép. Không tự thử lại, thêm cấu hình GO hoặc suy tiền cả lượt là 0đ từ thông báo này; dòng tiền giữ theo settlement ở mục 6.2.
 
+### 6.6. Cài đặt và hồ sơ Android — T6.5a
+
+Theo giao việc frontend/lead **11:36 ngày 25/10**: phần giao diện/lưu cục bộ, **chưa nối lựa chọn hồ sơ vào prompt trả lời**. Tên và ID lấy từ `profiles/manifest.toml`; mô tả dưới đây thuộc câu chữ giao diện, không thêm trường hoặc sửa manifest của brain. Các câu chỉ hiện khi nhánh chức năng tương ứng đã có, không phải xác nhận đã kiểm trên A06.
+
+#### 6.6.1. Mở, chọn và lưu cài đặt
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nút mở / tiêu đề màn | Cài đặt |
+| Tiêu đề phần hồ sơ | Hồ sơ |
+| Nhãn ô chọn | Chọn hồ sơ |
+| Giá trị mặc định | Mặc định: Chung |
+| Giá trị đã lưu, không lấy từ ô chưa bấm lưu | Hồ sơ đã lưu: {tên hồ sơ}. |
+| Chú thích luôn hiện ở phần chọn hồ sơ trong T6.5a | Bản thử này chỉ lưu lựa chọn trên điện thoại. Chọn hồ sơ chưa đổi cách trợ lý trả lời. |
+| Nút lưu / về mặc định / đóng | Lưu cài đặt / Về mặc định / Đóng |
+| Đang đọc | Đang đọc cài đặt… |
+| Đang lưu | Đang lưu cài đặt… |
+| Lưu thành công | Đã lưu cài đặt trên điện thoại này. |
+| Hồ sơ vừa lưu thành công, nhắc riêng phạm vi | Đã lưu hồ sơ {tên hồ sơ}. Chưa áp dụng hồ sơ này cho câu trả lời. |
+| Chọn mặc định nhưng chưa lưu | Đã chọn mặc định. Bấm Lưu cài đặt để lưu. |
+| Đã lưu mặc định thành công | Đã lưu cài đặt mặc định. |
+| Không có thay đổi | Chưa có thay đổi. |
+| Không đọc được cài đặt | Chưa đọc được cài đặt đã lưu. Thử mở Cài đặt lại. |
+| Chỉ khi thực sự đang hiển thị mặc định do chưa đọc được bản lưu | Đang hiển thị mặc định; chưa xác nhận được cài đặt đã lưu. |
+| Không lưu được | Chưa lưu được cài đặt. Thử lại. |
+| ID hồ sơ đã lưu không còn trong danh sách | Hồ sơ đã lưu không còn trong danh sách. Chọn lại hồ sơ rồi lưu. |
+
+`{tên hồ sơ}` là `name` của ID hợp lệ trong manifest đã ghim, không dựng từ ID hoặc lời người dùng. Mặc định lấy từ `default_profile` (`chung` ở nguồn hiện tại), không coi dòng đầu danh sách là mặc định. Chỉ báo đã lưu sau lưu thành công; lỗi đọc/lưu không tự trở thành xác nhận đã về mặc định. Câu chọn mặc định chưa lưu và câu đã lưu mặc định là **hai mốc khác nhau**, frontend dùng đúng mốc của nút thực tế. Chưa nối brain thì không dùng “Đã chuyển chế độ”, “Đang trả lời theo hồ sơ” hoặc hứa lượt kế tiếp đã đổi. Lưu cài đặt không tự gọi dịch vụ hoặc đổi GO/trần tiền.
+
+#### 6.6.2. Mô tả hồ sơ theo ID
+
+| ID | Tên tại manifest hiện tại | Mô tả ngắn |
+|---|---|---|
+| `chung` | Chung | Hỏi đáp và hướng dẫn công việc hằng ngày. |
+| `code` | Code | Giải thích lỗi, đọc mã và gợi ý cách kiểm tra. |
+| `nestwidget` | Nghiên cứu NestWidget | Tìm hiểu NestWidget, phân biệt điều đã thấy với điều cần kiểm chứng. |
+| `viet-tai-lieu` | Viết tài liệu | Gợi ý viết, sửa và tóm tắt tài liệu, giữ đúng số và nguồn. |
+
+Frontend có thể tạo danh sách tên từ manifest, tra mô tả bằng ID ở bảng này; không tạo bản sao tên để lấn nguồn `name`. Mô tả nói mục đích hồ sơ khi được nối đầy đủ, **không chứng minh prompt đã áp dụng trong T6.5a**; giữ chú thích chưa áp dụng ngay cùng phần chọn. Không suy mô tả cho ID chưa có; không biến Code thành lời hứa tự chạy lệnh hoặc Viết tài liệu thành tự sửa tệp.
+
+#### 6.6.3. Tiền và giọng — chỉ xem
+
+| Vị trí | Câu chốt |
+|---|---|
+| Tiêu đề | Trần chi phí |
+| Trần ngày theo cấu hình hiện tại | Mỗi ngày: 5.000đ |
+| Trần giờ theo cấu hình hiện tại | Mỗi giờ: 7.000đ |
+| Ghi chú trần | Chỉ xem, chưa đổi được ở đây. Mỗi lượt thử vẫn cần được duyệt riêng. |
+| Tiêu đề giọng | Giọng đọc |
+| Đường giọng đã xác nhận offline | Giọng Google trên máy |
+| Nếu có tên giọng đã xác nhận để hiện | Giọng đang dùng: Giọng {n}. |
+| Ghi chú giọng | Giữ nguyên giọng đang dùng; chưa đổi giọng ở đây. |
+
+Hai con số là **trần**, không phải số tiền đã tiêu, số tiền còn lại hoặc quỹ GO của buổi. Lấy từ cấu hình thực tế đã ghim; chưa đọc được thì dùng **“Chưa đọc được trần chi phí.”**, không dựng số 0 hoặc mở ô sửa. Không đổi giọng chỉ vì mở/lưu Cài đặt. Nhãn giọng và riêng tư vẫn theo mục 3–4: chỉ nói trên máy khi đường offline đã xác nhận, không chọn giọng mạng hoặc suy đủ sáu giọng trên mọi máy.
+
+#### 6.6.4. Xóa key: hai bước và kết quả thật
+
+Giữ câu kết quả `CauKey` đã chốt ở mục 6.4; phần này chỉ thêm lời xác nhận/đang bận. Không tạo lời hứa xóa key trên shop hoặc xóa toàn bộ RAM.
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nút mở xác nhận, chưa xóa ở bước này | Xóa key |
+| Tiêu đề hộp xác nhận | Xóa key đã lưu? |
+| Nội dung xác nhận | Xóa key đã lưu trong Live Assistant trên điện thoại này? Sau đó bạn cần nhập lại key để dùng dịch vụ trả lời. Thao tác này không thu hồi key trên ShopAIKey. |
+| Nút xác nhận / bỏ qua | Xác nhận xóa key / Hủy |
+| Đã hủy trước khi bắt đầu xóa | Đã hủy xóa key. |
+| Phiên còn đang chạy | Phiên đang chạy. Bấm Dừng phiên rồi thử xóa key lại. |
+| Đang dọn các yêu cầu còn lại sau dừng | Đang dọn các yêu cầu còn lại. Chờ xong rồi thử xóa key. |
+| Có thao tác key khác đang xử lý | Đang xử lý key. Chờ xong rồi thử lại. |
+| Đã bắt đầu xóa | Đang xóa key đã lưu… |
+| Xóa thành công — dùng lại `DA_XOA` | Đã xóa key đã lưu trong Live Assistant. |
+| Xóa lỗi — dùng lại `xoa_loi` | Chưa xóa được key. Thử lại. |
+| Không có bản key đã lưu — dùng lại `CHUA_CO` | Chưa có key. |
+
+**Hai bước:** bấm Xóa key chỉ mở xác nhận; chỉ thao tác xóa sau khi bấm Xác nhận xóa key và điều kiện an toàn cho phép. Hủy trước khi thực thi không xóa hoặc dừng phiên. Khi phiên đang chạy/đang dọn thì chỉ nhắc, không tự dừng phiên, hủy việc ghi tiền hoặc xóa key để vượt chặn. Câu “Đã hủy” không dùng khi thao tác đã bắt đầu mà chưa biết kết quả. Chỉ hiện đã xóa/Chưa có key sau kết quả thật; xóa lỗi không đổi thành thành công. Không chèn nhãn phiên bản, một phần key hoặc lỗi thô vào hộp xác nhận; nhãn hợp lệ ở ô Dịch vụ trả lời vẫn theo mục 6.4.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
