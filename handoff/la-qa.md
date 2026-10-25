@@ -1258,3 +1258,5 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 - 2026-10-25T09:08:31.398298+07:00 HashdocsPREP eac86194fdac9e49b4db7cf3941c6e2cce0cc9d2 (gitrevparse),đãgửilead/đínhchínhngayđoạnhashnháptrongtinnộibộ. Chỉdocscommitted,WERowner/mainrunfileskhôngcommit. READYghimca/mốctheotinlead;khôngtask/testruntimeđangchạy.
 
 - 2026-10-25T09:21:18.556175+07:00 START review runnerL63 e9d6bc5 (24file/cha3343b45) theo lead09:20,nguồn /tmp/laqa-l63-runner-e9d6bc5/nhánhQA la-qa-l63-runner-e9d6bc5. So Q7/Q8/priceGOcaps/history/cacheprefix/hintmetadata vàđiềutra SQLitevision no_ack. A4lead09:20xácnhậnchưabắtđầu;ghi theo tin,khôngđoánmốc. OfflineCPUfake,noAPI/key/GPU/adb/listener;HOLDgiữ.
+
+- 2026-10-25T09:35:04.293876+07:00 A4STOP ownerL64 theo lead09:34: mainA4_DIR đãghi qa-a4-summary.json+lead-reported-cost.json0600/opnotes. 3lượt/12slotUNRUN;framecaseG02/G02/G01,lượt1ownerG01nhưngảnhG02=saiSetupUNASSESSED. Khôngmap3slotthành3caseuniques. Shop117.2948→118.2048cents=29.575đ(lead29.58khớp);ledgerchưathu/A06mấtnối,toolPENDING_LEDGER/within10null. WERFAIL40/379;chưanghĩa/âm. Khôngownertextcommit/adb/API/GPU;Q7Q8reviewtiếptheo.
