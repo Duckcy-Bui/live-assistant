@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-10-25T16:26:00+07:00",
+  "state": "PAUSED_INSUFFICIENT_Q11_DATA",
+  "source_sha256": {
+    "data/t570/20261025-154110-l65-q11-preflight/crash-release-after-revoke.json": "38329cf3b34ec2cccf750ddcbc78f31efce375aa2c3178a27c0bb35043da5e78",
+    "data/t570/20261025-160557-l65-q11-run2-preflight/result-q11-run2-20261025.json": "3795be6c3b0f31e669ce1ae0734d7ba00ec3625cee4b754bbda16dc217a94f6f",
+    "data/t570/20261025-161749-l65-q11-run3-preflight/result-q11-run3-20261025.json": "8a5f6be3b874d3e3c68515832cb304ea9ef4184aa1a089647082756e07715c3f"
+  },
+  "run1": {
+    "shop_delta_vnd": "0",
+    "basis": "lead comparison133.3094cents unchanged; crash recovery, not normal finalizer"
+  },
+  "runs": [
+    {
+      "run": 2,
+      "ledger_vnd": "74.18043750",
+      "shop_delta_vnd": "53.202500",
+      "unknown_vnd": "25.17531250",
+      "unknown_count": 1,
+      "finalization": "SNAPSHOTS_COMPLETE",
+      "snapshots": [
+        0.0,
+        30.0,
+        120.0
+      ],
+      "pending": [],
+      "reserved": 0,
+      "eligible_for_reconciliation_review": false
+    },
+    {
+      "run": 3,
+      "ledger_vnd": "23.35531250",
+      "shop_delta_vnd": "4.049500",
+      "unknown_vnd": "23.35531250",
+      "unknown_count": 1,
+      "finalization": "SNAPSHOTS_COMPLETE",
+      "snapshots": [
+        0.0,
+        30.0,
+        120.0
+      ],
+      "pending": [],
+      "reserved": 0,
+      "eligible_for_reconciliation_review": false
+    }
+  ],
+  "totals": {
+    "shop_vnd": "57.252000",
+    "ledger_including_unknown_vnd": "97.53575000",
+    "unknown_retained_vnd": "48.53062500",
+    "known_ledger_vnd": "49.00512500"
+  },
+  "final_answer_completion_counts": {
+    "run1": 0,
+    "run2": 2,
+    "run3": 0,
+    "planned_per_run": 42
+  },
+  "quality_assessed": false,
+  "qa_network_key_gpu_adb": false
+}
