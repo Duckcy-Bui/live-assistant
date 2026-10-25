@@ -83,14 +83,15 @@ class Q11Tests(unittest.TestCase):
    for field in ('reserve_min_vnd','reserve_max_vnd'):self.assertEqual(Decimal(b[field])-Decimal(a[field]),Decimal('1.3'))
   expected=json.loads((HERE/'reviews/Q11-PLAN-BOUNDS.json').read_text());expected.pop('audit_blocked_attempts')
   # Keep the reviewed design artifact immutable; runtime preflight gained Q11 dispatch.
+  # 91e49e7b là bản Q11 cherry-pick có trên main, cùng byte với nguồn nhánh brain.
   path='server/brain/t570_preflight.py'
-  old=subprocess.check_output(['git','show','9311fcb3:'+path],cwd=ROOT)
+  old=subprocess.check_output(['git','show','91e49e7b:'+path],cwd=ROOT)
   self.assertEqual(expected['source_sha256'][path],digest(old))
   expected['source_sha256'][path]=digest((ROOT/path).read_bytes())
   # L-67/Q12: artifact dự toán lịch sử vẫn bất biến ở config5s.
   # Chỉ cho pin chạy hiện tại khác đúng một giá trị endpoint đã được owner chọn.
   path='config/config.toml'
-  old=subprocess.check_output(['git','show','9311fcb3:'+path],cwd=ROOT)
+  old=subprocess.check_output(['git','show','91e49e7b:'+path],cwd=ROOT)
   current=(ROOT/path).read_bytes()
   self.assertEqual(expected['source_sha256'][path],digest(old))
   before=b'end_of_turn_silence_ms = 5000'
