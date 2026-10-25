@@ -1,0 +1,23 @@
+{
+  "base": "1a9356cdc1b2cbbb6927caca0e2b69c2361dd84d",
+  "file": "server/brain/test_observe.py",
+  "tests_preserved": 22,
+  "assertions_preserved": 112,
+  "only_added_test_steps": [
+    "test_no_observe_while_turn_pending_or_engine_busy_or_draft",
+    "test_no_stuck_inference_from_live_assistant_page_interaction"
+  ],
+  "source_sha256": "a746491e4941283d6c8c500b80c4b09704ee9fbc66c78ebd6cd606a9bef886fa",
+  "eof_file": "server/brain/test_probe_t540.py",
+  "eof_tests_preserved": 18,
+  "eof_assertions_preserved": 86,
+  "eof_source_sha256": "87c39fb90c841402229ab4ee8a89e96644033f67b4be4766500393dd7e1cddbd",
+  "probes": [
+    "waits_observer_then_tts_completion",
+    "completed_task_error_is_not_swallowed",
+    "outer_watchdog_covers_observer",
+    "outer_watchdog_covers_tts"
+  ],
+  "blocked_attempts": [],
+  "audit_scope": "Current Python process; child git is not audited"
+}

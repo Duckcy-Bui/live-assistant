@@ -1,0 +1,16 @@
+{
+  "source_head": "b056a16243828eb5fd58848d0917c15acece2e8d",
+  "candidate": "32ce3690f1e64a011a16fa930ba745f5b90edf43",
+  "base": "1a9356cdc1b2cbbb6927caca0e2b69c2361dd84d",
+  "file_sha256": {
+    "server/brain/test_observe.py": "a746491e4941283d6c8c500b80c4b09704ee9fbc66c78ebd6cd606a9bef886fa",
+    "server/brain/test_probe_t540.py": "87c39fb90c841402229ab4ee8a89e96644033f67b4be4766500393dd7e1cddbd",
+    "server/brain/reviews/check_observe_waits_frontend.py": "bb37677543304afe077dec95ad38fb13bfe88b19dc4cef15e5088b9ef323358f"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "unset"
+  },
+  "run_driver": "/tmp/la-frontend-brain-waits-main-two.py"
+}

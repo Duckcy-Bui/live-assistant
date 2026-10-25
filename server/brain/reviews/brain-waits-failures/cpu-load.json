@@ -1,0 +1,12 @@
+{
+  "cpu": 11,
+  "hog_pid": 2275044,
+  "hog_exit": -15,
+  "pytest_exit": 0,
+  "elapsed_s": 336.5804138470048,
+  "load_cpu": {
+    "utime_s": 193.94,
+    "stime_s": 0.11
+  },
+  "scope": "Một hog CPU và pytest cùng affinity; không pytest peer, không GPU/API"
+}

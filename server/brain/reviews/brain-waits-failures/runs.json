@@ -1,0 +1,52 @@
+[
+  {
+    "run": "normal",
+    "pytest_seconds": 167.61,
+    "passed": 787,
+    "subtests_passed": 3194,
+    "skipped": [
+      "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+      "test_q11_50_payloads_through_real_entrypoint",
+      "test_q7_four_payloads_through_real_entrypoint",
+      "test_q8_72_payloads_through_real_entrypoint"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "167.541",
+        "timestamp": "2026-10-25T13:30:06.927450+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "source_head": "b056a16243828eb5fd58848d0917c15acece2e8d"
+  },
+  {
+    "run": "cpu",
+    "pytest_seconds": 334.95,
+    "passed": 787,
+    "subtests_passed": 3194,
+    "skipped": [
+      "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+      "test_q11_50_payloads_through_real_entrypoint",
+      "test_q7_four_payloads_through_real_entrypoint",
+      "test_q8_72_payloads_through_real_entrypoint"
+    ],
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "334.648",
+        "timestamp": "2026-10-25T13:32:55.635408+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "source_head": "b056a16243828eb5fd58848d0917c15acece2e8d"
+  }
+]
