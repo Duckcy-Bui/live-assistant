@@ -1,0 +1,6140 @@
+{
+  "api_vnd": 0,
+  "arms": [
+    "current",
+    "hotwords",
+    "short",
+    "no_prompt"
+  ],
+  "audio_metrics": [
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8960.0,
+      "id": "W01",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4416,
+      "original_stt_source": "early",
+      "peak": 0.366607666015625,
+      "profile": "code",
+      "rms": 0.030843634048862426,
+      "samples": 143360
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8736.0,
+      "id": "W02",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4192,
+      "original_stt_source": "early",
+      "peak": 0.319610595703125,
+      "profile": "code",
+      "rms": 0.027323687176050965,
+      "samples": 139776
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9056.0,
+      "id": "W03",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4512,
+      "original_stt_source": "early",
+      "peak": 0.406494140625,
+      "profile": "code",
+      "rms": 0.03045149919408284,
+      "samples": 144896
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 5600.0,
+      "id": "W04",
+      "original_commit_by": "key",
+      "original_reason": null,
+      "original_stt_audio_ms": 4704,
+      "original_stt_source": "early",
+      "peak": 0.394805908203125,
+      "profile": "code",
+      "rms": 0.0399018768865688,
+      "samples": 89600
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 5792.0,
+      "id": "W05",
+      "original_commit_by": "key",
+      "original_reason": null,
+      "original_stt_audio_ms": 5024,
+      "original_stt_source": "early",
+      "peak": 0.4312744140625,
+      "profile": "code",
+      "rms": 0.04121709345791929,
+      "samples": 92672
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 5952.0,
+      "id": "W06",
+      "original_commit_by": "key",
+      "original_reason": null,
+      "original_stt_audio_ms": 5216,
+      "original_stt_source": "early",
+      "peak": 0.30047607421875,
+      "profile": "code",
+      "rms": 0.04194700896495555,
+      "samples": 95232
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 6176.0,
+      "id": "W07",
+      "original_commit_by": "key",
+      "original_reason": null,
+      "original_stt_audio_ms": 5440,
+      "original_stt_source": "early",
+      "peak": 0.417694091796875,
+      "profile": "code",
+      "rms": 0.043967527633437774,
+      "samples": 98816
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 3840.0,
+      "id": "W08",
+      "original_commit_by": "key",
+      "original_reason": null,
+      "original_stt_audio_ms": 3808,
+      "original_stt_source": "early",
+      "peak": 0.389007568359375,
+      "profile": "code",
+      "rms": 0.03845655912811191,
+      "samples": 61440
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9792.0,
+      "id": "W09",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 5248,
+      "original_stt_source": "early",
+      "peak": 0.344573974609375,
+      "profile": "nestwidget",
+      "rms": 0.02992665160434706,
+      "samples": 156672
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8832.0,
+      "id": "W10",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4288,
+      "original_stt_source": "early",
+      "peak": 0.3514404296875,
+      "profile": "nestwidget",
+      "rms": 0.02527232242636716,
+      "samples": 141312
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 10688.0,
+      "id": "W11",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 6144,
+      "original_stt_source": "early",
+      "peak": 0.25537109375,
+      "profile": "nestwidget",
+      "rms": 0.027402226791158273,
+      "samples": 171008
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 10432.0,
+      "id": "W12",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 5888,
+      "original_stt_source": "early",
+      "peak": 0.29473876953125,
+      "profile": "nestwidget",
+      "rms": 0.034623441510842234,
+      "samples": 166912
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 10112.0,
+      "id": "W13",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 5568,
+      "original_stt_source": "early",
+      "peak": 0.32440185546875,
+      "profile": "nestwidget",
+      "rms": 0.029612516401634318,
+      "samples": 161792
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9344.0,
+      "id": "W14",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4800,
+      "original_stt_source": "early",
+      "peak": 0.248077392578125,
+      "profile": "nestwidget",
+      "rms": 0.027313876141145915,
+      "samples": 149504
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9152.0,
+      "id": "W15",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4608,
+      "original_stt_source": "early",
+      "peak": 0.350860595703125,
+      "profile": "nestwidget",
+      "rms": 0.02452816622069719,
+      "samples": 146432
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9728.0,
+      "id": "W16",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 5184,
+      "original_stt_source": "early",
+      "peak": 0.356689453125,
+      "profile": "nestwidget",
+      "rms": 0.03096423860676969,
+      "samples": 155648
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9312.0,
+      "id": "W17",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4768,
+      "original_stt_source": "early",
+      "peak": 0.37445068359375,
+      "profile": "viet-tai-lieu",
+      "rms": 0.02962084421006068,
+      "samples": 148992
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 11456.0,
+      "id": "W18",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 6912,
+      "original_stt_source": "early",
+      "peak": 0.377532958984375,
+      "profile": "viet-tai-lieu",
+      "rms": 0.025147297584418544,
+      "samples": 183296
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9824.0,
+      "id": "W19",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 5280,
+      "original_stt_source": "early",
+      "peak": 0.385162353515625,
+      "profile": "viet-tai-lieu",
+      "rms": 0.03347786433446663,
+      "samples": 157184
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8608.0,
+      "id": "W20",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4064,
+      "original_stt_source": "early",
+      "peak": 0.414306640625,
+      "profile": "viet-tai-lieu",
+      "rms": 0.03349603022108862,
+      "samples": 137728
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8832.0,
+      "id": "W21",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4288,
+      "original_stt_source": "early",
+      "peak": 0.379608154296875,
+      "profile": "viet-tai-lieu",
+      "rms": 0.03354294359495346,
+      "samples": 141312
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8736.0,
+      "id": "W22",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4192,
+      "original_stt_source": "early",
+      "peak": 0.351531982421875,
+      "profile": "viet-tai-lieu",
+      "rms": 0.030745974297704193,
+      "samples": 139776
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 9344.0,
+      "id": "W23",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4800,
+      "original_stt_source": "early",
+      "peak": 0.408233642578125,
+      "profile": "viet-tai-lieu",
+      "rms": 0.03373444896553729,
+      "samples": 149504
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 7968.0,
+      "id": "W24",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 3424,
+      "original_stt_source": "early",
+      "peak": 0.45404052734375,
+      "profile": "chung",
+      "rms": 0.02821776468775126,
+      "samples": 127488
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8608.0,
+      "id": "W25",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4064,
+      "original_stt_source": "early",
+      "peak": 0.368255615234375,
+      "profile": "chung",
+      "rms": 0.03376145126605435,
+      "samples": 137728
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8160.0,
+      "id": "W26",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 3616,
+      "original_stt_source": "early",
+      "peak": 0.415496826171875,
+      "profile": "chung",
+      "rms": 0.030552313208796148,
+      "samples": 130560
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8256.0,
+      "id": "W27",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 3712,
+      "original_stt_source": "early",
+      "peak": 0.5499267578125,
+      "profile": "chung",
+      "rms": 0.03020010885019837,
+      "samples": 132096
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8224.0,
+      "id": "W28",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 3680,
+      "original_stt_source": "early",
+      "peak": 0.35906982421875,
+      "profile": "chung",
+      "rms": 0.028922153089279246,
+      "samples": 131584
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8288.0,
+      "id": "W29",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 3744,
+      "original_stt_source": "early",
+      "peak": 0.373382568359375,
+      "profile": "chung",
+      "rms": 0.029955573451043355,
+      "samples": 132608
+    },
+    {
+      "clip_fraction": 0.0,
+      "duration_ms": 8832.0,
+      "id": "W30",
+      "original_commit_by": "silence",
+      "original_reason": null,
+      "original_stt_audio_ms": 4288,
+      "original_stt_source": "early",
+      "peak": 0.464141845703125,
+      "profile": "chung",
+      "rms": 0.0397970050522785,
+      "samples": 141312
+    }
+  ],
+  "baseline_rows": [
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W01",
+      "missed": [],
+      "n": 12,
+      "profile": "code",
+      "rejected": null,
+      "s": 1,
+      "terms": [
+        "python",
+        "terminal"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W02",
+      "missed": [
+        "traceback"
+      ],
+      "n": 12,
+      "profile": "code",
+      "rejected": null,
+      "s": 1,
+      "terms": [
+        "traceback"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        10
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W03",
+      "missed": [
+        "branch",
+        "commit"
+      ],
+      "n": 13,
+      "profile": "code",
+      "rejected": null,
+      "s": 2,
+      "terms": [
+        "git",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W04",
+      "missed": [],
+      "n": 13,
+      "profile": "code",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "pytest"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W05",
+      "missed": [],
+      "n": 13,
+      "profile": "code",
+      "rejected": null,
+      "s": 1,
+      "terms": [
+        "websocket"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W06",
+      "missed": [],
+      "n": 12,
+      "profile": "code",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "fastapi",
+        "localhost"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W07",
+      "missed": [],
+      "n": 13,
+      "profile": "code",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "api",
+        "typescript"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arm": "original_wire",
+      "d": 5,
+      "errors": 5,
+      "i": 0,
+      "id": "W08",
+      "missed": [],
+      "n": 12,
+      "profile": "code",
+      "rejected": null,
+      "s": 0,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        3,
+        6,
+        9
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 4,
+      "i": 0,
+      "id": "W09",
+      "missed": [
+        "nestwidget"
+      ],
+      "n": 12,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 4,
+      "terms": [
+        "nestwidget"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "original_wire",
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W10",
+      "missed": [],
+      "n": 12,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "brand context",
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "arm": "original_wire",
+      "d": 1,
+      "errors": 6,
+      "i": 2,
+      "id": "W11",
+      "missed": [],
+      "n": 13,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 3,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W12",
+      "missed": [],
+      "n": 12,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 1,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W13",
+      "missed": [],
+      "n": 13,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 3,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W14",
+      "missed": [],
+      "n": 12,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 0,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W15",
+      "missed": [
+        "outfy"
+      ],
+      "n": 13,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 1,
+      "terms": [
+        "outfy"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        11,
+        13
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 3,
+      "i": 1,
+      "id": "W16",
+      "missed": [],
+      "n": 15,
+      "profile": "nestwidget",
+      "rejected": null,
+      "s": 2,
+      "terms": [
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W17",
+      "missed": [],
+      "n": 13,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 0,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W18",
+      "missed": [],
+      "n": 12,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "markdown",
+        "m\u1ee5c l\u1ee5c",
+        "ngu\u1ed3n tham kh\u1ea3o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W19",
+      "missed": [],
+      "n": 13,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "pdf",
+        "word"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5,
+        6
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 3,
+      "i": 1,
+      "id": "W20",
+      "missed": [
+        "heading"
+      ],
+      "n": 13,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 2,
+      "terms": [
+        "docx",
+        "heading"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W21",
+      "missed": [],
+      "n": 13,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "b\u00e1o c\u00e1o"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        5
+      ],
+      "arm": "original_wire",
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W22",
+      "missed": [],
+      "n": 12,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "google docs",
+        "tr\u00edch d\u1eabn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        10,
+        12
+      ],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 3,
+      "i": 0,
+      "id": "W23",
+      "missed": [],
+      "n": 13,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "s": 3,
+      "terms": [
+        "slide"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "original_wire",
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W24",
+      "missed": [],
+      "n": 13,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "firefox",
+        "c\u1eeda s\u1ed5"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W25",
+      "missed": [],
+      "n": 12,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "bluetooth",
+        "micro"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W26",
+      "missed": [],
+      "n": 12,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "chia s\u1ebb m\u00e0n h\u00ecnh",
+        "con tr\u1ecf"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W27",
+      "missed": [],
+      "n": 12,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "c\u1eeda s\u1ed5",
+        "t\u1ea1m d\u1eebng nh\u00ecn"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W28",
+      "missed": [],
+      "n": 13,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "t\u1ea1m d\u1eebng nghe"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        11
+      ],
+      "arm": "original_wire",
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W29",
+      "missed": [
+        "live assistant"
+      ],
+      "n": 13,
+      "profile": "chung",
+      "rejected": null,
+      "s": 1,
+      "terms": [
+        "live assistant"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "original_wire",
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W30",
+      "missed": [],
+      "n": 13,
+      "profile": "chung",
+      "rejected": null,
+      "s": 0,
+      "terms": [
+        "h\u1ed3 s\u01a1 vi\u1ec7c"
+      ]
+    }
+  ],
+  "baseline_summary": {
+    "d": 10,
+    "errors": 40,
+    "i": 5,
+    "n": 379,
+    "rejected": {},
+    "s": 25,
+    "samples": 30,
+    "terms": {
+      "api": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "bluetooth": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "branch": {
+        "ids": [
+          "W03"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "brand context": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "b\u00e1o c\u00e1o": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "chia s\u1ebb m\u00e0n h\u00ecnh": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "commit": {
+        "ids": [
+          "W03"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "con tr\u1ecf": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "c\u1eeda s\u1ed5": {
+        "ids": [],
+        "missed": 0,
+        "n": 2
+      },
+      "docx": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "fastapi": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "firefox": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "git": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "google docs": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "heading": {
+        "ids": [
+          "W20"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "h\u1ed3 s\u01a1 vi\u1ec7c": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "live assistant": {
+        "ids": [
+          "W29"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "localhost": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "markdown": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "micro": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "m\u1ee5c l\u1ee5c": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "nestwidget": {
+        "ids": [
+          "W09"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "ngu\u1ed3n tham kh\u1ea3o": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "outfy": {
+        "ids": [
+          "W15"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "pdf": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "pytest": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "python": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "shot": {
+        "ids": [],
+        "missed": 0,
+        "n": 2
+      },
+      "slide": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "terminal": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "traceback": {
+        "ids": [
+          "W02"
+        ],
+        "missed": 1,
+        "n": 1
+      },
+      "tr\u00edch d\u1eabn": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "typescript": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "t\u1ea1m d\u1eebng nghe": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "t\u1ea1m d\u1eebng nh\u00ecn": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "websocket": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      },
+      "word": {
+        "ids": [],
+        "missed": 0,
+        "n": 1
+      }
+    },
+    "wer": 0.10554089709762533
+  },
+  "complete": true,
+  "deleted_cases": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "W14",
+    "W15",
+    "W16",
+    "W17",
+    "W18",
+    "W19",
+    "W20",
+    "W21",
+    "W22",
+    "W23",
+    "W24",
+    "W25",
+    "W26",
+    "W27",
+    "W28",
+    "W29",
+    "W30"
+  ],
+  "finished": "2026-10-25T09:38:33.007665+07:00",
+  "go_ref": "la-lead 2026-10-25 09:34 Q6 four-arm until10:00",
+  "hotwords_policy": "same profile prompt as initial_prompt and hotwords",
+  "input_sha256": {
+    "audio_manifest": "c07a4761a66151d4d3cb2eae26b4f7fada512b99dd8056ca80b733e63c3788b2",
+    "config": "948e38de48630fb6ddb498d55e2766853ea00e533f372907492d69ee49f80ad6",
+    "manifest": "fe3f9eb613f476a805372f0a5d83c20fa49dd6b1355028e0180c39ebeb4e3af9",
+    "raw": "f8aa256d04f93a464cad52de6b241ea4c17db616c5bd57143aab55b5375ac6ac",
+    "reference": "a8b22d07fbc45d5674fa55ab704df9ca3da25d67fbcfa4cc1ac830669b557dd0"
+  },
+  "rows": [
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "current",
+      "audio_ms": 8960,
+      "avg_logprob": -0.233,
+      "compression_ratio": 0.906,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W01",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 703,
+      "terms": [
+        "python",
+        "terminal"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8960,
+      "avg_logprob": -0.217,
+      "compression_ratio": 0.906,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W01",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 485,
+      "terms": [
+        "python",
+        "terminal"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "short",
+      "audio_ms": 8960,
+      "avg_logprob": -0.212,
+      "compression_ratio": 0.906,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W01",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 480,
+      "terms": [
+        "python",
+        "terminal"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8960,
+      "avg_logprob": -0.236,
+      "compression_ratio": 0.905,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W01",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 473,
+      "terms": [
+        "python",
+        "terminal"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8736,
+      "avg_logprob": -0.247,
+      "compression_ratio": 0.912,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W02",
+      "missed": [
+        "traceback"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 484,
+      "terms": [
+        "traceback"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1
+      ],
+      "arm": "short",
+      "audio_ms": 8736,
+      "avg_logprob": -0.291,
+      "compression_ratio": 0.912,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W02",
+      "missed": [
+        "traceback"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 476,
+      "terms": [
+        "traceback"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8736,
+      "avg_logprob": -0.281,
+      "compression_ratio": 0.912,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W02",
+      "missed": [
+        "traceback"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 488,
+      "terms": [
+        "traceback"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1
+      ],
+      "arm": "current",
+      "audio_ms": 8736,
+      "avg_logprob": -0.285,
+      "compression_ratio": 0.912,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W02",
+      "missed": [
+        "traceback"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 487,
+      "terms": [
+        "traceback"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        10
+      ],
+      "arm": "short",
+      "audio_ms": 9056,
+      "avg_logprob": -0.217,
+      "compression_ratio": 0.938,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W03",
+      "missed": [
+        "branch",
+        "commit"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 466,
+      "terms": [
+        "git",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        10
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 9056,
+      "avg_logprob": -0.226,
+      "compression_ratio": 0.938,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W03",
+      "missed": [
+        "branch",
+        "commit"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 465,
+      "terms": [
+        "git",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        10
+      ],
+      "arm": "current",
+      "audio_ms": 9056,
+      "avg_logprob": -0.123,
+      "compression_ratio": 0.938,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W03",
+      "missed": [
+        "branch",
+        "commit"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 466,
+      "terms": [
+        "git",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        10
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9056,
+      "avg_logprob": -0.102,
+      "compression_ratio": 0.938,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W03",
+      "missed": [
+        "branch",
+        "commit"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 470,
+      "terms": [
+        "git",
+        "branch",
+        "commit"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        6,
+        7
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 5600,
+      "avg_logprob": -0.181,
+      "compression_ratio": 0.879,
+      "d": 0,
+      "errors": 2,
+      "i": 1,
+      "id": "W04",
+      "missed": [
+        "pytest"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 473,
+      "terms": [
+        "pytest"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 5600,
+      "avg_logprob": -0.168,
+      "compression_ratio": 0.875,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W04",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 481,
+      "terms": [
+        "pytest"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 5600,
+      "avg_logprob": -0.143,
+      "compression_ratio": 0.875,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W04",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 486,
+      "terms": [
+        "pytest"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 5600,
+      "avg_logprob": -0.151,
+      "compression_ratio": 0.875,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W04",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 482,
+      "terms": [
+        "pytest"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "current",
+      "audio_ms": 5792,
+      "avg_logprob": -0.06,
+      "compression_ratio": 0.883,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W05",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 478,
+      "terms": [
+        "websocket"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "hotwords",
+      "audio_ms": 5792,
+      "avg_logprob": -0.06,
+      "compression_ratio": 0.883,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W05",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 483,
+      "terms": [
+        "websocket"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "short",
+      "audio_ms": 5792,
+      "avg_logprob": -0.069,
+      "compression_ratio": 0.883,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W05",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 477,
+      "terms": [
+        "websocket"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 5792,
+      "avg_logprob": -0.113,
+      "compression_ratio": 0.883,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W05",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 475,
+      "terms": [
+        "websocket"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 5952,
+      "avg_logprob": -0.194,
+      "compression_ratio": 0.899,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W06",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 482,
+      "terms": [
+        "fastapi",
+        "localhost"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        2,
+        3
+      ],
+      "arm": "short",
+      "audio_ms": 5952,
+      "avg_logprob": -0.304,
+      "compression_ratio": 0.9,
+      "d": 0,
+      "errors": 2,
+      "i": 1,
+      "id": "W06",
+      "missed": [
+        "fastapi"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 475,
+      "terms": [
+        "fastapi",
+        "localhost"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        2,
+        3
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 5952,
+      "avg_logprob": -0.28,
+      "compression_ratio": 0.9,
+      "d": 0,
+      "errors": 2,
+      "i": 1,
+      "id": "W06",
+      "missed": [
+        "fastapi"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 477,
+      "terms": [
+        "fastapi",
+        "localhost"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 5952,
+      "avg_logprob": -0.194,
+      "compression_ratio": 0.899,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W06",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 479,
+      "terms": [
+        "fastapi",
+        "localhost"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 6176,
+      "avg_logprob": -0.199,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W07",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 473,
+      "terms": [
+        "api",
+        "typescript"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 6176,
+      "avg_logprob": -0.211,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W07",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 474,
+      "terms": [
+        "api",
+        "typescript"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 6176,
+      "avg_logprob": -0.177,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W07",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 485,
+      "terms": [
+        "api",
+        "typescript"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 6176,
+      "avg_logprob": -0.188,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W07",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 488,
+      "terms": [
+        "api",
+        "typescript"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 3840,
+      "avg_logprob": -0.128,
+      "compression_ratio": 0.853,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W08",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 481,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arm": "current",
+      "audio_ms": 3840,
+      "avg_logprob": -0.208,
+      "compression_ratio": 0.792,
+      "d": 5,
+      "errors": 5,
+      "i": 0,
+      "id": "W08",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 478,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arm": "hotwords",
+      "audio_ms": 3840,
+      "avg_logprob": -0.232,
+      "compression_ratio": 0.792,
+      "d": 5,
+      "errors": 5,
+      "i": 0,
+      "id": "W08",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 483,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arm": "short",
+      "audio_ms": 3840,
+      "avg_logprob": -0.217,
+      "compression_ratio": 0.792,
+      "d": 5,
+      "errors": 5,
+      "i": 0,
+      "id": "W08",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "code",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 479,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        3,
+        6,
+        9
+      ],
+      "arm": "current",
+      "audio_ms": 9792,
+      "avg_logprob": -0.477,
+      "compression_ratio": 0.876,
+      "d": 0,
+      "errors": 3,
+      "i": 0,
+      "id": "W09",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 495,
+      "terms": [
+        "nestwidget"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        3,
+        6,
+        9
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9792,
+      "avg_logprob": -0.365,
+      "compression_ratio": 0.876,
+      "d": 0,
+      "errors": 3,
+      "i": 0,
+      "id": "W09",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 492,
+      "terms": [
+        "nestwidget"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        2,
+        3,
+        6,
+        9
+      ],
+      "arm": "short",
+      "audio_ms": 9792,
+      "avg_logprob": -0.52,
+      "compression_ratio": 0.875,
+      "d": 1,
+      "errors": 5,
+      "i": 0,
+      "id": "W09",
+      "missed": [
+        "nestwidget"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 4,
+      "stt_ms": 491,
+      "terms": [
+        "nestwidget"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        3,
+        6,
+        9
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 9792,
+      "avg_logprob": -0.61,
+      "compression_ratio": 0.876,
+      "d": 0,
+      "errors": 4,
+      "i": 0,
+      "id": "W09",
+      "missed": [
+        "nestwidget"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 4,
+      "stt_ms": 494,
+      "terms": [
+        "nestwidget"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8832,
+      "avg_logprob": -0.222,
+      "compression_ratio": 0.921,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W10",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 459,
+      "terms": [
+        "brand context",
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        3
+      ],
+      "arm": "short",
+      "audio_ms": 8832,
+      "avg_logprob": -0.407,
+      "compression_ratio": 0.921,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W10",
+      "missed": [
+        "brand context"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 454,
+      "terms": [
+        "brand context",
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        3
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8832,
+      "avg_logprob": -0.432,
+      "compression_ratio": 0.921,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W10",
+      "missed": [
+        "brand context"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 454,
+      "terms": [
+        "brand context",
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "current",
+      "audio_ms": 8832,
+      "avg_logprob": -0.23,
+      "compression_ratio": 0.921,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W10",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 458,
+      "terms": [
+        "brand context",
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "arm": "short",
+      "audio_ms": 10688,
+      "avg_logprob": -0.398,
+      "compression_ratio": 0.943,
+      "d": 1,
+      "errors": 6,
+      "i": 2,
+      "id": "W11",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 476,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 10688,
+      "avg_logprob": -0.415,
+      "compression_ratio": 0.928,
+      "d": 2,
+      "errors": 7,
+      "i": 2,
+      "id": "W11",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 465,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "arm": "current",
+      "audio_ms": 10688,
+      "avg_logprob": -0.395,
+      "compression_ratio": 0.943,
+      "d": 1,
+      "errors": 6,
+      "i": 2,
+      "id": "W11",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 477,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        5,
+        6,
+        8,
+        11,
+        12,
+        14
+      ],
+      "arm": "hotwords",
+      "audio_ms": 10688,
+      "avg_logprob": -0.386,
+      "compression_ratio": 0.943,
+      "d": 1,
+      "errors": 6,
+      "i": 2,
+      "id": "W11",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 475,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 10432,
+      "avg_logprob": -0.397,
+      "compression_ratio": 0.895,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W12",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 486,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "current",
+      "audio_ms": 10432,
+      "avg_logprob": -0.336,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W12",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 482,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "hotwords",
+      "audio_ms": 10432,
+      "avg_logprob": -0.379,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W12",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 484,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        4
+      ],
+      "arm": "short",
+      "audio_ms": 10432,
+      "avg_logprob": -0.358,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W12",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 479,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "arm": "current",
+      "audio_ms": 10112,
+      "avg_logprob": -0.315,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W13",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 491,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "arm": "hotwords",
+      "audio_ms": 10112,
+      "avg_logprob": -0.318,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W13",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 490,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "arm": "short",
+      "audio_ms": 10112,
+      "avg_logprob": -0.321,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W13",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 490,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 10112,
+      "avg_logprob": -0.29,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W13",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 487,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9344,
+      "avg_logprob": -0.376,
+      "compression_ratio": 0.895,
+      "d": 0,
+      "errors": 1,
+      "i": 1,
+      "id": "W14",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 473,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 9344,
+      "avg_logprob": -0.357,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W14",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 466,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 9344,
+      "avg_logprob": -0.421,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W14",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 462,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 9344,
+      "avg_logprob": -0.361,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W14",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 465,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "short",
+      "audio_ms": 9152,
+      "avg_logprob": -0.183,
+      "compression_ratio": 0.953,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W15",
+      "missed": [
+        "outfy"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 484,
+      "terms": [
+        "outfy"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 9152,
+      "avg_logprob": -0.523,
+      "compression_ratio": 1.138,
+      "d": 13,
+      "errors": 13,
+      "i": 0,
+      "id": "W15",
+      "missed": [
+        "outfy"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": "hallucination",
+      "rule": "run",
+      "s": 0,
+      "stt_ms": 536,
+      "terms": [
+        "outfy"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "current",
+      "audio_ms": 9152,
+      "avg_logprob": -0.199,
+      "compression_ratio": 0.953,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W15",
+      "missed": [
+        "outfy"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 492,
+      "terms": [
+        "outfy"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9152,
+      "avg_logprob": -0.327,
+      "compression_ratio": 0.926,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W15",
+      "missed": [
+        "outfy"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 478,
+      "terms": [
+        "outfy"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        9,
+        11,
+        13
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 9728,
+      "avg_logprob": -0.314,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W16",
+      "missed": [
+        "shot"
+      ],
+      "n": 15,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 484,
+      "terms": [
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        11,
+        13
+      ],
+      "arm": "current",
+      "audio_ms": 9728,
+      "avg_logprob": -0.297,
+      "compression_ratio": 0.917,
+      "d": 0,
+      "errors": 3,
+      "i": 1,
+      "id": "W16",
+      "missed": [],
+      "n": 15,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 492,
+      "terms": [
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        11,
+        13
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9728,
+      "avg_logprob": -0.305,
+      "compression_ratio": 0.916,
+      "d": 0,
+      "errors": 3,
+      "i": 1,
+      "id": "W16",
+      "missed": [],
+      "n": 15,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 487,
+      "terms": [
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7,
+        9,
+        11,
+        13
+      ],
+      "arm": "short",
+      "audio_ms": 9728,
+      "avg_logprob": -0.323,
+      "compression_ratio": 0.917,
+      "d": 0,
+      "errors": 4,
+      "i": 1,
+      "id": "W16",
+      "missed": [
+        "shot"
+      ],
+      "n": 15,
+      "no_speech_prob": 0.0,
+      "profile": "nestwidget",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 491,
+      "terms": [
+        "shot"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 9312,
+      "avg_logprob": -0.116,
+      "compression_ratio": 0.941,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W17",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 491,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 9312,
+      "avg_logprob": -0.07,
+      "compression_ratio": 0.941,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W17",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 496,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 9312,
+      "avg_logprob": -0.163,
+      "compression_ratio": 0.941,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W17",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 488,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 9312,
+      "avg_logprob": -0.095,
+      "compression_ratio": 0.941,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W17",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 478,
+      "terms": []
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 11456,
+      "avg_logprob": -0.121,
+      "compression_ratio": 0.937,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W18",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 498,
+      "terms": [
+        "markdown",
+        "m\u1ee5c l\u1ee5c",
+        "ngu\u1ed3n tham kh\u1ea3o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 11456,
+      "avg_logprob": -0.189,
+      "compression_ratio": 0.937,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W18",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 491,
+      "terms": [
+        "markdown",
+        "m\u1ee5c l\u1ee5c",
+        "ngu\u1ed3n tham kh\u1ea3o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 11456,
+      "avg_logprob": -0.233,
+      "compression_ratio": 0.937,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W18",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 491,
+      "terms": [
+        "markdown",
+        "m\u1ee5c l\u1ee5c",
+        "ngu\u1ed3n tham kh\u1ea3o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 11456,
+      "avg_logprob": -0.178,
+      "compression_ratio": 0.937,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W18",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 495,
+      "terms": [
+        "markdown",
+        "m\u1ee5c l\u1ee5c",
+        "ngu\u1ed3n tham kh\u1ea3o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 9824,
+      "avg_logprob": -0.169,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W19",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 475,
+      "terms": [
+        "pdf",
+        "word"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 9824,
+      "avg_logprob": -0.211,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W19",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 486,
+      "terms": [
+        "pdf",
+        "word"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 9824,
+      "avg_logprob": -0.169,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W19",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 473,
+      "terms": [
+        "pdf",
+        "word"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 9824,
+      "avg_logprob": -0.157,
+      "compression_ratio": 0.897,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W19",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 472,
+      "terms": [
+        "pdf",
+        "word"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8608,
+      "avg_logprob": -0.143,
+      "compression_ratio": 0.957,
+      "d": 0,
+      "errors": 5,
+      "i": 2,
+      "id": "W20",
+      "missed": [
+        "docx",
+        "heading"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 496,
+      "terms": [
+        "docx",
+        "heading"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5
+      ],
+      "arm": "current",
+      "audio_ms": 8608,
+      "avg_logprob": -0.194,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W20",
+      "missed": [
+        "heading"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 479,
+      "terms": [
+        "docx",
+        "heading"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8608,
+      "avg_logprob": -0.203,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W20",
+      "missed": [
+        "heading"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 493,
+      "terms": [
+        "docx",
+        "heading"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        5
+      ],
+      "arm": "short",
+      "audio_ms": 8608,
+      "avg_logprob": -0.162,
+      "compression_ratio": 0.908,
+      "d": 0,
+      "errors": 2,
+      "i": 0,
+      "id": "W20",
+      "missed": [
+        "heading"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 487,
+      "terms": [
+        "docx",
+        "heading"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8832,
+      "avg_logprob": -0.043,
+      "compression_ratio": 0.915,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W21",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 493,
+      "terms": [
+        "b\u00e1o c\u00e1o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8832,
+      "avg_logprob": -0.039,
+      "compression_ratio": 0.915,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W21",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 502,
+      "terms": [
+        "b\u00e1o c\u00e1o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 8832,
+      "avg_logprob": -0.048,
+      "compression_ratio": 0.915,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W21",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 494,
+      "terms": [
+        "b\u00e1o c\u00e1o"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 8832,
+      "avg_logprob": -0.048,
+      "compression_ratio": 0.915,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W21",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 488,
+      "terms": [
+        "b\u00e1o c\u00e1o"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        5
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8736,
+      "avg_logprob": -0.239,
+      "compression_ratio": 0.918,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W22",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 481,
+      "terms": [
+        "google docs",
+        "tr\u00edch d\u1eabn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        2,
+        5
+      ],
+      "arm": "short",
+      "audio_ms": 8736,
+      "avg_logprob": -0.271,
+      "compression_ratio": 0.917,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W22",
+      "missed": [
+        "google docs"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 475,
+      "terms": [
+        "google docs",
+        "tr\u00edch d\u1eabn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        2,
+        5
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8736,
+      "avg_logprob": -0.299,
+      "compression_ratio": 0.917,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W22",
+      "missed": [
+        "google docs"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 465,
+      "terms": [
+        "google docs",
+        "tr\u00edch d\u1eabn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        5
+      ],
+      "arm": "current",
+      "audio_ms": 8736,
+      "avg_logprob": -0.251,
+      "compression_ratio": 0.918,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W22",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 479,
+      "terms": [
+        "google docs",
+        "tr\u00edch d\u1eabn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        10,
+        12
+      ],
+      "arm": "short",
+      "audio_ms": 9344,
+      "avg_logprob": -0.197,
+      "compression_ratio": 0.88,
+      "d": 0,
+      "errors": 4,
+      "i": 0,
+      "id": "W23",
+      "missed": [
+        "slide"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 4,
+      "stt_ms": 507,
+      "terms": [
+        "slide"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        12
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 9344,
+      "avg_logprob": -0.263,
+      "compression_ratio": 0.825,
+      "d": 4,
+      "errors": 6,
+      "i": 0,
+      "id": "W23",
+      "missed": [
+        "slide"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 2,
+      "stt_ms": 482,
+      "terms": [
+        "slide"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        10,
+        12
+      ],
+      "arm": "current",
+      "audio_ms": 9344,
+      "avg_logprob": -0.234,
+      "compression_ratio": 0.898,
+      "d": 0,
+      "errors": 3,
+      "i": 0,
+      "id": "W23",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 498,
+      "terms": [
+        "slide"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        1,
+        10,
+        12
+      ],
+      "arm": "hotwords",
+      "audio_ms": 9344,
+      "avg_logprob": -0.226,
+      "compression_ratio": 0.898,
+      "d": 0,
+      "errors": 3,
+      "i": 0,
+      "id": "W23",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "viet-tai-lieu",
+      "rejected": null,
+      "rule": null,
+      "s": 3,
+      "stt_ms": 508,
+      "terms": [
+        "slide"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 7968,
+      "avg_logprob": -0.272,
+      "compression_ratio": 0.89,
+      "d": 2,
+      "errors": 2,
+      "i": 0,
+      "id": "W24",
+      "missed": [
+        "firefox"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 469,
+      "terms": [
+        "firefox",
+        "c\u1eeda s\u1ed5"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "current",
+      "audio_ms": 7968,
+      "avg_logprob": -0.257,
+      "compression_ratio": 0.902,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W24",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 485,
+      "terms": [
+        "firefox",
+        "c\u1eeda s\u1ed5"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "hotwords",
+      "audio_ms": 7968,
+      "avg_logprob": -0.144,
+      "compression_ratio": 0.902,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W24",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 489,
+      "terms": [
+        "firefox",
+        "c\u1eeda s\u1ed5"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0
+      ],
+      "arm": "short",
+      "audio_ms": 7968,
+      "avg_logprob": -0.273,
+      "compression_ratio": 0.902,
+      "d": 1,
+      "errors": 1,
+      "i": 0,
+      "id": "W24",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 479,
+      "terms": [
+        "firefox",
+        "c\u1eeda s\u1ed5"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8608,
+      "avg_logprob": -0.272,
+      "compression_ratio": 0.918,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W25",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 469,
+      "terms": [
+        "bluetooth",
+        "micro"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8608,
+      "avg_logprob": -0.133,
+      "compression_ratio": 0.918,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W25",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 474,
+      "terms": [
+        "bluetooth",
+        "micro"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "short",
+      "audio_ms": 8608,
+      "avg_logprob": -0.275,
+      "compression_ratio": 0.918,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W25",
+      "missed": [
+        "micro"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 467,
+      "terms": [
+        "bluetooth",
+        "micro"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        7
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8608,
+      "avg_logprob": -0.32,
+      "compression_ratio": 0.918,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W25",
+      "missed": [
+        "micro"
+      ],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 467,
+      "terms": [
+        "bluetooth",
+        "micro"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8160,
+      "avg_logprob": -0.057,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W26",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 488,
+      "terms": [
+        "chia s\u1ebb m\u00e0n h\u00ecnh",
+        "con tr\u1ecf"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 8160,
+      "avg_logprob": -0.133,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W26",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 480,
+      "terms": [
+        "chia s\u1ebb m\u00e0n h\u00ecnh",
+        "con tr\u1ecf"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 8160,
+      "avg_logprob": -0.146,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W26",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 485,
+      "terms": [
+        "chia s\u1ebb m\u00e0n h\u00ecnh",
+        "con tr\u1ecf"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8160,
+      "avg_logprob": -0.105,
+      "compression_ratio": 0.889,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W26",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 483,
+      "terms": [
+        "chia s\u1ebb m\u00e0n h\u00ecnh",
+        "con tr\u1ecf"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 8256,
+      "avg_logprob": -0.034,
+      "compression_ratio": 0.933,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W27",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 484,
+      "terms": [
+        "c\u1eeda s\u1ed5",
+        "t\u1ea1m d\u1eebng nh\u00ecn"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 8256,
+      "avg_logprob": -0.036,
+      "compression_ratio": 0.933,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W27",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 482,
+      "terms": [
+        "c\u1eeda s\u1ed5",
+        "t\u1ea1m d\u1eebng nh\u00ecn"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8256,
+      "avg_logprob": -0.031,
+      "compression_ratio": 0.933,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W27",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 488,
+      "terms": [
+        "c\u1eeda s\u1ed5",
+        "t\u1ea1m d\u1eebng nh\u00ecn"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8256,
+      "avg_logprob": -0.023,
+      "compression_ratio": 0.933,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W27",
+      "missed": [],
+      "n": 12,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 491,
+      "terms": [
+        "c\u1eeda s\u1ed5",
+        "t\u1ea1m d\u1eebng nh\u00ecn"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8224,
+      "avg_logprob": -0.625,
+      "compression_ratio": 1.103,
+      "d": 13,
+      "errors": 13,
+      "i": 0,
+      "id": "W28",
+      "missed": [
+        "t\u1ea1m d\u1eebng nghe"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": "hallucination",
+      "rule": "run",
+      "s": 0,
+      "stt_ms": 530,
+      "terms": [
+        "t\u1ea1m d\u1eebng nghe"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8224,
+      "avg_logprob": -0.308,
+      "compression_ratio": 0.963,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W28",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 492,
+      "terms": [
+        "t\u1ea1m d\u1eebng nghe"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8224,
+      "avg_logprob": -0.135,
+      "compression_ratio": 0.963,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W28",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 497,
+      "terms": [
+        "t\u1ea1m d\u1eebng nghe"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        1
+      ],
+      "arm": "short",
+      "audio_ms": 8224,
+      "avg_logprob": -0.329,
+      "compression_ratio": 0.92,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W28",
+      "missed": [
+        "t\u1ea1m d\u1eebng nghe"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 478,
+      "terms": [
+        "t\u1ea1m d\u1eebng nghe"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        11
+      ],
+      "arm": "current",
+      "audio_ms": 8288,
+      "avg_logprob": -0.255,
+      "compression_ratio": 0.872,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W29",
+      "missed": [
+        "live assistant"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 493,
+      "terms": [
+        "live assistant"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        11
+      ],
+      "arm": "hotwords",
+      "audio_ms": 8288,
+      "avg_logprob": -0.096,
+      "compression_ratio": 0.879,
+      "d": 0,
+      "errors": 1,
+      "i": 0,
+      "id": "W29",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 501,
+      "terms": [
+        "live assistant"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        11
+      ],
+      "arm": "short",
+      "audio_ms": 8288,
+      "avg_logprob": -0.279,
+      "compression_ratio": 0.872,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W29",
+      "missed": [
+        "live assistant"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 493,
+      "terms": [
+        "live assistant"
+      ]
+    },
+    {
+      "alignment_error_positions": [
+        0,
+        11
+      ],
+      "arm": "no_prompt",
+      "audio_ms": 8288,
+      "avg_logprob": -0.26,
+      "compression_ratio": 0.872,
+      "d": 1,
+      "errors": 2,
+      "i": 0,
+      "id": "W29",
+      "missed": [
+        "live assistant"
+      ],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 1,
+      "stt_ms": 487,
+      "terms": [
+        "live assistant"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "hotwords",
+      "audio_ms": 8832,
+      "avg_logprob": -0.064,
+      "compression_ratio": 0.926,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W30",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 487,
+      "terms": [
+        "h\u1ed3 s\u01a1 vi\u1ec7c"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "short",
+      "audio_ms": 8832,
+      "avg_logprob": -0.093,
+      "compression_ratio": 0.926,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W30",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 476,
+      "terms": [
+        "h\u1ed3 s\u01a1 vi\u1ec7c"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "no_prompt",
+      "audio_ms": 8832,
+      "avg_logprob": -0.094,
+      "compression_ratio": 0.926,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W30",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 477,
+      "terms": [
+        "h\u1ed3 s\u01a1 vi\u1ec7c"
+      ]
+    },
+    {
+      "alignment_error_positions": [],
+      "arm": "current",
+      "audio_ms": 8832,
+      "avg_logprob": -0.074,
+      "compression_ratio": 0.926,
+      "d": 0,
+      "errors": 0,
+      "i": 0,
+      "id": "W30",
+      "missed": [],
+      "n": 13,
+      "no_speech_prob": 0.0,
+      "profile": "chung",
+      "rejected": null,
+      "rule": null,
+      "s": 0,
+      "stt_ms": 483,
+      "terms": [
+        "h\u1ed3 s\u01a1 vi\u1ec7c"
+      ]
+    }
+  ],
+  "short_prompts": {
+    "chung": "Live Assistant, Firefox, Bluetooth.",
+    "code": "Python, traceback, Git, commit, branch, WebSocket, API.",
+    "nestwidget": "NestWidget, Outfy.",
+    "viet-tai-lieu": "Markdown, Word, PDF, DOCX, heading."
+  },
+  "started": "2026-10-25T09:37:30.886673+07:00",
+  "summary": {
+    "current": {
+      "by_profile": {
+        "chung": {
+          "d": 2,
+          "errors": 3,
+          "i": 0,
+          "n": 88,
+          "rejected": {},
+          "s": 1,
+          "samples": 7,
+          "terms": {
+            "bluetooth": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "chia s\u1ebb m\u00e0n h\u00ecnh": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "con tr\u1ecf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "c\u1eeda s\u1ed5": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            },
+            "firefox": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "h\u1ed3 s\u01a1 vi\u1ec7c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "live assistant": {
+              "ids": [
+                "W29"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "micro": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nghe": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nh\u00ecn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.03409090909090909
+        },
+        "code": {
+          "d": 5,
+          "errors": 10,
+          "i": 0,
+          "n": 100,
+          "rejected": {},
+          "s": 5,
+          "samples": 8,
+          "terms": {
+            "api": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "branch": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "commit": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "fastapi": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "git": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "localhost": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pytest": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "python": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "terminal": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "traceback": {
+              "ids": [
+                "W02"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "typescript": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "websocket": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.1
+        },
+        "nestwidget": {
+          "d": 2,
+          "errors": 19,
+          "i": 4,
+          "n": 102,
+          "rejected": {},
+          "s": 13,
+          "samples": 8,
+          "terms": {
+            "brand context": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "nestwidget": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "outfy": {
+              "ids": [
+                "W15"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "shot": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            }
+          },
+          "wer": 0.18627450980392157
+        },
+        "viet-tai-lieu": {
+          "d": 1,
+          "errors": 6,
+          "i": 0,
+          "n": 89,
+          "rejected": {},
+          "s": 5,
+          "samples": 7,
+          "terms": {
+            "b\u00e1o c\u00e1o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "docx": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "google docs": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "heading": {
+              "ids": [
+                "W20"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "markdown": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "m\u1ee5c l\u1ee5c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "ngu\u1ed3n tham kh\u1ea3o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pdf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "slide": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "tr\u00edch d\u1eabn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "word": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.06741573033707865
+        }
+      },
+      "overall": {
+        "d": 10,
+        "errors": 38,
+        "i": 4,
+        "n": 379,
+        "rejected": {},
+        "s": 24,
+        "samples": 30,
+        "terms": {
+          "api": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "bluetooth": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "branch": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "brand context": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "b\u00e1o c\u00e1o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "chia s\u1ebb m\u00e0n h\u00ecnh": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "commit": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "con tr\u1ecf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "c\u1eeda s\u1ed5": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "docx": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "fastapi": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "firefox": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "git": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "google docs": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "heading": {
+            "ids": [
+              "W20"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "h\u1ed3 s\u01a1 vi\u1ec7c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "live assistant": {
+            "ids": [
+              "W29"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "localhost": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "markdown": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "micro": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "m\u1ee5c l\u1ee5c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "nestwidget": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "ngu\u1ed3n tham kh\u1ea3o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "outfy": {
+            "ids": [
+              "W15"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "pdf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "pytest": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "python": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "shot": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "slide": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "terminal": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "traceback": {
+            "ids": [
+              "W02"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "tr\u00edch d\u1eabn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "typescript": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nghe": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nh\u00ecn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "websocket": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "word": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          }
+        },
+        "wer": 0.10026385224274406
+      }
+    },
+    "hotwords": {
+      "by_profile": {
+        "chung": {
+          "d": 1,
+          "errors": 2,
+          "i": 0,
+          "n": 88,
+          "rejected": {},
+          "s": 1,
+          "samples": 7,
+          "terms": {
+            "bluetooth": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "chia s\u1ebb m\u00e0n h\u00ecnh": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "con tr\u1ecf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "c\u1eeda s\u1ed5": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            },
+            "firefox": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "h\u1ed3 s\u01a1 vi\u1ec7c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "live assistant": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "micro": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nghe": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nh\u00ecn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.022727272727272728
+        },
+        "code": {
+          "d": 5,
+          "errors": 10,
+          "i": 0,
+          "n": 100,
+          "rejected": {},
+          "s": 5,
+          "samples": 8,
+          "terms": {
+            "api": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "branch": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "commit": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "fastapi": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "git": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "localhost": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pytest": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "python": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "terminal": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "traceback": {
+              "ids": [
+                "W02"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "typescript": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "websocket": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.1
+        },
+        "nestwidget": {
+          "d": 3,
+          "errors": 20,
+          "i": 5,
+          "n": 102,
+          "rejected": {},
+          "s": 12,
+          "samples": 8,
+          "terms": {
+            "brand context": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "nestwidget": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "outfy": {
+              "ids": [
+                "W15"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "shot": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            }
+          },
+          "wer": 0.19607843137254902
+        },
+        "viet-tai-lieu": {
+          "d": 1,
+          "errors": 6,
+          "i": 0,
+          "n": 89,
+          "rejected": {},
+          "s": 5,
+          "samples": 7,
+          "terms": {
+            "b\u00e1o c\u00e1o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "docx": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "google docs": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "heading": {
+              "ids": [
+                "W20"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "markdown": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "m\u1ee5c l\u1ee5c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "ngu\u1ed3n tham kh\u1ea3o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pdf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "slide": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "tr\u00edch d\u1eabn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "word": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.06741573033707865
+        }
+      },
+      "overall": {
+        "d": 10,
+        "errors": 38,
+        "i": 5,
+        "n": 379,
+        "rejected": {},
+        "s": 23,
+        "samples": 30,
+        "terms": {
+          "api": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "bluetooth": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "branch": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "brand context": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "b\u00e1o c\u00e1o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "chia s\u1ebb m\u00e0n h\u00ecnh": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "commit": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "con tr\u1ecf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "c\u1eeda s\u1ed5": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "docx": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "fastapi": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "firefox": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "git": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "google docs": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "heading": {
+            "ids": [
+              "W20"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "h\u1ed3 s\u01a1 vi\u1ec7c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "live assistant": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "localhost": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "markdown": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "micro": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "m\u1ee5c l\u1ee5c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "nestwidget": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "ngu\u1ed3n tham kh\u1ea3o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "outfy": {
+            "ids": [
+              "W15"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "pdf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "pytest": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "python": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "shot": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "slide": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "terminal": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "traceback": {
+            "ids": [
+              "W02"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "tr\u00edch d\u1eabn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "typescript": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nghe": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nh\u00ecn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "websocket": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "word": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          }
+        },
+        "wer": 0.10026385224274406
+      }
+    },
+    "no_prompt": {
+      "by_profile": {
+        "chung": {
+          "d": 16,
+          "errors": 18,
+          "i": 0,
+          "n": 88,
+          "rejected": {
+            "hallucination": 1
+          },
+          "s": 2,
+          "samples": 7,
+          "terms": {
+            "bluetooth": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "chia s\u1ebb m\u00e0n h\u00ecnh": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "con tr\u1ecf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "c\u1eeda s\u1ed5": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            },
+            "firefox": {
+              "ids": [
+                "W24"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "h\u1ed3 s\u01a1 vi\u1ec7c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "live assistant": {
+              "ids": [
+                "W29"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "micro": {
+              "ids": [
+                "W25"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nghe": {
+              "ids": [
+                "W28"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nh\u00ecn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.20454545454545456
+        },
+        "code": {
+          "d": 1,
+          "errors": 11,
+          "i": 2,
+          "n": 100,
+          "rejected": {},
+          "s": 8,
+          "samples": 8,
+          "terms": {
+            "api": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "branch": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "commit": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "fastapi": {
+              "ids": [
+                "W06"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "git": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "localhost": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pytest": {
+              "ids": [
+                "W04"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "python": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "terminal": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "traceback": {
+              "ids": [
+                "W02"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "typescript": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "websocket": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.11
+        },
+        "nestwidget": {
+          "d": 16,
+          "errors": 35,
+          "i": 4,
+          "n": 102,
+          "rejected": {
+            "hallucination": 1
+          },
+          "s": 15,
+          "samples": 8,
+          "terms": {
+            "brand context": {
+              "ids": [
+                "W10"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "nestwidget": {
+              "ids": [
+                "W09"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "outfy": {
+              "ids": [
+                "W15"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "shot": {
+              "ids": [
+                "W16"
+              ],
+              "missed": 1,
+              "n": 2
+            }
+          },
+          "wer": 0.3431372549019608
+        },
+        "viet-tai-lieu": {
+          "d": 5,
+          "errors": 13,
+          "i": 2,
+          "n": 89,
+          "rejected": {},
+          "s": 6,
+          "samples": 7,
+          "terms": {
+            "b\u00e1o c\u00e1o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "docx": {
+              "ids": [
+                "W20"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "google docs": {
+              "ids": [
+                "W22"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "heading": {
+              "ids": [
+                "W20"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "markdown": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "m\u1ee5c l\u1ee5c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "ngu\u1ed3n tham kh\u1ea3o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pdf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "slide": {
+              "ids": [
+                "W23"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "tr\u00edch d\u1eabn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "word": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.14606741573033707
+        }
+      },
+      "overall": {
+        "d": 38,
+        "errors": 77,
+        "i": 8,
+        "n": 379,
+        "rejected": {
+          "hallucination": 2
+        },
+        "s": 31,
+        "samples": 30,
+        "terms": {
+          "api": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "bluetooth": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "branch": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "brand context": {
+            "ids": [
+              "W10"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "b\u00e1o c\u00e1o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "chia s\u1ebb m\u00e0n h\u00ecnh": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "commit": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "con tr\u1ecf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "c\u1eeda s\u1ed5": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "docx": {
+            "ids": [
+              "W20"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "fastapi": {
+            "ids": [
+              "W06"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "firefox": {
+            "ids": [
+              "W24"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "git": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "google docs": {
+            "ids": [
+              "W22"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "heading": {
+            "ids": [
+              "W20"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "h\u1ed3 s\u01a1 vi\u1ec7c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "live assistant": {
+            "ids": [
+              "W29"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "localhost": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "markdown": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "micro": {
+            "ids": [
+              "W25"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "m\u1ee5c l\u1ee5c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "nestwidget": {
+            "ids": [
+              "W09"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "ngu\u1ed3n tham kh\u1ea3o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "outfy": {
+            "ids": [
+              "W15"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "pdf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "pytest": {
+            "ids": [
+              "W04"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "python": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "shot": {
+            "ids": [
+              "W16"
+            ],
+            "missed": 1,
+            "n": 2
+          },
+          "slide": {
+            "ids": [
+              "W23"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "terminal": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "traceback": {
+            "ids": [
+              "W02"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "tr\u00edch d\u1eabn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "typescript": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nghe": {
+            "ids": [
+              "W28"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nh\u00ecn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "websocket": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "word": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          }
+        },
+        "wer": 0.20316622691292877
+      }
+    },
+    "short": {
+      "by_profile": {
+        "chung": {
+          "d": 3,
+          "errors": 6,
+          "i": 0,
+          "n": 88,
+          "rejected": {},
+          "s": 3,
+          "samples": 7,
+          "terms": {
+            "bluetooth": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "chia s\u1ebb m\u00e0n h\u00ecnh": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "con tr\u1ecf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "c\u1eeda s\u1ed5": {
+              "ids": [],
+              "missed": 0,
+              "n": 2
+            },
+            "firefox": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "h\u1ed3 s\u01a1 vi\u1ec7c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "live assistant": {
+              "ids": [
+                "W29"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "micro": {
+              "ids": [
+                "W25"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nghe": {
+              "ids": [
+                "W28"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "t\u1ea1m d\u1eebng nh\u00ecn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.06818181818181818
+        },
+        "code": {
+          "d": 5,
+          "errors": 12,
+          "i": 1,
+          "n": 100,
+          "rejected": {},
+          "s": 6,
+          "samples": 8,
+          "terms": {
+            "api": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "branch": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "commit": {
+              "ids": [
+                "W03"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "fastapi": {
+              "ids": [
+                "W06"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "git": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "localhost": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pytest": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "python": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "terminal": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "traceback": {
+              "ids": [
+                "W02"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "typescript": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "websocket": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.12
+        },
+        "nestwidget": {
+          "d": 3,
+          "errors": 23,
+          "i": 4,
+          "n": 102,
+          "rejected": {},
+          "s": 16,
+          "samples": 8,
+          "terms": {
+            "brand context": {
+              "ids": [
+                "W10"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "nestwidget": {
+              "ids": [
+                "W09"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "outfy": {
+              "ids": [
+                "W15"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "shot": {
+              "ids": [
+                "W16"
+              ],
+              "missed": 1,
+              "n": 2
+            }
+          },
+          "wer": 0.22549019607843138
+        },
+        "viet-tai-lieu": {
+          "d": 1,
+          "errors": 8,
+          "i": 0,
+          "n": 89,
+          "rejected": {},
+          "s": 7,
+          "samples": 7,
+          "terms": {
+            "b\u00e1o c\u00e1o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "docx": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "google docs": {
+              "ids": [
+                "W22"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "heading": {
+              "ids": [
+                "W20"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "markdown": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "m\u1ee5c l\u1ee5c": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "ngu\u1ed3n tham kh\u1ea3o": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "pdf": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "slide": {
+              "ids": [
+                "W23"
+              ],
+              "missed": 1,
+              "n": 1
+            },
+            "tr\u00edch d\u1eabn": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            },
+            "word": {
+              "ids": [],
+              "missed": 0,
+              "n": 1
+            }
+          },
+          "wer": 0.0898876404494382
+        }
+      },
+      "overall": {
+        "d": 12,
+        "errors": 49,
+        "i": 5,
+        "n": 379,
+        "rejected": {},
+        "s": 32,
+        "samples": 30,
+        "terms": {
+          "api": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "bluetooth": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "branch": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "brand context": {
+            "ids": [
+              "W10"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "b\u00e1o c\u00e1o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "chia s\u1ebb m\u00e0n h\u00ecnh": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "commit": {
+            "ids": [
+              "W03"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "con tr\u1ecf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "c\u1eeda s\u1ed5": {
+            "ids": [],
+            "missed": 0,
+            "n": 2
+          },
+          "docx": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "fastapi": {
+            "ids": [
+              "W06"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "firefox": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "git": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "google docs": {
+            "ids": [
+              "W22"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "heading": {
+            "ids": [
+              "W20"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "h\u1ed3 s\u01a1 vi\u1ec7c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "live assistant": {
+            "ids": [
+              "W29"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "localhost": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "markdown": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "micro": {
+            "ids": [
+              "W25"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "m\u1ee5c l\u1ee5c": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "nestwidget": {
+            "ids": [
+              "W09"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "ngu\u1ed3n tham kh\u1ea3o": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "outfy": {
+            "ids": [
+              "W15"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "pdf": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "pytest": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "python": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "shot": {
+            "ids": [
+              "W16"
+            ],
+            "missed": 1,
+            "n": 2
+          },
+          "slide": {
+            "ids": [
+              "W23"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "terminal": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "traceback": {
+            "ids": [
+              "W02"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "tr\u00edch d\u1eabn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "typescript": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nghe": {
+            "ids": [
+              "W28"
+            ],
+            "missed": 1,
+            "n": 1
+          },
+          "t\u1ea1m d\u1eebng nh\u00ecn": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "websocket": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          },
+          "word": {
+            "ids": [],
+            "missed": 0,
+            "n": 1
+          }
+        },
+        "wer": 0.12928759894459102
+      }
+    }
+  }
+}

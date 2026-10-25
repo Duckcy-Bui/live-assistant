@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-25T09:40:48+07:00",
+  "server_pid1278933_exists": false,
+  "compute_processes": [],
+  "ports_8770_8771": [],
+  "gpu_memory_used_mib": 60,
+  "gpu_utilization_pct": 0,
+  "gpu_snapshot_at": "2026-10-25T09:38:38+07:00",
+  "remaining_audio_files": 0,
+  "wav_deleted": 30,
+  "metadata_deleted": 30,
+  "scored_decodes": 120,
+  "warmup_decodes": 0,
+  "report_sha256": "df1d736b774ddeed3938157af2910abc08383bf933f5cc9e00fbe0b7c2334c4b"
+}
