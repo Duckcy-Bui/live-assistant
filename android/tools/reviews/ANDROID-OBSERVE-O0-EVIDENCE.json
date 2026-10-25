@@ -1,0 +1,27 @@
+{
+  "base": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "wip": "f8cc0934598437636d6994a466f28380579369d0",
+  "jvm": {
+    "tests": 632,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused": 188,
+  "python_tests": 3,
+  "audit_blocked_attempts": [],
+  "snapshot_vectors": 174,
+  "hmac_vectors": 10,
+  "apk_excludes_vectors": true,
+  "artifacts": {
+    ".scratch/o0-focused.log": "4da9cf7d52bfa30c4eb62622c3bb8e1bb4f854d1b1e419e04c6112793dc02eea",
+    ".scratch/o0-full.log": "63447dc995565dc56be94aa80ddd597eb1d72958f81b5a28ef5091730d6d1bb2",
+    ".scratch/o0-python.log": "4e1cae1fb03c2b1398370d7249960f775b81280274514e6c7746a02ef777182f",
+    ".scratch/o0-python/audit.json": "727fc191bbc5256fc498b247520d6236e4549f31860dc674fdaa97a7bb1824d3",
+    "android/app/src/test/resources/brain/observe-policy-v1.json": "8be570e88d7d729a416cf95f3be0bbcaee2acbe4c68b7f9e1095428973be70d4",
+    "android/app/build/outputs/apk/debug/app-debug.apk": "4128385a351449d0153b02c3fa2e5be89edc87dc5fbc2f13d86b177c432f4638",
+    "android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.observe.ObserveCoreTest.xml": "0152dedc4b68bdd198e36f647fd7deaac36c60c8c9af5c06057b7b3593459de3",
+    "android/app/build/test-results/testDebugUnitTest/TEST-vn.live.assistant.brain.observe.ObserveOracleTest.xml": "b2b7c58904f9798a14f9ffab69f938a6a1740b39da38742558f199b3b0a83477"
+  },
+  "runtime_proof": false
+}
