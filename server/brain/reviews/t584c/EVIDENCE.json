@@ -1,0 +1,264 @@
+{
+  "base": "7e4c3cc0e5ebc07ae2a1dc44078c8d64416e0d71",
+  "date": "2026-10-25T12:43:26+07:00",
+  "runs": [
+    {
+      "run": "run1",
+      "junit_counts_including_subtests": {
+        "tests": 3942,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "passed": 759,
+      "skipped": 3,
+      "subtests_passed": 3180,
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 149.24924073099828,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime",
+      "affected_cases": [
+        {
+          "name": "test_both_fail_no_winner_never_claim_backup_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.062
+        },
+        {
+          "name": "test_catalog_rejects_missing_or_control_character_name",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.021
+        },
+        {
+          "name": "test_disabled_has_no_new_fields_catalog_or_notice",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.053
+        },
+        {
+          "name": "test_discarded_backup_draft_and_late_end_do_not_replace_primary_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.11
+        },
+        {
+          "name": "test_fallback_winner_resume_notice_catalog_and_no_direct_selection",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.081
+        },
+        {
+          "name": "test_notice_throttled_but_each_turn_keeps_persistent_source",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.196
+        },
+        {
+          "name": "test_observe_run_gains_turn_after_attempt_and_keeps_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.02
+        },
+        {
+          "name": "test_primary_only_and_backup_budget_denied_are_not_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.08
+        },
+        {
+          "name": "test_throttled_failed_attempt_still_reports_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.104
+        },
+        {
+          "name": "test_source_bounds_and_missing_ack_are_explicit",
+          "class": "server.brain.test_memory_runtime.MemoryTests",
+          "seconds": 0.058
+        }
+      ]
+    },
+    {
+      "run": "run2",
+      "junit_counts_including_subtests": {
+        "tests": 3942,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "passed": 759,
+      "skipped": 3,
+      "subtests_passed": 3180,
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 126.9825402399947,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime",
+      "affected_cases": [
+        {
+          "name": "test_both_fail_no_winner_never_claim_backup_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.06
+        },
+        {
+          "name": "test_catalog_rejects_missing_or_control_character_name",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.028
+        },
+        {
+          "name": "test_disabled_has_no_new_fields_catalog_or_notice",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.058
+        },
+        {
+          "name": "test_discarded_backup_draft_and_late_end_do_not_replace_primary_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.102
+        },
+        {
+          "name": "test_fallback_winner_resume_notice_catalog_and_no_direct_selection",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.069
+        },
+        {
+          "name": "test_notice_throttled_but_each_turn_keeps_persistent_source",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.176
+        },
+        {
+          "name": "test_observe_run_gains_turn_after_attempt_and_keeps_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.022
+        },
+        {
+          "name": "test_primary_only_and_backup_budget_denied_are_not_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.087
+        },
+        {
+          "name": "test_throttled_failed_attempt_still_reports_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.103
+        },
+        {
+          "name": "test_source_bounds_and_missing_ack_are_explicit",
+          "class": "server.brain.test_memory_runtime.MemoryTests",
+          "seconds": 0.066
+        }
+      ]
+    },
+    {
+      "run": "run3-load",
+      "junit_counts_including_subtests": {
+        "tests": 3942,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 3
+      },
+      "passed": 759,
+      "skipped": 3,
+      "subtests_passed": 3180,
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 323.374811710004,
+      "cpu_affinity": [
+        11
+      ],
+      "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime",
+      "affected_cases": [
+        {
+          "name": "test_both_fail_no_winner_never_claim_backup_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.104
+        },
+        {
+          "name": "test_catalog_rejects_missing_or_control_character_name",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.044
+        },
+        {
+          "name": "test_disabled_has_no_new_fields_catalog_or_notice",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.107
+        },
+        {
+          "name": "test_discarded_backup_draft_and_late_end_do_not_replace_primary_answer",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.178
+        },
+        {
+          "name": "test_fallback_winner_resume_notice_catalog_and_no_direct_selection",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.119
+        },
+        {
+          "name": "test_notice_throttled_but_each_turn_keeps_persistent_source",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.317
+        },
+        {
+          "name": "test_observe_run_gains_turn_after_attempt_and_keeps_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.048
+        },
+        {
+          "name": "test_primary_only_and_backup_budget_denied_are_not_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.147
+        },
+        {
+          "name": "test_throttled_failed_attempt_still_reports_tried",
+          "class": "server.brain.test_fallback_metadata.MetadataTests",
+          "seconds": 0.171
+        },
+        {
+          "name": "test_source_bounds_and_missing_ack_are_explicit",
+          "class": "server.brain.test_memory_runtime.MemoryTests",
+          "seconds": 0.946
+        }
+      ]
+    }
+  ],
+  "source_sha256_at_run": {
+    "server/brain/test_session.py": "a720bbaa9dc2a47e20ca55fcce63baf34712344be5eb033bfc26379dcdabede5",
+    "server/brain/test_memory_runtime.py": "af99a432a5ea500f71eb14849ee98272858889dd0b72c162aab242d93e221e62",
+    "server/brain/test_fallback_metadata.py": "0cfb73f5d81289fb1648abde9748d6e6488aa8ef08c1fd21d1c222245c19b998",
+    "server/brain/reviews/check_t584c_offline.py": "f41f49f5fed91d8af7595b8cbf2e6f495210d1ecd34b352e5eff57af93711c91"
+  },
+  "source_sha256_at_commit": {
+    "server/brain/test_session.py": "8eec857d0959f5971aed64f5900ca4fd3aeea32fd239f8b75b9e8544e8477228",
+    "server/brain/test_memory_runtime.py": "af99a432a5ea500f71eb14849ee98272858889dd0b72c162aab242d93e221e62",
+    "server/brain/test_fallback_metadata.py": "0cfb73f5d81289fb1648abde9748d6e6488aa8ef08c1fd21d1c222245c19b998",
+    "server/brain/reviews/check_t584c_offline.py": "f41f49f5fed91d8af7595b8cbf2e6f495210d1ecd34b352e5eff57af93711c91"
+  },
+  "source_ast_sha256": {
+    "server/brain/test_session.py": "2719de63c4bc5106957de586597ed997af2f3a261d5cd00ce63b88fdf14a7e87",
+    "server/brain/test_memory_runtime.py": "a7608f154f4feed349e89472d9b732835e668520a445ea7f5ce7e5afedb344ff",
+    "server/brain/test_fallback_metadata.py": "6d017fd4a26460f6d0f27883fd4fb4734ee25a53d111d62ea9d675db1ba6c449",
+    "server/brain/reviews/check_t584c_offline.py": "72bdfa87329c18622a3163dba83ea200eea6ae69a1f191b73f2cd611fdb045c3"
+  },
+  "after_tests_comment_only": "Sửa chú thích test_session: không suy SQLite là nguyên nhân; AST cả 4 file không đổi.",
+  "production_changed": false,
+  "known_original_failure": "QA báo wall3s timeout/case6.075s dưới tải; chưa gán gốc SQLite.",
+  "evidence_builder_note": "Lần đầu checker nhầm JUnit tests chỉ đếm ca chính; thực tế 3942=762+3180 subtests. Sửa cách kiểm counts, không chạy lại pytest.",
+  "limits": "Ba lượt CPU không chứng minh hết mọi flake hoặc latency thật; 3 schedule skip theo opt-in hiện có."
+}

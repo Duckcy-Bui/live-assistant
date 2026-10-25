@@ -17,6 +17,7 @@ from server.brain.test_runtime import MODEL
 from server.brain.test_session import FakeContext, FakeVoice
 from server.brain import test_session as session_fixtures
 from server.brain.test_observe_budget import FakeClock
+from server.brain.testing_timers import ManualTimers
 
 ROOT = Path(__file__).resolve().parents[2]
 MESSAGE = 'Nguồn trả lời chính đang lỗi. Đang thử nguồn dự phòng; tiền vẫn tính trong trần ngày chung.'
@@ -38,15 +39,16 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
         self.target = FallbackTarget(self.backup, 'fixture-backup', BACKUP_RATE,
                                      model_name='Model kiểm thử dự phòng')
         self.engine = BrainEngine(self.primary, self.ledger, {MODEL: RATE}, Policy(hedge_enabled=False),
-                                  fallback_target=self.target, fallback_circuit=self.circuit)
+                                  fallback_target=self.target, fallback_circuit=self.circuit, timers=ManualTimers())
         self.models = ModelCatalog({MODEL: RATE}, {}, key_present=lambda p: False)
         self.brain = BrainSession(self.ctx, self.voice, self.engine, load_profiles(ROOT/'profiles'), models=self.models)
         self.voice.brain = self.brain
 
     async def asyncTearDown(self):
         self.primary.release.set(); self.backup.release.set()
-        await self.brain.close()
-        await self.engine.wait_drained()
+        async with asyncio.timeout(session_fixtures.FIXTURE_TIMEOUT_S):
+            await self.brain.close()
+            await self.engine.wait_drained()
 
     def done(self):
         return [m for m in self.ctx.messages if m['type'] == 'assistant_done'][-1]
@@ -134,7 +136,7 @@ class MetadataTests(unittest.IsolatedAsyncioTestCase):
     async def test_disabled_has_no_new_fields_catalog_or_notice(self):
         await self.brain.close()
         self.primary.outcome = 'complete'
-        self.engine = BrainEngine(self.primary, self.ledger, {MODEL: RATE}, Policy(hedge_enabled=False))
+        self.engine = BrainEngine(self.primary, self.ledger, {MODEL: RATE}, Policy(hedge_enabled=False), timers=ManualTimers())
         self.ctx, self.voice = FakeContext(), FakeVoice()
         self.brain = BrainSession(self.ctx, self.voice, self.engine, load_profiles(ROOT/'profiles'), models=self.models)
         self.voice.brain = self.brain

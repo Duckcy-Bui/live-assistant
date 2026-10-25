@@ -16,6 +16,11 @@ from server.brain.test_runtime import FakeProvider, MODEL, RATES
 from server.brain.engine import BrainEngine, Policy
 
 
+# Chốt chống fixture treo, không phải deadline sản phẩm/độ trễ nghiệm thu.
+# Ca memory đã được báo mất 6,1s dưới tải; 10s cho phép đợi completion.
+FIXTURE_TIMEOUT_S = 10
+
+
 class FakeContext:
     def __init__(self):
         self.id = 'fixture-session'; self.active = True; self.controls = {'vision': 'on'}
@@ -38,6 +43,7 @@ class FakeSpeech:
         self.promoted = False; self.timing = {}; self.cancelled = False; self.text = ''
         self.future = asyncio.get_running_loop().create_future()
         self.request_id = str(uuid4()); self.tts = None; self.ended = False
+        self.end_called = asyncio.Event()
     def feed(self, text):
         self.text += text
         if self.tts is None: self.tts = asyncio.create_task(self.synthesize())
@@ -47,6 +53,7 @@ class FakeSpeech:
             await self.voice.brain.on_voice_event({'type': 'voice.cost', 'tts_request_id': self.request_id})
     def end(self):
         self.ended = True
+        self.end_called.set()
         if self.promoted: self.complete()
     def complete(self):
         if not self.future.done():
@@ -91,10 +98,11 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.brain = BrainSession(self.ctx, self.voice, self.engine, self.catalog, trace=self.traces.append)
         self.voice.brain = self.brain
     async def asyncTearDown(self):
-        await self.brain.close()
         release = getattr(self.provider, 'release', None) or getattr(self.provider, 'wait', None)
         if release: release.set()
-        await self.engine.wait_drained()
+        async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+            await self.brain.close()
+            await self.engine.wait_drained()
     async def test_stop_logs_llm_summary_once_and_close_does_not_repeat(self):
         lines = []
         self.brain.drain_summary.emit = lines.append
@@ -112,17 +120,31 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
                 'text': text, 'profile_epoch': 1, 'speech_end_mono_ns': time.monotonic_ns()-800_000_000,
                 'speech_end_ms': time.time()*1000-800}
     async def draft_ready(self):
-        for _ in range(500):
-            if self.brain.draft and self.brain.draft.result and self.voice.streams[-1].tts.done(): return
-            await asyncio.sleep(.002)
-        self.fail(f'draft chưa xong: {self.brain.draft.error if self.brain.draft else None}; poisoned={self.engine.poisoned}')
+        # _run còn đợi promote: không thể await cả draft.task ở đây.
+        # Chờ end() của đúng stream; nếu generation lỗi trước end thì báo ngay.
+        draft = self.brain.draft
+        self.assertIsNotNone(draft)
+        ended = asyncio.create_task(draft.speech.end_called.wait())
+        try:
+            async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+                await asyncio.wait((ended, draft.task), return_when=asyncio.FIRST_COMPLETED)
+                self.assertIsNotNone(draft.result, f'draft chưa xong: {draft.error}; poisoned={self.engine.poisoned}')
+                self.assertTrue(draft.speech.ended)
+                self.assertIsNotNone(draft.speech.tts)
+                await asyncio.shield(draft.speech.tts)
+        finally:
+            ended.cancel()
+            await asyncio.gather(ended, return_exceptions=True)
+
     async def final(self, partial):
         event = {**partial, 'type': 'user.utterance', 'from_partial_revision': partial['revision'],
                  'turn_final_ms': time.time()*1000}
-        await self.brain.on_voice_event(event)
-        await asyncio.wait_for(asyncio.shield(self.brain.draft.task), 3)
-        pending=[s.tts for s in self.voice.streams if s.turn==event['turn'] and s.tts]
-        if pending: await asyncio.gather(*pending)
+        async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+            await self.brain.on_voice_event(event)
+            draft = self.brain.draft
+            await asyncio.shield(draft.task)
+            pending=[s.tts for s in self.voice.streams if s.turn==event['turn'] and s.tts]
+            if pending: await asyncio.gather(*pending)
         return event
 
     async def test_prefetch_silent_until_final_then_promote_without_second_llm(self):
@@ -174,7 +196,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.provider.delays = [10, 10, .001]
         self.engine.policy = self.policy
         await self.brain.on_voice_event(self.partial())
-        await asyncio.wait_for(self.provider.two_active.wait(),3)
+        await asyncio.wait_for(self.provider.two_active.wait(),FIXTURE_TIMEOUT_S)
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
         self.assertEqual(self.provider.active,2)
         self.assertEqual(len(self.engine.draining),2)
@@ -261,7 +283,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.1)
         self.provider.delays=[10,.001]
         p=self.partial(); await self.brain.on_voice_event(p)
-        await asyncio.wait_for(asyncio.shield(self.brain.draft.task),3)
+        await asyncio.wait_for(asyncio.shield(self.brain.draft.task),FIXTURE_TIMEOUT_S)
         self.assertTrue(self.brain.draft.finished)
         await self.final(p)
         self.assertEqual(self.provider.calls,2)
@@ -295,7 +317,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             waiting.set(); await asyncio.sleep(10)
         self.ctx.request_frame=request
         await self.brain.on_voice_event(self.partial())
-        await asyncio.wait_for(waiting.wait(),.2)
+        await asyncio.wait_for(waiting.wait(),FIXTURE_TIMEOUT_S)
         await self.brain.on_voice_event({'type':'user.speech_resume','turn':1,'utt_id':1})
         self.assertEqual(self.provider.calls,0)
         self.assertIsNone(self.brain.draft)
@@ -336,7 +358,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(text=text):
                 offset=len(self.ctx.messages)
                 await self.brain.on_client({'type':'text_in','text':text})
-                await asyncio.wait_for(asyncio.shield(self.brain.draft.task),3)
+                await asyncio.wait_for(asyncio.shield(self.brain.draft.task),FIXTURE_TIMEOUT_S)
                 self.assertEqual(captured[-1],(heavy if expected_heavy else MODEL,text))
                 notices=[m for m in self.ctx.messages[offset:] if m.get('code')=='thinking_deep']
                 self.assertEqual(bool(notices),expected_heavy)
@@ -386,7 +408,7 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
             async for event in original(*args, **kwargs): yield event
         self.provider.stream=stream
         await self.brain.on_voice_event(self.partial())
-        await asyncio.wait_for(started.wait(),1)
+        await asyncio.wait_for(started.wait(),FIXTURE_TIMEOUT_S)
         speech=self.brain.draft.speech
         reasons=[]
         cancel=speech.cancel

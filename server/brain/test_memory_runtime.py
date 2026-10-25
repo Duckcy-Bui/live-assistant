@@ -12,6 +12,7 @@ from server.brain.memory_policy import MemoryPolicy
 from server.brain.memory_store import MemoryStore
 from server.brain.providers import StreamEvent, Usage
 from server.brain.test_memory_store import VALUE, SCOPE, save
+from server.brain.testing_timers import ManualTimers
 
 
 class SummaryProvider:
@@ -44,6 +45,8 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await fixtures.SessionTests.asyncSetUp(self)
         self.provider=SummaryProvider();self.engine.provider=self.provider
+        # Kiểm nguồn/ACK/kho nhớ, không kiểm tốc độ SQLite hay lịch CPU.
+        self.engine.timers=ManualTimers()
         self.brain.policy.memory=True;self.brain.policy.voice_commands=True
         self.store=MemoryStore(Path(self.tmp.name)/'memory')
         self.brain.memory=MemoryController(self.brain,self.store,maintenance=False)
@@ -62,11 +65,12 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
     async def request(self,op,profile='chung',rid=None,wait=True,**kw):
         self.rid+=1;rid=rid or 'r'+str(self.rid)
         msg={'type':'memory_request','request_id':rid,'op':op,'profile_id':profile,**kw}
-        await self.brain.on_client(msg)
-        task=self.brain.memory.task
-        if wait and task and not task.done(): await asyncio.wait_for(asyncio.shield(task),3)
-        for stream in self.voice.streams:
-            if stream.tts: await stream.tts
+        async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            await self.brain.on_client(msg)
+            task=self.brain.memory.task
+            if wait and task: await asyncio.shield(task)
+            for stream in self.voice.streams:
+                if stream.tts: await asyncio.shield(stream.tts)
         return next(m for m in reversed(self.ctx.messages) if m.get('type')=='memory_result' and m['request_id']==rid)
 
     def source(self,text='Tôi đang kiểm thử dữ liệu mẫu.',profile='chung'):
@@ -150,7 +154,7 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
     async def test_delete_during_summary_drains_and_never_recreates_note(self):
         old=save(self.store);self.source();self.provider.block=True
         await self.request('summarize',rid='summary',wait=False)
-        await asyncio.wait_for(self.provider.started.wait(),2)
+        await asyncio.wait_for(self.provider.started.wait(),fixtures.FIXTURE_TIMEOUT_S)
         task=self.brain.memory.task
         preview=await self.request('delete_preview',summary_id=old['id'],wait=False)
         await self.request('delete',confirm_token=preview['confirm_token'],confirmed=True,wait=False)
@@ -183,7 +187,7 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
     async def test_summary_stop_and_immediate_stop_leave_no_background_output(self):
         self.source()
         await self.brain.memory.voice_command({'turn':3},'memory_summary_stop')
-        await asyncio.wait_for(asyncio.shield(self.brain.memory.task),3)
+        await asyncio.wait_for(asyncio.shield(self.brain.memory.task),fixtures.FIXTURE_TIMEOUT_S)
         self.assertFalse(self.ctx.active);self.assertTrue(self.brain.memory.drafts)
         self.assertFalse(self.store.list('chung')['notes'])
 
@@ -205,7 +209,7 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
             self.ctx.active=True;self.source();self.provider.block=True
             self.provider.started.clear();self.provider.release.clear()
             await self.request('summarize',wait=False)
-            await asyncio.wait_for(self.provider.started.wait(),2)
+            await asyncio.wait_for(self.provider.started.wait(),fixtures.FIXTURE_TIMEOUT_S)
             task=self.brain.memory.task
             closed=self.provider.closed
             if action=='stop': await self.ctx.stop_session(by='page')
@@ -232,7 +236,7 @@ class MemoryTests(unittest.IsolatedAsyncioTestCase):
         self.source()
         await self.request('summarize',wait=False)
         with patch.object(self.store,'state',side_effect=OSError('fixture')):
-            await asyncio.wait_for(asyncio.shield(self.brain.memory.task),2)
+            await asyncio.wait_for(asyncio.shield(self.brain.memory.task),fixtures.FIXTURE_TIMEOUT_S)
         errors=[m for m in self.ctx.messages if m.get('type')=='memory_result' and not m['ok']]
         self.assertEqual(errors[-1]['code'],'io');self.assertFalse(self.provider.calls)
 
@@ -280,7 +284,7 @@ class MemoryBridgeTests(unittest.IsolatedAsyncioTestCase):
         provider=SummaryProvider();self.engine.provider=provider
         await self.app.on_memory({'type':'memory_request','request_id':'summary','op':'summarize',
                                   'profile_id':'chung','speak':True})
-        await asyncio.wait_for(asyncio.shield(self.brain.memory.task),3)
+        await asyncio.wait_for(asyncio.shield(self.brain.memory.task),fixtures.FIXTURE_TIMEOUT_S)
         draft=next(m['draft'] for m in self.sent if m.get('draft'))
         self.assertTrue(draft);self.assertEqual(len(provider.calls),1)
         done=[m for m in self.sent if m.get('type')=='assistant_done' and m.get('source')=='memory'][-1]
