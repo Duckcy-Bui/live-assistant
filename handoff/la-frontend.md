@@ -446,3 +446,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead10:34 báo Q7 đã xong,40,56đkhớpshop; đây là sốlead cungcấp,frontendkhôngtựđo/đốisoáttronglượt này. MainMỞBĂNG,hếtHOLDthaychỉthị10:29,tới khiQ8GO.
 - Chỉ ghiđiềuphối,chờleadgiaoviệc. Khôngsuy đãcóQ8GO/slot/GPU/API hoặc quyềndùngGOcũ từviệcmởbăng; khôngcode/test/build/key/API/GPU/A06/runtime mới. Khi lead côngbốQ8GO/HOLD mới sẽghinhậnchỉthịđó.
+
+## 2026-10-25T10:42:06+07:00 — HOLD GPU/key/API cho Q8
+
+- Lead10:41 báo Q8 sắp chạy bằngkey+GPU. Không dùngGPU,không đọc/dùngkey,không gọiAPI kểcảGET tới khi lead báo xong; HOLD cóhiệulực ngay,chưađược suy quyềntrước giờchạythật hoặc tựhếthạn theođồnghồ. Chỉthị thaytrạngtháihếtHOLD10:34.
+- Frontendchỉghistatus/handoff,chờlead; khôngcode/test/build/probe/thiếtbị/server/cờ/runtime. KhôngdùngGO/slotcũ,khôngsuytrạngtháigộpmainkhileadchưanêu.

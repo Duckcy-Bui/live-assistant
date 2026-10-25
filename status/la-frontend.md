@@ -388,3 +388,5 @@
 - 2026-10-25T10:29:42+07:00 — HOLD theo lead10:29: Q7 đang chạy; không dùng GPU/key/API kể cả GET tới khi lead báo xong. Chỉ ghi điều phối, không test/build/probe/runtime/thiết bị.
 
 - 2026-10-25T10:34:59+07:00 — Lead10:34: Q7 xong40,56đkhớpshop; mainMỞBĂNG/hếtHOLD tớiQ8GO. Frontendchỉghinhận, chờviệc; khôngtest/API/key/GPU/runtime mới.
+
+- 2026-10-25T10:42:06+07:00 — HOLD theo lead10:41: Q8 sắp chạy bằngkey+GPU; không dùngGPU/đọc-dùngkey/gọiAPI kểcảGET tới khi leadbáoxong. Chỉ ghiđiềuphối, khôngtest/build/probe/runtime.

@@ -742,3 +742,15 @@
 - 2026-10-25T08:38:27+07:00 — BẮT ĐẦU lead 08:38: cập nhật TASKS cây chính theo L-63 (A4, giữ hint/lock tắt, ghi âm/30 câu cáp, bù L02, ba điều kiện cap3000). Chỉ trạng thái/điều phối, không GO/run/commit.
 
 - 2026-10-25T08:39:19+07:00 — XONG lead 08:38: chỉ sửa cột trạng thái 5 dòng TASKS cây chính: T5.40, T5.68, T5.70, T6.2, T6.4. L-63: owner duyệt A4 cap1000/Q1, 30 câu cáp 0đ/Q9 và ghi âm chỉ laptop0600/xóa theoQ6; hint/lock giữTẮT/Q4–Q5; Q7 bùL02 chờ lead chốt trần+GO; Q8 ba điều kiện cap3000/1000mỗiđiều kiện chờQAplan+leadghim/GO. Đồng thời thay trạng thái cache/A-B chưa chạy đã cũ bằng số thật25/10, giữ Bchưa đủchọn/L-57chưađạt. Không đổi mô tả/người/bằng chứng các cột khác, không thêm dòng; diff5thêm/5bớt vàcheck sạch. Khôngcommit/mainmerge/run/API/GPU/A06/ghiâm; leadcommit.
+
+- 2026-10-25T10:37:52+07:00 — BẮT ĐẦU lead 10:34/10:37: chấm mù Q7/L02, chỉ packet/images/commitment efa30fba + rubric d69eefc. SHA packet5ceed505… khớp commit; giữ mapping kín, không report/raw/plan/run3. Sẽ khóa0600/SHA/commit trước gửi lead; không API/GPU/key.
+
+- 2026-10-25T10:39:10+07:00 — XONG chấm mù Q7/L02 theo lead10:34/10:37: commit df09514177ab0797dca10c073143f5d82eec08a8, điểm docs/spec/q7-l02-blind-scores.json khóa10:38:47/quyền0600/SHA abc6b99c8612562c0875a74974b37bd3d9c873f907bd18dca935b9ec5355d6e6. P2/2/Q2/2, không critical, đoạn đầu có ích cả hai, không cụt/cắt nhãn-số-đơn vị/Markdown. Ngữ điệu/loaUNRUN; history khácSHA nên chưa quy prompt. Chỉ gói blind efa30fba/rubric d69eefc; packet/ảnh/rubricSHA khớp. Không report/raw/plan/map/latency/API/GPU; giữ quality_gate UNASSESSED và điểm run3 nguyên byteSHA6f6ab38b. Chờ lead xác nhậnSHA/cho mở nhãn; không tự ghép điểm/chọnB.
+
+- 2026-10-25T10:42:33+07:00 — BẮT ĐẦU kiểm mở nhãn Q7 d50f1ca4 theo bàn giao brain: chỉ unblinded/điểm khóa Q7+run3 và dẫn xuất mở nhãn run3; không sửa điểm/raw/latency. HOLD Q8: không GPU/key/API, chỉ kiểm JSON/docs nhẹ.
+
+- 2026-10-25T10:43:49+07:00 — XONG kiểm mở nhãn Q7 d50f1ca4: ĐÚNG, 62/62 khớp, không có chỗ lệch. Commit d930289f3aab8fbabe3d0b99f85dc015c7d5f655; docs/spec/q7-l02-unblinding-check.md + JSON SHA 83d70604c283a82fe799ce1e897d551f9ced61dad9a9aa2f6ad1914cac05eee2. P=A/Q=B, cả L02 mới 2/2; 29 ca khác giữ nguyên. Tổng B hướng dẫn 19/20, giới hạn 10/10; A 18/20 và 9/10; D01 phụ/D05 chặt khớp. Còn 29/30 cặp hai đầu ra, 25 history khớp, N05/A FAILED; cờ B C04/D01 đầu chưa ích và D01 cụt giữ nguyên. CHƯA ĐỦ CHỌN B, không sửa điểm Q7/run3; không raw/plan/latency/API/key/GPU, giữ HOLD Q8.
+
+- 2026-10-25T10:55:21+07:00 — BẮT ĐẦU lead 10:54: nháp Q10 chọn B làm mặc định, tối đa 15 dòng; chỉ số đã kiểm run3/Q7, để trống Q8 cho lead; không gửi owner/commit hoặc dùng GPU/key/API.
+
+- 2026-10-25T10:55:32+07:00 — XONG lead 10:54: status/owner-questions-20261025-2.md có đúng 15 dòng, SHA 9cebfc0025b596b5e7750d3063a6c3aea49a8a9a952381521a494cec10ca09d3. Q10 nêu B/A tốc độ và điểm sau Q7, cờ C04/D01/N05A, giới hạn mốc âm máy chủ; ba hàng Q8 B/BC/BCH để trống. Đề xuất chưa đổi mặc định ngay, chờ kết quả/sửa cờ; không tự chọn B hoặc coi đủ rubric. Chưa gửi owner/commit, lead điền sau Q8 rồi commit. Chỉ docs nhẹ, tiếp tục HOLD GPU/key/API.

@@ -983,3 +983,12 @@ T5.70 GO-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed5089
 - 10-25 10:34:38 Q7 xong: 2 prelude + L02 B/A DONE, provider_error 0; ledger 40,555125đ (A 19,19/B 21,37); lead đối soát 118,2048→119,4528 cents = 40,56đ (khớp). Thu hồi GO, nhả slot, mở băng main. Ngày 25 đã dùng 632,62đ.
 T5.70 REVOKE-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894
 - 10-25 10:35 cron: A06 nối, không ai giữ máy, GO đã gỡ; brain gói mù L02 + chuẩn bị Q8.
+- 10-25 10:37 MAIN ĐÓNG BĂNG tại 860b0fc cho Q8 (chưa gộp report Q7 để giữ mù cho po).
+- 10-25 10:41:57 lead ký GO Q8 B/BC/BCH (QA db93fcb ĐẠT; HEAD 860b0fc; cap 1000/điều kiện 3000/run; hedge OFF; ngày 25 đã dùng 632,62đ). GPU slot tới 12:00.
+T5.70 GO-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df
+- 10-25 10:43 mở nhãn Q7 (d50f1ca): P=A, Q=B, L02 cả hai 2/2. Tổng: B guidance 19/20 (39/40), limits 10/10; A 18/20, 9/10; không mất ý A→B; còn cờ B C04/D01 đoạn đầu chưa có ích, D01 cụt, N05A FAILED → brain giữ 'CHƯA ĐỦ CHỌN B', quyết cuối cho owner. Q8 START 10:42:35 (start-authorized.json).
+- 10-25 10:45 cron (freeze): Q8 đang chạy; A06 mất nối.
+- 10-25 10:55 cron (freeze): Q8 đang chạy; A06 mất nối.
+- 10-25 11:05 cron (freeze): Q8 đang chạy (10:57 36/60 DONE, ~250đ tạm).
+- 10-25 11:09:16 Q8 xong: 60/60 scored (20 mỗi B/BC/BCH) + 9 prelude + 3 mồi, provider_error 0; ledger 450,305375đ (B 181,05/BC 137,06/BCH 132,19); lead đối soát 119,4528→133,3094 cents = 450,34đ (khớp). Thu hồi GO, nhả slot, mở băng. Ngày 25 đã dùng 1.082,96đ (owner Q7+Q8 quỹ ≤4.000).
+T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df

@@ -1244,3 +1244,21 @@ Bước tiếp: lead đọc/commit hai file điều phối và quyết định g
 2026-10-25T08:39:19+07:00 — XONG lead 08:38: chỉ sửa cột trạng thái 5 dòng TASKS cây chính: T5.40, T5.68, T5.70, T6.2, T6.4. L-63: owner duyệt A4 cap1000/Q1, 30 câu cáp 0đ/Q9 và ghi âm chỉ laptop0600/xóa theoQ6; hint/lock giữTẮT/Q4–Q5; Q7 bùL02 chờ lead chốt trần+GO; Q8 ba điều kiện cap3000/1000mỗiđiều kiện chờQAplan+leadghim/GO. Đồng thời thay trạng thái cache/A-B chưa chạy đã cũ bằng số thật25/10, giữ Bchưa đủchọn/L-57chưađạt. Không đổi mô tả/người/bằng chứng các cột khác, không thêm dòng; diff5thêm/5bớt vàcheck sạch. Khôngcommit/mainmerge/run/API/GPU/A06/ghiâm; leadcommit.
 
 Bước tiếp: lead commit TASKS; brain soạn Q7/Q8, QA review, lead ghim + cấp GO cụ thể rồi mới chạy. Chủ dự án duyệt kế hoạch/quỹ chưa phải GO thực thi hoặc kết quả đạt. Không thay TASKS dòng lịch sử điều phối 23/10. Lệnh kiểm tài liệu ở cây chính: `git diff --check -- TASKS.md`; không cần test ứng dụng.
+
+## 2026-10-25T10:39:10+07:00 — khóa điểm mù Q7 L02
+
+2026-10-25T10:39:10+07:00 — XONG chấm mù Q7/L02 theo lead10:34/10:37: commit df09514177ab0797dca10c073143f5d82eec08a8, điểm docs/spec/q7-l02-blind-scores.json khóa10:38:47/quyền0600/SHA abc6b99c8612562c0875a74974b37bd3d9c873f907bd18dca935b9ec5355d6e6. P2/2/Q2/2, không critical, đoạn đầu có ích cả hai, không cụt/cắt nhãn-số-đơn vị/Markdown. Ngữ điệu/loaUNRUN; history khácSHA nên chưa quy prompt. Chỉ gói blind efa30fba/rubric d69eefc; packet/ảnh/rubricSHA khớp. Không report/raw/plan/map/latency/API/GPU; giữ quality_gate UNASSESSED và điểm run3 nguyên byteSHA6f6ab38b. Chờ lead xác nhậnSHA/cho mở nhãn; không tự ghép điểm/chọnB.
+
+Bước tiếp: gửi lead hash/SHA trước mở nhãn; chờ phép mở mapping. Ba file mới JSON/SHA/review ở docs/spec/q7-l02-blind-*, branch la-po-t570-run3-blind-20261025 sạch. Không chấm lại sau biết nhãn, không sửa run3. Git không giữ mode0600 qua checkout: file PO hiện0600 đã kiểm, lead cần giữ quyền nếu chép. Kiểm nhẹ `sha256sum docs/spec/q7-l02-blind-scores.json`; không chạy bench hoặc mở report/raw từ handoff.
+
+## 2026-10-25T10:43:49+07:00 — kiểm mở nhãn Q7 xong
+
+2026-10-25T10:43:49+07:00 — XONG kiểm mở nhãn Q7 d50f1ca4: ĐÚNG, 62/62 khớp, không có chỗ lệch. Commit d930289f3aab8fbabe3d0b99f85dc015c7d5f655; docs/spec/q7-l02-unblinding-check.md + JSON SHA 83d70604c283a82fe799ce1e897d551f9ced61dad9a9aa2f6ad1914cac05eee2. P=A/Q=B, cả L02 mới 2/2; 29 ca khác giữ nguyên. Tổng B hướng dẫn 19/20, giới hạn 10/10; A 18/20 và 9/10; D01 phụ/D05 chặt khớp. Còn 29/30 cặp hai đầu ra, 25 history khớp, N05/A FAILED; cờ B C04/D01 đầu chưa ích và D01 cụt giữ nguyên. CHƯA ĐỦ CHỌN B, không sửa điểm Q7/run3; không raw/plan/latency/API/key/GPU, giữ HOLD Q8.
+
+Bước tiếp: báo lead ĐÚNG/SHA commit, chờ giao việc. Không chấm lại hoặc đổi prompt, không tự chọn B/tái dùng GO. Tự cộng JSON chỉ đọc nguồn khóa/unblinded, không import công cụ brain. Kiểm nhẹ `cat docs/spec/q7-l02-unblinding-check.md`; điểm Q7 SHA abc6b99c… và run3 SHA 6f6ab38b… vẫn nguyên byte. Không chạy phép đo khi Q8 giữ key/GPU.
+
+## 2026-10-25T10:55:32+07:00 — nháp Q10 sẵn cho lead
+
+2026-10-25T10:55:32+07:00 — XONG lead 10:54: status/owner-questions-20261025-2.md có đúng 15 dòng, SHA 9cebfc0025b596b5e7750d3063a6c3aea49a8a9a952381521a494cec10ca09d3. Q10 nêu B/A tốc độ và điểm sau Q7, cờ C04/D01/N05A, giới hạn mốc âm máy chủ; ba hàng Q8 B/BC/BCH để trống. Đề xuất chưa đổi mặc định ngay, chờ kết quả/sửa cờ; không tự chọn B hoặc coi đủ rubric. Chưa gửi owner/commit, lead điền sau Q8 rồi commit. Chỉ docs nhẹ, tiếp tục HOLD GPU/key/API.
+
+Bước tiếp: lead điền ba hàng Q8 sau đo/đối soát/chấm, duyệt đề xuất rồi quyết định gửi owner; PO không tự điền kết quả. Không sửa các điểm Q7/run3. Kiểm nhẹ: `wc -l status/owner-questions-20261025-2.md` ở cây chính, yêu cầu ≤15 dòng. Không chạy phép đo hoặc mở nguồn Q8 đang chạy.
