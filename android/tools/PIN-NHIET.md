@@ -23,8 +23,7 @@ Khi có slot, lead đặt JSON metadata đã ghim ở host (`PIN_GO`, 0600), sau
 
 ```bash
 # ADB/ANDROID_SERIAL hoặc -s chỉ đúng A06 được giao; JSON không có bí mật.
-"$ADB" -s "$SERIAL" shell run-as vn.live.assistant sh -c \
- 'umask 077; mkdir -p files/go; test ! -e files/go/pin-nhiet.json && test ! -L files/go/pin-nhiet.json && test ! -e files/go/pin-nhiet.json.pending && test ! -L files/go/pin-nhiet.json.pending && cat > files/go/pin-nhiet.json.pending && chmod 600 files/go/pin-nhiet.json.pending && mv files/go/pin-nhiet.json.pending files/go/pin-nhiet.json' < "$PIN_GO"
+"$ADB" -s "$SERIAL" shell "run-as vn.live.assistant sh -c 'umask 077; mkdir -p files/go; test ! -e files/go/pin-nhiet.json && test ! -L files/go/pin-nhiet.json && test ! -e files/go/pin-nhiet.json.pending && test ! -L files/go/pin-nhiet.json.pending && cat > files/go/pin-nhiet.json.pending && chmod 600 files/go/pin-nhiet.json.pending && mv files/go/pin-nhiet.json.pending files/go/pin-nhiet.json'" < "$PIN_GO"
 "$ADB" -s "$SERIAL" exec-out run-as vn.live.assistant cat files/go/pin-nhiet.json
 ```
 
