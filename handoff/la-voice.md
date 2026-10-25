@@ -1,5 +1,111 @@
 # Bàn giao la-voice
 
+## BÀN GIAO CUỐI TEAM — 2026-10-25T19:01:00+07:00
+
+**Đọc mục này trước.** Các mục bên dưới là lịch sử, các dòng “đang chạy/chờ hash/GO/PID” cũ không còn là việc hiện hành. Owner yêu cầu đóng team sau Q11 rồi làm1:1 với lead. Voice không mở việc mới, không tự thử lại, không còn phiên test/build/GPU/listener do các công việc gần đây của voice chạy. Không khôi phục PID/slot/GO cũ. Không đọc key, dữ liệu owner hay thay cờ thiết bị trong bàn giao.
+
+### Kết quả cuối và phần chưa gộp
+
+- **WIP mã nguồn: không còn.** Kiểm Git status48 worktree la-voice:41 sạch,7 chỉ có symlink `.venv` không theo dõi, không đưa môi trường vào Git. Không stage/commit file điều phối cây chính; lead tự commit.
+- **Commit bàn giao mới, chưa yêu cầu gộp:** `d086d7155540f7322978c0d3ac38ac518fcac69b` trên `la-voice-review-http-phases` (sau reviewfebf), chỉ thêm `server/brain/reviews/la-voice-final-20261025.json`. Cây này sạch sau commit. JSON ghim đủ48path/branch/HEAD/status, đối chiếu blob/patch main, danh sách tạm và4nhánh lịch sử; SHA256 `2fe21c6a859047336a41052df70629d56a2dfa4dd0d846238db9c2fa05319def`. Đây là kiểm kê hành chính, không code/benchmark mới.
+- Snapshot đối chiếu main **ea986770ff9c7a29576fd3bb8ff1aaca1fcbdaaa** lúc `2026-10-25T18:59:21+07:00`; lead vẫn có thể commit điều phối sau snapshot. **44/48 tip** có mọi file trùng main hoặc stable patch-id trùng commit main (file có thể đã sửa tiếp). Không dùng “hash cũ không là ancestor” để báo nhầm chưa gộp. Kiểm này là tip, không tự tuyên bố chứng minh mọi commit lịch sử.
+- Bốn nhánh còn khác/thiếu artifact nêu rõ dưới đây, **không phải sourceWIP đang chờ gộp** và không nên ghép cả nhánh cũ: `la-voice-a3-chot`, `la-voice-cap-sang-q6`, `la-voice-q12-3s-prep`, `la-voice-tai-gpu`. Giữ Git để truy nguyên; không xóa hoặc áp lại chỉ vì vẫn còn nhánh.
+
+### Những kết quả gần nhất lead cần dùng
+
+| Việc | Hash voice / trạng thái | Đối chiếu trên main |
+|---|---|---|
+| Telemetry Q11 a517c92c | Review **febf2f6814d92069ab1bf9f7980f8f47683bd284**, ĐẠT source/CPU;830PASS+3366sub/4SKIP110,16s,5probePASS/audit[],13off-equivalence;không mạng thật | Report main **52946659174dfea4aa914d135b0b4cf64f9e3ee0**, bundle `server/brain/reviews/http-phase-voice/`; không gộp lạifebf hoặc cảcandidate qua nhánh review |
+| Pin Q12 sau rebase | Source **16322522aa84427bfd04065f3085dcdf05e88c77**, review/evidence **e1fe1ef8c1793f11d3f4fc34eda9ff3dd35595d2**;820PASS+3362sub/4SKIP119,45s,3negativecontrolPASS | Report main **2b8cc468ce0134ad6cb34fd3268259d0c2cef2c9**;pin đúng **de5f81106deab8a70329a70a2a8075d41e2a0e26**.9311/91e49 không thuộc main; đính chính đã khép. Không dùngfe128 riêng hoặc pin91 cũ |
+| Q12 kích hoạt3s | **d03d2805b419327d41260ed2aecc0e976ed4e3fb**,compat **e566851be03a57ffe430aeab3ec6f67743c1d26e**,6CPU **47d78b432dc82b1bfe3c3adf5603856b86a759f1**;6exit0 sau reboot,đãghépQ12 | Bản3s đã vào main theo L-67. Giữ fallback code5s/Android3500 như contract; PREPf160 không cần áp lại |
+| O0 Android | Review **c186481cff7da32ef392d4fdd3192a1071e88ec1**, ĐẠT source/archive/JVM;632JVM+6probe+3Python,174snapshot/10HMAC | Report main **b6d99e50fb37939183647c499ebbff18a34f7402**, `android/tools/reviews/ANDROID-OBSERVE-O0-VOICE.md`;không suy ledger/capture/runtime/GO |
+| A11y | Review **f9088318d50a6601fb0ebdb105a59b74d90d00cb**,ĐẠT source/archive448JVM/lint0error;TalkBack/A06UNRUN | Đã có main, `android/tools/reviews/A11Y-BFC712CB-SOURCE-VOICE.md`;archive trước reboot mất nhưng evidence commit còn |
+| PC pin/nhiệt | Tool502eeae3/report **725f9d0a0164eaaace93c76194e0a51fd91db9d7**;frontendreviewee616d31 ĐẠT; timestamp Kotlin28JVM | Nội dung report trùng main; tool `android/tools/pin_nhiet_report.py`,giữ null/elapsed/schema cũ đúng contract; chưa đo pinA06 từ task này |
+| Q6/cáp và NestWidget | Q6 **2e1b97087d92538072301ce875a9fc8763a18099** QA0527fb9dĐẠT;Nest16 **659e30e5655eb8393907f4eea2cffaa82bfd8db2** QA74b09fe9ĐẠT source/CPU | Cáp thật40/379=10,55%,offlinecurrent38/379=10,03% khácbài;không thay số chính. Nest16 vẫnchưa đo giọng owner/UNRUN;không bật prompt mới |
+
+### Việc dở/bàn giao cho lead1:1
+
+Voice **không có sửa code hoặc review đang dở**. Q11 chấm mù/mở nhãn/gộp cuối là lanelead/brain/PO/QA, không phải voice khởi chạy lại. Những việc sản phẩm chưa có bằng chứng thực địa vẫn giữ UNRUN: nghe/giọng thật và WER mục tiêu, hiệu quả glossary16trênowner, A06 pin/nhiệt/a11y, quan sát Android nối nguồn/ledger/runtime/GO. Các mốc test xanh ở trên không thay nghiệm thu hay cấp API/GPU/A06. Nếu lead làm tiếp: dùng main hiện hành và đọc artifact, cấp GO riêng khi cần; không dùng config/PID/slot từ lịch sử handoff.
+
+Bốn nhánh lưu trữ chưa tương đương tip main:
+
+- `la-voice-a3-chot` / `cea185fbce9db7d7f68b0488b010c975808cc9cd`: Bản sửa chốt3500ms lịch sử. Main đã thêm segmentation/NguonNghe/cáp và test mới. Không gộp đè cây cũ; không có WIP. Phần thiếu main: không thiếu file; main sửa tiếp.
+
+- `la-voice-cap-sang-q6` / `aefbf48689ab50469df88416e3789757aa9bf728`: Bản chuẩn bị L-63 dùng sáng25/10. Run Q6 đã xong, docs sửa tiếp, JSON prep riêng chưa ở main; giữ để tra route, không đề nghị chạy/gộp lại. Phần thiếu main: `docs/spike/android-stt-usb-q6-prep-20261025.json`.
+
+- `la-voice-q12-3s-prep` / `f160ec87c5293b44e856bb1039f8041ae152e721`: PREP f160/QA30cf chưa gộp nguyên bộ: 5file chưa ở main. Đã được activation d03+compat e566+pin163 thay thế, PC config3s ở main; giữ patch/evidence lịch sử, không áp PREP lại. Phần thiếu main: `docs/spike/q12-endpoint-3s/README.md`, `docs/spike/q12-endpoint-3s/SHA256.json`, `docs/spike/q12-endpoint-3s/cpu.txt`, `docs/spike/q12-endpoint-3s/endpoint-3000.patch`, `server/voice/tests/test_q12_endpoint_prep.py`.
+
+- `la-voice-tai-gpu` / `1fd711a1cd3ca347c05cf9c9962144080fc2ad08`: Harness shared-lock cũ; cleanup eb524815 đã thay và hiện trên main. Không gộp phiên bản thiếu try/finally/cancel peers. Phần thiếu main: không thiếu file; main sửa tiếp.
+
+### Tạm: giữ gì, có thể dọn gì
+
+- **Giữ** Git branch/commit, manifest/JUnit/log đã commit, raw/score cáp private0700/0600 trong `android/a2-ket-qua/`, `bench/results/`, benchmark `data/` bị ignore và checkpoint/manifest Q6 không chứa âm theo chính sách hiện hành. Không tự commit/export raw owner, key/token/config riêng. Nội dung owner không được dùng làm fixture mới.
+- Q6: lịch sử09:42 ghi30WAV+30metadata câu đã xóa sau120decode; QA0527fb9d kiểm0entry. Bàn giao này **không mở lại kho âm**, không phục hồi âm đã xóa. Thư mục private/checkpoint cũ `/home/duckcy/.local/share/live-assistant/cap-30-20261025-utgv2oyp/` chỉ là vị trí tra metadata được giao, không lệnh tiếp tục giải mã hoặc quét nội dung.
+- `/tmp/la-voice-o0-8c91807a-d0qqecqv` hiện còn: archive/build/APK/probe tổng hợp. Evidence cần thiết đã commitc186; lead có thể xóa sau khi giữ manifest, dựng lại từ8c nếu cần. Các `/tmp/la-voice-*` khác từ trước reboot16:57 đã mất; đừng viện dẫn chúng như artifact còn trên đĩa. Không xóa gì ở lượt bàn giao.
+- `.scratch` ở `la-voice-pin-nhiet-report`, `la-voice-q12-3s-enable`, `la-voice-sqlite-close` hiện trống; có thể bỏ thư mục trống khi dọn worktree. Build/cache Gradle cũ có thể dựng lại sau khi giữ evidence; không dọn môi trường chung.
+- Bảy `.venv` không theo dõi là **symlink**, có thể gỡ đúng link khi dọn worktree; **không xóa target** `/home/duckcy/work/live-assistant/.venv` hoặc môi trường agent khác. Danh sách target nằm trong JSON kiểm kê. `.review-t4100/`, `.review-t593-tmp/`, `server/brain/t5.40-cache-probe.json` cây chính không phải lane này, để nguyên.
+
+### Toàn bộ nhánh/worktree la-voice tại snapshot
+
+Mỗi path là `/home/duckcy/work/live-assistant/.worktrees/<nhánh>` (đúng path chi tiết trong JSON). “Main:byte” = file tip trùng main; “Main:patch” = patch-id trùng lịch sử main; “Lưu trữ” = bốn trường hợp đã giải thích. Hash dưới là HEAD tại snapshot **trước commit kiểm kê d086d715**, riêng `la-voice-review-http-phases` nay HEADd086d715.
+
+| Nhánh | HEAD đầy đủ | Đối chiếu tip / cây |
+|---|---|---|
+| `la-voice` | `6948d3eb2d246374a2c2a7f53d8ab1e36c3dfc38` | Main:byte / sạch |
+| `la-voice-a3-chot` | `cea185fbce9db7d7f68b0488b010c975808cc9cd` | Lưu trữ / sạch |
+| `la-voice-brain-waits-lot4` | `081b0be0b2986d1b032d79d6d9670f5b61876e26` | Main:byte / sạch |
+| `la-voice-cap-audio` | `cf3e793d9e1d601cb650a0c51580766c896ecbd9` | Main:patch / sạch |
+| `la-voice-cap-guid` | `e724a9241bb4f731d27f3532d098c49b126fe948` | Main:patch / sạch |
+| `la-voice-cap-lydo` | `542323a55fcf3a55ce08f1cdce9f22891affa4db` | Main:byte / sạch |
+| `la-voice-cap-noi` | `8b9f4d0d2b05c8a04a302c379d69258ad15aca59` | Main:byte / chỉ symlink.venv |
+| `la-voice-cap-sang` | `72cf3a2393d8e9e42ee87f598735c5cb6c2c9dc3` | Main:byte / sạch |
+| `la-voice-cap-sang-q6` | `aefbf48689ab50469df88416e3789757aa9bf728` | Lưu trữ / sạch |
+| `la-voice-echo` | `309319037d421e0e51a60c7bfee1a7190df6f25c` | Main:patch / sạch |
+| `la-voice-l57` | `cbc1603373ad5b3325e4b7ea6821cdaa5a6b6922` | Main:byte / chỉ symlink.venv |
+| `la-voice-nestwidget-prompt` | `659e30e5655eb8393907f4eea2cffaa82bfd8db2` | Main:byte / sạch |
+| `la-voice-pin-nhiet-report` | `725f9d0a0164eaaace93c76194e0a51fd91db9d7` | Main:byte / sạch |
+| `la-voice-q12-3s-enable` | `47d78b432dc82b1bfe3c3adf5603856b86a759f1` | Main:byte / sạch |
+| `la-voice-q12-3s-prep` | `f160ec87c5293b44e856bb1039f8041ae152e721` | Lưu trữ / sạch |
+| `la-voice-q12-main-pin` | `e1fe1ef8c1793f11d3f4fc34eda9ff3dd35595d2` | Main:byte / sạch |
+| `la-voice-q6-offline` | `2e1b97087d92538072301ce875a9fc8763a18099` | Main:byte / sạch |
+| `la-voice-q6-w19-compat` | `bdadba646444f0bd2dede5e0ef6f31282feacab3` | Main:byte / sạch |
+| `la-voice-ready` | `d47d482f88a497d92164c2f9b69f6dc7901eaf6d` | Main:patch / sạch |
+| `la-voice-review-a11y` | `f9088318d50a6601fb0ebdb105a59b74d90d00cb` | Main:byte / sạch |
+| `la-voice-review-brain-waits-lot2` | `d91921d819132edd6fdbdbaaa60746401737bc46` | Main:byte / sạch |
+| `la-voice-review-http-phases` | `febf2f6814d92069ab1bf9f7980f8f47683bd284` | Main:byte / sạch |
+| `la-voice-review-memory-m1` | `bbcf475a73d03f4c75d974dec91cb9b554b686ed` | Main:byte / sạch |
+| `la-voice-review-memory-m2` | `39bc0aca9a84fcccfa801d449e2f70c3133dc067` | Main:byte / sạch |
+| `la-voice-review-observe-o0` | `c186481cff7da32ef392d4fdd3192a1071e88ec1` | Main:byte / sạch |
+| `la-voice-review-provider-policy` | `cd629c66c6b9d60f6001d99106da4252cf5b099c` | Main:byte / sạch |
+| `la-voice-review-t62c` | `43a37c8040a0efb7691ffc08b9fc16d56f13590e` | Main:byte / sạch |
+| `la-voice-review-usage` | `3df3683189a731d95b88e79e68afb77ed5e6d1dd` | Main:byte / sạch |
+| `la-voice-review-usage-fix` | `1620720ce739c87707187e76708cedfb8df5f87d` | Main:byte / sạch |
+| `la-voice-review-usage-monotonic` | `c04cf349a7ed8e0209e24338b51cd1b1c7fd5d8c` | Main:byte / sạch |
+| `la-voice-sqlite-close` | `6aec0a763caac1cd779c64e1b123b48de78c84e7` | Main:byte / sạch |
+| `la-voice-stt-bind` | `7c1c381598a0ad605e42ca4fe28501bcda1bb817` | Main:patch / chỉ symlink.venv |
+| `la-voice-stt-khoa` | `4b0cd083b5c7768f4c0dd80581252c295b79469b` | Main:patch / chỉ symlink.venv |
+| `la-voice-stt-usb` | `041e94b569229f8d9bdff47282b21fe9d048fcc9` | Main:patch / chỉ symlink.venv |
+| `la-voice-t558-lai` | `8e16e1f1bc0fceadff71308d124b7b0e7ca29722` | Main:byte / sạch |
+| `la-voice-t570-batch` | `f0f2a304a61b4696d170b3086d4feab0f1b8178f` | Main:byte / sạch |
+| `la-voice-t570-batch2` | `5d39d8e0c4ae22e78127e3843971b7fec7de8be4` | Main:byte / sạch |
+| `la-voice-t570-readiness` | `e14d5581f9ba6bba4fed7fec37c17577cbcab1bb` | Main:byte / sạch |
+| `la-voice-t582-first-chunk` | `6398bb039d7b7113021660dcea25be7aee34bac3` | Main:byte / sạch |
+| `la-voice-t583-cold-warmup` | `931dd0674a58d93a6322a4aafcee074c5eb0e08c` | Main:byte / sạch |
+| `la-voice-t584-import-fix` | `7b74429dcac687c062c87f8b0324c9f761e9baca` | Main:byte / sạch |
+| `la-voice-t584-test-waits` | `88ffba35781df7239f57bab83a6545caf37d4104` | Main:patch / sạch |
+| `la-voice-t585-endpoint` | `7a440314e2592cab481ba55a20bfd341d966995d` | Main:byte / sạch |
+| `la-voice-t593` | `23556fb36ba29715a81cd7bd68530cb1a403097c` | Main:patch / chỉ symlink.venv |
+| `la-voice-t62b-prep` | `2566938131a5e0800600b6ab345cedb0e558014b` | Main:byte / sạch |
+| `la-voice-tai-gpu` | `1fd711a1cd3ca347c05cf9c9962144080fc2ad08` | Lưu trữ / chỉ symlink.venv |
+| `la-voice-tai-lai` | `eb5248154e0da62cb200130be6ad3641b729749a` | Main:byte / sạch |
+| `la-voice-trace-sid` | `0f96fdc15e81aa5c554aa00d610662f9e019c067` | Main:byte / sạch |
+
+Không chạy test/build/runtime/cleanup mới cho kiểm kê; chỉ Git/stat/readlink. Không commit main hoặc push. Đã sẵn sàng dừng lane theo lead.
+
+---
+
+## Lịch sử bàn giao (giữ nguyên để truy nguồn)
+
 Cập nhật: 2026-10-25T00:16:26+07:00 — lead00:16 đãgộpdocsccf20b9+72cf3a2; CHỜhashbrain sửa settleT5.40 đểreviewchéocùngQA.
 
 ## QA Q6/W19 compat — 2026-10-25T00:19:35+07:00

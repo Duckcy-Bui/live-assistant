@@ -1,3 +1,52 @@
+# Bàn giao cuối la-brain — 2026-10-25T19:03:54.146073+07:00
+
+**Trạng thái: đã dừng mở việc mới theo lệnh giải tán team. Mục này thay trạng thái hiện hành của các dòng lịch sử bên dưới.** Không merge/push main; các file điều phối này để lead commit. Không còn bài test/run do tôi khởi động đang chờ. Q11 lượt 5 đã REVOKE và SLOT_RELEASED theo lead lúc 18:35; không hồi sinh GO/PID cũ.
+
+## Q11 lượt 5: phần cần lead/QA nhận tiếp
+
+Nhánh `la-brain-q11-run5-report`, worktree `/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-run5-report`, từ `52528178d3edf3d53dcd3df52e0c47737128b75a`. Chuỗi chưa gộp tại lúc kiểm main `ea986770ff9c7a29576fd3bb8ff1aaca1fcbdaaa`:
+1. `aa6ce1eb27743b17c52d4957e78b8581a04fdfe4`: archive 16 artifact/SHA, không ghép lượt 2–4.
+2. `65e8d9c330b64442e9b8aa2ab2b0503de8ca7291`: phân tích; 10 CPU PASS, audit sạch. QA ĐẠT `de5aeba7ae67d2e7d351480f656846577209222d`.
+3. `29ca5aec3db0ba9f395404b2c8a73c9613761d61`: gói mù P/Q, 4 CPU PASS; PO đã chấm khóa.
+4. `b2917d7b46a5a0c83d7e84fb29267a2b31b4b689`: mở nhãn được lead cho phép; 6 CPU PASS0,21s/audit[]; manifest7file/diff-check OK. **Chờ PO/QA kiểm lại và lead gộp**, không tự chọn mặc định.
+
+Report: `server/brain/reviews/q11-run5-20261025/unblinded/REPORT.md`; dữ liệu nguyên trạng `scores-locked.json`, `mapping-opened.json`, tổng `quality-derived.json`. PO commit `37c1f23749fbd9d0bed3dafbd61d7b6a43533569`, score SHA `4a95332cca717f212f37665d3afdcf46d993f33a76e8731ec7feddf7387d60a2`; mapping SHA `bf1b78040a582b7effcb2636bc597dcd97ee1a831fac641d9d754634593c56b1`. 42 object điểm giữ nguyên, không chấm lại.
+
+Kết quả 20 ca chung (10 hướng dẫn +10 giới hạn): BCH 10/10 và8/10; B2 9/10 và10/10. C04 riêng cả hai1/1. D05 BCH4/4→B23/4 hẹp/chặt (mất ý dữ liệu mẫu), L06/L09 B2 thêm ý2; L04 đoạn đầu BCH chưa ích/B2 có ích. Không đáp cụt toàn bộ; đoạn đầu chưa trọn câu BCH10/21/B215/21 là cờ khác. B2 **không vượt cổng không suy giảm**. Không nhân 9/10 thành18/20, không cộng C04 vào tổng20.
+
+Độ trễ đã QA: common20 BCH TTS p50/p90 3286/4340ms, B2 3536/4061ms; ≤3,5s13/20 và9/20; median paired B2−BCH +181ms. Matched17 (loại history khác L02/L03/C05) +248ms. C04 4052/3838ms. B2 output>240=0/25, max178; cả50 end_turn, không chứng minh cap240 luôn đủ. PCM/ACK harness, không nghiệm thu loa. Các cặp lịch sử Q8 chỉ mô tả, không causal.
+
+Run gốc cần giữ: `data/t570/20261025-181156-l65-q11-run5-preflight`. 42 scored +6prelude+2mồi =50 POST; ledger BCH168,2321875+B2177,799375=346,0315625đ; shop cuối346,0665đ, lệch−0,0101%; unknown mới0. Finalizer0/30/120 xong18:33:42. Kiểm18:34:29: PID192238/192287 chết, GPU trống,8770/18770 đóng,socket mất,reservedall0. Đây là bằng chứng tại thời điểm đó, không census hệ thống mới. Lead đã thu hồi GO/nhả slot. Unknown lịch sử các lượt trước vẫn giữ, không trừ về0.
+
+## WIP đã bảo toàn, không được ghép như tính năng mới
+
+Đã kiểm Git 81 worktree la-brain*: **0 tracked dirty**. Danh sách đầy đủ HEAD/nhánh/untracked ở `handoff/la-brain-worktrees-20261025.json` (thời điểm và main pin trong JSON). Không dùng quan hệ ancestor để kết luận chưa gộp: lead thường cherry-pick.
+
+- `la-brain-archive-ee7241e-wip` tại `.worktrees/la-brain-review-ee7241e`, commit `7e8dcea33ef082457f1b8d16afe9dafd125e4426`: lưu fixture admission cũ, **không gộp**, đã có bản sửa đời sau. Không chạy lại test; chỉ bảo toàn WIP theo lệnh.
+- `la-brain-runtime-timers`, commit `d575d67b78d978a7602cd343a3194ff5a74ee82e`: lưu diff timers trước lô5, **không gộp**. Bản thay thế `dd724e3f79b5759e48dfd912b54f819f0a6e9cd1` đã vào main qua fc6c7c9f. Không lấy commit archive làm bằng chứng mới.
+
+## Các lane gần đây đã vào main; không làm lại
+
+- PC E01–E04 `684f0b2f` + retention `b96289a7`, QA `afe304f2`: đã gộp cfd7b9df; đọc/gửi vẫn lọc, xóa/TTL metadata-only.
+- Android retention `15d710d1377319beddafb5ee263585be626c54d4` + UI unavailable/count của frontend/QA đã vào15a3724a; không tạo MemoryNote giả, get unsafe vẫn lỗi.
+- O0 `f8cc0934598437636d6994a466f28380579369d0` + `8c91807ae5ea57477de4344abc48bcf319057fc7`, voice `c186481c`; O1 `df53f60fb00d0eb1fbb329d93ba458a0630f7532`, frontend `c79870f8`: đã vào15a3724a. Pure policy/fixture, mặc định tắt; **chưa có adapter Android chứng minh nguồn ảnh**.
+- O2 giới hạn public MediaProjection `851b4feb`; phương án owner `7f1d0c7efeba6f97b067bc3f628723e5f5f0122d`, QA `d77398d5`, đã vàoa177ac31. `docs/spec/android-o2-owner-options.md`: Accessibility spike / xác nhận từng ảnh / hoãn tự quan sát tùy ý. **Q14 chờ owner, không code/quyền mới.**
+- Telemetry pha `a517c92c1591aebfcb5483c0bc2d0c80ccaaf36c`, voice `febf2f68`, audit `65854e51`, QA `b85d423b`: đã gộp127bddff. Q11 có đủ500event/50attempt; body→header gồm mạng/shop/upstream, không tách DNS hay khẳng định shop-only.
+
+## File tạm và bằng chứng
+
+GIỮ: mọi run dir `data/t570/` (raw/GO/revoke/fence/output/usage/crash receipt), `data/t540/`, ledger gốc, private mapping0600, artifact/report đã ghim, `.scratch/`/`.review-*` cần đối chiếu SHA. Không reset fence, không ghi đè lượt cũ, không sửa unknown. Run5 mapping được mở hợp lệ nhưng vẫn giữ bản gốc0600.
+
+Inventory ghi tên untracked, không đọc nội dung key/note/âm. Riêng worktree gốc còn `.review-t570-live/` và `server/brain/t5.70-preflight.json` lịch sử; giữ, không tái sử dụng làm GO. Những worktree review có `.scratch/`, `.review-*` hoặc collection log được giữ ngoài Git; không trộn vào source. File foreign ở cây chính không đụng. `/tmp` đã mất lúc reboot16:57; không dựa APK/archive cũ ở đó. Build/Gradle archive tái tạo được chỉ xóa sau khi lead xác nhận bằng chứng đã lưu; **tôi không xóa file nào trong bàn giao**.
+
+## Bước tiếp thuộc lead (không tự chạy)
+
+Nhận QA/PO mở nhãn Q11, ghép chuỗi report nếu đạt, quyết hướng 1:1 với owner. Không còn quyền API/GPU/adb/GO đang mở của tôi. Không mở O2/lát nhớ/quan sát mới. Không retry Q11. Nếu cần kiểm lại offline, từ worktree report dùng `.venv` cây chính với `python -m server.brain.reviews.check_t584c_offline <output-mới> server/brain/reviews/test_q11_run5_analysis.py server/brain/reviews/test_q11_blind.py server/brain/reviews/test_q11_unblind.py`; các test đã đạt nên không cần lặp chỉ để bàn giao.
+
+---
+
+## Lịch sử bàn giao (giữ nguyên; không coi GO/PID/việc dở cũ là hiện hành)
+
 # Bàn giao la-brain
 
 Cập nhật: 2026-10-22T19:00:01+07:00

@@ -1,3 +1,63 @@
+> CHỐT CUỐI 2026-10-25T18:59:19.840932+07:00: nhánh `la-qa-cpu-repeat-54a9dda`, HEAD **`114300fd651e24fb59b5e1cb670449d72234852c`**. Báo cáo/inventory đã commit trên QA, không main. Không code/test WIP hoặc tiến trình QA cần tiếp tục; giữ APK/raw/scratch, chưa xóa gì. DỪNG, không mở việc mới.
+
+# Bàn giao cuối la-qa — 2026-10-25T18:58:47.374106+07:00
+
+Theo lệnh lead giải tán team: **không mở việc mới; không còn WIP source/test hoặc tác vụ QA đang chạy.** Chỉ chốt inventory/báo cáo; không xóa file, không cài/ADB/API/key/GPU/service hoặc commit main. Tất cả lời cấp GO cũ không cho phép chạy lại.
+
+## Nhánh và trạng thái tích hợp
+
+- Worktree `/home/duckcy/work/live-assistant/.worktrees/la-qa`; nhánh **`la-qa-cpu-repeat-54a9dda`**.
+- HEAD công việc trước commit bàn giao: **`de5aeba7ae67d2e7d351480f656846577209222d`**; HEAD cuối lấy bằng git rev-parse sau commit báo cáo.
+- Main quan sát **`ea986770ff9c7a29576fd3bb8ff1aaca1fcbdaaa`**. `git cherry` đối chiếu chính pin này: **59/66 commit patch-equivalent trên main**,7commit dưới chưa tương đương; các hunk/file đã có một phần được inventory riêng. Không dùng ancestry đơn thuần vì lead cherry-pick -x.
+- [Inventory đầy đủ66commit, main blobs và file tạm](results/qa-final-handoff-20261025/inventory.json). Đây là mốc quan sát, main có thể tiếp tục đổi do lead. Không tự cherry-pick cả nhánh hoặc áp lại guard/GO lịch sử.
+
+| Commit còn riêng/không patch-equivalent tại main pin | Trạng thái và nơi tìm |
+|---|---|
+| `53b7b135cf7df75fc76c867bcba433bc9ef09c3d` | QA crosscheck Q7 nháp ĐẠT, lịch sử; `bench/L63-Q7-GO-CROSSCHECK-20261025.md`. Không phải GO hiện hành. |
+| `db93fcbb3cd1dc5e1fff013de2f69779cee5049e` | QA crosscheck Q8 nháp ĐẠT, lịch sử; `bench/L63-Q8-GO-CROSSCHECK-20261025.md`. |
+| `30cfe33a16ae671d812f5da8f7fc62dab3b5a5a6` | Q12 prep ĐẠT offline ở pin cũ config5000/patch3000; `bench/Q12-PREP-f160ec87-REVIEW.md`. Main đã đổi Q12 theo GO; không diễn giải lại như config hiện tại. |
+| `a8f289156d83c4bf36702cb7cad81a98d6a75759` | Q11run4 crosscheck ĐẠT nháp; `bench/Q11-RUN4-GO-CROSSCHECK-20261025.md`. Raw/unknown lúc đó giữ nguyên. |
+| `2bf23d0a076fdf9100ed9968ac79f0111a2bdf58` | Q11run5 nháp ĐẠT; `bench/Q11-RUN5-GO-CROSSCHECK-20261025.md`,50payload/caps1250-2500/unknown71,8859375/telemetrymetadata. Lead đã REVOKE+slot nhả sau run; không chạy lại draft. |
+| `044030d88b6c4d9f6b6869f2f83fdb80b48f2eda` | APKmain3 build ĐẠT, mặc định tất cả cờ yêu cầuTẮT; `bench/APK-MAIN-20261025-3.md`. Lead đã đưa status APKv3 vào main (`37a21d1c`), mirror/evidence nhánhQA còn riêng. |
+| `de5aeba7ae67d2e7d351480f656846577209222d` | Q11run5analysis ĐẠT độc lập, đã báo lead; `bench/Q11-RUN5-ANALYSIS-65e8d9c-REVIEW.md`.21artifactSHA/10checkerPASS/JSONCSVbyteequal/500phase; không mở mapping/không gửiPO. |
+
+Commit O2 **`d77398d5f7984ba35aa36b8c4d509606b1c963df`** đã patch-equivalent main `a177ac31`: nghiên cứu `851b4feb` ĐÚNG docs/API34–35+SDK35;16hazard12U/4P, runtimeUNVERIFIED. Không tự nối O2. Các review PC retention `afe304f2`, UI/count `ba1ec43a`, APKrepro `48d4e622`, Androidrebase `640a37ee`, noheader `b85d423b` đã patch-equivalent; không còn P2 QA đang sửa trong các lane này. Source/mock/JVM không thay nghiệm thu thiết bị.
+
+## Việc đã chốt và việc còn chờ ngoài QA
+
+- **Không còn việc được giao đang dở.** O2, APKmain3 và Q11run5analysis đều đã báo hash; không có suite/build/checker chưa kết thúc cần chạy lại.
+- Q11run5 có42/42DONE theo raw; BCH TTSproxy p50/p90 3286,0758/4340,4670ms, B23536,4908/4060,9143;≤3500=13/20vs9/20;paired+181,3230ms. C04riêng. B2output>240=0/25,max178; không suy quality/cụt=0. Tổngledger346,0315625đ/shop346,0665đ;unknown cũ71,8859375đ không được hạ vì run mới đạt.
+- **Chất lượng/mở nhãn Q11 do PO/brain/lead xử lý sau khóa điểm. QA chưa nhận hash dẫn xuất mở nhãn, chưa review phần đó, không tự mở mapping hoặc gửi phân tích choPO.** TTS_OUT/ACK giả không phải thời điểm loa thật. Quyết định mặc định/owneracceptance thuộc lead+owner.
+- Bằng chứng SQLite trước đây giữ kết luận “không tái hiện, chưa xác định holder” theo báo cáo đã ghim; không có nhiệm vụ tiếp tục săn hoặc sửa. Flake/test được chốt theo từng pin ở lịch sử handoff, không tự mở lại.
+- APK/chế độ cờ trên thiết bị chưa được QA mới này kiểm. Cài cập nhật giữ dữ liệu/cờ cũ: mặc định sourcefalse không chứng minh A06 hiệnfalse. Không có grantADB/runtime nào tiếp tục từ bàn giao này.
+
+## APK dành cho buổi A06 — PHẢI GIỮ
+
+- Clean gitarchive main **`f04a108017ce8c9efe4e2723b5d40646e832b7e0`**, androidtree `4da1f6b7ea932fdba6144c445e353b02ad57b85a`,600fileSHAgiữ. Chỉ assembleDebugoffline; không gán JVM/lint cũ thành lượt mới.
+- APK **`/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-main-20261025-3-f04a1080/app-debug.apk`** (dir0700/file0600), **24.032.246byte**, SHA256 **`ff179776d249daf9cb74cd6d4e502a937b2327a36f95047ebc56fccadfe3fa35`**.
+- **Giữ cả** `.scratch/apk-main-20261025-3-f04a1080/`: APK, source.tar,600filearchive,Gradlelog/meta; summary/SHA/aapt2/defaultflags đã commit044030d8. `status/apk-main-20261025-3.md` cây chính có bảng cờ pin-nhiệt/profile-prompt/nhớmaster+4hồsơ/Q6/observeTẮT. Chưa cài/adb.
+- APKcài/so chỉ lấy clean gitarchive; ownerincremental4455c5f8 khác QAaa6d11e2 ởKotlinCompose$stable trướcD8. Hai cleanbuild15d710d1byteequal đã ghim48d4e622; không cần counterfactualbuilds.
+
+## File tạm và quy tắc dọn
+
+**Lượt bàn giao không xóa gì, không add toàn bộ scratch vào Git.** Các thư mục có thể chứa fixtureDB/log/artifact cũ; phải giữ riêng tư, không coi tất cả là mãWIP hoặc publicevidence.
+
+| Đường dẫn | Giữ hay có thể dọn sau bàn giao |
+|---|---|
+| `.scratch/` ~4,9GB,345mục tại mốc kiểm | GIỮ hiện tại, nhất là APK/sourcearchive nêu trên, `apk-repro-15d710d1`, `android-unavailable-ui-3f764fa8`, evidence/log chưa sao bền. Các build/cache/rebuild tạm chỉ dọn khi lead đã nhận bản cần giữ và đối chiếu report/SHA. Không dọn cả thư mục hàng loạt. |
+| `.b/` ~14MB; `.t/` ~24KB; `.tmp/` ~1,2MB | Là output/basetemp test củaQA, không sourceWIP. Có thể dọn sau lead nhận handoff+log cần thiết; hiện GIỮ, không xóa trong lệnh này. |
+| `bench/results/apk-repro-15d710d1/`5file`*.diff` untracked | Đã kiểm lại5/5: giải nén bản`*.diff.gz` tracked khớp byte raw. Có thể xóa5raw sau lead xác nhận không cần; bản nén/SHA tracked phải giữ. Tên/hash đầy đủ trong inventory.json; hiện chưa xóa. |
+| `.scratch/q11-run5-analysis-owner-rebuild*`, `.scratch/q11-owner-tests*` | Tái dựng từ Git, có thể dọn sau giữ report/SHA; không chứa private mapping do checker chặn. Không cần chạy lại. |
+| `.scratch/soak4-runtime/firefox.pid` cũ | Chỉ là file mốc cũ, không chứng minh tiến trình hiện hành. Không dùng PID cũ để kill hay suy trạng thái máy. Không khởi động/dừng tiến trình của peer. |
+| `data/t570/*`, rawowner, private mapping, ledger, key | Không thuộc dọn củaQA; không sửa/xóa/copy sangGit/đọc thêm. Mọi GO cũ không có quyền chạy mới. |
+
+Trackedworktree sạch trước viết report bàn giao. Untracked chỉ4thưmụctạm trên và5rawdiff; không có code/test đang sửa chưa commit. Bản bàn giao/inventory này sẽ commit lên nhánhQA; `handoff/la-qa.md`/`status/la-qa.md` luôn ở cây chính, **lead tự commit**, QA không commitmain. Sau báo hash cuối: **DỪNG, không mở việc mới**.
+
+
+---
+
+# Lịch sử bàn giao trước khi chốt cuối
+
 # Bàn giao la-qa
 
 Cập nhật: 2026-10-22T22:44:33+07:00
@@ -1446,3 +1506,7 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 2026-10-25T18:43:33.738891+07:00 START Q11run5analysis aa6ce1eb+65e8d9c:độc lập raw42scored/20common+C04/p50p90paired/outputcachehint500phase/cost,kiểmSHA/rebuildcheckeroffline. KHÔNGmởmappingmù/KHÔNGgửiPOtrướckhóađiểm. KhôngAPI/GPU/ADB/key/mainedit.
 
 2026-10-25T18:48:02.406594+07:00 DONE Q11run5analysis aa6ce1eb+65e8d9c ĐẠT QAde5aeba7ae67d2e7d351480f656846577209222d,bench/Q11-RUN5-ANALYSIS-65e8d9c-REVIEW.md. Tínhrawđộc lập20commonBCH3286,0758/4340,4670vsB23536,4908/4060,9143ms;≤3500=13/20vs9/20,pairedmedian+181,3230/p90+678,2664ms.17matched(historyC05L02L03khác)median+247,6377;C04riêng4051,8716vs3838,2449. 50LLM/42scored6prelude2mồi,500phase/50×10completeđúng;B2output>240=0/25,max178,end_turn25/25;cache16/25cảhai,hint21/21. Ledger346,0315625/177rowsgồm127zero-final.21artifactSHA/raw8599ab58/Q8historicalkhớp/rebuildJSONCSVbyteequal/10ownerchecksQA chạyPASS0,926s/recompute0,15s/audit[]. 6/6trackedSHAgiữ. Khôngmởmappingmù/KHÔNGgửiPO,qualityUNASSESSED/TTSproxykhôngloaacceptance;khôngAPI/key/DB/GPU/ADB/maincommit. Mọicheckerđãexit,giữuntrackedcũ,chờlead/scorelockedhashmới.
+
+2026-10-25T18:56:05.301209+07:00 START chốt bàn giao cuối theo lead:khôngmởviệcmới;ràcommitpending/main-equivalence+artifacttạmgiữ/xóa,commitreportnhánhQA,khôngmaincommit/cleanup/runtime.
+
+2026-10-25T19:03:01.806617+07:00 START đúngviệccuốileadgiao thêm:Q11unblindb2917d7b/score37c1f237/mapbf1b7804. Quyềnmởnhãnlượt5theolead,kiểmGitartifactđãmở+scorekhóa/packetcommitment;tínhđộc lập khôngchấmlại/khôngsửanguồn. KhôngAPI/GPU/ADB/maincommit/việckhác. SauhashappendhandoffvàDỪNG.

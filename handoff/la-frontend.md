@@ -1,5 +1,151 @@
 # Bàn giao la-frontend
 
+## Bàn giao cuối trước giải tán team — 2026-10-25T19:04:01+07:00
+
+**DỪNG MỞ VIỆC MỚI.** Theo lead: owner sẽ làm 1:1 với lead sau Q11. Bản này thay mọi dòng “đang chờ gộp/đang chạy” cũ bên dưới nếu đã được chốt ở đây. Chỉ kiểm Git, metadata tệp và ghi điều phối; không chạy test/Gradle/CPU hog/GPU/adb/API, không commit/gộp main.
+
+### Trạng thái đóng phiên
+
+- Nhánh làm việc cuối: `la-android-o2-research`, HEAD `851b4febc38037501eed19fa2511b7bdb54a2947`, sạch. Worktree gốc `la-frontend` HEAD `14c41e590c37c5eccf525bd9d4113432faa48240`, sạch.
+- Snapshot main khi rà cuối: `ea986770ff9c7a29576fd3bb8ff1aaca1fcbdaaa`. Main đã có cherry-pick O2 và chuỗi Android; không suy trạng thái tích hợp bằng chỉ `merge-base --is-ancestor` với hash nhánh gốc.
+- Rà 52 worktree liên quan frontend và các ref lưu lịch sử ở bảng dưới: **0 thay đổi tracked, 0 mã nguồn/tài liệu WIP chưa commit**. Sáu worktree chỉ còn `.venv` symlink chưa track, không phải WIP và không commit môi trường vào Git. Không tạo commit rỗng.
+- Không có bài test/build bị ngắt cần chạy lại trong việc cuối/O2; không có tác vụ nặng được khởi động trong lượt đóng. Không dừng service/pane/tác vụ của agent khác.
+- File điều phối hiện tại sửa ở cây chính, để lead commit: `handoff/la-frontend.md`, `status/la-frontend.md`. Frontend không commit chúng lên main.
+
+### Việc vừa hoàn tất và trạng thái review
+
+| Việc / nhánh | Commit nguồn hoặc report | Review / tích hợp đã biết |
+|---|---|---|
+| O2 research `la-android-o2-research` | `851b4febc38037501eed19fa2511b7bdb54a2947` | QA `d77398d5f7984ba35aa36b8c4d509606b1c963df` ĐÚNG docs/SDK; main pick `b7f7df2395698350b3debe8d5c87e6b494ba9e2a`. Chỉ nghiên cứu, runtime UNVERIFIED. |
+| Chuỗi Android rebase `la-android-unavailable-rebase` | nguồn `69fe85c5834f8d8b2e8a230a77234dd71af1c06d`, report `917c9e4f9540cd5b6ee14cc059d6bef75724282c` | QA `640a37ee8992bc141c392910704ce4afb36b1980` ĐẠT source-only; main pick report `3a2c7a54b982f09a57dd1b0a19b91866eb35a646`. Cả7commit rebase có mapping -x vào main. Full487 JVM +3probe postREVOKE, lint0error9warning1info đã chốt; không chạy lại. |
+| UI unavailable gốc `la-android-memory-unavailable-ui` | `2e310d2aef893a2da7028b2eee994ae9f02a575b` + report `3f764fa8bb1c9965b6b4806b2f0eea8eee4fb5b0` | QA `ba1ec43ad05ab85480058466c925bda8b91b5097` ĐẠT source/JVM, khép P2 count20; thay bằng chuỗi rebase đã gộp, không pick gốc lần nữa. |
+| a11y `la-android-a11y` | nguồn `bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae`, report `01ea95387ab32f1da5fa43d53ce113bdb3c25d98` | Cả6commit có mapping -x main, report pick `77e9c1305cff28b0dc30693dac6f640dada67946`. Bằng chứng448JVM/lint offline đã chốt; không tự suy TalkBack/font200 trên A06 đạt. |
+| Review O1 `la-review-android-observe-o1` | `c79870f839c6c198de090155157ca5dc5fca979c`, candidate brain `df53f60fb00d0eb1fbb329d93ba458a0630f7532` | Frontend ĐẠT source/offline546JVM+8probe; report main `e69389466cc8558470cf9b9c7e8710465b66166c`, candidate main `28895d8a98c707a90e27ff2ec2edd119028be1f2`. O1 vẫn fixture-only/offdefault. |
+| Review PC pin/nhiệt `la-review-pin-report` | `ee616d31577d798b091892e2bead0dfb18079186` | Frontend ĐẠT offline207tools; candidate/report peer patch-equivalent main, report có mapping -x. Không suy pin/giờ từ tên/mtime. |
+| Review SQLite closing `la-review-sqlite-close` | `052f9f3673cb6f492bd16e484fc32c1e9d8e8ed0` | ĐẠT source/CPU799brain, candidate/report patch-equivalent main. Chỉ review thay la-brain, không sản phẩm mới. |
+| T5.84b TTL `la-test-app-waits` | `eae3b397` + `e73f9ba7`, HEAD `43fbda163fca2bddd580e1b4031f950eaa5df474` | QA `a02e50750f16bf7443a9a2d3fb044f90feef4338` khép mutation; cả6commit có mapping -x main. Không còn P2 TTL frontend chờ sửa. |
+| Waits lô1/lô2/lô3 | `8b11e590cd817d75c49e080145e51fbba7e4112c` / `4062300e0eed63284ad325b07576e1475b7c2707` / review `a8415fd9955341b21326de64323249f4d8e06395` | Các HEAD có mapping -x main; lô1 brain ĐẠT `55c32d3c150d7593321bb9383efed988c3b15641`, lô3 frontend ĐẠT. Số lượt thường/tải ở bằng chứng cũ, không chạy lại khi đóng phiên. |
+| Giá/run_paths T5.70 `la-brain-t570-price-paths` | `b75796c1d103834257bf611fa85d2f68a6ecf24e` | QA ĐẠT `80fa0b99c301472c9c343e22ea674f4b7de2a155`, main đã pick `6719d5f2` từ00:57 theo handoff. Worktree tác giả sạch; không chạm nhánh reviewer cùng hash. |
+
+### Nhánh/patch chưa có bản tương đương hoặc đã bị thay thế — KHÔNG tự gộp
+
+1. `la-frontend-nguon`: HEAD `e64a3087487753597f46baa3bad19a6e79afd4e2`; `git cherry main` còn hai dấu `+`: `a0a206db3d5670c163cdb612afe8a8bcaec2488d` (ô Nguồn chưa rõ loại nguồn) và `e64a3087487753597f46baa3bad19a6e79afd4e2` (docs điều tra con trỏ G2 bù). Review riêng chưa có hash chốt trong handoff; lead từng giữ quyết định con trỏ. Giữ ref/worktree, chưa gộp thêm; dấu+ chỉ cho biết không có patch-id giống hệt, không tự chứng minh hành vi còn thiếu ở main mới.
+2. `la-test-observe-waits`: `f547cfbb830312e8797b1b382503435fcb7dfb73` + `a16142f83374593438b10acc170fe5361ef402ca` là WIP cũ trên nền trước hotfix import, đã được thay bằng lô1 `32ce3690`/`b056a162`/`8b11e590` đã review và gộp. Không pick hoặc dùng PYTHONPATH workaround từ nhánh cũ.
+3. `la-frontend-g2-co` `8dd394dddebfec1e36c72caf5a56e1860f369843`: bản cờ cũ, đã có bản rebase `db223b3` trên `la-frontend-g2-co2` và lead báo gộp. **Không dùng nhánh cũ bật observe/memory lại.**
+4. `la-frontend-t5.57` còn patch+ `5c8431c5` nhưng status đã ghi bản pick `1e9973d`; `la-frontend-t5.74` còn patch+ `f7d38664` nhưng status ghi squash `67b9cc0`; `la-frontend-t5.86` `bdd3ffe0e871bc7f1d6e1fe755dc5284cfa64943` là WIP đã thay bằng `2f9b792`/86b/86c. Giữ lịch sử, không coi dấu+ là việc sản phẩm mới.
+5. `la-android`, `la-android-a3-ui`, `la-android-a3-noi` là lịch sử A1/A2/A3 trước các lần port/cherry-pick main. Còn patch+ không có mapping trực tiếp; chưa rà tương đương từng patch trong lượt đóng này. Không pick cả nhánh vì có cấu hình/hành vi cũ. Các nhánh A3/A4 ứng viên/main-int và rebase mới trong bảng đã có mapping -x; giữ nguồn cũ làm bằng chứng.
+6. `la-android-memory-unavailable-ui` gốc có patch-id khác do giải xung đột a11y; **dùng chuỗi rebase đã QA/gộp**, không pick `15d710d1`/`2e310d2a` gốc lần nữa. Core/controller/UI/count20 đã khép ở rebase.
+
+### Việc dở / giới hạn bàn giao
+
+- Không có việc triển khai đang dở hay WIP mới. Không tiếp tục census wait các lô mới, không triển khai O2, không tự gộp/đổi cờ/cài app.
+- O2 runtime vẫn `SourceProofOrigin.UNVERIFIED`; 12hazard không có CLEAR tổng quát và4nhóm chỉ có tín hiệu từng phần. Chưa có adapter tin cậy cho nguồn ảnh thật; không dùng nghiên cứu/docs/SDK làm chứng nhận adapter.
+- A06/Compose-render/TalkBack/font200/vùng chạm/FLAG_SECURE-recents/FSAndroid của a11y và UI unavailable chưa được frontend nghiệm thu runtime; bằng chứng JVM/archive không thay các mục đó. Lead/owner làm tiếp 1:1 nếu giao, không có GO thiết bị/API mới từ handoff này.
+- Các dòng lịch sử “đang chạy ở /tmp/đợi review” phía sau đã được mục chốt này thay thế. Không khôi phục grant/PID/token/slot cũ.
+
+### Tệp tạm và artifact: giữ gì, có thể xoá gì
+
+**Giữ trên đĩa** các root sau (đã kiểm còn tồn tại bằng metadata; SHA dưới đây lấy từ bằng chứng đã chốt, không hash lại/build lại lượt đóng):
+
+| Root trong worktree | Nội dung cần giữ |
+|---|---|
+| `.worktrees/la-android-unavailable-rebase/android/build/validation-unavailable-rebase-69fe85c5-20261025/` | `source.tar`, archive, APK, full/QA logs, JSON, JUnit trước/sau REVOKE. APK `archive/android/app/build/outputs/apk/debug/app-debug.apk`, SHA256 `31b919bf94fb303c9857243e9be662195118aa803677aa19ee85843702eb497f`,23983094byte. Đây là rebase bằng chứng, không tự thay APK main v3 lead đang giữ. |
+| `.worktrees/la-android-memory-unavailable-ui/android/build/validation-unavailable-2e310d2a-20261025-1706/` | Archive476JVM,3probeQA c64,APK SHA256 `537993545aaa0b69b6f8a4f0a95971065390a78911df475636b4a27dea8e2c8f`,23950267byte; nguồn UI gốc để so rebase. |
+| `.worktrees/la-review-android-observe-o1/android/build/validation-o1-df53f60f-20261025/` | Archive546JVM+8probe,logs/APK SHA256 `58349457f04aeaa91c6409e2eb169e75df43c0676d8b994631faff7c1954f17e`,23966651byte. Chỉ source/offline. |
+| Các file tracked `android/evidence/`, `android/tools/reviews/`, `bench/*REVIEW*`, docs/spec O2 trên các commit đã ghim | Giữ bằng chứng/copy/vector/report/SHA; không dọn cùng cache build. |
+| APK lịch sử `.worktrees/la-android-cap-audio/android/app/build/outputs/apk/debug/app-debug.apk` và bản ICU ở `la-android-cap-icu-fix` | Còn tồn tại,23504273byte mỗi file. APK54a74b09 cũ có lỗi ICU đã sửa; giữ cho provenance, **không cài lại** làm APK hiện tại. Các APK A3/A4 lịch sử còn ở từng `android/app/build/outputs/apk/debug/` cũng không phải ứng viên mới. |
+
+**Có thể dọn sau khi lead lưu/không cần artifact; lượt này KHÔNG xoá gì:**
+
+- Sáu symlink `.venv` chưa track tại `la-frontend-g2-co2`, `la-frontend-nguon`, `la-frontend-t5.86b`, `la-frontend-t5.86c`, `la-frontend-usb-stt`, `la-frontend-usb-stt2`. Đã kiểm tất cả là symlink. Ba link nguon/86b/86c dùng đích tương đối `../../.venv`; ba link còn lại trỏ tuyệt đối `.venv` cây chính. Chỉ bỏ bản thân link khi dọn; không đụng môi trường `.venv` dùng chung.
+- `/tmp/la-frontend-final-inventory-20261025.json` là bản kiểm kê trung gian của lượt này; thông tin cần thiết đã chép vào handoff. Có thể xoá sau khi lead đọc; không phải bằng chứng test/runtime.
+- Các `/tmp/la-frontend-*` cũ ghi ở nhật ký không còn thấy ở thời điểm rà (hiện chỉ còn inventory JSON trên); không báo là artifact còn tồn tại, không dùng log/APK cũ để khẳng định chạy lại.
+- Các `android/build`, `android/app/build`, `.gradle` cache/sản phẩm sinh lại khác chỉ dọn sau khi tách các root/APK cần giữ trên; không xoá worktree/ref hoặc file của peer trong lượt bàn giao. `la-android-voice*` và nhánh reviewer là của peer, không nhận quyền dọn/commit.
+
+### Bảng ghim toàn bộ ref liên quan
+
+`worktree` dưới đây nằm tại `/home/duckcy/work/live-assistant/.worktrees/<nhánh>`; `chỉ ref` không có worktree được rà. Hash gốc có thể không là ancestor main vì dùng cherry-pick/rebase; trạng thái tích hợp ghi theo mapping -x hoặc kiểm patch nêu trên. Không lấy bảng này làm danh sách để pick lại.
+
+| Nhánh | HEAD đầy đủ | Nơi lưu | Trạng thái |
+|---|---|---|---|
+| `la-android` | `5a031a9be67f4449bdd00fbaa9eb949a385353bc` | worktree | Lịch sử A1/A2; chưa đối chiếu patch sau port; KHÔNG pick thẳng. |
+| `la-android-a11y` | `01ea95387ab32f1da5fa43d53ce113bdb3c25d98` | worktree | HEAD đã pick main `77e9c130`; giữ nhánh bằng chứng. |
+| `la-android-a3-cand` | `2b40693533e6c082ae37b0ab51e865bfaedd4286` | worktree | HEAD đã pick main `b723b517`; giữ nhánh bằng chứng. |
+| `la-android-a3-cap` | `8cb77945a1f95fbdf266c88d22b135460eb006bd` | worktree | HEAD đã pick main `dbdf2c68`; giữ nhánh bằng chứng. |
+| `la-android-a3-cap-chutam` | `4110ed7d51e534da7ee46cd320699afa558d50e9` | worktree | HEAD đã pick main `9f269d7d`; giữ nhánh bằng chứng. |
+| `la-android-a3-key` | `5091f25b53263af77a818b065fce6a1a5de657fc` | worktree | HEAD đã pick main `7f2432b8`; giữ nhánh bằng chứng. |
+| `la-android-a3-noi` | `0c780cebab1c622040d6cb6a0d49a2e32d7311c6` | worktree | Lịch sử A3 trước main; đã có bản port; KHÔNG pick thẳng. |
+| `la-android-a3-sua` | `bafdefc2b72f634f6bbbaebda6c71606a8e23c54` | worktree | HEAD đã pick main `fe6e060a`; giữ nhánh bằng chứng. |
+| `la-android-a3-sua-main` | `4eade5295962b03fb3042af3dcea214dc8dd3942` | worktree | HEAD đã pick main `161d4174`; giữ nhánh bằng chứng. |
+| `la-android-a3-ui` | `abba1e4dcfa2881ae953460dc34a9df2c79d0d5a` | worktree | Lịch sử A3 trước main; đã có bản port; KHÔNG pick thẳng. |
+| `la-android-a4-moc` | `dba1bcc80363229ad98e3a6d460286dd784e6ede` | worktree | HEAD đã pick main `9f615333`; giữ nhánh bằng chứng. |
+| `la-android-a4-runbook` | `8cb6eb1a046495ac7d14906d15ba52211e3f4218` | worktree | HEAD đã pick main `7a1af8b5`; giữ nhánh bằng chứng. |
+| `la-android-a4-runbook-l63` | `e00e467b25333b51f6b79c4b812c18c1d959648a` | worktree | HEAD đã pick main `4a62a2b5`; giữ nhánh bằng chứng. |
+| `la-android-a4-ungvien` | `96a45e26bac4a35fa7b5851311b696d71362809e` | worktree | HEAD đã pick main `ac9c1bdc`; giữ nhánh bằng chứng. |
+| `la-android-a4-ws` | `997188ae529df90a45f6d383bb765831b74acdcb` | worktree | HEAD đã pick main `54747a85`; giữ nhánh bằng chứng. |
+| `la-android-a4-xemanh` | `6707291e508e8f84847d72d7365bd5f86c97239e` | worktree | HEAD đã pick main `c9bf2861`; giữ nhánh bằng chứng. |
+| `la-android-a4-xuat-log` | `4c693cdd1a12b814cab8eaf2dd1094ed6e7cfcc8` | worktree | HEAD đã pick main `52c4eb8a`; giữ nhánh bằng chứng. |
+| `la-android-a5-profile-prompt` | `257526db447cdda434011720cfd1e525afdb534f` | worktree | HEAD đã pick main `ae90d1bc`; giữ nhánh bằng chứng. |
+| `la-android-a5-settings` | `adffde737d7adebc530cd86846a783ba05b39845` | worktree | HEAD đã pick main `ba0c4fe6`; giữ nhánh bằng chứng. |
+| `la-android-battery-log` | `8503a4cf0184b8ca9d967172c99931f6f6724c50` | worktree | HEAD đã pick main `923ae99e`; giữ nhánh bằng chứng. |
+| `la-android-cap-audio` | `6033e62b172d58d335ab6353488256f21463f962` | worktree | HEAD đã pick main `ee95f4c3`; giữ nhánh bằng chứng. |
+| `la-android-cap-ghi-am-l63` | `a3986ef5823dfa2105453d04a7e926c2e22c6b82` | worktree | HEAD đã pick main `8d9b5a9c`; giữ nhánh bằng chứng. |
+| `la-android-cap-icu-fix` | `b600837102278eb246f1e5d410f8400440573602` | worktree | HEAD đã pick main `65217555`; giữ nhánh bằng chứng. |
+| `la-android-cap-lydo` | `6f08bc8c1c17c07115b878c4fd8a8cecb21458ae` | worktree | HEAD đã pick main `3d886009`; giữ nhánh bằng chứng. |
+| `la-android-main-a4` | `956f9333c7bcae888b5f587dc928c3facce99670` | worktree | HEAD đã pick main `c9bf2861`; giữ nhánh bằng chứng. |
+| `la-android-main-int` | `199b48a3599860e808d3e51af9785063cdb3a59c` | worktree | HEAD đã pick main `dbdf2c68`; giữ nhánh bằng chứng. |
+| `la-android-memory-manual` | `1a5cfc3123058375b90047ce135fdda89a3803e6` | worktree | HEAD đã pick main `f020519d`; giữ nhánh bằng chứng. |
+| `la-android-memory-ui` | `1a3ee9763ddae759f34082647b589be7e4fc9782` | worktree | HEAD đã pick main `dc4b6ac2`; giữ nhánh bằng chứng. |
+| `la-android-memory-unavailable-ui` | `3f764fa8bb1c9965b6b4806b2f0eea8eee4fb5b0` | worktree | Đã thay bằng rebase 917c9e4f, cả chuỗi rebase đã pick main; không pick gốc. |
+| `la-android-memory-unsafe-tests` | `eed937a964c7d2aa2b7f96a901ee6c3114936d89` | worktree | Patch tương đương đã vào main qua chuỗi rebase 917c9e4f. |
+| `la-android-o2-research` | `851b4febc38037501eed19fa2511b7bdb54a2947` | worktree | HEAD đã pick main `b7f7df23`; giữ nhánh bằng chứng. |
+| `la-android-pin-time` | `8b503a1619440367514d0fb688d9352de2f6b612` | worktree | HEAD đã pick main `f941b9f7`; giữ nhánh bằng chứng. |
+| `la-android-r8-kiemke` | `49b7c02d08d617903c9c0a912ce9cb7b897b19a9` | worktree | HEAD đã pick main `871031cb`; giữ nhánh bằng chứng. |
+| `la-android-unavailable-rebase` | `917c9e4f9540cd5b6ee14cc059d6bef75724282c` | worktree | HEAD đã pick main `3a2c7a54`; giữ nhánh bằng chứng. |
+| `la-brain-t570-price-paths` | `b75796c1d103834257bf611fa85d2f68a6ecf24e` | worktree | Giá/run_paths đã pick 6719d5f2; QA80fa0b99 ĐẠT, lane khép. |
+| `la-frontend` | `14c41e590c37c5eccf525bd9d4113432faa48240` | worktree | HEAD đã pick main `2d295aa5`; giữ nhánh bằng chứng. |
+| `la-frontend-a3-go` | `7ada414dd7bf6c8267a366d1e6446b1bfbc2ef0a` | worktree | HEAD đã pick main `e9a887c9`; giữ nhánh bằng chứng. |
+| `la-frontend-g2-aux` | `c7501d0193b82bddda64322c65cdf8c3dfd58a59` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-g2-batch` | `9caaf6124cd518dec3a763171d4f43971da9b6b7` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-g2-chep` | `6aa700c5b1ceb679e027fdf0581b8dfe8c1dee6d` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-g2-co` | `8dd394dddebfec1e36c72caf5a56e1860f369843` | chỉ ref | Cờ cũ đã thay bằng db223b3/la-frontend-g2-co2; không bật/pick lại. |
+| `la-frontend-g2-co2` | `1b256f1491b95ca74757997f01371a0cb713c02a` | worktree; .venv symlink chưa track | HEAD đã pick main `55213a65`; giữ nhánh bằng chứng. |
+| `la-frontend-nguon` | `e64a3087487753597f46baa3bad19a6e79afd4e2` | worktree; .venv symlink chưa track | 2 patch chưa tìm bản tương đương; giữ để lead quyết định, review riêng chưa chốt. |
+| `la-frontend-t4.39` | `da6e5acad7cc1c6edf5b8dab90a8d0fdcd7f4a5f` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t488-ghep` | `f368bb4048f71d6a64713a4510ec264db906c0dc` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.50` | `b9320aeef77ad10294844b2f7b86fcd4099c25f6` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.57` | `6b504a0e2e2c536433ae45f7161f4ea997d212c4` | chỉ ref | Patch 5c8431c đã có bản 1e9973d theo status; không pick lại. |
+| `la-frontend-t5.74` | `fe2ce755a6c20aacecff5cfa883682d84add8ba8` | chỉ ref | Patch f7d3866 đã gộp kiểu squash 67b9cc0 theo status; giữ lịch sử. |
+| `la-frontend-t5.76` | `f5027f1c7429bc11373e97b0ae58b526754f0451` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.76-r` | `bbc968723a5ad9c6852b6c06c1add21e3749c1f8` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.78` | `336528e186162f865ce32ec7c760e0c0b24e3592` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.83` | `93bcd1467e4e350b37cab0ce320ca99d4e46cff8` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.83b` | `b83633cc1749cc8175e612bdeaf7a96881b96a36` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.83c` | `c7f34d2e845e15e21de7a4f6968436a5b92b8f0a` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-frontend-t5.86` | `bdd3ffe0e871bc7f1d6e1fe755dc5284cfa64943` | chỉ ref | WIP bdd3ffe đã thay bằng 2f9b792 và nhánh86b/86c; không pick lại. |
+| `la-frontend-t5.86b` | `2d89e0d3ed26072bc8b9a2ec67bff996739c7112` | worktree; .venv symlink chưa track | HEAD đã pick main `584bf16d`; giữ nhánh bằng chứng. |
+| `la-frontend-t5.86c` | `b6b85b523696d4e28aa0e28277d302d5ef7405ac` | worktree; .venv symlink chưa track | HEAD đã pick main `38c2010e`; giữ nhánh bằng chứng. |
+| `la-frontend-usb-stt` | `31a0869aaed18abbd90667d41d97e3c036b0920a` | worktree; .venv symlink chưa track | HEAD đã pick main `cbd44c8c`; giữ nhánh bằng chứng. |
+| `la-frontend-usb-stt2` | `a3f807e808f8721e2df729e0978c2ffd4396591c` | worktree; .venv symlink chưa track | HEAD đã pick main `770bfd6d`; giữ nhánh bằng chứng. |
+| `la-post-g2` | `1fcb1911f080ba5fb759af0201977ad0a6ccd07f` | chỉ ref | Không còn patch + theo git cherry main; giữ lịch sử. |
+| `la-review-android-observe-o1` | `c79870f839c6c198de090155157ca5dc5fca979c` | worktree | HEAD đã pick main `e6938946`; giữ nhánh bằng chứng. |
+| `la-review-brain-t584c` | `9ab12ccd6659e5af3cef40f8ffea83cb7dd0bba9` | worktree | HEAD đã pick main `0d94c994`; giữ nhánh bằng chứng. |
+| `la-review-brain-waits-lot3` | `a8415fd9955341b21326de64323249f4d8e06395` | worktree | HEAD đã pick main `226dd00c`; giữ nhánh bằng chứng. |
+| `la-review-pin-report` | `ee616d31577d798b091892e2bead0dfb18079186` | worktree | HEAD đã pick main `bbf9e2c1`; giữ nhánh bằng chứng. |
+| `la-review-sqlite-close` | `052f9f3673cb6f492bd16e484fc32c1e9d8e8ed0` | worktree | HEAD đã pick main `3a3d1fb4`; giữ nhánh bằng chứng. |
+| `la-test-app-waits` | `43fbda163fca2bddd580e1b4031f950eaa5df474` | worktree | HEAD đã pick main `fcbbf35d`; giữ nhánh bằng chứng. |
+| `la-test-brain-waits-lot2` | `4062300e0eed63284ad325b07576e1475b7c2707` | worktree | HEAD đã pick main `fc46c0d5`; giữ nhánh bằng chứng. |
+| `la-test-brain-waits-main` | `8b11e590cd817d75c49e080145e51fbba7e4112c` | worktree | HEAD đã pick main `e0d76c99`; giữ nhánh bằng chứng. |
+| `la-test-observe-waits` | `a16142f83374593438b10acc170fe5361ef402ca` | worktree | WIP cũ đã thay bằng lô1 32ce3690/b056a162/8b11e590; không pick lại. |
+
+### Lệnh kiểm nhẹ / bước tiếp theo
+
+Không có test cần chạy để đóng việc. Khi cần đối chiếu: `git status --short --branch` tại đúng worktree; `git cherry main <nhánh>` phân biệt patch-id; đọc trailer `cherry picked from commit` của main để nối hash gốc và bản pick. Test/build cũ có lệnh trong các README evidence đã ghim, **không chạy lại chỉ vì bàn giao**.
+
+Frontend đã dừng mở việc mới. Lead giữ quyền commit điều phối, gộp/dọn ref/worktree và quyết định tiếp các mục legacy; không tự chuyển quyền này thành GO runtime.
+
+## Nhật ký trước bàn giao cuối (giữ để tra lịch sử)
+
 Cập nhật: 2026-10-23 15:12:26 +0700 (kiro-cli). la-lead ở pane w3:p8, tên `la-lead`; gửi tin: `herdr agent prompt la-lead|la-qa|la-brain|la-po "…"`.
 
 ## Mới nhất (2026-10-23 23:44:14 +0700) — Android, máy A06 đã rút, KHÔNG adb/API/GPU qua đêm (lead 23:32)

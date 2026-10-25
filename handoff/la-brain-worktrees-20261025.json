@@ -1,6 +1,7 @@
 {
-  "scope": "Tên worktree la-brain*, chỉ trạng thái Git; không đọc nội dung private/âm/key, không phân loại ancestry thành chưa ghép vì lead cherry-pick",
-  "main_at_check": "9af1c41570d7776cd0ad93aa86024cb1a3f5f621",
+  "captured_at": "2026-10-25T19:02:38.902032+07:00",
+  "scope": "Tên worktree la-brain*, trạng thái Git; không đọc nội dung private/âm/key; ancestry không chứng minh chưa gộp vì lead cherry-pick",
+  "main_at_check": "ea986770ff9c7a29576fd3bb8ff1aaca1fcbdaaa",
   "worktrees": [
     {
       "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
@@ -182,7 +183,7 @@
     {
       "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-run5-report",
       "branch": "refs/heads/la-brain-q11-run5-report",
-      "head": "29ca5aec3db0ba9f395404b2c8a73c9613761d61",
+      "head": "b2917d7b46a5a0c83d7e84fb29267a2b31b4b689",
       "tracked_changes": [],
       "untracked": [
         ".scratch/"
@@ -246,11 +247,9 @@
     },
     {
       "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-ee7241e",
-      "branch": "DETACHED",
-      "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
-      "tracked_changes": [
-        " M android/app/src/test/java/vn/live/assistant/brain/StreamLifecycleRegressionTest.kt"
-      ],
+      "branch": "refs/heads/la-brain-archive-ee7241e-wip",
+      "head": "7e8dcea33ef082457f1b8d16afe9dafd125e4426",
+      "tracked_changes": [],
       "untracked": []
     },
     {
@@ -421,10 +420,8 @@
     {
       "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-runtime-timers",
       "branch": "refs/heads/la-brain-runtime-timers",
-      "head": "0d42ef3ec1176c7d9492eeed4019d8f28fc604e3",
-      "tracked_changes": [
-        " M server/brain/test_runtime.py"
-      ],
+      "head": "d575d67b78d978a7602cd343a3194ff5a74ee82e",
+      "tracked_changes": [],
       "untracked": []
     },
     {
