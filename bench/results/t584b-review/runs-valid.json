@@ -1,0 +1,81 @@
+{
+  "revision": "79f94e4d11a7aabbc74cdce749f45ac7dbde57f1",
+  "runs": [
+    {
+      "name": "normal-valid",
+      "load": [],
+      "cpus": null,
+      "exit_code": 0,
+      "elapsed_s": 104.48068390400294,
+      "pid": 2096389,
+      "argv": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t584b-review/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "tests/pytest.ini",
+        "--rootdir=.",
+        "-rf",
+        "server/app/tests",
+        "tests",
+        "--basetemp=/tmp/laqa-t584b-79f94e4/tests/.pytest-tmp/qa-normal-valid",
+        "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584b-review/normal-valid.xml"
+      ],
+      "reaped": []
+    },
+    {
+      "name": "loaded-valid",
+      "load": [
+        {
+          "pid": 2100656,
+          "cpu_s": 122.84,
+          "alive_at_suite_exit": true
+        },
+        {
+          "pid": 2100657,
+          "cpu_s": 121.81,
+          "alive_at_suite_exit": true
+        }
+      ],
+      "cpus": [
+        0,
+        1
+      ],
+      "exit_code": 0,
+      "elapsed_s": 131.88655169100093,
+      "pid": 2100660,
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1",
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t584b-review/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "tests/pytest.ini",
+        "--rootdir=.",
+        "-rf",
+        "server/app/tests",
+        "tests",
+        "--basetemp=/tmp/laqa-t584b-79f94e4/tests/.pytest-tmp/qa-loaded-valid",
+        "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584b-review/loaded-valid.xml"
+      ],
+      "reaped": [
+        {
+          "pid": 2100656,
+          "exit_code": -15,
+          "reaped": true
+        },
+        {
+          "pid": 2100657,
+          "exit_code": -15,
+          "reaped": true
+        }
+      ]
+    }
+  ]
+}

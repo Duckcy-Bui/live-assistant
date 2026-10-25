@@ -1,0 +1,29 @@
+{
+  "revision": "79f94e4d11a7aabbc74cdce749f45ac7dbde57f1",
+  "runs": [
+    {
+      "name": "normal",
+      "load": [],
+      "cpus": null,
+      "exit_code": 1,
+      "elapsed_s": 57.584670306998305,
+      "pid": 2091761,
+      "argv": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t584b-review/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "tests/pytest.ini",
+        "--rootdir=.",
+        "-rf",
+        "server/app/tests",
+        "tests",
+        "--basetemp=/tmp/laqa-t584b-79f94e4/tests/.pytest-tmp/qa-normal",
+        "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584b-review/normal.xml"
+      ],
+      "reaped": []
+    }
+  ]
+}

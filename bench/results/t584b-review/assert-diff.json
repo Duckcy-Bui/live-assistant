@@ -1,0 +1,101 @@
+{
+  "base": "8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e",
+  "candidate": "79f94e4d11a7aabbc74cdce749f45ac7dbde57f1",
+  "files": [
+    "server/app/tests/conftest.py",
+    "server/app/tests/test_brain_that.py",
+    "server/app/tests/test_card_mark.py",
+    "server/app/tests/test_frame_fresh.py",
+    "server/app/tests/test_inhibit.py",
+    "server/app/tests/test_mic_level.py",
+    "server/app/tests/test_observe.py",
+    "server/app/tests/test_observe_candidate.py",
+    "server/app/tests/test_settings.py",
+    "server/app/tests/test_tts_preview.py",
+    "server/app/tests/test_turn_log.py",
+    "server/app/tests/test_turn_log_qa.py",
+    "server/app/tests/test_ws.py",
+    "server/app/tests/waits.py",
+    "tests/T5.84b-WAITS.md",
+    "tests/integration/test_app_brain.py",
+    "tests/integration/test_brain_budget.py",
+    "tests/integration/test_brain_drain.py",
+    "tests/test_control_attacks.py",
+    "tests/test_g2_fixtures.py",
+    "tests/test_live_selftest.py",
+    "tests/test_observe_acceptance.py",
+    "tests/test_offline_guard.py",
+    "tests/test_soak_harness.py",
+    "tests/test_voice_command_attacks.py",
+    "tests/tools/run_t584b.py"
+  ],
+  "assert_counts": [
+    834,
+    840
+  ],
+  "test_def_counts": [
+    215,
+    215
+  ],
+  "changes": [
+    {
+      "file": "server/app/tests/conftest.py",
+      "function": "run_server",
+      "removed": [
+        "time.monotonic() < deadline"
+      ],
+      "added": [
+        "ready.wait(WAIT_S)",
+        "not th.is_alive()"
+      ]
+    },
+    {
+      "file": "server/app/tests/test_tts_preview.py",
+      "function": "test_dung_phien_hoac_tach_ket_noi_luc_dang_phat_mau_thi_khong_con_goi_am.t",
+      "removed": [],
+      "added": [
+        "not task.done()"
+      ]
+    },
+    {
+      "file": "server/app/tests/test_tts_preview.py",
+      "function": "test_gioi_han_tan_suat_va_cac_ma_loi.t",
+      "removed": [],
+      "added": [
+        "s.voice.PREVIEW_MIN_INTERVAL_S == 3.0"
+      ]
+    },
+    {
+      "file": "server/app/tests/test_ws.py",
+      "function": "test_l26_brain_xin_khung_luc_soan_va_unchanged_lam_moi_xac_nhan.t",
+      "removed": [
+        "await loop.run_in_executor(None, fut.result, 3) is None"
+      ],
+      "added": [
+        "await loop.run_in_executor(None, fut.result, WAIT_S) is None"
+      ]
+    },
+    {
+      "file": "tests/test_live_selftest.py",
+      "function": "test_ws_reader_records_cost_after_done_and_during_stop_without_real_network.scenario",
+      "removed": [
+        "(await asyncio.wait_for(connection.inbox.get(), 1))['type'] == 'assistant_done'"
+      ],
+      "added": [
+        "(await asyncio.wait_for(connection.inbox.get(), WAIT_S))['type'] == 'assistant_done'"
+      ]
+    },
+    {
+      "file": "tests/tools/run_t584b.py",
+      "function": "main",
+      "removed": [],
+      "added": [
+        "reader.poll(30)",
+        "not worker.is_alive()",
+        "len(load) == 2 and all((x.get('cpu_seconds', 0) > 0.2 and x.get('exitcode') == 0 for x in load))"
+      ]
+    }
+  ],
+  "scope_only_tests": true,
+  "warning": "preserved assert text does not prove preserved temporal semantics; see TTL mutation"
+}
