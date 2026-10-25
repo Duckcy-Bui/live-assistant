@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-25T17:16:51.411144+07:00",
+  "load_after": [
+    3.697265625,
+    4.044921875,
+    2.76708984375
+  ],
+  "counts": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_368_sha_unchanged": true,
+  "qa_probe_source_unchanged": true,
+  "p2_count_closed": true,
+  "device_runtime": "UNRUN",
+  "no_adb_api_gpu_hog": true
+}

@@ -1,0 +1,14 @@
+{
+  "unchanged_base_core": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": true,
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": true,
+    "android/app/src/main/AndroidManifest.xml": true,
+    "android/app/build.gradle.kts": true
+  },
+  "unavailable_row_body_has_only_generic_copy_and_delete": true,
+  "qa_c64_probe_byte_equal": true,
+  "copy_po_commit": "0e830b88cb42772fe2c5b409528f33e091a90df0",
+  "source_static_not_device": true,
+  "unavailable_row_checked_for_actual_dot_content_literal": true
+}

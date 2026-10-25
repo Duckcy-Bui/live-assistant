@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-25T17:15:48.422071+07:00",
+  "load_after": [
+    4.423828125,
+    4.33154296875,
+    2.76513671875
+  ],
+  "jvm": {
+    "tests": 476,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "apk_sha256": "537993545aaa0b69b6f8a4f0a95971065390a78911df475636b4a27dea8e2c8f",
+  "apk_size": 23950267,
+  "artifact": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/android-unavailable-ui-3f764fa8/archive/android/app/build/outputs/apk/debug/app-debug.apk"
+}
