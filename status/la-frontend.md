@@ -404,3 +404,5 @@
 - 2026-10-25T12:05:07+07:00 — T6.5a nhận QA61d0ad2 ĐẠT source/archive322JVM+5Python/lint0error, APK e982d4d7 khớp; T6.2c đang chốt21unit và build archive, không adb/API/GPU.
 
 - 2026-10-25T12:10:41+07:00 — T6.2c XONG nguồn/offline: HEAD8503a4cf0184b8ca9d967172c99931f6f6724c50, nhánh la-android-battery-log từ8993ec13; archive sạch clean assemble/JVM/lint PASS1m17s;331unit/0 (21mới),lint0error9warning, APK0dea2921…3468b8777. Mặc định tắt/cờ pin riêng/files0600/max2h/dọn>7ngày; không adb/API/GPU/runtime. Giữ nền theo lead; ICUb6008371 do lead ghép.
+
+- 2026-10-25T12:12:21+07:00 — BẮT ĐẦU T6.5b trên la-android-a5-profile-prompt từ24739b6c: nối prompt hồ sơ sau cờ tắt mặc định; test byte với loader PC cho4hồsơ, Chung/off giữ byte hiện tại. KhôngAPI/adb/cài.

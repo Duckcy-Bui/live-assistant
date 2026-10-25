@@ -523,3 +523,5 @@
 - 2026-10-25T11:59:34+07:00 — T5.82 GPUphaseVieNeu23xong/processoff,Whisper23đangchạysession85677/GO11:54;pendingP2FIFO833e84csauT5.82theolead,probece8b5d3a.
 
 - 2026-10-25T12:06:36+07:00 — XONG T5.82report6398bb03/19CPUPASS+GPU23TTS23ASR,CLEAN11:59:45trảslot;P2FIFO sửa riêng25669381/56CPU+3QAprobePASS,đãgửiQA,CHỜreview. Khôngadbthật/runtimecollector/API/GPUcòngiữ.
+
+- 2026-10-25T12:11:50+07:00 — XONG T5.83 `931dd067`: 5 CPU fake PASS, xác nhận warmup sản phẩm có sẵn/startup+restart; không GPU/runtime. Đã báo lead. QA `f2e1feda` khép P2 T6.2b `25669381`/59PASS; chờ route mới.
