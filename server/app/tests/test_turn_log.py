@@ -7,13 +7,14 @@ import stat
 from server.app.fakes import fake_factories
 from server.app.session import AppSession
 from server.app.turn_log import TurnLog, turn_record
+from .waits import Messages
 
 CAU_HOI = "câu hỏi bí mật số 9"
 
 
 class ConnGia:
     def __init__(self):
-        self.gui = []
+        self.gui = Messages()
 
     def send_json(self, m):
         self.gui.append(m)
@@ -32,12 +33,8 @@ def _phien(tmp_path):
 
 async def _mot_luot(s, cau=CAU_HOI):
     await s.brain.on_client({"type": "text_in", "text": cau})
-    for _ in range(300):
-        loai = [m.get("type") for m in s.conn.gui]
-        if "assistant_done" in loai and sum(1 for m in s.conn.gui if m.get("type") == "cost") >= 2:
-            return
-        await asyncio.sleep(0.01)
-    raise AssertionError(f"chưa xong lượt: {loai}")
+    await s.conn.gui.until(lambda: any(m.get("type") == "assistant_done" for m in s.conn.gui)
+                           and sum(m.get("type") == "cost" for m in s.conn.gui) >= 2)
 
 
 def _dong(s):

@@ -1,5 +1,6 @@
 """T5.86 phần app (brain.md mục 8, websocket.md 4.14): Frame.observe mang candidate_ref + candidate_change_bp +
 candidate_tile_max_bp; sai dạng → cả ba None, giữ metadata khác; frame_meta req_id 0 đi trước khung tự gửi. Không cổng."""
+from server.app.tests.waits import WAIT_S
 import asyncio
 
 from server.app import protocol as P
@@ -64,7 +65,7 @@ def test_bat_ky_frame_in_nao_cung_xoa_cho_cho_va_doi_ket_noi_cung_xoa():
 
     async def t():
         s.on_frame_meta({"type": "frame_meta", "req_id": 0, "frame_seq": 5, **BO_BA, **SO_DO})
-        tk = asyncio.create_task(s.request_frame("observe", timeout=1.0, **BO_BA))
+        tk = asyncio.create_task(s.request_frame("observe", timeout=WAIT_S, **BO_BA))
         await asyncio.sleep(0)
         rid = max(s._pending)
         s.on_frame(_khung(5, rid))                                   # FRAME_IN trả lời request (req_id ≠ 0) cũng xoá
@@ -101,7 +102,7 @@ def test_frame_unchanged_mang_ba_truong():
 
     async def t():
         s.on_frame(_khung(4))
-        tk = asyncio.create_task(s.request_frame("observe", timeout=1.0, **BO_BA))
+        tk = asyncio.create_task(s.request_frame("observe", timeout=WAIT_S, **BO_BA))
         await asyncio.sleep(0)
         rid = max(s._pending)
         s.on_frame_unchanged({"id": rid, "frame_seq": 4, **BO_BA, **SO_DO, "frame_seq_meta": 4, **CAND})

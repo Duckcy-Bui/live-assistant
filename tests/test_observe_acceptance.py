@@ -1,5 +1,6 @@
 """T5.13: cửa observe/ledger thật, clock/frame/provider/TTS giả, không API/GPU."""
 import asyncio
+from server.app.tests.waits import WAIT_S
 from contextlib import asynccontextmanager
 from dataclasses import replace
 from decimal import Decimal
@@ -62,7 +63,7 @@ async def observe_rig(tmp_path):
             await r.app.brain.on_client({'type': 'observe_candidate', **r.meta})
         async def finish():
             task = r.obs.task
-            if task: await asyncio.wait_for(asyncio.shield(task), 3)
+            if task: await asyncio.wait_for(asyncio.shield(task), WAIT_S)
             if r.acks: await asyncio.gather(*r.acks)
         r.candidate, r.finish = candidate, finish
         await r.app.brain.on_client({'type': 'observe_set', 'enabled': True})
@@ -143,7 +144,7 @@ def test_inflight_cancel_keeps_money_and_no_late_observe_audio(tmp_path, action)
         async with observe_rig(tmp_path) as r:
             r.provider.wait = asyncio.Event()
             await r.candidate()
-            await asyncio.wait_for(r.provider.entered.wait(),1)
+            await asyncio.wait_for(r.provider.entered.wait(),WAIT_S)
             if action == 'button_off':
                 await r.app.brain.on_client({'type':'observe_set','enabled':False})
             elif action == 'pause_vision': await r.app.set_controls(vision='paused')
@@ -160,7 +161,7 @@ def test_inflight_cancel_keeps_money_and_no_late_observe_audio(tmp_path, action)
             snap = r.ledger.observe_snapshot(r.p)
             assert snap['views'] == 1 and snap['held_vnd'] == 0 and snap['observe_vnd'] > 0
             r.provider.wait.set()
-            await asyncio.wait_for(r.engine.wait_drained(),3)
+            await asyncio.wait_for(r.engine.wait_drained(),WAIT_S)
             r.clock.advance(1); await r.obs.tick()
             assert r.provider.closed==1 and len(r.provider.calls) == 1 and not r.audio
     asyncio.run(scenario())

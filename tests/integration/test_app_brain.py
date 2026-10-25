@@ -4,6 +4,7 @@ Không mở micro/loa, không socket, không đọc key thật. FakeVoice là c�
 owner; không thay BrainSession bằng một bộ điều phối mô phỏng khác.
 """
 import asyncio
+from server.app.tests.waits import WAIT_S
 import base64
 from contextlib import asynccontextmanager
 from dataclasses import replace
@@ -91,14 +92,14 @@ async def ready(ctx):
     async def poll():
         while not (ctx.brain.draft.result and ctx.voice.streams[-1].tts.done()):
             await asyncio.sleep(.001)
-    await asyncio.wait_for(poll(), 2)
+    await asyncio.wait_for(poll(), WAIT_S)
 
 
 async def final(ctx, event):
     ev = {**event, 'type': 'user.utterance', 'from_partial_revision': event['revision'],
           'turn_final_ms': P.now_ms()}
     await ctx.brain.on_voice_event(ev)
-    await asyncio.wait_for(asyncio.shield(ctx.brain.draft.task), 2)
+    await asyncio.wait_for(asyncio.shield(ctx.brain.draft.task), WAIT_S)
     # FakeSpeech.done() có thể về trước task settle TTS, như callback cost thật.
     if ctx.voice.streams[-1].tts:
         await ctx.voice.streams[-1].tts
@@ -162,7 +163,7 @@ def test_resume_cancels_pending_frame_wait_before_http_or_cost(tmp_path):
             assert not ctx._pending and not requests
             assert book.snapshot()['total_vnd'] == 0
             assert not ctx.voice.outputs
-    asyncio.run(asyncio.wait_for(scenario(), 2))
+    asyncio.run(asyncio.wait_for(scenario(), WAIT_S))
 
 
 def test_discard_retains_llm_and_tts_cost_then_new_final_charges_once(tmp_path):

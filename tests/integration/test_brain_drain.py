@@ -1,5 +1,6 @@
 """T4.33/L36: tấn công stream HTTP giả có chốt EOF; không API/GPU/key thật."""
 import asyncio
+from server.app.tests.waits import WAIT_S
 from contextlib import asynccontextmanager
 from dataclasses import replace
 import json
@@ -71,14 +72,14 @@ async def runtime(tmp_path,bodies,**overrides):
             yield engine,book,traces,calls,closed
         finally:
             for b in bodies:b.release.set();b.tail_release.set()
-            await asyncio.wait_for(engine.wait_drained(),2)
+            await asyncio.wait_for(engine.wait_drained(),WAIT_S)
             await engine.aclose()
 
 
 async def start_and_cancel(engine,body,output):
     async def text(delta):output.append(delta)
     task=asyncio.create_task(engine.generate('fixture',on_text=text))
-    await asyncio.wait_for(body.waiting.wait(),1)
+    await asyncio.wait_for(body.waiting.wait(),WAIT_S)
     task.cancel()
     with pytest.raises(asyncio.CancelledError):await task
 
@@ -97,7 +98,7 @@ def test_cancel_keeps_http_open_until_final_usage_and_never_delivers_late_text(t
             await start_and_cancel(e,b,output)
             assert not b.closed and len(e.draining)==1 and not e.busy
             assert book.snapshot()['unknown_vnd']==8
-            b.release.set();await asyncio.wait_for(e.wait_drained(),1)
+            b.release.set();await asyncio.wait_for(e.wait_drained(),WAIT_S)
             assert b.closed and not b.early_close and not output and not e.draining
             assert book.snapshot()['unknown_vnd']==0
             assert book.snapshot()['total_vnd']==pytest.approx(.43875)
@@ -115,11 +116,11 @@ def test_message_stop_waits_for_physical_eof_before_http_close_and_settlement(tm
             out=[]
             async def text(delta):out.append(delta)
             task=asyncio.create_task(e.generate('fixture',on_text=text))
-            await asyncio.wait_for(b.stop_sent.wait(),1)
+            await asyncio.wait_for(b.stop_sent.wait(),WAIT_S)
             await asyncio.sleep(0)
             assert not b.closed and not b.physical_eof and not task.done()
             assert book.snapshot()['unknown_vnd']==8
-            b.tail_release.set();result=await asyncio.wait_for(task,1)
+            b.tail_release.set();result=await asyncio.wait_for(task,WAIT_S)
             assert result.text=='complete' and b.closed and b.physical_eof and not b.early_close
             assert book.snapshot()['unknown_vnd']==0
     asyncio.run(scenario())
@@ -133,7 +134,7 @@ def test_malformed_sse_is_drained_to_eof_without_output_or_retry(tmp_path,fault)
             out=[]
             async def text(delta):out.append(delta)
             task=asyncio.create_task(e.generate('fixture',on_text=text))
-            await asyncio.wait_for(b.waiting.wait(),1);await asyncio.sleep(0)
+            await asyncio.wait_for(b.waiting.wait(),WAIT_S);await asyncio.sleep(0)
             assert not b.closed and not task.done()
             b.release.set()
             with pytest.raises(ProviderError,match='invalid_sse'):await task
@@ -178,7 +179,7 @@ def test_session_cancel_paths_detach_but_keep_http_until_eof(tmp_path,kind):
                      'profile_epoch':voice.epoch,'speech_end_mono_ns':__import__('time').monotonic_ns()-800_000_000}
             try:
                 await brain.on_voice_event(partial)
-                await asyncio.wait_for(b.waiting.wait(),1)
+                await asyncio.wait_for(b.waiting.wait(),WAIT_S)
                 if kind=='barge_in':
                     await brain.on_voice_event({'type':'user.speech_start','turn':2,'utt_id':2})
                 elif kind=='session_stop':
@@ -188,9 +189,9 @@ def test_session_cancel_paths_detach_but_keep_http_until_eof(tmp_path,kind):
                     await brain.on_voice_event({**partial,'type':'user.utterance','from_partial_revision':1,
                                                'turn_final_ms':__import__('time').time()*1000})
                     task=brain.draft.task
-                    with pytest.raises(asyncio.CancelledError):await asyncio.wait_for(asyncio.shield(task),1)
+                    with pytest.raises(asyncio.CancelledError):await asyncio.wait_for(asyncio.shield(task),WAIT_S)
                 assert not b.closed and len(e.draining)==1 and not provider_closed.is_set()
-                b.release.set();await asyncio.wait_for(e.wait_drained(),1)
+                b.release.set();await asyncio.wait_for(e.wait_drained(),WAIT_S)
                 assert b.closed and not b.early_close and len(calls)==1
                 assert book.snapshot()['unknown_vnd']==0
                 assert not any('không được phát' in m.get('delta','') for m in ctx.messages)
@@ -205,7 +206,7 @@ def test_forced_timeout_keeps_full_unknown_and_warns_without_content(tmp_path,mo
         opts={'stream_idle_timeout_s':.05} if mode=='idle' else {'drain_timeout_s':.05}
         async with runtime(tmp_path,[b],**opts) as (e,book,trace,calls,_):
             await start_and_cancel(e,b,out)
-            await asyncio.wait_for(e.wait_drained(),1)
+            await asyncio.wait_for(e.wait_drained(),WAIT_S)
             assert b.closed and b.early_close and not out
             assert book.snapshot()['total_vnd']==book.snapshot()['unknown_vnd']==8
             warning=next(x for x in trace if x['type']=='drain_warning')
@@ -229,7 +230,7 @@ def test_pool_full_evicts_oldest_drain_only_and_never_blocks_new_generation(tmp_
             assert bodies[0].closed and bodies[0].early_close
             assert all(not b.closed for b in bodies[1:])
             async def text(delta):out.append(delta)
-            result=await asyncio.wait_for(e.generate('next',on_text=text),1)
+            result=await asyncio.wait_for(e.generate('next',on_text=text),WAIT_S)
             assert result.text=='new foreground' and len(e.draining)==4
             for b in bodies[1:]:b.release.set()
             await e.wait_drained()

@@ -1,5 +1,6 @@
 """T5.7: request ASGI giả, token chỉ trong tmp project; không bind cổng/GPU/API."""
 import asyncio
+from server.app.tests.waits import WAIT_S
 from contextlib import asynccontextmanager
 import json
 import logging
@@ -55,7 +56,7 @@ async def app_client(tmp_path, *, token_kind='regular'):
 
 
 def run(coro):
-    return asyncio.run(asyncio.wait_for(coro, 5))
+    return asyncio.run(asyncio.wait_for(coro, WAIT_S))
 
 
 @pytest.mark.parametrize('headers,content_type', [

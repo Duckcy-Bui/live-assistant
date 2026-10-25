@@ -1,3 +1,4 @@
+from server.app.tests.waits import WAIT_S
 import subprocess
 import sys
 import os
@@ -35,7 +36,7 @@ else:
     raise SystemExit("guard_failed")
 '''
     process = subprocess.run([sys.executable, '-c', script], env=dict(os.environ, HOME=str(tmp_path)),
-                             capture_output=True, text=True, timeout=5)
+                             capture_output=True, text=True, timeout=WAIT_S)
     assert process.returncode == 0 and process.stdout.strip() == 'blocked-before-read'
 
 
@@ -44,7 +45,7 @@ def test_guard_still_allows_fixture_file(tmp_path):
     fixture.write_text('fixture-only')
     script = OFFLINE_GUARD + f'\nassert open({str(fixture)!r}).read() == "fixture-only"\n'
     process = subprocess.run([sys.executable, '-c', script], env=dict(os.environ, HOME=str(tmp_path)),
-                             capture_output=True, text=True, timeout=5)
+                             capture_output=True, text=True, timeout=WAIT_S)
     assert process.returncode == 0
 
 
@@ -60,7 +61,7 @@ except RuntimeError as error:
 finally:
     sock.close()
 '''
-    process = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=5)
+    process = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=WAIT_S)
     assert process.returncode == 0 and process.stdout.strip() == "blocked"
 
 
@@ -71,5 +72,5 @@ with socket.socket() as sock:
     sock.bind(("127.0.0.1",0))
     print("local-only")
 '''
-    process = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=5)
+    process = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=WAIT_S)
     assert process.returncode == 0 and process.stdout.strip() == "local-only"

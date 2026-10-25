@@ -6,11 +6,12 @@ from server.app import protocol as P
 from server.app.fakes import fake_factories
 from server.app.session import AppSession
 from server.app.turn_log import TurnLog
+from .waits import WAIT_S, Messages
 
 
 class ConnGia:
     def __init__(self):
-        self.gui = []
+        self.gui = Messages()
 
     def send_json(self, m):
         self.gui.append(m)
@@ -27,8 +28,9 @@ def _phien(tmp_path):
 
 async def _xin_khung(s, tra_loi, reason="user_spoke"):
     """Xin khung (như brain hoặc lúc speech_start); trang trả lời bằng tra_loi(rid)."""
-    t = asyncio.create_task(s.request_frame(reason, timeout=1.0))
-    await asyncio.sleep(0)
+    before = len(s.conn.gui)
+    t = asyncio.create_task(s.request_frame(reason, timeout=WAIT_S))
+    await s.conn.gui.until(lambda: any(m.get("type") == "frame_request" for m in s.conn.gui[before:]))
     rid = [m for m in s.conn.gui if m.get("type") == "frame_request"][-1]["id"]
     tra_loi(rid)
     return await t
@@ -44,14 +46,17 @@ def _dong(tmp_path):
     return {d["turn"]: d["turn_timing"] for d in map(json.loads, f.read_text().splitlines()) if d["type"] == "assistant_done"}
 
 
-def test_khung_moi_khung_cu_va_tuoi_tinh_tu_luc_chup(tmp_path):
+def test_khung_moi_khung_cu_va_tuoi_tinh_tu_luc_chup(tmp_path, monkeypatch):
+    # Tuổi khung là dữ liệu đầu vào; không để scheduler quyết định ngưỡng250/300ms.
+    clock = [1_800_000_000_000.0]
+    monkeypatch.setattr(P, "now_ms", lambda: clock[0])
     s = _phien(tmp_path)
 
     async def t():
         s.next_turn()                                             # lượt 1 (speech_start)
         await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid, chup_truoc_ms=250)))   # mã hoá + tải lên 250 ms
         await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
-        await asyncio.sleep(0.05)
+        clock[0] += 50.0
         s.next_turn()                                             # lượt 2: màn hình không đổi
         await _xin_khung(s, lambda rid: s.on_frame_unchanged({"id": rid, "frame_seq": 1}))
         await s.send({"type": "assistant_done", "turn": 2, "with_frame": True})
@@ -99,7 +104,7 @@ def test_chi_tinh_user_spoke_va_turn_ro_rang(tmp_path):
         await _xin_khung(s, lambda rid: s.on_frame(_khung(1, rid)), reason="observe")   # quan sát: không tính
         await s.send({"type": "assistant_done", "turn": 1, "with_frame": True})
         # brain truyền turn rõ ràng
-        tk = asyncio.create_task(s.request_frame("user_spoke", timeout=1.0, turn=7))
+        tk = asyncio.create_task(s.request_frame("user_spoke", timeout=WAIT_S, turn=7))
         await asyncio.sleep(0)
         rid = [m for m in s.conn.gui if m.get("type") == "frame_request"][-1]["id"]
         s.on_frame(_khung(2, rid))

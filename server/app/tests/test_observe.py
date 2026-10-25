@@ -1,5 +1,6 @@
 """T5.6: hợp đồng tự quan sát (websocket.md 4.14) qua /ws, với FakeBrain quan sát tối thiểu. Offline, 0đ."""
 import asyncio
+from .waits import wait_until
 
 from server.app import protocol as P
 
@@ -123,7 +124,8 @@ def test_invalidate_huy_ca_dang_cho_khung():
                           "t_ms": P.now_ms()})
             await p.send({"type": "ping", "t_ms": 1})
             await p.until_type("pong")
-            await asyncio.sleep(0.1)
+            await wait_until(lambda: any(x["event"] == "cancelled" for x in brain_of(app).obs_log),
+                             why="observe chưa xác nhận hủy")
             log = brain_of(app).obs_log
             assert any(x["event"] == "invalidate" and x["revision"] == 2 for x in log)
             assert any(x["event"] == "cancelled" for x in log)
@@ -136,14 +138,14 @@ def test_invalidate_huy_ca_dang_cho_khung():
 
 
 def test_ket_noi_lai_thi_enabled_ve_false():
-    async def t(port):
+    async def t(port, app):
         async with page(port) as p1:
             w = await p1.hello()
             await p1.send({"type": "observe_set", "enabled": True})
             assert (await p1.until_type("observe_config"))["enabled"] is True
-        await asyncio.sleep(0.2)
+        await wait_until(lambda: all(s.conn is None for s in app.state.hub.sessions.values()), why="chưa detach")
         async with page(port) as p2:
             w2 = await p2.hello(resume={"session_id": w["session_id"]})
             assert w2["resumed"] is True and w2["observe"]["enabled"] is False
-    with run_server(observe=True) as (port, _):
-        run(t(port))
+    with run_server(observe=True) as (port, app):
+        run(t(port, app))

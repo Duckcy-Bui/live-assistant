@@ -1,4 +1,5 @@
 """Chỉ kiểm cấu hình/gating offline, không nạp Whisper, browser hoặc GPU."""
+from server.app.tests.waits import WAIT_S
 import json
 from pathlib import Path
 import subprocess
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_plan_cli_does_not_load_whisper():
     result = subprocess.run([sys.executable, '-m', 'bench.soak_server'], cwd=ROOT,
-                            capture_output=True, text=True, check=True, timeout=5)
+                            capture_output=True, text=True, check=True, timeout=WAIT_S)
     plan = json.loads(result.stdout)
     assert plan['state'] == 'PREPARED_NOT_RUN'
     assert (plan['voice'], plan['brain'], plan['tts']) == ('real', 'fake', 'fake')
@@ -171,7 +172,7 @@ def test_worker_config_socket_and_wrapper_stay_in_run_directory(tmp_path):
 
 def test_worker_wrapper_rejects_other_entrypoint_before_running_it():
     result = subprocess.run([sys.executable, str(ROOT / 'bench/soak_worker.py'), '/untrusted.py'],
-                            capture_output=True, text=True, timeout=5)
+                            capture_output=True, text=True, timeout=WAIT_S)
     assert result.returncode != 0
     assert 'chỉ được mở worker VieNeu' in result.stderr
 
@@ -236,7 +237,7 @@ def test_guard_emits_text_sent_notice_through_real_speech_stream_offline():
         st = SpeechStream(1, FallbackTts(Local(), guard), cfg, send_audio=audio, send_control=ctl, emit=emit)
         st.feed('Đây là câu mẫu.')
         st.end()
-        result = await asyncio.wait_for(st.done(), 2)
+        result = await asyncio.wait_for(st.done(), WAIT_S)
         assert result.sentences_played == 1
         assert monitor.guard['calls'] == 1
         assert monitor.tts['text_sent_notices'] == 1

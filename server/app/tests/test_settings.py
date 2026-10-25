@@ -10,6 +10,7 @@ from server.app.settings import SettingsStore
 
 from .conftest import page, run_server
 from .test_ws import run
+from .waits import wait_until
 
 GIA = [sys.executable, "-c", "import time; time.sleep(600)"]
 CMD = {"inhibit_cmd": GIA, "inhibit_mode": "suspend", "inhibit_cmd_for": lambda _m: list(GIA)}
@@ -168,10 +169,7 @@ def test_brain_that_apply_settings(tmp_path):
                 s = next(iter(app.state.hub.sessions.values()))
                 assert s.brain.policy.voice_commands is False
                 await p.send({"type": "text_in", "text": "xin chào"})
-                for _ in range(50):
-                    if s.brain.policy.voice_commands:
-                        break
-                    await asyncio.sleep(0.05)
+                await wait_until(lambda: s.brain.policy.voice_commands, why="lượt mới chưa áp dụng cài đặt")
                 assert s.brain.policy.voice_commands is True
                 assert app.state.hub.brain_factory.config.session_policy.voice_commands is False   # không sửa policy chung
     with run_server(speed=5.0, brain_factory=brain_that(tmp_path), settings_path=tmp_path / "s.json") as (port, app):

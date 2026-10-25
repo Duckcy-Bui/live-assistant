@@ -1,5 +1,6 @@
 """Tích hợp với BRAIN THẬT (server/brain RuntimeFactory + BrainSession), provider LLM giả, bảng giá giả,
 ledger/trace trong thư mục tạm. Không gọi mạng, không dùng key."""
+from server.app.tests.waits import WAIT_S
 import asyncio
 import tempfile
 from dataclasses import fields
@@ -102,7 +103,7 @@ def test_brain_that_voice_gia_go_chu():
             done = await ack_toi_khi_xong(p, turn)
             assert done["text"].strip() and done["interrupted"] is False
             assert any(isinstance(m, TtsOut) and m.turn == turn for m in p.got)
-            cost = await p.until_type("cost", timeout=5)
+            cost = await p.until_type("cost", timeout=WAIT_S)
             assert cost["currency"] == "VND" and cost["session"] >= 0
             print("\n[brain thật] assistant_done:", {k: done.get(k) for k in ("model", "with_frame", "interrupted")},
                   "timing:", done.get("timing"))

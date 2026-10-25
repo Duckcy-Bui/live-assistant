@@ -5,7 +5,6 @@ import json
 import math
 import socket
 import threading
-import time
 from array import array
 
 import pytest
@@ -16,6 +15,7 @@ from websockets.exceptions import ConnectionClosed
 from server.app import protocol as P
 from server.app.fakes import fake_factories
 from server.app.ws import AppConfig, create_app
+from .waits import WAIT_S
 
 JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 2000
 # T4.87: ngưỡng idle cho test chạy module thật (VAD/STT/brain thật): như máy chủ thật (15 s), vì client test không
@@ -39,17 +39,22 @@ def run_server(speed: float = 20.0, think_s: float = 0.05, end_of_turn_ms: int =
     app = create_app(conf, vf, bf)
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning",
                                            ws_max_size=P.MAX_FRAME_BYTES + 1024, ws_ping_interval=None))
+    ready = threading.Event()
+    original_startup = server.startup
+    async def startup(*args, **kwargs):
+        await original_startup(*args, **kwargs)
+        if server.started:
+            ready.set()
+    server.startup = startup
     th = threading.Thread(target=server.run, daemon=True)
     th.start()
-    deadline = time.monotonic() + 5
-    while not server.started:
-        assert time.monotonic() < deadline, "server không khởi động"
-        time.sleep(0.02)
     try:
+        assert ready.wait(WAIT_S), "server không khởi động"
         yield port, app
     finally:
         server.should_exit = True
-        th.join(5)
+        th.join(WAIT_S)
+        assert not th.is_alive(), "server test chưa dừng"
 
 
 @pytest.fixture
@@ -84,13 +89,13 @@ class Page:
         await self.send(msg)
         return await self.until(lambda m: isinstance(m, dict) and m.get("type") == "welcome")
 
-    async def recv(self, timeout: float = 3.0):
+    async def recv(self, timeout: float = WAIT_S):
         raw = await asyncio.wait_for(self.ws.recv(), timeout)
         m = json.loads(raw) if isinstance(raw, str) else P.decode_tts(raw)
         self.got.append(m)
         return m
 
-    async def until(self, pred, timeout: float = 5.0):
+    async def until(self, pred, timeout: float = WAIT_S):
         deadline = asyncio.get_running_loop().time() + timeout
         while True:
             left = deadline - asyncio.get_running_loop().time()
@@ -100,7 +105,7 @@ class Page:
             if pred(m):
                 return m
 
-    async def until_type(self, t: str, timeout: float = 5.0, **match):
+    async def until_type(self, t: str, timeout: float = WAIT_S, **match):
         return await self.until(lambda m: isinstance(m, dict) and m.get("type") == t
                                 and all(m.get(k) == v for k, v in match.items()), timeout)
 
@@ -141,7 +146,7 @@ async def page(port: int, origin: str | None = "default"):
         yield Page(ws)
 
 
-async def close_code(p: Page, timeout: float = 5.0) -> int:
+async def close_code(p: Page, timeout: float = WAIT_S) -> int:
     try:
         while True:
             await p.recv(timeout)

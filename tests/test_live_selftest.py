@@ -1,4 +1,5 @@
 """Kiểm công cụ live bằng dữ liệu giả; không mở WS/GPU/Piper/API."""
+from server.app.tests.waits import WAIT_S
 import sqlite3
 import asyncio
 import datetime
@@ -125,11 +126,11 @@ def test_ws_reader_records_cost_after_done_and_during_stop_without_real_network(
             'results':[],'prelude_results':[]}
     async def scenario():
         async with live.page_connection(report) as connection:
-            cost=await asyncio.wait_for(connection.inbox.get(),1)
+            cost=await asyncio.wait_for(connection.inbox.get(),WAIT_S)
             assert cost['type']=='cost'
             report['results'].append({'session_id':connection.session_id,'turn':1,'mode':'key'})
             await sockets[0].inbox.put(json.dumps({'type':'assistant_done','turn':1}))
-            assert (await asyncio.wait_for(connection.inbox.get(),1))['type']=='assistant_done'
+            assert (await asyncio.wait_for(connection.inbox.get(),WAIT_S))['type']=='assistant_done'
         live.apply_cost_evidence(report)
     asyncio.run(scenario())
     events=report['cost_events']

@@ -11,6 +11,7 @@ from server.app.session import AppSession
 from server.app.turn_log import TurnLog
 
 from .conftest import page
+from .waits import wait_until
 
 CSV_THE = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "g2" / "owner-turns.csv"
 
@@ -218,7 +219,7 @@ def test_history_noi_lai_mang_acceptance():
 
 
 def test_qua_ws_ack_chup_luot_va_ket_noi_lai(server):
-    port, _ = server
+    port, app = server
 
     async def t():
         async with page(port) as p1:
@@ -238,7 +239,7 @@ def test_qua_ws_ack_chup_luot_va_ket_noi_lai(server):
             await p1.frame(reason=5, req_id=fr["id"])
             await p1.audio(800, False)
             await p1.until_type("assistant_done", turn=turn, timeout=10)
-        await asyncio.sleep(0.2)
+        await wait_until(lambda: app.state.hub.sessions[w1["session_id"]].conn is None, why="chưa detach")
         async with page(port) as p2:
             await p2.hello(resume={"session_id": w1["session_id"], "last_turn": turn})
             h = await p2.until_type("history")

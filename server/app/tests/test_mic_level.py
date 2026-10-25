@@ -4,6 +4,7 @@ import asyncio
 
 from server.app.fakes import FakeVoice, fake_factories
 from server.app.session import AppSession, mic_level_msg
+from .waits import WAIT_S
 
 
 class ConnGia:
@@ -17,10 +18,8 @@ class ConnGia:
 async def _bat_dau(s):
     s.conn = ConnGia()
     await s.start_session({"controls": {"vision": "off", "listen": "on"}})
-    for _ in range(100):
-        await asyncio.sleep(0.01)
-        if not s._tasks:
-            break
+    # Chờ chính task đọc mức thu, không suy hoàn tất từ100nhịp ngủ.
+    await asyncio.wait_for(asyncio.gather(*tuple(s._tasks)), WAIT_S)
     return [m for m in s.conn.gui if m.get("type") == "mic_level"]
 
 

@@ -3,6 +3,7 @@
 Các ca này kiểm ledger/provider; test_app_brain.py kiểm thêm điều phối phiên.
 """
 import asyncio
+from server.app.tests.waits import WAIT_S
 import json
 
 import httpx
@@ -147,7 +148,7 @@ def test_cancelled_llm_drain_and_unknown_tts_share_turn_cap(tmp_path):
             async def on_text(text):
                 raise AssertionError("Không có text")
             task = asyncio.create_task(engine.generate("fixture", on_text=on_text, budget=gate))
-            await asyncio.wait_for(started.wait(), 1)
+            await asyncio.wait_for(started.wait(), WAIT_S)
             with pytest.raises(ProviderError, match="engine_not_ready"):
                 await engine.generate("second-utterance", on_text=on_text, budget=gate)
             task.cancel()
@@ -158,7 +159,7 @@ def test_cancelled_llm_drain_and_unknown_tts_share_turn_cap(tmp_path):
             assert not body.closed and book.snapshot()['unknown_vnd']==14
             assert not await gate.reserve('before-drain',27)
             release.set()
-            await asyncio.wait_for(engine.wait_drained(),1)
+            await asyncio.wait_for(engine.wait_drained(),WAIT_S)
         assert body.closed
         snap = book.snapshot()
         assert snap["unknown_vnd"] == 6  # T4.25 chỉ LLM hủy có thể estimated; TTS vẫn unknown.
@@ -213,7 +214,7 @@ def test_drained_final_cost_persists_and_releases_only_llm_surplus_not_unknown_t
                                  book, RATES, Policy(hedge_enabled=False), trace=trace.append)
             async def text(delta): pass
             task = asyncio.create_task(engine.generate('fixture', on_text=text, budget=gate))
-            await asyncio.wait_for(waiting.wait(), 1)
+            await asyncio.wait_for(waiting.wait(), WAIT_S)
             task.cancel()
             with pytest.raises(asyncio.CancelledError):
                 await task
@@ -221,7 +222,7 @@ def test_drained_final_cost_persists_and_releases_only_llm_surplus_not_unknown_t
             assert book.snapshot()['unknown_vnd']==14
             assert not await gate.reserve('before-eof',27)
             release.set()
-            await asyncio.wait_for(engine.wait_drained(),1)
+            await asyncio.wait_for(engine.wait_drained(),WAIT_S)
         assert body.closed
         end = next(e for e in trace if e['type'] == 'attempt_end')
         assert end.get('usage_basis') is None
@@ -297,11 +298,11 @@ def test_prefetch_tts_budget_denied_waits_for_promote_without_losing_sentence(tm
         text = 'Bạn mở file README trước nhé.'
         try:
             speech.feed(text); speech.end()
-            await asyncio.wait_for(refused.wait(), 3)
+            await asyncio.wait_for(refused.wait(), WAIT_S)
             assert not engine.calls and not audio and not controls
             gate.promote()
             await speech.promote()
-            result = await asyncio.wait_for(speech.done(), 3)
+            result = await asyncio.wait_for(speech.done(), WAIT_S)
             assert result.completed and result.sentences_total == result.sentences_played == 1
             assert result.spoken_text == text
             assert len(engine.calls) == 1 and audio

@@ -1,5 +1,6 @@
 """Test tầng /ws với voice/brain giả, qua WebSocket thật (uvicorn + websockets)."""
 import asyncio
+from .waits import WAIT_S, wait_until
 import time
 
 import httpx
@@ -246,7 +247,7 @@ def test_controls_sai_bao_bad_packet(server):
 # ---------- kết nối lại và thay thế ----------
 
 def test_ket_noi_lai_giu_phien_va_lich_su(server):
-    port, _ = server
+    port, app = server
 
     async def t():
         async with page(port) as p1:
@@ -254,7 +255,7 @@ def test_ket_noi_lai_giu_phien_va_lich_su(server):
             await p1.frame(reason=1)
             await p1.send({"type": "text_in", "text": "câu một"})
             await p1.until_type("assistant_done", timeout=10)
-        await asyncio.sleep(0.2)
+        await wait_until(lambda: app.state.hub.sessions[w1["session_id"]].conn is None, why="chưa detach")
         async with page(port) as p2:
             w2 = await p2.hello(resume={"session_id": w1["session_id"], "last_turn": 1})
             assert w2["resumed"] is True and w2["session_id"] == w1["session_id"]
@@ -272,15 +273,15 @@ def test_ket_noi_lai_giu_phien_va_lich_su(server):
 
 
 def test_phien_het_han():
-    async def t(port):
+    async def t(port, app):
         async with page(port) as p1:
             w1 = await p1.hello()
-        await asyncio.sleep(0.6)
+        await wait_until(lambda: w1["session_id"] not in app.state.hub.sessions, why="chưa hết TTL")
         async with page(port) as p2:
             w2 = await p2.hello(resume={"session_id": w1["session_id"]})
             assert w2["resumed"] is False
-    with run_server(session_ttl_s=0.3) as (port, _):
-        run(t(port))
+    with run_server(session_ttl_s=0.3) as (port, app):
+        run(t(port, app))
 
 
 def test_ket_noi_moi_thay_ket_noi_cu_4001(server):
@@ -305,8 +306,9 @@ def test_mat_ket_noi_giua_luot_huy_luot(server):
             w = await p1.hello()
             await p1.send({"type": "text_in", "text": "đang nói thì rút dây"})
             await p1.until(is_tts)
-        await asyncio.sleep(0.3)
         s = app.state.hub.sessions[w["session_id"]]
+        await wait_until(lambda: s.conn is None and s.brain.history and s.brain.history[-1].get("interrupted"),
+                         why="detach chưa chốt lịch sử interrupted")
         hist = s.brain.history
         assert hist[-1]["role"] == "assistant" and hist[-1]["interrupted"] is True
         assert s.conn is None and s.latest_frame() is None
@@ -592,12 +594,12 @@ def test_ready_health_va_csp():
             assert w["health"]["status"] == "loading" and w["features"] == {"barge_in": True}
             assert set(w["privacy"]) == {"llm", "tts", "tts_mode"}
             trang_thai["v"] = {"ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
-            h = await p.until_type("health", timeout=3)
+            h = await p.until_type("health", timeout=WAIT_S)
             assert h == {"type": "health", "ready": True, "status": "degraded", "problems": ["VRAM còn 300 MiB < 500 MiB"]}
 
     with run_server(health=lambda: trang_thai["v"], health_poll_s=0.1) as (port, _):
         base = f"http://127.0.0.1:{port}"
-        time.sleep(0.3)
+        # run_server đã báo startup hoàn tất, không cần ngủ để đoán readiness.
         with httpx.Client() as c:
             r = c.get(base + "/ready")
             assert r.status_code == 503 and r.json()["status"] == "loading"
@@ -621,7 +623,7 @@ def test_notice_tts_du_phong_va_tts_state_cho_brain():
             # giả lập sự kiện của voice thật (speaker.py) trên event loop của máy chủ
             fut = asyncio.run_coroutine_threadsafe(s._on_voice_event(
                 {"type": "voice.notice", "code": "provider_fallback", "turn_id": 3, "seg": 0, "engine": "piper"}), app.state.loop)
-            await loop.run_in_executor(None, fut.result, 3)
+            await loop.run_in_executor(None, fut.result, WAIT_S)
             n = await p.until_type("notice")
             assert n["code"] == "tts_fallback_local" and "trong máy" in n["message"]
             await p.send({"type": "tts_state", "turn": 3, "seg": 0, "state": "start", "t_ms": P.now_ms()})
@@ -658,18 +660,18 @@ def test_l26_brain_xin_khung_luc_soan_va_unchanged_lam_moi_xac_nhan(server):
             f0 = s.latest_frame()
             mark0 = f0.last_confirmed_mono
             loop = asyncio.get_running_loop()
-            fut = asyncio.run_coroutine_threadsafe(s.request_frame("draft", timeout=2.0), app.state.loop)
+            fut = asyncio.run_coroutine_threadsafe(s.request_frame("draft", timeout=WAIT_S), app.state.loop)
             fr = await p.until_type("frame_request")
             assert fr["reason"] == "draft"
             await p.send({"type": "frame_unchanged", "id": fr["id"], "frame_seq": 0})
-            got = await loop.run_in_executor(None, fut.result, 3)
+            got = await loop.run_in_executor(None, fut.result, WAIT_S)
             assert got is f0 and f0.last_confirmed_mono > mark0
             # tạm dừng nhìn: không xin khung, trả None ngay
             await p.send({"type": "controls", "vision": "paused"})
             await p.until_type("controls")
             n_truoc = p.types().count("frame_request")
-            fut = asyncio.run_coroutine_threadsafe(s.request_frame("final", timeout=2.0), app.state.loop)
-            assert await loop.run_in_executor(None, fut.result, 3) is None
+            fut = asyncio.run_coroutine_threadsafe(s.request_frame("final", timeout=WAIT_S), app.state.loop)
+            assert await loop.run_in_executor(None, fut.result, WAIT_S) is None
             await p.send({"type": "ping", "t_ms": 2})
             await p.until_type("pong")
             assert p.types().count("frame_request") == n_truoc
@@ -779,9 +781,11 @@ def test_moc_tts_first_byte_truoc_khi_giao_byte():
 
     async def t():
         vao_socket = []
+        entered = asyncio.Event()
 
         class WsGia:
             async def send_bytes(self, pkt):
+                entered.set()
                 vao_socket.append(P.now_ms())        # lúc byte tới socket: client có thể đọc từ đây
                 await asyncio.sleep(0.02)            # task ghi bị chậm lại (máy bận)
 
@@ -791,8 +795,8 @@ def test_moc_tts_first_byte_truoc_khi_giao_byte():
         moc = []
         c = Conn(WsGia(), on_tts_sent=lambda turn, t_ms: moc.append((turn, t_ms)))
         c.send_tts(3, 0, 24000, b"\x00\x00" * 480)
-        await asyncio.sleep(0.1)
+        await asyncio.wait_for(entered.wait(), WAIT_S)
         c.q.put_nowait(None)
-        await c.writer
+        await asyncio.wait_for(c.writer, WAIT_S)
         assert moc and moc[0][0] == 3 and moc[0][1] <= vao_socket[0]
     asyncio.run(t())

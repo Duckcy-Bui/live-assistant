@@ -11,6 +11,7 @@ from unittest.mock import patch
 import pytest
 
 from server.app.session import AppSession
+from server.app.tests.waits import WAIT_S, wait_until
 from server.brain.commands import parse_command
 from server.brain.engine import BrainEngine, Policy
 from server.brain.ledger import BudgetLedger
@@ -48,11 +49,11 @@ CROSS_VC = {'Tôi muốn nghe lại câu trả lời': 'repeat', 'Nghe lại gi�
 class Rig:
     async def drain(self):
         if self.app.brain.control_task:
-            await asyncio.wait_for(asyncio.shield(self.app.brain.control_task), 3)
+            await asyncio.wait_for(asyncio.shield(self.app.brain.control_task), WAIT_S)
         if self.app.brain.draft:
-            await asyncio.wait_for(asyncio.shield(self.app.brain.draft.task), 3)
+            await asyncio.wait_for(asyncio.shield(self.app.brain.draft.task), WAIT_S)
         if self.acks:
-            await asyncio.gather(*self.acks)
+            await asyncio.wait_for(asyncio.gather(*self.acks), WAIT_S)
 
     def event(self, text, turn, kind='user.utterance'):
         return {'type': kind, 'turn': turn, 'utt_id': turn, 'text': text, 'revision': 1,
@@ -67,7 +68,7 @@ class Rig:
         await self.app.voice._emit({**self.event(text, turn, 'user.speech_start'),
                                     'was_speaking': was_speaking})
         event = self.event(text, turn)
-        await asyncio.wait_for(self.app.voice._emit(event), 3)
+        await asyncio.wait_for(self.app.voice._emit(event), WAIT_S)
         await self.drain()
         return event
 
@@ -84,14 +85,16 @@ async def rig(tmp_path):
         async for event in original(model, *args, **kwargs):
             yield event
     r.provider.stream = stream
-    policy = Policy(hedge_enabled=False, attempt_first_text_timeout_s=2,
-                    total_turn_timeout_s=3, close_timeout_s=.1)
+    # Các ca này đo tác dụng phụ/lệnh, không đo latency. Cho scheduler/SQLite/CPU
+    # đủ dư địa, tránh timeout2–3s của fixture biến câu nội dung thành lỗi dưới tải.
+    policy = Policy(hedge_enabled=False, attempt_first_text_timeout_s=WAIT_S,
+                    total_turn_timeout_s=WAIT_S, close_timeout_s=WAIT_S)
     rates = {m: {**RATES[MODEL], 'reserve_vnd': 5}
              for m in (policy.light_model, policy.heavy_model)}
     r.engine = BrainEngine(r.provider, r.ledger, rates, policy)
     r.tts = FakeTts(ms_per_char=1)
     r.tts.cost_vnd = lambda *args, **kwargs: .5
-    config = VoiceConfig(tts=TtsConfig(engine='fake', timeout_s=2))
+    config = VoiceConfig(tts=TtsConfig(engine='fake', timeout_s=WAIT_S))
     def voice(hooks):
         with patch('server.voice.session.StreamingVad',
                    lambda cfg, **kw: StreamingVad(cfg, model=False)):
@@ -99,7 +102,8 @@ async def rig(tmp_path):
     catalog = load_profiles(ROOT/'profiles')
     r.app = AppSession('attack-fixture', voice, lambda ctx, port:
                        BrainSession(ctx, port, r.engine, catalog,
-                                    policy=SessionPolicy(voice_commands=True, memory=False)))
+                                    policy=SessionPolicy(voice_commands=True, memory=False,
+                                                         final_audio_timeout_s=WAIT_S)))
     def send_json(msg):
         r.sent.append(msg)
         if msg['type'] == 'tts_end':
@@ -228,10 +232,8 @@ def test_deep_prefetch_preserves_flag_then_promotes_once(tmp_path):
             await r.final('Nghĩ kỹ', 1)
             partial = r.event('Giải thích lỗi này', 2, 'user.utterance_partial')
             await r.app.voice._emit(partial)
-            async def ready():
-                while not (r.app.brain.draft and r.app.brain.draft.result):
-                    await asyncio.sleep(0)
-            await asyncio.wait_for(ready(), 2)
+            await wait_until(lambda: r.app.brain.draft and r.app.brain.draft.result,
+                             why="bản soạn chưa có kết quả")
             assert r.app.brain.next_heavy
             assert r.models == [r.engine.policy.heavy_model]
             await r.app.voice._emit({**partial, 'type': 'user.utterance',
@@ -258,7 +260,7 @@ def test_stop_detaches_running_prefetch_and_never_starts_confirmation_tts(tmp_pa
                     yield event
             r.provider.stream = stream
             await r.app.voice._emit(r.event('Câu hỏi đang soạn', 1, 'user.utterance_partial'))
-            await asyncio.wait_for(started.wait(), 1)
+            await asyncio.wait_for(started.wait(), WAIT_S)
             assert r.provider.active == 1
             await r.final('Dừng phiên', 2)
             assert not r.app.active and not r.app.voice.session.listening
@@ -268,7 +270,7 @@ def test_stop_detaches_running_prefetch_and_never_starts_confirmation_tts(tmp_pa
             cost = r.ledger.snapshot()['total_vnd']
             assert cost > 0  # Hủy không làm biến mất tiền giữ chỗ của lần đã gửi.
             release.set()
-            await asyncio.wait_for(r.engine.wait_drained(),3)
+            await asyncio.wait_for(r.engine.wait_drained(), WAIT_S)
             assert r.provider.active==0 and r.provider.closed==1
             cost=r.ledger.snapshot()['total_vnd']
             await r.final('Tiếp tục nghe rồi nghĩ kỹ', 3)

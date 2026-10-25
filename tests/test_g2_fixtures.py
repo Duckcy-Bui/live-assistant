@@ -1,4 +1,5 @@
 """Kiểm tra hợp đồng bộ dữ liệu; không chấm chất lượng model."""
+from server.app.tests.waits import WAIT_S
 from collections import Counter
 import csv
 import hashlib
@@ -84,7 +85,7 @@ def mono_glyphs():
     assert font.is_file(), f"Thiếu font mono: {font}"
     charset = subprocess.run(
         ["fc-query", "--format=%{charset}", str(font)],
-        check=True, capture_output=True, text=True, timeout=5,
+        check=True, capture_output=True, text=True, timeout=WAIT_S,
     ).stdout
     assert charset.strip(), f"Không đọc được glyph của {font}"
     covered = set()
