@@ -1181,3 +1181,37 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:37 watchdog: brain/voice/po chờ freeze Q11 (đúng kế hoạch); frontend a11y, qa E01–E04.
 - 10-25 15:40 GỘP pin-time schema2 + tool PC → main bbf9e2c1: frontend 11820f87/8b503a16, voice 502eeae3/725f9d0a (gồm review pin-time), frontend review ee616d31. 6 bộ 0 FAILED (android-tools 207); Gradle 451 JVM/lint OK, APK b778ae38.
 - 10-25 15:40 FREEZE main cho Q11 tại commit điều phối kế tiếp (không commit gì lên main tới REVOKE + release).
+- 10-25 15:41 frontend a11y bfc712cb (448 JVM, lint a11y 0 err) → voice review source ngay, build sau REVOKE Q11.
+- 10-25 15:45 OWNER Q13=đồng ý: gộp E01–E04 (PC note cũ có nhãn mới bị ẩn, file giữ) sau QA review. Ghi L-68 vào decisions.md SAU REVOKE Q11 (đang freeze).
+- 10-25 15:45 cron: qa crosscheck Q11, voice review a11y source, khác chờ; A06 không nối. FREEZE: không commit điều phối.
+- 10-25 15:46 Q11 GO: QA crosscheck ĐẠT 03242694; HEAD 0c1082a9 freeze; GPU trống, cổng 8770/8771/18770 trống, slot vắng, load ~2,8. Trần 1.250đ/arm 2.500đ/run (L-65, owner L-67).
+T5.70 GO-SHA256: 27641579747fe007ca57803b274a39d22af014d8b84d8982d9e3882fbee2d522
+- 10-25 15:46 lead usage-before 15:46:37: 133,3094 cents (4.332,5555đ), lưu scratchpad (lỡ ghi vào run dir 1s, đã chuyển ra trước khi brain chạy).
+- 10-25 15:47 watchdog: Q11 đang chạy (brain); khác giữ yên theo freeze, không giao việc nặng.
+- 10-25 15:56 SỰ CỐ: terminal tắt → herdr server khởi động lại 15:54:18; Q11 run chết ở VOICE_STARTUP (parent 2593274/child 2593312 không còn), slot data/api-run-slot.json còn 'held', không GPU/cổng. Shop usage 15:55:54 = 133,3094 cents = bằng trước GO (15:46:37) → Q11 tốn 0đ. Agent Codex la-* được herdr resume KHÔNG cờ → khởi động lại có cờ.
+- 10-25 16:01 khởi động lại 5 Codex la-* có cờ (-m + effort high + bypass), fork do daemon giữ khoá >3 phút; ops/sessions.json cập nhật id mới 01a1724a-*.
+- 10-25 16:02 Q11 lượt 1 chết do sự cố herdr (VOICE_STARTUP, 0 request, shop 0đ) → thu hồi GO.
+T5.70 REVOKE-SHA256: 27641579747fe007ca57803b274a39d22af014d8b84d8982d9e3882fbee2d522
+- 10-25 16:02 qa: E01–E04 làm note cũ unsafe không xoá tay được + không hết hạn (bytes giữ) → CHẶN gộp; brain sửa sau Q11 (xoá/TTL bất kể unsafe).
+- 10-25 16:04 qa report E01–E04 CHẶN 7826553b (memory_store.py:242 delete kiểm content; :159–161 bỏ record invalid; :230–233 cleanup bỏ qua). Brain sửa sau Q11.
+- 10-25 16:06 lead đọc đủ release-after-lead-revoke.py (8de09076, 150 dòng), dry-run READY, --apply → SLOT_RELEASED_CRASH_RECOVERY; slot gỡ, receipt crash-release-after-revoke.json.
+- 10-25 16:06 voice review a11y nguồn ĐẠT 586c81dc; build/JVM sau REVOKE Q11 lượt 2.
+- 10-25 16:06 cron: brain lập Q11 lượt 2, khác giữ yên; A06 không nối. FREEZE: không commit.
+- 10-25 16:07 watchdog: brain lập Q11 lượt 2; khác giữ yên (freeze, không chạy nặng).
+- 10-25 16:09 Q11 lượt 2 GO: QA ĐẠT 924ba7f0; HEAD 0c1082a9; GPU trống, cổng trống, slot vắng, load 0,69; lead usage-before 16:09:12 = 133,3094 cents (scratchpad). Trần 1.250đ/arm 2.500đ/run.
+T5.70 GO-SHA256: 32f069dcea86c15c924a4931997cb14bd9f5979c4040963253341b25ffdbe889
+- 10-25 16:10 Q11 lượt 2 START 16:10:00, PID 2638826 (setsid, tách pane).
+- 10-25 16:12 Q11 lượt 2 DỪNG 16:12:06: stop_reason=unknown, provider_error 1; 2 scored DONE + 1 FAILED + 2 mồi, 0 prelude; tạm 74,18đ (gồm unknown/giữ chỗ). Chờ finalizer 0/30/120 rồi REVOKE/đối soát.
+- 10-25 16:15 cron: brain finalizer Q11 lượt 2; khác giữ yên; A06 không nối. FREEZE: không commit.
+T5.70 REVOKE-SHA256: 32f069dcea86c15c924a4931997cb14bd9f5979c4040963253341b25ffdbe889
+- 10-25 16:17 Q11 lượt 2 REVOKE + release (script 79659391 đọc đủ, dry → apply: SLOT_RELEASED, unknown giữ). Đối soát độc lập: shop 16:16:56 = 134,9464 cents; Δ 1,637 cents = 53,20đ (= shop final brain 53,2025). Ledger 74,18đ do giữ unknown 25,18đ ở trần (L07 B2 header timeout 30s). Q11 lượt 2: 2/42 chấm xong → chưa có kết quả.
+- 10-25 16:17 lead quyết chạy Q11 lượt 3 (trong trần owner, L-43); tổng Q11 tới giờ 53,20đ.
+- 10-25 16:17 watchdog: brain lập Q11 lượt 3; khác giữ yên (freeze).
+- 10-25 16:21 Q11 lượt 3 GO: QA ĐẠT e1054318; HEAD 0c1082a9; GPU/cổng trống, slot vắng, load 1,57; lead usage-before 16:21:06 = 134,9464 cents. Trần 1.250đ/arm 2.500đ/run.
+T5.70 GO-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d77cc74
+- 10-25 16:21 Q11 lượt 3 START 16:21:35, PID 2654454 (setsid).
+- 10-25 16:23 Q11 lượt 3 DỪNG 16:22:36 ngay mồi đầu: provider_error 1 → unknown 23,36đ; 0 scored. Shop có vẻ treo theo cụm (lượt 2 16:12, lượt 3 16:22). Không chạy lại ngay.
+- 10-25 16:25 cron: brain finalizer lượt 3; khác chờ; A06 không nối. Kế hoạch: sau release lượt 3 → mở băng main, làm Q12/L-68/a11y/E01–E04 fix; freeze lại khi thử lượt 4.
+T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d77cc74
+- 10-25 16:26 Q11 lượt 3 REVOKE + release (script 9048243e = lượt 2 chỉ đổi run/id/pid/số). Đối soát lead: shop 16:26:10 = 135,071 cents; Δ 0,1246 cents = 4,05đ (= brain 4,0495). Header-timeout có vẻ bị shop tính ~4đ/lần. Q11 tổng: 53,20 + 4,05 = 57,25đ; 2/42 chấm. Ngày: ~1.140đ thật.
+- 10-25 16:26 MỞ BĂNG main (Q11 lượt 1–3 xong: 0đ + 53,20đ + 4,05đ; lượt 4 sau khi shop ổn, sẽ freeze lại). Ghi L-68.

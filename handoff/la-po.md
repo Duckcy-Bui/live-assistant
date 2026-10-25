@@ -1436,3 +1436,9 @@ Bước tiếp: lead cập nhật pin APK sau khi gộp schema giờ/tool, xác 
 2026-10-25T15:34:41+07:00 — NHẬN L-67 và CHUẨN BỊ Q12: đã đọc quyết định15:33 và nháp0b9ff3a7. Q10 giữ hiện tại; Q11 đồng ý nhưng vẫn cần GO; Q12 chỉ thử PC/web3000ms SAU Q11/khi lead báo, Android giữ. AM1–4 theo đề xuất (AM4=a), AO1=a/AO2=a hai bước/AO3=a/AO4=b/AO5=a; không tự bật cờ. Chưa sửa docs sản phẩm/config/UI hoặc gửi owner; không API/test/thiết bị.
 
 Bước tiếp khi lead báo: tạo nhánh từ main lúc đó, rà lại vị trí thực (không dùng số dòng cũ trong nháp), áp phần PC ở ui-copy.md/user-guide.md theo cấu hình lượt thử; giữ số động countdown/welcome, mẫu1500/5000ms và các5giây ghi WAV/con trỏ/ACK. Không đổi android-ui-copy/android-user-guide/APK/Google3500ms hoặc tự sửa config/web code. Bản nháp có cột PC/cáp nhưng L-67 lần này chỉ PC/web; không áp phần cáp Android. Kiểm diff/NFC/phạm vi và commit docs riêng khi được báo; hiện không có commit mới/không khôi phục GO từ quyết định này.
+
+## 2026-10-25T16:02:24+07:00 — Khôi phục, giữ FREEZE Q11
+
+2026-10-25T16:02:24+07:00 — KHÔI PHỤC sau terminal sập15:54: đã đọc status/handoff và git status; nhánh la-po-a5-observe-plan-review-20261025 sạch, main đúng0c1082a96da92ad37866a5383986ba7e70e4d055 đang FREEZE. Việc trước đã xong; Q12 nháp0b9ff3a7 sẵn, chỉ áp docs PC/web sau Q11/khi lead báo, Android giữ. Không commit/gộp main, không test/build/CPU nặng/GPU/API/thiết bị; không khôi phục GO cũ.
+
+Bước tiếp: chờ lead báo sau Q11 để áp copy Q12 theo L-67, không tự coi việc khởi động lại là REVOKE hoặc GO mới. Hai bản điều phối v2 và review observe đã hoàn tất, không tạo việc/runtime mới. Chỉ đọc/soạn nhẹ nếu được giao; hiện không có lệnh test cần chạy.
