@@ -1,0 +1,13 @@
+{
+  "cases": 48,
+  "scope": "completed_segments_only_no_played_ms",
+  "vector_sha256": "afee28e29df5a40a1d3b0464fd7b8d484e3f4941eb1d51ca7bb6967dd65a4771",
+  "pc_source_pins": {
+    "server/voice/speaker.py": "b0365b5ab764d89b2f84ad936aec77c18ad4077770f15bdef408211c44e065bf",
+    "server/voice/textnorm.py": "327a52b4126a4d284d66cd71a27f45ce180eab2352419cb97008a376e2f3dd0f",
+    "server/brain/session.py": "1cae5b302f83f608be00d24bd10b7e2a05c2dd68ea9c8961c0ff5ac494434e53",
+    "android/tools/sinh_mau_history_da_doc.py": "59b9b6b647680d0241d6f39759923b17cb9541cd380a0565fefabb01b6b13023"
+  },
+  "raw_prefix_check_all": true,
+  "no_played_ms_estimation": true
+}

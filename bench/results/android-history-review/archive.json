@@ -1,0 +1,11 @@
+{
+  "revision": "e7f8ecfed701a861487075f000eb3203ee82fc1e",
+  "archive_paths": [
+    "android",
+    "profiles",
+    "server/voice",
+    "server/brain/session.py"
+  ],
+  "directory": "/tmp/laqa-android-history-archive-e7f8ecf",
+  "local_properties_sdk_only": true
+}

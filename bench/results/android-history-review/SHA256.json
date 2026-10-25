@@ -1,0 +1,31 @@
+{
+  "oracle.txt": {
+    "raw_sha256": "ac91c0a6abf1473dbd5ad4986faa56d984497f515c87a64d95ff553a18d0d9ce",
+    "gzip_sha256": "2715affd57cc75d73366d3b23d77d61f5fc4f9db3a855daa3023217eb9b95da8"
+  },
+  "gradle.txt": {
+    "raw_sha256": "93782cb9dd1db266b48e9497cb7a19a35b9d12a5945d00b81e0268220581f897",
+    "gzip_sha256": "66213c62f26942eafe6b358291d0c4f1dc6d689741e7ede31195f596a3f61af2"
+  },
+  "bench/results/android-history-review/archive.json": {
+    "sha256": "22f2115b051695b5cfbcd855c8fafd12022cfff76db9bd54dd1ab59b0fee4010"
+  },
+  "bench/results/android-history-review/oracle.json": {
+    "sha256": "792a1f7f0b9e91759152d8392049dc8c43570a2cd56e0bf91a49f2c171abda54"
+  },
+  "bench/results/android-history-review/summary.json": {
+    "sha256": "b35fb90bf86644a8e88299883b8f0668674ed794587c2dec0138f32166dba90e"
+  },
+  "bench/results/android-history-review/gradle.txt.gz": {
+    "sha256": "66213c62f26942eafe6b358291d0c4f1dc6d689741e7ede31195f596a3f61af2"
+  },
+  "bench/results/android-history-review/oracle.txt.gz": {
+    "sha256": "2715affd57cc75d73366d3b23d77d61f5fc4f9db3a855daa3023217eb9b95da8"
+  },
+  "bench/results/android-history-review/junit.json.gz": {
+    "sha256": "9ffb4f928a08b883da611247a52f50cb025a9d5227d30ca902e4096bd60ec86f"
+  },
+  "tests/fixtures/android-history-review/oracle_check.py": {
+    "sha256": "ad2a1ec644395ab808fdcf8fc952e9a5b17c523fa735df5904862d0283bafd39"
+  }
+}
