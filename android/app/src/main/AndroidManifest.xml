@@ -53,6 +53,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- A5 lát 1: cài đặt cục bộ, không xuất Activity ra app khác. -->
+        <activity android:name=".caidat.CaiDatActivity" android:exported="false" android:label="Cài đặt" />
         <!-- A3 màn nhập key một lần (FLAG_SECURE, không xuất ra ngoài app) -->
         <activity
             android:name=".bimat.KeyActivity"

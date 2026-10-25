@@ -46,3 +46,16 @@ dependencies {
     androidTestImplementation("junit:junit:4.13.2") // SQLite thật, runner offline riêng
     testImplementation("com.google.code.gson:gson:2.10.1") // A3 vector JSON, chỉ test
 }
+
+// A5 lát 1: catalog UI chỉ tên/ID, sinh từ manifest trong chính checkout/archive.
+val profileUiAsset = layout.buildDirectory.dir("generated/profile-ui-assets")
+val generateProfileUi by tasks.registering(Exec::class) {
+    val manifest = rootProject.file("../profiles/manifest.toml")
+    val generator = rootProject.file("tools/sinh_danh_sach_ho_so.py")
+    inputs.files(manifest, generator)
+    outputs.dir(profileUiAsset)
+    commandLine("python3", "-I", generator.absolutePath, manifest.absolutePath,
+        profileUiAsset.get().file("settings/profiles.json").asFile.absolutePath)
+}
+android.sourceSets.getByName("main").assets.srcDir(profileUiAsset)
+tasks.named("preBuild").configure { dependsOn(generateProfileUi) }

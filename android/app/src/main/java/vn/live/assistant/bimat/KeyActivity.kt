@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,7 @@ class KeyActivity : ComponentActivity() {
 
 @Composable
 private fun ManKey(kho: KhoKey, nhanDau: String?, xongXoaBoNhoTam: () -> Unit, xong: () -> Unit) {
+    val tt by PhienChung.trangThai.collectAsState()
     var key by remember { mutableStateOf("") }
     var nhan by remember { mutableStateOf(nhanDau ?: "") }
     var bao by remember { mutableStateOf<String?>(null) }
@@ -89,12 +91,9 @@ private fun ManKey(kho: KhoKey, nhanDau: String?, xongXoaBoNhoTam: () -> Unit, x
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2F8F84), contentColor = chu),
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) { Text(CauKey.NUT_LUU) }
-        if (kho.coKey()) OutlinedButton(onClick = {
-            key = ""
-            // Chỉ báo/thoát khi bản key trong app đã xóa thật; không xong thì ở lại, không biến lỗi thành thành công
-            if (kho.xoa()) { bao = CauKey.DA_XOA; xong() } else bao = CauKey.loi("xoa_loi")
-        },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauKey.NUT_XOA, color = chu) }
+        NutXoaKeyHaiBuoc(kho, tt, { PhienChung.trangThai.value }) {
+            key = ""; bao = CauKey.DA_XOA; xong()
+        }
         OutlinedButton(onClick = { key = ""; xong() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(CauKey.NUT_DE_SAU, color = chu)
         }

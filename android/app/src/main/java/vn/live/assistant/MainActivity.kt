@@ -63,6 +63,8 @@ import vn.live.assistant.giong.CauGoi
 import vn.live.assistant.bimat.CauKey
 import vn.live.assistant.bimat.KeyActivity
 import vn.live.assistant.giong.MayGoi
+import vn.live.assistant.caidat.CaiDatActivity
+import vn.live.assistant.caidat.CauCaiDat
 import vn.live.assistant.phien.CauPhien
 import vn.live.assistant.phien.ChiaSe
 import vn.live.assistant.phien.Nghe
@@ -160,6 +162,8 @@ fun ManHinhPhien() {
             Text("Live Assistant", color = Chu, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             ChipTrangThai(s)
         }
+
+        NutPhu(CauCaiDat.TIEU_DE) { ctx.startActivity(Intent(ctx, CaiDatActivity::class.java)) }
 
         // Phiên
         Khoi {
