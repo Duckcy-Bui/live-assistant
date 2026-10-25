@@ -1,0 +1,10 @@
+{
+  "task": "T5.70",
+  "decision": "GO",
+  "approved_by": "la-lead",
+  "day": "2026-10-25",
+  "plan_sha256": "03cbe60119878ac1b09ed205fa5a9b95a513548fc8cec2cd0fcd6d547ae5ce36",
+  "max_run_vnd": 2500,
+  "max_arm_vnd": 1250,
+  "go_ref": "la-lead L-65 L-67 Q11 run5 full BCH240 B2320 phase telemetry 2026-10-25 127bddffa26b24c0fb54b1de94dc1e4238d9567f"
+}

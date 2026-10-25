@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-25T18:12:45.784916+07:00",
+  "mode": "ro",
+  "day": "2026-10-25",
+  "total_rows": 2081,
+  "day_statuses": {
+    "estimated": {
+      "count": 166,
+      "amount": "1102.33906250",
+      "reserved": "3642.06375000"
+    },
+    "final": {
+      "count": 417,
+      "amount": "0.0",
+      "reserved": "0.0"
+    },
+    "unknown": {
+      "count": 3,
+      "amount": "71.88593750",
+      "reserved": "71.88593750"
+    }
+  },
+  "day_total_vnd": "1174.22500000",
+  "reserved_all_count": 0,
+  "reserved_all_vnd": "0",
+  "prior_q11_unknown_retained": [
+    {
+      "id": "800cb685-7e05-4c78-b2af-8d8ca25a203b",
+      "status": "unknown",
+      "amount": "25.17531250"
+    },
+    {
+      "id": "ddaa21de-c797-41df-a9b7-39872eccae3e",
+      "status": "unknown",
+      "amount": "23.35531250"
+    },
+    {
+      "id": "d89f37bf-1e73-4983-955b-f659e5a8c711",
+      "status": "unknown",
+      "amount": "23.35531250"
+    }
+  ],
+  "conservative_team_exposure_vnd": "1203.85106250",
+  "conservative_team_headroom_vnd": "18796.14893750",
+  "headroom_after_run_cap_vnd": "16296.14893750",
+  "basis": "max(lead team before Q11 1082.96 + full run2/run3/run4 ledger, PC day + Android A4 29.58); keep unknown; no fresh shop usage"
+}

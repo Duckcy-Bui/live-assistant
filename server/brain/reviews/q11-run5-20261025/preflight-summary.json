@@ -1,0 +1,29 @@
+{
+  "plan_sha256": "03cbe60119878ac1b09ed205fa5a9b95a513548fc8cec2cd0fcd6d547ae5ce36",
+  "go_sha256": "d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a",
+  "payloads": 50,
+  "scored": 42,
+  "prelude": 6,
+  "warmup": 2,
+  "arms": {
+    "BCH": {
+      "primary_reserve_min_vnd": "542.66062500",
+      "primary_reserve_max_vnd": "1129.91531250",
+      "primary_plus_hedge_min_vnd": "1085.32125000",
+      "primary_plus_hedge_max_vnd": "2259.83062500"
+    },
+    "B2": {
+      "primary_reserve_min_vnd": "626.08406250",
+      "primary_reserve_max_vnd": "1213.33875000",
+      "primary_plus_hedge_min_vnd": "1252.16812500",
+      "primary_plus_hedge_max_vnd": "2426.67750000"
+    }
+  },
+  "total_upper_vnd": "2343.25406250",
+  "cap_run": 2500,
+  "cap_arm": 1250,
+  "telemetry_phases": true,
+  "day": "2026-10-25",
+  "pricing_sha256": "87bff3b325a88d03693e2aff2e1de2a6d3efe38706e1fe149af9f590006ee612",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671"
+}

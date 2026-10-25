@@ -1,0 +1,51 @@
+{
+  "source_run_dir": "data/t570/20261025-181156-l65-q11-run5-preflight",
+  "files": {
+    "RUN-REPORT.md": "5e299b7898ff4cdd947dd34eda037edeff213e7b9f8260783a4f7f060900e6e4",
+    "cleanup-final-check.json": "c3962b2b59c6c4fb538b79ca135da341268faa1c78a68823263561c7ed5512e0",
+    "go-draft.json": "d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a",
+    "ledger-before-preflight.json": "27001c1830edc627e3679e9fa0897797e07e3b0c6587a25b8283252f836ed7bc",
+    "plan-final.json": "ad68d0332ab533118b68c1ebc97d2b600ac3971357aea1cacaf16f7f25527691",
+    "preflight-summary.json": "d8439e9debe70dc4524f58accc83bd52644d495eb91b64874258f23eb5c7b024",
+    "preflight.json": "1c3150263d6eb6c2c3a91bee5890217fd7d218f59674542684129a439e388a6b",
+    "pricing.raw.json": "87bff3b325a88d03693e2aff2e1de2a6d3efe38706e1fe149af9f590006ee612",
+    "result-q11-run5-20261025.json.parent.json": "48454d00709b031e00b20502922a9e9001f3ad1b573608cee01152a133a50ed5",
+    "result-q11-run5-20261025.json.startup.json": "73f98757ca728960044c73718871f48e966213b7d5efb3812b5e8a33c7399d00",
+    "run-summary.json": "ad0081baa59ee0591e4f5283c1163c690b63ff0a49219b8190feeb5a3fc10bb6",
+    "snapshot-requested.json": "74047521957a80af2338606fc3b8f10b71b815a65a929d3592b377fe5341b9c8",
+    "snapshot-result.json": "9e3bb6a8d6f720eef8251d6c5ef8cc5b7d879d6edc79d70b955620d6c7a4f0bf",
+    "start-authorized.json": "b6affc4a341a981ef6ce417cce72df3753ba2d92bce2a2cd8ab5c8bc32cf4215",
+    "started-q11-run5-20261025.json": "03bf719169ee959dbd57d0ec219185cd67f3909d7bd75d05ff6adba1e203f9db",
+    "result.json.gz": "16b9f37ef5c9e3df8cfc4e5ee0d4def4c8aa65ab7ba209ce6f0be13b9791c3a7"
+  },
+  "copied_original_bytes": [
+    "RUN-REPORT.md",
+    "cleanup-final-check.json",
+    "go-draft.json",
+    "ledger-before-preflight.json",
+    "plan-final.json",
+    "preflight-summary.json",
+    "preflight.json",
+    "pricing.raw.json",
+    "result-q11-run5-20261025.json.parent.json",
+    "result-q11-run5-20261025.json.startup.json",
+    "run-summary.json",
+    "snapshot-requested.json",
+    "snapshot-result.json",
+    "start-authorized.json",
+    "started-q11-run5-20261025.json"
+  ],
+  "audio_saved": false,
+  "prior_runs_included": false,
+  "raw_report_sha256": "8599ab5847ef1f73a18aa0796bd59e210ddeea699cb094ea90b43df202fe9547",
+  "verification": {
+    "raw_roundtrip_equal": true,
+    "scored": 42,
+    "prelude": 6,
+    "warmup": 2,
+    "attempts": 50,
+    "audio_source": "coral",
+    "secret_pattern_scan_matches": 0,
+    "no_audio_binary_files": true
+  }
+}

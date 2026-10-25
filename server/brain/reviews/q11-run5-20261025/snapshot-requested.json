@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-25T18:11:56.346369+07:00",
+  "head": "127bddffa26b24c0fb54b1de94dc1e4238d9567f",
+  "method": "GET",
+  "url": "https://api.shopaikey.com/pricing",
+  "authorization": false,
+  "retry": false
+}

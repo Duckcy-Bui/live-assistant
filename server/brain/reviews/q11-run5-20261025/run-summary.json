@@ -1,0 +1,69 @@
+{
+  "at": "2026-10-25T18:34:29.471808+07:00",
+  "head": "127bddffa26b24c0fb54b1de94dc1e4238d9567f",
+  "go_sha256": "d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9edb781a",
+  "plan_sha256": "03cbe60119878ac1b09ed205fa5a9b95a513548fc8cec2cd0fcd6d547ae5ce36",
+  "result_sha256": "8599ab5847ef1f73a18aa0796bd59e210ddeea699cb094ea90b43df202fe9547",
+  "state": "complete",
+  "counts": {
+    "scored_done": 42,
+    "prelude": 6,
+    "warmup": 2,
+    "llm_attempts": 50,
+    "provider_errors": 0,
+    "unknown_new": 0
+  },
+  "ledger_vnd": "346.03156250",
+  "arm_vnd": {
+    "BCH": "168.23218750",
+    "B2": "177.79937500"
+  },
+  "shop_delta_final_vnd": "346.0665000000006500",
+  "shop_delta_max_seen_vnd": "346.0665000000006500",
+  "diff_pct": "-0.01009560301290357037695946187",
+  "within_10pct_arithmetic": true,
+  "reconciled_by_runner": false,
+  "settle_offsets_s": [
+    0.0,
+    30.0,
+    120.0
+  ],
+  "stop_reasons": {
+    "end_turn": 50
+  },
+  "transport_phase_counts": {
+    "connect_tcp:complete": 50,
+    "connect_tcp:started": 50,
+    "request_body:complete": 50,
+    "request_body:started": 50,
+    "request_headers:complete": 50,
+    "request_headers:started": 50,
+    "response_headers:complete": 50,
+    "response_headers:started": 50,
+    "tls:complete": 50,
+    "tls:started": 50
+  },
+  "cleanup": {
+    "at": "2026-10-25T18:34:29.468384+07:00",
+    "environments": [
+      {
+        "compute_pids": [],
+        "port": 8770,
+        "listening": false
+      },
+      {
+        "compute_pids": [],
+        "port": 18770,
+        "listening": false
+      }
+    ],
+    "parent_alive": false,
+    "child_alive": false,
+    "socket_exists_or_symlink": false,
+    "reserved_all": 0,
+    "unknown_all_count": 62,
+    "unknown_all_vnd": "1427.98178249999999900"
+  },
+  "slot_release": "HELD_UNTIL_LEAD_REVOKE_AND_EXPLICIT_RELEASE",
+  "quality": "UNASSESSED"
+}

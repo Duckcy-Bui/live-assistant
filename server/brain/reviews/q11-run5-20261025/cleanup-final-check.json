@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-25T18:34:29.468384+07:00",
+  "environments": [
+    {
+      "compute_pids": [],
+      "port": 8770,
+      "listening": false
+    },
+    {
+      "compute_pids": [],
+      "port": 18770,
+      "listening": false
+    }
+  ],
+  "parent_alive": false,
+  "child_alive": false,
+  "socket_exists_or_symlink": false,
+  "reserved_all": 0,
+  "unknown_all_count": 62,
+  "unknown_all_vnd": "1427.98178249999999900"
+}
