@@ -1239,3 +1239,6 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 17:11 qa APK repro: clean build tái tạo aa6d11e2; owner khác do build incremental (Kotlin/Compose $stable). Quy tắc: APK cài/so chỉ từ clean build git archive. Bỏ counterfactual.
 - 10-25 17:12 frontend UI unavailable/count20 2e310d2a+3f764fa8 (476 JVM, 3 probe QA PASS) → qa + po review.
 - 10-25 17:13 GỘP E01–E04 + retention fix PC + a11y Android + qa reports → main cfd7b9df: brain 684f0b2f/b96289a7, qa 9bab9fed/03242694/7826553b/924ba7f0/e1054318/16dbede5/afe304f2, frontend a11y 3b10554e..01ea9538, voice 586c81dc/f9088318. 6 bộ 0 FAILED (brain 820/4skip, tests 800, voice 665, app 190, android-tools 210, node 284); Gradle 458 JVM/lint OK, APK 02f1eff9 (clean archive).
+- 10-25 17:14 qa APK repro report 48d4e622: 2 clean build byte-equal aa6d11e2; owner khác do incremental Kotlin/Compose $stable. Quy tắc APK cài/so chỉ clean git archive.
+- 10-25 17:14 po UI unavailable chữ ĐÚNG 52d37055; chờ qa.
+- 10-25 17:15 cron: voice 6 bộ Q12, qa review UI unavailable, brain O1, frontend/po chờ; A06 không nối.

@@ -1460,3 +1460,9 @@ Bước tiếp: frontend áp copy theo hash kho/controller được lead giao, k
 2026-10-25T17:07:33+07:00 — XONG TASKS cây chính: cập nhật5 cột trạng thái T6.5/T5.81(L-57)/T5.85(L-57)/T6.2c/T6.5c, giữ mô tả/người làm/tiêu chí. Thêm6 dòng L-67/L-68, observe planv2, O0, E01–E04+retentionPC, Android retention+UI/count, a11y. M4done5b225aea, pin/tool donebbf9e2c1, plan donef47439b4; Q11 0/53,20/4,05đ/chờ4, Q12 vàPCfix/a11y đang gộp, Android15d710d1 chưa đạt tích hợpcount, O0 8c91807a chờreview. SHA256 TASKS 16fcc21db3708ca3df84cba739bb18e8d7c1ef130f93dd8845aa0a0fdee083ee, diffcheck sạch; không commit main/test/API/thiết bị.
 
 Nguồn lead-checks15:00–17:05, status peer và decisions L-67/L-68; 5 mốc gộp kiểm là ancestor main. Không dựng archive/build từ /tmp vì PO không có lượt test bị ngắt. Bước tiếp: lead review/commit điều phối; cập nhật hash gộp cuối Q12/PCfix/a11y và Androidcount/O0 khi được báo. Kiểm nhẹ: git diff --check -- TASKS.md ở cây chính; chưa gửi owner hoặc tự mở GO. Worktree PO không đổi code/docs mới từ việc này.
+
+## 2026-10-25T17:14:28+07:00 — UI unavailable ĐÚNG về chữ
+
+2026-10-25T17:14:28+07:00 — XONG kiểm chữ UI unavailable frontend2e310d2aef893a2da7028b2eee994ae9f02a575b: ĐÚNG source-only theo PO0e830b88 §6.9, hai hằng/hai mẫu và copy xóa6.7.4 khớp; index+1 không lộID, hàng chỉ nhãn/mô tả/Xóa, count xác nhận cùngsnapshot gồm unavailable. Report docs/spec/android-unavailable-copy-source-review.md, commit52d37055af98b34de1d2b230ad2a7d462bc5fdce; nguồn3SHA trongreport, NFC/diff sạch. Chỉ đọc tests, không JVM/build/app/A06/API, không tự khép runtime/kho/GO.
+
+Nhánh la-po-android-unavailable-source-review-20261025 sạch, không sửa frontend/kho. Bước tiếp: lead/QA quyết gộp sau kiểm lane riêng; review này không thay race/retention/readback/Android thật. Kiểm tài liệu: git show --check --stat 52d37055; không có lệnh chạy ứng dụng cần làm từ handoff.
