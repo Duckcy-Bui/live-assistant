@@ -479,3 +479,6 @@ KhôngGPU/APIshopLLM/keythật/adb/device/âmowner/runtimeproduct. Đãbáoleadh
 
 ## SQLite explicit-close — bắt đầu 2026-10-25T14:30:06+07:00
 Làm thay cho la-brain trên nhánh/worktree la-voice-sqlite-close từ main 62d1e604bf96fe3eb63feacbde53e560402e03a2. QA173b98ea tìm111+43 reader RO và1 fixture legacy chỉGC; không có kết luận nguyên nhân lock. Sửa contextlib.closing, giữ URI/mode=ro; fixture phải giữ commit bằng context conn bên trong closing. Thêm test thành công/lỗi đóng ngay; rà server/brain/*.py non-test; chạy6suite brain/app/voice/tests/ops/android-tools theo runner CPU hiện có. Không đổi ledger/accounting/timeout, khôngGPU/API/key/adb. Bước tiếp: source+regression rồi6suite.
+
+### SQLite checkpoint và quy tắc tải — 2026-10-25T14:36:53+07:00
+Source 4745fda9ef4f346118be7803cab8bfb9b7e1919a. Baseline mới10FAIL/2PASS, focused23PASS7,47s. Đã xong full brain799PASS+3194sub/4SKIP154,57s và app191PASS68,11s, audit[] ở cả hai. Runner6suite THƯỜNG đang voice, sau đó tests/ops/android-tools; session2884. Không CPU hog. Nhận quy tắc mới của lead: lượt có tải chỉ khi uptime load average1phút<4, một agent tại một thời điểm, ghi load đầu/cuối. Không tự mở lượt có tải từ việc SQLite này. Còn hoàn tất6suite, hash/report và báo lead.

@@ -836,3 +836,5 @@
 - 2026-10-25T14:26:52+07:00 — BẮT ĐẦU M3 copy: nhánh mới la-po-android-memory-ui-copy-20261025 từ main mới nhất; thêm mục6.7 android-ui-copy.md nhãn/xem/sửa/trống/xóa2bước/lỗi/khóa khi off. Chỉ docs, không tạo note/tóm tắt/model/POST hoặc sửa code; không test/API/A06/GPU.
 
 - 2026-10-25T14:29:22+07:00 — XONG M3 copy: commit a4ac31116c33aed0bab502ab24c3ff3754b0c254, nhánh la-po-android-memory-ui-copy-20261025 từ main mới nhất lúc tách 2608e9c8. Chỉ thêm android-ui-copy.md mục6.7, giữ copy cũ nguyên byte. Đủ Xem/Sửa/trống/đọc-lưu lỗi/6 trường+nguồn ghi nhận, Xóa toàn bộ ghi chú và bước2 Xác nhận xóa/Hủy, khóa sửa/lưu khi master/profile off vẫn xem/xóa. Không hứa xóa hồ sơ/thu hồi chữ shop, lỗi có thể một phần nên không báo thành công; không chặn do đồng hồ lùi (L-66). Không tạo mới/tóm tắt/model/POST/TTS, chưa UI/A06. NFC/phạm vi/diff sạch, không build/test/API/key/GPU/adb.
+
+- 2026-10-25T14:37:45+07:00 — BẮT ĐẦU source-only so chữ M3 frontend404b8a71 với a4ac3111 §6.7, gồm điều kiện hiện thông báo và không hứa tóm tắt/gửi. Chỉ đọc Git/kiểm chuỗi và viết report, không build/test/runtime/API/A06.

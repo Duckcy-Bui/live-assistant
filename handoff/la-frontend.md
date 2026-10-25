@@ -623,3 +623,15 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 ## 2026-10-25T14:24:33+07:00 — T6.5c M3 đang làm
 - Worktree .worktrees/la-android-memory-ui, nhánh la-android-memory-ui từ main 584bb676. Đã đọc API M1 và PO privacy copy; đang nối màn xem/sửa/xóa riêng tư.
 - Kế tiếp: controller xác nhận/epoch + JVM, FLAG_SECURE/recents, archive assembleDebug. Không model/POST/adb/GPU.
+
+## 2026-10-25T14:37:09+07:00 — T6.5c M3 xong, chờ review
+- Nhánh/worktree la-android-memory-ui, từ main584bb676f9e559eec858d6c93a309e86d6c3de36. Code7d8ebf4021cbe86b9b709d07c50fd9611dc3a3c9 +404b8a71f107a6ecbf40300a58d39d49e269df5e; bằng chứng912a823e7c26b21ab098238110296af3d27d8f34. Cần đủ2commitcode, không chỉ404b. Cây sạch, không merge main.
+- Settings→Xem ghi chú, theo4profilemanifest; đủ6trường/nguồn/hạn30ngày. Chỉ sửa note cũ, giữID/SID/scope/revision/epoch; không tạo/tóm tắt/model/POST/TTS. Copy gitshowPOa4ac3111§6.7, hai bướcXóa→một hộpXácnhận/Hủy; token300s monotonic một lần, Hủy/đổi profile/ra nền mất. Khôngretryepochmới.
+- Cờfiles/a5/in/memory-ui.json {"memory_ui":true} phải0600/tệp thường/khôngsymlink/1link; mặcđịnhthiếu/tắt. Master/profileoff vẫnxem/xóa kho cũ; sửa cầncảhai, recheckflag trướclưu/bậtprofile. Khôngtựbậtfile hoặc GO. Activitynonexported, FLAG_SECURE+dialogSecureOn+recents screenshotdisabled/excludefromrecents+blackcoveronPause; sourcechưaA06.
+- Archive /tmp/la-frontend-memory-404b8a71 (android+profiles/no.git),10filecodeđổikhớpbyte; lệnh từarchive/android: ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21 CUDA_VISIBLE_DEVICES= ./gradlew --offline --no-daemon --max-workers=2 clean :app:assembleDebug :app:testDebugUnitTest :app:lintDebug. SUCCESS54s/54tasks53executed;402JVM(17mới)/0fail-error-skip;lint0error9warning.
+- APK /tmp/la-frontend-memory-404b8a71/android/app/build/outputs/apk/debug/app-debug.apk 23868347byte SHA b1b129a4ad48b726d71f79d75c358622b1ab0d3cf3282f5d25b0ed4dd5e9e1da; report android/evidence/memory-m3-404b8a71/README.md,7filebằngchứngtracked/SHAverified. Archiveđầu7d8ebf40đạt400nhưngsupersededcopycũ.
+- Khôngquyềnmới/khôngđổibrainstore/engine/GO/tiền;0API/key/adb/GPU/cài/device/CPUhog. A06/recents/IME/clipboard/AndroidFS/kill-reopen UNRUN;AM1–4/cờ/GOchưamở. Bướctiếp chờlead/QAreview. Quy tắc mới tảiCPU: uptime1phút<4, chỉ1agent/lượt, ghiloadđầu/cuối; khôngtựchạyhog.
+
+## 2026-10-25T14:37:52+07:00 — Review SQLite closing voice
+- Làm thay cho la-brain. Candidate4745fda9ef4f346118be7803cab8bfb9b7e1919a nền62d1e604, privatebranch la-review-sqlite-close từmain0d42ef3e, cherry-pick sạchd1438795.
+- Đang rà2wrapperro/legacytransaction/testlifetime; tiếpchạy fullbrain thường, khôngCPUhog/API/adb/GPU; báo verdict/hashreport.

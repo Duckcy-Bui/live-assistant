@@ -1135,3 +1135,8 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:33 brain lô 5 helper 3326411f → qa review cả chuỗi.
 - 10-25 14:34 qa lô 5 thường: 1 FAIL test_runtime.py:69 hedge_winner (policy .4/.2s total_turn_timeout, pump trễ 147ms) — ngoài lô 5, cùng ca lead thấy ở cand lô 4 dưới tải. test_runtime dùng policy thời gian thật nhỏ → cần ManualTimers/nhân tỉ lệ, giao brain sau M2 VN.
 - 10-25 14:35 cron: brain M2 VN, voice 6 bộ closing, frontend M3 build, qa lô 5 tải, po chờ; A06 không nối.
+- 10-25 14:36 watchdog: quy tắc lượt có tải: load1 < 4, một agent một lúc, ghi loadavg (gửi voice/brain/frontend/qa).
+- 10-25 14:37 frontend M3 xong 404b8a71 (402 JVM, lint 0 error, FLAG_SECURE) → qa sau lô 5 + po kiểm chữ; frontend review closing() voice thay brain.
+- 10-25 14:38 qa lô 5 ĐẠT ddc80751 (326 assert giữ); FAIL test_runtime:72 hedge ngoài lô 5 (brain sửa sau M2 VN). Hàng gộp: lô 4 (đang chạy lại brain) → lô 5 → M2 → closing() → M3.
+- 10-25 14:39 brain M2 VN 03c5f671 (V01–V16/C01–C05, 399 JVM) → voice review sau closing; brain → test_runtime.
+- 10-25 14:39 GỘP lô 4 test brain → main 61911ae2: voice 82c9b30e+081b0be0 (lead review). Brain lượt 1 4 FAIL test_runtime ở load ~11; chạy lại load 3,3→3,45: 787 PASS/4skip. 5 bộ còn lại xanh lượt 1 (tests 800, voice 665, app 190, android 150, node 284).
