@@ -971,3 +971,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 - 10-25 09:38 Q6 phân tích giọng thật xong 09:38: 120 decode, 30 WAV + metadata đã xoá; WER current 10,03% / +hotwords 10,03% / short 12,93% / no_prompt 20,32%; nestwidget 18,6–34,3% là phần sai chính; hotwords không giúp. Không đổi prompt/cờ.
 - 10-25 09:50 cron: A06 mất nối; ứng viên Q7/Q8 (3343b45/e9d6bc5/5889e1d + QA): tests 800 xanh, server/brain KHÔNG xong trong 500 s (treo?) — điều tra trước gộp.
 - 10-25 09:55 cron: A06 mất nối (GO A4 tự hết 11:04); brain tách 3 lịch E2E fake khỏi suite mặc định; qa review Q6 report.
+- 10-25 10:04 watchdog: brain tìm test chậm/treo late_headers; A06 mất nối (GO A4 tự hết 11:04).
