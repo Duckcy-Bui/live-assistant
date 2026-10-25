@@ -9,7 +9,7 @@ PC hiện gọi `memory_schema.safe_text` trên từng nguồn trước `begin_m
 - `SummarySourceFilter.inspect(String?)`: kiểm một nguồn chữ.
 - `inspectMessages(List<String>)`: ghép toàn bộ nguồn bằng LF rồi kiểm; phát hiện được nhãn `mật khẩu` và giá trị nằm ở hai đoạn liên tiếp. Đây là **kiểm cả nguồn**, không tự loại dòng nguy hiểm rồi gửi phần còn lại.
 - `SummarySourceCheck`: `canSend`, `sendableText`, `redactedText`, tập mã `reasons` bất biến. `toString()` chỉ chứa mã và cờ, không chứa chữ nguồn.
-- Mã đóng: `INVALID_TEXT`, `TOO_LONG`, `PC_UNSAFE`, `CREDENTIAL`, `OTP`, `EMAIL`, `CARD`. Không dùng exception chứa dữ liệu nguồn để báo lỗi nội dung.
+- Mã đóng: `INVALID_TEXT`, `TOO_LONG`, `PC_UNSAFE`, `CREDENTIAL`, `OTP`, `EMAIL`, `CARD`, `IDENTITY`, `BANK_ACCOUNT`, `PHONE`. Ba mã cuối chỉ dùng nội bộ, chưa nối wire/UI. Không dùng exception chứa dữ liệu nguồn để báo lỗi nội dung.
 
 Caller ở lát sau phải gửi **chính `sendableText` của nguồn đã kiểm**, không kiểm rồi lấy nguồn cũ/nguồn mới để gửi. Hiện chưa có caller sản phẩm nên chưa có bằng chứng 0 POST trên Android. Giá trị rỗng chỉ có nghĩa không thấy mẫu cấm; kiểm nguồn rỗng, quota, cờ, quyền xác nhận vẫn là trách nhiệm lớp gọi sau này.
 
@@ -29,17 +29,26 @@ Ranh giới từ dùng chữ/số Unicode và `_` như Python `re`; không dùng
 
 Giới hạn 12.000 Unicode code point/40 nguồn theo `MemoryPolicy` PC. Kiểm kích thước trước regex; từ chối C0 trừ LF/tab, surrogate đơn và null. Sau đó chuẩn hoá NFC, bỏ khoảng trắng hai đầu như `safe_text`. Không đụng byte prompt/profile. Số quá dài được quét tuyến tính khi kiểm Luhn. Đầu vào quá hạn/sai Unicode chỉ trả dấu che, không echo.
 
+## Bổ sung VN phiên bản 2 (PO 923e0ecf)
+
+Giữ nguyên v1 làm lịch sử. V2 nhận nhãn CCCD/CMND/căn cước, STK/số tài khoản, SĐT/điện thoại kèm số; mật khẩu/token với “của tôi/mình/bạn”, “đăng nhập”; OTP/PIN không giới hạn 4–8 số và số viết bằng chữ khi có nhãn. Không dùng checksum/độ dài để cho phép bí mật có nhãn đi qua. V01–V16 và C01–C05 đều phải bị chặn.
+
+Tạo bản dò NFD bỏ dấu, đổi đ thành d và chữ thường chỉ để tìm mẫu. Không trả bản dò làm nguồn. Khi khớp mẫu VN, che **toàn nguồn**, `canSend=false`, `sendableText=null`; không để sót phần giá trị sau dấu chấm/khoảng trắng hoặc nhiều dòng. Nguồn an toàn vẫn theo NFC/strip của PC như v1. Số không nhãn, “OTP hết hạn sau 30 giây”, “Điện thoại đã hết pin” và câu hướng dẫn không chứa giá trị vẫn được giữ. Quy tắc có thể chặn nhầm nhãn theo sau dấu phân cách trong văn bản mô tả; ưu tiên không tự gửi.
+
 ## Giới hạn riêng tư
 
-`[ĐÃ CHE]` là marker nội bộ, chưa phải câu chữ UI được duyệt. Bản đã che vẫn có thể chứa thông tin cá nhân không thuộc các mẫu này: không log, không telemetry, không dùng nó làm nguồn gửi thay thế. Bộ lọc hữu hạn có thể chặn nhầm (ví dụ chuỗi số hợp lệ Luhn hoặc email trong tài liệu) và bỏ sót bí mật không nhãn, bị mã hoá, viết cách điệu/zero-width, số viết bằng chữ hoặc tách giữa các ký tự. Kết quả `canSend=true` chỉ xác nhận không thấy các mẫu đã định nghĩa, không xác nhận nguồn không còn dữ liệu riêng tư. Màn nháp/recents và quy tắc quota khi huỷ/lỗi vẫn thuộc các lát sau.
+`[ĐÃ CHE]` là marker nội bộ, chưa phải câu chữ UI được duyệt. Bản đã che vẫn có thể chứa thông tin cá nhân không thuộc các mẫu này: không log, không telemetry, không dùng nó làm nguồn gửi thay thế. Bộ lọc hữu hạn có thể chặn nhầm (ví dụ chuỗi số hợp lệ Luhn hoặc email trong tài liệu) và bỏ sót bí mật không nhãn, bị mã hoá, viết cách điệu/zero-width, số viết bằng chữ không có nhãn được nhận hoặc tách giữa các ký tự. Kết quả `canSend=true` chỉ xác nhận không thấy các mẫu đã định nghĩa, không xác nhận nguồn không còn dữ liệu riêng tư. Màn nháp/recents và quy tắc quota khi huỷ/lỗi vẫn thuộc các lát sau.
 
 ## Kiểm offline
 
 ```sh
 python3 android/tools/memory_source_vectors.py --check
-python3 -m unittest discover -s android/tools -p test_memory_source_vectors.py -v
+python3 android/tools/memory_source_vectors_v2.py --check
+python3 -m unittest discover -s android/tools -p 'test_memory_source_vectors*.py' -v
 ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21 \
   ./android/gradlew -p android --offline testDebugUnitTest assembleDebug
 ```
 
 `memory-source-v1.json` chỉ ở test resources, 65 fixture giả; ghim SHA oracle Python + ba file PC liên quan. `--check` so nguyên artifact và các SHA, không sửa artifact. Nếu PC thay quy tắc, cần review/release vector mới, không âm thầm coi oracle cũ vẫn khớp. Không key thật, tài khoản thật hoặc hội thoại người dùng trong fixture. JVM/build không phải chứng cứ runtime Android hay nghiệm thu riêng tư.
+
+V2 có 103 nguồn + 30 ca ghép messages, ghim oracle Python/PC và SHA artifact v1. Chỉ fixture giả, chưa kiểm regex trên Android thật.

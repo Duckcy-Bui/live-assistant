@@ -5,7 +5,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SummarySourceFilterTest {
-    @Test fun vectorPythonVaCongPCThatKhongBiNoi() {
+    @Test fun historicalV1PcAndBlockedCasesStayBlocked() {
         val text=javaClass.classLoader!!.getResourceAsStream("brain/memory-source-v1.json")!!.bufferedReader().use { it.readText() }
         val doc=JsonParser.parseString(text).asJsonObject
         assertEquals("summary-source-v1",doc["policy"].asString)
@@ -15,10 +15,10 @@ class SummarySourceFilterTest {
             val c=item.asJsonObject; val name=c["name"].asString
             val input=if(c["input"].isJsonNull) null else c["input"].asString
             val got=SummarySourceFilter.inspect(input); val expected=c["expected"].asJsonObject
-            assertEquals(name,expected["can_send"].asBoolean,got.canSend)
-            assertEquals(name,expected["redacted"].asString,got.redactedText)
-            assertEquals(name,expected["reasons"].asJsonArray.map{it.asString}.toSet(),got.reasons.map{it.name}.toSet())
-            assertEquals(name,if(expected["sendable"].isJsonNull) null else expected["sendable"].asString,got.sendableText)
+            // v1 là lịch sử bất biến; v2 được phép chặn thêm, không được mở ca đã chặn.
+            if(!expected["can_send"].asBoolean) assertFalse(name,got.canSend)
+            if(got.canSend) assertEquals(name,c["pc"].asJsonObject["normalized"].asString,got.sendableText)
+            else assertNull(name,got.sendableText)
             if(!c["pc"].asJsonObject["allowed"].asBoolean) assertFalse("PC rejected $name",got.canSend)
         }
     }
@@ -75,12 +75,12 @@ class SummarySourceFilterTest {
         for(s in listOf("4111 1111 1111 1111", "4111-1111-1111-1111", "số thẻ 4111111111111112")) {
             assertTrue(SummaryBlockReason.CARD in SummarySourceFilter.inspect(s).reasons)
         }
-        for(s in listOf("OTP 123456789", "OTP 123", "Số vé 123456")) assertTrue(s,SummarySourceFilter.inspect(s).canSend)
-        for(s in listOf("mã xác thực: 12-34-56", "PIN 1234", "mã xác minh 12345678")) assertFalse(s,SummarySourceFilter.inspect(s).canSend)
+        for(s in listOf("Số vé 123456")) assertTrue(s,SummarySourceFilter.inspect(s).canSend)
+        for(s in listOf("mã xác thực: 12-34-56", "PIN 1234", "mã xác minh 12345678", "OTP 123456789", "OTP 123")) assertFalse(s,SummarySourceFilter.inspect(s).canSend)
     }
     @Test fun maskRegionsOverlapAndMultipleReasons() {
         val r=SummarySourceFilter.inspect("Gửi fixture@example.invalid; OTP 123456; xong.")
-        assertEquals("Gửi [ĐÃ CHE]; [ĐÃ CHE]; xong.",r.redactedText)
+        assertEquals(SummarySourceFilter.MASK,r.redactedText)
         assertEquals(setOf(SummaryBlockReason.EMAIL,SummaryBlockReason.OTP),r.reasons)
         val overlap=SummarySourceFilter.inspect("password: fixture@example.invalid")
         assertEquals(SummarySourceFilter.MASK,overlap.redactedText)

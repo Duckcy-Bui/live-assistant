@@ -4,7 +4,7 @@ import java.text.Normalizer
 import java.util.regex.Pattern
 
 /** M2 thuần RAM: không có POST/UI/log. Phát hiện vẫn CHẶN gửi, dù có bản che cục bộ. */
-enum class SummaryBlockReason { INVALID_TEXT, TOO_LONG, PC_UNSAFE, CREDENTIAL, OTP, EMAIL, CARD }
+enum class SummaryBlockReason { INVALID_TEXT, TOO_LONG, PC_UNSAFE, CREDENTIAL, OTP, EMAIL, CARD, IDENTITY, BANK_ACCOUNT, PHONE }
 class SummarySourceCheck internal constructor(val redactedText: String, reasons: Set<SummaryBlockReason>) {
     val reasons: Set<SummaryBlockReason> = java.util.Collections.unmodifiableSet(reasons.toSet())
     val canSend: Boolean get() = reasons.isEmpty()
@@ -32,6 +32,29 @@ object SummarySourceFilter {
     private val cardLabel = regex("(?:số\\s*thẻ|card\\s*(?:number|no)|\\bpan)\\s*(?::|=|\\blà\\b|\\bis\\b)?\\s*[0-9][^\\n]*")
     // Bao gồm địa chỉ nội bộ/Unicode. Không phải validator RFC hoặc danh sách mọi PII.
     private val email = regex("[^\\s@<>()\\[\\]{}\"';:,\\\\/]{1,64}@[^\\s@<>()\\[\\]{}\"';:,\\\\/]{1,255}")
+    // Chỉ view phát hiện được bỏ dấu; không sửa byte nguồn an toàn hoặc prompt.
+    private const val OWN = "(?:\\s+(?:cua\\s+(?:toi|minh|ban)|dang\\s*nhap|ngan\\s*hang)){0,2}"
+    private const val SEP = "\\s*(?::|=|\\bla\\b|\\bis\\b)\\s*"
+    private const val OPTIONAL = "\\s*(?::|=|\\bla\\b|\\bis\\b)?\\s*"
+    private const val OTP_LABEL = "\\b(?:(?:ma\\s*)?(?:otp|pin)|ma\\s*(?:xac\\s*thuc|xac\\s*minh|bao\\s*mat|dung\\s*mot\\s*lan))\\b"
+    private const val NUMBER_WORD = "(?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|tam|chin|muoi)\\b"
+    private val vn = listOf(
+        SummaryBlockReason.CREDENTIAL to regex("\\b(?:mat\\s*khau|khoa\\s*api|api[_ -]?key|token|(?:access|refresh|auth|id)[_ -]?token|client[_ -]?secret)\\b"+OWN+SEP+"\\S"),
+        SummaryBlockReason.OTP to regex(OTP_LABEL+OWN+SEP+"\\S"),
+        SummaryBlockReason.OTP to regex(OTP_LABEL+OWN+"\\s+(?:[0-9]|"+NUMBER_WORD+")"),
+        SummaryBlockReason.IDENTITY to regex("\\b(?:cccd|cmnd|(?:so\\s*)?can\\s*cuoc(?:\\s*cong\\s*dan)?)\\b"+OWN+OPTIONAL+"[0-9]"),
+        SummaryBlockReason.BANK_ACCOUNT to regex("\\b(?:stk|so\\s*tai\\s*khoan(?:\\s*ngan\\s*hang)?)\\b"+OWN+OPTIONAL+"[0-9]"),
+        SummaryBlockReason.PHONE to regex("\\b(?:sdt|dt|(?:so\\s*)?dien\\s*thoai)\\b"+OWN+OPTIONAL+"\\+?[0-9]")
+    )
+    private fun detectionView(s: String): String = buildString {
+        for(c in Normalizer.normalize(s,Normalizer.Form.NFD)) {
+            when(Character.getType(c)) {
+                Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt(),
+                Character.ENCLOSING_MARK.toInt() -> Unit
+                else -> append(when(c) { 'đ' -> 'd'; 'Đ' -> 'D'; else -> c })
+            }
+        }
+    }.lowercase(java.util.Locale.ROOT)
     private fun regex(p: String, ignoreCase: Boolean = true): Pattern {
         // Python re: \w = chữ/số Unicode hoặc _. JVM UCC còn nhận mark/joiner/connector.
         // Không dùng \b JVM để tránh bỏ sót key ngay sau các ký tự đó.
@@ -68,6 +91,11 @@ object SummarySourceFilter {
         fun match(pattern: Pattern, reason: SummaryBlockReason, full: Boolean=false) {
             val m=pattern.matcher(s)
             while(m.find()) { reasons+=reason; spans+=Span(m.start(),m.end()); if(full) hideAll=true }
+        }
+        val view = detectionView(s)
+        for((reason, pattern) in vn) if(pattern.matcher(view).find()) {
+            reasons += reason
+            hideAll = true // Che toàn nguồn: không ánh xạ offset sai sau bỏ dấu/NFD/LF.
         }
         pc.forEachIndexed { i,p -> match(p,SummaryBlockReason.PC_UNSAFE, i in setOf(3,4,6,7,8)) }
         for(p in listOf(credentials,bearer,cookie,jwt)) match(p,SummaryBlockReason.CREDENTIAL)
