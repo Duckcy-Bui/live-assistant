@@ -1,4 +1,5 @@
 """Cổng probe cache; chỉ CPU khi chưa mở cờ/GO. Không đọc key lúc import."""
+from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 import re
@@ -21,7 +22,7 @@ def code_pins():
 
 
 def ledger_admission(ledger):
-    with sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True) as conn:
+    with closing(sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True)) as conn:
         pending = conn.execute("SELECT count(*) FROM requests WHERE status='reserved'").fetchone()[0]
         amounts = conn.execute('SELECT amount FROM requests WHERE day=?', (ledger.day(),)).fetchall()
     return pending, ledger.cap - sum((Decimal(row[0]) for row in amounts), Decimal(0))

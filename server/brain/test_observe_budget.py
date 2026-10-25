@@ -1,5 +1,6 @@
 """Cửa sổ trượt bằng clock giả; ledger SQLite thật, không API."""
 import asyncio
+from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 import sqlite3
@@ -148,9 +149,11 @@ class ObserveBudgetTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_legacy_requests_unknown_timestamp_are_not_free_hour(self):
         legacy=Path(self.tmp.name)/'old'
-        with sqlite3.connect(legacy) as conn:
+        with closing(sqlite3.connect(legacy)) as conn, conn:
             conn.execute('CREATE TABLE requests(id TEXT PRIMARY KEY,day TEXT,reserved TEXT,amount TEXT,status TEXT,bucket TEXT)')
             conn.execute("INSERT INTO requests VALUES ('old','old-day','6990','6990','unknown',NULL)")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            conn.execute('SELECT 1')
         ledger=BudgetLedger(legacy,clock=self.clock,observe_policy=self.policy)
         self.assertFalse(ledger.begin_observe('a',self.policy))
         self.clock.advance(3600)

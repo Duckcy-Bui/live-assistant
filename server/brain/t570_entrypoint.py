@@ -4,6 +4,7 @@
     Giá ghim raw/binding; một GET public trước key/voice, không tự đổi snapshot.
 """
 import asyncio
+from contextlib import closing
 from dataclasses import dataclass
 from decimal import Decimal
 import importlib.util
@@ -53,7 +54,7 @@ def execution_plan(plan, *, port, settle_s, pricing, pricing_raw, config, output
 
 def ledger_admission(ledger):
     """Reserved mọi ngày đều chặn startup; unknown cũ vẫn nằm trong tiền ngày."""
-    with sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True) as conn:
+    with closing(sqlite3.connect(ledger.path.resolve().as_uri() + '?mode=ro', uri=True)) as conn:
         pending = conn.execute("SELECT count(*) FROM requests WHERE status='reserved'").fetchone()[0]
         rows = conn.execute('SELECT amount FROM requests WHERE day=?', (ledger.day(),)).fetchall()
     return dict(reserved_count=pending,
