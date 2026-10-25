@@ -1,3 +1,12 @@
+# Phụ lục bàn giao cuối sau quyền mở nhãn Q11 — 2026-10-25T19:06:11.838824+07:00
+
+- Nhánh `la-qa-cpu-repeat-54a9dda`, **HEAD cuối mới `8b6ce17d610f160b7d5208122a35450c3f7b0edf`**; tiếp sau commit bàn giao `114300fd` theo đúng một việc lead giao bổ sung. Source/test WIP không còn; mọi checker đã thoát. DỪNG, không mở việc mới.
+- **Q11 mở nhãn b2917d7b ĐẠT dẫn xuất offline**, báo cáo `bench/Q11-UNBLIND-b2917d7b-REVIEW.md`, commitQA ở trên chưa coi main đã gộp. Score37c1f237/raw4a95332c,mapbf1b7804,packet37e2e219,42object nguyênbyte/19ảnh/7SHAkhớp;tổng/strict/flags/transitions tínhđộc lập rồi rebuildJSONkhớp,3SHAâmreject,audit[],3/3trackedSHAkhớp.
+- BCH guidance10/10(22/22ý),limits8/10(18/20);B29/10(21/22),10/10(20/20). C04riêng1/1mỗiarm;D05hẹp/chặtBCH4/4→B23/4mấtý4/PASS→FAIL;L06/L09thêmý2khôngbù;cờL04firstusefulfalse→true. Sentencefragment10/21vs15/21khôngtoànđápcụt;critical/cụt/cắtý0theoPO,loaUNRUN. KhôngchọnB2mặcđịnh.
+- Quyền lead lần này cho kiểm **mapping-opened tracked** sau PO khóa; không còn “chưa review mở nhãn” như lịch sử bên dưới. Không mở privatefiledata,khôngsửađiểm/nguồn/loader/product/main,khôngAPI/GPU/ADB/build/DBlive. Inventory/bảngAPK/tạmgiữ của114300fd vẫn đúng mốc lịch sử; chỉ thêm commit review8b6ce17d. Không xóa artifact,APKff179776 vẫn giữ đúng đường dẫn đã bàn giao.
+
+---
+
 > CHỐT CUỐI 2026-10-25T18:59:19.840932+07:00: nhánh `la-qa-cpu-repeat-54a9dda`, HEAD **`114300fd651e24fb59b5e1cb670449d72234852c`**. Báo cáo/inventory đã commit trên QA, không main. Không code/test WIP hoặc tiến trình QA cần tiếp tục; giữ APK/raw/scratch, chưa xóa gì. DỪNG, không mở việc mới.
 
 # Bàn giao cuối la-qa — 2026-10-25T18:58:47.374106+07:00

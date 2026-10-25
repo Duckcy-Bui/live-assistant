@@ -1309,3 +1309,6 @@ T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9ed
 - 10-25 19:02 brain mở nhãn Q11 b2917d7b: 20 chung BCH 10/10+8/10, B2 9/10+10/10; C04 1/1; B2 chậm +181ms; không chọn mặc định. → po + qa kiểm.
 - 10-25 19:04 bàn giao cuối: voice d086d715, brain (inventory la-brain-worktrees-20261025.json), frontend 19:04 (69 ref, giữ legacy la-frontend-nguon chưa review), qa 114300fd. Còn po/qa kiểm mở nhãn Q11.
 - 10-25 19:05 cron: po/qa kiểm mở nhãn Q11; khác đã bàn giao, chờ giải tán; A06 không nối; cand Q11 chạy.
+- 10-25 19:06 qa mở nhãn Q11 ĐẠT 8b6ce17d. Chờ po.
+- 10-25 19:11 po mở nhãn Q11 ĐÚNG ed359d06. Gộp Q11 chung khi node xong, rồi giải tán team.
+- 10-25 19:11 GỘP Q11 lượt 5 → main 803ca192: brain aa6ce1eb/65e8d9c3/29ca5aec/b2917d7b, po 37c1f237/ed359d06, qa de5aeba7/8b6ce17d (2 commit cuối chỉ docs/bench). 6 bộ 0 FAILED (brain 855). KẾT LUẬN Q11: 20 chung BCH hướng dẫn 10/10 giới hạn 8/10 ≤3,5s 13/20; B2 9/10 + 10/10, 9/20, +181ms; B2 không đạt cổng không suy giảm → giữ mặc định (khớp Q10).
