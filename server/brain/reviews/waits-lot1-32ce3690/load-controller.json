@@ -1,0 +1,8 @@
+{
+  "cpu": 0,
+  "load": "one owned Python integer loop pinned to same CPU as pytest",
+  "load_pid": 2276936,
+  "load_reaped": true,
+  "elapsed_s": 186.92433469699608,
+  "suite_returncode": 0
+}

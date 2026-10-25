@@ -1,0 +1,19 @@
+{
+  "source": "32ce3690f1e64a011a16fa930ba745f5b90edf43",
+  "probe": "b056a16243828eb5fd58848d0917c15acece2e8d",
+  "base": "1a9356cdc1b2cbbb6927caca0e2b69c2361dd84d",
+  "time": "2026-10-25T13:37:23+07:00",
+  "artifacts": {
+    "cleanup-probe.json": "1e66fc8eebc026c2d333e6601cbea6172483b8465ddaaabeda619bf92df9c8da",
+    "cleanup_probe.py": "baa40999ec16a760193bae1869de25a7f06c1875a0016b6dc292ccaaa3bc5eff",
+    "frontend-probe.json": "0779dba31aa3d528bfb50badef79cc37f075fd0cdc050eff1b476ee58054cc86",
+    "load-audit.json": "37b361a332e324fb952040a77a4bb9fb25d6dafdfafd94ddde40c60cfebdac5a",
+    "load-controller.json": "ca496435130b2859d56e3bec440d88fe93a4e43a9c9a7a651a357b3b52437c94",
+    "load-junit.xml.gz": "05a4612ea7b88cbc1680fd8f4365e3db8d26095e677fd1aff235f62fa2e68da5",
+    "load.log.gz": "6e21cacd0c08577fcb82e03992a82c5cbf18fbfff089760ff26f802338b1de5f",
+    "load_suite.py": "ec632ed89bf674fac578ba49c316de35e141cc96844746724027aad4a338cb93",
+    "normal-audit.json": "77173fd4202bb72f9856aadd417831565c1a237afa6872bb51f42af7c5e6a4de",
+    "normal-junit.xml.gz": "d0da8d60c4513fe2766fa502ebdee707a582d01c1b0edf30b85a35286fad0c23",
+    "normal.log.gz": "61da84e15e40352d40a4d6012d0da7a4e5da7deb8d65292accc2103996df45d2"
+  }
+}
