@@ -462,3 +462,7 @@
 - 2026-10-25T15:05:44+07:00 DONE M4: la-android-memory-manual nền tạm1a3ee976; source c11167bf+97ccbfee+020c007e1009656a323d8338659b7331d4f0ea42, evidenceHEAD1a5cfc3123058375b90047ce135fdda89a3803e6. Copy POa112039e17mẫu khớp. Archive426JVM/0fail-error-skip(16mới),lint0error9warning,build54s; APK SHA67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042. Count+epoch chặn20/race khôngprune; giữnháp/full/lỗi, xácnhận cục bộ. Cờtắt/0API/adb/GPU/hog, A06 UNRUN, cây sạch; đã báo lead.
 
 - 2026-10-25T15:07:42+07:00 START a11y Android: nhánh la-android-a11y từ main3f859006; rà Main/Cài đặt/Ghi chú, sửa thấp rủi ro, giữcopy/luồng/tiền. Main chưa có Ghi chú, đang hỏi lead cách ghép nền; trước mắt rà2màn main. Unit/lint/archive offline, khôngAPI/adb/GPU/hog.
+
+- 2026-10-25T15:10:37+07:00 START ưu tiên pin-time: nhánh la-android-pin-time từ3f859006; thêm elapsed_ms/wall_ms schema2, parser giữlegacy4trường nullthờigian, JVM. A11y tạm chờ: Ghi chú đã có main869e21df, sẽ làm sau pin; khôngcherrypicktay.
+
+- 2026-10-25T15:14:37+07:00 DONE pin-time: source11820f8779ca90df41483d09e8f26b93bb597007 +evidence8b503a1619440367514d0fb688d9352de2f6b612;28JVM/0fail-error-skip/14s (7mới),schema2/cặpclock/legacy null/120mẫu đạt. KhôngAPK/device/API/adb/GPU/hog; đã báo voice+lead. Tiếp a11y trênmain869e21df, khôngcherrypick.

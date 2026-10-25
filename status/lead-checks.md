@@ -1164,3 +1164,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:07 watchdog: brain → kế hoạch A5 tự quan sát Android; voice → công cụ báo cáo log pin/nhiệt T6.2c; frontend → rà trợ năng Android.
 - 10-25 15:08 voice thấy log T6.2c thiếu timestamp mỗi mẫu (lỗi đặc tả của lead) → frontend thêm elapsed_ms+wall_ms; tool voice hỗ trợ cả 2 schema.
 - 10-25 15:08 GỘP T6.5c M3 (UI nhớ + E-01) + M2 (lọc bí mật + VN + code point) → main d383dd72: frontend 7d8ebf40..1a3ee976, po a4ac3111/f27bc896/20ef23d0, qa 04780f73/3b5f55ba, brain 8d02a0ff/03c5f671/9cacf0e1, qa 82764f51/d57b0ee8, po 923e0ecf, voice bb4a0879/39bc0aca. 6 bộ 0 FAILED (brain 799, tests 800, voice 665, app 190, android-tools 163, node 284); Gradle 428 JVM/lint OK, APK d1a89c04. Nhớ vẫn cờ TẮT.
+- 10-25 15:11 po M4 chữ ĐÚNG 1c30eb45; chờ qa M4.
+- 10-25 15:13 brain kế hoạch A5 tự quan sát 979f1a9a (6 lát O0–O5, 5 câu owner) → po rà + soạn AO1–AO5.
+- 10-25 15:15 cron: brain E01–E04, voice tool pin + review pin-time, frontend a11y, po rà A5 observe, qa chờ; A06 không nối; cand M4 chạy (giải xung đột copy 6.7/6.8).

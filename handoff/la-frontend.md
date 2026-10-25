@@ -668,3 +668,12 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 ## 2026-10-25T15:07:42+07:00 — Rà trợ năng Android
 - Nhánh/worktree la-android-a11y từ main3f8590065a403d158f6b8d17a3c1d3a7a6793d8e. Main chưa cóM3/M4 nên đã hỏi lead cách ghép phần Ghi chú; đang ràMainActivity/CaiDatActivity trước.
 - Phạm vi nhãn/nút48dp/chữ200%/contrast/thứtựTalkBack; sửa rủi ro thấp giữcopy/flow/tiền;unit+lint+archive, khôngadb/device/API/GPU/hog.
+
+## 2026-10-25T15:10:37+07:00 — Ưu tiên pin/nhiệt timestamp
+- Nhánh la-android-pin-time từ3f859006 theo lead, đang thêm schema_version2 + elapsed_ms/wall_ms mỗi JSONL; legacy4trườngđọcđược/thờigianunknown khôngsuy. KhôngđổiGO/nhịp/tiền/quyền.
+- Tiếp JVM/ghimmã, báo voice+lead. A11y riêng la-android-a11y chưa sửa code; lead đã báoM3/E01 vào main d383dd72/điềuphối869e21df, cấmcherrypicktay; saupin rebasenhánha11y lênmainnày đểrà3màn, M4đợigộpsau.
+
+## 2026-10-25T15:14:37+07:00 — Pin-time xong; tiếp a11y
+- la-android-pin-time từ3f859006: source11820f8779ca90df41483d09e8f26b93bb597007, report/evidence8b503a1619440367514d0fb688d9352de2f6b612, android/evidence/pin-time-11820f87/README.md. Schema2 clockđầutick at/now từSystemClock/Systemcurrent inject; parserlegacy4khóa clocksnull; bytecap30720 giữ120mẫu/2h.
+- Archive /tmp/la-frontend-pin-time-11820f87 focused pin.*28JVM/0fail-error-skip/14s;7mới gồmlegacy/clockwallnhảy/codecstrict/120dòngmaxlong. KhôngAPK/lint/full/device,khôngAPI/adb/GPU/hog/mainmerge. Báovoice+lead.
+- A11y la-android-a11y đã rebase nhánh chưa có code lên869e21df7fbc472378b158e8cef7a45f4f197396 theo hash lead, cóM3/E01. Khôngcherry-picktay. TiếpMain/Cài đặt commitriêng, rồiGhi chú commitriêng; M4đợi leadgộp.

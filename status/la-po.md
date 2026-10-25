@@ -854,3 +854,7 @@
 - 2026-10-25T14:58:30+07:00 — XONG nháp status/afternoon-report-20261025.md:20dòng/SHA256 4773c417f8b33c6614f5904a3d61a8e031818e33e6f49d5e45b12f599f35995a. Đủ mainđỏ1lần đãsửa/quytrình6bộ,21filelô1–5+test_runtime,PC5s/Q12,historyTTSđọcxong,nhớM1–M4/cờTẮT,SQLitekhôngtáihiện+closing,APK112fec2e cũtrướcM1,tiền1082,96đ vàchờQ10/Q11/Q12/AM/A06. Test_runtime/M2VN-BMP/M3 ghi chờ kiểm/gộp theo nguồn14:56, không tự ghi đãgộp. NFC/diff sạch; không gửiowner/commitđiềuphối, khôngAPI/test/A06/GPU.
 
 - 2026-10-25T15:06:17+07:00 — BẮT ĐẦU M4 source-only theo lead: chỉ diff1a3ee976..1a5cfc31 (c11167bf+97ccbfee+020c007e), so a112039e §6.8/câu không hứa tóm tắt-gửi; chỉ đọc Git/viết report, không build/test/API/A06.
+
+- 2026-10-25T15:11:27+07:00 — XONG rà chữ M4 source-only: ĐÚNG trong phạm vi 1a3ee976..1a5cfc31, đối chiếu a112039e §6.8; 13 hằng + 4 mẫu câu khớp nguyên văn, không hứa tóm tắt/gửi. Báo cáo docs/spec/m4-copy-source-review.md, commit 1c30eb45c2133bc9b205cc0f86f9491a727169cc. Đã kiểm NFC, 3 SHA nguồn và diff sạch; không build/test/UI/A06/API/GPU. Không mở lại M3/M1, không sửa code/copy.
+
+- 2026-10-25T15:14:27+07:00 — BẮT ĐẦU rà kế hoạch tự quan sát Android 979f1a9a: riêng tư/MediaProjection/M2 ảnh, giữ chỗ/trần tiền, AO1–AO5. Chỉ đọc tài liệu và kiểm phép tính, viết report trên nhánh mới từ main; không mã/runtime/API/A06.
