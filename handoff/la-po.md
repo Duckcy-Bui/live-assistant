@@ -1448,3 +1448,9 @@ Bước tiếp: chờ lead báo sau Q11 để áp copy Q12 theo L-67, không t�
 2026-10-25T16:28:45+07:00 — XONG áp docs Q12: commit7811c9ec52939b540dc179224341fa0d5888d439, nhánh la-po-q12-copy-apply-20261025 từ5be994b0; chỉ ui-copy.md/user-guide.md (+11/-7), PC/web lượt thử3000ms/L-67, số động máy chủ, nhắc chốt sớm. Android/config/web code nguyên byte; các5giây WAV/con trỏ/ACK và câu cũ1,5giây giữ nguyên. Kiểm phạm vi/NFC/git show--check PASS; phép so văn bản lần đầu bắt nhầm dòng mới1,5giây, đã kiểm lại đúng, không đổi sản phẩm. Không suite/build/API/GPU. Đã báo lead qua Herdr, nhờ chuyển voice vì ô nhập voice có chữ; chờ hash config3000, không tự claim đã áp cấu hình.
 
 Bước tiếp: lead review/pick docs, ghép hash voice cấu hình3000 và kiểm welcome/countdown đúng lượt; không tự chạy probe/trả tiền. Nếu Q11 freeze lại thì giữ chỉ đọc/soạn nhẹ. Lệnh kiểm tài liệu: git show --check --stat 7811c9ec; không có test ứng dụng cần chạy cho thay đổi này. Nhánh sạch, không gộp main.
+
+## 2026-10-25T16:37:38+07:00 — Copy ghi chú chỉ metadata
+
+2026-10-25T16:37:38+07:00 — XONG Android copy6.9: commit0e830b88cb42772fe2c5b409528f33e091a90df0, nhánh la-po-android-memory-unavailable-copy-20261025 từa97beb49; chỉ thêm20dòng android-ui-copy.md. Nhãn Ghi chú không hiển thị được/(mục n), mô tả1câu chung, khôngID/nội dung/lýdochặn; chỉ Xóa và tái dùng2bước6.7.4, đếm xóa toàn bộ gồm mục metadata. Copy cũ nguyên byte/NFC/diff PASS, không source/UI/runtime/API. Ô nhập frontend/lead có chữ nên chưa prompt ghi đè; hash bàn giao trong status và phản hồi.
+
+Bước tiếp: frontend áp copy theo hash kho/controller được lead giao, không dùng thứ tựhiểnthị làmID xóa. Lead review/gộp docs; chưa có bằng chứng runtime hoặc khả năng đếm toàn tập từ reviewcopy này. Nếu ô nhập còn chữ thì không gửi đè; cần chuyển hash khi kênh sẵn. Kiểm tài liệu: git show --check --stat 0e830b88. Nhánh sạch; không test ứng dụng/build cần chạy.

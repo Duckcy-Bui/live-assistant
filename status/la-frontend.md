@@ -476,3 +476,7 @@
 - 2026-10-25T16:02:55+07:00 RECOVER sau terminal/Herdr sập15:54: đã đọc handoff/status, kiểm la-frontend sạch HEAD14c41e59 và la-android-a11y sạch HEAD01ea95387ab32f1da5fa43d53ce113bdb3c25d98; main xác nhận0c1082a96da92ad37866a5383986ba7e70e4d055. A11y sourcebfc712cb đã xong từ15:40,12 checksum bằng chứng khớp; không còn WIP code, chờ QA/PO review. Giữ freeze/Q11, không chạy lại test/Gradle/API/adb/GPU/CPU nặng, không commit/merge main.
 
 - 2026-10-25T16:28:03+07:00 START test-only UI xoá note unsafe: la-android-memory-unsafe-tests từ main5be994b048d1605b7f4166f1a14c4e66942a0fc1. Source Kotlin erase bỏ decode nội dung nhưng list/prune decode tất cả; nghi UI mới không lấy được snapshot/xác nhận khi unsafe. Đang thêm JVM controller + probe đỏ tách riêng, không sửa sản phẩm; không hog/API/adb/GPU.
+
+- 2026-10-25T16:36:41+07:00 DONE test/report P2 Kotlin unsafe: source113a2dd49943e3fdf59cc1fed34afb6f33e484fc + HEADreporteed937a964c7d2aa2b7f96a901ee6c3114936d89, la-android-memory-unsafe-tests nền5be994b0, cây sạch.66JVM PASS/37s(4mới),3regression đỏ riêng12s UI mởmới/TTL. Production unchanged; đã báo lead/brain. Lead phân brain kho+batDauXoa; frontend chỉCompose sauhashbrain; đã xinPOcopy. KhôngAPI/adb/GPU/hog/mainmerge.
+
+- 2026-10-25T16:42:00+07:00 START Compose unavailable: nhánh/worktree mới la-android-memory-unavailable-ui từ15d710d1377319beddafb5ee263585be626c54d4 theo lead. Copy PO0e830b88§6.9; chỉ UI/copy/state/tests, không sửa kho/controller. Đếm cảunavailable/xoá2bước/cờtắt vẫnxoá; unit+archivebuild, khôngAPI/adb/GPU/hog/mainmerge.

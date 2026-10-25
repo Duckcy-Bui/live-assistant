@@ -1220,3 +1220,12 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 16:28 po copy Q12 7811c9ec; chờ voice config 3000 rồi ghép chung.
 - 10-25 16:33 frontend: Android có P2 tương tự (prune/list decode unsafe chặn TTL + UI) trên main (cờ nhớ TẮT, chưa ảnh hưởng người dùng). Brain sửa kho trước O0, frontend sửa UI sau.
 - 10-25 16:35 cron: brain Android retention, voice a11y build, frontend report test, qa E01–E04 recheck, po chờ; A06 không nối; cand Q12 chạy.
+- 10-25 16:36 frontend test P2 Android eed937a9 (3 đỏ đúng); po soạn copy 6.9 mục không hiển thị được.
+- 10-25 16:36 qa E01–E04 retention ĐẠT afe304f2 (12 FAIL→12 PASS). Gộp sau Q12.
+- 10-25 16:36 cand Q12: 3 FAIL brain (test_config:29 assert 5000; test_q11_candidate schedule; test_t570_entrypoint complete) do đổi config → KHÔNG gộp; voice sửa test theo L-67, chạy đủ 6 bộ.
+- 10-25 16:38 watchdog: po copy 6.9 0e830b88 → frontend; qa/po rảnh chờ (không việc gấp).
+- 10-25 16:38 voice a11y ĐẠT f9088318 (448 JVM, lint 0 err). Gộp chung E01–E04 + a11y sau khi run Q12 xong.
+- 10-25 16:41 brain Android retention 15d710d1 (464 JVM, 3 FAIL→PASS) → qa review; frontend UI trên nền đó.
+- 10-25 16:43 qa đang review 15d710d1: kho đúng hướng; đếm 20 bản ở TaoGhiChu.kt:18/GhiChuActivity:186–187 chưa cộng unavailable → frontend sửa cùng UI; gộp Android retention cùng phần frontend.
+- 10-25 16:44 qa Android retention: kho ĐẠT (464 JVM), P2 tích hợp M4 TaoGhiChu.kt:18 (probe manualFullGuard FAIL) → frontend đã được giao sửa cả TaoGhiChu + GhiChuActivity.
+- 10-25 16:45 cron: voice sửa test Q12, frontend UI unavailable + count, brain O0, qa report retention, po chờ; A06 không nối; cand chung chạy.

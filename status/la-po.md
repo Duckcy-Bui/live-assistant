@@ -876,3 +876,7 @@
 - 2026-10-25T16:27:04+07:00 — BẮT ĐẦU áp copy Q12 theo lead mở băng: nhánh mới từ5be994b0, chỉ docs PC/web theo0b9ff3a7/L-67, phối hợp voice3000ms; Android nguyên byte, không config/web code/test nặng/API.
 
 - 2026-10-25T16:28:45+07:00 — XONG áp docs Q12: commit7811c9ec52939b540dc179224341fa0d5888d439, nhánh la-po-q12-copy-apply-20261025 từ5be994b0; chỉ ui-copy.md/user-guide.md (+11/-7), PC/web lượt thử3000ms/L-67, số động máy chủ, nhắc chốt sớm. Android/config/web code nguyên byte; các5giây WAV/con trỏ/ACK và câu cũ1,5giây giữ nguyên. Kiểm phạm vi/NFC/git show--check PASS; phép so văn bản lần đầu bắt nhầm dòng mới1,5giây, đã kiểm lại đúng, không đổi sản phẩm. Không suite/build/API/GPU. Đã báo lead qua Herdr, nhờ chuyển voice vì ô nhập voice có chữ; chờ hash config3000, không tự claim đã áp cấu hình.
+
+- 2026-10-25T16:36:58+07:00 — BẮT ĐẦU copy Android6.9 cho ghi chú chỉ metadata/không hiển thị được: từmaina97beb49, nhãn/mô tả chung/đánh số, tái dùng xóa2bước6.7.4 và đếm xóa cảhồsơ; chỉ docs, không kho/controller/UI/runtime/API.
+
+- 2026-10-25T16:37:38+07:00 — XONG Android copy6.9: commit0e830b88cb42772fe2c5b409528f33e091a90df0, nhánh la-po-android-memory-unavailable-copy-20261025 từa97beb49; chỉ thêm20dòng android-ui-copy.md. Nhãn Ghi chú không hiển thị được/(mục n), mô tả1câu chung, khôngID/nội dung/lýdochặn; chỉ Xóa và tái dùng2bước6.7.4, đếm xóa toàn bộ gồm mục metadata. Copy cũ nguyên byte/NFC/diff PASS, không source/UI/runtime/API. Ô nhập frontend/lead có chữ nên chưa prompt ghi đè; hash bàn giao trong status và phản hồi.
