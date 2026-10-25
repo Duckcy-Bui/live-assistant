@@ -451,3 +451,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead10:41 báo Q8 sắp chạy bằngkey+GPU. Không dùngGPU,không đọc/dùngkey,không gọiAPI kểcảGET tới khi lead báo xong; HOLD cóhiệulực ngay,chưađược suy quyềntrước giờchạythật hoặc tựhếthạn theođồnghồ. Chỉthị thaytrạngtháihếtHOLD10:34.
 - Frontendchỉghistatus/handoff,chờlead; khôngcode/test/build/probe/thiếtbị/server/cờ/runtime. KhôngdùngGO/slotcũ,khôngsuytrạngtháigộpmainkhileadchưanêu.
+
+## 2026-10-25T11:09:34+07:00 — Q8 xong, main mở băng và hết HOLD
+
+- Lead11:09 báo Q8 xong, main mởbăng/hếtHOLD GPU/key/API, thay chỉthị10:41. Tin này chưa nêu sốtiền/kếtquả nên frontendkhông tựđiền hoặc suykếtluậnnghiệmthu.
+- Chỉghistatus/handoff,chờleadgiaoviệc; khôngcode/test/build/thiếtbị/server/cờ/key/API/GPU/runtime mới. MởbăngkhôngcấpGO/slot mới hoặc quyềndùngGOcũ.
