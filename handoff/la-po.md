@@ -1238,3 +1238,9 @@ Bước tiếp: báo lead kết luận ĐÚNG và hash; không sửa điểm, kh
 Bước tiếp: lead đọc/commit hai file điều phối và quyết định gửi owner; PO không tự gửi hoặc coi đề xuất là GO. Bản Q6 giữ đúng lịch xóa âm: xóa sau phân tích; quá7ngày dọn khi máy chủ chạy, PC tắt lâu thì lần mở kế tiếp trước việc khác. Q8 là đo có kiểm soát, không bật mặc định B/cache/hint; chốt chất lượng trước chạy. Handoff cũ mô tả Q2/Q3 chưa chạy đã được thay bằng kết quả mới trong hai file. Không thay file điểm mù hoặc audit. Kiểm tài liệu: `git diff --check -- status/morning-report-20261025.md status/owner-questions-20261025.md` ở cây chính; không cần lệnh thử thật.
 
 - 2026-10-25T03:44:46+07:00 — Báo hoàn tất qua phản hồi hiện tại: kiểm đáy Herdr lead thấy ô nhập không trống nên không prompt/chèn tin. Hai file điều phối đã sẵn để lead commit, chưa gửi owner.
+
+## 2026-10-25T08:39:19+07:00 — TASKS theo L-63
+
+2026-10-25T08:39:19+07:00 — XONG lead 08:38: chỉ sửa cột trạng thái 5 dòng TASKS cây chính: T5.40, T5.68, T5.70, T6.2, T6.4. L-63: owner duyệt A4 cap1000/Q1, 30 câu cáp 0đ/Q9 và ghi âm chỉ laptop0600/xóa theoQ6; hint/lock giữTẮT/Q4–Q5; Q7 bùL02 chờ lead chốt trần+GO; Q8 ba điều kiện cap3000/1000mỗiđiều kiện chờQAplan+leadghim/GO. Đồng thời thay trạng thái cache/A-B chưa chạy đã cũ bằng số thật25/10, giữ Bchưa đủchọn/L-57chưađạt. Không đổi mô tả/người/bằng chứng các cột khác, không thêm dòng; diff5thêm/5bớt vàcheck sạch. Khôngcommit/mainmerge/run/API/GPU/A06/ghiâm; leadcommit.
+
+Bước tiếp: lead commit TASKS; brain soạn Q7/Q8, QA review, lead ghim + cấp GO cụ thể rồi mới chạy. Chủ dự án duyệt kế hoạch/quỹ chưa phải GO thực thi hoặc kết quả đạt. Không thay TASKS dòng lịch sử điều phối 23/10. Lệnh kiểm tài liệu ở cây chính: `git diff --check -- TASKS.md`; không cần test ứng dụng.

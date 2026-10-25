@@ -366,3 +366,9 @@
 - 2026-10-25T02:49:48+07:00 — HOLD theo lead02:49: T5.70 run3 đang chạy, không dùng GPU/key/API kể cả GET tới khi lead báo xong. Chỉ ghi điều phối, không test/build/probe/runtime.
 
 - 2026-10-25T03:14:00+07:00 — Lead03:13 báo T5.70 run3 xong:58/60 scored,425,39đ khớp shop; main MỞ BĂNG/hết HOLD. PO chờ bảng mùP/Q từ brain để chấm; frontend chỉ ghi nhận/chờ việc, không test/API/GPU mới.
+
+- 2026-10-25T08:38:57+07:00 — Bắt đầu rà runbook A4 theo lead08:38/L-63Q1 đồng ý cap1000; pin main2fec5871, đối chiếu docs/source/APK54a74b09 và CLIhelp offline. Không A06/build/adb/API/key/GPU.
+
+- 2026-10-25T08:40:20+07:00 — Rà runbook L-63 main2fec5871 xong candidate e00e467b25333b51f6b79c4b812c18c1d959648a, chỉ3dòng/29dòng tổng;17bash-n+5links+APK54a đủSHA PASS. Đã gửi QA/lead; main chưa có APK build, artifact54a ở la-android-cap-audio, app tree trùng main. Cây nhánh sạch, không build/adb/API/key/GPU; chờ review.
+
+- 2026-10-25T08:43:12+07:00 — RunbookL63 e00e467b ĐẠT docs/source QA6e4be3752dcfdc4e41dd320e07c33e84eea5d606; đã đọc report,17bash-n/5links/29dòng/docSHAce5a3797/APK54a đủSHA khớp. Không blocker/cây sạch; báo lead, chờ điều phối gộp/cài, không build/adb/API/key/GPU.
