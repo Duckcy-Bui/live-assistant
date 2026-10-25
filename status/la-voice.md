@@ -519,3 +519,5 @@
 - 2026-10-25T11:50:01+07:00 — XONG T6.2boffline833e84c5/mainbase54a9dda3:runbook1trang+collector2dumpsys+50CPUPASS,fakeadb/clock,khôngmáythật/GPU/API. A2mixed/block0WERchính/10,20optional/haopinnull,đãbáolead,chờreview/GOmáy.
 
 - 2026-10-25T11:51:04+07:00 — START T5.82 chữ→đoạn đầu theo lead:la-voice-t582-first-chunk từmain8993ec13;offline replayQ8/run3,ngưỡng25/20/15+phrase;chưađổimặcđịnh. GPUVieNeu/STTchỉsauxácnhậnrảnh/khôngruntimekhác,0đAPI.
+
+- 2026-10-25T11:59:34+07:00 — T5.82 GPUphaseVieNeu23xong/processoff,Whisper23đangchạysession85677/GO11:54;pendingP2FIFO833e84csauT5.82theolead,probece8b5d3a.

@@ -1018,3 +1018,11 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:54 po T6.5a chữ ĐÚNG 78649238; giao po B2-ngắn ≤2400 byte tổng (dự phòng) + nháp Q11 owner.
 - 10-25 11:55 watchdog: 5 agent chạy (po B2-ngắn/Q11 nháp, voice T5.82 GPU, brain T5.81 B2/Q11, frontend T6.2c contract ổn, qa T6.2b/T6.5a). Cand T5.81(1) 5edd4100+qa ed369cb0: lead đọc diff (finish event, consumer if/elif bỏ qua kind lạ), CPU đang chạy.
 - 10-25 11:55 cron: 5 agent chạy, không chặn; A06 không nối; cand T5.81(1) CPU đang chạy.
+- 10-25 11:56 qa T6.2b: P2 FIFO treo ở cap_pin_nhiet.py:146 (52/53); giao voice sửa O_NONBLOCK sau T5.82.
+- 10-25 11:56 qa T6.2b report ce8b5d3a CHƯA ĐẠT (P2 FIFO); chờ voice sửa. qa sang T6.5a.
+- 10-25 11:59 brain plan Q11 9311fcb3. Lead chốt B2 max_tokens 320, control BCH 240, trần 1250đ/arm 2500đ/run; qa review plan; po nháp Q11 owner; brain làm binding/fake50 song song, chưa GO.
+- 10-25 11:59 qa T6.5a ĐẠT 61d0ad2f (322 unit, lint 0 error, APK e982d4d7). Gộp sau T5.81(1): adffde73 + po 026031f4/78649238 + qa 61d0ad2f.
+- 10-25 12:00 voice trả GPU 11:59:45 (T5.82: VieNeu+Whisper 23/23 EXIT0; WER nghe lại 8,72%, đoạn ≤24 ký tự 7,55%). Slot GPU đóng.
+- 10-25 12:00 po c3a2abb3: B2-ngắn ≤2400 (max 2324, dự phòng) + nháp Q11 owner; lead gửi Q11 cùng Q10.
+- 10-25 12:01 qa plan Q11 ĐẠT 58163b0f (B2-320 upper 2343,25đ < trần 2500); qa kiểm B2-ngắn c3a2abb3 trong lúc chờ.
+- 10-25 12:02 GỘP T5.81(1) → main 72823f09: brain 5edd4100 + qa ed369cb0. CPU: brain 759/3skip, tests 800, app 190, android-tools 93, node 284; voice lượt1 1 fail/642 (chạy cùng lúc voice dùng GPU, không lấy được tên), chạy lại 643/643 PASS. Ghi nhận flake voice chưa định danh; lần sau chạy -rf.
