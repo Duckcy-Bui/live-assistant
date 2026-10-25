@@ -1,0 +1,17 @@
+{
+  "audio_read": false,
+  "baseline_prompt_terms": 4,
+  "candidate_sha256": "fc1817bd2d7a26dbcfede7be1b5df0190834749fbac4242ab34fff3f9381e268",
+  "case_occurrences": 19,
+  "glossary_terms": 16,
+  "nest_cases": 8,
+  "nest_words": 102,
+  "owner_wer_measured": false,
+  "peer": "659e30e5655eb8393907f4eea2cffaa82bfd8db2",
+  "performance": "UNRUN",
+  "prompt_ascii_bytes": 170,
+  "reference_cases": 30,
+  "reference_words": 379,
+  "runtime_enabled": false,
+  "status": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "peer": "659e30e5655eb8393907f4eea2cffaa82bfd8db2",
+  "passed": 17,
+  "pytest_seconds": 0.24,
+  "exit_code": 0,
+  "blocked_attempts": [],
+  "real_model": false,
+  "owner_audio_read": false
+}
