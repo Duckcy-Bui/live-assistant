@@ -995,3 +995,4 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:15 gộp Q7 report + mở nhãn theo thứ tự QA (80c90cf→efa30fb→df09514→d50f1ca→d930289→643e48a + db87b91); brain 736/3 skip, tests 800.
 - 10-25 11:15 cron: A06 mất nối; brain phân tích Q8 + gói mù PQR.
 - 10-25 11:25 po khoá điểm mù Q8 3e75233 (SHA 5d865a90… commit = đĩa); lead cho brain mở nhãn.
+- 10-25 11:25 cron: A06 mất nối; brain mở nhãn Q8.
