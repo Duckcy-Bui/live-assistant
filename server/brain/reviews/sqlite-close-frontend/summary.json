@@ -1,0 +1,41 @@
+{
+  "candidate": "4745fda9ef4f346118be7803cab8bfb9b7e1919a",
+  "candidate_base": "62d1e604",
+  "review_main": "0d42ef3ec1176c7d9492eeed4019d8f28fc604e3",
+  "pick": "d1438795",
+  "run_revision": "7392add95d99542e3ea070c6df0bf0e42bcafd1e",
+  "candidate_byte_matches": {
+    "server/brain/t540_guards.py": true,
+    "server/brain/t570_entrypoint.py": true,
+    "server/brain/test_observe_budget.py": true,
+    "server/brain/test_sqlite_connection_lifetime.py": true
+  },
+  "focused": {
+    "passed": 28,
+    "seconds": 2.21,
+    "audit": [],
+    "junit": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "brain": {
+    "passed": 799,
+    "subtests": 3194,
+    "skipped": 4,
+    "seconds": 132.67,
+    "audit": [],
+    "junit": {
+      "tests": 3997,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4
+    }
+  },
+  "load_context_before": "14:39:06 3.90 5.33 5.31",
+  "load_context_after": "14:41:46 5.44 5.71 5.46",
+  "cpu_hog": false,
+  "gpu_api_adb": false
+}
