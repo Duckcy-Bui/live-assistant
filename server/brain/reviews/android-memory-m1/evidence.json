@@ -1,0 +1,34 @@
+{
+  "base": "f0fb36aeb60bd46e675c47924066619fffaf5488",
+  "time": "2026-10-25T13:22:38+07:00",
+  "totals": {
+    "tests": 375,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "memory_tests": 21,
+  "python_vectors": 33,
+  "apk_sha256": "0c36f94d1dc604bb7ba811c6a885260a862ec768d0b75a19f1df0d4bd885be76",
+  "runtime": "UNRUN Android Os/PFD/SELinux/device/cross-process/crash durability; JVM core with POSIX temp adapter",
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/AndroidNoteFiles.kt": "b80c1f8bf56059c0821e4848e0b9731d272db97bab3b6f4e3a9475ce9f472680",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "bbf0e519bc132825cd8dd2acff0bb4b68fe6670e26dfe3a009c8afdf584910d3",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "0b5e120a587ead3582c883070d1b395905ada292e76ca8f7f3b7f913c9aae4e5",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/NoteFiles.kt": "ba4c04c8e60a4b2f9d463331bd6b622ed04d469cda51f7bc77fdd7055abbcbfd",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/JvmNoteFiles.kt": "d8acd8dc66b036d07a02a8acc2f6312080233d5d184d5174d1afd9ef25723f4a",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemoryNoteStoreTest.kt": "e6dceb1f96e36f4af8f8e049e9b523589a64e96f378a8c2b3fbae31095cc61f0",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/MemorySchemaTest.kt": "7f084aa7615ba4a0e16edd389c5d266f94f03a1326260d8d6949ea794f976920",
+    "android/app/src/test/resources/brain/memory-note-v1.json": "1273e3b536aa8fbfb13776bd27059aead9214dc03ec4ef2d7c70a6e6fbca6914",
+    "android/tools/sinh_mau_memory_note.py": "30aaaafede2dadc8279bf4bc0d8afbe705db436c875f00e1e3a30bec151d8a29"
+  },
+  "artifacts": {
+    "junit.json.gz": "9fc385c2a7a96ba76f558ea5ecfa70d80bb97fe6edaf404448a2f2112f85ae07",
+    "la-brain-memory-final.log.gz": "63c90305d7fa27f3d6a2dd148f9d7c05474f3973df87e390c65fbc0823583c8e",
+    "la-brain-memory-final2.log.gz": "75938dd20ac819070d20b92bebbf601bee9c2e99a41661b312476a136554583a",
+    "la-brain-memory-focused.log.gz": "0b1df3e46d855da223ad2bf9d60d0d2d61b7c714cb33063bae9ef146d40b49d1",
+    "la-brain-memory-focused2.log.gz": "65393fe75df1618de0362fcfa6cb7a40a5d9a862cd22c6675385a430ccffdc7b",
+    "la-brain-memory-focused3.log.gz": "9f8800186b61c29cd2b24c0a66b9368c0aaf31fbfc8934aa798b05bf7621d81a",
+    "la-brain-memory-full.log.gz": "e7b9e3d8c5f0de66e075a80e6a1a252baf62067dd1d8ae5eb8c5d8c215c0081f"
+  }
+}

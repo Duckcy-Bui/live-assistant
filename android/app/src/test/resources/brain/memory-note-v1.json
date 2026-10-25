@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "scope": "PC note schema fixture; no disk/runtime",
+  "sources": {
+    "server/brain/memory_schema.py": "95637192113fdb6ad7820c71d3fa2026057326ee7ea41e6acf6d161013042b26",
+    "server/brain/memory_store.py": "a485ee474f7f15a790ee497e429ea8ac1cb90b88e40df15ec9472036d1aae77e",
+    "server/brain/memory_policy.py": "dde31cfcde218ec56917b6c14dcd7824750551c844766048dc4fa846dfd81a21",
+    "android/tools/sinh_mau_memory_note.py": "30aaaafede2dadc8279bf4bc0d8afbe705db436c875f00e1e3a30bec151d8a29"
+  },
+  "cases": [
+    {
+      "name": "base",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "code",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"code\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"code\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "nestwidget",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"nestwidget\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"nestwidget\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "viet-tai-lieu",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"viet-tai-lieu\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"viet-tai-lieu\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "nfd_strip",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"  Việc đã làm  \",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đã làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "emoji_80_points",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "emoji_81_points",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱🌱\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "title_9_words",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"một một một một một một một một một \",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "next_160",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"đđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđ\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"đđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđ\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "next_161",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"đđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđđ\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "content_large",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ đ \",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "content_emoji",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 \",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱 🌱\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "private_key",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"sk-fixtureonly12345678\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "password",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"mật khẩu: gia-lap\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "bearer",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Bearer fixture\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "html",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"<script>x</script>\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "fence",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"```text\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "transcript",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"user: fixture\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "audio",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"data:audio/wav,fixture\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "nul",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"a\\u0000b\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "empty_title",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\" \\t \",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "pending_3",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"a\",\"b\",\"c\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "uncertain_3",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"a\",\"b\",\"c\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "pending_empty",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\" \"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "assistant_said",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"assistant_said\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"assistant_said\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "user_confirmed",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_confirmed\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": true,
+      "normalized_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"next_step\":\"Chạy kiểm thử\",\"pending\":[\"Chưa kiểm xong\"],\"uncertain\":[\"Chưa rõ thiết bị\"],\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_confirmed\"}]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}"
+    },
+    {
+      "name": "invented",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"invented\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "unknown_content_key",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"],\"extra\":\"fixture\"},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "unknown_record_key",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0},\"extra\":\"fixture\"}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "false_confirmed",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":false,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "bool_revision",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":true,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "scope_wrong_order",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":1,\"message_count\":2,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    },
+    {
+      "name": "scope_bool",
+      "input_json": "{\"version\":1,\"id\":\"11111111111111111111111111111111\",\"session_id\":\"fixture-session\",\"profile_id\":\"chung\",\"revision\":1,\"created_at\":1800000000,\"updated_at\":1800000000,\"expires_at\":1802592000,\"confirmed\":true,\"content\":{\"title\":\"Việc đang làm\",\"goal\":\"Kiểm kho ghi chú\",\"done\":[{\"text\":\"Đã mở dự án\",\"source\":\"user_reported\"}],\"pending\":[\"Chưa kiểm xong\"],\"next_step\":\"Chạy kiểm thử\",\"uncertain\":[\"Chưa rõ thiết bị\"]},\"scope\":{\"kind\":\"manual\",\"start_ms\":10,\"end_ms\":20,\"message_count\":true,\"interrupted_count\":0,\"missing_ack_count\":0}}",
+      "valid": false,
+      "normalized_json": null
+    }
+  ]
+}
