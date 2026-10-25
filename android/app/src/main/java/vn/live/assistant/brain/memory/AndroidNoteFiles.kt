@@ -75,19 +75,24 @@ internal class AndroidNoteFiles(context: Context) : NoteFiles {
             } catch (e: Exception) { Os.close(f); throw e }
         }
         fun <T> locked(create: Boolean, action: () -> T): T {
-            val lock = open(".lock", O_RDWR or if (create) O_CREAT else 0)
-            return FileOutputStream(lock).use { stream ->
-                val end = System.nanoTime() + 2_000_000_000L
-                var acquired: java.nio.channels.FileLock? = null
-                while (acquired == null) {
-                    acquired = try { stream.channel.tryLock() } catch (_: OverlappingFileLockException) { null }
-                    if (acquired == null) { need(System.nanoTime() < end, "store_busy"); Thread.sleep(10) }
-                }
-                acquired.use {
-                    check(); same(Os.fstat(lock), stat(".lock") ?: throw NoteError("file_changed"))
-                    val result = action()
-                    check(); regular(Os.fstat(lock)); same(Os.fstat(lock), stat(".lock") ?: throw NoteError("file_changed"))
-                    result
+            // FileOutputStream(fd) chỉ mượn FD trên Android; caller phải đóng sau stream/lock.
+            return withOwnedNoteDescriptor(
+                open = { open(".lock", O_RDWR or if (create) O_CREAT else 0) },
+                close = { Os.close(it) },
+            ) { lock ->
+                FileOutputStream(lock).use { stream ->
+                    val end = System.nanoTime() + 2_000_000_000L
+                    var acquired: java.nio.channels.FileLock? = null
+                    while (acquired == null) {
+                        acquired = try { stream.channel.tryLock() } catch (_: OverlappingFileLockException) { null }
+                        if (acquired == null) { need(System.nanoTime() < end, "store_busy"); Thread.sleep(10) }
+                    }
+                    acquired.use {
+                        check(); same(Os.fstat(lock), stat(".lock") ?: throw NoteError("file_changed"))
+                        val result = action()
+                        check(); regular(Os.fstat(lock)); same(Os.fstat(lock), stat(".lock") ?: throw NoteError("file_changed"))
+                        result
+                    }
                 }
             }
         }

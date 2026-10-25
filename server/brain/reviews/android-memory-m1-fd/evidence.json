@@ -1,0 +1,28 @@
+{
+  "parent": "8b47ee86e1e1c17496fd6b70469e3d288471aae7",
+  "time": "2026-10-25T13:41:38+07:00",
+  "focused": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "negative_mutation": {
+    "description": "withOwnedNoteDescriptor bỏ close trong finally, không phải chạy toàn adapter cũ Android",
+    "tests": 5,
+    "failures": 4,
+    "errors": 0
+  },
+  "runtime": "Android UNRUN; fake descriptor ownership in JVM + Android compile",
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/AndroidNoteFiles.kt": "590681dffc8f397107374d82d779d6726a8d1b60ca584103dce21c07e8d7ead7",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/OwnedNoteDescriptor.kt": "2c461806b3390a1d210f8860c84e7ea2c02fa0c8c9fcf0046c4e5a9450e74d85",
+    "android/app/src/test/java/vn/live/assistant/brain/memory/OwnedNoteDescriptorTest.kt": "08f237a0ce6d468d12b47909b40d3db0c02c91d7876f73b6678ec8fa51957993"
+  },
+  "artifacts": {
+    "negative.xml.gz": "2b0e797e0d02575a23256ac193f9420d309e11e955c9a96c3fd75d2398a36f43",
+    "final.log.gz": "32a50a2a064926713468b2ea99e928936fdb39060b2b58bbe597170b556eef97",
+    "negative.log.gz": "1000187761543048c47363dfcc21a8a8a9fb943bde26ec76b01dd140cc2b054d",
+    "junit.json.gz": "98940965e842c77e6327b7962fee4ec59f29cfa1ddc419065d0e71419fb794c8"
+  }
+}
