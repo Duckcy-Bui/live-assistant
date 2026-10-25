@@ -16,12 +16,23 @@ class KhoPinNhietTest {
     private fun grant(id: String, created: Long = now) = GoPinNhiet(id, "T6_2c", created + 60_000)
     @Test fun file600Dir700ChiTrongFilesVaBonChiSo() {
         val files = tmp.root.toPath(); val kho = KhoPinNhiet(files)
-        kho.mo(grant("fixture"), now).use { it.ghi(MauPin(20, 250, 0, 0)) }
+        kho.mo(grant("fixture"), now).use { it.ghi(MauPin(20, 250, 0, 0, 0, now)) }
         val dir = files.resolve("pin-nhiet"); val path = dir.resolve("pin-$now-fixture.jsonl")
         assertEquals(PosixFilePermissions.fromString("rwx------"), Files.getPosixFilePermissions(dir))
         assertEquals(PosixFilePermissions.fromString("rw-------"), Files.getPosixFilePermissions(path))
-        assertTrue(read(path).startsWith("{\"level\":20,\"temperature\":250,\"plugged\":0,\"thermal_status\":0}"))
+        assertEquals(MauPin(20,250,0,0,0,now), MauPin.docJson(read(path)))
         assertEquals(listOf("pin-nhiet"), tmp.root.list()!!.toList())
+    }
+    @Test fun du120MauV2ClockLonKhongBiTranByteCuChanSom() {
+        val files=tmp.root.toPath(); val kho=KhoPinNhiet(files)
+        kho.mo(grant("full"),now).use { writer ->
+            repeat(120) { writer.ghi(MauPin(100,Int.MIN_VALUE,0,6,Long.MAX_VALUE,Long.MAX_VALUE)) }
+            try { writer.ghi(MauPin(100,0,0,0,1,now)); fail("120 cap") } catch (_: IllegalArgumentException) {}
+        }
+        val path=files.resolve("pin-nhiet/pin-$now-full.jsonl")
+        assertEquals(120,Files.readAllLines(path).size)
+        assertTrue(Files.size(path)>16_384)
+        assertTrue(Files.size(path)<=TepPinNhiet.TOI_DA_TEP_BYTES)
     }
     @Test fun qua7NgayTheoThoiDiemTenFileKhongTheoMtime() {
         val files = tmp.root.toPath(); val kho = KhoPinNhiet(files)
@@ -55,12 +66,12 @@ class KhoPinNhietTest {
     }
     @Test fun khongGhiDeFileDaCoHoacFileBiThay() {
         val files = tmp.root.toPath(); val kho = KhoPinNhiet(files); val g = grant("fixture")
-        val writer = kho.mo(g,now); writer.ghi(MauPin(50,300,0,1))
+        val writer = kho.mo(g,now); writer.ghi(MauPin(50,300,0,1,0,now))
         val path = files.resolve("pin-nhiet/pin-$now-fixture.jsonl")
         try { kho.mo(g,now); fail("no reuse") } catch (_: IllegalArgumentException) {}
         val original = files.resolve("pin-nhiet/original-fixture"); Files.move(path,original)
         write(path,"fixture-replacement"); Files.setPosixFilePermissions(path,PosixFilePermissions.fromString("rw-------"))
-        try { writer.ghi(MauPin(49,300,0,1)); fail("changed identity") } catch (_: IllegalArgumentException) {}
+        try { writer.ghi(MauPin(49,300,0,1,60_000,now+60_000)); fail("changed identity") } catch (_: IllegalArgumentException) {}
         writer.close(); assertEquals("fixture-replacement",read(path))
         assertEquals(1,Files.readAllLines(original).size)
     }

@@ -31,7 +31,7 @@ class GhiPinNhiet(private val kho: KhoPinNhiet, private val wall: () -> Long, pr
                 tep = kho.mo(allowed, now); go = allowed; used += allowed.runId
                 start = at; next = at; count = 0
             }
-            tep!!.ghi(mau); count++; last = at; next = at + NHI_P_MS
+            tep!!.ghi(mau.copy(elapsedMs = at, wallMs = now)); count++; last = at; next = at + NHI_P_MS
             if (count >= TOI_DA_MAU) dungRun()
         } catch (_: Exception) { dungRun(); stopped = true } // Chỉ tắt phép đo, không đụng phiên/âm/model/tiền.
     }

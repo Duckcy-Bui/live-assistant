@@ -1,6 +1,7 @@
 package vn.live.assistant.pin
 
 import java.io.Closeable
+import vn.live.assistant.brain.StreamJson
 import java.nio.ByteBuffer
 import java.nio.channels.SeekableByteChannel
 import java.nio.file.Files
@@ -10,13 +11,43 @@ import java.nio.file.StandardOpenOption.CREATE_NEW
 import java.nio.file.StandardOpenOption.WRITE
 import java.nio.file.attribute.PosixFilePermissions
 
-/** Chỉ bốn chỉ số pin/nhiệt; thiếu giữ null, không thêm text/âm/ảnh/key/bộ nhớ app. */
-data class MauPin(val level: Int?, val temperature: Int?, val plugged: Int?, val thermalStatus: Int?) {
-    fun json(): String {
+/** Bốn chỉ số + cặp giờ lấy mẫu; legacy không giờ giữ null, không suy từ nhịp/tên file. */
+data class MauPin(val level: Int?, val temperature: Int?, val plugged: Int?, val thermalStatus: Int?,
+    val elapsedMs: Long? = null, val wallMs: Long? = null) {
+    val schemaVersion: Int get() = if (elapsedMs == null && wallMs == null) 1 else 2
+    private fun kiemChiSo() {
         require(level == null || level in 0..100)
-        require(plugged == 0) // Chỉ mẫu thực sự không cắm nguồn.
+        require(plugged == 0)
         require(thermalStatus == null || thermalStatus in 0..6)
-        return "{\"level\":$level,\"temperature\":$temperature,\"plugged\":$plugged,\"thermal_status\":$thermalStatus}\n"
+    }
+    fun json(): String {
+        kiemChiSo()
+        require(elapsedMs != null && elapsedMs >= 0 && wallMs != null && wallMs >= 0)
+        return "{\"schema_version\":2,\"elapsed_ms\":$elapsedMs,\"wall_ms\":$wallMs,\"level\":$level,\"temperature\":$temperature,\"plugged\":$plugged,\"thermal_status\":$thermalStatus}\n"
+    }
+    companion object {
+        const val TOI_DA_DONG_BYTES = 256
+        /** Chỉ đọc dòng số/null. V1 là bốn khóa cũ; V2 bắt buộc đủ hai clock int64 không âm. */
+        fun docJson(json: String): MauPin {
+            require(json.toByteArray(Charsets.UTF_8).size <= TOI_DA_DONG_BYTES)
+            val m = StreamJson.parse(json) as? Map<*, *> ?: error("invalid_pin_sample")
+            val oldKeys = setOf("level", "temperature", "plugged", "thermal_status")
+            val legacy = m.keys == oldKeys
+            require(legacy || m.keys == oldKeys + setOf("schema_version", "elapsed_ms", "wall_ms"))
+            fun num(key: String): Long {
+                val raw = (m[key] as? StreamJson.Number)?.raw ?: error("invalid_pin_number")
+                return raw.toLongOrNull() ?: error("invalid_pin_number")
+            }
+            fun sensor(key: String): Int? {
+                if (m[key] == null) return null
+                val n = num(key); require(n in Int.MIN_VALUE.toLong()..Int.MAX_VALUE.toLong()); return n.toInt()
+            }
+            if (!legacy) require(num("schema_version") == 2L)
+            val at = if (legacy) null else num("elapsed_ms").also { require(it >= 0) }
+            val wall = if (legacy) null else num("wall_ms").also { require(it >= 0) }
+            return MauPin(sensor("level"), sensor("temperature"), sensor("plugged"), sensor("thermal_status"), at, wall)
+                .also { it.kiemChiSo() }
+        }
     }
 }
 
@@ -72,10 +103,14 @@ class TepPinNhiet internal constructor(private val path: Path, private val files
     private var count = 0
     fun ghi(mau: MauPin) {
         require(count < GhiPinNhiet.TOI_DA_MAU)
-        require(tepRieng(path, files).fileKey() == identity && channel.size() < 16_384)
-        val bytes = ByteBuffer.wrap(mau.json().toByteArray(Charsets.UTF_8))
+        require(tepRieng(path, files).fileKey() == identity)
+        val raw = mau.json().toByteArray(Charsets.UTF_8)
+        require(raw.size <= MauPin.TOI_DA_DONG_BYTES && channel.size() <= TOI_DA_TEP_BYTES - raw.size)
+        val bytes = ByteBuffer.wrap(raw)
         while (bytes.hasRemaining()) channel.write(bytes)
         count++
     }
     override fun close() { channel.close() }
+    companion object { const val TOI_DA_TEP_BYTES = GhiPinNhiet.TOI_DA_MAU * MauPin.TOI_DA_DONG_BYTES }
+
 }

@@ -36,10 +36,19 @@ Muốn đo lượt khác phải có mã run/cờ mới do lead đặt.
 
 - File `files/pin-nhiet/pin-<epoch_ms_tạo>-<run_id>.jsonl`, dir0700/file0600,
   CREATE_NEW, không ghi đè/không nối run cũ, từ chối link/quyền lỏng/file bị thay.
-- Mỗi dòng **chỉ** `level`, `temperature`, `plugged`, `thermal_status`: level
+- Mỗi dòng schema2 chỉ có `schema_version:2`, `elapsed_ms`, `wall_ms` và bốn chỉ số
+  `level`, `temperature`, `plugged`, `thermal_status`: level
   0–100% từ BatteryManager; temperature nguyên theo EXTRA_TEMPERATURE, đơn vị
   **0,1°C** (312 =31,2°C); plugged theo EXTRA_PLUGGED (chỉ ghi khi0); thermal
   0–6 theo PowerManager. Thiếu/không hỗ trợ giữ null, không tự điền0.
+- `elapsed_ms` là SystemClock.elapsedRealtime và `wall_ms` là System.currentTimeMillis
+  ở đầu tick lấy mẫu, đơn vịms nguyên không âm. Elapsed là thời gian từ boot, không
+  phải số thứ tự ×60s; wall có thể nhảy. Khoảng đo dùng chênh elapsed trong cùng
+  run/boot, không lấy chênh wall khi đồng hồ đổi. Không thêm dữ liệu khác.
+- Reader `MauPin.docJson` nhận dòng cũ bốn chỉ số (schema1 ngầm); hai clock giữnull,
+  không suy từ tên file/nhịp. Dòng cũ chưa đủ bằng chứng tính %pin/giờ. Writer mới
+  bắt buộc đủ hai clock/schema2; không đổi/ghi đè tệp cũ. Trần file30720byte
+  (120×256byte) để đủ120dòng schema2, giới hạn120mẫu/2giờ giữ nguyên.
 - Chỉ đo khi phiên DANG_CHAY và plugged=0; đang sạc/cắm nguồn hoặc chưa biết
   plugged thì bỏ mẫu. Không ghi bộ nhớ app, hội thoại, âm/ảnh, key, định danh
   thiết bị hoặc dữ liệu app khác. Tên file chỉ có thời điểm tạo và mã run GO.
@@ -79,4 +88,4 @@ ANDROID_HOME=/home/duckcy/Android/Sdk JAVA_HOME=/home/duckcy/Android/jdk-21 CUDA
 
 Unit dùng pin/đồng hồ/GO giả và files tạm; không cảm biến/key/API/adb/GPU.
 Kiểm mặc định tắt, đang sạc/ngoài phiên,60s/2giờ/120mẫu,thu hồi/lặp run,
-retention7ngày/quyền/link/tính nguyên file và chỉ bốn trường chỉ số.
+retention7ngày/quyền/link/tính nguyên file và bốn chỉ số + cặp clock/schema2; đọc legacy không bịa timestamp.
