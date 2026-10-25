@@ -82,7 +82,7 @@ private fun ManNho(activity: GhiChuActivity) {
     var message by remember { mutableStateOf<String?>(null) }
     fun chay(baoDangLam: String = CauNho.DANG_DOC, action: suspend () -> Unit) {
         if (busy) return
-        busy = true; operation = baoDangLam
+        busy = true; operation = baoDangLam; message = null
         scope.launch {
             try { action() }
             catch (e: CancellationException) { throw e }
