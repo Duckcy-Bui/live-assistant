@@ -1,0 +1,35 @@
+{
+  "time": "2026-10-25T13:28:40+07:00",
+  "revision": "e92dec2199233cba93c6efa5b1508be2906de80b",
+  "android_tree": "a5a4cd1be147c7e719787d4713098c142ca95c17",
+  "build_success": true,
+  "gradle_s": 21,
+  "source_files_verified": 246,
+  "source_files_unchanged": true,
+  "archive_local_addition": "android/local.properties sdk.dir only",
+  "apk": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-main-20261025-e92dec21/app-debug.apk",
+  "apk_sha256": "112fec2ea5b03f68e54a598ad52227fc2e2ed873c07147b41e59423074083701",
+  "apk_bytes": 23638785,
+  "matches_lead_sha": true,
+  "permissions": [
+    "uses-permission: name='android.permission.FOREGROUND_SERVICE'",
+    "uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'",
+    "uses-permission: name='android.permission.POST_NOTIFICATIONS'",
+    "uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'",
+    "uses-permission: name='android.permission.FOREGROUND_SERVICE_MICROPHONE'",
+    "uses-permission: name='android.permission.INTERNET'",
+    "uses-permission: name='android.permission.RECORD_AUDIO'",
+    "uses-permission: name='vn.live.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+  ],
+  "no_optin_files_packaged": true,
+  "defaults": {
+    "pin_nhiet": "OFF: requires files/go/pin-nhiet.json and active session, plugged=0",
+    "profile_prompt": "OFF: missing flag falls back to existing Chung prompt",
+    "cross_session_memory": "NOT_IN_APK: M1 store not merged, no persistent memory caller",
+    "q6_recording": "OFF: app flag missing=false; PC enabled/owner_q6_approved default=false"
+  },
+  "unit_lint_this_build": "NOT_RERUN; task is debug build, prior candidate review separate",
+  "adb_install_runtime": "UNRUN",
+  "gpu_api_key": "NOT_USED",
+  "build_apk": "/tmp/laqa-apk-main-20261025-e92dec21/android/app/build/outputs/apk/debug/app-debug.apk"
+}
