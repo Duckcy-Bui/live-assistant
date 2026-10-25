@@ -96,13 +96,13 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
         self.ctx.set_controls, self.ctx.stop_session = controls, stop
 
     async def command(self, text, turn=1, was_speaking=False):
-        await self.brain.on_voice_event({'type':'user.speech_start','turn':turn,'utt_id':turn,
-                                         'was_speaking':was_speaking})
-        event = {**self.partial(text=text,turn=turn), 'type':'user.utterance',
-                 'turn_final_ms':time.time()*1000, 'from_partial_revision':None,
-                 'profile_epoch':self.voice.epoch}
         # Chờ handler/task/TTS thật; 10s chỉ chống fixture treo khi máy bận.
         async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            await self.brain.on_voice_event({'type':'user.speech_start','turn':turn,'utt_id':turn,
+                                             'was_speaking':was_speaking})
+            event = {**self.partial(text=text,turn=turn), 'type':'user.utterance',
+                     'turn_final_ms':time.time()*1000, 'from_partial_revision':None,
+                     'profile_epoch':self.voice.epoch}
             await self.brain.on_voice_event(event)
             await self.drain()
         return event
