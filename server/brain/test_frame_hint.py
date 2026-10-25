@@ -1,4 +1,5 @@
 """T4.41: metadata của khung, BrainSession/Engine thật, HTTP/voice giả; không API."""
+import asyncio
 from dataclasses import replace
 from pathlib import Path
 from decimal import Decimal
@@ -17,13 +18,14 @@ class FrameHintTests(unittest.IsolatedAsyncioTestCase):
     setUp = fixtures.SessionTests.setUp
     asyncTearDown = fixtures.SessionTests.asyncTearDown
     partial = fixtures.SessionTests.partial
-    final = fixtures.SessionTests.final
     draft_ready = fixtures.SessionTests.draft_ready
 
     async def asyncSetUp(self):
         await fixtures.SessionTests.asyncSetUp(self)
         self.brain.policy.frame_change_hint = True
         self.engine.timers = ManualTimers()
+        # Ca này kiểm metadata, không kiểm cadence provider giả 1ms.
+        self.provider.release.set()
         self.ledger.cap = Decimal(20000)
         self.jpeg = (Path(__file__).resolve().parents[2]/'tests/fixtures/terminal-error.jpg').read_bytes()
         self.ctx.frame = Frame(self.jpeg, 1, 1, 10, 0, 0, None,
@@ -35,6 +37,21 @@ class FrameHintTests(unittest.IsolatedAsyncioTestCase):
             async for event in original(model, prompt, **kwargs):
                 yield event
         self.provider.stream = stream
+
+    async def final(self, partial):
+        event = {**partial, 'type': 'user.utterance',
+                 'from_partial_revision': partial['revision'],
+                 'turn_final_ms': time.time()*1000}
+        # Chốt chống fixture treo; deadline nghiệp vụ vẫn dùng ManualTimers.
+        # Không dùng wall 3s của SessionTests.final để chấm việc dựng metadata.
+        async with asyncio.timeout(10):
+            await self.brain.on_voice_event(event)
+            draft = self.brain.draft
+            await asyncio.shield(draft.task)
+            pending = [s.tts for s in self.voice.streams if s.turn == event['turn'] and s.tts]
+            if pending:
+                await asyncio.gather(*pending)
+        return event
 
     async def ask(self, turn):
         await self.final(self.partial(turn=turn))

@@ -1,0 +1,20 @@
+{
+  "scope": "CPU fixture only",
+  "base": "762d531d41530192f2b9f619a91d2c20a925de17",
+  "qa_proposal": "f2119f0142481c7b20736673c8f562a07585ed1f",
+  "cpu": 10,
+  "fixture_cases": 40,
+  "fixture_passed": 40,
+  "fixture_seconds": 8.17,
+  "companion_passed": 1,
+  "companion_subtests": 2560,
+  "companion_seconds": 11.82,
+  "audit_blocked": [],
+  "source_sha256": "d6261ddb0a22cedc9c3d0e223e920308484d0d3ab1ffca4621c41553e130d7db",
+  "sha256": {
+    "cpu-guard.py.txt": "4758aa4cd6ff55c627e3a7d5b78530a49c98a7041b633c2971dc0dd6011aa8f1",
+    "frame.log.gz": "718a2fc5df66078ef58e018addc9cff215be02ae25eb4c4b3ca57f4856305416",
+    "load-probe.py.txt": "e91165e66441b93513e85e3de4b9d9f1502ffa912218aa713f6a4939a5e913bb",
+    "property.log.gz": "9940e0f309597d751ca885b9647e0c0bb85e696fd6e01ce9b8c5868934c57bb5"
+  }
+}

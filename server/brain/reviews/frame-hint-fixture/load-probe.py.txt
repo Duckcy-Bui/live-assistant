@@ -1,0 +1,12 @@
+import unittest
+import pytest
+from server.brain.test_frame_hint import FrameHintTests
+FrameHintTests.__test__ = False
+NAMES = [n for n in dir(FrameHintTests) if n.startswith("test_")]
+assert len(NAMES) == 8
+@pytest.mark.parametrize("repeat", range(5))
+@pytest.mark.parametrize("name", NAMES)
+def test_actual_fixture(repeat, name):
+    result = unittest.TestResult()
+    FrameHintTests(name).run(result)
+    assert result.wasSuccessful(), "\n".join(t for c,t in result.errors + result.failures)
