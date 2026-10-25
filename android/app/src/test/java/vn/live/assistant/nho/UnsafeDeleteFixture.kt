@@ -27,7 +27,7 @@ internal class UnsafeDeleteFixture(filesDir: Path) {
     }
     fun makeUnsafe(n: Int): ByteArray {
         val p = path(n)
-        val obj = JsonParser.parseString(Files.readString(p)).asJsonObject
+        val obj = JsonParser.parseString(String(Files.readAllBytes(p), Charsets.UTF_8)).asJsonObject
         obj.getAsJsonObject("content").addProperty("goal", "Bearer fixture-only-not-a-credential")
         val bytes = obj.toString().toByteArray(Charsets.UTF_8)
         // Ghi fixture trực tiếp: production save phải từ chối, không dùng save để bypass policy.
