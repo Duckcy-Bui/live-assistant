@@ -47,17 +47,35 @@ class MemoryNoteStore internal constructor(private val files: NoteFiles, private
         return Clock(effective, wall < prior)
     }
     private fun noteNames(d: NoteDirectory) = d.names().filter { Regex("[a-f0-9]{32}\\.json").matches(it) }.sorted()
-    private fun read(d: NoteDirectory, profile: String, id: String): MemoryNote? {
-        val b = d.read("$id.json") ?: return null
-        return NoteSchema.decode(b).also { need(it.profileId == profile && it.id == id, "invalid_file") }
+    private fun stored(d: NoteDirectory, profile: String, id: String): Pair<NoteMetadata, ByteArray>? {
+        val bytes = d.read("$id.json") ?: return null
+        val metadata = NoteSchema.metadata(bytes)
+        need(metadata.profileId == profile && metadata.id == id, "invalid_file")
+        return metadata to bytes
     }
-    private fun rows(d: NoteDirectory, profile: String): List<MemoryNote> = noteNames(d).map {
-        read(d, profile, it.removeSuffix(".json")) ?: throw NoteError("file_changed")
+    private fun read(d: NoteDirectory, profile: String, id: String): MemoryNote? =
+        stored(d, profile, id)?.let { NoteSchema.decode(it.second) }
+    private fun rows(d: NoteDirectory, profile: String): List<NoteMetadata> = noteNames(d).map {
+        stored(d, profile, it.removeSuffix(".json"))?.first ?: throw NoteError("file_changed")
+    }
+    private fun listing(d: NoteDirectory, profile: String, rollback: Boolean): NoteListing {
+        val safe = mutableListOf<MemoryNote>(); val unavailable = mutableListOf<UnavailableNote>()
+        for (name in noteNames(d)) {
+            // I/O, filesystem và envelope phải hợp lệ trước khi phân loại content.
+            val (meta, bytes) = stored(d, profile, name.removeSuffix(".json")) ?: throw NoteError("file_changed")
+            try { safe.add(NoteSchema.decode(bytes)) }
+            catch (e: NoteError) {
+                if (e.code !in setOf("unsafe_content", "invalid_content", "invalid_title", "invalid_next_step",
+                        "invalid_source", "content_too_large", "invalid_file")) throw e
+                unavailable.add(UnavailableNote(meta.id, meta.profileId))
+            }
+        }
+        return NoteListing(state(d), safe.sortedWith(compareByDescending<MemoryNote> { it.scope.endMs }.thenBy { it.id }), rollback, unavailable)
     }
     private fun prune(d: NoteDirectory, profile: String, now: Long, savedId: String? = null): Int {
         clearTemporary(d)
         val all = rows(d, profile)
-        val alive = all.filter { it.expiresAt > now }.sortedWith(compareByDescending<MemoryNote> { it.updatedAt }.thenByDescending { it.id == savedId }.thenByDescending { it.id })
+        val alive = all.filter { it.expiresAt > now }.sortedWith(compareByDescending<NoteMetadata> { it.updatedAt }.thenByDescending { it.id == savedId }.thenByDescending { it.id })
         val expired = all.filter { it.expiresAt <= now } + alive.drop(MAX_NOTES)
         if (expired.isNotEmpty()) {
             advance(d, state(d)) // vô hiệu nháp/callback cũ TRƯỚC khi xóa
@@ -79,13 +97,14 @@ class MemoryNoteStore internal constructor(private val files: NoteFiles, private
         files.access(masterEnabled) { root ->
             val time = clock(root); cleanup(root, time.now)
             root.child(profile, false)?.use { d ->
-                NoteListing(state(d), rows(d, profile).sortedWith(compareByDescending<MemoryNote> { it.scope.endMs }.thenBy { it.id }), time.rollback)
+                listing(d, profile, time.rollback)
             } ?: NoteListing(ProfileMemoryState(), emptyList(), time.rollback)
         } ?: NoteListing(ProfileMemoryState(), emptyList(), false)
     }
     fun get(profile: String, id: String): NoteRead {
         NoteSchema.id(id)
         val snapshot = list(profile)
+        if (snapshot.unavailable.any { it.id == id }) throw NoteError("unsafe_content")
         val note = snapshot.notes.firstOrNull { it.id == id } ?: throw NoteError("not_found")
         return NoteRead(note, snapshot.state, snapshot.clockRollback)
     }

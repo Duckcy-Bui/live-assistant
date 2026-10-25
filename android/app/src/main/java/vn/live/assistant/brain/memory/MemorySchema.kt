@@ -22,7 +22,12 @@ data class NoteScope(val kind: String, val startMs: Long, val endMs: Long, val m
 data class MemoryNote(val id: String, val sessionId: String, val profileId: String, val revision: Long,
     val createdAt: Long, val updatedAt: Long, val expiresAt: Long, val content: NoteContent, val scope: NoteScope)
 data class ProfileMemoryState(val epoch: Long = 0, val enabled: Boolean = false)
-data class NoteListing(val state: ProfileMemoryState, val notes: List<MemoryNote>, val clockRollback: Boolean)
+/** Không chứa bất kỳ nội dung/nhãn/scope/session của note không được phép hiển thị. */
+data class UnavailableNote(val id: String, val profileId: String)
+data class NoteListing(val state: ProfileMemoryState, val notes: List<MemoryNote>, val clockRollback: Boolean,
+    val unavailable: List<UnavailableNote> = emptyList())
+internal data class NoteMetadata(val id: String, val sessionId: String, val profileId: String, val revision: Long,
+    val createdAt: Long, val updatedAt: Long, val expiresAt: Long, val scope: NoteScope)
 data class NoteRead(val note: MemoryNote, val state: ProfileMemoryState, val clockRollback: Boolean)
 data class NoteSaved(val note: MemoryNote, val state: ProfileMemoryState, val removed: Int, val clockRollback: Boolean)
 
@@ -67,9 +72,7 @@ internal object NoteSchema {
         need(s.isNotEmpty() && size(s) <= 128 && text(s) == s && '\n' !in s && '\t' !in s, "invalid_session")
     }
     fun record(n: MemoryNote): MemoryNote {
-        id(n.id); profile(n.profileId); session(n.sessionId); scope(n.scope)
-        need(n.revision > 0 && n.createdAt >= 0 && n.updatedAt >= n.createdAt &&
-            n.updatedAt <= Long.MAX_VALUE - RETENTION_SECONDS && n.expiresAt == n.updatedAt + RETENTION_SECONDS, "invalid_file")
+        validateMetadata(NoteMetadata(n.id, n.sessionId, n.profileId, n.revision, n.createdAt, n.updatedAt, n.expiresAt, n.scope))
         return n.copy(content = content(n.content))
     }
     fun encode(n: MemoryNote): ByteArray {
@@ -105,16 +108,27 @@ internal object NoteSchema {
     }
     @Suppress("UNCHECKED_CAST") fun obj(v: Any?): Map<String, Any?> = v as? Map<String, Any?> ?: throw NoteError("invalid_file")
     fun list(v: Any?): List<*> = v as? List<*> ?: throw NoteError("invalid_file")
-    fun decode(b: ByteArray): MemoryNote {
-        val m = parse(b)
+    private fun validateMetadata(n: NoteMetadata): NoteMetadata {
+        id(n.id); profile(n.profileId); session(n.sessionId); scope(n.scope)
+        need(n.revision > 0 && n.createdAt >= 0 && n.updatedAt >= n.createdAt &&
+            n.updatedAt <= Long.MAX_VALUE - RETENTION_SECONDS && n.expiresAt == n.updatedAt + RETENTION_SECONDS, "invalid_file")
+        return n
+    }
+    /** TTL/quota chỉ đọc envelope; nội dung không được trả ra từ đường này. */
+    fun metadata(b: ByteArray): NoteMetadata = metadata(parse(b))
+    private fun metadata(m: Map<String, Any?>): NoteMetadata {
         keys(m, "version", "id", "session_id", "profile_id", "revision", "created_at", "updated_at", "expires_at", "confirmed", "content", "scope")
         need(num(m["version"]) == 1L && m["confirmed"] == true, "invalid_file")
+        val s = obj(m["scope"]); keys(s, "kind", "start_ms", "end_ms", "message_count", "interrupted_count", "missing_ack_count")
+        return validateMetadata(NoteMetadata(str(m["id"]), str(m["session_id"]), str(m["profile_id"]), num(m["revision"]),
+            num(m["created_at"]), num(m["updated_at"]), num(m["expires_at"]),
+            NoteScope(str(s["kind"]), num(s["start_ms"]), num(s["end_ms"]), num(s["message_count"]), num(s["interrupted_count"]), num(s["missing_ack_count"]))))
+    }
+    fun decode(b: ByteArray): MemoryNote {
+        val m = parse(b); val n = metadata(m)
         val c = obj(m["content"]); keys(c, "title", "goal", "done", "pending", "next_step", "uncertain")
         val done = list(c["done"]).map { val d = obj(it); keys(d, "text", "source"); DoneItem(str(d["text"]), str(d["source"])) }
-        val s = obj(m["scope"]); keys(s, "kind", "start_ms", "end_ms", "message_count", "interrupted_count", "missing_ack_count")
-        return record(MemoryNote(str(m["id"]), str(m["session_id"]), str(m["profile_id"]), num(m["revision"]),
-            num(m["created_at"]), num(m["updated_at"]), num(m["expires_at"]),
-            NoteContent(str(c["title"]), str(c["goal"]), done, list(c["pending"]).map(::str), str(c["next_step"]), list(c["uncertain"]).map(::str)),
-            NoteScope(str(s["kind"]), num(s["start_ms"]), num(s["end_ms"]), num(s["message_count"]), num(s["interrupted_count"]), num(s["missing_ack_count"]))))
+        return record(MemoryNote(n.id, n.sessionId, n.profileId, n.revision, n.createdAt, n.updatedAt, n.expiresAt,
+            NoteContent(str(c["title"]), str(c["goal"]), done, list(c["pending"]).map(::str), str(c["next_step"]), list(c["uncertain"]).map(::str)), n.scope))
     }
 }

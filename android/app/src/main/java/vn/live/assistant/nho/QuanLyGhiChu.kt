@@ -28,9 +28,11 @@ class QuanLyGhiChu(private val kho: MemoryNoteStore, private val master: Boolean
     }
     @Synchronized fun huyXoa() { pending = null }
     @Synchronized fun batDauXoa(profile: String, snapshot: NoteListing, id: String? = null): XacNhan {
-        if (snapshot.notes.any { it.profileId != profile }) throw NoteError("invalid_profile")
-        val ids = if (id == null) snapshot.notes.map { it.id }.toSet() else setOf(id)
-        if (ids.isEmpty() || !snapshot.notes.map { it.id }.containsAll(ids)) throw NoteError("not_found")
+        if (snapshot.notes.any { it.profileId != profile } || snapshot.unavailable.any { it.profileId != profile })
+            throw NoteError("invalid_profile")
+        val availableIds = (snapshot.notes.map { it.id } + snapshot.unavailable.map { it.id }).toSet()
+        val ids = if (id == null) availableIds else setOf(id)
+        if (ids.isEmpty() || !availableIds.containsAll(ids)) throw NoteError("not_found")
         return XacNhan(profile, snapshot.state.epoch, ids, id == null, monoMs(), 1).also { pending = it }
     }
     private fun hopLe(t: XacNhan, step: Int) {
