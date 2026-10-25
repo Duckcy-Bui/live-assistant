@@ -17,6 +17,19 @@ object CauCaiDat {
     fun daLuuHoSo(ten: String) = "Đã lưu hồ sơ $ten. Chưa áp dụng hồ sơ này cho câu trả lời."
     const val CHON_MAC_DINH = "Đã chọn mặc định. Bấm Lưu cài đặt để lưu."
     const val DA_LUU_MAC_DINH = "Đã lưu cài đặt mặc định."
+    // Biến thể bật nguyên văn PO33f226d4 §6.6.5; nhánh tắt dùng chính chuỗi cũ.
+    fun giaiThichHoSo(bat: Boolean) = if (!bat) GIAI_THICH_HO_SO else
+        "Hồ sơ đã lưu sẽ đổi cách trợ lý trả lời từ phiên sau. Chọn Chung để giữ cách trả lời như hiện tại. Phiên đang chạy không đổi."
+    fun daLuuHoSo(h: HoSoHienThi, bat: Boolean) = when {
+        !bat -> daLuuHoSo(h.ten)
+        h.id == "chung" -> "Đã lưu hồ sơ Chung. Từ phiên sau, trợ lý giữ cách trả lời như hiện tại. Phiên đang chạy không đổi."
+        else -> "Đã lưu hồ sơ ${h.ten}. Trợ lý sẽ dùng hồ sơ này từ phiên sau; phiên đang chạy không đổi."
+    }
+    fun daLuuMacDinh(h: HoSoHienThi, bat: Boolean) = when {
+        !bat -> DA_LUU_MAC_DINH
+        h.id == "chung" -> "Đã lưu cài đặt mặc định: Chung. Từ phiên sau, trợ lý giữ cách trả lời như hiện tại. Phiên đang chạy không đổi."
+        else -> "Đã lưu cài đặt mặc định: ${h.ten}. Trợ lý sẽ dùng hồ sơ này từ phiên sau; phiên đang chạy không đổi."
+    }
     const val KHONG_DOI = "Chưa có thay đổi."
     const val LOI_LUU = "Chưa lưu được cài đặt. Thử lại."
     const val LOI_DOC = "Chưa đọc được cài đặt đã lưu. Thử mở Cài đặt lại."

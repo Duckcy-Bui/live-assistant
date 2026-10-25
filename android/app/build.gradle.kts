@@ -59,3 +59,17 @@ val generateProfileUi by tasks.registering(Exec::class) {
 }
 android.sourceSets.getByName("main").assets.srcDir(profileUiAsset)
 tasks.named("preBuild").configure { dependsOn(generateProfileUi) }
+
+// T6.5b: system prompt đã ghép đúng byte recipe PC; riêng với catalog metadata UI/STT cũ.
+val profilePromptAsset = layout.buildDirectory.dir("generated/profile-prompt-assets")
+val generateProfilePrompt by tasks.registering(Exec::class) {
+    val source = rootProject.file("../profiles")
+    val legacy = file("src/main/assets/profiles/catalog.json")
+    val generator = rootProject.file("tools/sinh_prompt_ho_so.py")
+    inputs.files(fileTree(source), legacy, generator)
+    outputs.dir(profilePromptAsset)
+    commandLine("python3", "-I", generator.absolutePath, source.absolutePath, legacy.absolutePath,
+        profilePromptAsset.get().file("profiles/system-prompts.json").asFile.absolutePath)
+}
+android.sourceSets.getByName("main").assets.srcDir(profilePromptAsset)
+tasks.named("preBuild").configure { dependsOn(generateProfilePrompt) }

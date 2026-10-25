@@ -46,10 +46,13 @@ class NguonShop(
     private val layLuotThu: () -> RunBudget? = { null },
     /** Đồng hồ đơn điệu cùng DieuPhien (elapsedRealtime) cho mốc gui_ms; null = không ghi mốc. */
     private val dongHo: (() -> Long)? = null,
+    /** Chốt đúng một lần đầu phiên; không đổi prompt/lịch sử khi người dùng lưu ID giữa phiên. */
+    private val layHoSo: () -> BrainProfile = { hoSo },
 ) : NguonTraLoi {
     private val khoa = Any()
     private var client: ShopMessagesClient? = null
     private var sid = ""
+    private var hoSoPhien: BrainProfile? = hoSo
     // Lượt đang giao, handle của nó (gán ở luồng nền) và lý do hủy của lượt. Lý do hủy được kiểm cả ở lớp này: client
     // có thể giao xong cả lượt trong khoảng giữa start() trả về và lúc gọi được stopDelivery.
     private var luotDang = 0
@@ -63,6 +66,7 @@ class NguonShop(
 
     override fun batDauPhien() {
         synchronized(khoa) {
+            hoSoPhien = runCatching(layHoSo).getOrNull()
             sid = maPhien()
             client = taoClient()
             doiPhien++
@@ -75,10 +79,12 @@ class NguonShop(
         val c: ShopMessagesClient
         val id: String
         val bucket: String
+        val profile: BrainProfile
         val doi = doiPhien
         val huy = AtomicReference<String?>(null)
         synchronized(khoa) {
             c = client ?: run { giao.onError("client_closed"); return }
+            profile = hoSoPhien ?: run { giao.onError("profile_unavailable"); return }
             luotDang = luot; handle = null; huyLuot = huy
             // Chụp phiên theo lượt: tác vụ nền chạy muộn vẫn dùng đúng phiên lúc hỏi
             id = "$sid-$luot"
@@ -100,7 +106,7 @@ class NguonShop(
                 val kg = layKhung()
                 // yeu_cau = mã request (phiên-lượt) để ghép với sổ tiền; gui_ms = ngay trước start (sau lấy/so khung)
                 nhatKy("khung luot=$luot yeu_cau=$id gui_ms=${dongHo?.invoke() ?: "-"} co_anh=${kg?.jpeg != null} ${kg?.moTa ?: ""}".trimEnd())
-                val call = MessagesCall(id, hoSo, cau, gia, model = CauHinhTraLoi.MODEL, image = kg?.jpeg,
+                val call = MessagesCall(id, profile, cau, gia, model = CauHinhTraLoi.MODEL, image = kg?.jpeg,
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
                 val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->
                     chu.append(delta)

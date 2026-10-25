@@ -24,6 +24,10 @@ import vn.live.assistant.brain.AndroidBrainClock
 import vn.live.assistant.brain.BudgetLedger
 import vn.live.assistant.brain.ShopMessagesClient
 import vn.live.assistant.brain.SqliteLedgerStore
+import vn.live.assistant.caidat.CoPromptHoSo
+import vn.live.assistant.caidat.KhoCaiDatAndroid
+import vn.live.assistant.caidat.PromptHoSo
+import vn.live.assistant.caidat.chonPromptHoSo
 import java.util.UUID
 import java.util.concurrent.Executors
 import vn.live.assistant.giong.BoNhanDang
@@ -132,6 +136,11 @@ object PhienChung {
                         notice = { chayChinh { gui(SuKien.TienChuaRo) } })
                 },
                 ledger = ledger, hoSo = hoSo, gia = CauHinhTraLoi.GIA_HAIKU_55,
+                layHoSo = {
+                    chonPromptHoSo(hoSo, CoPromptHoSo.docTep(app.filesDir.toPath()),
+                        { KhoCaiDatAndroid(app).doc() },
+                        { PromptHoSo.doc(app.assets.open(PromptHoSo.ASSET).use { String(it.readBytes(), Charsets.UTF_8) }, hoSo) })
+                },
                 maPhien = { "a3-" + UUID.randomUUID().toString().take(8) },
                 layKhung = {
                     // MỘT snapshot khung (jpeg + mốc chụp + seq) cho cả ảnh gửi và nhật ký; A4: BangChungKhung.

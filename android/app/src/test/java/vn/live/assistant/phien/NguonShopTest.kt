@@ -42,10 +42,10 @@ class NguonShopTest {
     @After fun don() { shops.forEach { it.close() }; chinh.shutdownNow(); nen.shutdownNow() }
 
     private fun shop(h: (FixtureExchange) -> Unit) = FakeShop(h).also { shops += it }
-    private fun nguon(taoClient: () -> ShopMessagesClient) = NguonShop(
+    private fun nguon(chon: () -> BrainProfile = { hoSo }, taoClient: () -> ShopMessagesClient) = NguonShop(
         taoClient, BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid1" },
         layKhung = { KhungGui(khung) }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) }, bao = { suKien += it },
-        layLuotThu = { LUOT })
+        layLuotThu = { LUOT }, layHoSo = chon)
 
     /** Ghi lại đúng thứ tự giao, và luồng gọi (phải là luồng chính giả). */
     private inner class Ghi : GiaoChuTraLoi {
@@ -57,6 +57,36 @@ class NguonShopTest {
     }
     private fun CountDownLatch.cho() = assertTrue(await(5, TimeUnit.SECONDS))
     private fun choTien(n: Int = 1) { val han = System.nanoTime() + 5_000_000_000; while (suKien.size < n) { check(System.nanoTime() < han); Thread.sleep(5) } }
+
+    @Test fun promptChotDauPhienDoiCaiDatChiApDungPhienKeVaXoaLichSuCu() {
+        var chosen = hoSo.copy(id = "code", systemPrompt = "CODE_FIXTURE")
+        var reads = 0
+        val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("Đáp.")); e.emit(END) }
+        val n = nguon(chon = { reads++; chosen }) { ShopMessagesClient({ "fixture-key" }, endpoint = s.url) }
+        n.batDauPhien(); chosen = hoSo.copy(id = "viet-tai-lieu", systemPrompt = "DOC_FIXTURE")
+        Ghi().also { n.hoi(1, "câu phiên cũ", it); it.xong.cho() }
+        Ghi().also { n.hoi(2, "câu kế", it); it.xong.cho() }
+        assertEquals(1, reads)
+        for (body in s.bodies) assertEquals("CODE_FIXTURE", (StreamJson.parse(body) as Map<*, *>)["system"])
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
+        n.batDauPhien()
+        Ghi().also { n.hoi(3, "câu phiên mới", it); it.xong.cho() }
+        assertEquals(2, reads)
+        assertEquals("DOC_FIXTURE", (StreamJson.parse(s.bodies.last()) as Map<*, *>)["system"])
+        assertTrue(!s.bodies.last().contains("câu phiên cũ"))
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
+    }
+
+    @Test fun hoSoLoiKhongDocKeyKhongGuiKhongGiuTien() {
+        var keys = 0
+        val s = shop { e -> e.headers(); e.emit(END) }
+        val n = nguon(chon = { error("invalid profile fixture") }) { ShopMessagesClient({ keys++; "fixture-key" }, endpoint = s.url) }
+        n.batDauPhien()
+        val g = Ghi(); n.hoi(1, "fixture", g); g.xong.cho()
+        assertEquals(listOf("loi:profile_unavailable"), g.ds)
+        assertEquals(0, keys); assertTrue(s.bodies.isEmpty()); assertTrue(suKien.isEmpty())
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
+    }
 
     @Test fun chuTheoThuTuTrenLuongChinhRoiEndVaTien() {
         val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("Xin ")); e.emit(textDelta("chào.")); e.emit(END) }

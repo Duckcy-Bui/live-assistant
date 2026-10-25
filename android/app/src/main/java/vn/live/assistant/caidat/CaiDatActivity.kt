@@ -25,6 +25,7 @@ import java.util.Locale
 
 /** Chỉ UI + một ID mặc định trong prefs; không khởi tạo engine/model/micro hoặc đổi runtime phiên. */
 class CaiDatActivity : ComponentActivity() {
+    private var promptHoSoBat by mutableStateOf(false)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val danhSach = runCatching {
@@ -38,13 +39,14 @@ class CaiDatActivity : ComponentActivity() {
                 var dangChon by remember { mutableStateOf(luu?.dangChon?.id) }
                 var veMacDinh by remember { mutableStateOf(false) }
                 var bao by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(promptHoSoBat) { bao = null } // Không giữ lời xác nhận của biến thể cờ cũ.
                 val so = remember { NumberFormat.getIntegerInstance(Locale.forLanguageTag("vi-VN")) }
                 CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
                     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                         .verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(CauCaiDat.TIEU_DE, fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground)
                         Text(CauCaiDat.HO_SO, fontSize = 18.sp)
-                        Text(CauCaiDat.GIAI_THICH_HO_SO)
+                        Text(CauCaiDat.giaiThichHoSo(promptHoSoBat))
                         danhSach?.lay(danhSach.macDinh)?.let { Text(CauCaiDat.macDinh(it.ten)) }
                         luu?.daLuu?.let { Text(CauCaiDat.daLuu(it.ten)) }
                         when (luu?.loi) {
@@ -71,7 +73,7 @@ class CaiDatActivity : ComponentActivity() {
                                 else if (hoSo.id == luu?.daLuu?.id) bao = CauCaiDat.KHONG_DOI
                                 else if (chon!!.ghi(hoSo.id)) {
                                     luu = CaiDatDaDoc(hoSo, hoSo)
-                                    bao = if (veMacDinh) CauCaiDat.DA_LUU_MAC_DINH else CauCaiDat.daLuuHoSo(hoSo.ten)
+                                    bao = if (veMacDinh) CauCaiDat.daLuuMacDinh(hoSo, promptHoSoBat) else CauCaiDat.daLuuHoSo(hoSo, promptHoSoBat)
                                     veMacDinh = false
                                 } else bao = CauCaiDat.LOI_LUU
                             }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauCaiDat.LUU) }
@@ -110,6 +112,7 @@ class CaiDatActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        promptHoSoBat = CoPromptHoSo.docTep(filesDir.toPath())
         PhienChung.capNhatKey(this) // Chỉ metadata; đúng cả khi Android khôi phục riêng màn Cài đặt.
     }
 }
