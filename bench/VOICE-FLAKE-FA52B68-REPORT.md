@@ -1,49 +1,17 @@
-# Săn flake dưới tải — 3 lượt đầy đủ, dừng theo ưu tiên Q11
+# Săn flake dưới tải — báo cáo cuối
 
-Ghim main `fa52b689dd29609355415bb17f9ba92208857d90`, detached `/tmp/laqa-voice-flake-fa52b68`. Tree voice `03484a8ddce20fe6308d1643778c5457f4a81156` bằng cả ứng viên T5.81 `5edd4100`/`9311fcb3`. Không sửa code/test peer, không GPU/key/API/ADB. `CUDA_VISIBLE_DEVICES=`, voice chạy đúng `server/voice/tests -m 'not gpu' -rf`; brain chạy song song cùng CPU0 bằng affinity của **owned processes**, không thay affinity peer. Không bơm tải GPU.
+Pin `fa52b689dd29609355415bb17f9ba92208857d90`. CPU0 chung cho các tiến trình QA, `CUDA_VISIBLE_DEVICES=`, voice `-m 'not gpu' -rf`; không sửa peer, không GPU/API/key/ADB.
 
-| Lượt đầy đủ | Voice | Voice elapsed | Brain tải | Brain elapsed |
-|---|---|---:|---|---:|
-| 1 | 642PASS/1SKIP/4deselected |162,025s|759PASS/3SKIP/3180sub|204,040s|
-| 2 | 642PASS/1SKIP/4deselected |161,049s|759PASS/3SKIP/3180sub|205,058s|
-| 3 | 642PASS/1SKIP/4deselected |153,017s|758PASS/1FAIL/3SKIP/3180sub|171,023s|
+| Ca đã được báo thấy | Kiểm của QA | Kết luận |
+|---|---|---|
+| `test_fallback_metadata.py::MetadataTests::test_fallback_winner_resume_notice_catalog_and_no_direct_selection` | 20/20 PASS dưới tải | Chưa tái hiện. Helper `test_session.py:123` chờ wall 3 s; thiếu traceback FAIL của lead để khẳng định nguyên nhân. |
+| `tests/test_voice_command_attacks.py::test_confusing_examples_real_session_side_effects[Đừng tạm dừng nghe]` | 20/20 PASS dưới tải | Chưa tái hiện. Rig dùng chờ wall 3 s; chưa đủ bằng chứng quy lỗi semantics/guard. |
+| `test_memory_runtime.py::MemoryTests::test_source_bounds_and_missing_ack_are_explicit` | FAIL thật ở brain lượt 3, call 6,075 s | `:178 → request :67 → wait_for(shield(task),3) → TimeoutError`; log `_run()` giữ loop 3,140 s. |
 
-**Chưa tái hiện flake voice trong 3 lượt đầy đủ (1926 PASS tổng), không chứng minh hết flaky.** Một skip là kiểm model offline trong checkout tách. Không có tên/traceback FAIL voice ban đầu của lead để khẳng định cùng lỗi.
+Mẫu xác nhận là **fixture chờ wall 3 s có thể hết hạn khi máy bận**. Chưa chứng minh SQLite/writer là gốc hoặc sản phẩm sai. Hai ca đầu không được gọi là QA đã tái hiện; voice FAIL vô danh ban đầu vẫn chưa xác định tên.
 
-FAIL quan sát thật ở brain lượt3: `server/brain/test_memory_runtime.py::MemoryTests::test_source_bounds_and_missing_ack_are_explicit`, call6,075371s. Trace ngắn:
+Ba lượt voice đầy đủ đều **642 PASS / 1 SKIP / 4 deselected** (tổng 1926 PASS), không FAIL; brain hai lượt đầu 759 PASS, lượt 3 là 758 PASS / 1 FAIL (mỗi lượt 3 skip, 3180 subtest). Không suy hết flaky. Hai lượt 20/20 riêng không cộng vào số suite.
 
-```text
-test_memory_runtime.py:178 result=await self.request('summarize')
-test_memory_runtime.py:67 await wait_for(shield(task),3)
-asyncio/tasks.py:519 -> TimeoutError
-asyncio WARNING: MemoryController._run() ... took 3.140 seconds
-```
+Đã dừng theo ưu tiên Q11 lúc 12:16:51+07:00: lượt 4 INTERRUPTED (voice 604 PASS trước SIGINT; brain có 19 subfailure sau CancelledError do tín hiệu, loại khỏi flake tự nhiên), lượt 5 UNRUN. 12:17:19 xác nhận mọi PID QA đã thoát. Không săn thêm.
 
-Đây là wall3s của fixture; log cũng có callback reserve_memory1,309s. Có bằng chứng event loop chậm dưới tải, **chưa xác định SQLite/writer/root cause** và chưa chứng minh lỗi semantics/tiền sản phẩm. Đã báo lead/brain ngay; không retry xóa dấu FAIL.
-
-Hai ca có tên lead bổ sung đã kiểm riêng20lượt/ca dưới cùng tải: fallback metadata20PASS, “Đừng tạm dừng nghe”20PASS; report/hash `73b3c2dd` ở `bench/FOCUSED-FLAKES-ADFFDE7-REPORT.md`. Không cộng chúng vào1926PASS voice suite. Batch selector Unicode không collect0test đã loại rõ.
-
-## Lệnh dừng mới và lượt không đủ
-
-Định chạy5lượt; lúc **12:16:51+07** lead yêu cầu dừng ngay để ưu tiên Q11. QA SIGSTOP parent owned để không mở lượt mới, SIGINT đúng2child owned đã kiểm cmdline/PPID, rồi SIGTERM parent trước SIGCONT sau khi cả2child đã exit/zombie.12:17:19 ps xác nhận3PID không còn; không đụng tiến trình người khác.
-
-- Lượt4 voice báo604PASS/1skip rồi KeyboardInterrupt: **INTERRUPTED, không coi suitePASS hoặc flake**.
-- Lượt4 brain nhận CancelledError ở property reserve do SIGINT; unittest subTest tiếp tục và tạo18`checkpoint_pending` assertion, tổng19subfailure. Giữ raw; đây là **batch bị ngắt có dấu signal**, loại khỏi thống kê flake tự nhiên, không giấu hoặc gọi full xanh.
-- Lượt5 **UNRUN**. Không có5suite hoàn tất; yêu cầu dừng mới thay lệnh đủ5. Không chạy thêm sau dừng.
-
-## Danh sách nguồn timeout ≤5giây — không chạy/sửa test
-
-`wall-timeouts.csv`/`wall-timeouts.json` ở `bench/results/voice-flake-fa52b68/` ghi đầy đủ **file:dòng, hàm, lời gọi, biểu thức, giá trị và cách suy** cho130vị trí từ206module test/conftest Git tại pinfa52b689:
-
-| Phạm vi | Số vị trí≤5s |
-|---|---:|
-| server/brain |59|
-| server/voice/tests |13|
-| server/app/tests |11|
-| tests |47|
-
-Phân loại109lời gọi asyncio wall rõ ràng +9subprocess timeout; **12helper/timer cần owner xác nhận**, không tự nhận timer giả thành wall thật. Một biểu thức động `server/brain/test_runtime.py:31 self.delays[index]` giữ riêng ở `wall-timeouts-unresolved.csv`, không suy là≤5. Parameter default được đánh dấu `parameter_default_only`, chưa chứng minh call nào dùng default. Source call có thể bị mock/skip/GPU hoặc ở fixture lưu trữ; AST không chứng minh được thực thi, không phải danh sách130test đã FAIL. Giữ SHA từng module để owner rà test-only sauQ11. Không liệt kê timeouts cấu hình sản phẩm như thể đều là fixture wall.
-
-Các điểm đã có tín hiệu: `test_session.py:123`/fallback metadata mượn helper3s; `test_memory_runtime.py:67`3s đãFAIL; `tests/test_voice_command_attacks.py:49–55/68–70`3s và fixture policy2/3s. Không tự tăng hạn, bỏ guard, giảm coverage hoặc chuyển clock sản phẩm.
-
-Evidence stdout/JSONL/JUnit của6job đầy đủ và2job bị ngắt, stoprecord, raw/compressed SHA ở cùng thư mục. `summary.json` tách partial19subfailure. `tests/fixtures/voice-flake-fa52b68/` chứa runner/guard/summarizer/source scanner. Audit những lượt ghi được đều[], không khẳng định hook tự truyền mọi subprocess. Không có test QA còn chạy hoặc sửa peer; mọi kết luận chỉ source/CPU, không nghiệm thu runtime.
+Giữ nguyên raw stdout/JSONL/JUnit gzip, stop record, summary và SHA tại `bench/results/voice-flake-fa52b68/`; hai ca riêng ở `bench/FOCUSED-FLAKES-ADFFDE7-REPORT.md` (`73b3c2dd`). **Bỏ census timeout theo chốt lead mới**; T5.84/84b/84c do owner sửa test-only và QA review hash sau. Không sửa test/production peer trong đợt chẩn đoán này.
