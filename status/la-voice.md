@@ -589,3 +589,5 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T13:53:13.081288+07:00 BẮT ĐẦU review waits brain lô2 e2960a95+8d5c9f5c/probe13c9349f từed66f9a6; nhánh la-voice-review-brain-waits-lot2 pin8d5c9f5c. Kiểm AST445/assertion/deadline/sleep byte/hedge/SSEclosed_event rồi brain thường+tải CPU, khôngGPU/API/key/adb.
 
 - 2026-10-25T14:05:54.643017+07:00 XONG review waits brain lô 2 e2960a95 + 8d5c9f5c: ĐẠT nguồn/CPU. Report d91921d819132edd6fdbdbaaa60746401737bc46; AST 84 ca/445 assertion giữ, policy và sleep byte .01/hedge .02 không đổi, SSE closed_event đúng. Brain thường 787 PASS +3194 sub/4 skip/112,80s; tải cùng kết quả/139,79s. Hai worker CPU chạy hết lượt, đã reaped; probe frontend6 + voice5 PASS/audit[]. Cây sạch, không sửa candidate/product/GPU/API/key/adb.
+
+- 2026-10-25T14:13:18.419606+07:00 BẮT ĐẦU lô4 waits brain làm thay la-brain; nhánh la-voice-brain-waits-lot4 từmain2ba116c993235b0201458caf37318e11ad914e0e. Chọn≤5file ngoài lô1/2/3, chỉtest; giữassertion/deadline nghiệpvụ, chạybrain thường+tải, khôngGPU/API/key/adb.

@@ -1116,3 +1116,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:05 cron: brain M2 lọc bí mật, voice review lô 2, frontend lô 2 full→review lô 3, qa SQLite pin e9d6bc5, po chờ; A06 không nối.
 - 10-25 14:06 voice review lô 2 ĐẠT d91921d8; cand lô 2 chạy 6 bộ. po → TASKS.
 - 10-25 14:12 GỘP lô 2 test brain → main fc46c0d5: frontend e2960a95/8d5c9f5c/13c9349f/4062300e (làm thay brain) + voice review d91921d8. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (4062300e chỉ report).
+- 10-25 14:15 brain M2 lọc bí mật 8d02a0ff (393 JVM, 65 vector) → qa review sau SQLite; brain lô 5 sau voice lô 4.
+- 10-25 14:15 cron: voice lô 4, frontend review lô 3, qa SQLite→M2, brain chờ lô 5, po chờ; A06 không nối.
