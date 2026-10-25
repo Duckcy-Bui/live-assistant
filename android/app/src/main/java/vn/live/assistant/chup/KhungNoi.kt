@@ -46,7 +46,7 @@ object KhungNoi {
         val nhan = TextView(app).apply { textSize = 15f }
         val dong = TextView(app).apply { setTextColor(0xFFE8EAED.toInt()); textSize = 14f }
         fun nut(chu: String, bam: () -> Unit) = Button(app).apply {
-            text = chu; isAllCaps = false; minHeight = (44 * dp).toInt(); setOnClickListener { bam() }
+            text = chu; isAllCaps = false; minHeight = (48 * dp).toInt(); minWidth = (48 * dp).toInt(); setOnClickListener { bam() }
         }
         val huy = nut(CauPhien.HUY_TRA_LOI) { PhienChung.gui(SuKien.HuyTraLoi) }
         val dung = nut(CauPhien.DUNG_PHIEN) { PhienChung.gui(SuKien.DungPhien) }
