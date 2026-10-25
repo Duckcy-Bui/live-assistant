@@ -402,3 +402,5 @@
 - 2026-10-25T11:55:06+07:00 — START T6.2c pin/nhiệt offline: la-android-battery-log từ8993ec13, mỗi60s 4chỉsố khi phiên chạy/unplugged, defaultoff/GOriêng/private600/max2h/retention7ngày. Khôngadb/cài/API/GPU/key; unit+buildgitarchive.
 
 - 2026-10-25T12:05:07+07:00 — T6.5a nhận QA61d0ad2 ĐẠT source/archive322JVM+5Python/lint0error, APK e982d4d7 khớp; T6.2c đang chốt21unit và build archive, không adb/API/GPU.
+
+- 2026-10-25T12:10:41+07:00 — T6.2c XONG nguồn/offline: HEAD8503a4cf0184b8ca9d967172c99931f6f6724c50, nhánh la-android-battery-log từ8993ec13; archive sạch clean assemble/JVM/lint PASS1m17s;331unit/0 (21mới),lint0error9warning, APK0dea2921…3468b8777. Mặc định tắt/cờ pin riêng/files0600/max2h/dọn>7ngày; không adb/API/GPU/runtime. Giữ nền theo lead; ICUb6008371 do lead ghép.

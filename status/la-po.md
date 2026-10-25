@@ -782,3 +782,7 @@
 - 2026-10-25T11:55:16+07:00 — BẮT ĐẦU lead: nhánh mới la-po-b2-short-q11-20261025 từ a608a36e. Docs-only: B2-ngắn dự phòng tổngsystem+profile≤2400UTF8 đúngrecipe loader, KHÔNG Q11; nháp câu hỏi owner Q11 B2/BCH21ca/arm, tiềnước/trầntrống. Khôngcode/profiles/GO/API/GPU.
 
 - 2026-10-25T12:00:29+07:00 — XONG lead: commit c3a2abb3642883f4505e55b2e20a648d5f89092a trên nhánh mới la-po-b2-short-q11-20261025 từ a608a36e. Chỉ2docs: prompt-b2-short-draft.md nguyên văn5khối/recipe/pin và q11-owner-question-draft.md 15dòng. Tổng UTF8 đúngshared.strip()+2LF+private.strip(): Chung1965,Code2216,NestWidget2308,tài liệu2324 (max2324≤2400); không nới loader. B2-ngắn chỉdựphòngnếuB2thắng, KHÔNGQ11/không sửaprofiles. Q11 theo chốtlead+plan9311fcb3: B2cap320/BCH240,21ca/arm20Q8+C04riêng,ước300–450đ/trầnxinduyệt2500đrun; thắngvẫncầnbản≤2400vàkiểmlạitrướcbật. ĐãkiểmNFC/recipe/SHA/mẫusố/diff sạch; khôngbuild/loader runtime/API/GPU/key/GO. Chưa gửi owner.
+
+- 2026-10-25T12:07:49+07:00 — BẮT ĐẦU lead: TASKS cây chính thêm/cập nhật T5.80–82 đợt25/10, T6.2b/c,T6.5a theohash đượcgiao; giữ lịch sử G2 cũtrùngmã. HướngdẫnAndroid Càiđặt chỉchốtsauhashgộpthật; main0641adc2 chưaCaiDatActivity, đangchờleadgộp. Khôngtest/build/API/GPU/A06.
+
+- 2026-10-25T12:09:40+07:00 — CHỜ GỘP T6.5a để chốt hướng dẫn: TASKS đã thêm6dòng nhóm25/10, giữ G2cũ; FIFO fix25669381 chờQA. docs/spec/android-user-guide.md đãsoạnNHÁP,chưacommit. Main0641adc2 chưaCaiDatActivity, nên chưa ghi tínhnăngđãgộp theo yêu cầu lead. Không build/chạy/API/GPU.

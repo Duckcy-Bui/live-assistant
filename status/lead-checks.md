@@ -1032,3 +1032,9 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:05 watchdog: po rảnh → giao cập nhật TASKS + hướng dẫn Android Cài đặt; voice FIFO fix, brain binding Q11, frontend T6.2c, qa săn flake.
 - 10-25 12:05 cand T6.5a: brain 1 fail test_fallback_metadata::...no_direct_selection dưới tải (QA chạy song song), chạy riêng 3/3 PASS; T6.5a không đụng server. Giao qa săn chung flake.
 - 10-25 12:06 cron: 5 agent chạy, không chặn; A06 không nối; cand T6.5a đang chạy tests/voice/app/android/node.
+- 10-25 12:06 voice FIFO fix 25669381 → qa kiểm lại; giao voice T5.83 warmup VieNeu cold (GPU cần slot riêng).
+- 10-25 12:07 frontend báo: sửa ICU b6008371 (GhiAmBaiCap.kt:15) CHƯA vào main (chỉ trong APK đã cài). Lead gộp cùng T6.5a + build Gradle unit. ff7db562 không trong main (frontend đọc nhầm).
+- 10-25 12:08 voice T5.83: sản phẩm đã warmup VieNeu trước ready (vieneu_worker.py:287–290, cả khi tự dậy); cold 8/18 T5.82 do bench gọi thẳng RealBackend. Làm test fake + report ngắn.
+- 10-25 12:08 qa T6.2b fix ĐẠT f2e1feda (59 PASS). Hàng gộp: T6.5a+b6008371 → T6.2b (833e84c,25669381,qa ce8b5d3a,f2e1feda).
+- 10-25 12:10 frontend T6.2c xong 8503a4cf (3 commit, 331 JVM, lint 0 error) → qa hàng; giao frontend T6.5b prompt hồ sơ Android sau cờ (vector = loader PC, Chung trùng byte).
+- 10-25 12:11 GỘP T6.5a + sửa ICU → main 65217555: frontend adffde73, po 026031f4/78649238, qa 61d0ad2f, ICU b6008371 (trước đây chỉ trong APK cài, chưa main). CPU: brain 758+1 flake, tests 799+1 flake (cả hai chạy riêng PASS, máy bận do QA săn flake), voice 643, app 190, android-tools 98, node 284. Gradle archive: assembleDebug+testDebugUnitTest 323/0 fail, APK b39385eb 23586624 byte.
