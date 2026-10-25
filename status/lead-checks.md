@@ -1106,3 +1106,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:42 brain sửa FD M1 b3a20b62 → voice kiểm lại.
 - 10-25 13:44 GỘP lô 1 test brain → main e0d76c99: frontend 32ce3690/b056a162/8b11e590 (làm thay brain) + brain review 55c32d3c. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (8b11e590 chỉ thêm report reviews/).
 - 10-25 13:45 cron: voice kiểm fix FD M1, frontend lô 2, qa SQLite, brain/po chờ; A06 không nối.
+- 10-25 13:46 watchdog: brain rảnh → lô 3 census test brain (5 file khác lô 2); po chờ owner.
+- 10-25 13:52 voice M1 fix ĐẠT bbcf475a (380 JVM, 13 probe); cand M1 đang chạy 6 bộ+Gradle. frontend lô 2 e2960a95+8d5c9f5c → voice review.
+- 10-25 13:55 cron: voice review lô 2, brain lô 3, frontend full lô 2, qa SQLite, po chờ; A06 không nối; cand M1 chạy.

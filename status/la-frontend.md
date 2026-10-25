@@ -436,3 +436,5 @@
 - 2026-10-25T13:40:40+07:00 XONG lô 1 ba ca FAIL, làm thay cho la-brain: source 32ce3690, probe b056a162, report 8b11e590. Full chuẩn không PYTHONPATH thường/tải đều 787 PASS +3194 sub/4 skip/0 lỗi (167,61s/334,95s), audit[]. Review brain 55c32d3c ĐẠT; 198 assertion giữ. Cây sạch, đã báo lead; census còn lại để lô ≤5 file sau.
 
 - 2026-10-25T13:42:50+07:00 NHẬN lô 2 làm thay la-brain: đang rà nguồn readonly, chờ lead báo main đã gộp lô 1 mới tạo nhánh. Dự kiến 5 test files nhiều guard ≤3s: commands/cancel_cost/observe/money_pipeline/t570_entrypoint; giữ sleep byte/hedge và policy deadline.
+
+- 2026-10-25T13:52:22+07:00 Lô 2 source e2960a95+8d5c9f5c (5file), probe13c9349f; 84body/445assert giữ,6probePASS/audit[]. Focused84PASS+114sub và command23PASS+70sub; đang full thường+tải chuẩn trên HEAD13c9349f, không PYTHONPATH/API/key/GPU/adb.

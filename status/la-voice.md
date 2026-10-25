@@ -583,3 +583,7 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 
 
 - 2026-10-25T13:33:31.330885+07:00 BẮT ĐẦU review M1 8b47ee86 trên la-voice-review-memory-m1/basee92dec21; archive riêng /tmp/la-voice-m1-8b47ee-16qx8d37. Build/JVM pristine375PASS/0fail-error-skip13s; không cài/adb. Đang kiểm độc lập watermark/quota/off/FD; census đã gửi frontend.
+
+- 2026-10-25T13:48:44.212531+07:00 XONG review M1 fix b3a20b62 ĐẠT nguồn/JVM, P2 FD khép: reportbbcf475a73d03f4c75d974dec91cb9b554b686ed (sau reportgốcb9ec7287). Archive full380PASS/0fail-error-skip11s+assemble;13reviewPASS (10core+3bodylocked), FD3caopen1close1live0;5owner test/1000loopPASS. SHAmanifest928f33b9…/27sourcekhớp; khôngsửaprod/khôngmerge, Androidruntime/adb vẫnUNRUN, khôngGO bật. Census57/21fileđãgửifrontend nguồn-only/khôngcodecommit. Nghỉchờlead.
+
+- 2026-10-25T13:53:13.081288+07:00 BẮT ĐẦU review waits brain lô2 e2960a95+8d5c9f5c/probe13c9349f từed66f9a6; nhánh la-voice-review-brain-waits-lot2 pin8d5c9f5c. Kiểm AST445/assertion/deadline/sleep byte/hedge/SSEclosed_event rồi brain thường+tải CPU, khôngGPU/API/key/adb.
