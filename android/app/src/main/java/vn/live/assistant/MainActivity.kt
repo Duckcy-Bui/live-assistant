@@ -26,6 +26,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,6 +51,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
@@ -55,6 +60,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import vn.live.assistant.trogiup.MauTroNang
 import vn.live.assistant.chup.ChupManHinhService
 import vn.live.assistant.chup.KhungNoi
 import vn.live.assistant.chup.TrangThai
@@ -74,19 +80,19 @@ import vn.live.assistant.phien.SuKien
 import vn.live.assistant.phien.TrangThaiPhien
 
 // A3 (L-58): màn phiên chính. Token màu L-53 của bản máy tính, bản rút gọn một cột cho 720×1600 (360 dp).
-private val Nen = Color(0xFF101214)
-private val Khoi = Color(0xFF15181B)
-private val O = Color(0xFF1A1D21)
+private val Nen = Color(MauTroNang.NEN)
+private val Khoi = Color(MauTroNang.KHOI)
+private val O = Color(MauTroNang.O)
 private val Vien = Color(0xFF2A2F35)
-private val Chu = Color(0xFFE8EAED)
-private val Phu = Color(0xFFA3AAB4)
-private val Nhan = Color(0xFF7FD8CC)
-private val NgheMau = Color(0xFF2F8F84)
+private val Chu = Color(MauTroNang.CHU)
+private val Phu = Color(MauTroNang.PHU)
+private val Nhan = Color(MauTroNang.NHAN)
+private val NgheMau = Color(MauTroNang.NGHE)
 private val Noi = Color(0xFFF0B65A)
-private val NoiChu = Color(0xFFF3D9A8)
-private val NoiNen = Color(0xFF2A2213)
+private val NoiChu = Color(MauTroNang.NOI_CHU)
+private val NoiNen = Color(MauTroNang.NOI_NEN)
 private val Chen = Color(0xFFE8894A)
-private val ChenChu = Color(0xFFF2B48A)
+private val ChenChu = Color(MauTroNang.CHEN_CHU)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -135,9 +141,9 @@ fun ManHinhPhien() {
             onDismissRequest = dong,
             containerColor = Khoi,
             title = { Text(g.tieuDe, color = Chu) },
-            text = { Text(g.noiDung, color = Phu, fontSize = 15.sp) },
+            text = { Text(g.noiDung, color = Phu, fontSize = 15.sp, modifier = Modifier.verticalScroll(rememberScrollState())) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = {
                     dong()
                     when (g) {
                         CauPhien.MIC -> xinMic.launch(Manifest.permission.RECORD_AUDIO)
@@ -149,17 +155,17 @@ fun ManHinhPhien() {
             },
             dismissButton = {
                 // Để sau không phải đồng ý. Riêng thông báo: vẫn mở hộp chia sẻ vì người dùng đã chọn chia sẻ.
-                TextButton(onClick = { dong(); if (g == CauPhien.THONG_BAO) moChup() }) { Text(g.nutPhu, color = Phu) }
+                TextButton(modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { dong(); if (g == CauPhien.THONG_BAO) moChup() }) { Text(g.nutPhu, color = Phu) }
             },
         )
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().background(Nen).verticalScroll(rememberScrollState()).padding(16.dp),
+        modifier = Modifier.fillMaxSize().background(Nen).safeDrawingPadding().imePadding().semantics { isTraversalGroup = true }.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text("Live Assistant", color = Chu, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Live Assistant", color = Chu, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
             ChipTrangThai(s)
         }
 
@@ -247,7 +253,7 @@ fun ManHinhPhien() {
             OutlinedButton(
                 onClick = { PhienChung.gui(SuKien.CauHoi(CauPhien.CAU_HOI_MAU, mau = true)) },
                 enabled = s.phien == Phien.DANG_CHAY && !s.dangTraLoi && s.giong == true,
-                border = BorderStroke(1.dp, Vien),
+                border = BorderStroke(1.dp, Color(MauTroNang.VIEN_NUT)),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) { Text(CauPhien.NUT_THU, color = Chu) }
             if (soDo.dangChup) Text(dongSoDo(soDo), color = Phu, fontSize = 12.sp)
@@ -266,7 +272,7 @@ private fun ChipTrangThai(s: TrangThaiPhien) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier.background(nen, RoundedCornerShape(999.dp)).border(1.dp, Vien, RoundedCornerShape(999.dp))
+        modifier = Modifier.semantics(mergeDescendants = true) {}.background(nen, RoundedCornerShape(999.dp)).border(1.dp, Vien, RoundedCornerShape(999.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp),
     ) {
         Box(Modifier.size(8.dp).background(cham, CircleShape))
@@ -281,7 +287,7 @@ private fun Khoi(tieuDe: String? = null, noiDung: @Composable ColumnScope.() -> 
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        tieuDe?.let { Text(it, color = Phu, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+        tieuDe?.let { Text(it, color = Phu, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() }) }
         noiDung()
     }
 }
@@ -289,13 +295,13 @@ private fun Khoi(tieuDe: String? = null, noiDung: @Composable ColumnScope.() -> 
 @Composable
 private fun NutChinh(chu: String, bam: () -> Unit) = Button(
     onClick = bam,
-    colors = ButtonDefaults.buttonColors(containerColor = NgheMau, contentColor = Chu),
+    colors = ButtonDefaults.buttonColors(containerColor = NgheMau, contentColor = Color(MauTroNang.CHU_NUT)),
     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
 ) { Text(chu, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
 
 @Composable
 private fun NutPhu(chu: String, bam: () -> Unit) = OutlinedButton(
     onClick = bam,
-    border = BorderStroke(1.dp, Vien),
+    border = BorderStroke(1.dp, Color(MauTroNang.VIEN_NUT)),
     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
 ) { Text(chu, color = Chu, fontSize = 15.sp) }
