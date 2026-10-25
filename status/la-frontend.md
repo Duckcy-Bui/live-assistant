@@ -412,3 +412,5 @@
 - 2026-10-25T12:22:26+07:00 — BẮT ĐẦU T5.84b test-only trên la-test-app-waits từ main8faf9cd4: rà chờ thật≤5s trong server/app/tests và tests/, giữ code sản phẩm;2lượt thường+1lượt tảiCPU offline.
 
 - 2026-10-25T12:33:46+07:00 — T5.84b đang kiểm toàn suite:171focusedPASS; đã chốt test-only task/event/message/watchdog30s, script2CPUworker/2core chungpytest; không đổi production.
+
+- 2026-10-25T12:45:17+07:00 — T5.84b XONG test-only, HEAD79f94e4d11a7aabbc74cdce749f45ac7dbde57f1 trên la-test-app-waits từ8faf9cd4. Cả2lượt thường và1lượt2CPUload: mỗi lượt991PASS+81sub/0fail-error-skip;119,55/103,57/151,11s.26file đúng server/app/tests +tests; không đổi sản phẩm. CPUworkers đã join/exit0, khôngAPIthật/key/GPU/adb; báo lead hash+file:dòng.

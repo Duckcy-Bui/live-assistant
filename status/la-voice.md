@@ -533,3 +533,5 @@
 - 2026-10-25T12:22:18.105104+07:00 — BẮT ĐẦU T5.84 test-only từ main 8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e; rà waits/sleep ≤5s, chỉ server/voice/tests; chạy voice suite2lần +1lần CPUload, khôngGPU/API/adb. Nhánh la-voice-t584-test-waits.
 
 - 2026-10-25T12:42:29.134856+07:00 — XONG T5.84 test-only 88ffba35781df7239f57bab83a6545caf37d4104, la-voice-t584-test-waits/base8faf9cd4; voice2lượt647PASS141,01/142,21s +CPUload647PASS139,22s; mỗi lượt4gpu deselected/0fail-error-skip. Load2process139CPU-s/process trên4lõi chungpytest, đãterminate/wait2/2. Report server/voice/tests/T5.84-REPORT.md +file:dòng/evidence. Không production/GPU/API/key/adb/A06; cây sạch, không gộp/push.
+
+- 2026-10-25T12:43:34.572894+07:00 — BẮT ĐẦU T5.85 endpoint/VAD offline từ maindaa0e091dbf39b3db665e89a9b15557a4c8e2038; code+trace ghimQ8/run3 và chỉ sốA3/A4 không nội dung riêng; report/đề xuất, không đổi mặc định/GPU/adb/API. Nhánh la-voice-t585-endpoint.
