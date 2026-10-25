@@ -32,6 +32,11 @@ object CauNho {
     const val NGUON = "Nguồn ghi nhận"
     const val PHAM_VI_XOA = "Không xóa được chữ đã gửi tới ShopAIKey hoặc bản bạn đã chép ra ngoài. Tiền đã phát sinh không đổi."
     val nhan = listOf("Tên việc", "Mục tiêu", "Việc đã ghi nhận", "Việc còn dở", "Bước tiếp theo", "Điều chưa chắc")
+    // Nguyên văn PO0e830b88 android-ui-copy §6.9; số là vị trí hiển thị, không phải ID.
+    const val KHONG_HIEN_THI = "Ghi chú không hiển thị được"
+    const val GIAI_THICH_KHONG_HIEN_THI = "Không thể hiển thị nội dung ghi chú này; bạn vẫn có thể xóa ghi chú."
+    fun khongHienThi(n: Int, nhieu: Boolean) = if (nhieu) "$KHONG_HIEN_THI (mục $n)" else KHONG_HIEN_THI
+    fun trongSoKhongHienThi(u: Int) = "Trong số này có $u ghi chú không hiển thị được."
     fun bat(ten: String) = "Bật nhớ cho hồ sơ $ten"
     fun hoSo(ten: String) = "Hồ sơ đang xem: $ten."
     fun hetHan(ngay: String) = "Hết hạn: $ngay."

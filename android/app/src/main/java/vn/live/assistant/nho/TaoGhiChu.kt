@@ -15,7 +15,7 @@ class TaoGhiChu(private val kho: MemoryNoteStore, private val master: Boolean = 
         checkMaster()
         val rows = kho.list(profile)
         if (!rows.state.enabled) throw NoteError("profile_disabled")
-        if (rows.notes.size >= MAX_NOTES) throw NoteError("profile_full")
+        if (rows.tongSoGhiChu >= MAX_NOTES) throw NoteError("profile_full")
         return rows
     }
     @Synchronized fun huy() { current = null; pending = null }

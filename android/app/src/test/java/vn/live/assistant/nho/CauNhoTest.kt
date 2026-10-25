@@ -21,4 +21,11 @@ class CauNhoTest {
         assertEquals("Bạn đã xác nhận",CauNho.nguon("user_confirmed"))
         assertNotEquals(CauNho.nguon("assistant_said"),CauNho.nguon("user_confirmed"))
     }
+    @Test fun copyKhongHienThiNguyenVanPO69KhongCoIdNoiDungLyDoChan() {
+        assertEquals("Ghi chú không hiển thị được", CauNho.khongHienThi(1, false))
+        assertEquals("Ghi chú không hiển thị được (mục 1)", CauNho.khongHienThi(1, true))
+        assertEquals("Ghi chú không hiển thị được (mục 2)", CauNho.khongHienThi(2, true))
+        assertEquals("Không thể hiển thị nội dung ghi chú này; bạn vẫn có thể xóa ghi chú.", CauNho.GIAI_THICH_KHONG_HIEN_THI)
+        assertEquals("Trong số này có 2 ghi chú không hiển thị được.", CauNho.trongSoKhongHienThi(2))
+    }
 }

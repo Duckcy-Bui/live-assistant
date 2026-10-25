@@ -87,8 +87,7 @@ private fun ManNho(activity: GhiChuActivity) {
     var banMoi by remember { mutableStateOf<TaoGhiChu.BanMoi?>(null) }
     var xacNhanLuu by remember { mutableStateOf<TaoGhiChu.XacNhan?>(null) }
     var draft by remember { mutableStateOf<NoteContent?>(null) }
-    var token by remember { mutableStateOf<QuanLyGhiChu.XacNhan?>(null) }
-    var all by remember { mutableStateOf(false) }
+    var xoa by remember { mutableStateOf<XacNhanXoaGhiChu?>(null) }
     var masterNow by remember { mutableStateOf(false) }
     var operation by remember { mutableStateOf(CauNho.DANG_DOC) }
     var busy by remember { mutableStateOf(false) }
@@ -121,7 +120,17 @@ private fun ManNho(activity: GhiChuActivity) {
             finally { busy = false; dangKiemTao = false }
         }
     }
-    fun boChon() { selected = null; draft = null; edit = false; token = null; model?.controller?.huyXoa(); model?.tao?.huy(); banMoi = null; xacNhanLuu = null; taoHopLe = false }
+    fun boChon() { selected = null; draft = null; edit = false; xoa = null; model?.controller?.huyXoa(); model?.tao?.huy(); banMoi = null; xacNhanLuu = null; taoHopLe = false }
+    fun moXoa(snapshot: NoteListing, id: String? = null) {
+        if (busy) return
+        val controller = model?.controller ?: return
+        message = null
+        try { xoa = XacNhanXoaGhiChu.mo(controller, profile, snapshot, id) }
+        catch (e: NoteError) {
+            controller.huyXoa(); xoa = null
+            message = CauNho.loi(e.code, model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile)
+        } catch (_: Exception) { controller.huyXoa(); xoa = null; message = CauNho.LOI_DOC }
+    }
     suspend fun tai(p: String) {
         val yeuCau = docDanhSach.batDau(p)
         docDanhSach = yeuCau // Bỏ kết quả cũ TRƯỚC khi chờ I/O.
@@ -195,8 +204,8 @@ private fun ManNho(activity: GhiChuActivity) {
                 } else if (selected == null) {
                     if (!masterNow) Text(CauTaoGhiChu.MASTER_TAT)
                     else if (!rows.state.enabled) Text(CauTaoGhiChu.hoSoTat(ten))
-                    if (rows.notes.size >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))
-                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && rows.state.enabled && rows.notes.size < MAX_NOTES, onClick = {
+                    if (rows.tongSoGhiChu >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))
+                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && rows.state.enabled && rows.tongSoGhiChu < MAX_NOTES, onClick = {
                         boChon(); dangKiemTao = true
                         chay {
                             banMoi = withContext(Dispatchers.IO) { m.tao.mo(profile) }
@@ -212,8 +221,13 @@ private fun ManNho(activity: GhiChuActivity) {
                     }, modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
                         Column { Text(n.content.title); Text(han(n.expiresAt)) }
                     }
-                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && rows.notes.isNotEmpty(), onClick = {
-                        all = true; token = m.controller.buocHai(m.controller.batDauXoa(profile, rows))
+                    for ((index, n) in rows.mucKhongHienThi.withIndex()) key(n.id) {
+                        GhiChuKhongHienThi(index + 1, rows.mucKhongHienThi.size > 1, !busy) {
+                            moXoa(rows, n.id)
+                        }
+                    }
+                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && rows.tongSoGhiChu > 0, onClick = {
+                        moXoa(rows)
                     }) { Text(CauNho.XOA_HET) }
                 } else selected?.let { read ->
                     Text(han(read.note.expiresAt))
@@ -234,7 +248,7 @@ private fun ManNho(activity: GhiChuActivity) {
                     OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
                         // get() có thể đã dọn hạn/tăng epoch: dùng đúng snapshot của bản chi tiết vừa đọc.
                         val snapshot = NoteListing(read.state, listOf(read.note), read.clockRollback)
-                        all = false; token = m.controller.buocHai(m.controller.batDauXoa(profile, snapshot, read.note.id))
+                        moXoa(snapshot, read.note.id)
                     }) { Text(CauNho.XOA) }
                     OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(if (edit) CauCaiDat.HUY else CauNho.QUAY_LAI) }
                 }
@@ -266,17 +280,19 @@ private fun ManNho(activity: GhiChuActivity) {
         }) { Text(CauTaoGhiChu.XAC_NHAN) } },
         dismissButton = { TextButton(modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.tao?.huyXacNhan(); xacNhanLuu = null }) { Text(CauCaiDat.HUY) } },
     )
-    if (token != null) AlertDialog(
+    val dialogXoa = xoa
+    if (dialogXoa != null) AlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
-        onDismissRequest = { m?.controller?.huyXoa(); token = null },
-        title = { Text(CauNho.tieuDeXoa(all)) },
-        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)); Text(CauNho.PHAM_VI_XOA) } },
+        onDismissRequest = { m?.controller?.huyXoa(); xoa = null },
+        title = { Text(CauNho.tieuDeXoa(dialogXoa.tatCa)) },
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(dialogXoa.noiDung(ten)); Text(CauNho.PHAM_VI_XOA) } },
         confirmButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
-            val confirmed = token!!; token = null
+            if (busy || xoa !== dialogXoa) return@TextButton
+            val confirmed = dialogXoa; xoa = null
             chay(CauNho.DANG_XOA) {
                 try {
-                    withContext(Dispatchers.IO) { m!!.controller.xoa(confirmed) }
-                    boChon(); message = if (all) CauNho.daXoaHet(ten) else CauNho.DA_XOA; tai(profile)
+                    withContext(Dispatchers.IO) { m!!.controller.xoa(confirmed.token) }
+                    boChon(); message = if (confirmed.tatCa) CauNho.daXoaHet(ten) else CauNho.DA_XOA; tai(profile)
                 } catch (e: NoteError) {
                     boChon(); message = when(e.code) {
                         "stale_epoch", "stale_revision", "file_changed" -> CauNho.DA_DOI
@@ -286,8 +302,19 @@ private fun ManNho(activity: GhiChuActivity) {
                 } catch (_: Exception) { boChon(); message = CauNho.CHUA_XOA }
             }
         }) { Text(CauNho.XAC_NHAN) } },
-        dismissButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.controller?.huyXoa(); token = null }) { Text(CauCaiDat.HUY) } },
+        dismissButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.controller?.huyXoa(); xoa = null }) { Text(CauCaiDat.HUY) } },
     )
+}
+
+/** Chỉ nhãn chung theo PO và hành động xoá; không nhận MemoryNote hay đọc nội dung bị chặn. */
+@Composable
+private fun GhiChuKhongHienThi(soThuTu: Int, nhieu: Boolean, enabled: Boolean, xoa: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(CauNho.khongHienThi(soThuTu, nhieu))
+        Text(CauNho.GIAI_THICH_KHONG_HIEN_THI)
+        OutlinedButton(onClick = xoa, enabled = enabled,
+            modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp)) { Text(CauNho.XOA) }
+    }
 }
 
 private fun han(seconds: Long): String = CauNho.hetHan(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
