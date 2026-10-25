@@ -1160,3 +1160,7 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:00 GỘP test_runtime → main fc6c7c9f: brain dd724e3f (lead review). 6 bộ (load 1,59→2,35): brain 799/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED.
 - 10-25 15:03 brain Q11 kiểm lại ĐẠT trên main 63b4908b: check_q11_binding_offline 145 PASS, fake50 42+6+2, drain sạch. Q11 sẵn, chỉ chờ owner.
 - 10-25 15:05 cron: frontend M4 build cuối, khác chờ; A06 không nối; cand M3+M2 chạy.
+- 10-25 15:06 frontend M4 xong 1a5cfc31 (426 JVM, 16 mới) → qa + po review.
+- 10-25 15:07 watchdog: brain → kế hoạch A5 tự quan sát Android; voice → công cụ báo cáo log pin/nhiệt T6.2c; frontend → rà trợ năng Android.
+- 10-25 15:08 voice thấy log T6.2c thiếu timestamp mỗi mẫu (lỗi đặc tả của lead) → frontend thêm elapsed_ms+wall_ms; tool voice hỗ trợ cả 2 schema.
+- 10-25 15:08 GỘP T6.5c M3 (UI nhớ + E-01) + M2 (lọc bí mật + VN + code point) → main d383dd72: frontend 7d8ebf40..1a3ee976, po a4ac3111/f27bc896/20ef23d0, qa 04780f73/3b5f55ba, brain 8d02a0ff/03c5f671/9cacf0e1, qa 82764f51/d57b0ee8, po 923e0ecf, voice bb4a0879/39bc0aca. 6 bộ 0 FAILED (brain 799, tests 800, voice 665, app 190, android-tools 163, node 284); Gradle 428 JVM/lint OK, APK d1a89c04. Nhớ vẫn cờ TẮT.

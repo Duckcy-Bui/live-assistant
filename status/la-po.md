@@ -852,3 +852,5 @@
 - 2026-10-25T14:58:02+07:00 — BẮT ĐẦU nháp báo cáo chiều25/10 ≤25dòng: tiến độ sau trưa, lỗi/quy trình main, lô test/SQLite/Android nhớ, APK/tiền/chờowner. Giữ rõ phần đãgộp so với ứng viên chờkiểm, không tự gửi/commit hoặc chạyAPI/test/thiếtbị.
 
 - 2026-10-25T14:58:30+07:00 — XONG nháp status/afternoon-report-20261025.md:20dòng/SHA256 4773c417f8b33c6614f5904a3d61a8e031818e33e6f49d5e45b12f599f35995a. Đủ mainđỏ1lần đãsửa/quytrình6bộ,21filelô1–5+test_runtime,PC5s/Q12,historyTTSđọcxong,nhớM1–M4/cờTẮT,SQLitekhôngtáihiện+closing,APK112fec2e cũtrướcM1,tiền1082,96đ vàchờQ10/Q11/Q12/AM/A06. Test_runtime/M2VN-BMP/M3 ghi chờ kiểm/gộp theo nguồn14:56, không tự ghi đãgộp. NFC/diff sạch; không gửiowner/commitđiềuphối, khôngAPI/test/A06/GPU.
+
+- 2026-10-25T15:06:17+07:00 — BẮT ĐẦU M4 source-only theo lead: chỉ diff1a3ee976..1a5cfc31 (c11167bf+97ccbfee+020c007e), so a112039e §6.8/câu không hứa tóm tắt-gửi; chỉ đọc Git/viết report, không build/test/API/A06.

@@ -460,3 +460,5 @@
 - 2026-10-25T14:50:25+07:00 START M4: nhánh la-android-memory-manual nền tạm1a3ee976 (main4370f9c9 chưa có M3); tự viết note cục bộ sau cờ tắt, xác nhận lưu/đủ20 chặn tạo. Unit + archive, không model/POST/API/adb/GPU/hog.
 
 - 2026-10-25T15:05:44+07:00 DONE M4: la-android-memory-manual nền tạm1a3ee976; source c11167bf+97ccbfee+020c007e1009656a323d8338659b7331d4f0ea42, evidenceHEAD1a5cfc3123058375b90047ce135fdda89a3803e6. Copy POa112039e17mẫu khớp. Archive426JVM/0fail-error-skip(16mới),lint0error9warning,build54s; APK SHA67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042. Count+epoch chặn20/race khôngprune; giữnháp/full/lỗi, xácnhận cục bộ. Cờtắt/0API/adb/GPU/hog, A06 UNRUN, cây sạch; đã báo lead.
+
+- 2026-10-25T15:07:42+07:00 START a11y Android: nhánh la-android-a11y từ main3f859006; rà Main/Cài đặt/Ghi chú, sửa thấp rủi ro, giữcopy/luồng/tiền. Main chưa có Ghi chú, đang hỏi lead cách ghép nền; trước mắt rà2màn main. Unit/lint/archive offline, khôngAPI/adb/GPU/hog.

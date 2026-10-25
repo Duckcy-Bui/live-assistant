@@ -664,3 +664,7 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Archivecuối /tmp/la-frontend-memory-m4-020c007e, no.git/android+profiles,6fileM4đổikhớpbyte; clean assembleDebug testDebugUnitTest lintDebug offline SUCCESS54s/54tasks53executed;426JVM/0fail-error-skip(16mới=14controller+2copy),lint0error9warning. Lệnh trong android/evidence/memory-m4-020c007e/README.md. Thêm probe race thật quaadaptertmp trướcM1access giữ20bản đạt; copy/nguồn/clock/readbackfailure đạt.
 - APK /tmp/la-frontend-memory-m4-020c007e/android/app/build/outputs/apk/debug/app-debug.apk,23917499byte,SHA67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042. TarSHAf412fa8e101c67cb79ddd121338e8c2cf0fd4b7abd40b1824c46ba96d6bcf8cd. Report android/evidence/memory-m4-020c007e/README.md,7filetracked/SHAverified; quyềnAPKkhớpM3.
 - A06/render/IME/clipboard/recents/AndroidFS/kill-reopen UNRUN; AM1–4/GOriêng, cờvẫntắt. Khôngkey/API/adb/cài/GPU/CPUhog/mainmerge. Bước tiếp chờleadxếpQA/POreview; khôngtựmởcờ/thiếtbị.
+
+## 2026-10-25T15:07:42+07:00 — Rà trợ năng Android
+- Nhánh/worktree la-android-a11y từ main3f8590065a403d158f6b8d17a3c1d3a7a6793d8e. Main chưa cóM3/M4 nên đã hỏi lead cách ghép phần Ghi chú; đang ràMainActivity/CaiDatActivity trước.
+- Phạm vi nhãn/nút48dp/chữ200%/contrast/thứtựTalkBack; sửa rủi ro thấp giữcopy/flow/tiền;unit+lint+archive, khôngadb/device/API/GPU/hog.

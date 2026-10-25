@@ -607,3 +607,5 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T14:53:41+07:00 — START kiểm lại M2 E05 candidate 9cacf0e1c3498c223fad1019cf29a9b47adb0ec6: archive /tmp/la-voice-m2-9cacf0e1-vt_m3v08, nhánh review la-voice-review-memory-m2. Dùng nguyên probe bb4a0879, full JVM/assemble offline, ba checker và audit v1/v2 giữ byte. Không CPU hog/GPU/API/adb.
 
 - 2026-10-25T14:58:12+07:00 — DONE M2 E05 9cacf0e1: ĐẠT nguồn/JVM, report 39bc0aca9a84fcccfa801d449e2f70c3133dc067. Pristine archive 403 JVM PASS/0 fail-error-skip + assemble 22s; nguyên probe bb4a0879 7 PASS/0,124s (Gradle 8s); 13 Python PASS và ba checker MATCH. E05 chặn/fullmask/CREDENTIAL, v1/v2 giữ byte. Không CPU hog/API/GPU/adb/runtime Android; đã báo lead, nghỉ chờ việc.
+
+- 2026-10-25T15:07:58+07:00 — START công cụ PC báo cáo pin/nhiệt T6.2c, nhánh la-voice-pin-nhiet-report từ 63b4908b65a55f9af6d8feb44f13787617413daa. Phát hiện log4field không timestamp, đã báo lead; giữ duration/drain/gap null nếu thiếu mốc, tiếp parser/nhiệt/thermal và test giả, không adb/API/GPU.
