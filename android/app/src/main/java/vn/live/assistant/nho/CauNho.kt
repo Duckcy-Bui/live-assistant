@@ -1,38 +1,60 @@
 package vn.live.assistant.nho
 
-/** Copy nháp PO t6.5c-privacy-copy-review §3; nhãn còn thiếu đã gửi PO, chờ §6.7. */
+/** Nguyên văn PO a4ac3111 android-ui-copy §6.7; giải thích hạn kế thừa privacy-review §3. */
 object CauNho {
-    const val TIEU_DE = "Nhớ việc qua buổi"
-    const val CHUA_MO = "Tính năng nhớ chưa mở trên bản này."
+    const val MO = "Xem ghi chú"
+    const val TIEU_DE = "Ghi chú đã lưu"
+    const val CHUA_MO = "Ghi nhớ đang tắt trên bản này. Bạn vẫn có thể xem hoặc xóa ghi chú đã lưu."
+    const val PHAM_VI = "Xem, sửa và xóa ở màn này chỉ diễn ra trên điện thoại, không gọi model."
     const val HAN = "Giữ 30 ngày từ lần lưu hoặc sửa được xác nhận gần nhất. Xem không gia hạn. Khi app không chạy, tệp hết hạn được dọn ở lần mở lại."
-    const val NHAP = "Chưa lưu. Hãy kiểm tra và sửa trước khi lưu; đóng app có thể mất bản nháp."
-    const val LUU = "Lưu cho buổi sau"
-    const val DA_XOA = "Đã xóa ghi chú đã chọn trên điện thoại."
-    const val CHUA_XOA = "Chưa xác nhận được đã xóa hết. Hãy mở lại danh sách để kiểm tra."
-    const val DA_DOI = "Ghi chú đã thay đổi. Mở lại bản mới trước khi lưu hoặc xóa."
-    const val CHAN = "Có nội dung không được phép gửi hoặc lưu. Hãy bỏ phần đó rồi thử lại."
-    const val LOI_GIO = "Chưa kiểm được thời hạn ghi chú vì giờ máy chưa hợp lệ. Kiểm tra ngày giờ của điện thoại rồi thử lại."
+    const val NHAP = "Chưa lưu thay đổi."
+    const val LUU = "Lưu thay đổi"
+    const val DA_XOA = "Đã xóa ghi chú trên điện thoại."
+    const val CHUA_XOA = "Chưa xác nhận được đã xóa hết. Mở lại danh sách để kiểm tra."
+    const val DA_DOI = "Ghi chú đã thay đổi. Mở lại bản mới trước khi sửa hoặc xóa."
+    const val HET_XAC_NHAN = "Xác nhận xóa không còn hiệu lực. Mở lại danh sách rồi xác nhận lại."
+    const val KHONG_CON = "Ghi chú này không còn hoặc đã hết hạn. Mở lại danh sách."
+    const val CHAN = "Có nội dung không được phép lưu. Hãy bỏ phần đó rồi thử lại."
+    const val KHONG_HOP_LE = "Nội dung ghi chú chưa hợp lệ. Kiểm tra các ô rồi lưu lại."
     const val RONG = "Chưa có ghi chú."
+    const val CHUA_GHI = "Chưa ghi nội dung."
     const val SUA = "Sửa ghi chú"
     const val XOA = "Xóa ghi chú"
-    const val XOA_HET = "Xóa toàn hồ sơ"
+    const val XOA_HET = "Xóa toàn bộ ghi chú"
     const val XAC_NHAN = "Xác nhận xóa"
-    const val LOI = "Chưa đọc hoặc lưu được ghi chú. Hãy mở lại danh sách để kiểm tra."
-    const val SUA_TAT = "Bật nhớ cho hồ sơ để sửa ghi chú."
-    val nhan = listOf("Tiêu đề", "Mục tiêu", "Đã làm", "Còn chờ", "Bước tiếp theo", "Chưa chắc")
+    const val LOI_DOC = "Chưa đọc được ghi chú. Thử lại."
+    const val LOI_LUU = "Chưa xác nhận được đã lưu. Mở lại ghi chú để kiểm tra."
+    const val DANG_DOC = "Đang đọc ghi chú…"
+    const val DANG_LUU = "Đang lưu thay đổi…"
+    const val DANG_XOA = "Đang xóa ghi chú…"
+    const val QUAY_LAI = "Quay lại"
+    const val THU_LAI = "Thử lại"
+    const val NGUON = "Nguồn ghi nhận"
+    const val PHAM_VI_XOA = "Không xóa được chữ đã gửi tới ShopAIKey hoặc bản bạn đã chép ra ngoài. Tiền đã phát sinh không đổi."
+    val nhan = listOf("Tên việc", "Mục tiêu", "Việc đã ghi nhận", "Việc còn dở", "Bước tiếp theo", "Điều chưa chắc")
     fun bat(ten: String) = "Bật nhớ cho hồ sơ $ten"
+    fun hoSo(ten: String) = "Hồ sơ đang xem: $ten."
     fun hetHan(ngay: String) = "Hết hạn: $ngay."
-    fun daLuu(ten: String) = "Đã lưu ghi chú cho hồ sơ $ten."
+    fun daLuu(ten: String) = "Đã lưu thay đổi cho hồ sơ $ten."
+    fun daXoaHet(ten: String) = "Đã xóa toàn bộ ghi chú của hồ sơ $ten trên điện thoại."
     fun tat(ten: String) = "Đã tắt nhớ cho hồ sơ $ten. Ghi chú cũ vẫn còn để xem hoặc xóa; thời hạn không đổi."
-    fun xoa(ten: String, n: Int?) = if (n == null)
-        "Xóa ghi chú này khỏi hồ sơ $ten trên điện thoại? Không xóa được chữ đã gửi tới ShopAIKey hoặc bản bạn đã chép ra ngoài."
-        else "Xóa $n ghi chú của hồ sơ $ten trên điện thoại? Thao tác này không thay tiền đã phát sinh."
-    fun loi(code: String) = when (code) {
-        "stale_epoch", "stale_revision", "not_found" -> DA_DOI
-        "confirmation_required" -> DA_DOI
-        "clock_error" -> LOI_GIO
-        "master_disabled", "profile_disabled" -> SUA_TAT
+    fun khoaHoSo(ten: String) = "Ghi nhớ cho hồ sơ $ten đang tắt. Bạn vẫn có thể xem hoặc xóa ghi chú đã lưu."
+    fun tieuDeXoa(all: Boolean) = if (all) "Xóa toàn bộ ghi chú?" else "Xóa ghi chú này?"
+    fun xoa(ten: String, n: Int?) = if (n == null) "Xóa ghi chú này khỏi hồ sơ $ten trên điện thoại?"
+        else "Xóa $n ghi chú của hồ sơ $ten trên điện thoại? Hồ sơ vẫn được giữ lại."
+    fun nguon(source: String) = when (source) {
+        "assistant_said" -> "Trợ lý đã nói"
+        "user_confirmed" -> "Bạn đã xác nhận"
+        else -> "Bạn cho biết"
+    }
+    fun loi(code: String, ten: String, saving: Boolean = false) = when (code) {
+        "stale_epoch", "stale_revision", "file_changed" -> DA_DOI
+        "not_found" -> KHONG_CON
+        "confirmation_required" -> HET_XAC_NHAN
+        "master_disabled" -> CHUA_MO
+        "profile_disabled" -> khoaHoSo(ten)
         "unsafe_content" -> CHAN
-        else -> LOI
+        "invalid_content", "invalid_title", "invalid_next_step", "invalid_source", "content_too_large" -> KHONG_HOP_LE
+        else -> if (saving) LOI_LUU else LOI_DOC
     }
 }

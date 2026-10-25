@@ -87,7 +87,7 @@ class CaiDatActivity : ComponentActivity() {
                         bao?.let { Text(it) }
                         HorizontalDivider()
                         OutlinedButton(onClick = { startActivity(Intent(this@CaiDatActivity, GhiChuActivity::class.java)) },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauNho.TIEU_DE) }
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauNho.MO) }
                         Text(CauCaiDat.GIOI_HAN, fontSize = 18.sp)
                         Text("${CauCaiDat.TRAN_NGAY}: ${so.format(BudgetLedger.DAY_CAP)}đ")
                         Text("${CauCaiDat.TRAN_GIO}: ${so.format(BudgetLedger.HOUR_CAP)}đ")

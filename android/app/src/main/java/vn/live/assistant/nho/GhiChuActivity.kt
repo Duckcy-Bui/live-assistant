@@ -75,21 +75,26 @@ private fun ManNho(activity: GhiChuActivity) {
     var draft by remember { mutableStateOf<NoteContent?>(null) }
     var token by remember { mutableStateOf<QuanLyGhiChu.XacNhan?>(null) }
     var all by remember { mutableStateOf(false) }
-    var step by remember { mutableStateOf(0) }
+    var masterNow by remember { mutableStateOf(false) }
+    var operation by remember { mutableStateOf(CauNho.DANG_DOC) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
-    fun chay(action: suspend () -> Unit) {
+    fun chay(baoDangLam: String = CauNho.DANG_DOC, action: suspend () -> Unit) {
         if (busy) return
-        busy = true
+        busy = true; operation = baoDangLam
         scope.launch {
             try { action() }
             catch (e: CancellationException) { throw e }
-            catch (e: NoteError) { message = CauNho.loi(e.code) }
-            catch (_: Exception) { message = CauNho.LOI }
+            catch (e: NoteError) {
+                if (e.code == "master_disabled") { masterNow = false; edit = false; draft = null }
+                message = CauNho.loi(e.code, model?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile,
+                    baoDangLam == CauNho.DANG_LUU)
+            }
+            catch (_: Exception) { message = if (baoDangLam == CauNho.DANG_LUU) CauNho.LOI_LUU else CauNho.LOI_DOC }
             finally { busy = false }
         }
     }
-    fun boChon() { selected = null; draft = null; edit = false; token = null; step = 0; model?.controller?.huyXoa() }
+    fun boChon() { selected = null; draft = null; edit = false; token = null; model?.controller?.huyXoa() }
     suspend fun tai(p: String) {
         val rows = withContext(Dispatchers.IO) { model!!.controller.danhSach(p) }
         listing = rows
@@ -105,7 +110,7 @@ private fun ManNho(activity: GhiChuActivity) {
                 KhoMan(QuanLyGhiChu(MemoryNoteStore.forApp(activity, flag), flag,
                     { CoNho.docTep(files) }, { SystemClock.elapsedRealtime() }), flag, profiles)
             }
-            model = loaded; tai(profile)
+            model = loaded; masterNow = loaded.master; tai(profile)
         }
     }
     DisposableEffect(model) { onDispose { model?.controller?.huyXoa() } }
@@ -113,18 +118,19 @@ private fun ManNho(activity: GhiChuActivity) {
     val ten = m?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(CauNho.TIEU_DE, style = MaterialTheme.typography.headlineSmall)
+        Text(CauNho.PHAM_VI)
         Text(CauNho.HAN)
         if (m != null) {
-            if (!m.master) Text(CauNho.CHUA_MO)
+            if (!masterNow) Text(CauNho.CHUA_MO)
             for (p in m.profiles) OutlinedButton(enabled = !busy && p.id != profile, onClick = {
                 boChon(); listing = null; profile = p.id; message = null
                 chay { tai(p.id) }
             }) { Text(p.ten) }
-            Text(ten, style = MaterialTheme.typography.titleLarge)
+            Text(CauNho.hoSo(ten), style = MaterialTheme.typography.titleLarge)
             listing?.let { rows ->
                 Row {
                     Text(CauNho.bat(ten), Modifier.weight(1f))
-                    Switch(checked = rows.state.enabled, enabled = !busy && (m.master || rows.state.enabled), onCheckedChange = { value ->
+                    Switch(checked = rows.state.enabled, enabled = !busy && (masterNow || rows.state.enabled), onCheckedChange = { value ->
                         boChon(); message = null
                         chay {
                             withContext(Dispatchers.IO) { m.controller.batHoSo(profile, value, rows.state.epoch) }
@@ -144,7 +150,7 @@ private fun ManNho(activity: GhiChuActivity) {
                         Column { Text(n.content.title); Text(han(n.expiresAt)) }
                     }
                     OutlinedButton(enabled = !busy && rows.notes.isNotEmpty(), onClick = {
-                        all = true; token = m.controller.batDauXoa(profile, rows); step = 1
+                        all = true; token = m.controller.buocHai(m.controller.batDauXoa(profile, rows))
                     }) { Text(CauNho.XOA_HET) }
                 } else selected?.let { read ->
                     Text(han(read.note.expiresAt))
@@ -152,66 +158,60 @@ private fun ManNho(activity: GhiChuActivity) {
                         Text(CauNho.NHAP)
                         SuaGhiChu(draft!!, !busy) { draft = it }
                         Button(enabled = !busy, onClick = {
-                            chay {
+                            chay(CauNho.DANG_LUU) {
                                 withContext(Dispatchers.IO) { m.controller.luu(read, BanSuaGhiChu.noiDung(draft!!)) }
                                 boChon(); message = CauNho.daLuu(ten); tai(profile)
                             }
                         }) { Text(CauNho.LUU) }
                     } else {
                         XemGhiChu(read.note.content)
-                        if (!m.master || !read.state.enabled) Text(CauNho.SUA_TAT)
-                        Button(enabled = !busy && m.master && read.state.enabled, onClick = { draft = BanSuaGhiChu.mo(read.note.content); edit = true }) { Text(CauNho.SUA) }
+                        if (masterNow && !read.state.enabled) Text(CauNho.khoaHoSo(ten))
+                        Button(enabled = !busy && masterNow && read.state.enabled, onClick = { draft = BanSuaGhiChu.mo(read.note.content); edit = true }) { Text(CauNho.SUA) }
                     }
                     OutlinedButton(enabled = !busy, onClick = {
                         // get() có thể đã dọn hạn/tăng epoch: dùng đúng snapshot của bản chi tiết vừa đọc.
                         val snapshot = NoteListing(read.state, listOf(read.note), read.clockRollback)
-                        all = false; token = m.controller.batDauXoa(profile, snapshot, read.note.id); step = 1
+                        all = false; token = m.controller.buocHai(m.controller.batDauXoa(profile, snapshot, read.note.id))
                     }) { Text(CauNho.XOA) }
-                    OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(CauCaiDat.HUY) }
+                    OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(if (edit) CauCaiDat.HUY else CauNho.QUAY_LAI) }
                 }
             }
-            OutlinedButton(enabled = !busy, onClick = { boChon(); message = null; chay { tai(profile) } }) { Text("Mở lại danh sách") }
+            OutlinedButton(enabled = !busy, onClick = { boChon(); message = null; chay { tai(profile) } }) { Text(CauNho.THU_LAI) }
         }
         message?.let { Text(it) }
-        if (busy) CircularProgressIndicator()
+        if (busy) { Text(operation); CircularProgressIndicator() }
         OutlinedButton(onClick = { activity.finish() }) { Text(CauCaiDat.DONG) }
     }
-    if (step > 0 && token != null) AlertDialog(
+    if (token != null) AlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
-        onDismissRequest = { m?.controller?.huyXoa(); token = null; step = 0 },
-        title = { Text(if (step == 1) CauNho.XOA else CauNho.XAC_NHAN) },
-        text = { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)) },
+        onDismissRequest = { m?.controller?.huyXoa(); token = null },
+        title = { Text(CauNho.tieuDeXoa(all)) },
+        text = { Column { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)); Text(CauNho.PHAM_VI_XOA) } },
         confirmButton = { TextButton(enabled = !busy, onClick = {
-            if (step == 1) {
-                try { token = m!!.controller.buocHai(token!!); step = 2 }
-                catch (e: NoteError) { message = CauNho.loi(e.code); step = 0; token = null }
-            } else {
-                val confirmed = token!!; step = 0; token = null
-                chay {
-                    try {
-                        withContext(Dispatchers.IO) { m!!.controller.xoa(confirmed) }
-                        boChon(); message = CauNho.DA_XOA; tai(profile)
-                    } catch (e: NoteError) {
-                        boChon(); message = if (e.code == "stale_epoch") CauNho.DA_DOI else CauNho.CHUA_XOA
+            val confirmed = token!!; token = null
+            chay(CauNho.DANG_XOA) {
+                try {
+                    withContext(Dispatchers.IO) { m!!.controller.xoa(confirmed) }
+                    boChon(); message = if (all) CauNho.daXoaHet(ten) else CauNho.DA_XOA; tai(profile)
+                } catch (e: NoteError) {
+                    boChon(); message = when(e.code) {
+                        "stale_epoch", "stale_revision", "file_changed" -> CauNho.DA_DOI
+                        "confirmation_required" -> CauNho.HET_XAC_NHAN
+                        else -> CauNho.CHUA_XOA
                     }
-                }
+                } catch (_: Exception) { boChon(); message = CauNho.CHUA_XOA }
             }
         }) { Text(CauNho.XAC_NHAN) } },
-        dismissButton = { TextButton(onClick = { m?.controller?.huyXoa(); token = null; step = 0 }) { Text(CauCaiDat.HUY) } },
+        dismissButton = { TextButton(onClick = { m?.controller?.huyXoa(); token = null }) { Text(CauCaiDat.HUY) } },
     )
 }
 
 private fun han(seconds: Long): String = CauNho.hetHan(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
     .withZone(ZoneId.systemDefault()).format(Instant.ofEpochSecond(seconds)))
-private fun nguon(source: String) = when (source) {
-    "assistant_said" -> "Trợ lý đã nói"
-    "user_confirmed" -> "Người dùng đã xác nhận"
-    else -> "Người dùng đã kể"
-}
 @Composable private fun XemGhiChu(c: NoteContent) {
-    val fields = listOf(c.title, c.goal, c.done.joinToString("\n") { "${nguon(it.source)}: ${it.text}" },
+    val fields = listOf(c.title, c.goal, c.done.joinToString("\n") { "${CauNho.NGUON}: ${CauNho.nguon(it.source)}: ${it.text}" },
         c.pending.joinToString("\n"), c.nextStep, c.uncertain.joinToString("\n"))
-    fields.forEachIndexed { i, value -> Text("${CauNho.nhan[i]}: $value") }
+    fields.forEachIndexed { i, value -> Text("${CauNho.nhan[i]}: ${value.ifBlank { CauNho.CHUA_GHI }}") }
 }
 @Composable private fun SuaGhiChu(c: NoteContent, enabled: Boolean, change: (NoteContent) -> Unit) {
     OutlinedTextField(c.title, { change(c.copy(title = it)) }, label = { Text(CauNho.nhan[0]) }, enabled = enabled)
@@ -219,7 +219,7 @@ private fun nguon(source: String) = when (source) {
     // Giữ nguồn từng mục đã lưu, không đổi lời trợ lý thành việc người dùng đã làm.
     for (i in c.done.indices) OutlinedTextField(c.done[i].text, { text ->
         change(c.copy(done = c.done.mapIndexed { j, d -> if (i == j) d.copy(text = text) else d }))
-    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${nguon(c.done[i].source)})") }, enabled = enabled)
+    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${CauNho.NGUON}: ${CauNho.nguon(c.done[i].source)})") }, enabled = enabled)
     for (i in c.pending.indices) OutlinedTextField(c.pending[i], { text ->
         change(c.copy(pending = c.pending.mapIndexed { j, s -> if (i == j) text else s }))
     }, label = { Text("${CauNho.nhan[3]} ${i + 1}") }, enabled = enabled)

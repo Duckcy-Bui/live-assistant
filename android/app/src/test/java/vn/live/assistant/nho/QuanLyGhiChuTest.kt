@@ -106,7 +106,7 @@ class QuanLyGhiChuTest {
         val s=store(JvmNoteFiles(tmp.newFolder().toPath())); val a=seed(s); val u=ui(s)
         u.batHoSo("chung",false,u.danhSach("chung").state.epoch)
         val read=u.xem("chung",a.id); assertFalse(u.suaDuoc(read.state))
-        error("master_disabled") { u.luu(read,c) }
+        error("profile_disabled") { u.luu(read,c) }
         u.xoa(u.buocHai(u.batDauXoa("chung",u.danhSach("chung"))))
         assertTrue(u.danhSach("chung").notes.isEmpty())
     }

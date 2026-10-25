@@ -19,7 +19,8 @@ class QuanLyGhiChu(private val kho: MemoryNoteStore, private val master: Boolean
         return kho.setProfileEnabled(profile, value, epoch)
     }
     fun luu(ban: NoteRead, content: NoteContent): NoteSaved {
-        if (!suaDuoc(ban.state)) throw NoteError("master_disabled")
+        if (!master || !choGhi()) throw NoteError("master_disabled")
+        if (!ban.state.enabled) throw NoteError("profile_disabled")
         val n = ban.note
         if (n.revision <= 0) throw NoteError("stale_revision")
         huyXoa()
