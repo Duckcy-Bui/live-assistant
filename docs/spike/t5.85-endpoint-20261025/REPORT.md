@@ -68,3 +68,7 @@ CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant
 ```
 
 [Evidence số từng lượt/nhóm/replay](evidence.json), [helper](../../../server/voice/spike/t585_endpoint.py), [tests](../../../server/voice/tests/test_t585_endpoint.py). EvidenceSHA `4327aca3480c8c3acd5dc9d2149a587a924000a98e38d9fee388af3cb3d87fd2`. Chỉ thêm helper offline/tests/docs; không đổi runtime/default hoặc tiêu chí L-57/T5.80, không gọi API/GPU/adb/model/thiết bị thật.
+
+- Đối chiếu Android tại main `7e02e22f`: `imGuiMs = 3500` (`PhienNghe.kt:48,203,222`); `DieuPhien.kt:79,172` truyền cấu hình mặc định, đếm từ lúc có kết quả đoạn cuối.
+- Trên máy, bộ nhận dạng kết thúc đoạn và trả kết quả trước khi app đếm thêm 3.500 ms; comment lịch sử p50 = 1.584 ms giải thích tổng xấp xỉ 5 s, chưa phải phép đo hiện tại hoặc 3.500 ms từ âm cuối.
+- Qua cáp, PC chờ 5.000 ms; `PhienNgheCap.kt:70` không dùng bộ đếm 3.500 ms. Giữ L-17 chờ owner chọn, không làm ArmS 700→500 và không đổi code.
