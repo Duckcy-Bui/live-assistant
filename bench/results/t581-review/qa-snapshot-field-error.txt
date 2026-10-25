@@ -1,0 +1,42 @@
+..F.................................................... [100%]
+=================================== FAILURES ===================================
+________________ Flow.test_losing_attempt_keeps_own_late_reason ________________
+
+self = <qa_finish.Flow testMethod=test_losing_attempt_keeps_own_late_reason>
+
+    async def test_losing_attempt_keeps_own_late_reason(self):
+        class Provider:
+            def __init__(self):self.calls=0;self.release=asyncio.Event()
+            async def stream(self,*args,**kwargs):
+                index=self.calls;self.calls+=1
+                if index==0:await self.release.wait()
+                yield StreamEvent('text',text='P' if index==0 else 'H')
+                yield StreamEvent('finish',stop_reason='PRIVATE_NOT_ALLOWED' if index==0 else 'end_turn')
+                yield StreamEvent('usage',usage=Usage(100,10))
+                yield StreamEvent('done')
+            async def aclose(self):pass
+        p=Provider();clock=ManualTimers();events=[];output=[]
+        with tempfile.TemporaryDirectory() as d:
+            ledger=BudgetLedger(Path(d)/'ledger')
+            trace=OperationalTrace(Path(d)/'trace',group='fake',pricing_version='fake')
+            def emit_trace(e):events.append(e);trace(e)
+            engine=BrainEngine(p,ledger,RATES,Policy(hedge_enabled=True,light_hedge_after_s=1),timers=clock,trace=emit_trace)
+            async def emit(t):output.append(t)
+            task=asyncio.create_task(engine.generate('fixture',on_text=emit))
+            try:
+                await until(lambda:p.calls==1);clock.advance(1.01)
+                result=await asyncio.wait_for(task,5)
+                self.assertEqual(output,['H']);p.release.set();await asyncio.wait_for(engine.wait_drained(),5)
+                rows={r['source']:r for r in result.attempts}
+                self.assertEqual(rows['primary']['stop_reason'],'other');self.assertEqual(rows['hedge']['stop_reason'],'end_turn')
+                self.assertEqual(len([e for e in events if e['type']=='attempt_end']),2)
+                self.assertNotIn('PRIVATE_NOT_ALLOWED',(Path(d)/'trace').read_text())
+>               self.assertEqual(ledger.snapshot()['reserved_vnd'],0)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'reserved_vnd'
+
+/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/t581-review/qa_finish.py:79: KeyError
+=========================== short test summary info ============================
+FAILED ::Flow::test_losing_attempt_keeps_own_late_reason - KeyError: 'reserve...
+1 failed, 54 passed, 17 subtests passed in 3.09s
+QA_AUDIT={"blocked_attempts": [], "seconds": 3.19, "local_hostname_resolution_allowed": true, "local_self_interface_connect_allowed": true, "inherited_by_subprocess": false}
