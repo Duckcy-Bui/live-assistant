@@ -993,3 +993,4 @@ T5.70 GO-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27d
 - 10-25 11:09:16 Q8 xong: 60/60 scored (20 mỗi B/BC/BCH) + 9 prelude + 3 mồi, provider_error 0; ledger 450,305375đ (B 181,05/BC 137,06/BCH 132,19); lead đối soát 119,4528→133,3094 cents = 450,34đ (khớp). Thu hồi GO, nhả slot, mở băng. Ngày 25 đã dùng 1.082,96đ (owner Q7+Q8 quỹ ≤4.000).
 T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df
 - 10-25 11:15 gộp Q7 report + mở nhãn theo thứ tự QA (80c90cf→efa30fb→df09514→d50f1ca→d930289→643e48a + db87b91); brain 736/3 skip, tests 800.
+- 10-25 11:15 cron: A06 mất nối; brain phân tích Q8 + gói mù PQR.
