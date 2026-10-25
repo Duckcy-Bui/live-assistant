@@ -1,0 +1,31 @@
+{
+  "revision": "16322522aa84427bfd04065f3085dcdf05e88c77",
+  "started": "2026-10-25T17:38:54+07:00",
+  "load_start": [
+    1.90283203125,
+    1.9716796875,
+    2.1572265625
+  ],
+  "cpu_hog": false,
+  "command": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "server/brain/reviews/sqlite_close_voice_cpu.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "faulthandler_timeout=120",
+    "server/brain",
+    "-m",
+    "not gpu",
+    "--junitxml=/home/duckcy/work/live-assistant/.worktrees/la-voice-q12-main-pin/server/brain/reviews/q12-main-pin/brain.xml"
+  ],
+  "exit_code": 0,
+  "seconds": 119.979,
+  "load_end": [
+    2.16259765625,
+    2.220703125,
+    2.2392578125
+  ],
+  "finished": "2026-10-25T17:40:54+07:00"
+}

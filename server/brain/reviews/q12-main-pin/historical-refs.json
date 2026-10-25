@@ -1,0 +1,33 @@
+{
+  "base_main": "75750d199c28ec71122948b442a79319946c6bca",
+  "refs": [
+    {
+      "revision": "9311fcb36ce8b30b4f4af09a3e826a4c67cd27c1",
+      "ancestor_of_main_base": false,
+      "ancestor_exit_code": 1,
+      "file_sha256": {
+        "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+        "server/brain/t570_preflight.py": "922c539fe01ad3749907838533c6f1219b2ec305f40c716bdf8d9924531fa250"
+      }
+    },
+    {
+      "revision": "91e49e7bc04c34ae2a2d63b3c61f8921a16a434b",
+      "ancestor_of_main_base": false,
+      "ancestor_exit_code": 1,
+      "file_sha256": {
+        "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+        "server/brain/t570_preflight.py": "922c539fe01ad3749907838533c6f1219b2ec305f40c716bdf8d9924531fa250"
+      }
+    },
+    {
+      "revision": "de5f81106deab8a70329a70a2a8075d41e2a0e26",
+      "ancestor_of_main_base": true,
+      "ancestor_exit_code": 0,
+      "file_sha256": {
+        "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+        "server/brain/t570_preflight.py": "922c539fe01ad3749907838533c6f1219b2ec305f40c716bdf8d9924531fa250"
+      }
+    }
+  ],
+  "correction": "91e49e7b chỉ tồn tại object/candidate trước rebase, không trên main; de5f8110 mới là ancestor main. Báo cáo trước gọi91ancestor là sai, đã đính chính lead."
+}

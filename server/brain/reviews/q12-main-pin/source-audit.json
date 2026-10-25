@@ -1,0 +1,18 @@
+{
+  "revision": "16322522aa84427bfd04065f3085dcdf05e88c77",
+  "base_main": "75750d199c28ec71122948b442a79319946c6bca",
+  "historical_pin_on_main": "de5f81106deab8a70329a70a2a8075d41e2a0e26",
+  "pin_ancestor_exit_code": 0,
+  "artifact_sha256": "918e617d9cba72639865863eaeaca65c0fed9d0097eebc4ee1366dfec3dc0849",
+  "historic_files_match_artifact": {
+    "config/config.toml": "0b1f3a9e2ebecfc61cba0c4c14fc5eaee4fef65aa3a4d65a0152c404f4080eda",
+    "server/brain/t570_preflight.py": "922c539fe01ad3749907838533c6f1219b2ec305f40c716bdf8d9924531fa250"
+  },
+  "two_pin_constants_changed": 2,
+  "remaining_entire_module_ast_unchanged": true,
+  "changed_files": [
+    "server/brain/test_q11_candidate.py"
+  ],
+  "config_sha256": "bd3e5ea7e3b611fd620389a6ab7115994cd2472c6048eb2c0f8a60fe494473b9",
+  "negative_control_command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 <venv>/python server/brain/reviews/q12_l67_pin_probe.py"
+}

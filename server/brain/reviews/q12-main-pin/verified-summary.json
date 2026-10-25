@@ -1,0 +1,50 @@
+{
+  "revision": "16322522aa84427bfd04065f3085dcdf05e88c77",
+  "pytest_summary": [
+    "820 passed, 4 skipped, 3362 subtests passed in 119.45s (0:01:59)"
+  ],
+  "junit": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "4",
+      "tests": "4186",
+      "time": "119.400",
+      "timestamp": "2026-10-25T17:38:54.984604+07:00",
+      "hostname": "duckcy-LOQ-15IAX9"
+    }
+  ],
+  "skips": [
+    "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+    "test_q11_50_payloads_through_real_entrypoint",
+    "test_q7_four_payloads_through_real_entrypoint",
+    "test_q8_72_payloads_through_real_entrypoint"
+  ],
+  "audit": {
+    "blocked_attempts": [],
+    "seconds": 119.634,
+    "local_hostname_resolution_allowed": true,
+    "local_self_interface_connect_allowed": true,
+    "inherited_by_subprocess": false
+  },
+  "negative_controls_passed": 3,
+  "config_unchanged": true,
+  "load_start": [
+    1.90283203125,
+    1.9716796875,
+    2.1572265625
+  ],
+  "load_end": [
+    2.16259765625,
+    2.220703125,
+    2.2392578125
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VOICE_SQLITE_REVISION": "16322522aa84427bfd04065f3085dcdf05e88c77"
+  }
+}

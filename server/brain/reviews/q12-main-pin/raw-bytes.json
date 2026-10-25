@@ -1,0 +1,22 @@
+[
+  {
+    "file": "brain.txt.gz",
+    "raw_sha256": "8c08cf59c4bf0b98d88e34c55098c64ac69eed3bf9b7d40901f4e0d6de17bb33",
+    "raw_bytes": 1240
+  },
+  {
+    "file": "brain.xml.gz",
+    "raw_sha256": "c5eb1990ab9e5b757fe1d89b21142b0b5e050f5b489b7931b1a7068cbbfe5910",
+    "raw_bytes": 119054
+  },
+  {
+    "file": "earlier-91e49e7b/brain.txt.gz",
+    "raw_sha256": "3cdbee40eca35a5c8a03b34abc1dd370cf31b0923a7118e2b9b288b58b4538e2",
+    "raw_bytes": 1240
+  },
+  {
+    "file": "earlier-91e49e7b/brain.xml.gz",
+    "raw_sha256": "742b9b5d783101a899857ca951ebf01dd6a01fcdadb417ba1a6592a30d758b12",
+    "raw_bytes": 119054
+  }
+]
