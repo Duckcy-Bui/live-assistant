@@ -1,0 +1,23 @@
+{
+  "cpu.txt": {
+    "raw_sha256": "8b1bf94fb4a879948f9152d00087bfadc9259aa61b6af0b5dfc25a9d3d7670c0",
+    "gzip_sha256": "47b8f100e9f1c910a44867564222538a5c43fda0658dc886bf25b77bf2d18592"
+  },
+  "junit.xml": {
+    "raw_sha256": "1c5237dd3bca192990aea05861daa4fc4801e93ba0f95580e2a227f29d05be28",
+    "gzip_sha256": "dd0a4602c703785f65c5e602943db19f485f4ffb95618fca9525ff0975637b8a"
+  },
+  "bench/results/t582-review/check.json": {
+    "sha256": "405d6916118a0c1418f307b39847e454fcdc61836a000c705b310508632a32aa"
+  },
+  "tests/fixtures/t582-review/cpu_check.py": {
+    "sha256": "fdea9ee63df09ef6c76ef61c22ffd619d831346ff73b42894c93b67c5164f67c"
+  },
+  "tests/fixtures/t582-review/check.py": {
+    "sha256": "415a11255778f814f89464394c3e1af5155ab7c86794df508e08fa5139b14960"
+  },
+  "pins": {
+    "candidate": "6398bb039d7b7113021660dcea25be7aee34bac3",
+    "source": "25b82fbb50bf651460fd81fb943997eb7b28d9df"
+  }
+}
