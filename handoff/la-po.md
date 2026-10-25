@@ -1364,3 +1364,9 @@ Bước tiếp: lead review/pick riêng 0b9ff3a7; owner Q12/GO vẫn là cổng 
 2026-10-25T13:31:01+07:00 — NGHỈ CHỜ theo lead: Q12 copy 0b9ff3a7 đã được nhận, giữ nháp tới khi owner trả lời Q12. Không còn việc docs gấp; chờ lead giao theo Q10/Q11/Q12/AM1–AM4 hoặc buổi A06. Chỉ cập nhật TASKS khi lead báo gộp mới; không tự mở việc, áp copy/config, chạy test/API/GPU/thiết bị hoặc gửi owner.
 
 Điểm dừng: nhánh la-po-q12-copy-draft-20261025, commit 0b9ff3a736531fd6ba051b22e6cec859d1c00e22; chỉ tài liệu nháp, chưa áp. Khi có giao việc mới, đọc lại handoff và git status trước; không hồi sinh GO/slot cũ. Không có lệnh test cần chạy trong lúc chờ, không cần heartbeat.
+
+## 2026-10-25T14:08:23+07:00 — TASKS sau các lô gộp và APK A06
+
+2026-10-25T14:08:23+07:00 — XONG TASKS theo lead: 5 dòng cập nhật (T5.84 hotfix done930f16a9, T5.84b/history done59529d0b, T5.84c bỏ cảnh báo import đã khép, T6.5c M1 done5e4c3b75/M2 lọc đang làm), thêm 5 dòng lô1donee0d76c99/lô2reviewd91921d8 đang gộp/lô3e5a38810 chờfrontend/SQLite sắp khép/APK A06. APK112fec2e đầy đủ SHA theo status/apk-main-20261025.md, nền e92dec21 trước M1 nên chưa chứa kho nhớ; không tự thay bằng APK mới hoặc bật cờ. NFC/diff sạch, không test/API/GPU/A06/adb/key; chỉ điều phối cây chính, lead commit.
+
+Bước tiếp: lead commit TASKS; cập nhật lô2/lô3/SQLite khi có gộp hoặc report cuối. M1 mặc định tắt, chưa UI/model và chưa A06 FS; M2 chỉ đang làm, chưa áp bản đã che vào gửi model. Q10/Q11/Q12/AM1–4 vẫn chờ owner, không tự mở GO. Worktree PO giữ 0b9ff3a7, không commit sản phẩm mới. Kiểm nhẹ tại cây chính: `git diff --check -- TASKS.md`; nghỉ chờ giao việc hoặc hash mới, không heartbeat/test thêm.

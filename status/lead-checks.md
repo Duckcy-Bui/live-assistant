@@ -1114,3 +1114,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:58 GỘP T6.5c M1 kho nhớ Android → main 5e4c3b75: brain 8b47ee86+b3a20b62, voice review b9ec7287+bbcf475a, kế hoạch 56849444, po rà 73482fc1. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED; Gradle 385 JVM/lint OK, APK 07e75ff9. Nhớ mặc định TẮT, chưa nối UI/model.
 - 10-25 14:00 qa SQLite: 6000 connection/250 ca/race 0 BUSY; chạy 1 full pin e9d6bc5 rồi dừng, không tái hiện thì khép.
 - 10-25 14:05 cron: brain M2 lọc bí mật, voice review lô 2, frontend lô 2 full→review lô 3, qa SQLite pin e9d6bc5, po chờ; A06 không nối.
+- 10-25 14:06 voice review lô 2 ĐẠT d91921d8; cand lô 2 chạy 6 bộ. po → TASKS.
+- 10-25 14:12 GỘP lô 2 test brain → main fc46c0d5: frontend e2960a95/8d5c9f5c/13c9349f/4062300e (làm thay brain) + voice review d91921d8. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (4062300e chỉ report).
