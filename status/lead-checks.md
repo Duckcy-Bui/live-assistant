@@ -1109,3 +1109,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:46 watchdog: brain rảnh → lô 3 census test brain (5 file khác lô 2); po chờ owner.
 - 10-25 13:52 voice M1 fix ĐẠT bbcf475a (380 JVM, 13 probe); cand M1 đang chạy 6 bộ+Gradle. frontend lô 2 e2960a95+8d5c9f5c → voice review.
 - 10-25 13:55 cron: voice review lô 2, brain lô 3, frontend full lô 2, qa SQLite, po chờ; A06 không nối; cand M1 chạy.
+- 10-25 13:56 watchdog: 4 agent chạy, po chờ owner (không việc docs gấp); không chặn.
+- 10-25 13:57 brain lô 3 e5a38810 (787 PASS thường+tải) → frontend review chéo sau lô 2.
+- 10-25 13:58 GỘP T6.5c M1 kho nhớ Android → main 5e4c3b75: brain 8b47ee86+b3a20b62, voice review b9ec7287+bbcf475a, kế hoạch 56849444, po rà 73482fc1. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED; Gradle 385 JVM/lint OK, APK 07e75ff9. Nhớ mặc định TẮT, chưa nối UI/model.
