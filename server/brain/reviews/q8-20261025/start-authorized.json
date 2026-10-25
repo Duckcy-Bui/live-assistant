@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-25T10:42:35+07:00",
+  "GO": "8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df",
+  "head": "860b0fcf26563068bacfd35940290d1a6bee5339",
+  "environment": [
+    {
+      "phase": "before_startup",
+      "compute_pids": [],
+      "port": 8770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": null,
+      "worker_pids": [],
+      "ok": true
+    },
+    {
+      "phase": "before_startup",
+      "compute_pids": [],
+      "port": 18770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": null,
+      "worker_pids": [],
+      "ok": true
+    }
+  ],
+  "reserved_all": 0,
+  "gpu_slot_until": "2026-10-25T12:00:00+07:00",
+  "retry": false
+}

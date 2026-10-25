@@ -1,0 +1,10 @@
+{
+  "task": "T5.70",
+  "decision": "GO",
+  "approved_by": "la-lead",
+  "day": "2026-10-25",
+  "plan_sha256": "3d4cea95f59c33d448ad9c51ecc39ddda9c8f70888c63efbf9f03ebb5ef1b723",
+  "max_run_vnd": 3000,
+  "max_arm_vnd": 1000,
+  "go_ref": "la-lead L-63 Q8 B BC BCH 2026-10-25 860b0fcf26563068bacfd35940290d1a6bee5339"
+}

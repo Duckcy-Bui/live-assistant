@@ -1,0 +1,84 @@
+{
+  "at": "2026-10-25T10:38:13.402602+07:00",
+  "state": "DRAFT_NOT_GO",
+  "head": "860b0fcf26563068bacfd35940290d1a6bee5339",
+  "plan_sha256": "3d4cea95f59c33d448ad9c51ecc39ddda9c8f70888c63efbf9f03ebb5ef1b723",
+  "go_draft_sha256": "8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df",
+  "pricing_sha256": "eea1e6c92e34352f1aff229f5178158b294ce969f3f75fa5ac5c9ae7224820c3",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "source_pins": 430,
+  "study": {
+    "schema": 1,
+    "id": "q8",
+    "conditions": {
+      "B": {
+        "prompt": "B",
+        "cache_system_prompt": false,
+        "stt_hint_ms": 0
+      },
+      "BC": {
+        "prompt": "B",
+        "cache_system_prompt": true,
+        "stt_hint_ms": 0
+      },
+      "BCH": {
+        "prompt": "B",
+        "cache_system_prompt": true,
+        "stt_hint_ms": 250
+      }
+    },
+    "shared_lock": false,
+    "order_seed": 6308,
+    "payload_count": 72
+  },
+  "payload_count": 72,
+  "counts": {
+    "B": {
+      "warmup": 1,
+      "scored": 20,
+      "prelude": 3
+    },
+    "BC": {
+      "warmup": 1,
+      "scored": 20,
+      "prelude": 3
+    },
+    "BCH": {
+      "warmup": 1,
+      "scored": 20,
+      "prelude": 3
+    }
+  },
+  "totals_by_condition": {
+    "B": {
+      "primary_reserve_min_vnd": "520.29656250",
+      "primary_reserve_max_vnd": "1107.55125000",
+      "primary_plus_hedge_min_vnd": "1040.59312500",
+      "primary_plus_hedge_max_vnd": "2215.10250000"
+    },
+    "BC": {
+      "primary_reserve_min_vnd": "520.29656250",
+      "primary_reserve_max_vnd": "1107.55125000",
+      "primary_plus_hedge_min_vnd": "1040.59312500",
+      "primary_plus_hedge_max_vnd": "2215.10250000"
+    },
+    "BCH": {
+      "primary_reserve_min_vnd": "520.29656250",
+      "primary_reserve_max_vnd": "1107.55125000",
+      "primary_plus_hedge_min_vnd": "1040.59312500",
+      "primary_plus_hedge_max_vnd": "2215.10250000"
+    }
+  },
+  "total_primary_upper_vnd": "3322.65375000",
+  "team_day_spend_lead_reported_vnd": "632.62",
+  "team_day_cap_vnd": "20000",
+  "team_headroom_vnd": "19367.38",
+  "team_headroom_after_run_cap_vnd": "16367.38",
+  "slot_absent": true,
+  "run_artifacts_absent": true,
+  "reserved_all_count": 0,
+  "go_published": false,
+  "key_reads": 0,
+  "POST": 0,
+  "snapshot_public_GET": 1
+}

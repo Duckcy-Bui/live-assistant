@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-25T10:38:13.402602+07:00",
+  "mode": "ro",
+  "day": "2026-10-25",
+  "total_rows": 1806,
+  "day_statuses": {
+    "estimated": {
+      "count": 90,
+      "amount": "603.02856250",
+      "reserved": "1962.93906250"
+    },
+    "final": {
+      "count": 221,
+      "amount": "0.0",
+      "reserved": "0.0"
+    }
+  },
+  "reserved_all_count": 0,
+  "reserved_all_vnd": "0"
+}

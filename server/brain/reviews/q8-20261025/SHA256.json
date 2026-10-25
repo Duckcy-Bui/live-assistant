@@ -1,0 +1,19 @@
+{
+  "files": {
+    "pricing.raw.json": "eea1e6c92e34352f1aff229f5178158b294ce969f3f75fa5ac5c9ae7224820c3",
+    "snapshot-requested.json": "89b5b370cde2fc0e86d2f951d5f91e967f37e8cb36077bd7c2a7029b8f72f778",
+    "snapshot-result.json": "0b45da14a7be70d9c4044d8cdb0801d11444ff3eac577290d5952bda8210258e",
+    "plan-final.json": "97a11930b2aefc848c8f99dbe7cddebb4e51d61a15cce21e73a479e9e521c478",
+    "go-draft.json": "8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115b27df",
+    "preflight-summary.json": "062fd48c3f8514e725ab320cf2789d0674a6f9b7f179d0db8862ef0f22c3955a",
+    "ledger-before-preflight.json": "031e8572a6863cf8878534fb2bf29d9d7e805fbc47870fecf44d641aece25c08",
+    "start-authorized.json": "47b7e19bd3acb47fbd7ea09100d0cbd37ef4d5ddcdc9bfb1c616f8eb8ba36cd5",
+    "started-q8-20261025.json": "d503a522679a6afdb27004a4e2b41a383b626a0df32bd632c657c4143ff7f71e",
+    "result-q8-20261025.json.parent.json": "91e40711683d7fe5d2301ceaab71c56479d27cc06fd171afa73bb940846b83f4",
+    "result-q8-20261025.json.startup.json": "e1b90fcc7b0c2b59b35a22cab4139c2aa56db7f9c65727b7318a9f2e952992d3",
+    "run-summary.json": "e823e0807d77892bb25f4e7b840f0ac6f4544636ecda374bb2d32abe94536a86",
+    "lead-usage-after-110907.json": "f713275194547c81abcb9d337e16299a4e98a7b01cc9f1a6d2a5a5c534a2ca7e",
+    "result.json.gz": "057e9dd519afa83e26bf2a802af34c044cdab92b57dc932f8784ab978d5e7bdc"
+  },
+  "raw_report_sha256": "729c94e1c66acb003a16e893bb90997cac686149521f45cc82c062b7b426f36d"
+}
