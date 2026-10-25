@@ -24,6 +24,9 @@ interface GiaoChuTraLoi {
     fun onText(delta: String)
     fun onEnd()
     fun onError(ma: String)
+    /** Nguồn nhận kết quả đọc của CHÍNH lượt này, trên luồng chính; delivery LLM không phải ACK TTS.
+     *  Bản chỉ giao chữ chưa nối máy đọc giữ mặc định: không tự nhận là đã đọc. */
+    fun khiDocXong(nhan: (KetQuaDoc) -> Unit) {}
 }
 
 /** Nối với ShopMessagesClient của la-brain (0f0a948, STREAM.md): delivery xong với DeliveryResult(completed, reason)
@@ -53,6 +56,7 @@ data class KetQuaDoc(
     val doanDauSanSangMs: Long?,        // từ lúc bắt đầu tới khi có đoạn đầu (≈ first_sentence_ready_ms)
     val amDauMs: Long?,                 // từ lúc bắt đầu tới callback âm đầu của engine (chưa phải tiếng loa, QA 23:5x)
     val chuDauMs: Long? = null,         // từ lúc bắt đầu tới delta có chữ đầu tiên (≈ first_text_ms của brain)
+    val chuDaDoc: String = "",          // raw của các đoạn Xong, đúng thứ tự; không ước phần câu đang đọc
 )
 
 class DocTheoDoan(
@@ -65,6 +69,9 @@ class DocTheoDoan(
     private val t0 = dongHo()
     private val doan = mutableListOf<String>()       // id theo thứ tự
     private val daXong = mutableSetOf<String>()
+    private val chuDoan = mutableMapOf<String, String>()
+    private var nhanDaDoc: ((KetQuaDoc) -> Unit)? = null
+    private var ketQua: KetQuaDoc? = null
     private var doanDau: Long? = null
     private var amDau: Long? = null
     private var chuDau: Long? = null
@@ -85,6 +92,11 @@ class DocTheoDoan(
     override fun onText(delta: String) = feed(delta)
     override fun onEnd() = end()
 
+    override fun khiDocXong(nhan: (KetQuaDoc) -> Unit) {
+        nhanDaDoc = nhan
+        ketQua?.let(nhan)
+    }
+
     /** Brain lỗi giữa chừng: dừng đọc, bỏ chữ chưa cắt (như speech.cancel('error')). Sau onEnd thì bỏ qua. */
     override fun onError(ma: String) {
         if (ketThuc || hetChu) return
@@ -97,6 +109,7 @@ class DocTheoDoan(
         override fun onText(delta: String) = chay { feed(delta) }
         override fun onEnd() = chay { end() }
         override fun onError(ma: String) = chay { this@DocTheoDoan.onError(ma) }
+        override fun khiDocXong(nhan: (KetQuaDoc) -> Unit) = chay { this@DocTheoDoan.khiDocXong(nhan) }
     }
 
     fun end() {
@@ -118,6 +131,7 @@ class DocTheoDoan(
         val id = "$luot-${doan.size}"
         if (doanDau == null) doanDau = dongHo() - t0
         doan += id
+        chuDoan[id] = raw
         may.doc(id, say)
     }
 
@@ -137,6 +151,12 @@ class DocTheoDoan(
     private fun ket(ok: Boolean, lyDo: String?) {
         ketThuc = true
         if (may.nghe === ngheCuaToi) may.nghe = null      // lượt mới đã gắn nghe của nó thì không gỡ
-        xong(KetQuaDoc(ok, doan.size, daXong.size, lyDo, doanDau, amDau, chuDau))
+        val kq = KetQuaDoc(ok, doan.size, daXong.size, lyDo, doanDau, amDau, chuDau,
+            doan.filter { it in daXong }.joinToString(" ") { chuDoan.getValue(it) })
+        ketQua = kq
+        // Chốt history trước callback UI (callback đó có thể bắt đầu lượt mới).
+        nhanDaDoc?.invoke(kq)
+        nhanDaDoc = null
+        xong(kq)
     }
 }

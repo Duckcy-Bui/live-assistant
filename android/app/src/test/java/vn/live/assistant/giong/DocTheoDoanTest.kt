@@ -33,7 +33,7 @@ class DocTheoDoanTest {
         for (id in listOf("7-0", "7-1")) may.ban(SuKienDoc.Xong(id))
         assertEquals("chưa xong khi còn đoạn chưa đọc", 0, kq.size)
         may.ban(SuKienDoc.Xong("7-2"))
-        assertEquals(KetQuaDoc(true, 3, 3, null, 40L, 140L, 40L), kq.single())
+        assertEquals(KetQuaDoc(true, 3, 3, null, 40L, 140L, 40L, "Bạn mở **README** trước nhé. Sau đó chạy `npm install`. rm -rf x"), kq.single())
     }
 
     @Test

@@ -57,6 +57,22 @@ class DieuPhienTest {
         dp.gui(SuKien.BatDau)
     }
 
+    @Test fun noiCallbackDocXongVeDungNguonVaKhongDuaChuChuaDocVaoHistory() {
+        val n = NguonGia()
+        val d = DieuPhien(may, n, { gio.bayGio }, bo, gio, khoa = KhoaNhanDang())
+        d.gui(SuKien.GiongDoc(true)); d.gui(SuKien.BatDau); d.gui(SuKien.CauHoi("hỏi"))
+        val ket = mutableListOf<vn.live.assistant.giong.KetQuaDoc>()
+        n.giao!!.khiDocXong { ket += it }
+        n.giao!!.onText("Câu một. Câu hai. "); n.giao!!.onEnd()
+        assertTrue(ket.isEmpty()) // LLM xong không phải đọc xong
+        may.phat(SuKienDoc.Xong("1-0")); may.phat(SuKienDoc.CoAm("1-1"))
+        d.gui(SuKien.HuyTraLoi)
+        assertEquals("Câu một.", ket.single().chuDaDoc)
+        may.phat(SuKienDoc.Xong("1-1")); n.giao!!.onEnd()
+        assertEquals(1, ket.size)
+        assertTrue(n.huy.contains("huy"))
+    }
+
     @Test fun motLuotMauDocHetRoiVeCho() {
         batDau(); dp.gui(SuKien.CauHoi("hỏi"))
         assertEquals(Luot.CHUAN_BI, tt.luot)

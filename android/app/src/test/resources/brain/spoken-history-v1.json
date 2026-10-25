@@ -1,0 +1,1364 @@
+{
+  "schema": 1,
+  "scope": "completed_segments_only_no_played_ms",
+  "sources": {
+    "server/voice/speaker.py": "b0365b5ab764d89b2f84ad936aec77c18ad4077770f15bdef408211c44e065bf",
+    "server/voice/textnorm.py": "327a52b4126a4d284d66cd71a27f45ce180eab2352419cb97008a376e2f3dd0f",
+    "server/brain/session.py": "1cae5b302f83f608be00d24bd10b7e2a05c2dd68ea9c8961c0ff5ac494434e53",
+    "android/tools/sinh_mau_history_da_doc.py": "59b9b6b647680d0241d6f39759923b17cb9541cd380a0565fefabb01b6b13023"
+  },
+  "cases": [
+    {
+      "id": "plain/1/end/3",
+      "deltas": [
+        "C",
+        "â",
+        "u",
+        " ",
+        "m",
+        "ộ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "h",
+        "a",
+        "i",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "b",
+        "a",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 3,
+      "finish": "end",
+      "spoken_text": "Câu một. Câu hai. Câu ba.",
+      "played": 3
+    },
+    {
+      "id": "plain/1/cancel/0",
+      "deltas": [
+        "C",
+        "â",
+        "u",
+        " ",
+        "m",
+        "ộ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "h",
+        "a",
+        "i",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "b",
+        "a",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "plain/1/cancel/1",
+      "deltas": [
+        "C",
+        "â",
+        "u",
+        " ",
+        "m",
+        "ộ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "h",
+        "a",
+        "i",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "b",
+        "a",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "plain/1/error/1",
+      "deltas": [
+        "C",
+        "â",
+        "u",
+        " ",
+        "m",
+        "ộ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "h",
+        "a",
+        "i",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "b",
+        "a",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "plain/3/end/3",
+      "deltas": [
+        "Câu",
+        " mộ",
+        "t. ",
+        "Câu",
+        " ha",
+        "i. ",
+        "Câu",
+        " ba",
+        ". "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 3,
+      "finish": "end",
+      "spoken_text": "Câu một. Câu hai. Câu ba.",
+      "played": 3
+    },
+    {
+      "id": "plain/3/cancel/0",
+      "deltas": [
+        "Câu",
+        " mộ",
+        "t. ",
+        "Câu",
+        " ha",
+        "i. ",
+        "Câu",
+        " ba",
+        ". "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "plain/3/cancel/1",
+      "deltas": [
+        "Câu",
+        " mộ",
+        "t. ",
+        "Câu",
+        " ha",
+        "i. ",
+        "Câu",
+        " ba",
+        ". "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "plain/3/error/1",
+      "deltas": [
+        "Câu",
+        " mộ",
+        "t. ",
+        "Câu",
+        " ha",
+        "i. ",
+        "Câu",
+        " ba",
+        ". "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "plain/0/end/3",
+      "deltas": [
+        "Câu một. Câu hai. Câu ba. "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 3,
+      "finish": "end",
+      "spoken_text": "Câu một. Câu hai. Câu ba.",
+      "played": 3
+    },
+    {
+      "id": "plain/0/cancel/0",
+      "deltas": [
+        "Câu một. Câu hai. Câu ba. "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "plain/0/cancel/1",
+      "deltas": [
+        "Câu một. Câu hai. Câu ba. "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "plain/0/error/1",
+      "deltas": [
+        "Câu một. Câu hai. Câu ba. "
+      ],
+      "raw_segments": [
+        "Câu một.",
+        "Câu hai.",
+        "Câu ba."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu một.",
+      "played": 1
+    },
+    {
+      "id": "markdown/1/end/2",
+      "deltas": [
+        "M",
+        "ở",
+        " ",
+        "*",
+        "*",
+        "R",
+        "E",
+        "A",
+        "D",
+        "M",
+        "E",
+        "*",
+        "*",
+        " ",
+        "t",
+        "r",
+        "ư",
+        "ớ",
+        "c",
+        ".",
+        " ",
+        "C",
+        "h",
+        "ạ",
+        "y",
+        " ",
+        "`",
+        "n",
+        "p",
+        "m",
+        " ",
+        "t",
+        "e",
+        "s",
+        "t",
+        "`",
+        " ",
+        "s",
+        "a",
+        "u",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Mở **README** trước. Chạy `npm test` sau.",
+      "played": 2
+    },
+    {
+      "id": "markdown/1/cancel/0",
+      "deltas": [
+        "M",
+        "ở",
+        " ",
+        "*",
+        "*",
+        "R",
+        "E",
+        "A",
+        "D",
+        "M",
+        "E",
+        "*",
+        "*",
+        " ",
+        "t",
+        "r",
+        "ư",
+        "ớ",
+        "c",
+        ".",
+        " ",
+        "C",
+        "h",
+        "ạ",
+        "y",
+        " ",
+        "`",
+        "n",
+        "p",
+        "m",
+        " ",
+        "t",
+        "e",
+        "s",
+        "t",
+        "`",
+        " ",
+        "s",
+        "a",
+        "u",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "markdown/1/cancel/1",
+      "deltas": [
+        "M",
+        "ở",
+        " ",
+        "*",
+        "*",
+        "R",
+        "E",
+        "A",
+        "D",
+        "M",
+        "E",
+        "*",
+        "*",
+        " ",
+        "t",
+        "r",
+        "ư",
+        "ớ",
+        "c",
+        ".",
+        " ",
+        "C",
+        "h",
+        "ạ",
+        "y",
+        " ",
+        "`",
+        "n",
+        "p",
+        "m",
+        " ",
+        "t",
+        "e",
+        "s",
+        "t",
+        "`",
+        " ",
+        "s",
+        "a",
+        "u",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "markdown/1/error/1",
+      "deltas": [
+        "M",
+        "ở",
+        " ",
+        "*",
+        "*",
+        "R",
+        "E",
+        "A",
+        "D",
+        "M",
+        "E",
+        "*",
+        "*",
+        " ",
+        "t",
+        "r",
+        "ư",
+        "ớ",
+        "c",
+        ".",
+        " ",
+        "C",
+        "h",
+        "ạ",
+        "y",
+        " ",
+        "`",
+        "n",
+        "p",
+        "m",
+        " ",
+        "t",
+        "e",
+        "s",
+        "t",
+        "`",
+        " ",
+        "s",
+        "a",
+        "u",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "markdown/3/end/2",
+      "deltas": [
+        "Mở ",
+        "**R",
+        "EAD",
+        "ME*",
+        "* t",
+        "rướ",
+        "c. ",
+        "Chạ",
+        "y `",
+        "npm",
+        " te",
+        "st`",
+        " sa",
+        "u. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Mở **README** trước. Chạy `npm test` sau.",
+      "played": 2
+    },
+    {
+      "id": "markdown/3/cancel/0",
+      "deltas": [
+        "Mở ",
+        "**R",
+        "EAD",
+        "ME*",
+        "* t",
+        "rướ",
+        "c. ",
+        "Chạ",
+        "y `",
+        "npm",
+        " te",
+        "st`",
+        " sa",
+        "u. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "markdown/3/cancel/1",
+      "deltas": [
+        "Mở ",
+        "**R",
+        "EAD",
+        "ME*",
+        "* t",
+        "rướ",
+        "c. ",
+        "Chạ",
+        "y `",
+        "npm",
+        " te",
+        "st`",
+        " sa",
+        "u. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "markdown/3/error/1",
+      "deltas": [
+        "Mở ",
+        "**R",
+        "EAD",
+        "ME*",
+        "* t",
+        "rướ",
+        "c. ",
+        "Chạ",
+        "y `",
+        "npm",
+        " te",
+        "st`",
+        " sa",
+        "u. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "markdown/0/end/2",
+      "deltas": [
+        "Mở **README** trước. Chạy `npm test` sau. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Mở **README** trước. Chạy `npm test` sau.",
+      "played": 2
+    },
+    {
+      "id": "markdown/0/cancel/0",
+      "deltas": [
+        "Mở **README** trước. Chạy `npm test` sau. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "markdown/0/cancel/1",
+      "deltas": [
+        "Mở **README** trước. Chạy `npm test` sau. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "markdown/0/error/1",
+      "deltas": [
+        "Mở **README** trước. Chạy `npm test` sau. "
+      ],
+      "raw_segments": [
+        "Mở **README** trước.",
+        "Chạy `npm test` sau."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Mở **README** trước.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/1/end/2",
+      "deltas": [
+        "*",
+        "*",
+        "_",
+        "_",
+        "*",
+        "*",
+        "\n",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "h",
+        "ậ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "i",
+        "ế",
+        "p",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Câu thật. Câu tiếp.",
+      "played": 2
+    },
+    {
+      "id": "empty_piece/1/cancel/0",
+      "deltas": [
+        "*",
+        "*",
+        "_",
+        "_",
+        "*",
+        "*",
+        "\n",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "h",
+        "ậ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "i",
+        "ế",
+        "p",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "empty_piece/1/cancel/1",
+      "deltas": [
+        "*",
+        "*",
+        "_",
+        "_",
+        "*",
+        "*",
+        "\n",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "h",
+        "ậ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "i",
+        "ế",
+        "p",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/1/error/1",
+      "deltas": [
+        "*",
+        "*",
+        "_",
+        "_",
+        "*",
+        "*",
+        "\n",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "h",
+        "ậ",
+        "t",
+        ".",
+        " ",
+        "C",
+        "â",
+        "u",
+        " ",
+        "t",
+        "i",
+        "ế",
+        "p",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/3/end/2",
+      "deltas": [
+        "**_",
+        "_**",
+        "\nCâ",
+        "u t",
+        "hật",
+        ". C",
+        "âu ",
+        "tiế",
+        "p. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Câu thật. Câu tiếp.",
+      "played": 2
+    },
+    {
+      "id": "empty_piece/3/cancel/0",
+      "deltas": [
+        "**_",
+        "_**",
+        "\nCâ",
+        "u t",
+        "hật",
+        ". C",
+        "âu ",
+        "tiế",
+        "p. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "empty_piece/3/cancel/1",
+      "deltas": [
+        "**_",
+        "_**",
+        "\nCâ",
+        "u t",
+        "hật",
+        ". C",
+        "âu ",
+        "tiế",
+        "p. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/3/error/1",
+      "deltas": [
+        "**_",
+        "_**",
+        "\nCâ",
+        "u t",
+        "hật",
+        ". C",
+        "âu ",
+        "tiế",
+        "p. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/0/end/2",
+      "deltas": [
+        "**__**\nCâu thật. Câu tiếp. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Câu thật. Câu tiếp.",
+      "played": 2
+    },
+    {
+      "id": "empty_piece/0/cancel/0",
+      "deltas": [
+        "**__**\nCâu thật. Câu tiếp. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "empty_piece/0/cancel/1",
+      "deltas": [
+        "**__**\nCâu thật. Câu tiếp. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "empty_piece/0/error/1",
+      "deltas": [
+        "**__**\nCâu thật. Câu tiếp. "
+      ],
+      "raw_segments": [
+        "Câu thật.",
+        "Câu tiếp."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Câu thật.",
+      "played": 1
+    },
+    {
+      "id": "numbers/1/end/2",
+      "deltas": [
+        "G",
+        "i",
+        "á",
+        " ",
+        "l",
+        "à",
+        " ",
+        "1",
+        " ",
+        "0",
+        "0",
+        "0",
+        " ",
+        "đ",
+        "ồ",
+        "n",
+        "g",
+        ".",
+        " ",
+        "D",
+        "u",
+        "n",
+        "g",
+        " ",
+        "l",
+        "ư",
+        "ợ",
+        "n",
+        "g",
+        " ",
+        "5",
+        " ",
+        "G",
+        "B",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Giá là 1 000 đồng. Dung lượng 5 GB.",
+      "played": 2
+    },
+    {
+      "id": "numbers/1/cancel/0",
+      "deltas": [
+        "G",
+        "i",
+        "á",
+        " ",
+        "l",
+        "à",
+        " ",
+        "1",
+        " ",
+        "0",
+        "0",
+        "0",
+        " ",
+        "đ",
+        "ồ",
+        "n",
+        "g",
+        ".",
+        " ",
+        "D",
+        "u",
+        "n",
+        "g",
+        " ",
+        "l",
+        "ư",
+        "ợ",
+        "n",
+        "g",
+        " ",
+        "5",
+        " ",
+        "G",
+        "B",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "numbers/1/cancel/1",
+      "deltas": [
+        "G",
+        "i",
+        "á",
+        " ",
+        "l",
+        "à",
+        " ",
+        "1",
+        " ",
+        "0",
+        "0",
+        "0",
+        " ",
+        "đ",
+        "ồ",
+        "n",
+        "g",
+        ".",
+        " ",
+        "D",
+        "u",
+        "n",
+        "g",
+        " ",
+        "l",
+        "ư",
+        "ợ",
+        "n",
+        "g",
+        " ",
+        "5",
+        " ",
+        "G",
+        "B",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    },
+    {
+      "id": "numbers/1/error/1",
+      "deltas": [
+        "G",
+        "i",
+        "á",
+        " ",
+        "l",
+        "à",
+        " ",
+        "1",
+        " ",
+        "0",
+        "0",
+        "0",
+        " ",
+        "đ",
+        "ồ",
+        "n",
+        "g",
+        ".",
+        " ",
+        "D",
+        "u",
+        "n",
+        "g",
+        " ",
+        "l",
+        "ư",
+        "ợ",
+        "n",
+        "g",
+        " ",
+        "5",
+        " ",
+        "G",
+        "B",
+        ".",
+        " "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    },
+    {
+      "id": "numbers/3/end/2",
+      "deltas": [
+        "Giá",
+        " là",
+        " 1 ",
+        "000",
+        " đồ",
+        "ng.",
+        " Du",
+        "ng ",
+        "lượ",
+        "ng ",
+        "5 G",
+        "B. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Giá là 1 000 đồng. Dung lượng 5 GB.",
+      "played": 2
+    },
+    {
+      "id": "numbers/3/cancel/0",
+      "deltas": [
+        "Giá",
+        " là",
+        " 1 ",
+        "000",
+        " đồ",
+        "ng.",
+        " Du",
+        "ng ",
+        "lượ",
+        "ng ",
+        "5 G",
+        "B. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "numbers/3/cancel/1",
+      "deltas": [
+        "Giá",
+        " là",
+        " 1 ",
+        "000",
+        " đồ",
+        "ng.",
+        " Du",
+        "ng ",
+        "lượ",
+        "ng ",
+        "5 G",
+        "B. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    },
+    {
+      "id": "numbers/3/error/1",
+      "deltas": [
+        "Giá",
+        " là",
+        " 1 ",
+        "000",
+        " đồ",
+        "ng.",
+        " Du",
+        "ng ",
+        "lượ",
+        "ng ",
+        "5 G",
+        "B. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    },
+    {
+      "id": "numbers/0/end/2",
+      "deltas": [
+        "Giá là 1 000 đồng. Dung lượng 5 GB. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 2,
+      "finish": "end",
+      "spoken_text": "Giá là 1 000 đồng. Dung lượng 5 GB.",
+      "played": 2
+    },
+    {
+      "id": "numbers/0/cancel/0",
+      "deltas": [
+        "Giá là 1 000 đồng. Dung lượng 5 GB. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 0,
+      "finish": "cancel",
+      "spoken_text": "",
+      "played": 0
+    },
+    {
+      "id": "numbers/0/cancel/1",
+      "deltas": [
+        "Giá là 1 000 đồng. Dung lượng 5 GB. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "cancel",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    },
+    {
+      "id": "numbers/0/error/1",
+      "deltas": [
+        "Giá là 1 000 đồng. Dung lượng 5 GB. "
+      ],
+      "raw_segments": [
+        "Giá là 1 000 đồng.",
+        "Dung lượng 5 GB."
+      ],
+      "ack_count": 1,
+      "finish": "error",
+      "spoken_text": "Giá là 1 000 đồng.",
+      "played": 1
+    }
+  ]
+}

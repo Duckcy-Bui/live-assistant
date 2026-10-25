@@ -58,7 +58,7 @@ class NguonShop(
     private var luotDang = 0
     private var handle: MessagesHandle? = null
     private var huyLuot = AtomicReference<String?>(null)
-    /** Lịch sử hỏi–đáp đã xong của phiên (tối đa 8 tin), chỉ đọc/ghi trên luồng chính. */
+    /** Lịch sử hỏi–đáp có đoạn TTS đã Xong của phiên (tối đa 8 tin), chỉ đọc/ghi trên luồng chính. */
     private val lichSu = ArrayDeque<HistoryMessage>()
     /** Đời phiên, tăng ở batDauPhien và ketThucPhien (luồng chính). Callback đã xếp hàng của đời cũ không được ghi vào
      *  lịch sử đời mới (QA epoch 4874a42). Tiền/settle/trace của yêu cầu cũ vẫn chạy bình thường. */
@@ -91,6 +91,15 @@ class NguonShop(
             bucket = "$sid:$luot:0"
         }
         val truoc = lichSu.toList()
+        // Chỉ cặp có chữ thực sự được máy đọc báo Xong; vẫn giữ giới hạn 8 tin như trước.
+        // Closure ghim đời phiên và lượt: ACK muộn không ghi vào phiên mới, callback trùng không nhân lịch sử.
+        var daGhi = false
+        giao.khiDocXong { kq ->
+            if (!daGhi && doi == doiPhien && luotDang == luot) {
+                daGhi = true
+                if (kq.chuDaDoc.isNotBlank()) ghiLichSu(cau, kq.chuDaDoc)
+            }
+        }
         // Mọi giao chữ/kết thúc/lỗi của lượt chỉ chạy nếu còn đúng đời phiên lúc callback chạy trên luồng chính
         val giaoChinh: (GiaoChuTraLoi.() -> Unit) -> Unit = { viec -> chayChinh { if (doi == doiPhien) giao.viec() } }
         chayNen {
@@ -101,7 +110,6 @@ class NguonShop(
             val luotThu = runCatching { layLuotThu() }.getOrNull()
                 ?: run { nhatKy("chua_co_luot_thu luot=$luot"); giaoChinh { onError("chua_co_luot_thu") }; return@chayNen }
             nhatKy("luot_thu run=${luotThu.runId} go=${luotThu.goRef} tran=${luotThu.capVnd} het_han=${luotThu.expiresAtMillis}")
-            val chu = StringBuilder()       // chỉ luồng của client ghi (onText), đọc sau khi delivery xong
             try {
                 val kg = layKhung()
                 // yeu_cau = mã request (phiên-lượt) để ghép với sổ tiền; gui_ms = ngay trước start (sau lấy/so khung)
@@ -109,7 +117,6 @@ class NguonShop(
                 val call = MessagesCall(id, profile, cau, gia, model = CauHinhTraLoi.MODEL, image = kg?.jpeg,
                     history = truoc, maxTokens = CauHinhTraLoi.MAX_TOKENS)
                 val h = c.start(call, TurnBudgetGate(ledger, bucket, speculative = false, runBudget = luotThu)) { delta ->
-                    chu.append(delta)
                     if (huy.get() == null) giaoChinh { onText(delta) }
                 }
                 // Hủy đã đến trước khi có handle, hoặc lượt đã bị thay: dừng giao ngay (vẫn đọc nốt usage)
@@ -120,12 +127,9 @@ class NguonShop(
                 if (dung != null) h.stopDelivery(dung)
                 h.delivery.whenComplete { r, e ->
                     val daHuy = huy.get()
-                    val xong = daHuy == null && e == null && r?.completed == true
-                    val toanBo = chu.toString()
                     nhatKy("delivery luot=$luot completed=${r?.completed} reason=${r?.reason} http=${r?.httpStatus} huy=$daHuy")
                     // Rào đời phiên tại lúc callback chạy trên luồng chính, không phải lúc xếp hàng
                     giaoChinh {
-                        if (xong && toanBo.isNotBlank()) ghiLichSu(cau, toanBo)
                         if (daHuy != null) onError(daHuy) else hetGiao(r?.completed, r?.reason, e)
                     }
                 }

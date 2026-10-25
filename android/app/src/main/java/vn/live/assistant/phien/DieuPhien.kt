@@ -327,6 +327,7 @@ class DieuPhien(
                     chuDaNhan.append(delta); d.onText(delta)
                 }
             }
+            override fun khiDocXong(nhan: (vn.live.assistant.giong.KetQuaDoc) -> Unit) = d.khiDocXong(nhan)
             override fun onEnd() { if (doc === d) d.onEnd() }
             override fun onError(ma: String) {
                 if (doc === d) { nhatKy("loi_tra_loi luot=$luot ma=$ma"); d.onError(ma) }

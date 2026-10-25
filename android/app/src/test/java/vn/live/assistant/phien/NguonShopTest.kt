@@ -51,6 +51,9 @@ class NguonShopTest {
     private inner class Ghi : GiaoChuTraLoi {
         val ds = CopyOnWriteArrayList<String>()
         val xong = CountDownLatch(1)
+        var daDoc: ((vn.live.assistant.giong.KetQuaDoc) -> Unit)? = null
+        override fun khiDocXong(nhan: (vn.live.assistant.giong.KetQuaDoc) -> Unit) { daDoc = nhan }
+        fun baoDaDoc(chu: String) { daDoc!!(vn.live.assistant.giong.KetQuaDoc(false, 2, 1, "huy", null, null, chuDaDoc = chu)) }
         override fun onText(delta: String) { luongGiao += Thread.currentThread().name; ds += "text:$delta" }
         override fun onEnd() { luongGiao += Thread.currentThread().name; ds += "end"; xong.countDown() }
         override fun onError(ma: String) { luongGiao += Thread.currentThread().name; ds += "loi:$ma"; xong.countDown() }
@@ -113,9 +116,48 @@ class NguonShopTest {
         val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("Đáp.")); e.emit(END) }
         val n = nguon { ShopMessagesClient({ "fixture-key" }, endpoint = s.url) }
         n.batDauPhien()
-        Ghi().also { n.hoi(1, "câu một", it); it.xong.cho() }
+        Ghi().also { n.hoi(1, "câu một", it); it.xong.cho(); it.baoDaDoc("Đáp.") }
         Ghi().also { n.hoi(2, "câu hai", it); it.xong.cho() }
         assertTrue(s.bodies[1].contains("câu một") && s.bodies[1].contains("Đáp."))
+    }
+
+    @Test fun deliveryXongKhongTuGhiHistoryVaHuyChiGiuDoanDaDoc() {
+        val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("ĐÃ_ĐỌC. CHƯA_ĐỌC.")); e.emit(END) }
+        val n = nguon { ShopMessagesClient({ "fixture-key" }, endpoint = s.url) }
+        n.batDauPhien()
+        val mot = Ghi(); n.hoi(1, "hỏi chưa nghe", mot); mot.xong.cho()
+        val hai = Ghi(); n.hoi(2, "hỏi có nghe", hai); hai.xong.cho()
+        assertTrue(!s.bodies[1].contains("hỏi chưa nghe"))
+        mot.baoDaDoc("ĐÁP_MUỘN.") // lượt đã thay, không ghi vào history
+        n.huy("barge_in")
+        hai.baoDaDoc("ĐÃ_ĐỌC."); hai.baoDaDoc("KHÔNG_GHI_TRÙNG.")
+        val ba = Ghi(); n.hoi(3, "hỏi kế", ba); ba.xong.cho()
+        val body = s.bodies[2]
+        assertTrue(body.contains("hỏi có nghe")); assertTrue(body.contains("ĐÃ_ĐỌC."))
+        assertTrue(!body.contains("CHƯA_ĐỌC")); assertTrue(!body.contains("ĐÁP_MUỘN"))
+        assertTrue(!body.contains("KHÔNG_GHI_TRÙNG"))
+        choTien(3) // settle vẫn hoàn tất, không gắn tiền với ACK TTS
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
+    }
+
+    @Test fun ackDocPhienCuCungSoLuotKhongVaoPhienMoi() {
+        var sid = 0
+        val s = shop { e -> e.headers(); e.emit(START); e.emit(textDelta("Đáp.")); e.emit(END) }
+        val n = NguonShop({ ShopMessagesClient({ "fixture-key" }, endpoint = s.url) },
+            BudgetLedger(TestLedgerStore(), TestClock()), hoSo, fixtureRate, maPhien = { "sid-${sid++}" },
+            layKhung = { null }, chayNen = { nen.execute(it) }, chayChinh = { chinh.execute(it) },
+            bao = { suKien += it }, layLuotThu = { LUOT })
+        n.batDauPhien()
+        val cu = Ghi(); n.hoi(1, "hỏi cũ", cu); cu.xong.cho()
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
+        n.batDauPhien()
+        val moi = Ghi(); n.hoi(1, "hỏi mới", moi); moi.xong.cho()
+        cu.baoDaDoc("CHỮ_CŨ.")
+        moi.baoDaDoc("") // không đoạn Xong thì không tạo cặp assistant rỗng
+        val ke = Ghi(); n.hoi(2, "hỏi kế", ke); ke.xong.cho()
+        assertTrue(!s.bodies.last().contains("CHỮ_CŨ"))
+        assertTrue(!s.bodies.last().contains("hỏi cũ")); assertTrue(!s.bodies.last().contains("hỏi mới"))
+        CountDownLatch(1).also { done -> n.ketThucPhien { done.countDown() }; done.cho() }
     }
 
     @Test fun chuaCoKeyLaKeyUnavailableChuaGui0d() {

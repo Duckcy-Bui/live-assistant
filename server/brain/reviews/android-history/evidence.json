@@ -1,0 +1,28 @@
+{
+  "base": "11bb586291d185803a75b73d4ad2f13c80594393",
+  "date": "2026-10-25T13:01:47+07:00",
+  "scope": "JVM fixtures + Python oracle; Android runtime UNRUN",
+  "totals": {
+    "tests": 359,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vector_cases": 48,
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/giong/DocTheoDoan.kt": "07e7b68232ede04347c24370a697d8775a171c2941cbff6bd7e69fcdbdada20b",
+    "android/app/src/main/java/vn/live/assistant/phien/DieuPhien.kt": "c5efaec11da62a2844e2fa2d7670f532bd9863a319cbb0fc4c68bb9f55c83cee",
+    "android/app/src/main/java/vn/live/assistant/phien/NguonShop.kt": "9ec501cc71d39e3676cbd69649066aa4beeade97ee34f74cf37382665d26d176",
+    "android/app/src/test/java/vn/live/assistant/giong/DocTheoDoanTest.kt": "6524fcf0eea1419f8e859ceb8098bec5469b8cad3cb7e256b6f602cabd12a589",
+    "android/app/src/test/java/vn/live/assistant/phien/DieuPhienTest.kt": "581b3895cfbde60bbb041dd8b9b68c9e7b725bf067dda0c700774177216f2ad9",
+    "android/app/src/test/java/vn/live/assistant/phien/NguonShopTest.kt": "1b08c1725a65e1cb8082efdbbf93144f156b1bf0daea9ddf4990005a4c4d40d9",
+    "android/app/src/test/java/vn/live/assistant/giong/HistoryDaDocVectorTest.kt": "9b4b3c4cde8cc879ca3ecc311840567bc1cbd969cec6fa4cf8964d9d582a5352",
+    "android/app/src/test/resources/brain/spoken-history-v1.json": "afee28e29df5a40a1d3b0464fd7b8d484e3f4941eb1d51ca7bb6967dd65a4771",
+    "android/tools/sinh_mau_history_da_doc.py": "59b9b6b647680d0241d6f39759923b17cb9541cd380a0565fefabb01b6b13023"
+  },
+  "artifacts": {
+    "gradle-before-sdk.log.gz": "6b5424c6b644ae1f1a16e5624018969cc4cd50a45b6ff9dc61625efe3fba0543",
+    "gradle.log.gz": "8678531be21243eeac370a7d1de4ef4be1eb9a2fa8033e0f1d108c0cac689b71",
+    "junit.json.gz": "afba85bef3eac35129e70e82335c08c28e0b599eaffa9c8dc27cef3ada3c1200"
+  }
+}
