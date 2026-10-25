@@ -408,3 +408,5 @@
 - 2026-10-25T12:12:21+07:00 — BẮT ĐẦU T6.5b trên la-android-a5-profile-prompt từ24739b6c: nối prompt hồ sơ sau cờ tắt mặc định; test byte với loader PC cho4hồsơ, Chung/off giữ byte hiện tại. KhôngAPI/adb/cài.
 
 - 2026-10-25T12:21:21+07:00 — T6.5b XONG nguồn/offline:257526db447cdda434011720cfd1e525afdb534f từ24739b6c,nhánhla-android-a5-profile-prompt sạch. Archive cleanassemble/JVM/lint50s,333unit/0 (10mới),Python15PASS,lint0error9warning;4vectorbyte=loaderPC/Chungbytecũ;copyPO33f226d4/offgiữcũ;APKdabbe76f…79882934. KhôngAPI/adb/cài/GPU/runtime; báolead/chờreview.
+
+- 2026-10-25T12:22:26+07:00 — BẮT ĐẦU T5.84b test-only trên la-test-app-waits từ main8faf9cd4: rà chờ thật≤5s trong server/app/tests và tests/, giữ code sản phẩm;2lượt thường+1lượt tảiCPU offline.

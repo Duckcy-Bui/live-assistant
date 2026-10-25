@@ -1048,3 +1048,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:21 voice review T6.2c ĐẠT 43a37c80 → lead đang gộp (cand Gradle). frontend T6.5b xong 257526db (333 JVM, Chung 2047 byte = loader PC) → brain review chéo; voice T5.84 sửa test chờ wall ≤5s (test-only).
 - 10-25 12:21 giao frontend T5.84b test chờ wall ≤5s ở server/app/tests + tests/.
 - 10-25 12:22 GỘP T6.2c → main 9352640d: frontend ff7db562/a6cfddb8/8503a4cf + voice review 43a37c80. Gradle archive bản gộp (T6.5a+ICU+T6.2c): assembleDebug+testDebugUnitTest 344/0 fail+lintDebug OK, APK 58788fb2; android-tools 140 PASS.
+- 10-25 12:22 GỘP T6.2c xong (b8cd6ffc). QA Q11 binding ĐẠT 845c976e (145 PASS, fake50 42+6+2). Cand Q11: po fdd64211/c3a2abb3, brain 9311fcb3/9f8f1835, qa 58163b0f/07e12f82/73b3c2dd/845c976e; CPU đang chạy. Q11 live chờ owner Q11 + freeze/preflight/GO.
+- 10-25 12:25 watchdog: po rảnh → TASKS + nháp buổi cắm A06 tới; khác chạy.
+- 10-25 12:25 cron: la-* chạy, không chặn; A06 không nối; cand Q11 CPU đang chạy.
