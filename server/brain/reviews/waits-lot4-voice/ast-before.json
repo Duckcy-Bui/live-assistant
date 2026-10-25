@@ -1,0 +1,94 @@
+{
+  "base": "2ba116c993235b0201458caf37318e11ad914e0e",
+  "files": [
+    {
+      "path": "server/brain/test_app_adapter.py",
+      "assertions": 6,
+      "child_assertions": 0,
+      "tests": 2,
+      "guards": [
+        {
+          "line": 37,
+          "old_seconds": 2,
+          "new_expression": "FIXTURE_TIMEOUT_S"
+        }
+      ],
+      "sha256": "8584536c146baa5470e9c1d7d4b41542cf0fec63705d319868d1034a633b816a"
+    },
+    {
+      "path": "server/brain/test_approval_nonblocking.py",
+      "assertions": 5,
+      "child_assertions": 2,
+      "tests": 2,
+      "guards": [
+        {
+          "line": 52,
+          "old_seconds": 3,
+          "new_expression": "FIXTURE_TIMEOUT_S"
+        }
+      ],
+      "sha256": "40cb0bab4e7a0dba0ae481fd9b1a52d72c954690a527e0ac6352c49d8f9bb039"
+    },
+    {
+      "path": "server/brain/test_t570_pipeline.py",
+      "assertions": 21,
+      "child_assertions": 0,
+      "tests": 1,
+      "guards": [
+        {
+          "line": 80,
+          "old_seconds": 2,
+          "new_expression": "FIXTURE_TIMEOUT_S"
+        }
+      ],
+      "sha256": "f781962d150212fb9110ad90bce6811be2f933da05a0df6f6064095fc9b8a41c"
+    },
+    {
+      "path": "server/brain/test_t570_provider_policy.py",
+      "assertions": 71,
+      "child_assertions": 0,
+      "tests": 18,
+      "guards": [
+        {
+          "line": 227,
+          "old_seconds": 2,
+          "new_expression": "FIXTURE_TIMEOUT_S"
+        }
+      ],
+      "sha256": "4be5268970af57a27e2cc9589f38a7329ea8b3dcc0ac92bedb95c0255cc3ffa2"
+    },
+    {
+      "path": "server/brain/test_vision_context.py",
+      "assertions": 31,
+      "child_assertions": 0,
+      "tests": 5,
+      "guards": [
+        {
+          "line": 129,
+          "old_seconds": 3,
+          "new_expression": "f.FIXTURE_TIMEOUT_S"
+        }
+      ],
+      "sha256": "cbdba69cfce1d2c6b1b8161826c7df1a84d69826c6426f6962b662fa2f065a3b"
+    }
+  ],
+  "total_assertions": 134,
+  "child_assertions": 2,
+  "total_test_methods": 28,
+  "full_ast_equal_after_five_watchdog_normalization": true,
+  "fixture_timeout_seconds": 10,
+  "protected_files": {
+    "server/brain/test_observe.py": "1cc4b70e8b735e5d60a03338540500bff515464df43d3d9104d046665be4d181",
+    "server/brain/test_probe_t540.py": "87c39fb90c841402229ab4ee8a89e96644033f67b4be4766500393dd7e1cddbd",
+    "server/brain/test_commands.py": "eba0018444523795725bbc5ce179059251d525f4a88f3a5d992503cb4f8c383e",
+    "server/brain/test_cancel_cost.py": "5acb704521a625f9cfb010c1a445f0991a1e696f172cbc808839aed4e5c7c392",
+    "server/brain/test_money_pipeline.py": "2ee8d1e3ac3559613ce671181f68b9209cc95aeed3e9f233532bd95619d6bd63",
+    "server/brain/test_t570_entrypoint.py": "6afca6c508850fea3dcf4e14c1c5506183638a48a025300335acb31ef63c8b40",
+    "server/brain/test_finish_reason.py": "6e152e4b449fcd918917bf7570528803af1db7dab01156ac681ba37c823ac5a1",
+    "server/brain/test_t4100_review.py": "4d431b52e40e3ddb115d3066efdf0eec0bd43ee164fbfe130cc94c856fae34a7",
+    "server/brain/test_observe_cursor.py": "d5c832f17b211095e1b3e7704213447d745839c8174f2eaa6adf8f96edc8465d",
+    "server/brain/test_tts_request_metadata.py": "bbf8e2e870c6521ca72a491bddc5275da9519439269707c292325ba49d6bb582",
+    "server/brain/test_t570_stop.py": "4cc38cbda6c091ea7e6dcb05a20f55c84b0e501d5c9372a684c029c8610618b8"
+  },
+  "changed_test_files": 5
+}

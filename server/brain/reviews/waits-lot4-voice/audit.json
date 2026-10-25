@@ -1,0 +1,74 @@
+{
+  "base": "2ba116c993235b0201458caf37318e11ad914e0e",
+  "source_commit": "82c9b30e2be1b58d0a5bda0a420d023fe31342df",
+  "ast_before_after_identical": true,
+  "runs": {
+    "normal": {
+      "junit": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "111.957",
+        "timestamp": "2026-10-25T14:17:28.604647+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      },
+      "summary": "787 passed, 4 skipped, 3194 subtests passed in 111.98s (0:01:51)",
+      "skips": [
+        {
+          "test": "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q11_50_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q7_four_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q8_72_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        }
+      ]
+    },
+    "load": {
+      "junit": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "152.279",
+        "timestamp": "2026-10-25T14:19:21.139144+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      },
+      "summary": "787 passed, 4 skipped, 3194 subtests passed in 152.36s (0:02:32)",
+      "skips": [
+        {
+          "test": "test_all_69_through_real_entrypoint_and_qa_case_adapters",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q11_50_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q7_four_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        },
+        {
+          "test": "test_q8_72_payloads_through_real_entrypoint",
+          "reason": "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+        }
+      ]
+    }
+  },
+  "workers_reaped": true,
+  "unchanged_common_runner_sha256": "0d12ac0cc84271f75ad50202060b8f89e2ae1a44591adc53b4cf870137a9e900",
+  "implementation_scope": "five fixture watchdogs and four imports; no other AST changes",
+  "all_11_protected_files_byte_identical": true,
+  "verdict": "PASS_SOURCE_CPU_NORMAL_AND_LOAD"
+}
