@@ -1,0 +1,28 @@
+{
+  "state": "PASS_DOCS_SOURCE_ONLY",
+  "at": "2026-10-25T08:41:14+07:00",
+  "candidate": "e00e467b25333b51f6b79c4b812c18c1d959648a",
+  "document_sha256": "ce5a3797e54bc848a4cc7fc48d764c557c3de2250592f5e8147ba47dc66b5c31",
+  "lines": 29,
+  "shell_syntax_fragments": 17,
+  "links": [
+    "docs/decisions.md",
+    "docs/spec/android-cap-guide.md",
+    "bench/ANDROID-A4-TOOL.md",
+    "docs/spec/android-a4-cases.md",
+    "android/tools/a4-xuat-log.md"
+  ],
+  "apk_path": "/home/duckcy/work/live-assistant/.worktrees/la-android-cap-audio/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_sha256": "54a74b09baf7ff2dc549a9cab71593769f9811ec6a4f05831c0d3591fe735cad",
+  "apk_bytes": 23504273,
+  "android_app_trees": {
+    "e00e467b25333b51f6b79c4b812c18c1d959648a": "b9f9d96fc6c865b6ac8a2b0be0457706f17a1775",
+    "2fec5871": "b9f9d96fc6c865b6ac8a2b0be0457706f17a1775",
+    "6033e62b": "b9f9d96fc6c865b6ac8a2b0be0457706f17a1775"
+  },
+  "android_diff_6033_to_candidate": "android/tools/a4-xuat-log.md\nandroid/tools/a4-xuat-log.sh\nandroid/tools/a4_xuat_log.py\nandroid/tools/tests/test_a4_xuat_log.py\n",
+  "no_commands_executed_except_git_sha_bash_n": true,
+  "gradle_changes_6033_to_candidate": [],
+  "apk_source_scope": "android/app plus all Gradle/wrapper configuration equal; four android/tools paths differ",
+  "L63_present_in_candidate": true
+}
