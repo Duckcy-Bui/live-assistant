@@ -613,3 +613,5 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T15:25:52+07:00 — DONE PC pin/nhiệt: source 502eeae358a80d80cba2ee6c56030b8a4e54f85a + report 725f9d0a0164eaaace93c76194e0a51fd91db9d7, nhánh la-voice-pin-nhiet-report từ63b4908b sạch. Focused44PASS, toàn tools194PASS+22sub. Review frontend11820f87 ĐẠT nguồn/JVM28PASS+1probe serializer→PC MATCH. Legacytime/rate/gapnull;v2elapsed/wallchỉhiểnthị, clockgapkhôngsuy. KhôngCPUhog/API/GPU/adb/device;đãbáolead.
 
 - 2026-10-25T15:27:23+07:00 — NGHỈ theo lead: tool/review pin đã nhận, chờ frontend review tool rồi lead gộp. Việc tiếp là review a11y frontend khi có hash; chưa bắt đầu, không test/build/probe hoặc mở việc mới.
+
+- 2026-10-25T15:32:39+07:00 — Nhận frontend review PC pin 502eeae3+725f9d0a ĐẠT nguồn/offline, review ee616d31577d798b091892e2bead0dfb18079186 (chỉ pick review). Reviewer báo tools207PASS+124sub và9probe; không phải lượt voice chạy lại. Wall lỗi/null vẫn issue/exit2 dù elapsed hợp lệ có thể tính độc lập. Không blocker; tiếp tục nghỉ chờ hash a11y.

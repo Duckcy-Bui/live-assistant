@@ -535,3 +535,8 @@ Sessions20554/70559/58005 đã exit0; không còn job của lượt này. Không
 
 ## Chờ hash a11y — 2026-10-25T15:27:23+07:00
 Lead đã nhận source PC pin 502eeae3 + report/review 725f9d0a; chờ frontend review công cụ rồi lead gộp. Giao voice review chéo phần a11y của frontend khi có hash. Hiện chưa có hash, chưa đọc diff/chạy test/build/probe cho a11y. Nghỉ theo lead, không mở việc mới. Giữ nhánh la-voice-pin-nhiet-report sạch, không tự gộp/push. Khi nhận hash: đọc phạm vi/contract, review source và kiểm phù hợp theo giao việc; thiết bị/adb/API/GPU vẫn cần quyền riêng.
+
+
+## Nhận review PC pin — 2026-10-25T15:32:39+07:00
+Frontend gửi ĐẠT nguồn/offline cho source502eeae3 + report725f9d0a. Review/probe **ee616d31577d798b091892e2bead0dfb18079186**, nhánh la-review-pin-report, android/tools/reviews/PIN-PC-FRONTEND-REVIEW.md; chỉ pick commit review, source/report voice riêng. Reviewer trên main1902 mới hơn producer báo tools207PASS+124sub/1,52s và9probe/0,04s,0 lỗi/skip; ba file candidate khớp byte. Đây là bằng chứng frontend gửi, voice không chạy lại hoặc tự đổi số của producer.
+Lưu ý giữ đúng guide: v2 wall lỗi/null có issue+exit2; elapsed hợp lệ vẫn có thể giữ duration/rate độc lập, không gọi toàn dòng/file đó hợp lệ. Không blocker mới theo contract, không API/adb/GPU/hog/device/mainmerge. Đã chuyển hash/lưu ý cho lead. Frontend đang chốt a11y; voice tiếp tục nghỉ chờ hash, không test/build/probe hoặc mở việc mới.

@@ -1176,3 +1176,4 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 15:27 watchdog: po → next-phone-session v2; voice chờ review a11y.
 - 10-25 15:27 qa APK main cec0318b: c38afa87 (khớp lead), 23933883 byte, mọi cờ OFF (9bab9fed). Sẵn cho buổi A06 (sẽ build lại nếu gộp pin-time trước buổi).
 - 10-25 15:31 GỘP docs kế hoạch A5 tự quan sát v2 → main f47439b4: brain 979f1a9a+7053acfa, po rà 641737c5 (chỉ docs, không chạy suite). Chưa owner duyệt (AO1–5).
+- 10-25 15:34 OWNER trả lời: Q10 giữ, Q11 đồng ý, Q12 thử 3s, AM1–4 + AO1–5 theo đề xuất → L-67. Kế hoạch: gộp pin-time (đang test) → freeze main → Q11 preflight/GO → sau Q11 áp Q12.
