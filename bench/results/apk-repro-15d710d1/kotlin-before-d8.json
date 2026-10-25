@@ -1,0 +1,17 @@
+{
+  "DocDanhSachGhiChu": {
+    "owner_class_sha256": "a780d0d956b48937fc16fdece110860b3ce772e03e728b9bfdac1daca1e2d152",
+    "clean_class_sha256": "cc1ebecccd038e402941c406ffc19509533bda7c6f4994b4be8875d5be2b60ea",
+    "different_before_d8": true
+  },
+  "TaoGhiChu$XacNhan": {
+    "owner_class_sha256": "7992c09e9fd01db725853563e873ca3d848c87cf59c41750d3878ae4abd2017a",
+    "clean_class_sha256": "e38738567cbd6b103afaeb54804183da27b56c53777b1f3280a61ded458288ac",
+    "different_before_d8": true
+  },
+  "GhiChuActivityKt": {
+    "owner_class_sha256": "14f8107db6f38b3585a607af5fdbfc985aad73fec4fda223d35ef1862fcc3a50",
+    "clean_class_sha256": "2bdf79ae8f130f7fa913df241f4bcd2a0ae73c31ad8965ec3a1bb31558bac27a",
+    "different_before_d8": true
+  }
+}

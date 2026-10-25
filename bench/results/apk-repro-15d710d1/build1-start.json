@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-25T17:09:29.927689+07:00",
+  "load_before": [
+    3.38134765625,
+    3.00439453125,
+    1.638671875
+  ],
+  "label": "build1",
+  "mode": "clean",
+  "state": "STARTED",
+  "gradle_started": true,
+  "command": [
+    "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-repro-15d710d1/archive/android/gradlew",
+    "-p",
+    "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-repro-15d710d1/archive/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "clean",
+    "assembleDebug"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-25T17:07:36.213600+07:00",
+  "reboot": "2026-10-25T16:57:13+07:00",
+  "before_reboot_gradle_started": false,
+  "reason": "load gate rejected6.18896484375 before Gradle; observed in tool output",
+  "old_tmp_lost": true,
+  "original_qa_apk_lost": true,
+  "owner_apk_retained": true,
+  "durable_original_diff_preserved": true,
+  "new_archive": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-repro-15d710d1/archive",
+  "source_files": 353,
+  "source_manifest_match": true
+}

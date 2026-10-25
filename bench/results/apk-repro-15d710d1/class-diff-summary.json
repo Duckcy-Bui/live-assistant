@@ -1,0 +1,9 @@
+{
+  "class_count": 115,
+  "class_order_equal": true,
+  "different_classes": [
+    "Lvn/live/assistant/nho/DocDanhSachGhiChu;",
+    "Lvn/live/assistant/nho/GhiChuActivityKt;",
+    "Lvn/live/assistant/nho/TaoGhiChu$XacNhan;"
+  ]
+}

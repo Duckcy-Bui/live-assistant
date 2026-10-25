@@ -1,0 +1,17 @@
+{
+  "owner_current_source_353_equals_git_archive": true,
+  "paths": {
+    "DocDanhSachGhiChu": {
+      "sha256": "a780d0d956b48937fc16fdece110860b3ce772e03e728b9bfdac1daca1e2d152",
+      "size": 6224
+    },
+    "TaoGhiChu$XacNhan": {
+      "sha256": "7992c09e9fd01db725853563e873ca3d848c87cf59c41750d3878ae4abd2017a",
+      "size": 2000
+    },
+    "GhiChuActivityKt": {
+      "sha256": "14f8107db6f38b3585a607af5fdbfc985aad73fec4fda223d35ef1862fcc3a50",
+      "size": 116208
+    }
+  }
+}

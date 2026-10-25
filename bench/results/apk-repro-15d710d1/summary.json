@@ -1,0 +1,64 @@
+{
+  "pin": "15d710d1377319beddafb5ee263585be626c54d4",
+  "verdict": "CLEAN_ARCHIVE_REPRODUCED_BYTE_IDENTICAL_TWO_RUNS",
+  "builds": [
+    {
+      "label": "build1",
+      "sha256": "aa6d11e2397650f158f280c1aa26cb4b3efbca205d655ad7d12d66fed56b4241",
+      "size": 23950267,
+      "seconds": 36.943853422000075,
+      "load_before": [
+        3.38134765625,
+        3.00439453125,
+        1.638671875
+      ],
+      "load_after": [
+        5.505859375,
+        3.5625,
+        1.8759765625
+      ],
+      "finished_at": "2026-10-25T17:10:06.871759+07:00"
+    },
+    {
+      "label": "build2",
+      "sha256": "aa6d11e2397650f158f280c1aa26cb4b3efbca205d655ad7d12d66fed56b4241",
+      "size": 23950267,
+      "seconds": 36.61939811000002,
+      "load_before": [
+        3.35791015625,
+        3.2861328125,
+        1.87255859375
+      ],
+      "load_after": [
+        4.935546875,
+        3.69287109375,
+        2.06982421875
+      ],
+      "finished_at": "2026-10-25T17:11:35.763058+07:00"
+    }
+  ],
+  "source_files": 353,
+  "source_unchanged": true,
+  "zip_payload_entries_equal": true,
+  "original_qa_hash_reproduced": true,
+  "owner_hash": "4455c5f89a189241deb4e82ee3cd7dcf76337f2236b6e378e0c9d7ec04b1a804",
+  "difference_before_d8": true,
+  "changed_classes": [
+    "DocDanhSachGhiChu",
+    "GhiChuActivityKt",
+    "TaoGhiChu$XacNhan"
+  ],
+  "class_count": 115,
+  "class_order_equal": true,
+  "diagnosis": "Kotlin/Compose incremental stability inference ($stable); clean emits constant8, owner consumes compiled $stable; D8 receives already-different .class input",
+  "owner_log_compileDebugKotlin": "UP-TO-DATE on final assemble; prior incremental worktree retained",
+  "counterfactual_builds_started": 0,
+  "counterfactual_stop_by_lead": true,
+  "baseline_archive_prepared_not_built": true,
+  "original_qa_apk_lost_in_reboot": true,
+  "historical_qa_dump_recovered_from_diff_with_every_old_line_verified": true,
+  "durable_artifact_directory": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-repro-15d710d1/artifacts",
+  "rules": "Install/compare only APK built clean from pinned git archive; pin toolchain/SDK/Gradle flags and SHA",
+  "no_adb_api_gpu_hog": true,
+  "tests_rerun": false
+}

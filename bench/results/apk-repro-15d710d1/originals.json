@@ -1,0 +1,16 @@
+{
+  "original-qa": {
+    "path": "/tmp/qa-apk-repro-artifacts-15d710d1/original-qa.apk",
+    "sha256": "aa6d11e2397650f158f280c1aa26cb4b3efbca205d655ad7d12d66fed56b4241",
+    "size": 23950267,
+    "dex8_sha256": "84aaa2cb93b58cf0921b9bbc054e6e864eb77d9ef097be68c6da03d1336013df",
+    "dex8_size": 197588
+  },
+  "original-owner": {
+    "path": "/tmp/qa-apk-repro-artifacts-15d710d1/original-owner.apk",
+    "sha256": "4455c5f89a189241deb4e82ee3cd7dcf76337f2236b6e378e0c9d7ec04b1a804",
+    "size": 23950267,
+    "dex8_sha256": "90eaa43836576506da9e902cbbb667bb13d0f3d1043fccd577000c230e04af06",
+    "dex8_size": 197860
+  }
+}
