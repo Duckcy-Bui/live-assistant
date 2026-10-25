@@ -1,0 +1,35 @@
+{
+  "revision": "6eba1472e8858813263fbb3de295f61dce55431e",
+  "requests": 144,
+  "counts": {
+    "q7/A": 1,
+    "q7/B": 1,
+    "q8/B": 20,
+    "q8/BC": 20,
+    "q8/BCH": 20,
+    "run3/A": 20,
+    "run3/B": 19
+  },
+  "max_residual_ms": 0.2518830502522178,
+  "q8_header_share": {
+    "q8/B": 0.6966786266292249,
+    "q8/BC": 0.7039069741513541,
+    "q8/BCH": 0.7041050022872296
+  },
+  "capped": [
+    {
+      "run": "run3",
+      "arm": "B",
+      "case_id": "D01",
+      "output_tokens": 240,
+      "provider_stop_reason": null
+    },
+    {
+      "run": "q8",
+      "arm": "BCH",
+      "case_id": "D01",
+      "output_tokens": 240,
+      "provider_stop_reason": null
+    }
+  ]
+}

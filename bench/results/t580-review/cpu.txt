@@ -1,0 +1,3 @@
+..........                                                               [100%]
+10 passed in 2.85s
+QA_AUDIT={"blocked_attempts": [], "seconds": 3.037, "local_hostname_resolution_allowed": true, "local_self_interface_connect_allowed": true, "inherited_by_subprocess": false}
