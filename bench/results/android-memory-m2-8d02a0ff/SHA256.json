@@ -1,0 +1,11 @@
+{
+  "archive-source-sha256.json": "8893ee707f1efb4531ad1774936dec8631a35786509cb3648b6a3719197a3496",
+  "clean-build-summary.json": "6ece7ab5d7c41346c0cbba7e0d7f22684d43f8ce963e15b0d49bc9aecdfd589d",
+  "clean-build.log": "9877e99a7dde5c04e381c2c06bd6320a08a1d8c454a99515ec2162c6909fc1ac",
+  "python-tests.log": "596955d04da19349fd24cdddd981e334c76d8d73d0e5e2f80e646ffc321032d8",
+  "qa-jvm.xml.gz": "4070aa9c39676a6e347624f7099f695d011cf6eab3558b20dcca19d523ef1954",
+  "qa-pc-cases.json.gz": "490955b803cd1aabdd376ea6f6aa45ce9d6616d58cbdf5d5f38ad5864a05908c",
+  "qa-probes.log": "e586a3fb76006652c31caa82aed7e6a16e03142b6750b129e56a9b84b8247418",
+  "qa-summary.json": "8652cde4d6d8be369e4b739d584f2c342cde8e9bcc9099d43741b676465f3f0e",
+  "vector-check.log": "92fee081203d09f561d61e981844423ebef17a9200a007c96ad2c16a7f89056f"
+}

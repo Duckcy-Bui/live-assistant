@@ -1,0 +1,23 @@
+{
+  "pin": "8d02a0ff1ab64a70752f4b48484a40df66249c43",
+  "base": "483b7920fdf7e0cabe8256ad9c119055fd9d1fc4",
+  "qa_jvm": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_jvm_s": 1.846,
+  "differential_cases": 2020,
+  "pc_rejected_all_blocked": 1923,
+  "extension_variants": 33,
+  "extra_whitespace": 7,
+  "joined_message_cases": 3,
+  "worst_shapes": 7,
+  "known_vietnamese_gaps_pin": "923e0ecf",
+  "known_vietnamese_gaps_executed_by_qa": false,
+  "candidate_source_manifest_unchanged_after_probes": true,
+  "owner_apk_zip_contents_equal": true,
+  "owner_apk_raw_sha256_equal": false,
+  "adb_api_gpu_device_runtime": false
+}

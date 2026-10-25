@@ -1,0 +1,14 @@
+{
+  "pin": "8d02a0ff1ab64a70752f4b48484a40df66249c43",
+  "archive_files": 994,
+  "source_bytes_unchanged": true,
+  "jvm": {
+    "tests": 393,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "apk_sha256": "f632f6101f63da33690d97e0cca9b4069a3dcc26b3c14e41733e9f472776dd3d",
+  "apk_size": 23737148,
+  "build_log": "clean-build.log"
+}
