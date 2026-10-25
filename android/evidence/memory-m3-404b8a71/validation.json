@@ -1,0 +1,67 @@
+{
+  "source_commit": "404b8a71f107a6ecbf40300a58d39d49e269df5e",
+  "base_main": "584bb676f9e559eec858d6c93a309e86d6c3de36",
+  "copy_commit": "a4ac31116c33aed0bab502ab24c3ff3754b0c254",
+  "archive": "/tmp/la-frontend-memory-404b8a71",
+  "archive_tar_sha256": "7bab7842234c69d51bdb0dc2671ddaa0d057fcfbda8bf7b81ade843b6646f686",
+  "apk": "/tmp/la-frontend-memory-404b8a71/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_bytes": 23868347,
+  "apk_sha256": "b1b129a4ad48b726d71f79d75c358622b1ab0d3cf3282f5d25b0ed4dd5e9e1da",
+  "jvm": {
+    "tests": 402,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_suites": [
+    {
+      "name": "vn.live.assistant.nho.CauNhoTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T07:33:14",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.001"
+    },
+    {
+      "name": "vn.live.assistant.nho.CoNhoTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T07:33:14",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.007"
+    },
+    {
+      "name": "vn.live.assistant.nho.QuanLyGhiChuTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T07:33:14",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.627"
+    }
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 9
+  },
+  "source_matches_archive": {
+    "android/app/src/main/AndroidManifest.xml": true,
+    "android/app/src/main/java/vn/live/assistant/caidat/CaiDatActivity.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/CauNho.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/CoNho.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/CauNhoTest.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/CoNhoTest.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/QuanLyGhiChuTest.kt": true,
+    "android/tools/NHO-M3.md": true
+  },
+  "permissions_unchanged": true,
+  "runtime_A06": "UNRUN",
+  "api_adb_gpu": 0
+}
