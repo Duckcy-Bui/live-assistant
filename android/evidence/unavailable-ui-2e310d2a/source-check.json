@@ -1,0 +1,40 @@
+{
+  "source_commit": "2e310d2aef893a2da7028b2eee994ae9f02a575b",
+  "base": "15d710d1377319beddafb5ee263585be626c54d4",
+  "changed_files": {
+    "android/app/src/main/java/vn/live/assistant/nho/CauNho.kt": {
+      "sha256": "29852a960000c54bf60490d10b8d3960b10aa6aff0553fa6927c2427c526002f",
+      "archive_equal": true
+    },
+    "android/app/src/main/java/vn/live/assistant/nho/DanhSachGhiChu.kt": {
+      "sha256": "5799c2f58ed8fe47e1963cea182ff903a173639a3783a528d97f17b46b3a969b",
+      "archive_equal": true
+    },
+    "android/app/src/main/java/vn/live/assistant/nho/DocDanhSachGhiChu.kt": {
+      "sha256": "f1b42aeb8f10dc99ebf178746cd74b709c7d605b477fa6d1e121cd2ab5172189",
+      "archive_equal": true
+    },
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": {
+      "sha256": "ac6fa54ff054de53c979da0449c8c4ea6bbe962f0cb1cf366dc03b0222823685",
+      "archive_equal": true
+    },
+    "android/app/src/main/java/vn/live/assistant/nho/TaoGhiChu.kt": {
+      "sha256": "34f6f40714882ce4bbb2771c37abe7a331804c89fe6e7ee884932804b4cbcc31",
+      "archive_equal": true
+    },
+    "android/app/src/test/java/vn/live/assistant/nho/CauNhoTest.kt": {
+      "sha256": "7029d237dcd89f9a6bccca7225090808c9fca618f9d0a9f577bde2f52a2432fa",
+      "archive_equal": true
+    },
+    "android/app/src/test/java/vn/live/assistant/nho/GhiChuKhongHienThiTest.kt": {
+      "sha256": "87e999fd6f3b6f90ad189eafabb02c67c92f87f1c442d68784e42673bd932724",
+      "archive_equal": true
+    }
+  },
+  "core_manifest_unchanged": {
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": true,
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": true,
+    "android/app/src/main/AndroidManifest.xml": true
+  }
+}

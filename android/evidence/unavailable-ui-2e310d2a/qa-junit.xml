@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.live.assistant.nho.QaAndroidRetentionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-25T10:08:39" hostname="duckcy-LOQ-15IAX9" time="0.592">
+  <properties/>
+  <testcase name="duplicateMetadataIdsRemainOneDeletionAndNoContentIsReturned" classname="vn.live.assistant.nho.QaAndroidRetentionTest" time="0.125"/>
+  <testcase name="manualFullGuardMustCountUnavailableBeforeAnyWrite" classname="vn.live.assistant.nho.QaAndroidRetentionTest" time="0.419"/>
+  <testcase name="staleUnavailableDeleteTokenCannotDeleteAfterWriterAndCannotRetry" classname="vn.live.assistant.nho.QaAndroidRetentionTest" time="0.047"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

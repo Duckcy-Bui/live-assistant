@@ -1,0 +1,14 @@
+{
+  "po_commit": "0e830b88cb42772fe2c5b409528f33e091a90df0",
+  "po_file": "docs/spec/android-ui-copy.md",
+  "po_file_sha256": "5a8853bdca45974407121c3a03d952a6882ff5aaeae15fe2bd947731488b63df",
+  "section": "6.9",
+  "table_copy_templates": [
+    "Ghi chú không hiển thị được",
+    "Ghi chú không hiển thị được (mục {n})",
+    "Không thể hiển thị nội dung ghi chú này; bạn vẫn có thể xóa ghi chú.",
+    "Xóa ghi chú",
+    "Trong số này có {u} ghi chú không hiển thị được."
+  ],
+  "jvm_copy_case": "CauNhoTest.copyKhongHienThiNguyenVanPO69KhongCoIdNoiDungLyDoChan"
+}

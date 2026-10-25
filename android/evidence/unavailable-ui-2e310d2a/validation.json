@@ -1,0 +1,64 @@
+{
+  "source_commit": "2e310d2aef893a2da7028b2eee994ae9f02a575b",
+  "base_brain": "15d710d1377319beddafb5ee263585be626c54d4",
+  "branch": "la-android-memory-unavailable-ui",
+  "copy_po": "0e830b88cb42772fe2c5b409528f33e091a90df0",
+  "persistent_validation_root": "/home/duckcy/work/live-assistant/.worktrees/la-android-memory-unavailable-ui/android/build/validation-unavailable-2e310d2a-20261025-1706",
+  "source_tar_sha256": "d8ff713bc859d316328ab5b539a99d0dd41280cc55843781fab85bf8faed6601",
+  "full_build_seconds": 70,
+  "full_jvm": {
+    "suites": 64,
+    "tests": 476,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_suites": [
+      {
+        "name": "vn.live.assistant.nho.CauNhoTest",
+        "tests": "3",
+        "failures": "0"
+      },
+      {
+        "name": "vn.live.assistant.nho.GhiChuKhongHienThiTest",
+        "tests": "11",
+        "failures": "0"
+      }
+    ]
+  },
+  "new_tests": 12,
+  "previous_unsafe_regressions": {
+    "tests": 3,
+    "failures": 0
+  },
+  "lint": {
+    "Warning": 9,
+    "Information": 1
+  },
+  "qa_probe": {
+    "source_commit": "c64fd6bb9dcac102aec46d82485c116a7ac88e3e",
+    "source_path": "tests/fixtures/android-retention-review/QaAndroidRetentionTest.kt",
+    "sha256": "8cd944ba59ec199443daacb755a9eeb4e55345fb4f644d58e6a759302ad03bd1",
+    "source_bytes_unchanged": true,
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_seconds": 11,
+    "junit_seconds": "0.592"
+  },
+  "apk": {
+    "path": "/home/duckcy/work/live-assistant/.worktrees/la-android-memory-unavailable-ui/android/build/validation-unavailable-2e310d2a-20261025-1706/archive/android/app/build/outputs/apk/debug/app-debug.apk",
+    "size_bytes": 23950267,
+    "sha256": "537993545aaa0b69b6f8a4f0a95971065390a78911df475636b4a27dea8e2c8f",
+    "dex_classes": {
+      "XacNhanXoaGhiChu": true,
+      "DanhSachGhiChuKt": true,
+      "GhiChuActivityKt": true
+    },
+    "archive_tar_sha256": "d8ff713bc859d316328ab5b539a99d0dd41280cc55843781fab85bf8faed6601"
+  },
+  "before_reboot_build": "INTERRUPTED_UNASSESSED",
+  "a06_compose_talkback_render": "UNRUN",
+  "main_merged": false,
+  "api_key_adb_gpu_hog_used": false
+}
