@@ -1140,3 +1140,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:38 qa lô 5 ĐẠT ddc80751 (326 assert giữ); FAIL test_runtime:72 hedge ngoài lô 5 (brain sửa sau M2 VN). Hàng gộp: lô 4 (đang chạy lại brain) → lô 5 → M2 → closing() → M3.
 - 10-25 14:39 brain M2 VN 03c5f671 (V01–V16/C01–C05, 399 JVM) → voice review sau closing; brain → test_runtime.
 - 10-25 14:39 GỘP lô 4 test brain → main 61911ae2: voice 82c9b30e+081b0be0 (lead review). Brain lượt 1 4 FAIL test_runtime ở load ~11; chạy lại load 3,3→3,45: 787 PASS/4skip. 5 bộ còn lại xanh lượt 1 (tests 800, voice 665, app 190, android 150, node 284).
+- 10-25 14:41 po M3 chữ ĐÚNG nhưng SAI E-01 hiển thị (f27bc896) → frontend sửa; báo qa. voice closing() xong 4745fda9+6aec0a76 (6 bộ thường xanh), chờ frontend review.
+- 10-25 14:42 frontend review closing() ĐẠT 7392add9+052f9f36. Hàng gộp: lô 5 (chạy) → closing() → M2+VN (chờ voice) → M3 (chờ E-01 + qa).
+- 10-25 14:45 cron: voice review M2 VN, frontend E-01, qa M3, brain chờ lô 5, po chờ; A06 không nối; cand lô 5 chạy.

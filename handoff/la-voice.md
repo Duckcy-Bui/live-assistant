@@ -482,3 +482,12 @@ Làm thay cho la-brain trên nhánh/worktree la-voice-sqlite-close từ main 62d
 
 ### SQLite checkpoint và quy tắc tải — 2026-10-25T14:36:53+07:00
 Source 4745fda9ef4f346118be7803cab8bfb9b7e1919a. Baseline mới10FAIL/2PASS, focused23PASS7,47s. Đã xong full brain799PASS+3194sub/4SKIP154,57s và app191PASS68,11s, audit[] ở cả hai. Runner6suite THƯỜNG đang voice, sau đó tests/ops/android-tools; session2884. Không CPU hog. Nhận quy tắc mới của lead: lượt có tải chỉ khi uptime load average1phút<4, một agent tại một thời điểm, ghi load đầu/cuối. Không tự mở lượt có tải từ việc SQLite này. Còn hoàn tất6suite, hash/report và báo lead.
+
+
+## SQLite explicit-close — hoàn tất 2026-10-25T14:40:50+07:00
+Nhánh la-voice-sqlite-close từ62d1e604bf96fe3eb63feacbde53e560402e03a2, source4745fda9ef4f346118be7803cab8bfb9b7e1919a; HEAD6aec0a763caac1cd779c64e1b123b48de78c84e7 sạch. Chỉ2readerclosing giữRO/URI/SQL/tiền; fixturelegacy lồngconnđểcommittrướcclose. ToànAST2module còn lạikhớp,71non-testfilekhácbytekhớp. 12regression mới:10FAIL/2PASS baseline→23focusedPASS7,47s (gồm11observe). Sáu suite THƯỜNG trênsourcehash, mỗi bộ1lần: brain799PASS+3194sub/4SKIP154,57s; app191PASS68,11s; voice670PASS/4GPUdeselected138,72s; tests800PASS+81sub37,58s; ops105PASS+27sub0,30s; android-tools150PASS+22sub5,30s. Tất cảexit0/audit[],JUnit0FAIL/ERROR;4skipbrainlịchfake69/Q7/Q8/Q11chưaoptin. Session2884EXIT0, khôngcònjobgiữ. KhôngCPUhog/GPU/key/API/adb. Đãnhậnquytắcload1m<4/mộtagent/ghiđầucuốicholượtcótảisau;khôngtựchạyload.
+Reportserver/brain/reviews/SQLITE-CLOSE-VOICE.md; bằngchứngsqlite-close-voice/ gzipraw+JUnit+sourceaudit+summary+commands;manifestSHA c170ba86496f68728c0117c9c0d5d604c4548eef6a024b885e1c6a13e76508f6,đãreadback. Khônggộp/push;đâyhygieneFD,khôngkếtluậnfixnguyênnhânlockcũ. LệnhtáilậpCPUkhigiao: .venv/bin/python server/brain/reviews/sqlite_close_voice_runner.py /tmp/sqlite-close-new-run (CUDAẩn). Tiếp:reviewM2VN03c5f671củabrain,archive+JVM và ca né riêng;khôngadb/runtime.
+
+
+## Review M2 VN — bắt đầu 2026-10-25T14:41:40+07:00
+Candidate03c5f671fdccfc21e95f3c17420153fb633e55cc sau8d02a0ff; reviewbranchla-voice-review-memory-m2 nềnmain7ce22cbd. Archive/tmp/la-voice-m2-03c5f671-f1fxi3rd. ĐãđọcPO923e0ecf vàfilter/vector/test/reportbrain. Tiếp:chạyPythonv1v2/fullJVMassembletừarchive,probeđộc lậpPOvàbiếnthểné,sourceaudit/hash/report. Khôngsửa productionpeer,khôngadb/API/GPU. BảncũM1reportbbcf475a giữthamkhảoquytắcarchive,khôngdùngruntime.

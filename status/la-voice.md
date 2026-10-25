@@ -595,3 +595,7 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T14:24:59.537343+07:00 XONG lô 4 test brain (làm thay la-brain): source 82c9b30e2be1b58d0a5bda0a420d023fe31342df + report/evidence 081b0be0b2986d1b032d79d6d9670f5b61876e26. Đúng 5 file, 5 watchdog/4 import; toàn AST còn lại khớp, giữ 134+2 assertion, 11 file lô1/2/3 nguyên byte. Brain thường 787 PASS+3194sub/4skip111,98s; tải cùng kết quả152,36s, worker đã reaped. Cây sạch, không sản phẩm/GPU/API/key/adb; chờ QA/lead, chưa gộp.
 
 - 2026-10-25T14:30:06+07:00 — START SQLite explicit-close, làm thay cho la-brain. Nhánh la-voice-sqlite-close từ main 62d1e604bf96fe3eb63feacbde53e560402e03a2; sửa 2 reader RO + fixture legacy theo QA173b98ea, rà root brain non-test, regression close + đủ6suite CPU; không đổi ledger/tiền, khôngGPU/API/adb.
+
+- 2026-10-25T14:40:50+07:00 — DONE SQLite close, làm thay cho la-brain: source4745fda9/report6aec0a76, branchla-voice-sqlite-close sạch.6suite thường brain799+3194sub/4skip,app191,voice670/4GPUdeselected,tests800+81sub,ops105+27sub,androidtools150+22sub PASS; tất cả exit0/audit[].GiữmodeRO/URI,ledger/tiềnkhôngđổi. KhôngCPUhog/GPU/API/adb. Chuyển reviewM2VN03c5f671 theo lead.
+
+- 2026-10-25T14:41:40+07:00 — START review M2VN03c5f671 sau closing6suite hoàn tất; nhánhla-voice-review-memory-m2 nền7ce22cbd, archive/tmp/la-voice-m2-03c5f671-f1fxi3rd. Đọc PO923e0ecf,đốichiếuV01–V16/C01–C05/v1v2+ca né độc lập; fullJVM/buildoffline,khôngadb/API/GPU.
