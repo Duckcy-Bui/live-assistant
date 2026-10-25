@@ -505,6 +505,26 @@ Theo giao việc lead/frontend **25/10**, nền main `4370f9c9`. Chỉ thêm ghi
 
 **Cờ tắt và lỗi:** khóa Tạo ghi chú, mở xác nhận và ghi khi cờ tổng/hồ sơ tắt; kiểm lại lúc xác nhận lưu, không tự bật cờ hoặc lách bằng phiên/kho mới. Vẫn cho xem/xóa ghi chú đã có theo 6.7. Không dùng thông báo đầy kho khi thực ra đọc lỗi/chưa đọc xong. Nội dung không hợp lệ/không được phép lưu dùng đúng câu 6.7.2, không echo nội dung hay exception; không hứa bộ lọc nhận ra mọi bí mật. Đồng hồ lùi xử lý theo L-66, không tự khóa tạo chỉ vì giờ hệ thống lùi.
 
+### 6.9. Ghi chú không hiển thị được — chỉ cho xóa
+
+Theo giao việc lead/frontend **25/10**, nền main `a97beb49`. Áp dụng khi kho trả một mục chỉ có metadata `id/profileId`, không cho đọc nội dung; không tự đọc thêm title/content/scope/session/ngày để dựng hàng. Chỉ chốt câu chữ, chưa xác nhận mã kho/UI hoặc A06. Không tóm tắt, gửi model, khôi phục nội dung hay tự bật nhớ.
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nhãn hàng, không cần phân biệt nhiều mục | Ghi chú không hiển thị được |
+| Nhiều hàng cần phân biệt | Ghi chú không hiển thị được (mục {n}) |
+| Mô tả một câu | Không thể hiển thị nội dung ghi chú này; bạn vẫn có thể xóa ghi chú. |
+| Hành động duy nhất trên hàng | Xóa ghi chú |
+| Xóa toàn hồ sơ, có số lượng xác nhận và ít nhất một mục không hiển thị được | Trong số này có {u} ghi chú không hiển thị được. |
+
+**Đánh số và nội dung:** `{n}` là số thứ tự hiển thị từ **1**, theo danh sách hiện tại; không lấy từ ID, tên tệp, ngày hoặc nội dung, không coi là định danh bền qua lần tải lại. Chỉ dùng một trong hai biến thể nhãn, không thêm `{n}` vào câu mô tả. Không lộ nội dung hoặc lý do chặn chi tiết trong tiêu đề, thông báo, log hay nhãn trợ năng; không hiện “bí mật”, “OTP”, “unsafe” hoặc trích đoạn của bản bị chặn. Không có Xem/Sửa trên hàng này; không dùng Tự ghi, nguồn thông tin, phiên hoặc Hết hạn khi metadata không có dữ liệu đó.
+
+**Xóa hai bước:** dùng nguyên văn **6.7.4**: bấm **Xóa ghi chú** mở một hộp **Xóa ghi chú này?**, nội dung **“Xóa ghi chú này khỏi hồ sơ {tên hồ sơ} trên điện thoại?”**, nút **Xác nhận xóa / Hủy**. Không cần title hoặc nội dung để xác nhận. Controller vẫn phải ràng buộc đúng mục/hồ sơ/trạng thái; số thứ tự trên hàng không thay ID nội bộ. Giữ câu phạm vi xóa, thành công/lỗi/chưa rõ kết quả/xác nhận hết hiệu lực đã chốt; chỉ báo đã xóa sau xác minh. Cờ tổng/hồ sơ tắt vẫn cho xóa mục cũ, không mở quyền sửa/đọc nội dung.
+
+**Xóa toàn hồ sơ:** `{n}` trong nội dung xác nhận ở 6.7.4 là **tổng số mục đã được kho xác nhận thuộc tập xóa**, gồm cả mục không hiển thị được; `{u}` là số mục loại này trong cùng tập. Thêm câu “Trong số này…” ngay sau nội dung xác nhận, không đổi câu chính. Không chỉ đếm mục có nội dung đọc được, không bỏ các mục này khỏi thao tác xóa toàn bộ. Thiếu số lượng/trạng thái hoặc đọc kho lỗi thì không bịa số/điền 0, không hiện lời xác nhận xóa hết dựa trên tập chưa kiểm. Đây là yêu cầu cho kho/controller, chưa phải bằng chứng đã hỗ trợ.
+
+**Phân biệt với lỗi đọc:** nhãn ở đây chỉ dùng cho mục metadata được kho trả về rõ ràng. Lỗi đọc danh sách/bản ghi vẫn dùng câu lỗi 6.7.1, không biến lỗi thành “Chưa có ghi chú” hoặc tự tạo một hàng không hiển thị được. Xóa lỗi có thể đã thực hiện một phần: giữ thông báo chưa xác nhận theo 6.7.4 và đọc lại, không tự thử lại hoặc khẳng định mọi mục đã mất.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
