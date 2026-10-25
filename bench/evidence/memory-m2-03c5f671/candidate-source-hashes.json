@@ -1,0 +1,23 @@
+{
+  "android/app/src/main/java/vn/live/assistant/brain/memory/SUMMARY-FILTER.md": "e56466bf419bdd0b6f70b588cb01e5b2062b2bd821ca2c9107c3efaacdf055d0",
+  "android/app/src/main/java/vn/live/assistant/brain/memory/SummarySourceFilter.kt": "dee525deef1eb06ea60902db8044b7e154f86535da7eada5f21c03adc7ca82ad",
+  "android/app/src/test/java/vn/live/assistant/brain/memory/SummarySourceFilterTest.kt": "f37d0385504ed5401d510cf03c2198c4f2e3e7afd6508ebd573680c828bda639",
+  "android/app/src/test/java/vn/live/assistant/brain/memory/SummarySourceVnTest.kt": "5a6b3025dc0a0231ece3daa0e47054a9f8f9dcf545907e1225ee0d7754a1c537",
+  "android/app/src/test/resources/brain/memory-source-v2.json": "bd5606792c72aa79e0a8feb3d49a349a397b68e522c7ffb1c447dc2eff82081c",
+  "android/tools/memory_source_vectors_v2.py": "6760aa9a2de72b1a3a30d2d6a4435600094ac3ba73e85ef9f377abd45931f55d",
+  "android/tools/test_memory_source_vectors_v2.py": "4843f52bfb21b1074b51293e9b402be4dfdaf287f9ac192354ff75550f568627",
+  "server/brain/reviews/ANDROID-MEMORY-M2-VN.md": "4fc34f8097fe24e4776bb05ee317823eb0ab64a2d01893d4f59ebe0bb28b400f",
+  "server/brain/reviews/android-memory-m2-vn-evidence/TEST-vn.live.assistant.brain.memory.SummarySourceFilterTest.xml.gz": "f450b6a64c100c1563823c19067857986b339d1d7487ec952fa3c421a0a614cf",
+  "server/brain/reviews/android-memory-m2-vn-evidence/TEST-vn.live.assistant.brain.memory.SummarySourceVnTest.xml.gz": "c2f312716a55d3a0f17f27d7cacebf9e48a10cc5eb824bffe1f5418992f4b276",
+  "server/brain/reviews/android-memory-m2-vn-evidence/before.log.gz": "83a77c2c9c57919cafd0957cac1c4b192d10816facb9fb71fc4936c4630bb0ad",
+  "server/brain/reviews/android-memory-m2-vn-evidence/before.xml.gz": "780bf0e550773f9c7f2e2f21ff4b1a0d365c2231408dee1f2c208d9ba3e9c2af",
+  "server/brain/reviews/android-memory-m2-vn-evidence/final.log.gz": "6caf1585b0270affca57fabe6affb563dde5da9541b346ee601929437420a02f",
+  "server/brain/reviews/android-memory-m2-vn-evidence/manifest.json": "e273e612967f97391ddc188aeb4ae558e60a1e88d2c71d2c32dbbad1e10a5bb3",
+  "server/brain/reviews/android-memory-m2-vn-evidence/python-final.log.gz": "f9d7e238dbdf02ae1b77a6fd105395716aedbf2f7d58bbfee6135268de203779",
+  "server/brain/reviews/android-memory-m2-vn-evidence/summary.json": "7d614296e053c81672de047254c0a3259d4e7eefd5798557924993c11e3c6e9f",
+  "android/app/src/test/resources/brain/memory-source-v1.json": "dc76780bf3a643aee928919e0aa66fa00a00a373bce9ee8d3c537d3304fca137",
+  "android/tools/memory_source_vectors.py": "8f155f23198f87eda505909e0965b0ab1a4b9c273191db5317d724b4ceaf9418",
+  "server/brain/memory_schema.py": "95637192113fdb6ad7820c71d3fa2026057326ee7ea41e6acf6d161013042b26",
+  "server/brain/memory.py": "788d76baf2e8d584c2ac61695f8c07ded889b370f5aea71206ebec184ddb42b0",
+  "server/brain/memory_policy.py": "dde31cfcde218ec56917b6c14dcd7824750551c844766048dc4fa846dfd81a21"
+}

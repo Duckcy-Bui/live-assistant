@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "tests": 399,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gradle_exit": 0,
+  "gradle_reported_seconds": 25,
+  "apk_sha256": "a05dd11bd2ee7c3895cbc33ff3b690177b982ca0f986f811188251b3f603da9a",
+  "test_vectors_packaged": false,
+  "candidate": "03c5f671fdccfc21e95f3c17420153fb633e55cc",
+  "archive": "/tmp/la-voice-m2-03c5f671-f1fxi3rd"
+}

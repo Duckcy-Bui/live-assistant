@@ -1,0 +1,13 @@
+{
+  "tests": 7,
+  "passed": 6,
+  "failed": 1,
+  "errors": 0,
+  "gradle_seconds": 11,
+  "po_variants": 90,
+  "own_blocked_variants": 80,
+  "safe_variants": 42,
+  "po_whitespace_splits": 96,
+  "candidate_files_unchanged": 21,
+  "new_probe_sources_only": true
+}

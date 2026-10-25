@@ -1,0 +1,37 @@
+{
+  "candidate": "03c5f671fdccfc21e95f3c17420153fb633e55cc",
+  "at": "2026-10-25T14:49:57+07:00",
+  "archive": "/tmp/la-voice-m2-03c5f671-f1fxi3rd",
+  "env": {
+    "ANDROID_HOME": "/home/duckcy/Android/Sdk",
+    "JAVA_HOME": "/home/duckcy/Android/jdk-21",
+    "CUDA_VISIBLE_DEVICES": "",
+    "VOICE_M2_EVIDENCE": "/home/duckcy/work/live-assistant/.worktrees/la-voice-review-memory-m2/bench/evidence/memory-m2-03c5f671"
+  },
+  "full_command": [
+    "/tmp/la-voice-m2-03c5f671-f1fxi3rd/android/gradlew",
+    "-p",
+    "/tmp/la-voice-m2-03c5f671-f1fxi3rd/android",
+    "--offline",
+    "--no-daemon",
+    "testDebugUnitTest",
+    "assembleDebug",
+    "--console=plain"
+  ],
+  "full_exit": 0,
+  "probe_command": [
+    "/tmp/la-voice-m2-03c5f671-f1fxi3rd/android/gradlew",
+    "-p",
+    "/tmp/la-voice-m2-03c5f671-f1fxi3rd/android",
+    "--offline",
+    "--no-daemon",
+    "testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.brain.memory.VoiceMemoryM2ReviewTest",
+    "--console=plain"
+  ],
+  "probe_exit": 1,
+  "full_junit_captured_before_probe": true,
+  "cpu_hog": false,
+  "runtime_android": false
+}

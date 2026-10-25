@@ -1,0 +1,94 @@
+[
+  {
+    "id": "E01",
+    "python": {
+      "id": "E01",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "kotlin": {
+      "id": "E01",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "equal": true
+  },
+  {
+    "id": "E02",
+    "python": {
+      "id": "E02",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "kotlin": {
+      "id": "E02",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "equal": true
+  },
+  {
+    "id": "E03",
+    "python": {
+      "id": "E03",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "kotlin": {
+      "id": "E03",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "equal": true
+  },
+  {
+    "id": "E04",
+    "python": {
+      "id": "E04",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "kotlin": {
+      "id": "E04",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "equal": true
+  },
+  {
+    "id": "E05",
+    "python": {
+      "id": "E05",
+      "can_send": false,
+      "sendable_present": false,
+      "whole_mask": true,
+      "reasons": [
+        "CREDENTIAL"
+      ]
+    },
+    "kotlin": {
+      "id": "E05",
+      "can_send": true,
+      "sendable_present": true,
+      "whole_mask": false,
+      "reasons": []
+    },
+    "equal": false
+  }
+]
