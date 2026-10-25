@@ -1079,3 +1079,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:04 giao brain T6.5c lát 1: kho nhớ Android (CRUD/30 ngày/20 bản), cờ tắt, không model/tiền.
 - 10-25 13:05 po rà T6.5c 73482fc1 + câu hỏi owner AM1–4 (70a0783a, gửi sau). Lead chốt đồng hồ M1: effective_now=max(now,last_seen_at), không chặn đọc/lưu khi giờ lùi.
 - 10-25 13:06 cron: la-* chạy, không chặn; A06 không nối; cand T5.84c brain đang chạy.
+- 10-25 13:07 po trang câu hỏi gom 56131a56 (Q10/Q11/Q12/AM1–4) — lead duyệt, gửi owner.
+- 10-25 13:07 voice Q12 prep f160ec87: patch 5000→3000 riêng (không bật), 5 CPU PASS. Chờ owner Q12; QA review sau.
+- 10-25 13:08 GỘP T5.84c → main 0d94c994: brain 141c9212 + frontend review 9ab12ccd; brain suite: 786 PASS + 1 FAIL test_runner_t570::test_real_speech_hook_exact_delta_and_cut. LỖI LEAD: lệnh gộp chạy không chờ kết quả test. FAIL có sẵn từ T5.84 (3a783ec7, wait_helpers import top-level, brain test import voice test) — lead chỉ chạy voice suite khi gộp T5.84. Main đỏ 1 test; giao voice sửa gấp.

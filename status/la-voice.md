@@ -543,3 +543,5 @@
 - 2026-10-25T12:58:46.069392+07:00 — XONG bổ sung đúng3dòng nội dung Android/PC vào report T5.85: 7a440314e2592cab481ba55a20bfd341d966995d (con847fdcbf), chỉ report+SHA manifest. Main7e02e22f xác nhận Android local3500ms từ kết quả đoạn cuối + recognizer endpoint; cápPC5000ms. Không đổi code/test/runtime; giữ L17, không ArmS. Cây sạch, báo lead và nghỉ chờ.
 
 - 2026-10-25T13:03:12.418876+07:00 BẮT ĐẦU Q12 PREP: nhánh la-voice-q12-3s-prep từ main 7e02e22f; patch endpoint 3000ms + test CPU countdown/turn_final; config thật 5000ms, owner chưa chọn, KHÔNG bật; không Android/history/adb/GPU/API.
+
+- 2026-10-25T13:07:42.933386+07:00 XONG Q12 PREP f160ec87c5293b44e856bb1039f8041ae152e721 (la-voice-q12-3s-prep, base main7e02e22f): patch riêng một dòng config5000→3000, config thật/default vẫn5000; 5CPU PASS0,16s gồm VoiceBridge→UI countdown, resume/final/key; Android chỉ liệt kê. Owner chưa trả lời/KHÔNG bật; không GPU/model/API/key/adb/listener. SHAmanifest81dc46a0…; cây sạch, chờ lead.

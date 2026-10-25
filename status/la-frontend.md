@@ -420,3 +420,5 @@
 - 2026-10-25T12:57:14+07:00 — T5.84c review:218assert/Policy AST giữ nguyên; mainmới daa0 + candidate4e548032; thường787PASS+3194sub/4skip. LượtCPUđầu1FAIL guard sourcepin vì tôi sửa probe khi suite chạy; candidate3filekhôngđổi, đang giữ source cố định/rerun. T5.84b QA P2 chưaĐẠT, sẽ sửa checkpoint TTL sau review theo lead; probeQA8f83b77.
 
 - 2026-10-25T13:06:02+07:00 XONG review T5.84c: ĐẠT 9ab12ccd; 218assert +787PASS/3194sub/4skip cả thường và tải,4probe/audit[]. Bắt đầu sửa P2 TTL T5.84b trên la-test-app-waits.
+
+- 2026-10-25T13:08:33+07:00 T5.84b P2 TTL sửa eae3b397+e73f9ba7;8focusedPASS,probe QA8f83b77 bắt mutation0,500020s<TTL1s/probe1PASS/audit[]. Đang full2thường+1tải, chưa chốt.
