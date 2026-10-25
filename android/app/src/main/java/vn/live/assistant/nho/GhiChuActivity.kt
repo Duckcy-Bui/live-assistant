@@ -11,9 +11,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -142,28 +151,31 @@ private fun ManNho(activity: GhiChuActivity) {
     DisposableEffect(model) { onDispose { model?.controller?.huyXoa(); model?.tao?.huy() } }
     val m = model
     val ten = m?.profiles?.firstOrNull { it.id == profile }?.ten ?: profile
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(CauNho.TIEU_DE, style = MaterialTheme.typography.headlineSmall)
+    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().semantics { isTraversalGroup = true }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(CauNho.TIEU_DE, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Text(CauNho.PHAM_VI)
         Text(CauNho.HAN)
         if (m != null) {
             if (!masterNow) Text(CauNho.CHUA_MO)
-            for (p in m.profiles) OutlinedButton(enabled = !busy && p.id != profile, onClick = {
+            for (p in m.profiles) OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && p.id != profile, onClick = {
                 boChon(); docDanhSach = docDanhSach.batDau(p.id); profile = p.id; message = null
                 chay { tai(p.id) }
             }) { Text(p.ten) }
-            Text(CauNho.hoSo(ten), style = MaterialTheme.typography.titleLarge)
+            Text(CauNho.hoSo(ten), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             listing?.let { rows ->
-                Row {
-                    Text(CauNho.bat(ten), Modifier.weight(1f))
-                    Switch(checked = rows.state.enabled, enabled = !busy && (masterNow || rows.state.enabled), onCheckedChange = { value ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                    value = rows.state.enabled, enabled = !busy && (masterNow || rows.state.enabled), role = Role.Switch,
+                    onValueChange = { value ->
                         boChon(); message = null
                         chay {
                             withContext(Dispatchers.IO) { m.controller.batHoSo(profile, value, rows.state.epoch) }
                             if (!value) message = CauNho.tat(ten)
                             tai(profile)
                         }
-                    })
+                    }), verticalAlignment = Alignment.CenterVertically) {
+                    Text(CauNho.bat(ten), Modifier.weight(1f))
+                    Switch(checked = rows.state.enabled, enabled = !busy && (masterNow || rows.state.enabled),
+                        onCheckedChange = null, modifier = Modifier.clearAndSetSemantics {})
                 }
                 if (banMoi != null) {
                     Text(CauTaoGhiChu.TIEU_DE)
@@ -197,10 +209,10 @@ private fun ManNho(activity: GhiChuActivity) {
                             val read = withContext(Dispatchers.IO) { m.controller.xem(profile, n.id) }
                             selected = read; draft = read.note.content; edit = false; message = null
                         }
-                    }, modifier = Modifier.fillMaxWidth()) {
+                    }, modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
                         Column { Text(n.content.title); Text(han(n.expiresAt)) }
                     }
-                    OutlinedButton(enabled = !busy && rows.notes.isNotEmpty(), onClick = {
+                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && rows.notes.isNotEmpty(), onClick = {
                         all = true; token = m.controller.buocHai(m.controller.batDauXoa(profile, rows))
                     }) { Text(CauNho.XOA_HET) }
                 } else selected?.let { read ->
@@ -208,7 +220,7 @@ private fun ManNho(activity: GhiChuActivity) {
                     if (edit) {
                         Text(CauNho.NHAP)
                         SuaGhiChu(draft!!, !busy, tuGhi = read.note.scope.kind == "manual") { draft = it }
-                        Button(enabled = !busy, onClick = {
+                        Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
                             chay(CauNho.DANG_LUU) {
                                 withContext(Dispatchers.IO) { m.controller.luu(read, BanSuaGhiChu.noiDung(draft!!)) }
                                 boChon(); message = CauNho.daLuu(ten); tai(profile)
@@ -217,21 +229,21 @@ private fun ManNho(activity: GhiChuActivity) {
                     } else {
                         XemGhiChu(read.note.content, read.note.scope.kind == "manual")
                         if (masterNow && !read.state.enabled) Text(CauNho.khoaHoSo(ten))
-                        Button(enabled = !busy && masterNow && read.state.enabled, onClick = { draft = BanSuaGhiChu.mo(read.note.content); edit = true }) { Text(CauNho.SUA) }
+                        Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && read.state.enabled, onClick = { draft = BanSuaGhiChu.mo(read.note.content); edit = true }) { Text(CauNho.SUA) }
                     }
-                    OutlinedButton(enabled = !busy, onClick = {
+                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
                         // get() có thể đã dọn hạn/tăng epoch: dùng đúng snapshot của bản chi tiết vừa đọc.
                         val snapshot = NoteListing(read.state, listOf(read.note), read.clockRollback)
                         all = false; token = m.controller.buocHai(m.controller.batDauXoa(profile, snapshot, read.note.id))
                     }) { Text(CauNho.XOA) }
-                    OutlinedButton(enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(if (edit) CauCaiDat.HUY else CauNho.QUAY_LAI) }
+                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = { boChon(); chay { tai(profile) } }) { Text(if (edit) CauCaiDat.HUY else CauNho.QUAY_LAI) }
                 }
             }
-            OutlinedButton(enabled = !busy, onClick = { boChon(); message = null; chay { tai(profile) } }) { Text(CauNho.THU_LAI) }
+            OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = { boChon(); message = null; chay { tai(profile) } }) { Text(CauNho.THU_LAI) }
         }
-        message?.let { Text(it) }
-        if (busy) { Text(operation); CircularProgressIndicator() }
-        OutlinedButton(onClick = { activity.finish() }) { Text(CauCaiDat.DONG) }
+        message?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        if (busy) { Text(operation, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }); CircularProgressIndicator(modifier = Modifier.clearAndSetSemantics {}) }
+        OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { activity.finish() }) { Text(CauCaiDat.DONG) }
     }
     if (xacNhanLuu != null) AlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
@@ -258,8 +270,8 @@ private fun ManNho(activity: GhiChuActivity) {
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { m?.controller?.huyXoa(); token = null },
         title = { Text(CauNho.tieuDeXoa(all)) },
-        text = { Column { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)); Text(CauNho.PHAM_VI_XOA) } },
-        confirmButton = { TextButton(enabled = !busy, onClick = {
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)); Text(CauNho.PHAM_VI_XOA) } },
+        confirmButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {
             val confirmed = token!!; token = null
             chay(CauNho.DANG_XOA) {
                 try {
@@ -274,7 +286,7 @@ private fun ManNho(activity: GhiChuActivity) {
                 } catch (_: Exception) { boChon(); message = CauNho.CHUA_XOA }
             }
         }) { Text(CauNho.XAC_NHAN) } },
-        dismissButton = { TextButton(onClick = { m?.controller?.huyXoa(); token = null }) { Text(CauCaiDat.HUY) } },
+        dismissButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.controller?.huyXoa(); token = null }) { Text(CauCaiDat.HUY) } },
     )
 }
 
@@ -287,19 +299,19 @@ private fun han(seconds: Long): String = CauNho.hetHan(DateTimeFormatter.ofPatte
     fields.forEachIndexed { i, value -> Text("${CauNho.nhan[i]}: ${value.ifBlank { CauNho.CHUA_GHI }}") }
 }
 @Composable private fun SuaGhiChu(c: NoteContent, enabled: Boolean, tuGhi: Boolean = false, change: (NoteContent) -> Unit) {
-    OutlinedTextField(c.title, { change(c.copy(title = it)) }, label = { Text(CauNho.nhan[0]) }, enabled = enabled)
-    OutlinedTextField(c.goal, { change(c.copy(goal = it)) }, label = { Text(CauNho.nhan[1]) }, enabled = enabled)
+    OutlinedTextField(c.title, { change(c.copy(title = it)) }, label = { Text(CauNho.nhan[0]) }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
+    OutlinedTextField(c.goal, { change(c.copy(goal = it)) }, label = { Text(CauNho.nhan[1]) }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
     // Giữ nguồn từng mục đã lưu, không đổi lời trợ lý thành việc người dùng đã làm.
     for (i in c.done.indices) OutlinedTextField(c.done[i].text, { text ->
         change(c.copy(done = c.done.mapIndexed { j, d -> if (i == j) d.copy(text = text) else d }))
-    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${CauNho.NGUON}: ${nguonMuc(c.done[i].source, tuGhi)})") }, enabled = enabled)
+    }, label = { Text("${CauNho.nhan[2]} ${i + 1} (${CauNho.NGUON}: ${nguonMuc(c.done[i].source, tuGhi)})") }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
     for (i in c.pending.indices) OutlinedTextField(c.pending[i], { text ->
         change(c.copy(pending = c.pending.mapIndexed { j, s -> if (i == j) text else s }))
-    }, label = { Text("${CauNho.nhan[3]} ${i + 1}") }, enabled = enabled)
-    OutlinedTextField(c.nextStep, { change(c.copy(nextStep = it)) }, label = { Text(CauNho.nhan[4]) }, enabled = enabled)
+    }, label = { Text("${CauNho.nhan[3]} ${i + 1}") }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
+    OutlinedTextField(c.nextStep, { change(c.copy(nextStep = it)) }, label = { Text(CauNho.nhan[4]) }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
     for (i in c.uncertain.indices) OutlinedTextField(c.uncertain[i], { text ->
         change(c.copy(uncertain = c.uncertain.mapIndexed { j, s -> if (i == j) text else s }))
-    }, label = { Text("${CauNho.nhan[5]} ${i + 1}") }, enabled = enabled)
+    }, label = { Text("${CauNho.nhan[5]} ${i + 1}") }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
 }
 
 private fun nguonMuc(source: String, tuGhi: Boolean) = if (tuGhi && source == "user_reported") CauTaoGhiChu.TU_GHI else CauNho.nguon(source)
