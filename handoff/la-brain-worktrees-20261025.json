@@ -1,0 +1,673 @@
+{
+  "scope": "Tên worktree la-brain*, chỉ trạng thái Git; không đọc nội dung private/âm/key, không phân loại ancestry thành chưa ghép vì lead cherry-pick",
+  "main_at_check": "9af1c41570d7776cd0ad93aa86024cb1a3f5f621",
+  "worktrees": [
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
+      "branch": "refs/heads/la-brain-android-a3",
+      "head": "ab1702cfe1dc3fa049ba467b6f709f62873cb682",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t570-live/",
+        "server/brain/t5.70-preflight.json"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-reconcile",
+      "branch": "refs/heads/la-brain-a3-reconcile",
+      "head": "554d9ce035ad92b61df1d2af75f0a3c9854627c3",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-a3-reconcile/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-run-budget",
+      "branch": "refs/heads/la-brain-a3-run-budget",
+      "head": "87b26db6a6e872334665c1d43327d0dc6aa87765",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-run/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-a3-sqlite-instrumentation",
+      "branch": "refs/heads/la-brain-a3-sqlite-instrumentation",
+      "head": "f81886e5a997241f19a72e87b29807872d7c5d17",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-sqlite/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-a4-reconcile-params",
+      "branch": "refs/heads/la-brain-a4-reconcile-params",
+      "head": "1bceb064610c7d01d92ff798a808806b0ae32984",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-a4-params/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-history",
+      "branch": "refs/heads/la-brain-android-history",
+      "head": "e7f8ecfed701a861487075f000eb3203ee82fc1e",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-memory-filter",
+      "branch": "refs/heads/la-brain-android-memory-filter",
+      "head": "9cacf0e1c3498c223fad1019cf29a9b47adb0ec6",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-memory-retention",
+      "branch": "refs/heads/la-brain-android-memory-retention",
+      "head": "15d710d1377319beddafb5ee263585be626c54d4",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-memory-store",
+      "branch": "refs/heads/la-brain-android-memory-store",
+      "head": "b3a20b62ebad288a7ffd10bcec1fa7d0176e296c",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-observe-core",
+      "branch": "refs/heads/la-brain-android-observe-core",
+      "head": "8c91807ae5ea57477de4344abc48bcf319057fc7",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-observe-options",
+      "branch": "refs/heads/la-brain-android-observe-options",
+      "head": "7f1d0c7efeba6f97b067bc3f628723e5f5f0122d",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-observe-plan",
+      "branch": "refs/heads/la-brain-android-observe-plan",
+      "head": "7053acfacb51699b126fb45c842a6bef3231d0e8",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-android-observe-source",
+      "branch": "refs/heads/la-brain-android-observe-source",
+      "head": "df53f60fb00d0eb1fbb329d93ba458a0630f7532",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-cand-t5.47",
+      "branch": "refs/heads/la-brain-cand-t5.47",
+      "head": "308fefbebc1ff7cb05cd06e76317a6382fc80db0",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-drain-a3-race",
+      "branch": "refs/heads/la-brain-drain-a3-race",
+      "head": "df51d2d7b64073037d9671aab2b6e6d882d899f0",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-drain/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-http-phase-telemetry",
+      "branch": "refs/heads/la-brain-http-phase-telemetry",
+      "head": "a517c92c1591aebfcb5483c0bc2d0c80ccaaf36c",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans",
+      "branch": "refs/heads/la-brain-l63-runner",
+      "head": "97313c985d81f66254e6355eb69164a79ca18b54",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-frame-hint/",
+        ".review-l63-collected.txt",
+        ".review-l63-runner/",
+        ".review-late-header/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-memory-evasion",
+      "branch": "refs/heads/la-brain-memory-evasion",
+      "head": "b96289a74a2085ce0b809dadb98aee882b8163f1",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-no-header-audit",
+      "branch": "refs/heads/la-brain-q11-no-header-audit",
+      "head": "65854e5131086b3b1326459fc664d181978def70",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-plan-0c1082a9",
+      "branch": "DETACHED",
+      "head": "0c1082a96da92ad37866a5383986ba7e70e4d055",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-recheck-63b4908b",
+      "branch": "DETACHED",
+      "head": "63b4908b65a55f9af6d8feb44f13787617413daa",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-q11-binding/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-run5-report",
+      "branch": "refs/heads/la-brain-q11-run5-report",
+      "head": "29ca5aec3db0ba9f395404b2c8a73c9613761d61",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q11-transport-probe",
+      "branch": "refs/heads/la-brain-q11-transport-probe",
+      "head": "32960de4ecf86bcecd38ced9512f10510782f480",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q7-report",
+      "branch": "refs/heads/la-brain-q7-report",
+      "head": "d50f1ca4faad01219c564957d3b9a56f04f0629f",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-q8-report",
+      "branch": "refs/heads/la-brain-q8-report",
+      "head": "8a8a80c5dd0698b404dbd558016fb6a7a54e1aaa",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-a3-key",
+      "branch": "refs/heads/la-brain-review-a3-key",
+      "head": "dba8deca6eb9777691f9c7c0d3a0b4b93abe5bde",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-a3-sua",
+      "branch": "refs/heads/la-brain-review-a3-sua",
+      "head": "c489de43aff4d7fa966295b6aac35a5bb9a35adb",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-a3-jvm.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-cap-audio",
+      "branch": "refs/heads/la-brain-review-cap-audio",
+      "head": "23868e308afb9ac4471eba123bb4d09fd6242db4",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-q6-audit.py",
+        ".review-q6-fixed-audit.py"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-db223b3",
+      "branch": "refs/heads/la-brain-t530-master-tests",
+      "head": "fbcfd745ea2c80965018fc1c324996e036957f40",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-brain-db223b3/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-ee7241e",
+      "branch": "DETACHED",
+      "head": "ee7241eae11e2bea0a70a09654b2d5d6368f8df8",
+      "tracked_changes": [
+        " M android/app/src/test/java/vn/live/assistant/brain/StreamLifecycleRegressionTest.kt"
+      ],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-r8-fixed",
+      "branch": "refs/heads/la-brain-review-r8-fixed",
+      "head": "dc4317c9c75caa2cdc7296a81247c568f4b96ff6",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-r8-fixed/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-r8-inventory",
+      "branch": "refs/heads/la-brain-review-r8-inventory",
+      "head": "743c33bbccabc3647a464058fd0c73a4357288b1",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-r8/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-bind-fixed",
+      "branch": "refs/heads/la-brain-review-stt-bind-fixed",
+      "head": "d9cb143f805960a5d1b54344fb72cbeb97802b0a",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-stt-bind/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-hint-fixed",
+      "branch": "refs/heads/la-brain-review-stt-hint-fixed",
+      "head": "9185da6ecb24935060679d5ed071ef5dc80c9eb7",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-hook",
+      "branch": "refs/heads/la-brain-review-stt-hook",
+      "head": "dd0aae3ab40508318cec544024cf3e2fd814958b",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-stt-hook/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-hook-p1",
+      "branch": "refs/heads/la-brain-review-stt-hook-p1",
+      "head": "01daab0686a67b3b4976577f28cb17d90768802b",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-stt-hook-p1/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-lock",
+      "branch": "refs/heads/la-brain-review-stt-lock",
+      "head": "b14edca4d62923c4649d62193ae411ba92245055",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-stt-lock-final.txt",
+        ".review-stt-lock.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-stt-lock-fixed",
+      "branch": "refs/heads/la-brain-review-stt-lock-fixed",
+      "head": "3b27261f706aa909b95d0161329c102f090af98a",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-stt-lock-fixed.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t570-price-paths",
+      "branch": "refs/heads/la-brain-review-t570-price-paths",
+      "head": "b75796c1d103834257bf611fa85d2f68a6ecf24e",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t570-price-paths-audit.json"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t570-readiness",
+      "branch": "refs/heads/la-brain-review-t570-readiness",
+      "head": "fc0e9162549e48edbf040a968703b81999afa1ae",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-readiness-cpu.json"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t592",
+      "branch": "DETACHED",
+      "head": "3845652938e0ab5c1b98270fb6cc5ab26357c61c",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t593",
+      "branch": "DETACHED",
+      "head": "dc3a237b1dfc68203854241b987201f4e72f8a2c",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t593-app",
+      "branch": "DETACHED",
+      "head": "2fd0b6e613bab99bb732aef9619be472b8599c7d",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-t65b",
+      "branch": "refs/heads/la-brain-review-t65b",
+      "head": "df92c3094f8248d8194a127553d478710c8ae0d1",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-usb-stt",
+      "branch": "refs/heads/la-brain-review-usb-stt",
+      "head": "10f92bb9395cb211e0127198e1d7673b8314d150",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-usb/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-usb-stt-fixed",
+      "branch": "refs/heads/la-brain-review-usb-stt-fixed",
+      "head": "2c646675c205038cea511d175af63978dbf39108",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-usb-fixed/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-w19",
+      "branch": "refs/heads/la-brain-review-w19",
+      "head": "2f0926a552a634187eb9f394af35c19f94f9e629",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-waits-lot1",
+      "branch": "refs/heads/la-brain-review-waits-lot1",
+      "head": "55c32d3c150d7593321bb9383efed988c3b15641",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-ws-handshake",
+      "branch": "refs/heads/la-brain-review-ws-handshake",
+      "head": "d476d386cd2f20e0c05698ff6d1c0bf9932ce643",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-review-ws-handshake-fixed",
+      "branch": "refs/heads/la-brain-review-ws-handshake-fixed",
+      "head": "32048bca1ac17578f6ce21895e2ebad60359cd57",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-runtime-timers",
+      "branch": "refs/heads/la-brain-runtime-timers",
+      "head": "0d42ef3ec1176c7d9492eeed4019d8f28fc604e3",
+      "tracked_changes": [
+        " M server/brain/test_runtime.py"
+      ],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-runtime-timers-main",
+      "branch": "refs/heads/la-brain-runtime-timers-main",
+      "head": "dd724e3f79b5759e48dfd912b54f819f0a6e9cd1",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-stt-reviews-main",
+      "branch": "refs/heads/la-brain-stt-reviews-main",
+      "head": "a193fd513e314a49817bc8f62274e2e68bfeb97a",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-blocked-pricing",
+      "branch": "refs/heads/la-brain-t540-blocked-pricing",
+      "head": "6b41c96314e2612d2afea01d6dde694325d62247",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-enable-cli",
+      "branch": "refs/heads/la-brain-t540-enable-cli",
+      "head": "cd5db7b904283f8a371e3ed3d35a1bb06711cbf5",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t540-enable-audit.py"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-go-price-doc",
+      "branch": "refs/heads/la-brain-t540-go-price-doc",
+      "head": "1f4f2409cb15028b175c5f9a582bfcc379de4a75",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-price-pin",
+      "branch": "refs/heads/la-brain-t540-price-pin",
+      "head": "e5d893248ccb32bec0f69a2411cf4921de1948e5",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-price-audit.py",
+        ".review-price-focused.txt",
+        ".review-price-test.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-probe-guard",
+      "branch": "refs/heads/la-brain-t540-go-request",
+      "head": "cf52f159885f6cd49c8eedfaedf42014c3356a3e",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t540-approval-first.txt",
+        ".review-t540-approval-second.txt",
+        ".review-t540-audit.py",
+        ".review-t540-go-final.txt",
+        ".review-t540-go-final2.txt",
+        ".review-t540-go-final3.txt",
+        ".review-t540-go-first.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-run-20261025",
+      "branch": "refs/heads/la-brain-t540-run-20261025",
+      "head": "92bf947d31296ad2de60ec0b97d846b5c0cb50fa",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-run-paths",
+      "branch": "refs/heads/la-brain-t540-run-paths",
+      "head": "243d6b8df1a7a5ac1a9eeed9dca00f3c25c7ddf3",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t540-semantic-audit-result.json"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-runbook",
+      "branch": "refs/heads/la-brain-t540-runbook",
+      "head": "ce929d9e979eea41f92c20b4f8ca596b288493c9",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t540-semantic-pricing",
+      "branch": "refs/heads/la-brain-t540-semantic-pricing",
+      "head": "655140ce66e4b684170f44ebf5d669288799558d",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t540-semantic-audit-result.json",
+        ".review-t540-semantic-audit.py"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t568-report",
+      "branch": "refs/heads/la-brain-t568-report",
+      "head": "0073fa1ea3159b50b9a74e08740c90068e71e552",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t568-tests.txt"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-feature-isolation",
+      "branch": "refs/heads/la-brain-t570-feature-isolation",
+      "head": "5cffcf3dc34544ec2899933ef2ff94fdde8fa651",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-feature-isolation/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-l57-status",
+      "branch": "refs/heads/la-brain-t570-l57-status",
+      "head": "933506dc2aaaee4497981e9413708beddb6ee57e",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-pre-go",
+      "branch": "refs/heads/la-brain-t570-pre-go",
+      "head": "150d43a080767e585b9b99fa1e536c6cc4b3534f",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-price-paths",
+      "branch": "refs/heads/la-brain-t570-price-paths",
+      "head": "b75796c1d103834257bf611fa85d2f68a6ecf24e",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-provider-policy",
+      "branch": "refs/heads/la-brain-t570-provider-policy",
+      "head": "ad63263531a7ab6f0ecb94f35ab589dd1b9cd5a4",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t570-provider-policy-audit.json",
+        ".review-t570-provider-policy-focused.json",
+        ".review-t570-provider-qa-fix.json",
+        ".review-t570-provider-transport-fix.json"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-ready",
+      "branch": "refs/heads/la-brain-t570-ready",
+      "head": "382715e7cdba3f7cfea654035a5776b768b3f88c",
+      "tracked_changes": [],
+      "untracked": [
+        ".scratch/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-run2-report",
+      "branch": "refs/heads/la-brain-t570-run2-report",
+      "head": "06afdbd66bbcdb52b46986f8a785b6da49aa48d0",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-run3-report",
+      "branch": "refs/heads/la-brain-t570-run3-report",
+      "head": "1f56a12e2162edf1e84f9395868baca51b2eb9aa",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t570-warmup-fix",
+      "branch": "refs/heads/la-brain-t570-warmup-fix",
+      "head": "98883442649bc4590ce692d12df0a3c6b54cfb12",
+      "tracked_changes": [],
+      "untracked": [
+        ".review-t570-full69/"
+      ]
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t580",
+      "branch": "refs/heads/la-brain-t580",
+      "head": "6eba1472e8858813263fbb3de295f61dce55431e",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t581",
+      "branch": "refs/heads/la-brain-t581",
+      "head": "9f8f18353b0e1a9b4c9c4258c87a3b74b408d2f6",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t584c",
+      "branch": "refs/heads/la-brain-t584c",
+      "head": "141c9212bb5cb8f417b89adcf30f2f8757c2dc20",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-t65c",
+      "branch": "refs/heads/la-brain-t65c",
+      "head": "56849444cd92ec0ea72fd386e71836a27e58956c",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-usage-settle-correction",
+      "branch": "refs/heads/la-brain-usage-settle-correction",
+      "head": "c40092ed959bae5ddc309c838d9f6d26e7acd6b2",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-voice-t570-c3",
+      "branch": "refs/heads/la-brain-voice-t570-c3",
+      "head": "046388bb73f2f811be71ddc64eb2f19c77a2cae6",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-w19-equivalence-fix",
+      "branch": "refs/heads/la-brain-w19-equivalence-fix",
+      "head": "cafcee9c4cff7a1973aee77696fe4bfb9756b4e4",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-waits-lot3",
+      "branch": "refs/heads/la-brain-waits-lot3",
+      "head": "e5a38810227fa069eaccf567f1585f54e0045ba5",
+      "tracked_changes": [],
+      "untracked": []
+    },
+    {
+      "worktree": "/home/duckcy/work/live-assistant/.worktrees/la-brain-waits-lot5",
+      "branch": "refs/heads/la-brain-waits-lot5",
+      "head": "3326411f86fb489ebd93ae5353705c616696de87",
+      "tracked_changes": [],
+      "untracked": []
+    }
+  ]
+}

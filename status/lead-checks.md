@@ -1299,3 +1299,8 @@ T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9ed
 - 10-25 18:43 brain phân tích Q11 lượt 5 65e8d9c3: BCH p50 3286/≤3,5s 13/20; B2 3536/9/20; cặp B2−BCH +181ms; B2 không chạm 240 (max 178). → qa kiểm; po chấm mù trước.
 - 10-25 18:45 watchdog: brain đóng gói mù Q11, qa kiểm phân tích; po chờ gói mù; voice/frontend rảnh (không việc độc lập owner).
 - 10-25 18:45 cron: brain gói mù Q11, qa kiểm phân tích, khác chờ; A06 không nối.
+- 10-25 18:46 brain gói mù Q11 29ca5aec (21 cặp P/Q, mapping bf1b7804 ngoài Git) → po chấm mù rubric d69eefc.
+- 10-25 18:48 qa kiểm phân tích Q11 lượt 5 ĐẠT de5aeba7 (số khớp độc lập). Chờ po khoá điểm mù.
+- 10-25 18:51 OWNER: giải tán team sau khi xong Q11 (chấm mù/mở nhãn/gộp), báo owner lúc giải tán; sau đó làm 1:1 với lead.
+- 10-25 18:55 watchdog: po chấm mù; voice/brain/frontend/qa chốt handoff chuẩn bị giải tán.
+- 10-25 18:55 cron: po chấm mù Q11; khác chốt handoff; A06 không nối.
