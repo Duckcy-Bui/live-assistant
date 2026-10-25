@@ -894,3 +894,7 @@
 - 2026-10-25T17:39:37+07:00 — BẮT ĐẦU nháp báo cáo tối25/10 ≤30dòng: cập nhật từ15:30, L-67/L-68, đã gộp/đang làm, Q11 bốn lượt và tiền ngày≈1144đ theo lead; chỉ docs, chưa gửi owner.
 
 - 2026-10-25T17:39:53+07:00 — XONG nháp evening-report-20261025.md:25 dòng/SHA256 be6c5e40e482eff9249ce075780d2e9ba33636b40b5acafaddcc78cbd43cc26b; L-67/L-68, M4/pin-time/tool/planv2/E01–E04+retentionPC/a11y/Q12 đãgộp; Q11 bốn lượt61,30đ shop/2trên42ca, dừng hôm nay/chẩn đoán; terminal15:54+reboot16:57 khôi phục/0đ thấtthoát. Androidretention/UI rebase vàO0/O1 reviewed chưacoiđãmain; pin testQ11 đangsửa. Tiềnngày≈1144đ theo lead; khôngcâuhỏiowner mới, chờbuổiA06. Chưa gửiowner/commitđiềuphối, khôngtest/API/thiếtbị.
+
+- 2026-10-25T17:49:24+07:00 — BẮT ĐẦU cập nhật báo cáo tối: Android retention/UI/count20 + O0/O1 đã gộp 15a3724a; bổ sung chẩn đoán Q11 và bước ghi mốc pha/probe còn chờ GO; giữ ≤30 dòng, không gửi owner.
+
+- 2026-10-25T17:49:35+07:00 — XONG cập nhật báo cáo tối: 29 dòng, SHA256 fd36219e386d369b110220ccb15d86de2a06b32727a478b0215b5f0398cf8066. Android retention/UI/count20 và O0/O1 đã gộp main 15a3724a (770 JVM theo lead), cờ nhớ/observe vẫn tắt, chưa chứng minh A06. Q11 cùng D02 qua Q8/lượt2 nhưng treo lượt3/4 chỉ nghiêng shop, chưa chứng minh; ghi mốc pha offline trước, probe ≤2 request/trần25đ chỉ khi lead GO. Chưa gửi owner/commit điều phối, không test/API/thiết bị.
