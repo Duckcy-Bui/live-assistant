@@ -1234,3 +1234,4 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 16:49 brain O0 xong 8c91807a (632 JVM, 174 oracle) → voice review sau Q12.
 - 10-25 17:05 SỰ CỐ 2: máy reboot 16:57:13, herdr 17:02; 5 Codex resume không cờ → /exit + start có cờ + fork (khoá daemon), id mới 01a17284-* ghi ops/sessions.json. /tmp mất (scratchpad, archive Gradle, output task). Không run trả tiền nào đang chạy, slot vắng, GPU trống.
 - 10-25 17:05 cron: sau reboot 5 Codex có cờ chạy; cand chung chạy lại; A06 không nối.
+- 10-25 17:07 po TASKS cập nhật 16fcc21d (5 trạng thái + 6 dòng mới).

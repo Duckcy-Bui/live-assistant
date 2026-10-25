@@ -482,3 +482,5 @@
 - 2026-10-25T16:42:00+07:00 START Compose unavailable: nhánh/worktree mới la-android-memory-unavailable-ui từ15d710d1377319beddafb5ee263585be626c54d4 theo lead. Copy PO0e830b88§6.9; chỉ UI/copy/state/tests, không sửa kho/controller. Đếm cảunavailable/xoá2bước/cờtắt vẫnxoá; unit+archivebuild, khôngAPI/adb/GPU/hog/mainmerge.
 
 - 2026-10-25T16:48:19+07:00 UI unavailable source2e310d2a trên nhánh la-android-memory-unavailable-ui nền15d710d1; đã thêm hàngchỉxoá/copyPO0e830b88/countsnapshot/mức20 ởTaoGhiChu+Compose.12testmới; đang clean archive assemble/JVM/lint /tmp/la-frontend-unavailable-2e310d2a. Tiếp nguyênprobeQA c64fd6bb(3ca). Khôngstore/schema/QuanLyGhiChu edit/API/adb/GPU/hog.
+
+- 2026-10-25T17:06:55+07:00 RECOVER sau reboot16:57: đã đọc handoff/status; la-android-memory-unavailable-ui sạch source2e310d2a nền15d710d1, mainbb8d6fd0 mở băng. /tmp cũ không dùng lại. Dựng archive/log/APK bền tại android/build/validation-unavailable-2e310d2a-20261025-1706 trong worktree; chạy lại clean build/JVM/lint rồi probeQA c64fd6bb. Không API/adb/GPU/hog/mainmerge.
