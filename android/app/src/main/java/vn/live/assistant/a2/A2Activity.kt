@@ -192,7 +192,10 @@ class A2Activity : ComponentActivity() {
                     else "Máy tính chưa cho phép ghi âm; bài thử chỉ nhận giọng.")
                 val ra = File(thuMucRieng("out"), "cap-30-${gio()}.jsonl")
                 val kq = suspendCancellableCoroutine<List<KetQuaCauThu>> { cont ->
+                    // Buổi A06 25/10: chờ 1,5 s trước khi gửi tiếng làm mất từ đầu câu khi đọc ngay (WER 16,1%,
+                    // 34 từ bỏ, phần lớn ở đầu câu). Nghe ngay khi câu hiện; VAD tự bỏ đoạn im lúc đọc thầm.
                     val bai = BaiDocCap(kenh, MicAndroid(), HenGioAndroid, SystemClock::elapsedRealtime, cau,
+                        choTruocMs = 0,
                         recordTest = recordTest && kenh.recordTestArmed,
                         hien = { c, dong -> cauDangDoc.value = c?.let { "$dong. Đọc to:\n\n${it.chu}" }; nhatKy.add(dong) }) {
                         if (cont.isActive) cont.resume(it)
