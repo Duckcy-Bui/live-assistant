@@ -441,3 +441,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 
 - Lead10:29 báo Q7 đang chạy: không dùng GPU, không đọc/dùng key, không gọi API kể cả GET đến khi lead báo kết thúc; không tự hết HOLD theo giờ.
 - Frontend chỉ cập nhật status/handoff, chờ lead; không code/test/build/probe/A06/server/cờ/runtime. Tin này không tự đóng kết quả A4 ở mục trước hoặc cấp GO/slot khác; không suy trạng thái main khi lead chưa nêu.
+
+## 2026-10-25T10:34:59+07:00 — Q7 xong, hết HOLD; Q8 chờ GO riêng
+
+- Lead10:34 báo Q7 đã xong,40,56đkhớpshop; đây là sốlead cungcấp,frontendkhôngtựđo/đốisoáttronglượt này. MainMỞBĂNG,hếtHOLDthaychỉthị10:29,tới khiQ8GO.
+- Chỉ ghiđiềuphối,chờleadgiaoviệc. Khôngsuy đãcóQ8GO/slot/GPU/API hoặc quyềndùngGOcũ từviệcmởbăng; khôngcode/test/build/key/API/GPU/A06/runtime mới. Khi lead côngbốQ8GO/HOLD mới sẽghinhậnchỉthịđó.

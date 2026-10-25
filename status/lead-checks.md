@@ -982,3 +982,4 @@ T5.70 REVOKE-SHA256: 8191b8b87e03d5cddb65f41b2d68c85ef305ad738c8c31de7f6b6e39c04
 T5.70 GO-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894
 - 10-25 10:34:38 Q7 xong: 2 prelude + L02 B/A DONE, provider_error 0; ledger 40,555125đ (A 19,19/B 21,37); lead đối soát 118,2048→119,4528 cents = 40,56đ (khớp). Thu hồi GO, nhả slot, mở băng main. Ngày 25 đã dùng 632,62đ.
 T5.70 REVOKE-SHA256: 746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894
+- 10-25 10:35 cron: A06 nối, không ai giữ máy, GO đã gỡ; brain gói mù L02 + chuẩn bị Q8.
