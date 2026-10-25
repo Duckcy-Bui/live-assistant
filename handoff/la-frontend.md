@@ -682,3 +682,7 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - la-android-a11y nền869e21df (rebase nhánh trống theo lead, khôngpicktay). Commit89174a23 Main/Cài đặt +3be61e15 Ghi chú M3 (tách riêng) +39ab31e74cd2c8f3b1b886556f45d07927795077 docs/lintinit. M4 chưa gộp nên không chạm ứng viên.
 - Sửa tương phản nút chính3,24→4,81/viền nút>=3; headerdọc, paddinginsets/IME, heading/traversalgroup; radio group/row nhãn duy nhất; GhiChu switch cảrow Role.Switch/caption sẵn có; boundsbutton>=48dp/textfield>=56, dialogcuộn. Copy/callbacks/GO/tiền giữ.4unitcontrast mới, sourcekhôngchứngminhfont200/TalkBackdevice.
 - Archive /tmp/la-frontend-a11y-39ab31e7 đang clean assembleDebug testDebugUnitTest lintDebug; tiếp lint riêng --init-script tools/a11y-only.init.gradle :app:lintDebug rồi ghimSHA/report/báolead. KhôngAPI/adb/GPU/hog/cài/runtime.
+
+## 2026-10-25T15:28:34+07:00 — Ưu tiên review PC pin của voice
+- la-review-pin-report main1902b2d0 +candidate502eeae3/report725f9d0a pick7f247b30/6fd5eed4. Đangchạy venvpython -m pytest -q -p no:cacheprovider android/tools, log /tmp/la-frontend-pin-report-tools.log. Rà khôngdùng filename/mtime, onlyelapsed, schema/JSON/missingrateguards.
+- A11y la-android-a11y source5b4119cc (trên89174a23+3be61e15+39ab31e7): archive /tmp/la-frontend-a11y-5b4119cc đã SUCCESS51s;432JVM/0lỗi-skip,lintfull0error9warning; lượtselectedlint session63664 đangđểtựxong. SaureviewPCcollectSHA/reporta11y, khôngchạytestlại vôcớ.

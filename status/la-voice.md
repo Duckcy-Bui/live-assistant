@@ -609,3 +609,7 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T14:58:12+07:00 — DONE M2 E05 9cacf0e1: ĐẠT nguồn/JVM, report 39bc0aca9a84fcccfa801d449e2f70c3133dc067. Pristine archive 403 JVM PASS/0 fail-error-skip + assemble 22s; nguyên probe bb4a0879 7 PASS/0,124s (Gradle 8s); 13 Python PASS và ba checker MATCH. E05 chặn/fullmask/CREDENTIAL, v1/v2 giữ byte. Không CPU hog/API/GPU/adb/runtime Android; đã báo lead, nghỉ chờ việc.
 
 - 2026-10-25T15:07:58+07:00 — START công cụ PC báo cáo pin/nhiệt T6.2c, nhánh la-voice-pin-nhiet-report từ 63b4908b65a55f9af6d8feb44f13787617413daa. Phát hiện log4field không timestamp, đã báo lead; giữ duration/drain/gap null nếu thiếu mốc, tiếp parser/nhiệt/thermal và test giả, không adb/API/GPU.
+
+- 2026-10-25T15:25:52+07:00 — DONE PC pin/nhiệt: source 502eeae358a80d80cba2ee6c56030b8a4e54f85a + report 725f9d0a0164eaaace93c76194e0a51fd91db9d7, nhánh la-voice-pin-nhiet-report từ63b4908b sạch. Focused44PASS, toàn tools194PASS+22sub. Review frontend11820f87 ĐẠT nguồn/JVM28PASS+1probe serializer→PC MATCH. Legacytime/rate/gapnull;v2elapsed/wallchỉhiểnthị, clockgapkhôngsuy. KhôngCPUhog/API/GPU/adb/device;đãbáolead.
+
+- 2026-10-25T15:27:23+07:00 — NGHỈ theo lead: tool/review pin đã nhận, chờ frontend review tool rồi lead gộp. Việc tiếp là review a11y frontend khi có hash; chưa bắt đầu, không test/build/probe hoặc mở việc mới.

@@ -1424,3 +1424,9 @@ Nhánh la-po-a5-observe-plan-review-20261025 từ main869e21df, sạch. Đã đ�
 2026-10-25T15:17:59+07:00 — XONG status/owner-pending-20261025-2.md: 33 dòng, SHA256 6a0216483d01bbd4657f5f6d341d0f7e2df0dd61a969eb8c08ed0e18bf51bee4; đủ Q10/Q11/Q12, AM1–AM4, AO1–AO5 và mẫu trả lời đầu file. Q11 recheck ĐẠT offline main63b4908b, chưa owner/GO. Bản cũ giữ nguyên SHA56131a56; chưa gửi owner, không commit điều phối/test/API/A06.
 
 Bước tiếp: lead kiểm và gửi khi phù hợp; không tự thay câu trả lời vào decisions hoặc bật cờ. Không commit sản phẩm mới. Kiểm lại bằng wc -l và sha256sum file ở cây chính; không có lệnh chạy ứng dụng.
+
+## 2026-10-25T15:28:43+07:00 — Nháp buổi A06 bản 2
+
+2026-10-25T15:28:43+07:00 — XONG next-phone-session-20261025-2.md:20 dòng/SHA256 7443aee205d9e53942d9e13ff212dc01f2a4eef8c10cd2dc2c77ebf72c2a55d5; giữ nguyên bản cũ SHA2bc3219b. Q9 đủ30câu/379từ+nhiệt T6.2b30phút cóUSB bắt buộc0đ; T6.2c tùy chọn30–60phút rútcáp/GOfile riêng/run-as→pin_nhiet_report.py, đợi gộp mốcgiờ và APK QA mới. Đã phân biệt APK M4 c38afa87 có sẵn/mặcđịnh tắt với trạng thái A06 chưakiểm; chưa trả lờiowner thì không bật nhớ/observe/hỏiđáp trảtiền. Chưa gửi owner/commit điều phối; không adb/API/GPU/test.
+
+Bước tiếp: lead cập nhật pin APK sau khi gộp schema giờ/tool, xác nhận cờ và hẹn owner; không coi bản nháp là GO. Nội dung dựa runbook T6.2b, APK QA lần2, PIN-NHIET và report tool/schema2 725f9d0a; chỉ đọc, không chạy lệnh. Kiểm file bằng wc -l/sha256sum ở cây chính; giữ bản cũ, lead commit.

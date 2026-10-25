@@ -864,3 +864,7 @@
 - 2026-10-25T15:17:40+07:00 — BẮT ĐẦU bản mới owner-pending-20261025-2.md: Q10/Q11/Q12, AM1–AM4, AO1–AO5, ≤35 dòng; giữ bản cũ, Q11 recheck main63b4908b chỉ là kiểm offline, chưa owner/GO. Chỉ viết điều phối, không gửi owner.
 
 - 2026-10-25T15:17:59+07:00 — XONG status/owner-pending-20261025-2.md: 33 dòng, SHA256 6a0216483d01bbd4657f5f6d341d0f7e2df0dd61a969eb8c08ed0e18bf51bee4; đủ Q10/Q11/Q12, AM1–AM4, AO1–AO5 và mẫu trả lời đầu file. Q11 recheck ĐẠT offline main63b4908b, chưa owner/GO. Bản cũ giữ nguyên SHA56131a56; chưa gửi owner, không commit điều phối/test/API/A06.
+
+- 2026-10-25T15:28:22+07:00 — BẮT ĐẦU next-phone-session-20261025-2.md: giữ bản cũ, Q9+nhiệt bắt buộc0đ; tùy chọn pin rút cáp30–60phút/GO đo riêng. APK M1–M4 đã QA build, mốc giờ pin chờ gộp/build; chỉ docs, không thiết bị/API/test.
+
+- 2026-10-25T15:28:43+07:00 — XONG next-phone-session-20261025-2.md:20 dòng/SHA256 7443aee205d9e53942d9e13ff212dc01f2a4eef8c10cd2dc2c77ebf72c2a55d5; giữ nguyên bản cũ SHA2bc3219b. Q9 đủ30câu/379từ+nhiệt T6.2b30phút cóUSB bắt buộc0đ; T6.2c tùy chọn30–60phút rútcáp/GOfile riêng/run-as→pin_nhiet_report.py, đợi gộp mốcgiờ và APK QA mới. Đã phân biệt APK M4 c38afa87 có sẵn/mặcđịnh tắt với trạng thái A06 chưakiểm; chưa trả lờiowner thì không bật nhớ/observe/hỏiđáp trảtiền. Chưa gửi owner/commit điều phối; không adb/API/GPU/test.

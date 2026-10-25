@@ -466,3 +466,5 @@
 - 2026-10-25T15:10:37+07:00 START ưu tiên pin-time: nhánh la-android-pin-time từ3f859006; thêm elapsed_ms/wall_ms schema2, parser giữlegacy4trường nullthờigian, JVM. A11y tạm chờ: Ghi chú đã có main869e21df, sẽ làm sau pin; khôngcherrypicktay.
 
 - 2026-10-25T15:14:37+07:00 DONE pin-time: source11820f8779ca90df41483d09e8f26b93bb597007 +evidence8b503a1619440367514d0fb688d9352de2f6b612;28JVM/0fail-error-skip/14s (7mới),schema2/cặpclock/legacy null/120mẫu đạt. KhôngAPK/device/API/adb/GPU/hog; đã báo voice+lead. Tiếp a11y trênmain869e21df, khôngcherrypick.
+
+- 2026-10-25T15:28:34+07:00 START review PC pin-report502eeae3+725f9d0a: nhánh la-review-pin-report từmain1902b2d0, picks7f247b30+6fd5eed4; đang rà schema/clock/rate và chạy android/tools tests. A11y code5b4119cc đãbuild/JVM432/lintfull0error9warn; lintselectedđểtựxong, báo saureview. KhôngAPI/adb/GPU/hog.
