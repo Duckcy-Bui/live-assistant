@@ -651,3 +651,16 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 ## 2026-10-25T14:50:25+07:00 — M4 đang làm
 - Nhánh/worktree la-android-memory-manual từ1a3ee976 theo quyền nền tạm; main4370f9c9 chưa cóM3. Đang rà M1/save/epoch để chặn tạo khi20 mà không đổi cơ chế prune kho; tự ghi dùngscope manual + done.user_reported, cần nhãnPO tự ghi.
 - Tiếp: gửi gapcopy, controller tạo cótoken/epoch/cờ, form chung bảo vệ hiện hành, unit + archive build. Không API/adb/GPU/CPUhog.
+
+## 2026-10-25T15:00:49+07:00 — M4 đang kiểm archive cuối
+- Code c11167bf +97ccbfee65ad9dc8bcaf2b1e2be36be5c45fc981 trên la-android-memory-manual, nền tạm1a3ee976 theo lead. Copy lấy gitshow a112039e §6.8. Form đủ6trường, tựghi=manual/user_reported, Lưu→một hộp Xácnhận/Hủy, giữnhápkhiHủy/full/lỗi; không auto retry.
+- M1 không sửa. Count<20 + epoch cố định từ mở nháp kiểm lại trước ghi/M1 kiểm dưới lock;16testmới(14controller/2copy), gồm writer chen sau check trước save giữ20bản. Archive đầu c11167bf426JVM/0 lỗi/skip, lint0error9warning/52s; đang build archive cuối97ccbfee sau xửlý lỗiđúngngữcảnh/guarddoubleclick/docs.
+- Archive /tmp/la-frontend-memory-m4-97ccbfee, lệnh chuẩn clean assembleDebug testDebugUnitTest lintDebug offline. Bước tiếp đọcXML/lint/APKsha, tạo reportbằngchứng, báo leadhash. KhôngAPI/adb/GPU/CPUhog/cài/mainmerge.
+
+## 2026-10-25T15:05:44+07:00 — M4 xong, chờ review
+- Worktree/nhánh la-android-memory-manual. Nền tạm1a3ee9763ddae759f34082647b589be7e4fc9782 được lead cho phép vì main4370f9c9 chưa cóM3 lúc bắt đầu. Chỉ lấy phạm vi 1a3ee976..HEAD choM4, không pick lạiM3 qua nhánh này. Source c11167bf34f30dc3b5176248d0d2dd9fa8551aa9 +97ccbfee65ad9dc8bcaf2b1e2be36be5c45fc981 +020c007e1009656a323d8338659b7331d4f0ea42; HEAD evidence1a5cfc3123058375b90047ce135fdda89a3803e6. Cây sạch, chưa merge.
+- Tự viết đủ6trường, nguồnTựghi/manual/user_reported. Tạo→nháp RAM→Lưu→một hộpXácnhận/Hủy. Hủyhộpgiữnháp, Hủyform/đổi profile/ra nền bỏ nháp/token. Defaultmaster/profileoff, kiểm lại khi mở/xác nhận/ghi; khôngmodel/POST/TTS/tóm tắt. Copy gitshowPOa112039e§6.8,17hằng/mẫukhớp.
+- M1 không sửa. Snapshot count<20 +epoch từ mở nháp + kiểm lại +M1checkdưới lock chặnwriterchen; không gọi save/prune bản21, không đổi epoch đểretry. Đầy/xungđột/lỗiIO giữ chữnháp nhưng khóaLưu, buộc người dùng đọc lại danh sách; không tự tạo bảnkhác. Lỗi sau ghi có thểđãcótệp.
+- Archivecuối /tmp/la-frontend-memory-m4-020c007e, no.git/android+profiles,6fileM4đổikhớpbyte; clean assembleDebug testDebugUnitTest lintDebug offline SUCCESS54s/54tasks53executed;426JVM/0fail-error-skip(16mới=14controller+2copy),lint0error9warning. Lệnh trong android/evidence/memory-m4-020c007e/README.md. Thêm probe race thật quaadaptertmp trướcM1access giữ20bản đạt; copy/nguồn/clock/readbackfailure đạt.
+- APK /tmp/la-frontend-memory-m4-020c007e/android/app/build/outputs/apk/debug/app-debug.apk,23917499byte,SHA67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042. TarSHAf412fa8e101c67cb79ddd121338e8c2cf0fd4b7abd40b1824c46ba96d6bcf8cd. Report android/evidence/memory-m4-020c007e/README.md,7filetracked/SHAverified; quyềnAPKkhớpM3.
+- A06/render/IME/clipboard/recents/AndroidFS/kill-reopen UNRUN; AM1–4/GOriêng, cờvẫntắt. Khôngkey/API/adb/cài/GPU/CPUhog/mainmerge. Bước tiếp chờleadxếpQA/POreview; khôngtựmởcờ/thiếtbị.

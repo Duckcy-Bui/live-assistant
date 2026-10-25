@@ -1158,3 +1158,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:58 voice E05 ĐẠT 39bc0aca (403 JVM, Python/Kotlin cùng chặn). M2 sẵn gộp cùng M3 sau test_runtime.
 - 10-25 14:58 po nháp báo cáo chiều 4773c417 (20 dòng); lead cập nhật sau gộp test_runtime/M2/M3 rồi gửi.
 - 10-25 15:00 GỘP test_runtime → main fc6c7c9f: brain dd724e3f (lead review). 6 bộ (load 1,59→2,35): brain 799/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED.
+- 10-25 15:03 brain Q11 kiểm lại ĐẠT trên main 63b4908b: check_q11_binding_offline 145 PASS, fake50 42+6+2, drain sạch. Q11 sẵn, chỉ chờ owner.
+- 10-25 15:05 cron: frontend M4 build cuối, khác chờ; A06 không nối; cand M3+M2 chạy.
