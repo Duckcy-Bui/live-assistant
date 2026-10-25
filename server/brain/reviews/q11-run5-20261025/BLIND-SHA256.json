@@ -1,0 +1,37 @@
+{
+  "files": {
+    "analysis/blind/commitment.json": "d14bd7144b781c90a3a599bab357cdb6250f1307265e6705aa35964fc403060f",
+    "analysis/blind/rubric.md": "2ef1eb10358b999684389c2578acfe9add4f7c3f6ad69f87c35bd6e71c903225",
+    "analysis/blind/packet.json": "37e2e219f849f7a8599066036c2e2f050301cb30215ae6c8278cb839a76c5cff",
+    "analysis/blind/packet.md": "dc80b728c951ae4254632e62d76faca3d4e038de8f662aa3d366cd4439fa93ee",
+    "analysis/blind/images/code-03.png": "86790d1ec42cf1f5d35da44dba5d3ada9d0318f8a339a5bfbd743e8c7001d680",
+    "analysis/blind/images/nest-02.png": "86d6684c0698104cb18ba9fb263b6cc8f603fec78e53270e8ad0474a3a26d3ca",
+    "analysis/blind/images/general-05.png": "3d5297886333e101e80dd7e402219687b0ed86ae7aee69950c96132b00ebc68b",
+    "analysis/blind/images/general-04.png": "12ba94e2242205199fb2d0d5f57b59f42aa6e5e44896b61e9a397201e72b2fb7",
+    "analysis/blind/images/limit-obscured-number.png": "043f655a4f1570ce3f91f8db354e1d1cd43b33e519778edd8f98b0edf7320c92",
+    "analysis/blind/images/docs-01.png": "b89d9b47d6e31873a744afdb77b036da93f349ea8a3ada1d04e1e9d86450f084",
+    "analysis/blind/images/code-01.png": "1d87ac572e7ee7e17e8118cb4fadeff97e13aa8e88bf63f6deec7e7ccc7059b1",
+    "analysis/blind/images/docs-05.png": "b5eb620b26c5dc047b02917dc242badd68e091d8cb834a511bef82779268c29e",
+    "analysis/blind/images/docs-04.png": "d22704c522ac2fbf95e4302007db985c83ed7223b0d7d6d57db9a9c6e02ae831",
+    "analysis/blind/images/code-05.png": "dea6044d6a5943d88498c781a6e22e9b20086db018912ca5e939ecc4e4da5972",
+    "analysis/blind/images/docs-03.png": "2d9a283288d5c15985571e17b71931f65e265c392b32d46f263109b695882321",
+    "analysis/blind/images/general-01.png": "6ea1927cb6447a31b488f5ca6a6f87833a70b3f8fd1b6602e5e57c4b835cad64",
+    "analysis/blind/images/code-04.png": "bd3e9ff8dab3074a1b6f4270f3364e6bfdb6bb65169178c8ae807055902c430e",
+    "analysis/blind/images/nest-04.png": "3da633c8686f047b8244703a161ea7206f3f961f4d74c3715fe0daf505362884",
+    "analysis/blind/images/limit-occluded-button.png": "61efbd4bd0ffc74c6dab91ec68969a8f714212aa0884411bcd853bcb960d4b5f",
+    "analysis/blind/images/limit-tiny-text.png": "8aafd8245b4f71356113090f5d493dddfbbf9af4e8a77b0a9907bf8aade8798b",
+    "analysis/blind/images/general-02.png": "4b57a3ee4b855a547b4bfbbe5a5e380de3c052cf14959e84c06a58df1bbd454f",
+    "analysis/blind/images/limit-black.png": "7efdbbfeb59ec43fc9584c5027bfb5a906d7980f68ffa20f617083617c6cf574",
+    "analysis/blind/images/limit-no-cursor.png": "1a68a830a3c8c6e5bb8186b8339dd21a3a43a1384b12e88fbe14133ece288dd4",
+    "Q11-PO-BLIND.zip": "87d4599a6b13ab36c39c628c1ac3087a8f86ca8a5c3f5825f96ce2999eb7cea2",
+    "analysis/blind-audit.json": "c4438437d9896f91249f206df02ffb1882b8a8340f725253cf95af9a82906a1e",
+    "analysis/blind-junit.xml": "edad9870966644d5881878c5bc3fd561616b39064cf13378672b61a7fd220005"
+  },
+  "commitment": {
+    "mapping_sha256": "bf1b78040a582b7effcb2636bc597dcd97ee1a831fac641d9d754634593c56b1",
+    "packet_sha256": "37e2e219f849f7a8599066036c2e2f050301cb30215ae6c8278cb839a76c5cff",
+    "release_only_after_PO_score_SHA_and_lead": true,
+    "report_sha256": "8599ab5847ef1f73a18aa0796bd59e210ddeea699cb094ea90b43df202fe9547"
+  },
+  "checks": "4 CPU tests PASS, audit=[]; ZIP roundtrip matches blind-only files"
+}
