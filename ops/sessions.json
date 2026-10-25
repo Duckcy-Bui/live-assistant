@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-25T16:01:40+07:00",
+  "updated_at": "2026-10-25T17:05:03+07:00",
   "workspace": "w3",
   "agents": {
     "la-po": {
@@ -7,7 +7,7 @@
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a1724a-c7c1-7411-8df7-29104fce7a45",
+      "session_id": "01a17284-ecf7-71f1-80c6-42ec82ff6c06",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-po",
       "enabled": true,
       "launch_args": [
@@ -17,15 +17,15 @@
         "model_reasoning_effort=high",
         "--dangerously-bypass-approvals-and-sandbox"
       ],
-      "session_id_prev": "01a16e78-1101-7f70-89e5-c2ce4cece69d",
-      "note": "fork sau sự cố terminal/herdr 25/10 15:54 (khoá thread daemon); id mới từ lsof rollout 16:00"
+      "session_id_prev": "01a1724a-c7c1-7411-8df7-29104fce7a45",
+      "note": "fork sau reboot 25/10 16:57 (daemon giữ khoá); id mới từ lsof rollout 17:04"
     },
     "la-voice": {
       "pane": "w3:p3",
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a1724a-6303-7e01-af0c-6e27da268c64",
+      "session_id": "01a17284-892a-79e0-97fe-bce465016d8a",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-voice",
       "enabled": true,
       "launch_args": [
@@ -35,15 +35,15 @@
         "model_reasoning_effort=high",
         "--dangerously-bypass-approvals-and-sandbox"
       ],
-      "note": "fork sau sự cố terminal/herdr 25/10 15:54 (khoá thread daemon); id mới từ lsof rollout 16:00",
-      "session_id_prev": "01a16e9d-a07b-7013-9d60-570732d01526"
+      "note": "fork sau reboot 25/10 16:57 (daemon giữ khoá); id mới từ lsof rollout 17:04",
+      "session_id_prev": "01a1724a-6303-7e01-af0c-6e27da268c64"
     },
     "la-brain": {
       "pane": "w3:p2",
       "kind": "codex",
       "model": "gpt-6-astra",
       "effort": "high",
-      "session_id": "01a1724a-09a4-7f11-8986-527ae2028419",
+      "session_id": "01a17284-569f-7ef1-b572-cae6d45f0a0d",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-brain",
       "enabled": true,
       "launch_args": [
@@ -53,15 +53,15 @@
         "model_reasoning_effort=high",
         "--dangerously-bypass-approvals-and-sandbox"
       ],
-      "session_id_prev": "01a16e78-10fb-7e41-a552-f6da84453960",
-      "note": "fork sau sự cố terminal/herdr 25/10 15:54 (khoá thread daemon); id mới từ lsof rollout 16:00"
+      "session_id_prev": "01a1724a-09a4-7f11-8986-527ae2028419",
+      "note": "fork sau reboot 25/10 16:57 (daemon giữ khoá); id mới từ lsof rollout 17:04"
     },
     "la-frontend": {
       "pane": "w3:p4",
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a1724a-94e6-76b0-af69-053c563cf2a4",
+      "session_id": "01a17284-bbc5-7eb0-82aa-5ce08980a1c9",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-frontend",
       "enabled": true,
       "launch_args": [
@@ -71,15 +71,15 @@
         "model_reasoning_effort=high",
         "--dangerously-bypass-approvals-and-sandbox"
       ],
-      "note": "fork sau sự cố terminal/herdr 25/10 15:54 (khoá thread daemon); id mới từ lsof rollout 16:00",
-      "session_id_prev": "01a16e9c-8722-78d2-a407-738a3ae3aa58"
+      "note": "fork sau reboot 25/10 16:57 (daemon giữ khoá); id mới từ lsof rollout 17:04",
+      "session_id_prev": "01a1724a-94e6-76b0-af69-053c563cf2a4"
     },
     "la-qa": {
       "pane": "w3:p7",
       "kind": "codex",
       "model": "gpt-6.1-sol",
       "effort": "high",
-      "session_id": "01a1724a-f906-7492-ad81-a5d7ddf6ee51",
+      "session_id": "01a17285-1f4c-79f3-9b3b-df5dee9214af",
       "cwd": "/home/duckcy/work/live-assistant/.worktrees/la-qa",
       "enabled": true,
       "launch_args": [
@@ -89,8 +89,8 @@
         "model_reasoning_effort=high",
         "--dangerously-bypass-approvals-and-sandbox"
       ],
-      "session_id_prev": "01a16e78-3c94-79f1-a110-288d9bd5550f",
-      "note": "fork sau sự cố terminal/herdr 25/10 15:54 (khoá thread daemon); id mới từ lsof rollout 16:00"
+      "session_id_prev": "01a1724a-f906-7492-ad81-a5d7ddf6ee51",
+      "note": "fork sau reboot 25/10 16:57 (daemon giữ khoá); id mới từ lsof rollout 17:04"
     },
     "la-lead": {
       "pane": "w1:pH",

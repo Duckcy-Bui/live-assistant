@@ -1229,3 +1229,8 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 16:43 qa đang review 15d710d1: kho đúng hướng; đếm 20 bản ở TaoGhiChu.kt:18/GhiChuActivity:186–187 chưa cộng unavailable → frontend sửa cùng UI; gộp Android retention cùng phần frontend.
 - 10-25 16:44 qa Android retention: kho ĐẠT (464 JVM), P2 tích hợp M4 TaoGhiChu.kt:18 (probe manualFullGuard FAIL) → frontend đã được giao sửa cả TaoGhiChu + GhiChuActivity.
 - 10-25 16:45 cron: voice sửa test Q12, frontend UI unavailable + count, brain O0, qa report retention, po chờ; A06 không nối; cand chung chạy.
+- 10-25 16:46 qa Android retention c64fd6bb: kho ĐẠT, tích hợp CHƯA (count M4). APK QA aa6d11e2 ≠ owner 4455c5f8 ở classes8.dex (cùng source) — ghi nhận, chưa rõ nguyên nhân; theo dõi tái lập APK ở lần build sau.
+- 10-25 16:48 watchdog: qa → điều tra APK không tái lập; po → TASKS.
+- 10-25 16:49 brain O0 xong 8c91807a (632 JVM, 174 oracle) → voice review sau Q12.
+- 10-25 17:05 SỰ CỐ 2: máy reboot 16:57:13, herdr 17:02; 5 Codex resume không cờ → /exit + start có cờ + fork (khoá daemon), id mới 01a17284-* ghi ops/sessions.json. /tmp mất (scratchpad, archive Gradle, output task). Không run trả tiền nào đang chạy, slot vắng, GPU trống.
+- 10-25 17:05 cron: sau reboot 5 Codex có cờ chạy; cand chung chạy lại; A06 không nối.
