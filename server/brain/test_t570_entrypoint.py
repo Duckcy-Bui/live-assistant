@@ -463,7 +463,8 @@ class EntryTests(unittest.IsolatedAsyncioTestCase):
                 while True:
                     msg=json.loads(await ws.recv())
                     if msg['type']=='welcome':
-                        self.assertEqual(msg['features']['end_of_turn_ms'],5000)
+                        # L-67/Q12: wire phải phản ánh config PC3s đã chọn.
+                        self.assertEqual(msg['features']['end_of_turn_ms'],3000)
                         self.assertEqual(msg['privacy']['tts_mode'],'local')
                         self.assertEqual(msg['privacy']['tts'],'trong máy')
                         sid=msg['session_id'];break

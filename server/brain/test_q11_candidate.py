@@ -87,6 +87,16 @@ class Q11Tests(unittest.TestCase):
   old=subprocess.check_output(['git','show','9311fcb3:'+path],cwd=ROOT)
   self.assertEqual(expected['source_sha256'][path],digest(old))
   expected['source_sha256'][path]=digest((ROOT/path).read_bytes())
+  # L-67/Q12: artifact dự toán lịch sử vẫn bất biến ở config5s.
+  # Chỉ cho pin chạy hiện tại khác đúng một giá trị endpoint đã được owner chọn.
+  path='config/config.toml'
+  old=subprocess.check_output(['git','show','9311fcb3:'+path],cwd=ROOT)
+  current=(ROOT/path).read_bytes()
+  self.assertEqual(expected['source_sha256'][path],digest(old))
+  before=b'end_of_turn_silence_ms = 5000'
+  self.assertEqual(old.count(before),1)
+  self.assertEqual(current,old.replace(before,b'end_of_turn_silence_ms = 3000',1))
+  expected['source_sha256'][path]=digest(current)
   self.assertEqual(report,expected)
 
 class Q11ProviderTests(unittest.IsolatedAsyncioTestCase):

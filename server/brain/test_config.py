@@ -26,7 +26,8 @@ class ConfigTests(unittest.TestCase):
         cfg=load_config(self.config)
         self.assertEqual(cfg.app['host'],'127.0.0.1'); self.assertEqual(cfg.app['port'],8770)
         self.assertTrue(cfg.policy.hedge_enabled); self.assertTrue(cfg.session_policy.speculative)
-        self.assertTrue(cfg.voice['speculative_stt']); self.assertEqual(cfg.voice['end_of_turn_silence_ms'],5000)
+        # L-67/Q12: owner chọn thử PC3s qua config; các cổng/quỹ vẫn giữ.
+        self.assertTrue(cfg.voice['speculative_stt']); self.assertEqual(cfg.voice['end_of_turn_silence_ms'],3000)
         self.assertEqual(cfg.session_policy.max_drafts,4)
         self.assertEqual(cfg.session_policy.speculative_cap_vnd,40)
         self.assertEqual(cfg.cost['daily_vnd'],20000)
