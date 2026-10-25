@@ -23,12 +23,44 @@ ROOT=fixtures.ROOT
 
 class IteratorSocket(fixtures.MemorySocket):
     def __aiter__(self): return self
-    async def __anext__(self): return await self.recv()
+    async def __anext__(self):
+        # WebSocket thật không có idle timeout 3 s của fixture unit recv().
+        # Adapter giữ deadline từng ca; run_schedule giữ timeout toàn bài.
+        event=await self.outbox.get()
+        if event['type']!='websocket.send':raise AssertionError(event)
+        return event.get('text') if event.get('text') is not None else event.get('bytes')
 
 
 class IteratorServer(fixtures.MemoryServer):
     def connect(self,url,*,origin,additional_headers,**kwargs):
         return IteratorSocket(self.gate,url,origin,additional_headers)
+
+
+class IteratorSocketTests(unittest.IsolatedAsyncioTestCase):
+    async def test_reader_waits_for_event_without_fixture_idle_timeout(self):
+        socket=IteratorSocket(None,'fixture','fixture',{})
+        def forbidden_idle_timeout(awaitable,timeout):
+            awaitable.close()
+            raise AssertionError('Iterator không được thêm idle timeout riêng')
+        with patch.object(asyncio,'wait_for',side_effect=forbidden_idle_timeout):
+            task=asyncio.create_task(anext(socket))
+            await asyncio.sleep(0)
+            pending=not task.done()
+            await socket.outbox.put({'type':'websocket.send','text':'fixture'})
+            result=await task
+        self.assertTrue(pending)
+        self.assertEqual(result,'fixture')
+
+    async def test_reader_cancel_and_binary_are_preserved(self):
+        socket=IteratorSocket(None,'fixture','fixture',{})
+        task=asyncio.create_task(anext(socket))
+        await asyncio.sleep(0)
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):await task
+        await socket.outbox.put({'type':'websocket.send','bytes':b'fixture'})
+        self.assertEqual(await anext(socket),b'fixture')
+        await socket.outbox.put({'type':'websocket.close','code':1000})
+        with self.assertRaises(AssertionError):await anext(socket)
 
 
 class FullScheduleTests(unittest.IsolatedAsyncioTestCase):

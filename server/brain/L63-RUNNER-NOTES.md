@@ -84,3 +84,25 @@ không rút history, không thêm tiền hoặc tăng số mẫu tự động.
 - Chứng cứ: `reviews/L63-RUNNER-EVIDENCE.json`, `reviews/l63-runner/` gồm
   ba summary fake và traceback/recheck của ca SQLite. JSON có SHA source
   đã thử; các số thời gian giả không dùng để nghiệm thu.
+
+## Hồi quy iterator giả sau báo sớm của QA
+
+QA trên `e9d6bc5` hoàn tất Q7/Q8 nhưng lịch 69 dừng tại L09A. Artifact
+`.worktrees/la-qa/.scratch/l63-e2e/legacy69/result.json` ghi
+`reader_error=TimeoutError`; attempt `9af3f497-31b8-4c6d-a215-15ba2295ffeb`
+không có attempt_start, kết thúc `cancelled_before_send` sau 3001,115ms.
+Khoản unknown 21,33625đ được giữ; đây là tiền giả, không phải phí thật.
+
+IteratorSocket đã kế thừa timeout chờ tin 3s của MemorySocket unit. Reader
+WebSocket thật không có timeout idle này: adapter giữ deadline ca 120s,
+test toàn lịch giữ deadline 180s. Sửa **chỉ iterator fixture** để chờ tin
+đến hoặc bị huỷ, giữ nguyên timeout của các unit dùng MemorySocket.
+Không sửa admission, ledger, deadline sản phẩm hay xử lý unknown.
+
+Hồi quy CPU nhỏ `IteratorSocketTests`: trước sửa **1 fail / 1 pass**;
+sau sửa **2 pass, 0,27s**. Ca âm chặn mọi wait_for trong iterator, kiểm
+reader vẫn chờ trước tin; ca còn lại kiểm huỷ, binary và packet sai.
+Không sleep 3s, không chạy lại lịch 69/toàn suite. Kết quả này xác nhận
+fixture có timeout riêng không đúng đường đọc thật; **chưa chứng minh**
+gốc giữ chỗ chậm, event loop/callback 1,98s hay lỗi SQLite trước đó.
+Full PASS và kết luận regression vẫn chờ QA điều tra riêng.
