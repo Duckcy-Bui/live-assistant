@@ -22,6 +22,16 @@ class GhiAmBaiCapTest {
         }
     }
 
+    @Test fun coKhongNhanNgoacThieuDuVaHelloCapMacDinhKhongGhiAm() {
+        // Đường A4 cáp cũng khởi tạo helper dù recordTest=false; không cần mở micro/WS.
+        assertFalse(GhiAmBaiCap.hello("chung").containsKey("record_test"))
+        assertTrue(GhiAmBaiCap.docCo("""{ "record_test" : true }"""))
+        for (text in listOf("\"record_test\":true}", "{\"record_test\":true",
+            "{{\"record_test\":true}}", "{\"record_test\":true}}", "{\"record_test\":true}{}")) {
+            assertFalse(text, GhiAmBaiCap.docCo(text))
+        }
+    }
+
     @Test fun coTepKhongCoSaiDangLonSymlinkDeuTatVaKhongTaoFile() {
         val absent = File(temp.root, "missing.json")
         assertFalse(GhiAmBaiCap.docCoTep(absent)); assertFalse(absent.exists())

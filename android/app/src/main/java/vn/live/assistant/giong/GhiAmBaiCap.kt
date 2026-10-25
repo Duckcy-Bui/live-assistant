@@ -12,7 +12,8 @@ import java.nio.file.attribute.BasicFileAttributes
 object GhiAmBaiCap {
     const val TEP_CO = "a2/in/record-test.json"
     private const val TOI_DA_BYTE = 256
-    private val CO = Regex("""\s*\{\s*"record_test"\s*:\s*(true|false)\s*}\s*""")
+    // Android dùng ICU: cả hai ngoặc JSON literal phải escape (JVM chấp nhận dấu đóng trần).
+    private val CO = Regex("""\s*\{\s*"record_test"\s*:\s*(true|false)\s*\}\s*""")
     private val CA = Regex("W(0[1-9]|[12][0-9]|30)")
 
     /** Chỉ đúng một field boolean, không nhận duplicate/field lạ/chuỗi "true"; thiếu/sai luôn tắt. */

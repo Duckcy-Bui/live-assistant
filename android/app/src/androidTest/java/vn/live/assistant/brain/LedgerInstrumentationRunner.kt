@@ -8,6 +8,7 @@ import org.junit.runner.notification.Failure
 import org.junit.runner.notification.RunListener
 import org.junit.runner.Description
 import vn.live.assistant.bimat.KhoKeyKeystoreInstrumentationTest
+import vn.live.assistant.giong.GhiAmBaiCapInstrumentationTest
 
 /** Chỉ nằm trong test APK; không mạng/model/key, không cần AndroidX tải thêm. */
 class LedgerInstrumentationRunner : Instrumentation() {
@@ -52,7 +53,9 @@ class LedgerInstrumentationRunner : Instrumentation() {
             val lop = when (arguments.getString("suite") ?: "ledger") {
                 "ledger" -> arrayOf<Class<*>>(SqliteLedgerStoreInstrumentationTest::class.java)
                 "key" -> arrayOf<Class<*>>(KhoKeyKeystoreInstrumentationTest::class.java)
-                "all" -> arrayOf(SqliteLedgerStoreInstrumentationTest::class.java, KhoKeyKeystoreInstrumentationTest::class.java)
+                "cap" -> arrayOf<Class<*>>(GhiAmBaiCapInstrumentationTest::class.java)
+                "all" -> arrayOf(SqliteLedgerStoreInstrumentationTest::class.java, KhoKeyKeystoreInstrumentationTest::class.java,
+                                 GhiAmBaiCapInstrumentationTest::class.java)
                 else -> error("invalid_suite")
             }
             val result = core.run(*lop)
