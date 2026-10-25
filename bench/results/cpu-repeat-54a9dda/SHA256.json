@@ -1,0 +1,197 @@
+{
+  "comparison-console-final.txt.gz": {
+    "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw_bytes": 0
+  },
+  "comparison-console.txt.gz": {
+    "sha256": "ee91786339f6909d8304ee31d1867c1e48532af07ede79bce1b3f7de83f3b43f",
+    "raw_sha256": "af7106edd360f40f332ba6e1edfc480e5043952e70be7ae4354e68aac0f8fa4f",
+    "raw_bytes": 21075384
+  },
+  "r1-android-tools.jsonl.gz": {
+    "sha256": "4cfac28ea6ef118dc8728d5e2a593d1fd5c3c1546bc307321c580d17aa5c96d0",
+    "raw_sha256": "602b5cddb984d4788fe78546a47c4849c84aace68824442e7adfb6d1787b2292",
+    "raw_bytes": 70971
+  },
+  "r1-android-tools.txt.gz": {
+    "sha256": "63522f16558946b9ef9eab3bde2a8529bb9d595dfa3065cbd8a3e0eb4c48d781",
+    "raw_sha256": "259f03935e75424eb47c23de0651e676c4f5146e6380ca0ff5741c4861b06726",
+    "raw_bytes": 352
+  },
+  "r1-android-tools.xml.gz": {
+    "sha256": "aca5335176fe69deb1725ce7bd9e0ab3c953b1f9e5fc2fd47cedeaec2be28001",
+    "raw_sha256": "8ba6946c7409223df0f1abdb85b2b1f4c0458c2c4d95df84adbe0ff60a5570e0",
+    "raw_bytes": 13420
+  },
+  "r1-app.jsonl.gz": {
+    "sha256": "86bf4b7d5a35d222a807543ea15a3058ccff7af0f9034e1eda20178b807d72f7",
+    "raw_sha256": "f5eeab4d1a49d210052887f92724d28be4cee6a00ffebac9bddba31ec3ff1f17",
+    "raw_bytes": 31734010
+  },
+  "r1-app.txt.gz": {
+    "sha256": "56d1ca33485fe0d5ed450a0f808fae33c0c5d56d044c6400066773dad06eff88",
+    "raw_sha256": "6557d2f0b1a5148b420c04b10469049775ba3cdf69d7f0f5c3379894f1c341d6",
+    "raw_bytes": 447
+  },
+  "r1-app.xml.gz": {
+    "sha256": "bcd419e13be58790d91ddb54da43605e5d0f1d83fe66ee2657818215395607fb",
+    "raw_sha256": "15877148370a27b1c31468f6735ea72179d1dc24783bc5e8b737c0577833b1dd",
+    "raw_bytes": 8453062
+  },
+  "r1-brain.jsonl.gz": {
+    "sha256": "c8104f42c78f5472c0c3d234c41de296aa0b5f3fe1dc0674fc6aabdbadd44fcc",
+    "raw_sha256": "74a4152dba5ad798a47393fe0914e7dff263a2fd8431aefa73a8471416237567",
+    "raw_bytes": 1514864
+  },
+  "r1-brain.txt.gz": {
+    "sha256": "92cdc451d04682cec43dac5efa239135a0c317c592a7766ad2a4c71455ac9291",
+    "raw_sha256": "6c6bd96fae0c686c3468de8f739e235e05013d9643854f3382f2b977d3bea90f",
+    "raw_bytes": 1116
+  },
+  "r1-brain.xml.gz": {
+    "sha256": "ef14a173db51819b686c2407f052838f0000ab5fadbd1f1fabd71b196d51be49",
+    "raw_sha256": "01b468ada0cfb0435e0fb9c2e2c891a1862f637c9925900a1c380f6375b78dc3",
+    "raw_bytes": 106794
+  },
+  "r1-ops.jsonl.gz": {
+    "sha256": "ae2fe0a6e37d673646da09c097d2fe4c5135a001bccc126e9d980bdfbdec7321",
+    "raw_sha256": "61167c79c33df4e743fd7cc677ef02791c0c9e148d2f68aaec53ac61765347e7",
+    "raw_bytes": 77674
+  },
+  "r1-ops.txt.gz": {
+    "sha256": "b0caf1cfaea1553b073d77fb7c7978dddab558dbab0f2e12598c0fcdae41b44c",
+    "raw_sha256": "536befe3fccfd9c3ae17b076e7f38ccda7d8df1bf8094153916e1e51cb5d06a0",
+    "raw_bytes": 348
+  },
+  "r1-ops.xml.gz": {
+    "sha256": "45ecf14f49e61fd20c8e231d4a709aa3cf2bb1925d713c4ab52344ae41fc6e42",
+    "raw_sha256": "c2bf40d1092717213884dd473b828eacf91fc9cd10fdfe77d7baa0f00a627fd3",
+    "raw_bytes": 13847
+  },
+  "r1-tests.jsonl.gz": {
+    "sha256": "30fab9e5f0887f7da726f875cc9980af0bd9f5978ff45042ed1d7a0fe38c320c",
+    "raw_sha256": "c3b836b7f62c7f07f63937349367e7cec106db021f02a85eb9db79a388dd9a5b",
+    "raw_bytes": 784804
+  },
+  "r1-tests.txt.gz": {
+    "sha256": "6cd4620c401d10b36487076e548fe74777e12c79f29d5f00e60530a55b46e2fe",
+    "raw_sha256": "564f0121fea3a2395990e3eb3b34200aa93418cd4458faeded4d2023ce6aff54",
+    "raw_bytes": 1176
+  },
+  "r1-tests.xml.gz": {
+    "sha256": "953c817582fd22fe52ecd91a7d7fa3b6d718d000dd1691d5ba238b5b0b909525",
+    "raw_sha256": "d42d87717bfd267709e74f69725d157d2147ea4e1fcf2c2037f67e06c5a1fa85",
+    "raw_bytes": 178691
+  },
+  "r1-voice.jsonl.gz": {
+    "sha256": "434c2fcaaeb31189a71fc0cb51a05290b86d36ea979e31c6bbf3b14791615e47",
+    "raw_sha256": "27594a4c5e566ddfb157af5438e66876c6fde9ac9ea0f2dc91c164cf1aafe9c1",
+    "raw_bytes": 750348
+  },
+  "r1-voice.txt.gz": {
+    "sha256": "1a1881148da0c25bdcfe9db6d57b8e4d052a39bb2a9db02cdfdfb179fcebc504",
+    "raw_sha256": "3c6be7f7ebfda4646e98d37a7287676ae9cd6c4fb4bbaa52e414a97ce0035b88",
+    "raw_bytes": 954
+  },
+  "r1-voice.xml.gz": {
+    "sha256": "7f90776608bfb7fb6e9d6a5c8e337d906604947b05402abf4fb1300ae96a0c7b",
+    "raw_sha256": "ece2794c40479f12e6ec7d1233b06c391a8c17fb2db9a6e526f527de82b6c7fd",
+    "raw_bytes": 170154
+  },
+  "r2-android-tools.jsonl.gz": {
+    "sha256": "5042a07261ce2aa8f7856e7e17f4710af626abada74c47db88bf0bff9b72bc0f",
+    "raw_sha256": "c8e0d3f0918d837f0b3b3dbced0368b42b931f3cd237cdea1b31020026ed7239",
+    "raw_bytes": 70962
+  },
+  "r2-android-tools.txt.gz": {
+    "sha256": "e940c0445035040237c64c37df30f4344b4bd2e7e3a5e4935b73fe9d5b9cfb78",
+    "raw_sha256": "692e65aab2dcb5ac3c867a632540251d9379c4c627feaf00f002598393db1f53",
+    "raw_bytes": 352
+  },
+  "r2-android-tools.xml.gz": {
+    "sha256": "482fafba7a1a98c51573166d42bdb2568aab9688bbfb8362230a8096ab1cd7b9",
+    "raw_sha256": "87f94e8d8d7e67f8763e5e7ed17e6208bba7437162678f5ee92826656ba8e069",
+    "raw_bytes": 13420
+  },
+  "r2-app.jsonl.gz": {
+    "sha256": "49967e9d2ba9128a4a7acad1911f17492805ddf635008d4ab3587d048505257a",
+    "raw_sha256": "5dc8761e504c80809a7768362ab2e79d08113974059f3e84a4df10d9c2828360",
+    "raw_bytes": 31734010
+  },
+  "r2-app.txt.gz": {
+    "sha256": "b9b9eca425d943ba7c9c379d5169e839969066ea6b5580ad1b35c151515f300c",
+    "raw_sha256": "8f41c86464c549571498122f27d240444d732d148612d5175614a739cc26e6ac",
+    "raw_bytes": 447
+  },
+  "r2-app.xml.gz": {
+    "sha256": "0ffc3c43caf04f7d77a6a58cdc5b1e37c7be514c3f504c382035b35d090436d6",
+    "raw_sha256": "2a3fe12c94cf39ba45e71bc824a4799f66931f962d0795ffa7e9205e53e8791b",
+    "raw_bytes": 8453061
+  },
+  "r2-brain.jsonl.gz": {
+    "sha256": "f7d8eb408f83b7d8434fe0107af6d589c2aee19c0e71753c4fc94dadec84cff6",
+    "raw_sha256": "e4fffbfc5843a4ed09f9d57022996409a538305416b333821c5314b40a020b13",
+    "raw_bytes": 1514770
+  },
+  "r2-brain.txt.gz": {
+    "sha256": "fdc20fbfd65b012d9ab822650f0cb5e4800eba87bd5ce1f176c7dd2e2c50cecf",
+    "raw_sha256": "a1f518a1faf69304ef764849c85b01fe1e0e06c8769a7b62e2743842a72d7054",
+    "raw_bytes": 1116
+  },
+  "r2-brain.xml.gz": {
+    "sha256": "03c8226e937abf097c2f95bcb16c3a5e621b118c9d85318d0c63b0e2d6d895a6",
+    "raw_sha256": "8da1e01ad04969dad565151544d1ffb502b48ccc08ff60c1e20585b93ed6acf1",
+    "raw_bytes": 106793
+  },
+  "r2-ops.jsonl.gz": {
+    "sha256": "4360ce23603fa41706d03f44c5855aa814e66b926671817095576ddf59415c6c",
+    "raw_sha256": "20188157d3c8c580e3cffea1e68dd1629562e8323896deb7cde0fff4aac21999",
+    "raw_bytes": 77667
+  },
+  "r2-ops.txt.gz": {
+    "sha256": "71a602902cfb23b769955b2c0aea875f7d4a3600a0c8099024f9dc6e421025b0",
+    "raw_sha256": "afbf6d19b6408be856c19c8bd8d96ce389778aad9f38950f4fc734f802e4c835",
+    "raw_bytes": 348
+  },
+  "r2-ops.xml.gz": {
+    "sha256": "e075316c0bf1d2ddcd6ab9f56c70865c77f4efce6356427b4af220adca06f91c",
+    "raw_sha256": "bfca13a069175dbf558ae066f243dca21d52e86c42deec5c55a58ac08450700f",
+    "raw_bytes": 13847
+  },
+  "r2-tests.jsonl.gz": {
+    "sha256": "274cdf502630298a4863d76885fbc72dd2f2ad7832d651671c57b2b242d0ddb4",
+    "raw_sha256": "e966c9beeaebe832a3e37c71b1ea61622fdff02b6be8f88445af5e6bbfebe764",
+    "raw_bytes": 784792
+  },
+  "r2-tests.txt.gz": {
+    "sha256": "7b2cf4ff85fb63cef07c048bbbc82de1eca00e5a458d1b025c3598a02ed75e0a",
+    "raw_sha256": "1c0643347e9d5c7efff83dd70eba0893c7fa7e9f4710d2d52bcd1b262b8ac6b6",
+    "raw_bytes": 1176
+  },
+  "r2-tests.xml.gz": {
+    "sha256": "382ac2bda1c89579b99fe4ab7957b52e6689573a1bf1ac0ac743de7dd62d612a",
+    "raw_sha256": "9ea6ba6b1005fabaed4d482e19c1f2a35ff8c35df0c41f0068269c362f3a89ed",
+    "raw_bytes": 178691
+  },
+  "r2-voice.jsonl.gz": {
+    "sha256": "ca156161df94bdd567c381a1df838e21c44643cf716afc9e5beca0ae78911310",
+    "raw_sha256": "4950582bdbc47a40036ac335c752338c17fe5d350ba7d6c79e230f9da1c8cc62",
+    "raw_bytes": 750426
+  },
+  "r2-voice.txt.gz": {
+    "sha256": "a7a23d7a1abcea4c8becac7fd98c3e5cefeca8fd511247e79943278bacb99abd",
+    "raw_sha256": "54cebd6c9b67895a44a468ca0d64c8983c63734ee993a33b6c70c15fcbb49812",
+    "raw_bytes": 954
+  },
+  "r2-voice.xml.gz": {
+    "sha256": "b408b0aa3a6641f243ae67ea3e49ef8a5849aa5fa5d70a3cbf08f6786383f9ec",
+    "raw_sha256": "54a4ec56211259358ad2049f0bf297040ce824751bf771a7086a0b2cb9e3ac3b",
+    "raw_bytes": 170154
+  },
+  "summary.json.gz": {
+    "sha256": "7d6f9b68c50f9e84d3c0ec1d5802c05ac6ac961876c70d1491a679a3473d67ae",
+    "raw_sha256": "4ab906aeab875e0b8de6245bb2558c8d9880d98e471b8fc89e8827488650ad1f",
+    "raw_bytes": 10317
+  }
+}

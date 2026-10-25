@@ -1,0 +1,404 @@
+{
+  "revision": "54a9dda3070b8e7e30738b7ee75e4461a23e262f",
+  "threshold_seconds": 10,
+  "threshold_basis": "setup+call+teardown; excludes nested subtest time",
+  "suites": [
+    {
+      "round": 1,
+      "suite": "brain",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/brain",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-brain.xml"
+      ],
+      "started": "2026-10-25T11:38:38+07:00",
+      "seconds": 104.563,
+      "exit_code": 0,
+      "summary": [
+        "736 passed, 3 skipped, 3166 subtests passed in 104.05s (0:01:44)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 104.223, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 1,
+      "suite": "app",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/app/tests",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-app.xml"
+      ],
+      "started": "2026-10-25T11:40:22+07:00",
+      "seconds": 71.155,
+      "exit_code": 0,
+      "summary": [
+        "191 passed in 70.19s (0:01:10)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 70.574, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 1,
+      "suite": "voice",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/voice",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-voice.xml"
+      ],
+      "started": "2026-10-25T11:41:34+07:00",
+      "seconds": 137.998,
+      "exit_code": 0,
+      "summary": [
+        "647 passed, 1 skipped, 4 deselected in 137.45s (0:02:17)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 137.657, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 1,
+      "suite": "tests",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "-c",
+        "tests/pytest.ini",
+        "tests",
+        "-m",
+        "not gpu and not live_api",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-tests.xml"
+      ],
+      "started": "2026-10-25T11:43:52+07:00",
+      "seconds": 36.897,
+      "exit_code": 0,
+      "summary": [
+        "800 passed, 81 subtests passed in 36.47s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 36.612, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 1,
+      "suite": "ops",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "ops",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-ops.xml"
+      ],
+      "started": "2026-10-25T11:44:29+07:00",
+      "seconds": 0.615,
+      "exit_code": 0,
+      "summary": [
+        "105 passed, 27 subtests passed in 0.36s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.455, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 1,
+      "suite": "android-tools",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "android/tools",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r1-android-tools.xml"
+      ],
+      "started": "2026-10-25T11:44:29+07:00",
+      "seconds": 1.166,
+      "exit_code": 0,
+      "summary": [
+        "93 passed, 22 subtests passed in 0.89s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.985, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "brain",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/brain",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-brain.xml"
+      ],
+      "started": "2026-10-25T11:44:30+07:00",
+      "seconds": 122.736,
+      "exit_code": 0,
+      "summary": [
+        "736 passed, 3 skipped, 3166 subtests passed in 122.19s (0:02:02)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 122.366, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "app",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/app/tests",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-app.xml"
+      ],
+      "started": "2026-10-25T11:46:33+07:00",
+      "seconds": 71.478,
+      "exit_code": 0,
+      "summary": [
+        "191 passed in 70.73s (0:01:10)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 71.134, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "voice",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "server/voice",
+        "-m",
+        "not gpu",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-voice.xml"
+      ],
+      "started": "2026-10-25T11:47:45+07:00",
+      "seconds": 143.238,
+      "exit_code": 0,
+      "summary": [
+        "647 passed, 1 skipped, 4 deselected in 142.49s (0:02:22)",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 142.803, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "tests",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "-c",
+        "tests/pytest.ini",
+        "tests",
+        "-m",
+        "not gpu and not live_api",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-tests.xml"
+      ],
+      "started": "2026-10-25T11:50:08+07:00",
+      "seconds": 45.111,
+      "exit_code": 0,
+      "summary": [
+        "800 passed, 81 subtests passed in 44.64s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 44.785, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "ops",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "ops",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-ops.xml"
+      ],
+      "started": "2026-10-25T11:50:53+07:00",
+      "seconds": 0.615,
+      "exit_code": 0,
+      "summary": [
+        "105 passed, 27 subtests passed in 0.34s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 0.431, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    },
+    {
+      "round": 2,
+      "suite": "android-tools",
+      "command": [
+        "/home/duckcy/work/live-assistant/.venv/bin/python",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/tests/fixtures/cpu-repeat-54a9dda/cpu_audit.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-o",
+        "faulthandler_timeout=120",
+        "android/tools",
+        "--junitxml",
+        "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/cpu-repeat-54a9dda/r2-android-tools.xml"
+      ],
+      "started": "2026-10-25T11:50:53+07:00",
+      "seconds": 1.266,
+      "exit_code": 0,
+      "summary": [
+        "93 passed, 22 subtests passed in 1.00s",
+        "QA_AUDIT={\"blocked_attempts\": [], \"seconds\": 1.089, \"local_hostname_resolution_allowed\": true, \"local_self_interface_connect_allowed\": true, \"inherited_by_subprocess\": false}"
+      ]
+    }
+  ],
+  "node_counts": {
+    "r1-brain": 739,
+    "r1-app": 191,
+    "r1-voice": 648,
+    "r1-tests": 800,
+    "r1-ops": 105,
+    "r1-android-tools": 93,
+    "r2-brain": 739,
+    "r2-app": 191,
+    "r2-voice": 648,
+    "r2-tests": 800,
+    "r2-ops": 105,
+    "r2-android-tools": 93
+  },
+  "dynamic_id_policy": "Only test_protocol malformed-packet timestamp bytes [8:16]; all other bytes+expected error retained as SHA256",
+  "dynamic_raw_ids": 14,
+  "dynamic_stable_ids": 8,
+  "slow_tests": [
+    {
+      "suite": "tests",
+      "nodeid": "test_limits_runner.py::test_all_limits_send_correct_setup_and_server_drops_old_frame",
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "seconds": [
+        24.526633,
+        24.521323
+      ],
+      "call_seconds": [
+        24.526065,
+        24.520727
+      ]
+    },
+    {
+      "suite": "voice",
+      "nodeid": "server/voice/tests/test_bridge.py::test_barge_in_through_ws_full_duplex",
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "seconds": [
+        16.292185,
+        16.324891
+      ],
+      "call_seconds": [
+        16.291927,
+        16.324496
+      ]
+    },
+    {
+      "suite": "voice",
+      "nodeid": "server/voice/tests/test_vieneu_local.py::test_five_long_sentences_all_vieneu_zero_shop_calls",
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "seconds": [
+        12.934532,
+        12.944068
+      ],
+      "call_seconds": [
+        12.930394,
+        12.93976
+      ]
+    },
+    {
+      "suite": "brain",
+      "nodeid": "server/brain/test_usage_corrections.py::UsageCorrectionsTests::test_random_event_orders_never_reduce_exposure_or_admit_over_cap",
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "seconds": [
+        12.807292,
+        6.593087
+      ],
+      "call_seconds": [
+        12.806042,
+        6.591044
+      ]
+    },
+    {
+      "suite": "voice",
+      "nodeid": "server/voice/tests/test_stt_hint.py::test_bat_co_ban_tam_toi_brain_som_hon",
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "seconds": [
+        11.971152,
+        11.949608
+      ],
+      "call_seconds": [
+        11.970909,
+        11.949405
+      ]
+    }
+  ],
+  "changed_results": [],
+  "changed_subtests": []
+}
