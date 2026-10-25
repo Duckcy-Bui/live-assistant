@@ -18,7 +18,7 @@ M1.save vốn dọn bản sống cũ nếu chấp nhận bản21. M4 KHÔNG sử
 
 Bản hết hạn được M1 dọn theo chính sách hiện hành; đồng hồ lùi dùng watermark, không tự khóa tạo. Cờ tắt vẫn xem/xóa note cũ theo M3.
 
-Chỉ thông báo thành công sau M1 ghi và readback thành công. Lỗi nội dung trước I/O cho sửa nháp và xác nhận token mới. Đầy/xung đột/lỗi I/O giữ chữ nháp trên màn nhưng khóa lưu, cần người dùng mở lại danh sách kiểm trước khi tạo tiếp; không tự thử lại hoặc đổi ID sau lỗi chưa rõ. Tệp có thể đã ghi dù readback báo lỗi; không coi lỗi là chưa có note. Không đổi key/ledger/GO/giới hạn tiền.
+Chỉ thông báo thành công sau M1 ghi và readback thành công. Lỗi nội dung trước ghi note cho sửa nháp và xác nhận token mới. Đầy/xung đột/lỗi I/O giữ chữ nháp trên màn nhưng khóa lưu, cần người dùng mở lại danh sách kiểm trước khi tạo tiếp; không tự thử lại hoặc đổi ID sau lỗi chưa rõ. Tệp có thể đã ghi dù readback báo lỗi; không coi lỗi là chưa có note. Không đổi key/ledger/GO/giới hạn tiền.
 
 JVM dùng kho POSIX tạm: xác nhận/hủy/token/cờ, đủ20/19→20/đầy sau nháp, writer chen trước M1save, giữ nội dung và nguồn, lọc bí mật giả, lỗi sau ghi, TTL/clock. Đây không chứng minh Android Os/FD/SELinux, độ bền kill-reopen hay render/privacy/IME/recents trên A06. AM1–AM4 vẫn cổng riêng; không mở cờ từ công việc offline.
 

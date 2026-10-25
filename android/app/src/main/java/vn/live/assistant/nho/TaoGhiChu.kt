@@ -50,7 +50,7 @@ class TaoGhiChu(private val kho: MemoryNoteStore, private val master: Boolean = 
             return kho.save(t.ban.profile, t.ban.id, "manual-${t.ban.id}", t.content, scope,
                 t.ban.epoch, 0, true).also { huy() }
         } catch (e: NoteError) {
-            // Các lỗi schema này được M1 chặn TRƯỚC mọi I/O ghi; cho sửa nháp rồi xác nhận mới.
+            // Các lỗi schema này được M1 chặn trước khi ghi note; cho sửa nháp rồi xác nhận mới.
             if (!loiNoiDung(e.code) && e.code != "profile_full") huy()
             throw e
         } catch (e: Exception) { huy(); throw e }
