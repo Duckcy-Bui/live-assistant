@@ -1296,3 +1296,6 @@ T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9ed
 - 10-25 18:38 GỘP docs O2 (nghiên cứu 851b4feb + phương án 7f1d0c7e + qa d77398d5) → main a177ac31 (docs/bench, không chạy suite). Q14 chờ owner.
 - 10-25 18:39 owner hỏi team: 5 Codex đủ cờ; brain phân tích Q11; qa → APK main v3 cho buổi A06.
 - 10-25 18:42 qa APK main v3 f04a1080: ff179776 (= lead build lúc gộp Android 15a3724a → tái lập), 24.032.246 byte, mọi cờ TẮT; qa 044030d8. APK sẵn cho buổi A06.
+- 10-25 18:43 brain phân tích Q11 lượt 5 65e8d9c3: BCH p50 3286/≤3,5s 13/20; B2 3536/9/20; cặp B2−BCH +181ms; B2 không chạm 240 (max 178). → qa kiểm; po chấm mù trước.
+- 10-25 18:45 watchdog: brain đóng gói mù Q11, qa kiểm phân tích; po chờ gói mù; voice/frontend rảnh (không việc độc lập owner).
+- 10-25 18:45 cron: brain gói mù Q11, qa kiểm phân tích, khác chờ; A06 không nối.
