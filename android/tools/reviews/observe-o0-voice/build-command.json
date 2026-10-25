@@ -1,0 +1,32 @@
+{
+  "started": "2026-10-25T17:16:50+07:00",
+  "load_start": [
+    3.697265625,
+    4.044921875,
+    2.76708984375
+  ],
+  "command": [
+    "/tmp/la-voice-o0-8c91807a-d0qqecqv/android/gradlew",
+    "-p",
+    "/tmp/la-voice-o0-8c91807a-d0qqecqv/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "clean",
+    ":app:assembleDebug",
+    ":app:testDebugUnitTest",
+    "--console=plain"
+  ],
+  "env": {
+    "ANDROID_HOME": "/home/duckcy/Android/Sdk",
+    "JAVA_HOME": "/home/duckcy/Android/jdk-21",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "exit_code": 0,
+  "finished": "2026-10-25T17:17:20+07:00",
+  "load_end": [
+    4.9580078125,
+    4.35107421875,
+    2.9130859375
+  ]
+}

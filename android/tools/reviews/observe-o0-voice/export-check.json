@@ -1,0 +1,4 @@
+{
+  "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 <venv>/python android/tools/observe_policy_vectors.py --check",
+  "result": "OBSERVE_ORACLE_MATCH snapshots=174 HMAC=10 sha256=8be570e88d7d729a416cf95f3be0bbcaee2acbe4c68b7f9e1095428973be70d4"
+}

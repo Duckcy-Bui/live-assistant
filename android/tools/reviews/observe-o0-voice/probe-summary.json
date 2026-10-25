@@ -1,0 +1,15 @@
+{
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_names": [
+    "flagsAndRejectedTransitionsNeverMutateQuota",
+    "requestExtendsQuotaButCannotResurrectExpiredGroup",
+    "dedupExpiryIsSeparateImmutableStoreAndNeverChangesQuota",
+    "hmacFramingSeparatesUtf8NulTypeAndKey",
+    "speechCountsWhenCancelledAndCooldownUsesEnd",
+    "overloadWaitsForEnoughSlotsAndIgnoresInputOrder"
+  ],
+  "nine_candidate_files_unchanged_after_probes": true
+}

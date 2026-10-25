@@ -1,0 +1,47 @@
+{
+  "candidate": "8c91807ae5ea57477de4344abc48bcf319057fc7",
+  "base": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "changed_files": [
+    "android/app/src/main/java/vn/live/assistant/brain/observe/ObserveDedup.kt",
+    "android/app/src/main/java/vn/live/assistant/brain/observe/ObservePolicy.kt",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveCoreTest.kt",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveOracleTest.kt",
+    "android/app/src/test/resources/brain/observe-policy-v1.json",
+    "android/tools/observe_policy_vectors.py",
+    "android/tools/reviews/ANDROID-OBSERVE-O0-EVIDENCE.json",
+    "android/tools/reviews/ANDROID-OBSERVE-O0.md",
+    "android/tools/test_observe_policy_vectors.py"
+  ],
+  "production": [
+    {
+      "file": "android/app/src/main/java/vn/live/assistant/brain/observe/ObserveDedup.kt",
+      "imports": [
+        "import java.nio.ByteBuffer",
+        "import javax.crypto.Mac",
+        "import javax.crypto.spec.SecretKeySpec"
+      ],
+      "lines": 42
+    },
+    {
+      "file": "android/app/src/main/java/vn/live/assistant/brain/observe/ObservePolicy.kt",
+      "imports": [
+        "import java.math.BigDecimal"
+      ],
+      "lines": 149
+    }
+  ],
+  "no_config_manifest_build_dependency_permissions_changed": true,
+  "pc_oracle": {
+    "snapshots": 174,
+    "hmac": 10,
+    "artifact_sha256": "8be570e88d7d729a416cf95f3be0bbcaee2acbe4c68b7f9e1095428973be70d4",
+    "export_check": "MATCH"
+  },
+  "python": {
+    "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 <venv>/python -m server.brain.reviews.check_t584c_offline <review>/python android/tools/test_observe_policy_vectors.py",
+    "passed": 3,
+    "seconds_pytest": 0.15,
+    "audit": "python/audit.json"
+  },
+  "only_two_new_production_files": true
+}

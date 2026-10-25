@@ -1,0 +1,29 @@
+{
+  "full": {
+    "tests": 632,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": 62,
+  "focused": [
+    {
+      "name": "vn.live.assistant.brain.observe.ObserveCoreTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.live.assistant.brain.observe.ObserveOracleTest",
+      "tests": 174,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "apk_sha256": "4128385a351449d0153b02c3fa2e5be89edc87dc5fbc2f13d86b177c432f4638",
+  "apk_bytes": 23966651,
+  "apk_excludes_vectors": true,
+  "nine_candidate_sources_unchanged": true
+}

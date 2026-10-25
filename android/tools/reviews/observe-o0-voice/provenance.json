@@ -1,0 +1,29 @@
+{
+  "revision": "8c91807ae5ea57477de4344abc48bcf319057fc7",
+  "base": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "archive": "/tmp/la-voice-o0-8c91807a-d0qqecqv",
+  "archive_paths": [
+    "android",
+    "profiles",
+    "server/brain",
+    "pytest.ini"
+  ],
+  "archive_sha256": "771c42f1a552eb83af783949c60abc310ac25fd592e1bab4d88277ae4ca8f054",
+  "load_before_archive": [
+    2.9853515625,
+    3.9423828125,
+    2.71337890625
+  ],
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/brain/observe/ObserveDedup.kt": "6998a2f3cfb20df8990fed78389110ff6271a9f808dc815ad87bbd4430a4617e",
+    "android/app/src/main/java/vn/live/assistant/brain/observe/ObservePolicy.kt": "128661de9622bd1c367faaefbb420e13fca4460b421b055b973b470f256165b7",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveCoreTest.kt": "e79428180e8b778f151c766e50ced768929131f1256f997f8a25f346ef3c31e7",
+    "android/app/src/test/java/vn/live/assistant/brain/observe/ObserveOracleTest.kt": "5b3113946f961bc6ebdcdfc7bca3d527e419721e65994294a0dc20708a88cee1",
+    "android/app/src/test/resources/brain/observe-policy-v1.json": "8be570e88d7d729a416cf95f3be0bbcaee2acbe4c68b7f9e1095428973be70d4",
+    "android/tools/observe_policy_vectors.py": "4bfdd38c89e5cb6938dbdbb02dc64bb16fa713c2bd8f2a18e4d25d120768f093",
+    "android/tools/reviews/ANDROID-OBSERVE-O0-EVIDENCE.json": "f10735d524659ba808e1779bcb999ccecb5c6f12a3bf50c2f4a2eb7521fa794b",
+    "android/tools/reviews/ANDROID-OBSERVE-O0.md": "cc228f5aed4d15bf94df9c197c49b7f7159960ee1e668f750268118606bc70ed",
+    "android/tools/test_observe_policy_vectors.py": "5fc2a141ec369cffcd618d8b49a188abc3aae4ec62ddb95f36c698168b7f9088"
+  },
+  "review_branch_base": "d1d6b4204e12dd79ed11531bf17617919ad15045"
+}

@@ -1,0 +1,33 @@
+{
+  "started": "2026-10-25T17:18:23+07:00",
+  "load_start": [
+    3.71240234375,
+    4.09130859375,
+    2.91357421875
+  ],
+  "command": [
+    "/tmp/la-voice-o0-8c91807a-d0qqecqv/android/gradlew",
+    "-p",
+    "/tmp/la-voice-o0-8c91807a-d0qqecqv/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.brain.observe.ObserveReviewerProbe",
+    "--console=plain"
+  ],
+  "source_change": "chỉ thêm probe reviewer vào src/test của archive sau khi chụp632JUnit candidate",
+  "env": {
+    "ANDROID_HOME": "/home/duckcy/Android/Sdk",
+    "JAVA_HOME": "/home/duckcy/Android/jdk-21",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "exit_code": 0,
+  "load_end": [
+    3.8310546875,
+    4.1044921875,
+    2.9306640625
+  ],
+  "finished": "2026-10-25T17:18:32+07:00"
+}
