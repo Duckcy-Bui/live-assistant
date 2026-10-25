@@ -10,5 +10,5 @@
   },
   "apk_sha256": "f632f6101f63da33690d97e0cca9b4069a3dcc26b3c14e41733e9f472776dd3d",
   "apk_size": 23737148,
-  "build_log": "clean-build.log"
+  "build_log": "clean-build.log.gz"
 }
