@@ -73,6 +73,7 @@ def test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo():
             session, = hub.sessions.values()
             assert session.active and session.conn is None and session.detached_mono is not None
             ttl = hub.cfg.session_ttl_s
+            now[0] = time.monotonic()               # ghim lại mốc trước hai checkpoint
             session.detached_mono = now[0] - ttl / 2
             await hub._gc()                         # tuổi 0,5 TTL: chưa được nhả
             assert hub.sessions.get(session.id) is session and session.active
