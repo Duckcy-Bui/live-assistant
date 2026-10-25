@@ -505,3 +505,7 @@
 - 2026-10-25T09:38:05+07:00 — GPUQ6 RUNNING theoGO09:34tới10:00:3710188f/38CPUPASS;30WAV×4arms,câuxongxoá,kho600,khôngAPI/listener/TTS/key. Servercápđãtắt/postchecksạch,trảslotcũ.
 
 - 2026-10-25T09:42:55+07:00 — XONG Q6offline2e1b9708:120decode,30WAV+30metađãxoá,kho0;WER38/38/49/77trên379. CLEAN09:38:38compute[]60MiB0%/8770–8771trống,trảslot;đãbáolead+QA,giữWERcáp40/379,glossary16mụcUNRUN.
+
+- 2026-10-25T09:51:08+07:00 — START theo lead09:50:ứngviênpromptNestWidget đủ16cụmglossarycôngkhai+testCPU/tổnghợp, nhánhla-voice-nestwidget-prompt từ2e1b9708. Khôngđổi runtime/main/manifest,khôngâmowner/GPU/model/API/listener.
+
+- 2026-10-25T09:53:12+07:00 — XONG promptNestWidget659e30e5:16cụm170byte/17CPUfakePASS,khôngđổiruntime. Đãbáolead JSONfc1817bd…,WER/trễchưađo,chờlầnđọcmới/GO,khôngGPU/API.
