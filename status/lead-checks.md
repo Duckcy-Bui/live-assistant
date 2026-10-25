@@ -1100,3 +1100,8 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:30 frontend lô 1 test brain 32ce3690 (observe+t540, 41 PASS) → brain review.
 - 10-25 13:30 po Q12 copy nháp 0b9ff3a7 (12 dòng docs + 4 chuỗi UI); po chờ owner.
 - 10-25 13:35 cron: voice review M1, brain review lô1, frontend full brain lô1, po/qa chờ; A06 không nối.
+- 10-25 13:36 watchdog: qa rảnh → khép điều tra SQLite 'database is locked' (L63 review); po chờ owner.
+- 10-25 13:36 voice M1 CHƯA ĐẠT: P2 rò FD AndroidNoteFiles.kt:76–93 (FileOutputStream(fd) không đóng FD). Giao brain sửa sau review lô 1.
+- 10-25 13:38 brain review lô 1 ĐẠT 55c32d3c (brain gửi nhầm 8b47ee86, đã đính chính; lead tự tìm đúng trước). Cand lô 1: 32ce3690+b056a162+55c32d3c, 6 bộ đang chạy.
+- 10-25 13:42 brain sửa FD M1 b3a20b62 → voice kiểm lại.
+- 10-25 13:44 GỘP lô 1 test brain → main e0d76c99: frontend 32ce3690/b056a162/8b11e590 (làm thay brain) + brain review 55c32d3c. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (8b11e590 chỉ thêm report reviews/).

@@ -432,3 +432,7 @@
 - 2026-10-25T13:27:05+07:00 Theo lead bỏ PYTHONPATH: SIGINT pytest owned2252755→exit2/audit[]/cleanupxong,khôngCPUstart. Chuyển la-test-brain-waits-main từmain1a9356cd,pickf547+a161→9ae97679+a877aaa0; cập nhậtprobeBASEmới. Chờ danh sáchvoice, đangfocusedlệnhchuẩn khôngPYTHONPATH.
 
 - 2026-10-25T13:31:08+07:00 Lô3FAILriêng32ce3690(nềnmain1a9356cd),probe b056a162;focusedchuẩn41PASS+18sub,198assert/4probe/audit[]. FullchuẩnkhôngPYTHONPATHđang chạy; censuscòn lạiđểlô≤5filesau.
+
+- 2026-10-25T13:40:40+07:00 XONG lô 1 ba ca FAIL, làm thay cho la-brain: source 32ce3690, probe b056a162, report 8b11e590. Full chuẩn không PYTHONPATH thường/tải đều 787 PASS +3194 sub/4 skip/0 lỗi (167,61s/334,95s), audit[]. Review brain 55c32d3c ĐẠT; 198 assertion giữ. Cây sạch, đã báo lead; census còn lại để lô ≤5 file sau.
+
+- 2026-10-25T13:42:50+07:00 NHẬN lô 2 làm thay la-brain: đang rà nguồn readonly, chờ lead báo main đã gộp lô 1 mới tạo nhánh. Dự kiến 5 test files nhiều guard ≤3s: commands/cancel_cost/observe/money_pipeline/t570_entrypoint; giữ sleep byte/hedge và policy deadline.
