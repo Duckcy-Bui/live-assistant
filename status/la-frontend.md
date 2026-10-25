@@ -398,3 +398,5 @@
 - 2026-10-25T11:49:06+07:00 — T6.5a codeadffde73 trênla-android-a5-settings đãchốt15fileAndroid, POcopy026031f4 nguyênvăn; 5PythonPASS0,05s từarchive. Đangcleanbuild/unit/lint cuối ở /tmp/la-frontend-a5-adffde73 tríchgitarchive(không.git), khôngAPI/adb/GPU. Runtimeprompt/ledger/GO/profilesnguồn/voicekhôngđổi; chờkếtquả buildcuối.
 
 - 2026-10-25T11:51:52+07:00 — DONE T6.5a adffde737d7adebc530cd86846a783ba05b39845: archivecleanbuild63s/322JVM0fail(12mới)/5PythonPASS/lint0error9warning; APKe982d4d7fb7e4ad5c36f4eccc24a9a42e41e626488ba121d213424febc2a9d2e. Leadđãnhận/POkiểmchữ+QAreview. ChuyểnT6.2ctheolead từ8993ec13, khôngadb/cài/API.
+
+- 2026-10-25T11:55:06+07:00 — START T6.2c pin/nhiệt offline: la-android-battery-log từ8993ec13, mỗi60s 4chỉsố khi phiên chạy/unplugged, defaultoff/GOriêng/private600/max2h/retention7ngày. Khôngadb/cài/API/GPU/key; unit+buildgitarchive.

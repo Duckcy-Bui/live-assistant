@@ -1014,3 +1014,7 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:52 po B2 pin fdd64211 (doc SHA 6e47973f); po đang kiểm chữ T6.5a.
 - 10-25 11:52 qa CPU 2 lượt 6b8bd978 trên 54a9dda3: 12/12 exit0, không outcome đổi, 5 node >10s (limits_runner 24,5s max). Không flake; giữ nguyên.
 - 10-25 11:53 GỘP T5.80 → main 6d5188ca: brain 6eba1472 + qa e48697a8/ad1ed6b3. CPU: brain 753/3skip, tests 800, voice 643, app 190, android-tools 93, node 284.
+- 10-25 11:54 GO GPU slot voice T5.82 (VieNeu 23 đoạn + Whisper, 0đ); lead giữ không run thật tới khi trả GPU.
+- 10-25 11:54 po T6.5a chữ ĐÚNG 78649238; giao po B2-ngắn ≤2400 byte tổng (dự phòng) + nháp Q11 owner.
+- 10-25 11:55 watchdog: 5 agent chạy (po B2-ngắn/Q11 nháp, voice T5.82 GPU, brain T5.81 B2/Q11, frontend T6.2c contract ổn, qa T6.2b/T6.5a). Cand T5.81(1) 5edd4100+qa ed369cb0: lead đọc diff (finish event, consumer if/elif bỏ qua kind lạ), CPU đang chạy.
+- 10-25 11:55 cron: 5 agent chạy, không chặn; A06 không nối; cand T5.81(1) CPU đang chạy.
