@@ -77,3 +77,5 @@ CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 \
 ```
 
 Evidence: `bench/results/l63-runner-review/summary.json`, gzip raw fixture reports/JUnit/trace và SHA256.json; probes ở `tests/fixtures/l63-runner-review/`. Raw đầy đủ còn ở owned `.scratch/l63-*`; không đổi artifact owner. Chỉ kết luận mã L63/fixture và các kiểm nêu trên; lỗi SQLite full suite vẫn mở, A4 dừng theo L-64 được ghi báo cáo riêng.
+
+Probe riêng dùng tên `qa_conditions.py`/`qa_sqlite_trace.py`, chỉ chạy bằng pytest explicit qua CPU guard; không tự collect trong full suite thông thường. Đổi tên sau lần đo, bytes code không đổi; JUnit vẫn giữ tên file tại lúc chạy.

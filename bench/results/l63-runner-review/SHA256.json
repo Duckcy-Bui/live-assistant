@@ -1,8 +1,6 @@
 {
-  "bench/L63-RUNNER-REVIEW.md": "6078633f1a599d9c343fedd86e633bcc21abc504723cb3458b5127c8462c709a",
-  "tests/fixtures/l63-runner-review/test_qa_conditions.py": "944252d9e2ac005d4d7d2fd5397bfd0babf6d6fa88832f038745d4c677e6d2a6",
+  "bench/L63-RUNNER-REVIEW.md": "9a6eb3366b6d16730295525db18b8cd27c01c6a828873d22b3fa6edf3edc62a5",
   "tests/fixtures/l63-runner-review/cpu_guard.py": "4758aa4cd6ff55c627e3a7d5b78530a49c98a7041b633c2971dc0dd6011aa8f1",
-  "tests/fixtures/l63-runner-review/test_sqlite_trace.py": "98a94d94a4631158b7b6c55ae072c0658190e603a37f32d45e46fa37d1135a83",
   "bench/results/l63-runner-review/sqlite-overlap.json": "f44a65151dfa6eb3b6bfe4a36fc2c8cb03c35443e7ab9d06ed986879ebb703b6",
   "bench/results/l63-runner-review/sqlite-junit.xml.gz": "32a8db9ac51899951cdc330510024536bccd24e95d73b0d162a06da54f17d435",
   "bench/results/l63-runner-review/before-legacy69-result.json.gz": "07bb237b19474334f24e34c59bc80f552e396982f6bfbcf413c37da68a15dfd6",
@@ -14,5 +12,7 @@
   "bench/results/l63-runner-review/qa-probes-junit.xml.gz": "52b3cadb86f272d112f24440a8e3d65d7e98faf953a291b06e4a41b034e5204d",
   "bench/results/l63-runner-review/sqlite-summary.json": "a6ceb8f4b1b44953e575d7226b88e9a8b5ef806f3cbce034518ec9349fe2796b",
   "bench/results/l63-runner-review/summary.json": "b02f24046f59ba1e8da3cde1562bae35a2330116d00e8caec1ae062efd9eeb12",
-  "bench/results/l63-runner-review/before-three-e2e.log.gz": "a0ed258a2a6f850b9834ca20d5a6f6ba87f9a5b3aa8b5257d64489dd9ac0f0a3"
+  "bench/results/l63-runner-review/before-three-e2e.log.gz": "a0ed258a2a6f850b9834ca20d5a6f6ba87f9a5b3aa8b5257d64489dd9ac0f0a3",
+  "tests/fixtures/l63-runner-review/qa_conditions.py": "944252d9e2ac005d4d7d2fd5397bfd0babf6d6fa88832f038745d4c677e6d2a6",
+  "tests/fixtures/l63-runner-review/qa_sqlite_trace.py": "98a94d94a4631158b7b6c55ae072c0658190e603a37f32d45e46fa37d1135a83"
 }
