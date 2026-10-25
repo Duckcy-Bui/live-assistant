@@ -1,0 +1,20 @@
+{
+  "evidence_owner": "la-voice",
+  "evidence_commit": "7b74429dcac687c062c87f8b0324c9f761e9baca",
+  "report": "server/voice/tests/T5.84-IMPORT-FIX.md",
+  "report_sha256": "5a1957436c37d5e6f6dfeab937aaeb96bcf9fa3de6e14e99dbab9af9f445a25a",
+  "qa_reproduction_claim": false,
+  "source": "server/brain/test_observe.py:114",
+  "wait_for_s": 2,
+  "peer_failed_nodes": [
+    "ObserveTests::test_no_observe_while_turn_pending_or_engine_busy_or_draft",
+    "ObserveTests::test_no_stuck_inference_from_live_assistant_page_interaction"
+  ],
+  "peer_full_brain": {
+    "passed": 785,
+    "failed": 2,
+    "skipped": 4,
+    "subtests_passed": 3194
+  },
+  "separate_peer_rerun_does_not_erase_full_failure": true
+}

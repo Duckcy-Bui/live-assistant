@@ -1,0 +1,76 @@
+{
+  "revision": "f7947a3e76076edae803d270ece020af166768f7",
+  "files": [
+    {
+      "file": "server/voice/tests/test_bridge.py",
+      "only_qualified_import": true,
+      "assertions": 18
+    },
+    {
+      "file": "server/voice/tests/test_cap_audio.py",
+      "only_qualified_import": true,
+      "assertions": 43
+    },
+    {
+      "file": "server/voice/tests/test_commit_reuse.py",
+      "only_qualified_import": true,
+      "assertions": 28
+    },
+    {
+      "file": "server/voice/tests/test_recovery.py",
+      "only_qualified_import": true,
+      "assertions": 17
+    },
+    {
+      "file": "server/voice/tests/test_session.py",
+      "only_qualified_import": true,
+      "assertions": 58
+    },
+    {
+      "file": "server/voice/tests/test_speaker.py",
+      "only_qualified_import": true,
+      "assertions": 91
+    },
+    {
+      "file": "server/voice/tests/test_stt_hint.py",
+      "only_qualified_import": true,
+      "assertions": 19
+    },
+    {
+      "file": "server/voice/tests/test_textnorm.py",
+      "only_qualified_import": true,
+      "assertions": 28
+    },
+    {
+      "file": "server/voice/tests/test_tts.py",
+      "only_qualified_import": true,
+      "assertions": 75
+    },
+    {
+      "file": "server/voice/tests/test_usb_stt.py",
+      "only_qualified_import": true,
+      "assertions": 38
+    },
+    {
+      "file": "server/voice/tests/test_vieneu_local.py",
+      "only_qualified_import": true,
+      "assertions": 114
+    },
+    {
+      "file": "server/voice/tests/test_voice_preview.py",
+      "only_qualified_import": true,
+      "assertions": 41
+    },
+    {
+      "file": "server/voice/tests/test_wait_helpers.py",
+      "only_qualified_import": true,
+      "assertions": 2
+    },
+    {
+      "file": "server/voice/tests/test_wer.py",
+      "only_qualified_import": true,
+      "assertions": 46
+    }
+  ],
+  "only_import_changes": true
+}

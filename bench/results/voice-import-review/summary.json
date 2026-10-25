@@ -1,0 +1,34 @@
+{
+  "revision": "f7947a3e76076edae803d270ece020af166768f7",
+  "time": "2026-10-25T13:25:48+07:00",
+  "combined": {
+    "exit_code": 1,
+    "passed": 1449,
+    "failed": 2,
+    "skipped": 5,
+    "gpu_deselected": 4,
+    "subtests_passed": 3194,
+    "pytest_s": 320.79,
+    "brain": {
+      "passed": 785,
+      "failed": 2,
+      "skipped": 4
+    },
+    "voice": {
+      "passed": 664,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "short_path_rerun": {
+    "passed": 1,
+    "pytest_s": 0.4,
+    "node": "server/brain/test_t570_study.py::test_voice_condition_factory_clones_config_without_reload_or_mutating_other_condition",
+    "basetemp": "/tmp/qa-hf1"
+  },
+  "remaining_failure": "server/brain/test_probe_t540.py::ProbeTests::test_cancelled_delivery_waits_for_physical_eof_before_usage_or_cleanup",
+  "no_import_failure": true,
+  "audits_blocked_attempts": [],
+  "subprocess_audit_inherited": false,
+  "claim": "import-only change accepted; combined suite not green; no runtime/device acceptance"
+}
