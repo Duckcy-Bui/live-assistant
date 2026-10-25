@@ -1263,3 +1263,7 @@ T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779
 - 10-25 17:37 lỗi lead: chỉ voice 91e49e7b (hash candidate trước rebase) — main thật de5f8110; voice đổi pin sang de5f8110.
 - 10-25 17:38 watchdog: po → nháp báo cáo tối; qa chờ hash rebase Android.
 - 10-25 17:40 po báo cáo tối be6c5e40 (25 dòng) — lead duyệt, gửi owner sau khi gộp Android.
+- 10-25 17:41 voice pin Q11 test 16322522 (de5f8110, brain 820 PASS) + report e1fe1ef8 → gộp sau cand Android (fe128f8f→16322522→e1fe1ef8).
+- 10-25 17:44 brain audit Q11 no-header 65854e51: cùng body qua Q8/run2, treo run3/4 → nghiêng shop; chưa có trace TCP/TLS. Giao brain telemetry pha (offline), qa kiểm audit; probe 2 POST cap 25đ để sau.
+- 10-25 17:44 qa rebase Android ĐẠT 640a37ee (4 conflict tái dựng merge-file 3 phía, byte khớp). Thêm vào cand khi test xong.
+- 10-25 17:45 cron: brain telemetry pha, qa kiểm audit Q11, khác chờ; A06 không nối; cand Android+O0/O1 chạy.
