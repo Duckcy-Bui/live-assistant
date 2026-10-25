@@ -11,6 +11,7 @@ from server.brain.observe_policy import ObservePolicy
 from server.brain.observe_prompt import parse_decision, system_prompt
 from server.brain.providers import StreamEvent, Usage
 from server.brain.test_observe_budget import FakeClock
+from server.brain.testing_timers import ManualTimers
 
 SILENT='{"quyet_dinh":"im","dau_hieu":"","cau":""}'
 SPEAK=json.dumps({'quyet_dinh':'noi','dau_hieu':'ModuleNotFoundError','cau':'Ảnh báo thiếu thư viện; bạn kiểm tra môi trường nhé.'},ensure_ascii=False)
@@ -110,10 +111,13 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.meta.update(overrides)
         await self.brain.on_client({'type':'observe_candidate',**self.meta})
     async def finish(self):
-        task=self.obs.task
-        if task: await asyncio.wait_for(asyncio.shield(task),2)
-        for st in self.voice.streams:
-            if st.tts: await st.tts
+        # Fixture từng hết 2s dưới tải; cùng watchdog 10s như T5.84c,
+        # bao cả task và TTS. Đây không phải SLA/deadline của sản phẩm.
+        async with asyncio.timeout(fixtures.FIXTURE_TIMEOUT_S):
+            task=self.obs.task
+            if task: await asyncio.shield(task)
+            for st in self.voice.streams:
+                if st.tts: await asyncio.shield(st.tts)
     async def next_candidate(self,*,seconds=60):
         self.clock.advance(seconds)
         self.meta['baseline_id']+=1
@@ -197,6 +201,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.provider.calls),2)
 
     async def test_no_observe_while_turn_pending_or_engine_busy_or_draft(self):
+        self.engine.timers=ManualTimers() # Kiểm cửa busy/draft, không đo tốc độ fixture dưới tải.
         self.obs.user_busy=True
         await self.candidate(); self.assertIsNone(self.obs.task)
         self.obs.user_busy=False; self.engine.busy=True
@@ -297,6 +302,7 @@ class ObserveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ledger.observe_snapshot(self.p)['views'],1)
 
     async def test_no_stuck_inference_from_live_assistant_page_interaction(self):
+        self.engine.timers=ManualTimers() # Tuổi trang dùng FakeClock, không đo deadline LLM.
         await self.candidate(interaction_age_ms=1000000,visual_idle_ms=None)
         await self.finish()
         self.assertFalse(json.loads(self.provider.calls[-1][1])['duoc_goi_y'])

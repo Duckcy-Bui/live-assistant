@@ -12,6 +12,7 @@ from server.brain.costs import estimate
 from server.brain.providers import Usage
 from server.brain.test_providers import wire
 from server.brain.test_app_adapter import ROOT
+from server.brain.test_session import FIXTURE_TIMEOUT_S
 
 RATE={'name':MODEL,'price':0,'quotaType':0,'input':1,'completion':5,'cacheRead':.25,'cacheWrite':1.25}
 PRICING={'pricing_version':'fixture-v1','groups':[{'name':'claude_code_max','ratio':1,'models':[RATE]}]}
@@ -258,15 +259,23 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             if req.url.path!='/pricing':gets.append(req)
             return await shop(req)
         task=asyncio.create_task(self.run_probe(wire))
-        await asyncio.wait_for(reading.wait(),3)
-        task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
-        task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
-        self.assertTrue((self.root/'api-slot').exists())
-        self.assertFalse(task.done());self.assertFalse(closed);self.assertEqual(len(gets),1)
-        eof.set();result=await asyncio.wait_for(task,3)
-        self.assertEqual(len(shop.posts),1);self.assertTrue(closed)
-        self.assertFalse((self.root/'api-slot').exists())
-        self.assertNotEqual(result['state'],'complete')
+        try:
+            # fsync/plan/slot có thể chậm dưới tải: chờ tín hiệu reading/EOF,
+            # watchdog 10s của fixture không phải hạn drain/EOF của sản phẩm.
+            async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+                await reading.wait()
+                task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
+                task.cancel();await asyncio.sleep(0);await asyncio.sleep(0)
+                self.assertTrue((self.root/'api-slot').exists())
+                self.assertFalse(task.done());self.assertFalse(closed);self.assertEqual(len(gets),1)
+                eof.set();result=await asyncio.shield(task)
+            self.assertEqual(len(shop.posts),1);self.assertTrue(closed)
+            self.assertFalse((self.root/'api-slot').exists())
+            self.assertNotEqual(result['state'],'complete')
+        finally:
+            # Assertion/watchdog lỗi vẫn mở EOF và thu hồi task thuộc test.
+            eof.set()
+            await asyncio.wait_for(asyncio.shield(task),FIXTURE_TIMEOUT_S)
 
     async def test_usage_baseline_failure_has_no_post_and_no_key_in_error(self):
         shop=Shop();gets=[]
