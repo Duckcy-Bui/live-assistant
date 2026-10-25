@@ -1,0 +1,10 @@
+{
+  "task": "T5.70",
+  "decision": "GO",
+  "approved_by": "la-lead",
+  "day": "2026-10-25",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "max_run_vnd": 932,
+  "max_arm_vnd": 468,
+  "go_ref": "la-lead L-63 Q7 L02 makeup 2026-10-25 733f24a8cc4c9d6f5525b3a58ef1be13e003c033 after 11:05"
+}

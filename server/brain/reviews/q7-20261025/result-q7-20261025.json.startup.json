@@ -1,0 +1,109 @@
+{
+  "task": "T5.70",
+  "state": "CHILD_STOPPED",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "go_ref": "la-lead L-63 Q7 L02 makeup 2026-10-25 733f24a8cc4c9d6f5525b3a58ef1be13e003c033 after 11:05",
+  "at": "2026-10-25T10:30:04.977177+07:00",
+  "slot_released": false,
+  "slot": {
+    "day": "2026-10-25",
+    "go_ref": "la-lead L-63 Q7 L02 makeup 2026-10-25 733f24a8cc4c9d6f5525b3a58ef1be13e003c033 after 11:05",
+    "max_run_vnd": "932",
+    "pid": 1689848,
+    "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+    "port": 18770,
+    "state": "held",
+    "study": "q7",
+    "task": "T5.70"
+  },
+  "environment_checks": [
+    {
+      "phase": "before_startup",
+      "compute_pids": [],
+      "port": 8770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": null,
+      "worker_pids": [],
+      "ok": true
+    },
+    {
+      "phase": "before_pair",
+      "compute_pids": [
+        1689923,
+        1690472
+      ],
+      "port": 8770,
+      "listening": false,
+      "allowed_pids": [
+        1689923,
+        1690472
+      ],
+      "socket_gone": null,
+      "worker_pids": [
+        1690472
+      ],
+      "ok": true
+    },
+    {
+      "phase": "before_pair",
+      "compute_pids": [
+        1689923,
+        1690472
+      ],
+      "port": 8770,
+      "listening": false,
+      "allowed_pids": [
+        1689923,
+        1690472
+      ],
+      "socket_gone": null,
+      "worker_pids": [
+        1690472
+      ],
+      "ok": true
+    }
+  ],
+  "pricing_gate": {
+    "state": "MATCH",
+    "pricing_sha256": "f3801b0ace291b5f71cd64b5846ec84f6fef8d10f1f22ce59787469496ae248d",
+    "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+    "pricing_binding": {
+      "schema": 1,
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "group": {
+        "name": "claude_code_max",
+        "ratio": "2"
+      },
+      "model": {
+        "name": "claude-haiku-5-5",
+        "input": "1",
+        "completion": "5",
+        "cacheRead": "0.25",
+        "cacheWrite": "1.25",
+        "price": "0",
+        "quotaType": 0
+      }
+    }
+  },
+  "voice_readiness": {
+    "ok": true,
+    "why": []
+  },
+  "voice_readiness_after_server": {
+    "ok": true,
+    "why": [],
+    "checks": [
+      {
+        "path": "/ready",
+        "http_status": 200,
+        "elapsed_s": 0.034
+      },
+      {
+        "path": "/health",
+        "http_status": 200,
+        "elapsed_s": 0.051
+      }
+    ]
+  }
+}

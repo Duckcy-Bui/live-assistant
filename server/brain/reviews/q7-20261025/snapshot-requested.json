@@ -1,0 +1,7 @@
+{
+  "time": "2026-10-25T10:24:50.424138+07:00",
+  "url": "https://api.shopaikey.com/pricing",
+  "method": "GET",
+  "auth": false,
+  "retry": false
+}

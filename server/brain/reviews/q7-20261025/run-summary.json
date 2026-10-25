@@ -1,0 +1,136 @@
+{
+  "at": "2026-10-25T10:34:00+07:00",
+  "state": "complete",
+  "head": "733f24a8cc4c9d6f5525b3a58ef1be13e003c033",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "result_sha256": "e212c3c68ee7c57cd065ad4869926dd680ab355c6645cca1fa6c746f07be3314",
+  "results": [
+    {
+      "arm": "B",
+      "case_id": "L02",
+      "status": "DONE"
+    },
+    {
+      "arm": "A",
+      "case_id": "L02",
+      "status": "DONE"
+    }
+  ],
+  "prelude_count": 2,
+  "provider_errors": 0,
+  "ledger_by_arm": {
+    "A": "19.18881250",
+    "B": "21.36631250"
+  },
+  "finalization": {
+    "state": "SNAPSHOTS_COMPLETE",
+    "snapshots": [
+      {
+        "offset_s": 0.0,
+        "at": "2026-10-25T10:31:30.736680+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "119.4528",
+        "total_vnd": "3882.216000",
+        "baseline_vnd": "3841.656000",
+        "previous_total_vnd": "3882.216000",
+        "comparison_basis": "restored_high_water",
+        "final_total_vnd": "3882.216000",
+        "final_delta_vnd": "40.560000",
+        "max_seen_total_vnd": "3882.216000",
+        "max_seen_delta_vnd": "40.560000",
+        "warnings": [],
+        "error_code": null
+      },
+      {
+        "offset_s": 30.0,
+        "at": "2026-10-25T10:32:00.890092+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "119.4528",
+        "total_vnd": "3882.216000",
+        "baseline_vnd": "3841.656000",
+        "previous_total_vnd": "3882.216000",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "3882.216000",
+        "final_delta_vnd": "40.560000",
+        "max_seen_total_vnd": "3882.216000",
+        "max_seen_delta_vnd": "40.560000",
+        "warnings": [],
+        "error_code": null
+      },
+      {
+        "offset_s": 120.0,
+        "at": "2026-10-25T10:33:30.878350+07:00",
+        "scope": "live-assistant-key",
+        "key_path": "~/.config/shopaikey/live-assistant.key",
+        "day": "2026-10-25",
+        "day_basis": "local_window_cumulative_key",
+        "credit_to_vnd": "3250",
+        "total_usage_cents": "119.4528",
+        "total_vnd": "3882.216000",
+        "baseline_vnd": "3841.656000",
+        "previous_total_vnd": "3882.216000",
+        "comparison_basis": "last_sample",
+        "final_total_vnd": "3882.216000",
+        "final_delta_vnd": "40.560000",
+        "max_seen_total_vnd": "3882.216000",
+        "max_seen_delta_vnd": "40.560000",
+        "warnings": [],
+        "error_code": null
+      }
+    ],
+    "warnings": [],
+    "may_release_slot": false,
+    "reconciled": false,
+    "billing_window_complete": null,
+    "drain": {
+      "pending_ids": [],
+      "reserved_count": 0,
+      "reserved_vnd": 0,
+      "engine_pending": false,
+      "speech_pending": false,
+      "draft_pending": false,
+      "voice_pending": false
+    },
+    "shutdown": {
+      "stopped": true,
+      "child_pid": 1689923,
+      "child_exit": 0,
+      "environment": {
+        "phase": "after_child_exit",
+        "compute_pids": [],
+        "port": 18770,
+        "listening": false,
+        "allowed_pids": [],
+        "socket_gone": true,
+        "worker_pids": [],
+        "ok": true
+      }
+    },
+    "baseline_vnd": "3841.656000",
+    "final_total_vnd": "3882.216000",
+    "final_delta_vnd": "40.560000",
+    "max_seen_total_vnd": "3882.216000",
+    "max_seen_delta_vnd": "40.560000",
+    "ledger_vnd": "40.55512500",
+    "shop_delta_vnd": "40.560000",
+    "diff_vnd": "-0.00487500",
+    "diff_pct": "-0.01201923076923076923076923077",
+    "unknown_count": 0,
+    "unknown_vnd": "0",
+    "within_10pct_arithmetic": true,
+    "run_error": null,
+    "snapshots_equal": true,
+    "eligible_for_reconciliation_review": true
+  },
+  "reserved_all": 0,
+  "slot_released": false,
+  "quality": "UNASSESSED"
+}

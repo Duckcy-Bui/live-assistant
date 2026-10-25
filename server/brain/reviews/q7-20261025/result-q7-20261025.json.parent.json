@@ -1,0 +1,53 @@
+{
+  "task": "T5.70",
+  "state": "SNAPSHOTS_COMPLETE",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "go_sha256": "746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894",
+  "slot_released": false,
+  "environment_checks": [
+    {
+      "phase": "before_startup",
+      "compute_pids": [],
+      "port": 8770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": null,
+      "worker_pids": [],
+      "ok": true
+    },
+    {
+      "phase": "after_child_exit",
+      "compute_pids": [],
+      "port": 18770,
+      "listening": false,
+      "allowed_pids": [],
+      "socket_gone": true,
+      "worker_pids": [],
+      "ok": true
+    }
+  ],
+  "pricing_gate": {
+    "state": "MATCH",
+    "pricing_sha256": "f3801b0ace291b5f71cd64b5846ec84f6fef8d10f1f22ce59787469496ae248d",
+    "pricing_binding": {
+      "schema": 1,
+      "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+      "group": {
+        "name": "claude_code_max",
+        "ratio": "2"
+      },
+      "model": {
+        "name": "claude-haiku-5-5",
+        "input": "1",
+        "completion": "5",
+        "cacheRead": "0.25",
+        "cacheWrite": "1.25",
+        "price": "0",
+        "quotaType": 0
+      }
+    },
+    "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671"
+  },
+  "child_pid": 1689923,
+  "child_exit": 0
+}

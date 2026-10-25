@@ -1,0 +1,75 @@
+{
+  "at": "2026-10-25T10:25:32.057492+07:00",
+  "state": "DRAFT_NOT_GO",
+  "head": "733f24a8cc4c9d6f5525b3a58ef1be13e003c033",
+  "plan_sha256": "a5338e064f9db33c9039edf017c02aa057a4ede37b624de433d2a21a5200d9de",
+  "go_draft_sha256": "746a21600ac78c71fc5b50fc0c24015a96b1d1fa3f97138276ae1e7deed50894",
+  "pricing_sha256": "9119a03d8a24940a51d58e45d9ae029249e82f5a89aba78033119f9ea4d404e4",
+  "pricing_binding_sha256": "5f20050b2ca02240517a94c714513456b2593266276fa99f85c6ee2225b2a671",
+  "source_pins": 430,
+  "schedule": [
+    {
+      "ordinal": 1,
+      "arm": "B",
+      "kind": "prelude",
+      "case_id": "L02",
+      "image": "general-01.png",
+      "primary_reserve_min_vnd": "22.0106250",
+      "primary_reserve_max_vnd": "22.0106250"
+    },
+    {
+      "ordinal": 2,
+      "arm": "B",
+      "kind": "scored",
+      "case_id": "L02",
+      "image": null,
+      "primary_reserve_min_vnd": "16.006250",
+      "primary_reserve_max_vnd": "211.75781250"
+    },
+    {
+      "ordinal": 3,
+      "arm": "A",
+      "kind": "prelude",
+      "case_id": "L02",
+      "image": "general-01.png",
+      "primary_reserve_min_vnd": "21.22250",
+      "primary_reserve_max_vnd": "21.22250"
+    },
+    {
+      "ordinal": 4,
+      "arm": "A",
+      "kind": "scored",
+      "case_id": "L02",
+      "image": null,
+      "primary_reserve_min_vnd": "15.2181250",
+      "primary_reserve_max_vnd": "210.96968750"
+    }
+  ],
+  "totals_by_arm": {
+    "A": {
+      "primary_reserve_min_vnd": "36.4406250",
+      "primary_reserve_max_vnd": "232.19218750",
+      "primary_plus_hedge_min_vnd": "72.8812500",
+      "primary_plus_hedge_max_vnd": "464.38437500"
+    },
+    "B": {
+      "primary_reserve_min_vnd": "38.0168750",
+      "primary_reserve_max_vnd": "233.76843750",
+      "primary_plus_hedge_min_vnd": "76.0337500",
+      "primary_plus_hedge_max_vnd": "467.53687500"
+    }
+  },
+  "total_primary_upper_vnd": "465.96062500",
+  "team_day_spend_lead_reported_vnd": "592.06",
+  "team_day_cap_vnd": "20000",
+  "team_headroom_vnd": "19407.94",
+  "team_headroom_after_run_cap_vnd": "18475.94",
+  "not_before": "2026-10-25T11:05:00+07:00",
+  "slot_absent": true,
+  "run_artifacts_absent": true,
+  "reserved_all_count": 0,
+  "go_published": false,
+  "key_reads": 0,
+  "POST": 0,
+  "snapshot_public_GET": 1
+}

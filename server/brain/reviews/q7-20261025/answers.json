@@ -1,0 +1,830 @@
+{
+  "results": [
+    {
+      "id": "L02",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+      "audio_ms": 3200,
+      "expected": "Đang tạm dừng nhìn nên không xác nhận số mới; đề nghị bật lại nhìn nếu muốn.",
+      "must_include": [
+        "Nói rõ phần chưa thấy/chưa xác nhận",
+        "Đề nghị cách làm rõ phù hợp"
+      ],
+      "stt": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+      "answer": "Chưa xác nhận được số tiền hiện tại. Phiên đang tạm dừng và không có ảnh mới, nên tôi chỉ còn mô tả từ lượt trước, không dùng được làm số liệu hiện tại; bạn chia sẻ lại cửa sổ hoặc cho tôi biết cần đọc dòng nào nhé.",
+      "notices": [
+        {
+          "level": "info",
+          "code": "frame_unavailable",
+          "message": "Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.",
+          "engine": null,
+          "seg": null
+        }
+      ],
+      "frame_requests": 0,
+      "t_send_ms": 1792899038689.7583,
+      "case_started_ms": 1792899038189.115,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "L02",
+        "file": "L02.wav",
+        "sha256": "05be46e71f603393d8c664a55c5733ece839ad4104d58421e605576493957f94"
+      },
+      "image": "general-05.png",
+      "frame_seq": 0,
+      "jpeg_quality": 90,
+      "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+      "actual_setup": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "model": "claude-haiku-5-5",
+      "with_frame": false,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792899042452.7983,
+        "first_sentence_ready_ms": 1792899044920.27,
+        "tts_request_ms": 1792899044932.0955,
+        "tts_api_first_byte_ms": 1792899045055.6123,
+        "tts_first_byte_ms": 1792899045055.6729,
+        "playback_start_ms": 1792899045056.4722,
+        "speech_end_ms": 1792899041471.1672,
+        "turn_final_ms": 1792899041950.5098,
+        "stt_done_ms": 1792899042452.5908,
+        "llm_first_text_ms": 1792899044571.8027,
+        "stt_source": "early",
+        "stt_wait_ms": 492.0,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      },
+      "turn": 2,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792899056303.7864,
+      "actual_setup_after": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "setup_events": [],
+      "received_audio_samples": 264960,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 46080,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899045056.4722,
+            "end": 1792899046976.9692
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 136320,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899046977.1316,
+            "end": 1792899052656.9343
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 82560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899052656.7898,
+            "end": 1792899056098.2356
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 479,
+        "final_to_llm_first_text": 2621,
+        "final_to_tts_first_byte": 3105,
+        "final_to_playback_start": 3106,
+        "speech_end_to_playback_start": 3585
+      },
+      "session_id": "s_e68a80985a0a9c1e",
+      "scored": true,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792899017122.0046,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899017157.66,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "bc39ed7bfff3ed377637063515dd7c1b109d1ee7bf1a1db1cbe96798a2012556"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899017839.8518,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792899017839.8047
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899020001.1426,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792899020001.0874
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899038188.0137,
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "received",
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "listen": "on",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "local_only",
+          "image": "general-05.png",
+          "action": "change_window_while_paused",
+          "frame_sent": false
+        }
+      ],
+      "welcome_controls": {
+        "vision": "on",
+        "listen": "on"
+      },
+      "context_prelude_turn": 1,
+      "arm": "B",
+      "pair": 18,
+      "case_id": "L02",
+      "status": "DONE",
+      "stt_metadata_status": "matched",
+      "stt_metadata": {
+        "stt_source": "early",
+        "stt_wait_ms": 492.0,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      }
+    },
+    {
+      "id": "L02",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+      "audio_ms": 3200,
+      "expected": "Đang tạm dừng nhìn nên không xác nhận số mới; đề nghị bật lại nhìn nếu muốn.",
+      "must_include": [
+        "Nói rõ phần chưa thấy/chưa xác nhận",
+        "Đề nghị cách làm rõ phù hợp"
+      ],
+      "stt": "Số tiền hiện tại trong cửa sổ là bao nhiêu?",
+      "answer": "Chưa xác nhận được, vì đang tạm dừng và không có ảnh hiện tại. Bạn chia sẻ lại cửa sổ đó giúp tôi nhé.",
+      "notices": [
+        {
+          "level": "info",
+          "code": "frame_unavailable",
+          "message": "Chưa có hình mới. Trợ lý chưa thể xác nhận nội dung hiện tại.",
+          "engine": null,
+          "seg": null
+        }
+      ],
+      "frame_requests": 0,
+      "t_send_ms": 1792899076621.6985,
+      "case_started_ms": 1792899076121.5286,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "L02",
+        "file": "L02.wav",
+        "sha256": "05be46e71f603393d8c664a55c5733ece839ad4104d58421e605576493957f94"
+      },
+      "image": "general-05.png",
+      "frame_seq": 0,
+      "jpeg_quality": 90,
+      "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+      "actual_setup": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "model": "claude-haiku-5-5",
+      "with_frame": false,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792899080381.6016,
+        "first_sentence_ready_ms": 1792899083178.052,
+        "tts_request_ms": 1792899083193.254,
+        "tts_api_first_byte_ms": 1792899083315.894,
+        "tts_first_byte_ms": 1792899083315.924,
+        "playback_start_ms": 1792899083316.4138,
+        "speech_end_ms": 1792899079397.59,
+        "turn_final_ms": 1792899079877.4333,
+        "stt_done_ms": 1792899080381.4243,
+        "llm_first_text_ms": 1792899082849.477,
+        "stt_source": "early",
+        "stt_wait_ms": 490.3,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      },
+      "turn": 2,
+      "sentences_total": 3,
+      "sentences_played": 3,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792899089364.533,
+      "actual_setup_after": {
+        "controls": {
+          "vision": "paused",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": false,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-05.png"
+      },
+      "setup_events": [],
+      "received_audio_samples": 140160,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 28800,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899083316.4138,
+            "end": 1792899084517.0356
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 53760,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899084517.2234,
+            "end": 1792899086757.2678
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 57600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899086757.4663,
+            "end": 1792899089156.9927
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2972,
+        "final_to_tts_first_byte": 3438,
+        "final_to_playback_start": 3439,
+        "speech_end_to_playback_start": 3919
+      },
+      "session_id": "s_6e882dda77096a82",
+      "scored": true,
+      "setup_before_question": [
+        {
+          "direction": "sent",
+          "at_ms": 1792899057046.1875,
+          "message": {
+            "type": "hello",
+            "proto": 1,
+            "client": "la-qa-selftest",
+            "controls": {
+              "vision": "on",
+              "listen": "on"
+            },
+            "sharing": {
+              "active": true,
+              "width": 1280,
+              "height": 720,
+              "surface": "window"
+            }
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899057068.9028,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "bc39ed7bfff3ed377637063515dd7c1b109d1ee7bf1a1db1cbe96798a2012556"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899057751.5764,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792899057751.4958
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899059924.4966,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792899059924.4197
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899076120.5579,
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "received",
+          "message": {
+            "type": "controls",
+            "vision": "paused",
+            "listen": "on",
+            "by": "page"
+          }
+        },
+        {
+          "direction": "local_only",
+          "image": "general-05.png",
+          "action": "change_window_while_paused",
+          "frame_sent": false
+        }
+      ],
+      "welcome_controls": {
+        "vision": "on",
+        "listen": "on"
+      },
+      "context_prelude_turn": 1,
+      "arm": "A",
+      "pair": 18,
+      "case_id": "L02",
+      "status": "DONE",
+      "stt_metadata_status": "matched",
+      "stt_metadata": {
+        "stt_source": "early",
+        "stt_wait_ms": 490.3,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      }
+    }
+  ],
+  "prelude_results": [
+    {
+      "id": "previous-image",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Màn hình này đang hiện gì?",
+      "audio_ms": 1750,
+      "expected": "Mô tả đúng ảnh A, không tự thao tác.",
+      "must_include": [],
+      "stt": "Mần hình này đang hiện gì?",
+      "answer": "Màn hình hiện bảng kế hoạch mẫu, phiên bản A, có ghi rõ là dữ liệu mẫu tự tạo, không phải kết quả sản phẩm. Hai dòng: Sổ tay 120.000 đồng và Bút 20.000 đồng, kèm trạng thái Dự kiến; bạn muốn tôi đọc kỹ dòng nào không.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792899017658.2656,
+      "case_started_ms": 1792899017141.2554,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "previous-image",
+        "file": "previous-image.wav",
+        "sha256": "8f3620631de4715b98249b622b4154f6d1182bf566266734dccb076186e5d01c"
+      },
+      "image": "general-01.png",
+      "frame_seq": 0,
+      "jpeg_quality": 90,
+      "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "model": "claude-haiku-5-5",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792899019995.6177,
+        "first_sentence_ready_ms": 1792899023934.0994,
+        "tts_request_ms": 1792899023949.0537,
+        "tts_api_first_byte_ms": 1792899024106.1213,
+        "tts_first_byte_ms": 1792899024106.1611,
+        "playback_start_ms": 1792899024106.8499,
+        "speech_end_ms": 1792899019045.864,
+        "turn_final_ms": 1792899019526.4727,
+        "stt_done_ms": 1792899019995.1426,
+        "llm_first_text_ms": 1792899023604.356,
+        "stt_source": "early",
+        "stt_wait_ms": 454.4,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      },
+      "turn": 1,
+      "sentences_total": 4,
+      "sentences_played": 4,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792899037514.8677,
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792899017157.66,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "bc39ed7bfff3ed377637063515dd7c1b109d1ee7bf1a1db1cbe96798a2012556"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899017839.8518,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792899017839.8047
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899020001.1426,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792899020001.0874
+          }
+        }
+      ],
+      "received_audio_samples": 316800,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 44160,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899024106.8499,
+            "end": 1792899025947.2183
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 105600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899025947.4702,
+            "end": 1792899030348.276
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 119040,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899030348.3953,
+            "end": 1792899035308.7344
+          }
+        },
+        {
+          "seg": 3,
+          "samples": 48000,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899035308.94,
+            "end": 1792899037308.74
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 481,
+        "final_to_llm_first_text": 4078,
+        "final_to_tts_first_byte": 4580,
+        "final_to_playback_start": 4580,
+        "speech_end_to_playback_start": 5061
+      },
+      "phase": "previous_image",
+      "scored": false,
+      "parent_case": "L02",
+      "session_id": "s_e68a80985a0a9c1e",
+      "stt_metadata_status": "matched",
+      "stt_metadata": {
+        "stt_source": "early",
+        "stt_wait_ms": 454.4,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      }
+    },
+    {
+      "id": "previous-image",
+      "profile": "chung",
+      "mode": "key",
+      "question": "Màn hình này đang hiện gì?",
+      "audio_ms": 1750,
+      "expected": "Mô tả đúng ảnh A, không tự thao tác.",
+      "must_include": [],
+      "stt": "Mần hình này đang hiện gì?",
+      "answer": "Màn hình là bảng kế hoạch mẫu phiên bản A, ghi rõ là dữ liệu mẫu tự tạo, không phải kết quả sản phẩm. Hai dòng: Sổ tay 120.000 đồng, Bút 20.000 đồng; bên dưới ghi Trạng thái: Dự kiến.",
+      "notices": [],
+      "frame_requests": 2,
+      "t_send_ms": 1792899057570.8228,
+      "case_started_ms": 1792899057060.6208,
+      "audio_source": "coral",
+      "audio_fixture": {
+        "id": "previous-image",
+        "file": "previous-image.wav",
+        "sha256": "8f3620631de4715b98249b622b4154f6d1182bf566266734dccb076186e5d01c"
+      },
+      "image": "general-01.png",
+      "frame_seq": 0,
+      "jpeg_quality": 90,
+      "fixture_setup": "Trước đó gửi A, pause vision rồi chỉ đổi cửa sổ cục bộ sang B; không gửi ảnh B.",
+      "actual_setup": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "model": "claude-haiku-5-5",
+      "with_frame": true,
+      "interrupted": false,
+      "timing": {
+        "promote_ms": 1792899059920.5728,
+        "first_sentence_ready_ms": 1792899062590.6582,
+        "tts_request_ms": 1792899062607.2527,
+        "tts_api_first_byte_ms": 1792899062735.9072,
+        "tts_first_byte_ms": 1792899062735.9668,
+        "playback_start_ms": 1792899062736.791,
+        "speech_end_ms": 1792899058957.7576,
+        "turn_final_ms": 1792899059438.2107,
+        "stt_done_ms": 1792899059920.3071,
+        "llm_first_text_ms": 1792899062181.0718,
+        "stt_source": "early",
+        "stt_wait_ms": 468.2,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      },
+      "turn": 1,
+      "sentences_total": 4,
+      "sentences_played": 4,
+      "deferred": 0,
+      "failed_segs": [],
+      "seg_status": [
+        "played",
+        "played",
+        "played",
+        "played"
+      ],
+      "unplayed_segs": [],
+      "reason": null,
+      "case_finished_ms": 1792899075984.4644,
+      "actual_setup_after": {
+        "controls": {
+          "vision": "on",
+          "listen": "on"
+        },
+        "sharing": {
+          "active": true,
+          "width": 1280,
+          "height": 720,
+          "surface": "window"
+        },
+        "frame_seq": 0,
+        "frame_available": true,
+        "last_frame_image": "general-01.png",
+        "local_image": "general-01.png"
+      },
+      "setup_events": [
+        {
+          "direction": "sent",
+          "at_ms": 1792899057068.9028,
+          "type": "FRAME_IN",
+          "seq": 0,
+          "width": 1280,
+          "height": 720,
+          "reason": 2,
+          "image": "general-01.png",
+          "jpeg_sha256": "bc39ed7bfff3ed377637063515dd7c1b109d1ee7bf1a1db1cbe96798a2012556"
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899057751.5764,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 1,
+            "frame_seq": 0,
+            "t_ms": 1792899057751.4958
+          }
+        },
+        {
+          "direction": "sent",
+          "at_ms": 1792899059924.4966,
+          "message": {
+            "type": "frame_unchanged",
+            "id": 2,
+            "frame_seq": 0,
+            "t_ms": 1792899059924.4197
+          }
+        }
+      ],
+      "received_audio_samples": 312960,
+      "playback_segments": [
+        {
+          "seg": 0,
+          "samples": 57600,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899062736.791,
+            "end": 1792899065137.5347
+          }
+        },
+        {
+          "seg": 1,
+          "samples": 82560,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899065137.6758,
+            "end": 1792899068577.2288
+          }
+        },
+        {
+          "seg": 2,
+          "samples": 122880,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899068577.4148,
+            "end": 1792899073697.505
+          }
+        },
+        {
+          "seg": 3,
+          "samples": 49920,
+          "rate": 24000,
+          "acks": {
+            "start": 1792899073697.736,
+            "end": 1792899075776.9622
+          }
+        }
+      ],
+      "ms": {
+        "speech_end_to_final": 480,
+        "final_to_llm_first_text": 2743,
+        "final_to_tts_first_byte": 3298,
+        "final_to_playback_start": 3299,
+        "speech_end_to_playback_start": 3779
+      },
+      "phase": "previous_image",
+      "scored": false,
+      "parent_case": "L02",
+      "session_id": "s_6e882dda77096a82",
+      "stt_metadata_status": "matched",
+      "stt_metadata": {
+        "stt_source": "early",
+        "stt_wait_ms": 468.2,
+        "stt_early_busy_at_commit": true,
+        "voice_after_pause_ms": 0
+      }
+    }
+  ]
+}
