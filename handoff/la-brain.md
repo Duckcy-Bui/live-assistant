@@ -1052,3 +1052,8 @@ Worktree review /home/duckcy/work/live-assistant/.worktrees/la-brain-review-t570
 - 2026-10-25T08:48:40+07:00 L-63 lead08:48 duyệt cap Q7 932/run468/arm, Q8 1000/condition3000/run; giao code SAU QA ĐẠT plan3343b45e. Đang chờ QA, chỉ đọc/chuẩn bị ma trận sửa và test; chưa bắt đầu code runtime. HOLD GPU/key08:44 giữ.
 
 - 2026-10-25T08:57:55+07:00 START code L-63 sau QA b123e9d/lead08:54: nhánh la-brain-l63-runner tại worktree la-brain-l63-plans, nền3343b45e. Đã thêm manifest q7/q8, subset/multiwarmup, scope cap/slot/GO, prefix B trướcprovider, config voice percondition và metadatahint; đang test CPU fake, chưa commit code. Không GET/POST/key/GPU/adb, HOLD giữ. Bước tiếp focused + E2E4/72/69 fake, QA review.
+
+### 2026-10-25T09:09:58+07:00 — L63 runner WIP, HOLD A4
+- Nhánh la-brain-l63-runner tại .worktrees/la-brain-l63-plans, HEAD 3343b45e; WIP chỉ server/brain. Q7 subset L02 B/A 4 payload, caps932/468; Q8 B/BC/BCH 72 payload, caps3000/1000, B-prefix trước provider, hint250 riêng BCH, metadata origin. Product TOML không đổi.
+- Q7/Q8 fake E2E đã qua; full brain audit đang chạy (log .review-l63-full-v2.log). Audit lần đầu false positive dir_fd khi cleanup fixture; đã sửa helper. Không nhận lần đó là PASS.
+- Test: CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m server.brain.reviews.check_l63_runner_offline. Bước tiếp lấy kết quả, xử lý lỗi, commit code/evidence gửi lead+QA. HOLD key/GPU/A06 theo lead09:05; không live.

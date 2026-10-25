@@ -499,3 +499,5 @@
 - 2026-10-25T08:57:24+07:00 — ACK ARMED xácnhận08:57:14 từXMLappteam A2 resumed=true, dòng Máy tính sẵn sàng ghi âm bài cáp +W01đãhiện; đãbáoleadngay. TạiACKaudio0tệp, khôngcoiarmedlàsaved. Ownerđọc30câu theoGOmới tới09:45, giữserverchoA4theolead.
 
 - 2026-10-25T09:05:48+07:00 — XONG bài30câu:30/30,WER40/379=10,55%,rejected0;30WAV600+manifestSHAc07a4761…; raw/score600bàngiaoQA. A4đangchạytheolead09:05:GIỮPID1278933/cáp,HOLDGPU/APIkhác;chưareplayQ6.
+
+- 2026-10-25T09:06:17+07:00 — Lead09:06 GIA HẠN slot máy chủcáp/GPU choA4 tới11:05. GIỮPID1278933/session7840+reverse8771, chỉgỡkhi leadbáo A4XONG+DRAIN. HOLDmọirunGPU/trảtiềnkhác;khôngreplayQ6. Mốc09:45bịthaythế bởi11:05, khôngtựgia hạn thêm.
