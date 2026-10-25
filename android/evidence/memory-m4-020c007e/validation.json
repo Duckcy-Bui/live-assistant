@@ -1,0 +1,79 @@
+{
+  "source_commit": "020c007e1009656a323d8338659b7331d4f0ea42",
+  "base": "1a3ee9763ddae759f34082647b589be7e4fc9782",
+  "temporary_base_authorized": true,
+  "source_commits": [
+    "c11167bf34f30dc3b5176248d0d2dd9fa8551aa9",
+    "97ccbfee65ad9dc8bcaf2b1e2be36be5c45fc981",
+    "020c007e1009656a323d8338659b7331d4f0ea42"
+  ],
+  "po_copy": "a112039e28406e8db82f56f10fafe6b6971c421d",
+  "copy_checks": {
+    "TAO": true,
+    "TIEU_DE": true,
+    "TU_GHI": true,
+    "NHAP": true,
+    "PHAM_VI": true,
+    "LUU": true,
+    "TIEU_DE_XAC_NHAN": true,
+    "XAC_NHAN": true,
+    "DANG_LUU": true,
+    "LOI_LUU": true,
+    "CHUA_KIEM": true,
+    "DA_DOI": true,
+    "MASTER_TAT": true,
+    "hoSoTat": true,
+    "noiDung": true,
+    "day": true,
+    "daLuu": true
+  },
+  "source_matches_archive": {
+    "android/app/src/main/java/vn/live/assistant/nho/CauTaoGhiChu.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": true,
+    "android/app/src/main/java/vn/live/assistant/nho/TaoGhiChu.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/CauTaoGhiChuTest.kt": true,
+    "android/app/src/test/java/vn/live/assistant/nho/TaoGhiChuTest.kt": true,
+    "android/tools/NHO-M4.md": true
+  },
+  "M1_manifest_gradle_unchanged": true,
+  "archive": "/tmp/la-frontend-memory-m4-020c007e",
+  "tar_sha256": "f412fa8e101c67cb79ddd121338e8c2cf0fd4b7abd40b1824c46ba96d6bcf8cd",
+  "apk": "/tmp/la-frontend-memory-m4-020c007e/android/app/build/outputs/apk/debug/app-debug.apk",
+  "apk_bytes": 23917499,
+  "apk_sha256": "67dbad7ccf64cb85220c2647a03d1999c4521e8480c480754e746b2407e41042",
+  "jvm": {
+    "tests": 426,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_tests": [
+    {
+      "name": "vn.live.assistant.nho.CauTaoGhiChuTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T08:02:50",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "0.001"
+    },
+    {
+      "name": "vn.live.assistant.nho.TaoGhiChuTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-25T08:02:51",
+      "hostname": "duckcy-LOQ-15IAX9",
+      "time": "2.315"
+    }
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 9
+  },
+  "build_seconds": 54,
+  "A06": "UNRUN",
+  "api_adb_gpu_hog": 0
+}
