@@ -1,0 +1,15 @@
+{
+  "before": "79f94e4d11a7aabbc74cdce749f45ac7dbde57f1",
+  "after": "e73f9ba7899bca815ac3e21066df7cabc012d12e",
+  "changed_paths": [
+    "server/app/tests/test_inhibit.py"
+  ],
+  "production_unchanged": true,
+  "gc_clock": "Only server.app.ws.time replaced in test scope; asyncio and Inhibitor real clocks untouched",
+  "gc_checkpoint_ages_s": [
+    0.5,
+    1.5
+  ],
+  "session_ttl_s": 1,
+  "health_poll_s": 0.1
+}

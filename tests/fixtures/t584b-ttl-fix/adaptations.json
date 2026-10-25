@@ -1,0 +1,18 @@
+{
+  "qa_commit": "8f83b77ca30909c7f82256359e0f3e20e6c68df0",
+  "candidate": "e73f9ba7899bca815ac3e21066df7cabc012d12e",
+  "files": [
+    {
+      "file": "qa_ttl_probe.py",
+      "upstream_sha256": "2dfeeb97718aa8d6cd49265078edd1ef20a8cc4bb87f764a409a08f2dc3f9767",
+      "adapted_sha256": "78b8e45682616bc789675884b68f936aa9453000b51d7579bc0d1b8a10eef7d2",
+      "changes": "ROOT/output paths only"
+    },
+    {
+      "file": "cpu_audit.py",
+      "upstream_sha256": "ad19d7ea0ee88b7311999aac22f4916a89866d7af1fd0a5b4ff850677871e2dc",
+      "adapted_sha256": "726cfa8cab32a89579beb3c99e80f3ec55dbfff82d50a8d3612d6d04c31daae7",
+      "changes": "REV only"
+    }
+  ]
+}

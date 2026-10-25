@@ -1,0 +1,54 @@
+{
+  "command": [
+    "/usr/bin/taskset",
+    "--cpu-list",
+    "10,11",
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "tests/pytest.ini",
+    "--rootdir=.",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "server/app/tests",
+    "tests",
+    "--basetemp=/home/duckcy/work/live-assistant/.worktrees/la-test-app-waits/tests/.pytest-tmp/t584b-clbceirz",
+    "--junitxml=/tmp/la-frontend-t584b-ttl-cpu/junit.xml"
+  ],
+  "source_head": "e73f9ba7899bca815ac3e21066df7cabc012d12e",
+  "exitcode": 0,
+  "seconds": 148.00330627700168,
+  "junit": {
+    "tests": 1072,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cpu_load": [
+    {
+      "ready": true,
+      "pid": 2203474,
+      "cpus": [
+        10,
+        11
+      ],
+      "cpu_seconds": 139.562982844,
+      "iterations": 48569,
+      "exitcode": 0
+    },
+    {
+      "ready": true,
+      "pid": 2203476,
+      "cpus": [
+        10,
+        11
+      ],
+      "cpu_seconds": 134.586390694,
+      "iterations": 46849,
+      "exitcode": 0
+    }
+  ],
+  "log_sha256": "557a8d52dd2dbde7493b949aa63293aa0c3d081d0542dc763a8632803852be6e"
+}

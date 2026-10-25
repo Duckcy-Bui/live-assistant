@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-c",
+    "tests/pytest.ini",
+    "--rootdir=.",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "server/app/tests",
+    "tests",
+    "--basetemp=/home/duckcy/work/live-assistant/.worktrees/la-test-app-waits/tests/.pytest-tmp/t584b-rgo3_pj5",
+    "--junitxml=/tmp/la-frontend-t584b-ttl-normal2/junit.xml"
+  ],
+  "source_head": "e73f9ba7899bca815ac3e21066df7cabc012d12e",
+  "exitcode": 0,
+  "seconds": 156.00173504299892,
+  "junit": {
+    "tests": 1072,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cpu_load": [],
+  "log_sha256": "789d3e66e3d8230d75dd5728752efb8af1cdeb000f6a4f74215019a4f2570f60"
+}

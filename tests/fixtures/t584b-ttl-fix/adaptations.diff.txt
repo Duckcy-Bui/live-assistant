@@ -1,0 +1,31 @@
+--- qa_ttl_probe.py.upstream
++++ qa_ttl_probe.py.adapted
+@@ -2,7 +2,7 @@
+ import json,subprocess,time,types
+ from pathlib import Path
+ import pytest
+-ROOT=Path('/tmp/laqa-t584b-79f94e4')
++ROOT=Path('/home/duckcy/work/live-assistant/.worktrees/la-test-app-waits')
+ def test_early_release_inside_ttl_is_still_detected(monkeypatch):
+  from server.app import ws
+  from server.app.tests import test_inhibit as current
+@@ -23,7 +23,7 @@
+   try:mod.test_phien_bat_thi_chan_dung_thi_bo_het_han_thi_bo();result='PASS'
+   except AssertionError as e:result='FAIL';outcomes[label+'_error']=str(e)
+   outcomes[label]={'test':result,'early_release':list(trace)}
+- Path('/home/duckcy/work/live-assistant/.worktrees/la-qa/bench/results/t584b-review/ttl-mutation.json').write_text(json.dumps(outcomes,indent=2)+'\n')
++ Path('/tmp/la-frontend-t584b-ttl-qa-final/ttl-mutation.json').write_text(json.dumps(outcomes,indent=2)+'\n')
+  # Expected of a preserved regression test: both must reject this broken behavior.
+  assert outcomes['before']['test']=='FAIL'
+  assert outcomes['candidate']['test']=='FAIL',outcomes
+--- cpu_audit.py.upstream
++++ cpu_audit.py.adapted
+@@ -1,7 +1,7 @@
+ """Parent-process CPU guard: local IPC only, no key/main data/real adb."""
+ import ipaddress,json,os,socket,subprocess,sys,time
+ from pathlib import Path
+-ROOT=Path(os.environ['QA_INTEGRATION_ROOT']).resolve();REV='79f94e4d11a7aabbc74cdce749f45ac7dbde57f1'
++ROOT=Path(os.environ['QA_INTEGRATION_ROOT']).resolve();REV='e73f9ba7899bca815ac3e21066df7cabc012d12e'
+ if Path.cwd().resolve()!=ROOT or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()!=REV:raise SystemExit('QA wrong revision/cwd')
+ # Hostname resolution/local-interface refusal is part of test_usb_stt; not remote API.
+ host=socket.gethostname();local_ips=set()

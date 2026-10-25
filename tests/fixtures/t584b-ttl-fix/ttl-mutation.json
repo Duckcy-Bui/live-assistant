@@ -1,0 +1,26 @@
+{
+  "before_error": "",
+  "before": {
+    "test": "FAIL",
+    "early_release": [
+      {
+        "age_s": 0.0013640819961437955,
+        "ttl": 1.0
+      },
+      {
+        "age_s": 0.4039997149957344,
+        "ttl": 1.0
+      }
+    ]
+  },
+  "candidate_error": "GC tr\u01b0\u1edbc TTL ph\u1ea3i gi\u1eef inhibitor\nassert False\n +  where False = <server.app.inhibit.Inhibitor object at 0x703022d341d0>.active\n +    where <server.app.inhibit.Inhibitor object at 0x703022d341d0> = <server.app.ws.Hub object at 0x7030232cb500>.inhibitor",
+  "candidate": {
+    "test": "FAIL",
+    "early_release": [
+      {
+        "age_s": 0.5000200049980776,
+        "ttl": 1.0
+      }
+    ]
+  }
+}

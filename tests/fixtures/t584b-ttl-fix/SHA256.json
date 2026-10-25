@@ -1,0 +1,98 @@
+{
+  "REPORT.md": {
+    "bytes": 3842,
+    "sha256": "3c3b57916968734b08f1afeb3d751875c3d336cb9e7c2dc1a46fde83349bbf2e"
+  },
+  "adaptations.diff.txt": {
+    "bytes": 1805,
+    "sha256": "6757dab507c42860c2d897df60c3c002e38138741f0526e5ccc1c939847264dc"
+  },
+  "adaptations.json": {
+    "bytes": 667,
+    "sha256": "8d6f77d7fa1823585a37361e136a435d15b81eb5f28a6f04206afcbbaa010443"
+  },
+  "cpu-junit.xml.gz": {
+    "bytes": 29858,
+    "sha256": "a6c09ad36a1e42872f790e53622ab37bec53529b33f73ead0c6d7e5540c6cff3"
+  },
+  "cpu-pytest.log.gz": {
+    "bytes": 150,
+    "sha256": "f2afcbaa9886953f452a5aec583ca92451d76dbeaa653a59a840e50f3deb06af"
+  },
+  "cpu-result.json": {
+    "bytes": 1143,
+    "sha256": "46833bc76ae133c47e8fb0df19d22d1baadb34ec1d587d86f2c9673161c8c9c1"
+  },
+  "cpu_audit.py.adapted.txt": {
+    "bytes": 2778,
+    "sha256": "726cfa8cab32a89579beb3c99e80f3ec55dbfff82d50a8d3612d6d04c31daae7"
+  },
+  "cpu_audit.py.upstream.txt": {
+    "bytes": 2778,
+    "sha256": "ad19d7ea0ee88b7311999aac22f4916a89866d7af1fd0a5b4ff850677871e2dc"
+  },
+  "focused.log": {
+    "bytes": 98,
+    "sha256": "66f90b545f36ed6e0ca5c3b420913ce3065b9ecfc88f9ee22ed1b29bf00a36e6"
+  },
+  "focused.xml": {
+    "bytes": 1181,
+    "sha256": "da0cd56396b91988d878d765c89a8987d61f2025a3f219383eb14644795603b7"
+  },
+  "normal1-junit.xml.gz": {
+    "bytes": 29255,
+    "sha256": "ada9124f09aabfccb8116c6072222002d85878e7788d036694d5c630b8d39987"
+  },
+  "normal1-pytest.log.gz": {
+    "bytes": 147,
+    "sha256": "22d6cdb620fa01b801fb72c3eb1a57d0e271151e1539befdb631d69f699cfd4a"
+  },
+  "normal1-result.json": {
+    "bytes": 716,
+    "sha256": "f09f15955325fddb0294636f4d05f6e2da97a3d15ca90df23f7c1b3f2c944bfa"
+  },
+  "normal2-junit.xml.gz": {
+    "bytes": 29465,
+    "sha256": "6747cd7c9d80d8247a65f8bfa7e8e522e6b09df105e2737ea3c86e9227b14793"
+  },
+  "normal2-pytest.log.gz": {
+    "bytes": 149,
+    "sha256": "494bf54f721adc7496701cb6e5731f10f845454d28608752aa5eafc10df7db25"
+  },
+  "normal2-result.json": {
+    "bytes": 716,
+    "sha256": "572b233f595d2efe2c8a3b6b18dc9da74b94c2e19b63b69578bfb7f040ad3b3e"
+  },
+  "qa-junit.xml.gz": {
+    "bytes": 247,
+    "sha256": "1a7bad579fb877f0ca3234f26ac1fbe92ab26e0c33c18ee8acf91ecab359d9aa"
+  },
+  "qa-pytest.jsonl.gz": {
+    "bytes": 206,
+    "sha256": "6de0ad574976fda11dfe2249247571d75079a23839d6663f3f16da386ab0aab2"
+  },
+  "qa-pytest.log.gz": {
+    "bytes": 180,
+    "sha256": "d43f325bf239d06ae82aa6623219c2318553162194e2b9d8773d182268498bce"
+  },
+  "qa_ttl_probe.py.adapted.txt": {
+    "bytes": 1632,
+    "sha256": "78b8e45682616bc789675884b68f936aa9453000b51d7579bc0d1b8a10eef7d2"
+  },
+  "qa_ttl_probe.py.upstream.txt": {
+    "bytes": 1635,
+    "sha256": "2dfeeb97718aa8d6cd49265078edd1ef20a8cc4bb87f764a409a08f2dc3f9767"
+  },
+  "runs.json": {
+    "bytes": 3368,
+    "sha256": "50f5f49bd72702d5a1fd404debb849b7183851fbbc5181e9f1c5f298f7235706"
+  },
+  "scope.json": {
+    "bytes": 416,
+    "sha256": "f184526749a827faa50e8d075f37d79f59ca4021b70f2e40122e99a9c377840c"
+  },
+  "ttl-mutation.json": {
+    "bytes": 682,
+    "sha256": "9a43c18347b90d99285f6801b4f224657d13fe70f25396fd2f9694e19c6b48e7"
+  }
+}
