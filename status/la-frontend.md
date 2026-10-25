@@ -372,3 +372,7 @@
 - 2026-10-25T08:40:20+07:00 — Rà runbook L-63 main2fec5871 xong candidate e00e467b25333b51f6b79c4b812c18c1d959648a, chỉ3dòng/29dòng tổng;17bash-n+5links+APK54a đủSHA PASS. Đã gửi QA/lead; main chưa có APK build, artifact54a ở la-android-cap-audio, app tree trùng main. Cây nhánh sạch, không build/adb/API/key/GPU; chờ review.
 
 - 2026-10-25T08:43:12+07:00 — RunbookL63 e00e467b ĐẠT docs/source QA6e4be3752dcfdc4e41dd320e07c33e84eea5d606; đã đọc report,17bash-n/5links/29dòng/docSHAce5a3797/APK54a đủSHA khớp. Không blocker/cây sạch; báo lead, chờ điều phối gộp/cài, không build/adb/API/key/GPU.
+
+- 2026-10-25T08:44:24+07:00 — Bắt đầu cập nhật android/tools/cap-ghi-am.md theo lead08:43/L-63Q6 owner đã đồng ý; nhánh la-android-cap-ghi-am-l63 từ mainb0741b63. Chỉ docs, không bật cờ/đổi code/build/adb/API/GPU.
+
+- 2026-10-25T08:45:01+07:00 — Xong docsQ6 a3986ef5823dfa2105453d04a7e926c2e22c6b82 trên la-android-cap-ghi-am-l63 từb0741b63; chỉ android/tools/cap-ghi-am.md,2links+1bash-n+diffcheckPASS. OwnerQ6ĐÃđồngý/L-63, laptop/0600/khônggửi/xóasauphântích/quá7ngày, giữcờdefaultoff/ACKarmed. Cây sạch, báo lead; khôngcode/build/adb/API/key/GPU.

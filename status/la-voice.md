@@ -485,3 +485,7 @@
 - 2026-10-25T02:38:25+07:00 DONE review e856425 theo lead02:31: ĐẠT phần voice/TTS source/CPU, hash cd629c66c6b9d60f6001d99106da4252cf5b099c. 5 probe AppSession/VoiceBridge/SpeechStream thật + provider/TTS fake: late usage không audio muộn, lỗi3 chặn4, final_audio_timeout/TTS fallback/ACK pending giữ stop/drain. Nhóm20PASS21sub5,19s/audit[]; focused66PASS48sub20,21s/audit[]. Không GPU/model/key/API/listener/mainmerge; chưa kết luận QA toàn policy hoặc runtime.
 
 - 2026-10-25T08:40:50+07:00 START/READY chuẩn bị Q6 theo L-63/lead08:38: config cục bộ /home/duckcy/.local/share/live-assistant/cap-30-20261025-utgv2oyp/config.toml, audio700/file600/TTL7ngày; enabled+owner_q6_approved=true, hint0/shared_lockfalse, không đổi config main. Cờ A2 local /home/duckcy/.local/share/live-assistant/cap-30-20261025-utgv2oyp/record-test.json, chưa đưa lên A06; chờ lead giao máy+GPU/APK. Không adb/GPU/API.
+
+- 2026-10-25T08:43:41+07:00 READY Q6/L-63 prep aefbf48689ab50469df88416e3789757aa9bf728: config local948e38de… hai cờtrue, hint0/sharedfalse, kho700/TTL7ngày/mở-đóngCPU0âm; cờA2 local600 chưa lên máy. Kịch bản20dòng đã cập nhật Q6 và pin main2fec5871. Chờ owner cắm A06 + lead giao máy/GPU/APK; chưa adb/server/GPU/API.
+
+- 2026-10-25T08:44:46+07:00 START runtime bài30câu Q6 theo GO lead08:44 tới09:30, A06/APK54a74b09… lead xác nhận. Chạy main với config948e38de…/brainfake/ttsfake; không API/LLM/key. Sau bài báo lead trước gỡ/tắt vì A4 có thể dùng tiếp server.
