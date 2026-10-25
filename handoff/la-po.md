@@ -1484,3 +1484,9 @@ Bước tiếp: lead kiểm/gửi báo cáo theo thời điểm phù hợp; test
 2026-10-25T17:58:30+07:00 — KHÔI PHỤC sau herdr khởi động lại 17:55: đã đọc status/handoff, worktree sạch. Báo cáo tối 29 dòng giữ đúng SHA fd36219e386d369b110220ccb15d86de2a06b32727a478b0215b5f0398cf8066. Không có việc dở hoặc test/build của PO bị ngắt; chờ lead giao việc. Theo lead đây không phải reboot, /tmp vẫn còn; không tự dựng lại/chạy lại hoặc khôi phục GO.
 
 Bước tiếp: chờ giao việc mới; báo cáo tối đã bàn giao, chưa gửi owner. Không có lệnh test cần chạy từ lần phục hồi này. Giữ nhánh và các commit review đã xong, không tự gộp main/API/GPU/thiết bị.
+
+## 2026-10-25T18:36:35+07:00 — Chờ gói mù Q11 lượt5
+
+2026-10-25T18:36:35+07:00 — SẴN SÀNG chấm mù Q11 lượt5 theo lead: REVOKE/slot nhả/main mở52528178. Đã đọc lại rubric d69eefc; chờ brain gửi đúng gói mù và SHA. Chỉ đọc packet/ảnh/setup/rubric được phép, không mở report/raw/mapping/latency Q11 trước khóa điểm; chấm từng ý/critical/đoạn đầu/câu cụt và D05 hẹp+chặt, giữ thiếu bằng chứng. Lịch Q11 21ca/nhánh, C04 riêng theo plan, không tự dùng mẫu số30 của lịch cũ. Điểm sẽ lưu0600, commit và gửi SHA trước mở nhãn. Không API/GPU/test/build hoặc đo mới.
+
+Bước tiếp: brain/lead gửi thư mục blind + packet/mapping commitment SHA; chỉ mở danh sách cho phép, kiểm SHA và chấm độc lập các nhãn mù. Giữ nguyên điểm sau khóa; lead cho mở nhãn rồi mới kiểm phép mapping/tổng hợp. Thông tin shop346,07đ/42trên42 là lead cung cấp, không dùng làm chứng cứ nghĩa hoặc suy nhãn. Worktree PO sạch, chưa tạo file điểm hoặc kết quả giả.
