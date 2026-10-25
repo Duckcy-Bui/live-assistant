@@ -1247,3 +1247,15 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 17:20 voice O0 ĐẠT c186481c (632 JVM, 174 oracle MATCH). Gộp O0 (f8cc0934+8c91807a+c186481c) cùng lượt Android sau Q12.
 - 10-25 17:23 GỘP Q12 (L-67) → main 2875275f: voice d03d2805 config 5000→3000 + e566851b test (làm thay brain, lead review diff) + 47d78b43, po copy 7811c9ec. 6 bộ 0 FAILED (brain 820, tests 800, voice 670, app 190, tools 210, node 284). PC chờ im 3 s từ giờ; Android giữ.
 - 10-25 17:23 frontend rebase chuỗi Android lên main (xung đột GhiChuActivity với a11y). FREEZE main cho Q11 lượt 4 tại commit điều phối này.
+- 10-25 17:25 frontend review O1 ĐẠT c79870f8 (546 JVM, 8 probe). Gộp O0+O1 sau Q11 lượt 4.
+- 10-25 17:25 cron: brain lập Q11 lượt 4, frontend rebase Android (không build), khác chờ; A06 không nối. FREEZE: không commit.
+- 10-25 17:28 frontend rebase Android 69fe85c5 (6 commit, giữ a11y + unavailable); build trước GO, lead chờ xong mới GO.
+- 10-25 17:28 watchdog: qa kiểm chéo Q11 lượt 4, frontend build trước GO; khác chờ (freeze).
+- 10-25 17:30 Q11 lượt 4 GO: QA ĐẠT a8f28915; HEAD 6d2d78b9; GPU/cổng trống, slot vắng, máy yên (frontend build xong). Trần 1.250đ/arm 2.500đ/run.
+T5.70 GO-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779f528c
+- 10-25 17:30 lead usage-before 17:30:07 = 135,071 cents. Báo frontend giữ 3 probe tới REVOKE.
+- 10-25 17:31 Q11 lượt 4 START 17:30:58, PID 89592 (setsid).
+- 10-25 17:31 frontend 3 probe chạy 17:30:11–17:30:20 (sau GO line ~17:30:07, trước run START 17:30:58) → không chồng lên đo; ghi nhận.
+- 10-25 17:32 Q11 lượt 4 DỪNG 17:31:57 ngay mồi đầu (provider_error 1, unknown 23,36đ). 3 lượt liền lỗi header ở request đầu/sớm. Dừng Q11 hôm nay sau finalizer; chẩn đoán.
+T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779f528c
+- 10-25 17:35 Q11 lượt 4 REVOKE + release (65f28d1e = lượt 3 chỉ đổi run/id/pid). Đối soát lead: shop 17:35:27 = 135,1956 cents; Δ 0,1246 = 4,05đ. Q11 tổng shop: 0+53,20+4,05+4,05 = 61,30đ; 2/42 chấm. Dừng Q11 hôm nay. MỞ BĂNG main.
