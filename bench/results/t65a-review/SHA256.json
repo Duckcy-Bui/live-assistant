@@ -1,0 +1,178 @@
+{
+  "build.txt.gz": {
+    "sha256": "7bfaaa40204386d61c90b4138be9451c3be2328e82b9f3ebeced6191e29c9d28",
+    "raw_sha256": "16a9b0fa679fc82c7949dcf87f34d26ff394c04957e48b17f3be61ee577b64cd"
+  },
+  "python.txt.gz": {
+    "sha256": "3d2d5a6bad3163fa4bf0f9013d95338b22c43036a8253fdffae43ed9fac79e48",
+    "raw_sha256": "f805bf70b312b54eca19641a411d14f3254397f23fa0e6d5aa13f3a97682bf05"
+  },
+  "lint-results-debug.xml.gz": {
+    "sha256": "544d06bcf1a06aec0a4032ff4864c07bffafe79a5a9859e7bc2ee396e7e4846f",
+    "raw_sha256": "d13294c9d25e317ba64934bd83d74b69b1deaa4b3835571107b90c94ff3d31b3"
+  },
+  "TEST-vn.live.assistant.phien.CauLoiTraLoiTest.xml.gz": {
+    "sha256": "4d8be95968f9f72c4204d01443f8a98f826ccc5ca3a9cbac867ee9d950b7b27e",
+    "raw_sha256": "c4367186e104ab0c2d3d94f37982f7c3ad7524b5819dd8067d769b049db6d5c7"
+  },
+  "TEST-vn.live.assistant.chup.DoKhungTest.xml.gz": {
+    "sha256": "a16e9a17a9c165a40806b93ce923a52824d84cc2686f6404fc60ca15e076acf4",
+    "raw_sha256": "a1ad49212a2cd4753b93dbb41926b815b2463df3c0ef0cfbc892d19274870409"
+  },
+  "TEST-vn.live.assistant.phien.TrangThaiPhienTest.xml.gz": {
+    "sha256": "b02be67407a07b890c410d1a741a1e5f2dc593358e1255920d85c0d0c286b00f",
+    "raw_sha256": "e99b12dc631ee669683403d21c4fc31a37b5508c11e9d19a252fa2572a3b814d"
+  },
+  "TEST-vn.live.assistant.phien.CauHinhGoTest.xml.gz": {
+    "sha256": "7eeb8932b638684b104039a8e5d09caa8033dbfdfa4c9be231dc48711e325bcc",
+    "raw_sha256": "d0fca4f469d6f8c7e10a6dca039df1c05cc99e8d8b99fbe24fe058c9c20b9b42"
+  },
+  "TEST-vn.live.assistant.giong.CongDocTest.xml.gz": {
+    "sha256": "3088759a0d7202373410d89f347a96055b3fc73b73eb991b2ee74cc79f894418",
+    "raw_sha256": "0f0b2c43986c65f47ad7590d7748853ebe04b6ea977dfbd2885b811aaab69e61"
+  },
+  "TEST-vn.live.assistant.brain.PythonVectorsTest.xml.gz": {
+    "sha256": "5596a1bb935acda272934effca14794a6fd264d0a46da2da0a42bf8ae512be46",
+    "raw_sha256": "e8da91771e6586cd45bbf31b43bca5b00f2f98f610d03bbb0370b6d8c0b96581"
+  },
+  "TEST-vn.live.assistant.phien.DieuPhienCapTest.xml.gz": {
+    "sha256": "1886d728f864bf322eee818c90f2c221b7374df1a803a7d599c910b054a98ac8",
+    "raw_sha256": "cded47eb112b377a5256935360ae7d4db20dd6cbc24f41b90e421540f122ebbe"
+  },
+  "TEST-vn.live.assistant.xemanh.BoAnhA4Test.xml.gz": {
+    "sha256": "d7d3e0524f942dd4869428e780feb437c805408f2f2dfafd8d58b38ecb8d88b4",
+    "raw_sha256": "34797f3ef9081026c77743495097d9beb4bdff80e95cd52252b23e722b75e093"
+  },
+  "TEST-vn.live.assistant.bimat.XacNhanXoaKeyTest.xml.gz": {
+    "sha256": "5d7f42ee50638c9b5577ed2f99ce93a411fd6e7dd81a0c1a1f25a07aa5c6211a",
+    "raw_sha256": "3015c0d9c755a4679d07f72f70868bbae73283abb421c5c5cb80c6bc525dbed7"
+  },
+  "TEST-vn.live.assistant.brain.ConnectionBoundaryTest.xml.gz": {
+    "sha256": "0d5c940cb0d1726731b1fe2ff9fe59ff8b63e7cf2792ad7560385849dcabd508",
+    "raw_sha256": "409ee6da69eda9707b24b7c559ae43b4643cb4c1a0abb700a23f44cb658ff898"
+  },
+  "TEST-vn.live.assistant.giong.KetNoiWsNonceTest.xml.gz": {
+    "sha256": "89d2728d8a00c6676505ee3b87355c22dccb0ff5b05f72dd56e8b49f0b494c00",
+    "raw_sha256": "a58518c270c8a9e5ab994ca86935c3715340b2fca500dac02f3da37b73f769bf"
+  },
+  "TEST-vn.live.assistant.giong.LamSachTest.xml.gz": {
+    "sha256": "2fa236f722f256b0a0daecfc72e47e0c6e379fd3536ef2e5f752aed62333d94a",
+    "raw_sha256": "4aea026a24ecf5fffce61ad3cfed7aab2a57a90d65a0472cecf7c0945abed43f"
+  },
+  "TEST-vn.live.assistant.giong.ChonDuongNgheTest.xml.gz": {
+    "sha256": "276005463c7eb8b70280c21d20927003d78727a63eda4c9056cb007c2ac09e05",
+    "raw_sha256": "22eed0ca4e3bc6c816c1fffe97f3614644f32c4874a82cae89e3b65b35abd7c8"
+  },
+  "TEST-vn.live.assistant.giong.KetNoiWsTest.xml.gz": {
+    "sha256": "97878d2967a597f00045747380d8a301675576f4d043ba164cbba4beb15b30fb",
+    "raw_sha256": "4485a0425a71bd06935e42cfe21180b426a087468efeaea70cb4323258a7ea14"
+  },
+  "TEST-vn.live.assistant.brain.BrainInvariantsTest.xml.gz": {
+    "sha256": "0936630a8b3c4171a35fe64fa44e56c2aadfac7ab2b195c7b2c1d4dc6a6befe2",
+    "raw_sha256": "a4357c468c1902ad31c662295c722ed2ee1027f141d85059e89e2361d7248bd1"
+  },
+  "TEST-vn.live.assistant.brain.StreamLifecycleRegressionTest.xml.gz": {
+    "sha256": "9a1bac9e71daaf17e0bc832febe5289b848a67090486224f3ebcffb63186a803",
+    "raw_sha256": "4639c5181a45f52c5b1329f275fff03c12840a7e9ffa5e3978b5bc19de148088"
+  },
+  "TEST-vn.live.assistant.giong.PhienNgheCapTest.xml.gz": {
+    "sha256": "04e06eae096ad1963d1d60b28eaae2aaa99d35ca02304058a302389027716188",
+    "raw_sha256": "9e6af6e334da1300dbff5f867258bfa9e68aecfeada630c5d10afe220680f2d6"
+  },
+  "TEST-vn.live.assistant.giong.CatCauTest.xml.gz": {
+    "sha256": "d62b36a131888bd5abfc999a8bd576191068397c449515e2bd0d5094708461d3",
+    "raw_sha256": "bd3848e1f97b49dc1725d5ad8a449b5d0b47af31748390d42e6df2b60231c24b"
+  },
+  "TEST-vn.live.assistant.giong.ChonGiongTest.xml.gz": {
+    "sha256": "98bef2e43c5aefd9eced68fd8946372bbb9856789ccb0693ec8c2753d4294958",
+    "raw_sha256": "fa0d34bbabf4d7efcf6f6674beaa7c659deea3f4c377c2eed0a07220305c053e"
+  },
+  "TEST-vn.live.assistant.xemanh.HieuChinhA4Test.xml.gz": {
+    "sha256": "7c1be353dfba0e6d235cd8b09b589c9647e12997d8bbfabc81042baf7f85d30f",
+    "raw_sha256": "54dd2fcdb090d3d4bb2a4c7cd86d73f84199db7d2790e1e0e2ecd3fd60e5a8f0"
+  },
+  "TEST-vn.live.assistant.giong.DocTheoDongTest.xml.gz": {
+    "sha256": "444bfaa5b5c160c349e497d545f1c360c657d8888c512aefabc0c9e37b4682fb",
+    "raw_sha256": "d3e2edaedd2b5554a720a5d3f9a8430392c3d7db93e585578b398027ac1698df"
+  },
+  "TEST-vn.live.assistant.giong.BaiDocCapTest.xml.gz": {
+    "sha256": "74340850941db13d9a49287282d14013d1ac9ebc18742e0d46f1b38ed305d2bc",
+    "raw_sha256": "93572affcf9471e456927caa56339aa3bfd35219fe4f40cb51c6ba0ff8e5eabc"
+  },
+  "TEST-vn.live.assistant.giong.KetNoiWsKiemPhanHoiTest.xml.gz": {
+    "sha256": "d42bbd59abb62f6b2a5460b32184ba000302be83a329e74cd8ecdb4182c38719",
+    "raw_sha256": "7245a86dff00568586ef3a50baf522fc1336f52607706de0421b013d98009a78"
+  },
+  "TEST-vn.live.assistant.brain.ShopMessagesClientTest.xml.gz": {
+    "sha256": "51bdde73b23d2ca84f77d4576bea7eb67f8b8648cab7798acc56baa42049852c",
+    "raw_sha256": "5b20dc0a65b434fd4aa8bdb536ce3589613dc020e80cafc11d0f288023c1ffa2"
+  },
+  "TEST-vn.live.assistant.caidat.ChonHoSoMacDinhTest.xml.gz": {
+    "sha256": "8fe9cf471543e17d073aaa74fc0b7fddd06683da9aeda7b14b6050274fc12e33",
+    "raw_sha256": "b1c373322d99b9647038385027b588e0317d3ae2443dac9e64475383da85660b"
+  },
+  "TEST-vn.live.assistant.phien.CauPhienTest.xml.gz": {
+    "sha256": "fb018a93da54ccd6b0bc1fe522bcf12abf12dc820496da0df3f9503e50946ba8",
+    "raw_sha256": "a6ed0def0aa645bfe6b41886f8217cdab5c509f4c2822815837fce26028eead1"
+  },
+  "TEST-vn.live.assistant.phien.CauHinhTraLoiTest.xml.gz": {
+    "sha256": "14bf293946d3cd1f7f4c4503400538969cd85b9916bd12bb013e7045cf48b5bd",
+    "raw_sha256": "19ab613d71aaa91ed5615e754a075fe55a63aa2764f9dd053fa8457764269599"
+  },
+  "TEST-vn.live.assistant.giong.GhiAmBaiCapTest.xml.gz": {
+    "sha256": "5492c9077bbd99cbbacba531db44b862ceb1a25cb055836c4929875c0fb36aca",
+    "raw_sha256": "b0aa904f4ca703999ab7d221e536c2ee76040e8ca9f67e01d7d447ab81df3ee4"
+  },
+  "TEST-vn.live.assistant.giong.KetNoiWsBatTayTest.xml.gz": {
+    "sha256": "cbe03657ff95dc6a793f5665d96e14c356ac737ee32823c36fd2ac437e8dcc37",
+    "raw_sha256": "7eb9db6f7ce6d42cca12e7250dfb5f9ffb0b895d704b886a1ad92b013c85e224"
+  },
+  "TEST-vn.live.assistant.brain.KhoKeyClientReviewTest.xml.gz": {
+    "sha256": "f65293d2cc68af7cdace908b9742ac8a401b7b8f4e9274840f3f0bf244edb8c0",
+    "raw_sha256": "8fb3b2ca8a4fb9bd36b9fa637cd43a13cb086a6dd123ce5a25f68a5a20122666"
+  },
+  "TEST-vn.live.assistant.brain.A3SilenceReviewTest.xml.gz": {
+    "sha256": "0875fcea47809eed5e0f818bd8e125035e4eb63b083d0480463d8c9e6bdae762",
+    "raw_sha256": "1ed87210d7537529af82a00e57e7a19866e1a978371256652243243b355bd9ca"
+  },
+  "TEST-vn.live.assistant.giong.JsonPhangTest.xml.gz": {
+    "sha256": "1e1bebed4f8e5392ed138c7d1433d191260b1f471059e27e3d9f11235b29dccc",
+    "raw_sha256": "61c8be98239f1e57d5112b8fde1f268ae1274b46c0c3cd36dfce3e00b1e0de68"
+  },
+  "TEST-vn.live.assistant.brain.RunBudgetTest.xml.gz": {
+    "sha256": "914e43c77988f8f7e91fdbdd231657e8886070d191a571d9560d5d54670a0b71",
+    "raw_sha256": "c876d4365f695d74db666068207546ec97cfa4535b081a3226201b1cb75858eb"
+  },
+  "TEST-vn.live.assistant.xemanh.SoAnhTest.xml.gz": {
+    "sha256": "8d4cbaf12980d7f944adf467a38038e2a04b72b0f3c231f673e9068e065bf261",
+    "raw_sha256": "97ee7a54c9edee4f9fb7d26e07455fff1e08cd8b28947c7845056957eaf28230"
+  },
+  "TEST-vn.live.assistant.phien.NguonShopTest.xml.gz": {
+    "sha256": "b51e83f417818b848346cfcb379bbefa00737438ab28803926cb7630dfa699b7",
+    "raw_sha256": "8701041e5590c8fc55582ed4f5753aee8245d5e41f6f8625840a020363a317aa"
+  },
+  "TEST-vn.live.assistant.giong.PhienNgheTest.xml.gz": {
+    "sha256": "5988e1ad58c0be31d9c37ed4c47912b11ca1de32a3e68fc52b0d7b3f90c1bbec",
+    "raw_sha256": "76da5e8ca6ab254602dcd29f2e6d69eae6d24374e106014deb33bf9c5928c31a"
+  },
+  "TEST-vn.live.assistant.brain.MessagesSseTest.xml.gz": {
+    "sha256": "6e9b98fb45198daff0a6b8b51a824ed1d2d54a6f8da04bbf66485230685d5ee1",
+    "raw_sha256": "41a92feb45a5bd9c5141c59204d8f6be4925eb044930128ae2ce8c3b4c350981"
+  },
+  "TEST-vn.live.assistant.bimat.KhoKeyTest.xml.gz": {
+    "sha256": "671da3cfc433456ff69b052034f9d0f0973adb5d83ff59f57e3fc9665e3bcdf5",
+    "raw_sha256": "0d0333f1558b84d16603f51efcf851fe124eb37b2c33df6040063e9d75757e98"
+  },
+  "TEST-vn.live.assistant.giong.DocTheoDoanTest.xml.gz": {
+    "sha256": "f67b0ed0cf64648f2d8330d2e60692a2fa3d01b49107fb82eabd8f30bbed68de",
+    "raw_sha256": "dbc7facc91264c19d865eedab9bd9871e808d70c55c8756cd3833908a63c0414"
+  },
+  "TEST-vn.live.assistant.giong.MayGoiTest.xml.gz": {
+    "sha256": "3dfb894a7083c97c184e009d43bcb954b57343c69e7697623a45c2f325b3697c",
+    "raw_sha256": "505f86ff7c7cbf2f4c85aed62da0bafb07a0bb7dee9032bdb165cf93839f3a32"
+  },
+  "TEST-vn.live.assistant.phien.DieuPhienTest.xml.gz": {
+    "sha256": "2929cde9c43643e384aa88baabbc33a78b759be5b9fd0ee3713711a1aebd27aa",
+    "raw_sha256": "6e1df4466257694bc6c729084714b0081c5f749e267ef1cafefd5ee8e385e2aa"
+  }
+}

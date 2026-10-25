@@ -1,0 +1,67 @@
+{
+  "revision": "adffde737d7adebc530cd86846a783ba05b39845",
+  "apk_sha256": "e982d4d7fb7e4ad5c36f4eccc24a9a42e41e626488ba121d213424febc2a9d2e",
+  "apk_bytes": 23586624,
+  "ui_asset": {
+    "schema_version": 1,
+    "default_profile": "chung",
+    "manifest_sha256": "fe3f9eb613f476a805372f0a5d83c20fa49dd6b1355028e0180c39ebeb4e3af9",
+    "items": [
+      {
+        "id": "chung",
+        "name": "Chung"
+      },
+      {
+        "id": "code",
+        "name": "Code"
+      },
+      {
+        "id": "nestwidget",
+        "name": "Nghiên cứu NestWidget"
+      },
+      {
+        "id": "viet-tai-lieu",
+        "name": "Viết tài liệu"
+      }
+    ]
+  },
+  "ui_asset_sha256": "1c909f090684b7500738ee8d0ef1bda2898627a5f3be08e4fdbe172e8fbd5b99",
+  "permissions": [
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+    "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+    "android.permission.INTERNET",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.SYSTEM_ALERT_WINDOW"
+  ],
+  "settings_exported": false,
+  "changed_paths": [
+    "android/app/build.gradle.kts",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/java/vn/live/assistant/MainActivity.kt",
+    "android/app/src/main/java/vn/live/assistant/bimat/KeyActivity.kt",
+    "android/app/src/main/java/vn/live/assistant/bimat/NutXoaKeyHaiBuoc.kt",
+    "android/app/src/main/java/vn/live/assistant/bimat/XacNhanXoaKey.kt",
+    "android/app/src/main/java/vn/live/assistant/caidat/CaiDatActivity.kt",
+    "android/app/src/main/java/vn/live/assistant/caidat/CauCaiDat.kt",
+    "android/app/src/main/java/vn/live/assistant/caidat/DanhSachHoSo.kt",
+    "android/app/src/main/java/vn/live/assistant/caidat/KhoCaiDatAndroid.kt",
+    "android/app/src/test/java/vn/live/assistant/bimat/XacNhanXoaKeyTest.kt",
+    "android/app/src/test/java/vn/live/assistant/caidat/ChonHoSoMacDinhTest.kt",
+    "android/tools/A5-SETTINGS.md",
+    "android/tools/sinh_danh_sach_ho_so.py",
+    "android/tools/tests/test_sinh_danh_sach_ho_so.py"
+  ],
+  "tests": 322,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_suites": 41,
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 9,
+    "Information": 0
+  }
+}
