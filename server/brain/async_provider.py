@@ -8,6 +8,7 @@ import httpx
 from .providers import ProviderError, StreamEvent, Usage, request_body, termination_reason
 from .credentials import SHOP_KEY_PATH, brain_key_path, validate_model_key_paths, model_key_path
 from .request_policy import validate_model_requests
+from .transport_trace import TransportTrace
 
 
 def read_shop_key(key_path=SHOP_KEY_PATH):
@@ -46,9 +47,10 @@ class AsyncProvider:
             await self.client.aclose()
 
     supports_header_collection = True
+    supports_transport_trace = True
 
     async def stream(self, model, prompt, *, system="", image=None, history=(), max_tokens=160,
-                     header_timeout_s=8, read_idle_timeout_s=30, header_collect_timeout_s=None):
+                     header_timeout_s=8, read_idle_timeout_s=30, header_collect_timeout_s=None, transport_trace=None):
         prefix = max((p for p in self.system_cache_prefixes
                       if system == p or system.startswith(p + '\n\n')), key=len, default=None)
         body = request_body("anthropic", model, prompt, system=system, image=image, max_tokens=max_tokens,
@@ -62,12 +64,14 @@ class AsyncProvider:
         headers = {"Authorization": "Bearer " + key, "anthropic-version": "2023-06-01",
                    "Accept": "text/event-stream"}
         start = self.monotonic()
+        extensions = ({'trace': TransportTrace(transport_trace, self.monotonic, start)}
+                      if transport_trace is not None else {})
         raw_usage = {}
         parts = []
         size = 0
         try:
             manager = self.client.stream("POST", "https://api.shopaikey.com/v1/messages",
-                json=body, headers=headers, timeout=httpx.Timeout(connect=header_timeout_s,
+                json=body, headers=headers, extensions=extensions, timeout=httpx.Timeout(connect=header_timeout_s,
                     read=None, write=header_timeout_s, pool=header_timeout_s))
             try:
                 # Connect/write/pool vẫn dùng header_timeout_s. Engine giữ hạn

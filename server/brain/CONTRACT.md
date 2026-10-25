@@ -229,3 +229,18 @@ Chỉ khi `[brain.fallback_provider].enabled=true` với hai provider/bảng gi�
 Chốt tên với la-frontend 23/10 13:23; ui-copy mục23 fb7737c. App thật vẫn từ chối bật prototype; chưa chọn nguồn/key thật và chưa có quyền gửi dữ liệu ra nguồn mới.
 
 Bổ sung lead13:34: khi cờ bật, `assistant_done.fallback_tried` và `cost.last/rows[].fallback_tried` là bool, true nếu **bất kỳ bản soạn nào của lượt** đã mở attempt ở nguồn dự phòng (attempt_start sau giữ chỗ). Bao gồm thất bại/bản bỏ; không phụ thuộc notice1/60s. Reserve bị từ chối trước mở attempt không tính tried. Đây là thử nguồn, không phải bằng chứng đã có câu trả lời hay HTTP đã tới nhà cung cấp. Cờ tắt bỏ trường. Nguồn thắng vẫn giữ nghĩa riêng, vì một lượt có thể tried=true nhưng provider=shopaikey hoặc null. Đường memory/observe dùng cùng metadata assistant_done; run observe được gắn turn muộn vẫn giữ tried.
+
+### Metadata pha HTTP cho attempt (Q11 no-header)
+
+`AsyncProvider` hỗ trợ capability `supports_transport_trace`; engine truyền callback riêng cho mỗi attempt. Trace mới `attempt_transport_phase` nối bằng `attempt_id`, kèm `model`, `source`, `provider`, `provider_pricing_version`, `at_ms` và đúng bốn trường:
+
+- `phase`: `connect_tcp` / `tls` / `request_headers` / `request_body` / `response_headers`.
+- `phase_state`: `started` / `complete` / `failed` (enum đóng).
+- `elapsed_ms`: thời gian monotonic từ lúc provider chuẩn bị vào HTTP, sau đọc key; không phải mốc engine reserve/attempt_start.
+- `phase_ms`: thời gian từ `started` của chính pha; `null` khi chưa có mốc bắt đầu, kể cả chính event `started`.
+
+Mốc lấy từ HTTPX/httpcore `extensions.trace`; không đọc/ghi đối số `info`, header, host/IP, request/response body, key, exception hoặc stream. Tối đa 15 cặp pha/trạng thái khác nhau mỗi request; lặp bị bỏ. Callback lỗi không hủy HTTP hay thay kết quả. `OperationalTrace` giữ enum/số hợp lệ, bỏ các trường khác ở event mới. Trace cũ/tiền/quy tắc drain không đổi.
+
+**Giới hạn quan sát:** DNS nằm trong backend `connect_tcp`, chưa có DNS_ms riêng. `connect_tcp.complete` chứng minh backend trả về kết nối TCP; không đo thời điểm DNS cụ thể. Kết nối tái dùng không phát connect/TLS mới; transport không hỗ trợ hook (ví dụ MockTransport) cũng có thể không phát event. Thiếu event nghĩa **chưa quan sát**, không kết luận đã tái dùng hoặc chưa kết nối. `request_body.complete` là ghi xong ở client, không chứng minh shop đã xử lý. `response_headers.complete` là parse xong response header, không phải byte đầu trên wire; `header_ms` cũ vẫn có nghĩa cũ. `failed` không chứa nguyên nhân upstream và không khẳng định tiền0.
+
+Pha vẫn được ghi khi attempt đã tách vì hedge thua/hủy giao chữ: giữ đúng ID gốc, tiếp tục đọc tới EOF/usage hoặc hạn drain. Muốn probe trực tiếp không qua engine phải truyền `transport_trace` callback riêng; không bật DEBUG httpcore để thay thế trace metadata. Mọi probe thật vẫn cần plan/pin/GO mới sau khi mã được gộp.

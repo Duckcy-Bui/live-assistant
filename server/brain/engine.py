@@ -7,6 +7,7 @@ import time
 from uuid import uuid4
 
 from .costs import estimate
+from .transport_trace import safe_phase
 from .providers import ProviderError, termination_reason
 from .usage_estimation import request_input_bound, interrupted_usage
 
@@ -229,6 +230,15 @@ class BrainEngine:
                     self.trace({'type': 'provider_fallback', 'attempt_id': rid,
                                 'provider': row['provider'], 'model': model,
                                 'reason': attempt['route_reason'], 'at_ms': row['started_ms']})
+                if getattr(provider, 'supports_transport_trace', False):
+                    def transport_trace(event):
+                        safe = safe_phase(event)
+                        if safe is not None:
+                            self.trace({'type': 'attempt_transport_phase', 'attempt_id': rid,
+                                'model': model, 'source': label, 'provider': row['provider'],
+                                'provider_pricing_version': row['provider_pricing_version'],
+                                'at_ms': time.time()*1000, **safe})
+                    options['transport_trace'] = transport_trace
                 timer = asyncio.create_task(first_expired())
                 generator = (stream or provider.stream)(model, prompt, system=system, image=image,
                     history=history, max_tokens=policy.max_output_tokens, **options)

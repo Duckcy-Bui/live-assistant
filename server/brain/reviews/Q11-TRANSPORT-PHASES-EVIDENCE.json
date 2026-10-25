@@ -1,0 +1,119 @@
+{
+  "base": "6f88955b2d60b106e5b73abca97d395066945a56",
+  "scope": "owner CPU offline; HTTPX/httpcore with RAM backend; no runtime proof",
+  "tests": {
+    "phase-focused": {
+      "audit": {
+        "exit_code": 0,
+        "blocked_attempts": [],
+        "seconds": 18.600522499000363,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+      },
+      "junit_totals": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "files": {
+        ".scratch/phase-focused/audit.json": "26351024df5f025fa7ecd428f2b1383f3b358847411365c1282dd2e52a70cee2",
+        ".scratch/phase-focused/junit.xml": "49b175b1ab805c6afc159773326f2183580d25b20b7c7ee74bee59c614b1b68e",
+        ".phase-focused.log": "546fe51ca492f5fa2b74e8bae4838474522c9ea538049572cf778d808c8d994a"
+      }
+    },
+    "phase-join": {
+      "audit": {
+        "exit_code": 0,
+        "blocked_attempts": [],
+        "seconds": 0.9612408030002371,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+      },
+      "junit_totals": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "files": {
+        ".scratch/phase-join/audit.json": "f26b458fab56b9fc59252f334f4a7f30e7cad98daebb2717d3887f9777e3d7a5",
+        ".scratch/phase-join/junit.xml": "a07175a549280f66b731a92ac8c435c965fd4c1a7f065eb8b1c7fcaf4ecb1429",
+        ".phase-join.log": "fd9340bb6485daf99d393988380c9a31f1e9729c31700ee4a60e6f9a169d39e8"
+      }
+    },
+    "phase-brain": {
+      "audit": {
+        "exit_code": 0,
+        "blocked_attempts": [],
+        "seconds": 116.7823694509998,
+        "cpu_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+      },
+      "junit_totals": {
+        "tests": 4200,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 4
+      },
+      "files": {
+        ".scratch/phase-brain/audit.json": "5d06e5c576f7dbd57a8c154fcf4752e4111291110fe36bca677f9551d6decbb3",
+        ".scratch/phase-brain/junit.xml": "a758328985715085de618b9e35f7703ee07f048395ef44e14cea2a1100027adc",
+        ".phase-brain.log": "b2ea5d9a7edd5f5df8cb0bb3ce6884e8c0ecbd6d2193dada180bb0abfbc2367c"
+      }
+    }
+  },
+  "source_sha256": {
+    "server/brain/transport_trace.py": "597629a0eeb13dd0d2477e81516787705da1b57202ba60cbf80519934b39de71",
+    "server/brain/async_provider.py": "db9e3ed7a2500939ab519624ca969e13dea8ded4d9f31c5b8a4cf90028138ee8",
+    "server/brain/engine.py": "e822f53b674dc020e148a84ba7d14188ed3ca237955e0be18c0bcc4b3bfb7da2",
+    "server/brain/runtime.py": "16511413460ac219a4921727dc7bb94dc4033dbeb6452b6f2936bdbd066a252a",
+    "server/brain/test_transport_trace.py": "3f56dce1e9357573f80cd8a640db5834fcb3a67479c8321ab83a932533b02b80",
+    "server/brain/CONTRACT.md": "b60a61dfc95131120637ae76b115b6339c96ba65a5fdb9d45fae97638a8f0e57"
+  },
+  "limitations": [
+    "DNS included in connect_tcp; no separate DNS timing",
+    "response headers parsed, not first wire byte",
+    "absent hooks do not prove reuse",
+    "no real network/key/GPU/ADB"
+  ]
+}

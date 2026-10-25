@@ -11,6 +11,7 @@ import httpx
 from .async_provider import AsyncProvider
 from .config import load_config, ConfigError
 from .costs import estimate
+from .transport_trace import safe_phase
 from .engine import BrainEngine
 from .ledger import BudgetLedger
 from .profiles import load_profiles
@@ -28,13 +29,21 @@ class OperationalTrace:
     """Allowlist: không có prompt/transcript/ảnh/key; mọi attempt đều có giờ và outcome."""
     fields = {'type', 'attempt_id', 'model', 'source', 'at_ms', 'outcome', 'cost', 'elapsed_ms',
               'turn', 'revision', 'ttft_ms', 'header_ms', 'winner', 'usage', 'hedged', 'observe_id', 'usage_basis', 'output_bytes', 'discard_reason', 'level', 'reason', 'request_id', 'provider', 'provider_pricing_version',
-              'collect_header', 'effective_header_timeout_s', 'stop_reason', 'finish_reason'}
+              'collect_header', 'effective_header_timeout_s', 'stop_reason', 'finish_reason',
+              'phase', 'phase_state', 'phase_ms'}
     def __init__(self, path, *, group, pricing_version, model_groups=None):
         self.path, self.group, self.version = Path(path), group, pricing_version
         self.model_groups = dict(model_groups or {})
         self.path.parent.mkdir(parents=True, exist_ok=True)
     def __call__(self, event):
         safe = {k: v for k, v in event.items() if k in self.fields}
+        if event.get('type') == 'attempt_transport_phase':
+            phase = safe_phase(event)
+            if phase is None: return
+            # Only identifiers and validated scalar diagnostics for this event.
+            safe = {k: v for k, v in safe.items() if k in {
+                'type', 'attempt_id', 'model', 'source', 'provider',
+                'provider_pricing_version', 'at_ms'}} | phase
         safe.update(group=self.model_groups.get(safe.get('model'), self.group), pricing_version=self.version,
                     hour=datetime.now(ZoneInfo('Asia/Bangkok')).strftime('%Y-%m-%dT%H:00%z'))
         if safe.get('provider') not in {None, 'shopaikey'}:
