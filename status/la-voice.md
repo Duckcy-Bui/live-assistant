@@ -545,3 +545,5 @@
 - 2026-10-25T13:03:12.418876+07:00 BẮT ĐẦU Q12 PREP: nhánh la-voice-q12-3s-prep từ main 7e02e22f; patch endpoint 3000ms + test CPU countdown/turn_final; config thật 5000ms, owner chưa chọn, KHÔNG bật; không Android/history/adb/GPU/API.
 
 - 2026-10-25T13:07:42.933386+07:00 XONG Q12 PREP f160ec87c5293b44e856bb1039f8041ae152e721 (la-voice-q12-3s-prep, base main7e02e22f): patch riêng một dòng config5000→3000, config thật/default vẫn5000; 5CPU PASS0,16s gồm VoiceBridge→UI countdown, resume/final/key; Android chỉ liệt kê. Owner chưa trả lời/KHÔNG bật; không GPU/model/API/key/adb/listener. SHAmanifest81dc46a0…; cây sạch, chờ lead.
+
+- 2026-10-25T13:09:36.174324+07:00 BẮT ĐẦU hotfix T5.84 import test-only, base0d94c994, nhánh la-voice-t584-import-fix: chuẩn hoá server.voice.tests.wait_helpers để brain import voice test không lỗi; chạy brain + voice CPU, không GPU/API/adb. M1 chờ hash, Q12 chưa bật.

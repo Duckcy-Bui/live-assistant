@@ -1082,3 +1082,7 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:07 po trang câu hỏi gom 56131a56 (Q10/Q11/Q12/AM1–4) — lead duyệt, gửi owner.
 - 10-25 13:07 voice Q12 prep f160ec87: patch 5000→3000 riêng (không bật), 5 CPU PASS. Chờ owner Q12; QA review sau.
 - 10-25 13:08 GỘP T5.84c → main 0d94c994: brain 141c9212 + frontend review 9ab12ccd; brain suite: 786 PASS + 1 FAIL test_runner_t570::test_real_speech_hook_exact_delta_and_cut. LỖI LEAD: lệnh gộp chạy không chờ kết quả test. FAIL có sẵn từ T5.84 (3a783ec7, wait_helpers import top-level, brain test import voice test) — lead chỉ chạy voice suite khi gộp T5.84. Main đỏ 1 test; giao voice sửa gấp.
+- 10-25 13:09 qa Android history ĐẠT 4f3fc510 (359 JVM, 48 vector); gộp sau khi main xanh lại. Chuyển qa hash sửa P2 T5.84b eae3b397+e73f9ba7.
+- 10-25 13:13 qa T5.84b ĐẠT chuỗi a02e5075 (P2 TTL khép eae3b397+e73f9ba7). Hàng gộp: hotfix f7947a3e (đang chạy 6 bộ) → T5.84b → Android history.
+- 10-25 13:15 watchdog: po rảnh → TASKS + nháp L-65/L-66.
+- 10-25 13:16 cron: la-* chạy, không chặn; A06 không nối; main còn đỏ 1 test chờ hotfix gộp.
