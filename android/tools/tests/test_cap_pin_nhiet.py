@@ -1,6 +1,7 @@
 """T6.2b offline: dumps giả/clock giả, không gọi adb thật, không dữ liệu máy thật."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import stat
 import subprocess
@@ -260,3 +261,56 @@ def test_cli_fake_adb_end_to_end_no_real_device(tmp_path):
     assert json.loads(r.stdout)['battery_drop_pp'] is None
     assert [json.loads(s) for s in trace.read_text().splitlines()]==[
         ['-s','FAKE_SERIAL','shell','dumpsys','battery'],['-s','FAKE_SERIAL','shell','dumpsys','thermalservice']]
+
+
+@pytest.mark.parametrize('filename', ['run.json','activity.jsonl'])
+@pytest.mark.parametrize('kind', ['fifo','symlink'])
+def test_mark_rejects_fifo_and_symlink_without_wait_or_target_write(tmp_path,filename,kind):
+    out=tmp_path/'run';out.mkdir(mode=0o700)
+    (out/'run.json').write_text(json.dumps({'origin_monotonic_s':P.time.monotonic(),'duration_requested_s':1800}))
+    (out/'run.json').chmod(0o600)
+    (out/'activity.jsonl').write_text('');(out/'activity.jsonl').chmod(0o600)
+    victim=out/filename;victim.unlink()
+    target=tmp_path/'sentinel';target.write_text(SENTINEL);target.chmod(0o600)
+    if kind=='fifo': os.mkfifo(victim,0o600)
+    else: victim.symlink_to(target)
+    # Timeout kills/waits only this fixture child on a regression; no adb is ever invoked.
+    r=subprocess.run([sys.executable,str(SCRIPT),'--mark','active','--out',str(out)],
+                     capture_output=True,text=True,timeout=1)
+    assert r.returncode==2 and json.loads(r.stdout)=={'error':'collection_or_output_failed'}
+    assert target.read_text()==SENTINEL and SENTINEL not in r.stdout+r.stderr
+
+
+def test_private_file_closes_fd_on_fstat_failure(tmp_path,monkeypatch):
+    out=tmp_path/'run';out.mkdir(mode=0o700)
+    (out/'run.json').write_text('{}');(out/'run.json').chmod(0o600)
+    directory_fd=P.existing_directory(out);real_open=os.open;opened=[]
+    def opening(*a,**k):
+        fd=real_open(*a,**k);opened.append(fd);return fd
+    def failed(*a): raise OSError('fake_fstat_failure')
+    try:
+        with monkeypatch.context() as patch:
+            patch.setattr(P.os,'open',opening);patch.setattr(P.os,'fstat',failed)
+            with pytest.raises(OSError):P.private_file(directory_fd,'run.json')
+        assert len(opened)==1
+        with pytest.raises(OSError):os.fstat(opened[0])
+    finally:
+        os.close(directory_fd)
+        for fd in opened:
+            try:os.close(fd)
+            except OSError:pass
+
+
+def test_nonblocking_regular_read_append_semantics_unchanged(tmp_path):
+    out=tmp_path/'run';out.mkdir(mode=0o700)
+    file=out/'activity.jsonl';file.write_text('abc');file.chmod(0o600)
+    directory_fd=P.existing_directory(out)
+    try:
+        fd=P.private_file(directory_fd,'activity.jsonl')
+        try:assert os.read(fd,100)==b'abc'
+        finally:os.close(fd)
+        fd=P.private_file(directory_fd,'activity.jsonl',os.O_WRONLY|os.O_APPEND)
+        try:assert os.write(fd,b'd')==1
+        finally:os.close(fd)
+        assert file.read_text()=='abcd' and stat.S_IMODE(file.stat().st_mode)==0o600
+    finally:os.close(directory_fd)
