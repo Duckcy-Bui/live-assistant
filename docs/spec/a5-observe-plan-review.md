@@ -1,0 +1,30 @@
+# A5 tự quan sát Android — rà riêng tư, tiền và câu hỏi chủ dự án
+
+**Nháp để la-lead gom hỏi, chưa gửi chủ dự án, chưa duyệt hoặc bật tính năng.** Rà đúng kế hoạch `979f1a9a2b7d730335fb96db18649e0463027743`, `docs/spec/android-a5-observe-plan.md`; nhánh tài liệu tạo từ main `869e21df7fbc472378b158e8cef7a45f4f197396`. Chỉ đọc tài liệu và kiểm phép tính; không kiểm Android API, mã triển khai, A06 hoặc gọi dịch vụ.
+
+Kết luận: hướng mặc định tắt, xin bật riêng, không lưu ảnh và giữ đủ tiền chưa rõ là phù hợp. **Chưa đủ điều kiện bật:** phải khép cổng phạm vi ảnh và làm rõ lịch nghiệm thu/quy tắc lưu metadata dưới đây. Chính sách PC đã duyệt không tự cấp quyền gửi ảnh Android.
+
+## Góp ý cần khép trong kế hoạch
+
+| Điểm trong bản được rà | Nhận xét và việc cần bổ sung |
+|---|---|
+| Mục 2, 5 — MediaProjection và một ứng dụng | Quyền chụp do Android cấp khác quyền tự gửi ảnh tới ShopAIKey. Cần xác nhận riêng ngay khi bật: nguồn nào, ảnh tự gửi khi đổi, im vẫn mất tiền. Chỉ chọn một app chưa chứng minh đã loại mọi bàn phím, lớp nổi hoặc thông báo. Nếu không xác minh đúng phạm vi trước gửi, giữ tắt; không suy tên app từ ảnh hoặc từ việc chưa có cờ báo nhạy cảm. |
+| Mục 5 — ảnh nhạy cảm | Danh sách app được phép là điều kiện cần, không chứng nhận mọi màn trong app đều sạch. Lát đầu chỉ ảnh mẫu không riêng tư. Trước mở sang nội dung thật, phải có cách kiểm phạm vi và chặn màn key/đăng nhập/OTP/ngân hàng/ghi chú trước khi gửi. Không hứa tự nhận ra mọi bí mật. M2 lọc nguồn chữ tóm tắt, **không đọc hoặc che chữ trong JPEG**; yêu cầu model giữ bí mật không ngăn ảnh đã ra ngoài. |
+| Mục 3, 5 — dừng và thu hồi quyền | Giữ kiểm quyền/nguồn trước gửi và trước phát. Dừng nhìn/nghe, khóa máy, mất quyền hoặc đổi nguồn phải chặn việc mới, bỏ ảnh chờ; đổi nguồn/khởi động lại phải xin bật lại theo mục 2. Request đã gửi còn chờ số tiền thì chỉ xử lý nốt, không phát muộn. Không hứa xóa hoặc thu hồi được ảnh đã đến shop. Đây là yêu cầu nguồn cần kiểm, chưa có bằng chứng chạy máy. |
+| Mục 4 — 17–27đ/lần | Đây là **cận giữ chỗ**, không phải hóa đơn hay giá cố định. Phép tính đúng: 3712 → 17,16đ; 4480 → 20,28đ; 6208 → 27,30đ. Với mức 20đ đề xuất, chỉ mẫu thứ nhất lọt; không làm tròn 20,28 xuống 20, không tự tăng mức hoặc đổi ảnh để qua cổng. Giá cần được ghim lại trước GO. |
+| Mục 3, 4 — quỹ chung | Giữ 12 xem/6 nói/24 lần xin khung trong 60 phút trượt; một request/nhóm, không gọi lại hoặc gọi dự phòng. Quỹ quan sát 400đ là phần của tổng 7.000đ/giờ, đồng thời chịu 5.000đ/ngày Android, trần lần chạy và 20.000đ/ngày cả team. 12 × 20 = 240đ giữ chỗ mới ở giả định này không thay cổng 400đ. Im/lỗi/hủy/chưa có usage vẫn tính; giọng offline 0đ không hoàn lượt nói. Không trừ khoản chưa rõ chỉ vì bước sang ngày hoặc mở lại app. |
+| Mục 5, AO5 — lưu và xóa | Cần tách rõ: ảnh/thumbnail/nhãn/câu thô chỉ RAM; dấu chống lặp có hạn 60 phút; sổ tiền/quota bền vững theo chính sách đã chốt. Không hứa xóa cả sổ tiền sau 60 phút hoặc xóa reservation chưa quyết toán. Chốt danh sách trường, thời hạn và cách dọn từng nhóm trước mã; xử lý dữ liệu quá hạn khi app mở lại, không hứa dọn đúng giờ khi app không chạy. HMAC chỉ giảm khả năng đoán nhãn, không biến dấu lưu thành vô danh tuyệt đối. |
+| Mục 6, AO5 — 40 ca và 60 phút | Nếu mỗi ca cần một request thì **40 ca không thể cùng một giờ** với trần 12 lần xem/giờ. Tách chấm nội dung 40 ca (20 nên nói, 20 nên im) thành nhiều cửa sổ giờ; kiểm quỹ/nhịp bằng một phiên liên tục ít nhất 60 phút riêng hoặc lồng vào lịch đó. Không reset quota/đổi phiên để ép đủ. Plan GO phải ghi lịch, số request, trần tổng; ca bị chặn là UNRUN, không được coi đạt. |
+| Mục 6 — đo độ trễ | Ghi đủ mốc đủ điều kiện → bắt đầu phát tiếng thật; mục tiêu ≤6 giây không đo bằng callback TTS. Kiểm lại nguồn hiện hành/ảnh cũ, quyền bị thu hồi và nhường người nói phải có ca âm trước lần trả tiền. Pin/nhiệt và độ ổn định trên A06 vẫn chưa đo. |
+
+## AO1–AO5 — câu hỏi ngắn để lead hỏi
+
+Mẫu trả lời: `AO1=a, AO2=a, AO3=a, AO4=a, AO5=a`; mọi lựa chọn dưới đây **chưa có trả lời**. “Đồng ý” thiết kế không thay GO có trần cho từng lần đo.
+
+- **AO1 — Cho xem phạm vi nào?** (a) Chỉ một ứng dụng đã chọn và kiểm được; không xác minh được thì giữ tắt. (b) Hoãn để thiết kế vùng cắt riêng. **Đề xuất a:** phạm vi hẹp, chưa tự gửi toàn màn hình; không hứa loại được mọi lớp nổi chỉ nhờ chọn một app.
+- **AO2 — Cho gửi ảnh gì?** (a) Thử ảnh mẫu trước; nội dung thật chỉ mở sau khi kiểm được phạm vi và chặn màn nhạy cảm, với danh sách nguồn bạn đồng ý. (b) Chỉ dùng ảnh mẫu, chưa mở nội dung thật. **Đề xuất a theo hai bước:** ảnh tự gửi tới ShopAIKey, không chỉ xử lý trong máy; M2 không che mật khẩu/OTP trong ảnh. Bạn cần nêu app được phép trước bước nội dung thật.
+- **AO3 — Duyệt nhịp và tiền?** (a) Tối đa 12 xem/6 nói/giờ, nghỉ 60 giây giữa lần xem và 180 giây sau lần nói; quỹ 400đ trong tổng 7.000đ/giờ, 5.000đ/ngày Android; giữ tối đa 20đ/request, vượt thì bỏ, giọng trong máy 0đ. (b) Hoãn để thiết kế mức giữ cao hơn cho ảnh lớn. **Đề xuất a:** ít tốn hơn; ảnh cần giữ 20,28–27,30đ sẽ chưa được gửi. Im vẫn có tiền, không thêm quỹ ngoài trần chung/team.
+- **AO4 — Chủ động đến đâu?** (a) Mỗi phiên tự bật; tối đa một câu 12 từ, không chen; tắt nghe/nhìn thì ngừng. Chỉ gợi ý khi kẹt ≥90 giây nếu có bằng chứng đủ, chưa đo được thì im. (b) Lát đầu chỉ báo lỗi/cảnh báo mới, chưa gợi ý kẹt. **Đề xuất b:** ít làm phiền và giảm phần chưa kiểm; cả hai đều giữ mặc định tắt.
+- **AO5 — Đo và lưu thế nào?** (a) Chấm 40 ca qua nhiều cửa sổ giờ: nên nói đạt ≥18/20, nên im 20/20; âm đầu ≤6 giây, có phiên ≥60 phút kiểm quỹ/nhịp và đối soát ±10%. Không lưu ảnh/nhãn thô; chỉ giữ metadata cần thiết theo thời hạn được chốt, khoản tiền chưa rõ giữ tới khi xử lý xong. (b) Chỉ làm kiểm giả 0đ trước, hoãn đo thật. **Đề xuất a sau các cổng riêng tư:** cần thêm thời gian do giới hạn 12 xem/giờ; lead lập lịch và xin GO/trần riêng, không hứa xong 40 ca trong 60 phút.
+
+Cần brain cập nhật lịch 40 ca và bảng thời hạn metadata; frontend chứng minh phạm vi chia sẻ; voice/QA kiểm nhường lời và âm thật. PO chỉ góp ý/chốt câu hỏi, không tự đổi chính sách PC, duyệt dữ liệu ra ngoài hoặc mở GO.
