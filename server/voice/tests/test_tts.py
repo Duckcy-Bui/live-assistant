@@ -6,7 +6,7 @@ import numpy as np
 
 import httpx
 import pytest
-from wait_helpers import completed
+from server.voice.tests.wait_helpers import completed
 
 from server.voice.config import TtsConfig, VoiceConfig
 from server.voice.tts import FakeTts, FallbackTts, TtsError, make_engine

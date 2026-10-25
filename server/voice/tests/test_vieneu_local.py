@@ -11,7 +11,7 @@ import threading
 import time
 
 import pytest
-from wait_helpers import Signals, TEST_WAIT_S
+from server.voice.tests.wait_helpers import Signals, TEST_WAIT_S
 
 from server.voice.config import TtsConfig
 from server.voice.tests.test_speaker import Delayed, run_hedge

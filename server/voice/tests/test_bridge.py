@@ -22,7 +22,7 @@ from server.voice.config import SttConfig, TtsConfig, VoiceConfig  # noqa: E402
 from server.voice.stt import Stt  # noqa: E402
 from server.voice.tts import FakeTts  # noqa: E402
 from test_session import ScriptedModel  # noqa: E402
-from wait_helpers import TEST_WAIT_S  # noqa: E402
+from server.voice.tests.wait_helpers import TEST_WAIT_S  # noqa: E402
 
 SENT = 'gemini-2.5-flash-preview-tts__Kore__s0.mp3'
 

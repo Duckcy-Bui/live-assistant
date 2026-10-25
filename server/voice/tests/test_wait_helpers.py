@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from test_session import Rig
-from wait_helpers import Signals, completed
+from server.voice.tests.wait_helpers import Signals, completed
 
 
 def test_signal_before_wait_and_unrelated_notification():

@@ -242,7 +242,7 @@ def test_mic_close_kills_when_terminate_ignored(monkeypatch):
     src = W.MicSource.__new__(W.MicSource)
     src.proc = subprocess.Popen(['bash', '-c', 'trap "" TERM; echo READY; exec sleep 30'], stdout=subprocess.PIPE)
     from select import select
-    from wait_helpers import TEST_WAIT_S
+    from server.voice.tests.wait_helpers import TEST_WAIT_S
     try:
         assert select([src.proc.stdout], [], [], TEST_WAIT_S)[0], 'shell fixture chưa cài trap'
         assert src.proc.stdout.readline() == b'READY\n'  # exec giữ PID/trạng thái bỏ TERM.

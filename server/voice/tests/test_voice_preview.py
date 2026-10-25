@@ -1,7 +1,7 @@
 """T5.93 'Nghe thử' giọng: chỉ VieNeu trong máy, 0đ, không tầng shop/Piper; 1 lần/3 s; chỉ khi phiên idle.
 Worker VieNeu giả (--fake, CPU), Whisper giả. Không GPU, không API."""
 import asyncio
-from wait_helpers import Signals, TEST_WAIT_S, completed
+from server.voice.tests.wait_helpers import Signals, TEST_WAIT_S, completed
 
 from server.voice import bridge as B
 from server.voice.bridge import VoiceBridge

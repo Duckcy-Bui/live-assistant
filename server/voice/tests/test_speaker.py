@@ -2,7 +2,7 @@
 import asyncio
 
 import pytest
-from wait_helpers import Signals, TEST_WAIT_S, completed
+from server.voice.tests.wait_helpers import Signals, TEST_WAIT_S, completed
 
 from server.voice import speaker as speaker_mod
 from server.voice.config import TtsConfig

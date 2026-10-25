@@ -8,7 +8,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
-from wait_helpers import TEST_WAIT_S
+from server.voice.tests.wait_helpers import TEST_WAIT_S
 from test_session import SENT, Rig, ScriptedModel, true_bounds
 
 from server.voice.config import SttConfig, VadConfig

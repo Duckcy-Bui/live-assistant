@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 from conftest import load16k
-from wait_helpers import completed
+from server.voice.tests.wait_helpers import completed
 
 from server.voice.tests.test_session import SENT, Rig, ScriptedModel, true_bounds
 

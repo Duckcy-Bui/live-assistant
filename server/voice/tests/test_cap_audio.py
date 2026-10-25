@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-from wait_helpers import TEST_WAIT_S, completed
+from server.voice.tests.wait_helpers import TEST_WAIT_S, completed
 
 from server.voice.cap_audio import AudioStore, CableRecorder, RecordingError, digest, settings
 from server.voice.config import CableRecordingConfig, SttConfig, VoiceConfig, VoiceConfigError

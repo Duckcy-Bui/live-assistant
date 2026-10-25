@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
-from wait_helpers import TEST_WAIT_S, completed
+from server.voice.tests.wait_helpers import TEST_WAIT_S, completed
 from test_session import SENT, ScriptedModel
 from websockets.asyncio.client import connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus

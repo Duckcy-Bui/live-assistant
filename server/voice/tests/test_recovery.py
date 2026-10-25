@@ -2,7 +2,7 @@
 import asyncio
 import time
 import threading
-from wait_helpers import TEST_WAIT_S
+from server.voice.tests.wait_helpers import TEST_WAIT_S
 from types import SimpleNamespace
 
 import numpy as np

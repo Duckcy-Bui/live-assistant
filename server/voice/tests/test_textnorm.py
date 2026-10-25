@@ -1,5 +1,5 @@
 import pytest
-from wait_helpers import Signals
+from server.voice.tests.wait_helpers import Signals
 
 from server.voice.textnorm import CODE_BLOCK_SPOKEN, SentenceSplitter, for_tts
 

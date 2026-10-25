@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from conftest import load16k, to_pcm16
-from wait_helpers import Signals, completed
+from server.voice.tests.wait_helpers import Signals, completed
 
 from server.voice.config import SttConfig, TtsConfig, VadConfig, VoiceConfig
 from server.voice.session import VoiceSession
