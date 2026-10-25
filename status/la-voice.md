@@ -535,3 +535,11 @@
 - 2026-10-25T12:42:29.134856+07:00 — XONG T5.84 test-only 88ffba35781df7239f57bab83a6545caf37d4104, la-voice-t584-test-waits/base8faf9cd4; voice2lượt647PASS141,01/142,21s +CPUload647PASS139,22s; mỗi lượt4gpu deselected/0fail-error-skip. Load2process139CPU-s/process trên4lõi chungpytest, đãterminate/wait2/2. Report server/voice/tests/T5.84-REPORT.md +file:dòng/evidence. Không production/GPU/API/key/adb/A06; cây sạch, không gộp/push.
 
 - 2026-10-25T12:43:34.572894+07:00 — BẮT ĐẦU T5.85 endpoint/VAD offline từ maindaa0e091dbf39b3db665e89a9b15557a4c8e2038; code+trace ghimQ8/run3 và chỉ sốA3/A4 không nội dung riêng; report/đề xuất, không đổi mặc định/GPU/adb/API. Nhánh la-voice-t585-endpoint.
+
+- 2026-10-25T12:56:21.301705+07:00 — XONG T5.85 offline 847fdcbf37b8cafae06bd71315af36ee5db6293d, nhánh la-voice-t585-endpoint/base daa0e091. Report docs/spike/t5.85-endpoint-20261025/REPORT.md: endpoint PC/cáp5000ms, settle700/hint0; Q8key pre≈480ms, run3silence≈5024ms. Brain gate/loader>=700 nên chỉ voice500 không là arm khả dụng.118DONE/2excluded,60gap toy,8CPU PASS0,20s. Chưa đổi mặc định/khôngGPU/adb/API/key/âmowner; cây sạch, đã báo lead.
+
+- 2026-10-25T12:57:44.870508+07:00 — BẮT ĐẦU bổ sung3dòng Android3500/PC5000 vào reportT5.85 theo lead; chỉdocs/manifestSHA, khôngcode/test/runtime; tránh phạm vi Androidhistory của brain.
+
+- 2026-10-25T12:58:46.069392+07:00 — XONG bổ sung đúng3dòng nội dung Android/PC vào report T5.85: 7a440314e2592cab481ba55a20bfd341d966995d (con847fdcbf), chỉ report+SHA manifest. Main7e02e22f xác nhận Android local3500ms từ kết quả đoạn cuối + recognizer endpoint; cápPC5000ms. Không đổi code/test/runtime; giữ L17, không ArmS. Cây sạch, báo lead và nghỉ chờ.
+
+- 2026-10-25T13:03:12.418876+07:00 BẮT ĐẦU Q12 PREP: nhánh la-voice-q12-3s-prep từ main 7e02e22f; patch endpoint 3000ms + test CPU countdown/turn_final; config thật 5000ms, owner chưa chọn, KHÔNG bật; không Android/history/adb/GPU/API.

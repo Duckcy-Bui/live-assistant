@@ -416,3 +416,5 @@
 - 2026-10-25T12:45:17+07:00 — T5.84b XONG test-only, HEAD79f94e4d11a7aabbc74cdce749f45ac7dbde57f1 trên la-test-app-waits từ8faf9cd4. Cả2lượt thường và1lượt2CPUload: mỗi lượt991PASS+81sub/0fail-error-skip;119,55/103,57/151,11s.26file đúng server/app/tests +tests; không đổi sản phẩm. CPUworkers đã join/exit0, khôngAPIthật/key/GPU/adb; báo lead hash+file:dòng.
 
 - 2026-10-25T12:46:23+07:00 — BẮT ĐẦU review chéo T5.84c brain141c9212 từ7e4c3cc0, nhánh la-review-brain-t584c ghép lên mainmới daa0e091. Đối chiếu218assertion/thời gian/tiền/scope; chạy brain suite thường+tải CPU, không sửa candidate/product. T5.84b lead nhận/chờQA.
+
+- 2026-10-25T12:57:14+07:00 — T5.84c review:218assert/Policy AST giữ nguyên; mainmới daa0 + candidate4e548032; thường787PASS+3194sub/4skip. LượtCPUđầu1FAIL guard sourcepin vì tôi sửa probe khi suite chạy; candidate3filekhôngđổi, đang giữ source cố định/rerun. T5.84b QA P2 chưaĐẠT, sẽ sửa checkpoint TTL sau review theo lead; probeQA8f83b77.
