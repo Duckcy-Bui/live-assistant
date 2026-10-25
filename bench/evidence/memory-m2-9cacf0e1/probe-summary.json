@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_seconds": "0.124",
+  "gradle_seconds": 8,
+  "gradle_exit": 0,
+  "old_probe_source_unchanged": true,
+  "python_kotlin_evasions_equal": true,
+  "E05": "blocked_CREDENTIAL_whole_mask_sendable_null",
+  "E01_E04": "unchanged_allow_known_limitations",
+  "candidate_files_unchanged": 21
+}

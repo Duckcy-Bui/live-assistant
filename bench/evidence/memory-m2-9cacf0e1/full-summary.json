@@ -1,0 +1,15 @@
+{
+  "candidate": "9cacf0e1c3498c223fad1019cf29a9b47adb0ec6",
+  "counts": {
+    "tests": 403,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gradle_exit": 0,
+  "gradle_seconds": 22,
+  "apk_sha256": "bc4b69ca0bf83a6083afc090ddb91e97b1585984e7cd450944f4059e9b95bd25",
+  "test_vectors_packaged": false,
+  "reviewer_probes_identical_to": "bb4a087995759e9069c9304ecb52744964e0ae99",
+  "full_junit_captured_before_probes": true
+}

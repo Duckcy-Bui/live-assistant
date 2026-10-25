@@ -1,0 +1,22 @@
+{
+  "only_changed_production_function": "detectionView",
+  "module_before_after_function_byte_equal": true,
+  "old_body_sha256": "3fb197c1aa0683a27e98b42d15b6c41112846ff02bee29e2c3ad3f81872b9dc3",
+  "new_body_sha256": "1c89a6a46ce4f0dafa3c3a48fdefc71eea7283751f91793bf849bd47acbd6867",
+  "unicode_version": "15.0.0",
+  "marks": [
+    {
+      "codepoint": "0x101fd",
+      "category": "Mn"
+    },
+    {
+      "codepoint": "0x1d165",
+      "category": "Mc"
+    },
+    {
+      "codepoint": "0x20dd",
+      "category": "Me"
+    }
+  ],
+  "me_supplementary_in_python_unicode": []
+}

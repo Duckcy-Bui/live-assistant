@@ -1,0 +1,28 @@
+[
+  [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "android/tools/memory_source_vectors.py",
+    "--check"
+  ],
+  [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "android/tools/memory_source_vectors_v2.py",
+    "--check"
+  ],
+  [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "android/tools/memory_source_codepoint_vectors.py",
+    "--check"
+  ],
+  [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "android/tools",
+    "-p",
+    "test_memory_source_vectors*.py",
+    "-v"
+  ]
+]
