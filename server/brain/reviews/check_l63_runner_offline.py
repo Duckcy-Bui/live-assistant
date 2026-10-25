@@ -46,7 +46,7 @@ def audit(event,args):
 sys.addaudithook(audit)
 import pytest
 start=time.monotonic()
-code=pytest.main(['-v','-p','no:cacheprovider','-o','faulthandler_timeout=180',
+code=pytest.main(['-v','-p','no:cacheprovider','--run-l63-schedules','-o','faulthandler_timeout=180',
                  'server/brain','--junitxml='+str(OUT/'junit.xml')])
 summary=dict(exit_code=int(code),elapsed_s=round(time.monotonic()-start,3),blocked_attempts=blocked,
     scope='brain CPU, ASGI/SSE/mic/TTS fixture; không chứng minh GPU/cache hit/latency thật',

@@ -1,0 +1,24 @@
+============================= slowest 20 durations =============================
+5.86s call     server/brain/test_usage_corrections.py::UsageCorrectionsTests::test_random_event_orders_never_reduce_exposure_or_admit_over_cap
+1.25s call     server/brain/test_t540_pricing_pin.py::PricingPinTests::test_every_selected_price_version_ratio_and_ambiguous_record_blocks
+1.12s call     server/brain/test_t570_preflight.py::test_cli_prepare_pins_preflight_without_go_or_live_io
+1.09s call     server/brain/test_observe_limits.py::ObserveLimitTests::test_label_dedup_expires_exactly_after_restart
+1.09s call     server/brain/test_runner_t570.py::RunTests::test_full_schedule_fence_and_first_failure
+1.06s call     server/brain/test_fallback_off_equivalence.py::EquivalenceTests::test_fixed_http_cases_match_main
+0.97s call     server/brain/test_runner_t570.py::StopGateTests::test_dirty_final_drain_never_complete
+0.95s call     server/brain/test_probe_t540.py::ProbeTests::test_corrected_usage_replays_25_oct_window_without_real_io
+0.90s call     server/brain/test_observe_limits.py::ObserveLimitTests::test_image_dedup_expires_exactly_after_restart
+0.74s call     server/brain/test_bench_t478.py::RunTests::test_24_real_provider_requests_usage_and_exact_bodies
+0.73s call     server/brain/test_t570_preflight.py::test_price_change_changes_reserve_and_pin_and_invalid_price_fails
+0.72s call     server/brain/test_bench_t478.py::RunTests::test_active_deadline_drains_to_eof_without_cancel_or_retry
+0.71s call     server/brain/test_bench_t478.py::RunTests::test_fence_blocks_second_run_even_with_different_output
+0.67s call     server/brain/test_t570_entrypoint.py::EntryTests::test_complete_ws_to_brain_voice_ledger_shutdown_usage
+0.62s call     server/brain/test_probe_t540.py::ProbeTests::test_cancelled_delivery_waits_for_physical_eof_before_usage_or_cleanup
+0.60s call     server/brain/test_zero_budget.py::UnsentPromotedHedgeTests::test_cancel_after_second_commit_final_zero_in_cost_row
+0.59s call     server/brain/test_android_vectors.py::VectorTests::test_deterministic_export_without_network_or_key
+0.58s call     server/brain/test_zero_budget.py::FreeLocalReplyTests::test_local_reply_and_local_tts_still_play_at_day_cap
+0.58s call     server/brain/test_probe_t540.py::ProbeTests::test_checkpoint_below_baseline_records_sample_and_stops_new_posts
+0.56s setup    server/brain/test_t570_preflight.py::test_schedule_counts_money_scope_and_no_fake_history
+=========================== short test summary info ============================
+SKIPPED [3] server/brain/test_t570_full_schedule.py: Lịch tích hợp dài; bật --run-l63-schedules để chạy
+729 passed, 3 skipped, 3163 subtests passed in 76.03s (0:01:16)

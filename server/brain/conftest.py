@@ -8,6 +8,25 @@ import sys
 import pytest
 
 
+def pytest_addoption(parser):
+    parser.addoption('--run-l63-schedules', action='store_true', default=False,
+                     help='Chạy thêm ba lịch tích hợp fake 69/Q7/Q8 (khoảng 2 phút).')
+
+
+def pytest_configure(config):
+    config.addinivalue_line('markers',
+                           'l63_schedule: lịch fake đầy đủ qua adapter QA, chạy riêng có opt-in')
+
+
+def pytest_collection_modifyitems(config, items):
+    if config.getoption('--run-l63-schedules'):
+        return
+    skip = pytest.mark.skip(reason='Lịch tích hợp dài; bật --run-l63-schedules để chạy')
+    for item in items:
+        if item.get_closest_marker('l63_schedule') is not None:
+            item.add_marker(skip)
+
+
 @pytest.fixture(autouse=True)
 def runtime_memory_in_test_directory(monkeypatch, tmp_path):
     # Pytest có thể thu test dưới brain.* và server.brain.* cùng một lượt.

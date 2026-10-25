@@ -106,3 +106,33 @@ Không sleep 3s, không chạy lại lịch 69/toàn suite. Kết quả này xá
 fixture có timeout riêng không đúng đường đọc thật; **chưa chứng minh**
 gốc giữ chỗ chậm, event loop/callback 1,98s hay lỗi SQLite trước đó.
 Full PASS và kết luận regression vẫn chờ QA điều tra riêng.
+
+## Tách lịch tích hợp dài khỏi suite mặc định (lead 09:54)
+
+Trên nhánh `5889e1df`, đo riêng không tái hiện treo hơn 500s: lịch 69 mất
+58,54s, Q7 mất 3,77s, Q8 mất 61,24s; cả file **5 pass / 123,76s**.
+Adapter `bench/live_selftest.py::run_case` giữ sleep 0,5s trước hỏi và 0,2s
+sau trả lời: 145 payload có ít nhất 101,5s chờ thật, chưa kể các bước khác.
+Đây là test tích hợp toàn lịch có chủ ý giữ cadence adapter, không phải unit.
+
+Ba test `FullScheduleTests` có marker `l63_schedule`, mặc định **SKIP có lý
+do**. Bật bằng `--run-l63-schedules`; không giảm số lượt hoặc thay guard.
+Hai test iterator và mọi unit policy/tiền/metadata vẫn chạy mặc định.
+Helper `reviews.check_l63_runner_offline` luôn truyền cờ này, nên audit
+toàn lịch vẫn kiểm đầy đủ. Lệnh chạy riêng:
+
+```sh
+CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /home/duckcy/work/live-assistant/.venv/bin/python -m pytest -q -p no:cacheprovider --run-l63-schedules --durations=20 server/brain/test_t570_full_schedule.py
+```
+
+Kiểm sau sửa lựa chọn test: file mặc định **2 pass / 3 skip / 0,21s**;
+Q7 opt-in **1 pass / 4,27s**; toàn brain mặc định **729 pass + 3163 subtests,
+3 skip / 76,03s**. Không chạy lại hai lịch dài chỉ để lấy số xanh mới.
+
+Giữ bằng chứng âm: lần toàn brain `-x` trước đó dừng ở observe cũ
+`test_no_stuck_inference_from_live_assistant_page_interaction` (chờ fixture
+2s; 320 pass + 276 subtests, 1 fail / 28,63s). Chưa rõ gốc; lần sau pass
+không chứng minh lỗi đã sửa. Không đổi observe/ledger/timeout sản phẩm.
+Việc tách lịch giải quyết phần chờ hơn hai phút đã đo được; **không khẳng
+định giải thích toàn bộ lần treo >500s của lead** hoặc lỗi SQLite trước.
+Log rút gọn, SHA và số đo ở `reviews/l63-slow-schedules/evidence.json`.

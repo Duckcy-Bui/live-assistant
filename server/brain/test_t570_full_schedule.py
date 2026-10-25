@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 import httpx
+import pytest
 
 from .async_provider import AsyncProvider
 from . import t570_entrypoint as entry
@@ -63,6 +64,7 @@ class IteratorSocketTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(AssertionError):await anext(socket)
 
 
+@pytest.mark.l63_schedule
 class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
     asyncSetUp=fixtures.EntryTests.asyncSetUp
     ports=fixtures.EntryTests.ports

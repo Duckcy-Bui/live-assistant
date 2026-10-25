@@ -1,0 +1,48 @@
+{
+  "base": "5889e1dfead8de0e71d71643eb4af4b2c70998b8",
+  "scope": "CPU fixture, no GPU/API; not live acceptance",
+  "initial_full_x": {
+    "passed": 320,
+    "failed": 1,
+    "subtests": 276,
+    "seconds": 28.63,
+    "failure": "ObserveTests.test_no_stuck_inference_from_live_assistant_page_interaction; fixture finish timeout 2s"
+  },
+  "schedules_before_selection_change": {
+    "passed": 5,
+    "seconds": 123.76,
+    "legacy69_s": 58.54,
+    "q7_s": 3.77,
+    "q8_s": 61.24
+  },
+  "default_file_after": {
+    "passed": 2,
+    "skipped": 3,
+    "seconds": 0.21
+  },
+  "explicit_q7_after": {
+    "passed": 1,
+    "seconds": 4.27
+  },
+  "default_full_after": {
+    "passed": 729,
+    "skipped": 3,
+    "subtests": 3163,
+    "seconds": 76.03
+  },
+  "limits": [
+    "No reproduction of lead >500s hang",
+    "Original observe 2s timeout and previous SQLite busy remain unexplained",
+    "No production timeout or ledger changed"
+  ],
+  "sources": {
+    "server/brain/conftest.py": "65252fb06f418f071f308eeed8befe502b73efcc57c4e52d91ab5dc9635d528f",
+    "server/brain/test_t570_full_schedule.py": "b08dd8a328ff9b9333fbe0af0b3e737519fbcf51dfed387722e1d373204296c6",
+    "server/brain/reviews/check_l63_runner_offline.py": "be2fbf1c5815d4525664363c6ba7be70ed08d8137348cfca4d2e423899c7a70e"
+  },
+  "artifacts": {
+    "initial-stop.txt": "08a080dd8228a5bdb676aff7f70c93a4e33abe01a521438b4eced54c9e7988a4",
+    "schedule-durations.txt": "4dee09640bd72a1a08e3f16206518dc58119ff62277094114a1bf70c3a4cc2e7",
+    "default-durations.txt": "20fe0c0ac165c1ec8bc05170597c3f5830068665636c4192224459721ee7e4ac"
+  }
+}

@@ -1,0 +1,136 @@
+=================================== FAILURES ===================================
+__ ObserveTests.test_no_stuck_inference_from_live_assistant_page_interaction ___
+
+fut = <Future cancelled created at /usr/lib/python3.12/asyncio/base_events.py:449>
+timeout = 2
+
+    async def wait_for(fut, timeout):
+        """Wait for the single Future or coroutine to complete, with timeout.
+    
+        Coroutine will be wrapped in Task.
+    
+        Returns result of the Future or coroutine.  When a timeout occurs,
+        it cancels the task and raises TimeoutError.  To avoid the task
+        cancellation, wrap it in shield().
+    
+        If the wait is cancelled, the task is also cancelled.
+    
+        If the task suppresses the cancellation and returns a value instead,
+        that value is returned.
+    
+        This function is a coroutine.
+        """
+        # The special case for timeout <= 0 is for the following case:
+        #
+        # async def test_waitfor():
+        #     func_started = False
+        #
+        #     async def func():
+        #         nonlocal func_started
+        #         func_started = True
+        #
+        #     try:
+        #         await asyncio.wait_for(func(), 0)
+        #     except asyncio.TimeoutError:
+        #         assert not func_started
+        #     else:
+        #         assert False
+        #
+        # asyncio.run(test_waitfor())
+    
+    
+        if timeout is not None and timeout <= 0:
+            fut = ensure_future(fut)
+    
+            if fut.done():
+                return fut.result()
+    
+            await _cancel_and_wait(fut)
+            try:
+                return fut.result()
+            except exceptions.CancelledError as exc:
+                raise TimeoutError from exc
+    
+        async with timeouts.timeout(timeout):
+>           return await fut
+                   ^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+/usr/lib/python3.12/asyncio/tasks.py:520: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+self = <brain.test_observe.ObserveTests testMethod=test_no_stuck_inference_from_live_assistant_page_interaction>
+
+    async def test_no_stuck_inference_from_live_assistant_page_interaction(self):
+        await self.candidate(interaction_age_ms=1000000,visual_idle_ms=None)
+        await self.finish()
+        self.assertFalse(json.loads(self.provider.calls[-1][1])['duoc_goi_y'])
+        await self.next_candidate(seconds=90); self.meta['visual_idle_ms']=90000
+>       await self.finish()
+
+server/brain/test_observe.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+server/brain/test_observe.py:114: in finish
+    if task: await asyncio.wait_for(asyncio.shield(task),2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/tasks.py:519: in wait_for
+    async with timeouts.timeout(timeout):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x70f9ca659b80>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is exceptions.CancelledError:
+                # Since there are no new cancel requests, we're
+                # handling this.
+>               raise TimeoutError from exc_val
+E               TimeoutError
+
+/usr/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-3565' coro=<Observer._run() running at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/observe.py:292> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[shield.<locals>._inner_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:905] created at /usr/lib/python3.12/asyncio/tasks.py:420> took 0.681 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task pending name='Task-3569' coro=<Observer._run() running at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/observe.py:292> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[shield.<locals>._inner_done_callback() at /usr/lib/python3.12/asyncio/tasks.py:905] created at /usr/lib/python3.12/asyncio/tasks.py:420> took 0.496 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Task cancelled name='Task-3569' coro=<Observer._run() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/observe.py:245> created at /usr/lib/python3.12/asyncio/tasks.py:420> took 0.442 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Handle ObserveAccounting.reserve_observe.<locals>.completed(<Task finishe.../tasks.py:420>) at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/observe_budget.py:132 created at /usr/lib/python3.12/asyncio/events.py:88> took 0.310 seconds
+============================= slowest 20 durations =============================
+3.68s call     server/brain/test_observe.py::ObserveTests::test_no_stuck_inference_from_live_assistant_page_interaction
+1.35s call     server/brain/test_money_pipeline.py::MoneyPipelineTests::test_known_money_through_real_runtime
+1.10s call     server/brain/test_fallback_off_equivalence.py::EquivalenceTests::test_fixed_http_cases_match_main
+0.89s call     server/brain/test_bench_t478.py::RunTests::test_cap_300_stops_before_next_reservation
+0.79s call     server/brain/test_bench_t478.py::RunTests::test_fence_blocks_second_run_even_with_different_output
+0.75s call     server/brain/test_bench_t478.py::RunTests::test_active_deadline_drains_to_eof_without_cancel_or_retry
+0.72s call     server/brain/test_observe.py::ObserveTests::test_expired_frame_recheck_max_two_and_no_wrong_image_speech
+0.71s call     server/brain/test_bench_t478.py::RunTests::test_24_real_provider_requests_usage_and_exact_bodies
+0.59s call     server/brain/test_android_vectors.py::VectorTests::test_deterministic_export_without_network_or_key
+0.54s call     server/brain/test_observe.py::ObserveTests::test_idle_and_both_quiet_windows_and_candidate_expiry
+0.53s call     server/brain/test_observe.py::ObserveTests::test_no_observe_while_turn_pending_or_engine_busy_or_draft
+0.47s call     server/brain/test_model_catalog.py::SelectionTests::test_change_mid_partial_applies_next_turn_and_reset_is_session_private
+0.46s call     server/brain/test_model_catalog.py::SelectionTests::test_hedge_after_setting_change_keeps_old_turn_model
+0.38s call     server/brain/test_observe.py::ObserveTests::test_barge_in_cancels_one_attempt_estimated_and_no_late_audio
+0.36s call     server/brain/test_observe.py::ObserveTests::test_candidate_duplicate_and_malformed_metadata
+0.36s call     server/brain/test_observe.py::ObserveTests::test_frame_missing_metadata_or_wrong_revision_never_calls_model
+0.33s call     server/brain/test_observe.py::ObserveTests::test_invalid_json_charged_no_repair_or_retry
+0.30s call     server/brain/test_observe.py::ObserveTests::test_invalidate_immediately_cancels_before_next_stable_candidate
+0.26s call     server/brain/test_model_catalog.py::RoutingTests::test_missing_key_settles_zero_final_no_http_no_hedge
+0.26s call     server/brain/test_model_catalog.py::SelectionTests::test_unavailable_model_does_not_override_pending_valid_choice
+=========================== short test summary info ============================
+FAILED server/brain/test_observe.py::ObserveTests::test_no_stuck_inference_from_live_assistant_page_interaction - TimeoutError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============= 1 failed, 320 passed, 276 subtests passed in 28.63s ==============

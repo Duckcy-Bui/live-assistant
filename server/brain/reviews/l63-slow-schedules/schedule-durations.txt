@@ -1,0 +1,17 @@
+============================= slowest 20 durations =============================
+61.24s call     server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q8_72_payloads_through_real_entrypoint
+58.54s call     server/brain/test_t570_full_schedule.py::FullScheduleTests::test_all_69_through_real_entrypoint_and_qa_case_adapters
+3.77s call     server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q7_four_payloads_through_real_entrypoint
+0.04s setup    server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_cancel_and_binary_are_preserved
+0.00s call     server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_cancel_and_binary_are_preserved
+0.00s call     server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_waits_for_event_without_fixture_idle_timeout
+0.00s setup    server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q7_four_payloads_through_real_entrypoint
+0.00s setup    server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q8_72_payloads_through_real_entrypoint
+0.00s setup    server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_waits_for_event_without_fixture_idle_timeout
+0.00s setup    server/brain/test_t570_full_schedule.py::FullScheduleTests::test_all_69_through_real_entrypoint_and_qa_case_adapters
+0.00s teardown server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q8_72_payloads_through_real_entrypoint
+0.00s teardown server/brain/test_t570_full_schedule.py::FullScheduleTests::test_all_69_through_real_entrypoint_and_qa_case_adapters
+0.00s teardown server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q7_four_payloads_through_real_entrypoint
+0.00s teardown server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_cancel_and_binary_are_preserved
+0.00s teardown server/brain/test_t570_full_schedule.py::IteratorSocketTests::test_reader_waits_for_event_without_fixture_idle_timeout
+======================== 5 passed in 123.76s (0:02:03) =========================
