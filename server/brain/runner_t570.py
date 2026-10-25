@@ -7,6 +7,7 @@ from pathlib import Path
 from .t570_provider_policy import POLICY as PROVIDER_ERROR_POLICY
 from .bench_t478 import exclusive_json, Journal, now
 from .t570_plan import build_plan, canonical, digest, verify_pins
+from .t570_study import validate_study, conditions, warmups
 
 
 def drain_clean(snapshot):
@@ -119,6 +120,9 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
     unsigned = {k: v for k, v in plan.items() if k != 'sha256'}
     if not go_ref.strip() or digest(canonical(unsigned)) != expected_plan or plan.get('sha256') != expected_plan:
         raise ValueError('GO_or_plan_mismatch')
+    study=validate_study(plan)
+    if set(catalogs)!=set(conditions(plan)) or tuple(budget.arms)!=tuple(conditions(plan)):
+        raise ValueError('condition_binding_changed')
     if canonical(plan.get('provider_error_policy')) != canonical(PROVIDER_ERROR_POLICY):
         raise ValueError('provider_error_policy_not_pinned')
     if budget.run_cap > plan['max_run_vnd'] or budget.arm_cap > plan['max_arm_vnd']:
@@ -190,16 +194,18 @@ async def execute(plan, catalogs, budget, driver, usage, *, output, fence, expec
 
     try:
         await checkpoint()  # Chưa có baseline/ngày/cổng sạch thì không gửi request.
-        if plan.get('warmup') is not None and admitted():
-            warmup=plan['warmup'];arm=warmup['arm']
+        for warmup in warmups(plan):
+            if not admitted():break
+            arm=warmup['arm']
             telemetry=FixtureTelemetry(arm,warmup['case_id'],budget.stop)
             await driver.select(warmup,arm,catalogs[arm],budget.arm(arm),telemetry)
             if not admitted():
                 raise ValueError('admission_stopped')
             result=await driver.run(warmup,report,after_prelude,admitted)
-            result.update(arm=arm,pair=-1,case_id=warmup['case_id'],scored=False)
+            result.update(arm=arm,pair=warmup['pair'],case_id=warmup['case_id'],scored=False)
             report['warmup_results'].append(result)
-            report['warmup_telemetry']=telemetry.artifact()
+            if study is None:report['warmup_telemetry']=telemetry.artifact()
+            else:report.setdefault('warmup_telemetries',[]).append(dict(arm=arm,pair=warmup['pair'],**telemetry.artifact()))
             failed_provider=provider_failure(result) is not None
             failure=delivery_failure(result) or driver.validate_fixture(result)
             result['status']='FAILED' if failure or failed_provider or budget.reason else 'DONE'

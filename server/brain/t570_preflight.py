@@ -17,6 +17,7 @@ from .session import BrainSession
 from .t570_plan import build_plan, canonical, digest
 from .t570_pricing import price_fields
 from .usage_estimation import request_input_bound, reserve_request
+from .t570_study import validate_study, conditions, warmups
 
 PREVIOUS_QUESTION = 'Màn hình này đang hiện gì?'
 
@@ -60,7 +61,9 @@ def schedule(plan, cases):
         result.append(dict(ordinal=len(result)+1,arm=arm,pair=pair['pair'],
                            kind=kind,case_id=pair['case_id'],mode='key' if kind=='prelude' else pair['mode'],
                            case=case))
-    warmup=plan['warmup'];add(warmup,warmup['arm'],'warmup',cases[warmup['case_id']])
+    study=validate_study(plan)
+    for warmup in warmups(plan):
+        add(warmup,warmup['arm'],'warmup',cases[warmup['case_id']])
     for pair in plan['pairs']:
         target=cases[pair['case_id']]
         for arm in pair['order']:
@@ -68,7 +71,8 @@ def schedule(plan, cases):
                 image=('general-01.png' if target['id']=='L02' else target['image']) if pair['suite']=='limits' else target['previous_image']
                 add(pair,arm,'prelude',{**target,'id':'previous-image','image':image,'question':PREVIOUS_QUESTION})
             add(pair,arm,'scored',target)
-    if len(result)!=69 or [sum(r['arm']==a for r in result) for a in ('A','B')]!=[35,34]:
+    expected={'q7':[2,2],'q8':[24,24,24],None:[35,34]}[study]
+    if [sum(r['arm']==a for r in result) for a in conditions(plan)]!=expected:
         raise ValueError('preflight_schedule_changed')
     return result
 
@@ -130,7 +134,7 @@ async def build_preflight(config, plan, catalogs, pricing_raw):
             hedge_fits_empty_speculative_bucket_max=hi*2<=Decimal(str(config.session_policy.speculative_cap_vnd))))
     totals={arm:{field:str(sum((Decimal(r[field]) for r in rows if r['arm']==arm),Decimal(0)))
         for field in ('primary_reserve_min_vnd','primary_reserve_max_vnd',
-                      'primary_plus_hedge_min_vnd','primary_plus_hedge_max_vnd')} for arm in ('A','B')}
+                      'primary_plus_hedge_min_vnd','primary_plus_hedge_max_vnd')} for arm in conditions(plan)}
     report=dict(task='T5.70',state='OFFLINE_BOUND_NOT_GO',measurement_revision=plan['measurement_revision'],
         source_plan_sha256=plan['sha256'],
         source_sha256={name:digest((Path(__file__).parent/name).read_bytes())
@@ -140,7 +144,8 @@ async def build_preflight(config, plan, catalogs, pricing_raw):
         fixed_post_count=False,hedge_enabled=False,attempts_per_draft_max=1,
         hedge_columns_basis='counterfactual_only_not_executed',max_drafts=config.session_policy.max_drafts,
         assumptions=['STT equals pinned fixture question; runtime transcripts can differ',
-            '69 turns including 8 preludes and 1 warmup, not 69 guaranteed POSTs',
+            (f'{len(rows)} payloads; not guaranteed POST count' if 'study' in plan else
+             '69 turns including 8 preludes and 1 warmup, not 69 guaranteed POSTs'),
             'History bounds are not measured usage or actual answer',
             'Speculation/revisions can exhaust budget; hedge OFF both arms; no promise all turns fit',
             'Reserve uses max(input,cacheRead,cacheWrite), no assumed cache hit',

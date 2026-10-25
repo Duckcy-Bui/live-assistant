@@ -16,6 +16,7 @@ from .t570_plan import build_plan, canonical, digest, verify_pins, catalogs
 from .t570_slot import RunSlot
 from .t570_usage import PinnedKey
 from .t570_stop import ParentStop
+from .t570_study import validate_study, catalogs_for_plan, limits
 from .t570_pricing import verify_price_plan, artifact_paths
 from .t570_preflight import build_preflight
 
@@ -35,6 +36,7 @@ def load_inputs(args):
     if (plan.get('sha256')!=digest(canonical({k:v for k,v in plan.items() if k!='sha256'})) or
             plan.get('max_run_vnd')!=args.max_run_vnd or plan.get('max_arm_vnd')!=args.max_arm_vnd):
         raise ValueError('plan_or_CLI_cap_mismatch')
+    validate_study(plan)
     verify_pins(config.root,plan)
     if plan.get('execution',{}).get('settle_s')!=entry.APPROVED_SETTLE_S:
         raise ValueError('settle_not_pinned')
@@ -64,7 +66,7 @@ async def child_run(args, loaded):
     slot.require()
     reader=PinnedKey(slot,inherited_stamp=seed['key_stamp'])
     spec=json.loads((Path(__file__).parent/'t5.70-plan.json').read_text())
-    cats=catalogs(config.root,spec)
+    cats=catalogs_for_plan(config.root,spec,plan)
     experiment=entry.WSExperiment(config,pricing,plan,cats,ledger,ports=entry.EntryPorts(key_reader=reader),
                                   pricing_raw=pricing_raw)
     grant=approval.verify(plan,ledger.day())
@@ -93,6 +95,7 @@ def parser():
     mode.add_argument('--prepare',action='store_true')
     mode.add_argument('--run',action='store_true')
     mode.add_argument('--child',action='store_true',help=argparse.SUPPRESS)
+    p.add_argument('--study', choices=('q7','q8'), help='Chỉ dùng với --prepare; run lấy study đã ghim trong plan')
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     p.add_argument('--pricing',type=Path,required=True)
     p.add_argument('--plan',type=Path,required=True)
@@ -114,15 +117,19 @@ def main(argv=None):
     args=parser().parse_args(argv)
     if not args.prepare and not entry.LIVE_ENTRYPOINT_ENABLED:
         raise ValueError('live_entrypoint_closed_pending_review_GO')
-    if not 0<args.max_run_vnd<=2000 or not 0<args.max_arm_vnd<=1000:
+    if args.study is not None and not args.prepare:raise ValueError('study_only_at_prepare')
+    # --run caps are checked against the signed plan in load_inputs before I/O.
+    max_run,max_arm,_=limits(args.study) if args.prepare else (3000,1000,())
+    if not 0<args.max_run_vnd<=max_run or not 0<args.max_arm_vnd<=max_arm:
         raise ValueError('experiment_cap_invalid')
     if args.prepare:
         if not args.output or not args.fence:raise ValueError('output_fence_required')
         config=load_config(args.root/'config/config.toml')
         pricing_raw=within_project(args.pricing,config.main_root).read_bytes()
         pricing=json.loads(pricing_raw)
-        plan,cats=build_plan(config.root)
+        plan,cats=build_plan(config.root,study=args.study)
         plan.update(max_run_vnd=args.max_run_vnd,max_arm_vnd=args.max_arm_vnd)
+        validate_study(plan)
         plan['preflight']=asyncio.run(build_preflight(config,plan,cats,pricing_raw))
         plan=entry.execution_plan(plan,port=args.port,settle_s=entry.APPROVED_SETTLE_S,pricing=pricing,
                                   pricing_raw=pricing_raw,config=config,output=args.output,fence=args.fence)

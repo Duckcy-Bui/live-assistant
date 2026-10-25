@@ -38,11 +38,41 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
     run_exp=fixtures.EntryTests.run_exp
 
     async def test_all_69_through_real_entrypoint_and_qa_case_adapters(self):
-        plan,self.catalogs=build_plan(ROOT)
+        await self.run_schedule()
+
+    async def test_q7_four_payloads_through_real_entrypoint(self):
+        await self.run_schedule('q7')
+
+    async def test_q8_72_payloads_through_real_entrypoint(self):
+        await self.run_schedule('q8')
+
+    async def run_schedule(self,study=None):
+        from dataclasses import replace
+        from types import SimpleNamespace
+        plan,self.catalogs=build_plan(ROOT,study=study)
         self.plan=entry.execution_plan(plan,port=18770,settle_s=[0,30,120],
             pricing=self.pricing,pricing_raw=self.pricing_raw,config=self.cfg,
             output=Path(self.tmp.name)/'result.json',fence=Path(self.tmp.name)/'started.json')
-        ports=self.ports();clients=[];posted=[];seeded=[];completed=[];cache_keys=[];settle=[]
+        ports=self.ports();clients=[];posted=[];seeded=[];completed=[];cache_keys=[];settle=[];voice_configs=[]
+        if study is not None:
+            original_prepare=ports.prepare_voice
+            async def prepare(*args):
+                ready=await original_prepare(*args)
+                from server.voice.bridge import VoiceBridge
+                from server.voice.config import VoiceConfig,TtsConfig,VadConfig
+                from server.voice.tts import FakeTts
+                class FixtureVieNeu(FakeTts):name='vieneu_local'
+                def condition_factory(hint):
+                    def factory(hooks):
+                        cfg=VoiceConfig(tts=TtsConfig(engine='fake',timeout_s=1),vad=VadConfig(stt_hint_ms=hint))
+                        voice_configs.append(cfg)
+                        voice=VoiceBridge(hooks,cfg,stt=SimpleNamespace(),engine=FixtureVieNeu(ms_per_char=1))
+                        voice.capture_level=lambda:None
+                        return voice
+                    return factory
+                ready.condition_factory=condition_factory
+                return ready
+            ports.prepare_voice=prepare
         def server_factory(gate,port):
             self.calls.append('server_startup');self.server=IteratorServer(gate,port);return self.server
         ports.server_factory=server_factory
@@ -54,10 +84,10 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                     {'type':'message_delta','usage':{'output_tokens':10}}, {'type':'message_stop'}]
             raw=''.join('data: '+json.dumps(e,ensure_ascii=False)+'\n\n' for e in events)
             return httpx.Response(200,headers={'content-type':'text/event-stream'},content=raw.encode())
-        def provider():
+        def provider(**options):
             client=httpx.AsyncClient(transport=httpx.MockTransport(response));clients.append(client)
             return AsyncProvider(client=client,key_reader=lambda:'fixture-not-a-key',
-                                 model_requests=self.cfg.brain['model_requests'])
+                                 model_requests=self.cfg.brain['model_requests'],**options)
         ports.provider_factory=provider
         original_api=entry.private_qa_api
         def fixture_api(*args,**kwargs):
@@ -87,7 +117,10 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                             now=api.P.now_ms()
                             await voice._emit(dict(type='user.utterance',turn=turn,utt_id=turn,
                                 text=question,profile_epoch=voice.session.epoch,
-                                speech_end_ms=now,turn_final_ms=now,stt_done_ms=now))
+                                speech_end_ms=now,turn_final_ms=now,stt_done_ms=now,
+                                **(dict(stt_source='hint',stt_hint_used=True,stt_wait_ms=0,
+                                   stt_early_busy_at_commit=False,voice_after_pause_ms=0)
+                                   if voice.session.cfg.vad.stt_hint_ms else {})))
                         await asyncio.sleep(.001)
             api.Page=FixturePage
             return api
@@ -106,6 +139,7 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await asyncio.gather(*(c.aclose() for c in clients))
         evidence=Path(os.environ.get('T570_FULL69_EVIDENCE_DIR',self.tmp.name))
+        if 'T570_FULL69_EVIDENCE_DIR' in os.environ:evidence=evidence/(study or 'legacy69')
         evidence.mkdir(parents=True,exist_ok=True)
         report_path=evidence/'result.json'
         report_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
@@ -118,12 +152,12 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                  'financial_finalization':result.get('financial_finalization')}
         (evidence/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
         self.assertEqual(result['state'],'complete',summary)
-        self.assertEqual(len(result['warmup_results']),1)
-        self.assertEqual(len(result['prelude_results']),8)
-        self.assertEqual(len(result['results']),60)
-        self.assertEqual(len(completed),69)
-        self.assertEqual(len(seeded),69)
-        self.assertEqual(len(posted),69)
+        expected={None:(1,8,60,69,61),'q7':(0,2,2,4,2),'q8':(3,9,60,72,63)}[study]
+        for observed,wanted in zip((len(result['warmup_results']),len(result['prelude_results']),
+                len(result['results']),len(completed),len(result['readiness_checks'])),expected):
+            self.assertEqual(observed,wanted)
+        self.assertEqual(len(seeded),expected[3])
+        self.assertEqual(len(posted),expected[3])
         self.assertEqual(settle,[0,30,120])
         self.assertEqual(result['financial_finalization']['state'],'SNAPSHOTS_COMPLETE')
         self.assertEqual(result['final_drain']['reserved_count'],0)
@@ -133,7 +167,7 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['financial_finalization']['ledger_vnd'],
                          result['financial_finalization']['shop_delta_vnd'])
         self.assertTrue(all(x['ok'] for x in result['readiness_checks']))
-        self.assertEqual(len(result['readiness_checks']),61)
+        self.assertEqual(len(result['readiness_checks']),expected[4])
         self.assertTrue(self.exp.controller.task.done())
         for row in result['results']:
             if row['case_id'] in ('L01','L02','L03'):
@@ -142,3 +176,28 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIs(row['resumed'],True)
                 self.assertIs(row['no_new_frame_after_resume'],True)
         self.assertTrue(all(b['model']=='claude-haiku-5-5' and b['max_tokens']==240 for b in posted))
+
+        if study is not None:
+            for body,payload in zip(posted,result['request_payloads']):
+                marker=isinstance(body['system'],list)
+                self.assertEqual(marker,payload['arm'] in ('BC','BCH'))
+                if marker:
+                    self.assertEqual(sum('cache_control' in b for b in body['system']),1)
+                    self.assertIn('Câu đầu chỉ một mệnh đề có ích',body['system'][0]['text'])
+                    self.assertTrue(payload['cache_prefix_sha256'])
+            l02=[r for r in result['results'] if r['case_id']=='L02']
+            self.assertTrue(l02)
+            for row in l02:
+                self.assertFalse(row['with_frame'])
+                setup=row['setup_before_question']
+                ack=next(i for i,e in enumerate(setup) if e.get('direction')=='received' and e.get('message',{}).get('vision')=='paused')
+                local=next(i for i,e in enumerate(setup) if e.get('action')=='change_window_while_paused')
+                self.assertLess(ack,local)
+                self.assertFalse(setup[local]['frame_sent'])
+            if study=='q8':
+                hint_rows=[r for r in result['results'] if r['arm']=='BCH']
+                self.assertEqual(len(hint_rows),20)
+                self.assertTrue(all(r['stt_metadata']['stt_hint_used'] is True and r['stt_metadata']['stt_source']=='hint' for r in hint_rows))
+                self.assertEqual({v.vad.stt_hint_ms for v in voice_configs},{0,250})
+                self.assertEqual(result['paired_latency']['expected_triples'],20)
+                self.assertEqual(set(self.exp.budget.arms),{'B','BC','BCH'})

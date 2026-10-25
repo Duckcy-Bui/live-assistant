@@ -48,6 +48,8 @@ def pair_metrics(a, b, review):
 
 
 def summarize(report, *, pair_review=None):
+    if report['plan'].get('study',{}).get('id')=='q8':
+        return summarize_conditions(report,pair_review=pair_review)
     pair_review=pair_review or {}
     index={}
     for row in report['results']:
@@ -81,3 +83,50 @@ def summarize(report, *, pair_review=None):
     return dict(pairs=pairs,groups=groups,latency_gate=gate,quality_gate='UNASSESSED',
                 acceptance='NOT_EVALUATED',sample_scope='exploratory_only',
                 playback_simulated=True,device_roundtrip_ms=None)
+
+
+def summarize_conditions(report, *, pair_review=None):
+    """L-63: ba so sánh trên cùng ca; không tự kết luận đạt GĐ3."""
+    from .t570_study import validate_study
+    validate_study(report['plan'])
+    pair_review=pair_review or {}
+    index={}
+    for row in report['results']:
+        key=(row['pair'],row['arm'])
+        if key in index:raise ValueError('duplicate_pair_arm')
+        index[key]=row
+    contrasts={}
+    complete_triples=[]
+    for left,right in (('B','BC'),('BC','BCH'),('B','BCH')):
+        name=right+'-minus-'+left
+        rows=[]
+        for pair in report['plan']['pairs']:
+            a=index.get((pair['pair'],left));b=index.get((pair['pair'],right))
+            if not all(r and r.get('status')=='DONE' for r in (a,b)):
+                metrics,reason=None,'failed_or_unrun'
+            else:
+                metrics,reason=pair_metrics(a,b,pair_review.get(name,{}).get(str(pair['pair']),{}))
+            if metrics is not None:
+                metrics={left:metrics['A'],right:metrics['B'],
+                    'text_to_segment_delta_ms':metrics['paired_B_minus_A_ms'],
+                    'final_to_tts_delta_ms':metrics['B']['final_to_tts_ms']-metrics['A']['final_to_tts_ms']}
+            rows.append(dict(pair=pair['pair'],case_id=pair['case_id'],suite=pair['suite'],
+                metrics=metrics,excluded_reason=reason))
+        groups={}
+        for suite in ('guidance','limits','all'):
+            selected=[r for r in rows if suite=='all' or r['suite']==suite]
+            eligible=[r['metrics'] for r in selected if r['metrics'] is not None]
+            groups[suite]=dict(expected=len(selected),eligible=len(eligible),
+                text_to_segment_delta_ms=distribution([m['text_to_segment_delta_ms'] for m in eligible]),
+                final_to_tts_delta_ms=distribution([m['final_to_tts_delta_ms'] for m in eligible]))
+            for condition in (left,right):
+                vals=[m[condition]['final_to_tts_ms'] for m in eligible]
+                groups[suite][condition]=dict(final_to_tts_ms=distribution(vals),
+                    within_3500_ms={'count':sum(v<=3500 for v in vals),'denominator':len(selected)})
+        contrasts[name]=dict(pairs=rows,groups=groups)
+    for pair in report['plan']['pairs']:
+        if all(next(r for r in c['pairs'] if r['pair']==pair['pair'])['metrics'] is not None
+               for c in contrasts.values()):complete_triples.append(pair['case_id'])
+    return dict(study='q8',contrasts=contrasts,complete_triples=complete_triples,
+        expected_triples=20,latency_gate=None,quality_gate='UNASSESSED',acceptance='NOT_EVALUATED',
+        sample_scope='exploratory_only',playback_simulated=True,device_roundtrip_ms=None)

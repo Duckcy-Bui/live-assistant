@@ -3,6 +3,7 @@ import asyncio
 from decimal import Decimal
 
 from .ledger import money
+from .t570_study import limits
 
 
 def observe_usage(budget, value):
@@ -32,10 +33,12 @@ def observe_usage(budget, value):
 
 
 class ExperimentBudget:
-    def __init__(self, ledger, *, run_cap=2000, arm_cap=1000):
+    def __init__(self, ledger, *, run_cap=2000, arm_cap=1000, study=None):
         self.ledger = ledger
         self.run_cap, self.arm_cap = money(run_cap), money(arm_cap)
-        if not 0 < self.run_cap <= 2000 or not 0 < self.arm_cap <= 1000:
+        max_run,max_arm,self.arms=limits(study)
+        self.study=study
+        if not 0 < self.run_cap <= max_run or not 0 < self.arm_cap <= max_arm:
             raise ValueError('invalid_experiment_cap')
         self.day = ledger.day()
         self.reason = None
@@ -65,7 +68,7 @@ class ExperimentBudget:
         total = sum(amounts.values(), Decimal(0))
         extra = sum((amount for rid, amount in amounts.items() if rid not in self.checkpoint_ids), Decimal(0))
         arms = {arm: sum((v for rid, v in amounts.items() if self.owners[rid] == arm), Decimal(0))
-                for arm in ('A', 'B')}
+                for arm in self.arms}
         self.exposure_vnd = max(self.exposure_vnd, total + self.shop_excess_vnd,
                                 self.shop_delta + extra)
         return self.exposure_vnd, arms, rows
@@ -111,7 +114,7 @@ class ExperimentBudget:
             raise
 
     def arm(self, name):
-        if name not in {'A', 'B'}:
+        if name not in self.arms:
             raise ValueError('invalid_arm')
         return ArmLedger(self, name)
 

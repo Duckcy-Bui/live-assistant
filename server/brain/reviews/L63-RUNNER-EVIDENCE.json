@@ -1,0 +1,194 @@
+{
+  "scope": "CPU fixtures only; chưa runtime/cache hit/latency/GO",
+  "plan_commit": "3343b45ed549db1dcbf38613334a7127f5d63813",
+  "plan_review": "b123e9dde68875bb7056a8ebbc5757a6aeddddaf",
+  "base_main": "2fec5871137012f1ca1971ebe9b74627d0d473b6",
+  "audit": {
+    "exit_code": 1,
+    "elapsed_s": 263.601,
+    "blocked_attempts": [],
+    "scope": "brain CPU, ASGI/SSE/mic/TTS fixture; không chứng minh GPU/cache hit/latency thật",
+    "real_key_reads": 0,
+    "real_HTTP": 0,
+    "real_GPU": 0
+  },
+  "schedules": {
+    "legacy69": {
+      "state": "complete",
+      "summary_sha256": "84702d803eb6ade691256a1aa8e3bdb1490ab579955942016d86dd3a833c55c5",
+      "warmups": 1,
+      "preludes": 8,
+      "targets": 60,
+      "fake_posts": 69,
+      "readiness_checks": 61,
+      "settle_offsets": [
+        0.0,
+        30.0,
+        120.0
+      ],
+      "final_drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "requests_by_condition": {
+        "A": {
+          "requests": 35,
+          "prefixes": [],
+          "hint_ms": []
+        },
+        "B": {
+          "requests": 34,
+          "prefixes": [],
+          "hint_ms": []
+        }
+      },
+      "hint_target_rows": 0,
+      "product_runtime_proven": false
+    },
+    "q7": {
+      "state": "complete",
+      "summary_sha256": "58d68d89ecf74517ead0f4517e539849383c626c924fc4f3e5fb0791cefc5340",
+      "warmups": 0,
+      "preludes": 2,
+      "targets": 2,
+      "fake_posts": 4,
+      "readiness_checks": 2,
+      "settle_offsets": [
+        0.0,
+        30.0,
+        120.0
+      ],
+      "final_drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "requests_by_condition": {
+        "B": {
+          "requests": 2,
+          "prefixes": [],
+          "hint_ms": [
+            0
+          ]
+        },
+        "A": {
+          "requests": 2,
+          "prefixes": [],
+          "hint_ms": [
+            0
+          ]
+        }
+      },
+      "hint_target_rows": 0,
+      "product_runtime_proven": false
+    },
+    "q8": {
+      "state": "complete",
+      "summary_sha256": "8cb59d6acc1bc422b99ca36a42d35b99dd9df3a517b081848a6ba2dc72bc5916",
+      "warmups": 3,
+      "preludes": 9,
+      "targets": 60,
+      "fake_posts": 72,
+      "readiness_checks": 63,
+      "settle_offsets": [
+        0.0,
+        30.0,
+        120.0
+      ],
+      "final_drain": {
+        "pending_ids": [],
+        "reserved_count": 0,
+        "reserved_vnd": 0,
+        "engine_pending": false,
+        "speech_pending": false,
+        "draft_pending": false,
+        "voice_pending": false
+      },
+      "requests_by_condition": {
+        "B": {
+          "requests": 24,
+          "prefixes": [],
+          "hint_ms": [
+            0
+          ]
+        },
+        "BC": {
+          "requests": 24,
+          "prefixes": [
+            "4ff048c535f0531e5221c379a514a7cc3ec95b5f903ea3dd0ccfa11e616d7935",
+            "57a963188d2c895bc19b707a7d98094bbc6ae93e335f2eeb66c9009e0334aecc",
+            "8ecec28f8f064f44fdb946e325bcbde144a85defa66d680b5aaed2be8f5c4133",
+            "b27e3e2c2db5512f53fab491c1db42a3e293976345e57b6c23ce9782dff32d4c"
+          ],
+          "hint_ms": [
+            0
+          ]
+        },
+        "BCH": {
+          "requests": 24,
+          "prefixes": [
+            "4ff048c535f0531e5221c379a514a7cc3ec95b5f903ea3dd0ccfa11e616d7935",
+            "57a963188d2c895bc19b707a7d98094bbc6ae93e335f2eeb66c9009e0334aecc",
+            "8ecec28f8f064f44fdb946e325bcbde144a85defa66d680b5aaed2be8f5c4133",
+            "b27e3e2c2db5512f53fab491c1db42a3e293976345e57b6c23ce9782dff32d4c"
+          ],
+          "hint_ms": [
+            250
+          ]
+        }
+      },
+      "hint_target_rows": 20,
+      "product_runtime_proven": false
+    }
+  },
+  "source_sha256": {
+    "server/brain/runner_t570.py": "0e762fcae350b8894d20d4c4d3b9aa2eafedc1952970e859e2a05db7ba2e7dd4",
+    "server/brain/stt_metadata.py": "6afa884ecd0610ac342615cfd9c484f44a22de0e0da043378bc7efe454c64565",
+    "server/brain/t570_analysis.py": "52171c6c6fc05f13f46a7ab4dbc81702f2987a7ea4c40ae3378db49f9f65b0c0",
+    "server/brain/t570_approval.py": "398b2a7675fcc2103e2c5d66c3f18af916e490bc55505b00567d08a772dfd630",
+    "server/brain/t570_binding.py": "9da7195afba5546cea17c1a8b2e07ed6704f2fb06896ae68b6b23694a4463c6a",
+    "server/brain/t570_budget.py": "ed11ce391906a24addd9bcdcb5b6410ef2e3598bfb63944e8a655367f1887bb8",
+    "server/brain/t570_cli.py": "046e89957495ae58972744b0288eca41a3fe6075c332d2ca3407066cc28085e8",
+    "server/brain/t570_entrypoint.py": "cdc231096afe63fac754c4138f54480e5e3eced826e1cfe09356b1a8d371b290",
+    "server/brain/t570_parent.py": "091a2fde63e99e0450c2d807eb1d1293b61c34a465879ff83286881fcd53e655",
+    "server/brain/t570_plan.py": "15cde4444c2e960819a47106297a23aac76b96b46ad250ecdc07d4303534cbe7",
+    "server/brain/t570_preflight.py": "922c539fe01ad3749907838533c6f1219b2ec305f40c716bdf8d9924531fa250",
+    "server/brain/t570_slot.py": "833f20c705139dacca58af52be5b0c2820a91c57e6cb6a228ec891b8501a14ba",
+    "server/brain/t570_startup.py": "f78c11974161d535955af268cd44834b950ddea3f61fc7bf041702ce2eeb5907",
+    "server/brain/test_t570_full_schedule.py": "f67fbaec4b132302b7dadf855bf75b935f87f4535883cc26cb8977011c3dfa63",
+    "server/brain/t570_study.py": "446911434f2104f4a5c6d9ff7c01beb9a5f3d08434b202c01efdb2588249cfed",
+    "server/brain/test_t570_study.py": "67a6895397915b3836cd8455c2bb4cd85c3950226b4038ccb48baa4a31586b00",
+    "server/brain/reviews/check_l63_runner_offline.py": "11b403fac8cb05b1ea36f11d1186ead6bdf8ab2fe9c2b00d1078f73cea0b849c"
+  },
+  "broad_suite": {
+    "passed": 729,
+    "subtests_passed": 3163,
+    "failed": 1,
+    "elapsed_s": 263.37,
+    "failed_test": "test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image",
+    "error": "sqlite3.OperationalError: database is locked",
+    "location": "ledger.py:136 snapshot SELECT",
+    "scope_of_failure": "first fixture turn, temporary SQLite; not paid run",
+    "isolated_recheck": {
+      "passed": 1,
+      "elapsed_s": 0.65
+    },
+    "root_cause": "UNCONFIRMED; ledger.py and test_vision_context.py unchanged",
+    "not_a_clean_full_suite": true
+  },
+  "audit_helper_corrections": [
+    "resolve os.open dir_fd instead of treating fixture data as project data",
+    "pin real key root before tests patch HOME; fake key file remains allowed"
+  ],
+  "GO": false,
+  "junit_sha256": "6ab85b968168a2e89e23d74a8c4ac67e3f187dbaa3b61108eed671e382795799"
+}

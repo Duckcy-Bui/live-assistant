@@ -21,7 +21,7 @@ class RunSlot:
         self.guard = None
 
     def acquire(self, *, go_ref, plan_sha256, port, ledger_day, clean_before,
-                daily_remaining_vnd, max_run_vnd, task="T5.70"):
+                daily_remaining_vnd, max_run_vnd, task="T5.70", study=None):
         from .ledger import money
         if self.fd is not None:
             raise ValueError('slot_already_owned')
@@ -35,12 +35,15 @@ class RunSlot:
         if ledger_day != self.day() or clean_before is not True:
             raise ValueError('slot_day_or_previous_drain')
         # T5.40's separate 60đ GO guard remains unchanged.
-        limit = 2000 if task == 'T5.70' else 1500
+        from .t570_study import limits
+        if task!='T5.70' and study is not None:raise ValueError('slot_study_invalid')
+        limit = limits(study)[0] if task == 'T5.70' else 1500
         if not 0 < money(max_run_vnd) <= limit or money(daily_remaining_vnd) < money(max_run_vnd):
             raise ValueError('slot_daily_headroom')
         record = dict(task=task, go_ref=go_ref, plan_sha256=plan_sha256,
                       port=port, day=ledger_day, max_run_vnd=str(money(max_run_vnd)),
                       owner=secrets.token_hex(16), pid=os.getpid(), state='held')
+        if study is not None:record['study']=study
         fd = os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         try:
             raw = canonical(record)

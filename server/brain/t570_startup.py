@@ -33,6 +33,7 @@ class VoiceReady:
     health: object
     close: object
     readiness: dict
+    condition_factory: object = None
 
 
 def measurement_readiness(state):
@@ -121,7 +122,17 @@ async def prepare_real_voice(config, key_reader, runtime_dir):
         state = await asyncio.to_thread(voice_health)
         factory = make_voice_factory(cfg, load_models=False,
             engine=lambda: make_engine(cfg.tts, key_provider=key_reader))
-        return VoiceReady(factory, voice_health, close, measurement_readiness(state))
+        def condition_factory(hint_ms):
+            if type(hint_ms) is not int or hint_ms not in (0,250):
+                raise ValueError('condition_hint_invalid')
+            # New immutable-per-session config, same loaded models and owned socket.
+            from copy import deepcopy
+            selected=deepcopy(cfg)
+            selected.vad=replace(selected.vad,stt_hint_ms=hint_ms)
+            selected.stt=replace(selected.stt,shared_lock=False)
+            return make_voice_factory(selected,load_models=False,
+                engine=lambda:make_engine(selected.tts,key_provider=key_reader))
+        return VoiceReady(factory, voice_health, close, measurement_readiness(state),condition_factory)
     except Exception as exc:
         # Chưa trả VoiceReady, caller chưa có handle để đóng: dọn tại chủ sở hữu.
         cleanup = await close()

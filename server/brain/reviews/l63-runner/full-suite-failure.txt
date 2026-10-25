@@ -1,0 +1,45 @@
+=================================== FAILURES ===================================
+_ VisionContextTests.test_no_ack_drops_cached_a_then_valid_unchanged_restores_image _
+
+self = <brain.test_vision_context.VisionContextTests testMethod=test_no_ack_drops_cached_a_then_valid_unchanged_restores_image>
+
+    async def test_no_ack_drops_cached_a_then_valid_unchanged_restores_image(self):
+>       await self.ask('Màn hình A?')
+
+server/brain/test_vision_context.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+server/brain/test_vision_context.py:54: in ask
+    await self.brain.draft.task
+server/brain/session.py:513: in _run
+    await self._finish(d)
+server/brain/session.py:556: in _finish
+    await self._send_cost(d.event['turn'])
+server/brain/session.py:211: in _send_cost
+    await self.ctx.send(self._cost(turn))
+                        ^^^^^^^^^^^^^^^^
+server/brain/session.py:203: in _cost
+    return self.costs.snapshot(turn=turn, include_rows=include_rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+server/brain/cost_tracker.py:189: in snapshot
+    daily = self.ledger.snapshot()
+            ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <server.brain.ledger.BudgetLedger object at 0x730fb7fb88c0>, day = None
+
+    def snapshot(self, day=None):
+        selected_day = self.day() if day is None else day
+        with self._connect() as conn:
+>           rows = conn.execute("SELECT id,amount,status FROM requests WHERE day=?", (selected_day,)).fetchall()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: database is locked
+
+server/brain/ledger.py:136: OperationalError
+------------------------------ Captured log call -------------------------------
+WARNING  asyncio:base_events.py:1982 Executing <Task finished name='Task-9825' coro=<BrainSession._run() done, defined at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/session.py:462> exception=OperationalError('database is locked') created at /usr/lib/python3.12/asyncio/tasks.py:420> took 5.791 seconds
+WARNING  asyncio:base_events.py:1982 Executing <Handle BudgetLedger.reserve_with_reason.<locals>.completed(<Task finishe.../tasks.py:420>) at /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/server/brain/ledger.py:74 created at /usr/lib/python3.12/asyncio/events.py:88> took 1.503 seconds
+- generated xml file: /home/duckcy/work/live-assistant/.worktrees/la-brain-l63-plans/.review-l63-runner/junit.xml -
+=========================== short test summary info ============================
+FAILED server/brain/test_vision_context.py::VisionContextTests::test_no_ack_drops_cached_a_then_valid_unchanged_restores_image
+======= 1 failed, 729 passed, 3163 subtests passed in 263.37s (0:04:23) ========
+{"exit_code": 1, "elapsed_s": 263.601, "blocked_attempts": [], "scope": "brain CPU, ASGI/SSE/mic/TTS fixture; không chứng minh GPU/cache hit/latency thật", "real_key_reads": 0, "real_HTTP": 0, "real_GPU": 0}

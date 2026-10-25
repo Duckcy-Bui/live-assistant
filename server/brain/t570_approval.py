@@ -8,9 +8,12 @@ import stat
 
 from .ledger import money
 from .t570_plan import digest
+from .t570_study import validate_study, limits
 
 
 def validate_approval(document, plan, day):
+    study=validate_study(plan)
+    max_run,max_arm,_=limits(study)
     if not isinstance(document,dict):raise ValueError('GO_invalid')
     if (document.get('task')!='T5.70' or document.get('approved_by')!='la-lead' or
             document.get('decision')!='GO' or document.get('day')!=day or
@@ -20,7 +23,7 @@ def validate_approval(document, plan, day):
     for name in ('max_run_vnd','max_arm_vnd'):
         if isinstance(document.get(name),bool) or money(document.get(name))!=money(plan[name]):
             raise ValueError('GO_cap_mismatch')
-    if not 0 < money(document['max_run_vnd']) <= 2000 or not 0 < money(document['max_arm_vnd']) <= 1000:
+    if not 0 < money(document['max_run_vnd']) <= max_run or not 0 < money(document['max_arm_vnd']) <= max_arm:
         raise ValueError('GO_cap_invalid')
     return document
 

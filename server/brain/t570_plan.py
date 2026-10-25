@@ -62,7 +62,7 @@ def catalogs(root, spec):
     return {'A': a, 'B': ProfileCatalog(a.default_profile, MappingProxyType(profiles))}
 
 
-def build_plan(root):
+def build_plan(root, *, study=None):
     root = Path(root).resolve()
     spec = json.loads((HERE / 't5.70-plan.json').read_text())
     cfg = load_config(root / 'config/config.toml')
@@ -147,7 +147,7 @@ def build_plan(root):
             'catalogs': {arm: {key: digest(p.system_prompt.encode()) for key, p in cat.profiles.items()}
                          for arm, cat in cats.items()},
             'runner_pins': {name: digest((HERE / name).read_bytes()) for name in
-                            ('t570_plan.py', 't570_provider_policy.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
+                            ('t570_plan.py', 't570_study.py', 't570_provider_policy.py', 't570_budget.py', 't570_binding.py', 't570_tts_guard.py', 't570_analysis.py',
                              't570_finalize.py', 't570_slot.py', 't570_usage.py',
                              't570_controller.py', 't570_startup.py', 't570_entrypoint.py',
                              't570_readiness.py', 't570_environment.py',
@@ -155,6 +155,9 @@ def build_plan(root):
                              't570_pricing.py', 't570_preflight.py', 't540_guards.py', 't540_pricing.py',
                              'runner_t570.py')},
             'source_code_pins': source_code_pins(root), 'live_binding_reviewed': False}
+    if study is not None:
+        from .t570_study import apply_study
+        cats=apply_study(plan,cats,study)
     plan['sha256'] = digest(canonical(plan))
     return plan, cats
 

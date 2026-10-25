@@ -1,6 +1,11 @@
 """Factories cho harness T5.70; không tự mở server, tải model hay lấy key/giá."""
 import asyncio
-from copy import copy
+from copy import copy, deepcopy
+from dataclasses import replace
+from functools import partial
+
+from .async_provider import AsyncProvider
+from .t570_study import definition
 
 from .runtime import RuntimeFactory
 from .t570_plan import require_voice_hooks
@@ -12,8 +17,16 @@ from .t570_provider_policy import ProviderFailures
 
 class RuntimeBinding:
     def __init__(self, config, pricing, budget, catalogs, voice_factory, *, provider_factory=None,
-                 health_reader=None, environment=None):
+                 health_reader=None, environment=None, study=None, key_reader=None, voice_condition_factory=None):
         self.config, self.budget, self.catalogs = config, budget, catalogs
+        self.study=study
+        self.settings=definition(study['id'])['conditions'] if study is not None else None
+        if study is not None and (canonical(study)!=canonical(definition(study['id'])) or set(catalogs)!=set(self.settings)):
+            raise ValueError('condition_manifest_changed')
+        if self.settings and any(s['stt_hint_ms'] for s in self.settings.values()) and voice_condition_factory is None:
+            raise ValueError('condition_voice_factory_required')
+        self.voice_factories={}
+        self.prefixes={}
         self.base_voice_factory = voice_factory
         self.active = None
         self.health_reader = health_reader
@@ -31,9 +44,28 @@ class RuntimeBinding:
         self.pricing_sha256 = digest(canonical(pricing))
         self.starts, self.ends = set(), set()
         self.factories = {}
-        for arm in ('A','B'):
-            kwargs = {} if provider_factory is None else {'provider_factory':provider_factory}
-            factory = RuntimeFactory(config, pricing, ledger=budget.arm(arm), trace=lambda event: None, **kwargs)
+        for arm in catalogs:
+            selected_config=config
+            if self.settings is None:
+                kwargs = {} if provider_factory is None else {'provider_factory':provider_factory}
+            else:
+                setting=self.settings[arm]
+                brain=deepcopy(config.brain);brain['cache_system_prompt']=setting['cache_system_prompt']
+                selected_config=replace(config,brain=brain)
+                prefixes=tuple(p.system_prompt for p in catalogs[arm].profiles.values()) if setting['cache_system_prompt'] else ()
+                self.prefixes[arm]=prefixes
+                # Inject the B prefix BEFORE provider construction. No key read here.
+                if provider_factory is None:
+                    if not callable(key_reader):raise ValueError('condition_pinned_key_required')
+                    create=partial(AsyncProvider,key_reader=key_reader,key_path=brain['key_path'],
+                        model_requests=brain.get('model_requests',{}),model_key_paths=brain['model_key_paths'],
+                        system_cache_prefixes=prefixes)
+                else:
+                    create=partial(provider_factory,system_cache_prefixes=prefixes)
+                kwargs={'provider_factory':create}
+                self.voice_factories[arm]=(voice_condition_factory(setting['stt_hint_ms'])
+                    if voice_condition_factory is not None else voice_factory)
+            factory = RuntimeFactory(selected_config, pricing, ledger=budget.arm(arm), trace=lambda event: None, **kwargs)
             factory.catalog = catalogs[arm]  # B chỉ ở RAM, không sửa profiles main.
             self.factories[arm] = factory
 
@@ -88,7 +120,12 @@ class RuntimeBinding:
             await old_emit(event)
         owned_hooks = copy(hooks)
         owned_hooks.emit = emit
-        voice = self.base_voice_factory(owned_hooks)
+        voice = self.voice_factories.get(arm,self.base_voice_factory)(owned_hooks)
+        if self.settings is not None:
+            expected=self.settings[arm]['stt_hint_ms']
+            if (voice.session.cfg.vad.stt_hint_ms!=expected or voice.session.cfg.stt.shared_lock is not False):
+                self.budget.stop('condition_voice_mismatch')
+                raise ValueError('condition_voice_mismatch')
         self.voice_origins[id(voice)] = origin
         require_voice_hooks(SentenceSplitter, SpeechStream, voice.session)
         voice.session.speech_telemetry = self.active[2]
@@ -132,6 +169,13 @@ class RuntimeBinding:
                 if rid is None:
                     self.budget.stop('payload_request_unbound')
                     raise ValueError('payload_request_unbound')
+                prefix=None
+                if self.settings is not None and self.settings[arm]['cache_system_prompt']:
+                    system=kwargs.get('system','')
+                    prefix=max((p for p in self.prefixes[arm] if system==p or system.startswith(p+'\n\n')),key=len,default=None)
+                    if prefix is None:
+                        self.budget.stop('condition_cache_prefix_missing')
+                        raise ValueError('condition_cache_prefix_missing')
                 image = kwargs.get('image')
                 self.payloads.append(dict(attempt_id=rid,arm=arm,case_id=pair['case_id'],session_id=ctx.id,
                     model=model,max_tokens=kwargs.get('max_tokens'),
@@ -140,9 +184,17 @@ class RuntimeBinding:
                     image_sha256=None if image is None else digest(image),
                     history_sha256=digest(canonical(kwargs.get('history',()))),
                     pricing_version=self.pricing_version,pricing_sha256=self.pricing_sha256))
+                if self.settings is not None:
+                    self.payloads[-1].update(condition=arm,cache_system_prompt=self.settings[arm]['cache_system_prompt'],
+                        cache_prefix_sha256=digest(prefix.encode()) if prefix else None,
+                        cache_prefix_bytes=len(prefix.encode()) if prefix else 0,
+                        stt_hint_ms=self.settings[arm]['stt_hint_ms'])
                 return method(model,prompt,**kwargs)
             return call
         provider = brain.engine.provider
+        if self.settings is not None and tuple(getattr(provider,'system_cache_prefixes',()))!=self.prefixes[arm]:
+            self.budget.stop('condition_provider_prefix_mismatch')
+            raise ValueError('condition_provider_prefix_mismatch')
         for method_name in ('stream','stream_with_deadlines'):
             method = getattr(provider,method_name,None)
             if callable(method): setattr(provider,method_name,instrument(method))

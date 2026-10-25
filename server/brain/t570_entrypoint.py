@@ -20,6 +20,7 @@ from .config import load_config
 from .runner_t570 import QACaseDriver, execute
 from .t570_binding import RuntimeBinding
 from .t570_budget import ExperimentBudget
+from .t570_study import validate_study, conditions, warmups
 from .t570_controller import HarnessController, private_qa_api, uvicorn_server
 from .t570_finalize import RunFinalizer, settle_offsets
 from .t570_provider_policy import POLICY as PROVIDER_ERROR_POLICY
@@ -118,6 +119,13 @@ class WSExperiment:
         if (not go_ref.strip() or expected_plan != plan.get('sha256') or
                 expected_plan != digest(canonical({k:v for k,v in plan.items() if k!='sha256'}))):
             raise ValueError('GO_or_plan_mismatch')
+        study=validate_study(plan)
+        settings=conditions(plan)
+        if set(self.catalogs)!=set(settings):raise ValueError('condition_catalogs_changed')
+        if study is not None:
+            actual={a:{k:digest(p.system_prompt.encode()) for k,p in cat.profiles.items()}
+                    for a,cat in self.catalogs.items()}
+            if actual!=plan['catalogs']:raise ValueError('condition_catalogs_changed')
         verify_pins(self.config.root,plan)
         if not self.ports.fixture_mode and load_config(self.config.path) != self.config:
             raise ValueError('config_object_differs_from_pinned_file')
@@ -140,6 +148,14 @@ class WSExperiment:
         if canonical(plan.get('provider_error_policy')) != canonical(PROVIDER_ERROR_POLICY):
             raise ValueError('provider_error_policy_not_pinned')
         effective_config=harness_config(self.config)
+        if study is not None:
+            from copy import deepcopy
+            from dataclasses import replace
+            voice=deepcopy(effective_config.voice)
+            voice['vad']={**voice.get('vad',{}),'stt_hint_ms':0}
+            voice['stt']={**voice.get('stt',{}),'shared_lock':False}
+            if voice['vad'].get('early_stt_ms',450)!=450:raise ValueError('early_stt_changed')
+            effective_config=replace(effective_config,voice=voice)
         if (effective_config.policy.hedge_enabled is not False or
                 effective_config.brain.get('policy',{}).get('hedge_enabled') is not False or
                 any(getattr(effective_config.session_policy,n)!=history[n]
@@ -175,7 +191,7 @@ class WSExperiment:
         self.startup=Journal(output.with_name(output.name+'.startup.json'),state)
         phase='slot'
         server_start_attempted=False
-        budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
+        budget=ExperimentBudget(self.ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'],study=study)
         self.budget=budget
         budget.admission_guard=self.admission_guard
         if self.stop_requested:budget.stop('parent_stop_requested')
@@ -186,7 +202,7 @@ class WSExperiment:
                 state['slot']=self.slot.acquire(go_ref=go_ref,plan_sha256=expected_plan,
                     port=execution['port'],ledger_day=budget.day,
                     clean_before=(clean_before is True and admission['reserved_count']==0),
-                    daily_remaining_vnd=admission['remaining'],max_run_vnd=budget.run_cap)
+                    daily_remaining_vnd=admission['remaining'],max_run_vnd=budget.run_cap,study=study)
             else:
                 self.slot.require()
                 if (self.slot.record['plan_sha256']!=expected_plan or self.slot.record['go_ref']!=go_ref
@@ -217,12 +233,15 @@ class WSExperiment:
             if not self.voice.readiness['ok'] and (health.get('vieneu') or {}).get('state')!='restarting':
                 raise ValueError('voice_not_ready')
             self.slot.require()
-            provider_factory=self.ports.provider_factory or (lambda: AsyncProvider(
-                key_reader=reader,model_requests=self.config.brain.get('model_requests',{}),
-                model_key_paths=self.config.brain['model_key_paths']))
+            provider_factory=self.ports.provider_factory
+            if study is None and provider_factory is None:
+                provider_factory=lambda: AsyncProvider(key_reader=reader,
+                    model_requests=self.config.brain.get('model_requests',{}),
+                    model_key_paths=self.config.brain['model_key_paths'])
             self.binding=RuntimeBinding(effective_config,self.pricing,budget,self.catalogs,
                 self.voice.factory,provider_factory=provider_factory,health_reader=self.voice.health,
-                environment=self.environment)
+                environment=self.environment,study=plan.get('study'),key_reader=reader,
+                voice_condition_factory=getattr(self.voice,'condition_factory',None))
             from server.app.ws import AppConfig, create_app
             cfg=AppConfig(port=execution['port'],health=self.voice.health,
                 fixtures_dir=None,web_dir=None,session_ttl_s=600,
@@ -268,9 +287,7 @@ class WSExperiment:
             spec=importlib.util.spec_from_file_location('_t570_limits_'+secrets.token_hex(8),
                                                        self.config.root/'bench/limits_selftest.py')
             limits=importlib.util.module_from_spec(spec);spec.loader.exec_module(limits)
-            audio_turns=list(plan['pairs'])
-            if plan.get('warmup') is not None:
-                audio_turns.insert(0,plan['warmup'])
+            audio_turns=warmups(plan)+list(plan['pairs'])
             audio=api.preload_audio([(p['case_id'],p['mode']) for p in audio_turns],'coral')
             driver=QACaseDriver(api,limits,self.binding,audio)
             driver.offline_fixture=self.ports.fixture_mode

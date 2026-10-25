@@ -19,6 +19,7 @@ from .t570_slot import RunSlot
 from .t570_usage import PinnedKey, ShopUsage, KEY_PATH
 from .t570_pricing import artifact_paths, verify_price_plan, check_live_price, create_fence
 from .t570_plan import canonical, digest
+from .t570_study import validate_study
 from . import t570_entrypoint as entry
 
 
@@ -51,9 +52,9 @@ def restored_budget(config, plan, ledger, report):
     saved=report.get('budget_state',{})
     if saved.get('day')!=ledger.day() or report.get('plan',{}).get('sha256')!=plan['sha256']:
         raise ValueError('child_report_day_or_plan_changed')
-    budget=ExperimentBudget(ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'])
+    budget=ExperimentBudget(ledger,run_cap=plan['max_run_vnd'],arm_cap=plan['max_arm_vnd'],study=validate_study(plan))
     owners=saved.get('owners')
-    if not isinstance(owners,dict) or any(not isinstance(k,str) or v not in {'A','B'} for k,v in owners.items()):
+    if not isinstance(owners,dict) or any(not isinstance(k,str) or v not in budget.arms for k,v in owners.items()):
         raise ValueError('child_owners_invalid')
     if (set(report.get('ledger_requests',{}))!=set(owners) or
             set(ledger.cost_snapshot(owners)['requests'])!=set(owners)):
@@ -102,6 +103,7 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
         raise ValueError('live_entrypoint_closed_pending_review_GO')
     if plan.get('sha256') != digest(canonical({k:v for k,v in plan.items() if k!='sha256'})):
         raise ValueError('GO_or_plan_mismatch')
+    study=validate_study(plan)
     output,fence=artifact_paths(config,plan,output,fence)
     pricing_raw=Path(pricing_path).read_bytes()
     verify_price_plan(config,plan,pricing_raw,json.loads(pricing_raw))
@@ -114,7 +116,7 @@ async def parent_run(config, pricing_path, plan_path, plan, approval, output, *,
     slot=RunSlot(data/'api-run-slot.json',day=ledger.day)
     slot.acquire(go_ref=grant['go_ref'],plan_sha256=plan['sha256'],port=plan['execution']['port'],
         ledger_day=ledger.day(),clean_before=clean_before is True and admission['reserved_count']==0,
-        daily_remaining_vnd=admission['remaining'],max_run_vnd=plan['max_run_vnd'])
+        daily_remaining_vnd=admission['remaining'],max_run_vnd=plan['max_run_vnd'],study=study)
     slot.guard=lambda:approval.verify(plan,ledger.day())
     environment=environment_factory() if fixture else EnvironmentGuard()
     state={'task':'T5.70','state':'PARENT_PREFLIGHT','plan_sha256':plan['sha256'],
