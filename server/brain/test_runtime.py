@@ -20,8 +20,9 @@ RATES = {MODEL: {"quotaType": 0, "input": 1, "completion": 5, "cacheRead": .1,
 
 
 class FakeProvider:
-    def __init__(self, delays, *, fail_after_text=False):
+    def __init__(self, delays, *, fail_after_text=False, timers=None):
         self.delays = delays
+        self.timers = timers
         self.fail_after_text = fail_after_text
         self.calls = 0; self.active = 0; self.peak = 0; self.closed = 0
         self.release = asyncio.Event()
@@ -31,7 +32,12 @@ class FakeProvider:
         self.active += 1; self.peak = max(self.peak, self.active)
         if self.active >= 2: self.two_active.set()
         try:
-            try: await asyncio.wait_for(self.release.wait(), self.delays[index])
+            try:
+                if self.timers is None:
+                    await asyncio.wait_for(self.release.wait(), self.delays[index])
+                else:
+                    async with self.timers.timeout(self.delays[index]):
+                        await self.release.wait()
             except TimeoutError: pass
             yield StreamEvent("text", text=f"reply-{index}")
             if self.fail_after_text:
@@ -70,8 +76,28 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"], .4875)
 
     async def test_hedge_winner_loser_closed_and_estimated(self):
-        p = FakeProvider([.3, .001]); engine = self.engine(p)
-        result = await engine.generate("fixture", on_text=self.emit)
+        from server.brain.testing_timers import ManualTimers
+        clock = ManualTimers()
+        p = FakeProvider([.3, .001], timers=clock); engine = self.engine(p)
+        engine.timers = clock
+        task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
+        try:
+            # Giữ .04/.2/.4 và delay .3/.001; chỉ giờ giả mới đi tới hạn.
+            # Chờ cả alarm provider và engine đăng ký, không đoán số vòng loop.
+            async with asyncio.timeout(10):  # chống fixture treo, không phải policy
+                while not all(any(abs(at-t) < 1e-9 for at, _ in clock.waiters)
+                              for t in (.04, .2, .3, .4)):
+                    await asyncio.sleep(.001)
+                clock.advance(.041)
+                await p.two_active.wait()
+                while not any(abs(at-.042) < 1e-9 for at, _ in clock.waiters):
+                    await asyncio.sleep(.001)
+                clock.advance(.002)
+                result = await task
+        finally:
+            if not task.done():
+                task.cancel(); p.release.set()
+            await asyncio.gather(task, return_exceptions=True)
         self.assertEqual(result.text, "reply-1")
         self.assertEqual(p.active,1)
         p.release.set(); await engine.wait_drained()
@@ -108,9 +134,23 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertAlmostEqual(self.ledger.snapshot()["total_vnd"],.975)
 
     async def test_first_text_timeout_without_hedge(self):
-        p = FakeProvider([10]); policy = replace(self.policy, hedge_enabled=False, attempt_first_text_timeout_s=.02)
-        with self.assertRaisesRegex(ProviderError, "first_text_timeout"):
-            await self.engine(p,policy).generate("fixture", on_text=self.emit)
+        from server.brain.testing_timers import ManualTimers
+        clock = ManualTimers()
+        p = FakeProvider([10], timers=clock); policy = replace(self.policy, hedge_enabled=False, attempt_first_text_timeout_s=.02)
+        engine = self.engine(p, policy); engine.timers = clock
+        task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
+        try:
+            async with asyncio.timeout(10):  # không nới hạn chữ đầu .02
+                while not all(any(abs(at-t) < 1e-9 for at, _ in clock.waiters)
+                              for t in (.02, .4, 10)):
+                    await asyncio.sleep(.001)
+                clock.advance(.021)
+                with self.assertRaisesRegex(ProviderError, "first_text_timeout"):
+                    await task
+        finally:
+            if not task.done():
+                task.cancel(); p.release.set()
+            await asyncio.gather(task, return_exceptions=True)
         self.assertEqual(p.closed, 0)
         p.release.set(); await self.engines[-1].wait_drained()
         self.assertEqual(p.closed, 1)

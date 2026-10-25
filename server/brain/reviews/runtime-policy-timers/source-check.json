@@ -1,0 +1,7 @@
+{
+  "base": "4370f9c9f8ade370a4309b5473d526664646ab6a",
+  "assertion_calls_unchanged": 44,
+  "policy_ast_equal": true,
+  "source_sha256": "f14df8976007ac54d1aa3bb76c365e395e851a49aec7be818149da310fd9bd97",
+  "cpu_hog": false
+}
