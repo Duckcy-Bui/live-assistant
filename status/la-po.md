@@ -818,3 +818,5 @@
 - 2026-10-25T13:16:20+07:00 — BẮT ĐẦU lead: TASKS T5.84hotfix/T5.84b/c/T5.85Q12/Androidhistory/T6.5cM1 và2dòngNHÁPL65–66 ở decisions cây chính, chờleadduyệt; khôngcommit/test/API/thiếtbị/GPU.
 
 - 2026-10-25T13:17:27+07:00 — XONG lead: TASKS cậpnhật T5.84done3a783ec7 nhưng mainđỏdoimportwait_helpers/hotfixf7947a3e đanggộp; T5.84bQAa02e5075/P2eae3b397+e73f9ba7chờgộp; T5.84cdone0d94c994; T5.85done03b0144a/Q12prepf160ec87chờowner; Androidhistorye7f8ecfeQA4f3fc510chờgộp; T6.5cM1đanglàm/cờtắt/noUI-POST. docs/decisions.md thêmđúng2dòngNHÁPL65–66: Q11B2320/BCH240,1250đarm/2500đrun,21ca/C04riêng/chờowner; effective_now=max(now,last_seen_at),giờlùikhôngchặnđọclưu/khônggiahandogiờlùi. Chờleadduyệt/commit, khôngtựchốtthiếtkếhayGO. NFC/cộtdòng/diffcheck sạch; khôngtest/API/A06/GPU/key, khôngcommit điềuphối.
+
+- 2026-10-25T13:26:35+07:00 — BẮT ĐẦU lead Q12 copy: nhánh mới la-po-q12-copy-draft-20261025 từ1a9356cd; rà4docs chỉđịnh+web/android literal5giây vàchuỗithờigiandynamic, chỉsoạn q12-copy-draft.md. Chưaáp/cờ/config/ownerGO, AndroidGoogle giữnguyên; khôngtest/API/GPU/A06.

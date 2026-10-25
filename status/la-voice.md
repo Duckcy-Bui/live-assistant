@@ -549,3 +549,5 @@
 - 2026-10-25T13:09:36.174324+07:00 BẮT ĐẦU hotfix T5.84 import test-only, base0d94c994, nhánh la-voice-t584-import-fix: chuẩn hoá server.voice.tests.wait_helpers để brain import voice test không lỗi; chạy brain + voice CPU, không GPU/API/adb. M1 chờ hash, Q12 chưa bật.
 
 - 2026-10-25T13:17:39.207199+07:00 XONG hotfix import T5.84 f7947a3e76076edae803d270ece020af166768f7 + report7b74429dcac687c062c87f8b0324c9f761e9baca. 14file/14import sang server.voice.tests.wait_helpers, AST không đổi logic/assertion. Voice665PASS/4GPUdeselected138,02s; brain785PASS+3194sub/4skip/2ObserveTimeoutFAIL158,23s; riêng2timeout+T5703PASS0,60s. Lỗi import khép; KHÔNG gọi brain full xanh. Báo lead hai timeout, không sửa brain; cây sạch/không mainmerge. Q12 QA30cfe33a ĐẠT prep/chưa bật; M1 chờ hash.
+
+- 2026-10-25T13:26:52.937932+07:00 BẮT ĐẦU census read-only waits<=5s test brain, pin1a9356cd; không sửa code/test-run, sẽ gửi frontend trước rồi review M1 8b47ee86 theo lead.

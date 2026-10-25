@@ -1093,3 +1093,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:26 watchdog: voice rảnh → census wait wall ≤5s test brain gửi frontend; po rảnh → nháp copy Q12 (5→3 giây).
 - 10-25 13:26 qa hotfix import ĐẠT 29f9c6de (chạy chung brain+voice 1449 PASS; 1 FAIL socket path QA dài, 1 FAIL t540 wait 3s → frontend). frontend observe/EOF f547cfbb+a16142f8 nền cũ → bảo rebase lên main, bỏ PYTHONPATH.
 - 10-25 13:26 cron: la-* chạy, không chặn; A06 không nối; cand T5.84b+history còn node/Gradle.
+- 10-25 13:26 brain T6.5c M1 8b47ee86 (375 JVM, 33 vector) → voice review; brain chờ, review frontend sửa test observe/t540.
+- 10-25 13:27 GỘP T5.84b + Android history → main 59529d0b: frontend 542b9b45..43fbda16, brain e7f8ecfe, qa 8f83b77c/ead8e762/952e0c31/4f3fc510/a02e5075. 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED; Gradle 359 JVM/lint OK, APK 112fec2e (= APK QA build e7f8ecfe).

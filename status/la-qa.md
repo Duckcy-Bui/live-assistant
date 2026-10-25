@@ -773,3 +773,5 @@ Pin98883442649bc4590ce692d12df0a3c6b54cfb12 sauc05a7ab2, không productionchange
 2026-10-25T13:19:21+07:00 START review hotfix f7947a3e: 14 import test-only đã đối chiếu nguyên byte sau thay module; chạy chung brain+voice CPU -m not gpu để kiểm va chạm import. Không API/key/GPU/adb. APK main chờ lead xác nhận xanh và đã gộp T584b/history; chưa build.
 
 2026-10-25T13:26:05+07:00 DONE hotfix f7947a3e ĐẠT phần import, QA29f9c6deffdd0cce0fbd7dd5ba5979b5e55e87ba/bench/T5.84-IMPORT-f7947a3e-REVIEW.md. Chạy chung brain+voice:1449PASS2FAIL5SKIP4GPUdeselect3194sub/320,79s,audit[]. MộtFAILQA socketpath dài đã kiểm riêng shortpath1PASS0,40s; FAILtest_probe_t540:261wait3s cònOPEN,đãbáolead/brain. Haiobserve wait2speerghi rõ/PASSQAkhôngxóaflake. Mọiownedtestđãexit. APKmainchờleadxácnhậnđãgộpT584b+history;chưabuild/chưaadb/API/GPU.
+
+2026-10-25T13:27:12+07:00 STOP M1 theo lead: voice sở hữu review8b47ee86; QA chỉ đọc source checkout/tmp/laqa-memory-m1-8b47ee8, CHƯA chạy JVM/vector/build/probe, không sửa M1, không kết luận review. NEXT chờ lead báo gộp T584b+Android history rồi git archive main/buildAPK/SHA/size và cờ pin-nhiet/profile-prompt/Q6. Không adb/cài/API/GPU.
