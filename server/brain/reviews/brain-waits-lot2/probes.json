@@ -1,0 +1,52 @@
+{
+  "base": "ed66f9a68791806069065f2bed69b677bdc9a919",
+  "files": [
+    {
+      "file": "server/brain/test_cancel_cost.py",
+      "tests": 12,
+      "assertions": 56,
+      "old_short_guards": 6,
+      "sha256": "5acb704521a625f9cfb010c1a445f0991a1e696f172cbc808839aed4e5c7c392"
+    },
+    {
+      "file": "server/brain/test_commands.py",
+      "tests": 23,
+      "assertions": 130,
+      "old_short_guards": 7,
+      "sha256": "eba0018444523795725bbc5ce179059251d525f4a88f3a5d992503cb4f8c383e"
+    },
+    {
+      "file": "server/brain/test_observe.py",
+      "tests": 22,
+      "assertions": 112,
+      "old_short_guards": 6,
+      "sha256": "1cc4b70e8b735e5d60a03338540500bff515464df43d3d9104d046665be4d181"
+    },
+    {
+      "file": "server/brain/test_money_pipeline.py",
+      "tests": 1,
+      "assertions": 36,
+      "old_short_guards": 3,
+      "sha256": "2ee8d1e3ac3559613ce671181f68b9209cc95aeed3e9f233532bd95619d6bd63"
+    },
+    {
+      "file": "server/brain/test_t570_entrypoint.py",
+      "tests": 26,
+      "assertions": 111,
+      "old_short_guards": 3,
+      "sha256": "6afca6c508850fea3dcf4e14c1c5506183638a48a025300335acb31ef63c8b40"
+    }
+  ],
+  "tests_preserved": 84,
+  "assertions_preserved": 445,
+  "probes": [
+    "drain_waits_control_draft_and_tts",
+    "completed_control_error_propagates",
+    "drain_outer_covers_tts",
+    "command_outer_covers_user.speech_start",
+    "command_outer_covers_user.utterance",
+    "app_final_outer_covers_emit"
+  ],
+  "blocked_attempts": [],
+  "audit_scope": "This Python process, not child git"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "run": "normal",
+    "passed": 787,
+    "subtests_passed": 3194,
+    "skipped": 4,
+    "pytest_seconds": 213.91,
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "213.884",
+        "timestamp": "2026-10-25T13:52:21.744932+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "source_head": "13c9349f71a14aac17dab9a60496e02ceb291e87"
+  },
+  {
+    "run": "cpu",
+    "passed": 787,
+    "subtests_passed": 3194,
+    "skipped": 4,
+    "pytest_seconds": 558.64,
+    "junit": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "4",
+        "tests": "3985",
+        "time": "558.543",
+        "timestamp": "2026-10-25T13:55:57.757499+07:00",
+        "hostname": "duckcy-LOQ-15IAX9"
+      }
+    ],
+    "source_head": "13c9349f71a14aac17dab9a60496e02ceb291e87"
+  }
+]
