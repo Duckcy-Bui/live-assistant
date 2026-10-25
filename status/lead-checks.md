@@ -1260,3 +1260,6 @@ T5.70 GO-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779f528
 T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779f528c
 - 10-25 17:35 Q11 lượt 4 REVOKE + release (65f28d1e = lượt 3 chỉ đổi run/id/pid). Đối soát lead: shop 17:35:27 = 135,1956 cents; Δ 0,1246 = 4,05đ. Q11 tổng shop: 0+53,20+4,05+4,05 = 61,30đ; 2/42 chấm. Dừng Q11 hôm nay. MỞ BĂNG main.
 - 10-25 17:36 cron: frontend probe/report rebase, voice brain suite pin, brain chẩn đoán Q11, qa/po chờ; A06 không nối.
+- 10-25 17:37 lỗi lead: chỉ voice 91e49e7b (hash candidate trước rebase) — main thật de5f8110; voice đổi pin sang de5f8110.
+- 10-25 17:38 watchdog: po → nháp báo cáo tối; qa chờ hash rebase Android.
+- 10-25 17:40 po báo cáo tối be6c5e40 (25 dòng) — lead duyệt, gửi owner sau khi gộp Android.
