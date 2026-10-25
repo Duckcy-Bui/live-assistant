@@ -426,3 +426,5 @@
 - 2026-10-25T13:16:48+07:00 XONG T5.84b P2 TTL: source eae3b397+e73f9ba7, report/evidence HEAD43fbda16;2thường+1tải mỗi991PASS+81sub/0fail-error-skip (103,31/155,26/145,98s),8focusedPASS,QAprobe bắt mutation0,500020<TTL1/probe1PASS/audit[]. QAa02e5075 khépP2/ĐẠTchuỗi. Không product/API/GPU/adb/mainmerge. Chờ lead.
 
 - 2026-10-25T13:17:32+07:00 BẮT ĐẦU làm thay cho la-brain: helper finish/test_observe.py timeout2s dưới tải; nhánh/worktree la-test-observe-waits từmain e0402c98. Test-only, giữassertion, suite thường+tải; không API/key/GPU/adb.
+
+- 2026-10-25T13:25:44+07:00 Làm thay la-brain observe+EOF: f547cfbb+a16142f8,40focusedPASS+18sub/198assertgiữ/4probe/audit[]. Full đầu786PASS/1importFAILwait_helpers; lệnhmới thêm PYTHONPATH=server/voice/tests, không sửa voice. Đang full thường+tải trênnguồn a161.

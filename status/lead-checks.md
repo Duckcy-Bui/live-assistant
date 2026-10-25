@@ -1089,3 +1089,7 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 13:16 qa Q12 prep ĐẠT 30cfe33a. Giao qa review hotfix + sau đó build APK từ main cho buổi A06.
 - 10-25 13:16 frontend T5.84b xong 43fbda16 (report). Giao frontend sửa test_observe 2 ca wait_for 2s (làm thay brain).
 - 10-25 13:18 GỘP hotfix import → main 930f16a9 (voice f7947a3e + report 7b74429d). 6 bộ trên cand: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED (đã grep trước khi gộp). MAIN XANH LẠI. Duyệt L-65/L-66 vào decisions.md.
+- 10-25 13:21 qa chạy chung brain+voice: flake mới test_probe_t540.py:261 wait_for 3s dưới tải → thêm vào việc frontend (test_observe).
+- 10-25 13:26 watchdog: voice rảnh → census wait wall ≤5s test brain gửi frontend; po rảnh → nháp copy Q12 (5→3 giây).
+- 10-25 13:26 qa hotfix import ĐẠT 29f9c6de (chạy chung brain+voice 1449 PASS; 1 FAIL socket path QA dài, 1 FAIL t540 wait 3s → frontend). frontend observe/EOF f547cfbb+a16142f8 nền cũ → bảo rebase lên main, bỏ PYTHONPATH.
+- 10-25 13:26 cron: la-* chạy, không chặn; A06 không nối; cand T5.84b+history còn node/Gradle.
