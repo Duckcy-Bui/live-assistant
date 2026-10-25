@@ -1,0 +1,110 @@
+{
+  "base": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "candidate": "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae",
+  "mode": "source_only_light_text_analysis_no_candidate_execution",
+  "files": {
+    "android/app/src/main/java/vn/live/assistant/MainActivity.kt": {
+      "base_sha256": "e7885e24550ec9c3aa771ca3c6fc8968ae135632d50843a2c73174d97592168a",
+      "candidate_sha256": "ef578aed6bb65bbf02dc848652f410129ba829cbfeb89d6b068e7c8cc8726f11",
+      "literal_tokens": 8,
+      "literals_byte_equal": true,
+      "named_callback_bodies": 3,
+      "bodies_equal_after_whitespace_comments_only": true,
+      "body_hashes": [
+        "06c12ff15d5037ebdb0ac66ff5c310c279953bc7cd5d2021eb3d3f37f567e631",
+        "08a432245e94c194ba7822d472c043251118c20c5c99259d85315db60c929a32",
+        "12e060a2cb5ac1facb0a4b17b4f554e334371ef4b0da8ac3f2c479b7182076d6"
+      ]
+    },
+    "android/app/src/main/java/vn/live/assistant/caidat/CaiDatActivity.kt": {
+      "base_sha256": "f46b522c2474423d63ca94fe82a01e3a079b828e8bd897f3a38aed7d65771536",
+      "candidate_sha256": "401a00b58459257244a3a006d1e448f750e1a40cb5f9f67be9be522498272e59",
+      "literal_tokens": 4,
+      "literals_byte_equal": true,
+      "named_callback_bodies": 5,
+      "bodies_equal_after_whitespace_comments_only": true,
+      "body_hashes": [
+        "6ca8a54b60f6fa616614c89f0143145e32bfcd4892dd9ef66cd7d6d6ab06d25c",
+        "ce399a9a3a663ce4ec7d2c907477ba59b9814e077c4ab0f3eb3c61c8e428faf6",
+        "6a5f14e8a98dde6a8b274f4160ff60a3d092a5a755a44aee1a03e6cf3511d4c2",
+        "711be7c1b6e56f3d8b2826218ce59105adb2afc74f320f2b87c1897503e4ecef",
+        "3d04e21b368274f3fc25f9af70e7c72a17b2a9568e5f982a45edd50560d71e5f"
+      ]
+    },
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": {
+      "base_sha256": "16fa9c354f0d31e4db2cab38e3fa8d3e9b809ddc7aa504e40ec310c9a8c19c6a",
+      "candidate_sha256": "5f15d6d2bb83b95d33e5ce8d5b876375029b1f92e2cc37cfc5f7e50e2c364027",
+      "literal_tokens": 24,
+      "literals_byte_equal": true,
+      "named_callback_bodies": 19,
+      "bodies_equal_after_whitespace_comments_only": true,
+      "body_hashes": [
+        "a2077c9cd50cfc7b31d394af5f08fe9172191e75ef4bf06d991554042ac180cf",
+        "5758d080aaa99574dab09da601d5475be55633f8f527b1751b027844f209914c",
+        "f84ff39dddc221219eaac356985c3942b4ca941eddf17bba0e5c5f5859243ce8",
+        "8c56f9ef72206a7b8e7b7c49010c36afc5f71d316896ef57663bb0d6f06739bb",
+        "8c362d33b5682da8b914173686d355db093c53dde8e268b2157dd415f5784264",
+        "d8e357365e35694d7392587c338521e29f8409b2612fd90404ec9336b02c5e82",
+        "21aec30138e28e9abeca985fe123d2c9e48ae3c96762208cb401cdf2d52a0dcc",
+        "7a65b1bc0389d5cf0dda10e8b0fe17027d8605f41c195ebd4c4b98dcd57437cb",
+        "6e4df2a5ba3dd578b58a37ed7596e7b6d76eac2529e7916ab711f21c0462933f",
+        "1439740034a3b17d5f13e013daebaf9a89803becdd9b530faa034ca1cece6804",
+        "8c56f9ef72206a7b8e7b7c49010c36afc5f71d316896ef57663bb0d6f06739bb",
+        "294cd2dc879849d8ef40a09c2eea6fdeb4b59b25832ac79d1ce96cdf1279936b",
+        "6088865fd461cf82d84f707d0e1a7a0f3506a7c39ce4c963b59df37408095503",
+        "a16c94a31bf23504089a4520c958af56985879cadc00ae8e3e97c08ef06ec41a",
+        "c4f648df2f7c76dffb593b5a41bfcc8b8a58b47d7fc269062fa710a72470c2b4",
+        "a16c94a31bf23504089a4520c958af56985879cadc00ae8e3e97c08ef06ec41a",
+        "9c46e9a1a888601a0244b1f7002c9de16088552735f7dcc8cd422e3d1e39318b",
+        "4b83487b5ad992c3174f22bb047b527f3e8303bd80251a7689d173a231045e67",
+        "9c46e9a1a888601a0244b1f7002c9de16088552735f7dcc8cd422e3d1e39318b"
+      ]
+    },
+    "android/app/src/main/java/vn/live/assistant/bimat/NutXoaKeyHaiBuoc.kt": {
+      "base_sha256": "747b068f6d25132a0574c31422b0dc01f0c7f4b53a23b511d445403aeff9d198",
+      "candidate_sha256": "942f4f3cfb8b55d481e1ec53698fb5aafde9fac683aba26c745ab0f0f070b19f",
+      "literal_tokens": 1,
+      "literals_byte_equal": true,
+      "named_callback_bodies": 4,
+      "bodies_equal_after_whitespace_comments_only": true,
+      "body_hashes": [
+        "ec2b67b9f9f7a8bbaa57f38b9441d7f38693dfe7564279942a225ac09b781e11",
+        "6a22f74df39bdd606006d368310ed8960605e88e2e5d165c41c35c18e385ccb7",
+        "207408607759ac63515801eb7c1854ab95f0dbd3a02e7e9ece2726eda6bd8de5",
+        "6a22f74df39bdd606006d368310ed8960605e88e2e5d165c41c35c18e385ccb7"
+      ]
+    },
+    "android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt": {
+      "base_sha256": "90a4b9639d7e83c5a70a55f087db42a3d28429a98a80768a01f18328a54b600a",
+      "candidate_sha256": "bfa6c6bfdbd253643231cf6feb3236bcb89e84e9890d045e03839d6d429c4200",
+      "literal_tokens": 0,
+      "literals_byte_equal": true,
+      "named_callback_bodies": 0,
+      "bodies_equal_after_whitespace_comments_only": true,
+      "body_hashes": []
+    }
+  },
+  "named_callback_total": 31,
+  "opaque_literal_color_contrast": {
+    "CHU/NGHE": 3.236678904803425,
+    "CHU_NUT/NGHE": 4.812061901822669,
+    "VIEN_NUT/NEN": 3.7963386543361866,
+    "VIEN_NUT/KHOI": 3.6039706040898225,
+    "CHU/NEN": 15.57509924623768,
+    "PHU/KHOI": 7.609057769043738,
+    "NHAN/O": 10.145280261747805,
+    "NOI_CHU/NOI_NEN": 11.447548668534356,
+    "CHEN_CHU/NOI_NEN": 8.731409416772122
+  },
+  "scope_limits": [
+    "lexical comparison, not Kotlin AST/runtime",
+    "no JVM/Gradle/lint/suite/device",
+    "contrast only opaque literal colors, not rendered/disabled/pressed"
+  ],
+  "other_candidate_hashes": {
+    "android/app/src/main/java/vn/live/assistant/trogiup/MauTroNang.kt": "c68d7907fb711613576d114ef3dcdb82dbcb4d6e2c4c0e4e48c21c5f47cd8429",
+    "android/app/src/test/java/vn/live/assistant/trogiup/MauTroNangTest.kt": "319bd484f9dcd4836befce689043a901e76a5994624cac692cb75f7a1b343ef3",
+    "android/tools/TRO-NANG.md": "7b606472dc996c81c711c459334ef76de0734df6498e61f14daba10e89351a82",
+    "android/tools/a11y-only.init.gradle": "d018219a76c4908b1d50c212eafb55f8ac55fe21e6edf6524b277bcdf1106810"
+  }
+}

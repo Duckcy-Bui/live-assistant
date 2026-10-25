@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-25T16:05:01+07:00",
+  "candidate": "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae",
+  "base": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "main_freeze": "0c1082a96da92ad37866a5383986ba7e70e4d055",
+  "source_review": "PASS_SCOPED",
+  "reviewer_archive_build": "UNRUN_WAIT_REVOKE_Q11",
+  "reviewer_jvm": "UNRUN_WAIT_REVOKE_Q11",
+  "reviewer_lint": "UNRUN_WAIT_REVOKE_Q11",
+  "device": "UNRUN",
+  "main_mutated": false,
+  "candidate_code_executed": false,
+  "resume": "terminal/herdr restart, source hash readback only",
+  "range_commits": [
+    "3b10554e8da3e913eafadabecc7a9e6d7dad1900",
+    "544691d404c3f0af2b3956d2bed35fef356fe7c1",
+    "3141dedde5ba9fd5cfdc788050980e7bbfbe9ee7",
+    "146181584556e1cff30c528a3308d199de5ee2a9",
+    "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae"
+  ]
+}
