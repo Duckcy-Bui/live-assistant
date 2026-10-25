@@ -1,0 +1,208 @@
+{
+  "verdict": "PASS_SOURCE_ONLY_REBASE",
+  "target": "917c9e4f9540cd5b6ee14cc059d6bef75724282c",
+  "base": "75750d199c28ec71122948b442a79319946c6bca",
+  "conflicts": 4,
+  "exact_merge_composition_equal": true,
+  "resolutions": [
+    {
+      "hunk": 1,
+      "main": "                    if (rows.notes.size >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))\n                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && rows.state.enabled && rows.notes.size < MAX_NOTES, onClick = {\n",
+      "ui": "                    if (rows.tongSoGhiChu >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))\n                    Button(enabled = !busy && masterNow && rows.state.enabled && rows.tongSoGhiChu < MAX_NOTES, onClick = {\n",
+      "resolution": "                    if (rows.tongSoGhiChu >= MAX_NOTES) Text(CauTaoGhiChu.day(ten))\n                    Button(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && masterNow && rows.state.enabled && rows.tongSoGhiChu < MAX_NOTES, onClick = {\n"
+    },
+    {
+      "hunk": 2,
+      "main": "                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && rows.notes.isNotEmpty(), onClick = {\n                        all = true; token = m.controller.buocHai(m.controller.batDauXoa(profile, rows))\n",
+      "ui": "                    for ((index, n) in rows.mucKhongHienThi.withIndex()) key(n.id) {\n                        GhiChuKhongHienThi(index + 1, rows.mucKhongHienThi.size > 1, !busy) {\n                            moXoa(rows, n.id)\n                        }\n                    }\n                    OutlinedButton(enabled = !busy && rows.tongSoGhiChu > 0, onClick = {\n                        moXoa(rows)\n",
+      "resolution": "                    for ((index, n) in rows.mucKhongHienThi.withIndex()) key(n.id) {\n                        GhiChuKhongHienThi(index + 1, rows.mucKhongHienThi.size > 1, !busy) {\n                            moXoa(rows, n.id)\n                        }\n                    }\n                    OutlinedButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy && rows.tongSoGhiChu > 0, onClick = {\n                        moXoa(rows)\n"
+    },
+    {
+      "hunk": 3,
+      "main": "        onDismissRequest = { m?.controller?.huyXoa(); token = null },\n        title = { Text(CauNho.tieuDeXoa(all)) },\n        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(CauNho.xoa(ten, if (all) listing?.notes?.size ?: 0 else null)); Text(CauNho.PHAM_VI_XOA) } },\n        confirmButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {\n            val confirmed = token!!; token = null\n",
+      "ui": "        onDismissRequest = { m?.controller?.huyXoa(); xoa = null },\n        title = { Text(CauNho.tieuDeXoa(dialogXoa.tatCa)) },\n        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(dialogXoa.noiDung(ten)); Text(CauNho.PHAM_VI_XOA) } },\n        confirmButton = { TextButton(enabled = !busy, onClick = {\n            if (busy || xoa !== dialogXoa) return@TextButton\n            val confirmed = dialogXoa; xoa = null\n",
+      "resolution": "        onDismissRequest = { m?.controller?.huyXoa(); xoa = null },\n        title = { Text(CauNho.tieuDeXoa(dialogXoa.tatCa)) },\n        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(dialogXoa.noiDung(ten)); Text(CauNho.PHAM_VI_XOA) } },\n        confirmButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = !busy, onClick = {\n            if (busy || xoa !== dialogXoa) return@TextButton\n            val confirmed = dialogXoa; xoa = null\n"
+    },
+    {
+      "hunk": 4,
+      "main": "        dismissButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.controller?.huyXoa(); token = null }) { Text(CauCaiDat.HUY) } },\n",
+      "ui": "        dismissButton = { TextButton(onClick = { m?.controller?.huyXoa(); xoa = null }) { Text(CauCaiDat.HUY) } },\n",
+      "resolution": "        dismissButton = { TextButton(modifier = Modifier.fillMaxWidth().sizeIn(minWidth = 48.dp, minHeight = 48.dp), onClick = { m?.controller?.huyXoa(); xoa = null }) { Text(CauCaiDat.HUY) } },\n"
+    }
+  ],
+  "per_commit_byte_matches": [
+    {
+      "original": "a6041ff2",
+      "rebased": "5d61ac87",
+      "matched": {
+        "android/app/src/test/java/vn/live/assistant/nho/QuanLyGhiChuUnsafeDeleteTest.kt": "f4d7ace82cc87c68ae5f9a2d10136fcc070146e776b91ef8615730bbb193d052",
+        "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteFixture.kt": "2c84f80da23189364447b440a1b080b80c6c724e05cd1bb050ab0a2601fdf4f9",
+        "android/tools/reviews/unsafe-delete/UnsafeDeleteRegressionTest.kt": "a8cd0c7e358645c457268218ef20bc0a85159ea7569692c575b506b4989f91f2"
+      }
+    },
+    {
+      "original": "113a2dd4",
+      "rebased": "76766ea8",
+      "matched": {
+        "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteFixture.kt": "81a790f6f69fd55dc2a83114a5bc47627b45edf0417636748d305a0b083d222b",
+        "android/tools/reviews/unsafe-delete/UnsafeDeleteRegressionTest.kt": "37c0dea77a4c89824240043947693dbdeea6cf9d4d3c318cdbfa4df6d35f3c61"
+      }
+    },
+    {
+      "original": "eed937a9",
+      "rebased": "8faa8586",
+      "matched": {
+        "android/tools/reviews/unsafe-delete/ANDROID-UNSAFE-DELETE-REVIEW.md": "61c69b63e4ee833df3158144d093e6d152ad89c6ca6a72c325b8c6c8b312f731",
+        "android/tools/reviews/unsafe-delete/evidence/SHA256SUMS": "18952abcfd285e07c9f972a92b3f5eb1c1a6dc42698460f5f0f7fc751e0f8117",
+        "android/tools/reviews/unsafe-delete/evidence/fixture-compile-failed.log.gz": "45d9ca26f154f86887423a59de98a4ecca0caac8d57463f6d1f198204be90663",
+        "android/tools/reviews/unsafe-delete/evidence/green-junit.json.gz": "c09b549d1be8bdefd766e5d3e41ca88350d3128d13add99b1357130ef3bb4b9e",
+        "android/tools/reviews/unsafe-delete/evidence/green-summary.json": "91446cb7445dee023e24e45569a5b2428bda9b2646b11e4fe047a8805f7ad1a1",
+        "android/tools/reviews/unsafe-delete/evidence/green.log.gz": "884f640bbf33b57c9202910e71f0fb1ad97a6878ceb25f5ae8bba7d9cd66557f",
+        "android/tools/reviews/unsafe-delete/evidence/red-junit.xml": "62ae280935bbf9fb5fa41fb360fec8c9dd17f900b7ee79c1098d88369f8f5118",
+        "android/tools/reviews/unsafe-delete/evidence/red.log.gz": "00904a15f51386a70ed861b2b7a510f2b5e68a01b1f45a9859fa48a866f014fc",
+        "android/tools/reviews/unsafe-delete/evidence/summary.json": "aa32f52b316f43555ab0eb50531eb894c7c7b60a46c2443085874bb61401e666"
+      }
+    },
+    {
+      "original": "15d710d1",
+      "rebased": "9e777527",
+      "matched": {
+        "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "9b60a7611b6fa6112aa90786e68e1e89b67599434d54cf54fadebac99e4b717a",
+        "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "bf97858a4ea1d149c8d6b10f9664f6f7abb1e0af728f827bd990a04b6cf090f8",
+        "android/app/src/main/java/vn/live/assistant/nho/QuanLyGhiChu.kt": "0e662f33a3b523307ab156a7598d9f1ea01f93dae9767f05b455cc1a86c21e8a",
+        "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteFixture.kt": "81a790f6f69fd55dc2a83114a5bc47627b45edf0417636748d305a0b083d222b",
+        "android/app/src/test/java/vn/live/assistant/nho/UnsafeDeleteRegressionTest.kt": "37c0dea77a4c89824240043947693dbdeea6cf9d4d3c318cdbfa4df6d35f3c61",
+        "android/app/src/test/java/vn/live/assistant/nho/UnsafeRetentionTest.kt": "385732710a753a123fbdd3f7caab0c46be0e56325629264f6d8715ef66329a1e",
+        "android/tools/reviews/MEMORY-UNSAFE-RETENTION-EVIDENCE.json": "09091430e5b6dd115293d8e9f4f69a1c6e9cbf33893e9143d8fe2e124c33ede4",
+        "android/tools/reviews/MEMORY-UNSAFE-RETENTION.md": "97c790347e124d62d1581991da3fb264d8c63e5f6d6ad3e26894ebe62d6bf4a0"
+      }
+    },
+    {
+      "original": "2e310d2a",
+      "rebased": "90e29f1c",
+      "matched": {
+        "android/app/src/main/java/vn/live/assistant/nho/CauNho.kt": "29852a960000c54bf60490d10b8d3960b10aa6aff0553fa6927c2427c526002f",
+        "android/app/src/main/java/vn/live/assistant/nho/DanhSachGhiChu.kt": "5799c2f58ed8fe47e1963cea182ff903a173639a3783a528d97f17b46b3a969b",
+        "android/app/src/main/java/vn/live/assistant/nho/DocDanhSachGhiChu.kt": "f1b42aeb8f10dc99ebf178746cd74b709c7d605b477fa6d1e121cd2ab5172189",
+        "android/app/src/main/java/vn/live/assistant/nho/TaoGhiChu.kt": "34f6f40714882ce4bbb2771c37abe7a331804c89fe6e7ee884932804b4cbcc31",
+        "android/app/src/test/java/vn/live/assistant/nho/CauNhoTest.kt": "7029d237dcd89f9a6bccca7225090808c9fca618f9d0a9f577bde2f52a2432fa",
+        "android/app/src/test/java/vn/live/assistant/nho/GhiChuKhongHienThiTest.kt": "87e999fd6f3b6f90ad189eafabb02c67c92f87f1c442d68784e42673bd932724"
+      }
+    },
+    {
+      "original": "3f764fa8",
+      "rebased": "69fe85c5",
+      "matched": {
+        "android/evidence/unavailable-ui-2e310d2a/QaAndroidRetentionTest.kt": "8cd944ba59ec199443daacb755a9eeb4e55345fb4f644d58e6a759302ad03bd1",
+        "android/evidence/unavailable-ui-2e310d2a/README.md": "c8c43969a6b7e54c698c9217200af40694fc76d8eff067d35319e20a08d3a330",
+        "android/evidence/unavailable-ui-2e310d2a/SHA256SUMS": "4018b5d804363c3d7e9845a28ed105a595f97614a8629e26309b78ee569fbf54",
+        "android/evidence/unavailable-ui-2e310d2a/apk-permissions.txt": "390588a2643760d59f488a3e2253f28a0f0a85a33f8e7d03b37744cfca2302f4",
+        "android/evidence/unavailable-ui-2e310d2a/copy-check.json": "1501707a41ac7b1fcb888be003bb1dab1f40d719d073964707692e7932447827",
+        "android/evidence/unavailable-ui-2e310d2a/full-build.log.gz": "5482d4f1c69d86d05ab3207ceded19cb71fcf7a113e0f7e2a97cb030825597b0",
+        "android/evidence/unavailable-ui-2e310d2a/full-junit.json.gz": "f18eb6a47189565f98e23402c9cc2f1645b46d6adedea34455ba4fdde1becf64",
+        "android/evidence/unavailable-ui-2e310d2a/lint-results-debug.txt": "fc7315b80ffb654256773f07feaaf2fc4a9a5511b1b7853ae55fa9b2a513fb47",
+        "android/evidence/unavailable-ui-2e310d2a/lint-results-debug.xml": "2367977529972e11ebf7d128eaec0b8a37d3954095a48734ecbea4a617bd03ea",
+        "android/evidence/unavailable-ui-2e310d2a/qa-junit.xml": "abbee5996558aeb38485e8f211b46521168a44d69b9bc75024d2fc0a2217938e",
+        "android/evidence/unavailable-ui-2e310d2a/qa-probe.log.gz": "7f8931c98e78b0ab2a4a22d598bfd5b5af6cc8495771d069db123678ce4e24e6",
+        "android/evidence/unavailable-ui-2e310d2a/source-check.json": "784e0fdfafed21f19db3cd7e09c0815de0e663eea2e9638049d77436527bdd7f",
+        "android/evidence/unavailable-ui-2e310d2a/validation.json": "2aac93e9711b170cbcc8cda054b66f15c52917a1c4a246bc7b2c11294c657bd3"
+      }
+    }
+  ],
+  "a11y_other_files_equal": [
+    "MainActivity.kt",
+    "caidat/CaiDatActivity.kt",
+    "bimat/NutXoaKeyHaiBuoc.kt",
+    "chup/KhungNoi.kt",
+    "trogiup/MauTroNang.kt"
+  ],
+  "a11y_markers": [
+    "safeDrawingPadding().imePadding()",
+    "isTraversalGroup = true",
+    "Role.Switch",
+    "onCheckedChange = null",
+    "clearAndSetSemantics",
+    "heading()",
+    "LiveRegionMode.Polite",
+    "heightIn(min = 56.dp)"
+  ],
+  "modifiers_48dp": {
+    "base": 16,
+    "merged": 17
+  },
+  "activity_sha256": "64e516a4d55e452614a4bfc53be4522baa948b7b25381a2c244f70ebf4de2c8a",
+  "frontend_report_jvm": {
+    "tests": 487,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_post_revoke_probes": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "qa_probe_source_byte_equal": true,
+  "frontend_full_run": {
+    "phase": "full",
+    "load_start": [
+      0.87451171875,
+      1.484375,
+      2.130859375
+    ],
+    "start": "2026-10-25T17:28:03.017356+07:00",
+    "command": [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=2",
+      "clean",
+      ":app:assembleDebug",
+      ":app:testDebugUnitTest",
+      ":app:lintDebug"
+    ],
+    "q11_state_at_start": "FREEZE_BEFORE_GO",
+    "state": "COMPLETED",
+    "pid": 85017,
+    "returncode": 0,
+    "load_end": [
+      5.26318359375,
+      2.7236328125,
+      2.5185546875
+    ],
+    "end": "2026-10-25T17:29:11.209844+07:00",
+    "elapsed_seconds": 68.192
+  },
+  "frontend_post_revoke_run": {
+    "phase": "qa_post_revoke",
+    "load_start": [
+      1.6298828125,
+      1.70703125,
+      2.1005859375
+    ],
+    "start": "2026-10-25T17:36:35.692243+07:00",
+    "command": [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=2",
+      ":app:testDebugUnitTest",
+      "--tests",
+      "vn.live.assistant.nho.QaAndroidRetentionTest"
+    ],
+    "q11_state_at_start": "REVOKED_BY_LEAD_MAIN_D78023AF",
+    "state": "COMPLETED",
+    "pid": 97391,
+    "returncode": 0,
+    "load_end": [
+      2.22216796875,
+      1.83203125,
+      2.13720703125
+    ],
+    "end": "2026-10-25T17:36:47.625593+07:00",
+    "elapsed_seconds": 11.933
+  },
+  "qa_runtime_tests_rerun": false,
+  "no_build_gradle_adb_api_gpu": true
+}
