@@ -1,0 +1,10 @@
+{
+  "peer": "8a8a80c5dd0698b404dbd558016fb6a7a54e1aaa",
+  "passed": 6,
+  "subtests": 3,
+  "pytest_seconds": 0.15,
+  "exit_code": 0,
+  "blocked_attempts": [],
+  "private_data_mapping_read": false,
+  "real_API_GPU": false
+}

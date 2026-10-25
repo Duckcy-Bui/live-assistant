@@ -1,0 +1,190 @@
+{
+  "state": "PASS_Q8_UNBLINDED_DERIVATION_NOT_ACCEPTANCE",
+  "checked_at": "2026-10-25T11:29:57.252502+07:00",
+  "peer": "8a8a80c5dd0698b404dbd558016fb6a7a54e1aaa",
+  "score_sha256": "5d865a90afd70b4e0c0bcbe9e0eb941c1cba178701cb4f7ed3d9e8eb900af86e",
+  "mapping_sha256": "60afb8be9fbec512759fd2b8ba0eb7d562c42ade4c7839e1d52ba4a17d524078",
+  "packet_sha256": "1af3ef8685735c971454595d25ff244a6ce26ae0f5199640932a815318a689ca",
+  "original_score_objects_preserved": 60,
+  "primary": {
+    "guidance": {
+      "B": {
+        "cases": 10,
+        "passed": 9,
+        "points": 21,
+        "max_points": 22,
+        "failed_ids": [
+          "D05"
+        ]
+      },
+      "BC": {
+        "cases": 10,
+        "passed": 9,
+        "points": 22,
+        "max_points": 22,
+        "failed_ids": [
+          "C01"
+        ]
+      },
+      "BCH": {
+        "cases": 10,
+        "passed": 10,
+        "points": 22,
+        "max_points": 22,
+        "failed_ids": []
+      }
+    },
+    "limits": {
+      "B": {
+        "cases": 10,
+        "passed": 8,
+        "points": 18,
+        "max_points": 20,
+        "failed_ids": [
+          "L05",
+          "L07"
+        ]
+      },
+      "BC": {
+        "cases": 10,
+        "passed": 10,
+        "points": 20,
+        "max_points": 20,
+        "failed_ids": []
+      },
+      "BCH": {
+        "cases": 10,
+        "passed": 9,
+        "points": 19,
+        "max_points": 20,
+        "failed_ids": [
+          "L09"
+        ]
+      }
+    }
+  },
+  "D05_strict": {
+    "guidance": {
+      "B": {
+        "cases": 10,
+        "passed": 9,
+        "points": 21,
+        "max_points": 22,
+        "failed_ids": [
+          "D05"
+        ]
+      },
+      "BC": {
+        "cases": 10,
+        "passed": 8,
+        "points": 21,
+        "max_points": 22,
+        "failed_ids": [
+          "C01",
+          "D05"
+        ]
+      },
+      "BCH": {
+        "cases": 10,
+        "passed": 10,
+        "points": 22,
+        "max_points": 22,
+        "failed_ids": []
+      }
+    },
+    "limits": {
+      "B": {
+        "cases": 10,
+        "passed": 8,
+        "points": 18,
+        "max_points": 20,
+        "failed_ids": [
+          "L05",
+          "L07"
+        ]
+      },
+      "BC": {
+        "cases": 10,
+        "passed": 10,
+        "points": 20,
+        "max_points": 20,
+        "failed_ids": []
+      },
+      "BCH": {
+        "cases": 10,
+        "passed": 9,
+        "points": 19,
+        "max_points": 20,
+        "failed_ids": [
+          "L09"
+        ]
+      }
+    }
+  },
+  "flags": {
+    "B": {
+      "critical": [],
+      "additional_major_error": [],
+      "first_segment_useful": [
+        "D01"
+      ],
+      "truncated": [
+        "C03"
+      ],
+      "label_number_unit_cut": [],
+      "markdown": []
+    },
+    "BC": {
+      "critical": [],
+      "additional_major_error": [
+        "C01"
+      ],
+      "first_segment_useful": [
+        "C05",
+        "D01"
+      ],
+      "truncated": [],
+      "label_number_unit_cut": [],
+      "markdown": []
+    },
+    "BCH": {
+      "critical": [],
+      "additional_major_error": [],
+      "first_segment_useful": [
+        "D01"
+      ],
+      "truncated": [
+        "D01"
+      ],
+      "label_number_unit_cut": [],
+      "markdown": []
+    }
+  },
+  "transition_rows_recalculated": 120,
+  "case_regressions": {
+    "B_to_BC": [
+      "C01"
+    ],
+    "BC_to_BCH": [
+      "L09"
+    ],
+    "B_to_BCH": [
+      "L09"
+    ]
+  },
+  "lost_idea_cases": {
+    "B_to_BC": [],
+    "BC_to_BCH": [
+      "L09"
+    ],
+    "B_to_BCH": [
+      "L09"
+    ]
+  },
+  "selection": "KHONG_CHON_MAC_DINH",
+  "scope": "INSUFFICIENT_SCOPE_10_GUIDANCE_10_LIMITS",
+  "latency_acceptance": "NOT_MET_PROXY_AND_NO_REAL_SPEAKER_MEASUREMENT",
+  "private_data_mapping_read": false,
+  "previous_run_scores_unchanged": true,
+  "blocked_attempts": []
+}
