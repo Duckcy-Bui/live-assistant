@@ -1,0 +1,30 @@
+{
+  "base": "5889e1dfead8de0e71d71643eb4af4b2c70998b8",
+  "blocked_attempts": [],
+  "collected_each": 732,
+  "default_skipped": {
+    "server/brain/test_t570_full_schedule.py::FullScheduleTests::test_all_69_through_real_entrypoint_and_qa_case_adapters": [
+      "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+    ],
+    "server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q7_four_payloads_through_real_entrypoint": [
+      "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+    ],
+    "server/brain/test_t570_full_schedule.py::FullScheduleTests::test_q8_72_payloads_through_real_entrypoint": [
+      "Lịch tích hợp dài; bật --run-l63-schedules để chạy"
+    ]
+  },
+  "focused_passed": 52,
+  "focused_skipped": 3,
+  "focused_subtests": 7,
+  "hang_over_500s": "UNEXPLAINED",
+  "inventory_sha256": "b2abc9bfb373d9a224fb03c928d4a8b7c2c04229a993d4cc78bc1111da33b2f3",
+  "long_schedules_executed": false,
+  "observe_2s_timeout": "OPEN",
+  "opt_in_skipped": [],
+  "peer": "f603d768ab1660cc5f319a9312c3ff6ac87a0cf4",
+  "pytest_seconds": 13.84,
+  "remaining_unskipped": 729,
+  "sqlite_root": "OPEN",
+  "status": "PASS",
+  "unchanged_node_ids": true
+}
