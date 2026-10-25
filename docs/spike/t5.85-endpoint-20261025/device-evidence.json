@@ -1,0 +1,26 @@
+{
+  "a3": {
+    "report": "status/a3-result-20261024.md",
+    "sha256": "e22925d844516136a644d9ccb53175e4ca6931f2169e61eda619320cc60a451c",
+    "endpoint_samples": 0,
+    "endpoint_ms": null,
+    "audio_latency_measured": false
+  },
+  "a4": {
+    "run_id": "a4-20261025-0904",
+    "source": "qa-a4-summary.json",
+    "sha256": "8d65569e646212cc4a9ca6436f9a3a48a8107a119c54302ab62072b364eb74d9",
+    "latency_status": "UNASSESSED",
+    "planned": 15,
+    "observed": 3,
+    "unrun": 12,
+    "endpoint_samples": 0,
+    "endpoint_ms": null
+  },
+  "privacy": {
+    "conversation_json_opened": false,
+    "audio_opened": false,
+    "owner_text_exported": false,
+    "numeric_metadata_only": true
+  }
+}
