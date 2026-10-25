@@ -1,0 +1,78 @@
+{
+  "base": "f603d768ab1660cc5f319a9312c3ff6ac87a0cf4",
+  "scope": "source + CPU fixtures only; no API/GPU/device; no claim of exact lead hang reproduction",
+  "old_event_probe": {
+    "now": 8.01,
+    "delivery_pending": true,
+    "waiter_deadlines": [
+      12,
+      30,
+      16.009999999999998
+    ]
+  },
+  "same_regression_on_old": {
+    "failed": 1,
+    "seconds": 0.11
+  },
+  "focused_fixed": {
+    "passed": 22,
+    "subtests": 6,
+    "seconds": 1.14
+  },
+  "initial_concurrent_fulls": [
+    {
+      "passed": 729,
+      "skipped": 3,
+      "subtests": 3163,
+      "seconds": 130.76
+    },
+    {
+      "passed": 728,
+      "failed": 1,
+      "skipped": 3,
+      "subtests": 3163,
+      "seconds": 130.35,
+      "failure": "source_code_pins reads deleted temporary source file from concurrent same-worktree fixture"
+    }
+  ],
+  "fixed_full_with_companion": {
+    "passed": 729,
+    "failed": 2,
+    "skipped": 3,
+    "subtests": 3163,
+    "seconds": 164.56,
+    "late_header_and_new_regressions": "all passed",
+    "failures": [
+      "FrameHintTests.test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+      "FrameHintTests.test_other_profile_and_disconnect_do_not_reuse_baseline"
+    ],
+    "failure_reason": "test_session.final wait_for shield draft 3s; slow callbacks; not fixed in this change"
+  },
+  "companion": {
+    "command": "pytest server/brain/test_usage_corrections.py repeated, max one pytest at a time",
+    "completed_rounds_seconds": [
+      8.51,
+      22.63,
+      68.55,
+      11.19
+    ],
+    "each_completed_round": {
+      "passed": 9,
+      "subtests": 2570
+    },
+    "round_5": "operator SIGINT after tested late-header region passed; cancellation/subtest cascade excluded from regression verdict; exited; rounds6-8 not run"
+  },
+  "artifacts": {
+    "old-regression.log.gz": "98eedf96eb8f9df10f8e3318c084a6874473972e488c876f6a21cc57f076a1d4",
+    "full-fixed-loaded.log.gz": "a8186b839f085e9d7cd34b2abae3c3c34655358bba3e41caba406c01543f451f",
+    "companion-fixed.log.gz": "7409738123a23a5fdb4476b7c79f6c3c6b56b4b66ddf28300f1dfc4aba0861f5",
+    "initial-full-a.log.gz": "3e2a0fdd915e521a5affd072a23e7ebb9cf63937a41eadd7a028734b9fd49543",
+    "initial-full-b.log.gz": "c904a28c5cb8083d3a2f42246c70b49221726d86f3a1668a1c1546f527942cc8",
+    "old-timer-probe.py": "1816d6c23ab3311f42f5433d0b2c4814f550c14cb3546ca94ce3b626323352e6",
+    "old-timer-result.json": "7b690b94f06dedcd19f8d857e053ff8b30a476662df237081896cf80c2ff829e"
+  },
+  "source_sha256": {
+    "server/brain/test_late_headers.py": "1af39f891b9ef2e7ebf0f8c1001874d5bb03b4b824692db532553fea638ea1e1",
+    "server/brain/test_late_header_fixture.py": "e07c336b9452e9e0bf7330a6fc895e02921e1baf53ca973cca6dd8f1d647fa87"
+  }
+}

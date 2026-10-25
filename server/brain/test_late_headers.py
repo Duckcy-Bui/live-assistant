@@ -1,6 +1,7 @@
 """T5.85: HTTP giả, engine/provider/parser/ledger thật, đồng hồ nghiệp vụ giả."""
 import asyncio
 from dataclasses import replace
+from functools import wraps
 from pathlib import Path
 import tempfile
 import tomllib
@@ -19,18 +20,49 @@ from .test_runtime import RATES, MODEL
 from .testing_timers import ManualTimers
 
 
+async def fixture_deadline(awaitable, seconds=10):
+    # Chốt wall-clock của test, không tiến/nới clock nghiệp vụ của engine.
+    async with asyncio.timeout(seconds):
+        return await awaitable
+
+
+def bounded_fixture(method):
+    @wraps(method)
+    async def bounded(self):
+        return await fixture_deadline(method(self))
+    return bounded
+
+
+class RequestTimers(ManualTimers):
+    def __init__(self):
+        super().__init__()
+        self.first_text_ready = asyncio.Queue()
+
+    async def sleep(self, seconds):
+        if seconds == Policy().attempt_first_text_timeout_s:
+            self.first_text_ready.put_nowait(None)
+        # Không await giữa tín hiệu và đăng ký waiter trong super.sleep().
+        await super().sleep(seconds)
+
+
 class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.tmp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
         self.ledger = BudgetLedger(Path(self.tmp.name)/'ledger.sqlite3')
-        self.clock = ManualTimers()
+        self.clock = RequestTimers()
         self.calls, self.tasks, self.events, self.output = [], [], [], []
         self.provider_closed = False
+        self.cleaning = False
 
         async def response(request):
+            # calls là barrier cho step(): HTTP đến không có nghĩa task timer
+            # đã chạy. Nếu advance trước sleep(8), deadline sẽ thành now+8.
+            await self.clock.first_text_ready.get()
             row = {'gate': asyncio.Event(), 'body': QueuedSSE(), 'cancelled': False, 'returned': False}
             row['body'].send(start(input_tokens=100, output_tokens=0))
             self.calls.append(row)
+            if self.cleaning:
+                row['gate'].set(); row['body'].finish()
             try:
                 await row['gate'].wait()
             except asyncio.CancelledError:
@@ -50,15 +82,16 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.engine = BrainEngine(self.provider, self.ledger, RATES,
             Policy(collect_late_headers=True, hedge_enabled=False), timers=self.clock, trace=self.events.append)
 
+    @bounded_fixture
     async def asyncTearDown(self):
-        for task in self.tasks:
-            if not task.done(): task.cancel()
-        await asyncio.gather(*self.tasks, return_exceptions=True)
+        self.cleaning = True
+        # Mở cổng fake trước khi chờ cancellation/drain, kể cả khi test fail.
         for row in self.calls:
             row['gate'].set()
             row['body'].finish()
-        for _ in range(30): await asyncio.sleep(0)
-        self.clock.advance(1000)
+        for task in self.tasks:
+            if not task.done(): task.cancel()
+        await asyncio.gather(*self.tasks, return_exceptions=True)
         await self.engine.wait_drained()
         await self.engine.aclose()
         await self.client.aclose()
@@ -72,7 +105,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
 
     async def step(self, t):
         self.clock.advance(t-self.clock.now)
-        for _ in range(50): await asyncio.sleep(0)
+        await asyncio.sleep(0)
 
     def headers_and_eof(self, index, value='Chữ fixture muộn.'):
         row = self.calls[index]
@@ -87,6 +120,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(event['collect_header'],enabled)
             self.assertEqual(event['effective_header_timeout_s'],seconds)
 
+    @bounded_fixture
     async def test_off_still_times_out_header_at_eight(self):
         task = self.generate(policy=replace(self.engine.policy, collect_late_headers=False))
         await until(lambda: len(self.calls)==1)
@@ -98,6 +132,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 20)
         self.assert_header_policy(False,8)
 
+    @bounded_fixture
     async def test_header_at_eight_runs_before_first_text_timer(self):
         detached=[]
         original=self.engine._detach
@@ -119,6 +154,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],0)
         self.assert_header_policy(True,30)
 
+    @bounded_fixture
     async def test_provider_without_collection_capability_reports_eight(self):
         self.provider.supports_header_collection=False
         task=self.generate()
@@ -128,6 +164,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         await self.engine.wait_drained()
         self.assert_header_policy(False,8)
 
+    @bounded_fixture
     async def test_injected_fallback_keeps_old_header_limit(self):
         from .fallback import FallbackTarget, FallbackPolicy, CircuitBreaker
         self.engine.fallback_target=FallbackTarget(self.provider,MODEL,RATES[MODEL])
@@ -139,6 +176,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         await self.engine.wait_drained()
         self.assert_header_policy(False,8)
 
+    @bounded_fixture
     async def test_user_error_at_eight_but_close_waits_for_usage_at_ten(self):
         task = self.generate()
         await until(lambda: len(self.calls)==1)
@@ -160,6 +198,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 0)
         self.assertAlmostEqual(self.ledger.snapshot()['total_vnd'], 2.22625)
 
+    @bounded_fixture
     async def test_hedge_wins_before_eight_loser_gets_header_after_eight(self):
         task = self.generate(policy=replace(self.engine.policy, hedge_enabled=True))
         await until(lambda: len(self.calls)==1)
@@ -184,6 +223,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(loser['outcome'], 'complete')
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 0)
 
+    @bounded_fixture
     async def test_cancelled_generation_collects_late_usage_without_output(self):
         task = self.generate()
         await until(lambda: len(self.calls)==1)
@@ -196,6 +236,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ends()[0]['discard_reason'], 'cancelled')
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 0)
 
+    @bounded_fixture
     async def test_no_header_at_thirty_keeps_full_unknown(self):
         task = self.generate()
         await until(lambda: len(self.calls)==1)
@@ -209,6 +250,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ends()[0]['outcome'], 'header_timeout')
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 20)
 
+    @bounded_fixture
     async def test_reservation_over_feature_cap_keeps_old_header_timeout(self):
         rates = {k: dict(v, reserve_vnd=41) for k,v in RATES.items()}
         self.engine.rates = rates
@@ -222,6 +264,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'], 41)
         self.assert_header_policy(False,8)
 
+    @bounded_fixture
     async def test_pool_evicts_only_oldest_and_reservations_stay_in_day_cap(self):
         for i in range(5):
             task = self.generate()
@@ -237,6 +280,7 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(ProviderError, '^budget_denied$'): await task
         self.assertEqual(len(self.calls), 5)
 
+    @bounded_fixture
     async def test_idle_limit_after_late_header_is_unchanged(self):
         task = self.generate()
         await until(lambda: len(self.calls)==1)
@@ -244,7 +288,8 @@ class LateHeadersTests(unittest.IsolatedAsyncioTestCase):
         await self.step(9)
         self.calls[0]['gate'].set()
         await until(lambda: self.calls[0]['returned'])
-        for _ in range(30): await asyncio.sleep(0)
+        # returned chỉ báo header; phải chờ timeout đọc byte được đăng ký.
+        await until(lambda: any(at == 39 and not f.done() for at,f in self.clock.waiters))
         await self.step(39.01)
         await self.engine.wait_drained()
         self.assertEqual(self.ends()[0]['outcome'], 'stream_idle_timeout')
