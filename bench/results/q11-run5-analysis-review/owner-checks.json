@@ -1,0 +1,19 @@
+{
+  "checks_passed": 10,
+  "test_source_sha256": "a9eea3b1f465b9606e57d46c56dbda41f8c64ceaa08bdd6bca20a632b14c14c3",
+  "checks": [
+    "test_pinned_raw_cohorts_and_independent_quantiles",
+    "test_phase_body_header_independent_and_no_prelude_in_latency",
+    "test_failed_pair_excluded_without_changing_planned_cohort",
+    "test_missing_arm_or_duplicate_rejected",
+    "test_historical_matching_case_not_schedule_position",
+    "corrupt_phase_missing",
+    "corrupt_phase_duplicate",
+    "corrupt_phase_failed",
+    "corrupt_phase_order",
+    "test_rebuild_outputs_match"
+  ],
+  "blocked_attempts": [],
+  "private_mapping_opened": false,
+  "po_contacted": false
+}

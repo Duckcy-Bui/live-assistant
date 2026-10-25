@@ -1,0 +1,16 @@
+{
+  "qa_harness_corrections": [
+    {
+      "initial": "payload assumed turn field",
+      "observed": "request_payload has no turn; trace has turn",
+      "fixed": "payload joined by winner ID+SID+case+arm; trace checked SID+turn"
+    },
+    {
+      "initial": "ledger assumed exactly50LLM rows",
+      "observed": "177rows include127zero-final",
+      "fixed": "verify all177owners,50LLM and127zero-final; sum all"
+    }
+  ],
+  "owner_defect": false,
+  "no_private_mapping_or_po_contact": true
+}
