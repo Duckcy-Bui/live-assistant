@@ -1,0 +1,42 @@
+{
+  "revision": "c3a2abb3642883f4505e55b2e20a648d5f89092a",
+  "base": "a608a36e7df4308d672c6f3acf41543c8bf8c4f6",
+  "po_full": "fdd6421194873eacae79cd4f8a625d851c54b6aa",
+  "document_sha256": "c745487da7e8380807a665186364f170c0a53b1934670313db4536dd9dd2c7fe",
+  "loader_sha256": "dc52dd0d371b9eb0569c8da94bc77a55adcdb2c583a11e50dd4bbfb31ea90060",
+  "shared_sha256": "c77d92dfdb45912dbeb04008564f0da23464c61e141f6b32edc7ff7211959e19",
+  "recipe": "shared.strip() + two LF + private.strip(); UTF-8",
+  "profiles": {
+    "code": {
+      "shared_bytes": 1560,
+      "private_bytes": 654,
+      "joined_bytes": 2216,
+      "remaining": 184,
+      "sha256": "26941f263408f5749da06994bf62760182865b72f62b734760e29b0360208f10"
+    },
+    "nestwidget": {
+      "shared_bytes": 1560,
+      "private_bytes": 746,
+      "joined_bytes": 2308,
+      "remaining": 92,
+      "sha256": "7f437b5e6c1f363ae632a04dd764fe39fed91da02e233a101f30f78d5a0707c4"
+    },
+    "viet-tai-lieu": {
+      "shared_bytes": 1560,
+      "private_bytes": 762,
+      "joined_bytes": 2324,
+      "remaining": 76,
+      "sha256": "204ca2d875e65777f03469e72d292d8ca1bf3fb8f4bb61a26f218cfb428a8800"
+    },
+    "chung": {
+      "shared_bytes": 1560,
+      "private_bytes": 403,
+      "joined_bytes": 1965,
+      "remaining": 435,
+      "sha256": "75e9669bd8861b36ac1fbb9eb506c75b53bafd79f7d5b65d860c814b39f87f8c"
+    }
+  },
+  "no_profiles_written": true,
+  "no_runtime_imported": true,
+  "not_q11_payload": true
+}
