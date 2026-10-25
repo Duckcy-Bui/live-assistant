@@ -1000,3 +1000,8 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 11:36 Q8 mở nhãn: PO b6fd0886 ĐÚNG 453/453, QA 9a34a31f PASS. Ghép cand-d 7 commit, chạy CPU. Giao: po điền Q10; brain T5.80 phân tích L-57 + sửa prompt D01/C01/L09 (chưa bật); frontend T6.5a A5 Cài đặt/hồ sơ; voice T6.2b runbook cáp 30 câu + pin/nhiệt; qa review + rà test chậm. Tất cả offline 0đ.
 - 10-25 11:36 cron: A06 không nối (adb trống). brain/voice/frontend/qa đang chạy việc 11:36; po xong Q10 8c1ad791 (lead duyệt, gửi owner). Cand Q8: brain 749/3skip, tests 800 PASS; voice/app/android/node đang chạy.
 - 10-25 11:39 GỘP Q8 → main 8993ec13: brain 2d6e1dfd/461fe399/8a8a80c5, po 3e75233/b6fd0886, qa 1ccb88d/9a34a31f (cherry-pick -x). CPU: brain 749/3skip, tests 800, voice 643, app 190, android-tools 93, node 284.
+- 10-25 11:41 voice T6.2b: lead chốt A2 mixed (block0=Q9 30 câu bắt buộc, 10/20 tuỳ owner), sạc USB → hao pin null, không A3/API.
+- 10-25 11:44 brain T5.80 6eba1472: header ~70% (p50 ~2,5s, provider), ρ token/header ≈0, D01 cụt chạm 240 token. Giao: qa review; brain T5.81 stop_reason + ứng viên B2 + plan Q11 (chưa GO); po chữ prompt B2.
+- 10-25 11:44 brain T5.81: lead duyệt Q11 21 ca/arm (+C04 báo riêng, so trên 20 ca chung).
+- 10-25 11:45 watchdog: po/voice/brain/frontend/qa đang chạy (B2 chữ, T6.2b, T5.81, T6.5a, review T5.80 + rà test). Không chặn.
+- 10-25 11:45 cron: 5 agent đang chạy, không chặn; A06 không nối.
