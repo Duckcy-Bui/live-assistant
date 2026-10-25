@@ -806,3 +806,5 @@
 - 2026-10-25T12:46:01+07:00 — BẮT ĐẦU lead: TASKS T5.82/83 done theo main daa0e091, T5.84/84b/84c chờ review; thêm T5.85 voice và T6.5c brain đang làm. Sau cập nhật chờ hash T6.5c để rà riêng tư/câu chữ; không tự review nháp chưa bàn giao hoặc chạy code/API/thiết bị.
 
 - 2026-10-25T12:46:38+07:00 — XONG cập nhật TASKS theo lead: T5.82 done3dee725c/QA5f760bbe, T5.83 done10e45d9f/QA7de6394e, main daa0e091; T5.84voice88ffba35/T5.84bfrontend79f94e4d/T5.84cbrain141c9212 chờreview; T5.85voice đangphântích endpoint; T6.5cbrain đangsoạn kếhoạchnhớAndroid. Giữ lịch sử G2 trùngmã; 4dòng cậpnhật+3dòng mới, NFC/diffcheck sạch. Chỉ file điều phối, leadcommit; khôngtest/API/A06/GPU/key. PO chờhashT6.5c đểràriêngtư/câuchữ, chưađọc/duyệt bảnchưa bàngiao.
+
+- 2026-10-25T12:53:57+07:00 — BẮT ĐẦU T6.5c source/docs review đúng56849444cd92ec0ea72fd386e71836a27e58956c: lưu/gửi/xóa30ngày/bảo vệ màn/copy/quỹ; soạn câu hỏi owner ngắn chưa gửi. Không sửa thiết kế brain, code/config; không API/key/A06/GPU/test.

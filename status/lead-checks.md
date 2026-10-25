@@ -1067,3 +1067,8 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:45 watchdog: po rảnh → TASKS + chờ rà T6.5c; còn lại chạy.
 - 10-25 12:45 cron: la-* chạy, không chặn; A06 không nối.
 - 10-25 12:52 GỘP T5.84 → main 3a783ec7: voice 88ffba35 + qa af71b182. Voice suite main+T5.84: 657 PASS, 4 gpu deselected.
+- 10-25 12:53 brain T6.5c kế hoạch nhớ Android 56849444 → po rà riêng tư/câu hỏi owner; brain kiểm history Android vs PC (chữ LLM vs đoạn đã đọc), sửa nếu lệch.
+- 10-25 12:54 qa T5.84b P2: test_inhibit.py:63-68 mất kiểm trước TTL (mutation lọt); giao frontend sửa sau review T5.84c.
+- 10-25 12:55 qa probe P2 T5.84b 8f83b77c → frontend.
+- 10-25 12:55 watchdog: 5 agent chạy (po rà T6.5c, voice T5.85, brain history Android, frontend review T5.84c + sửa P2, qa lượt tải T5.84b); không chặn.
+- 10-25 12:55 cron: la-* chạy, không chặn; A06 không nối.
