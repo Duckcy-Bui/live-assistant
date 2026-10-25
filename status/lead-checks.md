@@ -1235,3 +1235,7 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 17:05 SỰ CỐ 2: máy reboot 16:57:13, herdr 17:02; 5 Codex resume không cờ → /exit + start có cờ + fork (khoá daemon), id mới 01a17284-* ghi ops/sessions.json. /tmp mất (scratchpad, archive Gradle, output task). Không run trả tiền nào đang chạy, slot vắng, GPU trống.
 - 10-25 17:05 cron: sau reboot 5 Codex có cờ chạy; cand chung chạy lại; A06 không nối.
 - 10-25 17:07 po TASKS cập nhật 16fcc21d (5 trạng thái + 6 dòng mới).
+- 10-25 17:08 watchdog: brain → O1 (cổng nguồn ảnh 1 app, offline); kế hoạch Q11 lượt 4 ~17:30 sau gộp chung + Q12.
+- 10-25 17:11 qa APK repro: clean build tái tạo aa6d11e2; owner khác do build incremental (Kotlin/Compose $stable). Quy tắc: APK cài/so chỉ từ clean build git archive. Bỏ counterfactual.
+- 10-25 17:12 frontend UI unavailable/count20 2e310d2a+3f764fa8 (476 JVM, 3 probe QA PASS) → qa + po review.
+- 10-25 17:13 GỘP E01–E04 + retention fix PC + a11y Android + qa reports → main cfd7b9df: brain 684f0b2f/b96289a7, qa 9bab9fed/03242694/7826553b/924ba7f0/e1054318/16dbede5/afe304f2, frontend a11y 3b10554e..01ea9538, voice 586c81dc/f9088318. 6 bộ 0 FAILED (brain 820/4skip, tests 800, voice 665, app 190, android-tools 210, node 284); Gradle 458 JVM/lint OK, APK 02f1eff9 (clean archive).
