@@ -1267,3 +1267,5 @@ T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779
 - 10-25 17:44 brain audit Q11 no-header 65854e51: cùng body qua Q8/run2, treo run3/4 → nghiêng shop; chưa có trace TCP/TLS. Giao brain telemetry pha (offline), qa kiểm audit; probe 2 POST cap 25đ để sau.
 - 10-25 17:44 qa rebase Android ĐẠT 640a37ee (4 conflict tái dựng merge-file 3 phía, byte khớp). Thêm vào cand khi test xong.
 - 10-25 17:45 cron: brain telemetry pha, qa kiểm audit Q11, khác chờ; A06 không nối; cand Android+O0/O1 chạy.
+- 10-25 17:46 giao frontend nghiên cứu adapter O2 (MediaProjection 1 app trên A06) offline.
+- 10-25 17:48 GỘP Android retention + UI unavailable/count20 (rebase 5d61ac87..917c9e4f) + po 0e830b88/52d37055 + qa c64fd6bb/48d4e622/ba1ec43a/640a37ee + O0 f8cc0934/8c91807a/c186481c + O1 df53f60f/c79870f8 → main 15a3724a. 6 bộ 0 FAILED (brain 820, tests 800, voice 670, app 190, tools 213, node 284); Gradle 770 JVM/lint OK, APK ff179776 (clean). Nhớ + tự quan sát vẫn TẮT.
