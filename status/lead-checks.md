@@ -1144,3 +1144,10 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:42 frontend review closing() ĐẠT 7392add9+052f9f36. Hàng gộp: lô 5 (chạy) → closing() → M2+VN (chờ voice) → M3 (chờ E-01 + qa).
 - 10-25 14:45 cron: voice review M2 VN, frontend E-01, qa M3, brain chờ lô 5, po chờ; A06 không nối; cand lô 5 chạy.
 - 10-25 14:46 GỘP lô 5 test brain → main 17a7ea40: brain 91a55f08+3326411f, qa ddc80751. 6 bộ (load 4,43→4,27): brain 787/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED. Census test brain 21 file xong lô 1–5. qa M3 ĐẠT 04780f73 (E-01 mở).
+- 10-25 14:47 voice M2 VN P2: Kotlin duyệt Char UTF-16, dấu kết hợp ngoài BMP né được lọc (Python chặn, Kotlin gửi) → brain sửa ưu tiên trước test_runtime.
+- 10-25 14:49 frontend E-01 sửa 923d68b7+0f3d2059 (410 JVM) → po + qa kiểm lại.
+- 10-25 14:50 brain test_runtime dd724e3f (ManualTimers 2 ca, 787 PASS) — lead review diff OK, gộp sau closing(). frontend M4 bắt đầu (nền 1a3ee976), po chốt copy 6.8.
+- 10-25 14:51 voice report M2 VN SAI P2 bb4a0879 (E05 ngoài BMP; 4 ca né khác PC+Kotlin cùng cho qua = giới hạn đã biết). brain sửa.
+- 10-25 14:52 po E-01 ĐÚNG khép 20ef23d0; chờ qa kiểm phần đổi rồi gộp M3.
+- 10-25 14:53 brain sửa E05 9cacf0e1 (code point, 403 JVM) → voice kiểm lại.
+- 10-25 14:54 GỘP SQLite closing() → main 3a3d1fb4: voice 4745fda9+6aec0a76 (làm thay brain), frontend review 7392add9+052f9f36. 6 bộ: brain 799/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED.

@@ -454,3 +454,7 @@
 - 2026-10-25T14:42:49+07:00 DONE review4745fda9 ĐẠT source/CPU, làm thay cho la-brain: report052f9f3673cb6f492bd16e484fc32c1e9d8e8ed0 +probe7392add9;28focused/2,21s và799brain+3194sub/4skip/132,67s,audit[]. KhôngCPUhog/API/GPU/adb, cây sạch. TiếpM3E-01 theoPO.
 
 - 2026-10-25T14:45:06+07:00 START/FIX M3 E-01 PO f27bc896: source923d68b7 trên la-android-memory-ui; trạngtháiđọctáchCHUA_DOC/DANG_DOC/THANH_CONG/LOI, bỏkếtquảcũ khiđọc/lỗi,8testregression; archivebuild/JVM/lintđangchạy. KhôngCPUhog/API/adb/GPU.
+
+- 2026-10-25T14:49:11+07:00 DONE M3 E-01: fix 923d68b7 + 0f3d205932965e59e3d0ad66a5dac12014b460e5; evidence HEAD 1a3ee9763ddae759f34082647b589be7e4fc9782. Chỉ báo rỗng cho lần đọc hiện tại thành công, bỏ kết quả/thông báo cũ lúc retry, lỗi không rỗng; 8 test mới. Archive 410 JVM/0fail-error-skip, lint0error9warning, build55s; APK SHA 0892cab6ea76477568703031c31d0f0678a61297a516aefcfd3547ecc3121abc. Đã gửi PO/QA/lead để rà lại; cây sạch, khôngAPI/adb/GPU/hog/mainmerge, A06 UNRUN.
+
+- 2026-10-25T14:50:25+07:00 START M4: nhánh la-android-memory-manual nền tạm1a3ee976 (main4370f9c9 chưa có M3); tự viết note cục bộ sau cờ tắt, xác nhận lưu/đủ20 chặn tạo. Unit + archive, không model/POST/API/adb/GPU/hog.

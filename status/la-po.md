@@ -840,3 +840,9 @@
 - 2026-10-25T14:37:45+07:00 — BẮT ĐẦU source-only so chữ M3 frontend404b8a71 với a4ac3111 §6.7, gồm điều kiện hiện thông báo và không hứa tóm tắt/gửi. Chỉ đọc Git/kiểm chuỗi và viết report, không build/test/runtime/API/A06.
 
 - 2026-10-25T14:41:31+07:00 — XONG source-only M3 404b8a71: report commit f27bc896c5b5c3cee336672e6acbbad79b9025e2, docs/spec/m3-copy-source-review.md. Nguyên văn 6.7 ĐÚNG (28 hằng + 6 nhãn + 3 nguồn và mẫu động; HAN/bat/tat từ PO73482fc1), không câu hứa tóm tắt/gửi. Kết luận chung SAI một điều kiện E-01: GhiChuActivity143 hiện rỗng theo listing cũ, Thử lại179 không bỏ listing, chay82–94 giữ listing khi chờ/lỗi; có thể vẫn hiện Chưa có ghi chú khi đọc lại chưa xong/lỗi, trái6.7.1. Chưa chạy tái hiện UI, không sửa code/build/test/API/A06. Cần frontend sửa trạng thái rồi gửi hash; nhánh la-po-m3-copy-source-review-20261025 sạch.
+
+- 2026-10-25T14:49:35+07:00 — BẮT ĐẦU kiểm lại E-01 source-only theo lead: 923d68b7+0f3d2059/HEAD bằng chứng1a3ee976 so6.7.1 và reportf27bc896; không chạy lại test/build/UI/A06/API.
+
+- 2026-10-25T14:52:23+07:00 — XONG kiểm lại E-01: ĐÚNG/KHÉP source-only trên923d68b7+0f3d2059/HEAD1a3ee976, phụ lục report commit20ef23d022f5dea425eeae9aff9dfa9fb182b644. State lần đọc/hồ sơ và !busy chặn rỗng khi chờ/lỗi; copy/controller nguyên byte. Đọc8test, không chạy JVM/build/UI/A06; số410JVM là frontend báo. Tiếp M4copy6.8 theo lead, không tự sửa source.
+
+- 2026-10-25T14:53:38+07:00 — BẮT ĐẦU M4 copy6.8 theo lead: nhánh mới la-po-android-memory-manual-copy-20261025 từ main4370f9c9; nháp tự viết/xác nhận lưu/nguồn Tự ghi/cap20không tựxóa/cờoff/lỗi-thànhcông, không code/model/POST.

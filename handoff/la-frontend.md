@@ -640,3 +640,14 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Candidate4745fda9 ĐẠT source/CPU: report052f9f3673cb6f492bd16e484fc32c1e9d8e8ed0 server/brain/reviews/SQLITE-CLOSE-FRONTEND-REVIEW.md, ownprobe7392add9, branch la-review-sqlite-close. Lead chỉpickreview/probe, khôngpicklạicandidatequa review.28focused +799brain/3194sub/4skip/0fail132,67s audit[], khôngtải/chạythật.
 - Source2wrappergiữmode=ro/queries/accounting, legacytransactioncommit/rollbacktrướccloseđạtSQLitethật. Fullcommand/report cóauditgiớihạn, khôngPYTHONPATH.
 - LeadgiaoE-01 M3 PO f27bc896: listingrỗngcũvẫnhiệnkhiretryloading/error. Tiếpsửatrên la-android-memory-ui, chỉhiệnrỗngkhilầnđọchiệntạithànhcông+rỗng;test/buildarchive vàbáoPO+QA.
+
+## 2026-10-25T14:49:11+07:00 — M3 E-01 xong, chờ PO + QA
+- Trên nhánh la-android-memory-ui: sửa 923d68b7902c583810a67d512c0985e4463f75b0 + 0f3d205932965e59e3d0ad66a5dac12014b460e5; HEAD bằng chứng 1a3ee9763ddae759f34082647b589be7e4fc9782. Cần cả2commit fix sau M3 cũ912a823e; không gộp main.
+- Theo PO f27bc896: DocDanhSachGhiChu giữ trạng thái/lần đọc/profile. Bắt đầu đọc bỏ kết quả cũ; đọc lỗi không trả rỗng; callback cũ/khác hồ sơ không ghi đè. Activity chỉ hiện RONG khi thành công+rỗng và không bận; thao tác mới xóa thông báo cũ. Copy/controller/cờ/manifest không đổi.
+- Archive cuối /tmp/la-frontend-memory-e01-0f3d2059, đúng3file đổi byte khớp commit, no.git; assembleDebug/testDebugUnitTest/lintDebug SUCCESS55s,54tasks53executed;410JVM/0fail-error-skip (8mới),lint0error9warning. Lệnh chuẩn trong android/evidence/memory-m3-e01-0f3d2059/README.md.
+- APK /tmp/la-frontend-memory-e01-0f3d2059/android/app/build/outputs/apk/debug/app-debug.apk,23868347byte,SHA0892cab6ea76477568703031c31d0f0678a61297a516aefcfd3547ecc3121abc; thay APKb1b129a4 khi review E-01. 6filebằngchứngtracked/SHAverified. Archive923 trước resetmessage cũng410/49s nhưngsuperseded.
+- Đã gửi PO+QA+lead đúng fix/evidence để rà lại; chưa tự khép verdict E-01. KhôngAPI/key/adb/cài/GPU/CPUhog;A06/recents/FS Android UNRUN. Bước tiếp chờ review/giao việc. Review closing trước đó ĐẠT/report052f9f36+probe7392add9 đã báo lead, không còn test đang chạy.
+
+## 2026-10-25T14:50:25+07:00 — M4 đang làm
+- Nhánh/worktree la-android-memory-manual từ1a3ee976 theo quyền nền tạm; main4370f9c9 chưa cóM3. Đang rà M1/save/epoch để chặn tạo khi20 mà không đổi cơ chế prune kho; tự ghi dùngscope manual + done.user_reported, cần nhãnPO tự ghi.
+- Tiếp: gửi gapcopy, controller tạo cótoken/epoch/cờ, form chung bảo vệ hiện hành, unit + archive build. Không API/adb/GPU/CPUhog.

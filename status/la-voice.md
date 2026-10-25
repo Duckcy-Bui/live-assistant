@@ -599,3 +599,9 @@ Bổ sung không cộng57: test_runtime.py:31 WF(self.delays[index]) là timeout
 - 2026-10-25T14:40:50+07:00 — DONE SQLite close, làm thay cho la-brain: source4745fda9/report6aec0a76, branchla-voice-sqlite-close sạch.6suite thường brain799+3194sub/4skip,app191,voice670/4GPUdeselected,tests800+81sub,ops105+27sub,androidtools150+22sub PASS; tất cả exit0/audit[].GiữmodeRO/URI,ledger/tiềnkhôngđổi. KhôngCPUhog/GPU/API/adb. Chuyển reviewM2VN03c5f671 theo lead.
 
 - 2026-10-25T14:41:40+07:00 — START review M2VN03c5f671 sau closing6suite hoàn tất; nhánhla-voice-review-memory-m2 nền7ce22cbd, archive/tmp/la-voice-m2-03c5f671-f1fxi3rd. Đọc PO923e0ecf,đốichiếuV01–V16/C01–C05/v1v2+ca né độc lập; fullJVM/buildoffline,khôngadb/API/GPU.
+
+- 2026-10-25T14:50:53+07:00 — DONE review M2VN03c5f671: SAI/P2 Unicode ngoàiBMP, reportbb4a087995759e9069c9304ecb52744964e0ae99 nhánhla-voice-review-memory-m2 sạch. Pristinearchive399JVM PASS+assemble25s,13PythonPASS,v165/v2103+30khớp. Reviewer6PASS/1FAIL0,262s: E05U+1D165(Mc)→Pythonchặn/fullmask,CREDENTIAL nhưngKotlincho gửi; CharUTF16 tại50–54 khôngbỏmarkngoàiBMP. Khôngsửa peer. KhôngCPUhog/adb/API/GPU/model. Đãbáolead,chờroutefix.
+
+- 2026-10-25T14:51:43+07:00 — NGHỈ theo lead sau khi nhận report M2 VN bb4a0879. Brain đang sửa code point; chờ hash mới rồi kiểm lại. Không test/build/probe hoặc việc mới trong lúc chờ.
+
+- 2026-10-25T14:53:41+07:00 — START kiểm lại M2 E05 candidate 9cacf0e1c3498c223fad1019cf29a9b47adb0ec6: archive /tmp/la-voice-m2-9cacf0e1-vt_m3v08, nhánh review la-voice-review-memory-m2. Dùng nguyên probe bb4a0879, full JVM/assemble offline, ba checker và audit v1/v2 giữ byte. Không CPU hog/GPU/API/adb.

@@ -1388,3 +1388,9 @@ Bước tiếp: gửi frontend/lead hash để frontend áp đúng điều kiệ
 2026-10-25T14:41:31+07:00 — XONG source-only M3 404b8a71: report commit f27bc896c5b5c3cee336672e6acbbad79b9025e2, docs/spec/m3-copy-source-review.md. Nguyên văn 6.7 ĐÚNG (28 hằng + 6 nhãn + 3 nguồn và mẫu động; HAN/bat/tat từ PO73482fc1), không câu hứa tóm tắt/gửi. Kết luận chung SAI một điều kiện E-01: GhiChuActivity143 hiện rỗng theo listing cũ, Thử lại179 không bỏ listing, chay82–94 giữ listing khi chờ/lỗi; có thể vẫn hiện Chưa có ghi chú khi đọc lại chưa xong/lỗi, trái6.7.1. Chưa chạy tái hiện UI, không sửa code/build/test/API/A06. Cần frontend sửa trạng thái rồi gửi hash; nhánh la-po-m3-copy-source-review-20261025 sạch.
 
 Bước tiếp: lead/frontend xử lý E-01; PO rà hash mới để khép, không sửa code peer. Ca cần owner chạy: từ kết quả rỗng cũ, đọc lại đang chờ/lỗi thì không hiện câu rỗng, thành công rỗng mới hiện. Đối chiếu tĩnh không thay runtime/A06/độ an toàn màn. Kiểm nhẹ `git show --check --stat f27bc896`; không tự chạy test/build từ handoff.
+
+## 2026-10-25T14:52:23+07:00 — E-01 khép nguồn, tiếp M4
+
+2026-10-25T14:52:23+07:00 — XONG kiểm lại E-01: ĐÚNG/KHÉP source-only trên923d68b7+0f3d2059/HEAD1a3ee976, phụ lục report commit20ef23d022f5dea425eeae9aff9dfa9fb182b644. State lần đọc/hồ sơ và !busy chặn rỗng khi chờ/lỗi; copy/controller nguyên byte. Đọc8test, không chạy JVM/build/UI/A06; số410JVM là frontend báo. Tiếp M4copy6.8 theo lead, không tự sửa source.
+
+Bước tiếp: lead/QA khép lane của mình và quyết gộp, không suy A06 đã kiểm. PO chuyển nhánh mới từ main để viết M4copy6.8, không đem thay đổi runtime qua nhánh. Kiểm nhẹ `git show --check --stat 20ef23d0`; không có lệnh test cần chạy.
