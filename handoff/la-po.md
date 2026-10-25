@@ -1394,3 +1394,9 @@ Bước tiếp: lead/frontend xử lý E-01; PO rà hash mới để khép, khô
 2026-10-25T14:52:23+07:00 — XONG kiểm lại E-01: ĐÚNG/KHÉP source-only trên923d68b7+0f3d2059/HEAD1a3ee976, phụ lục report commit20ef23d022f5dea425eeae9aff9dfa9fb182b644. State lần đọc/hồ sơ và !busy chặn rỗng khi chờ/lỗi; copy/controller nguyên byte. Đọc8test, không chạy JVM/build/UI/A06; số410JVM là frontend báo. Tiếp M4copy6.8 theo lead, không tự sửa source.
 
 Bước tiếp: lead/QA khép lane của mình và quyết gộp, không suy A06 đã kiểm. PO chuyển nhánh mới từ main để viết M4copy6.8, không đem thay đổi runtime qua nhánh. Kiểm nhẹ `git show --check --stat 20ef23d0`; không có lệnh test cần chạy.
+
+## 2026-10-25T14:54:27+07:00 — M4 copy đã chốt
+
+2026-10-25T14:54:27+07:00 — XONG M4 copy6.8: commit a112039e28406e8db82f56f10fafe6b6971c421d, nhánh la-po-android-memory-manual-copy-20261025 từ main4370f9c9. Chỉ thêm32dòng android-ui-copy.md, giữ copy cũ nguyên byte: Tạo ghi chú/nháp tự viết/Tự ghi user_reported+scope manual, xác nhận lưu cục bộ trước ghi/nút Xác nhận-Hủy, cap20còn hạn từ chối lưu-không tự xóa bản cũ, cờoff khóa tạo, thành công sau readback/lỗi chưa rõ kết quả. Không tạo tóm tắt/model/POST/TTS hoặc đổi kho M1. NFC/phạm vi/diff sạch, không build/test/API/A06/GPU. E-01 đã khép nguồn ở commit riêng20ef23d0, không suy UI/A06 đã đạt.
+
+Bước tiếp: gửi frontend/lead a112039e để áp đúng điều kiện, không tự đổi M1 eviction hoặc bật cờ. M4 đủ20note sống thì chặn trước ghi; lỗi/count chưa xác minh không báo đầy/thành công. Copy chỉ chuẩn bị cho nguồn M4, chưa review code M4 hoặc A06. Chốt nguồn E-01 báo lead riêng bằng20ef23d0 trên bản1a3ee976. Kiểm nhẹ `git show --check --stat a112039e`; không có lệnh runtime cần chạy từ bàn giao. Nhánh sạch.

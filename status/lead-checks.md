@@ -1151,3 +1151,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:52 po E-01 ĐÚNG khép 20ef23d0; chờ qa kiểm phần đổi rồi gộp M3.
 - 10-25 14:53 brain sửa E05 9cacf0e1 (code point, 403 JVM) → voice kiểm lại.
 - 10-25 14:54 GỘP SQLite closing() → main 3a3d1fb4: voice 4745fda9+6aec0a76 (làm thay brain), frontend review 7392add9+052f9f36. 6 bộ: brain 799/4skip, tests 800, voice 665, app 190, android 150, node 284, 0 FAILED.
+- 10-25 14:54 po copy M4 a112039e §6.8 → frontend.
+- 10-25 14:55 qa E-01 ĐẠT 3b5f55ba (410 JVM). M3 sẵn gộp sau test_runtime.
+- 10-25 14:55 cron: frontend M4, voice kiểm E05, brain chờ Q11 recheck, qa/po chờ; A06 không nối; cand test_runtime chạy.
