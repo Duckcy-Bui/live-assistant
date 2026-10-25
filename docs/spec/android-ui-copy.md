@@ -400,6 +400,79 @@ Theo giao việc lead **25/10**: T6.5b nối hồ sơ vào câu trả lời sau 
 
 **Chung giữ hành vi cũ** là hồ sơ Chung trước T6.5b, không phải giữ hồ sơ chuyên biệt vừa chọn trước đó. Không hứa câu trả lời giống nguyên văn hoặc hồ sơ làm model luôn đúng. Chỉ hiện kết quả lưu sau lưu thành công; lỗi đọc/lưu, giá trị mới chưa lưu và lỗi ID vẫn theo 6.6.1. Dòng **Hồ sơ đã lưu: {tên hồ sơ}.** luôn lấy giá trị đã lưu, không lấy chấm chọn chưa lưu hoặc gọi đó là hồ sơ đang áp dụng cho phiên hiện tại. Chọn Về mặc định vẫn cần Lưu cài đặt; lấy ID mặc định từ manifest, không cố định câu mặc định Chung nếu manifest đã đổi.
 
+### 6.7. Xem, sửa và xóa ghi chú Android — T6.5c M3
+
+Chốt câu chữ theo giao việc lead/frontend **25/10**, nền main `2608e9c8`. Chỉ quản lý **ghi chú đã có** trong kho M1; chưa xác nhận UI đã gộp/kiểm A06. Không thêm tạo ghi chú, tạo tóm tắt, model, POST hoặc đọc thành tiếng. Cờ vẫn mặc định tắt; tắt không làm mất quyền xem/xóa ghi chú cũ nhưng khóa sửa/lưu. Câu này không tự mở cờ hay cấp GO.
+
+#### 6.7.1. Mở và xem
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nút mở / tiêu đề | Xem ghi chú / Ghi chú đã lưu |
+| Hồ sơ đang xem, lấy tên theo manifest | Hồ sơ đang xem: {tên hồ sơ}. |
+| Nút sửa bản đang xem | Sửa ghi chú |
+| Đang đọc kho/danh sách | Đang đọc ghi chú… |
+| Danh sách đã đọc thành công và rỗng | Chưa có ghi chú. |
+| Ô/mục nội dung không có dữ liệu | Chưa ghi nội dung. |
+| Không đọc được kho/danh sách/bản ghi | Chưa đọc được ghi chú. Thử lại. |
+| `not_found` khi mở bản đã xóa/hết hạn | Ghi chú này không còn hoặc đã hết hạn. Mở lại danh sách. |
+| Nút quay lại / đóng / thử lại | Quay lại / Đóng / Thử lại |
+| Phạm vi thao tác, chỉ khi UI thực sự không gọi dịch vụ | Xem, sửa và xóa ở màn này chỉ diễn ra trên điện thoại, không gọi model. |
+
+Không dùng câu trống khi đọc lỗi hoặc chưa đọc xong. Xem kho hồ sơ khác không đổi hồ sơ trả lời của phiên; không dùng “Đã chuyển chế độ”. Không hiện đường dẫn, ID nội bộ, exception thô hoặc nội dung ghi chú trong log/thông báo lỗi. Không dùng câu trống để gợi ý nút tạo note/tóm tắt chưa có trong M3.
+
+#### 6.7.2. Nhãn các trường và lưu sửa
+
+| Trường / vị trí | Câu chốt |
+|---|---|
+| `title` | Tên việc |
+| `goal` | Mục tiêu |
+| `done` | Việc đã ghi nhận |
+| `pending` | Việc còn dở |
+| `next_step` | Bước tiếp theo |
+| `uncertain` | Điều chưa chắc |
+| `done[].source` | Nguồn ghi nhận |
+| `user_reported` / `assistant_said` / `user_confirmed` | Bạn cho biết / Trợ lý đã nói / Bạn đã xác nhận |
+| Nút lưu sửa / bỏ sửa | Lưu thay đổi / Hủy |
+| Bản sửa chưa lưu | Chưa lưu thay đổi. |
+| Đang lưu | Đang lưu thay đổi… |
+| Chỉ sau ghi và đọc lại thành công | Đã lưu thay đổi cho hồ sơ {tên hồ sơ}. |
+| Lỗi ghi/đọc lại, chưa xác minh được kết quả | Chưa xác nhận được đã lưu. Mở lại ghi chú để kiểm tra. |
+| `unsafe_content` | Có nội dung không được phép lưu. Hãy bỏ phần đó rồi thử lại. |
+| Nội dung/độ dài/nguồn ghi nhận chưa hợp lệ | Nội dung ghi chú chưa hợp lệ. Kiểm tra các ô rồi lưu lại. |
+| `stale_epoch` / `stale_revision` / `file_changed` | Ghi chú đã thay đổi. Mở lại bản mới trước khi sửa hoặc xóa. |
+| Hạn lấy từ `expires_at`, hiện ngày địa phương | Hết hạn: {ngày}. |
+
+“Việc đã ghi nhận” không khẳng định mọi việc đã hoàn thành. Luôn giữ/hiện nguồn từng mục; không đổi `assistant_said` thành người dùng xác nhận chỉ vì sửa nội dung. Sửa bản cũ giữ SID/scope/ID gốc, không tạo bản mới hoặc đổi hồ sơ từ form. Lưu thay đổi chỉ dùng khi thực sự xác nhận ghi, không khi mới đóng màn. Xem/Hủy không gia hạn; lưu sửa có xác nhận theo hạn M1. Nếu có hộp bỏ sửa, dùng **“Bỏ các thay đổi chưa lưu?”**, nút **“Bỏ thay đổi” / “Tiếp tục sửa”**; không báo lưu khi bỏ.
+
+#### 6.7.3. Khóa sửa khi cờ tắt
+
+| Điều kiện | Câu chốt |
+|---|---|
+| `master_disabled` hoặc biết cờ tổng đang tắt | Ghi nhớ đang tắt trên bản này. Bạn vẫn có thể xem hoặc xóa ghi chú đã lưu. |
+| `profile_disabled` hoặc biết hồ sơ đang tắt nhớ | Ghi nhớ cho hồ sơ {tên hồ sơ} đang tắt. Bạn vẫn có thể xem hoặc xóa ghi chú đã lưu. |
+
+Khóa nút/ô sửa và Lưu thay đổi khi tắt, nhưng giữ xem/xóa; kiểm lại cờ lúc lưu để chặn trạng thái cũ. Nếu cả hai tắt, ưu tiên câu cờ tổng. Không dùng “Đã xóa ghi chú” để báo tắt, không chỉ dẫn bật một nút chưa có. Không coi đồng hồ lùi là lý do khóa đọc/lưu: M1 dùng `effective_now=max(now,last_seen_at)` theo L-66; không dùng câu “giờ máy lùi nên không sửa được” của nháp review cũ.
+
+#### 6.7.4. Xóa một bản hoặc toàn bộ ghi chú của hồ sơ
+
+| Vị trí / điều kiện | Câu chốt |
+|---|---|
+| Nút mở xác nhận một bản | Xóa ghi chú |
+| Nút mở xác nhận toàn bộ | Xóa toàn bộ ghi chú |
+| Tiêu đề xác nhận một bản / toàn hồ sơ | Xóa ghi chú này? / Xóa toàn bộ ghi chú? |
+| Nội dung một bản | Xóa ghi chú này khỏi hồ sơ {tên hồ sơ} trên điện thoại? |
+| Nội dung toàn hồ sơ, số lượng đã xác nhận | Xóa {n} ghi chú của hồ sơ {tên hồ sơ} trên điện thoại? Hồ sơ vẫn được giữ lại. |
+| Ghi chú phạm vi xóa | Không xóa được chữ đã gửi tới ShopAIKey hoặc bản bạn đã chép ra ngoài. Tiền đã phát sinh không đổi. |
+| Bước 2 xác nhận / bỏ qua | Xác nhận xóa / Hủy |
+| Đang xóa | Đang xóa ghi chú… |
+| Chỉ sau xác minh xóa một bản thành công | Đã xóa ghi chú trên điện thoại. |
+| Chỉ sau xác minh xóa toàn bộ thành công | Đã xóa toàn bộ ghi chú của hồ sơ {tên hồ sơ} trên điện thoại. |
+| Lỗi hoặc chưa xác minh được xóa hết (`delete_failed`/lỗi I/O) | Chưa xác nhận được đã xóa hết. Mở lại danh sách để kiểm tra. |
+| Xác nhận cũ/không còn hiệu lực | Xác nhận xóa không còn hiệu lực. Mở lại danh sách rồi xác nhận lại. |
+
+Hai bước là **bấm Xóa để mở một hộp → bấm Xác nhận xóa**, không yêu cầu hai hộp liên tiếp. Hủy trước thực thi không xóa. Xác nhận ràng buộc đúng hồ sơ, tập ghi chú và trạng thái; đổi dữ liệu/đổi hồ sơ không dùng lại xác nhận cũ. Sau lỗi có thể đã xóa một phần: không báo thành công, không coi Hủy là hoàn tác và không tự thử lại bằng trạng thái mới. Không xóa hồ sơ, key hoặc ledger; cờ tổng/hồ sơ tắt vẫn cho xóa ghi chú đã có.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
