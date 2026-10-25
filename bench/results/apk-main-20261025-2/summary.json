@@ -1,0 +1,32 @@
+{
+  "pin": "cec0318bdc6475b63a50a53b27ba8e1a4f286df9",
+  "source_main": "5b225aeaee944636ec6d886555541b80c9a090b4",
+  "trees": {
+    "android": "b123abac32f5e1c308353588b1f431e82fe01fc5",
+    "profiles": "a1534860958bc0715c8a6ffb0bc2d14bf26b6e50"
+  },
+  "source_trees_equal_to_5b225aea": true,
+  "archive_files": 306,
+  "source_sha_unchanged_after_build": true,
+  "apk_sha256": "c38afa8763cbd8b9e82489ac0c13abb1f07c77001e2f9f2beb28b15071cb3797",
+  "apk_size": 23933883,
+  "artifact_path": "/home/duckcy/work/live-assistant/.worktrees/la-qa/.scratch/apk-main-20261025-2-cec0318b/app-debug.apk",
+  "artifact_dir_mode": "0o700",
+  "artifact_file_mode": "0o600",
+  "build_seconds": 18,
+  "build_successful": true,
+  "flag_files_packaged": {
+    "go/pin-nhiet.json": [],
+    "a5/in/profile-prompt.json": [],
+    "a5/in/memory-ui.json": [],
+    "a2/in/record-test.json": []
+  },
+  "memory_state_files_packaged": [],
+  "profile_prompt_assets_present": [
+    "assets/profiles/system-prompts.json"
+  ],
+  "qa_unit_lint_not_repeated": true,
+  "lead_reported_jvm": 444,
+  "device_flags_not_inspected": true,
+  "adb_api_gpu_hog": false
+}

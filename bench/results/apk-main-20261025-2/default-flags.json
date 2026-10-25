@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "pin_nhiet": false,
+    "profile_prompt": false,
+    "memory_master": false,
+    "memory_profiles": {
+      "chung": false,
+      "code": false,
+      "nestwidget": false,
+      "viet-tai-lieu": false
+    },
+    "q6_record_test": false
+  },
+  "all_requested_flags_off_by_default": true,
+  "basis": "source + APK ZIP absence; clean app-data defaults, not persisted A06",
+  "source_sha256": {
+    "android/app/src/main/java/vn/live/assistant/pin/GoPinNhiet.kt": "45bc2faa8b34068ffda2e46a852f7f9c3acd4c01a97bea73bfcf752b1806bc17",
+    "android/app/src/main/java/vn/live/assistant/pin/GhiPinNhiet.kt": "5426deafca1d5720712ee60de2957e921dd6a677fc85227a8bb9e08ea276d365",
+    "android/app/src/main/java/vn/live/assistant/caidat/CoPromptHoSo.kt": "9582ecddc2301930cd213b9d00348de09090afba2580db3305d7bdbd1784f174",
+    "android/app/src/main/java/vn/live/assistant/nho/CoNho.kt": "00910b5a993c2a060509778a5361e3d12346a361c69a5725aee1baf220812ab1",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemorySchema.kt": "0b5e120a587ead3582c883070d1b395905ada292e76ca8f7f3b7f913c9aae4e5",
+    "android/app/src/main/java/vn/live/assistant/brain/memory/MemoryNoteStore.kt": "bbf0e519bc132825cd8dd2acff0bb4b68fe6670e26dfe3a009c8afdf584910d3",
+    "android/app/src/main/java/vn/live/assistant/nho/GhiChuActivity.kt": "16fa9c354f0d31e4db2cab38e3fa8d3e9b809ddc7aa504e40ec310c9a8c19c6a",
+    "android/app/src/main/java/vn/live/assistant/giong/GhiAmBaiCap.kt": "a2b31affa5700c825f4bb19f704cd26f7ab235e8026686dc96642da7f60c7462",
+    "android/app/src/main/java/vn/live/assistant/giong/CapAndroid.kt": "6deb8aeaedb075aaa33c4bc8c7f776ae29347ea9a2d2cacbf07023049c7ded51",
+    "android/app/src/main/java/vn/live/assistant/a2/A2Activity.kt": "73f1f74ddd14da3c5d7e011bcbf59d0f6a22ab0917ffcbbb0c3509e432402913",
+    "android/app/src/main/java/vn/live/assistant/phien/PhienChung.kt": "aea4d2ab0648235ff26c89807828f16b6c650b75aae391e987b83e2182cb635f"
+  },
+  "no_flags_created_or_enabled": true
+}
