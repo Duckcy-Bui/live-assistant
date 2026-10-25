@@ -489,3 +489,7 @@
 - 2026-10-25T08:43:41+07:00 READY Q6/L-63 prep aefbf48689ab50469df88416e3789757aa9bf728: config local948e38de… hai cờtrue, hint0/sharedfalse, kho700/TTL7ngày/mở-đóngCPU0âm; cờA2 local600 chưa lên máy. Kịch bản20dòng đã cập nhật Q6 và pin main2fec5871. Chờ owner cắm A06 + lead giao máy/GPU/APK; chưa adb/server/GPU/API.
 
 - 2026-10-25T08:44:46+07:00 START runtime bài30câu Q6 theo GO lead08:44 tới09:30, A06/APK54a74b09… lead xác nhận. Chạy main với config948e38de…/brainfake/ttsfake; không API/LLM/key. Sau bài báo lead trước gỡ/tắt vì A4 có thể dùng tiếp server.
+
+- 2026-10-25T08:48:06+07:00 — SẴN SÀNG/CHỜ OWNER: server main b0741b63 PID1278933/session7840, ready=true usb_stt=on, brain/tts fake; A06/cờQ6 600/reverse8771/bộ30câu sẵn. Đãbáolead08:47; chưaACKapp/chưađọc/kếtquả mới. Filecũ223626 không dùng. GiữserverchoA4 nếulead cần, khônggỡ/tắttrướcbáolead; GO GPU tới09:30.
+
+- 2026-10-25T08:51:38+07:00 — BLOCKED A2 nút5 APK54a74b09 crashICUregex GhiAmBaiCap.kt15 (2crash), chưaACK/W01/audio0. Đãbáolead+frontend, khôngđổiAPK; giữserverPID1278933. EvidenceSHA 84e179567ce31ed86823ec9fa3084320762ba60b028d4ef161f8cee64e014222.

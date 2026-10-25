@@ -376,3 +376,5 @@
 - 2026-10-25T08:44:24+07:00 — Bắt đầu cập nhật android/tools/cap-ghi-am.md theo lead08:43/L-63Q6 owner đã đồng ý; nhánh la-android-cap-ghi-am-l63 từ mainb0741b63. Chỉ docs, không bật cờ/đổi code/build/adb/API/GPU.
 
 - 2026-10-25T08:45:01+07:00 — Xong docsQ6 a3986ef5823dfa2105453d04a7e926c2e22c6b82 trên la-android-cap-ghi-am-l63 từb0741b63; chỉ android/tools/cap-ghi-am.md,2links+1bash-n+diffcheckPASS. OwnerQ6ĐÃđồngý/L-63, laptop/0600/khônggửi/xóasauphântích/quá7ngày, giữcờdefaultoff/ACKarmed. Cây sạch, báo lead; khôngcode/build/adb/API/key/GPU.
+
+- 2026-10-25T08:52:21+07:00 — KHẨN sửa crash ICU GhiAmBaiCap.kt15 theo lead08:51; nhánh la-android-cap-icu-fix từ mainb3274bf3, escape literal đóngbrace, ràRegex toànapp, JVM+androidTest nhỏ và cleanbuild. Báo Main/A4cáp cũng nạp helper quaKenhCapWs; không adb/server/cờ mới.
