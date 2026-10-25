@@ -1277,3 +1277,6 @@ T5.70 REVOKE-SHA256: 9792b6fa8c173f5a9d63a84ac6c36d9691040289edf0becf928a11a5779
 - 10-25 18:04 GỘP pin test Q11 → main 2b8cc468: voice fe128f8f/16322522/e1fe1ef8 (de5f8110 trên main). 6 bộ 0 FAILED.
 - 10-25 18:04 watchdog: lead review diff telemetry (chỉ enum/số, allowlist trace) → cand 6 bộ chạy; brain chuẩn bị plan probe 2 POST trần 25đ offline.
 - 10-25 18:05 cron: brain plan probe, frontend nghiên cứu O2, khác chờ; A06 không nối; cand telemetry chạy.
+- 10-25 18:06 lead chốt: không runner probe riêng; Q11 lượt 5 = T5.70 có telemetry làm probe (lỗi thì dừng ~4đ); treo nữa thì dừng tới sáng.
+- 10-25 18:11 frontend O2 research 851b4feb: API công khai không cho package/window nguồn; 12/16 hazard không CLEAR → O1 chặn hết trên A06. qa kiểm nguồn; brain đề xuất phương án để hỏi owner.
+- 10-25 18:11 GỘP telemetry pha HTTP + audit Q11 → main b6592b4e: brain a517c92c/65854e51, voice review febf2f68, qa b85d423b. 6 bộ 0 FAILED (brain 835). FREEZE main cho Q11 lượt 5 tại commit điều phối này.
