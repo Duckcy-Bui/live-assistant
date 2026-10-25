@@ -1076,3 +1076,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:58 qa T5.84b phụ lục 952e0c31: 991 PASS thường+tải; vẫn CHƯA ĐẠT do P2 TTL (frontend sửa). qa sang T5.85.
 - 10-25 12:58 voice T5.85 bổ sung 7a440314: Android imGuiMs 3500 sau kết quả cuối + endpoint recognizer ≈5s tổng; cáp/PC 5000. Giao voice chuẩn bị patch Q12 (3000) không bật.
 - 10-25 13:04 GỘP T5.85 → main 03b0144a: voice 847fdcbf/7a440314 + qa 8de9a22a; voice 665 PASS; device-evidence chỉ số (không mở conversation/âm). brain Android history e7f8ecfe xong (359 JVM, 48 vector) → qa review.
+- 10-25 13:04 giao brain T6.5c lát 1: kho nhớ Android (CRUD/30 ngày/20 bản), cờ tắt, không model/tiền.
+- 10-25 13:05 po rà T6.5c 73482fc1 + câu hỏi owner AM1–4 (70a0783a, gửi sau). Lead chốt đồng hồ M1: effective_now=max(now,last_seen_at), không chặn đọc/lưu khi giờ lùi.
+- 10-25 13:06 cron: la-* chạy, không chặn; A06 không nối; cand T5.84c brain đang chạy.

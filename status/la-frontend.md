@@ -418,3 +418,5 @@
 - 2026-10-25T12:46:23+07:00 — BẮT ĐẦU review chéo T5.84c brain141c9212 từ7e4c3cc0, nhánh la-review-brain-t584c ghép lên mainmới daa0e091. Đối chiếu218assertion/thời gian/tiền/scope; chạy brain suite thường+tải CPU, không sửa candidate/product. T5.84b lead nhận/chờQA.
 
 - 2026-10-25T12:57:14+07:00 — T5.84c review:218assert/Policy AST giữ nguyên; mainmới daa0 + candidate4e548032; thường787PASS+3194sub/4skip. LượtCPUđầu1FAIL guard sourcepin vì tôi sửa probe khi suite chạy; candidate3filekhôngđổi, đang giữ source cố định/rerun. T5.84b QA P2 chưaĐẠT, sẽ sửa checkpoint TTL sau review theo lead; probeQA8f83b77.
+
+- 2026-10-25T13:06:02+07:00 XONG review T5.84c: ĐẠT 9ab12ccd; 218assert +787PASS/3194sub/4skip cả thường và tải,4probe/audit[]. Bắt đầu sửa P2 TTL T5.84b trên la-test-app-waits.
