@@ -1057,3 +1057,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:33 GỘP T6.5b → main a80d6cb1: frontend 257526db, po copy 33f226d4, brain review df92c309. Gradle archive: 354 JVM/0 fail + lint OK, APK 29a289e8; android-tools 150, brain 787/4skip. Cờ prompt hồ sơ mặc định tắt.
 - 10-25 12:35 watchdog: qa rảnh → report flake ngắn, T5.82, T5.83, rồi T5.84*; po rảnh → nháp báo cáo trưa.
 - 10-25 12:35 cron: la-* chạy, không chặn; A06 không nối.
+- 10-25 12:36 qa report flake cuối a616be0a+ef7b0edc (+sửa 3ad19eb3): 3 voice full PASS, 1 brain FAIL wall 3s, 2 ca 20/20 PASS. Gộp cùng T5.84* sau. qa review T5.82→T5.83.
+- 10-25 12:36 po báo cáo trưa 0f8516a1 — lead duyệt, gửi owner.
