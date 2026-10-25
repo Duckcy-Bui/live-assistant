@@ -160,7 +160,7 @@ port = 8771
 [voice]
 half_duplex = true               # true khi dùng loa (L-09); tai nghe có thể đặt false (xem docs/spike/full-duplex-plan.md)
 speculative_stt = true           # L-17
-end_of_turn_silence_ms = 5000    # L-17: im lặng chừng này mới chốt lượt
+end_of_turn_silence_ms = 3000    # L-17: im lặng chừng này mới chốt lượt
 commit_words = ["xong", "hết"]   # nói đứng riêng ở cuối câu để gửi ngay
 max_partials_per_turn = 4        # L-22
 max_turn_s = 0 # L-25: không giới hạn trước final
