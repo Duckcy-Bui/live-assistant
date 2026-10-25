@@ -380,6 +380,26 @@ Giữ câu kết quả `CauKey` đã chốt ở mục 6.4; phần này chỉ th�
 
 **Hai bước:** bấm Xóa key chỉ mở xác nhận; chỉ thao tác xóa sau khi bấm Xác nhận xóa key và điều kiện an toàn cho phép. Hủy trước khi thực thi không xóa hoặc dừng phiên. Khi phiên đang chạy/đang dọn thì chỉ nhắc, không tự dừng phiên, hủy việc ghi tiền hoặc xóa key để vượt chặn. Câu “Đã hủy” không dùng khi thao tác đã bắt đầu mà chưa biết kết quả. Chỉ hiện đã xóa/Chưa có key sau kết quả thật; xóa lỗi không đổi thành thành công. Không chèn nhãn phiên bản, một phần key hoặc lỗi thô vào hộp xác nhận; nhãn hợp lệ ở ô Dịch vụ trả lời vẫn theo mục 6.4.
 
+#### 6.6.5. Biến thể khi đã bật áp dụng hồ sơ — T6.5b
+
+Theo giao việc lead **25/10**: T6.5b nối hồ sơ vào câu trả lời sau một cờ, **mặc định tắt**. Đây là câu chữ chuẩn bị cho nhánh đó, chưa xác nhận đã gộp hoặc đã kiểm trên A06. Chỉ dùng biến thể bật khi cấu hình thực tế đã bật cờ và đường trả lời đã nối hồ sơ; việc có màn Cài đặt hoặc lưu được ID chưa đủ.
+
+**Khi cờ tắt:** giữ nguyên toàn bộ câu chữ mục 6.6.1–6.6.4, gồm chú thích “Bản thử này chỉ lưu lựa chọn trên điện thoại. Chọn hồ sơ chưa đổi cách trợ lý trả lời.” và kết quả “Đã lưu hồ sơ {tên hồ sơ}. Chưa áp dụng hồ sơ này cho câu trả lời.” Không thay các câu này bằng biến thể bật chỉ vì chọn một hồ sơ khác Chung.
+
+**Khi cờ bật:** thay đúng các câu phụ thuộc phạm vi áp dụng dưới đây. Tên hồ sơ, mô tả, nút, trạng thái đang đọc/lưu, lỗi và xác nhận xóa key còn lại giữ nguyên.
+
+| Vị trí / điều kiện khi cờ bật | Câu chốt |
+|---|---|
+| Chú thích luôn hiện ở phần chọn hồ sơ | Hồ sơ đã lưu sẽ đổi cách trợ lý trả lời từ phiên sau. Chọn Chung để giữ cách trả lời như hiện tại. Phiên đang chạy không đổi. |
+| Hồ sơ khác Chung đã lưu thành công | Đã lưu hồ sơ {tên hồ sơ}. Trợ lý sẽ dùng hồ sơ này từ phiên sau; phiên đang chạy không đổi. |
+| Chung đã lưu thành công | Đã lưu hồ sơ Chung. Từ phiên sau, trợ lý giữ cách trả lời như hiện tại. Phiên đang chạy không đổi. |
+| Đã lưu mặc định thành công, mặc định là Chung | Đã lưu cài đặt mặc định: Chung. Từ phiên sau, trợ lý giữ cách trả lời như hiện tại. Phiên đang chạy không đổi. |
+| Đã lưu mặc định thành công, nếu mặc định hợp lệ sau này khác Chung | Đã lưu cài đặt mặc định: {tên hồ sơ}. Trợ lý sẽ dùng hồ sơ này từ phiên sau; phiên đang chạy không đổi. |
+
+“Phiên sau” là lần **Bắt đầu** tiếp theo sau khi phiên hiện tại đã dừng; không phải câu hỏi tiếp theo, tạm dừng nghe/nhìn hoặc mở lại Cài đặt. Nếu chưa có phiên chạy, lựa chọn đã lưu dùng ở lần Bắt đầu kế tiếp. Lưu cài đặt không tự dừng/bắt đầu phiên hay gửi yêu cầu trả lời.
+
+**Chung giữ hành vi cũ** là hồ sơ Chung trước T6.5b, không phải giữ hồ sơ chuyên biệt vừa chọn trước đó. Không hứa câu trả lời giống nguyên văn hoặc hồ sơ làm model luôn đúng. Chỉ hiện kết quả lưu sau lưu thành công; lỗi đọc/lưu, giá trị mới chưa lưu và lỗi ID vẫn theo 6.6.1. Dòng **Hồ sơ đã lưu: {tên hồ sơ}.** luôn lấy giá trị đã lưu, không lấy chấm chọn chưa lưu hoặc gọi đó là hồ sơ đang áp dụng cho phiên hiện tại. Chọn Về mặc định vẫn cần Lưu cài đặt; lấy ID mặc định từ manifest, không cố định câu mặc định Chung nếu manifest đã đổi.
+
 ## 7. Rà trước khi đưa lên app
 
 Frontend/voice đối chiếu quyền bị từ chối/thu hồi, hủy chọn nguồn, khung nổi chưa có quyền, thông báo tắt, gói vi-VN chưa tải/xong nhưng chưa kiểm, giọng đòi mạng và bản A2/A3. Khi hiện đoạn riêng tư A3 phải chứng minh đường STT trên máy, giọng offline, nơi nhận ShopAIKey và không ghi ảnh; thiếu bằng chứng giữ câu chưa sẵn sàng. Không dùng lời xin quyền để cấp GO API.
