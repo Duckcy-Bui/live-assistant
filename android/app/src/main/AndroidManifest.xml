@@ -56,6 +56,7 @@
         </activity>
         <!-- A5 lát 1: cài đặt cục bộ, không xuất Activity ra app khác. -->
         <activity android:name=".caidat.CaiDatActivity" android:exported="false" android:label="Cài đặt" />
+        <activity android:name=".nho.GhiChuActivity" android:exported="false" android:excludeFromRecents="true" android:label="Nhớ việc qua buổi" />
         <!-- A3 màn nhập key một lần (FLAG_SECURE, không xuất ra ngoài app) -->
         <activity
             android:name=".bimat.KeyActivity"

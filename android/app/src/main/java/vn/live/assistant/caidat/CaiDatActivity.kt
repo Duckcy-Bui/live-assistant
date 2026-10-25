@@ -1,6 +1,9 @@
 package vn.live.assistant.caidat
 
 import android.os.Bundle
+import android.content.Intent
+import vn.live.assistant.nho.GhiChuActivity
+import vn.live.assistant.nho.CauNho
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -83,6 +86,8 @@ class CaiDatActivity : ComponentActivity() {
                         }
                         bao?.let { Text(it) }
                         HorizontalDivider()
+                        OutlinedButton(onClick = { startActivity(Intent(this@CaiDatActivity, GhiChuActivity::class.java)) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(CauNho.TIEU_DE) }
                         Text(CauCaiDat.GIOI_HAN, fontSize = 18.sp)
                         Text("${CauCaiDat.TRAN_NGAY}: ${so.format(BudgetLedger.DAY_CAP)}đ")
                         Text("${CauCaiDat.TRAN_GIO}: ${so.format(BudgetLedger.HOUR_CAP)}đ")
