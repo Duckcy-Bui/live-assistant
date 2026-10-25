@@ -1,0 +1,11 @@
+{
+  "base": "f603d768ab1660cc5f319a9312c3ff6ac87a0cf4",
+  "bounded_original_tests": 11,
+  "changed_files": 11,
+  "owner_artifact_hashes_checked": 7,
+  "peer": "762d531d41530192f2b9f619a91d2c20a925de17",
+  "production_changed": false,
+  "source_hashes_checked": 2,
+  "status": "PASS",
+  "unchanged_test_assertions": 11
+}

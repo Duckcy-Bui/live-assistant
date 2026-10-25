@@ -1,0 +1,58 @@
+{
+  "completion_proposal": {
+    "audit": [],
+    "case_count": 8,
+    "deselected": 40,
+    "passed": 40,
+    "production_changed": false,
+    "pytest_seconds": 46.82,
+    "repeats_per_case": 5
+  },
+  "exact_lead_180s_hang": "UNCONFIRMED",
+  "frame_original": {
+    "audit": [],
+    "case_count": 2,
+    "deselected": 40,
+    "failed": 1,
+    "failure": {
+      "case": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+      "case_seconds": 7.608951600996079,
+      "kind": "TimeoutError",
+      "location": "server/brain/test_session.py:123",
+      "phase": "ask(2)",
+      "repeat": 13
+    },
+    "passed": 39,
+    "pytest_seconds": 60.86,
+    "repeats_per_case": 20
+  },
+  "hang_over_500s": "UNEXPLAINED",
+  "late_headers": {
+    "audit": [],
+    "passed": 22,
+    "pytest_seconds": 4.51,
+    "subtests": 6
+  },
+  "load": {
+    "affinity_cpu": 10,
+    "companion": "UsageCorrectionsTests.test_random_event_orders_never_reduce_exposure_or_admit_over_cap",
+    "processes": 2,
+    "synthetic_sleep_in_original_probe": false
+  },
+  "main_pin": "19c127b18e5990b4c9817e80dae8b2bdd17bbf02",
+  "no_runtime_acceptance": true,
+  "original_companion": {
+    "audit": [],
+    "passed": 1,
+    "pytest_seconds": 58.93,
+    "subtests": 2560
+  },
+  "peer": "762d531d41530192f2b9f619a91d2c20a925de17",
+  "proposal_companion": {
+    "audit": [],
+    "passed": 1,
+    "pytest_seconds": 49.83,
+    "subtests": 2560
+  },
+  "sqlite_root": "OPEN"
+}

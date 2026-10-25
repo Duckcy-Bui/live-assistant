@@ -1,0 +1,282 @@
+[
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 0,
+    "seconds": 2.066268618000322
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 1,
+    "seconds": 2.2516345940020983
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 2,
+    "seconds": 2.654561260002083
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 3,
+    "seconds": 1.9369947360028164
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 4,
+    "seconds": 0.31651966600475134
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 5,
+    "seconds": 0.32550995600468013
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 6,
+    "seconds": 0.29636088899860624
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 7,
+    "seconds": 0.3194067910008016
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 8,
+    "seconds": 0.6713775160023943
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 9,
+    "seconds": 1.3989846990007209
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 10,
+    "seconds": 1.4520255050010746
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 11,
+    "seconds": 1.3858494529995369
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 12,
+    "seconds": 1.5528741870002705
+  },
+  {
+    "errors": 1,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 13,
+    "seconds": 7.608951600996079
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 14,
+    "seconds": 2.2597497219976503
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 15,
+    "seconds": 1.3062625300008222
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 16,
+    "seconds": 0.3207370120071573
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 17,
+    "seconds": 0.27633061899541644
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 18,
+    "seconds": 0.28084434500487987
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_no_ack_or_paused_vision_drops_hint_and_previous_baseline",
+    "repeat": 19,
+    "seconds": 0.3173720359991421
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 0,
+    "seconds": 0.37246886700449977
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 1,
+    "seconds": 0.3185217769932933
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 2,
+    "seconds": 0.31231415799993556
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 3,
+    "seconds": 0.8442985009969561
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 4,
+    "seconds": 1.4036726050035213
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 5,
+    "seconds": 1.4618995929995435
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 6,
+    "seconds": 1.3729280499974266
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 7,
+    "seconds": 2.5155707330050063
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 8,
+    "seconds": 2.4713280759970075
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 9,
+    "seconds": 2.1672053240035893
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 10,
+    "seconds": 2.664437838997401
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 11,
+    "seconds": 0.4324042600055691
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 12,
+    "seconds": 1.3209200959972804
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 13,
+    "seconds": 1.4290257210013806
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 14,
+    "seconds": 1.491506088001188
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 15,
+    "seconds": 1.4618039179986226
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 16,
+    "seconds": 2.1813909859993146
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 17,
+    "seconds": 2.1839720220013987
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 18,
+    "seconds": 2.6510792629997013
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "name": "test_other_profile_and_disconnect_do_not_reuse_baseline",
+    "repeat": 19,
+    "seconds": 1.9751851429973613
+  }
+]
