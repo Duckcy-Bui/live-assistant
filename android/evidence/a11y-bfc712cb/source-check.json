@@ -1,0 +1,27 @@
+{
+  "MainActivity.kt": {
+    "literal_strings_unchanged": true,
+    "named_handlers_unchanged": true,
+    "named_handlers": 3
+  },
+  "caidat/CaiDatActivity.kt": {
+    "literal_strings_unchanged": true,
+    "named_handlers_unchanged": true,
+    "named_handlers": 5
+  },
+  "nho/GhiChuActivity.kt": {
+    "literal_strings_unchanged": true,
+    "named_handlers_unchanged": true,
+    "named_handlers": 19
+  },
+  "bimat/NutXoaKeyHaiBuoc.kt": {
+    "literal_strings_unchanged": true,
+    "named_handlers_unchanged": true,
+    "named_handlers": 4
+  },
+  "chup/KhungNoi.kt": {
+    "literal_strings_unchanged": true,
+    "named_handlers_unchanged": true,
+    "named_handlers": 0
+  }
+}

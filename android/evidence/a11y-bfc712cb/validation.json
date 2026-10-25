@@ -1,0 +1,43 @@
+{
+  "source_commit": "bfc712cb9e735cfc4888d6ab3daa1ac4cf9e0cae",
+  "base_main": "fe76486e443fbd4a3daaf41e0f88304d2a0bcd88",
+  "archive": "/tmp/la-frontend-a11y-bfc712cb",
+  "archive_tar_sha256": "3606d73be691ed4ddeb651ac7bf1f54670be599c94a27a39e5d6ef04e5aa0688",
+  "archive_source_match_files": 9,
+  "manifest_unchanged": true,
+  "apk": {
+    "path": "/tmp/la-frontend-a11y-bfc712cb/android/app/build/outputs/apk/debug/app-debug.apk",
+    "size_bytes": 23966710,
+    "sha256": "9cc640b0884bf7066c3eb76da2315e2488a4f4a53dcce07fb1099d13334501f4",
+    "dex_contains_MauTroNang": true
+  },
+  "jvm": {
+    "suites": 61,
+    "tests": 448,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full_build_seconds": 72,
+  "lint_full": {
+    "Warning": 9,
+    "Information": 1
+  },
+  "lint_a11y_seconds": 24,
+  "lint_a11y": {
+    "Warning": 3
+  },
+  "named_handler_bodies_lexically_unchanged": 31,
+  "contrast": {
+    "old_primary_text": 3.2366789,
+    "new_primary_text": 4.8120619,
+    "new_button_outline_on_card": 3.60397
+  },
+  "pin_time_11820f87_included": false,
+  "device_runtime": "UNRUN",
+  "talkback": "UNRUN",
+  "font_scale_200_render": "UNRUN",
+  "api_key_adb_gpu_cpu_hog_used": false,
+  "main_merged": false,
+  "lint_full_artifact_reexport_seconds": 52
+}

@@ -1,0 +1,18 @@
+/tmp/la-frontend-a11y-bfc712cb/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt:69: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        val keo = View.OnTouchListener { _, e ->
+                                       ^
+/tmp/la-frontend-a11y-bfc712cb/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt:76: Warning: Custom view `TextView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+        nhan.setOnTouchListener(keo); dong.setOnTouchListener(keo)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/la-frontend-a11y-bfc712cb/android/app/src/main/java/vn/live/assistant/chup/KhungNoi.kt:76: Warning: Custom view `TextView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+        nhan.setOnTouchListener(keo); dong.setOnTouchListener(keo)
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+0 errors, 3 warnings
