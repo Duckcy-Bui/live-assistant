@@ -254,9 +254,15 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
         p=self.partial(); await self.brain.on_voice_event(p); await self.draft_ready()
         speech=self.voice.streams[-1]
         speech.complete=lambda: None  # TTS không gửi được byte/ACK, dù LLM đã xong.
+        watch_finished = asyncio.Event()
+        watch_audio = self.brain._watch_audio
+        async def watched(*args):
+            try: return await watch_audio(*args)
+            finally: watch_finished.set()
+        self.brain._watch_audio = watched
         with self.assertRaises(asyncio.CancelledError):
             await self.final(p)
-        await asyncio.sleep(.005)
+        await asyncio.wait_for(watch_finished.wait(), FIXTURE_TIMEOUT_S)
         self.assertTrue(speech.cancelled)
         self.assertIn('final_audio_timeout',[e['type'] for e in self.traces])
         self.assertEqual(self.provider.active,0)
@@ -265,12 +271,31 @@ class SessionTests(unittest.IsolatedAsyncioTestCase):
     async def test_l25_promote_does_not_reset_first_text_deadline(self):
         self.engine.policy=replace(self.engine.policy,attempt_first_text_timeout_s=.4)
         self.provider.delays=[10]
+        from server.brain.testing_timers import ManualTimers
+        armed = asyncio.Event()
+        class DraftTimers(ManualTimers):
+            async def _sleep_until(clock, deadline):
+                if deadline == .4: armed.set()
+                await super()._sleep_until(deadline)
+        self.engine.timers = clock = DraftTimers()
+        promoted = asyncio.Event()
+        trace = self.brain.trace
+        def record(event):
+            trace(event)
+            if event['type'] == 'speculative_promoted': promoted.set()
+        self.brain.trace = record
         p=self.partial(); await self.brain.on_voice_event(p)
-        for _ in range(200):
-            if self.provider.active: break
-            await asyncio.sleep(.001)
-        await asyncio.sleep(.1)
-        await self.final(p)
+        async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+            await armed.wait()
+            clock.advance(.1)  # Cùng tuổi draft100ms, không ngủ wall.
+            final = asyncio.create_task(self.final(p))
+            try:
+                await promoted.wait()
+                clock.advance(.301)  # Qua hạn gốc .4, chưa qua hạn .5 nếu bị reset.
+                await final
+            finally:
+                if not final.done(): final.cancel()
+                await asyncio.gather(final, return_exceptions=True)
         self.assertEqual(self.brain.draft.error, 'first_text_timeout')
         self.assertEqual(self.provider.calls,1)
         self.assertEqual(self.ledger.snapshot()['unknown_vnd'],5)

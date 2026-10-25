@@ -11,6 +11,9 @@ from server.brain.engine import BrainEngine, Policy
 from server.brain.ledger import BudgetLedger
 from server.brain.providers import ProviderError, StreamEvent, Usage
 
+# Watchdog fixture; không phải deadline engine.
+FIXTURE_TIMEOUT_S = 10
+
 MODEL = "claude-haiku-4-5-20251001"
 RATES = {MODEL: {"quotaType": 0, "input": 1, "completion": 5, "cacheRead": .1,
                  "cacheWrite": 1.25, "reserve_vnd": 20}}
@@ -80,8 +83,21 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_cancel_drains_requests_and_uses_final_usage(self):
         p = FakeProvider([10, 10]); engine = self.engine(p)
+        from server.brain.testing_timers import ManualTimers
+        engine.timers = clock = ManualTimers()
         task = asyncio.create_task(engine.generate("fixture", on_text=self.emit))
-        await asyncio.wait_for(p.two_active.wait(),3); task.cancel()
+        try:
+            async with asyncio.timeout(FIXTURE_TIMEOUT_S):
+                # Barrier admission + timer hedge đã đăng ký; không tự hết .4s dưới tải.
+                while p.active != 1 or not any(at == .04 for at, _ in clock.waiters):
+                    await asyncio.sleep(.001)
+                clock.advance(.041)
+                await p.two_active.wait()
+        except BaseException:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            raise
+        task.cancel()
         with self.assertRaises(asyncio.CancelledError): await task
         self.assertEqual(p.active, 2)
         self.assertEqual(self.ledger.snapshot()["unknown_vnd"],40)
@@ -163,8 +179,10 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
 
 class HangingStream(httpx.AsyncByteStream):
     closed = False
+    def __init__(self): self.reading = asyncio.Event()
     async def __aiter__(self):
         yield b'data: {"type":"ping"}\n\n'
+        self.reading.set()
         await asyncio.sleep(10)
     async def aclose(self): self.closed = True
 
@@ -180,9 +198,15 @@ class AsyncHttpTests(unittest.IsolatedAsyncioTestCase):
             generator = provider.stream(MODEL, "fixture")
             self.assertEqual((await anext(generator)).kind, 'headers')
             task = asyncio.create_task(anext(generator))
-            await asyncio.sleep(.01); task.cancel()
-            with self.assertRaises(asyncio.CancelledError): await task
-            await generator.aclose()
+            try:
+                await asyncio.wait_for(body.reading.wait(), FIXTURE_TIMEOUT_S)
+                task.cancel()
+                # __aiter__ đã đọc ping và đang chờ byte, không đoán bằng sleep10ms.
+                with self.assertRaises(asyncio.CancelledError): await task
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+                await generator.aclose()
         self.assertTrue(body.closed)
 
     async def test_http_errors_never_echo_body(self):

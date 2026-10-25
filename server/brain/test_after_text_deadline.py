@@ -22,6 +22,7 @@ from server.brain.testing_timers import ManualTimers
 async def until(predicate):
     # Chờ cả I/O SQLite qua worker thread; 30s chỉ là chốt chống test treo.
     # Đồng hồ nghiệp vụ không tiến trong khi chờ và không phụ thuộc thời gian này.
+    # Census lô5: giữ nhịp poll1ms để worker SQLite có CPU; không phải deadline nghiệp vụ.
     async with asyncio.timeout(30):
         while not predicate(): await asyncio.sleep(.001)
 

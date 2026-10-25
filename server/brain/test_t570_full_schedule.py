@@ -159,6 +159,7 @@ class FullScheduleTests(unittest.IsolatedAsyncioTestCase):
                                 **(dict(stt_source='hint',stt_hint_used=True,stt_wait_ms=0,
                                    stt_early_busy_at_commit=False,voice_after_pause_ms=0)
                                    if voice.session.cfg.vad.stt_hint_ms else {})))
+                        # Census lô5: nhịp mic giả đọc queue, không phải guard completion.
                         await asyncio.sleep(.001)
             api.Page=FixturePage
             return api

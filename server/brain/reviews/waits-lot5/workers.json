@@ -1,0 +1,36 @@
+[
+  {
+    "pid": 2394500,
+    "alive_until_suite_finished": true,
+    "returncode": 0,
+    "reaped": true,
+    "forced_kill": false,
+    "output": [
+      {
+        "pid": 2394500,
+        "wall_seconds": 148.46410135900078,
+        "cpu_seconds": 148.27928,
+        "loops": 181225,
+        "checksum": 1202714247
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "pid": 2394501,
+    "alive_until_suite_finished": true,
+    "returncode": 0,
+    "reaped": true,
+    "forced_kill": false,
+    "output": [
+      {
+        "pid": 2394501,
+        "wall_seconds": 148.45497667999734,
+        "cpu_seconds": 148.097878,
+        "loops": 180024,
+        "checksum": 4009350791
+      }
+    ],
+    "stderr": ""
+  }
+]

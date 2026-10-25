@@ -22,6 +22,7 @@ BACKUP_RATE = {**RATE, 'input': 2, 'completion': 10}
 
 
 async def until(predicate):
+    # Census lô5: barrier predicate + outer10s; poll1ms không làm ManualTimers tiến.
     async with asyncio.timeout(10):
         while not predicate(): await asyncio.sleep(.001)
 

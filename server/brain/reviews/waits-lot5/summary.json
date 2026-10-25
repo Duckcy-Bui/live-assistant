@@ -1,0 +1,68 @@
+{
+  "base": "2ba116c993235b0201458caf37318e11ad914e0e",
+  "assertions_unchanged": 326,
+  "normal_final": {
+    "passed": 787,
+    "skipped": 4,
+    "subtests": 3194,
+    "seconds": 121.2,
+    "audit": {
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 121.36925172699557,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+    }
+  },
+  "load": {
+    "passed": 787,
+    "skipped": 4,
+    "subtests": 3194,
+    "seconds": 147.78,
+    "audit": {
+      "exit_code": 0,
+      "blocked_attempts": [],
+      "seconds": 148.0132214730038,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scope": "CPU fixtures; audit của tiến trình pytest, không phải đo runtime"
+    }
+  },
+  "normal_initial": {
+    "passed": 786,
+    "failed": 1,
+    "seconds": 156.17,
+    "error": "source_code_changed_since_plan",
+    "owner_note": "Checker .py added during suite; log retained. Stable run after freeze passed. Not classified as product flake."
+  },
+  "focused": {
+    "passed": 65,
+    "skipped": 4,
+    "subtests": 21,
+    "seconds": 4.41
+  },
+  "source_sha256": {
+    "server/brain/test_after_text_deadline.py": "f91d9a682d8944997d974c96196b2773610be1555af435fe237926d7974c9de5",
+    "server/brain/test_fallback.py": "96115d2554fd93dc09ecc45dc124075cddd2897e551bb41f50ab105c84691ce9",
+    "server/brain/test_runtime.py": "c68cfabe9e4c01929be6f4b547a5abb87a2917643dfe701b8642c30b9af7f402",
+    "server/brain/test_session.py": "f1faa9fa9bab27872650b7b262596390d683e3bc5120ed2fd987423efdf09014",
+    "server/brain/test_t570_full_schedule.py": "6d8f1d798e5976d97a9fe5af3bcfe84f9eba4670cba9afa7495c3d30d751bae6"
+  }
+}
