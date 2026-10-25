@@ -1242,3 +1242,7 @@ T5.70 REVOKE-SHA256: 53104066f95e7b4232eee223adb119997cf67979a418186088d32cab7d7
 - 10-25 17:14 qa APK repro report 48d4e622: 2 clean build byte-equal aa6d11e2; owner khác do incremental Kotlin/Compose $stable. Quy tắc APK cài/so chỉ clean git archive.
 - 10-25 17:14 po UI unavailable chữ ĐÚNG 52d37055; chờ qa.
 - 10-25 17:15 cron: voice 6 bộ Q12, qa review UI unavailable, brain O1, frontend/po chờ; A06 không nối.
+- 10-25 17:16 brain O1 df53f60f (546 JVM, 95 focused, runtime proof chưa có) → frontend review.
+- 10-25 17:18 qa UI unavailable/count20 ĐẠT ba1ec43a (476 JVM, P2 count khép). Hàng gộp: Q12 (đang test) → Android retention+UI (a6041ff2/113a2dd4/eed937a9, 15d710d1, 2e310d2a/3f764fa8, po 0e830b88/52d37055, qa c64fd6bb/48d4e622/ba1ec43a) → freeze Q11 lượt 4.
+- 10-25 17:20 voice O0 ĐẠT c186481c (632 JVM, 174 oracle MATCH). Gộp O0 (f8cc0934+8c91807a+c186481c) cùng lượt Android sau Q12.
+- 10-25 17:23 GỘP Q12 (L-67) → main 2875275f: voice d03d2805 config 5000→3000 + e566851b test (làm thay brain, lead review diff) + 47d78b43, po copy 7811c9ec. 6 bộ 0 FAILED (brain 820, tests 800, voice 670, app 190, tools 210, node 284). PC chờ im 3 s từ giờ; Android giữ.
