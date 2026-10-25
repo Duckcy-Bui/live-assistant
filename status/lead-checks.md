@@ -1125,3 +1125,5 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 14:25 voice lô 4 82c9b30e+081b0be0: lead tự review diff (7 dòng: 5 watchdog 2/3s→FIXTURE_TIMEOUT_S chờ task/Event hoàn tất + import; không đổi assertion/deadline) → đủ, gộp sau lô 3.
 - 10-25 14:25 frontend M3 UI nhớ đang làm (nền 584bb676); po soạn copy 6.7 còn thiếu.
 - 10-25 14:25 cron: brain lô 5, frontend M3, qa review M2, po copy 6.7, voice chờ; A06 không nối; cand lô 3 chạy.
+- 10-25 14:26 watchdog: voice rảnh → làm thay brain sửa closing() SQLite; brain còn lô 5 → M2 VN.
+- 10-25 14:28 GỘP lô 3 test brain + qa reports → main 6a5b2784: brain e5a38810, frontend review a8415fd9, qa 29f9c6de (hotfix), 6573cb85 (APK), b9f2c6b9/173b98ea (SQLite khép). 6 bộ: brain 787/4skip, tests 800, voice 665, app 190, android-tools 150, node 284, 0 FAILED.
