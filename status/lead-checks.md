@@ -1059,3 +1059,6 @@ T5.70 REVOKE-SHA256: 8d2bd8af0d5019eb7cf1b9448f266c6df13ba23767df390d3b91cb8a115
 - 10-25 12:35 cron: la-* chạy, không chặn; A06 không nối.
 - 10-25 12:36 qa report flake cuối a616be0a+ef7b0edc (+sửa 3ad19eb3): 3 voice full PASS, 1 brain FAIL wall 3s, 2 ca 20/20 PASS. Gộp cùng T5.84* sau. qa review T5.82→T5.83.
 - 10-25 12:36 po báo cáo trưa 0f8516a1 — lead duyệt, gửi owner.
+- 10-25 12:38 qa T5.82 ĐẠT 00baf9f5 (19 PASS, 118/472 khớp). Gộp cùng T5.83 khi QA xong.
+- 10-25 12:42 voice T5.84 88ffba35 (voice tests chờ sự kiện, 647 PASS ×3 kể cả tải) → qa; giao voice T5.85 phân tích im chờ chốt lượt (endpoint) offline.
+- 10-25 12:43 GỘP T5.82/T5.83 + báo cáo QA → main 7de6394e: voice 25b82fbb/6398bb03/931dd067, qa 00baf9f5/9d731339, CPU-repeat 6b8bd978/3ad19eb3, flake a616be0a/ef7b0edc. Chỉ voice tests/spike, docs, bench, fixtures → voice 653 PASS, tests 800 PASS.

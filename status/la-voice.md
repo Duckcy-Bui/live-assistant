@@ -531,3 +531,5 @@
 - 2026-10-25T12:21:09.770380+07:00 — XONG T6.2c 8503a4cf ĐẠT source/CPU; review 43a37c8040a0efb7691ffc08b9fc16d56f13590e, bench/T6.2c-BATTERY-LOG-REVIEW.md. Archive build 53s/JVM331 PASS +8 probe reviewer PASS0,308s; lint0 lỗi/9 cảnh báo; không adb/cài/A06/GPU/API. Không blocker, không gộp main.
 
 - 2026-10-25T12:22:18.105104+07:00 — BẮT ĐẦU T5.84 test-only từ main 8faf9cd4fd6a4484897ca3dcd138d6eaba35c76e; rà waits/sleep ≤5s, chỉ server/voice/tests; chạy voice suite2lần +1lần CPUload, khôngGPU/API/adb. Nhánh la-voice-t584-test-waits.
+
+- 2026-10-25T12:42:29.134856+07:00 — XONG T5.84 test-only 88ffba35781df7239f57bab83a6545caf37d4104, la-voice-t584-test-waits/base8faf9cd4; voice2lượt647PASS141,01/142,21s +CPUload647PASS139,22s; mỗi lượt4gpu deselected/0fail-error-skip. Load2process139CPU-s/process trên4lõi chungpytest, đãterminate/wait2/2. Report server/voice/tests/T5.84-REPORT.md +file:dòng/evidence. Không production/GPU/API/key/adb/A06; cây sạch, không gộp/push.
