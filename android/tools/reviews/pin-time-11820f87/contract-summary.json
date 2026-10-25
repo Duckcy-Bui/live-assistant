@@ -1,0 +1,8 @@
+{
+  "kotlin_tests": 1,
+  "kotlin_failures": 0,
+  "kotlin_junit_seconds": "0.036",
+  "gradle_seconds": 9,
+  "pc_consumer_match": true,
+  "candidate_files_unchanged": 8
+}

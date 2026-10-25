@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "input_index": 1,
+      "schema": "timed",
+      "lines": 3,
+      "valid_samples": 3,
+      "invalid_rows": 0,
+      "issues": [],
+      "observed_duration_s": 120.0,
+      "duration_unavailable_reason": null,
+      "elapsed_ms_first": 0,
+      "elapsed_ms_last": 120000,
+      "wall_ms_first": 1800000000000,
+      "wall_ms_last": 1799999999999,
+      "wall_clock_backwards": [
+        {
+          "line": 3,
+          "delta_ms": -60001
+        }
+      ],
+      "gaps": [],
+      "gap_count": 0,
+      "max_gap_ms": 90000,
+      "battery": {
+        "first_pct": 80,
+        "last_pct": 78,
+        "drop_pp": 2,
+        "drop_pp_per_hour": 60.0,
+        "unavailable_reasons": []
+      },
+      "temperature_c": {
+        "min": 31.2,
+        "max": 32.4,
+        "p90": 32.4,
+        "p90_method": "nearest_rank",
+        "valid_samples": 3,
+        "null_samples": 0
+      },
+      "thermal_status": {
+        "first": 0,
+        "last": 2,
+        "max": 2,
+        "counts": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "null_samples": 0
+      },
+      "sha256": "a977f7e27c16455f7373fbd610162fc4801cdf20ff6d2d81cb7d74dbc6c6e668"
+    }
+  ],
+  "has_issues": false
+}

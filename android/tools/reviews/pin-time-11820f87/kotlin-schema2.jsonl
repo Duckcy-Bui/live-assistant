@@ -1,0 +1,3 @@
+{"schema_version":2,"elapsed_ms":0,"wall_ms":1800000000000,"level":80,"temperature":312,"plugged":0,"thermal_status":0}
+{"schema_version":2,"elapsed_ms":60000,"wall_ms":1800000060000,"level":79,"temperature":318,"plugged":0,"thermal_status":1}
+{"schema_version":2,"elapsed_ms":120000,"wall_ms":1799999999999,"level":78,"temperature":324,"plugged":0,"thermal_status":2}

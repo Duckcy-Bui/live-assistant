@@ -1,0 +1,18 @@
+{
+  "all-tools.txt": {
+    "sha256": "80ef23d2f809ffb5b3e40ecf47c84fef8eeb6568eb52d7fdb6618835c96415d9",
+    "bytes": 258
+  },
+  "all-tools.xml": {
+    "sha256": "4876621ca63be57dfb30e9766132c0a496899a55dcde3590969414a15999865b",
+    "bytes": 45871
+  },
+  "focused.txt": {
+    "sha256": "4222d769a842c08a222406e6868579aac1cd90f3f4913c9753556f62a83a9559",
+    "bytes": 99
+  },
+  "focused.xml": {
+    "sha256": "95d7b1fecbbd4991f894c1495a0783e9e912143db3ef1d44e23ab054015e3b6e",
+    "bytes": 9097
+  }
+}

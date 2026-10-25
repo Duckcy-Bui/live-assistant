@@ -1,0 +1,32 @@
+{
+  "source_revision": "502eeae358a80d80cba2ee6c56030b8a4e54f85a",
+  "base": "63b4908b65a55f9af6d8feb44f13787617413daa",
+  "recorded_at": "2026-10-25T15:24:47+07:00",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "focused": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "android/tools/tests/test_pin_nhiet_report.py"
+  ],
+  "all": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "android/tools"
+  ],
+  "exit_codes": {
+    "focused": 0,
+    "all": 0
+  },
+  "cpu_hog": false
+}

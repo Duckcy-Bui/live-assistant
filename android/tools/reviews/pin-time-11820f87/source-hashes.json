@@ -1,0 +1,10 @@
+{
+  "android/app/src/main/java/vn/live/assistant/pin/GhiPinNhiet.kt": "48714b33c172a50b87218ec093a96183f475072f94d776fa18e48ca6103087e6",
+  "android/app/src/main/java/vn/live/assistant/pin/KhoPinNhiet.kt": "25eca1003b89a6e5dd68724251184e6ce0d89c216a136c0a1950613f9eef163a",
+  "android/app/src/test/java/vn/live/assistant/pin/GhiPinNhietTest.kt": "f7502d5d4ec2c581445e271ccbf32ea9bc7b7af3d8f68f57982555f399149ece",
+  "android/app/src/test/java/vn/live/assistant/pin/KhoPinNhietTest.kt": "b4d0dbe9a17246b43cc446d8139cf33dca4065fc8318748f96888d2e2bb80e74",
+  "android/app/src/test/java/vn/live/assistant/pin/MauPinTest.kt": "e3c63fd6a8c43a6fa220d52da4ccd0189e890cdb744b23c1357a6c7f0ed86e86",
+  "android/tools/PIN-NHIET.md": "bb4fb9451130df00e42797a2a7ed735cedd248293fe29ff0bc13f45beac1763a",
+  "android/app/src/main/java/vn/live/assistant/pin/PinNhietAndroid.kt": "24c06cf1c539d9ec2d22e64dbe493fd3ebce695db789969db478531ea9e95de7",
+  "android/app/src/main/java/vn/live/assistant/pin/GoPinNhiet.kt": "45bc2faa8b34068ffda2e46a852f7f9c3acd4c01a97bea73bfcf752b1806bc17"
+}

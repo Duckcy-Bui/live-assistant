@@ -1,0 +1,48 @@
+{
+  "candidate": "11820f8779ca90df41483d09e8f26b93bb597007",
+  "base": "3f8590065a403d158f6b8d17a3c1d3a7a6793d8e",
+  "archive": "/tmp/la-voice-pin-time-11820f87-8bs86j45",
+  "env": {
+    "ANDROID_HOME": "/home/duckcy/Android/Sdk",
+    "JAVA_HOME": "/home/duckcy/Android/jdk-21",
+    "CUDA_VISIBLE_DEVICES": "",
+    "VOICE_PIN_EVIDENCE": "/home/duckcy/work/live-assistant/.worktrees/la-voice-pin-nhiet-report/android/tools/reviews/pin-time-11820f87"
+  },
+  "jvm": [
+    "/tmp/la-voice-pin-time-11820f87-8bs86j45/android/gradlew",
+    "-p",
+    "/tmp/la-voice-pin-time-11820f87-8bs86j45/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.pin.*",
+    "--console=plain"
+  ],
+  "contract_jvm": [
+    "/tmp/la-voice-pin-time-11820f87-8bs86j45/android/gradlew",
+    "-p",
+    "/tmp/la-voice-pin-time-11820f87-8bs86j45/android",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    ":app:testDebugUnitTest",
+    "--tests",
+    "vn.live.assistant.pin.VoicePinTimeContractTest",
+    "--console=plain"
+  ],
+  "pc_consumer": [
+    "/home/duckcy/work/live-assistant/.venv/bin/python",
+    "android/tools/pin_nhiet_report.py",
+    "/home/duckcy/work/live-assistant/.worktrees/la-voice-pin-nhiet-report/android/tools/reviews/pin-time-11820f87/kotlin-schema2.jsonl",
+    "--output",
+    "/home/duckcy/work/live-assistant/.worktrees/la-voice-pin-nhiet-report/android/tools/reviews/pin-time-11820f87/pc-consumer.json"
+  ],
+  "exit_codes": {
+    "jvm": 0,
+    "contract_jvm": 0,
+    "pc_consumer": 0
+  },
+  "cpu_hog": false
+}

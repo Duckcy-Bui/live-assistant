@@ -1,0 +1,34 @@
+{
+  "archive-path.txt": {
+    "sha256": "ef42bea4ac1b28cdec22db246bb1285810ff7fef8a3a33bedcb46ffe0c546f78",
+    "bytes": 41
+  },
+  "contract-junit.xml": {
+    "sha256": "a9819879227d9f49f7fcf3d2eb42e960662b9c37fff115bffb052b828d591f2a",
+    "bytes": 470
+  },
+  "contract-jvm.txt": {
+    "sha256": "7a6d79e776a188c7e7b3a6c2f2c8481e8b9121ee4c96fab24faec7bd8255e866",
+    "bytes": 1992
+  },
+  "junit/TEST-vn.live.assistant.pin.GhiPinNhietTest.xml": {
+    "sha256": "14a500074e1d199422aa8b1a9c3e515e5921c1adcf7ac9c283cd303cafd0b5f1",
+    "bytes": 2047
+  },
+  "junit/TEST-vn.live.assistant.pin.GoPinNhietTest.xml": {
+    "sha256": "c1c84d8225c73d422831fb67ee3d04387d0144f2a67bcbe329e063ec669d6b37",
+    "bytes": 839
+  },
+  "junit/TEST-vn.live.assistant.pin.KhoPinNhietTest.xml": {
+    "sha256": "aa0a08cc21f517063daac81b79016c9177f4d8aeb327b257e91c4be641f3443d",
+    "bytes": 1066
+  },
+  "junit/TEST-vn.live.assistant.pin.MauPinTest.xml": {
+    "sha256": "46d5bf82269861638582626ea9661b57882cb71390b89e75f74e46421a223247",
+    "bytes": 809
+  },
+  "jvm.txt": {
+    "sha256": "f9c639896c4eb37aeb6368766cd71b9b49b7240d86c8b2906585cf4a77f99744",
+    "bytes": 1704
+  }
+}
