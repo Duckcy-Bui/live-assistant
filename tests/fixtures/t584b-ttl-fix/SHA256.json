@@ -31,9 +31,9 @@
     "bytes": 2778,
     "sha256": "ad19d7ea0ee88b7311999aac22f4916a89866d7af1fd0a5b4ff850677871e2dc"
   },
-  "focused.log": {
-    "bytes": 98,
-    "sha256": "66f90b545f36ed6e0ca5c3b420913ce3065b9ecfc88f9ee22ed1b29bf00a36e6"
+  "focused.log.gz": {
+    "bytes": 51,
+    "sha256": "86f3c50a939347658bb1a3084f9aac234e4900e301d16c1d39cf5241999e6c5b"
   },
   "focused.xml": {
     "bytes": 1181,
