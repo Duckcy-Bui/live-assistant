@@ -123,7 +123,7 @@ class MemoryStore:
             if type(epoch) is not int or state['epoch']!=epoch: raise MemoryError('stale_epoch')
             return self._advance(path,{**state,'enabled':enabled})
 
-    def _record(self,path,profile):
+    def _record(self,path,profile,*,for_removal=False):
         record=self._read(path)
         keys={'version','id','session_id','profile_id','revision','created_at','updated_at','expires_at','confirmed','content','scope'}
         if not isinstance(record,dict) or set(record)!=keys: raise MemoryError('invalid_file')
@@ -137,7 +137,10 @@ class MemoryStore:
             v=record[k]
             if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v): raise MemoryError('invalid_file')
         if not record['created_at']<=record['updated_at']<record['expires_at']: raise MemoryError('invalid_file')
-        record['content']=content(record['content'],self.policy)
+        # Quyền xóa/hạn lưu không phụ thuộc bộ lọc nội dung hiện tại.
+        # Đường bảo trì chỉ trả metadata, không đưa nội dung bị chặn ra ngoài.
+        if for_removal: record.pop('content')
+        else: record['content']=content(record['content'],self.policy)
         self._scope(record['scope'])
         return record
 
@@ -152,11 +155,11 @@ class MemoryStore:
                 raise MemoryError('invalid_scope')
         if not 0<=s['start_ms']<=s['end_ms']: raise MemoryError('invalid_scope')
 
-    def _list(self,path,profile,*,expired=False):
+    def _list(self,path,profile,*,expired=False,for_removal=False):
         records=[];warnings=[]
         for file in path.iterdir():
             if not re.fullmatch(r'[a-f0-9]{32}\.json',file.name): continue
-            try: record=self._record(file,profile)
+            try: record=self._record(file,profile,for_removal=for_removal)
             except (MemoryError,OSError):
                 warnings.append('invalid_file');continue
             if expired or record['expires_at']>self.now(): records.append(record)
@@ -211,7 +214,7 @@ class MemoryStore:
             return record,state,removed
 
     def _prune(self,path,profile):
-        rows,_=self._list(path,profile,expired=True)
+        rows,_=self._list(path,profile,expired=True,for_removal=True)
         alive=sorted((r for r in rows if r['expires_at']>self.now()),key=lambda r:r['updated_at'],reverse=True)
         ids={r['id'] for r in rows if r['expires_at']<=self.now()}|{r['id'] for r in alive[self.policy.max_notes:]}
         for rid in ids:
@@ -227,7 +230,7 @@ class MemoryStore:
         removed={}
         with self._locked():
             for profile in PROFILES:
-                path=self._profile(profile);rows,_=self._list(path,profile,expired=True)
+                path=self._profile(profile);rows,_=self._list(path,profile,expired=True,for_removal=True)
                 if any(r['expires_at']<=self.now() for r in rows) or len(rows)>self.policy.max_notes:
                     self._advance(path,self._state(path))
                     removed[profile]=self._prune(path,profile)
@@ -239,7 +242,7 @@ class MemoryStore:
         with self._locked():
             path=self._profile(profile);state=self._state(path)
             if type(epoch) is not int or state['epoch']!=epoch: raise MemoryError('stale_epoch')
-            for rid in ids: self._record(path/(rid+'.json'),profile)
+            for rid in ids: self._record(path/(rid+'.json'),profile,for_removal=True)
             state=self._advance(path,state)
             for rid in ids:
                 target=path/(rid+'.json');target.unlink()

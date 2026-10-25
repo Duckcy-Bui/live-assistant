@@ -1,0 +1,18 @@
+{
+  ".scratch/retention-before/audit.json": {
+    "sha256": "54e284e8bce6c7db6ff39e17078ca6dd9df69ed685e7cb81f722462718e686a4",
+    "bytes": 278
+  },
+  ".scratch/retention-before/junit.xml": {
+    "sha256": "a6ec1b855e11705a03b129331c36c7111738c027083ebdb02ff066695f5e50a3",
+    "bytes": 14205
+  },
+  ".scratch/retention-after-valid/audit.json": {
+    "sha256": "ba70561720789f585a4184b1e2866f9bb39feca33752ea7e759359ee6cee81b5",
+    "bytes": 277
+  },
+  ".scratch/retention-after-valid/junit.xml": {
+    "sha256": "577e01a10c68efaf3ee3183ee3f7e58054eb0ba0b97eeeaf02d50acf53a8b052",
+    "bytes": 10553
+  }
+}
