@@ -1294,3 +1294,5 @@ T5.70 REVOKE-SHA256: d7329976c6c048742892a65c319b20f6e125d534ecce5f4449fa9beb9ed
 - 10-25 18:35 Q11 lượt 5 REVOKE + release (6737094c đọc đủ, dry → apply SLOT_RELEASED). Đối soát lead: shop 18:35:37 = 145,8438 cents; Δ 10,6482 = 346,07đ = ledger 346,03đ (−0,01%). Q11 tổng shop 61,30 + 346,07 = 407,37đ. Ngày ≈1.490đ thật. MỞ BĂNG main.
 - 10-25 18:36 cron: brain ghim/phân tích Q11 lượt 5, qa review O2, po chờ gói mù, voice/frontend chờ; A06 không nối.
 - 10-25 18:38 GỘP docs O2 (nghiên cứu 851b4feb + phương án 7f1d0c7e + qa d77398d5) → main a177ac31 (docs/bench, không chạy suite). Q14 chờ owner.
+- 10-25 18:39 owner hỏi team: 5 Codex đủ cờ; brain phân tích Q11; qa → APK main v3 cho buổi A06.
+- 10-25 18:42 qa APK main v3 f04a1080: ff179776 (= lead build lúc gộp Android 15a3724a → tái lập), 24.032.246 byte, mọi cờ TẮT; qa 044030d8. APK sẵn cho buổi A06.

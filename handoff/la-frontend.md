@@ -797,3 +797,8 @@ Các exec test QA trước đã kết thúc; không còn session tool chạy d�
 - Lead ghim main127bddffa26b24c0fb54b1de94dc1e4238d9567f; không gộp/commit main. Từ GO tới REVOKE cấm test/Gradle/CPU nặng/GPU; tin hiện tại mới thông báo FREEZE, chưa nhận GO. Frontend giữ yên, không mở việc nặng mới.
 - Nhánh la-android-o2-research HEAD851b4febc38037501eed19fa2511b7bdb54a2947 sạch; tài liệu O2 đã hoàn tất/báo lead. Nhiệm vụ O2 không khởi chạy build/test/adb/GPU/API nên không có tiến trình của nhiệm vụ này cần dừng.
 - Bước tiếp: chờ lead giao việc hoặc báo REVOKE; chỉ đọc/soạn nhẹ nếu cần. Không có lệnh test cần chạy lại cho O2, không tự gộp nhánh.
+
+## 2026-10-25T18:38:17+07:00 — QA xác nhận nghiên cứu O2
+- Nhận QA d77398d5f7984ba35aa36b8c4d509606b1c963df, bench/ANDROID-O2-851b4feb-REVIEW.md: nghiên cứu851b4feb ĐÚNG docs/SDK, nguồn Android official và SDK35 stub hỗ trợ kết luận12U/4P; không blocker tài liệu mới. Đây là tin QA nhận được, frontend không chạy lại kiểm tra hoặc nhận thay verdict runtime.
+- Giữ O2 runtime UNVERIFIED; không nâng nghiên cứu thành adapter đạt, không đổi O1. Lead đã được báo theo tin QA nên không gửi trùng.
+- Tiếp tục FREEZE main127bddff cho Q11lượt5; không commit/gộp main, không khởi động test/Gradle/CPU nặng/GPU. Chờ chỉ thị tiếp theo; không có test O2 cần chạy lại. Chỉ cập nhật file điều phối nhẹ, không code/build/adb/API.
